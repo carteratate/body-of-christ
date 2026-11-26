@@ -59,6 +59,9 @@ class Treatise:
 TREATISES = (
     Treatise("lewis-ascent-of-mount-carmel", "completeworksofs01johnuoft",
              "ascent-of-mount-carmel", "The Ascent of Mount Carmel", 1585, 3, (15, 32, 44)),
+    # Lewis titles it "The Obscure Night of the Soul"; the rights row and R6 name it so.
+    Treatise("lewis-dark-night-of-the-soul", "completeworksofs01johnuoft",
+             "dark-night-of-the-soul", "The Dark Night of the Soul", 1585, 2, (14, 25)),
 )
 
 _ROMAN = {"I": 1, "V": 5, "X": 10, "L": 50}
