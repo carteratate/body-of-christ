@@ -32,6 +32,7 @@ from ingest.common import split_display_passage  # noqa: E402
 from ingest.pieces import piece_reference  # noqa: E402
 from ingest.thml_doc import _clip as clip_label  # noqa: E402
 from model import Document, Passage  # noqa: E402
+from normalize.caps import smart_title_case  # noqa: E402
 from normalize.text import clean_text  # noqa: E402
 from ocr.fixes import read_text  # noqa: E402
 from ocr.label import label_passage  # noqa: E402
@@ -81,7 +82,7 @@ _BOOK = re.compile(r"^BOOK ([IVX]+)\.$")
 _SECTION = re.compile(r"^(ARGUMENT|PROLOGUE)\.$")
 # The treatise's own title at its head, the stanzas' heading and numerals, and a stanza's
 # heading inside a chapter ("STANZA II."): headings, never text.
-_DROPPED = re.compile(r"^(THE|[A-Z ]+ OF [A-Z ]+\.|STANZAS\.?|[IVX]+\.?|STANZA [IVX]+\.)$")
+_DROPPED = re.compile(r"^(THE|[A-Z ]+ OF [A-Z ]+\.|STANZAS\.?|[IVX]+\.?|STANZA [IVX]+\.|EXPLANATION\.)$")
 # A book's title in capitals under its heading.
 _CAPITALS = re.compile(r"^[^a-z]{12,}$")
 
@@ -130,6 +131,11 @@ def chapters(treatise: Treatise, passages: list[dict]) -> list[_Chapter]:
                 title_next = False
                 if _STANZA.match(para):
                     continue    # no title of its own: the chapter opens on its stanza
+                if _is_verse(para, out):
+                    # No title either: the chapter opens on the lines of the poem it
+                    # explains (the Dark Night's Book II, Chapter XIV), which are text.
+                    out[-1].paragraphs.append(para)
+                    continue
                 # The OCR reads the small type's closing full stop as a comma at times.
                 title = strip_calls(para).rstrip('.,')
                 out[-1].title = title + "."
@@ -142,7 +148,9 @@ def chapters(treatise: Treatise, passages: list[dict]) -> list[_Chapter]:
                 if roman(m.group(1)) != book + 1:
                     raise ValueError(f"{treatise.work}: {para!r} after book {book}")
                 book += 1
-                out.append(_Chapter("", ""))   # its title, if any, until a chapter opens
+                # A placeholder holding the book's title, until a chapter opens or text
+                # comes first (the Dark Night's Book I opens on its stanza, unheaded).
+                out.append(_Chapter("", f"Book {_numeral(book)}"))
             elif m := _CHAPTER.match(para):
                 n = roman(m.group(1))
                 done = sum(1 for c in out if c.key.startswith(f"book-{book}/chapter-"))
@@ -151,9 +159,18 @@ def chapters(treatise: Treatise, passages: list[dict]) -> list[_Chapter]:
                 out.append(_Chapter(f"book-{book}/chapter-{n}",
                                     f"Book {_numeral(book)}, Chapter {_numeral(n)}"))
                 title_next = True
-            elif _DROPPED.match(para) or (out and not out[-1].key and _CAPITALS.match(para)):
+            elif out and not out[-1].key and _CAPITALS.match(para):
+                if not out[-1].title:   # the book's title, under its heading
+                    out[-1].title = smart_title_case(para.rstrip("."))
+            elif _DROPPED.match(para):
                 continue
             else:
+                if out and not out[-1].key and book:
+                    placeholder = out[-1]
+                    placeholder.key = f"book-{book}/opening"
+                    if placeholder.title:
+                        placeholder.label += f". {placeholder.title}"
+                    placeholder.title = None
                 if not out or not out[-1].key:
                     raise ValueError(f"{treatise.work}: text outside a chapter in {p['id']}: {para[:60]!r}")
                 out[-1].paragraphs.append(para)
@@ -170,6 +187,16 @@ def chapters(treatise: Treatise, passages: list[dict]) -> list[_Chapter]:
     if empty := [c.key for c in out if not c.paragraphs]:
         raise ValueError(f"{treatise.work}: chapters with no text: {empty}")
     return out
+
+
+def _words(text: str) -> str:
+    return " ".join(re.findall(r"[a-z]+", text.lower()))
+
+
+def _is_verse(para: str, out: list[_Chapter]) -> bool:
+    """Whether `para` is a run of the poem's lines, as the treatise's Argument prints them."""
+    poem = next((" ".join(c.paragraphs) for c in out if c.key == "argument"), "")
+    return bool(_words(para)) and _words(para) in _words(poem)
 
 
 def _numeral(n: int) -> str:

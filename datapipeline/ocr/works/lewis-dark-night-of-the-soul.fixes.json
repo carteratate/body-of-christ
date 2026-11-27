@@ -1,0 +1,462 @@
+[
+ {
+  "passage": "0004",
+  "find": "Of some imperfections to which beginners are liable in the matter of\n\nPride.",
+  "replace": "Of some imperfections to which beginners are liable in the matter of Pride.",
+  "why": "Lewis's title for the chapter, set over several lines, which the clean-up read as one paragraph a line; joined as the page prints it, so the adapter takes it whole into the chapter label."
+ },
+ {
+  "passage": "0028",
+  "find": "Of the signs by which it may be known that the spiritual man is walking\n\nin the way of this Night or Sensitive Purgation.",
+  "replace": "Of the signs by which it may be known that the spiritual man is walking in the way of this Night or Sensitive Purgation.",
+  "why": "Lewis's title for the chapter, set over several lines, which the clean-up read as one paragraph a line; joined as the page prints it, so the adapter takes it whole into the chapter label."
+ },
+ {
+  "passage": "0034",
+  "find": "How they are to conduct themselves who have entered the\n\nObscure Night.",
+  "replace": "How they are to conduct themselves who have entered the Obscure Night.",
+  "why": "Lewis's title for the chapter, set over several lines, which the clean-up read as one paragraph a line; joined as the page prints it, so the adapter takes it whole into the chapter label."
+ },
+ {
+  "passage": "0067",
+  "find": "Obscure Contemplation is not a night only, but pain and torment also\n\nfor the soul.",
+  "replace": "Obscure Contemplation is not a night only, but pain and torment also for the soul.",
+  "why": "Lewis's title for the chapter, set over several lines, which the clean-up read as one paragraph a line; joined as the page prints it, so the adapter takes it whole into the chapter label."
+ },
+ {
+  "passage": "0087",
+  "find": "How it is that this Night enlightens the mind while it brings darkness\n\nover it,",
+  "replace": "How it is that this Night enlightens the mind while it brings darkness over it,",
+  "why": "Lewis's title for the chapter, set over several lines, which the clean-up read as one paragraph a line; joined as the page prints it, so the adapter takes it whole into the chapter label."
+ },
+ {
+  "passage": "0098",
+  "find": "A vehement passion of Divine Love the fruit of these sharp afflictions\n\nof the soul.",
+  "replace": "A vehement passion of Divine Love the fruit of these sharp afflictions of the soul.",
+  "why": "Lewis's title for the chapter, set over several lines, which the clean-up read as one paragraph a line; joined as the page prints it, so the adapter takes it whole into the chapter label."
+ },
+ {
+  "passage": "0102",
+  "find": "How this awful night is like Purgatory. How the Divine Wisdom\n\nilluminates men on earth with that light in which the Angels are\n\npurified and enlightened in Heaven.",
+  "replace": "How this awful night is like Purgatory. How the Divine Wisdom illuminates men on earth with that light in which the Angels are purified and enlightened in Heaven.",
+  "why": "Lewis's title for the chapter, set over several lines, which the clean-up read as one paragraph a line; joined as the page prints it, so the adapter takes it whole into the chapter label."
+ },
+ {
+  "passage": "0132",
+  "find": "The mystic ladder has ten degrees. Explanation of the first five\n\nof them.",
+  "replace": "The mystic ladder has ten degrees. Explanation of the first five of them.",
+  "why": "Lewis's title for the chapter, set over several lines, which the clean-up read as one paragraph a line; joined as the page prints it, so the adapter takes it whole into the chapter label."
+ },
+ {
+  "passage": "0140",
+  "find": "The meaning of ‘ disguised.’ The colours in which the soul disguises\n\nitself,",
+  "replace": "The meaning of ‘ disguised.’ The colours in which the soul disguises itself,",
+  "why": "Lewis's title for the chapter, set over several lines, which the clean-up read as one paragraph a line; joined as the page prints it, so the adapter takes it whole into the chapter label."
+ },
+ {
+  "passage": "0147",
+  "find": "The wonderful hiding place of the soul, which the devil, though he\n\npenetrates into other higher places, cannot enter.",
+  "replace": "The wonderful hiding place of the soul, which the devil, though he penetrates into other higher places, cannot enter.",
+  "why": "Lewis's title for the chapter, set over several lines, which the clean-up read as one paragraph a line; joined as the page prints it, so the adapter takes it whole into the chapter label."
+ },
+ {
+  "passage": "0016",
+  "find": "Of the imperfections of Anger. Many beginners",
+  "replace": "Of the imperfections of Anger.\n\nMany beginners",
+  "why": "Lewis's chapter title, which the clean-up ran into the body's first paragraph; set apart as its own paragraph, as the page prints it."
+ },
+ {
+  "passage": "0056",
+  "find": "The last line of the first stanza explained. ‘My house",
+  "replace": "The last line of the first stanza explained.\n\n‘My house",
+  "why": "Lewis's chapter title, which the clean-up ran into the body's first paragraph; set apart as its own paragraph, as the page prints it."
+ },
+ {
+  "passage": "0066",
+  "find": "The first stanza spiritually explained. In an Obscure Night, With anxious love inflamed. O, happy lot!\n\nForth unobserved I went,\n\nMy house being now at rest.",
+  "replace": "The first stanza spiritually explained.\n\nIn an Obscure Night, With anxious love inflamed. O, happy lot! Forth unobserved I went, My house being now at rest.",
+  "why": "Lewis's chapter title, which the clean-up ran into the body's first paragraph; set apart as its own paragraph, as the page prints it. The stanza it explains follows as one paragraph."
+ },
+ {
+  "passage": "0111",
+  "find": "O happy lot!\n\nForth unobserved I went,\n\nMy house being now at rest.",
+  "replace": "O happy lot! Forth unobserved I went, My house being now at rest.",
+  "why": "A run of the poem's lines the clean-up broke into paragraphs at its lines; set as one paragraph, as the stanzas of the Argument are."
+ },
+ {
+  "passage": "0113",
+  "find": "O happy lot!\n\nIn darkness and concealment,\n\nMy house being now at rest.",
+  "replace": "O happy lot! In darkness and concealment, My house being now at rest.",
+  "why": "A run of the poem's lines the clean-up broke into paragraphs at its lines; set as one paragraph, as the stanzas of the Argument are."
+ },
+ {
+  "passage": "0157",
+  "continues": true,
+  "why": "Its first paragraph runs on from the passage before: the last line of the stanza Chapter XXV explains (\"Without other light or guide / Save that which in my heart was burning\")."
+ },
+ {
+  "passage": "0017",
+  "find": "among beginners,\n\nhowever well",
+  "replace": "among beginners, however well",
+  "why": "A paragraph the clean-up broke after its first line, which is set beside a large initial; joined as the page prints it."
+ },
+ {
+  "passage": "0003",
+  "find": "In an Obseure Night.",
+  "replace": "In an Obscure Night.",
+  "why": "\"Obscure\" misread as \"Obseure\"."
+ },
+ {
+  "passage": "0060",
+  "continues": true,
+  "why": "Its first paragraph runs on from the passage before: a paragraph the clean-up broke after its first line, which is set beside a large initial (\"enters not into / the union of love\")."
+ },
+ {
+  "passage": "0001",
+  "find": "line byline",
+  "replace": "line by line",
+  "why": "Words the OCR ran together; the page prints \"line by line\"."
+ },
+ {
+  "passage": "0001",
+  "find": "STANZAS.\n\nI In an Obscure Night,",
+  "replace": "STANZAS.\n\nI\n\nIn an Obscure Night,",
+  "why": "The stanza's numeral, read into its first line; set apart as the page prints it."
+ },
+ {
+  "passage": "0001",
+  "find": "\n\nII In darkness and obscurity,",
+  "replace": "\n\nII\n\nIn darkness and obscurity,",
+  "why": "The stanza's numeral, read into its first line; set apart as the page prints it."
+ },
+ {
+  "passage": "0001",
+  "find": "\n\nil In that happy night,",
+  "replace": "\n\nIII\n\nIn that happy night,",
+  "why": "The stanza's numeral misread (\"il\") and read into its first line; set apart as the page prints it."
+ },
+ {
+  "passage": "0001",
+  "find": "burning. That light guided me More surely than the noonday sun To the place where He was waiting Whom I knew well,",
+  "replace": "burning.\n\nIV\n\nThat light guided me More surely than the noonday sun To the place where He was waiting for me, Whom I knew well,",
+  "why": "Stanza IV, which opens p. 324, run into stanza III with its numeral lost, and the words \"for me\" lost; restored from the page."
+ },
+ {
+  "passage": "0001",
+  "find": "\n\nVv\n\n",
+  "replace": "\n\nV\n\n",
+  "why": "The stanza's numeral misread (\"Vv\")."
+ },
+ {
+  "passage": "0001",
+  "find": "lovely than the dawn O, night",
+  "replace": "lovely than the dawn; O, night",
+  "why": "A semicolon the OCR lost (p. 324)."
+ },
+ {
+  "passage": "0001",
+  "find": "\n\nVil\n\n",
+  "replace": "\n\nVII\n\n",
+  "why": "The stanza's numeral misread (\"Vil\")."
+ },
+ {
+  "passage": "0001",
+  "find": "\n\nVill\n\n",
+  "replace": "\n\nVIII\n\n",
+  "why": "The stanza's numeral misread (\"Vill\")."
+ },
+ {
+  "passage": "0001",
+  "find": "entering on the explanation of these stanzas\n\nthey are the song of the soul-in\n\nunion with God by love; after’passing\n\nA HEAVY CROSS AND A BRIGHT CROWN. 325,",
+  "replace": "Before entering on the explanation of these stanzas I must premise that they are the song of the soul in the State of Perfection, in union with God by love; after passing through",
+  "why": "The last lines of p. 324, whose left halves the OCR lost, and the running head of p. 325; restored from the page."
+ },
+ {
+  "passage": "0002",
+  "continues": true,
+  "why": "Its first paragraph runs on from the passage before (\"after passing through / those deep tribulations\")."
+ },
+ {
+  "passage": "0002",
+  "find": "BOOK Here the soul describes the way and manner of its depar-eee ture, as to all selfish and other affections, dying thereto and Night. to itself by real mortification, so that it may come to the sweet Itsdefni- and pleasing life of love in God. It went forth, from itself Boe and from all things, in an Obscure Night, by which is meant\n\npurgative contemplation—as I shall hereafter explain—which Meansot leads the soul to deny itself and all besides. This departure ‘sich of the soul was effected in the strength and fervour of love\n\nwith which the Bridegroom inspired it in the obscure con-Joyin _ templation for that end. The soul magnifies its own happi-having passed + -:;. through it. ness in having journeyed Godwards in that night so success-\n\nfully as to escape all hindrance on the part of its three enemies —the World, the Devil, and the Flesh—which are always found infesting this road; for the night of purgative contemplation had lulled to sleep and mortified, in the house of sensuality, all passions and desires, in their rebellious motions,",
+  "replace": "HERE the soul describes the way and manner of its departure, as to all selfish and other affections, dying thereto and to itself by real mortification, so that it may come to the sweet and pleasing life of love in God. It went forth, from itself and from all things, in an Obscure Night, by which is meant purgative contemplation—as I shall hereafter explain—which leads the soul to deny itself and all besides. This departure of the soul was effected in the strength and fervour of love with which the Bridegroom inspired it in the obscure contemplation for that end. The soul magnifies its own happiness in having journeyed Godwards in that night so successfully as to escape all hindrance on the part of its three enemies—the World, the Devil, and the Flesh—which are always found infesting this road; for the night of purgative contemplation had lulled to sleep and mortified, in the house of sensuality, all passions and desires, in their rebellious motions.",
+  "why": "The editors' side notes on p. 326 (\"Means of entering it\", \"Joy in having passed through it\"), which the clean-up read into the paragraph, and the paragraph broken at line ends; restored from the page."
+ },
+ {
+  "passage": "0094",
+  "find": "finds all\n\n* Job, xxx. 17. + Ib, xxx, 16, t Lam, iii. 17,\n\nVOL. I, D D the good",
+  "replace": "finds all the good",
+  "why": "The page-foot notes and the signature (\"VOL. I. D D\") of p. 401, read into a sentence; joined as the page prints it."
+ },
+ {
+  "passage": "0133",
+  "find": "that it\n\neo a ~~ ee ney ~ Ba aes = — 3 i\n\nLOVE ESTEEMS LABOUR AS NOTHING. 435",
+  "replace": "that it",
+  "why": "Specks at the foot of p. 434 and the running head of p. 435, read into the text; the sentence runs on in the next passage."
+ },
+ {
+  "passage": "0134",
+  "continues": true,
+  "why": "Its first paragraph runs on from the passage before (\"So anxious is the soul now that it / seeks the Beloved\")."
+ },
+ {
+  "passage": "0157",
+  "find": "that is done.\n\nEND OF THE OBSCURE NIGHT.\n\nLONDON PRINTED BY SPOTTISWOODE AND CO,\n\nNEW-STREET SQUARE",
+  "replace": "that is done.",
+  "why": "The treatise's closing line and the printer's colophon (p. 455), which are not the text (rule G)."
+ },
+ {
+  "passage": "0003",
+  "find": "better.understand",
+  "replace": "better understand",
+  "why": "Words the OCR ran together or split with a speck; the page prints \"better understand\"."
+ },
+ {
+  "passage": "0062",
+  "find": "an old,stain. For,as",
+  "replace": "an old, stain. For, as",
+  "why": "Words the OCR ran together or split with a speck; the page prints \"an old, stain. For, as\"."
+ },
+ {
+  "passage": "0081",
+  "find": "is to.be real",
+  "replace": "is to be real",
+  "why": "Words the OCR ran together or split with a speck; the page prints \"is to be real\"."
+ },
+ {
+  "passage": "0081",
+  "find": "its purgative -form",
+  "replace": "its purgative form",
+  "why": "Words the OCR ran together or split with a speck; the page prints \"its purgative form\"."
+ },
+ {
+  "passage": "0081",
+  "find": "course it.thinks",
+  "replace": "course it thinks",
+  "why": "Words the OCR ran together or split with a speck; the page prints \"course it thinks\"."
+ },
+ {
+  "passage": "0081",
+  "find": "of -God,",
+  "replace": "of God,",
+  "why": "Words the OCR ran together or split with a speck; the page prints \"of God,\"."
+ },
+ {
+  "passage": "0082",
+  "find": "still is tobe done",
+  "replace": "still is to be done",
+  "why": "Words the OCR ran together or split with a speck; the page prints \"still is to be done\"."
+ },
+ {
+  "passage": "0082",
+  "find": "he may besubdued",
+  "replace": "he may be subdued",
+  "why": "Words the OCR ran together or split with a speck; the page prints \"he may be subdued\"."
+ },
+ {
+  "passage": "0125",
+  "find": "spiritual it is,the more",
+  "replace": "spiritual it is, the more",
+  "why": "Words the OCR ran together or split with a speck; the page prints \"spiritual it is, the more\"."
+ },
+ {
+  "passage": "0133",
+  "find": "pleasure, nor.support",
+  "replace": "pleasure, nor support",
+  "why": "Words the OCR ran together or split with a speck; the page prints \"pleasure, nor support\"."
+ },
+ {
+  "passage": "0151",
+  "find": "that is,he apes",
+  "replace": "that is, he apes",
+  "why": "Words the OCR ran together or split with a speck; the page prints \"that is, he apes\"."
+ },
+ {
+  "passage": "0154",
+  "find": "to beso far apart",
+  "replace": "to be so far apart",
+  "why": "Words the OCR ran together or split with a speck; the page prints \"to be so far apart\"."
+ },
+ {
+  "passage": "0149",
+  "find": "and «sweetness",
+  "replace": "and sweetness",
+  "why": "Words the OCR ran together or split with a speck; the page prints \"and sweetness\"."
+ },
+ {
+  "passage": "0004",
+  "find": "Divine Offices. «©\n\n",
+  "replace": "Divine Offices.\n\n",
+  "why": "Specks read as \"«©\"."
+ },
+ {
+  "passage": "0004",
+  "find": "imperfections. PRIDE IN SPIRITUAL THINGS. ~ 329°\n\nCHAPTER II.",
+  "replace": "imperfections.\n\nCHAPTER II.",
+  "why": "The running head of p. 329, read into the text."
+ },
+ {
+  "passage": "0025",
+  "find": "the “many imperfections",
+  "replace": "the many imperfections",
+  "why": "A speck read as a quotation mark."
+ },
+ {
+  "passage": "0096",
+  "find": "€My entrails",
+  "replace": "‘My entrails",
+  "why": "An opening quotation mark misread as \"€\"."
+ },
+ {
+  "passage": "0096",
+  "find": "a good possession.”",
+  "replace": "a good possession.’",
+  "why": "A closing quotation mark misread as \"”\"; Lewis quotes with single marks."
+ },
+ {
+  "passage": "0096",
+  "find": "So is it” here",
+  "replace": "So is it here",
+  "why": "A speck read as a quotation mark."
+ },
+ {
+  "passage": "0149",
+  "find": "the bed of Solomon.. « because of fears in the night.’\"*",
+  "replace": "the bed of Solomon … because of fears in the night.’*",
+  "why": "Specks read as \".. «\" where the quotation leaves words out, as it does a line before (\"…\"), and a speck read as a quotation mark."
+ },
+ {
+  "passage": "0090",
+  "find": "and spiritual\n\nTHE OLD AND THE NEW. 3 399.",
+  "replace": "and spiritual",
+  "why": "The running head of p. 399, read into a sentence; it runs on in the next passage."
+ },
+ {
+  "passage": "0091",
+  "continues": true,
+  "why": "Its first paragraph runs on from the passage before (\"emptiness and spiritual / poverty\")."
+ },
+ {
+  "passage": "0006",
+  "find": "think them of the least",
+  "replace": "think them of the least importance.",
+  "why": "The last line(s) of p. 330, which the clean-up filed as a page-foot note because the page ends short; restored from the page."
+ },
+ {
+  "passage": "0139",
+  "find": "the subject more of this step",
+  "replace": "the subject there would still be more to say. For this reason, and because I intend to speak of it hereafter, I shall now say no more of this step",
+  "why": "The last line(s) of p. 439, which the clean-up filed as a page-foot note because the page ends short; restored from the page."
+ },
+ {
+  "passage": "0141",
+  "find": "inaccessible to the devil, because faith, for he said",
+  "replace": "inaccessible to the devil, because it is then most securely defended against him, its strongest and most cunning foe.\n\nS. Peter knew of no better defence against the devil than faith, for he said",
+  "why": "The last line(s) of p. 441, which the clean-up filed as a page-foot note because the page ends short; restored from the page. A new paragraph opens with \"S. Peter\"."
+ },
+ {
+  "passage": "0153",
+  "find": "hidden from God. The reason",
+  "replace": "hidden from the enemy, it receives, at such times, the spiritual graces of God. The reason",
+  "why": "The last line(s) of p. 450, which the clean-up filed as a page-foot note because the page ends short; restored from the page."
+ },
+ {
+  "passage": "0052",
+  "find": "former chapter,*",
+  "replace": "a former chapter,*",
+  "why": "The first word of p. 366 (\"a\"), which the clean-up took for a side-note speck; the page prints \"a former chapter\"."
+ },
+ {
+  "passage": "0052",
+  "continues": true,
+  "why": "Its first paragraph runs on from the passage before (\"have been discussed in / a former chapter\")."
+ },
+ {
+  "passage": "0056",
+  "find": "purgation of the senses,",
+  "replace": "purgation of the senses.",
+  "why": "A full stop read as a comma at the end of a paragraph; the page (p. 370) prints \"senses.\"."
+ },
+ {
+  "passage": "0059",
+  "find": "in the ways of the world,\n\nFrom other souls",
+  "replace": "in the ways of the world.\n\nFrom other souls",
+  "why": "A full stop read as a comma at the end of a paragraph; the page (p. 372) prints \"world.\"."
+ },
+ {
+  "passage": "0099",
+  "find": "in anything whatever,",
+  "replace": "in anything whatever.",
+  "why": "A full stop read as a comma at the end of a paragraph; the page (p. 406) prints \"whatever.\"."
+ },
+ {
+  "passage": "0100",
+  "find": "the work-of God",
+  "replace": "the work of God",
+  "why": "A speck read as a hyphen (p. 406)."
+ },
+ {
+  "passage": "0050",
+  "find": "his own wretchedness,\n\nIn this state",
+  "replace": "his own wretchedness.\n\nIn this state",
+  "why": "A full stop read as a comma at the end of a paragraph."
+ },
+ {
+  "passage": "0015",
+  "find": "them. But\n\nVOL. I. Z when this",
+  "replace": "them. But when this",
+  "why": "The signature at the foot of p. 337 (\"VOL. I. Z\"), read into a sentence the clean-up broke; joined as the page prints it."
+ },
+ {
+  "passage": "0017",
+  "find": "to be found in\n\nspiritual exercises.",
+  "replace": "to be found in spiritual exercises.",
+  "why": "A sentence the clean-up broke at a line end; joined."
+ },
+ {
+  "passage": "0038",
+  "find": "the spirit of love,\n\nwhich this obscure",
+  "replace": "the spirit of love, which this obscure",
+  "why": "A sentence the clean-up broke at a line end; joined."
+ },
+ {
+  "passage": "0074",
+  "find": "* Ps, xvii. 5, 6, 7. + Ib. Ixxxvii. 6, 7, 8. t Ib. 9. see God",
+  "replace": "see God",
+  "why": "The page-foot notes of p. 385, read into the text; the sentence runs on from the passage before."
+ },
+ {
+  "passage": "0074",
+  "continues": true,
+  "why": "Its first paragraph runs on from the passage before (\"the purgation of the soul that it may / see God\")."
+ },
+ {
+  "passage": "0077",
+  "find": "So many and so great\n\nANGUISH OF THE SHADOW OF DEATH. 389.\n\nare the torments",
+  "replace": "So many and so great are the torments",
+  "why": "The running head of p. 389, read into a sentence; joined as the page prints it."
+ },
+ {
+  "passage": "0133",
+  "find": "* Cant. v. 8. God for God’s sake",
+  "replace": "God for God’s sake",
+  "why": "A page-foot note (\"Cant. v. 8\") read into the text; the sentence runs on from the passage before."
+ },
+ {
+  "passage": "0133",
+  "continues": true,
+  "why": "Its first paragraph runs on from the passage before (\"all things whatsoever that are not / God for God’s sake\")."
+ },
+ {
+  "passage": "0140",
+  "find": "by participation, God. -\n\n",
+  "replace": "by participation, God.\n\n",
+  "why": "A speck read as a hyphen."
+ },
+ {
+  "passage": "0157",
+  "find": "seeing nothing, God from drawing near Saat o Him, aids els, advances\n\nfreely",
+  "replace": "seeing nothing, and unable to see, is not detained by anything which is not God from drawing near unto Him, and, therefore, advances freely",
+  "why": "The first lines of p. 455, which the OCR garbled (\"Saat o Him, aids els\") and broke; restored from the page."
+ }
+]
