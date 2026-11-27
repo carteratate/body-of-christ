@@ -458,5 +458,107 @@
   "find": "seeing nothing, God from drawing near Saat o Him, aids els, advances\n\nfreely",
   "replace": "seeing nothing, and unable to see, is not detained by anything which is not God from drawing near unto Him, and, therefore, advances freely",
   "why": "The first lines of p. 455, which the OCR garbled (\"Saat o Him, aids els\") and broke; restored from the page."
+ },
+ {
+  "passage": "0053",
+  "find": "many i ‘ ‘. virtues",
+  "replace": "many virtues",
+  "why": "Specks the OCR read as marks or letters; the page prints \"many virtues\"."
+ },
+ {
+  "passage": "0077",
+  "find": "furnished ‘by the Holy",
+  "replace": "furnished by the Holy",
+  "why": "Specks the OCR read as marks or letters; the page prints \"furnished by the Holy\"."
+ },
+ {
+  "passage": "0133",
+  "find": "my-~ soul",
+  "replace": "my soul",
+  "why": "Specks the OCR read as marks or letters; the page prints \"my soul\"."
+ },
+ {
+  "passage": "0149",
+  "find": "most, hidden communications",
+  "replace": "most hidden communications",
+  "why": "Specks the OCR read as marks or letters; the page prints \"most hidden communications\"."
+ },
+ {
+  "passage": "0149",
+  "find": "merely. from observing",
+  "replace": "merely from observing",
+  "why": "Specks the OCR read as marks or letters; the page prints \"merely from observing\"."
+ },
+ {
+  "passage": "0149",
+  "find": "spiritual part, of the soul",
+  "replace": "spiritual part of the soul",
+  "why": "Specks the OCR read as marks or letters; the page prints \"spiritual part of the soul\"."
+ },
+ {
+  "passage": "0149",
+  "find": "experiencing-the truth",
+  "replace": "experiencing the truth",
+  "why": "Specks the OCR read as marks or letters; the page prints \"experiencing the truth\"."
+ },
+ {
+  "passage": "0149",
+  "find": "tormented. without.",
+  "replace": "tormented without.",
+  "why": "Specks the OCR read as marks or letters; the page prints \"tormented without.\"."
+ },
+ {
+  "passage": "0030",
+  "find": "bodily-indisposition",
+  "replace": "bodily indisposition",
+  "why": "Specks the OCR read as marks or letters; the page prints \"bodily indisposition\"."
+ },
+ {
+  "passage": "0005",
+  "find": "Wuen beginners become aware o",
+  "replace": "When beginners become aware o",
+  "why": "The first word, set in small capitals, misread by the OCR; the page prints \"When\"."
+ },
+ {
+  "passage": "0062",
+  "find": "Proricrents labour under two kinds o",
+  "replace": "Proficients labour under two kinds o",
+  "why": "The first word, set in small capitals, misread by the OCR; the page prints \"Proficients\"."
+ },
+ {
+  "passage": "0068",
+  "find": "Tus Obscure Night is a certa",
+  "replace": "This Obscure Night is a certa",
+  "why": "The first word, set in small capitals, misread by the OCR; the page prints \"This\"."
+ },
+ {
+  "passage": "0077",
+  "find": "Tue afflictions of the will,",
+  "replace": "The afflictions of the will,",
+  "why": "The first word, set in small capitals, misread by the OCR; the page prints \"The\"."
+ },
+ {
+  "passage": "0084",
+  "find": "ANoTHER source of affliction and",
+  "replace": "Another source of affliction and",
+  "why": "The first word, set in small capitals, misread by the OCR; the page prints \"Another\"."
+ },
+ {
+  "passage": "0106",
+  "find": "Tus fire of love throws some",
+  "replace": "This fire of love throws some",
+  "why": "The first word, set in small capitals, misread by the OCR; the page (p. 412) prints \"This\"."
+ },
+ {
+  "passage": "0140",
+  "find": "HAvine now explained why contem",
+  "replace": "Having now explained why contem",
+  "why": "The first word, set in small capitals, misread by the OCR; the page prints \"Having\"."
+ },
+ {
+  "passage": "0154",
+  "find": "Tus is as much as saying, My",
+  "replace": "This is as much as saying, My",
+  "why": "The first word, set in small capitals, misread by the OCR; the page prints \"This\"."
  }
 ]
