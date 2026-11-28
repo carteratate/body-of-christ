@@ -774,6 +774,21 @@
    "covered_chars": 1295490,
    "pct": 99.29
   },
+  "church-fathers/npnf210.xml": {
+   "body_chars": 1810208,
+   "covered_chars": 1810208,
+   "pct": 100.0
+  },
+  "church-fathers/npnf212.xml": {
+   "body_chars": 1928272,
+   "covered_chars": 1913915,
+   "pct": 99.26
+  },
+  "church-fathers/npnf213.xml": {
+   "body_chars": 490720,
+   "covered_chars": 486796,
+   "pct": 99.2
+  },
   "church-fathers/on-the-holy-trinity.xml": {
    "body_chars": 2211805,
    "covered_chars": 2170350,
@@ -1144,6 +1159,11 @@
    "covered_chars": 186228,
    "pct": 100.0
   },
+  "medieval/../theologians/chesterton-everlasting.xml": {
+   "body_chars": 583290,
+   "covered_chars": 582721,
+   "pct": 99.9
+  },
   "medieval/../theologians/desales-devout_life.xml": {
    "body_chars": 435448,
    "covered_chars": 435398,
@@ -1177,6 +1197,11 @@
   "medieval/../theologians/julian-revelations.xml": {
    "body_chars": 264660,
    "covered_chars": 264660,
+   "pct": 100.0
+  },
+  "medieval/../theologians/pascal-pensees.xml": {
+   "body_chars": 498724,
+   "covered_chars": 498724,
    "pct": 100.0
   },
   "medieval/../theologians/pg13871.txt": {
@@ -1588,16 +1613,6 @@
    "body_chars": 14059391,
    "covered_chars": 14048828,
    "pct": 99.92
-  },
-  "medieval/../theologians/chesterton-everlasting.xml": {
-   "body_chars": 583290,
-   "covered_chars": 582721,
-   "pct": 99.9
-  },
-  "medieval/../theologians/pascal-pensees.xml": {
-   "body_chars": 498724,
-   "covered_chars": 498724,
-   "pct": 100.0
   }
  },
  "documents": {
