@@ -50,6 +50,36 @@
   "sha1": "bbcf3d3c098a221099e1de6664c238afb0bc0157"
  },
  {
+  "document_id": "2583e66d-ac6f-5f38-be93-7ea4fe30dc1f",
+  "anchor": "norms-for-proceeding-in-the-discernment-of-alleged-supernatural-phenomena/13",
+  "collection": "roman-curia",
+  "title": "Norms for Proceeding in the Discernment of Alleged Supernatural Phenomena",
+  "language": "la",
+  "words": 37,
+  "starts": "st gemma galgani pius xi feliciter",
+  "sha1": "3d6e269a72d1df2182c25f85e2d7208cae3bd9b6"
+ },
+ {
+  "document_id": "2583e66d-ac6f-5f38-be93-7ea4fe30dc1f",
+  "anchor": "norms-for-proceeding-in-the-discernment-of-alleged-supernatural-phenomena/sec-0/part-4",
+  "collection": "roman-curia",
+  "title": "Norms for Proceeding in the Discernment of Alleged Supernatural Phenomena",
+  "language": "fr",
+  "words": 11,
+  "starts": "les fidèles sont fondés à la",
+  "sha1": "441a4d3cf7d8996e3b3592d6f96283ba7a27a87a"
+ },
+ {
+  "document_id": "2583e66d-ac6f-5f38-be93-7ea4fe30dc1f",
+  "anchor": "norms-for-proceeding-in-the-discernment-of-alleged-supernatural-phenomena/sec-3/part-12",
+  "collection": "roman-curia",
+  "title": "Norms for Proceeding in the Discernment of Alleged Supernatural Phenomena",
+  "language": "la",
+  "words": 16,
+  "starts": "nihil obstat prae oculis habeatur curatur",
+  "sha1": "782cd78e7acfdd0adfe90d2d2f7906114919c6cb"
+ },
+ {
   "document_id": "26061458-4ab7-54ae-822c-2fcb9e434591",
   "anchor": "sacramentum-caritatis/15",
   "collection": "apostolic-exhortations",
@@ -640,6 +670,36 @@
   "sha1": "1c87eba77e9624225a10bd6e12f298871eeb3674"
  },
  {
+  "document_id": "3accd4fa-5d35-53be-8436-a4f13c99321b",
+  "anchor": "responses-to-cardinal-duka-on-the-eucharist-for-the-divorced-in-a-new-union/4",
+  "collection": "roman-curia",
+  "title": "Responses to Cardinal Duka on the Eucharist for the Divorced in a New Union",
+  "language": "it",
+  "words": 14,
+  "starts": "document criterios básicos para la aplicación",
+  "sha1": "3a20f6f7c8874f520cf332da5445052b7c10d9d5"
+ },
+ {
+  "document_id": "3accd4fa-5d35-53be-8436-a4f13c99321b",
+  "anchor": "responses-to-cardinal-duka-on-the-eucharist-for-the-divorced-in-a-new-union/4",
+  "collection": "roman-curia",
+  "title": "Responses to Cardinal Duka on the Eucharist for the Divorced in a New Union",
+  "language": "fr",
+  "words": 19,
+  "starts": "los sacramentos sino de un proceso",
+  "sha1": "9a95d970db03b8c7a4a01863d8f085f288fe99ce"
+ },
+ {
+  "document_id": "3fba95bb-f1a7-50e2-a5ac-8320cad6f428",
+  "anchor": "responses-to-some-questions-regarding-certain-aspects-of-the-doctrine-on-the-church/sec-1/part-1",
+  "collection": "roman-curia",
+  "title": "Responses to Some Questions Regarding Certain Aspects of the Doctrine on the Church",
+  "language": "la",
+  "words": 5,
+  "starts": "encyclical letter ut unum sint",
+  "sha1": "b8fc4a73b652914cc48908505a3e1a32404b296b"
+ },
+ {
   "document_id": "433cf2af-194e-549f-b45d-85562d5b8b19",
   "anchor": "pastores-gregis/1",
   "collection": "apostolic-exhortations",
@@ -1060,6 +1120,16 @@
   "sha1": "865da599b0119d9a28abbaea2aa0e17f8ea7c205"
  },
  {
+  "document_id": "946ade7c-cec3-58b9-9c11-a7fa89fe0c58",
+  "anchor": "doctrinal-commentary-on-the-concluding-formula-of-the-professio-fidei/10",
+  "collection": "roman-curia",
+  "title": "Doctrinal Commentary on the Concluding Formula of the Professio Fidei",
+  "language": "la",
+  "words": 5,
+  "starts": "therefore tuto doceri non potest",
+  "sha1": "fc999ea4b56e5dfac7a1d5dfb337a462b204b045"
+ },
+ {
   "document_id": "9679c400-d314-5394-b916-f6fc27b50104",
   "anchor": "ccc/1384",
   "collection": "catechism",
@@ -1148,6 +1218,16 @@
   "words": 23,
   "starts": "mere nothing quid enim prodest homini",
   "sha1": "fdad7b3fb1d72f82cfbf9d89d0863405d9604740"
+ },
+ {
+  "document_id": "ac631895-7788-51bb-ad62-8dc1992a7895",
+  "anchor": "iuvenescit-ecclesia/21",
+  "collection": "roman-curia",
+  "title": "Iuvenescit Ecclesia",
+  "language": "la",
+  "words": 7,
+  "starts": "peter communion cum petro et sub",
+  "sha1": "7b00bc460609cb0cbbafd2c69d5ec25022a48949"
  },
  {
   "document_id": "aff19604-39c5-5a31-abfa-05b01e21495c",
@@ -1448,5 +1528,15 @@
   "words": 14,
   "starts": "c’est la confiance et rien que",
   "sha1": "d4de2676b09bd7504277f9dc1645541ed85e0bdb"
+ },
+ {
+  "document_id": "fb73c774-c012-5763-a308-d829820992e5",
+  "anchor": "dignitas-infinita/39",
+  "collection": "roman-curia",
+  "title": "Dignitas Infinita",
+  "language": "it",
+  "words": 20,
+  "starts": "pope st paul vi jamais plus",
+  "sha1": "d66700bc09af4379ef8dfd8f8d98012f771b2152"
  }
 ]
