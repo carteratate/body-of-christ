@@ -770,7 +770,7 @@ def test_pensees_are_the_fourteen_sections_with_brunschvicgs_numbers():
     # Four notes the file cites wrongly ("Ps. 167:20.", "Rom. 12:2", "Matt. 18:2.",
     # "John 5:7.").
     assert {"Ps. 147:20.", "Rom. 12:21.", "John 18:4.", "1 John 5:8."} <= set(refs)
-    assert not {"Ps. 167:20.", "Matt. 18:2.", "John 5:7."} & set(refs)
+    assert not {"Ps. 167:20.", "Rom. 12:2.", "Matt. 18:2.", "John 5:7."} & set(refs)
     assert text.count("II Macc.") == 3 and "Ii Macc" not in text
     assert not text.rstrip().endswith("END")                   # the printer's "THE END"
     assert (doc.year, doc.translation, doc.notes) == (1662, "W. F. Trotter (1910)",
