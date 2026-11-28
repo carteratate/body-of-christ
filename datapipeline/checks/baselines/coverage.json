@@ -1511,8 +1511,8 @@
   },
   "roman-curia/redemptionis-sacramentum.html": {
    "body_chars": 104547,
-   "covered_chars": 94984,
-   "pct": 90.85
+   "covered_chars": 94547,
+   "pct": 90.43
   },
   "roman-curia/response-on-the-validity-of-baptism-conferred-by-the-church-of-jesus-christ-of-latter-day-saints.html": {
    "body_chars": 610,
@@ -4216,8 +4216,8 @@
    "collection": "roman-curia",
    "source_file": "redemptionis-sacramentum.html",
    "body_chars": 104547,
-   "covered_chars": 94984,
-   "pct": 90.85
+   "covered_chars": 94547,
+   "pct": 90.43
   }
  }
 }

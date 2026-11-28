@@ -230,7 +230,7 @@
  },
  "coverage.roman-curia.redemptionis-sacramentum.html": {
   "fixed_by": "5.3b",
-  "description": "90.85% covered: the page's subtitle and its contents list (\"1. The Diocesan Bishop, High Priest of his Flock [19-25] ...\"), which the build leaves out; every numbered paragraph, [1.] to [186.], is built"
+  "description": "90.43% covered: the page's subtitle and its contents list (\"1. The Diocesan Bishop, High Priest of his Flock [19-25] ...\"), which the build leaves out, and [1.], which the check cannot match because its Preamble heading is printed between the number and the sentence; every numbered paragraph, [1.] to [186.], is built"
  },
  "health.R12_note_caller:roman-curia/078efd37-bdf3-5fc2-a605-6069671b61bb": {
   "fixed_by": "5.3b",
