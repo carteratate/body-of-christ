@@ -1,7 +1,8 @@
 """5.6b's theologians and spiritual writers (issue #207), from CCEL ThML: Teresa of Avila,
 Francis de Sales, Julian of Norwich, Thérèse of Lisieux and Ignatius of Loyola; and from
 Project Gutenberg text, Alphonsus Liguori and Brother Lawrence; the Cloud of Unknowing and
-Walter Hilton from CCEL ThML."""
+Walter Hilton from CCEL ThML; and from Project Gutenberg text, Caussade, Francis de Sales's
+Maxims and Chesterton's St. Francis and Conversion."""
 import os, sys
 os.environ.setdefault("DATABASE_URL", "postgresql://test:test@localhost/test")
 os.environ.setdefault("OPENAI_API_KEY", "sk-test")
@@ -52,8 +53,12 @@ def _labels(doc) -> list[str]:
 
 def test_the_documents_under_the_collection_key():
     docs = _built()
-    assert sorted(docs) == ["Introduction to the Devout Life", "Revelations of Divine Love",
-                            "The Autobiography of St. Ignatius", "The Cloud of Unknowing",
+    assert sorted(docs) == ["Abandonment, or Absolute Surrender to Divine Providence",
+                            "Introduction to the Devout Life",
+                            "Maxims and Counsels of St. Francis de Sales",
+                            "Revelations of Divine Love", "St. Francis of Assisi",
+                            "The Autobiography of St. Ignatius",
+                            "The Catholic Church and Conversion", "The Cloud of Unknowing",
                             "The Glories of Mary",
                             "The Interior Castle", "The Life of St. Teresa of Jesus",
                             "The Practice of the Presence of God",
@@ -66,7 +71,8 @@ def test_the_documents_under_the_collection_key():
         assert d.author in ("Teresa of Avila", "Francis de Sales", "Julian of Norwich",
                             "Thérèse of Lisieux", "Ignatius of Loyola",
                             "Alphonsus Liguori", "Brother Lawrence", "Anonymous",
-                            "Walter Hilton")
+                            "Walter Hilton", "Jean-Pierre de Caussade",
+                            "G. K. Chesterton")
         # The source key is the file's path under sources/.
         assert "../" + d.metadata["source_key"] == d.metadata["source_file"]
     assert (_castle().year, _life().year) == (1577, 1565)
@@ -735,3 +741,164 @@ def test_treatise_is_its_sixteen_chapters():
     assert "Dear Brother in Christ, —There be in the" in first.content
     assert "Written by WALTER HILTON" not in _text(doc)
     assert _text(doc).rstrip().endswith("Amen.")                  # "FINIS." is the printer's
+
+
+# --------------------------------------------------------------------------- Caussade, de Sales, Chesterton
+
+def _abandonment():
+    return _built()["Abandonment, or Absolute Surrender to Divine Providence"]
+
+
+def _maxims():
+    return _built()["Maxims and Counsels of St. Francis de Sales"]
+
+
+def _st_francis():
+    return _built()["St. Francis of Assisi"]
+
+
+def _conversion():
+    return _built()["The Catholic Church and Conversion"]
+
+
+def test_text_apparatus_ranges_run_to_the_end_and_in_order():
+    texts = ["Title", "Preface", "Book First.", "a", "b", "APPENDIX.", "Bossuet", "Book First."]
+    T.TEXT_APPARATUS["test.txt"] = ((None, "Book First."), ("APPENDIX.", None))
+    try:
+        assert T.text_apparatus("test.txt", texts) == {0, 1, 5, 6, 7}
+    finally:
+        del T.TEXT_APPARATUS["test.txt"]
+
+
+def test_abandonment_is_ramieres_three_books_with_their_printed_headings():
+    doc = _abandonment()
+    labels = _labels(doc)
+    assert len(labels) == 33
+    assert labels[0] == ("Book I · Chapter I. The Sanctity of the Righteous of the Old Law, "
+                         "and of Joseph and of Mary herself, consisted in Fidelity to the "
+                         "Order of God")
+    assert labels[9].startswith("Book II · Chapter I. The Divine Action is everywhere")
+    assert labels[-1] == ("Book III · Chapter XII. God assures to Faithful Souls a Glorious "
+                          "Victory over the Powers of Earth and Hell")
+    first = doc.passages[0]
+    assert _heads(first) == [
+        ("Book First.", 1, False),
+        ("The Nature and Excellence of the Virtue of Holy Abandonment.", 1, False),
+        ("CHAPTER I.", 1, False),
+        ("The Sanctity of the Righteous of the Old Law, and of Joseph and of Mary herself, "
+         "consisted in Fidelity to the Order of God.", 1, True)]
+    # A title the label clips stays whole in the text.
+    long = next(p for p in doc.passages if p.chapter_label.startswith("Book II · Chapter IV."))
+    assert long.content.startswith("CHAPTER IV.\n\nGod reveals Himself to us as Mysteriously, "
+                                   "as Adorably, and with as much Reality in the most "
+                                   "Ordinary Events as in the great Events of History and "
+                                   "the Holy Scriptures.\n\n")
+    text = _text(doc)
+    for gone in ("FATHER CAUSSADE’S DOCTRINE", "H. RAMIÈRE, S.J.", "Imprimatur", "CONTENTS",
+                 "It would be a gross misapprehension", "[1]", "APPENDIX", "BY BOSSUET",
+                 "Peace of Heart", "Transcriber"):
+        assert gone not in text
+    # Ramière's note, at its caller, is counted (rule G).
+    assert sum(p.metadata.get("editor_note_count", 0) for p in doc.passages) == 1
+    assert "masters in the spiritual life.\n\nThis is the spirituality of all ages" in text
+    assert text.rstrip().endswith("the divine action builds the heavenly Jerusalem.")
+    assert (doc.year, doc.translation, doc.notes) == (1751, T.MCMAHON_1887,
+                                                      T.ABANDONMENT_NOTE)
+    assert doc.metadata["gutenberg_ebook"] == 52057
+
+
+def _paras(*texts):
+    from xml.etree.ElementTree import Element
+    out = []
+    for k, text in enumerate(texts, 1):
+        p = Element("p", {"id": f"p{k}"})
+        p.text = text
+        out.append(p)
+    return out
+
+
+def test_a_note_under_its_caller_goes_back_to_it():
+    paras = _paras("Text.[1]", "[1] The editor's note.", "More text.")
+    assert T._notes_in_place(paras, set()) == {1}
+    note = paras[0].find("note")
+    assert (paras[0].text, note.get("n"), note.text, note.tail) == (
+        "Text.", "1", "The editor's note.", "")
+    # A note with no caller above it is refused, and the apparatus is left alone.
+    with pytest.raises(ValueError, match="not under its caller"):
+        T._notes_in_place(_paras("Text.[1]", "[1] A note.", "[2] Another."), set())
+    assert T._notes_in_place(_paras("Text.[1]", "[1] A note.", "[2] Another."), {2}) == {1}
+    # The checks' extractor reads Caussade's note as a note, its caller out of the text.
+    from checks import source_text
+    path = os.path.join(T._SRC, "pg52057.txt")
+    units = source_text.gutenberg_units(path, "../theologians/pg52057.txt")
+    notes = [u for u in units if u.region == "note"]
+    assert [u.text[:30] for u in notes] == ["[1] It would be a gross misapp"]
+    assert not any("[1]" in u.text for u in units if u.region == "body")
+
+
+def test_maxims_are_the_401_numbered_maxims():
+    doc = _maxims()
+    assert _labels(doc) == ["Maxims and Counsels"]
+    marks = [(t, lvl) for p in doc.passages for t, lvl, _ in _heads(p)]
+    assert [t for t, _ in marks] == [f"{n}." for n in range(1, 402)]
+    assert {lvl for _, lvl in marks} == {2}
+    text = _text(doc)
+    assert text.startswith("1.\n\nKeep yourself faithfully in the presence of God;")
+    assert text.rstrip().endswith("as your Heavenly Father is perfect.”")
+    for gone in ("PIOUS SOUL", "carefully gleaned", "Imprimatur", "LIVE JESUS",
+                 "God be Praised", "M. H. Gill", "Transcriber", "="):
+        assert gone not in text
+    assert (doc.year, doc.translation) == (1622, T.MCMAHON_1884)
+
+
+def test_st_francis_is_chestertons_ten_chapters():
+    doc = _st_francis()
+    labels = _labels(doc)
+    assert labels == ["Chapter I. The Problem of St. Francis",
+                      "Chapter II. The World St. Francis Found",
+                      "Chapter III. Francis the Fighter", "Chapter IV. Francis the Builder",
+                      "Chapter V. Le Jongleur de Dieu", "Chapter VI. The Little Poor Man",
+                      "Chapter VII. The Three Orders", "Chapter VIII. The Mirror of Christ",
+                      "Chapter IX. Miracles and Death",
+                      "Chapter X. The Testament of St. Francis"]
+    assert _heads(doc.passages[0]) == [("Chapter I The Problem of St. Francis", 1, True)]
+    text = _text(doc)
+    for gone in ("Transcriber", "HODDER AND STOUGHTON", "PEOPLE'S LIBRARY", "General Preface",
+                 "ATOMS AND ELECTRONS", "THE WORLD ST. FRANCIS FOUND"):
+        assert gone not in text
+    assert text.rstrip().endswith("this brief candle burnt out so quickly before his shrine.")
+    assert (doc.year, doc.translation) == (1923, None)
+
+
+def test_conversion_is_its_six_chapters_without_the_series_matter():
+    doc = _conversion()
+    labels = _labels(doc)
+    assert labels == ["Chapter I. Introductory: A New Religion", "Chapter II. The Obvious Blunders",
+                      "Chapter III. The Real Obstacles", "Chapter IV. The World Inside Out",
+                      "Chapter V. The Exception Proves the Rule",
+                      "Chapter VI. A Note on Present Prospects"]
+    assert _heads(doc.passages[0]) == [("CHAPTER I", 1, False),
+                                       ("INTRODUCTORY: A NEW RELIGION", 1, True)]
+    text = _text(doc)
+    # Belloc's note as the series' editor, the half-title pages and the repeated title.
+    for gone in ("CALVERT SERIES", "EDITOR’S NOTE", "born into the Faith", "Human Spirit",
+                 "THE CATHOLIC CHURCH AND CONVERSION", "-----", "Transcriber"):
+        assert gone not in text
+    for title in ("THE OBVIOUS BLUNDERS", "A NOTE ON PRESENT PROSPECTS"):
+        assert text.count(title) == 1                 # under the chapter's number only
+    assert text.rstrip().endswith("with the great dome over all.")
+    assert (doc.year, doc.translation) == (1926, None)
+
+
+def test_chestertons_english_originals_name_no_translator():
+    import card_notes
+    import document_facts
+    assert {_st_francis().id, _conversion().id} <= card_notes.WRITTEN_IN_ENGLISH
+    for doc in (_st_francis(), _conversion()):
+        assert document_facts.card_translator(
+            {"document_id": doc.id, "translation": "",
+             "source_credit": "Sourced via Project Gutenberg"}) == ""
+    # Any other document with no translation still names none and is refused.
+    assert document_facts.card_translator(
+        {"document_id": "x", "translation": "",
+         "source_credit": "Sourced via Project Gutenberg"}) is None

@@ -83,12 +83,12 @@ def read_root(path: str, notes_heading: str | None) -> Element:
         # A paragraph set in italics throughout (a discourse's argument, a prayer's
         # subtitle) carries the class `italic`.
         p = Element("p", {"id": f"p{k}", **({"class": "italic"} if italic else {})})
-        _fill(p, para, notes)
+        fill(p, para, notes)
         div.append(p)
     return root
 
 
-def _fill(p: Element, text: str, notes: dict[str, str]) -> None:
+def fill(p: Element, text: str, notes: dict[str, str]) -> None:
     """Set the paragraph's text with each called note as a `<note>` at its caller."""
     last = None
     pos = 0

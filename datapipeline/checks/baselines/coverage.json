@@ -7,7 +7,7 @@
   "church-fathers": "worktree-bridge-cse_01MzvQViEs9wBfe6rarDy8XB 7e34df7",
   "councils": "feat/1.2b-trent-waterworth 656e43a",
   "encyclicals": "worktree-bridge-cse_01A8fdmje4m5ou3yKwMSugB5 aee69b1",
-  "medieval": "feat/5.6b-cloud-hilton 28a96abe",
+  "medieval": "feat/5.6b-caussade-chesterton 288a4153",
   "papal-documents": "feat/203-papal-universal-law e5c9867",
   "summa": "feat/1.7-summa-adapter 74b5329",
   "church-law": "feat/203-papal-universal-law e5c9867",
@@ -1588,6 +1588,26 @@
    "body_chars": 14059391,
    "covered_chars": 14048828,
    "pct": 99.92
+  },
+  "medieval/../theologians/pg52057.txt": {
+   "body_chars": 133099,
+   "covered_chars": 133099,
+   "pct": 100.0
+  },
+  "medieval/../theologians/pg63084.txt": {
+   "body_chars": 239025,
+   "covered_chars": 239025,
+   "pct": 100.0
+  },
+  "medieval/../theologians/pg73661.txt": {
+   "body_chars": 87419,
+   "covered_chars": 87419,
+   "pct": 100.0
+  },
+  "medieval/../theologians/pg76305.txt": {
+   "body_chars": 128200,
+   "covered_chars": 128200,
+   "pct": 100.0
   }
  },
  "documents": {
@@ -4194,6 +4214,34 @@
    "body_chars": 76095,
    "covered_chars": 76007,
    "pct": 99.88
+  },
+  "17a1609e-209e-5663-9504-a61e7ff6cf0f": {
+   "collection": "medieval",
+   "source_file": "../theologians/pg52057.txt",
+   "body_chars": 133099,
+   "covered_chars": 133099,
+   "pct": 100.0
+  },
+  "3cb6177d-715c-5c20-ba08-327bd8f9125f": {
+   "collection": "medieval",
+   "source_file": "../theologians/pg63084.txt",
+   "body_chars": 239025,
+   "covered_chars": 239025,
+   "pct": 100.0
+  },
+  "aa025880-d498-584b-9a94-3dcc53266306": {
+   "collection": "medieval",
+   "source_file": "../theologians/pg76305.txt",
+   "body_chars": 128200,
+   "covered_chars": 128200,
+   "pct": 100.0
+  },
+  "cd9dd037-2b65-59a1-b4a8-50eca97acd55": {
+   "collection": "medieval",
+   "source_file": "../theologians/pg73661.txt",
+   "body_chars": 87419,
+   "covered_chars": 87419,
+   "pct": 100.0
   }
  }
 }

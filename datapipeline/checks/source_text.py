@@ -360,7 +360,8 @@ def thml_units(path: str, source_file: str | None = None) -> list[SourceUnit]:
 
 def gutenberg_units(path: str, source_file: str) -> list[SourceUnit]:
     """A Project Gutenberg text (5.6b, `ingest.gutenberg_text`). Body is its paragraphs
-    between the START and END lines, before its notes heading; each note is "note". A
+    between the START and END lines, before its notes heading; each note (and a note
+    printed under its caller's paragraph, `ingest.theologians.NOTES_IN_PLACE`) is "note". A
     paragraph in capitals throughout is "heading"; the edition's front matter and
     contents (`ingest.theologians.TEXT_APPARATUS`) are "apparatus"; a paragraph mostly in
     another language is "withheld". unit_id is the paragraph's number (`p<k>`)."""
@@ -374,10 +375,16 @@ def gutenberg_units(path: str, source_file: str) -> list[SourceUnit]:
     texts = [gutenberg_text.CALLER.sub(
         lambda m: "" if m.group(1) in notes else m.group(), t) for t, _ in paras]
     apparatus = theologians.text_apparatus(name, texts)
+    # A note printed under its caller's paragraph (`theologians.NOTES_IN_PLACE`).
+    in_place = (theologians.in_place_notes(texts, apparatus)
+                if name in theologians.NOTES_IN_PLACE else {})
+    for k, n in in_place.items():
+        texts[k - 1] = texts[k - 1].replace(f"[{n}]", "")
     units = []
     for k, text in enumerate(texts):
         letters = [c for c in text if c.isalpha()]
         region = ("apparatus" if k in apparatus
+                  else "note" if k in in_place
                   else "heading" if letters and all(c.isupper() for c in letters)
                   else "withheld" if mostly_foreign(text) else "body")
         units.append(SourceUnit(source_file, f"p{k + 1}", text, region))

@@ -63,6 +63,10 @@ IGNATIUS_NOTE = ("Ignatius dictated it to Luis Gonçalves da Câmara, whose pref
                  "opens it.")
 THERESE_NOTE = ("Its Counsels and Reminiscences are her sayings as her novices recorded "
                 "them.")
+ABANDONMENT_NOTE = ("In Henri Ramière's revised edition, which arranged the treatise "
+                    "into books and chapters and gave them their titles.")
+MCMAHON_1884 = "Ella McMahon (1884)"
+MCMAHON_1887 = "Ella McMahon (1887)"
 LIFE_NOTE = ("Teresa's chapter headings, left out of the original translation, follow "
              "Benedict Zimmerman's 1904 edition.")
 
@@ -74,7 +78,8 @@ class ThmlWork:
     title: str
     author: str
     year: int                  # when the author finished it
-    translation: str           # as the card reads it after "Translated by", or whole
+    translation: str | None    # as the card reads it after "Translated by", or whole;
+                               # None for a work written in English
     chapters: Callable         # root -> [(book, div, ChapterPlan)]
     genre: str                 # D5's writer value, or `other` (registry.genres)
     # Paragraph classes the work prints its own headings in (a chapter's title, Teresa's
@@ -816,22 +821,81 @@ _TITLE_LINE = re.compile(rf"^Prayer (?:of|to) .{{3,{_TITLE_LINE_MAX - 10}}}$")
 
 # Paragraphs of a Gutenberg text that are the edition's, not the work's, as ranges by the
 # paragraphs that open and end them (end not included): the title page, approbation and
-# publishers' preface before the work's first line, and the Glories' contents. The plans
-# and the checks' extractor (`checks.source_text.gutenberg_units`) both read them.
+# publishers' or editor's preface before the work's first line, the Glories' contents,
+# and what follows the work (an appendix of other authors, a publisher's list, the
+# transcriber's notes). The plans and the checks' extractor
+# (`checks.source_text.gutenberg_units`) both read them.
 TEXT_APPARATUS = {
     "pg72411.txt": ((None, "PROTEST OF THE AUTHOR."),
                     ("CONTENTS.", "PETITION OF THE AUTHOR TO JESUS AND MARY.")),
     "pg13871.txt": ((None, "CONVERSATIONS."),),
+    "pg52057.txt": ((None, "Book First."), ("APPENDIX.", None)),
+    "pg73661.txt": ((None, "1."), ("LIVE JESUS!", None)),
+    "pg63084.txt": ((None, "Chapter I The Problem of St. Francis"),
+                    ("HODDER AND STOUGHTON'S PEOPLE'S LIBRARY", None)),
+    "pg76305.txt": ((None, "CHAPTER I"), ("Transcriber’s Notes", None)),
 }
 
 
 def text_apparatus(file: str, texts: list[str]) -> set[int]:
-    """The indices of `texts` (a Gutenberg text's paragraphs) in `TEXT_APPARATUS`."""
+    """The indices of `texts` (a Gutenberg text's paragraphs) in `TEXT_APPARATUS`. The
+    ranges are found in order, each after the last: a start of None is where the last
+    range ended (the book's first paragraph for the first), an end of None the book's
+    last, and an end given as several paragraphs the first place they stand together.
+    Paragraphs match with their whitespace folded, so the plans (which read `_text`) and
+    the checks' extractor (which reads the file's own spaces, a no-break space in "St.
+    Francis") find the same ones."""
+    texts = [" ".join(t.split()) for t in texts]
     out: set[int] = set()
+    at = 0
     for start, end in TEXT_APPARATUS.get(file, ()):
-        a = 0 if start is None else texts.index(start)
-        out.update(range(a, texts.index(end)))
+        a = at if start is None else texts.index(start, at)
+        if end is None:
+            b = len(texts)
+        else:
+            run = (end,) if isinstance(end, str) else tuple(end)
+            b = next(k for k in range(a + 1, len(texts))
+                     if tuple(texts[k:k + len(run)]) == run)
+        out.update(range(a, b))
+        at = b
     return out
+
+
+# Gutenberg texts that print a note as a paragraph of its own under its caller's ("[1] It
+# would be …", Caussade's one note by Ramière), not gathered after the text.
+NOTES_IN_PLACE = frozenset({"pg52057.txt"})
+
+
+def in_place_notes(texts: list[str], apparatus: set[int]) -> dict[int, str]:
+    """The indices of `texts` (a work in `NOTES_IN_PLACE`) that are notes printed under
+    their caller's paragraph, each with its number; paragraphs in `apparatus` are left
+    alone. A note whose caller is not in the paragraph before is refused. The plans and
+    the checks' extractor (`checks.source_text.gutenberg_units`) both read them."""
+    out: dict[int, str] = {}
+    for k, text in enumerate(texts):
+        m = gutenberg_text.NOTE.match(text) if k not in apparatus else None
+        if m is None:
+            continue
+        if k == 0 or f"[{m.group(1)}]" not in texts[k - 1]:
+            raise ValueError(f"note [{m.group(1)}] not under its caller: {text[:60]!r}")
+        out[k] = m.group(1)
+    return out
+
+
+def _notes_in_place(paras, apparatus: set[int]) -> set[int]:
+    """Each note `in_place_notes` finds put back at its caller in the paragraph before as
+    a `<note>`, as `gutenberg_text.read_root` puts back notes gathered after the text, so
+    rule G removes and counts it the same way. Returns the note paragraphs' indices, for
+    the plan to drop."""
+    found = in_place_notes([_text(p) for p in paras], apparatus)
+    for k, n in found.items():
+        caller = paras[k - 1]
+        if len(caller):
+            raise ValueError(f"note [{n}]: its caller's paragraph already holds a note")
+        text = caller.text
+        caller.text = None
+        gutenberg_text.fill(caller, text, {n: gutenberg_text.NOTE.match(_text(paras[k])).group(2)})
+    return set(found)
 
 
 def _caps(text: str) -> bool:
@@ -853,7 +917,8 @@ class _Unit:
 def _cut(paras, classify, file: str) -> list[_Unit]:
     """Cut the paragraphs into units. `classify(k, text, unit)` returns "drop" (no text:
     a repeated title, a Latin incipit), "heading" (a heading line, whatever it looks
-    like), "subheading" (one at level 2 wherever it stands), "text" (text, whatever it
+    like), "title" (a unit's own title line, level 1 before its first text though not in
+    capitals), "subheading" (one at level 2 wherever it stands), "text" (text, whatever it
     looks like), a `_Unit` the paragraph opens, or None (text, or a heading by its look).
     A unit with no more text than its `keep` (only its headings, or a part's line of
     description) takes the headings of the unit after it instead of ending. A paragraph
@@ -878,7 +943,7 @@ def _cut(paras, classify, file: str) -> list[_Unit]:
                 unit = kind
             heading = True
         else:
-            heading = kind in ("heading", "subheading") or kind != "text" and (
+            heading = kind in ("heading", "title", "subheading") or kind != "text" and (
                 _caps(text) or p.get("class") == "italic"
                 or headings.looks_like_heading(text) and len(text) <= _TITLE_LINE_MAX
                 or _TITLE_LINE.match(text) is not None)
@@ -889,7 +954,7 @@ def _cut(paras, classify, file: str) -> list[_Unit]:
         unit.paras.append(p)
         if heading:
             opening = unit.body <= unit.keep and kind != "subheading" and (
-                _caps(text) or isinstance(kind, _Unit))       # a chapter's own title
+                _caps(text) or isinstance(kind, _Unit) or kind == "title")   # its own title
             unit.heads.append((p, 1 if opening else 2, text))
         else:
             unit.body += 1
@@ -1365,6 +1430,121 @@ def _append(first, nxt) -> None:
     first.extend(list(nxt))
 
 
+# --------------------------------------------------------------------------- Caussade, de Sales, Chesterton
+
+# Abandonment to Divine Providence (Benziger, 1887; McMahon's translation of the eighth
+# French edition, as Henri Ramière revised it): its three books and their chapters. Ramière
+# put the treatise in order, and the books, the chapters and their titles are his (the
+# document's note says so); they are this edition's printed headings, so they stay in the
+# text, marked level 1: the book's two lines ("Book First." and its title) over its first
+# chapter, and each chapter's number and title. Left out: the title page, the imprimatur,
+# Ramière's preface, the contents, his one note in the text (rule G keeps its count) and
+# the appendix (other authors' methods and acts of abandonment, which he added).
+_CAUSSADE_BOOK = re.compile(r"^Book (First|Second|Third)\.$")
+_CAUSSADE_CHAPTER = re.compile(r"^CHAPTER ([IVXL]+)\.$")
+
+
+def _caussade_chapters(root):
+    paras = list(root[0])
+    apparatus = text_apparatus("pg52057.txt", [_text(p) for p in paras])
+    notes = _notes_in_place(paras, apparatus)
+    state = {"book": None, "title": False}
+
+    def classify(k, text, unit):
+        if k in apparatus or k in notes:
+            return "drop"
+        if m := _CAUSSADE_BOOK.match(text):
+            state["book"] = f"Book {'I' * (1 + ('First', 'Second', 'Third').index(m.group(1)))}"
+            state["title"] = True             # the book's title line follows
+            return _Unit(state["book"], state["book"])
+        if m := _CAUSSADE_CHAPTER.match(text):
+            state["title"] = True
+            return _Unit(state["book"], f"Chapter {m.group(1)}")
+        if state["title"]:
+            state["title"] = False
+            if unit.label.startswith("Chapter "):
+                unit.label += ". " + text.rstrip(".")      # the chapter's title
+            return "title"
+        return "text"
+
+    return _text_chapters(_cut(paras, classify, "pg52057.txt"))
+
+
+# Maxims and Counsels of St. Francis de Sales for Every Day of the Year (Gill, 1884, second
+# edition of McMahon's translation): the compiler's 401 maxims gleaned from the Saint's
+# works, one chapter, each under its number ("1."), marked level 2. Left out: the title
+# page, the imprimaturs, the compiler's introduction, the repeated title, the closing
+# "LIVE JESUS!" and "God be Praised.", the printer's line and the transcriber's notes.
+# The book prints maxims 181 and 182 again as 398 and 370; both stand as printed.
+_MAXIM_NUMBER = re.compile(r"^\d{1,3}\.$")
+
+
+def _maxims_chapters(root):
+    paras = list(root[0])
+    apparatus = text_apparatus("pg73661.txt", [_text(p) for p in paras])
+    div = Element("div1", {"id": "u1", "title": "Maxims and Counsels"})
+    heads = []
+    for k, p in enumerate(paras):
+        if k in apparatus:
+            continue
+        div.append(p)
+        if _MAXIM_NUMBER.match(_text(p)):
+            p.set("class", _HEADING_CLASS)
+            heads.append((p.get("id"), 2, False))
+    return [(None, div, ChapterPlan(label="Maxims and Counsels", headings=tuple(heads)))]
+
+
+# St. Francis of Assisi (Hodder and Stoughton's People's Library, undated; first published
+# 1923): its ten chapters, each under its heading ("Chapter I The Problem of St. Francis"),
+# marked level 1. Left out: the transcriber's note, the title page, the contents and,
+# after the text, the publisher's list of the library and its general preface.
+_ST_FRANCIS_CHAPTER = re.compile(r"^Chapter ([IVX]+) (.+)$")
+
+
+def _st_francis_chapters(root):
+    paras = list(root[0])
+    apparatus = text_apparatus("pg63084.txt", [_text(p) for p in paras])
+
+    def classify(k, text, unit):
+        if k in apparatus:
+            return "drop"
+        if m := _ST_FRANCIS_CHAPTER.match(text):
+            return _Unit(None, f"Chapter {m.group(1)}. {m.group(2)}")
+        return "text"
+
+    return _text_chapters(_cut(paras, classify, "pg63084.txt"))
+
+
+# The Catholic Church and Conversion (Macmillan, 1926; the September 1927 printing): its
+# six chapters, each under its number and title ("CHAPTER I" over "INTRODUCTORY: A NEW
+# RELIGION"), both marked level 1. Left out: the Calvert Series pages, the title page,
+# Hilaire Belloc's note as the series' editor, the contents, the half-title page before
+# each chapter (its title again, between rules), the repeated title over the first
+# chapter and the transcriber's notes.
+_CONVERSION_CHAPTER = re.compile(r"^CHAPTER ([IVX]+)$")
+_RULE = re.compile(r"^-{3,}$")
+
+
+def _conversion_chapters(root):
+    paras = list(root[0])
+    texts = [_text(p) for p in paras]
+    apparatus = text_apparatus("pg76305.txt", texts)
+
+    def classify(k, text, unit):
+        if k in apparatus or _RULE.match(text):
+            return "drop"
+        if _caps(text) and k + 1 < len(texts) and _RULE.match(texts[k + 1]):
+            return "drop"                     # a half-title page: the next chapter's title
+        if m := _CONVERSION_CHAPTER.match(text):
+            return _Unit(None, f"Chapter {m.group(1)}")
+        if unit is not None and unit.body == 0 and _caps(text):
+            # The chapter's title, under its number ("Introductory: A New Religion").
+            unit.label += ". " + re.sub(r"(?<=: )\w", lambda m: m.group().upper(), _title(text))
+            return "heading"
+        return "text"
+
+    return _text_chapters(_cut(paras, classify, "pg76305.txt"))
+
 WORKS: tuple[ThmlWork, ...] = (
     ThmlWork(file="teresa-castle2.xml", url="https://ccel.org/ccel/t/teresa/castle2.xml",
              title="The Interior Castle", author="Teresa of Avila", year=1577,
@@ -1413,6 +1593,26 @@ WORKS: tuple[ThmlWork, ...] = (
              year=1692, translation=ANONYMOUS_1895, chapters=_lawrence_chapters,
              genre="other", title_classes=frozenset({_HEADING_CLASS}), ebook=13871,
              notes_heading="NOTES:", notes=LAWRENCE_NOTE),
+    ThmlWork(file="pg52057.txt", url="https://www.gutenberg.org/cache/epub/52057/pg52057.txt",
+             title="Abandonment, or Absolute Surrender to Divine Providence",
+             author="Jean-Pierre de Caussade", year=1751, translation=MCMAHON_1887,
+             chapters=_caussade_chapters, genre="treatise",
+             title_classes=frozenset({_HEADING_CLASS}), ebook=52057,
+             notes=ABANDONMENT_NOTE),
+    ThmlWork(file="pg73661.txt", url="https://www.gutenberg.org/cache/epub/73661/pg73661.txt",
+             title="Maxims and Counsels of St. Francis de Sales",
+             author="Francis de Sales", year=1622, translation=MCMAHON_1884,
+             chapters=_maxims_chapters, genre="other",
+             title_classes=frozenset({_HEADING_CLASS}), ebook=73661),
+    # Chesterton wrote in English: no translation (`card_notes.WRITTEN_IN_ENGLISH`).
+    ThmlWork(file="pg63084.txt", url="https://www.gutenberg.org/cache/epub/63084/pg63084.txt",
+             title="St. Francis of Assisi", author="G. K. Chesterton", year=1923,
+             translation=None, chapters=_st_francis_chapters, genre="other",
+             title_classes=frozenset({_HEADING_CLASS}), ebook=63084),
+    ThmlWork(file="pg76305.txt", url="https://www.gutenberg.org/cache/epub/76305/pg76305.txt",
+             title="The Catholic Church and Conversion", author="G. K. Chesterton",
+             year=1926, translation=None, chapters=_conversion_chapters, genre="other",
+             title_classes=frozenset({_HEADING_CLASS}), ebook=76305),
     ThmlWork(file="anonymous2-cloud.xml", url="https://ccel.org/ccel/a/anonymous2/cloud.xml",
              title="The Cloud of Unknowing", author="Anonymous", year=1375,
              translation=UNDERHILL_1922, chapters=_cloud_chapters, genre="treatise",
