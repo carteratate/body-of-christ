@@ -59,6 +59,9 @@ CRESSY_1659 = "Edited by Serenus Cressy (1659)"
 ART_AND_BOOK_1901 = "Art and Book Company edition (1901)"
 ANONYMOUS_1852 = "Anonymous translation (Dunigan, 1852)"
 ANONYMOUS_1895 = "Anonymous translation (Revell, about 1895)"
+# The Pensées' order is the editor's (5.6b): the sections, their titles and the numbers.
+PENSEES_NOTE = ("Fragments left at his death in 1662, in the order and numbering of Léon "
+                "Brunschvicg's edition.")
 IGNATIUS_NOTE = ("Ignatius dictated it to Luis Gonçalves da Câmara, whose preface "
                  "opens it.")
 THERESE_NOTE = ("Its Counsels and Reminiscences are her sayings as her novices recorded "
@@ -74,7 +77,8 @@ class ThmlWork:
     title: str
     author: str
     year: int                  # when the author finished it
-    translation: str           # as the card reads it after "Translated by", or whole
+    translation: str | None    # as the card reads it after "Translated by", or whole;
+                               # None for a work written in English
     chapters: Callable         # root -> [(book, div, ChapterPlan)]
     genre: str                 # D5's writer value, or `other` (registry.genres)
     # Paragraph classes the work prints its own headings in (a chapter's title, Teresa's
@@ -384,7 +388,14 @@ TEXT_FIXES = {("desales-devout_life.xml", "iii.xvii-p2"): (("upon to you", "open
               ("pg72411.txt", "p249"): (("Dulcedo:—Sweetness.", "Sweetness."),),
               ("pg72411.txt", "p1241"): ((": Ora pro nobis, Virgo immaculata;", ";"),),
               ("pg72411.txt", "p1242"): ((": Ut digni officiamur promissionibus Christi.",
-                                          "."),)}
+                                          "."),),
+              # The CCEL file's insertions in The Everlasting Man, none in the 1925 text:
+              # a title ("[Manalive]"), a gloss ("[i.e. Jesus]"), a missing letter
+              # ("journalist[s]") and, after Mantalini's "demd", "(sic) [damned? dimmed?]".
+              ("chesterton-everlasting.xml", "iii-p2"): ((" [Manalive]", ""),),
+              ("chesterton-everlasting.xml", "iii-p3"): (("journalist[s]", "journalists"),),
+              ("chesterton-everlasting.xml", "iv.i-p7"): ((" (sic) [damned? dimmed?]", ""),),
+              ("chesterton-everlasting.xml", "iv.i-p13"): ((" [i.e. Jesus]", ""),)}
 # Mullan's references to pages of his edition, in the files that print them: the
 # edition's, not the text. In brackets ("They sent the Angel … (p. 133)."; "(P. 154)";
 # "(p. 152); and it contains"), or after a comma ("the Particular Examen, p. 21, and";
@@ -1091,8 +1102,14 @@ def _lawrence_chapters(root):
 _CLOUD_CHAPTER = re.compile(r"^Chapter (\d+):")
 _CLOUD_TITLES = frozenset({"ChapterSummary", "h3"})
 # Paragraphs printed in capitals throughout that are no printer's opening, by (file,
-# paragraph id): the Cloud's "HERE ENDETH THE CLOUD OF UNKNOWING."
-_KEEP_CAPS = frozenset({("anonymous2-cloud.xml", "lxxxi-p13")})
+# paragraph id): the Cloud's "HERE ENDETH THE CLOUD OF UNKNOWING."; The Everlasting
+# Man's subtitles ("THE PLAN OF THIS BOOK", the appendices' "ON PREHISTORIC MAN").
+_KEEP_CAPS = frozenset({("anonymous2-cloud.xml", "lxxxi-p13"),
+                        ("chesterton-everlasting.xml", "iii-p1"),
+                        ("chesterton-everlasting.xml", "vi-p1"),
+                        ("chesterton-everlasting.xml", "vii-p1"),
+                        ("chesterton-everlasting.xml", "v.vi-p27"),
+                        ("chesterton-everlasting.xml", "v.vii-p47")})
 
 
 def _cloud_chapters(root):
@@ -1365,6 +1382,112 @@ def _append(first, nxt) -> None:
     first.extend(list(nxt))
 
 
+# --------------------------------------------------------------------------- Pascal, Chesterton
+
+# Pensées (Trotter, 1910, the Harvard Classics text): the fourteen sections of
+# Brunschvicg's arrangement (ii to xv), each fragment opening with his number ("233.").
+# The sections and their titles are the editor's, so they are labels only ("Section III.
+# Of the Necessity of the Wager"). Left out: the title page (i), the notes (rule G; the
+# editor's translations and sources of Pascal's quotations) and CCEL's index. R1: the
+# Pensées were never on the Index; only Voltaire's annotated edition was (1789), and this
+# text carries none of his notes.
+_PENSEES_SECTION = re.compile(r"^SECTION ([IVX]+): (.+)$")
+
+
+def _pensees_chapters(root):
+    out = []
+    for div in root.iter("div1"):
+        m = _PENSEES_SECTION.match(" ".join((div.get("title") or "").split()))
+        if m:
+            out.append((None, div, ChapterPlan(
+                label=f"Section {m.group(1)}. {_title(m.group(2))}")))
+    return out
+
+
+# The Everlasting Man (1925): the prefatory note (ii), the introduction (iii), Parts I and
+# II (iv, v) and the two appendices (vi, vii). Left out: the title page (i). Chesterton's
+# headings stay in the text, marked level 1: the part's two lines over its first chapter,
+# each chapter's ("I. THE MAN IN THE CAVE"), and the introduction's and appendices' title
+# lines with the subtitle paragraph under them ("THE PLAN OF THIS BOOK"). The file's
+# "PREPATORY NOTE" and "THE STRANGEST STORY IN THE WORD" read as the book prints them.
+# The file runs Part II's sixth chapter ("VI", "THE FIVE DEATHS OF THE FAITH") and the
+# Conclusion ("CONCLUSION", "THE SUMMARY OF THIS BOOK") into the fifth's div, printing
+# their headings as paragraphs; each is cut out as a chapter of its own
+# (`_everlasting_split`), its heading paragraphs marked.
+_EVERLASTING_HEADS = {"PREPATORY NOTE": "PREFATORY NOTE",
+                      "III. THE STRANGEST STORY IN THE WORD":
+                          "III. THE STRANGEST STORY IN THE WORLD"}
+_EVERLASTING_CHAPTER = re.compile(r"^([IVX]+)\. (.+)$")
+# (first heading paragraph, new div id, label) for each chapter inside Part II ch. V.
+_EVERLASTING_INNER = (("v.v-p26", "v.vi", "Chapter VI. The Five Deaths of the Faith"),
+                      ("v.v-p46", "v.vii", "Conclusion. The Summary of This Book"))
+
+
+def _everlasting_split(part, chapter) -> list:
+    """The chapters the file runs into Part II's fifth (`_EVERLASTING_INNER`), each moved
+    from its first heading paragraph on into a `<div2>` of its own after it in the part,
+    its paragraphs renamed to match: (div, label)."""
+    kids = list(chapter)
+    ids = [e.get("id") for e in kids]
+    starts = [ids.index(first) for first, _, _ in _EVERLASTING_INNER]
+    old = chapter.get("id")
+    out = []
+    for (_, new, label), a, b in zip(_EVERLASTING_INNER, starts, starts[1:] + [len(kids)]):
+        div = Element("div2", {"id": new})
+        for e in kids[a:b]:
+            chapter.remove(e)
+            if e.get("id", "").startswith(old + "-"):
+                e.set("id", new + e.get("id")[len(old):])
+            div.append(e)
+        part.append(div)
+        out.append((div, label))
+    return out
+
+
+def _everlasting_heads(div) -> list[str]:
+    return [_EVERLASTING_HEADS.get(_text(h), _text(h))
+            for h in div if h.tag in _HEAD_TAGS and _text(h)]
+
+
+def _everlasting_titled(root, div_id: str, label: str):
+    """The introduction or an appendix: its title line, and the subtitle paragraph under
+    it, which the label carries ("Introduction. The Plan of This Book")."""
+    div = _div(root, div_id)
+    first = next(p for p in div if p.tag == "p")
+    return (None, div, ChapterPlan(label=_clip(f"{label}. {_title(_text(first))}"),
+                                   lead=((_everlasting_heads(div)[0], 1),),
+                                   headings=((first.get("id"), 1, True),)))
+
+
+def _everlasting_chapters(root):
+    note = _div(root, "ii")
+    out = [(None, note, ChapterPlan(label="Prefatory Note",
+                                    lead=((_everlasting_heads(note)[0], 1, True),))),
+           _everlasting_titled(root, "iii", "Introduction")]
+    for part in (_div(root, "iv"), _div(root, "v")):
+        book = f"Part {_text(part.find('h2')).split()[-1]}"
+        pending = [(h, 1) for h in _everlasting_heads(part)]
+        for chapter in _div2s(part):
+            head = _everlasting_heads(chapter)[0]
+            m = _EVERLASTING_CHAPTER.match(head)
+            # The label is the heading's number and title: it repeats the heading.
+            out.append((book, chapter, ChapterPlan(
+                label=_clip(f"Chapter {m.group(1)}. {_title(m.group(2))}"),
+                lead=tuple(pending) + ((head, 1, True),))))
+            pending = []
+    part = _div(root, "v")
+    for div, label in _everlasting_split(part, _div(root, "v.v")):
+        # Its first heading line ("VI", which the editor would read as a bare number)
+        # opens it as a printed heading line does; the title paragraph under it stays.
+        line, title = list(div)[:2]
+        div.remove(line)
+        out.append((None if label.startswith("Conclusion") else "Part II", div,
+                    ChapterPlan(label=label, lead=((_text(line), 1),),
+                                headings=((title.get("id"), 1, True),))))
+    out += [_everlasting_titled(root, "vi", "Appendix I"),
+            _everlasting_titled(root, "vii", "Appendix II")]
+    return out
+
 WORKS: tuple[ThmlWork, ...] = (
     ThmlWork(file="teresa-castle2.xml", url="https://ccel.org/ccel/t/teresa/castle2.xml",
              title="The Interior Castle", author="Teresa of Avila", year=1577,
@@ -1424,6 +1547,15 @@ WORKS: tuple[ThmlWork, ...] = (
              title="Treatise Written to a Devout Man", author="Walter Hilton", year=1385,
              translation=ART_AND_BOOK_1901, chapters=_treatise_chapters, genre="treatise",
              title_classes=frozenset({"chtitle"})),
+    ThmlWork(file="pascal-pensees.xml", url="https://ccel.org/ccel/p/pascal/pensees.xml",
+             title="Pensées", author="Blaise Pascal", year=1662,
+             translation="W. F. Trotter (1910)", chapters=_pensees_chapters, genre="other",
+             notes=PENSEES_NOTE),
+    # Chesterton wrote in English: no translation (`card_notes.WRITTEN_IN_ENGLISH`).
+    ThmlWork(file="chesterton-everlasting.xml",
+             url="https://ccel.org/ccel/c/chesterton/everlasting.xml",
+             title="The Everlasting Man", author="G. K. Chesterton", year=1925,
+             translation=None, chapters=_everlasting_chapters, genre="treatise"),
 )
 
 

@@ -47646,6 +47646,25 @@
   "added_on": "2026-11-26"
  },
  {
+  "id": "rm-10616",
+  "scope": "class",
+  "collection": "medieval",
+  "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's footnotes (ThML <note>), mostly the sources and English of Pascal's quotations, called in the passages; only their count is kept, as editor_note_count, and their scripture references as footnotes.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 233
+  },
+  "judgment": null,
+  "added_by": "5.6b",
+  "added_on": "2026-11-28"
+ },
+ {
   "id": "rm-10608",
   "scope": "class",
   "collection": "medieval",
