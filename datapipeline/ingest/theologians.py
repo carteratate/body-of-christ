@@ -1409,10 +1409,13 @@ def _append(first, nxt) -> None:
 # Pensées were never on the Index; only Voltaire's annotated edition was (1789), and this
 # text carries none of his notes.
 _PENSEES_SECTION = re.compile(r"^SECTION ([IVX]+): (.+)$")
-# Two of the file's notes cite the wrong verse, by note id: "He hath not dealt so with
-# any nation" is Ps. 147:20, "overcome evil with good" Rom. 12:21.
+# Four of the file's notes cite the wrong verse, by note id: "He hath not dealt so with
+# any nation" is Ps. 147:20, "overcome evil with good" Rom. 12:21, "Jesus went forth"
+# (Pascal's "Processit (John)") John 18:4, and "these three agree in one" 1 John 5:8.
 _PENSEES_NOTE_FIXES = {"xiii-p90.1": ("Ps. 167:20", "Ps. 147:20"),
-                       "xv-p97.1": ("Rom. 12:2", "Rom. 12:21")}
+                       "xv-p97.1": ("Rom. 12:2", "Rom. 12:21"),
+                       "viii-p303.2": ("Matt. 18:2", "John 18:4"),
+                       "xv-p36.2": ("John 5:7", "1 John 5:8")}
 
 
 def _pensees_chapters(root):

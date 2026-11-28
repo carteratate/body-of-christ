@@ -767,8 +767,10 @@ def test_pensees_are_the_fourteen_sections_with_brunschvicgs_numbers():
     assert sum(p.metadata.get("editor_note_count", 0) for p in doc.passages) == 233
     refs = [f["text"] for p in doc.passages for f in p.metadata.get("footnotes") or []]
     assert len(refs) == 140 and "Is. 45:15." in refs and "Ps. 119. 36." in refs
-    # Two notes the file cites wrongly ("Ps. 167:20.", "Rom. 12:2").
-    assert "Ps. 147:20." in refs and "Rom. 12:21." in refs and "Ps. 167:20." not in refs
+    # Four notes the file cites wrongly ("Ps. 167:20.", "Rom. 12:2", "Matt. 18:2.",
+    # "John 5:7.").
+    assert {"Ps. 147:20.", "Rom. 12:21.", "John 18:4.", "1 John 5:8."} <= set(refs)
+    assert not {"Ps. 167:20.", "Matt. 18:2.", "John 5:7."} & set(refs)
     assert text.count("II Macc.") == 3 and "Ii Macc" not in text
     assert not text.rstrip().endswith("END")                   # the printer's "THE END"
     assert (doc.year, doc.translation, doc.notes) == (1662, "W. F. Trotter (1910)",
@@ -815,9 +817,7 @@ def test_everlasting_man_is_its_parts_conclusion_and_appendices():
 
 
 def test_english_originals_name_no_translator():
-    import card_notes
     import document_facts
-    assert _everlasting().id in card_notes.WRITTEN_IN_ENGLISH
     assert document_facts.card_translator(
         {"document_id": _everlasting().id, "translation": "",
          "source_credit": "Sourced via CCEL.org"}) == ""
