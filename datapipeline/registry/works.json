@@ -12732,8 +12732,8 @@
   "form": null,
   "issuer": null,
   "issuer_label": null,
-  "year": 378,
-  "date_display": "378 to 380",
+  "year": 377,
+  "date_display": "377 to 380",
   "translation": "H. de Romestin, with E. de Romestin and H. T. F. Duckworth (1896)",
   "source_credit": "Sourced via CCEL.org",
   "attribution_note": null,
@@ -13121,7 +13121,7 @@
     "clavis_ref": null
    }
   ],
-  "genre": "letter",
+  "genre": null,
   "form": null,
   "issuer": null,
   "issuer_label": null,

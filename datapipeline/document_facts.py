@@ -171,7 +171,7 @@ FATHERS_DATES = {
     _CF + "npnf210/iv.i": (None, "between 377 and 391", "III (Spanish), Ambrose, p. 192"),
     _CF + "npnf210/iv.ii": (381, "381", "III (Spanish), Ambrose, p. 197"),
     _CF + "npnf210/iv.iii": (378, "378", "III (Spanish), Ambrose, p. 202"),
-    _CF + "npnf210/iv.iv": (378, "378 to 380", "III (Spanish), Ambrose, p. 196"),
+    _CF + "npnf210/iv.iv": (377, "377 to 380", "III (Spanish), Ambrose, p. 196"),
     _CF + "npnf210/iv.v": (390, "c. 390", "III (Spanish), Ambrose, p. 199"),
     _CF + "npnf210/iv.vi": (384, "384 to 394", "III (Spanish), Ambrose, p. 201"),
     _CF + "npnf210/iv.vii": (377, "377", "III (Spanish), Ambrose, p. 193"),
@@ -202,7 +202,7 @@ _LETTER = ("apostolic-fathers/ii.ii", "apostolic-fathers/iii.ii", "apostolic-fat
            "apostolic-fathers/vi.ii", "third-century-2/iv.iv", "third-century-3/v.iii",
            "third-century-3/ix.iv", "third-century-3/x.iii", "third-century-3/vi.vii",
            "third-century-3/vi.viii", "third-century-3/vi.x", "npnf208/ix",
-           "npnf207/iv", "npnf210/v")
+           "npnf207/iv")
 _TREATISE = ("apostolic-fathers/viii.ii", "apostolic-fathers/viii.iii",
              "apostolic-fathers/viii.iv", "apostolic-fathers/viii.v",
              "apostolic-fathers/viii.vi", "apostolic-fathers/viii.vii",

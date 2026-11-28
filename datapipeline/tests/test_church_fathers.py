@@ -795,7 +795,7 @@ def ambrose():
             for d in build_documents(os.path.join(_SRC, "npnf210.xml"))}
 
 
-def test_npnf210_builds_ambroses_works(ambrose):
+def test_npnf210_builds_ambroses_works(ambrose, fathers):
     assert {k: d.title for k, d in ambrose.items()} == {
         "iv.i": "On the Duties of the Clergy", "iv.ii": "Three Books on the Holy Spirit",
         "iv.iii": "On the Decease of His Brother Satyrus",
@@ -805,7 +805,7 @@ def test_npnf210_builds_ambroses_works(ambrose):
         "iv.viii": "Concerning Widows", "v": "Selections from the Letters"}
     assert {d.author for d in ambrose.values()} == {"Ambrose"}
     # Basil's titles stay his: "On the Holy Spirit" and "Letters" are not reused.
-    titles = [d.title for d in build_all() if d.author in ("Basil", "Ambrose")]
+    titles = [d.title for d in fathers if d.author in ("Basil", "Ambrose")]
     assert "On the Holy Spirit" in titles and "Letters" in titles
     assert len(titles) == len(set(titles))
 
@@ -828,7 +828,7 @@ def test_ambrose_editors_matter_is_cut(ambrose):
     assert satyrus == ["Book I", "Book II. On the Belief in the Resurrection"]
 
 
-def test_ambrose_letters_are_works(ambrose):
+def test_ambrose_letters_are_works(ambrose, fathers):
     letters = ambrose["v"]
     works = {w.work_key: (w.title, w.author) for w in letters.works}
     assert works["v.ii"] == ("Letter XVII", "Ambrose")
@@ -838,7 +838,7 @@ def test_ambrose_letters_are_works(ambrose):
     assert sermon.chapter_label == "Sermon Against Auxentius on the Giving Up of the Basilicas"
     from scripts.npnf_registry import EXCLUDED
     assert EXCLUDED["npnf210.xml"]["v.iii"][0] == "rule-a"
-    built = next(d for d in build_all() if d.title == "Selections from the Letters")
+    built = next(d for d in fathers if d.title == "Selections from the Letters")
     assert "v.iii" not in {p.chapter_key for p in built.passages}
     import json
     entry = next(w for w in json.load(open(os.path.join(
@@ -846,3 +846,4 @@ def test_ambrose_letters_are_works(ambrose):
         if w["work_id"] == "church-fathers/npnf210/v")
     sermon_work = next(x for x in entry["works"] if x["work_key"] == "v.vii")
     assert (sermon_work["genre"], sermon_work["date_display"]) == ("sermon", "386")
+    assert entry["genre"] is None              # a mixed volume: letters and a sermon (3.2)

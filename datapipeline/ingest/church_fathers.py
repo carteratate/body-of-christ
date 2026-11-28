@@ -925,12 +925,6 @@ def _npnf_document(filename, w: NpnfWork, work, parent_map):
     group = None
     for _, elem in list(iter_chapters(work, parent_map, editor.skip,
                                       front_matter=lambda title: False)):
-        # A book div whose only paragraphs are its dedication ("To Marcellina, His Sister",
-        # Concerning Virgins I, which the document's title carries), its chapters below
-        # it: no chapter of its own.
-        if w.style == "ambrose" and any(c.tag.startswith("div") for c in elem) and not any(
-                b.get("class") in ("c22", "c23") for b in direct_blocks(elem)):
-            continue
         head = _HEADS[w.style](filename, elem, parent_map)
         title = _clip(head.title)
         # The work's own headings stay in the text, marked (#452): Cyril's reading as an
