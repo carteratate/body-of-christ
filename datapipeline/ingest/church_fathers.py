@@ -184,10 +184,12 @@ _LETTER_FIX = {("npnf207.xml", "iv.iv.ii.i"): "XI"}
 _LETTER_ADDRESS = {("npnf207.xml", "iv.iii"): "To Basil"}
 # A chapter whose end is the editor's, from this paragraph on: Gifford's appendix to
 # Lecture IX, variant readings from a homily printed under Basil's name, and Parker's
-# signed close.
+# matter in Dionysius.
 _NPNF_TAILS = {("npnf207.xml", "ii.xiii"): "ii.xiii-p86",
-               # Parker's close to the Ecclesiastical Hierarchy, signed and dated.
-               ("dionysius-works.xml", "iii.iii.vii"): "iii.iii.vii-p36"}
+               # Parker's close to the Ecclesiastical Hierarchy, signed and dated, and his
+               # life of Titus after Letter VIII (its caption is cut as a head line).
+               ("dionysius-works.xml", "iii.iii.vii"): "iii.iii.vii-p36",
+               ("dionysius-works.xml", "i.iv.viii"): "i.iv.viii-p19"}
 
 # ------------------------------------------------------------------ 1.8c: names
 

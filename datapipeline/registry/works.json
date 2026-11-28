@@ -6413,7 +6413,15 @@
    "certainty": "pseudonymous",
    "clavis": null,
    "basis": "docs/research/R1-rule-a-dating.md, 5.6a addendum (Pseudo-Dionysius)",
-   "editorial_judgments": []
+   "editorial_judgments": [
+    {
+     "source_file": "dionysius-works.xml",
+     "element_id": "i.iv-p2",
+     "quote": "THESE Letters attest the existence of the writings, and the wisdom spoken among the perfect, in the Apostolic Age.",
+     "verdict": "genuine",
+     "overridden_by_plan": true
+    }
+   ]
   },
   "works": [
    {

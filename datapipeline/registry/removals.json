@@ -5566,7 +5566,7 @@
   "added_on": "2026-11-01"
  },
  {
-  "id": "rm-13704",
+  "id": "rm-13705",
   "scope": "class",
   "collection": "church-fathers",
   "document_id": "274d092b-0bfd-521f-a842-d44c221524eb",
@@ -5585,7 +5585,7 @@
   "added_on": "2026-11-28"
  },
  {
-  "id": "rm-13711",
+  "id": "rm-13712",
   "scope": "class",
   "collection": "church-fathers",
   "document_id": "274d092b-0bfd-521f-a842-d44c221524eb",
@@ -5598,6 +5598,25 @@
   "span": {
    "rule": "common._p_text_without_notes",
    "count": 71
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-13701",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "274d092b-0bfd-521f-a842-d44c221524eb",
+  "anchor": "i.iv.viii/from-p17",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "f4a7453bf1b757d1d770e8b3560b0ab6eaf0b548",
+   "excerpt": "ZENAS, one of the seventy-two disciples, who was versed in the science of law, wrote a life of Titus, and says that he…"
   },
   "judgment": null,
   "added_by": "5.6a",
@@ -10116,7 +10135,7 @@
   "added_on": "2026-11-15"
  },
  {
-  "id": "rm-13705",
+  "id": "rm-13706",
   "scope": "class",
   "collection": "church-fathers",
   "document_id": "51395eb3-7e46-5c74-8b1c-9f6b63720aa9",
@@ -10135,7 +10154,7 @@
   "added_on": "2026-11-28"
  },
  {
-  "id": "rm-13709",
+  "id": "rm-13710",
   "scope": "class",
   "collection": "church-fathers",
   "document_id": "51395eb3-7e46-5c74-8b1c-9f6b63720aa9",
@@ -10303,7 +10322,7 @@
   "closed_on": "2026-11-15"
  },
  {
-  "id": "rm-13706",
+  "id": "rm-13707",
   "scope": "class",
   "collection": "church-fathers",
   "document_id": "590aec14-b0ad-517a-ac03-bddfb1fb19fe",
@@ -10322,7 +10341,7 @@
   "added_on": "2026-11-28"
  },
  {
-  "id": "rm-13710",
+  "id": "rm-13711",
   "scope": "class",
   "collection": "church-fathers",
   "document_id": "590aec14-b0ad-517a-ac03-bddfb1fb19fe",
@@ -23161,7 +23180,7 @@
   "added_on": "2026-11-11"
  },
  {
-  "id": "rm-13707",
+  "id": "rm-13708",
   "scope": "class",
   "collection": "church-fathers",
   "document_id": "c2f654d7-c0c4-5b18-85ae-6fee05cd1b6a",
@@ -23180,7 +23199,7 @@
   "added_on": "2026-11-28"
  },
  {
-  "id": "rm-13712",
+  "id": "rm-13713",
   "scope": "class",
   "collection": "church-fathers",
   "document_id": "c2f654d7-c0c4-5b18-85ae-6fee05cd1b6a",
@@ -25164,7 +25183,7 @@
   "added_on": "2026-11-01"
  },
  {
-  "id": "rm-13708",
+  "id": "rm-13709",
   "scope": "class",
   "collection": "church-fathers",
   "document_id": "d0e8ea44-a914-540c-88d1-1ae41ff92f6e",
@@ -25183,7 +25202,7 @@
   "added_on": "2026-11-28"
  },
  {
-  "id": "rm-13713",
+  "id": "rm-13714",
   "scope": "class",
   "collection": "church-fathers",
   "document_id": "d0e8ea44-a914-540c-88d1-1ae41ff92f6e",
@@ -25202,7 +25221,7 @@
   "added_on": "2026-11-28"
  },
  {
-  "id": "rm-13701",
+  "id": "rm-13702",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "d0e8ea44-a914-540c-88d1-1ae41ff92f6e",
@@ -25221,7 +25240,7 @@
   "added_on": "2026-11-28"
  },
  {
-  "id": "rm-13702",
+  "id": "rm-13703",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "d0e8ea44-a914-540c-88d1-1ae41ff92f6e",
@@ -25240,7 +25259,7 @@
   "added_on": "2026-11-28"
  },
  {
-  "id": "rm-13703",
+  "id": "rm-13704",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "d0e8ea44-a914-540c-88d1-1ae41ff92f6e",

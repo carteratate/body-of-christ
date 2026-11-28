@@ -158,6 +158,10 @@ JUDGMENTS = {
         ("i.ii-p1", "THE Treatise on “Divine Names” was written by Dionysius, at the request "
                     "of Timothy, and at the instigation of Hierotheus", "genuine", True),
     ],
+    "church-fathers/dionysius-works/i.iv": [
+        ("i.iv-p2", "THESE Letters attest the existence of the writings, and the wisdom "
+                    "spoken among the perfect, in the Apostolic Age.", "genuine", True),
+    ],
     **{f"church-fathers/dionysius-works/{div}": [
         ("iii.i.iv-p29", "Yet eccentric critics, on account of the precise theology, c"
                          "annot believe that the works were written; by a learned Greek,—Chief of the Areopagus—who forsook all to follow Christ", "genuine", True),
