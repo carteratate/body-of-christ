@@ -47665,6 +47665,88 @@
   "added_on": "2026-11-26"
  },
  {
+  "id": "rm-10618",
+  "scope": "class",
+  "collection": "medieval",
+  "document_id": "3a0c58c7-d375-5706-a05f-77651d90df5a",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The Oxford editors' notes and references, printed in brackets in the text (\"[ed. note: …]\", \"[margin note: …]\", \"[Isa 53:8]\"); only their count is kept, as editor_note_count, and their scripture references as footnotes.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.catena._pieces",
+   "count": 256
+  },
+  "judgment": null,
+  "added_by": "5.6b",
+  "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-10620",
+  "scope": "class",
+  "collection": "medieval",
+  "document_id": "3a0c58c7-d375-5706-a05f-77651d90df5a",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-a",
+  "detail": "The quotations the Catena takes from the Opus imperfectum in Matthaeum (\"Pseudo-Chrys.\"), left out: on the testimony of its own text, which teaches Arian doctrine, its author was an Arian of the fifth century (J. van Banning, CCSL 87B, 1988). Decided by Carter on 5 Oct 2026, accepting R1. Count: named quotations.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.catena.read_chapter",
+   "count": 108
+  },
+  "judgment": null,
+  "added_by": "5.6b",
+  "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-10622",
+  "scope": "class",
+  "collection": "medieval",
+  "document_id": "3a0c58c7-d375-5706-a05f-77651d90df5a",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-a",
+  "detail": "The Catena's quotations of Origen, left out under rule A, limit 1: condemned by name. Decided by Carter on 5 Oct 2026, accepting R1. Count: named quotations.",
+  "tombstone": null,
+  "church_act": {
+   "issuer": "Second Council of Constantinople",
+   "date": "0553-06-02",
+   "act": "Anathema 11, naming Origen",
+   "effect": "condemn",
+   "citation": "https://www.newadvent.org/fathers/3812.htm"
+  },
+  "span": {
+   "rule": "ingest.catena.read_chapter",
+   "count": 11
+  },
+  "judgment": null,
+  "added_by": "5.6b",
+  "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-10624",
+  "scope": "class",
+  "collection": "medieval",
+  "document_id": "3a0c58c7-d375-5706-a05f-77651d90df5a",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-a",
+  "detail": "The Catena's quotations of Theophylact of Ohrid, left out: on the chronology, a Byzantine archbishop writing after 1054, outside communion. Decided by Carter on 5 Oct 2026, accepting R1. Count: named quotations.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.catena.read_chapter",
+   "count": 366
+  },
+  "judgment": null,
+  "added_by": "5.6b",
+  "added_on": "2026-11-28"
+ },
+ {
   "id": "rm-10601",
   "scope": "class",
   "collection": "medieval",
@@ -47720,6 +47802,138 @@
   "judgment": null,
   "added_by": "5.6b",
   "added_on": "2026-11-26"
+ },
+ {
+  "id": "rm-10617",
+  "scope": "class",
+  "collection": "medieval",
+  "document_id": "6223b848-d680-53f9-b781-ecddad91aa39",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The Oxford editors' notes and references, printed in brackets in the text (\"[ed. note: …]\", \"[margin note: …]\", \"[Isa 53:8]\"); only their count is kept, as editor_note_count, and their scripture references as footnotes.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.catena._pieces",
+   "count": 883
+  },
+  "judgment": null,
+  "added_by": "5.6b",
+  "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-10619",
+  "scope": "class",
+  "collection": "medieval",
+  "document_id": "6223b848-d680-53f9-b781-ecddad91aa39",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-a",
+  "detail": "The quotations the Catena takes from the Opus imperfectum in Matthaeum (\"Pseudo-Chrys.\"), left out: on the testimony of its own text, which teaches Arian doctrine, its author was an Arian of the fifth century (J. van Banning, CCSL 87B, 1988). Decided by Carter on 5 Oct 2026, accepting R1. Count: named quotations.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.catena.read_chapter",
+   "count": 429
+  },
+  "judgment": null,
+  "added_by": "5.6b",
+  "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-10621",
+  "scope": "class",
+  "collection": "medieval",
+  "document_id": "6223b848-d680-53f9-b781-ecddad91aa39",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-a",
+  "detail": "The Catena's quotations of Origen, left out under rule A, limit 1: condemned by name. Decided by Carter on 5 Oct 2026, accepting R1. Count: named quotations.",
+  "tombstone": null,
+  "church_act": {
+   "issuer": "Second Council of Constantinople",
+   "date": "0553-06-02",
+   "act": "Anathema 11, naming Origen",
+   "effect": "condemn",
+   "citation": "https://www.newadvent.org/fathers/3812.htm"
+  },
+  "span": {
+   "rule": "ingest.catena.read_chapter",
+   "count": 310
+  },
+  "judgment": null,
+  "added_by": "5.6b",
+  "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-10623",
+  "scope": "class",
+  "collection": "medieval",
+  "document_id": "6223b848-d680-53f9-b781-ecddad91aa39",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-a",
+  "detail": "The Catena's one quotation of Josephus, left out: not a Christian. Decided by Carter on 5 Oct 2026, accepting R1.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.catena.read_chapter",
+   "count": 1
+  },
+  "judgment": null,
+  "added_by": "5.6b",
+  "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-10625",
+  "scope": "class",
+  "collection": "medieval",
+  "document_id": "6223b848-d680-53f9-b781-ecddad91aa39",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-a",
+  "detail": "The Catena's quotations of Eusebius of Caesarea, held out until Carter decides (NEEDS-CARTER, 5.6b): Nicaea II calls him a patron of Arius's heresy, without anathematizing him by name. Count: named quotations.",
+  "tombstone": null,
+  "church_act": {
+   "issuer": "Second Council of Nicaea",
+   "date": "0787-10-06",
+   "act": "Session VI, refuting the iconoclast definition: Eusebius 'noted throughout the whole Catholic Church as a patron of the heresy of Arius'",
+   "effect": "warn",
+   "citation": "https://archive.org/details/seventhgeneralc00mendgoog"
+  },
+  "span": {
+   "rule": "ingest.catena.read_chapter",
+   "count": 4
+  },
+  "judgment": null,
+  "added_by": "5.6b",
+  "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-10626",
+  "scope": "class",
+  "collection": "medieval",
+  "document_id": "6223b848-d680-53f9-b781-ecddad91aa39",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-a",
+  "detail": "The Catena's one quotation of \"Theod.\", which the Oxford editors could not find (\"non occ.\"), held out until Carter decides (NEEDS-CARTER, 5.6b): if, as the name suggests, it is Theodore of Mopsuestia, he is condemned by name.",
+  "tombstone": null,
+  "church_act": {
+   "issuer": "Second Council of Constantinople",
+   "date": "0553-06-02",
+   "act": "Anathema 12, naming Theodore of Mopsuestia",
+   "effect": "condemn",
+   "citation": "https://www.newadvent.org/fathers/3812.htm"
+  },
+  "span": {
+   "rule": "ingest.catena.read_chapter",
+   "count": 1
+  },
+  "judgment": null,
+  "added_by": "5.6b",
+  "added_on": "2026-11-28"
  },
  {
   "id": "rm-0127",

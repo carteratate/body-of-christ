@@ -1121,10 +1121,29 @@ def collection_files(collection: str, sources: str = SOURCES) -> list[str]:
     raise ValueError(f"unknown collection {collection!r}")
 
 
+def catena_units(path: str, source_file: str) -> list[SourceUnit]:
+    """The Catena Aurea (5.6b, `ingest.catena`): each Gospel chapter's verses and
+    quotations as a passage keeps them (the quoted author's name and the editors'
+    source out, their bracketed notes "note"), a quotation rule A leaves out
+    "excluded"; the title page and CCEL's index are not read."""
+    from ingest import catena
+    root = _read_thml(path)
+    units = []
+    for div in root.iter("div2"):
+        if not (div.get("title") or "").startswith("Chapter"):
+            continue
+        for pid, text, notes, region in catena.source_paragraphs(div):
+            units.append(SourceUnit(source_file, div.get("id"), text, region))
+            units += [SourceUnit(source_file, div.get("id"), n, "note") for n in notes]
+    return [u for u in units if u.text.strip()]
+
+
 def file_units(collection: str, source_file: str, sources: str = SOURCES) -> list[SourceUnit]:
     path = os.path.join(sources, collection, source_file)
     if collection == "summa":
         return summa_units(path, source_file)
+    if os.path.basename(source_file) in ("aquinas-catena1.xml", "aquinas-catena2.xml"):
+        return catena_units(path, source_file)
     if source_file.endswith(".xml"):
         return thml_units(path, source_file)
     if source_file.endswith(".txt") and any(

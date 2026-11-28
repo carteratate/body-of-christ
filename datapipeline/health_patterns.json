@@ -151,9 +151,11 @@
    "12a82ecc-e4bf-559a-9dba-8d8fbec56ac9",
    "29c6659f-a7ce-51c1-a485-863b4160e457",
    "38b15a66-fbc3-560f-8a64-363a0ff24ced",
+   "3a0c58c7-d375-5706-a05f-77651d90df5a",
    "4451945f-fec4-5ab0-8d9e-5da62287ed24",
    "44b734e0-b056-5f8d-92e9-0e98e3509848",
    "4e5b9787-4b81-50ef-8441-8991cc2ae804",
+   "6223b848-d680-53f9-b781-ecddad91aa39",
    "725a33d3-8e0c-5d4b-81e4-7c2dc5aefdf6",
    "8dec91d5-0b9f-5121-9b5e-b921e2f1eabe",
    "96d72c6a-b005-5e96-9f7f-ceca57042078",
@@ -271,6 +273,16 @@
     {
      "text": "Vatican City, 10 July 2023",
      "reason": "the dating line closing the Holy Father's responses (5.3a), not a heading"
+    }
+   ],
+   "3a0c58c7-d375-5706-a05f-77651d90df5a": [
+    {
+     "text": "There follows: “And gave to them, and said, ‘Take, eat: This is My Body.’ “",
+     "reason": "the Catena's connective, quoting the verse its Father goes on to"
+    },
+    {
+     "text": "There follows: “And He said unto them, ‘This is My Blood of the New Testament, which is shed for many.’ “",
+     "reason": "the Catena's connective, quoting the verse its Father goes on to"
     }
    ]
   }
