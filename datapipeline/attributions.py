@@ -353,6 +353,16 @@ WORKS[("church-fathers/npnf207/ii", "ii.xxiii")] = {
     "basis": f"Quasten, Patrología II (BAC 1978), pp. 404-407; CCC, footnotes citing "
              f"\"Catech. myst.\"; {R1_NPNF207}"}
 
+# ---------------------------------------------------------- 5.6a: Ambrose
+
+# NPNF2-10 (5.6a, #205). Ambrose is a Doctor; Quasten (Patrología III, ed. Di Berardino,
+# pp. 192-204) raises no doubt of any work the volume prints, and of the letters only Ep.
+# 23, which it does not print. Symmachus's Memorial leaves under rule A.
+R1_AMBROSE = f"{R1}, 5.6a addendum (Ambrose)"
+for _div in ("iv.i", "iv.ii", "iv.iii", "iv.iv", "iv.v", "iv.vi", "iv.vii", "iv.viii", "v"):
+    DOCUMENTS[f"church-fathers/npnf210/{_div}"] = {"certainty": "genuine",
+                                                   "basis": R1_AMBROSE}
+
 # The Creed of Nicaea Letter 125 quotes in Greek is cut under rule E
 # (`ingest.church_fathers.NOT_ENGLISH`).
 _CREED_NOTE = ("The Creed of Nicaea, which this letter quotes in full, is omitted: the "

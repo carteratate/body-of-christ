@@ -166,6 +166,16 @@ FATHERS_DATES = {
     # Cyril's lectures: "347 or 348" (Quasten); Gregory's orations and letters span his
     # life, with no one date.
     _CF + "npnf207/ii": (347, "347 or 348", "II (Spanish), Cyril of Jerusalem, p. 404"),
+    # 5.6a: Ambrose (Spanish vol. III, ed. Di Berardino). De officiis has no settled date
+    # (Baronius 377, the Maurists 391); the letters span his episcopate.
+    _CF + "npnf210/iv.i": (None, "between 377 and 391", "III (Spanish), Ambrose, p. 192"),
+    _CF + "npnf210/iv.ii": (381, "381", "III (Spanish), Ambrose, p. 197"),
+    _CF + "npnf210/iv.iii": (378, "378", "III (Spanish), Ambrose, p. 202"),
+    _CF + "npnf210/iv.iv": (378, "378 to 380", "III (Spanish), Ambrose, p. 196"),
+    _CF + "npnf210/iv.v": (390, "c. 390", "III (Spanish), Ambrose, p. 199"),
+    _CF + "npnf210/iv.vi": (384, "384 to 394", "III (Spanish), Ambrose, p. 201"),
+    _CF + "npnf210/iv.vii": (377, "377", "III (Spanish), Ambrose, p. 193"),
+    _CF + "npnf210/iv.viii": (377, "377 to 378", "III (Spanish), Ambrose, p. 194"),
 }
 # Works inside a container, by (work_id, work_key), as FATHERS_DATES.
 FATHERS_WORK_DATES = {
@@ -190,7 +200,7 @@ _LETTER = ("apostolic-fathers/ii.ii", "apostolic-fathers/iii.ii", "apostolic-fat
            "apostolic-fathers/vi.ii", "third-century-2/iv.iv", "third-century-3/v.iii",
            "third-century-3/ix.iv", "third-century-3/x.iii", "third-century-3/vi.vii",
            "third-century-3/vi.viii", "third-century-3/vi.x", "npnf208/ix",
-           "npnf207/iv")
+           "npnf207/iv", "npnf210/v")
 _TREATISE = ("apostolic-fathers/viii.ii", "apostolic-fathers/viii.iii",
              "apostolic-fathers/viii.iv", "apostolic-fathers/viii.v",
              "apostolic-fathers/viii.vi", "apostolic-fathers/viii.vii",
@@ -204,7 +214,8 @@ _TREATISE = ("apostolic-fathers/viii.ii", "apostolic-fathers/viii.iii",
              "third-century/iii.v", "third-century/iv.iii", "third-fourth-century/iii.ii",
              "third-fourth-century/iii.iii", "third-fourth-century/iii.iv",
              "third-fourth-century/iii.v", "third-fourth-century/v.ii", "incarnation",
-             "npnf208/vii",
+             "npnf208/vii", *(f"npnf210/{k}" for k in ("iv.i", "iv.ii", "iv.iv", "iv.v",
+                                                       "iv.vi", "iv.vii", "iv.viii")),
              "city-of-god/iv", "city-of-god/v", "on-the-holy-trinity/iv",
              *(f"on-the-holy-trinity/{k}" for k in ("iv.iii", "iv.iv", "iv.v", "iv.vi", "v",
                                                      "v.ii", "v.iii", "v.iv", "v.v", "v.vi",
@@ -215,7 +226,7 @@ FATHERS_GENRES = {
     **{_CF + k: "commentary" for k in ("third-fourth-century/vi.ii", "third-century-3/iv.iv")},
     **{_CF + k: "sermon" for k in ("on-the-holy-trinity/iv.vii", "third-century-3/xi.ix",
                                    "third-century-3/xi.x", "npnf208/viii", "npnf207/ii",
-                                   "npnf207/iii")},
+                                   "npnf207/iii", "npnf210/iv.iii")},
     _CF + "third-century/v.ii": "poem",
     _CF + "third-fourth-century/iii.vi": "poem",
     _CF + "on-the-holy-trinity/iv.ii": "manual",
@@ -274,6 +285,8 @@ TRANSLATION = {
     "church-fathers/on-the-holy-trinity.xml": NPNF1,
     "church-fathers/npnf204.xml": NPNF2,
     "church-fathers/npnf208.xml": "Blomfield Jackson (1895)",
+    "church-fathers/npnf210.xml": ("H. de Romestin, with E. de Romestin and H. T. F. "
+                                   "Duckworth (1896)"),
     "church-fathers/confessions.xml": "E. B. Pusey (1838)",
     "medieval/consolation-of-philosophy.xml": "W. V. Cooper (1902)",
     "medieval/imitation-of-christ.xml": "Aloysius Croft and Harold Bolton (1940)",

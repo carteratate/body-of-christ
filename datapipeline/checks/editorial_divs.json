@@ -666,6 +666,91 @@
  },
  {
   "collection": "church-fathers",
+  "file": "npnf210.xml",
+  "div": "iv.i.i",
+  "title": "Introduction.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf210.xml",
+  "div": "iv.ii.i",
+  "title": "Introduction.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf210.xml",
+  "div": "iv.iii.i",
+  "title": "Introduction.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf210.xml",
+  "div": "iv.iv.i",
+  "title": "Preface.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf210.xml",
+  "div": "iv.iv.ii",
+  "title": "Prefatory Note.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf210.xml",
+  "div": "iv.v.i",
+  "title": "Introduction.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf210.xml",
+  "div": "iv.vi.i",
+  "title": "Introduction.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf210.xml",
+  "div": "iv.vi.iii.xii",
+  "title": "Note on the Penitential Discipline of the Early Church.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf210.xml",
+  "div": "iv.vii.i",
+  "title": "Introduction.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf210.xml",
+  "div": "iv.viii.i",
+  "title": "Introduction.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf210.xml",
+  "div": "v.i",
+  "title": "Memorial of Symmachus, the Prefect of the City.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf210.xml",
+  "div": "v",
+  "title": "Selections from the Letters of St. Ambrose.",
+  "item": "5.6a",
+  "own_text": true
+ },
+ {
+  "collection": "church-fathers",
   "file": "on-the-holy-trinity.xml",
   "div": "ii",
   "title": "Preface",

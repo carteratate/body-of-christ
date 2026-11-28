@@ -49,7 +49,10 @@ from ingest import church_fathers, editorial  # noqa: E402
 from scripts import editorial_removals as er  # noqa: E402
 
 ITEM = "5.6a"
-IDS = (11501, 11999)
+# Ambrose's part of 5.6a's second block (Carter, 26 Nov 2026: rm-13001 to rm-15999), clear
+# of the rm-13001 to rm-13231 #519 holds: rm-13301 to rm-13699. Pseudo-Dionysius takes
+# rm-13701 to rm-13999, Chrysostom rm-14001 onward.
+IDS = (13301, 13699)
 COLLECTION = "church-fathers"
 NOTE_RULE = "common._p_text_without_notes"
 NOTE_DETAIL = ("Translator and editor footnotes (ThML <note>) printed inline in the passages; "
@@ -58,6 +61,7 @@ R1_ADDENDUM = "docs/research/R1-rule-a-dating.md, 5.6a addendum (Basil)"
 QUASTEN = "Quasten, Patrología II (BAC 1978)"
 
 T_NOT_CHRISTIAN = "Removed because its author was not a Christian."
+R1_AMBROSE = R1_ADDENDUM.replace("(Basil)", "(Ambrose)")
 T_JULIAN = ("Removed because this letter is in the name of the emperor Julian, who had "
             "abandoned the faith.")
 _LIBANIUS = ("Rule A: a letter of Libanius, the pagan sophist, to Basil; its author was not a "
@@ -73,6 +77,14 @@ EXCLUDED = {
     # NPNF2-07: Cyril and Gregory of Nazianzus are Doctors, and the volume prints no
     # letter by another writer.
     "npnf207.xml": {},
+    # NPNF2-10: the Memorial of Symmachus, the pagan prefect, which Ambrose's Letter XVIII
+    # answers.
+    "npnf210.xml": {
+        "v.iii": ("rule-a", "Rule A: the Memorial of Symmachus, prefect of Rome, who wrote it "
+                            "for the senate's pagans to restore the Altar of Victory; its "
+                            f"author was not a Christian ({R1_AMBROSE}).",
+                  T_NOT_CHRISTIAN, None),
+    },
     "npnf208.xml": {
         **{div: ("rule-a",
                  "Rule A: a letter in the name of the emperor Julian, who had abandoned the "
@@ -106,7 +118,15 @@ _BASIL_RULE_A = {
     "church_acts": [], "decision": "include"}
 _DOCTOR_207 = ("{} is a Doctor of the Church: limit 2 passes his works whatever their date "
                f"({R1_ADDENDUM.replace('(Basil)', '(Cyril and Gregory of Nazianzus)')}).")
+_DOCTOR_210 = {"applies": True, "communion_start": None, "communion_end": None,
+               "work_date": None, "chronology_source": None, "church_acts": [],
+               "decision": "include",
+               "decision_basis": "Ambrose is a Doctor of the Church: limit 2 passes his works "
+                                 f"whatever their date ({R1_AMBROSE})."}
 RULE_A = {
+    **{f"church-fathers/npnf210/{div}": _DOCTOR_210
+       for div in ("iv.i", "iv.ii", "iv.iii", "iv.iv", "iv.v", "iv.vi", "iv.vii", "iv.viii",
+                   "v")},
     "church-fathers/npnf207/ii": {
         "applies": True, "communion_start": None, "communion_end": None,
         "work_date": "0347-01-01", "chronology_source": f"{QUASTEN}, pp. 404-407",

@@ -148,17 +148,26 @@
   ],
   "documents": [
    "0715be7b-c108-55c0-bad8-d989fb8cdd16",
+   "0769c32c-0783-54ce-96e2-def8a53b9014",
    "12a82ecc-e4bf-559a-9dba-8d8fbec56ac9",
+   "1788b3a4-def4-559b-a270-7b8e0b6b6df6",
+   "1aa96764-3fdc-5c93-bde9-bd04ad7cac7a",
+   "1c753b15-e075-58cd-9380-e240a03f6d2d",
+   "20a3c86c-4463-520e-b8fd-e67dcebec19f",
    "29c6659f-a7ce-51c1-a485-863b4160e457",
    "38b15a66-fbc3-560f-8a64-363a0ff24ced",
    "4451945f-fec4-5ab0-8d9e-5da62287ed24",
    "44b734e0-b056-5f8d-92e9-0e98e3509848",
    "4e5b9787-4b81-50ef-8441-8991cc2ae804",
+   "6a8a7928-6f37-513a-9452-71292cc5b6fb",
    "725a33d3-8e0c-5d4b-81e4-7c2dc5aefdf6",
+   "806ab366-f7d7-5cdc-97c8-c22a1e0a57c2",
    "8dec91d5-0b9f-5121-9b5e-b921e2f1eabe",
    "96d72c6a-b005-5e96-9f7f-ceca57042078",
+   "b685ad5e-ecd5-5145-8aa5-1a9fa29588bb",
    "b9d4a449-5cbd-516e-a7e7-f0b30e5f1754",
    "bb2ce4ce-5b00-5a10-9a06-d1a5c1343eb2",
+   "ef51d69d-82c7-543a-80ba-ea6de971db03",
    "f148ae93-66ca-5a32-b0ba-e5d0991b8bb3"
   ],
   "authors": {
@@ -167,6 +176,16 @@
    ]
   },
   "not_headings": {
+   "20a3c86c-4463-520e-b8fd-e67dcebec19f": [
+    {
+     "text": "…ἦ ῾ τάχα χήρη",
+     "reason": "a line of Homer Ambrose quotes in Greek (Concerning Repentance II.5), not a heading"
+    },
+    {
+     "text": "… τάχα γάρ σε κατακνέουσιν ᾽Αχαιοὶ",
+     "reason": "a line of Homer Ambrose quotes in Greek (Concerning Repentance II.5), not a heading"
+    }
+   ],
    "0715be7b-c108-55c0-bad8-d989fb8cdd16": [
     {
      "text": "5. The Crucified King Himself calls you by your own name: “Come, O my beloved, come, and let Me crown thee!”",
