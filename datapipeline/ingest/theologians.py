@@ -1150,7 +1150,9 @@ def _cloud_chapters(root):
 # Part I's seventeenth as "CHAPTER XV", which its place corrects.
 # Hilton's 1901 printing cites a whole chapter in Arabic numerals and "St" without its stop
 # ("1 Cor. 13.", "St Matt. 5."), which `scripture_reference(vulgate=True)` reads.
-_EDITION_REFERENCES = frozenset({"hilton-ladder.xml", "hilton-treatise.xml"})
+# The Pensées' notes cite "Ps. 119. 36." and "Matthew, 7:7," (scripture_notes).
+_EDITION_REFERENCES = frozenset({"hilton-ladder.xml", "hilton-treatise.xml",
+                                 "pascal-pensees.xml"})
 _SCALE_HEAD = re.compile(r"^(CHAPTER|SECTION) ([IVXL]+)\b:?\s*(.*)$")
 
 
@@ -1444,6 +1446,29 @@ def _everlasting_split(part, chapter) -> list:
     return out
 
 
+# Swinburne's two stanzas in Part II ch. III, which the file sets side by side, a row of
+# both to a paragraph and the columns parted by tabs: read column by column into one verse
+# block, eight lines.
+_EVERLASTING_COLUMNS = ("v.iii-p2", "v.iii-p3", "v.iii-p4", "v.iii-p5")
+
+
+def _everlasting_columns(chapter) -> None:
+    rows = [next(p for p in chapter if p.get("id") == i) for i in _EVERLASTING_COLUMNS]
+    cells = [re.split(r"\t+", "".join(p.itertext()).strip()) for p in rows]
+    if any(len(c) != 2 for c in cells):
+        raise ValueError("chesterton-everlasting.xml: Swinburne's columns are not two")
+    verse = Element("verse", {"id": _EVERLASTING_COLUMNS[0]})
+    for text in [c[0] for c in cells] + [c[1] for c in cells]:
+        line = Element("l")
+        line.text = " ".join(text.split())
+        verse.append(line)
+    verse.tail = rows[-1].tail
+    position = list(chapter).index(rows[0])
+    for row in rows:
+        chapter.remove(row)
+    chapter.insert(position, verse)
+
+
 def _everlasting_heads(div) -> list[str]:
     return [_EVERLASTING_HEADS.get(_text(h), _text(h))
             for h in div if h.tag in _HEAD_TAGS and _text(h)]
@@ -1476,6 +1501,7 @@ def _everlasting_chapters(root):
                 lead=tuple(pending) + ((head, 1, True),))))
             pending = []
     part = _div(root, "v")
+    _everlasting_columns(_div(root, "v.iii"))
     for div, label in _everlasting_split(part, _div(root, "v.v")):
         # Its first heading line ("VI", which the editor would read as a bare number)
         # opens it as a printed heading line does; the title paragraph under it stays.
@@ -1555,7 +1581,7 @@ WORKS: tuple[ThmlWork, ...] = (
     ThmlWork(file="chesterton-everlasting.xml",
              url="https://ccel.org/ccel/c/chesterton/everlasting.xml",
              title="The Everlasting Man", author="G. K. Chesterton", year=1925,
-             translation=None, chapters=_everlasting_chapters, genre="treatise"),
+             translation=None, chapters=_everlasting_chapters, genre="other"),   # apologetics
 )
 
 

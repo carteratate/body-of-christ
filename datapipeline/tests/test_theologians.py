@@ -766,7 +766,7 @@ def test_pensees_are_the_fourteen_sections_with_brunschvicgs_numbers():
     assert "translated by W. F. Trotter" not in text                   # the title page
     assert sum(p.metadata.get("editor_note_count", 0) for p in doc.passages) == 233
     refs = [f["text"] for p in doc.passages for f in p.metadata.get("footnotes") or []]
-    assert len(refs) == 136 and "Is. 45:15." in refs
+    assert len(refs) == 140 and "Is. 45:15." in refs and "Ps. 119. 36." in refs
     assert (doc.year, doc.translation, doc.notes) == (1662, "W. F. Trotter (1910)",
                                                        T.PENSEES_NOTE)
 
@@ -797,6 +797,10 @@ def test_everlasting_man_is_its_parts_conclusion_and_appendices():
         assert gone not in text
     assert "a story I once wrote." in text and "much truer of journalists." in text
     assert "is a demd outline." in text and "THE EVERLASTING MAN" not in text  # title page
+    # Swinburne's two stanzas, set side by side in the file, read column by column.
+    assert ("'No sign that ever was given\nTo faithful or faithless eyes\nShowed ever beyond "
+            "clouds riven\nSo clear a paradise.\nEarth's creeds may be seventy times seven\n"
+            "And blood have defiled each creed") in text
     assert doc.translation is None
 
 

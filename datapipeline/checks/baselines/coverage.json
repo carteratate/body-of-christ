@@ -8,7 +8,7 @@
   "church-law": "feat/203-papal-universal-law e5c9867",
   "councils": "feat/1.2b-trent-waterworth 656e43a",
   "encyclicals": "worktree-bridge-cse_01A8fdmje4m5ou3yKwMSugB5 aee69b1",
-  "medieval": "feat/5.6b-pascal-chesterton 360a6100",
+  "medieval": "feat/5.6b-pascal-chesterton c01b116d",
   "papal-documents": "feat/203-papal-universal-law e5c9867",
   "roman-curia": "feat/5.3a-roman-curia 664a972e",
   "summa": "feat/1.7-summa-adapter 74b5329"
@@ -1146,8 +1146,8 @@
   },
   "medieval/../theologians/chesterton-everlasting.xml": {
    "body_chars": 583290,
-   "covered_chars": 582922,
-   "pct": 99.94
+   "covered_chars": 582721,
+   "pct": 99.9
   },
   "medieval/../theologians/desales-devout_life.xml": {
    "body_chars": 435448,
@@ -3635,8 +3635,8 @@
    "collection": "medieval",
    "source_file": "../theologians/chesterton-everlasting.xml",
    "body_chars": 583290,
-   "covered_chars": 582922,
-   "pct": 99.94
+   "covered_chars": 582721,
+   "pct": 99.9
   },
   "c556327d-58ae-5934-ac53-ab8edb93943f": {
    "collection": "medieval",
