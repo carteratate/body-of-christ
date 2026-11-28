@@ -163,7 +163,28 @@
    "f148ae93-66ca-5a32-b0ba-e5d0991b8bb3",
    "29c6659f-a7ce-51c1-a485-863b4160e457",
    "4e5b9787-4b81-50ef-8441-8991cc2ae804",
-   "b9d4a449-5cbd-516e-a7e7-f0b30e5f1754"
+   "b9d4a449-5cbd-516e-a7e7-f0b30e5f1754",
+   "c4fc1ed4-6b5f-58c0-9f28-65666c45084e",
+   "0769c32c-0783-54ce-96e2-def8a53b9014",
+   "1788b3a4-def4-559b-a270-7b8e0b6b6df6",
+   "1aa96764-3fdc-5c93-bde9-bd04ad7cac7a",
+   "1c753b15-e075-58cd-9380-e240a03f6d2d",
+   "20a3c86c-4463-520e-b8fd-e67dcebec19f",
+   "6a8a7928-6f37-513a-9452-71292cc5b6fb",
+   "76c8f888-1ca9-5651-a718-7706948235d2",
+   "806ab366-f7d7-5cdc-97c8-c22a1e0a57c2",
+   "b685ad5e-ecd5-5145-8aa5-1a9fa29588bb",
+   "37ca126c-d7ad-5dd4-b81d-4b73a1794951",
+   "619bfcf9-8ae3-590c-94dd-bdb9be431c11",
+   "70347ebd-4832-59b6-813f-aeb2e120837b",
+   "75cc7965-7501-595d-af44-9997bb7498be",
+   "7f052676-7c0c-5904-b257-7ca10d489010",
+   "89c72d94-efdd-5fe2-8e09-52e24d8c5322",
+   "9398a664-a690-5431-a2cc-46046a3be21a",
+   "a6627b58-1917-5f58-ab91-8054f951ff9b",
+   "b7c98b46-5298-5307-9324-c8b2d9802b6b",
+   "e7750a2a-ddc8-53f5-9a88-c34ba73acd90",
+   "fd809b86-2e8b-585d-943f-9a2f389eb28e"
   ],
   "authors": {
    "councils": [
@@ -361,6 +382,32 @@
     {
      "text": "Vatican City, 10 July 2023",
      "reason": "the dating line closing the Holy Father's responses (5.3a), not a heading"
+    }
+   ],
+   "20a3c86c-4463-520e-b8fd-e67dcebec19f": [
+    {
+     "text": "…ἦ ῾ τάχα χήρη",
+     "reason": "a line of Homer Ambrose quotes in Greek (Concerning Repentance II.5), not a heading"
+    },
+    {
+     "text": "… τάχα γάρ σε κατακνέουσιν ᾽Αχαιοὶ",
+     "reason": "a line of Homer Ambrose quotes in Greek (Concerning Repentance II.5), not a heading"
+    }
+   ],
+   "619bfcf9-8ae3-590c-94dd-bdb9be431c11": [
+    {
+     "text": "Gregory to Fantinus, &c",
+     "reason": "Gregory's salutation, the letter's opening line"
+    }
+   ],
+   "e7750a2a-ddc8-53f5-9a88-c34ba73acd90": [
+    {
+     "text": "Gregory to Maximianus, bishop of Syracuse",
+     "reason": "Gregory's salutation, the letter's opening line"
+    },
+    {
+     "text": "Gregory to John, Bishop of the Corinthians",
+     "reason": "Gregory's salutation, the letter's opening line"
     }
    ]
   }

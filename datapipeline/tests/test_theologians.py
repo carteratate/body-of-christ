@@ -1,7 +1,8 @@
 """5.6b's theologians and spiritual writers (issue #207), from CCEL ThML: Teresa of Avila,
 Francis de Sales, Julian of Norwich, Thérèse of Lisieux and Ignatius of Loyola; and from
 Project Gutenberg text, Alphonsus Liguori, Brother Lawrence and John Henry Newman; the
-Cloud of Unknowing and Walter Hilton from CCEL ThML."""
+Cloud of Unknowing, Walter Hilton, Pascal's Pensées and Chesterton's Everlasting Man
+from CCEL ThML."""
 import os, sys
 os.environ.setdefault("DATABASE_URL", "postgresql://test:test@localhost/test")
 os.environ.setdefault("OPENAI_API_KEY", "sk-test")
@@ -56,9 +57,11 @@ def test_the_documents_under_the_collection_key():
                             "An Essay on the Development of Christian Doctrine",
                             "Apologia pro Vita Sua",
                             "Introduction to the Devout Life",
+                            "Pensées",
                             "Revelations of Divine Love",
                             "The Autobiography of St. Ignatius",
                             "The Cloud of Unknowing",
+                            "The Everlasting Man",
                             "The Glories of Mary",
                             "The Idea of a University",
                             "The Interior Castle",
@@ -74,7 +77,7 @@ def test_the_documents_under_the_collection_key():
         assert d.author in ("Teresa of Avila", "Francis de Sales", "Julian of Norwich",
                             "Thérèse of Lisieux", "Ignatius of Loyola",
                             "Alphonsus Liguori", "Brother Lawrence", "John Henry Newman",
-                            "Anonymous", "Walter Hilton")
+                            "Anonymous", "Walter Hilton", "Blaise Pascal", "G. K. Chesterton")
         # The source key is the file's path under sources/.
         assert "../" + d.metadata["source_key"] == d.metadata["source_file"]
     assert (_castle().year, _life().year) == (1577, 1565)
@@ -362,7 +365,11 @@ def test_the_works_are_opted_into_the_heading_checks():
     import health
 
     documents = health.load_patterns()["H7_unmarked_heading"]["documents"]
-    assert {d.id for d in _built().values()} <= set(documents)
+    # The Pensées print no headings (the sections and their titles are Brunschvicg's,
+    # labels only), so there is nothing to check; their short fragments would read as
+    # headings.
+    marking = {d.id for d in _built().values() if d.title != "Pensées"}
+    assert marking <= set(documents) and _pensees().id not in documents
 
 
 # --------------------------------------------------------------------------- Julian, Thérèse
@@ -892,3 +899,87 @@ def test_treatise_is_its_sixteen_chapters():
     assert "Dear Brother in Christ, —There be in the" in first.content
     assert "Written by WALTER HILTON" not in _text(doc)
     assert _text(doc).rstrip().endswith("Amen.")                  # "FINIS." is the printer's
+
+
+# --------------------------------------------------------------------------- Pascal, Chesterton
+
+def _pensees():
+    return _built()["Pensées"]
+
+
+def _everlasting():
+    return _built()["The Everlasting Man"]
+
+
+def test_pensees_are_the_fourteen_sections_with_brunschvicgs_numbers():
+    doc = _pensees()
+    labels = _labels(doc)
+    assert len(labels) == 14 and labels[0] == "Section I. Thoughts on Mind and on Style"
+    assert "Section III. Of the Necessity of the Wager" in labels
+    assert labels[-1] == "Section XIV. Appendix: Polemical Fragments"
+    text = _text(doc)
+    # The sections' titles are the editor's: labels, not text, and nothing is marked.
+    assert "SECTION I" not in text and not any(_heads(p) for p in doc.passages)
+    assert doc.passages[0].content.startswith("1. The difference between the mathematical")
+    assert "233. Infinite—nothing." in text
+    assert "translated by W. F. Trotter" not in text                   # the title page
+    assert sum(p.metadata.get("editor_note_count", 0) for p in doc.passages) == 233
+    refs = [f["text"] for p in doc.passages for f in p.metadata.get("footnotes") or []]
+    assert len(refs) == 140 and "Is. 45:15." in refs and "Ps. 119. 36." in refs
+    # Four notes the file cites wrongly ("Ps. 167:20.", "Rom. 12:2", "Matt. 18:2.",
+    # "John 5:7.").
+    assert {"Ps. 147:20.", "Rom. 12:21.", "John 18:4.", "1 John 5:8."} <= set(refs)
+    assert not {"Ps. 167:20.", "Rom. 12:2.", "Matt. 18:2.", "John 5:7."} & set(refs)
+    assert text.count("II Macc.") == 3 and "Ii Macc" not in text
+    assert not text.rstrip().endswith("END")                   # the printer's "THE END"
+    assert (doc.year, doc.translation, doc.notes) == (1662, "W. F. Trotter (1910)",
+                                                       T.PENSEES_NOTE)
+
+
+def test_everlasting_man_is_its_parts_conclusion_and_appendices():
+    doc = _everlasting()
+    labels = _labels(doc)
+    assert labels[:3] == ["Prefatory Note", "Introduction. The Plan of This Book",
+                          "Part I · Chapter I. The Man in the Cave"]
+    # The sixth chapter and the Conclusion, which the file runs into the fifth.
+    assert labels[-5:] == ["Part II · Chapter V. The Escape from Paganism",
+                           "Part II · Chapter VI. The Five Deaths of the Faith",
+                           "Conclusion. The Summary of This Book",
+                           "Appendix I. On Prehistoric Man",
+                           "Appendix II. On Authority and Accuracy"]
+    assert "Part II · Chapter III. The Strangest Story in the World" in labels
+    assert len(labels) == 19
+    first = next(p for p in doc.passages if p.chapter_label == labels[2])
+    assert _heads(first) == [("PART I", 1, False), ("On the Creature Called Man", 1, False),
+                             ("I. THE MAN IN THE CAVE", 1, True)]
+    sixth = next(p for p in doc.passages if p.chapter_label == labels[-4])
+    assert _heads(sixth) == [("VI", 1, False), ("THE FIVE DEATHS OF THE FAITH", 1, True)]
+    note = next(p for p in doc.passages if p.chapter_label == "Prefatory Note")
+    assert _heads(note) == [("PREFATORY NOTE", 1, True)]
+    text = _text(doc)
+    # The CCEL file's insertions, none in the 1925 text.
+    for gone in ("[Manalive]", "[i.e. Jesus]", "(sic)", "[damned", "journalist[s]"):
+        assert gone not in text
+    assert "a story I once wrote." in text and "much truer of journalists." in text
+    # Four paragraphs the file prints without their full stop stay paragraphs, stopped.
+    for end in ("the life of man.", "gods to destroy.", "love of the natural.",
+                "clear as crystal."):
+        assert any(p.content.endswith(end) or end + "\n\n" in p.content
+                   for p in doc.passages), end
+    assert "destroy Hannibal" not in text and "crystal But" not in text
+    assert "is a demd outline." in text and "THE EVERLASTING MAN" not in text  # title page
+    # Swinburne's two stanzas, set side by side in the file, read column by column.
+    assert ("'No sign that ever was given\nTo faithful or faithless eyes\nShowed ever beyond "
+            "clouds riven\nSo clear a paradise.\nEarth's creeds may be seventy times seven\n"
+            "And blood have defiled each creed") in text
+    assert doc.translation is None
+
+
+def test_english_originals_name_no_translator():
+    import document_facts
+    assert document_facts.card_translator(
+        {"document_id": _everlasting().id, "translation": "",
+         "source_credit": "Sourced via CCEL.org"}) == ""
+    # Any other document with no translation still names none and is refused.
+    assert document_facts.card_translator(
+        {"document_id": "x", "translation": "", "source_credit": "Sourced via CCEL.org"}) is None
