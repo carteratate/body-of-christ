@@ -818,6 +818,13 @@ def test_catena_attributes_every_passage_to_one_father():
                 assert C.label(para) is None, (p.anchor, para[:60])
                 assert C._INNER.search(para) is None, (p.anchor, para[:60])
             assert not _EXCLUDED_NAME.search(p.content), p.anchor
+            # No editors' source is left over where the name was taken out: a verse
+            # number from a reference it held ("5: This text"), a stray stop, a work.
+            heads = {p.content[m["at"]:m["end"]] for m in p.metadata.get("headings") or []}
+            for para in p.content.split("\n\n"):
+                if para not in heads:
+                    assert not re.match(r"^(?:\d+:\s|[.;:,]|Hom\.|Hierom\.)", para), \
+                        (p.anchor, para[:40])
         assert len({p.reference for p in doc.passages}) == len(doc.passages)
         assert doc.author == "Thomas Aquinas (compiler)"
         assert doc.translation == "Oxford translation, edited by John Henry Newman (1842)"
@@ -840,7 +847,7 @@ def test_catena_leaves_out_rule_a_quotations_and_the_editors_brackets():
     assert "Bede" in authors and "Pseudo-Jerome" in authors and "Theophylact" not in authors
     notes = sum(p.metadata.get("editor_note_count", 0) for p in _matthew().passages)
     refs = [f["text"] for p in _matthew().passages for f in p.metadata.get("footnotes") or []]
-    assert notes == 882 and len(refs) == 580 and "Isa 53:8." in refs
+    assert notes == 885 and len(refs) == 581 and "Isa 53:8." in refs
     # Faustus speaks inside Augustine's reply to him, under Augustine's name.
     faustus = next(p for p in _matthew().passages if "Faustus; But what if" in p.content)
     assert faustus.passage_author == "Augustine"

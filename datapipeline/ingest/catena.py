@@ -91,8 +91,11 @@ _NAMES = "|".join(re.escape(k) for k in _KEYS)
 # source may end in a semicolon or a closing quote, as the file sometimes prints it
 # ("Chrys.; That", "Pseudo-Jerome; Or", "Chrys.” Because").
 # Case is not significant: the file prints some names in capitals ("HILARY; Or").
-_LABEL = re.compile(rf"^({_NAMES})\b\.?(?:(?P<source>[^:]{{0,160}}?)\s*:|\s*[;\u201d])\s*",
-                    re.IGNORECASE)
+# The source ends at a colon before a space or a stop, not inside a reference it holds
+# ("Jerome, Hosea 6:5: This text"); a stop the file prints after the colon goes with it
+# ("Chrys.:. This was", "Hilary:; The").
+_LABEL = re.compile(rf"^({_NAMES})\b\.?(?:(?P<source>(?:[^:]|:(?![\s.;])){{0,160}}?)\s*:(?=[\s.;]|$)"
+                    rf"|\s*[;\u201d])[\s.;]*", re.IGNORECASE)
 _BY_CASE = {k.casefold(): v for k, v in AUTHORS.items()}
 # A second quotation's name inside a paragraph, after a sentence end: "… the whole.
 # Theophylact: And when he has sold it …". Only with its colon, so Contra Faustum's
@@ -129,6 +132,13 @@ TEXT_FIXES = {"iii.xi-p34": (("[p 223\u201d /&gt; ", ""),),
               "ii.xxv-p14": (("Chrys., Hom. lxxviii, In", "Chrys., Hom. lxxviii: In"),),
               "ii.i-p96": (("Remig. Christ is also Booz", "Remig.: Christ is also Booz"),),
               "ii.xviii-p161": (("Chrys. That none", "Chrys.: That none"),),
+              # Two sources ending in a semicolon for their colon.
+              "ii.i-p331": (("Jerome, in Isa 7:14; Since", "Jerome, in Isa 7:14: Since"),),
+              "ii.i-p341": (("Jerome, in Isa 7:14; The LXX", "Jerome, in Isa 7:14: The LXX"),),
+              # A name, then its source after a second colon.
+              "ii.vi-p320": (("Chrys.: Hom., xxii:", "Chrys., Hom., xxii:"),),
+              "iii.i-p12": (("Jerome: Hierom. ad Pammach, Epist 57:",
+                             "Jerome, Hierom. ad Pammach, Epist 57:"),),
               "ii.xxvi-p104": (("REMIG. But", "REMIG.: But"),),
               "ii.xx-p84": (("City of God, xviii, 49 In His", "City of God, xviii, 49: In His"),),
               # An editor's note in Matthew 1 the file never closes; it ends after the
@@ -283,6 +293,10 @@ def _cls(p) -> str | None:
 # Which of two Fathers of one name a quotation is, by paragraph id: the letters "Epist.
 # lib. iv. 166" are Isidore of Pelusium's (Isidore of Seville left no such collection).
 _AUTHOR_BY_PARAGRAPH = {"ii.i-p34": "Isidore of Pelusium"}
+# A paragraph with no name straight after a verse continues the Father before the verse
+# only where listed (Matthew 1, after verses 6-8, the Gloss's count of the generations);
+# any other stops the build.
+_CONTINUES_ACROSS_VERSE = frozenset({"ii.i-p110"})
 # Contra Faustum's speaker lines (Matthew 5), which open with Augustine's name and keep
 # it: Augustine answers Faustus, whose words he quotes, all under Augustine's name.
 _SPEAKERS = frozenset({"ii.v-p199", "ii.v-p201", "ii.v-p206"})
@@ -354,6 +368,7 @@ def read_chapter(div) -> list[Group]:
     current: Group | None = None
     missing = []
     last_scripture = False
+    pending: list[str] = []            # an editor's note after a verse, for what follows
     for para, named in _authored(div):
         if para.cls == "scripture":
             if not last_scripture:
@@ -363,6 +378,9 @@ def read_chapter(div) -> list[Group]:
             verse = _verse_label(lemma) or verse
             current = None
             continue
+        if last_scripture and not named and para.text \
+                and para.pid not in _CONTINUES_ACROSS_VERSE:
+            missing.append(para.pid)
         last_scripture = False
         author = named or author
         if author is None:
@@ -376,11 +394,16 @@ def read_chapter(div) -> list[Group]:
                 target = current.paras[-1] if current and current.paras else None
                 if target is not None:
                     target.pieces += [("note", n) for n in para.notes]
+                else:
+                    pending += para.notes
             continue
         if current is None or current.author != author:
             current = Group(author, verse, lemma)
             lemma = []
             groups.append(current)
+        if pending:
+            para.pieces = [("note", n) for n in pending] + para.pieces
+            pending = []
         current.paras.append(para)
     if missing:
         raise ValueError(f"catena: no author for {', '.join(missing)}")

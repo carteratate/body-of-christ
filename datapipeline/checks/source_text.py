@@ -1142,7 +1142,8 @@ def file_units(collection: str, source_file: str, sources: str = SOURCES) -> lis
     path = os.path.join(sources, collection, source_file)
     if collection == "summa":
         return summa_units(path, source_file)
-    if os.path.basename(source_file) in ("aquinas-catena1.xml", "aquinas-catena2.xml"):
+    from ingest import catena
+    if os.path.basename(source_file) in catena.FILES:
         return catena_units(path, source_file)
     if source_file.endswith(".xml"):
         return thml_units(path, source_file)
