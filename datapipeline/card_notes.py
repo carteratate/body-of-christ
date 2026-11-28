@@ -470,9 +470,10 @@ def document_entries(document: Document, work_id: str | None) -> list[dict]:
     """The document's `card_notes`: its own notes, then each work's, in stored order."""
     entries = []
     for field in ("attribution_note", "notes"):
-        # A work that clears the field ("", 3.2: the Muratorian Fragment's notes) is not
-        # covered by the document's note: the entry leaves its passages out.
-        cleared = tuple(w.work_key for w in document.works if getattr(w, field) == "")
+        # A work that clears the field ("", 3.2: the Muratorian Fragment's notes) or sets
+        # its own (5.6a: Letter XI of Dionysius, a later forgery) is not covered by the
+        # document's note: the entry leaves its passages out.
+        cleared = tuple(w.work_key for w in document.works if getattr(w, field) is not None)
         entries += [n.entry(except_work_keys=cleared)
                     for n in fact_notes(getattr(document, field))]
     entries += [n.entry() for n in DOCUMENT_NOTES.get(work_id or "", ())]

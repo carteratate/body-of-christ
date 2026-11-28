@@ -32,7 +32,8 @@ from ingest.editorial import (PLAIN_CALLERS, RULE_LINE, Editor, Removed, _cut_br
                                _record, span_sha1, strip_editorial_lines)
 from ingest.editorial_keep import QuoteEdit, kept_quotes
 from ingest import stromata_chadwick
-from ingest.thml_doc import ChapterPlan, _chapter_label, _clip, distinct_titles, make_doc
+from ingest.thml_doc import (LABEL_MAX_CHARS, ChapterPlan, _chapter_label, _clip,
+                             distinct_titles, make_doc)
 
 _SRC_DIR = os.path.join(os.path.dirname(os.path.dirname(__file__)), "sources", "church-fathers")
 _SINGLE_AUTHOR = {"confessions.xml": "Augustine"}
@@ -182,8 +183,11 @@ _LETTER_FIX = {("npnf207.xml", "iv.iv.ii.i"): "XI"}
 # Gregory's letters without an address line: the division they stand in names it.
 _LETTER_ADDRESS = {("npnf207.xml", "iv.iii"): "To Basil"}
 # A chapter whose end is the editor's, from this paragraph on: Gifford's appendix to
-# Lecture IX, variant readings from a homily printed under Basil's name.
-_NPNF_TAILS = {("npnf207.xml", "ii.xiii"): "ii.xiii-p86"}
+# Lecture IX, variant readings from a homily printed under Basil's name, and Parker's
+# signed close.
+_NPNF_TAILS = {("npnf207.xml", "ii.xiii"): "ii.xiii-p86",
+               # Parker's close to the Ecclesiastical Hierarchy, signed and dated.
+               ("dionysius-works.xml", "iii.iii.vii"): "iii.iii.vii-p36"}
 
 # ------------------------------------------------------------------ 1.8c: names
 
@@ -877,7 +881,9 @@ def _dionysius_head(filename, elem, parent_map=None) -> _Head:
     if m is None:
         raise ValueError(f"{elem.get('id')}: no Caput in {title!r}")
     number = f"Chapter {m.group(1).upper()}"
-    if len(subjects) == 1:
+    # One subject is the label's title, unless the label would clip it; then it stays in
+    # the text, marked, like several.
+    if len(subjects) == 1 and len(_text(subjects[0]).rstrip(" .")) <= LABEL_MAX_CHARS:
         return _Head(number, _text(subjects[0]).rstrip(" ."), lines + subjects)
     return _Head(number, "", lines, headings=[(b, 2) for b in subjects])
 

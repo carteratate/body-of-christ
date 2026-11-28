@@ -6321,7 +6321,15 @@
    "certainty": "pseudonymous",
    "clavis": null,
    "basis": "docs/research/R1-rule-a-dating.md, 5.6a addendum (Pseudo-Dionysius)",
-   "editorial_judgments": []
+   "editorial_judgments": [
+    {
+     "source_file": "dionysius-works.xml",
+     "element_id": "i.ii-p1",
+     "quote": "THE Treatise on “Divine Names” was written by Dionysius, at the request of Timothy, and at the instigation of Hierotheus",
+     "verdict": "genuine",
+     "overridden_by_plan": true
+    }
+   ]
   },
   "works": [],
   "genre": "treatise",
@@ -6592,7 +6600,15 @@
    "certainty": "pseudonymous",
    "clavis": null,
    "basis": "docs/research/R1-rule-a-dating.md, 5.6a addendum (Pseudo-Dionysius)",
-   "editorial_judgments": []
+   "editorial_judgments": [
+    {
+     "source_file": "dionysius-works.xml",
+     "element_id": "iii.i.iv-p29",
+     "quote": "Yet eccentric critics, on account of the precise theology, cannot believe that the works were written; by a learned Greek,—Chief of the Areopagus—who forsook all to follow Christ",
+     "verdict": "genuine",
+     "overridden_by_plan": true
+    }
+   ]
   },
   "works": [],
   "genre": "treatise",
@@ -6634,7 +6650,15 @@
    "certainty": "pseudonymous",
    "clavis": null,
    "basis": "docs/research/R1-rule-a-dating.md, 5.6a addendum (Pseudo-Dionysius)",
-   "editorial_judgments": []
+   "editorial_judgments": [
+    {
+     "source_file": "dionysius-works.xml",
+     "element_id": "iii.i.iv-p29",
+     "quote": "Yet eccentric critics, on account of the precise theology, cannot believe that the works were written; by a learned Greek,—Chief of the Areopagus—who forsook all to follow Christ",
+     "verdict": "genuine",
+     "overridden_by_plan": true
+    }
+   ]
   },
   "works": [],
   "genre": "treatise",

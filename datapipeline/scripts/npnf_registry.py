@@ -153,6 +153,15 @@ RULE_A = {
 # it). Read from the notes `ingest.editorial.judgments` flags; the rest of what it flags is
 # not about authorship (a doubtful plant, a doubtful identification of a man).
 JUDGMENTS = {
+    # Parker holds the works the Areopagite's own; the plan labels them pseudonymous.
+    "church-fathers/dionysius-works/i.ii": [
+        ("i.ii-p1", "THE Treatise on “Divine Names” was written by Dionysius, at the request "
+                    "of Timothy, and at the instigation of Hierotheus", "genuine", True),
+    ],
+    **{f"church-fathers/dionysius-works/{div}": [
+        ("iii.i.iv-p29", "Yet eccentric critics, on account of the precise theology, c"
+                         "annot believe that the works were written; by a learned Greek,—Chief of the Areopagus—who forsook all to follow Christ", "genuine", True),
+    ] for div in ("iii.ii", "iii.iii")},
     "church-fathers/npnf207/ii": [
         ("ii.iv-p93", "It is doubtful whether this caution proceeded from Cyril himself when "
                       "issuing a written copy of his Lectures, or from some later editor.",
