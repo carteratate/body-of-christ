@@ -18,7 +18,7 @@ describe("a restored search keeps its genre and issuer selection (5.1a)", () => 
       outcome: "success", collection_outcomes: {}, scopes: SCOPES,
     };
     expect(savedSearchRequest({ query: "just wage", filters, results: [] }, FALLBACK)).toEqual({
-      query: "just wage", collections: ["papal", "bible"], translation: "CPDV", quota: 5, scopes: SCOPES,
+      query: "just wage", collections: ["papal", "bible"], translation: "WEB-C", quota: 5, scopes: SCOPES,
     });
   });
 
@@ -103,6 +103,33 @@ describe("a guest's last search keeps its selection (5.1a)", () => {
   });
 });
 
+describe("a search saved with an old translation label (CPDV) reopens as WEB-C", () => {
+  it.each(["CPDV", "douay-rheims"])("rebuilds a signed-in %s search's request with WEB-C", (old) => {
+    const filters = { collections: ["bible"], translation: old, quota: 3, outcome: "success",
+      collection_outcomes: { bible: "results" } };
+    const passages = [{ chunk_id: "c", source: { collection: "bible", document_title: "Romans" } }];
+    expect(savedSearchRequest({ query: "grace", filters, results: passages as never }, FALLBACK)).toEqual({
+      query: "grace", collections: ["bible"], translation: "WEB-C", quota: 3,
+    });
+  });
+
+  it("uses WEB-C when the saved search names no translation, whatever the fallback holds", () => {
+    expect(savedSearchRequest({ query: "grace", filters: { collections: ["bible"], quota: 3 }, results: [] },
+      { translation: "CPDV", quota: 4 }).translation).toBe("WEB-C");
+  });
+
+  it("reads a guest's last CPDV search as WEB-C", () => {
+    sessionStorage.setItem("theocorpus-guest-current-results", JSON.stringify({
+      savedAt: Date.now(), query: "grace", passages: [{ chunk_id: "c", source: { collection: "bible" } }],
+      collections: ["bible"], translation: "CPDV", quota: 3, visibleCollections: ["bible"],
+      outcome: "success", collectionOutcomes: { bible: "results" },
+    }));
+    expect(readGuestSearch()?.continuity.request).toMatchObject({
+      query: "grace", collections: ["bible"], translation: "WEB-C", quota: 3,
+    });
+  });
+});
+
 describe("a search saved with old collection keys reopens in today's (5.1b.2)", () => {
   const restore = (collections: string[], scopes?: unknown, results: { source: { collection: string } }[] = []) =>
     savedSearchRequest({
@@ -113,7 +140,7 @@ describe("a search saved with old collection keys reopens in today's (5.1b.2)", 
 
   it("reopens an Encyclicals search as Papal documents with only encyclicals on", () => {
     expect(restore(["encyclicals", "bible"])).toEqual({
-      query: "grace", collections: ["papal", "bible"], translation: "CPDV", quota: 4,
+      query: "grace", collections: ["papal", "bible"], translation: "WEB-C", quota: 4,
       scopes: { papal: { genres: ["encyclical"] } },
     });
   });

@@ -18,6 +18,7 @@ import {
 } from "@/lib/collection-scopes";
 import { ALL_COLLECTION_KEYS, canonicalCollectionKey } from "@/lib/collections";
 import { loadSavedSearchResults } from "@/lib/saved-search-cache";
+import { BIBLE_TRANSLATION, canonicalTranslation } from "@/lib/search-draft";
 import {
   isDeliveryOutcome,
   isSearchOutcome,
@@ -89,7 +90,7 @@ export function readGuestSearch(): RestoredGuestSearch | null {
         request: {
           query: snapshot.query,
           collections,
-          translation: snapshot.translation,
+          translation: canonicalTranslation(snapshot.translation) ?? BIBLE_TRANSLATION,
           quota: snapshot.quota,
           ...(scopes ? { scopes } : {}),
         },
@@ -206,9 +207,9 @@ export function savedSearchRequest(
   const collections = askedCollections.length > 0
     ? askedCollections
     : canonicalKeys(data.results.map((passage) => passage.source.collection));
-  const translation = typeof data.filters?.translation === "string" && data.filters.translation
-    ? data.filters.translation
-    : fallback.translation;
+  // A search saved before WEB-C names "CPDV"; retrying it sends WEB-C.
+  const translation = canonicalTranslation(data.filters?.translation)
+    ?? canonicalTranslation(fallback.translation) ?? BIBLE_TRANSLATION;
   const savedQuota = data.filters?.quota;
   const quota = typeof savedQuota === "number"
     && ([3, 4, 5].includes(savedQuota) || (savedQuota === 10 && collections.length === 1))

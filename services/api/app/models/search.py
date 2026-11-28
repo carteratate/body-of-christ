@@ -1,9 +1,10 @@
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 from typing import Literal, Optional
 
 from app.models.corpus import (DocumentFacts, PassageCard, PassageStatus, Redirect,
                                Tombstone)
 from app.rag.outcomes import CollectionOutcome, PersistedSearchOutcome
+from app.translations import BIBLE_TRANSLATION, canonical_translation
 
 
 SearchQuota = Literal[3, 4, 5, 10]
@@ -19,9 +20,15 @@ class ScopeSelection(BaseModel):
 
 class SearchFilters(BaseModel):
     collections: list[str]
-    translation: str = "CPDV"
+    translation: str = BIBLE_TRANSLATION
     # Per collection; absent is the whole of every collection.
     scopes: Optional[dict[str, ScopeSelection]] = None
+
+    @field_validator("translation", mode="before")
+    @classmethod
+    def normalize_translation(cls, value: object) -> str:
+        # Only a label: an old alias or an unknown value is searched and saved as WEB-C.
+        return canonical_translation(value) or BIBLE_TRANSLATION
 
     def scope_filters(self) -> dict[str, dict] | None:
         if not self.scopes:
