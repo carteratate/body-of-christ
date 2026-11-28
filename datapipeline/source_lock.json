@@ -89,28 +89,6 @@
  },
  {
   "collection": "_incoming",
-  "path": "_incoming/church-fathers/npnf212.xml",
-  "sha256": "f701b4ce5196bc5890e50adabce4900cd07b803f3221115a7cce526ae0a95570",
-  "bytes": 3461929,
-  "url": "https://ccel.org/ccel/s/schaff/npnf212.xml",
-  "acquired": "2026-10-05",
-  "hashed_on": "2026-10-05",
-  "role": "vendored-unregistered",
-  "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
- },
- {
-  "collection": "_incoming",
-  "path": "_incoming/church-fathers/npnf213.xml",
-  "sha256": "323ecfb6470854de378fdf47375b2e15b108e72559bbe3167da9c37500bbf2ae",
-  "bytes": 2246124,
-  "url": "https://ccel.org/ccel/s/schaff/npnf213.xml",
-  "acquired": "2026-10-05",
-  "hashed_on": "2026-10-05",
-  "role": "vendored-unregistered",
-  "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
- },
- {
-  "collection": "_incoming",
   "path": "_incoming/church-law/de-aliquibus-mutationibus.html",
   "sha256": "c4b5de0d1e8b45eebc0c0d0832befd6d307bab89ac009c04a44a3ef19e716649",
   "bytes": 37052,
@@ -3140,8 +3118,8 @@
  {
   "collection": "church-fathers",
   "path": "church-fathers/manifest.json",
-  "sha256": "12746faac87a91a8e126189365208e7f5315e7d199baa2cf3a3750207f2de0b3",
-  "bytes": 3326,
+  "sha256": "76a72583b6989f124ce319950b26b45863d39b5f906055fd6927dd07dacd4ece",
+  "bytes": 3851,
   "url": null,
   "acquired": "unknown-before-2026-11-13",
   "hashed_on": "2026-11-28",
@@ -3183,6 +3161,26 @@
   "sha256": "c6f1a9d66653852d8b743c84a613c72c521dfb1b05602f0a2eff400c17665ee8",
   "bytes": 3837030,
   "url": "https://ccel.org/ccel/s/schaff/npnf210.xml",
+  "acquired": "2026-10-05",
+  "hashed_on": "2026-10-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/npnf212.xml",
+  "sha256": "f701b4ce5196bc5890e50adabce4900cd07b803f3221115a7cce526ae0a95570",
+  "bytes": 3461929,
+  "url": "https://ccel.org/ccel/s/schaff/npnf212.xml",
+  "acquired": "2026-10-05",
+  "hashed_on": "2026-10-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/npnf213.xml",
+  "sha256": "323ecfb6470854de378fdf47375b2e15b108e72559bbe3167da9c37500bbf2ae",
+  "bytes": 2246124,
+  "url": "https://ccel.org/ccel/s/schaff/npnf213.xml",
   "acquired": "2026-10-05",
   "hashed_on": "2026-10-05",
   "role": "adapter-input"

@@ -167,27 +167,38 @@ def _sections(passages: list[dict]) -> list[_Section]:
     """The translators' sections, read off the passages' paragraphs in order: a run of
     headings opens one, and the text up to the next heading is its own. A passage can
     end inside a section, and one marked `continues` opens inside a paragraph; `unit`
-    names the passage the section opens in."""
+    names the passage the section opens in.
+
+    A sub-heading in `_STAYS_IN_TEXT` stays in the text, where it is marked, though it
+    reads as a section heading; one listed in `TEXT_HEADINGS` and printed straight over a
+    run of headings opens that run's section rather than ending the section before it."""
     out: list[_Section] = []
+    carried: list[str] = []      # a listed sub-heading waiting for its section's text
     for p in passages:
         for k, para in enumerate(q for q in p["text"].split("\n\n") if q.strip()):
             if k == 0 and p.get("continues"):
                 # The paragraph runs on from the passage before (a page-foot note cut it).
-                if not out or not out[-1].paragraphs:
+                if not out or not out[-1].paragraphs or carried:
                     raise ValueError(f"roman catechism: {p['id']} continues no paragraph")
                 out[-1].paragraphs[-1] += " " + para
-            elif roman_catechism_heading(para):
+            elif (p["id"], para) not in _STAYS_IN_TEXT and roman_catechism_heading(para):
                 if not out or out[-1].paragraphs:
+                    if out and out[-1].paragraphs[-1] in TEXT_HEADINGS:
+                        carried.append(out[-1].paragraphs.pop())
+                        if not out[-1].paragraphs:
+                            raise ValueError(f"roman catechism: {carried[-1]!r} is a "
+                                             "section's only text")
                     out.append(_Section(p["id"], []))
                 out[-1].headings.append(para)
             else:
                 if not out:
                     raise ValueError(f"roman catechism: text before the first heading in {p['id']}")
-                out[-1].paragraphs.append(para)
+                out[-1].paragraphs += carried + [para]
+                carried = []
             for pg in p["pages"]:
                 if pg and pg not in out[-1].pages:
                     out[-1].pages.append(pg)
-    if out and not out[-1].paragraphs:
+    if (out and not out[-1].paragraphs) or carried:
         raise ValueError("roman catechism: the text ends with a heading")
     return out
 
@@ -246,9 +257,11 @@ def _pieces(paragraphs: list[str]) -> list[tuple[int, str]]:
 
 # The translators' sub-headings the OCR units left inside a section's text, rather than
 # over it (issue #445), found against their contents in the vendored Fordham transcription: marked where they stand, at level 3 under the section's own
-# heading (its unit label). Two more are known defects (checks/known_defects.json): one
-# the OCR garbled ('66 Our”') and one that ends its passage instead of opening the next.
+# heading (its unit label). "Meaning of the Word “Amen”" (p. 588) stands over FIRST
+# EXPLANATION, so `_sections` gives it to that section's text.
 TEXT_HEADINGS = frozenset({
+    "“Our”",
+    "Meaning of the Word “Amen”",
     "Other Uses of the Word “Church”",
     "The Word “Sacrament”",
     "Meaning of the Word “Eucharist”",
@@ -256,6 +269,12 @@ TEXT_HEADINGS = frozenset({
     "Explanation of the Fourth Commandment: “Honour”",
     "That Thou Mayest be Long-lived, etc.",
 })
+
+
+# A sub-heading that reads as a section heading but is kept in the text and marked, by
+# the OCR passage that prints it: "“Our”" on p. 508, under "Duties We Owe Our Heavenly
+# Father". The Lord's Prayer's other "“Our”" headings open sections of their own.
+_STAYS_IN_TEXT = frozenset({("0461", "“Our”")})
 
 
 def _heading_marks(content: str) -> list[dict]:

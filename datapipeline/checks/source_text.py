@@ -254,7 +254,8 @@ def excluded_divs(path: str = REMOVALS_PATH) -> frozenset[tuple[str, str]]:
 VOLUME_SCOPE = {"npnf204.xml": ("vii.ii",), "npnf207.xml": ("ii", "iii", "iv"),
                 "npnf208.xml": ("vii", "viii", "ix"),
                 "npnf210.xml": ("iv.i", "iv.ii", "iv.iii", "iv.iv", "iv.v", "iv.vi", "iv.vii",
-                                "iv.viii", "v")}
+                                "iv.viii", "v"),
+                "npnf212.xml": ("ii.iv", "ii.v", "iii.iv", "iii.v"), "npnf213.xml": ("ii",)}
 
 
 def _in_scope(div_id: str | None, scope: tuple[str, ...] | None) -> bool:

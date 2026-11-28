@@ -188,14 +188,6 @@
   "fixed_by": "5.6b",
   "description": "\"Chapter X\" (Gaunilo's reply or Anselm's answer) is excluded; it comes in with 5.6b (Carter, 4 Nov 2026)"
  },
- "health.H7_unmarked_heading:catechism/c6d78d5e-5f23-5f86-b0ca-97a741e186bf#lords-prayer/opening-words/9": {
-  "fixed_by": "5.5",
-  "description": "Roman Catechism: the translators' sub-heading “Our” reads '66 Our”' in the OCR text (a page number run into it). It stays unmarked until the OCR fix repairs the line, which changes the passage text (issue #445)."
- },
- "health.H7_unmarked_heading:catechism/c6d78d5e-5f23-5f86-b0ca-97a741e186bf#lords-prayer/amen/6": {
-  "fixed_by": "5.5",
-  "description": "Roman Catechism: the translators' sub-heading 'Meaning of the Word “Amen”' ends this passage instead of opening the next one (a trailing heading), so it cannot be marked; moving it changes two passages' text (issue #445)."
- },
  "coverage.roman-curia.considerations-regarding-proposals-to-give-legal-recognition-to-unions-between-homosexual-persons.html": {
   "fixed_by": "5.3a",
   "description": "76.86% covered: the page prints its note callers as plain \"(N)\" text, which the build removes and the coverage extractor keeps, so the sentences holding them do not match; the build holds every one of them, and leaves out only the signature line"
