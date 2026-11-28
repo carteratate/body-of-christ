@@ -789,8 +789,10 @@ def test_abandonment_is_ramieres_three_books_with_their_printed_headings():
         ("CHAPTER I.", 1, False),
         ("The Sanctity of the Righteous of the Old Law, and of Joseph and of Mary herself, "
          "consisted in Fidelity to the Order of God.", 1, True)]
-    # A title the label clips stays whole in the text.
+    # A title the label clips stays whole in the text, and shown: it does not repeat the
+    # clipped label.
     long = next(p for p in doc.passages if p.chapter_label.startswith("Book II · Chapter IV."))
+    assert [c for _, _, c in _heads(long)] == [False, False]
     assert long.content.startswith("CHAPTER IV.\n\nGod reveals Himself to us as Mysteriously, "
                                    "as Adorably, and with as much Reality in the most "
                                    "Ordinary Events as in the great Events of History and "

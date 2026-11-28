@@ -968,16 +968,18 @@ def _text_chapters(units: list[_Unit]) -> list:
         div = Element("div1", {"id": f"u{n}", "title": unit.label})
         for p in unit.paras:
             div.append(p)
+        label = _clip(_MINOR_WORDS.sub(lambda m: m.group().lower(), unit.label))
         heads = []
         for p, level, text in unit.heads:
             p.set("class", _HEADING_CLASS)
+            # A heading repeats the label only where the label shown says it whole: a
+            # clipped label leaves the full title in the reader.
             said = headings.normalized(text)
             repeats = level == 1 and bool(said) and (
-                headings.repeats_label(text, unit.label)
-                or headings.normalized(unit.label).endswith(said))
+                headings.repeats_label(text, label)
+                or headings.normalized(label).endswith(said))
             heads.append((p.get("id"), level, repeats))
-        label = _MINOR_WORDS.sub(lambda m: m.group().lower(), unit.label)
-        out.append((unit.book, div, ChapterPlan(label=_clip(label), headings=tuple(heads))))
+        out.append((unit.book, div, ChapterPlan(label=label, headings=tuple(heads))))
     return out
 
 
