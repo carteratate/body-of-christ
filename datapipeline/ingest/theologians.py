@@ -269,6 +269,8 @@ NOT_BODY_PARAGRAPHS = {"teresa-life.xml": {"viii.xli-p58": "apparatus",
                        # with thankings manifold"), not Hilton's.
                        "hilton-ladder.xml": {f"ii_1.ii.iii.xv.ii-p{n}": "apparatus"
                                              for n in (9, 11, *range(13, 29))},
+                       # "THE END" after the Pensées' last fragment: the printer's.
+                       "pascal-pensees.xml": {"xv-p141": "apparatus"},
                        # "FINIS." after the Treatise's last "Amen": the printer's.
                        "hilton-treatise.xml": {"iii.xvi-p6": "apparatus"}}
 
@@ -395,7 +397,14 @@ TEXT_FIXES = {("desales-devout_life.xml", "iii.xvii-p2"): (("upon to you", "open
               ("chesterton-everlasting.xml", "iii-p2"): ((" [Manalive]", ""),),
               ("chesterton-everlasting.xml", "iii-p3"): (("journalist[s]", "journalists"),),
               ("chesterton-everlasting.xml", "iv.i-p7"): ((" (sic) [damned? dimmed?]", ""),),
-              ("chesterton-everlasting.xml", "iv.i-p13"): ((" [i.e. Jesus]", ""),)}
+              ("chesterton-everlasting.xml", "iv.i-p13"): ((" [i.e. Jesus]", ""),),
+              # Four of its paragraphs end without the full stop the 1925 text prints.
+              ("chesterton-everlasting.xml", "iv.v-p9"): (("death of God and the life of man",
+                                                            "death of God and the life of man."),),
+              ("chesterton-everlasting.xml", "iv.vii-p12"): (("gods to destroy", "gods to destroy."),),
+              ("chesterton-everlasting.xml", "iv.viii-p7"): (("love of the natural",
+                                                               "love of the natural."),),
+              ("chesterton-everlasting.xml", "v.vii-p57"): (("clear as crystal", "clear as crystal."),)}
 # Mullan's references to pages of his edition, in the files that print them: the
 # edition's, not the text. In brackets ("They sent the Angel … (p. 133)."; "(P. 154)";
 # "(p. 152); and it contains"), or after a comma ("the Particular Examen, p. 21, and";
@@ -1109,7 +1118,10 @@ _KEEP_CAPS = frozenset({("anonymous2-cloud.xml", "lxxxi-p13"),
                         ("chesterton-everlasting.xml", "vi-p1"),
                         ("chesterton-everlasting.xml", "vii-p1"),
                         ("chesterton-everlasting.xml", "v.vi-p27"),
-                        ("chesterton-everlasting.xml", "v.vii-p47")})
+                        ("chesterton-everlasting.xml", "v.vii-p47"),
+                        # The Pensées' two fragments opening "II Macc."
+                        ("pascal-pensees.xml", "xiv-p69"),
+                        ("pascal-pensees.xml", "xiv-p120")})
 
 
 def _cloud_chapters(root):
@@ -1271,6 +1283,9 @@ _BODY_CLASSES = (None, "Body", "noindent")
 # Files whose paragraphs split with nothing between are joined only when the second part
 # runs on: Julian's lead-ins and Thérèse's addresses and signatures are lines of their own.
 _RUN_ON_FILES = frozenset({"julian-revelations.xml", "therese-autobio.xml"})
+# Files with no page breaks, whose paragraphs are the printed ones: nothing is rejoined
+# (The Everlasting Man's four paragraphs that lack their full stop are not broken ones).
+_NO_REJOIN_FILES = frozenset({"chesterton-everlasting.xml"})
 
 
 def _rejoin_split_paragraphs(chapters, work: ThmlWork) -> int:
@@ -1394,9 +1409,19 @@ def _append(first, nxt) -> None:
 # Pensées were never on the Index; only Voltaire's annotated edition was (1789), and this
 # text carries none of his notes.
 _PENSEES_SECTION = re.compile(r"^SECTION ([IVX]+): (.+)$")
+# Two of the file's notes cite the wrong verse, by note id: "He hath not dealt so with
+# any nation" is Ps. 147:20, "overcome evil with good" Rom. 12:21.
+_PENSEES_NOTE_FIXES = {"xiii-p90.1": ("Ps. 167:20", "Ps. 147:20"),
+                       "xv-p97.1": ("Rom. 12:2", "Rom. 12:21")}
 
 
 def _pensees_chapters(root):
+    for note in root.iter("note"):
+        if fix := _PENSEES_NOTE_FIXES.get(note.get("id")):
+            nodes = [e for e in note.iter() if e.text and fix[0] in e.text]
+            if len(nodes) != 1:
+                raise ValueError(f"pascal-pensees.xml: note {note.get('id')} has no {fix[0]!r}")
+            nodes[0].text = nodes[0].text.replace(fix[0], fix[1], 1)
     out = []
     for div in root.iter("div1"):
         m = _PENSEES_SECTION.match(" ".join((div.get("title") or "").split()))
@@ -1591,7 +1616,7 @@ def build_work(work: ThmlWork) -> Document:
             else _read_root(path))
     chapters = work.chapters(root)
     _verse_blocks([div for _, div, _ in chapters], work)
-    if not work.ebook:                    # a Gutenberg paragraph is the printed one
+    if not work.ebook and work.file not in _NO_REJOIN_FILES:   # a printed paragraph
         _rejoin_split_paragraphs([div for _, div, _ in chapters], work)
     parent_map = _build_parent_map(root)
     editor = _WorkEditor(work.file, work.source_key, parent_map,

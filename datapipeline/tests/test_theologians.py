@@ -767,6 +767,10 @@ def test_pensees_are_the_fourteen_sections_with_brunschvicgs_numbers():
     assert sum(p.metadata.get("editor_note_count", 0) for p in doc.passages) == 233
     refs = [f["text"] for p in doc.passages for f in p.metadata.get("footnotes") or []]
     assert len(refs) == 140 and "Is. 45:15." in refs and "Ps. 119. 36." in refs
+    # Two notes the file cites wrongly ("Ps. 167:20.", "Rom. 12:2").
+    assert "Ps. 147:20." in refs and "Rom. 12:21." in refs and "Ps. 167:20." not in refs
+    assert text.count("II Macc.") == 3 and "Ii Macc" not in text
+    assert not text.rstrip().endswith("END")                   # the printer's "THE END"
     assert (doc.year, doc.translation, doc.notes) == (1662, "W. F. Trotter (1910)",
                                                        T.PENSEES_NOTE)
 
@@ -796,6 +800,12 @@ def test_everlasting_man_is_its_parts_conclusion_and_appendices():
     for gone in ("[Manalive]", "[i.e. Jesus]", "(sic)", "[damned", "journalist[s]"):
         assert gone not in text
     assert "a story I once wrote." in text and "much truer of journalists." in text
+    # Four paragraphs the file prints without their full stop stay paragraphs, stopped.
+    for end in ("the life of man.", "gods to destroy.", "love of the natural.",
+                "clear as crystal."):
+        assert any(p.content.endswith(end) or end + "\n\n" in p.content
+                   for p in doc.passages), end
+    assert "destroy Hannibal" not in text and "crystal But" not in text
     assert "is a demd outline." in text and "THE EVERLASTING MAN" not in text  # title page
     # Swinburne's two stanzas, set side by side in the file, read column by column.
     assert ("'No sign that ever was given\nTo faithful or faithless eyes\nShowed ever beyond "
