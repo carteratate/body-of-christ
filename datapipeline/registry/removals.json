@@ -47676,8 +47676,8 @@
   "tombstone": null,
   "church_act": null,
   "span": {
-   "rule": "ingest.catena._pieces",
-   "count": 256
+   "rule": "common._p_text_without_notes",
+   "count": 258
   },
   "judgment": null,
   "added_by": "5.6b",
@@ -47696,7 +47696,7 @@
   "church_act": null,
   "span": {
    "rule": "ingest.catena.read_chapter",
-   "count": 108
+   "count": 109
   },
   "judgment": null,
   "added_by": "5.6b",
@@ -47740,7 +47740,7 @@
   "church_act": null,
   "span": {
    "rule": "ingest.catena.read_chapter",
-   "count": 366
+   "count": 367
   },
   "judgment": null,
   "added_by": "5.6b",
@@ -47815,8 +47815,8 @@
   "tombstone": null,
   "church_act": null,
   "span": {
-   "rule": "ingest.catena._pieces",
-   "count": 883
+   "rule": "common._p_text_without_notes",
+   "count": 882
   },
   "judgment": null,
   "added_by": "5.6b",

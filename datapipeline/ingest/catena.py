@@ -79,10 +79,20 @@ AUTHORS: dict[str, str] = {
     "Josephus": JOSEPHUS, "Euseb": EUSEBIUS,
 }
 _KEYS = sorted(AUTHORS, key=len, reverse=True)
+_NAMES = "|".join(re.escape(k) for k in _KEYS)
 # A name, then the source the Oxford editors give for it ("Hom. in Matt., Hom. ii"),
-# then a colon: "Chrys., Hom. in Matt., Hom. ii: Or he therefore …".
-_LABEL = re.compile(r"^(" + "|".join(re.escape(k) for k in _KEYS) + r")\b\.?"
-                    r"(?P<source>[^:]{0,160}?)\s*:\s*")
+# then a colon: "Chrys., Hom. in Matt., Hom. ii: Or he therefore …". A name with no
+# source may end in a semicolon or a closing quote, as the file sometimes prints it
+# ("Chrys.; That", "Pseudo-Jerome; Or", "Chrys.” Because").
+_LABEL = re.compile(rf"^({_NAMES})\b\.?(?:(?P<source>[^:]{{0,160}}?)\s*:|\s*[;\u201d])\s*")
+# A second quotation's name inside a paragraph, after a sentence end: "… the whole.
+# Theophylact: And when he has sold it …". Only with its colon, so Contra Faustum's
+# speakers ("Augustine; Matthew does no more …") stay in the text.
+_INNER = re.compile(rf"(?<=[.?!\u201d\u2019])\s+(?=(?:{_NAMES})\b\.?[^:\n]{{0,160}}?\s*:\s)")
+# The same name straight after an editor's note that follows a sentence end: "Peter.”
+# [John 1:42] Chrys.: And pursuing …".
+_INNER_AFTER_NOTE = re.compile(rf"^\s*(?=(?:{_NAMES})\b\.?[^:\n]{{0,160}}?\s*:\s)")
+_SENTENCE_END = re.compile(r"[.?!\u201d\u2019]\s*$")
 
 
 # A name alone, which an editor's note follows in place of the colon ("Cyril [ed. note:
@@ -108,6 +118,8 @@ from dataclasses import dataclass, field  # noqa: E402
 TEXT_FIXES = {"iii.xi-p34": (("[p 223\u201d /&gt; ", ""),),
               "ii.xxv-p14": (("Chrys., Hom. lxxviii, In", "Chrys., Hom. lxxviii: In"),),
               "ii.i-p96": (("Remig. Christ is also Booz", "Remig.: Christ is also Booz"),),
+              "ii.xviii-p161": (("Chrys. That none", "Chrys.: That none"),),
+              "ii.xx-p84": (("City of God, xviii, 49 In His", "City of God, xviii, 49: In His"),),
               # An editor's note in Matthew 1 the file never closes; it ends after the
               # Hebrew.
               "ii.i-p100": (("Lofty from \u05e8\u05d5\u05bc\u05dd, for",
@@ -253,19 +265,75 @@ def _cls(p) -> str | None:
     return "normal" if p.get("id") in _NOT_VERSES else p.get("class")
 
 
+# Contra Faustum's speaker lines (Matthew 5), which open with Augustine's name and keep
+# it: Augustine answers Faustus, whose words he quotes, all under Augustine's name.
+_SPEAKERS = frozenset({"ii.v-p199", "ii.v-p201", "ii.v-p206"})
+
+
+def _name(para: Para) -> str | None:
+    """The author the paragraph's opening name gives, the name and source taken out of
+    its text (a speaker's left in); None for a paragraph that continues."""
+    named = label(para.text)
+    head = [t for kind, t in para.pieces[:2]]
+    if not named and len(para.pieces) > 1 and para.pieces[1][0] == "note" \
+            and (m := _NAME_ONLY.match(head[0].strip())):
+        named = AUTHORS[m.group(1)], len(head[0].strip())
+    if not named:
+        return None
+    if para.pid not in _SPEAKERS:
+        _strip(para, named[1])
+    return named[0]
+
+
+def _split(para: Para) -> list[Para]:
+    """The paragraph cut before each second quotation's name in it (`_INNER`): the
+    parts after the first take ids `<id>.2`, `<id>.3`."""
+    parts = [Para(para.pid, para.cls)]
+    for k, (kind, text) in enumerate(para.pieces):
+        if kind != "text":
+            parts[-1].pieces.append((kind, text))
+            continue
+        before = "".join(t for kd, t in para.pieces[:k] if kd == "text")
+        if k and para.pieces[k - 1][0] == "note" and _SENTENCE_END.search(before) \
+                and (m := _INNER_AFTER_NOTE.match(text)):
+            parts.append(Para(f"{para.pid}.{len(parts) + 1}", para.cls))
+            text = text[m.end():]
+        at = 0
+        for m in _INNER.finditer(text):
+            parts[-1].pieces.append(("text", text[at:m.start()]))
+            parts.append(Para(f"{para.pid}.{len(parts) + 1}", para.cls))
+            at = m.end()
+        parts[-1].pieces.append(("text", text[at:]))
+    return parts
+
+
+def _authored(div) -> list[tuple[Para, str | None]]:
+    """A Gospel chapter's verses and quotations in order, each quotation with the author
+    its own name gives (None where it continues the one before)."""
+    paras = [p for p in div if p.tag == "p" and p.get("class") in ("normal", "scripture")]
+    out = []
+    for para in _pieces(paras, lambda rest: (label(rest) or (None, None))[1]):
+        if para.cls == "scripture":
+            out.append((para, None))
+            continue
+        first = _name(para)
+        parts = _split(para)
+        out.append((parts[0], first))
+        out += [(part, _name(part)) for part in parts[1:]]
+    return out
+
+
 def read_chapter(div) -> tuple[list[Group], dict[str, int]]:
     """A Gospel chapter's passages, and the named quotations of each excluded author it
     leaves out. A paragraph with no name continues the quotation before it, across a
     verse; a paragraph of an editor's note alone gives its note to the one before."""
-    paras = [p for p in div if p.tag == "p" and p.get("class") in ("normal", "scripture")]
-    read = _pieces(paras, lambda rest: (label(rest) or (None, None))[1])
     groups: list[Group] = []
     dropped: dict[str, int] = {}
     author, verse, lemma = None, None, []
     current: Group | None = None
     missing = []
     last_scripture = False
-    for para in read:
+    for para, named in _authored(div):
         if para.cls == "scripture":
             if not last_scripture:
                 # A new verse: one whose quotations were all left out heads none.
@@ -277,26 +345,19 @@ def read_chapter(div) -> tuple[list[Group], dict[str, int]]:
             current = None
             continue
         last_scripture = False
-        named = label(para.text)
-        head = [t for kind, t in para.pieces[:2]]
-        if not named and len(para.pieces) > 1 and para.pieces[1][0] == "note" \
-                and (m := _NAME_ONLY.match(head[0].strip())):
-            named = AUTHORS[m.group(1)], len(head[0].strip())
-        if named:
-            author = named[0]
-            _strip(para, named[1])
+        author = named or author
         if author is None:
             missing.append(para.pid)
+            continue
+        if author in EXCLUDED:             # its notes go with it
+            dropped[author] = dropped.get(author, 0) + bool(named)
+            current = None
             continue
         if not para.text:
             if para.notes:                 # an editor's note alone
                 target = current.paras[-1] if current and current.paras else None
                 if target is not None:
                     target.pieces += [("note", n) for n in para.notes]
-            continue
-        if author in EXCLUDED:
-            dropped[author] = dropped.get(author, 0) + bool(named)
-            current = None
             continue
         if current is None or current.author != author:
             current = Group(author, verse, lemma)
@@ -316,20 +377,10 @@ def source_paragraphs(div) -> list[tuple[str, str, list[str], str]]:
     """A Gospel chapter's paragraphs as the checks read them (`checks.source_text`):
     (id, the text a passage keeps of it, its editor's notes, region): "body" for a verse
     or a kept quotation, "excluded" for a quotation rule A leaves out."""
-    paras = [p for p in div if p.tag == "p" and p.get("class") in ("normal", "scripture")]
-    read = _pieces(paras, lambda rest: (label(rest) or (None, None))[1])
     out = []
     author = None
-    for para in read:
-        if para.cls == "normal":
-            named = label(para.text)
-            head = [t for kind, t in para.pieces[:2]]
-            if not named and len(para.pieces) > 1 and para.pieces[1][0] == "note" \
-                    and (m := _NAME_ONLY.match(head[0].strip())):
-                named = AUTHORS[m.group(1)], len(head[0].strip())
-            if named:
-                author = named[0]
-                _strip(para, named[1])
+    for para, named in _authored(div):
+        author = named or author
         region = "excluded" if para.cls == "normal" and author in EXCLUDED else "body"
         out.append((para.pid, para.text, para.notes, region))
     return out
