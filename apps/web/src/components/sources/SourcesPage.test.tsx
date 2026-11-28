@@ -280,7 +280,7 @@ describe("SourcesPage Collection drop-down (issue #392)", () => {
     const select = await screen.findByRole("combobox");
     expect([...select.querySelectorAll("option")].map((o) => o.textContent)).toEqual([
       "All collections", "Bible", "Catechism", "Summa Theologica", "Papal documents", "Councils",
-      "Church Fathers", "Theology & Spirituality", "Church law",
+      "Church Fathers", "Theology & Spirituality", "Church law", "Roman Curia",
     ]);
     expect(screen.getByText("4 documents · 40 passages")).toBeTruthy();
     const section = screen.getByText("4 documents · 40 passages").closest("section")!;
