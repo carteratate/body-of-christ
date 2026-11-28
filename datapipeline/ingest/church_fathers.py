@@ -117,6 +117,18 @@ NPNF_WORKS = {
         NpnfWork("ix", "Basil", "Letters", skip=frozenset({"ix.i"}) | _BASIL_SUMMARIES,
                  letters=True),
     ),
+    # Parker's Dionysius (1897, 1899): the four treatises and the letters. Parker's
+    # prefaces stand in the work divs themselves, outside any chapter; his note on Divine
+    # Names (i.ii.xiv), the Syriac liturgy he appends, his essay on genuineness and the
+    # appendices are not read. The letters keep the volume's title, so Basil's "Letters"
+    # is not renamed.
+    "dionysius-works.xml": tuple(
+        NpnfWork(div, "Pseudo-Dionysius", title, skip=frozenset({"i.ii.xiv"}),
+                 style="dionysius", letters=div == "i.iv")
+        for div, title in (("i.ii", "On the Divine Names"), ("i.iii", "The Mystic Theology"),
+                           ("i.iv", "Letters of Dionysius the Areopagite"),
+                           ("iii.ii", "On the Heavenly Hierarchy"),
+                           ("iii.iii", "On the Ecclesiastical Hierarchy"))),
 }
 # A letter part of which is another writer's, cut into a work of its own at the paragraph
 # that opens that part, by (file, letter div): (first paragraph id, the part's label).
@@ -837,8 +849,41 @@ def _npnf_head(elem) -> tuple[str, str, str, list]:
     return kind, n, titles[0].rstrip(" ."), head
 
 
+# Parker's Dionysius: the section numbers ("SECTION I.") and the colophon ("End of
+# Dionysius the Areopagite…"), class `center`, and each letter's title line, class
+# `letter`, are head lines (the label says the letter's number and address). A chapter's
+# subject (class `subject`) is its title, for the label; the Ecclesiastical Hierarchy
+# divides its chapters into the rite and its contemplation under several subjects ("II.
+# Mysterion of Illumination.", "III. Contemplation."), which stay as its headings.
+_DIONYSIUS_LINE_CLASSES = frozenset({"center", "letter"})
+_DIONYSIUS_SUBJECTS = frozenset({"iii.ii.xv-p1"})    # Heavenly Hierarchy XV, unclassed
+_CAPUT = re.compile(r"^Caput ([IVXLC]+)$", re.IGNORECASE)
+_DIONYSIUS_LETTER = re.compile(r"^Letter ([IVXLC]+)\.\s*(.*)$")
+
+
+def _dionysius_head(filename, elem, parent_map=None) -> _Head:
+    blocks = [b for b in direct_blocks(elem) if _text(b)]
+    lines = [b for b in blocks if b.get("class") in _DIONYSIUS_LINE_CLASSES]
+    # The salutation to Timothy is printed as a subject over the Ecclesiastical Hierarchy;
+    # it stays as text.
+    subjects = [b for b in blocks if (b.get("class") == "subject"
+                                      or b.get("id") in _DIONYSIUS_SUBJECTS)
+                and not _text(b).lower().startswith("to my fellow presbyter")]
+    title = _attr_title(elem)
+    m = _DIONYSIUS_LETTER.match(title)
+    if m:
+        return _Head(f"Letter {m.group(1)}", m.group(2).rstrip(" ."), lines)
+    m = _CAPUT.match(title)
+    if m is None:
+        raise ValueError(f"{elem.get('id')}: no Caput in {title!r}")
+    number = f"Chapter {m.group(1).upper()}"
+    if len(subjects) == 1:
+        return _Head(number, _text(subjects[0]).rstrip(" ."), lines + subjects)
+    return _Head(number, "", lines, headings=[(b, 2) for b in subjects])
+
+
 _HEADS = {"basil": _basil_head, "lectures": _lecture_head, "orations": _oration_head,
-          "letters207": _letter207_head}
+          "letters207": _letter207_head, "dionysius": _dionysius_head}
 
 
 def _letter_part(filename, letter, parent_map):
@@ -887,7 +932,8 @@ def _npnf_document(filename, w: NpnfWork, work, parent_map):
                 headings=marks)))
             continue
         if not w.letters:
-            label = f"{head.number}. {title}" if head.number else title
+            label = f"{head.number}. {title}" if head.number and title \
+                else head.number or title
             chapters.append((None, elem, ChapterPlan(
                 label=label, work_key=group[0] if group else None, headings=marks)))
             continue

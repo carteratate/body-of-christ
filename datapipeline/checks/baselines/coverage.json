@@ -1588,6 +1588,11 @@
    "body_chars": 14059391,
    "covered_chars": 14048828,
    "pct": 99.92
+  },
+  "church-fathers/dionysius-works.xml": {
+   "body_chars": 465534,
+   "covered_chars": 461821,
+   "pct": 99.2
   }
  },
  "documents": {

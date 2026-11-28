@@ -90,8 +90,8 @@ def test_split_passages_have_complete_reader_boundaries():
     # 128 since 1.8c parses his text and brings the document back; 142 since 1.8b splits
     # the two Augustine treatise volumes into their 16 works; 109 since 3.1 removes 33
     # works under rules A to C; 112 since 5.6a adds Basil's three works (NPNF2-08); 115
-    # with Cyril's and Gregory of Nazianzus's (NPNF2-07).
-    assert len(docs) == 115
+    # with Cyril's and Gregory of Nazianzus's (NPNF2-07); 120 with Pseudo-Dionysius's five.
+    assert len(docs) == 120
     for doc in docs:
         groups = defaultdict(list)
         for passage in doc.passages:
@@ -785,3 +785,43 @@ def test_mystagogical_lectures_do_not_take_the_lectures_date():
     assert entry["date_display"] == "347 or 348"
     work = next(x for x in entry["works"] if x["work_key"] == "ii.xxiii")
     assert work["date_display"] == "date disputed" and work["certainty"] == "disputed"
+
+
+# ------------------------------------------------------------------ 5.6a: Pseudo-Dionysius
+
+@pytest.fixture(scope="module")
+def dionysius():
+    return {d.metadata["source_key"].split("#")[1]: d
+            for d in build_documents(os.path.join(_SRC, "dionysius-works.xml"))}
+
+
+def test_dionysius_builds_the_corpus(dionysius, fathers):
+    assert {k: (d.title, d.author) for k, d in dionysius.items()} == {
+        "i.ii": ("On the Divine Names", "Pseudo-Dionysius"),
+        "i.iii": ("The Mystic Theology", "Pseudo-Dionysius"),
+        "i.iv": ("Letters of Dionysius the Areopagite", "Pseudo-Dionysius"),
+        "iii.ii": ("On the Heavenly Hierarchy", "Pseudo-Dionysius"),
+        "iii.iii": ("On the Ecclesiastical Hierarchy", "Pseudo-Dionysius")}
+    # Basil's "Letters" keeps its title.
+    assert "Letters" in {d.title for d in fathers if d.author == "Basil"}
+    assert [w.title for w in dionysius["i.iv"].works][-1] == "Letter XI"
+
+
+def test_dionysius_parkers_matter_is_cut(dionysius):
+    text = "\n".join(p.content for d in dionysius.values() for p in d.passages)
+    for editor in ("The Treatise on “Divine Names” was written by Dionysius",   # a preface
+                   "Upon this passage I differ from all the commentators",       # his note
+                   "SECTION I.", "End of Dionysius the Areopagite",
+                   "LITURGY OF ST. DIONYSIUS", "The most plausible objection"):
+        assert editor not in text, editor
+    assert "TO MY FELLOW PRESBYTER, TIMOTHY, DIONYSIUS THE PRESBYTER." in text
+    labels = list(dict.fromkeys(p.chapter_label for p in dionysius["i.iii"].passages))
+    assert labels[0] == "Chapter I. What is the Divine Gloom?"
+
+
+def test_ecclesiastical_hierarchy_keeps_its_divisions(dionysius):
+    eh = dionysius["iii.iii"]
+    marks = [p.content[m["at"]:m["end"]] for p in eh.passages
+             for m in (p.metadata or {}).get("headings", [])]
+    assert "II. Mysterion of Illumination." in marks and "III. Contemplation." in marks
+    assert not any(m.startswith("To my Fellow Presbyter") for m in marks)

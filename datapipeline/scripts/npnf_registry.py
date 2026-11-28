@@ -49,7 +49,10 @@ from ingest import church_fathers, editorial  # noqa: E402
 from scripts import editorial_removals as er  # noqa: E402
 
 ITEM = "5.6a"
-IDS = (11501, 11999)
+# Pseudo-Dionysius's part of 5.6a's second block (Carter, 26 Nov 2026: rm-13001 to
+# rm-15999), clear of #519's rm-13001 to rm-13231 and Ambrose's rm-13301 to rm-13699:
+# rm-13701 to rm-13999.
+IDS = (13701, 13999)
 COLLECTION = "church-fathers"
 NOTE_RULE = "common._p_text_without_notes"
 NOTE_DETAIL = ("Translator and editor footnotes (ThML <note>) printed inline in the passages; "
@@ -73,6 +76,8 @@ EXCLUDED = {
     # NPNF2-07: Cyril and Gregory of Nazianzus are Doctors, and the volume prints no
     # letter by another writer.
     "npnf207.xml": {},
+    # Parker's Dionysius: the corpus has no work by another writer.
+    "dionysius-works.xml": {},
     "npnf208.xml": {
         **{div: ("rule-a",
                  "Rule A: a letter in the name of the emperor Julian, who had abandoned the "
@@ -106,7 +111,17 @@ _BASIL_RULE_A = {
     "church_acts": [], "decision": "include"}
 _DOCTOR_207 = ("{} is a Doctor of the Church: limit 2 passes his works whatever their date "
                f"({R1_ADDENDUM.replace('(Basil)', '(Cyril and Gregory of Nazianzus)')}).")
+R1_DIONYSIUS = R1_ADDENDUM.replace("(Basil)", "(Pseudo-Dionysius)")
+# An unknown author, presumed in communion (Decision log "Unknown authors"), whose corpus
+# is a received work (rule D, as 5.6a's spec records).
+_DIONYSIUS_RULE_A = {"applies": False, "communion_start": None, "communion_end": None,
+                     "work_date": None, "chronology_source": None, "church_acts": [],
+                     "decision": "include",
+                     "decision_basis": "An unknown author writing under the name of "
+                                       "Dionysius the Areopagite, presumed in communion "
+                                       f"(Decision log, Unknown authors; {R1_DIONYSIUS})."}
 RULE_A = {
+    **{f"church-fathers/dionysius-works/{div}": _DIONYSIUS_RULE_A for div in ("i.ii", "i.iii", "i.iv", "iii.ii", "iii.iii")},
     "church-fathers/npnf207/ii": {
         "applies": True, "communion_start": None, "communion_end": None,
         "work_date": "0347-01-01", "chronology_source": f"{QUASTEN}, pp. 404-407",

@@ -353,6 +353,25 @@ WORKS[("church-fathers/npnf207/ii", "ii.xxiii")] = {
     "basis": f"Quasten, Patrología II (BAC 1978), pp. 404-407; CCC, footnotes citing "
              f"\"Catech. myst.\"; {R1_NPNF207}"}
 
+# ---------------------------------------------------------- 5.6a: Pseudo-Dionysius
+
+# Parker's Dionysius (5.6a, #205): an unknown writer of about 500 under the name of
+# Dionysius the Areopagite (Acts 17:34), whose four treatises and ten letters the Church
+# received (rule D). The eleventh letter, to Apollophanes, is a medieval forgery modelled
+# on the seventh (Catholic Encyclopedia, "Dionysius the Pseudo-Areopagite").
+R1_DIONYSIUS = f"{R1}, 5.6a addendum (Pseudo-Dionysius)"
+_DIONYSIUS_NOTE = ("Written about 500 under the name of Dionysius the Areopagite, the "
+                   "Athenian Paul converted (Acts 17:34).")
+for _div in ("i.ii", "i.iii", "i.iv", "iii.ii", "iii.iii"):
+    DOCUMENTS[f"church-fathers/dionysius-works/{_div}"] = {
+        "certainty": "pseudonymous", "attribution_note": _DIONYSIUS_NOTE,
+        "basis": R1_DIONYSIUS}
+WORKS[("church-fathers/dionysius-works/i.iv", "i.iv.xi")] = {
+    "author": "Pseudo-Dionysius", "certainty": "pseudonymous",
+    "attribution_note": "A later forgery modelled on Letter VII, outside the corpus the "
+                        "other letters belong to.",
+    "basis": f"Catholic Encyclopedia (1909), Dionysius the Pseudo-Areopagite; {R1_DIONYSIUS}"}
+
 # The Creed of Nicaea Letter 125 quotes in Greek is cut under rule E
 # (`ingest.church_fathers.NOT_ENGLISH`).
 _CREED_NOTE = ("The Creed of Nicaea, which this letter quotes in full, is omitted: the "

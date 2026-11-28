@@ -367,6 +367,17 @@ By the method of the Basil addendum above (Quasten's vol. III in its Spanish edi
 
 Dates for the facts: the lectures "347 or 348" (Quasten p. 404); the orations and letters span Gregory's life and carry none.
 
+## Addendum (5.6a, 28 Nov 2026): Pseudo-Dionysius (Parker's translation)
+
+**Rule A.** The author is unknown, writing at the close of the fifth century under the name of Dionysius the Areopagite ("the first appearance of the pseudo-epigraphical writings cannot be placed earlier than the latter half, in fact at the close, of the fifth century", Catholic Encyclopedia, "Dionysius the Pseudo-Areopagite"). Unknown authors are presumed in communion (Decision log "Unknown authors"), and the corpus is a received work (rule D).
+
+**Rule H.**
+
+| Work | Credited to | Certainty | Basis |
+|---|---|---|---|
+| Divine Names, Mystic Theology, the two Hierarchies, Letters I to X | Pseudo-Dionysius | pseudonymous | "The writings themselves form a collection of four treatises and ten letters" (Catholic Encyclopedia) |
+| Letter XI, to Apollophanes | Pseudo-Dionysius | pseudonymous, noted as a later forgery | "An eleventh letter to Apollophanes, given in Migne, P.G., III, 1119, is a medieval forgery based on the seventh letter" (ibid.). No source at hand dates it after 750, so rule C does not apply, and its writer is no known heretic (rule B keeps it) |
+
 ## Files
 
 - `datapipeline/registry/rule_a_R1.json`: 216 entries, as described above, and 16 more for Cyprian's correspondents since 3.1 (232).

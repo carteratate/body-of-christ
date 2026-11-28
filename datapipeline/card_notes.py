@@ -263,6 +263,14 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
     "Catechism cites them as Cyril's.": (caution(
         "authorship", "Some manuscripts give these lectures to Cyril's successor, John of "
                       "Jerusalem; the Catechism cites them as Cyril's."),),
+    # 5.6a: Pseudo-Dionysius (the header names the pseudonym).
+    "Written about 500 under the name of Dionysius the Areopagite, the Athenian Paul "
+    "converted (Acts 17:34).": (caution(
+        "authorship", "Written about 500 under the name of Dionysius the Areopagite, the "
+                      "Athenian Paul converted (Acts 17:34)."),),
+    "A later forgery modelled on Letter VII, outside the corpus the other letters belong "
+    "to.": (caution("authorship", "A later forgery modelled on Letter VII, outside the corpus "
+                                  "the other letters belong to."),),
     "A later addition to Basil's letter to Ambrose.": (
         caution("authorship", "A later addition to Basil's letter to Ambrose."),),
     "Not by Basil. The Second Council of Nicaea (787) quoted it as his.": (

@@ -12,17 +12,6 @@
  },
  {
   "collection": "_incoming",
-  "path": "_incoming/church-fathers/dionysius-works.xml",
-  "sha256": "b28456f33db6ca2ffb42efa20200e5b98c4b6ec8b9134a87119c6de051b903d2",
-  "bytes": 731266,
-  "url": "https://ccel.org/ccel/d/dionysius/works.xml",
-  "acquired": "2026-10-05",
-  "hashed_on": "2026-10-05",
-  "role": "vendored-unregistered",
-  "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
- },
- {
-  "collection": "_incoming",
   "path": "_incoming/church-fathers/npnf109.xml",
   "sha256": "6d0887393b4d197d7784cbea989aeb422d7e38f55711b4c4d4af85e3de680175",
   "bytes": 3017592,
@@ -3150,12 +3139,22 @@
  },
  {
   "collection": "church-fathers",
+  "path": "church-fathers/dionysius-works.xml",
+  "sha256": "b28456f33db6ca2ffb42efa20200e5b98c4b6ec8b9134a87119c6de051b903d2",
+  "bytes": 731266,
+  "url": "https://ccel.org/ccel/d/dionysius/works.xml",
+  "acquired": "2026-10-05",
+  "hashed_on": "2026-10-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "church-fathers",
   "path": "church-fathers/manifest.json",
-  "sha256": "89d5e9cf72d49b7c88ebfd60d0af82e0929a1756f5f4546703bfd0b7d9aebe67",
-  "bytes": 3070,
+  "sha256": "4ea393d2accae1da85931eba9ea024e4db7efe9f10501db9f58eff8464d960a8",
+  "bytes": 3337,
   "url": null,
   "acquired": "unknown-before-2026-11-13",
-  "hashed_on": "2026-11-23",
+  "hashed_on": "2026-11-28",
   "role": "adapter-auxiliary"
  },
  {
