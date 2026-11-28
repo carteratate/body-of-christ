@@ -51,6 +51,9 @@ ANONYMOUS_1876 = "Anonymous translation (Rivingtons, 1876)"
 # Teresa's headings of the Life's chapters are not Lewis's: he left them out, following
 # Bouix, and Zimmerman's introduction to the 1904 edition prints them before the book.
 # The Counsels and Reminiscences are her words as others set them down.
+NEWMAN = "John Henry Newman"
+_NOTE_NUMBER = re.compile(r"(?<=\S)\((\d+)\)")
+_NOTE_LINE = re.compile(r"^\s*(\d+)\s+(.*)$", re.S)
 LAWRENCE_NOTE = ("Its Conversations are attributed to Joseph de Beaufort; the close of the "
                  "Fourth draws on other accounts.")
 # The Cloud and Hilton are edited Middle English, not translations: the card says whose
@@ -60,6 +63,14 @@ CRESSY_1659 = "Edited by Serenus Cressy (1659)"
 ART_AND_BOOK_1901 = "Art and Book Company edition (1901)"
 ANONYMOUS_1852 = "Anonymous translation (Dunigan, 1852)"
 ANONYMOUS_1895 = "Anonymous translation (Revell, about 1895)"
+# The dates of Newman's texts, which their year alone would not say (5.6b).
+APOLOGIA_NOTE = "First published in 1864; this is the revised text of 1865."
+DEVELOPMENT_NOTE = "First published in 1845; this is the revised text of 1878."
+IDEA_NOTE = ("Its discourses date from 1852; its lectures and essays on university "
+             "subjects, from 1854 to 1858.")
+# The Pensées' order is the editor's (5.6b): the sections, their titles and the numbers.
+PENSEES_NOTE = ("Fragments left at his death in 1662, in the order and numbering of Léon "
+                "Brunschvicg's edition.")
 IGNATIUS_NOTE = ("Ignatius dictated it to Luis Gonçalves da Câmara, whose preface "
                  "opens it.")
 THERESE_NOTE = ("Its Counsels and Reminiscences are her sayings as her novices recorded "
@@ -75,7 +86,8 @@ class ThmlWork:
     title: str
     author: str
     year: int                  # when the author finished it
-    translation: str           # as the card reads it after "Translated by", or whole
+    translation: str | None    # as the card reads it after "Translated by", or whole;
+                               # None for a work written in English
     chapters: Callable         # root -> [(book, div, ChapterPlan)]
     genre: str                 # D5's writer value, or `other` (registry.genres)
     # Paragraph classes the work prints its own headings in (a chapter's title, Teresa's
@@ -84,9 +96,9 @@ class ThmlWork:
     title_classes: frozenset[str] = frozenset()
     notes: str | None = None   # the document's note (2.3's `notes`)
     # A Project Gutenberg text (`ingest.gutenberg_text`): its eBook number, recorded as
-    # provenance, and the heading its notes stand under.
+    # provenance, and how it prints its notes.
     ebook: int | None = None
-    notes_heading: str | None = None
+    note_style: gutenberg_text.NoteStyle | None = None
 
     @property
     def source_key(self) -> str:
@@ -266,6 +278,8 @@ NOT_BODY_PARAGRAPHS = {"teresa-life.xml": {"viii.xli-p58": "apparatus",
                        # with thankings manifold"), not Hilton's.
                        "hilton-ladder.xml": {f"ii_1.ii.iii.xv.ii-p{n}": "apparatus"
                                              for n in (9, 11, *range(13, 29))},
+                       # "THE END" after the Pensées' last fragment: the printer's.
+                       "pascal-pensees.xml": {"xv-p141": "apparatus"},
                        # "FINIS." after the Treatise's last "Amen": the printer's.
                        "hilton-treatise.xml": {"iii.xvi-p6": "apparatus"}}
 
@@ -330,13 +344,16 @@ class _WorkEditor(Editor):
         callers = f"../{SOURCE_DIR}/{self.source_file}"
 
         def opened(block, marked, notes):
-            marked, notes = inner(block, marked, notes)
+            if self.source_file not in _AUTHOR_BRACKET_FILES or id(block) in edit.dropped:
+                marked, notes = inner(block, marked, notes)
             marked = _NOTE_CALL.sub("", marked)
             marked = _GLUED_STEP.sub(r"\1 \2", marked)
             for printed, without in PLAIN_CALLERS.get((callers, block.get("id")), ()):
                 marked = marked.replace(printed, without)
             for printed, read in TEXT_FIXES.get((self.source_file, block.get("id")), ()):
                 marked = marked.replace(printed, read)
+            if self.source_file in _PLUS_GREEK_FILES:
+                marked = _PLUS_GREEK.sub(r"\1", marked)
             marked = without_page_refs(callers, marked)
             if block.get("class") in self.title_classes:
                 return marked, notes          # a title in capitals throughout stays so
@@ -354,7 +371,7 @@ class _WorkEditor(Editor):
 
 # A paragraph that is only a printer's rule or an omission mark ("* * * * * *", ". . . .
 # . ."), in the files that print them between items: never text.
-_SEPARATOR = re.compile(r"[*.\s]+")
+_SEPARATOR = re.compile(r"[*.\s\u2010]+")      # the Grammar's rules are U+2010 hyphens
 _SEPARATOR_FILES = frozenset({"therese-autobio.xml"})
 # A note's number printed in brackets just before the note (the Life, ch. xxvi and xxix):
 # "vision.[8]" with note 8 after it. The note leaves; so does its call.
@@ -385,7 +402,30 @@ TEXT_FIXES = {("desales-devout_life.xml", "iii.xvii-p2"): (("upon to you", "open
               ("pg72411.txt", "p249"): (("Dulcedo:—Sweetness.", "Sweetness."),),
               ("pg72411.txt", "p1241"): ((": Ora pro nobis, Virgo immaculata;", ";"),),
               ("pg72411.txt", "p1242"): ((": Ut digni officiamur promissionibus Christi.",
-                                          "."),)}
+                                          "."),),
+              # The Grammar of Assent's "&c;" (ch. 4 § 1), which `common._strip_tags`
+              # reads as an entity and blanks once the tree escapes its "&".
+              ("pg34022.txt", "p111"): (("\u201cJustum et tenacem,\u201d nay",
+                                         "\u201cJustum et tenacem,\u201d &c; nay"),),
+              # The Development's Chapter VIII title, "OF" in the file's "THIRD NOTE Of";
+              # and its second call of note 315:3, a line after the first (the note
+              # stands once, at the first).
+              ("pg35110.txt", "p979"): (("THIRD NOTE Of A", "THIRD NOTE OF A"),),
+              ("pg35110.txt", "p865"): (("Anastasius,[315:3]", "Anastasius,"),),
+              # The CCEL file's insertions in The Everlasting Man, none in the 1925 text:
+              # a title ("[Manalive]"), a gloss ("[i.e. Jesus]"), a missing letter
+              # ("journalist[s]") and, after Mantalini's "demd", "(sic) [damned? dimmed?]".
+              ("chesterton-everlasting.xml", "iii-p2"): ((" [Manalive]", ""),),
+              ("chesterton-everlasting.xml", "iii-p3"): (("journalist[s]", "journalists"),),
+              ("chesterton-everlasting.xml", "iv.i-p7"): ((" (sic) [damned? dimmed?]", ""),),
+              ("chesterton-everlasting.xml", "iv.i-p13"): ((" [i.e. Jesus]", ""),),
+              # Four of its paragraphs end without the full stop the 1925 text prints.
+              ("chesterton-everlasting.xml", "iv.v-p9"): (("death of God and the life of man",
+                                                            "death of God and the life of man."),),
+              ("chesterton-everlasting.xml", "iv.vii-p12"): (("gods to destroy", "gods to destroy."),),
+              ("chesterton-everlasting.xml", "iv.viii-p7"): (("love of the natural",
+                                                               "love of the natural."),),
+              ("chesterton-everlasting.xml", "v.vii-p57"): (("clear as crystal", "clear as crystal."),)}
 # Mullan's references to pages of his edition, in the files that print them: the
 # edition's, not the text. In brackets ("They sent the Angel … (p. 133)."; "(P. 154)";
 # "(p. 152); and it contains"), or after a comma ("the Particular Examen, p. 21, and";
@@ -395,6 +435,13 @@ _PAGE_REF = re.compile(r"\s*\([Pp]\. \d+\)(?:;\s*)?")
 _PAGE_REF_AFTER_STOP = re.compile(r"(?<=[.!?])\s*\([Pp]\. \d+\)\.")
 _PAGE_REF_AFTER_COMMA = re.compile(r",\s*pp?\. \d+(?:,\s*\d+)*(?=[.,;])")
 _PAGE_REF_FILES = frozenset({"ignatius-exercises.xml"})
+# Greek the transcriber wrote in Latin letters between plus signs ("+theotokos+",
+# Development): the words stay, the signs go.
+_PLUS_GREEK = re.compile(r"\+([^+\s][^+]{0,40}?)\+")
+_PLUS_GREEK_FILES = frozenset({"pg35110.txt"})
+# Newman's works, printed with no editor: every bracket in them is his own ("It made a
+# great impression here [Oxford]"), so none is cut as an editor's.
+_AUTHOR_BRACKET_FILES = frozenset({"pg22088.txt", "pg35110.txt", "pg24526.txt", "pg34022.txt"})
 
 
 def without_page_refs(source_file: str, text: str) -> str:
@@ -817,21 +864,44 @@ _TITLE_LINE = re.compile(rf"^Prayer (?:of|to) .{{3,{_TITLE_LINE_MAX - 10}}}$")
 
 # Paragraphs of a Gutenberg text that are the edition's, not the work's, as ranges by the
 # paragraphs that open and end them (end not included): the title page, approbation and
-# publishers' preface before the work's first line, and the Glories' contents. The plans
-# and the checks' extractor (`checks.source_text.gutenberg_units`) both read them.
+# publishers' preface before the work's first line, contents, indexes and transcribers'
+# notes. Two of the Apologia's ranges are Newman's but no running text: Note D's
+# calendar and chronological list of English saints (tables, whose lines a paragraph
+# would run together) and the Supplemental Matter (mostly others' letters and lists).
+# The plans and the checks' extractor (`checks.source_text.gutenberg_units`) both read
+# them.
 TEXT_APPARATUS = {
     "pg72411.txt": ((None, "PROTEST OF THE AUTHOR."),
                     ("CONTENTS.", "PETITION OF THE AUTHOR TO JESUS AND MARY.")),
     "pg13871.txt": ((None, "CONVERSATIONS."),),
+    "pg22088.txt": ((None, "PREFACE."), ("CONTENTS.", "MY RELIGIOUS OPINIONS."),
+                    ("CALENDAR OF ENGLISH SAINTS.", "NOTE E. ON PAGE 227."),
+                    ("SUPPLEMENTAL MATTER.", None)),
+    "pg35110.txt": ((None, "TO THE"),
+                    ("CONTENTS.", ("PART I.", "DOCTRINAL DEVELOPMENTS VIEWED IN THEMSELVES.")),
+                    ("TRANSCRIBER'S NOTES:", None)),
+    "pg24526.txt": ((None, "PREFACE."), ("INDEX.", None)),
+    "pg34022.txt": ((None, "PART I. ASSENT AND APPREHENSION."),),
 }
 
 
 def text_apparatus(file: str, texts: list[str]) -> set[int]:
-    """The indices of `texts` (a Gutenberg text's paragraphs) in `TEXT_APPARATUS`."""
+    """The indices of `texts` (a Gutenberg text's paragraphs) in `TEXT_APPARATUS`. The
+    ranges are found in order, each after the last: a start of None is where the last
+    range ended (the book's first paragraph for the first), an end of None the book's
+    last, and an end given as several paragraphs the first place they stand together."""
     out: set[int] = set()
+    at = 0
     for start, end in TEXT_APPARATUS.get(file, ()):
-        a = 0 if start is None else texts.index(start)
-        out.update(range(a, texts.index(end)))
+        a = at if start is None else texts.index(start, at)
+        if end is None:
+            b = len(texts)
+        else:
+            run = (end,) if isinstance(end, str) else tuple(end)
+            b = next(k for k in range(a + 1, len(texts))
+                     if tuple(texts[k:k + len(run)]) == run)
+        out.update(range(a, b))
+        at = b
     return out
 
 
@@ -851,12 +921,14 @@ class _Unit:
     body: int = 0              # text paragraphs so far
 
 
-def _cut(paras, classify, file: str) -> list[_Unit]:
+def _cut(paras, classify, file: str, loose: bool = True) -> list[_Unit]:
     """Cut the paragraphs into units. `classify(k, text, unit)` returns "drop" (no text:
     a repeated title, a Latin incipit), "heading" (a heading line, whatever it looks
-    like), "subheading" (one at level 2 wherever it stands), "text" (text, whatever it
+    like), "title" (a title line the label names, level 1 before the chapter's text),
+    "subheading" (one at level 2 wherever it stands), "text" (text, whatever it
     looks like), a `_Unit` the paragraph opens, or None (text, or a heading by its look).
-    A unit with no more text than its `keep` (only its headings, or a part's line of
+    Without `loose`, only a line in capitals or italics is a heading by its look (the
+    Newman works). A unit with no more text than its `keep` (only its headings, or a part's line of
     description) takes the headings of the unit after it instead of ending. A paragraph
     is read with `TEXT_FIXES`, as the editor reads it."""
     units: list[_Unit] = []
@@ -879,10 +951,10 @@ def _cut(paras, classify, file: str) -> list[_Unit]:
                 unit = kind
             heading = True
         else:
-            heading = kind in ("heading", "subheading") or kind != "text" and (
+            heading = kind in ("heading", "subheading", "title") or kind != "text" and (
                 _caps(text) or p.get("class") == "italic"
-                or headings.looks_like_heading(text) and len(text) <= _TITLE_LINE_MAX
-                or _TITLE_LINE.match(text) is not None)
+                or loose and (headings.looks_like_heading(text) and len(text) <= _TITLE_LINE_MAX
+                              or _TITLE_LINE.match(text) is not None))
         if unit is None:
             raise ValueError(f"text before the first chapter: {text[:60]!r}")
         if isinstance(kind, _Unit) and not kind.shown:
@@ -890,7 +962,7 @@ def _cut(paras, classify, file: str) -> list[_Unit]:
         unit.paras.append(p)
         if heading:
             opening = unit.body <= unit.keep and kind != "subheading" and (
-                _caps(text) or isinstance(kind, _Unit))       # a chapter's own title
+                _caps(text) or isinstance(kind, _Unit) or kind == "title")  # its title
             unit.heads.append((p, 1 if opening else 2, text))
         else:
             unit.body += 1
@@ -1078,6 +1150,225 @@ def _lawrence_chapters(root):
 
     return _text_chapters(_cut(paras, classify, "pg13871.txt"))
 
+# --------------------------------------------------------------------------- Newman
+
+# Newman's Catholic works from Project Gutenberg text. Their headings are lines in
+# capitals, a work's own heading forms (named below) and a section's number alone on its
+# line ("2."), marked level 2; no other line is read as a heading (the Idea's dialogue,
+# "T. Well, then, what is a going down?", is text). A dedication written as a letter
+# stays; one set as an inscription in capitals is left out with the title page.
+_SECTION_NUMBER = re.compile(r"^\d+\.$")
+_DATE_LINE = re.compile(r"^(?:\[?[A-Z][a-z]+\.? \d{1,2}[.,]?\s*\d{4}\.?\]?|"
+                        r"[A-Z][a-z]+,? \d{4}\.?|[A-Z]+, [A-Z][a-z]+ \d{1,2}, \d{4}\.)$")
+_SALUTATION_LINE = re.compile(r"^(?:MY DEAR [A-Z ]+|Yours [a-z ]+),$")
+_NEWMAN_ROMAN = r"[IVXL]+"
+
+
+def _numbered(text: str, unit) -> str | None:
+    """"subheading" for a section's number alone; None otherwise."""
+    return "subheading" if _SECTION_NUMBER.match(text) else None
+
+
+def _caps_title(text: str) -> str:
+    """A Newman heading as a label, in title case; a word after a full stop opens a
+    sentence ("Christianity and Letters. A Lecture in the School of Philosophy")."""
+    out = _MINOR_WORDS.sub(lambda m: m.group().lower(), _title(text.rstrip(". ")))
+    return re.sub(r"(?<=\. )[a-z]", lambda m: m.group().upper(), out)
+
+
+# Apologia pro Vita Sua (Longmans, 1890): the preface, the five chapters of "My Religious
+# Opinions" and Notes A to G. Left out: the title page, the contents, the separators,
+# Note D's calendar and chronological list of English saints (tables), and the
+# Supplemental Matter and Additional Notes after the Notes (lists of letters and of
+# Newman's works, letters of approbation and extracts of others' letters, not his
+# writing; a question in `NEEDS-CARTER.md`). Newman's footnotes (rule G).
+_APOLOGIA_CHAPTER = re.compile(rf"^CHAPTER ({_NEWMAN_ROMAN})\.$")
+_APOLOGIA_NOTE = re.compile(r"^NOTE ([A-G])\. ON PAGES? [\d-]+\.$")
+
+
+def _apologia_chapters(root):
+    paras = list(root[0])
+    apparatus = text_apparatus("pg22088.txt", [_text(p) for p in paras])
+    state = {"names": None, "book": None}
+
+    def classify(k, text, unit):
+        if k in apparatus:
+            return "drop"
+        if text == "PREFACE.":
+            return _Unit(None, "Preface")
+        if text == "MY RELIGIOUS OPINIONS.":
+            state["book"] = None
+            return _Unit(None, "My Religious Opinions")
+        if m := _APOLOGIA_CHAPTER.match(text):
+            state["names"] = f"Chapter {m.group(1)}"
+            return _Unit(state["book"], state["names"])
+        if text == "NOTES.":
+            state["book"] = "Notes"
+            return _Unit("Notes", "Notes")
+        if m := _APOLOGIA_NOTE.match(text):
+            state["names"] = f"Note {m.group(1)}"
+            return _Unit("Notes", state["names"])
+        if state["names"] and unit is not None and _caps(text):
+            unit.label = f"{state['names']}. {_caps_title(text)}"
+            state["names"] = None
+            return "heading"
+        if text == "PROTEST.":
+            return "subheading"
+        if _DATE_LINE.match(text):
+            return "text"
+        return _numbered(text, unit)
+
+    return _text_chapters(_cut(paras, classify, "pg22088.txt", loose=False))
+
+
+# An Essay on the Development of Christian Doctrine (sixth edition, the 1878 revision):
+# the dedication to Wayte, the preface of 1878, the advertisement to the first edition
+# with its postscript, and Parts I and II with their introduction, chapters, sections and
+# conclusion (which runs on, unheaded, at the end of Chapter XII). Left out: Gutenberg's
+# transcriber's notes (before the title page and after "THE END."), the title page, the
+# contents, the Latin of the advertisement's motto and of the closing Nunc Dimittis (rule
+# E) and Newman's footnotes (rule G). The transcriber writes Greek in Latin letters between plus
+# signs ("+theotokos+"); the signs go (`_PLUS_GREEK`).
+_DEV_PART = re.compile(r"^PART (I|II)\.$")
+_DEV_NUMBER = re.compile(rf"^(CHAPTER|SECTION) ({_NEWMAN_ROMAN})\.$")
+_DEV_UNITS = {"TO THE": "Dedication", "PREFACE TO THE EDITION OF 1878.": "Preface to the Edition of 1878",
+              "ADVERTISEMENT TO THE FIRST EDITION.": "Advertisement to the First Edition",
+              "POSTSCRIPT.": "Postscript", "INTRODUCTION.": "Introduction",
+              "CONCLUSION.": "Conclusion"}
+# A section's own headings inside a chapter, its words in italics: "§ 1. The Arians of
+# the Gothic Race." and "(1.) Canon of the New Testament.", level 2.
+_DEV_SUBSECTION = re.compile(r"^(?:§ \d+\.|\(\d+\.\)) [A-Z][^.]{0,60}\.$")
+_DEV_DROP = {"OCULI MEI DEFECERUNT IN SALUTARE TUUM.", "THE END.",
+             "NUNC DIMITTIS SERVUM TUUM, DOMINE, SECUNDUM VERBUM TUUM IN PACE: QUIA "
+             "VIDERUNT OCULI MEI SALUTARE TUUM."}
+
+
+def _development_chapters(root):
+    paras = list(root[0])
+    apparatus = text_apparatus("pg35110.txt", [_text(p) for p in paras])
+    state = {"book": None, "chapter": None, "names": None}
+
+    def classify(k, text, unit):
+        if k in apparatus or text in _DEV_DROP:
+            return "drop"
+        if text in _DEV_UNITS:
+            if text == "INTRODUCTION.":
+                return _Unit(state["book"], _DEV_UNITS[text])
+            if text == "CONCLUSION.":
+                return _Unit(state["book"], _DEV_UNITS[text])
+            return _Unit(None, _DEV_UNITS[text])
+        if m := _DEV_PART.match(text):
+            state["book"] = f"Part {m.group(1)}"
+            return _Unit(state["book"], state["book"], keep=0)
+        if m := _DEV_NUMBER.match(text):
+            kind, n = m.groups()
+            if kind == "CHAPTER":
+                state["chapter"] = n
+                state["names"] = f"Chapter {n}"
+            else:
+                state["names"] = f"Chapter {state['chapter']}, Section {n}"
+            return _Unit(state["book"], state["names"])
+        if state["names"] and unit is not None and _caps(text):
+            unit.label = f"{state['names']}. {_caps_title(text)}"
+            state["names"] = None
+            return "heading"
+        if _DEV_SUBSECTION.match(text):
+            return "subheading"
+        if _SALUTATION_LINE.match(text) or _DATE_LINE.match(text):
+            return "text"
+        return _numbered(text, unit)
+
+    return _text_chapters(_cut(paras, classify, "pg35110.txt", loose=False))
+
+
+# The Idea of a University (no title page in the file): the preface; the nine discourses
+# of University Teaching; and University Subjects, its introductory letter, advertisement
+# and ten lectures; and Newman's note on page 478. Left out: the title lines, contents,
+# motto and dedication (an inscription in capitals), the index and Newman's footnotes
+# (rule G). A discourse's or lecture's title is the line under its number.
+_IDEA_NUMBER = re.compile(rf"^(Discourse|Lecture) ({_NEWMAN_ROMAN})\.$")
+_IDEA_UNITS = {"PREFACE.": "Preface", "Introductory Letter.": "Introductory Letter",
+               "Advertisement.": "Advertisement", "NOTE ON PAGE 478.": "Note on Page 478"}
+# A lecture's sections: "§ 1." on a line of its own, its caption on the next ("In its
+# relation to Religious Literature."), both level 2.
+_IDEA_SECTION = re.compile(r"^§ \d+\.$")
+# Lecture IV's dialogue and letters: its stage directions, set in italics, and the
+# letters' salutations and signature, quoted in capitals, are text.
+_IDEA_TEXT = {"A silence.", "A silence on both sides.", "\u201cMY DEAR SIR,", "\u201cSIR,",
+              "\u201cROBERT.\u201d"}
+_IDEA_BOOKS = {"UNIVERSITY TEACHING.": "University Teaching",
+               "UNIVERSITY SUBJECTS, DISCUSSED IN OCCASIONAL LECTURES AND ESSAYS.":
+                   "University Subjects"}
+
+
+def _idea_chapters(root):
+    paras = list(root[0])
+    apparatus = text_apparatus("pg24526.txt", [_text(p) for p in paras])
+    state = {"book": None, "names": None, "caption": False}
+
+    def classify(k, text, unit):
+        if k in apparatus:
+            return "drop"
+        if state["caption"]:
+            state["caption"] = False
+            return "subheading"
+        if _IDEA_SECTION.match(text):
+            state["caption"] = True
+            return "subheading"
+        if text in _IDEA_TEXT:
+            return "text"
+        if text in _IDEA_BOOKS:
+            state["book"] = _IDEA_BOOKS[text]
+            return _Unit(state["book"], state["book"])
+        if text in _IDEA_UNITS:
+            return _Unit(state["book"], _IDEA_UNITS[text])
+        if m := _IDEA_NUMBER.match(text):
+            state["names"] = f"{m.group(1)} {m.group(2)}"
+            return _Unit(state["book"], state["names"])
+        if state["names"] and unit is not None:
+            unit.label = f"{state['names']}. {_caps_title(text.upper())}"
+            state["names"] = None
+            return "title"
+        if _SALUTATION_LINE.match(text) or _DATE_LINE.match(text) \
+                or text.startswith(("To The Right Honourable", "[November 1858.]")):
+            return "text"
+        return _numbered(text, unit)
+
+    return _text_chapters(_cut(paras, classify, "pg24526.txt", loose=False))
+
+
+# An Essay in Aid of a Grammar of Assent (Burns, Oates, 1874): Parts I and II, their
+# chapters and sections (§), and Newman's closing note. Left out: the title page, motto,
+# contents and dedication (an inscription) and Newman's footnotes (rule G).
+_GRAMMAR_PART = re.compile(r"^PART (I|II)\. (.+)$")
+_GRAMMAR_CHAPTER = re.compile(rf"^Chapter ({_NEWMAN_ROMAN})\. (.+)$")
+_GRAMMAR_SECTION = re.compile(r"^§ (\d+)\. (.+)$")
+
+
+def _grammar_chapters(root):
+    paras = list(root[0])
+    apparatus = text_apparatus("pg34022.txt", [_text(p) for p in paras])
+    state = {"book": None, "chapter": None}
+
+    def classify(k, text, unit):
+        if k in apparatus:
+            return "drop"
+        if m := _GRAMMAR_PART.match(text):
+            state["book"] = f"Part {m.group(1)}"
+            return _Unit(state["book"], state["book"])
+        if m := _GRAMMAR_CHAPTER.match(text):
+            state["chapter"] = m.group(1)
+            return _Unit(state["book"], f"Chapter {m.group(1)}. {_caps_title(m.group(2))}")
+        if m := _GRAMMAR_SECTION.match(text):
+            return _Unit(state["book"], f"Chapter {state['chapter']}, § {m.group(1)}. "
+                                        f"{_caps_title(m.group(2))}")
+        if text == "NOTE.":
+            return _Unit(None, "Note")
+        return _numbered(text, unit)
+
+    return _text_chapters(_cut(paras, classify, "pg34022.txt", loose=False))
+
+
 # --------------------------------------------------------------------------- Cloud, Hilton
 
 # The Cloud of Unknowing (Underhill, 2nd ed., 1922, from British Museum MS. Harl. 674):
@@ -1092,8 +1383,17 @@ def _lawrence_chapters(root):
 _CLOUD_CHAPTER = re.compile(r"^Chapter (\d+):")
 _CLOUD_TITLES = frozenset({"ChapterSummary", "h3"})
 # Paragraphs printed in capitals throughout that are no printer's opening, by (file,
-# paragraph id): the Cloud's "HERE ENDETH THE CLOUD OF UNKNOWING."
-_KEEP_CAPS = frozenset({("anonymous2-cloud.xml", "lxxxi-p13")})
+# paragraph id): the Cloud's "HERE ENDETH THE CLOUD OF UNKNOWING."; The Everlasting
+# Man's subtitles ("THE PLAN OF THIS BOOK", the appendices' "ON PREHISTORIC MAN").
+_KEEP_CAPS = frozenset({("anonymous2-cloud.xml", "lxxxi-p13"),
+                        ("chesterton-everlasting.xml", "iii-p1"),
+                        ("chesterton-everlasting.xml", "vi-p1"),
+                        ("chesterton-everlasting.xml", "vii-p1"),
+                        ("chesterton-everlasting.xml", "v.vi-p27"),
+                        ("chesterton-everlasting.xml", "v.vii-p47"),
+                        # The Pensées' two fragments opening "II Macc."
+                        ("pascal-pensees.xml", "xiv-p69"),
+                        ("pascal-pensees.xml", "xiv-p120")})
 
 
 def _cloud_chapters(root):
@@ -1134,7 +1434,9 @@ def _cloud_chapters(root):
 # Part I's seventeenth as "CHAPTER XV", which its place corrects.
 # Hilton's 1901 printing cites a whole chapter in Arabic numerals and "St" without its stop
 # ("1 Cor. 13.", "St Matt. 5."), which `scripture_reference(vulgate=True)` reads.
-_EDITION_REFERENCES = frozenset({"hilton-ladder.xml", "hilton-treatise.xml"})
+# The Pensées' notes cite "Ps. 119. 36." and "Matthew, 7:7," (scripture_notes).
+_EDITION_REFERENCES = frozenset({"hilton-ladder.xml", "hilton-treatise.xml",
+                                 "pascal-pensees.xml"})
 _SCALE_HEAD = re.compile(r"^(CHAPTER|SECTION) ([IVXL]+)\b:?\s*(.*)$")
 
 
@@ -1253,6 +1555,9 @@ _BODY_CLASSES = (None, "Body", "noindent")
 # Files whose paragraphs split with nothing between are joined only when the second part
 # runs on: Julian's lead-ins and Thérèse's addresses and signatures are lines of their own.
 _RUN_ON_FILES = frozenset({"julian-revelations.xml", "therese-autobio.xml"})
+# Files with no page breaks, whose paragraphs are the printed ones: nothing is rejoined
+# (The Everlasting Man's four paragraphs that lack their full stop are not broken ones).
+_NO_REJOIN_FILES = frozenset({"chesterton-everlasting.xml"})
 
 
 def _rejoin_split_paragraphs(chapters, work: ThmlWork) -> int:
@@ -1444,6 +1749,150 @@ def _catena_finish(doc: Document) -> Document:
         p.reference = f"{cite}{f' ({n})' if n > 1 else ''}{p.reference[len(base):]}"
     return doc
 
+
+# --------------------------------------------------------------------------- Pascal, Chesterton
+
+# Pensées (Trotter, 1910, the Harvard Classics text): the fourteen sections of
+# Brunschvicg's arrangement (ii to xv), each fragment opening with his number ("233.").
+# The sections and their titles are the editor's, so they are labels only ("Section III.
+# Of the Necessity of the Wager"). Left out: the title page (i), the notes (rule G; the
+# editor's translations and sources of Pascal's quotations) and CCEL's index. R1: the
+# Pensées were never on the Index; only Voltaire's annotated edition was (1789), and this
+# text carries none of his notes.
+_PENSEES_SECTION = re.compile(r"^SECTION ([IVX]+): (.+)$")
+# Four of the file's notes cite the wrong verse, by note id: "He hath not dealt so with
+# any nation" is Ps. 147:20, "overcome evil with good" Rom. 12:21, "Jesus went forth"
+# (Pascal's "Processit (John)") John 18:4, and "these three agree in one" 1 John 5:8.
+_PENSEES_NOTE_FIXES = {"xiii-p90.1": ("Ps. 167:20", "Ps. 147:20"),
+                       "xv-p97.1": ("Rom. 12:2", "Rom. 12:21"),
+                       "viii-p303.2": ("Matt. 18:2", "John 18:4"),
+                       "xv-p36.2": ("John 5:7", "1 John 5:8")}
+
+
+def _pensees_chapters(root):
+    for note in root.iter("note"):
+        if fix := _PENSEES_NOTE_FIXES.get(note.get("id")):
+            nodes = [e for e in note.iter() if e.text and fix[0] in e.text]
+            if len(nodes) != 1:
+                raise ValueError(f"pascal-pensees.xml: note {note.get('id')} has no {fix[0]!r}")
+            nodes[0].text = nodes[0].text.replace(fix[0], fix[1], 1)
+    out = []
+    for div in root.iter("div1"):
+        m = _PENSEES_SECTION.match(" ".join((div.get("title") or "").split()))
+        if m:
+            out.append((None, div, ChapterPlan(
+                label=f"Section {m.group(1)}. {_title(m.group(2))}")))
+    return out
+
+
+# The Everlasting Man (1925): the prefatory note (ii), the introduction (iii), Parts I and
+# II (iv, v) and the two appendices (vi, vii). Left out: the title page (i). Chesterton's
+# headings stay in the text, marked level 1: the part's two lines over its first chapter,
+# each chapter's ("I. THE MAN IN THE CAVE"), and the introduction's and appendices' title
+# lines with the subtitle paragraph under them ("THE PLAN OF THIS BOOK"). The file's
+# "PREPATORY NOTE" and "THE STRANGEST STORY IN THE WORD" read as the book prints them.
+# The file runs Part II's sixth chapter ("VI", "THE FIVE DEATHS OF THE FAITH") and the
+# Conclusion ("CONCLUSION", "THE SUMMARY OF THIS BOOK") into the fifth's div, printing
+# their headings as paragraphs; each is cut out as a chapter of its own
+# (`_everlasting_split`), its heading paragraphs marked.
+_EVERLASTING_HEADS = {"PREPATORY NOTE": "PREFATORY NOTE",
+                      "III. THE STRANGEST STORY IN THE WORD":
+                          "III. THE STRANGEST STORY IN THE WORLD"}
+_EVERLASTING_CHAPTER = re.compile(r"^([IVX]+)\. (.+)$")
+# (first heading paragraph, new div id, label) for each chapter inside Part II ch. V.
+_EVERLASTING_INNER = (("v.v-p26", "v.vi", "Chapter VI. The Five Deaths of the Faith"),
+                      ("v.v-p46", "v.vii", "Conclusion. The Summary of This Book"))
+
+
+def _everlasting_split(part, chapter) -> list:
+    """The chapters the file runs into Part II's fifth (`_EVERLASTING_INNER`), each moved
+    from its first heading paragraph on into a `<div2>` of its own after it in the part,
+    its paragraphs renamed to match: (div, label)."""
+    kids = list(chapter)
+    ids = [e.get("id") for e in kids]
+    starts = [ids.index(first) for first, _, _ in _EVERLASTING_INNER]
+    old = chapter.get("id")
+    out = []
+    for (_, new, label), a, b in zip(_EVERLASTING_INNER, starts, starts[1:] + [len(kids)]):
+        div = Element("div2", {"id": new})
+        for e in kids[a:b]:
+            chapter.remove(e)
+            if e.get("id", "").startswith(old + "-"):
+                e.set("id", new + e.get("id")[len(old):])
+            div.append(e)
+        part.append(div)
+        out.append((div, label))
+    return out
+
+
+# Swinburne's two stanzas in Part II ch. III, which the file sets side by side, a row of
+# both to a paragraph and the columns parted by tabs: read column by column into one verse
+# block, eight lines.
+_EVERLASTING_COLUMNS = ("v.iii-p2", "v.iii-p3", "v.iii-p4", "v.iii-p5")
+
+
+def _everlasting_columns(chapter) -> None:
+    rows = [next(p for p in chapter if p.get("id") == i) for i in _EVERLASTING_COLUMNS]
+    cells = [re.split(r"\t+", "".join(p.itertext()).strip()) for p in rows]
+    if any(len(c) != 2 for c in cells):
+        raise ValueError("chesterton-everlasting.xml: Swinburne's columns are not two")
+    verse = Element("verse", {"id": _EVERLASTING_COLUMNS[0]})
+    for text in [c[0] for c in cells] + [c[1] for c in cells]:
+        line = Element("l")
+        line.text = " ".join(text.split())
+        verse.append(line)
+    verse.tail = rows[-1].tail
+    position = list(chapter).index(rows[0])
+    for row in rows:
+        chapter.remove(row)
+    chapter.insert(position, verse)
+
+
+def _everlasting_heads(div) -> list[str]:
+    return [_EVERLASTING_HEADS.get(_text(h), _text(h))
+            for h in div if h.tag in _HEAD_TAGS and _text(h)]
+
+
+def _everlasting_titled(root, div_id: str, label: str):
+    """The introduction or an appendix: its title line, and the subtitle paragraph under
+    it, which the label carries ("Introduction. The Plan of This Book")."""
+    div = _div(root, div_id)
+    first = next(p for p in div if p.tag == "p")
+    return (None, div, ChapterPlan(label=_clip(f"{label}. {_title(_text(first))}"),
+                                   lead=((_everlasting_heads(div)[0], 1),),
+                                   headings=((first.get("id"), 1, True),)))
+
+
+def _everlasting_chapters(root):
+    note = _div(root, "ii")
+    out = [(None, note, ChapterPlan(label="Prefatory Note",
+                                    lead=((_everlasting_heads(note)[0], 1, True),))),
+           _everlasting_titled(root, "iii", "Introduction")]
+    for part in (_div(root, "iv"), _div(root, "v")):
+        book = f"Part {_text(part.find('h2')).split()[-1]}"
+        pending = [(h, 1) for h in _everlasting_heads(part)]
+        for chapter in _div2s(part):
+            head = _everlasting_heads(chapter)[0]
+            m = _EVERLASTING_CHAPTER.match(head)
+            # The label is the heading's number and title: it repeats the heading.
+            out.append((book, chapter, ChapterPlan(
+                label=_clip(f"Chapter {m.group(1)}. {_title(m.group(2))}"),
+                lead=tuple(pending) + ((head, 1, True),))))
+            pending = []
+    part = _div(root, "v")
+    _everlasting_columns(_div(root, "v.iii"))
+    for div, label in _everlasting_split(part, _div(root, "v.v")):
+        # Its first heading line ("VI", which the editor would read as a bare number)
+        # opens it as a printed heading line does; the title paragraph under it stays.
+        line, title = list(div)[:2]
+        div.remove(line)
+        out.append((None if label.startswith("Conclusion") else "Part II", div,
+                    ChapterPlan(label=label, lead=((_text(line), 1),),
+                                headings=((title.get("id"), 1, True),))))
+    out += [_everlasting_titled(root, "vi", "Appendix I"),
+            _everlasting_titled(root, "vii", "Appendix II")]
+    return out
+
 WORKS: tuple[ThmlWork, ...] = (
     ThmlWork(file="teresa-castle2.xml", url="https://ccel.org/ccel/t/teresa/castle2.xml",
              title="The Interior Castle", author="Teresa of Avila", year=1577,
@@ -1486,12 +1935,40 @@ WORKS: tuple[ThmlWork, ...] = (
              title="The Glories of Mary", author="Alphonsus Liguori", year=1750,
              translation=ANONYMOUS_1852, chapters=_glories_chapters, genre="treatise",
              title_classes=frozenset({_HEADING_CLASS}), ebook=72411,
-             notes_heading="FOOTNOTES"),
+             note_style=gutenberg_text.NoteStyle(heading="FOOTNOTES")),
     ThmlWork(file="pg13871.txt", url="https://www.gutenberg.org/cache/epub/13871/pg13871.txt",
              title="The Practice of the Presence of God", author="Brother Lawrence",
              year=1692, translation=ANONYMOUS_1895, chapters=_lawrence_chapters,
              genre="other", title_classes=frozenset({_HEADING_CLASS}), ebook=13871,
-             notes_heading="NOTES:", notes=LAWRENCE_NOTE),
+             note_style=gutenberg_text.NoteStyle(heading="NOTES:"), notes=LAWRENCE_NOTE),
+    # Newman's Catholic works (Gutenberg text), each printing its notes its own way.
+    ThmlWork(file="pg22088.txt", url="https://www.gutenberg.org/cache/epub/22088/pg22088.txt",
+             title="Apologia pro Vita Sua", author=NEWMAN, year=1864,
+             translation=None, chapters=_apologia_chapters, genre="other",
+             title_classes=frozenset({_HEADING_CLASS}), ebook=22088,
+             note_style=gutenberg_text.NoteStyle(
+                 caller=re.compile(r"\[(\d+)\]"), note=re.compile(r"^\[(\d+)\]\s*(.*)$", re.S),
+                 inline=True), notes=APOLOGIA_NOTE),
+    ThmlWork(file="pg35110.txt", url="https://www.gutenberg.org/cache/epub/35110/pg35110.txt",
+             title="An Essay on the Development of Christian Doctrine", author=NEWMAN,
+             year=1878, translation=None, chapters=_development_chapters, genre="treatise",
+             title_classes=frozenset({_HEADING_CLASS}), ebook=35110,
+             note_style=gutenberg_text.NoteStyle(
+                 caller=re.compile(r"\[([\divxlc]+[:-]\d+)\]"),
+                 note=re.compile(r"^\[([\divxlc]+[:-]\d+)\]\s*(.*)$", re.S),
+                 heading="FOOTNOTES:", repeated=True), notes=DEVELOPMENT_NOTE),
+    ThmlWork(file="pg24526.txt", url="https://www.gutenberg.org/cache/epub/24526/pg24526.txt",
+             title="The Idea of a University", author=NEWMAN, year=1852,
+             translation=None, chapters=_idea_chapters, genre="other", notes=IDEA_NOTE,
+             title_classes=frozenset({_HEADING_CLASS}), ebook=24526,
+             note_style=gutenberg_text.NoteStyle(caller=_NOTE_NUMBER, note=_NOTE_LINE,
+                                                 heading="FOOTNOTES")),
+    ThmlWork(file="pg34022.txt", url="https://www.gutenberg.org/cache/epub/34022/pg34022.txt",
+             title="An Essay in Aid of a Grammar of Assent", author=NEWMAN, year=1870,
+             translation=None, chapters=_grammar_chapters, genre="treatise",
+             title_classes=frozenset({_HEADING_CLASS}), ebook=34022,
+             note_style=gutenberg_text.NoteStyle(caller=_NOTE_NUMBER, note=_NOTE_LINE,
+                                                 heading="FOOTNOTES")),
     ThmlWork(file="anonymous2-cloud.xml", url="https://ccel.org/ccel/a/anonymous2/cloud.xml",
              title="The Cloud of Unknowing", author="Anonymous", year=1375,
              translation=UNDERHILL_1922, chapters=_cloud_chapters, genre="treatise",
@@ -1503,6 +1980,15 @@ WORKS: tuple[ThmlWork, ...] = (
              title="Treatise Written to a Devout Man", author="Walter Hilton", year=1385,
              translation=ART_AND_BOOK_1901, chapters=_treatise_chapters, genre="treatise",
              title_classes=frozenset({"chtitle"})),
+    ThmlWork(file="pascal-pensees.xml", url="https://ccel.org/ccel/p/pascal/pensees.xml",
+             title="Pensées", author="Blaise Pascal", year=1662,
+             translation="W. F. Trotter (1910)", chapters=_pensees_chapters, genre="other",
+             notes=PENSEES_NOTE),
+    # Chesterton wrote in English: no translation (`card_notes.WRITTEN_IN_ENGLISH`).
+    ThmlWork(file="chesterton-everlasting.xml",
+             url="https://ccel.org/ccel/c/chesterton/everlasting.xml",
+             title="The Everlasting Man", author="G. K. Chesterton", year=1925,
+             translation=None, chapters=_everlasting_chapters, genre="other"),   # apologetics
     # Aquinas compiled the Matthew in 1262-1264 and the Mark about 1265.
     ThmlWork(file="aquinas-catena1.xml", url="https://ccel.org/ccel/a/aquinas/catena1.xml",
              title="Catena Aurea: Gospel of Matthew", author="Thomas Aquinas (compiler)",
@@ -1517,12 +2003,14 @@ WORKS: tuple[ThmlWork, ...] = (
 
 def build_work(work: ThmlWork) -> Document:
     path = os.path.join(_SRC, work.file)
-    root = (gutenberg_text.read_root(path, work.notes_heading) if work.ebook
+    root = (gutenberg_text.read_root(path, work.note_style) if work.ebook
             else _read_root(path))
     chapters = work.chapters(root)
     _verse_blocks([div for _, div, _ in chapters], work)
-    # A Gutenberg paragraph is the printed one; a Catena passage is one Father's already.
-    if not work.ebook and work.file not in catena.FILES:
+    # A Gutenberg paragraph is the printed one; a Catena passage is one Father's already;
+    # the files in `_NO_REJOIN_FILES` print each paragraph whole.
+    if (not work.ebook and work.file not in catena.FILES
+            and work.file not in _NO_REJOIN_FILES):
         _rejoin_split_paragraphs([div for _, div, _ in chapters], work)
     parent_map = _build_parent_map(root)
     editor = _WorkEditor(work.file, work.source_key, parent_map,

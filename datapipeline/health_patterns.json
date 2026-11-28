@@ -161,7 +161,32 @@
    "96d72c6a-b005-5e96-9f7f-ceca57042078",
    "b9d4a449-5cbd-516e-a7e7-f0b30e5f1754",
    "bb2ce4ce-5b00-5a10-9a06-d1a5c1343eb2",
-   "f148ae93-66ca-5a32-b0ba-e5d0991b8bb3"
+   "f148ae93-66ca-5a32-b0ba-e5d0991b8bb3",
+   "055dab6a-725c-5a3a-96b1-474ff9a1bc52",
+   "95f2b6c0-0997-5555-8ba3-86dde970c3bc",
+   "a510ccd1-2127-5472-830a-ed0d9263207f",
+   "dc1ce3df-36b5-53c0-a8d6-2f667dd900ec",
+   "c4fc1ed4-6b5f-58c0-9f28-65666c45084e",
+   "0769c32c-0783-54ce-96e2-def8a53b9014",
+   "1788b3a4-def4-559b-a270-7b8e0b6b6df6",
+   "1aa96764-3fdc-5c93-bde9-bd04ad7cac7a",
+   "1c753b15-e075-58cd-9380-e240a03f6d2d",
+   "20a3c86c-4463-520e-b8fd-e67dcebec19f",
+   "6a8a7928-6f37-513a-9452-71292cc5b6fb",
+   "76c8f888-1ca9-5651-a718-7706948235d2",
+   "806ab366-f7d7-5cdc-97c8-c22a1e0a57c2",
+   "b685ad5e-ecd5-5145-8aa5-1a9fa29588bb",
+   "37ca126c-d7ad-5dd4-b81d-4b73a1794951",
+   "619bfcf9-8ae3-590c-94dd-bdb9be431c11",
+   "70347ebd-4832-59b6-813f-aeb2e120837b",
+   "75cc7965-7501-595d-af44-9997bb7498be",
+   "7f052676-7c0c-5904-b257-7ca10d489010",
+   "89c72d94-efdd-5fe2-8e09-52e24d8c5322",
+   "9398a664-a690-5431-a2cc-46046a3be21a",
+   "a6627b58-1917-5f58-ab91-8054f951ff9b",
+   "b7c98b46-5298-5307-9324-c8b2d9802b6b",
+   "e7750a2a-ddc8-53f5-9a88-c34ba73acd90",
+   "fd809b86-2e8b-585d-943f-9a2f389eb28e"
   ],
   "authors": {
    "councils": [
@@ -284,6 +309,118 @@
      "text": "There follows: “And He said unto them, ‘This is My Blood of the New Testament, which is shed for many.’ “",
      "reason": "the Catena's connective, quoting the verse its Father goes on to"
     }
+   ],
+   "95f2b6c0-0997-5555-8ba3-86dde970c3bc": [
+    {
+     "text": "T. Well, then, what is a going down? Cat.. cat … C. Cat.…",
+     "reason": "a line of the dialogue between a tutor and a candidate (Lecture IV)"
+    },
+    {
+     "text": "T. Cata … C. Cata.…",
+     "reason": "a line of the dialogue between a tutor and a candidate (Lecture IV)"
+    },
+    {
+     "text": "T. No, no; think again; you know better than that. C. (objects) Φαίνω, Φανῶ?",
+     "reason": "a line of the dialogue between a tutor and a candidate (Lecture IV)"
+    },
+    {
+     "text": "T. Because … Persia … C. Because Persia …",
+     "reason": "a line of the dialogue between a tutor and a candidate (Lecture IV)"
+    },
+    {
+     "text": "T. Well, but why don’t you construe it? C. Et scripsisti, you both distinctly.…",
+     "reason": "a line of the dialogue between a tutor and a candidate (Lecture IV)"
+    },
+    {
+     "text": "T. Very good, still, you can express it; try. C. Also, with the second clause?",
+     "reason": "a line of the dialogue between a tutor and a candidate (Lecture IV)"
+    },
+    {
+     "text": "T. Who was Atticus? C. I didn’t think it came into the examination.…",
+     "reason": "a line of the dialogue between a tutor and a candidate (Lecture IV)"
+    }
+   ],
+   "a510ccd1-2127-5472-830a-ed0d9263207f": [
+    {
+     "text": "So much was allowed by this writer; but then he added:--",
+     "reason": "a sentence leading into the quotation that follows"
+    },
+    {
+     "text": "In such passages as these we have",
+     "reason": "a sentence breaking off before the passage it introduces"
+    },
+    {
+     "text": "Such are some of the intellectual principles which are characteristic of Christianity. I observe,--",
+     "reason": "a sentence leading into the quotation that follows"
+    }
+   ],
+   "dc1ce3df-36b5-53c0-a8d6-2f667dd900ec": [
+    {
+     "text": "I acknowledged the receipt of this work in the following letter:--",
+     "reason": "a sentence leading into the quotation that follows"
+    },
+    {
+     "text": "I thus speak in the Introduction to my Volume:--",
+     "reason": "a sentence leading into the quotation that follows"
+    },
+    {
+     "text": "In the last words of my letter to the Bishop of Oxford I thus resigned my place in the Movement:--",
+     "reason": "a sentence leading into the quotation that follows"
+    },
+    {
+     "text": "Upon this occasion several Catholics wrote to me; I answered one of my correspondents in the same tone:--",
+     "reason": "a sentence leading into the quotation that follows"
+    },
+    {
+     "text": "I wrote in answer as follows:--",
+     "reason": "a sentence leading into the quotation that follows"
+    },
+    {
+     "text": "I said to a friend:--",
+     "reason": "a sentence leading into the quotation that follows"
+    },
+    {
+     "text": "There was a lady, now a nun of the Visitation, to whom at this time I wrote the following letters:--",
+     "reason": "a sentence leading into the quotation that follows"
+    },
+    {
+     "text": "On October the 8th I wrote to a number of friends the following letter:--",
+     "reason": "a sentence leading into the quotation that follows"
+    },
+    {
+     "text": "I wrote to a friend:--",
+     "reason": "a sentence leading into the quotation that follows"
+    },
+    {
+     "text": "The account of this remarkable occurrence is told us in his Life:--",
+     "reason": "a sentence leading into the quotation that follows"
+    }
+   ],
+   "20a3c86c-4463-520e-b8fd-e67dcebec19f": [
+    {
+     "text": "…ἦ ῾ τάχα χήρη",
+     "reason": "a line of Homer Ambrose quotes in Greek (Concerning Repentance II.5), not a heading"
+    },
+    {
+     "text": "… τάχα γάρ σε κατακνέουσιν ᾽Αχαιοὶ",
+     "reason": "a line of Homer Ambrose quotes in Greek (Concerning Repentance II.5), not a heading"
+    }
+   ],
+   "619bfcf9-8ae3-590c-94dd-bdb9be431c11": [
+    {
+     "text": "Gregory to Fantinus, &c",
+     "reason": "Gregory's salutation, the letter's opening line"
+    }
+   ],
+   "e7750a2a-ddc8-53f5-9a88-c34ba73acd90": [
+    {
+     "text": "Gregory to Maximianus, bishop of Syracuse",
+     "reason": "Gregory's salutation, the letter's opening line"
+    },
+    {
+     "text": "Gregory to John, Bishop of the Corinthians",
+     "reason": "Gregory's salutation, the letter's opening line"
+    }
    ]
   }
  },
@@ -302,7 +439,7 @@
   ]
  },
  "R12_note_caller": {
-  "_comment": "A footnote caller left in the text (C-17): Opus A-012's \"(N)\"/\"(N*)\" after a word and a digit glued after punctuation, Opus-2 B-005's number after sentence punctuation and a space (not before a Bible book), and \"[ N ]\". not_after skips a match whose preceding 16 characters end like a Scripture citation (\"Rom. i.\", \"3:16.\") or a reference (\"cf. 1 C,or. 3:7\", a misprint in vatican.va's Ad Gentes 40, 1.1) or the bracketed volume of an Acta Apostolicae Sedis citation (\"AAS [39] 1947\", The Catholic Mind's Menti Nostrae, 1.3d), or a canon (\"can. 823 CIC\", the Roman Curia's Norms, 5.3a). A bracketed verse range after a Bible chapter (\"St. Luke writes in the second Chapter [21]\", \"Mark, Chapter 16 [9]\": the Spiritual Exercises' Mysteries, 5.6b) is a citation. Summa brackets are summa_bracket_numbers'.",
+  "_comment": "A footnote caller left in the text (C-17): Opus A-012's \"(N)\"/\"(N*)\" after a word and a digit glued after punctuation, Opus-2 B-005's number after sentence punctuation and a space (not before a Bible book), and \"[ N ]\". not_after skips a match whose preceding 16 characters end like a Scripture citation (\"Rom. i.\", \"3:16.\") or a reference (\"cf. 1 C,or. 3:7\", a misprint in vatican.va's Ad Gentes 40, 1.1) or the bracketed volume of an Acta Apostolicae Sedis citation (\"AAS [39] 1947\", The Catholic Mind's Menti Nostrae, 1.3d), or a canon (\"can. 823 CIC\", the Roman Curia's Norms, 5.3a). A bracketed verse range after a Bible chapter (\"St. Luke writes in the second Chapter [21]\", \"Mark, Chapter 16 [9]\": the Spiritual Exercises' Mysteries, 5.6b) is a citation, and so is a psalm's Vulgate number after its ordinal (\"the forty-fifth [44]\", Newman's Development, 5.6b); \"No.\" may be capitalised (\"In No. 8 I say\", the Apologia's Tracts). Summa brackets are summa_bracket_numbers'.",
   "skip_collections": [
    "bible",
    "canon-law",
@@ -318,9 +455,11 @@
   "not_after": [
    "\\b[ivxlc]+[.,;]?[\"”’)]?$",
    "\\d[.:][\"”’)]?$",
-   "\\b(?:[Vv]er|[Bb]k|[Cc]f|sess|cap|constitut|ch|chap|c|p|pp|vol|n|no|nos|art|q|a|sect|sec|lib|ep|hom|serm|Trin|can|cann)\\.[\"”’)]?$",
+   "\\b(?:[Vv]er|[Bb]k|[Cc]f|sess|cap|constitut|ch|chap|c|p|pp|vol|n|[Nn]o|[Nn]os|art|q|a|sect|sec|lib|ep|hom|serm|Trin)\\.[\"”’)]?$",
    "\\bAAS\\.? \\[$",
-   "\\b[Cc]hapter(?: \\d{1,3})? \\[$"
+   "\\b[Cc]hapter(?: \\d{1,3})? \\[$",
+   "\\b[a-z]+ty-(?:first|second|third|fourth|fifth|sixth|seventh|eighth|ninth) \\[$",
+   "\\b(?:[Vv]er|[Bb]k|[Cc]f|sess|cap|constitut|ch|chap|c|p|pp|vol|n|no|nos|art|q|a|sect|sec|lib|ep|hom|serm|Trin|can|cann)\\.[\"”’)]?$"
   ]
  },
  "R13_lower_start": {
