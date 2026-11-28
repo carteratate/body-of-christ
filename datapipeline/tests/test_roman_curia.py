@@ -203,7 +203,7 @@ def test_every_page_kind_maps_to_a_registered_genre():
 def test_the_issuer_is_the_office_under_the_name_it_printed():
     from model import Document
     built = Document(id="d", collection="roman-curia", title="T",
-                     metadata={"genre": "instruction",
+                     metadata={"genre": "instruction", "issuer": "ddf",
                                "issuer_label": "Sacred Congregation for the Doctrine of the Faith"})
     facts = document_facts.derive(built, {"credit_line": document_facts.VATICAN_CREDIT},
                                   {"source_key": "roman-curia/t.html", "work_id": "roman-curia/t"})
@@ -216,7 +216,7 @@ def test_the_issuer_is_the_office_under_the_name_it_printed():
 @pytest.mark.skipif(not _vendored, reason="roman-curia not vendored")
 def test_every_vendored_document_builds_clean_passages():
     docs = build_documents()
-    assert len(docs) == 60
+    assert len(docs) == 62  # 5.3a's 60 and 5.3b's two liturgical norms
     for d in docs:
         assert d.collection == "roman-curia"
         assert d.passages, f"{d.title} produced no passages"
@@ -272,12 +272,12 @@ def test_paragraph_numbers_are_real():
 def test_the_sixty_documents_carry_their_facts_and_registered_ids():
     docs = build_documents()
     reg = registry.current()
-    assert len(docs) == 60 == len({d.id for d in docs})
+    assert len(docs) == 62 == len({d.id for d in docs})
     for d in docs:
         key = d.metadata["source_key"]
         assert reg.document_by_key[("roman-curia", key)] == d.id, d.title
         assert d.metadata["genre"] in ALL_GENRES and d.date_display, d.title
-        assert d.metadata["issuer_label"].endswith("for the Doctrine of the Faith")
+        assert d.metadata["issuer"] == RC.issuer_slug(d.metadata["issuer_label"])
     # The name the page printed: the Sacred Congregation, the Congregation, the Dicastery.
     by_title = {d.title: d for d in docs}
     assert by_title["Cum Oecumenicum Concilium"].metadata["issuer_label"].startswith("Sacred")
@@ -393,3 +393,52 @@ def test_a_numbered_run_under_a_heading_stays_under_it():
 def test_the_closing_approval_is_kept(title, words):
     by_title = {d.title: d for d in build_documents()}
     assert words in by_title[title].metadata["papal_approval"]
+
+
+# --------------------------------------------------------------------------- 5.3b
+
+def test_each_office_has_its_issuer_slug():
+    assert RC.issuer_slug("Sacred Congregation for the Doctrine of the Faith") == "ddf"
+    assert RC.issuer_slug("Congregation for Divine Worship and the Discipline of the "
+                          "Sacraments") == "ccdds"
+    with pytest.raises(ValueError):
+        RC.issuer_slug("Pontifical Biblical Commission")
+
+
+def test_bracketed_paragraph_numbers_are_read():
+    assert [(k, n) for k, n, _ in _toks(f"[1.] {LONG}", f"[2.] {LONG}")] == [("para", 1), ("para", 2)]
+
+
+def test_a_contents_list_with_ranges_is_dropped():
+    toks = _toks("INDEX", "Preamble [1-13]", "Chapter I [14-18]", "Preamble", f"[1.] {LONG}")
+    assert [t for _, _, t in toks if "[1-13]" in t] == []
+
+
+def test_a_subsection_title_numbered_1_inside_running_numbers_is_a_section():
+    toks = _toks(f"[35.] {LONG}", "Chapter II", "1. Active and Conscious Participation",
+                 f"[36.] {LONG}")
+    assert ("section", None, "1. Active and Conscious Participation") in toks
+
+
+@needs_sources
+def test_the_liturgical_norms_build_as_printed():
+    by_title = {d.title: d for d in build_documents()}
+    rs = by_title["Redemptionis Sacramentum"]
+    assert (rs.metadata["issuer"], rs.metadata["genre"], rs.date_display) == (
+        "ccdds", "instruction", "25 March 2004")
+    assert [p.unit_label for p in rs.passages if p.unit_label][:3] == ["§1", "§2", "§3"]
+    assert "§186" in [p.unit_label for p in rs.passages]
+    assert "by the same Pontiff" in rs.metadata["papal_approval"] or \
+        "Supreme Pontiff" in rs.metadata["papal_approval"]
+    directory = by_title["Directory on Popular Piety and the Liturgy"]
+    assert (directory.metadata["issuer"], directory.metadata["genre"],
+            directory.date_display) == ("ccdds", "other", "17 December 2001")
+    labels = [p.unit_label for p in directory.passages if p.unit_label]
+    # The page's own numbering faults, put right from its contents list.
+    for unit in ("§65", "§66", "§101", "§210", "§288"):
+        assert unit in labels, unit
+    text = "\n".join(p.content for p in directory.passages)
+    # Its own text only: no decree, papal address or indexes.
+    assert directory.passages[0].content.startswith("INTRODUCTION")
+    assert "ANALYTICAL INDEX" not in text and "Anything contrary not withstanding" not in text
+    assert "approval of the Supreme Pontiff JOHN PAUL II" in directory.metadata["papal_approval"]

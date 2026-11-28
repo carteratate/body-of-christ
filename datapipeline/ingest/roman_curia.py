@@ -54,7 +54,18 @@ from normalize.text import clean_text  # noqa: E402
 from registry import ANCHOR_SCHEME, resolve_document_id  # noqa: E402
 
 COLLECTION = "roman-curia"
-ISSUER = "ddf"
+# Each office's issuer slug, for filters (D11), by a phrase of every name it has printed.
+OFFICES = {
+    "Doctrine of the Faith": "ddf",
+    "Divine Worship and the Discipline of the Sacraments": "ccdds",
+}
+
+
+def issuer_slug(office: str) -> str:
+    for phrase, slug in OFFICES.items():
+        if phrase in office:
+            return slug
+    raise ValueError(f"roman-curia: no issuer slug for {office!r}")
 _SRC = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                     "sources", COLLECTION)
 
@@ -67,6 +78,8 @@ GENRES = {
     "Norms": "norms", "Considerations": "considerations",
     "Doctrinal Commentary": "commentary", "Letter": "letter",
     "Clarification": "other", "Study": "other",
+    # 5.3b. D5 has no value for a directory ("principles and guidelines").
+    "Directory": "other",
 }
 # The address's date: year first ("_19660724_"), or, on a few older pages, day first
 # ("_28051992_").
@@ -80,8 +93,12 @@ _APPROVAL = re.compile(
 )
 # Or a sentence whose subject is the Pope ("The Sovereign Pontiff Francis, on 16
 # February 2018, approved ...", Placuit Deo), with or without an audience named.
-_POPE_SUBJECT = re.compile(r"^(?:The\s+)?(?:(?:Supreme|Sovereign|Roman) Pontiff|Holy Father|His Holiness|Pope)\b")
-_APPROVED = re.compile(r"\b(?:approved|confirmed|ratified|gave (?:his )?(?:approval|assent))\b")
+_POPE_SUBJECT = re.compile(r"^(?:The\s+)?(?:(?:Supreme|Sovereign|Roman) Pontiff|Holy Father|His Holiness|Pope)\b"
+                           r"|^Having received the approval of\b"
+                           # "This Instruction, prepared ... was approved by the same Pontiff"
+                           r"|^This (?:Instruction|Declaration|Directory|Letter|Note|document)\b")
+_APPROVED = re.compile(
+    r"\b(?:approved|confirmed|ratified|gave (?:his )?(?:approval|assent)|the approval of)\b")
 _AUDIENCE = re.compile(r"\b[Aa]udience\b")
 _CLOSING = 6
 
@@ -93,8 +110,34 @@ _CLOSING = 6
 _START_AFTER = {
     "doctrinal-commentary-on-the-concluding-formula-of-the-professio-fidei": "***",
 }
+# Pages where the document starts at a line, which is kept (5.3b): the Directory on
+# Popular Piety prints its contents, a list of abbreviations, extracts from John Paul II's
+# address and the decree before its own Introduction.
+_START_AT = {
+    "directory-on-popular-piety-and-the-liturgy": "INTRODUCTION",
+}
+# Pages where the document ends before a line: the Directory's indexes of biblical
+# references, persons and places, and subjects follow its Conclusion (5.3b).
+_END_BEFORE = {
+    "directory-on-popular-piety-and-the-liturgy": "INDEX OF BIBLICAL REFERENCES",
+}
 
-_NUM = re.compile(r"^(\d{1,3})\s*\.\s+(\S.*)", re.DOTALL)
+# Paragraph numbers a page prints wrongly or not at all, by the paragraph's opening words:
+# the number it should carry, as the page's own contents list gives it (5.3b). The
+# Directory on Popular Piety prints 64 twice ("Deviations in Popular Piety (65-66)"),
+# drops 101 ("The Blessed Virgin Mary in Advent (101-102)") and prints 210 without its
+# point. Its 29 is left with 28: the page prints no 29, and its contents list ("The Middle
+# Ages (28-33)") does not say where it starts.
+NUMBER_FIXES = {
+    "64. While the Magisterium highlights the undeniable qualities": 65,
+    "65. In its attempts to remedy such defects in popular piety": 66,
+    "The Liturgy frequently celebrates the Blessed Virgin Mary in an exemplary way": 101,
+    "210 A correct understanding of the Church's doctrine on the Saints": 210,
+}
+_LEADING_NUMBER = re.compile(r"^\[?\d{1,3}\s*\.?\]?\s+")
+
+# "12. ...", and "[12.] ..." (Redemptionis Sacramentum, 5.3b).
+_NUM = re.compile(r"^\[?(\d{1,3})\s*\.\]?\s+(\S.*)", re.DOTALL)
 # An endnote line: "[3] ...", "(3) ...", "3. ...", "3) ...", or bare "3 Cf. ...".
 _NOTE = re.compile(r"^(?:\[(\d{1,3})\]|\((\d{1,3})\)|(\d{1,3})\s*[.)]|(\d{1,3})\s+(?=[A-Z“\"(*]))\s*\S")
 _ACTA_NOTE = re.compile(r"^[A-Z]\)\s*\[In\b")
@@ -113,9 +156,9 @@ _ROMAN_PREFIX = re.compile(r"^([IVXLC]{1,6})\b")
 _NOTES_HEADING = re.compile(r"^(?:END)?NOTES?$|^FOOTNOTES?$", re.IGNORECASE)
 _SIGNATURE = re.compile(r"\b(?:Prefect|Secretary|Under-?Secretary|Prefetto|Segretario)\b")
 _PAPAL_SIGNATURE = re.compile(r"\bP[Pp]\.\s?[IVXL]+\b")
-_DATELINE = re.compile(r"^(?:Given (?:at|in) |Rome, |From the Offices?|Vatican City|Vatican, |From the Vatican)")
+_DATELINE = re.compile(r"^(?:Given (?:at|in) |Rome, |From the [Oo]ffices?|Vatican City|Vatican, |From the Vatican)")
 _OPENER = re.compile(r"^(?:Presentation|Introduction|Preface|Foreword|Premise|Prologue)$", re.IGNORECASE)
-_TOC = re.compile(r"^(?:table of )?contents$|^index$", re.IGNORECASE)
+_TOC = re.compile(r"^(?:table of )?contents$|^index$|^summary$", re.IGNORECASE)
 _ORDINAL = r"(?:first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth)"
 # A question heading opens a section; the answer heading does not, so each question
 # stays in one passage with its answer.
@@ -139,7 +182,8 @@ def _is_english(text: str) -> bool:
     return sum(w in _ENGLISH for w in words) / len(words) >= 0.12
 
 
-def _texts(soup, start_after: str | None = None) -> list[tuple[object, str]]:
+def _texts(soup, start_after: str | None = None, start_at: str | None = None,
+           end_before: str | None = None) -> list[tuple[object, str]]:
     for tag in soup.find_all(["script", "style", "nav", "header", "footer", "form"]):
         tag.decompose()
     for sup in soup.find_all("sup"):
@@ -155,6 +199,9 @@ def _texts(soup, start_after: str | None = None) -> list[tuple[object, str]]:
     out = []
     for p in soup.find_all("p"):
         t = re.sub(r"\s+", " ", p.get_text(" ", strip=True)).strip()
+        for opening, number in NUMBER_FIXES.items():
+            if t.startswith(opening):
+                t = f"{number}. {_LEADING_NUMBER.sub('', t, count=1)}"
         if t and not _LANG_BAR.match(t) and not _SOURCE_LINE.match(t) \
                 and not _MARKER_ONLY.match(t) \
                 and (t == start_after or not _SEPARATOR.match(t)):
@@ -163,6 +210,14 @@ def _texts(soup, start_after: str | None = None) -> list[tuple[object, str]]:
         idx = [i for i, (_, t) in enumerate(out) if t == start_after]
         if idx:
             out = out[idx[-1] + 1:]
+    if start_at:
+        idx = [i for i, (_, t) in enumerate(out) if t == start_at]
+        if idx:
+            out = out[idx[0]:]
+    if end_before:
+        idx = [i for i, (_, t) in enumerate(out) if t == end_before]
+        if idx:
+            out = out[:idx[0]]
     return out
 
 
@@ -256,7 +311,7 @@ def _is_heading(text: str) -> bool:
     ("Intracytoplasmic sperm injection (ICSI)", 'The "Poor of Yahweh"'), which the
     passage-headings classifier also takes for one."""
     return (len(text) <= 120 and not text.endswith(_SENTENCE_END + (",",))) \
-        or headings.looks_like_heading(text)
+        or (headings.looks_like_heading(text) and text[:1].isupper())
 
 
 def _numbered_heading(rest: str) -> bool:
@@ -265,11 +320,15 @@ def _numbered_heading(rest: str) -> bool:
         or (len(rest) <= 100 and headings.looks_like_heading(rest))
 
 
+_RANGE = re.compile(r"\s*[\[(][\d\s,\-–]+[\])]\s*$")
+
+
 def _drop_contents(items: list[tuple[object, str]]) -> list[tuple[object, str]]:
-    """Remove a table of contents: its entries repeat as headings further down."""
+    """Remove a table of contents: its entries repeat as headings further down, without
+    the paragraph ranges a contents list prints ("Preamble [1-13]", 5.3b)."""
     for i, (_, t) in enumerate(items):
         if _TOC.match(t) and i + 1 < len(items):
-            first = items[i + 1][1]
+            first = _RANGE.sub("", items[i + 1][1])
             for j in range(i + 2, len(items)):
                 if items[j][1] == first:
                     return items[:i] + items[j:]
@@ -283,14 +342,15 @@ def _is_signature(t: str) -> bool:
     return bool(_SIGNATURE.search(t)) or (len(t) < 80 and bool(_PAPAL_SIGNATURE.search(t)))
 
 
-def tokens(soup, start_after: str | None = None) -> list[tuple[str, int | None, str]]:
+def tokens(soup, start_after: str | None = None, start_at: str | None = None,
+           end_before: str | None = None) -> list[tuple[str, int | None, str]]:
     """Return ("title"|"section"|"numhead"|"para", number, text) tokens for one page;
     a "numhead" is a numbered unit's heading line, its number the unit's.
 
     Before the first sentence of body text, lines are the title block (office name,
     genre, title, subtitle) and are dropped: the manifest carries the title.
     """
-    items = _texts(soup, start_after)
+    items = _texts(soup, start_after, start_at, end_before)
     keep = cut_notes([t for _, t in items])
     kept, j = [], 0
     for p, t in items:  # keep is an order-preserving subsequence of the texts
@@ -304,12 +364,23 @@ def tokens(soup, start_after: str | None = None) -> list[tuple[str, int | None, 
     answer_next = False
     last_number = 0
     section_since_number = False
-    for t in lines:
+    # The number of the next numbered line after each line, for telling a numbering that
+    # starts again (Donum Vitae's Part II: 1, then 2) from a subsection title numbered
+    # 1 inside running paragraph numbers (Redemptionis Sacramentum: 1, then [36.]).
+    following: list[int | None] = [None] * len(lines)
+    upcoming: int | None = None
+    for i in range(len(lines) - 1, -1, -1):
+        following[i] = upcoming
+        nm = _NUM.match(lines[i])
+        if nm:
+            upcoming = int(nm.group(1))
+    for i, t in enumerate(lines):
         m = _NUM.match(t)
         rest = m.group(2).strip() if m else ""
         heading_like = m is not None and (_numbered_heading(rest) or _is_shouting(rest))
         # Numbering that starts over under a new section (Donum Vitae's Part II).
-        restart = m is not None and int(m.group(1)) == 1 and section_since_number
+        restart = (m is not None and int(m.group(1)) == 1 and section_since_number
+                   and following[i] in (2, None))
         if heading_like and (int(m.group(1)) == last_number + 1 or restart):
             # A numbered heading that continues the paragraph numbering opens that
             # numbered unit ("2. IS PRENATAL DIAGNOSIS MORALLY LICIT?", Donum Vitae): the
@@ -458,7 +529,8 @@ def printed_office(lines: list[str]) -> str | None:
     return None
 
 
-def _source_facts(soup, start_after: str | None = None) -> dict:
+def _source_facts(soup, start_after: str | None = None, start_at: str | None = None,
+                  end_before: str | None = None) -> dict:
     """The AAS citation and the papal approval sentence a page prints, where it does.
     The approval is looked for only in the page's closing paragraphs, before its notes,
     where the formula stands, so a sentence about an earlier papal act is not taken."""
@@ -470,7 +542,7 @@ def _source_facts(soup, start_after: str | None = None) -> dict:
             if m:
                 out["aas"] = m.group(0).strip()
                 break
-    body = cut_notes([t for _, t in _texts(soup, start_after)])
+    body = cut_notes([t for _, t in _texts(soup, start_after, start_at, end_before)])
     # A contents list printed at the foot of the page (Antiqua et Nova) and the
     # signature block (A Journey of Hope) are not the closing text.
     tocs = [i for i, t in enumerate(body) if _TOC.match(t)]
@@ -478,6 +550,14 @@ def _source_facts(soup, start_after: str | None = None) -> dict:
         body = body[:tocs[-1]]
     body = [t for t in body if not _is_signature(t) and len(t) >= _MIN_PARAGRAPH]
     closing = body[-_CLOSING:]
+    # A document that starts after a preface may carry its approval there: the
+    # Directory on Popular Piety's decree ("Having received the approval of the Supreme
+    # Pontiff JOHN PAUL II to publish this Directory", 5.3b).
+    if start_after or start_at:
+        whole = [t for _, t in _texts(soup, None, None, end_before)]
+        first = body[0] if body else None
+        preface = whole[:whole.index(first)] if first in whole else []
+        closing = preface + closing
     for text in reversed(closing):
         if "papal_approval" not in out and _APPROVED.search(text) and _APPROVAL.search(text):
             for sentence in re.split(r"(?<=[.;])\s+", text):
@@ -554,12 +634,18 @@ def build_document(entry: dict, source_dir: str | None = None) -> Document:
     slug, title = entry["slug"], entry["title"]
     with open(os.path.join(source_dir or _SRC, entry["file"]), "rb") as f:
         soup = BeautifulSoup(f.read(), "lxml")
-    facts = _source_facts(BeautifulSoup(str(soup), "lxml"), _START_AFTER.get(slug))
-    lines = [t for _, t in _texts(BeautifulSoup(str(soup), "lxml"), _START_AFTER.get(slug))]
-    toks = tokens(soup, _START_AFTER.get(slug))
+    start = (_START_AFTER.get(slug), _START_AT.get(slug), _END_BEFORE.get(slug))
+    facts = _source_facts(BeautifulSoup(str(soup), "lxml"), *start)
+    lines = [t for _, t in _texts(BeautifulSoup(str(soup), "lxml"), *start)]
+    toks = tokens(soup, *start)
     source_key = f"{COLLECTION}/{entry['file']}"
     did = resolve_document_id(COLLECTION, source_key, (COLLECTION, slug))
-    day = document_date(entry, lines)
+    # A document that starts after a preface is dated by the page's datelines, the
+    # preface's included (the Directory's decree, 17 December 2001); its own wins where
+    # it prints one, as the last.
+    dated = lines if not (start[0] or start[1]) else \
+        [t for _, t in _texts(BeautifulSoup(str(soup), "lxml"), None, None, start[2])]
+    day = document_date(entry, dated)
     office = printed_office(lines) or entry["author"]
     # Where numbering restarts by part, a bare "§3" is ambiguous, so each number is
     # qualified by its part: "VIII, 3", the form the document itself is cited by.
@@ -730,7 +816,7 @@ def build_document(entry: dict, source_dir: str | None = None) -> Document:
     metadata = {"source": "vatican.va (English)", "source_key": source_key,
                 "source_file": entry["file"], "url": entry["url"],
                 "anchor_scheme": ANCHOR_SCHEME, "genre": genre(entry),
-                "issuer_label": office, **facts}
+                "issuer": issuer_slug(office), "issuer_label": office, **facts}
     return Document(id=did, collection=COLLECTION, title=title, author=office,
                     year=day.year if day else entry["year"], metadata=metadata,
                     passages=passages, date_display=date_display(day))

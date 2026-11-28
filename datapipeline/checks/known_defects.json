@@ -223,5 +223,17 @@
  "coverage.roman-curia.letter-on-the-collaboration-of-men-and-women-in-the-church-and-in-the-world.html": {
   "fixed_by": "5.3a",
   "description": "90.94% covered: the page's endnotes, which the build cuts and the coverage extractor reads as body text, and the signature line"
+ },
+ "coverage.roman-curia.directory-on-popular-piety-and-the-liturgy.html": {
+  "fixed_by": "5.3b",
+  "description": "0.0% covered: the coverage extractor measures as body only the page's front matter (its summary, abbreviations, extracts from John Paul II's address and the decree), which the build leaves out (ingest/roman_curia._START_AT), and reads the Directory itself as notes; the build holds every body paragraph of the Directory, checked paragraph by paragraph (5.3b)"
+ },
+ "coverage.roman-curia.redemptionis-sacramentum.html": {
+  "fixed_by": "5.3b",
+  "description": "90.85% covered: the page's subtitle and its contents list (\"1. The Diocesan Bishop, High Priest of his Flock [19-25] ...\"), which the build leaves out; every numbered paragraph, [1.] to [186.], is built"
+ },
+ "health.R12_note_caller:roman-curia/078efd37-bdf3-5fc2-a605-6069671b61bb": {
+  "fixed_by": "5.3b",
+  "description": "Directory on Popular Piety §23: the page prints empty brackets where its Scripture references were lost (\"have mercy on me\\\" ( ); ... (...)\"); the text is kept as the page prints it, as the vatican.va basis asks (verbatim and complete)"
  }
 }
