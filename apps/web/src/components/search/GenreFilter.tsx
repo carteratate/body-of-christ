@@ -5,7 +5,7 @@ import { createPortal } from "react-dom";
 import { Check, X } from "lucide-react";
 
 import {
-  SCOPED_COLLECTIONS, scopeOptions, visibleScopeValues, type ScopeFacet, type ScopeValue,
+  ISSUER_HEADINGS, SCOPED_COLLECTIONS, scopeOptions, visibleScopeValues, type ScopeFacet, type ScopeValue,
 } from "@/lib/collection-scopes";
 import { hexToRgb, type CollectionMeta } from "@/lib/collections";
 import type { ScopeExclusions, SearchDraftEvent } from "@/lib/search-draft";
@@ -157,7 +157,8 @@ export function GenreFilter({ collection, anchor, excluded, onEvent, onClose }: 
       </div>
       <div className={styles.scroll} style={{ maxHeight: place ? Math.min(place.maxHeight, 380) : undefined }}>
         {sections.map((facet) => {
-          const { heading, plural } = HEADINGS[facet];
+          const { heading, plural } = facet === "issuers"
+            ? ISSUER_HEADINGS[collection.key] ?? HEADINGS.issuers : HEADINGS[facet];
           const off = excluded?.[facet] ?? [];
           return (
             <div key={facet} role="group" aria-label={heading}>

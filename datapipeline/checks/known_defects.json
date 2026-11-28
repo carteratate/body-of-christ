@@ -234,6 +234,7 @@
  },
  "health.R12_note_caller:roman-curia/078efd37-bdf3-5fc2-a605-6069671b61bb": {
   "fixed_by": "5.3b",
-  "description": "Directory on Popular Piety §23: the page prints empty brackets where its Scripture references were lost (\"have mercy on me\\\" ( ); ... (...)\"); the text is kept as the page prints it, as the vatican.va basis asks (verbatim and complete)"
+  "description": "Directory on Popular Piety §23: the page prints empty brackets where its Scripture references were lost (\"have mercy on me\\\" ( ); ... (...)\"); the text is kept as the page prints it, as the vatican.va basis asks (verbatim and complete)",
+  "units": ["directory-on-popular-piety-and-the-liturgy/23"]
  }
 }

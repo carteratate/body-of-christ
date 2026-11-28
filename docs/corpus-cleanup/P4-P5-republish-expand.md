@@ -1101,6 +1101,15 @@ A fresh key `papal` is proposed rather than reusing `papal-documents`. Reusing i
 - **Production safety:** As 5.3a. Each family's documents become visible together, in one apply. Rollback is 2.2w's `rollback` command, which also points `chunks_live` back, or later a 2.2w apply that retires the documents.
 - **Needs Carter:** Approve each lock-file PR and each 2.2w apply. Decide on the International Theological Commission.
 - **Out of scope:** Missal, Lectionary or Liturgy of the Hours texts.
+- **Liturgical norms built (28 Nov 2026), not merged; no publish, no lock entry.** Decisions and corrections:
+  - Carter (28 Nov 2026): build the two cleared liturgical norms now; the Biblical Commission and social-doctrine Compendium families stay blocked (5.2: the vatican.va basis covers the Magisterium) until the LEV answers, each then in its own PR; a request was drafted for Carter to send. The International Theological Commission: not now, revisit after the LEV's answer.
+  - Translation check (step 3): neither page names an ICEL translation; both are the Holy See's English, as the 5.2 rows record. Both kept, excerpt-only under the vatican.va basis.
+  - Files moved from `sources/_incoming/roman-curia/` to `sources/roman-curia/` (hash, download date and URL kept in `source_lock.json`); both added to the vendor list, so the manifest lists 62.
+  - Issuer `ccdds`, label "Congregation for Divine Worship and the Discipline of the Sacraments" (`ingest/roman_curia.OFFICES`); `ddf` stays for the Doctrine of the Faith. Roman Curia's filter gains an Office list ("Doctrine of the Faith", "Divine Worship").
+  - Redemptionis Sacramentum: genre `instruction`, 25 March 2004 (its dateline; the address has the publication day), §1 to §186 (the page prints "[1.]"), its subsection titles numbered from 1 inside each chapter kept as headings, its approval sentence kept. 186 passages.
+  - Directory on Popular Piety: genre `other` (D5 has no value for a directory), 17 December 2001 (its decree's dateline), its approval from the decree; the build starts at its own Introduction, leaving out the contents, abbreviations, John Paul II's address extracts and the decree (as the Professio Fidei commentary leaves out its preface), and ends before its three indexes. The page's numbering faults are put right from its contents list (`NUMBER_FIXES`: a second 64 is 65, its 65 is 66, 101 restored, "210" without its point); its 29 stays with 28, since the page prints none and the contents list does not place it. 289 passages.
+  - Checks: health passes (H7's not-headings gain the foreword's list of chapters); coverage known defects for both pages (the extractor's misreadings, each checked paragraph by paragraph) and R12 for the Directory's empty brackets, which the page prints where its Scripture references were lost.
+  - Registry: 2 works, 475 passage rows (`reconcile_registry.py --item 5.3b`); no removal entries.
 
 ### 5.4. Papal and universal law
 

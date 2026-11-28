@@ -690,6 +690,9 @@ DIGNITAS_PERSONAE = "dea730ca-05c0-55c7-8980-faac0f48fe0d"
 DIGNITAS_INFINITA = "fb73c774-c012-5763-a308-d829820992e5"
 IURA_ET_BONA = "89ac8924-e7f0-5c15-8242-576c71d9db55"
 DOMINUS_IESUS = "d09c88a7-5862-5dcc-b58a-5b25ae34f07b"
+# 5.3b's liturgical norms.
+REDEMPTIONIS_SACRAMENTUM = "517aabdf-6c5b-5025-bc9b-7a0f17760e8a"
+POPULAR_PIETY_DIRECTORY = "078efd37-bdf3-5fc2-a605-6069671b61bb"
 FAMILIARIS_CONSORTIO = "335e3467-a3fa-598d-892d-a75664ee4e77"
 ORDINATIO_SACERDOTALIS = "638693a3-342c-5614-9c9a-dd6817faf862"
 CONFESSIONS = "7f04ae49-2ffe-5cdf-acd9-2b7e8576b441"
@@ -1338,6 +1341,23 @@ CHECKS: list[Check] = [
         question="Can people who are not members of the Church be saved?",
         collections=("roman-curia",),
         expect=Some(Match(document=DOMINUS_IESUS)),
+    ),
+    # ---- 5.3b: the liturgical norms answer the questions they were added for -----------
+    SearchCheck(
+        id="5.3b.extraordinary-ministers", items="5.3b",
+        proves="A question on lay ministers of Holy Communion is answered from Redemptionis "
+               "Sacramentum.",
+        question="When may lay people act as extraordinary ministers of Holy Communion?",
+        collections=("roman-curia",),
+        expect=Some(Match(document=REDEMPTIONIS_SACRAMENTUM)),
+    ),
+    SearchCheck(
+        id="5.3b.popular-piety", items="5.3b",
+        proves="A question on devotions and the liturgy is answered from the Directory on "
+               "Popular Piety.",
+        question="How should devotions like the Rosary and processions relate to the liturgy?",
+        collections=("roman-curia",),
+        expect=Some(Match(document=POPULAR_PIETY_DIRECTORY)),
     ),
     SearchCheck(
         id="1.3d.ineffabilis-deus", items="1.3d, 2.4f",
