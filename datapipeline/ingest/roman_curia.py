@@ -38,7 +38,7 @@ from collections import Counter
 from dataclasses import replace
 from datetime import date
 
-from bs4 import BeautifulSoup
+from bs4 import BeautifulSoup, NavigableString
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import headings  # noqa: E402
@@ -197,6 +197,16 @@ def _texts(soup, start_after: str | None = None, start_at: str | None = None,
             sup.replace_with(f"[{m[1]}] ")
         else:
             sup.decompose()  # a note caller; left in, it reads as a stray number
+    # A word split across an inline tag ("<i>Solemnity of the Lord's Ep</i>iphany", the
+    # Directory's §118 heading) is one word: joined, not spaced as two text runs.
+    for tag in soup.find_all(["i", "b", "em", "strong", "font", "span", "u"]):
+        after = tag.next_sibling
+        if isinstance(after, NavigableString) and re.match(r"[a-z]", after) \
+                and re.search(r"[A-Za-z]$", tag.get_text()):
+            word = re.match(r"[a-z]+", str(after))[0]
+            after.replace_with(str(after)[len(word):])
+            last = tag.find_all(string=True)[-1]
+            last.replace_with(str(last) + word)
     out = []
     for p in soup.find_all("p"):
         t = re.sub(r"\s+", " ", p.get_text(" ", strip=True)).strip()
@@ -554,7 +564,7 @@ def _source_facts(soup, start_after: str | None = None, start_at: str | None = N
     # A document that starts after a preface may carry its approval there: the
     # Directory on Popular Piety's decree ("Having received the approval of the Supreme
     # Pontiff JOHN PAUL II to publish this Directory", 5.3b).
-    if start_after or start_at:
+    if start_at:
         whole = [t for _, t in _texts(soup, None, None, end_before)]
         first = body[0] if body else None
         preface = whole[:whole.index(first)] if first in whole else []
@@ -638,9 +648,13 @@ def heading_levels(runs: list[list[str]]) -> list[list[tuple[int, bool]]]:
         levels: list[tuple[int, bool]] = []
         seen_top = False
         for g, level in zip(groups, raw):
-            if level == 1 and seen_top:
+            # A Chapter printed straight under its Part ("PART ONE ... Chapter One",
+            # the Directory on Popular Piety) opens a chapter of its own.
+            chapter = seen_top == "part" and re.match(r"chapter\b", g[0], re.IGNORECASE)
+            if level == 1 and seen_top and not chapter:
                 level = 2
-            seen_top = seen_top or level == 1
+            if level == 1:
+                seen_top = "part" if re.match(r"part\b", g[0], re.IGNORECASE) else True
             if levels:
                 level = min(level, levels[-1][0] + 1)
             levels.extend([(level, True), (level, False)] if len(g) == 2 else [(level, False)])
@@ -663,7 +677,7 @@ def build_document(entry: dict, source_dir: str | None = None) -> Document:
     # A document that starts after a preface is dated by the page's datelines, the
     # preface's included (the Directory's decree, 17 December 2001); its own wins where
     # it prints one, as the last.
-    dated = lines if not (start[0] or start[1]) else \
+    dated = lines if not start[1] else \
         [t for _, t in _texts(BeautifulSoup(str(soup), "lxml"), None, None, start[2])]
     day = document_date(entry, dated)
     office = printed_office(lines) or entry["author"]
@@ -802,6 +816,8 @@ def build_document(entry: dict, source_dir: str | None = None) -> Document:
                     sec_ord += 1
                     ckey, clabel = make_anchor(slug, f"sec-{sec_ord}"), _section_label(text)
                     group_ord = 0
+                    # The Part printed above it no longer repeats this chapter's label.
+                    pending[:] = [replace(h, chapter_title=False) for h in pending]
             # A level-1 heading (a pair's first line) repeats its chapter's label; the
             # reader hides it there.
             pending.append(headings.Heading(

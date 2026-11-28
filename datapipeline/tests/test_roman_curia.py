@@ -450,5 +450,11 @@ def test_the_liturgical_norms_build_as_printed():
     assert '"Directory on Popular Piety. Principles and Guidelines"' in approval
     assert approval.endswith("to the praise of God the Father in heaven.")
     chapters = {p.chapter_label for p in directory.passages}
+    by_unit = {p.unit_label: p for p in directory.passages}
+    # Chapter One, printed straight under Part One, opens its own chapter (fresh S2).
+    assert by_unit["§22"].chapter_label == (
+        "Chapter One: Liturgy and Popular Piety in a Historical Perspective")
+    # A word split across an italics tag reads as one word (fresh S1).
+    assert by_unit["§118"].content.startswith("Solemnity of the Lord's Epiphany\n\n")
     assert {"Chapter Seven: Suffrage for the Dead",
             "Chapter Eight: Shrines and Pilgrimages"} <= chapters
