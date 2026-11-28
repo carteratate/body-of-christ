@@ -84,7 +84,10 @@ _NAMES = "|".join(re.escape(k) for k in _KEYS)
 # then a colon: "Chrys., Hom. in Matt., Hom. ii: Or he therefore …". A name with no
 # source may end in a semicolon or a closing quote, as the file sometimes prints it
 # ("Chrys.; That", "Pseudo-Jerome; Or", "Chrys.” Because").
-_LABEL = re.compile(rf"^({_NAMES})\b\.?(?:(?P<source>[^:]{{0,160}}?)\s*:|\s*[;\u201d])\s*")
+# Case is not significant: the file prints some names in capitals ("HILARY; Or").
+_LABEL = re.compile(rf"^({_NAMES})\b\.?(?:(?P<source>[^:]{{0,160}}?)\s*:|\s*[;\u201d])\s*",
+                    re.IGNORECASE)
+_BY_CASE = {k.casefold(): v for k, v in AUTHORS.items()}
 # A second quotation's name inside a paragraph, after a sentence end: "… the whole.
 # Theophylact: And when he has sold it …". Only with its colon, so Contra Faustum's
 # speakers ("Augustine; Matthew does no more …") stay in the text.
@@ -97,7 +100,8 @@ _SENTENCE_END = re.compile(r"[.?!\u201d\u2019]\s*$")
 
 # A name alone, which an editor's note follows in place of the colon ("Cyril [ed. note:
 # … ]", "Gloss [ed. note …]").
-_NAME_ONLY = re.compile(r"^(" + "|".join(re.escape(k) for k in _KEYS) + r")\b\.?\s*$")
+_NAME_ONLY = re.compile(r"^(" + "|".join(re.escape(k) for k in _KEYS) + r")\b\.?\s*$",
+                        re.IGNORECASE)
 
 
 def label(text: str) -> tuple[str, int] | None:
@@ -106,7 +110,7 @@ def label(text: str) -> tuple[str, int] | None:
     m = _LABEL.match(text)
     if not m:
         return None
-    return AUTHORS[m.group(1)], m.end()
+    return _BY_CASE[m.group(1).casefold()], m.end()
 
 
 # --------------------------------------------------------------------------- reading
@@ -119,6 +123,7 @@ TEXT_FIXES = {"iii.xi-p34": (("[p 223\u201d /&gt; ", ""),),
               "ii.xxv-p14": (("Chrys., Hom. lxxviii, In", "Chrys., Hom. lxxviii: In"),),
               "ii.i-p96": (("Remig. Christ is also Booz", "Remig.: Christ is also Booz"),),
               "ii.xviii-p161": (("Chrys. That none", "Chrys.: That none"),),
+              "ii.xxvi-p104": (("REMIG. But", "REMIG.: But"),),
               "ii.xx-p84": (("City of God, xviii, 49 In His", "City of God, xviii, 49: In His"),),
               # An editor's note in Matthew 1 the file never closes; it ends after the
               # Hebrew.
@@ -262,7 +267,12 @@ _NOT_VERSES = frozenset({"iii.xi-p11", "iii.xv-p57"})
 
 
 def _cls(p) -> str | None:
-    return "normal" if p.get("id") in _NOT_VERSES else p.get("class")
+    """A paragraph's class as read: "scripture" for a verse, "normal" for a quotation,
+    which a paragraph with no class is too (Matthew's quotations that open a section
+    after a rule)."""
+    if p.get("id") in _NOT_VERSES or p.get("class") is None:
+        return "normal"
+    return p.get("class")
 
 
 # Contra Faustum's speaker lines (Matthew 5), which open with Augustine's name and keep
@@ -277,7 +287,7 @@ def _name(para: Para) -> str | None:
     head = [t for kind, t in para.pieces[:2]]
     if not named and len(para.pieces) > 1 and para.pieces[1][0] == "note" \
             and (m := _NAME_ONLY.match(head[0].strip())):
-        named = AUTHORS[m.group(1)], len(head[0].strip())
+        named = _BY_CASE[m.group(1).casefold()], len(head[0].strip())
     if not named:
         return None
     if para.pid not in _SPEAKERS:
@@ -310,7 +320,7 @@ def _split(para: Para) -> list[Para]:
 def _authored(div) -> list[tuple[Para, str | None]]:
     """A Gospel chapter's verses and quotations in order, each quotation with the author
     its own name gives (None where it continues the one before)."""
-    paras = [p for p in div if p.tag == "p" and p.get("class") in ("normal", "scripture")]
+    paras = [p for p in div if p.tag == "p" and _cls(p) in ("normal", "scripture")]
     out = []
     for para in _pieces(paras, lambda rest: (label(rest) or (None, None))[1]):
         if para.cls == "scripture":

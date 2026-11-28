@@ -759,14 +759,18 @@ def test_catena_reads_every_name_the_file_prints():
     """Every source paragraph that opens with a name is read as a new quotation, so a
     misprinted name never leaves a quotation under the Father before it."""
     from ingest import catena as C
-    opens = re.compile(rf"^\[?(?:{C._NAMES})\b")
+    opens = re.compile(rf"^\[?(?:{C._NAMES})\b", re.IGNORECASE)
     for name in sorted(C.FILES):
         root = T._read_root(os.path.join(T._SRC, name))
         for div in root.iter("div2"):
             raw = {p.get("id"): C._flat(p) for p in div if p.tag == "p"}
+            read = {para.pid for para, _ in C._authored(div)}
             for para, named in C._authored(div):
                 if para.cls == "normal" and para.pid in raw and opens.match(raw[para.pid]):
                     assert named, (para.pid, raw[para.pid][:60])
+            # No paragraph that opens with a name is passed over, whatever its class.
+            assert not [pid for pid, text in raw.items() if opens.match(text)
+                        and pid not in read], div.get("id")
 
 
 def test_catena_names_read_to_their_authors():
