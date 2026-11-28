@@ -1401,7 +1401,7 @@ def _catena_chapters(root):
     out = []
     for book in root.iter("div1"):
         for div in [d for d in book if d.tag == "div2"]:
-            groups, _ = catena.read_chapter(div)
+            groups = catena.read_chapter(div)
             label = " ".join((div.get("title") or "").split())
             ch = div.get("id")
             position = list(book).index(div)

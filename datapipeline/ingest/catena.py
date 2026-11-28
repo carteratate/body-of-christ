@@ -33,19 +33,25 @@ JOSEPHUS = "Josephus"
 # Mopsuestia, condemned by name at Constantinople II.
 EUSEBIUS = "Eusebius of Caesarea"
 THEODORE = "Theodore (unidentified)"
-EXCLUDED = frozenset({OPUS_IMPERFECTUM, ORIGEN, THEOPHYLACT, JOSEPHUS, EUSEBIUS, THEODORE})
+# Mark's "Pseudo-Chrys." is not the Opus imperfectum, which comments on Matthew only: the
+# Oxford editors trace it to Victor of Antioch's catena on Mark ("Vict. Ant. e Cat. in
+# Marc."). Carter's 5 Oct decision leaves it out with the Opus imperfectum (R1 counted it
+# so); it stays out, under its own name, until he decides again (NEEDS-CARTER).
+VICTOR_OF_ANTIOCH = "Pseudo-Chrysostom (Victor of Antioch's catena on Mark)"
+EXCLUDED = frozenset({OPUS_IMPERFECTUM, ORIGEN, THEOPHYLACT, JOSEPHUS, EUSEBIUS, THEODORE,
+                      VICTOR_OF_ANTIOCH})
 
 # The names the Oxford translation prints, as their label begins, -> the author a card
-# shows. Its misprints ("Chyrs.", "Psuedo-Chrys.", "Theophlyact", "Origin") read as the
-# names they misspell.
+# shows: the name the label gives (its first element), not the editors' identification
+# after it, which is their note ("Severianus, ap. Chrysologum", "Ambrose, Ambrosiaster",
+# "Chrys., Vict. Ant."). Its misprints ("Chyrs.", "Psuedo-Chrys.", "Theophlyact",
+# "Origin") read as the names they misspell.
 AUTHORS: dict[str, str] = {
     "Pseudo-Chrys": OPUS_IMPERFECTUM, "Pseudo-Chyrs": OPUS_IMPERFECTUM,
     "Psuedo-Chrys": OPUS_IMPERFECTUM,
     "Chrysostom": "Chrysostom", "Chrys": "Chrysostom", "Chyrs": "Chrysostom",
     "Chrysologus": "Peter Chrysologus", "Chrysol": "Peter Chrysologus",
-    # The Oxford editors find "Severianus" in Chrysologus's sermons ("Severianus, ap.
-    # Chrysologum, sermon 89"): the words are Chrysologus's.
-    "Severianus": "Peter Chrysologus",
+    "Severianus": "Severian of Gabala",
     "Pseudo-Augustine": "Pseudo-Augustine", "Pseudo-Aug": "Pseudo-Augustine",
     "Psuedo-Aug": "Pseudo-Augustine",
     "Augustine": "Augustine", "Aug": "Augustine",
@@ -57,7 +63,7 @@ AUTHORS: dict[str, str] = {
     "Remigius": "Remigius of Auxerre", "Remig": "Remigius of Auxerre",
     "Hilary": "Hilary of Poitiers", "Hil": "Hilary of Poitiers",
     "Rabanus": "Rabanus Maurus", "Raban": "Rabanus Maurus",
-    "Gregory Nyss": "Gregory of Nyssa",
+    "Gregory Nyss": "Gregory of Nyssa", "Greg. Nyss": "Gregory of Nyssa",
     "Gregory": "Gregory the Great", "Greg": "Gregory the Great",
     "Gloss. ord": "Glossa Ordinaria", "Gloss. Ordinaria": "Glossa Ordinaria",
     "Gloss. interlin": "Glossa Interlinearis", "Gloss": "The Gloss",
@@ -191,7 +197,6 @@ class Group:
     verse: str | None
     lemma: list
     paras: list[Para] = field(default_factory=list)
-    quotations: int = 0           # the named quotations it holds
 
 
 # An editor's note, which a bracket opening so always is: "[ed. note: …]", "[margin note:
@@ -275,6 +280,9 @@ def _cls(p) -> str | None:
     return p.get("class")
 
 
+# Which of two Fathers of one name a quotation is, by paragraph id: the letters "Epist.
+# lib. iv. 166" are Isidore of Pelusium's (Isidore of Seville left no such collection).
+_AUTHOR_BY_PARAGRAPH = {"ii.i-p34": "Isidore of Pelusium"}
 # Contra Faustum's speaker lines (Matthew 5), which open with Augustine's name and keep
 # it: Augustine answers Faustus, whose words he quotes, all under Augustine's name.
 _SPEAKERS = frozenset({"ii.v-p199", "ii.v-p201", "ii.v-p206"})
@@ -292,7 +300,7 @@ def _name(para: Para) -> str | None:
         return None
     if para.pid not in _SPEAKERS:
         _strip(para, named[1])
-    return named[0]
+    return _AUTHOR_BY_PARAGRAPH.get(para.pid, named[0])
 
 
 def _split(para: Para) -> list[Para]:
@@ -321,6 +329,7 @@ def _authored(div) -> list[tuple[Para, str | None]]:
     """A Gospel chapter's verses and quotations in order, each quotation with the author
     its own name gives (None where it continues the one before)."""
     paras = [p for p in div if p.tag == "p" and _cls(p) in ("normal", "scripture")]
+    mark = (div.get("id") or "").startswith("iii.")
     out = []
     for para in _pieces(paras, lambda rest: (label(rest) or (None, None))[1]):
         if para.cls == "scripture":
@@ -328,17 +337,19 @@ def _authored(div) -> list[tuple[Para, str | None]]:
             continue
         first = _name(para)
         parts = _split(para)
-        out.append((parts[0], first))
-        out += [(part, _name(part)) for part in parts[1:]]
+        named = [(parts[0], first)] + [(part, _name(part)) for part in parts[1:]]
+        out += [(part, VICTOR_OF_ANTIOCH if mark and who == OPUS_IMPERFECTUM else who)
+                for part, who in named]
     return out
 
 
-def read_chapter(div) -> tuple[list[Group], dict[str, int]]:
-    """A Gospel chapter's passages, and the named quotations of each excluded author it
-    leaves out. A paragraph with no name continues the quotation before it, across a
-    verse; a paragraph of an editor's note alone gives its note to the one before."""
+def read_chapter(div) -> list[Group]:
+    """A Gospel chapter's passages. A paragraph with no name continues the quotation
+    before it, across a verse; a paragraph of an editor's note alone gives its note to
+    the one before; an excluded author's quotations, notes and all, are left out, and a
+    verse whose quotations are all left out (or which ends a chapter with none) heads no
+    passage."""
     groups: list[Group] = []
-    dropped: dict[str, int] = {}
     author, verse, lemma = None, None, []
     current: Group | None = None
     missing = []
@@ -346,8 +357,6 @@ def read_chapter(div) -> tuple[list[Group], dict[str, int]]:
     for para, named in _authored(div):
         if para.cls == "scripture":
             if not last_scripture:
-                # A new verse: one whose quotations were all left out heads none.
-                dropped["(verse)"] = dropped.get("(verse)", 0) + len(lemma)
                 lemma, verse = [], None
             last_scripture = True
             lemma.append(para)
@@ -359,8 +368,7 @@ def read_chapter(div) -> tuple[list[Group], dict[str, int]]:
         if author is None:
             missing.append(para.pid)
             continue
-        if author in EXCLUDED:             # its notes go with it
-            dropped[author] = dropped.get(author, 0) + bool(named)
+        if author in EXCLUDED:
             current = None
             continue
         if not para.text:
@@ -374,13 +382,9 @@ def read_chapter(div) -> tuple[list[Group], dict[str, int]]:
             lemma = []
             groups.append(current)
         current.paras.append(para)
-        current.quotations += bool(named)
-    dropped["(verse)"] = dropped.get("(verse)", 0) + len(lemma)
-    if not dropped["(verse)"]:
-        del dropped["(verse)"]
     if missing:
         raise ValueError(f"catena: no author for {', '.join(missing)}")
-    return groups, dropped
+    return groups
 
 
 def source_paragraphs(div) -> list[tuple[str, str, list[str], str]]:

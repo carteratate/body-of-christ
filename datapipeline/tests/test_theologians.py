@@ -783,7 +783,10 @@ def test_catena_names_read_to_their_authors():
     assert C.label("Gregory Nyss.: x")[0] == "Gregory of Nyssa"
     assert C.label("Greg., Hom. in Ev., xii, 1: By")[0] == "Gregory the Great"
     assert C.label("Raban.: x")[0] == C.label("Rabanus: x")[0] == "Rabanus Maurus"
-    assert C.label("Severianus, ap. Chrysologum, sermon 89: x")[0] == "Peter Chrysologus"
+    # The name the label gives, not the editors' identification after it.
+    assert C.label("Severianus, ap. Chrysologum, sermon 89: x")[0] == "Severian of Gabala"
+    assert C.label("Ambrose, Ambrosiaster, Serm. 12. 1: x")[0] == "Ambrose"
+    assert C.label("Greg. Nyss.: x")[0] == C.label("Gregory Nyss.: x")[0] == "Gregory of Nyssa"
     # The file's misprints read as the names they misspell.
     assert C.label("Chyrs.: x")[0] == "Chrysostom"
     assert C.label("Theophlyact: x")[0] == C.label("Theophyact: x")[0] == C.THEOPHYLACT
@@ -796,7 +799,7 @@ def test_catena_names_read_to_their_authors():
     assert C.label("Chrys.; That")[0] == C.label("Chrys.\u201d Because")[0] == "Chrysostom"
     assert C.label("Pseudo-Jerome; Or by this")[0] == "Pseudo-Jerome"
     assert C.EXCLUDED == {C.OPUS_IMPERFECTUM, C.ORIGEN, C.THEOPHYLACT, C.JOSEPHUS,
-                          C.EUSEBIUS, C.THEODORE}
+                          C.EUSEBIUS, C.THEODORE, C.VICTOR_OF_ANTIOCH}
 
 
 def test_catena_attributes_every_passage_to_one_father():
@@ -818,6 +821,8 @@ def test_catena_attributes_every_passage_to_one_father():
         assert len({p.reference for p in doc.passages}) == len(doc.passages)
         assert doc.author == "Thomas Aquinas (compiler)"
         assert doc.translation == "Oxford translation, edited by John Henry Newman (1842)"
+    # Isidore's letters are Isidore of Pelusium's.
+    assert any(p.passage_author == "Isidore of Pelusium" for p in _matthew().passages)
     first = _matthew().passages[0]
     assert (first.passage_author, first.unit_label, first.reference) == (
         "Jerome", "Ver. 1", "Catena Aurea: Gospel of Matthew, Chapter 1, Ver. 1, Jerome")
