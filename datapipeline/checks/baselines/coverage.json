@@ -7,7 +7,7 @@
   "church-fathers": "worktree-bridge-cse_01MzvQViEs9wBfe6rarDy8XB 7e34df7",
   "councils": "feat/1.2b-trent-waterworth 656e43a",
   "encyclicals": "worktree-bridge-cse_01A8fdmje4m5ou3yKwMSugB5 aee69b1",
-  "medieval": "feat/5.6b-catena f1c3ea68",
+  "medieval": "feat/5.6b-catena 78718257",
   "papal-documents": "feat/203-papal-universal-law e5c9867",
   "summa": "feat/1.7-summa-adapter 74b5329",
   "church-law": "feat/203-papal-universal-law e5c9867",
@@ -1595,8 +1595,8 @@
    "pct": 99.98
   },
   "medieval/../theologians/aquinas-catena2.xml": {
-   "body_chars": 518339,
-   "covered_chars": 518339,
+   "body_chars": 565148,
+   "covered_chars": 565148,
    "pct": 100.0
   }
  },
@@ -4208,8 +4208,8 @@
   "3a0c58c7-d375-5706-a05f-77651d90df5a": {
    "collection": "medieval",
    "source_file": "../theologians/aquinas-catena2.xml",
-   "body_chars": 518339,
-   "covered_chars": 518339,
+   "body_chars": 565148,
+   "covered_chars": 565148,
    "pct": 100.0
   },
   "6223b848-d680-53f9-b781-ecddad91aa39": {

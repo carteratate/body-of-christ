@@ -47677,26 +47677,7 @@
   "church_act": null,
   "span": {
    "rule": "common._p_text_without_notes",
-   "count": 258
-  },
-  "judgment": null,
-  "added_by": "5.6b",
-  "added_on": "2026-11-28"
- },
- {
-  "id": "rm-10620",
-  "scope": "class",
-  "collection": "medieval",
-  "document_id": "3a0c58c7-d375-5706-a05f-77651d90df5a",
-  "anchor": null,
-  "passage_id": null,
-  "reason": "rule-a",
-  "detail": "The Catena's \"Pseudo-Chrys.\" quotations in Mark, left out as Carter decided on 5 Oct 2026, accepting R1, which counted them with the Opus imperfectum, an Arian commentary on the testimony of its own text. The Oxford editors trace most of them (\"Vict. Ant. e Cat. in Marc.\") to Victor of Antioch's catena on Mark instead, which the Opus imperfectum, a commentary on Matthew, is not: whether they stay out is a question for Carter (NEEDS-CARTER, 5.6b). Count: named quotations.",
-  "tombstone": null,
-  "church_act": null,
-  "span": {
-   "rule": "ingest.catena.read_chapter",
-   "count": 109
+   "count": 281
   },
   "judgment": null,
   "added_by": "5.6b",
@@ -47893,7 +47874,7 @@
   "anchor": null,
   "passage_id": null,
   "reason": "rule-a",
-  "detail": "The Catena's quotations of Eusebius of Caesarea, held out until Carter decides (NEEDS-CARTER, 5.6b): Nicaea II calls him a patron of Arius's heresy, without anathematizing him by name. Count: named quotations.",
+  "detail": "The Catena's quotations of Eusebius of Caesarea, left out as Carter decided on 28 Nov 2026 (NEEDS-CARTER, 5.6b): Nicaea II calls him a patron of Arius's heresy, without anathematizing him by name. Count: named quotations.",
   "tombstone": null,
   "church_act": {
    "issuer": "Second Council of Nicaea",
@@ -47918,7 +47899,7 @@
   "anchor": null,
   "passage_id": null,
   "reason": "rule-a",
-  "detail": "The Catena's one quotation of \"Theod.\", which the Oxford editors could not find (\"non occ.\"), held out until Carter decides (NEEDS-CARTER, 5.6b): if, as the name suggests, it is Theodore of Mopsuestia, he is condemned by name.",
+  "detail": "The Catena's one quotation of \"Theod.\", which the Oxford editors could not find (\"non occ.\"), left out as Carter decided on 28 Nov 2026 (NEEDS-CARTER, 5.6b): if, as the name suggests, it is Theodore of Mopsuestia, he is condemned by name.",
   "tombstone": null,
   "church_act": {
    "issuer": "Second Council of Constantinople",

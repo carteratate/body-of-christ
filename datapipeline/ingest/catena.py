@@ -27,7 +27,7 @@ OPUS_IMPERFECTUM = "Pseudo-Chrysostom (Opus imperfectum)"
 ORIGEN = "Origen"
 THEOPHYLACT = "Theophylact"
 JOSEPHUS = "Josephus"
-# Held out until Carter decides (`NEEDS-CARTER.md`): Eusebius, whom Nicaea II calls "a
+# Also left out (Carter, 28 Nov 2026, NEEDS-CARTER): Eusebius, whom Nicaea II calls "a
 # patron of the heresy of Arius" (Session VI) without anathematizing him, and "Theod.",
 # whom the Oxford editors could not find ("non occ.") and who may be Theodore of
 # Mopsuestia, condemned by name at Constantinople II.
@@ -35,11 +35,9 @@ EUSEBIUS = "Eusebius of Caesarea"
 THEODORE = "Theodore (unidentified)"
 # Mark's "Pseudo-Chrys." is not the Opus imperfectum, which comments on Matthew only: the
 # Oxford editors trace it to Victor of Antioch's catena on Mark ("Vict. Ant. e Cat. in
-# Marc."). Carter's 5 Oct decision leaves it out with the Opus imperfectum (R1 counted it
-# so); it stays out, under its own name, until he decides again (NEEDS-CARTER).
-VICTOR_OF_ANTIOCH = "Pseudo-Chrysostom (Victor of Antioch's catena on Mark)"
-EXCLUDED = frozenset({OPUS_IMPERFECTUM, ORIGEN, THEOPHYLACT, JOSEPHUS, EUSEBIUS, THEODORE,
-                      VICTOR_OF_ANTIOCH})
+# Marc."). Kept, under this name (Carter, 28 Nov 2026, NEEDS-CARTER).
+VICTOR_OF_ANTIOCH = "Pseudo-Chrysostom (Victor of Antioch)"
+EXCLUDED = frozenset({OPUS_IMPERFECTUM, ORIGEN, THEOPHYLACT, JOSEPHUS, EUSEBIUS, THEODORE})
 
 # The names the Oxford translation prints, as their label begins, -> the author a card
 # shows: the name the label gives (its first element), not the editors' identification

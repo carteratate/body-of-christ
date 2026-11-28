@@ -799,7 +799,7 @@ def test_catena_names_read_to_their_authors():
     assert C.label("Chrys.; That")[0] == C.label("Chrys.\u201d Because")[0] == "Chrysostom"
     assert C.label("Pseudo-Jerome; Or by this")[0] == "Pseudo-Jerome"
     assert C.EXCLUDED == {C.OPUS_IMPERFECTUM, C.ORIGEN, C.THEOPHYLACT, C.JOSEPHUS,
-                          C.EUSEBIUS, C.THEODORE, C.VICTOR_OF_ANTIOCH}
+                          C.EUSEBIUS, C.THEODORE}
 
 
 def test_catena_attributes_every_passage_to_one_father():
@@ -840,11 +840,17 @@ def test_catena_attributes_every_passage_to_one_father():
 
 
 def test_catena_leaves_out_rule_a_quotations_and_the_editors_brackets():
+    from ingest import catena as C
     text = "\n\n".join(p.content for p in _matthew().passages)
     assert "Matthew wrote for the Jews, and in Hebrew" not in text       # Pseudo-Chrys.
     assert "[" not in text and "]" not in text and "ed. note" not in text
     authors = {p.passage_author for p in _mark().passages}
     assert "Bede" in authors and "Pseudo-Jerome" in authors and "Theophylact" not in authors
+    # Mark's "Pseudo-Chrys." is Victor of Antioch's catena, kept (Carter, 28 Nov 2026);
+    # Matthew's is the Opus imperfectum, left out.
+    victor = [p for p in _mark().passages if p.passage_author == C.VICTOR_OF_ANTIOCH]
+    assert C.VICTOR_OF_ANTIOCH == "Pseudo-Chrysostom (Victor of Antioch)" and len(victor) == 109
+    assert C.VICTOR_OF_ANTIOCH not in {p.passage_author for p in _matthew().passages}
     notes = sum(p.metadata.get("editor_note_count", 0) for p in _matthew().passages)
     refs = [f["text"] for p in _matthew().passages for f in p.metadata.get("footnotes") or []]
     assert notes == 885 and len(refs) == 581 and "Isa 53:8." in refs
