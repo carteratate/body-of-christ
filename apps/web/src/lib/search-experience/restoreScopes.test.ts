@@ -104,6 +104,8 @@ describe("a guest's last search keeps its selection (5.1a)", () => {
 });
 
 describe("a search saved with an old translation label (CPDV) reopens as WEB-C", () => {
+  afterEach(() => sessionStorage.clear());
+
   it.each(["CPDV", "douay-rheims"])("rebuilds a signed-in %s search's request with WEB-C", (old) => {
     const filters = { collections: ["bible"], translation: old, quota: 3, outcome: "success",
       collection_outcomes: { bible: "results" } };
