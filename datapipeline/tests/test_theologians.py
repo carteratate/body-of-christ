@@ -762,10 +762,12 @@ def _conversion():
 
 
 def test_text_apparatus_ranges_run_to_the_end_and_in_order():
-    texts = ["Title", "Preface", "Book First.", "a", "b", "APPENDIX.", "Bossuet", "Book First."]
+    # The contents name the appendix before the text: the second range is found after the
+    # first, not at its first mention.
+    texts = ["Title", "APPENDIX.", "Book First.", "a", "b", "APPENDIX.", "Bossuet"]
     T.TEXT_APPARATUS["test.txt"] = ((None, "Book First."), ("APPENDIX.", None))
     try:
-        assert T.text_apparatus("test.txt", texts) == {0, 1, 5, 6, 7}
+        assert T.text_apparatus("test.txt", texts) == {0, 1, 5, 6}
     finally:
         del T.TEXT_APPARATUS["test.txt"]
 
