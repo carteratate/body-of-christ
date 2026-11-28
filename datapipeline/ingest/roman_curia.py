@@ -157,7 +157,8 @@ _NOTES_HEADING = re.compile(r"^(?:END)?NOTES?$|^FOOTNOTES?$", re.IGNORECASE)
 _SIGNATURE = re.compile(r"\b(?:Prefect|Secretary|Under-?Secretary|Prefetto|Segretario)\b")
 _PAPAL_SIGNATURE = re.compile(r"\bP[Pp]\.\s?[IVXL]+\b")
 _DATELINE = re.compile(r"^(?:Given (?:at|in) |Rome, |From the [Oo]ffices?|Vatican City|Vatican, |From the Vatican)")
-_OPENER = re.compile(r"^(?:Presentation|Introduction|Preface|Foreword|Premise|Prologue)$", re.IGNORECASE)
+_OPENER = re.compile(r"^(?:Presentation|Introduction|Preface|Foreword|Premise|Prologue|Preamble)$",
+                     re.IGNORECASE)
 _TOC = re.compile(r"^(?:table of )?contents$|^index$|^summary$", re.IGNORECASE)
 _ORDINAL = r"(?:first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth)"
 # A question heading opens a section; the answer heading does not, so each question
@@ -560,27 +561,46 @@ def _source_facts(soup, start_after: str | None = None, start_at: str | None = N
         closing = preface + closing
     for text in reversed(closing):
         if "papal_approval" not in out and _APPROVED.search(text) and _APPROVAL.search(text):
-            for sentence in re.split(r"(?<=[.;])\s+", text):
+            for sentence in _sentences(text):
                 if _APPROVED.search(sentence) and _APPROVAL.search(sentence) \
                         and (_AUDIENCE.search(sentence) or _POPE_SUBJECT.match(sentence)) \
-                        and len(sentence) < 500:
+                        and len(sentence) < 600:
                     out["papal_approval"] = clean_text(sentence)
                     break
     return out
+
+
+# A point that does not end a sentence: "the Solemnity of St. Joseph".
+_ABBREVIATION = re.compile(r"\b(?:St|Sts|Bl|Fr|Mgr|Msgr|Card|Prot|N|No)\.$")
+
+
+def _sentences(text: str) -> list[str]:
+    """`text` split after each point or semicolon that ends a sentence: not after an
+    abbreviation, nor inside a quotation ("this \"Directory on Popular Piety. Principles
+    and Guidelines\"", 5.3b)."""
+    out, start = [], 0
+    for m in re.finditer(r"(?<=[.;])\s+", text):
+        head = text[start:m.start()]
+        if _ABBREVIATION.search(head) or (head.count('"') + head.count("\u201c")
+                                           - head.count("\u201d")) % 2:
+            continue
+        out.append(head)
+        start = m.end()
+    return out + [text[start:]]
 
 
 # --------------------------------------------------------------------------- headings
 
 _DIVISION_HEAD = re.compile(r"^(?:part|chapter)\b", re.IGNORECASE)
 _BARE_LABEL = re.compile(
-    r"^(?:(?:part|chapter)\s+(?:[0-9]+|[IVXLC]+|one|two|three|four|five|six)\.?|[IVXLC]{1,6}\.?)$",
+    r"^(?:(?:part|chapter)\s+(?:[0-9]+|[IVXLC]+|one|two|three|four|five|six|seven|eight|nine|ten)\.?|[IVXLC]{1,6}\.?)$",
     re.IGNORECASE)
 # "I. The Nature of Marriage", "1. The text", and a numeral printed without its point
 # before a title in capitals ("I AN INSPIRATION", Libertatis Nuntius).
 _SECTION_HEAD = re.compile(
     r"^(?:[IVXLC]{1,6}\s*\.|[IVXLC]{1,6}\s+(?=[A-Z](?:[A-Z]|\s+[A-Z]))|\d{1,2}\.)\s*\S")
 _FRAME = re.compile(r"^(?:introduction|conclusion|presentation|preface|foreword|premise|"
-                    r"prologue|epilogue)\b", re.IGNORECASE)
+                    r"prologue|epilogue|preamble)\b", re.IGNORECASE)
 
 
 def _tier(text: str) -> int:

@@ -428,8 +428,12 @@ def test_the_liturgical_norms_build_as_printed():
         "ccdds", "instruction", "25 March 2004")
     assert [p.unit_label for p in rs.passages if p.unit_label][:3] == ["§1", "§2", "§3"]
     assert "§186" in [p.unit_label for p in rs.passages]
-    assert "by the same Pontiff" in rs.metadata["papal_approval"] or \
-        "Supreme Pontiff" in rs.metadata["papal_approval"]
+    # The whole approval sentence, past "St." (Sol r1 S1), and the Preamble its first
+    # thirteen paragraphs are printed under (S2).
+    assert rs.metadata["papal_approval"].endswith(
+        "on the Solemnity of St. Joseph, 19 March 2004, and he ordered it to be published "
+        "and to be observed immediately by all concerned.")
+    assert rs.passages[0].chapter_label == "Preamble"
     directory = by_title["Directory on Popular Piety and the Liturgy"]
     assert (directory.metadata["issuer"], directory.metadata["genre"],
             directory.date_display) == ("ccdds", "other", "17 December 2001")
@@ -441,4 +445,10 @@ def test_the_liturgical_norms_build_as_printed():
     # Its own text only: no decree, papal address or indexes.
     assert directory.passages[0].content.startswith("INTRODUCTION")
     assert "ANALYTICAL INDEX" not in text and "Anything contrary not withstanding" not in text
-    assert "approval of the Supreme Pontiff JOHN PAUL II" in directory.metadata["papal_approval"]
+    approval = directory.metadata["papal_approval"]
+    assert approval.startswith("Having received the approval of the Supreme Pontiff JOHN PAUL II")
+    assert '"Directory on Popular Piety. Principles and Guidelines"' in approval
+    assert approval.endswith("to the praise of God the Father in heaven.")
+    chapters = {p.chapter_label for p in directory.passages}
+    assert {"Chapter Seven: Suffrage for the Dead",
+            "Chapter Eight: Shrines and Pilgrimages"} <= chapters
