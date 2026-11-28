@@ -24,9 +24,9 @@ class SearchFilters(BaseModel):
     # Per collection; absent is the whole of every collection.
     scopes: Optional[dict[str, ScopeSelection]] = None
 
-    @field_validator("translation", mode="before")
+    @field_validator("translation")
     @classmethod
-    def normalize_translation(cls, value: object) -> str:
+    def normalize_translation(cls, value: str) -> str:
         # Only a label: an old alias or an unknown value is searched and saved as WEB-C.
         return canonical_translation(value) or BIBLE_TRANSLATION
 

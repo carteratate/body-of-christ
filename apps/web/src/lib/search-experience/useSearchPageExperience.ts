@@ -194,7 +194,7 @@ export function filtersFor(request: SearchRequest): SearchFilters {
  */
 export function savedSearchRequest(
   data: Pick<SearchResultsResponse, "query" | "filters" | "results">,
-  fallback: { readonly storedCollections?: unknown; readonly translation: string; readonly quota: number },
+  fallback: { readonly storedCollections?: unknown; readonly quota: number },
 ): SearchRequest {
   const responseCollections = data.filters?.collections;
   const storedCollections = Array.isArray(responseCollections)
@@ -208,8 +208,7 @@ export function savedSearchRequest(
     ? askedCollections
     : canonicalKeys(data.results.map((passage) => passage.source.collection));
   // A search saved before WEB-C names "CPDV"; retrying it sends WEB-C.
-  const translation = canonicalTranslation(data.filters?.translation)
-    ?? canonicalTranslation(fallback.translation) ?? BIBLE_TRANSLATION;
+  const translation = canonicalTranslation(data.filters?.translation) ?? BIBLE_TRANSLATION;
   const savedQuota = data.filters?.quota;
   const quota = typeof savedQuota === "number"
     && ([3, 4, 5].includes(savedQuota) || (savedQuota === 10 && collections.length === 1))
@@ -334,7 +333,6 @@ interface SearchPageExperienceOptions {
   readonly token: string | null;
   readonly userId: string | null;
   readonly searches: readonly SearchSummary[];
-  readonly translation: string;
   readonly quota: number;
   readonly restoredGuestSearch: RestoredGuestSearch | null;
   readonly guestGate: GuestGate | null;
@@ -451,7 +449,6 @@ function createSearchPageExperience(options: SearchPageExperienceOptions): Searc
           }
           const request = savedSearchRequest(data, {
             storedCollections: current.searches.find((search) => search.id === searchId)?.filters?.collections,
-            translation: current.translation,
             quota: current.quota,
           });
           const { collections, quota } = request;

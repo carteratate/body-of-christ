@@ -8,7 +8,7 @@ import type { SearchRequest } from "./types";
 import { filtersFor, readGuestSearch, saveGuestSearch, savedSearchRequest } from "./useSearchPageExperience";
 
 const SCOPES = { papal: { genres: ["encyclical", "apostolic-letter"], issuers: ["pope-leo-xiii"] } };
-const FALLBACK = { translation: "CPDV", quota: 4 };
+const FALLBACK = { quota: 4 };
 
 describe("a restored search keeps its genre and issuer selection (5.1a)", () => {
   it("reads it from the filters the API saved", () => {
@@ -111,11 +111,6 @@ describe("a search saved with an old translation label (CPDV) reopens as WEB-C",
     expect(savedSearchRequest({ query: "grace", filters, results: passages as never }, FALLBACK)).toEqual({
       query: "grace", collections: ["bible"], translation: "WEB-C", quota: 3,
     });
-  });
-
-  it("uses WEB-C when the saved search names no translation, whatever the fallback holds", () => {
-    expect(savedSearchRequest({ query: "grace", filters: { collections: ["bible"], quota: 3 }, results: [] },
-      { translation: "CPDV", quota: 4 }).translation).toBe("WEB-C");
   });
 
   it("reads a guest's last CPDV search as WEB-C", () => {
