@@ -362,6 +362,7 @@ R1_AMBROSE = f"{R1}, 5.6a addendum (Ambrose)"
 for _div in ("iv.i", "iv.ii", "iv.iii", "iv.iv", "iv.v", "iv.vi", "iv.vii", "iv.viii", "v"):
     DOCUMENTS[f"church-fathers/npnf210/{_div}"] = {"certainty": "genuine",
                                                    "basis": R1_AMBROSE}
+DOCUMENTS["church-fathers/npnf210/iv.i"]["clavis"] = "CPL 144"
 
 # The Creed of Nicaea Letter 125 quotes in Greek is cut under rule E
 # (`ingest.church_fathers.NOT_ENGLISH`).

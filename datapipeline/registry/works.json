@@ -12597,7 +12597,7 @@
   "attribution": {
    "credited_as": null,
    "certainty": "genuine",
-   "clavis": null,
+   "clavis": "CPL 144",
    "basis": "docs/research/R1-rule-a-dating.md, 5.6a addendum (Ambrose)",
    "editorial_judgments": []
   },
@@ -12767,7 +12767,15 @@
    "certainty": "genuine",
    "clavis": null,
    "basis": "docs/research/R1-rule-a-dating.md, 5.6a addendum (Ambrose)",
-   "editorial_judgments": []
+   "editorial_judgments": [
+    {
+     "source_file": "npnf210.xml",
+     "element_id": "iv.v.i-p4",
+     "quote": "Some writers in and since the sixteenth century have endeavoured to prove that this treatise has been falsely attributed to St. Ambrose, but there can be no real doubt on the matter",
+     "verdict": "genuine",
+     "overridden_by_plan": false
+    }
+   ]
   },
   "works": [],
   "genre": "treatise",
@@ -12809,7 +12817,15 @@
    "certainty": "genuine",
    "clavis": null,
    "basis": "docs/research/R1-rule-a-dating.md, 5.6a addendum (Ambrose)",
-   "editorial_judgments": []
+   "editorial_judgments": [
+    {
+     "source_file": "npnf210.xml",
+     "element_id": "iv.vi.i-p5",
+     "quote": "Some few persons, probably on doctrinal grounds, have been led to question the authorship of this treatise, but it is quoted by St. Augustine, and there has never been any real doubt on the subject.",
+     "verdict": "genuine",
+     "overridden_by_plan": false
+    }
+   ]
   },
   "works": [],
   "genre": "treatise",

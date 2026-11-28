@@ -158,6 +158,17 @@ RULE_A = {
 # it). Read from the notes `ingest.editorial.judgments` flags; the rest of what it flags is
 # not about authorship (a doubtful plant, a doubtful identification of a man).
 JUDGMENTS = {
+    "church-fathers/npnf210/iv.v": [
+        ("iv.v.i-p4", "Some writers in and since the sixteenth century have endeavoured to "
+                      "prove that this treatise has been falsely attributed to St. Ambrose, "
+                      "but there can be no real doubt on the matter", "genuine", False),
+    ],
+    "church-fathers/npnf210/iv.vi": [
+        ("iv.vi.i-p5", "Some few persons, probably on doctrinal grounds, have been led to "
+                       "question the authorship of this treatise, but it is quoted by St. "
+                       "Augustine, and there has never been any real doubt on the subject.",
+         "genuine", False),
+    ],
     "church-fathers/npnf207/ii": [
         ("ii.iv-p93", "It is doubtful whether this caution proceeded from Cyril himself when "
                       "issuing a written copy of his Lectures, or from some later editor.",
