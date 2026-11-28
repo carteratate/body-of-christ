@@ -76,7 +76,8 @@ EXCLUDED = {
     # NPNF2-07: Cyril and Gregory of Nazianzus are Doctors, and the volume prints no
     # letter by another writer.
     "npnf207.xml": {},
-    # Parker's Dionysius: the corpus has no work by another writer.
+    # Parker's Dionysius: nothing leaves under rule A (Letter XI's later forger, like the
+    # corpus's own writer, is presumed in communion).
     "dionysius-works.xml": {},
     "npnf208.xml": {
         **{div: ("rule-a",
@@ -392,6 +393,10 @@ def lifted(before: registry.WorkRegistry, staged: registry.WorkRegistry,
                                  staged.kept_text, held_texts=staged.held_texts)
 
 
+# Works first published after the volume row's year: Parker's part 2, the Hierarchies (1899).
+FIRST_PUBLISHED = {"dionysius-works.xml#iii.ii": 1899, "dionysius-works.xml#iii.iii": 1899}
+
+
 def rights_rows(documents) -> list[dict]:
     """The inventory with each NPNF volume's row replaced by one row per built work (R6:
     "The ingesting PR splits them into per-work rows"), each a copy of the volume's facts
@@ -402,6 +407,9 @@ def rights_rows(documents) -> list[dict]:
         path = f"church-fathers/{d.metadata['source_file']}"
         built = {"work": d.title, "author": d.author, "document_id": d.id,
                  "planned_for": None, "collection": d.collection}
+        source = d.metadata["source_key"].rsplit("/", 1)[-1]
+        if source in FIRST_PUBLISHED:
+            built["first_published"] = FIRST_PUBLISHED[source]
         mine = next((r for r in rows if r["source_path"] == path and r["document_id"] == d.id),
                     None)
         if mine is not None:

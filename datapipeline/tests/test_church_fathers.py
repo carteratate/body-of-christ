@@ -819,6 +819,17 @@ def test_dionysius_parkers_matter_is_cut(dionysius):
     assert labels[0] == "Chapter I. What is the Divine Gloom?"
 
 
+def test_dionysius_opening_subject_is_the_title(dionysius):
+    labels = {p.chapter_key: p.chapter_label for p in dionysius["i.ii"].passages}
+    # Divine Names II: the opening subject titles it; Hierotheus's caption stays marked.
+    assert labels["i.ii.ii"] == ("Chapter II. Concerning common and distinctive theology, "
+                                 "and what is the Divine Union and distinction")
+    assert labels["i.ii.xi"] == "Chapter XI"                    # too long for the label
+    marked = [p.content[h["at"]:h["end"]] for p in dionysius["i.ii"].passages
+              if p.chapter_key == "i.ii.ii" for h in (p.metadata or {}).get("headings", [])]
+    assert marked == ["From the Theological Elements of the most holy Hierotheus."]
+
+
 def test_ecclesiastical_hierarchy_keeps_its_divisions(dionysius):
     eh = dionysius["iii.iii"]
     marks = [p.content[m["at"]:m["end"]] for p in eh.passages

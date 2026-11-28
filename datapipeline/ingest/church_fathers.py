@@ -862,6 +862,7 @@ def _npnf_head(elem) -> tuple[str, str, str, list]:
 # divides its chapters into the rite and its contemplation under several subjects ("II.
 # Mysterion of Illumination.", "III. Contemplation."), which stay as its headings.
 _DIONYSIUS_LINE_CLASSES = frozenset({"center", "letter"})
+_DIONYSIUS_DIVISION = re.compile(r"[IVX]+\.\s")
 _DIONYSIUS_SUBJECTS = frozenset({"iii.ii.xv-p1"})    # Heavenly Hierarchy XV, unclassed
 _CAPUT = re.compile(r"^Caput ([IVXLC]+)$", re.IGNORECASE)
 _DIONYSIUS_LETTER = re.compile(r"^Letter ([IVXLC]+)\.\s*(.*)$")
@@ -883,10 +884,16 @@ def _dionysius_head(filename, elem, parent_map=None) -> _Head:
     if m is None:
         raise ValueError(f"{elem.get('id')}: no Caput in {title!r}")
     number = f"Chapter {m.group(1).upper()}"
-    # One subject is the label's title, unless the label would clip it; then it stays in
-    # the text, marked, like several.
-    if len(subjects) == 1 and len(_text(subjects[0]).rstrip(" .")) <= LABEL_MAX_CHARS:
-        return _Head(number, _text(subjects[0]).rstrip(" ."), lines + subjects)
+    # The subject a chapter opens with is the label's title, unless the label would clip it
+    # or it numbers the first of the chapter's divisions (the Ecclesiastical Hierarchy's
+    # "I. Concerning…", "II. Mysterion…", "III. Contemplation."). Every other subject,
+    # such as the captions over Hierotheus's hymns in Divine Names II and IV, stays in the
+    # text, marked.
+    if subjects and (len(subjects) == 1 or subjects[0] is blocks[0]):
+        title = _text(subjects[0]).rstrip(" .")
+        if len(title) <= LABEL_MAX_CHARS and not _DIONYSIUS_DIVISION.match(title):
+            return _Head(number, title, lines + subjects[:1],
+                         headings=[(b, 2) for b in subjects[1:]])
     return _Head(number, "", lines, headings=[(b, 2) for b in subjects])
 
 
