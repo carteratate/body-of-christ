@@ -800,7 +800,8 @@ def test_npnf210_builds_ambroses_works(ambrose):
         "iv.i": "On the Duties of the Clergy", "iv.ii": "Three Books on the Holy Spirit",
         "iv.iii": "On the Decease of His Brother Satyrus",
         "iv.iv": "Exposition of the Christian Faith", "iv.v": "On the Mysteries",
-        "iv.vi": "Concerning Repentance", "iv.vii": "Concerning Virgins",
+        "iv.vi": "Concerning Repentance",
+        "iv.vii": "Concerning Virgins, to Marcellina, His Sister",
         "iv.viii": "Concerning Widows", "v": "Selections from the Letters"}
     assert {d.author for d in ambrose.values()} == {"Ambrose"}
     # Basil's titles stay his: "On the Holy Spirit" and "Letters" are not reused.
@@ -820,6 +821,9 @@ def test_ambrose_editors_matter_is_cut(ambrose):
     assert "Ambrose, Bishop, to the most blessed Prince" in text            # his salutation
     labels = {p.chapter_label for p in ambrose["iv.i"].passages}
     assert any(x.startswith("Book I, Chapter I. ") for x in labels)
+    # Book II's own introduction in De Spiritu sancto and De Fide is Ambrose's, labelled.
+    for key in ("iv.ii", "iv.iv"):
+        assert "Book II, Introduction" in {p.chapter_label for p in ambrose[key].passages}
     satyrus = list(dict.fromkeys(p.chapter_label for p in ambrose["iv.iii"].passages))
     assert satyrus == ["Book I", "Book II. On the Belief in the Resurrection"]
 
@@ -836,3 +840,9 @@ def test_ambrose_letters_are_works(ambrose):
     assert EXCLUDED["npnf210.xml"]["v.iii"][0] == "rule-a"
     built = next(d for d in build_all() if d.title == "Selections from the Letters")
     assert "v.iii" not in {p.chapter_key for p in built.passages}
+    import json
+    entry = next(w for w in json.load(open(os.path.join(
+        os.path.dirname(os.path.dirname(__file__)), "registry", "works.json")))
+        if w["work_id"] == "church-fathers/npnf210/v")
+    sermon_work = next(x for x in entry["works"] if x["work_key"] == "v.vii")
+    assert (sermon_work["genre"], sermon_work["date_display"]) == ("sermon", "386")

@@ -12828,10 +12828,10 @@
  },
  {
   "work_id": "church-fathers/npnf210/iv.vii",
-  "document_id": "ef51d69d-82c7-543a-80ba-ea6de971db03",
+  "document_id": "76c8f888-1ca9-5651-a718-7706948235d2",
   "collection": "church-fathers",
   "source_key": "church-fathers/npnf210.xml#iv.vii",
-  "title": "Concerning Virgins",
+  "title": "Concerning Virgins, to Marcellina, His Sister",
   "author": "Ambrose",
   "frozen_on": "2026-11-28",
   "status": "active",
@@ -13011,9 +13011,9 @@
     "certainty": null,
     "attribution_note": null,
     "notes": null,
-    "date_display": null,
-    "year": null,
-    "genre": null,
+    "date_display": "386",
+    "year": 386,
+    "genre": "sermon",
     "clavis_ref": null
    },
    {

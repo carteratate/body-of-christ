@@ -134,7 +134,9 @@ NPNF_WORKS = {
                            ("iv.iv", "Exposition of the Christian Faith"),
                            ("iv.v", "On the Mysteries"),
                            ("iv.vi", "Concerning Repentance"),
-                           ("iv.vii", "Concerning Virgins"),
+                           # Its printed title with its dedication, which stands alone
+                           # in Book I's div above the chapters.
+                           ("iv.vii", "Concerning Virgins, to Marcellina, His Sister"),
                            ("iv.viii", "Concerning Widows"),
                            ("v", "Selections from the Letters"))),
 }
@@ -865,7 +867,8 @@ def _npnf_head(elem) -> tuple[str, str, str, list]:
 # those in Father Hurter's Edition"), not Ambrose's (rule G). The heads themselves are
 # <h3>/<h4> lines, outside the text.
 _AMBROSE_SUMMARY_CLASSES = frozenset({"c32", "c31"})
-_AMBROSE_NUMBER = re.compile(r"^(Chapter [IVXLC]+|Prologue|Preface|Book [IVXLC]+)\.?\s*(.*)$")
+_AMBROSE_NUMBER = re.compile(
+    r"^(Chapter [IVXLC]+|Prologue|Preface|Introduction|Book [IVXLC]+)\.?\s*(.*)$")
 _AMBROSE_LETTER = re.compile(r"^(?:Epistle|Letter) ([IVXLC]+)[.:]\s*(.*)$")
 _AMBROSE_BOOK = re.compile(r"^Book ([IVXLC]+)\.")
 
@@ -923,7 +926,8 @@ def _npnf_document(filename, w: NpnfWork, work, parent_map):
     for _, elem in list(iter_chapters(work, parent_map, editor.skip,
                                       front_matter=lambda title: False)):
         # A book div whose only paragraphs are its dedication ("To Marcellina, His Sister",
-        # Concerning Virgins I), its chapters below it: no chapter of its own.
+        # Concerning Virgins I, which the document's title carries), its chapters below
+        # it: no chapter of its own.
         if w.style == "ambrose" and any(c.tag.startswith("div") for c in elem) and not any(
                 b.get("class") in ("c22", "c23") for b in direct_blocks(elem)):
             continue

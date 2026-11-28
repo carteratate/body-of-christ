@@ -179,6 +179,8 @@ FATHERS_DATES = {
 }
 # Works inside a container, by (work_id, work_key), as FATHERS_DATES.
 FATHERS_WORK_DATES = {
+    # 5.6a: Ambrose's Sermon against Auxentius, among his letters: Palm Sunday 386.
+    (_CF + "npnf210/v", "v.vii"): (386, "386", "III (Spanish), Ambrose, p. 204"),
     (_CF + "third-century-2/iii.iv", "iii.iv.ii.i"): (200, "c. 200", "II, Hippolytus"),
     (_CF + "third-century-2/iii.iv", "iii.iv.i.x"): (204, "c. 204", "II, Hippolytus"),
     (_CF + "third-century-2/v.iii", "v.iii.iii"): (None, "late 2nd century",
@@ -239,6 +241,7 @@ FATHERS_GENRES = {
 }
 # Works inside a container, by (work_id, work_key).
 FATHERS_WORK_GENRES = {
+    (_CF + "npnf210/v", "v.vii"): "sermon",
     (_CF + "third-century-2/iii.iv", "iii.iv.ii.i"): "treatise",
     (_CF + "third-century-2/iii.iv", "iii.iv.i.x"): "commentary",
     (_CF + "third-century-2/iii.v", "iii.v.iv"): "law",

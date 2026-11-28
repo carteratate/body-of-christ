@@ -17535,6 +17535,500 @@
   "closed_on": "2026-11-15"
  },
  {
+  "id": "rm-13644",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "76c8f888-1ca9-5651-a718-7706948235d2",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 140
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-13580",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "76c8f888-1ca9-5651-a718-7706948235d2",
+  "anchor": "iv.vii.ii.i",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "0eb371d9b45de7ff29740ebcca88175ec2318a3a",
+   "excerpt": "St. Ambrose, reflecting upon the account he will have to give of his talents, determines to write, and consoles himself…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-13581",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "76c8f888-1ca9-5651-a718-7706948235d2",
+  "anchor": "iv.vii.ii.ii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "9d86e3e774bb77a17b5f09b819945eb9bcb5ca57",
+   "excerpt": "This treatise has a favourable beginning, since it is the birthday of the holy Virgin Agnes, of whose name, modesty, an…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-13582",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "76c8f888-1ca9-5651-a718-7706948235d2",
+  "anchor": "iv.vii.ii.iii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "6c5417bab7425c17682a69d8497c8fc3a7ed3cc7",
+   "excerpt": "Virginity is praised on many grounds, but chiefly because it brought down the Word from heaven, and hence its pursuit,…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-13583",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "76c8f888-1ca9-5651-a718-7706948235d2",
+  "anchor": "iv.vii.ii.iv",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "43db5d5663419c11e8b88952300a0d602fa3850a",
+   "excerpt": "The comeliness of virginity never existed amongst the heathen, neither with the vestal virgins, nor amongst philosopher…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-13588",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "76c8f888-1ca9-5651-a718-7706948235d2",
+  "anchor": "iv.vii.ii.ix",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "6cbb06a743bfe684d07eb24e7ae64cc7cd2669ed",
+   "excerpt": "Other passages from the Song of Songs are considered with relation to the present subject, and St. Ambrose exhorting th…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-13584",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "76c8f888-1ca9-5651-a718-7706948235d2",
+  "anchor": "iv.vii.ii.v",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "7091b173e924346b6b5301d357fcf8ffe00727f7",
+   "excerpt": "Heaven is the home of virginity, and the Son of God its Author, Who though He was a Virgin before the Virgin, yet being…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-13585",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "76c8f888-1ca9-5651-a718-7706948235d2",
+  "anchor": "iv.vii.ii.vi",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "45d4a10875074e935b7fd74126aaebda43e6edc4",
+   "excerpt": "St. Ambrose explains that he is not speaking against marriage, and proceeds to compare the advantages and disadvantages…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-13586",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "76c8f888-1ca9-5651-a718-7706948235d2",
+  "anchor": "iv.vii.ii.vii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "2a450ca1c361ee932b53ca828ab6458323a9a8cf",
+   "excerpt": "St. Ambrose exhorts parents to train their children to virginity, and sets before them the troubles arising from their…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-13587",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "76c8f888-1ca9-5651-a718-7706948235d2",
+  "anchor": "iv.vii.ii.viii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "4b2d347d228e2c348e9fc9399567f9f8de45600c",
+   "excerpt": "Taking the passage concerning the honeycomb in the Song of Songs, he expounds it, comparing the sacred virgins to bees."
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-13589",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "76c8f888-1ca9-5651-a718-7706948235d2",
+  "anchor": "iv.vii.ii.x",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "1f03da378ef912ab419ee664139052d8d479b3aa",
+   "excerpt": "Finally, another glory of virginity is mentioned, that it is free from avarice. St. Ambrose, addressing his sister, rem…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-13590",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "76c8f888-1ca9-5651-a718-7706948235d2",
+  "anchor": "iv.vii.ii.xi",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "82d292a003a9d43fd11ed0933e691e4fba1596ab",
+   "excerpt": "St. Ambrose answers objections made to the uselessness of his exhortations in favour of virginity, and brings forward i…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-13591",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "76c8f888-1ca9-5651-a718-7706948235d2",
+  "anchor": "iv.vii.ii.xii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "1b35a6796b4d6e9ca6d306487d66c14c93a44907",
+   "excerpt": "It is very desirable that parents should encourage the desire for the virgin life, but more praiseworthy when the love…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-13592",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "76c8f888-1ca9-5651-a718-7706948235d2",
+  "anchor": "iv.vii.iii.i",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "66dea624b4dfc33f0a3dcde55f6a3065115713b2",
+   "excerpt": "In this book St. Ambrose purposes to treat of the training of virgins, using examples rather than precepts, and explain…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-13593",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "76c8f888-1ca9-5651-a718-7706948235d2",
+  "anchor": "iv.vii.iii.ii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "92d4baf77828c0121fafecf7c94475ea4c01b796",
+   "excerpt": "The life of Mary is set before virgins as an example, and her many virtues are dwelt upon, her chastity, humility, hard…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-13594",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "76c8f888-1ca9-5651-a718-7706948235d2",
+  "anchor": "iv.vii.iii.iii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "e1e2b507fa9b0be1de23b32e0b4efefb025efe27",
+   "excerpt": "St. Ambrose having set forth the Virgin Mary as a pattern for life, adduces Thecla as a model for learning how to die.…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-13595",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "76c8f888-1ca9-5651-a718-7706948235d2",
+  "anchor": "iv.vii.iii.iv",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "008f512b6f43816c86c59c3222993f4495f602de",
+   "excerpt": "A virgin at Antioch, having refused to sacrifice to idols, was condemned to a house of ill-fame, whence she escaped unh…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-13596",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "76c8f888-1ca9-5651-a718-7706948235d2",
+  "anchor": "iv.vii.iii.v",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "ce027d086d395b56f7f4cb7ca6bf56f746174cc5",
+   "excerpt": "The story of the two Pythagorean friends, Damon and Pythias, is related by St. Ambrose, who points out that the case me…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-13597",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "76c8f888-1ca9-5651-a718-7706948235d2",
+  "anchor": "iv.vii.iii.vi",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "d0b554ba9e163707d024658e0082634abbd99bf3",
+   "excerpt": "St. Ambrose, in concluding the second book, ascribes any good there may be in it to the merits of the virgins, and sets…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-13598",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "76c8f888-1ca9-5651-a718-7706948235d2",
+  "anchor": "iv.vii.iv.i",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "1a9ec6e2c9625428d31decf5b0b957917ca5a3e1",
+   "excerpt": "St. Ambrose now goes back to the address of Liberius when he gave the veil to Marcellina. Touching on the crowds pressi…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-13599",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "76c8f888-1ca9-5651-a718-7706948235d2",
+  "anchor": "iv.vii.iv.ii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "43c7b19b6f5b945a899a8fe0cc8075995e73e4ad",
+   "excerpt": "Touching next upon the training of a virgin, he speaks of moderation in food and drink, and of restraint upon the impul…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-13600",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "76c8f888-1ca9-5651-a718-7706948235d2",
+  "anchor": "iv.vii.iv.iii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "784798447be2b72e2e4961491865fde0077458ad",
+   "excerpt": "Virgins are exhorted to avoid visits, to observe modesty, to be silent during the celebration of the Mysteries after th…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-13601",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "76c8f888-1ca9-5651-a718-7706948235d2",
+  "anchor": "iv.vii.iv.iv",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "5e026d13bcb45a543bc6bee04f2c611a36929884",
+   "excerpt": "Having summed up the address of Liberius, St. Ambrose passes on to the virtues of his sister, especially her fasts, whi…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-13602",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "76c8f888-1ca9-5651-a718-7706948235d2",
+  "anchor": "iv.vii.iv.v",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "555f99b8c5ef993caaf92a71784c84bcc4e6f0e1",
+   "excerpt": "St. Ambrose, speaking of tears, explains David’s saying, “Every night wash l my couch with my tears,” and goes on to sp…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-13603",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "76c8f888-1ca9-5651-a718-7706948235d2",
+  "anchor": "iv.vii.iv.vi",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "c74b10b216033316efa0427ca0f6c81ef8ec43d9",
+   "excerpt": "Having mentioned the Baptist, St. Ambrose enters into a description of the events concerning his death, and speaks agai…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-13604",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "76c8f888-1ca9-5651-a718-7706948235d2",
+  "anchor": "iv.vii.iv.vii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "e22facd701f0db0a6d3c7de3fcc5a1fadd379583",
+   "excerpt": "In reply to Marcellina, who had asked what should be thought of those who to escape violence killed themselves, St. Amb…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
+ },
+ {
   "id": "rm-2068",
   "scope": "class",
   "collection": "church-fathers",
@@ -32466,500 +32960,6 @@
   "judgment": null,
   "added_by": "1.8a",
   "added_on": "2026-11-10"
- },
- {
-  "id": "rm-13644",
-  "scope": "class",
-  "collection": "church-fathers",
-  "document_id": "ef51d69d-82c7-543a-80ba-ea6de971db03",
-  "anchor": null,
-  "passage_id": null,
-  "reason": "rule-g-editorial",
-  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
-  "tombstone": null,
-  "church_act": null,
-  "span": {
-   "rule": "common._p_text_without_notes",
-   "count": 140
-  },
-  "judgment": null,
-  "added_by": "5.6a",
-  "added_on": "2026-11-28"
- },
- {
-  "id": "rm-13580",
-  "scope": "span",
-  "collection": "church-fathers",
-  "document_id": "ef51d69d-82c7-543a-80ba-ea6de971db03",
-  "anchor": "iv.vii.ii.i",
-  "passage_id": null,
-  "reason": "rule-g-editorial",
-  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
-  "tombstone": null,
-  "church_act": null,
-  "span": {
-   "sha1": "0eb371d9b45de7ff29740ebcca88175ec2318a3a",
-   "excerpt": "St. Ambrose, reflecting upon the account he will have to give of his talents, determines to write, and consoles himself…"
-  },
-  "judgment": null,
-  "added_by": "5.6a",
-  "added_on": "2026-11-28"
- },
- {
-  "id": "rm-13581",
-  "scope": "span",
-  "collection": "church-fathers",
-  "document_id": "ef51d69d-82c7-543a-80ba-ea6de971db03",
-  "anchor": "iv.vii.ii.ii",
-  "passage_id": null,
-  "reason": "rule-g-editorial",
-  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
-  "tombstone": null,
-  "church_act": null,
-  "span": {
-   "sha1": "9d86e3e774bb77a17b5f09b819945eb9bcb5ca57",
-   "excerpt": "This treatise has a favourable beginning, since it is the birthday of the holy Virgin Agnes, of whose name, modesty, an…"
-  },
-  "judgment": null,
-  "added_by": "5.6a",
-  "added_on": "2026-11-28"
- },
- {
-  "id": "rm-13582",
-  "scope": "span",
-  "collection": "church-fathers",
-  "document_id": "ef51d69d-82c7-543a-80ba-ea6de971db03",
-  "anchor": "iv.vii.ii.iii",
-  "passage_id": null,
-  "reason": "rule-g-editorial",
-  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
-  "tombstone": null,
-  "church_act": null,
-  "span": {
-   "sha1": "6c5417bab7425c17682a69d8497c8fc3a7ed3cc7",
-   "excerpt": "Virginity is praised on many grounds, but chiefly because it brought down the Word from heaven, and hence its pursuit,…"
-  },
-  "judgment": null,
-  "added_by": "5.6a",
-  "added_on": "2026-11-28"
- },
- {
-  "id": "rm-13583",
-  "scope": "span",
-  "collection": "church-fathers",
-  "document_id": "ef51d69d-82c7-543a-80ba-ea6de971db03",
-  "anchor": "iv.vii.ii.iv",
-  "passage_id": null,
-  "reason": "rule-g-editorial",
-  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
-  "tombstone": null,
-  "church_act": null,
-  "span": {
-   "sha1": "43db5d5663419c11e8b88952300a0d602fa3850a",
-   "excerpt": "The comeliness of virginity never existed amongst the heathen, neither with the vestal virgins, nor amongst philosopher…"
-  },
-  "judgment": null,
-  "added_by": "5.6a",
-  "added_on": "2026-11-28"
- },
- {
-  "id": "rm-13588",
-  "scope": "span",
-  "collection": "church-fathers",
-  "document_id": "ef51d69d-82c7-543a-80ba-ea6de971db03",
-  "anchor": "iv.vii.ii.ix",
-  "passage_id": null,
-  "reason": "rule-g-editorial",
-  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
-  "tombstone": null,
-  "church_act": null,
-  "span": {
-   "sha1": "6cbb06a743bfe684d07eb24e7ae64cc7cd2669ed",
-   "excerpt": "Other passages from the Song of Songs are considered with relation to the present subject, and St. Ambrose exhorting th…"
-  },
-  "judgment": null,
-  "added_by": "5.6a",
-  "added_on": "2026-11-28"
- },
- {
-  "id": "rm-13584",
-  "scope": "span",
-  "collection": "church-fathers",
-  "document_id": "ef51d69d-82c7-543a-80ba-ea6de971db03",
-  "anchor": "iv.vii.ii.v",
-  "passage_id": null,
-  "reason": "rule-g-editorial",
-  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
-  "tombstone": null,
-  "church_act": null,
-  "span": {
-   "sha1": "7091b173e924346b6b5301d357fcf8ffe00727f7",
-   "excerpt": "Heaven is the home of virginity, and the Son of God its Author, Who though He was a Virgin before the Virgin, yet being…"
-  },
-  "judgment": null,
-  "added_by": "5.6a",
-  "added_on": "2026-11-28"
- },
- {
-  "id": "rm-13585",
-  "scope": "span",
-  "collection": "church-fathers",
-  "document_id": "ef51d69d-82c7-543a-80ba-ea6de971db03",
-  "anchor": "iv.vii.ii.vi",
-  "passage_id": null,
-  "reason": "rule-g-editorial",
-  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
-  "tombstone": null,
-  "church_act": null,
-  "span": {
-   "sha1": "45d4a10875074e935b7fd74126aaebda43e6edc4",
-   "excerpt": "St. Ambrose explains that he is not speaking against marriage, and proceeds to compare the advantages and disadvantages…"
-  },
-  "judgment": null,
-  "added_by": "5.6a",
-  "added_on": "2026-11-28"
- },
- {
-  "id": "rm-13586",
-  "scope": "span",
-  "collection": "church-fathers",
-  "document_id": "ef51d69d-82c7-543a-80ba-ea6de971db03",
-  "anchor": "iv.vii.ii.vii",
-  "passage_id": null,
-  "reason": "rule-g-editorial",
-  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
-  "tombstone": null,
-  "church_act": null,
-  "span": {
-   "sha1": "2a450ca1c361ee932b53ca828ab6458323a9a8cf",
-   "excerpt": "St. Ambrose exhorts parents to train their children to virginity, and sets before them the troubles arising from their…"
-  },
-  "judgment": null,
-  "added_by": "5.6a",
-  "added_on": "2026-11-28"
- },
- {
-  "id": "rm-13587",
-  "scope": "span",
-  "collection": "church-fathers",
-  "document_id": "ef51d69d-82c7-543a-80ba-ea6de971db03",
-  "anchor": "iv.vii.ii.viii",
-  "passage_id": null,
-  "reason": "rule-g-editorial",
-  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
-  "tombstone": null,
-  "church_act": null,
-  "span": {
-   "sha1": "4b2d347d228e2c348e9fc9399567f9f8de45600c",
-   "excerpt": "Taking the passage concerning the honeycomb in the Song of Songs, he expounds it, comparing the sacred virgins to bees."
-  },
-  "judgment": null,
-  "added_by": "5.6a",
-  "added_on": "2026-11-28"
- },
- {
-  "id": "rm-13589",
-  "scope": "span",
-  "collection": "church-fathers",
-  "document_id": "ef51d69d-82c7-543a-80ba-ea6de971db03",
-  "anchor": "iv.vii.ii.x",
-  "passage_id": null,
-  "reason": "rule-g-editorial",
-  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
-  "tombstone": null,
-  "church_act": null,
-  "span": {
-   "sha1": "1f03da378ef912ab419ee664139052d8d479b3aa",
-   "excerpt": "Finally, another glory of virginity is mentioned, that it is free from avarice. St. Ambrose, addressing his sister, rem…"
-  },
-  "judgment": null,
-  "added_by": "5.6a",
-  "added_on": "2026-11-28"
- },
- {
-  "id": "rm-13590",
-  "scope": "span",
-  "collection": "church-fathers",
-  "document_id": "ef51d69d-82c7-543a-80ba-ea6de971db03",
-  "anchor": "iv.vii.ii.xi",
-  "passage_id": null,
-  "reason": "rule-g-editorial",
-  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
-  "tombstone": null,
-  "church_act": null,
-  "span": {
-   "sha1": "82d292a003a9d43fd11ed0933e691e4fba1596ab",
-   "excerpt": "St. Ambrose answers objections made to the uselessness of his exhortations in favour of virginity, and brings forward i…"
-  },
-  "judgment": null,
-  "added_by": "5.6a",
-  "added_on": "2026-11-28"
- },
- {
-  "id": "rm-13591",
-  "scope": "span",
-  "collection": "church-fathers",
-  "document_id": "ef51d69d-82c7-543a-80ba-ea6de971db03",
-  "anchor": "iv.vii.ii.xii",
-  "passage_id": null,
-  "reason": "rule-g-editorial",
-  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
-  "tombstone": null,
-  "church_act": null,
-  "span": {
-   "sha1": "1b35a6796b4d6e9ca6d306487d66c14c93a44907",
-   "excerpt": "It is very desirable that parents should encourage the desire for the virgin life, but more praiseworthy when the love…"
-  },
-  "judgment": null,
-  "added_by": "5.6a",
-  "added_on": "2026-11-28"
- },
- {
-  "id": "rm-13592",
-  "scope": "span",
-  "collection": "church-fathers",
-  "document_id": "ef51d69d-82c7-543a-80ba-ea6de971db03",
-  "anchor": "iv.vii.iii.i",
-  "passage_id": null,
-  "reason": "rule-g-editorial",
-  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
-  "tombstone": null,
-  "church_act": null,
-  "span": {
-   "sha1": "66dea624b4dfc33f0a3dcde55f6a3065115713b2",
-   "excerpt": "In this book St. Ambrose purposes to treat of the training of virgins, using examples rather than precepts, and explain…"
-  },
-  "judgment": null,
-  "added_by": "5.6a",
-  "added_on": "2026-11-28"
- },
- {
-  "id": "rm-13593",
-  "scope": "span",
-  "collection": "church-fathers",
-  "document_id": "ef51d69d-82c7-543a-80ba-ea6de971db03",
-  "anchor": "iv.vii.iii.ii",
-  "passage_id": null,
-  "reason": "rule-g-editorial",
-  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
-  "tombstone": null,
-  "church_act": null,
-  "span": {
-   "sha1": "92d4baf77828c0121fafecf7c94475ea4c01b796",
-   "excerpt": "The life of Mary is set before virgins as an example, and her many virtues are dwelt upon, her chastity, humility, hard…"
-  },
-  "judgment": null,
-  "added_by": "5.6a",
-  "added_on": "2026-11-28"
- },
- {
-  "id": "rm-13594",
-  "scope": "span",
-  "collection": "church-fathers",
-  "document_id": "ef51d69d-82c7-543a-80ba-ea6de971db03",
-  "anchor": "iv.vii.iii.iii",
-  "passage_id": null,
-  "reason": "rule-g-editorial",
-  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
-  "tombstone": null,
-  "church_act": null,
-  "span": {
-   "sha1": "e1e2b507fa9b0be1de23b32e0b4efefb025efe27",
-   "excerpt": "St. Ambrose having set forth the Virgin Mary as a pattern for life, adduces Thecla as a model for learning how to die.…"
-  },
-  "judgment": null,
-  "added_by": "5.6a",
-  "added_on": "2026-11-28"
- },
- {
-  "id": "rm-13595",
-  "scope": "span",
-  "collection": "church-fathers",
-  "document_id": "ef51d69d-82c7-543a-80ba-ea6de971db03",
-  "anchor": "iv.vii.iii.iv",
-  "passage_id": null,
-  "reason": "rule-g-editorial",
-  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
-  "tombstone": null,
-  "church_act": null,
-  "span": {
-   "sha1": "008f512b6f43816c86c59c3222993f4495f602de",
-   "excerpt": "A virgin at Antioch, having refused to sacrifice to idols, was condemned to a house of ill-fame, whence she escaped unh…"
-  },
-  "judgment": null,
-  "added_by": "5.6a",
-  "added_on": "2026-11-28"
- },
- {
-  "id": "rm-13596",
-  "scope": "span",
-  "collection": "church-fathers",
-  "document_id": "ef51d69d-82c7-543a-80ba-ea6de971db03",
-  "anchor": "iv.vii.iii.v",
-  "passage_id": null,
-  "reason": "rule-g-editorial",
-  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
-  "tombstone": null,
-  "church_act": null,
-  "span": {
-   "sha1": "ce027d086d395b56f7f4cb7ca6bf56f746174cc5",
-   "excerpt": "The story of the two Pythagorean friends, Damon and Pythias, is related by St. Ambrose, who points out that the case me…"
-  },
-  "judgment": null,
-  "added_by": "5.6a",
-  "added_on": "2026-11-28"
- },
- {
-  "id": "rm-13597",
-  "scope": "span",
-  "collection": "church-fathers",
-  "document_id": "ef51d69d-82c7-543a-80ba-ea6de971db03",
-  "anchor": "iv.vii.iii.vi",
-  "passage_id": null,
-  "reason": "rule-g-editorial",
-  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
-  "tombstone": null,
-  "church_act": null,
-  "span": {
-   "sha1": "d0b554ba9e163707d024658e0082634abbd99bf3",
-   "excerpt": "St. Ambrose, in concluding the second book, ascribes any good there may be in it to the merits of the virgins, and sets…"
-  },
-  "judgment": null,
-  "added_by": "5.6a",
-  "added_on": "2026-11-28"
- },
- {
-  "id": "rm-13598",
-  "scope": "span",
-  "collection": "church-fathers",
-  "document_id": "ef51d69d-82c7-543a-80ba-ea6de971db03",
-  "anchor": "iv.vii.iv.i",
-  "passage_id": null,
-  "reason": "rule-g-editorial",
-  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
-  "tombstone": null,
-  "church_act": null,
-  "span": {
-   "sha1": "1a9ec6e2c9625428d31decf5b0b957917ca5a3e1",
-   "excerpt": "St. Ambrose now goes back to the address of Liberius when he gave the veil to Marcellina. Touching on the crowds pressi…"
-  },
-  "judgment": null,
-  "added_by": "5.6a",
-  "added_on": "2026-11-28"
- },
- {
-  "id": "rm-13599",
-  "scope": "span",
-  "collection": "church-fathers",
-  "document_id": "ef51d69d-82c7-543a-80ba-ea6de971db03",
-  "anchor": "iv.vii.iv.ii",
-  "passage_id": null,
-  "reason": "rule-g-editorial",
-  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
-  "tombstone": null,
-  "church_act": null,
-  "span": {
-   "sha1": "43c7b19b6f5b945a899a8fe0cc8075995e73e4ad",
-   "excerpt": "Touching next upon the training of a virgin, he speaks of moderation in food and drink, and of restraint upon the impul…"
-  },
-  "judgment": null,
-  "added_by": "5.6a",
-  "added_on": "2026-11-28"
- },
- {
-  "id": "rm-13600",
-  "scope": "span",
-  "collection": "church-fathers",
-  "document_id": "ef51d69d-82c7-543a-80ba-ea6de971db03",
-  "anchor": "iv.vii.iv.iii",
-  "passage_id": null,
-  "reason": "rule-g-editorial",
-  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
-  "tombstone": null,
-  "church_act": null,
-  "span": {
-   "sha1": "784798447be2b72e2e4961491865fde0077458ad",
-   "excerpt": "Virgins are exhorted to avoid visits, to observe modesty, to be silent during the celebration of the Mysteries after th…"
-  },
-  "judgment": null,
-  "added_by": "5.6a",
-  "added_on": "2026-11-28"
- },
- {
-  "id": "rm-13601",
-  "scope": "span",
-  "collection": "church-fathers",
-  "document_id": "ef51d69d-82c7-543a-80ba-ea6de971db03",
-  "anchor": "iv.vii.iv.iv",
-  "passage_id": null,
-  "reason": "rule-g-editorial",
-  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
-  "tombstone": null,
-  "church_act": null,
-  "span": {
-   "sha1": "5e026d13bcb45a543bc6bee04f2c611a36929884",
-   "excerpt": "Having summed up the address of Liberius, St. Ambrose passes on to the virtues of his sister, especially her fasts, whi…"
-  },
-  "judgment": null,
-  "added_by": "5.6a",
-  "added_on": "2026-11-28"
- },
- {
-  "id": "rm-13602",
-  "scope": "span",
-  "collection": "church-fathers",
-  "document_id": "ef51d69d-82c7-543a-80ba-ea6de971db03",
-  "anchor": "iv.vii.iv.v",
-  "passage_id": null,
-  "reason": "rule-g-editorial",
-  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
-  "tombstone": null,
-  "church_act": null,
-  "span": {
-   "sha1": "555f99b8c5ef993caaf92a71784c84bcc4e6f0e1",
-   "excerpt": "St. Ambrose, speaking of tears, explains David’s saying, “Every night wash l my couch with my tears,” and goes on to sp…"
-  },
-  "judgment": null,
-  "added_by": "5.6a",
-  "added_on": "2026-11-28"
- },
- {
-  "id": "rm-13603",
-  "scope": "span",
-  "collection": "church-fathers",
-  "document_id": "ef51d69d-82c7-543a-80ba-ea6de971db03",
-  "anchor": "iv.vii.iv.vi",
-  "passage_id": null,
-  "reason": "rule-g-editorial",
-  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
-  "tombstone": null,
-  "church_act": null,
-  "span": {
-   "sha1": "c74b10b216033316efa0427ca0f6c81ef8ec43d9",
-   "excerpt": "Having mentioned the Baptist, St. Ambrose enters into a description of the events concerning his death, and speaks agai…"
-  },
-  "judgment": null,
-  "added_by": "5.6a",
-  "added_on": "2026-11-28"
- },
- {
-  "id": "rm-13604",
-  "scope": "span",
-  "collection": "church-fathers",
-  "document_id": "ef51d69d-82c7-543a-80ba-ea6de971db03",
-  "anchor": "iv.vii.iv.vii",
-  "passage_id": null,
-  "reason": "rule-g-editorial",
-  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
-  "tombstone": null,
-  "church_act": null,
-  "span": {
-   "sha1": "e22facd701f0db0a6d3c7de3fcc5a1fadd379583",
-   "excerpt": "In reply to Marcellina, who had asked what should be thought of those who to escape violence killed themselves, St. Amb…"
-  },
-  "judgment": null,
-  "added_by": "5.6a",
-  "added_on": "2026-11-28"
  },
  {
   "id": "rm-0112",
