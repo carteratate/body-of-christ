@@ -1424,5 +1424,11 @@
   "passage": "0322",
   "continues": true,
   "why": "Its first paragraph runs on from 0321's \"union of Christ with\", once the debris is out."
+ },
+ {
+  "passage": "0461",
+  "find": "live? 7?\n\n66 Our”",
+  "replace": "live?\n\n“Our”",
+  "why": "The translators' sub-heading “Our”, centred over the text on p. 508: the OCR read its opening quote as \"66\", and note call 22 after \"live?\" as \"7?\". Checked against the page image."
  }
 ]
