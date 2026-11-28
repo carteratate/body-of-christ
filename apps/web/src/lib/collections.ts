@@ -18,18 +18,18 @@ export const COLLECTIONS: CollectionMeta[] = [
   { key: "church-fathers", label: "Church Fathers",          color: "var(--color-collection-church-fathers)", hex: "#b070d4" },
   { key: "theologians",    label: "Theology & Spirituality", color: "var(--color-collection-theologians)",    hex: "#90a0a8" },
   { key: "church-law",     label: "Church law",              color: "var(--color-collection-church-law)",     hex: "#e84040" },
+  // Released after its publish (5.3a, 28 Nov 2026).
+  { key: "roman-curia",    label: "Roman Curia",             color: "var(--color-collection-roman-curia)",    hex: "#d4608c" },
 ];
 
 export const ALL_COLLECTION_KEYS: string[] = COLLECTIONS.map((c) => c.key);
 
 /**
  * Collections the API accepts but the app does not offer yet, because their documents
- * are not published (Roman Curia, 5.3a). They get a label and colour wherever a stored
- * result names them, and move into COLLECTIONS in the change that releases them.
+ * are not published. They get a label and colour wherever a stored result names them,
+ * and move into COLLECTIONS in the change that releases them (Roman Curia did, 5.3a).
  */
-export const UNRELEASED_COLLECTIONS: CollectionMeta[] = [
-  { key: "roman-curia", label: "Roman Curia", color: "var(--color-collection-roman-curia)", hex: "#d4608c" },
-];
+export const UNRELEASED_COLLECTIONS: CollectionMeta[] = [];
 
 /**
  * An old collection key and what it means now: its new collection, read whole or only

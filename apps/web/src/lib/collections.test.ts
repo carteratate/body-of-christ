@@ -19,8 +19,8 @@ describe("collection keys after 5.1b", () => {
     expect([...ALL_COLLECTION_KEYS, ...unreleased].sort()).toEqual(api.sort());
   });
 
-  it("labels Roman Curia wherever a stored result names it, without offering it (5.3a)", () => {
-    expect(ALL_COLLECTION_KEYS).not.toContain("roman-curia");
+  it("offers Roman Curia since its release (5.3a)", () => {
+    expect(ALL_COLLECTION_KEYS).toContain("roman-curia");
     expect(getCollectionMeta("roman-curia")).toMatchObject({
       label: "Roman Curia", color: "var(--color-collection-roman-curia)",
     });
