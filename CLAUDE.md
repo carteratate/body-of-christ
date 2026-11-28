@@ -631,10 +631,11 @@ Auto-save on toggle/quota/translation change is debounced `PUT /v1/preferences` 
   guest's saved draft, an old tab): `canonicalCollectionKey` translates them, and a
   restored old papal search becomes a Papal documents genre selection
   (`canonicalSearchFilters`), so the web never sends an old key (Carter, 23 Nov 2026).
-- **Roman Curia (5.3a):** `roman-curia` is in `CANONICAL_COLLECTIONS` and accepted by the API,
-  but the web lists it in `UNRELEASED_COLLECTIONS` (label and colour only, no toggle) until
-  its documents are published; a later PR moves it into `COLLECTIONS` and adds it to the
-  `/evaluate` prompt. Its 60 documents are excerpt-only (the vatican.va basis).
+- **Roman Curia (5.3a):** published on 28 Nov 2026 (batch 4) and offered since its release
+  PR, which moved it from `UNRELEASED_COLLECTIONS` into `COLLECTIONS` and added it to the
+  `/evaluate` prompt. Its 60 documents are excerpt-only (the vatican.va basis). A later
+  collection can use `UNRELEASED_COLLECTIONS` the same way: accepted by the API, labelled
+  wherever a stored result names it, not offered until its documents are published.
 - **Datapipeline (5.1b.3):** `publication.SOURCE_ADAPTERS` builds the nine published
   collections; `SOURCE_BUILDS` builds the eleven sources (`sources/<key>/`, the old names),
   which the work registry, the 0.1a to 0.1c checks, their known defects and the embedding

@@ -7,6 +7,14 @@ import type { ScopeExclusions, SearchDraftEvent } from "@/lib/search-draft";
 import { GenreFilter } from "./GenreFilter";
 import styles from "./CollectionToggles.module.css";
 
+// What a collection's caret filters by, for its accessible name: "work" (Catechism),
+// "kind" (Roman Curia), "kind and pope" (Papal documents).
+function filterNoun(collection: string): string {
+  const facets = SCOPED_COLLECTIONS[collection] ?? [];
+  if (facets.includes("documents")) return "work";
+  return facets.includes("issuers") ? "kind and pope" : "kind";
+}
+
 type ScopeEvent = Extract<SearchDraftEvent, { readonly collection: string }>;
 
 interface CollectionTogglesProps {
@@ -92,8 +100,7 @@ export function CollectionToggles({
                 }}
                 aria-haspopup="dialog"
                 aria-expanded={open}
-                aria-label={`Filter ${col.label} by ${
-                  (SCOPED_COLLECTIONS[col.key] ?? []).includes("documents") ? "work" : "kind and pope"}`}
+                aria-label={`Filter ${col.label} by ${filterNoun(col.key)}`}
                 aria-hidden={!isActive}
                 disabled={scopesLocked}
                 tabIndex={isActive ? 0 : -1}

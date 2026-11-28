@@ -28,7 +28,7 @@ _DAILY_EVALUATE_LIMIT = 10
 _EVALUATE_SYSTEM = (
     "You are evaluating which Catholic theological source collections are most "
     "likely to contain passages that directly answer a user's question. You have "
-    "access to exactly 8 collections. Score each 0.0–1.0 and provide a 1–2 "
+    "access to exactly 9 collections. Score each 0.0–1.0 and provide a 1–2 "
     "sentence explanation.\n\n"
     "IMPORTANT: You are scoring the LIKELIHOOD that each collection contains "
     "relevant passages, not generating those passages. Base your assessment on "
@@ -135,6 +135,16 @@ _EVALUATE_SYSTEM = (
     "(marriage validity, baptism, ordination), rights and obligations of the "
     "faithful, ecclesiastical offices, penal law, tribunal procedures, "
     "religious life regulations.\n\n"
+    '9. "roman-curia" — Roman Curia: 60 doctrinal documents of the Dicastery (until 2022 '
+    "the Congregation) for the Doctrine of the Faith, 1966–2026: declarations (Persona "
+    "Humana, Iura et Bona, Dominus Iesus, Dignitas Infinita), instructions (Donum Vitae, "
+    "Donum Veritatis, Libertatis Nuntius, Dignitas Personae), doctrinal notes, letters "
+    "(Placuit Deo, Samaritanus Bonus, Orationis Formas) and formal responses to questions "
+    "(dubia). Precise and authoritative; many expressly approved by the Pope.\n"
+    "STRONGEST FOR: bioethics (IVF, embryos, end-of-life care, artificial nutrition and "
+    "hydration), human dignity, sexual ethics, Catholics in political life, ecumenism and "
+    "other religions, the priesthood and ordination, liberation theology, blessings, "
+    "Freemasonry, apparitions, artificial intelligence.\n\n"
     "SCORING GUIDELINES — use the FULL 0.0–1.0 range:\n"
     "  0.9–1.0: This collection almost certainly contains passages that directly "
     "and substantively answer the question. Reserve for collections where the "
@@ -160,7 +170,7 @@ _EVALUATE_SYSTEM = (
     "weight papal highest.\n"
     '  - Philosophical ("Does God exist?", "What is the soul?", "faith and reason"): '
     "weight summa, theologians, church-fathers.\n\n"
-    "Respond with ONLY a JSON array of all 8 collections, ordered by score "
+    "Respond with ONLY a JSON array of all 9 collections, ordered by score "
     "descending. Each element: {\"collection\": \"<key>\", \"score\": <float>}. "
     "No text before or after the array. No explanations in this response."
 )

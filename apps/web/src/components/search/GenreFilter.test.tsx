@@ -229,3 +229,19 @@ describe("work filter (Catechism)", () => {
     expect(scopes()).toBeNull();
   });
 });
+
+describe("Roman Curia's filter (5.3a)", () => {
+  afterEach(cleanup);
+
+  it("filters by kind only, with no Pope list", () => {
+    render(<Harness collections={["roman-curia"]} />);
+    const caret = document.querySelector<HTMLButtonElement>('[aria-label="Filter Roman Curia by kind"]');
+    if (!caret) throw new Error("no caret for Roman Curia");
+    fireEvent.click(caret);
+    const dialog = screen.getByRole("dialog", { name: "Search within Roman Curia" });
+    expect(dialog.textContent).toContain("Kind");
+    expect(dialog.textContent).not.toContain("Pope");
+    fireEvent.click(screen.getByRole("button", { name: "Only Instruction" }));
+    expect(scopes()).toEqual({ "roman-curia": { genres: ["instruction"] } });
+  });
+});
