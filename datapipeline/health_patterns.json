@@ -149,19 +149,23 @@
   "documents": [
    "0715be7b-c108-55c0-bad8-d989fb8cdd16",
    "12a82ecc-e4bf-559a-9dba-8d8fbec56ac9",
+   "17a1609e-209e-5663-9504-a61e7ff6cf0f",
    "29c6659f-a7ce-51c1-a485-863b4160e457",
    "38b15a66-fbc3-560f-8a64-363a0ff24ced",
-   "3a0c58c7-d375-5706-a05f-77651d90df5a",
+   "3cb6177d-715c-5c20-ba08-327bd8f9125f",
    "4451945f-fec4-5ab0-8d9e-5da62287ed24",
    "44b734e0-b056-5f8d-92e9-0e98e3509848",
    "4e5b9787-4b81-50ef-8441-8991cc2ae804",
-   "6223b848-d680-53f9-b781-ecddad91aa39",
    "725a33d3-8e0c-5d4b-81e4-7c2dc5aefdf6",
    "8dec91d5-0b9f-5121-9b5e-b921e2f1eabe",
    "96d72c6a-b005-5e96-9f7f-ceca57042078",
+   "aa025880-d498-584b-9a94-3dcc53266306",
    "b9d4a449-5cbd-516e-a7e7-f0b30e5f1754",
    "bb2ce4ce-5b00-5a10-9a06-d1a5c1343eb2",
+   "cd9dd037-2b65-59a1-b4a8-50eca97acd55",
    "f148ae93-66ca-5a32-b0ba-e5d0991b8bb3",
+   "3a0c58c7-d375-5706-a05f-77651d90df5a",
+   "6223b848-d680-53f9-b781-ecddad91aa39",
    "055dab6a-725c-5a3a-96b1-474ff9a1bc52",
    "95f2b6c0-0997-5555-8ba3-86dde970c3bc",
    "a510ccd1-2127-5472-830a-ed0d9263207f",
@@ -187,6 +191,11 @@
    "b7c98b46-5298-5307-9324-c8b2d9802b6b",
    "e7750a2a-ddc8-53f5-9a88-c34ba73acd90",
    "fd809b86-2e8b-585d-943f-9a2f389eb28e",
+   "274d092b-0bfd-521f-a842-d44c221524eb",
+   "51395eb3-7e46-5c74-8b1c-9f6b63720aa9",
+   "590aec14-b0ad-517a-ac03-bddfb1fb19fe",
+   "c2f654d7-c0c4-5b18-85ae-6fee05cd1b6a",
+   "d0e8ea44-a914-540c-88d1-1ae41ff92f6e",
    "e036fcbf-a2ef-55cc-81d2-9774cce3e07c",
    "9183de34-3f09-565f-bfc8-8e6109e0f1e5",
    "bd1f4fa9-4c3f-5060-bf99-aecd318faeaf",
@@ -314,6 +323,28 @@
     {
      "text": "Vatican City, 10 July 2023",
      "reason": "the dating line closing the Holy Father's responses (5.3a), not a heading"
+    }
+   ],
+   "078efd37-bdf3-5fc2-a605-6069671b61bb": [
+    {
+     "text": "chapter four, on the question of the Liturgical Year, seen from the prospect of the desirability of harmonizing its celebrations with popular piety;",
+     "reason": "an item of the list of chapters in the Directory's foreword (§93), not a heading (5.3b)"
+    },
+    {
+     "text": "chapter five, on the veneration of the Holy Mother of God, which occupies a singular position both in the Liturgy and popular devotion;",
+     "reason": "an item of the list of chapters in the Directory's foreword (§93), not a heading (5.3b)"
+    },
+    {
+     "text": "chapter six, on the cult of the Saints and Beati, which also occupies a significant place in the Liturgy and in the devotion of the faithful;",
+     "reason": "an item of the list of chapters in the Directory's foreword (§93), not a heading (5.3b)"
+    },
+    {
+     "text": "chapter seven, on suffrage for the dead, which occurs in various forms in the Church's worship;",
+     "reason": "an item of the list of chapters in the Directory's foreword (§93), not a heading (5.3b)"
+    },
+    {
+     "text": "chapter eight, on shrines and pilgrimages; places and expressions characteristic of popular piety, and their liturgical implications.",
+     "reason": "an item of the list of chapters in the Directory's foreword (§93), not a heading (5.3b)"
     }
    ],
    "3a0c58c7-d375-5706-a05f-77651d90df5a": [

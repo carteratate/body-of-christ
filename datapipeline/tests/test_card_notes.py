@@ -130,6 +130,19 @@ def test_document_and_work_notes_become_entries_and_header_repeats_go():
         {"kind": "authorship", "show": "card", "work_key": "w",
          "text": "The editors printed it with Caius's fragments on one scholar's guess."},
     ]
+    # A work with its own note is not covered by the document's (5.6a: Letter XI of
+    # Dionysius is later than the letters the document's dating note speaks of).
+    letters = card_notes.apply(_document(
+        [_passage(0, work_key="x"), _passage(1, work_key="xi")], collection="church-fathers",
+        title="Letters of Dionysius the Areopagite",
+        attribution_note="Written about 500 under the name of Dionysius the Areopagite, the "
+                         "Athenian Paul converted (Acts 17:34).",
+        works=[Work("x", 0, "Letter X"),
+               Work("xi", 1, "Letter XI", attribution_note="A later forgery modelled on "
+                    "Letter VII, outside the corpus the other letters belong to.")]), None)
+    assert [(e["text"][:12], e.get("work_key"), e.get("except_work_keys"))
+            for e in letters.metadata["card_notes"]] == [
+        ("Written abou", None, ["xi"]), ("A later forg", "xi", None)]
     pseudo = card_notes.apply(_document([_passage(0)], collection="church-fathers",
                                         attribution_note="Not by Justin Martyr."), None)
     assert pseudo.metadata["card_notes"] == []

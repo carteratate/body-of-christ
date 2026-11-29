@@ -201,3 +201,16 @@ def test_the_ccc_1471_sentinel_reads_only_the_ccc(page):
     assert sentinel_value(sentinel, [ccc, compendium], units) == 0
     assert sentinel_value(sentinel, [Document(**{**vars(ccc), "passages": compendium.passages})],
                           units) == 1
+
+
+@needs_page
+def test_only_q469_carries_the_2018_revision_caution(vendored):
+    # Carter, 29 Nov 2026: Q. 469 gives the 1997 wording of CCC 2267, which the 2018
+    # revision replaced; no other answer summarises revised text.
+    from card_notes import passage_note
+    noted = {p.anchor: p.note for p in vendored.document.passages if p.note}
+    assert noted == {"q/469": C.SUPERSEDED[469]}
+    q469 = next(p for p in vendored.document.passages if p.anchor == "q/469")
+    assert "practically non-existent" in q469.content
+    note = passage_note(q469.note)
+    assert (note.kind, note.show) == ("authority", "card")

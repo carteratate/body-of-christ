@@ -53,8 +53,12 @@ ITEM = "5.6a"
 # (Carter, 26 Nov 2026; rm-12001 to rm-12999 are 5.4's and 5.6c's). Within the second
 # block, rm-13001 to rm-13299 are Leo's and Gregory the Great's (#519) and rm-13301 to
 # rm-13699 Ambrose's (#523); Pseudo-Dionysius takes rm-13701 to rm-13999, Chrysostom
-# rm-14001 onward, 300 for each of his six volumes: NPNF1-09 rm-14001 to rm-14299. Each
-# open PR allocates only from its own range, so it never fills gaps in the ranges above.
+# rm-14001 onward.
+# 5.6a's blocks in order, Pseudo-Dionysius's (rm-13701 to rm-13999) last; Chrysostom takes
+# rm-14001 onward in his own PR.
+# NPNF1-09's PR allocates only from its own range, 300 of Chrysostom's for each of his six
+# volumes (rm-14001 to rm-14299), so it never continues the blocks above; at merge it
+# joins them.
 IDS = ((14001, 14299),)
 COLLECTION = "church-fathers"
 NOTE_RULE = "common._p_text_without_notes"
@@ -97,6 +101,9 @@ EXCLUDED = {
                             f"author was not a Christian ({R1_AMBROSE}).",
                   T_NOT_CHRISTIAN, None),
     },
+    # Parker's Dionysius: nothing leaves under rule A (Letter XI's later forger, like the
+    # corpus's own writer, is presumed in communion).
+    "dionysius-works.xml": {},
     "npnf208.xml": {
         **{div: ("rule-a",
                  "Rule A: a letter in the name of the emperor Julian, who had abandoned the "
@@ -149,6 +156,15 @@ _DOCTOR_RULE_A = {"applies": True, "communion_start": None, "communion_end": Non
                   "decision": "include"}
 _DOCTOR_212 = ("{} is a Doctor of the Church: limit 2 passes his works whatever their date "
                f"({R1_LEO_GREGORY})")
+R1_DIONYSIUS = R1_ADDENDUM.replace("(Basil)", "(Pseudo-Dionysius)")
+# An unknown author, presumed in communion (Decision log "Unknown authors"), whose corpus
+# is a received work (rule D, as 5.6a's spec records).
+_DIONYSIUS_RULE_A = {"applies": False, "communion_start": None, "communion_end": None,
+                     "work_date": None, "chronology_source": None, "church_acts": [],
+                     "decision": "include",
+                     "decision_basis": "An unknown author writing under the name of "
+                                       "Dionysius the Areopagite, presumed in communion "
+                                       f"(Decision log, Unknown authors; {R1_DIONYSIUS})."}
 _NPNF109_WORKS = ("iv", "v", "vi", "vii", "viii", "ix", "x", "xi", "xii", "xiii", "xiv",
                   "xv", "xvi", "xvii", "xviii", "xix")
 RULE_A = {
@@ -173,6 +189,7 @@ RULE_A = {
     **{key: {**_DOCTOR_RULE_A, "decision_basis": _DOCTOR_212.format("Gregory the Great") + "."}
        for key in ("church-fathers/npnf212/iii.iv", "church-fathers/npnf212/iii.v",
                    "church-fathers/npnf213/ii")},
+    **{f"church-fathers/dionysius-works/{div}": _DIONYSIUS_RULE_A for div in ("i.ii", "i.iii", "i.iv", "iii.ii", "iii.iii")},
     "church-fathers/npnf207/ii": {
         "applies": True, "communion_start": None, "communion_end": None,
         "work_date": "0347-01-01", "chronology_source": f"{QUASTEN}, pp. 404-407",
@@ -284,6 +301,19 @@ JUDGMENTS = {
                          "extracts from his previous writings.",
          "spurious", False),
     ],
+    # Parker holds the works the Areopagite's own; the plan labels them pseudonymous.
+    "church-fathers/dionysius-works/i.ii": [
+        ("i.ii-p1", "THE Treatise on “Divine Names” was written by Dionysius, at the request "
+                    "of Timothy, and at the instigation of Hierotheus", "genuine", True),
+    ],
+    "church-fathers/dionysius-works/i.iv": [
+        ("i.iv-p2", "THESE Letters attest the existence of the writings, and the wisdom "
+                    "spoken among the perfect, in the Apostolic Age.", "genuine", True),
+    ],
+    **{f"church-fathers/dionysius-works/{div}": [
+        ("iii.i.iv-p29", "Yet eccentric critics, on account of the precise theology, c"
+                         "annot believe that the works were written; by a learned Greek,—Chief of the Areopagus—who forsook all to follow Christ", "genuine", True),
+    ] for div in ("iii.ii", "iii.iii")},
     "church-fathers/npnf207/ii": [
         ("ii.iv-p93", "It is doubtful whether this caution proceeded from Cyril himself when "
                       "issuing a written copy of his Lectures, or from some later editor.",
@@ -510,6 +540,10 @@ def lifted(before: registry.WorkRegistry, staged: registry.WorkRegistry,
                                  staged.kept_text, held_texts=staged.held_texts)
 
 
+# Works first published after the volume row's year: Parker's part 2, the Hierarchies (1899).
+FIRST_PUBLISHED = {"dionysius-works.xml#iii.ii": 1899, "dionysius-works.xml#iii.iii": 1899}
+
+
 def rights_rows(documents) -> list[dict]:
     """The inventory with each NPNF volume's row replaced by one row per built work (R6:
     "The ingesting PR splits them into per-work rows"), each a copy of the volume's facts
@@ -520,6 +554,9 @@ def rights_rows(documents) -> list[dict]:
         path = f"church-fathers/{d.metadata['source_file']}"
         built = {"work": d.title, "author": d.author, "document_id": d.id,
                  "planned_for": None, "collection": d.collection}
+        source = d.metadata["source_key"].rsplit("/", 1)[-1]
+        if source in FIRST_PUBLISHED:
+            built["first_published"] = FIRST_PUBLISHED[source]
         mine = next((r for r in rows if r["source_path"] == path and r["document_id"] == d.id),
                     None)
         if mine is not None:

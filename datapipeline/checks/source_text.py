@@ -258,7 +258,8 @@ VOLUME_SCOPE = {"npnf109.xml": ("iv", "v", "vi", "vii", "viii", "ix", "x", "xi",
                 "npnf208.xml": ("vii", "viii", "ix"),
                 "npnf210.xml": ("iv.i", "iv.ii", "iv.iii", "iv.iv", "iv.v", "iv.vi", "iv.vii",
                                 "iv.viii", "v"),
-                "npnf212.xml": ("ii.iv", "ii.v", "iii.iv", "iii.v"), "npnf213.xml": ("ii",)}
+                "npnf212.xml": ("ii.iv", "ii.v", "iii.iv", "iii.v"), "npnf213.xml": ("ii",),
+                "dionysius-works.xml": ("i.ii", "i.iii", "i.iv", "iii.ii", "iii.iii")}
 
 
 def _in_scope(div_id: str | None, scope: tuple[str, ...] | None) -> bool:
@@ -376,7 +377,8 @@ def thml_units(path: str, source_file: str | None = None) -> list[SourceUnit]:
 
 def gutenberg_units(path: str, source_file: str) -> list[SourceUnit]:
     """A Project Gutenberg text (5.6b, `ingest.gutenberg_text`). Body is its paragraphs
-    between the START and END lines, before its notes heading; each note is "note". A
+    between the START and END lines, before its notes heading; each note (and a note
+    printed under its caller's paragraph, `ingest.theologians.NOTES_IN_PLACE`) is "note". A
     paragraph in capitals throughout is "heading"; the edition's front matter and
     contents (`ingest.theologians.TEXT_APPARATUS`) are "apparatus"; a paragraph mostly in
     another language is "withheld". unit_id is the paragraph's number (`p<k>`)."""
@@ -393,10 +395,16 @@ def gutenberg_units(path: str, source_file: str) -> list[SourceUnit]:
     for (k, start), (_, end, _) in sorted(calls.items(), reverse=True):
         texts[k] = texts[k][:start] + texts[k][end:]
     apparatus = theologians.text_apparatus(name, texts)
+    # A note printed under its caller's paragraph (`theologians.NOTES_IN_PLACE`).
+    in_place = (theologians.in_place_notes(texts, apparatus)
+                if name in theologians.NOTES_IN_PLACE else {})
+    for k, n in in_place.items():
+        texts[k - 1] = texts[k - 1].replace(f"[{n}]", "")
     units = []
     for k, text in enumerate(texts):
         letters = [c for c in text if c.isalpha()]
         region = ("apparatus" if k in apparatus
+                  else "note" if k in in_place
                   else "heading" if letters and all(c.isupper() for c in letters)
                   else "withheld" if mostly_foreign(text) else "body")
         units.append(SourceUnit(source_file, f"p{k + 1}", text, region))

@@ -12,17 +12,6 @@
  },
  {
   "collection": "_incoming",
-  "path": "_incoming/church-fathers/dionysius-works.xml",
-  "sha256": "b28456f33db6ca2ffb42efa20200e5b98c4b6ec8b9134a87119c6de051b903d2",
-  "bytes": 731266,
-  "url": "https://ccel.org/ccel/d/dionysius/works.xml",
-  "acquired": "2026-10-05",
-  "hashed_on": "2026-10-05",
-  "role": "vendored-unregistered",
-  "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
- },
- {
-  "collection": "_incoming",
   "path": "_incoming/church-fathers/npnf110.xml",
   "sha256": "e110c98b1f444147bf7baf79e46e56ae6c6a1f0b2983e6fc52f2356fac7f858f",
   "bytes": 3956654,
@@ -93,28 +82,6 @@
   "sha256": "85e585bed01b303e67ddbef64f1be03b0e9b4c638151df3ea1d4a6f5e361f525",
   "bytes": 1160524,
   "url": "https://www.vatican.va/roman_curia/pontifical_councils/justpeace/documents/rc_pc_justpeace_doc_20060526_compendio-dott-soc_en.html",
-  "acquired": "2026-10-05",
-  "hashed_on": "2026-10-05",
-  "role": "vendored-unregistered",
-  "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
- },
- {
-  "collection": "_incoming",
-  "path": "_incoming/roman-curia/directory-on-popular-piety-and-the-liturgy.html",
-  "sha256": "a9d30018f650a6854f3f13d3691a068a6519c2ebdb8d1fc9a2418ad13b90ed38",
-  "bytes": 531807,
-  "url": "https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20020513_vers-direttorio_en.html",
-  "acquired": "2026-10-05",
-  "hashed_on": "2026-10-05",
-  "role": "vendored-unregistered",
-  "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
- },
- {
-  "collection": "_incoming",
-  "path": "_incoming/roman-curia/redemptionis-sacramentum.html",
-  "sha256": "cddb0cf0d28f91ef617cb651e967c0b11faad917fb683d9e637236e2db6fc101",
-  "bytes": 258086,
-  "url": "https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20040423_redemptionis-sacramentum_en.html",
   "acquired": "2026-10-05",
   "hashed_on": "2026-10-05",
   "role": "vendored-unregistered",
@@ -760,54 +727,10 @@
  },
  {
   "collection": "_incoming",
-  "path": "_incoming/theologians/pg52057.txt",
-  "sha256": "6c157eaaae913f11e814d61bc78c303f44644c535456acfdb0fadfa30f5c2b23",
-  "bytes": 222404,
-  "url": "https://www.gutenberg.org/cache/epub/52057/pg52057.txt",
-  "acquired": "2026-10-05",
-  "hashed_on": "2026-10-05",
-  "role": "vendored-unregistered",
-  "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
- },
- {
-  "collection": "_incoming",
-  "path": "_incoming/theologians/pg63084.txt",
-  "sha256": "aa52d050e45fd4fc5423b1282f84d9fc6337b687b86dce0bae85d6349d2dcfeb",
-  "bytes": 270046,
-  "url": "https://www.gutenberg.org/cache/epub/63084/pg63084.txt",
-  "acquired": "2026-10-05",
-  "hashed_on": "2026-10-05",
-  "role": "vendored-unregistered",
-  "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
- },
- {
-  "collection": "_incoming",
-  "path": "_incoming/theologians/pg73661.txt",
-  "sha256": "fbc29076e6f7e291f940c8ce1ba272626847ccb99c7ea5ff83c272f0e0fb979f",
-  "bytes": 132874,
-  "url": "https://www.gutenberg.org/cache/epub/73661/pg73661.txt",
-  "acquired": "2026-10-05",
-  "hashed_on": "2026-10-05",
-  "role": "vendored-unregistered",
-  "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
- },
- {
-  "collection": "_incoming",
   "path": "_incoming/theologians/pg7403.txt",
   "sha256": "d207bb39366ef31ebf1c08078ef048c5af45d0fce8a7c28aa499d9c169645a87",
   "bytes": 636790,
   "url": "https://www.gutenberg.org/cache/epub/7403/pg7403.txt",
-  "acquired": "2026-10-05",
-  "hashed_on": "2026-10-05",
-  "role": "vendored-unregistered",
-  "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
- },
- {
-  "collection": "_incoming",
-  "path": "_incoming/theologians/pg76305.txt",
-  "sha256": "04d66187865db8c5f48d75f1898057d970f16a257df83ec772fc78724467bc0e",
-  "bytes": 163703,
-  "url": "https://www.gutenberg.org/cache/epub/76305/pg76305.txt",
   "acquired": "2026-10-05",
   "hashed_on": "2026-10-05",
   "role": "vendored-unregistered",
@@ -3018,9 +2941,19 @@
  },
  {
   "collection": "church-fathers",
+  "path": "church-fathers/dionysius-works.xml",
+  "sha256": "b28456f33db6ca2ffb42efa20200e5b98c4b6ec8b9134a87119c6de051b903d2",
+  "bytes": 731266,
+  "url": "https://ccel.org/ccel/d/dionysius/works.xml",
+  "acquired": "2026-10-05",
+  "hashed_on": "2026-10-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "church-fathers",
   "path": "church-fathers/manifest.json",
-  "sha256": "91841eec0b39b92fd9b1e62b818af5cdfe3259eeb38d5eb7ab732f96e268c527",
-  "bytes": 4176,
+  "sha256": "59b40c038b7cee9d54e5b50373ba4964f1e38183725122881c44517e5236abd8",
+  "bytes": 4443,
   "url": null,
   "acquired": "unknown-before-2026-11-13",
   "hashed_on": "2026-11-28",
@@ -6206,6 +6139,16 @@
  },
  {
   "collection": "roman-curia",
+  "path": "roman-curia/directory-on-popular-piety-and-the-liturgy.html",
+  "sha256": "a9d30018f650a6854f3f13d3691a068a6519c2ebdb8d1fc9a2418ad13b90ed38",
+  "bytes": 531807,
+  "url": "https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20020513_vers-direttorio_en.html",
+  "acquired": "2026-10-05",
+  "hashed_on": "2026-10-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "roman-curia",
   "path": "roman-curia/doctrinal-commentary-on-the-concluding-formula-of-the-professio-fidei.html",
   "sha256": "26c49650d5e9f02b2742c961760cb28477f2dd489c38c9a3fbcee2ffbddcc02d",
   "bytes": 44757,
@@ -6377,11 +6320,11 @@
  {
   "collection": "roman-curia",
   "path": "roman-curia/manifest.json",
-  "sha256": "7f8d8cc6945ed3b88346d40261676fe72e7f730fcefc46d2ee3cd61b3c61f8a2",
-  "bytes": 31291,
+  "sha256": "06e9a0458af1eea5d9e56438190964d9424962da5d704292331b5e3e7fd654fc",
+  "bytes": 32348,
   "url": null,
-  "acquired": "unknown-before-2026-09-29",
-  "hashed_on": "2026-10-04",
+  "acquired": "2026-11-28",
+  "hashed_on": "2026-11-28",
   "role": "adapter-auxiliary"
  },
  {
@@ -6512,6 +6455,16 @@
   "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_19790517_escatologia_en.html",
   "acquired": "unknown-before-2026-09-29",
   "hashed_on": "2026-10-04",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "roman-curia",
+  "path": "roman-curia/redemptionis-sacramentum.html",
+  "sha256": "cddb0cf0d28f91ef617cb651e967c0b11faad917fb683d9e637236e2db6fc101",
+  "bytes": 258086,
+  "url": "https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20040423_redemptionis-sacramentum_en.html",
+  "acquired": "2026-10-05",
+  "hashed_on": "2026-10-05",
   "role": "adapter-input"
  },
  {
@@ -6977,10 +6930,50 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/pg52057.txt",
+  "sha256": "6c157eaaae913f11e814d61bc78c303f44644c535456acfdb0fadfa30f5c2b23",
+  "bytes": 222404,
+  "url": "https://www.gutenberg.org/cache/epub/52057/pg52057.txt",
+  "acquired": "2026-10-05",
+  "hashed_on": "2026-10-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/pg63084.txt",
+  "sha256": "aa52d050e45fd4fc5423b1282f84d9fc6337b687b86dce0bae85d6349d2dcfeb",
+  "bytes": 270046,
+  "url": "https://www.gutenberg.org/cache/epub/63084/pg63084.txt",
+  "acquired": "2026-10-05",
+  "hashed_on": "2026-10-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/pg72411.txt",
   "sha256": "18684ebb448fe34ec152f2a0645c1d8bd85cd0d1b2281929467833036e74352f",
   "bytes": 1232145,
   "url": "https://www.gutenberg.org/cache/epub/72411/pg72411.txt",
+  "acquired": "2026-10-05",
+  "hashed_on": "2026-10-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/pg73661.txt",
+  "sha256": "fbc29076e6f7e291f940c8ce1ba272626847ccb99c7ea5ff83c272f0e0fb979f",
+  "bytes": 132874,
+  "url": "https://www.gutenberg.org/cache/epub/73661/pg73661.txt",
+  "acquired": "2026-10-05",
+  "hashed_on": "2026-10-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/pg76305.txt",
+  "sha256": "04d66187865db8c5f48d75f1898057d970f16a257df83ec772fc78724467bc0e",
+  "bytes": 163703,
+  "url": "https://www.gutenberg.org/cache/epub/76305/pg76305.txt",
   "acquired": "2026-10-05",
   "hashed_on": "2026-10-05",
   "role": "adapter-input"

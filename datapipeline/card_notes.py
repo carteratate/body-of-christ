@@ -151,6 +151,11 @@ PASSAGE_NOTES: dict[str, Note | None] = {
         "authorship", "The request for Saint Sixtus's relics and its grant, in this passage, "
                       "may be a later addition: Bede's copy and the Lucca manuscript lack "
                       "them."),
+    # The Compendium's answers on CCC text revised after 2005 (`catechism_compendium.
+    # SUPERSEDED`; Carter, 29 Nov 2026).
+    "Written before the 2018 revision of CCC 2267; for current teaching see CCC 2267.":
+        caution("authority", "Written before the 2018 revision of CCC 2267; for current "
+                             "teaching see CCC 2267."),
     # 5.6a: Basil's Letter 125, whose Greek creed is cut under rule E.
     "The Creed of Nicaea, which this letter quotes in full, is omitted: the translator left "
     "it in Greek.": caution(
@@ -225,6 +230,11 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
     "edition.": (
         overview("Fragments left at his death in 1662, in the order and numbering of Léon "
                  "Brunschvicg's edition."),),
+    # 5.6b's Abandonment (`ingest.theologians.ABANDONMENT_NOTE`).
+    "In Henri Ramière's revised edition, which arranged the treatise into books and "
+    "chapters and gave them their titles.": (
+        overview("In Henri Ramière's revised edition, which arranged the treatise into "
+                 "books and chapters and gave them their titles."),),
     # 5.6b's Autobiography of St. Ignatius (`ingest.theologians.IGNATIUS_NOTE`).
     "Ignatius dictated it to Luis Gonçalves da Câmara, whose preface opens it.": (
         overview("Ignatius dictated it to Luis Gonçalves da Câmara, whose preface opens "
@@ -306,6 +316,14 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
                       "disputed; the Benedictine editors defend it."),),
     "Not by Gregory: an imitation of his style, judged spurious.": (
         caution("authorship", "An imitation of Gregory's style, judged spurious."),),
+    # 5.6a: Pseudo-Dionysius (the header names the pseudonym).
+    "Written about 500 under the name of Dionysius the Areopagite, the Athenian Paul "
+    "converted (Acts 17:34).": (caution(
+        "authorship", "Written about 500 under the name of Dionysius the Areopagite, the "
+                      "Athenian Paul converted (Acts 17:34)."),),
+    "A later forgery modelled on Letter VII, outside the corpus the other letters belong "
+    "to.": (caution("authorship", "A later forgery modelled on Letter VII, outside the corpus "
+                                  "the other letters belong to."),),
     "A later addition to Basil's letter to Ambrose.": (
         caution("authorship", "A later addition to Basil's letter to Ambrose."),),
     "Not by Basil. The Second Council of Nicaea (787) quoted it as his.": (
@@ -470,6 +488,8 @@ WRITTEN_IN_ENGLISH = frozenset({
     "95f2b6c0-0997-5555-8ba3-86dde970c3bc",   # The Idea of a University
     "055dab6a-725c-5a3a-96b1-474ff9a1bc52",   # An Essay in Aid of a Grammar of Assent
     "c4fc1ed4-6b5f-58c0-9f28-65666c45084e",   # The Everlasting Man
+    "3cb6177d-715c-5c20-ba08-327bd8f9125f",   # St. Francis of Assisi
+    "aa025880-d498-584b-9a94-3dcc53266306",   # The Catholic Church and Conversion
 })
 
 
@@ -522,9 +542,10 @@ def document_entries(document: Document, work_id: str | None) -> list[dict]:
     """The document's `card_notes`: its own notes, then each work's, in stored order."""
     entries = []
     for field in ("attribution_note", "notes"):
-        # A work that clears the field ("", 3.2: the Muratorian Fragment's notes) is not
-        # covered by the document's note: the entry leaves its passages out.
-        cleared = tuple(w.work_key for w in document.works if getattr(w, field) == "")
+        # A work that clears the field ("", 3.2: the Muratorian Fragment's notes) or sets
+        # its own (5.6a: Letter XI of Dionysius, a later forgery) is not covered by the
+        # document's note: the entry leaves its passages out.
+        cleared = tuple(w.work_key for w in document.works if getattr(w, field) is not None)
         entries += [n.entry(except_work_keys=cleared)
                     for n in fact_notes(getattr(document, field))]
     entries += [n.entry() for n in DOCUMENT_NOTES.get(work_id or "", ())]
