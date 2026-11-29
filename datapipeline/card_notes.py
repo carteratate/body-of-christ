@@ -447,6 +447,9 @@ _TRANSLATIONS = {
     # The Catena Aurea's Oxford translation names no single translator (5.6b; R6).
     "Oxford translation, edited by John Henry Newman (1842)":
         "Oxford translation, edited by John Henry Newman (1842)",
+    # The Statues' Oxford translation names no translator in NPNF1-09 (5.6a).
+    "Oxford translation, revised by W. R. W. Stephens (1889)":
+        "Oxford translation, revised by W. R. W. Stephens (1889)",
     # The Cloud's and Hilton's texts are edited Middle English, not translations (5.6b).
     "Edited by Evelyn Underhill (1922)": "Edited by Evelyn Underhill (1922)",
     "Edited by Serenus Cressy (1659)": "Edited by Serenus Cressy (1659)",

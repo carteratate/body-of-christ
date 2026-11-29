@@ -186,7 +186,23 @@
    "a6627b58-1917-5f58-ab91-8054f951ff9b",
    "b7c98b46-5298-5307-9324-c8b2d9802b6b",
    "e7750a2a-ddc8-53f5-9a88-c34ba73acd90",
-   "fd809b86-2e8b-585d-943f-9a2f389eb28e"
+   "fd809b86-2e8b-585d-943f-9a2f389eb28e",
+   "e036fcbf-a2ef-55cc-81d2-9774cce3e07c",
+   "9183de34-3f09-565f-bfc8-8e6109e0f1e5",
+   "bd1f4fa9-4c3f-5060-bf99-aecd318faeaf",
+   "e167c39e-cf5c-5029-aba4-a8e56c5a00b6",
+   "b754a44b-c0ee-52aa-8253-2277a0594f0a",
+   "1af70a8d-7014-5bff-833c-0c5c2e0421e7",
+   "29a7986e-a029-5564-82db-073de41e386e",
+   "b977c6c4-8488-5eae-9764-a352d349e7d8",
+   "38aaccbb-b742-5e87-9b0f-717540f36af1",
+   "f0b12f0b-a684-59f2-a5d5-b04e3791ec81",
+   "06695370-e1f2-52e3-b98a-ba69e59d8a99",
+   "dd9983d0-9a71-565c-b716-5f9da9b8363d",
+   "f858b0f8-316a-5ed0-81b0-cf01acf27863",
+   "44c82ac9-02be-5328-83eb-c107c7e45100",
+   "c804d079-57e3-5cbc-88a0-87d11127ab89",
+   "1e8b5295-89c3-5522-977d-2d695f799c35"
   ],
   "authors": {
    "councils": [
@@ -420,6 +436,12 @@
     {
      "text": "Gregory to John, Bishop of the Corinthians",
      "reason": "Gregory's salutation, the letter's opening line"
+    }
+   ],
+   "e036fcbf-a2ef-55cc-81d2-9774cce3e07c": [
+    {
+     "text": "10. Basil: And now, art thou free from toils? hast thou no cares while thou livest by thyself?",
+     "reason": "a line of the dialogue (Basil speaking), ending in a question mark"
     }
    ]
   }

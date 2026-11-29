@@ -251,7 +251,9 @@ def excluded_divs(path: str = REMOVALS_PATH) -> frozenset[tuple[str, str]]:
 # them is not part of any built work (NPNF2-04's other works wait for 5.6a; an NPNF volume
 # 5.6a adds has title pages, prolegomena and indexes around its works), so it is not read.
 # The adapter names the same divs (`ingest.church_fathers.VOLUME_WORKS` and `NPNF_WORKS`).
-VOLUME_SCOPE = {"npnf204.xml": ("vii.ii",), "npnf207.xml": ("ii", "iii", "iv"),
+VOLUME_SCOPE = {"npnf109.xml": ("iv", "v", "vi", "vii", "viii", "ix", "x", "xi", "xii", "xiii",
+                                "xiv", "xv", "xvi", "xvii", "xviii", "xix"),
+                "npnf204.xml": ("vii.ii",), "npnf207.xml": ("ii", "iii", "iv"),
                 "npnf208.xml": ("vii", "viii", "ix"),
                 "npnf210.xml": ("iv.i", "iv.ii", "iv.iii", "iv.iv", "iv.v", "iv.vi", "iv.vii",
                                 "iv.viii", "v"),

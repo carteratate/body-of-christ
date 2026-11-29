@@ -53,8 +53,9 @@ ITEM = "5.6a"
 # (Carter, 26 Nov 2026; rm-12001 to rm-12999 are 5.4's and 5.6c's). Within the second
 # block, rm-13001 to rm-13299 are Leo's and Gregory the Great's (#519) and rm-13301 to
 # rm-13699 Ambrose's (#523); Pseudo-Dionysius takes rm-13701 to rm-13999, Chrysostom
-# rm-14001 onward.
-IDS = ((11501, 11999), (13001, 13299), (13301, 13699))
+# rm-14001 onward, 300 for each of his six volumes: NPNF1-09 rm-14001 to rm-14299. Each
+# open PR allocates only from its own range, so it never fills gaps in the ranges above.
+IDS = ((14001, 14299),)
 COLLECTION = "church-fathers"
 NOTE_RULE = "common._p_text_without_notes"
 NOTE_DETAIL = ("Translator and editor footnotes (ThML <note>) printed inline in the passages; "
@@ -79,8 +80,12 @@ T_EUTYCHES = ("Removed because the Church condemned Eutyches by name, and TheoCo
 CONSTANTINOPLE_II = {"issuer": "Second Council of Constantinople", "date": "0553-06-02",
                      "act": "anathema 11", "citation": "https://www.newadvent.org/fathers/3812.htm"}
 R1_LEO_GREGORY = R1_ADDENDUM.replace("(Basil)", "(Leo and Gregory the Great)")
+R1_CHRYSOSTOM = R1_ADDENDUM.replace("(Basil)", "(Chrysostom, NPNF1-09)")
 # The letters 5.6a takes out, by div: (reason, detail, tombstone, Church act).
 EXCLUDED = {
+    # NPNF1-09: Chrysostom is a Doctor, and the one other writer, Pope Innocent I, wrote
+    # in communion.
+    "npnf109.xml": {},
     # NPNF2-07: Cyril and Gregory of Nazianzus are Doctors, and the volume prints no
     # letter by another writer.
     "npnf207.xml": {},
@@ -144,7 +149,17 @@ _DOCTOR_RULE_A = {"applies": True, "communion_start": None, "communion_end": Non
                   "decision": "include"}
 _DOCTOR_212 = ("{} is a Doctor of the Church: limit 2 passes his works whatever their date "
                f"({R1_LEO_GREGORY})")
+_NPNF109_WORKS = ("iv", "v", "vi", "vii", "viii", "ix", "x", "xi", "xii", "xiii", "xiv",
+                  "xv", "xvi", "xvii", "xviii", "xix")
 RULE_A = {
+    **{f"church-fathers/npnf109/{div}": {
+        **_DOCTOR_RULE_A,
+        "decision_basis": "John Chrysostom is a Doctor of the Church: limit 2 passes his "
+                          "works whatever their date"
+                          + (". The correspondence also keeps two letters of Pope Innocent "
+                             "I, in communion when he wrote them" if div == "xviii" else "")
+                          + f" ({R1_CHRYSOSTOM})."}
+       for div in _NPNF109_WORKS},
     **{f"church-fathers/npnf210/{div}": _DOCTOR_210
        for div in ("iv.i", "iv.ii", "iv.iii", "iv.iv", "iv.v", "iv.vi", "iv.vii", "iv.viii",
                    "v")},

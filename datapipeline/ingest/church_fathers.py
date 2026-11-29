@@ -32,7 +32,8 @@ from ingest.editorial import (PLAIN_CALLERS, RULE_LINE, Editor, Removed, _cut_br
                                _record, span_sha1, strip_editorial_lines)
 from ingest.editorial_keep import QuoteEdit, kept_quotes
 from ingest import stromata_chadwick
-from ingest.thml_doc import ChapterPlan, _chapter_label, _clip, distinct_titles, make_doc
+from ingest.thml_doc import (LABEL_MAX_CHARS, ChapterPlan, _chapter_label, _clip,
+                             distinct_titles, make_doc)
 
 _SRC_DIR = os.path.join(os.path.dirname(os.path.dirname(__file__)), "sources", "church-fathers")
 _SINGLE_AUTHOR = {"confessions.xml": "Augustine"}
@@ -83,6 +84,15 @@ class NpnfWork:
     # Mystagogical Lectures, whose authorship is disputed apart from the rest).
     groups: tuple = ()
 
+
+# NPNF1-09's editors' divs inside its works: each title page and introduction, and the
+# Benedictine preface to the Homilies on the Statues.
+_NPNF109_SKIP = frozenset({
+    *(f"{div}.i" for div in ("iv", "v", "vi", "vii", "viii", "ix", "x", "xi", "xii", "xiii",
+                             "xiv", "xv", "xvi", "xvii", "xviii", "xix")),
+    *(f"{div}.ii" for div in ("iv", "v", "vi", "vii", "viii", "x", "xv", "xvi", "xvii",
+                              "xviii")),
+    "xix.ii"})
 
 # Basil's letters that NPNF2-08 summarizes in brackets instead of translating ("[A short
 # letter of introduction.]") or prints by their title line alone (Letters 166 and 323 to
@@ -175,6 +185,34 @@ NPNF_WORKS = {
         NpnfWork("ii", "Gregory the Great", "Register of Letters, Books IX to XIV",
                  skip=_NPNF213_SKIP, letters=True, style="register"),
     ),
+    # NPNF1-09: each work is a div1 whose first div2 is its title page and, mostly, the
+    # next its translator's introduction (`_NPNF109_SKIP`); Schaff's prolegomena, the
+    # Benedictine preface to the Statues and the indexes are not read. Titles are the
+    # volume's, tidied (CCEL's "Matt. xxvi. 19" for verse 39 is left out of the title).
+    "npnf109.xml": tuple(
+        NpnfWork(div, "John Chrysostom", title, skip=_NPNF109_SKIP, style="chrysostom",
+                 letters=div in ("xvii", "xviii"), works=div in ("vii", "ix", "x", "xv", "xix"))
+        for div, title in (
+            ("iv", "Treatise Concerning the Christian Priesthood"),
+            ("v", "An Exhortation to Theodore After His Fall"),
+            ("vi", "Letter to a Young Widow"),
+            ("vii", "Homilies on S. Ignatius and S. Babylas"),
+            ("viii", "Homily Concerning Lowliness of Mind"),
+            ("ix", "Instructions to Catechumens"),
+            ("x", "Three Homilies Concerning the Power of Demons"),
+            ("xi", "Homily on the Passage \u201cFather, If It Be Possible, Let This Cup Pass "
+                   "from Me,\u201d and Against Marcionists and Manich\u00e6ans"),
+            ("xii", "Homily on the Paralytic Let Down Through the Roof, and Concerning the "
+                    "Equality of the Divine Father and the Son"),
+            ("xiii", "Homily to Those Who Had Not Attended the Assembly"),
+            ("xiv", "Homily Against Publishing the Errors of the Brethren, and Uttering "
+                    "Imprecations upon Enemies"),
+            ("xv", "Two Homilies on Eutropius"),
+            ("xvi", "A Treatise to Prove that No One Can Harm the Man Who Does Not Injure "
+                    "Himself"),
+            ("xvii", "Letters to Olympias"),
+            ("xviii", "Correspondence with Innocent, Bishop of Rome"),
+            ("xix", "The Homilies on the Statues to the People of Antioch"))),
 }
 # A letter part of which is another writer's, cut into a work of its own at the paragraph
 # that opens that part, by (file, letter div): (first paragraph id, the part's label).
@@ -193,6 +231,8 @@ _PART_HEADINGS = {"iii.v.ii.xxii-p8": 2}
 # Basil."). 3.2's labels (`attributions`) add the rest.
 _NPNF_SENDERS = {
     ("npnf208.xml", "ix.clxxxviii"): "Antipater",
+    # NPNF1-09: Innocent I's two letters in the correspondence with Chrysostom.
+    ("npnf109.xml", "xviii.v"): "Innocent I", ("npnf109.xml", "xviii.vi"): "Innocent I",
     # NPNF2-12: the letters to Leo his collection keeps, and two to Gregory in his Register.
     **{("npnf212.xml", div): sender for div, sender in (
         ("ii.iv.xxi", "Eutyches"), ("ii.iv.xxii", "Flavian of Constantinople"),
@@ -1088,9 +1128,61 @@ def _register_head(filename, elem, parent_map=None) -> _Head:
                  headings=headings)
 
 
+# NPNF1-09 (Chrysostom): over each chapter the work's running title (c29), rule lines
+# (c33) and the printed number or title line (c32, with c40 continuing an address); the
+# label says them, from the div's title. The line under them (c35, c38) is the homily's
+# transmitted title, the label's title when it fits (else kept, marked), unless it is a
+# salutation, which stays as text. Over the Homilies on the Statues those lines are the
+# Benedictine editors' arguments ("This Homily is intended to shew…", "The Argument."),
+# and go (rule G), as does Stephens's note over the letter to the presbyters of Antioch.
+_CHRYSOSTOM_LINE_CLASSES = frozenset({"c29", "c32", "c33", "c40", "c50"})
+_CHRYSOSTOM_TITLE_CLASSES = frozenset({"c35", "c38"})
+_CHRYSOSTOM_NOTES = frozenset({"xvii.viii-p1"})
+_CHRYSOSTOM_NUMBER = re.compile(r"^(Book|Letter|Homily) ([IVXLC]+)\.?\s*(.*)$")
+
+
+def _chrysostom_head(filename, elem, parent_map=None) -> _Head:
+    blocks = [b for b in direct_blocks(elem) if _text(b)]
+    start = next((k for k, b in enumerate(blocks) if b.get("class") in ("c9", "c10")
+                  and b.get("id") not in _CHRYSOSTOM_NOTES), None)
+    if start is None:
+        raise ValueError(f"{elem.get('id')}: no text")
+    arguments = (elem.get("id") or "").startswith("xix.")
+    lines, notes, subtitle = [], [], None
+    for b in blocks[:start]:
+        if b.get("id") in _CHRYSOSTOM_NOTES:
+            notes.append(b)
+        elif b.get("class") in _CHRYSOSTOM_LINE_CLASSES:
+            (notes if arguments and b.get("class") == "c40" else lines).append(b)
+        elif b.get("class") in _CHRYSOSTOM_TITLE_CLASSES:
+            if arguments:
+                notes.append(b)
+            elif "greeting" not in _text(b).lower() and subtitle is None:
+                subtitle = b
+        else:
+            raise ValueError(f"{elem.get('id')}: an unread head line {_text(b)[:60]!r}")
+    title = _attr_title(elem)
+    m = _CHRYSOSTOM_NUMBER.match(title)
+    # An unnumbered piece (a letter to Olympias, the Eulogy of Ignatius) is named by its
+    # title, which then serves as its number: the work's title and the label.
+    number, title = (f"{m.group(1)} {m.group(2)}", m.group(3).rstrip(" .")) if m \
+        else (title, "")
+    if arguments:
+        return _Head(number, "", lines, notes)
+    if subtitle is not None:
+        printed = _text(subtitle).rstrip(" .")
+        if len(printed) <= LABEL_MAX_CHARS:
+            # The transmitted title is the label's title; an unnumbered piece's div title
+            # says the same again, so it is not the number.
+            return _Head(number if m else None, printed, lines + [subtitle], notes)
+        return _Head(number, title, lines, notes, headings=[(subtitle, 2)])
+    return _Head(number, title, lines, notes)
+
+
 _HEADS = {"basil": _basil_head, "lectures": _lecture_head, "orations": _oration_head,
           "letters207": _letter207_head, "ambrose": _ambrose_head, "leo": _leo_head,
-          "pastoral": _pastoral_head, "register": _register_head}
+          "pastoral": _pastoral_head, "register": _register_head,
+          "chrysostom": _chrysostom_head}
 
 
 def _letter_part(filename, letter, parent_map):
@@ -1135,9 +1227,11 @@ def _npnf_document(filename, w: NpnfWork, work, parent_map):
         if w.works:
             works.append(Work(work_key=elem.get("id"), ordinal=len(works) + 1,
                               title=head.number, author=w.author))
+            # A piece with no title of its own (the Homilies on the Statues) is labelled
+            # by its number alone.
             chapters.append((None, elem, ChapterPlan(
-                label=title, work_key=elem.get("id"), work_label=head.number,
-                headings=marks)))
+                label=title or head.number, work_key=elem.get("id"),
+                work_label=head.number if title else None, headings=marks)))
             continue
         if not w.letters:
             label = f"{head.number}. {title}" if head.number and title \

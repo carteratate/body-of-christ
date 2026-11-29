@@ -410,6 +410,30 @@ Quasten's Latin volume is read in its Spanish edition (*Patrología* III, BAC 19
 | De excessu fratris | p. 202 | 378 |
 | Sermo contra Auxentium, letters | p. 204 | 386; of the 91 letters only Ep. 23 is held not genuine, and NPNF2-10 does not print it |
 
+## Addendum (5.6a, 28 Nov 2026): Chrysostom (NPNF1-09)
+
+Quasten's volume on the Greek Fathers after Nicaea is read in its Spanish edition (*Patrología* II, BAC 1978; archive.org `QUASTENPatrologaII`, full text), chapter "San Juan Crisóstomo", pp. 470-525.
+
+**Rule A.** John Chrysostom (Doctor, 1568) passes by limit 2. The one other writer the volume prints, Pope Innocent I (two letters in the correspondence with Rome), wrote in communion and stays, credited to him.
+
+**Rule H.** Every work the volume prints is Chrysostom's, genuine:
+
+| Work | Quasten (Spanish II) | Date given |
+|---|---|---|
+| De sacerdotio | pp. 509-511 | none in the work; Socrates puts it in his diaconate (381 to 386), and Jerome had read it by 392 |
+| Paraeneses ad Theodorum lapsum | p. 515 | "while he was still an anchorite"; no year |
+| Ad viduam iuniorem | p. 515 | about 380 |
+| Panegyrics of Ignatius and Babylas | p. 507 | none |
+| Catecheses ad illuminandos | p. 502 | probably Lent 388 |
+| De statuis | p. 507 | 387 |
+| In Eutropium, two homilies | p. 509 | 399 |
+| Quod nemo laeditur nisi a se ipso | p. 519 | 405 or 406, in his second exile |
+| Letters to Olympias; to Innocent | p. 522 | from exile (404 to 407); the first to Innocent after Easter 404, the second late 406 |
+
+The three homilies on the power of demons, *Concerning Lowliness of Mind* and the single homilies on the paralytic, to those absent from the assembly and against publishing the errors of the brethren are not dated by Quasten, and none is doubted.
+
+Quasten's list of spurious writings (p. 523) reports Holl's proof that *In paralyticum in die mediae Pentecostes* (PG 61,777-782) is Amphilochius of Iconium's and that *In illud: Pater si possibile est* (PG 61,751-756) is compiled from one of his homilies, and gives Stephens's NPNF1-09 translations as their English. The volume's two homilies are not those. Its "Father if it be possible" homily is the one printed with the subtitle "and against Marcionists and Manichæans; also, that we ought not to rush into danger", and its paralytic is the one "let down through the roof: and concerning the equality of the divine Father and the Son", where Holl's is a homily for mid-Pentecost. Quasten names neither of the volume's homilies as doubtful, so both stay genuine. (The PG columns of the volume's two were not checked: NPNF1-09 does not print them.)
+
 ## Files
 
 - `datapipeline/registry/rule_a_R1.json`: 216 entries, as described above, and 16 more for Cyprian's correspondents since 3.1 (232).
