@@ -803,6 +803,8 @@ def test_npnf109_builds_chrysostoms_works(npnf109):
     assert {d.author for d in npnf109.values()} == {"John Chrysostom"}
     labels = list(dict.fromkeys(p.chapter_label for p in npnf109["iv"].passages))
     assert labels == [f"Book {n}" for n in ("I", "II", "III", "IV", "V", "VI")]
+    # The letters to Olympias, four printed "To Olympias", are told apart by their place.
+    assert [w.title for w in npnf109["xvii"].works] == [f"Letter {n}" for n in range(1, 7)]
     # Innocent I's two letters are his.
     assert [w.author for w in npnf109["xviii"].works] == [
         "John Chrysostom", "John Chrysostom", "Innocent I", "Innocent I"]

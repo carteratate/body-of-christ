@@ -1207,6 +1207,7 @@ def _dionysius_head(filename, elem, parent_map=None) -> _Head:
 _CHRYSOSTOM_LINE_CLASSES = frozenset({"c29", "c32", "c33", "c40", "c50"})
 _CHRYSOSTOM_TITLE_CLASSES = frozenset({"c35", "c38"})
 _CHRYSOSTOM_NOTES = frozenset({"xvii.viii-p1"})
+_CHRYSOSTOM_COUNTED = frozenset({"xvii"})          # the letters to Olympias
 # Salutations the volume prints in its head style (c32, small capitals): the letters'
 # own words, so they stay as text (Decision log "Editors' chapter titles in passage
 # text" moves only editors' titles), in the case the small capitals stand for.
@@ -1245,10 +1246,17 @@ def _chrysostom_head(filename, elem, parent_map=None) -> _Head:
             raise ValueError(f"{elem.get('id')}: an unread head line {_text(b)[:60]!r}")
     title = _attr_title(elem)
     m = _CHRYSOSTOM_NUMBER.match(title)
-    # An unnumbered piece (a letter to Olympias, the Eulogy of Ignatius) is named by its
-    # title, which then serves as its number: the work's title and the label.
-    number, title = (f"{m.group(1)} {m.group(2)}", m.group(3).rstrip(" .")) if m \
-        else (title, "")
+    # An unnumbered piece (the Eulogy of Ignatius) is named by its title, which then
+    # serves as its number: the work's title and the label. The letters to Olympias,
+    # four of them printed "To Olympias", are numbered by their place in the volume's
+    # selection, in arabic so as not to pass for an edition's numbers.
+    if m is None and (elem.get("id") or "").split(".")[0] in _CHRYSOSTOM_COUNTED:
+        siblings = [c for c in parent_map[elem] if c.get("id") and c.tag.startswith("div")
+                    and c.get("id") not in _NPNF109_SKIP]
+        number, title = f"Letter {siblings.index(elem) + 1}", title
+    else:
+        number, title = (f"{m.group(1)} {m.group(2)}", m.group(3).rstrip(" .")) if m \
+            else (title, "")
     if arguments:
         return _Head(number, "", lines, notes)
     if subtitle is not None:

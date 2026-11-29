@@ -426,7 +426,7 @@ Quasten's volume on the Greek Fathers after Nicaea is read in its Spanish editio
 
 **Rule A.** John Chrysostom (Doctor, 1568) passes by limit 2. The one other writer the volume prints, Pope Innocent I (two letters in the correspondence with Rome), wrote in communion and stays, credited to him.
 
-**Rule H.** Every work the volume prints is Chrysostom's, genuine:
+**Rule H.** Every work the volume prints under Chrysostom's name is his, genuine (Innocent I's two letters are credited to Innocent):
 
 | Work | Quasten (Spanish II) | Date given |
 |---|---|---|
