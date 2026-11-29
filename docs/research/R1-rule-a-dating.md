@@ -432,12 +432,12 @@ Quasten's volume on the Greek Fathers after Nicaea is read in its Spanish editio
 |---|---|---|
 | De sacerdotio | pp. 509-511 | none in the work; Socrates puts it in his diaconate (381 to 386), and Jerome had read it by 392 |
 | Paraeneses ad Theodorum lapsum | p. 515 | "while he was still an anchorite"; no year |
-| Ad viduam iuniorem | p. 515 | about 380 |
+| Ad viduam iuniorem | p. 516 | about 380 |
 | Panegyrics of Ignatius and Babylas | p. 507 | none |
 | Catecheses ad illuminandos | p. 502 | probably Lent 388 |
-| De statuis | p. 507 | 387 |
+| De statuis | p. 508 | 387 |
 | In Eutropium, two homilies | p. 509 | 399 |
-| Quod nemo laeditur nisi a se ipso | p. 519 | 405 or 406, in his second exile |
+| Quod nemo laeditur nisi a se ipso | p. 520 | 405 or 406, in his second exile |
 | Letters to Olympias; to Innocent | p. 522 | from exile (404 to 407); the first to Innocent after Easter 404, the second late 406 |
 
 The three homilies on the power of demons, *Concerning Lowliness of Mind* and the single homilies on the paralytic, to those absent from the assembly and against publishing the errors of the brethren are not dated by Quasten, and none is doubted.

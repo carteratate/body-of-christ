@@ -179,13 +179,13 @@ FATHERS_DATES = {
     # Theodore (only "while he was still an anchorite") nor the single homilies.
     _CF + "npnf109/iv": (381, "between 381 and 386",
                          "II (Spanish), John Chrysostom, p. 511"),
-    _CF + "npnf109/vi": (380, "c. 380", "II (Spanish), John Chrysostom, p. 515"),
+    _CF + "npnf109/vi": (380, "c. 380", "II (Spanish), John Chrysostom, p. 516"),
     _CF + "npnf109/ix": (388, "c. 388", "II (Spanish), John Chrysostom, p. 502"),
     _CF + "npnf109/xv": (399, "399", "II (Spanish), John Chrysostom, p. 509"),
-    _CF + "npnf109/xvi": (405, "405 or 406", "II (Spanish), John Chrysostom, p. 519"),
+    _CF + "npnf109/xvi": (405, "405 or 406", "II (Spanish), John Chrysostom, p. 520"),
     _CF + "npnf109/xvii": (404, "404 to 407", "II (Spanish), John Chrysostom, p. 522"),
     _CF + "npnf109/xviii": (404, "404 to 406", "II (Spanish), John Chrysostom, p. 522"),
-    _CF + "npnf109/xix": (387, "387", "II (Spanish), John Chrysostom, p. 507"),
+    _CF + "npnf109/xix": (387, "387", "II (Spanish), John Chrysostom, p. 508"),
 }
 # Works inside a container, by (work_id, work_key), as FATHERS_DATES.
 FATHERS_WORK_DATES = {
