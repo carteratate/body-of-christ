@@ -12,7 +12,7 @@ import rights_inventory as R
 ENTRIES = R.load()
 # md5 of the sorted document IDs of a master build, joined with commas: the 421 live
 # documents as of 0.2. A PR that changes the published document set updates it on purpose.
-LIVE_DOCUMENT_IDS_MD5 = "0dcab2bb9a8f817dbb0477bcc50bd6ab"   # 547: 5.3b adds the Roman Curia's two liturgical norms to batch 5's 545
+LIVE_DOCUMENT_IDS_MD5 = "93068ffe9b679aaa8f3ac2c5cddf6257"   # 552: 5.6a's Pseudo-Dionysius (5) with 5.3b's two liturgical norms (547)
 
 
 def test_every_entry_has_required_fields_and_known_status():

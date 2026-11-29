@@ -3104,5 +3104,36 @@
   "div": "ii.ix.vii",
   "title": "To Lupo, Abbot.",
   "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "dionysius-works.xml",
+  "div": "i.ii",
+  "title": "On Divine Names",
+  "item": "5.6a",
+  "own_text": true
+ },
+ {
+  "collection": "church-fathers",
+  "file": "dionysius-works.xml",
+  "div": "i.ii.xiv",
+  "title": "Note",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "dionysius-works.xml",
+  "div": "i.iii",
+  "title": "Mystic Theology",
+  "item": "5.6a",
+  "own_text": true
+ },
+ {
+  "collection": "church-fathers",
+  "file": "dionysius-works.xml",
+  "div": "i.iv",
+  "title": "Letters",
+  "item": "5.6a",
+  "own_text": true
  }
 ]

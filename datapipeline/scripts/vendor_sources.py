@@ -80,6 +80,8 @@ CHURCH_FATHERS = [
      "file": "npnf212.xml", "title": "NPNF2-12: Leo the Great, Gregory the Great"},
     {"url": "https://ccel.org/ccel/s/schaff/npnf213.xml",
      "file": "npnf213.xml", "title": "NPNF2-13: Gregory the Great (II), Ephraim Syrus, Aphrahat"},
+    {"url": "https://ccel.org/ccel/d/dionysius/works.xml",
+     "file": "dionysius-works.xml", "title": "The Works of Dionysius the Areopagite (Parker)"},
     {"url": "https://ccel.org/ccel/s/schaff/npnf103.xml",
      "file": "on-the-holy-trinity.xml", "title": "NPNF1-03: On the Holy Trinity"},
     {"url": "https://ccel.org/ccel/s/schaff/anf02.xml",
