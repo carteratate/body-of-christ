@@ -109,6 +109,23 @@ def test_sections_run_across_passages_and_headings_become_labels():
     assert R.label(["PART I", "THE CREED"]) is None
 
 
+def test_a_listed_sub_heading_over_a_heading_run_opens_that_section():
+    sections = R._sections(_text(
+        (["1"], "ZEAL\n\nThe pastor.\n\nMeaning of the Word “Amen”\n\nFIRST EXPLANATION\n\nThe word."),
+    )["passages"])
+    assert [(s.headings, s.paragraphs) for s in sections] == [
+        (["ZEAL"], ["The pastor."]),
+        (["FIRST EXPLANATION"], ["Meaning of the Word “Amen”", "The word."])]
+
+
+def test_a_sub_heading_kept_in_the_text_is_kept_only_where_listed():
+    text = "ZEAL\n\nThe pastor.\n\n“Our”\n\nWhen we invoke."
+    kept = R._sections(_text(*[(["1"], "ZEAL\n\nx.")] * 460, (["508"], text))["passages"])
+    assert kept[-1].paragraphs == ["The pastor.", "“Our”", "When we invoke."]
+    elsewhere = R._sections(_text((["1"], text))["passages"])
+    assert [s.headings for s in elsewhere] == [["ZEAL"], ["“Our”"]]
+
+
 def test_a_long_section_is_cut_at_paragraphs():
     para = "x " * 1000
     pieces = R._pieces([para.strip(), para.strip(), "short."])
@@ -158,7 +175,9 @@ def test_every_commandment_and_petition_names_its_words(document):
 def test_no_note_or_heading_text_reaches_a_passage(document):
     for p in document.passages:
         assert not re.search(r"Summa Theol|[®™©]", p.content), p.anchor
-        assert not any(roman_catechism_heading(q) for q in p.content.split("\n\n")), p.anchor
+        marked = {p.content[h["at"]:h["end"]] for h in (p.metadata or {}).get("headings", [])}
+        assert not any(roman_catechism_heading(q) for q in p.content.split("\n\n")
+                       if q not in marked), p.anchor
 
 
 @needs_text
@@ -185,3 +204,17 @@ def test_no_heading_runs_onto_a_paragraph_or_breaks_into_a_label(document):
               and re.match(r"(?:Due|Through|Because|Also|And|Of)\b",
                            p.unit_label)]
     assert broken == []
+
+
+@needs_text
+def test_our_and_the_meaning_of_amen_are_marked_where_the_print_sets_them(document):
+    by_anchor = {p.anchor.rsplit("/", 2)[-2] + "/" + p.anchor.rsplit("/", 1)[-1]: p
+                 for p in document.passages}
+    our, before, amen = (by_anchor[a] for a in ("opening-words/9", "amen/6", "amen/7"))
+    assert "\n\n“Our”\n\nWhen we invoke" in our.content and "66 Our" not in our.content
+    assert [our.content[h["at"]:h["end"]] for h in our.metadata["headings"]] == ["“Our”"]
+    assert not before.content.endswith("“Amen”")
+    assert amen.unit_label == "First Explanation"
+    assert amen.metadata["headings"] == [
+        {"at": 0, "end": 26, "level": 3, "role": "heading"}]
+    assert amen.content.startswith("Meaning of the Word “Amen”\n\nThe word amen")
