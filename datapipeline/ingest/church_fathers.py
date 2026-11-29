@@ -1448,7 +1448,7 @@ _PAREN_NOTES = frozenset({"npnf111.xml"})
 _PAREN = re.compile(r"\([^()]*\)")
 _NPNF_EDITOR_PAREN = re.compile(
     r"\b[ER]\. ?V\.|\bsee p\.|\bp\. \d|\b[Ss]upra\b|\b[Ii]nfra\b|\b[Aa]bove, p\.|\bnote \d"
-    r"|\b(?:\d+|all|most|several|many|some) (?:mss?|MSS?)\b"
+    r"|(?:\d+ ?|\b(?:all|most|several|many|some) )(?:mss?|MSS?)\b"
     r"|\b(?:mss?|MSS?|Sav|Ben|Edd?|Field|Montf|Cat)\b\.?|\bComp\. (?:p\.|Hom\.)"
     r"|\b[Mm]od\. text\b|\btext rec\.|\bbest texts\b|^[Rr]ead "
     # variant readings ("δαιμόνων, al. εἰδώλων", "om. τὴν ψυχήν"), the Authorized
@@ -1458,7 +1458,11 @@ _NPNF_EDITOR_PAREN = re.compile(
     r"|\bas the LXX\b|\bLXX\. (?:lit|true)\b"
     # cross-references to the volume's other homilies and pages ("See Hom. iii. on 2 Cor.",
     # "see on Rom. vii. 7, pp. 420", "Cf. Hom. xvii.").
-    r"|\bpp\. \d|\b[Cc]f\. Hom\.|\bHom\. (?:in|on)\b|\b[Ss]ee (?:on |Hom\.|p\.|pp\.|note|(?:[1-3] )?[A-Z][a-z]+\.? [ivxlc]+\.)")
+    # the editors' "cf." and "comp." cross-references, and their citations of classical
+    # and later authors ("cf. Soph. Aj. 265–277", "Plat. Phaedr. 246 A. B.", "Bacon, N. O.
+    # Aph.", "Origen in loc.").
+    r"|\b[Cc]f\. |\b[Cc]omp\. |\b(?:Plat|Plato|Soph|Ov|Ar|Sueton|Bacon)\b\.? |\bin loc\."
+    r"|\bpp\. \d|\b[Cc]f\. Hom\.|\bHom\. (?:in|on|[ivxlc]+\.|\d)|\b[Ss]ee (?:on |Hom\.|p\.|pp\.|note|(?:[1-3] )?[A-Z][a-z]+\.? [ivxlc]+\.)")
 # What a note in parentheses may begin with that is the translator's and stays, the note
 # after it going: a gloss ("i.e. sacraments, see p. 225…", "Gr. Nature, see p. 365"), a
 # Scripture reference ("Luke xxii. 32, Ben."), or the Greek word read ("μόνος, Cat. and
