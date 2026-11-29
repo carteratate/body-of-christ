@@ -388,6 +388,18 @@ index entry was.
 HathiTrust refuses curl but has full-view copies of some of these (*Principles for Peace*, the 1939
 Blue Book). Project Gutenberg holds nothing useful here.
 
+### A second pass (29 November 2026)
+
+A second search, recorded in `docs/research/2026-11-29-corpus-expansion-sweep.md` section 1, found
+digitised Catholic newspapers (the Catholic News Archive's *Catholic Telegraph*, *Northwestern
+Chronicle* and *Monitor*, and Chronicling America's *Morning Star*) that printed papal letters in
+English within weeks. Five of the Pius IX letters held under ADR 0001 (*Ubi Nos*, *Beneficia Dei*,
+*Saepe Venerabiles Fratres*, *Quartus Supra*, *Omnem Sollicitudinem*) are there in 1871–74
+printings, Leo XII's *Quo Graviora* in a 1922 book, and Pius X's *Tra le Sollecitudini* in a 1904
+paper. *Divinae Consortium Naturae* and *Petrum et Paulum* turned up in 1967 and 1971 printings.
+These join phase 4's list; the held letters would leave ADR 0001's retirement once each passes its
+checks.
+
 ### How a printing becomes a corpus text
 
 The precedent exists: *Haerent Animo* and *Menti Nostrae* are already in the corpus from Internet
