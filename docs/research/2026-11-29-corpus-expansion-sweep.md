@@ -23,10 +23,11 @@ measured where marked, otherwise estimated at about 350 words a printed page.
 
 ## Summary
 
-- **There is far more than the corpus can take on today's plan.** Counting only texts with a usable
+- **There is a great deal to add.** Counting only texts with a usable
   English edition found this week, the candidates come to roughly **50 to 60 million words**,
   against about 10 million in the corpus now. A further 25 million or so sit behind scope decisions
-  (the Catholic Encyclopedia, Butler's *Lives*, Guéranger's *Liturgical Year*, Brownson's *Works*).
+  (the Catholic Encyclopedia, Butler's *Lives*, Guéranger's *Liturgical Year*, Brownson's *Works*),
+  which decision 7 now recommends taking in.
 - **Most of it is already typed or already on disk.** The largest single block, about 45 million
   characters of Augustine, Jerome, Hilary, Athanasius, John Damascene, Ephrem, Cassian and others,
   is CCEL ThML in the format the Fathers adapter already reads; two of those volumes (NPNF2 4 and
@@ -39,10 +40,11 @@ measured where marked, otherwise estimated at about 350 words a printed page.
   Sermon on the Mount, Tractates on John and Expositions of the Psalms, Gregory's *Moralia*,
   Damascene's *Orthodox Faith*, Irenaeus's *Demonstration*, Newman's *Letter to the Duke of Norfolk*
   (CCC 1778) and *Discourses to Mixed Congregations*, and John of the Cross's *Maxims*.
-- **Capacity is now the binding question.** At the corpus's passage sizes, 50 million words is
-  roughly 250,000 to 380,000 passages: about 1.5 to 2.3 GB of vectors per Qdrant copy and 0.9 to 1.3
-  GB of database. The free Qdrant cluster (1 GiB RAM, two copies during a publish) cannot hold it,
-  and the 8 GB production database would need watching. Decision 1 below is about that.
+- **Size is not a constraint (Carter, 29 November 2026).** TheoCorpus's point is to hold as much as
+  can lawfully and faithfully be held. Qdrant is being scalar-quantized, about four times the
+  vectors per GB of RAM, and later limits are met when they arrive. So the recommendations below
+  take in everything that passes the inclusion rules, and the order of work, not a cap, is the
+  question.
 - **The papal second pass found a new kind of source:** digitised Catholic newspapers of the 1860s
   to 1900s printed papal letters in English within weeks, including five of the Pius IX documents
   held under ADR 0001.
@@ -326,50 +328,78 @@ Biblicum*, 1953–64 editions) overlaps the papal documents and Denzinger. The C
 | Behind scope decisions | the Catholic Encyclopedia (12–15M), Brownson's *Works* (about 5M), the *Liturgical Year* (about 3M), Butler's *Lives* (about 2.5M), Ágreda, the *Catholic Dictionary* | about 25M more |
 
 For scale, the corpus is about 10M words in about 67,000 passages. At the corpus's averages, 55
-million words is about 260,000 to 420,000 more passages.
+million words is about 260,000 to 420,000 more passages. These figures are for planning batches
+only; size is not a reason to leave anything out (Carter, 29 November 2026).
 
-## Decisions for Carter
+## Decisions
 
-1. **How big the corpus should get, and on what infrastructure.** Everything found would make the
-   corpus five or six times its size. The free Qdrant cluster cannot hold even a quarter of it, and
-   every scanned work also costs OCR clean-up under 1.2f's ceilings. The choices are a paid Qdrant
-   plan (or quantized vectors on disk) and a ranked queue, or a cap with only the top of each list.
-   **Recommended: decide the infrastructure first, then take the lists in the priority order below**,
-   measuring after each batch as the papal plan does.
-2. **Priority order.** **Recommended:** first, texts already typed and cited by the Catechism
-   (Athanasius and Ephrem from the vendored NPNF volumes, the full 1 Clement, Augustine's NPNF
-   volumes, Jerome, Hilary, Damascene, Newman's two Catechism-cited works, John of the Cross's
-   *Maxims*); then the Doctors with nothing in the corpus (Cyril of Alexandria, Bede, Canisius, the
-   rest of de Sales, Alphonsus and Bellarmine); then the Roman Curia documents once the LEV letter
-   is answered; then the councils' regional canons; then the rest by list.
-3. **Regional councils from Percival (already vendored): Ancyra, Neocaesarea, Gangra, Antioch,
-   Laodicea and Trullo.** **Recommended: yes**, in Councils marked regional, with Trullo's
-   non-received canons labelled.
-4. **The Roman Curia beyond the DDF**, including the ITC and the dicasteries' directories and
-   instructions, waits on the LEV letter. **Recommended: add the question "does the basis cover the
-   dicasteries' and commissions' documents on vatican.va?" to the letter**, and add *Venite ad me*
-   (DDF, October 2026) to the next Roman Curia PR now, since the DDF is already covered.
+### Settled (Carter, 29 November 2026)
+
+- **Size is not a constraint.** The aim is as much as possible; Qdrant is scalar-quantized (about
+  four times the vectors per GB), and limits are dealt with when reached. Everything below that
+  passes the inclusion rules is meant to come in; the lists are an order of work.
+
+### For Carter
+
+1. **Order of work.** Not a cap, only what goes first. **Recommended:**
+   1. Texts already typed or already vendored that the Catechism cites: Athanasius and Ephrem from
+      the vendored NPNF volumes, the full 1 Clement, Augustine's NPNF volumes, Jerome, Hilary,
+      Damascene, Gregory of Nyssa, Cassian and Vincent of Lérins, Newman's two Catechism-cited
+      works, John of the Cross's *Maxims*.
+   2. Everything else on CCEL and Pearse (typed): the rest of NPNF and ANF that passes the rules,
+      the Library of the Fathers volumes NPNF never reprinted, Bede, the Irenaeus *Demonstration*.
+   3. The Douay-Rheims 1899, the Percival regional councils and Trullo, and the papal plan's phases.
+   4. vatican.va curial documents as the LEV letter allows.
+   5. Scans through the OCR tool, Doctors first (Cyril of Alexandria, de Sales, Alphonsus,
+      Bellarmine, Canisius, Bernard, Gregory's *Moralia*), then the saints and spiritual classics,
+      the manuals, the commentaries and the catechisms.
+   Papal, Fathers and theologians work can run in parallel threads, as Phase 5 does now.
+2. **Regional councils from Percival (already vendored): Ancyra, Neocaesarea, Gangra, Antioch,
+   Laodicea and Trullo,** with Hefele's regional canons to 787, the Westminster synods and the US
+   pastorals. **Recommended: all in**, in Councils marked regional, Trullo's non-received canons
+   labelled.
+3. **The Roman Curia beyond the DDF**, including the ITC and every dicastery's directories and
+   instructions. **Recommended: add the question "does the basis cover the dicasteries' and
+   commissions' documents on vatican.va?" to the LEV letter, and take all of them in as it allows;**
+   add *Venite ad me* (DDF, October 2026) to the next Roman Curia PR now.
+4. **The DDF's notifications on named theologians** (about 20: Küng, Curran, Boff, Schillebeeckx, de
+   Mello, Dupuis, Sobrino and others), left out by 5.3a's scope. **Recommended: in**, in Roman Curia
+   with a new genre `notification`. They are the Church's own judgments and answer "what did the
+   Church say about X?".
 5. **Synod of Bishops documents:** Councils marked "synod", or Roman Curia. **Recommended: Councils,
-   marked synod**, so readers find them with the councils.
-6. **Historical catechisms** (Baltimore, Pius X, Deharbe, Gaume, Butler, Canisius, Bellarmine):
-   searchable in Catechism with a caution like the Roman Catechism's, or in Theology & Spirituality,
-   or out. **Recommended: Catechism, with the caution**, starting with Baltimore and Pius X. The 5.5
-   spec's "out of scope" line would change.
-7. **Reference works:** the Catholic Encyclopedia, Butler's *Lives*, the *Catholic Dictionary* and
-   Guéranger. **Recommended: out for now.** They are not any collection's kind of speaker, the
-   Encyclopedia alone is larger than the corpus, and each article would need its contributor checked
-   under rule A.
-8. **A second Bible translation** (the Douay-Rheims 1899). **Recommended: yes, with a translation
-   choice in search**, so readers who want the traditional Catholic English get it without
-   doubling every result.
-9. **Scope inside Theology & Spirituality:** philosophy (Mercier, Balmes), social teaching (Ryan),
-   history and polemic (Belloc, Fortescue, Tixeront), novels (Newman, Benson) and poetry (Hopkins,
-   Southwell). **Recommended: philosophy, social teaching and Fortescue in; novels and poetry out
-   for now**, as with *Gerontius*.
-10. **Rule A and B calls** listed in sections 5 and 7 (Eusebius, Rufinus, Palladius, Pseudo-Macarius,
-    Llull, Rosmini's *Five Wounds*, Ágreda, Emmerich, and the Protestant-translator cases). These go
-    to R1's method one by one; no recommendation here beyond following the existing rules.
-11. **Typed copies on sites that claim their own copyright** (ecatholic2000, New Advent,
+   marked synod.**
+6. **Historical catechisms** (Baltimore, Pius X, Deharbe, Gaume, Butler, the Douay Catechism,
+   Canisius, Bellarmine, Spirago). **Recommended: all in, in Catechism, each with a caution like the
+   Roman Catechism's**; the 5.5 spec's "out of scope" line changes.
+7. **Reference works.** Reconsidered now that size is no objection. **Recommended:**
+   - The Catholic Encyclopedia (1907–14) and the *Catholic Dictionary* (1884) **in, as a new
+     collection, "Reference"**, not ticked by default, so a reader asks for it. A new collection
+     needs a key in `constants.py`, the web mirror, a colour token and a constraint migration (CLAUDE.md
+     §15). Each article's contributor is checked under rule A as any author is; bibliographies are
+     apparatus under rule G.
+   - Butler's *Lives of the Saints* and the *Golden Legend* in Theology & Spirituality with a new genre
+     `hagiography`, the *Golden Legend* labelled as legend.
+   - Guéranger's *Liturgical Year* in Theology & Spirituality as `commentary`; the liturgical texts it
+     quotes stay inside it as quotations.
+   - Brownson's *Works*, essay by essay from his reception (rule A dating).
+8. **A second Bible translation** (the Douay-Rheims 1899), and the Confraternity New Testament after
+   its renewal search. **Recommended: yes, with a translation choice in search**, so readers who want
+   the traditional Catholic English get it without doubling every result.
+9. **Scope inside Theology & Spirituality.** **Recommended: philosophy (Mercier, Balmes, Rosmini),
+   social teaching (Ryan), history and apologetics (Belloc, Fortescue, Tixeront, Hefele) and poetry
+   (Hopkins, Patmore, Thompson, Southwell, Thérèse's poems as already planned) in, genre `poem` for
+   verse; novels (Newman's, Benson's) out**, for the reason Dante is out: fiction read as a search
+   result looks like teaching.
+10. **Second translations of the same work** (the Roman Catechism's Donovan and Buckley, NPNF against
+    the fuller Library of the Fathers texts). **Recommended: one translation per work in search, the
+    most complete; another only where the first is abridged** (the Library of the Fathers' full
+    Psalms over NPNF's condensed ones). The Bible is the one exception, with a translation choice.
+11. **Rule A and B calls** in sections 5 and 7 (Eusebius, Rufinus, Palladius, Pseudo-Macarius,
+    Llull, Rosmini's *Five Wounds*, Ágreda, Emmerich, the Protestant-translator cases). These go to
+    R1's method one by one.
+12. **Typed copies on sites that claim their own copyright** (ecatholic2000, New Advent,
     CatholicCulture): use them only to proofread OCR, as already decided. **Recommended: no change.**
-12. **A free Trove API key** would open Australia's Catholic newspapers from 1850 for the held papal
-    letters. **Recommended: yes**, if Carter is willing to register for one.
+13. **A free Trove API key** would open Australia's Catholic newspapers from 1850 for the held papal
+    letters. **Recommended: yes**, if Carter registers for one.
+14. **Speeches** stay deferred, as Carter asked. Size no longer argues against a full sweep, so all
+    three options in the papal plan's section 2 are open when he takes it up.

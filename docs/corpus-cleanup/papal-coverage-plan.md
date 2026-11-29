@@ -35,8 +35,8 @@ plan's "Current state" requires.
   (Paul VI, 1971), cited by 9 of those documents.
 - **Speeches are a different order of size.** vatican.va lists about 31,800 speeches, homilies,
   messages, audiences, letters and Angelus addresses from Leo XIII to Leo XIV, 16,400 of them in
-  English: about 19 million words, more than the whole corpus today. A full sweep does not fit the
-  free Qdrant cluster. Whether any come in is deferred to a later decision (section 2).
+  English: about 19 million words, more than the whole corpus today. Whether any come in is
+  deferred to a later decision (section 2); size is not a constraint on it (section 6).
 - **A correction to the Denzinger research.** 5.0 counted 18 Denzinger documents of Leo XIII to
   Pius XI as "whole English on vatican.va". Today 13 are; 5 are not (*Apostolicae Curae*, *Testem
   Benevolentiae*, *Studiorum Ducem*, *Infinita Dei Misericordia*, *Divini Cultus*). Those fall back
@@ -263,7 +263,6 @@ is decided later. No number is set. The options, for that decision:
 |---|---|---|---|
 | What comes in | Nothing | A named list, its size and rule to be set when Carter decides. Candidates the research found: the UN and other international addresses, Regensburg (2006), the Bundestag (2011), Westminster Hall (2010), the Collège des Bernardins (2008), the World Day of Peace messages, John Paul II's teaching letters, and speeches the citation test finds cited more than once | All 16,400 texts with English on vatican.va |
 | Size | – | Set by the list | About 19 million words, about 85,000–90,000 passages, more than the whole corpus today |
-| Fits the free Qdrant cluster? | – | Depends on the list; a list in the low hundreds adds a few MB | No: about 520 MB per copy, two copies during a publish, on 1 GiB |
 | What a reader gets | "Where did John Paul II say that at the UN?" stays unanswered | The texts on the list are findable and openable | Everything with English, but searches about teaching would surface audiences and greetings unless filtered |
 
 Whichever is chosen, the UNESCO address waits for an English text with a basis (section 3), and the
@@ -462,10 +461,8 @@ passage, held twice during a publish.
 | 3 | Legislation, in Church law | 45 | 200,000 | 1,000–2,000 | about $0.04 | 6–12 MB |
 | 4 | Printed English for texts vatican.va lacks (section 3), one OCR work each | about 12 before 1931, more as rights clear | about 80,000 for the twelve | 350–400 | under $0.02 | about 2 MB |
 
-All four add about 5,800 passages (Papal documents grows from 9,076 to about 13,000) and about 35 MB
-per Qdrant copy, 70 MB at a publish's peak. The cluster holds about 67,000 passages now (about 400
-MB per copy), so this fits, but it adds to the other Phase 5 additions on the same 1 GiB. Measure
-after phase 1 and decide before phase 2 (section 6, settled). Speeches are not in these numbers.
+All four add about 5,800 passages (Papal documents grows from 9,076 to about 13,000). Size is not
+a constraint (section 6): Qdrant is being scalar-quantized. Speeches are not in these numbers.
 
 **Work per phase.** Phases 1 to 3 use the existing vatican.va path: vendor the pages
 (`scripts/vendor_sources.py`, `PAPAL_DOCUMENTS`), one `papal_genres.csv` row each with evidence,
@@ -649,7 +646,9 @@ Vatican II closing brief goes into Councils.
   has only in other languages.
 - **The five Denzinger documents without English on vatican.va** use Deferrari's extracts for now,
   the decided fallback. Section 3 found an older printing of each; they come in by phase 4 (settled below).
-- **Qdrant:** measure after phase 1, then decide whether the free cluster takes phase 2.
+- **Size is not a constraint.** The aim is as much as possible; Qdrant is scalar-quantized (about
+  four times the vectors per GB), and limits are met when reached. Phase 2 follows phase 1 without a
+  capacity check.
 - **The checks** run before every papal publish, and the completeness check also monthly.
 - **The council's closing texts** go into Councils beside *In Spiritu Sancto*: the eight closing
   messages of 8 December 1965, and the Joint Catholic–Orthodox Declaration of 7 December 1965,
