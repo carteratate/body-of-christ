@@ -238,7 +238,11 @@
   "issuers": [
    {
     "value": "ddf",
-    "label": "Dicastery for the Doctrine of the Faith"
+    "label": "Doctrine of the Faith"
+   },
+   {
+    "value": "ccdds",
+    "label": "Divine Worship"
    }
   ],
   "documents": [],
@@ -256,6 +260,7 @@
     "ddf": 5
    },
    "instruction": {
+    "ccdds": 1,
     "ddf": 7
    },
    "letter": {
@@ -268,6 +273,7 @@
     "ddf": 6
    },
    "other": {
+    "ccdds": 1,
     "ddf": 2
    },
    "response": {

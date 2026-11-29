@@ -888,7 +888,7 @@
     {
      "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
      "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
-     "documents": 89
+     "documents": 91
     }
    ],
    "documents": [
@@ -1513,6 +1513,11 @@
      "collection": "roman-curia"
     },
     {
+     "document_id": "078efd37-bdf3-5fc2-a605-6069671b61bb",
+     "title": "Directory on Popular Piety and the Liturgy",
+     "collection": "roman-curia"
+    },
+    {
      "document_id": "946ade7c-cec3-58b9-9c11-a7fa89fe0c58",
      "title": "Doctrinal Commentary on the Concluding Formula of the Professio Fidei",
      "collection": "roman-curia"
@@ -1660,6 +1665,11 @@
     {
      "document_id": "5d0fa10c-f6c1-5e8d-9c27-b3c1e16568f5",
      "title": "Recentiores Episcoporum Synodi",
+     "collection": "roman-curia"
+    },
+    {
+     "document_id": "517aabdf-6c5b-5025-bc9b-7a0f17760e8a",
+     "title": "Redemptionis Sacramentum",
      "collection": "roman-curia"
     },
     {

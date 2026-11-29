@@ -362,8 +362,9 @@ complement, and retrieval excludes only those values (Qdrant `must_not`, SQL
 `genre IS NULL OR genre <> ALL(...)`), so a document without a genre or issuer is searched
 under every selection. Only `papal` and `roman-curia` (5.3a) can be narrowed this way
 (`GENRES_BY_COLLECTION`, `ISSUERS_BY_COLLECTION` in `constants.py`, the genres a copy of
-`datapipeline/registry/genres.py` kept equal by a test); the web offers Roman Curia's kinds
-only, as its one office (`ddf`) makes an issuer list pointless until 5.3b. A search without scopes sends master's exact Qdrant filter and SQL
+`datapipeline/registry/genres.py` kept equal by a test); Roman Curia's issuers are its offices
+(`ddf`; `ccdds`, the worship congregation, 5.3b), listed under "Office" (`ISSUER_HEADINGS`,
+`ISSUER_LABELS` in `lib/collection-scopes.ts`). A search without scopes sends master's exact Qdrant filter and SQL
 (`tests/test_collection_scope.py`); keep it that way.
 
 **The work filter narrows a collection to some of its documents** (`documents`, by document ID,
