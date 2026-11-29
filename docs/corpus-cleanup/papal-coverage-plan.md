@@ -49,7 +49,8 @@ plan's "Current state" requires.
   before 1931 (section 3).
 - **Plan:** a first sweep of 51 papal documents (all 13 Denzinger documents with English, *Summi
   Pontificatus*, the *Credo of the People of God*, and the documents the citation test finds most),
-  with Vatican II's closing brief *In Spiritu Sancto* added to Councils; then the other 170 teaching
+  with Vatican II's closing brief *In Spiritu Sancto*, the council's closing messages and the
+  Catholic–Orthodox declaration of 1965 added to Councils; then the other 170 teaching
   documents; then the legislation in Church law; then the texts vatican.va lacks in English, from
   old printings, one OCR work each. Two checks stop
   it happening again: a completeness check against vatican.va's indexes, and the citation test,
@@ -327,7 +328,7 @@ whom they were printed; whether each may be used is settled per text by the exis
   test); the Pontifical Academy of Sciences publishes *Papal Addresses to the Pontifical Academy of
   Sciences 1917–2002* (about 85 addresses, with a named translator for Pius XI's). The LEV row speaks
   of texts taken from vatican.va, so whether it reaches these sites is a question for the LEV rights
-  office (open decision 5).
+  office (the LEV question, section 6).
 - **The big websites are one source chain.** papalencyclicals.net, EWTN's library and
   CatholicCulture.org share texts from CRNET, which papalencyclicals.net says were mostly scanned
   from Carlen's *The Papal Encyclicals 1740–1981*, and they rarely name a translator. They are good
@@ -375,7 +376,7 @@ index entry was.
 | *The Catholic Mind* (Internet Archive, `pub_catholic-mind`) | English of most papal documents, 1915–1961, 24 issues a year to 1942; each issue's first page names the document and the translation's source | Yes (`sim_catholic-mind_*` OCR text) | The main source for 1915–1961 gaps; pre-1931 issues for the public-domain route |
 | *Great Encyclical Letters of Pope Leo XIII* (Benziger, 1903) | Leo XIII's major letters, including two vatican.va lacks in English | Yes (`greatencyclicall00cathuoft`) | Leo XIII gaps; a second text to check vatican.va's Leo XIII English against |
 | *American Ecclesiastical Review* (1889–1961), *Australasian Catholic Record* (1941–61, its "Official Documents" section), *American Catholic Quarterly Review* (1876–1924) | English of constitutions and decrees *The Catholic Mind* skipped (*Sacramentum Ordinis*) | Yes | Constitutions and legal texts |
-| Pontifical Academies of Sciences and of Social Sciences (pas.va, pass.va) | Official English of papal addresses to them, 1917–2020s, and *Socialium Scientiarum* | Yes | Holy See English vatican.va lacks; open decision 5 |
+| Pontifical Academies of Sciences and of Social Sciences (pas.va, pass.va) | Official English of papal addresses to them, 1917–2020s, and *Socialium Scientiarum* | Yes | Holy See English vatican.va lacks; the LEV question, section 6 |
 | UNESCO's library (unesdoc) and UN verbatim records (docs.un.org) | Official English of the addresses to those bodies (UNESCO 1980; the UN 1965, 1979, 1995, which vatican.va also has) | Yes | The UNESCO address; a check on the UN texts |
 | *The Pope Speaks* (1954–61 scanned), NCWC pamphlets, Ryan (1927), Rankin (1940), *Principles for Peace* (1943), the Solesmes *Papal Teachings* volumes, *Canon Law Digest* | English of encyclicals and addresses | Some open, many borrow-only | Pius XI and Pius XII; addresses if speeches come in |
 | Dicastery for Promoting Christian Unity, *Information Service* (1967–2024, PDFs) | English of papal ecumenical addresses | Yes | Only if speeches come in |
@@ -444,7 +445,7 @@ passage, held twice during a publish.
 
 | Phase | What | Documents | Words | Passages | Embeddings | Qdrant per copy |
 |---|---|---|---|---|---|---|
-| 1 | The first sweep (below): 51 papal documents and Vatican II's closing brief | 52 | 389,000 | 1,550–1,850 | about $0.07 | about 10 MB |
+| 1 | The first sweep (below): 51 papal documents and three Vatican II closing texts | 54 | 393,000 | 1,560–1,870 | about $0.07 | about 10 MB |
 | 2 | The other teaching documents | 170 | 636,000 | 2,600–3,000 | about $0.11 | about 17 MB |
 | 3 | Legislation, in Church law | 45 | 200,000 | 1,000–2,000 | about $0.04 | 6–12 MB |
 | 4 | Printed English for texts vatican.va lacks (section 3), one OCR work each | about 12 before 1931, more as rights clear | about 80,000 for the twelve | 350–400 | under $0.02 | about 2 MB |
@@ -530,7 +531,7 @@ front: *Tametsi Futura*, *Longinqua*, *Il Fermo Proposito*, *Humani Generis Rede
 Christi Compulsi*, *Vigilanti Cura*, *Musicae Sacrae*, *Orientales Omnes Ecclesias* and *Dilecti
 Amici*.
 
-### Phase 1 also: Vatican II's closing brief, in Councils
+### Phase 1 also: Vatican II's closing texts, in Councils
 
 *In Spiritu Sancto* (8 December 1965), Paul VI's apostolic brief closing the council, goes into
 Councils with the sixteen Vatican II documents (Carter, 29 November 2026), not into Papal documents:
@@ -546,18 +547,20 @@ Councils with the sixteen Vatican II documents (Carter, 29 November 2026), not i
   every entry today, so the entry needs an author field the builder reads (the one code change).
   Title "In Spiritu Sancto (closing of the council)". The credit and the LEV row are the same as the
   other Vatican II documents'.
-- **Size:** one document, one or two passages; it rides with phase 1's batch, which then stages
-  Councils as well as Papal documents.
+- **Size:** with the two texts below, three documents and about 4,000 words; they ride with phase
+  1's batch, which then stages Councils as well as Papal documents.
 
-The same search found other texts of the council's last days with English on vatican.va. They are
-not added without a decision (open decision 3):
+Two other texts of the council's last days, with English on vatican.va, come in with it (Carter,
+29 November 2026; section 6), as two more Councils documents after the brief:
 
 - **The council's closing messages** (8 December 1965): eight short messages "to rulers", "to men of
   thought and science", "to artists", "to women", "to the workers", "to the poor, the sick and the
   suffering", "to the young" and to the council fathers, read at the closing ceremony in the
-  council's name. vatican.va files them under Paul VI's speeches.
+  council's name. vatican.va files them under Paul VI's speeches. One document, "Closing messages of
+  the council", one section per message, author "Second Vatican Council".
 - **The Joint Catholic–Orthodox Declaration** of Paul VI and Patriarch Athenagoras (7 December
-  1965), lifting the excommunications of 1054, read in the council's last public session.
+  1965), lifting the excommunications of 1054, read in the council's last public session. Author
+  "Pope Paul VI and Patriarch Athenagoras I", labelled a joint declaration.
 - Not on vatican.va in English: John XXIII's opening address *Gaudet Mater Ecclesia* (11 October
   1962); a 1963 printing exists (section 3). *Lumen Gentium*'s Preliminary Note of Explanation is
   already in the corpus inside *Lumen Gentium*.
@@ -582,7 +585,7 @@ Curae*, *Testem Benevolentiae*, *Studiorum Ducem*, *Ecclesiam Dei*, *Infinita De
 apostolic letters the 1903 *Great Encyclical Letters* prints that vatican.va lacks in English (to
 count). For the five Denzinger documents among them, the whole printed text replaces Deferrari's
 extracts under the row "Fuller texts over Deferrari's extracts (5.0)". The printings after 1930 wait
-for the non-renewal searches or permission (open decision 6).
+for the non-renewal searches or permission (settled, section 6).
 
 ### Held for the permission round
 
@@ -598,7 +601,7 @@ Add to the round Carter already plans for Carlen's translations and Tanner's cou
 | Pius XI, *Lux Veritatis* | 1931 | *Catholic Mind*, 1932 | The same |
 | Pius XII, *Orientales Ecclesias* | 1952 | *Catholic Mind*, 1953 | The same |
 | Paul VI, *Divinae Consortium Naturae* | 1971 | Not searched yet | Find a printing first |
-| John Paul II, *Socialium Scientiarum* | 1994 | The Pontifical Academy of Social Sciences' site | The LEV question (open decision 5) |
+| John Paul II, *Socialium Scientiarum* | 1994 | The Pontifical Academy of Social Sciences' site | The LEV question (the LEV question, section 6) |
 | John Paul II, address to UNESCO | 1980 | *UNESCO Courier*, Jun 1980; *L'Osservatore Romano* English | Only if speeches come in: UNESCO's permission for the Courier text, or the LEV question for *L'Osservatore Romano*'s |
 | Pius XII, *Un'ora grave* (1939), Christmas message (1942), addresses to physicians (1949) and midwives (1951) | | Printings of 1939–1952 (section 3) | Only if speeches come in |
 | Pius XII's and Paul VI's exhortations listed in section 1 | | Not searched | Lower priority |
@@ -607,7 +610,7 @@ Add to the round Carter already plans for Carlen's translations and Tanner's cou
 
 Batch 5 is publishing now; batch 6 is #530–#533. The proposal:
 
-- **Batch 7: phase 1** (Papal documents, and Councils for the closing brief). One addition PR, then
+- **Batch 7: phase 1** (Papal documents, and Councils for the three closing texts). One addition PR, then
   the batch's lock PR. It also carries the first runs of both checks, so the coverage file starts
   with phase 1's documents marked `in-corpus` and everything else `planned`, `held` or `out`.
 - **Batches 8 and 9: phase 2**, one era each.
@@ -633,9 +636,19 @@ Vatican II closing brief goes into Councils.
   whether TheoCorpus may use the English *L'Osservatore Romano* printed for papal texts vatican.va
   has only in other languages.
 - **The five Denzinger documents without English on vatican.va** use Deferrari's extracts for now,
-  the decided fallback. Section 3 found an older printing of each; using them is open decision 4.
+  the decided fallback. Section 3 found an older printing of each; they come in by phase 4 (settled below).
 - **Qdrant:** measure after phase 1, then decide whether the free cluster takes phase 2.
 - **The checks** run before every papal publish, and the completeness check also monthly.
+- **The council's closing texts** go into Councils beside *In Spiritu Sancto*: the eight closing
+  messages of 8 December 1965, and the Joint Catholic–Orthodox Declaration of 7 December 1965,
+  labelled as a joint declaration of Paul VI and Patriarch Athenagoras (Carter, 29 November 2026).
+- **Printed English from old periodicals and books comes in**, the printings before 1931 first, one
+  OCR work each (phase 4; Carter, 29 November 2026).
+- **The LEV letter also asks** whether the vatican.va basis covers the Pontifical Academies' and
+  dicasteries' own sites (Carter, 29 November 2026).
+- **Printings after 1930 get non-renewal searches first**, recorded in each rights row as the row
+  "Public domain by non-renewal" requires; permission is asked only where a search does not clear
+  one (Carter, 29 November 2026).
 
 ### Open
 
@@ -645,20 +658,3 @@ Vatican II closing brief goes into Councils.
 2. **Where speeches would go**, if they come in: as new kinds inside Papal documents ("Address",
    "Homily", "Message") with "not a teaching document" in the opened card, or a new collection.
    Section 2's proposal is inside Papal documents. Decided with 1.
-3. **The council's closing texts** (section 5): add the eight closing messages of 8 December 1965
-   and the Joint Catholic–Orthodox Declaration of 7 December 1965 to Councils beside *In Spiritu
-   Sancto*, or leave them out. The messages speak in the council's name and are short; the
-   declaration is a joint act of the pope and the patriarch, read in the council. **Recommended: add
-   both, the declaration labelled as a joint declaration.**
-4. **Printed English from old periodicals and books** (section 3). Readers would find about a dozen
-   documents now missing for want of English (*Studiorum Ducem* on Aquinas, *Testem Benevolentiae*
-   on Americanism, *Apostolicae Curae* on Anglican orders and others), at the cost of one OCR work
-   each. **Recommended: yes, the printings before 1931 first (phase 4).**
-5. **Holy See sites other than vatican.va.** The Pontifical Academies publish official English that
-   vatican.va lacks (*Socialium Scientiarum*; the addresses to the Academy of Sciences). Add one more
-   question to the LEV letter: does the vatican.va basis cover the Academies' and dicasteries' own
-   sites? **Recommended: ask, in the same letter.**
-6. **Printings after 1930** (*Lux Veritatis*, *Christus Dominus*, *Orientales Ecclesias*,
-   *Sacramentum Ordinis*, *Veterum Sapientia*). Run the non-renewal searches for these first, and ask
-   permission only where a search does not clear one. **Recommended: searches first**, recorded in
-   each rights row as the Decision log row "Public domain by non-renewal" requires.
