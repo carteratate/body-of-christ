@@ -230,6 +230,11 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
     "edition.": (
         overview("Fragments left at his death in 1662, in the order and numbering of Léon "
                  "Brunschvicg's edition."),),
+    # 5.6b's Abandonment (`ingest.theologians.ABANDONMENT_NOTE`).
+    "In Henri Ramière's revised edition, which arranged the treatise into books and "
+    "chapters and gave them their titles.": (
+        overview("In Henri Ramière's revised edition, which arranged the treatise into "
+                 "books and chapters and gave them their titles."),),
     # 5.6b's Autobiography of St. Ignatius (`ingest.theologians.IGNATIUS_NOTE`).
     "Ignatius dictated it to Luis Gonçalves da Câmara, whose preface opens it.": (
         overview("Ignatius dictated it to Luis Gonçalves da Câmara, whose preface opens "
@@ -480,6 +485,8 @@ WRITTEN_IN_ENGLISH = frozenset({
     "95f2b6c0-0997-5555-8ba3-86dde970c3bc",   # The Idea of a University
     "055dab6a-725c-5a3a-96b1-474ff9a1bc52",   # An Essay in Aid of a Grammar of Assent
     "c4fc1ed4-6b5f-58c0-9f28-65666c45084e",   # The Everlasting Man
+    "3cb6177d-715c-5c20-ba08-327bd8f9125f",   # St. Francis of Assisi
+    "aa025880-d498-584b-9a94-3dcc53266306",   # The Catholic Church and Conversion
 })
 
 

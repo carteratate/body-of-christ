@@ -65194,6 +65194,25 @@
   "added_on": "2026-11-28"
  },
  {
+  "id": "rm-10627",
+  "scope": "class",
+  "collection": "medieval",
+  "document_id": "17a1609e-209e-5663-9504-a61e7ff6cf0f",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Henri Ramière's note in the text (Project Gutenberg's [n] note under its caller); only its count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 1
+  },
+  "judgment": null,
+  "added_by": "5.6b",
+  "added_on": "2026-11-28"
+ },
+ {
   "id": "rm-10608",
   "scope": "class",
   "collection": "medieval",

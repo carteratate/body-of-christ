@@ -845,6 +845,11 @@
    "excerpt_bases": [],
    "documents": [
     {
+     "document_id": "17a1609e-209e-5663-9504-a61e7ff6cf0f",
+     "title": "Abandonment, or Absolute Surrender to Divine Providence",
+     "collection": "medieval"
+    },
+    {
      "document_id": "055dab6a-725c-5a3a-96b1-474ff9a1bc52",
      "title": "An Essay in Aid of a Grammar of Assent",
      "collection": "medieval"
@@ -857,6 +862,21 @@
     {
      "document_id": "dc1ce3df-36b5-53c0-a8d6-2f667dd900ec",
      "title": "Apologia pro Vita Sua",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "cd9dd037-2b65-59a1-b4a8-50eca97acd55",
+     "title": "Maxims and Counsels of St. Francis de Sales",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "3cb6177d-715c-5c20-ba08-327bd8f9125f",
+     "title": "St. Francis of Assisi",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "aa025880-d498-584b-9a94-3dcc53266306",
+     "title": "The Catholic Church and Conversion",
      "collection": "medieval"
     },
     {

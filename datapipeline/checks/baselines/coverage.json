@@ -7,7 +7,7 @@
   "church-fathers": "worktree-bridge-cse_01MzvQViEs9wBfe6rarDy8XB 7e34df7",
   "councils": "feat/1.2b-trent-waterworth 656e43a",
   "encyclicals": "worktree-bridge-cse_01A8fdmje4m5ou3yKwMSugB5 aee69b1",
-  "medieval": "feat/5.6b-catena 78718257",
+  "medieval": "feat/5.6b-caussade-chesterton 288a4153",
   "papal-documents": "feat/203-papal-universal-law e5c9867",
   "summa": "feat/1.7-summa-adapter 74b5329",
   "church-law": "feat/203-papal-universal-law e5c9867",
@@ -759,6 +759,11 @@
    "covered_chars": 597242,
    "pct": 100.0
   },
+  "church-fathers/dionysius-works.xml": {
+   "body_chars": 464312,
+   "covered_chars": 461657,
+   "pct": 99.43
+  },
   "church-fathers/npnf204.xml": {
    "body_chars": 137123,
    "covered_chars": 137092,
@@ -1239,10 +1244,30 @@
    "covered_chars": 749948,
    "pct": 99.94
   },
+  "medieval/../theologians/pg52057.txt": {
+   "body_chars": 133099,
+   "covered_chars": 133099,
+   "pct": 100.0
+  },
+  "medieval/../theologians/pg63084.txt": {
+   "body_chars": 239025,
+   "covered_chars": 239025,
+   "pct": 100.0
+  },
   "medieval/../theologians/pg72411.txt": {
    "body_chars": 938316,
    "covered_chars": 938157,
    "pct": 99.98
+  },
+  "medieval/../theologians/pg73661.txt": {
+   "body_chars": 87419,
+   "covered_chars": 87419,
+   "pct": 100.0
+  },
+  "medieval/../theologians/pg76305.txt": {
+   "body_chars": 128200,
+   "covered_chars": 128200,
+   "pct": 100.0
   },
   "medieval/../theologians/teresa-castle2.xml": {
    "body_chars": 337397,
@@ -1653,11 +1678,6 @@
    "body_chars": 14059391,
    "covered_chars": 14048828,
    "pct": 99.92
-  },
-  "church-fathers/dionysius-works.xml": {
-   "body_chars": 464312,
-   "covered_chars": 461657,
-   "pct": 99.43
   }
  },
  "documents": {
@@ -4265,19 +4285,33 @@
    "covered_chars": 76007,
    "pct": 99.88
   },
-  "078efd37-bdf3-5fc2-a605-6069671b61bb": {
-   "collection": "roman-curia",
-   "source_file": "directory-on-popular-piety-and-the-liturgy.html",
-   "body_chars": 12515,
-   "covered_chars": 0,
-   "pct": 0.0
+  "17a1609e-209e-5663-9504-a61e7ff6cf0f": {
+   "collection": "medieval",
+   "source_file": "../theologians/pg52057.txt",
+   "body_chars": 133099,
+   "covered_chars": 133099,
+   "pct": 100.0
   },
-  "517aabdf-6c5b-5025-bc9b-7a0f17760e8a": {
-   "collection": "roman-curia",
-   "source_file": "redemptionis-sacramentum.html",
-   "body_chars": 104547,
-   "covered_chars": 94547,
-   "pct": 90.43
+  "3cb6177d-715c-5c20-ba08-327bd8f9125f": {
+   "collection": "medieval",
+   "source_file": "../theologians/pg63084.txt",
+   "body_chars": 239025,
+   "covered_chars": 239025,
+   "pct": 100.0
+  },
+  "aa025880-d498-584b-9a94-3dcc53266306": {
+   "collection": "medieval",
+   "source_file": "../theologians/pg76305.txt",
+   "body_chars": 128200,
+   "covered_chars": 128200,
+   "pct": 100.0
+  },
+  "cd9dd037-2b65-59a1-b4a8-50eca97acd55": {
+   "collection": "medieval",
+   "source_file": "../theologians/pg73661.txt",
+   "body_chars": 87419,
+   "covered_chars": 87419,
+   "pct": 100.0
   },
   "3a0c58c7-d375-5706-a05f-77651d90df5a": {
    "collection": "medieval",
@@ -4334,6 +4368,20 @@
    "body_chars": 583290,
    "covered_chars": 582721,
    "pct": 99.9
+  },
+  "078efd37-bdf3-5fc2-a605-6069671b61bb": {
+   "collection": "roman-curia",
+   "source_file": "directory-on-popular-piety-and-the-liturgy.html",
+   "body_chars": 12515,
+   "covered_chars": 0,
+   "pct": 0.0
+  },
+  "517aabdf-6c5b-5025-bc9b-7a0f17760e8a": {
+   "collection": "roman-curia",
+   "source_file": "redemptionis-sacramentum.html",
+   "body_chars": 104547,
+   "covered_chars": 94547,
+   "pct": 90.43
   }
  }
 }
