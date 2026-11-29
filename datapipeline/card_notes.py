@@ -151,6 +151,11 @@ PASSAGE_NOTES: dict[str, Note | None] = {
         "authorship", "The request for Saint Sixtus's relics and its grant, in this passage, "
                       "may be a later addition: Bede's copy and the Lucca manuscript lack "
                       "them."),
+    # The Compendium's answers on CCC text revised after 2005 (`catechism_compendium.
+    # SUPERSEDED`; Carter, 29 Nov 2026).
+    "Written before the 2018 revision of CCC 2267; for current teaching see CCC 2267.":
+        caution("authority", "Written before the 2018 revision of CCC 2267; for current "
+                             "teaching see CCC 2267."),
     # 5.6a: Basil's Letter 125, whose Greek creed is cut under rule E.
     "The Creed of Nicaea, which this letter quotes in full, is omitted: the translator left "
     "it in Greek.": caution(
