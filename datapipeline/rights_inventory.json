@@ -3182,13 +3182,13 @@
   "planned_for": null
  },
  {
-  "work": "Chrysostom: Homilies on Acts and Romans (NPNF1-11)",
+  "work": "Homilies on the Acts of the Apostles",
   "author": "John Chrysostom",
   "collection": "church-fathers",
   "source_path": "church-fathers/npnf111.xml",
-  "document_id": null,
+  "document_id": "e0568c8b-d39f-5f43-9116-03ed1db98c03",
   "edition": "NPNF 1st series vol. 11 (New York: Christian Literature Company, 1889)",
-  "translator": "several (named in the volume)",
+  "translator": "J. Walker, J. Sheppard and H. Browne; revised by George B. Stevens",
   "first_published": 1889,
   "source_url": "https://ccel.org/ccel/s/schaff/npnf111.xml",
   "status": "pd-us-pre-1931",
@@ -3197,7 +3197,25 @@
   "credit_line": "Sourced via CCEL.org",
   "checked_by": null,
   "checked_on": null,
-  "planned_for": "5.6a"
+  "planned_for": null
+ },
+ {
+  "work": "Homilies on the Epistle to the Romans",
+  "author": "John Chrysostom",
+  "collection": "church-fathers",
+  "source_path": "church-fathers/npnf111.xml",
+  "document_id": "7c8b8883-d895-53c8-9503-a33f21767746",
+  "edition": "NPNF 1st series vol. 11 (New York: Christian Literature Company, 1889)",
+  "translator": "J. B. Morris and W. H. Simcox; revised by George B. Stevens",
+  "first_published": 1889,
+  "source_url": "https://ccel.org/ccel/s/schaff/npnf111.xml",
+  "status": "pd-us-pre-1931",
+  "rights_holder": null,
+  "renewal_search": null,
+  "credit_line": "Sourced via CCEL.org",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null
  },
  {
   "work": "Chrysostom: Homilies on Corinthians (NPNF1-12)",

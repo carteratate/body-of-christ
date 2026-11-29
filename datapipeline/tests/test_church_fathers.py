@@ -93,8 +93,8 @@ def test_split_passages_have_complete_reader_boundaries():
     # with Cyril's and Gregory of Nazianzus's (NPNF2-07); 129 with Ambrose's nine (NPNF2-10)
     # and Leo's and Gregory the Great's five (NPNF2-12 and NPNF2-13); 134 with
     # Pseudo-Dionysius's five; 150 with Chrysostom's sixteen from NPNF1-09; 151 with his
-    # homilies on Matthew (NPNF1-10).
-    assert len(docs) == 151
+    # homilies on Matthew (NPNF1-10); 153 with those on Acts and Romans (NPNF1-11).
+    assert len(docs) == 153
     for doc in docs:
         groups = defaultdict(list)
         for passage in doc.passages:
@@ -844,6 +844,17 @@ def test_npnf110_builds_the_homilies_on_matthew():
     [mark] = second.metadata["headings"]
     assert mark["role"] == "epigraph"
     assert second.content[mark["at"]:mark["end"]].startswith("“The book of the generation")
+
+
+def test_npnf111_builds_the_homilies_on_acts_and_romans():
+    acts, romans = build_documents(os.path.join(_SRC, "npnf111.xml"))
+    assert (acts.title, len(acts.works)) == ("Homilies on the Acts of the Apostles", 55)
+    assert (romans.title, len(romans.works)) == ("Homilies on the Epistle to the Romans", 33)
+    labels = list(dict.fromkeys(p.chapter_label for p in romans.passages))
+    # Chrysostom's opening homily comes first; Homily XVIII prints its reference first.
+    assert labels[:2] == ["The Argument", "Homily I · Rom. I. 1, 2"]
+    assert "Homily XVIII · Rom. X. 14, 15" in labels
+    assert romans.passages[0].content.startswith("As I keep hearing the Epistles of the")
 
 
 def test_chrysostom_titles_label_or_stay_marked(npnf109):

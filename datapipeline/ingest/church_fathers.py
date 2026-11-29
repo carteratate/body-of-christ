@@ -234,6 +234,16 @@ NPNF_WORKS = {
         NpnfWork("iii", "John Chrysostom", "Homilies on the Gospel of Saint Matthew",
                  skip=frozenset({"iii.i", "iii.ii", "iii.iii"}), style="homilies", works=True),
     ),
+    # NPNF1-11: the fifty-five homilies on Acts and the thirty-two on Romans, with "The
+    # Argument", Chrysostom's opening homily on Romans; Marriott's Oxford preface to
+    # Romans (vii.i), Romans' title page (the own text of vii) and the volume's title pages
+    # and prefaces outside these divs are not read.
+    "npnf111.xml": (
+        NpnfWork("vi", "John Chrysostom", "Homilies on the Acts of the Apostles",
+                 style="homilies", works=True),
+        NpnfWork("vii", "John Chrysostom", "Homilies on the Epistle to the Romans",
+                 skip=frozenset({"vii.i"}), style="homilies", works=True),
+    ),
 }
 # A letter part of which is another writer's, cut into a work of its own at the paragraph
 # that opens that part, by (file, letter div): (first paragraph id, the part's label).
@@ -1284,8 +1294,12 @@ def _chrysostom_head(filename, elem, parent_map=None) -> _Head:
 # reference make the label; the Gospel text is the homily's own reading, kept as an
 # epigraph, as Cyril's lectures keep theirs.
 _HOMILY_NUMBER = re.compile(r"^Homily ([IVXLC]+)\.?$")
-_HOMILY_REFERENCE_CLASSES = frozenset({"c47"})
-_HOMILY_READING_CLASSES = frozenset({"c48", "c53", "c58", "c59"})
+# The reference line, whatever the volume's class for it: "Matt. I. 1.", "Acts I. 12",
+# "Rom. I. 1, 2".
+_HOMILY_REFERENCE = re.compile(r"^(?:[1-3] )?[A-Z][a-z]+\.? [IVXLC]+\. \d")
+# Each volume's classes for the Gospel or Epistle text a homily expounds.
+_HOMILY_READING_CLASSES = {"npnf110.xml": frozenset({"c48", "c53", "c58", "c59"}),
+                           "npnf111.xml": frozenset({"c34", "c36"})}
 _HOMILY_BODY_CLASSES = frozenset({"c12", "c13"})
 
 
@@ -1301,15 +1315,19 @@ def _homily_head(filename, elem, parent_map=None) -> _Head:
         if m:
             number = f"Homily {m.group(1)}"
             lines.append(b)
-        elif b.get("class") in _HOMILY_REFERENCE_CLASSES:
+        elif not reference and _HOMILY_REFERENCE.match(_text(b)):
             reference = _text(b).rstrip(" .")
             lines.append(b)
-        elif b.get("class") in _HOMILY_READING_CLASSES:
+        elif b.get("class") in _HOMILY_READING_CLASSES[filename]:
             readings.append(b)
         else:
             lines.append(b)          # the series' running title, over the first homily
     if number is None:
-        raise ValueError(f"{elem.get('id')}: no number line")
+        # Chrysostom's opening homily on Romans, "The Argument", has no number; its
+        # printed title (the div's) is the label, after the series' running title.
+        if not elem.get("title", "").startswith("The Argument"):
+            raise ValueError(f"{elem.get('id')}: no number line")
+        return _Head(_attr_title(elem), "", lines)
     # A homily printed without its reference line (LXXIV) takes the div's ("Matthew
     # XXIII. 29, 30."), in the printed form.
     title = _attr_title(elem)
@@ -1411,7 +1429,7 @@ _NPNF_CARRIED = {"npnf109.xml": (("viii.ii-p4", "viii.iii"),)}
 # Volumes whose transcription dropped the space a footnote stood before ("require<note>…
 # </note>the aid", "redemption,”<note>…</note>and adoption"): NPNF1-10, in about 1,400
 # places.
-_SPACED_NOTES = frozenset({"npnf110.xml"})
+_SPACED_NOTES = frozenset({"npnf110.xml", "npnf111.xml"})
 # A space goes back between a word, a closing quotation mark or parenthesis, or clause
 # punctuation before the note and a word, an opening quotation mark or a parenthesis after
 # it; a note before a closing mark (")", "”", ";", a dash) stays against it, as printed.
