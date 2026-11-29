@@ -253,6 +253,8 @@ def excluded_divs(path: str = REMOVALS_PATH) -> frozenset[tuple[str, str]]:
 # The adapter names the same divs (`ingest.church_fathers.VOLUME_WORKS` and `NPNF_WORKS`).
 VOLUME_SCOPE = {"npnf204.xml": ("vii.ii",), "npnf207.xml": ("ii", "iii", "iv"),
                 "npnf208.xml": ("vii", "viii", "ix"),
+                "npnf210.xml": ("iv.i", "iv.ii", "iv.iii", "iv.iv", "iv.v", "iv.vi", "iv.vii",
+                                "iv.viii", "v"),
                 "npnf212.xml": ("ii.iv", "ii.v", "iii.iv", "iii.v"), "npnf213.xml": ("ii",)}
 
 

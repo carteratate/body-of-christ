@@ -100,6 +100,12 @@ _BASIL_SUMMARIES = frozenset(f"ix.{n}" for n in (
 # and CXXV).
 _NPNF207_SKIP = frozenset({"ii.i", "ii.ii", "ii.iii", "iii.i", "iii.ii", "iii.xii", "iv.i",
                            "iv.ii.i", "iv.iv.iii.i", "iv.iv.vi.vi", "iv.iv.ix.iv"})
+# NPNF2-10's editors' divs inside its works: each work's introduction (and De Fide's
+# preface and prefatory note), the editor's note on penitential discipline after
+# Concerning Repentance (iv.vi.iii.xii), and his account of the Altar of Victory that opens
+# the letters (v.i).
+_NPNF210_SKIP = frozenset({"iv.i.i", "iv.ii.i", "iv.iii.i", "iv.iv.i", "iv.iv.ii", "iv.v.i",
+                           "iv.vi.i", "iv.vi.iii.xii", "iv.vii.i", "iv.viii.i", "v.i"})
 # Leo's letters that NPNF2-12 gives only as Feltoe's summary ("(Congratulating him on being
 # present at the synod of Ephesus.)", or in brackets, as the "Second Tome", Letter CLXV,
 # whose text he leaves to the Councils), or by a pointer to another letter ("See Letter
@@ -138,6 +144,22 @@ NPNF_WORKS = {
         NpnfWork("ix", "Basil", "Letters", skip=frozenset({"ix.i"}) | _BASIL_SUMMARIES,
                  letters=True),
     ),
+    # Ambrose's works keep NPNF2-10's own titles where Basil's would be the same ("Three
+    # Books on the Holy Spirit", "Selections from the Letters"), so neither is renamed.
+    "npnf210.xml": tuple(
+        NpnfWork(div, "Ambrose", title, skip=_NPNF210_SKIP, style="ambrose",
+                 letters=div == "v")
+        for div, title in (("iv.i", "On the Duties of the Clergy"),
+                           ("iv.ii", "Three Books on the Holy Spirit"),
+                           ("iv.iii", "On the Decease of His Brother Satyrus"),
+                           ("iv.iv", "Exposition of the Christian Faith"),
+                           ("iv.v", "On the Mysteries"),
+                           ("iv.vi", "Concerning Repentance"),
+                           # Its printed title with its dedication, which stands alone
+                           # in Book I's div above the chapters.
+                           ("iv.vii", "Concerning Virgins, to Marcellina, His Sister"),
+                           ("iv.viii", "Concerning Widows"),
+                           ("v", "Selections from the Letters"))),
     "npnf212.xml": (
         # Named for him here, so Basil's Letters keep their title (`distinct_titles`).
         NpnfWork("ii.iv", "Leo the Great", "Letters of Leo the Great", skip=_LEO_SUMMARIES,
@@ -181,6 +203,9 @@ _NPNF_SENDERS = {
     # NPNF2-13: three letters to Gregory.
     **{("npnf213.xml", div): sender for div, sender in (
         ("ii.v.xxx", "Recared"), ("ii.v.lx", "Columbanus"), ("ii.x.vii", "Felix of Messana"))},
+    # The Memorial of the prefect Symmachus, among Ambrose's letters (rule A takes it
+    # out: he was not a Christian).
+    ("npnf210.xml", "v.iii"): "Symmachus",
 }
 # The line over a chapter, homily or letter that numbers it: "Chapter I.", "Homily IX.",
 # "Letter CCCLX.".
@@ -901,6 +926,37 @@ def _npnf_head(elem) -> tuple[str, str, str, list]:
     return kind, n, titles[0].rstrip(" ."), head
 
 
+# NPNF2-10 (Ambrose): the editors' summary printed under each chapter's (or letter's)
+# head, after Hurter's edition ("The Prefaces and Summaries of Contents are based on
+# those in Father Hurter's Edition"), not Ambrose's (rule G). The heads themselves are
+# <h3>/<h4> lines, outside the text.
+_AMBROSE_SUMMARY_CLASSES = frozenset({"c32", "c31"})
+_AMBROSE_NUMBER = re.compile(
+    r"^(Chapter [IVXLC]+|Prologue|Preface|Introduction|Book [IVXLC]+)\.?\s*(.*)$")
+_AMBROSE_LETTER = re.compile(r"^(?:Epistle|Letter) ([IVXLC]+)[.:]\s*(.*)$")
+_AMBROSE_BOOK = re.compile(r"^Book ([IVXLC]+)\.")
+
+
+def _ambrose_head(filename, elem, parent_map=None) -> _Head:
+    """A chapter's, book's or letter's head in NPNF2-10: its number and title, from the
+    div's title (the volume prints them as heading elements, outside the text), the
+    book it stands in, and the editors' summary under it, cut."""
+    title = _attr_title(elem)
+    notes = [b for b in direct_blocks(elem) if b.get("class") in _AMBROSE_SUMMARY_CLASSES]
+    m = _AMBROSE_LETTER.match(title)
+    if m:
+        return _Head(f"Letter {m.group(1)}", m.group(2).rstrip(" ."), [], notes)
+    m = _AMBROSE_NUMBER.match(title)
+    if m is None:                           # the Sermon against Auxentius, among the letters
+        return _Head(title, "", [], notes)
+    number, rest = m.group(1), m.group(2).rstrip(" .")
+    parent = (parent_map or {}).get(elem)
+    book = _AMBROSE_BOOK.match(_attr_title(parent) + ".") if parent is not None else None
+    if book and not number.startswith("Book"):
+        number = f"Book {book.group(1)}, {number}"
+    return _Head(number, rest, [], notes)
+
+
 # NPNF2-12: Leo's "Letter I." or "Sermon I." and the address or title under it.
 _LEO_NUMBER = re.compile(r"^(Letter|Sermon) ([IVXLC]+)\.$")
 # Where a Leo div's own letter starts, when the div opens with Feltoe's summary of the
@@ -1033,8 +1089,8 @@ def _register_head(filename, elem, parent_map=None) -> _Head:
 
 
 _HEADS = {"basil": _basil_head, "lectures": _lecture_head, "orations": _oration_head,
-          "letters207": _letter207_head, "leo": _leo_head, "pastoral": _pastoral_head,
-          "register": _register_head}
+          "letters207": _letter207_head, "ambrose": _ambrose_head, "leo": _leo_head,
+          "pastoral": _pastoral_head, "register": _register_head}
 
 
 def _letter_part(filename, letter, parent_map):
@@ -1093,8 +1149,11 @@ def _npnf_document(filename, w: NpnfWork, work, parent_map):
         part = _letter_part(filename, elem, parent_map)
         works.append(Work(work_key=elem.get("id"), ordinal=len(works) + 1, title=number,
                           author=_NPNF_SENDERS.get((filename, elem.get("id")), w.author)))
-        chapters.append((None, elem, ChapterPlan(label=title, work_key=elem.get("id"),
-                                                 work_label=number, any_length=True,
+        # A piece with no address (Ambrose's Sermon against Auxentius) is labelled by its
+        # title alone.
+        chapters.append((None, elem, ChapterPlan(label=title or number, work_key=elem.get("id"),
+                                                 work_label=number if title else None,
+                                                 any_length=True,
                                                  headings=marks)))
         if part is not None:
             div, label = part

@@ -1598,6 +1598,11 @@
    "body_chars": 14059391,
    "covered_chars": 14048828,
    "pct": 99.92
+  },
+  "church-fathers/npnf210.xml": {
+   "body_chars": 1810208,
+   "covered_chars": 1810208,
+   "pct": 100.0
   }
  },
  "documents": {

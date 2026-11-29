@@ -90,9 +90,9 @@ def test_split_passages_have_complete_reader_boundaries():
     # 128 since 1.8c parses his text and brings the document back; 142 since 1.8b splits
     # the two Augustine treatise volumes into their 16 works; 109 since 3.1 removes 33
     # works under rules A to C; 112 since 5.6a adds Basil's three works (NPNF2-08); 115
-    # with Cyril's and Gregory of Nazianzus's (NPNF2-07); 120 with Leo's and Gregory the
-    # Great's (NPNF2-12 and NPNF2-13).
-    assert len(docs) == 120
+    # with Cyril's and Gregory of Nazianzus's (NPNF2-07); 129 with Ambrose's nine (NPNF2-10)
+    # and Leo's and Gregory the Great's five (NPNF2-12 and NPNF2-13).
+    assert len(docs) == 129
     for doc in docs:
         groups = defaultdict(list)
         for passage in doc.passages:
@@ -786,6 +786,68 @@ def test_mystagogical_lectures_do_not_take_the_lectures_date():
     assert entry["date_display"] == "347 or 348"
     work = next(x for x in entry["works"] if x["work_key"] == "ii.xxiii")
     assert work["date_display"] == "date disputed" and work["certainty"] == "disputed"
+
+
+# ------------------------------------------------------------------ 5.6a: NPNF2-10
+
+@pytest.fixture(scope="module")
+def ambrose():
+    return {d.metadata["source_key"].split("#")[1]: d
+            for d in build_documents(os.path.join(_SRC, "npnf210.xml"))}
+
+
+def test_npnf210_builds_ambroses_works(ambrose, fathers):
+    assert {k: d.title for k, d in ambrose.items()} == {
+        "iv.i": "On the Duties of the Clergy", "iv.ii": "Three Books on the Holy Spirit",
+        "iv.iii": "On the Decease of His Brother Satyrus",
+        "iv.iv": "Exposition of the Christian Faith", "iv.v": "On the Mysteries",
+        "iv.vi": "Concerning Repentance",
+        "iv.vii": "Concerning Virgins, to Marcellina, His Sister",
+        "iv.viii": "Concerning Widows", "v": "Selections from the Letters"}
+    assert {d.author for d in ambrose.values()} == {"Ambrose"}
+    # Basil's titles stay his: "On the Holy Spirit" and "Letters" are not reused.
+    titles = [d.title for d in fathers if d.author in ("Basil", "Ambrose")]
+    assert "On the Holy Spirit" in titles and "Letters" in titles
+    assert len(titles) == len(set(titles))
+
+
+def test_ambrose_editors_matter_is_cut(ambrose):
+    text = "\n".join(p.content for d in ambrose.values() for p in d.passages)
+    for editor in ("A Bishop’s special office is to teach; St. Ambrose himself",  # a summary
+                   "How admirably Ps. xxxix.",                                     # c31's
+                   "Note on the Penitential Discipline",
+                   "The Prefaces and Summaries of Contents are based on",
+                   "There was a determined move on the part of Symmachus"):       # v.i
+        assert editor not in text, editor
+    assert "Ambrose, Bishop, to the most blessed Prince" in text            # his salutation
+    labels = {p.chapter_label for p in ambrose["iv.i"].passages}
+    assert any(x.startswith("Book I, Chapter I. ") for x in labels)
+    # Book II's own introduction in De Spiritu sancto and De Fide is Ambrose's, labelled.
+    for key in ("iv.ii", "iv.iv"):
+        assert "Book II, Introduction" in {p.chapter_label for p in ambrose[key].passages}
+    satyrus = list(dict.fromkeys(p.chapter_label for p in ambrose["iv.iii"].passages))
+    assert satyrus == ["Book I", "Book II. On the Belief in the Resurrection"]
+
+
+def test_ambrose_letters_are_works(ambrose, fathers):
+    letters = ambrose["v"]
+    works = {w.work_key: (w.title, w.author) for w in letters.works}
+    assert works["v.ii"] == ("Letter XVII", "Ambrose")
+    assert works["v.iii"][1] == "Symmachus"
+    assert works["v.vii"][0] == "Sermon Against Auxentius on the Giving Up of the Basilicas"
+    sermon = next(p for p in letters.passages if p.chapter_key == "v.vii")
+    assert sermon.chapter_label == "Sermon Against Auxentius on the Giving Up of the Basilicas"
+    from scripts.npnf_registry import EXCLUDED
+    assert EXCLUDED["npnf210.xml"]["v.iii"][0] == "rule-a"
+    built = next(d for d in fathers if d.title == "Selections from the Letters")
+    assert "v.iii" not in {p.chapter_key for p in built.passages}
+    import json
+    entry = next(w for w in json.load(open(os.path.join(
+        os.path.dirname(os.path.dirname(__file__)), "registry", "works.json")))
+        if w["work_id"] == "church-fathers/npnf210/v")
+    sermon_work = next(x for x in entry["works"] if x["work_key"] == "v.vii")
+    assert (sermon_work["genre"], sermon_work["date_display"]) == ("sermon", "386")
+    assert entry["genre"] is None              # a mixed volume: letters and a sermon (3.2)
 
 
 # ------------------------------------------------------------------ 5.6a: NPNF2-12, NPNF2-13

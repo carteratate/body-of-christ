@@ -391,6 +391,25 @@ Dates for the facts: the lectures "347 or 348" (Quasten p. 404); the orations an
 
 The works carry no dates: as Doctors, neither is dated for rule A, and the letters and sermons span their pontificates.
 
+## Addendum (5.6a, 28 Nov 2026): Ambrose (NPNF2-10)
+
+Quasten's Latin volume is read in its Spanish edition (*Patrología* III, BAC 1981, ed. Angelo Di Berardino; archive.org `QUASTENPatrologiaIII`, full text).
+
+**Rule A.** Ambrose (Doctor, 1298) passes by limit 2. Of what NPNF2-10 prints by others, the Memorial of Symmachus (the prefect's plea for the Altar of Victory, which Letter XVIII answers) leaves: its author was not a Christian.
+
+**Rule H.** Every work the volume prints is Ambrose's, genuine:
+
+| Work | Quasten (Spanish III) | Date given |
+|---|---|---|
+| De officiis ministrorum | p. 192 | proposals run from 377 (Baronius) to 391 (the Maurists) |
+| De virginibus, De viduis | pp. 193-194 | 377; 377 to 378 |
+| De fide ad Gratianum | p. 196 | books I and II 377 to 378, III to V by 380 |
+| De Spiritu sancto | p. 197 | finished 381 |
+| De mysteriis | p. 199 | about 390; "Faller y Botte han demostrado la autenticidad ambrosiana del escrito" |
+| De paenitentia | p. 201 | 384 to 394 |
+| De excessu fratris | p. 202 | 378 |
+| Sermo contra Auxentium, letters | p. 204 | 386; of the 91 letters only Ep. 23 is held not genuine, and NPNF2-10 does not print it |
+
 ## Files
 
 - `datapipeline/registry/rule_a_R1.json`: 216 entries, as described above, and 16 more for Cyprian's correspondents since 3.1 (232).

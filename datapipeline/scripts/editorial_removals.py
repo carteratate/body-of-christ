@@ -55,7 +55,7 @@ COLLECTION = "church-fathers"
 # NPNF2-04, 1.8a's every other.
 NPNF_FILES = frozenset({"city-of-god.xml", "on-the-holy-trinity.xml"})
 ITEM_FILES = {"npnf204.xml": "1.8d", "npnf207.xml": "5.6a", "npnf208.xml": "5.6a",
-              "npnf212.xml": "5.6a", "npnf213.xml": "5.6a"}
+              "npnf210.xml": "5.6a", "npnf212.xml": "5.6a", "npnf213.xml": "5.6a"}
 ITEMS = ("1.8a", "1.8b", "1.8d", "5.6a")
 REASON = "rule-g-editorial"
 TOMBSTONE = ("This passage was an editor's note and was removed because TheoCorpus shows "
@@ -95,6 +95,34 @@ EXCERPT = 120
 # Sentences the judgment scan flags that were read and are not about who wrote a work
 # (sha1 of the sentence -> why). Filled from the review of the flagged list.
 NOT_JUDGMENTS: dict[str, str] = {
+    # 5.6a, NPNF2-10: the editors' chapter summaries (cut), on doctrine, not authorship.
+    "833d75869d0d": "Ambrose's editors' summary: ascribed",
+    "dd5ad1635917": "Ambrose's editors' summary: attributed",
+    "0c2b5e46e0a4": "Ambrose's editors' summary: forgiveness",
+    "d9dcaa0583b3": "Ambrose's editors' summary: forgiven",
+    "ea34e11f6dd2": "Ambrose's editors' summary: forgives",
+    "b0b94eb71ea6": "Ambrose's editors' summary: attributed",
+    "29c7ea53af0d": "Ambrose's editors' summary: attributed",
+    "a25d691aa490": "Ambrose's editors' summary: ascribe",
+    "80f633e73b94": "Ambrose's editors' summary: forgives",
+    "dec540652b86": "Ambrose's editors' summary: attributed",
+    "6d62c99351c9": "Ambrose's editors' summary: ascribed",
+    "bcfa0ff6f231": "Ambrose's editors' summary: ascribed",
+    "dd2bd722bb1b": "Ambrose's editors' summary: ascribe",
+    "e4c169b9dad2": "Ambrose's editors' summary: attributed",
+    "deaed019ba1d": "Ambrose's editors' summary: forgiveness",
+    "08466a4a750e": "Ambrose's editors' summary: forgive",
+    "d38b1d92a6cf": "Ambrose's editors' summary: forgiveness",
+    "0efcdc7b0d49": "Ambrose's editors' summary: forgiveness",
+    "fb6fab87cf7d": "Ambrose's editors' summary: forgiveness",
+    "9806bc3e153d": "Ambrose's editors' summary: forgiveness",
+    "fbd44954f95f": "Ambrose's editors' summary: forgiveness",
+    "d6d81614a979": "Ambrose's editors' summary: forgiveness",
+    "f46f522d712a": "Ambrose's editors' summary: ascribes",
+    "c655dff0fee0": "Ambrose's editors' summary: forgotten",
+    "f6263b4c3e34": "Ambrose's editors' summary: forgiveness",
+    "f42cb9d3e556": "Ambrose's editors' summary: forgiveness",
+    # 5.6a, NPNF2-12 and NPNF2-13.
     "172ad2f05720": "forgiving",
     "6fc2bd910f27": "forgiveness",
     "a95e90edd239": "forgiveness",

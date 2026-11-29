@@ -354,6 +354,17 @@ WORKS[("church-fathers/npnf207/ii", "ii.xxiii")] = {
     "basis": f"Quasten, Patrología II (BAC 1978), pp. 404-407; CCC, footnotes citing "
              f"\"Catech. myst.\"; {R1_NPNF207}"}
 
+# ---------------------------------------------------------- 5.6a: Ambrose
+
+# NPNF2-10 (5.6a, #205). Ambrose is a Doctor; Quasten (Patrología III, ed. Di Berardino,
+# pp. 192-204) raises no doubt of any work the volume prints, and of the letters only Ep.
+# 23, which it does not print. Symmachus's Memorial leaves under rule A.
+R1_AMBROSE = f"{R1}, 5.6a addendum (Ambrose)"
+for _div in ("iv.i", "iv.ii", "iv.iii", "iv.iv", "iv.v", "iv.vi", "iv.vii", "iv.viii", "v"):
+    DOCUMENTS[f"church-fathers/npnf210/{_div}"] = {"certainty": "genuine",
+                                                   "basis": R1_AMBROSE}
+DOCUMENTS["church-fathers/npnf210/iv.i"]["clavis"] = "CPL 144"
+
 # ---------------------------------------------------------- 5.6a: Leo and Gregory the Great
 
 # NPNF2-12 and NPNF2-13 (5.6a, #205). Both are Doctors. The letters to them that their
