@@ -1448,7 +1448,8 @@ _PAREN_NOTES = frozenset({"npnf111.xml"})
 _PAREN = re.compile(r"\([^()]*\)")
 _NPNF_EDITOR_PAREN = re.compile(
     r"\b[ER]\. ?V\.|\bsee p\.|\bp\. \d|\b[Ss]upra\b|\b[Ii]nfra\b|\b[Aa]bove, p\.|\bnote \d"
-    r"|\b(?:mss?|MSS?|Sav|Ben|Edd?|Field|Montf|Cat)\b\.?|\bComp\. p\."
+    r"|\b(?:\d+|all|most|several|many|some) (?:mss?|MSS?)\b"
+    r"|\b(?:mss?|MSS?|Sav|Ben|Edd?|Field|Montf|Cat)\b\.?|\bComp\. (?:p\.|Hom\.)"
     r"|\b[Mm]od\. text\b|\btext rec\.|\bbest texts\b|^[Rr]ead "
     # variant readings ("δαιμόνων, al. εἰδώλων", "om. τὴν ψυχήν"), the Authorized
     # Version's wording ("A.V. duty", "Auth. Version marg."), and the editors' remarks on
@@ -1457,13 +1458,13 @@ _NPNF_EDITOR_PAREN = re.compile(
     r"|\bas the LXX\b|\bLXX\. (?:lit|true)\b"
     # cross-references to the volume's other homilies and pages ("See Hom. iii. on 2 Cor.",
     # "see on Rom. vii. 7, pp. 420", "Cf. Hom. xvii.").
-    r"|\bpp\. \d|\b[Cc]f\. Hom\.|\b[Ss]ee (?:on |Hom\.|p\.|pp\.|note|(?:[1-3] )?[A-Z][a-z]+\.? [ivxlc]+\.)")
+    r"|\bpp\. \d|\b[Cc]f\. Hom\.|\bHom\. (?:in|on)\b|\b[Ss]ee (?:on |Hom\.|p\.|pp\.|note|(?:[1-3] )?[A-Z][a-z]+\.? [ivxlc]+\.)")
 # What a note in parentheses may begin with that is the translator's and stays, the note
 # after it going: a gloss ("i.e. sacraments, see p. 225…", "Gr. Nature, see p. 365"), a
 # Scripture reference ("Luke xxii. 32, Ben."), or the Greek word read ("μόνος, Cat. and
 # Edd. μόνον").
 _PAREN_KEPT_HEAD = re.compile(
-    r"^(?:i\.\s?e\.\s.+|Gr\.\s.+|or\s.+|Lit\.\s.+"
+    r"^(?:i\.\s?e\.\s.+|Gr\.\s.+|or\s.+|Lit\.\s.+|(?!So$)[A-Z][a-z]+"
     r"|(?:[1-3] )?[A-Z][a-z]+\.? [ivxlc]+\. \d+(?:(?:, ?|–|-)\d+)*"
     r"|[\u0370-\u03ff\u1f00-\u1fff ]+)$")
 
