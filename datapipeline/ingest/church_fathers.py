@@ -1409,14 +1409,20 @@ _NPNF_CARRIED = {"npnf109.xml": (("viii.ii-p4", "viii.iii"),)}
 
 
 # Volumes whose transcription dropped the space a footnote stood before ("require<note>…
-# </note>the aid"): NPNF1-10, in 377 places.
+# </note>the aid", "redemption,”<note>…</note>and adoption"): NPNF1-10, in about 1,400
+# places.
 _SPACED_NOTES = frozenset({"npnf110.xml"})
+# A space goes back between a word, a closing quotation mark or clause punctuation before
+# the note and a word, an opening quotation mark or a parenthesis after it; a note before
+# a closing mark (")", "”", ";", a dash) stays against it, as printed.
+_NOTE_BEFORE = ",;:.?!\u201d\u2019"
+_NOTE_AFTER = "\u201c\u2018("
 
 
 def space_notes(filename, root) -> None:
-    """Put back the space a footnote stands in for where a volume's transcription lost it:
-    a note between two letters gets a space after it, so stripping the note does not run
-    the words together. Only for `_SPACED_NOTES`."""
+    """Put back the space a footnote stands in for where a volume's transcription lost it
+    (`_NOTE_BEFORE`, `_NOTE_AFTER`), so stripping the note does not run the words
+    together. Only for `_SPACED_NOTES`."""
     if filename not in _SPACED_NOTES:
         return
     for parent in root.iter():
@@ -1428,7 +1434,9 @@ def space_notes(filename, root) -> None:
                 # ("…and gave</i><note>…</note><i>it to the disciples").
                 after = child.tail or ("".join(children[k + 1].itertext())
                                        if k + 1 < len(children) else "")
-                if before[-1:].isalpha() and after[:1].isalpha():
+                last, first = before[-1:], after[:1]
+                if ((last.isalpha() or (last and last in _NOTE_BEFORE))
+                        and (first.isalpha() or (first and first in _NOTE_AFTER))):
                     child.tail = " " + (child.tail or "")
                 before = child.tail or before
             else:

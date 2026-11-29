@@ -836,6 +836,8 @@ def test_npnf110_builds_the_homilies_on_matthew():
     text = "\n".join(p.content for p in doc.passages)
     assert "to require the aid of the written Word" in text and "requirethe" not in text
     assert "and gave it to the disciples" in text
+    assert "God hath made manifest, both by His words" in text      # after punctuation
+    assert "redemption,” and adoption" in text                       # after a quotation
     assert "Homily LXXIV · Matt. XXIII. 29, 30" in labels         # no reference line printed
     # The Gospel text each homily expounds stays, marked as its epigraph.
     second = next(p for p in doc.passages if p.chapter_key == "iii.v")
