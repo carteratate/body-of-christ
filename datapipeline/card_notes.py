@@ -210,6 +210,16 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
     "other accounts.": (
         overview("Its Conversations are attributed to Joseph de Beaufort; the close of the "
                  "Fourth draws on other accounts."),),
+    # The dates of 5.6b's Newman texts (`ingest.theologians.APOLOGIA_NOTE`,
+    # `DEVELOPMENT_NOTE` and `IDEA_NOTE`).
+    "First published in 1864; this is the revised text of 1865.": (
+        overview("First published in 1864; this is the revised text of 1865."),),
+    "First published in 1845; this is the revised text of 1878.": (
+        overview("First published in 1845; this is the revised text of 1878."),),
+    "Its discourses date from 1852; its lectures and essays on university subjects, from "
+    "1854 to 1858.": (
+        overview("Its discourses date from 1852; its lectures and essays on university "
+                 "subjects, from 1854 to 1858."),),
     # 5.6b's Pensées (`ingest.theologians.PENSEES_NOTE`).
     "Fragments left at his death in 1662, in the order and numbering of Léon Brunschvicg's "
     "edition.": (
@@ -446,8 +456,13 @@ _SERIES = ("Ante-Nicene Fathers", "Nicene and Post-Nicene Fathers")
 _BODIES = ("Fathers of ", "Benedictines of ")
 
 
-# Documents written in English, whose card names no translator (5.6b).
+# Documents written in English, whose card names no translator (5.6b): Newman's works,
+# Chesterton's.
 WRITTEN_IN_ENGLISH = frozenset({
+    "dc1ce3df-36b5-53c0-a8d6-2f667dd900ec",   # Apologia pro Vita Sua
+    "a510ccd1-2127-5472-830a-ed0d9263207f",   # An Essay on the Development of Christian Doctrine
+    "95f2b6c0-0997-5555-8ba3-86dde970c3bc",   # The Idea of a University
+    "055dab6a-725c-5a3a-96b1-474ff9a1bc52",   # An Essay in Aid of a Grammar of Assent
     "c4fc1ed4-6b5f-58c0-9f28-65666c45084e",   # The Everlasting Man
 })
 

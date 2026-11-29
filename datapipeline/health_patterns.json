@@ -147,20 +147,24 @@
    "roman-curia"
   ],
   "documents": [
+   "055dab6a-725c-5a3a-96b1-474ff9a1bc52",
    "0715be7b-c108-55c0-bad8-d989fb8cdd16",
    "12a82ecc-e4bf-559a-9dba-8d8fbec56ac9",
-   "29c6659f-a7ce-51c1-a485-863b4160e457",
    "38b15a66-fbc3-560f-8a64-363a0ff24ced",
    "4451945f-fec4-5ab0-8d9e-5da62287ed24",
    "44b734e0-b056-5f8d-92e9-0e98e3509848",
-   "4e5b9787-4b81-50ef-8441-8991cc2ae804",
    "725a33d3-8e0c-5d4b-81e4-7c2dc5aefdf6",
    "8dec91d5-0b9f-5121-9b5e-b921e2f1eabe",
+   "95f2b6c0-0997-5555-8ba3-86dde970c3bc",
    "96d72c6a-b005-5e96-9f7f-ceca57042078",
-   "b9d4a449-5cbd-516e-a7e7-f0b30e5f1754",
+   "a510ccd1-2127-5472-830a-ed0d9263207f",
    "bb2ce4ce-5b00-5a10-9a06-d1a5c1343eb2",
-   "c4fc1ed4-6b5f-58c0-9f28-65666c45084e",
+   "dc1ce3df-36b5-53c0-a8d6-2f667dd900ec",
    "f148ae93-66ca-5a32-b0ba-e5d0991b8bb3",
+   "29c6659f-a7ce-51c1-a485-863b4160e457",
+   "4e5b9787-4b81-50ef-8441-8991cc2ae804",
+   "b9d4a449-5cbd-516e-a7e7-f0b30e5f1754",
+   "c4fc1ed4-6b5f-58c0-9f28-65666c45084e",
    "0769c32c-0783-54ce-96e2-def8a53b9014",
    "1788b3a4-def4-559b-a270-7b8e0b6b6df6",
    "1aa96764-3fdc-5c93-bde9-bd04ad7cac7a",
@@ -188,16 +192,6 @@
    ]
   },
   "not_headings": {
-   "20a3c86c-4463-520e-b8fd-e67dcebec19f": [
-    {
-     "text": "…ἦ ῾ τάχα χήρη",
-     "reason": "a line of Homer Ambrose quotes in Greek (Concerning Repentance II.5), not a heading"
-    },
-    {
-     "text": "… τάχα γάρ σε κατακνέουσιν ᾽Αχαιοὶ",
-     "reason": "a line of Homer Ambrose quotes in Greek (Concerning Repentance II.5), not a heading"
-    }
-   ],
    "0715be7b-c108-55c0-bad8-d989fb8cdd16": [
     {
      "text": "5. The Crucified King Himself calls you by your own name: “Come, O my beloved, come, and let Me crown thee!”",
@@ -226,12 +220,6 @@
      "reason": "the promulgation's dating line, not a heading"
     }
    ],
-   "29c6659f-a7ce-51c1-a485-863b4160e457": [
-    {
-     "text": "HERE ENDETH THE CLOUD OF UNKNOWING.",
-     "reason": "the manuscript's explicit, the book's last line"
-    }
-   ],
    "44b734e0-b056-5f8d-92e9-0e98e3509848": [
     {
      "text": "Prayer. The usual Preparatory Prayer",
@@ -258,6 +246,36 @@
      "reason": "the address of the Christmas letter in the Counsels"
     }
    ],
+   "95f2b6c0-0997-5555-8ba3-86dde970c3bc": [
+    {
+     "text": "T. Well, then, what is a going down? Cat.. cat … C. Cat.…",
+     "reason": "a line of the dialogue between a tutor and a candidate (Lecture IV)"
+    },
+    {
+     "text": "T. Cata … C. Cata.…",
+     "reason": "a line of the dialogue between a tutor and a candidate (Lecture IV)"
+    },
+    {
+     "text": "T. No, no; think again; you know better than that. C. (objects) Φαίνω, Φανῶ?",
+     "reason": "a line of the dialogue between a tutor and a candidate (Lecture IV)"
+    },
+    {
+     "text": "T. Because … Persia … C. Because Persia …",
+     "reason": "a line of the dialogue between a tutor and a candidate (Lecture IV)"
+    },
+    {
+     "text": "T. Well, but why don’t you construe it? C. Et scripsisti, you both distinctly.…",
+     "reason": "a line of the dialogue between a tutor and a candidate (Lecture IV)"
+    },
+    {
+     "text": "T. Very good, still, you can express it; try. C. Also, with the second clause?",
+     "reason": "a line of the dialogue between a tutor and a candidate (Lecture IV)"
+    },
+    {
+     "text": "T. Who was Atticus? C. I didn’t think it came into the examination.…",
+     "reason": "a line of the dialogue between a tutor and a candidate (Lecture IV)"
+    }
+   ],
    "9679c400-d314-5394-b916-f6fc27b50104": [
     {
      "text": "You shall have no other gods before me …",
@@ -280,6 +298,20 @@
      "reason": "a row of the Decalogue table after CCC 2051 (Exodus, Deuteronomy, the catechetical formula), not a heading"
     }
    ],
+   "a510ccd1-2127-5472-830a-ed0d9263207f": [
+    {
+     "text": "So much was allowed by this writer; but then he added:--",
+     "reason": "a sentence leading into the quotation that follows"
+    },
+    {
+     "text": "In such passages as these we have",
+     "reason": "a sentence breaking off before the passage it introduces"
+    },
+    {
+     "text": "Such are some of the intellectual principles which are characteristic of Christianity. I observe,--",
+     "reason": "a sentence leading into the quotation that follows"
+    }
+   ],
    "c1b748c6-a250-5ca1-a087-4f6be5e75bbb": [
     {
      "text": "+ PERICLE FELICI Titular Archbishop of Samosata Secretary General of the Second Vatican Ecumenical Council",
@@ -292,16 +324,74 @@
      "reason": "the closing sentence of a section, whose full stop the OCR lost; not a heading"
     }
    ],
+   "dc1ce3df-36b5-53c0-a8d6-2f667dd900ec": [
+    {
+     "text": "I acknowledged the receipt of this work in the following letter:--",
+     "reason": "a sentence leading into the quotation that follows"
+    },
+    {
+     "text": "I thus speak in the Introduction to my Volume:--",
+     "reason": "a sentence leading into the quotation that follows"
+    },
+    {
+     "text": "In the last words of my letter to the Bishop of Oxford I thus resigned my place in the Movement:--",
+     "reason": "a sentence leading into the quotation that follows"
+    },
+    {
+     "text": "Upon this occasion several Catholics wrote to me; I answered one of my correspondents in the same tone:--",
+     "reason": "a sentence leading into the quotation that follows"
+    },
+    {
+     "text": "I wrote in answer as follows:--",
+     "reason": "a sentence leading into the quotation that follows"
+    },
+    {
+     "text": "I said to a friend:--",
+     "reason": "a sentence leading into the quotation that follows"
+    },
+    {
+     "text": "There was a lady, now a nun of the Visitation, to whom at this time I wrote the following letters:--",
+     "reason": "a sentence leading into the quotation that follows"
+    },
+    {
+     "text": "On October the 8th I wrote to a number of friends the following letter:--",
+     "reason": "a sentence leading into the quotation that follows"
+    },
+    {
+     "text": "I wrote to a friend:--",
+     "reason": "a sentence leading into the quotation that follows"
+    },
+    {
+     "text": "The account of this remarkable occurrence is told us in his Life:--",
+     "reason": "a sentence leading into the quotation that follows"
+    }
+   ],
    "f148ae93-66ca-5a32-b0ba-e5d0991b8bb3": [
     {
      "text": "And to the understanding of this He shewed this open example.—",
      "reason": "a sentence leading into the example that follows, ending in a dash"
     }
    ],
+   "29c6659f-a7ce-51c1-a485-863b4160e457": [
+    {
+     "text": "HERE ENDETH THE CLOUD OF UNKNOWING.",
+     "reason": "the manuscript's explicit, the book's last line"
+    }
+   ],
    "35ac3c73-de91-513a-acd4-718f67794c1e": [
     {
      "text": "Vatican City, 10 July 2023",
      "reason": "the dating line closing the Holy Father's responses (5.3a), not a heading"
+    }
+   ],
+   "20a3c86c-4463-520e-b8fd-e67dcebec19f": [
+    {
+     "text": "…ἦ ῾ τάχα χήρη",
+     "reason": "a line of Homer Ambrose quotes in Greek (Concerning Repentance II.5), not a heading"
+    },
+    {
+     "text": "… τάχα γάρ σε κατακνέουσιν ᾽Αχαιοὶ",
+     "reason": "a line of Homer Ambrose quotes in Greek (Concerning Repentance II.5), not a heading"
     }
    ],
    "619bfcf9-8ae3-590c-94dd-bdb9be431c11": [
@@ -337,7 +427,7 @@
   ]
  },
  "R12_note_caller": {
-  "_comment": "A footnote caller left in the text (C-17): Opus A-012's \"(N)\"/\"(N*)\" after a word and a digit glued after punctuation, Opus-2 B-005's number after sentence punctuation and a space (not before a Bible book), and \"[ N ]\". not_after skips a match whose preceding 16 characters end like a Scripture citation (\"Rom. i.\", \"3:16.\") or a reference (\"cf. 1 C,or. 3:7\", a misprint in vatican.va's Ad Gentes 40, 1.1) or the bracketed volume of an Acta Apostolicae Sedis citation (\"AAS [39] 1947\", The Catholic Mind's Menti Nostrae, 1.3d), or a canon (\"can. 823 CIC\", the Roman Curia's Norms, 5.3a). A bracketed verse range after a Bible chapter (\"St. Luke writes in the second Chapter [21]\", \"Mark, Chapter 16 [9]\": the Spiritual Exercises' Mysteries, 5.6b) is a citation. Summa brackets are summa_bracket_numbers'.",
+  "_comment": "A footnote caller left in the text (C-17): Opus A-012's \"(N)\"/\"(N*)\" after a word and a digit glued after punctuation, Opus-2 B-005's number after sentence punctuation and a space (not before a Bible book), and \"[ N ]\". not_after skips a match whose preceding 16 characters end like a Scripture citation (\"Rom. i.\", \"3:16.\") or a reference (\"cf. 1 C,or. 3:7\", a misprint in vatican.va's Ad Gentes 40, 1.1) or the bracketed volume of an Acta Apostolicae Sedis citation (\"AAS [39] 1947\", The Catholic Mind's Menti Nostrae, 1.3d), or a canon (\"can. 823 CIC\", the Roman Curia's Norms, 5.3a). A bracketed verse range after a Bible chapter (\"St. Luke writes in the second Chapter [21]\", \"Mark, Chapter 16 [9]\": the Spiritual Exercises' Mysteries, 5.6b) is a citation, and so is a psalm's Vulgate number after its ordinal (\"the forty-fifth [44]\", Newman's Development, 5.6b); \"No.\" may be capitalised (\"In No. 8 I say\", the Apologia's Tracts). Summa brackets are summa_bracket_numbers'.",
   "skip_collections": [
    "bible",
    "canon-law",
@@ -353,9 +443,11 @@
   "not_after": [
    "\\b[ivxlc]+[.,;]?[\"”’)]?$",
    "\\d[.:][\"”’)]?$",
-   "\\b(?:[Vv]er|[Bb]k|[Cc]f|sess|cap|constitut|ch|chap|c|p|pp|vol|n|no|nos|art|q|a|sect|sec|lib|ep|hom|serm|Trin|can|cann)\\.[\"”’)]?$",
+   "\\b(?:[Vv]er|[Bb]k|[Cc]f|sess|cap|constitut|ch|chap|c|p|pp|vol|n|[Nn]o|[Nn]os|art|q|a|sect|sec|lib|ep|hom|serm|Trin)\\.[\"”’)]?$",
    "\\bAAS\\.? \\[$",
-   "\\b[Cc]hapter(?: \\d{1,3})? \\[$"
+   "\\b[Cc]hapter(?: \\d{1,3})? \\[$",
+   "\\b[a-z]+ty-(?:first|second|third|fourth|fifth|sixth|seventh|eighth|ninth) \\[$",
+   "\\b(?:[Vv]er|[Bb]k|[Cc]f|sess|cap|constitut|ch|chap|c|p|pp|vol|n|no|nos|art|q|a|sect|sec|lib|ep|hom|serm|Trin|can|cann)\\.[\"”’)]?$"
   ]
  },
  "R13_lower_start": {
