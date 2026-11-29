@@ -306,7 +306,10 @@ _NPNF_EDITOR_SPANS = {
     # The translator's source line under Gregory's quotation of Homer (Letter V).
     ("npnf207.xml", "iv.iii.iv-p6"): ("—Od. viii. 492.",),
     # Barmby's reading from Bede, in Augustine's tenth question (Register XI, 64).
-    ("npnf213.xml", "ii.vii.xxx-p54"): (" (ministerium: in Bede, mysterium)",)}
+    ("npnf213.xml", "ii.vii.xxx-p54"): (" (ministerium: in Bede, mysterium)",),
+    # NPNF1-11, Acts Homily XLIX: the Authorized Version's rendering after a reference
+    # whose parenthesis the transcription closes too early.
+    ("npnf111.xml", "vi.xlix-p17"): (" “A man and a wife that agree together.” E.V.)",)}
 _NPNF_NUMBER = re.compile(r"^(Chapter|Homily|Letter) ([IVXLC]+)\.$")
 _CANONICA = re.compile(r"^\(?Canonica \w+\.?\)?$")
 # NPNF2-07: Cyril's number lines ("Lecture IV.", "FIRST CATECHETICAL LECTURE"), Gregory's
@@ -850,6 +853,17 @@ class _NpnfEditor(Editor):
                 if id(block) not in read:
                     edit.removed.append(Removed(edit.locators[id(block)], "bracket",
                                                 span.strip()))
+            if self.source_file in _PAREN_NOTES and "(" in marked:
+                out, spans, cuts = _cut_brackets(
+                    marked, lambda span: bool(_NPNF_EDITOR_PAREN.search(span)), _PAREN)
+                if id(block) not in read:
+                    edit.removed += [Removed(edit.locators[id(block)], "bracket", t)
+                                     for t in spans]
+                if cuts:
+                    marks = [k for k, c in enumerate(marked) if c == "\u2063"]
+                    notes = [n for n, at in zip(notes, marks)
+                             if not any(a <= at < b for a, b in cuts)]
+                marked = out
             if "[" not in marked:
                 read.add(id(block))
                 return marked, notes
@@ -1424,6 +1438,18 @@ def _npnf_document(filename, w: NpnfWork, work, parent_map):
 # the front of the chapter it heads: Lowliness of Mind's transmitted title stands in
 # NPNF1-09's introduction div, after the head lines and before Stephens's introduction.
 _NPNF_CARRIED = {"npnf109.xml": (("viii.ii-p4", "viii.iii"),)}
+
+
+# NPNF1-11's editors print their notes inline in parentheses: readings of the editions and
+# manuscripts ("Edd. τούτους", "3 mss. omit…", "Sav. marg."), cross-references ("supra,
+# p. 83, note 4."), and the Authorized or Revised Version's rendering ("E.V. ‘this,’").
+# Such a parenthesis goes (rule G); the translators' glosses ("i.e. of Baptism", "or
+# Author", "Gr. lawlessly") and Scripture references stay.
+_PAREN_NOTES = frozenset({"npnf111.xml"})
+_PAREN = re.compile(r"\([^()]*\)")
+_NPNF_EDITOR_PAREN = re.compile(
+    r"\b[ER]\. ?V\.|\bsee p\.|\bp\. \d|\b[Ss]upra\b|\b[Ii]nfra\b|\b[Aa]bove, p\.|\bnote \d"
+    r"|\b(?:mss?|MSS?|Sav|Ben|Edd?|Field|Montf|Cat)\b\.?|\bComp\. p\.")
 
 
 # Volumes whose transcription dropped the space a footnote stood before ("require<note>…

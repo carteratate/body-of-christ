@@ -855,6 +855,10 @@ def test_npnf111_builds_the_homilies_on_acts_and_romans():
     assert labels[:2] == ["The Argument", "Homily I · Rom. I. 1, 2"]
     assert "Homily XVIII · Rom. X. 14, 15" in labels
     assert romans.passages[0].content.startswith("As I keep hearing the Epistles of the")
+    # The editors' notes in parentheses go; the translators' glosses stay.
+    text = "\n".join(p.content for d in (acts, romans) for p in d.passages)
+    assert "Edd." not in text and "E.V." not in text and "supra, p." not in text
+    assert "(i.e. of Baptism)" in text and "(Gr. lawlessly)" in text
 
 
 def test_chrysostom_titles_label_or_stay_marked(npnf109):

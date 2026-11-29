@@ -542,7 +542,7 @@
    "\\b[Cc]hapter(?: \\d{1,3})? \\[$",
    "\\b[a-z]+ty-(?:first|second|third|fourth|fifth|sixth|seventh|eighth|ninth) \\[$",
    "\\b(?:[Vv]er|[Bb]k|[Cc]f|sess|cap|constitut|ch|chap|c|p|pp|vol|n|no|nos|art|q|a|sect|sec|lib|ep|hom|serm|Trin|can|cann)\\.[\"”’)]?$",
-   "\\b(?:Phaedr|Phaed|Rep|Symp|Gorg|Tim|Theaet|Leg)\\.$"
+   "\\bPlat\\. [A-Z][a-z]+\\.$"
   ]
  },
  "R13_lower_start": {
