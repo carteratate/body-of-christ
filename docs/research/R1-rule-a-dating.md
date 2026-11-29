@@ -444,6 +444,12 @@ The three homilies on the power of demons, *Concerning Lowliness of Mind* and th
 
 Quasten's list of spurious writings (p. 523) reports Holl's proof that *In paralyticum in die mediae Pentecostes* (PG 61,777-782) is Amphilochius of Iconium's and that *In illud: Pater si possibile est* (PG 61,751-756) is compiled from one of his homilies, and gives Stephens's NPNF1-09 translations as their English. The volume's two homilies are not those. Its "Father if it be possible" homily is the one printed with the subtitle "and against Marcionists and Manichæans; also, that we ought not to rush into danger", and its paralytic is the one "let down through the roof: and concerning the equality of the divine Father and the Son", where Holl's is a homily for mid-Pentecost. Quasten names neither of the volume's homilies as doubtful, so both stay genuine. Carter agreed on 29 Nov 2026 (Decision log). (The PG columns of the volume's two were not checked: NPNF1-09 does not print them.)
 
+## Addendum (5.6a, 29 Nov 2026): Chrysostom (NPNF1-10)
+
+**Rule A.** Chrysostom's homilies on Matthew alone; limit 2 passes them.
+
+**Rule H.** Quasten (Spanish II, p. 485): the ninety homilies are the oldest complete patristic commentary on the first Gospel, preached at Antioch "con toda probabilidad el año 390", and nowhere doubted. Genuine, c. 390.
+
 ## Files
 
 - `datapipeline/registry/rule_a_R1.json`: 216 entries, as described above, and 16 more for Cyprian's correspondents since 3.1 (232).

@@ -225,6 +225,14 @@ NPNF_WORKS = {
             ("xvii", "Letters to Olympias"),
             ("xviii", "Correspondence with Innocent, Bishop of Rome"),
             ("xix", "The Homilies on the Statues to the People of Antioch"))),
+    # NPNF1-10: the ninety homilies on Matthew in one div, each homily a work. The Oxford
+    # edition's title page and preface and Marriott's introductory essay are not read.
+    # CCEL's transcription lacks Homilies LIII, LIV, LVIII and LXXIX, and numbers its divs
+    # as if it did not; the printed number lines are read.
+    "npnf110.xml": (
+        NpnfWork("iii", "John Chrysostom", "Homilies on the Gospel of Saint Matthew",
+                 skip=frozenset({"iii.i", "iii.ii", "iii.iii"}), style="homilies", works=True),
+    ),
 }
 # A letter part of which is another writer's, cut into a work of its own at the paragraph
 # that opens that part, by (file, letter div): (first paragraph id, the part's label).
@@ -1269,10 +1277,46 @@ def _chrysostom_head(filename, elem, parent_map=None) -> _Head:
     return _Head(number, title, lines, notes)
 
 
+# NPNF1-10 on (Chrysostom's exegetical homilies): over each homily the series' running
+# title (on the first), the printed number line ("Homily II."), the reference (c47, "Matt.
+# I. 1.") and the Gospel text the homily expounds (c48, c53, c58, c59). The number and
+# reference make the label; the Gospel text is the homily's own reading, kept as an
+# epigraph, as Cyril's lectures keep theirs.
+_HOMILY_NUMBER = re.compile(r"^Homily ([IVXLC]+)\.?$")
+_HOMILY_REFERENCE_CLASSES = frozenset({"c47"})
+_HOMILY_READING_CLASSES = frozenset({"c48", "c53", "c58", "c59"})
+_HOMILY_BODY_CLASSES = frozenset({"c12", "c13"})
+
+
+def _homily_head(filename, elem, parent_map=None) -> _Head:
+    blocks = [b for b in direct_blocks(elem) if _text(b)]
+    start = next((k for k, b in enumerate(blocks) if b.get("class") in _HOMILY_BODY_CLASSES),
+                 None)
+    if start is None:
+        raise ValueError(f"{elem.get('id')}: no text")
+    number, reference, lines, readings = None, "", [], []
+    for b in blocks[:start]:
+        m = _HOMILY_NUMBER.match(_text(b))
+        if m:
+            number = f"Homily {m.group(1)}"
+            lines.append(b)
+        elif b.get("class") in _HOMILY_REFERENCE_CLASSES:
+            reference = _text(b).rstrip(" .")
+            lines.append(b)
+        elif b.get("class") in _HOMILY_READING_CLASSES:
+            readings.append(b)
+        else:
+            lines.append(b)          # the series' running title, over the first homily
+    if number is None:
+        raise ValueError(f"{elem.get('id')}: no number line")
+    return _Head(number, reference, lines, epigraphs=readings)
+
+
 _HEADS = {"basil": _basil_head, "lectures": _lecture_head, "orations": _oration_head,
           "letters207": _letter207_head, "ambrose": _ambrose_head, "leo": _leo_head,
           "pastoral": _pastoral_head, "register": _register_head,
-          "chrysostom": _chrysostom_head, "dionysius": _dionysius_head}
+          "chrysostom": _chrysostom_head, "dionysius": _dionysius_head,
+          "homilies": _homily_head}
 
 
 def _letter_part(filename, letter, parent_map):

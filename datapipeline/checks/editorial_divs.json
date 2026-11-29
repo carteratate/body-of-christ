@@ -3324,5 +3324,26 @@
   "div": "xix.ii",
   "title": "Preface to the Benedictine Edition.",
   "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf110.xml",
+  "div": "iii.i",
+  "title": "Title Page.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf110.xml",
+  "div": "iii.ii",
+  "title": "Preface to the Oxford Edition.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf110.xml",
+  "div": "iii.iii",
+  "title": "Introductory Essay.",
+  "item": "5.6a"
  }
 ]
