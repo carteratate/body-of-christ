@@ -166,9 +166,21 @@ FATHERS_DATES = {
     # Cyril's lectures: "347 or 348" (Quasten); Gregory's orations and letters span his
     # life, with no one date.
     _CF + "npnf207/ii": (347, "347 or 348", "II (Spanish), Cyril of Jerusalem, p. 404"),
+    # 5.6a: Ambrose (Spanish vol. III, ed. Di Berardino). De officiis has no settled date
+    # (Baronius 377, the Maurists 391); the letters span his episcopate.
+    _CF + "npnf210/iv.i": (None, "between 377 and 391", "III (Spanish), Ambrose, p. 192"),
+    _CF + "npnf210/iv.ii": (381, "381", "III (Spanish), Ambrose, p. 197"),
+    _CF + "npnf210/iv.iii": (378, "378", "III (Spanish), Ambrose, p. 202"),
+    _CF + "npnf210/iv.iv": (377, "377 to 380", "III (Spanish), Ambrose, p. 196"),
+    _CF + "npnf210/iv.v": (390, "c. 390", "III (Spanish), Ambrose, p. 199"),
+    _CF + "npnf210/iv.vi": (384, "384 to 394", "III (Spanish), Ambrose, p. 201"),
+    _CF + "npnf210/iv.vii": (377, "377", "III (Spanish), Ambrose, p. 193"),
+    _CF + "npnf210/iv.viii": (377, "377 to 378", "III (Spanish), Ambrose, p. 194"),
 }
 # Works inside a container, by (work_id, work_key), as FATHERS_DATES.
 FATHERS_WORK_DATES = {
+    # 5.6a: Ambrose's Sermon against Auxentius, among his letters: Palm Sunday 386.
+    (_CF + "npnf210/v", "v.vii"): (386, "386", "III (Spanish), Ambrose, p. 204"),
     (_CF + "third-century-2/iii.iv", "iii.iv.ii.i"): (200, "c. 200", "II, Hippolytus"),
     (_CF + "third-century-2/iii.iv", "iii.iv.i.x"): (204, "c. 204", "II, Hippolytus"),
     (_CF + "third-century-2/v.iii", "v.iii.iii"): (None, "late 2nd century",
@@ -190,7 +202,7 @@ _LETTER = ("apostolic-fathers/ii.ii", "apostolic-fathers/iii.ii", "apostolic-fat
            "apostolic-fathers/vi.ii", "third-century-2/iv.iv", "third-century-3/v.iii",
            "third-century-3/ix.iv", "third-century-3/x.iii", "third-century-3/vi.vii",
            "third-century-3/vi.viii", "third-century-3/vi.x", "npnf208/ix",
-           "npnf207/iv", "dionysius-works/i.iv")
+           "npnf207/iv", "npnf212/ii.iv", "npnf212/iii.v", "npnf213/ii", "dionysius-works/i.iv")
 _TREATISE = ("apostolic-fathers/viii.ii", "apostolic-fathers/viii.iii",
              "apostolic-fathers/viii.iv", "apostolic-fathers/viii.v",
              "apostolic-fathers/viii.vi", "apostolic-fathers/viii.vii",
@@ -204,8 +216,10 @@ _TREATISE = ("apostolic-fathers/viii.ii", "apostolic-fathers/viii.iii",
              "third-century/iii.v", "third-century/iv.iii", "third-fourth-century/iii.ii",
              "third-fourth-century/iii.iii", "third-fourth-century/iii.iv",
              "third-fourth-century/iii.v", "third-fourth-century/v.ii", "incarnation",
-             "npnf208/vii", *(f"dionysius-works/{k}" for k in ("i.ii", "i.iii", "iii.ii",
-                                                              "iii.iii")),
+             "npnf208/vii", "npnf212/iii.iv",
+             *(f"npnf210/{k}" for k in ("iv.i", "iv.ii", "iv.iv", "iv.v",
+                                       "iv.vi", "iv.vii", "iv.viii")),
+             *(f"dionysius-works/{k}" for k in ("i.ii", "i.iii", "iii.ii", "iii.iii")),
              "city-of-god/iv", "city-of-god/v", "on-the-holy-trinity/iv",
              *(f"on-the-holy-trinity/{k}" for k in ("iv.iii", "iv.iv", "iv.v", "iv.vi", "v",
                                                      "v.ii", "v.iii", "v.iv", "v.v", "v.vi",
@@ -216,7 +230,7 @@ FATHERS_GENRES = {
     **{_CF + k: "commentary" for k in ("third-fourth-century/vi.ii", "third-century-3/iv.iv")},
     **{_CF + k: "sermon" for k in ("on-the-holy-trinity/iv.vii", "third-century-3/xi.ix",
                                    "third-century-3/xi.x", "npnf208/viii", "npnf207/ii",
-                                   "npnf207/iii")},
+                                   "npnf207/iii", "npnf210/iv.iii", "npnf212/ii.v")},
     _CF + "third-century/v.ii": "poem",
     _CF + "third-fourth-century/iii.vi": "poem",
     _CF + "on-the-holy-trinity/iv.ii": "manual",
@@ -229,6 +243,7 @@ FATHERS_GENRES = {
 }
 # Works inside a container, by (work_id, work_key).
 FATHERS_WORK_GENRES = {
+    (_CF + "npnf210/v", "v.vii"): "sermon",
     (_CF + "third-century-2/iii.iv", "iii.iv.ii.i"): "treatise",
     (_CF + "third-century-2/iii.iv", "iii.iv.i.x"): "commentary",
     (_CF + "third-century-2/iii.v", "iii.v.iv"): "law",
@@ -275,6 +290,9 @@ TRANSLATION = {
     "church-fathers/on-the-holy-trinity.xml": NPNF1,
     "church-fathers/npnf204.xml": NPNF2,
     "church-fathers/npnf208.xml": "Blomfield Jackson (1895)",
+    "church-fathers/npnf210.xml": ("H. de Romestin, with E. de Romestin and H. T. F. "
+                                   "Duckworth (1896)"),
+    "church-fathers/npnf213.xml": "James Barmby (1898)",
     "church-fathers/dionysius-works.xml": "John Parker (1897 and 1899)",
     "church-fathers/confessions.xml": "E. B. Pusey (1838)",
     "medieval/consolation-of-philosophy.xml": "W. V. Cooper (1902)",
@@ -288,6 +306,11 @@ TRANSLATION_BY_KEY = {
     "church-fathers/npnf207.xml#ii": "Edwin Hamilton Gifford (1894)",
     "church-fathers/npnf207.xml#iii": "Charles Gordon Browne and James Edward Swallow (1894)",
     "church-fathers/npnf207.xml#iv": "Charles Gordon Browne and James Edward Swallow (1894)",
+    # NPNF2-12 (5.6a): Leo's translator and Gregory's.
+    "church-fathers/npnf212.xml#ii.iv": "Charles Lett Feltoe (1895)",
+    "church-fathers/npnf212.xml#ii.v": "Charles Lett Feltoe (1895)",
+    "church-fathers/npnf212.xml#iii.iv": "James Barmby (1895)",
+    "church-fathers/npnf212.xml#iii.v": "James Barmby (1895)",
     "medieval/proslogium-monologium-and-cur-deus-homo.xml#iii": "Sidney Norton Deane (1903)",
     "medieval/proslogium-monologium-and-cur-deus-homo.xml#iv": "Sidney Norton Deane (1903)",
     "medieval/proslogium-monologium-and-cur-deus-homo.xml#vi": "James Gardiner Vose (1854-1855)",
@@ -407,5 +430,8 @@ def derive(document: Document, row: dict | None, entry: dict) -> dict:
 def card_translator(facts: dict) -> str | None:
     """The translator the result card names (4.4), written once into works.json from the
     credit line or the translation (`card_notes.card_translator`), where the Library and
-    the overview keep reading `translation` and `source_credit` as 2.3 set them."""
+    the overview keep reading `translation` and `source_credit` as 2.3 set them. A work
+    written in English (`card_notes.WRITTEN_IN_ENGLISH`) names none: ""."""
+    if facts.get("document_id") in card_notes.WRITTEN_IN_ENGLISH:
+        return ""
     return card_notes.card_translator(facts.get("source_credit"), facts.get("translation"))
