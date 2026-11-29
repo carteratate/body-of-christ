@@ -667,6 +667,7 @@ class AggregateCheck(Check):
 
 # Document IDs (frozen in datapipeline/registry/works.json; a test holds the titles).
 CATECHISM = "9679c400-d314-5394-b916-f6fc27b50104"
+COMPENDIUM = "800373b1-d6c8-5a26-8910-8d1485b224c2"
 CANON_LAW = "aa889573-50b2-5a1d-9264-f309583c0c1b"
 SUMMA = "31b2bc0a-0b16-5002-822a-26d3215dd256"
 PSALMS = "12ffdbe3-6498-55b7-bef6-afbf368461ea"
@@ -979,8 +980,25 @@ CHECKS: list[Check] = [
         collections=("catechism",),
         expect=all_of(
             Some(Match(document=CATECHISM, reference=r"2267", text="inadmissible")),
-            NoneOf(Match(text="practically non-existent", what="the 1997 text of §2267")),
+            # The CCC's own 1997 text; the Compendium's Q. 469, which gives it, carries a
+            # caution on its card (5.5.compendium-469-caution).
+            NoneOf(Match(document=CATECHISM, text="practically non-existent",
+                         what="the 1997 text of §2267")),
         ),
+    ),
+    SqlCheck(
+        id="5.5.compendium-469-caution", items="5.5, 4.4",
+        proves="The Compendium's Q. 469, written before the 2018 revision of CCC 2267, "
+               "carries a caution that points to CCC 2267.",
+        sql=f"""
+            SELECT count(*) FILTER (WHERE c.note = $2
+                                     AND c.metadata->>'note_kind' = 'authority') AS cautioned
+            FROM chunks c JOIN documents d ON d.id = c.document_id
+            WHERE c.document_id = $1 AND c.anchor = 'q/469' AND {VISIBLE}
+        """,
+        params=(COMPENDIUM, "Written before the 2018 revision of CCC 2267; for current "
+                            "teaching see CCC 2267."),
+        expect=Row({"cautioned": 1}),
     ),
     SqlCheck(
         id="4.2.ccc-2267-history", items="4.2, 1.6",
