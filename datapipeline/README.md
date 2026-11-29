@@ -130,7 +130,7 @@ which transaction mode (port 6543) could leave held on a pooled connection.
   `QDRANT_WRITE_COLLECTION` overrides the collection name for a local run.
   The collection is int8 scalar-quantized (`qdrant_schema.py`): the int8 copy (1.5 KB a
   passage) stays in RAM and the float32 originals (6 KB a passage) go on disk, where the
-  API reads them only to rescore its oversampled candidates (`QDRANT_OVERSAMPLING`,
+  API reads them to rescore its oversampled candidates (`QDRANT_OVERSAMPLING`,
   `QDRANT_RESCORE`). Once both the live and the staged collection are quantized, a
   publish needs about 0.35 GB of the free cluster's 1 GB of RAM at 100,000 passages, where
   float32 in RAM would need 1.3 GB. The first quantized publish still holds a float32

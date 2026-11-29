@@ -6,7 +6,7 @@ It never deletes or reshapes a collection, so no publish can empty the live one.
 
 Passage collections are int8 scalar-quantized. The quantized copy (a quarter of the
 float32 size) stays in RAM and is what HNSW searches; the original vectors live on
-disk and are read only to rescore the oversampled candidates (the API's
+disk and are read to rescore the oversampled candidates (the API's
 `QDRANT_OVERSAMPLING` and `QDRANT_RESCORE`). That keeps a publish, which holds the live
 and the staged collection at once, inside the free cluster's 1 GB of RAM. A collection
 created before this change keeps its float32 vectors in RAM until a publish replaces it.
