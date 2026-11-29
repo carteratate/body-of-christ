@@ -33,7 +33,8 @@ import defusedxml.ElementTree as ET
 import headings
 from model import Document
 from normalize.caps import smart_title_case
-from ingest import gutenberg_text
+from identity import PIECE_MARK
+from ingest import catena, gutenberg_text
 from ingest.common import _block_text, _build_parent_map
 from ingest.keys import THEOLOGIANS
 from ingest.editorial import PLAIN_CALLERS, ChapterEdit, Editor, Removed
@@ -1670,6 +1671,85 @@ def _append(first, nxt) -> None:
     first.extend(list(nxt))
 
 
+# --------------------------------------------------------------------------- Catena Aurea
+
+# Aquinas's Catena Aurea on Matthew and Mark (the Oxford translation, 1841-1842; CCEL's
+# "tr. William Whiston" is a metadata error, R6): each Gospel chapter (div2) a reader
+# chapter, its passages each one Father's consecutive quotations on one verse
+# (`ingest.catena`), the Gospel verse they comment on opening the first, marked level 1.
+# Left out: the title page, CCEL's index, the Oxford editors' notes and references in
+# brackets (rule G; their Scripture references kept as footnotes) and the quotations rule
+# A excludes (`catena.EXCLUDED`). Each chapter's div is replaced in the tree by one div per
+# passage, under the chapter's id, so its paragraphs keep their ids; the passage's author
+# and verse ride in its plan and become `passage_author` and `unit_label`
+# (`_catena_finish`).
+OXFORD_CATENA = "Oxford translation, edited by John Henry Newman (1842)"
+
+
+def _catena_paragraph(para: catena.Para):
+    p = Element("p", {"id": para.pid})
+    last = None
+    for kind, text in para.pieces:
+        if kind == "note":
+            last = Element("note")
+            last.text = text.strip()
+            p.append(last)
+        elif last is None:
+            p.text = (p.text or "") + text
+        else:
+            last.tail = (last.tail or "") + text
+    p.text = (p.text or "").lstrip()
+    return p
+
+
+def _catena_chapters(root):
+    out = []
+    for book in root.iter("div1"):
+        for div in [d for d in book if d.tag == "div2"]:
+            groups = catena.read_chapter(div)
+            label = " ".join((div.get("title") or "").split())
+            ch = div.get("id")
+            position = list(book).index(div)
+            book.remove(div)
+            for k, group in enumerate(groups):
+                elem = Element("div2", {"id": ch})
+                for para in group.lemma + group.paras:
+                    elem.append(_catena_paragraph(para))
+                first = (group.lemma or group.paras)[0].pid
+                plan = ChapterPlan(
+                    label=label, anchor=f"{ch}/{first.removeprefix(ch + '-')}",
+                    any_length=True,
+                    headings=tuple((lemma.pid, 1, False) for lemma in group.lemma),
+                    meta={"catena_author": group.author, "catena_verse": group.verse})
+                book.insert(position + k, elem)
+                out.append((None, elem, plan))
+    return out
+
+
+def _catena_finish(doc: Document) -> Document:
+    """Each passage's quoted author and verse, out of its metadata: `passage_author`,
+    `unit_label` ("Ver. 1") and its reference, which cites the verse and the Father
+    ("Catena Aurea: Gospel of Matthew, Chapter 1, Ver. 1, Jerome"), numbered where one
+    Father comes twice on a verse ("Rabanus Maurus (2)"), a split piece's part after."""
+    seen: dict[str, list[str]] = {}
+    for p in doc.passages:
+        meta = dict(p.metadata or {})
+        p.passage_author = meta.pop("catena_author")
+        p.unit_label = meta.pop("catena_verse")
+        p.metadata = meta
+        base = f"{doc.title}, {p.chapter_label}"
+        cite = ", ".join(x for x in (base, p.unit_label, p.passage_author) if x)
+        group = p.anchor.split(PIECE_MARK)[0]
+        groups = seen.setdefault(cite, [])
+        if group not in groups:
+            groups.append(group)
+        n = groups.index(group) + 1
+        if not p.reference.startswith(base):
+            raise ValueError(f"{doc.title}: reference {p.reference!r}")
+        p.reference = f"{cite}{f' ({n})' if n > 1 else ''}{p.reference[len(base):]}"
+    return doc
+
+
 # --------------------------------------------------------------------------- Pascal, Chesterton
 
 # Pensées (Trotter, 1910, the Harvard Classics text): the fourteen sections of
@@ -1909,6 +1989,15 @@ WORKS: tuple[ThmlWork, ...] = (
              url="https://ccel.org/ccel/c/chesterton/everlasting.xml",
              title="The Everlasting Man", author="G. K. Chesterton", year=1925,
              translation=None, chapters=_everlasting_chapters, genre="other"),   # apologetics
+    # Aquinas compiled the Matthew in 1262-1264 and the Mark about 1265.
+    ThmlWork(file="aquinas-catena1.xml", url="https://ccel.org/ccel/a/aquinas/catena1.xml",
+             title="Catena Aurea: Gospel of Matthew", author="Thomas Aquinas (compiler)",
+             year=1264, translation=OXFORD_CATENA, chapters=_catena_chapters,
+             genre="commentary"),
+    ThmlWork(file="aquinas-catena2.xml", url="https://ccel.org/ccel/a/aquinas/catena2.xml",
+             title="Catena Aurea: Gospel of Mark", author="Thomas Aquinas (compiler)",
+             year=1265, translation=OXFORD_CATENA, chapters=_catena_chapters,
+             genre="commentary"),
 )
 
 
@@ -1918,7 +2007,10 @@ def build_work(work: ThmlWork) -> Document:
             else _read_root(path))
     chapters = work.chapters(root)
     _verse_blocks([div for _, div, _ in chapters], work)
-    if not work.ebook and work.file not in _NO_REJOIN_FILES:   # a printed paragraph
+    # A Gutenberg paragraph is the printed one; a Catena passage is one Father's already;
+    # the files in `_NO_REJOIN_FILES` print each paragraph whole.
+    if (not work.ebook and work.file not in catena.FILES
+            and work.file not in _NO_REJOIN_FILES):
         _rejoin_split_paragraphs([div for _, div, _ in chapters], work)
     parent_map = _build_parent_map(root)
     editor = _WorkEditor(work.file, work.source_key, parent_map,
@@ -1934,7 +2026,7 @@ def build_work(work: ThmlWork) -> Document:
         raise ValueError(f"{work.file}: no passages")
     doc.translation = work.translation
     doc.notes = work.notes
-    return doc
+    return _catena_finish(doc) if work.file in catena.FILES else doc
 
 
 def genre(source_key: str) -> str | None:

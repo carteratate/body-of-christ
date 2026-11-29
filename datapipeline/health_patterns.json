@@ -147,23 +147,25 @@
    "roman-curia"
   ],
   "documents": [
-   "055dab6a-725c-5a3a-96b1-474ff9a1bc52",
    "0715be7b-c108-55c0-bad8-d989fb8cdd16",
    "12a82ecc-e4bf-559a-9dba-8d8fbec56ac9",
+   "29c6659f-a7ce-51c1-a485-863b4160e457",
    "38b15a66-fbc3-560f-8a64-363a0ff24ced",
+   "3a0c58c7-d375-5706-a05f-77651d90df5a",
    "4451945f-fec4-5ab0-8d9e-5da62287ed24",
    "44b734e0-b056-5f8d-92e9-0e98e3509848",
+   "4e5b9787-4b81-50ef-8441-8991cc2ae804",
+   "6223b848-d680-53f9-b781-ecddad91aa39",
    "725a33d3-8e0c-5d4b-81e4-7c2dc5aefdf6",
    "8dec91d5-0b9f-5121-9b5e-b921e2f1eabe",
-   "95f2b6c0-0997-5555-8ba3-86dde970c3bc",
    "96d72c6a-b005-5e96-9f7f-ceca57042078",
-   "a510ccd1-2127-5472-830a-ed0d9263207f",
-   "bb2ce4ce-5b00-5a10-9a06-d1a5c1343eb2",
-   "dc1ce3df-36b5-53c0-a8d6-2f667dd900ec",
-   "f148ae93-66ca-5a32-b0ba-e5d0991b8bb3",
-   "29c6659f-a7ce-51c1-a485-863b4160e457",
-   "4e5b9787-4b81-50ef-8441-8991cc2ae804",
    "b9d4a449-5cbd-516e-a7e7-f0b30e5f1754",
+   "bb2ce4ce-5b00-5a10-9a06-d1a5c1343eb2",
+   "f148ae93-66ca-5a32-b0ba-e5d0991b8bb3",
+   "055dab6a-725c-5a3a-96b1-474ff9a1bc52",
+   "95f2b6c0-0997-5555-8ba3-86dde970c3bc",
+   "a510ccd1-2127-5472-830a-ed0d9263207f",
+   "dc1ce3df-36b5-53c0-a8d6-2f667dd900ec",
    "c4fc1ed4-6b5f-58c0-9f28-65666c45084e",
    "0769c32c-0783-54ce-96e2-def8a53b9014",
    "1788b3a4-def4-559b-a270-7b8e0b6b6df6",
@@ -220,6 +222,12 @@
      "reason": "the promulgation's dating line, not a heading"
     }
    ],
+   "29c6659f-a7ce-51c1-a485-863b4160e457": [
+    {
+     "text": "HERE ENDETH THE CLOUD OF UNKNOWING.",
+     "reason": "the manuscript's explicit, the book's last line"
+    }
+   ],
    "44b734e0-b056-5f8d-92e9-0e98e3509848": [
     {
      "text": "Prayer. The usual Preparatory Prayer",
@@ -244,6 +252,62 @@
     {
      "text": "Player of Ninepins on the Mountain of Carmel",
      "reason": "the address of the Christmas letter in the Counsels"
+    }
+   ],
+   "9679c400-d314-5394-b916-f6fc27b50104": [
+    {
+     "text": "You shall have no other gods before me …",
+     "reason": "a row of the Decalogue table after CCC 2051 (Exodus, Deuteronomy, the catechetical formula), not a heading"
+    },
+    {
+     "text": "You shall not take the name of the LORD your God in vain …",
+     "reason": "a row of the Decalogue table after CCC 2051 (Exodus, Deuteronomy, the catechetical formula), not a heading"
+    },
+    {
+     "text": "Observe the sabbath day, to keep it holy …",
+     "reason": "a row of the Decalogue table after CCC 2051 (Exodus, Deuteronomy, the catechetical formula), not a heading"
+    },
+    {
+     "text": "Honor your father and your mother …",
+     "reason": "a row of the Decalogue table after CCC 2051 (Exodus, Deuteronomy, the catechetical formula), not a heading"
+    },
+    {
+     "text": "Neither shall you covet your neighbor's wife …",
+     "reason": "a row of the Decalogue table after CCC 2051 (Exodus, Deuteronomy, the catechetical formula), not a heading"
+    }
+   ],
+   "c1b748c6-a250-5ca1-a087-4f6be5e75bbb": [
+    {
+     "text": "+ PERICLE FELICI Titular Archbishop of Samosata Secretary General of the Second Vatican Ecumenical Council",
+     "reason": "the Secretary General's signature under the Preliminary Note of Explanation, not a heading"
+    }
+   ],
+   "c6d78d5e-5f23-5f86-b0ca-97a741e186bf": [
+    {
+     "text": "By these, and similar arguments, the pastor will be able to instruct the faithful in this Article",
+     "reason": "the closing sentence of a section, whose full stop the OCR lost; not a heading"
+    }
+   ],
+   "f148ae93-66ca-5a32-b0ba-e5d0991b8bb3": [
+    {
+     "text": "And to the understanding of this He shewed this open example.—",
+     "reason": "a sentence leading into the example that follows, ending in a dash"
+    }
+   ],
+   "35ac3c73-de91-513a-acd4-718f67794c1e": [
+    {
+     "text": "Vatican City, 10 July 2023",
+     "reason": "the dating line closing the Holy Father's responses (5.3a), not a heading"
+    }
+   ],
+   "3a0c58c7-d375-5706-a05f-77651d90df5a": [
+    {
+     "text": "There follows: “And gave to them, and said, ‘Take, eat: This is My Body.’ “",
+     "reason": "the Catena's connective, quoting the verse its Father goes on to"
+    },
+    {
+     "text": "There follows: “And He said unto them, ‘This is My Blood of the New Testament, which is shed for many.’ “",
+     "reason": "the Catena's connective, quoting the verse its Father goes on to"
     }
    ],
    "95f2b6c0-0997-5555-8ba3-86dde970c3bc": [
@@ -276,28 +340,6 @@
      "reason": "a line of the dialogue between a tutor and a candidate (Lecture IV)"
     }
    ],
-   "9679c400-d314-5394-b916-f6fc27b50104": [
-    {
-     "text": "You shall have no other gods before me …",
-     "reason": "a row of the Decalogue table after CCC 2051 (Exodus, Deuteronomy, the catechetical formula), not a heading"
-    },
-    {
-     "text": "You shall not take the name of the LORD your God in vain …",
-     "reason": "a row of the Decalogue table after CCC 2051 (Exodus, Deuteronomy, the catechetical formula), not a heading"
-    },
-    {
-     "text": "Observe the sabbath day, to keep it holy …",
-     "reason": "a row of the Decalogue table after CCC 2051 (Exodus, Deuteronomy, the catechetical formula), not a heading"
-    },
-    {
-     "text": "Honor your father and your mother …",
-     "reason": "a row of the Decalogue table after CCC 2051 (Exodus, Deuteronomy, the catechetical formula), not a heading"
-    },
-    {
-     "text": "Neither shall you covet your neighbor's wife …",
-     "reason": "a row of the Decalogue table after CCC 2051 (Exodus, Deuteronomy, the catechetical formula), not a heading"
-    }
-   ],
    "a510ccd1-2127-5472-830a-ed0d9263207f": [
     {
      "text": "So much was allowed by this writer; but then he added:--",
@@ -310,18 +352,6 @@
     {
      "text": "Such are some of the intellectual principles which are characteristic of Christianity. I observe,--",
      "reason": "a sentence leading into the quotation that follows"
-    }
-   ],
-   "c1b748c6-a250-5ca1-a087-4f6be5e75bbb": [
-    {
-     "text": "+ PERICLE FELICI Titular Archbishop of Samosata Secretary General of the Second Vatican Ecumenical Council",
-     "reason": "the Secretary General's signature under the Preliminary Note of Explanation, not a heading"
-    }
-   ],
-   "c6d78d5e-5f23-5f86-b0ca-97a741e186bf": [
-    {
-     "text": "By these, and similar arguments, the pastor will be able to instruct the faithful in this Article",
-     "reason": "the closing sentence of a section, whose full stop the OCR lost; not a heading"
     }
    ],
    "dc1ce3df-36b5-53c0-a8d6-2f667dd900ec": [
@@ -364,24 +394,6 @@
     {
      "text": "The account of this remarkable occurrence is told us in his Life:--",
      "reason": "a sentence leading into the quotation that follows"
-    }
-   ],
-   "f148ae93-66ca-5a32-b0ba-e5d0991b8bb3": [
-    {
-     "text": "And to the understanding of this He shewed this open example.—",
-     "reason": "a sentence leading into the example that follows, ending in a dash"
-    }
-   ],
-   "29c6659f-a7ce-51c1-a485-863b4160e457": [
-    {
-     "text": "HERE ENDETH THE CLOUD OF UNKNOWING.",
-     "reason": "the manuscript's explicit, the book's last line"
-    }
-   ],
-   "35ac3c73-de91-513a-acd4-718f67794c1e": [
-    {
-     "text": "Vatican City, 10 July 2023",
-     "reason": "the dating line closing the Holy Father's responses (5.3a), not a heading"
     }
    ],
    "20a3c86c-4463-520e-b8fd-e67dcebec19f": [

@@ -2,7 +2,8 @@
 Francis de Sales, Julian of Norwich, Thérèse of Lisieux and Ignatius of Loyola; and from
 Project Gutenberg text, Alphonsus Liguori, Brother Lawrence and John Henry Newman; the
 Cloud of Unknowing, Walter Hilton, Pascal's Pensées and Chesterton's Everlasting Man
-from CCEL ThML."""
+from CCEL ThML; and Aquinas's Catena Aurea on Matthew and Mark, each quotation
+attributed to the Father quoted."""
 import os, sys
 os.environ.setdefault("DATABASE_URL", "postgresql://test:test@localhost/test")
 os.environ.setdefault("OPENAI_API_KEY", "sk-test")
@@ -56,6 +57,8 @@ def test_the_documents_under_the_collection_key():
     assert sorted(docs) == ["An Essay in Aid of a Grammar of Assent",
                             "An Essay on the Development of Christian Doctrine",
                             "Apologia pro Vita Sua",
+                            "Catena Aurea: Gospel of Mark",
+                            "Catena Aurea: Gospel of Matthew",
                             "Introduction to the Devout Life",
                             "Pensées",
                             "Revelations of Divine Love",
@@ -77,7 +80,8 @@ def test_the_documents_under_the_collection_key():
         assert d.author in ("Teresa of Avila", "Francis de Sales", "Julian of Norwich",
                             "Thérèse of Lisieux", "Ignatius of Loyola",
                             "Alphonsus Liguori", "Brother Lawrence", "John Henry Newman",
-                            "Anonymous", "Walter Hilton", "Blaise Pascal", "G. K. Chesterton")
+                            "Anonymous", "Walter Hilton", "Blaise Pascal", "G. K. Chesterton",
+                            "Thomas Aquinas (compiler)")
         # The source key is the file's path under sources/.
         assert "../" + d.metadata["source_key"] == d.metadata["source_file"]
     assert (_castle().year, _life().year) == (1577, 1565)
@@ -899,6 +903,130 @@ def test_treatise_is_its_sixteen_chapters():
     assert "Dear Brother in Christ, —There be in the" in first.content
     assert "Written by WALTER HILTON" not in _text(doc)
     assert _text(doc).rstrip().endswith("Amen.")                  # "FINIS." is the printer's
+
+
+# --------------------------------------------------------------------------- Catena Aurea
+
+def _matthew():
+    return _built()["Catena Aurea: Gospel of Matthew"]
+
+
+def _mark():
+    return _built()["Catena Aurea: Gospel of Mark"]
+
+
+# An excluded author's name as the Catena prints it before a quotation.
+_EXCLUDED_NAME = re.compile(r"(?:^|(?<=[.?!\u201d\u2019]\s))(?:Pseudo-Chrys|Psuedo-Chrys|Pseudo-Chyrs|"
+                            r"Origen|Origin|Theophylact|Theophlyact|Theophyact|Josephus|Euseb|"
+                            r"Theod)\b\.?(?:[^:\n]{0,160}?\s*:|\s*[;\u201d])\s", re.MULTILINE)
+
+
+def test_catena_reads_every_name_the_file_prints():
+    """Every source paragraph that opens with a name is read as a new quotation, so a
+    misprinted name never leaves a quotation under the Father before it."""
+    from ingest import catena as C
+    opens = re.compile(rf"^\[?(?:{C._NAMES})\b", re.IGNORECASE)
+    for name in sorted(C.FILES):
+        root = T._read_root(os.path.join(T._SRC, name))
+        for div in root.iter("div2"):
+            raw = {p.get("id"): C._flat(p) for p in div if p.tag == "p"}
+            read = {para.pid for para, _ in C._authored(div)}
+            for para, named in C._authored(div):
+                if para.cls == "normal" and para.pid in raw and opens.match(raw[para.pid]):
+                    assert named, (para.pid, raw[para.pid][:60])
+            # No paragraph that opens with a name is passed over, whatever its class.
+            assert not [pid for pid, text in raw.items() if opens.match(text)
+                        and pid not in read], div.get("id")
+
+
+def test_catena_names_read_to_their_authors():
+    from ingest import catena as C
+    assert C.label("Chrys., Hom. in Matt., Hom. ii: Or he therefore") == ("Chrysostom", 32)
+    assert C.label("Pseudo-Chrys., Hom. in Matt., Hom. i: Matthew")[0] == C.OPUS_IMPERFECTUM
+    assert C.label("Gloss. ord.: The full expression")[0] == "Glossa Ordinaria"
+    assert C.label("Gloss. interlin.: x")[0] == "Glossa Interlinearis"
+    assert C.label("Gloss.: x")[0] == "The Gloss"
+    assert C.label("Gregory Nyss.: x")[0] == "Gregory of Nyssa"
+    assert C.label("Greg., Hom. in Ev., xii, 1: By")[0] == "Gregory the Great"
+    assert C.label("Raban.: x")[0] == C.label("Rabanus: x")[0] == "Rabanus Maurus"
+    # The name the label gives, not the editors' identification after it.
+    assert C.label("Severianus, ap. Chrysologum, sermon 89: x")[0] == "Severian of Gabala"
+    assert C.label("Ambrose, Ambrosiaster, Serm. 12. 1: x")[0] == "Ambrose"
+    assert C.label("Greg. Nyss.: x")[0] == C.label("Gregory Nyss.: x")[0] == "Gregory of Nyssa"
+    # The file's misprints read as the names they misspell.
+    assert C.label("Chyrs.: x")[0] == "Chrysostom"
+    assert C.label("Theophlyact: x")[0] == C.label("Theophyact: x")[0] == C.THEOPHYLACT
+    assert C.label("Origin: x")[0] == C.ORIGEN
+    # The translator's links within a quotation, and Faustus inside Augustine's reply,
+    # are no names.
+    for text in ("It goes on: \u201cAnd", "There follows: \u201cAnd", "Faustus: Supposing"):
+        assert C.label(text) is None
+    # A name the file ends with a semicolon or a closing quote.
+    assert C.label("Chrys.; That")[0] == C.label("Chrys.\u201d Because")[0] == "Chrysostom"
+    assert C.label("Pseudo-Jerome; Or by this")[0] == "Pseudo-Jerome"
+    assert C.EXCLUDED == {C.OPUS_IMPERFECTUM, C.ORIGEN, C.THEOPHYLACT, C.JOSEPHUS,
+                          C.EUSEBIUS, C.THEODORE}
+
+
+def test_catena_attributes_every_passage_to_one_father():
+    from ingest import catena as C
+    for doc, chapters in ((_matthew(), 28), (_mark(), 16)):
+        assert len({p.chapter_key for p in doc.passages}) == chapters
+        assert all(p.passage_author for p in doc.passages)
+        assert not {p.passage_author for p in doc.passages} & C.EXCLUDED
+        # No passage holds a second Father's name, at a paragraph's start or after a
+        # sentence end: each opens a passage of its own. Contra Faustum's speakers are
+        # Augustine's own lines.
+        for p in doc.passages:
+            for para in p.content.split("\n\n"):
+                if para.startswith("Augustine; "):
+                    continue
+                assert C.label(para) is None, (p.anchor, para[:60])
+                assert C._INNER.search(para) is None, (p.anchor, para[:60])
+            assert not _EXCLUDED_NAME.search(p.content), p.anchor
+            # No editors' source is left over where the name was taken out: a verse
+            # number from a reference it held ("5: This text"), a stray stop, a work.
+            heads = {p.content[m["at"]:m["end"]] for m in p.metadata.get("headings") or []}
+            for para in p.content.split("\n\n"):
+                if para not in heads:
+                    assert not re.match(r"^(?:\d+:\s|[.;:,]|Hom\.|Hierom\.)", para), \
+                        (p.anchor, para[:40])
+        assert len({p.reference for p in doc.passages}) == len(doc.passages)
+        assert doc.author == "Thomas Aquinas (compiler)"
+        assert doc.translation == "Oxford translation, edited by John Henry Newman (1842)"
+    # Isidore's letters are Isidore of Pelusium's.
+    assert any(p.passage_author == "Isidore of Pelusium" for p in _matthew().passages)
+    first = _matthew().passages[0]
+    assert (first.passage_author, first.unit_label, first.reference) == (
+        "Jerome", "Ver. 1", "Catena Aurea: Gospel of Matthew, Chapter 1, Ver. 1, Jerome")
+    assert [(t, lvl) for t, lvl, _ in _heads(first)] == [
+        ("Ver. 1. The book of the generation of Jesus Christ, the Son of David, the Son "
+         "of Abraham.", 1)]
+    assert first.content.split("\n\n")[1].startswith("\u2018The face of a man\u2019")
+
+
+def test_catena_leaves_out_rule_a_quotations_and_the_editors_brackets():
+    from ingest import catena as C
+    text = "\n\n".join(p.content for p in _matthew().passages)
+    assert "Matthew wrote for the Jews, and in Hebrew" not in text       # Pseudo-Chrys.
+    assert "[" not in text and "]" not in text and "ed. note" not in text
+    authors = {p.passage_author for p in _mark().passages}
+    assert "Bede" in authors and "Pseudo-Jerome" in authors and "Theophylact" not in authors
+    # Mark's "Pseudo-Chrys." is Victor of Antioch's catena, kept (Carter, 28 Nov 2026);
+    # Matthew's is the Opus imperfectum, left out.
+    victor = [p for p in _mark().passages if p.passage_author == C.VICTOR_OF_ANTIOCH]
+    assert C.VICTOR_OF_ANTIOCH == "Pseudo-Chrysostom (Victor of Antioch)" and len(victor) == 109
+    assert C.VICTOR_OF_ANTIOCH not in {p.passage_author for p in _matthew().passages}
+    notes = sum(p.metadata.get("editor_note_count", 0) for p in _matthew().passages)
+    refs = [f["text"] for p in _matthew().passages for f in p.metadata.get("footnotes") or []]
+    assert notes == 885 and len(refs) == 581 and "Isa 53:8." in refs
+    # Faustus speaks inside Augustine's reply to him, under Augustine's name.
+    faustus = next(p for p in _matthew().passages if "Faustus; But what if" in p.content)
+    assert faustus.passage_author == "Augustine"
+    # A bracketed passage the early editions lack is Catena text, its brackets gone.
+    bede = next(p for p in _matthew().passages
+                if "Beautifully after the disciples have been filled" in p.content)
+    assert bede.passage_author == "Bede"
 
 
 # --------------------------------------------------------------------------- Pascal, Chesterton

@@ -444,6 +444,9 @@ _TRANSLATIONS = {
     # The Glories of Mary's and Brother Lawrence's translations name no translator (R6).
     "Anonymous translation (Dunigan, 1852)": "Anonymous translation (Dunigan, 1852)",
     "Anonymous translation (Revell, about 1895)": "Anonymous translation (Revell, about 1895)",
+    # The Catena Aurea's Oxford translation names no single translator (5.6b; R6).
+    "Oxford translation, edited by John Henry Newman (1842)":
+        "Oxford translation, edited by John Henry Newman (1842)",
     # The Cloud's and Hilton's texts are edited Middle English, not translations (5.6b).
     "Edited by Evelyn Underhill (1922)": "Edited by Evelyn Underhill (1922)",
     "Edited by Serenus Cressy (1659)": "Edited by Serenus Cressy (1659)",

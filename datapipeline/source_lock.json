@@ -375,28 +375,6 @@
  },
  {
   "collection": "_incoming",
-  "path": "_incoming/theologians/aquinas-catena1.xml",
-  "sha256": "943a6b5fd668ef021877e99f210d96b84abbbe81212fe5627c6bb206f9ce1618",
-  "bytes": 3021275,
-  "url": "https://ccel.org/ccel/a/aquinas/catena1.xml",
-  "acquired": "2026-10-05",
-  "hashed_on": "2026-10-05",
-  "role": "vendored-unregistered",
-  "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
- },
- {
-  "collection": "_incoming",
-  "path": "_incoming/theologians/aquinas-catena2.xml",
-  "sha256": "69c8f2d198186de50e444c6a618dd3de24d3b89e8af879042b06c5a46c89168f",
-  "bytes": 971399,
-  "url": "https://ccel.org/ccel/a/aquinas/catena2.xml",
-  "acquired": "2026-10-05",
-  "hashed_on": "2026-10-05",
-  "role": "vendored-unregistered",
-  "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
- },
- {
-  "collection": "_incoming",
   "path": "_incoming/theologians/ascentofmindtogo0000unse/ascentofmindtogo0000unse_djvu.txt",
   "sha256": "a8f1587f911925c1b87e487c0b8fb56b8cb477f035a02c44ad1689fbf521bc92",
   "bytes": 422074,
@@ -6801,6 +6779,26 @@
   "sha256": "f29e0cf42983c39ba400a57cbcaab3c4b75868936db7f669c2d1493279b811c8",
   "bytes": 332558,
   "url": "https://ccel.org/ccel/a/anonymous2/cloud.xml",
+  "acquired": "2026-10-05",
+  "hashed_on": "2026-10-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/aquinas-catena1.xml",
+  "sha256": "943a6b5fd668ef021877e99f210d96b84abbbe81212fe5627c6bb206f9ce1618",
+  "bytes": 3021275,
+  "url": "https://ccel.org/ccel/a/aquinas/catena1.xml",
+  "acquired": "2026-10-05",
+  "hashed_on": "2026-10-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/aquinas-catena2.xml",
+  "sha256": "69c8f2d198186de50e444c6a618dd3de24d3b89e8af879042b06c5a46c89168f",
+  "bytes": 971399,
+  "url": "https://ccel.org/ccel/a/aquinas/catena2.xml",
   "acquired": "2026-10-05",
   "hashed_on": "2026-10-05",
   "role": "adapter-input"
