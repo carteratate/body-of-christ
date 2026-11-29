@@ -40,6 +40,26 @@
   "sha1": "4f8ff8f93b7550d1508992ef2504580d52bd2869"
  },
  {
+  "document_id": "078efd37-bdf3-5fc2-a605-6069671b61bb",
+  "anchor": "directory-on-popular-piety-and-the-liturgy/177",
+  "collection": "roman-curia",
+  "title": "Directory on Popular Piety and the Liturgy",
+  "language": "la",
+  "words": 19,
+  "starts": "church addressing christ sings nos quoque",
+  "sha1": "23c2f54e82fdab49a4aef393d86fd287621d681c"
+ },
+ {
+  "document_id": "078efd37-bdf3-5fc2-a605-6069671b61bb",
+  "anchor": "directory-on-popular-piety-and-the-liturgy/42",
+  "collection": "roman-curia",
+  "title": "Directory on Popular Piety and the Liturgy",
+  "language": "it",
+  "words": 7,
+  "starts": "famous work della regolata devozione dei",
+  "sha1": "8277039e60a3afdf976fc7c1adf5859e670086b3"
+ },
+ {
   "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
   "anchor": "iii/from-p30",
   "collection": "theologians",
