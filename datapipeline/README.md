@@ -128,6 +128,14 @@ which transaction mode (port 6543) could leave held on a pooled connection.
   with the same `embed_sha256`, then OpenAI, and a new vector goes into the cache before
   its point is written, so restaging an unchanged build costs nothing.
   `QDRANT_WRITE_COLLECTION` overrides the collection name for a local run.
+  The collection is int8 scalar-quantized (`qdrant_schema.py`): the int8 copy (1.5 KB a
+  passage) stays in RAM and the float32 originals (6 KB a passage) go on disk, where the
+  API reads them only to rescore its oversampled candidates (`QDRANT_OVERSAMPLING`,
+  `QDRANT_RESCORE`). While a publish holds the live and the staged collection, the free
+  cluster's 1 GB of RAM then needs about 0.35 GB at 100,000 passages, where float32 in
+  RAM would need 1.3 GB. Disk is the tighter limit: about 0.95 GB a collection at
+  100,000 passages and 1.4 GB at 150,000, of the cluster's 4 GB. The stage never
+  changes the live collection; a publish moves to quantization by replacing it.
 - `report` runs the release report (below) on the staged corpus against a fresh
   read-only export of live, adds the publish checks (every live ID kept or explained,
   points and payload facts equal to staging, embedding input hashes, dedup collision

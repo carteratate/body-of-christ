@@ -17,11 +17,27 @@ _MAX_COSINE_DISTANCE = 0.50
 _QDRANT_SCORE_THRESHOLD = 1.0 - _MAX_COSINE_DISTANCE
 
 
+def search_params(oversampling: float | None = None, rescore: bool | None = None):
+    """Qdrant search params for quantized collections; None takes the setting.
+
+    Against an int8-quantized collection, HNSW finds `limit * oversampling` candidates
+    on the quantized vectors and, with `rescore`, re-scores them on the originals
+    before returning `limit`. A collection without quantization ignores both, so the
+    same query works before and after a publish creates a quantized collection."""
+    from qdrant_client.models import QuantizationSearchParams, SearchParams
+
+    return SearchParams(quantization=QuantizationSearchParams(
+        rescore=settings.qdrant_rescore if rescore is None else rescore,
+        oversampling=settings.qdrant_oversampling if oversampling is None else oversampling,
+    ))
+
+
 async def _search_vector(
     scope: CollectionScope,
     vec: list[float],
     limit: int,
     label: str,
+    params=None,
 ) -> list[dict]:
     from qdrant_client.models import FieldCondition, MatchValue
 
@@ -43,6 +59,7 @@ async def _search_vector(
         collection_name=read_collection(),
         query=vec,
         query_filter=scope.to_qdrant_filter(must_not),
+        search_params=params if params is not None else search_params(),
         limit=limit,
         with_payload=True,
         score_threshold=_QDRANT_SCORE_THRESHOLD,
@@ -88,6 +105,8 @@ async def run(
     user_id: str | None = None,
     k: int | None = None,
     scopes: Mapping[str, CollectionScope] | None = None,
+    oversampling: float | None = None,
+    rescore: bool | None = None,
 ) -> dict[str, list[RetrievalPath]]:
     """Run all Qdrant vector searches per collection.
 
@@ -96,10 +115,13 @@ async def run(
     without one is searched whole.
     Returns col → ranked paths labeled as HyDE or original query.
     user_id is accepted but unused (retained for caller compatibility).
+    oversampling and rescore are the quantized-search params (`search_params`);
+    None takes the settings.
     """
     # Pipelines supply k from budget.retrieval_k(); None, for direct callers, falls
     # back to quota * candidate_multiplier.
     n = k if k is not None else quota * settings.candidate_multiplier
+    params = search_params(oversampling, rescore)
 
     async def _search_collection(col: str) -> tuple[str, list[RetrievalPath]]:
         scope = (scopes or {}).get(col) or CollectionScope(col)
@@ -108,9 +130,9 @@ async def run(
         labels = []
         for i, vec in enumerate(col_vecs):
             label = "hyde" if i == 0 else f"hyde_{i}"
-            coros.append(_search_vector(scope, vec, n, label))
+            coros.append(_search_vector(scope, vec, n, label, params))
             labels.append(label)
-        coros.append(_search_vector(scope, query_vec, n, "query"))
+        coros.append(_search_vector(scope, query_vec, n, "query", params))
         labels.append("query")
 
         raw = await asyncio.gather(*coros, return_exceptions=True)

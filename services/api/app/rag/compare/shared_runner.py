@@ -19,6 +19,11 @@ from app.rag.steps import retrieve_vector, rrf
 from app.rag.steps.cost_tracker import CostTracker
 from app.rag.steps.types import ChunkCandidate, PipelineResult, RetrievalPath
 
+# What a HyDE draw depends on (passage model, genre model, sample), and the
+# quantized-search params a draw is searched with (oversampling, rescore).
+HydeKey = tuple[str | None, str | None, int]
+VectorKey = tuple[float | None, bool | None]
+
 
 @dataclass
 class SharedArtifacts:
@@ -123,26 +128,41 @@ async def capture(
         # from their own passages, while arms that agree still share one capture and
         # differ only downstream. With default configs this is a single call, made
         # exactly as before.
-        HydeKey = tuple[str | None, str | None, int]
 
         def hyde_key(config: PipelineConfig) -> HydeKey:
             r = config.retrieval
             return (r.hyde_luna_model, r.hyde_genre_luna_model, r.hyde_sample)
 
+        def vector_key(config: PipelineConfig) -> VectorKey:
+            r = config.retrieval
+            return (r.qdrant_oversampling, r.qdrant_rescore)
+
         first_config: dict[HydeKey, PipelineConfig] = {}
+        # The quantized-search params each HyDE draw is searched with. Arms that share a
+        # draw but differ in oversampling or rescoring search the same HyDE vectors
+        # separately, so the comparison isolates the search params from HyDE's noise.
+        vector_keys: dict[HydeKey, list[VectorKey]] = {}
         for config in configs:
             first_config.setdefault(hyde_key(config), config)
+            keys_for_draw = vector_keys.setdefault(hyde_key(config), [])
+            if vector_key(config) not in keys_for_draw:
+                keys_for_draw.append(vector_key(config))
         # Each draw bills its own tracker, so the per-arm HyDE cost stays attributable.
         draw_trackers = {key: CostTracker() for key in first_config}
 
-        async def draw(key: HydeKey) -> dict:
+        async def draw(key: HydeKey) -> dict[VectorKey, dict]:
             hyde_vecs = await hyde_s25.run(
                 query, collections, draw_trackers[key],
                 **hyde_overrides(first_config[key].retrieval),
             )
-            return await retrieve_vector.run(
-                query_vec, hyde_vecs, collections, quota, k=max_k,
-            )
+            found = await asyncio.gather(*[
+                retrieve_vector.run(
+                    query_vec, hyde_vecs, collections, quota, k=max_k,
+                    oversampling=oversampling, rescore=rescore,
+                )
+                for oversampling, rescore in vector_keys[key]
+            ])
+            return dict(zip(vector_keys[key], found))
 
         keys = list(first_config)
         # return_exceptions so a failing draw does not leave its siblings running
@@ -150,10 +170,11 @@ async def capture(
         draws = await asyncio.gather(*[draw(key) for key in keys], return_exceptions=True)
         for key in keys:
             tracker.merge(draw_trackers[key])
-        for outcome in draws:
+        vector_raw_by_hyde: dict[HydeKey, dict[VectorKey, dict]] = {}
+        for key, outcome in zip(keys, draws):
             if isinstance(outcome, BaseException):
                 raise outcome
-        vector_raw_by_hyde: dict[HydeKey, dict] = dict(zip(keys, draws))
+            vector_raw_by_hyde[key] = outcome
         fts_by_mode = await fts_task
     finally:
         if not fts_task.done():
@@ -169,8 +190,9 @@ async def capture(
     # candidates and silently compare an arm against itself. The HyDE key is here
     # for the same reason: a pool built from one arm's HyDE vectors must never be
     # replayed as another arm's. So is the FTS mode (#233): two arms that differ only
-    # in it fuse different lexical lists.
-    Shape = tuple[int, int | None, bool, str, int | None, HydeKey]
+    # in it fuse different lexical lists, and the quantized-search params: two arms that
+    # differ only in oversampling or rescoring can retrieve different vector lists.
+    Shape = tuple[int, int | None, bool, str, int | None, HydeKey, VectorKey]
     pools_by_shape: dict[Shape, dict[str, list[ChunkCandidate]]] = {}
     candidate_pools: dict[str, dict[str, list[ChunkCandidate]]] = {}
     for config in configs:
@@ -178,10 +200,10 @@ async def capture(
         _configured_k, top_n = sizes[config.name]
         shape = (
             k, top_n, config.retrieval.fts, config.retrieval.fts_mode,
-            config.retrieval.rrf_k, hyde_key(config),
+            config.retrieval.rrf_k, hyde_key(config), vector_key(config),
         )
         if shape not in pools_by_shape:
-            vector_raw = vector_raw_by_hyde[hyde_key(config)]
+            vector_raw = vector_raw_by_hyde[hyde_key(config)][vector_key(config)]
             vectors = {
                 collection: [RetrievalPath(path.family, path.rows[:k]) for path in strategies]
                 for collection, strategies in vector_raw.items()

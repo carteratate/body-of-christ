@@ -58,6 +58,14 @@ class Settings(BaseSettings):
     # datapipeline writes through its own `QDRANT_WRITE_COLLECTION`, so the API never
     # reads a collection that is still being built.
     qdrant_read_collection: str = Field(default="chunks", validation_alias="QDRANT_READ_COLLECTION")
+    # Quantized vector search. Collections a publish creates are int8-quantized with the
+    # originals on disk (`datapipeline/qdrant_schema.py`): HNSW searches the int8 copy for
+    # `limit * oversampling` candidates, and `rescore` re-scores them against the
+    # originals before the top `limit` are returned. Qdrant ignores both against a
+    # collection without quantization. Defaults for every pipeline; `RetrievalConfig`
+    # can pin either one for an evaluation arm.
+    qdrant_oversampling: float = Field(default=4.0, validation_alias="QDRANT_OVERSAMPLING")
+    qdrant_rescore: bool = Field(default=True, validation_alias="QDRANT_RESCORE")
 
     # OpenAI (embeddings)
     openai_api_key: str = Field(validation_alias="OPENAI_API_KEY")
@@ -270,6 +278,13 @@ class Settings(BaseSettings):
     def unit_interval(cls, value: float) -> float:
         if not 0.0 <= value <= 1.0:
             raise ValueError("score thresholds must be between 0 and 1")
+        return value
+
+    @field_validator("qdrant_oversampling")
+    @classmethod
+    def oversampling_at_least_one(cls, value: float) -> float:
+        if value < 1.0:
+            raise ValueError("QDRANT_OVERSAMPLING must be at least 1.0")
         return value
 
     @field_validator("cohere_pool_safety")
