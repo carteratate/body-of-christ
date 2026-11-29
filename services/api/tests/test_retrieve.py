@@ -303,7 +303,7 @@ async def test_retrieve_vector_run_returns_chunk_candidates():
 
 @pytest.mark.asyncio
 async def test_retrieve_vector_preserves_query_family_after_hyde_path_failure():
-    async def search(_collection, _vec, _limit, label):
+    async def search(_collection, _vec, _limit, label, *_):
         if label == "hyde":
             raise RuntimeError("HyDE path unavailable")
         return [_row("query-only")]

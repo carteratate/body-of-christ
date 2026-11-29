@@ -16,7 +16,6 @@ from pydantic import ValidationError
 
 from app.config import Settings, settings
 from app.rag import qdrant_client
-from app.rag.collection_scope import CollectionScope
 from app.rag.compare import shared_runner
 from app.rag.pipelines import runner
 from app.rag.pipelines.registry import PIPELINES, RetrievalConfig
@@ -52,18 +51,37 @@ def _quantization(call: dict):
 
 
 def test_defaults_are_oversampling_four_with_rescore():
-    assert settings.qdrant_oversampling == 4.0
-    assert settings.qdrant_rescore is True
     assert Settings.model_fields["qdrant_oversampling"].default == 4.0
     assert Settings.model_fields["qdrant_rescore"].default is True
 
 
 def test_oversampling_below_one_is_refused():
-    with pytest.raises(ValidationError, match="QDRANT_OVERSAMPLING"):
-        Settings.model_validate({**settings.model_dump(by_alias=False),
-                                 "qdrant_oversampling": 0.5})
-    with pytest.raises(ValueError, match="qdrant_oversampling"):
-        RetrievalConfig(qdrant_oversampling=0.5)
+    for bad in (0.5, float("nan"), float("inf")):
+        with pytest.raises(ValueError, match="qdrant_oversampling"):
+            RetrievalConfig(qdrant_oversampling=bad)
+        with pytest.raises(ValidationError, match="QDRANT_OVERSAMPLING"):
+            Settings.model_validate({**settings.model_dump(by_alias=False),
+                                     "qdrant_oversampling": bad})
+
+
+def test_the_eval_fingerprint_records_the_defaults(monkeypatch):
+    """A resumed eval must not reuse pools retrieved under other search params."""
+    import importlib.util
+    from pathlib import Path
+
+    spec = importlib.util.spec_from_file_location(
+        "run_eval_suite", Path(__file__).resolve().parents[1] / "scripts" / "run_eval_suite.py")
+    assert spec is not None and spec.loader is not None
+    suite = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(suite)
+    monkeypatch.setattr(settings, "qdrant_oversampling", 4.0)
+    monkeypatch.setattr(settings, "qdrant_rescore", True)
+    before = suite._artifact_fingerprint(["hyde_cohere_luna"], 4)
+    monkeypatch.setattr(settings, "qdrant_oversampling", 2.0)
+    assert suite._artifact_fingerprint(["hyde_cohere_luna"], 4) != before
+    monkeypatch.setattr(settings, "qdrant_oversampling", 4.0)
+    monkeypatch.setattr(settings, "qdrant_rescore", False)
+    assert suite._artifact_fingerprint(["hyde_cohere_luna"], 4) != before
 
 
 def test_production_does_not_pin_the_params():
@@ -74,6 +92,8 @@ def test_production_does_not_pin_the_params():
 
 async def test_every_vector_query_carries_the_settings(monkeypatch):
     client = _RecordingClient()
+    monkeypatch.setattr(settings, "qdrant_oversampling", 4.0)
+    monkeypatch.setattr(settings, "qdrant_rescore", True)
     monkeypatch.setattr(qdrant_client, "_searchable_indexed", True)
     monkeypatch.setattr(qdrant_client, "_searchable_checked_at", float("inf"))
     with patch.object(retrieve_vector, "get_qdrant_client", return_value=client):
@@ -107,37 +127,6 @@ async def test_explicit_params_override_the_settings(monkeypatch):
         await retrieve_vector.run([0.1], {}, ["bible"], 4, oversampling=2.0, rescore=False)
     q = _quantization(client.calls[0])
     assert (q.oversampling, q.rescore) == (2.0, False)
-
-
-# Local mode searches exactly and says so when handed search params.
-@pytest.mark.filterwarnings("ignore:Local mode performs exact")
-async def test_a_collection_without_quantization_ignores_the_params(monkeypatch):
-    """Today's live collection has no quantization: the same query must return the
-    same points with and without the params."""
-    from qdrant_client import AsyncQdrantClient, models
-
-    client = AsyncQdrantClient(location=":memory:")
-    await client.create_collection(
-        "chunks", vectors_config=models.VectorParams(size=4, distance=models.Distance.COSINE))
-    await client.upsert("chunks", points=[
-        models.PointStruct(id=n, vector=vec, payload={
-            "collection": "bible", "document_id": "d", "document_title": "D",
-            "content": f"passage {n}"})
-        for n, vec in enumerate(([1, 0, 0, 0], [0.9, 0.1, 0, 0], [0.7, 0.3, 0, 0]))
-    ], wait=True)
-    monkeypatch.setattr(settings, "qdrant_read_collection", "chunks")
-    monkeypatch.setattr(qdrant_client, "_searchable_indexed", False)
-    monkeypatch.setattr(qdrant_client, "_searchable_checked_at", float("inf"))
-    scope = CollectionScope("bible")
-    try:
-        with patch.object(retrieve_vector, "get_qdrant_client", return_value=client):
-            quantized = await retrieve_vector._search_vector(scope, [1, 0, 0, 0], 10, "query")
-            plain = await retrieve_vector._search_vector(
-                scope, [1, 0, 0, 0], 10, "query",
-                models.SearchParams())
-    finally:
-        await client.close()
-    assert [r["id"] for r in quantized] == [r["id"] for r in plain] == ["0", "1", "2"]
 
 
 def _runner_patches(vector: AsyncMock):

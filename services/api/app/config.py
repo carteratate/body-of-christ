@@ -1,3 +1,4 @@
+import math
 from typing import Literal
 
 from pydantic import Field, field_validator, model_validator
@@ -283,8 +284,8 @@ class Settings(BaseSettings):
     @field_validator("qdrant_oversampling")
     @classmethod
     def oversampling_at_least_one(cls, value: float) -> float:
-        if value < 1.0:
-            raise ValueError("QDRANT_OVERSAMPLING must be at least 1.0")
+        if not math.isfinite(value) or value < 1.0:
+            raise ValueError("QDRANT_OVERSAMPLING must be a finite number of at least 1.0")
         return value
 
     @field_validator("cohere_pool_safety")

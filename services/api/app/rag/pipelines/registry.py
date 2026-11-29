@@ -14,6 +14,7 @@ unenriched collections works without a separate pipeline.
 """
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 
 from app.rag.steps.budget import TerminalSeats
@@ -76,9 +77,10 @@ class RetrievalConfig:
         # running an ablation, and would read that as a result.
         if self.rrf_k is not None and self.rrf_k <= 0:
             raise ValueError(f"rrf_k must be positive, got {self.rrf_k}")
-        if self.qdrant_oversampling is not None and self.qdrant_oversampling < 1.0:
+        if self.qdrant_oversampling is not None and not (
+                math.isfinite(self.qdrant_oversampling) and self.qdrant_oversampling >= 1.0):
             raise ValueError(
-                f"qdrant_oversampling must be at least 1.0, got {self.qdrant_oversampling}")
+                f"qdrant_oversampling must be finite and at least 1.0, got {self.qdrant_oversampling}")
         if self.fts_mode not in FTS_MODES:
             raise ValueError(f"unknown fts_mode {self.fts_mode!r}")
 

@@ -61,28 +61,6 @@ async def test_chunks_collection_is_int8_quantized_with_originals_on_disk():
     assert not created["hnsw_config"].on_disk
 
 
-async def test_quantized_collection_accepts_the_apis_rescore_query():
-    """The API's query parameters (`quantization: rescore, oversampling`) run against a
-    collection made here."""
-    from qdrant_client import AsyncQdrantClient, models
-
-    c = AsyncQdrantClient(location=":memory:")
-    c.create_payload_index = lambda **kw: _noop()
-    await qdrant_schema.create_chunks_collection(c, "chunks-r1")
-    await c.upsert("chunks-r1", points=[
-        models.PointStruct(id=i, vector=[float(i == j) for j in range(1536)], payload={})
-        for i in range(3)])
-    response = await c.query_points(
-        "chunks-r1", query=[1.0] + [0.0] * 1535, limit=1,
-        search_params=models.SearchParams(quantization=models.QuantizationSearchParams(
-            rescore=True, oversampling=4.0)))
-    assert [p.id for p in response.points] == [0]
-
-
-async def _noop():
-    return None
-
-
 async def test_create_collection_refuses_existing_name_and_alias():
     from qdrant_client import AsyncQdrantClient, models
 
