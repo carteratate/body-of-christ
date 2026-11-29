@@ -141,10 +141,10 @@ def test_roman_catechism_marks_the_translators_sub_headings_left_in_the_text():
         ("creed/article-9/8", "Other Uses of the Word “Church”", 3),
         ("decalogue/commandment-4/11", "That Thou Mayest be Long-lived, etc.", 3),
         ("decalogue/commandment-4/4/from-p8", "Explanation of the Fourth Commandment: “Honour”", 3),
+        ("lords-prayer/amen/7", "Meaning of the Word “Amen”", 3),
+        ("lords-prayer/opening-words/9", "“Our”", 3),
         ("sacraments/1", "The Word “Sacrament”", 3),
         ("sacraments/eucharist/2", "Meaning of the Word “Eucharist”", 3),
         ("sacraments/penance/1", "Different Meanings of the Word “Penance”", 3),
     ]
-    # Only the two known defects (checks/known_defects.json) remain.
-    assert sorted(v.anchor for v in health.check_documents("catechism", [doc], report=False)) \
-        == ["lords-prayer/amen/6", "lords-prayer/opening-words/9"]
+    assert health.check_documents("catechism", [doc], report=False) == []
