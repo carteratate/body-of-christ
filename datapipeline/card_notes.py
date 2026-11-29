@@ -19,7 +19,8 @@ What this writes, in metadata keys as 2.4f did (no migration):
   `record` or `overview`; a `record` or `overview` entry may have no kind), and
   `metadata.card_translator`, the translator for the card (works.json's `card_translator`,
   written once by `scripts/document_facts_registry.py` from `card_translator()`; an empty
-  string where the card names none because the header's badge or the notice does);
+  string where the card names none because the header's badge or the notice does, or
+  because the work was written in English, `WRITTEN_IN_ENGLISH`);
 - a passage with a note: its note rewritten to the fixed wording and `metadata.note_kind`;
 - a passage from a second edition (a council's; Stromata III in Chadwick's English):
   `metadata.translator`, that edition's translator, so a document translated by two
@@ -209,6 +210,11 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
     "other accounts.": (
         overview("Its Conversations are attributed to Joseph de Beaufort; the close of the "
                  "Fourth draws on other accounts."),),
+    # 5.6b's Pensées (`ingest.theologians.PENSEES_NOTE`).
+    "Fragments left at his death in 1662, in the order and numbering of Léon Brunschvicg's "
+    "edition.": (
+        overview("Fragments left at his death in 1662, in the order and numbering of Léon "
+                 "Brunschvicg's edition."),),
     # 5.6b's Autobiography of St. Ignatius (`ingest.theologians.IGNATIUS_NOTE`).
     "Ignatius dictated it to Luis Gonçalves da Câmara, whose preface opens it.": (
         overview("Ignatius dictated it to Luis Gonçalves da Câmara, whose preface opens "
@@ -438,6 +444,12 @@ _SENTENCE = re.compile(r"^(Translated by|Translation|Official English|From Hefel
 _SERIES = ("Ante-Nicene Fathers", "Nicene and Post-Nicene Fathers")
 # Translators that are a community, read with "the": "the Benedictines of Stanbrook" (5.6b).
 _BODIES = ("Fathers of ", "Benedictines of ")
+
+
+# Documents written in English, whose card names no translator (5.6b).
+WRITTEN_IN_ENGLISH = frozenset({
+    "c4fc1ed4-6b5f-58c0-9f28-65666c45084e",   # The Everlasting Man
+})
 
 
 def card_translator(credit: str | None, translation: str | None) -> str | None:

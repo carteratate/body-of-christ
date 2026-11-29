@@ -496,17 +496,6 @@
  },
  {
   "collection": "_incoming",
-  "path": "_incoming/theologians/chesterton-everlasting.xml",
-  "sha256": "9b0bdba94c79ea94256263108719191702e530890e66eddfb4572c618e6ef440",
-  "bytes": 603115,
-  "url": "https://ccel.org/ccel/c/chesterton/everlasting.xml",
-  "acquired": "2026-10-05",
-  "hashed_on": "2026-10-05",
-  "role": "vendored-unregistered",
-  "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
- },
- {
-  "collection": "_incoming",
   "path": "_incoming/theologians/christinhismyste0000righ/christinhismyste0000righ_djvu.txt",
   "sha256": "8c17b21c24dbb854bf5b5adc4e04d371f05c4bf01c449a2842d568e563ca4231",
   "bytes": 985466,
@@ -786,17 +775,6 @@
   "sha256": "837d0569940aa1270ee383b0f19f74327e48ff01f0674ea6b1425484a5d98bd5",
   "bytes": 57878,
   "url": "https://ccel.org/ccel/n/newman/gerontius.xml",
-  "acquired": "2026-10-05",
-  "hashed_on": "2026-10-05",
-  "role": "vendored-unregistered",
-  "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
- },
- {
-  "collection": "_incoming",
-  "path": "_incoming/theologians/pascal-pensees.xml",
-  "sha256": "37033b976d68c6efe1524ad2bfaf3da7f6c0f4ef94bd5d4228585390207938ff",
-  "bytes": 732500,
-  "url": "https://ccel.org/ccel/p/pascal/pensees.xml",
   "acquired": "2026-10-05",
   "hashed_on": "2026-10-05",
   "role": "vendored-unregistered",
@@ -6873,6 +6851,16 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/chesterton-everlasting.xml",
+  "sha256": "9b0bdba94c79ea94256263108719191702e530890e66eddfb4572c618e6ef440",
+  "bytes": 603115,
+  "url": "https://ccel.org/ccel/c/chesterton/everlasting.xml",
+  "acquired": "2026-10-05",
+  "hashed_on": "2026-10-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/completeworksofs01johnuoft/completeworksofs01johnuoft_djvu.txt",
   "sha256": "d90faa2fd4bcf7cc40686b07a12b29af67ef807be81d7a47be81907132ec6f1b",
   "bytes": 968665,
@@ -6970,6 +6958,16 @@
   "sha256": "4611e9128c4d957d342287dadc5adbcc82f0826815278875369fcf7045f2642d",
   "bytes": 395019,
   "url": "https://ccel.org/ccel/j/julian/revelations.xml",
+  "acquired": "2026-10-05",
+  "hashed_on": "2026-10-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/pascal-pensees.xml",
+  "sha256": "37033b976d68c6efe1524ad2bfaf3da7f6c0f4ef94bd5d4228585390207938ff",
+  "bytes": 732500,
+  "url": "https://ccel.org/ccel/p/pascal/pensees.xml",
   "acquired": "2026-10-05",
   "hashed_on": "2026-10-05",
   "role": "adapter-input"

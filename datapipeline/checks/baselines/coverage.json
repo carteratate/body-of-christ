@@ -7,7 +7,7 @@
   "church-fathers": "worktree-bridge-cse_01MzvQViEs9wBfe6rarDy8XB 7e34df7",
   "councils": "feat/1.2b-trent-waterworth 656e43a",
   "encyclicals": "worktree-bridge-cse_01A8fdmje4m5ou3yKwMSugB5 aee69b1",
-  "medieval": "feat/5.6b-cloud-hilton 28a96abe",
+  "medieval": "feat/5.6b-pascal-chesterton 29b83bf2",
   "papal-documents": "feat/203-papal-universal-law e5c9867",
   "summa": "feat/1.7-summa-adapter 74b5329",
   "church-law": "feat/203-papal-universal-law e5c9867",
@@ -774,6 +774,11 @@
    "covered_chars": 1295490,
    "pct": 99.29
   },
+  "church-fathers/npnf210.xml": {
+   "body_chars": 1810208,
+   "covered_chars": 1810208,
+   "pct": 100.0
+  },
   "church-fathers/npnf212.xml": {
    "body_chars": 1928272,
    "covered_chars": 1913915,
@@ -1154,6 +1159,11 @@
    "covered_chars": 186228,
    "pct": 100.0
   },
+  "medieval/../theologians/chesterton-everlasting.xml": {
+   "body_chars": 583290,
+   "covered_chars": 582721,
+   "pct": 99.9
+  },
   "medieval/../theologians/desales-devout_life.xml": {
    "body_chars": 435448,
    "covered_chars": 435398,
@@ -1165,8 +1175,8 @@
    "pct": 100.0
   },
   "medieval/../theologians/hilton-ladder.xml": {
-   "body_chars": 491990,
-   "covered_chars": 491990,
+   "body_chars": 491773,
+   "covered_chars": 491773,
    "pct": 100.0
   },
   "medieval/../theologians/hilton-treatise.xml": {
@@ -1187,6 +1197,11 @@
   "medieval/../theologians/julian-revelations.xml": {
    "body_chars": 264660,
    "covered_chars": 264660,
+   "pct": 100.0
+  },
+  "medieval/../theologians/pascal-pensees.xml": {
+   "body_chars": 498724,
+   "covered_chars": 498724,
    "pct": 100.0
   },
   "medieval/../theologians/pg13871.txt": {
@@ -1598,11 +1613,6 @@
    "body_chars": 14059391,
    "covered_chars": 14048828,
    "pct": 99.92
-  },
-  "church-fathers/npnf210.xml": {
-   "body_chars": 1810208,
-   "covered_chars": 1810208,
-   "pct": 100.0
   }
  },
  "documents": {
@@ -3142,8 +3152,8 @@
   "b9d4a449-5cbd-516e-a7e7-f0b30e5f1754": {
    "collection": "medieval",
    "source_file": "../theologians/hilton-ladder.xml",
-   "body_chars": 491990,
-   "covered_chars": 491990,
+   "body_chars": 491773,
+   "covered_chars": 491773,
    "pct": 100.0
   },
   "bb2ce4ce-5b00-5a10-9a06-d1a5c1343eb2": {
@@ -4209,6 +4219,20 @@
    "body_chars": 76095,
    "covered_chars": 76007,
    "pct": 99.88
+  },
+  "12bb372e-9048-5066-b33e-0b801db07235": {
+   "collection": "medieval",
+   "source_file": "../theologians/pascal-pensees.xml",
+   "body_chars": 498724,
+   "covered_chars": 498724,
+   "pct": 100.0
+  },
+  "c4fc1ed4-6b5f-58c0-9f28-65666c45084e": {
+   "collection": "medieval",
+   "source_file": "../theologians/chesterton-everlasting.xml",
+   "body_chars": 583290,
+   "covered_chars": 582721,
+   "pct": 99.9
   }
  }
 }
