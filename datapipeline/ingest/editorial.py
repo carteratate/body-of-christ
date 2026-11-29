@@ -179,18 +179,15 @@ def strip_editor_brackets(text: str, doc_key: str | None = None) -> str:
     return _cut_brackets(text, editor_bracket)[0]
 
 
-def _cut_brackets(text: str, is_editor,
-                  bracket: re.Pattern = BRACKET) -> tuple[str, list[str], list[tuple[int, int]]]:
+def _cut_brackets(text: str, is_editor) -> tuple[str, list[str], list[tuple[int, int]]]:
     """`text` without the bracketed spans `is_editor` accepts, those spans, and the
     ranges of `text` cut. A span may hold invisible note marks
-    (`ingest.common._NOTE_MARK`); `is_editor` sees it without them. `bracket` finds the
-    spans: square brackets unless a caller passes another pattern (NPNF1-11's editors'
-    notes in parentheses)."""
+    (`ingest.common._NOTE_MARK`); `is_editor` sees it without them."""
     removed: list[str] = []
     cuts: list[tuple[int, int]] = []
     pieces: list[str] = []
     last = 0
-    for m in bracket.finditer(text):
+    for m in BRACKET.finditer(text):
         span = m.group(0)
         if not is_editor(_unmarked(span)):
             continue

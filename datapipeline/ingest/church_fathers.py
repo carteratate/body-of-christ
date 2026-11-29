@@ -854,8 +854,7 @@ class _NpnfEditor(Editor):
                     edit.removed.append(Removed(edit.locators[id(block)], "bracket",
                                                 span.strip()))
             if self.source_file in _PAREN_NOTES and "(" in marked:
-                out, spans, cuts = _cut_brackets(
-                    marked, lambda span: bool(_NPNF_EDITOR_PAREN.search(span)), _PAREN)
+                out, spans, cuts = _cut_parens(marked)
                 if id(block) not in read:
                     edit.removed += [Removed(edit.locators[id(block)], "bracket", t)
                                      for t in spans]
@@ -1449,7 +1448,56 @@ _PAREN_NOTES = frozenset({"npnf111.xml"})
 _PAREN = re.compile(r"\([^()]*\)")
 _NPNF_EDITOR_PAREN = re.compile(
     r"\b[ER]\. ?V\.|\bsee p\.|\bp\. \d|\b[Ss]upra\b|\b[Ii]nfra\b|\b[Aa]bove, p\.|\bnote \d"
-    r"|\b(?:mss?|MSS?|Sav|Ben|Edd?|Field|Montf|Cat)\b\.?|\bComp\. p\.")
+    r"|\b(?:mss?|MSS?|Sav|Ben|Edd?|Field|Montf|Cat)\b\.?|\bComp\. p\."
+    r"|\b[Mm]od\. text\b|\btext rec\.|\bbest texts\b|^read ")
+# What a note in parentheses may begin with that is the translator's and stays, the note
+# after it going: a gloss ("i.e. sacraments, see p. 225…", "Gr. Nature, see p. 365"), a
+# Scripture reference ("Luke xxii. 32, Ben."), or the Greek word read ("μόνος, Cat. and
+# Edd. μόνον").
+_PAREN_KEPT_HEAD = re.compile(
+    r"^(?:i\.\s?e\.\s.+|Gr\.\s.+|(?:[1-3] )?[A-Z][a-z]+\.? [ivxlc]+\. \d+(?:(?:, ?|–|-)\d+)*"
+    r"|[\u0370-\u03ff\u1f00-\u1fff ]+)$")
+
+
+def _cut_parens(text: str) -> tuple[str, list[str], list[tuple[int, int]]]:
+    """`text` without the editors' notes in parentheses (`_NPNF_EDITOR_PAREN`), each
+    whole or, when it begins with a gloss, reference or Greek word (`_PAREN_KEPT_HEAD`),
+    from the note on; the notes, and the ranges of `text` cut."""
+    pieces, removed, cuts, last = [], [], [], 0
+    for m in _PAREN.finditer(text):
+        inner = m.group(0)[1:-1]
+        plain = inner.replace("\u2063", "")
+        hit = _NPNF_EDITOR_PAREN.search(plain)
+        if not hit:
+            continue
+        head = re.sub(r"[.;]\s+[Ss]o$", "", plain[:hit.start()].rstrip(" ,;.:"))
+        if head and _PAREN_KEPT_HEAD.match(head):
+            # Keep "(head)": cut from after the head to the closing parenthesis.
+            at = m.start() + 1 + _marked_length(inner, len(head))
+            start, end = at, m.end() - 1
+        else:
+            start, end = m.start(), m.end()
+            if start > last and text[start - 1] == " ":
+                start -= 1
+            elif end < len(text) and text[end] == " ":
+                end += 1
+        pieces.append(text[last:start])
+        last = end
+        removed.append(plain)
+        cuts.append((start, end))
+    pieces.append(text[last:])
+    return "".join(pieces), removed, cuts
+
+
+def _marked_length(marked: str, plain_length: int) -> int:
+    """The length of `marked`'s opening that holds `plain_length` characters other than
+    note marks."""
+    seen = 0
+    for k, c in enumerate(marked):
+        if seen == plain_length:
+            return k
+        seen += c != "\u2063"
+    return len(marked)
 
 
 # Volumes whose transcription dropped the space a footnote stood before ("require<note>…

@@ -859,6 +859,9 @@ def test_npnf111_builds_the_homilies_on_acts_and_romans():
     text = "\n".join(p.content for d in (acts, romans) for p in d.passages)
     assert "Edd." not in text and "E.V." not in text and "supra, p." not in text
     assert "(i.e. of Baptism)" in text and "(Gr. lawlessly)" in text
+    # A note that begins with a gloss or a reference keeps it.
+    assert "(i.e. sacraments):" in text and "(Gr. Nature)" in text
+    assert "(Luke xxii. 32)" in text and "best texts" not in text
 
 
 def test_chrysostom_titles_label_or_stay_marked(npnf109):
