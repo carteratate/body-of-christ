@@ -118,6 +118,21 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "20a3c86c-4463-520e-b8fd-e67dcebec19f",
+     "title": "Concerning Repentance",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "76c8f888-1ca9-5651-a718-7706948235d2",
+     "title": "Concerning Virgins, to Marcellina, His Sister",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "1788b3a4-def4-559b-a270-7b8e0b6b6df6",
+     "title": "Concerning Widows",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "05ec835e-ea8f-581d-b94d-4b38bb4a8522",
      "title": "Dialogue with Trypho",
      "collection": "church-fathers"
@@ -203,6 +218,11 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "b685ad5e-ecd5-5145-8aa5-1a9fa29588bb",
+     "title": "Exposition of the Christian Faith",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "2444aae2-01c7-5f06-be45-a14be10fddfc",
      "title": "Extant Fragments",
      "collection": "church-fathers"
@@ -255,6 +275,11 @@
     {
      "document_id": "75cc7965-7501-595d-af44-9997bb7498be",
      "title": "Letters",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "fd809b86-2e8b-585d-943f-9a2f389eb28e",
+     "title": "Letters of Leo the Great",
      "collection": "church-fathers"
     },
     {
@@ -318,6 +343,16 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "6a8a7928-6f37-513a-9452-71292cc5b6fb",
+     "title": "On the Decease of His Brother Satyrus",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "0769c32c-0783-54ce-96e2-def8a53b9014",
+     "title": "On the Duties of the Clergy",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "e5f016c7-8320-50a0-886e-27a1400dab5c",
      "title": "On the Good of Marriage",
      "collection": "church-fathers"
@@ -340,6 +375,11 @@
     {
      "document_id": "cf235300-e37d-5a7a-a421-f50efff38355",
      "title": "On the Incarnation of the Word",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "1aa96764-3fdc-5c93-bde9-bd04ad7cac7a",
+     "title": "On the Mysteries",
      "collection": "church-fathers"
     },
     {
@@ -388,6 +428,16 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "e7750a2a-ddc8-53f5-9a88-c34ba73acd90",
+     "title": "Register of Letters, Books I to VIII",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "619bfcf9-8ae3-590c-94dd-bdb9be431c11",
+     "title": "Register of Letters, Books IX to XIV",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "89c72d94-efdd-5fe2-8e09-52e24d8c5322",
      "title": "Select Letters",
      "collection": "church-fathers"
@@ -395,6 +445,16 @@
     {
      "document_id": "70347ebd-4832-59b6-813f-aeb2e120837b",
      "title": "Select Orations",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "806ab366-f7d7-5cdc-97c8-c22a1e0a57c2",
+     "title": "Selections from the Letters",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "b7c98b46-5298-5307-9324-c8b2d9802b6b",
+     "title": "Sermons",
      "collection": "church-fathers"
     },
     {
@@ -410,6 +470,11 @@
     {
      "document_id": "debb22d8-702c-5df3-952c-6df5cd720e42",
      "title": "The Banquet of the Ten Virgins; or Concerning Chastity",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "a6627b58-1917-5f58-ab91-8054f951ff9b",
+     "title": "The Book of Pastoral Rule",
      "collection": "church-fathers"
     },
     {
@@ -568,6 +633,11 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "1c753b15-e075-58cd-9380-e240a03f6d2d",
+     "title": "Three Books on the Holy Spirit",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "5f210d1e-1be7-54fa-a09d-f1dd6f3f315a",
      "title": "Three Fragments from the Homily on the Cross and Passion of Christ",
      "collection": "church-fathers"
@@ -628,6 +698,16 @@
      "collection": "councils"
     },
     {
+     "document_id": "3a0c58c7-d375-5706-a05f-77651d90df5a",
+     "title": "Catena Aurea: Gospel of Mark",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "6223b848-d680-53f9-b781-ecddad91aa39",
+     "title": "Catena Aurea: Gospel of Matthew",
+     "collection": "medieval"
+    },
+    {
      "document_id": "9a6599ee-ac40-5017-a2c6-7aad2cf14296",
      "title": "Consolation of Philosophy",
      "collection": "medieval"
@@ -658,6 +738,11 @@
      "collection": "medieval"
     },
     {
+     "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
+     "title": "Pensées",
+     "collection": "medieval"
+    },
+    {
      "document_id": "c556327d-58ae-5934-ac53-ab8edb93943f",
      "title": "Proslogium",
      "collection": "medieval"
@@ -675,6 +760,11 @@
     {
      "document_id": "29c6659f-a7ce-51c1-a485-863b4160e457",
      "title": "The Cloud of Unknowing",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "c4fc1ed4-6b5f-58c0-9f28-65666c45084e",
+     "title": "The Everlasting Man",
      "collection": "medieval"
     },
     {
@@ -730,8 +820,28 @@
    "excerpt_bases": [],
    "documents": [
     {
+     "document_id": "055dab6a-725c-5a3a-96b1-474ff9a1bc52",
+     "title": "An Essay in Aid of a Grammar of Assent",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "a510ccd1-2127-5472-830a-ed0d9263207f",
+     "title": "An Essay on the Development of Christian Doctrine",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "dc1ce3df-36b5-53c0-a8d6-2f667dd900ec",
+     "title": "Apologia pro Vita Sua",
+     "collection": "medieval"
+    },
+    {
      "document_id": "38b15a66-fbc3-560f-8a64-363a0ff24ced",
      "title": "The Glories of Mary",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "95f2b6c0-0997-5555-8ba3-86dde970c3bc",
+     "title": "The Idea of a University",
      "collection": "medieval"
     },
     {

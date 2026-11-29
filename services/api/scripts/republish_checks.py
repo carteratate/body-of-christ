@@ -1478,14 +1478,16 @@ CHECKS: list[Check] = [
     SearchCheck(
         id="2.4d.exsurge-domine-31", items="2.4d, 3.4, 1.3d",
         proves="Luther's condemned proposition is found with its label, and its "
-               "explanation says Leo X condemned it.",
+               "explanation says Leo X or Exsurge Domine condemned it.",
         question="Does the just man sin in every good work?",
         collections=("papal",),
         expect=all_of(
             Some(Match(document=EXSURGE_DOMINE, anchor="exsurge-domine/31", voice="rejected",
                        label=r"^Condemned proposition 31 of Martin Luther")),
+            # Naming Leo X or Exsurge Domine says who condemned it; the explanation's
+            # wording varies between them (Carter, 28 Nov 2026, after batch 4).
             ExplanationSays(Match(document=EXSURGE_DOMINE, anchor="exsurge-domine/31"),
-                            (r"condemn|reject", r"Leo")),
+                            (r"condemn|reject", r"Leo|Exsurge Domine")),
         ),
     ),
     SearchCheck(
