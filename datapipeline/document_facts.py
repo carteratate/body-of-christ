@@ -24,9 +24,10 @@ credits for document facts (2.3)"):
   and for every other document.
 - `issuer`, `issuer_label` (D11): the pope from `metadata["pope"]`, for a papal document
   and for a pope's law in Church law (5.4); the council a council document comes from;
-  the Holy See for the Catechism and the Code; for a Roman Curia document, `ddf` under the
-  office's name as the page prints it (`metadata["issuer_label"]`, 5.3a; Carter, 26 Nov
-  2026); otherwise none.
+  the Holy See for the Catechism and the Code; for a Roman Curia document, its office's slug
+  (`ddf`; `ccdds`, the worship congregation, 5.3b) under the office's name as the page
+  prints it (`metadata["issuer"]`, `metadata["issuer_label"]`, 5.3a; Carter, 26 Nov 2026);
+  otherwise none.
 - `year`, `date_display`: the adapter's, with the corrections below, and the Church
   Fathers' from Quasten's Patrology (`FATHERS_DATES`, 3.2).
 - `source_credit`: the rights row's `credit_line`, exactly (0.2). A document that also
@@ -57,8 +58,6 @@ from model import Document
 # The papal collection under its key since 5.1b.3, and the old keys it replaces.
 PAPAL_COLLECTIONS = ("papal", "encyclicals", "apostolic-exhortations", "papal-documents")
 HOLY_SEE = ("holy-see", "Holy See")
-# The Dicastery for the Doctrine of the Faith, under every name it has printed (5.3a).
-ROMAN_CURIA_ISSUER = "ddf"
 VATICAN_CREDIT = "© Dicastery for Communication – Libreria Editrice Vaticana"
 
 # A dating line the build's year disagrees with (C-05): the source's own date wins.
@@ -202,7 +201,7 @@ _LETTER = ("apostolic-fathers/ii.ii", "apostolic-fathers/iii.ii", "apostolic-fat
            "apostolic-fathers/vi.ii", "third-century-2/iv.iv", "third-century-3/v.iii",
            "third-century-3/ix.iv", "third-century-3/x.iii", "third-century-3/vi.vii",
            "third-century-3/vi.viii", "third-century-3/vi.x", "npnf208/ix",
-           "npnf207/iv", "npnf212/ii.iv", "npnf212/iii.v", "npnf213/ii")
+           "npnf207/iv", "npnf212/ii.iv", "npnf212/iii.v", "npnf213/ii", "dionysius-works/i.iv")
 _TREATISE = ("apostolic-fathers/viii.ii", "apostolic-fathers/viii.iii",
              "apostolic-fathers/viii.iv", "apostolic-fathers/viii.v",
              "apostolic-fathers/viii.vi", "apostolic-fathers/viii.vii",
@@ -219,6 +218,7 @@ _TREATISE = ("apostolic-fathers/viii.ii", "apostolic-fathers/viii.iii",
              "npnf208/vii", "npnf212/iii.iv",
              *(f"npnf210/{k}" for k in ("iv.i", "iv.ii", "iv.iv", "iv.v",
                                        "iv.vi", "iv.vii", "iv.viii")),
+             *(f"dionysius-works/{k}" for k in ("i.ii", "i.iii", "iii.ii", "iii.iii")),
              "city-of-god/iv", "city-of-god/v", "on-the-holy-trinity/iv",
              *(f"on-the-holy-trinity/{k}" for k in ("iv.iii", "iv.iv", "iv.v", "iv.vi", "v",
                                                      "v.ii", "v.iii", "v.iv", "v.v", "v.vi",
@@ -292,6 +292,7 @@ TRANSLATION = {
     "church-fathers/npnf210.xml": ("H. de Romestin, with E. de Romestin and H. T. F. "
                                    "Duckworth (1896)"),
     "church-fathers/npnf213.xml": "James Barmby (1898)",
+    "church-fathers/dionysius-works.xml": "John Parker (1897 and 1899)",
     "church-fathers/confessions.xml": "E. B. Pusey (1838)",
     "medieval/consolation-of-philosophy.xml": "W. V. Cooper (1902)",
     "medieval/imitation-of-christ.xml": "Aloysius Croft and Harold Bolton (1940)",
@@ -343,7 +344,7 @@ def _issuer(document: Document) -> tuple[str | None, str | None]:
     if document.collection in ("catechism", "canon-law", "church-law"):
         return HOLY_SEE
     if document.collection == "roman-curia":
-        return ROMAN_CURIA_ISSUER, meta.get("issuer_label")
+        return meta.get("issuer"), meta.get("issuer_label")
     return None, None
 
 

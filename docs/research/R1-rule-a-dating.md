@@ -409,6 +409,16 @@ Quasten's Latin volume is read in its Spanish edition (*Patrología* III, BAC 19
 | De paenitentia | p. 201 | 384 to 394 |
 | De excessu fratris | p. 202 | 378 |
 | Sermo contra Auxentium, letters | p. 204 | 386; of the 91 letters only Ep. 23 is held not genuine, and NPNF2-10 does not print it |
+## Addendum (5.6a, 28 Nov 2026): Pseudo-Dionysius (Parker's translation)
+
+**Rule A.** The author is unknown, writing at the close of the fifth century under the name of Dionysius the Areopagite ("the first appearance of the pseudo-epigraphical writings cannot be placed earlier than the latter half, in fact at the close, of the fifth century", Catholic Encyclopedia, "Dionysius the Pseudo-Areopagite"). Unknown authors are presumed in communion (Decision log "Unknown authors"), and the corpus is a received work (rule D).
+
+**Rule H.**
+
+| Work | Credited to | Certainty | Basis |
+|---|---|---|---|
+| Divine Names, Mystic Theology, the two Hierarchies, Letters I to X | Pseudo-Dionysius | pseudonymous | "The writings themselves form a collection of four treatises and ten letters" (Catholic Encyclopedia) |
+| Letter XI, to Apollophanes | Pseudo-Dionysius | pseudonymous, noted as a later forgery | "An eleventh letter to Apollophanes, given in Migne, P.G., III, 1119, is a medieval forgery based on the seventh letter" (ibid.). No source at hand dates it after 750, so rule C does not apply, and its writer is no known heretic (rule B keeps it) |
 
 ## Files
 

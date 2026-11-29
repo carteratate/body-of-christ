@@ -32,7 +32,8 @@ from ingest.editorial import (PLAIN_CALLERS, RULE_LINE, Editor, Removed, _cut_br
                                _record, span_sha1, strip_editorial_lines)
 from ingest.editorial_keep import QuoteEdit, kept_quotes
 from ingest import stromata_chadwick
-from ingest.thml_doc import ChapterPlan, _chapter_label, _clip, distinct_titles, make_doc
+from ingest.thml_doc import (LABEL_MAX_CHARS, ChapterPlan, _chapter_label, _clip,
+                             distinct_titles, make_doc)
 
 _SRC_DIR = os.path.join(os.path.dirname(os.path.dirname(__file__)), "sources", "church-fathers")
 _SINGLE_AUTHOR = {"confessions.xml": "Augustine"}
@@ -175,6 +176,18 @@ NPNF_WORKS = {
         NpnfWork("ii", "Gregory the Great", "Register of Letters, Books IX to XIV",
                  skip=_NPNF213_SKIP, letters=True, style="register"),
     ),
+    # Parker's Dionysius (1897, 1899): the four treatises and the letters. Parker's
+    # prefaces stand in the work divs themselves, outside any chapter; his note on Divine
+    # Names (i.ii.xiv), the Syriac liturgy he appends, his essay on genuineness and the
+    # appendices are not read. The letters keep the volume's title, so Basil's "Letters"
+    # is not renamed.
+    "dionysius-works.xml": tuple(
+        NpnfWork(div, "Pseudo-Dionysius", title, skip=frozenset({"i.ii.xiv"}),
+                 style="dionysius", letters=div == "i.iv")
+        for div, title in (("i.ii", "On the Divine Names"), ("i.iii", "The Mystic Theology"),
+                           ("i.iv", "Letters of Dionysius the Areopagite"),
+                           ("iii.ii", "On the Heavenly Hierarchy"),
+                           ("iii.iii", "On the Ecclesiastical Hierarchy"))),
 }
 # A letter part of which is another writer's, cut into a work of its own at the paragraph
 # that opens that part, by (file, letter div): (first paragraph id, the part's label).
@@ -258,8 +271,13 @@ _LETTER_FIX = {("npnf207.xml", "iv.iv.ii.i"): "XI"}
 # Gregory's letters without an address line: the division they stand in names it.
 _LETTER_ADDRESS = {("npnf207.xml", "iv.iii"): "To Basil"}
 # A chapter whose end is the editor's, from this paragraph on: Gifford's appendix to
-# Lecture IX, variant readings from a homily printed under Basil's name.
-_NPNF_TAILS = {("npnf207.xml", "ii.xiii"): "ii.xiii-p86"}
+# Lecture IX, variant readings from a homily printed under Basil's name, and Parker's
+# matter in Dionysius.
+_NPNF_TAILS = {("npnf207.xml", "ii.xiii"): "ii.xiii-p86",
+               # Parker's close to the Ecclesiastical Hierarchy, signed and dated, and his
+               # life of Titus after Letter VIII (its caption is cut as a head line).
+               ("dionysius-works.xml", "iii.iii.vii"): "iii.iii.vii-p36",
+               ("dionysius-works.xml", "i.iv.viii"): "i.iv.viii-p19"}
 
 # ------------------------------------------------------------------ 1.8c: names
 
@@ -1088,9 +1106,52 @@ def _register_head(filename, elem, parent_map=None) -> _Head:
                  headings=headings)
 
 
+# Parker's Dionysius: the section numbers ("SECTION I.") and the colophon ("End of
+# Dionysius the Areopagite…"), class `center`, and each letter's title line, class
+# `letter`, are head lines (the label says the letter's number and address). A chapter's
+# subject (class `subject`) is its title, for the label; the Ecclesiastical Hierarchy
+# divides its chapters into the rite and its contemplation under several subjects ("II.
+# Mysterion of Illumination.", "III. Contemplation."), which stay as its headings.
+_DIONYSIUS_LINE_CLASSES = frozenset({"center", "letter"})
+_DIONYSIUS_DIVISION = re.compile(r"[IVX]+\.\s")
+_DIONYSIUS_SUBJECTS = frozenset({"iii.ii.xv-p1"})    # Heavenly Hierarchy XV, unclassed
+_CAPUT = re.compile(r"^Caput ([IVXLC]+)$", re.IGNORECASE)
+_DIONYSIUS_LETTER = re.compile(r"^Letter ([IVXLC]+)\.\s*(.*)$")
+
+
+def _dionysius_head(filename, elem, parent_map=None) -> _Head:
+    blocks = [b for b in direct_blocks(elem) if _text(b)]
+    lines = [b for b in blocks if b.get("class") in _DIONYSIUS_LINE_CLASSES]
+    # The salutation to Timothy is printed as a subject over the Ecclesiastical Hierarchy;
+    # it stays as text.
+    subjects = [b for b in blocks if (b.get("class") == "subject"
+                                      or b.get("id") in _DIONYSIUS_SUBJECTS)
+                and not _text(b).lower().startswith("to my fellow presbyter")]
+    title = _attr_title(elem)
+    m = _DIONYSIUS_LETTER.match(title)
+    if m:
+        return _Head(f"Letter {m.group(1)}", m.group(2).rstrip(" ."), lines)
+    m = _CAPUT.match(title)
+    if m is None:
+        raise ValueError(f"{elem.get('id')}: no Caput in {title!r}")
+    number = f"Chapter {m.group(1).upper()}"
+    # The subject a chapter opens with is the label's title, unless the label would clip it
+    # or it numbers the first of the chapter's divisions (the Ecclesiastical Hierarchy's
+    # "I. Concerning…", "II. Mysterion…", "III. Contemplation."). Every other subject,
+    # such as the captions over Hierotheus's hymns in Divine Names II and IV, stays in the
+    # text, marked.
+    if subjects and (len(subjects) == 1 or subjects[0] is blocks[0]):
+        title = _text(subjects[0]).rstrip(" .")
+        if len(title) <= LABEL_MAX_CHARS and not _DIONYSIUS_DIVISION.match(title):
+            return _Head(number, title, lines + subjects[:1],
+                         headings=[(b, 2) for b in subjects[1:]])
+    return _Head(number, "", lines, headings=[(b, 2) for b in subjects])
+
+
 _HEADS = {"basil": _basil_head, "lectures": _lecture_head, "orations": _oration_head,
           "letters207": _letter207_head, "ambrose": _ambrose_head, "leo": _leo_head,
-          "pastoral": _pastoral_head, "register": _register_head}
+          "pastoral": _pastoral_head, "register": _register_head,
+          "dionysius": _dionysius_head}
 
 
 def _letter_part(filename, letter, parent_map):

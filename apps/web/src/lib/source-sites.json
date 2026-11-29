@@ -278,6 +278,11 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "274d092b-0bfd-521f-a842-d44c221524eb",
+     "title": "Letters of Dionysius the Areopagite",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "fd809b86-2e8b-585d-943f-9a2f389eb28e",
      "title": "Letters of Leo the Great",
      "collection": "church-fathers"
@@ -348,8 +353,18 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "51395eb3-7e46-5c74-8b1c-9f6b63720aa9",
+     "title": "On the Divine Names",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "0769c32c-0783-54ce-96e2-def8a53b9014",
      "title": "On the Duties of the Clergy",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "d0e8ea44-a914-540c-88d1-1ae41ff92f6e",
+     "title": "On the Ecclesiastical Hierarchy",
      "collection": "church-fathers"
     },
     {
@@ -360,6 +375,11 @@
     {
      "document_id": "4b7822aa-cbef-50bb-a0ac-21815888dee2",
      "title": "On the Good of Widowhood",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "c2f654d7-c0c4-5b18-85ae-6fee05cd1b6a",
+     "title": "On the Heavenly Hierarchy",
      "collection": "church-fathers"
     },
     {
@@ -565,6 +585,11 @@
     {
      "document_id": "f8faac83-ebf5-5a3c-850e-b9620465bc3d",
      "title": "The Martyrdom of Polycarp",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "590aec14-b0ad-517a-ac03-bddfb1fb19fe",
+     "title": "The Mystic Theology",
      "collection": "church-fathers"
     },
     {
@@ -883,7 +908,7 @@
     {
      "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
      "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
-     "documents": 89
+     "documents": 91
     }
    ],
    "documents": [
@@ -1508,6 +1533,11 @@
      "collection": "roman-curia"
     },
     {
+     "document_id": "078efd37-bdf3-5fc2-a605-6069671b61bb",
+     "title": "Directory on Popular Piety and the Liturgy",
+     "collection": "roman-curia"
+    },
+    {
      "document_id": "946ade7c-cec3-58b9-9c11-a7fa89fe0c58",
      "title": "Doctrinal Commentary on the Concluding Formula of the Professio Fidei",
      "collection": "roman-curia"
@@ -1655,6 +1685,11 @@
     {
      "document_id": "5d0fa10c-f6c1-5e8d-9c27-b3c1e16568f5",
      "title": "Recentiores Episcoporum Synodi",
+     "collection": "roman-curia"
+    },
+    {
+     "document_id": "517aabdf-6c5b-5025-bc9b-7a0f17760e8a",
+     "title": "Redemptionis Sacramentum",
      "collection": "roman-curia"
     },
     {

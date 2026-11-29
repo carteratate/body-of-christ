@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState, type CSSProperties } from "react";
-import { SCOPED_COLLECTIONS, scopeOptions } from "@/lib/collection-scopes";
+import { ISSUER_HEADINGS, SCOPED_COLLECTIONS, scopeOptions } from "@/lib/collection-scopes";
 import { COLLECTIONS, hexToRgb } from "@/lib/collections";
 import type { ScopeExclusions, SearchDraftEvent } from "@/lib/search-draft";
 import { GenreFilter } from "./GenreFilter";
@@ -12,7 +12,8 @@ import styles from "./CollectionToggles.module.css";
 function filterNoun(collection: string): string {
   const facets = SCOPED_COLLECTIONS[collection] ?? [];
   if (facets.includes("documents")) return "work";
-  return facets.includes("issuers") ? "kind and pope" : "kind";
+  if (!facets.includes("issuers")) return "kind";
+  return `kind and ${(ISSUER_HEADINGS[collection]?.heading ?? "Pope").toLowerCase()}`;
 }
 
 type ScopeEvent = Extract<SearchDraftEvent, { readonly collection: string }>;

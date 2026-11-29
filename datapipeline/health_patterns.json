@@ -190,7 +190,12 @@
    "a6627b58-1917-5f58-ab91-8054f951ff9b",
    "b7c98b46-5298-5307-9324-c8b2d9802b6b",
    "e7750a2a-ddc8-53f5-9a88-c34ba73acd90",
-   "fd809b86-2e8b-585d-943f-9a2f389eb28e"
+   "fd809b86-2e8b-585d-943f-9a2f389eb28e",
+   "274d092b-0bfd-521f-a842-d44c221524eb",
+   "51395eb3-7e46-5c74-8b1c-9f6b63720aa9",
+   "590aec14-b0ad-517a-ac03-bddfb1fb19fe",
+   "c2f654d7-c0c4-5b18-85ae-6fee05cd1b6a",
+   "d0e8ea44-a914-540c-88d1-1ae41ff92f6e"
   ],
   "authors": {
    "councils": [
@@ -302,6 +307,28 @@
     {
      "text": "Vatican City, 10 July 2023",
      "reason": "the dating line closing the Holy Father's responses (5.3a), not a heading"
+    }
+   ],
+   "078efd37-bdf3-5fc2-a605-6069671b61bb": [
+    {
+     "text": "chapter four, on the question of the Liturgical Year, seen from the prospect of the desirability of harmonizing its celebrations with popular piety;",
+     "reason": "an item of the list of chapters in the Directory's foreword (§93), not a heading (5.3b)"
+    },
+    {
+     "text": "chapter five, on the veneration of the Holy Mother of God, which occupies a singular position both in the Liturgy and popular devotion;",
+     "reason": "an item of the list of chapters in the Directory's foreword (§93), not a heading (5.3b)"
+    },
+    {
+     "text": "chapter six, on the cult of the Saints and Beati, which also occupies a significant place in the Liturgy and in the devotion of the faithful;",
+     "reason": "an item of the list of chapters in the Directory's foreword (§93), not a heading (5.3b)"
+    },
+    {
+     "text": "chapter seven, on suffrage for the dead, which occurs in various forms in the Church's worship;",
+     "reason": "an item of the list of chapters in the Directory's foreword (§93), not a heading (5.3b)"
+    },
+    {
+     "text": "chapter eight, on shrines and pilgrimages; places and expressions characteristic of popular piety, and their liturgical implications.",
+     "reason": "an item of the list of chapters in the Directory's foreword (§93), not a heading (5.3b)"
     }
    ],
    "3a0c58c7-d375-5706-a05f-77651d90df5a": [

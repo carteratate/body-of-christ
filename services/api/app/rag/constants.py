@@ -49,9 +49,10 @@ PAPAL_ISSUERS: tuple[str, ...] = (
     "pope-leo-xiv",
 )
 
-# The Roman Curia's offices, by the slug in `documents.issuer` (5.3a): the Dicastery for
-# the Doctrine of the Faith, under all three names it has printed. 5.3b adds others.
-CURIA_ISSUERS: tuple[str, ...] = ("ddf",)
+# The Roman Curia's offices, by the slug in `documents.issuer`: the Dicastery for the
+# Doctrine of the Faith under all three names it has printed (5.3a), and the worship
+# congregation, `ccdds` (5.3b).
+CURIA_ISSUERS: tuple[str, ...] = ("ddf", "ccdds")
 
 # Only these collections can be narrowed; a scope for any other is refused. A Roman Curia
 # document's genre is its own kind (a declaration, an instruction), or `letter`.

@@ -175,6 +175,14 @@ def _word(number: int) -> str:
     return next(w for w, n in _NUMBERS.items() if n == number).capitalize()
 
 
+# Answers that summarise CCC text revised after the Compendium (2005), by question: each
+# carries a caution on its card (Carter, 29 Nov 2026). Q. 469 gives the 1997 wording of
+# §2267 on the death penalty, which the 2018 revision replaced; §§2263 to 2266, which
+# Q. 467 and Q. 468 summarise, are unchanged.
+SUPERSEDED = {469: "Written before the 2018 revision of CCC 2267; for current teaching see "
+                   "CCC 2267."}
+
+
 def build(source_path: str | None = None, questions: int = QUESTIONS) -> Build:
     """The Compendium as one Document of `questions` passages, and what was left out."""
     with open(source_path or _DEFAULT_SRC, "rb") as f:
@@ -249,7 +257,7 @@ def build(source_path: str | None = None, questions: int = QUESTIONS) -> Build:
             reference=f"Compendium of the Catechism, Q. {e.number}",
             anchor=make_anchor("q", e.number),
             chapter_key=key, chapter_label=label, position=position,
-            unit_label=f"Q. {e.number}",
+            unit_label=f"Q. {e.number}", note=SUPERSEDED.get(int(e.number)),
             metadata={"ccc_references": e.references,
                       headings.KEY: [headings.mark(at, end, level=3)]}))
     document = Document(

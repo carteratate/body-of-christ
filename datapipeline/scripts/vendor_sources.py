@@ -80,6 +80,8 @@ CHURCH_FATHERS = [
      "file": "npnf212.xml", "title": "NPNF2-12: Leo the Great, Gregory the Great"},
     {"url": "https://ccel.org/ccel/s/schaff/npnf213.xml",
      "file": "npnf213.xml", "title": "NPNF2-13: Gregory the Great (II), Ephraim Syrus, Aphrahat"},
+    {"url": "https://ccel.org/ccel/d/dionysius/works.xml",
+     "file": "dionysius-works.xml", "title": "The Works of Dionysius the Areopagite (Parker)"},
     {"url": "https://ccel.org/ccel/s/schaff/npnf103.xml",
      "file": "on-the-holy-trinity.xml", "title": "NPNF1-03: On the Holy Trinity"},
     {"url": "https://ccel.org/ccel/s/schaff/anf02.xml",
@@ -560,6 +562,8 @@ _DDF = "https://www.vatican.va/roman_curia/congregations/cfaith/documents/"
 _SCDF = "Sacred Congregation for the Doctrine of the Faith"
 _CDF = "Congregation for the Doctrine of the Faith"
 _DDFN = "Dicastery for the Doctrine of the Faith"
+_CCDDS = "https://www.vatican.va/roman_curia/congregations/ccdds/documents/"
+_CDWDS = "Congregation for Divine Worship and the Discipline of the Sacraments"
 
 ROMAN_CURIA = [
     # (title, issuer, year, genre, url)
@@ -623,6 +627,10 @@ ROMAN_CURIA = [
     ("Mater Populi Fidelis", _DDFN, 2025, "Doctrinal Note", _DDF + "rc_ddf_doc_20251104_mater-populi-fidelis_en.html"),
     ("Una Caro", _DDFN, 2025, "Doctrinal Note", _DDF + "rc_ddf_doc_20251125_una-caro_en.html"),
     ("A Journey of Hope", _DDFN, 2026, "Doctrinal Note", _DDF + "rc_ddf_doc_20260916_nota-cammino-speranza_en.html"),
+    # 5.3b: the worship congregation's liturgical norms, in the Holy See's own English
+    # (neither page names an ICEL translation; 5.2).
+    ("Redemptionis Sacramentum", _CDWDS, 2004, "Instruction", _CCDDS + "rc_con_ccdds_doc_20040423_redemptionis-sacramentum_en.html"),
+    ("Directory on Popular Piety and the Liturgy", _CDWDS, 2001, "Directory", _CCDDS + "rc_con_ccdds_doc_20020513_vers-direttorio_en.html"),
 ]
 
 
