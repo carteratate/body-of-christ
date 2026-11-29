@@ -1449,7 +1449,12 @@ _PAREN = re.compile(r"\([^()]*\)")
 _NPNF_EDITOR_PAREN = re.compile(
     r"\b[ER]\. ?V\.|\bsee p\.|\bp\. \d|\b[Ss]upra\b|\b[Ii]nfra\b|\b[Aa]bove, p\.|\bnote \d"
     r"|\b(?:mss?|MSS?|Sav|Ben|Edd?|Field|Montf|Cat)\b\.?|\bComp\. p\."
-    r"|\b[Mm]od\. text\b|\btext rec\.|\bbest texts\b|^read ")
+    r"|\b[Mm]od\. text\b|\btext rec\.|\bbest texts\b|^[Rr]ead "
+    # variant readings ("δαιμόνων, al. εἰδώλων", "om. τὴν ψυχήν"), the Authorized
+    # Version's wording ("A.V. duty", "Auth. Version marg."), and the editors' remarks on
+    # a citation ("not verbally from LXX.", "as the LXX. give it", "LXX. lit.").
+    r"|\bal\. |\bom\. |\bA\. ?V\.|\bAuth\. Version\b|\bS\. Chrys\.|\bnot verbally\b"
+    r"|\bas the LXX\b|\bLXX\. (?:lit|true)\b")
 # What a note in parentheses may begin with that is the translator's and stays, the note
 # after it going: a gloss ("i.e. sacraments, see p. 225…", "Gr. Nature, see p. 365"), a
 # Scripture reference ("Luke xxii. 32, Ben."), or the Greek word read ("μόνος, Cat. and
@@ -1475,6 +1480,7 @@ def _cut_parens(text: str) -> tuple[str, list[str], list[tuple[int, int]]]:
             # Keep "(head)": cut from after the head to the closing parenthesis.
             at = m.start() + 1 + _marked_length(inner, len(head))
             start, end = at, m.end() - 1
+            plain = text[start:end].replace("\u2063", "").strip(" ,;.:")
         else:
             start, end = m.start(), m.end()
             if start > last and text[start - 1] == " ":
