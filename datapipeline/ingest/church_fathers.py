@@ -1454,13 +1454,17 @@ _NPNF_EDITOR_PAREN = re.compile(
     # Version's wording ("A.V. duty", "Auth. Version marg."), and the editors' remarks on
     # a citation ("not verbally from LXX.", "as the LXX. give it", "LXX. lit.").
     r"|\bal\. |\bom\. |\bA\. ?V\.|\bAuth\. Version\b|\bS\. Chrys\.|\bnot verbally\b"
-    r"|\bas the LXX\b|\bLXX\. (?:lit|true)\b")
+    r"|\bas the LXX\b|\bLXX\. (?:lit|true)\b"
+    # cross-references to the volume's other homilies and pages ("See Hom. iii. on 2 Cor.",
+    # "see on Rom. vii. 7, pp. 420", "Cf. Hom. xvii.").
+    r"|\bpp\. \d|\b[Cc]f\. Hom\.|\b[Ss]ee (?:on |Hom\.|p\.|pp\.|note|(?:[1-3] )?[A-Z][a-z]+\.? [ivxlc]+\.)")
 # What a note in parentheses may begin with that is the translator's and stays, the note
 # after it going: a gloss ("i.e. sacraments, see p. 225…", "Gr. Nature, see p. 365"), a
 # Scripture reference ("Luke xxii. 32, Ben."), or the Greek word read ("μόνος, Cat. and
 # Edd. μόνον").
 _PAREN_KEPT_HEAD = re.compile(
-    r"^(?:i\.\s?e\.\s.+|Gr\.\s.+|(?:[1-3] )?[A-Z][a-z]+\.? [ivxlc]+\. \d+(?:(?:, ?|–|-)\d+)*"
+    r"^(?:i\.\s?e\.\s.+|Gr\.\s.+|or\s.+|Lit\.\s.+"
+    r"|(?:[1-3] )?[A-Z][a-z]+\.? [ivxlc]+\. \d+(?:(?:, ?|–|-)\d+)*"
     r"|[\u0370-\u03ff\u1f00-\u1fff ]+)$")
 
 
@@ -1475,8 +1479,8 @@ def _cut_parens(text: str) -> tuple[str, list[str], list[tuple[int, int]]]:
         hit = _NPNF_EDITOR_PAREN.search(plain)
         if not hit:
             continue
-        head = re.sub(r"[.;]\s+[Ss]o$", "", plain[:hit.start()].rstrip(" ,;.:"))
-        if head and _PAREN_KEPT_HEAD.match(head):
+        head = _kept_head(plain[:hit.start()])
+        if head:
             # Keep "(head)": cut from after the head to the closing parenthesis.
             at = m.start() + 1 + _marked_length(inner, len(head))
             start, end = at, m.end() - 1
@@ -1493,6 +1497,19 @@ def _cut_parens(text: str) -> tuple[str, list[str], list[tuple[int, int]]]:
         cuts.append((start, end))
     pieces.append(text[last:])
     return "".join(pieces), removed, cuts
+
+
+def _kept_head(before: str) -> str:
+    """What stays of a note's opening (the text before its first editorial marker): the
+    longest run of its comma-separated parts, from the start, that is a gloss, reference
+    or Greek word (`_PAREN_KEPT_HEAD`); "" if none is ("or absurd show, κωμῳδίας, 1 ms.
+    κώμου" keeps "or absurd show, κωμῳδίας", "ἀνάστασιν, Hom. xiii." keeps "ἀνάστασιν")."""
+    parts = re.sub(r"[.;]\s+[Ss]o$", "", before.rstrip(" ,;.:")).split(", ")
+    for n in range(len(parts), 0, -1):
+        head = ", ".join(parts[:n]).rstrip(" ,;.:")
+        if head and _PAREN_KEPT_HEAD.match(head):
+            return head
+    return ""
 
 
 def _marked_length(marked: str, plain_length: int) -> int:

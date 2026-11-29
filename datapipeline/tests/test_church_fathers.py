@@ -862,6 +862,8 @@ def test_npnf111_builds_the_homilies_on_acts_and_romans():
     # A note that begins with a gloss or a reference keeps it.
     assert "(i.e. sacraments):" in text and "(Gr. Nature)" in text
     assert "(Luke xxii. 32)" in text and "best texts" not in text
+    assert "(or absurd show, κωμῳδίας)" in text and "See Hom. iii." not in text
+    assert "pp. 420" not in text and len(acts.passages) == 423
 
 
 def test_chrysostom_titles_label_or_stay_marked(npnf109):
