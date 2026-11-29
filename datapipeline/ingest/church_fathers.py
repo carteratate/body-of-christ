@@ -761,6 +761,13 @@ class _NpnfEditor(Editor):
         for k, kind in edit.dropped.items():
             if kind == "letter-title":
                 edit.dropped[k] = "heading"
+        # A salutation the volume prints in its head style is the letter's own words,
+        # though it reads as the letter's title: it stays (`_NPNF_CASED`).
+        for b in direct_blocks(elem):
+            if (self.source_file, b.get("id")) in _NPNF_CASED and id(b) in edit.dropped:
+                del edit.dropped[id(b)]
+                edit.removed = [r for r in edit.removed
+                                if r.block != edit.locators[id(b)]]
         cut = [(b, "heading") for b in head.lines] + [(b, "editor-note") for b in head.notes]
         tail = _NPNF_TAILS.get((self.source_file, elem.get("id")))
         blocks = direct_blocks(elem)
@@ -795,6 +802,11 @@ class _NpnfEditor(Editor):
 
         def without_comparisons(block, marked, notes):
             marked, notes = inner(block, marked, notes)
+            cased = _NPNF_CASED.get((self.source_file, block.get("id")))
+            if cased is not None:
+                if " ".join(marked.split()).lower() != cased.lower():
+                    raise ValueError(f"{block.get('id')}: not {cased!r}: {marked!r}")
+                marked = cased
             for span in _NPNF_EDITOR_SPANS.get((self.source_file, block.get("id")), ()):
                 if marked.count(span) != 1:
                     raise ValueError(f"{block.get('id')}: {span!r} is not printed once")
@@ -1138,6 +1150,15 @@ def _register_head(filename, elem, parent_map=None) -> _Head:
 _CHRYSOSTOM_LINE_CLASSES = frozenset({"c29", "c32", "c33", "c40", "c50"})
 _CHRYSOSTOM_TITLE_CLASSES = frozenset({"c35", "c38"})
 _CHRYSOSTOM_NOTES = frozenset({"xvii.viii-p1"})
+# Salutations the volume prints in its head style (c32, small capitals): the letters'
+# own words, so they stay as text (Decision log "Editors' chapter titles in passage
+# text" moves only editors' titles), in the case the small capitals stand for.
+_NPNF_CASED = {("npnf109.xml", k): v for k, v in (
+    ("xviii.iv-p1", "To Innocent, bishop of Rome, greeting in the Lord."),
+    ("xviii.v-p1", "To the beloved brother John, Innocent."),
+    ("xviii.vi-p1", "Innocent, bishop, to presbyters and deacons, and to all the clergy and "
+                    "people of the church of Constantinople, the brethren beloved who are "
+                    "subject to the bishop John, greeting."))}
 # Transmitted titles the volume prints in a body paragraph's class (the Instructions).
 _CHRYSOSTOM_TITLES = frozenset({"ix.ii-p4", "ix.iii-p2"})
 _CHRYSOSTOM_NUMBER = re.compile(r"^(Book|Letter|Homily) ([IVXLC]+)\.?\s*(.*)$")
@@ -1154,6 +1175,8 @@ def _chrysostom_head(filename, elem, parent_map=None) -> _Head:
     for b in blocks[:start]:
         if b.get("id") in _CHRYSOSTOM_NOTES:
             notes.append(b)
+        elif (filename, b.get("id")) in _NPNF_CASED:
+            continue
         elif b.get("class") in _CHRYSOSTOM_LINE_CLASSES:
             (notes if arguments and b.get("class") == "c40" else lines).append(b)
         elif b.get("class") in _CHRYSOSTOM_TITLE_CLASSES or b.get("id") in _CHRYSOSTOM_TITLES:

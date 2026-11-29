@@ -814,8 +814,10 @@ def test_chrysostom_editors_matter_is_cut(npnf109):
                    "The Argument.", "The following letter is added as a specimen",
                    "treatise on the priesthood.", "————"):
         assert editor not in text, editor
-    # The salutations stay.
+    # The salutations stay, those printed in the head style too, in their case.
     assert "I John, Bishop, send greeting in the Lord." in text
+    assert "To Innocent, bishop of Rome, greeting in the Lord.\n\nOur body it is true" in text
+    assert "To the beloved brother John, Innocent." in text
 
 
 def test_chrysostom_titles_label_or_stay_marked(npnf109):
