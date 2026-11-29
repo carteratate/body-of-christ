@@ -10,6 +10,576 @@
   "sha1": "d26d087eb8b6043a4b6e9ea42966e6f16941b997"
  },
  {
+  "document_id": "055dab6a-725c-5a3a-96b1-474ff9a1bc52",
+  "anchor": "u12/from-p279",
+  "collection": "theologians",
+  "title": "An Essay in Aid of a Grammar of Assent",
+  "language": "la",
+  "words": 20,
+  "starts": "siquis dixerit homines sine christi justitiâ",
+  "sha1": "023757eaf1de48ecfb7ef86683411347d62a8f7c"
+ },
+ {
+  "document_id": "055dab6a-725c-5a3a-96b1-474ff9a1bc52",
+  "anchor": "u12/from-p279",
+  "collection": "theologians",
+  "title": "An Essay in Aid of a Grammar of Assent",
+  "language": "la",
+  "words": 12,
+  "starts": "siquis dixerit justificatum peccare dum intuitu",
+  "sha1": "d3c0e0d7ced6095f69517aaf4aae1993e8aed982"
+ },
+ {
+  "document_id": "055dab6a-725c-5a3a-96b1-474ff9a1bc52",
+  "anchor": "u2",
+  "collection": "theologians",
+  "title": "An Essay in Aid of a Grammar of Assent",
+  "language": "la",
+  "words": 9,
+  "starts": "poet’s words dum capitolium scandet cum",
+  "sha1": "4f8ff8f93b7550d1508992ef2504580d52bd2869"
+ },
+ {
+  "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
+  "anchor": "iii/from-p30",
+  "collection": "theologians",
+  "title": "Pensées",
+  "language": "la",
+  "words": 17,
+  "starts": "debts beneficia eo usque laeta sunt",
+  "sha1": "436014ecec9f967226dc349262669bcaff96fe64"
+ },
+ {
+  "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
+  "anchor": "iii/from-p39",
+  "collection": "theologians",
+  "title": "Pensées",
+  "language": "la",
+  "words": 16,
+  "starts": "modus quo corporibus adhaerent spiritus comprehendi",
+  "sha1": "6044c6dc2ad9a13500d75bd55da902ef698dd1eb"
+ },
+ {
+  "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
+  "anchor": "iii/from-p78",
+  "collection": "theologians",
+  "title": "Pensées",
+  "language": "it",
+  "words": 8,
+  "starts": "worth many books della opinione regina",
+  "sha1": "a66b0b672e73436c4021431f7cb199da47b6d519"
+ },
+ {
+  "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
+  "anchor": "iii/from-p86",
+  "collection": "theologians",
+  "title": "Pensées",
+  "language": "la",
+  "words": 23,
+  "starts": "nothing else quod crebro videt non",
+  "sha1": "717b7bbdb670e5d4acd2eceddb2ff948a0d9043f"
+ },
+ {
+  "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
+  "anchor": "iii/from-p86",
+  "collection": "theologians",
+  "title": "Pensées",
+  "language": "la",
+  "words": 17,
+  "starts": "nae iste magno conatu magnas nugas",
+  "sha1": "91bd5517c19a26596ee21410841c15b2db270d23"
+ },
+ {
+  "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
+  "anchor": "iv",
+  "collection": "theologians",
+  "title": "Pensées",
+  "language": "la",
+  "words": 17,
+  "starts": "terror terorrem potius quam religionem nisi",
+  "sha1": "4b82e5f33b4dd6f9cbbb4fd06ccddeff8b0eadc7"
+ },
+ {
+  "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
+  "anchor": "iv",
+  "collection": "theologians",
+  "title": "Pensées",
+  "language": "la",
+  "words": 10,
+  "starts": "quid fiet hominibus qui minima contemnunt",
+  "sha1": "a631503dc37123e412b48fa27f42bbd2846cd1ad"
+ },
+ {
+  "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
+  "anchor": "vi",
+  "collection": "theologians",
+  "title": "Pensées",
+  "language": "la",
+  "words": 23,
+  "starts": "nihil amplius nostrum est quod nostrum",
+  "sha1": "efcfba8afa3fc58a6e81c864ec4b460166e5b072"
+ },
+ {
+  "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
+  "anchor": "vi/from-p13",
+  "collection": "theologians",
+  "title": "Pensées",
+  "language": "la",
+  "words": 10,
+  "starts": "good politician cum veritatem qua liberetur",
+  "sha1": "4801d8de0e3aa95f730b3b098ba7467fac81bbeb"
+ },
+ {
+  "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
+  "anchor": "vii/from-p24",
+  "collection": "theologians",
+  "title": "Pensées",
+  "language": "la",
+  "words": 33,
+  "starts": "multitudine laudetur mihi sic usus est",
+  "sha1": "510ef894537f92ceb3c6e88aebc37cfe4e7fbd1b"
+ },
+ {
+  "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
+  "anchor": "vii/from-p24",
+  "collection": "theologians",
+  "title": "Pensées",
+  "language": "la",
+  "words": 72,
+  "starts": "ask like passages ex senatus consultis",
+  "sha1": "61e49af9e5347d90c32144278ea12be56d110974"
+ },
+ {
+  "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
+  "anchor": "vii/from-p24",
+  "collection": "theologians",
+  "title": "Pensées",
+  "language": "la",
+  "words": 11,
+  "starts": "pudet ut istos fateri nescire quid",
+  "sha1": "e015c62ad14627131f5b1334462550dccec9627b"
+ },
+ {
+  "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
+  "anchor": "viii/from-p148",
+  "collection": "theologians",
+  "title": "Pensées",
+  "language": "la",
+  "words": 6,
+  "starts": "qui adhaeret deo unus spiritus est",
+  "sha1": "ec4b08136b8a301a6f928538d70568b3243afd40"
+ },
+ {
+  "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
+  "anchor": "viii/from-p199",
+  "collection": "theologians",
+  "title": "Pensées",
+  "language": "la",
+  "words": 24,
+  "starts": "ambiguous meruit habere redemptorem meruit tam",
+  "sha1": "97608bc9a16601d4d8386426c79fe3996d952674"
+ },
+ {
+  "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
+  "anchor": "viii/from-p237",
+  "collection": "theologians",
+  "title": "Pensées",
+  "language": "la",
+  "words": 6,
+  "starts": "knowledge qui justus est justificetur adhuc",
+  "sha1": "85455e2fe65e716a09134fe142eb47347fc97e97"
+ },
+ {
+  "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
+  "anchor": "viii/from-p276",
+  "collection": "theologians",
+  "title": "Pensées",
+  "language": "la",
+  "words": 9,
+  "starts": "error dignior plagis quam osculis non",
+  "sha1": "3902fe7e6e642d2cf5a3cc347b5d7b85d043d571"
+ },
+ {
+  "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
+  "anchor": "viii/from-p276",
+  "collection": "theologians",
+  "title": "Pensées",
+  "language": "la",
+  "words": 13,
+  "starts": "quo quisque optimus est pessimus si",
+  "sha1": "96ed0076a9d9b5f67651f335a5e1af54da3e5c5d"
+ },
+ {
+  "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
+  "anchor": "viii/from-p45",
+  "collection": "theologians",
+  "title": "Pensées",
+  "language": "la",
+  "words": 15,
+  "starts": "places omnis caro faenum homo assimilatus",
+  "sha1": "1d94a1db6a195e9f5531239f9fcb0c5fb73a1d07"
+ },
+ {
+  "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
+  "anchor": "viii/from-p45",
+  "collection": "theologians",
+  "title": "Pensées",
+  "language": "la",
+  "words": 16,
+  "starts": "places deliciae meae esse cum filiis",
+  "sha1": "fec74945dc750848e7d0c1b917b4b70987ca468c"
+ },
+ {
+  "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
+  "anchor": "x/from-p123",
+  "collection": "theologians",
+  "title": "Pensées",
+  "language": "la",
+  "words": 18,
+  "starts": "vita mosis illa lingua ac character",
+  "sha1": "3218161c757c65fed9a57ea8afac27b912e5995f"
+ },
+ {
+  "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
+  "anchor": "x/from-p123",
+  "collection": "theologians",
+  "title": "Pensées",
+  "language": "la",
+  "words": 19,
+  "starts": "christo nato ad annum nullus penitus",
+  "sha1": "5f5646622617c4cb74c82ee23355fdd6cca616f1"
+ },
+ {
+  "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
+  "anchor": "x/from-p148",
+  "collection": "theologians",
+  "title": "Pensées",
+  "language": "la",
+  "words": 29,
+  "starts": "regionem suam et post deinde temporibus",
+  "sha1": "6fdb1d12daf21e79f970dc47ec707c529ec32d05"
+ },
+ {
+  "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
+  "anchor": "x/from-p148",
+  "collection": "theologians",
+  "title": "Pensées",
+  "language": "la",
+  "words": 6,
+  "starts": "ea captivitate populi quae facta est",
+  "sha1": "c5c2e120ac1625b19e197b7fe2dad429920bf99e"
+ },
+ {
+  "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
+  "anchor": "x/from-p148",
+  "collection": "theologians",
+  "title": "Pensées",
+  "language": "la",
+  "words": 42,
+  "starts": "esdras deus glorificatus est et scripturae",
+  "sha1": "d27e340d9afdc30379674d217c61500af80f29d6"
+ },
+ {
+  "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
+  "anchor": "xi",
+  "collection": "theologians",
+  "title": "Pensées",
+  "language": "la",
+  "words": 15,
+  "starts": "redemption ut sciatis quod filius hominis",
+  "sha1": "170f9ae1863c7ce5a1f89ee907d8dcad0bee00cc"
+ },
+ {
+  "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
+  "anchor": "xi/from-p124",
+  "collection": "theologians",
+  "title": "Pensées",
+  "language": "la",
+  "words": 7,
+  "starts": "type agnus occisus est ab origine",
+  "sha1": "181472df8ba1e9c4dcce1575e330478ee5574363"
+ },
+ {
+  "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
+  "anchor": "xi/from-p81",
+  "collection": "theologians",
+  "title": "Pensées",
+  "language": "la",
+  "words": 8,
+  "starts": "necessary fac secundum exemplar quod tibi",
+  "sha1": "eb54fff7aa0971db1f86ded44874a49b933c15c1"
+ },
+ {
+  "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
+  "anchor": "xii",
+  "collection": "theologians",
+  "title": "Pensées",
+  "language": "la",
+  "words": 18,
+  "starts": "dead susceperunt verbum cum omni aviditate",
+  "sha1": "4d59242c194ea6430fd0478466c8247a4a46acfa"
+ },
+ {
+  "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
+  "anchor": "xii/from-p77",
+  "collection": "theologians",
+  "title": "Pensées",
+  "language": "la",
+  "words": 11,
+  "starts": "long time hosea non habemus regem",
+  "sha1": "5a3e67da1fe6ab51116f8950fb6f6ee2213b732b"
+ },
+ {
+  "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
+  "anchor": "xiii",
+  "collection": "theologians",
+  "title": "Pensées",
+  "language": "la",
+  "words": 13,
+  "starts": "job quis mihi det ut etc",
+  "sha1": "843cfdbc98aaf590b6ad107c3d02e2013de09e17"
+ },
+ {
+  "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
+  "anchor": "xiii/from-p21",
+  "collection": "theologians",
+  "title": "Pensées",
+  "language": "la",
+  "words": 34,
+  "starts": "better done homo existens te deum",
+  "sha1": "47092f2c28bbbed5d75a6b312185fa5168bbf4cd"
+ },
+ {
+  "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
+  "anchor": "xiii/from-p63",
+  "collection": "theologians",
+  "title": "Pensées",
+  "language": "la",
+  "words": 16,
+  "starts": "seed parum est ut etc lumen",
+  "sha1": "19bbaf47af4c2c2a8ded9c9f77567820dd21950b"
+ },
+ {
+  "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
+  "anchor": "xiii/from-p63",
+  "collection": "theologians",
+  "title": "Pensées",
+  "language": "la",
+  "words": 10,
+  "starts": "say fecit taliter omni nationi parum",
+  "sha1": "78cebb5d538e80da4e3539ea2ced93a119c8019a"
+ },
+ {
+  "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
+  "anchor": "xiii/from-p63",
+  "collection": "theologians",
+  "title": "Pensées",
+  "language": "la",
+  "words": 13,
+  "starts": "jesus christ omnes gentes venient et",
+  "sha1": "e8f14a85df4ba02201410abd6ae3d2aabf26e28c"
+ },
+ {
+  "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
+  "anchor": "xiii/from-p92",
+  "collection": "theologians",
+  "title": "Pensées",
+  "language": "fr",
+  "words": 15,
+  "starts": "sides ne timeas pusillus grex timore",
+  "sha1": "e8431fdf36006fe7565ebffc099c5dff48075302"
+ },
+ {
+  "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
+  "anchor": "xiv",
+  "collection": "theologians",
+  "title": "Pensées",
+  "language": "la",
+  "words": 16,
+  "starts": "deo magister nemo enim potest haec",
+  "sha1": "a48cec65a145be9b0af72d051fe4eece08a913d9"
+ },
+ {
+  "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
+  "anchor": "xiv",
+  "collection": "theologians",
+  "title": "Pensées",
+  "language": "la",
+  "words": 7,
+  "starts": "miracles nisi fecissem peccatum non haberent",
+  "sha1": "d26468066b52ee69291da0e743cc17bfede6ee74"
+ },
+ {
+  "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
+  "anchor": "xiv/from-p107",
+  "collection": "theologians",
+  "title": "Pensées",
+  "language": "la",
+  "words": 73,
+  "starts": "sed vos non creditis quia non",
+  "sha1": "0b2f6174a3a9e6d0713941b7000746efe22aff67"
+ },
+ {
+  "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
+  "anchor": "xiv/from-p107",
+  "collection": "theologians",
+  "title": "Pensées",
+  "language": "la",
+  "words": 5,
+  "starts": "resurrection nisi videritis non creditis",
+  "sha1": "82c29a627acaf8ccd04f7aecdc2c26c64448a759"
+ },
+ {
+  "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
+  "anchor": "xiv/from-p107",
+  "collection": "theologians",
+  "title": "Pensées",
+  "language": "la",
+  "words": 12,
+  "starts": "saint athanasius si tu es christus",
+  "sha1": "95858785fedc90463f100e4d0d78a55b0f26b1aa"
+ },
+ {
+  "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
+  "anchor": "xiv/from-p107",
+  "collection": "theologians",
+  "title": "Pensées",
+  "language": "la",
+  "words": 22,
+  "starts": "seductione iis qui pereunt eo quod",
+  "sha1": "ca4ac9ddce764d99c95606b14e6593aec5774048"
+ },
+ {
+  "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
+  "anchor": "xiv/from-p166",
+  "collection": "theologians",
+  "title": "Pensées",
+  "language": "la",
+  "words": 7,
+  "starts": "error ubi est deus tuus miracles",
+  "sha1": "c5987f17a70d896ad618beb159cced7f078639dc"
+ },
+ {
+  "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
+  "anchor": "xiv/from-p194",
+  "collection": "theologians",
+  "title": "Pensées",
+  "language": "la",
+  "words": 5,
+  "starts": "says si non fecissem believe",
+  "sha1": "5a64db8da7622ac03773e9d145c213d738e4a96a"
+ },
+ {
+  "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
+  "anchor": "xiv/from-p194",
+  "collection": "theologians",
+  "title": "Pensées",
+  "language": "la",
+  "words": 10,
+  "starts": "question miracle decides si non fecissem",
+  "sha1": "d169e43606461efc5c9f095b0d0f17c1323b0047"
+ },
+ {
+  "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
+  "anchor": "xiv/from-p37",
+  "collection": "theologians",
+  "title": "Pensées",
+  "language": "la",
+  "words": 9,
+  "starts": "believe john cum autem tanta signa",
+  "sha1": "1e2fdb01e2547e0491d8bfc12485d4bae98afd38"
+ },
+ {
+  "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
+  "anchor": "xiv/from-p37",
+  "collection": "theologians",
+  "title": "Pensées",
+  "language": "la",
+  "words": 11,
+  "starts": "love john sed vos non creditis",
+  "sha1": "5d9beb61484b809f2a15e3d4ea28d658a4bdb870"
+ },
+ {
+  "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
+  "anchor": "xiv/from-p37",
+  "collection": "theologians",
+  "title": "Pensées",
+  "language": "la",
+  "words": 48,
+  "starts": "eum ut sermo isayae impleretur excaecavit",
+  "sha1": "740e8adfdfc9fa3fccf9e23d12c2e7fd0333ec89"
+ },
+ {
+  "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
+  "anchor": "xiv/from-p37",
+  "collection": "theologians",
+  "title": "Pensées",
+  "language": "it",
+  "words": 6,
+  "starts": "digito dei regnum dei ad vos",
+  "sha1": "b7e5acf7f1aa729954a8d35a06e216342b5478e1"
+ },
+ {
+  "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
+  "anchor": "xiv/from-p70",
+  "collection": "theologians",
+  "title": "Pensées",
+  "language": "la",
+  "words": 11,
+  "starts": "clear tu quid dicis dico quia",
+  "sha1": "0209d99f9cd2acc3b55aa2ae1999fd2845bc0618"
+ },
+ {
+  "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
+  "anchor": "xiv/from-p70",
+  "collection": "theologians",
+  "title": "Pensées",
+  "language": "la",
+  "words": 6,
+  "starts": "comforts john non est hic homo",
+  "sha1": "590b08da5b15458cac0d8e875ce3ec24f47df902"
+ },
+ {
+  "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
+  "anchor": "xiv/from-p70",
+  "collection": "theologians",
+  "title": "Pensées",
+  "language": "la",
+  "words": 10,
+  "starts": "just john non quia vidisti signum",
+  "sha1": "75f5c8de013315017393789e03898c995316c4cf"
+ },
+ {
+  "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
+  "anchor": "xiv/from-p70",
+  "collection": "theologians",
+  "title": "Pensées",
+  "language": "la",
+  "words": 13,
+  "starts": "deo quia sabbatum non custodit alii",
+  "sha1": "8adb24e3597011affcfd32471e195fa0c61a864b"
+ },
+ {
+  "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
+  "anchor": "xv/from-p29",
+  "collection": "theologians",
+  "title": "Pensées",
+  "language": "la",
+  "words": 5,
+  "starts": "precept vos autem non sic",
+  "sha1": "7ea2bda39ffc0fac2607dfc2cd7d17791584a252"
+ },
+ {
+  "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
+  "anchor": "xv/from-p67",
+  "collection": "theologians",
+  "title": "Pensées",
+  "language": "la",
+  "words": 12,
+  "starts": "ideo non dedit humilitatem sui eum",
+  "sha1": "e2bd711c6ebd2ba0194b46fcd54bc4c136c68eb0"
+ },
+ {
   "document_id": "1d826226-c98a-5fd0-8aff-14da0ab48f75",
   "anchor": "spe-salvi/2",
   "collection": "encyclicals",
@@ -1130,6 +1700,296 @@
   "sha1": "fc999ea4b56e5dfac7a1d5dfb337a462b204b045"
  },
  {
+  "document_id": "95f2b6c0-0997-5555-8ba3-86dde970c3bc",
+  "anchor": "u1/from-p16",
+  "collection": "theologians",
+  "title": "The Idea of a University",
+  "language": "fr",
+  "words": 5,
+  "starts": "cardinal gerdil ce n’est pas",
+  "sha1": "00a719dd64c006075e4477bc04e8e0d6db84b57f"
+ },
+ {
+  "document_id": "95f2b6c0-0997-5555-8ba3-86dde970c3bc",
+  "anchor": "u1/from-p16",
+  "collection": "theologians",
+  "title": "The Idea of a University",
+  "language": "fr",
+  "words": 81,
+  "starts": "says qu’il y ait aucune véritable",
+  "sha1": "221b326876290901e43044d71ca64b1a459bd59b"
+ },
+ {
+  "document_id": "95f2b6c0-0997-5555-8ba3-86dde970c3bc",
+  "anchor": "u14/from-p526",
+  "collection": "theologians",
+  "title": "The Idea of a University",
+  "language": "la",
+  "words": 12,
+  "starts": "life quo fit ut omnis votivâ",
+  "sha1": "9a08125185c5fdb9ad216bec2d313a7961cf63ed"
+ },
+ {
+  "document_id": "95f2b6c0-0997-5555-8ba3-86dde970c3bc",
+  "anchor": "u15/from-p588",
+  "collection": "theologians",
+  "title": "The Idea of a University",
+  "language": "la",
+  "words": 6,
+  "starts": "novas frondes et non sua poma",
+  "sha1": "0ced31ce7e0794f327bee6691358e80c8c783f8f"
+ },
+ {
+  "document_id": "95f2b6c0-0997-5555-8ba3-86dde970c3bc",
+  "anchor": "u16/from-p700",
+  "collection": "theologians",
+  "title": "The Idea of a University",
+  "language": "la",
+  "words": 17,
+  "starts": "c reads cicero appio salutem dubitanti",
+  "sha1": "c6cfdfb811e1ad6851ed05fc1cf9f3b302d57327"
+ },
+ {
+  "document_id": "95f2b6c0-0997-5555-8ba3-86dde970c3bc",
+  "anchor": "u16/from-p727",
+  "collection": "theologians",
+  "title": "The Idea of a University",
+  "language": "la",
+  "words": 7,
+  "starts": "c quod quidem t now dubitanti",
+  "sha1": "3d2da4ea3ae2d9a8c025bb28aad0e330493ecf22"
+ },
+ {
+  "document_id": "95f2b6c0-0997-5555-8ba3-86dde970c3bc",
+  "anchor": "u16/from-p816",
+  "collection": "theologians",
+  "title": "The Idea of a University",
+  "language": "fr",
+  "words": 7,
+  "starts": "se porter viz comment vous portez",
+  "sha1": "4e13449456f87d1efd2a8b8b44215c0b521522f6"
+ },
+ {
+  "document_id": "95f2b6c0-0997-5555-8ba3-86dde970c3bc",
+  "anchor": "u16/from-p816",
+  "collection": "theologians",
+  "title": "The Idea of a University",
+  "language": "la",
+  "words": 23,
+  "starts": "latin thus haec est seria consideratio",
+  "sha1": "74f7065d4d63a8a675d42876d053499d063c9d02"
+ },
+ {
+  "document_id": "95f2b6c0-0997-5555-8ba3-86dde970c3bc",
+  "anchor": "u16/from-p830",
+  "collection": "theologians",
+  "title": "The Idea of a University",
+  "language": "la",
+  "words": 15,
+  "starts": "sixth hoc grave est quod hominibus",
+  "sha1": "17c16d27860ad31146179d0597030eeb246430c1"
+ },
+ {
+  "document_id": "95f2b6c0-0997-5555-8ba3-86dde970c3bc",
+  "anchor": "u16/from-p830",
+  "collection": "theologians",
+  "title": "The Idea of a University",
+  "language": "la",
+  "words": 20,
+  "starts": "first wrote videte rem graviorem quod",
+  "sha1": "31fc1f4e5fe9fcfb63c989c162e80542acf9be59"
+ },
+ {
+  "document_id": "95f2b6c0-0997-5555-8ba3-86dde970c3bc",
+  "anchor": "u16/from-p830",
+  "collection": "theologians",
+  "title": "The Idea of a University",
+  "language": "la",
+  "words": 5,
+  "starts": "fourth sollicitè animadvertendum est cum",
+  "sha1": "d7642273d1b62057cd78453f50c676cd36b96cd6"
+ },
+ {
+  "document_id": "95f2b6c0-0997-5555-8ba3-86dde970c3bc",
+  "anchor": "u17/from-p915",
+  "collection": "theologians",
+  "title": "The Idea of a University",
+  "language": "la",
+  "words": 9,
+  "starts": "emphatic quorum uterque suo studio delectatus",
+  "sha1": "5ce23ac64e329132cfd840c6dfc5a577362150c8"
+ },
+ {
+  "document_id": "95f2b6c0-0997-5555-8ba3-86dde970c3bc",
+  "anchor": "u18",
+  "collection": "theologians",
+  "title": "The Idea of a University",
+  "language": "la",
+  "words": 17,
+  "starts": "hearers finis praedicanti sit says st",
+  "sha1": "224f82dcc338be38df614085ca378aed2633f409"
+ },
+ {
+  "document_id": "95f2b6c0-0997-5555-8ba3-86dde970c3bc",
+  "anchor": "u18",
+  "collection": "theologians",
+  "title": "The Idea of a University",
+  "language": "it",
+  "words": 33,
+  "starts": "st charles considerandum ad dei omnipotentis",
+  "sha1": "aafff55515bcd5db87084c75010f23c67b6dc016"
+ },
+ {
+  "document_id": "95f2b6c0-0997-5555-8ba3-86dde970c3bc",
+  "anchor": "u18/from-p933",
+  "collection": "theologians",
+  "title": "The Idea of a University",
+  "language": "la",
+  "words": 51,
+  "starts": "says ut ipsemet penitus hauseris ut",
+  "sha1": "46750d288152993d56331e62b6c531dc50a46156"
+ },
+ {
+  "document_id": "95f2b6c0-0997-5555-8ba3-86dde970c3bc",
+  "anchor": "u18/from-p938",
+  "collection": "theologians",
+  "title": "The Idea of a University",
+  "language": "la",
+  "words": 8,
+  "starts": "st charles’s direction id omnino studebit",
+  "sha1": "10f62bb2b8ab189a87a73be66dfb502e8ffb3b04"
+ },
+ {
+  "document_id": "95f2b6c0-0997-5555-8ba3-86dde970c3bc",
+  "anchor": "u18/from-p938",
+  "collection": "theologians",
+  "title": "The Idea of a University",
+  "language": "la",
+  "words": 13,
+  "starts": "distinctly debet praedicator clare loqui ut",
+  "sha1": "32d1f7ff271dbab39b60f1a46506f07c86008135"
+ },
+ {
+  "document_id": "95f2b6c0-0997-5555-8ba3-86dde970c3bc",
+  "anchor": "u18/from-p938",
+  "collection": "theologians",
+  "title": "The Idea of a University",
+  "language": "la",
+  "words": 10,
+  "starts": "persuading necesse est ut doceat et",
+  "sha1": "ee09cf709eb48dd17d1131ffb90f40dd8790df44"
+ },
+ {
+  "document_id": "95f2b6c0-0997-5555-8ba3-86dde970c3bc",
+  "anchor": "u18/from-p941",
+  "collection": "theologians",
+  "title": "The Idea of a University",
+  "language": "la",
+  "words": 38,
+  "starts": "hoc quidem multiplici genere concionator videbit",
+  "sha1": "4d11191f6fb791786a56e82f854abdfec9fb9c9e"
+ },
+ {
+  "document_id": "95f2b6c0-0997-5555-8ba3-86dde970c3bc",
+  "anchor": "u18/from-p941",
+  "collection": "theologians",
+  "title": "The Idea of a University",
+  "language": "la",
+  "words": 20,
+  "starts": "pope st gregory pro audientium genere",
+  "sha1": "5831cda41d9709e0654a19daacdd41f05adecbce"
+ },
+ {
+  "document_id": "95f2b6c0-0997-5555-8ba3-86dde970c3bc",
+  "anchor": "u18/from-p941",
+  "collection": "theologians",
+  "title": "The Idea of a University",
+  "language": "la",
+  "words": 24,
+  "starts": "ad dei gloriam ad coelestis regni",
+  "sha1": "5a87ddbf090319d83d6ffb95331da388005a5341"
+ },
+ {
+  "document_id": "95f2b6c0-0997-5555-8ba3-86dde970c3bc",
+  "anchor": "u18/from-p957",
+  "collection": "theologians",
+  "title": "The Idea of a University",
+  "language": "la",
+  "words": 5,
+  "starts": "id omnino studebit ut quod",
+  "sha1": "c05f8ce93bc6b05137dc18d0550215b21024fc6a"
+ },
+ {
+  "document_id": "95f2b6c0-0997-5555-8ba3-86dde970c3bc",
+  "anchor": "u23",
+  "collection": "theologians",
+  "title": "The Idea of a University",
+  "language": "la",
+  "words": 42,
+  "starts": "tantâ operum copiâ ab se editorum",
+  "sha1": "27a389d22fcbc13169567cfb7528ce4d3179ba85"
+ },
+ {
+  "document_id": "95f2b6c0-0997-5555-8ba3-86dde970c3bc",
+  "anchor": "u23",
+  "collection": "theologians",
+  "title": "The Idea of a University",
+  "language": "it",
+  "words": 53,
+  "starts": "ordine alle di lei opere non",
+  "sha1": "638404bd82e00791964f709bebed2ba98d3e0c6b"
+ },
+ {
+  "document_id": "95f2b6c0-0997-5555-8ba3-86dde970c3bc",
+  "anchor": "u23",
+  "collection": "theologians",
+  "title": "The Idea of a University",
+  "language": "la",
+  "words": 27,
+  "starts": "indicem expurgatorium hispanum nuper ingestas perinde",
+  "sha1": "9c82db5df3dd8f8e12e8dd914846e312edad1312"
+ },
+ {
+  "document_id": "95f2b6c0-0997-5555-8ba3-86dde970c3bc",
+  "anchor": "u23",
+  "collection": "theologians",
+  "title": "The Idea of a University",
+  "language": "la",
+  "words": 38,
+  "starts": "medium attulit prudentis oeconomiae exempla qua",
+  "sha1": "a6ecc7992fe2c140f71e6a52ae737ff9ba5cd02a"
+ },
+ {
+  "document_id": "95f2b6c0-0997-5555-8ba3-86dde970c3bc",
+  "anchor": "u23",
+  "collection": "theologians",
+  "title": "The Idea of a University",
+  "language": "la",
+  "words": 38,
+  "starts": "muratori’s works sanctissimus d n benedictus",
+  "sha1": "b49df06ca2fb8da398973e5cb3a00b8e9d2b1d75"
+ },
+ {
+  "document_id": "95f2b6c0-0997-5555-8ba3-86dde970c3bc",
+  "anchor": "u5/from-p159",
+  "collection": "theologians",
+  "title": "The Idea of a University",
+  "language": "la",
+  "words": 9,
+  "starts": "harmony saith pleasantly hic ab arte",
+  "sha1": "44abc9b1f23309be9cc52cbf40d7944b1b93a881"
+ },
+ {
+  "document_id": "95f2b6c0-0997-5555-8ba3-86dde970c3bc",
+  "anchor": "u7/from-p265",
+  "collection": "theologians",
+  "title": "The Idea of a University",
+  "language": "la",
+  "words": 18,
+  "starts": "stoic felix qui potuit rerum cognoscere",
+  "sha1": "575eea791d78e47f6946bbf7bda9cf7c14135ea5"
+ },
+ {
   "document_id": "9679c400-d314-5394-b916-f6fc27b50104",
   "anchor": "ccc/1384",
   "collection": "catechism",
@@ -1188,6 +2048,126 @@
   "words": 47,
   "starts": "himself ista enim impudicitae eorum forsitan",
   "sha1": "8ed1f8e7eb3d4aeefd50a6fa1d77b39e68dfa5c9"
+ },
+ {
+  "document_id": "a510ccd1-2127-5472-830a-ed0d9263207f",
+  "anchor": "u13",
+  "collection": "theologians",
+  "title": "An Essay on the Development of Christian Doctrine",
+  "language": "la",
+  "words": 7,
+  "starts": "quod semper quod ubique quod ab",
+  "sha1": "5ebfa272fd04156ac9800cdd7a5578bbde3d93ff"
+ },
+ {
+  "document_id": "a510ccd1-2127-5472-830a-ed0d9263207f",
+  "anchor": "u24",
+  "collection": "theologians",
+  "title": "An Essay on the Development of Christian Doctrine",
+  "language": "la",
+  "words": 8,
+  "starts": "faithful development si gravis brevis si",
+  "sha1": "596ede4701b774090ce84cbbad80ec7d5fbba2cd"
+ },
+ {
+  "document_id": "a510ccd1-2127-5472-830a-ed0d9263207f",
+  "anchor": "u34",
+  "collection": "theologians",
+  "title": "An Essay on the Development of Christian Doctrine",
+  "language": "la",
+  "words": 10,
+  "starts": "eternal non amittendo quod erat sed",
+  "sha1": "1d674a846f5d2ebbf7b8da32781bb3a69e6db540"
+ },
+ {
+  "document_id": "a510ccd1-2127-5472-830a-ed0d9263207f",
+  "anchor": "u35/from-p1168",
+  "collection": "theologians",
+  "title": "An Essay on the Development of Christian Doctrine",
+  "language": "la",
+  "words": 21,
+  "starts": "virgo prudentissima quo progrederis quasi aurora",
+  "sha1": "5c773e50b6fe86f15ac49e14516714b0e9dd39b7"
+ },
+ {
+  "document_id": "a510ccd1-2127-5472-830a-ed0d9263207f",
+  "anchor": "u35/from-p1168",
+  "collection": "theologians",
+  "title": "An Essay on the Development of Christian Doctrine",
+  "language": "it",
+  "words": 12,
+  "starts": "vera et una trinitas una et",
+  "sha1": "d71be16a8f8ce9c0c97307bd045263ede99b9dab"
+ },
+ {
+  "document_id": "a510ccd1-2127-5472-830a-ed0d9263207f",
+  "anchor": "u35/from-p1179",
+  "collection": "theologians",
+  "title": "An Essay on the Development of Christian Doctrine",
+  "language": "it",
+  "words": 24,
+  "starts": "gesu dalla croce al cuore del",
+  "sha1": "0ee522eb02949a8d83ce031531be5a5cb49f8c41"
+ },
+ {
+  "document_id": "a510ccd1-2127-5472-830a-ed0d9263207f",
+  "anchor": "u35/from-p1179",
+  "collection": "theologians",
+  "title": "An Essay on the Development of Christian Doctrine",
+  "language": "it",
+  "words": 8,
+  "starts": "il mese eucaristico il divoto di",
+  "sha1": "4fb129c812f9cf797846813affeed532dee66a2f"
+ },
+ {
+  "document_id": "a510ccd1-2127-5472-830a-ed0d9263207f",
+  "anchor": "u35/from-p1179",
+  "collection": "theologians",
+  "title": "An Essay on the Development of Christian Doctrine",
+  "language": "it",
+  "words": 22,
+  "starts": "following la consolazione degl infermi pensieri",
+  "sha1": "be767b026ae4b91b70227e543f4b032c57c14777"
+ },
+ {
+  "document_id": "a510ccd1-2127-5472-830a-ed0d9263207f",
+  "anchor": "u35/from-p1190",
+  "collection": "theologians",
+  "title": "An Essay on the Development of Christian Doctrine",
+  "language": "it",
+  "words": 21,
+  "starts": "esercizio ad onore dell addolorato cuore",
+  "sha1": "05a051775b060827b3779d287bc4ce83a58ca5c8"
+ },
+ {
+  "document_id": "a510ccd1-2127-5472-830a-ed0d9263207f",
+  "anchor": "u35/from-p1190",
+  "collection": "theologians",
+  "title": "An Essay on the Development of Christian Doctrine",
+  "language": "it",
+  "words": 6,
+  "starts": "father segneri's il divoto di maria",
+  "sha1": "f6c95493ffe35690652eca9d0f6f2d434469306e"
+ },
+ {
+  "document_id": "a510ccd1-2127-5472-830a-ed0d9263207f",
+  "anchor": "u5/from-p106",
+  "collection": "theologians",
+  "title": "An Essay on the Development of Christian Doctrine",
+  "language": "la",
+  "words": 8,
+  "starts": "imperative quod semper quod ubique quod",
+  "sha1": "8229e7df7133887f5aa246b22eb4c10e41622cd7"
+ },
+ {
+  "document_id": "a510ccd1-2127-5472-830a-ed0d9263207f",
+  "anchor": "u5/from-p95",
+  "collection": "theologians",
+  "title": "An Essay on the Development of Christian Doctrine",
+  "language": "la",
+  "words": 7,
+  "starts": "quod semper quod ubique quod ab",
+  "sha1": "5ebfa272fd04156ac9800cdd7a5578bbde3d93ff"
  },
  {
   "document_id": "a6627b58-1917-5f58-ab91-8054f951ff9b",
@@ -1488,6 +2468,66 @@
   "words": 130,
   "starts": "tanta facilitate rerum et felicitate hominum",
   "sha1": "c33258e0b7155a0e5c2f4637a22cf75efda28827"
+ },
+ {
+  "document_id": "dc1ce3df-36b5-53c0-a8d6-2f667dd900ec",
+  "anchor": "u13/from-p1048",
+  "collection": "theologians",
+  "title": "Apologia pro Vita Sua",
+  "language": "la",
+  "words": 25,
+  "starts": "mélanges théologiques liège p quotes lessius",
+  "sha1": "87ed53bc967a019a7eb12e2850f9ede49f7e6ddd"
+ },
+ {
+  "document_id": "dc1ce3df-36b5-53c0-a8d6-2f667dd900ec",
+  "anchor": "u13/from-p1062",
+  "collection": "theologians",
+  "title": "Apologia pro Vita Sua",
+  "language": "la",
+  "words": 22,
+  "starts": "p says vanitate et mendacio fides",
+  "sha1": "30ccadacfd67665667199bb88e8e2612f5fd2f45"
+ },
+ {
+  "document_id": "dc1ce3df-36b5-53c0-a8d6-2f667dd900ec",
+  "anchor": "u3/from-p271",
+  "collection": "theologians",
+  "title": "Apologia pro Vita Sua",
+  "language": "la",
+  "words": 19,
+  "starts": "elsewhere dominus noster jesus christus te",
+  "sha1": "8017916ee69fba9a0bf4290a64cdc36d79c507a3"
+ },
+ {
+  "document_id": "dc1ce3df-36b5-53c0-a8d6-2f667dd900ec",
+  "anchor": "u4/from-p316",
+  "collection": "theologians",
+  "title": "Apologia pro Vita Sua",
+  "language": "la",
+  "words": 7,
+  "starts": "quod semper quod ubique quod ab",
+  "sha1": "5ebfa272fd04156ac9800cdd7a5578bbde3d93ff"
+ },
+ {
+  "document_id": "dc1ce3df-36b5-53c0-a8d6-2f667dd900ec",
+  "anchor": "u7/from-p776",
+  "collection": "theologians",
+  "title": "Apologia pro Vita Sua",
+  "language": "la",
+  "words": 6,
+  "starts": "articles ipse deus simul atque volam",
+  "sha1": "4da6cbcb6d244303de7c3125bb2dd8a29b7ed8cc"
+ },
+ {
+  "document_id": "dc1ce3df-36b5-53c0-a8d6-2f667dd900ec",
+  "anchor": "u7/from-p776",
+  "collection": "theologians",
+  "title": "Apologia pro Vita Sua",
+  "language": "la",
+  "words": 10,
+  "starts": "solvet opinor hoc sentit moriar mors",
+  "sha1": "cee9b0812a54d998d5ac90ec580a3633576064aa"
  },
  {
   "document_id": "dddc9eb5-4c5a-55a2-9202-f93453fe900e",
