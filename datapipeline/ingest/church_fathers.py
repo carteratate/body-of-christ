@@ -1412,10 +1412,10 @@ _NPNF_CARRIED = {"npnf109.xml": (("viii.ii-p4", "viii.iii"),)}
 # </note>the aid", "redemption,”<note>…</note>and adoption"): NPNF1-10, in about 1,400
 # places.
 _SPACED_NOTES = frozenset({"npnf110.xml"})
-# A space goes back between a word, a closing quotation mark or clause punctuation before
-# the note and a word, an opening quotation mark or a parenthesis after it; a note before
-# a closing mark (")", "”", ";", a dash) stays against it, as printed.
-_NOTE_BEFORE = ",;:.?!\u201d\u2019"
+# A space goes back between a word, a closing quotation mark or parenthesis, or clause
+# punctuation before the note and a word, an opening quotation mark or a parenthesis after
+# it; a note before a closing mark (")", "”", ";", a dash) stays against it, as printed.
+_NOTE_BEFORE = ",;:.?!)\u201d\u2019"
 _NOTE_AFTER = "\u201c\u2018("
 
 
