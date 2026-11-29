@@ -4,49 +4,61 @@
   "approved_applies": [
     {
       "collection": "catechism",
-      "release": "batch-5-2026-11",
+      "release": "batch-6-2026-11",
       "steps": [
         "stage",
         "apply",
         "rollback"
       ],
-      "reason": "Batch 5 (Carter, 28 Nov 2026): #526 the Roman Catechism's two sub-headings (5.5), #519 Leo the Great and Gregory the Great and #523 Ambrose (5.6a), #522 Pascal's Pensées and Chesterton's The Everlasting Man, #520 Newman's four works and #527 Aquinas's Catena Aurea on Matthew and Mark (5.6b), staged together as one release from master once their PRs have merged. Each live step still needs Carter's approval when it runs; the stage goes ahead when its embedding cost is under $1, reported after.",
+      "reason": "Batch 6 (Carter, 28 and 29 Nov 2026): #533 the Compendium's Q. 469 caution (5.5), #530 the Roman Curia's two liturgical norms (5.3b), #531 Pseudo-Dionysius (5.6a) and #532 Caussade's Abandonment, de Sales's Maxims and Chesterton's St. Francis and Conversion (5.6b), staged together as one release from master once their PRs have merged. Each live step still needs Carter's approval when it runs; the stage goes ahead when its embedding cost is under $1, reported after.",
       "approved_by": "Carter",
-      "pr": 529
+      "pr": 0
+    },
+    {
+      "collection": "roman-curia",
+      "release": "batch-6-2026-11",
+      "steps": [
+        "stage",
+        "apply",
+        "rollback"
+      ],
+      "reason": "Batch 6 (Carter, 28 and 29 Nov 2026): #533 the Compendium's Q. 469 caution (5.5), #530 the Roman Curia's two liturgical norms (5.3b), #531 Pseudo-Dionysius (5.6a) and #532 Caussade's Abandonment, de Sales's Maxims and Chesterton's St. Francis and Conversion (5.6b), staged together as one release from master once their PRs have merged. Each live step still needs Carter's approval when it runs; the stage goes ahead when its embedding cost is under $1, reported after.",
+      "approved_by": "Carter",
+      "pr": 0
     },
     {
       "collection": "church-fathers",
-      "release": "batch-5-2026-11",
+      "release": "batch-6-2026-11",
       "steps": [
         "stage",
         "apply",
         "rollback"
       ],
-      "reason": "Batch 5 (Carter, 28 Nov 2026): #526 the Roman Catechism's two sub-headings (5.5), #519 Leo the Great and Gregory the Great and #523 Ambrose (5.6a), #522 Pascal's Pensées and Chesterton's The Everlasting Man, #520 Newman's four works and #527 Aquinas's Catena Aurea on Matthew and Mark (5.6b), staged together as one release from master once their PRs have merged. Each live step still needs Carter's approval when it runs; the stage goes ahead when its embedding cost is under $1, reported after.",
+      "reason": "Batch 6 (Carter, 28 and 29 Nov 2026): #533 the Compendium's Q. 469 caution (5.5), #530 the Roman Curia's two liturgical norms (5.3b), #531 Pseudo-Dionysius (5.6a) and #532 Caussade's Abandonment, de Sales's Maxims and Chesterton's St. Francis and Conversion (5.6b), staged together as one release from master once their PRs have merged. Each live step still needs Carter's approval when it runs; the stage goes ahead when its embedding cost is under $1, reported after.",
       "approved_by": "Carter",
-      "pr": 529
+      "pr": 0
     },
     {
       "collection": "theologians",
-      "release": "batch-5-2026-11",
+      "release": "batch-6-2026-11",
       "steps": [
         "stage",
         "apply",
         "rollback"
       ],
-      "reason": "Batch 5 (Carter, 28 Nov 2026): #526 the Roman Catechism's two sub-headings (5.5), #519 Leo the Great and Gregory the Great and #523 Ambrose (5.6a), #522 Pascal's Pensées and Chesterton's The Everlasting Man, #520 Newman's four works and #527 Aquinas's Catena Aurea on Matthew and Mark (5.6b), staged together as one release from master once their PRs have merged. Each live step still needs Carter's approval when it runs; the stage goes ahead when its embedding cost is under $1, reported after.",
+      "reason": "Batch 6 (Carter, 28 and 29 Nov 2026): #533 the Compendium's Q. 469 caution (5.5), #530 the Roman Curia's two liturgical norms (5.3b), #531 Pseudo-Dionysius (5.6a) and #532 Caussade's Abandonment, de Sales's Maxims and Chesterton's St. Francis and Conversion (5.6b), staged together as one release from master once their PRs have merged. Each live step still needs Carter's approval when it runs; the stage goes ahead when its embedding cost is under $1, reported after.",
       "approved_by": "Carter",
-      "pr": 529
+      "pr": 0
     },
     {
       "collection": "all",
-      "release": "batch-5-2026-11",
+      "release": "batch-6-2026-11",
       "steps": [
         "apply"
       ],
-      "reason": "Only to delete the Qdrant collection batch 5's publish replaces, chunks-batch-4-2026-11, once its smoke checks pass (Carter's standing decision, 23 Nov 2026). Batch 4's entries are removed here: its smoke checks were accepted and chunks-batch-3-2026-11 was deleted on 28 Nov 2026 (#202, #203, #207, #208). Batch 5 (Carter, 28 Nov 2026): #526 the Roman Catechism's two sub-headings (5.5), #519 Leo the Great and Gregory the Great and #523 Ambrose (5.6a), #522 Pascal's Pensées and Chesterton's The Everlasting Man, #520 Newman's four works and #527 Aquinas's Catena Aurea on Matthew and Mark (5.6b), staged together as one release from master once their PRs have merged. Each live step still needs Carter's approval when it runs; the stage goes ahead when its embedding cost is under $1, reported after.",
+      "reason": "Only to delete the Qdrant collection batch 6's publish replaces, chunks-batch-5-2026-11, once its smoke checks pass (Carter's standing decision, 23 Nov 2026). Batch 5's entries are removed here: its smoke checks were accepted and chunks-batch-4-2026-11 was deleted on 29 Nov 2026 (#205, #207). Batch 6 (Carter, 28 and 29 Nov 2026): #533 the Compendium's Q. 469 caution (5.5), #530 the Roman Curia's two liturgical norms (5.3b), #531 Pseudo-Dionysius (5.6a) and #532 Caussade's Abandonment, de Sales's Maxims and Chesterton's St. Francis and Conversion (5.6b), staged together as one release from master once their PRs have merged. Each live step still needs Carter's approval when it runs; the stage goes ahead when its embedding cost is under $1, reported after.",
       "approved_by": "Carter",
-      "pr": 529
+      "pr": 0
     }
   ]
 }
