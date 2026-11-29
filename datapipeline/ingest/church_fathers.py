@@ -226,7 +226,8 @@ NPNF_WORKS = {
             ("xviii", "Correspondence with Innocent, Bishop of Rome"),
             ("xix", "The Homilies on the Statues to the People of Antioch"))),
     # NPNF1-10: the ninety homilies on Matthew in one div, each homily a work. The Oxford
-    # edition's title page and preface and Marriott's introductory essay are not read.
+    # edition's title page, Marriott's preface to it and Riddle's introductory essay are
+    # not read.
     # CCEL's transcription lacks Homilies LIII, LIV, LVIII and LXXIX, and numbers its divs
     # as if it did not; the printed number lines are read.
     "npnf110.xml": (
@@ -1309,6 +1310,11 @@ def _homily_head(filename, elem, parent_map=None) -> _Head:
             lines.append(b)          # the series' running title, over the first homily
     if number is None:
         raise ValueError(f"{elem.get('id')}: no number line")
+    # A homily printed without its reference line (LXXIV) takes the div's ("Matthew
+    # XXIII. 29, 30."), in the printed form.
+    title = _attr_title(elem)
+    if not reference and title.startswith("Matthew "):
+        reference = "Matt. " + title[len("Matthew "):]
     return _Head(number, reference, lines, epigraphs=readings)
 
 
@@ -1402,7 +1408,35 @@ def _npnf_document(filename, w: NpnfWork, work, parent_map):
 _NPNF_CARRIED = {"npnf109.xml": (("viii.ii-p4", "viii.iii"),)}
 
 
+# Volumes whose transcription dropped the space a footnote stood before ("require<note>…
+# </note>the aid"): NPNF1-10, in 377 places.
+_SPACED_NOTES = frozenset({"npnf110.xml"})
+
+
+def space_notes(filename, root) -> None:
+    """Put back the space a footnote stands in for where a volume's transcription lost it:
+    a note between two letters gets a space after it, so stripping the note does not run
+    the words together. Only for `_SPACED_NOTES`."""
+    if filename not in _SPACED_NOTES:
+        return
+    for parent in root.iter():
+        children = list(parent)
+        before = parent.text or ""
+        for k, child in enumerate(children):
+            if child.tag == "note":
+                # The text on either side, inside a neighbouring element if need be
+                # ("…and gave</i><note>…</note><i>it to the disciples").
+                after = child.tail or ("".join(children[k + 1].itertext())
+                                       if k + 1 < len(children) else "")
+                if before[-1:].isalpha() and after[:1].isalpha():
+                    child.tail = " " + (child.tail or "")
+                before = child.tail or before
+            else:
+                before = child.tail or "".join(child.itertext()) or before
+
+
 def _npnf_documents(filename, root, parent_map) -> list[Document]:
+    space_notes(filename, root)
     divs = {e.get("id"): e for e in root.iter() if e.get("id")}
     for block, chapter in _NPNF_CARRIED.get(filename, ()):
         parent = parent_map[divs[block]]

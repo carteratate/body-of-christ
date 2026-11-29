@@ -547,6 +547,8 @@ def lifted(before: registry.WorkRegistry, staged: registry.WorkRegistry,
                                  staged.kept_text, held_texts=staged.held_texts)
 
 
+# A work's translator where the volume's row names several (its title page).
+TRANSLATORS = {"npnf110.xml#iii": "George Prevost; revised by M. B. Riddle"}
 # Works first published after the volume row's year: Parker's part 2, the Hierarchies (1899).
 FIRST_PUBLISHED = {"dionysius-works.xml#iii.ii": 1899, "dionysius-works.xml#iii.iii": 1899}
 
@@ -564,6 +566,8 @@ def rights_rows(documents) -> list[dict]:
         source = d.metadata["source_key"].rsplit("/", 1)[-1]
         if source in FIRST_PUBLISHED:
             built["first_published"] = FIRST_PUBLISHED[source]
+        if source in TRANSLATORS:
+            built["translator"] = TRANSLATORS[source]
         mine = next((r for r in rows if r["source_path"] == path and r["document_id"] == d.id),
                     None)
         if mine is not None:

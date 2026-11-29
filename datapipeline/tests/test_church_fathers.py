@@ -832,6 +832,11 @@ def test_npnf110_builds_the_homilies_on_matthew():
     assert "Homily LV · Matt. XVI. 24" in labels and len(labels) == 86
     assert not any(label.startswith(("Homily LIII ", "Homily LIV ", "Homily LVIII ",
                                      "Homily LXXIX ")) for label in labels)
+    # The space a footnote stood in for, which CCEL's transcription dropped, is back.
+    text = "\n".join(p.content for p in doc.passages)
+    assert "to require the aid of the written Word" in text and "requirethe" not in text
+    assert "and gave it to the disciples" in text
+    assert "Homily LXXIV · Matt. XXIII. 29, 30" in labels         # no reference line printed
     # The Gospel text each homily expounds stays, marked as its epigraph.
     second = next(p for p in doc.passages if p.chapter_key == "iii.v")
     [mark] = second.metadata["headings"]
