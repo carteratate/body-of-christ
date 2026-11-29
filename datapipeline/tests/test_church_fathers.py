@@ -827,6 +827,13 @@ def test_chrysostom_titles_label_or_stay_marked(npnf109):
     first = npnf109["x"].passages[0]
     [mark] = first.metadata["headings"]
     assert first.content[mark["at"]:mark["end"]].startswith("Against those who say that demons")
+    # Lowliness of Mind's, printed in its introduction's div, and the Instructions', printed
+    # as body text, are marked too.
+    for key, start in (("viii", "Against those who improperly use"),
+                       ("ix", "To those about to be illuminated; and for what reason")):
+        first = npnf109[key].passages[0]
+        [mark] = first.metadata["headings"]
+        assert first.content[mark["at"]:mark["end"]].startswith(start)
 
 
 # ------------------------------------------------------------------ 5.6a: NPNF2-10

@@ -1138,13 +1138,15 @@ def _register_head(filename, elem, parent_map=None) -> _Head:
 _CHRYSOSTOM_LINE_CLASSES = frozenset({"c29", "c32", "c33", "c40", "c50"})
 _CHRYSOSTOM_TITLE_CLASSES = frozenset({"c35", "c38"})
 _CHRYSOSTOM_NOTES = frozenset({"xvii.viii-p1"})
+# Transmitted titles the volume prints in a body paragraph's class (the Instructions).
+_CHRYSOSTOM_TITLES = frozenset({"ix.ii-p4", "ix.iii-p2"})
 _CHRYSOSTOM_NUMBER = re.compile(r"^(Book|Letter|Homily) ([IVXLC]+)\.?\s*(.*)$")
 
 
 def _chrysostom_head(filename, elem, parent_map=None) -> _Head:
     blocks = [b for b in direct_blocks(elem) if _text(b)]
     start = next((k for k, b in enumerate(blocks) if b.get("class") in ("c9", "c10")
-                  and b.get("id") not in _CHRYSOSTOM_NOTES), None)
+                  and b.get("id") not in _CHRYSOSTOM_NOTES | _CHRYSOSTOM_TITLES), None)
     if start is None:
         raise ValueError(f"{elem.get('id')}: no text")
     arguments = (elem.get("id") or "").startswith("xix.")
@@ -1154,7 +1156,7 @@ def _chrysostom_head(filename, elem, parent_map=None) -> _Head:
             notes.append(b)
         elif b.get("class") in _CHRYSOSTOM_LINE_CLASSES:
             (notes if arguments and b.get("class") == "c40" else lines).append(b)
-        elif b.get("class") in _CHRYSOSTOM_TITLE_CLASSES:
+        elif b.get("class") in _CHRYSOSTOM_TITLE_CLASSES or b.get("id") in _CHRYSOSTOM_TITLES:
             if arguments:
                 notes.append(b)
             elif "greeting" not in _text(b).lower() and subtitle is None:
@@ -1262,8 +1264,19 @@ def _npnf_document(filename, w: NpnfWork, work, parent_map):
                      works=works)
 
 
+# A work's own line the volume prints inside an editor's div that is skipped, moved to
+# the front of the chapter it heads: Lowliness of Mind's transmitted title stands in
+# NPNF1-09's introduction div, after the head lines and before Stephens's introduction.
+_NPNF_CARRIED = {"npnf109.xml": (("viii.ii-p4", "viii.iii"),)}
+
+
 def _npnf_documents(filename, root, parent_map) -> list[Document]:
     divs = {e.get("id"): e for e in root.iter() if e.get("id")}
+    for block, chapter in _NPNF_CARRIED.get(filename, ()):
+        parent = parent_map[divs[block]]
+        parent.remove(divs[block])
+        divs[chapter].insert(0, divs[block])
+        parent_map[divs[block]] = divs[chapter]
     return [d for w in NPNF_WORKS[filename]
             if (d := _npnf_document(filename, w, divs[w.div], parent_map))]
 

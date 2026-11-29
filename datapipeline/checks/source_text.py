@@ -36,6 +36,7 @@ from bs4 import BeautifulSoup, Comment, NavigableString, Tag
 
 from checks.language import latin_runs, mostly_foreign
 from ingest import theologians
+from ingest.church_fathers import _NPNF_CARRIED
 from ingest.editorial import PLAIN_CALLERS
 from ingest.editorial_keep import kept_quotes, quoted_text
 from ingest.stromata_chadwick import BOOK as _CHADWICK_BOOK
@@ -288,9 +289,19 @@ def thml_units(path: str, source_file: str | None = None) -> list[SourceUnit]:
     `ingest.editorial_keep` keeps from an editorial div is body under its passage's
     chapter key (`<div>/retractations`), and a footnote caller printed as a plain digit
     (`ingest.editorial.PLAIN_CALLERS`) is read without it, as the adapter reads it. Of a
-    volume `VOLUME_SCOPE` lists, only the listed work divs are read."""
+    volume `VOLUME_SCOPE` lists, only the listed work divs are read, and a paragraph the
+    adapter carries out of a skipped div is read in the chapter it is carried to."""
     source_file = source_file or os.path.basename(path)
     root = _read_thml(path)
+    # A work's line printed in a skipped editor's div is read where the adapter moves it,
+    # at the front of the chapter it heads (`ingest.church_fathers._NPNF_CARRIED`).
+    carried = _NPNF_CARRIED.get(source_file, ())
+    if carried:
+        found = {e.get("id"): e for e in root.iter() if e.get("id")}
+        parents = {c: p for p in root.iter() for c in p}
+        for block, chapter in carried:
+            parents[found[block]].remove(found[block])
+            found[chapter].insert(0, found[block])
     scope = VOLUME_SCOPE.get(source_file)
     editorial = editorial_divs(source_file)
     own_text = editorial_own_text(source_file)
