@@ -12,7 +12,7 @@ import rights_inventory as R
 ENTRIES = R.load()
 # md5 of the sorted document IDs of a master build, joined with commas: the 421 live
 # documents as of 0.2. A PR that changes the published document set updates it on purpose.
-LIVE_DOCUMENT_IDS_MD5 = "cb349833b7c2eaa96aa5ba68e2074b0b"   # 545: batch 5, the Catena Aurea on Matthew and Mark with 5.6a's and 5.6b's other works (543)
+LIVE_DOCUMENT_IDS_MD5 = "0dcab2bb9a8f817dbb0477bcc50bd6ab"   # 547: 5.3b adds the Roman Curia's two liturgical norms to batch 5's 545
 
 
 def test_every_entry_has_required_fields_and_known_status():

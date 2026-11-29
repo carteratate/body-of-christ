@@ -11,7 +11,7 @@
   "papal-documents": "feat/203-papal-universal-law e5c9867",
   "summa": "feat/1.7-summa-adapter 74b5329",
   "church-law": "feat/203-papal-universal-law e5c9867",
-  "roman-curia": "feat/5.3a-roman-curia 664a972e"
+  "roman-curia": "feat/5.3b-roman-curia-further 74fa2e19"
  },
  "files": {
   "apostolic-exhortations/africae-munus.html": {
@@ -1409,6 +1409,11 @@
    "covered_chars": 59408,
    "pct": 99.93
   },
+  "roman-curia/directory-on-popular-piety-and-the-liturgy.html": {
+   "body_chars": 12515,
+   "covered_chars": 0,
+   "pct": 0.0
+  },
   "roman-curia/doctrinal-commentary-on-the-concluding-formula-of-the-professio-fidei.html": {
    "body_chars": 11985,
    "covered_chars": 399,
@@ -1558,6 +1563,11 @@
    "body_chars": 9687,
    "covered_chars": 9649,
    "pct": 99.61
+  },
+  "roman-curia/redemptionis-sacramentum.html": {
+   "body_chars": 104547,
+   "covered_chars": 94547,
+   "pct": 90.43
   },
   "roman-curia/response-on-the-validity-of-baptism-conferred-by-the-church-of-jesus-christ-of-latter-day-saints.html": {
    "body_chars": 610,
@@ -4249,6 +4259,20 @@
    "body_chars": 76095,
    "covered_chars": 76007,
    "pct": 99.88
+  },
+  "078efd37-bdf3-5fc2-a605-6069671b61bb": {
+   "collection": "roman-curia",
+   "source_file": "directory-on-popular-piety-and-the-liturgy.html",
+   "body_chars": 12515,
+   "covered_chars": 0,
+   "pct": 0.0
+  },
+  "517aabdf-6c5b-5025-bc9b-7a0f17760e8a": {
+   "collection": "roman-curia",
+   "source_file": "redemptionis-sacramentum.html",
+   "body_chars": 104547,
+   "covered_chars": 94547,
+   "pct": 90.43
   },
   "3a0c58c7-d375-5706-a05f-77651d90df5a": {
    "collection": "medieval",

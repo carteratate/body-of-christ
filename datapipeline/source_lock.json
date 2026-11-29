@@ -111,28 +111,6 @@
  },
  {
   "collection": "_incoming",
-  "path": "_incoming/roman-curia/directory-on-popular-piety-and-the-liturgy.html",
-  "sha256": "a9d30018f650a6854f3f13d3691a068a6519c2ebdb8d1fc9a2418ad13b90ed38",
-  "bytes": 531807,
-  "url": "https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20020513_vers-direttorio_en.html",
-  "acquired": "2026-10-05",
-  "hashed_on": "2026-10-05",
-  "role": "vendored-unregistered",
-  "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
- },
- {
-  "collection": "_incoming",
-  "path": "_incoming/roman-curia/redemptionis-sacramentum.html",
-  "sha256": "cddb0cf0d28f91ef617cb651e967c0b11faad917fb683d9e637236e2db6fc101",
-  "bytes": 258086,
-  "url": "https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20040423_redemptionis-sacramentum_en.html",
-  "acquired": "2026-10-05",
-  "hashed_on": "2026-10-05",
-  "role": "vendored-unregistered",
-  "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
- },
- {
-  "collection": "_incoming",
   "path": "_incoming/roman-curia/the-bible-and-morality.html",
   "sha256": "d93d0ee7c1f8203e546cf853452546ab2e4c45c7f260378edfc6ccf95577e9f9",
   "bytes": 373861,
@@ -6207,6 +6185,16 @@
  },
  {
   "collection": "roman-curia",
+  "path": "roman-curia/directory-on-popular-piety-and-the-liturgy.html",
+  "sha256": "a9d30018f650a6854f3f13d3691a068a6519c2ebdb8d1fc9a2418ad13b90ed38",
+  "bytes": 531807,
+  "url": "https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20020513_vers-direttorio_en.html",
+  "acquired": "2026-10-05",
+  "hashed_on": "2026-10-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "roman-curia",
   "path": "roman-curia/doctrinal-commentary-on-the-concluding-formula-of-the-professio-fidei.html",
   "sha256": "26c49650d5e9f02b2742c961760cb28477f2dd489c38c9a3fbcee2ffbddcc02d",
   "bytes": 44757,
@@ -6378,11 +6366,11 @@
  {
   "collection": "roman-curia",
   "path": "roman-curia/manifest.json",
-  "sha256": "7f8d8cc6945ed3b88346d40261676fe72e7f730fcefc46d2ee3cd61b3c61f8a2",
-  "bytes": 31291,
+  "sha256": "06e9a0458af1eea5d9e56438190964d9424962da5d704292331b5e3e7fd654fc",
+  "bytes": 32348,
   "url": null,
-  "acquired": "unknown-before-2026-09-29",
-  "hashed_on": "2026-10-04",
+  "acquired": "2026-11-28",
+  "hashed_on": "2026-11-28",
   "role": "adapter-auxiliary"
  },
  {
@@ -6513,6 +6501,16 @@
   "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_19790517_escatologia_en.html",
   "acquired": "unknown-before-2026-09-29",
   "hashed_on": "2026-10-04",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "roman-curia",
+  "path": "roman-curia/redemptionis-sacramentum.html",
+  "sha256": "cddb0cf0d28f91ef617cb651e967c0b11faad917fb683d9e637236e2db6fc101",
+  "bytes": 258086,
+  "url": "https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20040423_redemptionis-sacramentum_en.html",
+  "acquired": "2026-10-05",
+  "hashed_on": "2026-10-05",
   "role": "adapter-input"
  },
  {
