@@ -33,6 +33,11 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "44c82ac9-02be-5328-83eb-c107c7e45100",
+     "title": "A Treatise to Prove that No One Can Harm the Man Who Does Not Injure Himself",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "685b8763-d3f3-5bb7-bf9f-c34efedaadf5",
      "title": "Acknowledged Writings",
      "collection": "church-fathers"
@@ -70,6 +75,11 @@
     {
      "document_id": "1731004f-ea5b-52a1-b533-56ae9377b7fe",
      "title": "Alexander of Cappadocia",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "bd1f4fa9-4c3f-5060-bf99-aecd318faeaf",
+     "title": "An Exhortation to Theodore After His Fall",
      "collection": "church-fathers"
     },
     {
@@ -130,6 +140,11 @@
     {
      "document_id": "1788b3a4-def4-559b-a270-7b8e0b6b6df6",
      "title": "Concerning Widows",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "1e8b5295-89c3-5522-977d-2d695f799c35",
+     "title": "Correspondence with Innocent, Bishop of Rome",
      "collection": "church-fathers"
     },
     {
@@ -268,8 +283,48 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "b754a44b-c0ee-52aa-8253-2277a0594f0a",
+     "title": "Homilies on S. Ignatius and S. Babylas",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "06695370-e1f2-52e3-b98a-ba69e59d8a99",
+     "title": "Homily Against Publishing the Errors of the Brethren, and Uttering Imprecations upon Enemies",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "1af70a8d-7014-5bff-833c-0c5c2e0421e7",
+     "title": "Homily Concerning Lowliness of Mind",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "38aaccbb-b742-5e87-9b0f-717540f36af1",
+     "title": "Homily on the Paralytic Let Down Through the Roof, and Concerning the Equality of the Divine Father and the Son",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "b977c6c4-8488-5eae-9764-a352d349e7d8",
+     "title": "Homily on the Passage “Father, If It Be Possible, Let This Cup Pass from Me,” and Against Marcionists and Manichaeans",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "f0b12f0b-a684-59f2-a5d5-b04e3791ec81",
+     "title": "Homily to Those Who Had Not Attended the Assembly",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "3f1d7ed1-b5cd-539a-a446-8d4eab61dbd4",
      "title": "Hortatory Address to the Greeks",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "9183de34-3f09-565f-bfc8-8e6109e0f1e5",
+     "title": "Instructions to Catechumens",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "e167c39e-cf5c-5029-aba4-a8e56c5a00b6",
+     "title": "Letter to a Young Widow",
      "collection": "church-fathers"
     },
     {
@@ -285,6 +340,11 @@
     {
      "document_id": "fd809b86-2e8b-585d-943f-9a2f389eb28e",
      "title": "Letters of Leo the Great",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "c804d079-57e3-5cbc-88a0-87d11127ab89",
+     "title": "Letters to Olympias",
      "collection": "church-fathers"
     },
     {
@@ -563,6 +623,11 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "dd9983d0-9a71-565c-b716-5f9da9b8363d",
+     "title": "The Homilies on the Statues to the People of Antioch",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "b9b6fbbb-dec7-5a67-ad45-58965105c081",
      "title": "The Instructions of Commodianus",
      "collection": "church-fathers"
@@ -668,8 +733,18 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "29a7986e-a029-5564-82db-073de41e386e",
+     "title": "Three Homilies Concerning the Power of Demons",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "3717ce05-ad42-5ec3-b3ce-ff3964908e05",
      "title": "To His Wife",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "e036fcbf-a2ef-55cc-81d2-9774cce3e07c",
+     "title": "Treatise Concerning the Christian Priesthood",
      "collection": "church-fathers"
     },
     {
@@ -680,6 +755,11 @@
     {
      "document_id": "973645b6-6110-5711-a635-6b84c2632fd8",
      "title": "Two Fragments, Uncertain",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "f858b0f8-316a-5ed0-81b0-cf01acf27863",
+     "title": "Two Homilies on Eutropius",
      "collection": "church-fathers"
     },
     {

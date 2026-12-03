@@ -175,6 +175,17 @@ FATHERS_DATES = {
     _CF + "npnf210/iv.vi": (384, "384 to 394", "III (Spanish), Ambrose, p. 201"),
     _CF + "npnf210/iv.vii": (377, "377", "III (Spanish), Ambrose, p. 193"),
     _CF + "npnf210/iv.viii": (377, "377 to 378", "III (Spanish), Ambrose, p. 194"),
+    # 5.6a: Chrysostom, NPNF1-09 (Spanish vol. II). Quasten dates neither the letters to
+    # Theodore (only "while he was still an anchorite") nor the single homilies.
+    _CF + "npnf109/iv": (381, "between 381 and 386",
+                         "II (Spanish), John Chrysostom, p. 511"),
+    _CF + "npnf109/vi": (380, "c. 380", "II (Spanish), John Chrysostom, p. 516"),
+    _CF + "npnf109/ix": (388, "c. 388", "II (Spanish), John Chrysostom, p. 502"),
+    _CF + "npnf109/xv": (399, "399", "II (Spanish), John Chrysostom, p. 509"),
+    _CF + "npnf109/xvi": (405, "405 or 406", "II (Spanish), John Chrysostom, p. 520"),
+    _CF + "npnf109/xvii": (404, "404 to 407", "II (Spanish), John Chrysostom, p. 522"),
+    _CF + "npnf109/xviii": (404, "404 to 406", "II (Spanish), John Chrysostom, p. 522"),
+    _CF + "npnf109/xix": (387, "387", "II (Spanish), John Chrysostom, p. 508"),
 }
 # Works inside a container, by (work_id, work_key), as FATHERS_DATES.
 FATHERS_WORK_DATES = {
@@ -201,7 +212,8 @@ _LETTER = ("apostolic-fathers/ii.ii", "apostolic-fathers/iii.ii", "apostolic-fat
            "apostolic-fathers/vi.ii", "third-century-2/iv.iv", "third-century-3/v.iii",
            "third-century-3/ix.iv", "third-century-3/x.iii", "third-century-3/vi.vii",
            "third-century-3/vi.viii", "third-century-3/vi.x", "npnf208/ix",
-           "npnf207/iv", "npnf212/ii.iv", "npnf212/iii.v", "npnf213/ii", "dionysius-works/i.iv")
+           "npnf207/iv", "npnf212/ii.iv", "npnf212/iii.v", "npnf213/ii", "dionysius-works/i.iv",
+           "npnf109/xvii", "npnf109/xviii")
 _TREATISE = ("apostolic-fathers/viii.ii", "apostolic-fathers/viii.iii",
              "apostolic-fathers/viii.iv", "apostolic-fathers/viii.v",
              "apostolic-fathers/viii.vi", "apostolic-fathers/viii.vii",
@@ -216,6 +228,7 @@ _TREATISE = ("apostolic-fathers/viii.ii", "apostolic-fathers/viii.iii",
              "third-fourth-century/iii.iii", "third-fourth-century/iii.iv",
              "third-fourth-century/iii.v", "third-fourth-century/v.ii", "incarnation",
              "npnf208/vii", "npnf212/iii.iv",
+             *(f"npnf109/{k}" for k in ("iv", "v", "vi", "xvi")),
              *(f"npnf210/{k}" for k in ("iv.i", "iv.ii", "iv.iv", "iv.v",
                                        "iv.vi", "iv.vii", "iv.viii")),
              *(f"dionysius-works/{k}" for k in ("i.ii", "i.iii", "iii.ii", "iii.iii")),
@@ -229,7 +242,10 @@ FATHERS_GENRES = {
     **{_CF + k: "commentary" for k in ("third-fourth-century/vi.ii", "third-century-3/iv.iv")},
     **{_CF + k: "sermon" for k in ("on-the-holy-trinity/iv.vii", "third-century-3/xi.ix",
                                    "third-century-3/xi.x", "npnf208/viii", "npnf207/ii",
-                                   "npnf207/iii", "npnf210/iv.iii", "npnf212/ii.v")},
+                                   "npnf207/iii", "npnf210/iv.iii", "npnf212/ii.v",
+                                   *(f"npnf109/{k}" for k in ("vii", "viii", "ix", "x", "xi",
+                                                              "xii", "xiii", "xiv", "xv",
+                                                              "xix")))},
     _CF + "third-century/v.ii": "poem",
     _CF + "third-fourth-century/iii.vi": "poem",
     _CF + "on-the-holy-trinity/iv.ii": "manual",
@@ -300,7 +316,18 @@ TRANSLATION = {
     "catechism": "United States edition (1997)",
 }
 # Anselm's three works share one file.
+_STEPHENS = "W. R. W. Stephens (1889)"
 TRANSLATION_BY_KEY = {
+    # NPNF1-09 (5.6a): Stephens's, with two friends', and the Statues in the Oxford
+    # translation he revised (Schaff's preface; each work's title page).
+    **{f"church-fathers/npnf109.xml#{k}": _STEPHENS
+       for k in ("iv", "v", "vi", "xi", "xii", "xiii", "xv", "xvi", "xvii", "xviii")},
+    **{f"church-fathers/npnf109.xml#{k}": "W. R. W. Stephens with T. P. Brandram (1889)"
+       for k in ("vii", "ix")},
+    **{f"church-fathers/npnf109.xml#{k}": "R. Blackburn (1889)" for k in ("viii", "xiv")},
+    "church-fathers/npnf109.xml#x": "T. P. Brandram (1889)",
+    "church-fathers/npnf109.xml#xix": "Oxford translation, revised by W. R. W. Stephens "
+                                      "(1889)",
     # NPNF2-07 (5.6a): one volume, two translations.
     "church-fathers/npnf207.xml#ii": "Edwin Hamilton Gifford (1894)",
     "church-fathers/npnf207.xml#iii": "Charles Gordon Browne and James Edward Swallow (1894)",

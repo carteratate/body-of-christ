@@ -92,8 +92,8 @@ def test_split_passages_have_complete_reader_boundaries():
     # works under rules A to C; 112 since 5.6a adds Basil's three works (NPNF2-08); 115
     # with Cyril's and Gregory of Nazianzus's (NPNF2-07); 129 with Ambrose's nine (NPNF2-10)
     # and Leo's and Gregory the Great's five (NPNF2-12 and NPNF2-13); 134 with
-    # Pseudo-Dionysius's five.
-    assert len(docs) == 134
+    # Pseudo-Dionysius's five; 150 with Chrysostom's sixteen from NPNF1-09.
+    assert len(docs) == 150
     for doc in docs:
         groups = defaultdict(list)
         for passage in doc.passages:
@@ -787,6 +787,57 @@ def test_mystagogical_lectures_do_not_take_the_lectures_date():
     assert entry["date_display"] == "347 or 348"
     work = next(x for x in entry["works"] if x["work_key"] == "ii.xxiii")
     assert work["date_display"] == "date disputed" and work["certainty"] == "disputed"
+
+
+# ------------------------------------------------------------------ 5.6a: NPNF1-09
+
+@pytest.fixture(scope="module")
+def npnf109():
+    return {d.metadata["source_key"].split("#")[1]: d
+            for d in build_documents(os.path.join(_SRC, "npnf109.xml"))}
+
+
+def test_npnf109_builds_chrysostoms_works(npnf109):
+    assert len(npnf109) == 16
+    assert npnf109["iv"].title == "Treatise Concerning the Christian Priesthood"
+    assert {d.author for d in npnf109.values()} == {"John Chrysostom"}
+    labels = list(dict.fromkeys(p.chapter_label for p in npnf109["iv"].passages))
+    assert labels == [f"Book {n}" for n in ("I", "II", "III", "IV", "V", "VI")]
+    # The letters to Olympias, four printed "To Olympias", are told apart by their place.
+    assert [w.title for w in npnf109["xvii"].works] == [f"Letter {n}" for n in range(1, 7)]
+    # Innocent I's two letters are his.
+    assert [w.author for w in npnf109["xviii"].works] == [
+        "John Chrysostom", "John Chrysostom", "Innocent I", "Innocent I"]
+
+
+def test_chrysostom_editors_matter_is_cut(npnf109):
+    text = "\n".join(p.content for d in npnf109.values() for p in d.passages)
+    for editor in ("This Homily is intended to shew that the fear of Magistrates",  # an argument
+                   "The Argument.", "The following letter is added as a specimen",
+                   "treatise on the priesthood.", "————"):
+        assert editor not in text, editor
+    # The salutations stay, those printed in the head style too, in their case.
+    assert "I John, Bishop, send greeting in the Lord." in text
+    assert "To Innocent, bishop of Rome, greeting in the Lord.\n\nOur body it is true" in text
+    assert "To the beloved brother John, Innocent." in text
+
+
+def test_chrysostom_titles_label_or_stay_marked(npnf109):
+    eutropius = list(dict.fromkeys(p.chapter_label for p in npnf109["xv"].passages))
+    assert eutropius[0] == "Homily I · On Eutropius, the eunuch, Patrician and Consul"
+    statues = list(dict.fromkeys(p.chapter_label for p in npnf109["xix"].passages))
+    assert statues[:2] == ["Homily I", "Homily II"]
+    # A transmitted title too long for the label stays in the text, marked.
+    first = npnf109["x"].passages[0]
+    [mark] = first.metadata["headings"]
+    assert first.content[mark["at"]:mark["end"]].startswith("Against those who say that demons")
+    # Lowliness of Mind's, printed in its introduction's div, and the Instructions', printed
+    # as body text, are marked too.
+    for key, start in (("viii", "Against those who improperly use"),
+                       ("ix", "To those about to be illuminated; and for what reason")):
+        first = npnf109[key].passages[0]
+        [mark] = first.metadata["headings"]
+        assert first.content[mark["at"]:mark["end"]].startswith(start)
 
 
 # ------------------------------------------------------------------ 5.6a: NPNF2-10

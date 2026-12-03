@@ -74,6 +74,10 @@ CHURCH_FATHERS = [
      "file": "npnf207.xml", "title": "NPNF2-07: Cyril of Jerusalem, Gregory Nazianzen"},
     {"url": "https://ccel.org/ccel/s/schaff/npnf208.xml",
      "file": "npnf208.xml", "title": "NPNF2-08: Basil, Letters and Select Works"},
+    {"url": "https://ccel.org/ccel/s/schaff/npnf109.xml",
+     "file": "npnf109.xml",
+     "title": "NPNF1-09: Chrysostom, On the Priesthood, Ascetic Treatises, Select Homilies "
+              "and Letters, Homilies on the Statues"},
     {"url": "https://ccel.org/ccel/s/schaff/npnf210.xml",
      "file": "npnf210.xml", "title": "NPNF2-10: Ambrose, Select Works and Letters"},
     {"url": "https://ccel.org/ccel/s/schaff/npnf212.xml",

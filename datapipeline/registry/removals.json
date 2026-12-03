@@ -2019,6 +2019,44 @@
   "added_on": "2026-11-01"
  },
  {
+  "id": "rm-14024",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "06695370-e1f2-52e3-b98a-ba69e59d8a99",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 4
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-14049",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "06695370-e1f2-52e3-b98a-ba69e59d8a99",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 29
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
+ },
+ {
   "id": "rm-13638",
   "scope": "class",
   "collection": "church-fathers",
@@ -7849,6 +7887,25 @@
   "added_on": "2026-11-28"
  },
  {
+  "id": "rm-14043",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "1af70a8d-7014-5bff-833c-0c5c2e0421e7",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 102
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
+ },
+ {
   "id": "rm-13639",
   "scope": "class",
   "collection": "church-fathers",
@@ -8951,6 +9008,44 @@
   "added_on": "2026-11-01"
  },
  {
+  "id": "rm-14025",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "1e8b5295-89c3-5522-977d-2d695f799c35",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 3
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-14053",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "1e8b5295-89c3-5522-977d-2d695f799c35",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 8
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
+ },
+ {
   "id": "rm-13643",
   "scope": "class",
   "collection": "church-fathers",
@@ -9645,6 +9740,44 @@
   "span": {
    "sha1": "f4a7453bf1b757d1d770e8b3560b0ab6eaf0b548",
    "excerpt": "ZENAS, one of the seventy-two disciples, who was versed in the science of law, wrote a life of Titus, and says that he…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-14026",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "29a7986e-a029-5564-82db-073de41e386e",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 3
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-14045",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "29a7986e-a029-5564-82db-073de41e386e",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 82
   },
   "judgment": null,
   "added_by": "5.6a",
@@ -10393,6 +10526,44 @@
   "added_on": "2026-11-24"
  },
  {
+  "id": "rm-14027",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "38aaccbb-b742-5e87-9b0f-717540f36af1",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 2
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-14047",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "38aaccbb-b742-5e87-9b0f-717540f36af1",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 40
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
+ },
+ {
   "id": "rm-0034",
   "scope": "class",
   "collection": "church-fathers",
@@ -11133,6 +11304,44 @@
   "judgment": null,
   "added_by": "1.10b",
   "added_on": "2026-11-01"
+ },
+ {
+  "id": "rm-14028",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "44c82ac9-02be-5328-83eb-c107c7e45100",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 3
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-14051",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "44c82ac9-02be-5328-83eb-c107c7e45100",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 22
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
  },
  {
   "id": "rm-0037",
@@ -21206,6 +21415,44 @@
   "added_on": "2026-11-10"
  },
  {
+  "id": "rm-14029",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "9183de34-3f09-565f-bfc8-8e6109e0f1e5",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 4
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-14044",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "9183de34-3f09-565f-bfc8-8e6109e0f1e5",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 55
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
+ },
+ {
   "id": "rm-11521",
   "scope": "class",
   "collection": "church-fathers",
@@ -29051,6 +29298,44 @@
   "added_on": "2026-11-28"
  },
  {
+  "id": "rm-14030",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "b754a44b-c0ee-52aa-8253-2277a0594f0a",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 4
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-14042",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "b754a44b-c0ee-52aa-8253-2277a0594f0a",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 24
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
+ },
+ {
   "id": "rm-13222",
   "scope": "class",
   "collection": "church-fathers",
@@ -33700,6 +33985,44 @@
   "added_on": "2026-11-12"
  },
  {
+  "id": "rm-14031",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "b977c6c4-8488-5eae-9764-a352d349e7d8",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 2
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-14046",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "b977c6c4-8488-5eae-9764-a352d349e7d8",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 71
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
+ },
+ {
   "id": "rm-0088",
   "scope": "class",
   "collection": "church-fathers",
@@ -34129,6 +34452,44 @@
   "judgment": null,
   "added_by": "1.8c",
   "added_on": "2026-11-11"
+ },
+ {
+  "id": "rm-14032",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "bd1f4fa9-4c3f-5060-bf99-aecd318faeaf",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 4
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-14040",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "bd1f4fa9-4c3f-5060-bf99-aecd318faeaf",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 113
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
  },
  {
   "id": "rm-0091",
@@ -35448,6 +35809,63 @@
   "judgment": null,
   "added_by": "1.10b",
   "added_on": "2026-11-01"
+ },
+ {
+  "id": "rm-14033",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "c804d079-57e3-5cbc-88a0-87d11127ab89",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 10
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-14052",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "c804d079-57e3-5cbc-88a0-87d11127ab89",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 50
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-14001",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "c804d079-57e3-5cbc-88a0-87d11127ab89",
+  "anchor": "xvii.viii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "85461ffdca2804b66e1c242843c27cfb8640f665",
+   "excerpt": "The following letter is added as a specimen, out of a very large number, of the natural, almost playful style, and tone…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
  },
  {
   "id": "rm-0096",
@@ -37513,6 +37931,462 @@
   "added_on": "2026-11-01"
  },
  {
+  "id": "rm-14034",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "dd9983d0-9a71-565c-b716-5f9da9b8363d",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 26
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-14054",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "dd9983d0-9a71-565c-b716-5f9da9b8363d",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 865
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-14002",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "dd9983d0-9a71-565c-b716-5f9da9b8363d",
+  "anchor": "xix.iii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "42627df671a20689ca777ad7aa64842a15ae8164",
+   "excerpt": "The Argument."
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-14003",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "dd9983d0-9a71-565c-b716-5f9da9b8363d",
+  "anchor": "xix.iii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "22f140c1447c924733d6034146495da8ae85ac67",
+   "excerpt": "This Homily was delivered in the Old Church of Antioch, while St. Chrysostom was yet a Presbyter, upon that saying of t…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-14004",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "dd9983d0-9a71-565c-b716-5f9da9b8363d",
+  "anchor": "xix.iv",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "fd4896bd0041de888cb4eab29d403ca423000085",
+   "excerpt": "Spoken in Antioch in the Old Church, as it was called, while he was a presbyter, on the subject of the calamity that ha…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-14009",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "dd9983d0-9a71-565c-b716-5f9da9b8363d",
+  "anchor": "xix.ix",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "9f50be0a7cfc4149a1d095c16931a3d0db5f22bc",
+   "excerpt": "Recapitulation of former exhortations. Sin brought death and grief into the world, and they tend to its cure. Grief ser…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-14005",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "dd9983d0-9a71-565c-b716-5f9da9b8363d",
+  "anchor": "xix.v",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "2b1ecf17bf2324632e36229d38e2ce12c6b01657",
+   "excerpt": "On the departure of Flavian, Bishop of Antioch, who was gone on an embassy to the Emperor Theodosius, on behalf of the…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-14006",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "dd9983d0-9a71-565c-b716-5f9da9b8363d",
+  "anchor": "xix.vi",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "a83f0b9bd49d834f69e9c341c3cf2f6f148e9e08",
+   "excerpt": "An exhortation to the people respecting fortitude and patience, from the examples of Job and the Three Children in Baby…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-14007",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "dd9983d0-9a71-565c-b716-5f9da9b8363d",
+  "anchor": "xix.vii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "588c57d0f71f7840c57f29afc9757e2aa5ebfeaf",
+   "excerpt": "The exhortation of the last Homily is continued in this. The people are exhorted to bear with fortitude the impending w…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-14008",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "dd9983d0-9a71-565c-b716-5f9da9b8363d",
+  "anchor": "xix.viii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "4682dd36660271607c913e2551f7adbd7090fd10",
+   "excerpt": "This Homily is intended to shew that the fear of Magistrates is beneficial. It also contains an account of what occurre…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-14010",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "dd9983d0-9a71-565c-b716-5f9da9b8363d",
+  "anchor": "xix.x",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "cb4cf6ffdffefd6e09f13e60aacaaf486cc9f574",
+   "excerpt": "An exhortation to virtue—and particularly upon the passage, “God was walking in Paradise in the cool of the day:”—and a…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-14011",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "dd9983d0-9a71-565c-b716-5f9da9b8363d",
+  "anchor": "xix.xi",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "5db6447de69f9df24502d031d3c99826fd2fe7bb",
+   "excerpt": "Commendation of those who had laid aside the practice of swearing. It is shown that no one need scruple about hearing t…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-14012",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "dd9983d0-9a71-565c-b716-5f9da9b8363d",
+  "anchor": "xix.xii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "b75af3dd9bdaa794105f628e33a83ce2fa53df22",
+   "excerpt": "Commendation of those who came to hear after taking a meal.—Observations on the physiology of the natural world; and ag…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-14013",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "dd9983d0-9a71-565c-b716-5f9da9b8363d",
+  "anchor": "xix.xiii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "ead75978336f72ae270d567b8ad73ca1b5db9c85",
+   "excerpt": "Thanksgiving to God for deliverance from the evils expected owing to the sedition; and recollection of the events which…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-14014",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "dd9983d0-9a71-565c-b716-5f9da9b8363d",
+  "anchor": "xix.xiv",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "0a2c626b5f15144a6eb80cb91c914b3eea25ffb6",
+   "excerpt": "Thanksgiving to God for the pardon granted to the offenders against the Emperor. Physical discourse on the Creation. Pr…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-14019",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "dd9983d0-9a71-565c-b716-5f9da9b8363d",
+  "anchor": "xix.xix",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "e30fde074169b6461f996c75fe0322eaf28f1f11",
+   "excerpt": "Of the Commissioners (Hellebichus Commander of the Troops,and Cæsarius Master of the Offices) sent by the Emperor Theod…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-14015",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "dd9983d0-9a71-565c-b716-5f9da9b8363d",
+  "anchor": "xix.xv",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "bafe3c8f3b3342116ebdc77e0477ca5b4aa322eb",
+   "excerpt": "A further thanksgiving to God for the change in the late melancholy aspect of affairs. Reminiscence of those who were d…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-14016",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "dd9983d0-9a71-565c-b716-5f9da9b8363d",
+  "anchor": "xix.xvi",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "7c22585e4e68caf32086a216d5d2be061efbb417",
+   "excerpt": "After the whole people had been freed from all distress, and had become assured of safety, certain persons again distur…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-14017",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "dd9983d0-9a71-565c-b716-5f9da9b8363d",
+  "anchor": "xix.xvii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "a7de71ccb9f9adf98ca43ab10cfcc6318d28e4a8",
+   "excerpt": "Again on the calamity of the city of Antioch. That fear is every way profitable. That sorrow is more useful than laught…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-14018",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "dd9983d0-9a71-565c-b716-5f9da9b8363d",
+  "anchor": "xix.xviii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "b8ec66d2b7a28d1a675aa51ae9ab4b70ff75a9ad",
+   "excerpt": "This Homily was delivered on the occasion of the Prefect entering the Church, for the purpose of pacifying the minds of…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-14020",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "dd9983d0-9a71-565c-b716-5f9da9b8363d",
+  "anchor": "xix.xx",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "98698ba1d9fc4dafaaf918eed4fcfe8303f361fc",
+   "excerpt": "The former subject of the Sedition continued; also of fasting; and upon the Apostolic saying, “Rejoice in the Lord alwa…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-14021",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "dd9983d0-9a71-565c-b716-5f9da9b8363d",
+  "anchor": "xix.xxi",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "194ed5bcc4973228dc88bd90d169d4a6f7ea0c18",
+   "excerpt": "On the Sunday called “Episozomenes,” to those who had come to Antioch from the country—also on the subject of avoiding…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-14022",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "dd9983d0-9a71-565c-b716-5f9da9b8363d",
+  "anchor": "xix.xxii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "587a602c9c22ac6744c74b51eafc63e7123ef625",
+   "excerpt": "That the fast of Lent is not sufficient to make us competent to partake of the Communion, but that holiness is the firs…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-14023",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "dd9983d0-9a71-565c-b716-5f9da9b8363d",
+  "anchor": "xix.xxiii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "dd02991c913bfc5abc8caf874144174abfde0b9a",
+   "excerpt": "On the return of Flavian the Bishop, and the reconciliation of the Emperor with the city, and with those who had offend…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
+ },
+ {
   "id": "rm-0104",
   "scope": "class",
   "collection": "church-fathers",
@@ -37665,6 +38539,82 @@
   "added_on": "2026-11-01",
   "closed_by": "3.1",
   "closed_on": "2026-11-15"
+ },
+ {
+  "id": "rm-14035",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "e036fcbf-a2ef-55cc-81d2-9774cce3e07c",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 8
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-14039",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "e036fcbf-a2ef-55cc-81d2-9774cce3e07c",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 178
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-14036",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "e167c39e-cf5c-5029-aba4-a8e56c5a00b6",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 2
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-14041",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "e167c39e-cf5c-5029-aba4-a8e56c5a00b6",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 30
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
  },
  {
   "id": "rm-5009",
@@ -38438,6 +39388,44 @@
   "closed_on": "2026-11-15"
  },
  {
+  "id": "rm-14037",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "f0b12f0b-a684-59f2-a5d5-b04e3791ec81",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 3
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-14048",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "f0b12f0b-a684-59f2-a5d5-b04e3791ec81",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 29
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
+ },
+ {
   "id": "rm-0115",
   "scope": "class",
   "collection": "church-fathers",
@@ -38687,6 +39675,44 @@
   "judgment": null,
   "added_by": "1.8a",
   "added_on": "2026-11-10"
+ },
+ {
+  "id": "rm-14038",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "f858b0f8-316a-5ed0-81b0-cf01acf27863",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 6
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-14050",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "f858b0f8-316a-5ed0-81b0-cf01acf27863",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 83
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-11-28"
  },
  {
   "id": "rm-0120",

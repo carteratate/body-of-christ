@@ -365,6 +365,20 @@ for _div in ("iv.i", "iv.ii", "iv.iii", "iv.iv", "iv.v", "iv.vi", "iv.vii", "iv.
                                                    "basis": R1_AMBROSE}
 DOCUMENTS["church-fathers/npnf210/iv.i"]["clavis"] = "CPL 144"
 
+# ---------------------------------------------------------- 5.6a: Chrysostom, NPNF1-09
+
+# NPNF1-09 (5.6a, #205). Chrysostom is a Doctor. Quasten (Patrología II, BAC 1978,
+# pp. 470-525) doubts none of the works the volume prints. The two homilies he reports Holl
+# giving to Amphilochius, "In illud: Pater si possibile est" and "In paralyticum" (PG 61),
+# are not the volume's, which carry other titles ("…and against Marcionists and
+# Manichaeans", "…let down through the roof"). Innocent I's two letters
+# are credited to him in the build (`_NPNF_SENDERS`).
+R1_CHRYSOSTOM = f"{R1}, 5.6a addendum (Chrysostom, NPNF1-09)"
+for _div in ("iv", "v", "vi", "vii", "viii", "ix", "x", "xi", "xii", "xiii", "xiv", "xv",
+             "xvi", "xvii", "xviii", "xix"):
+    DOCUMENTS[f"church-fathers/npnf109/{_div}"] = {"certainty": "genuine",
+                                                   "basis": R1_CHRYSOSTOM}
+
 # ---------------------------------------------------------- 5.6a: Leo and Gregory the Great
 
 # NPNF2-12 and NPNF2-13 (5.6a, #205). Both are Doctors. The letters to them that their
