@@ -211,7 +211,8 @@
    "f858b0f8-316a-5ed0-81b0-cf01acf27863",
    "44c82ac9-02be-5328-83eb-c107c7e45100",
    "c804d079-57e3-5cbc-88a0-87d11127ab89",
-   "1e8b5295-89c3-5522-977d-2d695f799c35"
+   "1e8b5295-89c3-5522-977d-2d695f799c35",
+   "e021db8b-91c1-5606-b4c5-b86d0041da30"
   ],
   "authors": {
    "councils": [
@@ -473,6 +474,32 @@
     {
      "text": "10. Basil: And now, art thou free from toils? hast thou no cares while thou livest by thyself?",
      "reason": "a line of the dialogue (Basil speaking), ending in a question mark"
+    }
+   ],
+   "e021db8b-91c1-5606-b4c5-b86d0041da30": [
+    {
+     "text": "2. Whence then doth He begin? and what kind of foundations of His new polity doth He lay for us?",
+     "reason": "a numbered section of the homily opening with a question, not a heading"
+    },
+    {
+     "text": "2. What then saith Peter, everywhere ardent, and ever starting forward before the rest?",
+     "reason": "a numbered section of the homily opening with a question, not a heading"
+    },
+    {
+     "text": "3. “In that hour came the disciples unto Jesus, saying, Who then is the greatest in the kingdom of heaven?”",
+     "reason": "a numbered section of the homily opening with a question, not a heading"
+    },
+    {
+     "text": "3. Wilt thou that I show thee them that are clad thus, them that have on a marriage garment?",
+     "reason": "a numbered section of the homily opening with a question, not a heading"
+    },
+    {
+     "text": "6. Seest thou it in itself gloriously celebrated, and crowned?",
+     "reason": "a numbered section of the homily opening with a question, not a heading"
+    },
+    {
+     "text": "5. Why then do we imitate the mad, devouring one another, warring against our own flesh?",
+     "reason": "a numbered section of the homily opening with a question, not a heading"
     }
    ]
   }

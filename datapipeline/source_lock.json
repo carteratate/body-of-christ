@@ -12,17 +12,6 @@
  },
  {
   "collection": "_incoming",
-  "path": "_incoming/church-fathers/npnf110.xml",
-  "sha256": "e110c98b1f444147bf7baf79e46e56ae6c6a1f0b2983e6fc52f2356fac7f858f",
-  "bytes": 3956654,
-  "url": "https://ccel.org/ccel/s/schaff/npnf110.xml",
-  "acquired": "2026-10-05",
-  "hashed_on": "2026-10-05",
-  "role": "vendored-unregistered",
-  "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
- },
- {
-  "collection": "_incoming",
   "path": "_incoming/church-fathers/npnf111.xml",
   "sha256": "46072a7fefb80b4b7ea68544b46c13fc1785bd29d99834fd2f867f8aa5e14f08",
   "bytes": 5349065,
@@ -2952,11 +2941,11 @@
  {
   "collection": "church-fathers",
   "path": "church-fathers/manifest.json",
-  "sha256": "59b40c038b7cee9d54e5b50373ba4964f1e38183725122881c44517e5236abd8",
-  "bytes": 4443,
+  "sha256": "8c48e463df1bb108dbfdd0bd22adf4d8ca3a0ccd11571e9cc4f2979e22eb6b87",
+  "bytes": 4717,
   "url": null,
   "acquired": "unknown-before-2026-11-13",
-  "hashed_on": "2026-11-28",
+  "hashed_on": "2026-11-29",
   "role": "adapter-auxiliary"
  },
  {
@@ -2965,6 +2954,16 @@
   "sha256": "6d0887393b4d197d7784cbea989aeb422d7e38f55711b4c4d4af85e3de680175",
   "bytes": 3017592,
   "url": "https://ccel.org/ccel/s/schaff/npnf109.xml",
+  "acquired": "2026-10-05",
+  "hashed_on": "2026-10-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/npnf110.xml",
+  "sha256": "e110c98b1f444147bf7baf79e46e56ae6c6a1f0b2983e6fc52f2356fac7f858f",
+  "bytes": 3956654,
+  "url": "https://ccel.org/ccel/s/schaff/npnf110.xml",
   "acquired": "2026-10-05",
   "hashed_on": "2026-10-05",
   "role": "adapter-input"

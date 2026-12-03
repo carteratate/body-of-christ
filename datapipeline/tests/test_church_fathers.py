@@ -92,8 +92,9 @@ def test_split_passages_have_complete_reader_boundaries():
     # works under rules A to C; 112 since 5.6a adds Basil's three works (NPNF2-08); 115
     # with Cyril's and Gregory of Nazianzus's (NPNF2-07); 129 with Ambrose's nine (NPNF2-10)
     # and Leo's and Gregory the Great's five (NPNF2-12 and NPNF2-13); 134 with
-    # Pseudo-Dionysius's five; 150 with Chrysostom's sixteen from NPNF1-09.
-    assert len(docs) == 150
+    # Pseudo-Dionysius's five; 150 with Chrysostom's sixteen from NPNF1-09; 151 with his
+    # homilies on Matthew (NPNF1-10).
+    assert len(docs) == 151
     for doc in docs:
         groups = defaultdict(list)
         for passage in doc.passages:
@@ -820,6 +821,29 @@ def test_chrysostom_editors_matter_is_cut(npnf109):
     assert "I John, Bishop, send greeting in the Lord." in text
     assert "To Innocent, bishop of Rome, greeting in the Lord.\n\nOur body it is true" in text
     assert "To the beloved brother John, Innocent." in text
+
+
+def test_npnf110_builds_the_homilies_on_matthew():
+    [doc] = build_documents(os.path.join(_SRC, "npnf110.xml"))
+    assert doc.title == "Homilies on the Gospel of Saint Matthew"
+    labels = list(dict.fromkeys(p.chapter_label for p in doc.passages))
+    # The printed numbers, not CCEL's div numbering, which skips the four missing homilies.
+    assert labels[:2] == ["Homily I", "Homily II · Matt. I. 1"]
+    assert "Homily LV · Matt. XVI. 24" in labels and len(labels) == 86
+    assert not any(label.startswith(("Homily LIII ", "Homily LIV ", "Homily LVIII ",
+                                     "Homily LXXIX ")) for label in labels)
+    # The space a footnote stood in for, which CCEL's transcription dropped, is back.
+    text = "\n".join(p.content for p in doc.passages)
+    assert "to require the aid of the written Word" in text and "requirethe" not in text
+    assert "and gave it to the disciples" in text
+    assert "God hath made manifest, both by His words" in text      # after punctuation
+    assert "redemption,” and adoption" in text                       # after a quotation
+    assert "Homily LXXIV · Matt. XXIII. 29, 30" in labels         # no reference line printed
+    # The Gospel text each homily expounds stays, marked as its epigraph.
+    second = next(p for p in doc.passages if p.chapter_key == "iii.v")
+    [mark] = second.metadata["headings"]
+    assert mark["role"] == "epigraph"
+    assert second.content[mark["at"]:mark["end"]].startswith("“The book of the generation")
 
 
 def test_chrysostom_titles_label_or_stay_marked(npnf109):

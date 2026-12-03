@@ -36,7 +36,7 @@ from bs4 import BeautifulSoup, Comment, NavigableString, Tag
 
 from checks.language import latin_runs, mostly_foreign
 from ingest import theologians
-from ingest.church_fathers import _NPNF_CARRIED
+from ingest.church_fathers import _NPNF_CARRIED, space_notes
 from ingest.editorial import PLAIN_CALLERS
 from ingest.editorial_keep import kept_quotes, quoted_text
 from ingest.stromata_chadwick import BOOK as _CHADWICK_BOOK
@@ -254,6 +254,7 @@ def excluded_divs(path: str = REMOVALS_PATH) -> frozenset[tuple[str, str]]:
 # The adapter names the same divs (`ingest.church_fathers.VOLUME_WORKS` and `NPNF_WORKS`).
 VOLUME_SCOPE = {"npnf109.xml": ("iv", "v", "vi", "vii", "viii", "ix", "x", "xi", "xii", "xiii",
                                 "xiv", "xv", "xvi", "xvii", "xviii", "xix"),
+                "npnf110.xml": ("iii",),
                 "npnf204.xml": ("vii.ii",), "npnf207.xml": ("ii", "iii", "iv"),
                 "npnf208.xml": ("vii", "viii", "ix"),
                 "npnf210.xml": ("iv.i", "iv.ii", "iv.iii", "iv.iv", "iv.v", "iv.vi", "iv.vii",
@@ -294,6 +295,7 @@ def thml_units(path: str, source_file: str | None = None) -> list[SourceUnit]:
     adapter carries out of a skipped div is read in the chapter it is carried to."""
     source_file = source_file or os.path.basename(path)
     root = _read_thml(path)
+    space_notes(source_file, root)       # as the adapter reads the volume
     # A work's line printed in a skipped editor's div is read where the adapter moves it,
     # at the front of the chapter it heads (`ingest.church_fathers._NPNF_CARRIED`).
     carried = _NPNF_CARRIED.get(source_file, ())

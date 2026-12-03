@@ -186,6 +186,8 @@ FATHERS_DATES = {
     _CF + "npnf109/xvii": (404, "404 to 407", "II (Spanish), John Chrysostom, p. 522"),
     _CF + "npnf109/xviii": (404, "404 to 406", "II (Spanish), John Chrysostom, p. 522"),
     _CF + "npnf109/xix": (387, "387", "II (Spanish), John Chrysostom, p. 508"),
+    # NPNF1-10: "con toda probabilidad el año 390", at Antioch.
+    _CF + "npnf110/iii": (390, "c. 390", "II (Spanish), John Chrysostom, p. 485"),
 }
 # Works inside a container, by (work_id, work_key), as FATHERS_DATES.
 FATHERS_WORK_DATES = {
@@ -239,7 +241,8 @@ _TREATISE = ("apostolic-fathers/viii.ii", "apostolic-fathers/viii.iii",
 FATHERS_GENRES = {
     **{_CF + k: "letter" for k in _LETTER},
     **{_CF + k: "treatise" for k in _TREATISE},
-    **{_CF + k: "commentary" for k in ("third-fourth-century/vi.ii", "third-century-3/iv.iv")},
+    **{_CF + k: "commentary" for k in ("third-fourth-century/vi.ii", "third-century-3/iv.iv",
+                                       "npnf110/iii")},
     **{_CF + k: "sermon" for k in ("on-the-holy-trinity/iv.vii", "third-century-3/xi.ix",
                                    "third-century-3/xi.x", "npnf208/viii", "npnf207/ii",
                                    "npnf207/iii", "npnf210/iv.iii", "npnf212/ii.v",
@@ -305,6 +308,7 @@ TRANSLATION = {
     "church-fathers/on-the-holy-trinity.xml": NPNF1,
     "church-fathers/npnf204.xml": NPNF2,
     "church-fathers/npnf208.xml": "Blomfield Jackson (1895)",
+    "church-fathers/npnf110.xml": "George Prevost, revised by M. B. Riddle (1888)",
     "church-fathers/npnf210.xml": ("H. de Romestin, with E. de Romestin and H. T. F. "
                                    "Duckworth (1896)"),
     "church-fathers/npnf213.xml": "James Barmby (1898)",

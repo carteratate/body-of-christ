@@ -58,8 +58,8 @@ ITEM = "5.6a"
 # rm-14001 onward in his own PR.
 # NPNF1-09's PR allocates only from its own range, 300 of Chrysostom's for each of his six
 # volumes (rm-14001 to rm-14299), so it never continues the blocks above; at merge it
-# joins them.
-IDS = ((14001, 14299),)
+# joins them. NPNF1-10's PR, stacked on NPNF1-09's, allocates from rm-14301 to rm-14599.
+IDS = ((14301, 14599),)
 COLLECTION = "church-fathers"
 NOTE_RULE = "common._p_text_without_notes"
 NOTE_DETAIL = ("Translator and editor footnotes (ThML <note>) printed inline in the passages; "
@@ -85,11 +85,14 @@ CONSTANTINOPLE_II = {"issuer": "Second Council of Constantinople", "date": "0553
                      "act": "anathema 11", "citation": "https://www.newadvent.org/fathers/3812.htm"}
 R1_LEO_GREGORY = R1_ADDENDUM.replace("(Basil)", "(Leo and Gregory the Great)")
 R1_CHRYSOSTOM = R1_ADDENDUM.replace("(Basil)", "(Chrysostom, NPNF1-09)")
+R1_CHRYSOSTOM_110 = R1_ADDENDUM.replace("(Basil)", "(Chrysostom, NPNF1-10)")
 # The letters 5.6a takes out, by div: (reason, detail, tombstone, Church act).
 EXCLUDED = {
     # NPNF1-09: Chrysostom is a Doctor, and the one other writer, Pope Innocent I, wrote
     # in communion.
     "npnf109.xml": {},
+    # NPNF1-10: Chrysostom's homilies on Matthew alone.
+    "npnf110.xml": {},
     # NPNF2-07: Cyril and Gregory of Nazianzus are Doctors, and the volume prints no
     # letter by another writer.
     "npnf207.xml": {},
@@ -176,6 +179,10 @@ RULE_A = {
                              "I, in communion when he wrote them" if div == "xviii" else "")
                           + f" ({R1_CHRYSOSTOM})."}
        for div in _NPNF109_WORKS},
+    "church-fathers/npnf110/iii": {
+        **_DOCTOR_RULE_A,
+        "decision_basis": "John Chrysostom is a Doctor of the Church: limit 2 passes his "
+                          f"works whatever their date ({R1_CHRYSOSTOM_110})."},
     **{f"church-fathers/npnf210/{div}": _DOCTOR_210
        for div in ("iv.i", "iv.ii", "iv.iii", "iv.iv", "iv.v", "iv.vi", "iv.vii", "iv.viii",
                    "v")},
@@ -540,6 +547,8 @@ def lifted(before: registry.WorkRegistry, staged: registry.WorkRegistry,
                                  staged.kept_text, held_texts=staged.held_texts)
 
 
+# A work's translator where the volume's row names several (its title page).
+TRANSLATORS = {"npnf110.xml#iii": "George Prevost; revised by M. B. Riddle"}
 # Works first published after the volume row's year: Parker's part 2, the Hierarchies (1899).
 FIRST_PUBLISHED = {"dionysius-works.xml#iii.ii": 1899, "dionysius-works.xml#iii.iii": 1899}
 
@@ -557,6 +566,8 @@ def rights_rows(documents) -> list[dict]:
         source = d.metadata["source_key"].rsplit("/", 1)[-1]
         if source in FIRST_PUBLISHED:
             built["first_published"] = FIRST_PUBLISHED[source]
+        if source in TRANSLATORS:
+            built["translator"] = TRANSLATORS[source]
         mine = next((r for r in rows if r["source_path"] == path and r["document_id"] == d.id),
                     None)
         if mine is not None:

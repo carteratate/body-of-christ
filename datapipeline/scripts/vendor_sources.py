@@ -78,6 +78,8 @@ CHURCH_FATHERS = [
      "file": "npnf109.xml",
      "title": "NPNF1-09: Chrysostom, On the Priesthood, Ascetic Treatises, Select Homilies "
               "and Letters, Homilies on the Statues"},
+    {"url": "https://ccel.org/ccel/s/schaff/npnf110.xml",
+     "file": "npnf110.xml", "title": "NPNF1-10: Chrysostom, Homilies on the Gospel of Saint Matthew"},
     {"url": "https://ccel.org/ccel/s/schaff/npnf210.xml",
      "file": "npnf210.xml", "title": "NPNF2-10: Ambrose, Select Works and Letters"},
     {"url": "https://ccel.org/ccel/s/schaff/npnf212.xml",

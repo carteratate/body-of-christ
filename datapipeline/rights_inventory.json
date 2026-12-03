@@ -3164,13 +3164,13 @@
   "planned_for": null
  },
  {
-  "work": "Chrysostom: Homilies on Matthew (NPNF1-10)",
+  "work": "Homilies on the Gospel of Saint Matthew",
   "author": "John Chrysostom",
   "collection": "church-fathers",
   "source_path": "church-fathers/npnf110.xml",
-  "document_id": null,
+  "document_id": "e021db8b-91c1-5606-b4c5-b86d0041da30",
   "edition": "NPNF 1st series vol. 10 (New York: Christian Literature Company, 1888; scan read: Scribner reissue, 1908)",
-  "translator": "several (named in the volume)",
+  "translator": "George Prevost; revised by M. B. Riddle",
   "first_published": 1888,
   "source_url": "https://ccel.org/ccel/s/schaff/npnf110.xml",
   "status": "pd-us-pre-1931",
@@ -3179,7 +3179,7 @@
   "credit_line": "Sourced via CCEL.org",
   "checked_by": null,
   "checked_on": null,
-  "planned_for": "5.6a"
+  "planned_for": null
  },
  {
   "work": "Chrysostom: Homilies on Acts and Romans (NPNF1-11)",

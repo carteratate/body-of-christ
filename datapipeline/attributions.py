@@ -379,6 +379,11 @@ for _div in ("iv", "v", "vi", "vii", "viii", "ix", "x", "xi", "xii", "xiii", "xi
     DOCUMENTS[f"church-fathers/npnf109/{_div}"] = {"certainty": "genuine",
                                                    "basis": R1_CHRYSOSTOM}
 
+# NPNF1-10 (5.6a, #205): the ninety homilies on Matthew, which Quasten (Spanish II, p. 485)
+# dates to Antioch, most probably 390, and doubts nowhere.
+DOCUMENTS["church-fathers/npnf110/iii"] = {
+    "certainty": "genuine", "basis": f"{R1}, 5.6a addendum (Chrysostom, NPNF1-10)"}
+
 # ---------------------------------------------------------- 5.6a: Leo and Gregory the Great
 
 # NPNF2-12 and NPNF2-13 (5.6a, #205). Both are Doctors. The letters to them that their

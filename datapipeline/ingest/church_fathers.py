@@ -225,6 +225,15 @@ NPNF_WORKS = {
             ("xvii", "Letters to Olympias"),
             ("xviii", "Correspondence with Innocent, Bishop of Rome"),
             ("xix", "The Homilies on the Statues to the People of Antioch"))),
+    # NPNF1-10: the ninety homilies on Matthew in one div, each homily a work. The Oxford
+    # edition's title page, Marriott's preface to it and Riddle's introductory essay are
+    # not read.
+    # CCEL's transcription lacks Homilies LIII, LIV, LVIII and LXXIX, and numbers its divs
+    # as if it did not; the printed number lines are read.
+    "npnf110.xml": (
+        NpnfWork("iii", "John Chrysostom", "Homilies on the Gospel of Saint Matthew",
+                 skip=frozenset({"iii.i", "iii.ii", "iii.iii"}), style="homilies", works=True),
+    ),
 }
 # A letter part of which is another writer's, cut into a work of its own at the paragraph
 # that opens that part, by (file, letter div): (first paragraph id, the part's label).
@@ -1269,10 +1278,51 @@ def _chrysostom_head(filename, elem, parent_map=None) -> _Head:
     return _Head(number, title, lines, notes)
 
 
+# NPNF1-10 on (Chrysostom's exegetical homilies): over each homily the series' running
+# title (on the first), the printed number line ("Homily II."), the reference (c47, "Matt.
+# I. 1.") and the Gospel text the homily expounds (c48, c53, c58, c59). The number and
+# reference make the label; the Gospel text is the homily's own reading, kept as an
+# epigraph, as Cyril's lectures keep theirs.
+_HOMILY_NUMBER = re.compile(r"^Homily ([IVXLC]+)\.?$")
+_HOMILY_REFERENCE_CLASSES = frozenset({"c47"})
+_HOMILY_READING_CLASSES = frozenset({"c48", "c53", "c58", "c59"})
+_HOMILY_BODY_CLASSES = frozenset({"c12", "c13"})
+
+
+def _homily_head(filename, elem, parent_map=None) -> _Head:
+    blocks = [b for b in direct_blocks(elem) if _text(b)]
+    start = next((k for k, b in enumerate(blocks) if b.get("class") in _HOMILY_BODY_CLASSES),
+                 None)
+    if start is None:
+        raise ValueError(f"{elem.get('id')}: no text")
+    number, reference, lines, readings = None, "", [], []
+    for b in blocks[:start]:
+        m = _HOMILY_NUMBER.match(_text(b))
+        if m:
+            number = f"Homily {m.group(1)}"
+            lines.append(b)
+        elif b.get("class") in _HOMILY_REFERENCE_CLASSES:
+            reference = _text(b).rstrip(" .")
+            lines.append(b)
+        elif b.get("class") in _HOMILY_READING_CLASSES:
+            readings.append(b)
+        else:
+            lines.append(b)          # the series' running title, over the first homily
+    if number is None:
+        raise ValueError(f"{elem.get('id')}: no number line")
+    # A homily printed without its reference line (LXXIV) takes the div's ("Matthew
+    # XXIII. 29, 30."), in the printed form.
+    title = _attr_title(elem)
+    if not reference and title.startswith("Matthew "):
+        reference = "Matt. " + title[len("Matthew "):]
+    return _Head(number, reference, lines, epigraphs=readings)
+
+
 _HEADS = {"basil": _basil_head, "lectures": _lecture_head, "orations": _oration_head,
           "letters207": _letter207_head, "ambrose": _ambrose_head, "leo": _leo_head,
           "pastoral": _pastoral_head, "register": _register_head,
-          "chrysostom": _chrysostom_head, "dionysius": _dionysius_head}
+          "chrysostom": _chrysostom_head, "dionysius": _dionysius_head,
+          "homilies": _homily_head}
 
 
 def _letter_part(filename, letter, parent_map):
@@ -1358,7 +1408,43 @@ def _npnf_document(filename, w: NpnfWork, work, parent_map):
 _NPNF_CARRIED = {"npnf109.xml": (("viii.ii-p4", "viii.iii"),)}
 
 
+# Volumes whose transcription dropped the space a footnote stood before ("require<note>…
+# </note>the aid", "redemption,”<note>…</note>and adoption"): NPNF1-10, in about 1,400
+# places.
+_SPACED_NOTES = frozenset({"npnf110.xml"})
+# A space goes back between a word, a closing quotation mark or parenthesis, or clause
+# punctuation before the note and a word, an opening quotation mark or a parenthesis after
+# it; a note before a closing mark (")", "”", ";", a dash) stays against it, as printed.
+_NOTE_BEFORE = ",;:.?!)\u201d\u2019"
+_NOTE_AFTER = "\u201c\u2018("
+
+
+def space_notes(filename, root) -> None:
+    """Put back the space a footnote stands in for where a volume's transcription lost it
+    (`_NOTE_BEFORE`, `_NOTE_AFTER`), so stripping the note does not run the words
+    together. Only for `_SPACED_NOTES`."""
+    if filename not in _SPACED_NOTES:
+        return
+    for parent in root.iter():
+        children = list(parent)
+        before = parent.text or ""
+        for k, child in enumerate(children):
+            if child.tag == "note":
+                # The text on either side, inside a neighbouring element if need be
+                # ("…and gave</i><note>…</note><i>it to the disciples").
+                after = child.tail or ("".join(children[k + 1].itertext())
+                                       if k + 1 < len(children) else "")
+                last, first = before[-1:], after[:1]
+                if ((last.isalpha() or (last and last in _NOTE_BEFORE))
+                        and (first.isalpha() or (first and first in _NOTE_AFTER))):
+                    child.tail = " " + (child.tail or "")
+                before = child.tail or before
+            else:
+                before = child.tail or "".join(child.itertext()) or before
+
+
 def _npnf_documents(filename, root, parent_map) -> list[Document]:
+    space_notes(filename, root)
     divs = {e.get("id"): e for e in root.iter() if e.get("id")}
     for block, chapter in _NPNF_CARRIED.get(filename, ()):
         parent = parent_map[divs[block]]
