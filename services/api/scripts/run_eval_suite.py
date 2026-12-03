@@ -394,6 +394,9 @@ def _artifact_fingerprint(pipelines: list[str], quota: int) -> dict:
             "retrieval_k_max": settings.retrieval_k_max,
             # The default every pipeline that does not pin `rrf_k` merges with.
             "rrf_k": settings.rrf_k,
+            # The quantized-search defaults every pipeline that does not pin its own uses.
+            "qdrant_oversampling": settings.qdrant_oversampling,
+            "qdrant_rescore": settings.qdrant_rescore,
         },
     }
 

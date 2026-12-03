@@ -186,6 +186,8 @@ async def test_keyword_search_reads_only_the_ticked_works(cluster, mode):
         await pool.close()
 
 
+# Local mode searches exactly and says so when handed search params.
+@pytest.mark.filterwarnings("ignore:Local mode performs exact")
 async def test_vector_search_reads_only_the_ticked_works(monkeypatch):
     client = AsyncQdrantClient(location=":memory:")
     await client.create_collection("chunks", vectors_config=VectorParams(

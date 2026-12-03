@@ -307,11 +307,18 @@ Migrations 0001–0034, 0036–0038 and 0040–0049 are committed (0044 and 0045
 
 `chunks.content_embedding` and `chunks.annotation_embedding` exist but are **unused** —
 NULL in every row, and no pgvector operator (`<=>`, `<->`, `<#>`) appears anywhere in the
-repo. Qdrant owns all vector search. Production holds two Qdrant collections: `chunks-republish-2026-10`, which is live, and `chunks`,
-the pre-republish corpus, kept for rollback until 4.1b step 13 deletes it. The
+repo. Qdrant owns all vector search. Production holds one passage collection per publish,
+`chunks-<release>`: the live one, plus the previous one until its publish's rollback
+window closes and `drop-old-collection` deletes it. The
 V5 `facets` and `questions` collections exist only if a V5 `embed` run creates them.
+The cluster is Qdrant Cloud's free tier (1 GB RAM, 4 GB disk), and a publish holds two
+passage collections at once, so collections a stage creates are **int8 scalar-quantized**:
+the int8 copy in RAM, the float32 originals on disk (`datapipeline/qdrant_schema.py`; §5
+for the search side). Collections created before that change keep float32 in RAM until a
+publish replaces them.
 The API reads the collection or alias `QDRANT_READ_COLLECTION` names (default `chunks`;
-production reads the alias `chunks_live` since 10 Nov 2026, which targets `chunks-republish-2026-10` since the Phase 4 cutover on 20 Nov 2026; a 2.2w publish switches it), and
+production reads the alias `chunks_live` since 10 Nov 2026; a 2.2w publish switches it to
+its own collection), and
 `/health/search` reports it and its target. Production's Qdrant runs in **strict mode**: it
 refuses a filter on a payload field with no index, so the API filters on `searchable`
 only once the read collection has that boolean index (`qdrant_client.searchable_indexed`).
@@ -393,6 +400,16 @@ first, falling back to the most-matched when none reaches half. It was made prod
 without a judged run (Carter, 13 Nov 2026). The mode is part of `shared_runner.py`'s pool
 shape. Keyword search needs only the question, so the runner and the eval capture start it
 as a task before embed and await it where RRF reads it; an earlier failure cancels it.
+
+**Vector search oversamples and rescores** (`retrieve_vector.search_params`). Every Qdrant
+query sends `quantization: {rescore, oversampling}`: HNSW finds `limit × oversampling`
+candidates on the int8 copy and rescoring re-ranks them on the float32 originals.
+Defaults `QDRANT_OVERSAMPLING=4.0` and `QDRANT_RESCORE=true`; `RetrievalConfig.qdrant_oversampling`
+and `qdrant_rescore` pin either per pipeline, like `rrf_k`, and `shared_runner.py`'s pool
+shape includes them. A collection without quantization ignores both. Measured on 29 Nov
+2026 against full precision (67 paid check questions and 30 real queries, 453 searches):
+oversampling 4.0 and 2.0 with rescore both kept every search's exact top 50, while int8
+without rescore kept 99% of each top 10.
 
 **RRF `k` is a per-pipeline axis, not a constant.** It defaults to `settings.rrf_k`
 (env `RRF_K`, 20) and is overridden per pipeline by `RetrievalConfig.rrf_k`, so an eval
