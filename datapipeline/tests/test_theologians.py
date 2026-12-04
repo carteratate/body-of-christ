@@ -1344,10 +1344,9 @@ def test_suso_life_chapters_and_the_chapter_printed_inside_another():
     assert notes == ["John i. 3, 4."]
 
 
-def test_wisdom_parable_is_dated_and_noted_as_hiltons_english():
+def test_wisdom_parable_is_dated_and_credited_as_hiltons_english():
     import json
 
-    import attributions
     import card_notes
     works = json.load(open(os.path.join(os.path.dirname(__file__), "..", "registry",
                                         "works.json"), encoding="utf-8"))
@@ -1355,5 +1354,9 @@ def test_wisdom_parable_is_dated_and_noted_as_hiltons_english():
     parable = next(w for w in entry["works"] if w["work_key"] == "ii.ii")
     assert (parable["author"], parable["year"], parable["date_display"]) == \
         ("Walter Hilton", 1390, "c. 1390")
-    note = attributions.PASSAGE_NOTES[(entry["work_id"], "ii.ii")]
-    assert card_notes.PASSAGE_NOTES[note].kind == "wording"
+    # Its record line names Baker's abridgement, not the book's translation.
+    done = card_notes.apply(_wisdom(), entry)
+    lines = {p.anchor: (p.metadata or {}).get("translator") for p in done.passages}
+    assert {a for a, t in lines.items() if t} == {
+        "ii.ii", "ii.ii/from-p4", "ii.ii/from-p10", "ii.ii/from-p15"}
+    assert lines["ii.ii"] == card_notes.BAKER_ABRIDGEMENT

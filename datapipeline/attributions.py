@@ -440,17 +440,12 @@ WORKS[("church-fathers/dionysius-works/i.iv", "i.iv.xi")] = {
                         "other letters belong to.",
     "basis": f"Catholic Encyclopedia (1909), Dionysius the Pseudo-Areopagite; {R1_DIONYSIUS}"}
 
-PARABLE_NOTE = ("Written in English, not translated: from the Scale of Perfection, in "
-                "Augustine Baker's abridgement.")
-
 # The Creed of Nicaea Letter 125 quotes in Greek is cut under rule E
 # (`ingest.church_fathers.NOT_ENGLISH`).
 _CREED_NOTE = ("The Creed of Nicaea, which this letter quotes in full, is omitted: the "
                "translator left it in Greek.")
 
 PASSAGE_NOTES: dict[tuple[str, str], str] = {
-    # 5.6b: the Parable of the Pilgrim stands in a translated book but is not translated.
-    ("medieval/theologians-suso-wisdom", "ii.ii"): PARABLE_NOTE,
     **{("church-fathers/apostolic-fathers/iii.ii", key):
        "Chapters 11 and 12 are a later addition by another hand."
        for key in ("iii.ii.xi", "iii.ii.xii")},

@@ -125,11 +125,6 @@ PASSAGE_NOTES: dict[str, Note | None] = {
        for n in (29, 30)},
     "This canon is a later addition.": caution(
         "authorship", "This canon is a later addition."),
-    # 5.6b: Suso's Little Book sets Hilton's English before its translated text.
-    "Written in English, not translated: from the Scale of Perfection, in Augustine "
-    "Baker's abridgement.": caution(
-        "wording", "Written in English, not translated: from the Scale of Perfection, in "
-                   "Augustine Baker's abridgement."),
     PARTIAL.text: PARTIAL,
     "This printing cuts the paragraph short with “&c.”": caution(
         "incomplete", "This printing cuts the paragraph short with “&c.”"),
@@ -453,7 +448,7 @@ SCAN_TRANSLATORS = {
     # Stromata III, which ANF left in Latin (#399).
     "alexandrianchris012826mbp": "Translated by Henry Chadwick (1954)",
 }
-TRANSLATOR_COLLECTIONS = ("councils", "church-fathers")
+TRANSLATOR_COLLECTIONS = ("councils", "church-fathers", "medieval")
 # Passages NPNF2-08 gives wholly or partly in Newman's translation (The Church of the
 # Fathers, 1840), as its notes say, by (document ID, passage anchor): each names both
 # translators (rule 3). 5.6a, Basil's Letters 2 (to paragraph 18, where "his translation
@@ -467,6 +462,12 @@ PASSAGE_TRANSLATORS = {
                    "ix.cxxxvii", "ix.cxxxix", "ix.cciv", "ix.cciv/from-p7", "ix.ccv",
                    "ix.ccv/from-p14", "ix.ccv/from-p23", "ix.ccv/from-p26",
                    "ix.ccv/from-p27")}
+# 5.6b: Walter Hilton's "Parable of the Pilgrim", which Suso's Little Book sets before its
+# translated text, is English, as Augustine Baker abridged the Scale it comes from.
+BAKER_ABRIDGEMENT = "In Augustine Baker's abridgement; written in English"
+PASSAGE_TRANSLATORS.update({
+    ("503351b0-1367-51e9-b67d-b0f0a9b7f5e7", anchor): BAKER_ABRIDGEMENT
+    for anchor in ("ii.ii", "ii.ii/from-p4", "ii.ii/from-p10", "ii.ii/from-p15")})
 
 
 # --------------------------------------------------------------------------- translator
