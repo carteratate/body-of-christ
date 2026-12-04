@@ -123,6 +123,11 @@ FOUNDATIONS = T.WORKS[1]
     ("later on;f but", "later on; but"),
     ("one forthwith;> then", "one forthwith; then"),
     ("came thither* a father", "came thither a father"),
+    ("a nobleman from Alba,' who had", "a nobleman from Alba, who had"),
+    ("to the saying,' \" For want", "to the saying, \" For want"),
+    ("he said, 'I am here, my child,' and went", "he said, 'I am here, my child,' and went"),
+    ('he said, "Go to the house,\' and', 'he said, "Go to the house,\' and'),
+    ("the sisters' house, as I said,' and", "the sisters' house, as I said, and"),
 ])
 def test_lewiss_note_marks_come_off(ocr, clean):
     assert T.strip_marks(ocr) == clean
@@ -142,12 +147,12 @@ SMALL_F = T.Work("f", "scan", "work", "Foundations", 1573, "other", 2, "source",
 def test_the_foundations_reader():
     chapters = T.foundations_chapters(SMALL_F, _text(
         "BOOK\n\nOF\n\nTHE FOUNDATIONS OF S. TERESA.\n\nWRITTEN BY HERSELF.\n\nPROLOGUE.\n\n1. Experience.",
-        "CHAPTER I.\n\nJESUS.\n\nHOW THIS FOUNDATION WAS MADE.\n\n1. It was not able to con-",
+        "CHAPTER I.\n\nIHS.\n\nJESUS.\n\nHOW THIS FOUNDATION WAS MADE.\n\n1. It was not able to con-",
         "trol it.\n\nCHAPTER II.\n\nOF AVILA.\n\n1. Text.\n\nEND OF THE BOOK OF THE FOUNDATIONS.",
         continues=(3,)))
     assert [(c.key, c.label, c.paragraphs) for c in chapters] == [
         ("prologue", "Prologue", ["1. Experience."]),
-        ("chapter-1", "Chapter I. How This Foundation Was Made", ["Jesus.", "1. It was not able to control it."]),
+        ("chapter-1", "Chapter I. How This Foundation Was Made", ["IHS.", "Jesus.", "1. It was not able to control it."]),
         ("chapter-2", "Chapter II. Of Avila", ["1. Text."])]
 
 

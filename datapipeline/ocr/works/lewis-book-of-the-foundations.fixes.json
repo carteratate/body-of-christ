@@ -4807,8 +4807,8 @@
  {
   "passage": "0193",
   "find": "THE MONASTERY OF 8. JOSEPH, SEGOVIA, 1574. FOUNDED\n\nON THE FEAST OF 8. JOSEPH, 1574. there one day",
-  "replace": "THE MONASTERY OF S. JOSEPH, SEGOVIA, 1574. FOUNDED ON THE FEAST OF S. JOSEPH, 1574.\n\n1. I have already said that after founding the monasteries in Salamanca and in Alba, but before the nuns of Salamanca were settled in a house of their own, I was sent by the father-general, Fra Pedro Fernandez, then apostolic commissary, to the monastery of the Incarnation in Avila for three years, and that he, seeing the distressed state of the hoeue in Salamanca, sent me back to remove the nuns into a house of their own. I was in prayer there one day",
-  "why": "p. 139/140: the chapter title split in two and \"8\" for \"S\"; the first nine lines of paragraph 1 (all of p. 139 below the title) were lost; restored from the page (\"hoeue\" is the print's own misprint)."
+  "replace": "THE MONASTERY OF S. JOSEPH, SEGOVIA, 1574. FOUNDED ON THE FEAST OF S. JOSEPH, 1574.\n\n1. I have already said that after founding the monasteries in Salamanca and in Alba, but before the nuns of Salamanca were settled in a house of their own, I was sent by the father-general, Fra Pedro Fernandez, then apostolic commissary, to the monastery of the Incarnation in Avila for three years, and that he, seeing the distressed state of the hosue in Salamanca, sent me back to remove the nuns into a house of their own. I was in prayer there one day",
+  "why": "p. 139/140: the chapter title split in two and \"8\" for \"S\"; the first nine lines of paragraph 1 (all of p. 139 below the title) were lost; restored from the page (\"hosue\" is the print's own misprint)."
  },
  {
   "passage": "0193",
@@ -10867,5 +10867,17 @@
   "find": "May He be blessed for ever! Amen.",
   "replace": "May He be blessed for ever! Amen.\n\nEND OF THE BOOK OF THE FOUNDATIONS.",
   "why": "p. 285: the closing line 'END OF THE BOOK OF THE FOUNDATIONS.' (set in capitals below the text) is missing; added as its own paragraph. Drop this fix if the edition's end line is not wanted in the text."
+ },
+ {
+  "passage": "0333",
+  "find": "fouodntion",
+  "replace": "foundation",
+  "why": "p. 246: the page prints \"foundation\""
+ },
+ {
+  "passage": "0344",
+  "find": "fbnndation",
+  "replace": "foundation",
+  "why": "p. 255: the page prints \"foundation\""
  }
 ]

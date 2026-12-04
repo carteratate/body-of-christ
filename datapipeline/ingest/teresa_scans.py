@@ -10,7 +10,8 @@ keeps (small figures after a word, "mentioned,1", "heart6") are taken off here
 "CHAPTER N." and its title in capitals, then her numbered paragraphs. Her "JESUS." or
 "IHS." set over a chapter's text stays in it. The title page over the Prologue and the
 "END OF THE BOOK OF THE FOUNDATIONS." line are left out. Lewis's note calls are marks (*,
-†, and the OCR's readings of them), taken off as John of the Cross's are. A word the
+†, and the OCR's readings of them, an apostrophe after a comma among them where no
+quotation is open), taken off as John of the Cross's are. A word the
 printer broke at the foot of a page, across two passages ("con-" / "trol"), is joined.
 
 *The Way of Perfection* (Stanbrook, 2nd ed., 1919) is Teresa's Introduction, then 42
@@ -112,6 +113,16 @@ _MARKS = re.compile(r"\s?[*†‡§¶‖^<>{}|¢]+")
 # A mark the OCR read as "/" swallowed the comma before it ("Friar Dominic/ who").
 _SLASH_CALL = re.compile(r"(?<=[A-Za-z])/(?=\s)")
 _MARK_LETTER = re.compile(r"(?<=[.,;:!?’”'\"])\s?[tf](?=\s|$|—)")
+# A mark the OCR read as an apostrophe after a comma ("from Alba,' who"). One that may
+# close a quotation (one is open before it in the paragraph) stays.
+_COMMA_CALL = re.compile(r"(?<=,)[’'](?=[\s\"”]|$)")
+
+
+def _quoting(before: str) -> bool:
+    doubles = before.count('"') % 2 == 1 or before.count("“") > before.count("”")
+    opened = len(re.findall(r"(?:^|(?<=[\s(—“\"]))[‘']", before))
+    closed = len(re.findall(r"(?<![,])[’'](?=[\s.,;:!?)—”\"]|$)", before))
+    return doubles or opened > closed
 
 
 def _mark(m: re.Match) -> str:
@@ -121,6 +132,7 @@ def _mark(m: re.Match) -> str:
 
 def strip_marks(text: str) -> str:
     text = _SLASH_CALL.sub(",", text)
+    text = _COMMA_CALL.sub(lambda m: m.group() if _quoting(m.string[:m.start()]) else "", text)
     return re.sub(r"[ ]{2,}", " ", _MARK_LETTER.sub("", _MARKS.sub(_mark, text))).strip()
 
 
@@ -167,7 +179,8 @@ class _Chapter:
 
 _FOUNDATIONS_TITLE = frozenset({"BOOK", "OF", "THE FOUNDATIONS OF S. TERESA.", "WRITTEN BY HERSELF."})
 _FOUNDATIONS_END = "END OF THE BOOK OF THE FOUNDATIONS."
-# Teresa's invocations set over a chapter's text: text, in title case.
+# Teresa's invocations set over a chapter's text: text, "JESUS." in title case, the
+# Christogram "IHS." in its capitals.
 _INVOCATIONS = re.compile(r"^(JESUS|IHS)\.\W*$")
 
 
@@ -191,7 +204,8 @@ def foundations_chapters(work: Work, passages: list[dict]) -> list[_Chapter]:
                 out.append(_Chapter(f"chapter-{n}", f"Chapter {_numeral(n)}"))
                 title_next = True
             elif _INVOCATIONS.match(para) and out:
-                out[-1].paragraphs.append(_title(strip_marks(para)))
+                word = strip_marks(para)            # "IHS." keeps its capitals
+                out[-1].paragraphs.append(word if word.startswith("IHS") else _title(word))
             elif title_next:
                 title_next = False
                 title = _title(strip_marks(para)).rstrip(".,")
