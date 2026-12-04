@@ -299,6 +299,9 @@ NPNF2 = "Nicene and Post-Nicene Fathers, Series II"
 # own value is not the one shown.
 TRANSLATION = {
     "church-fathers/apostolic fathers.xml": ANF,
+    # 1 Clement, complete: ANF I's translation, completed and revised by Keith (ANF IX).
+    "church-fathers/anf09.xml": ("A. Roberts and J. Donaldson, completed and revised by "
+                                 "John Keith (1896)"),
     "church-fathers/second-century.xml": ANF,
     "church-fathers/third-century.xml": ANF,
     "church-fathers/third-century-2.xml": ANF,

@@ -2124,6 +2124,596 @@
   "added_by": "1.10b"
  },
  {
+  "document_id": "125d6898-c285-5a8a-b89b-83b88964db1a",
+  "old_passage_id": "b7ab9e08-2378-5460-9e72-61ca8af6bdc7",
+  "old_anchor": "ii.ii.i",
+  "new_passage_id": "380cd9ac-3940-562c-8dd5-cab6b8da8ffc",
+  "new_anchor": "xii.iv.i",
+  "kind": "moved",
+  "reason": "ANF I's text, which breaks off in chapter 57, was replaced by ANF IX's complete one: chapter 1 of the letter",
+  "added_by": "1-clement"
+ },
+ {
+  "document_id": "125d6898-c285-5a8a-b89b-83b88964db1a",
+  "old_passage_id": "6c7dd5d5-3126-5013-be44-b2632cf2b8df",
+  "old_anchor": "ii.ii.ii",
+  "new_passage_id": "090321cb-aea6-53d3-991f-dde332ff95e5",
+  "new_anchor": "xii.iv.ii",
+  "kind": "moved",
+  "reason": "ANF I's text, which breaks off in chapter 57, was replaced by ANF IX's complete one: chapter 2 of the letter",
+  "added_by": "1-clement"
+ },
+ {
+  "document_id": "125d6898-c285-5a8a-b89b-83b88964db1a",
+  "old_passage_id": "d9fedfbd-10db-58a2-bd34-fe03d4010195",
+  "old_anchor": "ii.ii.iii",
+  "new_passage_id": "a4348164-50a4-5e69-a60a-014a3f931087",
+  "new_anchor": "xii.iv.iii",
+  "kind": "moved",
+  "reason": "ANF I's text, which breaks off in chapter 57, was replaced by ANF IX's complete one: chapter 3 of the letter",
+  "added_by": "1-clement"
+ },
+ {
+  "document_id": "125d6898-c285-5a8a-b89b-83b88964db1a",
+  "old_passage_id": "ddcca05d-e85b-582c-9550-f7b0f0cc37fb",
+  "old_anchor": "ii.ii.iv",
+  "new_passage_id": "912e94ab-d4b8-5778-9f74-b1eabd80dc89",
+  "new_anchor": "xii.iv.iv",
+  "kind": "moved",
+  "reason": "ANF I's text, which breaks off in chapter 57, was replaced by ANF IX's complete one: chapter 4 of the letter",
+  "added_by": "1-clement"
+ },
+ {
+  "document_id": "125d6898-c285-5a8a-b89b-83b88964db1a",
+  "old_passage_id": "ca48293b-55a6-5951-801c-ca9d9c7ecc43",
+  "old_anchor": "ii.ii.ix",
+  "new_passage_id": "da05a500-771f-522c-8c1e-f8d65d535a04",
+  "new_anchor": "xii.iv.ix",
+  "kind": "moved",
+  "reason": "ANF I's text, which breaks off in chapter 57, was replaced by ANF IX's complete one: chapter 9 of the letter",
+  "added_by": "1-clement"
+ },
+ {
+  "document_id": "125d6898-c285-5a8a-b89b-83b88964db1a",
+  "old_passage_id": "641601ee-bf71-5a03-8a5a-567b2e574fda",
+  "old_anchor": "ii.ii.l",
+  "new_passage_id": "78685671-6978-5923-bb74-3a3d857651a1",
+  "new_anchor": "xii.iv.l",
+  "kind": "moved",
+  "reason": "ANF I's text, which breaks off in chapter 57, was replaced by ANF IX's complete one: chapter 50 of the letter",
+  "added_by": "1-clement"
+ },
+ {
+  "document_id": "125d6898-c285-5a8a-b89b-83b88964db1a",
+  "old_passage_id": "63bffa6e-b260-5e9f-b398-adb7334049bf",
+  "old_anchor": "ii.ii.li",
+  "new_passage_id": "66a96184-c039-55c6-b45b-fa50ea550516",
+  "new_anchor": "xii.iv.li",
+  "kind": "moved",
+  "reason": "ANF I's text, which breaks off in chapter 57, was replaced by ANF IX's complete one: chapter 51 of the letter",
+  "added_by": "1-clement"
+ },
+ {
+  "document_id": "125d6898-c285-5a8a-b89b-83b88964db1a",
+  "old_passage_id": "a0a7481e-1a35-5378-8f68-93c5df0c384d",
+  "old_anchor": "ii.ii.lii",
+  "new_passage_id": "d2a0c658-b3d2-5c3d-bf9e-b72453884f21",
+  "new_anchor": "xii.iv.lii",
+  "kind": "moved",
+  "reason": "ANF I's text, which breaks off in chapter 57, was replaced by ANF IX's complete one: chapter 52 of the letter",
+  "added_by": "1-clement"
+ },
+ {
+  "document_id": "125d6898-c285-5a8a-b89b-83b88964db1a",
+  "old_passage_id": "ed697088-01cd-52e5-9be3-fcfc34b5cab0",
+  "old_anchor": "ii.ii.liii",
+  "new_passage_id": "64756cce-b71a-580f-8ce9-10307b0780ed",
+  "new_anchor": "xii.iv.liii",
+  "kind": "moved",
+  "reason": "ANF I's text, which breaks off in chapter 57, was replaced by ANF IX's complete one: chapter 53 of the letter",
+  "added_by": "1-clement"
+ },
+ {
+  "document_id": "125d6898-c285-5a8a-b89b-83b88964db1a",
+  "old_passage_id": "92bc328e-b2ea-5e80-893b-b6691581817c",
+  "old_anchor": "ii.ii.liv",
+  "new_passage_id": "40059fe5-992b-5769-999f-e675e4dede46",
+  "new_anchor": "xii.iv.liv",
+  "kind": "moved",
+  "reason": "ANF I's text, which breaks off in chapter 57, was replaced by ANF IX's complete one: chapter 54 of the letter",
+  "added_by": "1-clement"
+ },
+ {
+  "document_id": "125d6898-c285-5a8a-b89b-83b88964db1a",
+  "old_passage_id": "28d9d385-7958-5c3f-8c0a-902eca4a0ffb",
+  "old_anchor": "ii.ii.lix",
+  "new_passage_id": "cf432675-4095-553c-af12-4b9a412bbfc2",
+  "new_anchor": "xii.iv.lxv",
+  "kind": "moved",
+  "reason": "ANF I's text, which breaks off in chapter 57, was replaced by ANF IX's complete one: chapter 65 of the letter, which ANF I numbered LIX",
+  "added_by": "1-clement"
+ },
+ {
+  "document_id": "125d6898-c285-5a8a-b89b-83b88964db1a",
+  "old_passage_id": "582b5f12-03c2-5ce6-988d-c4e861b2e9ae",
+  "old_anchor": "ii.ii.lv",
+  "new_passage_id": "9cd6af03-e690-5b4a-a9aa-922a0542215b",
+  "new_anchor": "xii.iv.lv",
+  "kind": "moved",
+  "reason": "ANF I's text, which breaks off in chapter 57, was replaced by ANF IX's complete one: chapter 55 of the letter",
+  "added_by": "1-clement"
+ },
+ {
+  "document_id": "125d6898-c285-5a8a-b89b-83b88964db1a",
+  "old_passage_id": "b94997e2-2d6b-5f3a-a2bf-b1f5e1a72e9a",
+  "old_anchor": "ii.ii.lvi",
+  "new_passage_id": "ff286811-5b36-5f8c-981a-e7b23462f7c6",
+  "new_anchor": "xii.iv.lvi",
+  "kind": "moved",
+  "reason": "ANF I's text, which breaks off in chapter 57, was replaced by ANF IX's complete one: chapter 56 of the letter",
+  "added_by": "1-clement"
+ },
+ {
+  "document_id": "125d6898-c285-5a8a-b89b-83b88964db1a",
+  "old_passage_id": "00ae1be2-af92-5dd3-992f-fd244bf5dadf",
+  "old_anchor": "ii.ii.lvii",
+  "new_passage_id": "e7f3ec4c-1cf9-54b6-8c5b-8c1c48eaba73",
+  "new_anchor": "xii.iv.lvii",
+  "kind": "moved",
+  "reason": "ANF I's text, which breaks off in chapter 57, was replaced by ANF IX's complete one: chapter 57 of the letter",
+  "added_by": "1-clement"
+ },
+ {
+  "document_id": "125d6898-c285-5a8a-b89b-83b88964db1a",
+  "old_passage_id": "e29a95dc-694f-51e4-a77b-d6ddbd6760c7",
+  "old_anchor": "ii.ii.lviii",
+  "new_passage_id": "1c793a85-2266-5d04-9218-139545ea8e70",
+  "new_anchor": "xii.iv.lxiv",
+  "kind": "moved",
+  "reason": "ANF I's text, which breaks off in chapter 57, was replaced by ANF IX's complete one: chapter 64 of the letter, which ANF I numbered LVIII",
+  "added_by": "1-clement"
+ },
+ {
+  "document_id": "125d6898-c285-5a8a-b89b-83b88964db1a",
+  "old_passage_id": "71795322-40b2-591d-86e8-be26083d6a07",
+  "old_anchor": "ii.ii.v",
+  "new_passage_id": "2dc05a48-8679-5c0b-8574-c1deb3075c68",
+  "new_anchor": "xii.iv.v",
+  "kind": "moved",
+  "reason": "ANF I's text, which breaks off in chapter 57, was replaced by ANF IX's complete one: chapter 5 of the letter",
+  "added_by": "1-clement"
+ },
+ {
+  "document_id": "125d6898-c285-5a8a-b89b-83b88964db1a",
+  "old_passage_id": "feaf1faa-bc96-5c2e-9260-3731ccae6589",
+  "old_anchor": "ii.ii.vi",
+  "new_passage_id": "0ecb8f11-e826-5be9-82ac-0234ad883fc6",
+  "new_anchor": "xii.iv.vi",
+  "kind": "moved",
+  "reason": "ANF I's text, which breaks off in chapter 57, was replaced by ANF IX's complete one: chapter 6 of the letter",
+  "added_by": "1-clement"
+ },
+ {
+  "document_id": "125d6898-c285-5a8a-b89b-83b88964db1a",
+  "old_passage_id": "04e3e09f-511b-5bc7-8329-18732a07f056",
+  "old_anchor": "ii.ii.vii",
+  "new_passage_id": "cccfd15d-b254-52a6-9b18-cf4a8e239b60",
+  "new_anchor": "xii.iv.vii",
+  "kind": "moved",
+  "reason": "ANF I's text, which breaks off in chapter 57, was replaced by ANF IX's complete one: chapter 7 of the letter",
+  "added_by": "1-clement"
+ },
+ {
+  "document_id": "125d6898-c285-5a8a-b89b-83b88964db1a",
+  "old_passage_id": "53c964aa-1624-5e1e-bea0-688051f88bda",
+  "old_anchor": "ii.ii.viii",
+  "new_passage_id": "eba26c25-707a-5115-9582-1e1757bf4bb7",
+  "new_anchor": "xii.iv.viii",
+  "kind": "moved",
+  "reason": "ANF I's text, which breaks off in chapter 57, was replaced by ANF IX's complete one: chapter 8 of the letter",
+  "added_by": "1-clement"
+ },
+ {
+  "document_id": "125d6898-c285-5a8a-b89b-83b88964db1a",
+  "old_passage_id": "b0c1c9b9-fc0c-5f7e-aef1-f438dc4e6b5f",
+  "old_anchor": "ii.ii.x",
+  "new_passage_id": "390f6fd1-d185-5738-8b83-14d28c4b8ea1",
+  "new_anchor": "xii.iv.x",
+  "kind": "moved",
+  "reason": "ANF I's text, which breaks off in chapter 57, was replaced by ANF IX's complete one: chapter 10 of the letter",
+  "added_by": "1-clement"
+ },
+ {
+  "document_id": "125d6898-c285-5a8a-b89b-83b88964db1a",
+  "old_passage_id": "8b9cf435-b510-5efc-86c4-c95dcc1009ce",
+  "old_anchor": "ii.ii.xi",
+  "new_passage_id": "f7478478-e78c-50bf-97ed-a71e0f317163",
+  "new_anchor": "xii.iv.xi",
+  "kind": "moved",
+  "reason": "ANF I's text, which breaks off in chapter 57, was replaced by ANF IX's complete one: chapter 11 of the letter",
+  "added_by": "1-clement"
+ },
+ {
+  "document_id": "125d6898-c285-5a8a-b89b-83b88964db1a",
+  "old_passage_id": "684834ff-eaf0-554c-953c-da89c6a5b51b",
+  "old_anchor": "ii.ii.xii",
+  "new_passage_id": "0946b68b-fc3c-5208-9456-fbdfef4ec19e",
+  "new_anchor": "xii.iv.xii",
+  "kind": "moved",
+  "reason": "ANF I's text, which breaks off in chapter 57, was replaced by ANF IX's complete one: chapter 12 of the letter",
+  "added_by": "1-clement"
+ },
+ {
+  "document_id": "125d6898-c285-5a8a-b89b-83b88964db1a",
+  "old_passage_id": "1ca7c7d6-038f-50c6-81d4-654eebd11cb1",
+  "old_anchor": "ii.ii.xiii",
+  "new_passage_id": "62f5b085-6a1b-571d-a51e-2b7f058634f7",
+  "new_anchor": "xii.iv.xiii",
+  "kind": "moved",
+  "reason": "ANF I's text, which breaks off in chapter 57, was replaced by ANF IX's complete one: chapter 13 of the letter",
+  "added_by": "1-clement"
+ },
+ {
+  "document_id": "125d6898-c285-5a8a-b89b-83b88964db1a",
+  "old_passage_id": "a48df894-7a55-5b76-a74c-0e371d4374d9",
+  "old_anchor": "ii.ii.xiv",
+  "new_passage_id": "95d3d755-7760-5979-abca-c3f00e26eb10",
+  "new_anchor": "xii.iv.xiv",
+  "kind": "moved",
+  "reason": "ANF I's text, which breaks off in chapter 57, was replaced by ANF IX's complete one: chapter 14 of the letter",
+  "added_by": "1-clement"
+ },
+ {
+  "document_id": "125d6898-c285-5a8a-b89b-83b88964db1a",
+  "old_passage_id": "d611b451-9ed1-56a9-9497-c2d590f5d713",
+  "old_anchor": "ii.ii.xix",
+  "new_passage_id": "1e88ab73-ff06-533f-8863-ec398840a94b",
+  "new_anchor": "xii.iv.xix",
+  "kind": "moved",
+  "reason": "ANF I's text, which breaks off in chapter 57, was replaced by ANF IX's complete one: chapter 19 of the letter",
+  "added_by": "1-clement"
+ },
+ {
+  "document_id": "125d6898-c285-5a8a-b89b-83b88964db1a",
+  "old_passage_id": "c2d8a387-8fca-58da-83bb-ea5931e19646",
+  "old_anchor": "ii.ii.xl",
+  "new_passage_id": "f89874f2-ca26-51a2-a393-ee70cb69a1d4",
+  "new_anchor": "xii.iv.xl",
+  "kind": "moved",
+  "reason": "ANF I's text, which breaks off in chapter 57, was replaced by ANF IX's complete one: chapter 40 of the letter",
+  "added_by": "1-clement"
+ },
+ {
+  "document_id": "125d6898-c285-5a8a-b89b-83b88964db1a",
+  "old_passage_id": "84949830-8e5b-55f6-b2ea-e0612e44242d",
+  "old_anchor": "ii.ii.xli",
+  "new_passage_id": "55f515d2-b219-5f9a-b94c-3e03a768cfb5",
+  "new_anchor": "xii.iv.xli",
+  "kind": "moved",
+  "reason": "ANF I's text, which breaks off in chapter 57, was replaced by ANF IX's complete one: chapter 41 of the letter",
+  "added_by": "1-clement"
+ },
+ {
+  "document_id": "125d6898-c285-5a8a-b89b-83b88964db1a",
+  "old_passage_id": "1617afc0-f047-5990-8d12-52763e4f7032",
+  "old_anchor": "ii.ii.xlii",
+  "new_passage_id": "9c53f972-0ec3-5ec7-bde1-6b02dce1b50d",
+  "new_anchor": "xii.iv.xlii",
+  "kind": "moved",
+  "reason": "ANF I's text, which breaks off in chapter 57, was replaced by ANF IX's complete one: chapter 42 of the letter",
+  "added_by": "1-clement"
+ },
+ {
+  "document_id": "125d6898-c285-5a8a-b89b-83b88964db1a",
+  "old_passage_id": "d35933d7-12be-543b-b927-18cda261c94f",
+  "old_anchor": "ii.ii.xliii",
+  "new_passage_id": "79ea61c8-b2be-5660-a20f-01e15e1348c6",
+  "new_anchor": "xii.iv.xliii",
+  "kind": "moved",
+  "reason": "ANF I's text, which breaks off in chapter 57, was replaced by ANF IX's complete one: chapter 43 of the letter",
+  "added_by": "1-clement"
+ },
+ {
+  "document_id": "125d6898-c285-5a8a-b89b-83b88964db1a",
+  "old_passage_id": "98762437-b34a-5467-a64e-9a3ef305940b",
+  "old_anchor": "ii.ii.xliv",
+  "new_passage_id": "7701dc96-4701-58b2-a9bd-d09b9f24dce5",
+  "new_anchor": "xii.iv.xliv",
+  "kind": "moved",
+  "reason": "ANF I's text, which breaks off in chapter 57, was replaced by ANF IX's complete one: chapter 44 of the letter",
+  "added_by": "1-clement"
+ },
+ {
+  "document_id": "125d6898-c285-5a8a-b89b-83b88964db1a",
+  "old_passage_id": "a89347a7-dab9-5b01-b08f-ea02fbfb846e",
+  "old_anchor": "ii.ii.xlix",
+  "new_passage_id": "e0708f5a-a844-55e6-b058-f4392231db86",
+  "new_anchor": "xii.iv.xlix",
+  "kind": "moved",
+  "reason": "ANF I's text, which breaks off in chapter 57, was replaced by ANF IX's complete one: chapter 49 of the letter",
+  "added_by": "1-clement"
+ },
+ {
+  "document_id": "125d6898-c285-5a8a-b89b-83b88964db1a",
+  "old_passage_id": "8f14cb23-082f-5b79-bbd0-853c21fb7fec",
+  "old_anchor": "ii.ii.xlv",
+  "new_passage_id": "280f269d-bf70-56e1-a966-8932df1884cb",
+  "new_anchor": "xii.iv.xlv",
+  "kind": "moved",
+  "reason": "ANF I's text, which breaks off in chapter 57, was replaced by ANF IX's complete one: chapter 45 of the letter",
+  "added_by": "1-clement"
+ },
+ {
+  "document_id": "125d6898-c285-5a8a-b89b-83b88964db1a",
+  "old_passage_id": "c03dcb8d-dfef-510d-ac96-bdda3d776259",
+  "old_anchor": "ii.ii.xlvi",
+  "new_passage_id": "b8cbd9cf-827e-55c0-b205-8f3947a741e5",
+  "new_anchor": "xii.iv.xlvi",
+  "kind": "moved",
+  "reason": "ANF I's text, which breaks off in chapter 57, was replaced by ANF IX's complete one: chapter 46 of the letter",
+  "added_by": "1-clement"
+ },
+ {
+  "document_id": "125d6898-c285-5a8a-b89b-83b88964db1a",
+  "old_passage_id": "f3326746-545b-5478-8833-ff1e0ddd9e8f",
+  "old_anchor": "ii.ii.xlvii",
+  "new_passage_id": "679b5f4f-6875-5925-b961-e91976b38da1",
+  "new_anchor": "xii.iv.xlvii",
+  "kind": "moved",
+  "reason": "ANF I's text, which breaks off in chapter 57, was replaced by ANF IX's complete one: chapter 47 of the letter",
+  "added_by": "1-clement"
+ },
+ {
+  "document_id": "125d6898-c285-5a8a-b89b-83b88964db1a",
+  "old_passage_id": "c08064a5-a8d4-5d25-b41d-692eda78464d",
+  "old_anchor": "ii.ii.xlviii",
+  "new_passage_id": "4a6b0b72-4cb8-5fc6-a516-48b4df6421db",
+  "new_anchor": "xii.iv.xlviii",
+  "kind": "moved",
+  "reason": "ANF I's text, which breaks off in chapter 57, was replaced by ANF IX's complete one: chapter 48 of the letter",
+  "added_by": "1-clement"
+ },
+ {
+  "document_id": "125d6898-c285-5a8a-b89b-83b88964db1a",
+  "old_passage_id": "5e626e3b-6b72-5356-bd3f-63a6e2040342",
+  "old_anchor": "ii.ii.xv",
+  "new_passage_id": "790c1c7e-2eda-5d69-bfe1-0695e1aaf535",
+  "new_anchor": "xii.iv.xv",
+  "kind": "moved",
+  "reason": "ANF I's text, which breaks off in chapter 57, was replaced by ANF IX's complete one: chapter 15 of the letter",
+  "added_by": "1-clement"
+ },
+ {
+  "document_id": "125d6898-c285-5a8a-b89b-83b88964db1a",
+  "old_passage_id": "b86d102a-2053-58c6-b117-47dcd9247ef4",
+  "old_anchor": "ii.ii.xvi",
+  "new_passage_id": "b01bac18-7a73-5f20-8c00-7e0bc311409d",
+  "new_anchor": "xii.iv.xvi",
+  "kind": "moved",
+  "reason": "ANF I's text, which breaks off in chapter 57, was replaced by ANF IX's complete one: chapter 16 of the letter",
+  "added_by": "1-clement"
+ },
+ {
+  "document_id": "125d6898-c285-5a8a-b89b-83b88964db1a",
+  "old_passage_id": "89ff23da-5531-5e78-843e-1403f649aa6b",
+  "old_anchor": "ii.ii.xvii",
+  "new_passage_id": "cb51efdb-f12c-5332-a854-9d5496dd2863",
+  "new_anchor": "xii.iv.xvii",
+  "kind": "moved",
+  "reason": "ANF I's text, which breaks off in chapter 57, was replaced by ANF IX's complete one: chapter 17 of the letter",
+  "added_by": "1-clement"
+ },
+ {
+  "document_id": "125d6898-c285-5a8a-b89b-83b88964db1a",
+  "old_passage_id": "5696f500-7bad-53d4-8bfe-b9b48869d612",
+  "old_anchor": "ii.ii.xviii",
+  "new_passage_id": "cd6d7d3c-ad7a-54b0-854f-487fa91341f4",
+  "new_anchor": "xii.iv.xviii",
+  "kind": "moved",
+  "reason": "ANF I's text, which breaks off in chapter 57, was replaced by ANF IX's complete one: chapter 18 of the letter",
+  "added_by": "1-clement"
+ },
+ {
+  "document_id": "125d6898-c285-5a8a-b89b-83b88964db1a",
+  "old_passage_id": "e1e3ed6d-fb6b-59ab-be7c-475e2219ca9a",
+  "old_anchor": "ii.ii.xx",
+  "new_passage_id": "e71ff40e-823c-5fb5-b93f-0961d8e728a4",
+  "new_anchor": "xii.iv.xx",
+  "kind": "moved",
+  "reason": "ANF I's text, which breaks off in chapter 57, was replaced by ANF IX's complete one: chapter 20 of the letter",
+  "added_by": "1-clement"
+ },
+ {
+  "document_id": "125d6898-c285-5a8a-b89b-83b88964db1a",
+  "old_passage_id": "c620f02f-b8dc-5722-8d5e-6fd31b086beb",
+  "old_anchor": "ii.ii.xxi",
+  "new_passage_id": "f467b9d2-03c7-500b-8cbd-f9115e58afce",
+  "new_anchor": "xii.iv.xxi",
+  "kind": "moved",
+  "reason": "ANF I's text, which breaks off in chapter 57, was replaced by ANF IX's complete one: chapter 21 of the letter",
+  "added_by": "1-clement"
+ },
+ {
+  "document_id": "125d6898-c285-5a8a-b89b-83b88964db1a",
+  "old_passage_id": "65858105-6d85-532c-a073-0b9fed5045c0",
+  "old_anchor": "ii.ii.xxii",
+  "new_passage_id": "8b14820e-e362-5f94-9c1d-882db4001c7f",
+  "new_anchor": "xii.iv.xxii",
+  "kind": "moved",
+  "reason": "ANF I's text, which breaks off in chapter 57, was replaced by ANF IX's complete one: chapter 22 of the letter",
+  "added_by": "1-clement"
+ },
+ {
+  "document_id": "125d6898-c285-5a8a-b89b-83b88964db1a",
+  "old_passage_id": "356fb1a1-ebe6-5ba4-b33b-4b789edf3887",
+  "old_anchor": "ii.ii.xxiii",
+  "new_passage_id": "5f213b79-a5c7-5c74-bf95-1809a9a9d00a",
+  "new_anchor": "xii.iv.xxiii",
+  "kind": "moved",
+  "reason": "ANF I's text, which breaks off in chapter 57, was replaced by ANF IX's complete one: chapter 23 of the letter",
+  "added_by": "1-clement"
+ },
+ {
+  "document_id": "125d6898-c285-5a8a-b89b-83b88964db1a",
+  "old_passage_id": "8be5b158-fc06-56f9-b860-827f52fc576e",
+  "old_anchor": "ii.ii.xxiv",
+  "new_passage_id": "2e517378-66ff-5628-891a-dcb149270199",
+  "new_anchor": "xii.iv.xxiv",
+  "kind": "moved",
+  "reason": "ANF I's text, which breaks off in chapter 57, was replaced by ANF IX's complete one: chapter 24 of the letter",
+  "added_by": "1-clement"
+ },
+ {
+  "document_id": "125d6898-c285-5a8a-b89b-83b88964db1a",
+  "old_passage_id": "0f3b768d-2d02-51e2-8d3f-b6fd89b67cf2",
+  "old_anchor": "ii.ii.xxix",
+  "new_passage_id": "0148e831-3a0e-5d42-b6f7-48b819feb3c8",
+  "new_anchor": "xii.iv.xxix",
+  "kind": "moved",
+  "reason": "ANF I's text, which breaks off in chapter 57, was replaced by ANF IX's complete one: chapter 29 of the letter",
+  "added_by": "1-clement"
+ },
+ {
+  "document_id": "125d6898-c285-5a8a-b89b-83b88964db1a",
+  "old_passage_id": "e41cf5a7-e33c-5013-8dcf-662958ae9f74",
+  "old_anchor": "ii.ii.xxv",
+  "new_passage_id": "a70890a0-98a3-51fb-9e8d-376821253504",
+  "new_anchor": "xii.iv.xxv",
+  "kind": "moved",
+  "reason": "ANF I's text, which breaks off in chapter 57, was replaced by ANF IX's complete one: chapter 25 of the letter",
+  "added_by": "1-clement"
+ },
+ {
+  "document_id": "125d6898-c285-5a8a-b89b-83b88964db1a",
+  "old_passage_id": "2cb88133-6c86-59e3-928f-5c624362759f",
+  "old_anchor": "ii.ii.xxvi",
+  "new_passage_id": "d9dc257a-42c8-52cd-a8de-72b28b820c89",
+  "new_anchor": "xii.iv.xxvi",
+  "kind": "moved",
+  "reason": "ANF I's text, which breaks off in chapter 57, was replaced by ANF IX's complete one: chapter 26 of the letter",
+  "added_by": "1-clement"
+ },
+ {
+  "document_id": "125d6898-c285-5a8a-b89b-83b88964db1a",
+  "old_passage_id": "542a1240-c551-54b2-a2a3-982914238a27",
+  "old_anchor": "ii.ii.xxvii",
+  "new_passage_id": "38ee685d-df28-5ae7-8ea0-6edb72e5c889",
+  "new_anchor": "xii.iv.xxvii",
+  "kind": "moved",
+  "reason": "ANF I's text, which breaks off in chapter 57, was replaced by ANF IX's complete one: chapter 27 of the letter",
+  "added_by": "1-clement"
+ },
+ {
+  "document_id": "125d6898-c285-5a8a-b89b-83b88964db1a",
+  "old_passage_id": "9fd40c3e-87cc-5484-942b-8e7a4a8af3ed",
+  "old_anchor": "ii.ii.xxviii",
+  "new_passage_id": "28ca4d0e-fda9-5079-a84e-22ee4f4f3373",
+  "new_anchor": "xii.iv.xxviii",
+  "kind": "moved",
+  "reason": "ANF I's text, which breaks off in chapter 57, was replaced by ANF IX's complete one: chapter 28 of the letter",
+  "added_by": "1-clement"
+ },
+ {
+  "document_id": "125d6898-c285-5a8a-b89b-83b88964db1a",
+  "old_passage_id": "05010407-cb60-5bf1-abf1-693803e44707",
+  "old_anchor": "ii.ii.xxx",
+  "new_passage_id": "5ff550e4-9abb-5514-8ced-4fd95742a053",
+  "new_anchor": "xii.iv.xxx",
+  "kind": "moved",
+  "reason": "ANF I's text, which breaks off in chapter 57, was replaced by ANF IX's complete one: chapter 30 of the letter",
+  "added_by": "1-clement"
+ },
+ {
+  "document_id": "125d6898-c285-5a8a-b89b-83b88964db1a",
+  "old_passage_id": "06577675-fff9-59fd-92a3-dd42791dee5e",
+  "old_anchor": "ii.ii.xxxi",
+  "new_passage_id": "5b0e5a9e-308d-5491-9ada-7c63b212d381",
+  "new_anchor": "xii.iv.xxxi",
+  "kind": "moved",
+  "reason": "ANF I's text, which breaks off in chapter 57, was replaced by ANF IX's complete one: chapter 31 of the letter",
+  "added_by": "1-clement"
+ },
+ {
+  "document_id": "125d6898-c285-5a8a-b89b-83b88964db1a",
+  "old_passage_id": "35121d5f-f951-5954-b29c-165de12a1244",
+  "old_anchor": "ii.ii.xxxii",
+  "new_passage_id": "cce6aeff-cce4-5b07-a19a-7d3146e9b22e",
+  "new_anchor": "xii.iv.xxxii",
+  "kind": "moved",
+  "reason": "ANF I's text, which breaks off in chapter 57, was replaced by ANF IX's complete one: chapter 32 of the letter",
+  "added_by": "1-clement"
+ },
+ {
+  "document_id": "125d6898-c285-5a8a-b89b-83b88964db1a",
+  "old_passage_id": "b080ca20-c2ec-562c-9a5d-ccd5b63ca9dd",
+  "old_anchor": "ii.ii.xxxiii",
+  "new_passage_id": "57c4e74f-6379-5740-885f-5eadb0f04c99",
+  "new_anchor": "xii.iv.xxxiii",
+  "kind": "moved",
+  "reason": "ANF I's text, which breaks off in chapter 57, was replaced by ANF IX's complete one: chapter 33 of the letter",
+  "added_by": "1-clement"
+ },
+ {
+  "document_id": "125d6898-c285-5a8a-b89b-83b88964db1a",
+  "old_passage_id": "d0bf9fda-87a2-5124-8613-712078556095",
+  "old_anchor": "ii.ii.xxxiv",
+  "new_passage_id": "90fc21e3-6f81-5384-b4e4-b30e7def7b7a",
+  "new_anchor": "xii.iv.xxxiv",
+  "kind": "moved",
+  "reason": "ANF I's text, which breaks off in chapter 57, was replaced by ANF IX's complete one: chapter 34 of the letter",
+  "added_by": "1-clement"
+ },
+ {
+  "document_id": "125d6898-c285-5a8a-b89b-83b88964db1a",
+  "old_passage_id": "9dbc2975-3b2e-572e-80ac-894cb1954ac0",
+  "old_anchor": "ii.ii.xxxix",
+  "new_passage_id": "a868d93c-ca23-5e30-99c0-b10d4b850a4c",
+  "new_anchor": "xii.iv.xxxix",
+  "kind": "moved",
+  "reason": "ANF I's text, which breaks off in chapter 57, was replaced by ANF IX's complete one: chapter 39 of the letter",
+  "added_by": "1-clement"
+ },
+ {
+  "document_id": "125d6898-c285-5a8a-b89b-83b88964db1a",
+  "old_passage_id": "b93fab2a-586f-5958-be97-fe6d3edcbeed",
+  "old_anchor": "ii.ii.xxxv",
+  "new_passage_id": "7b5198ef-ff75-5565-9298-183c566c93d7",
+  "new_anchor": "xii.iv.xxxv",
+  "kind": "moved",
+  "reason": "ANF I's text, which breaks off in chapter 57, was replaced by ANF IX's complete one: chapter 35 of the letter",
+  "added_by": "1-clement"
+ },
+ {
+  "document_id": "125d6898-c285-5a8a-b89b-83b88964db1a",
+  "old_passage_id": "34c08647-515e-514f-9983-921ea08f0278",
+  "old_anchor": "ii.ii.xxxvi",
+  "new_passage_id": "1094bb5f-d59b-52b0-bd39-4e2c2b150651",
+  "new_anchor": "xii.iv.xxxvi",
+  "kind": "moved",
+  "reason": "ANF I's text, which breaks off in chapter 57, was replaced by ANF IX's complete one: chapter 36 of the letter",
+  "added_by": "1-clement"
+ },
+ {
+  "document_id": "125d6898-c285-5a8a-b89b-83b88964db1a",
+  "old_passage_id": "2165a3cf-e9fd-5b2c-8865-e5643c115e77",
+  "old_anchor": "ii.ii.xxxvii",
+  "new_passage_id": "3bd276b0-9e3b-5469-909a-343945ae6a11",
+  "new_anchor": "xii.iv.xxxvii",
+  "kind": "moved",
+  "reason": "ANF I's text, which breaks off in chapter 57, was replaced by ANF IX's complete one: chapter 37 of the letter",
+  "added_by": "1-clement"
+ },
+ {
+  "document_id": "125d6898-c285-5a8a-b89b-83b88964db1a",
+  "old_passage_id": "b672ae5a-a327-5d7d-a505-b5a2e08b8fa3",
+  "old_anchor": "ii.ii.xxxviii",
+  "new_passage_id": "9ae833ba-c7f7-5fa1-b10c-de893cdd278c",
+  "new_anchor": "xii.iv.xxxviii",
+  "kind": "moved",
+  "reason": "ANF I's text, which breaks off in chapter 57, was replaced by ANF IX's complete one: chapter 38 of the letter",
+  "added_by": "1-clement"
+ },
+ {
   "document_id": "12ffdbe3-6498-55b7-bef6-afbf368461ea",
   "old_passage_id": "55594891-5164-5b54-aec8-8ad0e9aa89a4",
   "old_anchor": "psalms/105/1/from-105-28-2",

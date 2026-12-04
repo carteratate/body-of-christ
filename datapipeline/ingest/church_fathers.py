@@ -53,6 +53,21 @@ _WORK_PER_DIV2 = frozenset({"on-the-holy-trinity.xml"})
 # the volume (Against the Heathen, the anti-Arian works) is 5.6a's. The registry keeps the
 # work's document ID. `checks.source_text.VOLUME_SCOPE` names the same divs.
 VOLUME_WORKS = {"npnf204.xml": {"vii.ii": "Athanasius"}}
+
+# ------------------------------------------------------------------ 1 Clement, complete
+
+# A work an ANF volume prints again in a fuller text, which replaces the earlier volume's,
+# by (file, div): the work it replaces, as (file, div), the author and the title the
+# registry keeps. ANF I's 1 Clement (Roberts and Donaldson, from the Alexandrian
+# manuscript) breaks off in chapter 57 and numbers the letter's last two chapters LVIII and
+# LIX; ANF IX reprints the translation completed and revised by John Keith from the
+# manuscript Bryennios found, chapters I to LXV (Carter, 4 Dec 2026). The document keeps
+# its ID; its old passages redirect (`scripts/clement_registry.py`).
+REPLACING_WORKS = {
+    ("anf09.xml", "xii.iv"): (("apostolic fathers.xml", "ii.ii"), "Clement of Rome",
+                              "First Epistle to the Corinthians"),
+}
+_REPLACED_WORKS = frozenset(old for old, _, _ in REPLACING_WORKS.values())
 # "§1. " at the head of a section: before Robertson's italic analytical heading, or, in §5,
 # which prints none, before the author's text.
 _SECTION_NUMBER = re.compile(r"^\s*§\s*(\d+)\.\s*")
@@ -671,6 +686,8 @@ def _keeper(key):
 def _anf_document(filename, father, work, parent_map, d1):
     """One ANF work's document, or None when it is an editor's or holds no text."""
     key = (filename, work.get("id"))
+    if key in _REPLACED_WORKS:
+        return None                      # built from the volume that replaces it
     editor = _FathersEditor(filename, _source_key(filename, work), parent_map,
                             keep=_keeper(key))
     if editor.skip(work):
@@ -680,6 +697,15 @@ def _anf_document(filename, father, work, parent_map, d1):
     title = _TITLE_FIX.get(key) or _work_title(work) or father
     if key in _RECENSIONS:
         title = title.removesuffix(_RECENSION_SUFFIX)
+    chapters, works = _anf_chapters(filename, work, parent_map, editor)
+    return _make_doc(filename, author, title, chapters, work=work, editor=editor,
+                     works=works)
+
+
+def _replacing_document(filename, work, author, title, parent_map):
+    """A `REPLACING_WORKS` work's document, read as an ANF work."""
+    editor = _FathersEditor(filename, _source_key(filename, work), parent_map,
+                            keep=_keeper((filename, work.get("id"))))
     chapters, works = _anf_chapters(filename, work, parent_map, editor)
     return _make_doc(filename, author, title, chapters, work=work, editor=editor,
                      works=works)
@@ -1536,6 +1562,13 @@ def build_documents(path: str) -> list[Document]:
 
     if filename in VOLUME_WORKS:
         return _volume_documents(filename, root, parent_map)
+    replacing = [(div, author, title) for (f, div), (_, author, title)
+                 in REPLACING_WORKS.items() if f == filename]
+    if replacing:
+        divs = {e.get("id"): e for e in root.iter() if e.get("id")}
+        return [d for div, author, title in replacing
+                if (d := _replacing_document(filename, divs[div], author, title,
+                                             parent_map))]
     if filename in NPNF_WORKS:
         return _npnf_documents(filename, root, parent_map)
     single = _SINGLE_AUTHOR.get(filename)

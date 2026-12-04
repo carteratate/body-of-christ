@@ -36,8 +36,8 @@ from bs4 import BeautifulSoup, Comment, NavigableString, Tag
 
 from checks.language import latin_runs, mostly_foreign
 from ingest import theologians
-from ingest.church_fathers import _NPNF_CARRIED, space_notes
-from ingest.editorial import PLAIN_CALLERS
+from ingest.church_fathers import _NPNF_CARRIED, _REPLACED_WORKS, space_notes
+from ingest.editorial import CHAPTER_TITLE_LINE, CHAPTER_TITLE_WORKS, PLAIN_CALLERS
 from ingest.editorial_keep import kept_quotes, quoted_text
 from ingest.stromata_chadwick import BOOK as _CHADWICK_BOOK
 from ingest.stromata_chadwick import SOURCE_FILE as _CHADWICK_FILE
@@ -177,6 +177,8 @@ _withheld_chapters: dict[str, frozenset[tuple[str, str]]] = {}
 # replaces: ANF's Latin Stromata III, built from Chadwick's translation (#399). Its Latin
 # is withheld under rule E as before; no passage reads it.
 REPLACED_CHAPTERS = frozenset({(_CHADWICK_FILE, _CHADWICK_BOOK)})
+# A whole work another volume prints again in a fuller text (`ingest.church_fathers.
+# REPLACING_WORKS`: ANF I's 1 Clement, replaced by ANF IX's) is read as withheld too.
 
 
 def withheld_chapters(path: str = REMOVALS_PATH) -> frozenset[tuple[str, str]]:
@@ -255,7 +257,7 @@ def excluded_divs(path: str = REMOVALS_PATH) -> frozenset[tuple[str, str]]:
 VOLUME_SCOPE = {"npnf109.xml": ("iv", "v", "vi", "vii", "viii", "ix", "x", "xi", "xii", "xiii",
                                 "xiv", "xv", "xvi", "xvii", "xviii", "xix"),
                 "npnf110.xml": ("iii",),
-                "npnf204.xml": ("vii.ii",), "npnf207.xml": ("ii", "iii", "iv"),
+                "npnf204.xml": ("vii.ii",), "anf09.xml": ("xii.iv",), "npnf207.xml": ("ii", "iii", "iv"),
                 "npnf208.xml": ("vii", "viii", "ix"),
                 "npnf210.xml": ("iv.i", "iv.ii", "iv.iii", "iv.iv", "iv.v", "iv.vi", "iv.vii",
                                 "iv.viii", "v"),
@@ -318,6 +320,10 @@ def thml_units(path: str, source_file: str | None = None) -> list[SourceUnit]:
         quotes.setdefault(q.first, []).append(q)
         quotes.setdefault(q.last, []).append(q)
     units: list[SourceUnit] = []
+    # The works whose "Chapter N.—Title" lines the build moves into the chapter label
+    # (`ingest.editorial.CHAPTER_TITLE_WORKS`, the Decision log's "Editors' chapter titles").
+    labelled_titles = [k.split("#", 1)[1] for k in CHAPTER_TITLE_WORKS
+                       if k.split("/", 1)[1].split("#")[0] == source_file and "#" in k]
 
     def walk(el, div_id: str | None, region: str, in_div: bool) -> None:
         for child in el:
@@ -331,6 +337,9 @@ def thml_units(path: str, source_file: str | None = None) -> list[SourceUnit]:
                     child_region = "apparatus"
                 elif child.get("id") in excluded and child_region == "body":
                     child_region = "excluded"
+                elif (source_file, child.get("id")) in _REPLACED_WORKS \
+                        and child_region == "body":
+                    child_region = "withheld"     # another volume's text replaces it
                 walk(child, child.get("id") or div_id, child_region, True)
             elif in_div and not _in_scope(div_id, scope):
                 continue
@@ -349,6 +358,10 @@ def thml_units(path: str, source_file: str | None = None) -> list[SourceUnit]:
                         _paragraph_sha1(text) in removed or div_id in own_text) else region
                     if own == "body" and div_id in heading_divs:
                         own = "heading"           # a div's own heading lines (5.6b)
+                    elif own == "body" and div_id and any(
+                            div_id.startswith(w + ".") for w in labelled_titles) \
+                            and CHAPTER_TITLE_LINE.match(" ".join(text.split())):
+                        own = "heading"           # "Chapter V.—…", carried by the label
                     elif own == "body" and child.get("id") in paragraph_regions:
                         own = paragraph_regions[child.get("id")]
                     elif own == "body" and child.get("class") in class_regions:

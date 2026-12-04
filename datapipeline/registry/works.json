@@ -4540,7 +4540,7 @@
   "work_id": "church-fathers/apostolic-fathers/ii.ii",
   "document_id": "125d6898-c285-5a8a-b89b-83b88964db1a",
   "collection": "church-fathers",
-  "source_key": "church-fathers/apostolic fathers.xml#ii.ii",
+  "source_key": "church-fathers/anf09.xml#xii.iv",
   "title": "First Epistle to the Corinthians",
   "author": "Clement of Rome",
   "frozen_on": "2026-10-30",
@@ -4570,13 +4570,13 @@
   "issuer_label": null,
   "year": 96,
   "date_display": "c. 96",
-  "translation": "Ante-Nicene Fathers (1885-1896)",
+  "translation": "A. Roberts and J. Donaldson, completed and revised by John Keith (1896)",
   "source_credit": "Sourced via CCEL.org",
   "attribution_note": null,
   "notes": null,
   "superseded_by": null,
   "superseded_note": null,
-  "card_translator": "Ante-Nicene Fathers (1885–1896)"
+  "card_translator": "Translated by A. Roberts and J. Donaldson, completed and revised by John Keith (1896)"
  },
  {
   "work_id": "church-fathers/apostolic-fathers/iii.ii",
