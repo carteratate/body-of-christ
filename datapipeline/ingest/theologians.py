@@ -1386,7 +1386,7 @@ def _turks_chapters(root):
             unit.label += ". " + text.rstrip(".")           # its title, in italics
             return "title"
         if m := _TURKS_NOTE.match(text):
-            return _Unit(None, f"Note on Page {m.group(1).replace('ETC', 'etc')}")
+            return _Unit(None, f"Note on Page {m.group(1).replace('ETC', 'etc.')}")
         if _TURKS_SECTION.match(text):
             return "subheading"
         return "text"
