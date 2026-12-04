@@ -14,7 +14,7 @@
   {
    "paragraph": "iv.i-p19",
    "printed": "(ch. iii. 1, 2. οὐδὲ for οὔτε)",
-   "kept": "(ch. iii. 1, 2.)"
+   "kept": "(ch. iii. 1, 2)"
   },
   {
    "paragraph": "iv.ii-p16",
@@ -55,6 +55,11 @@
    "paragraph": "iv.ix-p41",
    "printed": "(τιθῃ conj. for τεθῃ. Dounæus ap. Savil. viii. not. p. 261.)",
    "kept": "(τιθῃ)"
+  },
+  {
+   "paragraph": "iv.ix-p42",
+   "printed": "(John xiv. 21. in substance.)",
+   "kept": "(John xiv. 21.)"
   },
   {
    "paragraph": "iv.ix-p46",
@@ -119,12 +124,12 @@
   {
    "paragraph": "iv.vii-p23",
    "printed": "(2 Cor. v. 7. νῦν not in the received text.)",
-   "kept": "(2 Cor. v. 7.)"
+   "kept": "(2 Cor. v. 7. νῦν)"
   },
   {
    "paragraph": "iv.viii-p11",
    "printed": "(St. Matt. x. 27. ηκούσατε rec. text ἀκούετε.)",
-   "kept": "(St. Matt. x. 27.)"
+   "kept": "(St. Matt. x. 27. ηκούσατε)"
   },
   {
    "paragraph": "iv.viii-p19",
@@ -165,6 +170,11 @@
    "paragraph": "iv.x-p5",
    "printed": "(Fors. Exod. xix. 10, 20. διαμαρτύραι, Sept. here διάστειλαι,)",
    "kept": "(Exod. xix. 10, 20.)"
+  },
+  {
+   "paragraph": "iv.x-p5",
+   "printed": "(Rom. xiii. 3, in substance.)",
+   "kept": "(Rom. xiii. 3)"
   },
   {
    "paragraph": "iv.x-p17",
@@ -254,7 +264,7 @@
   {
    "paragraph": "iv.xiv-p33",
    "printed": "(1 Cor. ix. 27. ὑποπιέζω rec. text, ὑπωπίαζω)",
-   "kept": "(1 Cor. ix. 27.)"
+   "kept": "(1 Cor. ix. 27. ὑποπιέζω)"
   },
   {
    "paragraph": "iv.xiv-p39",
@@ -264,7 +274,7 @@
   {
    "paragraph": "iv.xix-p28",
    "printed": "(Dan. iii. 28. LXX. ἐκ τῆς καμίνου added.)",
-   "kept": "(Dan. iii. 28. LXX.)"
+   "kept": "(Dan. iii. 28. LXX. ἐκ τῆς καμίνου)"
   },
   {
    "paragraph": "iv.xliv-p37",
@@ -274,7 +284,7 @@
   {
    "paragraph": "iv.xv-p5",
    "printed": "(Phil. ii. 12. καὶ[] om. in rec. text.)",
-   "kept": "(Phil. ii. 12.)"
+   "kept": "(Phil. ii. 12. καὶ)"
   },
   {
    "paragraph": "iv.xv-p13",
@@ -299,12 +309,12 @@
   {
    "paragraph": "iv.xvi-p5",
    "printed": "(Ephes. iv. 17. cf. Col. iii. 6, 7.)",
-   "kept": "(Ephes. iv. 17.)"
+   "kept": "(Ephes. iv. 17; Col. iii. 6, 7.)"
   },
   {
    "paragraph": "iv.xvi-p34",
    "printed": "(St. Matt. xxii. 1. ἠθέλησε ποιῆσαι, rec. text ἐποίησε.)",
-   "kept": "(St. Matt. xxii. 1.)"
+   "kept": "(St. Matt. xxii. 1. ἠθέλησε ποιῆσαι)"
   },
   {
    "paragraph": "iv.xvi-p43",
