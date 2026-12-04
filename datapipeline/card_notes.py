@@ -448,7 +448,7 @@ SCAN_TRANSLATORS = {
     # Stromata III, which ANF left in Latin (#399).
     "alexandrianchris012826mbp": "Translated by Henry Chadwick (1954)",
 }
-TRANSLATOR_COLLECTIONS = ("councils", "church-fathers", "medieval")
+TRANSLATOR_COLLECTIONS = ("councils", "church-fathers", "theologians")
 # Passages NPNF2-08 gives wholly or partly in Newman's translation (The Church of the
 # Fathers, 1840), as its notes say, by (document ID, passage anchor): each names both
 # translators (rule 3). 5.6a, Basil's Letters 2 (to paragraph 18, where "his translation

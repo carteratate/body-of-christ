@@ -1354,8 +1354,11 @@ def test_wisdom_parable_is_dated_and_credited_as_hiltons_english():
     parable = next(w for w in entry["works"] if w["work_key"] == "ii.ii")
     assert (parable["author"], parable["year"], parable["date_display"]) == \
         ("Walter Hilton", 1390, "c. 1390")
-    # Its record line names Baker's abridgement, not the book's translation.
-    done = card_notes.apply(_wisdom(), entry)
+    # Its record line names Baker's abridgement, not the book's translation, through the
+    # publish's own path (where the document carries its published key, `theologians`).
+    import dataclasses
+    import publication
+    (done,), _ = publication.prepare([dataclasses.replace(_wisdom(), collection="theologians")])
     lines = {p.anchor: (p.metadata or {}).get("translator") for p in done.passages}
     assert {a for a, t in lines.items() if t} == {
         "ii.ii", "ii.ii/from-p4", "ii.ii/from-p10", "ii.ii/from-p15"}
