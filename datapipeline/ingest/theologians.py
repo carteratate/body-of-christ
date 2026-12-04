@@ -2091,6 +2091,8 @@ def _everlasting_chapters(root):
 # argument over the Dialogue (`NOT_BODY_PARAGRAPHS`), the notes (rule G; Scripture
 # references, kept as footnotes) and CCEL's indexes.
 _GENOA_RUBRIC = "ChapterSummary"
+# The file's "CHAPTER XLL", between XL and XLII, read as XLI.
+_GENOA_NUMBER_FIXES = {"iv.xl": "CHAPTER XLI"}
 _GENOA_WORKS = (("iv", "Life", "Cattaneo Marabotto and Ettore Vernazza"),
                 ("v", "Spiritual Dialogue", "Battista Vernazza"),
                 ("vi", "Treatise on Purgatory", "Catherine of Genoa"))
@@ -2124,7 +2126,7 @@ def _genoa_chapters(root):
                 pending += [(h, 1) for h in _genoa_heads(group)]
                 pending += [(_text(p), 2) for p in _genoa_rubrics(group)]
             for chapter in chapters or [group]:
-                number = _genoa_heads(chapter)[0]
+                number = _GENOA_NUMBER_FIXES.get(chapter.get("id"), _genoa_heads(chapter)[0])
                 rubric = (_genoa_rubrics(chapter) or [None])[0]
                 full = f"{_title(number)}. {_text(rubric).rstrip('. ')}" \
                     if rubric is not None else _title(number)
@@ -2177,11 +2179,11 @@ WORKS: tuple[ThmlWork, ...] = (
              title="The Autobiography of St. Ignatius", author="Ignatius of Loyola", year=1555,
              translation="J. F. X. O'Conor (1900)", chapters=_autobiography_chapters,
              genre="other", notes=IGNATIUS_NOTE),
-    # The two Gutenberg texts (`ingest.gutenberg_text`); neither names its translator.
     ThmlWork(file="catherine_g-life.xml", url="https://ccel.org/ccel/c/catherine_g/life.xml",
              title="Life and Doctrine of Saint Catherine of Genoa", author="Catherine of Genoa",
              year=1551, translation=ANONYMOUS_1907, chapters=_genoa_chapters, genre="other",
              title_classes=frozenset({_GENOA_RUBRIC}), notes=GENOA_NOTE),
+    # The two Gutenberg texts (`ingest.gutenberg_text`); neither names its translator.
     ThmlWork(file="pg72411.txt", url="https://www.gutenberg.org/cache/epub/72411/pg72411.txt",
              title="The Glories of Mary", author="Alphonsus Liguori", year=1750,
              translation=ANONYMOUS_1852, chapters=_glories_chapters, genre="treatise",
