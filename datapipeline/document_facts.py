@@ -188,6 +188,12 @@ FATHERS_DATES = {
     _CF + "npnf109/xix": (387, "387", "II (Spanish), John Chrysostom, p. 508"),
     # NPNF1-10: "con toda probabilidad el año 390", at Antioch.
     _CF + "npnf110/iii": (390, "c. 390", "II (Spanish), John Chrysostom, p. 485"),
+    # NPNF1-11: Acts in his third year at Constantinople; Romans at Antioch.
+    _CF + "npnf111/vi": (400, "400", "II (Spanish), John Chrysostom, p. 489"),
+    _CF + "npnf111/vii": (381, "between 381 and 398", "II (Spanish), John Chrysostom, p. 491"),
+    # NPNF1-12: both series at Antioch, the exact date not to be fixed.
+    _CF + "npnf112/iv": (381, "between 381 and 398", "II (Spanish), John Chrysostom, p. 495"),
+    _CF + "npnf112/v": (381, "between 381 and 398", "II (Spanish), John Chrysostom, p. 495"),
 }
 # Works inside a container, by (work_id, work_key), as FATHERS_DATES.
 FATHERS_WORK_DATES = {
@@ -242,7 +248,8 @@ FATHERS_GENRES = {
     **{_CF + k: "letter" for k in _LETTER},
     **{_CF + k: "treatise" for k in _TREATISE},
     **{_CF + k: "commentary" for k in ("third-fourth-century/vi.ii", "third-century-3/iv.iv",
-                                       "npnf110/iii")},
+                                       "npnf110/iii", "npnf111/vi", "npnf111/vii",
+                                       "npnf112/iv", "npnf112/v")},
     **{_CF + k: "sermon" for k in ("on-the-holy-trinity/iv.vii", "third-century-3/xi.ix",
                                    "third-century-3/xi.x", "npnf208/viii", "npnf207/ii",
                                    "npnf207/iii", "npnf210/iv.iii", "npnf212/ii.v",
@@ -325,6 +332,16 @@ TRANSLATION = {
 # Anselm's three works share one file.
 _STEPHENS = "W. R. W. Stephens (1889)"
 TRANSLATION_BY_KEY = {
+    # NPNF1-11 (5.6a): the Oxford translations of Acts and Romans, revised by Stevens.
+    "church-fathers/npnf111.xml#vi": ("J. Walker, J. Sheppard and H. Browne, revised by "
+                                      "George B. Stevens (1889)"),
+    "church-fathers/npnf111.xml#vii": ("J. B. Morris and W. H. Simcox, revised by George B. "
+                                       "Stevens (1889)"),
+    # NPNF1-12 (5.6a): the Oxford translations of First and Second Corinthians (the
+    # English preface), revised by Chambers.
+    "church-fathers/npnf112.xml#iv": ("H. K. Cornish and J. Medley, revised by Talbot W. "
+                                      "Chambers (1889)"),
+    "church-fathers/npnf112.xml#v": "J. Ashworth, revised by Talbot W. Chambers (1889)",
     # NPNF1-09 (5.6a): Stephens's, with two friends', and the Statues in the Oxford
     # translation he revised (Schaff's preface; each work's title page).
     **{f"church-fathers/npnf109.xml#{k}": _STEPHENS

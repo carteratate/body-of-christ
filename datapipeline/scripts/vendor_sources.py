@@ -83,6 +83,13 @@ CHURCH_FATHERS = [
               "and Letters, Homilies on the Statues"},
     {"url": "https://ccel.org/ccel/s/schaff/npnf110.xml",
      "file": "npnf110.xml", "title": "NPNF1-10: Chrysostom, Homilies on the Gospel of Saint Matthew"},
+    {"url": "https://ccel.org/ccel/s/schaff/npnf111.xml",
+     "file": "npnf111.xml",
+     "title": "NPNF1-11: Chrysostom, Homilies on the Acts of the Apostles and the Epistle to "
+              "the Romans"},
+    {"url": "https://ccel.org/ccel/s/schaff/npnf112.xml",
+     "file": "npnf112.xml",
+     "title": "NPNF1-12: Chrysostom, Homilies on the Epistles of Paul to the Corinthians"},
     {"url": "https://ccel.org/ccel/s/schaff/npnf210.xml",
      "file": "npnf210.xml", "title": "NPNF2-10: Ambrose, Select Works and Letters"},
     {"url": "https://ccel.org/ccel/s/schaff/npnf212.xml",

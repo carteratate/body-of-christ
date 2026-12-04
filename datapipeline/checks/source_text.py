@@ -36,7 +36,8 @@ from bs4 import BeautifulSoup, Comment, NavigableString, Tag
 
 from checks.language import latin_runs, mostly_foreign
 from ingest import theologians
-from ingest.church_fathers import _NPNF_CARRIED, _REPLACED_WORKS, REPLACING_WORKS, space_notes
+from ingest.church_fathers import (_NPNF_CARRIED, _ORDER_MARKED, _REPLACED_WORKS, REPLACING_WORKS,
+                                    _cut_order_marks, space_notes)
 from ingest.editorial import (_LEAD_MAX_CHARS, CHAPTER_TITLE_LINE, CHAPTER_TITLE_WORKS,
                               PLAIN_CALLERS)
 from ingest.editorial_keep import kept_quotes, quoted_text
@@ -261,7 +262,8 @@ def excluded_divs(path: str = REMOVALS_PATH) -> frozenset[tuple[str, str]]:
 # The adapter names the same divs (`ingest.church_fathers.VOLUME_WORKS` and `NPNF_WORKS`).
 VOLUME_SCOPE = {"npnf109.xml": ("iv", "v", "vi", "vii", "viii", "ix", "x", "xi", "xii", "xiii",
                                 "xiv", "xv", "xvi", "xvii", "xviii", "xix"),
-                "npnf110.xml": ("iii",),
+                "npnf110.xml": ("iii",), "npnf111.xml": ("vi", "vii"),
+                "npnf112.xml": ("iv", "v"),
                 "npnf204.xml": ("vii.ii",), "anf09.xml": ("xii.iv",),
                 "npnf207.xml": ("ii", "iii", "iv"),
                 "npnf208.xml": ("vii", "viii", "ix"),
@@ -364,6 +366,9 @@ def thml_units(path: str, source_file: str | None = None) -> list[SourceUnit]:
                                                               ()):
                         text = text.replace(printed, without)
                     text = theologians.without_page_refs(source_file, text)
+                    if (child.get("id") or "").startswith(
+                            _ORDER_MARKED.get(source_file, "\0")):
+                        text = _cut_order_marks(text)[0]   # as the adapter cuts them
                     own = "apparatus" if region == "body" and (
                         _paragraph_sha1(text) in removed or div_id in own_text) else region
                     if own == "body" and div_id in heading_divs:

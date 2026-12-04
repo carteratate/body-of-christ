@@ -450,6 +450,18 @@ Quasten's list of spurious writings (p. 523) reports Holl's proof that *In paral
 
 **Rule H.** Quasten (Spanish II, p. 485): the ninety homilies are the oldest complete patristic commentary on the first Gospel, preached at Antioch "con toda probabilidad el año 390", and nowhere doubted. Genuine, c. 390.
 
+## Addendum (5.6a, 29 Nov 2026): Chrysostom (NPNF1-11)
+
+**Rule A.** Chrysostom's homilies alone; limit 2 passes them.
+
+**Rule H.** Quasten (Spanish II): the fifty-five homilies on Acts, the only complete commentary on Acts surviving from the first ten centuries, date from his third year at Constantinople, 400, by his own account (p. 489); the thirty-two on Romans, his most finished work, were preached at Antioch, between 381 and 398 (p. 491). Neither is doubted. Genuine.
+
+## Addendum (5.6a, 3 Dec 2026): Chrysostom (NPNF1-12)
+
+**Rule A.** Chrysostom's homilies alone; limit 2 passes them.
+
+**Rule H.** Quasten (Spanish II, p. 495): the forty-four homilies on First Corinthians, among the best of his teaching, were preached at Antioch (Hom. 21,6 says so), and those on Second Corinthians in the same city (Hom. 26,5 calls Constantinople "there"); the exact date cannot be fixed. Hom. 7 on First Corinthians refers to his commentary on Matthew, and Hom. 27 to that on John. Neither series is doubted. Genuine. (Quasten gives thirty-three homilies on Second Corinthians; the volume, like Migne, prints thirty.)
+
 ## Files
 
 - `datapipeline/registry/rule_a_R1.json`: 216 entries, as described above, and 16 more for Cyprian's correspondents since 3.1 (232).

@@ -60,8 +60,15 @@ AUTHORIAL_CONTENTS = frozenset({
     ("third-century-2.xml", div) for div in (
         "iii.iii.i.i", "iii.iii.iii.i", "iii.iii.iv.i", "iii.iii.v.i", "iii.iii.vi.i",
         "iii.iii.vii.i", "iii.iii.viii.i")})
+# Divs whose editor-like title heads the author's own text: Chrysostom's "Argument", the
+# opening homily of his series on First Corinthians (NPNF1-12; Romans' is titled "The
+# Argument", which the pattern does not take).
+AUTHORIAL_DIVS = frozenset({("npnf112.xml", "iv.i")})
 # The same research: the Refutation's book summaries are the author's, not "Argument"s.
-AUTHORIAL_ARGUMENTS = frozenset({"church-fathers/third-century-2.xml#iii.iii"})
+# So is the "Argument." line over Chrysostom's opening homily on First Corinthians (NPNF1-12),
+# the title of his own text.
+AUTHORIAL_ARGUMENTS = frozenset({"church-fathers/third-century-2.xml#iii.iii",
+                                 "church-fathers/npnf112.xml#iv"})
 
 # The works whose chapter titles are a later editor's, by source key: the Banquet, On the
 # Apparel of Women and To His Wife (1.8a); On the Trinity, the Enchiridion, On the
@@ -145,7 +152,7 @@ def _norm(text: str) -> str:
 def editorial_div(title: str, div_id: str | None = None, source_file: str | None = None
                   ) -> bool:
     """True for a div written by an editor or translator, by its title."""
-    if (source_file, div_id) in AUTHORIAL_CONTENTS:
+    if (source_file, div_id) in AUTHORIAL_CONTENTS | AUTHORIAL_DIVS:
         return False
     t = (title or "").replace("’", "'").strip().rstrip(".").strip().lower()
     return bool(EDITORIAL_DIV_TITLE.fullmatch(t))
