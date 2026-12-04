@@ -1350,6 +1350,9 @@ def test_each_bernard_letter_is_a_work_and_hildeberts_is_his():
         "Hildebert of Lavardin"]
     hildebert = next(w for w in doc.works if w.author == "Hildebert of Lavardin")
     assert hildebert.title.startswith("Letter XXXIV.")
+    import document_facts                  # its own date, not Bernard's year
+    assert document_facts.work_facts("medieval/theologians-bernard-letters", "xxxvii")[
+        "date_display"] == "c. 1130"
     # The treatise's chapters belong to Letter LX's work; no passage is a quotation.
     assert {p.work_key for p in doc.passages if p.chapter_label.startswith("Letter LX ·")} \
         == {"lxiii.ii"}

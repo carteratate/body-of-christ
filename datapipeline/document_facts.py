@@ -281,6 +281,10 @@ FATHERS_WORK_GENRES = {
 WORK_DATES = {
     ("summa", "XP"): (None, "compiled after 1274", "Decision log, Supplement date (4.4)"),
     ("summa", "vii"): (None, "compiled after 1274", "Decision log, Supplement date (4.4)"),
+    # 5.6b: Hildebert's letter among Bernard's, dated by its heading, so its card does not
+    # take Bernard's year.
+    ("medieval/theologians-bernard-letters", "xxxvii"): (
+        1130, "c. 1130", "Eales (1904), Letter XXXIV's heading: \"circa A.D. 1130\""),
 }
 
 
