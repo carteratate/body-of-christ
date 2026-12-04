@@ -866,7 +866,7 @@ def test_npnf111_builds_the_homilies_on_acts_and_romans():
     flat = unicodedata.normalize("NFC", text)
     assert unicodedata.normalize("NFC", "(or absurd show, κωμῳδίας)") in flat
     assert "(Terah)" in text and "See Hom. iii." not in text and "Hom. in Eph." not in text
-    assert "pp. 420" not in text and len(acts.passages) == 423
+    assert "pp. 420" not in text and len(acts.passages) == 422
 
 
 def test_chrysostom_titles_label_or_stay_marked(npnf109):

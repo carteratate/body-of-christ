@@ -14,6 +14,7 @@ Urbanus's text held directly in its work div, and the works inside one document 
 """
 from __future__ import annotations
 
+import json
 import os
 import re
 from dataclasses import dataclass, field, replace
@@ -853,8 +854,9 @@ class _NpnfEditor(Editor):
                 if id(block) not in read:
                     edit.removed.append(Removed(edit.locators[id(block)], "bracket",
                                                 span.strip()))
-            if self.source_file in _PAREN_NOTES and "(" in marked:
-                out, spans, cuts = _cut_parens(marked)
+            listed = _LISTED_NOTES.get((self.source_file, block.get("id")))
+            if listed:
+                out, spans, cuts = _cut_listed(marked, listed)
                 if id(block) not in read:
                     edit.removed += [Removed(edit.locators[id(block)], "bracket", t)
                                      for t in spans]
@@ -1440,92 +1442,63 @@ _NPNF_CARRIED = {"npnf109.xml": (("viii.ii-p4", "viii.iii"),)}
 
 
 # NPNF1-11's editors print their notes inline in parentheses: readings of the editions and
-# manuscripts ("Edd. τούτους", "3 mss. omit…", "Sav. marg."), cross-references ("supra,
-# p. 83, note 4."), and the Authorized or Revised Version's rendering ("E.V. ‘this,’").
-# Such a parenthesis goes (rule G); the translators' glosses ("i.e. of Baptism", "or
-# Author", "Gr. lawlessly") and Scripture references stay.
-_PAREN_NOTES = frozenset({"npnf111.xml"})
-_PAREN = re.compile(r"\([^()]*\)")
-_NPNF_EDITOR_PAREN = re.compile(
-    r"\b[ER]\. ?V\.|\bsee p\.|\bp\. \d|\b[Ss]upra\b|\b[Ii]nfra\b|\b[Aa]bove, p\.|\bnote \d"
-    r"|(?:\d+ ?|\b(?:all|most|several|many|some) )(?:mss?|MSS?)\b"
-    r"|\b(?:mss?|MSS?|Sav|Ben|Edd?|Field|Montf|Cat)\b\.?|\bComp\. (?:p\.|Hom\.)"
-    r"|\b[Mm]od\. text\b|\btext rec\.|\bbest texts\b|^[Rr]ead "
-    # variant readings ("δαιμόνων, al. εἰδώλων", "om. τὴν ψυχήν"), the Authorized
-    # Version's wording ("A.V. duty", "Auth. Version marg."), and the editors' remarks on
-    # a citation ("not verbally from LXX.", "as the LXX. give it", "LXX. lit.").
-    r"|\bal\. |\bom\. |\bA\. ?V\.|\bAuth\. Version\b|\bS\. Chrys\.|\bnot verbally\b"
-    r"|\bas the LXX\b|\bLXX\. (?:lit|true)\b"
-    # cross-references to the volume's other homilies and pages ("See Hom. iii. on 2 Cor.",
-    # "see on Rom. vii. 7, pp. 420", "Cf. Hom. xvii.").
-    # the editors' "cf." and "comp." cross-references, and their citations of classical
-    # and later authors ("cf. Soph. Aj. 265–277", "Plat. Phaedr. 246 A. B.", "Bacon, N. O.
-    # Aph.", "Origen in loc.").
-    r"|\b[Cc]f\. |\b[Cc]omp\. |\b(?:Plat|Plato|Soph|Ov|Ar|Sueton|Bacon)\b\.? |\bin loc\."
-    r"|\bpp\. \d|\b[Cc]f\. Hom\.|\bHom\. (?:in|on|[ivxlc]+\.|\d)|\b[Ss]ee (?:on |Hom\.|p\.|pp\.|note|(?:[1-3] )?[A-Z][a-z]+\.? [ivxlc]+\.)")
-# What a note in parentheses may begin with that is the translator's and stays, the note
-# after it going: a gloss ("i.e. sacraments, see p. 225…", "Gr. Nature, see p. 365"), a
-# Scripture reference ("Luke xxii. 32, Ben."), or the Greek word read ("μόνος, Cat. and
-# Edd. μόνον").
-_PAREN_KEPT_HEAD = re.compile(
-    r"^(?:i\.\s?e\.\s.+|Gr\.\s.+|or\s.+|Lit\.\s.+|(?!So$)[A-Z][a-z]+"
-    r"|(?:[1-3] )?[A-Z][a-z]+\.? [ivxlc]+\. \d+(?:(?:, ?|–|-)\d+)*"
-    r"|[\u0370-\u03ff\u1f00-\u1fff ]+)$")
+# manuscripts ("Edd. τούτους", "3 mss. omit…"), cross-references ("supra, p. 83, note
+# 4."), the Authorized Version's wording ("A.V. duty") and citations of other authors.
+# They go under rule G, by an explicit list reviewed note by note (`npnf111_notes.json`;
+# Carter, 3 Dec 2026), each keeping the translator's gloss, reference or Greek word it
+# begins with, if any ("(i.e. sacraments, see p. 225, note 3)" becomes "(i.e.
+# sacraments)"). The translators' own glosses ("i.e. of Baptism", "or Author") stay.
+_LISTED_NOTES_FILES = {"npnf111.xml": "npnf111_notes.json"}
 
 
-def _cut_parens(text: str) -> tuple[str, list[str], list[tuple[int, int]]]:
-    """`text` without the editors' notes in parentheses (`_NPNF_EDITOR_PAREN`), each
-    whole or, when it begins with a gloss, reference or Greek word (`_PAREN_KEPT_HEAD`),
-    from the note on; the notes, and the ranges of `text` cut."""
-    pieces, removed, cuts, last = [], [], [], 0
-    for m in _PAREN.finditer(text):
-        inner = m.group(0)[1:-1]
-        plain = inner.replace("\u2063", "")
-        hit = _NPNF_EDITOR_PAREN.search(plain)
-        if not hit:
-            continue
-        head = _kept_head(plain[:hit.start()])
-        if head:
-            # Keep "(head)": cut from after the head to the closing parenthesis.
-            at = m.start() + 1 + _marked_length(inner, len(head))
-            start, end = at, m.end() - 1
-            plain = text[start:end].replace("\u2063", "").strip(" ,;.:")
-        else:
-            start, end = m.start(), m.end()
-            if start > last and text[start - 1] == " ":
-                start -= 1
-            elif end < len(text) and text[end] == " ":
-                end += 1
+def _listed_notes() -> dict:
+    """{(file, paragraph): [(printed, kept), …]} from each volume's list."""
+    out: dict = {}
+    for filename, name in _LISTED_NOTES_FILES.items():
+        with open(os.path.join(os.path.dirname(__file__), name), encoding="utf-8") as f:
+            for n in json.load(f)["notes"]:
+                out.setdefault((filename, n["paragraph"]), []).append((n["printed"], n["kept"]))
+    return out
+
+
+_LISTED_NOTES = _listed_notes()
+
+
+def _cut_listed(text: str, entries) -> tuple[str, list[str], list[tuple[int, int]]]:
+    """`text` with each listed note (`printed`) replaced by what stays of it (`kept`): the
+    notes' cut text, and the ranges of `text` cut. A note may hold invisible note marks;
+    `printed` is matched without them. Raises unless each is printed once."""
+    cuts, removed = [], []
+    for printed, kept in entries:
+        pattern = "\u2063?".join(re.escape(c) for c in printed)
+        found = list(re.finditer(pattern, text))
+        if len(found) != 1:
+            raise ValueError(f"{printed!r} is printed {len(found)} times, not once")
+        start, end = found[0].span()
+        if kept:
+            if not printed.startswith(kept[:-1]) or not kept.endswith(")"):
+                raise ValueError(f"{kept!r} is not the opening of {printed!r}")
+            # Keep the opening and the closing parenthesis; cut between them.
+            start = _marked_offset(text, start, len(kept) - 1)
+            end -= 1
+        cuts.append((start, end))
+        removed.append(text[start:end].replace("\u2063", "").strip(" ,;.:"))
+    pieces, last = [], 0
+    for start, end in sorted(cuts):
         pieces.append(text[last:start])
         last = end
-        removed.append(plain)
-        cuts.append((start, end))
     pieces.append(text[last:])
-    return "".join(pieces), removed, cuts
+    return "".join(pieces), removed, sorted(cuts)
 
 
-def _kept_head(before: str) -> str:
-    """What stays of a note's opening (the text before its first editorial marker): the
-    longest run of its comma-separated parts, from the start, that is a gloss, reference
-    or Greek word (`_PAREN_KEPT_HEAD`); "" if none is ("or absurd show, κωμῳδίας, 1 ms.
-    κώμου" keeps "or absurd show, κωμῳδίας", "ἀνάστασιν, Hom. xiii." keeps "ἀνάστασιν")."""
-    parts = re.sub(r"[.;]\s+[Ss]o$", "", before.rstrip(" ,;.:")).split(", ")
-    for n in range(len(parts), 0, -1):
-        head = ", ".join(parts[:n]).rstrip(" ,;.:")
-        if head and _PAREN_KEPT_HEAD.match(head):
-            return head
-    return ""
-
-
-def _marked_length(marked: str, plain_length: int) -> int:
-    """The length of `marked`'s opening that holds `plain_length` characters other than
+def _marked_offset(text: str, start: int, plain_length: int) -> int:
+    """The position in `text`, from `start`, after `plain_length` characters other than
     note marks."""
-    seen = 0
-    for k, c in enumerate(marked):
-        if seen == plain_length:
-            return k
-        seen += c != "\u2063"
-    return len(marked)
+    seen, k = 0, start
+    while seen < plain_length:
+        seen += text[k] != "\u2063"
+        k += 1
+    return k
 
 
 # Volumes whose transcription dropped the space a footnote stood before ("require<note>…

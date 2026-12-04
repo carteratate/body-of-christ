@@ -1,0 +1,1205 @@
+{
+ "_comment": "NPNF1-11's editors' notes printed inline in parentheses, cut under rule G (5.6a). Each entry: the paragraph, the text as printed (with the space or comma that goes with it), and what stays in its place: \"\" or the translator's gloss, reference or Greek word the note begins with. Reviewed one by one (Carter, 3 Dec 2026: an explicit list, not a pattern). The build refuses an entry whose text is not printed once in its paragraph.",
+ "notes": [
+  {
+   "paragraph": "vi.iii-p27",
+   "printed": "(Luke xxii. 32, Ben.)",
+   "kept": "(Luke xxii. 32)"
+  },
+  {
+   "paragraph": "vi.iii-p41",
+   "printed": " (see 1 Tim. iii. 2–9; Tit. i. 7–9)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vi.iii-p44",
+   "printed": " (Edd. ‘all we’)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vi.iv-p4",
+   "printed": " (Edd. τούτους)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vi.ix-p15",
+   "printed": " (infra v. 18.)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vi.l-p21",
+   "printed": "(Rom. xii. 20, cf. Hom. in l. xxii. §3.)",
+   "kept": "(Rom. xii. 20)"
+  },
+  {
+   "paragraph": "vi.lii-p11",
+   "printed": " (mss. and Edd. αἱρέσεως)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vi.liii-p4",
+   "printed": " (R.V. “were driven.”)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vi.v-p13",
+   "printed": " (infra v. 39.)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vi.v-p13",
+   "printed": " (supra p. 32.)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vi.vi-p16",
+   "printed": " (supra, v. 17.)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vi.vii-p3",
+   "printed": " (E.V. ‘this,’)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vi.vii-p12",
+   "printed": "(ἄπονα Cat. al. ἀγαθά)",
+   "kept": "(ἄπονα)"
+  },
+  {
+   "paragraph": "vi.vii-p12",
+   "printed": " (Infra, Hom. xli. §2.)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vi.vii-p25",
+   "printed": " (p. 47, note 3)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vi.x-p9",
+   "printed": "(ἀπαγγελια, al. ἐπαγγελία)",
+   "kept": "(ἀπαγγελια)"
+  },
+  {
+   "paragraph": "vi.x-p35",
+   "printed": " (Hom. in 1 Cor. xi. 7)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vi.xi-p25",
+   "printed": " (supra, Hom. viii.)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vi.xiii-p20",
+   "printed": " (supra, p. 83, note 4.)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vi.xiii-p23",
+   "printed": " (Supra, Hom. ix. §5. ad. Pop. Ant. viii. §3.)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vi.xiv-p4",
+   "printed": " (al. it)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vi.xiv-p9",
+   "printed": " (Ant. xx. 8; ib. v. 2; xviii. 1. B. J. ii. 8. 1.)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vi.xix-p12",
+   "printed": " (P. 121, note 2.)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vi.xix-p23",
+   "printed": "(John xii. 29, supra, note 2, p. 123)",
+   "kept": "(John xii. 29)"
+  },
+  {
+   "paragraph": "vi.xix-p23",
+   "printed": " (ch. xiii. de Laud. Pauli Hom. iv. §1, t. ii. p. 491.)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vi.xix-p23",
+   "printed": "(Gamaliel, supra, p. 87, note 1)",
+   "kept": "(Gamaliel)"
+  },
+  {
+   "paragraph": "vi.xix-p32",
+   "printed": " (de Lazaro, Conc. iii. §3, t. i. p. 748. c)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vi.xl-p25",
+   "printed": " (cf. 1 Cor. xiii. 5.)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vi.xl-p25",
+   "printed": " (cf. Ecclus. 22, 27.)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vi.xli-p4",
+   "printed": " (Hom. xl. p. 245.)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vi.xlii-p4",
+   "printed": " (Hom. in Eph. Prol.)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vi.xliv-p4",
+   "printed": " (see Hom. xlv. p. 273)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vi.xliv-p4",
+   "printed": " (read διὸ μαρτ. for διαμαρτ.)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vi.xliv-p4",
+   "printed": " (see note 3)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vi.xliv-p21",
+   "printed": "(λύμης, al. λύπης)",
+   "kept": "(λύμης)"
+  },
+  {
+   "paragraph": "vi.xlix-p15",
+   "printed": " (mss. and Edd. ἐψηφίσατο, “he gave sentence”)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vi.xlix-p15",
+   "printed": "(μόνος, Cat. and Edd. μόνον)",
+   "kept": "(μόνος)"
+  },
+  {
+   "paragraph": "vi.xlv-p8",
+   "printed": " (comp. 2 Kings iv. 10.)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vi.xlvi-p10",
+   "printed": " (p. 279, note 1)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vi.xlvi-p15",
+   "printed": " (p. 282, note 3)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vi.xlvii-p4",
+   "printed": " (p. 282, note 4.)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vi.xlvii-p4",
+   "printed": " (Hom. xix. p. 123)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vi.xlvii-p8",
+   "printed": " (Hom. xix. p. 124, note 2)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vi.xlvii-p8",
+   "printed": " (comp. ch. ix. 5.)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vi.xlvii-p10",
+   "printed": " (Mod. text “have heard”)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vi.xlvii-p10",
+   "printed": " (Mod. text “Then let us be”)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vi.xlvii-p10",
+   "printed": " (Hom. ii. p. 15)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vi.xlviii-p4",
+   "printed": " (See Sueton. Vit. Claud. §25.)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vi.xlviii-p4",
+   "printed": " (infra, v. 9.)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vi.xv-p4",
+   "printed": "(ἀνάστασιν, Hom. xiii. p. 81)",
+   "kept": "(ἀνάστασιν)"
+  },
+  {
+   "paragraph": "vi.xv-p4",
+   "printed": "(τὥν λεγομένων. Edd. τἥς λεγομένης)",
+   "kept": "(τὥν λεγομένων)"
+  },
+  {
+   "paragraph": "vi.xvi-p13",
+   "printed": "(μιαρίαν al. μοχθηρίαν, Sav. marg.)",
+   "kept": "(μιαρίαν)"
+  },
+  {
+   "paragraph": "vi.xvi-p23",
+   "printed": "(Is. ix. 6. LXX. “Wonderful, Counsellor,” E.V.)",
+   "kept": "(Is. ix. 6)"
+  },
+  {
+   "paragraph": "vi.xvi-p25",
+   "printed": "(ῥεύματος, Edd. πνεύματος, “wind”)",
+   "kept": "(ῥεύματος)"
+  },
+  {
+   "paragraph": "vi.xvii-p20",
+   "printed": " (Comp. Hom. in 1 Cor. iv. §6; xxxiii. §4, 5; Col. xi. §2.)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vi.xvii-p22",
+   "printed": " (Hom. vi. de laud. Pauli, ad fin.)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vi.xvii-p22",
+   "printed": " (Hom. in Matt. xvi. §7.)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vi.xviii-p37",
+   "printed": " (infra, note 1, p. 119)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vi.xxi-p4",
+   "printed": "(ἱστορἥσαι Cat.)",
+   "kept": "(ἱστορἥσαι)"
+  },
+  {
+   "paragraph": "vi.xxii-p4",
+   "printed": " (supra, p. 142, and 145, note 7; v. 19, 20.)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vi.xxiii-p14",
+   "printed": " (Above, p. 149, note 2.)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vi.xxiv-p8",
+   "printed": " (Comp. p. 158.)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vi.xxix-p11",
+   "printed": "(ἐνέτυχον, al. ἐντυγχάνει)",
+   "kept": "(ἐνέτυχον)"
+  },
+  {
+   "paragraph": "vi.xxv-p25",
+   "printed": " (Edd. “more dainty”)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vi.xxvi-p12",
+   "printed": " (comp. 1 Pet. v. 7.)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vi.xxvi-p33",
+   "printed": " (comp. Ecclus. xvi. 3.)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vi.xxvii-p4",
+   "printed": " (al. οἱ κολακεύοντες)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vi.xxvii-p4",
+   "printed": "(γυμνοτέρα. Cat. σεμνοτέρα, “more awful.”)",
+   "kept": "(γυμνοτέρα)"
+  },
+  {
+   "paragraph": "vi.xxviii-p15",
+   "printed": " (supra p. 176)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vi.xxx-p3",
+   "printed": " (text rec. ‘from the syn. of the Jews,’)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vi.xxx-p27",
+   "printed": "(κιθαρῳδὥν καὶ κιθαριστὣν, supra p. 68)",
+   "kept": "(κιθαρῳδὥν καὶ κιθαριστὣν)"
+  },
+  {
+   "paragraph": "vi.xxxi-p17",
+   "printed": " (Infra, p. 204, note 1.)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vi.xxxi-p17",
+   "printed": " (mod. text εἰργασμένα “which have been done”)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vi.xxxii-p8",
+   "printed": " (infra v. 15)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vi.xxxii-p8",
+   "printed": " (comp. Gal. ii. 16)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vi.xxxiii-p4",
+   "printed": " (Comp. Gen. ix. 5.)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vi.xxxiv-p4",
+   "printed": "(ἡξίου see note 3, p. 213)",
+   "kept": "(ἡξίου)"
+  },
+  {
+   "paragraph": "vi.xxxv-p4",
+   "printed": "(i.e. sacraments, see p. 225, note 3)",
+   "kept": "(i.e. sacraments)"
+  },
+  {
+   "paragraph": "vi.xxxvi-p21",
+   "printed": "(Ps. xcv. 2. “Let us come before His presence.” E.V.)",
+   "kept": "(Ps. xcv. 2)"
+  },
+  {
+   "paragraph": "vi.xxxvii-p4",
+   "printed": " (the best texts omit “which believed not”)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vi.xxxviii-p15",
+   "printed": " (mod. text “since”)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vi.xxxviii-p15",
+   "printed": "(δαιμόνων, al. εἰδώλων)",
+   "kept": "(δαιμόνων)"
+  },
+  {
+   "paragraph": "vi.xxxviii-p38",
+   "printed": " (cf. Mark vii. 35)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.ii-p15",
+   "printed": " (so 4 mss.)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.ii-p15",
+   "printed": " (so Field: all mss. give “a father’s toward all”)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.iii-p28",
+   "printed": "(ὑπάτων; Ben. consulares)",
+   "kept": "(ὑπάτων)"
+  },
+  {
+   "paragraph": "vii.iv-p7",
+   "printed": " (ἄλλοι2 mss., all ὡν)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.iv-p13",
+   "printed": " (3 mss. omit “as he ought”)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.iv-p17",
+   "printed": "(by those who persecute you περιαντλούμενοι. 3 mss. παρενοχλούμενοι, harassed)",
+   "kept": "(by those who persecute you περιαντλούμενοι)"
+  },
+  {
+   "paragraph": "vii.iv-p17",
+   "printed": " (7 mss. “torn asunder”)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.iv-p22",
+   "printed": " (Sav. “lovable”)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.iv-p35",
+   "printed": "(1 Cor. vii. 19. See Gal. v. 6 and vi. 15)",
+   "kept": "(1 Cor. vii. 19)"
+  },
+  {
+   "paragraph": "vii.ix-p22",
+   "printed": " (5 mss. “after”)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.ix-p28",
+   "printed": " (Auth. Version marg.)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.ix-p31",
+   "printed": " (Sav. forbearance)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.ix-p40",
+   "printed": " (cf. Ov. Tr. I. ii. 5. sqq)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.ix-p51",
+   "printed": " (4 mss. om. τᾥ)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.ix-p55",
+   "printed": " (6 mss. God)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.v-p17",
+   "printed": " (1 ms. διανοίας)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.v-p19",
+   "printed": " (Sav. marg. “wise”)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.v-p19",
+   "printed": "(ἐφρυάξαντο 6 mss. “fenced themselves,” ἐφράξαντο: which Field inclines to prefer)",
+   "kept": "(ἐφρυάξαντο)"
+  },
+  {
+   "paragraph": "vii.v-p19",
+   "printed": " (Plat. Tim. 21. B. etc.)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.v-p19",
+   "printed": "(i.e. in his temple. So Field from mss.)",
+   "kept": "(i.e. in his temple)"
+  },
+  {
+   "paragraph": "vii.v-p25",
+   "printed": " (3 mss. add εἰκότως, and with reason)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.v-p30",
+   "printed": " (Plato Rep. viii.)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.v-p30",
+   "printed": " (ἔκεινον 3 mss.)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.v-p30",
+   "printed": " (5 mss. add the rest and so Field passim)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.vi-p4",
+   "printed": " (3 mss. whence)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.vi-p10",
+   "printed": " (So Plato Theæt. p. 176, 7.)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.vi-p10",
+   "printed": " (cf. Soph. Aj. 265–277)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.vi-p10",
+   "printed": " (5 mss. “I consider”)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.vii-p4",
+   "printed": " (Plat. Phaedr. 246 A. B.)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.vii-p19",
+   "printed": " (Plato in Theæt. et Phædon.)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.vii-p20",
+   "printed": " (4 mss. om. this)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.vii-p21",
+   "printed": " (3 mss. “and not been acquitted”)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.vii-p26",
+   "printed": " (so all mss. but two)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.vii-p36",
+   "printed": " (so Field: several mss. and Edd. “the emperor himself”)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.vii-p53",
+   "printed": " (most mss. this mighty)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.vii-p55",
+   "printed": " (several mss. God)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.vii-p55",
+   "printed": " (5 mss. οὐδὲ μιἵς.)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.viii-p8",
+   "printed": "(ὅλος 4 mss. ὅλως)",
+   "kept": "(ὅλος)"
+  },
+  {
+   "paragraph": "vii.viii-p12",
+   "printed": " (so Field from the mss.: Vulg. “in the idol temples”)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.viii-p12",
+   "printed": " (4 mss. and mar. “us”)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.viii-p18",
+   "printed": " (So all mss. S. “then, when”)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.viii-p61",
+   "printed": " (4 mss. om. “same”)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.x-p4",
+   "printed": " (5 mss. εἶπεν)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.x-p29",
+   "printed": " (See Hom. iii. on 2 Cor. at the end.)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.x-p63",
+   "printed": " (So St. Aug. Serm. LXII. iii. 4, p. 124 O.T.)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.x-p72",
+   "printed": " (comp. John v. 45)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xi-p14",
+   "printed": " (7 mss. add, unto, etc.)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xi-p41",
+   "printed": " (Plat. Gorg. p. 478, sqq.)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xii-p3",
+   "printed": " (διἥλθεν6 mss. εἴς…)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xii-p17",
+   "printed": " (so Field with most mss.)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xii-p43",
+   "printed": " (Cf. Hom. xvii. on St. Matt. p. 267, O.T.)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xiii-p38",
+   "printed": " (Plato Phædr. §74)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xiii-p43",
+   "printed": " (ms. Bodl. long)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xiii-p49",
+   "printed": " (cf. Ar. Eth. i. 12)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xiv-p3",
+   "printed": " (so 4 mss. Sav. the members of your flesh)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xiv-p23",
+   "printed": " (3 mss. then)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xiv-p42",
+   "printed": " (3 mss. endeavored)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xiv-p42",
+   "printed": " (4 mss. “here saying”)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xiv-p42",
+   "printed": " (“far more,” Field)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xiv-p52",
+   "printed": "(Gr. Nature, see p. 365)",
+   "kept": "(Gr. Nature)"
+  },
+  {
+   "paragraph": "vii.xiv-p54",
+   "printed": " (4 mss. om. ἡ.)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xiv-p55",
+   "printed": " (3 mss. om. this clause)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xiv-p58",
+   "printed": " (5 mss. devil)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xiv-p58",
+   "printed": " (most mss. add, “to the incontinent”)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xiv-p58",
+   "printed": " (Sav. conj. παθεἵν εὖ, so 2 mss.)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xix-p29",
+   "printed": " (3 mss. διηνεκὥς)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xix-p31",
+   "printed": " (θαυμάσεται om. in most mss.)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xix-p34",
+   "printed": "(1 Kings xviii. 21, LXX. true sense of “halt.”)",
+   "kept": "(1 Kings xviii. 21)"
+  },
+  {
+   "paragraph": "vii.xv-p53",
+   "printed": "(γίνεσθαι, 4 mss. τίκτεσθαι)",
+   "kept": "(γίνεσθαι)"
+  },
+  {
+   "paragraph": "vii.xv-p56",
+   "printed": "(Gen. vi. 3 as the LXX. give it.)",
+   "kept": "(Gen. vi. 3)"
+  },
+  {
+   "paragraph": "vii.xv-p58",
+   "printed": "(1 Cor. ii. 14, ψυχικὸς A.V. natural)",
+   "kept": "(1 Cor. ii. 14, ψυχικὸς)"
+  },
+  {
+   "paragraph": "vii.xv-p61",
+   "printed": " (so the mss. Sav. “of the body.” The preceding words are slightly corrupt.)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xv-p66",
+   "printed": " (7 mss. died)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xv-p66",
+   "printed": " (3 mss. you)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xv-p66",
+   "printed": " (Sav. σκιρτὥντα, mss. τρυφὥντα)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xv-p66",
+   "printed": "(or absurd show, κωμῳδίας, 1 ms. κώμου)",
+   "kept": "(or absurd show, κωμῳδίας)"
+  },
+  {
+   "paragraph": "vii.xv-p66",
+   "printed": " (several ms. “sufferer,”)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xv-p66",
+   "printed": " (See Habak. ii. 16.)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xvi-p4",
+   "printed": " (most mss. om. “if”)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xvi-p14",
+   "printed": " (St. Cyr. Jer. Cat. 23, §11, p. 276, O.T.)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xvi-p22",
+   "printed": " (Mar. and 6 mss. passions)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xvi-p26",
+   "printed": "(λἥξιν v. p. 384)",
+   "kept": "(λἥξιν)"
+  },
+  {
+   "paragraph": "vii.xvi-p31",
+   "printed": " (3 mss. fathers)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xvi-p57",
+   "printed": "(Ez. viii. 6, not verbally from LXX.)",
+   "kept": "(Ez. viii. 6)"
+  },
+  {
+   "paragraph": "vii.xvi-p62",
+   "printed": " (4 mss. and Sav. Mar. object.)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xvi-p66",
+   "printed": " (cf. Plat. Rep. vii. p. 516)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xvii-p23",
+   "printed": "(i.e. in baptism see p. 349.)",
+   "kept": "(i.e. in baptism)"
+  },
+  {
+   "paragraph": "vii.xviii-p16",
+   "printed": " (Mar. and 4 mss. wished)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xviii-p19",
+   "printed": " (Bacon, N. O. Aph. lib. 2, §7)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xviii-p34",
+   "printed": " (Mar. and 4 mss. “than that”)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xviii-p42",
+   "printed": " (Mar. and several mss. all)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xviii-p58",
+   "printed": " (5 mss. No, but what? that)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xviii-p58",
+   "printed": " (compare Job xxxviii.)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xviii-p59",
+   "printed": " (Read Jer. xviii. 1–10)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xviii-p73",
+   "printed": " (LXX. lit.)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xx-p26",
+   "printed": "(Heathen, see pp. 373, 377)",
+   "kept": "(Heathen)"
+  },
+  {
+   "paragraph": "vii.xx-p29",
+   "printed": " (Origen in loc.)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xx-p31",
+   "printed": " (see on Rom. vii. 7, pp. 420, I)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xx-p37",
+   "printed": " (Pococke on Hos. p. 23. See Acts ii. 41; iv. 4; xxi. 20.)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xx-p41",
+   "printed": " (so most; mss. Sav. who)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xx-p46",
+   "printed": " (4 mss. read or point to the reading, “let us not cite”)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xx-p46",
+   "printed": " (1 mss. “let us”)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xx-p47",
+   "printed": " (see p. 384)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xxi-p31",
+   "printed": "(ὑποτέμνεται, see p. 345)",
+   "kept": "(ὑποτέμνεται)"
+  },
+  {
+   "paragraph": "vii.xxi-p48",
+   "printed": " (Sav. conj. ms. corr. οὗτος)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xxi-p74",
+   "printed": " (Vulg. συγκρατεἵ, mss. συγκροτεἵ )",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xxi-p76",
+   "printed": " (most mss. “of others”)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xxi-p76",
+   "printed": " (Field with 4 mss. τᾥ θεᾥ)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xxii-p4",
+   "printed": " (so Field: mss. “carry up”)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xxii-p4",
+   "printed": " (3 mss. “thyself as a sacrifice”)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xxii-p4",
+   "printed": " (Greek order)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xxii-p4",
+   "printed": "(παραστήσατε see below)",
+   "kept": "(παραστήσατε)"
+  },
+  {
+   "paragraph": "vii.xxii-p17",
+   "printed": " (v. note p. 496)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xxii-p20",
+   "printed": "(many mss. om. for etc.), ",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xxii-p22",
+   "printed": " (so Field with most mss.: Vulg. “If the faith by which miracles are wrought is the cause of the gift”)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xxii-p23",
+   "printed": "(θρασυδειλοὶ Ar. Eth. iii.)",
+   "kept": "(θρασυδειλοὶ)"
+  },
+  {
+   "paragraph": "vii.xxiii-p4",
+   "printed": " (4 mss. pl.)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xxiii-p12",
+   "printed": " (A.V. ruleth, προἵστάμενος,)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xxiii-p31",
+   "printed": " (see on Rom. v. 4, p. 397)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xxiii-p32",
+   "printed": "(χρείαις, al. μνείαις, memories)",
+   "kept": "(χρείαις)"
+  },
+  {
+   "paragraph": "vii.xxiv-p8",
+   "printed": " (see p. 343)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xxiv-p8",
+   "printed": "(ὑποσύρει, 2 mss. ὐπορύττει)",
+   "kept": "(ὑποσύρει)"
+  },
+  {
+   "paragraph": "vii.xxiv-p14",
+   "printed": "(φίλος, several mss. φιλόσοφος)",
+   "kept": "(φίλος)"
+  },
+  {
+   "paragraph": "vii.xxiv-p18",
+   "printed": " (so 1 ms. νικηθεὶς, Sav. κινηθεὶς)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xxiv-p18",
+   "printed": " (several mss. resist, ἀντιπίπτοντας)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xxiv-p24",
+   "printed": " (Sav. conj. and 5 mss. κακηγορίαν)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xxiv-p24",
+   "printed": "(εἰς τὸν λαιμὸν, as p. 505)",
+   "kept": "(εἰς τὸν λαιμὸν)"
+  },
+  {
+   "paragraph": "vii.xxix-p3",
+   "printed": " (mss. τεwhich Sav. omits)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xxix-p5",
+   "printed": " (2 mss. add “then wilt thou know His power.”)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xxix-p5",
+   "printed": "(or made, see John i. 3)",
+   "kept": "(or made)"
+  },
+  {
+   "paragraph": "vii.xxix-p24",
+   "printed": " (Field “being grieved for His sake,” after Savile, but against mss.)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xxix-p26",
+   "printed": " (v. p. 520)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xxv-p38",
+   "printed": " (4 mss. will)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xxvi-p4",
+   "printed": " (3 mss. and Cat. σωτηρία σοι)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xxvi-p11",
+   "printed": " (A.V. honestly, in this sense)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xxvi-p16",
+   "printed": "(Eph. iii. 16, 17, al. punct.)",
+   "kept": "(Eph. iii. 16, 17)"
+  },
+  {
+   "paragraph": "vii.xxvi-p20",
+   "printed": " (See p. 443.)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xxvii-p14",
+   "printed": "(Col. ii. 8, see p. 4.)",
+   "kept": "(Col. ii. 8)"
+  },
+  {
+   "paragraph": "vii.xxvii-p17",
+   "printed": " (these words are repeated 3 mss.)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xxvii-p17",
+   "printed": " (see p. 337)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xxvii-p20",
+   "printed": " (Cf. Ex. xxi. 21.)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xxvii-p29",
+   "printed": " (See John v. 22.)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xxviii-p22",
+   "printed": "(ib. xxi. 26, see p. 126)",
+   "kept": "(ib. xxi. 26)"
+  },
+  {
+   "paragraph": "vii.xxviii-p31",
+   "printed": "(Terah, see Josh. xxiv. 2.)",
+   "kept": "(Terah)"
+  },
+  {
+   "paragraph": "vii.xxviii-p31",
+   "printed": " (In Gen. Hom. 33, etc.)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xxviii-p31",
+   "printed": " (In Gen. Hom. 35, 36.)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xxxi-p3",
+   "printed": " (So most: S. Chrys. “others.”)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xxxi-p11",
+   "printed": "(Rom. i. 13, 14, see p. 347.)",
+   "kept": "(Rom. i. 13, 14)"
+  },
+  {
+   "paragraph": "vii.xxxi-p32",
+   "printed": " (See on Rom. viii. 36. p. 456.)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xxxii-p4",
+   "printed": " (A.V. duty)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xxxii-p24",
+   "printed": " (A.V. servant)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xxxii-p38",
+   "printed": "(συζυγία cf. Phil. iv. 3)",
+   "kept": "(συζυγία)"
+  },
+  {
+   "paragraph": "vii.xxxii-p40",
+   "printed": " (so Field: Vulg. “the memory of that day”)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xxxiii-p4",
+   "printed": " (A.V. ensamples)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xxxiii-p11",
+   "printed": " (see p. 520)",
+   "kept": ""
+  },
+  {
+   "paragraph": "vii.xxxiii-p56",
+   "printed": "(παραλογίζῃ, om. τὴν ψυχήνσου)",
+   "kept": "(παραλογίζῃ)"
+  },
+  {
+   "paragraph": "vii.xxxiv-p4",
+   "printed": "(Tit. i. 12, see v. 10.)",
+   "kept": "(Tit. i. 12)"
+  }
+ ]
+}
