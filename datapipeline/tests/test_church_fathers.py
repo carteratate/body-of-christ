@@ -909,6 +909,11 @@ def test_npnf112_builds_the_homilies_on_corinthians():
     for editor in ("Savil", "Bened", "rec. text", "Hooker", "Reg. ms", "conj."):
         assert editor not in text, editor
     assert "(Ps. li. 17.)" in text and "(Ephes. iii. 8.)" in text
+    # A note that opens with a Scripture reference keeps it; a supplied word in a gloss stays.
+    assert "In this city (Acts xix. 16.) also" in text and "(1 Kings xxii. 23.)" in text
+    assert "lapse of memory" not in text and "Achan" not in text and "Hom. 49." not in text
+    import unicodedata
+    assert unicodedata.normalize("NFC", "(καὶ τὸ [τοῦ])") in unicodedata.normalize("NFC", text)
 
 
 def test_chrysostom_titles_label_or_stay_marked(npnf109):

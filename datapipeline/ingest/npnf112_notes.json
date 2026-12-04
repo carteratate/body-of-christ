@@ -3,8 +3,8 @@
  "notes": [
   {
    "paragraph": "iv.i-p12",
-   "printed": " [Acts xix. 16. Corinth put here, by lapse of memory, for Ephesus.]",
-   "kept": ""
+   "printed": "[Acts xix. 16. Corinth put here, by lapse of memory, for Ephesus.]",
+   "kept": "(Acts xix. 16.)"
   },
   {
    "paragraph": "iv.i-p12",
@@ -142,6 +142,11 @@
    "kept": "(St. John xix. 9.)"
   },
   {
+   "paragraph": "iv.viii-p23",
+   "printed": " (Hom. 49. on St. John,)",
+   "kept": ""
+  },
+  {
    "paragraph": "iv.viii-p28",
    "printed": "(Is. lii. 15; Sept. Comp. Rom. xv. 21; Is. lxiv. 4.)",
    "kept": "(Is. lii. 15; Sept.)"
@@ -217,14 +222,14 @@
    "kept": "(φορτικόν)"
   },
   {
-   "paragraph": "iv.xii-p6",
-   "printed": "(καὶ τὸ [τοῦ])",
-   "kept": "(καὶ τὸ)"
-  },
-  {
    "paragraph": "iv.xii-p27",
    "printed": "(Acts ii. 37, cf. xvi. 30.)",
    "kept": "(Acts ii. 37)"
+  },
+  {
+   "paragraph": "iv.xii-p27",
+   "printed": " [perhaps Achan, Josh. vii.]",
+   "kept": ""
   },
   {
    "paragraph": "iv.xii-p31",
@@ -347,9 +352,19 @@
    "kept": ""
   },
   {
+   "paragraph": "iv.xxii-p31",
+   "printed": "(vid. S. John vii. 5.)",
+   "kept": "(S. John vii. 5.)"
+  },
+  {
    "paragraph": "iv.xxiv-p41",
    "printed": "(Numb. xxxi. 8, 11, 15, 16. in our translation.)",
    "kept": "(Numb. xxxi. 8, 11, 15, 16.)"
+  },
+  {
+   "paragraph": "iv.xxx-p8",
+   "printed": "[See 1 Kings xxii. 23.]",
+   "kept": "(1 Kings xxii. 23.)"
   },
   {
    "paragraph": "iv.xxx-p12",
@@ -359,6 +374,11 @@
   {
    "paragraph": "v.ii-p26",
    "printed": " (Ben. he)",
+   "kept": ""
+  },
+  {
+   "paragraph": "v.vii-p51",
+   "printed": " (vide infra)",
    "kept": ""
   },
   {

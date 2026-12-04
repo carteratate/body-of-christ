@@ -17549,7 +17549,7 @@
   "closed_on": "2026-11-15"
  },
  {
-  "id": "rm-14977",
+  "id": "rm-14979",
   "scope": "class",
   "collection": "church-fathers",
   "document_id": "73acfdb3-989b-5a1d-bf3a-4e0201c63e98",
@@ -17561,14 +17561,14 @@
   "church_act": null,
   "span": {
    "rule": "ingest.editorial.classify_lines (heading)",
-   "count": 95
+   "count": 96
   },
   "judgment": null,
   "added_by": "5.6a",
   "added_on": "2026-12-03"
  },
  {
-  "id": "rm-14979",
+  "id": "rm-14981",
   "scope": "class",
   "collection": "church-fathers",
   "document_id": "73acfdb3-989b-5a1d-bf3a-4e0201c63e98",
@@ -17594,12 +17594,12 @@
   "anchor": "iv.i",
   "passage_id": null,
   "reason": "rule-g-editorial",
-  "detail": "The editor's \"Argument\" summary at the head of the chapter (C-12)",
+  "detail": "A bracketed comment by the editor inside the text",
   "tombstone": null,
   "church_act": null,
   "span": {
-   "sha1": "a33eb8c83de075f26368d8d83e467d02a06fefb8",
-   "excerpt": "Argument."
+   "sha1": "2c2c45b1bfd0ae47ab365d6ab9ffe2198debbe11",
+   "excerpt": "Corinth put here by lapse of memory for Ephesus"
   },
   "judgment": null,
   "added_by": "5.6a",
@@ -17607,25 +17607,6 @@
  },
  {
   "id": "rm-14902",
-  "scope": "span",
-  "collection": "church-fathers",
-  "document_id": "73acfdb3-989b-5a1d-bf3a-4e0201c63e98",
-  "anchor": "iv.i",
-  "passage_id": null,
-  "reason": "rule-g-editorial",
-  "detail": "A bracketed comment by the editor inside the text",
-  "tombstone": null,
-  "church_act": null,
-  "span": {
-   "sha1": "37c5de52f04d00c54fb84edc9e27d9f3a4e90ff0",
-   "excerpt": "Acts xix 16 Corinth put here by lapse of memory for Ephesus"
-  },
-  "judgment": null,
-  "added_by": "5.6a",
-  "added_on": "2026-12-03"
- },
- {
-  "id": "rm-14903",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "73acfdb3-989b-5a1d-bf3a-4e0201c63e98",
@@ -17644,7 +17625,7 @@
   "added_on": "2026-12-03"
  },
  {
-  "id": "rm-14904",
+  "id": "rm-14903",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "73acfdb3-989b-5a1d-bf3a-4e0201c63e98",
@@ -17663,7 +17644,7 @@
   "added_on": "2026-12-03"
  },
  {
-  "id": "rm-14905",
+  "id": "rm-14904",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "73acfdb3-989b-5a1d-bf3a-4e0201c63e98",
@@ -17682,7 +17663,7 @@
   "added_on": "2026-12-03"
  },
  {
-  "id": "rm-14906",
+  "id": "rm-14905",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "73acfdb3-989b-5a1d-bf3a-4e0201c63e98",
@@ -17701,7 +17682,7 @@
   "added_on": "2026-12-03"
  },
  {
-  "id": "rm-14907",
+  "id": "rm-14906",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "73acfdb3-989b-5a1d-bf3a-4e0201c63e98",
@@ -17720,7 +17701,7 @@
   "added_on": "2026-12-03"
  },
  {
-  "id": "rm-14908",
+  "id": "rm-14907",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "73acfdb3-989b-5a1d-bf3a-4e0201c63e98",
@@ -17739,7 +17720,7 @@
   "added_on": "2026-12-03"
  },
  {
-  "id": "rm-14909",
+  "id": "rm-14908",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "73acfdb3-989b-5a1d-bf3a-4e0201c63e98",
@@ -17758,7 +17739,7 @@
   "added_on": "2026-12-03"
  },
  {
-  "id": "rm-14910",
+  "id": "rm-14909",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "73acfdb3-989b-5a1d-bf3a-4e0201c63e98",
@@ -17777,7 +17758,7 @@
   "added_on": "2026-12-03"
  },
  {
-  "id": "rm-14911",
+  "id": "rm-14910",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "73acfdb3-989b-5a1d-bf3a-4e0201c63e98",
@@ -17796,7 +17777,7 @@
   "added_on": "2026-12-03"
  },
  {
-  "id": "rm-14912",
+  "id": "rm-14911",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "73acfdb3-989b-5a1d-bf3a-4e0201c63e98",
@@ -17910,7 +17891,7 @@
   "added_on": "2026-12-03"
  },
  {
-  "id": "rm-14914",
+  "id": "rm-14913",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "73acfdb3-989b-5a1d-bf3a-4e0201c63e98",
@@ -17929,7 +17910,7 @@
   "added_on": "2026-12-03"
  },
  {
-  "id": "rm-14915",
+  "id": "rm-14914",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "73acfdb3-989b-5a1d-bf3a-4e0201c63e98",
@@ -17948,7 +17929,7 @@
   "added_on": "2026-12-03"
  },
  {
-  "id": "rm-14916",
+  "id": "rm-14915",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "73acfdb3-989b-5a1d-bf3a-4e0201c63e98",
@@ -17967,7 +17948,7 @@
   "added_on": "2026-12-03"
  },
  {
-  "id": "rm-14917",
+  "id": "rm-14916",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "73acfdb3-989b-5a1d-bf3a-4e0201c63e98",
@@ -17986,7 +17967,7 @@
   "added_on": "2026-12-03"
  },
  {
-  "id": "rm-14913",
+  "id": "rm-14912",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "73acfdb3-989b-5a1d-bf3a-4e0201c63e98",
@@ -18005,7 +17986,7 @@
   "added_on": "2026-12-03"
  },
  {
-  "id": "rm-14918",
+  "id": "rm-14917",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "73acfdb3-989b-5a1d-bf3a-4e0201c63e98",
@@ -18024,7 +18005,7 @@
   "added_on": "2026-12-03"
  },
  {
-  "id": "rm-14919",
+  "id": "rm-14918",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "73acfdb3-989b-5a1d-bf3a-4e0201c63e98",
@@ -18043,7 +18024,7 @@
   "added_on": "2026-12-03"
  },
  {
-  "id": "rm-14920",
+  "id": "rm-14919",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "73acfdb3-989b-5a1d-bf3a-4e0201c63e98",
@@ -18062,7 +18043,7 @@
   "added_on": "2026-12-03"
  },
  {
-  "id": "rm-14921",
+  "id": "rm-14920",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "73acfdb3-989b-5a1d-bf3a-4e0201c63e98",
@@ -18081,7 +18062,7 @@
   "added_on": "2026-12-03"
  },
  {
-  "id": "rm-14922",
+  "id": "rm-14921",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "73acfdb3-989b-5a1d-bf3a-4e0201c63e98",
@@ -18094,6 +18075,25 @@
   "span": {
    "sha1": "e27829b0b35c169d5830fafc53ecd52af395b06f",
    "excerpt": "ηκούσατε rec text ἀκούετε"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-03"
+ },
+ {
+  "id": "rm-14922",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "73acfdb3-989b-5a1d-bf3a-4e0201c63e98",
+  "anchor": "iv.viii/from-p17",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "279aeb14d59d8a36b60d2ad4a07fb063dc551897",
+   "excerpt": "vid"
   },
   "judgment": null,
   "added_by": "5.6a",
@@ -18130,8 +18130,8 @@
   "tombstone": null,
   "church_act": null,
   "span": {
-   "sha1": "279aeb14d59d8a36b60d2ad4a07fb063dc551897",
-   "excerpt": "vid"
+   "sha1": "9effddbd30778fcad1f06cdfafb4b1357b46807d",
+   "excerpt": "Hom 49 on St John"
   },
   "judgment": null,
   "added_by": "5.6a",
@@ -18427,15 +18427,15 @@
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "73acfdb3-989b-5a1d-bf3a-4e0201c63e98",
-  "anchor": "iv.xii",
+  "anchor": "iv.xii/from-p23",
   "passage_id": null,
   "reason": "rule-g-editorial",
   "detail": "A bracketed comment by the editor inside the text",
   "tombstone": null,
   "church_act": null,
   "span": {
-   "sha1": "d9d4e3302763fd046361b953ae705dc847402eeb",
-   "excerpt": "τοῦ"
+   "sha1": "e74b4d9a5d7b0aff68488b40ccdfb3133145e885",
+   "excerpt": "perhaps Achan Josh vii"
   },
   "judgment": null,
   "added_by": "5.6a",
@@ -18651,7 +18651,7 @@
   "added_on": "2026-12-03"
  },
  {
-  "id": "rm-14973",
+  "id": "rm-14974",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "73acfdb3-989b-5a1d-bf3a-4e0201c63e98",
@@ -18921,6 +18921,25 @@
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "73acfdb3-989b-5a1d-bf3a-4e0201c63e98",
+  "anchor": "iv.xxii/from-p25",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "279aeb14d59d8a36b60d2ad4a07fb063dc551897",
+   "excerpt": "vid"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-03"
+ },
+ {
+  "id": "rm-14971",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "73acfdb3-989b-5a1d-bf3a-4e0201c63e98",
   "anchor": "iv.xxiv/from-p39",
   "passage_id": null,
   "reason": "rule-g-editorial",
@@ -18936,7 +18955,7 @@
   "added_on": "2026-12-03"
  },
  {
-  "id": "rm-14971",
+  "id": "rm-14972",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "73acfdb3-989b-5a1d-bf3a-4e0201c63e98",
@@ -18947,15 +18966,15 @@
   "tombstone": null,
   "church_act": null,
   "span": {
-   "sha1": "1004cbb460ee286192eb79d4702ebe1b34569083",
-   "excerpt": "[See 1 Kings xxii. 23.]"
+   "sha1": "ce3df4d818316dd10c7bca5ae8539c894dc07dbb",
+   "excerpt": "See"
   },
   "judgment": null,
   "added_by": "5.6a",
   "added_on": "2026-12-03"
  },
  {
-  "id": "rm-14972",
+  "id": "rm-14973",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "73acfdb3-989b-5a1d-bf3a-4e0201c63e98",
@@ -27799,7 +27818,7 @@
   "added_on": "2026-11-10"
  },
  {
-  "id": "rm-14978",
+  "id": "rm-14980",
   "scope": "class",
   "collection": "church-fathers",
   "document_id": "9fcee0c7-2569-5831-9d00-17a8e6683ecf",
@@ -27818,7 +27837,7 @@
   "added_on": "2026-12-03"
  },
  {
-  "id": "rm-14980",
+  "id": "rm-14982",
   "scope": "class",
   "collection": "church-fathers",
   "document_id": "9fcee0c7-2569-5831-9d00-17a8e6683ecf",
@@ -27837,7 +27856,7 @@
   "added_on": "2026-12-03"
  },
  {
-  "id": "rm-14974",
+  "id": "rm-14975",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "9fcee0c7-2569-5831-9d00-17a8e6683ecf",
@@ -27856,7 +27875,26 @@
   "added_on": "2026-12-03"
  },
  {
-  "id": "rm-14975",
+  "id": "rm-14976",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "9fcee0c7-2569-5831-9d00-17a8e6683ecf",
+  "anchor": "v.vii/from-p51",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "dab70ad73e316b5c6fad20a307f97cf099799e05",
+   "excerpt": "vide infra"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-03"
+ },
+ {
+  "id": "rm-14977",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "9fcee0c7-2569-5831-9d00-17a8e6683ecf",
@@ -27875,7 +27913,7 @@
   "added_on": "2026-12-03"
  },
  {
-  "id": "rm-14976",
+  "id": "rm-14978",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "9fcee0c7-2569-5831-9d00-17a8e6683ecf",

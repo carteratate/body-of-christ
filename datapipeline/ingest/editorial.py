@@ -65,7 +65,10 @@ AUTHORIAL_CONTENTS = frozenset({
 # Argument", which the pattern does not take).
 AUTHORIAL_DIVS = frozenset({("npnf112.xml", "iv.i")})
 # The same research: the Refutation's book summaries are the author's, not "Argument"s.
-AUTHORIAL_ARGUMENTS = frozenset({"church-fathers/third-century-2.xml#iii.iii"})
+# So is the "Argument." line over Chrysostom's opening homily on First Corinthians (NPNF1-12),
+# the title of his own text.
+AUTHORIAL_ARGUMENTS = frozenset({"church-fathers/third-century-2.xml#iii.iii",
+                                 "church-fathers/npnf112.xml#iv"})
 
 # The works whose chapter titles are a later editor's, by source key: the Banquet, On the
 # Apparel of Women and To His Wife (1.8a); On the Trinity, the Enchiridion, On the
