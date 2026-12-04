@@ -114,9 +114,11 @@ def test_introductions_pairs_and_speakers_in_a_stanza_commentary():
 
 
 def test_a_speaker_is_marked_and_never_ends_a_piece():
-    assert [p for p, _ in J._pieces(["x " * 1700, "The Bride.", "y " * 1700])] == [0, 1]
+    assert [p for p, _ in J._pieces(["x " * 1700, "The Bride.", "y " * 1700], {"The Bride."})] \
+        == [0, 1]
     content = "The Bride.\n\nWhere hast Thou hidden Thyself?"
-    assert J._speaker_marks(content) == [{"at": 0, "end": 10, "level": 3, "role": "heading"}]
+    assert J._head_marks(content, {"The Bride.": 3}) == [
+        {"at": 0, "end": 10, "level": 3, "role": "heading"}]
 
 
 def test_a_stanza_out_of_order_or_a_missing_one_fails():
