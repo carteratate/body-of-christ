@@ -146,7 +146,7 @@
  "layout": "single-column",
  "side_notes": true,
  "baseline": {
-  "path": "_incoming/theologians/teresa-life.xml",
+  "path": "theologians/teresa-life.xml",
   "start": "^1 \\. I had a father and mother",
   "end": "^Abecedario, Tercer",
   "drop": "^(?!\\d+ \\. )"
