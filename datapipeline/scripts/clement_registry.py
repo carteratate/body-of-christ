@@ -49,7 +49,7 @@ NEW_KEY = f"{COLLECTION}/anf09.xml#xii.iv"
 OLD_DIV, NEW_DIV = "ii.ii", "xii.iv"
 # ANF I's chapter numerals that are not the letter's: its LVIII and LIX are 64 and 65.
 RENUMBERED = {"lviii": "lxiv", "lix": "lxv"}
-IDS = ((17001, 17099),)   # outside every block the plan allots (rm-16001 to rm-16999 is 5.3a's)
+IDS = ((15801, 15999),)   # from 5.6a's second block, after Chrysostom's NPNF1-13 and 1-14 (rm-15201 to rm-15800; Carter, 4 Dec 2026)
 NOTE_RULE = "common._p_text_without_notes"
 REASON = ("ANF I's text, which breaks off in chapter 57, was replaced by ANF IX's complete "
           "one: chapter {n} of the letter{renumbered}")
