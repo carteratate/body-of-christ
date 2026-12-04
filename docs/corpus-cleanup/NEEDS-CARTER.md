@@ -543,8 +543,6 @@ When Carter answers an entry, the implementer adds a line under it, `Answered <Y
   Answered 2026-11-21: its own papal document (option A), as #422.
 - **RF** [after Phase 4]. Put the retrieval follow-up issues in priority order.
 
-- **5.6b** [Phase 5, before the Catherine of Genoa PR's publish]. Found by that PR (4 Dec 2026). The 1907 *Life and Doctrine* holds three works, and only one is hers as she wrote or spoke it. Credit them as the research holds (R1 addendum, 4 Dec 2026): the Life to her confessor Cattaneo Marabotto and her disciple Ettore Vernazza, whose memoirs it was compiled from; the Spiritual Dialogue to Battista Vernazza, who wrote it in the 1540s; the Treatise on Purgatory to Catherine? Or keep all three under her name with the overview note alone? Recommended answer: credit them as the research holds, as the build does; a card for the Dialogue that names Catherine would misattribute it.
-
 ---
 
 ## C. Things only Carter can supply
