@@ -309,17 +309,6 @@
  },
  {
   "collection": "_incoming",
-  "path": "_incoming/theologians/anselm-devotions.xml",
-  "sha256": "ac4c75820d8cf80ee7b76ea8c59d056ee9e85d30c23876337b2a840fb629ccd9",
-  "bytes": 345840,
-  "url": "https://ccel.org/ccel/a/anselm/devotions.xml",
-  "acquired": "2026-10-05",
-  "hashed_on": "2026-10-05",
-  "role": "vendored-unregistered",
-  "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
- },
- {
-  "collection": "_incoming",
   "path": "_incoming/theologians/ascentofmindtogo0000unse/ascentofmindtogo0000unse_djvu.txt",
   "sha256": "a8f1587f911925c1b87e487c0b8fb56b8cb477f035a02c44ad1689fbf521bc92",
   "bytes": 422074,
@@ -6730,6 +6719,16 @@
   "sha256": "f29e0cf42983c39ba400a57cbcaab3c4b75868936db7f669c2d1493279b811c8",
   "bytes": 332558,
   "url": "https://ccel.org/ccel/a/anonymous2/cloud.xml",
+  "acquired": "2026-10-05",
+  "hashed_on": "2026-10-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/anselm-devotions.xml",
+  "sha256": "ac4c75820d8cf80ee7b76ea8c59d056ee9e85d30c23876337b2a840fb629ccd9",
+  "bytes": 345840,
+  "url": "https://ccel.org/ccel/a/anselm/devotions.xml",
   "acquired": "2026-10-05",
   "hashed_on": "2026-10-05",
   "role": "adapter-input"

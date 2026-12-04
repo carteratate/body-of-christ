@@ -31,7 +31,7 @@ from xml.etree.ElementTree import Element      # builds an element, parses nothi
 import defusedxml.ElementTree as ET
 
 import headings
-from model import Document
+from model import Document, Work
 from normalize.caps import smart_title_case
 from identity import PIECE_MARK
 from ingest import catena, gutenberg_text
@@ -79,6 +79,10 @@ ABANDONMENT_NOTE = ("In Henri Ramière's revised edition, which arranged the tre
                     "into books and chapters and gave them their titles.")
 MCMAHON_1884 = "Ella McMahon (1884)"
 MCMAHON_1887 = "Ella McMahon (1887)"
+WEBB_1903 = "Clement C. J. Webb (1903)"
+DEVOTIONS_NOTE = ("Webb's selection without the Proslogion, which TheoCorpus gives in "
+                  "Sidney Norton Deane's translation; two of its meditations and two of its "
+                  "prayers are not Anselm's.")
 LIFE_NOTE = ("Teresa's chapter headings, left out of the original translation, follow "
              "Benedict Zimmerman's 1904 edition.")
 
@@ -2065,6 +2069,91 @@ def _everlasting_chapters(root):
             _everlasting_titled(root, "vii", "Appendix II")]
     return out
 
+# --------------------------------------------------------------------------- Anselm
+
+# The Devotions of Saint Anselm (Webb, Methuen, 1903): Anselm's preface to his meditations
+# and prayers (iii.ii), four Meditations (iii.iii to iii.vi; the first in fourteen
+# sections), four Prayers (iii.vii) and five Letters of Spiritual Counsel (iii.viii). Each
+# piece is a work (D6). Each prints a number line ("MEDITATION II", "I"), which leads it,
+# and a title paragraph (centred, or hanging), marked level 1; Meditation I's title and the Prayers'
+# and Letters' group lines lead their first piece. Left out: the title page and contents
+# (i, ii.i), Webb's introduction (ii.ii), the Proslogion (iii.i; TheoCorpus gives it in
+# Deane's translation, one translation per work, Carter 4 Dec 2026), Webb's note before
+# the letters (iii.viii.i), his notes (rule G) and CCEL's indexes. Webb translated from
+# Gerberon's edition, which prints pieces under Anselm's name that Schmitt's critical
+# edition does not admit: Meditations I and III and Prayers I and II are credited to
+# Pseudo-Anselm (R1 addendum, 4 Dec 2026; Carter, 4 Dec 2026).
+# A piece's title paragraph: centred, or set hanging where it runs over lines.
+_DEVOTIONS_TITLES = frozenset({"center", "hang1"})
+_DEVOTIONS_PSEUDO = ("iii.iii", "iii.v", "iii.vii.i", "iii.vii.ii")
+# The divs the Devotions' document is built from; the checks' extractor reads only these
+# (`checks.source_text.VOLUME_SCOPE`), so the Proslogion left out is not counted missing.
+DEVOTIONS_SCOPE = ("iii.ii", "iii.iii", "iii.iv", "iii.v", "iii.vi", "iii.vii", "iii.viii")
+
+
+# Heading lines that are not the work's: Webb's note's, and the printer's at the end.
+_DEVOTIONS_NOT_HEADS = frozenset({"INTRODUCTORY NOTE", "PRINTED BY TURNBULL AND SPEARS, EDINBURGH"})
+
+
+def _devotions_heads(div) -> list[str]:
+    return [_text(h) for h in div if h.tag in _HEAD_TAGS and _text(h)
+            and _text(h) not in _DEVOTIONS_NOT_HEADS]
+
+
+def _devotions_title(div):
+    return next((p for p in div if p.tag == "p" and p.get("class") in _DEVOTIONS_TITLES), None)
+
+
+def _devotions_piece(div, book, lead=()):
+    """A piece under its number line (leading it) and its title (marked), labelled by
+    both as printed ("II. To Herlivin, Gondulf, and Maurice, …")."""
+    title = _devotions_title(div)
+    heads = tuple((h, 1) for h in _devotions_heads(div))
+    number = _title(heads[0][0].rstrip(".")) if heads else ""     # "Meditation II"
+    full = f"{number}. {_text(title).rstrip('.')}" if number else _text(title).rstrip(".")
+    own = ()
+    if title is not None:
+        own = ((title.get("id"), 1, headings.repeats_label(_text(title), full)
+                or headings.normalized(full).endswith(headings.normalized(_text(title)))),)
+    return (book, div, ChapterPlan(label=_clip(full), lead=tuple(lead) + heads,
+                                   headings=own, work_key=div.get("id")))
+
+
+def _devotions_chapters(root):
+    out = []
+    preface = _div(root, "iii.ii")
+    out.append((None, preface, ChapterPlan(
+        label="Preface to the Meditations and Prayers",
+        lead=tuple((h, 1, True) for h in _devotions_heads(preface)),
+        work_key="iii.ii")))
+    for div_id in ("iii.iii", "iii.iv", "iii.v", "iii.vi"):
+        meditation = _div(root, div_id)
+        number = _devotions_heads(meditation)[0].rstrip(".").title()   # "Meditation II"
+        sections = _div2s(meditation) or [d for d in meditation
+                                          if isinstance(d.tag, str) and d.tag == "div3"]
+        if not sections:
+            out.append(_devotions_piece(meditation, None))
+            continue
+        # Meditation I: its number and title lead its first section; each section is
+        # labelled by its own title under the meditation's.
+        title = _devotions_title(meditation)
+        lead = ((_devotions_heads(meditation)[0], 1), (_text(title), 1))
+        for k, section in enumerate(sections):
+            book, div, plan = _devotions_piece(section, number, lead if k == 0 else ())
+            out.append((book, div, ChapterPlan(label=plan.label, lead=plan.lead,
+                                               headings=plan.headings, work_key=div_id)))
+    for group, book in (("iii.vii", "Prayers"), ("iii.viii", "Letters of Spiritual Counsel")):
+        parent = _div(root, group)
+        divs = [d for d in parent if isinstance(d.tag, str) and d.tag == "div3"]
+        pieces = [d for d in divs if (d.get("title") or "").strip() != "Introductory Note."]
+        # The group's line ("PRAYERS OF ST ANSELM"; the Letters' stands in Webb's note's
+        # div) leads its first piece.
+        lead = tuple((h, 1) for d in [parent] + [d for d in divs if d not in pieces]
+                     for h in _devotions_heads(d))
+        for k, piece in enumerate(pieces):
+            out.append(_devotions_piece(piece, book, lead if k == 0 else ()))
+    return out
+
 WORKS: tuple[ThmlWork, ...] = (
     ThmlWork(file="teresa-castle2.xml", url="https://ccel.org/ccel/t/teresa/castle2.xml",
              title="The Interior Castle", author="Teresa of Avila", year=1577,
@@ -2103,6 +2192,10 @@ WORKS: tuple[ThmlWork, ...] = (
              translation="J. F. X. O'Conor (1900)", chapters=_autobiography_chapters,
              genre="other", notes=IGNATIUS_NOTE),
     # The two Gutenberg texts (`ingest.gutenberg_text`); neither names its translator.
+    ThmlWork(file="anselm-devotions.xml", url="https://ccel.org/ccel/a/anselm/devotions.xml",
+             title="The Devotions of Saint Anselm", author="Anselm", year=1109,
+             translation=WEBB_1903, chapters=_devotions_chapters, genre="other",
+             title_classes=_DEVOTIONS_TITLES, notes=DEVOTIONS_NOTE),
     ThmlWork(file="pg72411.txt", url="https://www.gutenberg.org/cache/epub/72411/pg72411.txt",
              title="The Glories of Mary", author="Alphonsus Liguori", year=1750,
              translation=ANONYMOUS_1852, chapters=_glories_chapters, genre="treatise",
@@ -2193,6 +2286,24 @@ WORKS: tuple[ThmlWork, ...] = (
 )
 
 
+def _works(chapters, work: ThmlWork) -> list[Work] | None:
+    """The works (D6) a plan's chapters belong to, in order, each titled by its first
+    chapter's label and credited to the document's author unless `_WORK_AUTHORS` names
+    another. None where no chapter has one."""
+    out: dict[str, Work] = {}
+    for _, _, plan in chapters:
+        key = getattr(plan, "work_key", None)
+        if key and key not in out:
+            out[key] = Work(work_key=key, ordinal=len(out) + 1, title=plan.label,
+                            author=_WORK_AUTHORS.get((work.file, key), work.author))
+    return list(out.values()) or None
+
+
+# Works by another writer inside a document, by (file, work key): the four pieces of the
+# Devotions Schmitt's critical edition does not admit as Anselm's.
+_WORK_AUTHORS = {("anselm-devotions.xml", key): "Pseudo-Anselm" for key in _DEVOTIONS_PSEUDO}
+
+
 def build_work(work: ThmlWork) -> Document:
     path = os.path.join(_SRC, work.file)
     root = (gutenberg_text.read_root(path, work.note_style) if work.ebook
@@ -2210,7 +2321,7 @@ def build_work(work: ThmlWork) -> Document:
     doc = make_doc(collection=COLLECTION, filename=f"../{SOURCE_DIR}/{work.file}",
                    author=work.author, title=work.title,
                    chapters=chapters, source_key=work.source_key,
-                   year=work.year, editor=editor,
+                   year=work.year, editor=editor, works=_works(chapters, work),
                    vulgate_references=bool(work.ebook) or work.file in _EDITION_REFERENCES,
                    extra_meta={"source_url": work.url,
                                **({"gutenberg_ebook": work.ebook} if work.ebook else {})})

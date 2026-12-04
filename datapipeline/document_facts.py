@@ -343,6 +343,8 @@ TRANSLATION_BY_KEY = {
     "church-fathers/npnf212.xml#iii.v": "James Barmby (1895)",
     "medieval/proslogium-monologium-and-cur-deus-homo.xml#iii": "Sidney Norton Deane (1903)",
     "medieval/proslogium-monologium-and-cur-deus-homo.xml#iv": "Sidney Norton Deane (1903)",
+    # 5.6b: the Appendix, Gaunilo's reply and Anselm's answer.
+    "medieval/proslogium-monologium-and-cur-deus-homo.xml#v": "Sidney Norton Deane (1903)",
     "medieval/proslogium-monologium-and-cur-deus-homo.xml#vi": "James Gardiner Vose (1854-1855)",
 }
 # Councils 1 to 7 come from Percival's volume of the Nicene and Post-Nicene Fathers.

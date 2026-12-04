@@ -66277,6 +66277,25 @@
   "added_on": "2026-11-28"
  },
  {
+  "id": "rm-10629",
+  "scope": "class",
+  "collection": "medieval",
+  "document_id": "30230f88-3bb2-57b9-852a-626c5f9da4a5",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Webb's notes (ThML <note>), called in the passages, among them his Gerberon numbers; only their count is kept, as editor_note_count, and their Scripture references as footnotes.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 174
+  },
+  "judgment": null,
+  "added_by": "5.6b",
+  "added_on": "2026-12-04"
+ },
+ {
   "id": "rm-10608",
   "scope": "class",
   "collection": "medieval",

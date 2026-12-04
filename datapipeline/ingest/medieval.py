@@ -16,7 +16,7 @@ import re
 
 import defusedxml.ElementTree as ET
 
-from model import Document
+from model import Document, Work
 from normalize.caps import smart_title_case
 from ingest.common import _block_text, _build_parent_map, _cf_skippable, iter_chapters
 from ingest.editorial import ChapterEdit, Editor, Removed
@@ -29,6 +29,18 @@ _SRC = os.path.join(os.path.dirname(os.path.dirname(__file__)), "sources", "medi
 # its own (the plan, 1.9). The Proslogium's year is a range, shown as `date_display`.
 _WORK_YEARS = {"Monologium": 1076, "Proslogium": 1077, "Anselm's Cur Deus Homo": 1098}
 _WORK_DATES = {"Proslogium": "1077 to 1078"}
+# The Appendix of Anselm's file (div v), built as its own document (5.6b; Carter, 4 Nov
+# 2026): Gaunilo's "In Behalf of the Fool" (v.i) and Anselm's reply, "Anselm's
+# Apologetic" (v.ii), each a work (D6) under its author. Gaunilo replied to the
+# Proslogium soon after it (1077 to 1078), and Anselm answered him (R1 addendum, 4 Dec
+# 2026).
+_GAUNILO_DIV = "v"
+_GAUNILO_WORKS = (("v.i", "In Behalf of the Fool", "Gaunilo"),
+                  ("v.ii", "Anselm's Apologetic", "Anselm"))
+# Each work's printed title lines, by paragraph id: "IN BEHALF OF THE FOOL." over "AN
+# ANSWER TO THE ARGUMENT OF ANSELM IN THE PROSLOGIUM." and "BY GAUNILON, A MONK OF
+# MARMOUTIER."; "ANSELM'S APOLOGETIC." over "IN REPLY TO GAUNILON'S ANSWER …".
+_GAUNILO_HEADS = {"v.i": ("v.i-p1", "v.i-p2", "v.i-p3"), "v.ii": ("v.ii-p1", "v.ii-p2")}
 # The source's work titles that are not the work's title.
 _WORK_TITLES = {"Anselm's Cur Deus Homo": "Cur Deus Homo"}
 
@@ -71,10 +83,18 @@ def _anselm_front_matter(title: str) -> bool:
 class _MedievalEditor(Editor):
     """Rule G for a medieval work. A preface of Anselm's opens with the editor's summary
     of the work ("In this brief work the author aims at…", class `SectionInfo`), which
-    leaves the text; his chapters' `SectionInfo` lines are his own capitula and stay."""
+    leaves the text; his chapters' `SectionInfo` lines are his own capitula and stay.
+    A title line the Appendix's plan marks (`_GAUNILO_HEADS`) stays, though it repeats
+    the label `Editor` would drop it for."""
 
     def chapter(self, elem, label: str) -> ChapterEdit:
         edit = super().chapter(elem, label)
+        kept = {pid for heads in _GAUNILO_HEADS.values() for pid in heads}
+        for block in elem:
+            if block.get("id") in kept and edit.dropped.get(id(block)) == "heading":
+                del edit.dropped[id(block)]
+                edit.removed = [x for x in edit.removed
+                                if x.block != edit.locators[id(block)]]
         if (elem.get("title") or "").strip().lower() == "preface":
             for block in elem:
                 if block.tag == "p" and block.get("class") == "SectionInfo":
@@ -137,6 +157,9 @@ def build_documents() -> list[Document]:
                 if d:
                     d.date_display = _WORK_DATES.get(source_title)
                     docs.append(d)
+            d = _gaunilo(filename, root, parent_map, author, extra)
+            if d:
+                docs.append(d)
         else:
             source_key = f"medieval/{filename}"
             editor = _MedievalEditor(filename, source_key, parent_map)
@@ -148,6 +171,46 @@ def build_documents() -> list[Document]:
                 d.translation = _translation(filename)
                 docs.append(d)
     return distinct_titles(docs)
+
+
+def _gaunilo(filename: str, root, parent_map, author: str, extra: dict) -> Document | None:
+    """The Appendix's two works as one document, "In Behalf of the Fool" by Gaunilo with
+    Anselm's reply; None for a file with no such Appendix."""
+    div = next((d for d in root.iter("div1") if d.get("id") == _GAUNILO_DIV
+                and (d.get("title") or "").strip().lower() == "appendix"), None)
+    if div is None:
+        return None
+    source_key = f"medieval/{filename}#{_GAUNILO_DIV}"
+    editor = _MedievalEditor(filename, source_key, parent_map)
+
+    def work_of(elem) -> str:
+        key = elem.get("id")
+        return next(w for w, _, _ in _GAUNILO_WORKS if key == w or key.startswith(w + "."))
+
+    titles = {w: title for w, title, _ in _GAUNILO_WORKS}
+    chapters = []
+    for _, elem, plan in _chapters(filename, div, parent_map, editor, _anselm_front_matter):
+        key = work_of(elem)
+        if elem.get("id") == key:
+            # The work's own opening: its printed title lines, marked (the title level 1,
+            # the lines under it level 2), labelled by the work's title.
+            heads = _GAUNILO_HEADS[key]
+            chapters.append((None, elem, ChapterPlan(
+                label=titles[key], work_key=key,
+                headings=tuple((pid, 1 if k == 0 else 2, k == 0)
+                               for k, pid in enumerate(heads)))))
+        else:
+            # A chapter of the reply, under its "CHAPTER I." line, marked.
+            head = next(" ".join(_block_text(h).split()) for h in elem
+                        if h.tag in ("h2", "h3", "h4"))
+            chapters.append((titles[key], elem, ChapterPlan(
+                work_key=key, lead=((head, 1, True),))))
+    works = [Work(work_key=w, ordinal=n, title=title, author=who)
+             for n, (w, title, who) in enumerate(_GAUNILO_WORKS, 1)]
+    return make_doc(collection=COLLECTION, filename=filename, author="Gaunilo",
+                    title="In Behalf of the Fool", chapters=chapters,
+                    source_key=source_key, year=1078, extra_meta=extra, editor=editor,
+                    works=works)
 
 
 def _translation(filename: str) -> str:

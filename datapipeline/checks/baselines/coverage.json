@@ -7,7 +7,7 @@
   "church-fathers": "worktree-bridge-cse_01MzvQViEs9wBfe6rarDy8XB 7e34df7",
   "councils": "feat/1.2b-trent-waterworth 656e43a",
   "encyclicals": "worktree-bridge-cse_01A8fdmje4m5ou3yKwMSugB5 aee69b1",
-  "medieval": "feat/5.6b-caussade-chesterton 288a4153",
+  "medieval": "feat/5.6b-anselm 8d40f3c5",
   "papal-documents": "feat/203-papal-universal-law e5c9867",
   "summa": "feat/1.7-summa-adapter 74b5329",
   "church-law": "feat/203-papal-universal-law e5c9867",
@@ -1311,8 +1311,8 @@
   },
   "medieval/proslogium-monologium-and-cur-deus-homo.xml": {
    "body_chars": 435044,
-   "covered_chars": 392665,
-   "pct": 90.26
+   "covered_chars": 434198,
+   "pct": 99.81
   },
   "papal-documents/dies-domini.html": {
    "body_chars": 115646,
@@ -1688,6 +1688,11 @@
    "body_chars": 14059391,
    "covered_chars": 14048828,
    "pct": 99.92
+  },
+  "medieval/../theologians/anselm-devotions.xml": {
+   "body_chars": 115277,
+   "covered_chars": 115277,
+   "pct": 100.0
   }
  },
  "documents": {
@@ -4392,6 +4397,20 @@
    "body_chars": 104547,
    "covered_chars": 94547,
    "pct": 90.43
+  },
+  "30230f88-3bb2-57b9-852a-626c5f9da4a5": {
+   "collection": "medieval",
+   "source_file": "../theologians/anselm-devotions.xml",
+   "body_chars": 115277,
+   "covered_chars": 115277,
+   "pct": 100.0
+  },
+  "d2f86b15-63a7-51e5-b1ae-46e1b416f97e": {
+   "collection": "medieval",
+   "source_file": "proslogium-monologium-and-cur-deus-homo.xml",
+   "body_chars": 41533,
+   "covered_chars": 41533,
+   "pct": 100.0
   }
  }
 }

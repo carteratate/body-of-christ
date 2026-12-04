@@ -69,6 +69,7 @@ def test_the_documents_under_the_collection_key():
                             "The Autobiography of St. Ignatius",
                             "The Catholic Church and Conversion",
                             "The Cloud of Unknowing",
+                            "The Devotions of Saint Anselm",
                             "The Everlasting Man",
                             "The Glories of Mary",
                             "The Idea of a University",
@@ -86,7 +87,8 @@ def test_the_documents_under_the_collection_key():
                             "Thérèse of Lisieux", "Ignatius of Loyola",
                             "Alphonsus Liguori", "Brother Lawrence", "John Henry Newman",
                             "Anonymous", "Walter Hilton", "Blaise Pascal", "G. K. Chesterton",
-                            "Thomas Aquinas (compiler)", "Jean-Pierre de Caussade")
+                            "Thomas Aquinas (compiler)", "Jean-Pierre de Caussade",
+                            "Anselm")
         # The source key is the file's path under sources/.
         assert "../" + d.metadata["source_key"] == d.metadata["source_file"]
     assert (_castle().year, _life().year) == (1577, 1565)
@@ -1281,3 +1283,44 @@ def test_english_originals_name_no_translator():
     # Any other document with no translation still names none and is refused.
     assert document_facts.card_translator(
         {"document_id": "x", "translation": "", "source_credit": "Sourced via CCEL.org"}) is None
+
+
+# --------------------------------------------------------------------------- Anselm
+
+def _devotions():
+    return _built()["The Devotions of Saint Anselm"]
+
+
+def test_devotions_leave_out_webbs_proslogion_and_credit_pseudo_anselm():
+    doc = _devotions()
+    labels = _labels(doc)
+    assert labels[0] == "Preface to the Meditations and Prayers"       # Anselm's own
+    assert labels[1].startswith("Meditation I · I. That we were created")
+    assert "Meditation II. Concerning the Terrors of the Day of Judgment. An Incentive to " \
+        "Tears" in labels
+    assert labels[-1] == "Letters of Spiritual Counsel · V. To Robert and the Devout Women " \
+        "under his Care"
+    text = _text(doc)
+    # The Proslogion is Deane's in TheoCorpus (one translation per work, Carter 4 Dec 2026).
+    assert "PROSLOGION" not in text and "Proslogion" not in labels[0]
+    assert "Note on the Argument" not in " ".join(labels)
+    for gone in ("INTRODUCTORY NOTE", "though Anselm had a great reputation",
+                 "PRINTED BY TURNBULL", "in Gerberon’s edition"):
+        assert gone not in text
+    # Schmitt's critical edition does not admit four pieces (R1 addendum, 4 Dec 2026).
+    # Meditations I and III, Prayers I and II.
+    assert {w.work_key for w in doc.works if w.author == "Pseudo-Anselm"} == {
+        "iii.iii", "iii.v", "iii.vii.i", "iii.vii.ii"}
+    assert len(doc.works) == 14
+    assert sum(p.metadata.get("editor_note_count", 0) for p in doc.passages) == 174
+    assert (doc.year, doc.translation, doc.notes) == (1109, T.WEBB_1903, T.DEVOTIONS_NOTE)
+
+
+def test_devotions_mark_each_pieces_number_and_title():
+    doc = _devotions()
+    first = next(p for p in doc.passages if p.chapter_label.startswith("Prayers · I."))
+    assert _heads(first) == [("PRAYERS OF ST ANSELM", 1, False), ("I", 1, False),
+                             ("A Prayer of Praise and Thanksgiving to God.", 1, True)]
+    herlwin = next(p for p in doc.passages if "Herlivin" in p.chapter_label)
+    assert _heads(herlwin)[1][2]                        # the label says the printed title
+

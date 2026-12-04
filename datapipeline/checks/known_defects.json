@@ -15,10 +15,6 @@
   "fixed_by": "1.8e",
   "description": "93.01% covered: whole works holding their text directly in a div dropped (1.8e), and <verse> blocks (1.10b)"
  },
- "coverage.medieval.proslogium-monologium-and-cur-deus-homo.xml": {
-  "fixed_by": "5.6b",
-  "description": "90.26% covered: Gaunilo's reply with Anselm's answer (5.6b) dropped"
- },
  "sequence.bible_verses.duplicated:ESG/8": {
   "fixed_by": "1.4a",
   "description": "Esther 8:13 holds Greek addition E (4,183 characters, R3), longer than one card, so it is cut across two pieces (\"Esther 8:12–13\", \"Esther 8:13\"). 1.4a cannot shorten it: the Decision log (Esther additions numbering, R3) keeps WEB-C's verse numbers, so there are no lettered verses to cut at. Left for Carter to reassign or accept.",
@@ -139,54 +135,6 @@
  "sequence.thml_chapters.missing:church-fathers/third-fourth-century.xml#xii.iv": {
   "fixed_by": "1.8e",
   "description": "whole work \"The Liturgy of the Blessed Apostles\" holds its text directly in its div and is dropped"
- },
- "sequence.thml_chapters.missing:medieval/proslogium-monologium-and-cur-deus-homo.xml#v.i": {
-  "fixed_by": "5.6b",
-  "description": "\"In Behalf of the Fool\" (Gaunilo's reply or Anselm's answer) is excluded; it comes in with 5.6b (Carter, 4 Nov 2026)"
- },
- "sequence.thml_chapters.missing:medieval/proslogium-monologium-and-cur-deus-homo.xml#v.ii": {
-  "fixed_by": "5.6b",
-  "description": "\"Anselm's Apologetic\" (Gaunilo's reply or Anselm's answer) is excluded; it comes in with 5.6b (Carter, 4 Nov 2026)"
- },
- "sequence.thml_chapters.missing:medieval/proslogium-monologium-and-cur-deus-homo.xml#v.ii.i": {
-  "fixed_by": "5.6b",
-  "description": "\"Chapter I\" (Gaunilo's reply or Anselm's answer) is excluded; it comes in with 5.6b (Carter, 4 Nov 2026)"
- },
- "sequence.thml_chapters.missing:medieval/proslogium-monologium-and-cur-deus-homo.xml#v.ii.ii": {
-  "fixed_by": "5.6b",
-  "description": "\"Chapter II\" (Gaunilo's reply or Anselm's answer) is excluded; it comes in with 5.6b (Carter, 4 Nov 2026)"
- },
- "sequence.thml_chapters.missing:medieval/proslogium-monologium-and-cur-deus-homo.xml#v.ii.iii": {
-  "fixed_by": "5.6b",
-  "description": "\"Chapter III\" (Gaunilo's reply or Anselm's answer) is excluded; it comes in with 5.6b (Carter, 4 Nov 2026)"
- },
- "sequence.thml_chapters.missing:medieval/proslogium-monologium-and-cur-deus-homo.xml#v.ii.iv": {
-  "fixed_by": "5.6b",
-  "description": "\"Chapter IV\" (Gaunilo's reply or Anselm's answer) is excluded; it comes in with 5.6b (Carter, 4 Nov 2026)"
- },
- "sequence.thml_chapters.missing:medieval/proslogium-monologium-and-cur-deus-homo.xml#v.ii.ix": {
-  "fixed_by": "5.6b",
-  "description": "\"Chapter IX\" (Gaunilo's reply or Anselm's answer) is excluded; it comes in with 5.6b (Carter, 4 Nov 2026)"
- },
- "sequence.thml_chapters.missing:medieval/proslogium-monologium-and-cur-deus-homo.xml#v.ii.v": {
-  "fixed_by": "5.6b",
-  "description": "\"Chapter V\" (Gaunilo's reply or Anselm's answer) is excluded; it comes in with 5.6b (Carter, 4 Nov 2026)"
- },
- "sequence.thml_chapters.missing:medieval/proslogium-monologium-and-cur-deus-homo.xml#v.ii.vi": {
-  "fixed_by": "5.6b",
-  "description": "\"Chapter VI\" (Gaunilo's reply or Anselm's answer) is excluded; it comes in with 5.6b (Carter, 4 Nov 2026)"
- },
- "sequence.thml_chapters.missing:medieval/proslogium-monologium-and-cur-deus-homo.xml#v.ii.vii": {
-  "fixed_by": "5.6b",
-  "description": "\"Chapter VII\" (Gaunilo's reply or Anselm's answer) is excluded; it comes in with 5.6b (Carter, 4 Nov 2026)"
- },
- "sequence.thml_chapters.missing:medieval/proslogium-monologium-and-cur-deus-homo.xml#v.ii.viii": {
-  "fixed_by": "5.6b",
-  "description": "\"Chapter VIII\" (Gaunilo's reply or Anselm's answer) is excluded; it comes in with 5.6b (Carter, 4 Nov 2026)"
- },
- "sequence.thml_chapters.missing:medieval/proslogium-monologium-and-cur-deus-homo.xml#v.ii.x": {
-  "fixed_by": "5.6b",
-  "description": "\"Chapter X\" (Gaunilo's reply or Anselm's answer) is excluded; it comes in with 5.6b (Carter, 4 Nov 2026)"
  },
  "coverage.roman-curia.considerations-regarding-proposals-to-give-legal-recognition-to-unions-between-homosexual-persons.html": {
   "fixed_by": "5.3a",
