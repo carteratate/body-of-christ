@@ -317,7 +317,7 @@ def chapters(treatise: Treatise, passages: list[dict]) -> list[_Chapter]:
                     out[-1].paragraphs.append(para)
                     continue
                 # The OCR reads the small type's closing full stop as a comma at times.
-                title = strip_calls(para).rstrip('.,')
+                title = _open_quotes(strip_calls(para)).rstrip('.,')
                 out[-1].title = title + "."
                 out[-1].label += f". {title}"
             elif m := _SECTION.match(para):
@@ -429,11 +429,17 @@ def load_verse(work: str) -> list[dict]:
         return json.load(f).get(work, [])
 
 
-def _stanza_lines(stanzas: list[dict]) -> list[tuple[str, list[list[str]]]]:
-    """(numeral, the stanza's parts' lines as normalized words) for each stanza."""
-    return [(s["numeral"], [[_norm(w) for w in line.split() if _norm(w)]
-                            for part in s["parts"] for line in part["lines"]])
-            for s in stanzas]
+def _stanza_lines(stanzas: list[dict]) -> list[tuple[str | None, list[list[str]]]]:
+    """(numeral, the stanza's parts' lines as normalized words) for each stanza, then (None,
+    lines) for each of its `variants`: the stanza as a chapter reprints it, in other words
+    ("In darkness, and in safety," for "In darkness and obscurity,")."""
+    def words(lines: list[str]) -> list[list[str]]:
+        return [[_norm(w) for w in line.split() if _norm(w)] for line in lines]
+    out: list[tuple[str | None, list[list[str]]]] = []
+    for s in stanzas:
+        out.append((s["numeral"], words([line for part in s["parts"] for line in part["lines"]])))
+        out += [(None, words(variant)) for variant in s.get("variants", [])]
+    return out
 
 
 def _as_verse(para: str, stanzas) -> tuple[str, str | None]:

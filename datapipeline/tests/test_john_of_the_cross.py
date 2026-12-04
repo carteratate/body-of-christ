@@ -408,21 +408,20 @@ def test_a_poem_chapter_shows_each_numeral_before_its_speaker():
                    STANZA)[1] == {}
 
 
-@pytest.mark.parametrize("work", [t.work for t in J.TREATISES if J.load_verse(t.work)])
-def test_every_stanza_of_the_verse_file_is_a_paragraph_of_its_work(work):
-    from ocr.fixes import read_text
-    text = read_text(work)
-    paras = {" ".join(J._norm(w) for w in q.split() if J._norm(w))
-             for p in text["passages"] for q in p["text"].split("\n\n")}
-    flat = " ".join(" ".join(J._norm(w) for w in q.split() if J._norm(w))
-                    for p in text["passages"] for q in p["text"].split("\n\n"))
-    numerals = []
-    for stanza in J.load_verse(work):
-        numerals.append(J.roman(stanza["numeral"]))
+@pytest.mark.parametrize("index", [i for i, t in enumerate(J.TREATISES) if J.load_verse(t.work)])
+def test_each_poem_is_built_in_the_verse_files_lines(index):
+    treatise = J.TREATISES[index]
+    document = J.build_document(treatise)
+    built = {tuple(" ".join(J._norm(w) for w in line.split() if J._norm(w)) for line in q.split("\n"))
+             for p in document.passages for q in p.content.split("\n\n") if "\n" in q}
+    numerals = [s["numeral"] for s in J.load_verse(treatise.work)]
+    assert numerals == [J._numeral(n) for n in range(1, len(numerals) + 1)]
+    for stanza in J.load_verse(treatise.work):
         for part in stanza["parts"]:
-            words = " ".join(J._norm(w) for line in part["lines"] for w in line.split() if J._norm(w))
-            assert words in paras or words in flat, (work, stanza["numeral"])
-    assert numerals == list(range(1, len(numerals) + 1))
+            if len(part["lines"]) < 2:
+                continue
+            lines = tuple(" ".join(J._norm(w) for w in line.split() if J._norm(w)) for line in part["lines"])
+            assert lines in built, (treatise.work, stanza["numeral"])
 
 
 @pytest.mark.parametrize("index", [i for i, t in enumerate(J.TREATISES) if J.load_verse(t.work)])
@@ -434,3 +433,16 @@ def test_each_poem_shows_its_numerals_in_order_as_headings(index):
     marked = [p.content[m["at"]:m["end"]] for p in poem
               for m in (p.metadata or {}).get("headings") or [] if m["level"] == 2]
     assert marked == [s["numeral"] for s in J.load_verse(treatise.work)]
+
+
+@pytest.mark.parametrize("index", [i for i, t in enumerate(J.TREATISES)
+                                   if any(s.get("variants") for s in J.load_verse(t.work))])
+def test_a_stanza_reprinted_in_other_words_keeps_its_printed_lines(index):
+    treatise = J.TREATISES[index]
+    document = J.build_document(treatise)
+    built = {tuple(" ".join(J._norm(w) for w in line.split() if J._norm(w)) for line in q.split("\n"))
+             for p in document.passages for q in p.content.split("\n\n") if "\n" in q}
+    for stanza in J.load_verse(treatise.work):
+        for variant in stanza.get("variants", []):
+            lines = tuple(" ".join(J._norm(w) for w in line.split() if J._norm(w)) for line in variant)
+            assert lines in built, (treatise.work, stanza["numeral"], variant[0])
