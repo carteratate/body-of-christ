@@ -912,7 +912,8 @@ def test_npnf112_builds_the_homilies_on_corinthians():
     assert "(Ps. li. 17. " in text and "(Ephes. iii. 8.)" in text
     for kept in ("(Acts xii. 25. τὴν διακονίαν)", "(εἶδον δτι)", "(ἰσχὺσαι)"):
         assert unicodedata.normalize("NFC", kept) in unicodedata.normalize("NFC", text), kept
-    assert "rec. text" not in text and "ἰασάμην" not in text
+    assert "rec. text" not in text and "(Ps. cii. 25.)" in text
+    assert unicodedata.normalize("NFC", "ἰασάμην") not in unicodedata.normalize("NFC", text)
     # A note that opens with a Scripture reference keeps it; a supplied word in a gloss stays.
     assert "In this city (Acts xix. 16.) also" in text and "(1 Kings xxii. 23.)" in text
     assert "lapse of memory" not in text and "Achan" not in text and "Hom. 49." not in text
