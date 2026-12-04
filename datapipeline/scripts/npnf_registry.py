@@ -58,7 +58,9 @@ ITEM = "5.6a"
 # rm-14001 onward in his own PR.
 # NPNF1-09's PR allocates only from its own range, 300 of Chrysostom's for each of his six
 # volumes (rm-14001 to rm-14299), so it never continues the blocks above; at merge it
-# joins them. NPNF1-10's PR, stacked on NPNF1-09's, allocates from rm-14301 to rm-14599.
+# joins them. NPNF1-10's PR, stacked on NPNF1-09's, allocates from rm-14301 to rm-14599;
+# NPNF1-11's, stacked on NPNF1-10's, from rm-14601 to rm-14899; NPNF1-12's, stacked on
+# NPNF1-11's, from rm-14901 to rm-15199.
 # 5.6a's second part (Athanasius, Ephrem and Aphrahat, Jerome, Hilary, John Damascene,
 # Gregory of Nyssa, Cassian, Vincent of Lérins) takes rm-17001 to rm-17999 (Carter, 3 Dec
 # 2026), each volume its own range: NPNF2-04 rm-17001 to rm-17399.
@@ -89,6 +91,8 @@ CONSTANTINOPLE_II = {"issuer": "Second Council of Constantinople", "date": "0553
 R1_LEO_GREGORY = R1_ADDENDUM.replace("(Basil)", "(Leo and Gregory the Great)")
 R1_CHRYSOSTOM = R1_ADDENDUM.replace("(Basil)", "(Chrysostom, NPNF1-09)")
 R1_CHRYSOSTOM_110 = R1_ADDENDUM.replace("(Basil)", "(Chrysostom, NPNF1-10)")
+R1_CHRYSOSTOM_111 = R1_ADDENDUM.replace("(Basil)", "(Chrysostom, NPNF1-11)")
+R1_CHRYSOSTOM_112 = R1_ADDENDUM.replace("(Basil)", "(Chrysostom, NPNF1-12)")
 R1_ATHANASIUS = R1_ADDENDUM.replace("(Basil)", "(Athanasius, NPNF2-04)")
 T_LUCIFERIAN = ("Removed because this letter is a forgery by a follower of Lucifer of "
                 "Cagliari's schism, who was not in communion with the Church when he wrote "
@@ -108,6 +112,10 @@ EXCLUDED = {
     "npnf109.xml": {},
     # NPNF1-10: Chrysostom's homilies on Matthew alone.
     "npnf110.xml": {},
+    # NPNF1-11: Chrysostom's homilies on Acts and Romans alone.
+    "npnf111.xml": {},
+    # NPNF1-12: Chrysostom's homilies on First and Second Corinthians alone.
+    "npnf112.xml": {},
     # NPNF2-07: Cyril and Gregory of Nazianzus are Doctors, and the volume prints no
     # letter by another writer.
     "npnf207.xml": {},
@@ -267,6 +275,16 @@ RULE_A = {
         **_DOCTOR_RULE_A,
         "decision_basis": "John Chrysostom is a Doctor of the Church: limit 2 passes his "
                           f"works whatever their date ({R1_CHRYSOSTOM_110})."},
+    **{f"church-fathers/npnf111/{div}": {
+        **_DOCTOR_RULE_A,
+        "decision_basis": "John Chrysostom is a Doctor of the Church: limit 2 passes his "
+                          f"works whatever their date ({R1_CHRYSOSTOM_111})."}
+       for div in ("vi", "vii")},
+    **{f"church-fathers/npnf112/{div}": {
+        **_DOCTOR_RULE_A,
+        "decision_basis": "John Chrysostom is a Doctor of the Church: limit 2 passes his "
+                          f"works whatever their date ({R1_CHRYSOSTOM_112})."}
+       for div in ("iv", "v")},
     **{f"church-fathers/npnf210/{div}": _DOCTOR_210
        for div in ("iv.i", "iv.ii", "iv.iii", "iv.iv", "iv.v", "iv.vi", "iv.vii", "iv.viii",
                    "v")},
@@ -672,6 +690,12 @@ def lifted(before: registry.WorkRegistry, staged: registry.WorkRegistry,
 
 # A work's translator where the volume's row names several (its title page).
 TRANSLATORS = {"npnf110.xml#iii": "George Prevost; revised by M. B. Riddle",
+               "npnf111.xml#vi": "J. Walker, J. Sheppard and H. Browne; revised by George B. "
+                                 "Stevens",
+               "npnf111.xml#vii": "J. B. Morris and W. H. Simcox; revised by George B. "
+                                  "Stevens",
+               "npnf112.xml#iv": "H. K. Cornish and J. Medley; revised by Talbot W. Chambers",
+               "npnf112.xml#v": "J. Ashworth; revised by Talbot W. Chambers",
                # NPNF2-04: Robertson's own, and the Oxford translations he revised.
                **{f"npnf204.xml#{k}": "Archibald Robertson"
                   for k in ("vi.ii", "x.ii", "xi.ii", "xxiii.ii", "xxiv.ii", "xxv.ii.ii",

@@ -14,6 +14,7 @@ Urbanus's text held directly in its work div, and the works inside one document 
 """
 from __future__ import annotations
 
+import json
 import os
 import re
 from dataclasses import dataclass, field, replace
@@ -234,6 +235,25 @@ NPNF_WORKS = {
         NpnfWork("iii", "John Chrysostom", "Homilies on the Gospel of Saint Matthew",
                  skip=frozenset({"iii.i", "iii.ii", "iii.iii"}), style="homilies", works=True),
     ),
+    # NPNF1-11: the fifty-five homilies on Acts and the thirty-two on Romans, with "The
+    # Argument", Chrysostom's opening homily on Romans; Marriott's Oxford preface to
+    # Romans (vii.i), Romans' title page (the own text of vii) and the volume's title pages
+    # and prefaces outside these divs are not read.
+    "npnf111.xml": (
+        NpnfWork("vi", "John Chrysostom", "Homilies on the Acts of the Apostles",
+                 style="homilies", works=True),
+        NpnfWork("vii", "John Chrysostom", "Homilies on the Epistle to the Romans",
+                 skip=frozenset({"vii.i"}), style="homilies", works=True),
+    ),
+    # NPNF1-12: the forty-four homilies on First Corinthians, opened by Chrysostom's
+    # "Argument", and the thirty on Second Corinthians; the volume's title pages and the
+    # Oxford and American prefaces (iii) are not read.
+    "npnf112.xml": (
+        NpnfWork("iv", "John Chrysostom", "Homilies on the First Epistle to the Corinthians",
+                 style="homilies", works=True),
+        NpnfWork("v", "John Chrysostom", "Homilies on the Second Epistle to the Corinthians",
+                 style="homilies", works=True),
+    ),
     # NPNF2-04 beside On the Incarnation (`VOLUME_WORKS`): Athanasius's other works, and
     # the documents by others the volume prints with them (`ingest.npnf204`). The Four
     # Discourses are one document, each Discourse a work.
@@ -309,7 +329,10 @@ _NPNF_EDITOR_SPANS = {
     # The translator's source line under Gregory's quotation of Homer (Letter V).
     ("npnf207.xml", "iv.iii.iv-p6"): ("—Od. viii. 492.",),
     # Barmby's reading from Bede, in Augustine's tenth question (Register XI, 64).
-    ("npnf213.xml", "ii.vii.xxx-p54"): (" (ministerium: in Bede, mysterium)",)}
+    ("npnf213.xml", "ii.vii.xxx-p54"): (" (ministerium: in Bede, mysterium)",),
+    # NPNF1-11, Acts Homily XLIX: the Authorized Version's rendering after a reference
+    # whose parenthesis the transcription closes too early.
+    ("npnf111.xml", "vi.xlix-p17"): (" “A man and a wife that agree together.” E.V.)",)}
 _NPNF_NUMBER = re.compile(r"^(Chapter|Homily|Letter) ([IVXLC]+)\.$")
 _CANONICA = re.compile(r"^\(?Canonica \w+\.?\)?$")
 # NPNF2-07: Cyril's number lines ("Lecture IV.", "FIRST CATECHETICAL LECTURE"), Gregory's
@@ -861,6 +884,31 @@ class _NpnfEditor(Editor):
                 if id(block) not in read:
                     edit.removed.append(Removed(edit.locators[id(block)], "bracket",
                                                 span.strip()))
+            if self.source_file in _BRACKETED_SECTIONS:
+                marked = _BRACKETED_SECTION.sub(r"\1.", marked)
+            if self.source_file in _ORDER_MARKED and (block.get("id") or "").startswith(
+                    _ORDER_MARKED[self.source_file]):
+                out, spans, cuts = _cut_order_marks(marked)
+                if id(block) not in read:
+                    edit.removed += [Removed(edit.locators[id(block)], "order-mark", t)
+                                     for t in spans]
+                if cuts:
+                    marks = [k for k, c in enumerate(marked) if c == "\u2063"]
+                    notes = [n for n, at in zip(notes, marks)
+                             if not any(a <= at < b for a, b in cuts)]
+                marked = out
+            listed = _LISTED_NOTES.get((self.source_file, block.get("id")))
+            if listed:
+                out, spans, cuts = _cut_listed(marked, listed, _LISTED_USED,
+                                               block.get("id"))
+                if id(block) not in read:
+                    edit.removed += [Removed(edit.locators[id(block)], "bracket", t)
+                                     for t in spans]
+                if cuts:
+                    marks = [k for k, c in enumerate(marked) if c == "\u2063"]
+                    notes = [n for n, at in zip(notes, marks)
+                             if not any(a <= at < b for a, b in cuts)]
+                marked = out
             if "[" not in marked:
                 read.add(id(block))
                 return marked, notes
@@ -1307,15 +1355,22 @@ def _chrysostom_head(filename, elem, parent_map=None) -> _Head:
 # reference make the label; the Gospel text is the homily's own reading, kept as an
 # epigraph, as Cyril's lectures keep theirs.
 _HOMILY_NUMBER = re.compile(r"^Homily ([IVXLC]+)\.?$")
-_HOMILY_REFERENCE_CLASSES = frozenset({"c47"})
-_HOMILY_READING_CLASSES = frozenset({"c48", "c53", "c58", "c59"})
-_HOMILY_BODY_CLASSES = frozenset({"c12", "c13"})
+# The reference line, whatever the volume's class for it: "Matt. I. 1.", "Acts I. 12",
+# "Rom. I. 1, 2".
+_HOMILY_REFERENCE = re.compile(r"^(?:[1-3] )?[A-Z][a-z]+\.? (?:[IVXLC]+|[ivxlc]+)\. \d")
+# Each volume's classes for the Gospel or Epistle text a homily expounds.
+_HOMILY_READING_CLASSES = {"npnf110.xml": frozenset({"c48", "c53", "c58", "c59"}),
+                           "npnf111.xml": frozenset({"c34", "c36"}),
+                           "npnf112.xml": frozenset({"c27", "c28"})}
+# Each volume's classes for the homily's text, the first of which ends the head.
+_HOMILY_BODY_CLASSES = {"npnf112.xml": frozenset({"c19", "c24"})}
+_HOMILY_BODY_DEFAULT = frozenset({"c12", "c13"})
 
 
 def _homily_head(filename, elem, parent_map=None) -> _Head:
     blocks = [b for b in direct_blocks(elem) if _text(b)]
-    start = next((k for k, b in enumerate(blocks) if b.get("class") in _HOMILY_BODY_CLASSES),
-                 None)
+    body = _HOMILY_BODY_CLASSES.get(filename, _HOMILY_BODY_DEFAULT)
+    start = next((k for k, b in enumerate(blocks) if b.get("class") in body), None)
     if start is None:
         raise ValueError(f"{elem.get('id')}: no text")
     number, reference, lines, readings = None, "", [], []
@@ -1324,15 +1379,20 @@ def _homily_head(filename, elem, parent_map=None) -> _Head:
         if m:
             number = f"Homily {m.group(1)}"
             lines.append(b)
-        elif b.get("class") in _HOMILY_REFERENCE_CLASSES:
+        elif not reference and _HOMILY_REFERENCE.match(_text(b)):
             reference = _text(b).rstrip(" .")
             lines.append(b)
-        elif b.get("class") in _HOMILY_READING_CLASSES:
+        elif b.get("class") in _HOMILY_READING_CLASSES[filename]:
             readings.append(b)
         else:
             lines.append(b)          # the series' running title, over the first homily
     if number is None:
-        raise ValueError(f"{elem.get('id')}: no number line")
+        # Chrysostom's opening homilies on Romans and First Corinthians, "The Argument",
+        # have no number; the printed title (the div's) is the label, after the series'
+        # running title.
+        if not elem.get("title", "").startswith(("The Argument", "Argument")):
+            raise ValueError(f"{elem.get('id')}: no number line")
+        return _Head(_attr_title(elem), "", lines)
     # A homily printed without its reference line (LXXIV) takes the div's ("Matthew
     # XXIII. 29, 30."), in the printed form.
     title = _attr_title(elem)
@@ -1479,13 +1539,122 @@ def _npnf_document(filename, w: NpnfWork, work, parent_map):
 _NPNF_CARRIED = {"npnf109.xml": (("viii.ii-p4", "viii.iii"),)}
 
 
+# NPNF1-11's editors print their notes inline in parentheses: readings of the editions and
+# manuscripts ("Edd. τούτους", "3 mss. omit…"), cross-references ("supra, p. 83, note
+# 4."), the Authorized Version's wording ("A.V. duty") and citations of other authors.
+# They go under rule G, by an explicit list reviewed note by note (`npnf111_notes.json`;
+# Carter, 3 Dec 2026), each keeping the translator's gloss, reference or Greek word it
+# begins with, if any ("(i.e. sacraments, see p. 225, note 3)" becomes "(i.e.
+# sacraments)"). The translators' own glosses ("i.e. of Baptism", "or Author") stay.
+_LISTED_NOTES_FILES = {"npnf111.xml": "npnf111_notes.json", "npnf112.xml": "npnf112_notes.json"}
+# Volumes that print the Benedictine section numbers in brackets ("[2.] And…"), read as
+# the other volumes print them ("2. And…").
+_BRACKETED_SECTIONS = frozenset({"npnf112.xml"})
+_BRACKETED_SECTION = re.compile(r"\[(\d+)\.?\]")
+# The Oxford translators of the homilies on Acts mark with letters, "(a)" to "(p)", the
+# order in which the misplaced parts lie in the manuscripts, and label the recapitulation
+# of the reading ("(Recapitulation.)", "(Recapitulation of v. 22–31)"), their own words
+# by their preface; both go (rule G), in the Acts divs (`vi.`).
+_ORDER_MARKED = {"npnf111.xml": "vi."}
+_ORDER_MARK = re.compile(r"\((?:[a-p]|Recapitulation[^()]*)\)")
+_RECAP_REFERENCE = re.compile(r"\((Recapitulation(?: of|,|\.)? )(?=[iv]*\.? ?\d)")
+
+
+def _cut_order_marks(text: str) -> tuple[str, list[str], list[tuple[int, int]]]:
+    pieces, removed, cuts, last = [], [], [], 0
+    for m in _ORDER_MARK.finditer(text):
+        start, end = m.span()
+        reference = _RECAP_REFERENCE.match(m.group(0))
+        if reference:
+            # "(Recapitulation, v. 4–6.)": the label goes, the reference stays, "(v. 4–6.)".
+            cut_end = start + reference.end(1)
+            pieces.append(text[last:start + 1])
+            last = cut_end
+            removed.append(reference.group(1).strip(" ,.("))
+            cuts.append((start + 1, cut_end))
+            continue
+        # One space goes with the mark, from whichever side has it; where the source
+        # runs the mark into the next word ("then (c)if"), the space before stays.
+        if start > last and text[start - 1] == " " and (end == len(text) or text[end] == " "):
+            start -= 1
+        elif end < len(text) and text[end] == " ":
+            end += 1
+        pieces.append(text[last:start])
+        last = end
+        removed.append(m.group(0)[1:-1])
+        cuts.append((start, end))
+    pieces.append(text[last:])
+    return "".join(pieces), removed, cuts
+
+
+def _listed_notes() -> dict:
+    """{(file, paragraph): [(printed, kept), …]} from each volume's list."""
+    out: dict = {}
+    for filename, name in _LISTED_NOTES_FILES.items():
+        with open(os.path.join(os.path.dirname(__file__), name), encoding="utf-8") as f:
+            for n in json.load(f)["notes"]:
+                out.setdefault((filename, n["paragraph"]), []).append((n["printed"], n["kept"]))
+    return out
+
+
+_LISTED_NOTES = _listed_notes()
+_LISTED_USED: set[tuple[str, str]] = set()
+
+
+def _cut_listed(text: str, entries, used: set,
+                paragraph: str = "") -> tuple[str, list[str], list[tuple[int, int]]]:
+    """`text` with each listed note (`printed`) replaced by what stays of it (`kept`, ""
+    or part of the note: the gloss, reference or Greek word it begins with, or a Scripture
+    reference without the editor's "see"); the words each drops, and the ranges of `text`
+    replaced. A note may hold invisible note marks; `printed` is matched without them.
+    Raises unless each is printed once. Each entry used goes into `used`, as
+    (paragraph, printed)."""
+    spans = []
+    for printed, kept in entries:
+        pattern = "\u2063?".join(re.escape(c) for c in printed)
+        found = list(re.finditer(pattern, text))
+        if len(found) != 1:
+            raise ValueError(f"{printed!r} is printed {len(found)} times, not once")
+        spans.append((found[0].start(), found[0].end(), kept))
+        used.add((paragraph, printed))
+    pieces, removed, cuts, last = [], [], [], 0
+    for start, end, kept in sorted(spans):
+        pieces += [text[last:start], kept]
+        last = end
+        dropped = list(_words_of(text[start:end].replace("\u2063", "")))
+        for w in _words_of(kept):
+            dropped.remove(w)
+        removed.append(" ".join(dropped))
+        cuts.append((start, end))
+    pieces.append(text[last:])
+    return "".join(pieces), removed, cuts
+
+
+def _words_of(text: str) -> list[str]:
+    return re.findall(r"\w+", text)
+
+
 # Volumes whose transcription dropped the space a footnote stood before ("require<note>…
 # </note>the aid", "redemption,”<note>…</note>and adoption"): NPNF1-10, in about 1,400
 # places.
-_SPACED_NOTES = frozenset({"npnf110.xml"})
+_SPACED_NOTES = frozenset({"npnf110.xml", "npnf111.xml"})
 # A space goes back between a word, a closing quotation mark or parenthesis, or clause
 # punctuation before the note and a word, an opening quotation mark or a parenthesis after
 # it; a note before a closing mark (")", "”", ";", a dash) stays against it, as printed.
+_GLUED_COUNT = re.compile(r"([^\W\d_])(\d+ ?mss?\.)")
+_COUNT_START = re.compile(r"\d+ ?mss?\.")
+_COUNT_ALONE = re.compile(r"\d+ ?$")
+
+
+def _count_starts(element, following) -> bool:
+    """Whether the element's tail opens with a manuscript count, its "mss." in the tail
+    or in the next element ("ἄλλοι</span>2 <span>mss.</span>")."""
+    if _COUNT_START.match(element.tail):
+        return True
+    return bool(_COUNT_ALONE.match(element.tail) and following is not None
+                and "".join(following.itertext()).startswith("ms"))
+
+
 _NOTE_BEFORE = ",;:.?!)\u201d\u2019"
 _NOTE_AFTER = "\u201c\u2018("
 
@@ -1493,9 +1662,22 @@ _NOTE_AFTER = "\u201c\u2018("
 def space_notes(filename, root) -> None:
     """Put back the space a footnote stands in for where a volume's transcription lost it
     (`_NOTE_BEFORE`, `_NOTE_AFTER`), so stripping the note does not run the words
-    together. Only for `_SPACED_NOTES`."""
+    together, and the space before a manuscript count run into the word before it
+    ("ἄλλοι2 mss."). Only for `_SPACED_NOTES`."""
     if filename not in _SPACED_NOTES:
         return
+    for element in root.iter():
+        for attr in ("text", "tail"):
+            value = getattr(element, attr)
+            if value and _GLUED_COUNT.search(value):
+                setattr(element, attr, _GLUED_COUNT.sub(r"\1 \2", value))
+    for parent in root.iter():
+        children = list(parent)
+        for k, element in enumerate(children):
+            following = children[k + 1] if k + 1 < len(children) else None
+            if (element.tail and _count_starts(element, following)
+                    and "".join(element.itertext())[-1:].isalpha()):
+                element.tail = " " + element.tail
     for parent in root.iter():
         children = list(parent)
         before = parent.text or ""
@@ -1519,13 +1701,20 @@ def _npnf_documents(filename, root, parent_map) -> list[Document]:
     if filename == npnf204.FILE:
         npnf204.prepare(root, parent_map)
     divs = {e.get("id"): e for e in root.iter() if e.get("id")}
+    listed = {(paragraph, printed) for (f, paragraph), entries in _LISTED_NOTES.items()
+              if f == filename for printed, _ in entries}
+    _LISTED_USED.difference_update(listed)
     for block, chapter in _NPNF_CARRIED.get(filename, ()):
         parent = parent_map[divs[block]]
         parent.remove(divs[block])
         divs[chapter].insert(0, divs[block])
         parent_map[divs[block]] = divs[chapter]
-    return [d for w in NPNF_WORKS[filename]
-            if (d := _npnf_document(filename, w, divs[w.div], parent_map))]
+    documents = [d for w in NPNF_WORKS[filename]
+                 if (d := _npnf_document(filename, w, divs[w.div], parent_map))]
+    if listed - _LISTED_USED:
+        raise ValueError(f"{filename}: listed notes never met (a wrong paragraph?): "
+                         f"{sorted(listed - _LISTED_USED)[:5]}")
+    return documents
 
 
 # ------------------------------------------------------------------ NPNF Augustine (1.8b)
