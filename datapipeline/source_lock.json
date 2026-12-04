@@ -1079,17 +1079,6 @@
  },
  {
   "collection": "_incoming",
-  "path": "_incoming/theologians/thewayofperfecti00tereuoft/thewayofperfecti00tereuoft_djvu.txt",
-  "sha256": "43abd2c7bbd9142a4572d76ecaaaf64c29a0913b338821ca80e1144226b70567",
-  "bytes": 580254,
-  "url": "https://archive.org/download/thewayofperfecti00tereuoft/thewayofperfecti00tereuoft_djvu.txt",
-  "acquired": "2026-10-05",
-  "hashed_on": "2026-10-05",
-  "role": "vendored-unregistered",
-  "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
- },
- {
-  "collection": "_incoming",
   "path": "_incoming/theologians/thingwhyiamcatho00ches_0/thingwhyiamcatho00ches_0_djvu.txt",
   "sha256": "edc1c8d18c07833104eed49f257a54c2186bd08288e8ee2c33109cabca259568",
   "bytes": 441683,
@@ -7006,5 +6995,49 @@
   "acquired": "2026-10-05",
   "hashed_on": "2026-10-05",
   "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/thewayofperfecti00tereuoft/thewayofperfecti00tereuoft.pdf",
+  "sha256": "169b98a21d01214be77b689afbb656c46a67383220d34f5c0c81650ec8ca99ea",
+  "bytes": 22616611,
+  "url": "https://archive.org/download/thewayofperfecti00tereuoft/thewayofperfecti00tereuoft.pdf",
+  "acquired": "2026-12-04",
+  "hashed_on": "2026-12-04",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan's page images (R6), kept beside its OCR files; the build reads the frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/thewayofperfecti00tereuoft/thewayofperfecti00tereuoft_djvu.txt",
+  "sha256": "43abd2c7bbd9142a4572d76ecaaaf64c29a0913b338821ca80e1144226b70567",
+  "bytes": 580254,
+  "url": "https://archive.org/download/thewayofperfecti00tereuoft/thewayofperfecti00tereuoft_djvu.txt",
+  "acquired": "2026-10-05",
+  "hashed_on": "2026-10-05",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/thewayofperfecti00tereuoft/thewayofperfecti00tereuoft_djvu.xml",
+  "sha256": "ce378d5e0bdd9e528009deb2cdd1088e655294f8880b377ea4ec3523da2575c6",
+  "bytes": 7201625,
+  "url": "https://archive.org/download/thewayofperfecti00tereuoft/thewayofperfecti00tereuoft_djvu.xml",
+  "acquired": "2026-12-04",
+  "hashed_on": "2026-12-04",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/thewayofperfecti00tereuoft/thewayofperfecti00tereuoft_page_numbers.json",
+  "sha256": "d9b6a6443a5c3e8378b09823dbcc891ddd151a510cf1ccb74778c3df863fa6d1",
+  "bytes": 54143,
+  "url": "https://archive.org/download/thewayofperfecti00tereuoft/thewayofperfecti00tereuoft_page_numbers.json",
+  "acquired": "2026-12-04",
+  "hashed_on": "2026-12-04",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
  }
 ]
