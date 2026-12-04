@@ -543,8 +543,6 @@ When Carter answers an entry, the implementer adds a line under it, `Answered <Y
   Answered 2026-11-21: its own papal document (option A), as #422.
 - **RF** [after Phase 4]. Put the retrieval follow-up issues in priority order.
 
-- **5.6b** [Phase 5, before the Gerontius PR's publish]. Found by that PR (4 Dec 2026). Rule E's check flags one run in *The Dream of Gerontius*, the Demons' "Day by day, Afresh, afresh, Ha! ha!" (§ 4), which is English: the check reads "ha" as another language's word. It passes the poem's Latin, which it does not count as a run: the refrain of Gerontius's hymn ("Sanctus fortis, Sanctus Deus, / De profundis oro te, / Miserere, Judex meus, / Parce mihi, Domine", three times, between English stanzas), "Novissima hora est" and the Priest's "Proficiscere, anima Christiana, de hoc mundo!", the last two with English beside them. Approve the flagged run (an entry in `checks/language_approved.json`) and keep the Latin as Newman wrote it, or cut the Latin? Recommended answer: approve and keep; it is the poem, and decision 3.3 keeps quotations inside English. Until you answer, the release report fails on the flagged run.
-
 ---
 
 ## C. Things only Carter can supply
