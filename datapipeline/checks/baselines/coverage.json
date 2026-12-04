@@ -1,15 +1,15 @@
 {
  "measured_on": {
-  "apostolic-exhortations": "feat/papal-sweep-1 8ac1f7bf",
+  "apostolic-exhortations": "feat/papal-sweep-1 29ea36c7",
   "bible": "feat/papal-sweep-1 8ac1f7bf",
   "canon-law": "feat/papal-sweep-1 8ac1f7bf",
   "catechism": "feat/papal-sweep-1 8ac1f7bf",
   "church-fathers": "feat/papal-sweep-1 8ac1f7bf",
   "church-law": "feat/papal-sweep-1 8ac1f7bf",
-  "councils": "feat/papal-sweep-1 8ac1f7bf",
-  "encyclicals": "feat/papal-sweep-1 8ac1f7bf",
+  "councils": "feat/papal-sweep-1 29ea36c7",
+  "encyclicals": "feat/papal-sweep-1 29ea36c7",
   "medieval": "feat/papal-sweep-1 8ac1f7bf",
-  "papal-documents": "feat/papal-sweep-1 8ac1f7bf",
+  "papal-documents": "feat/papal-sweep-1 29ea36c7",
   "roman-curia": "feat/papal-sweep-1 8ac1f7bf",
   "summa": "feat/papal-sweep-1 8ac1f7bf"
  },
@@ -1540,8 +1540,8 @@
    "pct": 100.0
   },
   "papal-documents/indulgentiarum-doctrina.html": {
-   "body_chars": 28960,
-   "covered_chars": 28960,
+   "body_chars": 28854,
+   "covered_chars": 28854,
    "pct": 100.0
   },
   "papal-documents/maximum-illud.html": {
@@ -3025,8 +3025,8 @@
   "490f2ab1-3a1b-504b-8429-3b78bad7dc4a": {
    "collection": "papal-documents",
    "source_file": "indulgentiarum-doctrina.html",
-   "body_chars": 28960,
-   "covered_chars": 28960,
+   "body_chars": 28854,
+   "covered_chars": 28854,
    "pct": 100.0
   },
   "4a6d33e2-b8de-543c-8cae-4734e8d53de3": {

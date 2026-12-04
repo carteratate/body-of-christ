@@ -6496,7 +6496,20 @@
   "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
   "checked_by": null,
   "checked_on": null,
-  "planned_for": null
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
  },
  {
   "work": "Inter Mirifica",
