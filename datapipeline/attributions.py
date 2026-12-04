@@ -387,6 +387,10 @@ DOCUMENTS["church-fathers/npnf110/iii"] = {
 for _div in ("vi", "vii"):
     DOCUMENTS[f"church-fathers/npnf111/{_div}"] = {
         "certainty": "genuine", "basis": f"{R1}, 5.6a addendum (Chrysostom, NPNF1-11)"}
+# NPNF1-12: the homilies on First and Second Corinthians (Antioch), undoubted.
+for _div in ("iv", "v"):
+    DOCUMENTS[f"church-fathers/npnf112/{_div}"] = {
+        "certainty": "genuine", "basis": f"{R1}, 5.6a addendum (Chrysostom, NPNF1-12)"}
 
 # ---------------------------------------------------------- 5.6a: Leo and Gregory the Great
 

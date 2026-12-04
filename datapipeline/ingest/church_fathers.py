@@ -245,6 +245,15 @@ NPNF_WORKS = {
         NpnfWork("vii", "John Chrysostom", "Homilies on the Epistle to the Romans",
                  skip=frozenset({"vii.i"}), style="homilies", works=True),
     ),
+    # NPNF1-12: the forty-four homilies on First Corinthians, opened by Chrysostom's
+    # "Argument", and the thirty on Second Corinthians; the volume's title pages and the
+    # Oxford and American prefaces (iii) are not read.
+    "npnf112.xml": (
+        NpnfWork("iv", "John Chrysostom", "Homilies on the First Epistle to the Corinthians",
+                 style="homilies", works=True),
+        NpnfWork("v", "John Chrysostom", "Homilies on the Second Epistle to the Corinthians",
+                 style="homilies", works=True),
+    ),
 }
 # A letter part of which is another writer's, cut into a work of its own at the paragraph
 # that opens that part, by (file, letter div): (first paragraph id, the part's label).
@@ -854,6 +863,8 @@ class _NpnfEditor(Editor):
                 if id(block) not in read:
                     edit.removed.append(Removed(edit.locators[id(block)], "bracket",
                                                 span.strip()))
+            if self.source_file in _BRACKETED_SECTIONS:
+                marked = _BRACKETED_SECTION.sub(r"\1.", marked)
             if self.source_file in _ORDER_MARKED and (block.get("id") or "").startswith(
                     _ORDER_MARKED[self.source_file]):
                 out, spans, cuts = _cut_order_marks(marked)
@@ -1323,17 +1334,20 @@ def _chrysostom_head(filename, elem, parent_map=None) -> _Head:
 _HOMILY_NUMBER = re.compile(r"^Homily ([IVXLC]+)\.?$")
 # The reference line, whatever the volume's class for it: "Matt. I. 1.", "Acts I. 12",
 # "Rom. I. 1, 2".
-_HOMILY_REFERENCE = re.compile(r"^(?:[1-3] )?[A-Z][a-z]+\.? [IVXLC]+\. \d")
+_HOMILY_REFERENCE = re.compile(r"^(?:[1-3] )?[A-Z][a-z]+\.? (?:[IVXLC]+|[ivxlc]+)\. \d")
 # Each volume's classes for the Gospel or Epistle text a homily expounds.
 _HOMILY_READING_CLASSES = {"npnf110.xml": frozenset({"c48", "c53", "c58", "c59"}),
-                           "npnf111.xml": frozenset({"c34", "c36"})}
-_HOMILY_BODY_CLASSES = frozenset({"c12", "c13"})
+                           "npnf111.xml": frozenset({"c34", "c36"}),
+                           "npnf112.xml": frozenset({"c27", "c28"})}
+# Each volume's classes for the homily's text, the first of which ends the head.
+_HOMILY_BODY_CLASSES = {"npnf112.xml": frozenset({"c19", "c24"})}
+_HOMILY_BODY_DEFAULT = frozenset({"c12", "c13"})
 
 
 def _homily_head(filename, elem, parent_map=None) -> _Head:
     blocks = [b for b in direct_blocks(elem) if _text(b)]
-    start = next((k for k, b in enumerate(blocks) if b.get("class") in _HOMILY_BODY_CLASSES),
-                 None)
+    body = _HOMILY_BODY_CLASSES.get(filename, _HOMILY_BODY_DEFAULT)
+    start = next((k for k, b in enumerate(blocks) if b.get("class") in body), None)
     if start is None:
         raise ValueError(f"{elem.get('id')}: no text")
     number, reference, lines, readings = None, "", [], []
@@ -1350,9 +1364,10 @@ def _homily_head(filename, elem, parent_map=None) -> _Head:
         else:
             lines.append(b)          # the series' running title, over the first homily
     if number is None:
-        # Chrysostom's opening homily on Romans, "The Argument", has no number; its
-        # printed title (the div's) is the label, after the series' running title.
-        if not elem.get("title", "").startswith("The Argument"):
+        # Chrysostom's opening homilies on Romans and First Corinthians, "The Argument",
+        # have no number; the printed title (the div's) is the label, after the series'
+        # running title.
+        if not elem.get("title", "").startswith(("The Argument", "Argument")):
             raise ValueError(f"{elem.get('id')}: no number line")
         return _Head(_attr_title(elem), "", lines)
     # A homily printed without its reference line (LXXIV) takes the div's ("Matthew
@@ -1460,7 +1475,11 @@ _NPNF_CARRIED = {"npnf109.xml": (("viii.ii-p4", "viii.iii"),)}
 # Carter, 3 Dec 2026), each keeping the translator's gloss, reference or Greek word it
 # begins with, if any ("(i.e. sacraments, see p. 225, note 3)" becomes "(i.e.
 # sacraments)"). The translators' own glosses ("i.e. of Baptism", "or Author") stay.
-_LISTED_NOTES_FILES = {"npnf111.xml": "npnf111_notes.json"}
+_LISTED_NOTES_FILES = {"npnf111.xml": "npnf111_notes.json", "npnf112.xml": "npnf112_notes.json"}
+# Volumes that print the Benedictine section numbers in brackets ("[2.] And…"), read as
+# the other volumes print them ("2. And…").
+_BRACKETED_SECTIONS = frozenset({"npnf112.xml"})
+_BRACKETED_SECTION = re.compile(r"\[(\d+)\.?\]")
 # The Oxford translators of the homilies on Acts mark with letters, "(a)" to "(p)", the
 # order in which the misplaced parts lie in the manuscripts, and label the recapitulation
 # of the reading ("(Recapitulation.)", "(Recapitulation of v. 22–31)"), their own words

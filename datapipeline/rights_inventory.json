@@ -3218,13 +3218,13 @@
   "planned_for": null
  },
  {
-  "work": "Chrysostom: Homilies on Corinthians (NPNF1-12)",
+  "work": "Homilies on the First Epistle to the Corinthians",
   "author": "John Chrysostom",
   "collection": "church-fathers",
   "source_path": "church-fathers/npnf112.xml",
-  "document_id": null,
+  "document_id": "73acfdb3-989b-5a1d-bf3a-4e0201c63e98",
   "edition": "NPNF 1st series vol. 12 (New York: Christian Literature Company, 1889)",
-  "translator": "several (named in the volume)",
+  "translator": "H. K. Cornish and J. Medley; revised by Talbot W. Chambers",
   "first_published": 1889,
   "source_url": "https://ccel.org/ccel/s/schaff/npnf112.xml",
   "status": "pd-us-pre-1931",
@@ -3233,7 +3233,25 @@
   "credit_line": "Sourced via CCEL.org",
   "checked_by": null,
   "checked_on": null,
-  "planned_for": "5.6a"
+  "planned_for": null
+ },
+ {
+  "work": "Homilies on the Second Epistle to the Corinthians",
+  "author": "John Chrysostom",
+  "collection": "church-fathers",
+  "source_path": "church-fathers/npnf112.xml",
+  "document_id": "9fcee0c7-2569-5831-9d00-17a8e6683ecf",
+  "edition": "NPNF 1st series vol. 12 (New York: Christian Literature Company, 1889)",
+  "translator": "J. Ashworth; revised by Talbot W. Chambers",
+  "first_published": 1889,
+  "source_url": "https://ccel.org/ccel/s/schaff/npnf112.xml",
+  "status": "pd-us-pre-1931",
+  "rights_holder": null,
+  "renewal_search": null,
+  "credit_line": "Sourced via CCEL.org",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null
  },
  {
   "work": "Chrysostom: Homilies on Galatians to Philemon (NPNF1-13)",
