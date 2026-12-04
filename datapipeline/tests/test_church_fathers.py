@@ -942,6 +942,11 @@ def test_npnf113_builds_galatians_to_philemon():
     assert labels["Commentary on the Epistle to the Galatians"][0] == "Chapter I · Verse 1–3"
     assert labels["Homilies on the Epistle to the Philippians"][0] == "Introductory Discourse"
     assert labels["Homilies on the Epistle to Philemon"][0] == "Argument"
+    assert labels["Homilies on the Second Epistle to the Thessalonians"][0] == "Homily I · Argument"
+    # Galatians VI opens with the verse it expounds, marked as its epigraph.
+    vi = next(p for p in docs[0].passages if p.chapter_key == "iii.iii.vi")
+    assert vi.content.startswith("“Brethren, even if a man be overtaken")
+    assert vi.metadata["headings"][0]["role"] == "epigraph"
     text = "\n".join(p.content for d in docs for p in d.passages)
     # Schaff's Revised Version renderings and the editors' pointers go; the translators'
     # supplied words, their "(From …)" and the Scripture references stay.
@@ -949,6 +954,7 @@ def test_npnf113_builds_galatians_to_philemon():
         assert editor not in text, editor
     assert "world [age]" in text and "(From Matt. xxv. 6.)" in text
     assert "(2 Cor. i. 22.)" in text and "(Deut. xxix. 5.)" in text
+    assert "(Philip. iv. 5.)" in text and "(Rom. vii. 23.)" in text and "(Compare" not in text
     # The spaces lost where footnotes stood are back.
     assert "years,I went" not in text and "Ephesus,and" not in text
 

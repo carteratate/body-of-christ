@@ -335,6 +335,12 @@ _NPNF_EDITOR_BRACKET = re.compile(r"\bA\.\s?V\.|\blxx\b", re.IGNORECASE)
 # above, chap. viii.]"). Their glosses ("[i.e. monks of St. Theodore]") and supplied words
 # stay, as Jackson's do.
 _NPNF_NOTE_BRACKET = re.compile(r"^\[(?:See |N\.B\.|A long passage|al\.,|as we said above)")
+# An editor's bracketed pointer whose Scripture reference stays, by (file, paragraph id):
+# (the span as printed, what stays), replaced before the shared bracket rule
+# (`editorial.EDITOR_BRACKET`) would cut it whole.
+_NPNF_KEPT_REFERENCES = {
+    ("npnf113.xml", "iv.iii.vi-p14"): (("[comp. Philip. iv. 5.]", "(Philip. iv. 5.)"),),
+}
 # The same comparison printed in parentheses, by (file, paragraph id): the span as printed.
 _NPNF_EDITOR_SPANS = {
     ("npnf208.xml", "vii.vi-p56"): (" (A.V., “of” instead of “through a woman”)",),
@@ -875,6 +881,17 @@ class _NpnfEditor(Editor):
         inner, read = edit.edit, set()
 
         def without_comparisons(block, marked, notes):
+            for printed, kept in _NPNF_KEPT_REFERENCES.get(
+                    (self.source_file, block.get("id")), ()):
+                if marked.count(printed) != 1:
+                    raise ValueError(f"{block.get('id')}: {printed!r} is not printed once")
+                marked = marked.replace(printed, kept)
+                if id(block) not in read:
+                    dropped = _words_of(printed)
+                    for w in _words_of(kept):
+                        dropped.remove(w)
+                    edit.removed.append(Removed(edit.locators[id(block)], "bracket",
+                                                " ".join(dropped)))
             marked, notes = inner(block, marked, notes)
             cased = _NPNF_CASED.get((self.source_file, block.get("id")))
             if cased is not None:
@@ -1366,7 +1383,7 @@ _HOMILY_REFERENCE = re.compile(r"^(?:(?:[1-3] )?[A-Z][a-z]+\.? (?:[IVXLC]+|[ivxl
 _HOMILY_READING_CLASSES = {"npnf110.xml": frozenset({"c48", "c53", "c58", "c59"}),
                            "npnf111.xml": frozenset({"c34", "c36"}),
                            "npnf112.xml": frozenset({"c27", "c28"}),
-                           "npnf113.xml": frozenset({"c29", "c30"})}
+                           "npnf113.xml": frozenset({"c29", "c30", "Normal"})}
 # Each volume's classes for the homily's text, the first of which ends the head.
 _HOMILY_BODY_CLASSES = {"npnf112.xml": frozenset({"c19", "c24"}),
                         "npnf113.xml": frozenset({"c14", "c15"})}
@@ -1403,6 +1420,10 @@ def _homily_head(filename, elem, parent_map=None) -> _Head:
     # A homily printed without its reference line (LXXIV) takes the div's ("Matthew
     # XXIII. 29, 30."), in the printed form.
     title = _attr_title(elem)
+    # A homily that is its series' argument prints "Argument." where the reference stands
+    # (2 Thessalonians, Homily I: NPNF1-13).
+    if not reference and any(_text(b).rstrip(" .") == "Argument" for b in lines):
+        reference = "Argument"
     if not reference and title.startswith("Matthew "):
         reference = "Matt. " + title[len("Matthew "):]
     return _Head(number, reference, lines, epigraphs=readings)
