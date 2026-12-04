@@ -144,6 +144,12 @@ _LIST_END = {"exsurge-domine": 41}
 # INSTRUCTION", Miranda Prorsus) or their norms ("I. 1. By divine law", Paenitemini), so
 # they are read as unnumbered and cite by chapter (papal coverage plan, phase 1).
 UNNUMBERED = frozenset({"miranda-prorsus", "paenitemini"})
+# Documents whose numbered paragraphs are followed, under a heading, by norms numbered
+# "n. 1—" to "n. 20—" (Indulgentiarum Doctrina): the heading that opens them. Each norm is
+# a unit of its own, cited "Norm 1", and what follows the last norm (transitional norms,
+# the dating) is the document's conclusion (papal coverage plan, phase 1).
+_NORMS_FROM = {"indulgentiarum-doctrina": "NORMS"}
+_NORM = re.compile(r"^n\.\s?(\d{1,2})\s?[—–]\s*")
 # A numbered part's heading in capitals, in those documents.
 _PART_HEADING = re.compile(r"^\d{1,2}\.\s+[A-Z][A-Z ,'’-]+$")
 # Documents whose headings are marked in their passages (#445): 5.4's additions. The rest
@@ -668,6 +674,32 @@ def _body_tokens(items: list[_Item], numbered: dict[int, tuple[int, str]],
     return toks + prayers
 
 
+def _norm_tokens(items: list[_Item]) -> list[Token]:
+    """A heading's numbered norms (`_NORMS_FROM`): a section for the heading, a `norm`
+    token per norm with the lines that continue it, and everything after the last norm
+    (further headings, the dating, the signature) as the closing."""
+    if not items:
+        return []
+    toks = [Token("section", None, smart_title_case(items[0].text), [items[0].segment])]
+    rest = items[1:]
+    for i, item in enumerate(rest):
+        m = _NORM.match(item.text)
+        if m:
+            body = item.text[m.end():]
+            toks.append(Token("norm", int(m.group(1)), body,
+                              [Segment(item.segment.locator, body)]))
+        elif toks[-1].kind == "norm" and not _short_line(item.text):
+            last = toks[-1]
+            toks[-1] = last._replace(text=f"{last.text}\n\n{item.text}",
+                                     segments=last.segments + [item.segment])
+        else:
+            tail = rest[i:]
+            toks.append(Token("closing", None, "\n\n".join(x.text for x in tail),
+                              [x.segment for x in tail]))
+            break
+    return toks
+
+
 def _is_pre_heading(item: _Item) -> bool:
     text = item.text
     return ((_short_line(text) or _INTRODUCTION.match(text) is not None)
@@ -844,8 +876,12 @@ def tokens(soup, slug: str | None = None) -> list[Token]:
     first = min(numbered)
     pre, kept = _pre_tokens(items[:first], numbered[first][0])
     body = items[first:]
+    norms: list[_Item] = []
+    if slug in _NORMS_FROM:
+        at = next(j for j, item in enumerate(body) if item.text == _NORMS_FROM[slug])
+        body, norms = body[:at], body[at:]
     numbered = {i - first + len(kept): v for i, v in numbered.items()}
-    toks = pre + _body_tokens(kept + body, numbered, 0)
+    toks = pre + _body_tokens(kept + body, numbered, 0) + _norm_tokens(norms)
     if closing:
         toks.append(Token("closing", None, "\n\n".join(x.text for x in closing),
                           [x.segment for x in closing]))
@@ -1040,6 +1076,15 @@ def document_from_tokens(entry: dict, collection: str, toks: list[Token], *,
             part = make_anchor(slug, f"prayer-{k}")
             emit("\n\n".join(s.text for s in t.segments), f"{title}, {label}", part, part, label,
                  None, t.segments)
+            continue
+        if t.kind == "norm":
+            ckey, clabel = cur_key or make_anchor(slug, "sec-0"), cur_label or "Norms"
+            text = "\n\n".join([h.text for h in pending] + [t.text])
+            segments = _with_headings(pending, t.segments)
+            held, pending = pending, []
+            empty_chapter = False
+            emit(text, f"{title}, Norm {t.number}", _anchor(slug, f"norm-{t.number}"), ckey,
+                 clabel, f"Norm {t.number}", segments, held)
             continue
         if t.kind == "closing":
             part = make_anchor(slug, "closing")

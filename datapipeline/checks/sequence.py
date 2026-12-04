@@ -348,7 +348,10 @@ def numbered_paragraphs(document: Document, units: list[SourceUnit]) -> Sequence
     leading number (a section the adapter invented inside a gap in the numbering)."""
     slug = (document.metadata or {}).get("source_key", "").rsplit("/", 1)[-1]
     if document.collection in PAPAL_COLLECTIONS and slug in UNNUMBERED:
-        return SequenceResult()     # it numbers no paragraph and cites by chapter
+        # It numbers no paragraph and cites by chapter: any § reference is invented.
+        return SequenceResult(out_of_range=sorted(
+            {m[1] for p in document.passages
+             for m in [_SECTION_REF.search(unit_reference(p.reference))] if m}))
     source = source_section_numbers(units)
     # Every leading number in the body, before source_section_numbers sets list items
     # and restarted note numbers aside: a built number found here is not invented.

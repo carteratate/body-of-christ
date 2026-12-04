@@ -9,8 +9,9 @@ and 12 other papal documents from vatican.va's English, and Paul VI's brief clos
 Second Vatican Council (*In Spiritu Sancto*), which goes into Councils with the council's
 sixteen documents (Carter, 29 Nov 2026). Adds each one's rights-inventory row, built:
 the vatican.va papal texts on the basis "LEV texts from vatican.va", as every vatican.va
-papal text is, so each is excerpt-only until it passes its coverage checks; the brief as
-the other Vatican II pages are. Idempotent. The order, as for any adapter change:
+papal text is, so each is excerpt-only until it passes its coverage checks. The brief
+copies a Vatican II page's row, with the same LEV basis recorded on it, as the Decision log
+row "LEV texts from vatican.va" asks of every such row. Idempotent. The order, as for any adapter change:
 
     python3 scripts/papal_coverage_registry.py
     python3 scripts/reconcile_registry.py --item papal-coverage-1 --collection encyclicals \
@@ -118,6 +119,7 @@ def add_rows(rows: list[dict], docs: list) -> bool:
         for field in _ROW_FIELDS:
             if field in template:
                 row[field] = copy.deepcopy(template[field])
+        row["excerpt_basis"] = copy.deepcopy(templates[PAPAL_TEMPLATE]["excerpt_basis"])
         row["source_url"] = entry["url"]
         row["planned_for"] = None
         rows.append({k: row[k] for k in (*rights_inventory.REQUIRED_FIELDS,

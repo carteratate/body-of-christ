@@ -536,6 +536,8 @@ _UNDOTTED_NUMBER = re.compile(r"^\s*(\d{1,3})\s+([A-Z“\"].*)", re.DOTALL)
 # How many blocks after a horizontal rule note 1 may sit.
 _NOTE_REACH = 3
 _NOTE_START = re.compile(r"^\s*(?:\[\s*1\s*\]|\(\s*1\s*\)|1\s*\.|1\s*\)|1\s)")
+# A numbered norm's number, as `ingest.papal_common._NORM` reads it.
+_NORM_NUMBER = re.compile(r"^n\.\s?\d{1,2}\s?[—–]\s*")
 # A rule typed as underscores before the first note, in the same paragraph.
 _UNDERSCORE_RULE = re.compile(r"^_{5,}\s*")
 _BRACKET_NOTE_START = re.compile(r"^\s*(?:\[\s*1\s*\]|\(\s*1\s*\))")
@@ -828,6 +830,10 @@ def html_units(path: str, source_file: str | None = None,
             kept = _LEADING_NUMBER.sub("", raw, count=1) if number else raw
             if unit_id and not number and (m := _UNDOTTED_NUMBER.match(raw)):
                 kept = m.group(2)
+            elif not number and _NORM_NUMBER.match(raw.lstrip()):
+                # A norm's number ("n. 1—", Indulgentiarum Doctrina): the parser cites it
+                # as "Norm 1" and drops it from the text.
+                kept = _NORM_NUMBER.sub("", raw.lstrip(), count=1)
             body_text = _TEXT_CALLER.sub("", _FENCED.sub("", kept))
             if source_file in _BARE_CALLER_FILES:
                 body_text = _drop_bare_callers(body_text)
