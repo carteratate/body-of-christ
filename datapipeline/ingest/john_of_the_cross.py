@@ -133,10 +133,9 @@ _STANZAS_HEAD = re.compile(r"^STANZAS ([IVXL]+)\., ([IVXL]+)\.$")
 _POEM = frozenset({"STANZAS.", "DIALOGUE BETWEEN THE SOUL AND CHRIST."})
 SPEAKERS = {"THE BRIDE.": "The Bride.", "THE BRIDEGROOM.": "The Bridegroom.",
             "ANSWER OF THE CREATURES.": "Answer of the Creatures."}
-# The title over the treatise ("LIVING FLAME OF LOVE."), the stanzas' numerals and the
-# "EXPLANATION." headings: headings, never text.
-_STANZA_DROPPED = re.compile(r"^([A-Z ]+ OF [A-Z ]+\.|[IVXL]+|EXPLANATION\.|"
-                             r"EXPLANATION OF THE STANZAS\.)$")
+# The title over the treatise ("LIVING FLAME OF LOVE."; also "EXPLANATION OF THE
+# STANZAS."), the stanzas' numerals and the "EXPLANATION." headings: headings, never text.
+_STANZA_DROPPED = re.compile(r"^([A-Z ]+ OF [A-Z ]+\.|[IVXL]+|EXPLANATION\.)$")
 
 
 def stanza_chapters(treatise: Treatise, passages: list[dict]) -> list[_Chapter]:
@@ -160,6 +159,9 @@ def stanza_chapters(treatise: Treatise, passages: list[dict]) -> list[_Chapter]:
                 if target is None or not target.paragraphs:
                     raise ValueError(f"{treatise.work}: {p['id']} continues no paragraph")
                 target.paragraphs[-1] += " " + para
+                for pg in p["pages"]:     # the paragraph runs onto this passage's pages
+                    if pg and pg not in target.pages:
+                        target.pages.append(pg)
                 continue
             if para == "PROLOGUE." and not out:
                 out.append(_Chapter("prologue", "Prologue"))
