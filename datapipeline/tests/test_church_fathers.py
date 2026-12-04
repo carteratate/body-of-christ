@@ -93,8 +93,9 @@ def test_split_passages_have_complete_reader_boundaries():
     # with Cyril's and Gregory of Nazianzus's (NPNF2-07); 129 with Ambrose's nine (NPNF2-10)
     # and Leo's and Gregory the Great's five (NPNF2-12 and NPNF2-13); 134 with
     # Pseudo-Dionysius's five; 150 with Chrysostom's sixteen from NPNF1-09; 151 with his
-    # homilies on Matthew (NPNF1-10); 153 with those on Acts and Romans (NPNF1-11).
-    assert len(docs) == 153
+    # homilies on Matthew (NPNF1-10); 153 with those on Acts and Romans (NPNF1-11); 155 with
+    # those on First and Second Corinthians (NPNF1-12).
+    assert len(docs) == 155
     for doc in docs:
         groups = defaultdict(list)
         for passage in doc.passages:
@@ -889,6 +890,37 @@ def test_npnf111_refuses_a_listed_note_in_the_wrong_paragraph(monkeypatch):
     monkeypatch.setattr(cf, "_LISTED_NOTES", listed)
     with pytest.raises(ValueError, match="never met"):
         build_documents(os.path.join(_SRC, "npnf111.xml"))
+
+
+def test_npnf112_builds_the_homilies_on_corinthians():
+    first, second = build_documents(os.path.join(_SRC, "npnf112.xml"))
+    assert (first.title, len(first.works)) == (
+        "Homilies on the First Epistle to the Corinthians", 45)
+    assert (second.title, len(second.works)) == (
+        "Homilies on the Second Epistle to the Corinthians", 30)
+    labels = list(dict.fromkeys(p.chapter_label for p in first.passages))
+    # Chrysostom's "Argument" opens First Corinthians, though its title is an editor's kind.
+    assert labels[:2] == ["Argument", "Homily I · 1 Cor. i. 1–3"]
+    assert first.passages[0].content.startswith("1. As Corinth is now the first city")
+    import unicodedata
+    text = "\n".join(p.content for d in (first, second) for p in d.passages)
+    # The Benedictine section numbers print as in the other volumes; the editors' notes go,
+    # the translators' Greek and the Scripture references stay.
+    assert not re.search(r"\[\d+\.?\]", text)
+    for editor in ("Savil", "Bened", "rec. text", "Hooker", "Reg. ms", "conj."):
+        assert editor not in text, editor
+    assert "(Ps. li. 17. " in text and "(Ephes. iii. 8.)" in text
+    for kept in ("(Acts xii. 25. τὴν διακονίαν)", "(εἶδον δτι)", "(ἰσχὺσαι)",
+                 "(Dan. iii. 28. LXX. ἐκ τῆς καμίνου)", "(Ephes. iv. 17; Col. iii. 6, 7.)",
+                 "(John xiv. 21.)", "(ch. iii. 1, 2).", "(1 Thess. iv. 4, 5, τὰ λοιπὰ)",
+                 "(Exod. xix. 10, 20. διαμαρτύραι)"):
+        assert unicodedata.normalize("NFC", kept) in unicodedata.normalize("NFC", text), kept
+    assert "rec. text" not in text and "(Ps. cii. 25.)" in text and "in substance.)" not in text
+    assert unicodedata.normalize("NFC", "ἰασάμην") not in unicodedata.normalize("NFC", text)
+    # A note that opens with a Scripture reference keeps it; a supplied word in a gloss stays.
+    assert "In this city (Acts xix. 16.) also" in text and "(1 Kings xxii. 23.)" in text
+    assert "lapse of memory" not in text and "Achan" not in text and "Hom. 49." not in text
+    assert unicodedata.normalize("NFC", "(καὶ τὸ [τοῦ])") in unicodedata.normalize("NFC", text)
 
 
 def test_chrysostom_titles_label_or_stay_marked(npnf109):
