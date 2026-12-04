@@ -980,6 +980,14 @@ def test_npnf114_builds_the_homilies_on_john_and_hebrews():
         assert editor not in text, editor
     assert "(Rom. viii. 21.)" in text and "(Perhaps Jer. xxii. 13.)" in text
     assert "[the Hebrews]" in text and "[It must be read thus:]" in text
+    # References Chrysostom relies on stay without the editor's pointer; the Septuagint's
+    # numbers lose their brackets, not their place.
+    assert "( 2 Tim. ii. 19; Num. xvi. 5 )" in text and "( Acts xii. 22, 23; i. 18 )" in text
+    assert "( Ps. xc. 10; LXX. lxxxix. 10.)" in text and ";.)" not in text
+    # The edition's "Thanks be to God." after the last homily's Amen goes; a chapter-only
+    # reference labels its homily.
+    assert hebrews.passages[-1].content.endswith("Amen.")
+    assert "Homily LXXI · John xiii" in labels
 
 
 def test_chrysostom_titles_label_or_stay_marked(npnf109):

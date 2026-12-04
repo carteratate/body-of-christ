@@ -351,6 +351,12 @@ _NPNF_NOTE_BRACKET = re.compile(r"^\[(?:See |N\.B\.|A long passage|al\.,|as we s
 # (`editorial.EDITOR_BRACKET`) would cut it whole.
 _NPNF_KEPT_REFERENCES = {
     ("npnf113.xml", "iv.iii.vi-p14"): (("[comp. Philip. iv. 5.]", "(Philip. iv. 5.)"),),
+    # The Septuagint's numbering beside four psalms Chrysostom quotes in its wording
+    # (NPNF1-14, Hebrews XXI), bracketed by the editor; the brackets go.
+    ("npnf114.xml", "v.xxv-p46"): (("[LXX. lxxxix. 10]", "LXX. lxxxix. 10"),
+                                   ("[LXX. xlviii. 8]", "LXX. xlviii. 8"),
+                                   ("[LXX. 6]", "LXX. 6"),
+                                   ("[LXX. Ps. xciv.]", "LXX. Ps. xciv.")),
 }
 # The same comparison printed in parentheses, by (file, paragraph id): the span as printed.
 _NPNF_EDITOR_SPANS = {
@@ -390,7 +396,9 @@ _NPNF_TAILS = {("npnf207.xml", "ii.xiii"): "ii.xiii-p86",
                # Parker's close to the Ecclesiastical Hierarchy, signed and dated, and his
                # life of Titus after Letter VIII (its caption is cut as a head line).
                ("dionysius-works.xml", "iii.iii.vii"): "iii.iii.vii-p36",
-               ("dionysius-works.xml", "i.iv.viii"): "i.iv.viii-p19"}
+               ("dionysius-works.xml", "i.iv.viii"): "i.iv.viii-p19",
+               # The edition's "Thanks be to God." after Hebrews XXXIV's "Amen." (NPNF1-14).
+               ("npnf114.xml", "v.xxxviii"): "v.xxxviii-p76"}
 
 # ------------------------------------------------------------------ 1.8c: names
 
@@ -897,10 +905,10 @@ class _NpnfEditor(Editor):
                 if marked.count(printed) != 1:
                     raise ValueError(f"{block.get('id')}: {printed!r} is not printed once")
                 marked = marked.replace(printed, kept)
-                if id(block) not in read:
-                    dropped = _words_of(printed)
-                    for w in _words_of(kept):
-                        dropped.remove(w)
+                dropped = _words_of(printed)
+                for w in _words_of(kept):
+                    dropped.remove(w)
+                if dropped and id(block) not in read:
                     edit.removed.append(Removed(edit.locators[id(block)], "bracket",
                                                 " ".join(dropped)))
             marked, notes = inner(block, marked, notes)
@@ -1388,7 +1396,8 @@ def _chrysostom_head(filename, elem, parent_map=None) -> _Head:
 _HOMILY_NUMBER = re.compile(r"^(Homily|Chapter) ([IVXLC]+)\.?$")
 # The reference line, whatever the volume's class for it: "Matt. I. 1.", "Acts I. 12",
 # "Rom. I. 1, 2".
-_HOMILY_REFERENCE = re.compile(r"^(?:(?:[1-3] )?[A-Z][a-z]+\.? (?:[IVXLC]+|[ivxlc]+)\. \d"
+# A reference may name a chapter alone ("John xiii", NPNF1-14 Homily LXXI).
+_HOMILY_REFERENCE = re.compile(r"^(?:(?:[1-3] )?[A-Z][a-z]+\.? (?:[IVXLC]+|[ivxlc]+)(?:\. \d|$)"
                                r"|(?:Chapter [IVXLC]+\. )?Verses? \d)")
 # Each volume's classes for the Gospel or Epistle text a homily expounds.
 _HOMILY_READING_CLASSES = {"npnf110.xml": frozenset({"c48", "c53", "c58", "c59"}),
