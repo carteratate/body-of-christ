@@ -14,8 +14,8 @@ Church Fathers and writes:
 - for each passage of ANF I's text, a `moved` redirect to the passage of ANF IX that
   holds its chapter (ANF I's LVIII and LIX to 64 and 65); the redirects are the whole
   explanation for the old IDs, as for On the Incarnation (1.8d);
-- the document facts (`scripts/document_facts_registry.py`), so its translation and card
-  credit are ANF IX's;
+- the work's document facts, derived from its build as `scripts/document_facts_registry.py`
+  derives them, so its translation and card credit are ANF IX's in the same write;
 - rule G's removals in ANF IX's text (`ITEM`, removal IDs from `IDS`), and 1.10b's note
   count for the document (`rm-0012`) in step with the new notes;
 
@@ -37,6 +37,7 @@ if DATAPIPELINE not in sys.path:
 
 import identity  # noqa: E402
 import registry  # noqa: E402
+import rights_inventory  # noqa: E402
 from ingest import church_fathers, editorial  # noqa: E402
 from scripts import document_facts_registry  # noqa: E402
 from scripts import editorial_removals as er  # noqa: E402
@@ -145,8 +146,23 @@ def plan(reg: registry.WorkRegistry, today: str):
         if e["id"] in first_added:
             e["added_on"] = first_added[e["id"]]
     er.sync_note_counts(staged.removals, documents, today, item=ITEM)
+    staged = registry.WorkRegistry(facts(staged, document), staged.passages, staged.redirects,
+                                   staged.removals, staged.kept_text,
+                                   held_texts=staged.held_texts)
     problems += registry.validate(staged)
     return staged, entries, problems
+
+
+def facts(reg: registry.WorkRegistry, document) -> list[dict]:
+    """The works.json entries with the letter's document facts (translation, card credit)
+    derived from its build under ANF IX's source key, as `document_facts_registry` would."""
+    [entry] = [w for w in reg.works if w["document_id"] == DOCUMENT_ID]
+    only = registry.WorkRegistry([entry], reg.passages, reg.redirects, reg.removals,
+                                 reg.kept_text, held_texts=reg.held_texts)
+    [derived] = document_facts_registry.generate(only, [document], rights_inventory.load())
+    if derived.get("card_translator") is None:
+        raise ValueError(f"{DOCUMENT_ID}: no card translator")
+    return [derived if w["document_id"] == DOCUMENT_ID else w for w in reg.works]
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -162,8 +178,6 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     if not args.dry_run:
         registry.write_registry(staged)
-        # The work's translation and card credit follow its new source key.
-        return document_facts_registry.main([])
     return 0
 
 
