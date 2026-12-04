@@ -234,9 +234,9 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
     "Webb's selection without the Proslogion, which TheoCorpus gives in Sidney Norton "
     "Deane's translation; two of its meditations and two of its prayers are not "
     "Anselm's.": (
-        overview("Webb's selection without the Proslogion, which TheoCorpus gives in "
-                 "Deane's translation; two of the meditations and two of the prayers are "
-                 "by another hand."),),
+        overview("A selection without the Proslogion, which TheoCorpus gives in Deane's "
+                 "translation; two of the meditations and two of the prayers are by another "
+                 "hand."),),
     # 5.6b's Abandonment (`ingest.theologians.ABANDONMENT_NOTE`).
     "In Henri Ramière's revised edition, which arranged the treatise into books and "
     "chapters and gave them their titles.": (
