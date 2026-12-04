@@ -2128,12 +2128,12 @@ def _suso_plan(book, div, lead=(), work_key=None):
 # Scripture notes as the editions meant them, by note id (what the note prints, the
 # reference it stands for). The Little Book's: a verse whose book the sentence names
 # ("the Book of Wisdom", "viii.2"), the Vulgate's "Jeremias", a misprinted psalm ("Praise
-# the Lord, O my soul, in my life I will praise the Lord" is Ps. cxlv. 1–2, printed
-# "cxiv. i.") and a verse printed as a Roman "i.". The Life's: Knox's note on the Latin
+# the Lord, O my soul, in my life I will praise the Lord" is Ps. cxlv. 2, the Vulgate's
+# verse 1 being its title, printed "cxiv. i.") and a verse printed as a Roman "i.". The Life's: Knox's note on the Latin
 # reading of John i. 3–4, whose reference follows the Latin it explains.
 _SUSO_NOTE_FIXES = {"suso-wisdom.xml": {"iv.i-p1.1": ("viii.2", "Wisd. viii. 2"),
                                         "iv.xvi-p1.1": ("Jeremias xxix. 11", "Jer. xxix. 11"),
-                                        "v.v-p1.1": ("Psalm cxiv. i.", "Psalm cxlv. 1."),
+                                        "v.v-p1.1": ("Psalm cxiv. i.", "Psalm cxlv. 2."),
                                         "v.v-p6.1": ("Psalm xxxii. i.", "Psalm xxxii. 1.")},
                     "suso-susolife.xml": {"iii.lv-p3.1": ("(Joan. i. 3, 4)", "John i. 3, 4.")}}
 

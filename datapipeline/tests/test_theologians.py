@@ -1321,7 +1321,7 @@ def test_wisdom_is_hiltons_parable_the_preface_and_three_parts():
     # Its nine Scripture notes stay as footnotes, four as the edition meant them.
     notes = [f["text"] for p in doc.passages for f in p.metadata.get("footnotes") or []]
     assert len(notes) == 9
-    assert {"Wisd. viii. 2.", "Jer. xxix. 11.", "Psalm cxlv. 1.", "Psalm xxxii. 1."} <= set(notes)
+    assert {"Wisd. viii. 2.", "Jer. xxix. 11.", "Psalm cxlv. 2.", "Psalm xxxii. 1."} <= set(notes)
 
 
 def test_suso_life_chapters_and_the_chapter_printed_inside_another():
