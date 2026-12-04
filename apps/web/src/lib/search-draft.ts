@@ -42,11 +42,20 @@ export type SearchDraftEvent =
   | { readonly type: "scope-all"; readonly collection: string; readonly facet: ScopeFacet }
   | { readonly type: "scopes-cleared" };
 
-const VALID_TRANSLATIONS = new Set(["CPDV", "douay-rheims"]);
+/** Every Bible document is the World English Bible, Catholic Edition, so it is the only
+ * translation. "CPDV" (the old stored default) and "douay-rheims" named translations the
+ * corpus never held; a stored preference, saved draft or past search may still carry them. */
+export const BIBLE_TRANSLATION = "WEB-C";
+const OLD_TRANSLATION_ALIASES = new Set<unknown>(["CPDV", "douay-rheims"]);
+
+/** "WEB-C" for "WEB-C" or an old alias; null for anything else. */
+export function canonicalTranslation(value: unknown): string | null {
+  return value === BIBLE_TRANSLATION || OLD_TRANSLATION_ALIASES.has(value) ? BIBLE_TRANSLATION : null;
+}
 const STANDARD_QUOTAS = new Set<unknown>([3, 4, 5]);
 
 export const DEFAULT_GUEST_SEARCH_PREFERENCES: SearchPreferenceDraft = {
-  preferred_translation: "CPDV",
+  preferred_translation: BIBLE_TRANSLATION,
   default_collections: [
     "bible", "catechism", "church-fathers", "summa", "councils", "papal",
   ],
@@ -168,10 +177,7 @@ function transitionScope(
 
 export function createSearchDraft(initial: SearchDraftInitial): SearchDraft {
   const collections = normalizeCollections(initial.default_collections);
-  const translation = typeof initial.preferred_translation === "string"
-    && VALID_TRANSLATIONS.has(initial.preferred_translation)
-    ? initial.preferred_translation
-    : "CPDV";
+  const translation = canonicalTranslation(initial.preferred_translation) ?? BIBLE_TRANSLATION;
   let lastStandardQuota = isStandardQuota(initial.last_standard_quota)
     ? initial.last_standard_quota
     : isStandardQuota(initial.default_quota) ? initial.default_quota : 3;
@@ -230,10 +236,11 @@ export function transitionSearchDraft(draft: SearchDraft, event: SearchDraftEven
       draft.collections, draft.translation, event.quota, event.quota, draft.excluded);
   }
 
-  if (!VALID_TRANSLATIONS.has(event.translation) || event.translation === draft.translation) return draft;
+  const translation = canonicalTranslation(event.translation);
+  if (translation === null || translation === draft.translation) return draft;
   return buildSearchDraft(
     draft.collections,
-    event.translation,
+    translation,
     draft.quota,
     draft.lastStandardQuota,
     draft.excluded,

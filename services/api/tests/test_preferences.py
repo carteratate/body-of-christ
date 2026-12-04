@@ -337,3 +337,39 @@ def test_a_style_only_put_reports_null_even_if_the_recheck_falls_due_mid_request
     assert response.status_code == 200
     assert response.json()["result_card_style"] is None
     assert "result_card_style" not in pool.fetchrow.await_args.args[0]
+
+
+def test_get_preferences_returns_web_c_whatever_is_stored():
+    # Every row holds CPDV, the 0006 column default, until a data change replaces it.
+    for stored in ("CPDV", "douay-rheims", None):
+        pool = AsyncMock()
+        pool.fetchrow.return_value = _row(preferred_translation=stored)
+
+        with patch("app.routes.preferences.get_pool", return_value=pool):
+            response = _client().get("/v1/preferences")
+
+        assert response.status_code == 200
+        assert response.json()["preferred_translation"] == "WEB-C"
+
+
+def test_update_preferences_accepts_an_old_translation_and_saves_web_c():
+    pool, conn = _transactional_pool(_row(), _row())
+
+    with patch("app.routes.preferences.get_pool", return_value=pool):
+        response = _client().put("/v1/preferences", json={"preferred_translation": "CPDV"})
+
+    assert response.status_code == 200
+    assert response.json()["preferred_translation"] == "WEB-C"
+    upsert = conn.fetchrow.await_args_list[1]
+    assert "INSERT INTO user_preferences" in upsert.args[0]
+    assert upsert.args[2] == "WEB-C"
+
+
+def test_update_preferences_rejects_an_unknown_translation():
+    pool, conn = _transactional_pool(_row())
+
+    with patch("app.routes.preferences.get_pool", return_value=pool):
+        response = _client().put("/v1/preferences", json={"preferred_translation": "NABRE"})
+
+    assert response.status_code == 422
+    conn.fetchrow.assert_not_awaited()
