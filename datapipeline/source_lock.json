@@ -716,17 +716,6 @@
  },
  {
   "collection": "_incoming",
-  "path": "_incoming/theologians/pg7403.txt",
-  "sha256": "d207bb39366ef31ebf1c08078ef048c5af45d0fce8a7c28aa499d9c169645a87",
-  "bytes": 636790,
-  "url": "https://www.gutenberg.org/cache/epub/7403/pg7403.txt",
-  "acquired": "2026-10-05",
-  "hashed_on": "2026-10-05",
-  "role": "vendored-unregistered",
-  "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
- },
- {
-  "collection": "_incoming",
   "path": "_incoming/theologians/preparationforde00ligu/preparationforde00ligu_djvu.txt",
   "sha256": "7fbec376adadfeb0df6cb48d5b10300ff7a86b528241005889a40c5c86394ee7",
   "bytes": 802049,
@@ -6963,6 +6952,16 @@
   "sha256": "fbc29076e6f7e291f940c8ce1ba272626847ccb99c7ea5ff83c272f0e0fb979f",
   "bytes": 132874,
   "url": "https://www.gutenberg.org/cache/epub/73661/pg73661.txt",
+  "acquired": "2026-10-05",
+  "hashed_on": "2026-10-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/pg7403.txt",
+  "sha256": "d207bb39366ef31ebf1c08078ef048c5af45d0fce8a7c28aa499d9c169645a87",
+  "bytes": 636790,
+  "url": "https://www.gutenberg.org/cache/epub/7403/pg7403.txt",
   "acquired": "2026-10-05",
   "hashed_on": "2026-10-05",
   "role": "adapter-input"

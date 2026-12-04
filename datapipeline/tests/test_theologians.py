@@ -4,7 +4,8 @@ Project Gutenberg text, Alphonsus Liguori, Brother Lawrence and John Henry Newma
 Cloud of Unknowing, Walter Hilton, Pascal's Pensées and Chesterton's Everlasting Man
 from CCEL ThML; Aquinas's Catena Aurea on Matthew and Mark, each quotation attributed
 to the Father quoted; and from Project Gutenberg text, Caussade, Francis de Sales's
-Maxims and Chesterton's St. Francis and Conversion."""
+Maxims and Chesterton's St. Francis and Conversion, and Catherine of Siena's Letters in
+Vida Scudder's selection."""
 import os, sys
 os.environ.setdefault("DATABASE_URL", "postgresql://test:test@localhost/test")
 os.environ.setdefault("OPENAI_API_KEY", "sk-test")
@@ -62,6 +63,7 @@ def test_the_documents_under_the_collection_key():
                             "Catena Aurea: Gospel of Mark",
                             "Catena Aurea: Gospel of Matthew",
                             "Introduction to the Devout Life",
+                            "Letters of Catherine Benincasa",
                             "Maxims and Counsels of St. Francis de Sales",
                             "Pensées",
                             "Revelations of Divine Love",
@@ -86,7 +88,8 @@ def test_the_documents_under_the_collection_key():
                             "Thérèse of Lisieux", "Ignatius of Loyola",
                             "Alphonsus Liguori", "Brother Lawrence", "John Henry Newman",
                             "Anonymous", "Walter Hilton", "Blaise Pascal", "G. K. Chesterton",
-                            "Thomas Aquinas (compiler)", "Jean-Pierre de Caussade")
+                            "Thomas Aquinas (compiler)", "Jean-Pierre de Caussade",
+                            "Catherine of Siena")
         # The source key is the file's path under sources/.
         assert "../" + d.metadata["source_key"] == d.metadata["source_file"]
     assert (_castle().year, _life().year) == (1577, 1565)
@@ -1281,3 +1284,64 @@ def test_english_originals_name_no_translator():
     # Any other document with no translation still names none and is refused.
     assert document_facts.card_translator(
         {"document_id": "x", "translation": "", "source_credit": "Sourced via CCEL.org"}) is None
+
+
+# --------------------------------------------------------------------------- Catherine of Siena
+
+def _catherine():
+    return _built()["Letters of Catherine Benincasa"]
+
+
+def test_catherine_letters_are_scudders_seventy_without_her_commentary():
+    doc = _catherine()
+    labels = _labels(doc)
+    assert len(labels) == 70
+    assert labels[0] == "Letter 1. To Monna Alessa dei Saracini"
+    # Several letters under one heading take one label each, by place.
+    assert labels[15:18] == [
+        "Letter 16. To Neri di Landoccio dei Pagliaresi",
+        "Letter 17. To Neri di Landoccio dei Pagliaresi",
+        "Letter 18. To Neri di Landoccio dei Pagliaresi"]
+    assert sum(label.endswith("To Gregory XI") for label in labels) == 6
+    # Her sections are books over the letters her contents indents under them only.
+    assert labels[7] == ("Letters on the Consecrated Life · Letter 8. To Brother William of "
+                         "England of the Hermit Brothers of St. Augustine")
+    assert labels[12].startswith("Letter 13. To Brother Bartolomeo Dominici")
+    assert labels[42].startswith("Letters Written from Rocca d'Orcia · Letter 43.")
+    assert labels[-1] == ("Letters Describing the Experience Preceding Death · Letter 70. To "
+                          "Master Raimondo of Capua of the Order of the Preachers")
+    first = next(p for p in doc.passages if p.chapter_label == labels[7])
+    assert _heads(first) == [("LETTERS ON THE CONSECRATED LIFE", 1, False),
+                             ("TO BROTHER WILLIAM OF ENGLAND OF THE HERMIT BROTHERS OF ST. "
+                              "AUGUSTINE", 1, True)]
+    text = _text(doc)
+    for gone in ("SCUDDER", "TABLE OF PERSONS", "CHIEF EVENTS", "The young widow of noble family",
+                 "So runs the old heading", "Which letter is one of credentials",
+                 "Jesus let me still abide", "Then was Faith in a fenestre",
+                 "Come del suo voler", "These letters must now speak for themselves"):
+        assert gone not in text
+    # Daniella's letter is given from its middle, at once under its heading; Raimondo's
+    # last-but-one opens at Scudder's omission mark, read out.
+    daniella = next(p for p in doc.passages if p.chapter_label.startswith("Letters on the "
+                                                                         "Consecrated Life · Letter 9."))
+    assert daniella.content.split("\n\n")[1].startswith("Thou seest, then, that such men")
+    assert "TO MASTER RAIMONDO OF CAPUA\n\nI was breathless with grief" in text
+    assert text.rstrip().endswith("Sweet Jesus, Jesus Love.")
+    assert (doc.year, doc.translation, doc.notes) == (1380, T.SCUDDER_1905,
+                                                      T.CATHERINE_LETTERS_NOTE)
+    assert doc.metadata["gutenberg_ebook"] == 7403
+
+
+def test_scudders_commentary_is_apparatus_for_the_extractor_too():
+    from checks import source_text
+    units = source_text.gutenberg_units(os.path.join(T._SRC, "pg7403.txt"),
+                                        "../theologians/pg7403.txt")
+    body = " ".join(u.text for u in units if u.region == "body")
+    assert "So runs the old heading" not in body and "I Catherine" in body
+
+
+def test_a_hyphen_at_a_line_end_joins_the_compound():
+    from ingest import gutenberg_text as G
+    assert G.paragraphs("the cell of true self-\nknowledge, and\nthe rest--\nthen") == [
+        ("the cell of true self-knowledge, and the rest-- then", False)]
+    assert "self-knowledge" in _text(_catherine()) and "self- " not in _text(_catherine())
