@@ -136,6 +136,8 @@ NOT_JUDGMENTS: dict[str, str] = {
     "3a1c9f3f1cf5": "Robertson's summary of Against the Heathen 12: actions ascribed to gods",
     "32030ec91ff0": "Robertson's summary of Against the Heathen 17: attributes ascribed",
     "5a4f8721ff9c": "Robertson's summary of the Apology to Constantius 13: a forged letter",
+    "ac31b05bdaef": "Robertson's summary of Against the Heathen 16: whether the gods' "
+                    "existence is better authenticated",
     "e33ab2ac52da": "Robertson's note closing De Synodis: an excursus he omits on a creed "
                     "ascribed at Ephesus, not on this work",
     # 5.6a, NPNF2-12 and NPNF2-13.
