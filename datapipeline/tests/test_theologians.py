@@ -1337,4 +1337,23 @@ def test_suso_life_chapters_and_the_chapter_printed_inside_another():
     assert [h[1] for h in _heads(eagle)] == [1, 1, None]     # a Scripture epigraph
     text = _text(doc)
     assert "THE END." not in text and "ROBSON AND SON" not in text   # the printer's lines
+    assert "etc. *" not in text                       # an asterisk that calls no note
     assert sum(p.metadata.get("editor_note_count", 0) for p in doc.passages) == 12
+    # Knox's note on the Latin of John i. 3-4 keeps its reference as a footnote.
+    notes = [f["text"] for p in doc.passages for f in p.metadata.get("footnotes") or []]
+    assert notes == ["John i. 3, 4."]
+
+
+def test_wisdom_parable_is_dated_and_noted_as_hiltons_english():
+    import json
+
+    import attributions
+    import card_notes
+    works = json.load(open(os.path.join(os.path.dirname(__file__), "..", "registry",
+                                        "works.json"), encoding="utf-8"))
+    entry = next(e for e in works if e["document_id"] == _wisdom().id)
+    parable = next(w for w in entry["works"] if w["work_key"] == "ii.ii")
+    assert (parable["author"], parable["year"], parable["date_display"]) == \
+        ("Walter Hilton", 1390, "c. 1390")
+    note = attributions.PASSAGE_NOTES[(entry["work_id"], "ii.ii")]
+    assert card_notes.PASSAGE_NOTES[note].kind == "wording"

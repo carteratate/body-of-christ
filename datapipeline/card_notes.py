@@ -125,6 +125,11 @@ PASSAGE_NOTES: dict[str, Note | None] = {
        for n in (29, 30)},
     "This canon is a later addition.": caution(
         "authorship", "This canon is a later addition."),
+    # 5.6b: Suso's Little Book sets Hilton's English before its translated text.
+    "Written in English, not translated: from the Scale of Perfection, in Augustine "
+    "Baker's abridgement.": caution(
+        "wording", "Written in English, not translated: from the Scale of Perfection, in "
+                   "Augustine Baker's abridgement."),
     PARTIAL.text: PARTIAL,
     "This printing cuts the paragraph short with “&c.”": caution(
         "incomplete", "This printing cuts the paragraph short with “&c.”"),

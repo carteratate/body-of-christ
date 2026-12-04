@@ -392,6 +392,8 @@ _NOTE_CALL = re.compile(r"\[\d+\](?=\u2063)")
 # file reads, as it should read). The Ninth Meditation's subject reads "upon to you"; the
 # same file's contents, from the same edition, prints "open to you".
 TEXT_FIXES = {("desales-devout_life.xml", "iii.xvii-p2"): (("upon to you", "open to you"),),
+              # The Life's chapter XLI: an asterisk after "etc." that calls no note.
+              ("suso-susolife.xml", "iii.xli-p4"): ((", etc. *", ", etc."),),
               # Letter V to Céline is dated 12 March 1889 (Carmel of Lisieux, LT 85); the
               # file prints 1899, two years after her death.
               ("therese-autobio.xml", "xxii.v-p1"): (("March 12, 1899.", "March 12, 1889."),),
@@ -2100,15 +2102,6 @@ def _suso_heads(div) -> list[str]:
     return heads
 
 
-def _suso_drop_colophon(div):
-    """The Life's last lines, "THE END." and the printer's imprint, set as headings."""
-    for el in list(div)[::-1]:
-        if el.tag in _HEAD_TAGS:
-            div.remove(el)
-        elif el.tag != "pb" and (_text(el) or len(el)):
-            break
-
-
 def _suso_label(heads: list[str]) -> str:
     """"Chapter I. How Some Persons …" from the chapter's lines, or its one line."""
     m = _SUSO_CHAPTER.match(heads[0]) if heads else None
@@ -2132,26 +2125,35 @@ def _suso_plan(book, div, lead=(), work_key=None):
                                    work_key=work_key))
 
 
-# Four of the Little Book's Scripture notes as the edition meant them, by note id: a
-# verse whose book the sentence names ("the Book of Wisdom", "viii.2"), the Vulgate's
-# "Jeremias", a misprinted psalm ("Praise the Lord, O my soul, in my life I will praise
-# the Lord" is Ps. cxlv. 1–2, printed "cxiv. i.") and a verse printed as a Roman "i.".
-_WISDOM_NOTE_FIXES = {"iv.i-p1.1": ("viii.2", "Wisd. viii. 2"),
-                      "iv.xvi-p1.1": ("Jeremias xxix. 11", "Jer. xxix. 11"),
-                      "v.v-p1.1": ("Psalm cxiv. i.", "Psalm cxlv. 1."),
-                      "v.v-p6.1": ("Psalm xxxii. i.", "Psalm xxxii. 1.")}
+# Scripture notes as the editions meant them, by note id (what the note prints, the
+# reference it stands for). The Little Book's: a verse whose book the sentence names
+# ("the Book of Wisdom", "viii.2"), the Vulgate's "Jeremias", a misprinted psalm ("Praise
+# the Lord, O my soul, in my life I will praise the Lord" is Ps. cxlv. 1–2, printed
+# "cxiv. i.") and a verse printed as a Roman "i.". The Life's: Knox's note on the Latin
+# reading of John i. 3–4, whose reference follows the Latin it explains.
+_SUSO_NOTE_FIXES = {"suso-wisdom.xml": {"iv.i-p1.1": ("viii.2", "Wisd. viii. 2"),
+                                        "iv.xvi-p1.1": ("Jeremias xxix. 11", "Jer. xxix. 11"),
+                                        "v.v-p1.1": ("Psalm cxiv. i.", "Psalm cxlv. 1."),
+                                        "v.v-p6.1": ("Psalm xxxii. i.", "Psalm xxxii. 1.")},
+                    "suso-susolife.xml": {"iii.lv-p3.1": ("(Joan. i. 3, 4)", "John i. 3, 4.")}}
+
+
+def _suso_notes(root, file):
+    """A fixed note keeps only its reference; the rest of it goes, as rule G's do."""
+    for note in root.iter("note"):
+        if fix := _SUSO_NOTE_FIXES[file].get(note.get("id")):
+            paras = [e for e in note if e.tag == "p"]
+            if not paras or fix[0] not in _text(paras[0]):
+                raise ValueError(f"{file}: note {note.get('id')} has no {fix[0]!r}")
+            for para in paras[1:]:
+                note.remove(para)
+            for child in list(paras[0]):
+                paras[0].remove(child)
+            paras[0].text = fix[1]
 
 
 def _wisdom_chapters(root):
-    for note in root.iter("note"):
-        if fix := _WISDOM_NOTE_FIXES.get(note.get("id")):
-            # The note is one paragraph, its reference sometimes split by a <scripRef>.
-            (para,) = [e for e in note if e.tag == "p"]
-            if _text(para) != fix[0]:
-                raise ValueError(f"suso-wisdom.xml: note {note.get('id')} reads {_text(para)!r}")
-            for child in list(para):
-                para.remove(child)
-            para.text = fix[1]
+    _suso_notes(root, "suso-wisdom.xml")
     # The preface ends on a rubric ("Here ends the Preface, and follows") that runs into
     # the book's title, its own div: both lead the first part.
     preface = _div(root, "ii.iv")
@@ -2172,9 +2174,9 @@ def _wisdom_chapters(root):
 
 
 def _susolife_chapters(root):
+    _suso_notes(root, "suso-susolife.xml")
     out = [_suso_plan(None, _div(root, "ii.iii"))]
     life = _div(root, "iii")
-    _suso_drop_colophon(_div2s(life)[-1])
     lead = [(h, 1) for h in _suso_heads(life)]
     for k, chapter in enumerate(_div2s(life)):
         # A second chapter printed inside this one's div (LIII inside LII): its heading
