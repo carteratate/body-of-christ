@@ -351,6 +351,10 @@ def test_the_maxims_run_one_to_363_through_twelve_sections(maxims):
     keys = list(dict.fromkeys(p.chapter_key.split("/", 1)[1] for p in maxims.passages))
     assert keys == ["prologue"] + [f"section-{n}" for n in range(1, 13)]
     assert maxims.metadata["genre"] == "other"
+    marked = [(p.content[m["at"]:m["end"]], m["level"]) for p in maxims.passages
+              for m in (p.metadata or {}).get("headings") or []]
+    assert ("Fear of God.", 2) in marked and ("Poverty of Spirit.", 2) in marked
+    assert len(marked) == 17      # the sub-heads under sections II, III, IV, VI, IX, X and XI
     for p in maxims.passages:
         assert not re.search(r"[*†‡¶|{}¢®©~_+%€]|\b[A-Z]{4,}\b", p.content), p.anchor
         assert problems(p.content, (p.metadata or {}).get("headings")) == [], p.anchor

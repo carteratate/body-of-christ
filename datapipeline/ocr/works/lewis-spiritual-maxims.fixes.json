@@ -77,6 +77,12 @@
   "why": "p. 356: 'acts—' ends a printed line; the stray space after the em dash came from line-joining."
  },
  {
+  "passage": "0011",
+  "find": "and their fragrance and the strength",
+  "replace": "their fragrance and the strength",
+  "why": "p. 356 opens \"their fragrance\": the \"and\" before it is p. 355's signature (\"A A 2\") read as a word. Checked against the page images."
+ },
+ {
   "passage": "0012",
   "find": "resists even the first impulses,",
   "replace": "resists even the first impulses.",
