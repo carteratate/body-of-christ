@@ -983,7 +983,10 @@ def test_npnf114_builds_the_homilies_on_john_and_hebrews():
     # References Chrysostom relies on stay without the editor's pointer; the Septuagint's
     # numbers lose their brackets, not their place.
     assert "( 2 Tim. ii. 19; Num. xvi. 5 )" in text and "( Acts xii. 22, 23; i. 18 )" in text
-    assert "( Ps. xc. 10; LXX. lxxxix. 10.)" in text and ";.)" not in text
+    xxi = "\n".join(p.content for p in hebrews.passages if p.chapter_key == "v.xxv")
+    for cited in ("( Ps. xc. 10; LXX. lxxxix. 10.)", "LXX. xlviii. 8", "LXX. 6", "LXX. Ps. xciv."):
+        assert cited in xxi, cited
+    assert ";.)" not in xxi
     # The edition's "Thanks be to God." after the last homily's Amen goes; a chapter-only
     # reference labels its homily.
     assert hebrews.passages[-1].content.endswith("Amen.")
