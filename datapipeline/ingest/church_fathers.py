@@ -854,9 +854,20 @@ class _NpnfEditor(Editor):
                 if id(block) not in read:
                     edit.removed.append(Removed(edit.locators[id(block)], "bracket",
                                                 span.strip()))
+            if self.source_file in _ORDER_MARKED and (block.get("id") or "").startswith(
+                    _ORDER_MARKED[self.source_file]):
+                out, spans, cuts = _cut_order_marks(marked)
+                if id(block) not in read:
+                    edit.removed += [Removed(edit.locators[id(block)], "order-mark", t)
+                                     for t in spans]
+                if cuts:
+                    marks = [k for k, c in enumerate(marked) if c == "\u2063"]
+                    notes = [n for n, at in zip(notes, marks)
+                             if not any(a <= at < b for a, b in cuts)]
+                marked = out
             listed = _LISTED_NOTES.get((self.source_file, block.get("id")))
             if listed:
-                out, spans, cuts = _cut_listed(marked, listed)
+                out, spans, cuts = _cut_listed(marked, listed, _LISTED_USED)
                 if id(block) not in read:
                     edit.removed += [Removed(edit.locators[id(block)], "bracket", t)
                                      for t in spans]
@@ -1449,6 +1460,30 @@ _NPNF_CARRIED = {"npnf109.xml": (("viii.ii-p4", "viii.iii"),)}
 # begins with, if any ("(i.e. sacraments, see p. 225, note 3)" becomes "(i.e.
 # sacraments)"). The translators' own glosses ("i.e. of Baptism", "or Author") stay.
 _LISTED_NOTES_FILES = {"npnf111.xml": "npnf111_notes.json"}
+# The Oxford translators of the homilies on Acts mark with letters, "(a)" to "(p)", the
+# order in which the misplaced parts lie in the manuscripts, and label the recapitulation
+# of the reading ("(Recapitulation.)", "(Recapitulation of v. 22–31)"), their own words
+# by their preface; both go (rule G), in the Acts divs (`vi.`).
+_ORDER_MARKED = {"npnf111.xml": "vi."}
+_ORDER_MARK = re.compile(r"\((?:[a-p]|Recapitulation[^()]*)\)")
+
+
+def _cut_order_marks(text: str) -> tuple[str, list[str], list[tuple[int, int]]]:
+    pieces, removed, cuts, last = [], [], [], 0
+    for m in _ORDER_MARK.finditer(text):
+        start, end = m.span()
+        # One space goes with the mark, from whichever side has it; where the source
+        # runs the mark into the next word ("then (c)if"), the space before stays.
+        if start > last and text[start - 1] == " " and (end == len(text) or text[end] == " "):
+            start -= 1
+        elif end < len(text) and text[end] == " ":
+            end += 1
+        pieces.append(text[last:start])
+        last = end
+        removed.append(m.group(0)[1:-1])
+        cuts.append((start, end))
+    pieces.append(text[last:])
+    return "".join(pieces), removed, cuts
 
 
 def _listed_notes() -> dict:
@@ -1462,43 +1497,38 @@ def _listed_notes() -> dict:
 
 
 _LISTED_NOTES = _listed_notes()
+_LISTED_USED: set[str] = set()
 
 
-def _cut_listed(text: str, entries) -> tuple[str, list[str], list[tuple[int, int]]]:
-    """`text` with each listed note (`printed`) replaced by what stays of it (`kept`): the
-    notes' cut text, and the ranges of `text` cut. A note may hold invisible note marks;
-    `printed` is matched without them. Raises unless each is printed once."""
-    cuts, removed = [], []
+def _cut_listed(text: str, entries, used: set) -> tuple[str, list[str], list[tuple[int, int]]]:
+    """`text` with each listed note (`printed`) replaced by what stays of it (`kept`, ""
+    or part of the note: the gloss, reference or Greek word it begins with, or a Scripture
+    reference without the editor's "see"); the words each drops, and the ranges of `text`
+    replaced. A note may hold invisible note marks; `printed` is matched without them.
+    Raises unless each is printed once. Each entry used goes into `used`."""
+    spans = []
     for printed, kept in entries:
         pattern = "\u2063?".join(re.escape(c) for c in printed)
         found = list(re.finditer(pattern, text))
         if len(found) != 1:
             raise ValueError(f"{printed!r} is printed {len(found)} times, not once")
-        start, end = found[0].span()
-        if kept:
-            if not printed.startswith(kept[:-1]) or not kept.endswith(")"):
-                raise ValueError(f"{kept!r} is not the opening of {printed!r}")
-            # Keep the opening and the closing parenthesis; cut between them.
-            start = _marked_offset(text, start, len(kept) - 1)
-            end -= 1
-        cuts.append((start, end))
-        removed.append(text[start:end].replace("\u2063", "").strip(" ,;.:"))
-    pieces, last = [], 0
-    for start, end in sorted(cuts):
-        pieces.append(text[last:start])
+        spans.append((found[0].start(), found[0].end(), kept))
+        used.add(printed)
+    pieces, removed, cuts, last = [], [], [], 0
+    for start, end, kept in sorted(spans):
+        pieces += [text[last:start], kept]
         last = end
+        dropped = list(_words_of(text[start:end].replace("\u2063", "")))
+        for w in _words_of(kept):
+            dropped.remove(w)
+        removed.append(" ".join(dropped))
+        cuts.append((start, end))
     pieces.append(text[last:])
-    return "".join(pieces), removed, sorted(cuts)
+    return "".join(pieces), removed, cuts
 
 
-def _marked_offset(text: str, start: int, plain_length: int) -> int:
-    """The position in `text`, from `start`, after `plain_length` characters other than
-    note marks."""
-    seen, k = 0, start
-    while seen < plain_length:
-        seen += text[k] != "\u2063"
-        k += 1
-    return k
+def _words_of(text: str) -> list[str]:
+    return re.findall(r"\w+", text)
 
 
 # Volumes whose transcription dropped the space a footnote stood before ("require<note>…
@@ -1508,6 +1538,20 @@ _SPACED_NOTES = frozenset({"npnf110.xml", "npnf111.xml"})
 # A space goes back between a word, a closing quotation mark or parenthesis, or clause
 # punctuation before the note and a word, an opening quotation mark or a parenthesis after
 # it; a note before a closing mark (")", "”", ";", a dash) stays against it, as printed.
+_GLUED_COUNT = re.compile(r"([^\W\d_])(\d+ ?mss?\.)")
+_COUNT_START = re.compile(r"\d+ ?mss?\.")
+_COUNT_ALONE = re.compile(r"\d+ ?$")
+
+
+def _count_starts(element, following) -> bool:
+    """Whether the element's tail opens with a manuscript count, its "mss." in the tail
+    or in the next element ("ἄλλοι</span>2 <span>mss.</span>")."""
+    if _COUNT_START.match(element.tail):
+        return True
+    return bool(_COUNT_ALONE.match(element.tail) and following is not None
+                and "".join(following.itertext()).startswith("ms"))
+
+
 _NOTE_BEFORE = ",;:.?!)\u201d\u2019"
 _NOTE_AFTER = "\u201c\u2018("
 
@@ -1515,9 +1559,22 @@ _NOTE_AFTER = "\u201c\u2018("
 def space_notes(filename, root) -> None:
     """Put back the space a footnote stands in for where a volume's transcription lost it
     (`_NOTE_BEFORE`, `_NOTE_AFTER`), so stripping the note does not run the words
-    together. Only for `_SPACED_NOTES`."""
+    together, and the space before a manuscript count run into the word before it
+    ("ἄλλοι2 mss."). Only for `_SPACED_NOTES`."""
     if filename not in _SPACED_NOTES:
         return
+    for element in root.iter():
+        for attr in ("text", "tail"):
+            value = getattr(element, attr)
+            if value and _GLUED_COUNT.search(value):
+                setattr(element, attr, _GLUED_COUNT.sub(r"\1 \2", value))
+    for parent in root.iter():
+        children = list(parent)
+        for k, element in enumerate(children):
+            following = children[k + 1] if k + 1 < len(children) else None
+            if (element.tail and _count_starts(element, following)
+                    and "".join(element.itertext())[-1:].isalpha()):
+                element.tail = " " + element.tail
     for parent in root.iter():
         children = list(parent)
         before = parent.text or ""
@@ -1539,13 +1596,20 @@ def space_notes(filename, root) -> None:
 def _npnf_documents(filename, root, parent_map) -> list[Document]:
     space_notes(filename, root)
     divs = {e.get("id"): e for e in root.iter() if e.get("id")}
+    listed = {printed for (f, _), entries in _LISTED_NOTES.items() if f == filename
+              for printed, _ in entries}
+    _LISTED_USED.difference_update(listed)
     for block, chapter in _NPNF_CARRIED.get(filename, ()):
         parent = parent_map[divs[block]]
         parent.remove(divs[block])
         divs[chapter].insert(0, divs[block])
         parent_map[divs[block]] = divs[chapter]
-    return [d for w in NPNF_WORKS[filename]
-            if (d := _npnf_document(filename, w, divs[w.div], parent_map))]
+    documents = [d for w in NPNF_WORKS[filename]
+                 if (d := _npnf_document(filename, w, divs[w.div], parent_map))]
+    if listed - _LISTED_USED:
+        raise ValueError(f"{filename}: listed notes never met (a wrong paragraph?): "
+                         f"{sorted(listed - _LISTED_USED)[:5]}")
+    return documents
 
 
 # ------------------------------------------------------------------ NPNF Augustine (1.8b)

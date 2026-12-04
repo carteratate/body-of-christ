@@ -866,7 +866,17 @@ def test_npnf111_builds_the_homilies_on_acts_and_romans():
     flat = unicodedata.normalize("NFC", text)
     assert unicodedata.normalize("NFC", "(or absurd show, κωμῳδίας)") in flat
     assert "(Terah)" in text and "See Hom. iii." not in text and "Hom. in Eph." not in text
-    assert "pp. 420" not in text and len(acts.passages) == 422
+    assert "pp. 420" not in text and len(acts.passages) == 421
+    # The editor's order letters and recapitulation labels go from the Acts homilies.
+    assert not re.search(r"\((?:[a-p]|Recapitulation[^()]*)\)", text)
+    # A cross-reference keeps its reference without "see"; a citation of another writer goes.
+    assert "(1 Tim. iii. 2–9; Tit. i. 7–9)" in text and "Hilary" not in text
+    assert "Joseph. B. J." not in text and "Arist. Rhet." not in text
+    # A Greek gloss stays when its manuscript count goes.
+    for kept in ("(ἄλλοι) in the teaching", "passed upon (διἥλθεν) all men",
+                 "spiritual Ruler (ίερέως); for"):
+        assert unicodedata.normalize("NFC", kept) in flat, kept
+    assert "mss." not in text
 
 
 def test_chrysostom_titles_label_or_stay_marked(npnf109):
