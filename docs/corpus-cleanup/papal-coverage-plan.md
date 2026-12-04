@@ -1,0 +1,671 @@
+# Papal documents: a coverage plan
+
+Proposal, 28 November 2026; revised 29 November 2026 after Carter agreed it (section 6). Nothing here has been built, vendored or published, and no lock entry
+was added. It answers a reader's report that three sources they cited are missing from Papal
+documents: Pius XII's *Exsul Familia Nazarethana* (1952), Pius XII's *Summi Pontificatus* (1939)
+and John Paul II's address to UNESCO (2 June 1980).
+
+The full inventory behind it is `papal-coverage-inventory.csv` in this folder: one row for every
+document with English on vatican.va that the corpus lacks, with its proposed genre, collection,
+phase, size, English URL and rights route.
+
+Rights routes below only name existing Decision log rows. Rights analysis stays private, as the
+plan's "Current state" requires.
+
+## Summary
+
+- **The collection is a hand-picked list, and it shows.** From Leo XIII to Leo XIV the live corpus
+  holds 91 papal documents. vatican.va publishes English for **328 more** in the five kinds we
+  already include (encyclical, apostolic exhortation, apostolic constitution, motu proprio,
+  apostolic letter) and the jubilee bulls. **221 of them are teaching documents** (about 1.0
+  million words), **44 are legislation**, which goes in Church law, **1 is a council text** and
+  **62 are administrative** acts (Vatican City finance, statutes, appointments, beatifications) that
+  should stay out.
+- **The gap is worst before John Paul II.** Leo XIII has 7 of his 85 English encyclicals in the
+  corpus, Pius XI 5 of 25, Pius XII 4 of 40, Benedict XV none of 10. John Paul II's encyclicals and
+  exhortations are nearly complete; Francis's motu proprios and everyone's apostolic letters are not.
+- **Of the three missing sources, only one can come in on today's rules.** *Summi Pontificatus* has
+  English on vatican.va. *Exsul Familia* has only Latin there. The UNESCO address has German,
+  Spanish, French, Italian and Portuguese, **but no English**, so it is blocked by rule E whatever is
+  decided about speeches.
+- **A citation test finds the same gap from the other side.** The papal documents cited in the
+  Compendium of the Social Doctrine, *Dignitas Infinita* and the footnotes of the 68 live papal
+  documents since 1960 name 125 distinct papal documents. **52 of them (42%) are not in the
+  corpus**, 40 of those with English on vatican.va. The most cited is *Octogesima Adveniens*
+  (Paul VI, 1971), cited by 9 of those documents.
+- **Speeches are a different order of size.** vatican.va lists about 31,800 speeches, homilies,
+  messages, audiences, letters and Angelus addresses from Leo XIII to Leo XIV, 16,400 of them in
+  English: about 19 million words, more than the whole corpus today. Whether any come in is
+  deferred to a later decision (section 2); size is not a constraint on it (section 6).
+- **A correction to the Denzinger research.** 5.0 counted 18 Denzinger documents of Leo XIII to
+  Pius XI as "whole English on vatican.va". Today 13 are; 5 are not (*Apostolicae Curae*, *Testem
+  Benevolentiae*, *Studiorum Ducem*, *Infinita Dei Misericordia*, *Divini Cultus*). Those fall back
+  to Deferrari's extracts under the decided rows for now; older printings of all five were found
+  (section 3).
+- **Other places hold English vatican.va lacks.** *The Catholic Mind* (scanned 1915–1961 on the
+  Internet Archive), Benziger's 1903 Leo XIII collection, other Catholic periodicals, the Pontifical
+  Academies' sites, UNESCO and the UN hold English for nearly every papal text vatican.va has only
+  in Latin or Italian, *Exsul Familia* and the UNESCO address included. About a dozen were printed
+  before 1931 (section 3).
+- **Plan:** a first sweep of 51 papal documents (all 13 Denzinger documents with English, *Summi
+  Pontificatus*, the *Credo of the People of God*, and the documents the citation test finds most),
+  with Vatican II's closing brief *In Spiritu Sancto*, the council's closing messages and the
+  Catholic–Orthodox declaration of 1965 added to Councils; then the other 170 teaching
+  documents; then the legislation in Church law; then the texts vatican.va lacks in English, from
+  old printings, one OCR work each. Two checks stop
+  it happening again: a completeness check against vatican.va's indexes, and the citation test,
+  both run before every papal publish.
+
+## 1. What's missing in the kinds we already include
+
+### Method
+
+- **vatican.va's own indexes, read-only.** For each pope from Leo XIII to Leo XIV, the index pages
+  `https://www.vatican.va/content/<pope>/<lang>/<section>.index.html` and every year and month page
+  under them, for `encyclicals`, `apost_exhortations`, `apost_constitutions`, `motu_proprio`,
+  `apost_letters`, `bulls` and `briefs`, in English, Italian and Latin (the English index leaves out
+  some Latin-only documents). 3,707 English, 3,779 Italian and 3,633 Latin index entries, merged by
+  pope, date and title into 2,923 documents. Each entry records which languages vatican.va offers.
+- **Every English candidate was fetched once** to confirm the page holds English text and to count
+  its words (page text, footnotes included). Of the 329 English index entries (one document is listed twice, as *Firmissimam Constantiam* and *Nos es muy conocida*), 326 hold English text; *Vultum Dei Quaerere* offers
+  English only as a PDF, as *Amoris Laetitia* did; two Francis beatification letters are empty pages.
+- **The live corpus, read-only.** `documents` for `papal`, `church-law` and `roman-curia`, read
+  through `datapipeline/.venv` in a `READ ONLY` transaction. 126 live papal documents (91 of them
+  1878 or later) and 52 retired (the Carlen-only documents of ADR 0001, all before 1878). Matched to
+  the index by vatican.va file name, then by title and year.
+- **Not covered:** popes before Leo XIII (the 1.3d sweep's ground), and vatican.va's `letters`,
+  `speeches` and similar sections, which section 2 sizes separately.
+
+### Counts, Leo XIII to Leo XIV
+
+Each cell is **in corpus / English on vatican.va but missing / no English on vatican.va**. The last
+column is mostly diocese erections and beatification letters in Latin, which rule E and their
+content both keep out.
+
+| Pope | Encyclicals | Exhortations | Constitutions | Motu proprios | Apostolic letters | Bulls |
+|---|---|---|---|---|---|---|
+| Leo XIII | 7 / 78 / 0 | – | 0 / 0 / 8 | 0 / 0 / 10 | 0 / 0 / 29 | 0 / 0 / 1 |
+| Pius X | 1 / 15 / 0 | 1 / 0 / 0 | 0 / 0 / 10 | 0 / 0 / 36 | 0 / 0 / 52 | – |
+| Benedict XV | 0 / 10 / 0 | 0 / 1 / 2 | – | 0 / 0 / 11 | 1 / 1 / 21 | 0 / 1 / 2 |
+| Pius XI | 5 / 20 / 8 | – | 0 / 0 / 10 | 0 / 0 / 13 | 0 / 0 / 62 | 0 / 0 / 1 |
+| Pius XII | 4 / 36 / 1 | 1 / 1 / 6 | 1 / 1 / 40 | 0 / 1 / 10 | 0 / 0 / 40 | – |
+| John XXIII | 2 / 6 / 0 | 0 / 0 / 3 | 0 / 0 / 38 | 0 / 1 / 13 | 0 / 0 / 85 | – |
+| Paul VI | 3 / 2 / 0 | 5 / 0 / 7 | 1 / 5 / 216 | 0 / 7 / 26 | 0 / 7 / 260 | – |
+| John Paul I | – | – | – | – | 0 / 0 / 2 | – |
+| John Paul II | 13 / 1 / 0 | 12 / 0 / 1 | 3 / 6 / 421 | 0 / 11 / 16 | 8 / 20 / 776 | 0 / 1 / 1 |
+| Benedict XVI | 3 / 0 / 0 | 4 / 0 / 0 | 0 / 1 / 109 | 2 / 8 / 1 | 1 / 10 / 33 | – |
+| Francis | 4 / 0 / 0 | 7 / 0 / 0 | 0 / 5 / 36 | 0 / 47 / 16 | 2 / 18 / 37 | 0 / 2 / 0 |
+| Leo XIV | 1 / 0 / 0 | 1 / 0 / 0 | 0 / 0 / 7 | 0 / 2 / 7 | 0 / 4 / 0 | – |
+
+vatican.va files some documents under two sections (a Francis motu proprio under both
+`motu_proprio` and `apost_letters`); each is counted once, under its first section. Cells were
+counted before the hand classification below, so they include the administrative acts.
+
+### What the 328 are
+
+| Kind | Documents | Words (approx.) | Proposed place |
+|---|---|---|---|
+| Teaching documents | 221 | 1,024,000 | Papal documents |
+| Legislation | 40 + Mitis Iudex | 194,000 | Church law (settled) |
+| Papal liturgical acts (*Missale Romanum*, *Sacram Unctionem Infirmorum*, *Sacram Liturgiam*, *Mysterii Paschalis*) | 4 | 6,000 | Church law (settled) |
+| Council text (Paul VI's brief closing Vatican II, *In Spiritu Sancto*) | 1 | 450 | Councils, as Vatican II's seventeenth document (phase 1) |
+| Administrative acts | 62 | 53,000 | Out (settled) |
+
+Words are page text, so passages will be a little fewer than the words suggest. Three teaching
+documents touch other collections and are flagged in the CSV: *Fidei Depositum* and *Laetamur
+Magnopere* promulgate the Catechism and its Latin edition, and Benedict XVI's motu proprio approving
+the Compendium is its front matter; each needs a check that the Catechism collection does not hold
+it already.
+
+**Genres.** Each row's proposed genre is vatican.va's section, except that anything titled "motu
+proprio" is `motu-proprio` and the two Francis jubilee bulls and *Incarnationis Mysterium* are
+`apostolic-letter` with form `bull`. Every one still needs its `papal_genres.csv` row with evidence
+(1.3b) before it is vendored; the CSV's genre is the starting point, not that evidence.
+
+### Rights routes
+
+Every route is an existing Decision log row; nothing new is proposed.
+
+| Situation | Documents | Route |
+|---|---|---|
+| English on vatican.va | all 328 in the CSV | "LEV texts from vatican.va": excerpt-only with links to the passage on vatican.va until each passes its coverage checks, then the full reader. |
+| No English on vatican.va, original before 1931 | 5 of Denzinger's documents (above), 5 Pius XI encyclicals (*Studiorum Ducem*, *Ecclesiam Dei*, *Rerum Orientalium*, *Quinquagesimo ante Anno*, *Ad Salutem*), Leo XIII's apostolic letters | Rule E: not added unless a public-domain English printing is found (pre-1931, or "Public domain by non-renewal"). Denzinger's five also have Deferrari's extracts ("Fuller texts over Deferrari's extracts (5.0)"). Printings found for all of these (section 3). |
+| No English on vatican.va, original 1931 or later | *Exsul Familia*, *Sacramentum Ordinis*, *Veterum Sapientia*, *Lux Veritatis*, *Orientales Ecclesias* and others in the held list (section 5); printings found for most (section 3) | Rule E: held. A translation needs permission or a non-renewal search; added to the permission round. |
+
+### Legislation for Church law
+
+Today Church law holds the 1983 Code and *Universi Dominici Gregis* with its history (5.4). These
+44 make or change universal law. "History" means rule F applies: the superseded text is stored
+unsearchable, linked to what replaced it, as 5.4 did for UDG's 1996 text.
+
+| Pope | Year | Document | Note |
+|---|---|---|---|
+| Pius XII | 1947 | *Provida Mater Ecclesia* (secular institutes) | |
+| Pius XII | 1948 | *Primo Feliciter* (secular institutes) | |
+| Paul VI | 1964 | *Sacram Liturgiam* | liturgical |
+| Paul VI | 1965 | *Apostolica Sollicitudo* (Synod of Bishops) | history: replaced by *Episcopalis Communio* (2018) |
+| Paul VI | 1966 | *Ecclesiae Sanctae* (norms for the council's decrees) | |
+| Paul VI | 1967 | *Sacrum Diaconatus Ordinem* | |
+| Paul VI | 1969 | *Missale Romanum* | liturgical |
+| Paul VI | 1969 | *Mysterii Paschalis* (calendar) | liturgical |
+| Paul VI | 1970 | *Matrimonia Mixta* | |
+| Paul VI | 1971 | *Causas Matrimoniales* | history: replaced by *Mitis Iudex* (2015) |
+| Paul VI | 1972 | *Sacram Unctionem Infirmorum* | liturgical |
+| John Paul II | 1979 | *Sapientia Christiana* | history: replaced by *Veritatis Gaudium* (2017) |
+| John Paul II | 1983 | *Divinus Perfectionis Magister* (causes of saints) | |
+| John Paul II | 1988 | *Pastor Bonus* | history: replaced by *Praedicate Evangelium* (2022) |
+| John Paul II | 1988 | *Ecclesia Dei* | history: abrogated |
+| John Paul II | 1990 | *Ex Corde Ecclesiae* | teaching with general norms |
+| John Paul II | 1998 | *Ad Tuendam Fidem* (adds canons) | |
+| John Paul II | 1999 | *Stella Maris* | |
+| John Paul II | 2001 | *Sacramentorum Sanctitatis Tutela* | history: its norms were revised in 2010 and 2021 |
+| John Paul II | 2002 | *Misericordia Dei* | |
+| Benedict XVI | 2007 | *Summorum Pontificum* | history: abrogated by *Traditionis Custodes* (2021) |
+| Benedict XVI | 2008 | *Antiqua Ordinatione* (Apostolic Signatura) | |
+| Benedict XVI | 2009 | *Anglicanorum Coetibus* | |
+| Benedict XVI | 2009 | *Omnium in Mentem* (amends canons) | |
+| Benedict XVI | 2011 | *Quaerit Semper* | |
+| Benedict XVI | 2012 | *Intima Ecclesiae Natura* | |
+| Francis | 2015 | *Mitis Iudex Dominus Iesus* and *Mitis et Misericors Iesus* | marriage nullity, Latin and Eastern codes |
+| Francis | 2016 | *As a Loving Mother* | |
+| Francis | 2017 | *Veritatis Gaudium* | |
+| Francis | 2017 | *Magnum Principium* (amends can. 838) | |
+| Francis | 2017 | *Maiorem Hac Dilectionem* | |
+| Francis | 2018 | *Episcopalis Communio* | |
+| Francis | 2018 | *Learn to Take Your Leave* | |
+| Francis | 2019 | *Communis Vita* | |
+| Francis | 2019 | *Vos Estis Lux Mundi* | history: replaced by the 2023 text |
+| Francis | 2020 | *Authenticum Charismatis* (amends can. 579) | |
+| Francis | 2021 | *Spiritus Domini* (amends can. 230) | |
+| Francis | 2021 | *Antiquum Ministerium* | |
+| Francis | 2021 | *Traditionis Custodes* | |
+| Francis | 2021 | *Pascite Gregem Dei* (reforms Book VI) | |
+| Francis | 2022 | *Praedicate Evangelium* | |
+| Francis | 2022 | *Competentias Quasdam Decernere* | |
+| Francis | 2022 | *Ad Charisma Tuendum* | |
+| Francis | 2023 | *Vos Estis Lux Mundi* (definitive) | |
+
+Kept in Papal documents although they carry norms: *Apostolos Suos*, *Indulgentiarum Doctrina* and
+*Paenitemini*, whose doctrinal part is what readers cite.
+
+### Not in English on vatican.va
+
+Rule E keeps these out until a cleared English exists. The ones worth chasing (section 3 says where English was found):
+
+- **Encyclicals:** Pius XI's *Studiorum Ducem* (1923), *Ecclesiam Dei* (1923), *Rerum Orientalium*
+  (1928), *Quinquagesimo ante Anno* (1929), *Ad Salutem* (1930) and *Lux Veritatis* (1931); Pius
+  XII's *Orientales Ecclesias* (1952).
+- **Exhortations:** Pius XII's *Asperis Commoti* (1939), *In Auspicando* (1948), *Conflictatio
+  Bonorum* (1949) and *Sollemnibus Documentis* (1949); John XXIII's *Sacrae Laudis* (1962); Paul VI's
+  *Petrum et Paulum* (1967), *Recurrens Mensis October* (1969), *Quinque iam Anni* (1970), *Nobis in
+  Animo* (1974) and *Paterna cum Benevolentia* (1974).
+- **Constitutions and motu proprios:** *Exsul Familia* (1952), *Sacramentum Ordinis* (1947), Pius
+  XII's *Christus Dominus* (1953, the Eucharistic fast), *Veterum Sapientia* (1962), John Paul II's
+  *Socialium Scientiarum* (1994; cited three times in the citation test) and *Sacri Canones* (1990,
+  the Eastern code; 5.8).
+
+## 2. Speeches, homilies, messages and the like
+
+### How much there is
+
+From vatican.va's index pages for every pope from Leo XIII to Leo XIV (English index, every year
+and month page). Each cell is **with English / all**.
+
+| Pope | Speeches | Homilies | Messages | Audiences | Letters | Angelus |
+|---|---|---|---|---|---|---|
+| Leo XIII to Pius XI | 0 / 102 | 0 / 6 | – | – | 1 / 408 | – |
+| Pius XII | 160 / 462 | 0 / 1 | 1 / 8 | 0 / 43 | 14 / 20 | – |
+| John XXIII | 17 / 87 | 0 / 47 | 4 / 43 | 0 / 17 | 1 / 114 | 0 / 7 |
+| Paul VI | 685 / 2,543 | 27 / 403 | 66 / 131 | 0 / 703 | 45 / 374 | 0 / 788 |
+| John Paul I | 8 / 9 | 2 / 2 | 1 / 3 | 4 / 4 | 2 / 4 | 4 / 5 |
+| John Paul II | 4,153 / 9,345 | 739 / 2,260 | 493 / 728 | 438 / 1,175 | 333 / 1,039 | 549 / 1,471 |
+| Benedict XVI | 1,479 / 1,481 | 350 / 350 | 188 / 199 | 347 / 347 | 148 / 276 | 455 / 455 |
+| Francis | 2,176 / 2,400 | 550 / 581 | 737 / 844 | 526 / 526 | 173 / 351 | 688 / 689 |
+| Leo XIV | 427 / 457 | 118 / 125 | 119 / 126 | 72 / 72 | 22 / 45 | 86 / 86 |
+| **Total** | **9,105 / 16,886** | **1,786 / 3,775** | **1,609 / 2,082** | **1,387 / 2,887** | **739 / 2,631** | **1,782 / 3,501** |
+
+**16,400 with English of 31,800.** A sample of 80 English pages averaged 1,150 words (speeches
+1,300, homilies 1,400, messages 700, Angelus 570), so the English is about 19 million words.
+
+What stands out:
+
+- **Much of the most-cited pre-1978 material has no English on vatican.va.** Pius XII's 1939 peace
+  appeal *Un'ora grave*, his Christmas message of 1942 and his 1949 address to Catholic physicians
+  (a Denzinger entry) are Italian, French or Spanish only; his Christmas message of 1944 has English.
+  John Paul II's UNESCO address has none.
+- **The Theology of the Body has English for 52 of its 257 audiences (1979–84).** A partial cycle
+  would mislead, so it is not proposed.
+- **The `letters` section holds teaching letters** that readers cite like documents: John Paul II's
+  *Dominicae Cenae* (1980), Letter to Families *Gratissimam Sane* (1994), Letter to Women (1995),
+  Letter to Artists and Letter to the Elderly (1999), and his Holy Thursday letters to priests. All
+  have English. They are genre `letter`, which already exists.
+- **World Day of Peace messages:** 59 (1968–2026), all with English.
+
+### What the citation test says about them
+
+The same 70 documents cite **639 distinct speeches, messages, homilies, audiences and letters**:
+290 addresses, 204 messages, 90 homilies, 29 letters, 26 audiences. The tail is long: **619 are
+cited once**. The repeats are the obvious ones: Paul VI at the United Nations (4 October 1965, 4
+citing documents), John Paul II at the United Nations (2 October 1979, 4; 5 October 1995, 2), Pius
+XII's 1939 peace appeal (3), John Paul II at Puebla (28 January 1979, 2) and at UNESCO (2), Benedict
+XVI at the Collège des Bernardins (12 September 2008, 2), Francis to the popular movements (28
+October 2014, 2) and his World Day of Peace message for 2015 (2).
+
+So a curated list catches the texts people quote again and again, and only a sweep catches the
+tail.
+
+### The options
+
+**Deferred (Carter, 29 November 2026):** whether speeches and similar texts come in, and how many,
+is decided later. No number is set. The options, for that decision:
+
+| | A. Leave them out | B. A curated list | C. A full sweep |
+|---|---|---|---|
+| What comes in | Nothing | A named list, its size and rule to be set when Carter decides. Candidates the research found: the UN and other international addresses, Regensburg (2006), the Bundestag (2011), Westminster Hall (2010), the Collège des Bernardins (2008), the World Day of Peace messages, John Paul II's teaching letters, and speeches the citation test finds cited more than once | All 16,400 texts with English on vatican.va |
+| Size | – | Set by the list | About 19 million words, about 85,000–90,000 passages, more than the whole corpus today |
+| What a reader gets | "Where did John Paul II say that at the UN?" stays unanswered | The texts on the list are findable and openable | Everything with English, but searches about teaching would surface audiences and greetings unless filtered |
+
+Whichever is chosen, the UNESCO address waits for an English text with a basis (section 3), and the
+citation test keeps reporting cited speeches so the decision has evidence when it is made.
+
+### If they come in: where they go and how they show
+
+A proposal for when the decision is made, not a decision now.
+
+**Papal documents, with new genres**, not a new collection:
+
+- New genres in `registry/genres.py` and a `corpus_genres` row each: `address`, `homily`,
+  `message` (World Day messages and radio messages), and `general-audience` if any are taken.
+  Letters use the existing `letter`. A migration adds the rows; nothing else in the schema changes.
+- The genre filter (5.1a) already narrows Papal documents by kind, so a reader can leave addresses
+  out, and the listwise reranker already receives each passage's genre.
+- A new collection would be a tenth checkbox and would take its own guaranteed slot in every search
+  that includes it (5.1c), pushing an address into results beside the encyclical that says the same
+  thing better. Inside Papal documents an address competes with the encyclicals for the same seats
+  and wins only when it is the better passage.
+
+**On the card**, following the rule that the collapsed header stays author and reference only:
+
+```
+Collapsed:   Pope John Paul II · Address to the United Nations General Assembly, 2 Oct 1979, 7
+Opened:      Address · not a teaching document
+             [passage text]
+             Pope John Paul II, Address to the 34th General Assembly of the United Nations,
+             New York, 2 October 1979
+```
+
+The kind label ("Address", "Homily", "Message") goes where the genre label goes today, in the opened
+card and the reader overview, with the short note "not a teaching document" beside it. Collapsed
+cards are unchanged. The About page's "What's in TheoCorpus" section would say what the speeches are.
+
+## 3. Beyond vatican.va: other places that hold papal texts
+
+Asked by Carter on 29 November 2026. Two read-only searches: the Internet Archive (its full-text
+search API, and grepping the OCR text of open items), and other websites (curl, site APIs and web
+search). Nothing was downloaded into the repo. This section records where texts are and when and by
+whom they were printed; whether each may be used is settled per text by the existing routes
+(section 1, "Rights routes"), with any analysis kept private.
+
+### What it changes
+
+- **vatican.va's lists are complete; its English is not.** Wikipedia's per-pope encyclical lists
+  match vatican.va's (Leo XIII to Pius XII). What other places add is English for documents
+  vatican.va has only in Latin or Italian, and a few documents vatican.va does not list at all (Pius
+  X's *Notre Charge Apostolique*, 1910; Pius XII's motu proprio *Sacram Communionem*, 1957).
+- **Old printings fill most of the no-English gaps before 1931.** *The Catholic Mind* (America
+  Press), whose issues from 1915 to 1961 are scanned with open text on the Internet Archive, printed
+  the encyclicals vatican.va lacks in English, often naming the translation ("Translated for the
+  N.C.W.C. News Service by …", "Reprinted from the London *Tablet*"). With *The Great Encyclical
+  Letters of Pope Leo XIII* (Benziger, 1903) it covers all five Denzinger documents section 1 found
+  without English, and all five Pius XI encyclicals of section 1, in printings before 1931.
+- **Printings after 1930 exist for almost everything else**, including the reader's *Exsul Familia*
+  (only its norms before 1962, and in full only in Tessarolo's 1962 book) and the UNESCO address
+  (the *UNESCO Courier* of June 1980 prints it in English). Those need a non-renewal search or
+  permission, as today's rows say.
+- **Holy See bodies other than vatican.va publish official English.** The Pontifical Academy of
+  Social Sciences has the only English of *Socialium Scientiarum* (cited three times in the citation
+  test); the Pontifical Academy of Sciences publishes *Papal Addresses to the Pontifical Academy of
+  Sciences 1917–2002* (about 85 addresses, with a named translator for Pius XI's). The LEV row speaks
+  of texts taken from vatican.va, so whether it reaches these sites is a question for the LEV rights
+  office (the LEV question, section 6).
+- **The big websites are one source chain.** papalencyclicals.net, EWTN's library and
+  CatholicCulture.org share texts from CRNET, which papalencyclicals.net says were mostly scanned
+  from Carlen's *The Papal Encyclicals 1740–1981*, and they rarely name a translator. They are good
+  pointers (they hold English for about 40 papal texts vatican.va has none for) but each text must be
+  traced to a printing first, as the row "Older papal translations: trace first" already requires.
+
+### The texts with no English on vatican.va, and where English was found
+
+"Printed" is the earliest printing found; "checked" means the text was confirmed in the scan's OCR,
+"snippet" that only a search snippet of a borrow-only book was seen, "index" that only a periodical
+index entry was.
+
+| Text | Year | Earliest English found | Printed | Evidence |
+|---|---|---|---|---|
+| Leo XIII, *Apostolicae Curae* | 1896 | *Great Encyclical Letters of Pope Leo XIII* (Benziger), p. 392 | 1903 | checked |
+| Leo XIII, *Testem Benevolentiae* | 1899 | the same, p. 441 (also on Wikisource from it) | 1903 | checked |
+| Pius XI, *Studiorum Ducem* | 1923 | *Catholic Mind*, 22 Aug 1923; also Ryan, *The Encyclicals of Pius XI* (Herder) | 1923, 1927 | checked |
+| Pius XI, *Ecclesiam Dei* | 1923 | *Catholic Mind*, 22 Dec 1923; Ryan 1927; Bell, *Documents on Christian Unity* (OUP) | 1923 | checked |
+| Pius XI, *Infinita Dei Misericordia* | 1924 | *Catholic Mind*, 8 Jul 1924, from the *Tablet* | 1924 | checked |
+| Pius XI, *Rerum Orientalium* | 1928 | *Catholic Mind*, 22 Nov 1928, from the *Tablet* | 1928 | checked |
+| Pius XI, *Divini Cultus* | 1928 | *Catholic Mind*, 22 May 1929, from the Dublin *Irish Catholic* | 1929 | checked |
+| Pius XI, *Quinquagesimo ante Anno* | 1929 | *Catholic Mind*, 8 Mar 1930, NCWC News Service translation | 1930 | checked |
+| Pius XI, *Ad Salutem* | 1930 | *Catholic Mind*, 8 Sep 1930; NCWC pamphlet 1930 | 1930 | checked |
+| Pius XI, *Lux Veritatis* | 1931 | *Catholic Mind*, 8 Feb 1932; NCWC pamphlet | 1932 | checked |
+| Pius XII, *Un'ora grave* (peace appeal) | 1939 | British Blue Book (Cmd. 6106, 1939); Rankin, *The Pope Speaks* (Harcourt, 1940); NCWC, *Principles for Peace* (1943) | 1939 | checked |
+| Pius XII, Christmas message | 1942 | *Catholic Mind*, Jan 1943; NCWC pamphlet 1942 | 1942 | checked |
+| Pius XII, *Sacramentum Ordinis* | 1947 | *Australasian Catholic Record*, Jul 1948 | 1948 | checked |
+| Pius XII, address to Catholic physicians | 1949 | *Catholic Mind*, Apr 1950 | 1950 | checked |
+| Pius XII, address to midwives | 1951 | *Catholic Mind*, Jan 1952 | 1952 | checked |
+| Pius XII, *Exsul Familia* | 1952 | Its norms (Title II) only: *Australasian Catholic Record*, Jan 1953. In full: Tessarolo, *The Church's Magna Charta for Migrants* (1962), also as a PDF from the Australian bishops' migrant office. A 1956 note says no approved English yet existed | 1953 (part), 1962 | checked (1953), snippet (1962) |
+| Pius XII, *Orientales Ecclesias* | 1952 | *Catholic Mind*, Apr 1953 | 1953 | checked |
+| Pius XII, *Christus Dominus* | 1953 | *Catholic Mind*, Mar 1953 | 1953 | checked |
+| John XXIII, *Veterum Sapientia* | 1962 | *American Ecclesiastical Review*, Apr 1962; *Canon Law Digest* vol. 5 (1963) | 1962 | index, snippet |
+| John XXIII, *Gaudet Mater Ecclesia* (opening of Vatican II) | 1962 | *Star of the East*, Aug 1963; also a recent translation by Joseph Komonchak | 1963 | checked |
+| John Paul II, address to UNESCO | 1980 | *UNESCO Courier*, Jun 1980, pp. 9–16; *L'Osservatore Romano* English, 23 Jun 1980; St Paul Editions 1980 | 1980 | checked (Courier) |
+| John Paul II, *Socialium Scientiarum* | 1994 | The Pontifical Academy of Social Sciences' own site (pass.va) | – | checked |
+| Pius XII, address to the Pontifical Academy of Sciences (30 Nov 1941) | 1941 | The Academy's *Papal Addresses … 1917–2002* (2003) and its site | 2003 | checked |
+| Paul VI, *Petrum et Paulum* | 1967 | Not found; probably *The Pope Speaks* vol. 12, whose 1962+ issues are not scanned | – | – |
+| Paul VI, *Divinae Consortium Naturae* (Confirmation; cited by the Catechism) | 1971 | Not searched yet | – | – |
+
+### Sources, ranked by use
+
+| Source | What it holds | Open text? | Use |
+|---|---|---|---|
+| *The Catholic Mind* (Internet Archive, `pub_catholic-mind`) | English of most papal documents, 1915–1961, 24 issues a year to 1942; each issue's first page names the document and the translation's source | Yes (`sim_catholic-mind_*` OCR text) | The main source for 1915–1961 gaps; pre-1931 issues for the public-domain route |
+| *Great Encyclical Letters of Pope Leo XIII* (Benziger, 1903) | Leo XIII's major letters, including two vatican.va lacks in English | Yes (`greatencyclicall00cathuoft`) | Leo XIII gaps; a second text to check vatican.va's Leo XIII English against |
+| *American Ecclesiastical Review* (1889–1961), *Australasian Catholic Record* (1941–61, its "Official Documents" section), *American Catholic Quarterly Review* (1876–1924) | English of constitutions and decrees *The Catholic Mind* skipped (*Sacramentum Ordinis*) | Yes | Constitutions and legal texts |
+| Pontifical Academies of Sciences and of Social Sciences (pas.va, pass.va) | Official English of papal addresses to them, 1917–2020s, and *Socialium Scientiarum* | Yes | Holy See English vatican.va lacks; the LEV question, section 6 |
+| UNESCO's library (unesdoc) and UN verbatim records (docs.un.org) | Official English of the addresses to those bodies (UNESCO 1980; the UN 1965, 1979, 1995, which vatican.va also has) | Yes | The UNESCO address; a check on the UN texts |
+| *The Pope Speaks* (1954–61 scanned), NCWC pamphlets, Ryan (1927), Rankin (1940), *Principles for Peace* (1943), the Solesmes *Papal Teachings* volumes, *Canon Law Digest* | English of encyclicals and addresses | Some open, many borrow-only | Pius XI and Pius XII; addresses if speeches come in |
+| Dicastery for Promoting Christian Unity, *Information Service* (1967–2024, PDFs) | English of papal ecumenical addresses | Yes | Only if speeches come in |
+| papalencyclicals.net, EWTN library, CatholicCulture.org, New Advent | Wide coverage, one inherited source chain, translators rarely named | Yes | Pointers only; trace each text to a printing |
+| Holy See Press Office bulletin, Vatican News, Zenit | Recent texts; every Francis and Leo XIV item sampled was also on vatican.va in English | Yes | Little gain |
+| Carlen, *Guide to the Encyclicals* (1939) and *Dictionary of Papal Pronouncements* (1958) | Catalogues of where each document's English was printed | Borrow-only | Finding printings; a reference for the completeness check |
+| *Acta Apostolicae Sedis* (1909–) and *Acta Sanctae Sedis* (1865–1908), as PDFs on vatican.va | Every official act, in its original language | Yes | The full list of acts for the completeness check, beyond vatican.va's per-pope pages |
+
+HathiTrust refuses curl but has full-view copies of some of these (*Principles for Peace*, the 1939
+Blue Book). Project Gutenberg holds nothing useful here.
+
+### A second pass (29 November 2026)
+
+A second search, recorded in `docs/research/2026-11-29-corpus-expansion-sweep.md` section 1, found
+digitised Catholic newspapers (the Catholic News Archive's *Catholic Telegraph*, *Northwestern
+Chronicle* and *Monitor*, and Chronicling America's *Morning Star*) that printed papal letters in
+English within weeks. Five of the Pius IX letters held under ADR 0001 (*Ubi Nos*, *Beneficia Dei*,
+*Saepe Venerabiles Fratres*, *Quartus Supra*, *Omnem Sollicitudinem*) are there in 1871–74
+printings, Leo XII's *Quo Graviora* in a 1922 book, and Pius X's *Tra le Sollecitudini* in a 1904
+paper. *Divinae Consortium Naturae* and *Petrum et Paulum* turned up in 1967 and 1971 printings.
+These join phase 4's list; the held letters would leave ADR 0001's retirement once each passes its
+checks.
+
+### How a printing becomes a corpus text
+
+The precedent exists: *Haerent Animo* and *Menti Nostrae* are already in the corpus from Internet
+Archive printings. A printed text is a scan, so it goes through the OCR tool and gate (1.2f, D9) one
+work at a time, as 5.6c does, not through the vatican.va adapter. Each needs a rights row naming the
+printing (its date and publisher), and rule G still removes the periodical's own introductions and
+notes.
+
+## 4. Stopping this happening again
+
+### A completeness check against vatican.va's indexes
+
+- **What it is:** a script, `datapipeline/checks/papal_coverage.py`, that reads the index pages
+  above per pope and per section (the method of section 1; about 15 minutes, read-only) and writes a
+  snapshot, `datapipeline/registry/papal_index_snapshot.json`. A second pass reads the annual
+  indexes of the *Acta Apostolicae Sedis* (section 3) for acts the per-pope pages do not list.
+- **A decisions file**, `datapipeline/registry/papal_coverage.json`, gives every index entry one
+  status: `in-corpus` (with its work ID), `planned` (with its PR or phase), `held` (with the reason:
+  no English, printing to trace, awaiting permission), `church-law`, `councils`, or `out` (with the
+  reason: administrative, beatification, diocese erection). The 2,500 Latin-only diocese erections
+  and beatification letters get their status from rules (section and title pattern), not one by one.
+  A `held` entry names the printing section 3 found, if any.
+- **The check fails when an index entry has no status**, or when a status points at a work ID that
+  is not in `works.json`. It runs per pope and per genre, so a report reads "Pius XII, encyclicals:
+  40 of 41 decided, 1 new".
+- **When:** locally before every papal publish (it is a batch-preparation step) and once a month, so
+  Leo XIV's new documents are decided as they appear. CI checks only the file's consistency
+  (statuses valid, IDs exist), since vatican.va is not reachable from CI and a network test would
+  turn PRs red for reasons outside them.
+
+### A citation test
+
+- **What it is:** `datapipeline/checks/citation_test.py` reads the footnotes of a fixed reading list
+  and lists every papal source cited that the corpus lacks, ranked by how many documents cite it.
+- **Reading list:** the Compendium of the Social Doctrine of the Church; the Catechism's footnotes
+  (which cite by abbreviation, so the test reads the Catechism's own list of abbreviations);
+  Denzinger's entries from 1878 (from 5.0's map); the footnotes of every papal and DDF document in
+  the corpus, so the list grows as the corpus does.
+- **Output:** a table per run (cited source, kind, citing documents, English on vatican.va, status in
+  `papal_coverage.json`), kept as a report in the batch's PR description. A cited document with
+  English and no status fails the check; cited speeches are listed as evidence for the deferred
+  decision on speeches, and do not fail it.
+- **The pilot already ran** (section 1's numbers): 125 papal documents cited, 52 missing. The
+  extraction is footnote-pattern matching ("John Paul II, Encyclical Letter *X*, 12: AAS …"), with an
+  unresolved list for a human (18 citations in the pilot, mostly spelling variants such as
+  "Sollecitudo"). A first pass over the Catechism's footnotes, by full names only, found Paul VI's
+  *Credo of the People of God* cited 14 times (now in phase 1) and *Divinae Consortium Naturae*
+  (no English on vatican.va; held).
+
+## 5. Phased plan
+
+Sizes use the live Papal documents' average of 211 words a passage. Embeddings are OpenAI
+`text-embedding-3-large`, about $0.13 a million tokens. Qdrant grows about 6 KB of vector a
+passage, held twice during a publish.
+
+| Phase | What | Documents | Words | Passages | Embeddings | Qdrant per copy |
+|---|---|---|---|---|---|---|
+| 1 | The first sweep (below): 51 papal documents and three Vatican II closing texts | 54 | 393,000 | 1,560–1,870 | about $0.07 | about 10 MB |
+| 2 | The other teaching documents | 170 | 636,000 | 2,600–3,000 | about $0.11 | about 17 MB |
+| 3 | Legislation, in Church law | 45 | 200,000 | 1,000–2,000 | about $0.04 | 6–12 MB |
+| 4 | Printed English for texts vatican.va lacks (section 3), one OCR work each | about 12 before 1931, more as rights clear | about 80,000 for the twelve | 350–400 | under $0.02 | about 2 MB |
+
+All four add about 5,800 passages (Papal documents grows from 9,076 to about 13,000). Size is not
+a constraint (section 6): Qdrant is being scalar-quantized. Speeches are not in these numbers.
+
+**Work per phase.** Phases 1 to 3 use the existing vatican.va path: vendor the pages
+(`scripts/vendor_sources.py`, `PAPAL_DOCUMENTS`), one `papal_genres.csv` row each with evidence,
+frozen IDs in `works.json`, one `rights_inventory.json` row each on the LEV basis, the coverage
+checks, and the excerpt-only reader. The PDF-only *Vultum Dei Quaerere* reuses `ingest/papal_pdf.py`.
+Legislation needs the Church law adapter (`ingest/universal_law.py`) extended, and history documents
+linked with `superseded_by` as for UDG. Phase 4 uses the OCR path of section 3, and is the slowest
+per word.
+
+### Phase 1: the first sweep
+
+Picked for: **reader** (cited by the reader who reported the gap), **Denzinger** (the 13 of 5.0's
+fuller texts that have English, and the post-1930 ones vatican.va has in English, which the row
+"Denzinger entries issued after 1930" says come in whole), **cited** (the citation test, the
+Catechism included), and **standard** (a reference work on its subject that the test's reading list
+happens not to cite). Approved by Carter on 29 November 2026 with the plan; the *Credo* was added the
+same day, when the Catechism's footnotes were read.
+
+| Pope | Year | Document | Genre | Why | Words |
+|---|---|---|---|---|---|
+| Leo XIII | 1878 | *Inscrutabili Dei Consilio* | encyclical | standard | 4,484 |
+| Leo XIII | 1878 | *Quod Apostolici Muneris* | encyclical | Denzinger, cited | 3,931 |
+| Leo XIII | 1880 | *Arcanum Divinae* | encyclical | Denzinger | 9,384 |
+| Leo XIII | 1881 | *Diuturnum* | encyclical | Denzinger, cited | 5,582 |
+| Leo XIII | 1884 | *Humanum Genus* | encyclical | Denzinger | 8,526 |
+| Leo XIII | 1888 | *In Plurimis* | encyclical | cited | 7,155 |
+| Leo XIII | 1889 | *Quamquam Pluries* | encyclical | cited | 2,450 |
+| Leo XIII | 1890 | *Sapientiae Christianae* | encyclical | Denzinger, cited | 9,801 |
+| Leo XIII | 1891 | *Pastoralis Officii* | encyclical | Denzinger | 1,570 |
+| Leo XIII | 1891 | *Octobri Mense* | encyclical | Denzinger, cited | 4,525 |
+| Leo XIII | 1896 | *Satis Cognitum* | encyclical | Denzinger | 14,787 |
+| Leo XIII | 1899 | *Annum Sacrum* | encyclical | cited | 2,587 |
+| Leo XIII | 1901 | *Graves de Communi Re* | encyclical | cited | 5,483 |
+| Pius X | 1903 | *E Supremi* | encyclical | standard | 4,662 |
+| Pius X | 1904 | *Ad Diem Illum Laetissimum* | encyclical | Denzinger | 6,268 |
+| Pius X | 1905 | *Acerbo Nimis* | encyclical | standard | 4,757 |
+| Pius X | 1906 | *Vehementer Nos* | encyclical | Denzinger | 5,252 |
+| Pius X | 1909 | *Communium Rerum* | encyclical | Denzinger | 11,662 |
+| Benedict XV | 1914 | *Ad Beatissimi Apostolorum* | encyclical | standard | 6,546 |
+| Benedict XV | 1919 | *Maximum Illud* | apostolic letter | standard | 7,344 |
+| Benedict XV | 1920 | *Pacem, Dei Munus Pulcherrimum* | encyclical | cited | 3,350 |
+| Pius XI | 1922 | *Ubi Arcano Dei Consilio* | encyclical | Denzinger, cited | 11,557 |
+| Pius XI | 1926 | *Rerum Ecclesiae* | encyclical | cited | 8,255 |
+| Pius XI | 1928 | *Mortalium Animos* | encyclical | standard | 4,683 |
+| Pius XI | 1928 | *Miserentissimus Redemptor* | encyclical | cited | 6,055 |
+| Pius XI | 1929 | *Divini Illius Magistri* | encyclical | Denzinger | 14,927 |
+| Pius XI | 1931 | *Non Abbiamo Bisogno* | encyclical | cited | 10,645 |
+| Pius XI | 1935 | *Ad Catholici Sacerdotii* | encyclical | Denzinger, cited | 15,480 |
+| Pius XI | 1937 | *Firmissimam Constantiam* | encyclical | Denzinger | 5,060 |
+| Pius XII | 1939 | ***Summi Pontificatus*** | encyclical | reader, Denzinger, cited | 12,601 |
+| Pius XII | 1939 | *Sertum Laetitiae* | encyclical | cited | 5,246 |
+| Pius XII | 1951 | *Evangelii Praecones* | encyclical | cited | 9,589 |
+| Pius XII | 1953 | *Fulgens Corona* | encyclical | standard | 5,277 |
+| Pius XII | 1954 | *Sacra Virginitas* | encyclical | cited | 11,187 |
+| Pius XII | 1954 | *Ad Caeli Reginam* | encyclical | standard | 5,619 |
+| Pius XII | 1956 | *Haurietis Aquas* | encyclical | cited | 16,698 |
+| Pius XII | 1957 | *Fidei Donum* | encyclical | cited | 7,742 |
+| Pius XII | 1957 | *Miranda Prorsus* | encyclical | standard | 13,473 |
+| Paul VI | 1963 | *Summi Dei Verbum* | apostolic letter | cited | 6,654 |
+| Paul VI | 1966 | *Paenitemini* | apostolic constitution | standard | 4,517 |
+| Paul VI | 1966 | *Christi Matri* | encyclical | cited | 1,788 |
+| Paul VI | 1967 | *Indulgentiarum Doctrina* | apostolic constitution | cited | 6,452 |
+| Paul VI | 1968 | *Solemni Hac Liturgia* (the *Credo of the People of God*) | motu proprio | cited (the Catechism, 14 times) | 3,853 |
+| Paul VI | 1971 | *Octogesima Adveniens* | apostolic letter | cited (9 documents) | 11,423 |
+| John Paul II | 1985 | *Slavorum Apostoli* | encyclical | cited | 11,130 |
+| John Paul II | 1988 | *Vicesimus Quintus Annus* | apostolic letter | cited | 7,148 |
+| John Paul II | 1998 | *Apostolos Suos* | motu proprio | cited | 7,445 |
+| John Paul II | 1998 | *Incarnationis Mysterium* | apostolic letter, form bull | cited | 8,011 |
+| Francis | 2015 | *Misericordiae Vultus* | apostolic letter, form bull | cited | 9,609 |
+| Francis | 2022 | *Desiderio Desideravi* | apostolic letter | standard | 11,469 |
+| Leo XIV | 2025 | *In Unitate Fidei* | apostolic letter | standard | 5,014 |
+
+*Slavorum Apostoli* is John Paul II's only encyclical the corpus lacks. Close runners-up for phase 2's
+front: *Tametsi Futura*, *Longinqua*, *Il Fermo Proposito*, *Humani Generis Redemptionem*, *Caritate
+Christi Compulsi*, *Vigilanti Cura*, *Musicae Sacrae*, *Orientales Omnes Ecclesias* and *Dilecti
+Amici*.
+
+### Phase 1 also: Vatican II's closing texts, in Councils
+
+*In Spiritu Sancto* (8 December 1965), Paul VI's apostolic brief closing the council, goes into
+Councils with the sixteen Vatican II documents (Carter, 29 November 2026), not into Papal documents:
+
+- **Where:** the `VATICAN_II` list in `datapipeline/scripts/vendor_sources.py`, as its seventeenth
+  entry, from vatican.va's English page
+  (`content/paul-vi/en/apost_letters/documents/hf_p-vi_apl_19651208_in-spiritu-sancto.html`, about
+  450 words, four paragraphs). It is the council's last act, so it sorts after *Gaudium et Spes* (7
+  December 1965).
+- **How it is labelled:** council "Second Vatican Council", year 1965, document type `brief`, but
+  author "Pope Paul VI", because the brief is the pope's act closing the council, not a conciliar
+  decree. `build_vatican2` in `ingest/councils.py` sets the author to "Second Vatican Council" for
+  every entry today, so the entry needs an author field the builder reads (the one code change).
+  Title "In Spiritu Sancto (closing of the council)". The credit and the LEV row are the same as the
+  other Vatican II documents'.
+- **Size:** with the two texts below, three documents and about 4,000 words; they ride with phase
+  1's batch, which then stages Councils as well as Papal documents.
+
+Two other texts of the council's last days, with English on vatican.va, come in with it (Carter,
+29 November 2026; section 6), as two more Councils documents after the brief:
+
+- **The council's closing messages** (8 December 1965): eight short messages "to rulers", "to men of
+  thought and science", "to artists", "to women", "to the workers", "to the poor, the sick and the
+  suffering", "to the young" and to the council fathers, read at the closing ceremony in the
+  council's name. vatican.va files them under Paul VI's speeches. One document, "Closing messages of
+  the council", one section per message, author "Second Vatican Council".
+- **The Joint Catholic–Orthodox Declaration** of Paul VI and Patriarch Athenagoras (7 December
+  1965), lifting the excommunications of 1054, read in the council's last public session. Author
+  "Pope Paul VI and Patriarch Athenagoras I", labelled a joint declaration.
+- Not on vatican.va in English: John XXIII's opening address *Gaudet Mater Ecclesia* (11 October
+  1962); a 1963 printing exists (section 3). *Lumen Gentium*'s Preliminary Note of Explanation is
+  already in the corpus inside *Lumen Gentium*.
+
+### Phase 2: the rest
+
+The other 170 teaching documents in the CSV (phase `2`), split into two PRs by era (Leo XIII to
+Pius XI, about 100; Pius XII to Leo XIV, about 70) so each batch stays reviewable. Most are short
+encyclicals to one country's bishops (Leo XIII wrote 78 that the corpus lacks), John Paul II's
+anniversary letters, and Francis's and Leo XIV's apostolic letters on saints and councils.
+
+### Phase 3: legislation in Church law
+
+The 45 texts of section 1's table (44 rows, *Mitis Iudex* sharing one), in Church law (Carter, 29
+November 2026), with Paul VI's four liturgical acts. Replaced texts are stored as history.
+
+### Phase 4: printed English for texts vatican.va lacks
+
+From section 3's table, the twelve whose English was printed before 1931 first: *Apostolicae
+Curae*, *Testem Benevolentiae*, *Studiorum Ducem*, *Ecclesiam Dei*, *Infinita Dei Misericordia*,
+*Rerum Orientalium*, *Divini Cultus*, *Quinquagesimo ante Anno*, *Ad Salutem*, and any Leo XIII
+apostolic letters the 1903 *Great Encyclical Letters* prints that vatican.va lacks in English (to
+count). For the five Denzinger documents among them, the whole printed text replaces Deferrari's
+extracts under the row "Fuller texts over Deferrari's extracts (5.0)". The printings after 1930 wait
+for the non-renewal searches or permission (settled, section 6).
+
+### Held for the permission round
+
+Add to the round Carter already plans for Carlen's translations and Tanner's council gaps (ADR
+0001, Decision log "Council gaps: permission"), unless a non-renewal search clears a printing first:
+
+| Text | Year | English found (section 3) | What is needed |
+|---|---|---|---|
+| Pius XII, *Exsul Familia Nazarethana* | 1952 | Norms only, 1953; whole text, Tessarolo 1962 | Permission for the 1962 translation, or a search of the 1953 printing for the norms only (the reader's source) |
+| Pius XII, *Sacramentum Ordinis* | 1947 | *Australasian Catholic Record*, 1948 | A non-renewal search or permission (a Denzinger entry) |
+| John XXIII, *Veterum Sapientia* | 1962 | *American Ecclesiastical Review*, 1962 | The same |
+| Pius XII, *Christus Dominus* | 1953 | *Catholic Mind*, 1953 | The same |
+| Pius XI, *Lux Veritatis* | 1931 | *Catholic Mind*, 1932 | The same |
+| Pius XII, *Orientales Ecclesias* | 1952 | *Catholic Mind*, 1953 | The same |
+| Paul VI, *Divinae Consortium Naturae* | 1971 | Not searched yet | Find a printing first |
+| John Paul II, *Socialium Scientiarum* | 1994 | The Pontifical Academy of Social Sciences' site | The LEV question (the LEV question, section 6) |
+| John Paul II, address to UNESCO | 1980 | *UNESCO Courier*, Jun 1980; *L'Osservatore Romano* English | Only if speeches come in: UNESCO's permission for the Courier text, or the LEV question for *L'Osservatore Romano*'s |
+| Pius XII, *Un'ora grave* (1939), Christmas message (1942), addresses to physicians (1949) and midwives (1951) | | Printings of 1939–1952 (section 3) | Only if speeches come in |
+| Pius XII's and Paul VI's exhortations listed in section 1 | | Not searched | Lower priority |
+
+### Fit with the publish queue
+
+Batch 5 is publishing now; batch 6 is #530–#533. The proposal:
+
+- **Batch 7: phase 1** (Papal documents, and Councils for the three closing texts). One addition PR, then
+  the batch's lock PR. It also carries the first runs of both checks, so the coverage file starts
+  with phase 1's documents marked `in-corpus` and everything else `planned`, `held` or `out`.
+- **Batches 8 and 9: phase 2**, one era each.
+- **Phase 3** goes in a later batch with Church law, after the adapter work.
+- **Phase 4** one OCR work at a time, in whichever batch each is ready for, as 5.6c's works go.
+
+Each addition PR is built and reviewed in its own thread, like 5.6b's. None needs a new schema.
+
+## 6. Decisions
+
+### Settled (Carter, 29 November 2026)
+
+Carter agreed the plan on 29 November 2026, with two changes: no number is set for speeches, and the
+Vatican II closing brief goes into Councils.
+
+- **Papal legislation goes in Church law**, current text searchable and replaced texts as history,
+  with Paul VI's four liturgical acts; *Apostolos Suos*, *Indulgentiarum Doctrina* and *Paenitemini*
+  stay in Papal documents.
+- **The 62 administrative acts stay out**, recorded as "out: administrative" in the coverage file.
+- **The first sweep is the list in section 5**, with the *Credo of the People of God* added after the
+  Catechism's footnotes were read.
+- **The permission round** takes the held texts in section 5, and the LEV rights office is asked
+  whether TheoCorpus may use the English *L'Osservatore Romano* printed for papal texts vatican.va
+  has only in other languages.
+- **The five Denzinger documents without English on vatican.va** use Deferrari's extracts for now,
+  the decided fallback. Section 3 found an older printing of each; they come in by phase 4 (settled below).
+- **Size is not a constraint.** The aim is as much as possible; Qdrant is scalar-quantized (about
+  four times the vectors per GB), and limits are met when reached. Phase 2 follows phase 1 without a
+  capacity check.
+- **The checks** run before every papal publish, and the completeness check also monthly.
+- **The council's closing texts** go into Councils beside *In Spiritu Sancto*: the eight closing
+  messages of 8 December 1965, and the Joint Catholic–Orthodox Declaration of 7 December 1965,
+  labelled as a joint declaration of Paul VI and Patriarch Athenagoras (Carter, 29 November 2026).
+- **Printed English from old periodicals and books comes in**, the printings before 1931 first, one
+  OCR work each (phase 4; Carter, 29 November 2026).
+- **The LEV letter also asks** whether the vatican.va basis covers the Pontifical Academies' and
+  dicasteries' own sites (Carter, 29 November 2026).
+- **Printings after 1930 get non-renewal searches first**, recorded in each rights row as the row
+  "Public domain by non-renewal" requires; permission is asked only where a search does not clear
+  one (Carter, 29 November 2026).
+
+### Open
+
+1. **Speeches and similar texts** (deferred by Carter). Whether they come in at all, and if so how
+   many and by what rule; the options are in section 2. No recommendation is made until Carter takes
+   it up; the citation test keeps collecting the evidence.
+2. **Where speeches would go**, if they come in: as new kinds inside Papal documents ("Address",
+   "Homily", "Message") with "not a teaching document" in the opened card, or a new collection.
+   Section 2's proposal is inside Papal documents. Decided with 1.
