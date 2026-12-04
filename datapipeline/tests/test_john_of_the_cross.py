@@ -20,9 +20,16 @@ ASCENT = J.TREATISES[0]
     ("the wind of his love,’+ and again", "the wind of his love,’ and again"),
     ("descend with him.’ ††‘Be not afraid", "descend with him.’ ‘Be not afraid"),
     ("all that the ___ imagination may", "all that the imagination may"),
+    ("the word of His power,t—then all", "the word of His power,—then all"),
+    ("in Him.’§ But", "in Him.’ But"),
 ])
 def test_note_calls_and_specks_come_off(ocr, clean):
     assert J.strip_calls(ocr) == clean
+
+
+def test_lewiss_own_section_marks_stay():
+    text = "with unwonted brightness.’ iii. § 1. ‘The deep caverns’ § 2. As to the"
+    assert J.strip_calls(text) == text
 
 
 def test_words_that_look_like_calls_stay():
@@ -205,7 +212,8 @@ def test_the_living_flame_holds_its_prologue_poem_and_four_stanzas(flame):
 @needs_flame
 def test_no_heading_or_note_mark_reaches_a_living_flame_passage(flame):
     for p in flame.passages:
-        assert not re.search(r"\bSTANZA\b|EXPLANATION\.|[*†‡§¶|{}¢®©~_+%€]", p.content), p.anchor
+        assert not re.search(r"\bSTANZA\b|EXPLANATION\.|[*†‡¶|{}¢®©~_+%€]|§(?! \d)|[,;]t\b",
+                             p.content), p.anchor
     short = [(p.anchor, q) for p in flame.passages for q in p.content.split("\n\n")
              if len(q.split()) <= 14 and not re.search(r"[.?!:;”’)'\"]$", q.strip())]
     assert short == []
