@@ -560,5 +560,1151 @@
   "find": "Tus is as much as saying, My",
   "replace": "This is as much as saying, My",
   "why": "The first word, set in small capitals, misread by the OCR; the page prints \"This\"."
+ },
+ {
+  "passage": "0001",
+  "find": "I BeGin this book",
+  "replace": "I begin this book",
+  "why": "p. 323: 'I BEGIN' is set in small capitals; normal case, OCR mixed case."
+ },
+ {
+  "passage": "0001",
+  "find": "In an Obscure Night, With anxious love inflamed, O, happy lot! Forth unobserved I went, My house being now at rest.",
+  "replace": "In an Obscure Night,\nWith anxious love inflamed,\nO, happy lot!\nForth unobserved I went,\nMy house being now at rest.",
+  "why": "p. 323: stanza I is verse; restore the printed line breaks (five lines), checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "In darkness and obscurity, By the secret ladder, disguised, O, happy lot! In darkness and concealment, My house being now at rest.",
+  "replace": "In darkness and obscurity,\nBy the secret ladder, disguised,\nO, happy lot!\nIn darkness and concealment,\nMy house being now at rest.",
+  "why": "p. 323: stanza II is verse; restore the printed line breaks (five lines), checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "In that happy night, In secret, seen of none, And seeing nought myself, Without other light or guide Save that which in my heart was burning.",
+  "replace": "In that happy night,\nIn secret, seen of none,\nAnd seeing nought myself,\nWithout other light or guide\nSave that which in my heart was burning.",
+  "why": "p. 323: stanza III is verse; restore the printed line breaks (five lines), checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "That light guided me More surely than the noonday sun To the place where He was waiting for me, Whom I knew well, And where none but He appeared.",
+  "replace": "That light guided me\nMore surely than the noonday sun\nTo the place where He was waiting for me,\nWhom I knew well,\nAnd where none but He appeared.",
+  "why": "p. 324: stanza IV is verse; restore the printed line breaks (five lines), checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "O, guiding night; O, night more lovely than the dawn; O, night that hast united The Lover with His beloved, And changed her into her Love.",
+  "replace": "O, guiding night;\nO, night more lovely than the dawn;\nO, night that hast united\nThe Lover with His beloved,\nAnd changed her into her Love.",
+  "why": "p. 324: stanza V is verse; restore the printed line breaks (five lines), checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "On my flowery bosom, Kept whole for Him alone, He reposed and slept; I cherished Him, and the waving Of the cedars fanned Him.",
+  "replace": "On my flowery bosom,\nKept whole for Him alone,\nHe reposed and slept;\nI cherished Him, and the waving\nOf the cedars fanned Him.",
+  "why": "p. 324: stanza VI is verse; restore the printed line breaks (five lines), checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "Then His hair floated in the breeze That blew from the turret; He struck me on the neck With His gentle hand, And all sensation left me.",
+  "replace": "Then His hair floated in the breeze\nThat blew from the turret;\nHe struck me on the neck\nWith His gentle hand,\nAnd all sensation left me.",
+  "why": "p. 324: stanza VII is verse; restore the printed line breaks (five lines), checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "I continued in oblivion lost, My head was resting on my Love; I fainted away, abandoned, And, amid the lilies forgotten, Threw all my cares away.",
+  "replace": "I continued in oblivion lost,\nMy head was resting on my Love;\nI fainted away, abandoned,\nAnd, amid the lilies forgotten,\nThrew all my cares away.",
+  "why": "p. 324: stanza VIII is verse; restore the printed line breaks (five lines), checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "In an Obscure Night, With anxious love inflamed, O, happy lot! Forth unobserved I went, My house being now at rest.",
+  "replace": "In an Obscure Night,\nWith anxious love inflamed,\nO, happy lot!\nForth unobserved I went,\nMy house being now at rest.",
+  "why": "p. 326: the first stanza quoted at the head of Book I is verse; restore its five printed lines."
+ },
+ {
+  "passage": "0002",
+  "find": "HERE the soul describes",
+  "replace": "Here the soul describes",
+  "why": "p. 326: first word set in capitals ('HERE'); normal case."
+ },
+ {
+  "passage": "0003",
+  "find": "OULS enter this Obscure Night when God is drawing them J out of",
+  "replace": "Souls enter this Obscure Night when God is drawing them out of",
+  "why": "p. 327: drop-cap S lost and the drop cap's remnant read as 'J'; print 'SOULS enter ... drawing them out of'."
+ },
+ {
+  "passage": "0003",
+  "find": "upon this pointy I shall",
+  "replace": "upon this point, I shall",
+  "why": "p. 327: 'point,' misread as 'pointy'."
+ },
+ {
+  "passage": "0008",
+  "find": "the more they perceive —for they humble",
+  "replace": "the more they perceive—for they humble",
+  "why": "p. 331: the dash opens the next line in print; no space before it (one-sided spacing is an OCR artefact)."
+ },
+ {
+  "passage": "0013",
+  "find": "delicate constitutions— from sensible",
+  "replace": "delicate constitutions—from sensible",
+  "why": "p. 335: one-sided space after the dash; set closed like 'occasionally—though' in the same sentence."
+ },
+ {
+  "passage": "0018",
+  "find": "full of imperfections—-unreasonable",
+  "replace": "full of imperfections—unreasonable",
+  "why": "p. 340: stray hyphen after the dash ('imperfections—unreasonable')."
+ },
+ {
+  "passage": "0019",
+  "find": "to please and be themselves",
+  "replace": "to please and gratify themselves",
+  "why": "p. 341: print reads 'to please and gratify themselves'."
+ },
+ {
+  "passage": "0023",
+  "find": "BEGINNERS are not free",
+  "replace": "Beginners are not free",
+  "why": "p. 343: first word set in capitals; normal case."
+ },
+ {
+  "passage": "0023",
+  "find": "rejoiceth with the truth” *",
+  "replace": "rejoiceth with the truth.’ *",
+  "why": "p. 344: print 'with the truth.’ *' (full stop and closing single quote; OCR gave a double quote)."
+ },
+ {
+  "passage": "0023",
+  "find": "that others have,; but still",
+  "replace": "that others have; but still",
+  "why": "p. 344: stray comma before the semicolon (a speck in print)."
+ },
+ {
+  "passage": "0025",
+  "find": "to enter on the § strait way",
+  "replace": "to enter on the ‘strait way",
+  "why": "p. 345: the opening quote before 'strait way that leadeth unto life' was read as '§'."
+ },
+ {
+  "passage": "0025",
+  "find": "sweetness, in. pure aridities",
+  "replace": "sweetness, in pure aridities",
+  "why": "p. 345: stray full stop after 'in' (speck)."
+ },
+ {
+  "passage": "0028",
+  "find": "Recollected persons enter the Night sooner",
+  "replace": "Recollected persons enter the Obscure Night sooner",
+  "why": "p. 347: print reads 'enter the Obscure Night sooner'; 'Obscure' was lost."
+ },
+ {
+  "passage": "0029",
+  "find": "For as these aridities may frequently proceed",
+  "replace": "But as these aridities may frequently proceed",
+  "why": "p. 348: Chapter IX opens 'BUT as these aridities', not 'For'."
+ },
+ {
+  "passage": "0030",
+  "find": "constitutional melancholy — so it sometimes",
+  "replace": "constitutional melancholy—so it sometimes",
+  "why": "p. 349: dash closes the line in print; closed like the text's other dashes ('happens—yet')."
+ },
+ {
+  "passage": "0031",
+  "find": "every man liked, * were",
+  "replace": "every man liked,’ * were",
+  "why": "p. 350: closing quote after 'liked,' lost (print 'liked,’ *')."
+ },
+ {
+  "passage": "0031",
+  "find": "flesh of Egypt— for their taste",
+  "replace": "flesh of Egypt—for their taste",
+  "why": "p. 350: dash ends the line in print; one-sided space removed."
+ },
+ {
+  "passage": "0035",
+  "find": "its own powers are concerned —spiritual persons",
+  "replace": "its own powers are concerned—spiritual persons",
+  "why": "p. 353: one-sided space before the dash; closed like the text's other dashes."
+ },
+ {
+  "passage": "0035",
+  "find": "that they are doing nothing— but with great",
+  "replace": "that they are doing nothing—but with great",
+  "why": "p. 353: dash ends the line in print; one-sided space removed."
+ },
+ {
+  "passage": "0041",
+  "find": "these words:—‘ Forth unobserved",
+  "replace": "these words:—‘Forth unobserved",
+  "why": "p. 358: stray space after the opening quote (print ‘Forth); checked against the page image."
+ },
+ {
+  "passage": "0042",
+  "find": "leadeth to life: ‘ How narrow",
+  "replace": "leadeth to life: ‘How narrow",
+  "why": "p. 359: stray space after the opening quote; checked against the page image."
+ },
+ {
+  "passage": "0047",
+  "find": "as it is written, ‘ Vexation alone",
+  "replace": "as it is written, ‘Vexation alone",
+  "why": "p. 362: stray space after the opening quote; checked against the page image."
+ },
+ {
+  "passage": "0048",
+  "find": "knowledge of God. ‘ Let me know myself,’",
+  "replace": "knowledge of God. ‘Let me know myself,’",
+  "why": "p. 363: stray space after the opening quote; checked against the page image."
+ },
+ {
+  "passage": "0049",
+  "find": "The Psalmist does not say —and it is",
+  "replace": "The Psalmist does not say — and it is",
+  "why": "p. 363: print sets the dash spaced on both sides ('say — and ... observation —'); text had a half-spaced dash."
+ },
+ {
+  "passage": "0052",
+  "find": "seem to be broken down— marvellous benefits",
+  "replace": "seem to be broken down—marvellous benefits",
+  "why": "p. 366: dash ends the line in print; stray space after it."
+ },
+ {
+  "passage": "0054",
+  "find": "which is great virtue. The sloth and weariness",
+  "replace": "which is great virtue.\n\nThe sloth and weariness",
+  "why": "p. 368: 'The sloth and weariness now felt' opens the page with an indent (new paragraph); it was run into the paragraph ending p. 367."
+ },
+ {
+  "passage": "0056",
+  "find": "cries out with truth, ‘ oh, happy lot",
+  "replace": "cries out with truth, ‘oh, happy lot",
+  "why": "p. 369: stray space after the opening quote; checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "from discursive reflections — this is the household",
+  "replace": "from discursive reflections—this is the household",
+  "why": "p. 369: the dash ends the line ('reflections—' / 'this is'); spaced dash was spurious."
+ },
+ {
+  "passage": "0058",
+  "find": "asks the Wise Man, ‘ that hath not been tried?",
+  "replace": "asks the Wise Man, ‘that hath not been tried?",
+  "why": "p. 371: stray space after the opening quote; checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "no experience knoweth little … He that",
+  "replace": "no experience knoweth little. … He that",
+  "why": "p. 371: print reads 'knoweth little. . . . He that' (full stop before the ellipsis), lost in the text."
+ },
+ {
+  "passage": "0059",
+  "find": "I proceed to treat of the second night,",
+  "replace": "I proceed to treat of the second night.",
+  "why": "p. 372: the end of Book I closes with a (worn) full stop, not a comma; same worn stop as 'world.' above it on the page."
+ },
+ {
+  "passage": "0059",
+  "find": "THE soul, which God is leading onwards",
+  "replace": "The soul, which God is leading onwards",
+  "why": "p. 373: chapter's first word set with a drop cap; write in normal case."
+ },
+ {
+  "passage": "0060",
+  "find": "released from a rigorous imprisonment",
+  "replace": "released from a rigourous imprisonment",
+  "why": "p. 373: print reads 'rigour-ous' (hyphenated at line end) = 'rigourous'; text modernised the spelling."
+ },
+ {
+  "passage": "0064",
+  "find": "from all these apprehensions —these communications",
+  "replace": "from all these apprehensions—these communications",
+  "why": "p. 377: dash begins the next line in print, unspaced as elsewhere; stray space."
+ },
+ {
+  "passage": "0066",
+  "find": "described by the Apostle: * When I was a child",
+  "replace": "described by the Apostle: ‘When I was a child",
+  "why": "p. 378: opening quote misread as '*'; print has ‘When."
+ },
+ {
+  "passage": "0066",
+  "find": "and again, ‘ Be reformed",
+  "replace": "and again, ‘Be reformed",
+  "why": "p. 379: stray space after the opening quote; checked against the page image."
+ },
+ {
+  "passage": "0066",
+  "find": "bitterness, and distresss— withholding",
+  "replace": "bitterness, and distress—withholding",
+  "why": "p. 379: 'distress' misspelt with three s's; stray space after the dash."
+ },
+ {
+  "passage": "0066",
+  "find": "In an Obscure Night, With anxious love inflamed. O, happy lot! Forth unobserved I went, My house being now at rest.",
+  "replace": "In an Obscure Night,\nWith anxious love inflamed.\nO, happy lot!\nForth unobserved I went,\nMy house being now at rest.",
+  "why": "p. 379: the stanza at the head of Chapter IV is printed as five verse lines; restore the line breaks."
+ },
+ {
+  "passage": "0067",
+  "find": "or poverty of spirit— these are, as it were",
+  "replace": "or poverty of spirit—these are, as it were",
+  "why": "p. 379: stray space after the dash."
+ },
+ {
+  "passage": "0067",
+  "find": "passions, and affections —the instruments",
+  "replace": "passions, and affections—the instruments",
+  "why": "p. 380: dash begins the next line in print; stray space before it."
+ },
+ {
+  "passage": "0069",
+  "find": "declared: * At the brightness that was before Him the clouds passed ’f between",
+  "replace": "declared: ‘At the brightness that was before Him the clouds passed’f between",
+  "why": "p. 382: opening quote misread as '*', and a stray space before the closing quote (the 'f' after it is the † call, left as is)."
+ },
+ {
+  "passage": "0070",
+  "find": "is this feeling —for the soul feels as if God had abandoned it— that it was",
+  "replace": "is this feeling—for the soul feels as if God had abandoned it—that it was",
+  "why": "p. 383: half-spaced dashes; made consistent and unspaced around the aside."
+ },
+ {
+  "passage": "0072",
+  "find": "pain and suffering —though it really baffles description — saying",
+  "replace": "pain and suffering — though it really baffles description — saying",
+  "why": "p. 384: print spaces both dashes ('suffering — though ... description — saying'); text had a half-spaced dash."
+ },
+ {
+  "passage": "0072",
+  "find": "the sorrows of hell encompassed me … In my affliction",
+  "replace": "the sorrows of hell encompassed me. … In my affliction",
+  "why": "p. 385: print reads 'encompassed me. . . . In' (full stop before the ellipsis), lost in the text."
+ },
+ {
+  "passage": "0073",
+  "find": "see Thy holy temple again, —this is the purgation",
+  "replace": "see Thy holy temple again,’—this is the purgation",
+  "why": "p. 385: closing quote after 'again,' lost (print: again,’—this is)."
+ },
+ {
+  "passage": "0074",
+  "find": "see God—‘ the waters have",
+  "replace": "see God—‘the waters have",
+  "why": "p. 386: stray space after the opening quote; checked against the page image."
+ },
+ {
+  "passage": "0075",
+  "find": "are now fulfilled:—* Heap together",
+  "replace": "are now fulfilled:—‘Heap together",
+  "why": "p. 387: opening quote misread as '*'; print has ‘Heap."
+ },
+ {
+  "passage": "0075",
+  "find": "Prophet proceeds, saying: ‘ Set it also",
+  "replace": "Prophet proceeds, saying: ‘Set it also",
+  "why": "p. 387: stray space after the opening quote; checked against the page image."
+ },
+ {
+  "passage": "0078",
+  "find": "as a bear-lying in wait",
+  "replace": "as a bear lying in wait",
+  "why": "p. 389: print reads 'a bear lying in wait' with no hyphen."
+ },
+ {
+  "passage": "0078",
+  "find": "their song all the day, He hath filled me",
+  "replace": "their song all the day. He hath filled me",
+  "why": "p. 389: full stop after 'day', not a comma."
+ },
+ {
+  "passage": "0078",
+  "find": "He hath fed me with ashes, And my soul",
+  "replace": "He hath fed me with ashes. And my soul",
+  "why": "p. 389: full stop after 'ashes', not a comma."
+ },
+ {
+  "passage": "0078",
+  "find": "my soul languisheth within me,’*",
+  "replace": "my soul languisheth within me.’*",
+  "why": "p. 389: the quotation ends with a full stop, not a comma."
+ },
+ {
+  "passage": "0079",
+  "find": "having made it to ‘ dwell in darkness",
+  "replace": "having made it to ‘dwell in darkness",
+  "why": "p. 390: stray space after the opening quote; checked against the page image."
+ },
+ {
+  "passage": "0079",
+  "find": "‘the heart within ’ it ‘is troubled ’—its condition",
+  "replace": "‘the heart within’ it ‘is troubled’—its condition",
+  "why": "p. 390: stray spaces before the closing quotes."
+ },
+ {
+  "passage": "0080",
+  "find": "possible for that pain —this the more so",
+  "replace": "possible for that pain—this the more so",
+  "why": "p. 391: dash opens the page; stray space before it."
+ },
+ {
+  "passage": "0080",
+  "find": "from all help whatever— until our Lord",
+  "replace": "from all help whatever—until our Lord",
+  "why": "p. 391: dash ends the line in print; stray space after it."
+ },
+ {
+  "passage": "0081",
+  "find": "of Godin the",
+  "replace": "of God in the",
+  "why": "p. 391: words run together ('God in the flowing abundance')."
+ },
+ {
+  "passage": "0082",
+  "find": "until _ the spiritual",
+  "replace": "until the spiritual",
+  "why": "p. 392: stray OCR underscore; print reads 'until the spiritual purgation'."
+ },
+ {
+  "passage": "0082",
+  "find": "to allowit to",
+  "replace": "to allow it to",
+  "why": "p. 392: words run together ('allow it')."
+ },
+ {
+  "passage": "0084",
+  "find": "said, ‘ Thou hast",
+  "replace": "said, ‘Thou hast",
+  "why": "p. 393: the opening quotation mark has no space after it in print; OCR inserted one."
+ },
+ {
+  "passage": "0084",
+  "find": "before— ‘He hath",
+  "replace": "before—‘He hath",
+  "why": "p. 393: stray space after the em dash; the text sets dashes closed."
+ },
+ {
+  "passage": "0084",
+  "find": "square stones. f If",
+  "replace": "square stones.’ f If",
+  "why": "p. 393: the closing quotation mark after 'stones.' was lost (print: stones.’†); note-call left as is."
+ },
+ {
+  "passage": "0084",
+  "find": "saying, ‘ Yea,",
+  "replace": "saying, ‘Yea,",
+  "why": "p. 393: the opening quotation mark has no space after it in print; OCR inserted one."
+ },
+ {
+  "passage": "0084",
+  "find": "its ‘ mouth in",
+  "replace": "its ‘mouth in",
+  "why": "p. 393: the opening quotation mark has no space after it in print; OCR inserted one."
+ },
+ {
+  "passage": "0084",
+  "find": "at atime without",
+  "replace": "at a time without",
+  "why": "p. 394: words run together ('at a time')."
+ },
+ {
+  "passage": "0085",
+  "find": "I knew not.’*. This ‘ knowing not’",
+  "replace": "I knew not.’* This ‘knowing not’",
+  "why": "p. 394: stray full stop after the note-call (print: not.’* This) and a space OCR put after the opening quotation mark."
+ },
+ {
+  "passage": "0087",
+  "find": "apprehensions — most",
+  "replace": "apprehensions—most",
+  "why": "p. 395: spaced em dash; the same sentence sets 'Divine—its' closed."
+ },
+ {
+  "passage": "0087",
+  "find": "Apostle: ‘ The Spirit",
+  "replace": "Apostle: ‘The Spirit",
+  "why": "p. 395: the opening quotation mark has no space after it in print; OCR inserted one."
+ },
+ {
+  "passage": "0087",
+  "find": "Ghost, ‘ Wisdom",
+  "replace": "Ghost, ‘Wisdom",
+  "why": "p. 396: the opening quotation mark has no space after it in print; OCR inserted one."
+ },
+ {
+  "passage": "0087",
+  "find": "or affections, The characteristic",
+  "replace": "or affections. The characteristic",
+  "why": "p. 396: print has a full stop after 'affections', not a comma."
+ },
+ {
+  "passage": "0087",
+  "find": "brings darkness over it,",
+  "replace": "brings darkness over it.",
+  "why": "p. 396: the Chapter IX title ends with a full stop in print."
+ },
+ {
+  "passage": "0090",
+  "find": "Isaias and 8. Paul, ‘ Eye",
+  "replace": "Isaias and S. Paul, ‘Eye",
+  "why": "p. 398: 'S. Paul' misread as '8. Paul'; and the space OCR put after the opening quotation mark."
+ },
+ {
+  "passage": "0091",
+  "find": "the human— it is",
+  "replace": "the human—it is",
+  "why": "p. 399: stray space after the em dash; print sets it closed."
+ },
+ {
+  "passage": "0092",
+  "find": "Prophet: ‘ So are",
+  "replace": "Prophet: ‘So are",
+  "why": "p. 400: the opening quotation mark has no space after it in print; OCR inserted one."
+ },
+ {
+  "passage": "0092",
+  "find": "to ‘ surpass",
+  "replace": "to ‘surpass",
+  "why": "p. 400: the opening quotation mark has no space after it in print; OCR inserted one."
+ },
+ {
+  "passage": "0094",
+  "find": "desirable —for it",
+  "replace": "desirable—for it",
+  "why": "p. 401: stray space before the em dash (the dash begins a line in print)."
+ },
+ {
+  "passage": "0096",
+  "find": "written, ‘ All good things came to me together with her,’ *—but",
+  "replace": "written, ‘All good things came to me together with her,’*—but",
+  "why": "p. 403: spaces OCR put after the opening quotation mark and before the note-call (print: her,’*—but)."
+ },
+ {
+  "passage": "0096",
+  "find": "when that. matter",
+  "replace": "when that matter",
+  "why": "p. 404: stray full stop after 'that' (line break in print)."
+ },
+ {
+  "passage": "0096",
+  "find": "as deep as itis possible",
+  "replace": "as deep as it is possible",
+  "why": "p. 404: words run together ('it is')."
+ },
+ {
+  "passage": "0097",
+  "find": "the more it is Purified",
+  "replace": "the more it is purified",
+  "why": "p. 404: 'purified' is lower case in print."
+ },
+ {
+  "passage": "0100",
+  "find": "anything but Thee..",
+  "replace": "anything but Thee.",
+  "why": "p. 407: doubled full stop; print has one."
+ },
+ {
+  "passage": "0100",
+  "find": "namely, ‘ Thou shalt",
+  "replace": "namely, ‘Thou shalt",
+  "why": "p. 407: the opening quotation mark has no space after it in print; OCR inserted one."
+ },
+ {
+  "passage": "0101",
+  "find": "reads, ‘ My soul thirsteth",
+  "replace": "reads, ‘My soul thirsteth",
+  "why": "p. 407: the opening quotation mark has no space after it in print; OCR inserted one."
+ },
+ {
+  "passage": "0101",
+  "find": "says, ‘ With anxious",
+  "replace": "says, ‘With anxious",
+  "why": "p. 407: the opening quotation mark has no space after it in print; OCR inserted one."
+ },
+ {
+  "passage": "0101",
+  "find": "Job: ‘ As a servant",
+  "replace": "Job: ‘As a servant",
+  "why": "p. 408: the opening quotation mark has no space after it in print; OCR inserted one."
+ },
+ {
+  "passage": "0103",
+  "find": "enlightened by love, David prayed",
+  "replace": "enlightened by love. David prayed",
+  "why": "p. 409: print has a full stop after 'love' ending the sentence."
+ },
+ {
+  "passage": "0103",
+  "find": "said, ‘ Create a clean",
+  "replace": "said, ‘Create a clean",
+  "why": "p. 409: the opening quotation mark has no space after it in print; OCR inserted one."
+ },
+ {
+  "passage": "0103",
+  "find": "of God. ‘ Blessed are",
+  "replace": "of God. ‘Blessed are",
+  "why": "p. 409: the opening quotation mark has no space after it in print; OCR inserted one."
+ },
+ {
+  "passage": "0103",
+  "find": "Man, ‘ He hath enlightened",
+  "replace": "Man, ‘He hath enlightened",
+  "why": "p. 410: the opening quotation mark has no space after it in print; OCR inserted one."
+ },
+ {
+  "passage": "0104",
+  "find": "weak eyes— till",
+  "replace": "weak eyes—till",
+  "why": "p. 410: stray space after the em dash (the dash ends a line in print)."
+ },
+ {
+  "passage": "0105",
+  "find": "said, ‘ My heart waxed",
+  "replace": "said, ‘My heart waxed",
+  "why": "p. 411: the opening quotation mark has no space after it in print; OCR inserted one."
+ },
+ {
+  "passage": "0106",
+  "find": "receives light —‘light shineth",
+  "replace": "receives light—‘light shineth",
+  "why": "p. 412: stray space before the em dash (the dash begins a line in print)."
+ },
+ {
+  "passage": "0106",
+  "find": "the spirit — conscious",
+  "replace": "the spirit—conscious",
+  "why": "p. 412: spaced em dash; the text sets dashes closed."
+ },
+ {
+  "passage": "0111",
+  "find": "of itself — by causing",
+  "replace": "of itself—by causing",
+  "why": "p. 416: spaced em dash; the text sets dashes closed."
+ },
+ {
+  "passage": "0111",
+  "find": "soul’s ‘ youth",
+  "replace": "soul’s ‘youth",
+  "why": "p. 416: the opening quotation mark has no space after it in print; OCR inserted one."
+ },
+ {
+  "passage": "0111",
+  "find": "with ‘ the new man",
+  "replace": "with ‘the new man",
+  "why": "p. 416: the opening quotation mark has no space after it in print; OCR inserted one."
+ },
+ {
+  "passage": "0111",
+  "find": "becomes ‘nothing less",
+  "replace": "becomes nothing less",
+  "why": "p. 416: stray opening quotation mark from a speck; no quotation here in print."
+ },
+ {
+  "passage": "0111",
+  "find": "O happy lot! Forth unobserved I went, My house being now at rest.",
+  "replace": "O happy lot!\nForth unobserved I went,\nMy house being now at rest.",
+  "why": "p. 417: the lines of the poem at the head of Chapter XIV are set as verse; keep the line breaks."
+ },
+ {
+  "passage": "0112",
+  "find": "THE happy lot",
+  "replace": "The happy lot",
+  "why": "p. 417: chapter's first word set in small capitals; written in normal case."
+ },
+ {
+  "passage": "0112",
+  "find": "said, ‘ A man’s",
+  "replace": "said, ‘A man’s",
+  "why": "p. 417: the opening quotation mark has no space after it in print; OCR inserted one."
+ },
+ {
+  "passage": "0113",
+  "find": "God 'unobserved,' that is",
+  "replace": "God ‘unobserved,’ that is",
+  "why": "p. 418: straight quotation marks; the text uses curly quotes (print: ‘unobserved,’)."
+ },
+ {
+  "passage": "0113",
+  "find": "In darkness and security, By the secret ladder, disguised, O happy lot! In darkness and concealment, My house being now at rest.",
+  "replace": "In darkness and security,\nBy the secret ladder, disguised,\nO happy lot!\nIn darkness and concealment,\nMy house being now at rest.",
+  "why": "p. 419: the second stanza at the head of Chapter XV is verse; keep its five line breaks."
+ },
+ {
+  "passage": "0114",
+  "find": "In darkness and security. The darkness, of which",
+  "replace": "In darkness and security.\n\nThe darkness, of which",
+  "why": "p. 419: the poem line under Chapter XVI's title is set on its own line, and the chapter text starts below it; they were run together."
+ },
+ {
+  "passage": "0115",
+  "find": "It comes from this, that",
+  "replace": "It follows from this, that",
+  "why": "p. 420: print reads 'It follows from this'."
+ },
+ {
+  "passage": "0115",
+  "find": "saith, ‘ Perdition",
+  "replace": "saith, ‘Perdition",
+  "why": "p. 420: the opening quotation mark has no space after it in print; OCR inserted one."
+ },
+ {
+  "passage": "0116",
+  "find": "natural faculties — being",
+  "replace": "natural faculties—being",
+  "why": "p. 421: spaced em dash; the text sets dashes closed."
+ },
+ {
+  "passage": "0116",
+  "find": "mean and vile — ought",
+  "replace": "mean and vile—ought",
+  "why": "p. 421: spaced em dash (the dash ends a line in print)."
+ },
+ {
+  "passage": "0120",
+  "find": "Psalmist: ‘ He made",
+  "replace": "Psalmist: ‘He made",
+  "why": "p. 424: the opening quotation mark has no space after it in print; OCR inserted one."
+ },
+ {
+  "passage": "0120",
+  "find": "the mist thereof.’ § O wretched condition",
+  "replace": "the mist thereof.’ §\n\nO wretched condition",
+  "why": "p. 425: 'O wretched condition' opens a new, indented paragraph at the top of the page; it was run into the previous one."
+ },
+ {
+  "passage": "0121",
+  "find": "when he said: ‘ Thou shalt",
+  "replace": "when he said: ‘Thou shalt",
+  "why": "p. 425: space after an opening quote, not in print"
+ },
+ {
+  "passage": "0121",
+  "find": "may well say, ‘ In darkness",
+  "replace": "may well say, ‘In darkness",
+  "why": "p. 425: space after an opening quote, not in print"
+ },
+ {
+  "passage": "0121",
+  "find": "security.’\n\n* Ps. xxx, 21.",
+  "replace": "security.’",
+  "why": "p. 425: the page's footnote (Ps. xxx. 21) leaked into the text as a paragraph; footnotes are left out."
+ },
+ {
+  "passage": "0123",
+  "find": "I HAVE three things",
+  "replace": "I have three things",
+  "why": "p. 426: chapter's first word set in small capitals; normal case."
+ },
+ {
+  "passage": "0123",
+  "find": "them—‘ secret’ and ‘ladder ’—belong",
+  "replace": "them—‘secret’ and ‘ladder’—belong",
+  "why": "p. 426: stray spaces inside the quotes, not in print."
+ },
+ {
+  "passage": "0123",
+  "find": "third—‘ disguised’—belongs",
+  "replace": "third—‘disguised’—belongs",
+  "why": "p. 426: space after an opening quote, not in print"
+ },
+ {
+  "passage": "0125",
+  "find": "illustrations ‘of this principle",
+  "replace": "illustrations of this principle",
+  "why": "p. 428: stray opening quote; print has none."
+ },
+ {
+  "passage": "0129",
+  "find": "‘ The lightnings that",
+  "replace": "‘The lightnings that",
+  "why": "p. 430: space after an opening quote, not in print"
+ },
+ {
+  "passage": "0129",
+  "find": "truth, ‘ Knowest thou",
+  "replace": "truth, ‘Knowest thou",
+  "why": "p. 430: space after an opening quote, not in print"
+ },
+ {
+  "passage": "0130",
+  "find": "when he says, * Blessed is the man",
+  "replace": "when he says, ‘Blessed is the man",
+  "why": "p. 431: opening quote misread as '*'."
+ },
+ {
+  "passage": "0130",
+  "find": "seen in Sion;'*",
+  "replace": "seen in Sion;’*",
+  "why": "p. 431: straight quote; print has a closing curly quote."
+ },
+ {
+  "passage": "0130",
+  "find": "to descend, ' because everyone",
+  "replace": "to descend, ‘because everyone",
+  "why": "p. 431: straight quote with space; print has an opening curly quote."
+ },
+ {
+  "passage": "0130",
+  "find": "shall be exalted.'t",
+  "replace": "shall be exalted.’t",
+  "why": "p. 431: straight quote; print has a closing curly quote (note mark left alone)."
+ },
+ {
+  "passage": "0130",
+  "find": "the Wise Man, ' Before destruction",
+  "replace": "the Wise Man, ‘Before destruction",
+  "why": "p. 431: straight quote with space; print has an opening curly quote."
+ },
+ {
+  "passage": "0130",
+  "find": "it is humbled.'*",
+  "replace": "it is humbled.’*",
+  "why": "p. 432: straight quote; print has a closing curly quote."
+ },
+ {
+  "passage": "0131",
+  "find": "ladder —I omit what is spiritual and not felt— it will",
+  "replace": "ladder—I omit what is spiritual and not felt—it will",
+  "why": "p. 432: dash spacing made consistent with the text's unspaced em dashes."
+ },
+ {
+  "passage": "0131",
+  "find": "which humbles it— until",
+  "replace": "which humbles it—until",
+  "why": "p. 432: dash spacing made consistent with the text's unspaced em dashes."
+ },
+ {
+  "passage": "0131",
+  "find": "greater profit — the loss",
+  "replace": "greater profit—the loss",
+  "why": "p. 432: dash spacing made consistent with the text's unspaced em dashes."
+ },
+ {
+  "passage": "0131",
+  "find": "little value— comfort",
+  "replace": "little value—comfort",
+  "why": "p. 432: dash spacing made consistent with the text's unspaced em dashes."
+ },
+ {
+  "passage": "0131",
+  "find": "instead of gaining — we look",
+  "replace": "instead of gaining—we look",
+  "why": "p. 433: dash spacing made consistent with the text's unspaced em dashes."
+ },
+ {
+  "passage": "0133",
+  "find": "testifies: ‘ My spirit hath fainted away ’*",
+  "replace": "testifies: ‘My spirit hath fainted away’*",
+  "why": "p. 434: stray spaces inside the quotes, not in print."
+ },
+ {
+  "passage": "0133",
+  "find": "another place: ‘ My soul hath",
+  "replace": "another place: ‘My soul hath",
+  "why": "p. 434: space after an opening quote, not in print"
+ },
+ {
+  "passage": "0134",
+  "find": "when he said, ‘ Blessed is the man",
+  "replace": "when he said, ‘Blessed is the man",
+  "why": "p. 435: space after an opening quote, not in print"
+ },
+ {
+  "passage": "0135",
+  "find": "to the fourth. _ When the soul",
+  "replace": "to the fourth.\n\nWhen the soul",
+  "why": "p. 436: 'When the soul is on the fourth step' is a new indented paragraph in print; the '_' is debris."
+ },
+ {
+  "passage": "0135",
+  "find": "neither does it- pray",
+  "replace": "neither does it pray",
+  "why": "p. 436: a speck read as a hyphen; print 'it pray'."
+ },
+ {
+  "passage": "0136",
+  "find": "saying, ' I have remembered",
+  "replace": "saying, ‘I have remembered",
+  "why": "p. 437: straight quote with space; print has an opening curly quote."
+ },
+ {
+  "passage": "0136",
+  "find": "in the desert,' * which",
+  "replace": "in the desert,’ * which",
+  "why": "p. 437: straight quote; print has a closing curly quote."
+ },
+ {
+  "passage": "0137",
+  "find": "as it is written: * My soul longeth",
+  "replace": "as it is written: ‘My soul longeth",
+  "why": "p. 437: opening quote misread as '*'."
+ },
+ {
+  "passage": "0137",
+  "find": "saying: ‘ They that hope",
+  "replace": "saying: ‘They that hope",
+  "why": "p. 438: space after an opening quote, not in print"
+ },
+ {
+  "passage": "0137",
+  "find": "walk and not faint,* and",
+  "replace": "walk and not faint,’* and",
+  "why": "p. 438: closing quote lost before the note mark."
+ },
+ {
+  "passage": "0137",
+  "find": "written: ‘ without iniquity",
+  "replace": "written: ‘without iniquity",
+  "why": "p. 438: space after an opening quote, not in print"
+ },
+ {
+  "passage": "0138",
+  "find": "charity ‘ be-lieveth all things",
+  "replace": "charity ‘believeth all things",
+  "why": "p. 438: line-end hyphen kept and a space after the quote; print 'be-/lieveth'."
+ },
+ {
+  "passage": "0138",
+  "find": "Psalmist says; ‘ Delight",
+  "replace": "Psalmist says; ‘Delight",
+  "why": "p. 438: space after an opening quote, not in print"
+ },
+ {
+  "passage": "0139",
+  "find": "here: ‘ Daniel, thou man",
+  "replace": "here: ‘Daniel, thou man",
+  "why": "p. 439: space after an opening quote, not in print"
+ },
+ {
+  "passage": "0140",
+  "find": "For, ‘ Blessed are the clean",
+  "replace": "For, ‘Blessed are the clean",
+  "why": "p. 440: space after an opening quote, not in print"
+ },
+ {
+  "passage": "0140",
+  "find": "cause of the. soul’s",
+  "replace": "cause of the soul’s",
+  "why": "p. 440: stray full stop, a speck."
+ },
+ {
+  "passage": "0140",
+  "find": "unto God. ‘ We know,’",
+  "replace": "unto God. ‘We know,’",
+  "why": "p. 440: space after an opening quote, not in print"
+ },
+ {
+  "passage": "0140",
+  "find": "see Him as He ist And",
+  "replace": "see Him as He is.’† And",
+  "why": "p. 440: the note mark ate the full stop and closing quote ('is.’†')."
+ },
+ {
+  "passage": "0140",
+  "find": "perfect likeness'to the Divine",
+  "replace": "perfect likeness to the Divine",
+  "why": "p. 440: stray apostrophe for a space."
+ },
+ {
+  "passage": "0140",
+  "find": "The meaning of ‘ disguised.’ The colours in which the soul disguises itself,",
+  "replace": "The meaning of ‘disguised.’ The colours in which the soul disguises itself.",
+  "why": "p. 441: chapter title; space after the quote and the final full stop misread as a comma."
+ },
+ {
+  "passage": "0141",
+  "find": "he said, ‘ Whom resist",
+  "replace": "he said, ‘Whom resist",
+  "why": "p. 442: space after an opening quote, not in print"
+ },
+ {
+  "passage": "0142",
+  "find": "Psalmist, ‘ For the sake",
+  "replace": "Psalmist, ‘For the sake",
+  "why": "p. 442: space after an opening quote, not in print"
+ },
+ {
+  "passage": "0143",
+  "find": "written, ‘ My eyes are ever",
+  "replace": "written, ‘My eyes are ever",
+  "why": "p. 443: space after an opening quote, not in print"
+ },
+ {
+  "passage": "0143",
+  "find": "writes, ‘ As the eyes",
+  "replace": "writes, ‘As the eyes",
+  "why": "p. 443: space after an opening quote, not in print"
+ },
+ {
+  "passage": "0144",
+  "find": "only in Him — is so pleasing",
+  "replace": "only in Him—is so pleasing",
+  "why": "p. 443: dash spacing made consistent with the text's unspaced em dashes."
+ },
+ {
+  "passage": "0145",
+  "find": "perfection thereof, ss Bon puts on the thin, the splondia! robe of purple",
+  "replace": "perfection thereof, the soul puts on the third, the splendid robe of purple",
+  "why": "p. 444: garbled OCR; print 'the soul puts on the third, the splendid robe of purple'."
+ },
+ {
+  "passage": "0145",
+  "find": "in His eyes: that it ventures",
+  "replace": "in His eyes that it ventures",
+  "why": "p. 444: a speck read as a colon; print has no stop."
+ },
+ {
+  "passage": "0145",
+  "find": "This robe of charity — charity is love—not",
+  "replace": "This robe of charity—charity is love—not",
+  "why": "p. 444: dash spacing made consistent with the text's unspaced em dashes."
+ },
+ {
+  "passage": "0145",
+  "find": "the flesh —for where",
+  "replace": "the flesh—for where",
+  "why": "p. 444: dash spacing made consistent with the text's unspaced em dashes."
+ },
+ {
+  "passage": "0145",
+  "find": "for selfishness — but strengthens",
+  "replace": "for selfishness—but strengthens",
+  "why": "p. 444: dash spacing made consistent with the text's unspaced em dashes."
+ },
+ {
+  "passage": "0145",
+  "find": "reposes: ‘ the seat of gold",
+  "replace": "reposes: ‘the seat of gold",
+  "why": "p. 444: space after an opening quote, not in print"
+ },
+ {
+  "passage": "0145",
+  "find": "its beloved’Saviour.",
+  "replace": "its beloved Saviour.",
+  "why": "p. 444: a speck read as an apostrophe; print 'beloved Saviour'."
+ },
+ {
+  "passage": "0146",
+  "find": "these virtues —it being their special work — withdraw",
+  "replace": "these virtues—it being their special work—withdraw",
+  "why": "p. 445: dash spacing made consistent with the text's unspaced em dashes."
+ },
+ {
+  "passage": "0147",
+  "find": "having its ‘ conversation in Heaven",
+  "replace": "having its ‘conversation in Heaven",
+  "why": "p. 445: space after an opening quote, not in print"
+ },
+ {
+  "passage": "0147",
+  "find": "proceed to explain. I shall, however, be brief",
+  "replace": "proceed to explain.\n\nI shall, however, be brief",
+  "why": "p. 446: 'I shall, however, be brief' opens a new indented paragraph at the top of the page."
+ },
+ {
+  "passage": "0147",
+  "find": "explain the obscure right to many souls",
+  "replace": "explain the obscure night to many souls",
+  "why": "p. 446: 'right' misread; print 'ob-/scure night'."
+ },
+ {
+  "passage": "0149",
+  "find": "the Canticle, ‘ Behold, threescore",
+  "replace": "the Canticle, ‘Behold, threescore",
+  "why": "p. 448: space after an opening quote, not in print"
+ },
+ {
+  "passage": "0151",
+  "find": "in Exodus, ‘where we read",
+  "replace": "in Exodus, where we read",
+  "why": "p. 449: stray opening quote; print has none."
+ },
+ {
+  "passage": "0151",
+  "find": "wrought signs ahd wonders",
+  "replace": "wrought signs and wonders",
+  "why": "p. 449: 'ahd' misread for 'and'."
+ },
+ {
+  "passage": "0151",
+  "find": "neither form nor figure —such is the characteristic of spirit—-and,",
+  "replace": "neither form nor figure—such is the characteristic of spirit—and,",
+  "why": "p. 450: dash doubled with a hyphen; spacing made consistent."
+ },
+ {
+  "passage": "0153",
+  "find": "prayed, saying, ‘ Let Him kiss",
+  "replace": "prayed, saying, ‘Let Him kiss",
+  "why": "p. 451: space after an opening quote, not in print"
+ },
+ {
+  "passage": "0153",
+  "find": "Divine touches: ‘ Who shall give",
+  "replace": "Divine touches: ‘Who shall give",
+  "why": "p. 451: space after an opening quote, not in print"
+ },
+ {
+  "passage": "0153",
+  "find": "the soul sings, ‘ In darkness and concealment",
+  "replace": "the soul sings, ‘In darkness and concealment",
+  "why": "p. 452: space after an opening quote, not in print"
+ },
+ {
+  "passage": "0154",
+  "find": "in secret, that i is, in the spirit",
+  "replace": "in secret, that is, in the spirit",
+  "why": "p. 452: stray 'i'."
+ },
+ {
+  "passage": "0154",
+  "find": "seem to it —it knows not how— to be",
+  "replace": "seem to it—it knows not how—to be",
+  "why": "p. 452: dash spacing made consistent with the text's unspaced em dashes."
+ },
+ {
+  "passage": "0154",
+  "find": "and the molaeaat passions",
+  "replace": "and the spiritual passions",
+  "why": "p. 452: garbled word; print 'the spiritual passions'."
+ },
+ {
+  "passage": "0154",
+  "find": "this stanza, * My house being now at rest.’",
+  "replace": "this stanza, ‘My house being now at rest.’",
+  "why": "p. 452: opening quote misread as '*'."
+ },
+ {
+  "passage": "0154",
+  "find": "to the Divine. union of the love",
+  "replace": "to the Divine union of the love",
+  "why": "p. 452: stray full stop, a speck."
+ },
+ {
+  "passage": "0155",
+  "find": "The words, ‘ My house being",
+  "replace": "The words, ‘My house being",
+  "why": "p. 452: space after an opening quote, not in print"
+ },
+ {
+  "passage": "0156",
+  "find": "habitually and perfectly —so far as it is possible in this life—through",
+  "replace": "habitually and perfectly—so far as it is possible in this life—through",
+  "why": "p. 453: dash spacing made consistent with the text's unspaced em dashes."
+ },
+ {
+  "passage": "0156",
+  "find": "In that happy night, In secret, seen of none, And seeing nought myself, Without other light or guide",
+  "replace": "In that happy night,\nIn secret, seen of none,\nAnd seeing nought myself,\nWithout other light or guide",
+  "why": "p. 454: the stanza under CHAPTER XXV is set as verse; keep its printed line breaks."
+ },
+ {
+  "passage": "0157",
+  "find": "THE soul still continues",
+  "replace": "The soul still continues",
+  "why": "p. 454: chapter's first word set in small capitals; normal case."
  }
 ]
