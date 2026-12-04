@@ -917,8 +917,8 @@ def text_apparatus(file: str, texts: list[str]) -> set[int]:
     """The indices of `texts` (a Gutenberg text's paragraphs) in `TEXT_APPARATUS`. The
     ranges are found in order, each after the last: a start of None is where the last
     range ended (the book's first paragraph for the first), an end of None the book's
-    last, and an end given as several paragraphs the first place they stand together.
-    Paragraphs match with their whitespace folded, so the plans (which read `_text`) and
+    last, and a start or an end given as several paragraphs the first place they stand
+    together. Paragraphs match with their whitespace folded, so the plans (which read `_text`) and
     the checks' extractor (which reads the file's own spaces, a no-break space in "St.
     Francis") find the same ones."""
     texts = [" ".join(t.split()) for t in texts]
