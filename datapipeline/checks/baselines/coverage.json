@@ -1239,6 +1239,11 @@
    "covered_chars": 54953,
    "pct": 99.92
   },
+  "medieval/../theologians/pg21859.txt": {
+   "body_chars": 396292,
+   "covered_chars": 396292,
+   "pct": 100.0
+  },
   "medieval/../theologians/pg22088.txt": {
    "body_chars": 673985,
    "covered_chars": 673985,
@@ -2478,6 +2483,13 @@
    "source_file": "third-century-3.xml",
    "body_chars": 69134,
    "covered_chars": 69134,
+   "pct": 100.0
+  },
+  "5c1570db-b85e-57de-8e9d-27ecf862994a": {
+   "collection": "medieval",
+   "source_file": "../theologians/pg21859.txt",
+   "body_chars": 396292,
+   "covered_chars": 396292,
    "pct": 100.0
   },
   "5cb63db1-86aa-5d34-86ba-00a90eb0a909": {
