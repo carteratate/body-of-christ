@@ -1314,8 +1314,6 @@ def test_genoa_is_three_works_credited_as_scholarship_holds():
         assert gone not in text
     assert (doc.year, doc.translation, doc.notes) == (1551, T.ANONYMOUS_1907, T.GENOA_NOTE)
 
-
     # The file's "CHAPTER XLL", between XL and XLII, reads XLI in label and text.
-    labels = _labels(doc)
     assert any(label.startswith("Life · Chapter XLI. In what manner") for label in labels)
     assert "CHAPTER XLL" not in _text(doc)
