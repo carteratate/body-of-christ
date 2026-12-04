@@ -912,7 +912,8 @@ def test_npnf112_builds_the_homilies_on_corinthians():
     assert "(Ps. li. 17. " in text and "(Ephes. iii. 8.)" in text
     for kept in ("(Acts xii. 25. τὴν διακονίαν)", "(εἶδον δτι)", "(ἰσχὺσαι)",
                  "(Dan. iii. 28. LXX. ἐκ τῆς καμίνου)", "(Ephes. iv. 17; Col. iii. 6, 7.)",
-                 "(John xiv. 21.)", "(ch. iii. 1, 2)."):
+                 "(John xiv. 21.)", "(ch. iii. 1, 2).", "(1 Thess. iv. 4, 5, τὰ λοιπὰ)",
+                 "(Exod. xix. 10, 20. διαμαρτύραι)"):
         assert unicodedata.normalize("NFC", kept) in unicodedata.normalize("NFC", text), kept
     assert "rec. text" not in text and "(Ps. cii. 25.)" in text and "in substance.)" not in text
     assert unicodedata.normalize("NFC", "ἰασάμην") not in unicodedata.normalize("NFC", text)
