@@ -902,17 +902,20 @@ def test_npnf112_builds_the_homilies_on_corinthians():
     # Chrysostom's "Argument" opens First Corinthians, though its title is an editor's kind.
     assert labels[:2] == ["Argument", "Homily I · 1 Cor. i. 1–3"]
     assert first.passages[0].content.startswith("1. As Corinth is now the first city")
+    import unicodedata
     text = "\n".join(p.content for d in (first, second) for p in d.passages)
     # The Benedictine section numbers print as in the other volumes; the editors' notes go,
     # the translators' Greek and the Scripture references stay.
     assert not re.search(r"\[\d+\.?\]", text)
     for editor in ("Savil", "Bened", "rec. text", "Hooker", "Reg. ms", "conj."):
         assert editor not in text, editor
-    assert "(Ps. li. 17.)" in text and "(Ephes. iii. 8.)" in text
+    assert "(Ps. li. 17. " in text and "(Ephes. iii. 8.)" in text
+    for kept in ("(Acts xii. 25. τὴν διακονίαν)", "(εἶδον δτι)", "(ἰσχὺσαι)"):
+        assert unicodedata.normalize("NFC", kept) in unicodedata.normalize("NFC", text), kept
+    assert "rec. text" not in text and "ἰασάμην" not in text
     # A note that opens with a Scripture reference keeps it; a supplied word in a gloss stays.
     assert "In this city (Acts xix. 16.) also" in text and "(1 Kings xxii. 23.)" in text
     assert "lapse of memory" not in text and "Achan" not in text and "Hom. 49." not in text
-    import unicodedata
     assert unicodedata.normalize("NFC", "(καὶ τὸ [τοῦ])") in unicodedata.normalize("NFC", text)
 
 

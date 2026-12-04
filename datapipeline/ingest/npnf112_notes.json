@@ -27,11 +27,6 @@
    "kept": ""
   },
   {
-   "paragraph": "iv.ii-p18",
-   "printed": "(Ps. li. 17. τεταπεινωμένην.)",
-   "kept": "(Ps. li. 17.)"
-  },
-  {
    "paragraph": "iv.iii-p22",
    "printed": "(Comp. i. 4–7.)",
    "kept": "(i. 4–7.)"
@@ -47,19 +42,14 @@
    "kept": "(οὔδε που)"
   },
   {
-   "paragraph": "iv.iv-p27",
-   "printed": "(Acts xii. 25. τὴν διακονίαν)",
-   "kept": "(Acts xii. 25.)"
-  },
-  {
    "paragraph": "iv.iv-p32",
    "printed": "(ὑποδήμάτος, rec. text ὑποδηματων.)",
    "kept": "(ὑποδήμάτος)"
   },
   {
    "paragraph": "iv.ix-p21",
-   "printed": "(ὁ Κύριος, rec. text.)",
-   "kept": "(ὁ Κύριος)"
+   "printed": " (ὁ Κύριος, rec. text.)",
+   "kept": ""
   },
   {
    "paragraph": "iv.ix-p41",
@@ -68,13 +58,18 @@
   },
   {
    "paragraph": "iv.ix-p46",
-   "printed": " (εἶδον δτι not in Sept.)",
-   "kept": ""
+   "printed": "(εἶδον δτι not in Sept.)",
+   "kept": "(εἶδον δτι)"
   },
   {
    "paragraph": "iv.ix-p46",
    "printed": "(ἳνα στυγνάση. See St. John viii. 56. ἳνα ἴδη τὴν ἡμέραν)",
    "kept": "(ἳνα στυγνάση)"
+  },
+  {
+   "paragraph": "iv.ix-p46",
+   "printed": " (ἰασάμην αὐτὸν, Sept.)",
+   "kept": ""
   },
   {
    "paragraph": "iv.ix-p47",
@@ -85,11 +80,6 @@
    "paragraph": "iv.v-p9",
    "printed": " (See Hooker, E. P. v. 48. 9.)",
    "kept": ""
-  },
-  {
-   "paragraph": "iv.v-p12",
-   "printed": "(Ps. cii. 25. τῶν χειρῶν. LXX.)",
-   "kept": "(Ps. cii. 25.)"
   },
   {
    "paragraph": "iv.v-p19",
@@ -192,19 +182,9 @@
    "kept": "(2 Kings viii. 13.)"
   },
   {
-   "paragraph": "iv.x-p35",
-   "printed": "(Ps. xlix. 20. Sept. τοῖς ἀνοήτοις)",
-   "kept": "(Ps. xlix. 20. Sept.)"
-  },
-  {
    "paragraph": "iv.xi-p3",
    "printed": " (ἐνὗμῖν omitted.)",
    "kept": ""
-  },
-  {
-   "paragraph": "iv.xi-p13",
-   "printed": "(Ps. xciv. 11. ἀνθρώπων Sept.)",
-   "kept": "(Ps. xciv. 11.)"
   },
   {
    "paragraph": "iv.xi-p16",
@@ -214,7 +194,7 @@
   {
    "paragraph": "iv.xi-p26",
    "printed": "(Ps. xxxix. 7. ὑπόστασις Sept. “hope” rec. vers. of. ver. 6; Ps. cxxxix. 14.)",
-   "kept": "(Ps. xxxix. 7; Ps. cxxxix. 14.)"
+   "kept": "(Ps. xxxix. 7. ὑπόστασις; Ps. cxxxix. 14.)"
   },
   {
    "paragraph": "iv.xi-p32",
@@ -344,7 +324,7 @@
   {
    "paragraph": "iv.xx-p32",
    "printed": "(Reg. πεῖσαι. Bened. ἰσχὺσαι.)",
-   "kept": "(πεῖσαι)"
+   "kept": "(ἰσχὺσαι)"
   },
   {
    "paragraph": "iv.xxi-p34",
