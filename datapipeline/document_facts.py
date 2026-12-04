@@ -284,6 +284,10 @@ FATHERS_WORK_GENRES = {
 WORK_DATES = {
     ("summa", "XP"): (None, "compiled after 1274", "Decision log, Supplement date (4.4)"),
     ("summa", "vii"): (None, "compiled after 1274", "Decision log, Supplement date (4.4)"),
+    # 5.6b: Hilton's "Parable of the Pilgrim", set before Suso's Little Book, is from his
+    # Scale of Perfection, which the corpus dates 1390 (`ingest.theologians.WORKS`).
+    ("medieval/theologians-suso-wisdom", "ii.ii"): (1390, "c. 1390",
+                                                    "the Scale's date, R1 addendum (5.6b)"),
 }
 
 

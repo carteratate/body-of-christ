@@ -456,6 +456,12 @@ Quasten's list of spurious writings (p. 523) reports Holl's proof that *In paral
 
 **Rule H.** Quasten (Spanish II): the fifty-five homilies on Acts, the only complete commentary on Acts surviving from the first ten centuries, date from his third year at Constantinople, 400, by his own account (p. 489); the thirty-two on Romans, his most finished work, were preached at Antioch, between 381 and 398 (p. 491). Neither is doubted. Genuine.
 
+## Addendum (5.6b, 4 Dec 2026): Henry Suso, the Little Book of Eternal Wisdom and the Life
+
+**Rule H.** Both works are Suso's. The *Little Book of Eternal Wisdom* (*Büchlein der ewigen Weisheit*, about 1328–30) is his own; the 1910 volume sets before it Walter Hilton's "Parable of the Pilgrim" from the *Scale of Perfection* in Augustine Baker's abridgement, credited to Hilton as its own work, and its foreword is C. H. McKenna's and its translator's note anonymous (both left out). The *Life* (the *Vita*, the first book of the *Exemplar*, which Suso put together about 1361–62, a few years before his death in 1366) is written in the third person about "the Servitor"; it rests partly on notes his spiritual daughter Elsbeth Stagel, a Dominican nun of Töss, took of his conversations, which he says he found and revised. How much of the text is hers is disputed; the book itself and the critical tradition present it as Suso's redaction, so it is credited to him, with the dispute in the document's note (Catholic Encyclopedia, "Blessed Henry Suso"; the research for this PR, 4 Dec 2026).
+
+**Rule A.** Suso was suspected in his lifetime for defending Meister Eckhart, and lost his lectorship after the Dominican chapter of 1330, but no Church act condemned either work, and neither was on the Index. Gregory XVI confirmed his cult in 1831. Hilton is already in the corpus (his *Scale* and *Treatise*). Nothing applies.
+
 ## Files
 
 - `datapipeline/registry/rule_a_R1.json`: 216 entries, as described above, and 16 more for Cyprian's correspondents since 3.1 (232).

@@ -818,6 +818,11 @@
      "collection": "councils"
     },
     {
+     "document_id": "503351b0-1367-51e9-b67d-b0f0a9b7f5e7",
+     "title": "A Little Book of Eternal Wisdom",
+     "collection": "medieval"
+    },
+    {
      "document_id": "3a0c58c7-d375-5706-a05f-77651d90df5a",
      "title": "Catena Aurea: Gospel of Mark",
      "collection": "medieval"
@@ -890,6 +895,11 @@
     {
      "document_id": "4451945f-fec4-5ab0-8d9e-5da62287ed24",
      "title": "The Interior Castle",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "0a111134-2ea8-5605-b8fd-d5e2aa6e4773",
+     "title": "The Life of Blessed Henry Suso by Himself",
      "collection": "medieval"
     },
     {

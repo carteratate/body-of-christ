@@ -659,7 +659,7 @@ def test_basil_newman_letters_name_both_translators(fathers):
     assert by_anchor["ix.iii/from-p17"] == card_notes.NEWMAN_AND_JACKSON
     assert by_anchor["ix.iii/from-p25"] is None      # Letter 2 after Newman's version ends
     assert by_anchor["ix.iv"] is None                                # Letter 3: Jackson's
-    assert {k for _, k in card_notes.PASSAGE_TRANSLATORS} <= set(by_anchor)
+    assert {k for d, k in card_notes.PASSAGE_TRANSLATORS if d == letters.id} <= set(by_anchor)
 
 
 def test_npnf_registry_lifting_an_exclusion_restores_the_letter(monkeypatch):
