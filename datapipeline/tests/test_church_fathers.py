@@ -950,9 +950,11 @@ def test_npnf113_builds_galatians_to_philemon():
     text = "\n".join(p.content for d in docs for p in d.passages)
     # Schaff's Revised Version renderings and the editors' pointers go; the translators'
     # supplied words, their "(From …)" and the Scripture references stay.
-    for editor in ("R.V.", "[mayest]", "[He who]", "Plat. Phædr", "Ref. to", "See Septuagint"):
+    for editor in ("R.V.", "[mayest]", "[He who]", "Plat. Phædr", "Ref. to", "See Septuagint",
+                   "Note.—The views of the Fathers on Slavery"):
         assert editor not in text, editor
     assert "world [age]" in text and "(From Matt. xxv. 6.)" in text
+    assert "(Isa. lii. 5, LXX. nearly.)" in text and "(1 Sam. x. 21. Septuagint.)" in text
     assert "(2 Cor. i. 22.)" in text and "(Deut. xxix. 5.)" in text
     assert "(Philip. iv. 5.)" in text and "(Rom. vii. 23.)" in text and "(Compare" not in text
     # The spaces lost where footnotes stood are back.
