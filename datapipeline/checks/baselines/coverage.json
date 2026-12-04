@@ -748,16 +748,16 @@
    "body_chars": 2065866,
    "covered_chars": 2065866,
    "pct": 100.0
-  },  "church-fathers/anf09.xml": {
+  },
+  "church-fathers/anf09.xml": {
    "body_chars": 71646,
    "covered_chars": 71598,
    "pct": 99.93
   },
-
   "church-fathers/city-of-god.xml": {
-   "body_chars": 2754840,
+   "body_chars": 2765229,
    "covered_chars": 2754694,
-   "pct": 99.99
+   "pct": 99.62
   },
   "church-fathers/confessions.xml": {
    "body_chars": 597242,
@@ -810,9 +810,9 @@
    "pct": 99.2
   },
   "church-fathers/on-the-holy-trinity.xml": {
-   "body_chars": 2170612,
-   "covered_chars": 2170318,
-   "pct": 99.99
+   "body_chars": 2211805,
+   "covered_chars": 2170350,
+   "pct": 98.13
   },
   "church-fathers/second-century.xml": {
    "body_chars": 2279158,
@@ -825,14 +825,14 @@
    "pct": 97.51
   },
   "church-fathers/third-century-3.xml": {
-   "body_chars": 1285011,
+   "body_chars": 1294333,
    "covered_chars": 1141031,
-   "pct": 88.8
+   "pct": 88.16
   },
   "church-fathers/third-century.xml": {
-   "body_chars": 413417,
+   "body_chars": 416996,
    "covered_chars": 275238,
-   "pct": 66.58
+   "pct": 66.0
   },
   "church-fathers/third-fourth-century.xml": {
    "body_chars": 1734818,
@@ -1852,10 +1852,10 @@
   },
   "125d6898-c285-5a8a-b89b-83b88964db1a": {
    "collection": "church-fathers",
-   "source_file": "apostolic fathers.xml",
-   "body_chars": 65762,
-   "covered_chars": 65762,
-   "pct": 100.0
+   "source_file": "anf09.xml",
+   "body_chars": 71646,
+   "covered_chars": 71598,
+   "pct": 99.93
   },
   "12a82ecc-e4bf-559a-9dba-8d8fbec56ac9": {
    "collection": "medieval",

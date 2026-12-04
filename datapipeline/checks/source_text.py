@@ -36,8 +36,9 @@ from bs4 import BeautifulSoup, Comment, NavigableString, Tag
 
 from checks.language import latin_runs, mostly_foreign
 from ingest import theologians
-from ingest.church_fathers import _NPNF_CARRIED, _REPLACED_WORKS, space_notes
-from ingest.editorial import CHAPTER_TITLE_LINE, CHAPTER_TITLE_WORKS, PLAIN_CALLERS
+from ingest.church_fathers import _NPNF_CARRIED, _REPLACED_WORKS, REPLACING_WORKS, space_notes
+from ingest.editorial import (_LEAD_MAX_CHARS, CHAPTER_TITLE_LINE, CHAPTER_TITLE_WORKS,
+                              PLAIN_CALLERS)
 from ingest.editorial_keep import kept_quotes, quoted_text
 from ingest.stromata_chadwick import BOOK as _CHADWICK_BOOK
 from ingest.stromata_chadwick import SOURCE_FILE as _CHADWICK_FILE
@@ -257,7 +258,8 @@ def excluded_divs(path: str = REMOVALS_PATH) -> frozenset[tuple[str, str]]:
 VOLUME_SCOPE = {"npnf109.xml": ("iv", "v", "vi", "vii", "viii", "ix", "x", "xi", "xii", "xiii",
                                 "xiv", "xv", "xvi", "xvii", "xviii", "xix"),
                 "npnf110.xml": ("iii",),
-                "npnf204.xml": ("vii.ii",), "anf09.xml": ("xii.iv",), "npnf207.xml": ("ii", "iii", "iv"),
+                "npnf204.xml": ("vii.ii",), "anf09.xml": ("xii.iv",),
+                "npnf207.xml": ("ii", "iii", "iv"),
                 "npnf208.xml": ("vii", "viii", "ix"),
                 "npnf210.xml": ("iv.i", "iv.ii", "iv.iii", "iv.iv", "iv.v", "iv.vi", "iv.vii",
                                 "iv.viii", "v"),
@@ -320,10 +322,11 @@ def thml_units(path: str, source_file: str | None = None) -> list[SourceUnit]:
         quotes.setdefault(q.first, []).append(q)
         quotes.setdefault(q.last, []).append(q)
     units: list[SourceUnit] = []
-    # The works whose "Chapter N.—Title" lines the build moves into the chapter label
-    # (`ingest.editorial.CHAPTER_TITLE_WORKS`, the Decision log's "Editors' chapter titles").
-    labelled_titles = [k.split("#", 1)[1] for k in CHAPTER_TITLE_WORKS
-                       if k.split("/", 1)[1].split("#")[0] == source_file and "#" in k]
+    # A replacing work's "Chapter N.—Title" lines, which the build moves into the chapter
+    # label (`ingest.editorial.CHAPTER_TITLE_WORKS`): ANF IX's 1 Clement.
+    labelled_titles = [div for f, div in REPLACING_WORKS if f == source_file
+                       and f"church-fathers/{f}#{div}" in CHAPTER_TITLE_WORKS]
+    past_lead: set[str] = set()   # chapters that have shown a paragraph of real length
 
     def walk(el, div_id: str | None, region: str, in_div: bool) -> None:
         for child in el:
@@ -360,6 +363,7 @@ def thml_units(path: str, source_file: str | None = None) -> list[SourceUnit]:
                         own = "heading"           # a div's own heading lines (5.6b)
                     elif own == "body" and div_id and any(
                             div_id.startswith(w + ".") for w in labelled_titles) \
+                            and div_id not in past_lead \
                             and CHAPTER_TITLE_LINE.match(" ".join(text.split())):
                         own = "heading"           # "Chapter V.—…", carried by the label
                     elif own == "body" and child.get("id") in paragraph_regions:
@@ -375,6 +379,8 @@ def thml_units(path: str, source_file: str | None = None) -> list[SourceUnit]:
                         units.append(SourceUnit(source_file, q.anchor, text[a:b], "body"))
                         text = text[:a] + SEGMENT_BREAK + text[b:]
                     units.append(SourceUnit(source_file, div_id, text, own))
+                    if len(" ".join(text.split())) >= _LEAD_MAX_CHARS:
+                        past_lead.add(div_id)
                     # A note inside the paragraph is its own unit.
                     for note in child.iter("note"):
                         units.append(SourceUnit(source_file, div_id,

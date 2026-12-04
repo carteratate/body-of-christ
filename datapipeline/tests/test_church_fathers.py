@@ -1125,3 +1125,11 @@ def test_first_clement_is_built_complete_from_anf09():
     assert clement.passages[0].content.startswith("The church of God which sojourns at Rome")
     old = build_documents(os.path.join(_SRC, "apostolic fathers.xml"))
     assert not any(d.id == clement.id for d in old)
+
+
+def test_anf01_refuses_to_build_without_the_volume_replacing_its_letter(tmp_path):
+    """Without anf09.xml beside it, ANF I would build without 1 Clement: it refuses."""
+    import shutil
+    shutil.copy(os.path.join(_SRC, "apostolic fathers.xml"), tmp_path)
+    with pytest.raises(FileNotFoundError, match="anf09.xml"):
+        build_documents(str(tmp_path / "apostolic fathers.xml"))

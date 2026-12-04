@@ -14,6 +14,8 @@ Church Fathers and writes:
 - for each passage of ANF I's text, a `moved` redirect to the passage of ANF IX that
   holds its chapter (ANF I's LVIII and LIX to 64 and 65); the redirects are the whole
   explanation for the old IDs, as for On the Incarnation (1.8d);
+- the document facts (`scripts/document_facts_registry.py`), so its translation and card
+  credit are ANF IX's;
 - rule G's removals in ANF IX's text (`ITEM`, removal IDs from `IDS`), and 1.10b's note
   count for the document (`rm-0012`) in step with the new notes;
 
@@ -36,6 +38,7 @@ if DATAPIPELINE not in sys.path:
 import identity  # noqa: E402
 import registry  # noqa: E402
 from ingest import church_fathers, editorial  # noqa: E402
+from scripts import document_facts_registry  # noqa: E402
 from scripts import editorial_removals as er  # noqa: E402
 
 ITEM = "1-clement"
@@ -45,7 +48,7 @@ NEW_KEY = f"{COLLECTION}/anf09.xml#xii.iv"
 OLD_DIV, NEW_DIV = "ii.ii", "xii.iv"
 # ANF I's chapter numbers that are not the letter's.
 RENUMBERED = {58: 64, 59: 65}
-IDS = ((16001, 16099),)
+IDS = ((17001, 17099),)   # outside every block the plan allots (rm-16001 to rm-16999 is 5.3a's)
 NOTE_RULE = "common._p_text_without_notes"
 REASON = ("ANF I's text, which breaks off in chapter 57, was replaced by ANF IX's complete "
           "one: chapter {n} of the letter{renumbered}")
@@ -159,6 +162,8 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     if not args.dry_run:
         registry.write_registry(staged)
+        # The work's translation and card credit follow its new source key.
+        return document_facts_registry.main([])
     return 0
 
 

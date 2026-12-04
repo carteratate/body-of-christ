@@ -1562,6 +1562,11 @@ def build_documents(path: str) -> list[Document]:
 
     if filename in VOLUME_WORKS:
         return _volume_documents(filename, root, parent_map)
+    for (new_file, _), ((old_file, div), _, _) in REPLACING_WORKS.items():
+        if old_file == filename and not os.path.exists(
+                os.path.join(os.path.dirname(path), new_file)):
+            raise FileNotFoundError(f"{filename}#{div} is built from {new_file}, which is "
+                                    "not in the sources")
     replacing = [(div, author, title) for (f, div), (_, author, title)
                  in REPLACING_WORKS.items() if f == filename]
     if replacing:
