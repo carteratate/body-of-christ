@@ -66555,12 +66555,12 @@
   "anchor": null,
   "passage_id": null,
   "reason": "rule-g-editorial",
-  "detail": "Mabillon's and Eales's notes (ThML <note>), called in the passages; only their count is kept, as editor_note_count. Of the edition's 101 notes, the 21 inside the letters' address lines and one inside a verse line leave with them uncounted.",
+  "detail": "Mabillon's and Eales's notes (ThML <note>), called in the passages; only their count is kept, as editor_note_count. Of the edition's 101 notes, the 21 inside the letters' address lines (<h3>) leave with them uncounted.",
   "tombstone": null,
   "church_act": null,
   "span": {
    "rule": "common._p_text_without_notes",
-   "count": 79
+   "count": 80
   },
   "judgment": null,
   "added_by": "5.6b",

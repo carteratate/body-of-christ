@@ -264,6 +264,8 @@ NOT_BODY_PARAGRAPHS = {"teresa-life.xml": {"viii.xli-p58": "apparatus",
                        "teresa-castle2.xml": {"xii-p3": "apparatus"},
                        # "THE END." after the Treatise's last chapter: the printer's.
                        "desales-love.xml": {"xiii.xiii-p17": "apparatus"},
+                       # The printer's colophon after Bernard's last letter.
+                       "bernard-letters.xml": {"lxix-p3": "apparatus", "lxix-p4": "apparatus"},
                        # The Story of a Soul: the editors' opening of the Counsels, their
                        # captions over letters and prayers ("(Written during her retreat
                        # …)", "Written for a Novice"), one bracketed account of the
@@ -387,6 +389,18 @@ _NOTE_CALL = re.compile(r"\[\d+\](?=\u2063)")
 # file reads, as it should read). The Ninth Meditation's subject reads "upon to you"; the
 # same file's contents, from the same edition, prints "open to you".
 TEXT_FIXES = {("desales-devout_life.xml", "iii.xvii-p2"): (("upon to you", "open to you"),),
+              # The editors' remarks Bernard's file prints in brackets inside the text: a
+              # cross-reference, two variant readings, a "[sic]" on the print's misspelling,
+              # a gloss and a note on Proverbs, whose reference stays as the edition
+              # prints its others. The translator's supplied words in brackets stay.
+              ("bernard-letters.xml", "v-p10"): (("), [see below, No. 9],", "),"),),
+              ("bernard-letters.xml", "viii-p3"): ((" [otherwise, for us]", ""),),
+              ("bernard-letters.xml", "xlviii-p3"): (("suprised [sic]", "surprised"),),
+              ("bernard-letters.xml", "liv-p3"): ((" [i.e., the deprivation of pleasure]", ""),),
+              ("bernard-letters.xml", "lxiii.ii.viii-p3"): ((
+                  "sayings. [Prov. xxv. 2. But the sense of the text is the reverse of this.]",
+                  "sayings (Prov. xxv. 2)."),),
+              ("bernard-letters.xml", "lxviii-p3"): ((" [ ventre : otherwise de vulva]", ""),),
               # Letter V to Céline is dated 12 March 1889 (Carmel of Lisieux, LT 85); the
               # file prints 1899, two years after her death.
               ("therese-autobio.xml", "xxii.v-p1"): (("March 12, 1899.", "March 12, 1889."),),
@@ -2087,6 +2101,10 @@ _BERNARD_SENDERS = {"xxxvii": "Hildebert of Lavardin"}
 _BERNARD_HEAD_FIXES = {"To Ardutio (or Ardutius, Bishop Elect of Geneva":
                        "To Ardutio (or Ardutius), Bishop Elect of Geneva"}
 _BERNARD_TREATISE = "lxiii"
+# Letter XV prints its address again as its first paragraph, with a note: that paragraph
+# is the heading, in place of the `<h3>` line, so its note is read and counted.
+_BERNARD_ADDRESS_PARAGRAPHS = {"xviii": "xviii-p2"}
+_BERNARD_ADDRESS_CLASS = "bernard-address"
 
 
 def _bernard_heads(div) -> list[str]:
@@ -2103,16 +2121,22 @@ def _bernard_heads(div) -> list[str]:
 
 
 def _bernard_letter(div, number: str) -> tuple[str, tuple]:
-    """A letter's label and its two heading lines, the number read from its place."""
+    """A letter's label, the heading lines that lead it and the heading paragraphs it
+    prints, the number read from its place."""
     first, *rest = _bernard_heads(div)
     first = _BERNARD_NUMBER.sub(f"LETTER {number}", first)
     address = rest[0].rstrip(".,") if rest else None
     full = f"Letter {number}. {address}" if address else f"Letter {number}"
     label = _clip(full)
-    lead = ((first, 1),) + (((rest[0], 1, headings.repeats_label(address, label)
+    repeats = bool(rest) and (headings.repeats_label(address, label)
                               or headings.normalized(label).endswith(
-                                  headings.normalized(address))),) if rest else ())
-    return label, lead
+                                  headings.normalized(address)))
+    own = _BERNARD_ADDRESS_PARAGRAPHS.get(div.get("id"))
+    if own:
+        next(p for p in div if p.get("id") == own).set("class", _BERNARD_ADDRESS_CLASS)
+        return label, ((first, 1),), ((own, 1, repeats),)
+    lead = ((first, 1),) + (((rest[0], 1, repeats),) if rest else ())
+    return label, lead, ()
 
 
 def _bernard_chapters(root):
@@ -2125,17 +2149,18 @@ def _bernard_chapters(root):
         if div.get("id") == _BERNARD_TREATISE:
             letter = next(d for d in div if d.tag == "div2" and _bernard_heads(d)
                           and _bernard_heads(d)[0].startswith("LETTER"))
-            label, lead = _bernard_letter(letter, number)
-            out.append((None, letter, ChapterPlan(label=label, lead=lead)))
+            label, lead, own = _bernard_letter(letter, number)
+            out.append((None, letter, ChapterPlan(label=label, lead=lead, headings=own)))
             for chapter in (d for d in letter if isinstance(d.tag, str) and d.tag == "div3"):
                 head = _bernard_heads(chapter)[0]
                 out.append((f"Letter {number}", chapter, ChapterPlan(
                     label=_title(head), lead=((head, 1, True),))))
             continue
-        label, lead = _bernard_letter(div, number)
+        label, lead, own = _bernard_letter(div, number)
         sender = _BERNARD_SENDERS.get(div.get("id"))
         out.append((None, div, ChapterPlan(
-            label=label, lead=lead, meta={"passage_author": sender} if sender else None)))
+            label=label, lead=lead, headings=own,
+            meta={"passage_author": sender} if sender else None)))
     return out
 
 
@@ -2189,7 +2214,8 @@ WORKS: tuple[ThmlWork, ...] = (
     # The two Gutenberg texts (`ingest.gutenberg_text`); neither names its translator.
     ThmlWork(file="bernard-letters.xml", url="https://ccel.org/ccel/b/bernard/letters.xml",
              title="Some Letters of Saint Bernard", author="Bernard of Clairvaux", year=1153,
-             translation=EALES_1904, chapters=_bernard_chapters, genre="letter"),
+             translation=EALES_1904, chapters=_bernard_chapters, genre="letter",
+             title_classes=frozenset({_BERNARD_ADDRESS_CLASS})),
     ThmlWork(file="pg72411.txt", url="https://www.gutenberg.org/cache/epub/72411/pg72411.txt",
              title="The Glories of Mary", author="Alphonsus Liguori", year=1750,
              translation=ANONYMOUS_1852, chapters=_glories_chapters, genre="treatise",

@@ -1311,9 +1311,22 @@ def test_bernard_is_his_sixty_six_letters_under_their_printed_lines():
     text = _text(doc)
     for gone in ("NOTE TO THE FOLLOWING TREATISE", "ranked by Horst among the Treatises",
                  "He explains and refutes the dogmas of Abaelard",     # an editors' summary
-                 "De Discretione Obedientiæ", "Heroid."):               # notes
+                 "De Discretione Obedientiæ", "Heroid.",                # notes
+                 "[see below", "[sic]", "[otherwise, for us]", "[i.e., the deprivation",
+                 "reverse of this", "de vulva",                         # editors' brackets
+                 "BALLANTYNE"):                                         # the colophon
         assert gone not in text
-    assert sum(p.metadata.get("editor_note_count", 0) for p in doc.passages) == 79
+    assert "[by men]" in text                     # the translator's supplied words stay
+    assert "God is glorified by our investigating His sayings (Prov. xxv. 2)." in text
+    assert sum(p.metadata.get("editor_note_count", 0) for p in doc.passages) == 80
+    # Letter XV prints its address again as its first paragraph, with a note: that
+    # paragraph is its heading, and the note is counted; the verse note in XVIII too.
+    xv = next(p for p in doc.passages if p.chapter_label.startswith("Letter XV."))
+    assert _heads(xv) == [("LETTER XV (circa A.D. 1129)", 1, False),
+                          ("To Alvisus, Abbot of Anchin.", 1, True)]
+    assert xv.metadata["editor_note_count"] == 1
+    xviii = next(p for p in doc.passages if p.chapter_label.startswith("Letter XVIII."))
+    assert xviii.metadata["editor_note_count"] == 1
     assert (doc.year, doc.translation) == (1153, T.EALES_1904)
 
 
