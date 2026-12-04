@@ -230,6 +230,15 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
     "edition.": (
         overview("Fragments left at his death in 1662, in the order and numbering of Léon "
                  "Brunschvicg's edition."),),
+    # 5.6b's Life and Doctrine of Saint Catherine of Genoa (`ingest.theologians.GENOA_NOTE`).
+    "The Life was compiled after her death from the memoirs of her confessor Cattaneo "
+    "Marabotto and her disciple Ettore Vernazza; the Treatise on Purgatory gathers her own "
+    "teaching as they recorded it; the Spiritual Dialogue was written in the 1540s by "
+    "Ettore's daughter Battista Vernazza.": (
+        overview("The Life was compiled after her death from the memoirs of her confessor "
+                 "and a disciple; the Treatise on Purgatory gathers her own teaching as they "
+                 "recorded it; the Spiritual Dialogue was written in the 1540s by another "
+                 "hand."),),
     # 5.6b's Abandonment (`ingest.theologians.ABANDONMENT_NOTE`).
     "In Henri Ramière's revised edition, which arranged the treatise into books and "
     "chapters and gave them their titles.": (
@@ -462,6 +471,8 @@ _TRANSLATIONS = {
     # The Glories of Mary's and Brother Lawrence's translations name no translator (R6).
     "Anonymous translation (Dunigan, 1852)": "Anonymous translation (Dunigan, 1852)",
     "Anonymous translation (Revell, about 1895)": "Anonymous translation (Revell, about 1895)",
+    "Anonymous translation (Christian Press Association, 1907)":
+        "Anonymous translation (Christian Press Association, 1907)",
     # The Catena Aurea's Oxford translation names no single translator (5.6b; R6).
     "Oxford translation, edited by John Henry Newman (1842)":
         "Oxford translation, edited by John Henry Newman (1842)",

@@ -31,7 +31,7 @@ from xml.etree.ElementTree import Element      # builds an element, parses nothi
 import defusedxml.ElementTree as ET
 
 import headings
-from model import Document
+from model import Document, Work
 from normalize.caps import smart_title_case
 from identity import PIECE_MARK
 from ingest import catena, gutenberg_text
@@ -79,6 +79,11 @@ ABANDONMENT_NOTE = ("In Henri Ramière's revised edition, which arranged the tre
                     "into books and chapters and gave them their titles.")
 MCMAHON_1884 = "Ella McMahon (1884)"
 MCMAHON_1887 = "Ella McMahon (1887)"
+ANONYMOUS_1907 = "Anonymous translation (Christian Press Association, 1907)"
+GENOA_NOTE = ("The Life was compiled after her death from the memoirs of her confessor Cattaneo "
+              "Marabotto and her disciple Ettore Vernazza; the Treatise on Purgatory gathers "
+              "her own teaching as they recorded it; the Spiritual Dialogue was written in the "
+              "1540s by Ettore's daughter Battista Vernazza.")
 LIFE_NOTE = ("Teresa's chapter headings, left out of the original translation, follow "
              "Benedict Zimmerman's 1904 edition.")
 
@@ -254,7 +259,14 @@ HEADING_DIVS = {"teresa-life.xml": frozenset({"v"}),
 # Single paragraphs by id: in the Life, Báñez's signed note on the manuscript after
 # Teresa's last line (ch. xl) and the transcriber's page marker "{p. 479}" (Relation XI);
 # in the Castle, the printers' colophon.
-NOT_BODY_PARAGRAPHS = {"teresa-life.xml": {"viii.xli-p58": "apparatus",
+NOT_BODY_PARAGRAPHS = {
+                       # The editor's argument of the Spiritual Dialogue's three parts, set
+                       # over it in the third person ("In the first part St. Catherine
+                       # relates …").
+                       "catherine_g-life.xml": {"v-p1": "apparatus", "v-p2": "apparatus",
+                                                "v-p3": "apparatus",
+                                                "vi.xvii-p11": "apparatus"},   # "THE END"
+                       "teresa-life.xml": {"viii.xli-p58": "apparatus",
                                            "ix.xi-p12": "apparatus"},
                        # The printers' colophon after the Castle's last "Amen" ("HERE ENDS
                        # THE INTERIOR CASTLE … PRINTED BY THE BENEDICTINES OF STANBROOK").
@@ -2065,6 +2077,69 @@ def _everlasting_chapters(root):
             _everlasting_titled(root, "vii", "Appendix II")]
     return out
 
+# --------------------------------------------------------------------------- Catherine of Genoa
+
+# Life and Doctrine of Saint Catherine of Genoa ("translated from the Italian", Christian
+# Press Association, New York, 1907): the Life (iv), the Spiritual Dialogue in three parts
+# (v) and the Treatise on Purgatory (vi), each a work (D6) credited as modern scholarship
+# holds (R1 addendum, 4 Dec 2026): the Life to Cattaneo Marabotto and Ettore Vernazza, from
+# whose memoirs it was compiled; the Dialogue to Battista Vernazza, who wrote it in the
+# 1540s; the Treatise to Catherine, her teaching as they recorded it. Each chapter's
+# "CHAPTER I" line leads it and its printed rubric is marked level 1; a part's title line
+# leads its first chapter, and the Treatise's argument under its title is marked level 2.
+# Left out: the title page (ii), the American editor's introduction (iii), the editor's
+# argument over the Dialogue (`NOT_BODY_PARAGRAPHS`), the notes (rule G; Scripture
+# references, kept as footnotes) and CCEL's indexes.
+_GENOA_RUBRIC = "ChapterSummary"
+_GENOA_WORKS = (("iv", "Life", "Cattaneo Marabotto and Ettore Vernazza"),
+                ("v", "Spiritual Dialogue", "Battista Vernazza"),
+                ("vi", "Treatise on Purgatory", "Catherine of Genoa"))
+
+
+def _genoa_heads(div) -> list[str]:
+    return [_text(h) for h in div if h.tag in _HEAD_TAGS and _text(h)]
+
+
+def _genoa_rubrics(div) -> list:
+    return [p for p in div if p.tag == "p" and p.get("class") == _GENOA_RUBRIC and _text(p)]
+
+
+def _genoa_chapters(root):
+    out = []
+    for key, name, _ in _GENOA_WORKS:
+        work = _div(root, key)
+        # The part's title line, and the Treatise's argument under it (level 2), lead its
+        # first chapter.
+        pending = [(h, 1) for h in _genoa_heads(work)] + [(_text(p), 2)
+                                                          for p in _genoa_rubrics(work)]
+        groups = _div2s(work)
+        for n, group in enumerate(groups):
+            chapters = [d for d in group if isinstance(d.tag, str) and d.tag == "div3"]
+            book = name
+            if chapters:                          # a part of the Dialogue
+                # Named by its place: the file heads the second "SPIRITUAL DIALOGUES PART
+                # SECOND".
+                part = ("First Part", "Second Part", "Third Part")[n]
+                book = f"{name} · {part}"
+                pending += [(h, 1) for h in _genoa_heads(group)]
+                pending += [(_text(p), 2) for p in _genoa_rubrics(group)]
+            for chapter in chapters or [group]:
+                number = _genoa_heads(chapter)[0]
+                rubric = (_genoa_rubrics(chapter) or [None])[0]
+                full = f"{_title(number)}. {_text(rubric).rstrip('. ')}" \
+                    if rubric is not None else _title(number)
+                label = _clip(full)
+                own = []
+                if rubric is not None:
+                    own.append((rubric.get("id"), 1,
+                                headings.normalized(label).endswith(
+                                    headings.normalized(_text(rubric)))))
+                out.append((book, chapter, ChapterPlan(
+                    label=label, lead=tuple(pending) + ((number, 1),),
+                    headings=tuple(own), work_key=key)))
+                pending = []
+    return out
+
 WORKS: tuple[ThmlWork, ...] = (
     ThmlWork(file="teresa-castle2.xml", url="https://ccel.org/ccel/t/teresa/castle2.xml",
              title="The Interior Castle", author="Teresa of Avila", year=1577,
@@ -2103,6 +2178,10 @@ WORKS: tuple[ThmlWork, ...] = (
              translation="J. F. X. O'Conor (1900)", chapters=_autobiography_chapters,
              genre="other", notes=IGNATIUS_NOTE),
     # The two Gutenberg texts (`ingest.gutenberg_text`); neither names its translator.
+    ThmlWork(file="catherine_g-life.xml", url="https://ccel.org/ccel/c/catherine_g/life.xml",
+             title="Life and Doctrine of Saint Catherine of Genoa", author="Catherine of Genoa",
+             year=1551, translation=ANONYMOUS_1907, chapters=_genoa_chapters, genre="other",
+             title_classes=frozenset({_GENOA_RUBRIC}), notes=GENOA_NOTE),
     ThmlWork(file="pg72411.txt", url="https://www.gutenberg.org/cache/epub/72411/pg72411.txt",
              title="The Glories of Mary", author="Alphonsus Liguori", year=1750,
              translation=ANONYMOUS_1852, chapters=_glories_chapters, genre="treatise",
@@ -2193,6 +2272,26 @@ WORKS: tuple[ThmlWork, ...] = (
 )
 
 
+def _works(chapters, work: ThmlWork) -> list[Work] | None:
+    """The works (D6) a plan's chapters belong to, in order, each titled by `_WORK_TITLES`
+    or its first chapter's label and credited to the document's author unless
+    `_WORK_AUTHORS` names another. None where no chapter has one."""
+    out: dict[str, Work] = {}
+    for _, _, plan in chapters:
+        key = getattr(plan, "work_key", None)
+        if key and key not in out:
+            out[key] = Work(work_key=key, ordinal=len(out) + 1,
+                            title=_WORK_TITLES.get((work.file, key), plan.label),
+                            author=_WORK_AUTHORS.get((work.file, key), work.author))
+    return list(out.values()) or None
+
+
+# Works by another writer inside a document, and works titled other than their first
+# chapter, by (file, work key): the three parts of Catherine of Genoa's Life and Doctrine.
+_WORK_AUTHORS = {("catherine_g-life.xml", key): who for key, _, who in _GENOA_WORKS}
+_WORK_TITLES = {("catherine_g-life.xml", key): name for key, name, _ in _GENOA_WORKS}
+
+
 def build_work(work: ThmlWork) -> Document:
     path = os.path.join(_SRC, work.file)
     root = (gutenberg_text.read_root(path, work.note_style) if work.ebook
@@ -2210,7 +2309,7 @@ def build_work(work: ThmlWork) -> Document:
     doc = make_doc(collection=COLLECTION, filename=f"../{SOURCE_DIR}/{work.file}",
                    author=work.author, title=work.title,
                    chapters=chapters, source_key=work.source_key,
-                   year=work.year, editor=editor,
+                   year=work.year, editor=editor, works=_works(chapters, work),
                    vulgate_references=bool(work.ebook) or work.file in _EDITION_REFERENCES,
                    extra_meta={"source_url": work.url,
                                **({"gutenberg_ebook": work.ebook} if work.ebook else {})})
