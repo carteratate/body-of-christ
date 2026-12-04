@@ -31,7 +31,7 @@ from xml.etree.ElementTree import Element      # builds an element, parses nothi
 import defusedxml.ElementTree as ET
 
 import headings
-from model import Document
+from model import Document, Work
 from normalize.caps import smart_title_case
 from identity import PIECE_MARK
 from ingest import catena, gutenberg_text
@@ -391,11 +391,13 @@ _NOTE_CALL = re.compile(r"\[\d+\](?=\u2063)")
 TEXT_FIXES = {("desales-devout_life.xml", "iii.xvii-p2"): (("upon to you", "open to you"),),
               # The editors' remarks Bernard's file prints in brackets or parentheses inside
               # the text: a cross-reference, three variant readings, a "[sic]" on the
-              # print's misspelling and a gloss (the remark on Proverbs in Letter LX is
+              # print's misspelling, a gloss and an alternative rendering (the remark on
+              # Proverbs in Letter LX is
               # made a note, `_BERNARD_BRACKET_NOTES`). The translator's supplied words in
               # brackets stay.
               ("bernard-letters.xml", "v-p10"): (("), [see below, No. 9],", "),"),),
               ("bernard-letters.xml", "viii-p3"): ((" [otherwise, for us]", ""),),
+              ("bernard-letters.xml", "xxvii-p20"): ((" [restrain]", ""),),
               ("bernard-letters.xml", "xlviii-p15"): ((
                   " (colloquia: otherwise counsels, consilia )", ""),),
               ("bernard-letters.xml", "xlviii-p3"): (("suprised [sic]", "surprised"),),
@@ -1508,7 +1510,7 @@ def _cloud_chapters(root):
 # Hilton's 1901 printing cites a whole chapter in Arabic numerals and "St" without its stop
 # ("1 Cor. 13.", "St Matt. 5."), which `scripture_reference(vulgate=True)` reads.
 # The Pensées' notes cite "Ps. 119. 36." and "Matthew, 7:7," (scripture_notes).
-_EDITION_REFERENCES = frozenset({"hilton-ladder.xml", "hilton-treatise.xml",
+_EDITION_REFERENCES = frozenset({"bernard-letters.xml", "hilton-ladder.xml", "hilton-treatise.xml",
                                  "pascal-pensees.xml"})
 _SCALE_HEAD = re.compile(r"^(CHAPTER|SECTION) ([IVXL]+)\b:?\s*(.*)$")
 
@@ -2088,15 +2090,15 @@ def _everlasting_chapters(root):
 # under the two lines the edition prints over it, marked level 1: the number and date
 # ("LETTER II (A.D. 1126)") and the address ("To the Monk Adam"). Letter LX, the treatise
 # against Abaelard's errors, is its greeting and nine chapters, each under its "CHAPTER I"
-# line; the editors' summary under each chapter goes (`NOT_BODY_CLASSES`). Letter XXXIV is
-# Hildebert of Lavardin's to Bernard and is credited to him (`passage_author`). Left out:
-# the title page (i), Eales's address to the reader (ii), the contents (iii), the note
+# line; the editors' summary under each chapter goes (`NOT_BODY_CLASSES`). Each letter is
+# a work (D6), as the Fathers' letters are; Letter XXXIV is Hildebert of Lavardin's to
+# Bernard, and its work is credited to him. Left out: the title page (i), Gasquet's
+# address to the reader (ii), the contents (iii), the note
 # before the treatise (lxiii.i), the editors' notes (rule G; those inside the address
 # lines leave with them uncounted) and CCEL's indexes. The file prints Letter LXV's number
 # as "XLV"; its place reads.
 _BERNARD_LETTER = re.compile(r"^Letter\s+([IVXL]+)\b")
 _BERNARD_NUMBER = re.compile(r"^LETTER [IVXL]+")
-_BERNARD_SENDERS = {"xxxvii": "Hildebert of Lavardin"}
 # The file's address line for Letter IX leaves its bracket open.
 _BERNARD_HEAD_FIXES = {"To Ardutio (or Ardutius, Bishop Elect of Geneva":
                        "To Ardutio (or Ardutius), Bishop Elect of Geneva"}
@@ -2179,29 +2181,36 @@ def _bernard_chapters(root):
             letter = next(d for d in div if d.tag == "div2" and _bernard_heads(d)
                           and _bernard_heads(d)[0].startswith("LETTER"))
             label, lead, own = _bernard_letter(letter, number)
-            out.append((None, letter, ChapterPlan(label=label, lead=lead, headings=own)))
+            key = letter.get("id")
+            out.append((None, letter, ChapterPlan(label=label, lead=lead, headings=own,
+                                                  work_key=key)))
             for chapter in (d for d in letter if isinstance(d.tag, str) and d.tag == "div3"):
                 head = _bernard_heads(chapter)[0]
                 out.append((f"Letter {number}", chapter, ChapterPlan(
-                    label=_title(head), lead=((head, 1, True),))))
+                    label=_title(head), lead=((head, 1, True),), work_key=key)))
             continue
         label, lead, own = _bernard_letter(div, number)
-        sender = _BERNARD_SENDERS.get(div.get("id"))
-        out.append((None, div, ChapterPlan(
-            label=label, lead=lead, headings=own,
-            meta={"passage_author": sender} if sender else None)))
+        out.append((None, div, ChapterPlan(label=label, lead=lead, headings=own,
+                                           work_key=div.get("id"))))
     return out
 
 
-def _passage_authors(doc: Document) -> Document:
-    """A passage whose plan names another writer (`ChapterPlan.meta`'s `passage_author`,
-    a letter to the author in his letters) is credited to him (2.2a)."""
-    for p in doc.passages:
-        if p.metadata and "passage_author" in p.metadata:
-            meta = dict(p.metadata)
-            p.passage_author = meta.pop("passage_author")
-            p.metadata = meta
-    return doc
+def _works(chapters, work: ThmlWork) -> list[Work] | None:
+    """The works (D6) a plan's chapters belong to, in order, each titled by its first
+    chapter's label and credited to the document's author unless `_WORK_AUTHORS` names
+    another (a letter to the author in his letters). None where no chapter has one."""
+    out: dict[str, Work] = {}
+    for _, _, plan in chapters:
+        key = getattr(plan, "work_key", None)
+        if key and key not in out:
+            out[key] = Work(work_key=key, ordinal=len(out) + 1, title=plan.label,
+                            author=_WORK_AUTHORS.get((work.file, key), work.author))
+    return list(out.values()) or None
+
+
+# Works by another writer inside a document, by (file, work key): Hildebert of Lavardin's
+# letter to Bernard (Letter XXXIV; R1 addendum, 3 Dec 2026).
+_WORK_AUTHORS = {("bernard-letters.xml", "xxxvii"): "Hildebert of Lavardin"}
 
 WORKS: tuple[ThmlWork, ...] = (
     ThmlWork(file="teresa-castle2.xml", url="https://ccel.org/ccel/t/teresa/castle2.xml",
@@ -2352,7 +2361,7 @@ def build_work(work: ThmlWork) -> Document:
     doc = make_doc(collection=COLLECTION, filename=f"../{SOURCE_DIR}/{work.file}",
                    author=work.author, title=work.title,
                    chapters=chapters, source_key=work.source_key,
-                   year=work.year, editor=editor,
+                   year=work.year, editor=editor, works=_works(chapters, work),
                    vulgate_references=bool(work.ebook) or work.file in _EDITION_REFERENCES,
                    extra_meta={"source_url": work.url,
                                **({"gutenberg_ebook": work.ebook} if work.ebook else {})})
@@ -2360,7 +2369,7 @@ def build_work(work: ThmlWork) -> Document:
         raise ValueError(f"{work.file}: no passages")
     doc.translation = work.translation
     doc.notes = work.notes
-    return _catena_finish(doc) if work.file in catena.FILES else _passage_authors(doc)
+    return _catena_finish(doc) if work.file in catena.FILES else doc
 
 
 def genre(source_key: str) -> str | None:

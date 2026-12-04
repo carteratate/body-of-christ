@@ -1313,7 +1313,7 @@ def test_bernard_is_his_sixty_six_letters_under_their_printed_lines():
                  "He explains and refutes the dogmas of Abaelard",     # an editors' summary
                  "De Discretione Obedientiæ", "Heroid.",                # notes
                  "[see below", "[sic]", "[otherwise, for us]", "[i.e., the deprivation",
-                 "reverse of this", "de vulva", "colloquia",            # editors' remarks
+                 "reverse of this", "de vulva", "colloquia", "[restrain]",  # editors' remarks
                  "BALLANTYNE"):                                         # the colophon
         assert gone not in text
     assert "[by men]" in text                     # the translator's supplied words stay
@@ -1343,9 +1343,17 @@ def test_bernards_treatise_against_abaelard_is_letter_lx_in_chapters():
     assert _heads(second) == [("CHAPTER II", 1, True)]
 
 
-def test_hildeberts_letter_is_credited_to_him():
-    authors = {(p.chapter_label.split(".")[0], p.passage_author) for p in _bernard().passages
-               if p.passage_author}
-    assert authors == {("Letter XXXIV", "Hildebert of Lavardin")}
-    assert not any("passage_author" in (p.metadata or {}) for p in _bernard().passages)
-
+def test_each_bernard_letter_is_a_work_and_hildeberts_is_his():
+    doc = _bernard()
+    assert len(doc.works) == 66
+    assert [w.author for w in doc.works if w.author != "Bernard of Clairvaux"] == [
+        "Hildebert of Lavardin"]
+    hildebert = next(w for w in doc.works if w.author == "Hildebert of Lavardin")
+    assert hildebert.title.startswith("Letter XXXIV.")
+    # The treatise's chapters belong to Letter LX's work; no passage is a quotation.
+    assert {p.work_key for p in doc.passages if p.chapter_label.startswith("Letter LX ·")} \
+        == {"lxiii.ii"}
+    assert not any(p.passage_author for p in doc.passages)
+    # The edition's reference forms are read in its notes (S. Luke xxi. 2–4).
+    assert "S. Luke xxi. 2–4." in [f["text"] for p in doc.passages
+                                   for f in p.metadata.get("footnotes") or []]
