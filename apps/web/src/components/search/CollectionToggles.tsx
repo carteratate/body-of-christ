@@ -1,11 +1,20 @@
 "use client";
 
 import { useRef, useState, type CSSProperties } from "react";
-import { SCOPED_COLLECTIONS, scopeOptions } from "@/lib/collection-scopes";
+import { ISSUER_HEADINGS, SCOPED_COLLECTIONS, scopeOptions } from "@/lib/collection-scopes";
 import { COLLECTIONS, hexToRgb } from "@/lib/collections";
 import type { ScopeExclusions, SearchDraftEvent } from "@/lib/search-draft";
 import { GenreFilter } from "./GenreFilter";
 import styles from "./CollectionToggles.module.css";
+
+// What a collection's caret filters by, for its accessible name: "work" (Catechism),
+// "kind" (Roman Curia), "kind and pope" (Papal documents).
+function filterNoun(collection: string): string {
+  const facets = SCOPED_COLLECTIONS[collection] ?? [];
+  if (facets.includes("documents")) return "work";
+  if (!facets.includes("issuers")) return "kind";
+  return `kind and ${(ISSUER_HEADINGS[collection]?.heading ?? "Pope").toLowerCase()}`;
+}
 
 type ScopeEvent = Extract<SearchDraftEvent, { readonly collection: string }>;
 
@@ -41,10 +50,7 @@ export function CollectionToggles({
   if (scopesLocked && scopeOpen !== null) setScopeOpen(null);
 
   return (
-    <div className="flex flex-wrap items-center gap-1.5">
-      <span className="text-[10px] font-medium uppercase tracking-widest text-brand-muted">
-        Sources:
-      </span>
+    <div className="flex flex-wrap items-center gap-1.5 max-md:justify-center">
 
       {COLLECTIONS.map((col) => {
         const isActive = activeCollections.includes(col.key);
@@ -95,8 +101,7 @@ export function CollectionToggles({
                 }}
                 aria-haspopup="dialog"
                 aria-expanded={open}
-                aria-label={`Filter ${col.label} by ${
-                  (SCOPED_COLLECTIONS[col.key] ?? []).includes("documents") ? "work" : "kind and pope"}`}
+                aria-label={`Filter ${col.label} by ${filterNoun(col.key)}`}
                 aria-hidden={!isActive}
                 disabled={scopesLocked}
                 tabIndex={isActive ? 0 : -1}

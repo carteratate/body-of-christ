@@ -11,15 +11,23 @@ reach live at the Phase 4 apply (D7).
 The rules, from the spec and Carter's answers of 13 Nov 2026 (Decision log "Source
 credits for document facts (2.3)"):
 
-- `genre`: a papal document's `metadata["genre"]` (1.3b, `papal_genres.csv`); `catechism`
+- `genre`: a papal document's `metadata["genre"]` (1.3b, `papal_genres.csv`), and a
+  Church law document's where its adapter sets one (Universi Dominici Gregis and Normas
+  Nonnullas, 5.4); `catechism`
   and `code` for the Catechism and the Code, `compendium` for the Compendium (5.5); a Church Fathers work's from
-  `FATHERS_GENRES` (3.2); a 5.6c scanned work's from its adapter's `metadata["genre"]`;
+  `FATHERS_GENRES` (3.2); a 5.6b theologian's from its `ingest.theologians.WORKS` entry;
+  a 5.6c scanned work's from its adapter's `metadata["genre"]`; a Roman Curia
+  document's `metadata["genre"]`, the page's own kind in D5's Curia values (5.3a);
   otherwise none.
 - `form`: how the papal chancery issued a papal document, `bull` or `brief`, from its
   `metadata["form"]` (1.3b, `papal_genres.csv`; issue #330); none where none is recorded,
   and for every other document.
-- `issuer`, `issuer_label` (D11): the pope from `metadata["pope"]`; the council a council
-  document comes from; the Holy See for the Catechism and the Code; otherwise none.
+- `issuer`, `issuer_label` (D11): the pope from `metadata["pope"]`, for a papal document
+  and for a pope's law in Church law (5.4); the council a council document comes from;
+  the Holy See for the Catechism and the Code; for a Roman Curia document, its office's slug
+  (`ddf`; `ccdds`, the worship congregation, 5.3b) under the office's name as the page
+  prints it (`metadata["issuer"]`, `metadata["issuer_label"]`, 5.3a; Carter, 26 Nov 2026);
+  otherwise none.
 - `year`, `date_display`: the adapter's, with the corrections below, and the Church
   Fathers' from Quasten's Patrology (`FATHERS_DATES`, 3.2).
 - `source_credit`: the rights row's `credit_line`, exactly (0.2). A document that also
@@ -33,8 +41,9 @@ credits for document facts (2.3)"):
 - `notes`: the adapter's (an extract's omitted paragraphs, 1.3d; the Code's held canons;
   3.3's omitted Latin), or 3.2's (`attributions.DOCUMENTS`). A document given both fails.
 - `attribution_note`: 3.2's (`attributions.DOCUMENTS`).
-- `superseded_by`, `superseded_note`: no rule sets them yet; a value already in the
-  registry is kept (5.4).
+- `superseded_by`, `superseded_note`: no rule sets them; a value already in the
+  registry is kept. 5.4's history documents carry theirs
+  (`scripts/universal_law_registry.py`).
 """
 from __future__ import annotations
 
@@ -43,6 +52,7 @@ import re
 import attributions
 import card_notes
 import identity
+from ingest import theologians
 from model import Document
 
 # The papal collection under its key since 5.1b.3, and the old keys it replaces.
@@ -148,13 +158,50 @@ FATHERS_DATES = {
     _CF + "on-the-holy-trinity/v.vii": (401, "c. 401", "III (Spanish), Augustine"),
     _CF + "on-the-holy-trinity/v.viii": (415, "415", "III (Spanish), Augustine"),
     _CF + "on-the-holy-trinity/v.ix": (424, "424 to 425", "III (Spanish), Augustine"),
+    # 5.6a: Basil (Spanish vol. II, English vol. III). The letters, written from his
+    # retreat to his death, have no one date there.
+    _CF + "npnf208/vii": (375, "c. 375", "II (Spanish), Basil, p. 231"),
+    _CF + "npnf208/viii": (None, "before 370", "II (Spanish), Basil, pp. 238-239"),
+    # Cyril's lectures: "347 or 348" (Quasten); Gregory's orations and letters span his
+    # life, with no one date.
+    _CF + "npnf207/ii": (347, "347 or 348", "II (Spanish), Cyril of Jerusalem, p. 404"),
+    # 5.6a: Ambrose (Spanish vol. III, ed. Di Berardino). De officiis has no settled date
+    # (Baronius 377, the Maurists 391); the letters span his episcopate.
+    _CF + "npnf210/iv.i": (None, "between 377 and 391", "III (Spanish), Ambrose, p. 192"),
+    _CF + "npnf210/iv.ii": (381, "381", "III (Spanish), Ambrose, p. 197"),
+    _CF + "npnf210/iv.iii": (378, "378", "III (Spanish), Ambrose, p. 202"),
+    _CF + "npnf210/iv.iv": (377, "377 to 380", "III (Spanish), Ambrose, p. 196"),
+    _CF + "npnf210/iv.v": (390, "c. 390", "III (Spanish), Ambrose, p. 199"),
+    _CF + "npnf210/iv.vi": (384, "384 to 394", "III (Spanish), Ambrose, p. 201"),
+    _CF + "npnf210/iv.vii": (377, "377", "III (Spanish), Ambrose, p. 193"),
+    _CF + "npnf210/iv.viii": (377, "377 to 378", "III (Spanish), Ambrose, p. 194"),
+    # 5.6a: Chrysostom, NPNF1-09 (Spanish vol. II). Quasten dates neither the letters to
+    # Theodore (only "while he was still an anchorite") nor the single homilies.
+    _CF + "npnf109/iv": (381, "between 381 and 386",
+                         "II (Spanish), John Chrysostom, p. 511"),
+    _CF + "npnf109/vi": (380, "c. 380", "II (Spanish), John Chrysostom, p. 516"),
+    _CF + "npnf109/ix": (388, "c. 388", "II (Spanish), John Chrysostom, p. 502"),
+    _CF + "npnf109/xv": (399, "399", "II (Spanish), John Chrysostom, p. 509"),
+    _CF + "npnf109/xvi": (405, "405 or 406", "II (Spanish), John Chrysostom, p. 520"),
+    _CF + "npnf109/xvii": (404, "404 to 407", "II (Spanish), John Chrysostom, p. 522"),
+    _CF + "npnf109/xviii": (404, "404 to 406", "II (Spanish), John Chrysostom, p. 522"),
+    _CF + "npnf109/xix": (387, "387", "II (Spanish), John Chrysostom, p. 508"),
+    # NPNF1-10: "con toda probabilidad el año 390", at Antioch.
+    _CF + "npnf110/iii": (390, "c. 390", "II (Spanish), John Chrysostom, p. 485"),
 }
 # Works inside a container, by (work_id, work_key), as FATHERS_DATES.
 FATHERS_WORK_DATES = {
+    # 5.6a: Ambrose's Sermon against Auxentius, among his letters: Palm Sunday 386.
+    (_CF + "npnf210/v", "v.vii"): (386, "386", "III (Spanish), Ambrose, p. 204"),
     (_CF + "third-century-2/iii.iv", "iii.iv.ii.i"): (200, "c. 200", "II, Hippolytus"),
     (_CF + "third-century-2/iii.iv", "iii.iv.i.x"): (204, "c. 204", "II, Hippolytus"),
     (_CF + "third-century-2/v.iii", "v.iii.iii"): (None, "late 2nd century",
                                                    "II, The Muratorian Fragment"),
+    # 5.6a: the Mystagogical Lectures carry no date of the prebaptismal ones: Quasten
+    # dates only those (347 or 348), and some give these to Cyril's successor John
+    # (bishop 386-417).
+    (_CF + "npnf207/ii", "ii.xxiii"): (None, "date disputed",
+                                       "II (Spanish), Cyril of Jerusalem, pp. 404-407"),
 }
 # Genres from 2.1's writer genres (Carter, 15 Nov 2026): letters, treatises (apologies
 # and dialogues too), commentaries, sermons, poems, manuals, law for church orders, and
@@ -166,7 +213,9 @@ _LETTER = ("apostolic-fathers/ii.ii", "apostolic-fathers/iii.ii", "apostolic-fat
                                                   "viii", "x", "xi", "xii")),
            "apostolic-fathers/vi.ii", "third-century-2/iv.iv", "third-century-3/v.iii",
            "third-century-3/ix.iv", "third-century-3/x.iii", "third-century-3/vi.vii",
-           "third-century-3/vi.viii", "third-century-3/vi.x")
+           "third-century-3/vi.viii", "third-century-3/vi.x", "npnf208/ix",
+           "npnf207/iv", "npnf212/ii.iv", "npnf212/iii.v", "npnf213/ii", "dionysius-works/i.iv",
+           "npnf109/xvii", "npnf109/xviii")
 _TREATISE = ("apostolic-fathers/viii.ii", "apostolic-fathers/viii.iii",
              "apostolic-fathers/viii.iv", "apostolic-fathers/viii.v",
              "apostolic-fathers/viii.vi", "apostolic-fathers/viii.vii",
@@ -180,6 +229,11 @@ _TREATISE = ("apostolic-fathers/viii.ii", "apostolic-fathers/viii.iii",
              "third-century/iii.v", "third-century/iv.iii", "third-fourth-century/iii.ii",
              "third-fourth-century/iii.iii", "third-fourth-century/iii.iv",
              "third-fourth-century/iii.v", "third-fourth-century/v.ii", "incarnation",
+             "npnf208/vii", "npnf212/iii.iv",
+             *(f"npnf109/{k}" for k in ("iv", "v", "vi", "xvi")),
+             *(f"npnf210/{k}" for k in ("iv.i", "iv.ii", "iv.iv", "iv.v",
+                                       "iv.vi", "iv.vii", "iv.viii")),
+             *(f"dionysius-works/{k}" for k in ("i.ii", "i.iii", "iii.ii", "iii.iii")),
              "city-of-god/iv", "city-of-god/v", "on-the-holy-trinity/iv",
              *(f"on-the-holy-trinity/{k}" for k in ("iv.iii", "iv.iv", "iv.v", "iv.vi", "v",
                                                      "v.ii", "v.iii", "v.iv", "v.v", "v.vi",
@@ -187,9 +241,14 @@ _TREATISE = ("apostolic-fathers/viii.ii", "apostolic-fathers/viii.iii",
 FATHERS_GENRES = {
     **{_CF + k: "letter" for k in _LETTER},
     **{_CF + k: "treatise" for k in _TREATISE},
-    **{_CF + k: "commentary" for k in ("third-fourth-century/vi.ii", "third-century-3/iv.iv")},
+    **{_CF + k: "commentary" for k in ("third-fourth-century/vi.ii", "third-century-3/iv.iv",
+                                       "npnf110/iii")},
     **{_CF + k: "sermon" for k in ("on-the-holy-trinity/iv.vii", "third-century-3/xi.ix",
-                                   "third-century-3/xi.x")},
+                                   "third-century-3/xi.x", "npnf208/viii", "npnf207/ii",
+                                   "npnf207/iii", "npnf210/iv.iii", "npnf212/ii.v",
+                                   *(f"npnf109/{k}" for k in ("vii", "viii", "ix", "x", "xi",
+                                                              "xii", "xiii", "xiv", "xv",
+                                                              "xix")))},
     _CF + "third-century/v.ii": "poem",
     _CF + "third-fourth-century/iii.vi": "poem",
     _CF + "on-the-holy-trinity/iv.ii": "manual",
@@ -202,6 +261,7 @@ FATHERS_GENRES = {
 }
 # Works inside a container, by (work_id, work_key).
 FATHERS_WORK_GENRES = {
+    (_CF + "npnf210/v", "v.vii"): "sermon",
     (_CF + "third-century-2/iii.iv", "iii.iv.ii.i"): "treatise",
     (_CF + "third-century-2/iii.iv", "iii.iv.i.x"): "commentary",
     (_CF + "third-century-2/iii.v", "iii.v.iv"): "law",
@@ -247,6 +307,12 @@ TRANSLATION = {
     "church-fathers/city-of-god.xml": NPNF1,
     "church-fathers/on-the-holy-trinity.xml": NPNF1,
     "church-fathers/npnf204.xml": NPNF2,
+    "church-fathers/npnf208.xml": "Blomfield Jackson (1895)",
+    "church-fathers/npnf110.xml": "George Prevost, revised by M. B. Riddle (1888)",
+    "church-fathers/npnf210.xml": ("H. de Romestin, with E. de Romestin and H. T. F. "
+                                   "Duckworth (1896)"),
+    "church-fathers/npnf213.xml": "James Barmby (1898)",
+    "church-fathers/dionysius-works.xml": "John Parker (1897 and 1899)",
     "church-fathers/confessions.xml": "E. B. Pusey (1838)",
     "medieval/consolation-of-philosophy.xml": "W. V. Cooper (1902)",
     "medieval/imitation-of-christ.xml": "Aloysius Croft and Harold Bolton (1940)",
@@ -254,7 +320,27 @@ TRANSLATION = {
     "catechism": "United States edition (1997)",
 }
 # Anselm's three works share one file.
+_STEPHENS = "W. R. W. Stephens (1889)"
 TRANSLATION_BY_KEY = {
+    # NPNF1-09 (5.6a): Stephens's, with two friends', and the Statues in the Oxford
+    # translation he revised (Schaff's preface; each work's title page).
+    **{f"church-fathers/npnf109.xml#{k}": _STEPHENS
+       for k in ("iv", "v", "vi", "xi", "xii", "xiii", "xv", "xvi", "xvii", "xviii")},
+    **{f"church-fathers/npnf109.xml#{k}": "W. R. W. Stephens with T. P. Brandram (1889)"
+       for k in ("vii", "ix")},
+    **{f"church-fathers/npnf109.xml#{k}": "R. Blackburn (1889)" for k in ("viii", "xiv")},
+    "church-fathers/npnf109.xml#x": "T. P. Brandram (1889)",
+    "church-fathers/npnf109.xml#xix": "Oxford translation, revised by W. R. W. Stephens "
+                                      "(1889)",
+    # NPNF2-07 (5.6a): one volume, two translations.
+    "church-fathers/npnf207.xml#ii": "Edwin Hamilton Gifford (1894)",
+    "church-fathers/npnf207.xml#iii": "Charles Gordon Browne and James Edward Swallow (1894)",
+    "church-fathers/npnf207.xml#iv": "Charles Gordon Browne and James Edward Swallow (1894)",
+    # NPNF2-12 (5.6a): Leo's translator and Gregory's.
+    "church-fathers/npnf212.xml#ii.iv": "Charles Lett Feltoe (1895)",
+    "church-fathers/npnf212.xml#ii.v": "Charles Lett Feltoe (1895)",
+    "church-fathers/npnf212.xml#iii.iv": "James Barmby (1895)",
+    "church-fathers/npnf212.xml#iii.v": "James Barmby (1895)",
     "medieval/proslogium-monologium-and-cur-deus-homo.xml#iii": "Sidney Norton Deane (1903)",
     "medieval/proslogium-monologium-and-cur-deus-homo.xml#iv": "Sidney Norton Deane (1903)",
     "medieval/proslogium-monologium-and-cur-deus-homo.xml#vi": "James Gardiner Vose (1854-1855)",
@@ -284,18 +370,26 @@ def _issuer(document: Document) -> tuple[str | None, str | None]:
     if document.collection == "councils":
         label = meta.get("council") or document.title
         return issuer_slug(label), label
+    if document.collection == "church-law" and meta.get("pope"):
+        return issuer_slug(meta["pope"]), meta["pope"]      # a pope's law (5.4)
     if document.collection in ("catechism", "canon-law", "church-law"):
         return HOLY_SEE
+    if document.collection == "roman-curia":
+        return meta.get("issuer"), meta.get("issuer_label")
     return None, None
 
 
 def _genre(document: Document, work_id: str) -> str | None:
     if work_id in FATHERS_GENRES:
         return FATHERS_GENRES[work_id]
-    if document.collection in PAPAL_COLLECTIONS:
+    if document.collection in PAPAL_COLLECTIONS or document.collection == "roman-curia":
         return (document.metadata or {}).get("genre")
+    if document.collection == "church-law" and (document.metadata or {}).get("genre"):
+        return document.metadata["genre"]                     # a pope's law (5.4)
     if work_id in GENRES:
         return GENRES[work_id]
+    if (found := theologians.genre((document.metadata or {}).get("source_key"))):
+        return found
     if ((document.metadata or {}).get("source_key") or "").startswith("theologians/"):
         return (document.metadata or {}).get("genre")   # 5.6c's scanned works
     return {"catechism": "catechism", "canon-law": "code", "church-law": "code"
@@ -366,5 +460,8 @@ def derive(document: Document, row: dict | None, entry: dict) -> dict:
 def card_translator(facts: dict) -> str | None:
     """The translator the result card names (4.4), written once into works.json from the
     credit line or the translation (`card_notes.card_translator`), where the Library and
-    the overview keep reading `translation` and `source_credit` as 2.3 set them."""
+    the overview keep reading `translation` and `source_credit` as 2.3 set them. A work
+    written in English (`card_notes.WRITTEN_IN_ENGLISH`) names none: ""."""
+    if facts.get("document_id") in card_notes.WRITTEN_IN_ENGLISH:
+        return ""
     return card_notes.card_translator(facts.get("source_credit"), facts.get("translation"))

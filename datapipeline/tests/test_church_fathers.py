@@ -89,8 +89,12 @@ def test_split_passages_have_complete_reader_boundaries():
     # 127 after 1.8a, whose rule G took Asterius Urbanus's only passage, his Elucidation;
     # 128 since 1.8c parses his text and brings the document back; 142 since 1.8b splits
     # the two Augustine treatise volumes into their 16 works; 109 since 3.1 removes 33
-    # works under rules A to C.
-    assert len(docs) == 109
+    # works under rules A to C; 112 since 5.6a adds Basil's three works (NPNF2-08); 115
+    # with Cyril's and Gregory of Nazianzus's (NPNF2-07); 129 with Ambrose's nine (NPNF2-10)
+    # and Leo's and Gregory the Great's five (NPNF2-12 and NPNF2-13); 134 with
+    # Pseudo-Dionysius's five; 150 with Chrysostom's sixteen from NPNF1-09; 151 with his
+    # homilies on Matthew (NPNF1-10).
+    assert len(docs) == 151
     for doc in docs:
         groups = defaultdict(list)
         for passage in doc.passages:
@@ -475,7 +479,9 @@ def test_incarnation_removals_recorded():
 
 
 def test_volume_scope_matches_the_adapter():
-    assert source_text.VOLUME_SCOPE == {f: tuple(works) for f, works in cf.VOLUME_WORKS.items()}
+    assert source_text.VOLUME_SCOPE == {
+        **{f: tuple(works) for f, works in cf.VOLUME_WORKS.items()},
+        **{f: tuple(w.div for w in works) for f, works in cf.NPNF_WORKS.items()}}
 
 
 def test_incarnation_coverage_reads_only_its_work():
@@ -536,3 +542,563 @@ def test_hippolytus_keeps_his_datable_works(fathers):
     assert [k for k in dict.fromkeys(p.work_key for p in d.passages)] == \
         ["iii.iv.i.x", "iii.iv.ii.i"]
     assert not [x for x in fathers if x.title == "The Refutation of All Heresies"]
+
+
+# ------------------------------------------------------------------ 5.6a: Basil (NPNF2-08)
+
+_BASIL = {"npnf208.xml#vii": ("On the Holy Spirit", 30),
+          "npnf208.xml#viii": ("The Hexaemeron", 9),
+          "npnf208.xml#ix": ("Letters", None)}
+
+
+@pytest.fixture(scope="module")
+def basil():
+    return {d.metadata["source_key"].split("/", 1)[1]: d
+            for d in build_documents(os.path.join(_SRC, "npnf208.xml"))}
+
+
+def test_basil_volume_builds_its_three_works(basil):
+    assert set(basil) == set(_BASIL)
+    for key, (title, chapters) in _BASIL.items():
+        d = basil[key]
+        assert (d.title, d.author) == (title, "Basil")
+        if chapters:
+            assert len({p.chapter_key for p in d.passages}) == chapters
+
+
+def test_basil_head_lines_go_to_the_label(basil):
+    for d in basil.values():
+        for p in d.passages:
+            for para in p.content.split("\n\n"):
+                assert not cf._NPNF_NUMBER.match(para), (p.anchor, para)
+                assert not cf._CANONICA.match(para), (p.anchor, para)
+    sp = basil["npnf208.xml#vii"]
+    # The div's title attribute is garbled here; the label reads the printed line.
+    label = next(p.chapter_label for p in sp.passages if p.chapter_key == "vii.vi")
+    assert label.startswith("Chapter V. That “through whom” is said also")
+    letters = basil["npnf208.xml#ix"]
+    first = next(p for p in letters.passages if p.chapter_key == "ix.clxxxix")
+    assert first.chapter_label == "Letter CLXXXVIII · To Amphilochius, concerning the Canons"
+    assert first.content.startswith("“Even a fool,”")
+
+
+def test_basil_summaries_and_notes_are_not_built(basil):
+    built = {p.chapter_key for p in basil["npnf208.xml#ix"].passages}
+    skipped = next(w for w in cf.NPNF_WORKS["npnf208.xml"] if w.letters).skip
+    assert not built & skipped
+    for p in basil["npnf208.xml#ix"].passages:
+        assert not any(para.startswith("[") and para.endswith("]") and len(para) < 200
+                       for para in p.content.split("\n\n")), p.anchor
+
+
+def test_basil_letter_197_second_section_is_its_own_work(basil):
+    letters = basil["npnf208.xml#ix"]
+    part = [p for p in letters.passages if p.chapter_key == "ix.cxcviii/2"]
+    assert part and part[0].content.startswith("2. By your earnestness")
+    assert all(p.work_key == "ix.cxcviii/2" for p in part)
+    head = [p for p in letters.passages if p.chapter_key == "ix.cxcviii"]
+    assert head and not any("Dionysius" in p.content for p in head)
+    assert {w.work_key for w in letters.works} >= {"ix.cxcviii", "ix.cxcviii/2"}
+
+
+def test_basil_letter_125_loses_only_its_greek_creed(basil):
+    text = "\n\n".join(p.content for p in basil["npnf208.xml#ix"].passages
+                      if p.chapter_key == "ix.cxxvi")
+    assert "πιστεύομεν" not in text
+    assert text.startswith("1. Both men") and "3. Here then all points" in text
+
+
+def test_basil_editor_brackets(basil):
+    text = "\n".join(p.content for d in basil.values() for p in d.passages)
+    assert "A.V." not in text and "[lxx" not in text
+    assert "[the Spirit]" in text                       # supplied by the translator
+    letter_2 = next(p.content for p in basil["npnf208.xml#ix"].passages
+                    if p.chapter_key == "ix.iii")
+    assert "[I recognised your letter" in letter_2      # Newman's bracketed passages
+
+
+def test_basil_rule_a_letters_are_not_built(fathers):
+    from scripts.npnf_registry import EXCLUDED
+    letters = _doc(fathers, "npnf208.xml#ix")
+    built = {p.chapter_key.split("/")[0] for p in letters.passages}
+    assert not built & set(EXCLUDED["npnf208.xml"])
+    assert {"ix.ii", "ix.iii", "ix.ccclv"} <= built     # Letters 1, 2; 360 under rule D
+    # Letter 8 stays, labelled Evagrius's (Carter, 24 Nov 2026); Letter 167 is Gregory of
+    # Nazianzus's Letter 66, kept in his own letters only.
+    assert "ix.ix" in built and "ix.clxviii" not in built
+    # Basil is a Doctor: limit 2 keeps his own letters to Libanius; Libanius's leave.
+    assert "ix.cccxxx" in built and "ix.cccxxxi" not in built
+    # The reader lists only the letters the document holds.
+    assert {w.work_key for w in letters.works} == {p.work_key for p in letters.passages}
+
+
+def test_basil_letter_8_is_credited_to_evagrius_and_its_ids_are_retired():
+    import json
+    from scripts.npnf_registry import RETIRED_IDS
+    reg = registry.current()
+    assert not {e["id"] for e in reg.removals} & RETIRED_IDS
+    entry = next(w for w in json.load(open(os.path.join(
+        os.path.dirname(os.path.dirname(__file__)), "registry", "works.json")))
+        if w["work_id"] == "church-fathers/npnf208/ix")
+    work = next(x for x in entry["works"] if x["work_key"] == "ix.ix")
+    assert work["author"] == "Evagrius Ponticus"
+    assert "Second Council of Nicaea" in work["attribution_note"]
+
+
+def test_basil_letter_from_antipater_is_credited_to_him(basil):
+    work = next(w for w in basil["npnf208.xml#ix"].works if w.work_key == "ix.clxxxviii")
+    assert work.author == "Antipater"
+
+
+def test_basil_newman_letters_name_both_translators(fathers):
+    import card_notes
+    letters = _doc(fathers, "npnf208.xml#ix")
+    done = card_notes.apply(letters, {"card_translator": "Translated by Blomfield Jackson (1895)"})
+    by_anchor = {p.anchor: (p.metadata or {}).get("translator") for p in done.passages}
+    assert by_anchor["ix.xv"] == card_notes.NEWMAN_AND_JACKSON       # Letter 14
+    assert by_anchor["ix.iii/from-p17"] == card_notes.NEWMAN_AND_JACKSON
+    assert by_anchor["ix.iii/from-p25"] is None      # Letter 2 after Newman's version ends
+    assert by_anchor["ix.iv"] is None                                # Letter 3: Jackson's
+    assert {k for _, k in card_notes.PASSAGE_TRANSLATORS} <= set(by_anchor)
+
+
+def test_npnf_registry_lifting_an_exclusion_restores_the_letter(monkeypatch):
+    from scripts import npnf_registry
+    npnf_registry_excluded = npnf_registry.EXCLUDED
+    excluded = {f: dict(divs) for f, divs in npnf_registry.EXCLUDED.items()}
+    del excluded["npnf208.xml"]["ix.xl"]
+    monkeypatch.setattr(npnf_registry, "EXCLUDED", excluded)
+    staged, _, _, problems = npnf_registry.plan(registry.current(), "2026-11-24")
+    assert problems == []
+    # A second run keeps the closed record.
+    staged, _, _, problems = npnf_registry.plan(staged, "2026-11-25")
+    assert problems == []
+    closed = [e for e in staged.removals if e.get("closed_by") == "5.6a"]
+    assert {e["anchor"].split("/")[0] for e in closed} == {"ix.xl"}
+    ids = {e["passage_id"] for e in closed}
+    assert {r["status"] for r in staged.passages if r["passage_id"] in ids} == {"active"}
+    # Excluded again: a new entry under a new ID, and the closed one kept as it was.
+    monkeypatch.setattr(npnf_registry, "EXCLUDED", npnf_registry_excluded)
+    again, _, _, problems = npnf_registry.plan(staged, "2026-11-26")
+    assert problems == []
+    assert {e["id"] for e in again.removals if e.get("closed_by")} >= {e["id"] for e in closed}
+    reopened = [e for e in again.removals if e["passage_id"] in ids and not e.get("closed_by")]
+    assert reopened and not {e["id"] for e in reopened} & {e["id"] for e in closed}
+
+
+def test_basil_rule_a_removals_cover_every_excluded_passage(basil):
+    from scripts.npnf_registry import EXCLUDED
+    letters = basil["npnf208.xml#ix"]
+    reg = registry.current()
+    entries = {e["passage_id"]: e for e in reg.removals
+               if e["document_id"] == letters.id and e["scope"] == "passage"}
+    for p in letters.passages:
+        if p.chapter_key.split("/")[0] in EXCLUDED["npnf208.xml"]:
+            pid = reg.row_by_anchor[(letters.id, p.anchor)]["passage_id"]
+            assert entries[pid]["reason"] == EXCLUDED["npnf208.xml"][
+                p.chapter_key.split("/")[0]][0], p.anchor
+            assert 11501 <= int(entries[pid]["id"].split("-")[1]) <= 11999
+
+
+def test_basil_letter_labels_name_built_letters(basil):
+    from attributions import BASIL_LETTER_LABELS
+    keys = {w.work_key for w in basil["npnf208.xml#ix"].works}
+    assert set(BASIL_LETTER_LABELS) <= keys
+
+
+def test_basil_judgments_quote_their_notes():
+    from ingest.common import _strip_tags
+    from scripts.npnf_registry import JUDGMENTS
+    from xml.etree.ElementTree import tostring
+    def flat(t):
+        return " ".join(t.replace("’", "'").replace("“", '"').replace("”", '"').split())
+
+    for work_id, rows in JUDGMENTS.items():
+        file = work_id.split("/")[1] + ".xml"            # church-fathers/npnf208/ix
+        root = cf._read_root(os.path.join(_SRC, file))
+        divs = {e.get("id"): e for e in root.iter() if e.get("id")}
+        for element, quote, _, _ in rows:
+            assert flat(quote) in flat(_strip_tags(tostring(divs[element], encoding="unicode")))
+
+
+# ------------------------------------------------------------------ 5.6a: NPNF2-07
+
+@pytest.fixture(scope="module")
+def npnf207():
+    return {d.metadata["source_key"].split("#")[1]: d
+            for d in build_documents(os.path.join(_SRC, "npnf207.xml"))}
+
+
+def test_npnf207_builds_cyril_and_gregorys_works(npnf207):
+    assert {k: (d.title, d.author) for k, d in npnf207.items()} == {
+        "ii": ("Catechetical Lectures", "Cyril of Jerusalem"),
+        "iii": ("Select Orations", "Gregory of Nazianzus"),
+        "iv": ("Select Letters", "Gregory of Nazianzus")}
+    assert len({p.chapter_key for p in npnf207["ii"].passages}) == 24
+    assert len({p.chapter_key for p in npnf207["iii"].passages}) == 24
+    assert [w.title for w in npnf207["ii"].works] == [
+        "Lectures to the Candidates for Baptism", "Mystagogical Lectures"]
+
+
+def test_cyril_reading_is_an_epigraph_and_his_headings_are_marked(npnf207):
+    cyril = npnf207["ii"]
+    first = next(p for p in cyril.passages if p.chapter_key == "ii.vi")
+    assert first.chapter_label.startswith("Lecture II. On Repentance")
+    marks = first.metadata["headings"]
+    assert [m["role"] for m in marks[:2]] == ["epigraph", "epigraph"]
+    assert first.content.startswith("Ezekiel xviii. 20–23")
+    inner = [(m, p) for p in cyril.passages if p.chapter_key == "ii.viii"
+             for m in (p.metadata or {}).get("headings", []) if m["role"] == "heading"]
+    assert len(inner) == 16 and all(m["level"] == 2 for m, _ in inner)
+    assert any(p.content[m["at"]:m["end"]] == "I. Of God." for m, p in inner)
+
+
+def test_npnf207_editors_matter_is_cut(npnf207):
+    text = "\n".join(p.content for d in npnf207.values() for p in d.passages)
+    for editor in ("It is generally agreed that this oration",      # Oration II's intro
+                   "Appendix to Lecture IX",                           # Gifford's variants
+                   "The Oration is thus analysed by Abbe Benoît",
+                   "(Perhaps about a.d. 357 or 358",                   # a letter's dating
+                   "(We insert here the three letters",
+                   "Division III.", "Gregory Nazianzen.\n"):
+        assert editor not in text, editor
+    assert "(To the Reader.)" in text          # the manuscripts' note, kept
+
+
+def test_gregory_letters_are_numbered_works(npnf207):
+    letters = npnf207["iv"]
+    titles = {w.work_key: w.title for w in letters.works}
+    assert titles["iv.ii.iii"] == "Letter CI"
+    assert titles["iv.iv.ii.i"] == "Letter XI"          # printed "Ep. I."
+    assert len(set(titles.values())) == len(titles)
+    text = "\n".join(p.content for p in letters.passages)
+    assert "Od. viii. 492" not in text
+    label = next(p.chapter_label for p in letters.passages if p.chapter_key == "iv.iii.ii")
+    assert label == "Letter II · To Basil"
+    # The editor's pointers to letters printed above are not built.
+    assert not {"iv.iv.iii.i", "iv.iv.vi.vi", "iv.iv.ix.iv"} & {
+        p.chapter_key for p in letters.passages}
+
+
+def test_mystagogical_lectures_do_not_take_the_lectures_date():
+    import json
+    entry = next(w for w in json.load(open(os.path.join(
+        os.path.dirname(os.path.dirname(__file__)), "registry", "works.json")))
+        if w["work_id"] == "church-fathers/npnf207/ii")
+    assert entry["date_display"] == "347 or 348"
+    work = next(x for x in entry["works"] if x["work_key"] == "ii.xxiii")
+    assert work["date_display"] == "date disputed" and work["certainty"] == "disputed"
+
+
+# ------------------------------------------------------------------ 5.6a: NPNF1-09
+
+@pytest.fixture(scope="module")
+def npnf109():
+    return {d.metadata["source_key"].split("#")[1]: d
+            for d in build_documents(os.path.join(_SRC, "npnf109.xml"))}
+
+
+def test_npnf109_builds_chrysostoms_works(npnf109):
+    assert len(npnf109) == 16
+    assert npnf109["iv"].title == "Treatise Concerning the Christian Priesthood"
+    assert {d.author for d in npnf109.values()} == {"John Chrysostom"}
+    labels = list(dict.fromkeys(p.chapter_label for p in npnf109["iv"].passages))
+    assert labels == [f"Book {n}" for n in ("I", "II", "III", "IV", "V", "VI")]
+    # The letters to Olympias, four printed "To Olympias", are told apart by their place.
+    assert [w.title for w in npnf109["xvii"].works] == [f"Letter {n}" for n in range(1, 7)]
+    # Innocent I's two letters are his.
+    assert [w.author for w in npnf109["xviii"].works] == [
+        "John Chrysostom", "John Chrysostom", "Innocent I", "Innocent I"]
+
+
+def test_chrysostom_editors_matter_is_cut(npnf109):
+    text = "\n".join(p.content for d in npnf109.values() for p in d.passages)
+    for editor in ("This Homily is intended to shew that the fear of Magistrates",  # an argument
+                   "The Argument.", "The following letter is added as a specimen",
+                   "treatise on the priesthood.", "————"):
+        assert editor not in text, editor
+    # The salutations stay, those printed in the head style too, in their case.
+    assert "I John, Bishop, send greeting in the Lord." in text
+    assert "To Innocent, bishop of Rome, greeting in the Lord.\n\nOur body it is true" in text
+    assert "To the beloved brother John, Innocent." in text
+
+
+def test_npnf110_builds_the_homilies_on_matthew():
+    [doc] = build_documents(os.path.join(_SRC, "npnf110.xml"))
+    assert doc.title == "Homilies on the Gospel of Saint Matthew"
+    labels = list(dict.fromkeys(p.chapter_label for p in doc.passages))
+    # The printed numbers, not CCEL's div numbering, which skips the four missing homilies.
+    assert labels[:2] == ["Homily I", "Homily II · Matt. I. 1"]
+    assert "Homily LV · Matt. XVI. 24" in labels and len(labels) == 86
+    assert not any(label.startswith(("Homily LIII ", "Homily LIV ", "Homily LVIII ",
+                                     "Homily LXXIX ")) for label in labels)
+    # The space a footnote stood in for, which CCEL's transcription dropped, is back.
+    text = "\n".join(p.content for p in doc.passages)
+    assert "to require the aid of the written Word" in text and "requirethe" not in text
+    assert "and gave it to the disciples" in text
+    assert "God hath made manifest, both by His words" in text      # after punctuation
+    assert "redemption,” and adoption" in text                       # after a quotation
+    assert "Homily LXXIV · Matt. XXIII. 29, 30" in labels         # no reference line printed
+    # The Gospel text each homily expounds stays, marked as its epigraph.
+    second = next(p for p in doc.passages if p.chapter_key == "iii.v")
+    [mark] = second.metadata["headings"]
+    assert mark["role"] == "epigraph"
+    assert second.content[mark["at"]:mark["end"]].startswith("“The book of the generation")
+
+
+def test_chrysostom_titles_label_or_stay_marked(npnf109):
+    eutropius = list(dict.fromkeys(p.chapter_label for p in npnf109["xv"].passages))
+    assert eutropius[0] == "Homily I · On Eutropius, the eunuch, Patrician and Consul"
+    statues = list(dict.fromkeys(p.chapter_label for p in npnf109["xix"].passages))
+    assert statues[:2] == ["Homily I", "Homily II"]
+    # A transmitted title too long for the label stays in the text, marked.
+    first = npnf109["x"].passages[0]
+    [mark] = first.metadata["headings"]
+    assert first.content[mark["at"]:mark["end"]].startswith("Against those who say that demons")
+    # Lowliness of Mind's, printed in its introduction's div, and the Instructions', printed
+    # as body text, are marked too.
+    for key, start in (("viii", "Against those who improperly use"),
+                       ("ix", "To those about to be illuminated; and for what reason")):
+        first = npnf109[key].passages[0]
+        [mark] = first.metadata["headings"]
+        assert first.content[mark["at"]:mark["end"]].startswith(start)
+
+
+# ------------------------------------------------------------------ 5.6a: NPNF2-10
+
+@pytest.fixture(scope="module")
+def ambrose():
+    return {d.metadata["source_key"].split("#")[1]: d
+            for d in build_documents(os.path.join(_SRC, "npnf210.xml"))}
+
+
+def test_npnf210_builds_ambroses_works(ambrose, fathers):
+    assert {k: d.title for k, d in ambrose.items()} == {
+        "iv.i": "On the Duties of the Clergy", "iv.ii": "Three Books on the Holy Spirit",
+        "iv.iii": "On the Decease of His Brother Satyrus",
+        "iv.iv": "Exposition of the Christian Faith", "iv.v": "On the Mysteries",
+        "iv.vi": "Concerning Repentance",
+        "iv.vii": "Concerning Virgins, to Marcellina, His Sister",
+        "iv.viii": "Concerning Widows", "v": "Selections from the Letters"}
+    assert {d.author for d in ambrose.values()} == {"Ambrose"}
+    # Basil's titles stay his: "On the Holy Spirit" and "Letters" are not reused.
+    titles = [d.title for d in fathers if d.author in ("Basil", "Ambrose")]
+    assert "On the Holy Spirit" in titles and "Letters" in titles
+    assert len(titles) == len(set(titles))
+
+
+def test_ambrose_editors_matter_is_cut(ambrose):
+    text = "\n".join(p.content for d in ambrose.values() for p in d.passages)
+    for editor in ("A Bishop’s special office is to teach; St. Ambrose himself",  # a summary
+                   "How admirably Ps. xxxix.",                                     # c31's
+                   "Note on the Penitential Discipline",
+                   "The Prefaces and Summaries of Contents are based on",
+                   "There was a determined move on the part of Symmachus"):       # v.i
+        assert editor not in text, editor
+    assert "Ambrose, Bishop, to the most blessed Prince" in text            # his salutation
+    labels = {p.chapter_label for p in ambrose["iv.i"].passages}
+    assert any(x.startswith("Book I, Chapter I. ") for x in labels)
+    # Book II's own introduction in De Spiritu sancto and De Fide is Ambrose's, labelled.
+    for key in ("iv.ii", "iv.iv"):
+        assert "Book II, Introduction" in {p.chapter_label for p in ambrose[key].passages}
+    satyrus = list(dict.fromkeys(p.chapter_label for p in ambrose["iv.iii"].passages))
+    assert satyrus == ["Book I", "Book II. On the Belief in the Resurrection"]
+
+
+def test_ambrose_letters_are_works(ambrose, fathers):
+    letters = ambrose["v"]
+    works = {w.work_key: (w.title, w.author) for w in letters.works}
+    assert works["v.ii"] == ("Letter XVII", "Ambrose")
+    assert works["v.iii"][1] == "Symmachus"
+    assert works["v.vii"][0] == "Sermon Against Auxentius on the Giving Up of the Basilicas"
+    sermon = next(p for p in letters.passages if p.chapter_key == "v.vii")
+    assert sermon.chapter_label == "Sermon Against Auxentius on the Giving Up of the Basilicas"
+    from scripts.npnf_registry import EXCLUDED
+    assert EXCLUDED["npnf210.xml"]["v.iii"][0] == "rule-a"
+    built = next(d for d in fathers if d.title == "Selections from the Letters")
+    assert "v.iii" not in {p.chapter_key for p in built.passages}
+    import json
+    entry = next(w for w in json.load(open(os.path.join(
+        os.path.dirname(os.path.dirname(__file__)), "registry", "works.json")))
+        if w["work_id"] == "church-fathers/npnf210/v")
+    sermon_work = next(x for x in entry["works"] if x["work_key"] == "v.vii")
+    assert (sermon_work["genre"], sermon_work["date_display"]) == ("sermon", "386")
+    assert entry["genre"] is None              # a mixed volume: letters and a sermon (3.2)
+
+
+# ------------------------------------------------------------------ 5.6a: NPNF2-12, NPNF2-13
+
+@pytest.fixture(scope="module")
+def leo_gregory():
+    return {(f, d.metadata["source_key"].split("#")[1]): d
+            for f in ("npnf212.xml", "npnf213.xml")
+            for d in build_documents(os.path.join(_SRC, f))}
+
+
+def test_npnf212_and_213_build_leo_and_gregorys_works(leo_gregory):
+    assert {k: (d.title, d.author) for k, d in leo_gregory.items()} == {
+        ("npnf212.xml", "ii.iv"): ("Letters of Leo the Great", "Leo the Great"),
+        ("npnf212.xml", "ii.v"): ("Sermons", "Leo the Great"),
+        ("npnf212.xml", "iii.iv"): ("The Book of Pastoral Rule", "Gregory the Great"),
+        ("npnf212.xml", "iii.v"): ("Register of Letters, Books I to VIII", "Gregory the Great"),
+        ("npnf213.xml", "ii"): ("Register of Letters, Books IX to XIV", "Gregory the Great")}
+    assert len(leo_gregory[("npnf212.xml", "ii.v")].works) == 48
+
+
+def test_leo_editors_summaries_are_cut(leo_gregory):
+    letters, sermons = (leo_gregory[("npnf212.xml", k)] for k in ("ii.iv", "ii.v"))
+    text = "\n".join(p.content for d in (letters, sermons) for p in d.passages)
+    for editor in ("Through the negligence of the authorities the Pelagian heresy",
+                   "The story of the magi not only a byegone fact",       # a sermon's
+                   "Having been elected in absence"):
+        assert editor not in text, editor
+    built = {p.chapter_key for p in letters.passages}
+    # Letters given only as Feltoe's summary are not built: in parentheses, in brackets
+    # (the "Second Tome", Letter CLXV), or as a pointer.
+    assert not {"ii.iv.ii", "ii.iv.clix", "ii.iv.cliv", "ii.iv.xxx"} & built
+    assert "ii.iv.xxxi" in built                     # the letter XXX's note points to
+    # Letters LV to LVIII: the summary of four goes; Galla Placidia's LVI stays, hers.
+    work = next(w for w in letters.works if w.work_key == "ii.iv.lv")
+    assert (work.title, work.author) == ("Letter LVI", "Galla Placidia")
+    label = next(p.chapter_label for p in letters.passages if p.chapter_key == "ii.iv.lv")
+    assert label == "Letter LVI · From Galla Placidia Augusta to Theodosius"
+    by_letter = {}
+    for p in letters.passages:
+        by_letter[p.chapter_key] = by_letter.get(p.chapter_key, "") + "\n\n" + p.content
+    # Leo's salutations stay where the summaries go (Letters XVIII, XXIX, CLIX).
+    assert "Leo, bishop of the city of Rome, to Januarius" in by_letter["ii.iv.xviii"]
+    assert "Those who renounce heresy and schism" not in by_letter["ii.iv.xviii"]
+    assert "To Caesar Theodosius" in by_letter["ii.iv.xxix"]
+    assert "(Leo, the bishop, to Nicaetas" in by_letter["ii.iv.cliii"]
+    # Letter CIV's "(To Marcian Augustus, about…)" is Feltoe's summary, cut.
+    assert by_letter["ii.iv.xcix"].lstrip().startswith("By the great bounty of God")
+    # Rusticus's questions stay, marked as headings (Letter CLXVII).
+    rusticus = [p for p in letters.passages if p.chapter_key == "ii.iv.clxi"]
+    marks = [p.content[m["at"]:m["end"]] for p in rusticus
+             for m in (p.metadata or {}).get("headings", [])]
+    assert len(marks) == 19 and marks[0].startswith("Question I. Concerning a presbyter")
+    labels = {p.chapter_key: p.chapter_label for p in letters.passages}
+    assert labels["ii.iv.lii"] == "Letter LII · From Theodoret, Bishop of Cyrus, to Leo"
+    assert labels["ii.iv.xxviii"] == "Letter XXVIII · To Flavian commonly called “the Tome”"
+
+
+def test_pastoral_rule_labels_its_parts(leo_gregory):
+    rule = leo_gregory[("npnf212.xml", "iii.iv")]
+    labels = list(dict.fromkeys(p.chapter_label for p in rule.passages))
+    assert labels[0] == "Part I, Prologue"
+    assert labels[1] == "Part I, Chapter I. That the unskilful venture not to approach an " \
+                        "office of authority"
+    assert any(x.startswith("Part II, Chapter I. How one who has in due order") for x in labels)
+    assert labels[-1].startswith("Part IV. How the Preacher")
+    # Gregory's letter to John stays; Barmby's preface on the title does not.
+    assert rule.passages[0].content.startswith("Gregory to his most reverend")
+    assert not any("Liber Regulæ Pastoralis" in p.content for p in rule.passages)
+
+
+def test_register_letters_carry_their_book(leo_gregory):
+    first, second = (leo_gregory[k] for k in (("npnf212.xml", "iii.v"), ("npnf213.xml", "ii")))
+    titles = {w.work_key: w.title for w in first.works}
+    assert titles["iii.v.ii.i"] == "Book II, Letter III"
+    assert len(set(titles.values())) == len(titles)
+    text = "\n".join(p.content for p in first.passages)
+    assert "Indiction IX., Being the First Year" not in text          # the Book's dating line
+    assert "Gregory to Justinus, Praetor of Sicily." in text           # his salutation, kept
+    # Register II, 41's second version, from other manuscripts, is a part of its own.
+    other = [p for p in first.passages if p.chapter_key == "iii.v.ii.xxii/version"]
+    assert other and other[0].content.startswith("Gregory to Castorius, Bishop of Ariminum.")
+    assert other[0].chapter_label == "Book II, Letter XLI · To Castorius, Bishop: Second version"
+    paper = [p.content[m["at"]:m["end"]] for p in other
+             for m in (p.metadata or {}).get("headings", [])]
+    assert paper == ["Of the privileges of Monasteries."]
+    assert "[In place of the epistle" not in text
+    for note in ("[In Colbert. and Paul. diac.", "[Here follows an account",
+                 "[The beginning of this epistle is the same", "[See Reg. Past.",
+                 "[A long passage, thus beginning"):
+        assert note not in text, note                                    # Barmby's brackets
+    assert "[i.e. monks of St. Theodore]" in text                       # his gloss stays
+    second_text = "\n".join(p.content for p in second.passages)
+    assert "[N.B. This date is absent" not in second_text
+    assert "(ministerium: in Bede, mysterium)" not in second_text          # his reading
+    # Augustine of Canterbury's questions head the Book of Answers (Book XI, 64), level 2.
+    marks = [(m, p) for p in second.passages if p.chapter_key == "ii.vii.xxx"
+             for m in (p.metadata or {}).get("headings", [])]
+    assert marks and all(m["level"] == 2 for m, _ in marks)
+    marked = [p.content[m["at"]:m["end"]] for m, p in marks]
+    assert {"Augustine’s request.", "The grant of Gregory."} <= set(marked)
+    assert sum(x.startswith("Answer of") for x in marked) == 11
+    answers = next(p for p in second.passages if p.chapter_key == "ii.vii.xxx")
+    assert answers.content.startswith("Preface.—Through my most beloved son")  # incipit cut
+    assert "ii.ix.vii" not in {p.chapter_key for p in second.passages}   # a pointer
+    senders = {w.work_key: w.author for w in second.works}
+    assert senders["ii.v.lx"] == "Columbanus"
+
+
+def test_leo_and_gregory_registry_labels():
+    import json
+    works = {w["work_id"]: w for w in json.load(open(os.path.join(
+        os.path.dirname(os.path.dirname(__file__)), "registry", "works.json")))}
+    register = {x["work_key"]: x for x in works["church-fathers/npnf213/ii"]["works"]}
+    assert (register["ii.x.viii"]["author"], register["ii.x.viii"]["certainty"]) == (
+        "Pseudo-Gregory the Great", "pseudonymous")
+    assert register["ii.v.xxx"]["certainty"] == "disputed"
+    assert works["church-fathers/npnf212/iii.iv"]["attribution"]["clavis"] == "CPL 1712"
+    # Letters printed only in part carry a note on every row of the letter.
+    rows = [json.loads(line) for line in open(os.path.join(
+        os.path.dirname(os.path.dirname(__file__)), "registry", "passages", "church-fathers.jsonl"))]
+    noted = {r["anchor"].split("/")[0] for r in rows if (r.get("note") or "").startswith(
+        ("Only chapter III", "This letter opens as", "Two passages of this letter",
+         "Most of this letter", "Parts of this letter"))}
+    assert noted == {"ii.iv.xcvi", "iii.v.i.xix", "iii.v.ii.x", "ii.ix.v", "iii.v.i.xviii"}
+    from scripts.npnf_registry import EXCLUDED
+    assert EXCLUDED["npnf212.xml"]["ii.iv.xxi"][0] == "rule-a"      # Eutyches's letter
+    leo = next(d for d in build_all() if d.title == "Letters of Leo the Great")
+    assert "ii.iv.xxi" not in {p.chapter_key for p in leo.passages}
+# ------------------------------------------------------------------ 5.6a: Pseudo-Dionysius
+
+@pytest.fixture(scope="module")
+def dionysius():
+    return {d.metadata["source_key"].split("#")[1]: d
+            for d in build_documents(os.path.join(_SRC, "dionysius-works.xml"))}
+
+
+def test_dionysius_builds_the_corpus(dionysius, fathers):
+    assert {k: (d.title, d.author) for k, d in dionysius.items()} == {
+        "i.ii": ("On the Divine Names", "Pseudo-Dionysius"),
+        "i.iii": ("The Mystic Theology", "Pseudo-Dionysius"),
+        "i.iv": ("Letters of Dionysius the Areopagite", "Pseudo-Dionysius"),
+        "iii.ii": ("On the Heavenly Hierarchy", "Pseudo-Dionysius"),
+        "iii.iii": ("On the Ecclesiastical Hierarchy", "Pseudo-Dionysius")}
+    # Basil's "Letters" keeps its title.
+    assert "Letters" in {d.title for d in fathers if d.author == "Basil"}
+    assert [w.title for w in dionysius["i.iv"].works][-1] == "Letter XI"
+
+
+def test_dionysius_parkers_matter_is_cut(dionysius):
+    text = "\n".join(p.content for d in dionysius.values() for p in d.passages)
+    for editor in ("The Treatise on “Divine Names” was written by Dionysius",   # a preface
+                   "Upon this passage I differ from all the commentators",       # his note
+                   "SECTION I.", "End of Dionysius the Areopagite",
+                   "LITURGY OF ST. DIONYSIUS", "The most plausible objection"):
+        assert editor not in text, editor
+    assert "TO MY FELLOW PRESBYTER, TIMOTHY, DIONYSIUS THE PRESBYTER." in text
+    labels = list(dict.fromkeys(p.chapter_label for p in dionysius["i.iii"].passages))
+    assert labels[0] == "Chapter I. What is the Divine Gloom?"
+
+
+def test_dionysius_opening_subject_is_the_title(dionysius):
+    labels = {p.chapter_key: p.chapter_label for p in dionysius["i.ii"].passages}
+    # Divine Names II: the opening subject titles it; Hierotheus's caption stays marked.
+    assert labels["i.ii.ii"] == ("Chapter II. Concerning common and distinctive theology, "
+                                 "and what is the Divine Union and distinction")
+    assert labels["i.ii.xi"] == "Chapter XI"                    # too long for the label
+    marked = [p.content[h["at"]:h["end"]] for p in dionysius["i.ii"].passages
+              if p.chapter_key == "i.ii.ii" for h in (p.metadata or {}).get("headings", [])]
+    assert marked == ["From the Theological Elements of the most holy Hierotheus."]
+
+
+def test_ecclesiastical_hierarchy_keeps_its_divisions(dionysius):
+    eh = dionysius["iii.iii"]
+    marks = [p.content[m["at"]:m["end"]] for p in eh.passages
+             for m in (p.metadata or {}).get("headings", [])]
+    assert "II. Mysterion of Illumination." in marks and "III. Contemplation." in marks
+    assert not any(m.startswith("To my Fellow Presbyter") for m in marks)

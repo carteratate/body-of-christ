@@ -46,6 +46,7 @@ _MANIFESTS = {
     "encyclicals": "manifest.json",
     "medieval": "manifest.json",
     "papal-documents": "manifest.json",
+    "roman-curia": "manifest.json",
 }
 
 # Collections whose adapter selects files by globbing the directory, not by reading the
@@ -69,6 +70,17 @@ _UNMANIFESTED_URLS = {
         "https://huggingface.co/datasets/JWBickel/KJV_Pericopes/resolve/main/"
         "PericopeGroupedKJVVerses.json",
     "summa/summa.xml": "https://ccel.org/ccel/a/aquinas/summa.xml",
+    # Universi Dominici Gregis and Normas Nonnullas (5.4), as ingest/universal_law.py
+    # names them.
+    "church-law/universi-dominici-gregis.html":
+        "https://www.vatican.va/content/john-paul-ii/en/apost_constitutions/documents/"
+        "hf_jp-ii_apc_22021996_universi-dominici-gregis.html",
+    "church-law/universi-dominici-gregis-1996.pdf":
+        "https://www.vatican.va/content/dam/john-paul-ii/pdf/apost_constitutions/documents/"
+        "universi-dominici-gregis-19960222_en.pdf",
+    "church-law/normas-nonnullas.html":
+        "https://www.vatican.va/content/benedict-xvi/en/motu_proprio/documents/"
+        "hf_ben-xvi_motu-proprio_20130222_normas-nonnullas.html",
 }
 
 # The printed English editions the Summa's restored units were read from (1.7, R7): OCR
@@ -89,12 +101,30 @@ _DERIVED_INPUTS = {
         "https://www.ewtn.com/catholicism/library/de-concordia-inter-codices-7264",
 }
 
+
+def _theologians_inputs() -> dict[str, str]:
+    """The files 5.6b's adapter reads from `sources/theologians/`, with their URL. The
+    adapter publishes under another collection's key (`ingest.theologians.COLLECTION`,
+    `medieval` until 5.1b.3), so the directory is no registered collection's."""
+    sys.path.insert(0, str(DATAPIPELINE))
+    from ingest.theologians import SOURCE_DIR, WORKS
+
+    return {f"{SOURCE_DIR}/{w.file}": w.url for w in WORKS}
+
+
+# Source directories that are not a collection key but which an adapter reads, with the
+# files it reads (by path under sources/) and their URLs. Any other file there is
+# vendored-unregistered.
+_ADAPTER_DIRS = {"theologians": _theologians_inputs}
+
 # Vendored files no registered adapter publishes, with the reason on record.
 _UNREGISTERED_NOTES = {
-    "apostolic-exhortations/a-new-hope-for-lebanon.html": "scheduled for PR 5.4",
-    "papal-documents/ubicumque-et-semper.html": "scheduled for PR 5.4",
+    "apostolic-exhortations/a-new-hope-for-lebanon.html":
+        "the English page, which offers the text only in French and Italian; not added "
+        "(rule E, revised 29 Oct 2026; Carter, 23 Nov 2026, 5.4)",
     "apostolic-exhortations/amoris-laetitia.html":
-        "not published; scheduled for PR 5.4 (Carter, 4 Oct 2026)",
+        "the English page, which only links the PDF; the text is read from "
+        "amoris-laetitia.pdf (5.4)",
     # Chadwick's Stromata III (#399), read through the OCR tool's frozen text.
     **{f"church-fathers/alexandrianchris012826mbp/alexandrianchris012826mbp_{kind}":
        "the scan Stromata III's English is read from, through ocr/texts/"
@@ -114,7 +144,6 @@ _UNREGISTERED_NOTES.update({
 })
 _UNREGISTERED_DIR_NOTES = {
     "theologians": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/",
-    "roman-curia": "parked for 5.3 (branch feat/roman-curia-collection)",
     # Approved R6 downloads (docs/research/R6-editions.md, "Download list for Carter"),
     # held where no adapter reads them. The ingesting PR moves each file unchanged to
     # its "Vendored as" path, the path after `_incoming/`, so its hash is the same.
@@ -164,7 +193,11 @@ def _manifest_index(sources: Path, collection: str) -> tuple[str | None, dict[st
 
 def _role_and_url(sources: Path, collection: str, rel: str,
                   manifest_name: str | None, named: dict[str, dict]) -> tuple[str, str | None]:
-    """Classify one file of a registered collection."""
+    """Classify one file of a registered collection or of an `_ADAPTER_DIRS` directory."""
+    if collection in _ADAPTER_DIRS:
+        inputs = _ADAPTER_DIRS[collection]()
+        return ("adapter-input", inputs[rel]) if rel in inputs \
+            else ("vendored-unregistered", None)
     file_in_collection = rel.split("/", 1)[1]
     if collection == "catechism" and rel in _UNREGISTERED_NOTES:
         return "vendored-unregistered", None     # the Roman Catechism's scan (5.5)
@@ -210,11 +243,12 @@ def build_entries(sources: Path, registered: list[str], scope: set[str],
         directory = sources / name
         if not directory.is_dir():
             continue
-        if name in registered:
+        read = name in registered or name in _ADAPTER_DIRS
+        if read:
             manifest_name, named = _manifest_index(sources, name)
         for path in _files(directory):
             rel = path.relative_to(sources).as_posix()
-            if name in registered:
+            if read:
                 role, url = _role_and_url(sources, name, rel, manifest_name, named)
                 entries.append(_entry(name, rel, path, role, url, previous, today, fetched))
             else:

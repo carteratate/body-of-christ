@@ -13,8 +13,8 @@ Source adapters build domain objects; they do not write to either store directly
 ## Source data
 
 Source files are required before publication. Provenance and acquisition instructions
-for all ten sources live in [`SOURCES.md`](SOURCES.md). `publication.py` registers each
-source's adapter in `SOURCE_BUILDS`, and the eight collections a publish writes in
+for all eleven sources live in [`SOURCES.md`](SOURCES.md). `publication.py` registers each
+source's adapter in `SOURCE_BUILDS`, and the nine collections a publish writes in
 `SOURCE_ADAPTERS` (corpus cleanup 5.1b.3, `collection_keys.py`):
 
 | Collection (published) | Sources (`sources/<key>/`) | Source adapter |
@@ -22,11 +22,12 @@ source's adapter in `SOURCE_BUILDS`, and the eight collections a publish writes 
 | `bible` | `bible` | `ingest/bible.py` |
 | `catechism` | `catechism` | `ingest/catechism.py`, then `ingest/catechism_compendium.py` (the Compendium) and `ingest/roman_catechism.py` (the Roman Catechism) |
 | `church-fathers` | `church-fathers`, and Boethius from `medieval` | `ingest/church_fathers.py`, `ingest/medieval.py` |
-| `church-law` | `canon-law` | `ingest/canon_law.py` |
+| `church-law` | `canon-law`, `church-law` (Universi Dominici Gregis, 5.4) | `ingest/canon_law.py`, `ingest/universal_law.py` |
 | `councils` | `councils` | `ingest/councils.py` |
 | `papal` | `encyclicals`, `apostolic-exhortations`, `papal-documents` | `ingest/encyclicals.py`, `ingest/apostolic_exhortations.py`, `ingest/papal_documents.py` |
+| `roman-curia` | `roman-curia` | `ingest/roman_curia.py` (5.3a; the worship congregation's two liturgical norms, 5.3b) |
 | `summa` | `summa` | `ingest/summa.py` |
-| `theologians` | `medieval` (all but Boethius) | `ingest/medieval.py`, `ingest/john_of_the_cross.py` (5.6c's scans) |
+| `theologians` | `medieval` (all but Boethius), 5.6b's theologians and spiritual writers from `sources/theologians/`, and 5.6c's scans | `ingest/medieval.py`, then `ingest/theologians.py` (source key `ingest.keys.THEOLOGIANS`), then `ingest/john_of_the_cross.py` (5.6c's scans) |
 
 A source keeps its old name: the work registry files each frozen ID under it, the checks
 (0.1a to 0.1c) and their known defects are keyed by it, and the embedding overlap follows
@@ -127,6 +128,15 @@ which transaction mode (port 6543) could leave held on a pooled connection.
   with the same `embed_sha256`, then OpenAI, and a new vector goes into the cache before
   its point is written, so restaging an unchanged build costs nothing.
   `QDRANT_WRITE_COLLECTION` overrides the collection name for a local run.
+  The collection is int8 scalar-quantized (`qdrant_schema.py`): the int8 copy (1.5 KB a
+  passage) stays in RAM and the float32 originals (6 KB a passage) go on disk, where the
+  API reads them to rescore its oversampled candidates (`QDRANT_OVERSAMPLING`,
+  `QDRANT_RESCORE`). Once both the live and the staged collection are quantized, a
+  publish needs about 0.35 GB of the free cluster's 1 GB of RAM at 100,000 passages, where
+  float32 in RAM would need 1.3 GB. The first quantized publish still holds a float32
+  live collection beside it: about 0.55 GB at today's 68,000 passages. Disk is the tighter limit: about 0.95 GB a collection at
+  100,000 passages and 1.4 GB at 150,000, of the cluster's 4 GB. The stage never
+  changes the live collection; a publish moves to quantization by replacing it.
 - `report` runs the release report (below) on the staged corpus against a fresh
   read-only export of live, adds the publish checks (every live ID kept or explained,
   points and payload facts equal to staging, embedding input hashes, dedup collision

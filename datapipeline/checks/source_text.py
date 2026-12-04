@@ -35,6 +35,8 @@ import defusedxml.ElementTree as ET
 from bs4 import BeautifulSoup, Comment, NavigableString, Tag
 
 from checks.language import latin_runs, mostly_foreign
+from ingest import theologians
+from ingest.church_fathers import _NPNF_CARRIED, space_notes
 from ingest.editorial import PLAIN_CALLERS
 from ingest.editorial_keep import kept_quotes, quoted_text
 from ingest.stromata_chadwick import BOOK as _CHADWICK_BOOK
@@ -208,7 +210,9 @@ def withheld_chapters(path: str = REMOVALS_PATH) -> frozenset[tuple[str, str]]:
     return _withheld_chapters[path]
 
 
-_EXCLUDING_REASONS = ("rule-a", "rule-b", "rule-c")
+# A duplicate (5.6a: Basil's Letter 167, kept as Gregory of Nazianzus's Letter 66 in his
+# own letters) is taken out on purpose too.
+_EXCLUDING_REASONS = ("rule-a", "rule-b", "rule-c", "duplicate")
 _excluded_divs: dict[str, frozenset[tuple[str, str]]] = {}
 
 
@@ -245,9 +249,18 @@ def excluded_divs(path: str = REMOVALS_PATH) -> frozenset[tuple[str, str]]:
 
 
 # Volumes only some works of which are built, by file: the work divs measured. Text outside
-# them is not part of any built work (NPNF2-04's other works wait for 5.6a), so it is not
-# read. The adapter names the same divs (`ingest.church_fathers.VOLUME_WORKS`).
-VOLUME_SCOPE = {"npnf204.xml": ("vii.ii",)}
+# them is not part of any built work (NPNF2-04's other works wait for 5.6a; an NPNF volume
+# 5.6a adds has title pages, prolegomena and indexes around its works), so it is not read.
+# The adapter names the same divs (`ingest.church_fathers.VOLUME_WORKS` and `NPNF_WORKS`).
+VOLUME_SCOPE = {"npnf109.xml": ("iv", "v", "vi", "vii", "viii", "ix", "x", "xi", "xii", "xiii",
+                                "xiv", "xv", "xvi", "xvii", "xviii", "xix"),
+                "npnf110.xml": ("iii",),
+                "npnf204.xml": ("vii.ii",), "npnf207.xml": ("ii", "iii", "iv"),
+                "npnf208.xml": ("vii", "viii", "ix"),
+                "npnf210.xml": ("iv.i", "iv.ii", "iv.iii", "iv.iv", "iv.v", "iv.vi", "iv.vii",
+                                "iv.viii", "v"),
+                "npnf212.xml": ("ii.iv", "ii.v", "iii.iv", "iii.v"), "npnf213.xml": ("ii",),
+                "dionysius-works.xml": ("i.ii", "i.iii", "i.iv", "iii.ii", "iii.iii")}
 
 
 def _in_scope(div_id: str | None, scope: tuple[str, ...] | None) -> bool:
@@ -278,15 +291,28 @@ def thml_units(path: str, source_file: str | None = None) -> list[SourceUnit]:
     `ingest.editorial_keep` keeps from an editorial div is body under its passage's
     chapter key (`<div>/retractations`), and a footnote caller printed as a plain digit
     (`ingest.editorial.PLAIN_CALLERS`) is read without it, as the adapter reads it. Of a
-    volume `VOLUME_SCOPE` lists, only the listed work divs are read."""
+    volume `VOLUME_SCOPE` lists, only the listed work divs are read, and a paragraph the
+    adapter carries out of a skipped div is read in the chapter it is carried to."""
     source_file = source_file or os.path.basename(path)
     root = _read_thml(path)
+    space_notes(source_file, root)       # as the adapter reads the volume
+    # A work's line printed in a skipped editor's div is read where the adapter moves it,
+    # at the front of the chapter it heads (`ingest.church_fathers._NPNF_CARRIED`).
+    carried = _NPNF_CARRIED.get(source_file, ())
+    if carried:
+        found = {e.get("id"): e for e in root.iter() if e.get("id")}
+        parents = {c: p for p in root.iter() for c in p}
+        for block, chapter in carried:
+            parents[found[block]].remove(found[block])
+            found[chapter].insert(0, found[block])
     scope = VOLUME_SCOPE.get(source_file)
     editorial = editorial_divs(source_file)
     own_text = editorial_own_text(source_file)
     removed = removed_paragraphs()
     withheld = withheld_chapters()
     excluded = {d for f, d in excluded_divs() if f == source_file}
+    # 5.6b's headings and editors' paragraphs inside the author's chapters.
+    class_regions, heading_divs, paragraph_regions = theologians.not_body(source_file)
     quotes = {}
     for q in kept_quotes(source_file):
         quotes.setdefault(q.first, []).append(q)
@@ -318,8 +344,15 @@ def thml_units(path: str, source_file: str | None = None) -> list[SourceUnit]:
                     for printed, without in PLAIN_CALLERS.get((source_file, child.get("id")),
                                                               ()):
                         text = text.replace(printed, without)
+                    text = theologians.without_page_refs(source_file, text)
                     own = "apparatus" if region == "body" and (
                         _paragraph_sha1(text) in removed or div_id in own_text) else region
+                    if own == "body" and div_id in heading_divs:
+                        own = "heading"           # a div's own heading lines (5.6b)
+                    elif own == "body" and child.get("id") in paragraph_regions:
+                        own = paragraph_regions[child.get("id")]
+                    elif own == "body" and child.get("class") in class_regions:
+                        own = class_regions[child.get("class")]
                     if own == "body" and (mostly_foreign(text)
                                           or (source_file, div_id) in withheld
                                           or (source_file, div_id) in REPLACED_CHAPTERS):
@@ -341,6 +374,43 @@ def thml_units(path: str, source_file: str | None = None) -> list[SourceUnit]:
                 walk(child, div_id, region, in_div)
 
     walk(root, None, "body", False)
+    return [u for u in units if u.text.strip()]
+
+
+def gutenberg_units(path: str, source_file: str) -> list[SourceUnit]:
+    """A Project Gutenberg text (5.6b, `ingest.gutenberg_text`). Body is its paragraphs
+    between the START and END lines, before its notes heading; each note (and a note
+    printed under its caller's paragraph, `ingest.theologians.NOTES_IN_PLACE`) is "note". A
+    paragraph in capitals throughout is "heading"; the edition's front matter and
+    contents (`ingest.theologians.TEXT_APPARATUS`) are "apparatus"; a paragraph mostly in
+    another language is "withheld". unit_id is the paragraph's number (`p<k>`)."""
+    from ingest import gutenberg_text
+    name = source_file.removeprefix(f"../{theologians.SOURCE_DIR}/")
+    work = next(w for w in theologians.WORKS if w.file == name)
+    with open(path, encoding="utf-8", newline="") as f:
+        raw = f.read().replace("\r\n", "\n")
+    style = work.note_style
+    paras, notes = gutenberg_text.split_notes(
+        gutenberg_text.paragraphs(gutenberg_text.book_text(raw)), style)
+    texts = [t for t, _ in paras]
+    calls = gutenberg_text.match_notes(texts, notes, style) if style else {}
+    for (k, start), (_, end, _) in sorted(calls.items(), reverse=True):
+        texts[k] = texts[k][:start] + texts[k][end:]
+    apparatus = theologians.text_apparatus(name, texts)
+    # A note printed under its caller's paragraph (`theologians.NOTES_IN_PLACE`).
+    in_place = (theologians.in_place_notes(texts, apparatus)
+                if name in theologians.NOTES_IN_PLACE else {})
+    for k, n in in_place.items():
+        texts[k - 1] = texts[k - 1].replace(f"[{n}]", "")
+    units = []
+    for k, text in enumerate(texts):
+        letters = [c for c in text if c.isalpha()]
+        region = ("apparatus" if k in apparatus
+                  else "note" if k in in_place
+                  else "heading" if letters and all(c.isupper() for c in letters)
+                  else "withheld" if mostly_foreign(text) else "body")
+        units.append(SourceUnit(source_file, f"p{k + 1}", text, region))
+    units += [SourceUnit(source_file, None, text, "note") for _, text, _ in notes]
     return [u for u in units if u.text.strip()]
 
 
@@ -638,7 +708,7 @@ def _mark_callers(main: Tag) -> None:
 
 def html_units(path: str, source_file: str | None = None,
                papal: bool = False, canon_law: bool = False,
-               vatican2: bool = False) -> list[SourceUnit]:
+               vatican2: bool = False, amendment_marks: bool = False) -> list[SourceUnit]:
     """vatican.va and papalencyclicals.net HTML. Body is the visible text of the main
     content element, one unit per block (<p>, <li>, <div>, table cell, …). Text after
     the first notes marker is "note": a notes heading ("Notes", "NOTES", "ENDNOTES",
@@ -662,12 +732,19 @@ def html_units(path: str, source_file: str | None = None,
     heading, its superseded texts included.
 
     With `vatican2`, for the Vatican II pages of the councils collection, body text loses
-    its footnote callers, as the parser's does (1.1)."""
+    its footnote callers, as the parser's does (1.1).
+
+    With `amendment_marks`, for Universi Dominici Gregis (5.4), the superscript "n" the
+    page sets beside each amended number is not text, as the parser reads it."""
     source_file = source_file or os.path.basename(path)
     with open(path, "rb") as f:
         soup = BeautifulSoup(f.read(), "lxml")
     for tag in soup.find_all(_HTML_DROP):
         tag.decompose()
+    if amendment_marks:
+        for tag in soup.find_all("sup"):
+            if tag.get_text(strip=True) == "n":
+                tag.decompose()
     if canon_law:
         for tag in soup.find_all("font"):
             if (tag.get("color") or "").lower() == "#663300" and tag.get_text(strip=True) == "n":
@@ -1006,7 +1083,8 @@ def compendium_units(path: str, source_file: str | None = None) -> list[SourceUn
 # --------------------------------------------------------------------------- files
 
 # Collections whose files are listed in sources/<collection>/manifest.json, by format.
-_MANIFEST_HTML = ("apostolic-exhortations", "councils", "encyclicals", "papal-documents")
+_MANIFEST_HTML = ("apostolic-exhortations", "councils", "encyclicals", "papal-documents",
+                  "roman-curia")
 
 
 def collection_files(collection: str, sources: str = SOURCES) -> list[str]:
@@ -1042,10 +1120,24 @@ def collection_files(collection: str, sources: str = SOURCES) -> list[str]:
             entries = [e for e in entries if resolve_document_id(
                 collection, f"{collection}/{e['slug']}", (collection, e["slug"])) not in held
                 and printing(collection, e["slug"]) is None]
-        return [e["file"] for e in entries]
+            # A text published only as a PDF (Amoris Laetitia, 5.4) is read from its text
+            # layer by size; `tests/test_papal_pdf.py` checks it against its own index and
+            # its run of numbered paragraphs.
+            entries = [e for e in entries if not e["file"].endswith(".pdf")]
+        files = [e["file"] for e in entries]
+        if collection == theologians.COLLECTION:
+            # 5.6b's works, read from sources/theologians/ (`ingest.theologians`).
+            files += [f"../{theologians.SOURCE_DIR}/{w.file}" for w in theologians.WORKS]
+        return files
     if collection == "canon-law":
         with open(os.path.join(base, "pages.json"), encoding="utf-8") as f:
             return [p["file"] for p in json.load(f) if p.get("parsed", True)]
+    if collection == "church-law":
+        # Universi Dominici Gregis and Normas Nonnullas (5.4). The 1996 original is a PDF;
+        # `tests/test_universal_law.py` holds it equal to the current text outside the
+        # numbers Normas Nonnullas amended.
+        from ingest.universal_law import EDITIONS
+        return [e.file for e in EDITIONS if e.file.endswith(".html")]
     if collection == "bible":
         return sorted(os.path.relpath(p, base)
                       for p in glob(os.path.join(base, "eng-web-c_usfm", "*.usfm")))
@@ -1058,17 +1150,44 @@ def collection_files(collection: str, sources: str = SOURCES) -> list[str]:
     raise ValueError(f"unknown collection {collection!r}")
 
 
+def catena_units(path: str, source_file: str) -> list[SourceUnit]:
+    """The Catena Aurea (5.6b, `ingest.catena`): each Gospel chapter's verses and
+    quotations as a passage keeps them (the quoted author's name and the editors'
+    source out, their bracketed notes "note"), a quotation rule A leaves out
+    "excluded"; the title page and CCEL's index are not read."""
+    from ingest import catena
+    root = _read_thml(path)
+    units = []
+    for div in root.iter("div2"):
+        if not (div.get("title") or "").startswith("Chapter"):
+            continue
+        for pid, text, notes, region in catena.source_paragraphs(div):
+            units.append(SourceUnit(source_file, div.get("id"), text, region))
+            units += [SourceUnit(source_file, div.get("id"), n, "note") for n in notes]
+    return [u for u in units if u.text.strip()]
+
+
 def file_units(collection: str, source_file: str, sources: str = SOURCES) -> list[SourceUnit]:
     path = os.path.join(sources, collection, source_file)
     if collection == "summa":
         return summa_units(path, source_file)
+    from ingest import catena
+    if os.path.basename(source_file) in catena.FILES:
+        return catena_units(path, source_file)
     if source_file.endswith(".xml"):
         return thml_units(path, source_file)
+    if source_file.endswith(".txt") and any(
+            w.ebook and source_file == f"../{theologians.SOURCE_DIR}/{w.file}"
+            for w in theologians.WORKS):
+        return gutenberg_units(path, source_file)
     if collection == "catechism" and source_file.endswith(".html"):
         return compendium_units(path, source_file)
     if source_file.endswith(".html"):
-        return html_units(path, source_file, papal=collection in PAPAL_COLLECTIONS,
+        return html_units(path, source_file,
+                          papal=(collection in PAPAL_COLLECTIONS
+                                 or collection in ("church-law", "roman-curia")),
                           canon_law=collection == "canon-law",
+                          amendment_marks=collection == "church-law",
                           vatican2=collection == "councils" and source_file.startswith("vat2-"))
     if source_file.endswith(".usfm"):
         return usfm_units(path, source_file)

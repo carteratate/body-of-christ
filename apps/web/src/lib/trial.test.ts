@@ -22,7 +22,7 @@ describe("guest preference draft", () => {
 
   it("starts with the six current collections and quota 3", () => {
     expect(getGuestPreferenceDraft()).toEqual({
-      preferred_translation: "CPDV",
+      preferred_translation: "WEB-C",
       default_collections: [
         "bible", "catechism", "church-fathers", "summa", "councils", "papal",
       ],
@@ -39,8 +39,9 @@ describe("guest preference draft", () => {
       last_standard_quota: 5,
     });
 
+    // A draft saved with an old translation label reads back as WEB-C.
     expect(getGuestPreferenceDraft()).toEqual({
-      preferred_translation: "douay-rheims",
+      preferred_translation: "WEB-C",
       default_collections: ["bible"],
       default_quota: 10,
       last_standard_quota: 5,

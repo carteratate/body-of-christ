@@ -3,10 +3,25 @@
 `create_chunks_collection` makes a new passage collection for a publish (2.2w): a stage
 writes `chunks-<release>`, and the `chunks_live` alias is switched to it at the apply.
 It never deletes or reshapes a collection, so no publish can empty the live one.
+
+Passage collections are int8 scalar-quantized. The quantized copy (a quarter of the
+float32 size) stays in RAM and is what HNSW searches; the original vectors live on
+disk and are read to rescore the oversampled candidates (the API's
+`QDRANT_OVERSAMPLING` and `QDRANT_RESCORE`). That keeps a publish, which holds the live
+and the staged collection at once, inside the free cluster's 1 GB of RAM. A collection
+created before this change keeps its float32 vectors in RAM until a publish replaces it.
 """
 from __future__ import annotations
 
-from qdrant_client.models import Distance, HnswConfigDiff, PayloadSchemaType, VectorParams
+from qdrant_client.models import (
+    Distance,
+    HnswConfigDiff,
+    PayloadSchemaType,
+    ScalarQuantization,
+    ScalarQuantizationConfig,
+    ScalarType,
+    VectorParams,
+)
 
 from config import settings
 
@@ -22,6 +37,14 @@ CHUNK_PAYLOAD_INDEXES = (
     ("searchable", PayloadSchemaType.BOOL),
 )
 
+# int8 over the full range of component values (no `quantile`). Clipping to the middle
+# 99% cost the int8 ranking a sixth of its top-10 agreement with full precision on our
+# embeddings (Nov 2026, 453 searches), and HNSW walks its graph on the int8 scores;
+# the full range kept 99%, and rescoring then restores the exact order.
+CHUNK_QUANTIZATION = ScalarQuantization(scalar=ScalarQuantizationConfig(
+    type=ScalarType.INT8, always_ram=True,
+))
+
 
 async def name_in_use(client, name: str) -> bool:
     """Whether `name` is a collection or an alias."""
@@ -33,7 +56,8 @@ async def name_in_use(client, name: str) -> bool:
 
 async def create_chunks_collection(client, name: str) -> None:
     """Create the unnamed 1536-dim passage collection the application queries, with
-    today's HNSW settings and the D5 payload indexes. Vectors stay in memory (4.0).
+    today's HNSW settings and the D5 payload indexes. The original vectors are on disk
+    and their int8 quantization in RAM (`CHUNK_QUANTIZATION`).
 
     Refuses with SystemExit when `name` is already a collection or an alias: a publish
     always writes a collection nobody reads yet."""
@@ -43,9 +67,10 @@ async def create_chunks_collection(client, name: str) -> None:
     await client.create_collection(
         collection_name=name,
         vectors_config=VectorParams(
-            size=settings.EMBEDDING_DIMS, distance=Distance.COSINE, on_disk=False,
+            size=settings.EMBEDDING_DIMS, distance=Distance.COSINE, on_disk=True,
         ),
         hnsw_config=HnswConfigDiff(m=16, ef_construct=64),
+        quantization_config=CHUNK_QUANTIZATION,
     )
     for field, schema in CHUNK_PAYLOAD_INDEXES:
         await client.create_payload_index(

@@ -1,15 +1,37 @@
 import { describe, expect, it } from "vitest";
 
-import { createSearchDraft, transitionSearchDraft } from "./search-draft";
+import { canonicalTranslation, createSearchDraft, transitionSearchDraft } from "./search-draft";
 
 
 const focusedPreferences = {
-  preferred_translation: "CPDV",
+  preferred_translation: "WEB-C",
   default_collections: ["bible"],
   default_quota: 10,
   last_standard_quota: 5 as const,
 };
 
+
+describe("Bible translation", () => {
+  it.each(["WEB-C", "CPDV", "douay-rheims"])("reads %s as WEB-C", (value) => {
+    expect(canonicalTranslation(value)).toBe("WEB-C");
+  });
+
+  it.each(["cpdv", "NABRE", "", null, undefined, 3])("does not read %s as a translation", (value) => {
+    expect(canonicalTranslation(value)).toBeNull();
+  });
+
+  it.each(["CPDV", "douay-rheims"])("a stored %s preference drafts and saves WEB-C", (stored) => {
+    const draft = createSearchDraft({ ...focusedPreferences, preferred_translation: stored });
+    expect(draft.translation).toBe("WEB-C");
+    expect(draft.preferences?.preferred_translation).toBe("WEB-C");
+  });
+
+  it("ignores a translation event for an old or unknown value", () => {
+    const draft = createSearchDraft(focusedPreferences);
+    expect(transitionSearchDraft(draft, { type: "translation-selected", translation: "CPDV" })).toBe(draft);
+    expect(transitionSearchDraft(draft, { type: "translation-selected", translation: "NABRE" })).toBe(draft);
+  });
+});
 
 describe("search draft", () => {
   it("restores a valid focused default", () => {
@@ -97,7 +119,7 @@ describe("search draft", () => {
 
     expect(draft).toEqual(expect.objectContaining({
       collections: ["bible"],
-      translation: "CPDV",
+      translation: "WEB-C",
       quota: 10,
       lastStandardQuota: 4,
     }));
@@ -230,7 +252,7 @@ describe("genre and issuer scopes (5.1a)", () => {
     draft = transitionSearchDraft(draft, { type: "quota-selected", quota: 5 });
     const cleared = transitionSearchDraft(draft, { type: "scopes-cleared" });
     expect(cleared.scopes).toBeUndefined();
-    expect(cleared).toMatchObject({ collections: ["papal", "bible"], quota: 5, translation: "CPDV" });
+    expect(cleared).toMatchObject({ collections: ["papal", "bible"], quota: 5, translation: "WEB-C" });
     expect(transitionSearchDraft(cleared, { type: "scopes-cleared" })).toBe(cleared);
   });
 

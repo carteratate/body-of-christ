@@ -403,6 +403,8 @@ async def run(
         vec_raw   = await _timed_async("retrieve_vector", retrieve_vector.run(
             query_vec, hyde_vecs, collections, quota, user_id, k=k,
             scopes=scopes,
+            oversampling=config.retrieval.qdrant_oversampling,
+            rescore=config.retrieval.qdrant_rescore,
         ))
         if fts_task is not None:
             try:

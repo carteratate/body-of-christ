@@ -30,7 +30,6 @@ router = APIRouter()
 _GUEST_DEFAULT_QUOTA = 3
 _GUEST_SEARCH_LIMIT = 2
 _IP_ABUSE_LIMIT = _GUEST_SEARCH_LIMIT
-_VALID_TRANSLATIONS = {"CPDV", "douay-rheims"}
 _background_guest_tasks: set[asyncio.Task[None]] = set()
 
 
@@ -457,6 +456,7 @@ async def guest_search(body: GuestSearchRequest, request: Request) -> StreamingR
             body.filters.collections, body.quota, body.filters.scope_filters(),
         )
     except SearchPlanError as exc:
+        logger.info("guest search refused: code=%s", exc.code)
         raise HTTPException(status_code=422, detail=http_detail(exc)) from exc
 
     ip_hash = _hash_ip(_get_client_ip(request))
@@ -468,7 +468,7 @@ async def guest_search(body: GuestSearchRequest, request: Request) -> StreamingR
     if not claim.allowed:
         raise HTTPException(status_code=429, detail="trial_exhausted")
 
-    translation = body.filters.translation if body.filters.translation in _VALID_TRANSLATIONS else "CPDV"
+    translation = body.filters.translation  # WEB-C: SearchFilters maps old and unknown values
     return StreamingResponse(
         _stream_guest_events(
             query=body.query,

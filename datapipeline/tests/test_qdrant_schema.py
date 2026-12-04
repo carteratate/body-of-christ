@@ -18,6 +18,9 @@ class _FakeClient:
         self._exists.add(collection_name)
     async def create_payload_index(self, collection_name, field_name, field_schema):
         self.indexes.append((collection_name, field_name))
+    async def get_aliases(self):
+        from qdrant_client.models import CollectionsAliasesResponse
+        return CollectionsAliasesResponse(aliases=[])
 
 
 async def test_create_chunks_collection_makes_a_collection_the_writer_can_fill():
@@ -39,6 +42,23 @@ async def test_create_chunks_collection_makes_a_collection_the_writer_can_fill()
     assert not info.config.params.sparse_vectors      # live has no sparse vectors
     assert indexes == {"collection": "keyword", "genre": "keyword", "issuer": "keyword",
                        "document_id": "keyword", "searchable": "bool"}
+
+
+async def test_chunks_collection_is_int8_quantized_with_originals_on_disk():
+    """A publish holds the live and the staged collection at once, so each keeps only
+    its int8 copy in RAM and its float32 originals on disk (rescored by the API)."""
+    from qdrant_client.models import ScalarType
+
+    c = _FakeClient()
+    await qdrant_schema.create_chunks_collection(c, "chunks-r1")
+    created = c.created["chunks-r1"]
+    assert created["vectors_config"].on_disk is True
+    scalar = created["quantization_config"].scalar
+    assert scalar.type == ScalarType.INT8
+    assert scalar.always_ram is True
+    assert scalar.quantile is None      # full range: clipping hurt the int8 ranking
+    # The HNSW graph stays in RAM: only the originals move to disk.
+    assert not created["hnsw_config"].on_disk
 
 
 async def test_create_collection_refuses_existing_name_and_alias():

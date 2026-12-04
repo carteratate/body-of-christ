@@ -15,7 +15,8 @@ work the build no longer emits (3.1's removals) loses them on the rerun.
 - `WORKS`, by (`work_id`, `work_key`): the same for a work inside a container (D6),
   written onto the entry's `works` row; `author` replaces the adapter's.
 - `PASSAGE_NOTES`, by (`work_id`, chapter key): a note on every passage of one chapter,
-  written onto the passage registry rows (`note`, one of the registry's overrides).
+  written onto the passage registry rows (`note`, one of the registry's overrides); or by
+  (`work_id`, passage anchor), on that passage alone.
 """
 from __future__ import annotations
 
@@ -243,6 +244,203 @@ WORKS: dict[tuple[str, str], dict] = {
 }
 WORKS[(_EPISTLES, "iv.iv.lxxiv")]["notes"] = _REBAPTISM_VIEW
 
+# --------------------------------------------------------------------------- 5.6a: Basil
+
+# NPNF2-08 (5.6a, #205). Rule H's sources for Basil's letters, read for 5.6a: Quasten's
+# Patrology in its Spanish edition, vol. II (BAC 1978; English vol. III), pp. 244-249, and
+# P. J. Fedwick's list of Basil's works with its Dubia and Spuria ("The Works of Basil of
+# Caesarea", in Fedwick, ed., Basil of Caesarea: Christian, Humanist, Ascetic, Toronto
+# 1981, which follows the Clavis, CPG 2900). The research and each letter's line are in
+# R1's 5.6a addendum.
+R1_BASIL = f"{R1}, 5.6a addendum (Basil)"
+QUASTEN_BASIL = "Quasten, Patrología II (BAC 1978), pp. 244-249"
+FEDWICK = "Fedwick (1981), The Works of Basil of Caesarea, Spuria"
+_BASIL_LETTERS = "church-fathers/npnf208/ix"
+for _work_id, _clavis in (("church-fathers/npnf208/vii", "CPG 2839"),
+                          ("church-fathers/npnf208/viii", "CPG 2835"),
+                          (_BASIL_LETTERS, "CPG 2900")):
+    DOCUMENTS[_work_id] = {"certainty": "genuine", "clavis": _clavis, "basis": R1_BASIL}
+_NOT_BASIL = "Transmitted among Basil's letters, but not his."
+_NYSSA = "Transmitted among Basil's letters; scholars now assign it to Gregory of Nyssa."
+_NAZIANZUS = ("Transmitted among Basil's letters; Fedwick (1981) assigns it to Gregory of "
+              "Nazianzus.")
+# By the letter's div in NPNF2-08 (Letter N is not div N: the volume skips and merges some).
+BASIL_LETTER_LABELS = {
+    # Letter 8, to the Caesareans: Evagrius Ponticus's (Bousset, Melcher; Quasten; Fedwick,
+    # Spuria). It stays, labelled as his, by Carter's decision of 24 Nov 2026 (Decision log
+    # "Basil's Letter 8 (5.6a)"), though rule A, limit 1 would leave it out.
+    "ix.ix": {"author": "Evagrius Ponticus", "certainty": "disputed",
+              "attribution_note": "Scholars now give this letter to Evagrius Ponticus, whose "
+                                  "teachings the Second Council of Nicaea condemned.",
+              "basis": f"{QUASTEN_BASIL} (Bousset, Melcher); {FEDWICK}; Decision log, "
+                       "Basil's Letter 8 (5.6a)"},
+    # Gregory of Nyssa: Letters 10, 16, 38 and 189.
+    "ix.xi": {"author": "Gregory of Nyssa", "certainty": "disputed",
+              "attribution_note": _NYSSA,
+              "basis": f"{QUASTEN_BASIL} (Pasquali); {FEDWICK}"},
+    "ix.xvii": {"author": "Gregory of Nyssa", "certainty": "genuine",
+                "attribution_note": "An extract from Gregory of Nyssa's Against Eunomius, "
+                                    "transmitted among Basil's letters.",
+                "basis": f"{QUASTEN_BASIL}; {FEDWICK}"},
+    "ix.xxxix": {"author": "Gregory of Nyssa", "certainty": "disputed", "clavis_ref": "CPG 3196",
+                 "attribution_note": _NYSSA, "basis": f"{QUASTEN_BASIL}; {FEDWICK}"},
+    "ix.cxc": {"author": "Gregory of Nyssa", "certainty": "disputed",
+               "attribution_note": _NYSSA, "basis": f"{QUASTEN_BASIL}; {FEDWICK}"},
+    # Gregory of Nazianzus: Letters 47 and 169 to 171 (166 and 321 print no text; 167, his
+    # Letter 66, is retired as a duplicate of his own copy in NPNF2-07).
+    "ix.xlviii": {"author": "Gregory of Nazianzus", "certainty": "disputed",
+                  "attribution_note": "Transmitted among Basil's letters, but written about "
+                                      "him; the Benedictine editors give it to Gregory of "
+                                      "Nazianzus's father, written in his son's hand.",
+                  "basis": f"{FEDWICK} (compares Gregory of Nazianzus, Letter 42); "
+                           "NPNF2-08's note on Letter 47"},
+    **{div: {"author": "Gregory of Nazianzus", "certainty": "disputed",
+             "attribution_note": _NAZIANZUS, "basis": FEDWICK}
+       for div in ("ix.clxx", "ix.clxxi", "ix.clxxii")},
+    # Basil's own letters to Libanius: Quasten counts 335 to 346 authentic, Fedwick lists
+    # these among the Dubia (342 among the Spuria). Limit 2 passes them as a Doctor's.
+    **{div: {"author": "Basil", "certainty": "disputed",
+             "attribution_note": _DOUBTFUL.format("Basil"),
+             "basis": f"{QUASTEN_BASIL}; Fedwick (1981), Dubia and Spuria"}
+       for div in ("ix.cccxxx", "ix.cccxxxii", "ix.cccxxxiv", "ix.cccxxxvii", "ix.cccxxxix")},
+    # Letter 187, the governor Antipater's reply to Letter 186, by its title line, as
+    # 1.8c credits Cyprian's correspondents. No source records him as other than a
+    # Christian, so rule A presumes him in communion.
+    "ix.clxxxviii": {"author": "Antipater", "certainty": "genuine",
+                     "basis": "NPNF2-08's title line, \"Antipater to Basil\""},
+    # Pseudo-Basil: spurious letters whose writer no source names a heretic (rule B keeps
+    # them, labelled).
+    **{div: {"author": "Pseudo-Basil", "certainty": "pseudonymous",
+             "attribution_note": _NOT_BASIL, "basis": f"{QUASTEN_BASIL}; {FEDWICK}"}
+       for div in ("ix.xlii", "ix.xliii", "ix.xliv", "ix.xlv", "ix.xlvi", "ix.li",
+                   "ix.lxxxii", "ix.ccclvii")},
+    # The Libanius letters Fedwick lists as spurious; Quasten calls the letters after 346
+    # but 358 "spurious, or at least doubtful".
+    **{div: {"author": "Pseudo-Basil", "certainty": "pseudonymous",
+             "attribution_note": _NOT_BASIL, "basis": f"{FEDWICK}; {QUASTEN_BASIL}"}
+       for div in ("ix.cccxliii", "ix.cccxlv", "ix.cccxlvi", "ix.cccxlviii", "ix.cccli",
+                   "ix.cccliv")},
+    # Letter 197's second section, on Dionysius's relics (`_LETTER_PARTS`).
+    "ix.cxcviii/2": {"author": "Pseudo-Basil", "certainty": "pseudonymous",
+                     "attribution_note": "A later addition to Basil's letter to Ambrose.",
+                     "basis": f"{QUASTEN_BASIL} (Cavallin 1945); {FEDWICK}"},
+    # Letter 360, on images: spurious, but quoted by the Second Council of Nicaea, so a
+    # received work that stays under rule D.
+    "ix.ccclv": {"author": "Pseudo-Basil", "certainty": "pseudonymous",
+                 "attribution_note": "Not by Basil. The Second Council of Nicaea (787) "
+                                     "quoted it as his.",
+                 "basis": f"{QUASTEN_BASIL}; {FEDWICK}; rule D (quoted in Nicaea II, act "
+                          "4)"},
+}
+WORKS.update({(_BASIL_LETTERS, div): labels for div, labels in BASIL_LETTER_LABELS.items()})
+# ---------------------------------------------------------- 5.6a: Cyril and Gregory
+
+# NPNF2-07 (5.6a, #205). Both are Doctors; the volume prints only their own works. The
+# Mystagogical Lectures' authorship is disputed (Quasten, Patrología II, pp. 404-407: one
+# manuscript gives them to Cyril's successor John and three to Cyril and John; the evidence
+# decides nothing); the
+# Catechism cites them as Cyril's ("St. Cyril of Jerusalem, Catech. myst."), so rule H
+# credits him and the certainty says the rest.
+R1_NPNF207 = f"{R1}, 5.6a addendum (Cyril and Gregory of Nazianzus)"
+for _work_id in ("church-fathers/npnf207/ii", "church-fathers/npnf207/iii",
+                 "church-fathers/npnf207/iv"):
+    DOCUMENTS[_work_id] = {"certainty": "genuine", "basis": R1_NPNF207}
+WORKS[("church-fathers/npnf207/ii", "ii.iv")] = {
+    "author": "Cyril of Jerusalem", "certainty": "genuine", "basis": R1_NPNF207}
+WORKS[("church-fathers/npnf207/ii", "ii.xxiii")] = {
+    "author": "Cyril of Jerusalem", "certainty": "disputed",
+    "attribution_note": "Some manuscripts give these lectures to Cyril's successor, John of "
+                        "Jerusalem; the Catechism cites them as Cyril's.",
+    "basis": f"Quasten, Patrología II (BAC 1978), pp. 404-407; CCC, footnotes citing "
+             f"\"Catech. myst.\"; {R1_NPNF207}"}
+
+# ---------------------------------------------------------- 5.6a: Ambrose
+
+# NPNF2-10 (5.6a, #205). Ambrose is a Doctor; Quasten (Patrología III, ed. Di Berardino,
+# pp. 192-204) raises no doubt of any work the volume prints, and of the letters only Ep.
+# 23, which it does not print. Symmachus's Memorial leaves under rule A.
+R1_AMBROSE = f"{R1}, 5.6a addendum (Ambrose)"
+for _div in ("iv.i", "iv.ii", "iv.iii", "iv.iv", "iv.v", "iv.vi", "iv.vii", "iv.viii", "v"):
+    DOCUMENTS[f"church-fathers/npnf210/{_div}"] = {"certainty": "genuine",
+                                                   "basis": R1_AMBROSE}
+DOCUMENTS["church-fathers/npnf210/iv.i"]["clavis"] = "CPL 144"
+
+# ---------------------------------------------------------- 5.6a: Chrysostom, NPNF1-09
+
+# NPNF1-09 (5.6a, #205). Chrysostom is a Doctor. Quasten (Patrología II, BAC 1978,
+# pp. 470-525) doubts none of the works the volume prints. The two homilies he reports Holl
+# giving to Amphilochius, "In illud: Pater si possibile est" and "In paralyticum" (PG 61),
+# are not the volume's, which carry other titles ("…and against Marcionists and
+# Manichaeans", "…let down through the roof"). Innocent I's two letters
+# are credited to him in the build (`_NPNF_SENDERS`).
+R1_CHRYSOSTOM = f"{R1}, 5.6a addendum (Chrysostom, NPNF1-09)"
+for _div in ("iv", "v", "vi", "vii", "viii", "ix", "x", "xi", "xii", "xiii", "xiv", "xv",
+             "xvi", "xvii", "xviii", "xix"):
+    DOCUMENTS[f"church-fathers/npnf109/{_div}"] = {"certainty": "genuine",
+                                                   "basis": R1_CHRYSOSTOM}
+
+# NPNF1-10 (5.6a, #205): the ninety homilies on Matthew, which Quasten (Spanish II, p. 485)
+# dates to Antioch, most probably 390, and doubts nowhere.
+DOCUMENTS["church-fathers/npnf110/iii"] = {
+    "certainty": "genuine", "basis": f"{R1}, 5.6a addendum (Chrysostom, NPNF1-10)"}
+
+# ---------------------------------------------------------- 5.6a: Leo and Gregory the Great
+
+# NPNF2-12 and NPNF2-13 (5.6a, #205). Both are Doctors. The letters to them that their
+# collections keep are credited to their senders in the build (`_NPNF_SENDERS`); Barmby's
+# notes judge four of Gregory's Register doubtful or spurious, labelled here.
+R1_LEO_GREGORY = f"{R1}, 5.6a addendum (Leo and Gregory the Great)"
+for _work_id, _clavis in (("church-fathers/npnf212/ii.iv", "CPL 1656"),
+                          ("church-fathers/npnf212/ii.v", "CPL 1657"),
+                          ("church-fathers/npnf212/iii.iv", "CPL 1712"),
+                          ("church-fathers/npnf212/iii.v", "CPL 1714"),
+                          ("church-fathers/npnf213/ii", "CPL 1714")):
+    DOCUMENTS[_work_id] = {"certainty": "genuine", "clavis": _clavis, "basis": R1_LEO_GREGORY}
+_BARMBY = "Barmby, NPNF2-13, note to the letter"
+_AUTUN = ("Its genuineness, or at least its freedom from later additions, is disputed; the "
+          "Benedictine editors defend it.")
+WORKS.update({
+    # Book IX, 61: Recared's letter, which may be a forgery built on Gregory's to him (IX, 122).
+    ("church-fathers/npnf213/ii", "ii.v.xxx"): {
+        "author": "Recared", "certainty": "disputed",
+        "attribution_note": "Its genuineness is doubted: it may be a forgery based on "
+                            "Gregory's letter to Recared.",
+        "basis": _BARMBY},
+    # Book XIII, 8 and 9: privileges for Queen Brunhild's foundations at Autun.
+    **{("church-fathers/npnf213/ii", div): {
+        "author": "Gregory the Great", "certainty": "disputed", "attribution_note": _AUTUN,
+        "basis": f"{_BARMBY} (Book XIII, 10, on all three)"}
+       for div in ("ii.ix.v", "ii.ix.vi")},
+    # Book XIV, 17: the reply to Felix of Messana, which Jaffé lists among the spurious.
+    ("church-fathers/npnf213/ii", "ii.x.viii"): {
+        "author": "Pseudo-Gregory the Great", "certainty": "pseudonymous",
+        "attribution_note": "Not by Gregory: an imitation of his style, judged spurious.",
+        "basis": f"{_BARMBY}; Jaffé, Regesta Pontificum Romanorum, spuria"},
+})
+# ---------------------------------------------------------- 5.6a: Pseudo-Dionysius
+
+# Parker's Dionysius (5.6a, #205): an unknown writer of about 500 under the name of
+# Dionysius the Areopagite (Acts 17:34), whose four treatises and ten letters the Church
+# received (rule D). The eleventh letter, to Apollophanes, is a medieval forgery modelled
+# on the seventh (Catholic Encyclopedia, "Dionysius the Pseudo-Areopagite").
+R1_DIONYSIUS = f"{R1}, 5.6a addendum (Pseudo-Dionysius)"
+_DIONYSIUS_NOTE = ("Written about 500 under the name of Dionysius the Areopagite, the "
+                   "Athenian Paul converted (Acts 17:34).")
+for _div in ("i.ii", "i.iii", "i.iv", "iii.ii", "iii.iii"):
+    DOCUMENTS[f"church-fathers/dionysius-works/{_div}"] = {
+        "certainty": "pseudonymous", "attribution_note": _DIONYSIUS_NOTE,
+        "basis": R1_DIONYSIUS}
+WORKS[("church-fathers/dionysius-works/i.iv", "i.iv.xi")] = {
+    "author": "Pseudo-Dionysius", "certainty": "pseudonymous",
+    "attribution_note": "A later forgery modelled on Letter VII, outside the corpus the "
+                        "other letters belong to.",
+    "basis": f"Catholic Encyclopedia (1909), Dionysius the Pseudo-Areopagite; {R1_DIONYSIUS}"}
+
+# The Creed of Nicaea Letter 125 quotes in Greek is cut under rule E
+# (`ingest.church_fathers.NOT_ENGLISH`).
+_CREED_NOTE = ("The Creed of Nicaea, which this letter quotes in full, is omitted: the "
+               "translator left it in Greek.")
+
 PASSAGE_NOTES: dict[tuple[str, str], str] = {
     **{("church-fathers/apostolic-fathers/iii.ii", key):
        "Chapters 11 and 12 are a later addition by another hand."
@@ -250,6 +448,31 @@ PASSAGE_NOTES: dict[tuple[str, str], str] = {
     # The Canonical Epistle's eleventh canon (ANF 6's elucidation; 3.2, moved by 4.4).
     ("church-fathers/third-century-3/iii.iii", "iii.iii.iii.xi"):
         "This canon is a later addition.",
+    (_BASIL_LETTERS, "ix.cxxvi"): _CREED_NOTE,
+    # Register I, 25 (to John of Constantinople and the other patriarchs): Barmby prints
+    # only the openings of the passages it shares with the Pastoral Rule, pointing to
+    # them there (his "III., 4" is Part II, chapter 4); his pointers are cut (rule G).
+    ("church-fathers/npnf212/iii.v", "iii.v.i.xviii"):
+        "Parts of this letter repeat the Book of Pastoral Rule (Part II, chapters 2 to 7) "
+        "and are given only there.",
+    # Leo's Letter CI: NPNF prints only part of it (rule G cuts the editor's pointer).
+    ("church-fathers/npnf212/ii.iv", "ii.iv.xcvi"):
+        "Only chapter III of this letter is translated in this edition.",
+    # Register I, 26: NPNF prints only part of it (rule G cuts the editor's pointer).
+    ("church-fathers/npnf212/iii.v", "iii.v.i.xix"):
+        "This letter opens as Book I, Letter VII does, and its opening is given only there.",
+    # Register II, 20: NPNF prints only part of it (rule G cuts the editor's pointer).
+    ("church-fathers/npnf212/iii.v", "iii.v.ii.x"):
+        "Two passages of this letter repeat Book II, Letter XIX almost word for word and are given only there.",
+    # Register XIII, 8: NPNF prints only part of it (rule G cuts the editor's pointer).
+    ("church-fathers/npnf213/ii", "ii.ix.v"):
+        "Most of this letter is the same as Book XIII, Letter IX, and is given only there.",
+    # Register XI, 64: the request for Saint Sixtus's relics and its grant, which Barmby
+    # (after Bede's copy and the Lucca manuscript) takes for an interpolation; the passage
+    # that holds them, by anchor.
+    ("church-fathers/npnf213/ii", "ii.vii.xxx/from-p45"):
+        "The request for Saint Sixtus's relics and its grant, in this passage, may be a "
+        "later addition: Bede's copy and the Lucca manuscript lack them.",
 }
 
 # Fields the registry's `attribution` object takes from DOCUMENTS; the rest are facts.

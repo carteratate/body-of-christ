@@ -667,6 +667,7 @@ class AggregateCheck(Check):
 
 # Document IDs (frozen in datapipeline/registry/works.json; a test holds the titles).
 CATECHISM = "9679c400-d314-5394-b916-f6fc27b50104"
+COMPENDIUM = "800373b1-d6c8-5a26-8910-8d1485b224c2"
 CANON_LAW = "aa889573-50b2-5a1d-9264-f309583c0c1b"
 SUMMA = "31b2bc0a-0b16-5002-822a-26d3215dd256"
 PSALMS = "12ffdbe3-6498-55b7-bef6-afbf368461ea"
@@ -685,6 +686,14 @@ QUANTA_CURA_1864 = "9b41d623-88c4-5e59-9984-a7134ba900a9"
 MIRARI_VOS = "891ae0fa-5a7f-518c-9d1c-9ad4f180bc77"
 UBI_LUTETIAM = "ba74d920-a179-5c9e-a1a5-5d677116c82a"
 RERUM_NOVARUM = "c5faaf87-76a5-57f0-990f-ab3c646953a7"
+# The Roman Curia (5.3a).
+DIGNITAS_PERSONAE = "dea730ca-05c0-55c7-8980-faac0f48fe0d"
+DIGNITAS_INFINITA = "fb73c774-c012-5763-a308-d829820992e5"
+IURA_ET_BONA = "89ac8924-e7f0-5c15-8242-576c71d9db55"
+DOMINUS_IESUS = "d09c88a7-5862-5dcc-b58a-5b25ae34f07b"
+# 5.3b's liturgical norms.
+REDEMPTIONIS_SACRAMENTUM = "517aabdf-6c5b-5025-bc9b-7a0f17760e8a"
+POPULAR_PIETY_DIRECTORY = "078efd37-bdf3-5fc2-a605-6069671b61bb"
 FAMILIARIS_CONSORTIO = "335e3467-a3fa-598d-892d-a75664ee4e77"
 ORDINATIO_SACERDOTALIS = "638693a3-342c-5614-9c9a-dd6817faf862"
 CONFESSIONS = "7f04ae49-2ffe-5cdf-acd9-2b7e8576b441"
@@ -892,6 +901,8 @@ ORDINARY: dict[str, tuple[str, str]] = {
                    "What does canon law require before a marriage can be celebrated?"),
     "summa": ("summa", "Is it ever lawful to tell a lie?"),
     "theologians": ("theologians", "How should a Christian love God?"),
+    "roman-curia": ("roman-curia",
+                    "What does the Church teach about in vitro fertilization?"),
 }
 
 # A reference-style question per collection, and the passage it names.
@@ -917,6 +928,8 @@ REFERENCES: dict[str, tuple[str, str, Match]] = {
                        Match(document=CONFESSIONS, anchor="xi.xxvii")),
     "theologians": ("theologians", "Anselm, Proslogium, chapter 2",
                     Match(document=PROSLOGIUM, anchor="iii.iii")),
+    "roman-curia": ("roman-curia", "Dignitas Personae 19",
+                    Match(document=DIGNITAS_PERSONAE, anchor="dignitas-personae/19")),
 }
 
 SEARCH_VECTOR_EXPRESSION = r"""
@@ -970,8 +983,25 @@ CHECKS: list[Check] = [
         collections=("catechism",),
         expect=all_of(
             Some(Match(document=CATECHISM, reference=r"2267", text="inadmissible")),
-            NoneOf(Match(text="practically non-existent", what="the 1997 text of §2267")),
+            # The CCC's own 1997 text; the Compendium's Q. 469, which gives it, carries a
+            # caution on its card (5.5.compendium-469-caution).
+            NoneOf(Match(document=CATECHISM, text="practically non-existent",
+                         what="the 1997 text of §2267")),
         ),
+    ),
+    SqlCheck(
+        id="5.5.compendium-469-caution", items="5.5, 4.4",
+        proves="The Compendium's Q. 469, written before the 2018 revision of CCC 2267, "
+               "carries a caution that points to CCC 2267.",
+        sql=f"""
+            SELECT count(*) FILTER (WHERE c.note = $2
+                                     AND c.metadata->>'note_kind' = 'authority') AS cautioned
+            FROM chunks c JOIN documents d ON d.id = c.document_id
+            WHERE c.document_id = $1 AND c.anchor = 'q/469' AND {VISIBLE}
+        """,
+        params=(COMPENDIUM, "Written before the 2018 revision of CCC 2267; for current "
+                            "teaching see CCC 2267."),
+        expect=Row({"cautioned": 1}),
     ),
     SqlCheck(
         id="4.2.ccc-2267-history", items="4.2, 1.6",
@@ -1301,6 +1331,52 @@ CHECKS: list[Check] = [
         expect=NoneOf(Removed("1.3d", reason="awaiting-permission",
                               what="held papal text")),
     ),
+    # ---- 5.3a: the Roman Curia answers the questions it was added for ------------------
+    SearchCheck(
+        id="5.3a.embryo-adoption", items="5.3a",
+        proves="A question on adopting frozen embryos is answered from Dignitas Personae.",
+        question="Is it morally permissible to adopt frozen embryos?",
+        collections=("roman-curia",),
+        expect=Some(Match(document=DIGNITAS_PERSONAE)),
+    ),
+    SearchCheck(
+        id="5.3a.human-dignity", items="5.3a",
+        proves="A question on human dignity is answered from Dignitas Infinita.",
+        question="What is the basis of the infinite dignity of every human person?",
+        collections=("roman-curia",),
+        expect=Some(Match(document=DIGNITAS_INFINITA)),
+    ),
+    SearchCheck(
+        id="5.3a.end-of-life", items="5.3a",
+        proves="A question on euthanasia and end-of-life care is answered from Iura et Bona.",
+        question="Is euthanasia ever permissible, and must every means be used to prolong life?",
+        collections=("roman-curia",),
+        expect=Some(Match(document=IURA_ET_BONA)),
+    ),
+    SearchCheck(
+        id="5.3a.salvation-outside-the-church", items="5.3a",
+        proves="A question on salvation outside the Church is answered from Dominus Iesus.",
+        question="Can people who are not members of the Church be saved?",
+        collections=("roman-curia",),
+        expect=Some(Match(document=DOMINUS_IESUS)),
+    ),
+    # ---- 5.3b: the liturgical norms answer the questions they were added for -----------
+    SearchCheck(
+        id="5.3b.extraordinary-ministers", items="5.3b",
+        proves="A question on lay ministers of Holy Communion is answered from Redemptionis "
+               "Sacramentum.",
+        question="When may lay people act as extraordinary ministers of Holy Communion?",
+        collections=("roman-curia",),
+        expect=Some(Match(document=REDEMPTIONIS_SACRAMENTUM)),
+    ),
+    SearchCheck(
+        id="5.3b.popular-piety", items="5.3b",
+        proves="A question on devotions and the liturgy is answered from the Directory on "
+               "Popular Piety.",
+        question="How should devotions like the Rosary and processions relate to the liturgy?",
+        collections=("roman-curia",),
+        expect=Some(Match(document=POPULAR_PIETY_DIRECTORY)),
+    ),
     SearchCheck(
         id="1.3d.ineffabilis-deus", items="1.3d, 2.4f",
         proves="Ineffabilis Deus is the 1855 printing, labelled as text from a scanned "
@@ -1420,14 +1496,16 @@ CHECKS: list[Check] = [
     SearchCheck(
         id="2.4d.exsurge-domine-31", items="2.4d, 3.4, 1.3d",
         proves="Luther's condemned proposition is found with its label, and its "
-               "explanation says Leo X condemned it.",
+               "explanation says Leo X or Exsurge Domine condemned it.",
         question="Does the just man sin in every good work?",
         collections=("papal",),
         expect=all_of(
             Some(Match(document=EXSURGE_DOMINE, anchor="exsurge-domine/31", voice="rejected",
                        label=r"^Condemned proposition 31 of Martin Luther")),
+            # Naming Leo X or Exsurge Domine says who condemned it; the explanation's
+            # wording varies between them (Carter, 28 Nov 2026, after batch 4).
             ExplanationSays(Match(document=EXSURGE_DOMINE, anchor="exsurge-domine/31"),
-                            (r"condemn|reject", r"Leo")),
+                            (r"condemn|reject", r"Leo|Exsurge Domine")),
         ),
     ),
     SearchCheck(
@@ -1500,7 +1578,7 @@ CHECKS: list[Check] = [
                           text_source="ocr")),
     ),
     SqlCheck(
-        id="2.4f.scanned-label-counts", items="2.4f, 1.2e, 1.3d, #399, 5.5",
+        id="2.4f.scanned-label-counts", items="2.4f, 1.2e, 1.3d, #399, 5.5, 5.6c",
         proves="Scanned text is labelled in every collection that holds it.",
         sql=f"""
             SELECT d.collection AS key, count(*) AS n
@@ -1511,8 +1589,10 @@ CHECKS: list[Check] = [
         # Church Fathers: Stromata III in Chadwick's English, from page images (#399).
         # Catechism: the Roman Catechism, McHugh and Callan through the OCR tool (5.5).
         # Papal documents: the encyclicals' 400, the exhortations' 150 and one other.
+        # Theology & Spirituality: the Ascent of Mount Carmel, Lewis through the OCR tool (5.6c).
         expect=CountsBy({}, at_least={"councils": 300, "papal": 551,
-                                      "church-fathers": 33, "catechism": 1026}),
+                                      "church-fathers": 33, "catechism": 1026,
+                                      "theologians": 219}),
     ),
 
     # ---- the other items since the spec was written -------------------------------------

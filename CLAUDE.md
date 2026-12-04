@@ -229,7 +229,9 @@ or deleting a migration already on `master` fails unless the file says
   refuses a malformed mark anywhere; H7 (heading-like paragraph unmarked) and H8 (chapter
   repeat without `chapter_title`) run only in collections listed under
   `H7_unmarked_heading` in `health_patterns.json`, which a collection joins when its adapter
-  marks. The API sends `headings` with chunk events (only when non-empty), restored
+  marks, and in the single documents listed there (`documents`; 5.6b's works join one at a
+  time). A ThML adapter marks a work's own headings with `ChapterPlan.headings` in
+  `ingest/thml_doc.py`. The API sends `headings` with chunk events (only when non-empty), restored
   results, bookmarks and reader passages (`app/headings.py`); the web draws them with
   `components/common/PassageBlocks.tsx` and draws an unmarked passage as before. The
   catechism collection (the CCC; the Compendium, whose bold question is a level-3 heading;
@@ -301,15 +303,22 @@ or deleting a migration already on `master` fails unless the file says
   Passage occurrence carrying a private source snapshot, so corpus pruning can remove the
   live chunk without erasing authored work. Update this entry when the migration lands.
 
-Migrations 0001–0034, 0036–0038 and 0040–0048 are committed (0044 and 0045 were applied on 16 Nov 2026; 0047 and 0046, which widened `documents_collection_check` to the new keys for 5.1b.3, on 23 Nov 2026; 0048, 5.1b.4's narrowing of that constraint to the eight keys, on 24 Nov 2026, ledger `20261125025359`, after the zero-old-keys count read 0 everywhere, Qdrant included); `0035_studies.sql` is drafted only (see above). **0039 is unused:** it was reserved for corpus-cleanup item 2.2a (#178), which landed as 0042/0043 so that it runs after the tables staging mirrors (Carter, 2 Nov 2026); the parked `feat/roman-curia-collection` branch's own 0039 still renumbers when it lands. **Two identity collisions exist — `0026_compare_runs_pricing` / `0026_guest_onboarding_continuity`, and `0027_reading_progress` / `0027_guest_transfer_readiness`.** All four hold live schema, and the two members of each pair touch disjoint tables, so order within a pair does not matter. Audit the Supabase migration ledger before renaming any of them.
+Migrations 0001–0034, 0036–0038 and 0040–0049 are committed (0044 and 0045 were applied on 16 Nov 2026; 0047 and 0046, which widened `documents_collection_check` to the new keys for 5.1b.3, on 23 Nov 2026; 0048, 5.1b.4's narrowing of that constraint to the eight keys, on 24 Nov 2026, ledger `20261125025359`, after the zero-old-keys count read 0 everywhere, Qdrant included; 0049, which adds `roman-curia` to that constraint for 5.3a, on 26 Nov 2026, ledger `20261127022446`, with Carter's approval); `0035_studies.sql` is drafted only (see above). **0039 is unused:** it was reserved for corpus-cleanup item 2.2a (#178), which landed as 0042/0043 so that it runs after the tables staging mirrors (Carter, 2 Nov 2026); the parked `feat/roman-curia-collection` branch's own 0039 became 0049 in 5.3a. **Two identity collisions exist — `0026_compare_runs_pricing` / `0026_guest_onboarding_continuity`, and `0027_reading_progress` / `0027_guest_transfer_readiness`.** All four hold live schema, and the two members of each pair touch disjoint tables, so order within a pair does not matter. Audit the Supabase migration ledger before renaming any of them.
 
 `chunks.content_embedding` and `chunks.annotation_embedding` exist but are **unused** —
 NULL in every row, and no pgvector operator (`<=>`, `<->`, `<#>`) appears anywhere in the
-repo. Qdrant owns all vector search. Production holds two Qdrant collections: `chunks-republish-2026-10`, which is live, and `chunks`,
-the pre-republish corpus, kept for rollback until 4.1b step 13 deletes it. The
+repo. Qdrant owns all vector search. Production holds one passage collection per publish,
+`chunks-<release>`: the live one, plus the previous one until its publish's rollback
+window closes and `drop-old-collection` deletes it. The
 V5 `facets` and `questions` collections exist only if a V5 `embed` run creates them.
+The cluster is Qdrant Cloud's free tier (1 GB RAM, 4 GB disk), and a publish holds two
+passage collections at once, so collections a stage creates are **int8 scalar-quantized**:
+the int8 copy in RAM, the float32 originals on disk (`datapipeline/qdrant_schema.py`; §5
+for the search side). Collections created before that change keep float32 in RAM until a
+publish replaces them.
 The API reads the collection or alias `QDRANT_READ_COLLECTION` names (default `chunks`;
-production reads the alias `chunks_live` since 10 Nov 2026, which targets `chunks-republish-2026-10` since the Phase 4 cutover on 20 Nov 2026; a 2.2w publish switches it), and
+production reads the alias `chunks_live` since 10 Nov 2026; a 2.2w publish switches it to
+its own collection), and
 `/health/search` reports it and its target. Production's Qdrant runs in **strict mode**: it
 refuses a filter on a payload field with no index, so the API filters on `searchable`
 only once the read collection has that boolean index (`qdrant_client.searchable_indexed`).
@@ -358,9 +367,11 @@ failures consistently. See §18.
 `rag/collection_scope.py`). The request lists what to search; a `CollectionScope` holds the
 complement, and retrieval excludes only those values (Qdrant `must_not`, SQL
 `genre IS NULL OR genre <> ALL(...)`), so a document without a genre or issuer is searched
-under every selection. Only the papal collections can be narrowed (`GENRES_BY_COLLECTION`,
-`ISSUERS_BY_COLLECTION` in `constants.py`, `papal` included, the genres a copy of `datapipeline/registry/genres.py`
-kept equal by a test). A search without scopes sends master's exact Qdrant filter and SQL
+under every selection. Only `papal` and `roman-curia` (5.3a) can be narrowed this way
+(`GENRES_BY_COLLECTION`, `ISSUERS_BY_COLLECTION` in `constants.py`, the genres a copy of
+`datapipeline/registry/genres.py` kept equal by a test); Roman Curia's issuers are its offices
+(`ddf`; `ccdds`, the worship congregation, 5.3b), listed under "Office" (`ISSUER_HEADINGS`,
+`ISSUER_LABELS` in `lib/collection-scopes.ts`). A search without scopes sends master's exact Qdrant filter and SQL
 (`tests/test_collection_scope.py`); keep it that way.
 
 **The work filter narrows a collection to some of its documents** (`documents`, by document ID,
@@ -389,6 +400,16 @@ first, falling back to the most-matched when none reaches half. It was made prod
 without a judged run (Carter, 13 Nov 2026). The mode is part of `shared_runner.py`'s pool
 shape. Keyword search needs only the question, so the runner and the eval capture start it
 as a task before embed and await it where RRF reads it; an earlier failure cancels it.
+
+**Vector search oversamples and rescores** (`retrieve_vector.search_params`). Every Qdrant
+query sends `quantization: {rescore, oversampling}`: HNSW finds `limit × oversampling`
+candidates on the int8 copy and rescoring re-ranks them on the float32 originals.
+Defaults `QDRANT_OVERSAMPLING=4.0` and `QDRANT_RESCORE=true`; `RetrievalConfig.qdrant_oversampling`
+and `qdrant_rescore` pin either per pipeline, like `rrf_k`, and `shared_runner.py`'s pool
+shape includes them. A collection without quantization ignores both. Measured on 29 Nov
+2026 against full precision (67 paid check questions and 30 real queries, 453 searches):
+oversampling 4.0 and 2.0 with rescore both kept every search's exact top 50, while int8
+without rescore kept 99% of each top 10.
 
 **RRF `k` is a per-pipeline axis, not a constant.** It defaults to `settings.rrf_k`
 (env `RRF_K`, 20) and is overridden per pipeline by `RetrievalConfig.rrf_k`, so an eval
@@ -628,8 +649,13 @@ Auto-save on toggle/quota/translation change is debounced `PUT /v1/preferences` 
   guest's saved draft, an old tab): `canonicalCollectionKey` translates them, and a
   restored old papal search becomes a Papal documents genre selection
   (`canonicalSearchFilters`), so the web never sends an old key (Carter, 23 Nov 2026).
-- **Datapipeline (5.1b.3):** `publication.SOURCE_ADAPTERS` builds the eight published
-  collections; `SOURCE_BUILDS` builds the ten sources (`sources/<key>/`, the old names),
+- **Roman Curia (5.3a):** published on 28 Nov 2026 (batch 4) and offered since its release
+  PR, which moved it from `UNRELEASED_COLLECTIONS` into `COLLECTIONS` and added it to the
+  `/evaluate` prompt. Its 60 documents are excerpt-only (the vatican.va basis). A later
+  collection can use `UNRELEASED_COLLECTIONS` the same way: accepted by the API, labelled
+  wherever a stored result names it, not offered until its documents are published.
+- **Datapipeline (5.1b.3):** `publication.SOURCE_ADAPTERS` builds the nine published
+  collections; `SOURCE_BUILDS` builds the eleven sources (`sources/<key>/`, the old names),
   which the work registry, the 0.1a to 0.1c checks, their known defects and the embedding
   overlap stay keyed by (`collection_keys.source_of`). Until 5.1b.3's publish is applied,
   live rows carry the old keys, and 2.2w reads them as part of the new key
@@ -681,7 +707,7 @@ What focused changes, all derived from the plan:
 
 | | Standard | Focused |
 |---|---|---|
-| Collections | 1–8 | exactly 1 |
+| Collections | 1–9 | exactly 1 |
 | `terminal_candidate_budget` | `settings.llm_pool_global_cap` | 25 |
 | `max_passages_per_source` | 2 | 4 | *(per **chapter** for chapter-keyed collections — see below)* |
 | Bible HyDE | genre-selected subset | all genres, fused as one retrieval family (`hyde_s25.run(..., all_bible_genres=True)`) |

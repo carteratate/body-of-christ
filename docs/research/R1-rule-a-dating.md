@@ -317,6 +317,139 @@ Each item has a recommendation. **Carter accepted every recommendation on 5 Oct 
 
 Carter approved every result on 15 Nov 2026 (Decision log "Cyprian's correspondents under rule A (3.1, C-02)"). No new Church act was found.
 
+## Addendum (5.6a, 23 Nov 2026): Basil (NPNF2-08)
+
+5.6a's research step for Basil's three works in NPNF2-08 (*On the Holy Spirit*, the *Hexaemeron*, the letters), by this file's method, with two sources this file did not use before:
+
+- **Quasten, vol. III in English, in its Spanish edition:** *Patrología* II, *La edad de oro de la literatura patrística griega* (BAC, 1978), Internet Archive item [`QUASTENPatrologaII`](https://archive.org/details/QUASTENPatrologaII), read through the search-inside service. Every English copy of vol. III on the Internet Archive is lending-only, and its search-inside returned 403 (23 Nov 2026). The scan is two pages a leaf; printed page = 2 × leaf − 8 (left) or − 7 (right), checked at leaf 119, which prints p. 231, the page Quasten's own cross-reference to *De Spiritu Sancto* names.
+- **Fedwick (1981):** P. J. Fedwick, "A Chronology of the Life and Works of Basil of Caesarea" and "The Works of Basil of Caesarea" (its list of Dubia and Spuria, which follows CPG 2900), in Fedwick, ed., *Basil of Caesarea: Christian, Humanist, Ascetic* (Toronto, 1981), read in the transcription at [uecf.net](https://www.uecf.net/books/basil-of-caesarea-symposium/), chapters 6 and 7. The CPG itself was not reachable.
+
+**Rule A.** Basil was baptized as an adult, from a Christian family: Quasten (pp. 224-225) puts the baptism before his journey to the monks, Fedwick's chronology ("357 (or 358)") after it and after Letter 1. That difference decides nothing, because Basil is a Doctor of the Church and limit 2 passes a Doctor's works whatever their date. (This file's table above listed him for dating; limit 2 makes that unnecessary.) What rule A leaves out of his volume is the work of other writers:
+
+| Work or letters | Result | Basis |
+|---|---|---|
+| *On the Holy Spirit*, the *Hexaemeron*, every letter of Basil's (Letter 1 and his letters to Libanius included) | include | Limit 2 (Doctor). Dates for the facts: *On the Holy Spirit* about 375 (Quasten p. 231); the *Hexaemeron* before 370 (pp. 238-239) |
+| Letters 336, 338, 340, 341, 343, 345 to 347, 349, 352, 354, 355, 357, 358 (Libanius to Basil) | exclude | Libanius was "un pagano declarado" (Quasten p. 245): not a Christian |
+| Letters 39 and 40 (Julian to Basil) | exclude | In the name of the emperor Julian, who had abandoned the faith (the testimony of the Fathers). Quasten (p. 248) calls the Julian correspondence (39 to 41, 360) spurious; errors fall toward exclusion. **For Carter** |
+| Letter 8, to the Caesareans | include (Carter's decision) | By Evagrius Ponticus (Bousset, Melcher; Quasten p. 247; Fedwick, Spuria), whom the Second Council of Nicaea's definition condemns by name ("the mythical speculations of Origen, Evagrius and Didymus", vendored `councils/ecum-07-second-council-of-nicaea.html`). Limit 1 would leave it out; Carter kept it on 24 Nov 2026, credited to Evagrius with a note (Decision log "Basil's Letter 8 (5.6a)") |
+| Every other letter | include | Basil's (limit 2), or another writer's presumed in communion |
+
+**Rule H (labels).** Quasten pp. 244-249 and Fedwick's Spuria agree on each:
+
+| Letters | Credited to | Certainty |
+|---|---|---|
+| 10, 38 (CPG 3196), 189 | Gregory of Nyssa | disputed |
+| 16 (an extract of his *Against Eunomius*) | Gregory of Nyssa | genuine |
+| 47 (about Basil; the Benedictines give it to Gregory's father, in his son's hand), 169, 170, 171 | Gregory of Nazianzus (Fedwick) | disputed |
+| 167 (Gregory's Letter 66) | retired as a duplicate: Gregory's own copy is built from NPNF2-07 (Decision log, 24 Nov 2026) | |
+| 187 ("Antipater to Basil") | Antipater, governor of Cappadocia | genuine |
+| 335, 337, 339, 344 (Fedwick's Dubia), 342 (Fedwick's Spuria; Quasten counts 335 to 346 authentic) | Basil | disputed |
+| 41 to 45, 50, 81, 197 §2 (Cavallin), 348, 350, 351, 353, 356, 359, 366 (extracts of Clement's *Stromata*) | Pseudo-Basil | pseudonymous (rule B keeps them: no source names their writers heretics) |
+| 360, on images | Pseudo-Basil | pseudonymous; spurious (Quasten), but the Second Council of Nicaea quoted it, so rule D keeps it |
+
+Letters 166 and 321 are Gregory of Nazianzus's too (Fedwick), and Letters 361 to 365 (the Apollinarius correspondence and the letter to Theodosius) are disputed or spurious, but NPNF2-08 prints none of their text, so nothing is built. Quasten (p. 247) reports Schäfer's doubts on Letters 53 and 54 as one scholar's; they stay Basil's.
+
+5.6a records these decisions in its removal entries (rm-11501 to rm-11551, rm-11522 to rm-11531 retired), in `attributions.BASIL_LETTER_LABELS` and in each work's `rule_a` in works.json, not in `rule_a_R1.json`, which 3.1's `rule_removals.py` reads as its own complete list.
+
+## Addendum (5.6a, 24 Nov 2026): Cyril of Jerusalem and Gregory of Nazianzus (NPNF2-07)
+
+By the method of the Basil addendum above (Quasten's vol. III in its Spanish edition, `QUASTENPatrologaII`, search-inside; printed page = 2 × leaf − 8 or − 7).
+
+**Rule A.** Cyril of Jerusalem (Doctor, 1882) and Gregory of Nazianzus (Doctor, 1568) pass by limit 2, so none of their works is dated for rule A. NPNF2-07 prints no letter or work by anyone else: the 23 letters of its "Correspondence with Saint Basil" division are Gregory's to Basil and others (Letter XLI written in his father's name, still his own).
+
+**Rule H.**
+
+| Work | Credited to | Certainty | Basis |
+|---|---|---|---|
+| Procatechesis and Lectures 1 to 18 | Cyril of Jerusalem | genuine | "todos aceptan unánimemente como auténticas las catequesis prebautismales" (Quasten p. 406) |
+| Mystagogical Lectures (19 to 23) | Cyril of Jerusalem | disputed | Codex Monac. gr. 394 gives them to Cyril's successor John (386-417); Schermann, Swaans, Richard and Telfer follow it; Cross and others argue a common author; Quasten (p. 407): neither the manuscripts nor the cross-references settle it. The Catechism cites them as Cyril's ("St. Cyril of Jerusalem, Catech. myst."), which rule H follows first |
+| Select Orations (24) and Select Letters (96 with text) | Gregory of Nazianzus | genuine | Quasten's account of the orations (pp. 264-271) and letters (pp. 272-275) raises no doubt of authorship (a search of those leaves for "auténtic", "espuri" and "dudos" finds none); Letters LXV and LXVI, "sometimes attributed to Basil" (the editor), are Basil's 166 and 167, which Fedwick gives to Gregory (Basil addendum) |
+
+Dates for the facts: the lectures "347 or 348" (Quasten p. 404); the orations and letters span Gregory's life and carry none.
+
+## Addendum (5.6a, 26 Nov 2026): Leo and Gregory the Great (NPNF2-12, NPNF2-13)
+
+**Rule A.** Leo the Great (Doctor, 1754) and Gregory the Great (Doctor, 1298) pass by limit 2. Their collections keep letters by others, each judged for itself:
+
+| Letter | Writer | Decision | Basis |
+|---|---|---|---|
+| Leo, Letter XXI | Eutyches | leaves (limit 1) | Condemned by name: Second Council of Constantinople (553), anathema 11, the act cited for Origen |
+| Leo, Letter LII | Theodoret of Cyrus | stays | Never condemned by name: Constantinople II condemned his writings against Cyril (anathema 13), not him, and Chalcedon received him. His communion changed: he held out against the Union of 433 and joined it once he was no longer asked to condemn Nestorius explicitly (Quasten, Patrología II, p. 597). This letter is his appeal to Leo from the Robber Synod's deposition in 449, which Leo annulled (ibid.; p. 605 takes his Letters 113, 116 and 145 as written in 449), so it was written in communion |
+| Leo, Letters XXII, XXVI (Flavian of Constantinople), LVI (Galla Placidia), LXVIII (Ceretius, Salonius and Veranus), XCVIII (Council of Chalcedon), CI (Anatolius of Constantinople) | as named | stay | Bishops, a council and an empress in communion with Leo when they wrote, as his replies show; none condemned by name |
+| Gregory, Register II, 54 (Licinianus of Cartagena); III, 57 (John of Ravenna); IX, 127 (Columbanus); XIV, 16 (Felix of Messana) | as named | stay | Bishops and an abbot in communion; none condemned by name |
+| Gregory, Register IX, 61 | Recared | stays | A convert from Arianism, received in 587 and with his Church at Toledo in 589; the letter dates from about 598-9 (Barmby's notes to IX, 61 and IX, 122), after his reception |
+
+**Rule H.** From the translators' notes (copied to `editorial_judgments` first):
+
+| Work | Credited to | Certainty | Basis |
+|---|---|---|---|
+| Leo's Letters, Sermons; Gregory's Pastoral Rule and Register | Leo; Gregory | genuine | CPL 1656, 1657, 1712 and 1714. Feltoe rejects Quesnel's doubt about Letter XVII; the bracketed words his notes doubt inside Sermons XXXIII, LXVII and LXXII stay in their brackets |
+| Register XIV, 17, to Felix of Messana | Pseudo-Gregory the Great | pseudonymous | "Open to grave suspicion … an unskilful imitation of his style"; Jaffé lists it among the spurious (Barmby's note) |
+| Register IX, 61, Recared to Gregory | Recared | disputed | "The genuineness of this letter is considered doubtful. It may have been a forgery founded on Epistle CXXII." (Barmby) |
+| Register XIII, 8 and 9, privileges for Brunhild's foundations at Autun | Gregory the Great | disputed | "The genuineness, or at any rate the freedom from interpolation, of all these three Epistles is disputed. The Benedictine Editors … defend their authenticity." (Barmby, under XIII, 10, which NPNF2-13 prints only as a pointer) |
+| Register XI, 64, the Book of Answers to Augustine of Canterbury | Gregory the Great | genuine | Barmby prefers Bede's copy and finds internal evidence of authenticity in the Preface. The request for Saint Sixtus's relics and its grant, absent from Bede and the Lucca manuscript, "may be regarded as an interpolation": its passage carries that caution |
+
+The works carry no dates: as Doctors, neither is dated for rule A, and the letters and sermons span their pontificates.
+
+## Addendum (5.6a, 28 Nov 2026): Ambrose (NPNF2-10)
+
+Quasten's Latin volume is read in its Spanish edition (*Patrología* III, BAC 1981, ed. Angelo Di Berardino; archive.org `QUASTENPatrologiaIII`, full text).
+
+**Rule A.** Ambrose (Doctor, 1298) passes by limit 2. Of what NPNF2-10 prints by others, the Memorial of Symmachus (the prefect's plea for the Altar of Victory, which Letter XVIII answers) leaves: its author was not a Christian.
+
+**Rule H.** Every work the volume prints is Ambrose's, genuine:
+
+| Work | Quasten (Spanish III) | Date given |
+|---|---|---|
+| De officiis ministrorum | p. 192 | proposals run from 377 (Baronius) to 391 (the Maurists) |
+| De virginibus, De viduis | pp. 193-194 | 377; 377 to 378 |
+| De fide ad Gratianum | p. 196 | books I and II 377 to 378, III to V by 380 |
+| De Spiritu sancto | p. 197 | finished 381 |
+| De mysteriis | p. 199 | about 390; "Faller y Botte han demostrado la autenticidad ambrosiana del escrito" |
+| De paenitentia | p. 201 | 384 to 394 |
+| De excessu fratris | p. 202 | 378 |
+| Sermo contra Auxentium, letters | p. 204 | 386; of the 91 letters only Ep. 23 is held not genuine, and NPNF2-10 does not print it |
+## Addendum (5.6a, 28 Nov 2026): Pseudo-Dionysius (Parker's translation)
+
+**Rule A.** The author is unknown, writing at the close of the fifth century under the name of Dionysius the Areopagite ("the first appearance of the pseudo-epigraphical writings cannot be placed earlier than the latter half, in fact at the close, of the fifth century", Catholic Encyclopedia, "Dionysius the Pseudo-Areopagite"). Unknown authors are presumed in communion (Decision log "Unknown authors"), and the corpus is a received work (rule D).
+
+**Rule H.**
+
+| Work | Credited to | Certainty | Basis |
+|---|---|---|---|
+| Divine Names, Mystic Theology, the two Hierarchies, Letters I to X | Pseudo-Dionysius | pseudonymous | "The writings themselves form a collection of four treatises and ten letters" (Catholic Encyclopedia) |
+| Letter XI, to Apollophanes | Pseudo-Dionysius | pseudonymous, noted as a later forgery | "An eleventh letter to Apollophanes, given in Migne, P.G., III, 1119, is a medieval forgery based on the seventh letter" (ibid.). No source at hand dates it after 750, so rule C does not apply, and its writer is no known heretic (rule B keeps it) |
+
+## Addendum (5.6a, 28 Nov 2026): Chrysostom (NPNF1-09)
+
+Quasten's volume on the Greek Fathers after Nicaea is read in its Spanish edition (*Patrología* II, BAC 1978; archive.org `QUASTENPatrologaII`, full text), chapter "San Juan Crisóstomo", pp. 470-525.
+
+**Rule A.** John Chrysostom (Doctor, 1568) passes by limit 2. The one other writer the volume prints, Pope Innocent I (two letters in the correspondence with Rome), wrote in communion and stays, credited to him.
+
+**Rule H.** Every work the volume prints under Chrysostom's name is his, genuine (Innocent I's two letters are credited to Innocent):
+
+| Work | Quasten (Spanish II) | Date given |
+|---|---|---|
+| De sacerdotio | pp. 509-511 | none in the work; Socrates puts it in his diaconate (381 to 386), and Jerome had read it by 392 |
+| Paraeneses ad Theodorum lapsum | p. 515 | "while he was still an anchorite"; no year |
+| Ad viduam iuniorem | p. 516 | about 380 |
+| Panegyrics of Ignatius and Babylas | p. 507 | none |
+| Catecheses ad illuminandos | p. 502 | probably Lent 388 |
+| De statuis | p. 508 | 387 |
+| In Eutropium, two homilies | p. 509 | 399 |
+| Quod nemo laeditur nisi a se ipso | p. 520 | 405 or 406, in his second exile |
+| Letters to Olympias; to Innocent | p. 522 | from exile (404 to 407); the first to Innocent after Easter 404, the second late 406 |
+
+The three homilies on the power of demons, *Concerning Lowliness of Mind* and the single homilies on the paralytic, to those absent from the assembly and against publishing the errors of the brethren are not dated by Quasten, and none is doubted.
+
+Quasten's list of spurious writings (p. 523) reports Holl's proof that *In paralyticum in die mediae Pentecostes* (PG 61,777-782) is Amphilochius of Iconium's and that *In illud: Pater si possibile est* (PG 61,751-756) is compiled from one of his homilies, and gives Stephens's NPNF1-09 translations as their English. The volume's two homilies are not those. Its "Father if it be possible" homily is the one printed with the subtitle "and against Marcionists and Manichæans; also, that we ought not to rush into danger", and its paralytic is the one "let down through the roof: and concerning the equality of the divine Father and the Son", where Holl's is a homily for mid-Pentecost. Quasten names neither of the volume's homilies as doubtful, so both stay genuine. Carter agreed on 29 Nov 2026 (Decision log). (The PG columns of the volume's two were not checked: NPNF1-09 does not print them.)
+
+## Addendum (5.6a, 29 Nov 2026): Chrysostom (NPNF1-10)
+
+**Rule A.** Chrysostom's homilies on Matthew alone; limit 2 passes them.
+
+**Rule H.** Quasten (Spanish II, p. 485): the ninety homilies are the oldest complete patristic commentary on the first Gospel, preached at Antioch "con toda probabilidad el año 390", and nowhere doubted. Genuine, c. 390.
+
 ## Files
 
 - `datapipeline/registry/rule_a_R1.json`: 216 entries, as described above, and 16 more for Cyprian's correspondents since 3.1 (232).

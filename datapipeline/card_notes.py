@@ -19,7 +19,8 @@ What this writes, in metadata keys as 2.4f did (no migration):
   `record` or `overview`; a `record` or `overview` entry may have no kind), and
   `metadata.card_translator`, the translator for the card (works.json's `card_translator`,
   written once by `scripts/document_facts_registry.py` from `card_translator()`; an empty
-  string where the card names none because the header's badge or the notice does);
+  string where the card names none because the header's badge or the notice does, or
+  because the work was written in English, `WRITTEN_IN_ENGLISH`);
 - a passage with a note: its note rewritten to the fixed wording and `metadata.note_kind`;
 - a passage from a second edition (a council's; Stromata III in Chadwick's English):
   `metadata.translator`, that edition's translator, so a document translated by two
@@ -133,6 +134,33 @@ PASSAGE_NOTES: dict[str, Note | None] = {
     "which the English translation does not print.": caution(
         "incomplete", "The Latin text ends this article with a short reply to all the "
                       "objections together, which the English translation does not print."),
+    # 5.6a: Gregory's Register I, 25, whose passages shared with the Pastoral Rule NPNF2-12
+    # prints only there.
+    "Parts of this letter repeat the Book of Pastoral Rule (Part II, chapters 2 to 7) and "
+    "are given only there.": caution(
+        "incomplete", "Parts of this letter repeat the Book of Pastoral Rule (Part II, "
+                      "chapters 2 to 7) and are given only there."),
+    # 5.6a: letters NPNF2-12 and NPNF2-13 print only in part, the rest under another.
+    "Only chapter III of this letter is translated in this edition.": caution("incomplete", "Only chapter III of this letter is translated in this edition."),
+    "This letter opens as Book I, Letter VII does, and its opening is given only there.": caution("incomplete", "This letter opens as Book I, Letter VII does, and its opening is given only there."),
+    "Two passages of this letter repeat Book II, Letter XIX almost word for word and are given only there.": caution("incomplete", "Two passages of this letter repeat Book II, Letter XIX almost word for word and are given only there."),
+    "Most of this letter is the same as Book XIII, Letter IX, and is given only there.": caution("incomplete", "Most of this letter is the same as Book XIII, Letter IX, and is given only there."),
+    # 5.6a: Gregory's Register XI, 64 (Barmby's note).
+    "The request for Saint Sixtus's relics and its grant, in this passage, may be a later "
+    "addition: Bede's copy and the Lucca manuscript lack them.": caution(
+        "authorship", "The request for Saint Sixtus's relics and its grant, in this passage, "
+                      "may be a later addition: Bede's copy and the Lucca manuscript lack "
+                      "them."),
+    # The Compendium's answers on CCC text revised after 2005 (`catechism_compendium.
+    # SUPERSEDED`; Carter, 29 Nov 2026).
+    "Written before the 2018 revision of CCC 2267; for current teaching see CCC 2267.":
+        caution("authority", "Written before the 2018 revision of CCC 2267; for current "
+                             "teaching see CCC 2267."),
+    # 5.6a: Basil's Letter 125, whose Greek creed is cut under rule E.
+    "The Creed of Nicaea, which this letter quotes in full, is omitted: the translator left "
+    "it in Greek.": caution(
+        "incomplete", "The Creed of Nicaea, which this letter quotes in full, is omitted: the "
+                      "translator left it in Greek."),
 }
 # `summa._missing_note`'s wordings, each exactly as built: a new one stops the build
 # until it is added here.
@@ -144,6 +172,25 @@ for _units in ("ad 2, ad 3", "sc 2"):
 # notes the card and the overview show. An empty tuple drops it: the header already says
 # it, with the author's label and its certainty tag (rule 1).
 FACT_NOTES: dict[str, tuple[Note, ...]] = {
+    # Universi Dominici Gregis and Normas Nonnullas (5.4): how the law came to read as it
+    # does is document-wide (rule 2). The history documents' own caution is their
+    # superseded note, which the card shows with a link to the current text.
+    "The text as amended by Benedict XVI in the motu proprio Normas Nonnullas (22 February "
+    "2013), which changed Nos. 35, 37, 43, 46 § 1, 47 to 50, 51 § 2, 55 § 3, 62, 64, 70 § 2, "
+    "75 and 87. No. 33's limit of 120 Cardinal electors is unchanged: on 30 April 2025 the "
+    "Congregation of Cardinals declared, in a statement published by the Holy See Press "
+    "Office, that Pope Francis had dispensed from it by creating more electors.": (overview(
+        "The text as amended by Benedict XVI in the motu proprio Normas Nonnullas (22 "
+        "February 2013), which changed Nos. 35, 37, 43, 46 § 1, 47 to 50, 51 § 2, 55 § 3, 62, "
+        "64, 70 § 2, 75 and 87. No. 33's limit of 120 Cardinal electors is unchanged: on 30 "
+        "April 2025 the Congregation of Cardinals declared, in a statement published by the "
+        "Holy See Press Office, that Pope Francis had dispensed from it by creating more "
+        "electors."),),
+    "It also amends Benedict XVI's motu proprio De aliquibus mutationibus (11 June 2007), "
+    "which had replaced No. 75; that act is published in Latin only, on vatican.va.": (
+        overview("It also amends Benedict XVI's motu proprio De aliquibus mutationibus (11 "
+                 "June 2007), which had replaced No. 75; that act is published in Latin only, "
+                 "on vatican.va."),),
     # The Roman Catechism (5.5): read with care on every card; the header names the work.
     "Catechism of the Council of Trent, a historical catechism; for current teaching see "
     "the Catechism of the Catholic Church": (caution(
@@ -154,6 +201,44 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
     "English translation. The official Latin is on vatican.va.": (overview(
         "Canons 295, 296, 579, 695 and 700 are not shown: their current text has no "
         "English translation. The official Latin is on vatican.va.", "incomplete"),),
+    # 5.6b's Life of St. Teresa (`ingest.theologians.LIFE_NOTE`): a document-wide fact.
+    "Teresa's chapter headings, left out of the original translation, follow Benedict "
+    "Zimmerman's 1904 edition.": (overview(
+        "Teresa's chapter headings, left out of the original translation, follow Benedict "
+        "Zimmerman's 1904 edition."),),
+    # 5.6b's Story of a Soul (`ingest.theologians.THERESE_NOTE`): a document-wide fact.
+    "Its Counsels and Reminiscences are her sayings as her novices recorded them.": (
+        overview("Its Counsels and Reminiscences are her sayings as her novices recorded "
+                 "them."),),
+    # 5.6b's Practice of the Presence of God (`ingest.theologians.LAWRENCE_NOTE`).
+    "Its Conversations are attributed to Joseph de Beaufort; the close of the Fourth draws on "
+    "other accounts.": (
+        overview("Its Conversations are attributed to Joseph de Beaufort; the close of the "
+                 "Fourth draws on other accounts."),),
+    # The dates of 5.6b's Newman texts (`ingest.theologians.APOLOGIA_NOTE`,
+    # `DEVELOPMENT_NOTE` and `IDEA_NOTE`).
+    "First published in 1864; this is the revised text of 1865.": (
+        overview("First published in 1864; this is the revised text of 1865."),),
+    "First published in 1845; this is the revised text of 1878.": (
+        overview("First published in 1845; this is the revised text of 1878."),),
+    "Its discourses date from 1852; its lectures and essays on university subjects, from "
+    "1854 to 1858.": (
+        overview("Its discourses date from 1852; its lectures and essays on university "
+                 "subjects, from 1854 to 1858."),),
+    # 5.6b's Pensées (`ingest.theologians.PENSEES_NOTE`).
+    "Fragments left at his death in 1662, in the order and numbering of Léon Brunschvicg's "
+    "edition.": (
+        overview("Fragments left at his death in 1662, in the order and numbering of Léon "
+                 "Brunschvicg's edition."),),
+    # 5.6b's Abandonment (`ingest.theologians.ABANDONMENT_NOTE`).
+    "In Henri Ramière's revised edition, which arranged the treatise into books and "
+    "chapters and gave them their titles.": (
+        overview("In Henri Ramière's revised edition, which arranged the treatise into "
+                 "books and chapters and gave them their titles."),),
+    # 5.6b's Autobiography of St. Ignatius (`ingest.theologians.IGNATIUS_NOTE`).
+    "Ignatius dictated it to Luis Gonçalves da Câmara, whose preface opens it.": (
+        overview("Ignatius dictated it to Luis Gonçalves da Câmara, whose preface opens "
+                 "it."),),
     # 3.2's labels.
     # The header names the Church of Smyrna.
     "A letter of the Church of Smyrna on Polycarp's death; its writer, Evarestus, is named "
@@ -171,6 +256,7 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
     "Its attribution to Pamphilus is doubtful.": (),
     "Its attribution to Methodius is doubtful.": (),
     "Its attribution to Lactantius is doubtful.": (),
+    "Its attribution to Basil is doubtful.": (),
     "Not by Gregory Thaumaturgus.": (),
     "Written by Hegemonius; Archelaus is the bishop who debates Mani in it.": (
         overview("Archelaus is the bishop who debates Mani in it."),),
@@ -197,6 +283,51 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
                      "(canon 1).")),
     "Some passages are omitted: the translators left them in Latin and no public-domain "
     "English translation exists.": (LATIN_OMITTED,),
+    # 5.6a's labels on Basil's letters. The header names the writer and the certainty.
+    "Transmitted among Basil's letters, but not his.": (),
+    "Transmitted among Basil's letters; scholars now assign it to Gregory of Nyssa.": (
+        caution("authorship", "Transmitted among Basil's letters."),),
+    "Transmitted among Basil's letters; Fedwick (1981) assigns it to Gregory of Nazianzus.": (
+        caution("authorship", "Transmitted among Basil's letters."),),
+    "An extract from Gregory of Nyssa's Against Eunomius, transmitted among Basil's "
+    "letters.": (caution("authorship", "An extract from Against Eunomius, transmitted among "
+                                       "Basil's letters."),),
+    "Transmitted among Basil's letters, but written about him; the Benedictine editors give "
+    "it to Gregory of Nazianzus's father, written in his son's hand.": (caution(
+        "authorship", "Transmitted among Basil's letters, but written about him; the "
+                      "Benedictine editors give it to Gregory's father, written in his son's "
+                      "hand."),),
+    # The header names Evagrius (rule 1), so the card says the rest.
+    "Scholars now give this letter to Evagrius Ponticus, whose teachings the Second Council "
+    "of Nicaea condemned.": (caution(
+        "authorship", "Long read as Basil's; scholars now give it to this writer, whose "
+                      "teachings the Second Council of Nicaea condemned."),),
+    "Some manuscripts give these lectures to Cyril's successor, John of Jerusalem; the "
+    "Catechism cites them as Cyril's.": (caution(
+        "authorship", "Some manuscripts give these lectures to Cyril's successor, John of "
+                      "Jerusalem; the Catechism cites them as Cyril's."),),
+    # 5.6a: Gregory the Great's Register (Barmby's notes). The header names Recared.
+    "Its genuineness is doubted: it may be a forgery based on Gregory's letter to Recared.": (
+        caution("authorship", "Its genuineness is doubted: it may be a forgery based on "
+                              "Gregory's letter to the king."),),
+    "Its genuineness, or at least its freedom from later additions, is disputed; the "
+    "Benedictine editors defend it.": (caution(
+        "authorship", "Its genuineness, or at least its freedom from later additions, is "
+                      "disputed; the Benedictine editors defend it."),),
+    "Not by Gregory: an imitation of his style, judged spurious.": (
+        caution("authorship", "An imitation of Gregory's style, judged spurious."),),
+    # 5.6a: Pseudo-Dionysius (the header names the pseudonym).
+    "Written about 500 under the name of Dionysius the Areopagite, the Athenian Paul "
+    "converted (Acts 17:34).": (caution(
+        "authorship", "Written about 500 under the name of Dionysius the Areopagite, the "
+                      "Athenian Paul converted (Acts 17:34)."),),
+    "A later forgery modelled on Letter VII, outside the corpus the other letters belong "
+    "to.": (caution("authorship", "A later forgery modelled on Letter VII, outside the corpus "
+                                  "the other letters belong to."),),
+    "A later addition to Basil's letter to Ambrose.": (
+        caution("authorship", "A later addition to Basil's letter to Ambrose."),),
+    "Not by Basil. The Second Council of Nicaea (787) quoted it as his.": (
+        caution("authority", "The Second Council of Nicaea (787) quoted it as Basil's."),),
     # 3.2's fragment collections: how the text survives, on the record line.
     **{text: (record(text.rstrip(".")),) for text in (
         "Preserved in quotations by later writers, chiefly Irenaeus (Against Heresies) and "
@@ -303,6 +434,19 @@ SCAN_TRANSLATORS = {
     "alexandrianchris012826mbp": "Translated by Henry Chadwick (1954)",
 }
 TRANSLATOR_COLLECTIONS = ("councils", "church-fathers")
+# Passages NPNF2-08 gives wholly or partly in Newman's translation (The Church of the
+# Fathers, 1840), as its notes say, by (document ID, passage anchor): each names both
+# translators (rule 3). 5.6a, Basil's Letters 2 (to paragraph 18, where "his translation
+# ends"), 14, 90 and 136 (their first paragraphs), 138 (section 1), 203 and 204 (the
+# bracketed passages).
+NEWMAN_AND_JACKSON = ("Translated by John Henry Newman (1840) and Blomfield Jackson "
+                      "(1895)")
+PASSAGE_TRANSLATORS = {
+    ("75cc7965-7501-595d-af44-9997bb7498be", anchor): NEWMAN_AND_JACKSON
+    for anchor in ("ix.iii", "ix.iii/from-p10", "ix.iii/from-p17", "ix.xv", "ix.xci",
+                   "ix.cxxxvii", "ix.cxxxix", "ix.cciv", "ix.cciv/from-p7", "ix.ccv",
+                   "ix.ccv/from-p14", "ix.ccv/from-p23", "ix.ccv/from-p26",
+                   "ix.ccv/from-p27")}
 
 
 # --------------------------------------------------------------------------- translator
@@ -313,10 +457,40 @@ _TRANSLATIONS = {
     # The Bible's badge names it (rule 1), and so does the Catechism's required notice.
     "WEB-C": "",
     "United States edition (1997)": "",
+    # The Devout Life's 1876 translation names no translator (5.6b; R6).
+    "Anonymous translation (Rivingtons, 1876)": "Anonymous translation (Rivingtons, 1876)",
+    # The Glories of Mary's and Brother Lawrence's translations name no translator (R6).
+    "Anonymous translation (Dunigan, 1852)": "Anonymous translation (Dunigan, 1852)",
+    "Anonymous translation (Revell, about 1895)": "Anonymous translation (Revell, about 1895)",
+    # The Catena Aurea's Oxford translation names no single translator (5.6b; R6).
+    "Oxford translation, edited by John Henry Newman (1842)":
+        "Oxford translation, edited by John Henry Newman (1842)",
+    # The Statues' Oxford translation names no translator in NPNF1-09 (5.6a).
+    "Oxford translation, revised by W. R. W. Stephens (1889)":
+        "Oxford translation, revised by W. R. W. Stephens (1889)",
+    # The Cloud's and Hilton's texts are edited Middle English, not translations (5.6b).
+    "Edited by Evelyn Underhill (1922)": "Edited by Evelyn Underhill (1922)",
+    "Edited by Serenus Cressy (1659)": "Edited by Serenus Cressy (1659)",
+    "Art and Book Company edition (1901)": "Art and Book Company edition (1901)",
 }
 _TAILS = re.compile(r"(?:\.\s+(?:Sourced via|Text:).*|;.*|,\s*(?:abridged|extract)\s*)$")
 _SENTENCE = re.compile(r"^(Translated by|Translation|Official English|From Hefele)")
 _SERIES = ("Ante-Nicene Fathers", "Nicene and Post-Nicene Fathers")
+# Translators that are a community, read with "the": "the Benedictines of Stanbrook" (5.6b).
+_BODIES = ("Fathers of ", "Benedictines of ")
+
+
+# Documents written in English, whose card names no translator (5.6b): Newman's works,
+# Chesterton's.
+WRITTEN_IN_ENGLISH = frozenset({
+    "dc1ce3df-36b5-53c0-a8d6-2f667dd900ec",   # Apologia pro Vita Sua
+    "a510ccd1-2127-5472-830a-ed0d9263207f",   # An Essay on the Development of Christian Doctrine
+    "95f2b6c0-0997-5555-8ba3-86dde970c3bc",   # The Idea of a University
+    "055dab6a-725c-5a3a-96b1-474ff9a1bc52",   # An Essay in Aid of a Grammar of Assent
+    "c4fc1ed4-6b5f-58c0-9f28-65666c45084e",   # The Everlasting Man
+    "3cb6177d-715c-5c20-ba08-327bd8f9125f",   # St. Francis of Assisi
+    "aa025880-d498-584b-9a94-3dcc53266306",   # The Catholic Church and Conversion
+})
 
 
 def card_translator(credit: str | None, translation: str | None) -> str | None:
@@ -336,7 +510,7 @@ def card_translator(credit: str | None, translation: str | None) -> str | None:
         return None
     if value.startswith(_SERIES):
         return re.sub(r"(?<=\d)-(?=\d)", "–", value)  # a date range takes an en dash
-    if value.startswith("Fathers of "):
+    if value.startswith(_BODIES):
         return f"Translated by the {value}"
     return f"Translated by {value}"
 
@@ -368,9 +542,10 @@ def document_entries(document: Document, work_id: str | None) -> list[dict]:
     """The document's `card_notes`: its own notes, then each work's, in stored order."""
     entries = []
     for field in ("attribution_note", "notes"):
-        # A work that clears the field ("", 3.2: the Muratorian Fragment's notes) is not
-        # covered by the document's note: the entry leaves its passages out.
-        cleared = tuple(w.work_key for w in document.works if getattr(w, field) == "")
+        # A work that clears the field ("", 3.2: the Muratorian Fragment's notes) or sets
+        # its own (5.6a: Letter XI of Dionysius, a later forgery) is not covered by the
+        # document's note: the entry leaves its passages out.
+        cleared = tuple(w.work_key for w in document.works if getattr(w, field) is not None)
         entries += [n.entry(except_work_keys=cleared)
                     for n in fact_notes(getattr(document, field))]
     entries += [n.entry() for n in DOCUMENT_NOTES.get(work_id or "", ())]
@@ -396,7 +571,8 @@ def _passage(p: Passage, translator: str | None) -> Passage:
 def _passage_translator(document: Document, p: Passage, card: str) -> str | None:
     if document.collection not in TRANSLATOR_COLLECTIONS:
         return None
-    named = SCAN_TRANSLATORS.get((p.metadata or {}).get("scan_id") or "")
+    named = SCAN_TRANSLATORS.get((p.metadata or {}).get("scan_id") or "") \
+        or PASSAGE_TRANSLATORS.get((document.id, p.anchor))
     return named if named and named != card else None
 
 

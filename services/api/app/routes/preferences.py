@@ -14,13 +14,14 @@ from app.models.preferences import (
     PreferencesResponse,
     PreferencesUpdate,
 )
+from app.translations import BIBLE_TRANSLATION
 
 logger = logging.getLogger(__name__)
 
 router = APIRouter()
 
 _DEFAULT_PREFERENCES = PreferencesResponse(
-    preferred_translation="CPDV",
+    preferred_translation=BIBLE_TRANSLATION,
     default_collections=DEFAULT_COLLECTIONS,
     default_quota=4,
     last_standard_quota=4,
@@ -61,7 +62,8 @@ def _merge_preferences(body: PreferencesUpdate, current_row: Mapping[str, Any] |
         current = dict(current_row)
     try:
         return PreferencesResponse(
-            preferred_translation=(body.preferred_translation if body.preferred_translation is not None else current["preferred_translation"]),
+            # The one valid value, so a stored old label is replaced on any write.
+            preferred_translation=BIBLE_TRANSLATION,
             default_collections=(body.default_collections if body.default_collections is not None else list(current["default_collections"])),
             default_quota=(body.default_quota if body.default_quota is not None else current["default_quota"]),
             last_standard_quota=(body.last_standard_quota if body.last_standard_quota is not None else current["last_standard_quota"]),
@@ -191,7 +193,7 @@ async def update_preferences(
         raise HTTPException(status_code=503, detail="Service temporarily unavailable") from exc
 
     return PreferencesResponse(
-        preferred_translation=row["preferred_translation"],
+        preferred_translation=BIBLE_TRANSLATION,
         default_collections=list(row["default_collections"]),
         default_quota=row["default_quota"],
         last_standard_quota=row["last_standard_quota"],

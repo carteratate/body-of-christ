@@ -56,6 +56,23 @@ export interface RegistryWork {
 export const SCOPED_COLLECTIONS: Readonly<Record<string, readonly ScopeFacet[]>> = {
   papal: ["genres", "issuers"],
   catechism: ["documents"],
+  // Kinds and offices (5.3b: the Doctrine of the Faith and Divine Worship).
+  "roman-curia": ["genres", "issuers"],
+};
+
+/** What a collection's issuer list is headed, singular and plural. */
+export const ISSUER_HEADINGS: Readonly<Record<string, { heading: string; plural: string }>> = {
+  papal: { heading: "Pope", plural: "popes" },
+  "roman-curia": { heading: "Office", plural: "offices" },
+};
+
+/**
+ * Short names for an issuer list where the record's own label is too long or varies
+ * (the Doctrine of the Faith was a Sacred Congregation, a Congregation and a Dicastery).
+ */
+export const ISSUER_LABELS: Readonly<Record<string, string>> = {
+  ddf: "Doctrine of the Faith",
+  ccdds: "Divine Worship",
 };
 
 /**
@@ -132,7 +149,7 @@ export function buildCollectionScopes(
       // Popes in the order of their first document here: the order of their pontificates.
       issuers: [...issuers]
         .sort(([, a], [, b]) => a.first - b.first)
-        .map(([value, { label }]) => ({ value, label: scopeIssuerLabel(label) })),
+        .map(([value, { label }]) => ({ value, label: ISSUER_LABELS[value] ?? scopeIssuerLabel(label) })),
       documents: facets.includes("documents") ? workOptions(works, collection) : [],
       // Keys sorted so the generated file only changes when the counts do.
       counts: Object.fromEntries(Object.keys(documents).sort().map((genre) => [

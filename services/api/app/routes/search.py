@@ -38,8 +38,6 @@ logger = logging.getLogger(__name__)
 
 router = APIRouter()
 
-_VALID_TRANSLATIONS = {"CPDV", "douay-rheims"}
-
 
 # ── Rate limit dependency ─────────────────────────────────────────────────────
 
@@ -54,6 +52,7 @@ async def _resolve_search_plan(body: SearchRequest) -> SearchPlan:
             body.filters.collections, body.quota, body.filters.scope_filters(),
         )
     except SearchPlanError as exc:
+        logger.info("search refused: code=%s", exc.code)
         status_code = 400 if exc.code == "no_valid_collections" else 422
         raise HTTPException(status_code=status_code, detail=http_detail(exc)) from exc
 
@@ -125,8 +124,7 @@ async def search(
     _: None = Depends(check_search_rate_limit),
 ) -> StreamingResponse:
     """Stream RAG search results as Server-Sent Events."""
-    # Validate translation; default to "CPDV" if invalid (non-fatal)
-    translation = body.filters.translation if body.filters.translation in _VALID_TRANSLATIONS else "CPDV"
+    translation = body.filters.translation  # WEB-C: SearchFilters maps old and unknown values
 
     async def event_stream():
         async for event in run_search_pipeline(
