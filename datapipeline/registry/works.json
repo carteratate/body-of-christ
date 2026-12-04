@@ -37597,6 +37597,48 @@
   "card_translator": "Translated by Grace Warrack (1901)"
  },
  {
+  "work_id": "medieval/theologians-letterst01tere-letters",
+  "document_id": "014876e8-9a92-514d-bdc4-2ee4a2a009f3",
+  "collection": "medieval",
+  "source_key": "theologians/letterst01tere/letters",
+  "title": "The Letters of Saint Teresa",
+  "author": "Teresa of Avila",
+  "frozen_on": "2026-12-04",
+  "status": "active",
+  "supersedes": [],
+  "rule_a": {
+   "applies": false,
+   "communion_start": null,
+   "communion_end": null,
+   "work_date": null,
+   "chronology_source": null,
+   "church_acts": [],
+   "decision": null,
+   "decision_basis": null
+  },
+  "attribution": {
+   "credited_as": null,
+   "certainty": null,
+   "clavis": null,
+   "basis": null,
+   "editorial_judgments": []
+  },
+  "works": [],
+  "genre": "letter",
+  "form": null,
+  "issuer": null,
+  "issuer_label": null,
+  "year": 1561,
+  "date_display": "1561 to 1582",
+  "translation": "",
+  "source_credit": "Translated by the Benedictines of Stanbrook (1919-1924)",
+  "attribution_note": null,
+  "notes": null,
+  "superseded_by": null,
+  "superseded_note": null,
+  "card_translator": "Translated by the Benedictines of Stanbrook (1919-1924)"
+ },
+ {
   "work_id": "medieval/theologians-pascal-pensees",
   "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
   "collection": "medieval",
