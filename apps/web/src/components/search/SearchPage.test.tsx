@@ -745,7 +745,7 @@ describe("SearchPage animation-gated stream reveal", () => {
     expect(apiMocks.streamSearch.mock.calls[1].slice(0, 4)).toEqual([
       "rotated-token",
       "original query",
-      { collections: ["bible"], translation: "CPDV" },
+      { collections: ["bible"], translation: "WEB-C" },
       4,
     ]);
   });
@@ -1229,7 +1229,7 @@ describe("SearchPage animation-gated stream reveal", () => {
       "grace",
       {
         collections: ["bible", "catechism", "church-fathers", "summa", "councils", "papal"],
-        translation: "CPDV",
+        translation: "WEB-C",
       },
       3,
     ]);

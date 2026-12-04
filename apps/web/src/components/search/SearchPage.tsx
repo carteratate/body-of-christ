@@ -127,7 +127,6 @@ function SearchPageInner({
     token,
     userId,
     searches,
-    translation,
     quota,
     restoredGuestSearch,
     guestGate,
