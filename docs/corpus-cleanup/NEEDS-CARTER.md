@@ -543,8 +543,6 @@ When Carter answers an entry, the implementer adds a line under it, `Answered <Y
   Answered 2026-11-21: its own papal document (option A), as #422.
 - **RF** [after Phase 4]. Put the retrieval follow-up issues in priority order.
 
-- **5.6b** [Phase 5, before the Turks PR's publish]. Found by that PR (4 Dec 2026). Newman's *Lectures on the History of the Turks* quote Horace in Latin once (Lecture VIII: "Suis et ipsa Roma viribus ruit"), and rule E's check flags it. Approve it as printed, as the question on his other four works recommends, or cut it? Recommended answer: approve it; it is his quotation inside his sentence. Until you answer, the release report fails on it.
-
 ---
 
 ## C. Things only Carter can supply
