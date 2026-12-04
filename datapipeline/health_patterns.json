@@ -216,7 +216,17 @@
    "e0568c8b-d39f-5f43-9116-03ed1db98c03",
    "7c8b8883-d895-53c8-9503-a33f21767746",
    "73acfdb3-989b-5a1d-bf3a-4e0201c63e98",
-   "9fcee0c7-2569-5831-9d00-17a8e6683ecf"
+   "9fcee0c7-2569-5831-9d00-17a8e6683ecf",
+   "525273c0-b8f4-5c1f-b44f-63834ce0a8ab",
+   "2d252c1a-8108-576d-bf88-9a66120fde5e",
+   "550b88e4-a75a-533d-b615-7896b88e79f2",
+   "d2c05617-342a-54dc-98d9-da4298848908",
+   "cb593a8c-1fb2-5cd3-8483-75c7ce3c2e87",
+   "d2a40f5a-8c15-5870-bee7-43825f486e38",
+   "c1c2cb76-ac74-5168-a4fd-8dabb3ed0517",
+   "790b93b0-64d2-5a94-bfe6-1ad8251cd72f",
+   "809380be-7582-5e71-ba25-b24cd44b7502",
+   "9891623c-0031-5979-940a-131a14900411"
   ],
   "authors": {
    "councils": [
@@ -564,6 +574,22 @@
     {
      "text": "2. Ver. 19. “Again, think ye that we are excusing ourselves unto you?”",
      "reason": "a numbered section of the homily opening with a quotation of the verse it expounds or a question, not a heading"
+    }
+   ],
+   "2d252c1a-8108-576d-bf88-9a66120fde5e": [
+    {
+     "text": "It is an earnest, however, of what? of",
+     "reason": "a sentence of the homily running on into the verse it quotes, not a heading"
+    },
+    {
+     "text": "What is thy prayer, and what thy entreaty? It is",
+     "reason": "a sentence of the homily running on into the verse it quotes, not a heading"
+    }
+   ],
+   "809380be-7582-5e71-ba25-b24cd44b7502": [
+    {
+     "text": "For even a tomb, O King, of thee",
+     "reason": "a line of the verse Chrysostom quotes (Callimachus, Hymn to Zeus 8 to 9), not a heading"
     }
    ]
   }

@@ -63,12 +63,18 @@ AUTHORIAL_CONTENTS = frozenset({
 # Divs whose editor-like title heads the author's own text: Chrysostom's "Argument", the
 # opening homily of his series on First Corinthians (NPNF1-12; Romans' is titled "The
 # Argument", which the pattern does not take).
-AUTHORIAL_DIVS = frozenset({("npnf112.xml", "iv.i")})
+AUTHORIAL_DIVS = frozenset({("npnf112.xml", "iv.i"),
+                            # NPNF1-13: before 2 Thessalonians, 1 Timothy and Philemon.
+                            ("npnf113.xml", "iv.vi.i"), ("npnf113.xml", "v.iii.i"),
+                            ("npnf113.xml", "v.vi.i")})
 # The same research: the Refutation's book summaries are the author's, not "Argument"s.
 # So is the "Argument." line over Chrysostom's opening homily on First Corinthians (NPNF1-12),
 # the title of his own text.
 AUTHORIAL_ARGUMENTS = frozenset({"church-fathers/third-century-2.xml#iii.iii",
-                                 "church-fathers/npnf112.xml#iv"})
+                                 "church-fathers/npnf112.xml#iv",
+                                 "church-fathers/npnf113.xml#iv.vi",
+                                 "church-fathers/npnf113.xml#v.iii",
+                                 "church-fathers/npnf113.xml#v.vi"})
 
 # The works whose chapter titles are a later editor's, by source key: the Banquet, On the
 # Apparel of Women and To His Wife (1.8a); On the Trinity, the Enchiridion, On the

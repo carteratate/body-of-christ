@@ -12,7 +12,7 @@ import rights_inventory as R
 ENTRIES = R.load()
 # md5 of the sorted document IDs of a master build, joined with commas: the 421 live
 # documents as of 0.2. A PR that changes the published document set updates it on purpose.
-LIVE_DOCUMENT_IDS_MD5 = "9b81b6f223738b5996d5e103f4fc887e"   # 577: 5.6a adds Chrysostom's homilies on First and Second Corinthians (NPNF1-12)
+LIVE_DOCUMENT_IDS_MD5 = "42626b8b1718754f9ccbcfc4943838e8"   # 587: 5.6a adds Chrysostom's commentary on Galatians and homilies on Ephesians to Philemon (NPNF1-13)
 
 
 def test_every_entry_has_required_fields_and_known_status():
