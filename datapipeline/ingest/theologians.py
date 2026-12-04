@@ -899,7 +899,7 @@ TEXT_APPARATUS = {
     "pg63084.txt": ((None, "Chapter I The Problem of St. Francis"),
                     ("HODDER AND STOUGHTON'S PEOPLE'S LIBRARY", None)),
     "pg76305.txt": ((None, "CHAPTER I"), ("Transcriber’s Notes", None)),
-    "pg7403.txt": ((None, "LETTERS"),),
+    "pg7403.txt": ((None, "TO MONNA ALESSA DEI SARACINI"),),
 }
 
 
@@ -2114,7 +2114,7 @@ def _catherine_roles(texts: list[str], apparatus: set[int]) -> dict[int, str]:
     out: dict[int, str] = {}
     state, head = "commentary", None
     for k, text in enumerate(texts):
-        if k in apparatus or text == "LETTERS":
+        if k in apparatus:
             continue
         if _caps(text):
             out[k], state, head = "head", "commentary", text
@@ -2189,7 +2189,6 @@ def _catherine_letters_chapters(root):
             pending = []
             units.append(unit)
         units[-1].paras.append(p)
-        units[-1].body += 1
     return _text_chapters(units)
 
 WORKS: tuple[ThmlWork, ...] = (

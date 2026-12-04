@@ -1338,6 +1338,10 @@ def test_scudders_commentary_is_apparatus_for_the_extractor_too():
                                         "../theologians/pg7403.txt")
     body = " ".join(u.text for u in units if u.region == "body")
     assert "So runs the old heading" not in body and "I Catherine" in body
+    # The "LETTERS" divider is the edition's, as the build reads it.
+    assert [u.region for u in units if u.text == "LETTERS"] == ["apparatus"]
+    assert sum(u.region == "heading" for u in units) == sum(
+        len(p.metadata.get("headings") or []) for p in _catherine().passages)
 
 
 def test_a_hyphen_at_a_line_end_joins_the_compound():
