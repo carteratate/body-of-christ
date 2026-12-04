@@ -867,7 +867,8 @@ class _NpnfEditor(Editor):
                 marked = out
             listed = _LISTED_NOTES.get((self.source_file, block.get("id")))
             if listed:
-                out, spans, cuts = _cut_listed(marked, listed, _LISTED_USED)
+                out, spans, cuts = _cut_listed(marked, listed, _LISTED_USED,
+                                               block.get("id"))
                 if id(block) not in read:
                     edit.removed += [Removed(edit.locators[id(block)], "bracket", t)
                                      for t in spans]
@@ -1466,12 +1467,22 @@ _LISTED_NOTES_FILES = {"npnf111.xml": "npnf111_notes.json"}
 # by their preface; both go (rule G), in the Acts divs (`vi.`).
 _ORDER_MARKED = {"npnf111.xml": "vi."}
 _ORDER_MARK = re.compile(r"\((?:[a-p]|Recapitulation[^()]*)\)")
+_RECAP_REFERENCE = re.compile(r"\((Recapitulation(?: of|,|\.)? )(?=[iv]*\.? ?\d)")
 
 
 def _cut_order_marks(text: str) -> tuple[str, list[str], list[tuple[int, int]]]:
     pieces, removed, cuts, last = [], [], [], 0
     for m in _ORDER_MARK.finditer(text):
         start, end = m.span()
+        reference = _RECAP_REFERENCE.match(m.group(0))
+        if reference:
+            # "(Recapitulation, v. 4–6.)": the label goes, the reference stays, "(v. 4–6.)".
+            cut_end = start + reference.end(1)
+            pieces.append(text[last:start + 1])
+            last = cut_end
+            removed.append(reference.group(1).strip(" ,.("))
+            cuts.append((start + 1, cut_end))
+            continue
         # One space goes with the mark, from whichever side has it; where the source
         # runs the mark into the next word ("then (c)if"), the space before stays.
         if start > last and text[start - 1] == " " and (end == len(text) or text[end] == " "):
@@ -1497,15 +1508,17 @@ def _listed_notes() -> dict:
 
 
 _LISTED_NOTES = _listed_notes()
-_LISTED_USED: set[str] = set()
+_LISTED_USED: set[tuple[str, str]] = set()
 
 
-def _cut_listed(text: str, entries, used: set) -> tuple[str, list[str], list[tuple[int, int]]]:
+def _cut_listed(text: str, entries, used: set,
+                paragraph: str = "") -> tuple[str, list[str], list[tuple[int, int]]]:
     """`text` with each listed note (`printed`) replaced by what stays of it (`kept`, ""
     or part of the note: the gloss, reference or Greek word it begins with, or a Scripture
     reference without the editor's "see"); the words each drops, and the ranges of `text`
     replaced. A note may hold invisible note marks; `printed` is matched without them.
-    Raises unless each is printed once. Each entry used goes into `used`."""
+    Raises unless each is printed once. Each entry used goes into `used`, as
+    (paragraph, printed)."""
     spans = []
     for printed, kept in entries:
         pattern = "\u2063?".join(re.escape(c) for c in printed)
@@ -1513,7 +1526,7 @@ def _cut_listed(text: str, entries, used: set) -> tuple[str, list[str], list[tup
         if len(found) != 1:
             raise ValueError(f"{printed!r} is printed {len(found)} times, not once")
         spans.append((found[0].start(), found[0].end(), kept))
-        used.add(printed)
+        used.add((paragraph, printed))
     pieces, removed, cuts, last = [], [], [], 0
     for start, end, kept in sorted(spans):
         pieces += [text[last:start], kept]
@@ -1596,8 +1609,8 @@ def space_notes(filename, root) -> None:
 def _npnf_documents(filename, root, parent_map) -> list[Document]:
     space_notes(filename, root)
     divs = {e.get("id"): e for e in root.iter() if e.get("id")}
-    listed = {printed for (f, _), entries in _LISTED_NOTES.items() if f == filename
-              for printed, _ in entries}
+    listed = {(paragraph, printed) for (f, paragraph), entries in _LISTED_NOTES.items()
+              if f == filename for printed, _ in entries}
     _LISTED_USED.difference_update(listed)
     for block, chapter in _NPNF_CARRIED.get(filename, ()):
         parent = parent_map[divs[block]]

@@ -866,9 +866,11 @@ def test_npnf111_builds_the_homilies_on_acts_and_romans():
     flat = unicodedata.normalize("NFC", text)
     assert unicodedata.normalize("NFC", "(or absurd show, κωμῳδίας)") in flat
     assert "(Terah)" in text and "See Hom. iii." not in text and "Hom. in Eph." not in text
-    assert "pp. 420" not in text and len(acts.passages) == 421
-    # The editor's order letters and recapitulation labels go from the Acts homilies.
+    assert "pp. 420" not in text and len(acts.passages) == 423
+    # The editor's order letters and recapitulation labels go from the Acts homilies; a
+    # label's reference stays.
     assert not re.search(r"\((?:[a-p]|Recapitulation[^()]*)\)", text)
+    assert "(v. 4–6.)" in text and "(vii. 54; viii. 2.)" in text
     # A cross-reference keeps its reference without "see"; a citation of another writer goes.
     assert "(1 Tim. iii. 2–9; Tit. i. 7–9)" in text and "Hilary" not in text
     assert "Joseph. B. J." not in text and "Arist. Rhet." not in text
@@ -877,6 +879,16 @@ def test_npnf111_builds_the_homilies_on_acts_and_romans():
                  "spiritual Ruler (ίερέως); for"):
         assert unicodedata.normalize("NFC", kept) in flat, kept
     assert "mss." not in text
+
+
+def test_npnf111_refuses_a_listed_note_in_the_wrong_paragraph(monkeypatch):
+    import ingest.church_fathers as cf
+    listed = dict(cf._LISTED_NOTES)
+    # A note printed in another paragraph, listed under one the build never reads it in.
+    listed[("npnf111.xml", "vi.v-p9999")] = [(" (Hor. Sat. II. vii. 58–67)", "")]
+    monkeypatch.setattr(cf, "_LISTED_NOTES", listed)
+    with pytest.raises(ValueError, match="never met"):
+        build_documents(os.path.join(_SRC, "npnf111.xml"))
 
 
 def test_chrysostom_titles_label_or_stay_marked(npnf109):
