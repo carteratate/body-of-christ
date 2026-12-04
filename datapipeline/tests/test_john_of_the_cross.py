@@ -183,7 +183,8 @@ def test_no_heading_mark_or_broken_paragraph_reaches_a_passage(document):
         assert not re.search(r"\bCHAPTER\b|\bBOOK [IVX]+\.|\bSTANZA\b|[*†‡§¶|{}¢®©~_+%€]",
                              p.content), p.anchor
     short = [(p.anchor, q) for p in document.passages for q in p.content.split("\n\n")
-             if len(q.split()) <= 14 and not re.search(r"[.?!:;”’)'\"]$", q.strip())]
+             if len(q.split()) <= 14 and not re.search(r"[.?!:;”’)'\"]$", q.strip())
+             and not re.fullmatch(r"[IVXL]+", q)]   # a stanza's numeral, marked as a heading
     assert short == []
     labels = {p.chapter_label for p in document.passages}
     shape = re.compile(r"^(Argument|Prologue|Book (I|II|III), (Argument|Chapter [IVXL]+(\. .+)?))$")
@@ -200,7 +201,8 @@ def test_a_clipped_label_leaves_the_whole_title_as_the_chapters_heading(document
     clipped = 0
     for p in first.values():
         assert len(p.chapter_label) <= 140, p.chapter_label
-        marks = (p.metadata or {}).get("headings") or []
+        # The title a clip cuts is the chapter's level-1 mark (a poem's numerals are level 2).
+        marks = [m for m in (p.metadata or {}).get("headings") or [] if m["level"] == 1]
         title = p.chapter_label.split(". ", 1)[1] if ". " in p.chapter_label else ""
         if marks:
             clipped += 1
@@ -247,11 +249,11 @@ def test_the_living_flame_holds_its_prologue_poem_and_four_stanzas(flame):
     keys = list(dict.fromkeys(p.chapter_key.split("/", 1)[1] for p in flame.passages))
     assert keys == ["prologue", "stanzas", "stanza-1", "stanza-2", "stanza-3", "stanza-4"]
     first = {p.chapter_key.split("/", 1)[1]: p for p in reversed(flame.passages)}
-    assert first["stanzas"].content.startswith("O living Flame of Love, That woundest tenderly")
+    assert first["stanzas"].content.startswith("I\n\nO living Flame of Love,\nThat woundest tenderly")
     assert first["stanza-1"].content.startswith("The Bride of Christ, feeling herself all on fire")
-    assert first["stanza-2"].content.startswith("O sweet burn! O delicious wound!")
-    assert first["stanza-3"].content.startswith("O Lamps of fire, In whose splendours")
-    assert first["stanza-4"].content.startswith("How gently and how lovingly")
+    assert first["stanza-2"].content.startswith("O sweet burn!\nO delicious wound!")
+    assert first["stanza-3"].content.startswith("O Lamps of fire,\nIn whose splendours")
+    assert first["stanza-4"].content.startswith("How gently and how lovingly\n")
     assert flame.passages[-1].content.endswith("This is the reason why I quit the subject.")
     assert all(p.metadata["text_source"] == "ocr" for p in flame.passages)
     assert len({p.anchor for p in flame.passages}) == len(flame.passages)
@@ -263,7 +265,8 @@ def test_no_heading_or_note_mark_reaches_a_living_flame_passage(flame):
         assert not re.search(r"\bSTANZA\b|EXPLANATION\.|[*†‡¶|{}¢®©~_+%€]|§(?! \d)|[,;]t\b",
                              p.content), p.anchor
     short = [(p.anchor, q) for p in flame.passages for q in p.content.split("\n\n")
-             if len(q.split()) <= 14 and not re.search(r"[.?!:;”’)'\"]$", q.strip())]
+             if len(q.split()) <= 14 and not re.search(r"[.?!:;”’)'\"]$", q.strip())
+             and not re.fullmatch(r"[IVXL]+", q)]   # a stanza's numeral, marked as a heading
     assert short == []
 
 
@@ -310,7 +313,8 @@ def test_the_canticle_holds_its_forty_stanzas(canticle):
                              p.content), p.anchor
         assert problems(p.content, (p.metadata or {}).get("headings")) == [], p.anchor
     short = [(p.anchor, q) for p in canticle.passages for q in p.content.split("\n\n")
-             if len(q.split()) <= 14 and not re.search(r"[.?!:;”’)'\"]$", q.strip())]
+             if len(q.split()) <= 14 and not re.search(r"[.?!:;”’)'\"]$", q.strip())
+             and not re.fullmatch(r"[IVXL]+", q)]   # a stanza's numeral, marked as a heading
     assert short == []
 
 
@@ -373,3 +377,60 @@ def test_the_passage_registry_holds_exactly_the_maxims_anchors(maxims):
         rows = [json.loads(line) for line in f if line.strip()]
     active = {r["anchor"] for r in rows if r["document_id"] == maxims.id and r["status"] == "active"}
     assert active == {p.anchor for p in maxims.passages}
+
+
+# --------------------------------------------------------------------------- verse
+
+STANZA = J._stanza_lines([{"numeral": "II", "parts": [
+    {"speaker": None, "lines": ["In darkness and obscurity,", "By the secret ladder, disguised,"]},
+    {"speaker": "THE BRIDEGROOM.", "lines": ["O, happy lot!", "My house being now at rest."]}]}])
+
+
+def test_verse_takes_its_printed_lines_and_its_numeral_only_where_it_opens():
+    assert J._as_verse("In darkness and obscurity, By the secret ladder, disguised, O, happy "
+                       "lot! My house being now at rest.", STANZA) == (
+        "In darkness and obscurity,\nBy the secret ladder, disguised,\nO, happy lot!\n"
+        "My house being now at rest.", "II")
+    # A run of its lines quoted on their own, with the text's own punctuation.
+    assert J._as_verse("O, happy lot! My house being now at rest.", STANZA) == (
+        "O, happy lot!\nMy house being now at rest.", None)
+    # One line alone, or prose that only begins like the stanza, stays as it is.
+    assert J._as_verse("O, happy lot!", STANZA) == ("O, happy lot!", None)
+    assert J._as_verse("In darkness and obscurity, the soul goes.", STANZA)[1] is None
+
+
+def test_a_poem_chapter_shows_each_numeral_before_its_speaker():
+    paras, heads = J.verse(["The Bride.", "In darkness and obscurity, By the secret ladder, "
+                            "disguised, O, happy lot! My house being now at rest."],
+                           "stanzas", STANZA)
+    assert paras[:2] == ["II", "The Bride."] and heads == {"II": 2}
+    assert J.verse(["O, happy lot! My house being now at rest."], "book-1/chapter-1",
+                   STANZA)[1] == {}
+
+
+@pytest.mark.parametrize("work", [t.work for t in J.TREATISES if J.load_verse(t.work)])
+def test_every_stanza_of_the_verse_file_is_a_paragraph_of_its_work(work):
+    from ocr.fixes import read_text
+    text = read_text(work)
+    paras = {" ".join(J._norm(w) for w in q.split() if J._norm(w))
+             for p in text["passages"] for q in p["text"].split("\n\n")}
+    flat = " ".join(" ".join(J._norm(w) for w in q.split() if J._norm(w))
+                    for p in text["passages"] for q in p["text"].split("\n\n"))
+    numerals = []
+    for stanza in J.load_verse(work):
+        numerals.append(J.roman(stanza["numeral"]))
+        for part in stanza["parts"]:
+            words = " ".join(J._norm(w) for line in part["lines"] for w in line.split() if J._norm(w))
+            assert words in paras or words in flat, (work, stanza["numeral"])
+    assert numerals == list(range(1, len(numerals) + 1))
+
+
+@pytest.mark.parametrize("index", [i for i, t in enumerate(J.TREATISES) if J.load_verse(t.work)])
+def test_each_poem_shows_its_numerals_in_order_as_headings(index):
+    treatise = J.TREATISES[index]
+    document = J.build_document(treatise)
+    poem = [p for p in document.passages if p.chapter_key.rsplit("/", 1)[-1] in J._POEM_KEYS
+            or "/argument" in p.chapter_key or p.chapter_key.endswith("/stanzas")]
+    marked = [p.content[m["at"]:m["end"]] for p in poem
+              for m in (p.metadata or {}).get("headings") or [] if m["level"] == 2]
+    assert marked == [s["numeral"] for s in J.load_verse(treatise.work)]
