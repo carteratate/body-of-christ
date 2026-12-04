@@ -1867,8 +1867,10 @@ def _conversion_chapters(root):
 # feast) lead it, level 1, the feast repeating the label; the edition's argument under them
 # is level 2. The checks read only the divs built (`TAULER_SCOPE`).
 TAULER_SCOPE = TAULER_SERMONS + ("xl",)
-# Sermon XI's first note, "Matt. xi. II.", prints verse 11 as a Roman II.
-_TAULER_NOTE_FIXES = {"xiv-p4.1": ("Matt. xi. II.", "Matt. xi. 11.")}
+# Sermon XI's first note, "Matt. xi. II.", prints verse 11 as a Roman II; Sermon XIV's note
+# on "God forbid that I should glory save in the Cross" cites Ephesians for Galatians vi. 14.
+_TAULER_NOTE_FIXES = {"xiv-p4.1": ("Matt. xi. II.", "Matt. xi. 11."),
+                      "xvii-p16.1": ("Eph. vi. 14.", "Gal. vi. 14.")}
 _TAULER_HEADS = ("h2", "h3", "h4", "h5")       # a feast line is set as small as h5
 
 
@@ -1887,7 +1889,7 @@ def _tauler_chapters(root):
         if fix := _TAULER_NOTE_FIXES.get(note.get("id")):
             # One paragraph, its reference split by a <scripRef>: set it whole.
             (para,) = [e for e in note if e.tag == "p"]
-            if " ".join(_text(para).split()) != fix[0]:
+            if _text(para) != fix[0]:
                 raise ValueError(f"tauler-inner_way.xml: note {note.get('id')} reads "
                                  f"{_text(para)!r}")
             for child in list(para):

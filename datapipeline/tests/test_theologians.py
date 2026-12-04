@@ -1314,3 +1314,4 @@ def test_tauler_is_only_the_1498_sermons_and_the_instructions():
     assert sum(p.metadata.get("editor_note_count", 0) for p in doc.passages) == 13
     notes = [f["text"] for p in doc.passages for f in p.metadata.get("footnotes") or []]
     assert len(notes) == 11 and "Matt. xi. 11." in notes      # printed "Matt. xi. II."
+    assert "Gal. vi. 14." in notes and "Eph. vi. 14." not in notes   # printed "Eph."
