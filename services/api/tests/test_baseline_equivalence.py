@@ -36,7 +36,7 @@ async def test_retrieve_vector_without_k_uses_the_default_limit(quota):
 
     limits: list[int] = []
 
-    async def _spy(collection, vec, limit, label):
+    async def _spy(collection, vec, limit, label, *_):
         limits.append(limit)
         return []
 
@@ -52,7 +52,7 @@ async def test_retrieve_vector_with_k_overrides_the_default_limit():
 
     limits: list[int] = []
 
-    async def _spy(collection, vec, limit, label):
+    async def _spy(collection, vec, limit, label, *_):
         limits.append(limit)
         return []
 

@@ -14,6 +14,7 @@ unenriched collections works without a separate pipeline.
 """
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 
 from app.rag.steps.budget import TerminalSeats
@@ -60,6 +61,12 @@ class RetrievalConfig:
     # `retrieve_fts`). "and" is today's plainto_tsquery, which finds nothing for
     # most questions; "min_match" keeps passages holding at least half the terms.
     fts_mode: FtsMode = "and"
+    # Quantized vector search (Qdrant `quantization` search params). None uses
+    # `settings.qdrant_oversampling` / `settings.qdrant_rescore`. Per-pipeline like
+    # `rrf_k`, so an evaluation arm can compare oversampling factors or turn rescoring
+    # off; they change nothing against a collection without quantization.
+    qdrant_oversampling: float | None = None
+    qdrant_rescore: bool | None = None
 
     def __post_init__(self) -> None:
         # `settings.rrf_k` is validated by pydantic and no request field reaches
@@ -70,6 +77,10 @@ class RetrievalConfig:
         # running an ablation, and would read that as a result.
         if self.rrf_k is not None and self.rrf_k <= 0:
             raise ValueError(f"rrf_k must be positive, got {self.rrf_k}")
+        if self.qdrant_oversampling is not None and not (
+                math.isfinite(self.qdrant_oversampling) and self.qdrant_oversampling >= 1.0):
+            raise ValueError(
+                f"qdrant_oversampling must be finite and at least 1.0, got {self.qdrant_oversampling}")
         if self.fts_mode not in FTS_MODES:
             raise ValueError(f"unknown fts_mode {self.fts_mode!r}")
 
@@ -87,13 +98,16 @@ def _p(name: str, *, hyde: bool = True, fts: bool = True,
        hyde_model: str | None = None, genre_model: str | None = None,
        hyde_sample: int = 0, fts_mode: FtsMode = "and",
        llm_model: str | None = None, effort: str | None = None,
-       seats: TerminalSeats | None = None) -> PipelineConfig:
+       seats: TerminalSeats | None = None,
+       oversampling: float | None = None,
+       rescore: bool | None = None) -> PipelineConfig:
     return PipelineConfig(
         name=name,
         retrieval=RetrievalConfig(
             hyde=hyde, fts=fts, retrieval_k_override=k, rrf_k=rrf_k,
             hyde_luna_model=hyde_model, hyde_genre_luna_model=genre_model,
             hyde_sample=hyde_sample, fts_mode=fts_mode,
+            qdrant_oversampling=oversampling, qdrant_rescore=rescore,
         ),
         rerank=RerankConfig(
             use_cohere=cohere, llm_provider=llm,
