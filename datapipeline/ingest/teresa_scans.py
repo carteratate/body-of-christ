@@ -6,6 +6,13 @@ notes are left out (rule G): the clean-up keeps them apart, and the note calls t
 keeps (small figures after a word, "mentioned,1", "heart6") are taken off here
 (`strip_calls`). Every passage carries the scanned-text label (`ocr.label`).
 
+*The Book of the Foundations* (Lewis, 1871) is Teresa's Prologue, then 31 chapters:
+"CHAPTER N." and its title in capitals, then her numbered paragraphs. Her "JESUS." or
+"IHS." set over a chapter's text stays in it. The title page over the Prologue and the
+"END OF THE BOOK OF THE FOUNDATIONS." line are left out. Lewis's note calls are marks (*,
+†, and the OCR's readings of them), taken off as John of the Cross's are. A word the
+printer broke at the foot of a page, across two passages ("con-" / "trol"), is joined.
+
 *The Way of Perfection* (Stanbrook, 2nd ed., 1919) is Teresa's Introduction, then 42
 chapters: "CHAPTER N" and its title in capitals (one paragraph; the work's fixes set it
 so), then the editors' numbered outline of the chapter ("1. Why the Convent of St. Joseph
@@ -56,6 +63,7 @@ class Work:
     genre: str
     chapters: int
     source: str          # the document's `source` line
+    kind: str = "way"    # its reader: "way" (Stanbrook) or "foundations" (Lewis)
 
 
 WORKS = (
@@ -63,6 +71,10 @@ WORKS = (
          "The Way of Perfection", 1566, "treatise", 42,
          "The Benedictines of Stanbrook, The Way of Perfection, revised by Benedict "
          "Zimmerman, 2nd ed. (1919), Internet Archive scan, through the OCR tool (1.2f)"),
+    Work("lewis-book-of-the-foundations", "bookfoundations00teregoog", "book-of-the-foundations",
+         "The Book of the Foundations", 1573, "other", 31,
+         "David Lewis, The Book of the Foundations of S. Teresa of Jesus (1871), Internet "
+         "Archive scan, through the OCR tool (1.2f)", kind="foundations"),
 )
 
 _ROMAN = {"I": 1, "V": 5, "X": 10, "L": 50}
@@ -94,6 +106,32 @@ def strip_calls(text: str) -> str:
     return re.sub(r"[ ]{2,}", " ", _CALL.sub("", text)).strip()
 
 
+# Lewis's note calls: the marks themselves (and the OCR's "^", "<", "{", "|" for them), and a
+# dagger read as a lone "t" or "f" after a sentence's or a quotation's end ("later on;f").
+_MARKS = re.compile(r"\s?[*†‡§¶‖^<>{}|¢]+")
+# A mark the OCR read as "/" swallowed the comma before it ("Friar Dominic/ who").
+_SLASH_CALL = re.compile(r"(?<=[A-Za-z])/(?=\s)")
+_MARK_LETTER = re.compile(r"(?<=[.,;:!?’”'\"])\s?[tf](?=\s|$|—)")
+
+
+def _mark(m: re.Match) -> str:
+    after = m.string[m.end():m.end() + 1]
+    return " " if m.group()[:1].isspace() and after and not after.isspace() else ""
+
+
+def strip_marks(text: str) -> str:
+    text = _SLASH_CALL.sub(",", text)
+    return re.sub(r"[ ]{2,}", " ", _MARK_LETTER.sub("", _MARKS.sub(_mark, text))).strip()
+
+
+def _join(paragraph: str, rest: str) -> str:
+    """A paragraph and its continuation in the next passage; a word the printer broke
+    across them ("con-" / "trol") is joined whole."""
+    if re.search(r"[a-z]-$", paragraph) and rest[:1].islower():
+        return paragraph[:-1] + rest
+    return paragraph + " " + rest
+
+
 _CHAPTER = re.compile(r"^CHAPTER ([IVXL]+)\.?$")
 # The editors' outline: a paragraph opening "1. …" that runs on to "2. …".
 _OUTLINE = re.compile(r"^\d+\.\s.*?\s2\.\s", re.S)
@@ -106,6 +144,9 @@ def _title(text: str) -> str:
     """A heading set in capitals, in title case, its first word and each sentence's and
     quotation's first word capitalized ("Of the Advantages", "'But Deliver Us")."""
     out = smart_title_case(text)
+    # Roman numerals stay in capitals ("April XIX", "Chapter XL").
+    numerals = {w.lower(): w for w in re.findall(r"\b[IVXLCDM]{2,}\b", text)}
+    out = re.sub(r"\b[A-Za-z]+\b", lambda m: numerals.get(m.group().lower(), m.group()), out)
     return re.sub(r"(^|[.:!?]\s+|[‘'“\"]\s?)([a-z])", lambda m: m.group(1) + m.group(2).upper(), out)
 
 
@@ -122,6 +163,55 @@ class _Chapter:
     paragraphs: list[str] = field(default_factory=list)
     pages: list[str] = field(default_factory=list)
     heads: dict[str, int] = field(default_factory=dict)
+
+
+_FOUNDATIONS_TITLE = frozenset({"BOOK", "OF", "THE FOUNDATIONS OF S. TERESA.", "WRITTEN BY HERSELF."})
+_FOUNDATIONS_END = "END OF THE BOOK OF THE FOUNDATIONS."
+# Teresa's invocations set over a chapter's text: text, in title case.
+_INVOCATIONS = re.compile(r"^(JESUS|IHS)\.\W*$")
+
+
+def foundations_chapters(work: Work, passages: list[dict]) -> list[_Chapter]:
+    """The Book of the Foundations' chapters, in order, read off the frozen passages."""
+    out: list[_Chapter] = []
+    title_next = False
+    for p in passages:
+        for k, para in enumerate(q.strip() for q in p["text"].split("\n\n") if q.strip()):
+            if k == 0 and p.get("continues"):
+                if not out or not out[-1].paragraphs:
+                    raise ValueError(f"{work.work}: {p['id']} continues no paragraph")
+                out[-1].paragraphs[-1] = _join(out[-1].paragraphs[-1], para)
+            elif para == "PROLOGUE." and not out:
+                out.append(_Chapter("prologue", "Prologue"))
+            elif m := _CHAPTER.match(strip_marks(para)):
+                n = roman(m.group(1))
+                done = sum(1 for c in out if c.key.startswith("chapter-"))
+                if n != done + 1:
+                    raise ValueError(f"{work.work}: {para!r} after chapter {done}")
+                out.append(_Chapter(f"chapter-{n}", f"Chapter {_numeral(n)}"))
+                title_next = True
+            elif _INVOCATIONS.match(para) and out:
+                out[-1].paragraphs.append(_title(strip_marks(para)))
+            elif title_next:
+                title_next = False
+                title = _title(strip_marks(para)).rstrip(".,")
+                out[-1].title = title + "."
+                out[-1].label += f". {title}"
+            elif (para in _FOUNDATIONS_TITLE and not out) or para == _FOUNDATIONS_END:
+                continue
+            else:
+                if not out:
+                    raise ValueError(f"{work.work}: text outside a chapter in {p['id']}: {para[:60]!r}")
+                out[-1].paragraphs.append(para)
+            if out:
+                for pg in p["pages"]:
+                    if pg and pg not in out[-1].pages:
+                        out[-1].pages.append(pg)
+    if (n := sum(1 for c in out if c.key.startswith("chapter-"))) != work.chapters:
+        raise ValueError(f"{work.work}: {n} chapters, the work has {work.chapters}")
+    if empty := [c.key for c in out if not c.paragraphs]:
+        raise ValueError(f"{work.work}: chapters with no text: {empty}")
+    return out
 
 
 def way_chapters(work: Work, passages: list[dict]) -> list[_Chapter]:
@@ -216,9 +306,11 @@ def build_document(work: Work, text: dict | None = None) -> Document:
     data = text if text is not None else read_text(work.work)
     did = resolve_document_id(SOURCE, source_key(work), (SOURCE, work.slug))
     passages: list[Passage] = []
-    for chapter in way_chapters(work, data["passages"]):
+    reader, strip = ((foundations_chapters, strip_marks) if work.kind == "foundations"
+                     else (way_chapters, strip_calls))
+    for chapter in reader(work, data["passages"]):
         chapter_key = make_anchor(work.slug, *chapter.key.split("/"))
-        pieces = _pieces([strip_calls(q) for q in chapter.paragraphs], frozenset(chapter.heads))
+        pieces = _pieces([strip(q) for q in chapter.paragraphs], frozenset(chapter.heads))
         label = clip_label(chapter.label)
         held = [Heading(chapter.title, level=1)] if label != chapter.label else []
         seen: dict[int, int] = {}
