@@ -23,7 +23,7 @@ from __future__ import annotations
 
 import os
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Callable
 
 from xml.etree.ElementTree import Element      # builds an element, parses nothing
@@ -103,6 +103,7 @@ class ThmlWork:
     # provenance, and how it prints its notes.
     ebook: int | None = None
     note_style: gutenberg_text.NoteStyle | None = None
+    verse: bool = False        # a poem: its indented blocks are verse (`gutenberg_text`)
 
     @property
     def source_key(self) -> str:
@@ -384,6 +385,19 @@ _NOTE_CALL = re.compile(r"\[\d+\](?=\u2063)")
 # file reads, as it should read). The Ninth Meditation's subject reads "upon to you"; the
 # same file's contents, from the same edition, prints "open to you".
 TEXT_FIXES = {("desales-devout_life.xml", "iii.xvii-p2"): (("upon to you", "open to you"),),
+              # The Gutenberg file of Gerontius prints "§" as "ß" and "ï" as "Ô" (the
+              # printed "§ 1" and "Kyrie eleïson").
+              **{("pg48927.txt", f"p{k}"): ((f"ß{n}", f"§ {n}"), (f"ß {n}", f"§ {n}"))
+                 for k, n in ((122, 1), (142, 2), (162, 3), (179, 4), (210, 5), (273, 6),
+                              (288, 7))},
+              ("pg48927.txt", "p126"): (("eleÔson", "eleïson"),),
+              # Two of the Soul's speeches open on an ellipsis, which cleaning would
+              # join to the line before; the same mark, as one character, stays.
+              ("pg48927.txt", "p211"): (("... Hark", "… Hark"),),
+              ("pg48927.txt", "p285"): (("... Praise", "… Praise"),),
+              # A line number the file sets on a line of its own under the Psalm's
+              # eighth verse.
+              ("pg48927.txt", "p299"): (("Thy servants. 890", "Thy servants."),),
               # Letter V to Céline is dated 12 March 1889 (Carmel of Lisieux, LT 85); the
               # file prints 1899, two years after her death.
               ("therese-autobio.xml", "xxii.v-p1"): (("March 12, 1899.", "March 12, 1889."),),
@@ -892,6 +906,10 @@ TEXT_APPARATUS = {
     "pg63084.txt": ((None, "Chapter I The Problem of St. Francis"),
                     ("HODDER AND STOUGHTON'S PEOPLE'S LIBRARY", None)),
     "pg76305.txt": ((None, "CHAPTER I"), ("Transcriber’s Notes", None)),
+    # Egan's 1903 edition: his front matter and introduction before the poem, and what
+    # his notes after it run on into (their second paragraphs and verse quotations).
+    "pg48927.txt": ((None, ("THE DREAM OF GERONTIUS", "ß1")),
+                    (("or", '"I can no more; for now it comes again,"--'), None)),
 }
 
 
@@ -899,15 +917,21 @@ def text_apparatus(file: str, texts: list[str]) -> set[int]:
     """The indices of `texts` (a Gutenberg text's paragraphs) in `TEXT_APPARATUS`. The
     ranges are found in order, each after the last: a start of None is where the last
     range ended (the book's first paragraph for the first), an end of None the book's
-    last, and an end given as several paragraphs the first place they stand together.
-    Paragraphs match with their whitespace folded, so the plans (which read `_text`) and
+    last, and a start or an end given as several paragraphs the first place they stand
+    together. Paragraphs match with their whitespace folded, so the plans (which read `_text`) and
     the checks' extractor (which reads the file's own spaces, a no-break space in "St.
     Francis") find the same ones."""
     texts = [" ".join(t.split()) for t in texts]
     out: set[int] = set()
     at = 0
     for start, end in TEXT_APPARATUS.get(file, ()):
-        a = at if start is None else texts.index(start, at)
+        if start is None:
+            a = at
+        elif isinstance(start, str):
+            a = texts.index(start, at)
+        else:                                 # several paragraphs, where they stand together
+            a = next(k for k in range(at, len(texts))
+                     if tuple(texts[k:k + len(start)]) == tuple(start))
         if end is None:
             b = len(texts)
         else:
@@ -1843,6 +1867,66 @@ def _conversion_chapters(root):
     return _text_chapters(_cut(paras, classify, "pg76305.txt"))
 
 
+# --------------------------------------------------------------------------- Gerontius
+
+# The Dream of Gerontius (1865), in Maurice Francis Egan's edition (Longmans, 1903; the
+# February 1910 printing, Project Gutenberg eBook 48927): the poem's seven sections, each
+# a chapter labelled by its mark ("§ 1"), the poem's title leading the first; each
+# speaker's name ("GERONTIUS", "THE PRIEST", "FIRST CHOIR OF ANGELICALS") marked level 2
+# over the lines it heads. The verse keeps its lines (`gutenberg_text`, `verse`), without
+# the line numbers printed beside them; the Psalm the Angels sing in § 7 is set as prose
+# verses, as the edition prints it. Left out: the frontispiece, title page, Newman's Latin
+# dedication (rule E), Egan's introduction, his notes (rule G) and what they run on into.
+# The file prints "§" as "ß" and "ï" as "Ô" (`TEXT_FIXES`).
+_GERONTIUS_SECTION = re.compile(r"^§ (\d)$")
+# Two page breaks the file prints as stanza breaks inside a sentence ("That masterful
+# negation and collapse / Of all that makes me man", § 1; the Angel's "Softly and gently,
+# dearly-ransomed soul, / In my most loving arms", § 7): each block runs on into the next.
+_GERONTIUS_RUN_ON = ("p134", "p307")
+
+
+def _gerontius_run_on(div):
+    kids = list(div)
+    for pid in _GERONTIUS_RUN_ON:
+        k = next(i for i, el in enumerate(kids) if el.get("id") == pid)
+        first, nxt = kids[k], kids[k + 1]
+        if first.tag == "p":                 # one line, read as a paragraph
+            line = Element("l")
+            line.text, first.text = first.text, None
+            for child in list(first):
+                first.remove(child)
+                line.append(child)
+            first.tag = "verse"
+            first.attrib.pop("class", None)
+            first.append(line)
+        for line in list(nxt):
+            first.append(line)
+        div.remove(nxt)
+        kids = list(div)
+
+
+def _gerontius_chapters(root):
+    _gerontius_run_on(root[0])
+    paras = list(root[0])
+    apparatus = text_apparatus("pg48927.txt", [_text(p) for p in paras])
+
+    def classify(k, text, unit):
+        if k in apparatus:
+            return "drop"
+        if text == "THE DREAM OF GERONTIUS":
+            return _Unit(None, "§ 1")             # the title leads the first section
+        if m := _GERONTIUS_SECTION.match(text):
+            return _Unit(None, f"§ {m.group(1)}")
+        if _caps(text):
+            return "subheading"                    # a speaker's name
+        return "text"
+
+    # A section can be all verse, which the builder's length test (paragraphs only)
+    # would read as empty.
+    return [(book, div, replace(plan, any_length=True))
+            for book, div, plan in _text_chapters(_cut(paras, classify, "pg48927.txt"))]
+
+
 # --------------------------------------------------------------------------- Catena Aurea
 
 # Aquinas's Catena Aurea on Matthew and Mark (the Oxford translation, 1841-1842; CCEL's
@@ -2157,6 +2241,11 @@ WORKS: tuple[ThmlWork, ...] = (
              title="St. Francis of Assisi", author="G. K. Chesterton", year=1923,
              translation=None, chapters=_st_francis_chapters, genre="other",
              title_classes=frozenset({_HEADING_CLASS}), ebook=63084),
+    ThmlWork(file="pg48927.txt", url="https://www.gutenberg.org/cache/epub/48927/pg48927.txt",
+             title="The Dream of Gerontius", author="John Henry Newman", year=1865,
+             translation=None, chapters=_gerontius_chapters, genre="poem",
+             title_classes=frozenset({_HEADING_CLASS}), ebook=48927,
+             note_style=gutenberg_text.NoteStyle(inline=True), verse=True),
     ThmlWork(file="pg76305.txt", url="https://www.gutenberg.org/cache/epub/76305/pg76305.txt",
              title="The Catholic Church and Conversion", author="G. K. Chesterton",
              year=1926, translation=None, chapters=_conversion_chapters, genre="other",
@@ -2195,7 +2284,7 @@ WORKS: tuple[ThmlWork, ...] = (
 
 def build_work(work: ThmlWork) -> Document:
     path = os.path.join(_SRC, work.file)
-    root = (gutenberg_text.read_root(path, work.note_style) if work.ebook
+    root = (gutenberg_text.read_root(path, work.note_style, work.verse) if work.ebook
             else _read_root(path))
     chapters = work.chapters(root)
     _verse_blocks([div for _, div, _ in chapters], work)
