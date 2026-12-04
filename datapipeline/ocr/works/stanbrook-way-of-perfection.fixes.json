@@ -728,6 +728,12 @@
   "why": "p. 49: foot-note 10 leaked as a paragraph at the passage's end; a page-foot note leaked into the text; removed. Checked against the page image."
  },
  {
+  "passage": "0051",
+  "find": "the Rule! 10 There is",
+  "replace": "the Rule! There is",
+  "why": "p. 49: a superscript note call, set apart by the OCR with a space, which the call-stripper misses (Sol review)."
+ },
+ {
   "passage": "0052",
   "continues": true,
   "why": "p. 50: its first paragraph runs on from 0051's ('the convent and to / take it on ourselves'; no indent in print)."
@@ -937,6 +943,12 @@
   "find": "we are hence forth dispensed",
   "replace": "we are henceforth dispensed",
   "why": "p. 62: line-end hyphenation 'hence-/forth' left split."
+ },
+ {
+  "passage": "0063",
+  "find": "discretion: 10 this lasts",
+  "replace": "discretion: this lasts",
+  "why": "p. 61: a superscript note call, set apart by the OCR with a space, which the call-stripper misses (Sol review)."
  },
  {
   "passage": "0064",
@@ -1422,6 +1434,12 @@
   "find": "if he is\n\n3 Castle, M. iv. ch. ii. 8. Life, ch. xxii. 16.",
   "replace": "if he is",
   "why": "p. 89: note 3 a page-foot note leaked into the text; removed (checked against the page image)."
+ },
+ {
+  "passage": "0094",
+  "find": "2. 7 Perhaps you ask me",
+  "replace": "2. Perhaps you ask me",
+  "why": "p. 89: a superscript note call, set apart by the OCR with a space, which the call-stripper misses (Sol review)."
  },
  {
   "passage": "0095",
@@ -2380,6 +2398,12 @@
   "why": "p. 138: stray space inside the opening quote."
  },
  {
+  "passage": "0147",
+  "find": "lawful duties 3 or illness",
+  "replace": "lawful duties or illness",
+  "why": "p. 138: a superscript note call, set apart by the OCR with a space, which the call-stripper misses (Sol review)."
+ },
+ {
   "passage": "0149",
   "find": "to suc ceed",
   "replace": "to succeed",
@@ -2990,6 +3014,12 @@
   "why": "p. 168: page-foot note 4 leaked into the text; removed."
  },
  {
+  "passage": "0179",
+  "find": "afflicted.' 5 Either you",
+  "replace": "afflicted.' Either you",
+  "why": "p. 167: a superscript note call, set apart by the OCR with a space, which the call-stripper misses (Sol review)."
+ },
+ {
   "passage": "0180",
   "find": "5 Psalm xxxiii. 19: 'Juxta est Dominus iis, qui tribulato sunt corde.' * grace' is always",
   "replace": "'grace' is always",
@@ -3503,6 +3533,12 @@
   "why": "p. 195: comma and note call 13 garbled '/3'."
  },
  {
+  "passage": "0209",
+  "find": "exterior senses 12 lest",
+  "replace": "exterior senses lest",
+  "why": "p. 194: a superscript note call, set apart by the OCR with a space, which the call-stripper misses (Sol review)."
+ },
+ {
   "passage": "0210",
   "find": "means of our intelleft but",
   "replace": "means of our intellect but",
@@ -3973,6 +4009,12 @@
   "find": "He bestow\n\nbEscorial edition, ch. lxv. Treats of the effects left by perfect prayer.\n\n9 St. Teresa wrote against this paragraph on the margin of the original manuscript: ' Effects produced by the good Spirit,' sublime",
   "replace": "He bestow sublime",
   "why": "pp. 223-224: page-foot notes 8 and 9 leaked into the paragraph, splitting it; removed and joined."
+ },
+ {
+  "passage": "0238",
+  "find": "to bear, 10 so our Lord",
+  "replace": "to bear, so our Lord",
+  "why": "p. 223: a superscript note call, set apart by the OCR with a space, which the call-stripper misses (Sol review)."
  },
  {
   "passage": "0239",
