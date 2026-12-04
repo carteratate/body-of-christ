@@ -398,7 +398,9 @@ def _pieces(paragraphs: list[str], heads: Iterable[str] = ()) -> list[tuple[int,
     first = 0
     for i, para in enumerate(paragraphs):
         if current and len("\n\n".join(current + [para])) > MAX_CHARS:
-            held = [current.pop()] if len(current) > 1 and current[-1] in heads else []
+            held = []
+            while len(current) > 1 and current[-1] in heads:   # a numeral and its speaker
+                held.insert(0, current.pop())
             out.append((first, "\n\n".join(current)))
             current, first = held, i - len(held)
         if not current:
@@ -475,9 +477,7 @@ def verse(paragraphs: list[str], key: str, stanzas) -> tuple[list[str], dict[str
     out: list[str] = []
     heads: dict[str, int] = {}
     for para in paragraphs:
-        text, numeral = _as_verse(" ".join(para.split()), stanzas)
-        if text == " ".join(para.split()):
-            text = para
+        text, numeral = _as_verse(para, stanzas)
         if numeral and key in _POEM_KEYS:
             at = len(out) - 1 if out and out[-1] in SPEAKERS.values() else len(out)
             out.insert(at, numeral)

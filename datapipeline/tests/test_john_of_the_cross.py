@@ -116,6 +116,9 @@ def test_introductions_pairs_and_speakers_in_a_stanza_commentary():
 def test_a_speaker_is_marked_and_never_ends_a_piece():
     assert [p for p, _ in J._pieces(["x " * 1700, "The Bride.", "y " * 1700], {"The Bride."})] \
         == [0, 1]
+    # A numeral and the speaker under it go on together.
+    assert [p for p, _ in J._pieces(["x " * 1700, "VI", "The Bride.", "y " * 1700],
+                                    {"VI", "The Bride."})] == [0, 1]
     content = "The Bride.\n\nWhere hast Thou hidden Thyself?"
     assert J._head_marks(content, {"The Bride.": 3}) == [
         {"at": 0, "end": 10, "level": 3, "role": "heading"}]
@@ -381,6 +384,12 @@ def test_the_passage_registry_holds_exactly_the_maxims_anchors(maxims):
 
 # --------------------------------------------------------------------------- verse
 
+# The works whose poems must show their numbers and lines, named so a missing verse entry fails.
+POEMS = [i for i, t in enumerate(J.TREATISES) if t.work in (
+    "lewis-ascent-of-mount-carmel", "lewis-living-flame-of-love", "lewis-spiritual-canticle",
+    "lewis-dark-night-of-the-soul")]
+assert len(POEMS) == 4
+
 STANZA = J._stanza_lines([{"numeral": "II", "parts": [
     {"speaker": None, "lines": ["In darkness and obscurity,", "By the secret ladder, disguised,"]},
     {"speaker": "THE BRIDEGROOM.", "lines": ["O, happy lot!", "My house being now at rest."]}]}])
@@ -408,7 +417,7 @@ def test_a_poem_chapter_shows_each_numeral_before_its_speaker():
                    STANZA)[1] == {}
 
 
-@pytest.mark.parametrize("index", [i for i, t in enumerate(J.TREATISES) if J.load_verse(t.work)])
+@pytest.mark.parametrize("index", POEMS)
 def test_each_poem_is_built_in_the_verse_files_lines(index):
     treatise = J.TREATISES[index]
     document = J.build_document(treatise)
@@ -424,7 +433,7 @@ def test_each_poem_is_built_in_the_verse_files_lines(index):
             assert lines in built, (treatise.work, stanza["numeral"])
 
 
-@pytest.mark.parametrize("index", [i for i, t in enumerate(J.TREATISES) if J.load_verse(t.work)])
+@pytest.mark.parametrize("index", POEMS)
 def test_each_poem_shows_its_numerals_in_order_as_headings(index):
     treatise = J.TREATISES[index]
     document = J.build_document(treatise)
