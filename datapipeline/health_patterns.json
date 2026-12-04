@@ -214,7 +214,21 @@
    "1e8b5295-89c3-5522-977d-2d695f799c35",
    "e021db8b-91c1-5606-b4c5-b86d0041da30",
    "e0568c8b-d39f-5f43-9116-03ed1db98c03",
-   "7c8b8883-d895-53c8-9503-a33f21767746"
+   "7c8b8883-d895-53c8-9503-a33f21767746",
+   "73acfdb3-989b-5a1d-bf3a-4e0201c63e98",
+   "9fcee0c7-2569-5831-9d00-17a8e6683ecf",
+   "525273c0-b8f4-5c1f-b44f-63834ce0a8ab",
+   "2d252c1a-8108-576d-bf88-9a66120fde5e",
+   "550b88e4-a75a-533d-b615-7896b88e79f2",
+   "d2c05617-342a-54dc-98d9-da4298848908",
+   "cb593a8c-1fb2-5cd3-8483-75c7ce3c2e87",
+   "d2a40f5a-8c15-5870-bee7-43825f486e38",
+   "c1c2cb76-ac74-5168-a4fd-8dabb3ed0517",
+   "790b93b0-64d2-5a94-bfe6-1ad8251cd72f",
+   "809380be-7582-5e71-ba25-b24cd44b7502",
+   "9891623c-0031-5979-940a-131a14900411",
+   "38362062-c45e-5626-95ab-912c4a32ef7d",
+   "3ca837b4-875b-5298-bbb7-80cae21d530e"
   ],
   "authors": {
    "councils": [
@@ -503,6 +517,92 @@
      "text": "5. Why then do we imitate the mad, devouring one another, warring against our own flesh?",
      "reason": "a numbered section of the homily opening with a question, not a heading"
     }
+   ],
+   "73acfdb3-989b-5a1d-bf3a-4e0201c63e98": [
+    {
+     "text": "3. Ver. 7. “For who maketh thee to differ? For what hast thou which thou didst not receive?”",
+     "reason": "a numbered section of the homily opening with a quotation of the verse it expounds or a question, not a heading"
+    },
+    {
+     "text": "4. Ver. 21. “What will ye? Shall I come unto you with a rod, or in love and a spirit of meekness?”",
+     "reason": "a numbered section of the homily opening with a quotation of the verse it expounds or a question, not a heading"
+    },
+    {
+     "text": "6. Ver. 11. “If we sowed unto you spiritual things, is it a great matter if we shall reap your carnal things?”",
+     "reason": "a numbered section of the homily opening with a quotation of the verse it expounds or a question, not a heading"
+    },
+    {
+     "text": "3. Ver. 16. “The cup of blessing which we bless, is it not a communion of the Blood of Christ?”",
+     "reason": "a numbered section of the homily opening with a quotation of the verse it expounds or a question, not a heading"
+    },
+    {
+     "text": "5. Ver. 18. “Behold Israel after the flesh: have not they which eat the sacrifices communion with the altar?”",
+     "reason": "a numbered section of the homily opening with a quotation of the verse it expounds or a question, not a heading"
+    },
+    {
+     "text": "4. Then at last he adds the very form of offence. And what is it?",
+     "reason": "a numbered section of the homily opening with a quotation of the verse it expounds or a question, not a heading"
+    },
+    {
+     "text": "Chap. xiii. ver. 1. “If I speak with the tongues of men,—”",
+     "reason": "a numbered section of the homily opening with a quotation of the verse it expounds or a question, not a heading"
+    },
+    {
+     "text": "3. Ver. 30. “Why do we also stand in jeopardy every hour?”",
+     "reason": "a numbered section of the homily opening with a quotation of the verse it expounds or a question, not a heading"
+    },
+    {
+     "text": "2. “What then, I ask, didst thou give order about?”",
+     "reason": "a numbered section of the homily opening with a quotation of the verse it expounds or a question, not a heading"
+    },
+    {
+     "text": "The mighty God no longer mortal flesh",
+     "reason": "a line of the oracle Chrysostom quotes in verse (Homily XXIX), not a heading"
+    },
+    {
+     "text": "Unbind my wreaths, and bathe my feet in drops",
+     "reason": "a line of the oracle Chrysostom quotes in verse (Homily XXIX), not a heading"
+    }
+   ],
+   "9fcee0c7-2569-5831-9d00-17a8e6683ecf": [
+    {
+     "text": "2. Ver. 2. “For if I make you sorry, who then is he that maketh me glad, but he that is made sorry by me?”",
+     "reason": "a numbered section of the homily opening with a quotation of the verse it expounds or a question, not a heading"
+    },
+    {
+     "text": "4. Having then suitably accused them, he points out also the manner of their correction. And what is this?",
+     "reason": "a numbered section of the homily opening with a quotation of the verse it expounds or a question, not a heading"
+    },
+    {
+     "text": "2. Ver. 19. “Again, think ye that we are excusing ourselves unto you?”",
+     "reason": "a numbered section of the homily opening with a quotation of the verse it expounds or a question, not a heading"
+    }
+   ],
+   "2d252c1a-8108-576d-bf88-9a66120fde5e": [
+    {
+     "text": "It is an earnest, however, of what? of",
+     "reason": "a sentence of the homily running on into the verse it quotes, not a heading"
+    },
+    {
+     "text": "What is thy prayer, and what thy entreaty? It is",
+     "reason": "a sentence of the homily running on into the verse it quotes, not a heading"
+    }
+   ],
+   "809380be-7582-5e71-ba25-b24cd44b7502": [
+    {
+     "text": "For even a tomb, O King, of thee",
+     "reason": "a line of the verse Chrysostom quotes (Callimachus, Hymn to Zeus 8 to 9), not a heading"
+    }
+   ],
+   "3ca837b4-875b-5298-bbb7-80cae21d530e": [
+    {
+     "text": "2. However, I must now begin with what follows in the epistle. What then is set before us to speak on to-day?",
+     "reason": "a numbered section of the homily opening with a question, not a heading"
+    },
+    {
+     "text": "2. What then is the reward of so great a change? What is the recompense?",
+     "reason": "a numbered section of the homily opening with a question, not a heading"
+    }
    ]
   }
  },
@@ -521,7 +621,7 @@
   ]
  },
  "R12_note_caller": {
-  "_comment": "A footnote caller left in the text (C-17): Opus A-012's \"(N)\"/\"(N*)\" after a word and a digit glued after punctuation, Opus-2 B-005's number after sentence punctuation and a space (not before a Bible book), and \"[ N ]\". not_after skips a match whose preceding 16 characters end like a Scripture citation (\"Rom. i.\", \"3:16.\") or a reference (\"cf. 1 C,or. 3:7\", a misprint in vatican.va's Ad Gentes 40, 1.1) or the bracketed volume of an Acta Apostolicae Sedis citation (\"AAS [39] 1947\", The Catholic Mind's Menti Nostrae, 1.3d), or a canon (\"can. 823 CIC\", the Roman Curia's Norms, 5.3a). A bracketed verse range after a Bible chapter (\"St. Luke writes in the second Chapter [21]\", \"Mark, Chapter 16 [9]\": the Spiritual Exercises' Mysteries, 5.6b) is a citation, and so is a psalm's Vulgate number after its ordinal (\"the forty-fifth [44]\", Newman's Development, 5.6b); \"No.\" may be capitalised (\"In No. 8 I say\", the Apologia's Tracts). Summa brackets are summa_bracket_numbers'.",
+  "_comment": "A footnote caller left in the text (C-17): Opus A-012's \"(N)\"/\"(N*)\" after a word and a digit glued after punctuation, Opus-2 B-005's number after sentence punctuation and a space (not before a Bible book), and \"[ N ]\". not_after skips a match whose preceding 16 characters end like a Scripture citation (\"Rom. i.\", \"3:16.\") or a reference (\"cf. 1 C,or. 3:7\", a misprint in vatican.va's Ad Gentes 40, 1.1) or the bracketed volume of an Acta Apostolicae Sedis citation (\"AAS [39] 1947\", The Catholic Mind's Menti Nostrae, 1.3d), or a canon (\"can. 823 CIC\", the Roman Curia's Norms, 5.3a). A bracketed verse range after a Bible chapter (\"St. Luke writes in the second Chapter [21]\", \"Mark, Chapter 16 [9]\": the Spiritual Exercises' Mysteries, 5.6b) is a citation, and so is a psalm's Vulgate number after its ordinal (\"the forty-fifth [44]\", Newman's Development, 5.6b); \"No.\" may be capitalised (\"In No. 8 I say\", the Apologia's Tracts). A verse number after \"V.\" (\"4. V. 30 “But of Him…”\", Chrysostom's homilies on First Corinthians, 5.6a) is a citation. Summa brackets are summa_bracket_numbers'.",
   "skip_collections": [
    "bible",
    "canon-law",
@@ -541,7 +641,8 @@
    "\\bAAS\\.? \\[$",
    "\\b[Cc]hapter(?: \\d{1,3})? \\[$",
    "\\b[a-z]+ty-(?:first|second|third|fourth|fifth|sixth|seventh|eighth|ninth) \\[$",
-   "\\b(?:[Vv]er|[Bb]k|[Cc]f|sess|cap|constitut|ch|chap|c|p|pp|vol|n|no|nos|art|q|a|sect|sec|lib|ep|hom|serm|Trin|can|cann)\\.[\"”’)]?$"
+   "\\b(?:[Vv]er|[Bb]k|[Cc]f|sess|cap|constitut|ch|chap|c|p|pp|vol|n|no|nos|art|q|a|sect|sec|lib|ep|hom|serm|Trin|can|cann)\\.[\"”’)]?$",
+   "\\bV\\.$"
   ]
  },
  "R13_lower_start": {

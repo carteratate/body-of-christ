@@ -468,6 +468,9 @@ _TRANSLATIONS = {
     # The Statues' Oxford translation names no translator in NPNF1-09 (5.6a).
     "Oxford translation, revised by W. R. W. Stephens (1889)":
         "Oxford translation, revised by W. R. W. Stephens (1889)",
+    # The commentary on Galatians: its Oxford translator "conceals his name" (NPNF1-13, 5.6a).
+    "Oxford translation, revised by Gross Alexander (1889)":
+        "Oxford translation, revised by Gross Alexander (1889)",
     # The Cloud's and Hilton's texts are edited Middle English, not translations (5.6b).
     "Edited by Evelyn Underhill (1922)": "Edited by Evelyn Underhill (1922)",
     "Edited by Serenus Cressy (1659)": "Edited by Serenus Cressy (1659)",
