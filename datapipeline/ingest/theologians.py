@@ -257,13 +257,14 @@ HEADING_DIVS = {"teresa-life.xml": frozenset({"v"}),
 # Single paragraphs by id: in the Life, Báñez's signed note on the manuscript after
 # Teresa's last line (ch. xl) and the transcriber's page marker "{p. 479}" (Relation XI);
 # in the Castle, the printers' colophon.
+# Tauler's sermons of the Leipzig edition of 1498, by div (the "Tauler" section below).
+TAULER_SERMONS = ("v", "vi", "xiii", "xiv", "xvii", "xix", "xx", "xxi", "xxii", "xxiii",
+                  "xxiv", "xxv", "xxvi", "xxvii", "xxviii", "xxxviii", "xxxix")
 NOT_BODY_PARAGRAPHS = {# Each Tauler sermon's text in Latin, its English the next paragraph (rule E,
-                       # 3.3: a whole Latin paragraph goes).
-                       # The printer's line after the last Instruction.
-                       "tauler-inner_way.xml": {**{f"{d}-p2": "withheld" for d in (
-                           "v", "vi", "xiii", "xiv", "xvii", "xix", "xx", "xxi", "xxii",
-                           "xxiii", "xxiv", "xxv", "xxvi", "xxvii", "xxviii", "xxxviii",
-                           "xxxix")}, "xl.iii-p6": "apparatus"},
+                       # 3.3: a whole Latin paragraph goes), and the printer's line after the
+                       # last Instruction.
+                       "tauler-inner_way.xml": {**{f"{d}-p2": "withheld" for d in TAULER_SERMONS},
+                                                "xl.iii-p6": "apparatus"},
                        "teresa-life.xml": {"viii.xli-p58": "apparatus",
                                            "ix.xi-p12": "apparatus"},
                        # The printers' colophon after the Castle's last "Amen" ("HERE ENDS
@@ -1865,9 +1866,9 @@ def _conversion_chapters(root):
 # (its English follows, rule E) and the notes (rule G). Each sermon's lines ("SERMON II", its
 # feast) lead it, level 1, the feast repeating the label; the edition's argument under them
 # is level 2. The checks read only the divs built (`TAULER_SCOPE`).
-TAULER_SERMONS = ("v", "vi", "xiii", "xiv", "xvii", "xix", "xx", "xxi", "xxii", "xxiii",
-                  "xxiv", "xxv", "xxvi", "xxvii", "xxviii", "xxxviii", "xxxix")
 TAULER_SCOPE = TAULER_SERMONS + ("xl",)
+# Sermon XI's first note, "Matt. xi. II.", prints verse 11 as a Roman II.
+_TAULER_NOTE_FIXES = {"xiv-p4.1": ("Matt. xi. II.", "Matt. xi. 11.")}
 _TAULER_HEADS = ("h2", "h3", "h4", "h5")       # a feast line is set as small as h5
 
 
@@ -1882,6 +1883,16 @@ def _tauler_plan(div, lead=()):
 
 
 def _tauler_chapters(root):
+    for note in root.iter("note"):
+        if fix := _TAULER_NOTE_FIXES.get(note.get("id")):
+            # One paragraph, its reference split by a <scripRef>: set it whole.
+            (para,) = [e for e in note if e.tag == "p"]
+            if " ".join(_text(para).split()) != fix[0]:
+                raise ValueError(f"tauler-inner_way.xml: note {note.get('id')} reads "
+                                 f"{_text(para)!r}")
+            for child in list(para):
+                para.remove(child)
+            para.text = fix[1]
     out = [_tauler_plan(_div(root, key)) for key in TAULER_SERMONS]
     group = _div(root, "xl")
     lead = [(h, 1) for h in (_text(e) for e in group if e.tag in _TAULER_HEADS) if h]
