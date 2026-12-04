@@ -543,6 +543,8 @@ When Carter answers an entry, the implementer adds a line under it, `Answered <Y
   Answered 2026-11-21: its own papal document (option A), as #422.
 - **RF** [after Phase 4]. Put the retrieval follow-up issues in priority order.
 
+- **5.6b** [Phase 5, before the Bernard PR's publish]. Found by that PR (3 Dec 2026). Bernard's Letter LXV, to the canons of Lyons, argues against their new feast of Mary's Conception (about 1140), which the Church later defined as dogma (Pius IX, *Ineffabilis Deus*, 1854). Give its passages a card note, or leave it as the other historical writers are? A note would read, as the CCC 2267 note does: "Written before the Church defined the Immaculate Conception (Pius IX, Ineffabilis Deus, 1854)." Recommended answer: add the note to this letter. Readers search the Immaculate Conception, and a Doctor arguing against it without context would mislead. The Summa's article on Mary's sanctification (III q. 27) has no such note today; say if it should get one too.
+
 ---
 
 ## C. Things only Carter can supply

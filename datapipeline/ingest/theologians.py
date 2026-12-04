@@ -79,6 +79,7 @@ ABANDONMENT_NOTE = ("In Henri Ramière's revised edition, which arranged the tre
                     "into books and chapters and gave them their titles.")
 MCMAHON_1884 = "Ella McMahon (1884)"
 MCMAHON_1887 = "Ella McMahon (1887)"
+EALES_1904 = "Samuel J. Eales (1904)"
 LIFE_NOTE = ("Teresa's chapter headings, left out of the original translation, follow "
              "Benedict Zimmerman's 1904 edition.")
 
@@ -245,7 +246,9 @@ def _life_headings(arguments) -> dict[str, str]:
 # checks' extractor (`checks.source_text.thml_units`) reads both so.
 NOT_BODY_CLASSES = {"teresa-castle2.xml": {"Outline": "apparatus"},
                     # O'Conor's chapter summaries, which name the labels.
-                    "ignatius-autobiography.xml": {"chapterHead": "apparatus"}}
+                    "ignatius-autobiography.xml": {"chapterHead": "apparatus"},
+                    # The editors' summary under each chapter of Bernard's Letter LX.
+                    "bernard-letters.xml": {"SectionInfo1": "apparatus"}}
 HEADING_DIVS = {"teresa-life.xml": frozenset({"v"}),
                 "desales-devout_life.xml": frozenset({"ii"}),
                 # The Treatise's twelve book divs, ii to xiii (`_LOVE_BOOKS`).
@@ -2065,6 +2068,87 @@ def _everlasting_chapters(root):
             _everlasting_titled(root, "vii", "Appendix II")]
     return out
 
+# --------------------------------------------------------------------------- Bernard
+
+# Some Letters of Saint Bernard (Eales, John Hodges, 1904): its sixty-six letters, each
+# under the two lines the edition prints over it, marked level 1: the number and date
+# ("LETTER II (A.D. 1126)") and the address ("To the Monk Adam"). Letter LX, the treatise
+# against Abaelard's errors, is its greeting and nine chapters, each under its "CHAPTER I"
+# line; the editors' summary under each chapter goes (`NOT_BODY_CLASSES`). Letter XXXIV is
+# Hildebert of Lavardin's to Bernard and is credited to him (`passage_author`). Left out:
+# the title page (i), Eales's address to the reader (ii), the contents (iii), the note
+# before the treatise (lxiii.i), the editors' notes (rule G; those inside the address
+# lines leave with them uncounted) and CCEL's indexes. The file prints Letter LXV's number
+# as "XLV"; its place reads.
+_BERNARD_LETTER = re.compile(r"^Letter\s+([IVXL]+)\b")
+_BERNARD_NUMBER = re.compile(r"^LETTER [IVXL]+")
+_BERNARD_SENDERS = {"xxxvii": "Hildebert of Lavardin"}
+# The file's address line for Letter IX leaves its bracket open.
+_BERNARD_HEAD_FIXES = {"To Ardutio (or Ardutius, Bishop Elect of Geneva":
+                       "To Ardutio (or Ardutius), Bishop Elect of Geneva"}
+_BERNARD_TREATISE = "lxiii"
+
+
+def _bernard_heads(div) -> list[str]:
+    """A div's heading lines, a line break inside one read as a space ("Geoffrey,
+    Bishop of Chartres")."""
+    out = []
+    for h in div:
+        if h.tag in _HEAD_TAGS:
+            for br in h.iter("br"):
+                br.tail = " " + (br.tail or "")
+            if _text(h):
+                out.append(_BERNARD_HEAD_FIXES.get(_text(h), _text(h)))
+    return out
+
+
+def _bernard_letter(div, number: str) -> tuple[str, tuple]:
+    """A letter's label and its two heading lines, the number read from its place."""
+    first, *rest = _bernard_heads(div)
+    first = _BERNARD_NUMBER.sub(f"LETTER {number}", first)
+    address = rest[0].rstrip(".,") if rest else None
+    full = f"Letter {number}. {address}" if address else f"Letter {number}"
+    label = _clip(full)
+    lead = ((first, 1),) + (((rest[0], 1, headings.repeats_label(address, label)
+                              or headings.normalized(label).endswith(
+                                  headings.normalized(address))),) if rest else ())
+    return label, lead
+
+
+def _bernard_chapters(root):
+    out = []
+    for div in root.iter("div1"):
+        m = _BERNARD_LETTER.match(div.get("title") or "")
+        if not m:
+            continue
+        number = m.group(1)
+        if div.get("id") == _BERNARD_TREATISE:
+            letter = next(d for d in div if d.tag == "div2" and _bernard_heads(d)
+                          and _bernard_heads(d)[0].startswith("LETTER"))
+            label, lead = _bernard_letter(letter, number)
+            out.append((None, letter, ChapterPlan(label=label, lead=lead)))
+            for chapter in (d for d in letter if isinstance(d.tag, str) and d.tag == "div3"):
+                head = _bernard_heads(chapter)[0]
+                out.append((f"Letter {number}", chapter, ChapterPlan(
+                    label=_title(head), lead=((head, 1, True),))))
+            continue
+        label, lead = _bernard_letter(div, number)
+        sender = _BERNARD_SENDERS.get(div.get("id"))
+        out.append((None, div, ChapterPlan(
+            label=label, lead=lead, meta={"passage_author": sender} if sender else None)))
+    return out
+
+
+def _passage_authors(doc: Document) -> Document:
+    """A passage whose plan names another writer (`ChapterPlan.meta`'s `passage_author`,
+    a letter to the author in his letters) is credited to him (2.2a)."""
+    for p in doc.passages:
+        if p.metadata and "passage_author" in p.metadata:
+            meta = dict(p.metadata)
+            p.passage_author = meta.pop("passage_author")
+            p.metadata = meta
+    return doc
+
 WORKS: tuple[ThmlWork, ...] = (
     ThmlWork(file="teresa-castle2.xml", url="https://ccel.org/ccel/t/teresa/castle2.xml",
              title="The Interior Castle", author="Teresa of Avila", year=1577,
@@ -2103,6 +2187,9 @@ WORKS: tuple[ThmlWork, ...] = (
              translation="J. F. X. O'Conor (1900)", chapters=_autobiography_chapters,
              genre="other", notes=IGNATIUS_NOTE),
     # The two Gutenberg texts (`ingest.gutenberg_text`); neither names its translator.
+    ThmlWork(file="bernard-letters.xml", url="https://ccel.org/ccel/b/bernard/letters.xml",
+             title="Some Letters of Saint Bernard", author="Bernard of Clairvaux", year=1153,
+             translation=EALES_1904, chapters=_bernard_chapters, genre="letter"),
     ThmlWork(file="pg72411.txt", url="https://www.gutenberg.org/cache/epub/72411/pg72411.txt",
              title="The Glories of Mary", author="Alphonsus Liguori", year=1750,
              translation=ANONYMOUS_1852, chapters=_glories_chapters, genre="treatise",
@@ -2218,7 +2305,7 @@ def build_work(work: ThmlWork) -> Document:
         raise ValueError(f"{work.file}: no passages")
     doc.translation = work.translation
     doc.notes = work.notes
-    return _catena_finish(doc) if work.file in catena.FILES else doc
+    return _catena_finish(doc) if work.file in catena.FILES else _passage_authors(doc)
 
 
 def genre(source_key: str) -> str | None:

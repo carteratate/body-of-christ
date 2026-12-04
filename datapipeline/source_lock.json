@@ -342,17 +342,6 @@
  },
  {
   "collection": "_incoming",
-  "path": "_incoming/theologians/bernard-letters.xml",
-  "sha256": "73309766c8c69f1805c6f35c3ad7bcadcb4af3dd83cad7104ad325e0c732d88d",
-  "bytes": 711583,
-  "url": "https://ccel.org/ccel/b/bernard/letters.xml",
-  "acquired": "2026-10-05",
-  "hashed_on": "2026-10-05",
-  "role": "vendored-unregistered",
-  "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
- },
- {
-  "collection": "_incoming",
   "path": "_incoming/theologians/bernarddeclirvau00bernuoft/bernarddeclirvau00bernuoft_djvu.txt",
   "sha256": "6988dd4525ee67b02930b7b9f672772ede3cd31dd638b9f4f7e7ba78d5f19a55",
   "bytes": 353791,
@@ -6750,6 +6739,16 @@
   "sha256": "69c8f2d198186de50e444c6a618dd3de24d3b89e8af879042b06c5a46c89168f",
   "bytes": 971399,
   "url": "https://ccel.org/ccel/a/aquinas/catena2.xml",
+  "acquired": "2026-10-05",
+  "hashed_on": "2026-10-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/bernard-letters.xml",
+  "sha256": "73309766c8c69f1805c6f35c3ad7bcadcb4af3dd83cad7104ad325e0c732d88d",
+  "bytes": 711583,
+  "url": "https://ccel.org/ccel/b/bernard/letters.xml",
   "acquired": "2026-10-05",
   "hashed_on": "2026-10-05",
   "role": "adapter-input"

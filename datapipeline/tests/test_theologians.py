@@ -4,7 +4,7 @@ Project Gutenberg text, Alphonsus Liguori, Brother Lawrence and John Henry Newma
 Cloud of Unknowing, Walter Hilton, Pascal's Pensées and Chesterton's Everlasting Man
 from CCEL ThML; Aquinas's Catena Aurea on Matthew and Mark, each quotation attributed
 to the Father quoted; and from Project Gutenberg text, Caussade, Francis de Sales's
-Maxims and Chesterton's St. Francis and Conversion."""
+Maxims and Chesterton's St. Francis and Conversion; and Bernard's Letters from CCEL ThML."""
 import os, sys
 os.environ.setdefault("DATABASE_URL", "postgresql://test:test@localhost/test")
 os.environ.setdefault("OPENAI_API_KEY", "sk-test")
@@ -65,6 +65,7 @@ def test_the_documents_under_the_collection_key():
                             "Maxims and Counsels of St. Francis de Sales",
                             "Pensées",
                             "Revelations of Divine Love",
+                            "Some Letters of Saint Bernard",
                             "St. Francis of Assisi",
                             "The Autobiography of St. Ignatius",
                             "The Catholic Church and Conversion",
@@ -86,7 +87,8 @@ def test_the_documents_under_the_collection_key():
                             "Thérèse of Lisieux", "Ignatius of Loyola",
                             "Alphonsus Liguori", "Brother Lawrence", "John Henry Newman",
                             "Anonymous", "Walter Hilton", "Blaise Pascal", "G. K. Chesterton",
-                            "Thomas Aquinas (compiler)", "Jean-Pierre de Caussade")
+                            "Thomas Aquinas (compiler)", "Jean-Pierre de Caussade",
+                            "Bernard of Clairvaux")
         # The source key is the file's path under sources/.
         assert "../" + d.metadata["source_key"] == d.metadata["source_file"]
     assert (_castle().year, _life().year) == (1577, 1565)
@@ -1281,3 +1283,52 @@ def test_english_originals_name_no_translator():
     # Any other document with no translation still names none and is refused.
     assert document_facts.card_translator(
         {"document_id": "x", "translation": "", "source_credit": "Sourced via CCEL.org"}) is None
+
+
+# --------------------------------------------------------------------------- Bernard
+
+def _bernard():
+    return _built()["Some Letters of Saint Bernard"]
+
+
+def test_bernard_is_his_sixty_six_letters_under_their_printed_lines():
+    doc = _bernard()
+    labels = _labels(doc)
+    assert len(labels) == 75                     # 66 letters and Letter LX's 9 chapters
+    assert labels[:2] == ["Letter I. To the Canons Regular of Horricourt",
+                          "Letter II. To the Monk Adam"]
+    assert labels[-2:] == ["Letter LXV. To the Canons of Lyons, on the Conception of S. Mary",
+                           "Letter LXVI. To the Patriarch of Jerusalem"]
+    # The file's glitches in the address lines: an open bracket, a line break, a comma.
+    assert "Letter IX. To Ardutio (or Ardutius), Bishop Elect of Geneva" in labels
+    assert "Letter XIII. To the Same Pope, in the Name of Geoffrey, Bishop of Chartres" in labels
+    assert "Letter XVIII. To the Same" in labels
+    first = doc.passages[1]
+    assert _heads(first) == [("LETTER II (A.D. 1126)", 1, False), ("To the Monk Adam", 1, True)]
+    # The file prints Letter LXV's number as "XLV"; its place reads.
+    lxv = next(p for p in doc.passages if p.chapter_label.startswith("Letter LXV."))
+    assert _heads(lxv)[0] == ("LETTER LXV (circa A.D. 1140)", 1, False)
+    text = _text(doc)
+    for gone in ("NOTE TO THE FOLLOWING TREATISE", "ranked by Horst among the Treatises",
+                 "He explains and refutes the dogmas of Abaelard",     # an editors' summary
+                 "De Discretione Obedientiæ", "Heroid."):               # notes
+        assert gone not in text
+    assert sum(p.metadata.get("editor_note_count", 0) for p in doc.passages) == 79
+    assert (doc.year, doc.translation) == (1153, T.EALES_1904)
+
+
+def test_bernards_treatise_against_abaelard_is_letter_lx_in_chapters():
+    labels = _labels(_bernard())
+    at = labels.index("Letter LX. To the Same, Against Certain Heads of Abaelard’s Heresies")
+    assert labels[at + 1:at + 10] == [f"Letter LX · Chapter {n}" for n in (
+        "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX")]
+    second = next(p for p in _bernard().passages if p.chapter_label == "Letter LX · Chapter II")
+    assert _heads(second) == [("CHAPTER II", 1, True)]
+
+
+def test_hildeberts_letter_is_credited_to_him():
+    authors = {(p.chapter_label.split(".")[0], p.passage_author) for p in _bernard().passages
+               if p.passage_author}
+    assert authors == {("Letter XXXIV", "Hildebert of Lavardin")}
+    assert not any("passage_author" in (p.metadata or {}) for p in _bernard().passages)
+

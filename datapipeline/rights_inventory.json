@@ -9483,6 +9483,24 @@
   "planned_for": null
  },
  {
+  "work": "Some Letters of Saint Bernard",
+  "author": "Bernard of Clairvaux",
+  "collection": "medieval",
+  "source_path": "theologians/bernard-letters.xml",
+  "document_id": "6412f343-1a26-5f12-8032-378571c66abf",
+  "edition": "London: John Hodges, 1904",
+  "translator": "Samuel J. Eales",
+  "first_published": 1904,
+  "source_url": "https://ccel.org/ccel/b/bernard/letters.xml",
+  "status": "pd-us-pre-1931",
+  "rights_holder": null,
+  "renewal_search": null,
+  "credit_line": "Sourced via CCEL.org",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null
+ },
+ {
   "work": "The Everlasting Man",
   "author": "G. K. Chesterton",
   "collection": "medieval",
@@ -12758,24 +12776,6 @@
   "checked_by": null,
   "checked_on": null,
   "planned_for": "5.6c"
- },
- {
-  "work": "Some Letters of Saint Bernard",
-  "author": "Bernard of Clairvaux",
-  "collection": "theologians",
-  "source_path": "theologians/bernard-letters.xml",
-  "document_id": null,
-  "edition": "London: John Hodges, 1904",
-  "translator": "Samuel J. Eales",
-  "first_published": 1904,
-  "source_url": "https://ccel.org/ccel/b/bernard/letters.xml",
-  "status": "pd-us-pre-1931",
-  "rights_holder": null,
-  "renewal_search": null,
-  "credit_line": "Sourced via CCEL.org",
-  "checked_by": null,
-  "checked_on": null,
-  "planned_for": "5.6b"
  },
  {
   "work": "On Consideration",
