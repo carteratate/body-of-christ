@@ -2194,11 +2194,11 @@ WORKS: tuple[ThmlWork, ...] = (
              title="The Autobiography of St. Ignatius", author="Ignatius of Loyola", year=1555,
              translation="J. F. X. O'Conor (1900)", chapters=_autobiography_chapters,
              genre="other", notes=IGNATIUS_NOTE),
-    # The two Gutenberg texts (`ingest.gutenberg_text`); neither names its translator.
     ThmlWork(file="anselm-devotions.xml", url="https://ccel.org/ccel/a/anselm/devotions.xml",
              title="The Devotions of Saint Anselm", author="Anselm", year=1109,
              translation=WEBB_1903, chapters=_devotions_chapters, genre="other",
              title_classes=_DEVOTIONS_TITLES, notes=DEVOTIONS_NOTE),
+    # The two Gutenberg texts (`ingest.gutenberg_text`); neither names its translator.
     ThmlWork(file="pg72411.txt", url="https://www.gutenberg.org/cache/epub/72411/pg72411.txt",
              title="The Glories of Mary", author="Alphonsus Liguori", year=1750,
              translation=ANONYMOUS_1852, chapters=_glories_chapters, genre="treatise",
@@ -2309,9 +2309,13 @@ def _works(chapters, work: ThmlWork) -> list[Work] | None:
 # Works by another writer inside a document, by (file, work key): the four pieces of the
 # Devotions Schmitt's critical edition does not admit as Anselm's.
 _WORK_AUTHORS = {("anselm-devotions.xml", key): "Pseudo-Anselm" for key in _DEVOTIONS_PSEUDO}
-# A work's title where its first chapter's label is not it (a work in sections).
+# A work's title where its first chapter's label is not it (a work in sections, or a
+# label clipped).
 _WORK_TITLES = {("anselm-devotions.xml", "iii.iii"):
-                "Meditation I. Concerning the Dignity and the Misery of Human Nature"}
+                "Meditation I. Concerning the Dignity and the Misery of Human Nature",
+                # Meditation III's label is clipped; its work keeps the title whole.
+                ("anselm-devotions.xml", "iii.v"):
+                "Meditation III. To encourage the spirit not to fall into despair, since if we truly repent, we shall without doubt find mercy for all our sins"}
 
 
 def build_work(work: ThmlWork) -> Document:

@@ -83,18 +83,10 @@ def _anselm_front_matter(title: str) -> bool:
 class _MedievalEditor(Editor):
     """Rule G for a medieval work. A preface of Anselm's opens with the editor's summary
     of the work ("In this brief work the author aims at…", class `SectionInfo`), which
-    leaves the text; his chapters' `SectionInfo` lines are his own capitula and stay.
-    A title line the Appendix's plan marks (`_GAUNILO_HEADS`) stays, though it repeats
-    the label `Editor` would drop it for."""
+    leaves the text; his chapters' `SectionInfo` lines are his own capitula and stay."""
 
     def chapter(self, elem, label: str) -> ChapterEdit:
         edit = super().chapter(elem, label)
-        kept = {pid for heads in _GAUNILO_HEADS.values() for pid in heads}
-        for block in elem:
-            if block.get("id") in kept and edit.dropped.get(id(block)) == "heading":
-                del edit.dropped[id(block)]
-                edit.removed = [x for x in edit.removed
-                                if x.block != edit.locators[id(block)]]
         if (elem.get("title") or "").strip().lower() == "preface":
             for block in elem:
                 if block.tag == "p" and block.get("class") == "SectionInfo":
@@ -217,10 +209,17 @@ def _smart(p) -> str:
 
 class _GauniloEditor(_MedievalEditor):
     """The Appendix: the editor's summary under each chapter of Anselm's reply
-    (`SectionInfo`) goes, as a preface's does."""
+    (`SectionInfo`) goes, as a preface's does; a title line the plan marks
+    (`_GAUNILO_HEADS`) stays, though it repeats the label `Editor` would drop it for."""
 
     def chapter(self, elem, label: str) -> ChapterEdit:
         edit = super().chapter(elem, label)
+        kept = {pid for heads in _GAUNILO_HEADS.values() for pid in heads}
+        for block in elem:
+            if block.get("id") in kept and edit.dropped.get(id(block)) == "heading":
+                del edit.dropped[id(block)]
+                edit.removed = [x for x in edit.removed
+                                if x.block != edit.locators[id(block)]]
         if elem.tag == "div3":
             for block in elem:
                 if block.tag == "p" and block.get("class") == "SectionInfo" \

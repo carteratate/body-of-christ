@@ -1316,6 +1316,9 @@ def test_devotions_leave_out_webbs_proslogion_and_credit_pseudo_anselm():
     # Meditation I's work is the meditation, not its first section.
     assert next(w for w in doc.works if w.work_key == "iii.iii").title == \
         "Meditation I. Concerning the Dignity and the Misery of Human Nature"
+    # A work keeps its title whole where the label clips it (Meditation III).
+    assert next(w for w in doc.works if w.work_key == "iii.v").title.endswith(
+        "find mercy for all our sins")
     # A title the label clips stays shown (Meditation III).
     m3 = next(p for p in doc.passages if p.chapter_label.startswith("Meditation III."))
     assert not any(m.get("chapter_title") for m in m3.metadata["headings"])
