@@ -1359,6 +1359,14 @@ def test_each_bernard_letter_is_a_work_and_hildeberts_is_his():
     assert {p.work_key for p in doc.passages if p.chapter_label.startswith("Letter LX ·")} \
         == {"lxiii.ii"}
     assert not any(p.passage_author for p in doc.passages)
+    # Letter LXV, against the Conception feast, carries an authority note (Carter, 4 Dec
+    # 2026), worded on the card as the CCC 2267 note is.
+    import attributions
+    import card_notes
+    note = attributions.PASSAGE_NOTES[("medieval/theologians-bernard-letters", "lxviii")]
+    assert card_notes.PASSAGE_NOTES[note].kind == "authority"
+    assert {p.chapter_key for p in doc.passages if p.chapter_label.startswith("Letter LXV.")} \
+        == {"lxviii"}
     # The edition's reference forms are read in its notes (S. Luke xxi. 2–4).
     assert "S. Luke xxi. 2–4." in [f["text"] for p in doc.passages
                                    for f in p.metadata.get("footnotes") or []]
