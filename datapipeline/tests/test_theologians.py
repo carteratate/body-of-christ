@@ -55,7 +55,8 @@ def _labels(doc) -> list[str]:
 
 def test_the_documents_under_the_collection_key():
     docs = _built()
-    assert sorted(docs) == ["Abandonment, or Absolute Surrender to Divine Providence",
+    assert sorted(docs) == ["A Little Book of Eternal Wisdom",
+                            "Abandonment, or Absolute Surrender to Divine Providence",
                             "An Essay in Aid of a Grammar of Assent",
                             "An Essay on the Development of Christian Doctrine",
                             "Apologia pro Vita Sua",
@@ -73,6 +74,7 @@ def test_the_documents_under_the_collection_key():
                             "The Glories of Mary",
                             "The Idea of a University",
                             "The Interior Castle",
+                            "The Life of Blessed Henry Suso by Himself",
                             "The Life of St. Teresa of Jesus",
                             "The Practice of the Presence of God",
                             "The Scale (or Ladder) of Perfection",
@@ -86,7 +88,8 @@ def test_the_documents_under_the_collection_key():
                             "Thérèse of Lisieux", "Ignatius of Loyola",
                             "Alphonsus Liguori", "Brother Lawrence", "John Henry Newman",
                             "Anonymous", "Walter Hilton", "Blaise Pascal", "G. K. Chesterton",
-                            "Thomas Aquinas (compiler)", "Jean-Pierre de Caussade")
+                            "Thomas Aquinas (compiler)", "Jean-Pierre de Caussade",
+                            "Henry Suso")
         # The source key is the file's path under sources/.
         assert "../" + d.metadata["source_key"] == d.metadata["source_file"]
     assert (_castle().year, _life().year) == (1577, 1565)
@@ -1281,3 +1284,57 @@ def test_english_originals_name_no_translator():
     # Any other document with no translation still names none and is refused.
     assert document_facts.card_translator(
         {"document_id": "x", "translation": "", "source_credit": "Sourced via CCEL.org"}) is None
+
+
+# --------------------------------------------------------------------------- Suso
+
+def _wisdom():
+    return _built()["A Little Book of Eternal Wisdom"]
+
+
+def _suso_life():
+    return _built()["The Life of Blessed Henry Suso by Himself"]
+
+
+def test_wisdom_is_hiltons_parable_the_preface_and_three_parts():
+    doc = _wisdom()
+    assert (doc.author, doc.year) == ("Henry Suso", 1328)
+    assert doc.translation == T.ANONYMOUS_1910
+    labels = _labels(doc)
+    assert labels[:3] == ["The Parable of the Pilgrim", "Blessed Henry Suso’s Preface to His Book",
+                          "Part I · Chapter I. How Some Persons Are Unconsciously Attracted by God"]
+    assert labels[-1] == "Part III · On Saturday, or At Compline"
+    works = [(w.work_key, w.title, w.author) for w in doc.works]
+    assert works == [("ii.ii", "The Parable of the Pilgrim", "Walter Hilton"),
+                     ("ii.iv", "Preface", "Henry Suso"), ("iv", "Part I", "Henry Suso"),
+                     ("v", "Part II", "Henry Suso"),
+                     ("vi", "Part III. One Hundred Meditations and Prayers", "Henry Suso")]
+    # The preface's closing rubric runs into the book's title: both lead Part I.
+    first = next(p for p in doc.passages if p.chapter_key == "iv.i")
+    assert _heads(first)[:3] == [("Here ends the Preface, and follows", 2, False),
+                                 ("LITTLE BOOK OF ETERNAL WISDOM", 1, False),
+                                 ("PART THE FIRST.", 1, False)]
+    text = _text(doc)
+    # McKenna's foreword, the translator's note and the title page are not Suso's.
+    assert "PUBLISHERS TO THE HOLY SEE" not in text
+    assert sum(p.metadata.get("editor_note_count", 0) for p in doc.passages) == 14
+    # Its nine Scripture notes stay as footnotes, four as the edition meant them.
+    notes = [f["text"] for p in doc.passages for f in p.metadata.get("footnotes") or []]
+    assert len(notes) == 9
+    assert {"Wisd. viii. 2.", "Jer. xxix. 11.", "Psalm cxlv. 1.", "Psalm xxxii. 1."} <= set(notes)
+
+
+def test_suso_life_chapters_and_the_chapter_printed_inside_another():
+    doc = _suso_life()
+    assert (doc.author, doc.year, doc.translation) == ("Henry Suso", 1362, T.KNOX_1865)
+    labels = _labels(doc)
+    assert labels[:2] == ["Prologue", "Chapter I. Introductory"]
+    assert len(labels) == 58          # the Prologue and 57 chapters
+    # Chapter LIII is printed inside LII's div; it is a chapter of its own.
+    assert "Chapter LIII. Maxims, Conformable to Right Reason, for the Guidance of an " \
+        "Exterior Man Into His Interior" in labels
+    eagle = next(p for p in doc.passages if p.chapter_key == "iii.l")
+    assert [h[1] for h in _heads(eagle)] == [1, 1, None]     # a Scripture epigraph
+    text = _text(doc)
+    assert "THE END." not in text and "ROBSON AND SON" not in text   # the printer's lines
+    assert sum(p.metadata.get("editor_note_count", 0) for p in doc.passages) == 12

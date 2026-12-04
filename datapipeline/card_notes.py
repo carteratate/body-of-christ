@@ -230,6 +230,21 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
     "edition.": (
         overview("Fragments left at his death in 1662, in the order and numbering of Léon "
                  "Brunschvicg's edition."),),
+    # 5.6b's Little Book of Eternal Wisdom (`ingest.theologians.WISDOM_NOTE`), whose card
+    # names Hilton as the Parable's author.
+    "Translated from Cardinal Diepenbrock's German, with Walter Hilton's \"Parable of the "
+    "Pilgrim\", from the Scale of Perfection in Augustine Baker's abridgement, set before "
+    "it.": (
+        overview("Translated from Cardinal Diepenbrock's German, with the Parable of the "
+                 "Pilgrim, from the Scale of Perfection in Augustine Baker's abridgement, set "
+                 "before it."),),
+    # 5.6b's Life of Blessed Henry Suso (`ingest.theologians.SUSO_LIFE_NOTE`).
+    "Written in the third person about \"the Servitor\" and finished by its subject late in "
+    "life, partly from notes the Dominican nun Elsbeth Stagel took of his conversations; how "
+    "much is hers is disputed.": (
+        overview("Written in the third person about \"the Servitor\" and finished by its "
+                 "subject late in life, partly from notes the Dominican nun Elsbeth Stagel "
+                 "took of his conversations; how much is hers is disputed."),),
     # 5.6b's Abandonment (`ingest.theologians.ABANDONMENT_NOTE`).
     "In Henri Ramière's revised edition, which arranged the treatise into books and "
     "chapters and gave them their titles.": (
@@ -462,6 +477,8 @@ _TRANSLATIONS = {
     # The Glories of Mary's and Brother Lawrence's translations name no translator (R6).
     "Anonymous translation (Dunigan, 1852)": "Anonymous translation (Dunigan, 1852)",
     "Anonymous translation (Revell, about 1895)": "Anonymous translation (Revell, about 1895)",
+    "Anonymous translation (Burns Oates & Washbourne, about 1910)":
+        "Anonymous translation (Burns Oates & Washbourne, about 1910)",
     # The Catena Aurea's Oxford translation names no single translator (5.6b; R6).
     "Oxford translation, edited by John Henry Newman (1842)":
         "Oxford translation, edited by John Henry Newman (1842)",

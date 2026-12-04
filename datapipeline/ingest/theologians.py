@@ -31,7 +31,7 @@ from xml.etree.ElementTree import Element      # builds an element, parses nothi
 import defusedxml.ElementTree as ET
 
 import headings
-from model import Document
+from model import Document, Work
 from normalize.caps import smart_title_case
 from identity import PIECE_MARK
 from ingest import catena, gutenberg_text
@@ -79,6 +79,14 @@ ABANDONMENT_NOTE = ("In Henri Ramière's revised edition, which arranged the tre
                     "into books and chapters and gave them their titles.")
 MCMAHON_1884 = "Ella McMahon (1884)"
 MCMAHON_1887 = "Ella McMahon (1887)"
+KNOX_1865 = "Thomas Francis Knox (1865)"
+ANONYMOUS_1910 = "Anonymous translation (Burns Oates & Washbourne, about 1910)"
+SUSO_LIFE_NOTE = ("Written in the third person about \"the Servitor\" and finished by its "
+                  "subject late in life, partly from notes the Dominican nun Elsbeth Stagel "
+                  "took of his conversations; how much is hers is disputed.")
+WISDOM_NOTE = ("Translated from Cardinal Diepenbrock's German, with Walter Hilton's \"Parable "
+               "of the Pilgrim\", from the Scale of Perfection in Augustine Baker's "
+               "abridgement, set before it.")
 LIFE_NOTE = ("Teresa's chapter headings, left out of the original translation, follow "
              "Benedict Zimmerman's 1904 edition.")
 
@@ -2065,6 +2073,147 @@ def _everlasting_chapters(root):
             _everlasting_titled(root, "vii", "Appendix II")]
     return out
 
+# --------------------------------------------------------------------------- Suso
+
+# Henry Suso's Little Book of Eternal Wisdom (Burns Oates & Washbourne, imprimatur 1910;
+# anonymous, from Diepenbrock's German) and his Life by Himself (Knox, 1865, from
+# Diepenbrock's edition). Each chapter's heading lines (`<h2>`, `<h3>`: "CHAPTER I.", its
+# title) lead it, marked level 1, the title repeating the label; a part's or book's lines
+# lead its first chapter. The Little Book's pieces are works (D6): Walter Hilton's
+# "Parable of the Pilgrim" (in Augustine Baker's abridgement), which the volume sets
+# before the book, credited to him; Suso's preface and the book's three parts, the third
+# the Hundred Meditations. Left out: the title pages, C. H. McKenna's foreword, the
+# translator's note and preface, the contents, the notes (rule G) and CCEL's indexes.
+# The Life's chapter LIII stands inside chapter LII's div; it is cut out at its heading.
+# R1 addendum (4 Dec 2026): Suso's authorship, Stagel's disputed share and rule A.
+_SUSO_CHAPTER = re.compile(r"^CHAPTER ([IVXL]+)\.?\s*(.*)$")
+
+
+def _suso_heads(div) -> list[str]:
+    """The heading lines over a div's text (none after it)."""
+    heads = []
+    for el in div:
+        if el.tag in _HEAD_TAGS and _text(el):
+            heads.append(_text(el))
+        elif el.tag != "pb" and (_text(el) or len(el)):
+            break
+    return heads
+
+
+def _suso_drop_colophon(div):
+    """The Life's last lines, "THE END." and the printer's imprint, set as headings."""
+    for el in list(div)[::-1]:
+        if el.tag in _HEAD_TAGS:
+            div.remove(el)
+        elif el.tag != "pb" and (_text(el) or len(el)):
+            break
+
+
+def _suso_label(heads: list[str]) -> str:
+    """"Chapter I. How Some Persons …" from the chapter's lines, or its one line."""
+    m = _SUSO_CHAPTER.match(heads[0]) if heads else None
+    # The number and title on two lines, or on one ("CHAPTER VIII. AN EXPLANATION …").
+    named = m and (m.group(2) or len(heads) > 1)
+    title = _title(m.group(2) or heads[1] if named else heads[0]).rstrip(".")
+    # Title case lowers a leading minor word and the word after a dash ("on the …").
+    title = re.sub(r"(^|\.—|“)(\w)", lambda x: x.group(1) + x.group(2).upper(), title)
+    return _clip(f"Chapter {m.group(1)}. {title}" if named else title)
+
+
+def _suso_plan(book, div, lead=(), work_key=None):
+    heads = _suso_heads(div)
+    label = _suso_label(heads)
+    # The title line repeats the label; a Scripture line set under it ("As the eagle …")
+    # is an epigraph.
+    own = tuple((h, None) if h[:1] in "\"“" else
+                (h, 1, headings.normalized(label).endswith(headings.normalized(h)))
+                for h in heads)
+    return (book, div, ChapterPlan(label=label, lead=tuple(lead) + own,
+                                   work_key=work_key))
+
+
+# Four of the Little Book's Scripture notes as the edition meant them, by note id: a
+# verse whose book the sentence names ("the Book of Wisdom", "viii.2"), the Vulgate's
+# "Jeremias", a misprinted psalm ("Praise the Lord, O my soul, in my life I will praise
+# the Lord" is Ps. cxlv. 1–2, printed "cxiv. i.") and a verse printed as a Roman "i.".
+_WISDOM_NOTE_FIXES = {"iv.i-p1.1": ("viii.2", "Wisd. viii. 2"),
+                      "iv.xvi-p1.1": ("Jeremias xxix. 11", "Jer. xxix. 11"),
+                      "v.v-p1.1": ("Psalm cxiv. i.", "Psalm cxlv. 1."),
+                      "v.v-p6.1": ("Psalm xxxii. i.", "Psalm xxxii. 1.")}
+
+
+def _wisdom_chapters(root):
+    for note in root.iter("note"):
+        if fix := _WISDOM_NOTE_FIXES.get(note.get("id")):
+            # The note is one paragraph, its reference sometimes split by a <scripRef>.
+            (para,) = [e for e in note if e.tag == "p"]
+            if _text(para) != fix[0]:
+                raise ValueError(f"suso-wisdom.xml: note {note.get('id')} reads {_text(para)!r}")
+            for child in list(para):
+                para.remove(child)
+            para.text = fix[1]
+    # The preface ends on a rubric ("Here ends the Preface, and follows") that runs into
+    # the book's title, its own div: both lead the first part.
+    preface = _div(root, "ii.iv")
+    rubric = next(p for p in preface if p.get("id") == "ii.iv-p8")
+    preface.remove(rubric)
+    out = [_suso_plan(None, _div(root, "ii.ii"), work_key="ii.ii"),
+           _suso_plan(None, preface, work_key="ii.iv")]
+    title = [(_text(rubric), 2)] + [(h, 1) for h in _suso_heads(_div(root, "iii"))]
+    for key, book in (("iv", "Part I"), ("v", "Part II"), ("vi", "Part III")):
+        part = _div(root, key)
+        lead = (title if key == "iv" else []) + [(h, 1) for h in _suso_heads(part)]
+        # The third part's two title lines printed as paragraphs ("ONE HUNDRED
+        # MEDITATIONS AND PRAYERS," "COMPRISED IN FEW WORDS.").
+        lead += [(_text(p), 2) for p in part if p.tag == "p" and _text(p)]
+        for k, chapter in enumerate(_div2s(part)):
+            out.append(_suso_plan(book, chapter, lead if k == 0 else (), work_key=key))
+    return out
+
+
+def _susolife_chapters(root):
+    out = [_suso_plan(None, _div(root, "ii.iii"))]
+    life = _div(root, "iii")
+    _suso_drop_colophon(_div2s(life)[-1])
+    lead = [(h, 1) for h in _suso_heads(life)]
+    for k, chapter in enumerate(_div2s(life)):
+        # A second chapter printed inside this one's div (LIII inside LII): its heading
+        # lines and what follows go to a div of their own.
+        starts = [i for i, el in enumerate(chapter) if el.tag in _HEAD_TAGS
+                  and _SUSO_CHAPTER.match(_text(el))][1:]
+        if starts:
+            second = Element("div2", {"id": chapter.get("id") + "-b"})
+            for el in list(chapter)[starts[0]:]:
+                chapter.remove(el)
+                second.append(el)
+            out.append(_suso_plan(None, chapter, lead if k == 0 else ()))
+            out.append(_suso_plan(None, second))
+            continue
+        out.append(_suso_plan(None, chapter, lead if k == 0 else ()))
+    return out
+
+
+def _works(chapters, work: ThmlWork) -> list[Work] | None:
+    """The works (D6) a plan's chapters belong to, in order, each titled by `_WORK_TITLES`
+    or its first chapter's label and credited to the document's author unless
+    `_WORK_AUTHORS` names another. None where no chapter has one."""
+    out: dict[str, Work] = {}
+    for _, _, plan in chapters:
+        key = getattr(plan, "work_key", None)
+        if key and key not in out:
+            out[key] = Work(work_key=key, ordinal=len(out) + 1,
+                            title=_WORK_TITLES.get((work.file, key), plan.label),
+                            author=_WORK_AUTHORS.get((work.file, key), work.author))
+    return list(out.values()) or None
+
+
+# Works by another writer inside a document, and works titled other than their first
+# chapter, by (file, work key): Hilton's Parable before Suso's Little Book.
+_WORK_AUTHORS = {("suso-wisdom.xml", "ii.ii"): "Walter Hilton"}
+_WORK_TITLES = {("suso-wisdom.xml", "ii.iv"): "Preface",
+                ("suso-wisdom.xml", "iv"): "Part I", ("suso-wisdom.xml", "v"): "Part II",
+                ("suso-wisdom.xml", "vi"): "Part III. One Hundred Meditations and Prayers"}
+
 WORKS: tuple[ThmlWork, ...] = (
     ThmlWork(file="teresa-castle2.xml", url="https://ccel.org/ccel/t/teresa/castle2.xml",
              title="The Interior Castle", author="Teresa of Avila", year=1577,
@@ -2103,6 +2252,14 @@ WORKS: tuple[ThmlWork, ...] = (
              translation="J. F. X. O'Conor (1900)", chapters=_autobiography_chapters,
              genre="other", notes=IGNATIUS_NOTE),
     # The two Gutenberg texts (`ingest.gutenberg_text`); neither names its translator.
+    ThmlWork(file="suso-wisdom.xml", url="https://ccel.org/ccel/s/suso/wisdom.xml",
+             title="A Little Book of Eternal Wisdom", author="Henry Suso", year=1328,
+             translation=ANONYMOUS_1910, chapters=_wisdom_chapters, genre="other",
+             notes=WISDOM_NOTE),
+    ThmlWork(file="suso-susolife.xml", url="https://ccel.org/ccel/s/suso/susolife.xml",
+             title="The Life of Blessed Henry Suso by Himself", author="Henry Suso",
+             year=1362, translation=KNOX_1865, chapters=_susolife_chapters, genre="other",
+             notes=SUSO_LIFE_NOTE),
     ThmlWork(file="pg72411.txt", url="https://www.gutenberg.org/cache/epub/72411/pg72411.txt",
              title="The Glories of Mary", author="Alphonsus Liguori", year=1750,
              translation=ANONYMOUS_1852, chapters=_glories_chapters, genre="treatise",
@@ -2210,7 +2367,7 @@ def build_work(work: ThmlWork) -> Document:
     doc = make_doc(collection=COLLECTION, filename=f"../{SOURCE_DIR}/{work.file}",
                    author=work.author, title=work.title,
                    chapters=chapters, source_key=work.source_key,
-                   year=work.year, editor=editor,
+                   year=work.year, editor=editor, works=_works(chapters, work),
                    vulgate_references=bool(work.ebook) or work.file in _EDITION_REFERENCES,
                    extra_meta={"source_url": work.url,
                                **({"gutenberg_ebook": work.ebook} if work.ebook else {})})

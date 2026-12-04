@@ -71312,6 +71312,25 @@
   "added_on": "2026-11-23"
  },
  {
+  "id": "rm-10641",
+  "scope": "class",
+  "collection": "medieval",
+  "document_id": "0a111134-2ea8-5605-b8fd-d5e2aa6e4773",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Knox's and Diepenbrock's notes (ThML <note>), called in the passages; only their count is kept, as editor_note_count. The note in the Prologue's heading line leaves with it uncounted.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 12
+  },
+  "judgment": null,
+  "added_by": "5.6b",
+  "added_on": "2026-12-04"
+ },
+ {
   "id": "rm-10609",
   "scope": "class",
   "collection": "medieval",
@@ -71506,6 +71525,25 @@
   "judgment": null,
   "added_by": "5.6b",
   "added_on": "2026-11-26"
+ },
+ {
+  "id": "rm-10640",
+  "scope": "class",
+  "collection": "medieval",
+  "document_id": "503351b0-1367-51e9-b67d-b0f0a9b7f5e7",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's and translator's notes (ThML <note>), called in the passages; only their count is kept, as editor_note_count, and their Scripture references as footnotes.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 14
+  },
+  "judgment": null,
+  "added_by": "5.6b",
+  "added_on": "2026-12-04"
  },
  {
   "id": "rm-10617",
