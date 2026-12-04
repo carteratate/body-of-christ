@@ -481,6 +481,27 @@ Catechism included), and **standard** (a reference work on its subject that the 
 happens not to cite). Approved by Carter on 29 November 2026 with the plan; the *Credo* was added the
 same day, when the Catechism's footnotes were read.
 
+**Built (3 December 2026; build only, not published).** The 51 papal documents and *In Spiritu
+Sancto*, 52 documents and 2,272 passages, registered by
+`datapipeline/scripts/papal_coverage_registry.py`. As built:
+
+- The 39 encyclicals are vendored under `sources/encyclicals/`, the other 12 under
+  `sources/papal-documents/`, each with its `papal_genres.csv` row citing the page's heading; the
+  two jubilee bulls are `apostolic-letter`, form `bull`, as Peregrinantes and Quod Hoc Ineunte are.
+  The *Credo*'s title is "Solemni Hac Liturgia (Credo of the People of God)".
+- *Miranda Prorsus* and *Paenitemini* number no paragraph (the numbers they print open parts or
+  norms), so they build unnumbered and cite by chapter (`UNNUMBERED` in `ingest/papal_common.py`).
+- *Indulgentiarum Doctrina*'s twenty norms ("n. 1—" to "n. 20—") build inside paragraph 12's
+  chapter, under their own "Norms" heading, not as units of their own. A later fix can number them.
+- *In Spiritu Sancto* is the seventeenth Vatican II entry in `VATICAN_II`, with its author from
+  `VATICAN_II_AUTHORS` ("Pope Paul VI"); the council's closing messages and the joint declaration
+  (section 6) are not in this build and follow as their own PR.
+- Checks changed for pages these documents brought: a sentence ends at a bracketed note caller after
+  its stop (`checks/coverage.py`); notes that open "1)" or after a rule of underscores are notes
+  (`ingest/papal_common.py`, `checks/source_text.py`); R9 does not read a pope's signature as a
+  heading, and R12 allows "Q." before a Summa question number (`health_patterns.json`). Every
+  document already in the corpus builds exactly as before.
+
 | Pope | Year | Document | Genre | Why | Words |
 |---|---|---|---|---|---|
 | Leo XIII | 1878 | *Inscrutabili Dei Consilio* | encyclical | standard | 4,484 |
