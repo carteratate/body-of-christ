@@ -111,3 +111,79 @@ def test_the_passage_registry_holds_exactly_the_built_anchors(way):
         rows = [json.loads(line) for line in f if line.strip()]
     active = {r["anchor"] for r in rows if r["document_id"] == way.id and r["status"] == "active"}
     assert active == {p.anchor for p in way.passages}
+
+
+# --------------------------------------------------------------------------- the Foundations
+
+FOUNDATIONS = T.WORKS[1]
+
+
+@pytest.mark.parametrize("ocr, clean", [
+    ("the doctor Ripalda/ a great servant", "the doctor Ripalda, a great servant"),
+    ("later on;f but", "later on; but"),
+    ("one forthwith;> then", "one forthwith; then"),
+    ("came thither* a father", "came thither a father"),
+])
+def test_lewiss_note_marks_come_off(ocr, clean):
+    assert T.strip_marks(ocr) == clean
+
+
+def test_a_word_broken_across_passages_is_joined_and_numerals_keep_their_capitals():
+    assert T._join("which they were not able to con-", "trol; they") == (
+        "which they were not able to control; they")
+    assert T._join("the Holy Ghost —", "and so") == "the Holy Ghost — and so"
+    assert T._title("THE FIRST MASS SAID APRIL XIX, OCTAVE OF EASTER 1582.") == (
+        "The First Mass Said April XIX, Octave of Easter 1582.")
+
+
+SMALL_F = T.Work("f", "scan", "work", "Foundations", 1573, "other", 2, "source", kind="foundations")
+
+
+def test_the_foundations_reader():
+    chapters = T.foundations_chapters(SMALL_F, _text(
+        "BOOK\n\nOF\n\nTHE FOUNDATIONS OF S. TERESA.\n\nWRITTEN BY HERSELF.\n\nPROLOGUE.\n\n1. Experience.",
+        "CHAPTER I.\n\nJESUS.\n\nHOW THIS FOUNDATION WAS MADE.\n\n1. It was not able to con-",
+        "trol it.\n\nCHAPTER II.\n\nOF AVILA.\n\n1. Text.\n\nEND OF THE BOOK OF THE FOUNDATIONS.",
+        continues=(3,)))
+    assert [(c.key, c.label, c.paragraphs) for c in chapters] == [
+        ("prologue", "Prologue", ["1. Experience."]),
+        ("chapter-1", "Chapter I. How This Foundation Was Made", ["Jesus.", "1. It was not able to control it."]),
+        ("chapter-2", "Chapter II. Of Avila", ["1. Text."])]
+
+
+FOUNDATIONS_FROZEN = FROZEN.replace(WAY.work, FOUNDATIONS.work)
+needs_foundations = pytest.mark.skipif(not os.path.exists(FOUNDATIONS_FROZEN), reason="no frozen text")
+
+
+@pytest.fixture(scope="module")
+def foundations():
+    return T.build_document(FOUNDATIONS)
+
+
+@needs_foundations
+def test_the_foundations_frozen_text_passed_its_gate():
+    from ocr.fixes import read_text
+    assert read_text(FOUNDATIONS.work)["gate"] == "pass"
+
+
+@needs_foundations
+def test_the_foundations_hold_their_prologue_and_31_chapters(foundations):
+    from headings import problems
+    keys = list(dict.fromkeys(p.chapter_key.split("/", 1)[1] for p in foundations.passages))
+    assert keys == ["prologue"] + [f"chapter-{n}" for n in range(1, 32)]
+    assert foundations.passages[0].content.startswith("1. Experience has shown me")
+    assert foundations.metadata["genre"] == "other"
+    for p in foundations.passages:
+        assert problems(p.content, (p.metadata or {}).get("headings")) == [], p.anchor
+        assert not re.search(r"[*†‡¶|{}¢®©~_+%€\\/^<>]|\b[a-z]+\d|[a-z]- [a-z]|END OF THE BOOK",
+                             p.content), p.anchor
+    assert len({p.anchor for p in foundations.passages}) == len(foundations.passages)
+
+
+@needs_foundations
+def test_the_passage_registry_holds_exactly_the_foundations_anchors(foundations):
+    path = os.path.join(os.path.dirname(FROZEN), "..", "..", "registry", "passages", "medieval.jsonl")
+    with open(path, encoding="utf-8") as f:
+        rows = [json.loads(line) for line in f if line.strip()]
+    active = {r["anchor"] for r in rows if r["document_id"] == foundations.id and r["status"] == "active"}
+    assert active == {p.anchor for p in foundations.passages}
