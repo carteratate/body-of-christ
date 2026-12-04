@@ -205,6 +205,10 @@ FATHERS_DATES = {
     _CF + "npnf113/v.iii": (381, "between 381 and 398", "II (Spanish), John Chrysostom, p. 500"),
     _CF + "npnf113/v.iv": (381, "between 381 and 398", "II (Spanish), John Chrysostom, p. 500"),
     _CF + "npnf113/v.v": (381, "between 381 and 398", "II (Spanish), John Chrysostom, p. 500"),
+    # NPNF1-14: John at Antioch, "probablemente hacia el año 391"; Hebrews in his last year
+    # at Constantinople, 403-404, published after his death from Constantine's notes.
+    _CF + "npnf114/iv": (391, "c. 391", "II (Spanish), John Chrysostom, p. 488"),
+    _CF + "npnf114/v": (403, "403 or 404", "II (Spanish), John Chrysostom, p. 500"),
     _CF + "npnf113/v.vi": (381, "between 381 and 398", "II (Spanish), John Chrysostom, p. 500"),
 }
 # Works inside a container, by (work_id, work_key), as FATHERS_DATES.
@@ -262,6 +266,7 @@ FATHERS_GENRES = {
     **{_CF + k: "commentary" for k in ("third-fourth-century/vi.ii", "third-century-3/iv.iv",
                                        "npnf110/iii", "npnf111/vi", "npnf111/vii",
                                        "npnf112/iv", "npnf112/v",
+                                       "npnf114/iv", "npnf114/v",
                                        *(f"npnf113/{d}" for d in ('iii.iii', 'iii.iv', 'iv.iii', 'iv.iv', 'iv.v', 'iv.vi', 'v.iii', 'v.iv', 'v.v', 'v.vi')))},
     **{_CF + k: "sermon" for k in ("on-the-holy-trinity/iv.vii", "third-century-3/xi.ix",
                                    "third-century-3/xi.x", "npnf208/viii", "npnf207/ii",
@@ -352,6 +357,10 @@ TRANSLATION_BY_KEY = {
     "church-fathers/npnf112.xml#iv": ("H. K. Cornish and J. Medley, revised by Talbot W. "
                                       "Chambers (1889)"),
     "church-fathers/npnf112.xml#v": "J. Ashworth, revised by Talbot W. Chambers (1889)",
+    # NPNF1-14 (5.6a): Stupart's John (Marriott's preface), edited by Schaff; Thomas
+    # Keble's Hebrews (its preface), revised by Gardiner.
+    "church-fathers/npnf114.xml#iv": "G. T. Stupart, edited by Philip Schaff (1890)",
+    "church-fathers/npnf114.xml#v": "T. Keble, revised by Frederic Gardiner (1890)",
     # NPNF1-13 (5.6a): the Oxford translations (each part's title page and preface).
     "church-fathers/npnf113.xml#iii.iii": "Oxford translation, revised by Gross Alexander (1889)",
     "church-fathers/npnf113.xml#iii.iv": "W. J. Copeland, revised by Gross Alexander (1889)",

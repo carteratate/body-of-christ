@@ -280,6 +280,16 @@ NPNF_WORKS = {
         NpnfWork("v.vi", "John Chrysostom", "Homilies on the Epistle to Philemon",
                  style="homilies", works=True),
     ),
+    # NPNF1-14: the eighty-eight homilies on John, the first Chrysostom's own preface, and
+    # the thirty-four on Hebrews, opened by his "Argument"; the editors' preface to John
+    # (iv.ii), the American reviser's introduction to Hebrews (v.iii), the title pages and
+    # the comparative table of editions are not read.
+    "npnf114.xml": (
+        NpnfWork("iv", "John Chrysostom", "Homilies on the Gospel of Saint John",
+                 skip=frozenset({"iv.i", "iv.ii"}), style="homilies", works=True),
+        NpnfWork("v", "John Chrysostom", "Homilies on the Epistle to the Hebrews",
+                 skip=frozenset({"v.i", "v.ii", "v.iii"}), style="homilies", works=True),
+    ),
 }
 # A letter part of which is another writer's, cut into a work of its own at the paragraph
 # that opens that part, by (file, letter div): (first paragraph id, the part's label).
@@ -1384,10 +1394,12 @@ _HOMILY_REFERENCE = re.compile(r"^(?:(?:[1-3] )?[A-Z][a-z]+\.? (?:[IVXLC]+|[ivxl
 _HOMILY_READING_CLASSES = {"npnf110.xml": frozenset({"c48", "c53", "c58", "c59"}),
                            "npnf111.xml": frozenset({"c34", "c36"}),
                            "npnf112.xml": frozenset({"c27", "c28"}),
-                           "npnf113.xml": frozenset({"c29", "c30", "Normal"})}
+                           "npnf113.xml": frozenset({"c29", "c30", "Normal"}),
+                           "npnf114.xml": frozenset({"c36", "c37", "c38", "c39"})}
 # Each volume's classes for the homily's text, the first of which ends the head.
 _HOMILY_BODY_CLASSES = {"npnf112.xml": frozenset({"c19", "c24"}),
-                        "npnf113.xml": frozenset({"c14", "c15"})}
+                        "npnf113.xml": frozenset({"c14", "c15"}),
+                        "npnf114.xml": frozenset({"c17", "c18"})}
 _HOMILY_BODY_DEFAULT = frozenset({"c12", "c13"})
 
 
@@ -1423,8 +1435,9 @@ def _homily_head(filename, elem, parent_map=None) -> _Head:
     title = _attr_title(elem)
     # A homily that is its series' argument prints "Argument." where the reference stands
     # (2 Thessalonians, Homily I: NPNF1-13).
-    if not reference and any(_text(b).rstrip(" .") == "Argument" for b in lines):
-        reference = "Argument"
+    # John's first homily is his preface, printing "Preface." there (NPNF1-14).
+    reference = reference or next((_text(b).rstrip(" .") for b in lines
+                                   if _text(b).rstrip(" .") in ("Argument", "Preface")), "")
     if not reference and title.startswith("Matthew "):
         reference = "Matt. " + title[len("Matthew "):]
     return _Head(number, reference, lines, epigraphs=readings)
@@ -1528,10 +1541,10 @@ _NPNF_CARRIED = {"npnf109.xml": (("viii.ii-p4", "viii.iii"),)}
 # begins with, if any ("(i.e. sacraments, see p. 225, note 3)" becomes "(i.e.
 # sacraments)"). The translators' own glosses ("i.e. of Baptism", "or Author") stay.
 _LISTED_NOTES_FILES = {"npnf111.xml": "npnf111_notes.json", "npnf112.xml": "npnf112_notes.json",
-                       "npnf113.xml": "npnf113_notes.json"}
+                       "npnf113.xml": "npnf113_notes.json", "npnf114.xml": "npnf114_notes.json"}
 # Volumes that print the Benedictine section numbers in brackets ("[2.] And…"), read as
 # the other volumes print them ("2. And…").
-_BRACKETED_SECTIONS = frozenset({"npnf112.xml"})
+_BRACKETED_SECTIONS = frozenset({"npnf112.xml", "npnf114.xml"})
 _BRACKETED_SECTION = re.compile(r"\[(\d+)\.?\]")
 # The Oxford translators of the homilies on Acts mark with letters, "(a)" to "(p)", the
 # order in which the misplaced parts lie in the manuscripts, and label the recapitulation

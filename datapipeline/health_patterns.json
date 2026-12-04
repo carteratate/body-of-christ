@@ -226,7 +226,9 @@
    "c1c2cb76-ac74-5168-a4fd-8dabb3ed0517",
    "790b93b0-64d2-5a94-bfe6-1ad8251cd72f",
    "809380be-7582-5e71-ba25-b24cd44b7502",
-   "9891623c-0031-5979-940a-131a14900411"
+   "9891623c-0031-5979-940a-131a14900411",
+   "38362062-c45e-5626-95ab-912c4a32ef7d",
+   "3ca837b4-875b-5298-bbb7-80cae21d530e"
   ],
   "authors": {
    "councils": [
@@ -590,6 +592,16 @@
     {
      "text": "For even a tomb, O King, of thee",
      "reason": "a line of the verse Chrysostom quotes (Callimachus, Hymn to Zeus 8 to 9), not a heading"
+    }
+   ],
+   "3ca837b4-875b-5298-bbb7-80cae21d530e": [
+    {
+     "text": "2. However, I must now begin with what follows in the epistle. What then is set before us to speak on to-day?",
+     "reason": "a numbered section of the homily opening with a question, not a heading"
+    },
+    {
+     "text": "2. What then is the reward of so great a change? What is the recompense?",
+     "reason": "a numbered section of the homily opening with a question, not a heading"
     }
    ]
   }

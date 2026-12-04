@@ -91,6 +91,10 @@ CHURCH_FATHERS = [
      "file": "npnf113.xml",
      "title": "NPNF1-13: Chrysostom, Homilies on Galatians, Ephesians, Philippians, Colossians, "
               "Thessalonians, Timothy, Titus, and Philemon"},
+    {"url": "https://ccel.org/ccel/s/schaff/npnf114.xml",
+     "file": "npnf114.xml",
+     "title": "NPNF1-14: Chrysostom, Homilies on the Gospel of St. John and the Epistle to the "
+              "Hebrews"},
     {"url": "https://ccel.org/ccel/s/schaff/npnf210.xml",
      "file": "npnf210.xml", "title": "NPNF2-10: Ambrose, Select Works and Letters"},
     {"url": "https://ccel.org/ccel/s/schaff/npnf212.xml",
