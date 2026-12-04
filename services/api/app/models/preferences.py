@@ -4,6 +4,7 @@ from typing import Any, Literal, Mapping, Optional
 from pydantic import BaseModel, field_validator, model_validator
 
 from app.rag.constants import VALID_COLLECTIONS
+from app.translations import BIBLE_TRANSLATION, canonical_translation
 
 logger = logging.getLogger(__name__)
 
@@ -16,7 +17,6 @@ Theme = Literal["dark", "light"]
 # like a saved passage.
 ResultCardStyle = Literal["tint", "plain"]
 DEFAULT_RESULT_CARD_STYLE: ResultCardStyle = "tint"
-VALID_TRANSLATIONS = {"CPDV", "douay-rheims"}
 
 
 class PreferenceValues(BaseModel):
@@ -29,9 +29,10 @@ class PreferenceValues(BaseModel):
     @field_validator("preferred_translation")
     @classmethod
     def validate_translation(cls, value: str) -> str:
-        if value not in VALID_TRANSLATIONS:
+        translation = canonical_translation(value)
+        if translation is None:
             raise ValueError(f"Unknown translation: {value!r}")
-        return value
+        return translation
 
     @field_validator("default_collections")
     @classmethod
@@ -76,7 +77,7 @@ class PreferencesResponse(PreferenceValues):
         if quota == 10 and len(collections) != 1:
             quota = row["last_standard_quota"]
         return cls(
-            preferred_translation=row["preferred_translation"],
+            preferred_translation=BIBLE_TRANSLATION,
             default_collections=collections,
             default_quota=quota,
             last_standard_quota=row["last_standard_quota"],
@@ -100,9 +101,12 @@ class PreferencesUpdate(BaseModel):
     @field_validator("preferred_translation")
     @classmethod
     def validate_translation(cls, value: str | None) -> str | None:
-        if value is not None and value not in VALID_TRANSLATIONS:
+        if value is None:
+            return None
+        translation = canonical_translation(value)
+        if translation is None:
             raise ValueError(f"Unknown translation: {value!r}")
-        return value
+        return translation
 
     @field_validator("default_collections")
     @classmethod
