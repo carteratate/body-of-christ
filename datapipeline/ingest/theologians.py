@@ -2111,11 +2111,13 @@ def _devotions_piece(div, book, lead=()):
     heads = tuple((h, 1) for h in _devotions_heads(div))
     number = _title(heads[0][0].rstrip(".")) if heads else ""     # "Meditation II"
     full = f"{number}. {_text(title).rstrip('.')}" if number else _text(title).rstrip(".")
+    label = _clip(full)
     own = ()
     if title is not None:
-        own = ((title.get("id"), 1, headings.repeats_label(_text(title), full)
-                or headings.normalized(full).endswith(headings.normalized(_text(title)))),)
-    return (book, div, ChapterPlan(label=_clip(full), lead=tuple(lead) + heads,
+        # The title repeats the label only where the label shown says it whole.
+        own = ((title.get("id"), 1, headings.repeats_label(_text(title), label)
+                or headings.normalized(label).endswith(headings.normalized(_text(title)))),)
+    return (book, div, ChapterPlan(label=label, lead=tuple(lead) + heads,
                                    headings=own, work_key=div.get("id")))
 
 
@@ -2135,7 +2137,8 @@ def _devotions_chapters(root):
             out.append(_devotions_piece(meditation, None))
             continue
         # Meditation I: its number and title lead its first section; each section is
-        # labelled by its own title under the meditation's.
+        # labelled by its own title under the meditation's; the work takes the
+        # meditation's title (`_WORK_TITLES`).
         title = _devotions_title(meditation)
         lead = ((_devotions_heads(meditation)[0], 1), (_text(title), 1))
         for k, section in enumerate(sections):
@@ -2288,20 +2291,27 @@ WORKS: tuple[ThmlWork, ...] = (
 
 def _works(chapters, work: ThmlWork) -> list[Work] | None:
     """The works (D6) a plan's chapters belong to, in order, each titled by its first
-    chapter's label and credited to the document's author unless `_WORK_AUTHORS` names
-    another. None where no chapter has one."""
+    chapter's label (or `_WORK_TITLES`) and credited to the document's author unless
+    `_WORK_AUTHORS` names another, a "Pseudo-" author's work marked pseudonymous. None
+    where no chapter has one."""
     out: dict[str, Work] = {}
     for _, _, plan in chapters:
         key = getattr(plan, "work_key", None)
         if key and key not in out:
-            out[key] = Work(work_key=key, ordinal=len(out) + 1, title=plan.label,
-                            author=_WORK_AUTHORS.get((work.file, key), work.author))
+            author = _WORK_AUTHORS.get((work.file, key), work.author)
+            out[key] = Work(work_key=key, ordinal=len(out) + 1,
+                            title=_WORK_TITLES.get((work.file, key), plan.label),
+                            author=author,
+                            certainty="pseudonymous" if author.startswith("Pseudo-") else None)
     return list(out.values()) or None
 
 
 # Works by another writer inside a document, by (file, work key): the four pieces of the
 # Devotions Schmitt's critical edition does not admit as Anselm's.
 _WORK_AUTHORS = {("anselm-devotions.xml", key): "Pseudo-Anselm" for key in _DEVOTIONS_PSEUDO}
+# A work's title where its first chapter's label is not it (a work in sections).
+_WORK_TITLES = {("anselm-devotions.xml", "iii.iii"):
+                "Meditation I. Concerning the Dignity and the Misery of Human Nature"}
 
 
 def build_work(work: ThmlWork) -> Document:

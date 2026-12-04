@@ -1310,9 +1310,9 @@
    "pct": 100.0
   },
   "medieval/proslogium-monologium-and-cur-deus-homo.xml": {
-   "body_chars": 435044,
-   "covered_chars": 434198,
-   "pct": 99.81
+   "body_chars": 433712,
+   "covered_chars": 432866,
+   "pct": 99.8
   },
   "papal-documents/dies-domini.html": {
    "body_chars": 115646,
@@ -4408,8 +4408,8 @@
   "d2f86b15-63a7-51e5-b1ae-46e1b416f97e": {
    "collection": "medieval",
    "source_file": "proslogium-monologium-and-cur-deus-homo.xml",
-   "body_chars": 41533,
-   "covered_chars": 41533,
+   "body_chars": 40201,
+   "covered_chars": 40201,
    "pct": 100.0
   }
  }

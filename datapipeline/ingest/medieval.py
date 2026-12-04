@@ -157,7 +157,7 @@ def build_documents() -> list[Document]:
                 if d:
                     d.date_display = _WORK_DATES.get(source_title)
                     docs.append(d)
-            d = _gaunilo(filename, root, parent_map, author, extra)
+            d = _gaunilo(filename, root, parent_map, extra)
             if d:
                 docs.append(d)
         else:
@@ -173,44 +173,62 @@ def build_documents() -> list[Document]:
     return distinct_titles(docs)
 
 
-def _gaunilo(filename: str, root, parent_map, author: str, extra: dict) -> Document | None:
+def _gaunilo(filename: str, root, parent_map, extra: dict) -> Document | None:
     """The Appendix's two works as one document, "In Behalf of the Fool" by Gaunilo with
-    Anselm's reply; None for a file with no such Appendix."""
+    Anselm's reply; None for a file with no such Appendix. Each work cites its own title
+    (`ChapterPlan.cites`): its opening is labelled by the printed line under its title
+    ("An Answer to the Argument of Anselm in the Proslogium"), the reply's chapters by
+    their number ("Anselm's Apologetic, Chapter I"). The third-person summary under each
+    of the reply's chapters is the editor's (Schmitt prints none), so it goes (rule G)."""
     div = next((d for d in root.iter("div1") if d.get("id") == _GAUNILO_DIV
                 and (d.get("title") or "").strip().lower() == "appendix"), None)
     if div is None:
         return None
     source_key = f"medieval/{filename}#{_GAUNILO_DIV}"
-    editor = _MedievalEditor(filename, source_key, parent_map)
-
-    def work_of(elem) -> str:
-        key = elem.get("id")
-        return next(w for w, _, _ in _GAUNILO_WORKS if key == w or key.startswith(w + "."))
-
-    titles = {w: title for w, title, _ in _GAUNILO_WORKS}
+    editor = _GauniloEditor(filename, source_key, parent_map)
+    found = {d.get("id"): d for d in div.iter() if d.get("id")}
     chapters = []
-    for _, elem, plan in _chapters(filename, div, parent_map, editor, _anselm_front_matter):
-        key = work_of(elem)
-        if elem.get("id") == key:
-            # The work's own opening: its printed title lines, marked (the title level 1,
-            # the lines under it level 2), labelled by the work's title.
-            heads = _GAUNILO_HEADS[key]
-            chapters.append((None, elem, ChapterPlan(
-                label=titles[key], work_key=key,
-                headings=tuple((pid, 1 if k == 0 else 2, k == 0)
-                               for k, pid in enumerate(heads)))))
-        else:
-            # A chapter of the reply, under its "CHAPTER I." line, marked.
-            head = next(" ".join(_block_text(h).split()) for h in elem
+    for key, title, _ in _GAUNILO_WORKS:
+        work = found[key]
+        heads = _GAUNILO_HEADS[key]
+        chapters.append((None, work, ChapterPlan(
+            label=_smart(found[heads[1]]), work_key=key, cites=title,
+            work_label=title if key != _GAUNILO_WORKS[0][0] else None,
+            headings=tuple((pid, 1 if k == 0 else 2, False) for k, pid in enumerate(heads)))))
+        for chapter in (d for d in work if isinstance(d.tag, str) and d.tag == "div3"):
+            head = next(" ".join(_block_text(h).split()) for h in chapter
                         if h.tag in ("h2", "h3", "h4"))
-            chapters.append((titles[key], elem, ChapterPlan(
-                work_key=key, lead=((head, 1, True),))))
+            chapters.append((None, chapter, ChapterPlan(
+                label=smart_title_case(head.rstrip(".")), work_key=key, cites=title,
+                work_label=title, lead=((head, 1, True),))))
     works = [Work(work_key=w, ordinal=n, title=title, author=who)
              for n, (w, title, who) in enumerate(_GAUNILO_WORKS, 1)]
     return make_doc(collection=COLLECTION, filename=filename, author="Gaunilo",
                     title="In Behalf of the Fool", chapters=chapters,
                     source_key=source_key, year=1078, extra_meta=extra, editor=editor,
                     works=works)
+
+
+def _smart(p) -> str:
+    """A title line in capitals, as a label ("An Answer to the Argument of Anselm in the
+    Proslogium")."""
+    return smart_title_case(" ".join(_block_text(p).split()).rstrip("."))
+
+
+class _GauniloEditor(_MedievalEditor):
+    """The Appendix: the editor's summary under each chapter of Anselm's reply
+    (`SectionInfo`) goes, as a preface's does."""
+
+    def chapter(self, elem, label: str) -> ChapterEdit:
+        edit = super().chapter(elem, label)
+        if elem.tag == "div3":
+            for block in elem:
+                if block.tag == "p" and block.get("class") == "SectionInfo" \
+                        and id(block) not in edit.dropped:
+                    edit.dropped[id(block)] = "summary"
+                    edit.removed.append(Removed(edit.locators[id(block)], "summary",
+                                                _block_text(block)))
+        return edit
 
 
 def _translation(filename: str) -> str:

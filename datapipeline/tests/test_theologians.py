@@ -1312,6 +1312,13 @@ def test_devotions_leave_out_webbs_proslogion_and_credit_pseudo_anselm():
     assert {w.work_key for w in doc.works if w.author == "Pseudo-Anselm"} == {
         "iii.iii", "iii.v", "iii.vii.i", "iii.vii.ii"}
     assert len(doc.works) == 14
+    assert {w.certainty for w in doc.works if w.author == "Pseudo-Anselm"} == {"pseudonymous"}
+    # Meditation I's work is the meditation, not its first section.
+    assert next(w for w in doc.works if w.work_key == "iii.iii").title == \
+        "Meditation I. Concerning the Dignity and the Misery of Human Nature"
+    # A title the label clips stays shown (Meditation III).
+    m3 = next(p for p in doc.passages if p.chapter_label.startswith("Meditation III."))
+    assert not any(m.get("chapter_title") for m in m3.metadata["headings"])
     assert sum(p.metadata.get("editor_note_count", 0) for p in doc.passages) == 174
     assert (doc.year, doc.translation, doc.notes) == (1109, T.WEBB_1903, T.DEVOTIONS_NOTE)
 
