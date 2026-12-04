@@ -288,6 +288,16 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "e0568c8b-d39f-5f43-9116-03ed1db98c03",
+     "title": "Homilies on the Acts of the Apostles",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "7c8b8883-d895-53c8-9503-a33f21767746",
+     "title": "Homilies on the Epistle to the Romans",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "e021db8b-91c1-5606-b4c5-b86d0041da30",
      "title": "Homilies on the Gospel of Saint Matthew",
      "collection": "church-fathers"
@@ -2532,6 +2542,11 @@
     {
      "document_id": "d28b5fff-a191-5d03-82c9-00341c628cb0",
      "title": "The Ascent of Mount Carmel",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "8db69602-113f-5552-a9f3-30d115592fea",
+     "title": "The Way of Perfection",
      "collection": "medieval"
     },
     {
