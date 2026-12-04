@@ -256,7 +256,8 @@ NPNF_WORKS = {
     ),
     # NPNF1-13: the commentary on Galatians and the homilies on Ephesians to Philemon, ten
     # works, with Chrysostom's own arguments and introductory discourse before some; the
-    # title pages, prefaces and Broadus's essay "St. Chrysostom as a Homilist" (signed J.A.B.) are not read.
+    # title pages, prefaces and Broadus's essay "St. Chrysostom as a Homilist" (signed
+    # J.A.B.) are not read.
     "npnf113.xml": (
         NpnfWork("iii.iii", "John Chrysostom", "Commentary on the Epistle to the Galatians",
                  style="homilies", works=True),
