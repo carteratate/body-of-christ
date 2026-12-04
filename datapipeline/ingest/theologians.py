@@ -1879,9 +1879,34 @@ def _conversion_chapters(root):
 # dedication (rule E), Egan's introduction, his notes (rule G) and what they run on into.
 # The file prints "§" as "ß" and "ï" as "Ô" (`TEXT_FIXES`).
 _GERONTIUS_SECTION = re.compile(r"^§ (\d)$")
+# Two page breaks the file prints as stanza breaks inside a sentence ("That masterful
+# negation and collapse / Of all that makes me man", § 1; the Angel's "Softly and gently,
+# dearly-ransomed soul, / In my most loving arms", § 7): each block runs on into the next.
+_GERONTIUS_RUN_ON = ("p134", "p307")
+
+
+def _gerontius_run_on(div):
+    kids = list(div)
+    for pid in _GERONTIUS_RUN_ON:
+        k = next(i for i, el in enumerate(kids) if el.get("id") == pid)
+        first, nxt = kids[k], kids[k + 1]
+        if first.tag == "p":                 # one line, read as a paragraph
+            line = Element("l")
+            line.text, first.text = first.text, None
+            for child in list(first):
+                first.remove(child)
+                line.append(child)
+            first.tag = "verse"
+            first.attrib.pop("class", None)
+            first.append(line)
+        for line in list(nxt):
+            first.append(line)
+        div.remove(nxt)
+        kids = list(div)
 
 
 def _gerontius_chapters(root):
+    _gerontius_run_on(root[0])
     paras = list(root[0])
     apparatus = text_apparatus("pg48927.txt", [_text(p) for p in paras])
 

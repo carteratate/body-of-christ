@@ -1306,6 +1306,9 @@ def test_gerontius_is_the_poem_in_its_seven_sections_line_by_line():
     assert "… Hark to those sounds!" in text and "890" not in text
     assert "8. Come back, O Lord! how long: and be entreated for Thy servants." in text
     assert text.rstrip().endswith("And I will come and wake thee on the morrow.")
+    # Two page breaks the file prints as stanza breaks inside a sentence run on.
+    assert "negation and collapse\nOf all that makes me man" in text
+    assert "dearly-ransomed soul,\nIn my most loving arms" in text
     # Egan's introduction and notes, and Faber's hymn he prints after them, are not here.
     assert "As a rule, when Cardinal Newman's poetry is mentioned" not in text
     assert "Eternal Years" not in text and "[" not in text
