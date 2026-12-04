@@ -36073,6 +36073,48 @@
   "card_translator": "Translated by David Lewis (1864)"
  },
  {
+  "work_id": "medieval/theologians-completeworksofs02johnuoft-spiritual-canticle",
+  "document_id": "e882c0ca-3ca8-5951-b2c0-1773d971940e",
+  "collection": "medieval",
+  "source_key": "theologians/completeworksofs02johnuoft/spiritual-canticle",
+  "title": "A Spiritual Canticle of the Soul",
+  "author": "John of the Cross",
+  "frozen_on": "2026-12-03",
+  "status": "active",
+  "supersedes": [],
+  "rule_a": {
+   "applies": false,
+   "communion_start": null,
+   "communion_end": null,
+   "work_date": null,
+   "chronology_source": null,
+   "church_acts": [],
+   "decision": null,
+   "decision_basis": null
+  },
+  "attribution": {
+   "credited_as": null,
+   "certainty": null,
+   "clavis": null,
+   "basis": null,
+   "editorial_judgments": []
+  },
+  "works": [],
+  "genre": "treatise",
+  "form": null,
+  "issuer": null,
+  "issuer_label": null,
+  "year": 1584,
+  "date_display": null,
+  "translation": "",
+  "source_credit": "Translated by David Lewis (1864)",
+  "attribution_note": null,
+  "notes": null,
+  "superseded_by": null,
+  "superseded_note": null,
+  "card_translator": "Translated by David Lewis (1864)"
+ },
+ {
   "work_id": "medieval/theologians-desales-devout-life",
   "document_id": "0715be7b-c108-55c0-bad8-d989fb8cdd16",
   "collection": "medieval",

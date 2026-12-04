@@ -92,6 +92,32 @@ def test_a_stanza_commentary_opens_a_chapter_at_each_stanza():
         ("stanza-2", "Stanza II", ["O sweet burn!", "We learn here."])]
 
 
+CANTICLE = J.Treatise("w", "scan", "work", "A Canticle", 1584, 0, (), stanzas=4)
+
+
+def test_introductions_pairs_and_speakers_in_a_stanza_commentary():
+    chapters = J.chapters(CANTICLE, _text(
+        "PROLOGUE.\n\nP.\n\nDIALOGUE BETWEEN THE SOUL AND CHRIST.\n\nI\n\nTHE BRIDE.\n\nWhere?",
+        "ARGUMENT.\n\nThe argument.\n\nEXPLANATION OF THE STANZAS.\n\nINTRODUCTION.\n\nThe soul,",
+        "considering.\n\nSTANZA I.\n\nTHE BRIDE.\n\nWhere?\n\nEXPLANATION.\n\nOne.",
+        "STANZAS II., III.\n\nV2.\n\nV3.\n\nTwo.\n\nSTANZA III.\n\nThree.\n\nINTRODUCTION.\n\nNow."
+        "\n\nSTANZA IV.\n\nV4.\n\nFour.", continues=(3,)))
+    assert [(c.key, c.label, c.paragraphs) for c in chapters] == [
+        ("prologue", "Prologue", ["P."]),
+        ("stanzas", "The Stanzas", ["The Bride.", "Where?"]),
+        ("argument", "Argument", ["The argument."]),
+        ("stanza-1", "Stanza I", ["The soul, considering.", "The Bride.", "Where?", "One."]),
+        ("stanza-2", "Stanzas II and III", ["V2.", "V3.", "Two."]),
+        ("stanza-3", "Stanza III", ["Three."]),
+        ("stanza-4", "Stanza IV", ["Now.", "V4.", "Four."])]
+
+
+def test_a_speaker_is_marked_and_never_ends_a_piece():
+    assert [p for p, _ in J._pieces(["x " * 1700, "The Bride.", "y " * 1700])] == [0, 1]
+    content = "The Bride.\n\nWhere hast Thou hidden Thyself?"
+    assert J._speaker_marks(content) == [{"at": 0, "end": 10, "level": 3, "role": "heading"}]
+
+
 def test_a_stanza_out_of_order_or_a_missing_one_fails():
     with pytest.raises(ValueError, match="after stanza 1"):
         J.chapters(FLAME, _text("PROLOGUE.\n\nP.\n\nSTANZAS.\n\nV.\n\nEXPLANATION.\n\nT."
@@ -227,3 +253,50 @@ def test_the_passage_registry_holds_exactly_the_living_flames_anchors(flame):
         rows = [json.loads(line) for line in f if line.strip()]
     active = {r["anchor"] for r in rows if r["document_id"] == flame.id and r["status"] == "active"}
     assert active == {p.anchor for p in flame.passages}
+
+
+# --------------------------------------------------------------------------- the Canticle
+
+CANTICLE_TEXT = J.TREATISES[2]
+needs_canticle = pytest.mark.skipif(
+    not os.path.exists(FROZEN.replace(ASCENT.work, CANTICLE_TEXT.work)), reason="no frozen text")
+
+
+@pytest.fixture(scope="module")
+def canticle():
+    return J.build_document(CANTICLE_TEXT)
+
+
+@needs_canticle
+def test_the_canticles_frozen_text_passed_its_gate():
+    from ocr.fixes import read_text
+    assert read_text(CANTICLE_TEXT.work)["gate"] == "pass"
+
+
+@needs_canticle
+def test_the_canticle_holds_its_forty_stanzas(canticle):
+    from headings import problems
+    keys = list(dict.fromkeys(p.chapter_key.split("/", 1)[1] for p in canticle.passages))
+    numbers = [n for n in range(1, 41) if n != 21]   # XX and XXI share one chapter
+    assert keys == ["prologue", "stanzas", "argument"] + [f"stanza-{n}" for n in numbers]
+    labels = {p.chapter_label for p in canticle.passages}
+    assert {"Stanzas XIV and XV", "Stanza XV", "Stanzas XX and XXI", "Stanza XL"} <= labels
+    assert canticle.passages[-1].content.endswith(
+        "together with the Father and the Holy Ghost, in saecula saeculorum.")
+    for p in canticle.passages:
+        assert not re.search(r"\bSTANZAS?\b|EXPLANATION\.|INTRODUCTION\.|[*†‡¶|{}¢®©~_+%€]|§(?! \d)",
+                             p.content), p.anchor
+        assert problems(p.content, (p.metadata or {}).get("headings")) == [], p.anchor
+    short = [(p.anchor, q) for p in canticle.passages for q in p.content.split("\n\n")
+             if len(q.split()) <= 14 and not re.search(r"[.?!:;”’)'\"]$", q.strip())]
+    assert short == []
+
+
+@needs_canticle
+def test_the_passage_registry_holds_exactly_the_canticles_anchors(canticle):
+    import json
+    path = os.path.join(os.path.dirname(FROZEN), "..", "..", "registry", "passages", "medieval.jsonl")
+    with open(path, encoding="utf-8") as f:
+        rows = [json.loads(line) for line in f if line.strip()]
+    active = {r["anchor"] for r in rows if r["document_id"] == canticle.id and r["status"] == "active"}
+    assert active == {p.anchor for p in canticle.passages}
