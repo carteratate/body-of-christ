@@ -383,6 +383,10 @@ for _div in ("iv", "v", "vi", "vii", "viii", "ix", "x", "xi", "xii", "xiii", "xi
 # dates to Antioch, most probably 390, and doubts nowhere.
 DOCUMENTS["church-fathers/npnf110/iii"] = {
     "certainty": "genuine", "basis": f"{R1}, 5.6a addendum (Chrysostom, NPNF1-10)"}
+# NPNF1-11: the homilies on Acts (Constantinople, 400) and Romans (Antioch), undoubted.
+for _div in ("vi", "vii"):
+    DOCUMENTS[f"church-fathers/npnf111/{_div}"] = {
+        "certainty": "genuine", "basis": f"{R1}, 5.6a addendum (Chrysostom, NPNF1-11)"}
 
 # ---------------------------------------------------------- 5.6a: Leo and Gregory the Great
 
