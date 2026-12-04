@@ -12,7 +12,7 @@ import rights_inventory as R
 ENTRIES = R.load()
 # md5 of the sorted document IDs of a master build, joined with commas: the 421 live
 # documents as of 0.2. A PR that changes the published document set updates it on purpose.
-LIVE_DOCUMENT_IDS_MD5 = "88d962f03c9cf9cea8e196700fa3f442"   # 575: 5.6c adds the Spiritual Canticle
+LIVE_DOCUMENT_IDS_MD5 = "95e787007586e674737b08d64bc1e4a6"   # 576: 5.6c adds the Spiritual Maxims
 
 
 def test_every_entry_has_required_fields_and_known_status():
