@@ -137,6 +137,9 @@ def stanza_chapters(treatise: Treatise, passages: list[dict]) -> list[_Chapter]:
                 if not out or not out[-1].paragraphs:
                     raise ValueError(f"{treatise.work}: {p['id']} continues no paragraph")
                 out[-1].paragraphs[-1] += " " + para
+                for pg in p["pages"]:     # the paragraph runs onto this passage's pages
+                    if pg and pg not in out[-1].pages:
+                        out[-1].pages.append(pg)
                 continue
             done = sum(1 for c in out if c.key.startswith("stanza-"))
             if para == "PROLOGUE." and not out:

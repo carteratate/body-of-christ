@@ -90,6 +90,7 @@ def test_a_stanza_commentary_opens_a_chapter_at_each_stanza():
         ("stanzas", "The Stanzas", ["O living Flame.", "O sweet burn!"]),
         ("stanza-1", "Stanza I", ["The Bride of Christ, on fire."]),
         ("stanza-2", "Stanza II", ["O sweet burn!", "We learn here."])]
+    assert chapters[2].pages == ["2", "3"]   # its paragraph runs onto p. 3
 
 
 def test_a_stanza_out_of_order_or_a_missing_one_fails():
