@@ -69,6 +69,7 @@ def test_the_documents_under_the_collection_key():
                             "The Autobiography of St. Ignatius",
                             "The Catholic Church and Conversion",
                             "The Cloud of Unknowing",
+                            "The Dream of Gerontius",
                             "The Everlasting Man",
                             "The Glories of Mary",
                             "The Idea of a University",
@@ -1281,3 +1282,31 @@ def test_english_originals_name_no_translator():
     # Any other document with no translation still names none and is refused.
     assert document_facts.card_translator(
         {"document_id": "x", "translation": "", "source_credit": "Sourced via CCEL.org"}) is None
+
+
+# --------------------------------------------------------------------------- Gerontius
+
+def _gerontius():
+    return _built()["The Dream of Gerontius"]
+
+
+def test_gerontius_is_the_poem_in_its_seven_sections_line_by_line():
+    doc = _gerontius()
+    assert (doc.author, doc.year, doc.translation) == ("John Henry Newman", 1865, None)
+    assert _labels(doc) == [f"§ {n}" for n in range(1, 8)]
+    first = doc.passages[0]
+    assert _heads(first)[:3] == [("THE DREAM OF GERONTIUS", 1, False), ("§ 1", 1, True),
+                                 ("GERONTIUS", 2, False)]
+    text = _text(doc)
+    # The verse keeps its lines, without the line numbers printed in the margin.
+    assert ("Jesu, Maria--I am near to death,\nAnd Thou art calling me; I know it now--\n"
+            in text)
+    assert "my brow,\n(Jesu" in text and "Refuge, Thou,)\nAnd turn" in text
+    assert "Kyrie eleïson" in text and "ß" not in text and "Ô" not in text
+    assert "… Hark to those sounds!" in text and "890" not in text
+    assert "8. Come back, O Lord! how long: and be entreated for Thy servants." in text
+    assert text.rstrip().endswith("And I will come and wake thee on the morrow.")
+    # Egan's introduction and notes, and Faber's hymn he prints after them, are not here.
+    assert "As a rule, when Cardinal Newman's poetry is mentioned" not in text
+    assert "Eternal Years" not in text and "[" not in text
+    assert sum(p.metadata.get("editor_note_count", 0) for p in doc.passages) == 26
