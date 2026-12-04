@@ -83,7 +83,8 @@ WORKS = (
          "The Book of the Foundations", 1573, "other", 31,
          "David Lewis, The Book of the Foundations of S. Teresa of Jesus (1871), Internet "
          "Archive scan, through the OCR tool (1.2f)", kind="foundations"),
-    Work("stanbrook-letters-1", "letterst01tere", "letters", "The Letters of Saint Teresa", 1561,
+    # Her letters run from 1546 (CCCCLXIV, dated January 10, 1546) to 1582.
+    Work("stanbrook-letters-1", "letterst01tere", "letters", "The Letters of Saint Teresa", 1546,
          "letter", 469,
          "The Benedictines of Stanbrook, The Letters of Saint Teresa, 4 vols. (1919-1924), "
          "Internet Archive scans, through the OCR tool (1.2f)", kind="letters",
@@ -91,7 +92,7 @@ WORKS = (
                   ("II", "stanbrook-letters-2", "letterst02tere"),
                   ("III", "stanbrook-letters-3", "lettersofsaintte03tere"),
                   ("IV", "stanbrook-letters-4", "lettersofsaintte0004card")),
-         date_display="1561 to 1582"),
+         date_display="1546 to 1582"),
 )
 
 _ROMAN = {"I": 1, "V": 5, "X": 10, "L": 50, "C": 100, "D": 500}
@@ -266,8 +267,12 @@ _LETTER_TO = re.compile(r"^TO\b")
 _NOT_HERS = re.compile(r"^((?i:PREFATORY NOTE)|(?i:Note\.?$)|(?i:RELATIONS? (OF|DATED) )|NOTE FROM |(?i:Note from |Answer to Letter |The following notes? from )|LETTERS? (OF|FROM) |(?i:Letters? from |Postscript added to the letter by )|APPENDIX|END OF (THE )?"
                        r"(FOURTH|THIRD|SECOND|FIRST|\w+ & LAST) VOLUME|THE LETTERS OF S(AIN)?T\.? "
                        r"TERESA$|SAINT TERESA'S LETTERS$)")
-# The letters printed with no editors' summary under their heading, by number.
-_NO_SUMMARY: frozenset[str] = frozenset()
+# A heading the editors set in sentence case over a letter they do not address ("Fragment of
+# a letter to Philip II …", "Reply to a spiritual challenge …").
+_DESCRIPTION = re.compile(r"^(Fragment of a letter to |Reply to a spiritual challenge |"
+                          r"Profession of St\. Teresa |Reasons why there should be no chaplaincy )")
+# Her invocation opening a letter ("JESUS!", "JESUS, MARY!"), never a summary.
+_INVOCATION = re.compile(r"^[A-Z ,]{3,20}!$")
 
 
 def _letter_title(heading: str) -> str:
@@ -289,6 +294,13 @@ def strip_letter_marks(text: str) -> str:
     return re.sub(r"[ ]{2,}", " ", text).strip()
 
 
+def _ends_letter(after: str) -> bool:
+    """Whether the paragraph before `after` is a letter's last: what follows opens the next
+    letter or a piece that is not hers, or nothing does."""
+    return (not after or bool(_LETTER_NUMBER.match(after)) or after in _UNNUMBERED
+            or bool(_NOT_HERS.match(after)) or bool(_AVISOS.match(after)))
+
+
 # A letter's place and date line ("Toledo, October 19, 1569", "Avila' Date uncertain").
 _LETTER_DATE = re.compile(r"(1[56]\d\d|[Dd]ate uncertain)")
 _PREFATORY = re.compile(r"^prefatory note\.?$", re.I)
@@ -297,6 +309,21 @@ _AVISOS = re.compile(r"^THREE AVISOS ADDRESSED BY ST\. TERESA\s+TO HER NUNS\.?$"
 # Someone else's one-paragraph postscript inside her letter ("(Teresita's postcript.)", as
 # printed): its heading and the paragraph under it are left out; her own words go on.
 _OTHERS_POSTSCRIPT = re.compile(r"^\(\w+[’']s posts?cript\.?\)$", re.I)
+
+
+def _volume_paragraphs(volume: str, passages: list[dict]) -> list[tuple[str, list[str]]]:
+    """A volume's paragraphs with their pages ("II.53"), a paragraph the next passage
+    continues joined whole before any is read."""
+    out: list[tuple[str, list[str]]] = []
+    for p in passages:
+        pages = [f"{volume}.{pg}" for pg in p["pages"] if pg]
+        for k, para in enumerate(q.strip() for q in p["text"].split("\n\n") if q.strip()):
+            if k == 0 and p.get("continues") and out:
+                text, seen = out[-1]
+                out[-1] = (_join(text, para), seen + [pg for pg in pages if pg not in seen])
+            else:
+                out.append((para, list(pages)))
+    return out
 
 
 def letters_chapters(work: Work, volumes: list[tuple[str, str, list[dict]]]) -> list[_Chapter]:
@@ -313,11 +340,11 @@ def letters_chapters(work: Work, volumes: list[tuple[str, str, list[dict]]]) -> 
     held: str | None = None     # a short paragraph after the number: the date line if a
     last = 0                    # heading follows it, else the letter's first paragraph
     for volume, scan, passages in volumes:
-        for p in passages:
-            pages = [f"{volume}.{pg}" for pg in p["pages"] if pg]
-            for k, para in enumerate(q.strip() for q in p["text"].split("\n\n") if q.strip()):
+        paras = _volume_paragraphs(volume, passages)
+        for i, (para, pages) in enumerate(paras):
                 plain = strip_letter_marks(para)
-                if state == "avisos" and not (k == 0 and p.get("continues")):
+                after = strip_letter_marks(paras[i + 1][0]) if i + 1 < len(paras) else ""
+                if state == "avisos":
                     if _NOT_HERS.match(plain):
                         state = "outside"
                     elif _LETTER_NUMBER.match(plain):
@@ -331,9 +358,6 @@ def letters_chapters(work: Work, volumes: list[tuple[str, str, list[dict]]]) -> 
                     out[-1].paragraphs.append(title)
                     out[-1].heads[title] = 1
                     state = "avisos"
-                elif k == 0 and p.get("continues"):
-                    if state in ("text", "avisos"):
-                        out[-1].paragraphs[-1] = _join(out[-1].paragraphs[-1], para)
                 elif (m := _LETTER_NUMBER.match(plain)) or plain in _UNNUMBERED:
                     if m:
                         n = roman(m.group(1))
@@ -341,7 +365,7 @@ def letters_chapters(work: Work, volumes: list[tuple[str, str, list[dict]]]) -> 
                             n = last + 1
                         if n != last + 1:
                             raise ValueError(f"{work.work}: letter {para!r} after {last} "
-                                             f"({volume} {p['id']})")
+                                             f"(vol. {volume}, {pages[0] if pages else '?'})")
                         last = n
                         out.append(_Chapter(f"letter-{n}", f"Letter {n}"))
                     else:
@@ -366,7 +390,7 @@ def letters_chapters(work: Work, volumes: list[tuple[str, str, list[dict]]]) -> 
                     continue
                 elif state in ("head", "note") and (_LETTER_TO.match(plain) or (
                         state == "head" and len(plain) >= 10 and _capitals(plain)
-                        and not plain.endswith("!"))):
+                        and not plain.endswith("!")) or _DESCRIPTION.match(plain)):
                     if held is not None and not out[-1].paragraphs:
                         out[-1].paragraphs.append(held)  # a place with no year
                         out[-1].heads[held] = 2
@@ -376,7 +400,7 @@ def letters_chapters(work: Work, volumes: list[tuple[str, str, list[dict]]]) -> 
                     out[-1].label += f". {title}"
                     out[-1].paragraphs.insert(0, title)   # over its date line
                     out[-1].heads[title] = 1
-                    state = "text" if out[-1].key.split("-", 1)[1] in _NO_SUMMARY else "summary"
+                    state = "described" if _DESCRIPTION.match(plain) else "summary"
                 elif (state in ("head", "note") and not out[-1].paragraphs
                       and len(plain) < 100 and _LETTER_DATE.search(plain)):
                     out[-1].paragraphs.append(plain)     # the place and date
@@ -391,13 +415,16 @@ def letters_chapters(work: Work, volumes: list[tuple[str, str, list[dict]]]) -> 
                         held = plain                    # a date line if a heading follows
                 elif state == "note":
                     continue                            # the editors' prefatory note
-                elif (state == "summary" and len(plain) < 100 and _LETTER_DATE.search(plain)
+                elif (state in ("summary", "described") and len(plain) < 100 and _LETTER_DATE.search(plain)
                       and len(out[-1].paragraphs) == 1):
                     out[-1].paragraphs.append(plain)     # a date line printed under the
                     out[-1].heads[plain] = 2             # heading
-                elif state == "summary" and not plain.startswith(("…", "...")):
-                    state = "text"                      # the editors' summary (never a
-                                                        # fragment's opening "… ")
+                elif state == "described" and len(plain) < 60 and plain.endswith(".") \
+                        and not _ends_letter(after):
+                    state = "text"                      # a summary under a description
+                elif state == "summary" and not _INVOCATION.match(plain) and not _ends_letter(after):
+                    state = "text"                      # the editors' summary: never an
+                                                        # invocation, never all the letter
                 else:
                     if state == "head" and held is not None:
                         out[-1].paragraphs.append(held)
@@ -525,6 +552,7 @@ def build_document(work: Work, text: dict | None = None) -> Document:
         held = ([Heading(chapter.title, level=1)]
                 if label != chapter.label and chapter.title not in chapter.heads else [])
         seen: dict[int, int] = {}
+        marked: set[str] = set()     # a heading's text is marked where it first stands only
         for k, (first, body) in enumerate(pieces, 1):
             seen[first] = seen.get(first, 0) + 1
             anchor = chapter_key if k == 1 else (
@@ -532,10 +560,11 @@ def build_document(work: Work, text: dict | None = None) -> Document:
                 + (f"-{seen[first]}" if seen[first] > 1 else ""))
             short = chapter.label.split(". ", 1)[0]
             content, marks = prepend(held if k == 1 else [], clean_text(body))
-            marks = sorted([*marks, *(mark(a, b, level=chapter.heads[content[a:b]])
-                                      for a, b in paragraphs(content)
-                                      if content[a:b] in chapter.heads)],
-                           key=lambda m: m["at"])
+            for a, b in paragraphs(content):
+                if content[a:b] in chapter.heads and content[a:b] not in marked:
+                    marked.add(content[a:b])
+                    marks.append(mark(a, b, level=chapter.heads[content[a:b]]))
+            marks = sorted(marks, key=lambda m: m["at"])
             passage = Passage(
                 content=content,
                 reference=piece_reference(f"{work.title}, {short}", None, None, k, len(pieces)),

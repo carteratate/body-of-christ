@@ -277,7 +277,7 @@ def test_the_letters_run_one_to_469_then_the_avisos(letters):
     numbered = [k for k in keys if re.fullmatch(r"letter-\d+", k)]
     assert numbered == [f"letter-{n}" for n in range(1, 470)]
     assert keys[-1] == "avisos" and "letter-10-a" in keys and len(keys) == 471
-    assert letters.metadata["genre"] == "letter" and letters.date_display == "1561 to 1582"
+    assert letters.metadata["genre"] == "letter" and letters.date_display == "1546 to 1582" and letters.year == 1546
     first = letters.passages[0]
     assert first.chapter_label == "Letter 1. To Don Lorenzo, the Saint's Brother, at Lima"
     assert first.content.startswith("To Don Lorenzo, the Saint's Brother, at Lima\n\n"
@@ -288,6 +288,20 @@ def test_the_letters_run_one_to_469_then_the_avisos(letters):
         assert not re.search(r"[\^*°†‡§¶|¢®¹²³]|PREFATORY NOTE|Prefatory note", p.content), p.anchor
         assert problems(p.content, (p.metadata or {}).get("headings")) == [], p.anchor
     assert len({p.anchor for p in letters.passages}) == len(letters.passages)
+    # Sol r1: openings joined across passages before they are read; invocations kept.
+    labels = {p.chapter_key.split("/", 1)[1]: p.chapter_label for p in letters.passages}
+    assert labels["letter-56"].endswith("Bishop of Avila, at Valladolid")
+    for n in (49, 467, 469):
+        start = next(p for p in letters.passages if p.chapter_key.endswith(f"/letter-{n}"))
+        assert "\n\nJESUS!\n\n" in start.content, n
+    for n in (42, 260):
+        start = next(p for p in letters.passages if p.chapter_key.endswith(f"/letter-{n}"))
+        assert "spiritual challenge of the friars" not in start.content.split("\n\n", 2)[2]
+        assert "The Saint sends" not in start.content, n
+    # A date line repeated before the signature is text, not a second heading (CCCCLV).
+    for p in letters.passages:
+        texts = [p.content[m["at"]:m["end"]] for m in (p.metadata or {}).get("headings") or []]
+        assert len(texts) == len(set(texts)), p.anchor
 
 
 @needs_letters
