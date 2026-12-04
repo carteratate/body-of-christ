@@ -63,6 +63,9 @@ CRESSY_1659 = "Edited by Serenus Cressy (1659)"
 ART_AND_BOOK_1901 = "Art and Book Company edition (1901)"
 ANONYMOUS_1852 = "Anonymous translation (Dunigan, 1852)"
 ANONYMOUS_1895 = "Anonymous translation (Revell, about 1895)"
+TAULER_NOTE = ("Only the volume's sermons first printed at Leipzig in 1498, with its three "
+               "Instructions; its other sermons, first printed in 1521 and 1543, are of "
+               "doubtful or other authorship and are left out.")
 # The dates of Newman's texts, which their year alone would not say (5.6b).
 APOLOGIA_NOTE = "First published in 1864; this is the revised text of 1865."
 DEVELOPMENT_NOTE = "First published in 1845; this is the revised text of 1878."
@@ -254,7 +257,14 @@ HEADING_DIVS = {"teresa-life.xml": frozenset({"v"}),
 # Single paragraphs by id: in the Life, Báñez's signed note on the manuscript after
 # Teresa's last line (ch. xl) and the transcriber's page marker "{p. 479}" (Relation XI);
 # in the Castle, the printers' colophon.
-NOT_BODY_PARAGRAPHS = {"teresa-life.xml": {"viii.xli-p58": "apparatus",
+NOT_BODY_PARAGRAPHS = {# Each Tauler sermon's text in Latin, its English the next paragraph (rule E,
+                       # 3.3: a whole Latin paragraph goes).
+                       # The printer's line after the last Instruction.
+                       "tauler-inner_way.xml": {**{f"{d}-p2": "withheld" for d in (
+                           "v", "vi", "xiii", "xiv", "xvii", "xix", "xx", "xxi", "xxii",
+                           "xxiii", "xxiv", "xxv", "xxvi", "xxvii", "xxviii", "xxxviii",
+                           "xxxix")}, "xl.iii-p6": "apparatus"},
+                       "teresa-life.xml": {"viii.xli-p58": "apparatus",
                                            "ix.xi-p12": "apparatus"},
                        # The printers' colophon after the Castle's last "Amen" ("HERE ENDS
                        # THE INTERIOR CASTLE … PRINTED BY THE BENEDICTINES OF STANBROOK").
@@ -1843,6 +1853,43 @@ def _conversion_chapters(root):
     return _text_chapters(_cut(paras, classify, "pg76305.txt"))
 
 
+# --------------------------------------------------------------------------- Tauler
+
+# John Tauler's sermons in Arthur Wollaston Hutton's The Inner Way (Methuen, 1901; the 1909
+# edition): only those of the first printed edition (Leipzig, 1498), which scholarship holds
+# to be Tauler's, and the three Instructions on confession printed with them (Vetter 58-60;
+# Carter, 4 Dec 2026). Left out: the title pages, Hutton's introduction, the sermons first
+# printed at Basle (1521) or Cologne (1543), I, IV to IX, XII, XIII, XV and XXVI to XXXIV
+# (Sermon V is Eckhart's, VII holds an Eckhart fragment, IX and XIII are of uncertain
+# authorship, the rest pseudo-Tauler; R1 addendum, 4 Dec 2026), each sermon's Latin text
+# (its English follows, rule E) and the notes (rule G). Each sermon's lines ("SERMON II", its
+# feast) lead it, level 1, the feast repeating the label; the edition's argument under them
+# is level 2. The checks read only the divs built (`TAULER_SCOPE`).
+TAULER_SERMONS = ("v", "vi", "xiii", "xiv", "xvii", "xix", "xx", "xxi", "xxii", "xxiii",
+                  "xxiv", "xxv", "xxvi", "xxvii", "xxviii", "xxxviii", "xxxix")
+TAULER_SCOPE = TAULER_SERMONS + ("xl",)
+_TAULER_HEADS = ("h2", "h3", "h4", "h5")       # a feast line is set as small as h5
+
+
+def _tauler_plan(div, lead=()):
+    heads = [_text(h) for h in div if h.tag in _TAULER_HEADS and _text(h)]
+    number, feast = heads[0], heads[1:]
+    label = _clip(". ".join([_title(number)] + [_title(f).rstrip(".") for f in feast]))
+    own = tuple((h, 1, k == len(heads) - 1) for k, h in enumerate(heads))   # the last, the title
+    argument = tuple((p.get("id"), 2, False) for p in div
+                     if p.tag == "p" and p.get("class") == "ChapterSummary" and _text(p))
+    return (None, div, ChapterPlan(label=label, lead=tuple(lead) + own, headings=argument))
+
+
+def _tauler_chapters(root):
+    out = [_tauler_plan(_div(root, key)) for key in TAULER_SERMONS]
+    group = _div(root, "xl")
+    lead = [(h, 1) for h in (_text(e) for e in group if e.tag in _TAULER_HEADS) if h]
+    for k, div in enumerate(_div2s(group)):
+        out.append(_tauler_plan(div, lead if k == 0 else ()))
+    return out
+
+
 # --------------------------------------------------------------------------- Catena Aurea
 
 # Aquinas's Catena Aurea on Matthew and Mark (the Oxford translation, 1841-1842; CCEL's
@@ -2103,6 +2150,10 @@ WORKS: tuple[ThmlWork, ...] = (
              translation="J. F. X. O'Conor (1900)", chapters=_autobiography_chapters,
              genre="other", notes=IGNATIUS_NOTE),
     # The two Gutenberg texts (`ingest.gutenberg_text`); neither names its translator.
+    ThmlWork(file="tauler-inner_way.xml", url="https://ccel.org/ccel/t/tauler/inner_way.xml",
+             title="The Inner Way", author="John Tauler", year=1361,
+             translation="Arthur Wollaston Hutton (1901)", chapters=_tauler_chapters,
+             genre="sermon", notes=TAULER_NOTE),
     ThmlWork(file="pg72411.txt", url="https://www.gutenberg.org/cache/epub/72411/pg72411.txt",
              title="The Glories of Mary", author="Alphonsus Liguori", year=1750,
              translation=ANONYMOUS_1852, chapters=_glories_chapters, genre="treatise",

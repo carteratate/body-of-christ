@@ -936,17 +936,6 @@
  },
  {
   "collection": "_incoming",
-  "path": "_incoming/theologians/tauler-inner_way.xml",
-  "sha256": "3aa73cbd61e2f70ed415d8695ba404a15f40386adc65caa040dd88fc4fcb58d4",
-  "bytes": 558831,
-  "url": "https://ccel.org/ccel/t/tauler/inner_way.xml",
-  "acquired": "2026-10-05",
-  "hashed_on": "2026-10-05",
-  "role": "vendored-unregistered",
-  "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
- },
- {
-  "collection": "_incoming",
   "path": "_incoming/theologians/theartofdyingwel00belluoft/theartofdyingwel00belluoft_djvu.txt",
   "sha256": "6bb746648b3e51e7df9d521a96cf654513e2f4108725fab867f9896ab25f477f",
   "bytes": 231603,
@@ -6971,6 +6960,16 @@
   "sha256": "04d66187865db8c5f48d75f1898057d970f16a257df83ec772fc78724467bc0e",
   "bytes": 163703,
   "url": "https://www.gutenberg.org/cache/epub/76305/pg76305.txt",
+  "acquired": "2026-10-05",
+  "hashed_on": "2026-10-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/tauler-inner_way.xml",
+  "sha256": "3aa73cbd61e2f70ed415d8695ba404a15f40386adc65caa040dd88fc4fcb58d4",
+  "bytes": 558831,
+  "url": "https://ccel.org/ccel/t/tauler/inner_way.xml",
   "acquired": "2026-10-05",
   "hashed_on": "2026-10-05",
   "role": "adapter-input"

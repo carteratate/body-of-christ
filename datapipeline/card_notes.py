@@ -230,6 +230,13 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
     "edition.": (
         overview("Fragments left at his death in 1662, in the order and numbering of Léon "
                  "Brunschvicg's edition."),),
+    # 5.6b's Inner Way (`ingest.theologians.TAULER_NOTE`).
+    "Only the volume's sermons first printed at Leipzig in 1498, with its three "
+    "Instructions; its other sermons, first printed in 1521 and 1543, are of doubtful or "
+    "other authorship and are left out.": (
+        overview("Only the volume's sermons first printed at Leipzig in 1498, with its three "
+                 "Instructions; its other sermons, first printed in 1521 and 1543, are of "
+                 "doubtful or other authorship and are left out."),),
     # 5.6b's Abandonment (`ingest.theologians.ABANDONMENT_NOTE`).
     "In Henri Ramière's revised edition, which arranged the treatise into books and "
     "chapters and gave them their titles.": (

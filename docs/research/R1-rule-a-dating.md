@@ -462,6 +462,12 @@ Quasten's list of spurious writings (p. 523) reports Holl's proof that *In paral
 
 **Rule H.** Quasten (Spanish II, p. 495): the forty-four homilies on First Corinthians, among the best of his teaching, were preached at Antioch (Hom. 21,6 says so), and those on Second Corinthians in the same city (Hom. 26,5 calls Constantinople "there"); the exact date cannot be fixed. Hom. 7 on First Corinthians refers to his commentary on Matthew, and Hom. 27 to that on John. Neither series is doubted. Genuine. (Quasten gives thirty-three homilies on Second Corinthians; the volume, like Migne, prints thirty.)
 
+## Addendum (5.6b, 4 Dec 2026): John Tauler, The Inner Way (Hutton, 1901)
+
+**Rule H.** Hutton's contents marks where each of his thirty-six sermons was first printed: Leipzig, 1498, the first edition, printed from Strasbourg manuscripts said to be contemporary with Tauler; Basle, 1521; or Cologne, 1543, whose editor, Peter Canisius (Noviomagus), added sermons found chiefly at St Gertrude's in Cologne (archive.org, innerwaybeingthi00tauluoft, contents; Hutton's introduction, "The Versions of Tauler's Sermons"). Modern scholarship (Vetter's edition, 1910, from the manuscripts) accepts the 1498 sermons as Tauler's: II, III, X, XI, XIV, XVI to XXV, XXXV, XXXVI, and the three Instructions on confession (Vetter 58 to 60). Of the others, Sermon V is Meister Eckhart's (DW Pr. 4), VII contains an Eckhart fragment, IX and XIII are Cologne additions of uncertain authorship, and I, IV, VI, VIII, XII, XV and XXVI to XXXIV, first printed at Basle, are pseudo-Tauler. Only the 1498 sermons and the Instructions are built (Carter, 4 Dec 2026).
+
+**Rule A.** Tauler was a Dominican, never censured; the Holy Office's decree of 5 Feb 1688 concerns an Italian novena citing him, not his work (see the hit above). Nothing applies to the sermons built. Eckhart, whose propositions John XXII condemned (In agro dominico, 1329), is not built.
+
 ## Files
 
 - `datapipeline/registry/rule_a_R1.json`: 216 entries, as described above, and 16 more for Cyprian's correspondents since 3.1 (232).
