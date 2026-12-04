@@ -3345,5 +3345,33 @@
   "div": "iii.iii",
   "title": "Introductory Essay.",
   "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf204.xml",
+  "div": "xvi.ii.i",
+  "title": "Prologue.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf204.xml",
+  "div": "xxi.ii.ii",
+  "title": "Excursus B. On §22 (Note 3).",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf204.xml",
+  "div": "xxi.ii.v",
+  "title": "Excursus C. Introductory to the Fourth Discourse against the Arians.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf204.xml",
+  "div": "xxv.iii.iv.xx",
+  "title": "Memorandum.",
+  "item": "5.6a"
  }
 ]

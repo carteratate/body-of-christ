@@ -46,12 +46,174 @@
  },
  {
   "collection": "church-fathers",
+  "document_id": "1d846573-7a08-5aef-973b-cd4ad32849e4",
+  "title": "Four Discourses Against the Arians",
+  "first_anchor": "xxi.ii.i.ii/part-p3",
+  "last_anchor": "xxi.ii.i.ii/part-p3",
+  "label": "Arius's Thalia, refuted by Athanasius",
+  "basis": "Arius's own words, which Athanasius quotes in order to refute them; the work answers them in what follows."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "265ed2dc-0450-523a-a28c-ccbf94b5f951",
+  "title": "Defence Against the Arians",
+  "first_anchor": "xiii.ii.ii.ii/part-p82",
+  "last_anchor": "xiii.ii.ii.ii/part-p82",
+  "label": "The Council of Jerusalem's letter receiving Arius, exposed by Athanasius",
+  "basis": "The Arian party's synodal letter receiving Arius, which Athanasius quotes to expose the party's proceedings."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "74d752e6-92eb-5fa0-a504-a84e227a79b2",
+  "title": "On the Councils of Ariminum and Seleucia",
+  "first_anchor": "xxii.ii.i/part-p38",
+  "last_anchor": "xxii.ii.i/part-p38",
+  "label": "The Dated Creed of Sirmium (359), which Athanasius rejects",
+  "basis": "A creed of the Arian party's councils, which Athanasius quotes to show their inconsistency and answers in De Synodis 33-54."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "74d752e6-92eb-5fa0-a504-a84e227a79b2",
+  "title": "On the Councils of Ariminum and Seleucia",
+  "first_anchor": "xxii.ii.ii/part-p5",
+  "last_anchor": "xxii.ii.ii/part-p5",
+  "label": "Arius's Thalia, refuted by Athanasius",
+  "basis": "Arius's own words, which Athanasius quotes in order to refute them; the work answers them in what follows."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "74d752e6-92eb-5fa0-a504-a84e227a79b2",
+  "title": "On the Councils of Ariminum and Seleucia",
+  "first_anchor": "xxii.ii.ii/part-p14",
+  "last_anchor": "xxii.ii.ii/part-p14",
+  "label": "Arius's confession to Alexander, refuted by Athanasius",
+  "basis": "Arius's own words, which Athanasius quotes in order to refute them; the work answers them in what follows."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "74d752e6-92eb-5fa0-a504-a84e227a79b2",
+  "title": "On the Councils of Ariminum and Seleucia",
+  "first_anchor": "xxii.ii.ii/part-p32",
+  "last_anchor": "xxii.ii.ii/part-p32",
+  "label": "Asterius's teaching, refuted by Athanasius",
+  "basis": "Asterius's treatise, which Athanasius quotes in order to refute it; the work answers it in what follows."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "74d752e6-92eb-5fa0-a504-a84e227a79b2",
+  "title": "On the Councils of Ariminum and Seleucia",
+  "first_anchor": "xxii.ii.ii/part-p36",
+  "last_anchor": "xxii.ii.ii/part-p36",
+  "label": "Asterius's teaching, refuted by Athanasius",
+  "basis": "Asterius's treatise, which Athanasius quotes in order to refute it; the work answers it in what follows."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "74d752e6-92eb-5fa0-a504-a84e227a79b2",
+  "title": "On the Councils of Ariminum and Seleucia",
+  "first_anchor": "xxii.ii.ii/part-p43",
+  "last_anchor": "xxii.ii.ii/part-p43",
+  "label": "The Council of Jerusalem's letter receiving Arius, which Athanasius rejects",
+  "basis": "The Arian party's synodal letter receiving Arius, which Athanasius quotes to expose the party's proceedings."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "74d752e6-92eb-5fa0-a504-a84e227a79b2",
+  "title": "On the Councils of Ariminum and Seleucia",
+  "first_anchor": "xxii.ii.ii/part-p48",
+  "last_anchor": "xxii.ii.ii/part-p48",
+  "label": "A creed of the Arian party (Antioch, 341), which Athanasius rejects",
+  "basis": "A creed of the Arian party's councils, which Athanasius quotes to show their inconsistency and answers in De Synodis 33-54."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "74d752e6-92eb-5fa0-a504-a84e227a79b2",
+  "title": "On the Councils of Ariminum and Seleucia",
+  "first_anchor": "xxii.ii.ii/part-p54",
+  "last_anchor": "xxii.ii.ii/part-p54",
+  "label": "A creed of the Arian party (Antioch, 341), which Athanasius rejects",
+  "basis": "A creed of the Arian party's councils, which Athanasius quotes to show their inconsistency and answers in De Synodis 33-54."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "74d752e6-92eb-5fa0-a504-a84e227a79b2",
+  "title": "On the Councils of Ariminum and Seleucia",
+  "first_anchor": "xxii.ii.ii/part-p69",
+  "last_anchor": "xxii.ii.ii/part-p69",
+  "label": "A creed of the Arian party (Antioch, 341), which Athanasius rejects",
+  "basis": "A creed of the Arian party's councils, which Athanasius quotes to show their inconsistency and answers in De Synodis 33-54."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "74d752e6-92eb-5fa0-a504-a84e227a79b2",
+  "title": "On the Councils of Ariminum and Seleucia",
+  "first_anchor": "xxii.ii.ii/part-p79",
+  "last_anchor": "xxii.ii.ii/part-p79",
+  "label": "A creed of the Arian party (Antioch, 341), which Athanasius rejects",
+  "basis": "A creed of the Arian party's councils, which Athanasius quotes to show their inconsistency and answers in De Synodis 33-54."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "74d752e6-92eb-5fa0-a504-a84e227a79b2",
+  "title": "On the Councils of Ariminum and Seleucia",
+  "first_anchor": "xxii.ii.ii/part-p88",
+  "last_anchor": "xxii.ii.ii/part-p88/from-xxii.ii.ii-p113",
+  "label": "A creed of the Arian party (Antioch, 344), which Athanasius rejects",
+  "basis": "A creed of the Arian party's councils, which Athanasius quotes to show their inconsistency and answers in De Synodis 33-54."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "74d752e6-92eb-5fa0-a504-a84e227a79b2",
+  "title": "On the Councils of Ariminum and Seleucia",
+  "first_anchor": "xxii.ii.ii/part-p123",
+  "last_anchor": "xxii.ii.ii/part-p123/from-xxii.ii.ii-p156",
+  "label": "A creed of the Arian party (Sirmium, 351), which Athanasius rejects",
+  "basis": "A creed of the Arian party's councils, which Athanasius quotes to show their inconsistency and answers in De Synodis 33-54."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "74d752e6-92eb-5fa0-a504-a84e227a79b2",
+  "title": "On the Councils of Ariminum and Seleucia",
+  "first_anchor": "xxii.ii.ii/part-p171",
+  "last_anchor": "xxii.ii.ii/part-p171",
+  "label": "A creed of the Arian party (Sirmium, 357), which Athanasius rejects",
+  "basis": "A creed of the Arian party's councils, which Athanasius quotes to show their inconsistency and answers in De Synodis 33-54."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "74d752e6-92eb-5fa0-a504-a84e227a79b2",
+  "title": "On the Councils of Ariminum and Seleucia",
+  "first_anchor": "xxii.ii.ii/part-p180",
+  "last_anchor": "xxii.ii.ii/part-p180",
+  "label": "A creed of the Arian party (Seleucia, 359), which Athanasius rejects",
+  "basis": "A creed of the Arian party's councils, which Athanasius quotes to show their inconsistency and answers in De Synodis 33-54."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "74d752e6-92eb-5fa0-a504-a84e227a79b2",
+  "title": "On the Councils of Ariminum and Seleucia",
+  "first_anchor": "xxii.ii.ii/part-p189",
+  "last_anchor": "xxii.ii.ii/part-p189",
+  "label": "A creed of the Arian party (Constantinople, 360), which Athanasius rejects",
+  "basis": "A creed of the Arian party's councils, which Athanasius quotes to show their inconsistency and answers in De Synodis 33-54."
+ },
+ {
+  "collection": "church-fathers",
   "document_id": "9e93f3ef-cd33-598f-9aac-f2a5886d3e21",
   "title": "The Octavius of Minucius Felix",
   "first_anchor": "iv.iii.v",
   "last_anchor": "iv.iii.xiii",
   "label": "Caecilius, pagan objection; answered by Octavius",
   "basis": "Caecilius's case against Christianity (chapters 5 to 13). The work's own reply: Octavius answers it from chapter 16, and Caecilius concedes in chapter 40."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "ffd7d4c3-305f-5935-992b-b88a0d379435",
+  "title": "Letters of Athanasius",
+  "first_anchor": "xxv.iii.iv.xi/part-p23",
+  "last_anchor": "xxv.iii.iv.xi/part-p23/from-xxv.iii.iv.xi-p35",
+  "label": "The Arians' petitions to Jovian against Athanasius, which the emperor rebuffs",
+  "basis": "The record of the Arians' petitions against Athanasius; the record's own reply is the emperor Jovian's dismissal of them."
  },
  {
   "collection": "councils",

@@ -31,7 +31,7 @@ from ingest.common import (_block_text, _build_parent_map, _cf_skippable, _strip
 from ingest.editorial import (PLAIN_CALLERS, RULE_LINE, Editor, Removed, _cut_brackets, _norm,
                                _record, span_sha1, strip_editorial_lines)
 from ingest.editorial_keep import QuoteEdit, kept_quotes
-from ingest import stromata_chadwick
+from ingest import npnf204, stromata_chadwick
 from ingest.thml_doc import (LABEL_MAX_CHARS, ChapterPlan, _chapter_label, _clip,
                              distinct_titles, make_doc)
 
@@ -234,7 +234,20 @@ NPNF_WORKS = {
         NpnfWork("iii", "John Chrysostom", "Homilies on the Gospel of Saint Matthew",
                  skip=frozenset({"iii.i", "iii.ii", "iii.iii"}), style="homilies", works=True),
     ),
+    # NPNF2-04 beside On the Incarnation (`VOLUME_WORKS`): Athanasius's other works, and
+    # the documents by others the volume prints with them (`ingest.npnf204`). The Four
+    # Discourses are one document, each Discourse a work.
+    npnf204.FILE: tuple(
+        NpnfWork(w.div, w.author, w.title, skip=w.skip, style="athanasius",
+                 letters=w.kind == "letters",
+                 groups=tuple((div, (div, title)) for div, title in
+                              ((f"{d}.i", t) for d, t in npnf204.DISCOURSES))
+                 if w.kind == "discourses" else ())
+        for w in npnf204.WORKS),
 }
+# Works inside a document another author wrote (`NpnfWork.groups`), by work key: the
+# Fourth Discourse, which Quasten does not give to Athanasius.
+_GROUP_AUTHORS = {"xxi.ii.vi.i": "Pseudo-Athanasius"}
 # A letter part of which is another writer's, cut into a work of its own at the paragraph
 # that opens that part, by (file, letter div): (first paragraph id, the part's label).
 # Letter 197's second section, on the relics of Dionysius of Milan, is not Basil's
@@ -738,6 +751,13 @@ def _section_chapters(work) -> list:
     return [(None, d, ChapterPlan(label=f"Section {k}")) for k, d in enumerate(sections, 1)]
 
 
+def is_volume_work(document: Document) -> bool:
+    """Whether a document is one `VOLUME_WORKS` builds (1.8d's On the Incarnation), not one
+    of the NPNF additions beside it in the same volume."""
+    file, _, div = document.metadata["source_key"].split("/", 1)[1].partition("#")
+    return div in VOLUME_WORKS.get(file, {})
+
+
 def _volume_documents(filename, root, parent_map) -> list[Document]:
     divs = {e.get("id"): e for e in root.iter() if e.get("id")}
     docs = []
@@ -794,7 +814,8 @@ class _NpnfEditor(Editor):
                 del edit.dropped[id(b)]
                 edit.removed = [r for r in edit.removed
                                 if r.block != edit.locators[id(b)]]
-        cut = [(b, "heading") for b in head.lines] + [(b, "editor-note") for b in head.notes]
+        cut = ([(b, "heading") for b in head.lines] + [(b, "editor-note") for b in head.notes]
+               + [(b, "section-summary") for b in head.summaries] + head.cut)
         tail = _NPNF_TAILS.get((self.source_file, elem.get("id")))
         blocks = direct_blocks(elem)
         if tail is not None:
@@ -876,6 +897,8 @@ class _Head:
     notes: list = field(default_factory=list)       # the editor's notes, dropped (rule G)
     epigraphs: list = field(default_factory=list)   # Cyril's Scripture reading, kept, marked
     headings: list = field(default_factory=list)    # (paragraph, level): the work's own
+    summaries: list = field(default_factory=list)   # a translator's section summaries, dropped
+    cut: list = field(default_factory=list)         # (paragraph, kind): text rule A cuts
 
 
 def _basil_head(filename, elem, parent_map=None) -> _Head:
@@ -1318,7 +1341,15 @@ def _homily_head(filename, elem, parent_map=None) -> _Head:
     return _Head(number, reference, lines, epigraphs=readings)
 
 
-_HEADS = {"basil": _basil_head, "lectures": _lecture_head, "orations": _oration_head,
+def _athanasius_head(filename, elem, parent_map=None) -> _Head:
+    """A chapter's head in NPNF2-04, as `ingest.npnf204.prepare` worked it out."""
+    h = npnf204.HEADS[elem.get("id")]
+    cut = [(b, "rule-a-quotation") for b in direct_blocks(elem) if b.get("id") in npnf204.CUT]
+    return _Head(h.number, h.title, list(h.lines), list(h.notes), list(h.epigraphs),
+                 list(h.headings), list(h.summaries), cut)
+
+
+_HEADS = {"athanasius": _athanasius_head, "basil": _basil_head, "lectures": _lecture_head, "orations": _oration_head,
           "letters207": _letter207_head, "ambrose": _ambrose_head, "leo": _leo_head,
           "pastoral": _pastoral_head, "register": _register_head,
           "chrysostom": _chrysostom_head, "dionysius": _dionysius_head,
@@ -1352,8 +1383,14 @@ def _npnf_document(filename, w: NpnfWork, work, parent_map):
     groups = dict(w.groups)
     chapters, works = [], []
     group = None
-    for _, elem in list(iter_chapters(work, parent_map, editor.skip,
-                                      front_matter=lambda title: False)):
+    # NPNF2-04: the work each letter's own text belongs to, by the letter's div, as (work
+    # key, label, number), when a document by another writer opens the letter's div.
+    letter_works: dict[str, tuple[str, str, str]] = {}
+    items = list(iter_chapters(work, parent_map, editor.skip, front_matter=lambda title: False))
+    if w.style == "athanasius" and any(c.tag in ("p", "verse") for c in work):
+        # NPNF2-04 prints some works as one div: its own text is the first chapter.
+        items.insert(0, (None, work))
+    for _, elem in items:
         head = _HEADS[w.style](filename, elem, parent_map)
         title = _clip(head.title)
         # The work's own headings stay in the text, marked (#452): Cyril's reading as an
@@ -1363,7 +1400,36 @@ def _npnf_document(filename, w: NpnfWork, work, parent_map):
         if elem.get("id") in groups:
             group = groups[elem.get("id")]
             works.append(Work(work_key=group[0], ordinal=len(works) + 1, title=group[1],
-                              author=w.author))
+                              author=_GROUP_AUTHORS.get(group[0], w.author)))
+        eid = elem.get("id")
+        if w.style == "athanasius" and eid in npnf204.PARTS:
+            # A document by another writer the work quotes: a work of its own (D6).
+            doc = npnf204.PARTS[eid]
+            works.append(Work(work_key=eid, ordinal=len(works) + 1, title=doc.title,
+                              author=doc.writer))
+            # Inside a letter (Jovian's to Athanasius, a passage of the Life of Pachomius
+            # over a letter to Orsisius), the label names the letter it stands in.
+            letter = npnf204.HEADS[npnf204.CONTINUES.get(eid, eid)].letter if w.letters \
+                else None
+            chapters.append((None, elem, ChapterPlan(
+                label=_clip(doc.title), work_key=eid, work_label=letter[0] if letter else None,
+                any_length=True, headings=marks)))
+            continue
+        if w.style == "athanasius" and w.letters and eid in npnf204.CONTINUES:
+            # The letter's own text after a document inside it: the letter's work.
+            letter = npnf204.CONTINUES[eid]
+            if letter not in letter_works:
+                number, own = npnf204.HEADS[letter].letter
+                works.append(Work(work_key=eid, ordinal=len(works) + 1, title=number,
+                                  author=w.author))
+                letter_works[letter] = (eid, _clip(own) or number, number)
+            key, label, number = letter_works[letter]
+            chapters.append((None, elem, ChapterPlan(
+                label=label, work_key=key, work_label=number if label != number else None,
+                any_length=True, headings=marks)))
+            continue
+        if w.style == "athanasius" and w.letters:
+            letter_works[eid] = (eid, title or head.number, head.number)
         if w.works:
             works.append(Work(work_key=elem.get("id"), ordinal=len(works) + 1,
                               title=head.number, author=w.author))
@@ -1376,8 +1442,13 @@ def _npnf_document(filename, w: NpnfWork, work, parent_map):
         if not w.letters:
             label = f"{head.number}. {title}" if head.number and title \
                 else head.number or title
+            # NPNF2-04's Discourses name their Discourse in the label, as a book does.
+            prefix = group[1] if group and w.style == "athanasius" else None
+            # NPNF2-04 keeps a short chapter: Athanasius's line between two documents he
+            # quotes ("Thus wrote the Council of Rome by Julius…") is his text.
             chapters.append((None, elem, ChapterPlan(
-                label=label, work_key=group[0] if group else None, headings=marks)))
+                label=label, work_key=group[0] if group else None, work_label=prefix,
+                any_length=w.style == "athanasius", headings=marks)))
             continue
         number = head.number
         part = _letter_part(filename, elem, parent_map)
@@ -1445,6 +1516,8 @@ def space_notes(filename, root) -> None:
 
 def _npnf_documents(filename, root, parent_map) -> list[Document]:
     space_notes(filename, root)
+    if filename == npnf204.FILE:
+        npnf204.prepare(root, parent_map)
     divs = {e.get("id"): e for e in root.iter() if e.get("id")}
     for block, chapter in _NPNF_CARRIED.get(filename, ()):
         parent = parent_map[divs[block]]
@@ -1535,7 +1608,10 @@ def build_documents(path: str) -> list[Document]:
     docs: list[Document] = []
 
     if filename in VOLUME_WORKS:
-        return _volume_documents(filename, root, parent_map)
+        docs = _volume_documents(filename, root, parent_map)
+        if filename in NPNF_WORKS:
+            docs += _npnf_documents(filename, root, parent_map)
+        return docs
     if filename in NPNF_WORKS:
         return _npnf_documents(filename, root, parent_map)
     single = _SINGLE_AUTHOR.get(filename)
