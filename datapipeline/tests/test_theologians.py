@@ -1313,7 +1313,7 @@ def test_bernard_is_his_sixty_six_letters_under_their_printed_lines():
                  "He explains and refutes the dogmas of Abaelard",     # an editors' summary
                  "De Discretione Obedientiæ", "Heroid.",                # notes
                  "[see below", "[sic]", "[otherwise, for us]", "[i.e., the deprivation",
-                 "reverse of this", "de vulva",                         # editors' brackets
+                 "reverse of this", "de vulva", "colloquia",            # editors' remarks
                  "BALLANTYNE"):                                         # the colophon
         assert gone not in text
     assert "[by men]" in text                     # the translator's supplied words stay

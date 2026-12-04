@@ -390,11 +390,13 @@ _NOTE_CALL = re.compile(r"\[\d+\](?=\u2063)")
 # same file's contents, from the same edition, prints "open to you".
 TEXT_FIXES = {("desales-devout_life.xml", "iii.xvii-p2"): (("upon to you", "open to you"),),
               # The editors' remarks Bernard's file prints in brackets inside the text: a
-              # cross-reference, two variant readings, a "[sic]" on the print's misspelling,
+              # cross-reference, three variant readings, a "[sic]" on the print's misspelling,
               # a gloss and a note on Proverbs, whose reference stays as the edition
               # prints its others. The translator's supplied words in brackets stay.
               ("bernard-letters.xml", "v-p10"): (("), [see below, No. 9],", "),"),),
               ("bernard-letters.xml", "viii-p3"): ((" [otherwise, for us]", ""),),
+              ("bernard-letters.xml", "xlviii-p15"): ((
+                  " (colloquia: otherwise counsels, consilia )", ""),),
               ("bernard-letters.xml", "xlviii-p3"): (("suprised [sic]", "surprised"),),
               ("bernard-letters.xml", "liv-p3"): ((" [i.e., the deprivation of pleasure]", ""),),
               ("bernard-letters.xml", "lxiii.ii.viii-p3"): ((
