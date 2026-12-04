@@ -1691,8 +1691,8 @@
   },
   "medieval/../theologians/anselm-devotions.xml": {
    "body_chars": 115277,
-   "covered_chars": 115277,
-   "pct": 100.0
+   "covered_chars": 115173,
+   "pct": 99.91
   }
  },
  "documents": {
@@ -4402,8 +4402,8 @@
    "collection": "medieval",
    "source_file": "../theologians/anselm-devotions.xml",
    "body_chars": 115277,
-   "covered_chars": 115277,
-   "pct": 100.0
+   "covered_chars": 115173,
+   "pct": 99.91
   },
   "d2f86b15-63a7-51e5-b1ae-46e1b416f97e": {
    "collection": "medieval",

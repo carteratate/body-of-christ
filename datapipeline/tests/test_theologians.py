@@ -1333,4 +1333,15 @@ def test_devotions_mark_each_pieces_number_and_title():
                              ("A Prayer of Praise and Thanksgiving to God.", 1, True)]
     herlwin = next(p for p in doc.passages if "Herlivin" in p.chapter_label)
     assert _heads(herlwin)[1][2]                        # the label says the printed title
+    # The file's stray "e" in Meditation I § III's title is read out, in label and text.
+    third = next(p for p in doc.passages if p.chapter_key == "iii.iii.iii")
+    assert third.chapter_label.endswith("so long as we have Him within us")
+    assert "as e we" not in _text(doc)
+
+
+def test_devotions_keep_webbs_scripture_references_as_footnotes():
+    notes = {f["text"] for p in _devotions().passages
+             for f in (p.metadata or {}).get("footnotes") or []}
+    # Webb's forms: the Vulgate's "Jerem." and a reference after "Cp.".
+    assert {"Jerem. iii. 1.", "Cp. 1 Cor. ix. 7.", "Cp. Prov. xx. 9."} <= notes
 

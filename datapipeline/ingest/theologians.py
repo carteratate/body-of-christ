@@ -388,6 +388,9 @@ _NOTE_CALL = re.compile(r"\[\d+\](?=\u2063)")
 # file reads, as it should read). The Ninth Meditation's subject reads "upon to you"; the
 # same file's contents, from the same edition, prints "open to you".
 TEXT_FIXES = {("desales-devout_life.xml", "iii.xvii-p2"): (("upon to you", "open to you"),),
+              # Meditation I § III's title; the file's own div title for it reads "so
+              # long as we have Him within us".
+              ("anselm-devotions.xml", "iii.iii.iii-p1"): (("so long as e we", "so long as we"),),
               # Letter V to Céline is dated 12 March 1889 (Carmel of Lisieux, LT 85); the
               # file prints 1899, two years after her death.
               ("therese-autobio.xml", "xxii.v-p1"): (("March 12, 1899.", "March 12, 1889."),),
@@ -1494,9 +1497,10 @@ def _cloud_chapters(root):
 # Part I's seventeenth as "CHAPTER XV", which its place corrects.
 # Hilton's 1901 printing cites a whole chapter in Arabic numerals and "St" without its stop
 # ("1 Cor. 13.", "St Matt. 5."), which `scripture_reference(vulgate=True)` reads.
-# The Pensées' notes cite "Ps. 119. 36." and "Matthew, 7:7," (scripture_notes).
+# The Pensées' notes cite "Ps. 119. 36." and "Matthew, 7:7," (scripture_notes); Webb's
+# Devotions "Jerem. iii. 1." and "Cp. 1 Cor. ix. 7.".
 _EDITION_REFERENCES = frozenset({"hilton-ladder.xml", "hilton-treatise.xml",
-                                 "pascal-pensees.xml"})
+                                 "pascal-pensees.xml", "anselm-devotions.xml"})
 _SCALE_HEAD = re.compile(r"^(CHAPTER|SECTION) ([IVXL]+)\b:?\s*(.*)$")
 
 
@@ -2110,13 +2114,18 @@ def _devotions_piece(div, book, lead=()):
     title = _devotions_title(div)
     heads = tuple((h, 1) for h in _devotions_heads(div))
     number = _title(heads[0][0].rstrip(".")) if heads else ""     # "Meditation II"
-    full = f"{number}. {_text(title).rstrip('.')}" if number else _text(title).rstrip(".")
+    # The title as the text reads it, with the file's slips corrected (TEXT_FIXES).
+    printed = _text(title) if title is not None else ""
+    for wrong, right in TEXT_FIXES.get(("anselm-devotions.xml",
+                                        title.get("id") if title is not None else ""), ()):
+        printed = printed.replace(wrong, right)
+    full = f"{number}. {printed.rstrip('.')}" if number else printed.rstrip(".")
     label = _clip(full)
     own = ()
     if title is not None:
         # The title repeats the label only where the label shown says it whole.
-        own = ((title.get("id"), 1, headings.repeats_label(_text(title), label)
-                or headings.normalized(label).endswith(headings.normalized(_text(title)))),)
+        own = ((title.get("id"), 1, headings.repeats_label(printed, label)
+                or headings.normalized(label).endswith(headings.normalized(printed))),)
     return (book, div, ChapterPlan(label=label, lead=tuple(lead) + heads,
                                    headings=own, work_key=div.get("id")))
 

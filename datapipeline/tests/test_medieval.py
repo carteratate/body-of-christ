@@ -192,6 +192,11 @@ def test_gaunilo_and_anselms_reply_are_one_document_of_two_works():
     Apologetic", each a work under its author (5.6b; Carter, 4 Nov 2026)."""
     doc = next(d for d in build_documents() if d.title == "In Behalf of the Fool")
     assert (doc.author, doc.year) == ("Gaunilo", 1078)
+    import json
+    works = json.load(open(os.path.join(os.path.dirname(__file__), "..", "registry",
+                                        "works.json"), encoding="utf-8"))
+    entry = next(e for e in works if e["document_id"] == doc.id)
+    assert entry["genre"] == "other"                                  # apologetics (5.6b)
     assert [(w.work_key, w.title, w.author) for w in doc.works] == [
         ("v.i", "In Behalf of the Fool", "Gaunilo"), ("v.ii", "Anselm's Apologetic", "Anselm")]
     labels = []
