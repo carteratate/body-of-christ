@@ -182,6 +182,10 @@ REPLACED_CHAPTERS = frozenset({(_CHADWICK_FILE, _CHADWICK_BOOK)})
 # REPLACING_WORKS`: ANF I's 1 Clement, replaced by ANF IX's) is read as withheld too.
 
 
+def _norm_title(text: str) -> str:
+    return " ".join(re.findall(r"\w+", text.lower()))
+
+
 def withheld_chapters(path: str = REMOVALS_PATH) -> frozenset[tuple[str, str]]:
     """(ThML file, div id) of each chapter every passage of which the removal registry
     retires because no English exists (rule E, 3.3): Divine
@@ -327,6 +331,7 @@ def thml_units(path: str, source_file: str | None = None) -> list[SourceUnit]:
     labelled_titles = [div for f, div in REPLACING_WORKS if f == source_file
                        and f"church-fathers/{f}#{div}" in CHAPTER_TITLE_WORKS]
     past_lead: set[str] = set()   # chapters that have shown a paragraph of real length
+    work_titles: dict[str, str] = {}   # the replacing work's own title, printed over ch. I
 
     def walk(el, div_id: str | None, region: str, in_div: bool) -> None:
         for child in el:
@@ -336,6 +341,8 @@ def thml_units(path: str, source_file: str | None = None) -> list[SourceUnit]:
                         or _leads_to_scope(child.get("id"), scope)):
                     continue
                 child_region = _thml_div_region(child.get("title") or "", region)
+                if child.get("id") in labelled_titles:
+                    work_titles[child.get("id")] = _norm_title(child.get("title") or "")
                 if child.get("id") in editorial:
                     child_region = "apparatus"
                 elif child.get("id") in excluded and child_region == "body":
@@ -361,11 +368,13 @@ def thml_units(path: str, source_file: str | None = None) -> list[SourceUnit]:
                         _paragraph_sha1(text) in removed or div_id in own_text) else region
                     if own == "body" and div_id in heading_divs:
                         own = "heading"           # a div's own heading lines (5.6b)
-                    elif own == "body" and div_id and any(
-                            div_id.startswith(w + ".") for w in labelled_titles) \
-                            and div_id not in past_lead \
-                            and CHAPTER_TITLE_LINE.match(" ".join(text.split())):
-                        own = "heading"           # "Chapter V.—…", carried by the label
+                    elif own == "body" and div_id and div_id not in past_lead and any(
+                            div_id.startswith(w + ".") and (
+                                CHAPTER_TITLE_LINE.match(" ".join(text.split()))
+                                or _norm_title(text) == work_titles.get(w))
+                            for w in labelled_titles):
+                        # "Chapter V.—…", carried by the label, and the work's title
+                        own = "heading"
                     elif own == "body" and child.get("id") in paragraph_regions:
                         own = paragraph_regions[child.get("id")]
                     elif own == "body" and child.get("class") in class_regions:

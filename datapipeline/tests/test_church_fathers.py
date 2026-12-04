@@ -1133,3 +1133,11 @@ def test_anf01_refuses_to_build_without_the_volume_replacing_its_letter(tmp_path
     shutil.copy(os.path.join(_SRC, "apostolic fathers.xml"), tmp_path)
     with pytest.raises(FileNotFoundError, match="anf09.xml"):
         build_documents(str(tmp_path / "apostolic fathers.xml"))
+
+
+def test_first_clement_refuses_a_text_missing_a_chapter(monkeypatch):
+    """The replacing text must build every chapter it prints, I to LXV."""
+    import ingest.church_fathers as cf
+    monkeypatch.setitem(cf._REPLACING_CHAPTERS, ("anf09.xml", "xii.iv"), 66)
+    with pytest.raises(ValueError, match="builds 65 chapters"):
+        build_documents(os.path.join(_SRC, "anf09.xml"))

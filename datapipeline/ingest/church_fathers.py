@@ -67,6 +67,9 @@ REPLACING_WORKS = {
     ("anf09.xml", "xii.iv"): (("apostolic fathers.xml", "ii.ii"), "Clement of Rome",
                               "First Epistle to the Corinthians"),
 }
+# The chapters each replacing work must build, in order, so a text that lost one (a
+# CCEL change, a bad edit) is refused before it can replace a live document.
+_REPLACING_CHAPTERS = {("anf09.xml", "xii.iv"): 65}
 _REPLACED_WORKS = frozenset(old for old, _, _ in REPLACING_WORKS.values())
 # "§1. " at the head of a section: before Robertson's italic analytical heading, or, in §5,
 # which prints none, before the author's text.
@@ -703,12 +706,28 @@ def _anf_document(filename, father, work, parent_map, d1):
 
 
 def _replacing_document(filename, work, author, title, parent_map):
-    """A `REPLACING_WORKS` work's document, read as an ANF work."""
+    """A `REPLACING_WORKS` work's document, read as an ANF work; refused unless it builds
+    exactly the chapters `_REPLACING_CHAPTERS` names."""
+    key = (filename, work.get("id"))
     editor = _FathersEditor(filename, _source_key(filename, work), parent_map,
-                            keep=_keeper((filename, work.get("id"))))
+                            keep=_keeper(key))
     chapters, works = _anf_chapters(filename, work, parent_map, editor)
-    return _make_doc(filename, author, title, chapters, work=work, editor=editor,
-                     works=works)
+    d = _make_doc(filename, author, title, chapters, work=work, editor=editor, works=works)
+    expected = [f"{key[1]}.{_roman_lower(n)}" for n in range(1, _REPLACING_CHAPTERS[key] + 1)]
+    built = list(dict.fromkeys(p.chapter_key for p in d.passages)) if d else []
+    if built != expected:
+        raise ValueError(f"{filename}#{key[1]}: builds {len(built)} chapters, not "
+                         f"{expected[0]} to {expected[-1]}")
+    return d
+
+
+def _roman_lower(n: int) -> str:
+    out = ""
+    for value, numeral in ((100, "c"), (90, "xc"), (50, "l"), (40, "xl"), (10, "x"),
+                           (9, "ix"), (5, "v"), (4, "iv"), (1, "i")):
+        while n >= value:
+            out, n = out + numeral, n - value
+    return out
 
 
 # ------------------------------------------------------------------ On the Incarnation (1.8d)

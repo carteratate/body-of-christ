@@ -47,30 +47,12 @@ COLLECTION = "church-fathers"
 DOCUMENT_ID = "125d6898-c285-5a8a-b89b-83b88964db1a"
 NEW_KEY = f"{COLLECTION}/anf09.xml#xii.iv"
 OLD_DIV, NEW_DIV = "ii.ii", "xii.iv"
-# ANF I's chapter numbers that are not the letter's.
-RENUMBERED = {58: 64, 59: 65}
+# ANF I's chapter numerals that are not the letter's: its LVIII and LIX are 64 and 65.
+RENUMBERED = {"lviii": "lxiv", "lix": "lxv"}
 IDS = ((17001, 17099),)   # outside every block the plan allots (rm-16001 to rm-16999 is 5.3a's)
 NOTE_RULE = "common._p_text_without_notes"
 REASON = ("ANF I's text, which breaks off in chapter 57, was replaced by ANF IX's complete "
           "one: chapter {n} of the letter{renumbered}")
-_ROMAN = {"i": 1, "v": 5, "x": 10, "l": 50, "c": 100}
-
-
-def _number(roman: str) -> int:
-    total = 0
-    for a, b in zip(roman, roman[1:] + " "):
-        v = _ROMAN[a]
-        total += -v if b != " " and _ROMAN[b] > v else v
-    return total
-
-
-def _roman(n: int) -> str:
-    out = ""
-    for value, numeral in ((50, "l"), (40, "xl"), (10, "x"), (9, "ix"), (5, "v"),
-                           (4, "iv"), (1, "i")):
-        while n >= value:
-            out, n = out + numeral, n - value
-    return out
 
 
 def pin(reg: registry.WorkRegistry) -> registry.WorkRegistry:
@@ -108,16 +90,16 @@ def redirects(reg: registry.WorkRegistry, document):
         if r["status"] == "retired":
             raise ValueError(f"{r['passage_id']}: retired, not redirected")
         m = re.match(re.escape(OLD_DIV) + r"\.([ivxlc]+)(?:/|$)", r["anchor"])
-        old = _number(m.group(1))
+        old = m.group(1)
         n = RENUMBERED.get(old, old)
-        anchor = first[f"{NEW_DIV}.{_roman(n)}"]
+        anchor = first[f"{NEW_DIV}.{n}"]
         r["status"] = "redirected"
         out.append({"document_id": DOCUMENT_ID, "old_passage_id": r["passage_id"],
                     "old_anchor": r["anchor"],
                     "new_passage_id": identity.passage_id(DOCUMENT_ID, anchor),
                     "new_anchor": anchor, "kind": "moved",
-                    "reason": REASON.format(n=n, renumbered=(
-                        f", which ANF I numbered {_roman(old).upper()}" if old != n else "")),
+                    "reason": REASON.format(n=n.upper(), renumbered=(
+                        f", which ANF I numbered {old.upper()}" if old != n else "")),
                     "added_by": ITEM})
     return rows, out
 
