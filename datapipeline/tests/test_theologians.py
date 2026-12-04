@@ -1317,8 +1317,12 @@ def test_bernard_is_his_sixty_six_letters_under_their_printed_lines():
                  "BALLANTYNE"):                                         # the colophon
         assert gone not in text
     assert "[by men]" in text                     # the translator's supplied words stay
-    assert "God is glorified by our investigating His sayings (Prov. xxv. 2)." in text
-    assert sum(p.metadata.get("editor_note_count", 0) for p in doc.passages) == 80
+    # The editor's remark on Proverbs in Letter LX is a note: out, counted, its reference a
+    # footnote.
+    viii = next(p for p in doc.passages if p.chapter_label == "Letter LX · Chapter VIII")
+    assert "investigating His sayings. Faithful is the saying" in viii.content
+    assert [f["text"] for f in viii.metadata["footnotes"]] == ["Prov. xxv. 2."]
+    assert sum(p.metadata.get("editor_note_count", 0) for p in doc.passages) == 81
     # Letter XV prints its address again as its first paragraph, with a note: that
     # paragraph is its heading, and the note is counted; the verse note in XVIII too.
     xv = next(p for p in doc.passages if p.chapter_label.startswith("Letter XV."))

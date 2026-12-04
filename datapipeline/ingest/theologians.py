@@ -389,19 +389,17 @@ _NOTE_CALL = re.compile(r"\[\d+\](?=\u2063)")
 # file reads, as it should read). The Ninth Meditation's subject reads "upon to you"; the
 # same file's contents, from the same edition, prints "open to you".
 TEXT_FIXES = {("desales-devout_life.xml", "iii.xvii-p2"): (("upon to you", "open to you"),),
-              # The editors' remarks Bernard's file prints in brackets inside the text: a
-              # cross-reference, three variant readings, a "[sic]" on the print's misspelling,
-              # a gloss and a note on Proverbs, whose reference stays as the edition
-              # prints its others. The translator's supplied words in brackets stay.
+              # The editors' remarks Bernard's file prints in brackets or parentheses inside
+              # the text: a cross-reference, three variant readings, a "[sic]" on the
+              # print's misspelling and a gloss (the remark on Proverbs in Letter LX is
+              # made a note, `_BERNARD_BRACKET_NOTES`). The translator's supplied words in
+              # brackets stay.
               ("bernard-letters.xml", "v-p10"): (("), [see below, No. 9],", "),"),),
               ("bernard-letters.xml", "viii-p3"): ((" [otherwise, for us]", ""),),
               ("bernard-letters.xml", "xlviii-p15"): ((
                   " (colloquia: otherwise counsels, consilia )", ""),),
               ("bernard-letters.xml", "xlviii-p3"): (("suprised [sic]", "surprised"),),
               ("bernard-letters.xml", "liv-p3"): ((" [i.e., the deprivation of pleasure]", ""),),
-              ("bernard-letters.xml", "lxiii.ii.viii-p3"): ((
-                  "sayings. [Prov. xxv. 2. But the sense of the text is the reverse of this.]",
-                  "sayings (Prov. xxv. 2)."),),
               ("bernard-letters.xml", "lxviii-p3"): ((" [ ventre : otherwise de vulva]", ""),),
               # Letter V to Céline is dated 12 March 1889 (Carmel of Lisieux, LT 85); the
               # file prints 1899, two years after her death.
@@ -2107,6 +2105,32 @@ _BERNARD_TREATISE = "lxiii"
 # is the heading, in place of the `<h3>` line, so its note is read and counted.
 _BERNARD_ADDRESS_PARAGRAPHS = {"xviii": "xviii-p2"}
 _BERNARD_ADDRESS_CLASS = "bernard-address"
+# An editor's remark printed in brackets in the text, around a Scripture reference, by
+# the reference's id: it is made a `<note>`, so rule G takes it out, counts it and keeps
+# its reference as a footnote ("[Prov. xxv. 2. But the sense of the text is the reverse
+# of this.]", Letter LX).
+_BERNARD_BRACKET_NOTES = frozenset({"lxiii.ii.viii-p3.1"})
+
+
+def _bracket_note(p, ref) -> None:
+    """The bracketed remark around `ref` (a `<scripRef>` child of `p`) as a `<note>`."""
+    at = list(p).index(ref)
+    before = p.text if at == 0 else p[at - 1].tail
+    if not before.rstrip().endswith("[") or "]" not in (ref.tail or ""):
+        raise ValueError(f"{ref.get('id')}: no bracket around it")
+    before = before.rstrip()[:-1].rstrip()
+    if at == 0:
+        p.text = before
+    else:
+        p[at - 1].tail = before
+    remark, rest = ref.tail.split("]", 1)
+    note = Element("note", {"n": "remark", "id": ref.get("id") + "-note"})
+    body = Element("p", {"id": ref.get("id") + "-note-p"})
+    body.text = " ".join((_text(ref) + remark).split())
+    note.append(body)
+    note.tail = rest
+    p.remove(ref)
+    p.insert(at, note)
 
 
 def _bernard_heads(div) -> list[str]:
@@ -2142,6 +2166,9 @@ def _bernard_letter(div, number: str) -> tuple[str, tuple]:
 
 
 def _bernard_chapters(root):
+    for p in root.iter("p"):
+        for ref in [r for r in p if r.get("id") in _BERNARD_BRACKET_NOTES]:
+            _bracket_note(p, ref)
     out = []
     for div in root.iter("div1"):
         m = _BERNARD_LETTER.match(div.get("title") or "")
