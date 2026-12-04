@@ -69,6 +69,30 @@ def test_text_outside_a_chapter_fails():
         J.chapters(SMALL, _text("Some text before any heading."))
 
 
+FLAME = J.Treatise("w", "scan", "work", "A Flame", 1585, 0, (), stanzas=2)
+
+
+def test_a_stanza_commentary_opens_a_chapter_at_each_stanza():
+    chapters = J.chapters(FLAME, _text(
+        "A FLAME OF LOVE.\n\nPROLOGUE.\n\nThe prologue.\n\nSTANZAS.\n\nI\n\nO living Flame.",
+        "II\n\nO sweet burn!\n\nEXPLANATION.\n\nThe Bride of Christ,",
+        "on fire.\n\nSTANZA II.\n\nO sweet burn!\n\nEXPLANATION.\n\nWe learn here.",
+        continues=(3,)))
+    assert [(c.key, c.label, c.paragraphs) for c in chapters] == [
+        ("prologue", "Prologue", ["The prologue."]),
+        ("stanzas", "The Stanzas", ["O living Flame.", "O sweet burn!"]),
+        ("stanza-1", "Stanza I", ["The Bride of Christ, on fire."]),
+        ("stanza-2", "Stanza II", ["O sweet burn!", "We learn here."])]
+
+
+def test_a_stanza_out_of_order_or_a_missing_one_fails():
+    with pytest.raises(ValueError, match="after stanza 1"):
+        J.chapters(FLAME, _text("PROLOGUE.\n\nP.\n\nSTANZAS.\n\nV.\n\nEXPLANATION.\n\nT."
+                                "\n\nSTANZA III.\n\nV.\n\nT."))
+    with pytest.raises(ValueError, match="1 stanzas"):
+        J.chapters(FLAME, _text("PROLOGUE.\n\nP.\n\nSTANZAS.\n\nV.\n\nEXPLANATION.\n\nT."))
+
+
 # --------------------------------------------------------------------------- frozen text
 
 FROZEN = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
@@ -143,3 +167,55 @@ def test_the_passage_registry_holds_exactly_the_built_anchors(document):
         rows = [json.loads(line) for line in f if line.strip()]
     active = {r["anchor"] for r in rows if r["document_id"] == document.id and r["status"] == "active"}
     assert active == {p.anchor for p in document.passages}
+
+
+# --------------------------------------------------------------------------- the Living Flame
+
+FLAME_TEXT = J.TREATISES[1]
+needs_flame = pytest.mark.skipif(
+    not os.path.exists(FROZEN.replace(ASCENT.work, FLAME_TEXT.work)), reason="no frozen text")
+
+
+@pytest.fixture(scope="module")
+def flame():
+    return J.build_document(FLAME_TEXT)
+
+
+@needs_flame
+def test_the_living_flames_frozen_text_passed_its_gate():
+    from ocr.fixes import read_text
+    assert read_text(FLAME_TEXT.work)["gate"] == "pass"
+
+
+@needs_flame
+def test_the_living_flame_holds_its_prologue_poem_and_four_stanzas(flame):
+    keys = list(dict.fromkeys(p.chapter_key.split("/", 1)[1] for p in flame.passages))
+    assert keys == ["prologue", "stanzas", "stanza-1", "stanza-2", "stanza-3", "stanza-4"]
+    first = {p.chapter_key.split("/", 1)[1]: p for p in reversed(flame.passages)}
+    assert first["stanzas"].content.startswith("O living Flame of Love, That woundest tenderly")
+    assert first["stanza-1"].content.startswith("The Bride of Christ, feeling herself all on fire")
+    assert first["stanza-2"].content.startswith("O sweet burn! O delicious wound!")
+    assert first["stanza-3"].content.startswith("O Lamps of fire, In whose splendours")
+    assert first["stanza-4"].content.startswith("How gently and how lovingly")
+    assert flame.passages[-1].content.endswith("This is the reason why I quit the subject.")
+    assert all(p.metadata["text_source"] == "ocr" for p in flame.passages)
+    assert len({p.anchor for p in flame.passages}) == len(flame.passages)
+
+
+@needs_flame
+def test_no_heading_or_note_mark_reaches_a_living_flame_passage(flame):
+    for p in flame.passages:
+        assert not re.search(r"\bSTANZA\b|EXPLANATION\.|[*†‡§¶|{}¢®©~_+%€]", p.content), p.anchor
+    short = [(p.anchor, q) for p in flame.passages for q in p.content.split("\n\n")
+             if len(q.split()) <= 14 and not re.search(r"[.?!:;”’)'\"]$", q.strip())]
+    assert short == []
+
+
+@needs_flame
+def test_the_passage_registry_holds_exactly_the_living_flames_anchors(flame):
+    import json
+    path = os.path.join(os.path.dirname(FROZEN), "..", "..", "registry", "passages", "medieval.jsonl")
+    with open(path, encoding="utf-8") as f:
+        rows = [json.loads(line) for line in f if line.strip()]
+    active = {r["anchor"] for r in rows if r["document_id"] == flame.id and r["status"] == "active"}
+    assert active == {p.anchor for p in flame.passages}
