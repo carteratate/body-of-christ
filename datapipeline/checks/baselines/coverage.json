@@ -1691,8 +1691,8 @@
   },
   "medieval/../theologians/bernard-letters.xml": {
    "body_chars": 408643,
-   "covered_chars": 406952,
-   "pct": 99.59
+   "covered_chars": 406776,
+   "pct": 99.54
   }
  },
  "documents": {
@@ -4402,8 +4402,8 @@
    "collection": "medieval",
    "source_file": "../theologians/bernard-letters.xml",
    "body_chars": 408643,
-   "covered_chars": 406952,
-   "pct": 99.59
+   "covered_chars": 406776,
+   "pct": 99.54
   }
  }
 }

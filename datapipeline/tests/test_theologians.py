@@ -1314,9 +1314,11 @@ def test_bernard_is_his_sixty_six_letters_under_their_printed_lines():
                  "De Discretione Obedientiæ", "Heroid.",                # notes
                  "[see below", "[sic]", "[otherwise, for us]", "[i.e., the deprivation",
                  "reverse of this", "de vulva", "colloquia", "[restrain]",  # editors' remarks
+                 "cited from memory",
                  "BALLANTYNE"):                                         # the colophon
         assert gone not in text
     assert "[by men]" in text                     # the translator's supplied words stay
+    assert "lead thee into error (Is. ix. 16). Then I reply" in text
     # The editor's remark on Proverbs in Letter LX is a note: out, counted, its reference a
     # footnote.
     viii = next(p for p in doc.passages if p.chapter_label == "Letter LX · Chapter VIII")

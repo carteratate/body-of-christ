@@ -391,13 +391,16 @@ _NOTE_CALL = re.compile(r"\[\d+\](?=\u2063)")
 TEXT_FIXES = {("desales-devout_life.xml", "iii.xvii-p2"): (("upon to you", "open to you"),),
               # The editors' remarks Bernard's file prints in brackets or parentheses inside
               # the text: a cross-reference, three variant readings, a "[sic]" on the
-              # print's misspelling, a gloss and an alternative rendering (the remark on
+              # print's misspelling, a gloss, an alternative rendering and "cited from
+              # memory" after a reference, which stays (the remark on
               # Proverbs in Letter LX is
               # made a note, `_BERNARD_BRACKET_NOTES`). The translator's supplied words in
               # brackets stay.
               ("bernard-letters.xml", "v-p10"): (("), [see below, No. 9],", "),"),),
               ("bernard-letters.xml", "viii-p3"): ((" [otherwise, for us]", ""),),
               ("bernard-letters.xml", "xxvii-p20"): ((" [restrain]", ""),),
+              ("bernard-letters.xml", "xix-p6"): (("(Is. ix. 16, cited from memory)",
+                                                   "(Is. ix. 16)"),),
               ("bernard-letters.xml", "xlviii-p15"): ((
                   " (colloquia: otherwise counsels, consilia )", ""),),
               ("bernard-letters.xml", "xlviii-p3"): (("suprised [sic]", "surprised"),),
