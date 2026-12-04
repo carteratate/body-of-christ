@@ -71,7 +71,8 @@ _TRAILING_NOTES_HEADING = re.compile(r"\s*REFERENCES:?\s*$")
 # A list of the document's contents printed after its text.
 _CONTENTS_HEADING = re.compile(r"^(?:INDEX|CONTENTS|TABLE OF CONTENTS)$", re.IGNORECASE)
 _NOTE_TARGET = re.compile(r"^_(?:ftn|edn)\d+$")
-_NOTE_ONE = re.compile(r"^\s*(?:[\[(]\s*1\s*[\])]|1\s*\.|1\s)")
+# Note 1 as "[1]", "(1)", "1.", "1 " or "1)" (Vicesimus Quintus Annus: "1) AAS 56 …").
+_NOTE_ONE = re.compile(r"^\s*(?:[\[(]\s*1\s*[\])]|1\s*\.|1\s*\)|1\s)")
 # Tags that sit inside a line of text, tags that break one, and tags that hold blocks.
 _INLINE = ("i", "em", "b", "strong", "span", "a", "u", "sup", "sub", "br")
 _BLOCKS = ("p", "li", "h1", "h2", "h3", "h4", "h5", "h6", "div", "blockquote", "table", "hr")
@@ -139,6 +140,12 @@ _SIGNATURE_MAX = 40
 _LAST_PARAGRAPH = {"syllabus-of-errors": 80}
 # Where a list ends and the document's own prose follows it, unnumbered (C-01).
 _LIST_END = {"exsurge-domine": 41}
+# Documents that number no paragraph: the numbers they print open their parts ("1. GENERAL
+# INSTRUCTION", Miranda Prorsus) or their norms ("I. 1. By divine law", Paenitemini), so
+# they are read as unnumbered and cite by chapter (papal coverage plan, phase 1).
+UNNUMBERED = frozenset({"miranda-prorsus", "paenitemini"})
+# A numbered part's heading in capitals, in those documents.
+_PART_HEADING = re.compile(r"^\d{1,2}\.\s+[A-Z][A-Z ,'’-]+$")
 # Documents whose headings are marked in their passages (#445): 5.4's additions. The rest
 # of the papal collection keeps its headings unmarked until #445 marks it as a whole.
 _MARKED_HEADINGS = frozenset({"amoris-laetitia", "ubicumque-et-semper"})
@@ -345,9 +352,19 @@ def _stream(main) -> list:
     return out
 
 
+# A rule typed as underscores, which some pages set before the first note in its paragraph
+# (Desiderio Desideravi: "_____ <br/><br/> <a name="_ftn1">[1]</a> Cf. …").
+_UNDERSCORE_RULE = re.compile(r"^_{5,}$")
+
+
 def _is_note_target(el) -> bool:
     first = next((c for c in el.children
                   if getattr(c, "name", None) or str(c).strip()), None)
+    while first is not None and not getattr(first, "name", None) \
+            and _UNDERSCORE_RULE.match(str(first).strip()):
+        first = next((c for c in first.next_siblings
+                      if (getattr(c, "name", None) not in (None, "br"))
+                      or (not getattr(c, "name", None) and str(c).strip())), None)
     while getattr(first, "name", None) in ("sup", "font", "span", "b", "i"):
         first = next((c for c in first.children
                       if getattr(c, "name", None) or str(c).strip()), None)
@@ -754,8 +771,12 @@ def _unnumbered_tokens(items: list[_Item], slug: str | None = None) -> list[Toke
         opened = any(t.kind == "text" for t in toks)
         if slug in _CLOSING_FROM and text.startswith(_CLOSING_FROM[slug]):
             toks.append(Token("section", None, "Conclusion", []))
-        if is_shouting(text) or _ARTICLE.match(text) \
-                or (_ROMAN.match(text) and len(text) < _BOLD_HEADING_MAX):
+        # A numbered norm that is a sentence ("I. 1. By divine law all the faithful are
+        # required to do penance.") is text, not a heading (UNNUMBERED).
+        norm = slug in UNNUMBERED and _FINAL_PUNCTUATION.search(text)
+        part = slug in UNNUMBERED and _PART_HEADING.match(text)        # "3. RADIO"
+        if is_shouting(text) or _ARTICLE.match(text) or part \
+                or (_ROMAN.match(text) and len(text) < _BOLD_HEADING_MAX and not norm):
             if opened:
                 toks.append(Token("section", None, text, [item.segment]))
             continue
@@ -795,6 +816,8 @@ def tokens(soup, slug: str | None = None) -> list[Token]:
     """The document as an ordered list of tokens (see the module's docstring). `slug`
     selects the per-document ends in `_LAST_PARAGRAPH` and `_LIST_END`."""
     items = _fix_numbers(read_items(soup), slug)
+    if slug in UNNUMBERED:
+        return _unnumbered_tokens(items, slug)
     numbered = _numbered(items)
     if numbered:
         items = _split_run_on(items, numbered)

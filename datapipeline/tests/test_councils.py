@@ -309,7 +309,7 @@ def test_vatican2_registry_keeps_each_unit_on_its_id():
 @pytest.mark.skipif(not _vendored, reason="councils not vendored")
 def test_all_documents_build_and_are_clean():
     docs = build_documents()
-    assert len(docs) == 36          # 20 ecumenical + 16 Vatican II
+    assert len(docs) == 37          # 20 ecumenical + 16 Vatican II + In Spiritu Sancto
     for d in docs:
         assert d.passages, d.title
         anchors = [p.anchor for p in d.passages]

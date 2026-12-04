@@ -497,7 +497,7 @@ def build_vatican2(entry: dict, soup: BeautifulSoup) -> Document:
               ckey=ckey_, clabel=clabel_, unit=u.label, meta=meta, segments=u.paragraphs,
               heads=heads)
     return Document(id=did, collection="councils", title=title,
-                    author="Second Vatican Council", year=entry["year"],
+                    author=entry.get("author", "Second Vatican Council"), year=entry["year"],
                     metadata={**meta, "source_key": _source_key(entry),
                               "anchor_scheme": ANCHOR_SCHEME},
                     passages=b.passages)

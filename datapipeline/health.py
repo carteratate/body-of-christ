@@ -131,6 +131,7 @@ def _block(collection: str, document: Document) -> list[Violation]:
     boilerplate = patterns["R10_site_boilerplate"]["all"]
     heading = patterns["R9_trailing_heading"]
     heading_end = re.compile(heading["final_punctuation"])
+    signature = re.compile(heading["signature"])
 
     anchors = Counter(p.anchor for p in document.passages)
 
@@ -167,7 +168,8 @@ def _block(collection: str, document: Document) -> list[Violation]:
             lines = [line.strip() for line in p.content.split("\n") if line.strip()]
             last = lines[-1] if lines else ""
             if len(lines) > 1 and len(last) < heading["max_chars"] \
-                    and last[:1].isupper() and not heading_end.search(last):
+                    and last[:1].isupper() and not heading_end.search(last) \
+                    and not signature.match(last):
                 add("R9_trailing_heading", p, f"ends with a {len(last)}-character line")
     out += _heading_rules(collection, document, add)
     return out

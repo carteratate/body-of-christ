@@ -535,7 +535,9 @@ _NOTES_HEADING = re.compile(r"^(?:end|foot)?notes?\b|^references:?$", re.IGNOREC
 _UNDOTTED_NUMBER = re.compile(r"^\s*(\d{1,3})\s+([A-Z“\"].*)", re.DOTALL)
 # How many blocks after a horizontal rule note 1 may sit.
 _NOTE_REACH = 3
-_NOTE_START = re.compile(r"^\s*(?:\[\s*1\s*\]|\(\s*1\s*\)|1\s*\.|1\s)")
+_NOTE_START = re.compile(r"^\s*(?:\[\s*1\s*\]|\(\s*1\s*\)|1\s*\.|1\s*\)|1\s)")
+# A rule typed as underscores before the first note, in the same paragraph.
+_UNDERSCORE_RULE = re.compile(r"^_{5,}\s*")
 _BRACKET_NOTE_START = re.compile(r"^\s*(?:\[\s*1\s*\]|\(\s*1\s*\))")
 _SITE_CHROME = re.compile(
     r"^copyright\s*©|^©\s*copyright|automatically notified|more information about this site"
@@ -774,7 +776,8 @@ def html_units(path: str, source_file: str | None = None,
         raw = block.text
         block = block._replace(text=_FENCED.sub(r"\1", raw))
         text = " ".join(block.text.split())
-        if not in_notes and units and _BRACKET_NOTE_START.match(text) and text.startswith("["):
+        ruled = _UNDERSCORE_RULE.sub("", text)      # "_____ [1] Cf. …" (Desiderio Desideravi)
+        if not in_notes and units and _BRACKET_NOTE_START.match(ruled) and ruled.startswith("["):
             in_notes = True     # "[1] …" with its rule outside the main element
         if not in_notes and len(text) < 40 and _NOTES_HEADING.match(text):
             in_notes = True
