@@ -482,17 +482,20 @@ happens not to cite). Approved by Carter on 29 November 2026 with the plan; the 
 same day, when the Catechism's footnotes were read.
 
 **Built (3 December 2026; build only, not published).** The 51 papal documents and *In Spiritu
-Sancto*, 52 documents and 2,272 passages, registered by
+Sancto*, 52 documents and 2,290 passages, registered by
 `datapipeline/scripts/papal_coverage_registry.py`. As built:
 
 - The 39 encyclicals are vendored under `sources/encyclicals/`, the other 12 under
-  `sources/papal-documents/`, each with its `papal_genres.csv` row citing the page's heading; the
-  two jubilee bulls are `apostolic-letter`, form `bull`, as Peregrinantes and Quod Hoc Ineunte are.
+  `sources/papal-documents/`, each with its `papal_genres.csv` row citing its evidence (the page's
+  heading, or, for *Fidei Donum* and *Slavorum Apostoli*, whose headings name no genre, vatican.va's
+  filing under Encyclicals); the two jubilee bulls are `apostolic-letter`, form `bull`, as
+  Peregrinantes and Quod Hoc Ineunte are.
   The *Credo*'s title is "Solemni Hac Liturgia (Credo of the People of God)".
 - *Miranda Prorsus* and *Paenitemini* number no paragraph (the numbers they print open parts or
   norms), so they build unnumbered and cite by chapter (`UNNUMBERED` in `ingest/papal_common.py`).
-- *Indulgentiarum Doctrina*'s twenty norms ("n. 1—" to "n. 20—") build inside paragraph 12's
-  chapter, under their own "Norms" heading, not as units of their own. A later fix can number them.
+- *Indulgentiarum Doctrina*'s twenty norms ("n. 1—" to "n. 20—") are units of their own under a
+  "Norms" chapter, cited "Norm 1" to "Norm 20" (`_NORMS_FROM`); its transitional norms and dating
+  are its conclusion.
 - *In Spiritu Sancto* is the seventeenth Vatican II entry in `VATICAN_II`, with its author from
   `VATICAN_II_AUTHORS` ("Pope Paul VI"); the council's closing messages and the joint declaration
   (section 6) are not in this build and follow as their own PR.
@@ -569,8 +572,8 @@ Councils with the sixteen Vatican II documents (Carter, 29 November 2026), not i
 - **Where:** the `VATICAN_II` list in `datapipeline/scripts/vendor_sources.py`, as its seventeenth
   entry, from vatican.va's English page
   (`content/paul-vi/en/apost_letters/documents/hf_p-vi_apl_19651208_in-spiritu-sancto.html`, about
-  450 words, four paragraphs). It is the council's last act, so it sorts after *Gaudium et Spes* (7
-  December 1965).
+  450 words, four paragraphs), the council's last act (8 December 1965, a day after *Gaudium et
+  Spes*). The Library lists it with the other 1965 documents by title, as it lists them all.
 - **How it is labelled:** council "Second Vatican Council", year 1965, document type `brief`, but
   author "Pope Paul VI", because the brief is the pope's act closing the council, not a conciliar
   decree. `build_vatican2` in `ingest/councils.py` sets the author to "Second Vatican Council" for
