@@ -37639,6 +37639,48 @@
   "card_translator": "Anonymous translation (Revell, about 1895)"
  },
  {
+  "work_id": "medieval/theologians-pg21859-txt",
+  "document_id": "5c1570db-b85e-57de-8e9d-27ecf862994a",
+  "collection": "medieval",
+  "source_key": "theologians/pg21859.txt",
+  "title": "Lectures on the History of the Turks in Their Relation to Europe",
+  "author": "John Henry Newman",
+  "frozen_on": "2026-12-04",
+  "status": "active",
+  "supersedes": [],
+  "rule_a": {
+   "applies": false,
+   "communion_start": null,
+   "communion_end": null,
+   "work_date": null,
+   "chronology_source": null,
+   "church_acts": [],
+   "decision": null,
+   "decision_basis": null
+  },
+  "attribution": {
+   "credited_as": null,
+   "certainty": null,
+   "clavis": null,
+   "basis": null,
+   "editorial_judgments": []
+  },
+  "works": [],
+  "genre": "other",
+  "form": null,
+  "issuer": null,
+  "issuer_label": null,
+  "year": 1854,
+  "date_display": null,
+  "translation": "",
+  "source_credit": "Sourced via Project Gutenberg",
+  "attribution_note": null,
+  "notes": null,
+  "superseded_by": null,
+  "superseded_note": null,
+  "card_translator": ""
+ },
+ {
   "work_id": "medieval/theologians-pg22088-txt",
   "document_id": "dc1ce3df-36b5-53c0-a8d6-2f667dd900ec",
   "collection": "medieval",

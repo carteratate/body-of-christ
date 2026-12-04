@@ -892,6 +892,12 @@ TEXT_APPARATUS = {
     "pg63084.txt": ((None, "Chapter I The Problem of St. Francis"),
                     ("HODDER AND STOUGHTON'S PEOPLE'S LIBRARY", None)),
     "pg76305.txt": ((None, "CHAPTER I"), ("Transcriber’s Notes", None)),
+    # Historical Sketches I, of which the Turks are built: the title page, dedication and
+    # the work's own title lines; its contents; its chronological tables, to where the
+    # reading stops.
+    "pg21859.txt": ((None, "PREFATORY NOTICE."),
+                    ("THE TURKS.", ("I.", "THE MOTHER COUNTRY OF THE TURKS.")),
+                    ("CHRONOLOGICAL TABLES.", None)),
 }
 
 
@@ -1335,6 +1341,57 @@ def _development_chapters(root):
         return _numbered(text, unit)
 
     return _text_chapters(_cut(paras, classify, "pg35110.txt", loose=False))
+
+
+# Lectures on the History of the Turks in Their Relation to Europe (1854), the first work
+# of Historical Sketches I (Longmans, 1908; Project Gutenberg eBook 21859): Newman's
+# prefatory notice, the nine lectures in their four parts, and his two notes after them.
+# A part's number and title ("I.", "THE MOTHER COUNTRY OF THE TURKS.") lead its first
+# lecture, level 1; a lecture's number and its title in italics ("LECTURE II.", "The
+# Tartars.") lead it, the title as the label's ("Lecture II. The Tartars"); a section's
+# number ("1.") is level 2. Left out: the volume's title page and dedication, the
+# contents, the separators, the chronological tables (lists), Newman's footnotes (rule G)
+# and the rest of the volume (Cicero, Apollonius, Primitive Christianity, from his
+# Anglican years), which is not read (`NoteStyle.stop`).
+_TURKS_PART = re.compile(rf"^({_NEWMAN_ROMAN})\.$")
+_TURKS_LECTURE = re.compile(rf"^LECTURE ({_NEWMAN_ROMAN}|\d)\.$")
+_TURKS_NOTE = re.compile(r"^NOTE ON PAGE (.+)\.$")
+_TURKS_SECTION = re.compile(r"^\d+\.?$")
+
+
+def _turks_chapters(root):
+    paras = list(root[0])
+    apparatus = text_apparatus("pg21859.txt", [_text(p) for p in paras])
+    state = {"book": None, "lecture": False, "part": False}
+
+    def classify(k, text, unit):
+        if k in apparatus:
+            return "drop"
+        if text == "PREFATORY NOTICE.":
+            return _Unit(None, "Prefatory Notice")
+        if _TURKS_PART.match(text):
+            state["part"] = True
+            return _Unit(state["book"], "Part", keep=0)      # takes its first lecture's
+        if state["part"]:
+            state["part"] = False                          # the part's title, next
+            state["book"] = _caps_title(text.rstrip(","))
+            unit.book = state["book"]
+            return "heading"
+        if m := _TURKS_LECTURE.match(text):
+            n = m.group(1)
+            state["lecture"] = True
+            return _Unit(state["book"], f"Lecture {'I' if n == '1' else n}")
+        if state["lecture"] and unit is not None and unit.body == 0:
+            state["lecture"] = False
+            unit.label += ". " + text.rstrip(".")           # its title, in italics
+            return "title"
+        if m := _TURKS_NOTE.match(text):
+            return _Unit(None, f"Note on Page {m.group(1).replace('ETC', 'etc')}")
+        if _TURKS_SECTION.match(text):
+            return "subheading"
+        return "text"
+
+    return _text_chapters(_cut(paras, classify, "pg21859.txt", loose=False))
 
 
 # The Idea of a University (no title page in the file): the preface; the nine discourses
@@ -2157,6 +2214,13 @@ WORKS: tuple[ThmlWork, ...] = (
              title="St. Francis of Assisi", author="G. K. Chesterton", year=1923,
              translation=None, chapters=_st_francis_chapters, genre="other",
              title_classes=frozenset({_HEADING_CLASS}), ebook=63084),
+    ThmlWork(file="pg21859.txt", url="https://www.gutenberg.org/cache/epub/21859/pg21859.txt",
+             title="Lectures on the History of the Turks in Their Relation to Europe",
+             author=NEWMAN, year=1854, translation=None, chapters=_turks_chapters,
+             genre="other", title_classes=frozenset({_HEADING_CLASS}), ebook=21859,
+             note_style=gutenberg_text.NoteStyle(
+                 heading="FOOTNOTES:", repeated=True,
+                 stop="PERSONAL AND LITERARY CHARACTER OF CICERO.")),
     ThmlWork(file="pg76305.txt", url="https://www.gutenberg.org/cache/epub/76305/pg76305.txt",
              title="The Catholic Church and Conversion", author="G. K. Chesterton",
              year=1926, translation=None, chapters=_conversion_chapters, genre="other",
