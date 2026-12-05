@@ -545,6 +545,8 @@ When Carter answers an entry, the implementer adds a line under it, `Answered <Y
 
 - **5.6b** [Phase 5, before the Catherine of Siena PR's publish]. Found by that PR (3 Dec 2026). Rule E's check flags one run in her Letters: the name in a heading Scudder prints, "LETTERS TO NERI DI LANDOCCIO DEI PAGLIARESI" (Neri di Landoccio dei Pagliaresi, her disciple). Approve it as a name, so it is listed in `checks/language_approved.json`? Recommended answer: approve; it is a person's name, which the 3.3 decision keeps, and the same name stands in the letters' labels. Until you answer, that PR's release report fails on it.
   Answered 2026-12-04: approve it as a name; it is listed in `checks/language_approved.json`.
+- **Papal coverage plan, phase 1** [before its publish]. Found by the first sweep's build (4 Dec 2026). Rule E's check flags 8 runs of Latin or Italian in the vatican.va English of the new papal documents: Leo XIII's Latin that *Vehementer Nos* quotes after its English (two runs), "agnoscite quod agitis, imitamini quod tractatis" and "quae sunt ad Deum" (*Ad Catholici Sacerdotii*), "ut unum sint" (*Slavorum Apostoli*), "cum Petro et sub Petro" (*Desiderio Desideravi*), "singuli autem alter alterius membra" (*Firmissimam Constantiam*) and a line of Dante (*Non Abbiamo Bisogno*). Keep all 8 as printed, listed in `checks/language_approved.json`? Recommended answer: keep them; each stands beside its English or inside an English sentence of the Holy See's own text.
+  Answered 2026-12-04: keep all 8 (Decision log "Quotations in the first papal sweep (papal coverage plan, phase 1)").
 
 ---
 

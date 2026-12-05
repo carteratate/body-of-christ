@@ -1,7 +1,8 @@
 # Papal documents: a coverage plan
 
-Proposal, 28 November 2026; revised 29 November 2026 after Carter agreed it (section 6). Nothing here has been built, vendored or published, and no lock entry
-was added. It answers a reader's report that three sources they cited are missing from Papal
+Proposal, 28 November 2026; revised 29 November 2026 after Carter agreed it (section 6). Phase 1
+(51 papal documents and *In Spiritu Sancto*) is built on `feat/papal-sweep-1` (December 2026)
+and not yet published; the later phases are not built. It answers a reader's report that three sources they cited are missing from Papal
 documents: Pius XII's *Exsul Familia Nazarethana* (1952), Pius XII's *Summi Pontificatus* (1939)
 and John Paul II's address to UNESCO (2 June 1980).
 
