@@ -2,7 +2,14 @@ import os
 
 import pytest
 
-from ingest.catechism import build_document, _DEFAULT_SRC
+import build_cache
+from ingest import catechism
+from ingest.catechism import _DEFAULT_SRC
+
+
+def build_document(src):
+    """The Catechism build from the real source, through the build cache."""
+    return build_cache.cached(catechism.build_document, src)
 
 pytestmark = [
     pytest.mark.sources,

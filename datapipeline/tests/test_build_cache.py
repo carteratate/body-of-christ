@@ -1,0 +1,180 @@
+"""The on-disk build cache (`build_cache`): its key follows the sources, the adapter and
+the code it imports, and the data files, and nothing else; the switch turns it off."""
+import importlib
+import os
+import sys
+import textwrap
+
+import pytest
+
+import build_cache
+
+
+@pytest.fixture()
+def world(tmp_path, monkeypatch):
+    """A datapipeline of its own: an adapter package, a helper, a data file, two source
+    directories, and an empty cache."""
+    root = tmp_path / "dp"
+    (root / "fakeingest").mkdir(parents=True)
+    (root / "fakeingest" / "__init__.py").write_text("")
+    (root / "fakehelper.py").write_text("def shout(s):\n    return s.upper()\n")
+    (root / "fakeingest" / "adapter.py").write_text(textwrap.dedent("""\
+        import os
+        from fakehelper import shout
+
+        SOURCES = os.path.join(os.path.dirname(os.path.dirname(__file__)), "sources")
+        CALLS = []
+
+        def build_documents(name="alpha"):
+            CALLS.append(name)
+            folder = os.path.join(SOURCES, name)
+            return [shout(open(os.path.join(folder, f)).read()) for f in sorted(os.listdir(folder))]
+        """))
+    (root / "table.json").write_text("{}")
+    for name in ("alpha", "beta"):
+        (root / "sources" / name).mkdir(parents=True)
+        (root / "sources" / name / "a.txt").write_text(f"{name} text")
+    monkeypatch.setattr(build_cache, "DATAPIPELINE", root)
+    monkeypatch.setattr(build_cache, "SOURCES", root / "sources")
+    monkeypatch.setenv(build_cache.DIR_ENV, str(tmp_path / "cache"))
+    monkeypatch.delenv(build_cache.DISABLE_ENV, raising=False)
+    monkeypatch.syspath_prepend(str(root))
+    for name in ("fakeingest.adapter", "fakeingest", "fakehelper"):
+        sys.modules.pop(name, None)
+    build_cache.reset_memos()
+    yield root
+    for name in ("fakeingest.adapter", "fakeingest", "fakehelper"):
+        sys.modules.pop(name, None)
+    build_cache.reset_memos()
+
+
+def _adapter():
+    return importlib.import_module("fakeingest.adapter")
+
+
+def _key(fn, *args):
+    build_cache.reset_memos()
+    return build_cache.key(fn, *args)
+
+
+def test_a_second_call_is_read_from_the_cache(world):
+    adapter = _adapter()
+    assert build_cache.cached(adapter.build_documents) == ["ALPHA TEXT"]
+    assert build_cache.cached(adapter.build_documents) == ["ALPHA TEXT"]
+    assert adapter.CALLS == ["alpha"]
+
+
+def test_the_key_changes_when_a_source_file_changes(world):
+    adapter = _adapter()
+    build_cache.cached(adapter.build_documents)  # records that it reads sources/alpha
+    before = _key(adapter.build_documents)
+    (world / "sources" / "alpha" / "a.txt").write_text("alpha changed")
+    assert _key(adapter.build_documents) != before
+    build_cache.reset_memos()
+    assert build_cache.cached(adapter.build_documents) == ["ALPHA CHANGED"]
+    assert adapter.CALLS == ["alpha", "alpha"]
+
+
+def test_a_new_source_file_changes_the_key(world):
+    adapter = _adapter()
+    build_cache.cached(adapter.build_documents)
+    before = _key(adapter.build_documents)
+    (world / "sources" / "alpha" / "b.txt").write_text("more")
+    assert _key(adapter.build_documents) != before
+
+
+def test_another_collections_sources_leave_the_key_alone(world):
+    adapter = _adapter()
+    build_cache.cached(adapter.build_documents)
+    before = _key(adapter.build_documents)
+    (world / "sources" / "beta" / "a.txt").write_text("beta changed")
+    assert _key(adapter.build_documents) == before
+    build_cache.reset_memos()
+    build_cache.cached(adapter.build_documents)
+    assert adapter.CALLS == ["alpha"]
+
+
+def test_the_key_changes_when_the_adapter_changes(world):
+    adapter = _adapter()
+    before = _key(adapter.build_documents)
+    path = world / "fakeingest" / "adapter.py"
+    path.write_text(path.read_text() + "\n# a change\n")
+    assert _key(adapter.build_documents) != before
+
+
+def test_the_key_changes_when_code_the_adapter_imports_changes(world):
+    adapter = _adapter()
+    before = _key(adapter.build_documents)
+    (world / "fakehelper.py").write_text("def shout(s):\n    return s.upper() + '!'\n")
+    assert _key(adapter.build_documents) != before
+
+
+def test_the_key_changes_when_a_data_file_changes(world):
+    adapter = _adapter()
+    before = _key(adapter.build_documents)
+    (world / "table.json").write_text('{"a": 1}')
+    assert _key(adapter.build_documents) != before
+
+
+def test_the_arguments_are_part_of_the_key(world):
+    adapter = _adapter()
+    assert build_cache.cached(adapter.build_documents, "beta") == ["BETA TEXT"]
+    assert build_cache.cached(adapter.build_documents, "alpha") == ["ALPHA TEXT"]
+    assert _key(adapter.build_documents, "beta") != _key(adapter.build_documents, "alpha")
+
+
+def test_a_path_argument_is_keyed_by_its_content(world, tmp_path):
+    adapter = _adapter()
+    fixture = tmp_path / "fixture.xml"
+    fixture.write_text("<a/>")
+    before = _key(adapter.build_documents, str(fixture))
+    fixture.write_text("<b/>")
+    assert _key(adapter.build_documents, str(fixture)) != before
+
+
+def test_the_switch_turns_the_cache_off(world, monkeypatch):
+    monkeypatch.setenv(build_cache.DISABLE_ENV, "1")
+    adapter = _adapter()
+    build_cache.cached(adapter.build_documents)
+    build_cache.cached(adapter.build_documents)
+    assert adapter.CALLS == ["alpha", "alpha"]
+    assert not os.path.exists(os.environ[build_cache.DIR_ENV])
+
+
+def test_another_registry_bypasses_the_cache(world):
+    import registry
+
+    adapter = _adapter()
+    build_cache.cached(adapter.build_documents)
+    previous = registry.activate(registry.WorkRegistry([], [], []))
+    try:
+        build_cache.cached(adapter.build_documents)
+    finally:
+        registry.activate(previous)
+    build_cache.cached(adapter.build_documents)
+    assert adapter.CALLS == ["alpha", "alpha"]
+
+
+def test_a_lambda_cannot_be_keyed(world):
+    with pytest.raises(ValueError):
+        build_cache.cached(lambda: 1)
+
+
+def test_a_corrupt_entry_is_rebuilt(world):
+    adapter = _adapter()
+    build_cache.cached(adapter.build_documents)
+    entries = build_cache.cache_dir() / "entries"
+    for p in entries.glob("*.pickle"):
+        p.write_bytes(b"not a pickle")
+    assert build_cache.cached(adapter.build_documents) == ["ALPHA TEXT"]
+    assert adapter.CALLS == ["alpha", "alpha"]
+
+
+def test_a_build_under_the_editorial_log_runs_afresh(world):
+    from ingest import editorial
+
+    adapter = _adapter()
+    build_cache.cached(adapter.build_documents)
+    with editorial.recording():
+        build_cache.cached(adapter.build_documents)
+    assert adapter.CALLS == ["alpha", "alpha"]

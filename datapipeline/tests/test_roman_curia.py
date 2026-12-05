@@ -9,12 +9,18 @@ from datetime import date
 import pytest
 from bs4 import BeautifulSoup
 
+import build_cache
 import document_facts
 import headings
 import registry
 from ingest import roman_curia as RC
-from ingest.roman_curia import build_documents, cut_notes, tokens
+from ingest.roman_curia import cut_notes, tokens
 from registry.genres import ALL_GENRES, CURIA_GENRES
+
+
+def build_documents():
+    """The Roman Curia build from the real sources, through the build cache."""
+    return build_cache.cached(RC.build_documents)
 
 _SRC = os.path.join(os.path.dirname(os.path.dirname(__file__)), "sources", "roman-curia")
 _vendored = os.path.exists(os.path.join(_SRC, "manifest.json"))

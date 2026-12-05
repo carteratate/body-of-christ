@@ -10,6 +10,7 @@ import pickle
 import pytest
 from filelock import FileLock
 
+import build_cache
 from checks import report
 from checks.source_text import SOURCES
 
@@ -37,11 +38,11 @@ def _once_per_run(tmp_path_factory, name: str, compute):
 
 @pytest.fixture(scope="session")
 def built(tmp_path_factory) -> dict:
-    """Every collection built once through SOURCE_BUILDS, shared by the checks run and
-    the tests that read passages directly."""
+    """Every collection built once through SOURCE_BUILDS (each adapter through the build
+    cache), shared by the checks run and the tests that read passages directly."""
     report.placeholder_credentials()
     return _once_per_run(tmp_path_factory, "built",
-                         lambda: {c: report.SOURCE_BUILDS[c]() for c in report.COLLECTIONS})
+                         lambda: build_cache.source_builds(report.COLLECTIONS))
 
 
 @pytest.fixture(scope="session")
