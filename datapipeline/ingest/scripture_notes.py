@@ -47,12 +47,13 @@ _REFERENCE = re.compile(rf"^\[?{_LEAD}{_BOOK}\s{_CHAPTER_VERSES}{_TAG}"
 # "Cant. 6, 9."); and Hilton's 1901 printing's forms: a whole chapter in Arabic numerals,
 # ending the note or before another book, "St" or "S." without the usual stop, and its
 # own names ("1 Cor. 13.", "St Matt. 5.", "1 St John 4:1.", "S. Matt. 5.", "Jerem. 9.",
-# "Osee 2.", "Cantic. 1.", "Ezec. 33."); and the Pensées' (Harvard Classics, 1910): an Arabic
+# "Osee 2.", "Cantic. 1.", "Ezec. 33."; Newman's Turks' "Isai. xli. 25"); and the
+# Pensées' (Harvard Classics, 1910): an Arabic
 # chapter and verse parted by a stop ("Ps. 119. 36.", "Prov. 26. 4-5.") and a comma after
 # the book ("Matthew, 7:7,"). Read only for the works that ask for them (`vulgate=True`),
 # so no other collection's footnotes change.
 _VULGATE_BOOKS = ("Joan|Psal|Luc|Eccli|Matth|Mach|Zacc|Thren|Thr|Ezech|Jac|Sap|Colos|"
-                  "Jerem|Osee|Ga|Cantic|Ezec")
+                  "Jerem|Osee|Ga|Cantic|Ezec|Isai")
 _V_BOOK = rf"(?:(?:[1-4]|I{{1,3}})\s?)?(?:St\.?\s|S\.\s)?(?:{_VULGATE_BOOKS}|{_BOOKS})\.?"
 # "l. 1, c. 10" is a book and chapter of another work ("Rev. l. 1, c. 10": St Bridget's
 # Revelations, liber 1, caput 10), not chapter fifty ("Psal. l. 19" is).

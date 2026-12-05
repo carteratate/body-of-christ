@@ -64,6 +64,7 @@ def test_the_documents_under_the_collection_key():
                             "Catena Aurea: Gospel of Mark",
                             "Catena Aurea: Gospel of Matthew",
                             "Introduction to the Devout Life",
+                            "Lectures on the History of the Turks in Their Relation to Europe",
                             "Letters of Catherine Benincasa",
                             "Maxims and Counsels of St. Francis de Sales",
                             "Pensées",
@@ -665,6 +666,10 @@ def test_gutenberg_works_keep_their_vulgate_scripture_references_as_footnotes():
     assert scripture_reference("Gal. i, 10; Eph. vi, 5, 6.", vulgate=True) == \
         "Gal. i, 10; Eph. vi, 5, 6."
     assert scripture_reference("Serm. 18, de Sanct.", vulgate=True) is None
+    # The Turks' "Isai." (5.6b), on the edition path only.
+    assert scripture_reference("Isai. xli. 25: Jer. i. 14.", vulgate=True) == \
+        "Isai. xli. 25: Jer. i. 14."
+    assert scripture_reference("Isai. xli. 25.") is None
     glories = [f["text"] for p in _glories().passages for f in p.metadata.get("footnotes") or []]
     assert "Eccli. xxiv. 19." in glories and "Cant. 6, 9." in glories and len(glories) == 87
     # St Bridget's Revelations, cited by book and chapter, is no Apocalypse ("Psal. l." is).
@@ -1578,3 +1583,28 @@ def test_wisdom_parable_is_dated_and_credited_as_hiltons_english():
     assert {a for a, t in lines.items() if t} == {
         "ii.ii", "ii.ii/from-p4", "ii.ii/from-p10", "ii.ii/from-p15"}
     assert lines["ii.ii"] == card_notes.BAKER_ABRIDGEMENT
+# --------------------------------------------------------------------------- The Turks
+
+def _turks():
+    return _built()["Lectures on the History of the Turks in Their Relation to Europe"]
+
+
+def test_turks_are_the_notice_nine_lectures_and_two_notes():
+    doc = _turks()
+    assert (doc.author, doc.year, doc.translation) == ("John Henry Newman", 1854, None)
+    labels = _labels(doc)
+    assert labels[0] == "Prefatory Notice"
+    assert labels[1] == "The Mother Country of the Turks · Lecture I. The Tribes of the North"
+    assert labels[9] == "The Prospects of the Turks · Lecture IX. The Future of the Ottomans"
+    assert labels[10:] == ["Note on Page 109", "Note on Page 124, etc."]
+    first = next(p for p in doc.passages if p.chapter_label == labels[1])
+    assert _heads(first) == [("I.", 1, False), ("THE MOTHER COUNTRY OF THE TURKS.", 1, False),
+                             ("LECTURE 1.", 1, False), ("The Tribes of the North.", 1, True),
+                             ("1.", 2, False)]
+    text = _text(doc)
+    # The volume's other works (Cicero onward) are not read; the tables are left out.
+    assert "MARCUS TULLIUS CICERO" not in text and "OUTLINES OF TURKISH CHRONOLOGY" not in text
+    assert "The Tribes of the North                     1" not in text     # the contents
+    assert sum(p.metadata.get("editor_note_count", 0) for p in doc.passages) == 92
+    notes = [f["text"] for p in doc.passages for f in p.metadata.get("footnotes") or []]
+    assert notes == ["Isai. xli. 25: Jer. i. 14; vi. 1, 22; Joel ii. 20."]

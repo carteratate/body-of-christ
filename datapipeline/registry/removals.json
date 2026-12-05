@@ -80766,6 +80766,25 @@
   "added_on": "2026-12-04"
  },
  {
+  "id": "rm-10643",
+  "scope": "class",
+  "collection": "medieval",
+  "document_id": "5c1570db-b85e-57de-8e9d-27ecf862994a",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Newman's footnotes (Project Gutenberg prints them after each lecture, called by number): his authorities and asides; only their count is kept, as editor_note_count, and their one Scripture reference (Isai. xli. 25 and others) as a footnote.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 92
+  },
+  "judgment": null,
+  "added_by": "5.6b",
+  "added_on": "2026-12-04"
+ },
+ {
   "id": "rm-10617",
   "scope": "class",
   "collection": "medieval",

@@ -563,6 +563,7 @@ WRITTEN_IN_ENGLISH = frozenset({
     "c4fc1ed4-6b5f-58c0-9f28-65666c45084e",   # The Everlasting Man
     "3cb6177d-715c-5c20-ba08-327bd8f9125f",   # St. Francis of Assisi
     "aa025880-d498-584b-9a94-3dcc53266306",   # The Catholic Church and Conversion
+    "5c1570db-b85e-57de-8e9d-27ecf862994a",   # Lectures on the History of the Turks
 })
 
 

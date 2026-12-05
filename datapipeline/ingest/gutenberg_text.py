@@ -82,6 +82,10 @@ class NoteStyle:
     repeated: bool = False
     inline: bool = False
     end: re.Pattern = INDEX
+    # The paragraph where the work read ends, the rest of the book unread: a volume of
+    # several works of which one is built (5.6b's Turks, before Historical Sketches I's
+    # Cicero).
+    stop: str | None = None
 
 
 def _caps_line(text: str) -> bool:
@@ -100,6 +104,8 @@ def split_notes(paras: list[tuple[str, bool]], style: NoteStyle | str | None
         return paras, []
     body: list[tuple[str, bool]] = []
     notes: list[tuple[str, str, int]] = []
+    if style.stop is not None:
+        paras = paras[:[text for text, _ in paras].index(style.stop)]
     texts = [text for text, _ in paras]
     k = 0
     while k < len(paras):
