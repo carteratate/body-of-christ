@@ -1205,7 +1205,7 @@ A fresh key `papal` is proposed rather than reusing `papal-documents`. Reusing i
   - None of the seven authors is in the corpus, and neither is Pseudo-Dionysius (verified 29 Sep). Pseudo-Dionysius is therefore an addition here, not a move; the only work that moves collection in P5 is Boethius (5.1b.3).
   - Vendored Fathers sources are 10 ThML files (`datapipeline/sources/church-fathers/`, for example `apostolic fathers.xml`, `third-century.xml`) plus the vendor list at `scripts/vendor_sources.py:62`.
   - ThML parsing is `datapipeline/ingest/thml_doc.py` (document id from collection, author and title at `:89`, replaced by registry lookup after 2.1).
-  - NPNF volume identifiers on CCEL (confirmed by R6 on 5 Oct 2026, with title pages and sizes in `docs/research/R6-editions.md`; npnf213 also holds Ephraim Syrus and Aphrahat, which this item does not take):
+  - NPNF volume identifiers on CCEL (confirmed by R6 on 5 Oct 2026, with title pages and sizes in `docs/research/R6-editions.md`; npnf213 also holds Ephraim Syrus and Aphrahat, which the first part does not take; Part 2 below does):
     - Basil, npnf208.
     - Cyril of Jerusalem and Gregory Nazianzen, npnf207.
     - Leo the Great and Gregory the Great's *Pastoral Rule* and letters, npnf212.
@@ -1286,7 +1286,7 @@ A fresh key `papal` is proposed rather than reusing `papal-documents`. Reusing i
   - Targeted questions answered from the new sources (Basil *On the Holy Spirit*, Cyril's *Catechetical Lectures* on baptism, Gregory's *Pastoral Rule*, Chrysostom *On the Priesthood*).
 - **Production safety:** Additions behind the publish lock, each PR's documents visible together in one apply. Rollback within the window is 2.2w's `rollback` command, which also points `chunks_live` back; later, a 2.2w apply that retires the PR's documents.
 - **Needs Carter:** Approve each lock-file PR and each 2.2w apply. Decide the Qdrant tier when the storage total reaches 5.2's stop.
-- **Out of scope:** Replacing translations already in the corpus (P1.2 handles council sources; On the Incarnation moved in P1). Other Fathers not named in the plan (for example Bede and John Damascene, both before 750). Propose them later. The exception is the whole works 1.8e left for this item (Carter, 4 Nov 2026): each is added through `_WHOLE_WORK_DIVS` after its rule A to H check, or ruled out.
+- **Out of scope:** Replacing translations already in the corpus (P1.2 handles council sources; On the Incarnation moved in P1). Other Fathers not named in the plan (for example Bede and John Damascene, both before 750). Propose them later. Part 2 (above, Carter, 3 Dec 2026) takes the volumes it names, John Damascene's among them. The exception is the whole works 1.8e left for this item (Carter, 4 Nov 2026): each is added through `_WHOLE_WORK_DIVS` after its rule A to H check, or ruled out.
 
 ### 5.6b. Theologians and spiritual writers from CCEL ThML and Gutenberg text
 
