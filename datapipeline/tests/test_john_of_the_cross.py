@@ -114,9 +114,30 @@ def test_introductions_pairs_and_speakers_in_a_stanza_commentary():
 
 
 def test_a_speaker_is_marked_and_never_ends_a_piece():
-    assert [p for p, _ in J._pieces(["x " * 1700, "The Bride.", "y " * 1700])] == [0, 1]
+    assert [p for p, _ in J._pieces(["x " * 1700, "The Bride.", "y " * 1700], {"The Bride."})] \
+        == [0, 1]
     content = "The Bride.\n\nWhere hast Thou hidden Thyself?"
-    assert J._speaker_marks(content) == [{"at": 0, "end": 10, "level": 3, "role": "heading"}]
+    assert J._head_marks(content, {"The Bride.": 3}) == [
+        {"at": 0, "end": 10, "level": 3, "role": "heading"}]
+
+
+MAXIMS = J.Treatise("w", "scan", "work", "Maxims", 1591, 0, (), maxims=3, sections=2)
+
+
+def test_a_book_of_maxims_opens_a_chapter_per_section_and_counts_its_maxims():
+    chapters = J.chapters(MAXIMS, _text(
+        "SPIRITUAL MAXIMS.\n\nPROLOGUE.\n\nO my God.\n\nI.\n\nIMITATION OF CHRIST.\n\n1. There is",
+        "no progress.\n\nII.\n\nTHE THEOLOGICAL VIRTUES.\n\nFAITH.\n\n2. Faith.\n\n3. Hope.",
+        continues=(2,)))
+    assert [(c.key, c.label, c.paragraphs, c.heads) for c in chapters] == [
+        ("prologue", "Prologue", ["O my God."], {}),
+        ("section-1", "Section I. Imitation of Christ", ["1. There is no progress."], {}),
+        ("section-2", "Section II. The Theological Virtues", ["Faith.", "2. Faith.", "3. Hope."],
+         {"Faith.": 2})]
+    with pytest.raises(ValueError, match="maxim 3 after 1"):
+        J.chapters(MAXIMS, _text("PROLOGUE.\n\nP.\n\nI.\n\nA.\n\n1. A.\n\n3. C."))
+    assert J._maxim_range("1. A.\n\nFaith.\n\n2. B.") == "maxims 1–2"
+    assert J._maxim_range("O Lord.") is None
 
 
 def test_a_stanza_out_of_order_or_a_missing_one_fails():
@@ -301,3 +322,54 @@ def test_the_passage_registry_holds_exactly_the_canticles_anchors(canticle):
         rows = [json.loads(line) for line in f if line.strip()]
     active = {r["anchor"] for r in rows if r["document_id"] == canticle.id and r["status"] == "active"}
     assert active == {p.anchor for p in canticle.passages}
+
+
+# --------------------------------------------------------------------------- the Maxims
+
+MAXIMS_TEXT = J.TREATISES[3]
+needs_maxims = pytest.mark.skipif(
+    not os.path.exists(FROZEN.replace(ASCENT.work, MAXIMS_TEXT.work)), reason="no frozen text")
+
+
+@pytest.fixture(scope="module")
+def maxims():
+    return J.build_document(MAXIMS_TEXT)
+
+
+@needs_maxims
+def test_the_maxims_frozen_text_passed_its_gate():
+    from ocr.fixes import read_text
+    assert read_text(MAXIMS_TEXT.work)["gate"] == "pass"
+
+
+@needs_maxims
+def test_the_maxims_run_one_to_363_through_twelve_sections(maxims):
+    from headings import problems
+    numbers = [int(q.split(".", 1)[0]) for p in maxims.passages for q in p.content.split("\n\n")
+               if re.match(r"\d+\. ", q)]
+    assert numbers == list(range(1, 364))
+    keys = list(dict.fromkeys(p.chapter_key.split("/", 1)[1] for p in maxims.passages))
+    assert keys == ["prologue"] + [f"section-{n}" for n in range(1, 13)]
+    assert maxims.metadata["genre"] == "other"
+    marked = [(p.content[m["at"]:m["end"]], m["level"]) for p in maxims.passages
+              for m in (p.metadata or {}).get("headings") or []]
+    assert ("Fear of God.", 2) in marked and ("Poverty of Spirit.", 2) in marked
+    assert len(marked) == 17      # the sub-heads under sections II, III, IV, VI, IX, X and XI
+    for p in maxims.passages:
+        assert not re.search(r"[*†‡¶|{}¢®©~_+%€]|\b[A-Z]{4,}\b", p.content), p.anchor
+        assert problems(p.content, (p.metadata or {}).get("headings")) == [], p.anchor
+        if p.chapter_key.endswith(("prologue", "section-12")):
+            continue
+        found = re.findall(r"(?m)^(\d+)\. ", p.content)
+        span = f"maxim {found[0]}" if len(found) == 1 else f"maxims {found[0]}–{found[-1]}"
+        assert p.reference.endswith(span), (p.anchor, p.reference)
+
+
+@needs_maxims
+def test_the_passage_registry_holds_exactly_the_maxims_anchors(maxims):
+    import json
+    path = os.path.join(os.path.dirname(FROZEN), "..", "..", "registry", "passages", "medieval.jsonl")
+    with open(path, encoding="utf-8") as f:
+        rows = [json.loads(line) for line in f if line.strip()]
+    active = {r["anchor"] for r in rows if r["document_id"] == maxims.id and r["status"] == "active"}
+    assert active == {p.anchor for p in maxims.passages}
