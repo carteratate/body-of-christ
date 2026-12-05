@@ -21,6 +21,7 @@ import json
 import logging
 import os
 import re
+import unicodedata
 from typing import NamedTuple
 
 from bs4 import BeautifulSoup, Comment, NavigableString, Tag
@@ -154,7 +155,7 @@ _NORM = re.compile(r"^n\.\s?(\d{1,2})\s?[—–]\s*")
 # above it. The same pattern is health_patterns.json's R9 `signature`.
 _INTITULATION = re.compile(r"\bSERVANT OF THE SERVANTS OF GOD\b")
 _FIRST_PAREN_CALLER = re.compile(r"\S\s?\(\d{1,2}\)")
-_POPE_SIGNATURE = re.compile(r"^(?:LEO|PIUS|BENEDICT|GREGORY|CLEMENT|JOHN|PAUL|FRANCIS|IOANNES|PAULUS)(?: [A-Z]+)*(?: PP\.)? [IVXL]+\.?(?: POPE)?$")
+_POPE_SIGNATURE = re.compile(r"^(?:LEO|PIUS|BENEDICT|BENEDICTUS|GREGORY|CLEMENT|JOHN|PAUL|FRANCIS|FRANCISCUS|IOANNES|PAULUS)(?: [A-Z]+)*(?: PP\.)? [IVXL]+\.?(?: POPE)?$")
 # A numbered part's heading in capitals, in those documents.
 _PART_HEADING = re.compile(r"^\d{1,2}\.\s+[A-Z][A-Z ,'’-]+$")
 # Documents whose headings are marked in their passages (#445): 5.4's additions. The rest
@@ -167,6 +168,8 @@ _CLOSING_FROM = {"ubicumque-et-semper": "I order that all that has been establis
 _SITE_CUT = {
     "cum-sancta-mater-ecclesia": re.compile(r"\s*Perform bulk operations\b.*$", re.DOTALL),
     "exsurge-domine": re.compile(r"\s*\{.*$", re.DOTALL),
+    # The page's own source note, under the signature (papal coverage plan, phase 2).
+    "allorche-fummo-chiamati": re.compile(r"\s*\*AAS 7 \(1915\) p\.375-377\.\s*$"),
 }
 # Lines an editor or translator wrote about the document (C-18), never emitted.
 # An editor's lead-in, not the text: "Following is the text of the joint Catholic-Orthodox
@@ -185,6 +188,10 @@ _NUMBER_FIXES = {
     "menti-nostrae": {"63. Still another": 53, "64. Finally, We wish": 54,
                       "126. Ordinarily": 125},
     "pacem-in-terris": {"90. In the first place": 95},
+    "sacra-propediem": {"1. In the next place": 2},
+    # A paragraph whose number, and its opening words, vatican.va lost (papal coverage
+    # plan, phase 2): numbered as the run leaves it, its text as printed.
+    "ad-extremas": {"fitting that Europeans make": 10},
 }
 # Documents whose text is vatican.va's translation in place of papalencyclicals.net's
 # (1.3c): each unit keeps its anchor and ID where it is the same paragraph (aligned by
@@ -461,12 +468,23 @@ def _list_numbers(items: list[_Item]) -> dict[int, int]:
     return out
 
 
+# A misprint that hides what a paragraph is, by document: the printed opening words and
+# the words meant ("T o the eminent Cardinals", Maximam Gravissimamque, whose address the
+# parser then reads as its address; papal coverage plan, phase 2).
+_OPENING_FIXES = {"maximam-gravissimamque": {"T o the eminent Cardinals": "To the eminent Cardinals"}}
+
+
 def _fix_numbers(items: list[_Item], slug: str | None) -> list[_Item]:
     out = []
     for item in items:
+        for printed, meant in _OPENING_FIXES.get(slug, {}).items():
+            if item.text.startswith(printed):
+                text = meant + item.text[len(printed):]
+                item = item._replace(text=text, segment=Segment(item.segment.locator, text))
         for opening, n in _NUMBER_FIXES.get(slug, {}).items():
             if item.text.startswith(opening):
-                text = f"{n}. {item.text[_MISPRINTED_NUMBER.match(item.text).end():]}"
+                printed = _MISPRINTED_NUMBER.match(item.text)
+                text = f"{n}. {item.text[printed.end() if printed else 0:]}"
                 log.info("%s: %r is paragraph %d", slug, opening, n)
                 item = item._replace(text=text, segment=Segment(item.segment.locator, text))
         out.append(item)
@@ -816,6 +834,13 @@ def _unnumbered_tokens(items: list[_Item], slug: str | None = None) -> list[Toke
             toks.append(Token(kind, None, text, [item.segment]))
             continue
         opened = any(t.kind == "text" for t in toks)
+        if n == 0 and _GREETING.search(text) and len(text) <= _IMPLICIT_MIN:
+            # The address that opens the page ("To Cardinal Skrbensky, Archbishop of
+            # Prague …", Quae Ad Nos) is the preamble; it keeps its count, so the text's
+            # anchors stay. One after an earlier paragraph keeps the anchor it was built with.
+            n += 1
+            toks.append(Token("preamble", None, text, [item.segment]))
+            continue
         if slug in _CLOSING_FROM and text.startswith(_CLOSING_FROM[slug]):
             toks.append(Token("section", None, "Conclusion", []))
         # A numbered norm that is a sentence ("I. 1. By divine law all the faithful are
@@ -950,7 +975,8 @@ def _clean(text: str, slug: str, callers: bool = True, parens: bool = True) -> s
 
 
 def _disambiguate_title(title: str, slug: str, year: int) -> str:
-    base_slug = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
+    folded = unicodedata.normalize("NFKD", title).encode("ascii", "ignore").decode()
+    base_slug = re.sub(r"[^a-z0-9]+", "-", folded.lower()).strip("-")
     return title if slug == base_slug else f"{title} ({year})"
 
 
