@@ -323,7 +323,7 @@ def build_papal_page(entry: dict, soup: BeautifulSoup) -> Document:
             "year": entry["year"], "url": entry["url"], "file": entry["file"],
             "genre": "apostolic-letter"}
     return papal_common.document_from_tokens(
-        page, "councils", papal_common.tokens(soup, slug), exact_title=True,
+        page, "councils", papal_common.tokens(soup, slug),
         source_key=_source_key(entry),
         id_parts=("councils", "Second Vatican Council", entry["document"]),
         metadata={"council": "Second Vatican Council",

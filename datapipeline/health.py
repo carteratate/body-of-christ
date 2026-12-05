@@ -335,7 +335,9 @@ def _note_callers(text: str, patterns: list[re.Pattern], skip: list[re.Pattern])
     n = 0
     for pattern in patterns:
         for m in pattern.finditer(text):
-            before = text[max(0, m.start() - 16):m.start() + 1]
+            # Through the caller's punctuation, which a glued match ("n.11 ") opens after a letter.
+            mark = next((i for i, c in enumerate(m.group()) if c in ".,;:!?"), 0)
+            before = text[max(0, m.start() + mark - 16):m.start() + mark + 1]
             if not any(s.search(before) for s in skip):
                 n += 1
     return n
