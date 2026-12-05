@@ -522,11 +522,12 @@ def _cut(w: AthWork, elem, parent_map) -> None:
                 cuts.append((b.get("id")[len(prefix):], "section"))
     order = {b.get("id")[len(prefix):]: k for k, b in enumerate(blocks)}
     cuts = sorted({c[0]: c for c in cuts}.values(), key=lambda c: order[c[0]])
-    # Athanasius's text after a document opens a chapter only when it holds text of his,
-    # not just an editor's note left to cut (De Synodis's close).
+    # Athanasius's text after a document, or a section, opens a chapter only when it holds
+    # text of his, not just an editor's line left to cut (De Synodis's close; a section of
+    # the Defence of Dionysius whose summary a quoted extract follows at once).
     ends = [order[c[0]] for c in cuts[1:]] + [len(blocks)]
     cuts = [c for c, end in zip(cuts, ends)
-            if c[1] != "own" or any(_body(w, b) for b in blocks[order[c[0]]:end])]
+            if isinstance(c[1], Doc) or any(_body(w, b) for b in blocks[order[c[0]]:end])]
     # The first run stays in the div itself; when it holds no text of its own (only head
     # lines), the first cut's chapter starts there instead.
     first_kind: object = "own"
