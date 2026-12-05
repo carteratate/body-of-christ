@@ -472,6 +472,12 @@ Quasten's list of spurious writings (p. 523) reports Holl's proof that *In paral
 
 **Rule H.** Quasten (Spanish II, pp. 496 to 500): the commentary on Galatians, once a series of homilies, at Antioch after those on Corinthians (p. 496); the twenty-four on Ephesians at Antioch (p. 497); the fifteen on Philippians from the Constantinople years, against Baur's Antioch (p. 497); the twelve on Colossians at Constantinople in 399, just after Eutropius's fall (p. 498); the eleven on First and five on Second Thessalonians at Constantinople (p. 499); the eighteen on First and ten on Second Timothy, six on Titus and three on Philemon at Antioch (p. 500). None is doubted. Genuine.
 
+## Addendum (5.6a, 4 Dec 2026): Chrysostom (NPNF1-14)
+
+**Rule A.** Chrysostom's homilies alone; limit 2 passes them.
+
+**Rule H.** Quasten (Spanish II): the eighty-eight homilies on John, shorter and more polemical than those on Matthew, "probablemente hacia el año 391", at Antioch (p. 488); the thirty-four on Hebrews in his last year at Constantinople, 403 to 404, published after his death from the shorthand notes of Constantine, a priest of Antioch (p. 500). Neither is doubted. Genuine.
+
 ## Files
 
 - `datapipeline/registry/rule_a_R1.json`: 216 entries, as described above, and 16 more for Cyprian's correspondents since 3.1 (232).

@@ -3434,13 +3434,13 @@
   "planned_for": null
  },
  {
-  "work": "Chrysostom: Homilies on John and Hebrews (NPNF1-14)",
+  "work": "Homilies on the Epistle to the Hebrews",
   "author": "John Chrysostom",
   "collection": "church-fathers",
   "source_path": "church-fathers/npnf114.xml",
-  "document_id": null,
+  "document_id": "3ca837b4-875b-5298-bbb7-80cae21d530e",
   "edition": "NPNF 1st series vol. 14 (New York: Christian Literature Company, 1890)",
-  "translator": "several (named in the volume)",
+  "translator": "T. Keble; revised by Frederic Gardiner",
   "first_published": 1890,
   "source_url": "https://ccel.org/ccel/s/schaff/npnf114.xml",
   "status": "pd-us-pre-1931",
@@ -3449,7 +3449,25 @@
   "credit_line": "Sourced via CCEL.org",
   "checked_by": null,
   "checked_on": null,
-  "planned_for": "5.6a"
+  "planned_for": null
+ },
+ {
+  "work": "Homilies on the Gospel of Saint John",
+  "author": "John Chrysostom",
+  "collection": "church-fathers",
+  "source_path": "church-fathers/npnf114.xml",
+  "document_id": "38362062-c45e-5626-95ab-912c4a32ef7d",
+  "edition": "NPNF 1st series vol. 14 (New York: Christian Literature Company, 1890)",
+  "translator": "G. T. Stupart; edited by Philip Schaff",
+  "first_published": 1890,
+  "source_url": "https://ccel.org/ccel/s/schaff/npnf114.xml",
+  "status": "pd-us-pre-1931",
+  "rights_holder": null,
+  "renewal_search": null,
+  "credit_line": "Sourced via CCEL.org",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null
  },
  {
   "work": "On the Incarnation of the Word",

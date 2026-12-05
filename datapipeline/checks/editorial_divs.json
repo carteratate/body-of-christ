@@ -3389,5 +3389,26 @@
   "title": "A Commentary on the Acts of the Apostles",
   "item": "5.6a",
   "own_text": true
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf114.xml",
+  "div": "iv.ii",
+  "title": "Preface to the Homilies on the Gospel of St. John.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf114.xml",
+  "div": "v.ii",
+  "title": "Preface.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf114.xml",
+  "div": "v.iii",
+  "title": "Introduction.",
+  "item": "5.6a"
  }
 ]

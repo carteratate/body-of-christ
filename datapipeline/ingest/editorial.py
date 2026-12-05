@@ -66,7 +66,9 @@ AUTHORIAL_CONTENTS = frozenset({
 AUTHORIAL_DIVS = frozenset({("npnf112.xml", "iv.i"),
                             # NPNF1-13: before 2 Thessalonians, 1 Timothy and Philemon.
                             ("npnf113.xml", "iv.vi.i"), ("npnf113.xml", "v.iii.i"),
-                            ("npnf113.xml", "v.vi.i")})
+                            ("npnf113.xml", "v.vi.i"),
+                            # NPNF1-14: before Hebrews.
+                            ("npnf114.xml", "v.iv")})
 # The same research: the Refutation's book summaries are the author's, not "Argument"s.
 # So is the "Argument." line over Chrysostom's opening homily on First Corinthians (NPNF1-12),
 # the title of his own text.
@@ -74,7 +76,8 @@ AUTHORIAL_ARGUMENTS = frozenset({"church-fathers/third-century-2.xml#iii.iii",
                                  "church-fathers/npnf112.xml#iv",
                                  "church-fathers/npnf113.xml#iv.vi",
                                  "church-fathers/npnf113.xml#v.iii",
-                                 "church-fathers/npnf113.xml#v.vi"})
+                                 "church-fathers/npnf113.xml#v.vi",
+                                 "church-fathers/npnf114.xml#v"})
 
 # The works whose chapter titles are a later editor's, by source key: the Banquet, On the
 # Apparel of Women and To His Wife (1.8a); On the Trinity, the Enchiridion, On the

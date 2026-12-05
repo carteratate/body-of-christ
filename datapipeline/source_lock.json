@@ -12,17 +12,6 @@
  },
  {
   "collection": "_incoming",
-  "path": "_incoming/church-fathers/npnf114.xml",
-  "sha256": "b130406978fbceb7bcd0774b0e8b09905f35a020a2300c1baf02f314a2d5a70a",
-  "bytes": 4728349,
-  "url": "https://ccel.org/ccel/s/schaff/npnf114.xml",
-  "acquired": "2026-10-05",
-  "hashed_on": "2026-10-05",
-  "role": "vendored-unregistered",
-  "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
- },
- {
-  "collection": "_incoming",
   "path": "_incoming/church-law/de-aliquibus-mutationibus.html",
   "sha256": "c4b5de0d1e8b45eebc0c0d0832befd6d307bab89ac009c04a44a3ef19e716649",
   "bytes": 37052,
@@ -2863,8 +2852,8 @@
  {
   "collection": "church-fathers",
   "path": "church-fathers/manifest.json",
-  "sha256": "79e86e24ce084526bf6a9e12b67ebb2274a538ebff0d3c0d872a0eb43eb8cfa9",
-  "bytes": 5915,
+  "sha256": "53511362f468251db04c415eca3ef1472200e60c54c014f7861c207bbdbcb906",
+  "bytes": 6215,
   "url": null,
   "acquired": "unknown-before-2026-11-13",
   "hashed_on": "2026-11-29",
@@ -2916,6 +2905,16 @@
   "sha256": "d62c7c82b262c738739090ffaf5473aa5a76dbadf62ebee0dccac8c4a7db4762",
   "bytes": 4441248,
   "url": "https://ccel.org/ccel/s/schaff/npnf113.xml",
+  "acquired": "2026-10-05",
+  "hashed_on": "2026-10-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/npnf114.xml",
+  "sha256": "b130406978fbceb7bcd0774b0e8b09905f35a020a2300c1baf02f314a2d5a70a",
+  "bytes": 4728349,
+  "url": "https://ccel.org/ccel/s/schaff/npnf114.xml",
   "acquired": "2026-10-05",
   "hashed_on": "2026-10-05",
   "role": "adapter-input"
