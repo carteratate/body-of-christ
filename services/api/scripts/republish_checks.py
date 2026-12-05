@@ -722,6 +722,8 @@ VATICAN_II = (
     "88c5b670-accc-5b2a-b936-7b1c205b3ffa", "28f0d5d5-9bf6-531a-862a-0a9ffed7c8ac",
     "29bf3975-5f39-5550-a949-6767cb666695", "13b94869-cf9c-590d-9573-66f1bd6ea457",
     "59eb843d-bbc5-52e0-ac86-0d4cae939b8f",     # In Spiritu Sancto, Paul VI's closing brief
+    "a44c8456-d53b-5aea-b215-4981adcb4c82",     # the Joint Catholic–Orthodox Declaration
+    "2360efd2-a986-5991-a682-e8aa8087ef83",     # the council's closing messages
 )
 
 # 3.1's targets (PR #386), each the documents its removal entries sit on.
@@ -1061,7 +1063,7 @@ CHECKS: list[Check] = [
     SqlCheck(
         id="4.2.vatican-ii-no-note-cards", items="4.2, 1.1",
         proves="Vatican II's footnotes are no longer cards: no searchable passage of the "
-               "17 documents opens with \"Cf.\" or \"See\".",
+               "19 documents opens with \"Cf.\" or \"See\".",
         sql=f"""
             SELECT count(*) AS note_cards FROM chunks c JOIN documents d ON d.id = c.document_id
             WHERE c.document_id = ANY($1::uuid[]) AND {VISIBLE}

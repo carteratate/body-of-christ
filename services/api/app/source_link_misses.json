@@ -119,6 +119,7 @@
   "25bee8d4-de11-51ea-bcfa-773851758feb",
   "25e04ce3-9a74-557d-a70e-7985b581dd0e",
   "270567f0-cb14-52cf-9236-b87c83e64c7b",
+  "2781292c-3445-5be0-8cd9-e14e33c420c7",
   "27847d60-331d-59f7-a385-49ab46d8e016",
   "27fd7694-4899-5ecb-9cb3-0426c57eb655",
   "282487aa-bca0-5d09-877a-eb032dd8b903",
@@ -733,12 +734,14 @@
    "councils/vat2-ad-gentes",
    "councils/vat2-apostolicam-actuositatem",
    "councils/vat2-christus-dominus",
+   "councils/vat2-closing-messages-of-the-council",
    "councils/vat2-dei-verbum",
    "councils/vat2-dignitatis-humanae",
    "councils/vat2-gaudium-et-spes",
    "councils/vat2-gravissimum-educationis",
    "councils/vat2-in-spiritu-sancto-closing-of-the-council",
    "councils/vat2-inter-mirifica",
+   "councils/vat2-joint-catholic-orthodox-declaration",
    "councils/vat2-lumen-gentium",
    "councils/vat2-nostra-aetate",
    "councils/vat2-optatam-totius",
@@ -842,7 +845,8 @@
    "papal-documents/vicesimus-quintus-annus"
   ],
   "counts": {
-   "found": 3
+   "found": 12,
+   "repeated": 1
   },
   "chunk_ids": [
    "003874c0-dd62-541b-a39b-f73025ba3d13",
@@ -921,6 +925,7 @@
    "2400ec18-a5e3-50a1-b226-e01e05f9293d",
    "24ed3f26-ec35-5f18-b23f-763325bd00a9",
    "270567f0-cb14-52cf-9236-b87c83e64c7b",
+   "2781292c-3445-5be0-8cd9-e14e33c420c7",
    "27847d60-331d-59f7-a385-49ab46d8e016",
    "27fd7694-4899-5ecb-9cb3-0426c57eb655",
    "282487aa-bca0-5d09-877a-eb032dd8b903",

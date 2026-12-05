@@ -356,9 +356,32 @@ VATICAN_II = [
     ("Dignitatis Humanae",      "declaration",  1965, "https://www.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_decl_19651207_dignitatis-humanae_en.html"),
     # Paul VI's brief closing the council, the council's last act (papal coverage plan, phase 1).
     ("In Spiritu Sancto (closing of the council)", "brief", 1965, "https://www.vatican.va/content/paul-vi/en/apost_letters/documents/hf_p-vi_apl_19651208_in-spiritu-sancto.html"),
+    # The council's last days (papal coverage plan, phase 1; Carter, 29 Nov 2026): the joint
+    # declaration read in its last public session, and its closing messages of 8 December
+    # 1965, which vatican.va files under Paul VI's speeches, one page each (VATICAN_II_PARTS).
+    ("Joint Catholic–Orthodox Declaration", "joint declaration", 1965, "https://www.vatican.va/content/paul-vi/en/speeches/1965/documents/hf_p-vi_spe_19651207_common-declaration.html"),
+    ("Closing Messages of the Council", "messages", 1965, "https://www.vatican.va/content/paul-vi/en/speeches/1965/documents/hf_p-vi_spe_19651208_epilogo-concilio-padri.html"),
 ]
 # A Vatican II text that is not the council's own decree, by its title: its author.
-VATICAN_II_AUTHORS = {"In Spiritu Sancto (closing of the council)": "Pope Paul VI"}
+VATICAN_II_AUTHORS = {
+    "In Spiritu Sancto (closing of the council)": "Pope Paul VI",
+    "Joint Catholic–Orthodox Declaration": "Pope Paul VI and Patriarch Athenagoras I",
+}
+# A Vatican II text in several pages, by its title: each page's label and URL, in the order
+# they were read; the first is the entry's own page. The closing messages open with Paul
+# VI's address to the council fathers, which introduced them.
+VATICAN_II_PARTS = {
+    "Closing Messages of the Council": [
+        ("To the Council Fathers", "https://www.vatican.va/content/paul-vi/en/speeches/1965/documents/hf_p-vi_spe_19651208_epilogo-concilio-padri.html"),
+        ("To Rulers", "https://www.vatican.va/content/paul-vi/en/speeches/1965/documents/hf_p-vi_spe_19651208_epilogo-concilio-governanti.html"),
+        ("To Men of Thought and Science", "https://www.vatican.va/content/paul-vi/en/speeches/1965/documents/hf_p-vi_spe_19651208_epilogo-concilio-intelletuali.html"),
+        ("To Artists", "https://www.vatican.va/content/paul-vi/en/speeches/1965/documents/hf_p-vi_spe_19651208_epilogo-concilio-artisti.html"),
+        ("To Women", "https://www.vatican.va/content/paul-vi/en/speeches/1965/documents/hf_p-vi_spe_19651208_epilogo-concilio-donne.html"),
+        ("To the Workers", "https://www.vatican.va/content/paul-vi/en/speeches/1965/documents/hf_p-vi_spe_19651208_epilogo-concilio-lavoratori.html"),
+        ("To the Poor, the Sick and the Suffering", "https://www.vatican.va/content/paul-vi/en/speeches/1965/documents/hf_p-vi_spe_19651208_epilogo-concilio-poveri.html"),
+        ("To the Young", "https://www.vatican.va/content/paul-vi/en/speeches/1965/documents/hf_p-vi_spe_19651208_epilogo-concilio-giovani.html"),
+    ],
+}
 
 _CANON_INDEX = "http://www.vatican.va/archive/cod-iuris-canonici/cic_index_en.html"
 _CANON_BASE = "http://www.vatican.va"
@@ -740,6 +763,15 @@ def vendor_roman_curia(force: bool) -> None:
     _write_manifest(d, manifest)
 
 
+def _vatican_ii_pages(title: str, url: str) -> list[tuple[str, str]]:
+    """The files and URLs of a Vatican II text: its own page, then any further parts."""
+    fname = f"vat2-{_slug(title)}.html"
+    if title not in VATICAN_II_PARTS:
+        return [(fname, url)]
+    return [(fname if k == 0 else f"vat2-{_slug(title)}-{_slug(label)}.html", part_url)
+            for k, (label, part_url) in enumerate(VATICAN_II_PARTS[title])]
+
+
 def vendor_councils(force: bool) -> None:
     d = os.path.join(_SOURCES, "councils")
     os.makedirs(d, exist_ok=True)
@@ -758,21 +790,39 @@ def vendor_councils(force: bool) -> None:
             manifest.append({"council": title, "document": title, "year": year,
                              "council_number": n, "group": "ecumenical-1-20",
                              "url": url, "file": fname})
+        # The texts of the council's last days (VATICAN_II_AUTHORS, VATICAN_II_PARTS) come
+        # whole or not at all: every page they need is fetched before any is saved.
+        pages = {}
+        for title, _, _, url in VATICAN_II:
+            if title in VATICAN_II_AUTHORS or title in VATICAN_II_PARTS:
+                for fname, page_url in _vatican_ii_pages(title, url):
+                    if force or not os.path.exists(os.path.join(d, fname)):
+                        pages[fname] = _fetch(client, page_url)
+                        time.sleep(_DELAY)
+        failed = sorted(f for f, data in pages.items() if data is None)
+        if failed:
+            raise SystemExit(f"failed to download {', '.join(failed)}; no manifest written")
+        for fname, data in pages.items():
+            _save(d, fname, data, force)
         for title, doctype, year, url in VATICAN_II:
             fname = f"vat2-{_slug(title)}.html"
-            if not (os.path.exists(os.path.join(d, fname)) and not force):
+            if fname in pages or (os.path.exists(os.path.join(d, fname)) and not force):
+                print(f"  have: {fname}")
+            else:
                 data = _fetch(client, url)
                 if data is None:
                     continue
                 _save(d, fname, data, force)
                 time.sleep(_DELAY)
-            else:
-                print(f"  skip (exists): {fname}")
             entry = {"council": "Second Vatican Council", "document": title,
                      "document_type": doctype, "year": year,
                      "group": "vatican-ii", "url": url, "file": fname}
             if title in VATICAN_II_AUTHORS:
                 entry["author"] = VATICAN_II_AUTHORS[title]
+            if title in VATICAN_II_PARTS:
+                entry["parts"] = [{"label": label, "url": page_url, "file": f}
+                                  for (label, _), (f, page_url)
+                                  in zip(VATICAN_II_PARTS[title], _vatican_ii_pages(title, url))]
             manifest.append(entry)
     _write_manifest(d, manifest)
 
@@ -857,6 +907,8 @@ def _stamp(coll_dir: str, entry: dict) -> dict:
     is vendored a hash is the only thing that could distinguish a faithful download from
     a drifted or truncated one.
     """
+    if entry.get("parts"):      # a text in several pages: each page's own hash
+        entry = {**entry, "parts": [_stamp(coll_dir, p) for p in entry["parts"]]}
     path = os.path.join(coll_dir, entry.get("file", ""))
     if not entry.get("file") or not os.path.exists(path):
         return entry
@@ -898,7 +950,11 @@ def verify_manifest(coll_dir: str, name: str = "manifest.json") -> list[str]:
     if not os.path.exists(path):
         return [f"{name}: missing"]
     problems: list[str] = []
-    for entry in json.load(open(path, encoding="utf-8")):
+    entries = json.load(open(path, encoding="utf-8"))
+    # A text in several pages names its other pages in `parts` (the first is its own).
+    entries = entries + [p for e in entries for p in e.get("parts", [])
+                         if p.get("file") != e.get("file")]
+    for entry in entries:
         fname = entry.get("file")
         if not fname:
             continue
@@ -910,7 +966,7 @@ def verify_manifest(coll_dir: str, name: str = "manifest.json") -> list[str]:
         elif hashlib.sha256(open(fpath, "rb").read()).hexdigest() != entry["sha256"]:
             problems.append(f"{fname}: content differs from the manifest hash")
     on_disk = {f for f in os.listdir(coll_dir) if not f.endswith(".json")}
-    named = {e.get("file") for e in json.load(open(path, encoding="utf-8"))}
+    named = {e.get("file") for e in entries}
     for extra in sorted(on_disk - named):
         problems.append(f"{extra}: on disk, absent from the manifest")
     return problems

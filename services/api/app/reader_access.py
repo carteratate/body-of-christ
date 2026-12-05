@@ -35,6 +35,16 @@ _COLLECTION_SOURCE_URLS = {
 }
 
 
+def part_urls(metadata: dict | None) -> dict[str, str] | None:
+    """A document's `metadata.part_urls`: each part's own page by unit label, the web
+    addresses only."""
+    parts = (metadata or {}).get("part_urls")
+    if not isinstance(parts, dict):
+        return None
+    return {k: v for k, v in parts.items()
+            if isinstance(v, str) and v.startswith(("https://", "http://"))} or None
+
+
 def source_url(collection: str, metadata: dict | None) -> str | None:
     """Where to read a document's full text outside TheoCorpus, or None if unknown."""
     url = (metadata or {}).get("url")
@@ -76,6 +86,9 @@ class DocumentAccess:
     reader_access: ReaderAccess
     source_url: str | None
     source_credit: str | None = None
+    # A text vatican.va prints as several pages (Vatican II's closing messages): each
+    # part's page, by the unit label of its passages.
+    part_urls: dict[str, str] | None = None
 
 
 FULL_ACCESS = DocumentAccess("full", None)
@@ -103,7 +116,8 @@ async def document_access(conn, document_ids) -> dict[str, DocumentAccess]:
             continue
         url = source_url(r["collection"], r["metadata"])
         access[str(r["id"])] = DocumentAccess(
-            "excerpt", url, source_credit(r["collection"], url, r.get("title")))
+            "excerpt", url, source_credit(r["collection"], url, r.get("title")),
+            part_urls(r["metadata"]))
     return access
 
 
@@ -115,11 +129,12 @@ def access_fields(access: dict[str, DocumentAccess], document_id,
     A passage of a document that links to the USCCB's Catechism flipbook links to the
     page where its first paragraph (`unit_label`, "§1127") starts, not the cover. One
     whose document links to its own page on vatican.va links to the passage's opening
-    words there with a text fragment (2.4e, `source_links.py`); pass no content for a
-    passage that shows none."""
+    words there with a text fragment (2.4e, `source_links.py`), on its part's own page
+    for a text in several pages; pass no content for a passage that shows none."""
     a = access.get(str(document_id), FULL_ACCESS)
+    url = (a.part_urls or {}).get(unit_label or "") or a.source_url
     return {"reader_access": a.reader_access,
-            "source_url": passage_source_url(a.source_url, unit_label, chunk_id, content),
+            "source_url": passage_source_url(url, unit_label, chunk_id, content),
             "source_credit": a.source_credit}
 
 
