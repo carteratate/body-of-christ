@@ -728,7 +728,7 @@ async def test_claim_saves_and_confirms_the_complete_guest_preference_draft():
 
     current_user = "00000000-0000-0000-0000-000000000789"
     saved_preferences = {
-        "preferred_translation": "douay-rheims",
+        "preferred_translation": "WEB-C",
         "default_collections": ["bible"],
         "default_quota": 10,
         "last_standard_quota": 3,
@@ -760,11 +760,13 @@ async def test_claim_saves_and_confirms_the_complete_guest_preference_draft():
 
     assert result.preferences is not None
     assert result.preferences.default_quota == 10
+    assert result.preferences.preferred_translation == "WEB-C"
     preference_upsert = conn.fetchrow.await_args
     assert "INSERT INTO user_preferences" in preference_upsert.args[0]
     assert preference_upsert.args[1] == uuid.UUID(current_user)
+    # A guest draft saved before WEB-C names an old label; the account stores WEB-C.
     assert preference_upsert.args[2:] == (
-        "douay-rheims", ["bible"], 10, 3,
+        "WEB-C", ["bible"], 10, 3,
     )
 
 
@@ -803,7 +805,7 @@ def test_claim_public_route_saves_and_confirms_guest_preferences(client):
 
     assert response.status_code == 200
     assert response.json()["preferences"] == {
-        "preferred_translation": "CPDV",
+        "preferred_translation": "WEB-C",  # an old label in the row reads as WEB-C
         "default_collections": ["bible"],
         "default_quota": 10,
         "last_standard_quota": 5,

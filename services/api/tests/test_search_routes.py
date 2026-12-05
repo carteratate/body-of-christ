@@ -1,6 +1,6 @@
 """Tests for search validation, history, restore, and deletion routes."""
 import datetime
-from unittest.mock import AsyncMock, patch
+from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 from fastapi import FastAPI, HTTPException
@@ -10,6 +10,7 @@ from app.deps.auth import get_current_user
 from app.models.auth import AuthUser
 from app.models.search import SearchFilters, SearchRequest
 from app.rag.constants import VALID_COLLECTIONS
+from app.rag.steps.types import RankedChunk
 from app.routes.search import _resolve_search_plan, router
 
 USER_ID = "00000000-0000-0000-0000-000000000001"
@@ -130,6 +131,52 @@ def test_focused_search_normalizes_duplicates_and_reaches_pipeline():
     assert captured["collections"] == ["bible"]
     assert captured["quota"] == 10
     pool.fetchrow.assert_awaited_once()
+
+
+async def _no_explanation(*args, **kwargs):
+    return
+    yield
+
+
+def test_a_search_sent_with_an_old_translation_saves_web_c():
+    result = MagicMock()
+    result.chunks = [RankedChunk(
+        chunk_id="00000000-0000-0000-0000-000000000012", content="Grace abounds.",
+        reference="Romans 5:20", collection="bible",
+        document_id="00000000-0000-0000-0000-000000000013", document_title="Romans",
+        author=None, reranker_score=0.9,
+    )]
+    result.outcome = "success"
+    result.collection_outcomes = {"bible": "results"}
+    result.delivery_outcome = None
+    result.total_cost = 0.0
+    result.context = {}
+    conn = MagicMock()
+    conn.execute = AsyncMock()
+    conn.executemany = AsyncMock()
+    conn.transaction.return_value = AsyncMock(
+        __aenter__=AsyncMock(), __aexit__=AsyncMock(return_value=False))
+    pool = MagicMock()
+    pool.fetchrow = AsyncMock(return_value={"rate_count": 1, "quota_count": 1})
+    pool.acquire.return_value = AsyncMock(
+        __aenter__=AsyncMock(return_value=conn), __aexit__=AsyncMock(return_value=False))
+
+    with patch("app.routes.search.get_pool", return_value=pool), \
+         patch("app.rag.pipeline.get_pool", return_value=pool), \
+         patch("app.rag.pipeline.run_pipeline", AsyncMock(return_value=result)), \
+         patch("app.rag.pipeline.stream_explanation", _no_explanation):
+        response = _client().post("/v1/search", json={
+            "query": "grace",
+            "filters": {"collections": ["bible"], "translation": "CPDV"},
+            "quota": 3,
+        })
+
+    assert response.status_code == 200
+    saved = [call for call in conn.execute.await_args_list
+             if "INSERT INTO searches" in call.args[0]]
+    assert saved, "the search was not saved"
+    filters = next(arg for arg in saved[0].args if isinstance(arg, dict))
+    assert filters["translation"] == "WEB-C"
 
 
 def test_delete_search_returns_204_on_success():
@@ -353,6 +400,44 @@ def test_restore_ignores_outcome_metadata_for_unsaved_collections():
     assert response.status_code == 200
     assert response.json()["outcome"] == "degraded_success"
     assert response.json()["collection_outcomes"] == {"bible": "results"}
+
+
+def test_restore_of_an_old_cpdv_search_works_and_returns_its_filters_as_saved():
+    # Past searches keep the label they were saved with: they are history, and the web
+    # reads an old label as WEB-C when it rebuilds the request.
+    pool = AsyncMock()
+    pool.fetchrow.return_value = {
+        "id": SEARCH_ID,
+        "query": "grace",
+        "filters": {"collections": ["bible"], "translation": "CPDV", "quota": 3,
+                    "outcome": "success", "collection_outcomes": {"bible": "results"}},
+        "result_count": 1,
+    }
+    pool.fetch.return_value = [{
+        "rank": 1,
+        "reranker_score": 0.82,
+        "explanation": None,
+        "chunk_id": "00000000-0000-0000-0000-000000000012",
+        "content": "Grace abounds.",
+        "reference": "Romans 5:20",
+        "position": 1,
+        "anchor": None,
+        "chapter_key": None,
+        "unit_label": None,
+        "collection": "bible",
+        "document_title": "Romans",
+        "author": None,
+        "document_id": "00000000-0000-0000-0000-000000000013",
+    }]
+
+    with patch("app.routes.search.get_pool", return_value=pool):
+        response = _client().get(f"/v1/searches/{SEARCH_ID}/results")
+
+    assert response.status_code == 200
+    body = response.json()
+    assert body["restore_status"] == "complete"
+    assert len(body["results"]) == 1
+    assert body["filters"]["translation"] == "CPDV"
 
 
 def test_restore_keeps_historical_rows_without_outcomes_compatible():

@@ -543,6 +543,9 @@ When Carter answers an entry, the implementer adds a line under it, `Answered <Y
   Answered 2026-11-21: its own papal document (option A), as #422.
 - **RF** [after Phase 4]. Put the retrieval follow-up issues in priority order.
 
+- **5.6b** [Phase 5, before the Catherine of Siena PR's publish]. Found by that PR (3 Dec 2026). Rule E's check flags one run in her Letters: the name in a heading Scudder prints, "LETTERS TO NERI DI LANDOCCIO DEI PAGLIARESI" (Neri di Landoccio dei Pagliaresi, her disciple). Approve it as a name, so it is listed in `checks/language_approved.json`? Recommended answer: approve; it is a person's name, which the 3.3 decision keeps, and the same name stands in the letters' labels. Until you answer, that PR's release report fails on it.
+  Answered 2026-12-04: approve it as a name; it is listed in `checks/language_approved.json`.
+
 ---
 
 ## C. Things only Carter can supply

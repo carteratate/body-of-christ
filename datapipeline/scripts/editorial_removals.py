@@ -55,7 +55,8 @@ COLLECTION = "church-fathers"
 # NPNF2-04, 1.8a's every other.
 NPNF_FILES = frozenset({"city-of-god.xml", "on-the-holy-trinity.xml"})
 ITEM_FILES = {"npnf204.xml": "1.8d", "npnf109.xml": "5.6a",
-              "npnf110.xml": "5.6a",
+              "npnf110.xml": "5.6a", "npnf111.xml": "5.6a",
+              "npnf112.xml": "5.6a",
               "npnf207.xml": "5.6a", "npnf208.xml": "5.6a",
               "npnf210.xml": "5.6a", "npnf212.xml": "5.6a", "npnf213.xml": "5.6a",
               "dionysius-works.xml": "5.6a"}
@@ -440,6 +441,7 @@ def generate(reg: registry.WorkRegistry, documents: list, log: list, live: dict[
     # Lines and brackets cut from passages that stay, and heading counts.
     headings: Counter = Counter()
     heading_text: dict[str, list[tuple[str, str, str]]] = defaultdict(list)
+    order_marks: Counter = Counter()
     for source_key, div, edit in kept_chapters:
         d = by_key.get(source_key)
         removed = [r for r in edit.removed if r.kind != "label"]
@@ -453,6 +455,9 @@ def generate(reg: registry.WorkRegistry, documents: list, log: list, live: dict[
             if r.kind == "heading" and not r4:
                 headings[d.id] += 1
                 heading_text[d.id].append((source_key, f"{div}-{r.block}", r.text))
+                continue
+            if r.kind == "order-mark":
+                order_marks[d.id] += 1
                 continue
             if (source_key, div) in retired_chapters:
                 continue              # its span entries are kept as they stand, below
@@ -478,6 +483,12 @@ def generate(reg: registry.WorkRegistry, documents: list, log: list, live: dict[
                    "number lines and title lines",
             span={"rule": "ingest.editorial.classify_lines (heading)", "count": n})
         entries.append(heading_entries[doc_id])
+    for doc_id, n in sorted(order_marks.items()):
+        entries.append(entry(
+            scope="class", document_id=doc_id,
+            detail="The editor's letters marking the order of the homily's exposition, "
+                   "\"(a)\" to \"(p)\", and his \"(Recapitulation…)\" labels",
+            span={"rule": "ingest.church_fathers._cut_order_marks", "count": n}))
     entries += [json.loads(json.dumps(e)) for e in reg.removals
                 if e.get("added_by") == item and e["collection"] == COLLECTION
                 and (e["document_id"] in held and e["scope"] in ("span", "class")

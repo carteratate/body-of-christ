@@ -1,17 +1,17 @@
 {
  "measured_on": {
-  "apostolic-exhortations": "feat/papal-sweep-1 29ea36c7",
-  "bible": "feat/papal-sweep-1 8ac1f7bf",
-  "canon-law": "feat/papal-sweep-1 8ac1f7bf",
-  "catechism": "feat/papal-sweep-1 8ac1f7bf",
-  "church-fathers": "feat/papal-sweep-1 8ac1f7bf",
-  "church-law": "feat/papal-sweep-1 8ac1f7bf",
-  "councils": "feat/papal-sweep-1 29ea36c7",
-  "encyclicals": "feat/papal-sweep-1 29ea36c7",
-  "medieval": "feat/papal-sweep-1 8ac1f7bf",
-  "papal-documents": "feat/papal-sweep-1 29ea36c7",
-  "roman-curia": "feat/papal-sweep-1 8ac1f7bf",
-  "summa": "feat/papal-sweep-1 8ac1f7bf"
+  "apostolic-exhortations": "feat/papal-sweep-1 d9ac310b",
+  "bible": "feat/papal-sweep-1 d9ac310b",
+  "canon-law": "feat/papal-sweep-1 d9ac310b",
+  "catechism": "feat/papal-sweep-1 d9ac310b",
+  "church-fathers": "feat/papal-sweep-1 d9ac310b",
+  "church-law": "feat/papal-sweep-1 d9ac310b",
+  "councils": "feat/papal-sweep-1 d9ac310b",
+  "encyclicals": "feat/papal-sweep-1 d9ac310b",
+  "medieval": "feat/papal-sweep-1 d9ac310b",
+  "papal-documents": "feat/papal-sweep-1 d9ac310b",
+  "roman-curia": "feat/papal-sweep-1 d9ac310b",
+  "summa": "feat/papal-sweep-1 d9ac310b"
  },
  "files": {
   "apostolic-exhortations/africae-munus.html": {
@@ -774,6 +774,16 @@
    "covered_chars": 2270994,
    "pct": 100.0
   },
+  "church-fathers/npnf111.xml": {
+   "body_chars": 2371669,
+   "covered_chars": 2302065,
+   "pct": 97.07
+  },
+  "church-fathers/npnf112.xml": {
+   "body_chars": 2024208,
+   "covered_chars": 2002679,
+   "pct": 98.94
+  },
   "church-fathers/npnf204.xml": {
    "body_chars": 137123,
    "covered_chars": 137092,
@@ -1472,6 +1482,11 @@
   "medieval/../theologians/pg73661.txt": {
    "body_chars": 87419,
    "covered_chars": 87419,
+   "pct": 100.0
+  },
+  "medieval/../theologians/pg7403.txt": {
+   "body_chars": 438139,
+   "covered_chars": 438139,
    "pct": 100.0
   },
   "medieval/../theologians/pg76305.txt": {
@@ -2292,6 +2307,13 @@
    "source_file": "../theologians/pg52057.txt",
    "body_chars": 133099,
    "covered_chars": 133099,
+   "pct": 100.0
+  },
+  "182b14db-4789-52ba-8e1b-0ed0659ee095": {
+   "collection": "medieval",
+   "source_file": "../theologians/pg7403.txt",
+   "body_chars": 438139,
+   "covered_chars": 438139,
    "pct": 100.0
   },
   "186c865c-bc24-52ad-ad32-65986feca2b5": {
@@ -3547,6 +3569,13 @@
    "covered_chars": 8889,
    "pct": 100.0
   },
+  "73acfdb3-989b-5a1d-bf3a-4e0201c63e98": {
+   "collection": "church-fathers",
+   "source_file": "npnf112.xml",
+   "body_chars": 1318762,
+   "covered_chars": 1298424,
+   "pct": 98.46
+  },
   "73eb7fdd-b401-5a95-a21e-0b0e9ce72188": {
    "collection": "encyclicals",
    "source_file": "hf_l-xiii_enc_01111885_immortale-dei.html",
@@ -3616,6 +3645,13 @@
    "body_chars": 239627,
    "covered_chars": 239555,
    "pct": 99.97
+  },
+  "7c8b8883-d895-53c8-9503-a33f21767746": {
+   "collection": "church-fathers",
+   "source_file": "npnf111.xml",
+   "body_chars": 1047830,
+   "covered_chars": 1009644,
+   "pct": 96.36
   },
   "7d1b2dd5-88c0-50f9-ad3b-d4d65999a6b7": {
    "collection": "bible",
@@ -4071,6 +4107,13 @@
    "body_chars": 108962,
    "covered_chars": 108931,
    "pct": 99.97
+  },
+  "9fcee0c7-2569-5831-9d00-17a8e6683ecf": {
+   "collection": "church-fathers",
+   "source_file": "npnf112.xml",
+   "body_chars": 705446,
+   "covered_chars": 704255,
+   "pct": 99.83
   },
   "a129fd98-8659-56e0-907d-1556f4326af6": {
    "collection": "roman-curia",
@@ -4897,6 +4940,13 @@
    "body_chars": 229655,
    "covered_chars": 229655,
    "pct": 100.0
+  },
+  "e0568c8b-d39f-5f43-9116-03ed1db98c03": {
+   "collection": "church-fathers",
+   "source_file": "npnf111.xml",
+   "body_chars": 1323839,
+   "covered_chars": 1292421,
+   "pct": 97.63
   },
   "e06fa493-19f0-5c1d-be89-ea7cf80a971f": {
    "collection": "encyclicals",
