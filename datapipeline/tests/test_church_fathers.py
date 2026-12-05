@@ -95,8 +95,11 @@ def test_split_passages_have_complete_reader_boundaries():
     # and Leo's and Gregory the Great's five (NPNF2-12 and NPNF2-13); 134 with
     # Pseudo-Dionysius's five; 150 with Chrysostom's sixteen from NPNF1-09; 151 with his
     # homilies on Matthew (NPNF1-10); 153 with those on Acts and Romans (NPNF1-11); 155 with
-    # those on First and Second Corinthians (NPNF1-12).
-    assert len(docs) == 155
+    # those on First and Second Corinthians (NPNF1-12); 165 with the commentary on
+    # Galatians and the homilies on Ephesians to Philemon (NPNF1-13); 167 with those on John
+    # and Hebrews (NPNF1-14); 187 with Athanasius's twenty from NPNF2-04 (two more are
+    # built only to be recorded as left out).
+    assert len(docs) == 187
     for doc in docs:
         groups = defaultdict(list)
         for passage in doc.passages:
@@ -430,9 +433,10 @@ _INCARNATION = "cf235300-e37d-5a7a-a421-f50efff38355"
 
 @pytest.fixture(scope="module")
 def incarnation():
-    docs = build_documents(os.path.join(_SRC, "npnf204.xml"))
-    assert len(docs) == 1, [d.title for d in docs]      # the rest of the volume is 5.6a's
-    return docs[0]
+    # The rest of the volume is 5.6a's (`ingest.npnf204`).
+    [doc] = [d for d in build_documents(os.path.join(_SRC, "npnf204.xml"))
+             if d.id == _INCARNATION]
+    return doc
 
 
 def test_incarnation_is_robertson(incarnation):
@@ -470,7 +474,8 @@ def test_incarnation_removals_recorded():
     from ingest import editorial
     with editorial.recording() as log:
         build_documents(os.path.join(_SRC, "npnf204.xml"))
-    removed = [r for _, _, edit in log if hasattr(edit, "removed") for r in edit.removed]
+    removed = [r for key, _, edit in log if hasattr(edit, "removed")
+               and key.endswith("#vii.ii") for r in edit.removed]
     summaries = [r for r in removed if r.kind == "section-summary"]
     assert len(summaries) == 56
     assert all(r.text.startswith("§") for r in summaries)
@@ -481,16 +486,140 @@ def test_incarnation_removals_recorded():
 
 
 def test_volume_scope_matches_the_adapter():
+    files = set(cf.VOLUME_WORKS) | set(cf.NPNF_WORKS)
     assert source_text.VOLUME_SCOPE == {
-        **{f: tuple(works) for f, works in cf.VOLUME_WORKS.items()},
-        **{f: tuple(w.div for w in works) for f, works in cf.NPNF_WORKS.items()},
-        **{f: (div,) for f, div in cf.REPLACING_WORKS}}
+        f: (*cf.VOLUME_WORKS.get(f, ()), *(w.div for w in cf.NPNF_WORKS.get(f, ())))
+        for f in files} | {f: (div,) for f, div in cf.REPLACING_WORKS}
 
 
-def test_incarnation_coverage_reads_only_its_work():
+def test_npnf204_coverage_reads_only_its_works():
     units = source_text.thml_units(os.path.join(_SRC, "npnf204.xml"))
-    assert units and all(u.unit_id == "vii.ii" or u.unit_id.startswith("vii.ii.")
-                         for u in units)
+    scope = source_text.VOLUME_SCOPE["npnf204.xml"]
+    assert units and all(any(u.unit_id == d or u.unit_id.startswith(d + ".") for d in scope)
+                         for u in units if u.unit_id)
+    # Robertson's prolegomena and introductions are not read.
+    intros = ("v", "vi.i", "xiii.i", "xvi.i", "xxv.iii.i")
+    assert not [u for u in units if any(u.unit_id == i or (u.unit_id or "").startswith(i + ".")
+                                        for i in intros)]
+
+
+# ------------------------------------------------------------------ 5.6a: NPNF2-04
+
+@pytest.fixture(scope="module")
+def athanasius():
+    return {d.metadata["source_key"].split("#")[1]: d
+            for d in build_documents(os.path.join(_SRC, "npnf204.xml"))}
+
+
+def test_npnf204_builds_athanasius_works(athanasius):
+    assert len(athanasius) == 23       # On the Incarnation (1.8d) and 22 of 5.6a's
+    assert athanasius["xxi.ii"].title == "Four Discourses Against the Arians"
+    assert [w.title for w in athanasius["xxi.ii"].works if w.title.startswith("Discourse")] \
+        == ["Discourse I", "Discourse II", "Discourse III", "Discourse IV"]
+    iv = next(w for w in athanasius["xxi.ii"].works if w.title == "Discourse IV")
+    assert iv.author == "Pseudo-Athanasius"
+    assert athanasius["x.ii"].author == "Pseudo-Athanasius"
+    assert {athanasius[k].author for k in ("xxv.ii.ii", "xxv.iii.ii")} == {"Anonymous"}
+
+
+def test_npnf204_sections_are_labelled_by_number(athanasius):
+    labels = list(dict.fromkeys(p.chapter_label for p in athanasius["vi.ii"].passages))
+    assert labels == [f"Section {n}" for n in range(1, 48)]
+    # Defence of His Flight prints "6." over section 16.
+    flight = list(dict.fromkeys(p.chapter_label for p in athanasius["xix.ii"].passages))
+    assert flight == [f"Section {n}" for n in range(1, 28)]
+    # The Defence of Dionysius numbers its sections only in Robertson's summaries.
+    dionysius = list(dict.fromkeys(p.chapter_label for p in athanasius["xv.ii"].passages))
+    assert dionysius[:3] == ["Section 1", "Section 2", "Section 3"]
+    # The Circular opens sections 3 and 6 with no summary, the number in the paragraph.
+    circular = list(dict.fromkeys(p.chapter_label for p in athanasius["xvii.ii"].passages))
+    assert circular == [f"Section {n}" for n in range(1, 24)]
+
+
+def test_npnf204_editors_matter_is_cut(athanasius):
+    text = "\n".join(p.content for d in athanasius.values() for p in d.passages)
+    assert "§1. Introduction:—The purpose of the book" not in text
+    assert "16. Secession of the Easterns at Sardica." not in text
+    assert "Chapter VI.—Authorities in Support of the Council" not in text
+    assert "The ‘list of Sirmian confessions’ published by Newman" not in text
+    assert "For the translation of the text I am indebted" not in text
+    # The captions over Ariminum's letter and decree go to the labels.
+    assert "Copy of an Epistle from the Council to Constantius" not in text
+    synods = list(dict.fromkeys(p.chapter_label for p in athanasius["xxii.ii"].passages))
+    assert "Section 10 · Letter of the Council of Ariminum to Constantius" in synods
+
+
+def test_npnf204_quoted_documents_are_credited(athanasius):
+    defence = athanasius["xiii.ii"]
+    julius = next(w for w in defence.works if w.title == "The Letter of Julius")
+    assert julius.author == "Julius I"
+    passage = next(p for p in defence.passages if p.work_key == julius.work_key)
+    assert passage.content.startswith("Julius to his dearly beloved brethren")
+    # Athanasius's line after it is his own chapter, kept however short.
+    after = next(p for p in defence.passages if p.anchor == "xiii.ii.i.ii/part-p84")
+    assert after.content.startswith("36. Thus wrote the Council of Rome") and after.work_key is None
+    synods = athanasius["xxii.ii"]
+    thalia = next(w for w in synods.works if w.work_key == "xxii.ii.ii/part-p5")
+    assert thalia.author == "Arius"
+    # The Historia Acephala's quoted exposition, condemned by the chronicle.
+    chronicle = athanasius["xxv.ii.ii"]
+    exposition = next(w for w in chronicle.works if w.work_key == "xxv.ii.ii/part-p51")
+    assert exposition.author == "Patricius and Aetius"
+
+
+def test_npnf204_origen_is_cut_from_de_decretis(athanasius):
+    text = " ".join(p.content for p in athanasius["xiv.ii"].passages)
+    assert "If there be an Image of the Invisible God" not in text
+    assert "And again elsewhere he says" not in text
+    assert "See, we are proving that this view" in text
+
+
+def test_npnf204_letters_carry_their_numbers(athanasius):
+    festal = list(dict.fromkeys(p.chapter_label for p in athanasius["xxv.iii.iii"].passages))
+    assert festal[0] == "Letter I · For 329"
+    assert "Letter XXIX · Third fragment" in festal
+    # A letter's fragments are one work.
+    assert [w.title for w in athanasius["xxv.iii.iii"].works].count("Letter XXIX") == 1
+    letters = athanasius["xxv.iii.iv"]
+    jovian = next(w for w in letters.works if w.author == "Jovian")
+    assert jovian.title == "Letter of the Emperor Jovian to Athanasius"
+    own = next(p for p in letters.passages if p.anchor == "xxv.iii.iv.xi/part-p5")
+    assert own.chapter_label == "Letter LVI · To the Emperor Jovian"
+
+
+def test_npnf204_left_out_works_are_not_built(fathers):
+    titles = {d.title for d in fathers}
+    assert "Letter of Eusebius of Caesarea to the People of His Diocese" not in titles
+    assert "Deposition of Arius" not in titles
+    letters = next(d for d in fathers if d.title == "Letters of Athanasius")
+    assert not [p for p in letters.passages if "Lucifer" in p.chapter_label]
+
+
+def test_npnf204_rejected_documents_are_the_ranges(athanasius):
+    """Each quoted document Athanasius refutes (`npnf204.Doc.rejected`) is one range of
+    `registry/rejected_voice_ranges.json`, under the same label, and no other range names
+    the volume's documents."""
+    from ingest import npnf204
+    from registry import rejected_voice as rv
+    ids = {d.id for d in athanasius.values()}
+    ranges = {(r.first_anchor, r.label) for r in rv.load_ranges() if r.document_id in ids}
+    assert ranges == {(chapter, doc.rejected) for chapter, doc in npnf204.PARTS.items()
+                      if doc.rejected}
+
+
+def test_npnf204_quoted_documents_keep_their_own_dates(athanasius):
+    defence = athanasius["xiii.ii"]
+    jerusalem = next(w for w in defence.works if w.title == "Letter of the Council of "
+                                                         "Jerusalem (335)")
+    assert jerusalem.date_display == "335"
+    synods = athanasius["xxii.ii"]
+    assert next(w for w in synods.works if w.title == "Creed of Constantinople").year == 360
+
+
+def test_npnf204_references_are_unique(athanasius):
+    for d in athanasius.values():
+        refs = [p.reference for p in d.passages]
+        assert len(refs) == len(set(refs)), d.title
 
 
 # --------------------------------------------------------------------------- 3.1
@@ -662,7 +791,21 @@ def test_basil_newman_letters_name_both_translators(fathers):
     assert by_anchor["ix.iii/from-p17"] == card_notes.NEWMAN_AND_JACKSON
     assert by_anchor["ix.iii/from-p25"] is None      # Letter 2 after Newman's version ends
     assert by_anchor["ix.iv"] is None                                # Letter 3: Jackson's
-    assert {k for _, k in card_notes.PASSAGE_TRANSLATORS} <= set(by_anchor)
+    assert {k for doc, k in card_notes.PASSAGE_TRANSLATORS if doc == letters.id} \
+        <= set(by_anchor)
+
+
+def test_athanasius_atkinson_letters_name_their_translator(fathers):
+    import card_notes
+    letters = _doc(fathers, "npnf204.xml#xxv.iii.iv")
+    done = card_notes.apply(letters, {"card_translator": "Translated by Archibald Robertson "
+                                                         "(1892)"})
+    by_anchor = {p.anchor: (p.metadata or {}).get("translator") for p in done.passages}
+    assert by_anchor["xxv.iii.iv.vii"] == card_notes.ATKINSON      # Letter LII
+    assert by_anchor["xxv.iii.iv.ix"] == card_notes.ATKINSON       # Letter LIV
+    assert by_anchor["xxv.iii.iv.xiv"] is None                     # Letter LIX: Robertson's
+    assert {k for doc, k in card_notes.PASSAGE_TRANSLATORS if doc == letters.id} \
+        <= set(by_anchor)
 
 
 def test_npnf_registry_lifting_an_exclusion_restores_the_letter(monkeypatch):
@@ -923,6 +1066,74 @@ def test_npnf112_builds_the_homilies_on_corinthians():
     assert "In this city (Acts xix. 16.) also" in text and "(1 Kings xxii. 23.)" in text
     assert "lapse of memory" not in text and "Achan" not in text and "Hom. 49." not in text
     assert unicodedata.normalize("NFC", "(καὶ τὸ [τοῦ])") in unicodedata.normalize("NFC", text)
+
+
+def test_npnf113_builds_galatians_to_philemon():
+    docs = build_documents(os.path.join(_SRC, "npnf113.xml"))
+    assert [(d.title, len(d.works)) for d in docs] == [
+        ("Commentary on the Epistle to the Galatians", 6),
+        ("Homilies on the Epistle to the Ephesians", 25),
+        ("Homilies on the Epistle to the Philippians", 16),
+        ("Homilies on the Epistle to the Colossians", 12),
+        ("Homilies on the First Epistle to the Thessalonians", 11),
+        ("Homilies on the Second Epistle to the Thessalonians", 5),
+        ("Homilies on the First Epistle to Timothy", 19),
+        ("Homilies on the Second Epistle to Timothy", 10),
+        ("Homilies on the Epistle to Titus", 6),
+        ("Homilies on the Epistle to Philemon", 4)]
+    labels = {d.title: list(dict.fromkeys(p.chapter_label for p in d.passages)) for d in docs}
+    # The commentary's chapters; Chrysostom's own arguments and introductory discourse.
+    assert labels["Commentary on the Epistle to the Galatians"][0] == "Chapter I · Verse 1–3"
+    assert labels["Homilies on the Epistle to the Philippians"][0] == "Introductory Discourse"
+    assert labels["Homilies on the Epistle to Philemon"][0] == "Argument"
+    assert labels["Homilies on the Second Epistle to the Thessalonians"][0] == "Homily I · Argument"
+    # Galatians VI opens with the verse it expounds, marked as its epigraph.
+    vi = next(p for p in docs[0].passages if p.chapter_key == "iii.iii.vi")
+    assert vi.content.startswith("“Brethren, even if a man be overtaken")
+    assert vi.metadata["headings"][0]["role"] == "epigraph"
+    text = "\n".join(p.content for d in docs for p in d.passages)
+    # Schaff's Revised Version renderings and the editors' pointers go; the translators'
+    # supplied words, their "(From …)" and the Scripture references stay.
+    for editor in ("R.V.", "[mayest]", "[He who]", "Plat. Phædr", "Ref. to", "See Septuagint",
+                   "Note.—The views of the Fathers on Slavery"):
+        assert editor not in text, editor
+    assert "world [age]" in text and "(From Matt. xxv. 6.)" in text
+    assert "(Isa. lii. 5, LXX. nearly.)" in text and "(1 Sam. x. 21. Septuagint.)" in text
+    assert "(2 Cor. i. 22.)" in text and "(Deut. xxix. 5.)" in text
+    assert "(Philip. iv. 5.)" in text and "(Rom. vii. 23.)" in text and "(Compare" not in text
+    # The spaces lost where footnotes stood are back.
+    assert "years,I went" not in text and "Ephesus,and" not in text
+
+
+def test_npnf114_builds_the_homilies_on_john_and_hebrews():
+    john, hebrews = build_documents(os.path.join(_SRC, "npnf114.xml"))
+    assert (john.title, len(john.works)) == ("Homilies on the Gospel of Saint John", 88)
+    assert (hebrews.title, len(hebrews.works)) == ("Homilies on the Epistle to the Hebrews", 35)
+    labels = list(dict.fromkeys(p.chapter_label for p in john.passages))
+    # His first homily is his preface; Hebrews opens with his argument.
+    assert labels[:2] == ["Homily I · Preface", "Homily II · John i. 1"]
+    assert hebrews.passages[0].chapter_label == "Argument"
+    assert john.passages[0].content.startswith("1. They that are spectators of the heathen")
+    # A reading printed in another class is its homily's epigraph (Homily XXXIV).
+    xxxiv = next(p for p in john.passages if p.chapter_key == "iv.xxxvi")
+    assert xxxiv.content.startswith("“The woman then left her water pot")
+    text = "\n".join(p.content for d in (john, hebrews) for p in d.passages)
+    # The editors' pointers and page references go; the references stay.
+    for editor in ("(See p.", "(Supra", "(Infra", "marg. of E.V.", "(Cf. ", "(cf. "):
+        assert editor not in text, editor
+    assert "(Rom. viii. 21.)" in text and "(Perhaps Jer. xxii. 13.)" in text
+    assert "[the Hebrews]" in text and "[It must be read thus:]" in text
+    # References Chrysostom relies on stay without the editor's pointer; the Septuagint's
+    # numbers lose their brackets, not their place.
+    assert "( 2 Tim. ii. 19; Num. xvi. 5 )" in text and "( Acts xii. 22, 23; i. 18 )" in text
+    xxi = "\n".join(p.content for p in hebrews.passages if p.chapter_key == "v.xxv")
+    for cited in ("( Ps. xc. 10; LXX. lxxxix. 10.)", "LXX. xlviii. 8", "LXX. 6", "LXX. Ps. xciv."):
+        assert cited in xxi, cited
+    assert ";.)" not in xxi
+    # The edition's "Thanks be to God." after the last homily's Amen goes; a chapter-only
+    # reference labels its homily.
+    assert hebrews.passages[-1].content.endswith("Amen.")
+    assert "Homily LXXI · John xiii" in labels
 
 
 def test_chrysostom_titles_label_or_stay_marked(npnf109):

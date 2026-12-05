@@ -122,6 +122,7 @@
     "pope-boniface-viii": 1,
     "pope-leo-x": 1,
     "pope-martin-v": 1,
+    "pope-paul-vi": 2,
     "pope-pius-ix": 1,
     "pope-pius-xii": 1
    },
@@ -135,35 +136,40 @@
     "pope-pius-xii": 1
    },
    "apostolic-letter": {
+    "pope-benedict-xv": 1,
     "pope-clement-xiv": 1,
-    "pope-francis": 2,
+    "pope-francis": 4,
     "pope-gregory-xvi": 1,
-    "pope-john-paul-ii": 8,
+    "pope-john-paul-ii": 10,
+    "pope-leo-xiv": 1,
     "pope-paul-iii": 1,
+    "pope-paul-vi": 2,
     "pope-pius-ix": 1
    },
    "encyclical": {
     "pope-benedict-xiv": 1,
-    "pope-benedict-xv": 1,
+    "pope-benedict-xv": 3,
     "pope-benedict-xvi": 3,
     "pope-clement-xiv": 1,
     "pope-francis": 4,
     "pope-gregory-xvi": 3,
-    "pope-john-paul-ii": 13,
+    "pope-john-paul-ii": 14,
     "pope-john-xxiii": 2,
     "pope-leo-xii": 1,
-    "pope-leo-xiii": 7,
+    "pope-leo-xiii": 20,
     "pope-leo-xiv": 1,
-    "pope-paul-vi": 4,
+    "pope-paul-vi": 5,
     "pope-pius-ix": 18,
     "pope-pius-vii": 1,
     "pope-pius-viii": 1,
-    "pope-pius-x": 1,
-    "pope-pius-xi": 5,
-    "pope-pius-xii": 4
+    "pope-pius-x": 6,
+    "pope-pius-xi": 13,
+    "pope-pius-xii": 13
    },
    "motu-proprio": {
-    "pope-benedict-xvi": 2
+    "pope-benedict-xvi": 2,
+    "pope-john-paul-ii": 1,
+    "pope-paul-vi": 1
    },
    "other": {
     "pope-pius-ix": 1
