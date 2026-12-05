@@ -2571,7 +2571,7 @@
   "passage": "0101",
   "find": "persuasion; ili eiiriflgMa ala^was of the same mind, for she looked on her\n\nAought",
   "replace": "persuasion; the prioress also was of the same mind, for she looked on her as a child, and thought",
-  "why": "p. 72: an ink blot covers the start of the last two lines; 'the prioress also' is legible under it, 'as a child, and' is conjectural (illegible on the scan; fits the space and the Spanish 'le parecía era niña'), 'thought' is legible. The false break before p. 73 is removed."
+  "why": "p. 72: an ink blot covers the start of the last two lines; 'the prioress also' is legible under it, and 'as a child, and' is confirmed by the 1913 edition (Lewis's translation revised by Zimmerman, Internet Archive bookoffoundation00tereuoft, viewed with Carter's approval, 5 Dec 2026), p. 93, whose sentence is the same word for word; 'thought' is legible. The false break before p. 73 is removed."
  },
  {
   "passage": "0101",
@@ -3643,7 +3643,7 @@
   "passage": "0142",
   "find": "her head in\n\nthere think of her sins.\" The sister understood\n\nto* throw herself",
   "replace": "her head in there think of her sins.\" The sister understood to throw herself",
-  "why": "p. 102: two false paragraph breaks inside § 3 and a speck read as '*'. A thumb in the scan hides about two words after 'head in' (before '...nd there') and one or two before '...s to throw'; not restored."
+  "why": "p. 102: two false paragraph breaks inside § 3 and a speck read as '*'. A thumb in the scan hides about two words after 'head in' (before '...nd there') and one or two before '...s to throw'; restored in the fix after this one."
  },
  {
   "passage": "0142",
@@ -3668,6 +3668,12 @@
   "find": "monastery — ^I happen to be speaking of this alone now — ^but in all",
   "replace": "monastery — I happen to be speaking of this alone now — but in all",
   "why": "p. 103: stray '^' marks before 'I' and 'but' (no notes there)."
+ },
+ {
+  "passage": "0142",
+  "find": "Let her put her head in there think of her sins.\" The sister understood to throw",
+  "replace": "Let her put her head in the well, and there think of her sins.\" The sister understood that she was to throw",
+  "why": "p. 102: a thumb in the scan hides 'the well, a' and 'that she wa'; the visible '…nd there' and '…s to throw' fit 'the well, and there' and 'that she was to throw', as the 1913 edition (Lewis's translation revised by Zimmerman, Internet Archive bookoffoundation00tereuoft, viewed with Carter's approval, 5 Dec 2026), p. 133, prints the sentence."
  },
  {
   "passage": "0143",
@@ -8029,7 +8035,7 @@
   "passage": "0278",
   "find": "first monastery JJTmiaSo.*' 'e barefooted Carmelites, and the father Fra le Gratian, whom the late nuncio had made visitor apo- ^^ those of the mitigation: against him and the father ino of S. Benedict",
   "replace": "first monastery of the barefooted Carmelites, and the father Fra Jerome Gratian, whom the late nuncio had made visitor apostolic of those of the mitigation: against him and the father Mariano of S. Benedict",
-  "why": "p. 207: margin note 'Severities of the nuncio' garbled in; the line starts are hidden in the scan by a pasted library slip: restored as 'of th[e]', '[Jerom]e', 'apo[stolic]', '[Mari]ano' (the hidden width fits 'Mari', not 'Fra Mari')."
+  "why": "p. 207: margin note 'Severities of the nuncio' garbled in; the line starts are hidden in the scan by a pasted library slip: restored as 'of th[e]', '[Jerom]e', 'apo[stolic]', '[Mari]ano' (the hidden width fits 'Mari', not 'Fra Mari'); confirmed by the 1913 edition (Lewis's translation revised by Zimmerman, Internet Archive bookoffoundation00tereuoft, viewed with Carter's approval, 5 Dec 2026), p. 270, which prints 'of the', 'Jerome', 'apostolic' and 'Mariano' there."
  },
  {
   "passage": "0279",
@@ -10760,7 +10766,7 @@
   "passage": "0387",
   "find": "the nuns will The Saint^s never be in want, because our Lord, who sends suc-\n\ncour to monasteries dependent on alms, will raise up lie to do as much for this house, or will find means to",
   "replace": "the nuns will never be in want, because our Lord, who sends succour to monasteries dependent on alms, will raise up people to do as much for this house, or will find means to maintain",
-  "why": "p. 282: side-note debris (\"The Saint's confidence\"), a word broken across a false paragraph break, 'lie' for 'people'; the last line's first word is under an ink blot in the scan: 'maintain' is conjectured from the visible final letter and the sense (Spanish 'con que se sustente')."
+  "why": "p. 282: side-note debris (\"The Saint's confidence\"), a word broken across a false paragraph break, 'lie' for 'people'; the last line's first word is under an ink blot in the scan: 'maintain', which fits the visible final letter, is confirmed by the 1913 edition (Lewis's translation revised by Zimmerman, Internet Archive bookoffoundation00tereuoft, viewed with Carter's approval, 5 Dec 2026), p. 365 ('will find means to maintain it')."
  },
  {
   "passage": "0388",
