@@ -107,6 +107,11 @@ PASSAGE_NOTES: dict[str, Note | None] = {
         ANASTASIUS,
     "From Hefele's account of the session, in W. R. Clark's translation (1896).": HEFELE,
     "Translated from another recension of this canon.": RECENSION,
+    # 5.6a part 2: De Decretis 27 (Carter, 3 Dec 2026).
+    "Athanasius here quotes two passages of Origen, left out because the Church condemned "
+    "Origen by name.": caution(
+        "incomplete", "Two passages of Origen quoted here are left out: the Church "
+                      "condemned Origen by name."),
     # The rejected-voice label says "condemned"; the sentence's absence is the caution,
     # and the caution names the bull that states the council's verdict (5.9).
     "Articles the council condemned, not its teaching. Its sentence is not available on "
@@ -334,6 +339,25 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
                                   "the other letters belong to."),),
     "A later addition to Basil's letter to Ambrose.": (
         caution("authorship", "A later addition to Basil's letter to Ambrose."),),
+    # 5.6a part 2: NPNF2-04 (the header names Pseudo-Athanasius or Anonymous).
+    "Not by Athanasius. Schwartz proposed Eustathius of Antioch; Scheidweiler, Marcellus "
+    "of Ancyra.": (caution("authorship", "Schwartz proposed Eustathius of Antioch as the "
+                                         "author; Scheidweiler, Marcellus of Ancyra."),),
+    "Not by Athanasius: unlike the first three in content, style and aim, it is written "
+    "against Marcellus of Ancyra's followers; its author is unknown.": (caution(
+        "authorship", "Unlike the first three Discourses in content, style and aim, it is "
+                      "written against Marcellus of Ancyra's followers; its author is "
+                      "unknown."),),
+    "Known only in Latin; Hefele doubts it, Schwartz and others hold it genuine.": (caution(
+        "authorship", "Known only in Latin; Hefele doubts it, Schwartz and others hold it "
+                      "genuine."),),
+    "A fourth-century chronicle of Alexandria, partly preserved in a Latin translation.": (
+        overview("A fourth-century chronicle of Alexandria, partly preserved in a Latin "
+                 "translation."),),
+    "The introduction to the Syriac collection of the Festal Letters, giving the date and "
+    "events of each year.": (overview("The introduction to the Syriac collection of the "
+                                      "Festal Letters, giving the date and events of each "
+                                      "year."),),
     "Not by Basil. The Second Council of Nicaea (787) quoted it as his.": (
         caution("authority", "The Second Council of Nicaea (787) quoted it as Basil's."),),
     # 3.2's fragment collections: how the text survives, on the record line.
