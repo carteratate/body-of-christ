@@ -46,14 +46,25 @@ def book_text(raw: str) -> str:
 # A line's number in the right margin ("… my brow,                10"), after its text.
 LINE_NUMBER = re.compile(r"(?<=\S)\s{2,}\d+$")
 VERSE_INDENT = "    "
+_HYPHEN_END = re.compile(r"[^\W\d_]-$")
+
+
+def _joined(block: str) -> str:
+    """A paragraph's wrapped lines as one line (`paragraphs`)."""
+    out = ""
+    for line in (line.strip() for line in block.splitlines()):
+        if line:
+            out += ("" if not out or _HYPHEN_END.search(out) else " ") + line
+    return out
 
 
 def paragraphs(text: str, verse: bool = False) -> list[tuple[str, bool]]:
-    """The text's paragraphs, each on one line (its wrapped lines joined by a space),
-    italic marks and illustrations' captions out, each with whether it was set in
-    italics throughout. With `verse` (a poem: 5.6b's Dream of Gerontius), the line
-    numbers printed in the margin go, and a block whose every line is indented is verse:
-    its lines are kept, joined by a line break."""
+    """The text's paragraphs, each on one line (its wrapped lines joined by a space, or
+    with none after a line that ends in a word's hyphen: a transcriber wraps a compound
+    there, "self-" over "knowledge"), italic marks and illustrations' captions out, each
+    with whether it was set in italics throughout. With `verse` (a poem: 5.6b's Dream of
+    Gerontius), the line numbers printed in the margin go, and a block whose every line is
+    indented is verse: its lines are kept, joined by a line break."""
     out = []
     for block in re.split(r"\n[ \t]*\n", text):
         lines = [line for line in block.splitlines() if line.strip()]
@@ -63,7 +74,7 @@ def paragraphs(text: str, verse: bool = False) -> list[tuple[str, bool]]:
             para = "\n".join(line.strip() for line in lines)
             out.append((ITALIC.sub(r"\1", para), False))
             continue
-        para = " ".join(line.strip() for line in lines)
+        para = _joined("\n".join(lines))
         if not para or ILLUSTRATION.match(para):
             continue
         out.append((ITALIC.sub(r"\1", para), bool(ALL_ITALIC.match(para))))
@@ -83,6 +94,10 @@ class NoteStyle:
     repeated: bool = False
     inline: bool = False
     end: re.Pattern = INDEX
+    # The paragraph where the work read ends, the rest of the book unread: a volume of
+    # several works of which one is built (5.6b's Turks, before Historical Sketches I's
+    # Cicero).
+    stop: str | None = None
 
 
 def _caps_line(text: str) -> bool:
@@ -101,6 +116,8 @@ def split_notes(paras: list[tuple[str, bool]], style: NoteStyle | str | None
         return paras, []
     body: list[tuple[str, bool]] = []
     notes: list[tuple[str, str, int]] = []
+    if style.stop is not None:
+        paras = paras[:[text for text, _ in paras].index(style.stop)]
     texts = [text for text, _ in paras]
     k = 0
     while k < len(paras):

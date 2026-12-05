@@ -59,8 +59,13 @@ ITEM = "5.6a"
 # NPNF1-09's PR allocates only from its own range, 300 of Chrysostom's for each of his six
 # volumes (rm-14001 to rm-14299), so it never continues the blocks above; at merge it
 # joins them. NPNF1-10's PR, stacked on NPNF1-09's, allocates from rm-14301 to rm-14599;
-# NPNF1-11's, stacked on NPNF1-10's, from rm-14601 to rm-14899.
-IDS = ((14601, 14899),)
+# NPNF1-11's, stacked on NPNF1-10's, from rm-14601 to rm-14899; NPNF1-12's, stacked on
+# NPNF1-11's, from rm-14901 to rm-15199; NPNF1-13's, stacked on NPNF1-12's, from rm-15201
+# to rm-15499; NPNF1-14's, stacked on NPNF1-13's, from rm-15501 to rm-15800.
+# 5.6a's second part (Athanasius, Ephrem and Aphrahat, Jerome, Hilary, John Damascene,
+# Gregory of Nyssa, Cassian, Vincent of Lérins) takes rm-17001 to rm-17999 (Carter, 3 Dec
+# 2026), each volume its own range: NPNF2-04 rm-17001 to rm-17399.
+IDS = ((17001, 17399),)
 COLLECTION = "church-fathers"
 NOTE_RULE = "common._p_text_without_notes"
 NOTE_DETAIL = ("Translator and editor footnotes (ThML <note>) printed inline in the passages; "
@@ -88,6 +93,21 @@ R1_LEO_GREGORY = R1_ADDENDUM.replace("(Basil)", "(Leo and Gregory the Great)")
 R1_CHRYSOSTOM = R1_ADDENDUM.replace("(Basil)", "(Chrysostom, NPNF1-09)")
 R1_CHRYSOSTOM_110 = R1_ADDENDUM.replace("(Basil)", "(Chrysostom, NPNF1-10)")
 R1_CHRYSOSTOM_111 = R1_ADDENDUM.replace("(Basil)", "(Chrysostom, NPNF1-11)")
+R1_CHRYSOSTOM_112 = R1_ADDENDUM.replace("(Basil)", "(Chrysostom, NPNF1-12)")
+R1_CHRYSOSTOM_113 = R1_ADDENDUM.replace("(Basil)", "(Chrysostom, NPNF1-13)")
+R1_CHRYSOSTOM_114 = R1_ADDENDUM.replace("(Basil)", "(Chrysostom, NPNF1-14)")
+R1_ATHANASIUS = R1_ADDENDUM.replace("(Basil)", "(Athanasius, NPNF2-04)")
+T_LUCIFERIAN = ("Removed because this letter is a forgery by a follower of Lucifer of "
+                "Cagliari's schism, who was not in communion with the Church when he wrote "
+                "it.")
+T_EUSEBIUS = ("Removed because the Second Council of Nicaea judged its author, Eusebius of "
+              "Caesarea, a patron of the heresy of Arius.")
+T_DEPOSITION = ("Removed because TheoCorpus gives this letter of Alexander of Alexandria in "
+                "its Ante-Nicene Fathers translation.")
+NICAEA_II = {"issuer": "Second Council of Nicaea", "date": "0787-10-06",
+             "act": "Session VI, refuting the iconoclast definition: Eusebius 'noted "
+                    "throughout the whole Catholic Church as a patron of the heresy of Arius'",
+             "citation": "Mendham, The Seventh General Council (1850), p. 346"}
 # The letters 5.6a takes out, by div: (reason, detail, tombstone, Church act).
 EXCLUDED = {
     # NPNF1-09: Chrysostom is a Doctor, and the one other writer, Pope Innocent I, wrote
@@ -97,6 +117,12 @@ EXCLUDED = {
     "npnf110.xml": {},
     # NPNF1-11: Chrysostom's homilies on Acts and Romans alone.
     "npnf111.xml": {},
+    # NPNF1-12: Chrysostom's homilies on First and Second Corinthians alone.
+    "npnf112.xml": {},
+    # NPNF1-13: Chrysostom's commentary on Galatians and homilies on Ephesians to Philemon.
+    "npnf113.xml": {},
+    # NPNF1-14: Chrysostom's homilies on John and Hebrews.
+    "npnf114.xml": {},
     # NPNF2-07: Cyril and Gregory of Nazianzus are Doctors, and the volume prints no
     # letter by another writer.
     "npnf207.xml": {},
@@ -140,6 +166,34 @@ EXCLUDED = {
                       T_EUTYCHES, CONSTANTINOPLE_II),
     },
     "npnf213.xml": {},
+    # NPNF2-04: the two letters to Lucifer of Cagliari, which Saltet showed to be a
+    # Luciferian's forgeries (Carter, 4 Dec 2026).
+    "npnf204.xml": {
+        div: ("rule-a", "Rule A: a forgery in Athanasius's name by a Luciferian, a member of "
+                        "Lucifer of Cagliari's schism, which the testimony of the Fathers "
+                        "(Jerome, Dialogue against the Luciferians) places outside the "
+                        "Church, so not in communion when he wrote it "
+                        f"(Saltet, in {QUASTEN}, pp. 69-70; Carter, 4 Dec 2026; "
+                        f"{R1_ATHANASIUS}).",
+              T_LUCIFERIAN, None)
+        for div in ("xxv.iii.iv.v", "xxv.iii.iv.vi")},
+}
+# Whole documents 5.6a builds only to record them as left out, by source key: (reason,
+# detail, tombstone, Church act).
+EXCLUDED_DOCUMENTS = {
+    "church-fathers/npnf204.xml#ix.ii": (
+        "rule-a", "Rule A: Eusebius of Caesarea's letter to his church on the Council of "
+                  "Nicaea. The Second Council of Nicaea calls him a patron of Arius's heresy, "
+                  "as for his quotations in the Catena Aurea (rm-10625); left out by Carter's "
+                  f"decision of 3 Dec 2026 ({R1_ATHANASIUS}).",
+        T_EUSEBIUS, NICAEA_II),
+    "church-fathers/npnf204.xml#viii.ii": (
+        "duplicate", "Alexander of Alexandria's encyclical deposing Arius, with his letter to "
+                     "the clergy of Alexandria and the Mareotis: the corpus gives both in "
+                     "Hawkins's translation (ANF vol. 6, document Epistles on the Arian Heresy "
+                     "and the Deposition of Arius); this copy in Robertson's is left out "
+                     "(Carter, 4 Dec 2026).",
+        T_DEPOSITION, None),
 }
 
 # Each document's rule A record (works.json `rule_a`), by works.json work_id. Basil is a
@@ -174,7 +228,48 @@ _DIONYSIUS_RULE_A = {"applies": False, "communion_start": None, "communion_end":
                                        f"(Decision log, Unknown authors; {R1_DIONYSIUS})."}
 _NPNF109_WORKS = ("iv", "v", "vi", "vii", "viii", "ix", "x", "xi", "xii", "xiii", "xiv",
                   "xv", "xvi", "xvii", "xviii", "xix")
+_NPNF204_ATHANASIUS = ("vi.ii", "xi.ii", "xii.ii", "xiii.ii", "xiv.ii", "xv.ii", "xvi.ii",
+                       "xvii.ii", "xviii.ii", "xix.ii", "xx.ii", "xxi.ii", "xxii.ii",
+                       "xxiii.ii", "xxiv.ii", "xxv.iii.iii", "xxv.iii.iv")
+_PRESUMED = {"applies": False, "communion_start": None, "communion_end": None,
+             "work_date": None, "chronology_source": None, "church_acts": [],
+             "decision": "include"}
 RULE_A = {
+    **{f"church-fathers/npnf204/{div}": {
+        **_DOCTOR_RULE_A,
+        "decision_basis": "Athanasius is a Doctor of the Church: limit 2 passes his works "
+                          "whatever their date. The documents by others his works quote are "
+                          "credited to their writers; those rule A leaves out stay only where "
+                          "he quotes them to refute them, marked as rejected, and a quotation "
+                          "made in his support is cut (Carter, 3 Dec 2026)"
+                          + (". The two letters to Lucifer, a Luciferian's forgeries, have "
+                             "removal entries" if div == "xxv.iii.iv" else "")
+                          + f" ({R1_ATHANASIUS})."}
+       for div in _NPNF204_ATHANASIUS},
+    "church-fathers/npnf204/x.ii": {
+        **_PRESUMED,
+        "decision_basis": "Not Athanasius's; its writer is unknown (Schwartz proposed "
+                          "Eustathius of Antioch, Scheidweiler Marcellus of Ancyra) and is "
+                          "presumed in communion (Decision log, Unknown authors; "
+                          f"{QUASTEN}, p. 34; {R1_ATHANASIUS})."},
+    **{f"church-fathers/npnf204/{div}": {
+        **_PRESUMED,
+        "decision_basis": "An anonymous Alexandrian record, presumed in communion (Decision "
+                          f"log, Unknown authors; {QUASTEN}, p. 25; {R1_ATHANASIUS})."}
+       for div in ("xxv.ii.ii", "xxv.iii.ii")},
+    "church-fathers/npnf204/ix.ii": {
+        "applies": True, "communion_start": None, "communion_end": None,
+        "work_date": "0325-01-01", "chronology_source": None, "church_acts": [],
+        "decision": "exclude",
+        "decision_basis": "Eusebius of Caesarea, whom the Second Council of Nicaea (Session "
+                          "VI, 787) calls a patron of Arius's heresy, without an anathema; "
+                          "left out as his Catena quotations are "
+                          f"(Carter, 3 Dec 2026; {R1_ATHANASIUS})."},
+    "church-fathers/npnf204/viii.ii": {
+        **_PRESUMED,
+        "decision_basis": "Alexander of Alexandria, in communion; this copy is left out as a "
+                          "duplicate of the ANF translation the corpus gives (Carter, 4 Dec "
+                          "2026)."},
     **{f"church-fathers/npnf109/{div}": {
         **_DOCTOR_RULE_A,
         "decision_basis": "John Chrysostom is a Doctor of the Church: limit 2 passes his "
@@ -192,6 +287,21 @@ RULE_A = {
         "decision_basis": "John Chrysostom is a Doctor of the Church: limit 2 passes his "
                           f"works whatever their date ({R1_CHRYSOSTOM_111})."}
        for div in ("vi", "vii")},
+    **{f"church-fathers/npnf112/{div}": {
+        **_DOCTOR_RULE_A,
+        "decision_basis": "John Chrysostom is a Doctor of the Church: limit 2 passes his "
+                          f"works whatever their date ({R1_CHRYSOSTOM_112})."}
+       for div in ("iv", "v")},
+    **{f"church-fathers/npnf113/{div}": {
+        **_DOCTOR_RULE_A,
+        "decision_basis": "John Chrysostom is a Doctor of the Church: limit 2 passes his "
+                          f"works whatever their date ({R1_CHRYSOSTOM_113})."}
+       for div in ('iii.iii', 'iii.iv', 'iv.iii', 'iv.iv', 'iv.v', 'iv.vi', 'v.iii', 'v.iv', 'v.v', 'v.vi')},
+    **{f"church-fathers/npnf114/{div}": {
+        **_DOCTOR_RULE_A,
+        "decision_basis": "John Chrysostom is a Doctor of the Church: limit 2 passes his "
+                          f"works whatever their date ({R1_CHRYSOSTOM_114})."}
+       for div in ("iv", "v")},
     **{f"church-fathers/npnf210/{div}": _DOCTOR_210
        for div in ("iv.i", "iv.ii", "iv.iii", "iv.iv", "iv.v", "iv.vi", "iv.vii", "iv.viii",
                    "v")},
@@ -237,6 +347,27 @@ RULE_A = {
 # it). Read from the notes `ingest.editorial.judgments` flags; the rest of what it flags is
 # not about authorship (a doubtful plant, a doubtful identification of a man).
 JUDGMENTS = {
+    # NPNF2-04: Robertson's introductions, which the build does not read, judge three works.
+    "church-fathers/npnf204/x.ii": [
+        ("x.i-p3", "The date of this highly interesting document is quite uncertain, but "
+                   "there is every ground for placing it earlier than the explicitly "
+                   "anti-Arian treatises.", "genuine", True),
+        ("x.i-p5", "Dr. Swainson expresses doubts as to the Athanasian authorship of the "
+                   "Ecthesis, but without any cogent reason.", "genuine", True),
+    ],
+    "church-fathers/npnf204/xvi.ii": [
+        ("xvi.i-p4", "As it is, the question being still in dispute, although the balance of "
+                     "qualified opinion is on the side of the Athanasian authorship, it is "
+                     "well that the reader should have the work before him and judge for "
+                     "himself.", "genuine", False),
+    ],
+    "church-fathers/npnf204/xxi.ii": [
+        ("xxi.ii.v-p5", "The fourth Discourse, as has been already observed (p. 304), stands "
+                        "on a footing of its own.", "dubious", False),
+        ("xxi.ii.v-p8", "Its date and composition may be left an open question; but its "
+                        "purpose as an appendix to Orat. i.–iii., is we think open to little "
+                        "doubt (supr. p. 304).", "dubious", False),
+    ],
     "church-fathers/npnf210/iv.v": [
         ("iv.v.i-p4", "Some writers in and since the sixteenth century have endeavoured to "
                       "prove that this treatise has been falsely attributed to St. Ambrose, "
@@ -421,7 +552,9 @@ def build(reg: registry.WorkRegistry):
     try:
         with editorial.recording() as log:
             documents = [d for f in church_fathers.NPNF_WORKS for d in
-                         church_fathers.build_documents(os.path.join(church_fathers._SRC_DIR, f))]
+                         church_fathers.build_documents(os.path.join(church_fathers._SRC_DIR, f))
+                         # NPNF2-04's On the Incarnation is 1.8d's (`VOLUME_WORKS`).
+                         if not church_fathers.is_volume_work(d)]
     finally:
         registry.activate(previous)
     return documents, log
@@ -444,6 +577,13 @@ def rule_a_entries(reg: registry.WorkRegistry, documents, today: str) -> list[di
     missing = {div for f in EXCLUDED.values() for div in f} - built
     if missing:
         raise ValueError(f"rule A names letters the build lacks: {sorted(missing)}")
+    keys = {d.metadata["source_key"]: d for d in documents}
+    for key, (reason, detail, tombstone, act) in EXCLUDED_DOCUMENTS.items():
+        if key not in keys:
+            raise ValueError(f"no document built for {key}")
+        out.append(_entry(scope="document", document_id=keys[key].id, reason=reason,
+                          detail=detail, tombstone=tombstone, church_act=act,
+                          added_on=today))
     return out
 
 
@@ -495,6 +635,11 @@ def plan(reg: registry.WorkRegistry, today: str):
     entries, found, more = er.generate(base, documents, log, {}, today, item=ITEM)
     problems += more
     for e in entries:
+        if e["detail"] == er.DETAIL["rule-a-quotation"]:
+            # Origen's two passages in De Decretis 27 (NPNF2-04): condemned by name at the
+            # Second Council of Constantinople, anathema 11, the act 3.1 cites for him.
+            e["reason"] = "rule-a"
+            e["church_act"] = CONSTANTINOPLE_II
         if e["detail"] == er.DETAIL["not-english"]:
             # By hash only, as 3.3's rule-E entries are: no excerpt of the text cut.
             e["reason"] = "translation-in-preparation"
@@ -503,6 +648,10 @@ def plan(reg: registry.WorkRegistry, today: str):
     entries = ([e for e in entries if not (e["scope"] == "class" and
                                            (e.get("span") or {}).get("rule") == NOTE_RULE)]
                + rule_a_entries(base, documents, today) + note_entries(documents, today))
+    # A document left out whole (`EXCLUDED_DOCUMENTS`) has its `document` entry alone: no
+    # count of the head lines or notes of text that is never published.
+    left_out = {d.id for d in documents if d.metadata["source_key"] in EXCLUDED_DOCUMENTS}
+    entries = [e for e in entries if e["document_id"] not in left_out or e["scope"] == "document"]
     base = registry.WorkRegistry(base.works, base.passages, base.redirects,
                                  [e for e in base.removals if e["id"] not in RETIRED_IDS],
                                  base.kept_text, held_texts=base.held_texts)
@@ -561,7 +710,39 @@ TRANSLATORS = {"npnf110.xml#iii": "George Prevost; revised by M. B. Riddle",
                "npnf111.xml#vi": "J. Walker, J. Sheppard and H. Browne; revised by George B. "
                                  "Stevens",
                "npnf111.xml#vii": "J. B. Morris and W. H. Simcox; revised by George B. "
-                                  "Stevens"}
+                                  "Stevens",
+               "npnf112.xml#iv": "H. K. Cornish and J. Medley; revised by Talbot W. Chambers",
+               "npnf112.xml#v": "J. Ashworth; revised by Talbot W. Chambers",
+               "npnf113.xml#iii.iii": "an anonymous Oxford translator; revised by Gross Alexander",
+               "npnf113.xml#iii.iv": "W. J. Copeland; revised by Gross Alexander",
+               "npnf113.xml#iv.iii": "W. C. Cotton; revised by John A. Broadus",
+               "npnf113.xml#iv.iv": "J. Ashworth; revised by John A. Broadus",
+               "npnf113.xml#iv.v": "James Tweed; revised by John A. Broadus",
+               "npnf113.xml#iv.vi": "James Tweed; revised by John A. Broadus",
+               "npnf113.xml#v.iii": "James Tweed; edited by Philip Schaff",
+               "npnf113.xml#v.iv": "James Tweed; edited by Philip Schaff",
+               "npnf113.xml#v.v": "James Tweed; edited by Philip Schaff",
+               "npnf113.xml#v.vi": "James Tweed; edited by Philip Schaff",
+               "npnf114.xml#iv": "G. T. Stupart; edited by Philip Schaff",
+               "npnf114.xml#v": "T. Keble; revised by Frederic Gardiner",
+               # NPNF2-04: Robertson's own, and the Oxford translations he revised.
+               **{f"npnf204.xml#{k}": "Archibald Robertson"
+                  for k in ("vi.ii", "x.ii", "xi.ii", "xxiii.ii", "xxiv.ii", "xxv.ii.ii",
+                            "xxv.iii.iv")},
+               **{f"npnf204.xml#{k}": "John Henry Newman; revised by Archibald Robertson"
+                  for k in ("xiv.ii", "xv.ii", "xxi.ii", "xxii.ii")},
+               **{f"npnf204.xml#{k}": "Miles Atkinson; revised by Archibald Robertson"
+                  for k in ("xii.ii", "xiii.ii", "xvii.ii", "xviii.ii", "xix.ii", "xx.ii")},
+               "npnf204.xml#xvi.ii": "H. Ellershaw",
+               **{f"npnf204.xml#{k}": "Henry Burgess; revised by Miss Payne Smith"
+                  for k in ("xxv.iii.ii", "xxv.iii.iii")}}
+# A volume's shared facts where its only row is a built work's, whose own facts differ
+# (On the Incarnation's row records that its translation was first printed in 1885).
+VOLUME_FACTS = {"church-fathers/npnf204.xml": {
+    "edition": "Nicene and Post-Nicene Fathers, 2nd series, vol. 4, Athanasius: Select Works and "
+               "Letters, ed. Archibald Robertson (New York: Christian Literature Company; "
+               "Oxford: Parker, 1892)",
+    "translator": "several (named in the volume)", "first_published": 1892}}
 # Works first published after the volume row's year: Parker's part 2, the Hierarchies (1899).
 FIRST_PUBLISHED = {"dionysius-works.xml#iii.ii": 1899, "dionysius-works.xml#iii.iii": 1899}
 
@@ -573,6 +754,8 @@ def rights_rows(documents) -> list[dict]:
     rows = rights_inventory.load()
     volumes = {}
     for d in documents:
+        if d.metadata["source_key"] in EXCLUDED_DOCUMENTS:
+            continue        # built only to be recorded as left out
         path = f"church-fathers/{d.metadata['source_file']}"
         built = {"work": d.title, "author": d.author, "document_id": d.id,
                  "planned_for": None, "collection": d.collection}
@@ -586,11 +769,18 @@ def rights_rows(documents) -> list[dict]:
         if mine is not None:
             mine.update(built)
             continue
-        # A volume of two authors has a row for each (NPNF2-07: Cyril, Gregory).
-        key = (path, d.author)
+        # A volume of two authors has a row for each (NPNF2-07: Cyril, Gregory); a work by
+        # another writer in a one-author volume (NPNF2-04's anonymous chronicle) takes the
+        # volume's row.
+        planned = [r for r in rows if r["source_path"] == path and r["document_id"] is None]
+        # A volume whose only row is a built work's (NPNF2-04: On the Incarnation's, 1.8d)
+        # lends that row's shared facts to the others until they have rows of their own.
+        if not planned and path in VOLUME_FACTS:
+            planned = [{**r, "work": None, "document_id": None, **VOLUME_FACTS[path]}
+                       for r in rows if r["source_path"] == path][:1]
+        key = (path, d.author) if any(r["author"] == d.author for r in planned) else (path,)
         volume = volumes.get(key) or next(
-            r for r in rows if r["source_path"] == path and r["document_id"] is None
-            and r["author"] == d.author)
+            r for r in planned if len(key) == 1 or r["author"] == d.author)
         volumes[key] = volume
         rows.append({**volume, **built})
     rows = [r for r in rows if not any(r is v for v in volumes.values())]

@@ -27,6 +27,26 @@ COUNTS = {
     ("Syllabus of Errors", "syllabus-of-errors/75"): 2,
     ("Syllabus of Errors", "syllabus-of-errors/77"): 4,
     ("Exsurge Domine", "exsurge-domine/1"): 41,
+    # 5.6a, NPNF2-04: the documents Athanasius quotes to refute (Carter, 3 Dec 2026).
+    ("Four Discourses Against the Arians", "xxi.ii.i.ii/part-p3"): 1,
+    ("Defence Against the Arians", "xiii.ii.ii.ii/part-p82"): 1,
+    ("On the Councils of Ariminum and Seleucia", "xxii.ii.i/part-p38"): 1,
+    ("On the Councils of Ariminum and Seleucia", "xxii.ii.ii/part-p5"): 1,
+    ("On the Councils of Ariminum and Seleucia", "xxii.ii.ii/part-p14"): 1,
+    ("On the Councils of Ariminum and Seleucia", "xxii.ii.ii/part-p32"): 1,
+    ("On the Councils of Ariminum and Seleucia", "xxii.ii.ii/part-p36"): 1,
+    ("On the Councils of Ariminum and Seleucia", "xxii.ii.ii/part-p43"): 1,
+    ("On the Councils of Ariminum and Seleucia", "xxii.ii.ii/part-p48"): 1,
+    ("On the Councils of Ariminum and Seleucia", "xxii.ii.ii/part-p54"): 1,
+    ("On the Councils of Ariminum and Seleucia", "xxii.ii.ii/part-p69"): 1,
+    ("On the Councils of Ariminum and Seleucia", "xxii.ii.ii/part-p79"): 1,
+    ("On the Councils of Ariminum and Seleucia", "xxii.ii.ii/part-p88"): 3,
+    ("On the Councils of Ariminum and Seleucia", "xxii.ii.ii/part-p123"): 2,
+    ("On the Councils of Ariminum and Seleucia", "xxii.ii.ii/part-p171"): 1,
+    ("On the Councils of Ariminum and Seleucia", "xxii.ii.ii/part-p180"): 1,
+    ("On the Councils of Ariminum and Seleucia", "xxii.ii.ii/part-p189"): 1,
+    ("Letters of Athanasius", "xxv.iii.iv.xi/part-p23"): 3,
+    ("The Historia Acephala", "xxv.ii.ii/part-p51"): 1,
 }
 
 
