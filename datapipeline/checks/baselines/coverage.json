@@ -789,10 +789,20 @@
    "covered_chars": 2002679,
    "pct": 98.94
   },
+  "church-fathers/npnf114.xml": {
+   "body_chars": 2300045,
+   "covered_chars": 2291021,
+   "pct": 99.61
+  },
+  "church-fathers/npnf113.xml": {
+   "body_chars": 2508438,
+   "covered_chars": 2504256,
+   "pct": 99.83
+  },
   "church-fathers/npnf204.xml": {
-   "body_chars": 137123,
-   "covered_chars": 137092,
-   "pct": 99.98
+   "body_chars": 2205469,
+   "covered_chars": 2181426,
+   "pct": 98.91
   },
   "church-fathers/npnf207.xml": {
    "body_chars": 1739439,
