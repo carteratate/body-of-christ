@@ -2182,6 +2182,69 @@
  },
  {
   "collection": "medieval",
+  "file": "../theologians/suso-susolife.xml",
+  "div": "ii.i",
+  "title": "Translator’s Preface.",
+  "item": "5.6b"
+ },
+ {
+  "collection": "medieval",
+  "file": "../theologians/suso-susolife.xml",
+  "div": "ii.ii",
+  "title": "Contents.",
+  "item": "5.6b"
+ },
+ {
+  "collection": "medieval",
+  "file": "../theologians/suso-wisdom.xml",
+  "div": "i",
+  "title": "Title",
+  "item": "5.6b"
+ },
+ {
+  "collection": "medieval",
+  "file": "../theologians/suso-wisdom.xml",
+  "div": "ii.i",
+  "title": "Foreword",
+  "item": "5.6b"
+ },
+ {
+  "collection": "medieval",
+  "file": "../theologians/suso-wisdom.xml",
+  "div": "ii.iii",
+  "title": "Translator's Note",
+  "item": "5.6b"
+ },
+ {
+  "collection": "medieval",
+  "file": "../theologians/anselm-devotions.xml",
+  "div": "iii.viii.i",
+  "title": "Introductory Note.",
+  "item": "5.6b"
+ },
+ {
+  "collection": "medieval",
+  "file": "../theologians/bernard-letters.xml",
+  "div": "ii",
+  "title": "To the Reader",
+  "item": "5.6b"
+ },
+ {
+  "collection": "medieval",
+  "file": "../theologians/bernard-letters.xml",
+  "div": "iii",
+  "title": "Contents",
+  "item": "5.6b"
+ },
+ {
+  "collection": "medieval",
+  "file": "../theologians/bernard-letters.xml",
+  "div": "lxiii.i",
+  "title": "Note to the Following Treatise.",
+  "item": "5.6b"
+ },
+ {
+  "collection": "medieval",
   "file": "../theologians/teresa-castle2.xml",
   "div": "ii",
   "title": "Note",
@@ -3358,6 +3421,78 @@
   "file": "npnf110.xml",
   "div": "iii.iii",
   "title": "Introductory Essay.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf111.xml",
+  "div": "vii.i",
+  "title": "Preface to Homilies on Romans.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf111.xml",
+  "div": "vii",
+  "title": "The Homilies of St. John Chrysostom on Paul's Epistle to the Romans",
+  "item": "5.6a",
+  "own_text": true
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf111.xml",
+  "div": "vi",
+  "title": "A Commentary on the Acts of the Apostles",
+  "item": "5.6a",
+  "own_text": true
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf204.xml",
+  "div": "xvi.ii.i",
+  "title": "Prologue.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf204.xml",
+  "div": "xxi.ii.ii",
+  "title": "Excursus B. On §22 (Note 3).",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf204.xml",
+  "div": "xxi.ii.v",
+  "title": "Excursus C. Introductory to the Fourth Discourse against the Arians.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf204.xml",
+  "div": "xxv.iii.iv.xx",
+  "title": "Memorandum.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf114.xml",
+  "div": "iv.ii",
+  "title": "Preface to the Homilies on the Gospel of St. John.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf114.xml",
+  "div": "v.ii",
+  "title": "Preface.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf114.xml",
+  "div": "v.iii",
+  "title": "Introduction.",
   "item": "5.6a"
  }
 ]

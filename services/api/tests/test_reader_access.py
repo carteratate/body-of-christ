@@ -329,3 +329,12 @@ def test_reading_progress_without_migration_0041_lists_everything():
         items = _client(router).get("/v1/reading-progress").json()["items"]
     assert [i["document_id"] for i in items] == [DOC]
     assert "reader_access" not in pool.fetch.await_args_list[1].args[0]
+
+
+def test_a_part_links_to_its_own_page():
+    from app.reader_access import DocumentAccess, access_fields
+    rulers = "https://www.vatican.va/content/paul-vi/en/speeches/1965/documents/hf_p-vi_spe_19651208_epilogo-concilio-governanti.html"
+    fathers = "https://www.vatican.va/content/paul-vi/en/speeches/1965/documents/hf_p-vi_spe_19651208_epilogo-concilio-padri.html"
+    access = {"d": DocumentAccess("excerpt", fathers, "credit", {"To Rulers": rulers})}
+    assert access_fields(access, "d", "To Rulers")["source_url"] == rulers
+    assert access_fields(access, "d", "To the Council Fathers")["source_url"] == fathers

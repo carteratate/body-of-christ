@@ -174,7 +174,8 @@ def class_entries(reg: registry.WorkRegistry, documents: list, today: str,
     removals of the previous run) keep their IDs."""
     counts = {d.id: sum((p.metadata or {}).get("editor_note_count", 0) for p in d.passages)
               for d in documents
-              if er.item_of(er._file_of(d.metadata["source_key"])) == ITEM}
+              if er.item_of(er._file_of(d.metadata["source_key"]),
+                            d.metadata["source_key"]) == ITEM}
     previous = {(e["document_id"], e["span"]["rule"]): e for e in before
                 if e.get("added_by") == ITEM and e["scope"] == "class"
                 and (e.get("span") or {}).get("rule") in (NOTE_RULE, CALLER_RULE)}
