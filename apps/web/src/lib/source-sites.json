@@ -288,8 +288,28 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "e0568c8b-d39f-5f43-9116-03ed1db98c03",
+     "title": "Homilies on the Acts of the Apostles",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "7c8b8883-d895-53c8-9503-a33f21767746",
+     "title": "Homilies on the Epistle to the Romans",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "73acfdb3-989b-5a1d-bf3a-4e0201c63e98",
+     "title": "Homilies on the First Epistle to the Corinthians",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "e021db8b-91c1-5606-b4c5-b86d0041da30",
      "title": "Homilies on the Gospel of Saint Matthew",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "9fcee0c7-2569-5831-9d00-17a8e6683ecf",
+     "title": "Homilies on the Second Epistle to the Corinthians",
      "collection": "church-fathers"
     },
     {
@@ -952,6 +972,11 @@
     {
      "document_id": "dc1ce3df-36b5-53c0-a8d6-2f667dd900ec",
      "title": "Apologia pro Vita Sua",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "182b14db-4789-52ba-8e1b-0ed0659ee095",
+     "title": "Letters of Catherine Benincasa",
      "collection": "medieval"
     },
     {

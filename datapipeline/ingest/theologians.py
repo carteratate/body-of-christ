@@ -80,6 +80,9 @@ ABANDONMENT_NOTE = ("In Henri Ramière's revised edition, which arranged the tre
 MCMAHON_1884 = "Ella McMahon (1884)"
 MCMAHON_1887 = "Ella McMahon (1887)"
 EALES_1904 = "Samuel J. Eales (1904)"
+SCUDDER_1905 = "Vida D. Scudder (1905)"
+CATHERINE_LETTERS_NOTE = ("A selection of her letters, as Vida Scudder chose and translated them; "
+                          "some are given in part.")
 LIFE_NOTE = ("Teresa's chapter headings, left out of the original translation, follow "
              "Benedict Zimmerman's 1904 edition.")
 
@@ -406,6 +409,10 @@ TEXT_FIXES = {("desales-devout_life.xml", "iii.xvii-p2"): (("upon to you", "open
               ("bernard-letters.xml", "xlviii-p3"): (("suprised [sic]", "surprised"),),
               ("bernard-letters.xml", "liv-p3"): ((" [i.e., the deprivation of pleasure]", ""),),
               ("bernard-letters.xml", "lxviii-p3"): ((" [ ventre : otherwise de vulva]", ""),),
+              # Scudder's omission mark opening the excerpt of Catherine's letter of 15
+              # February 1380 to Raimondo (the document's note says some are given in
+              # part); the cleaner would read it as a paragraph running on.
+              ("pg7403.txt", "p704"): (("... I was breathless", "I was breathless"),),
               # Letter V to Céline is dated 12 March 1889 (Carmel of Lisieux, LT 85); the
               # file prints 1899, two years after her death.
               ("therese-autobio.xml", "xxii.v-p1"): (("March 12, 1899.", "March 12, 1889."),),
@@ -914,6 +921,7 @@ TEXT_APPARATUS = {
     "pg63084.txt": ((None, "Chapter I The Problem of St. Francis"),
                     ("HODDER AND STOUGHTON'S PEOPLE'S LIBRARY", None)),
     "pg76305.txt": ((None, "CHAPTER I"), ("Transcriber’s Notes", None)),
+    "pg7403.txt": ((None, "TO MONNA ALESSA DEI SARACINI"),),
 }
 
 
@@ -938,6 +946,8 @@ def text_apparatus(file: str, texts: list[str]) -> set[int]:
                      if tuple(texts[k:k + len(run)]) == run)
         out.update(range(a, b))
         at = b
+    if file in _TEXT_COMMENTARY:
+        out |= _TEXT_COMMENTARY[file](texts, out)
     return out
 
 
@@ -2215,6 +2225,123 @@ def _works(chapters, work: ThmlWork) -> list[Work] | None:
 # letter to Bernard (Letter XXXIV; R1 addendum, 3 Dec 2026).
 _WORK_AUTHORS = {("bernard-letters.xml", "xxxvii"): "Hildebert of Lavardin"}
 
+
+# --------------------------------------------------------------------------- Catherine of Siena
+
+# Letters of Catherine Benincasa (Scudder, Saint Catherine of Siena as Seen in Her Letters,
+# 1905): the seventy letters, or parts of letters, Scudder chose, in her order, each under
+# its heading ("TO GREGORY XI"), marked level 1. Her eight sections ("LETTERS TO FLORENCE")
+# are books over the letters her contents indents under them, their headings marked
+# level 1 over the first. A heading may stand over several letters (two to Benincasa,
+# three to Neri, four to Stefano Maconi), so each letter is labelled by its place ("Letter
+# 23. To Gregory XI"). Left out: the title pages, her contents and table of persons, her
+# introduction, the two tables of events, the "LETTERS" divider and her commentary: every
+# paragraph between a heading and the letter it heads (her notes on the letter, the
+# verses she sets over it, the old edition's rubric she quotes), `_catherine_commentary`.
+_CATHERINE_OPENING = re.compile(r"^In the name of Jesus Christ crucified and of sweet Mary:$",
+                                re.I)
+# A letter Scudder gives from its middle, under its heading with no commentary.
+_CATHERINE_AT_ONCE = frozenset({"TO DANIELLA OF ORVIETO CLOTHED WITH THE HABIT OF ST. DOMINIC"})
+# Her sections, each with the number of headings her contents indents under it.
+_CATHERINE_SECTIONS = {
+    "LETTERS ON THE CONSECRATED LIFE": 3, "LETTERS IN RESPONSE TO CERTAIN CRITICISMS": 2,
+    "LETTERS TO FLORENCE": 2, "LETTERS WRITTEN FROM ROCCA D'ORCIA": 3,
+    "TO HER SPIRITUAL CHILDREN IN SIENA": 2, "LETTERS ANNOUNCING PEACE": 2,
+    "TO CERTAIN HOLY HERMITS WHO HAD BEEN INVITED TO ROME BY THE POPE": 3,
+    "LETTERS DESCRIBING THE EXPERIENCE PRECEDING DEATH": 2}
+
+
+def _catherine_starts(text: str) -> bool:
+    """Whether a paragraph begins a letter: its opening line, its salutation ("I
+    Catherine, servant and slave …") or an excerpt's leading ellipsis."""
+    return (_CATHERINE_OPENING.match(text) is not None or text.startswith(("...", "…"))
+            or "I Catherine" in text[:250])
+
+
+def _catherine_roles(texts: list[str], apparatus: set[int]) -> dict[int, str]:
+    """Each paragraph after the front matter by its role: "head" (a heading line),
+    "commentary" (Scudder's, between a heading and its letter), "start" (a letter's first
+    paragraph) or "letter"."""
+    out: dict[int, str] = {}
+    state, head = "commentary", None
+    for k, text in enumerate(texts):
+        if k in apparatus:
+            continue
+        if _caps(text):
+            out[k], state, head = "head", "commentary", text
+            continue
+        if state == "commentary" and (_catherine_starts(text) or head in _CATHERINE_AT_ONCE):
+            out[k], state = "start", "letter"
+        elif state == "letter" and _CATHERINE_OPENING.match(text):
+            out[k] = "start"
+        else:
+            out[k] = state
+        head = None
+    return out
+
+
+def _catherine_commentary(texts: list[str], apparatus: set[int]) -> set[int]:
+    """Scudder's commentary paragraphs, for `text_apparatus`."""
+    return {k for k, role in _catherine_roles(texts, apparatus).items()
+            if role == "commentary"}
+
+
+_TEXT_COMMENTARY: dict[str, Callable[[list[str], set[int]], set[int]]] = {
+    "pg7403.txt": _catherine_commentary}
+
+
+_ITALIAN_PARTICLE = re.compile(r"(?<=\s)(?:Di|Dei|Del|Della|Da)(?=\s)")
+
+
+def _catherine_title(heading: str) -> str:
+    """A heading line as a label, with Italian names' particles in lower case ("Neri di
+    Landoccio dei Pagliaresi", "Rocca d'Orcia"); a heading's second line ("AND TO MASTER
+    JOHN III. …") goes on in lower case."""
+    out = _title(heading)
+    out = _ITALIAN_PARTICLE.sub(lambda m: m.group().lower(), out)
+    out = re.sub(r"\bD'(\w)", lambda m: "d'" + m.group(1).upper(), out)
+    return re.sub(r"^And\b", "and", out)
+
+
+def _catherine_letters_chapters(root):
+    paras = list(root[0])
+    texts = [_text(p) for p in paras]
+    apparatus = text_apparatus("pg7403.txt", texts)
+    roles = _catherine_roles(texts, apparatus)
+    units: list[_Unit] = []
+    book, left = None, 0              # the section and its headings still to come
+    pending: list = []                # heading lines waiting for their letter
+    title = None
+    for k, p in enumerate(paras):
+        role = roles.get(k)
+        if role is None or role == "commentary":
+            continue
+        text = texts[k]
+        if role == "head":
+            if text in _CATHERINE_SECTIONS:
+                book, left = _catherine_title(text), _CATHERINE_SECTIONS[text]
+                pending.append((p, 1, text))
+            elif pending and pending[-1][2] not in _CATHERINE_SECTIONS:
+                pending.append((p, 1, text))          # a heading over two or three lines
+                title += " " + _catherine_title(text)
+            else:
+                if left == 0:
+                    book = None
+                left -= 1
+                pending.append((p, 1, text))
+                # "LETTERS TO NERI …", over three letters, labels each "To Neri …".
+                title = _catherine_title(re.sub(r"^LETTERS (?=TO )", "", text))
+            continue
+        if role == "start":
+            unit = _Unit(book, f"Letter {len(units) + 1}. {title}")
+            for head, level, said in pending:
+                unit.paras.append(head)
+                unit.heads.append((head, level, said))
+            pending = []
+            units.append(unit)
+        units[-1].paras.append(p)
+    return _text_chapters(units)
+
 WORKS: tuple[ThmlWork, ...] = (
     ThmlWork(file="teresa-castle2.xml", url="https://ccel.org/ccel/t/teresa/castle2.xml",
              title="The Interior Castle", author="Teresa of Avila", year=1577,
@@ -2315,6 +2442,11 @@ WORKS: tuple[ThmlWork, ...] = (
              title="The Catholic Church and Conversion", author="G. K. Chesterton",
              year=1926, translation=None, chapters=_conversion_chapters, genre="other",
              title_classes=frozenset({_HEADING_CLASS}), ebook=76305),
+    ThmlWork(file="pg7403.txt", url="https://www.gutenberg.org/cache/epub/7403/pg7403.txt",
+             title="Letters of Catherine Benincasa", author="Catherine of Siena", year=1380,
+             translation=SCUDDER_1905, chapters=_catherine_letters_chapters, genre="letter",
+             title_classes=frozenset({_HEADING_CLASS}), ebook=7403,
+             notes=CATHERINE_LETTERS_NOTE),
     ThmlWork(file="anonymous2-cloud.xml", url="https://ccel.org/ccel/a/anonymous2/cloud.xml",
              title="The Cloud of Unknowing", author="Anonymous", year=1375,
              translation=UNDERHILL_1922, chapters=_cloud_chapters, genre="treatise",
