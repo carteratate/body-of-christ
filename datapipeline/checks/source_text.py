@@ -576,7 +576,9 @@ _UNDERSCORE_RULE = re.compile(r"^_{5,}\s*")
 _BRACKET_NOTE_START = re.compile(r"^\s*(?:\[\s*1\s*\]|\(\s*1\s*\))")
 _SITE_CHROME = re.compile(
     r"^copyright\s*©|^©\s*copyright|automatically notified|more information about this site"
-    r"|fan of our facebook|^search tips$|^sitemap$|return to (?:the )?home|^last updated\b",
+    r"|fan of our facebook|^search tips$|^sitemap$|return to (?:the )?home|^last updated\b"
+    # An editor's lead-in the papal parser leaves out (its `_EDITORIAL`).
+    r"|^following is the text of\b",
     re.IGNORECASE)
 # "12. Text", and "131.Later" where the source left out the space (but not "1.5").
 _PARA_NUMBER = re.compile(r"^\s*(\d{1,4})\s*\.(?=\s|$|[^\d\s])")
@@ -1175,7 +1177,9 @@ def collection_files(collection: str, sources: str = SOURCES) -> list[str]:
             # layer by size; `tests/test_papal_pdf.py` checks it against its own index and
             # its run of numbered paragraphs.
             entries = [e for e in entries if not e["file"].endswith(".pdf")]
-        files = [e["file"] for e in entries]
+        # A text in several pages names each in its `parts`, its own page first.
+        files = [f for e in entries
+                 for f in ([p["file"] for p in e["parts"]] if e.get("parts") else [e["file"]])]
         if collection == theologians.COLLECTION:
             # 5.6b's works, read from sources/theologians/ (`ingest.theologians`).
             files += [f"../{theologians.SOURCE_DIR}/{w.file}" for w in theologians.WORKS]
@@ -1219,14 +1223,17 @@ def catena_units(path: str, source_file: str) -> list[SourceUnit]:
 
 
 def _papal_council_pages(sources: str) -> frozenset[str]:
-    """The councils manifest's Vatican II texts a pope issued in his own name (their
-    entry names an `author`): their adapter reads them with the papal parser
-    (`ingest.councils.build_papal_page`), so this extractor does too."""
+    """The councils manifest's Vatican II texts on vatican.va's papal pages: those a pope
+    issued in his own name (their entry names an `author`), which their adapter reads
+    with the papal parser (`ingest.councils.build_papal_page`), and the pages of a text in
+    several parts (the closing messages, `build_parts`). This extractor reads them so too."""
     path = os.path.join(sources, "councils", "manifest.json")
     if not os.path.exists(path):
         return frozenset()
     with open(path, encoding="utf-8") as f:
-        return frozenset(e["file"] for e in json.load(f) if e.get("author"))
+        entries = json.load(f)
+    return frozenset(f for e in entries if e.get("author") or e.get("parts")
+                     for f in ([p["file"] for p in e["parts"]] if e.get("parts") else [e["file"]]))
 
 
 def file_units(collection: str, source_file: str, sources: str = SOURCES) -> list[SourceUnit]:

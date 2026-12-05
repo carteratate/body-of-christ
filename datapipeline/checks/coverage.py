@@ -129,7 +129,10 @@ def documents_by_file(collection: str, documents: list[Document], files: list[st
     file_by_title = {t: f for f, (_, t) in titles.items()}
     for doc in documents:
         meta = doc.metadata or {}
-        if meta.get("source_file") in out:
+        if meta.get("source_files") and all(f in out for f in meta["source_files"]):
+            for f in meta["source_files"]:          # a text in several pages
+                out[f].append(doc)
+        elif meta.get("source_file") in out:
             out[meta["source_file"]].append(doc)
         elif meta.get("url") in by_url and by_url[meta["url"]] in out:
             out[by_url[meta["url"]]].append(doc)

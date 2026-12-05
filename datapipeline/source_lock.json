@@ -3395,11 +3395,11 @@
  {
   "collection": "councils",
   "path": "councils/manifest.json",
-  "sha256": "db12bac1bb39c948c06993239e1184d8ee5a6c5412a58134ddb5af230463b551",
-  "bytes": 11695,
+  "sha256": "8f8049dd8e0b2bafd0515e0e22ef2da36f257207d5ecfc016107c2a4bf3d7cfe",
+  "bytes": 14657,
   "url": null,
   "acquired": "2026-12-03",
-  "hashed_on": "2026-12-03",
+  "hashed_on": "2026-12-05",
   "role": "adapter-auxiliary"
  },
  {
@@ -3478,6 +3478,86 @@
  },
  {
   "collection": "councils",
+  "path": "councils/vat2-closing-messages-of-the-council-to-artists.html",
+  "sha256": "ef5eff172d49256dbf5945f6825d0cc3b2ff3adf24cea23db6b597a55576c3d0",
+  "bytes": 35134,
+  "url": "https://www.vatican.va/content/paul-vi/en/speeches/1965/documents/hf_p-vi_spe_19651208_epilogo-concilio-artisti.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "councils",
+  "path": "councils/vat2-closing-messages-of-the-council-to-men-of-thought-and-science.html",
+  "sha256": "f8438ed33aa17838c3bfc4639ab95bd75c5fb3cd2520957f6601f2ed1d1b98a1",
+  "bytes": 36558,
+  "url": "https://www.vatican.va/content/paul-vi/en/speeches/1965/documents/hf_p-vi_spe_19651208_epilogo-concilio-intelletuali.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "councils",
+  "path": "councils/vat2-closing-messages-of-the-council-to-rulers.html",
+  "sha256": "9c08e936120d94db92cd311b04da0c3ad28a32b691390bc1f10c26e4ac4508c0",
+  "bytes": 36542,
+  "url": "https://www.vatican.va/content/paul-vi/en/speeches/1965/documents/hf_p-vi_spe_19651208_epilogo-concilio-governanti.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "councils",
+  "path": "councils/vat2-closing-messages-of-the-council-to-the-poor-the-sick-and-the-suffering.html",
+  "sha256": "bc92c3f5b22d580f3492fc698c03af59739cfec140576fbe60758fd3511acb0f",
+  "bytes": 35583,
+  "url": "https://www.vatican.va/content/paul-vi/en/speeches/1965/documents/hf_p-vi_spe_19651208_epilogo-concilio-poveri.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "councils",
+  "path": "councils/vat2-closing-messages-of-the-council-to-the-workers.html",
+  "sha256": "8ef2b1ffd990903c6efaf7dd409e375d1f091feacfa5ea26f480b6d3999db9bf",
+  "bytes": 36724,
+  "url": "https://www.vatican.va/content/paul-vi/en/speeches/1965/documents/hf_p-vi_spe_19651208_epilogo-concilio-lavoratori.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "councils",
+  "path": "councils/vat2-closing-messages-of-the-council-to-the-young.html",
+  "sha256": "03e8024a1359ff15cb93b36e2793fd7051f013fabd05606d5649f85c3c6113a8",
+  "bytes": 36421,
+  "url": "https://www.vatican.va/content/paul-vi/en/speeches/1965/documents/hf_p-vi_spe_19651208_epilogo-concilio-giovani.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "councils",
+  "path": "councils/vat2-closing-messages-of-the-council-to-women.html",
+  "sha256": "6f0260c90a96d20513d12a0a2231601a123f35216e690f79351588c1f8181aec",
+  "bytes": 36382,
+  "url": "https://www.vatican.va/content/paul-vi/en/speeches/1965/documents/hf_p-vi_spe_19651208_epilogo-concilio-donne.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "councils",
+  "path": "councils/vat2-closing-messages-of-the-council.html",
+  "sha256": "f1165ee55e702dd2d4ea8b206cb56d2660baa6823c83b8b5198b90896fb60d5d",
+  "bytes": 35770,
+  "url": "https://www.vatican.va/content/paul-vi/en/speeches/1965/documents/hf_p-vi_spe_19651208_epilogo-concilio-padri.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "councils",
   "path": "councils/vat2-dei-verbum.html",
   "sha256": "e5eac5f655389e3c54295985be85e5a4ce9f55f0165e8e8ee9ce6167fedb8e5f",
   "bytes": 43095,
@@ -3534,6 +3614,16 @@
   "url": "https://www.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_decree_19631204_inter-mirifica_en.html",
   "acquired": "unknown-before-2026-09-29",
   "hashed_on": "2026-10-04",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "councils",
+  "path": "councils/vat2-joint-catholic-orthodox-declaration.html",
+  "sha256": "0d7815e0432754af4a98b98f254d76c8a853bbf40d568ae15e537dedd40de9a1",
+  "bytes": 38231,
+  "url": "https://www.vatican.va/content/paul-vi/en/speeches/1965/documents/hf_p-vi_spe_19651207_common-declaration.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
   "role": "adapter-input"
  },
  {

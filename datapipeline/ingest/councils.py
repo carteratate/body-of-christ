@@ -321,13 +321,53 @@ def build_papal_page(entry: dict, soup: BeautifulSoup) -> Document:
     slug = slugify(entry["document"])
     page = {"slug": slug, "author": entry["author"], "title": entry["document"],
             "year": entry["year"], "url": entry["url"], "file": entry["file"],
-            "genre": "apostolic-letter"}
+            "genre": _PAPAL_PAGE_GENRES[entry["document_type"]]}
     return papal_common.document_from_tokens(
         page, "councils", papal_common.tokens(soup, slug),
         source_key=_source_key(entry),
         id_parts=("councils", "Second Vatican Council", entry["document"]),
         metadata={"council": "Second Vatican Council",
                   "document_type": entry.get("document_type"), "year": entry["year"]})
+
+
+# The genre label a papal page in Councils carries in its metadata, by document type.
+_PAPAL_PAGE_GENRES = {"brief": "apostolic-letter", "joint declaration": "joint-declaration"}
+# The dating line under a vatican.va speech's masthead: "8 December 1965", "December 7, 1965".
+_DATE_LINE = re.compile(r"^(?:\d{1,2} [A-Z][a-z]+ \d{4}|[A-Z][a-z]+ \d{1,2}, \d{4})$")
+
+
+def build_parts(entry: dict) -> Document:
+    """A Vatican II text vatican.va prints as several pages (the council's closing
+    messages of 8 December 1965, papal coverage plan, phase 1): one chapter per page, in
+    the order the manifest's `parts` give, each a unit that cites the message by its label
+    and links to its own page. A page's capitals masthead and dating line are not text."""
+    from ingest import papal_common
+
+    title = entry["document"]
+    dslug = slugify(title)
+    did = resolve_document_id("councils", _source_key(entry),
+                              ("councils", "Second Vatican Council", title))
+    b = _Builder(lambda text: papal_common._clean(text, dslug))
+    for k, part in enumerate(entry["parts"]):
+        with open(os.path.join(_SRC, part["file"]), "rb") as f:
+            items = papal_common.read_items(BeautifulSoup(f.read(), "lxml"))
+        body = [x for x in items
+                if not papal_common.is_shouting(x.text) and not _DATE_LINE.match(x.text)]
+        key = make_anchor(dslug, slugify(part["label"]))
+        b.add(body="\n\n".join(x.text for x in body), ref=f"{title}, {part['label']}",
+              base_anchor=key, ckey=key, clabel=part["label"], unit=None,
+              meta={"council": "Second Vatican Council",
+                    "document_type": entry.get("document_type"), "year": entry["year"],
+                    "url": part["url"], "source_url": part["url"]},
+              segments=[Segment(f"p{k}/{x.segment.locator}", x.segment.text) for x in body])
+    return Document(id=did, collection="councils", title=title,
+                    author=entry.get("author", "Second Vatican Council"), year=entry["year"],
+                    metadata={"council": "Second Vatican Council",
+                              "document_type": entry.get("document_type"),
+                              "year": entry["year"], "url": entry["url"],
+                              "source_files": [p["file"] for p in entry["parts"]],
+                              "source_key": _source_key(entry), "anchor_scheme": ANCHOR_SCHEME},
+                    passages=b.passages)
 
 
 def build_vatican2(entry: dict, soup: BeautifulSoup) -> Document:
@@ -550,6 +590,9 @@ def build_documents() -> list[Document]:
                 entry, resolve_document_id("councils", _source_key(entry),
                                            ("councils", entry["council"], entry["council"])),
                 _source_key(entry), os.path.join(_SRC, SCHAFF_FILE)))
+            continue
+        if entry.get("parts"):
+            docs.append(build_parts(entry))
             continue
         with open(os.path.join(_SRC, entry["file"]), "rb") as f:
             soup = BeautifulSoup(f.read(), "lxml")

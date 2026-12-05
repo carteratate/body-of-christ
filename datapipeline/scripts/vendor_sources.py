@@ -348,9 +348,32 @@ VATICAN_II = [
     ("Dignitatis Humanae",      "declaration",  1965, "https://www.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_decl_19651207_dignitatis-humanae_en.html"),
     # Paul VI's brief closing the council, the council's last act (papal coverage plan, phase 1).
     ("In Spiritu Sancto (closing of the council)", "brief", 1965, "https://www.vatican.va/content/paul-vi/en/apost_letters/documents/hf_p-vi_apl_19651208_in-spiritu-sancto.html"),
+    # The council's last days (papal coverage plan, phase 1; Carter, 29 Nov 2026): the joint
+    # declaration read in its last public session, and its closing messages of 8 December
+    # 1965, which vatican.va files under Paul VI's speeches, one page each (VATICAN_II_PARTS).
+    ("Joint Catholic–Orthodox Declaration", "joint declaration", 1965, "https://www.vatican.va/content/paul-vi/en/speeches/1965/documents/hf_p-vi_spe_19651207_common-declaration.html"),
+    ("Closing Messages of the Council", "messages", 1965, "https://www.vatican.va/content/paul-vi/en/speeches/1965/documents/hf_p-vi_spe_19651208_epilogo-concilio-padri.html"),
 ]
 # A Vatican II text that is not the council's own decree, by its title: its author.
-VATICAN_II_AUTHORS = {"In Spiritu Sancto (closing of the council)": "Pope Paul VI"}
+VATICAN_II_AUTHORS = {
+    "In Spiritu Sancto (closing of the council)": "Pope Paul VI",
+    "Joint Catholic–Orthodox Declaration": "Pope Paul VI and Patriarch Athenagoras I",
+}
+# A Vatican II text in several pages, by its title: each page's label and URL, in the order
+# they were read; the first is the entry's own page. The closing messages open with Paul
+# VI's address to the council fathers, which introduced them.
+VATICAN_II_PARTS = {
+    "Closing Messages of the Council": [
+        ("To the Council Fathers", "https://www.vatican.va/content/paul-vi/en/speeches/1965/documents/hf_p-vi_spe_19651208_epilogo-concilio-padri.html"),
+        ("To Rulers", "https://www.vatican.va/content/paul-vi/en/speeches/1965/documents/hf_p-vi_spe_19651208_epilogo-concilio-governanti.html"),
+        ("To Men of Thought and Science", "https://www.vatican.va/content/paul-vi/en/speeches/1965/documents/hf_p-vi_spe_19651208_epilogo-concilio-intelletuali.html"),
+        ("To Artists", "https://www.vatican.va/content/paul-vi/en/speeches/1965/documents/hf_p-vi_spe_19651208_epilogo-concilio-artisti.html"),
+        ("To Women", "https://www.vatican.va/content/paul-vi/en/speeches/1965/documents/hf_p-vi_spe_19651208_epilogo-concilio-donne.html"),
+        ("To the Workers", "https://www.vatican.va/content/paul-vi/en/speeches/1965/documents/hf_p-vi_spe_19651208_epilogo-concilio-lavoratori.html"),
+        ("To the Poor, the Sick and the Suffering", "https://www.vatican.va/content/paul-vi/en/speeches/1965/documents/hf_p-vi_spe_19651208_epilogo-concilio-poveri.html"),
+        ("To the Young", "https://www.vatican.va/content/paul-vi/en/speeches/1965/documents/hf_p-vi_spe_19651208_epilogo-concilio-giovani.html"),
+    ],
+}
 
 _CANON_INDEX = "http://www.vatican.va/archive/cod-iuris-canonici/cic_index_en.html"
 _CANON_BASE = "http://www.vatican.va"
@@ -765,6 +788,17 @@ def vendor_councils(force: bool) -> None:
                      "group": "vatican-ii", "url": url, "file": fname}
             if title in VATICAN_II_AUTHORS:
                 entry["author"] = VATICAN_II_AUTHORS[title]
+            if title in VATICAN_II_PARTS:
+                entry["parts"] = []
+                for k, (label, part_url) in enumerate(VATICAN_II_PARTS[title]):
+                    part = fname if k == 0 else f"vat2-{_slug(title)}-{_slug(label)}.html"
+                    if k and not (os.path.exists(os.path.join(d, part)) and not force):
+                        data = _fetch(client, part_url)
+                        if data is None:
+                            continue
+                        _save(d, part, data, force)
+                        time.sleep(_DELAY)
+                    entry["parts"].append({"label": label, "url": part_url, "file": part})
             manifest.append(entry)
     _write_manifest(d, manifest)
 

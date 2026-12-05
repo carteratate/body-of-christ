@@ -309,7 +309,7 @@ def test_vatican2_registry_keeps_each_unit_on_its_id():
 @pytest.mark.skipif(not _vendored, reason="councils not vendored")
 def test_all_documents_build_and_are_clean():
     docs = build_documents()
-    assert len(docs) == 37          # 20 ecumenical + 16 Vatican II + In Spiritu Sancto
+    assert len(docs) == 39          # 20 ecumenical + 16 Vatican II + 3 of its last days
     for d in docs:
         assert d.passages, d.title
         anchors = [p.anchor for p in d.passages]
@@ -1385,3 +1385,31 @@ def test_the_closing_brief_is_paul_vis_with_its_title_and_signature():
     assert brief.metadata["council"] == "Second Vatican Council"
     assert brief.passages[0].anchor.startswith("in-spiritu-sancto-closing-of-the-council/")
     assert brief.passages[-1].content.endswith("PAUL VI")
+
+
+@pytest.mark.skipif(not _vendored, reason="councils not vendored")
+def test_the_closing_messages_are_one_document_a_chapter_each():
+    msgs = next(d for d in build_documents()
+                if d.metadata["source_key"] == "councils/vat2-closing-messages-of-the-council")
+    assert msgs.author == "Second Vatican Council"
+    labels = list(dict.fromkeys(p.chapter_label for p in msgs.passages))
+    assert labels == ["To the Council Fathers", "To Rulers", "To Men of Thought and Science",
+                      "To Artists", "To Women", "To the Workers",
+                      "To the Poor, the Sick and the Suffering", "To the Young"]
+    assert msgs.passages[0].content.startswith("The hour for departure and separation has sounded.")
+    # Each message links to its own page; no masthead or dating line is text.
+    assert msgs.passages[1].metadata["url"].endswith("_epilogo-concilio-governanti.html")
+    assert not any("CLOSING OF THE SECOND VATICAN" in p.content or "8 December 1965" in p.content
+                   for p in msgs.passages)
+    assert len(msgs.metadata["source_files"]) == 8
+
+
+@pytest.mark.skipif(not _vendored, reason="councils not vendored")
+def test_the_joint_declaration_keeps_its_five_paragraphs_and_closing_not_the_lead_in():
+    decl = next(d for d in build_documents()
+                if d.metadata["source_key"] == "councils/vat2-joint-catholic-orthodox-declaration")
+    assert decl.author == "Pope Paul VI and Patriarch Athenagoras I"
+    assert [p.unit_label for p in decl.passages] == [f"§{n}" for n in range(1, 6)]
+    text = "\n".join(p.content for p in decl.passages)
+    assert "Following is the text" not in text
+    assert text.endswith("during the first thousand years of the life of the Church.")
