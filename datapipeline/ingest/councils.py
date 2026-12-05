@@ -331,7 +331,7 @@ def build_papal_page(entry: dict, soup: BeautifulSoup) -> Document:
 
 
 # The genre label a papal page in Councils carries in its metadata, by document type.
-_PAPAL_PAGE_GENRES = {"brief": "apostolic-letter", "joint declaration": "joint-declaration"}
+_PAPAL_PAGE_GENRES = {"brief": "apostolic-letter", "joint declaration": "declaration"}
 # The dating line under a vatican.va speech's masthead: "8 December 1965", "December 7, 1965".
 _DATE_LINE = re.compile(r"^(?:\d{1,2} [A-Z][a-z]+ \d{4}|[A-Z][a-z]+ \d{1,2}, \d{4})$")
 
