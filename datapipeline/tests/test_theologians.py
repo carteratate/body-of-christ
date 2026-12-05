@@ -1466,6 +1466,10 @@ def test_rolle_is_the_fire_of_love_and_the_mending_of_life():
                  "Sister Margaret, coveting", "NOTES"):
         assert gone not in text, gone
     assert sum(p.metadata.get("editor_note_count", 0) for p in doc.passages) == 11
+    # Comper left out a passage of Book I, ch. xii; her note says so, and goes (rule G).
+    import attributions
+    assert attributions.PASSAGE_NOTES[("medieval/theologians-rolle-fire", "viii.i.xii")] \
+        == "The modern editor left out a short passage of this chapter."
 
 
 # --------------------------------------------------------------------------- The Cell

@@ -224,12 +224,6 @@ FATHERS_WORK_DATES = {
     # (bishop 386-417).
     (_CF + "npnf207/ii", "ii.xxiii"): (None, "date disputed",
                                        "II (Spanish), Cyril of Jerusalem, pp. 404-407"),
-    # 5.6b: the Cell of Self-Knowledge's treatises, printed together in 1521 (Gardner's
-    # introduction, 1910; R1 addendum, 5 Dec 2026).
-    **{("medieval/theologians-gardner-cell", key): (None, display, "Gardner (1910), introduction")
-       for key, display in (("iii", "14th century"), ("iv", "before 1395"),
-                            ("vi", "before 1396"), ("vii", "late 14th century"),
-                            ("viii", "late 14th century"), ("ix", "late 14th century"))},
 }
 # Genres from 2.1's writer genres (Carter, 15 Nov 2026): letters, treatises (apologies
 # and dialogues too), commentaries, sermons, poems, manuals, law for church orders, and
@@ -316,6 +310,12 @@ WORK_DATES = {
     # take Bernard's year.
     ("medieval/theologians-bernard-letters", "xxxvii"): (
         1130, "c. 1130", "Eales (1904), Letter XXXIV's heading: \"circa A.D. 1130\""),
+    # 5.6b: the Cell of Self-Knowledge's treatises, printed together in 1521 (Gardner's
+    # introduction, 1910; R1 addendum, 5 Dec 2026).
+    **{("medieval/theologians-gardner-cell", key): (None, display, "R1 addendum (5 Dec 2026)")
+       for key, display in (("iii", "14th century"), ("iv", "before 1380"),
+                            ("vi", "before 1396"), ("vii", "late 14th century"),
+                            ("viii", "late 14th century"), ("ix", "late 14th century"))},
 }
 
 

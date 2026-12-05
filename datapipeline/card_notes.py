@@ -125,6 +125,9 @@ PASSAGE_NOTES: dict[str, Note | None] = {
        for n in (29, 30)},
     "This canon is a later addition.": caution(
         "authorship", "This canon is a later addition."),
+    # 5.6b: Rolle's Fire of Love, Book I, ch. xii, which Comper shortened.
+    "The modern editor left out a short passage of this chapter.": caution(
+        "incomplete", "The modern editor left out a short passage of this chapter."),
     PARTIAL.text: PARTIAL,
     "This printing cuts the paragraph short with “&c.”": caution(
         "incomplete", "This printing cuts the paragraph short with “&c.”"),
