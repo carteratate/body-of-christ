@@ -680,7 +680,7 @@ def _norm_tokens(items: list[_Item]) -> list[Token]:
     (further headings, the dating, the signature) as the closing."""
     if not items:
         return []
-    toks = [Token("section", None, smart_title_case(items[0].text), [items[0].segment])]
+    toks = [Token("section", None, items[0].text, [items[0].segment])]
     rest = items[1:]
     for i, item in enumerate(rest):
         m = _NORM.match(item.text)
