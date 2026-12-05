@@ -310,6 +310,26 @@ class _Unit:
         self.paragraphs: list[Segment] = []
 
 
+def build_papal_page(entry: dict, soup: BeautifulSoup) -> Document:
+    """A Vatican II text a pope issued in his own name (Paul VI's brief closing the council,
+    *In Spiritu Sancto*), from his vatican.va page: the papal parser reads the page as it
+    reads every papal document, signature and dating line included, and the document keeps
+    the council's metadata (papal coverage plan, phase 1)."""
+    from ingest import papal_common
+
+    # Its ID and anchors as the council's own pages take theirs (`build_vatican2`).
+    slug = slugify(entry["document"])
+    page = {"slug": slug, "author": entry["author"], "title": entry["document"],
+            "year": entry["year"], "url": entry["url"], "file": entry["file"],
+            "genre": "apostolic-letter"}
+    return papal_common.document_from_tokens(
+        page, "councils", papal_common.tokens(soup, slug),
+        source_key=_source_key(entry),
+        id_parts=("councils", "Second Vatican Council", entry["document"]),
+        metadata={"council": "Second Vatican Council",
+                  "document_type": entry.get("document_type"), "year": entry["year"]})
+
+
 def build_vatican2(entry: dict, soup: BeautifulSoup) -> Document:
     number_elements(soup)
     for k, li in enumerate(soup.find_all("li"), 1):
@@ -539,6 +559,8 @@ def build_documents() -> list[Document]:
                 entry, soup, resolve_document_id("councils", _source_key(entry),
                                                  ("councils", entry["council"], entry["council"])),
                 _source_key(entry)))
+        elif entry["group"] == "vatican-ii" and entry.get("author"):
+            docs.append(build_papal_page(entry, soup))
         elif entry["group"] == "vatican-ii":
             docs.append(build_vatican2(entry, soup))
         else:
