@@ -9892,6 +9892,120 @@
   "added_on": "2026-11-12"
  },
  {
+  "id": "rm-15224",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "2d252c1a-8108-576d-bf88-9a66120fde5e",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 56
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-15235",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "2d252c1a-8108-576d-bf88-9a66120fde5e",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 340
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-15202",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "2d252c1a-8108-576d-bf88-9a66120fde5e",
+  "anchor": "iii.iv.iii/from-p17",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "1d01d4ef5fd9594f57ba229817dbced8ed855697",
+   "excerpt": "Cf also"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-15203",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "2d252c1a-8108-576d-bf88-9a66120fde5e",
+  "anchor": "iii.iv.iv/from-p18",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "f78b64c9e0f2ea24fddce2b0d809cb2855fed1a6",
+   "excerpt": "cf"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-15204",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "2d252c1a-8108-576d-bf88-9a66120fde5e",
+  "anchor": "iii.iv.viii/from-p45",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "ce3df4d818316dd10c7bca5ae8539c894dc07dbb",
+   "excerpt": "See"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-15205",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "2d252c1a-8108-576d-bf88-9a66120fde5e",
+  "anchor": "iii.iv.xviii/from-p33",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "8163517e61658b42757055ed93707a24e9105f27",
+   "excerpt": "vid Plat Phædr cc 25 34"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
+ },
+ {
   "id": "rm-0027",
   "scope": "class",
   "collection": "church-fathers",
@@ -10543,6 +10657,101 @@
   "judgment": null,
   "added_by": "5.6a",
   "added_on": "2026-11-24"
+ },
+ {
+  "id": "rm-15537",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "38362062-c45e-5626-95ab-912c4a32ef7d",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 182
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-15539",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "38362062-c45e-5626-95ab-912c4a32ef7d",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 2642
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-15502",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "38362062-c45e-5626-95ab-912c4a32ef7d",
+  "anchor": "iv.lxii/from-p8",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "b1227d2ef5edb14a1d4bf6dfb9871c3a17b42df0",
+   "excerpt": "comp"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-15503",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "38362062-c45e-5626-95ab-912c4a32ef7d",
+  "anchor": "iv.lxvi/from-p65",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "38c7e5026092525fc623f10ad3f7e3b6238ec3c7",
+   "excerpt": "and marg of E V"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-15501",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "38362062-c45e-5626-95ab-912c4a32ef7d",
+  "anchor": "iv.xlviii/from-p32",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "3d637fc604995b51a048db0058a7c210e57a38cc",
+   "excerpt": "see"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
  },
  {
   "id": "rm-14027",
@@ -11250,6 +11459,671 @@
   "judgment": null,
   "added_by": "1.8a",
   "added_on": "2026-11-10"
+ },
+ {
+  "id": "rm-15538",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "3ca837b4-875b-5298-bbb7-80cae21d530e",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 76
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-15540",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "3ca837b4-875b-5298-bbb7-80cae21d530e",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 863
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-15504",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "3ca837b4-875b-5298-bbb7-80cae21d530e",
+  "anchor": "v.vi/from-p24",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "e12c9c1be52d473763739786ac747aa59a17e2db",
+   "excerpt": "Supra"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-15505",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "3ca837b4-875b-5298-bbb7-80cae21d530e",
+  "anchor": "v.vi/from-p24",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "541cc9b43c0f7a73b336d4fda8638607a1f9ba08",
+   "excerpt": "Infra"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-15506",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "3ca837b4-875b-5298-bbb7-80cae21d530e",
+  "anchor": "v.vii/from-p10",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "ce3df4d818316dd10c7bca5ae8539c894dc07dbb",
+   "excerpt": "See"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-15507",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "3ca837b4-875b-5298-bbb7-80cae21d530e",
+  "anchor": "v.viii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "ce3df4d818316dd10c7bca5ae8539c894dc07dbb",
+   "excerpt": "See"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-15508",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "3ca837b4-875b-5298-bbb7-80cae21d530e",
+  "anchor": "v.x/from-p10",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "f78b64c9e0f2ea24fddce2b0d809cb2855fed1a6",
+   "excerpt": "cf"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-15509",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "3ca837b4-875b-5298-bbb7-80cae21d530e",
+  "anchor": "v.x/from-p10",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "64a2e3e9bc5b4cd297d23de932339bb6c474455f",
+   "excerpt": "Cf"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-15510",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "3ca837b4-875b-5298-bbb7-80cae21d530e",
+  "anchor": "v.xi/from-p23",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "3d637fc604995b51a048db0058a7c210e57a38cc",
+   "excerpt": "see"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-15511",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "3ca837b4-875b-5298-bbb7-80cae21d530e",
+  "anchor": "v.xii/from-p27",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "ce3df4d818316dd10c7bca5ae8539c894dc07dbb",
+   "excerpt": "See"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-15512",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "3ca837b4-875b-5298-bbb7-80cae21d530e",
+  "anchor": "v.xii/from-p27",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "a9a0cbb34eae789d5200a1086b6fa9ed19cc0b3c",
+   "excerpt": "Cf supra pp 384 391"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-15516",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "3ca837b4-875b-5298-bbb7-80cae21d530e",
+  "anchor": "v.xix",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "e12c9c1be52d473763739786ac747aa59a17e2db",
+   "excerpt": "Supra"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-15517",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "3ca837b4-875b-5298-bbb7-80cae21d530e",
+  "anchor": "v.xix/from-p85",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "f78b64c9e0f2ea24fddce2b0d809cb2855fed1a6",
+   "excerpt": "cf"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-15513",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "3ca837b4-875b-5298-bbb7-80cae21d530e",
+  "anchor": "v.xviii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "b8b68bcabbdbf5ba68a5a0a5b4a79a12ad88e9e0",
+   "excerpt": "supra"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-15514",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "3ca837b4-875b-5298-bbb7-80cae21d530e",
+  "anchor": "v.xviii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "b8b68bcabbdbf5ba68a5a0a5b4a79a12ad88e9e0",
+   "excerpt": "supra"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-15515",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "3ca837b4-875b-5298-bbb7-80cae21d530e",
+  "anchor": "v.xviii/from-p16",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "ce3df4d818316dd10c7bca5ae8539c894dc07dbb",
+   "excerpt": "See"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-15518",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "3ca837b4-875b-5298-bbb7-80cae21d530e",
+  "anchor": "v.xxii/from-p14",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "725d697f6537c641ba2a4fe7f68563865ce0f254",
+   "excerpt": "See above"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-15519",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "3ca837b4-875b-5298-bbb7-80cae21d530e",
+  "anchor": "v.xxii/from-p23",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "ce3df4d818316dd10c7bca5ae8539c894dc07dbb",
+   "excerpt": "See"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-15520",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "3ca837b4-875b-5298-bbb7-80cae21d530e",
+  "anchor": "v.xxiii/from-p30",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "ce3df4d818316dd10c7bca5ae8539c894dc07dbb",
+   "excerpt": "See"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-15521",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "3ca837b4-875b-5298-bbb7-80cae21d530e",
+  "anchor": "v.xxiv/from-p48",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "f78b64c9e0f2ea24fddce2b0d809cb2855fed1a6",
+   "excerpt": "cf"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-15522",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "3ca837b4-875b-5298-bbb7-80cae21d530e",
+  "anchor": "v.xxv/from-p45",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "64a2e3e9bc5b4cd297d23de932339bb6c474455f",
+   "excerpt": "Cf"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-15523",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "3ca837b4-875b-5298-bbb7-80cae21d530e",
+  "anchor": "v.xxvi/from-p50",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "ce3df4d818316dd10c7bca5ae8539c894dc07dbb",
+   "excerpt": "See"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-15524",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "3ca837b4-875b-5298-bbb7-80cae21d530e",
+  "anchor": "v.xxx/from-p46",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "f78b64c9e0f2ea24fddce2b0d809cb2855fed1a6",
+   "excerpt": "cf"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-15525",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "3ca837b4-875b-5298-bbb7-80cae21d530e",
+  "anchor": "v.xxx/from-p57",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "ce3df4d818316dd10c7bca5ae8539c894dc07dbb",
+   "excerpt": "See"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-15526",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "3ca837b4-875b-5298-bbb7-80cae21d530e",
+  "anchor": "v.xxx/from-p57",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "3d637fc604995b51a048db0058a7c210e57a38cc",
+   "excerpt": "see"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-15527",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "3ca837b4-875b-5298-bbb7-80cae21d530e",
+  "anchor": "v.xxxi",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "64a2e3e9bc5b4cd297d23de932339bb6c474455f",
+   "excerpt": "Cf"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-15528",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "3ca837b4-875b-5298-bbb7-80cae21d530e",
+  "anchor": "v.xxxii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "ce3df4d818316dd10c7bca5ae8539c894dc07dbb",
+   "excerpt": "See"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-15529",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "3ca837b4-875b-5298-bbb7-80cae21d530e",
+  "anchor": "v.xxxv/from-p30",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "6d51a8ce951aa2f797a0d3f2c1bc6056969696ce",
+   "excerpt": "see p 448"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-15530",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "3ca837b4-875b-5298-bbb7-80cae21d530e",
+  "anchor": "v.xxxvi",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "64a2e3e9bc5b4cd297d23de932339bb6c474455f",
+   "excerpt": "Cf"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-15531",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "3ca837b4-875b-5298-bbb7-80cae21d530e",
+  "anchor": "v.xxxvi/from-p21",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "ce3df4d818316dd10c7bca5ae8539c894dc07dbb",
+   "excerpt": "See"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-15532",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "3ca837b4-875b-5298-bbb7-80cae21d530e",
+  "anchor": "v.xxxvi/from-p57",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "6e813f79ff144d20ecfc7a271d96c509edf340b7",
+   "excerpt": "See p 481"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-15533",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "3ca837b4-875b-5298-bbb7-80cae21d530e",
+  "anchor": "v.xxxvi/from-p62",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "3d637fc604995b51a048db0058a7c210e57a38cc",
+   "excerpt": "see"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-15534",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "3ca837b4-875b-5298-bbb7-80cae21d530e",
+  "anchor": "v.xxxvi/from-p62",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "3d637fc604995b51a048db0058a7c210e57a38cc",
+   "excerpt": "see"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-15535",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "3ca837b4-875b-5298-bbb7-80cae21d530e",
+  "anchor": "v.xxxvii/from-p39",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "418753e52f3f6ff9f73b557a3c14aa0400ba05ea",
+   "excerpt": "See p 514"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-15536",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "3ca837b4-875b-5298-bbb7-80cae21d530e",
+  "anchor": "v.xxxviii/from-p72",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "084e9c2d743253532f224967c107305ddddf9a69",
+   "excerpt": "Thanks be to God."
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
  },
  {
   "id": "rm-0035",
@@ -14429,6 +15303,63 @@
   "added_on": "2026-11-28"
  },
  {
+  "id": "rm-15225",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "525273c0-b8f4-5c1f-b44f-63834ce0a8ab",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 19
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-15234",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "525273c0-b8f4-5c1f-b44f-63834ce0a8ab",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 161
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-15201",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "525273c0-b8f4-5c1f-b44f-63834ce0a8ab",
+  "anchor": "iii.iii.v/from-p73",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "8d105cf44d3926289e65c1c83d8e37cb23fd049e",
+   "excerpt": "Compare"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
+ },
+ {
   "id": "rm-0043",
   "scope": "class",
   "collection": "church-fathers",
@@ -14465,6 +15396,82 @@
   "judgment": null,
   "added_by": "1.8a",
   "added_on": "2026-11-10"
+ },
+ {
+  "id": "rm-15226",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "550b88e4-a75a-533d-b615-7896b88e79f2",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 38
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-15236",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "550b88e4-a75a-533d-b615-7896b88e79f2",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 183
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-15206",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "550b88e4-a75a-533d-b615-7896b88e79f2",
+  "anchor": "iv.iii.vi/from-p10",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "b1227d2ef5edb14a1d4bf6dfb9871c3a17b42df0",
+   "excerpt": "comp"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-15207",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "550b88e4-a75a-533d-b615-7896b88e79f2",
+  "anchor": "iv.iii.x/from-p41",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "c33b6e5bad1b5310e37e02fa32f782050e35293b",
+   "excerpt": "Ref to"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
  },
  {
   "id": "rm-5029",
@@ -20005,6 +21012,63 @@
   "added_on": "2026-11-28"
  },
  {
+  "id": "rm-15227",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "790b93b0-64d2-5a94-bfe6-1ad8251cd72f",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 27
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-15241",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "790b93b0-64d2-5a94-bfe6-1ad8251cd72f",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 130
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-15215",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "790b93b0-64d2-5a94-bfe6-1ad8251cd72f",
+  "anchor": "v.iv.ix",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "26fdb8dc5f53f2014e695f18bca6b48fcc708852",
+   "excerpt": "R V Every Scripture inspired of God is also profitable c"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
+ },
+ {
   "id": "rm-14864",
   "scope": "class",
   "collection": "church-fathers",
@@ -23961,6 +25025,101 @@
   "added_on": "2026-11-28"
  },
  {
+  "id": "rm-15228",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "809380be-7582-5e71-ba25-b24cd44b7502",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 19
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-15242",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "809380be-7582-5e71-ba25-b24cd44b7502",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 85
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-15216",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "809380be-7582-5e71-ba25-b24cd44b7502",
+  "anchor": "v.v.ii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "fcb52e2066fe48522168560f676270efca4433fa",
+   "excerpt": "R V were"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-15217",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "809380be-7582-5e71-ba25-b24cd44b7502",
+  "anchor": "v.v.iv",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "9f2feb0f1ef425b292f2f94bc8482494df430413",
+   "excerpt": "love"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-15218",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "809380be-7582-5e71-ba25-b24cd44b7502",
+  "anchor": "v.v.iv/from-p22",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "7542c661b2a1c05fa94538f2536041cf75e0a37c",
+   "excerpt": "thy"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
+ },
+ {
   "id": "rm-5032",
   "scope": "document",
   "anchor": null,
@@ -26411,6 +27570,139 @@
   "judgment": null,
   "added_by": "1.8a",
   "added_on": "2026-11-10"
+ },
+ {
+  "id": "rm-15229",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "9891623c-0031-5979-940a-131a14900411",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 14
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-15243",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "9891623c-0031-5979-940a-131a14900411",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 48
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-15219",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "9891623c-0031-5979-940a-131a14900411",
+  "anchor": "v.vi.i/from-p20",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "e712261805016b7e9a4ed3041b6f1055bb9958e2",
+   "excerpt": "[Note.—The views of the Fathers on Slavery and Emancipation were very conservative, as slavery was interwoven with the…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-15220",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "9891623c-0031-5979-940a-131a14900411",
+  "anchor": "v.vi.iii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "ae71bb2eab894468a050c479b2049a9dab292696",
+   "excerpt": "in the knowledge"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-15221",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "9891623c-0031-5979-940a-131a14900411",
+  "anchor": "v.vi.iii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "016be27d8a41c4eaac99a01ed21138a1685487da",
+   "excerpt": "I had"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-15222",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "9891623c-0031-5979-940a-131a14900411",
+  "anchor": "v.vi.iii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "46140a1ed1cbb268aadf86c24df72005a31dace5",
+   "excerpt": "hearts"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-15223",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "9891623c-0031-5979-940a-131a14900411",
+  "anchor": "v.vi.iii/from-p14",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "153b80755f6e9626d28a082d5e90102777bd96ba",
+   "excerpt": "befitting"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
  },
  {
   "id": "rm-0076",
@@ -39774,6 +41066,177 @@
   "added_on": "2026-11-11"
  },
  {
+  "id": "rm-15230",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "c1c2cb76-ac74-5168-a4fd-8dabb3ed0517",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 44
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-15240",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "c1c2cb76-ac74-5168-a4fd-8dabb3ed0517",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 234
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-15208",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "c1c2cb76-ac74-5168-a4fd-8dabb3ed0517",
+  "anchor": "v.iii.ii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "a299e50aa1c008ce2b043437ad7aa8a203329622",
+   "excerpt": "The R V omits κυρίουand translates Christ Jesus our hope τῆς ἐλπίδος ἡμῶν"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-15209",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "c1c2cb76-ac74-5168-a4fd-8dabb3ed0517",
+  "anchor": "v.iii.iv",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "7727f387eab7d1d5eb168776ee91a7b3eb874bad",
+   "excerpt": "R V to his service εἰς διακονίαν"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-15210",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "c1c2cb76-ac74-5168-a4fd-8dabb3ed0517",
+  "anchor": "v.iii.vi",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "3f8a46ab8f7fd05db71cdd7c552068e1419c4928",
+   "excerpt": "my child τέκνον"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-15211",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "c1c2cb76-ac74-5168-a4fd-8dabb3ed0517",
+  "anchor": "v.iii.vi",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "b4568b7b876e78bec5f73fd5359204ba1345258a",
+   "excerpt": "mayest"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-15212",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "c1c2cb76-ac74-5168-a4fd-8dabb3ed0517",
+  "anchor": "v.iii.vii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "9988682e5ab031b52c46a080492acbfd2d966049",
+   "excerpt": "R V who willeth that all men should be saved c"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-15213",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "c1c2cb76-ac74-5168-a4fd-8dabb3ed0517",
+  "anchor": "v.iii.x",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "4ace8da9782d8a1175abd7ae2564209221f95143",
+   "excerpt": "through the"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-15214",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "c1c2cb76-ac74-5168-a4fd-8dabb3ed0517",
+  "anchor": "v.iii.xii/from-p19",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "c665747646311af3c7f8e59aee8c9b95833e995f",
+   "excerpt": "He who"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
+ },
+ {
   "id": "rm-13708",
   "scope": "class",
   "collection": "church-fathers",
@@ -40711,6 +42174,44 @@
   "judgment": null,
   "added_by": "5.6a",
   "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-15231",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "cb593a8c-1fb2-5cd3-8483-75c7ce3c2e87",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 29
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-15238",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "cb593a8c-1fb2-5cd3-8483-75c7ce3c2e87",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 136
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
  },
  {
   "id": "rm-0096",
@@ -41929,6 +43430,44 @@
   "added_on": "2026-11-28"
  },
  {
+  "id": "rm-15232",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "d2a40f5a-8c15-5870-bee7-43825f486e38",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 17
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-15239",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "d2a40f5a-8c15-5870-bee7-43825f486e38",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 16
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
+ },
+ {
   "id": "rm-5013",
   "scope": "document",
   "anchor": null,
@@ -42018,6 +43557,44 @@
   "judgment": null,
   "added_by": "1.8a",
   "added_on": "2026-11-10"
+ },
+ {
+  "id": "rm-15233",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "d2c05617-342a-54dc-98d9-da4298848908",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 31
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-15237",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "d2c05617-342a-54dc-98d9-da4298848908",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 238
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-04"
  },
  {
   "id": "rm-0099",

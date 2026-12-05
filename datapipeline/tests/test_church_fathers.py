@@ -95,8 +95,10 @@ def test_split_passages_have_complete_reader_boundaries():
     # and Leo's and Gregory the Great's five (NPNF2-12 and NPNF2-13); 134 with
     # Pseudo-Dionysius's five; 150 with Chrysostom's sixteen from NPNF1-09; 151 with his
     # homilies on Matthew (NPNF1-10); 153 with those on Acts and Romans (NPNF1-11); 155 with
-    # those on First and Second Corinthians (NPNF1-12).
-    assert len(docs) == 155
+    # those on First and Second Corinthians (NPNF1-12); 165 with the commentary on
+    # Galatians and the homilies on Ephesians to Philemon (NPNF1-13); 167 with those on John
+    # and Hebrews (NPNF1-14).
+    assert len(docs) == 167
     for doc in docs:
         groups = defaultdict(list)
         for passage in doc.passages:
@@ -923,6 +925,74 @@ def test_npnf112_builds_the_homilies_on_corinthians():
     assert "In this city (Acts xix. 16.) also" in text and "(1 Kings xxii. 23.)" in text
     assert "lapse of memory" not in text and "Achan" not in text and "Hom. 49." not in text
     assert unicodedata.normalize("NFC", "(καὶ τὸ [τοῦ])") in unicodedata.normalize("NFC", text)
+
+
+def test_npnf113_builds_galatians_to_philemon():
+    docs = build_documents(os.path.join(_SRC, "npnf113.xml"))
+    assert [(d.title, len(d.works)) for d in docs] == [
+        ("Commentary on the Epistle to the Galatians", 6),
+        ("Homilies on the Epistle to the Ephesians", 25),
+        ("Homilies on the Epistle to the Philippians", 16),
+        ("Homilies on the Epistle to the Colossians", 12),
+        ("Homilies on the First Epistle to the Thessalonians", 11),
+        ("Homilies on the Second Epistle to the Thessalonians", 5),
+        ("Homilies on the First Epistle to Timothy", 19),
+        ("Homilies on the Second Epistle to Timothy", 10),
+        ("Homilies on the Epistle to Titus", 6),
+        ("Homilies on the Epistle to Philemon", 4)]
+    labels = {d.title: list(dict.fromkeys(p.chapter_label for p in d.passages)) for d in docs}
+    # The commentary's chapters; Chrysostom's own arguments and introductory discourse.
+    assert labels["Commentary on the Epistle to the Galatians"][0] == "Chapter I · Verse 1–3"
+    assert labels["Homilies on the Epistle to the Philippians"][0] == "Introductory Discourse"
+    assert labels["Homilies on the Epistle to Philemon"][0] == "Argument"
+    assert labels["Homilies on the Second Epistle to the Thessalonians"][0] == "Homily I · Argument"
+    # Galatians VI opens with the verse it expounds, marked as its epigraph.
+    vi = next(p for p in docs[0].passages if p.chapter_key == "iii.iii.vi")
+    assert vi.content.startswith("“Brethren, even if a man be overtaken")
+    assert vi.metadata["headings"][0]["role"] == "epigraph"
+    text = "\n".join(p.content for d in docs for p in d.passages)
+    # Schaff's Revised Version renderings and the editors' pointers go; the translators'
+    # supplied words, their "(From …)" and the Scripture references stay.
+    for editor in ("R.V.", "[mayest]", "[He who]", "Plat. Phædr", "Ref. to", "See Septuagint",
+                   "Note.—The views of the Fathers on Slavery"):
+        assert editor not in text, editor
+    assert "world [age]" in text and "(From Matt. xxv. 6.)" in text
+    assert "(Isa. lii. 5, LXX. nearly.)" in text and "(1 Sam. x. 21. Septuagint.)" in text
+    assert "(2 Cor. i. 22.)" in text and "(Deut. xxix. 5.)" in text
+    assert "(Philip. iv. 5.)" in text and "(Rom. vii. 23.)" in text and "(Compare" not in text
+    # The spaces lost where footnotes stood are back.
+    assert "years,I went" not in text and "Ephesus,and" not in text
+
+
+def test_npnf114_builds_the_homilies_on_john_and_hebrews():
+    john, hebrews = build_documents(os.path.join(_SRC, "npnf114.xml"))
+    assert (john.title, len(john.works)) == ("Homilies on the Gospel of Saint John", 88)
+    assert (hebrews.title, len(hebrews.works)) == ("Homilies on the Epistle to the Hebrews", 35)
+    labels = list(dict.fromkeys(p.chapter_label for p in john.passages))
+    # His first homily is his preface; Hebrews opens with his argument.
+    assert labels[:2] == ["Homily I · Preface", "Homily II · John i. 1"]
+    assert hebrews.passages[0].chapter_label == "Argument"
+    assert john.passages[0].content.startswith("1. They that are spectators of the heathen")
+    # A reading printed in another class is its homily's epigraph (Homily XXXIV).
+    xxxiv = next(p for p in john.passages if p.chapter_key == "iv.xxxvi")
+    assert xxxiv.content.startswith("“The woman then left her water pot")
+    text = "\n".join(p.content for d in (john, hebrews) for p in d.passages)
+    # The editors' pointers and page references go; the references stay.
+    for editor in ("(See p.", "(Supra", "(Infra", "marg. of E.V.", "(Cf. ", "(cf. "):
+        assert editor not in text, editor
+    assert "(Rom. viii. 21.)" in text and "(Perhaps Jer. xxii. 13.)" in text
+    assert "[the Hebrews]" in text and "[It must be read thus:]" in text
+    # References Chrysostom relies on stay without the editor's pointer; the Septuagint's
+    # numbers lose their brackets, not their place.
+    assert "( 2 Tim. ii. 19; Num. xvi. 5 )" in text and "( Acts xii. 22, 23; i. 18 )" in text
+    xxi = "\n".join(p.content for p in hebrews.passages if p.chapter_key == "v.xxv")
+    for cited in ("( Ps. xc. 10; LXX. lxxxix. 10.)", "LXX. xlviii. 8", "LXX. 6", "LXX. Ps. xciv."):
+        assert cited in xxi, cited
+    assert ";.)" not in xxi
+    # The edition's "Thanks be to God." after the last homily's Amen goes; a chapter-only
+    # reference labels its homily.
+    assert hebrews.passages[-1].content.endswith("Amen.")
+    assert "Homily LXXI · John xiii" in labels
 
 
 def test_chrysostom_titles_label_or_stay_marked(npnf109):
