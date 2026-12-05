@@ -580,8 +580,9 @@ Councils with the sixteen Vatican II documents (Carter, 29 November 2026), not i
   decree. Its manifest entry carries that author, and `build_papal_page` in `ingest/councils.py`
   builds an entry with an author through the papal parser, as the vatican.va papal page it is,
   keeping the council's metadata and the ID and anchors a Vatican II page takes.
-  Title "In Spiritu Sancto (closing of the council)". The credit and the LEV row are the same as the
-  other Vatican II documents'.
+  Title "In Spiritu Sancto (closing of the council)". It shares the other Vatican II documents' credit and
+  status; its row alone also records the LEV excerpt basis, as the Decision log row "LEV texts from
+  vatican.va" asks of every such row.
 - **Size:** with the two texts below, three documents and about 4,000 words; they ride with phase
   1's batch, which then stages Councils as well as Papal documents.
 
