@@ -1285,7 +1285,7 @@ A fresh key `papal` is proposed rather than reusing `papal-documents`. Reusing i
   - Storage projection (including the transient staging copy) and actual growth recorded against 5.2's total.
   - Targeted questions answered from the new sources (Basil *On the Holy Spirit*, Cyril's *Catechetical Lectures* on baptism, Gregory's *Pastoral Rule*, Chrysostom *On the Priesthood*).
 - **Production safety:** Additions behind the publish lock, each PR's documents visible together in one apply. Rollback within the window is 2.2w's `rollback` command, which also points `chunks_live` back; later, a 2.2w apply that retires the PR's documents.
-- **Needs Carter:** Approve each lock-file PR and each 2.2w apply. Decide the Qdrant tier when the storage total reaches 5.2's stop. Before NPNF2-04's PR merges: whether the Meletian letters the Defence against the Arians prints stay (Pinnes's was written in the schism; NEEDS-CARTER, 5 Dec 2026).
+- **Needs Carter:** Approve each lock-file PR and each 2.2w apply. Decide the Qdrant tier when the storage total reaches 5.2's stop. Answered 5 Dec 2026: the Meletian documents in NPNF2-04's Defence against the Arians stay, credited (Decision log).
 - **Out of scope:** Replacing translations already in the corpus (P1.2 handles council sources; On the Incarnation moved in P1). Other Fathers not named in the plan (for example Bede and John Damascene, both before 750). Propose them later. Part 2 (above, Carter, 3 Dec 2026) takes the volumes it names, John Damascene's among them. The exception is the whole works 1.8e left for this item (Carter, 4 Nov 2026): each is added through `_WHOLE_WORK_DIVS` after its rule A to H check, or ruled out.
 
 ### 5.6b. Theologians and spiritual writers from CCEL ThML and Gutenberg text
