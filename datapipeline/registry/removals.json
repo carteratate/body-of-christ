@@ -73198,6 +73198,25 @@
   "added_on": "2026-11-28"
  },
  {
+  "id": "rm-10628",
+  "scope": "class",
+  "collection": "medieval",
+  "document_id": "6412f343-1a26-5f12-8032-378571c66abf",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Mabillon's and Eales's notes (ThML <note>), called in the passages, and an editor's remark printed in brackets in Letter LX's text, made a note; only their count is kept, as editor_note_count, and their Scripture references as footnotes. Of the edition's 101 notes, the 21 inside the letters' address lines (<h3>) leave with them uncounted.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 81
+  },
+  "judgment": null,
+  "added_by": "5.6b",
+  "added_on": "2026-12-03"
+ },
+ {
   "id": "rm-0127",
   "scope": "class",
   "collection": "medieval",
