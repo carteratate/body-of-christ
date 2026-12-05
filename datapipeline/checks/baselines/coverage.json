@@ -11,7 +11,7 @@
   "papal-documents": "feat/203-papal-universal-law e5c9867",
   "summa": "feat/1.7-summa-adapter 74b5329",
   "church-law": "feat/203-papal-universal-law e5c9867",
-  "roman-curia": "feat/5.3a-ddf-additions feb53589"
+  "roman-curia": "feat/5.3a-ddf-additions e94b1850"
  },
  "files": {
   "apostolic-exhortations/africae-munus.html": {
@@ -1881,8 +1881,8 @@
   },
   "roman-curia/venite-ad-me.html": {
    "body_chars": 150923,
-   "covered_chars": 150300,
-   "pct": 99.59
+   "covered_chars": 150725,
+   "pct": 99.87
   },
   "summa/summa.xml": {
    "body_chars": 14059391,
@@ -4814,8 +4814,8 @@
    "collection": "roman-curia",
    "source_file": "venite-ad-me.html",
    "body_chars": 150923,
-   "covered_chars": 150300,
-   "pct": 99.59
+   "covered_chars": 150725,
+   "pct": 99.87
   },
   "e6856549-e233-5e88-a3e5-3e4ab0d3c35d": {
    "collection": "roman-curia",
