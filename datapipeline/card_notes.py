@@ -107,6 +107,11 @@ PASSAGE_NOTES: dict[str, Note | None] = {
         ANASTASIUS,
     "From Hefele's account of the session, in W. R. Clark's translation (1896).": HEFELE,
     "Translated from another recension of this canon.": RECENSION,
+    # 5.6a part 2: De Decretis 27 (Carter, 3 Dec 2026).
+    "Athanasius here quotes two passages of Origen, left out because the Church condemned "
+    "Origen by name.": caution(
+        "incomplete", "Two passages of Origen quoted here are left out: the Church "
+                      "condemned Origen by name."),
     # The rejected-voice label says "condemned"; the sentence's absence is the caution,
     # and the caution names the bull that states the council's verdict (5.9).
     "Articles the council condemned, not its teaching. Its sentence is not available on "
@@ -334,6 +339,25 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
                                   "the other letters belong to."),),
     "A later addition to Basil's letter to Ambrose.": (
         caution("authorship", "A later addition to Basil's letter to Ambrose."),),
+    # 5.6a part 2: NPNF2-04 (the header names Pseudo-Athanasius or Anonymous).
+    "Not by Athanasius. Schwartz proposed Eustathius of Antioch; Scheidweiler, Marcellus "
+    "of Ancyra.": (caution("authorship", "Schwartz proposed Eustathius of Antioch as the "
+                                         "author; Scheidweiler, Marcellus of Ancyra."),),
+    "Not by Athanasius: unlike the first three in content, style and aim, it is written "
+    "against Marcellus of Ancyra's followers; its author is unknown.": (caution(
+        "authorship", "Unlike the first three Discourses in content, style and aim, it is "
+                      "written against Marcellus of Ancyra's followers; its author is "
+                      "unknown."),),
+    "Known only in Latin; Hefele doubts it, Schwartz and others hold it genuine.": (caution(
+        "authorship", "Known only in Latin; Hefele doubts it, Schwartz and others hold it "
+                      "genuine."),),
+    "A fourth-century chronicle of Alexandria, partly preserved in a Latin translation.": (
+        overview("A fourth-century chronicle of Alexandria, partly preserved in a Latin "
+                 "translation."),),
+    "The introduction to the Syriac collection of the Festal Letters, giving the date and "
+    "events of each year.": (overview("The introduction to the Syriac collection of the "
+                                      "Festal Letters, giving the date and events of each "
+                                      "year."),),
     "Not by Basil. The Second Council of Nicaea (787) quoted it as his.": (
         caution("authority", "The Second Council of Nicaea (787) quoted it as Basil's."),),
     # 3.2's fragment collections: how the text survives, on the record line.
@@ -455,6 +479,14 @@ PASSAGE_TRANSLATORS = {
                    "ix.cxxxvii", "ix.cxxxix", "ix.cciv", "ix.cciv/from-p7", "ix.ccv",
                    "ix.ccv/from-p14", "ix.ccv/from-p23", "ix.ccv/from-p26",
                    "ix.ccv/from-p27")}
+# NPNF2-04's personal letters are Robertson's translation, except Letters LII (to the
+# monks) and LIV (to Serapion), which he reprints from Miles Atkinson's in the Oxford
+# Library of the Fathers (1843) (his introduction to the letters; Quasten's list).
+ATKINSON = "Translated by Miles Atkinson, revised by Archibald Robertson (1892)"
+PASSAGE_TRANSLATORS.update({
+    ("ffd7d4c3-305f-5935-992b-b88a0d379435", anchor): ATKINSON
+    for anchor in ("xxv.iii.iv.vii", "xxv.iii.iv.vii/from-p15", "xxv.iii.iv.ix",
+                   "xxv.iii.iv.ix/from-p7", "xxv.iii.iv.ix/from-p12")})
 
 
 # --------------------------------------------------------------------------- translator
