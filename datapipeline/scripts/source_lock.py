@@ -188,7 +188,12 @@ def _manifest_index(sources: Path, collection: str) -> tuple[str | None, dict[st
     if not path.exists():
         return name, {}
     entries = json.loads(path.read_text(encoding="utf-8"))
-    return name, {e["file"]: e for e in entries if isinstance(e, dict) and e.get("file")}
+    named = {e["file"]: e for e in entries if isinstance(e, dict) and e.get("file")}
+    # A text in several pages names its other pages in `parts` (the first is its own).
+    for e in entries:
+        for part in (e.get("parts") or []) if isinstance(e, dict) else []:
+            named.setdefault(part["file"], part)
+    return name, named
 
 
 def _role_and_url(sources: Path, collection: str, rel: str,

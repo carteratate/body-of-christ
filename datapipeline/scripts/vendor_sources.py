@@ -860,6 +860,15 @@ def vendor_roman_curia(force: bool) -> None:
     _write_manifest(d, manifest)
 
 
+def _vatican_ii_pages(title: str, url: str) -> list[tuple[str, str]]:
+    """The files and URLs of a Vatican II text: its own page, then any further parts."""
+    fname = f"vat2-{_slug(title)}.html"
+    if title not in VATICAN_II_PARTS:
+        return [(fname, url)]
+    return [(fname if k == 0 else f"vat2-{_slug(title)}-{_slug(label)}.html", part_url)
+            for k, (label, part_url) in enumerate(VATICAN_II_PARTS[title])]
+
+
 def vendor_councils(force: bool) -> None:
     d = os.path.join(_SOURCES, "councils")
     os.makedirs(d, exist_ok=True)
@@ -878,32 +887,39 @@ def vendor_councils(force: bool) -> None:
             manifest.append({"council": title, "document": title, "year": year,
                              "council_number": n, "group": "ecumenical-1-20",
                              "url": url, "file": fname})
+        # The texts of the council's last days (VATICAN_II_AUTHORS, VATICAN_II_PARTS) come
+        # whole or not at all: every page they need is fetched before any is saved.
+        pages = {}
+        for title, _, _, url in VATICAN_II:
+            if title in VATICAN_II_AUTHORS or title in VATICAN_II_PARTS:
+                for fname, page_url in _vatican_ii_pages(title, url):
+                    if force or not os.path.exists(os.path.join(d, fname)):
+                        pages[fname] = _fetch(client, page_url)
+                        time.sleep(_DELAY)
+        failed = sorted(f for f, data in pages.items() if data is None)
+        if failed:
+            raise SystemExit(f"failed to download {', '.join(failed)}; no manifest written")
+        for fname, data in pages.items():
+            _save(d, fname, data, force)
         for title, doctype, year, url in VATICAN_II:
             fname = f"vat2-{_slug(title)}.html"
-            if not (os.path.exists(os.path.join(d, fname)) and not force):
+            if fname in pages or (os.path.exists(os.path.join(d, fname)) and not force):
+                print(f"  have: {fname}")
+            else:
                 data = _fetch(client, url)
                 if data is None:
                     continue
                 _save(d, fname, data, force)
                 time.sleep(_DELAY)
-            else:
-                print(f"  skip (exists): {fname}")
             entry = {"council": "Second Vatican Council", "document": title,
                      "document_type": doctype, "year": year,
                      "group": "vatican-ii", "url": url, "file": fname}
             if title in VATICAN_II_AUTHORS:
                 entry["author"] = VATICAN_II_AUTHORS[title]
             if title in VATICAN_II_PARTS:
-                entry["parts"] = []
-                for k, (label, part_url) in enumerate(VATICAN_II_PARTS[title]):
-                    part = fname if k == 0 else f"vat2-{_slug(title)}-{_slug(label)}.html"
-                    if k and not (os.path.exists(os.path.join(d, part)) and not force):
-                        data = _fetch(client, part_url)
-                        if data is None:
-                            continue
-                        _save(d, part, data, force)
-                        time.sleep(_DELAY)
-                    entry["parts"].append({"label": label, "url": part_url, "file": part})
+                entry["parts"] = [{"label": label, "url": page_url, "file": f}
+                                  for (label, _), (f, page_url)
+                                  in zip(VATICAN_II_PARTS[title], _vatican_ii_pages(title, url))]
             manifest.append(entry)
     _write_manifest(d, manifest)
 
@@ -988,6 +1004,8 @@ def _stamp(coll_dir: str, entry: dict) -> dict:
     is vendored a hash is the only thing that could distinguish a faithful download from
     a drifted or truncated one.
     """
+    if entry.get("parts"):      # a text in several pages: each page's own hash
+        entry = {**entry, "parts": [_stamp(coll_dir, p) for p in entry["parts"]]}
     path = os.path.join(coll_dir, entry.get("file", ""))
     if not entry.get("file") or not os.path.exists(path):
         return entry
@@ -1029,7 +1047,11 @@ def verify_manifest(coll_dir: str, name: str = "manifest.json") -> list[str]:
     if not os.path.exists(path):
         return [f"{name}: missing"]
     problems: list[str] = []
-    for entry in json.load(open(path, encoding="utf-8")):
+    entries = json.load(open(path, encoding="utf-8"))
+    # A text in several pages names its other pages in `parts` (the first is its own).
+    entries = entries + [p for e in entries for p in e.get("parts", [])
+                         if p.get("file") != e.get("file")]
+    for entry in entries:
         fname = entry.get("file")
         if not fname:
             continue
@@ -1041,7 +1063,7 @@ def verify_manifest(coll_dir: str, name: str = "manifest.json") -> list[str]:
         elif hashlib.sha256(open(fpath, "rb").read()).hexdigest() != entry["sha256"]:
             problems.append(f"{fname}: content differs from the manifest hash")
     on_disk = {f for f in os.listdir(coll_dir) if not f.endswith(".json")}
-    named = {e.get("file") for e in json.load(open(path, encoding="utf-8"))}
+    named = {e.get("file") for e in entries}
     for extra in sorted(on_disk - named):
         problems.append(f"{extra}: on disk, absent from the manifest")
     return problems

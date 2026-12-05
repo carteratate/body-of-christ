@@ -331,7 +331,7 @@ def build_papal_page(entry: dict, soup: BeautifulSoup) -> Document:
 
 
 # The genre label a papal page in Councils carries in its metadata, by document type.
-_PAPAL_PAGE_GENRES = {"brief": "apostolic-letter", "joint declaration": "joint-declaration"}
+_PAPAL_PAGE_GENRES = {"brief": "apostolic-letter", "joint declaration": "declaration"}
 # The dating line under a vatican.va speech's masthead: "8 December 1965", "December 7, 1965".
 _DATE_LINE = re.compile(r"^(?:\d{1,2} [A-Z][a-z]+ \d{4}|[A-Z][a-z]+ \d{1,2}, \d{4})$")
 
@@ -339,8 +339,8 @@ _DATE_LINE = re.compile(r"^(?:\d{1,2} [A-Z][a-z]+ \d{4}|[A-Z][a-z]+ \d{1,2}, \d{
 def build_parts(entry: dict) -> Document:
     """A Vatican II text vatican.va prints as several pages (the council's closing
     messages of 8 December 1965, papal coverage plan, phase 1): one chapter per page, in
-    the order the manifest's `parts` give, each a unit that cites the message by its label
-    and links to its own page. A page's capitals masthead and dating line are not text."""
+    the order the manifest's `parts` give, each a unit labelled with the message's name,
+    which `metadata.part_urls` maps to its own page, where its passages link. A page's capitals masthead and dating line are not text."""
     from ingest import papal_common
 
     title = entry["document"]
@@ -355,10 +355,9 @@ def build_parts(entry: dict) -> Document:
                 if not papal_common.is_shouting(x.text) and not _DATE_LINE.match(x.text)]
         key = make_anchor(dslug, slugify(part["label"]))
         b.add(body="\n\n".join(x.text for x in body), ref=f"{title}, {part['label']}",
-              base_anchor=key, ckey=key, clabel=part["label"], unit=None,
+              base_anchor=key, ckey=key, clabel=part["label"], unit=part["label"],
               meta={"council": "Second Vatican Council",
-                    "document_type": entry.get("document_type"), "year": entry["year"],
-                    "url": part["url"], "source_url": part["url"]},
+                    "document_type": entry.get("document_type"), "year": entry["year"]},
               segments=[Segment(f"p{k}/{x.segment.locator}", x.segment.text) for x in body])
     return Document(id=did, collection="councils", title=title,
                     author=entry.get("author", "Second Vatican Council"), year=entry["year"],
@@ -366,6 +365,9 @@ def build_parts(entry: dict) -> Document:
                               "document_type": entry.get("document_type"),
                               "year": entry["year"], "url": entry["url"],
                               "source_files": [p["file"] for p in entry["parts"]],
+                              # Each message's own page, by its unit label: where its
+                              # passages link (the API's `reader_access.access_fields`).
+                              "part_urls": {p["label"]: p["url"] for p in entry["parts"]},
                               "source_key": _source_key(entry), "anchor_scheme": ANCHOR_SCHEME},
                     passages=b.passages)
 

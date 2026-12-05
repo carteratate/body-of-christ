@@ -3405,8 +3405,8 @@
  {
   "collection": "councils",
   "path": "councils/manifest.json",
-  "sha256": "8f8049dd8e0b2bafd0515e0e22ef2da36f257207d5ecfc016107c2a4bf3d7cfe",
-  "bytes": 14657,
+  "sha256": "f71f659e91f08dd2707c600e783e34a9cb6506ec4f0f4250ed5ef9e46c41c8f4",
+  "bytes": 15843,
   "url": null,
   "acquired": "2026-12-03",
   "hashed_on": "2026-12-05",
