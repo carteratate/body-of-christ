@@ -1,17 +1,17 @@
 {
  "measured_on": {
-  "apostolic-exhortations": "feat/papal-sweep-1 d9ac310b",
-  "bible": "feat/papal-sweep-1 d9ac310b",
-  "canon-law": "feat/papal-sweep-1 d9ac310b",
-  "catechism": "feat/papal-sweep-1 d9ac310b",
-  "church-fathers": "feat/papal-sweep-1 d9ac310b",
-  "church-law": "feat/papal-sweep-1 d9ac310b",
-  "councils": "feat/papal-sweep-1 d9ac310b",
-  "encyclicals": "feat/papal-sweep-1 d9ac310b",
-  "medieval": "feat/papal-sweep-1 d9ac310b",
-  "papal-documents": "feat/papal-sweep-1 d9ac310b",
-  "roman-curia": "feat/papal-sweep-1 d9ac310b",
-  "summa": "feat/papal-sweep-1 d9ac310b"
+  "apostolic-exhortations": "feat/203-papal-universal-law e5c9867",
+  "bible": "feat/1.4a-bible-every-verse 66c7561",
+  "canon-law": "feat/400-canon-868-ore 024d6ee",
+  "catechism": "worktree-bridge-cse_01MzvQVhQofyfUudPetZQnd3 7ae3d38",
+  "church-fathers": "worktree-bridge-cse_01MzvQViEs9wBfe6rarDy8XB 7e34df7",
+  "church-law": "feat/203-papal-universal-law e5c9867",
+  "councils": "feat/papal-sweep-1 8c381d3f",
+  "encyclicals": "feat/papal-sweep-1 8c381d3f",
+  "medieval": "feat/5.6b-catherine-letters 8d40f3c5",
+  "papal-documents": "feat/papal-sweep-1 8c381d3f",
+  "roman-curia": "feat/papal-sweep-1 8c381d3f",
+  "summa": "feat/1.7-summa-adapter 74b5329"
  },
  "files": {
   "apostolic-exhortations/africae-munus.html": {
@@ -744,14 +744,14 @@
    "covered_chars": 1220760,
    "pct": 100.0
   },
-  "church-fathers/apostolic fathers.xml": {
-   "body_chars": 2065866,
-   "covered_chars": 2065866,
-   "pct": 100.0
-  },
   "church-fathers/anf09.xml": {
    "body_chars": 71598,
    "covered_chars": 71598,
+   "pct": 100.0
+  },
+  "church-fathers/apostolic fathers.xml": {
+   "body_chars": 2065866,
+   "covered_chars": 2065866,
    "pct": 100.0
   },
   "church-fathers/city-of-god.xml": {
@@ -830,8 +830,8 @@
    "pct": 96.92
   },
   "church-fathers/third-century-2.xml": {
-   "body_chars": 1679746,
-   "covered_chars": 1637875,
+   "body_chars": 1683730,
+   "covered_chars": 1641859,
    "pct": 97.51
   },
   "church-fathers/third-century-3.xml": {
@@ -855,8 +855,8 @@
    "pct": 100.0
   },
   "church-law/universi-dominici-gregis.html": {
-   "body_chars": 74768,
-   "covered_chars": 74173,
+   "body_chars": 74773,
+   "covered_chars": 74178,
    "pct": 99.2
   },
   "councils/ecum-19-council-of-trent.html": {
@@ -1560,8 +1560,8 @@
    "pct": 100.0
   },
   "papal-documents/indulgentiarum-doctrina.html": {
-   "body_chars": 28854,
-   "covered_chars": 28854,
+   "body_chars": 28856,
+   "covered_chars": 28856,
    "pct": 100.0
   },
   "papal-documents/maximum-illud.html": {
@@ -1620,8 +1620,8 @@
    "pct": 100.0
   },
   "papal-documents/rosarium-virginis-mariae.html": {
-   "body_chars": 72754,
-   "covered_chars": 72754,
+   "body_chars": 72777,
+   "covered_chars": 72777,
    "pct": 100.0
   },
   "papal-documents/salvifici-doloris.html": {
@@ -1965,9 +1965,9 @@
    "pct": 99.88
   },
   "summa/summa.xml": {
-   "body_chars": 14059201,
-   "covered_chars": 14047001,
-   "pct": 99.91
+   "body_chars": 14059391,
+   "covered_chars": 14048828,
+   "pct": 99.92
   }
  },
  "documents": {
@@ -2048,13 +2048,6 @@
    "covered_chars": 357940,
    "pct": 100.0
   },
-  "06695370-e1f2-52e3-b98a-ba69e59d8a99": {
-   "collection": "church-fathers",
-   "source_file": "npnf109.xml",
-   "body_chars": 33993,
-   "covered_chars": 33856,
-   "pct": 99.6
-  },
   "068a3eb9-e3c3-5fee-928f-4e0c47a88869": {
    "collection": "encyclicals",
    "source_file": "octobri-mense.html",
@@ -2075,13 +2068,6 @@
    "body_chars": 435448,
    "covered_chars": 435398,
    "pct": 99.99
-  },
-  "0769c32c-0783-54ce-96e2-def8a53b9014": {
-   "collection": "church-fathers",
-   "source_file": "npnf210.xml",
-   "body_chars": 364027,
-   "covered_chars": 364027,
-   "pct": 100.0
   },
   "078efd37-bdf3-5fc2-a605-6069671b61bb": {
    "collection": "roman-curia",
@@ -2300,13 +2286,6 @@
    "covered_chars": 2364,
    "pct": 98.71
   },
-  "1788b3a4-def4-559b-a270-7b8e0b6b6df6": {
-   "collection": "church-fathers",
-   "source_file": "npnf210.xml",
-   "body_chars": 67079,
-   "covered_chars": 67079,
-   "pct": 100.0
-  },
   "17a1609e-209e-5663-9504-a61e7ff6cf0f": {
    "collection": "medieval",
    "source_file": "../theologians/pg52057.txt",
@@ -2356,20 +2335,6 @@
    "covered_chars": 74708,
    "pct": 99.71
   },
-  "1aa96764-3fdc-5c93-bde9-bd04ad7cac7a": {
-   "collection": "church-fathers",
-   "source_file": "npnf210.xml",
-   "body_chars": 34795,
-   "covered_chars": 34795,
-   "pct": 100.0
-  },
-  "1af70a8d-7014-5bff-833c-0c5c2e0421e7": {
-   "collection": "church-fathers",
-   "source_file": "npnf109.xml",
-   "body_chars": 33176,
-   "covered_chars": 33176,
-   "pct": 100.0
-  },
   "1b076f40-5fda-5b42-9813-e2ef4510a65e": {
    "collection": "encyclicals",
    "source_file": "ad-caeli-reginam.html",
@@ -2390,13 +2355,6 @@
    "body_chars": 3899,
    "covered_chars": 3831,
    "pct": 98.26
-  },
-  "1c753b15-e075-58cd-9380-e240a03f6d2d": {
-   "collection": "church-fathers",
-   "source_file": "npnf210.xml",
-   "body_chars": 268435,
-   "covered_chars": 268435,
-   "pct": 100.0
   },
   "1d496a39-f816-530f-9fa8-bb26d015ddce": {
    "collection": "church-fathers",
@@ -2461,13 +2419,6 @@
    "covered_chars": 12185,
    "pct": 100.0
   },
-  "1e8b5295-89c3-5522-977d-2d695f799c35": {
-   "collection": "church-fathers",
-   "source_file": "npnf109.xml",
-   "body_chars": 26494,
-   "covered_chars": 26377,
-   "pct": 99.56
-  },
   "1f231634-8057-5ead-8e82-e150dbe0b39b": {
    "collection": "papal-documents",
    "source_file": "misericordia-et-misera.html",
@@ -2480,13 +2431,6 @@
    "source_file": "eng-web-c_usfm/72-LUKeng-web-c.usfm",
    "body_chars": 124358,
    "covered_chars": 124358,
-   "pct": 100.0
-  },
-  "20a3c86c-4463-520e-b8fd-e67dcebec19f": {
-   "collection": "church-fathers",
-   "source_file": "npnf210.xml",
-   "body_chars": 122218,
-   "covered_chars": 122218,
    "pct": 100.0
   },
   "211765d0-b041-5710-845f-5b6a7e016c39": {
@@ -2573,13 +2517,6 @@
    "covered_chars": 9816,
    "pct": 98.27
   },
-  "274d092b-0bfd-521f-a842-d44c221524eb": {
-   "collection": "church-fathers",
-   "source_file": "dionysius-works.xml",
-   "body_chars": 57263,
-   "covered_chars": 56894,
-   "pct": 99.36
-  },
   "2773f1b2-0d66-5b9e-a20d-aedbdbc0c98d": {
    "collection": "encyclicals",
    "source_file": "slavorum-apostoli.html",
@@ -2600,13 +2537,6 @@
    "body_chars": 1597,
    "covered_chars": 1530,
    "pct": 95.8
-  },
-  "29a7986e-a029-5564-82db-073de41e386e": {
-   "collection": "church-fathers",
-   "source_file": "npnf109.xml",
-   "body_chars": 93649,
-   "covered_chars": 93649,
-   "pct": 100.0
   },
   "29bf3975-5f39-5550-a949-6767cb666695": {
    "collection": "councils",
@@ -2723,9 +2653,9 @@
   "31b2bc0a-0b16-5002-822a-26d3215dd256": {
    "collection": "summa",
    "source_file": "summa.xml",
-   "body_chars": 14059201,
-   "covered_chars": 14047001,
-   "pct": 99.91
+   "body_chars": 14059391,
+   "covered_chars": 14048828,
+   "pct": 99.92
   },
   "3336c36c-c708-577d-81f9-de5c362c7ce5": {
    "collection": "church-fathers",
@@ -2783,20 +2713,6 @@
    "covered_chars": 101339,
    "pct": 100.0
   },
-  "37ca126c-d7ad-5dd4-b81d-4b73a1794951": {
-   "collection": "church-fathers",
-   "source_file": "npnf207.xml",
-   "body_chars": 566058,
-   "covered_chars": 564804,
-   "pct": 99.78
-  },
-  "38aaccbb-b742-5e87-9b0f-717540f36af1": {
-   "collection": "church-fathers",
-   "source_file": "npnf109.xml",
-   "body_chars": 48581,
-   "covered_chars": 48531,
-   "pct": 99.9
-  },
   "38b15a66-fbc3-560f-8a64-363a0ff24ced": {
    "collection": "medieval",
    "source_file": "../theologians/pg72411.txt",
@@ -2828,8 +2744,8 @@
   "3a68ef3f-b829-5e95-9eeb-f1ef299c4a38": {
    "collection": "church-fathers",
    "source_file": "second-century.xml",
-   "body_chars": 1199749,
-   "covered_chars": 1133900,
+   "body_chars": 1199822,
+   "covered_chars": 1133973,
    "pct": 94.51
   },
   "3accd4fa-5d35-53be-8436-a4f13c99321b": {
@@ -2979,13 +2895,6 @@
    "covered_chars": 140191,
    "pct": 100.0
   },
-  "44c82ac9-02be-5328-83eb-c107c7e45100": {
-   "collection": "church-fathers",
-   "source_file": "npnf109.xml",
-   "body_chars": 65073,
-   "covered_chars": 65007,
-   "pct": 99.9
-  },
   "44fd52c3-fdef-518e-a463-a3273f39764c": {
    "collection": "church-fathers",
    "source_file": "third-century-3.xml",
@@ -3052,8 +2961,8 @@
   "490f2ab1-3a1b-504b-8429-3b78bad7dc4a": {
    "collection": "papal-documents",
    "source_file": "indulgentiarum-doctrina.html",
-   "body_chars": 28854,
-   "covered_chars": 28854,
+   "body_chars": 28856,
+   "covered_chars": 28856,
    "pct": 100.0
   },
   "4a6d33e2-b8de-543c-8cae-4734e8d53de3": {
@@ -3147,13 +3056,6 @@
    "covered_chars": 155153,
    "pct": 99.98
   },
-  "51395eb3-7e46-5c74-8b1c-9f6b63720aa9": {
-   "collection": "church-fathers",
-   "source_file": "dionysius-works.xml",
-   "body_chars": 179290,
-   "covered_chars": 178394,
-   "pct": 99.5
-  },
   "517aabdf-6c5b-5025-bc9b-7a0f17760e8a": {
    "collection": "roman-curia",
    "source_file": "redemptionis-sacramentum.html",
@@ -3237,13 +3139,6 @@
    "body_chars": 10800,
    "covered_chars": 10759,
    "pct": 99.62
-  },
-  "590aec14-b0ad-517a-ac03-bddfb1fb19fe": {
-   "collection": "church-fathers",
-   "source_file": "dionysius-works.xml",
-   "body_chars": 10376,
-   "covered_chars": 9986,
-   "pct": 96.24
   },
   "59eb843d-bbc5-52e0-ac86-0d4cae939b8f": {
    "collection": "councils",
@@ -3349,13 +3244,6 @@
    "body_chars": 86923,
    "covered_chars": 86923,
    "pct": 100.0
-  },
-  "619bfcf9-8ae3-590c-94dd-bdb9be431c11": {
-   "collection": "church-fathers",
-   "source_file": "npnf213.xml",
-   "body_chars": 490720,
-   "covered_chars": 486796,
-   "pct": 99.2
   },
   "61fbb9cb-7924-588f-82b1-f789439a2603": {
    "collection": "apostolic-exhortations",
@@ -3483,13 +3371,6 @@
    "covered_chars": 29723,
    "pct": 99.03
   },
-  "6a8a7928-6f37-513a-9452-71292cc5b6fb": {
-   "collection": "church-fathers",
-   "source_file": "npnf210.xml",
-   "body_chars": 165466,
-   "covered_chars": 165466,
-   "pct": 100.0
-  },
   "6a8e9457-7405-57f4-a48d-335638555ef1": {
    "collection": "roman-curia",
    "source_file": "considerations-on-legislative-proposals-on-the-non-discrimination-of-homosexual-persons.html",
@@ -3546,13 +3427,6 @@
    "covered_chars": 23290,
    "pct": 100.0
   },
-  "70347ebd-4832-59b6-813f-aeb2e120837b": {
-   "collection": "church-fathers",
-   "source_file": "npnf207.xml",
-   "body_chars": 1009437,
-   "covered_chars": 1008476,
-   "pct": 99.9
-  },
   "7171aa99-9122-5e07-aefb-301f4795e3f9": {
    "collection": "encyclicals",
    "source_file": "communium-rerum.html",
@@ -3573,13 +3447,6 @@
    "body_chars": 8889,
    "covered_chars": 8889,
    "pct": 100.0
-  },
-  "73acfdb3-989b-5a1d-bf3a-4e0201c63e98": {
-   "collection": "church-fathers",
-   "source_file": "npnf112.xml",
-   "body_chars": 1318762,
-   "covered_chars": 1298424,
-   "pct": 98.46
   },
   "73eb7fdd-b401-5a95-a21e-0b0e9ce72188": {
    "collection": "encyclicals",
@@ -3602,13 +3469,6 @@
    "covered_chars": 271359,
    "pct": 98.79
   },
-  "75cc7965-7501-595d-af44-9997bb7498be": {
-   "collection": "church-fathers",
-   "source_file": "npnf208.xml",
-   "body_chars": 880553,
-   "covered_chars": 876137,
-   "pct": 99.5
-  },
   "760c4195-f5be-5141-90fc-8958fccd06ba": {
    "collection": "church-fathers",
    "source_file": "second-century.xml",
@@ -3622,13 +3482,6 @@
    "body_chars": 41557,
    "covered_chars": 37792,
    "pct": 90.94
-  },
-  "76c8f888-1ca9-5651-a718-7706948235d2": {
-   "collection": "church-fathers",
-   "source_file": "npnf210.xml",
-   "body_chars": 101532,
-   "covered_chars": 101532,
-   "pct": 100.0
   },
   "7855cbe8-58e5-544b-a6f9-628cc22ba212": {
    "collection": "encyclicals",
@@ -3651,13 +3504,6 @@
    "covered_chars": 239555,
    "pct": 99.97
   },
-  "7c8b8883-d895-53c8-9503-a33f21767746": {
-   "collection": "church-fathers",
-   "source_file": "npnf111.xml",
-   "body_chars": 1047830,
-   "covered_chars": 1009644,
-   "pct": 96.36
-  },
   "7d1b2dd5-88c0-50f9-ad3b-d4d65999a6b7": {
    "collection": "bible",
    "source_file": "eng-web-c_usfm/71-MRKeng-web-c.usfm",
@@ -3671,13 +3517,6 @@
    "body_chars": 597242,
    "covered_chars": 597242,
    "pct": 100.0
-  },
-  "7f052676-7c0c-5904-b257-7ca10d489010": {
-   "collection": "church-fathers",
-   "source_file": "npnf208.xml",
-   "body_chars": 189361,
-   "covered_chars": 184786,
-   "pct": 97.58
   },
   "7f6bc9ae-3566-5deb-8dbe-895238288fda": {
    "collection": "church-fathers",
@@ -3699,13 +3538,6 @@
    "body_chars": 270971,
    "covered_chars": 229359,
    "pct": 84.64
-  },
-  "806ab366-f7d7-5cdc-97c8-c22a1e0a57c2": {
-   "collection": "church-fathers",
-   "source_file": "npnf210.xml",
-   "body_chars": 252620,
-   "covered_chars": 252620,
-   "pct": 100.0
   },
   "807935f8-f62c-53b6-baae-0fd9f7a0aa20": {
    "collection": "medieval",
@@ -3826,13 +3658,6 @@
    "covered_chars": 16596,
    "pct": 99.82
   },
-  "89c72d94-efdd-5fe2-8e09-52e24d8c5322": {
-   "collection": "church-fathers",
-   "source_file": "npnf207.xml",
-   "body_chars": 163944,
-   "covered_chars": 163269,
-   "pct": 99.59
-  },
   "8b217fbe-7da2-515d-a9ad-3041866b7c63": {
    "collection": "bible",
    "source_file": "eng-web-c_usfm/87-PHMeng-web-c.usfm",
@@ -3903,13 +3728,6 @@
    "covered_chars": 1399,
    "pct": 100.0
   },
-  "9183de34-3f09-565f-bfc8-8e6109e0f1e5": {
-   "collection": "church-fathers",
-   "source_file": "npnf109.xml",
-   "body_chars": 60069,
-   "covered_chars": 60069,
-   "pct": 100.0
-  },
   "927d6248-3117-5b1c-bb92-feec32f70c55": {
    "collection": "encyclicals",
    "source_file": "magnifica-humanitas.html",
@@ -3923,13 +3741,6 @@
    "body_chars": 191503,
    "covered_chars": 191439,
    "pct": 99.97
-  },
-  "9398a664-a690-5431-a2cc-46046a3be21a": {
-   "collection": "church-fathers",
-   "source_file": "npnf208.xml",
-   "body_chars": 234800,
-   "covered_chars": 234567,
-   "pct": 99.9
   },
   "9452d2ac-6ca4-5bb0-aff4-1d245956c2a2": {
    "collection": "encyclicals",
@@ -3969,8 +3780,8 @@
   "96584290-90c2-50bc-9d3d-c353b8969e1f": {
    "collection": "church-fathers",
    "source_file": "second-century.xml",
-   "body_chars": 397547,
-   "covered_chars": 397547,
+   "body_chars": 397474,
+   "covered_chars": 397474,
    "pct": 100.0
   },
   "96723311-6eb4-5b12-8ab1-b7e07b00cb35": {
@@ -4113,13 +3924,6 @@
    "covered_chars": 108931,
    "pct": 99.97
   },
-  "9fcee0c7-2569-5831-9d00-17a8e6683ecf": {
-   "collection": "church-fathers",
-   "source_file": "npnf112.xml",
-   "body_chars": 705446,
-   "covered_chars": 704255,
-   "pct": 99.83
-  },
   "a129fd98-8659-56e0-907d-1556f4326af6": {
    "collection": "roman-curia",
    "source_file": "annus-internationalis-familiae.html",
@@ -4144,9 +3948,9 @@
   "a2b36c64-4f0a-5d36-bbe2-97fa74c4acbc": {
    "collection": "church-fathers",
    "source_file": "third-century-2.xml",
-   "body_chars": 65136,
-   "covered_chars": 64916,
-   "pct": 99.66
+   "body_chars": 69120,
+   "covered_chars": 68900,
+   "pct": 99.68
   },
   "a2c444e7-7708-5fc7-9dd0-ab4bd21e11f0": {
    "collection": "encyclicals",
@@ -4203,13 +4007,6 @@
    "body_chars": 263975,
    "covered_chars": 263975,
    "pct": 100.0
-  },
-  "a6627b58-1917-5f58-ab91-8054f951ff9b": {
-   "collection": "church-fathers",
-   "source_file": "npnf212.xml",
-   "body_chars": 361510,
-   "covered_chars": 355814,
-   "pct": 98.42
   },
   "a68727db-80e3-589e-bbb7-8a8cfd7dec88": {
    "collection": "bible",
@@ -4372,33 +4169,12 @@
    "covered_chars": 8940,
    "pct": 100.0
   },
-  "b685ad5e-ecd5-5145-8aa5-1a9fa29588bb": {
-   "collection": "church-fathers",
-   "source_file": "npnf210.xml",
-   "body_chars": 434036,
-   "covered_chars": 434036,
-   "pct": 100.0
-  },
   "b72bdc2f-d454-555e-ae4d-a582c13cfbce": {
    "collection": "roman-curia",
    "source_file": "inter-insigniores.html",
    "body_chars": 31856,
    "covered_chars": 31768,
    "pct": 99.72
-  },
-  "b754a44b-c0ee-52aa-8253-2277a0594f0a": {
-   "collection": "church-fathers",
-   "source_file": "npnf109.xml",
-   "body_chars": 43409,
-   "covered_chars": 43339,
-   "pct": 99.84
-  },
-  "b7c98b46-5298-5307-9324-c8b2d9802b6b": {
-   "collection": "church-fathers",
-   "source_file": "npnf212.xml",
-   "body_chars": 392596,
-   "covered_chars": 391172,
-   "pct": 99.64
   },
   "b83f3f51-e464-5edd-adc1-62da1bd47ab8": {
    "collection": "roman-curia",
@@ -4421,13 +4197,6 @@
    "covered_chars": 154941,
    "pct": 99.85
   },
-  "b977c6c4-8488-5eae-9764-a352d349e7d8": {
-   "collection": "church-fathers",
-   "source_file": "npnf109.xml",
-   "body_chars": 29540,
-   "covered_chars": 29540,
-   "pct": 100.0
-  },
   "b9b6fbbb-dec7-5a67-ad45-58965105c081": {
    "collection": "church-fathers",
    "source_file": "third-century.xml",
@@ -4445,8 +4214,8 @@
   "ba99edda-440c-599c-9b2c-5e65c2896c0a": {
    "collection": "church-law",
    "source_file": "universi-dominici-gregis.html",
-   "body_chars": 74768,
-   "covered_chars": 74173,
+   "body_chars": 74773,
+   "covered_chars": 74178,
    "pct": 99.2
   },
   "bb2ce4ce-5b00-5a10-9a06-d1a5c1343eb2": {
@@ -4497,13 +4266,6 @@
    "body_chars": 121418,
    "covered_chars": 121418,
    "pct": 100.0
-  },
-  "bd1f4fa9-4c3f-5060-bf99-aecd318faeaf": {
-   "collection": "church-fathers",
-   "source_file": "npnf109.xml",
-   "body_chars": 127918,
-   "covered_chars": 127876,
-   "pct": 99.97
   },
   "bd4adb5d-500e-5995-ab95-3f61fdc92067": {
    "collection": "councils",
@@ -4582,13 +4344,6 @@
    "covered_chars": 87720,
    "pct": 100.0
   },
-  "c2f654d7-c0c4-5b18-85ae-6fee05cd1b6a": {
-   "collection": "church-fathers",
-   "source_file": "dionysius-works.xml",
-   "body_chars": 90026,
-   "covered_chars": 89111,
-   "pct": 98.98
-  },
   "c370ad86-3a10-5343-909c-ff4f4e5aecd7": {
    "collection": "church-fathers",
    "source_file": "third-century-3.xml",
@@ -4651,13 +4406,6 @@
    "body_chars": 298391,
    "covered_chars": 298391,
    "pct": 100.0
-  },
-  "c804d079-57e3-5cbc-88a0-87d11127ab89": {
-   "collection": "church-fathers",
-   "source_file": "npnf109.xml",
-   "body_chars": 75916,
-   "covered_chars": 75875,
-   "pct": 99.95
   },
   "c98dc3ec-4bb3-5e76-ab31-01177ddebf44": {
    "collection": "apostolic-exhortations",
@@ -4764,13 +4512,6 @@
    "covered_chars": 51750,
    "pct": 99.92
   },
-  "d0e8ea44-a914-540c-88d1-1ae41ff92f6e": {
-   "collection": "church-fathers",
-   "source_file": "dionysius-works.xml",
-   "body_chars": 127357,
-   "covered_chars": 127272,
-   "pct": 99.93
-  },
   "d18ff09b-ac71-5a21-8e24-2dcdf1faa4ce": {
    "collection": "papal-documents",
    "source_file": "novo-millennio-ineunte.html",
@@ -4844,8 +4585,8 @@
   "d6cc48e2-30e8-5c73-aba2-9890c339531f": {
    "collection": "papal-documents",
    "source_file": "rosarium-virginis-mariae.html",
-   "body_chars": 72754,
-   "covered_chars": 72754,
+   "body_chars": 72777,
+   "covered_chars": 72777,
    "pct": 100.0
   },
   "d853e9ed-1e4d-5b16-87f3-6543030d7e2f": {
@@ -4904,13 +4645,6 @@
    "covered_chars": 26855,
    "pct": 100.0
   },
-  "dd9983d0-9a71-565c-b716-5f9da9b8363d": {
-   "collection": "church-fathers",
-   "source_file": "npnf109.xml",
-   "body_chars": 715552,
-   "covered_chars": 715276,
-   "pct": 99.96
-  },
   "ddb6c714-66fe-5599-8ac4-4903ee2953b0": {
    "collection": "papal-documents",
    "source_file": "in-unitate-fidei.html",
@@ -4932,40 +4666,12 @@
    "covered_chars": 210844,
    "pct": 95.75
   },
-  "e021db8b-91c1-5606-b4c5-b86d0041da30": {
-   "collection": "church-fathers",
-   "source_file": "npnf110.xml",
-   "body_chars": 2271026,
-   "covered_chars": 2270994,
-   "pct": 100.0
-  },
-  "e036fcbf-a2ef-55cc-81d2-9774cce3e07c": {
-   "collection": "church-fathers",
-   "source_file": "npnf109.xml",
-   "body_chars": 229655,
-   "covered_chars": 229655,
-   "pct": 100.0
-  },
-  "e0568c8b-d39f-5f43-9116-03ed1db98c03": {
-   "collection": "church-fathers",
-   "source_file": "npnf111.xml",
-   "body_chars": 1323839,
-   "covered_chars": 1292421,
-   "pct": 97.63
-  },
   "e06fa493-19f0-5c1d-be89-ea7cf80a971f": {
    "collection": "encyclicals",
    "source_file": "sacra-virginitas.html",
    "body_chars": 55237,
    "covered_chars": 55037,
    "pct": 99.64
-  },
-  "e167c39e-cf5c-5029-aba4-a8e56c5a00b6": {
-   "collection": "church-fathers",
-   "source_file": "npnf109.xml",
-   "body_chars": 35111,
-   "covered_chars": 35111,
-   "pct": 100.0
   },
   "e33e591b-9e2e-5059-974f-28c8e4ab6aae": {
    "collection": "councils",
@@ -5001,13 +4707,6 @@
    "body_chars": 51971,
    "covered_chars": 49624,
    "pct": 95.48
-  },
-  "e7750a2a-ddc8-53f5-9a88-c34ba73acd90": {
-   "collection": "church-fathers",
-   "source_file": "npnf212.xml",
-   "body_chars": 729479,
-   "covered_chars": 724443,
-   "pct": 99.31
   },
   "e7e81747-f9ed-5f3c-9ece-ac8b96a1ade0": {
    "collection": "roman-curia",
@@ -5156,13 +4855,6 @@
    "covered_chars": 21440,
    "pct": 100.0
   },
-  "f0b12f0b-a684-59f2-a5d5-b04e3791ec81": {
-   "collection": "church-fathers",
-   "source_file": "npnf109.xml",
-   "body_chars": 46987,
-   "covered_chars": 46805,
-   "pct": 99.61
-  },
   "f12b1923-3690-5a7a-8da7-46bb7f1e335f": {
    "collection": "church-fathers",
    "source_file": "third-century-3.xml",
@@ -5261,13 +4953,6 @@
    "covered_chars": 0,
    "pct": 100.0
   },
-  "f858b0f8-316a-5ed0-81b0-cf01acf27863": {
-   "collection": "church-fathers",
-   "source_file": "npnf109.xml",
-   "body_chars": 76726,
-   "covered_chars": 76571,
-   "pct": 99.8
-  },
   "f8faac83-ebf5-5a3c-850e-b9620465bc3d": {
    "collection": "church-fathers",
    "source_file": "apostolic fathers.xml",
@@ -5351,13 +5036,6 @@
    "body_chars": 38143,
    "covered_chars": 38143,
    "pct": 100.0
-  },
-  "fd809b86-2e8b-585d-943f-9a2f389eb28e": {
-   "collection": "church-fathers",
-   "source_file": "npnf212.xml",
-   "body_chars": 444687,
-   "covered_chars": 442486,
-   "pct": 99.51
   },
   "ff77001d-a2db-55f9-854b-cc1b3d0f7ab7": {
    "collection": "bible",
