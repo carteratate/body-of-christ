@@ -160,13 +160,13 @@ EXCLUDED = {
     },
     "npnf213.xml": {},
     # NPNF2-04: the two letters to Lucifer of Cagliari, which Saltet showed to be a
-    # Luciferian's forgeries (Carter, 3 Dec 2026).
+    # Luciferian's forgeries (Carter, 4 Dec 2026).
     "npnf204.xml": {
         div: ("rule-a", "Rule A: a forgery in Athanasius's name by a Luciferian, a member of "
                         "Lucifer of Cagliari's schism, which the testimony of the Fathers "
                         "(Jerome, Dialogue against the Luciferians) places outside the "
                         "Church, so not in communion when he wrote it "
-                        f"(Saltet, in {QUASTEN}, pp. 69-70; Carter, 3 Dec 2026; "
+                        f"(Saltet, in {QUASTEN}, pp. 69-70; Carter, 4 Dec 2026; "
                         f"{R1_ATHANASIUS}).",
               T_LUCIFERIAN, None)
         for div in ("xxv.iii.iv.v", "xxv.iii.iv.vi")},
@@ -185,7 +185,7 @@ EXCLUDED_DOCUMENTS = {
                      "the clergy of Alexandria and the Mareotis: the corpus gives both in "
                      "Hawkins's translation (ANF vol. 6, document Epistles on the Arian Heresy "
                      "and the Deposition of Arius); this copy in Robertson's is left out "
-                     "(Carter, 3 Dec 2026).",
+                     "(Carter, 4 Dec 2026).",
         T_DEPOSITION, None),
 }
 
@@ -261,7 +261,7 @@ RULE_A = {
     "church-fathers/npnf204/viii.ii": {
         **_PRESUMED,
         "decision_basis": "Alexander of Alexandria, in communion; this copy is left out as a "
-                          "duplicate of the ANF translation the corpus gives (Carter, 3 Dec "
+                          "duplicate of the ANF translation the corpus gives (Carter, 4 Dec "
                           "2026)."},
     **{f"church-fathers/npnf109/{div}": {
         **_DOCTOR_RULE_A,

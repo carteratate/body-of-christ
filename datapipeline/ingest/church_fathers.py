@@ -340,7 +340,8 @@ _NPNF_EDITOR_BRACKET = re.compile(r"\bA\.\s?V\.|\blxx\b", re.IGNORECASE)
 # absent…]", "[al., … So Bede.]"), and Feltoe's to the editors' chapters ("[as we said
 # above, chap. viii.]"). Their glosses ("[i.e. monks of St. Theodore]") and supplied words
 # stay, as Jackson's do.
-_NPNF_NOTE_BRACKET = re.compile(r"^\[(?:See |N\.B\.|A long passage|al\.,|as we said above)")
+_NPNF_NOTE_BRACKET = re.compile(r"^\[(?:See |N\.B\.|A long passage|al\.,|as we said above"
+                                r"|Other signatures\]|Also\]$)")
 # The same comparison printed in parentheses, by (file, paragraph id): the span as printed.
 _NPNF_EDITOR_SPANS = {
     ("npnf208.xml", "vii.vi-p56"): (" (A.V., “of” instead of “through a woman”)",),
@@ -929,6 +930,15 @@ class _NpnfEditor(Editor):
                 if id(block) not in read:
                     edit.removed.append(Removed(edit.locators[id(block)], "bracket",
                                                 span.strip()))
+            marks = npnf204.MARKS.get(block.get("id")) if self.source_file == npnf204.FILE \
+                else None
+            if marks is not None:
+                # Robertson's asterisks and list numbers among Letter XLVI's subscriptions.
+                found = marks.findall(marked)
+                marked = marks.sub("", marked)
+                if found and id(block) not in read:
+                    edit.removed.append(Removed(edit.locators[id(block)], "bracket",
+                                                " ".join(f.strip() for f in found)))
             if self.source_file == npnf204.FILE and block.get("id") in npnf204.OPENINGS:
                 # A Festal Letter known by its opening words: the head line before them goes
                 # (with any note in it), the quoted words stay.

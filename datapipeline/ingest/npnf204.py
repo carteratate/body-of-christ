@@ -163,10 +163,9 @@ DOCUMENTS: dict[str, tuple[Doc, ...]] = {
         Doc("p6", "p20", "Meletius of Lycopolis", "Schedule Presented by Meletius to "
                                                   "Alexander"),
         Doc("p27", "p31", "Clergy of Alexandria", "Letter of the Clergy of Alexandria"),
-        Doc("p33", "p34", "Clergy of the Mareotis", "Letter of the Clergy of the "
+        # The clergy's letter runs to its close in §75 and its signatures.
+        Doc("p33", "p42", "Clergy of the Mareotis", "Letter of the Clergy of the "
                                                     "Mareotis to the Council"),
-        Doc("p41", "p42", "Clergy of the Mareotis", "Signatures of the Clergy of the "
-                                                    "Mareotis"),
         Doc("p44", "p47", "Clergy of the Mareotis", "Letter of the Clergy of the "
                                                     "Mareotis to the Prefect"),
         Doc("p52", "p53", "Bishops of Egypt", "Letter of the Bishops of Egypt to the "
@@ -187,6 +186,14 @@ DOCUMENTS: dict[str, tuple[Doc, ...]] = {
                                             "Tyre"),
         Doc("p108", "p110", "Constantine II", "Letter of Constantine Caesar to the People "
                                               "of Alexandria"),),
+    # ------------------------------------------------ Defence of Dionysius
+    # Two paragraphs that are Dionysius's words, from his Refutation and Defence, with only
+    # Athanasius's "And after a little he goes on" between the extracts.
+    "xv.ii": (Doc("p39", "p39", "Dionysius of Alexandria", "Dionysius of Alexandria, from "
+                                                          "His Refutation and Defence"),
+              Doc("p43", "p43", "Dionysius of Alexandria", "Dionysius of Alexandria, from "
+                                                          "His Refutation and Defence, on "
+                                                          "the Trinity")),
     # ------------------------------------------------ Defence of the Nicene Definition
     "xiv.ii.vi": (
         Doc("p4", "p4", "Theognostus", "Theognostus on the Essence of the Son"),
@@ -273,13 +280,19 @@ DOCUMENTS: dict[str, tuple[Doc, ...]] = {
     "xxiii.ii": (
         Doc("p56", "p56", "Eusebius of Vercelli", "Subscription of Eusebius of Vercelli"),
         Doc("p57", "p57", "Asterius of Petra", "Subscription of Asterius"),
-        Doc("p60", "p60", "Paulinus of Antioch", "Subscription of Paulinus"),),
+        # Paulinus's statement, closed by Karterius's own subscription ("I Karterius pray
+        # for your health").
+        Doc("p60", "p60", "Paulinus of Antioch and Karterius", "Subscriptions of Paulinus "
+                                                               "and Karterius"),),
     # ------------------------------------------------ Letters of Athanasius
     "xxv.iii.iv.xi": (
         Doc("p2", "p4", "Jovian", "Letter of the Emperor Jovian to Athanasius"),
         Doc("p23", "p35", "Anonymous", "The Arians' Petitions to Jovian",
             rejected="The Arians' petitions to Jovian against Athanasius, which the "
                      "emperor rebuffs"),),
+    # Letter XLVI, from Sardica: the bishops' subscriptions after Athanasius's letter.
+    "xxv.iii.iv.i": (Doc("p10", "p12", "Bishops at Sardica", "Subscriptions of the Bishops "
+                                                             "at Sardica"),),
     "xxv.iii.iv.xii": (Doc("p3", "p3", "Anonymous", "From the Life of Pachomius"),),
     "xxv.iii.iv.xiii": (Doc("p2", "p2", "Anonymous", "From the Life of Pachomius"),),
 }
@@ -302,7 +315,7 @@ DATES = {
        for f in ("p12", "p20", "p28", "p37", "p43", "p49", "p55", "p62")},
     ("xiii.ii.ii.ii", "p6"): (None, "after 325"),
     **{("xiii.ii.ii.ii", f): _TYRE
-       for f in ("p27", "p33", "p41", "p44", "p52", "p56", "p59", "p65", "p70", "p82", "p98")},
+       for f in ("p27", "p33", "p44", "p52", "p56", "p59", "p65", "p70", "p82", "p98")},
     # Hemerius's letter: its "Augusti and Cæsars" make 337 the earliest likely date
     # (Robertson's note on it).
     ("xiii.ii.ii.ii", "p91"): (337, "337 or later"),
@@ -335,11 +348,13 @@ DATES = {
     ("xxii.ii.ii", "p180"): (359, "359"),
     ("xxii.ii.ii", "p189"): (360, "360"),
     ("xxii.ii.iii", "p45"): (None, "3rd century"),
+    **{("xv.ii", f): (None, "3rd century") for f in ("p39", "p43")},
     **{("xxii.ii.iii", f): (359, "359") for f in ("p96", "p101")},
     # The Tome
     **{("xxiii.ii", f): (362, "362") for f in ("p56", "p57", "p60")},
     # The Letter to Jovian
     **{("xxv.iii.iv.xi", f): (363, "363") for f in ("p2", "p23")},
+    ("xxv.iii.iv.i", "p10"): (343, "343"),
 }
 
 
@@ -350,6 +365,11 @@ def date_of(chapter: str) -> tuple[int | None, str] | None:
         return None
     return DATES.get((CONTINUES.get(chapter, chapter), doc.first))
 
+
+# The editor's markers in Letter XLVI's subscriptions: his asterisks over the names that
+# also sign the council's letter, and his numbers from the list of Sardica's bishops ("Liodorus
+# (26)"), by paragraph id (his note at xxv.iii.iv.i-p10 explains them). The names stay.
+MARKS = {"xxv.iii.iv.i-p12": re.compile(r"\*| \(\d{1,3}\)")}
 
 # Paragraphs cut under rule A, by chapter div: a writer rule A leaves out, quoted in
 # Athanasius's support (Carter, 3 Dec 2026), and the line between the quotations that
@@ -443,15 +463,14 @@ def _summary(block, classes) -> bool:
             and (len(t) < 300 or _italic_share(block) >= 0.6))
 
 
-def _chapter_div(parent, elem, first_id: str, attrs: dict) -> Element:
+def _chapter_div(elem, first_id: str) -> Element:
     """A chapter div holding `elem`'s paragraphs from `first_id` on, inserted after it."""
     blocks = list(elem)
     ids = [b.get("id") for b in blocks]
     at = ids.index(first_id)
     # Named for the paragraph it opens at, "<div>/part-p17" ("/p17" would read as a split
     # piece's name).
-    div = Element(elem.tag, {"id": f"{elem.get('id')}/part-{first_id.rsplit('-', 1)[1]}",
-                             **attrs})
+    div = Element(elem.tag, {"id": f"{elem.get('id')}/part-{first_id.rsplit('-', 1)[1]}"})
     for b in blocks[at:]:
         elem.remove(b)
         div.append(b)
@@ -519,7 +538,7 @@ def _cut(w: AthWork, elem, parent_map) -> None:
     parent = elem if whole else parent_map[elem]
     chapters = [(elem, first_kind)]
     for first, kind in reversed(cuts):
-        div = _chapter_div(parent, elem, prefix + first, {})
+        div = _chapter_div(elem, prefix + first)
         parent_map[div] = parent
         chapters.insert(1, (div, kind))
     at = len(list(elem)) - 1 if whole else list(parent).index(elem)

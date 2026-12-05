@@ -152,7 +152,6 @@ FATHERS_DATES = {
     _CF + "npnf204/xviii.ii": (357, "357", "II (Spanish), Athanasius, p. 40"),
     _CF + "npnf204/xix.ii": (357, "357", "II (Spanish), Athanasius, p. 40"),
     _CF + "npnf204/xx.ii": (358, "358", "II (Spanish), Athanasius, p. 40"),
-    _CF + "npnf204/xxi.ii": (358, "c. 358", "II (Spanish), Athanasius, pp. 30-31"),
     _CF + "npnf204/xxii.ii": (359, "359", "II (Spanish), Athanasius, p. 66"),
     _CF + "npnf204/xxiii.ii": (362, "362", "II (Spanish), Athanasius, p. 59"),
     _CF + "npnf204/xxiv.ii": (369, "369", "II (Spanish), Athanasius, p. 60"),
@@ -213,6 +212,9 @@ FATHERS_DATES = {
 }
 # Works inside a container, by (work_id, work_key), as FATHERS_DATES.
 FATHERS_WORK_DATES = {
+    # 5.6a: Athanasius's first three Discourses; the Fourth, not his, carries no date.
+    **{(_CF + "npnf204/xxi.ii", key): (358, "c. 358", "II (Spanish), Athanasius, pp. 30-31")
+       for key in ("xxi.ii.i.i", "xxi.ii.iii.i", "xxi.ii.iv.i")},
     # 5.6a: Ambrose's Sermon against Auxentius, among his letters: Palm Sunday 386.
     (_CF + "npnf210/v", "v.vii"): (386, "386", "III (Spanish), Ambrose, p. 204"),
     (_CF + "third-century-2/iii.iv", "iii.iv.ii.i"): (200, "c. 200", "II, Hippolytus"),
