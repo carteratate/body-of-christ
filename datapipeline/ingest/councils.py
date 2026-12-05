@@ -357,7 +357,8 @@ def build_parts(entry: dict) -> Document:
         b.add(body="\n\n".join(x.text for x in body), ref=f"{title}, {part['label']}",
               base_anchor=key, ckey=key, clabel=part["label"], unit=part["label"],
               meta={"council": "Second Vatican Council",
-                    "document_type": entry.get("document_type"), "year": entry["year"]},
+                    "document_type": entry.get("document_type"), "year": entry["year"],
+                    "source_file": part["file"]},
               segments=[Segment(f"p{k}/{x.segment.locator}", x.segment.text) for x in body])
     return Document(id=did, collection="councils", title=title,
                     author=entry.get("author", "Second Vatican Council"), year=entry["year"],

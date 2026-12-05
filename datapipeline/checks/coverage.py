@@ -12,7 +12,7 @@ import os
 import re
 import unicodedata
 from collections import Counter, defaultdict
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 from checks.source_text import CCC_FILE, SEGMENT_BREAK, SOURCES, SourceUnit
 from model import Document
@@ -333,14 +333,20 @@ def coverage(collection: str, documents: list[Document],
 
     result = CoverageResult(collection, {}, {})
     for name in files:
-        docs = placed[name]
+        # A text in several pages is measured page by page: each page against the
+        # passages built from it (`metadata.source_file`), never against another's.
+        docs = [replace(d, passages=[p for p in d.passages
+                                     if (p.metadata or {}).get("source_file") == name])
+                if (d.metadata or {}).get("source_files") else d
+                for d in placed[name]]
         fc = FileCoverage(name, [d.id for d in docs])
         fc.passage_chars = sum(len(p.content) for d in docs for p in d.passages)
         result.files[name] = fc
         for d in docs:
             dc = result.documents.setdefault(
                 d.id, DocumentCoverage(d.id, d.title, name))
-            dc.passage_chars = sum(len(p.content) for p in d.passages)
+            whole = next(x for x in placed[name] if x.id == d.id)
+            dc.passage_chars = sum(len(p.content) for p in whole.passages)
         text = _PassageText(docs)
 
         # (unit, sentence length, document index or None) for each measured sentence.

@@ -303,9 +303,19 @@ def _require_full_reader(doc_row, passage=None) -> None:
         raise restricted_error(url)
 
 
-async def _restricted_passage(conn, doc_row, anchor: str | None, schema: CorpusSchema):
-    """The visible passage an anchor names in an excerpt-only document, for its 403."""
-    if doc_row["reader_access"] != "excerpt" or not anchor:
+async def _restricted_passage(conn, doc_row, anchor: str | None, schema: CorpusSchema,
+                              chapter: str | None = None):
+    """The visible passage an anchor names in an excerpt-only document, for its 403. For
+    a text in several pages (`metadata.part_urls`), a request naming only a chapter names
+    its first passage, so the link opens that part's own page."""
+    if doc_row["reader_access"] != "excerpt":
+        return None
+    if not anchor and chapter and part_urls(doc_row["metadata"]):
+        return await conn.fetchrow(
+            f"SELECT id, content, unit_label FROM chunks c WHERE document_id=$1 "
+            f"AND chapter_key=$2{schema.visible('c')} ORDER BY position LIMIT 1",
+            doc_row["id"], chapter)
+    if not anchor:
         return None
     return await conn.fetchrow(
         f"SELECT id, content, unit_label FROM chunks c WHERE document_id=$1 AND anchor=$2{schema.visible('c')}",
@@ -526,7 +536,7 @@ async def get_document_reader(
             async def load(schema: CorpusSchema):
                 doc_row = await _fetch_document(conn, doc_uuid, schema)
                 _require_full_reader(
-                    doc_row, await _restricted_passage(conn, doc_row, anchor, schema))
+                    doc_row, await _restricted_passage(conn, doc_row, anchor, schema, chapter))
                 target_uuid, highlight, redirected_from = doc_uuid, anchor, None
 
                 # Resolve target chapter_key (explicit chapter > anchor > first chapter).
