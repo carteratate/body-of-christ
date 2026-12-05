@@ -152,6 +152,7 @@ _NORMS_FROM = {"indulgentiarum-doctrina": "NORMS"}
 _NORM = re.compile(r"^n\.\s?(\d{1,2})\s?[—–]\s*")
 # A pope's signature line ("PIUS XII POPE", "PAUL VI", "PIUS PP. XI"), which closes the text
 # above it. The same pattern is health_patterns.json's R9 `signature`.
+_INTITULATION = re.compile(r"\bSERVANT OF THE SERVANTS OF GOD\b")
 _FIRST_PAREN_CALLER = re.compile(r"\S\s?\(\d{1,2}\)")
 _POPE_SIGNATURE = re.compile(r"^(?:LEO|PIUS|BENEDICT|GREGORY|CLEMENT|JOHN|PAUL|FRANCIS|IOANNES|PAULUS)(?: [A-Z]+)*(?: PP\.)? [IVXL]+\.?(?: POPE)?$")
 # A numbered part's heading in capitals, in those documents.
@@ -760,7 +761,12 @@ def _pre_tokens(items: list[_Item], first_number: int) -> tuple[list[Token], lis
         text = item.text
         if item.el.name in ("h2", "h3", "h4") or _EDITORIAL.search(text):
             continue
-        if is_shouting(text) or _is_division(item):
+        if is_shouting(text) and _INTITULATION.search(text) and not prose:
+            # A bull's address set in capitals ("JOHN PAUL BISHOP SERVANT OF THE SERVANTS
+            # OF GOD TO ALL THE FAITHFUL … HEALTH AND THE APOSTOLIC BLESSING").
+            out.append(Token("preamble", None, text, [item.segment]))
+            shouted = True
+        elif is_shouting(text) or _is_division(item):
             if (_INTRODUCTION.match(text) or _ROMAN.match(text) or _MAJOR.match(text)) \
                     and not _CONTENTS_RANGE.search(text):
                 close_prose()
@@ -1044,7 +1050,9 @@ def document_from_tokens(entry: dict, collection: str, toks: list[Token], *,
     pre = [t for t in toks if t.kind == "preamble"
            and t.text.strip().casefold() != entry["title"].casefold()]
     if pre:
-        text = strip_leading_caps("\n\n".join(t.text for t in pre).strip()).strip()
+        text = "\n\n".join(t.text for t in pre).strip()
+        if not _INTITULATION.search(pre[0].text):      # an address in capitals is text
+            text = strip_leading_caps(text).strip()
         emit(text, f"{title} — Preamble", _anchor(slug, "preamble"),
              make_anchor(slug, "preamble"), "Preamble", None,
              [s for t in pre for s in t.segments])

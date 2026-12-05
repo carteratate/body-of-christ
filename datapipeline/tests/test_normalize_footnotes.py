@@ -27,3 +27,8 @@ def test_a_caller_parting_two_words_leaves_a_space():
 def test_without_paren_callers_a_parenthesised_number_is_text():
     assert strip_note_callers("the Edict of Milan (313), issued", parens=False) == \
         "the Edict of Milan (313), issued"
+
+
+def test_a_caller_after_a_straight_closing_quote():
+    assert strip_note_callers("not a nation.'(2)") == "not a nation.'"
+    assert strip_note_callers("the 'bread of angels' (77) that") == "the 'bread of angels' that"

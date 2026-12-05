@@ -706,7 +706,7 @@ _SITE_TEXT = {"cum-sancta-mater-ecclesia.html": re.compile(r"Perform bulk operat
               "exsurge-domine.html": re.compile(r"\{.*$", re.S)}
 _NUMBER_ONLY = re.compile(r"^\W*\d{1,3}\*?\W*$")
 _SMALL_PAREN_NUMBER = re.compile(r"\S\s?\(\d{1,2}\)")
-_TEXT_CALLER = re.compile(r"(?<=[A-Za-z\"”’.,;:!?)])\s?\(\d{1,3}\)"
+_TEXT_CALLER = re.compile(r"(?<=[A-Za-z\"”’'.,;:!?)])\s?\(\d{1,3}\)"
                           r"|(?<=[a-z\"”’)][.,;:])\d{1,3}(?=\s|$|[A-Z“\"])"
                           r"(?!\s+(?:Cor|Jn|John|Pt|Pet|Peter|Tim|Tm|Thes|Th|Sam|Sm|Kgs|Kg|Kings"
                           r"|Chr|Mac|Macc|Mc|Esd)\b)")

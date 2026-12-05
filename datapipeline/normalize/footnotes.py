@@ -16,7 +16,7 @@ def strip_footnote_markers(text: str) -> str:
 _SUP_CALLER = re.compile(r"^\W*\d{1,3}\*?\W*$")
 _LINK_CALLER = re.compile(r"^\W*\d{1,3}\W*$")
 _BRACKET_CALLER = re.compile(r"(?<=\S)\s*\[\s*\d{1,3}\s*\]")
-_PAREN_CALLER = re.compile(r"(?<=[A-Za-z\"”’.,;:!?)])\s?\(\d{1,3}\)")
+_PAREN_CALLER = re.compile(r"(?<=[A-Za-z\"”’'.,;:!?)])\s?\(\d{1,3}\)")
 _GLUED_CALLER = re.compile(r"(?<=[a-z\"”’)][.,;:])\d{1,3}(?=\s|$|[A-Z“\"])"
                            r"(?!\s+(?:Cor|Jn|John|Pt|Pet|Peter|Tim|Tm|Thes|Th|Sam|Sm|Kgs|Kg|Kings"
                            r"|Chr|Mac|Macc|Mc|Esd)\b)")

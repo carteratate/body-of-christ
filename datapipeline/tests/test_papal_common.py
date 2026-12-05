@@ -685,8 +685,10 @@ def test_a_greeting_after_the_masthead_is_the_preamble(built):
     assert built["octogesima-adveniens"].passages[0].content.startswith("To Cardinal Maurice Roy")
     assert built["vicesimus-quintus-annus"].passages[0].content.startswith(
         "To all my Brothers in the Episcopate")
-    # A title alone above the masthead is no preamble.
-    assert not built["incarnationis-mysterium"].passages[0].anchor.endswith("/preamble")
+    # A bull's address in capitals is its preamble; the title line above it is masthead.
+    assert built["incarnationis-mysterium"].passages[0].content.startswith(
+        "JOHN PAUL BISHOP SERVANT OF THE SERVANTS OF GOD TO ALL THE FAITHFUL")
+    assert built["misericordiae-vultus"].passages[0].content.endswith("GRACE, MERCY, AND PEACE")
 
 
 @vendored
