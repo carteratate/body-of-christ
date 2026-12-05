@@ -81165,6 +81165,25 @@
   "added_on": "2026-11-27"
  },
  {
+  "id": "rm-10649",
+  "scope": "class",
+  "collection": "medieval",
+  "document_id": "ade0e50a-7039-52ba-a24f-d3a6f57f74c5",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Manning's notes to his lectures (ThML <note>), called in the passages: two citations (Chillingworth's Works, St Leo's letter to Marcian) and seven Scripture references; only their count is kept, as editor_note_count, and the seven Scripture references are kept as footnotes.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 9
+  },
+  "judgment": null,
+  "added_by": "5.6b",
+  "added_on": "2026-12-05"
+ },
+ {
   "id": "rm-10610",
   "scope": "class",
   "collection": "medieval",

@@ -7959,6 +7959,16 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/manning-grounds.xml",
+  "sha256": "c4467154f74ec31da9a38545d7b7f24e81b8cded48625b9ba0f2af7eacb05a0c",
+  "bytes": 153308,
+  "url": "https://ccel.org/ccel/m/manning_henry/grounds.xml",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/teresa-castle2.xml",
   "sha256": "8ff410eb6ad0bb12f3003fc902c1ff706f506d01de3cb0e4e36ef9523b10eaf7",
   "bytes": 582155,

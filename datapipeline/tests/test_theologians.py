@@ -79,6 +79,7 @@ def test_the_documents_under_the_collection_key():
                             "The Dream of Gerontius",
                             "The Everlasting Man",
                             "The Glories of Mary",
+                            "The Grounds of Faith",
                             "The Idea of a University",
                             "The Interior Castle",
                             "The Life of Blessed Henry Suso by Himself",
@@ -97,7 +98,7 @@ def test_the_documents_under_the_collection_key():
                             "Anonymous", "Walter Hilton", "Blaise Pascal", "G. K. Chesterton",
                             "Thomas Aquinas (compiler)", "Jean-Pierre de Caussade",
                             "Catherine of Siena", "Bernard of Clairvaux", "Anselm",
-                            "Henry Suso", "Catherine of Genoa")
+                            "Henry Suso", "Catherine of Genoa", "Henry Edward Manning")
         # The source key is the file's path under sources/.
         assert "../" + d.metadata["source_key"] == d.metadata["source_file"]
     assert (_castle().year, _life().year) == (1577, 1565)
@@ -1671,3 +1672,30 @@ def test_genoa_is_three_works_credited_as_scholarship_holds():
     # The file's "CHAPTER XLL", between XL and XLII, reads XLI in label and text.
     assert any(label.startswith("Life · Chapter XLI. In what manner") for label in labels)
     assert "CHAPTER XLL" not in _text(doc)
+
+
+# --------------------------------------------------------------------------- Manning
+
+
+def test_grounds_of_faith_is_the_four_lectures_with_their_text():
+    doc = _built()["The Grounds of Faith"]
+    assert _labels(doc) == [
+        "Lecture I. Revealed Truth Definite and Certain",
+        "Lecture II. The Church a Historical Witness",
+        "Lecture III. The Church a Divine Witness",
+        "Lecture IV. Rationalism the Legitimate Consequence of Private Judgment"]
+    assert (doc.year, doc.translation) == (1852, None)
+    # Each lecture's lines lead it; St John xvii. 3 under them is an epigraph.
+    second = next(p for p in doc.passages if p.chapter_label.startswith("Lecture II."))
+    assert _heads(second) == [
+        ("LECTURE II.", 1, False), ("THE CHURCH A HISTORICAL WITNESS.", 1, True),
+        ("ST. JOHN xvii. 3.", None, False),
+        ("“This is life everlasting, that they may know Thee, the only true God, and "
+         "Jesus Christ whom Thou hast sent.”", None, False)]
+    text = _text(doc)
+    assert "it will be well to re-state the conclusions" in text   # the file's "re-stale"
+    for gone in ("NINTH EDITION", "CONTENTS", "THE END", "ed. Oxon."):   # a note
+        assert gone not in text, gone
+    # Manning's notes are counted; their Scripture references stay as footnotes.
+    assert sum(p.metadata.get("editor_note_count", 0) for p in doc.passages) == 9
+    assert sum(len(p.metadata.get("footnotes") or []) for p in doc.passages) == 7

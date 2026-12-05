@@ -539,6 +539,12 @@ Webb translated from Gerberon's edition as Migne reprints it (PL 158; his introd
 
 **Rule A.** The Holy Office examined her writings and found in them doctrine enough to prove her sanctity (Catholic Encyclopedia); she was beatified in 1675 and canonised in 1737. D'Alpa (p. 65) reports the works in the Spanish (1575, 1583–84) and Portuguese (1581) Indexes, never the Roman; the Holy Office's approval supersedes them. Nothing applies.
 
+## Addendum (5.6b, 5 Dec 2026): Manning's The Grounds of Faith (1852; the ninth edition)
+
+**Rule H.** The four lectures are Manning's own, given and published in 1852; the file is a later printing, the ninth edition, whose title page names him "Second Cardinal Archbishop of Westminster" (so after his creation as cardinal in 1875). CCEL's header gives "London: James Burns (1843)", the date of his Anglican sermons, which CCEL also holds; the text is the Catholic lectures.
+
+**Rule A.** Manning was received into the Catholic Church on 6 April 1851, so the lectures fall in his Catholic years. He was Archbishop of Westminster from 1865 and a cardinal from 1875; no Church act concerns this work. His Anglican sermons (CCEL `manning_henry/sermons01` to `sermons04`, 1843 to 1850) are before his reception and are not built. Nothing applies.
+
 ## Files
 
 - `datapipeline/registry/rule_a_R1.json`: 216 entries, as described above, and 16 more for Cyprian's correspondents since 3.1 (232).

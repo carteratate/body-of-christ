@@ -417,6 +417,11 @@ _NOTE_CALL = re.compile(r"\[\d+\](?=\u2063)")
 # file reads, as it should read). The Ninth Meditation's subject reads "upon to you"; the
 # same file's contents, from the same edition, prints "open to you".
 TEXT_FIXES = {("desales-devout_life.xml", "iii.xvii-p2"): (("upon to you", "open to you"),),
+              # The Grounds of Faith: "re-stale" for "re-state", and the epigraph's
+              # opening quotation mark, which the file drops in Lectures II and III.
+              ("manning-grounds.xml", "iii.ii-p2"): (("re-stale", "re-state"),),
+              ("manning-grounds.xml", "iii.ii-p1"): (("This is life", "“This is life"),),
+              ("manning-grounds.xml", "iii.iii-p1"): (("This is life", "“This is life"),),
               # The editors' remarks Bernard's file prints in brackets or parentheses inside
               # the text: a cross-reference, three variant readings, a "[sic]" on the
               # print's misspelling, a gloss, an alternative rendering and "cited from
@@ -2125,6 +2130,36 @@ def _catena_finish(doc: Document) -> Document:
     return doc
 
 
+# --------------------------------------------------------------------------- Manning
+
+# The Grounds of Faith (1852; the ninth edition, Burns & Oates, after 1875): its four
+# lectures (iii.i to iii.iv). Left out: the title page and contents (i, ii), the
+# printer's "THE END" and CCEL's indexes (iv). Each lecture's lines stay in the text, marked: "LECTURE I." and its title
+# at level 1 (the title repeats the label), and its text, St John xvii. 3, under them as an
+# epigraph with its reference. Manning's notes go (rule G); their Scripture references
+# are kept as footnotes.
+_MANNING_LECTURE = re.compile(r"^LECTURE ([IV]+)\.$")
+
+
+def _grounds_chapters(root):
+    out = []
+    for lecture in _div2s(_div(root, "iii")):
+        heads = [_text(h) for h in lecture if h.tag in _HEAD_TAGS and _text(h)]
+        m = _MANNING_LECTURE.match(heads[0]) if heads else None
+        # The printer's "THE END" closes the last lecture, a heading of its own: not
+        # Manning's, and not a heading the text keeps.
+        if heads[3:] == ["THE END"]:
+            heads = heads[:3]
+        if not m or len(heads) != 3:
+            raise ValueError(f"manning-grounds.xml: unexpected heads {heads!r}")
+        label = f"Lecture {m.group(1)}. {_title(heads[1]).rstrip('.')}"
+        text = next(p for p in lecture if p.tag == "p")
+        out.append((None, lecture, ChapterPlan(
+            label=label, lead=((heads[0], 1), (heads[1], 1, True), (heads[2], None)),
+            headings=((text.get("id"), None, False),))))
+    return out
+
+
 # --------------------------------------------------------------------------- Pascal, Chesterton
 
 # Pensées (Trotter, 1910, the Harvard Classics text): the fourteen sections of
@@ -2928,6 +2963,11 @@ WORKS: tuple[ThmlWork, ...] = (
              url="https://ccel.org/ccel/c/chesterton/everlasting.xml",
              title="The Everlasting Man", author="G. K. Chesterton", year=1925,
              translation=None, chapters=_everlasting_chapters, genre="other"),   # apologetics
+    # Manning gave the lectures in 1852, as a Catholic (received 1851); the file is the
+    # ninth edition. He wrote in English: no translation.
+    ThmlWork(file="manning-grounds.xml", url="https://ccel.org/ccel/m/manning_henry/grounds.xml",
+             title="The Grounds of Faith", author="Henry Edward Manning", year=1852,
+             translation=None, chapters=_grounds_chapters, genre="other"),   # lectures
     # Aquinas compiled the Matthew in 1262-1264 and the Mark about 1265.
     ThmlWork(file="aquinas-catena1.xml", url="https://ccel.org/ccel/a/aquinas/catena1.xml",
              title="Catena Aurea: Gospel of Matthew", author="Thomas Aquinas (compiler)",

@@ -2245,6 +2245,27 @@
  },
  {
   "collection": "medieval",
+  "file": "../theologians/manning-grounds.xml",
+  "div": "i",
+  "title": "Title Page.",
+  "item": "5.6b"
+ },
+ {
+  "collection": "medieval",
+  "file": "../theologians/manning-grounds.xml",
+  "div": "ii",
+  "title": "Prefatory Material.",
+  "item": "5.6b"
+ },
+ {
+  "collection": "medieval",
+  "file": "../theologians/manning-grounds.xml",
+  "div": "ii.i",
+  "title": "Contents.",
+  "item": "5.6b"
+ },
+ {
+  "collection": "medieval",
   "file": "../theologians/teresa-castle2.xml",
   "div": "ii",
   "title": "Note",
