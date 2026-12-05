@@ -510,8 +510,8 @@ Sancto*, 52 documents and 2,292 passages, registered by
 - Checks changed for pages these documents brought: a sentence ends at a bracketed note caller after
   its stop (`checks/coverage.py`); notes that open "1)" or after a rule of underscores are notes
   (`ingest/papal_common.py`, `checks/source_text.py`); R9 does not read a pope's signature as a
-  heading, and R12 allows "Q." before a Summa question number (`health_patterns.json`). Every
-  document already in the corpus builds exactly as before.
+  heading, and R12 allows "Q." before a Summa question number (`health_patterns.json`). Apart
+  from the corrections above, every document already in the corpus builds as before.
 
 | Pope | Year | Document | Genre | Why | Words |
 |---|---|---|---|---|---|
