@@ -12,7 +12,7 @@ from app.db import POOL_ACQUIRE_TIMEOUT_SECONDS, get_pool
 from app.models.auth import AuthUser
 from app.corpus_lifecycle import CorpusLifecycleError
 from app.corpus_schema import CorpusSchema
-from app.reader_access import (passage_source_url, restricted_error, source_credit,
+from app.reader_access import (part_urls, passage_source_url, restricted_error, source_credit,
                                source_url)
 from app.models.corpus import DocumentFacts, RedirectedFrom, WorkInfo
 from app.rag.steps import document_facts
@@ -298,6 +298,7 @@ def _require_full_reader(doc_row, passage=None) -> None:
     if doc_row["reader_access"] == "excerpt":
         url = source_url(doc_row["collection"], doc_row["metadata"])
         if passage is not None:
+            url = (part_urls(doc_row["metadata"]) or {}).get(passage.get("unit_label")) or url
             url = passage_source_url(url, chunk_id=passage["id"], content=passage["content"])
         raise restricted_error(url)
 
@@ -307,7 +308,7 @@ async def _restricted_passage(conn, doc_row, anchor: str | None, schema: CorpusS
     if doc_row["reader_access"] != "excerpt" or not anchor:
         return None
     return await conn.fetchrow(
-        f"SELECT id, content FROM chunks c WHERE document_id=$1 AND anchor=$2{schema.visible('c')}",
+        f"SELECT id, content, unit_label FROM chunks c WHERE document_id=$1 AND anchor=$2{schema.visible('c')}",
         doc_row["id"], anchor)
 
 

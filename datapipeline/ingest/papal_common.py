@@ -171,7 +171,8 @@ _SITE_CUT = {
 # Lines an editor or translator wrote about the document (C-18), never emitted.
 # An editor's lead-in, not the text: "Following is the text of the joint Catholic-Orthodox
 # declaration, approved by …" (the Joint Catholic–Orthodox Declaration of 1965).
-_EDITORIAL = re.compile(r"Holy Father addressed|Translation by|^Following is the text of\b")
+_EDITORIAL = re.compile(r"Holy Father addressed|Translation by"
+                        r"|^Following is the text of the joint Catholic-Orthodox declaration\b")
 _ENTITY_FIXES = {"&quuot;": "”"}
 # The number as misprinted, which a fix replaces: "Z 1. ", "1 4. " (split by markup), "28, ".
 _MISPRINTED_NUMBER = re.compile(r"^(?:[A-Z] )?\d[\d ]*[.,]\s+")

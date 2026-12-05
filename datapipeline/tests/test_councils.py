@@ -1398,7 +1398,8 @@ def test_the_closing_messages_are_one_document_a_chapter_each():
                       "To the Poor, the Sick and the Suffering", "To the Young"]
     assert msgs.passages[0].content.startswith("The hour for departure and separation has sounded.")
     # Each message links to its own page; no masthead or dating line is text.
-    assert msgs.passages[1].metadata["url"].endswith("_epilogo-concilio-governanti.html")
+    assert msgs.passages[1].unit_label == "To Rulers"
+    assert msgs.metadata["part_urls"]["To Rulers"].endswith("_epilogo-concilio-governanti.html")
     assert not any("CLOSING OF THE SECOND VATICAN" in p.content or "8 December 1965" in p.content
                    for p in msgs.passages)
     assert len(msgs.metadata["source_files"]) == 8

@@ -578,7 +578,7 @@ _SITE_CHROME = re.compile(
     r"^copyright\s*©|^©\s*copyright|automatically notified|more information about this site"
     r"|fan of our facebook|^search tips$|^sitemap$|return to (?:the )?home|^last updated\b"
     # An editor's lead-in the papal parser leaves out (its `_EDITORIAL`).
-    r"|^following is the text of\b",
+    r"|^following is the text of the joint catholic-orthodox declaration\b",
     re.IGNORECASE)
 # "12. Text", and "131.Later" where the source left out the space (but not "1.5").
 _PARA_NUMBER = re.compile(r"^\s*(\d{1,4})\s*\.(?=\s|$|[^\d\s])")

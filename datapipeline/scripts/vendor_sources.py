@@ -794,8 +794,9 @@ def vendor_councils(force: bool) -> None:
                     part = fname if k == 0 else f"vat2-{_slug(title)}-{_slug(label)}.html"
                     if k and not (os.path.exists(os.path.join(d, part)) and not force):
                         data = _fetch(client, part_url)
-                        if data is None:
-                            continue
+                        if data is None:    # never a document with a page missing
+                            raise SystemExit(f"{title}: {label} failed to download; "
+                                             "nothing written")
                         _save(d, part, data, force)
                         time.sleep(_DELAY)
                     entry["parts"].append({"label": label, "url": part_url, "file": part})
@@ -883,6 +884,8 @@ def _stamp(coll_dir: str, entry: dict) -> dict:
     is vendored a hash is the only thing that could distinguish a faithful download from
     a drifted or truncated one.
     """
+    if entry.get("parts"):      # a text in several pages: each page's own hash
+        entry = {**entry, "parts": [_stamp(coll_dir, p) for p in entry["parts"]]}
     path = os.path.join(coll_dir, entry.get("file", ""))
     if not entry.get("file") or not os.path.exists(path):
         return entry
@@ -924,7 +927,11 @@ def verify_manifest(coll_dir: str, name: str = "manifest.json") -> list[str]:
     if not os.path.exists(path):
         return [f"{name}: missing"]
     problems: list[str] = []
-    for entry in json.load(open(path, encoding="utf-8")):
+    entries = json.load(open(path, encoding="utf-8"))
+    # A text in several pages names its other pages in `parts` (the first is its own).
+    entries = entries + [p for e in entries for p in e.get("parts", [])
+                         if p.get("file") != e.get("file")]
+    for entry in entries:
         fname = entry.get("file")
         if not fname:
             continue
@@ -936,7 +943,7 @@ def verify_manifest(coll_dir: str, name: str = "manifest.json") -> list[str]:
         elif hashlib.sha256(open(fpath, "rb").read()).hexdigest() != entry["sha256"]:
             problems.append(f"{fname}: content differs from the manifest hash")
     on_disk = {f for f in os.listdir(coll_dir) if not f.endswith(".json")}
-    named = {e.get("file") for e in json.load(open(path, encoding="utf-8"))}
+    named = {e.get("file") for e in entries}
     for extra in sorted(on_disk - named):
         problems.append(f"{extra}: on disk, absent from the manifest")
     return problems
