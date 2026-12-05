@@ -455,6 +455,14 @@ PASSAGE_TRANSLATORS = {
                    "ix.cxxxvii", "ix.cxxxix", "ix.cciv", "ix.cciv/from-p7", "ix.ccv",
                    "ix.ccv/from-p14", "ix.ccv/from-p23", "ix.ccv/from-p26",
                    "ix.ccv/from-p27")}
+# NPNF2-04's personal letters are Robertson's translation, except Letters LII (to the
+# monks) and LIV (to Serapion), which he reprints from Miles Atkinson's in the Oxford
+# Library of the Fathers (1843) (his introduction to the letters; Quasten's list).
+ATKINSON = "Translated by Miles Atkinson, revised by Archibald Robertson (1892)"
+PASSAGE_TRANSLATORS.update({
+    ("ffd7d4c3-305f-5935-992b-b88a0d379435", anchor): ATKINSON
+    for anchor in ("xxv.iii.iv.vii", "xxv.iii.iv.vii/from-p15", "xxv.iii.iv.ix",
+                   "xxv.iii.iv.ix/from-p7", "xxv.iii.iv.ix/from-p12")})
 
 
 # --------------------------------------------------------------------------- translator
