@@ -260,7 +260,7 @@ HEADING_DIVS = {"teresa-life.xml": frozenset({"v"}),
 # Single paragraphs by id: in the Life, Báñez's signed note on the manuscript after
 # Teresa's last line (ch. xl) and the transcriber's page marker "{p. 479}" (Relation XI);
 # in the Castle, the printers' colophon.
-NOT_BODY_PARAGRAPHS = {# The Adornment's text in Latin ("Ecce sponsus venit, / exite obviam ei."), its
+NOT_BODY_PARAGRAPHS = {# The Adornment's text in Latin ("Ecce sponsus venit, / exile [sic] obviam ei."), its
                        # English the next paragraph (rule E, 3.3: a whole Latin paragraph goes).
                        "ruysbroeck-adornment.xml": {"iv.i-p1": "withheld", "iv.i-p2": "withheld"},
                        "teresa-life.xml": {"viii.xli-p58": "apparatus",
