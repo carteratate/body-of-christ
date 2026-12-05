@@ -260,7 +260,10 @@ HEADING_DIVS = {"teresa-life.xml": frozenset({"v"}),
 # Single paragraphs by id: in the Life, Báñez's signed note on the manuscript after
 # Teresa's last line (ch. xl) and the transcriber's page marker "{p. 479}" (Relation XI);
 # in the Castle, the printers' colophon.
-NOT_BODY_PARAGRAPHS = {"teresa-life.xml": {"viii.xli-p58": "apparatus",
+NOT_BODY_PARAGRAPHS = {# The Adornment's text in Latin ("Ecce sponsus venit, / exite obviam ei."), its
+                       # English the next paragraph (rule E, 3.3: a whole Latin paragraph goes).
+                       "ruysbroeck-adornment.xml": {"iv.i-p1": "withheld", "iv.i-p2": "withheld"},
+                       "teresa-life.xml": {"viii.xli-p58": "apparatus",
                                            "ix.xi-p12": "apparatus"},
                        # The printers' colophon after the Castle's last "Amen" ("HERE ENDS
                        # THE INTERIOR CASTLE … PRINTED BY THE BENEDICTINES OF STANBROOK").
@@ -1875,6 +1878,82 @@ def _conversion_chapters(root):
     return _text_chapters(_cut(paras, classify, "pg76305.txt"))
 
 
+# --------------------------------------------------------------------------- Ruusbroec
+
+# John of Ruusbroec's Adornment of the Spiritual Marriage (in three books), The Sparkling
+# Stone and The Book of Supreme Truth, in C. A. Wynschenk Dom's translation, edited by
+# Evelyn Underhill (Dent, 1916): each a work (D6), its title over its first chapter. A
+# chapter's lines ("CHAPTER I", its title) lead it, level 1, the title as the label's; a
+# book's lines ("HERE BEGINS", "THE FIRST BOOK") lead its first chapter, and the first book's
+# prologue is the book div's own text. One chapter (Book I, IX) prints its title as a
+# paragraph in capitals, marked the same. Left out: the title page, the contents, Underhill's
+# introduction (`editorial_divs.json`), the Adornment's text in Latin before its English
+# (rule E) and the notes (rule G).
+_RUUSBROEC_WORKS = (("iv", "The Adornment of the Spiritual Marriage"),
+                    ("v", "The Sparkling Stone"), ("vi", "The Book of Supreme Truth"))
+_RUUSBROEC_HEADS = ("h1", "h2", "h3")
+
+
+def _ruusbroec_heads(div) -> list[str]:
+    """The heading lines over a div's text (not a closing line after it, "HERE ENDS …")."""
+    heads = []
+    for el in div:
+        if el.tag in _RUUSBROEC_HEADS and _text(el):
+            heads.append(_text(el))
+        elif isinstance(el.tag, str) and (_text(el) or len(el)):
+            break
+    return heads
+
+
+def _ruusbroec_plan(book, div, work_key, work_label, lead=()):
+    heads = _ruusbroec_heads(div)
+    if len(heads) == 1:
+        first = next((p for p in div if p.tag == "p" and _text(p)), None)
+        if first is not None and _caps(_text(first)):
+            # Book I, IX prints its title as a paragraph in capitals: it leads the
+            # chapter as a heading line, as the others' do.
+            div.remove(first)
+            heads.append(_text(first))
+    number, title = heads[0], (heads[1] if len(heads) > 1 else None)
+    label = _title(number.rstrip(". "))
+    if title:
+        label += ". " + _caps_title(title)
+    own = tuple((h, 1, k == len(heads) - 1) for k, h in enumerate(heads))
+    return (book, div, ChapterPlan(label=_clip(label), lead=tuple(lead) + own,
+                                   work_key=work_key, work_label=work_label))
+
+
+def _ruusbroec_chapters(root):
+    out = []
+    for key, name in _RUUSBROEC_WORKS:
+        work = _div(root, key)
+        pending = [(h, 1) for h in _ruusbroec_heads(work)]
+        parts = _div2s(work)
+        books = [d for d in parts if [c for c in d if isinstance(c.tag, str) and c.tag == "div3"]]
+        if not books:                              # The Sparkling Stone, Supreme Truth
+            for k, chapter in enumerate(parts):
+                out.append(_ruusbroec_plan(None, chapter, key, name, pending if k == 0 else ()))
+            continue
+        for book_div in books:
+            heads = _ruusbroec_heads(book_div)
+            book = _caps_title(next(h for h in heads if h.startswith("THE ")))
+            chapters = [c for c in book_div if isinstance(c.tag, str) and c.tag == "div3"]
+            if any(p.tag == "p" and _text(p) for p in book_div):
+                # The first book's prologue: the book div's own text, under its lines.
+                out.append((book, book_div, ChapterPlan(
+                    label="Prologue", lead=tuple(pending) + tuple(
+                        (h, 1, h.startswith("PROLOGUE")) for h in heads),
+                    work_key=key, work_label=name)))
+                pending = []
+                lead_next = ()
+            else:
+                lead_next = tuple(pending) + tuple((h, 1) for h in heads)
+                pending = []
+            for k, chapter in enumerate(chapters):
+                out.append(_ruusbroec_plan(book, chapter, key, name, lead_next if k == 0 else ()))
+    return out
+
+
 # --------------------------------------------------------------------------- Catena Aurea
 
 # Aquinas's Catena Aurea on Matthew and Mark (the Oxford translation, 1841-1842; CCEL's
@@ -2209,14 +2288,16 @@ def _bernard_chapters(root):
 
 
 def _works(chapters, work: ThmlWork) -> list[Work] | None:
-    """The works (D6) a plan's chapters belong to, in order, each titled by its first
-    chapter's label and credited to the document's author unless `_WORK_AUTHORS` names
-    another (a letter to the author in his letters). None where no chapter has one."""
+    """The works (D6) a plan's chapters belong to, in order, each titled by its plan's
+    `work_label` (Ruusbroec's three) or else its first chapter's label, and credited to the
+    document's author unless `_WORK_AUTHORS` names another (a letter to the author in his
+    letters). None where no chapter has one."""
     out: dict[str, Work] = {}
     for _, _, plan in chapters:
         key = getattr(plan, "work_key", None)
         if key and key not in out:
-            out[key] = Work(work_key=key, ordinal=len(out) + 1, title=plan.label,
+            out[key] = Work(work_key=key, ordinal=len(out) + 1,
+                            title=plan.work_label or plan.label,
                             author=_WORK_AUTHORS.get((work.file, key), work.author))
     return list(out.values()) or None
 
@@ -2384,6 +2465,12 @@ WORKS: tuple[ThmlWork, ...] = (
              title="Some Letters of Saint Bernard", author="Bernard of Clairvaux", year=1153,
              translation=EALES_1904, chapters=_bernard_chapters, genre="letter",
              title_classes=frozenset({_BERNARD_ADDRESS_CLASS})),
+    ThmlWork(file="ruysbroeck-adornment.xml",
+             url="https://ccel.org/ccel/r/ruysbroeck/adornment.xml",
+             title="The Adornment of the Spiritual Marriage, The Sparkling Stone, The Book of "
+                   "Supreme Truth", author="John of Ruusbroec", year=1381,
+             translation="C. A. Wynschenk Dom (1916)", chapters=_ruusbroec_chapters,
+             genre="treatise"),
     ThmlWork(file="pg72411.txt", url="https://www.gutenberg.org/cache/epub/72411/pg72411.txt",
              title="The Glories of Mary", author="Alphonsus Liguori", year=1750,
              translation=ANONYMOUS_1852, chapters=_glories_chapters, genre="treatise",

@@ -478,6 +478,12 @@ Quasten's list of spurious writings (p. 523) reports Holl's proof that *In paral
 
 **Rule H.** Quasten (Spanish II): the eighty-eight homilies on John, shorter and more polemical than those on Matthew, "probablemente hacia el año 391", at Antioch (p. 488); the thirty-four on Hebrews in his last year at Constantinople, 403 to 404, published after his death from the shorthand notes of Constantine, a priest of Antioch (p. 500). Neither is doubted. Genuine.
 
+## Addendum (5.6b, 5 Dec 2026): John of Ruusbroec, The Adornment of the Spiritual Marriage, The Sparkling Stone, The Book of Supreme Truth
+
+**Rule H.** All three are Ruusbroec's, in the Flemish of his own manuscripts (the Groenendaal codices), and none is doubted: the *Adornment* (*Die geestelike brulocht*, about 1335), *The Sparkling Stone* (*Vanden blinkenden steen*) and *The Book of Supreme Truth* (*Boecsken der verclaringhe*, also called the *Samuel*), which he wrote late in life to explain passages of the *Adornment* that had been misread. Underhill's introduction (1916) gives the same account.
+
+**Rule A.** Jean Gerson criticised the third book of the *Adornment* (about 1400) as tending to pantheism; Jan van Schoonhoven, a canon of Groenendaal, defended it, and no Church act followed. Ruusbroec's works were never on the Index. Pius X confirmed his cult (beatification) in 1908. Nothing applies.
+
 ## Files
 
 - `datapipeline/registry/rule_a_R1.json`: 216 entries, as described above, and 16 more for Cyprian's correspondents since 3.1 (232).

@@ -69,6 +69,8 @@ def test_the_documents_under_the_collection_key():
                             "Revelations of Divine Love",
                             "Some Letters of Saint Bernard",
                             "St. Francis of Assisi",
+                            "The Adornment of the Spiritual Marriage, The Sparkling Stone, "
+                            "The Book of Supreme Truth",
                             "The Autobiography of St. Ignatius",
                             "The Catholic Church and Conversion",
                             "The Cloud of Unknowing",
@@ -89,7 +91,7 @@ def test_the_documents_under_the_collection_key():
                             "Thérèse of Lisieux", "Ignatius of Loyola",
                             "Alphonsus Liguori", "Brother Lawrence", "John Henry Newman",
                             "Anonymous", "Walter Hilton", "Blaise Pascal", "G. K. Chesterton",
-                            "Thomas Aquinas (compiler)", "Jean-Pierre de Caussade",
+                            "Thomas Aquinas (compiler)", "Jean-Pierre de Caussade", "John of Ruusbroec",
                             "Catherine of Siena", "Bernard of Clairvaux")
         # The source key is the file's path under sources/.
         assert "../" + d.metadata["source_key"] == d.metadata["source_file"]
@@ -1437,3 +1439,34 @@ def test_a_hyphen_at_a_line_end_joins_the_compound():
     assert G.paragraphs("the cell of true self-\nknowledge, and\nthe rest--\nthen") == [
         ("the cell of true self-knowledge, and the rest-- then", False)]
     assert "self-knowledge" in _text(_catherine()) and "self- " not in _text(_catherine())
+
+
+# --------------------------------------------------------------------------- Ruusbroec
+
+def _ruusbroec():
+    return _built()["The Adornment of the Spiritual Marriage, The Sparkling Stone, "
+                    "The Book of Supreme Truth"]
+
+
+def test_ruusbroec_is_three_works_with_the_adornments_books():
+    doc = _ruusbroec()
+    assert (doc.author, doc.year, doc.translation) == (
+        "John of Ruusbroec", 1381, "C. A. Wynschenk Dom (1916)")
+    assert [(w.work_key, w.title) for w in doc.works] == [
+        ("iv", "The Adornment of the Spiritual Marriage"), ("v", "The Sparkling Stone"),
+        ("vi", "The Book of Supreme Truth")]
+    labels = _labels(doc)
+    assert labels[0] == "The Adornment of the Spiritual Marriage · The First Book · Prologue"
+    assert ("The Adornment of the Spiritual Marriage · The First Book · Chapter IX. Showing "
+            "What Christ Will Do in the Day of Doom") in labels
+    assert "The Sparkling Stone · Prologue" in labels
+    assert labels[-1].startswith("The Book of Supreme Truth · Chapter XIV.")
+    first = doc.passages[0]
+    assert _heads(first) == [("THE ADORNMENT OF THE SPIRITUAL MARRIAGE", 1, False),
+                             ("HERE BEGINS", 1, False), ("THE FIRST BOOK", 1, False),
+                             ("PROLOGUE", 1, True)]
+    text = _text(doc)
+    # The text in Latin goes (rule E); its English follows. Underhill's introduction too.
+    assert "Ecce sponsus" not in text and text.find("Behold, the Bridegroom cometh") > 0
+    assert "Showing WHAT" not in text
+    assert sum(p.metadata.get("editor_note_count", 0) for p in doc.passages) == 51

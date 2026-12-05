@@ -1314,6 +1314,11 @@
    "covered_chars": 128200,
    "pct": 100.0
   },
+  "medieval/../theologians/ruysbroeck-adornment.xml": {
+   "body_chars": 363466,
+   "covered_chars": 363466,
+   "pct": 100.0
+  },
   "medieval/../theologians/teresa-castle2.xml": {
    "body_chars": 337397,
    "covered_chars": 337397,
@@ -3622,6 +3627,13 @@
    "body_chars": 51971,
    "covered_chars": 49624,
    "pct": 95.48
+  },
+  "e781bd12-6c7a-534e-a786-63dded3af173": {
+   "collection": "medieval",
+   "source_file": "../theologians/ruysbroeck-adornment.xml",
+   "body_chars": 363466,
+   "covered_chars": 363466,
+   "pct": 100.0
   },
   "e7f59083-cf95-54ad-a42b-979022ed7921": {
    "collection": "encyclicals",

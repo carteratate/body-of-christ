@@ -75061,6 +75061,25 @@
   "added_on": "2026-11-27"
  },
  {
+  "id": "rm-10645",
+  "scope": "class",
+  "collection": "medieval",
+  "document_id": "e781bd12-6c7a-534e-a786-63dded3af173",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Evelyn Underhill's notes (ThML <note>), called in the passages: commentary and the Flemish words translated, none a Scripture reference; only their count is kept, as editor_note_count. The notes inside heading lines leave with them uncounted.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 51
+  },
+  "judgment": null,
+  "added_by": "5.6b",
+  "added_on": "2026-12-05"
+ },
+ {
   "id": "rm-10605",
   "scope": "class",
   "collection": "medieval",
