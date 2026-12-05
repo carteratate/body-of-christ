@@ -39,7 +39,8 @@ _NON_SLUG = re.compile(r"[^a-z0-9]+")
 def _slug(text: str) -> str:
     """Lower-case ASCII words joined by hyphens; an accented letter keeps its letter
     ("Allorché" -> "allorche")."""
-    folded = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
+    folded = "".join(c for c in unicodedata.normalize("NFKD", text)
+                     if not unicodedata.combining(c))
     return _NON_SLUG.sub("-", folded.strip().lower()).strip("-")
 
 

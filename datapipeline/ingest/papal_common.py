@@ -976,7 +976,8 @@ def _clean(text: str, slug: str, callers: bool = True, parens: bool = True) -> s
 
 
 def _disambiguate_title(title: str, slug: str, year: int) -> str:
-    folded = unicodedata.normalize("NFKD", title).encode("ascii", "ignore").decode()
+    folded = "".join(c for c in unicodedata.normalize("NFKD", title)
+                     if not unicodedata.combining(c))
     base_slug = re.sub(r"[^a-z0-9]+", "-", folded.lower()).strip("-")
     return title if slug == base_slug else f"{title} ({year})"
 

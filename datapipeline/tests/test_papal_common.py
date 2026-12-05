@@ -724,6 +724,12 @@ def test_a_title_with_an_accent_is_its_own_slug():
     sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
     import vendor_sources
     assert vendor_sources._slug("Allorché fummo chiamati") == "allorche-fummo-chiamati"
+    # Only accents go; a dash still parts words.
+    assert vendor_sources._slug("Joint Catholic–Orthodox Declaration") \
+        == "joint-catholic-orthodox-declaration"
+    assert papal_common._disambiguate_title("Joint Catholic–Orthodox Declaration",
+                                            "joint-catholic-orthodox-declaration", 1965) \
+        == "Joint Catholic–Orthodox Declaration"
     assert papal_common._disambiguate_title("Allorché fummo chiamati",
                                             "allorche-fummo-chiamati", 1915) \
         == "Allorché fummo chiamati"
