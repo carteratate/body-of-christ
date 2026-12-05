@@ -42,7 +42,10 @@ def _drop_marker(m: re.Match) -> str:
 
 _WS = re.compile(r"\s+")
 _NON_ALNUM = re.compile(r"[\W_]+")
-_SENTENCE_END = re.compile(r"(?<=[.!?])\s+(?=[A-Z])")
+# A sentence also ends at a bracketed note caller after its stop ("a flock.[10] This", the
+# vatican.va pages of Pius XI's encyclicals), which `normalize` then drops.
+_SENTENCE_END = re.compile(r"(?:(?<=[.!?])|(?<=[.!?]\[\d\])|(?<=[.!?]\[\d\d\])|(?<=[.!?]\[\d\d\d\]))"
+                           r"\s+(?=[A-Z])")
 
 
 def normalize(text: str) -> str:

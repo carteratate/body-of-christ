@@ -309,7 +309,7 @@ def test_vatican2_registry_keeps_each_unit_on_its_id():
 @pytest.mark.skipif(not _vendored, reason="councils not vendored")
 def test_all_documents_build_and_are_clean():
     docs = build_documents()
-    assert len(docs) == 36          # 20 ecumenical + 16 Vatican II
+    assert len(docs) == 37          # 20 ecumenical + 16 Vatican II + In Spiritu Sancto
     for d in docs:
         assert d.passages, d.title
         anchors = [p.anchor for p in d.passages]
@@ -1374,3 +1374,14 @@ def test_trents_old_passages_follow_their_text():
     # Every old row is explained: a redirect, or the advert's removal.
     explained = set(r["old_passage_id"] for r in open_.values()) | {advert["passage_id"]}
     assert not [r["anchor"] for r in old if r["passage_id"] not in explained]
+
+
+@pytest.mark.skipif(not _vendored, reason="councils not vendored")
+def test_the_closing_brief_is_paul_vis_with_its_title_and_signature():
+    brief = next(d for d in build_documents()
+                 if d.metadata["source_key"] == "councils/vat2-in-spiritu-sancto-closing-of-the-council")
+    assert brief.author == "Pope Paul VI"
+    assert brief.title == "In Spiritu Sancto (closing of the council)"
+    assert brief.metadata["council"] == "Second Vatican Council"
+    assert brief.passages[0].anchor.startswith("in-spiritu-sancto-closing-of-the-council/")
+    assert brief.passages[-1].content.endswith("PAUL VI")
