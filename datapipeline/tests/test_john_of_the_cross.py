@@ -20,9 +20,16 @@ ASCENT = J.TREATISES[0]
     ("the wind of his love,’+ and again", "the wind of his love,’ and again"),
     ("descend with him.’ ††‘Be not afraid", "descend with him.’ ‘Be not afraid"),
     ("all that the ___ imagination may", "all that the imagination may"),
+    ("the word of His power,t—then all", "the word of His power,—then all"),
+    ("in Him.’§ But", "in Him.’ But"),
 ])
 def test_note_calls_and_specks_come_off(ocr, clean):
     assert J.strip_calls(ocr) == clean
+
+
+def test_lewiss_own_section_marks_stay():
+    text = "with unwonted brightness.’ iii. § 1. ‘The deep caverns’ § 2. As to the"
+    assert J.strip_calls(text) == text
 
 
 def test_words_that_look_like_calls_stay():
@@ -67,6 +74,78 @@ def test_a_chapter_out_of_order_or_a_missing_one_fails():
 def test_text_outside_a_chapter_fails():
     with pytest.raises(ValueError, match="outside a chapter"):
         J.chapters(SMALL, _text("Some text before any heading."))
+
+
+FLAME = J.Treatise("w", "scan", "work", "A Flame", 1585, 0, (), stanzas=2)
+
+
+def test_a_stanza_commentary_opens_a_chapter_at_each_stanza():
+    chapters = J.chapters(FLAME, _text(
+        "A FLAME OF LOVE.\n\nPROLOGUE.\n\nThe prologue.\n\nSTANZAS.\n\nI\n\nO living Flame.",
+        "II\n\nO sweet burn!\n\nEXPLANATION.\n\nThe Bride of Christ,",
+        "on fire.\n\nSTANZA II.\n\nO sweet burn!\n\nEXPLANATION.\n\nWe learn here.",
+        continues=(3,)))
+    assert [(c.key, c.label, c.paragraphs) for c in chapters] == [
+        ("prologue", "Prologue", ["The prologue."]),
+        ("stanzas", "The Stanzas", ["O living Flame.", "O sweet burn!"]),
+        ("stanza-1", "Stanza I", ["The Bride of Christ, on fire."]),
+        ("stanza-2", "Stanza II", ["O sweet burn!", "We learn here."])]
+    assert chapters[2].pages == ["2", "3"]   # its paragraph runs onto p. 3
+
+
+CANTICLE = J.Treatise("w", "scan", "work", "A Canticle", 1584, 0, (), stanzas=4)
+
+
+def test_introductions_pairs_and_speakers_in_a_stanza_commentary():
+    chapters = J.chapters(CANTICLE, _text(
+        "PROLOGUE.\n\nP.\n\nDIALOGUE BETWEEN THE SOUL AND CHRIST.\n\nI\n\nTHE BRIDE.\n\nWhere?",
+        "ARGUMENT.\n\nThe argument.\n\nEXPLANATION OF THE STANZAS.\n\nINTRODUCTION.\n\nThe soul,",
+        "considering.\n\nSTANZA I.\n\nTHE BRIDE.\n\nWhere?\n\nEXPLANATION.\n\nOne.",
+        "STANZAS II., III.\n\nV2.\n\nV3.\n\nTwo.\n\nSTANZA III.\n\nThree.\n\nINTRODUCTION.\n\nNow."
+        "\n\nSTANZA IV.\n\nV4.\n\nFour.", continues=(3,)))
+    assert [(c.key, c.label, c.paragraphs) for c in chapters] == [
+        ("prologue", "Prologue", ["P."]),
+        ("stanzas", "The Stanzas", ["The Bride.", "Where?"]),
+        ("argument", "Argument", ["The argument."]),
+        ("stanza-1", "Stanza I", ["The soul, considering.", "The Bride.", "Where?", "One."]),
+        ("stanza-2", "Stanzas II and III", ["V2.", "V3.", "Two."]),
+        ("stanza-3", "Stanza III", ["Three."]),
+        ("stanza-4", "Stanza IV", ["Now.", "V4.", "Four."])]
+
+
+def test_a_speaker_is_marked_and_never_ends_a_piece():
+    assert [p for p, _ in J._pieces(["x " * 1700, "The Bride.", "y " * 1700], {"The Bride."})] \
+        == [0, 1]
+    content = "The Bride.\n\nWhere hast Thou hidden Thyself?"
+    assert J._head_marks(content, {"The Bride.": 3}) == [
+        {"at": 0, "end": 10, "level": 3, "role": "heading"}]
+
+
+MAXIMS = J.Treatise("w", "scan", "work", "Maxims", 1591, 0, (), maxims=3, sections=2)
+
+
+def test_a_book_of_maxims_opens_a_chapter_per_section_and_counts_its_maxims():
+    chapters = J.chapters(MAXIMS, _text(
+        "SPIRITUAL MAXIMS.\n\nPROLOGUE.\n\nO my God.\n\nI.\n\nIMITATION OF CHRIST.\n\n1. There is",
+        "no progress.\n\nII.\n\nTHE THEOLOGICAL VIRTUES.\n\nFAITH.\n\n2. Faith.\n\n3. Hope.",
+        continues=(2,)))
+    assert [(c.key, c.label, c.paragraphs, c.heads) for c in chapters] == [
+        ("prologue", "Prologue", ["O my God."], {}),
+        ("section-1", "Section I. Imitation of Christ", ["1. There is no progress."], {}),
+        ("section-2", "Section II. The Theological Virtues", ["Faith.", "2. Faith.", "3. Hope."],
+         {"Faith.": 2})]
+    with pytest.raises(ValueError, match="maxim 3 after 1"):
+        J.chapters(MAXIMS, _text("PROLOGUE.\n\nP.\n\nI.\n\nA.\n\n1. A.\n\n3. C."))
+    assert J._maxim_range("1. A.\n\nFaith.\n\n2. B.") == "maxims 1–2"
+    assert J._maxim_range("O Lord.") is None
+
+
+def test_a_stanza_out_of_order_or_a_missing_one_fails():
+    with pytest.raises(ValueError, match="after stanza 1"):
+        J.chapters(FLAME, _text("PROLOGUE.\n\nP.\n\nSTANZAS.\n\nV.\n\nEXPLANATION.\n\nT."
+                                "\n\nSTANZA III.\n\nV.\n\nT."))
+    with pytest.raises(ValueError, match="1 stanzas"):
+        J.chapters(FLAME, _text("PROLOGUE.\n\nP.\n\nSTANZAS.\n\nV.\n\nEXPLANATION.\n\nT."))
 
 
 # --------------------------------------------------------------------------- frozen text
@@ -143,3 +222,154 @@ def test_the_passage_registry_holds_exactly_the_built_anchors(document):
         rows = [json.loads(line) for line in f if line.strip()]
     active = {r["anchor"] for r in rows if r["document_id"] == document.id and r["status"] == "active"}
     assert active == {p.anchor for p in document.passages}
+
+
+# --------------------------------------------------------------------------- the Living Flame
+
+FLAME_TEXT = J.TREATISES[1]
+needs_flame = pytest.mark.skipif(
+    not os.path.exists(FROZEN.replace(ASCENT.work, FLAME_TEXT.work)), reason="no frozen text")
+
+
+@pytest.fixture(scope="module")
+def flame():
+    return J.build_document(FLAME_TEXT)
+
+
+@needs_flame
+def test_the_living_flames_frozen_text_passed_its_gate():
+    from ocr.fixes import read_text
+    assert read_text(FLAME_TEXT.work)["gate"] == "pass"
+
+
+@needs_flame
+def test_the_living_flame_holds_its_prologue_poem_and_four_stanzas(flame):
+    keys = list(dict.fromkeys(p.chapter_key.split("/", 1)[1] for p in flame.passages))
+    assert keys == ["prologue", "stanzas", "stanza-1", "stanza-2", "stanza-3", "stanza-4"]
+    first = {p.chapter_key.split("/", 1)[1]: p for p in reversed(flame.passages)}
+    assert first["stanzas"].content.startswith("O living Flame of Love, That woundest tenderly")
+    assert first["stanza-1"].content.startswith("The Bride of Christ, feeling herself all on fire")
+    assert first["stanza-2"].content.startswith("O sweet burn! O delicious wound!")
+    assert first["stanza-3"].content.startswith("O Lamps of fire, In whose splendours")
+    assert first["stanza-4"].content.startswith("How gently and how lovingly")
+    assert flame.passages[-1].content.endswith("This is the reason why I quit the subject.")
+    assert all(p.metadata["text_source"] == "ocr" for p in flame.passages)
+    assert len({p.anchor for p in flame.passages}) == len(flame.passages)
+
+
+@needs_flame
+def test_no_heading_or_note_mark_reaches_a_living_flame_passage(flame):
+    for p in flame.passages:
+        assert not re.search(r"\bSTANZA\b|EXPLANATION\.|[*†‡¶|{}¢®©~_+%€]|§(?! \d)|[,;]t\b",
+                             p.content), p.anchor
+    short = [(p.anchor, q) for p in flame.passages for q in p.content.split("\n\n")
+             if len(q.split()) <= 14 and not re.search(r"[.?!:;”’)'\"]$", q.strip())]
+    assert short == []
+
+
+@needs_flame
+def test_the_passage_registry_holds_exactly_the_living_flames_anchors(flame):
+    import json
+    path = os.path.join(os.path.dirname(FROZEN), "..", "..", "registry", "passages", "medieval.jsonl")
+    with open(path, encoding="utf-8") as f:
+        rows = [json.loads(line) for line in f if line.strip()]
+    active = {r["anchor"] for r in rows if r["document_id"] == flame.id and r["status"] == "active"}
+    assert active == {p.anchor for p in flame.passages}
+
+
+# --------------------------------------------------------------------------- the Canticle
+
+CANTICLE_TEXT = J.TREATISES[2]
+needs_canticle = pytest.mark.skipif(
+    not os.path.exists(FROZEN.replace(ASCENT.work, CANTICLE_TEXT.work)), reason="no frozen text")
+
+
+@pytest.fixture(scope="module")
+def canticle():
+    return J.build_document(CANTICLE_TEXT)
+
+
+@needs_canticle
+def test_the_canticles_frozen_text_passed_its_gate():
+    from ocr.fixes import read_text
+    assert read_text(CANTICLE_TEXT.work)["gate"] == "pass"
+
+
+@needs_canticle
+def test_the_canticle_holds_its_forty_stanzas(canticle):
+    from headings import problems
+    keys = list(dict.fromkeys(p.chapter_key.split("/", 1)[1] for p in canticle.passages))
+    numbers = [n for n in range(1, 41) if n != 21]   # XX and XXI share one chapter
+    assert keys == ["prologue", "stanzas", "argument"] + [f"stanza-{n}" for n in numbers]
+    labels = {p.chapter_label for p in canticle.passages}
+    assert {"Stanzas XIV and XV", "Stanza XV", "Stanzas XX and XXI", "Stanza XL"} <= labels
+    assert canticle.passages[-1].content.endswith(
+        "together with the Father and the Holy Ghost, in saecula saeculorum.")
+    for p in canticle.passages:
+        assert not re.search(r"\bSTANZAS?\b|EXPLANATION\.|INTRODUCTION\.|[*†‡¶|{}¢®©~_+%€]|§(?! \d)",
+                             p.content), p.anchor
+        assert problems(p.content, (p.metadata or {}).get("headings")) == [], p.anchor
+    short = [(p.anchor, q) for p in canticle.passages for q in p.content.split("\n\n")
+             if len(q.split()) <= 14 and not re.search(r"[.?!:;”’)'\"]$", q.strip())]
+    assert short == []
+
+
+@needs_canticle
+def test_the_passage_registry_holds_exactly_the_canticles_anchors(canticle):
+    import json
+    path = os.path.join(os.path.dirname(FROZEN), "..", "..", "registry", "passages", "medieval.jsonl")
+    with open(path, encoding="utf-8") as f:
+        rows = [json.loads(line) for line in f if line.strip()]
+    active = {r["anchor"] for r in rows if r["document_id"] == canticle.id and r["status"] == "active"}
+    assert active == {p.anchor for p in canticle.passages}
+
+
+# --------------------------------------------------------------------------- the Maxims
+
+MAXIMS_TEXT = J.TREATISES[3]
+needs_maxims = pytest.mark.skipif(
+    not os.path.exists(FROZEN.replace(ASCENT.work, MAXIMS_TEXT.work)), reason="no frozen text")
+
+
+@pytest.fixture(scope="module")
+def maxims():
+    return J.build_document(MAXIMS_TEXT)
+
+
+@needs_maxims
+def test_the_maxims_frozen_text_passed_its_gate():
+    from ocr.fixes import read_text
+    assert read_text(MAXIMS_TEXT.work)["gate"] == "pass"
+
+
+@needs_maxims
+def test_the_maxims_run_one_to_363_through_twelve_sections(maxims):
+    from headings import problems
+    numbers = [int(q.split(".", 1)[0]) for p in maxims.passages for q in p.content.split("\n\n")
+               if re.match(r"\d+\. ", q)]
+    assert numbers == list(range(1, 364))
+    keys = list(dict.fromkeys(p.chapter_key.split("/", 1)[1] for p in maxims.passages))
+    assert keys == ["prologue"] + [f"section-{n}" for n in range(1, 13)]
+    assert maxims.metadata["genre"] == "other"
+    marked = [(p.content[m["at"]:m["end"]], m["level"]) for p in maxims.passages
+              for m in (p.metadata or {}).get("headings") or []]
+    assert ("Fear of God.", 2) in marked and ("Poverty of Spirit.", 2) in marked
+    assert len(marked) == 17      # the sub-heads under sections II, III, IV, VI, IX, X and XI
+    for p in maxims.passages:
+        assert not re.search(r"[*†‡¶|{}¢®©~_+%€]|\b[A-Z]{4,}\b", p.content), p.anchor
+        assert problems(p.content, (p.metadata or {}).get("headings")) == [], p.anchor
+        if p.chapter_key.endswith(("prologue", "section-12")):
+            continue
+        found = re.findall(r"(?m)^(\d+)\. ", p.content)
+        span = f"maxim {found[0]}" if len(found) == 1 else f"maxims {found[0]}–{found[-1]}"
+        assert p.reference.endswith(span), (p.anchor, p.reference)
+
+
+@needs_maxims
+def test_the_passage_registry_holds_exactly_the_maxims_anchors(maxims):
+    import json
+    path = os.path.join(os.path.dirname(FROZEN), "..", "..", "registry", "passages", "medieval.jsonl")
+    with open(path, encoding="utf-8") as f:
+        rows = [json.loads(line) for line in f if line.strip()]
+    active = {r["anchor"] for r in rows if r["document_id"] == maxims.id and r["status"] == "active"}
+    assert active == {p.anchor for p in maxims.passages}

@@ -23,10 +23,11 @@ pytestmark = [
 def test_apostolic_fathers_splits_into_per_work_documents():
     path = os.path.join(_SRC, "apostolic fathers.xml")
     docs = build_documents(path)
-    clement = [d for d in docs if d.author == "Clement of Rome"
-               and "First Epistle" in d.title]
-    assert clement, [(d.author, d.title) for d in docs][:10]
-    d = clement[0]
+    # 1 Clement is built from ANF IX's complete text (`test_first_clement_…`).
+    polycarp = [d for d in docs if d.author == "Polycarp"
+                and d.title == "Epistle to the Philippians"]
+    assert polycarp, [(d.author, d.title) for d in docs][:10]
+    d = polycarp[0]
     assert d.collection == "church-fathers"
     assert d.passages and d.passages[0].chapter_key
     assert not d.passages[0].content.lstrip().startswith("[")
@@ -93,8 +94,9 @@ def test_split_passages_have_complete_reader_boundaries():
     # with Cyril's and Gregory of Nazianzus's (NPNF2-07); 129 with Ambrose's nine (NPNF2-10)
     # and Leo's and Gregory the Great's five (NPNF2-12 and NPNF2-13); 134 with
     # Pseudo-Dionysius's five; 150 with Chrysostom's sixteen from NPNF1-09; 151 with his
-    # homilies on Matthew (NPNF1-10).
-    assert len(docs) == 151
+    # homilies on Matthew (NPNF1-10); 153 with those on Acts and Romans (NPNF1-11); 155 with
+    # those on First and Second Corinthians (NPNF1-12).
+    assert len(docs) == 155
     for doc in docs:
         groups = defaultdict(list)
         for passage in doc.passages:
@@ -481,7 +483,8 @@ def test_incarnation_removals_recorded():
 def test_volume_scope_matches_the_adapter():
     assert source_text.VOLUME_SCOPE == {
         **{f: tuple(works) for f, works in cf.VOLUME_WORKS.items()},
-        **{f: tuple(w.div for w in works) for f, works in cf.NPNF_WORKS.items()}}
+        **{f: tuple(w.div for w in works) for f, works in cf.NPNF_WORKS.items()},
+        **{f: (div,) for f, div in cf.REPLACING_WORKS}}
 
 
 def test_incarnation_coverage_reads_only_its_work():
@@ -846,6 +849,82 @@ def test_npnf110_builds_the_homilies_on_matthew():
     assert second.content[mark["at"]:mark["end"]].startswith("“The book of the generation")
 
 
+def test_npnf111_builds_the_homilies_on_acts_and_romans():
+    acts, romans = build_documents(os.path.join(_SRC, "npnf111.xml"))
+    assert (acts.title, len(acts.works)) == ("Homilies on the Acts of the Apostles", 55)
+    assert (romans.title, len(romans.works)) == ("Homilies on the Epistle to the Romans", 33)
+    labels = list(dict.fromkeys(p.chapter_label for p in romans.passages))
+    # Chrysostom's opening homily comes first; Homily XVIII prints its reference first.
+    assert labels[:2] == ["The Argument", "Homily I · Rom. I. 1, 2"]
+    assert "Homily XVIII · Rom. X. 14, 15" in labels
+    assert romans.passages[0].content.startswith("As I keep hearing the Epistles of the")
+    # The editors' notes in parentheses go; the translators' glosses stay.
+    text = "\n".join(p.content for d in (acts, romans) for p in d.passages)
+    assert "Edd." not in text and "E.V." not in text and "supra, p." not in text
+    assert "(i.e. of Baptism)" in text and "(Gr. lawlessly)" in text
+    # A note that begins with a gloss or a reference keeps it.
+    assert "(i.e. sacraments):" in text and "(Gr. Nature)" in text
+    assert "(Luke xxii. 32)" in text and "best texts" not in text
+    import unicodedata
+    flat = unicodedata.normalize("NFC", text)
+    assert unicodedata.normalize("NFC", "(or absurd show, κωμῳδίας)") in flat
+    assert "(Terah)" in text and "See Hom. iii." not in text and "Hom. in Eph." not in text
+    assert "pp. 420" not in text and len(acts.passages) == 423
+    # The editor's order letters and recapitulation labels go from the Acts homilies; a
+    # label's reference stays.
+    assert not re.search(r"\((?:[a-p]|Recapitulation[^()]*)\)", text)
+    assert "(v. 4–6.)" in text and "(vii. 54; viii. 2.)" in text
+    # A cross-reference keeps its reference without "see"; a citation of another writer goes.
+    assert "(1 Tim. iii. 2–9; Tit. i. 7–9)" in text and "Hilary" not in text
+    assert "Joseph. B. J." not in text and "Arist. Rhet." not in text
+    # A Greek gloss stays when its manuscript count goes.
+    for kept in ("(ἄλλοι) in the teaching", "passed upon (διἥλθεν) all men",
+                 "spiritual Ruler (ίερέως); for"):
+        assert unicodedata.normalize("NFC", kept) in flat, kept
+    assert "mss." not in text
+
+
+def test_npnf111_refuses_a_listed_note_in_the_wrong_paragraph(monkeypatch):
+    import ingest.church_fathers as cf
+    listed = dict(cf._LISTED_NOTES)
+    # A note printed in another paragraph, listed under one the build never reads it in.
+    listed[("npnf111.xml", "vi.v-p9999")] = [(" (Hor. Sat. II. vii. 58–67)", "")]
+    monkeypatch.setattr(cf, "_LISTED_NOTES", listed)
+    with pytest.raises(ValueError, match="never met"):
+        build_documents(os.path.join(_SRC, "npnf111.xml"))
+
+
+def test_npnf112_builds_the_homilies_on_corinthians():
+    first, second = build_documents(os.path.join(_SRC, "npnf112.xml"))
+    assert (first.title, len(first.works)) == (
+        "Homilies on the First Epistle to the Corinthians", 45)
+    assert (second.title, len(second.works)) == (
+        "Homilies on the Second Epistle to the Corinthians", 30)
+    labels = list(dict.fromkeys(p.chapter_label for p in first.passages))
+    # Chrysostom's "Argument" opens First Corinthians, though its title is an editor's kind.
+    assert labels[:2] == ["Argument", "Homily I · 1 Cor. i. 1–3"]
+    assert first.passages[0].content.startswith("1. As Corinth is now the first city")
+    import unicodedata
+    text = "\n".join(p.content for d in (first, second) for p in d.passages)
+    # The Benedictine section numbers print as in the other volumes; the editors' notes go,
+    # the translators' Greek and the Scripture references stay.
+    assert not re.search(r"\[\d+\.?\]", text)
+    for editor in ("Savil", "Bened", "rec. text", "Hooker", "Reg. ms", "conj."):
+        assert editor not in text, editor
+    assert "(Ps. li. 17. " in text and "(Ephes. iii. 8.)" in text
+    for kept in ("(Acts xii. 25. τὴν διακονίαν)", "(εἶδον δτι)", "(ἰσχὺσαι)",
+                 "(Dan. iii. 28. LXX. ἐκ τῆς καμίνου)", "(Ephes. iv. 17; Col. iii. 6, 7.)",
+                 "(John xiv. 21.)", "(ch. iii. 1, 2).", "(1 Thess. iv. 4, 5, τὰ λοιπὰ)",
+                 "(Exod. xix. 10, 20. διαμαρτύραι)"):
+        assert unicodedata.normalize("NFC", kept) in unicodedata.normalize("NFC", text), kept
+    assert "rec. text" not in text and "(Ps. cii. 25.)" in text and "in substance.)" not in text
+    assert unicodedata.normalize("NFC", "ἰασάμην") not in unicodedata.normalize("NFC", text)
+    # A note that opens with a Scripture reference keeps it; a supplied word in a gloss stays.
+    assert "In this city (Acts xix. 16.) also" in text and "(1 Kings xxii. 23.)" in text
+    assert "lapse of memory" not in text and "Achan" not in text and "Hom. 49." not in text
+    assert unicodedata.normalize("NFC", "(καὶ τὸ [τοῦ])") in unicodedata.normalize("NFC", text)
+
+
 def test_chrysostom_titles_label_or_stay_marked(npnf109):
     eutropius = list(dict.fromkeys(p.chapter_label for p in npnf109["xv"].passages))
     assert eutropius[0] == "Homily I · On Eutropius, the eunuch, Patrician and Consul"
@@ -1102,3 +1181,40 @@ def test_ecclesiastical_hierarchy_keeps_its_divisions(dionysius):
              for m in (p.metadata or {}).get("headings", [])]
     assert "II. Mysterion of Illumination." in marks and "III. Contemplation." in marks
     assert not any(m.startswith("To my Fellow Presbyter") for m in marks)
+
+
+# ------------------------------------------------------------------ 1 Clement, complete
+
+def test_first_clement_is_built_complete_from_anf09():
+    """ANF IX's text, chapters I to LXV, under the document's frozen ID; ANF I's broken-off
+    text is no longer built (Carter, 4 Dec 2026)."""
+    [clement] = build_documents(os.path.join(_SRC, "anf09.xml"))
+    assert (clement.id, clement.title, clement.author) == (
+        "125d6898-c285-5a8a-b89b-83b88964db1a", "First Epistle to the Corinthians",
+        "Clement of Rome")
+    labels = list(dict.fromkeys(p.chapter_label for p in clement.passages))
+    assert len(labels) == 65
+    assert labels[58] == "Chapter LIX: Warning Against Disobedience. Prayer"
+    text = "\n".join(p.content for p in clement.passages)
+    # The great prayer ANF I lacked, and no chapter subject or editor's note in the text.
+    assert "instant in prayer and supplication" in text
+    assert "Chapter I.—" not in text and "According to I, the title is" not in text
+    assert clement.passages[0].content.startswith("The church of God which sojourns at Rome")
+    old = build_documents(os.path.join(_SRC, "apostolic fathers.xml"))
+    assert not any(d.id == clement.id for d in old)
+
+
+def test_anf01_refuses_to_build_without_the_volume_replacing_its_letter(tmp_path):
+    """Without anf09.xml beside it, ANF I would build without 1 Clement: it refuses."""
+    import shutil
+    shutil.copy(os.path.join(_SRC, "apostolic fathers.xml"), tmp_path)
+    with pytest.raises(FileNotFoundError, match="anf09.xml"):
+        build_documents(str(tmp_path / "apostolic fathers.xml"))
+
+
+def test_first_clement_refuses_a_text_missing_a_chapter(monkeypatch):
+    """The replacing text must build every chapter it prints, I to LXV."""
+    import ingest.church_fathers as cf
+    monkeypatch.setitem(cf._REPLACING_CHAPTERS, ("anf09.xml", "xii.iv"), 66)
+    with pytest.raises(ValueError, match="builds 65 chapters"):
+        build_documents(os.path.join(_SRC, "anf09.xml"))

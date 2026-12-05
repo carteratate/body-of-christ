@@ -116,6 +116,7 @@ All are CCEL ThML, `DC.Rights` Public Domain, route clean ThML, `pd-us-pre-1931`
 | npnf210 | vol. X, *St. Ambrose: Select Works and Letters*, 1896 | H. de Romestin, with E. de Romestin and H. T. F. Duckworth | 3,837,030 |
 | npnf109 to npnf114 | NPNF first series vols. IX to XIV, Chrysostom, New York: Christian Literature Co., 1889 (IX, XI, XII, XIII), 1890 (XIV); vol. X read from a 1908 Scribner reissue, first published 1888 | several, named per work | 3,017,592; 3,956,654; 5,349,065; 3,253,154; 4,441,248; 4,728,349 |
 | dionysius/works | *The Works of Dionysius the Areopagite*, part I London and Oxford: James Parker, 1897; part II (both *Hierarchies*) 1899. Transcribed by Roger Pearse, 2004; header "Rights: public domain" | John Parker | 731,266 |
+| anf09 (1 Clement only) | *Ante-Nicene Fathers*, vol. IX (original supplement to the American edition), ed. Allan Menzies, Edinburgh: T&T Clark, 1896. Read for *The First Epistle of Clement* (div `xii.iv`) alone, which replaces ANF I's text (Decision log, 4 Dec 2026) | A. Roberts and J. Donaldson, "completed and revised from a manuscript discovered after the publication of that volume" by John Keith (the section's title page) | 4,647,627 |
 
 - The volume identifiers in 5.6a's spec, marked "from memory", are all correct. npnf213 also holds Ephraim Syrus and Aphrahat, which 5.6a does not plan; its adapter takes Gregory's letters only.
 - The rows are one per author per volume, because the built document titles are not known until 5.6a's adapter exists. The ingesting PR splits them into per-work rows.
