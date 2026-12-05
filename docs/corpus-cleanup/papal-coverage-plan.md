@@ -629,6 +629,28 @@ Pius XI, about 100; Pius XII to Leo XIV, about 70) so each batch stays reviewabl
 encyclicals to one country's bishops (Leo XIII wrote 78 that the corpus lacks), John Paul II's
 anniversary letters, and Francis's and Leo XIV's apostolic letters on saints and councils.
 
+**Built: the first PR, Leo XIII to Pius XI (5 December 2026; build only, not published)** on
+`feat/papal-sweep-2`, after the closing texts' PR. 96 documents, 1,710 passages, registered by
+`scripts/papal_coverage_registry.py` (`PHASE_2_ENCYCLICALS`, `PHASE_2_EXHORTATIONS`) as item
+`papal-coverage-2`, each from vatican.va's English on the LEV basis:
+
+- 65 of Leo XIII, 10 of Pius X, 10 of Benedict XV and 11 of Pius XI: 95 encyclicals under
+  `sources/encyclicals/`, and Benedict XV's apostolic exhortation to the peoples at war
+  (*Allorché fummo chiamati*, 1915) under `sources/apostolic-exhortations/`. Each has its
+  `papal_genres.csv` row citing the page heading. *Editae Saepe* is an encyclical by its heading
+  (the inventory had a motu proprio); *In Hac Tanta* has no form, since every vatican.va page
+  (English, Latin, Italian) calls it an encyclical letter and the bull of that day is *Sedis Huius*.
+- What the pages needed: the coverage check ends a sentence at a closing quotation mark after its
+  stop; an address that opens an unnumbered page is its preamble (*Quae Ad Nos*), keeping its
+  count so no anchor moves; Latin signatures ("BENEDICTUS PP. XV") close the text; *Sacra
+  Propediem*'s §2, printed "1.", and *Ad Extremas*' §10, whose number and opening words the page
+  lost, are numbered as the run leaves them; *Maximam Gravissimamque*'s address, misprinted "T o",
+  is its preamble; *Allorché*'s page note ("*AAS 7 (1915) …") is not text. Slugs fold accents.
+- One published document changes: *Ubicumque et Semper* regains its closing signature
+  ("BENEDICTUS PP. XVI").
+- Rule E flags seven runs in four documents, all quotations or titles; they wait for Carter
+  (NEEDS-CARTER, papal coverage plan, phase 2).
+
 ### Phase 3: legislation in Church law
 
 The 45 texts of section 1's table (44 rows, *Mitis Iudex* sharing one), in Church law (Carter, 29
