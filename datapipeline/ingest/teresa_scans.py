@@ -264,7 +264,7 @@ _LETTER_TO = re.compile(r"^TO\b")
 # notes, others' letters ("LETTER OF ST. LUIS BERTRAND.", "Note from Father Suarez …",
 # "Answer to Letter CCXII from Father Gonzalo Davila …" and the line introducing them), her Relations set among the
 # letters (they are not letters), the appendix, a volume's title and closing line.
-_NOT_HERS = re.compile(r"^((?i:PREFATORY NOTE)|(?i:Note\.?$)|(?i:RELATIONS? (OF|DATED) )|NOTE FROM |(?i:Note from |Answer to Letter |The following notes? from )|LETTERS? (OF|FROM) |(?i:Letters? from |Postscript added to the letter by )|APPENDIX|END OF (THE )?"
+_NOT_HERS = re.compile(r"^((?i:PREFATORY NOTE)|(?i:Note\.?$)|(?i:RELATIONS? (OF|DATED) )|NOTE FROM |Testimony is borne |(?i:Note from |Answer to Letter |The following notes? from )|LETTERS? (OF|FROM) |(?i:Letters? from |Postscript added to the letter by )|APPENDIX|END OF (THE )?"
                        r"(FOURTH|THIRD|SECOND|FIRST|\w+ & LAST) VOLUME|THE LETTERS OF S(AIN)?T\.? "
                        r"TERESA$|SAINT TERESA'S LETTERS$)")
 # A heading the editors set in sentence case over a letter they do not address ("Fragment of

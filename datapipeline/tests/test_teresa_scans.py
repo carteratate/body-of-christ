@@ -300,6 +300,7 @@ def test_the_letters_run_one_to_469_then_the_avisos(letters):
         assert "The Saint sends" not in start.content, n
     # The editors' asides are left out, her own stays (Sol fresh review).
     text = "\n\n".join(p.content for p in letters.passages)
+    assert "Testimony is borne to the wonderful work" not in text     # after XL (editors')
     assert "A cross here stands for signature" not in text
     assert "The address of the letter is" not in text
     assert "(I meant to say that to-day is May 8.)" in text
