@@ -304,6 +304,9 @@ def _ends_letter(after: str) -> bool:
 # A letter's place and date line ("Toledo, October 19, 1569", "Avila' Date uncertain").
 _LETTER_DATE = re.compile(r"(1[56]\d\d|[Dd]ate uncertain)")
 _PREFATORY = re.compile(r"^prefatory note\.?$", re.I)
+# The editors' asides set in the letter as its own paragraph (her own "(I meant to say …)"
+# stays).
+_EDITORS_ASIDE = re.compile(r"^\((A cross here stands for signature|The address of the letter is:)")
 # The three Avisos printed after the last letter: a chapter of their own, each numbered.
 _AVISOS = re.compile(r"^THREE AVISOS ADDRESSED BY ST\. TERESA\s+TO HER NUNS\.?$")
 # Someone else's one-paragraph postscript inside her letter ("(Teresita's postcript.)", as
@@ -415,6 +418,8 @@ def letters_chapters(work: Work, volumes: list[tuple[str, str, list[dict]]]) -> 
                         held = plain                    # a date line if a heading follows
                 elif state == "note":
                     continue                            # the editors' prefatory note
+                elif _EDITORS_ASIDE.match(plain):
+                    continue
                 elif (state in ("summary", "described") and len(plain) < 100 and _LETTER_DATE.search(plain)
                       and len(out[-1].paragraphs) == 1):
                     out[-1].paragraphs.append(plain)     # a date line printed under the
@@ -558,12 +563,17 @@ def build_document(work: Work, text: dict | None = None) -> Document:
             anchor = chapter_key if k == 1 else (
                 f"{chapter_key}{PIECE_MARK}p{first + 1}"
                 + (f"-{seen[first]}" if seen[first] > 1 else ""))
-            short = chapter.label.split(". ", 1)[0]
+            # "Letter 6", "Chapter IV"; a title with no number ("Three Avisos Addressed by
+            # St. Teresa to Her Nuns") whole.
+            short = (chapter.label.split(". ", 1)[0]
+                     if re.match(r"(Letter|A Letter|Chapter|Introduction|Prologue)\b", chapter.label)
+                     else chapter.label)
             content, marks = prepend(held if k == 1 else [], clean_text(body))
             for a, b in paragraphs(content):
                 if content[a:b] in chapter.heads and content[a:b] not in marked:
                     marked.add(content[a:b])
-                    marks.append(mark(a, b, level=chapter.heads[content[a:b]]))
+                    marks.append(mark(a, b, level=chapter.heads[content[a:b]],
+                                      chapter_title=content[a:b] == chapter.label))
             marks = sorted(marks, key=lambda m: m["at"])
             passage = Passage(
                 content=content,

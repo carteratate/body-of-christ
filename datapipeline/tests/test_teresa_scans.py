@@ -298,6 +298,15 @@ def test_the_letters_run_one_to_469_then_the_avisos(letters):
         start = next(p for p in letters.passages if p.chapter_key.endswith(f"/letter-{n}"))
         assert "spiritual challenge of the friars" not in start.content.split("\n\n", 2)[2]
         assert "The Saint sends" not in start.content, n
+    # The editors' asides are left out, her own stays (Sol fresh review).
+    text = "\n\n".join(p.content for p in letters.passages)
+    assert "A cross here stands for signature" not in text
+    assert "The address of the letter is" not in text
+    assert "(I meant to say that to-day is May 8.)" in text
+    avisos = next(p for p in letters.passages if p.chapter_key.endswith("/avisos"))
+    assert avisos.reference.startswith("The Letters of Saint Teresa, Three Avisos Addressed by "
+                                       "St. Teresa to Her Nuns")
+    assert avisos.metadata["headings"][0].get("chapter_title") is True
     # A date line repeated before the signature is text, not a second heading (CCCCLV).
     for p in letters.passages:
         texts = [p.content[m["at"]:m["end"]] for m in (p.metadata or {}).get("headings") or []]
