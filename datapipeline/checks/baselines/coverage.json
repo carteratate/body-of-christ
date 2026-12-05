@@ -11,7 +11,7 @@
   "papal-documents": "feat/203-papal-universal-law e5c9867",
   "summa": "feat/1.7-summa-adapter 74b5329",
   "church-law": "feat/203-papal-universal-law e5c9867",
-  "roman-curia": "feat/5.3b-roman-curia-further 74fa2e19"
+  "roman-curia": "feat/5.3a-ddf-additions feb53589"
  },
  "files": {
   "apostolic-exhortations/africae-munus.html": {
@@ -1419,20 +1419,45 @@
    "covered_chars": 82298,
    "pct": 99.75
   },
+  "roman-curia/article-of-commentary-on-the-responsum-ad-dubium-on-blessings.html": {
+   "body_chars": 5124,
+   "covered_chars": 5076,
+   "pct": 99.06
+  },
   "roman-curia/christian-faith-and-demonology.html": {
    "body_chars": 48508,
    "covered_chars": 48508,
    "pct": 100.0
+  },
+  "roman-curia/circular-letter-on-low-gluten-altar-breads-and-mustum.html": {
+   "body_chars": 4417,
+   "covered_chars": 4174,
+   "pct": 94.5
   },
   "roman-curia/clarification-on-procured-abortion.html": {
    "body_chars": 8375,
    "covered_chars": 8306,
    "pct": 99.18
   },
+  "roman-curia/commentary-on-the-responses-on-artificial-nutrition-and-hydration.html": {
+   "body_chars": 12206,
+   "covered_chars": 12206,
+   "pct": 100.0
+  },
+  "roman-curia/commentary-on-the-responses-regarding-certain-aspects-of-the-doctrine-on-the-church.html": {
+   "body_chars": 15423,
+   "covered_chars": 15423,
+   "pct": 100.0
+  },
   "roman-curia/communionis-notio.html": {
    "body_chars": 23513,
    "covered_chars": 23476,
    "pct": 99.84
+  },
+  "roman-curia/concerning-the-reply-on-the-teaching-contained-in-ordinatio-sacerdotalis.html": {
+   "body_chars": 11010,
+   "covered_chars": 10867,
+   "pct": 98.7
   },
   "roman-curia/considerations-on-legislative-proposals-on-the-non-discrimination-of-homosexual-persons.html": {
    "body_chars": 9760,
@@ -1444,10 +1469,20 @@
    "covered_chars": 12750,
    "pct": 76.86
   },
+  "roman-curia/cum-de-fragmentis.html": {
+   "body_chars": 1362,
+   "covered_chars": 1245,
+   "pct": 91.41
+  },
   "roman-curia/cum-oecumenicum-concilium.html": {
    "body_chars": 6420,
    "covered_chars": 6249,
    "pct": 97.34
+  },
+  "roman-curia/decisions-on-the-translation-of-carnis-resurrectionem-in-the-apostles-creed.html": {
+   "body_chars": 3097,
+   "covered_chars": 2908,
+   "pct": 93.9
   },
   "roman-curia/declaration-on-masonic-associations.html": {
    "body_chars": 1524,
@@ -1458,6 +1493,31 @@
    "body_chars": 26294,
    "covered_chars": 26239,
    "pct": 99.79
+  },
+  "roman-curia/declaration-on-the-approval-of-translations-of-the-sacramental-formulas.html": {
+   "body_chars": 1516,
+   "covered_chars": 1297,
+   "pct": 85.55
+  },
+  "roman-curia/declaration-on-the-status-of-catholics-becoming-freemasons.html": {
+   "body_chars": 1477,
+   "covered_chars": 1390,
+   "pct": 94.11
+  },
+  "roman-curia/decree-on-canons-1399-and-2318-no-longer-in-force.html": {
+   "body_chars": 1338,
+   "covered_chars": 1282,
+   "pct": 95.81
+  },
+  "roman-curia/decree-on-cases-in-which-impotence-renders-marriage-null.html": {
+   "body_chars": 1371,
+   "covered_chars": 1239,
+   "pct": 90.37
+  },
+  "roman-curia/decree-on-the-public-celebration-of-mass-for-other-christians-who-have-died.html": {
+   "body_chars": 3010,
+   "covered_chars": 3010,
+   "pct": 100.0
   },
   "roman-curia/dignitas-infinita.html": {
    "body_chars": 76095,
@@ -1524,6 +1584,16 @@
    "covered_chars": 23561,
    "pct": 99.72
   },
+  "roman-curia/instruction-on-prayers-for-healing.html": {
+   "body_chars": 26403,
+   "covered_chars": 11650,
+   "pct": 44.12
+  },
+  "roman-curia/instruction-on-social-communication-and-the-doctrine-of-the-faith.html": {
+   "body_chars": 22129,
+   "covered_chars": 22063,
+   "pct": 99.7
+  },
   "roman-curia/inter-insigniores.html": {
    "body_chars": 31856,
    "covered_chars": 31768,
@@ -1539,15 +1609,45 @@
    "covered_chars": 57201,
    "pct": 99.53
   },
+  "roman-curia/letter-on-eucharistic-communion-for-single-mothers.html": {
+   "body_chars": 4809,
+   "covered_chars": 4600,
+   "pct": 95.65
+  },
   "roman-curia/letter-on-the-collaboration-of-men-and-women-in-the-church-and-in-the-world.html": {
    "body_chars": 41557,
    "covered_chars": 37792,
    "pct": 90.94
   },
+  "roman-curia/letter-on-the-cremation-of-amputated-members-and-foetuses.html": {
+   "body_chars": 1285,
+   "covered_chars": 1175,
+   "pct": 91.44
+  },
+  "roman-curia/letter-on-the-indissolubility-of-marriage.html": {
+   "body_chars": 1921,
+   "covered_chars": 1842,
+   "pct": 95.89
+  },
+  "roman-curia/letter-to-bishop-alan-clark-on-the-final-report-of-arcic.html": {
+   "body_chars": 2889,
+   "covered_chars": 2570,
+   "pct": 88.96
+  },
+  "roman-curia/letter-to-ordinaries-on-the-norms-for-exorcism.html": {
+   "body_chars": 2148,
+   "covered_chars": 2037,
+   "pct": 94.83
+  },
   "roman-curia/letter-to-the-bishops-on-the-revision-of-catechism-2267-on-the-death-penalty.html": {
    "body_chars": 7470,
    "covered_chars": 7411,
    "pct": 99.21
+  },
+  "roman-curia/letter-to-the-brothers-of-charity-on-patients-in-psychiatric-hospitals.html": {
+   "body_chars": 7083,
+   "covered_chars": 6932,
+   "pct": 97.87
   },
   "roman-curia/libertatis-conscientia.html": {
    "body_chars": 96184,
@@ -1579,10 +1679,20 @@
    "covered_chars": 46675,
    "pct": 99.61
   },
+  "roman-curia/note-on-the-banalization-of-sexuality.html": {
+   "body_chars": 6337,
+   "covered_chars": 6337,
+   "pct": 100.0
+  },
   "roman-curia/note-on-the-expression-sister-churches.html": {
    "body_chars": 10800,
    "covered_chars": 10759,
    "pct": 99.62
+  },
+  "roman-curia/note-on-the-force-of-the-doctrinal-decrees-concerning-the-thought-and-work-of-fr-antonio-rosmini-serbati.html": {
+   "body_chars": 8932,
+   "covered_chars": 8754,
+   "pct": 98.01
   },
   "roman-curia/note-on-the-minister-of-the-sacrament-of-the-anointing-of-the-sick.html": {
    "body_chars": 66,
@@ -1593,6 +1703,36 @@
    "body_chars": 6236,
    "covered_chars": 6148,
    "pct": 98.59
+  },
+  "roman-curia/note-with-pastoral-recommendations-for-the-year-of-faith.html": {
+   "body_chars": 24382,
+   "covered_chars": 24295,
+   "pct": 99.64
+  },
+  "roman-curia/notification-on-the-abolition-of-the-index-of-books.html": {
+   "body_chars": 2369,
+   "covered_chars": 2233,
+   "pct": 94.26
+  },
+  "roman-curia/notification-on-the-validity-of-baptism-conferred-by-the-christian-community.html": {
+   "body_chars": 561,
+   "covered_chars": 287,
+   "pct": 51.16
+  },
+  "roman-curia/notification-on-the-validity-of-baptism-conferred-in-the-new-church.html": {
+   "body_chars": 362,
+   "covered_chars": 329,
+   "pct": 90.88
+  },
+  "roman-curia/observations-on-salvation-and-the-church-of-arcic-ii.html": {
+   "body_chars": 22933,
+   "covered_chars": 22933,
+   "pct": 100.0
+  },
+  "roman-curia/observations-on-the-final-report-of-arcic.html": {
+   "body_chars": 27487,
+   "covered_chars": 25685,
+   "pct": 93.44
   },
   "roman-curia/oeconomicae-et-pecuniariae-quaestiones.html": {
    "body_chars": 61569,
@@ -1619,6 +1759,11 @@
    "covered_chars": 19007,
    "pct": 98.99
   },
+  "roman-curia/profession-of-faith-and-oath-of-fidelity.html": {
+   "body_chars": 3963,
+   "covered_chars": 3963,
+   "pct": 100.0
+  },
   "roman-curia/recentiores-episcoporum-synodi.html": {
    "body_chars": 9687,
    "covered_chars": 9649,
@@ -1628,6 +1773,11 @@
    "body_chars": 104547,
    "covered_chars": 94547,
    "pct": 90.43
+  },
+  "roman-curia/response-on-general-absolution.html": {
+   "body_chars": 1894,
+   "covered_chars": 1825,
+   "pct": 96.36
   },
   "roman-curia/response-on-the-validity-of-baptism-conferred-by-the-church-of-jesus-christ-of-latter-day-saints.html": {
    "body_chars": 610,
@@ -1658,6 +1808,16 @@
    "body_chars": 1597,
    "covered_chars": 1530,
    "pct": 95.8
+  },
+  "roman-curia/responses-on-communion-by-intinction-and-under-the-species-of-wine-alone.html": {
+   "body_chars": 1688,
+   "covered_chars": 1429,
+   "pct": 84.66
+  },
+  "roman-curia/responses-on-sterilization-in-catholic-hospitals.html": {
+   "body_chars": 4960,
+   "covered_chars": 4082,
+   "pct": 82.3
   },
   "roman-curia/responses-on-uterine-isolation.html": {
    "body_chars": 3899,
@@ -1694,10 +1854,20 @@
    "covered_chars": 13202,
    "pct": 99.75
   },
+  "roman-curia/sacramentum-paenitentiae.html": {
+   "body_chars": 10175,
+   "covered_chars": 10074,
+   "pct": 99.01
+  },
   "roman-curia/samaritanus-bonus.html": {
    "body_chars": 79510,
    "covered_chars": 79311,
    "pct": 99.75
+  },
+  "roman-curia/the-moral-norm-of-humanae-vitae-and-pastoral-duty.html": {
+   "body_chars": 12982,
+   "covered_chars": 12858,
+   "pct": 99.04
   },
   "roman-curia/the-primacy-of-the-successor-of-peter-in-the-mystery-of-the-church.html": {
    "body_chars": 17221,
@@ -1708,6 +1878,11 @@
    "body_chars": 137808,
    "covered_chars": 137640,
    "pct": 99.88
+  },
+  "roman-curia/venite-ad-me.html": {
+   "body_chars": 150923,
+   "covered_chars": 150300,
+   "pct": 99.59
   },
   "summa/summa.xml": {
    "body_chars": 14059391,
@@ -4431,6 +4606,251 @@
    "body_chars": 438139,
    "covered_chars": 438139,
    "pct": 100.0
+  },
+  "20830564-4185-5a4d-9873-031cba6ee9fa": {
+   "collection": "roman-curia",
+   "source_file": "letter-to-the-brothers-of-charity-on-patients-in-psychiatric-hospitals.html",
+   "body_chars": 7083,
+   "covered_chars": 6932,
+   "pct": 97.87
+  },
+  "257ef63d-b737-5770-bd2f-4a26fd9c40c1": {
+   "collection": "roman-curia",
+   "source_file": "article-of-commentary-on-the-responsum-ad-dubium-on-blessings.html",
+   "body_chars": 5124,
+   "covered_chars": 5076,
+   "pct": 99.06
+  },
+  "2a30815b-7bcc-5b2b-85a4-72ebb06e3de8": {
+   "collection": "roman-curia",
+   "source_file": "letter-to-bishop-alan-clark-on-the-final-report-of-arcic.html",
+   "body_chars": 2889,
+   "covered_chars": 2570,
+   "pct": 88.96
+  },
+  "2a97a3fd-c01e-5a28-9eb3-9ade5219ba3b": {
+   "collection": "roman-curia",
+   "source_file": "letter-to-ordinaries-on-the-norms-for-exorcism.html",
+   "body_chars": 2148,
+   "covered_chars": 2037,
+   "pct": 94.83
+  },
+  "3f63e9fa-911f-5615-b886-a07513b7824b": {
+   "collection": "roman-curia",
+   "source_file": "notification-on-the-abolition-of-the-index-of-books.html",
+   "body_chars": 2369,
+   "covered_chars": 2233,
+   "pct": 94.26
+  },
+  "4196b091-97f5-5615-bd23-77f45b380956": {
+   "collection": "roman-curia",
+   "source_file": "instruction-on-social-communication-and-the-doctrine-of-the-faith.html",
+   "body_chars": 22129,
+   "covered_chars": 22063,
+   "pct": 99.7
+  },
+  "432dbd04-8a2f-5e8f-af57-2b1487572c40": {
+   "collection": "roman-curia",
+   "source_file": "observations-on-the-final-report-of-arcic.html",
+   "body_chars": 27487,
+   "covered_chars": 25685,
+   "pct": 93.44
+  },
+  "44499e66-e6dc-5de7-808f-91a3f5a0c0c1": {
+   "collection": "roman-curia",
+   "source_file": "note-on-the-banalization-of-sexuality.html",
+   "body_chars": 6337,
+   "covered_chars": 6337,
+   "pct": 100.0
+  },
+  "4c42ca30-55fd-52fd-8adf-c4c8543cc408": {
+   "collection": "roman-curia",
+   "source_file": "letter-on-eucharistic-communion-for-single-mothers.html",
+   "body_chars": 4809,
+   "covered_chars": 4600,
+   "pct": 95.65
+  },
+  "5e411f45-a8b3-5283-8c57-974302ca846c": {
+   "collection": "roman-curia",
+   "source_file": "response-on-general-absolution.html",
+   "body_chars": 1894,
+   "covered_chars": 1825,
+   "pct": 96.36
+  },
+  "646bc39a-691e-5f98-9d3b-5e794d49ab3b": {
+   "collection": "roman-curia",
+   "source_file": "cum-de-fragmentis.html",
+   "body_chars": 1362,
+   "covered_chars": 1245,
+   "pct": 91.41
+  },
+  "64a94a93-dd52-5597-8def-49185d479bee": {
+   "collection": "roman-curia",
+   "source_file": "letter-on-the-cremation-of-amputated-members-and-foetuses.html",
+   "body_chars": 1285,
+   "covered_chars": 1175,
+   "pct": 91.44
+  },
+  "7cf441ac-01fb-5c09-9d6c-66238deaf0d2": {
+   "collection": "roman-curia",
+   "source_file": "decree-on-cases-in-which-impotence-renders-marriage-null.html",
+   "body_chars": 1371,
+   "covered_chars": 1239,
+   "pct": 90.37
+  },
+  "7e3f48f5-f29e-53d8-9479-a6a3d87fb7c6": {
+   "collection": "roman-curia",
+   "source_file": "declaration-on-the-status-of-catholics-becoming-freemasons.html",
+   "body_chars": 1477,
+   "covered_chars": 1390,
+   "pct": 94.11
+  },
+  "7fa592f9-b941-5a62-9a29-e20bf0e86ccc": {
+   "collection": "roman-curia",
+   "source_file": "decree-on-the-public-celebration-of-mass-for-other-christians-who-have-died.html",
+   "body_chars": 3010,
+   "covered_chars": 3010,
+   "pct": 100.0
+  },
+  "92bbeb91-9e2b-57ec-8217-f003e79c3b19": {
+   "collection": "roman-curia",
+   "source_file": "concerning-the-reply-on-the-teaching-contained-in-ordinatio-sacerdotalis.html",
+   "body_chars": 11010,
+   "covered_chars": 10867,
+   "pct": 98.7
+  },
+  "9ded2f3d-29b3-5cc5-834d-f472d992a8db": {
+   "collection": "roman-curia",
+   "source_file": "notification-on-the-validity-of-baptism-conferred-in-the-new-church.html",
+   "body_chars": 362,
+   "covered_chars": 329,
+   "pct": 90.88
+  },
+  "9fac0d34-03e5-5123-a977-cdfdcc72228f": {
+   "collection": "roman-curia",
+   "source_file": "instruction-on-prayers-for-healing.html",
+   "body_chars": 26403,
+   "covered_chars": 11650,
+   "pct": 44.12
+  },
+  "a5cf8534-cc73-53da-91a3-bb60c67c8148": {
+   "collection": "roman-curia",
+   "source_file": "responses-on-sterilization-in-catholic-hospitals.html",
+   "body_chars": 4960,
+   "covered_chars": 4082,
+   "pct": 82.3
+  },
+  "a9f7ff2c-074a-5e11-af27-51a434790258": {
+   "collection": "roman-curia",
+   "source_file": "the-moral-norm-of-humanae-vitae-and-pastoral-duty.html",
+   "body_chars": 12982,
+   "covered_chars": 12858,
+   "pct": 99.04
+  },
+  "afce6591-76a6-5b78-83e0-93e9fdf3505c": {
+   "collection": "roman-curia",
+   "source_file": "decisions-on-the-translation-of-carnis-resurrectionem-in-the-apostles-creed.html",
+   "body_chars": 3097,
+   "covered_chars": 2908,
+   "pct": 93.9
+  },
+  "b35a0e55-bf40-56a0-8b41-0d1e0aa8c1f1": {
+   "collection": "roman-curia",
+   "source_file": "note-on-the-force-of-the-doctrinal-decrees-concerning-the-thought-and-work-of-fr-antonio-rosmini-serbati.html",
+   "body_chars": 8932,
+   "covered_chars": 8754,
+   "pct": 98.01
+  },
+  "b431f093-2f96-5ca0-bdac-e28978bf2cda": {
+   "collection": "roman-curia",
+   "source_file": "commentary-on-the-responses-on-artificial-nutrition-and-hydration.html",
+   "body_chars": 12206,
+   "covered_chars": 12206,
+   "pct": 100.0
+  },
+  "bac90f4e-5005-52c0-977a-f7bc8e7c5a40": {
+   "collection": "roman-curia",
+   "source_file": "profession-of-faith-and-oath-of-fidelity.html",
+   "body_chars": 3963,
+   "covered_chars": 3963,
+   "pct": 100.0
+  },
+  "beee7aea-2bd5-5819-bef1-df81086ce411": {
+   "collection": "roman-curia",
+   "source_file": "circular-letter-on-low-gluten-altar-breads-and-mustum.html",
+   "body_chars": 4417,
+   "covered_chars": 4174,
+   "pct": 94.5
+  },
+  "c38b46ed-f05a-5ac0-aee9-21001d775f8d": {
+   "collection": "roman-curia",
+   "source_file": "responses-on-communion-by-intinction-and-under-the-species-of-wine-alone.html",
+   "body_chars": 1688,
+   "covered_chars": 1429,
+   "pct": 84.66
+  },
+  "c5edf2ae-4d2d-57d4-9723-16375db1d53d": {
+   "collection": "roman-curia",
+   "source_file": "notification-on-the-validity-of-baptism-conferred-by-the-christian-community.html",
+   "body_chars": 561,
+   "covered_chars": 287,
+   "pct": 51.16
+  },
+  "c69c3967-4848-56f2-b3da-5ef2e0f6390d": {
+   "collection": "roman-curia",
+   "source_file": "note-with-pastoral-recommendations-for-the-year-of-faith.html",
+   "body_chars": 24382,
+   "covered_chars": 24295,
+   "pct": 99.64
+  },
+  "c9053d4d-960c-5c34-90a6-2e83fe87994d": {
+   "collection": "roman-curia",
+   "source_file": "sacramentum-paenitentiae.html",
+   "body_chars": 10175,
+   "covered_chars": 10074,
+   "pct": 99.01
+  },
+  "cc051d1b-45fa-587b-bcc5-26453a3085fd": {
+   "collection": "roman-curia",
+   "source_file": "venite-ad-me.html",
+   "body_chars": 150923,
+   "covered_chars": 150300,
+   "pct": 99.59
+  },
+  "e6856549-e233-5e88-a3e5-3e4ab0d3c35d": {
+   "collection": "roman-curia",
+   "source_file": "commentary-on-the-responses-regarding-certain-aspects-of-the-doctrine-on-the-church.html",
+   "body_chars": 15423,
+   "covered_chars": 15423,
+   "pct": 100.0
+  },
+  "edf56236-54d3-5161-9cf3-786e0708ea39": {
+   "collection": "roman-curia",
+   "source_file": "declaration-on-the-approval-of-translations-of-the-sacramental-formulas.html",
+   "body_chars": 1516,
+   "covered_chars": 1297,
+   "pct": 85.55
+  },
+  "f4081cf1-ebc2-53c2-981a-3c8630763c46": {
+   "collection": "roman-curia",
+   "source_file": "observations-on-salvation-and-the-church-of-arcic-ii.html",
+   "body_chars": 22933,
+   "covered_chars": 22933,
+   "pct": 100.0
+  },
+  "fa244261-c98c-5a6c-bdd7-af9b9443a4dd": {
+   "collection": "roman-curia",
+   "source_file": "decree-on-canons-1399-and-2318-no-longer-in-force.html",
+   "body_chars": 1338,
+   "covered_chars": 1282,
+   "pct": 95.81
+  },
+  "fe735e20-e4da-586b-9ace-53e1842ef3c3": {
+   "collection": "roman-curia",
+   "source_file": "letter-on-the-indissolubility-of-marriage.html",
+   "body_chars": 1921,
+   "covered_chars": 1842,
+   "pct": 95.89
   }
  }
 }
