@@ -492,13 +492,17 @@ Sancto*, 52 documents and 2,292 passages, registered by
   filing under Encyclicals); the two jubilee bulls are `apostolic-letter`, form `bull`, as
   Peregrinantes and Quod Hoc Ineunte are.
   The *Credo*'s title is "Solemni Hac Liturgia (Credo of the People of God)".
-- The parser fixes these pages needed also correct documents already published, which
-  republish with them: 24 papal documents regain the greeting printed under a capitals masthead
-  (*Redemptor Hominis*, *Centesimus Annus*, *Veritatis Splendor*, *Fides et Ratio*, *Marialis
-  Cultus* and 19 others; each a new preamble passage, no existing ID or anchor changing); five
-  words a caller had joined are parted ("Gregory of Nyssa praise", *Aeterni Patris*); and three
-  years a page prints in parentheses come back ("the Council of Ephesus (431)", *Redemptoris
-  Mater*), since a page with no caller "(N)" under 100 prints none.
+- The parser fixes these pages needed also correct 31 documents already published, which
+  republish with them; no existing passage ID or anchor changes. 21 regain the greeting printed
+  under a capitals masthead (*Redemptor Hominis*, *Centesimus Annus*, *Veritatis Splendor*, *Fides
+  et Ratio*, *Marialis Cultus* and 15 others as a new preamble passage, *Dominum et Vivificantem*
+  on its existing one). 10 lose note callers printed after a straight closing quote ("the
+  truth'(132)", *Reconciliatio et Paenitentia*; *Humanae Vitae*, *Mysterium Fidei* and others). 2
+  have words a caller had joined parted ("Gregory of Nyssa praise", *Aeterni Patris*), and 2 get
+  back years printed in parentheses ("the Council of Ephesus (431)", *Redemptoris Mater*), since a
+  page with no caller "(N)" under 100 prints none. A bull's address set in capitals ("JOHN PAUL
+  BISHOP SERVANT OF THE SERVANTS OF GOD …") is its preamble (*Incarnationis Mysterium*,
+  *Misericordiae Vultus*).
 - *Miranda Prorsus* and *Paenitemini* number no paragraph (the numbers they print open parts or
   norms), so they build unnumbered and cite by chapter (`UNNUMBERED` in `ingest/papal_common.py`).
 - *Indulgentiarum Doctrina*'s twenty norms ("n. 1—" to "n. 20—") are units of their own under a
@@ -653,8 +657,9 @@ Add to the round Carter already plans for Carlen's translations and Tanner's cou
 
 Batch 5 is publishing now; batch 6 is #530–#533. The proposal:
 
-- **Batch 7: phase 1** (Papal documents, and Councils for the three closing texts). One addition PR, then
-  the batch's lock PR. It also carries the first runs of both checks, so the coverage file starts
+- **Batch 7: phase 1** (Papal documents, and Councils for *In Spiritu Sancto*). One addition PR, then
+  the batch's lock PR; the council's closing messages and the joint declaration follow in their own
+  PR, in the same batch if ready. It also carries the first runs of both checks, so the coverage file starts
   with phase 1's documents marked `in-corpus` and everything else `planned`, `held` or `out`.
 - **Batches 8 and 9: phase 2**, one era each.
 - **Phase 3** goes in a later batch with Church law, after the adapter work.
