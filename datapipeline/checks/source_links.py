@@ -9,7 +9,8 @@ fragment of its opening words (`services/api/app/source_links.py`, loaded here b
 both use one rule). A browser scrolls to the first place on the page where those words
 stand within one block of text, matching case-insensitively and on whole words. This check
 does the same against the vendored copy of each page (found in `source_lock.json` by the
-document's `metadata.url`):
+document's `metadata.url`, or the page its `metadata.part_urls` names for the passage's
+unit label, for a text vatican.va prints as several pages):
 
 - found: the words stand on the page once, or more than once with the passage's own
   place the first, judged by which match the text after it resembles most;
@@ -62,7 +63,8 @@ _COMPARE_CHARS = 300
 
 _PASSAGES_SQL = r"""
     SELECT c.id::text AS id, d.id::text AS document_id, d.title, d.reader_access,
-           d.metadata->>'url' AS url, c.content
+           COALESCE(d.metadata->'part_urls'->>c.unit_label, d.metadata->>'url') AS url,
+           c.content
     FROM chunks c JOIN documents d ON d.id = c.document_id
     WHERE d.metadata->>'url' ~ '^https?://([a-z0-9-]+\.)*vatican\.va(/|$)'
       {visible}
@@ -223,7 +225,8 @@ def built_passages(collection: str, source_keys: list[str]) -> list[dict]:
         if not source_links.is_vatican(d.metadata.get("url")):
             raise SystemExit(f"{d.metadata['source_key']} is not taken from vatican.va")
         out += [{"id": default_passage_id(d, p), "document_id": d.id, "title": d.title,
-                 "url": d.metadata["url"], "content": p.content} for p in d.passages]
+                 "url": (d.metadata.get("part_urls") or {}).get(p.unit_label) or d.metadata["url"],
+                 "content": p.content} for p in d.passages]
     return out
 
 

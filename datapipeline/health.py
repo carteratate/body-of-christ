@@ -131,6 +131,7 @@ def _block(collection: str, document: Document) -> list[Violation]:
     boilerplate = patterns["R10_site_boilerplate"]["all"]
     heading = patterns["R9_trailing_heading"]
     heading_end = re.compile(heading["final_punctuation"])
+    signature = re.compile(heading["signature"])
 
     anchors = Counter(p.anchor for p in document.passages)
 
@@ -167,7 +168,8 @@ def _block(collection: str, document: Document) -> list[Violation]:
             lines = [line.strip() for line in p.content.split("\n") if line.strip()]
             last = lines[-1] if lines else ""
             if len(lines) > 1 and len(last) < heading["max_chars"] \
-                    and last[:1].isupper() and not heading_end.search(last):
+                    and last[:1].isupper() and not heading_end.search(last) \
+                    and not signature.match(last):
                 add("R9_trailing_heading", p, f"ends with a {len(last)}-character line")
     out += _heading_rules(collection, document, add)
     return out
@@ -333,7 +335,9 @@ def _note_callers(text: str, patterns: list[re.Pattern], skip: list[re.Pattern])
     n = 0
     for pattern in patterns:
         for m in pattern.finditer(text):
-            before = text[max(0, m.start() - 16):m.start() + 1]
+            # Through the caller's punctuation, which a glued match ("n.11 ") opens after a letter.
+            mark = next((i for i, c in enumerate(m.group()) if c in ".,;:!?"), 0)
+            before = text[max(0, m.start() + mark - 16):m.start() + mark + 1]
             if not any(s.search(before) for s in skip):
                 n += 1
     return n

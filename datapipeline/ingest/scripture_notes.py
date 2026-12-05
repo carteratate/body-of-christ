@@ -61,8 +61,10 @@ _V_CHAPTER_VERSES = (rf"(?:(?!l\.\s?\d+[.,]\s?c\.){_ROMAN}[.,](?:\s?{_VERSES}{_M
                      rf"|\d+[:,]\s?{_VERSES}{_MORE_VERSES}|\d+\.\s{_VERSES}(?=\.|$)"
                      rf"|\d+(?=\.?$|\s?[;,]\s?(?:[1-4]\s)?[A-Z]))")
 _V_ONE = rf"(?:{_V_BOOK}\s{_V_CHAPTER_VERSES}|{_V_CHAPTER_VERSES}|ver\.\s{_VERSES}){_TAG}"
-_VULGATE_REFERENCE = re.compile(rf"^\[?{_LEAD}{_V_BOOK},?\s{_V_CHAPTER_VERSES}{_TAG}"
-                                rf"(?:\s?(?:;|,|:|and)\s?{_LEAD}{_V_ONE})*")
+# Webb's Devotions (1903) also open a note with "Cp." ("Cp. 1 Cor. ix. 7.").
+_V_LEAD = r"(?:(?:Cf|Comp|Compare|Cp|See|Vid)\.?\s)?"
+_VULGATE_REFERENCE = re.compile(rf"^\[?{_V_LEAD}{_V_BOOK},?\s{_V_CHAPTER_VERSES}{_TAG}"
+                                rf"(?:\s?(?:;|,|:|and)\s?{_V_LEAD}{_V_ONE})*")
 
 
 def scripture_reference(note: str, vulgate: bool = False) -> str | None:

@@ -43,13 +43,26 @@ def book_text(raw: str) -> str:
     return raw[start.end():end.start()]
 
 
+_HYPHEN_END = re.compile(r"[^\W\d_]-$")
+
+
+def _joined(block: str) -> str:
+    """A paragraph's wrapped lines as one line (`paragraphs`)."""
+    out = ""
+    for line in (line.strip() for line in block.splitlines()):
+        if line:
+            out += ("" if not out or _HYPHEN_END.search(out) else " ") + line
+    return out
+
+
 def paragraphs(text: str) -> list[tuple[str, bool]]:
-    """The text's paragraphs, each on one line (its wrapped lines joined by a space),
-    italic marks and illustrations' captions out, each with whether it was set in
-    italics throughout."""
+    """The text's paragraphs, each on one line (its wrapped lines joined by a space, or
+    with none after a line that ends in a word's hyphen: a transcriber wraps a compound
+    there, "self-" over "knowledge"), italic marks and illustrations' captions out, each
+    with whether it was set in italics throughout."""
     out = []
     for block in re.split(r"\n[ \t]*\n", text):
-        para = " ".join(line.strip() for line in block.splitlines() if line.strip())
+        para = _joined(block)
         if not para or ILLUSTRATION.match(para):
             continue
         out.append((ITALIC.sub(r"\1", para), bool(ALL_ITALIC.match(para))))
