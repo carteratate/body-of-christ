@@ -483,7 +483,7 @@ happens not to cite). Approved by Carter on 29 November 2026 with the plan; the 
 same day, when the Catechism's footnotes were read.
 
 **Built (3 December 2026; build only, not published).** The 51 papal documents and *In Spiritu
-Sancto*, 52 documents and 2,291 passages, registered by
+Sancto*, 52 documents and 2,292 passages, registered by
 `datapipeline/scripts/papal_coverage_registry.py`. As built:
 
 - The 39 encyclicals are vendored under `sources/encyclicals/`, the other 12 under
@@ -492,6 +492,13 @@ Sancto*, 52 documents and 2,291 passages, registered by
   filing under Encyclicals); the two jubilee bulls are `apostolic-letter`, form `bull`, as
   Peregrinantes and Quod Hoc Ineunte are.
   The *Credo*'s title is "Solemni Hac Liturgia (Credo of the People of God)".
+- The parser fixes these pages needed also correct documents already published, which
+  republish with them: 24 papal documents regain the greeting printed under a capitals masthead
+  (*Redemptor Hominis*, *Centesimus Annus*, *Veritatis Splendor*, *Fides et Ratio*, *Marialis
+  Cultus* and 19 others; each a new preamble passage, no existing ID or anchor changing); five
+  words a caller had joined are parted ("Gregory of Nyssa praise", *Aeterni Patris*); and three
+  years a page prints in parentheses come back ("the Council of Ephesus (431)", *Redemptoris
+  Mater*), since a page with no caller "(N)" under 100 prints none.
 - *Miranda Prorsus* and *Paenitemini* number no paragraph (the numbers they print open parts or
   norms), so they build unnumbered and cite by chapter (`UNNUMBERED` in `ingest/papal_common.py`).
 - *Indulgentiarum Doctrina*'s twenty norms ("n. 1—" to "n. 20—") are units of their own under a
