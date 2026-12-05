@@ -103,7 +103,8 @@ _POPE_SUBJECT = re.compile(r"^(?:The\s+)?(?:(?:Supreme|Sovereign|Roman) Pontiff|
                            # "This Instruction, prepared ... was approved by the same Pontiff"
                            r"|^This (?:Instruction|Declaration|Directory|Letter|Note|document)\b")
 _APPROVED = re.compile(
-    r"\b(?:approved|confirmed|ratified|gave (?:his )?(?:approval|assent)|the approval of)\b")
+    r"\b(?:approved|confirmed|ratified|gave (?:his )?(?:approval|assent)|the approval of"
+    r"|the approbation of)\b")
 _AUDIENCE = re.compile(r"\b[Aa]udience\b")
 _CLOSING = 6
 
@@ -135,6 +136,10 @@ _END_BEFORE = {
         "the International Society of Hematology : AAS 43 (1951) 843-844; 50 (1958) 734-737 "
         "and in the encyclical of Paul VI, Humanae Vitae , 14: AAS 60 (1968) 490-491.",
 }
+
+# Pages that record the Pope's approval in their opening, not their closing paragraphs:
+# the Creed decisions ("These decisions, after being approved by the Holy Father ...").
+APPROVAL_IN_OPENING = {"decisions-on-the-translation-of-carnis-resurrectionem-in-the-apostles-creed"}
 
 # Pages with no endnotes whose last part is a short numbered list, which the note cutter
 # would take for notes 1 to n (the low-gluten letter's "C. Common Norms", 1 to 7).
@@ -225,12 +230,14 @@ def _texts(soup, start_after: str | None = None, start_at: str | None = None,
            end_before: str | None = None) -> list[tuple[object, str]]:
     for tag in soup.find_all(["script", "style", "nav", "header", "footer", "form"]):
         tag.decompose()
-    # A lettered heading printed in bold outside any paragraph ("<b>A. The use of
-    # gluten-free hosts and mustum</b>", the low-gluten letter): read like a paragraph.
-    for bold in soup.find_all("b"):
-        if bold.find_parent("p") is None \
-                and _LETTERED_HEAD.match(bold.get_text(" ", strip=True)):
-            bold.wrap(soup.new_tag("p"))
+    # Text printed in bold or italics outside any paragraph is read like a paragraph
+    # when it is a lettered heading ("<b>A. The use of gluten-free hosts and mustum</b>",
+    # the low-gluten letter) or a sentence of prose (Venite ad me's approval paragraph).
+    for run in soup.find_all(["b", "i"]):
+        text = run.get_text(" ", strip=True)
+        if run.find_parent("p") is None and (
+                _LETTERED_HEAD.match(text) or (len(text) >= 80 and text.endswith("."))):
+            run.wrap(soup.new_tag("p"))
     for sup in soup.find_all("sup"):
         m = re.fullmatch(r"\s*[\[(]?(\d{1,3})[\])]?\s*", sup.get_text())
         if not m:
@@ -618,7 +625,8 @@ def printed_office(lines: list[str]) -> str | None:
 
 
 def _source_facts(soup, start_after: str | None = None, start_at: str | None = None,
-                  end_before: str | None = None, numbered_tail: bool = True) -> dict:
+                  end_before: str | None = None, numbered_tail: bool = True,
+                  approval_anywhere: bool = False) -> dict:
     """The AAS citation and the papal approval sentence a page prints, where it does.
     The approval is looked for only in the page's closing paragraphs, before its notes,
     where the formula stands, so a sentence about an earlier papal act is not taken."""
@@ -647,7 +655,10 @@ def _source_facts(soup, start_after: str | None = None, start_at: str | None = N
         first = body[0] if body else None
         preface = whole[:whole.index(first)] if first in whole else []
         closing = preface + closing
-    for text in reversed(closing):
+    # The closing paragraphs first; failing them, on a page that records its approval
+    # earlier (`APPROVAL_IN_OPENING`), the rest of the text.
+    rest = body[:-_CLOSING] if approval_anywhere else []
+    for text in list(reversed(closing)) + rest:
         if "papal_approval" not in out and _APPROVED.search(text) and _APPROVAL.search(text):
             for sentence in _sentences(text):
                 if _APPROVED.search(sentence) and _APPROVAL.search(sentence) \
@@ -790,7 +801,8 @@ def build_document(entry: dict, source_dir: str | None = None) -> Document:
         soup = BeautifulSoup(page_markup(slug, f.read()), "lxml")
     start = (_START_AFTER.get(slug), _START_AT.get(slug), _END_BEFORE.get(slug))
     numbered_tail = slug not in NO_NUMBERED_NOTES
-    facts = _source_facts(BeautifulSoup(str(soup), "lxml"), *start, numbered_tail=numbered_tail)
+    facts = _source_facts(BeautifulSoup(str(soup), "lxml"), *start, numbered_tail=numbered_tail,
+                          approval_anywhere=slug in APPROVAL_IN_OPENING)
     lines = [t for _, t in _texts(BeautifulSoup(str(soup), "lxml"), *start)]
     toks = tokens(soup, *start, numbered_tail=numbered_tail)
     source_key = f"{COLLECTION}/{entry['file']}"

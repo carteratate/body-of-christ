@@ -541,3 +541,15 @@ def test_further_ddf_texts_build_whole():
     arcic = by_title["Observations on the Final Report of ARCIC"]
     assert arcic.passages[0].content.startswith("The Co-Chairmen of the Anglican")
     assert [p.chapter_label for p in arcic.passages][-1] == "D. Final Remarks"
+
+
+@needs_sources
+def test_approvals_printed_outside_the_closing_paragraphs_are_found():
+    by_title = {d.title: d for d in build_documents()}
+    venite = by_title["Venite ad Me"]
+    assert venite.metadata["papal_approval"].startswith("Pope Leo XIV, during the audience")
+    assert "ordered its publication." in venite.passages[-1].content
+    creed = by_title["Decisions on the Translation of Carnis Resurrectionem in the Apostles' Creed"]
+    assert creed.metadata["papal_approval"].startswith("These decisions, after being approved")
+    formulas = by_title["Declaration on the Approval of Translations of the Sacramental Formulas"]
+    assert formulas.metadata["papal_approval"].startswith("With the approbation of the Holy Father")
