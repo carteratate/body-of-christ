@@ -144,6 +144,21 @@ FATHERS_DATES = {
     _CF + "third-fourth-century/iii.iii": (313, "313 to 314", "II, Lactantius"),
     _CF + "third-fourth-century/iii.iv": (303, "303 to 304", "II, Lactantius"),
     _CF + "incarnation": (318, "c. 318", "II (Spanish), Athanasius"),
+    # 5.6a: Athanasius, NPNF2-04 (Spanish vol. II). Quasten dates neither the Statement of
+    # Faith, On Luke x. 22, the Defence of Dionysius nor the personal letters.
+    _CF + "npnf204/vi.ii": (318, "c. 318", "II (Spanish), Athanasius, p. 29"),
+    _CF + "npnf204/xii.ii": (339, "339", "II (Spanish), Athanasius, p. 60"),
+    _CF + "npnf204/xiii.ii": (357, "c. 357", "II (Spanish), Athanasius, p. 38"),
+    _CF + "npnf204/xiv.ii": (350, "c. 350 to 351", "II (Spanish), Athanasius, p. 65"),
+    _CF + "npnf204/xvi.ii": (357, "c. 357", "II (Spanish), Athanasius, p. 43"),
+    _CF + "npnf204/xvii.ii": (356, "356 to 357", "II (Spanish), Athanasius, p. 61"),
+    _CF + "npnf204/xviii.ii": (357, "357", "II (Spanish), Athanasius, p. 40"),
+    _CF + "npnf204/xix.ii": (357, "357", "II (Spanish), Athanasius, p. 40"),
+    _CF + "npnf204/xx.ii": (358, "358", "II (Spanish), Athanasius, p. 40"),
+    _CF + "npnf204/xxii.ii": (359, "359", "II (Spanish), Athanasius, p. 66"),
+    _CF + "npnf204/xxiii.ii": (362, "362", "II (Spanish), Athanasius, p. 59"),
+    _CF + "npnf204/xxiv.ii": (369, "369", "II (Spanish), Athanasius, p. 60"),
+    _CF + "npnf204/xxv.iii.iii": (329, "329 to 373", "II (Spanish), Athanasius, pp. 56-59"),
     _CF + "city-of-god/iv": (413, "413 to 426", "III (Spanish), Augustine"),
     _CF + "city-of-god/v": (397, "397 to 427", "III (Spanish), Augustine"),
     _CF + "confessions": (397, "397 to 400", "III (Spanish), Augustine"),
@@ -191,9 +206,34 @@ FATHERS_DATES = {
     _CF + "npnf109/xix": (387, "387", "II (Spanish), John Chrysostom, p. 508"),
     # NPNF1-10: "con toda probabilidad el año 390", at Antioch.
     _CF + "npnf110/iii": (390, "c. 390", "II (Spanish), John Chrysostom, p. 485"),
+    # NPNF1-11: Acts in his third year at Constantinople; Romans at Antioch.
+    _CF + "npnf111/vi": (400, "400", "II (Spanish), John Chrysostom, p. 489"),
+    _CF + "npnf111/vii": (381, "between 381 and 398", "II (Spanish), John Chrysostom, p. 491"),
+    # NPNF1-12: both series at Antioch, the exact date not to be fixed.
+    _CF + "npnf112/iv": (381, "between 381 and 398", "II (Spanish), John Chrysostom, p. 495"),
+    _CF + "npnf112/v": (381, "between 381 and 398", "II (Spanish), John Chrysostom, p. 495"),
+    # NPNF1-13: Galatians, Ephesians and the Pastorals at Antioch; Philippians, Colossians
+    # (399, after Eutropius's fall) and Thessalonians at Constantinople.
+    _CF + "npnf113/iii.iii": (381, "between 381 and 398", "II (Spanish), John Chrysostom, p. 496"),
+    _CF + "npnf113/iii.iv": (381, "between 381 and 398", "II (Spanish), John Chrysostom, p. 497"),
+    _CF + "npnf113/iv.iii": (398, "between 398 and 404", "II (Spanish), John Chrysostom, p. 497"),
+    _CF + "npnf113/iv.iv": (399, "399", "II (Spanish), John Chrysostom, p. 498"),
+    _CF + "npnf113/iv.v": (398, "between 398 and 404", "II (Spanish), John Chrysostom, p. 499"),
+    _CF + "npnf113/iv.vi": (398, "between 398 and 404", "II (Spanish), John Chrysostom, p. 499"),
+    _CF + "npnf113/v.iii": (381, "between 381 and 398", "II (Spanish), John Chrysostom, p. 500"),
+    _CF + "npnf113/v.iv": (381, "between 381 and 398", "II (Spanish), John Chrysostom, p. 500"),
+    _CF + "npnf113/v.v": (381, "between 381 and 398", "II (Spanish), John Chrysostom, p. 500"),
+    # NPNF1-14: John at Antioch, "probablemente hacia el año 391"; Hebrews in his last year
+    # at Constantinople, 403-404, published after his death from Constantine's notes.
+    _CF + "npnf114/iv": (391, "c. 391", "II (Spanish), John Chrysostom, p. 488"),
+    _CF + "npnf114/v": (403, "403 or 404", "II (Spanish), John Chrysostom, p. 500"),
+    _CF + "npnf113/v.vi": (381, "between 381 and 398", "II (Spanish), John Chrysostom, p. 500"),
 }
 # Works inside a container, by (work_id, work_key), as FATHERS_DATES.
 FATHERS_WORK_DATES = {
+    # 5.6a: Athanasius's first three Discourses; the Fourth, not his, carries no date.
+    **{(_CF + "npnf204/xxi.ii", key): (358, "c. 358", "II (Spanish), Athanasius, pp. 30-31")
+       for key in ("xxi.ii.i.i", "xxi.ii.iii.i", "xxi.ii.iv.i")},
     # 5.6a: Ambrose's Sermon against Auxentius, among his letters: Palm Sunday 386.
     (_CF + "npnf210/v", "v.vii"): (386, "386", "III (Spanish), Ambrose, p. 204"),
     (_CF + "third-century-2/iii.iv", "iii.iv.ii.i"): (200, "c. 200", "II, Hippolytus"),
@@ -218,7 +258,9 @@ _LETTER = ("apostolic-fathers/ii.ii", "apostolic-fathers/iii.ii", "apostolic-fat
            "third-century-3/ix.iv", "third-century-3/x.iii", "third-century-3/vi.vii",
            "third-century-3/vi.viii", "third-century-3/vi.x", "npnf208/ix",
            "npnf207/iv", "npnf212/ii.iv", "npnf212/iii.v", "npnf213/ii", "dionysius-works/i.iv",
-           "npnf109/xvii", "npnf109/xviii")
+           "npnf109/xvii", "npnf109/xviii",
+           *(f"npnf204/{k}" for k in ("xii.ii", "xvii.ii", "xxiii.ii", "xxiv.ii", "xxv.iii.iii",
+                                      "xxv.iii.iv")))
 _TREATISE = ("apostolic-fathers/viii.ii", "apostolic-fathers/viii.iii",
              "apostolic-fathers/viii.iv", "apostolic-fathers/viii.v",
              "apostolic-fathers/viii.vi", "apostolic-fathers/viii.vii",
@@ -233,6 +275,8 @@ _TREATISE = ("apostolic-fathers/viii.ii", "apostolic-fathers/viii.iii",
              "third-fourth-century/iii.iii", "third-fourth-century/iii.iv",
              "third-fourth-century/iii.v", "third-fourth-century/v.ii", "incarnation",
              "npnf208/vii", "npnf212/iii.iv",
+             *(f"npnf204/{k}" for k in ("vi.ii", "x.ii", "xiii.ii", "xiv.ii", "xv.ii",
+                                        "xviii.ii", "xix.ii", "xxi.ii", "xxii.ii")),
              *(f"npnf109/{k}" for k in ("iv", "v", "vi", "xvi")),
              *(f"npnf210/{k}" for k in ("iv.i", "iv.ii", "iv.iv", "iv.v",
                                        "iv.vi", "iv.vii", "iv.viii")),
@@ -245,7 +289,11 @@ FATHERS_GENRES = {
     **{_CF + k: "letter" for k in _LETTER},
     **{_CF + k: "treatise" for k in _TREATISE},
     **{_CF + k: "commentary" for k in ("third-fourth-century/vi.ii", "third-century-3/iv.iv",
-                                       "npnf110/iii")},
+                                       "npnf110/iii", "npnf111/vi", "npnf111/vii",
+                                       "npnf112/iv", "npnf112/v",
+                                       "npnf114/iv", "npnf114/v",
+                                       *(f"npnf113/{d}" for d in ('iii.iii', 'iii.iv', 'iv.iii', 'iv.iv', 'iv.v', 'iv.vi', 'v.iii', 'v.iv', 'v.v', 'v.vi')),
+                                       "npnf204/xi.ii")},
     **{_CF + k: "sermon" for k in ("on-the-holy-trinity/iv.vii", "third-century-3/xi.ix",
                                    "third-century-3/xi.x", "npnf208/viii", "npnf207/ii",
                                    "npnf207/iii", "npnf210/iv.iii", "npnf212/ii.v",
@@ -260,7 +308,11 @@ FATHERS_GENRES = {
     **{_CF + k: "other" for k in ("confessions", "second-century/ii.ii", "second-century/ii.iii",
                                   "second-century/ii.iv", "apostolic-fathers/iv.iv",
                                   "apostolic-fathers/v.xxv", "apostolic-fathers/viii.xi",
-                                  "third-century-2/iv.vi", "third-century-3/v.v")},
+                                  "third-century-2/iv.vi", "third-century-3/v.v",
+                                  # 5.6a, NPNF2-04: the Life of Antony, the History of the
+                                  # Arians, the Historia Acephala and the Festal Index.
+                                  "npnf204/xvi.ii", "npnf204/xx.ii", "npnf204/xxv.ii.ii",
+                                  "npnf204/xxv.iii.ii")},
 }
 # Works inside a container, by (work_id, work_key).
 FATHERS_WORK_GENRES = {
@@ -284,6 +336,10 @@ FATHERS_WORK_GENRES = {
 WORK_DATES = {
     ("summa", "XP"): (None, "compiled after 1274", "Decision log, Supplement date (4.4)"),
     ("summa", "vii"): (None, "compiled after 1274", "Decision log, Supplement date (4.4)"),
+    # 5.6b: Hildebert's letter among Bernard's, dated by its heading, so its card does not
+    # take Bernard's year.
+    ("medieval/theologians-bernard-letters", "xxxvii"): (
+        1130, "c. 1130", "Eales (1904), Letter XXXIV's heading: \"circa A.D. 1130\""),
 }
 
 
@@ -302,6 +358,9 @@ NPNF2 = "Nicene and Post-Nicene Fathers, Series II"
 # own value is not the one shown.
 TRANSLATION = {
     "church-fathers/apostolic fathers.xml": ANF,
+    # 1 Clement, complete: ANF I's translation, completed and revised by Keith (ANF IX).
+    "church-fathers/anf09.xml": ("A. Roberts and J. Donaldson, completed and revised by "
+                                 "John Keith (1896)"),
     "church-fathers/second-century.xml": ANF,
     "church-fathers/third-century.xml": ANF,
     "church-fathers/third-century-2.xml": ANF,
@@ -324,7 +383,49 @@ TRANSLATION = {
 }
 # Anselm's three works share one file.
 _STEPHENS = "W. R. W. Stephens (1889)"
+# NPNF2-04 (5.6a): Robertson's own translations, and the Oxford Library of the Fathers'
+# he revised: Newman's of the doctrinal works, Miles Atkinson's of the historical tracts
+# (1843), Burgess's of the Festal Letters (1854, revised by Miss Payne Smith), and H.
+# Ellershaw's Life of Antony (Robertson's preface; Quasten's lists of translations).
+_ROBERTSON = "Archibald Robertson (1892)"
+_NEWMAN = "John Henry Newman, revised by Archibald Robertson (1892)"
+_ATKINSON = "Miles Atkinson, revised by Archibald Robertson (1892)"
+_BURGESS = "Henry Burgess, revised by Miss Payne Smith (1892)"
 TRANSLATION_BY_KEY = {
+    # NPNF1-11 (5.6a): the Oxford translations of Acts and Romans, revised by Stevens.
+    "church-fathers/npnf111.xml#vi": ("J. Walker, J. Sheppard and H. Browne, revised by "
+                                      "George B. Stevens (1889)"),
+    "church-fathers/npnf111.xml#vii": ("J. B. Morris and W. H. Simcox, revised by George B. "
+                                       "Stevens (1889)"),
+    # NPNF1-12 (5.6a): the Oxford translations of First and Second Corinthians (the
+    # English preface), revised by Chambers.
+    "church-fathers/npnf112.xml#iv": ("H. K. Cornish and J. Medley, revised by Talbot W. "
+                                      "Chambers (1889)"),
+    "church-fathers/npnf112.xml#v": "J. Ashworth, revised by Talbot W. Chambers (1889)",
+    # NPNF1-14 (5.6a): Stupart's John (Marriott's preface), edited by Schaff; Thomas
+    # Keble's Hebrews (its preface), revised by Gardiner.
+    "church-fathers/npnf114.xml#iv": "G. T. Stupart, edited by Philip Schaff (1890)",
+    "church-fathers/npnf114.xml#v": "T. Keble, revised by Frederic Gardiner (1890)",
+    # NPNF1-13 (5.6a): the Oxford translations (each part's title page and preface).
+    "church-fathers/npnf113.xml#iii.iii": "Oxford translation, revised by Gross Alexander (1889)",
+    "church-fathers/npnf113.xml#iii.iv": "W. J. Copeland, revised by Gross Alexander (1889)",
+    "church-fathers/npnf113.xml#iv.iii": "W. C. Cotton, revised by John A. Broadus (1889)",
+    "church-fathers/npnf113.xml#iv.iv": "J. Ashworth, revised by John A. Broadus (1889)",
+    "church-fathers/npnf113.xml#iv.v": "James Tweed, revised by John A. Broadus (1889)",
+    "church-fathers/npnf113.xml#iv.vi": "James Tweed, revised by John A. Broadus (1889)",
+    "church-fathers/npnf113.xml#v.iii": "James Tweed, edited by Philip Schaff (1889)",
+    "church-fathers/npnf113.xml#v.iv": "James Tweed, edited by Philip Schaff (1889)",
+    "church-fathers/npnf113.xml#v.v": "James Tweed, edited by Philip Schaff (1889)",
+    "church-fathers/npnf113.xml#v.vi": "James Tweed, edited by Philip Schaff (1889)",
+    **{f"church-fathers/npnf204.xml#{k}": _ROBERTSON
+       for k in ("vi.ii", "viii.ii", "ix.ii", "x.ii", "xi.ii", "xxiii.ii", "xxiv.ii",
+                 "xxv.ii.ii", "xxv.iii.iv")},
+    **{f"church-fathers/npnf204.xml#{k}": _NEWMAN
+       for k in ("xiv.ii", "xv.ii", "xxi.ii", "xxii.ii")},
+    **{f"church-fathers/npnf204.xml#{k}": _ATKINSON
+       for k in ("xii.ii", "xiii.ii", "xvii.ii", "xviii.ii", "xix.ii", "xx.ii")},
+    "church-fathers/npnf204.xml#xvi.ii": "H. Ellershaw (1892)",
+    **{f"church-fathers/npnf204.xml#{k}": _BURGESS for k in ("xxv.iii.ii", "xxv.iii.iii")},
     # NPNF1-09 (5.6a): Stephens's, with two friends', and the Statues in the Oxford
     # translation he revised (Schaff's preface; each work's title page).
     **{f"church-fathers/npnf109.xml#{k}": _STEPHENS
@@ -373,6 +474,8 @@ def _issuer(document: Document) -> tuple[str | None, str | None]:
         pope = meta.get("pope")
         return (issuer_slug(pope), pope) if pope else (None, None)
     if document.collection == "councils":
+        if meta.get("pope"):            # a pope's act closing a council (In Spiritu Sancto)
+            return issuer_slug(meta["pope"]), meta["pope"]
         label = meta.get("council") or document.title
         return issuer_slug(label), label
     if document.collection == "church-law" and meta.get("pope"):

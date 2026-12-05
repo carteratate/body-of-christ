@@ -450,6 +450,75 @@ Quasten's list of spurious writings (p. 523) reports Holl's proof that *In paral
 
 **Rule H.** Quasten (Spanish II, p. 485): the ninety homilies are the oldest complete patristic commentary on the first Gospel, preached at Antioch "con toda probabilidad el año 390", and nowhere doubted. Genuine, c. 390.
 
+## Addendum (5.6a, 29 Nov 2026): Chrysostom (NPNF1-11)
+
+**Rule A.** Chrysostom's homilies alone; limit 2 passes them.
+
+**Rule H.** Quasten (Spanish II): the fifty-five homilies on Acts, the only complete commentary on Acts surviving from the first ten centuries, date from his third year at Constantinople, 400, by his own account (p. 489); the thirty-two on Romans, his most finished work, were preached at Antioch, between 381 and 398 (p. 491). Neither is doubted. Genuine.
+
+## Addendum (5.6a, 3 Dec 2026): Chrysostom (NPNF1-12)
+
+**Rule A.** Chrysostom's homilies alone; limit 2 passes them.
+
+**Rule H.** Quasten (Spanish II, p. 495): the forty-four homilies on First Corinthians, among the best of his teaching, were preached at Antioch (Hom. 21,6 says so), and those on Second Corinthians in the same city (Hom. 26,5 calls Constantinople "there"); the exact date cannot be fixed. Hom. 7 on First Corinthians refers to his commentary on Matthew, and Hom. 27 to that on John. Neither series is doubted. Genuine. (Quasten gives thirty-three homilies on Second Corinthians; the volume, like Migne, prints thirty.)
+## Addendum (5.6a, 4 Dec 2026): Athanasius (NPNF2-04)
+
+Quasten's volume on the Greek Fathers after Nicaea, in its Spanish edition (*Patrología* II, BAC 1978; archive.org `QUASTENPatrologaII`, its OCR text read 3 Dec 2026), chapter "San Atanasio", pp. 23-70.
+
+**Rule A.** Athanasius (Doctor, 1568) passes by limit 2. His works quote many documents by others; each is credited to its writer and judged for itself (Carter, 3 Dec 2026, Decision log "Documents quoted in Athanasius's works (5.6a)"):
+
+| Writer | Where quoted | Result | Basis |
+|---|---|---|---|
+| Pope Julius I; the Councils of Alexandria (338), Sardica, Ariminum (its letter, decree and reply to Constantius) and Jerusalem (346); Alexander of Thessalonica, Hosius, Eusebius of Vercelli, Asterius of Petra, Paulinus of Antioch, Theognostus, Dionysius of Alexandria, Dionysius of Rome; the clergy and people of Alexandria and the Mareotis, the bishops of Egypt, Count Dionysius, Flavius Hemerius | Defence against the Arians, De Decretis, De Synodis, History of the Arians, the Tome | stay, credited | in communion, or presumed so |
+| Ischyras, Arsenius, Pinnes, Meletius's schedule; Ursacius and Valens's two letters | Defence against the Arians, History of the Arians | stay, credited | Ischyras's confession, Arsenius's submission and Meletius's schedule were written as the act of reconciliation, and Ursacius and Valens's letters at their recantation (347), when Julius received them; Pinnes's letter was written in the schism, which was never condemned by name (Nicaea received its clergy). all four kept, credited (Carter, 5 Dec 2026, Decision log "The Meletian documents in Athanasius's Defence (5.6a)") |
+| Constantine, Constantine II, Constantius, Jovian | Defence, Apology to Constantius, History, De Synodis, Letter LVI | stay, credited | Carter's decision of 3 Dec 2026 (Decision log "Emperors' letters in Athanasius's works (5.6a)"); Constantine and Constantius were baptized only on their deathbeds |
+| Arius (the Thalia, his letter to Alexander); Asterius the Sophist; the creeds of the Arian councils (Jerusalem 335, Antioch 341 and 344, Sirmium 351, 357 and 359, Seleucia 359, Constantinople 360) and Theophronius's | De Synodis, Discourse I, Defence | stay, rejected voice | quoted to be refuted; Arius condemned at Nicaea |
+| The Arians' petitions to Jovian (an anonymous record) | appendix to Letter LVI | stays, rejected voice | the record's own reply: Jovian dismisses them |
+| Patricius and Aetius, an Anomoean exposition (4th century; no source dates it) | Historia Acephala | stays, rejected voice | the chronicle quotes it after condemning its teaching; Aetius was deposed at Constantinople (360) |
+| Origen | De Decretis 27 | cut, with a note | quoted in support; condemned by name, Second Council of Constantinople, anathema 11 |
+| Eusebius of Caesarea, letter to his church on Nicaea | a work of its own in NPNF2-04 | leaves | Nicaea II, Session VI, calls him a patron of Arius's heresy, as for his Catena quotations (Carter, 3 Dec 2026) |
+| The two letters to Lucifer of Cagliari | Letters L and LI | leave | "Saltet ha demostrado que ambas misivas son falsificaciones de un luciferiano" (p. 70): a member of Lucifer's schism (Carter, 4 Dec 2026) |
+
+The Deposition of Arius (Alexander of Alexandria's encyclical, p. 19) leaves as a duplicate of the ANF vol. 6 copy the corpus holds (Carter, 4 Dec 2026).
+
+**Rule H.**
+
+| Work | Quasten | Credited to | Date given |
+|---|---|---|---|
+| Against the Heathen | p. 29: with On the Incarnation, "hacia el año 318" | Athanasius, genuine | c. 318 |
+| Statement of Faith | p. 34, among the spurious dogmatic writings; Schwartz proposes Eustathius of Antioch, Scheidweiler Marcellus of Ancyra | Pseudo-Athanasius, pseudonymous | none |
+| Encyclical Letter | p. 60 | Athanasius | 339 |
+| Defence against the Arians | p. 38 | Athanasius | c. 357 |
+| De Decretis; Defence of Dionysius | pp. 65-66 | Athanasius | c. 350 to 351; none |
+| Life of Antony | p. 43 | Athanasius | c. 357 |
+| Circular to the Bishops of Egypt and Libya | p. 61 | Athanasius | 356 to 357 |
+| Apology to Constantius; Defence of His Flight; History of the Arians | p. 40 | Athanasius | 357; 357; 358 |
+| Discourses I to III | pp. 30-31 | Athanasius | c. 358 |
+| Discourse IV | p. 31: "no cabe considerar a Atanasio como autor de este discurso" | Pseudo-Athanasius, pseudonymous | none |
+| De Synodis | p. 66 | Athanasius | 359 |
+| Tome to the Antiochenes; Letter to the Africans | pp. 59-60 | Athanasius, in the synods' names | 362; 369 |
+| Festal Letters | pp. 56-59 | Athanasius | 329 to 373 |
+| Letters to the Mareotis and to Alexandria from Sardica (XLVI, XLVII) | p. 69: Hefele doubts them, Schwartz and others hold them genuine | Athanasius, disputed | none |
+| Historia Acephala; the Festal Index | p. 25: a partial translation of a fourth-century Alexandrian chronicle; the Syriac collection's introduction | Anonymous | none |
+
+Robertson's own judgments, from introductions the build does not read, are copied into the works' `editorial_judgments`: the Statement of Faith genuine (overridden by Quasten), the Life of Antony "the balance of qualified opinion is on the side of the Athanasian authorship", and Discourse IV "stands on a footing of its own".
+
+## Addendum (5.6b, 3 Dec 2026): Bernard's Letters (Eales, 1904)
+
+**Rule A.** Bernard (Doctor, 1830) passes by limit 2. The one letter Eales prints by another writer, Letter XXXIV, is Hildebert of Lavardin's to Bernard: bishop of Le Mans from 1096 and archbishop of Tours from 1125 until his death in 1133, who defended the Church's rights against Louis VI ([Catholic Encyclopedia, "Hildebert of Lavardin"](https://www.newadvent.org/cathen/07350b.htm)). His hesitation to acknowledge Innocent II, which Letter XXXVI answers, was not a schism: no Church act names him. It stays, credited to him as its work's author.
+
+## Addendum (5.6a, 4 Dec 2026): Chrysostom (NPNF1-13)
+
+**Rule A.** Chrysostom's commentary and homilies alone; limit 2 passes them.
+
+**Rule H.** Quasten (Spanish II, pp. 496 to 500): the commentary on Galatians, once a series of homilies, at Antioch after those on Corinthians (p. 496); the twenty-four on Ephesians at Antioch (p. 497); the fifteen on Philippians from the Constantinople years, against Baur's Antioch (p. 497); the twelve on Colossians at Constantinople in 399, just after Eutropius's fall (p. 498); the eleven on First and five on Second Thessalonians at Constantinople (p. 499); the eighteen on First and ten on Second Timothy, six on Titus and three on Philemon at Antioch (p. 500). None is doubted. Genuine.
+
+## Addendum (5.6a, 4 Dec 2026): Chrysostom (NPNF1-14)
+
+**Rule A.** Chrysostom's homilies alone; limit 2 passes them.
+
+**Rule H.** Quasten (Spanish II): the eighty-eight homilies on John, shorter and more polemical than those on Matthew, "probablemente hacia el año 391", at Antioch (p. 488); the thirty-four on Hebrews in his last year at Constantinople, 403 to 404, published after his death from the shorthand notes of Constantine, a priest of Antioch (p. 500). Neither is doubted. Genuine.
+
 ## Addendum (5.6b, 4 Dec 2026): Anselm's Devotions (Webb, 1903) and Gaunilo
 
 Webb translated from Gerberon's edition as Migne reprints it (PL 158; his introduction), which prints under Anselm's name meditations and prayers that are not his. F. S. Schmitt's critical edition (*S. Anselmi Opera omnia*, vol. III, 1946, after Wilmart's *Auteurs spirituels*, 1932) admits 19 prayers and 3 meditations; its apparatus gives each one's Gerberon number ("prius N"). Read on archive.org: Webb's volume (`devotionofsant00anseuoft`) and Schmitt vols. III to V (`sanselmicantuari03anse`, `04anse`, `05anse`).

@@ -79,6 +79,10 @@ ABANDONMENT_NOTE = ("In Henri Ramière's revised edition, which arranged the tre
                     "into books and chapters and gave them their titles.")
 MCMAHON_1884 = "Ella McMahon (1884)"
 MCMAHON_1887 = "Ella McMahon (1887)"
+EALES_1904 = "Samuel J. Eales (1904)"
+SCUDDER_1905 = "Vida D. Scudder (1905)"
+CATHERINE_LETTERS_NOTE = ("A selection of her letters, as Vida Scudder chose and translated them; "
+                          "some are given in part.")
 WEBB_1903 = "Clement C. J. Webb (1903)"
 DEVOTIONS_NOTE = ("Webb's selection without the Proslogion, which TheoCorpus gives in "
                   "Sidney Norton Deane's translation; two of its meditations and two of its "
@@ -249,7 +253,9 @@ def _life_headings(arguments) -> dict[str, str]:
 # checks' extractor (`checks.source_text.thml_units`) reads both so.
 NOT_BODY_CLASSES = {"teresa-castle2.xml": {"Outline": "apparatus"},
                     # O'Conor's chapter summaries, which name the labels.
-                    "ignatius-autobiography.xml": {"chapterHead": "apparatus"}}
+                    "ignatius-autobiography.xml": {"chapterHead": "apparatus"},
+                    # The editors' summary under each chapter of Bernard's Letter LX.
+                    "bernard-letters.xml": {"SectionInfo1": "apparatus"}}
 HEADING_DIVS = {"teresa-life.xml": frozenset({"v"}),
                 "desales-devout_life.xml": frozenset({"ii"}),
                 # The Treatise's twelve book divs, ii to xiii (`_LOVE_BOOKS`).
@@ -265,6 +271,8 @@ NOT_BODY_PARAGRAPHS = {"teresa-life.xml": {"viii.xli-p58": "apparatus",
                        "teresa-castle2.xml": {"xii-p3": "apparatus"},
                        # "THE END." after the Treatise's last chapter: the printer's.
                        "desales-love.xml": {"xiii.xiii-p17": "apparatus"},
+                       # The printer's colophon after Bernard's last letter.
+                       "bernard-letters.xml": {"lxix-p3": "apparatus", "lxix-p4": "apparatus"},
                        # The Story of a Soul: the editors' opening of the Counsels, their
                        # captions over letters and prayers ("(Written during her retreat
                        # …)", "Written for a Novice"), one bracketed account of the
@@ -388,6 +396,27 @@ _NOTE_CALL = re.compile(r"\[\d+\](?=\u2063)")
 # file reads, as it should read). The Ninth Meditation's subject reads "upon to you"; the
 # same file's contents, from the same edition, prints "open to you".
 TEXT_FIXES = {("desales-devout_life.xml", "iii.xvii-p2"): (("upon to you", "open to you"),),
+              # The editors' remarks Bernard's file prints in brackets or parentheses inside
+              # the text: a cross-reference, three variant readings, a "[sic]" on the
+              # print's misspelling, a gloss, an alternative rendering and "cited from
+              # memory" after a reference, which stays (the remark on
+              # Proverbs in Letter LX is
+              # made a note, `_BERNARD_BRACKET_NOTES`). The translator's supplied words in
+              # brackets stay.
+              ("bernard-letters.xml", "v-p10"): (("), [see below, No. 9],", "),"),),
+              ("bernard-letters.xml", "viii-p3"): ((" [otherwise, for us]", ""),),
+              ("bernard-letters.xml", "xxvii-p20"): ((" [restrain]", ""),),
+              ("bernard-letters.xml", "xix-p6"): (("(Is. ix. 16, cited from memory)",
+                                                   "(Is. ix. 16)"),),
+              ("bernard-letters.xml", "xlviii-p15"): ((
+                  " (colloquia: otherwise counsels, consilia )", ""),),
+              ("bernard-letters.xml", "xlviii-p3"): (("suprised [sic]", "surprised"),),
+              ("bernard-letters.xml", "liv-p3"): ((" [i.e., the deprivation of pleasure]", ""),),
+              ("bernard-letters.xml", "lxviii-p3"): ((" [ ventre : otherwise de vulva]", ""),),
+              # Scudder's omission mark opening the excerpt of Catherine's letter of 15
+              # February 1380 to Raimondo (the document's note says some are given in
+              # part); the cleaner would read it as a paragraph running on.
+              ("pg7403.txt", "p704"): (("... I was breathless", "I was breathless"),),
               # Meditation I § III's title; the file's own div title for it reads "so
               # long as we have Him within us".
               ("anselm-devotions.xml", "iii.iii.iii-p1"): (("so long as e we", "so long as we"),),
@@ -899,6 +928,7 @@ TEXT_APPARATUS = {
     "pg63084.txt": ((None, "Chapter I The Problem of St. Francis"),
                     ("HODDER AND STOUGHTON'S PEOPLE'S LIBRARY", None)),
     "pg76305.txt": ((None, "CHAPTER I"), ("Transcriber’s Notes", None)),
+    "pg7403.txt": ((None, "TO MONNA ALESSA DEI SARACINI"),),
 }
 
 
@@ -923,6 +953,8 @@ def text_apparatus(file: str, texts: list[str]) -> set[int]:
                      if tuple(texts[k:k + len(run)]) == run)
         out.update(range(a, b))
         at = b
+    if file in _TEXT_COMMENTARY:
+        out |= _TEXT_COMMENTARY[file](texts, out)
     return out
 
 
@@ -1499,7 +1531,7 @@ def _cloud_chapters(root):
 # ("1 Cor. 13.", "St Matt. 5."), which `scripture_reference(vulgate=True)` reads.
 # The Pensées' notes cite "Ps. 119. 36." and "Matthew, 7:7," (scripture_notes); Webb's
 # Devotions "Jerem. iii. 1." and "Cp. 1 Cor. ix. 7.".
-_EDITION_REFERENCES = frozenset({"hilton-ladder.xml", "hilton-treatise.xml",
+_EDITION_REFERENCES = frozenset({"bernard-letters.xml", "hilton-ladder.xml", "hilton-treatise.xml",
                                  "pascal-pensees.xml", "anselm-devotions.xml"})
 _SCALE_HEAD = re.compile(r"^(CHAPTER|SECTION) ([IVXL]+)\b:?\s*(.*)$")
 
@@ -2073,6 +2105,251 @@ def _everlasting_chapters(root):
             _everlasting_titled(root, "vii", "Appendix II")]
     return out
 
+# --------------------------------------------------------------------------- Bernard
+
+# Some Letters of Saint Bernard (Eales, John Hodges, 1904): its sixty-six letters, each
+# under the two lines the edition prints over it, marked level 1: the number and date
+# ("LETTER II (A.D. 1126)") and the address ("To the Monk Adam"). Letter LX, the treatise
+# against Abaelard's errors, is its greeting and nine chapters, each under its "CHAPTER I"
+# line; the editors' summary under each chapter goes (`NOT_BODY_CLASSES`). Each letter is
+# a work (D6), as the Fathers' letters are; Letter XXXIV is Hildebert of Lavardin's to
+# Bernard, and its work is credited to him. Left out: the title page (i), Gasquet's
+# address to the reader (ii), the contents (iii), the note
+# before the treatise (lxiii.i), the editors' notes (rule G; those inside the address
+# lines leave with them uncounted) and CCEL's indexes. The file prints Letter LXV's number
+# as "XLV"; its place reads.
+_BERNARD_LETTER = re.compile(r"^Letter\s+([IVXL]+)\b")
+_BERNARD_NUMBER = re.compile(r"^LETTER [IVXL]+")
+# The file's address line for Letter IX leaves its bracket open.
+_BERNARD_HEAD_FIXES = {"To Ardutio (or Ardutius, Bishop Elect of Geneva":
+                       "To Ardutio (or Ardutius), Bishop Elect of Geneva"}
+_BERNARD_TREATISE = "lxiii"
+# Letter XV prints its address again as its first paragraph, with a note: that paragraph
+# is the heading, in place of the `<h3>` line, so its note is read and counted.
+_BERNARD_ADDRESS_PARAGRAPHS = {"xviii": "xviii-p2"}
+_BERNARD_ADDRESS_CLASS = "bernard-address"
+# An editor's remark printed in brackets in the text, around a Scripture reference, by
+# the reference's id: it is made a `<note>`, so rule G takes it out, counts it and keeps
+# its reference as a footnote ("[Prov. xxv. 2. But the sense of the text is the reverse
+# of this.]", Letter LX).
+_BERNARD_BRACKET_NOTES = frozenset({"lxiii.ii.viii-p3.1"})
+
+
+def _bracket_note(p, ref) -> None:
+    """The bracketed remark around `ref` (a `<scripRef>` child of `p`) as a `<note>`."""
+    at = list(p).index(ref)
+    before = p.text if at == 0 else p[at - 1].tail
+    if not before.rstrip().endswith("[") or "]" not in (ref.tail or ""):
+        raise ValueError(f"{ref.get('id')}: no bracket around it")
+    before = before.rstrip()[:-1].rstrip()
+    if at == 0:
+        p.text = before
+    else:
+        p[at - 1].tail = before
+    remark, rest = ref.tail.split("]", 1)
+    note = Element("note", {"n": "remark", "id": ref.get("id") + "-note"})
+    body = Element("p", {"id": ref.get("id") + "-note-p"})
+    body.text = " ".join((_text(ref) + remark).split())
+    note.append(body)
+    note.tail = rest
+    p.remove(ref)
+    p.insert(at, note)
+
+
+def _bernard_heads(div) -> list[str]:
+    """A div's heading lines, a line break inside one read as a space ("Geoffrey,
+    Bishop of Chartres")."""
+    out = []
+    for h in div:
+        if h.tag in _HEAD_TAGS:
+            for br in h.iter("br"):
+                br.tail = " " + (br.tail or "")
+            if _text(h):
+                out.append(_BERNARD_HEAD_FIXES.get(_text(h), _text(h)))
+    return out
+
+
+def _bernard_letter(div, number: str) -> tuple[str, tuple]:
+    """A letter's label, the heading lines that lead it and the heading paragraphs it
+    prints, the number read from its place."""
+    first, *rest = _bernard_heads(div)
+    first = _BERNARD_NUMBER.sub(f"LETTER {number}", first)
+    address = rest[0].rstrip(".,") if rest else None
+    full = f"Letter {number}. {address}" if address else f"Letter {number}"
+    label = _clip(full)
+    repeats = bool(rest) and (headings.repeats_label(address, label)
+                              or headings.normalized(label).endswith(
+                                  headings.normalized(address)))
+    own = _BERNARD_ADDRESS_PARAGRAPHS.get(div.get("id"))
+    if own:
+        next(p for p in div if p.get("id") == own).set("class", _BERNARD_ADDRESS_CLASS)
+        return label, ((first, 1),), ((own, 1, repeats),)
+    lead = ((first, 1),) + (((rest[0], 1, repeats),) if rest else ())
+    return label, lead, ()
+
+
+def _bernard_chapters(root):
+    for p in root.iter("p"):
+        for ref in [r for r in p if r.get("id") in _BERNARD_BRACKET_NOTES]:
+            _bracket_note(p, ref)
+    out = []
+    for div in root.iter("div1"):
+        m = _BERNARD_LETTER.match(div.get("title") or "")
+        if not m:
+            continue
+        number = m.group(1)
+        if div.get("id") == _BERNARD_TREATISE:
+            letter = next(d for d in div if d.tag == "div2" and _bernard_heads(d)
+                          and _bernard_heads(d)[0].startswith("LETTER"))
+            label, lead, own = _bernard_letter(letter, number)
+            key = letter.get("id")
+            out.append((None, letter, ChapterPlan(label=label, lead=lead, headings=own,
+                                                  work_key=key)))
+            for chapter in (d for d in letter if isinstance(d.tag, str) and d.tag == "div3"):
+                head = _bernard_heads(chapter)[0]
+                out.append((f"Letter {number}", chapter, ChapterPlan(
+                    label=_title(head), lead=((head, 1, True),), work_key=key)))
+            continue
+        label, lead, own = _bernard_letter(div, number)
+        out.append((None, div, ChapterPlan(label=label, lead=lead, headings=own,
+                                           work_key=div.get("id"))))
+    return out
+
+
+def _works(chapters, work: ThmlWork) -> list[Work] | None:
+    """The works (D6) a plan's chapters belong to, in order, each titled by its first
+    chapter's label and credited to the document's author unless `_WORK_AUTHORS` names
+    another (a letter to the author in his letters). None where no chapter has one."""
+    out: dict[str, Work] = {}
+    for _, _, plan in chapters:
+        key = getattr(plan, "work_key", None)
+        if key and key not in out:
+            out[key] = Work(work_key=key, ordinal=len(out) + 1, title=plan.label,
+                            author=_WORK_AUTHORS.get((work.file, key), work.author))
+    return list(out.values()) or None
+
+
+# Works by another writer inside a document, by (file, work key): Hildebert of Lavardin's
+# letter to Bernard (Letter XXXIV; R1 addendum, 3 Dec 2026).
+_WORK_AUTHORS = {("bernard-letters.xml", "xxxvii"): "Hildebert of Lavardin"}
+
+
+# --------------------------------------------------------------------------- Catherine of Siena
+
+# Letters of Catherine Benincasa (Scudder, Saint Catherine of Siena as Seen in Her Letters,
+# 1905): the seventy letters, or parts of letters, Scudder chose, in her order, each under
+# its heading ("TO GREGORY XI"), marked level 1. Her eight sections ("LETTERS TO FLORENCE")
+# are books over the letters her contents indents under them, their headings marked
+# level 1 over the first. A heading may stand over several letters (two to Benincasa,
+# three to Neri, four to Stefano Maconi), so each letter is labelled by its place ("Letter
+# 23. To Gregory XI"). Left out: the title pages, her contents and table of persons, her
+# introduction, the two tables of events, the "LETTERS" divider and her commentary: every
+# paragraph between a heading and the letter it heads (her notes on the letter, the
+# verses she sets over it, the old edition's rubric she quotes), `_catherine_commentary`.
+_CATHERINE_OPENING = re.compile(r"^In the name of Jesus Christ crucified and of sweet Mary:$",
+                                re.I)
+# A letter Scudder gives from its middle, under its heading with no commentary.
+_CATHERINE_AT_ONCE = frozenset({"TO DANIELLA OF ORVIETO CLOTHED WITH THE HABIT OF ST. DOMINIC"})
+# Her sections, each with the number of headings her contents indents under it.
+_CATHERINE_SECTIONS = {
+    "LETTERS ON THE CONSECRATED LIFE": 3, "LETTERS IN RESPONSE TO CERTAIN CRITICISMS": 2,
+    "LETTERS TO FLORENCE": 2, "LETTERS WRITTEN FROM ROCCA D'ORCIA": 3,
+    "TO HER SPIRITUAL CHILDREN IN SIENA": 2, "LETTERS ANNOUNCING PEACE": 2,
+    "TO CERTAIN HOLY HERMITS WHO HAD BEEN INVITED TO ROME BY THE POPE": 3,
+    "LETTERS DESCRIBING THE EXPERIENCE PRECEDING DEATH": 2}
+
+
+def _catherine_starts(text: str) -> bool:
+    """Whether a paragraph begins a letter: its opening line, its salutation ("I
+    Catherine, servant and slave …") or an excerpt's leading ellipsis."""
+    return (_CATHERINE_OPENING.match(text) is not None or text.startswith(("...", "…"))
+            or "I Catherine" in text[:250])
+
+
+def _catherine_roles(texts: list[str], apparatus: set[int]) -> dict[int, str]:
+    """Each paragraph after the front matter by its role: "head" (a heading line),
+    "commentary" (Scudder's, between a heading and its letter), "start" (a letter's first
+    paragraph) or "letter"."""
+    out: dict[int, str] = {}
+    state, head = "commentary", None
+    for k, text in enumerate(texts):
+        if k in apparatus:
+            continue
+        if _caps(text):
+            out[k], state, head = "head", "commentary", text
+            continue
+        if state == "commentary" and (_catherine_starts(text) or head in _CATHERINE_AT_ONCE):
+            out[k], state = "start", "letter"
+        elif state == "letter" and _CATHERINE_OPENING.match(text):
+            out[k] = "start"
+        else:
+            out[k] = state
+        head = None
+    return out
+
+
+def _catherine_commentary(texts: list[str], apparatus: set[int]) -> set[int]:
+    """Scudder's commentary paragraphs, for `text_apparatus`."""
+    return {k for k, role in _catherine_roles(texts, apparatus).items()
+            if role == "commentary"}
+
+
+_TEXT_COMMENTARY: dict[str, Callable[[list[str], set[int]], set[int]]] = {
+    "pg7403.txt": _catherine_commentary}
+
+
+_ITALIAN_PARTICLE = re.compile(r"(?<=\s)(?:Di|Dei|Del|Della|Da)(?=\s)")
+
+
+def _catherine_title(heading: str) -> str:
+    """A heading line as a label, with Italian names' particles in lower case ("Neri di
+    Landoccio dei Pagliaresi", "Rocca d'Orcia"); a heading's second line ("AND TO MASTER
+    JOHN III. …") goes on in lower case."""
+    out = _title(heading)
+    out = _ITALIAN_PARTICLE.sub(lambda m: m.group().lower(), out)
+    out = re.sub(r"\bD'(\w)", lambda m: "d'" + m.group(1).upper(), out)
+    return re.sub(r"^And\b", "and", out)
+
+
+def _catherine_letters_chapters(root):
+    paras = list(root[0])
+    texts = [_text(p) for p in paras]
+    apparatus = text_apparatus("pg7403.txt", texts)
+    roles = _catherine_roles(texts, apparatus)
+    units: list[_Unit] = []
+    book, left = None, 0              # the section and its headings still to come
+    pending: list = []                # heading lines waiting for their letter
+    title = None
+    for k, p in enumerate(paras):
+        role = roles.get(k)
+        if role is None or role == "commentary":
+            continue
+        text = texts[k]
+        if role == "head":
+            if text in _CATHERINE_SECTIONS:
+                book, left = _catherine_title(text), _CATHERINE_SECTIONS[text]
+                pending.append((p, 1, text))
+            elif pending and pending[-1][2] not in _CATHERINE_SECTIONS:
+                pending.append((p, 1, text))          # a heading over two or three lines
+                title += " " + _catherine_title(text)
+            else:
+                if left == 0:
+                    book = None
+                left -= 1
+                pending.append((p, 1, text))
+                # "LETTERS TO NERI …", over three letters, labels each "To Neri …".
+                title = _catherine_title(re.sub(r"^LETTERS (?=TO )", "", text))
+            continue
+        if role == "start":
+            unit = _Unit(book, f"Letter {len(units) + 1}. {title}")
+            for head, level, said in pending:
+                unit.paras.append(head)
+                unit.heads.append((head, level, said))
+            pending = []
+            units.append(unit)
+        units[-1].paras.append(p)
+    return _text_chapters(units)
+
 # --------------------------------------------------------------------------- Anselm
 
 # The Devotions of Saint Anselm (Webb, Methuen, 1903): Anselm's preface to his meditations
@@ -2208,6 +2485,10 @@ WORKS: tuple[ThmlWork, ...] = (
              translation=WEBB_1903, chapters=_devotions_chapters, genre="other",
              title_classes=_DEVOTIONS_TITLES, notes=DEVOTIONS_NOTE),
     # The two Gutenberg texts (`ingest.gutenberg_text`); neither names its translator.
+    ThmlWork(file="bernard-letters.xml", url="https://ccel.org/ccel/b/bernard/letters.xml",
+             title="Some Letters of Saint Bernard", author="Bernard of Clairvaux", year=1153,
+             translation=EALES_1904, chapters=_bernard_chapters, genre="letter",
+             title_classes=frozenset({_BERNARD_ADDRESS_CLASS})),
     ThmlWork(file="pg72411.txt", url="https://www.gutenberg.org/cache/epub/72411/pg72411.txt",
              title="The Glories of Mary", author="Alphonsus Liguori", year=1750,
              translation=ANONYMOUS_1852, chapters=_glories_chapters, genre="treatise",
@@ -2266,6 +2547,11 @@ WORKS: tuple[ThmlWork, ...] = (
              title="The Catholic Church and Conversion", author="G. K. Chesterton",
              year=1926, translation=None, chapters=_conversion_chapters, genre="other",
              title_classes=frozenset({_HEADING_CLASS}), ebook=76305),
+    ThmlWork(file="pg7403.txt", url="https://www.gutenberg.org/cache/epub/7403/pg7403.txt",
+             title="Letters of Catherine Benincasa", author="Catherine of Siena", year=1380,
+             translation=SCUDDER_1905, chapters=_catherine_letters_chapters, genre="letter",
+             title_classes=frozenset({_HEADING_CLASS}), ebook=7403,
+             notes=CATHERINE_LETTERS_NOTE),
     ThmlWork(file="anonymous2-cloud.xml", url="https://ccel.org/ccel/a/anonymous2/cloud.xml",
              title="The Cloud of Unknowing", author="Anonymous", year=1375,
              translation=UNDERHILL_1922, chapters=_cloud_chapters, genre="treatise",

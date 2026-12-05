@@ -144,10 +144,6 @@
   "fixed_by": "5.3a",
   "description": "3.33% covered: the page prints the Profession of Faith, the Oath of Fidelity and John Paul II's motu proprio Ad Tuendam Fidem before the commentary; the build takes only the commentary, from the \"***\" that follows them (ingest/roman_curia._START_AFTER, as the parked branch's review decided), and the coverage extractor measures the texts before it as the body and the commentary as notes"
  },
- "coverage.roman-curia.mysterium-filii-dei.html": {
-  "fixed_by": "5.3a",
-  "description": "86.86% covered: the endnotes, numbered \"4) Cfr. ...\", which the coverage extractor reads as body text, and the subtitle, signature and L'Osservatore Romano source line; the build leaves all of them out"
- },
  "coverage.roman-curia.response-on-the-validity-of-baptism-conferred-by-the-church-of-jesus-christ-of-latter-day-saints.html": {
   "fixed_by": "5.3a",
   "description": "93.28% covered: a one-page response: the build leaves out its signature line, which is a large share of so short a page"
@@ -176,5 +172,69 @@
   "fixed_by": "5.3b",
   "description": "Directory on Popular Piety §23: the page prints empty brackets where its Scripture references were lost (\"have mercy on me\\\" ( ); ... (...)\"); the text is kept as the page prints it, as the vatican.va basis asks (verbatim and complete)",
   "units": ["directory-on-popular-piety-and-the-liturgy/23"]
+ },
+ "coverage.roman-curia.instruction-on-prayers-for-healing.html": {
+  "fixed_by": "5.3a",
+  "description": "44.12% covered: the page's markup escapes characters it had already encoded twice (\"&Acirc;&laquo;\" for «, a dash and an opening quote as runs of \"&Acirc;\"), which the build repairs before parsing (ingest/roman_curia._DOUBLE_ENCODED) and the coverage extractor reads unrepaired, so every sentence holding one fails to match; checked mechanically against the repaired page, every body paragraph is built, and only the notes and the signature are left out (5.3a, Dec 2026)"
+ },
+ "coverage.roman-curia.notification-on-the-validity-of-baptism-conferred-by-the-christian-community.html": {
+  "fixed_by": "5.3a",
+  "description": "51.16% covered: the page's two-line text has its heading printed twice above it (\"Notification regarding the validity of the baptism conferred by the 'Christian Community' ...\"), which the build leaves out as the title; its whole text is built"
+ },
+ "coverage.roman-curia.responses-on-sterilization-in-catholic-hospitals.html": {
+  "fixed_by": "5.3a",
+  "description": "82.3% covered: the page's four endnotes, the first printed \"l.\" for \"1.\" so that the extractor reads them as body (the build ends before it, ingest/roman_curia._END_BEFORE), and the page's title block and signature lines, which the build leaves out and the coverage extractor reads as body text"
+ },
+ "coverage.roman-curia.responses-on-communion-by-intinction-and-under-the-species-of-wine-alone.html": {
+  "fixed_by": "5.3a",
+  "description": "84.66% covered: the page's title block and signature lines, which the build leaves out and the coverage extractor reads as body text"
+ },
+ "coverage.roman-curia.declaration-on-the-approval-of-translations-of-the-sacramental-formulas.html": {
+  "fixed_by": "5.3a",
+  "description": "85.55% covered: the page's title block and signature lines, which the build leaves out and the coverage extractor reads as body text, and its L'Osservatore Romano source line"
+ },
+ "coverage.roman-curia.letter-to-bishop-alan-clark-on-the-final-report-of-arcic.html": {
+  "fixed_by": "5.3a",
+  "description": "88.96% covered: the page's Latin heading, which the build leaves out (rule E), and the page's title block and signature lines, which the build leaves out and the coverage extractor reads as body text"
+ },
+ "coverage.roman-curia.decree-on-cases-in-which-impotence-renders-marriage-null.html": {
+  "fixed_by": "5.3a",
+  "description": "90.37% covered: the page's title block and signature lines, which the build leaves out and the coverage extractor reads as body text"
+ },
+ "coverage.roman-curia.notification-on-the-validity-of-baptism-conferred-in-the-new-church.html": {
+  "fixed_by": "5.3a",
+  "description": "90.88% covered: the page's signature line, which the build leaves out"
+ },
+ "coverage.roman-curia.cum-de-fragmentis.html": {
+  "fixed_by": "5.3a",
+  "description": "91.41% covered: the page's title block and signature lines, which the build leaves out and the coverage extractor reads as body text"
+ },
+ "coverage.roman-curia.letter-on-the-cremation-of-amputated-members-and-foetuses.html": {
+  "fixed_by": "5.3a",
+  "description": "91.44% covered: the page's Latin heading, which the build leaves out as its title (rule E)"
+ },
+ "coverage.roman-curia.observations-on-the-final-report-of-arcic.html": {
+  "fixed_by": "5.3a",
+  "description": "93.44% covered: the page's Latin heading, its contents list and its English title, which the build leaves out (it starts after the title, ingest/roman_curia._START_AFTER), and its three endnotes, which the extractor reads as body"
+ },
+ "coverage.roman-curia.decisions-on-the-translation-of-carnis-resurrectionem-in-the-apostles-creed.html": {
+  "fixed_by": "5.3a",
+  "description": "93.9% covered: the page's two title lines, which the build leaves out"
+ },
+ "coverage.roman-curia.declaration-on-the-status-of-catholics-becoming-freemasons.html": {
+  "fixed_by": "5.3a",
+  "description": "94.11% covered: the page's title block and signature lines, which the build leaves out and the coverage extractor reads as body text"
+ },
+ "coverage.roman-curia.notification-on-the-abolition-of-the-index-of-books.html": {
+  "fixed_by": "5.3a",
+  "description": "94.26% covered: the page's title block and signature lines, which the build leaves out and the coverage extractor reads as body text"
+ },
+ "coverage.roman-curia.circular-letter-on-low-gluten-altar-breads-and-mustum.html": {
+  "fixed_by": "5.3a",
+  "description": "94.5% covered: the page's title and its address to the presidents of the Episcopal Conferences, which the build leaves out with the title block"
+ },
+ "coverage.roman-curia.letter-to-ordinaries-on-the-norms-for-exorcism.html": {
+  "fixed_by": "5.3a",
+  "description": "94.83% covered: the page's title, salutation and signature, which the build leaves out"
  }
 }
