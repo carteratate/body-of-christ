@@ -483,7 +483,7 @@ happens not to cite). Approved by Carter on 29 November 2026 with the plan; the 
 same day, when the Catechism's footnotes were read.
 
 **Built (3 December 2026; build only, not published).** The 51 papal documents and *In Spiritu
-Sancto*, 52 documents and 2,290 passages, registered by
+Sancto*, 52 documents and 2,291 passages, registered by
 `datapipeline/scripts/papal_coverage_registry.py`. As built:
 
 - The 39 encyclicals are vendored under `sources/encyclicals/`, the other 12 under
@@ -577,8 +577,9 @@ Councils with the sixteen Vatican II documents (Carter, 29 November 2026), not i
   Spes*). The Library lists it with the other 1965 documents by title, as it lists them all.
 - **How it is labelled:** council "Second Vatican Council", year 1965, document type `brief`, but
   author "Pope Paul VI", because the brief is the pope's act closing the council, not a conciliar
-  decree. `build_vatican2` in `ingest/councils.py` sets the author to "Second Vatican Council" for
-  every entry today, so the entry needs an author field the builder reads (the one code change).
+  decree. Its manifest entry carries that author, and `build_papal_page` in `ingest/councils.py`
+  builds an entry with an author through the papal parser, as the vatican.va papal page it is,
+  keeping the council's metadata and the ID and anchors a Vatican II page takes.
   Title "In Spiritu Sancto (closing of the council)". The credit and the LEV row are the same as the
   other Vatican II documents'.
 - **Size:** with the two texts below, three documents and about 4,000 words; they ride with phase
