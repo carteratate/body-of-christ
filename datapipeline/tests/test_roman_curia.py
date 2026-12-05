@@ -216,7 +216,7 @@ def test_the_issuer_is_the_office_under_the_name_it_printed():
 @pytest.mark.skipif(not _vendored, reason="roman-curia not vendored")
 def test_every_vendored_document_builds_clean_passages():
     docs = build_documents()
-    assert len(docs) == 62  # 5.3a's 60 and 5.3b's two liturgical norms
+    assert len(docs) == 97  # 5.3a's 60, 5.3b's two liturgical norms, 5.3a's 35 more
     for d in docs:
         assert d.collection == "roman-curia"
         assert d.passages, f"{d.title} produced no passages"
@@ -272,7 +272,7 @@ def test_paragraph_numbers_are_real():
 def test_the_sixty_documents_carry_their_facts_and_registered_ids():
     docs = build_documents()
     reg = registry.current()
-    assert len(docs) == 62 == len({d.id for d in docs})
+    assert len(docs) == 97 == len({d.id for d in docs})
     for d in docs:
         key = d.metadata["source_key"]
         assert reg.document_by_key[("roman-curia", key)] == d.id, d.title
@@ -458,3 +458,86 @@ def test_the_liturgical_norms_build_as_printed():
     assert by_unit["§118"].content.startswith("Solemnity of the Lord's Epiphany\n\n")
     assert {"Chapter Seven: Suffrage for the Dead",
             "Chapter Eight: Shrines and Pilgrimages"} <= chapters
+
+
+# --------------------------------------------------------------------------- 5.3a's further DDF texts (Dec 2026)
+
+def test_a_numbered_paragraph_before_the_first_contents_entry_repeats_is_kept():
+    # Venite ad me prints its §1 between its contents list and its Introduction.
+    toks = _toks("VENITE AD ME", "Table of Contents", "Introduction", "Chapter I The Light",
+                 "Conclusion", f"1. [ Venite ad me ] {LONG}", "Introduction", f"2. {LONG}",
+                 "Chapter I The Light", f"3. {LONG}")
+    assert [n for k, n, _ in toks if k == "para"] == [1, 2, 3]
+
+
+def test_a_contents_entry_numbered_with_its_range_is_not_kept():
+    toks = _toks("Contents", "Preamble [1-13]",
+                 "1. The Diocesan Bishop [19-25] 2. The Conference of Bishops [26-28]",
+                 "Preamble", f"1. {LONG}")
+    assert [n for k, n, _ in toks if k == "para"] == [1]
+    assert not any("[19-25]" in t for _, _, t in toks)
+
+
+def test_a_repeated_office_line_and_lettered_parts():
+    toks = _toks("SACRED CONGREGATION FOR THE DOCTRINE OF THE FAITH", "Decisions",
+                 f"1. {LONG}", "CONGREGATION FOR THE DOCTRINE OF THE FAITH", "A) Decisions",
+                 f"1. {LONG}", "B) Current theological opinions that argue for the “exact” rendering",
+                 f"1. {LONG}", '5) “Reception”', LONG)
+    sections = [t for k, _, t in toks if k == "section"]
+    assert sections == ["A) Decisions",
+                        "B) Current theological opinions that argue for the “exact” rendering",
+                        '5) “Reception”']
+
+
+def test_lettered_parts_rank_above_roman_sections_only_where_listed():
+    runs = [["B. Doctrinal Difficulties", "I. Eucharist", "1) Eucharist as Sacrifice"],
+            ["II. Ministry and Ordination"]]
+    assert [lv for lv, _ in RC.heading_levels(runs, lettered=True)[1]] == [2]
+    assert [lv for lv, _ in RC.heading_levels(runs, lettered=True)[0]] == [1, 2, 3]
+    assert [lv for lv, _ in RC.heading_levels(runs)[1]] == [1]
+
+
+def test_a_page_without_notes_keeps_its_closing_numbered_list():
+    lines = [LONG, LONG, LONG, "C. Common Norms", "1. The Ordinary is competent.",
+             "2. A chalice of wine.", "Sincerely yours in Christ,"]
+    assert cut_notes(lines) == lines[:4]   # read as notes 1 and 2 ...
+    assert cut_notes(lines, numbered_tail=False) == lines   # ... unless the page has none
+
+
+def test_double_encoded_characters_are_repaired_for_the_listed_page_only():
+    raw = b"<p>&Acirc;&laquo;People are called to joy.&Acirc;&raquo; W&Atilde;&frac14;rzburg</p>"
+    with pytest.raises(ValueError):   # every listed sequence must still be on the page
+        RC.page_markup("instruction-on-prayers-for-healing", raw)
+    assert RC.page_markup("dominus-iesus", raw) is raw
+
+
+@needs_sources
+def test_further_ddf_texts_build_whole():
+    by_title = {d.title: d for d in build_documents()}
+    venite = by_title["Venite ad Me"]
+    labels = [p.unit_label for p in venite.passages if p.unit_label]
+    assert labels[0] == "§1" and labels[-1] == "§144" and len(labels) == 144
+    assert venite.metadata["genre"] == "considerations"
+    healing = by_title["Instruction on Prayers for Healing"]
+    text = "\n".join(p.content for p in healing.passages)
+    assert "Â" not in text and "«People are called to joy." in text
+    assert "Art. 10" in text and healing.metadata["papal_approval"]
+    sterilization = by_title["Responses on Sterilization in Catholic Hospitals"]
+    assert [p.unit_label for p in sterilization.passages] == [None, "§1", "§2", "§3"]
+    gluten = by_title["Circular Letter on Low-Gluten Altar Breads and Mustum"]
+    assert [p.unit_label for p in gluten.passages if p.unit_label] == \
+        [f"A, {n}" for n in range(1, 4)] + [f"B, {n}" for n in range(1, 5)] \
+        + [f"C, {n}" for n in range(1, 8)]
+    absolution = "\n".join(p.content for p in by_title["Response on General Absolution"].passages)
+    assert "1) Norm III" in absolution and "2) Norm IV" in absolution
+    assert "Praefectus" not in absolution and "Documenta" not in absolution
+    faith = by_title["Note with Pastoral Recommendations for the Year of Faith"]
+    assert {"IV, 10", "III, 10"} <= {p.unit_label for p in faith.passages}
+    media = by_title["Instruction on Social Communication and the Doctrine of the Faith"]
+    nums = [p.unit_label for p in media.passages if p.unit_label]
+    assert nums == [f"§{n}" for n in range(1, 19)]
+    article_one = next(p for p in media.passages if p.unit_label == "§1").content
+    assert "1. Bishops, in as much" in article_one and "2. The faithful are also" in article_one
+    arcic = by_title["Observations on the Final Report of ARCIC"]
+    assert arcic.passages[0].content.startswith("The Co-Chairmen of the Anglican")
+    assert [p.chapter_label for p in arcic.passages][-1] == "D. Final Remarks"

@@ -5991,12 +5991,32 @@
  },
  {
   "collection": "roman-curia",
+  "path": "roman-curia/article-of-commentary-on-the-responsum-ad-dubium-on-blessings.html",
+  "sha256": "7076a7308a0531769bacce6983dc0efe066b44bfe2a3712f73f9855e5874a4ac",
+  "bytes": 12138,
+  "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_20210222_articolo-responsum-dubium-unioni_en.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "roman-curia",
   "path": "roman-curia/christian-faith-and-demonology.html",
   "sha256": "02d05b0c47321efb8589c9d35c886e05cbff2027b69a16c30ef1d06d7e9852ce",
   "bytes": 85865,
   "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_19750626_fede-cristiana-demonologia_en.html",
   "acquired": "unknown-before-2026-09-29",
   "hashed_on": "2026-10-04",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "roman-curia",
+  "path": "roman-curia/circular-letter-on-low-gluten-altar-breads-and-mustum.html",
+  "sha256": "eaefbcd936e23ca65b14e7a91afd60eb304ff9820d04f72b15e121dd58f9b5f6",
+  "bytes": 8769,
+  "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_20030724_pane-senza-glutine_en.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
   "role": "adapter-input"
  },
  {
@@ -6011,12 +6031,42 @@
  },
  {
   "collection": "roman-curia",
+  "path": "roman-curia/commentary-on-the-responses-on-artificial-nutrition-and-hydration.html",
+  "sha256": "31f993aee7ff65513960ddaab86aff779772456cf54fafbbffdcfc01e0bd68d3",
+  "bytes": 16842,
+  "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_20070801_nota-commento_en.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "roman-curia",
+  "path": "roman-curia/commentary-on-the-responses-regarding-certain-aspects-of-the-doctrine-on-the-church.html",
+  "sha256": "a9fc58c65d664516a1b6f113312806a2ed2c33cb0f3bdfc350dac732c4a024d4",
+  "bytes": 25797,
+  "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_20070629_commento-responsa_en.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "roman-curia",
   "path": "roman-curia/communionis-notio.html",
   "sha256": "68c9f454d4559f1249d338a8a56437f0031af2d46afa674842d86269b1d27aef",
   "bytes": 38308,
   "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_28051992_communionis-notio_en.html",
   "acquired": "unknown-before-2026-09-29",
   "hashed_on": "2026-10-04",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "roman-curia",
+  "path": "roman-curia/concerning-the-reply-on-the-teaching-contained-in-ordinatio-sacerdotalis.html",
+  "sha256": "37da48d55a95bb2238d4b4e4026df1590462c0cc62c44ee986829c37786f8af4",
+  "bytes": 15705,
+  "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_19951028_commento-dubium-ordinatio-sac_en.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
   "role": "adapter-input"
  },
  {
@@ -6041,12 +6091,32 @@
  },
  {
   "collection": "roman-curia",
+  "path": "roman-curia/cum-de-fragmentis.html",
+  "sha256": "f66d2177bab6d85f465946a7078042ad050a46ad04c7a5922e14609e4f0a4e7e",
+  "bytes": 6899,
+  "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_19720502_de-fragmentis-eucharisticis_en.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "roman-curia",
   "path": "roman-curia/cum-oecumenicum-concilium.html",
   "sha256": "a1800716fb4a53f6b5a7d0990d8be225ff431ecfa0961be505f7f9e3b272f6cb",
   "bytes": 12606,
   "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_19660724_epistula_en.html",
   "acquired": "unknown-before-2026-09-29",
   "hashed_on": "2026-10-04",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "roman-curia",
+  "path": "roman-curia/decisions-on-the-translation-of-carnis-resurrectionem-in-the-apostles-creed.html",
+  "sha256": "8ec514535b2c94078e370e7794a9a03a28281fbf0b6c4dcea4830e9a6d04703b",
+  "bytes": 11801,
+  "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_19831214_carnis-resurrectionem_en.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
   "role": "adapter-input"
  },
  {
@@ -6067,6 +6137,56 @@
   "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_19741118_declaration-abortion_en.html",
   "acquired": "unknown-before-2026-09-29",
   "hashed_on": "2026-10-04",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "roman-curia",
+  "path": "roman-curia/declaration-on-the-approval-of-translations-of-the-sacramental-formulas.html",
+  "sha256": "9f4172cdec3d687200f8bb0123bee67d368718649821acae3a922283cac7dd3a",
+  "bytes": 7303,
+  "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_19740125_instauratio-liturgica_en.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "roman-curia",
+  "path": "roman-curia/declaration-on-the-status-of-catholics-becoming-freemasons.html",
+  "sha256": "c8d69b9f38a64db8f3dd803dc1565be62b21bf7c948812eec34c90289d968664",
+  "bytes": 7136,
+  "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_19810217_massoni_en.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "roman-curia",
+  "path": "roman-curia/decree-on-canons-1399-and-2318-no-longer-in-force.html",
+  "sha256": "e280cf57a2f8cb3a102cd79d8de13d21a08692a46c746774d38da47c11bccfc1",
+  "bytes": 7155,
+  "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_19661115_decretum_en.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "roman-curia",
+  "path": "roman-curia/decree-on-cases-in-which-impotence-renders-marriage-null.html",
+  "sha256": "2fd78522ea10707dfbc24f4401d9eb71cd982a8a50d2a792c39e825da6160b03",
+  "bytes": 7038,
+  "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_19770513_impotentia_en.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "roman-curia",
+  "path": "roman-curia/decree-on-the-public-celebration-of-mass-for-other-christians-who-have-died.html",
+  "sha256": "44506f8b954f7209f5dd24107307f7f9d817d80814e4d99f2e2aab7a3fb13159",
+  "bytes": 9765,
+  "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_19760611_aliis-christianis-defunctis_en.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
   "role": "adapter-input"
  },
  {
@@ -6201,6 +6321,26 @@
  },
  {
   "collection": "roman-curia",
+  "path": "roman-curia/instruction-on-prayers-for-healing.html",
+  "sha256": "4c3043aa9c8936c2c0575b09a638c363f60340f8c4a3c118d8e40ad49cc20846",
+  "bytes": 40540,
+  "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_20001123_istruzione_en.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "roman-curia",
+  "path": "roman-curia/instruction-on-social-communication-and-the-doctrine-of-the-faith.html",
+  "sha256": "b9fff1980d511fc7202e84b6972fd0a3d6c9221c9bd2e8de0798dfcf2c3e6f56",
+  "bytes": 29093,
+  "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_19920330_istruzione-pccs_en.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "roman-curia",
   "path": "roman-curia/inter-insigniores.html",
   "sha256": "c05d958d661ea80bc011367535f67952bb021ec99f5a4b37e29e4aab82e5e3b7",
   "bytes": 46848,
@@ -6231,6 +6371,16 @@
  },
  {
   "collection": "roman-curia",
+  "path": "roman-curia/letter-on-eucharistic-communion-for-single-mothers.html",
+  "sha256": "38a36e8f5cae4cf1cdee2b791231f790bc68c005d48f3165b8adccc55e2dd680",
+  "bytes": 15682,
+  "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_ddf_doc_20231213_risposta-madri-single_en.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "roman-curia",
   "path": "roman-curia/letter-on-the-collaboration-of-men-and-women-in-the-church-and-in-the-world.html",
   "sha256": "1de0d4f014fa537a7ff0ac97915c09f44b4ae0964b84d0e01f7621be26270205",
   "bytes": 48928,
@@ -6241,12 +6391,62 @@
  },
  {
   "collection": "roman-curia",
+  "path": "roman-curia/letter-on-the-cremation-of-amputated-members-and-foetuses.html",
+  "sha256": "be5ff0912d14ba1df8ecae73908e6d12329e7637cdc20bd251e5d3b30775b35e",
+  "bytes": 7057,
+  "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_19670307_dubia-prop-foetus_en.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "roman-curia",
+  "path": "roman-curia/letter-on-the-indissolubility-of-marriage.html",
+  "sha256": "9fa281eecd808f9af2a81ecea59e616c13c036c54be479c274a1886662a935e5",
+  "bytes": 7576,
+  "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_19730411_indissolubilitate-matrimonii_en.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "roman-curia",
+  "path": "roman-curia/letter-to-bishop-alan-clark-on-the-final-report-of-arcic.html",
+  "sha256": "92821dbae74d1a2193417509e8eb3d0a15ca64a6c263971305ba1adde695fcaa",
+  "bytes": 8846,
+  "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_19820327_arcic_en.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "roman-curia",
+  "path": "roman-curia/letter-to-ordinaries-on-the-norms-for-exorcism.html",
+  "sha256": "db0331f486cacc75d73e02cea43086c93f338930b3bdea09415b8d9de6662abe",
+  "bytes": 5131,
+  "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_19850924_exorcism_en.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "roman-curia",
   "path": "roman-curia/letter-to-the-bishops-on-the-revision-of-catechism-2267-on-the-death-penalty.html",
   "sha256": "5b8c7a96f0043d2fa693de975c83d2ed485c9f6e1744c834f330691f02863f08",
   "bytes": 21849,
   "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_20180801_lettera-vescovi-penadimorte_en.html",
   "acquired": "unknown-before-2026-09-29",
   "hashed_on": "2026-10-04",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "roman-curia",
+  "path": "roman-curia/letter-to-the-brothers-of-charity-on-patients-in-psychiatric-hospitals.html",
+  "sha256": "d84a9db39b36f0bdc5256e729309d25544b7e63df307718b4968f14a73b60fa8",
+  "bytes": 13878,
+  "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_20200330_lettera-fratellidellacarita-belgio_en.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
   "role": "adapter-input"
  },
  {
@@ -6272,11 +6472,11 @@
  {
   "collection": "roman-curia",
   "path": "roman-curia/manifest.json",
-  "sha256": "06e9a0458af1eea5d9e56438190964d9424962da5d704292331b5e3e7fd654fc",
-  "bytes": 32348,
+  "sha256": "a067bd40ff520cda7e8adf75228fc85bd48bdc67b8d635ac744594d62502382d",
+  "bytes": 52215,
   "url": null,
-  "acquired": "2026-11-28",
-  "hashed_on": "2026-11-28",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
   "role": "adapter-auxiliary"
  },
  {
@@ -6321,12 +6521,32 @@
  },
  {
   "collection": "roman-curia",
+  "path": "roman-curia/note-on-the-banalization-of-sexuality.html",
+  "sha256": "a43619a0f72f146d65de3a037ec64d118ecc10bb057a72eb69ace25c120c4cfd",
+  "bytes": 9834,
+  "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_20101221_luce-del-mondo_en.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "roman-curia",
   "path": "roman-curia/note-on-the-expression-sister-churches.html",
   "sha256": "c1466261cc1a1130cfe1b57392a2c4e672b2e82ff9d318dcdbe347fda55c2f2d",
   "bytes": 23107,
   "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_20000630_chiese-sorelle_en.html",
   "acquired": "unknown-before-2026-09-29",
   "hashed_on": "2026-10-04",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "roman-curia",
+  "path": "roman-curia/note-on-the-force-of-the-doctrinal-decrees-concerning-the-thought-and-work-of-fr-antonio-rosmini-serbati.html",
+  "sha256": "ddc1ad6d784247a7de9cfc327828145e2b278e9af243ec51a82833a158731779",
+  "bytes": 12946,
+  "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_20010701_rosmini_en.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
   "role": "adapter-input"
  },
  {
@@ -6347,6 +6567,66 @@
   "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_20201221_nota-vaccini-anticovid_en.html",
   "acquired": "unknown-before-2026-09-29",
   "hashed_on": "2026-10-04",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "roman-curia",
+  "path": "roman-curia/note-with-pastoral-recommendations-for-the-year-of-faith.html",
+  "sha256": "ae79682f99a1433d0fa27627ce9b61268f3ccbade74e2f0ed14a563533d95509",
+  "bytes": 49822,
+  "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_20120106_nota-anno-fede_en.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "roman-curia",
+  "path": "roman-curia/notification-on-the-abolition-of-the-index-of-books.html",
+  "sha256": "b71aee4fb9a3ba162987b4f4e9893174f38f2bfbd1fb3ff07c9fc131440aa014",
+  "bytes": 8348,
+  "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_19660614_de-indicis-libr-prohib_en.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "roman-curia",
+  "path": "roman-curia/notification-on-the-validity-of-baptism-conferred-by-the-christian-community.html",
+  "sha256": "96023d33d3a7d7c7746dd47e7859018181ef8097d153bb3db6695412f9399dda",
+  "bytes": 3623,
+  "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_19910309_bapt-christian-community_en.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "roman-curia",
+  "path": "roman-curia/notification-on-the-validity-of-baptism-conferred-in-the-new-church.html",
+  "sha256": "d529b2103d9262f466221f766afdab493a57a72182749d6bab4176b0162054d7",
+  "bytes": 3428,
+  "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_19921120_bapt-new-church_en.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "roman-curia",
+  "path": "roman-curia/observations-on-salvation-and-the-church-of-arcic-ii.html",
+  "sha256": "69d9d8d9a778792a217818ba7121be07fb4f8eea5d0ce5024de045a15521f409",
+  "bytes": 33886,
+  "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_19881118_chiesa-salvezza_en.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "roman-curia",
+  "path": "roman-curia/observations-on-the-final-report-of-arcic.html",
+  "sha256": "5e93346caef847fabb93cbfbdfe280ba93f4277dfbca7e415d0e1e0d2eb3f55b",
+  "bytes": 38752,
+  "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_19820327_animadversiones_en.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
   "role": "adapter-input"
  },
  {
@@ -6401,6 +6681,16 @@
  },
  {
   "collection": "roman-curia",
+  "path": "roman-curia/profession-of-faith-and-oath-of-fidelity.html",
+  "sha256": "6e9cc902b8bf9cf8b42d045fb6086714af03bf178b5c53c8a7ba62e1fdcf28d2",
+  "bytes": 6977,
+  "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_19880701_professio-fidei_en.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "roman-curia",
   "path": "roman-curia/recentiores-episcoporum-synodi.html",
   "sha256": "ebf18296bc257292ce87641bd3db239ca4cfb53bb3bcdf2277427675f042ef06",
   "bytes": 16748,
@@ -6417,6 +6707,16 @@
   "url": "https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20040423_redemptionis-sacramentum_en.html",
   "acquired": "2026-10-05",
   "hashed_on": "2026-10-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "roman-curia",
+  "path": "roman-curia/response-on-general-absolution.html",
+  "sha256": "9cdd3b07c161bc16813a4c2ac86e70ff33b9f73ab2fcf132cd7f7cef7773ad28",
+  "bytes": 7945,
+  "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_19780120_assoluzione-generale_en.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
   "role": "adapter-input"
  },
  {
@@ -6477,6 +6777,26 @@
   "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_20070801_risposte-usa_en.html",
   "acquired": "unknown-before-2026-09-29",
   "hashed_on": "2026-10-04",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "roman-curia",
+  "path": "roman-curia/responses-on-communion-by-intinction-and-under-the-species-of-wine-alone.html",
+  "sha256": "aca7f3a99d7930f9e90b3767199f867d1d05604639c100033a028a08553a7a01",
+  "bytes": 8391,
+  "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_19821029_per-intinctionem_en.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "roman-curia",
+  "path": "roman-curia/responses-on-sterilization-in-catholic-hospitals.html",
+  "sha256": "82a594ab0f7c50a94a7bbef75ddc652222e210edffe1b101354411609117fd66",
+  "bytes": 11117,
+  "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_19750313_quaecumque-sterilizatio_en.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
   "role": "adapter-input"
  },
  {
@@ -6551,12 +6871,32 @@
  },
  {
   "collection": "roman-curia",
+  "path": "roman-curia/sacramentum-paenitentiae.html",
+  "sha256": "7cbd44b3e5dd676256125437a628b1ef00972227066925f33b8c01fd64935c21",
+  "bytes": 17049,
+  "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_19720616_sacramentum-paenitentiae_en.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "roman-curia",
   "path": "roman-curia/samaritanus-bonus.html",
   "sha256": "e187762e908297e66db0755d04f3bfdde4c73791f4c5af2c3eab6f0dcaba5454",
   "bytes": 135741,
   "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_20200714_samaritanus-bonus_en.html",
   "acquired": "unknown-before-2026-09-29",
   "hashed_on": "2026-10-04",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "roman-curia",
+  "path": "roman-curia/the-moral-norm-of-humanae-vitae-and-pastoral-duty.html",
+  "sha256": "28056c97a87b68a8656919f2b5a8f5b4e8ff8ea4bd3e5271e5c9f0cd2fcecf98",
+  "bytes": 18221,
+  "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_19890216_norma-morale_en.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
   "role": "adapter-input"
  },
  {
@@ -6577,6 +6917,16 @@
   "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_ddf_doc_20251125_una-caro_en.html",
   "acquired": "unknown-before-2026-09-29",
   "hashed_on": "2026-10-04",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "roman-curia",
+  "path": "roman-curia/venite-ad-me.html",
+  "sha256": "010318d0f45e3c64609826a63701403286952f5899af4f5693653cda5899460b",
+  "bytes": 231911,
+  "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_ddf_doc_20261022_venite-ad-me_en.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
   "role": "adapter-input"
  },
  {
