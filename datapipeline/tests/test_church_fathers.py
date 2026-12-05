@@ -665,7 +665,19 @@ def test_basil_newman_letters_name_both_translators(fathers):
     assert by_anchor["ix.iii/from-p17"] == card_notes.NEWMAN_AND_JACKSON
     assert by_anchor["ix.iii/from-p25"] is None      # Letter 2 after Newman's version ends
     assert by_anchor["ix.iv"] is None                                # Letter 3: Jackson's
-    assert {k for _, k in card_notes.PASSAGE_TRANSLATORS} <= set(by_anchor)
+    assert {k for d, k in card_notes.PASSAGE_TRANSLATORS if d == letters.id} <= set(by_anchor)
+
+
+def test_npnf213_nativity_names_johnston_for_his_hymns(leo_gregory):
+    import card_notes
+    nativity = leo_gregory[("npnf213.xml", "iii.v")]
+    done = card_notes.apply(nativity, {"card_translator": "Translated by J. B. Morris (1847), "
+                                                          "revised by John Gwynn (1898)"})
+    by_anchor = {p.anchor: (p.metadata or {}).get("translator") for p in done.passages}
+    mine = {k for d, k in card_notes.PASSAGE_TRANSLATORS if d == nativity.id}
+    assert mine == {a for a in by_anchor if a.split("/")[0] in
+                    {f"iii.v.{n}" for n in ("xv", "xvi", "xvii", "xviii", "xix", "xx")}}
+    assert by_anchor["iii.v.ii"] is None                             # Hymn I: Morris's
 
 
 def test_npnf_registry_lifting_an_exclusion_restores_the_letter(monkeypatch):
