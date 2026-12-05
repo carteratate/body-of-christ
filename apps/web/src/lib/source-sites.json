@@ -73,6 +73,11 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "9e3702c4-edb7-5504-adf8-75b23bb78da4",
+     "title": "Against the Heathen",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "1731004f-ea5b-52a1-b533-56ae9377b7fe",
      "title": "Alexander of Cappadocia",
      "collection": "church-fathers"
@@ -98,6 +103,11 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "a098828c-0ef2-5c20-b0d3-1cee45c18889",
+     "title": "Apology to the Emperor Constantius",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "a2b36c64-4f0a-5d36-bbe2-97fa74c4acbc",
      "title": "Appendix to the Works of Hippolytus. Containing Dubious and Spurious Pieces",
      "collection": "church-fathers"
@@ -110,6 +120,11 @@
     {
      "document_id": "37ca126c-d7ad-5dd4-b81d-4b73a1794951",
      "title": "Catechetical Lectures",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "0a26f43d-3cdc-520b-8083-98e02f4c0baa",
+     "title": "Circular to the Bishops of Egypt and Libya",
      "collection": "church-fathers"
     },
     {
@@ -148,6 +163,26 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "265ed2dc-0450-523a-a28c-ccbf94b5f951",
+     "title": "Defence Against the Arians",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "b066cfa4-b2ef-529b-b5dc-3482863cf798",
+     "title": "Defence of Dionysius",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "c3b5b283-b06b-5d13-b5f9-3e6024d6b8bb",
+     "title": "Defence of His Flight",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "5c12b654-1556-5dc4-89c2-0d116b75aede",
+     "title": "Defence of the Nicene Definition",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "05ec835e-ea8f-581d-b94d-4b38bb4a8522",
      "title": "Dialogue with Trypho",
      "collection": "church-fathers"
@@ -155,6 +190,11 @@
     {
      "document_id": "44fd52c3-fdef-518e-a463-a3273f39764c",
      "title": "Dubious or Spurious Writings",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "a426cc7a-8181-5cff-a6e3-3bd28b276388",
+     "title": "Encyclical Letter",
      "collection": "church-fathers"
     },
     {
@@ -243,8 +283,18 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "5532de7e-4912-5b26-8670-5e8dc9d2b89a",
+     "title": "Festal Letters",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "125d6898-c285-5a8a-b89b-83b88964db1a",
      "title": "First Epistle to the Corinthians",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "1d846573-7a08-5aef-973b-cd4ad32849e4",
+     "title": "Four Discourses Against the Arians",
      "collection": "church-fathers"
     },
     {
@@ -280,6 +330,11 @@
     {
      "document_id": "5b81cdef-4a4f-52de-8b35-8657680f30dc",
      "title": "From the Discourse on the Resurrection",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "0f9ffdbe-bfe3-5c23-9801-065210815ab1",
+     "title": "History of the Arians",
      "collection": "church-fathers"
     },
     {
@@ -343,6 +398,11 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "0b598e82-1bb7-5c46-8e22-17f3719a12b9",
+     "title": "Index to the Festal Letters",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "9183de34-3f09-565f-bfc8-8e6109e0f1e5",
      "title": "Instructions to Catechumens",
      "collection": "church-fathers"
@@ -358,6 +418,11 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "ffd7d4c3-305f-5935-992b-b88a0d379435",
+     "title": "Letters of Athanasius",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "274d092b-0bfd-521f-a842-d44c221524eb",
      "title": "Letters of Dionysius the Areopagite",
      "collection": "church-fathers"
@@ -370,6 +435,11 @@
     {
      "document_id": "c804d079-57e3-5cbc-88a0-87d11127ab89",
      "title": "Letters to Olympias",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "9109eac7-c78c-587b-a302-171582967e6f",
+     "title": "Life of Antony",
      "collection": "church-fathers"
     },
     {
@@ -408,6 +478,11 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "04743982-22d0-5f60-93a9-e30656e03119",
+     "title": "On Luke X. 22",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "f736bb7e-eaca-553a-928f-2554b846ead7",
      "title": "On Lying",
      "collection": "church-fathers"
@@ -425,6 +500,11 @@
     {
      "document_id": "2b63e99e-01d6-5d8e-8b7b-8d3e24b6695a",
      "title": "On the Catechising of the Uninstructed",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "74d752e6-92eb-5fa0-a504-a84e227a79b2",
+     "title": "On the Councils of Ariminum and Seleucia",
      "collection": "church-fathers"
     },
     {
@@ -568,6 +648,21 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "e8fd26fa-22b6-5619-ae68-d9440c746eef",
+     "title": "Statement of Faith",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "375c13b2-89b1-5106-8097-a10de2fcdd7a",
+     "title": "Synodal Letter to the Bishops of Africa",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "92ad22a6-e566-583f-86bc-73997f6213c0",
+     "title": "Synodal Letter to the People of Antioch",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "0e326c02-a623-538c-898b-56623197c955",
      "title": "The Acts of the Disputation with the Heresiarch Manes",
      "collection": "church-fathers"
@@ -645,6 +740,11 @@
     {
      "document_id": "9398a664-a690-5431-a2cc-46046a3be21a",
      "title": "The Hexaemeron",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "e077d1e6-6805-52c1-b9ce-4977418c32d3",
+     "title": "The Historia Acephala",
      "collection": "church-fathers"
     },
     {
