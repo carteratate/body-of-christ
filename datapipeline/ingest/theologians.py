@@ -63,7 +63,7 @@ CRESSY_1659 = "Edited by Serenus Cressy (1659)"
 ART_AND_BOOK_1901 = "Art and Book Company edition (1901)"
 ANONYMOUS_1852 = "Anonymous translation (Dunigan, 1852)"
 ANONYMOUS_1895 = "Anonymous translation (Revell, about 1895)"
-MISYN_COMPER = "Richard Misyn (1435), modernized by Frances M. M. Comper (1914)"
+MISYN_COMPER = "Richard Misyn (1434-1435), modernized by Frances M. M. Comper (1914)"
 ROLLE_NOTE = ("A modernized text of the fifteenth-century English translation; in this copy "
               "some of its archaic words are replaced by the glosses its notes print.")
 GARDNER_1910 = "Edited by Edmund G. Gardner (1910)"
