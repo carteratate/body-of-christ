@@ -648,8 +648,8 @@ anniversary letters, and Francis's and Leo XIV's apostolic letters on saints and
   is its preamble; *Allorché*'s page note ("*AAS 7 (1915) …") is not text. Slugs fold accents.
 - One published document changes: *Ubicumque et Semper* regains its closing signature
   ("BENEDICTUS PP. XVI").
-- Rule E flags seven runs in four documents, all quotations or titles; they wait for Carter
-  (NEEDS-CARTER, papal coverage plan, phase 2).
+- Rule E flags seven runs in four documents, all quotations or titles, kept as printed (Carter,
+  5 December 2026; Decision log "Quotations in the second papal sweep").
 
 ### Phase 3: legislation in Church law
 
