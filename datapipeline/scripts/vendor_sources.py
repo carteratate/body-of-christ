@@ -777,6 +777,9 @@ def vendor_councils(force: bool) -> None:
             fname = f"vat2-{_slug(title)}.html"
             if not (os.path.exists(os.path.join(d, fname)) and not force):
                 data = _fetch(client, url)
+                if data is None and title in VATICAN_II_PARTS:     # its first page
+                    raise SystemExit(f"{title}: its first page failed to download; "
+                                     "nothing written")
                 if data is None:
                     continue
                 _save(d, fname, data, force)
