@@ -56,7 +56,8 @@ COLLECTION = "church-fathers"
 NPNF_FILES = frozenset({"city-of-god.xml", "on-the-holy-trinity.xml"})
 ITEM_FILES = {"npnf204.xml": "5.6a", "npnf109.xml": "5.6a",
               "npnf110.xml": "5.6a", "npnf111.xml": "5.6a",
-              "npnf112.xml": "5.6a",
+              "npnf112.xml": "5.6a", "npnf113.xml": "5.6a",
+              "npnf114.xml": "5.6a",
               "npnf207.xml": "5.6a", "npnf208.xml": "5.6a",
               "npnf210.xml": "5.6a", "npnf212.xml": "5.6a", "npnf213.xml": "5.6a",
               "dionysius-works.xml": "5.6a",

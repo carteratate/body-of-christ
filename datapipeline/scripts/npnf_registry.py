@@ -60,7 +60,8 @@ ITEM = "5.6a"
 # volumes (rm-14001 to rm-14299), so it never continues the blocks above; at merge it
 # joins them. NPNF1-10's PR, stacked on NPNF1-09's, allocates from rm-14301 to rm-14599;
 # NPNF1-11's, stacked on NPNF1-10's, from rm-14601 to rm-14899; NPNF1-12's, stacked on
-# NPNF1-11's, from rm-14901 to rm-15199.
+# NPNF1-11's, from rm-14901 to rm-15199; NPNF1-13's, stacked on NPNF1-12's, from rm-15201
+# to rm-15499; NPNF1-14's, stacked on NPNF1-13's, from rm-15501 to rm-15800.
 # 5.6a's second part (Athanasius, Ephrem and Aphrahat, Jerome, Hilary, John Damascene,
 # Gregory of Nyssa, Cassian, Vincent of Lérins) takes rm-17001 to rm-17999 (Carter, 3 Dec
 # 2026), each volume its own range: NPNF2-04 rm-17001 to rm-17399.
@@ -93,6 +94,8 @@ R1_CHRYSOSTOM = R1_ADDENDUM.replace("(Basil)", "(Chrysostom, NPNF1-09)")
 R1_CHRYSOSTOM_110 = R1_ADDENDUM.replace("(Basil)", "(Chrysostom, NPNF1-10)")
 R1_CHRYSOSTOM_111 = R1_ADDENDUM.replace("(Basil)", "(Chrysostom, NPNF1-11)")
 R1_CHRYSOSTOM_112 = R1_ADDENDUM.replace("(Basil)", "(Chrysostom, NPNF1-12)")
+R1_CHRYSOSTOM_113 = R1_ADDENDUM.replace("(Basil)", "(Chrysostom, NPNF1-13)")
+R1_CHRYSOSTOM_114 = R1_ADDENDUM.replace("(Basil)", "(Chrysostom, NPNF1-14)")
 R1_ATHANASIUS = R1_ADDENDUM.replace("(Basil)", "(Athanasius, NPNF2-04)")
 T_LUCIFERIAN = ("Removed because this letter is a forgery by a follower of Lucifer of "
                 "Cagliari's schism, who was not in communion with the Church when he wrote "
@@ -116,6 +119,10 @@ EXCLUDED = {
     "npnf111.xml": {},
     # NPNF1-12: Chrysostom's homilies on First and Second Corinthians alone.
     "npnf112.xml": {},
+    # NPNF1-13: Chrysostom's commentary on Galatians and homilies on Ephesians to Philemon.
+    "npnf113.xml": {},
+    # NPNF1-14: Chrysostom's homilies on John and Hebrews.
+    "npnf114.xml": {},
     # NPNF2-07: Cyril and Gregory of Nazianzus are Doctors, and the volume prints no
     # letter by another writer.
     "npnf207.xml": {},
@@ -284,6 +291,16 @@ RULE_A = {
         **_DOCTOR_RULE_A,
         "decision_basis": "John Chrysostom is a Doctor of the Church: limit 2 passes his "
                           f"works whatever their date ({R1_CHRYSOSTOM_112})."}
+       for div in ("iv", "v")},
+    **{f"church-fathers/npnf113/{div}": {
+        **_DOCTOR_RULE_A,
+        "decision_basis": "John Chrysostom is a Doctor of the Church: limit 2 passes his "
+                          f"works whatever their date ({R1_CHRYSOSTOM_113})."}
+       for div in ('iii.iii', 'iii.iv', 'iv.iii', 'iv.iv', 'iv.v', 'iv.vi', 'v.iii', 'v.iv', 'v.v', 'v.vi')},
+    **{f"church-fathers/npnf114/{div}": {
+        **_DOCTOR_RULE_A,
+        "decision_basis": "John Chrysostom is a Doctor of the Church: limit 2 passes his "
+                          f"works whatever their date ({R1_CHRYSOSTOM_114})."}
        for div in ("iv", "v")},
     **{f"church-fathers/npnf210/{div}": _DOCTOR_210
        for div in ("iv.i", "iv.ii", "iv.iii", "iv.iv", "iv.v", "iv.vi", "iv.vii", "iv.viii",
@@ -696,6 +713,18 @@ TRANSLATORS = {"npnf110.xml#iii": "George Prevost; revised by M. B. Riddle",
                                   "Stevens",
                "npnf112.xml#iv": "H. K. Cornish and J. Medley; revised by Talbot W. Chambers",
                "npnf112.xml#v": "J. Ashworth; revised by Talbot W. Chambers",
+               "npnf113.xml#iii.iii": "an anonymous Oxford translator; revised by Gross Alexander",
+               "npnf113.xml#iii.iv": "W. J. Copeland; revised by Gross Alexander",
+               "npnf113.xml#iv.iii": "W. C. Cotton; revised by John A. Broadus",
+               "npnf113.xml#iv.iv": "J. Ashworth; revised by John A. Broadus",
+               "npnf113.xml#iv.v": "James Tweed; revised by John A. Broadus",
+               "npnf113.xml#iv.vi": "James Tweed; revised by John A. Broadus",
+               "npnf113.xml#v.iii": "James Tweed; edited by Philip Schaff",
+               "npnf113.xml#v.iv": "James Tweed; edited by Philip Schaff",
+               "npnf113.xml#v.v": "James Tweed; edited by Philip Schaff",
+               "npnf113.xml#v.vi": "James Tweed; edited by Philip Schaff",
+               "npnf114.xml#iv": "G. T. Stupart; edited by Philip Schaff",
+               "npnf114.xml#v": "T. Keble; revised by Frederic Gardiner",
                # NPNF2-04: Robertson's own, and the Oxford translations he revised.
                **{f"npnf204.xml#{k}": "Archibald Robertson"
                   for k in ("vi.ii", "x.ii", "xi.ii", "xxiii.ii", "xxiv.ii", "xxv.ii.ii",

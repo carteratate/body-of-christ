@@ -3417,5 +3417,26 @@
   "div": "xxv.iii.iv.xx",
   "title": "Memorandum.",
   "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf114.xml",
+  "div": "iv.ii",
+  "title": "Preface to the Homilies on the Gospel of St. John.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf114.xml",
+  "div": "v.ii",
+  "title": "Preface.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf114.xml",
+  "div": "v.iii",
+  "title": "Introduction.",
+  "item": "5.6a"
  }
 ]

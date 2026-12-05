@@ -90,6 +90,14 @@ CHURCH_FATHERS = [
     {"url": "https://ccel.org/ccel/s/schaff/npnf112.xml",
      "file": "npnf112.xml",
      "title": "NPNF1-12: Chrysostom, Homilies on the Epistles of Paul to the Corinthians"},
+    {"url": "https://ccel.org/ccel/s/schaff/npnf113.xml",
+     "file": "npnf113.xml",
+     "title": "NPNF1-13: Chrysostom, Homilies on Galatians, Ephesians, Philippians, Colossians, "
+              "Thessalonians, Timothy, Titus, and Philemon"},
+    {"url": "https://ccel.org/ccel/s/schaff/npnf114.xml",
+     "file": "npnf114.xml",
+     "title": "NPNF1-14: Chrysostom, Homilies on the Gospel of St. John and the Epistle to the "
+              "Hebrews"},
     {"url": "https://ccel.org/ccel/s/schaff/npnf210.xml",
      "file": "npnf210.xml", "title": "NPNF2-10: Ambrose, Select Works and Letters"},
     {"url": "https://ccel.org/ccel/s/schaff/npnf212.xml",
@@ -214,22 +222,59 @@ ENCYCLICALS = [
     ("Providentissimus Deus",     "Pope Leo XIII",     1893, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_18111893_providentissimus-deus.html"),
     ("Divinum Illud Munus",       "Pope Leo XIII",     1897, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_09051897_divinum-illud-munus.html"),
     ("Mirae Caritatis",           "Pope Leo XIII",     1902, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_28051902_mirae-caritatis.html"),
+    ("Inscrutabili Dei Consilio", "Pope Leo XIII",     1878, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_21041878_inscrutabili-dei-consilio.html"),
+    ("Quod Apostolici Muneris",   "Pope Leo XIII",     1878, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_28121878_quod-apostolici-muneris.html"),
+    ("Arcanum Divinae",           "Pope Leo XIII",     1880, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_10021880_arcanum.html"),
+    ("Diuturnum",                 "Pope Leo XIII",     1881, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_29061881_diuturnum.html"),
+    ("Humanum Genus",             "Pope Leo XIII",     1884, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_18840420_humanum-genus.html"),
+    ("In Plurimis",               "Pope Leo XIII",     1888, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_05051888_in-plurimis.html"),
+    ("Quamquam Pluries",          "Pope Leo XIII",     1889, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_15081889_quamquam-pluries.html"),
+    ("Sapientiae Christianae",    "Pope Leo XIII",     1890, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_10011890_sapientiae-christianae.html"),
+    ("Pastoralis Officii",        "Pope Leo XIII",     1891, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_12091891_pastoralis-officii.html"),
+    ("Octobri Mense",             "Pope Leo XIII",     1891, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_22091891_octobri-mense.html"),
+    ("Satis Cognitum",            "Pope Leo XIII",     1896, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_29061896_satis-cognitum.html"),
+    ("Annum Sacrum",              "Pope Leo XIII",     1899, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_25051899_annum-sacrum.html"),
+    ("Graves de Communi Re",      "Pope Leo XIII",     1901, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_18011901_graves-de-communi-re.html"),
     # Pope Pius X (1903–1914)
     ("Pascendi Dominici Gregis",  "Pope Pius X",       1907, "https://www.vatican.va/content/pius-x/en/encyclicals/documents/hf_p-x_enc_19070908_pascendi-dominici-gregis.html"),
+    ("E Supremi",                 "Pope Pius X",       1903, "https://www.vatican.va/content/pius-x/en/encyclicals/documents/hf_p-x_enc_04101903_e-supremi.html"),
+    ("Ad Diem Illum Laetissimum", "Pope Pius X",       1904, "https://www.vatican.va/content/pius-x/en/encyclicals/documents/hf_p-x_enc_02021904_ad-diem-illum-laetissimum.html"),
+    ("Acerbo Nimis",              "Pope Pius X",       1905, "https://www.vatican.va/content/pius-x/en/encyclicals/documents/hf_p-x_enc_15041905_acerbo-nimis.html"),
+    ("Vehementer Nos",            "Pope Pius X",       1906, "https://www.vatican.va/content/pius-x/en/encyclicals/documents/hf_p-x_enc_11021906_vehementer-nos.html"),
+    ("Communium Rerum",           "Pope Pius X",       1909, "https://www.vatican.va/content/pius-x/en/encyclicals/documents/hf_p-x_enc_21041909_communium-rerum.html"),
     # Pope Benedict XV (1914–1922)
     ("Spiritus Paraclitus",       "Pope Benedict XV",  1920, "https://www.vatican.va/content/benedict-xv/en/encyclicals/documents/hf_ben-xv_enc_15091920_spiritus-paraclitus.html"),
+    ("Ad Beatissimi Apostolorum", "Pope Benedict XV",  1914, "https://www.vatican.va/content/benedict-xv/en/encyclicals/documents/hf_ben-xv_enc_01111914_ad-beatissimi-apostolorum.html"),
+    ("Pacem, Dei Munus Pulcherrimum","Pope Benedict XV",  1920, "https://www.vatican.va/content/benedict-xv/en/encyclicals/documents/hf_ben-xv_enc_23051920_pacem-dei-munus-pulcherrimum.html"),
     # Pope Pius XI (1922–1939)
     ("Quas Primas",               "Pope Pius XI",      1925, "https://www.vatican.va/content/pius-xi/en/encyclicals/documents/hf_p-xi_enc_11121925_quas-primas.html"),
     ("Casti Connubii",            "Pope Pius XI",      1930, "https://www.vatican.va/content/pius-xi/en/encyclicals/documents/hf_p-xi_enc_19301231_casti-connubii.html"),
     ("Quadragesimo Anno",         "Pope Pius XI",      1931, "https://www.vatican.va/content/pius-xi/en/encyclicals/documents/hf_p-xi_enc_19310515_quadragesimo-anno.html"),
     ("Mit Brennender Sorge",      "Pope Pius XI",      1937, "https://www.vatican.va/content/pius-xi/en/encyclicals/documents/hf_p-xi_enc_14031937_mit-brennender-sorge.html"),
     ("Divini Redemptoris",        "Pope Pius XI",      1937, "https://www.vatican.va/content/pius-xi/en/encyclicals/documents/hf_p-xi_enc_19370319_divini-redemptoris.html"),
+    ("Ubi Arcano Dei Consilio",   "Pope Pius XI",      1922, "https://www.vatican.va/content/pius-xi/en/encyclicals/documents/hf_p-xi_enc_19221223_ubi-arcano-dei-consilio.html"),
+    ("Rerum Ecclesiae",           "Pope Pius XI",      1926, "https://www.vatican.va/content/pius-xi/en/encyclicals/documents/hf_p-xi_enc_28021926_rerum-ecclesiae.html"),
+    ("Mortalium Animos",          "Pope Pius XI",      1928, "https://www.vatican.va/content/pius-xi/en/encyclicals/documents/hf_p-xi_enc_19280106_mortalium-animos.html"),
+    ("Miserentissimus Redemptor", "Pope Pius XI",      1928, "https://www.vatican.va/content/pius-xi/en/encyclicals/documents/hf_p-xi_enc_19280508_miserentissimus-redemptor.html"),
+    ("Divini Illius Magistri",    "Pope Pius XI",      1929, "https://www.vatican.va/content/pius-xi/en/encyclicals/documents/hf_p-xi_enc_31121929_divini-illius-magistri.html"),
+    ("Non Abbiamo Bisogno",       "Pope Pius XI",      1931, "https://www.vatican.va/content/pius-xi/en/encyclicals/documents/hf_p-xi_enc_29061931_non-abbiamo-bisogno.html"),
+    ("Ad Catholici Sacerdotii",   "Pope Pius XI",      1935, "https://www.vatican.va/content/pius-xi/en/encyclicals/documents/hf_p-xi_enc_19351220_ad-catholici-sacerdotii.html"),
+    ("Firmissimam Constantiam",   "Pope Pius XI",      1937, "https://www.vatican.va/content/pius-xi/en/encyclicals/documents/hf_p-xi_enc_19370328_firmissimam-constantiam.html"),
     # Pope Pius XII (1939–1958)
     ("Mystici Corporis Christi",  "Pope Pius XII",     1943, "https://www.vatican.va/content/pius-xii/en/encyclicals/documents/hf_p-xii_enc_29061943_mystici-corporis-christi.html"),
     ("Divino Afflante Spiritu",   "Pope Pius XII",     1943, "https://www.vatican.va/content/pius-xii/en/encyclicals/documents/hf_p-xii_enc_30091943_divino-afflante-spiritu.html"),
     ("Mediator Dei",              "Pope Pius XII",     1947, "https://www.vatican.va/content/pius-xii/en/encyclicals/documents/hf_p-xii_enc_20111947_mediator-dei.html"),
     ("Humani Generis",            "Pope Pius XII",     1950, "https://www.vatican.va/content/pius-xii/en/encyclicals/documents/hf_p-xii_enc_12081950_humani-generis.html"),
     ("Munificentissimus Deus",    "Pope Pius XII",     1950, "https://www.vatican.va/content/pius-xii/en/apost_constitutions/documents/hf_p-xii_apc_19501101_munificentissimus-deus.html"),
+    ("Summi Pontificatus",        "Pope Pius XII",     1939, "https://www.vatican.va/content/pius-xii/en/encyclicals/documents/hf_p-xii_enc_20101939_summi-pontificatus.html"),
+    ("Sertum Laetitiae",          "Pope Pius XII",     1939, "https://www.vatican.va/content/pius-xii/en/encyclicals/documents/hf_p-xii_enc_01111939_sertum-laetitiae.html"),
+    ("Evangelii Praecones",       "Pope Pius XII",     1951, "https://www.vatican.va/content/pius-xii/en/encyclicals/documents/hf_p-xii_enc_02061951_evangelii-praecones.html"),
+    ("Fulgens Corona",            "Pope Pius XII",     1953, "https://www.vatican.va/content/pius-xii/en/encyclicals/documents/hf_p-xii_enc_08091953_fulgens-corona.html"),
+    ("Sacra Virginitas",          "Pope Pius XII",     1954, "https://www.vatican.va/content/pius-xii/en/encyclicals/documents/hf_p-xii_enc_25031954_sacra-virginitas.html"),
+    ("Ad Caeli Reginam",          "Pope Pius XII",     1954, "https://www.vatican.va/content/pius-xii/en/encyclicals/documents/hf_p-xii_enc_11101954_ad-caeli-reginam.html"),
+    ("Haurietis Aquas",           "Pope Pius XII",     1956, "https://www.vatican.va/content/pius-xii/en/encyclicals/documents/hf_p-xii_enc_15051956_haurietis-aquas.html"),
+    ("Fidei Donum",               "Pope Pius XII",     1957, "https://www.vatican.va/content/pius-xii/en/encyclicals/documents/hf_p-xii_enc_21041957_fidei-donum.html"),
+    ("Miranda Prorsus",           "Pope Pius XII",     1957, "https://www.vatican.va/content/pius-xii/en/encyclicals/documents/hf_p-xii_enc_08091957_miranda-prorsus.html"),
     # Pope John XXIII (1958–1963)
     ("Mater et Magistra",         "Pope John XXIII",   1961, "https://www.vatican.va/content/john-xxiii/en/encyclicals/documents/hf_j-xxiii_enc_15051961_mater.html"),
     ("Pacem in Terris",           "Pope John XXIII",   1963, "https://www.vatican.va/content/john-xxiii/en/encyclicals/documents/hf_j-xxiii_enc_11041963_pacem.html"),
@@ -239,6 +284,7 @@ ENCYCLICALS = [
     ("Populorum Progressio",      "Pope Paul VI",      1967, "https://www.vatican.va/content/paul-vi/en/encyclicals/documents/hf_p-vi_enc_26031967_populorum.html"),
     ("Humanae Vitae",             "Pope Paul VI",      1968, "https://www.vatican.va/content/paul-vi/en/encyclicals/documents/hf_p-vi_enc_25071968_humanae-vitae.html"),
     ("Evangelii Nuntiandi",       "Pope Paul VI",      1975, "https://www.vatican.va/content/paul-vi/en/apost_exhortations/documents/hf_p-vi_exh_19751208_evangelii-nuntiandi.html"),
+    ("Christi Matri",             "Pope Paul VI",      1966, "https://www.vatican.va/content/paul-vi/en/encyclicals/documents/hf_p-vi_enc_15091966_christi-matri.html"),
     # Pope John Paul II (1978–2005)
     ("Redemptor Hominis",         "Pope John Paul II", 1979, "https://www.vatican.va/content/john-paul-ii/en/encyclicals/documents/hf_jp-ii_enc_04031979_redemptor-hominis.html"),
     ("Dives in Misericordia",     "Pope John Paul II", 1980, "https://www.vatican.va/content/john-paul-ii/en/encyclicals/documents/hf_jp-ii_enc_30111980_dives-in-misericordia.html"),
@@ -253,6 +299,7 @@ ENCYCLICALS = [
     ("Ut Unum Sint",              "Pope John Paul II", 1995, "https://www.vatican.va/content/john-paul-ii/en/encyclicals/documents/hf_jp-ii_enc_25051995_ut-unum-sint.html"),
     ("Fides et Ratio",            "Pope John Paul II", 1998, "https://www.vatican.va/content/john-paul-ii/en/encyclicals/documents/hf_jp-ii_enc_14091998_fides-et-ratio.html"),
     ("Ecclesia de Eucharistia",   "Pope John Paul II", 2003, "https://www.vatican.va/content/john-paul-ii/en/encyclicals/documents/hf_jp-ii_enc_20030417_eccl-de-euch.html"),
+    ("Slavorum Apostoli",         "Pope John Paul II", 1985, "https://www.vatican.va/content/john-paul-ii/en/encyclicals/documents/hf_jp-ii_enc_19850602_slavorum-apostoli.html"),
     # Pope Benedict XVI (2005–2013)
     ("Deus Caritas Est",          "Pope Benedict XVI", 2005, "http://www.vatican.va/holy_father/benedict_xvi/encyclicals/documents/hf_ben-xvi_enc_20051225_deus-caritas-est_en.html"),
     ("Spe Salvi",                 "Pope Benedict XVI", 2007, "http://www.vatican.va/holy_father/benedict_xvi/encyclicals/documents/hf_ben-xvi_enc_20071130_spe-salvi_en.html"),
@@ -307,7 +354,11 @@ VATICAN_II = [
     ("Gravissimum Educationis", "declaration",  1965, "https://www.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_decl_19651028_gravissimum-educationis_en.html"),
     ("Nostra Aetate",           "declaration",  1965, "https://www.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_decl_19651028_nostra-aetate_en.html"),
     ("Dignitatis Humanae",      "declaration",  1965, "https://www.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_decl_19651207_dignitatis-humanae_en.html"),
+    # Paul VI's brief closing the council, the council's last act (papal coverage plan, phase 1).
+    ("In Spiritu Sancto (closing of the council)", "brief", 1965, "https://www.vatican.va/content/paul-vi/en/apost_letters/documents/hf_p-vi_apl_19651208_in-spiritu-sancto.html"),
 ]
+# A Vatican II text that is not the council's own decree, by its title: its author.
+VATICAN_II_AUTHORS = {"In Spiritu Sancto (closing of the council)": "Pope Paul VI"}
 
 _CANON_INDEX = "http://www.vatican.va/archive/cod-iuris-canonici/cic_index_en.html"
 _CANON_BASE = "http://www.vatican.va"
@@ -526,6 +577,14 @@ PAPAL_DOCUMENTS = [
     ("Unam Sanctam",               "Pope Boniface VIII",  1302, "https://www.papalencyclicals.net/bon08/b8unam.htm"),
     ("Exsurge Domine",             "Pope Leo X",          1520, "https://www.papalencyclicals.net/leo10/l10exdom.htm"),
     ("Sublimis Deus",              "Pope Paul III",       1537, "https://www.papalencyclicals.net/paul03/p3subli.htm"),
+    # Apostolic letters and constitutions — Benedict XV
+    ("Maximum Illud",             "Pope Benedict XV",  1919, "https://www.vatican.va/content/benedict-xv/en/apost_letters/documents/hf_ben-xv_apl_19191130_maximum-illud.html"),
+    # Apostolic letters, constitutions and motu proprios — Paul VI
+    ("Summi Dei Verbum",          "Pope Paul VI",      1963, "https://www.vatican.va/content/paul-vi/en/apost_letters/documents/hf_p-vi_apl_19631104_summi-dei-verbum.html"),
+    ("Paenitemini",               "Pope Paul VI",      1966, "https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19660217_paenitemini.html"),
+    ("Indulgentiarum Doctrina",   "Pope Paul VI",      1967, "https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_01011967_indulgentiarum-doctrina.html"),
+    ("Solemni Hac Liturgia (Credo of the People of God)","Pope Paul VI",      1968, "https://www.vatican.va/content/paul-vi/en/motu_proprio/documents/hf_p-vi_motu-proprio_19680630_credo.html"),
+    ("Octogesima Adveniens",      "Pope Paul VI",      1971, "https://www.vatican.va/content/paul-vi/en/apost_letters/documents/hf_p-vi_apl_19710514_octogesima-adveniens.html"),
     # Apostolic Letters — John Paul II
     ("Salvifici Doloris",          "Pope John Paul II",   1984, "https://www.vatican.va/content/john-paul-ii/en/apost_letters/1984/documents/hf_jp-ii_apl_11021984_salvifici-doloris.html"),
     ("Mulieris Dignitatem",        "Pope John Paul II",   1988, "https://www.vatican.va/content/john-paul-ii/en/apost_letters/1988/documents/hf_jp-ii_apl_15081988_mulieris-dignitatem.html"),
@@ -535,12 +594,19 @@ PAPAL_DOCUMENTS = [
     ("Dies Domini",                "Pope John Paul II",   1998, "https://www.vatican.va/content/john-paul-ii/en/apost_letters/1998/documents/hf_jp-ii_apl_05071998_dies-domini.html"),
     ("Novo Millennio Ineunte",     "Pope John Paul II",   2001, "https://www.vatican.va/content/john-paul-ii/en/apost_letters/2001/documents/hf_jp-ii_apl_20010106_novo-millennio-ineunte.html"),
     ("Rosarium Virginis Mariae",   "Pope John Paul II",   2002, "https://www.vatican.va/content/john-paul-ii/en/apost_letters/2002/documents/hf_jp-ii_apl_20021016_rosarium-virginis-mariae.html"),
+    ("Vicesimus Quintus Annus",   "Pope John Paul II", 1988, "https://www.vatican.va/content/john-paul-ii/en/apost_letters/1988/documents/hf_jp-ii_apl_19881204_vicesimus-quintus-annus.html"),
+    ("Apostolos Suos",            "Pope John Paul II", 1998, "https://www.vatican.va/content/john-paul-ii/en/motu_proprio/documents/hf_jp-ii_motu-proprio_22071998_apostolos-suos.html"),
+    ("Incarnationis Mysterium",   "Pope John Paul II", 1998, "https://www.vatican.va/content/john-paul-ii/en/bulls/documents/hf_jp-ii_doc_19981129_bolla-incarnationis-mysterium.html"),
     # Apostolic Letters — Benedict XVI
     ("Ubicumque et Semper",        "Pope Benedict XVI",   2010, "https://www.vatican.va/content/benedict-xvi/en/apost_letters/documents/hf_ben-xvi_apl_20100921_ubicumque-et-semper.html"),
     ("Porta Fidei",                "Pope Benedict XVI",   2011, "https://www.vatican.va/content/benedict-xvi/en/motu_proprio/documents/hf_ben-xvi_motu-proprio_20111011_porta-fidei.html"),
     # Apostolic Letters — Francis
     ("Misericordia et Misera",     "Pope Francis",        2016, "https://www.vatican.va/content/francesco/en/apost_letters/documents/papa-francesco-lettera-ap_20161120_misericordia-et-misera.html"),
     ("Patris Corde",               "Pope Francis",        2020, "https://www.vatican.va/content/francesco/en/apost_letters/documents/papa-francesco-lettera-ap_20201208_patris-corde.html"),
+    ("Misericordiae Vultus",      "Pope Francis",      2015, "https://www.vatican.va/content/francesco/en/bulls/documents/papa-francesco_bolla_20150411_misericordiae-vultus.html"),
+    ("Desiderio Desideravi",      "Pope Francis",      2022, "https://www.vatican.va/content/francesco/en/apost_letters/documents/20220629-lettera-ap-desiderio-desideravi.html"),
+    # Apostolic Letters — Leo XIV
+    ("In Unitate Fidei",          "Pope Leo XIV",      2025, "https://www.vatican.va/content/leo-xiv/en/apost_letters/documents/20251123-in-unitate-fidei.html"),
 ]
 
 
@@ -702,9 +768,12 @@ def vendor_councils(force: bool) -> None:
                 time.sleep(_DELAY)
             else:
                 print(f"  skip (exists): {fname}")
-            manifest.append({"council": "Second Vatican Council", "document": title,
-                             "document_type": doctype, "year": year,
-                             "group": "vatican-ii", "url": url, "file": fname})
+            entry = {"council": "Second Vatican Council", "document": title,
+                     "document_type": doctype, "year": year,
+                     "group": "vatican-ii", "url": url, "file": fname}
+            if title in VATICAN_II_AUTHORS:
+                entry["author"] = VATICAN_II_AUTHORS[title]
+            manifest.append(entry)
     _write_manifest(d, manifest)
 
 
