@@ -778,6 +778,12 @@ _DOUBLE_ENCODED = {
         ("&Acirc;&sect;", "\u00a7"),     # 17
         ("&Atilde;&frac14;", "\u00fc"),  # 1, Würzburg in a note
     ),
+    # 5.3b's Directory prints a stray "&Acirc;&Acirc;" before 77 quotation marks and
+    # dashes it encodes correctly ("God&Acirc;&Acirc;&#x2019;s plan"); three fall in the
+    # Directory's own text (§101, §108, §246), the rest in its indexes, which it leaves out.
+    "directory-on-popular-piety-and-the-liturgy": (
+        ("&Acirc;&Acirc;", ""),            # 77
+    ),
 }
 
 
