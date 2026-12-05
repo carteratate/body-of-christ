@@ -267,7 +267,7 @@ VOLUME_SCOPE = {f"../{theologians.SOURCE_DIR}/anselm-devotions.xml": theologians
                 "npnf110.xml": ("iii",), "npnf111.xml": ("vi", "vii"),
                 "npnf112.xml": ("iv", "v"),
                 "npnf113.xml": ('iii.iii', 'iii.iv', 'iv.iii', 'iv.iv', 'iv.v', 'iv.vi', 'v.iii', 'v.iv', 'v.v', 'v.vi'),
-                "npnf114.xml": ("iv", "v"),
+                "npnf114.xml": ("iv", "v"), "npnf101.xml": ("vii.1",),
                 "npnf204.xml": ("vii.ii", *npnf204.DIVS), "anf09.xml": ("xii.iv",),
                 "npnf207.xml": ("ii", "iii", "iv"),
                 "npnf208.xml": ("vii", "viii", "ix"),

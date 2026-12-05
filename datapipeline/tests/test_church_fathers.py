@@ -99,8 +99,8 @@ def test_split_passages_have_complete_reader_boundaries():
     # those on First and Second Corinthians (NPNF1-12); 165 with the commentary on
     # Galatians and the homilies on Ephesians to Philemon (NPNF1-13); 167 with those on John
     # and Hebrews (NPNF1-14); 187 with Athanasius's twenty from NPNF2-04 (two more are
-    # built only to be recorded as left out).
-    assert len(docs) == 187
+    # built only to be recorded as left out); 188 with Augustine's Letters (NPNF1-01).
+    assert len(docs) == 188
     for doc in docs:
         groups = defaultdict(list)
         for passage in doc.passages:
@@ -1106,6 +1106,33 @@ def test_npnf113_builds_galatians_to_philemon():
     assert "(Philip. iv. 5.)" in text and "(Rom. vii. 23.)" in text and "(Compare" not in text
     # The spaces lost where footnotes stood are back.
     assert "years,I went" not in text and "Ephesus,and" not in text
+
+
+def test_npnf101_builds_augustines_letters():
+    (letters,) = build_documents(os.path.join(_SRC, "npnf101.xml"))
+    # 169 letters printed, eleven only as the translator's summary (`_AUGUSTINE_LETTER_SUMMARIES`).
+    assert (letters.title, len(letters.works)) == ("Letters of Augustine", 158)
+    authors = {w.work_key: w.author for w in letters.works}
+    assert authors["vii.1.I"] == "Augustine"
+    assert authors["vii.1.XXXIX"] == "Jerome" and authors["vii.1.XXV"] == "Paulinus of Nola"
+    assert authors["vii.1.CCI"] == "Honorius and Theodosius II"
+    assert "vii.1.XII" not in authors and "LVI" not in authors and "vii.1.CCXXXVII" not in authors
+    first = letters.passages[0]
+    assert first.chapter_label == "Letter I · To Hermogenianus"
+    # The number line and the dating go; Augustine's salutation stays.
+    assert first.content.startswith("To Hermogenianus Augustin Sends Greeting.\n\n1. ")
+    text = "\n".join(p.content for p in letters.passages)
+    for editor in ("Chap. ", "a.d. ", "(Enclosed in the Foregoing Letter.)", "Cætera desunt",
+                   "A Letter of Instructions", "[From Jerome to Augustin.]",
+                   "We have no compunction", "[cut off, E.V.]", "English version]"):
+        assert editor not in text, editor
+    # A chapter number inside Augustine's sentence goes, the sentence stays (Letter CXXX).
+    assert "reciprocal love;\n\nbut in those by whom we are requited" in text
+    # Readings his argument rests on stay; a supplied referent stays.
+    assert "(translated by Aug., \u201cDraw near unto Him, and be enlightened\u201d)" in text
+    assert "[holiness, LXX.]" in text and "they [the LXX.]" in text
+    # Spaces footnotes stood in for are back.
+    assert "To Licentius from Augustin." in text and "Licentiusfrom" not in text
 
 
 def test_npnf114_builds_the_homilies_on_john_and_hebrews():

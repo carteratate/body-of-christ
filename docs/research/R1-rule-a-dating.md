@@ -519,6 +519,15 @@ Robertson's own judgments, from introductions the build does not read, are copie
 
 **Rule H.** Quasten (Spanish II): the eighty-eight homilies on John, shorter and more polemical than those on Matthew, "probablemente hacia el año 391", at Antioch (p. 488); the thirty-four on Hebrews in his last year at Constantinople, 403 to 404, published after his death from the shorthand notes of Constantine, a priest of Antioch (p. 500). Neither is doubted. Genuine.
 
+## Addendum (5.6a, 5 Dec 2026): Augustine (NPNF1-01)
+
+**Rule A.** Augustine is a Doctor; limit 2 passes his letters, the earliest (386, before his baptism) included. The letters to him his collection keeps were checked writer by writer, from the letters themselves (NPNF1-01):
+
+- Christians writing in communion, credited to them (Carter, 5 Dec 2026): Nebridius (Letters V, VI, VIII; baptized before his death, Confessions IX.3), Paulinus of Nola (XXV, XXX), Jerome (nine letters), Publicola (XLVI, cases of conscience "if a Christian…"), Dioscorus (CXVII; Augustine's reply, CXVIII, says Dioscorus places "in Christian doctrine alone" his hope of salvation), the tribune Marcellinus (CXXXVI), Evodius of Uzalis (CLVIII, CLXIII), and the emperors Honorius and Theodosius II's rescript against Pelagius and Caelestius (CCI).
+- Pagans, left out: Maximus of Madaura (XVI), who defends the city's gods against "the arch-martyr Namphanio (oh horror!)"; Nectarius of Calama (XC, CIII), pleading for the town after its pagan festival's riot against the church, whom Augustine's XCI and CIV answer as a pagan; and Volusianus (CXXXV), who asks for answers to steady "my hesitating acceptance" of Christian teaching and was baptized only when dying, in 437 (the Life of Melania).
+
+**Rule H.** No letter the volume translates is doubted. Letter LXXXVIII is the Catholic clergy of Hippo's, which Augustine is held to have written for them; it stays his. Genuine.
+
 ## Addendum (5.6b, 4 Dec 2026): Anselm's Devotions (Webb, 1903) and Gaunilo
 
 Webb translated from Gerberon's edition as Migne reprints it (PL 158; his introduction), which prints under Anselm's name meditations and prayers that are not his. F. S. Schmitt's critical edition (*S. Anselmi Opera omnia*, vol. III, 1946, after Wilmart's *Auteurs spirituels*, 1932) admits 19 prayers and 3 meditations; its apparatus gives each one's Gerberon number ("prius N"). Read on archive.org: Webb's volume (`devotionofsant00anseuoft`) and Schmitt vols. III to V (`sanselmicantuari03anse`, `04anse`, `05anse`).
