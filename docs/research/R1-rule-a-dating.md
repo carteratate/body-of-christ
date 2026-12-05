@@ -478,6 +478,12 @@ Quasten's list of spurious writings (p. 523) reports Holl's proof that *In paral
 
 **Rule H.** Quasten (Spanish II): the eighty-eight homilies on John, shorter and more polemical than those on Matthew, "probablemente hacia el año 391", at Antioch (p. 488); the thirty-four on Hebrews in his last year at Constantinople, 403 to 404, published after his death from the shorthand notes of Constantine, a priest of Antioch (p. 500). Neither is doubted. Genuine.
 
+## Addendum (5.6b, 5 Dec 2026): Mechthild of Magdeburg, The Flowing Light of the Godhead (Bevan's selections)
+
+**Rule H.** *Das fließende Licht der Gottheit* is Mechthild's own, written about 1250 to 1282, its first six books as a Beguine at Magdeburg and the seventh at Helfta, gathered by her confessor Henry of Halle; it survives in Henry of Nördlingen's Alemannic version (Einsiedeln, Codex 277) and an earlier Latin translation. Bevan's titles are the book's chapter titles, as she says. Only her translated extracts are built; her own chapters about Mechthild are hers.
+
+**Rule A.** Mechthild was never condemned; her book drew criticism in her lifetime, which she records, but no Church act. She died at Helfta about 1282 (some date her death to 1294); she is venerated as a saint without formal canonization. Nothing applies.
+
 ## Files
 
 - `datapipeline/registry/rule_a_R1.json`: 216 entries, as described above, and 16 more for Cyprian's correspondents since 3.1 (232).

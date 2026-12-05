@@ -74,6 +74,7 @@ def test_the_documents_under_the_collection_key():
                             "The Cloud of Unknowing",
                             "The Dream of Gerontius",
                             "The Everlasting Man",
+                            "The Flowing Light of the Godhead (selections)",
                             "The Glories of Mary",
                             "The Idea of a University",
                             "The Interior Castle",
@@ -91,7 +92,8 @@ def test_the_documents_under_the_collection_key():
                             "Alphonsus Liguori", "Brother Lawrence", "John Henry Newman",
                             "Anonymous", "Walter Hilton", "Blaise Pascal", "G. K. Chesterton",
                             "Thomas Aquinas (compiler)", "Jean-Pierre de Caussade",
-                            "Catherine of Siena", "Bernard of Clairvaux")
+                            "Catherine of Siena", "Bernard of Clairvaux",
+                            "Mechthild of Magdeburg")
         # The source key is the file's path under sources/.
         assert "../" + d.metadata["source_key"] == d.metadata["source_file"]
     assert (_castle().year, _life().year) == (1577, 1565)
@@ -1469,3 +1471,27 @@ def test_gerontius_is_the_poem_in_its_seven_sections_line_by_line():
     assert "As a rule, when Cardinal Newman's poetry is mentioned" not in text
     assert "Eternal Years" not in text and "[" not in text
     assert sum(p.metadata.get("editor_note_count", 0) for p in doc.passages) == 26
+
+
+# --------------------------------------------------------------------------- Mechthild
+
+def _mechthild():
+    return _built()["The Flowing Light of the Godhead (selections)"]
+
+
+def test_mechthild_is_only_bevans_selections_from_her_book():
+    doc = _mechthild()
+    assert (doc.author, doc.year, doc.translation) == (
+        "Mechthild of Magdeburg", 1282, "Frances Bevan (1896)")
+    labels = _labels(doc)
+    assert labels[0] == "How God is to be Praised for Eight Things"
+    assert labels[-1] == "The Last Poem"
+    assert "How the Soul receiveth God, and how God receiveth the Soul" in labels  # centred
+    assert len(labels) == 36
+    text = _text(doc)
+    # Her verse keeps its lines; Bevan's own chapters, which quote her, are not here.
+    assert "O Dew, abundant from the depths of Heaven;\nO sweet white Flower" in text
+    for gone in ("The Cloister of Hellfde", "Gertrude von Hackeborn was not one",
+                 "The seven books which compose", "Matilda was fifty-three years old",
+                 "THE END."):
+        assert gone not in text, gone
