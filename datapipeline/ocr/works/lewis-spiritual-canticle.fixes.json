@@ -1,0 +1,2925 @@
+[
+ {
+  "passage": "0002",
+  "find": "Wisdom —that",
+  "replace": "Wisdom—that",
+  "why": "p. 2: stray space before the dash."
+ },
+ {
+  "passage": "0004",
+  "find": "proper place, DIALOGUE BETWEEN THE SOUL AND\n\nI\n\nTHE BRIDE. Where hast Thou hidden Thyself? Why hast Thou forsaken me in my groaning,\n\nBeloved?\n\nThou didst fly like the hart, away, When Thou hadst wounded me. I ran after Thee, crying; but Thou wert\n\nI +\n\nO shepherds, you who go Through the sheepcots up the hill, If you shall see Him Whom I love, Tell Him I languish, agonize, and die.\n\n111\n\nIn search of my Love I will traverse mountains and strands; I will gather no flowers, I will fear no wild beasts; And I will overpass the mighty and the\n\nIV\n\nYe groves and thickets Planted by the hand of the Beloved; Ye verdant meads Enamelled with flowers; Tell me, has He passed by you?\n\nVv\n\nANSWER OF THE CREATURES.\n\nA thousand graces diffusing He passed through the groves in haste, And beholding them only As He passed,\n\nHe clothed them with His beauty.\n\nTHE BRIDE.\n\nO who can heal me? Give me perfectly Thyself, Send me no more A messenger Who cannot tell me what I seek.\n\nvil",
+  "replace": "proper place.\n\nDIALOGUE BETWEEN THE SOUL AND CHRIST.\n\nI\n\nTHE BRIDE.\n\nWhere hast Thou hidden Thyself? Why hast Thou forsaken me in my groaning, O my Beloved? Thou didst fly like the hart, away, When Thou hadst wounded me. I ran after Thee, crying; but Thou wert gone.\n\nII\n\nO shepherds, you who go Through the sheepcots up the hill, If you shall see Him Whom I love, Tell Him I languish, agonize, and die.\n\nIII\n\nIn search of my Love I will traverse mountains and strands; I will gather no flowers, I will fear no wild beasts; And I will overpass the mighty and the frontiers.\n\nIV\n\nYe groves and thickets Planted by the hand of the Beloved; Ye verdant meads Enamelled with flowers; Tell me, has He passed by you?\n\nV\n\nANSWER OF THE CREATURES.\n\nA thousand graces diffusing He passed through the groves in haste, And beholding them only As He passed, He clothed them with His beauty.\n\nVI\n\nTHE BRIDE.\n\nO who can heal me? Give me perfectly Thyself, Send me no more A messenger Who cannot tell me what I seek.\n\nVII",
+  "why": "pp. 3-5: heading 'DIALOGUE BETWEEN THE SOUL AND CHRIST.' was run into the Prologue and truncated; stanzas I-VI rebuilt from the page images (numerals misplaced after their stanzas, speaker run into stanza I, line-end words 'O my', 'gone.', 'frontiers.' lost, stanza I split)."
+ },
+ {
+  "passage": "0004",
+  "find": "what Iam going",
+  "replace": "what I am going",
+  "why": "p. 3: \"I am\", read as one word. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "All they who serve Relate a thousand graces of Thee; And all wound me more and more, And they leave me dying, While they babble I know not what.\n\nvill\n\nBut how thou perseverest, O life Not living where thou livest; The arrows bring death Which thou receivest From thy conceptions of the Beloved.\n\n1x\n\nWhy, after wounding This heart, hast Thou not healed it And why, after stealing it, Hast Thou thus abandoned it, And not carried away what Thou hast\n\nx\n\nQuench Thou my troubles, For none else can do so; And let mine eyes behold Thee Who art their light, And it is for Thee alone I would use Reveal Thy presence, And let the vision of Thy beauty kill Behold, the disease Of love is incurable Except in Thy presence and in the\n\ncountenance,\n\nXII\n\nO Fount of crystal! O that on Thy silvered surface _ Thou wouldest mirror forth at once Those eyes desirable Which I have in my heart delineated\n\nXIII\n\nTurn them away, O my Beloyed! I fly away.\n\nTHE BRIDEGROOM.",
+  "replace": "All they who serve Relate a thousand graces of Thee; And all wound me more and more, And they leave me dying, While they babble I know not what.\n\nVIII\n\nBut how thou perseverest, O life Not living where thou livest; The arrows bring death Which thou receivest From thy conceptions of the Beloved.\n\nIX\n\nWhy, after wounding This heart, hast Thou not healed it? And why, after stealing it, Hast Thou thus abandoned it, And not carried away what Thou hast stolen?\n\nX\n\nQuench Thou my troubles, For none else can do so; And let mine eyes behold Thee Who art their light, And it is for Thee alone I would use them.\n\nXI\n\nReveal Thy presence, And let the vision of Thy beauty kill me. Behold, the disease Of love is incurable Except in Thy presence and in the light of Thy countenance.\n\nXII\n\nO Fount of crystal! O that on Thy silvered surface Thou wouldest mirror forth at once Those eyes desirable Which I have in my heart delineated!\n\nXIII\n\nTurn them away, O my Beloved! I fly away.\n\nTHE BRIDEGROOM.\n\nReturn, My Dove! The wounded hart Looms on the hill In the air of thy flight and is refreshed.\n\nXIV\n\nTHE BRIDE.\n\nMy Beloved is the mountains, The solitary wooded valleys, The strange islands, The roaring torrents, The whisper of the amorous gales;\n\nXV\n\nThe tranquil night At the approaches of the dawn, The silent music, The murmuring solitude, The supper which revives, and enkindles love.\n\nXVI\n\nCatch us the foxes, For our vineyard hath flourished; While of roses We make a nosegay, And let no one appear on the hill.\n\nXVII\n\nCease, O thou killing north wind! Come, O south wind, thou that awakenest love! Blow through my garden, And let its odours flow, And my Beloved shall feed among the flowers.\n\nXVIII\n\nO nymphs of Judea! While amid the flowers and the rose-trees The amber sends forth its perfume, Tarry in the suburbs, And touch not my threshold.\n\nXIX\n\nHide Thyself, O my Beloved! Let Thy face shine on the mountains. Do not tell it, But regard the companions Of her who traverses strange islands.\n\nXX\n\nTHE BRIDEGROOM.",
+  "why": "pp. 5-7: stanzas VII-XIX rebuilt from the page images (numerals misread and placed after their stanzas, X and XI run together, XV and XVI run together with 'Catch us the foxes,' lost, line-end words lost: 'stolen?', 'them.', 'me.', 'light of Thy', 'love.', 'love!', 'flowers.'; 'Beloyed', 'ofJudea', stray '_' and '=')."
+ },
+ {
+  "passage": "0005",
+  "find": "XX\n\nTHE BRIDEGROOM.\n\nReturn, My Dove! The wounded hart Looms on the hill In the air of thy flight and is refreshed.\n\nXIV\n\nTHE BRIDE.\n\nMy Beloved is the mountains, The solitary wooded valleys, The strange islands, The roaring torrents, The whisper of the amorous gales;\n\nXV\n\nThe tranquil night At the approaches of the dawn, The silent music, The murmuring solitude, = The supper which revives, and enkindles For our vineyard hath flourished; While of roses\n\nWe make a nosegay, And let no one appear on the hill.\n\nXVII\n\nCease, O thou killing north wind! Come, O south wind, thou that awakenest Blow through my garden, And let its odours flow, And my Beloved shall feed among the\n\nXVII\n\nO nymphs ofJudea! While amid the flowers and the rose-trees The amber sends forth its perfume, Tarry in the suburbs,\n\nAnd touch not my threshold.\n\nXIX\n\nHide Thyself, O my Beloved! Let Thy face shine on the mountains. Do not tell it,\n\nBut regard the companions Of her who traverses strange islands.\n\nxx\n\nTHE BRIDEGROOM.",
+  "replace": "XX\n\nTHE BRIDEGROOM.",
+  "why": "p. 7: the OCR's garbled copy of stanzas XIII–XIX (numerals misread, XIX split, \"xx\"), left after the rebuilt stanzas above, removed; the page prints each once, then XX and THE BRIDEGROOM. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "Light-winged birds, Lions, fawns, bounding deer, Mountains, valleys, strands, Waters, winds, fires, And the terrors that keep watch by night; By the soft lyres And the siren strains, I adjure you, Let your fury cease, And touch not the wall, That the Bride may sleep in peace.\n\nXXII\n\nThe Bride has entered The pleasant and desirable garden, And there reposes to her heart's content Her neck reclining On the sweet arms of her Beloved.\n\nXXII\n\nBeneath the apple-tree I espoused thee: There I gave thee My hand, And thou wert there redeemed Where thy mother was corrupted.\n\nXXIV\n\nTHE BRIDE,\n\nOur bed is of flowers By the dens of lions encompassed, Hung with purple, Made in peace, And crowned with a thousand shields\n\nXXV\n\nIn Thy footsteps The young ones run Thy way; At the touch of the fire, And by the spiced wine, The Divine balsam flows. In the inmost cellar Of my Beloved have I drunk; and Over all the plain I knew nothing,\n\nAnd lost the flock I followed before.\n\nXXVII\n\nThere He gave me His breasts, There He taught me the science full And there I gave to Him Myself without reserve; There I promised to be His Bride.\n\nXXVIII\n\nMy soul is occupied, And all my substance in His service Now I guard no flock, Nor have I any other employment: My sole occupation is love.\n\nXXIX\n\nIf, then, on the common I am no longer seen or found, Say that I am lost; That, being enamoured, I lost myself; and yet I gained.\n\nXXX\n\nOf emeralds, and of flowers In the early morning culled, We will make the garlands, Flowering in Thy love, And bound together with one hair\n\nXXXI\n\nBy that one hair Thou hast observed fluttering on my And hast regarded on my neck, Thou wert captivated; And wounded by one of my eyes.\n\nXXXII\n\nWhen Thou didst regard me, Thine eyes imprinted Thy grace in For this didst Thou love me again, And thereby mine eyes did merit To adore what in Thee they saw.\n\nXXXIII\n\nDespise me not,",
+  "replace": "Light-winged birds, Lions, fawns, bounding deer, Mountains, valleys, strands, Waters, winds, fires, And the terrors that keep watch by night;\n\nXXI\n\nBy the soft lyres And the siren strains, I adjure you, Let your fury cease, And touch not the wall, That the Bride may sleep in peace.\n\nXXII\n\nThe Bride has entered The pleasant and desirable garden, And there reposes to her heart’s content; Her neck reclining On the sweet arms of her Beloved.\n\nXXIII\n\nBeneath the apple-tree I espoused thee: There I gave thee My hand, And thou wert there redeemed Where thy mother was corrupted.\n\nXXIV\n\nTHE BRIDE.\n\nOur bed is of flowers By the dens of lions encompassed, Hung with purple, Made in peace, And crowned with a thousand shields of gold.\n\nXXV\n\nIn Thy footsteps The young ones run Thy way; At the touch of the fire, And by the spiced wine, The Divine balsam flows.\n\nXXVI\n\nIn the inmost cellar Of my Beloved have I drunk; and when I went forth Over all the plain I knew nothing, And lost the flock I followed before.\n\nXXVII\n\nThere He gave me His breasts, There He taught me the science full of sweetness. And there I gave to Him Myself without reserve; There I promised to be His Bride.\n\nXXVIII\n\nMy soul is occupied, And all my substance in His service; Now I guard no flock, Nor have I any other employment: My sole occupation is love.\n\nXXIX\n\nIf, then, on the common I am no longer seen or found, Say that I am lost; That, being enamoured, I lost myself; and yet I gained.\n\nXXX\n\nOf emeralds, and of flowers In the early morning culled, We will make the garlands, Flowering in Thy love, And bound together with one hair of my head.\n\nXXXI\n\nBy that one hair Thou hast observed fluttering on my neck, And hast regarded on my neck, Thou wert captivated; And wounded by one of my eyes.\n\nXXXII\n\nWhen Thou didst regard me, Thine eyes imprinted Thy grace in me: For this didst Thou love me again, And thereby mine eyes did merit To adore what in Thee they saw.\n\nXXXIII\n\nDespise me not,",
+  "why": "pp. 7-10: stanzas XX-XXXII rebuilt from the page images (XX and XXI run together without numeral XXI, numerals misread 'XXII'/'XVII', XXV and XXVI run together, 'THE BRIDE,'; line-end words lost: 'content;', 'of gold.', 'when I went forth', 'of sweetness.', 'service;', 'of my head.', 'neck,', 'me:')."
+ },
+ {
+  "passage": "0007",
+  "find": "For if I was swarthy once Thou canst regard me now; Since Thou hast regarded me, Grace and beauty hast Thou given\n\nXXXIV\n\nTHE BRIDEGROOM.\n\nThe little white dove Has returned to the ark with the bough And now the turtle-dove Her desired mate On the green banks has found.\n\nXXXV\n\nIn solitude she lived, And in solitude built her nest; And in solitude, alone Hath the Beloved guided her, — In solitude also wounded with her\n\nTHE BRIDE. Let us rejoice, O my Beloved! Let us go forth to see ourselves in To the mountain and the hill, Where the pure water flows; Let us enter into the heart of the thicket.\n\nXXXVII\n\nWe shall go at once To the lofty caverns of the rocks Which are all secret, There we shall enter in And taste of the new wine of the pomegranate.\n\nXXXVIII\n\nThere Thou wilt show me What my soul desired; And there Thou wilt give at once, O Thou, my life! What Thou gavest me the other day,\n\nXXXIX\n\nThe breathing of the air, The song of the sweet nightingale, The grove and its beauty In the serene night, With the fire that consumes, but without\n\nXL None saw it;\n\nNeither did Aminadab appear. The siege was intermitted, And the cavalry dismounted At the vision of the waters.\n\nARGUMENT.",
+  "replace": "For if I was swarthy once Thou canst regard me now; Since Thou hast regarded me, Grace and beauty hast Thou given me.\n\nXXXIV\n\nTHE BRIDEGROOM.\n\nThe little white dove Has returned to the ark with the bough; And now the turtle-dove Her desired mate On the green banks has found.\n\nXXXV\n\nIn solitude she lived, And in solitude built her nest; And in solitude, alone Hath the Beloved guided her, In solitude also wounded with her love.\n\nXXXVI\n\nTHE BRIDE.\n\nLet us rejoice, O my Beloved! Let us go forth to see ourselves in Thy beauty, To the mountain and the hill, Where the pure water flows; Let us enter into the heart of the thicket.\n\nXXXVII\n\nWe shall go at once To the lofty caverns of the rocks Which are all secret, There we shall enter in And taste of the new wine of the pomegranate.\n\nXXXVIII\n\nThere Thou wilt show me What my soul desired; And there Thou wilt give at once, O Thou, my life! What Thou gavest me the other day,\n\nXXXIX\n\nThe breathing of the air, The song of the sweet nightingale, The grove and its beauty In the serene night, With the fire that consumes, but without pain.\n\nXL\n\nNone saw it; Neither did Aminadab appear. The siege was intermitted, And the cavalry dismounted At the vision of the waters.\n\nARGUMENT.",
+  "why": "pp. 10-11: stanzas XXXIII (end)-XL rebuilt from the page images (numeral XXXVI lost and XL run into its stanza, stray '—', line-end words lost: 'me.', 'bough;', 'love.', 'Thy beauty,', 'pain.')."
+ },
+ {
+  "passage": "0007",
+  "continues": true,
+  "why": "p. 10: its first paragraph is the rest of stanza XXXIII, begun at the end of 0006 ('Despise me not,'); one stanza, one paragraph."
+ },
+ {
+  "passage": "0008",
+  "find": "sorroy and",
+  "replace": "sorrow and",
+  "why": "p. 13: 'sorroy' misread (damaged w)."
+ },
+ {
+  "passage": "0008",
+  "find": "THE BRIDE. Where hast Thou hidden Thyself? Why hast Thou forsaken me in my groaning, O my Beloved? Thou didst fly like the hart, away, When Thou hadst wounded me.\n\nIran after Thee, crying; but Thou wert gone.",
+  "replace": "THE BRIDE.\n\nWhere hast Thou hidden Thyself? Why hast Thou forsaken me in my groaning, O my Beloved? Thou didst fly like the hart, away, When Thou hadst wounded me. I ran after Thee, crying; but Thou wert gone.",
+  "why": "p. 13: speaker run into stanza I; stanza's last line split off and 'Iran' for 'I ran'."
+ },
+ {
+  "passage": "0009",
+  "find": "hidden Thyself?’.",
+  "replace": "hidden Thyself?’",
+  "why": "p. 13: stray '.' (a speck) after the closing quote."
+ },
+ {
+  "passage": "0013",
+  "find": "adds: * You are",
+  "replace": "adds: ‘ You are",
+  "why": "p. 16: opening quote misread as '*'."
+ },
+ {
+  "passage": "0014",
+  "find": "for the\n\n* S. Matth. xiii. 44. t Ib. vi. 6. t Is. xxvi. 20.",
+  "replace": "for the",
+  "why": "p. 17: the page's footnotes were left in the text."
+ },
+ {
+  "passage": "0015",
+  "find": "VOL. II. time of this",
+  "replace": "time of this",
+  "why": "p. 17: signature 'VOL. II.' (p. 17 foot) left at the start of p. 18's text."
+ },
+ {
+  "passage": "0015",
+  "continues": true,
+  "why": "p. 18: 'time of this mortal life' continues 0014's sentence ('that is, for the'); no indent in print."
+ },
+ {
+  "passage": "0017",
+  "find": "hidden Thyself?’ Thou doest well",
+  "replace": "hidden Thyself?’\n\nThou doest well",
+  "why": "p. 19: 'Thou doest well' begins a new indented paragraph."
+ },
+ {
+  "passage": "0019",
+  "find": "groaning— peaceful",
+  "replace": "groaning—peaceful",
+  "why": "p. 21: stray space after the dash."
+ },
+ {
+  "passage": "0020",
+  "find": "like the hart, away, comparing",
+  "replace": "like the hart, away,’ comparing",
+  "why": "p. 21: closing quote lost."
+ },
+ {
+  "passage": "0020",
+  "find": "which follow: ‘When Thou hadst wounded me.’ It is",
+  "replace": "which follow:\n\n‘When Thou hadst wounded me.’ It is",
+  "why": "p. 21: '‘When Thou hadst wounded me.’' begins a new indented paragraph."
+ },
+ {
+  "passage": "0021",
+  "find": "inflamed,and",
+  "replace": "inflamed, and",
+  "why": "p. 22: missing space."
+ },
+ {
+  "passage": "0021",
+  "find": "phoenix",
+  "replace": "phœnix",
+  "why": "p. 22: printed with the ligature 'œ'."
+ },
+ {
+  "passage": "0023",
+  "find": "to part— and raised",
+  "replace": "to part—and raised",
+  "why": "p. 23/24: stray space after the dash at the page break."
+ },
+ {
+  "passage": "0025",
+  "find": "STANZA II. O shepherds, you who go Through the sheepcots up the hill, If you shall see\n\nHim whom I love,\n\nTell Him I languish, agonize, and die,\n\nEXPLANATION,\n\nTue soul would nowemploy",
+  "replace": "STANZA II.\n\nO shepherds, you who go Through the sheepcots up the hill, If you shall see Him whom I love, Tell Him I languish, agonize, and die.\n\nEXPLANATION.\n\nThe soul would now employ",
+  "why": "p. 25: heading run into the stanza, stanza split over three paragraphs, 'die,' for 'die.', 'EXPLANATION,' for 'EXPLANATION.', 'Tue' for 'The', 'nowemploy'."
+ },
+ {
+  "passage": "0025",
+  "find": "up the hill.” The sheepcots",
+  "replace": "up the hill.’ The sheepcots",
+  "why": "p. 25: wrong closing quote."
+ },
+ {
+  "passage": "0025",
+  "find": "to the ‘hill’ for",
+  "replace": "to the ‘hill,’ for",
+  "why": "p. 25: comma lost."
+ },
+ {
+  "passage": "0025",
+  "find": "Tobias: -* When thou",
+  "replace": "Tobias: ‘ When thou",
+  "why": "p. 25: opening quote misread as '-*'."
+ },
+ {
+  "passage": "0025",
+  "find": "the dead …« I offered",
+  "replace": "the dead … I offered",
+  "why": "p. 25: stray '«'."
+ },
+ {
+  "passage": "0026",
+  "find": "in tribulation, §",
+  "replace": "in tribulation,’ §",
+  "why": "p. 26: closing quote lost."
+ },
+ {
+  "passage": "0027",
+  "find": "*Whom I love:’ that is, whom I love more than all creatures, This",
+  "replace": "‘Whom I love:’ that is, whom I love more than all creatures. This",
+  "why": "p. 27: opening quote misread as '*'; 'creatures,' for 'creatures.'."
+ },
+ {
+  "passage": "0027",
+  "find": "three powers— the",
+  "replace": "three powers—the",
+  "why": "p. 27: stray space after the line-end dash."
+ },
+ {
+  "passage": "0028",
+  "find": "thy belly bitter. Here",
+  "replace": "thy belly bitter.’ Here",
+  "why": "p. 28: closing quote lost."
+ },
+ {
+  "passage": "0029",
+  "find": "to give me life,\n\nSTANZA III.\n\nIn search of my Love, I will traverse mountains and strands; I will gather no flowers,\n\nI will fear no wild beasts; And I will overpass the mighty and the frontiers,",
+  "replace": "to give me life.\n\nSTANZA III.\n\nIn search of my Love, I will traverse mountains and strands; I will gather no flowers, I will fear no wild beasts; And I will overpass the mighty and the frontiers.",
+  "why": "pp. 28-29: 'life,' for 'life.'; stanza III split in two and 'frontiers,' for 'frontiers.'."
+ },
+ {
+  "passage": "0030",
+  "find": "three enemies — the world",
+  "replace": "three enemies—the world",
+  "why": "p. 29: stray spaces round the line-end dash."
+ },
+ {
+  "passage": "0033",
+  "find": "sought or, accepted",
+  "replace": "sought or accepted",
+  "why": "p. 31: stray comma; print reads 'sought or accepted'."
+ },
+ {
+  "passage": "0035",
+  "find": "written: ‘ Many are",
+  "replace": "written: ‘Many are",
+  "why": "p. 32: stray space after the opening quote."
+ },
+ {
+  "passage": "0036",
+  "find": "* And I will overpass",
+  "replace": "‘And I will overpass",
+  "why": "p. 33: opening quote misread as '*'."
+ },
+ {
+  "passage": "0036",
+  "find": "saying: * The mighty",
+  "replace": "saying: ‘The mighty",
+  "why": "p. 33: opening quote misread as '*'."
+ },
+ {
+  "passage": "0037",
+  "find": "This 28 Set clearly",
+  "replace": "This is set clearly",
+  "why": "p. 34: 'is set' garbled to '28 Set'."
+ },
+ {
+  "passage": "0037",
+  "find": "you shall live’*",
+  "replace": "you shall live.’*",
+  "why": "p. 34: full stop before the closing quote lost."
+ },
+ {
+  "passage": "0037",
+  "find": "THe disposition",
+  "replace": "The disposition",
+  "why": "p. 34: small-capital first word, written in normal case."
+ },
+ {
+  "passage": "0037",
+  "find": "God, of the soul now begins",
+  "replace": "God, the soul now begins",
+  "why": "p. 34: stray 'of' not in print."
+ },
+ {
+  "passage": "0037",
+  "find": "knowledge of ereatures",
+  "replace": "knowledge of creatures",
+  "why": "p. 34: 'creatures' misread."
+ },
+ {
+  "passage": "0037",
+  "find": "written: ‘ For the invisible",
+  "replace": "written: ‘For the invisible",
+  "why": "p. 34: stray space after the opening quote."
+ },
+ {
+  "passage": "0037",
+  "find": "things thatare made",
+  "replace": "things that are made",
+  "why": "p. 34: missing space."
+ },
+ {
+  "passage": "0038",
+  "find": "with 8, Augustine",
+  "replace": "with S. Augustine",
+  "why": "p. 35: 'S.' misread as '8,'."
+ },
+ {
+  "passage": "0038",
+  "find": "* Ye groves and thickets.’",
+  "replace": "‘Ye groves and thickets.’",
+  "why": "p. 35: opening quote misread as '*'."
+ },
+ {
+  "passage": "0038",
+  "find": "cries out, ‘ Planted",
+  "replace": "cries out, ‘Planted",
+  "why": "p. 35: stray space after the opening quote."
+ },
+ {
+  "passage": "0038",
+  "find": "deliberately ‘ by the hand",
+  "replace": "deliberately ‘by the hand",
+  "why": "p. 35: stray space after the opening quote."
+ },
+ {
+  "passage": "0038",
+  "find": "by the _ hands of others",
+  "replace": "by the hands of others",
+  "why": "p. 35: OCR debris '_'."
+ },
+ {
+  "passage": "0039",
+  "find": "* Ye verdant meads.’",
+  "replace": "‘Ye verdant meads.’",
+  "why": "p. 35: opening quote misread as '*'."
+ },
+ {
+  "passage": "0039",
+  "find": "celestial creations.:",
+  "replace": "celestial creations.",
+  "why": "p. 36: stray colon."
+ },
+ {
+  "passage": "0039",
+  "find": "term ‘ verdure’ to heave things",
+  "replace": "term ‘verdure’ to heavenly things",
+  "why": "p. 36: 'heavenly' truncated; stray space after quote."
+ },
+ {
+  "passage": "0039",
+  "find": "follows: ‘ May Christ",
+  "replace": "follows: ‘May Christ",
+  "why": "p. 36: stray space after the opening quote."
+ },
+ {
+  "passage": "0039",
+  "find": "is ‘ enamelled with",
+  "replace": "is ‘enamelled with",
+  "why": "p. 36: stray space after the opening quote."
+ },
+ {
+  "passage": "0039",
+  "find": "diffusing - He passed",
+  "replace": "diffusing He passed",
+  "why": "p. 36: stray hyphen in the stanza (no punctuation after 'diffusing' in print)."
+ },
+ {
+  "passage": "0039",
+  "find": "As He passed,\n\nHe clothed them",
+  "replace": "As He passed, He clothed them",
+  "why": "p. 36: Stanza V's last line split from the stanza; one stanza paragraph."
+ },
+ {
+  "passage": "0039",
+  "find": "Tuts is the answer",
+  "replace": "This is the answer",
+  "why": "p. 36: small-capital 'This' misread."
+ },
+ {
+  "passage": "0039",
+  "find": "nothing, but\n\naad ‘i oy i. 7 = ES we a\n\n; rn E - ce. oe Vane are al “ a ad ae a:\n\nalso by endowing",
+  "replace": "nothing, but also by endowing",
+  "why": "pp. 36-37: show-through garbage between pages; paragraph runs on to p. 37 without indent."
+ },
+ {
+  "passage": "0040",
+  "continues": true,
+  "why": "p. 37: 'qualities' continues 0039's last paragraph mid-sentence ('innumerable graces and qualities'); no indent in print."
+ },
+ {
+  "passage": "0040",
+  "find": "ialities, making them beautiful in admirable order and “unceasing mutual dependence. All this He wrought in eater; by which",
+  "replace": "qualities, making them beautiful in admirable order and unceasing mutual dependence. All this He wrought in wisdom, by which",
+  "why": "p. 37: 'qualities' truncated, stray quote before 'unceasing', 'wisdom,' garbled to 'eater;'."
+ },
+ {
+  "passage": "0040",
+  "find": "only begotten Son.. _. *A thousand graces diffusing” These",
+  "replace": "only begotten Son.\n\n‘A thousand graces diffusing.’ These",
+  "why": "p. 37: debris removed; new printed paragraph at '‘A thousand graces diffusing.’' with its quotes and full stop."
+ },
+ {
+  "passage": "0040",
+  "find": "numbering them. _ They are",
+  "replace": "numbering them. They are",
+  "why": "p. 37: OCR debris '_'."
+ },
+ {
+  "passage": "0040",
+  "find": "with them. ___ * He passed through the groves in haste.’",
+  "replace": "with them.\n\n‘He passed through the groves in haste.’",
+  "why": "p. 37: debris removed; new printed paragraph with opening quote."
+ },
+ {
+  "passage": "0040",
+  "find": "He made\n\nthem, as it were",
+  "replace": "He made them, as it were",
+  "why": "p. 37: false paragraph break mid-sentence."
+ },
+ {
+  "passage": "0040",
+  "find": "comparison with _ which",
+  "replace": "comparison with which",
+  "why": "p. 37: OCR debris '_'."
+ },
+ {
+  "passage": "0040",
+  "find": "and in haste. _ *And beholding them only as He passed, He clothed: them",
+  "replace": "and in haste.\n\n‘And beholding them only as He passed, He clothed them",
+  "why": "p. 37: debris removed; new printed paragraph with opening quote; stray colon after 'clothed'."
+ },
+ {
+  "passage": "0040",
+  "find": "the ‘ brightness",
+  "replace": "the ‘brightness",
+  "why": "p. 37: stray space after the opening quote."
+ },
+ {
+  "passage": "0041",
+  "continues": true,
+  "why": "p. 38: 'saw all things in the face of His Son' continues 0040's last sentence ('God saw'); no indent."
+ },
+ {
+  "passage": "0041",
+  "find": "said, ‘ And I, if",
+  "replace": "said, ‘And I, if",
+  "why": "p. 38: stray space after the opening quote."
+ },
+ {
+  "passage": "0041",
+  "find": "to Myself’†",
+  "replace": "to Myself.’†",
+  "why": "p. 38: full stop before the closing quote lost."
+ },
+ {
+  "passage": "0041",
+  "find": "A messenger\n\nWho cannot tell me",
+  "replace": "A messenger Who cannot tell me",
+  "why": "p. 39: Stanza VI's last line split from the stanza; one stanza paragraph."
+ },
+ {
+  "passage": "0042",
+  "find": "*O who canheal me?’",
+  "replace": "‘O who can heal me?’",
+  "why": "p. 39: opening quote misread as '*'; missing space."
+ },
+ {
+  "passage": "0042",
+  "find": "Beloved,every knowledge and tmpression, OT communication",
+  "replace": "Beloved, every knowledge and impression, or communication",
+  "why": "pp. 39-40: 'impression' and 'or' misread; missing space."
+ },
+ {
+  "passage": "0044",
+  "find": "these Messengers, therefore",
+  "replace": "these messengers, therefore",
+  "why": "p. 41: lower-case 'messengers' in print."
+ },
+ {
+  "passage": "0044",
+  "find": "wound which heals, This is",
+  "replace": "wound which heals. This is",
+  "why": "p. 41: full stop misread as comma (sentence ends at the page foot)."
+ },
+ {
+  "passage": "0045",
+  "find": "it isa wound",
+  "replace": "it is a wound",
+  "why": "p. 42: missing space."
+ },
+ {
+  "passage": "0045",
+  "find": "sore isthe act",
+  "replace": "sore is the act",
+  "why": "p. 42: missing space."
+ },
+ {
+  "passage": "0045",
+  "find": "I shall die;* and",
+  "replace": "I shall die;’* and",
+  "why": "p. 43: closing quote lost."
+ },
+ {
+  "passage": "0046",
+  "find": "‘ And all wound",
+  "replace": "‘And all wound",
+  "why": "p. 43: stray space after the opening quote."
+ },
+ {
+  "passage": "0047",
+  "find": "‘ And they leave",
+  "replace": "‘And they leave",
+  "why": "p. 43: stray space after the opening quote."
+ },
+ {
+  "passage": "0047",
+  "find": "creature ‘ babbles,’",
+  "replace": "creature ‘babbles,’",
+  "why": "p. 44: stray space after the opening quote."
+ },
+ {
+  "passage": "0048",
+  "find": "other portions of\n\ncreation",
+  "replace": "other portions of creation",
+  "why": "p. 45: false paragraph break mid-sentence."
+ },
+ {
+  "passage": "0048",
+  "find": "revealed something\n\nwhich still",
+  "replace": "revealed something which still",
+  "why": "p. 45: false paragraph break mid-sentence."
+ },
+ {
+  "passage": "0048",
+  "find": "before us:-—",
+  "replace": "before us:—",
+  "why": "p. 45: stray hyphen before the dash."
+ },
+ {
+  "passage": "0049",
+  "find": "‘ But how thou perseverest, O life! not living where thou livest.” We",
+  "replace": "‘But how thou perseverest, O life! not living where thou livest.’ We",
+  "why": "p. 46: stray space after the opening quote; closing single quote misread as double."
+ },
+ {
+  "passage": "0050",
+  "find": "€The arrows",
+  "replace": "‘The arrows",
+  "why": "p. 47: opening quote misread as '€'."
+ },
+ {
+  "passage": "0052",
+  "find": "does with the a eR ed ile > oe ae ar?! a ee SS, ae oe + a Ta bh OP Ee See itr. Fy\n\n7 re\n\nLOVE THE REWARD OF LOVE. 49 Pt he steals, carrying*them away with him. He whois in love",
+  "replace": "does with the goods he steals, carrying them away with him. He who is in love",
+  "why": "pp. 48-49: show-through garbage, running head and page number removed; p. 49's first words 'goods' lost; speck '*' and missing space removed."
+ },
+ {
+  "passage": "0052",
+  "find": "his own posses-\n\nsion, but",
+  "replace": "his own possession, but",
+  "why": "p. 49: hyphenation and false paragraph break joined."
+ },
+ {
+  "passage": "0053",
+  "find": "cries out: ‘ Why hast",
+  "replace": "cries out: ‘Why hast",
+  "why": "p. 49: stray space after the opening quote."
+ },
+ {
+  "passage": "0055",
+  "find": "THE soul, having",
+  "replace": "The soul, having",
+  "why": "p. 50: small-capital first word, written in normal case."
+ },
+ {
+  "passage": "0055",
+  "find": "longs\n\nfor nothing but health",
+  "replace": "longs for nothing but health",
+  "why": "pp. 50-51: false paragraph break across the page."
+ },
+ {
+  "passage": "0055",
+  "find": "that does\n\nnot contribute",
+  "replace": "that does not contribute",
+  "why": "p. 51: false paragraph break mid-sentence."
+ },
+ {
+  "passage": "0055",
+  "find": "and\n\nthough it is obliged",
+  "replace": "and though it is obliged",
+  "why": "p. 51: false paragraph break mid-sentence."
+ },
+ {
+  "passage": "0055",
+  "find": "She,thinking",
+  "replace": "She, thinking",
+  "why": "p. 51: missing space."
+ },
+ {
+  "passage": "0056",
+  "find": "‘I Sought Him",
+  "replace": "‘I sought Him",
+  "why": "p. 51: lower-case 'sought' in print."
+ },
+ {
+  "passage": "0056",
+  "find": "keepers Of the walls",
+  "replace": "keepers of the walls",
+  "why": "p. 51: lower-case 'of' in print."
+ },
+ {
+  "passage": "0056",
+  "find": "STANZA X,",
+  "replace": "STANZA X.",
+  "why": "p. 52: heading ends with a full stop."
+ },
+ {
+  "passage": "0056",
+  "find": "can do 80;",
+  "replace": "can do so;",
+  "why": "p. 52: 'so' misread as '80'."
+ },
+ {
+  "passage": "0056",
+  "find": "Who art-their light,\n\nAnd it is for Thee",
+  "replace": "Who art their light, And it is for Thee",
+  "why": "p. 52: broken space read as hyphen; Stanza X's last line split from the stanza."
+ },
+ {
+  "passage": "0057",
+  "find": "expression ‘ quench,’",
+  "replace": "expression ‘quench,’",
+  "why": "p. 52: stray space after the opening quote."
+ },
+ {
+  "passage": "0057",
+  "find": "fire of love. a a ‘ © For none else can do so.’ The soul, in order to move and Disersuade the Beloved to grant its petition, says: As none - other but Thou can satisfy my needs, do Thou quench my ‘troubles.",
+  "replace": "fire of love.\n\n‘For none else can do so.’ The soul, in order to move and persuade the Beloved to grant its petition, says: As none other but Thou can satisfy my needs, do Thou quench my troubles.",
+  "why": "p. 53: new printed paragraph at the top of the page; debris removed; 'persuade' misread; stray quote before 'troubles'."
+ },
+ {
+  "passage": "0057",
+  "find": "it has and\n\nseeks no other",
+  "replace": "it has and seeks no other",
+  "why": "p. 53: false paragraph break mid-sentence."
+ },
+ {
+  "passage": "0057",
+  "find": "The soul. that finds no pleasure out of God cannot be long unvisited __ by the Beloved. ___ And let my eyes behold Thee.’ Let me see Thee face to _ face with the eyes of the soul. _ €Who art their light.’",
+  "replace": "The soul that finds no pleasure out of God cannot be long unvisited by the Beloved.\n\n‘And let my eyes behold Thee.’ Let me see Thee face to face with the eyes of the soul.\n\n‘Who art their light.’",
+  "why": "p. 53: debris removed; two new printed paragraphs with their opening quotes; stray full stop after 'soul'."
+ },
+ {
+  "passage": "0058",
+  "continues": true,
+  "why": "p. 53: 'the soul; without which it abides in darkness' continues 0057's last sentence; no indent."
+ },
+ {
+  "passage": "0058",
+  "find": "their love. _ The soul says",
+  "replace": "their love. The soul says",
+  "why": "p. 53: OCR debris '_'."
+ },
+ {
+  "passage": "0058",
+  "find": "trouble: ‘ The light",
+  "replace": "trouble: ‘The light",
+  "why": "p. 53: stray space after the opening quote."
+ },
+ {
+  "passage": "0058",
+  "find": "see not the _ light of heaven?’t He was longing for the clear Vision of _ God; for the light of Heaven is the Son of God; as it is _ written: ‘And the city hath no need of the sun, nor of the _ moon to shine in it; for the glory of God hath enlightened _ it, and the Lamb is the lamp thereof.’ t _ And it is for Thee alone I would use them.’ The soul _ seeks to constrain the Bridegroom to permit it to see the; - light of its eyes, not only on the ground that it would be in _ darkness without it, but also on the ground that it will not — look upon anything else but on Him. For as the soul is p iedy deprived",
+  "replace": "see not the light of heaven?’t He was longing for the clear Vision of God; for the light of Heaven is the Son of God; as it is written: ‘And the city hath no need of the sun, nor of the moon to shine in it; for the glory of God hath enlightened it, and the Lamb is the lamp thereof.’ t\n\n‘And it is for Thee alone I would use them.’ The soul seeks to constrain the Bridegroom to permit it to see the light of its eyes, not only on the ground that it would be in darkness without it, but also on the ground that it will not look upon anything else but on Him. For as the soul is justly deprived",
+  "why": "p. 53: margin debris removed; new printed paragraph at '‘And it is for Thee alone…' with its opening quote; 'justly' garbled to 'p iedy'."
+ },
+ {
+  "passage": "0059",
+  "find": "saying:—\n\nSTANZA XI. Reveal Thy presence, And let the vision of Thy beauty kill me. Behold, the disease\n\nOf love is incurable",
+  "replace": "saying:—\n\nSTANZA XI.\n\nReveal Thy presence, And let the vision of Thy beauty kill me. Behold, the disease Of love is incurable",
+  "why": "p. 55: heading is its own paragraph; Stanza XI's lines form one paragraph."
+ },
+ {
+  "passage": "0060",
+  "continues": true,
+  "why": "p. 55: 'love has wounded and stolen its heart' continues 0059's last sentence ('Whose love'); no indent."
+ },
+ {
+  "passage": "0060",
+  "find": "Jove has wounded and stolen its heart, and unable to suffer - more, beseeches Him directly to reveal Himself, and to show _ His Beauty",
+  "replace": "love has wounded and stolen its heart, and unable to suffer more, beseeches Him directly to reveal Himself, and to show His Beauty",
+  "why": "p. 55: 'love' misread as 'Jove'; OCR debris removed."
+ },
+ {
+  "passage": "0060",
+  "find": "cries out: * Reveal Thy presence.’",
+  "replace": "cries out: ‘Reveal Thy presence.’",
+  "why": "p. 55: opening quote misread as '*'."
+ },
+ {
+  "passage": "0060",
+  "find": "Thé first",
+  "replace": "The first",
+  "why": "p. 55: 'The' misread."
+ },
+ {
+  "passage": "0060",
+  "find": "all ereated things",
+  "replace": "all created things",
+  "why": "p. 55: 'created' misread."
+ },
+ {
+  "passage": "0060",
+  "find": "The second _ is His",
+  "replace": "The second is His",
+  "why": "p. 55: OCR debris '_'."
+ },
+ {
+  "passage": "0060",
+  "find": "for _ those that fall",
+  "replace": "for those that fall",
+  "why": "p. 55: OCR debris '_'."
+ },
+ {
+  "passage": "0060",
+  "find": "The _ third is",
+  "replace": "The third is",
+  "why": "p. 55: OCR debris '_'."
+ },
+ {
+  "passage": "0060",
+  "find": "wont to _ show",
+  "replace": "wont to show",
+  "why": "p. 55: OCR debris '_'."
+ },
+ {
+  "passage": "0060",
+  "find": "ways of _ refreshment",
+  "replace": "ways of refreshment",
+  "why": "p. 55: OCR debris '_'."
+ },
+ {
+  "passage": "0060",
+  "find": "is _ secret",
+  "replace": "is secret",
+  "why": "p. 55: OCR debris '_'."
+ },
+ {
+  "passage": "0060",
+  "find": "the _ condition",
+  "replace": "the condition",
+  "why": "p. 55: OCR debris '_'."
+ },
+ {
+  "passage": "0060",
+  "find": "this _ prayer",
+  "replace": "this prayer",
+  "why": "p. 55: OCR debris '_'."
+ },
+ {
+  "passage": "0060",
+  "find": "ways _ of His presence",
+  "replace": "ways of His presence",
+  "why": "p. 55: OCR debris '_'."
+ },
+ {
+  "passage": "0062",
+  "find": "saying: ‘ Whereas",
+  "replace": "saying: ‘Whereas",
+  "why": "p. 56: stray space after the opening quote."
+ },
+ {
+  "passage": "0062",
+  "find": "was: ‘ Thou canst\n\nnot see My face",
+  "replace": "was: ‘Thou canst not see My face",
+  "why": "p. 57: stray space after the quote; false paragraph break mid-quotation."
+ },
+ {
+  "passage": "0062",
+  "find": "says: ‘ Let the vision",
+  "replace": "says: ‘Let the vision",
+  "why": "p. 57: stray space after the opening quote."
+ },
+ {
+  "passage": "0063",
+  "find": "says: ‘ Let the vision",
+  "replace": "says: ‘Let the vision",
+  "why": "p. 58: stray space after the opening quote."
+ },
+ {
+  "passage": "0063",
+  "find": "says: * We would",
+  "replace": "says: ‘We would",
+  "why": "p. 58: opening quote misread as '*'."
+ },
+ {
+  "passage": "0064",
+  "find": "wife, ‘ We shall",
+  "replace": "wife, ‘We shall",
+  "why": "p. 58: stray space after the opening quote."
+ },
+ {
+  "passage": "0064",
+  "find": "with perfect\n\nresignation",
+  "replace": "with perfect resignation",
+  "why": "p. 59: false paragraph break mid-sentence."
+ },
+ {
+  "passage": "0064",
+  "find": "whether\n\nprosperity",
+  "replace": "whether prosperity",
+  "why": "p. 59: false paragraph break mid-sentence."
+ },
+ {
+  "passage": "0064",
+  "find": "saith, ‘ perfect charity",
+  "replace": "saith, ‘perfect charity",
+  "why": "p. 59: stray space after the opening quote."
+ },
+ {
+  "passage": "0066",
+  "find": "say: * Let the vision",
+  "replace": "say: ‘Let the vision",
+  "why": "p. 59: OCR read the opening quote as \"*\"; print has ‘Let the vision."
+ },
+ {
+  "passage": "0066",
+  "find": "bitter: *O death, how",
+  "replace": "bitter: ‘O death, how",
+  "why": "p. 60: OCR read the opening quote as \"*\"."
+ },
+ {
+  "passage": "0067",
+  "find": "\n\n: a woe | Pat) oe a bd so — ae «\n\noa hs > on r = a iy ey ee >; Sl i it aoe ‘e) —-, ' raed ee at —, ye:. - pe ‘THE CURE OF asia: LOVE. 61 a v\" ae sar 4 > eu On\n\n, a,\n\n2 -\n\ni\n\n~ And because the soul is now conscious of acertain adumbra- 4 s on of love, the sickness of which it speaks, and yearns to be made like to Him of whom it is a shadow, that is the Bride-q \"groom, the Word of God, the ‘splendour of His glory, and the",
+  "replace": "\n\nAnd because the soul is now conscious of a certain adumbration of love, the sickness of which it speaks, and yearns to be made like to Him of whom it is a shadow, that is the Bridegroom, the Word of God, the ‘splendour of His glory, and the",
+  "why": "p. 61: show-through garbage and running head removed; first paragraph of p. 61 cleaned (acertain, adumbra-/tion, Bride-/groom, stray marks)."
+ },
+ {
+  "passage": "0068",
+  "continues": true,
+  "why": "p. 61: \"figure of His substance\" continues the sentence of 0067's last paragraph (no indent in print)."
+ },
+ {
+  "passage": "0068",
+  "find": "this figure ¥ -itdesires to be transformed, it cries out: ‘ Behold, the disease “J - of love",
+  "replace": "this figure it desires to be transformed, it cries out: ‘ Behold, the disease of love",
+  "why": "p. 61: margin specks removed, \"itdesires\" split."
+ },
+ {
+  "passage": "0068",
+  "find": "enfeebled and\n\neannot practise",
+  "replace": "enfeebled and cannot practise",
+  "why": "p. 61: one paragraph; \"eannot\" misread."
+ },
+ {
+  "passage": "0068",
+  "find": "he who feels\n\nthis disease",
+  "replace": "he who feels this disease",
+  "why": "p. 61: false paragraph break inside a paragraph."
+ },
+ {
+  "passage": "0068",
+  "find": "what is __ deficient",
+  "replace": "what is deficient",
+  "why": "p. 61: stray underscores."
+ },
+ {
+  "passage": "0068",
+  "find": "he who is\n\nnot conscious",
+  "replace": "he who is not conscious",
+  "why": "p. 61: false paragraph break."
+ },
+ {
+  "passage": "0068",
+  "find": "he has\n\nno love at all",
+  "replace": "he has no love at all",
+  "why": "p. 61: false paragraph break."
+ },
+ {
+  "passage": "0068",
+  "find": "_ Te soul now conscious",
+  "replace": "The soul now conscious",
+  "why": "p. 61: \"The\" (small capitals) misread as \"_ Te\"."
+ },
+ {
+  "passage": "0068",
+  "find": "which has _ begun",
+  "replace": "which has begun",
+  "why": "p. 61: stray underscore."
+ },
+ {
+  "passage": "0068",
+  "find": "cannot _ perfectly",
+  "replace": "cannot perfectly",
+  "why": "p. 61: stray underscore."
+ },
+ {
+  "passage": "0068",
+  "find": "like a\n\npicture lightly",
+  "replace": "like a picture lightly",
+  "why": "p. 61: false paragraph break."
+ },
+ {
+  "passage": "0068",
+  "find": "distinctly _ certain",
+  "replace": "distinctly certain",
+  "why": "p. 61: stray underscore."
+ },
+ {
+  "passage": "0068",
+  "find": "from which _ it hath",
+  "replace": "from which it hath",
+  "why": "p. 61: stray underscore."
+ },
+ {
+  "passage": "0068",
+  "find": "and _ which it thus",
+  "replace": "and which it thus",
+  "why": "p. 61: stray underscore."
+ },
+ {
+  "passage": "0068",
+  "find": "STANZA XII,",
+  "replace": "STANZA XII.",
+  "why": "p. 62: heading ends with a full stop."
+ },
+ {
+  "passage": "0068",
+  "find": "Those eyes desirable\n\nWhich I have",
+  "replace": "Those eyes desirable Which I have",
+  "why": "p. 62: the stanza is one paragraph of five lines."
+ },
+ {
+  "passage": "0069",
+  "find": "Bridegroom, 2. Because",
+  "replace": "Bridegroom. 2. Because",
+  "why": "p. 62: full stop after \"Bridegroom\"."
+ },
+ {
+  "passage": "0069",
+  "find": "in Him.’ * O that on thy silvered surface.’ The articles and defini-",
+  "replace": "in Him.’ *\n\n‘O that on thy silvered surface.’ The articles and definitions",
+  "why": "p. 63: new indented paragraph at ‘O that on thy silvered surface; opening quote lost; \"defini-/tions\" joined (the \"tions\" is removed from 0070)."
+ },
+ {
+  "passage": "0070",
+  "continues": true,
+  "why": "p. 63: continues the paragraph that ends 0069 (\"definitions of the Faith\"), no indent in print."
+ },
+ {
+  "passage": "0070",
+  "find": "tions of the Faith are called silvered surfaces. Faith is com- _ pared",
+  "replace": "of the Faith are called silvered surfaces. Faith is compared",
+  "why": "p. 63: \"tions\" moved to 0069 to join \"definitions\"; \"com-/pared\" joined."
+ },
+ {
+  "passage": "0070",
+  "find": "substance itinvolves,to gold. This very substance _ which",
+  "replace": "substance it involves, to gold. This very substance which",
+  "why": "p. 63: words run together; stray underscore."
+ },
+ {
+  "passage": "0070",
+  "find": "revealed, _ and the gold",
+  "replace": "revealed, and the gold",
+  "why": "p. 63: stray underscore."
+ },
+ {
+  "passage": "0070",
+  "find": "Psalmist,\n\nspeaking of it, saith: ‘When ye sleep in the midst of your\n\nborders",
+  "replace": "Psalmist, speaking of it, saith: ‘When ye sleep in the midst of your borders",
+  "why": "p. 63: false paragraph breaks inside one paragraph."
+ },
+ {
+  "passage": "0070",
+  "find": "reveals tous God",
+  "replace": "reveals to us God",
+  "why": "p. 63: words run together."
+ },
+ {
+  "passage": "0070",
+  "find": "made of _ gold",
+  "replace": "made of gold",
+  "why": "p. 63: stray underscore."
+ },
+ {
+  "passage": "0070",
+  "find": "so far _ as the state",
+  "replace": "so far as the state",
+  "why": "p. 63: stray underscore."
+ },
+ {
+  "passage": "0070",
+  "find": "inlaid with silver..t~ He promised",
+  "replace": "inlaid with silver.’‡ He promised",
+  "why": "p. 63: closing quote eaten by garbled note call; print has silver.’‡."
+ },
+ {
+  "passage": "0070",
+  "find": "surface ’\"—the",
+  "replace": "surface ’—the",
+  "why": "p. 63: stray double quote."
+ },
+ {
+  "passage": "0071",
+  "find": "Thusthe words sayin substance: O that Thou would-— est formally",
+  "replace": "Thus the words say in substance: O that Thou wouldest formally",
+  "why": "p. 64: words run together; \"would-/est\" joined."
+ },
+ {
+  "passage": "0071",
+  "find": "As asketch",
+  "replace": "As a sketch",
+  "why": "p. 64: words run together."
+ },
+ {
+  "passage": "0071",
+  "find": "knowledge of faith.;",
+  "replace": "knowledge of faith.",
+  "why": "p. 64: stray semicolon."
+ },
+ {
+  "passage": "0072",
+  "find": "pictured, ‘when the union",
+  "replace": "pictured, when the union",
+  "why": "p. 64: stray opening quote not in print."
+ },
+ {
+  "passage": "0072",
+  "find": "that - inthe union",
+  "replace": "that in the union",
+  "why": "p. 65: stray hyphen; words run together."
+ },
+ {
+  "passage": "0072",
+  "find": "both become _ but one in the transformation wrought by love. __ This is the meaning of 8S. Paul when he said: ‘I live, now,\n\nnot I,",
+  "replace": "both become but one in the transformation wrought by love.\n\nThis is the meaning of S. Paul when he said: ‘I live, now, not I,",
+  "why": "p. 65: \"This is the meaning\" starts an indented paragraph; false break after \"now,\"; \"8S.\" for \"S.\"."
+ },
+ {
+  "passage": "0072",
+  "find": "yet the - life",
+  "replace": "yet the life",
+  "why": "p. 65: stray hyphen."
+ },
+ {
+  "passage": "0072",
+  "find": "transformed _ in Christ",
+  "replace": "transformed in Christ",
+  "why": "p. 65: stray underscore."
+ },
+ {
+  "passage": "0072",
+  "find": "Christ _ Who lived",
+  "replace": "Christ Who lived",
+  "why": "p. 65: stray underscore."
+ },
+ {
+  "passage": "0073",
+  "continues": true,
+  "why": "p. 65: \"this likeness of transformation\" continues the sentence ending 0072 (no indent)."
+ },
+ {
+  "passage": "0073",
+  "find": "in us. _ Now this may take place in this life, as in the case of 8. Paul",
+  "replace": "in us.\n\nNow this may take place in this life, as in the case of S. Paul",
+  "why": "p. 65: \"Now this may take place\" starts an indented paragraph; \"8.\" for \"S.\"."
+ },
+ {
+  "passage": "0073",
+  "find": "shall be Spiritual marriage",
+  "replace": "shall be spiritual marriage",
+  "why": "p. 65: lower-case \"spiritual\" in print."
+ },
+ {
+  "passage": "0073",
+  "find": "upon thy\n\nas a seal upon thy arm.’¢ The heart here signifies\n\nsoul, wherein",
+  "replace": "upon thy heart, as a seal upon thy arm.’¢ The heart here signifies the soul, wherein",
+  "why": "p. 65: lost words \"heart,\" and \"the\" at line starts; false paragraph breaks."
+ },
+ {
+  "passage": "0074",
+  "find": "cried out, *‘ As the hart",
+  "replace": "cried out, ‘ As the hart",
+  "why": "p. 66: stray \"*\" before the quotation (no note call there)."
+ },
+ {
+  "passage": "0074",
+  "find": "denial: * Before I eat",
+  "replace": "denial: ‘Before I eat",
+  "why": "p. 66: OCR read the opening quote as \"*\"."
+ },
+ {
+  "passage": "0075",
+  "find": "Tue source",
+  "replace": "The source",
+  "why": "p. 66: \"The\" (small capitals) misread."
+ },
+ {
+  "passage": "0075",
+  "find": "He _is to it",
+  "replace": "He is to it",
+  "why": "p. 67: stray underscore."
+ },
+ {
+  "passage": "0075",
+  "find": "ob-secures",
+  "replace": "obscures",
+  "why": "p. 67: hyphenation \"ob-/scures\" joined."
+ },
+ {
+  "passage": "0075",
+  "find": "when he _ said",
+  "replace": "when he said",
+  "why": "p. 67: stray underscore."
+ },
+ {
+  "passage": "0075",
+  "find": "round-about Him …a fire",
+  "replace": "round about Him . . . . a fire",
+  "why": "p. 67: print has \"round about Him . . . . a\"."
+ },
+ {
+  "passage": "0075",
+  "find": "before Him _ the clouds",
+  "replace": "before Him the clouds",
+  "why": "p. 67: stray underscore."
+ },
+ {
+  "passage": "0075",
+  "find": "The soul that _ approaches",
+  "replace": "The soul that approaches",
+  "why": "p. 67: stray underscore."
+ },
+ {
+  "passage": "0075",
+  "find": "more the _ further",
+  "replace": "more the further",
+  "why": "p. 67: stray underscore."
+ },
+ {
+  "passage": "0075",
+  "find": "love. But\n\nthe comfort and consolations of God are, by His infinite good-hess, proportional to the darkness and emptiness of the soul,\n\nas it is written",
+  "replace": "love. But the comfort and consolations of God are, by His infinite goodness, proportional to the darkness and emptiness of the soul, as it is written",
+  "why": "p. 67: false paragraph breaks; \"good-/ness\" joined."
+ },
+ {
+  "passage": "0075",
+  "find": "thereof, __ are alike",
+  "replace": "thereof, are alike",
+  "why": "p. 67: stray underscores."
+ },
+ {
+  "passage": "0075",
+  "find": "wearies _ them",
+  "replace": "wearies them",
+  "why": "p. 67: stray underscore."
+ },
+ {
+  "passage": "0075",
+  "find": "strength _ of love",
+  "replace": "strength of love",
+  "why": "p. 67: stray underscore."
+ },
+ {
+  "passage": "0075",
+  "find": "His reply: hy STANZA XIII.",
+  "replace": "His reply:\n\nSTANZA XIII.",
+  "why": "p. 67: heading is its own paragraph; \"hy\" debris."
+ },
+ {
+  "passage": "0075",
+  "find": "THE BRIDEGROOM. Return, My Dove!",
+  "replace": "THE BRIDEGROOM.\n\nReturn, My Dove!",
+  "why": "p. 67: speaker name is its own paragraph."
+ },
+ {
+  "passage": "0076",
+  "continues": true,
+  "why": "p. 67: the stanza's last three lines (\"The wounded hart …\") continue the stanza paragraph begun in 0075."
+ },
+ {
+  "passage": "0076",
+  "find": "The wounded hart % Looms on the hill * In the air of thy flight and is refreshed.: Amid those fervent affections of love, such as the soul has\n\n© Pa, xevi. 2. + Ps. xvii. 12, 13. t Ps, exxxviii. 12. j r2 His bride",
+  "replace": "The wounded hart Looms on the hill In the air of thy flight and is refreshed.\n\nAmid those fervent affections of love, such as the soul has shown in the preceding stanzas, the Beloved is wont to visit His bride",
+  "why": "pp. 67–68: specks removed from stanza lines; new paragraph at \"Amid\"; page's last line \"shown in the preceding stanzas, the Beloved is wont to visit\" restored; footnote text and signature removed."
+ },
+ {
+  "passage": "0077",
+  "find": "offered to us —but",
+  "replace": "offered to us—but",
+  "why": "p. 68: no space before the em dash (line break in print)."
+ },
+ {
+  "passage": "0077",
+  "find": "visible—* Turn them away.’",
+  "replace": "visible—‘Turn them away.’",
+  "why": "p. 69: OCR read the opening quote as \"*\"."
+ },
+ {
+  "passage": "0077",
+  "find": "body anda stranger",
+  "replace": "body and a stranger",
+  "why": "p. 69: words run together."
+ },
+ {
+  "passage": "0078",
+  "find": "wishes-Him",
+  "replace": "wishes Him",
+  "why": "p. 69: stray hyphen."
+ },
+ {
+  "passage": "0078",
+  "find": "mere.natural",
+  "replace": "mere natural",
+  "why": "p. 69: stray full stop."
+ },
+ {
+  "passage": "0078",
+  "find": "visit me in the flesh,",
+  "replace": "visit me in the flesh.",
+  "why": "p. 69: paragraph ends with a full stop."
+ },
+ {
+  "passage": "0080",
+  "find": "rapt up to God. The Beloved replies",
+  "replace": "rapt up to God.\n\nThe Beloved replies",
+  "why": "p. 71: \"The Beloved replies\" starts an indented paragraph."
+ },
+ {
+  "passage": "0081",
+  "find": "in thy raptures. ‘The wounded hart.’",
+  "replace": "in thy raptures.\n\n‘The wounded hart.’",
+  "why": "p. 71: ‘The wounded hart.’ starts an indented paragraph."
+ },
+ {
+  "passage": "0082",
+  "find": "perfection.t This",
+  "replace": "perfection.’t This",
+  "why": "p. 72: closing quote lost before the note call."
+ },
+ {
+  "passage": "0082",
+  "find": "The fire of a? ee, nee er oe\n\non | a oe ee ~ i y 4 ‘ an oe ot, ie. / “\n\nay Z °\n\nSUPER OMNIA CARITAS. 73",
+  "replace": "The fire of",
+  "why": "pp. 72–73: show-through garbage and p. 73 running head removed."
+ },
+ {
+  "passage": "0083",
+  "continues": true,
+  "why": "p. 73: \"love hath this peculiarity\" continues the sentence ending 0082 (no indent)."
+ },
+ {
+  "passage": "0083",
+  "find": "*When the dove",
+  "replace": "‘When the dove",
+  "why": "p. 73: OCR read the opening quote as \"*\"."
+ },
+ {
+  "passage": "0083",
+  "find": "My dove.” When",
+  "replace": "My dove.’ When",
+  "why": "p. 73: closing single quote."
+ },
+ {
+  "passage": "0084",
+  "find": "THE BRIDE,",
+  "replace": "THE BRIDE.",
+  "why": "p. 74: heading ends with a full stop."
+ },
+ {
+  "passage": "0084",
+  "find": "The silent music,\n\nThe murmuring solitude,\n\nThe supper which revives, and enkindles love,\n\n",
+  "replace": "The silent music, The murmuring solitude, The supper which revives, and enkindles love.\n\n",
+  "why": "p. 74: the second stanza is one paragraph; last line ends with a full stop."
+ },
+ {
+  "passage": "0085",
+  "find": "In the stanzas that follow, the soul speaks no more of its anxieties and sufferings, as before, but of the sweet and. ‘its Ptrdubles are over. These two stanzas, which I am about to a. contain all that God is wont at this time to bestow _ upon the soul; but we are not to suppose that all souls, thus _ far advanced, receive all that is here described, either in the _ same way or in the same degree of knowledge and of consciousness. Some souls receive more, others less; some in _ one way, some in another; and yet all may be in the state of _ the spiritual espousals. All that is given is here described, _ 80 that these stanzas may comprehend the whole.",
+  "replace": "In the stanzas that follow, the soul speaks no more of its anxieties and sufferings, as before, but of the sweet and peaceful intercourse of love with the Beloved; for now all its troubles are over. These two stanzas, which I am about to explain, contain all that God is wont at this time to bestow upon the soul; but we are not to suppose that all souls, thus far advanced, receive all that is here described, either in the same way or in the same degree of knowledge and of consciousness. Some souls receive more, others less; some in one way, some in another; and yet all may be in the state of the spiritual espousals. All that is given is here described, so that these stanzas may comprehend the whole.",
+  "why": "pp. 74–75: line \"peaceful intercourse of love with the Beloved; for now all\" lost to garbage, \"explain,\" lost; stray underscores and \"80\" for \"so\" removed."
+ },
+ {
+  "passage": "0085",
+  "find": "As in the ark of Noe there were many chambers for the\n\ndifferent kinds of animals, and ‘all food that may be eaten,’* 80 the soul, in its flight to the Divine ark of the bosom of _ God, beholds there not only the many mansions of its ____ Father's house, but also all the food, that is, all the grandeurs ____ in which the soul may rejoice, and which are here referred to _ by the common terms of these stanzas. These are substan-\n\ntially as follows: _ Inthis",
+  "replace": "As in the ark of Noe there were many chambers for the different kinds of animals, and ‘all food that may be eaten,’* so the soul, in its flight to the Divine ark of the bosom of God, beholds there not only the many mansions of its Father’s house, but also all the food, that is, all the grandeurs in which the soul may rejoice, and which are here referred to by the common terms of these stanzas. These are substantially as follows:\n\nIn this",
+  "why": "p. 75: false paragraph breaks, stray underscores, \"80\" for \"so\", \"substan-/tially\" joined; \"In this Divine union\" starts a new indented paragraph."
+ },
+ {
+  "passage": "0085",
+  "find": "Divine union the soul hasa vision and foretaste of _ abundant and inestimable riches, and finds there all the _ repose and refreshment it desired; it attains to the secrets _ of God, and to a strange knowledge of Him, which is the\n\nfood of those who know Him most; it is conscious of the _ awful power of God beyond all other power and might, _ tastes of the wonderful sweetness and delight of the spirit, _ finds its true rest and the Divine light which shines forth in _ the harmony of the creatures and works of God; it feels",
+  "replace": "Divine union the soul has a vision and foretaste of abundant and inestimable riches, and finds there all the repose and refreshment it desired; it attains to the secrets of God, and to a strange knowledge of Him, which is the food of those who know Him most; it is conscious of the awful power of God beyond all other power and might, tastes of the wonderful sweetness and delight of the spirit, finds its true rest and the Divine light which shines forth in the harmony of the creatures and works of God; it feels",
+  "why": "p. 75: stray underscores, \"hasa\", false paragraph break removed."
+ },
+ {
+  "passage": "0086",
+  "continues": true,
+  "why": "p. 75: \"itself filled with all good\" continues the sentence ending 0085 (no indent)."
+ },
+ {
+  "passage": "0086",
+  "find": "these two stanzas,",
+  "replace": "these two stanzas.",
+  "why": "p. 75: full stop in print."
+ },
+ {
+  "passage": "0087",
+  "find": "with which we Peg e a re a er Bee ee ae\n\nact d = ~~:. a ~/\n\n* -, ai 7:\n\n«GOD «IS THE UNDISCOVERED COUNTRY. 17\n\n",
+  "replace": "with which we ",
+  "why": "pp. 76–77: show-through garbage and p. 77 running head removed."
+ },
+ {
+  "passage": "0088",
+  "find": "passions, Though",
+  "replace": "passions. Though",
+  "why": "p. 77: full stop in print."
+ },
+ {
+  "passage": "0089",
+  "find": "werein Jerusalem",
+  "replace": "were in Jerusalem",
+  "why": "p. 78: words run together."
+ },
+ {
+  "passage": "0089",
+  "find": "thundered,; hers said an Angel hath spoken to Him.’* The voice\n\noutwardly heard was the outward sign and expression of that a strength",
+  "replace": "thundered, others said an Angel hath spoken to Him.’* The voice outwardly heard was the outward sign and expression of that strength",
+  "why": "pp. 78–79: \"others\" garbled; false paragraph break; stray \"a\"."
+ },
+ {
+  "passage": "0089",
+  "find": "also\n\noutwardly heard",
+  "replace": "also outwardly heard",
+  "why": "p. 79: false paragraph break."
+ },
+ {
+  "passage": "0089",
+  "find": "This is the\n\nmeaning of David",
+  "replace": "This is the meaning of David",
+  "why": "p. 79: false paragraph break."
+ },
+ {
+  "passage": "0089",
+  "find": "His voice _ the yoice of power",
+  "replace": "His voice the voice of power",
+  "why": "p. 79: stray underscore; \"yoice\"."
+ },
+ {
+  "passage": "0090",
+  "continues": true,
+  "why": "p. 79: \"will give to His voice\" continues the sentence ending 0089 (no indent)."
+ },
+ {
+  "passage": "0090",
+  "find": "harping on\n\ntheir harps.’t Ezechiel says that the sound of many waters _ was ‘as it were the voice of the Most High God, § profoundly",
+  "replace": "harping on their harps.’t Ezechiel says that the sound of many waters was ‘as it were the voice of the Most High God,’ § profoundly",
+  "why": "p. 79: false paragraph break; stray underscore; closing quote after \"God,\" lost."
+ },
+ {
+  "passage": "0090",
+  "find": "infinite, _ because",
+  "replace": "infinite, because",
+  "why": "p. 79: stray underscore."
+ },
+ {
+  "passage": "0090",
+  "find": "Himself;\n\nspeaking",
+  "replace": "Himself; speaking",
+  "why": "p. 79: false paragraph break."
+ },
+ {
+  "passage": "0090",
+  "find": "sweet.’ || _ §The whisper of the amorous gales.’ Two things are to be _ considered",
+  "replace": "sweet.’ ||\n\n‘The whisper of the amorous gales.’ Two things are to be considered",
+  "why": "p. 79: ‘The whisper of the amorous gales.’ starts an indented paragraph; its opening quote misread as \"§\"; stray underscores."
+ },
+ {
+  "passage": "0090",
+  "find": "substance, The whisper",
+  "replace": "substance. The whisper",
+  "why": "p. 80: full stop in print."
+ },
+ {
+  "passage": "0091",
+  "find": "Bridegroom— the impression",
+  "replace": "Bridegroom—the impression",
+  "why": "p. 80: no space after the em dash (line break in print)."
+ },
+ {
+  "passage": "0091",
+  "find": " os - err -— ——- Tee Tons ae, re ry pea\n\nBesos —— -\n\nim af ot, of Seen ~ 7%, he ay: on ‘ tee ‘;\n\nWHISPER OF THE GENTLE AIR. 81",
+  "replace": "",
+  "why": "pp. 80–81: show-through garbage and p. 81 running head removed."
+ },
+ {
+  "passage": "0092",
+  "continues": true,
+  "why": "p. 81: \"subtile and delicate intelligence\" continues the sentence ending 0091 (no indent)."
+ },
+ {
+  "passage": "0092",
+  "find": "st ub bti e and delicate intelligence enters with marvellous. stness and delight into the inmost substance of the soul, which is the highest of all delights. _ The reason of this is that substantial truth is now communicated intelligibly and denuded of all accidents and images, and is communicated to that intellect which philo- -sophers call passive or passible, because it is inactive and\n\nvithout any natural efforts of its own during this communication. This is the highest delight of the soul, because it is in the intellect, which is the seat of fruition, as theologians Preach, and fruition is the vision of God. Some theologians think, inasmuch as this whisper signifies the substantial intelligence, that our father Elias had a vision of God in the delicate whisper of the air, which he heard at the mouth of the cave. The Holy Scripture calls it ‘the whistling of a gentle air,’ * because knowledge is begotten in the intellect by the subtile and delicate communication of the Spirit. The soul calls it here the whisper of the amorous gales, because it flows into the intellect from the loving communication of the Virtues of the Beloved. This is why it is called the whisper of the amorous gales,. This Divine whisper which enters in by the ear of the soul isnot only substantial intelligence, but a manifestation also of the truths of the Divinity, and a revelation of secret mysteries hereof. For in general, in the Holy Scriptures, every com-junication of God said to enter in by the ear is a manifestation of pure truths to the intellect, or a revelation of the\n\n8 of God. These are revelations or purely spiritual",
+  "replace": "subtile and delicate intelligence enters with marvellous sweetness and delight into the inmost substance of the soul, which is the highest of all delights.\n\nThe reason of this is that substantial truth is now communicated intelligibly and denuded of all accidents and images, and is communicated to that intellect which philosophers call passive or passible, because it is inactive and without any natural efforts of its own during this communication. This is the highest delight of the soul, because it is in the intellect, which is the seat of fruition, as theologians teach, and fruition is the vision of God. Some theologians think, inasmuch as this whisper signifies the substantial intelligence, that our father Elias had a vision of God in the delicate whisper of the air, which he heard at the mouth of the cave. The Holy Scripture calls it ‘the whistling of a gentle air,’ * because knowledge is begotten in the intellect by the subtile and delicate communication of the Spirit. The soul calls it here the whisper of the amorous gales, because it flows into the intellect from the loving communication of the virtues of the Beloved. This is why it is called the whisper of the amorous gales.\n\nThis Divine whisper which enters in by the ear of the soul is not only substantial intelligence, but a manifestation also of the truths of the Divinity, and a revelation of secret mysteries thereof. For in general, in the Holy Scriptures, every communication of God said to enter in by the ear is a manifestation of pure truths to the intellect, or a revelation of the secrets of God. These are revelations or purely spiritual visions,",
+  "why": "p. 81 (left edge of the scan damaged in OCR): whole page re-read: \"subtile\", \"sweetness\", \"teach\" (OCR \"Preach\"), \"virtues\" lower case, \"is not\", \"thereof\", \"communication\", \"secrets\", \"visions,\" restored; paragraph breaks at \"The reason of this\" and \"This Divine whisper\" as printed; false breaks removed; \"visions,\" moved here from 0093."
+ },
+ {
+  "passage": "0093",
+  "continues": true,
+  "why": "p. 81: \"and are communicated directly\" continues the sentence ending 0092 (no indent)."
+ },
+ {
+  "passage": "0093",
+  "find": "8, andare communicated directly to the soul without the rvention of the senses, and thus, what God communicates ih the spiritual ear is most profound and most certain. ien S. Paul would express the greatness of the revelations made to him he did not say, I sw or I perceived",
+  "replace": "and are communicated directly to the soul without the intervention of the senses, and thus, what God communicates through the spiritual ear is most profound and most certain. When S. Paul would express the greatness of the revelations made to him he did not say, I saw or I perceived",
+  "why": "pp. 81–82: left-edge losses restored (\"visions\" moved to 0092, \"and are\", \"intervention\", \"through\", \"When\"); \"saw\"."
+ },
+ {
+  "passage": "0093",
+  "find": "that 8S. Paul saw",
+  "replace": "that S. Paul saw",
+  "why": "p. 82: \"8S.\" for \"S.\"."
+ },
+ {
+  "passage": "0093",
+  "find": "teaches— that is",
+  "replace": "teaches—that is",
+  "why": "p. 82: no space after the em dash (line break in print)."
+ },
+ {
+  "passage": "0093",
+  "find": "¢ Itis then",
+  "replace": "¢ It is then",
+  "why": "p. 82: words run together."
+ },
+ {
+  "passage": "0094",
+  "find": "spoken to me in as it were, received",
+  "replace": "spoken to me in private,’ saith Eliphaz the Themanite, ‘and my ears by stealth as it were, received",
+  "why": "p. 83: first line of the page lost."
+ },
+ {
+  "passage": "0094",
+  "find": "thirteenth Stanza",
+  "replace": "thirteenth stanza",
+  "why": "p. 83: lower case in print."
+ },
+ {
+  "passage": "0094",
+  "find": "The word spoken in private’",
+  "replace": "The ‘word spoken in private’",
+  "why": "p. 83: opening quote lost."
+ },
+ {
+  "passage": "0094",
+  "find": "eried out: ‘Turn them away,O my",
+  "replace": "cried out: ‘Turn them away, O my",
+  "why": "p. 83: \"eried\"; space after comma."
+ },
+ {
+  "passage": "0094",
+  "find": "intel- _ lect receives",
+  "replace": "intellect receives",
+  "why": "p. 83: hyphenation joined; stray underscore."
+ },
+ {
+  "passage": "0094",
+  "find": "essence. ‘The whisper is",
+  "replace": "essence. The whisper is",
+  "why": "p. 83: stray opening quote."
+ },
+ {
+  "passage": "0094",
+  "find": "because itis so",
+  "replace": "because it is so",
+  "why": "p. 83: words run together."
+ },
+ {
+  "passage": "0094",
+  "find": "does. not appertain to him\n\nlly, and thus it was beyond the power of nature to receive it; neither was it. granted to S. Paul to repeat what e@ heard. For this reason the Prophet saith twice: ‘My",
+  "replace": "does not appertain to him naturally, and thus it was beyond the power of nature to receive it; neither was it granted to S. Paul to repeat what he heard. For this reason the Prophet saith twice: ‘My",
+  "why": "p. 83: false paragraph break; \"naturally\", \"he\" garbled at the left edge; stray full stops."
+ },
+ {
+  "passage": "0095",
+  "continues": true,
+  "why": "p. 83: \"secret to myself\" continues the sentence ending 0094 (no indent)."
+ },
+ {
+  "passage": "0095",
+  "find": "to myself, my secret to myself.’ t q When Eliphaz speaks of the horror of the vision by night, ind of the fear and trembling that seized upon him, he refers the awe and dread that encompass the soul when it falls\n\nan ecstasy",
+  "replace": "secret to myself, my secret to myself.’ t\n\nWhen Eliphaz speaks of the horror of the vision by night, and of the fear and trembling that seized upon him, he refers to the awe and dread that encompass the soul when it falls into an ecstasy",
+  "why": "p. 83: lost \"secret\" at line start; \"When Eliphaz\" starts an indented paragraph; left-edge losses \"and\", \"to\", \"into\" restored; false break removed."
+ },
+ {
+  "passage": "0095",
+  "find": "calla nightmare",
+  "replace": "call a nightmare",
+  "why": "p. 84: words run together."
+ },
+ {
+  "passage": "0095",
+  "find": "affrighted, that is",
+  "replace": "affrighted,’ that is",
+  "why": "p. 84: closing quote lost."
+ },
+ {
+  "passage": "0095",
+  "find": "foreed",
+  "replace": "forced",
+  "why": "p. 84: misread."
+ },
+ {
+  "passage": "0095",
+  "find": "in eestasies",
+  "replace": "in ecstasies",
+  "why": "p. 84: misread."
+ },
+ {
+  "passage": "0095",
+  "find": "stood up, that is",
+  "replace": "stood up,’ that is",
+  "why": "p. 84: closing quote lost."
+ },
+ {
+  "passage": "0095",
+  "find": "¢ There stood One",
+  "replace": "‘There stood One",
+  "why": "p. 84: opening quote misread as \"¢\"."
+ },
+ {
+  "passage": "0096",
+  "find": "_ © Tue tranquil night.",
+  "replace": "‘The tranquil night.",
+  "why": "p. 85: opening quote and \"The\" (small capitals) misread."
+ },
+ {
+  "passage": "0096",
+  "find": "possession’and",
+  "replace": "possession and",
+  "why": "p. 85: stray apostrophe."
+ },
+ {
+  "passage": "0096",
+  "find": "unfathomable _ obscure",
+  "replace": "unfathomable obscure",
+  "why": "p. 85: stray underscore."
+ },
+ {
+  "passage": "0096",
+  "find": "*At the approaches",
+  "replace": "‘At the approaches",
+  "why": "p. 85: OCR read the opening quote as \"*\"."
+ },
+ {
+  "passage": "0096",
+  "find": "repose _ in God",
+  "replace": "repose in God",
+  "why": "p. 85: stray underscore."
+ },
+ {
+  "passage": "0096",
+  "find": "light and\n\nin the new",
+  "replace": "light and in the new",
+  "why": "p. 85: false paragraph break."
+ },
+ {
+  "passage": "0096",
+  "find": "This _ Divine light",
+  "replace": "This Divine light",
+  "why": "p. 85: stray underscore."
+ },
+ {
+  "passage": "0097",
+  "continues": true,
+  "why": "p. 85: its first paragraph ('of the dawn, that is, the twilight…') runs on from 0096's last ('…called the approaches'); no indent in print."
+ },
+ {
+  "passage": "0097",
+  "find": "alien from it. In this tranquillity",
+  "replace": "alien from it.\n\nIn this tranquillity",
+  "why": "p. 85: 'In this tranquillity the intellect…' starts a new indented paragraph in print."
+ },
+ {
+  "passage": "0099",
+  "find": "Holy Ghost: * The Spirit of the Lord",
+  "replace": "Holy Ghost: ‘The Spirit of the Lord",
+  "why": "p. 88: the opening quote before 'The Spirit' was read as '*'."
+ },
+ {
+  "passage": "0100",
+  "find": "wherein\n\nit shares the very goods",
+  "replace": "wherein it shares the very goods",
+  "why": "pp. 88–89: one paragraph runs across the page break (no indent on p. 89)."
+ },
+ {
+  "passage": "0100",
+  "find": "Who communicates\n\nthem graciously",
+  "replace": "Who communicates them graciously",
+  "why": "p. 89: spurious paragraph break mid-sentence."
+ },
+ {
+  "passage": "0100",
+  "find": "wherein the soul\n\nenjoys this tranquillity",
+  "replace": "wherein the soul enjoys this tranquillity",
+  "why": "p. 89: spurious paragraph break mid-sentence."
+ },
+ {
+  "passage": "0101",
+  "continues": true,
+  "why": "p. 89: its first paragraph ('receive in this life…') continues 0100's last ('…all that it can'), mid-sentence, no indent."
+ },
+ {
+  "passage": "0101",
+  "find": "tranquillity to be\n\nperfect, but",
+  "replace": "tranquillity to be perfect, but",
+  "why": "p. 89: spurious paragraph break mid-sentence."
+ },
+ {
+  "passage": "0101",
+  "find": "for in that-of matrimony",
+  "replace": "for in that of matrimony",
+  "why": "p. 89: 'that of', no hyphen (speck)."
+ },
+ {
+  "passage": "0102",
+  "find": "the following stanza:—\n\nAnd let no one appear on the hill.",
+  "replace": "the following stanza:—\n\nSTANZA XVI.\n\nCatch us the foxes, For our vineyard hath flourished; While of roses We make a nosegay, And let no one appear on the hill.",
+  "why": "p. 91: the heading 'STANZA XVI.' and the stanza's first four lines were lost (only the last line survived); restored from the page image."
+ },
+ {
+  "passage": "0103",
+  "find": "€Catch us the foxes",
+  "replace": "‘Catch us the foxes",
+  "why": "p. 91: opening quote misread as '€'."
+ },
+ {
+  "passage": "0103",
+  "find": "pretend to be asleep\n\n* Ps, lxii. 2, that they may pounce",
+  "replace": "pretend to be asleep that they may pounce",
+  "why": "pp. 91–92: the footnote 'Ps. lxii. 2' was set into the text with a paragraph break; the sentence runs on across the page."
+ },
+ {
+  "passage": "0103",
+  "find": "prove extnennely troublesome",
+  "replace": "prove extremely troublesome",
+  "why": "p. 92: OCR 'extnennely' for 'extremely'."
+ },
+ {
+  "passage": "0104",
+  "find": "* Catch us the foxes.’ The evil",
+  "replace": "‘Catch us the foxes.’ The evil",
+  "why": "p. 92: opening quote misread as '*'."
+ },
+ {
+  "passage": "0105",
+  "find": "vineyard together. The reason why",
+  "replace": "vineyard together.\n\nThe reason why",
+  "why": "p. 93: 'The reason why the vineyard…' is a new indented paragraph in print."
+ },
+ {
+  "passage": "0108",
+  "find": "Blow through my garden,\n\nAnd let its odours flow,\n\nAnd my Beloved shall feed among the flowers,\n\n",
+  "replace": "Blow through my garden, And let its odours flow, And my Beloved shall feed among the flowers.\n\n",
+  "why": "p. 96: Stanza XVII's lines are one stanza paragraph; last line ends with a full stop in print, not a comma."
+ },
+ {
+  "passage": "0110",
+  "find": "the Bride-soul, as— the Holy Ghost",
+  "replace": "the Bride-soul, as—the Holy Ghost",
+  "why": "p. 97: space after the dash is a line-break artefact."
+ },
+ {
+  "passage": "0112",
+  "find": "through the garden— this is His",
+  "replace": "through the garden—this is His",
+  "why": "p. 98: space after the dash is a line-break artefact."
+ },
+ {
+  "passage": "0112",
+  "find": "Hence the soul adds:-—",
+  "replace": "Hence the soul adds:—",
+  "why": "p. 99: stray hyphen before the dash."
+ },
+ {
+  "passage": "0113",
+  "find": "*And my Beloved shall feed",
+  "replace": "‘And my Beloved shall feed",
+  "why": "p. 99: opening quote misread as '*'."
+ },
+ {
+  "passage": "0113",
+  "find": "not only réjoiceth",
+  "replace": "not only rejoiceth",
+  "why": "p. 99: speck read as an accent."
+ },
+ {
+  "passage": "0113",
+  "find": "This, I~ believe",
+  "replace": "This, I believe",
+  "why": "p. 100: stray '~'."
+ },
+ {
+  "passage": "0113",
+  "find": "Who feedeth among the lilies, that is",
+  "replace": "Who feedeth among the lilies,’ that is",
+  "why": "p. 100: the closing quote after 'lilies,' was lost."
+ },
+ {
+  "passage": "0115",
+  "find": "in astrange country",
+  "replace": "in a strange country",
+  "why": "p. 102 (leaf 122): 'a strange', two words."
+ },
+ {
+  "passage": "0115",
+  "find": "Tarry in the suburbs,\n\nAnd touch not my threshold.",
+  "replace": "Tarry in the suburbs, And touch not my threshold.",
+  "why": "p. 102: Stanza XVIII's lines are one stanza paragraph."
+ },
+ {
+  "passage": "0117",
+  "find": "* While amid the flowers and the rose-trees.' The",
+  "replace": "‘While amid the flowers and the rose-trees.’ The",
+  "why": "p. 103: opening quote misread as '*', straight closing quote."
+ },
+ {
+  "passage": "0117",
+  "find": "*The amber sends forth its perfume.' The",
+  "replace": "‘The amber sends forth its perfume.’ The",
+  "why": "p. 103: opening quote misread as '*', straight closing quote."
+ },
+ {
+  "passage": "0118",
+  "find": "the sensitive part —that is the nymphs",
+  "replace": "the sensitive part—that is the nymphs",
+  "why": "p. 103: space before the dash is a line-break artefact."
+ },
+ {
+  "passage": "0120",
+  "find": "THE soul is now so hostile",
+  "replace": "The soul is now so hostile",
+  "why": "p. 104: first word set in capitals, written in normal case."
+ },
+ {
+  "passage": "0120",
+  "find": "Do not tell it,\n\nBut regard the companions\n\nOf her who traverses",
+  "replace": "Do not tell it, But regard the companions Of her who traverses",
+  "why": "p. 105: Stanza XIX's lines are one stanza paragraph."
+ },
+ {
+  "passage": "0121",
+  "find": "to the Bridegroom: —1. She prays",
+  "replace": "to the Bridegroom:—1. She prays",
+  "why": "p. 105: space before the dash is a line-break artefact."
+ },
+ {
+  "passage": "0121",
+  "find": "crowned her,adorned with",
+  "replace": "crowned her, adorned with",
+  "why": "p. 105: missing space."
+ },
+ {
+  "passage": "0122",
+  "find": "which 8. Paul heard",
+  "replace": "which S. Paul heard",
+  "why": "p. 106: 'S.' misread as '8.'."
+ },
+ {
+  "passage": "0122",
+  "find": "so that, -enamoured of them",
+  "replace": "so that, enamoured of them",
+  "why": "p. 107: stray hyphen (speck)."
+ },
+ {
+  "passage": "0122",
+  "find": "* Of her who traverses strange islands.’",
+  "replace": "‘Of her who traverses strange islands.’",
+  "why": "p. 107: opening quote misread as '*'."
+ },
+ {
+  "passage": "0124",
+  "find": "presence of Christ her Bridegroom,\n\nIt is written",
+  "replace": "presence of Christ her Bridegroom.\n\nIt is written",
+  "why": "p. 109: the sentence ends with a full stop, not a comma."
+ },
+ {
+  "passage": "0124",
+  "find": "not to approach the soul, saying: —",
+  "replace": "not to approach the soul, saying:—",
+  "why": "p. 109: space before the dash, as elsewhere in the text written ':—'."
+ },
+ {
+  "passage": "0125",
+  "find": "Let your fury cease,\n\nAnd touch not the wall,\n\nThat the Bride may sleep in peace.",
+  "replace": "Let your fury cease, And touch not the wall, That the Bride may sleep in peace.",
+  "why": "p. 109: Stanza XXI's lines are one stanza paragraph."
+ },
+ {
+  "passage": "0125",
+  "find": "irascible and concupiscible, faculties",
+  "replace": "irascible and concupiscible faculties",
+  "why": "p. 109: speck read as a comma."
+ },
+ {
+  "passage": "0126",
+  "find": "* Light-winged birds.’",
+  "replace": "‘Light-winged birds.’",
+  "why": "p. 110: opening quote misread as '*'."
+ },
+ {
+  "passage": "0128",
+  "find": "* Waters, winds, fires, and the terrors that keep watch by night. These are",
+  "replace": "‘Waters, winds, fires, and the terrors that keep watch by night.’ These are",
+  "why": "p. 111: opening quote misread as '*', closing quote after 'night.' lost."
+ },
+ {
+  "passage": "0128",
+  "find": "grief, hope, joy, and fear. The waters",
+  "replace": "grief, hope, joy, and fear.’ The waters",
+  "why": "p. 112: the print has a closing quote after 'fear.' (as printed)."
+ },
+ {
+  "passage": "0130",
+  "find": "‘ Thy will",
+  "replace": "‘Thy will",
+  "why": "p. 114: stray space after an opening quote (print has none; the text's usual form is ‘X)."
+ },
+ {
+  "passage": "0130",
+  "find": "men’s sins— which",
+  "replace": "men’s sins—which",
+  "why": "p. 113: dash at a line end; no space after it in print."
+ },
+ {
+  "passage": "0130",
+  "find": "of this state..",
+  "replace": "of this state.",
+  "why": "p. 113: a speck read as a second full stop."
+ },
+ {
+  "passage": "0131",
+  "find": "‘ springing up",
+  "replace": "‘springing up",
+  "why": "p. 114: stray space after an opening quote (print has none; the text's usual form is ‘X)."
+ },
+ {
+  "passage": "0132",
+  "find": "set in array.\" This",
+  "replace": "set in array.’* This",
+  "why": "p. 115: the closing quote and its note-call were read as a straight double quote; print has ’*."
+ },
+ {
+  "passage": "0133",
+  "find": "‘ which,’ in",
+  "replace": "‘which,’ in",
+  "why": "p. 116: stray space after an opening quote (print has none; the text's usual form is ‘X)."
+ },
+ {
+  "passage": "0133",
+  "find": "‘ surpasseth all",
+  "replace": "‘surpasseth all",
+  "why": "p. 116: stray space after an opening quote (print has none; the text's usual form is ‘X)."
+ },
+ {
+  "passage": "0134",
+  "find": "‘ By the soft lyres",
+  "replace": "‘By the soft lyres",
+  "why": "p. 116: stray space after an opening quote (print has none; the text's usual form is ‘X)."
+ },
+ {
+  "passage": "0135",
+  "find": "called together her friends",
+  "replace": "called ‘together her friends",
+  "why": "p. 118: the opening quote printed before \"together\" was lost."
+ },
+ {
+  "passage": "0135",
+  "find": "her heart's content; Her neck reclining\n\nOn the sweet arms of her Beloved,",
+  "replace": "her heart’s content; Her neck reclining On the sweet arms of her Beloved.",
+  "why": "p. 118: Stanza XXII is one paragraph (its last line split off); straight apostrophe in heart’s; the last line ends with a full stop in print, not a comma."
+ },
+ {
+  "passage": "0136",
+  "find": "spiritual, marriage",
+  "replace": "spiritual marriage",
+  "why": "p. 118: no comma after \"spiritual\" in print."
+ },
+ {
+  "passage": "0137",
+  "find": "‘ Turn them away",
+  "replace": "‘Turn them away",
+  "why": "p. 119: stray space after an opening quote (print has none; the text's usual form is ‘X)."
+ },
+ {
+  "passage": "0138",
+  "find": "‘ two in one flesh",
+  "replace": "‘two in one flesh",
+  "why": "p. 120: stray space after an opening quote (print has none; the text's usual form is ‘X)."
+ },
+ {
+  "passage": "0138",
+  "find": "‘ The Bride has entered;",
+  "replace": "‘The Bride has entered;",
+  "why": "p. 120: stray space after an opening quote (print has none; the text's usual form is ‘X)."
+ },
+ {
+  "passage": "0142",
+  "find": "‘ Who shall give",
+  "replace": "‘Who shall give",
+  "why": "p. 122: stray space after an opening quote (print has none; the text's usual form is ‘X)."
+ },
+ {
+  "passage": "0142",
+  "find": "‘ finding Him",
+  "replace": "‘finding Him",
+  "why": "p. 122: stray space after an opening quote (print has none; the text's usual form is ‘X)."
+ },
+ {
+  "passage": "0142",
+  "find": "‘ And kiss Thee",
+  "replace": "‘And kiss Thee",
+  "why": "p. 122: stray space after an opening quote (print has none; the text's usual form is ‘X)."
+ },
+ {
+  "passage": "0142",
+  "find": "‘ Winter is now",
+  "replace": "‘Winter is now",
+  "why": "p. 122: stray space after an opening quote (print has none; the text's usual form is ‘X)."
+ },
+ {
+  "passage": "0143",
+  "find": "WHEN the soul",
+  "replace": "When the soul",
+  "why": "p. 123: first word set in capitals, written in normal case."
+ },
+ {
+  "passage": "0143",
+  "find": "And thou wert there redeemed\n\nWhere thy mother",
+  "replace": "And thou wert there redeemed Where thy mother",
+  "why": "p. 123: Stanza XXIII is one paragraph; its last line was split off."
+ },
+ {
+  "passage": "0143",
+  "find": "* Beneath the apple-tree.’",
+  "replace": "‘Beneath the apple-tree.’",
+  "why": "p. 123: the opening quote was read as \"*\"."
+ },
+ {
+  "passage": "0144",
+  "find": "* And thou wert there redeemed",
+  "replace": "‘And thou wert there redeemed",
+  "why": "p. 124: the opening quote was read as \"*\"."
+ },
+ {
+  "passage": "0144",
+  "find": "‘ Under the apple-tree",
+  "replace": "‘Under the apple-tree",
+  "why": "p. 124: stray space after an opening quote (print has none; the text's usual form is ‘X)."
+ },
+ {
+  "passage": "0146",
+  "find": "AFTER the mutual",
+  "replace": "After the mutual",
+  "why": "p. 125: first word set in capitals, written in normal case."
+ },
+ {
+  "passage": "0146",
+  "find": "‘ flower of the field",
+  "replace": "‘flower of the field",
+  "why": "p. 126: stray space after an opening quote (print has none; the text's usual form is ‘X)."
+ },
+ {
+  "passage": "0146",
+  "find": "‘ With Me is",
+  "replace": "‘With Me is",
+  "why": "p. 126: stray space after an opening quote (print has none; the text's usual form is ‘X)."
+ },
+ {
+  "passage": "0146",
+  "find": "THE BRIDE. Our bed is of flowers By the dens of lions encompassed, Hung with purple,\n\nMade in peace,\n\nAnd crowned",
+  "replace": "THE BRIDE.\n\nOur bed is of flowers By the dens of lions encompassed, Hung with purple, Made in peace, And crowned",
+  "why": "p. 126: the speaker's name \"THE BRIDE.\" is its own paragraph over Stanza XXIV, and the stanza's five lines are one paragraph (its last two lines were split off)."
+ },
+ {
+  "passage": "0147",
+  "find": "‘Our bed is of flowers. I have",
+  "replace": "‘Our bed is of flowers.’ I have",
+  "why": "p. 126: closing quote after \"flowers.\" lost."
+ },
+ {
+  "passage": "0147",
+  "find": "‘ Our bed is of flowers.’*",
+  "replace": "‘Our bed is of flowers.’*",
+  "why": "p. 127: stray space after an opening quote (print has none; the text's usual form is ‘X)."
+ },
+ {
+  "passage": "0148",
+  "find": "* By the dens of lions",
+  "replace": "‘By the dens of lions",
+  "why": "p. 127: the opening quote was read as \"*\"."
+ },
+ {
+  "passage": "0149",
+  "find": "‘ Sucking the breast",
+  "replace": "‘Sucking the breast",
+  "why": "p. 128: stray space after an opening quote (print has none; the text's usual form is ‘X)."
+ },
+ {
+  "passage": "0149",
+  "find": "‘ And now no man",
+  "replace": "‘And now no man",
+  "why": "p. 128: stray space after an opening quote (print has none; the text's usual form is ‘X)."
+ },
+ {
+  "passage": "0150",
+  "find": "in charity and in love\n\nVOL. II. K for the King",
+  "replace": "in charity and in love for the King",
+  "why": "pp. 129-130: the signature \"VOL. II. K\" was taken into the text and split the paragraph; it runs on across the page break."
+ },
+ {
+  "passage": "0151",
+  "find": "hung with purple. °",
+  "replace": "hung with purple.",
+  "why": "p. 130: a speck read as \"°\"."
+ },
+ {
+  "passage": "0151",
+  "find": "‘ King Solomon",
+  "replace": "‘King Solomon",
+  "why": "p. 130: stray space after an opening quote (print has none; the text's usual form is ‘X)."
+ },
+ {
+  "passage": "0151",
+  "find": "lays inthe bed",
+  "replace": "lays in the bed",
+  "why": "p. 130: words run together."
+ },
+ {
+  "passage": "0152",
+  "find": "§ Made in peace.’",
+  "replace": "‘Made in peace.’",
+  "why": "p. 130: the opening quote was read as \"§\"."
+ },
+ {
+  "passage": "0152",
+  "find": "\n\nCrowned with a thousand",
+  "replace": "\n\n‘Crowned with a thousand",
+  "why": "p. 131: opening quote lost."
+ },
+ {
+  "passage": "0152",
+  "find": "‘ Three score",
+  "replace": "‘Three score",
+  "why": "p. 131: stray space after an opening quote (print has none; the text's usual form is ‘X)."
+ },
+ {
+  "passage": "0152",
+  "find": "holding swords;.. every",
+  "replace": "holding swords; … every",
+  "why": "p. 131: print has an ellipsis (\". . .\") at the line start, read as \"..\"."
+ },
+ {
+  "passage": "0153",
+  "find": "soul: * Thy neck",
+  "replace": "soul: ‘Thy neck",
+  "why": "p. 131: the opening quote was read as \"*\"."
+ },
+ {
+  "passage": "0153",
+  "find": "\n\n* INTRODUCTION,\n\nTue bride",
+  "replace": "\n\nINTRODUCTION.\n\nThe bride",
+  "why": "p. 131: the heading is \"INTRODUCTION.\" (a speck read as \"*\", comma for full stop); \"The\" (small capitals) misread as \"Tue\"."
+ },
+ {
+  "passage": "0153",
+  "find": "STANZA XXYV,",
+  "replace": "STANZA XXV.",
+  "why": "p. 132: heading misread; print has \"STANZA XXV.\""
+ },
+ {
+  "passage": "0153",
+  "find": "And by the spiced wine,\n\nThe Divine balsam flows.",
+  "replace": "And by the spiced wine, The Divine balsam flows.",
+  "why": "p. 132: Stanza XXV is one paragraph; its last line was split off."
+ },
+ {
+  "passage": "0153",
+  "find": "love God moreand more",
+  "replace": "love God more and more",
+  "why": "p. 132: words run together."
+ },
+ {
+  "passage": "0153",
+  "find": "as much. excited",
+  "replace": "as much excited",
+  "why": "p. 132: a speck read as a full stop."
+ },
+ {
+  "passage": "0154",
+  "find": "directions— each",
+  "replace": "directions—each",
+  "why": "p. 133: dash at a line end; no space after it in print."
+ },
+ {
+  "passage": "0154",
+  "find": "‘ Draw me",
+  "replace": "‘Draw me",
+  "why": "p. 133: stray space after an opening quote (print has none; the text's usual form is ‘X)."
+ },
+ {
+  "passage": "0155",
+  "find": "‘ At the touch of the fire",
+  "replace": "‘At the touch of the fire",
+  "why": "p. 133: stray space after an opening quote (print has none; the text's usual form is ‘X)."
+ },
+ {
+  "passage": "0157",
+  "find": "saith: * My heart",
+  "replace": "saith: ‘My heart",
+  "why": "p. 135: the opening quote was read as \"*\"."
+ },
+ {
+  "passage": "0157",
+  "find": "flame out.'*",
+  "replace": "flame out.’*",
+  "why": "p. 135: straight apostrophe for the closing quote."
+ },
+ {
+  "passage": "0158",
+  "find": "old wine —and",
+  "replace": "old wine—and",
+  "why": "p. 135: no space before the dash."
+ },
+ {
+  "passage": "0162",
+  "find": "Suc, then,",
+  "replace": "Such, then,",
+  "why": "p. 138: 'Such' (small capitals) misread as 'Suc'."
+ },
+ {
+  "passage": "0162",
+  "find": "bed of Owers,",
+  "replace": "bed of flowers,",
+  "why": "p. 138: 'flowers' misread as 'Owers'."
+ },
+ {
+  "passage": "0162",
+  "find": "and meggmpore, are granted =«=it. ~The seat",
+  "replace": "and many more, are granted it. The seat",
+  "why": "p. 138: a stain covers the middle of 'm… more'; the visible m and ore and the space fit 'many more'; OCR debris '=«=' and '~' removed."
+ },
+ {
+  "passage": "0162",
+  "find": "fountain of life. t This",
+  "replace": "fountain of life.’t This",
+  "why": "p. 138: closing quotation mark before the dagger lost."
+ },
+ {
+  "passage": "0162",
+  "find": "as it is written: * And he showed",
+  "replace": "as it is written: ‘And he showed",
+  "why": "p. 138: the opening quotation mark was read as '*'."
+ },
+ {
+  "passage": "0162",
+  "find": "STANZA XXVI,",
+  "replace": "STANZA XXVI.",
+  "why": "p. 138: heading ends with a full stop."
+ },
+ {
+  "passage": "0162",
+  "find": "Over all the plain\n\nI knew nothing,\n\nAnd lost the flock",
+  "replace": "Over all the plain I knew nothing, And lost the flock",
+  "why": "p. 138: the five lines of Stanza XXVI are one verse paragraph."
+ },
+ {
+  "passage": "0164",
+  "find": "what He is— because",
+  "replace": "what He is—because",
+  "why": "p. 139: dash spacing made consistent with the rest of the text (e.g. 'words—just' in the same sentence)."
+ },
+ {
+  "passage": "0165",
+  "find": "to give the soul to asi nk of the very",
+  "replace": "to give the soul to drink of the very",
+  "why": "p. 141: first word of the page, 'drink', garbled as 'asi nk'."
+ },
+ {
+  "passage": "0167",
+  "find": "* And when I went forth.’",
+  "replace": "‘And when I went forth.’",
+  "why": "p. 141: the opening quotation mark was read as '*'."
+ },
+ {
+  "passage": "0168",
+  "find": "‘I knew nothing.” This",
+  "replace": "‘I knew nothing.’ This",
+  "why": "p. 142: closing single quotation mark misread as a double."
+ },
+ {
+  "passage": "0168",
+  "find": "when he said that * the wisdom",
+  "replace": "when he said that ‘the wisdom",
+  "why": "p. 142: the opening quotation mark was read as '*'."
+ },
+ {
+  "passage": "0168",
+  "find": "is not with me.’ f When the soul",
+  "replace": "is not with me.’ f\n\nWhen the soul",
+  "why": "p. 143: 'When the soul is elevated…' begins a new, indented paragraph at the top of the page."
+ },
+ {
+  "passage": "0169",
+  "find": "is now ina certain sense",
+  "replace": "is now in a certain sense",
+  "why": "p. 143: 'in a' run together."
+ },
+ {
+  "passage": "0169",
+  "find": "Itis so innocent",
+  "replace": "It is so innocent",
+  "why": "p. 143: 'It is' run together."
+ },
+ {
+  "passage": "0171",
+  "find": "not.’* “The changing of the reins",
+  "replace": "not.’* The changing of the reins",
+  "why": "p. 145: spurious opening quotation mark; the print has none."
+ },
+ {
+  "passage": "0173",
+  "find": "Gop communicates Himself",
+  "replace": "God communicates Himself",
+  "why": "p. 146: 'God' (small capitals) misread as 'Gop'."
+ },
+ {
+  "passage": "0174",
+  "find": "STANZA XXVIII.\n\nThere He gave me His breasts, There He taught me the science full of sweetness, And there I gave to Him\n\nMyself without reserve;\n\nThere I promised",
+  "replace": "STANZA XXVII.\n\nThere He gave me His breasts, There He taught me the science full of sweetness. And there I gave to Him Myself without reserve; There I promised",
+  "why": "p. 147: the stanza is XXVII, not XXVIII; its five lines are one verse paragraph, with the full stop after 'sweetness' as printed."
+ },
+ {
+  "passage": "0175",
+  "find": "the words that follow:— 7\n\n",
+  "replace": "the words that follow:—\n\n",
+  "why": "p. 148: stray '7' after 'follow:—'."
+ },
+ {
+  "passage": "0175",
+  "find": "The soul; in this sweet draught",
+  "replace": "The soul, in this sweet draught",
+  "why": "p. 148: comma (a speck above it made it look like a semicolon)."
+ },
+ {
+  "passage": "0175",
+  "find": "in mutual delight, so a.\n\nthat neither fails",
+  "replace": "in mutual delight, so that neither fails",
+  "why": "p. 149: the paragraph runs on from p. 148 without an indent; debris 'a.' removed."
+ },
+ {
+  "passage": "0176",
+  "find": "‘There I promised to be His bride.’ Asa bride",
+  "replace": "‘There I promised to be His bride.’ As a bride",
+  "why": "p. 149: 'As a' run together."
+ },
+ {
+  "passage": "0176",
+  "find": "in its desires and imperfections - but those",
+  "replace": "in its desires and imperfections; but those",
+  "why": "p. 149: semicolon misread as a hyphen."
+ },
+ {
+  "passage": "0176",
+  "find": "conversion to goodness.. This",
+  "replace": "conversion to goodness. This",
+  "why": "p. 149: doubled full stop (a speck in print)."
+ },
+ {
+  "passage": "0176",
+  "find": "‘Shall not-my soul",
+  "replace": "‘Shall not my soul",
+  "why": "p. 149: speck read as a hyphen."
+ },
+ {
+  "passage": "0176",
+  "find": "* He is my protector’ means",
+  "replace": "‘He is my protector’ means",
+  "why": "p. 149: the opening quotation mark was read as '*'."
+ },
+ {
+  "passage": "0177",
+  "find": "according to 8S. Paul.t",
+  "replace": "according to S. Paul.t",
+  "why": "p. 149: stray '8' before 'S. Paul'."
+ },
+ {
+  "passage": "0177",
+  "find": "occupies itself -wholly",
+  "replace": "occupies itself wholly",
+  "why": "p. 150: speck read as a hyphen."
+ },
+ {
+  "passage": "0178",
+  "find": "I HAVE said that God",
+  "replace": "I have said that God",
+  "why": "p. 150: opening words in small capitals written in normal case."
+ },
+ {
+  "passage": "0178",
+  "find": "the assertion rests, All our works",
+  "replace": "the assertion rests. All our works",
+  "why": "p. 150: full stop, not comma."
+ },
+ {
+  "passage": "0178",
+  "find": "which signifies\n\ndpe ak Tag Ss ee tl\n\nTHE SOLE OCCUPATION OF LOVE. 161\n\nequality with Him.",
+  "replace": "which signifies equality with Him.",
+  "why": "pp. 150–151: show-through debris and the p. 151 running head removed; the paragraph runs on across the page."
+ },
+ {
+  "passage": "0178",
+  "find": "whatsoever [ have heard",
+  "replace": "whatsoever I have heard",
+  "why": "p. 151: 'I' misread as '['."
+ },
+ {
+  "passage": "0178",
+  "find": "STANZA XXVIIL\n\nMy soul is occupied, And all my substance in His service; Now I guard no flock, Nor have I any other employment:\n\nMy sole occupation is love.",
+  "replace": "STANZA XXVIII.\n\nMy soul is occupied, And all my substance in His service; Now I guard no flock, Nor have I any other employment: My sole occupation is love.",
+  "why": "p. 151: numeral misread ('XXVIIL'); the five lines of Stanza XXVIII are one verse paragraph."
+ },
+ {
+  "passage": "0181",
+  "find": "Before the soul suc-odea in effecting this gift 0 and surrender",
+  "replace": "Before the soul succeeded in effecting this gift and surrender",
+  "why": "pp. 152–153: 'succeeded' broken across the page garbled; stray '0' removed."
+ },
+ {
+  "passage": "0181",
+  "find": "its habitual imperfections. _ These habitual imperfections",
+  "replace": "its habitual imperfections.\n\nThese habitual imperfections",
+  "why": "p. 153: 'These habitual imperfections…' starts a new, indented paragraph; stray '_' removed."
+ },
+ {
+  "passage": "0181",
+  "find": "usage of them in @ manner",
+  "replace": "usage of them in a manner",
+  "why": "p. 153: 'a' misread as '@'."
+ },
+ {
+  "passage": "0181",
+  "find": "the very ‘substance of the soul",
+  "replace": "the very substance of the soul",
+  "why": "p. 153: speck read as a quotation mark."
+ },
+ {
+  "passage": "0181",
+  "find": "* My sole occupation is love.’ All",
+  "replace": "‘My sole occupation is love.’ All",
+  "why": "p. 153: the opening quotation mark was read as '*'."
+ },
+ {
+  "passage": "0181",
+  "find": "all work in and by Jove.",
+  "replace": "all work in and by love.",
+  "why": "p. 153: 'love' misread as 'Jove'."
+ },
+ {
+  "passage": "0183",
+  "find": "Or a truth the soul",
+  "replace": "Of a truth the soul",
+  "why": "p. 154: 'Of' (small capitals) misread as 'Or'."
+ },
+ {
+  "passage": "0183",
+  "find": "to make acts of\n\n.. e. - love, as well",
+  "replace": "to make acts of love, as well",
+  "why": "pp. 154–155: debris removed; the sentence runs on without a break."
+ },
+ {
+  "passage": "0183",
+  "find": "Thus, Mary Magdale",
+  "replace": "Thus, Mary Magdalen,",
+  "why": "p. 155: 'Magdalen,' is printed whole on one line; the passage split cut it."
+ },
+ {
+  "passage": "0184",
+  "continues": true,
+  "why": "p. 155: its first paragraph continues 0183's last sentence ('Thus, Mary Magdalen, though her preaching…'), no indent in print."
+ },
+ {
+  "passage": "0184",
+  "find": "Tl, though her preaching",
+  "replace": "though her preaching",
+  "why": "p. 155: 'Tl,' is the cut-off end of 'Magdalen,' (restored in 0183)."
+ },
+ {
+  "passage": "0184",
+  "find": "they would give —if they",
+  "replace": "they would give—if they",
+  "why": "p. 156: dash spacing made consistent with the rest of the text ('God—setting' in the same sentence)."
+ },
+ {
+  "passage": "0185",
+  "find": "before the world:-— these persons",
+  "replace": "before the world: these persons",
+  "why": "p. 156: the print has a colon only."
+ },
+ {
+  "passage": "0185",
+  "find": "STANZA XXIX.\n\nIf then on the common I am no longer seen or found, Say that I am lost; That being enamoured,\n\nI lost myself; and yet I gained.",
+  "replace": "STANZA XXIX.\n\nIf then on the common I am no longer seen or found, Say that I am lost; That being enamoured, I lost myself; and yet I gained.",
+  "why": "p. 156: the five lines of Stanza XXIX are one verse paragraph."
+ },
+ {
+  "passage": "0185",
+  "find": "say also of them that they\n\naes\n\n157 = in all important affairs",
+  "replace": "say also of them that they are useless in all important affairs",
+  "why": "pp. 156–157: the first words of p. 157, 'are useless', lost to debris and the page number; the paragraph runs on."
+ },
+ {
+  "passage": "0185",
+  "find": "its loss was gain, an that it",
+  "replace": "its loss was gain, and that it",
+  "why": "p. 157: 'and' misread as 'an'."
+ },
+ {
+  "passage": "0187",
+  "find": "of set “purpose.",
+  "replace": "of set purpose.",
+  "why": "p. 158: speck read as a quotation mark."
+ },
+ {
+  "passage": "0187",
+  "find": "This is to lose\n\nox iat bcd ar rie sy thee\n\n— a is;; 4 ee ree ee oA sr di sae oe pes = rae\n\nr a” J “\n\n— ae as ‘. >\n\n|DISINTERESTED LOVE. 189 at that is, to be willing that others should have all oa\n\nthings. Such is he that loves God; he seeks neither gain nor\n\nreward,",
+  "replace": "This is to lose oneself, that is, to be willing that others should have all things. Such is he that loves God; he seeks neither gain nor reward,",
+  "why": "pp. 158–159: show-through debris and the p. 159 running head removed; the lost first word of p. 159, 'oneself,', restored; the paragraph runs on across the page with no breaks."
+ },
+ {
+  "passage": "0187",
+  "find": "This is real\n\ngain, for the Apostle saith, ‘to die is gain;”** that is",
+  "replace": "This is real gain, for the Apostle saith, ‘to die is gain;’* that is",
+  "why": "p. 159: false paragraph break removed; closing single quotation mark and single asterisk as printed."
+ },
+ {
+  "passage": "0187",
+  "find": "knows not how to\n\nlose, gains not",
+  "replace": "knows not how to lose, gains not",
+  "why": "p. 159: false paragraph break removed."
+ },
+ {
+  "passage": "0187",
+  "find": "as our Saviour\n\nteaches us",
+  "replace": "as our Saviour teaches us",
+  "why": "p. 159: false paragraph break removed."
+ },
+ {
+  "passage": "0188",
+  "find": "as follows:—-When a soul",
+  "replace": "as follows:—When a soul",
+  "why": "p. 159: stray hyphen after the dash."
+ },
+ {
+  "passage": "0188",
+  "find": "any other created Ways,",
+  "replace": "any other created ways,",
+  "why": "p. 159: lower-case 'ways' in print."
+ },
+ {
+  "passage": "0188",
+  "find": "also as to its own self,\n\nINTRODUCTION.",
+  "replace": "also as to its own self.\n\nINTRODUCTION.",
+  "why": "p. 159: the paragraph ends with a full stop."
+ },
+ {
+  "passage": "0189",
+  "continues": true,
+  "why": "p. 160: its first paragraph is the last line of Stanza XXX, which 0188 ends with; the stanza is one verse paragraph."
+ },
+ {
+  "passage": "0189",
+  "find": "And bound together with one hair of my head,",
+  "replace": "And bound together with one hair of my head.",
+  "why": "p. 160: the stanza ends with a full stop."
+ },
+ {
+  "passage": "0190",
+  "continues": true,
+  "why": "p. 161: its first paragraph continues 0189's last ('…in the sight of God. We may by the fresh morning…'), no indent in print."
+ },
+ {
+  "passage": "0190",
+  "find": "we may by the fresh morning",
+  "replace": "We may by the fresh morning",
+  "why": "p. 161: capital W (a new sentence)."
+ },
+ {
+  "passage": "0191",
+  "find": "which the soul says to thier will make.",
+  "replace": "which the soul says they will make.",
+  "why": "p. 162: 'they' garbled as 'to thier'."
+ },
+ {
+  "passage": "0193",
+  "find": "* And bound together",
+  "replace": "‘ And bound together",
+  "why": "p. 164: the opening quotation mark was read as '*'; checked against the page image."
+ },
+ {
+  "passage": "0195",
+  "find": "I perceive I have now shown",
+  "replace": "I believe I have now shown",
+  "why": "p. 166: print reads 'I believe' (small capitals), not 'I perceive'."
+ },
+ {
+  "passage": "0195",
+  "find": "STANZA XXXII. By that one hair\n\nThou hast observed fluttering on my neck,\n\nAnd wounded by one of my eyes.",
+  "replace": "STANZA XXXI.\n\nBy that one hair Thou hast observed fluttering on my neck, And hast regarded on my neck, Thou wert captivated; And wounded by one of my eyes.",
+  "why": "p. 167: heading is STANZA XXXI. (not XXXII) and its own paragraph; the stanza's 3rd and 4th lines ('And hast regarded on my neck, / Thou wert captivated;') were lost; lines joined into one paragraph."
+ },
+ {
+  "passage": "0196",
+  "find": "Thou hast, observed fluttering",
+  "replace": "Thou hast observed fluttering",
+  "why": "p. 167: stray comma not in print."
+ },
+ {
+  "passage": "0196",
+  "find": "ineffectual and fruitless, The Beloved",
+  "replace": "ineffectual and fruitless. The Beloved",
+  "why": "p. 167: full stop in print, not comma."
+ },
+ {
+  "passage": "0198",
+  "find": "‘Thou wert captivated.” O joyful",
+  "replace": "‘Thou wert captivated.’ O joyful",
+  "why": "p. 168: closing single quote in print."
+ },
+ {
+  "passage": "0198",
+  "find": "and loved \"us, as S. John",
+  "replace": "and loved us, as S. John",
+  "why": "p. 168–169: stray double quote before 'us' (OCR of the note mark area; the note call follows 'us,' in print)."
+ },
+ {
+  "passage": "0198",
+  "find": "to our vile-\n\nness, He never",
+  "replace": "to our vileness, He never",
+  "why": "p. 169: 'vile-ness' broken at the line end, and the false paragraph break mid-sentence; no indent in print."
+ },
+ {
+  "passage": "0198",
+  "find": "* And wounded by one of my eyes.’ The eye",
+  "replace": "‘ And wounded by one of my eyes.’ The eye",
+  "why": "p. 169: opening quotation mark read as '*'."
+ },
+ {
+  "passage": "0198",
+  "find": "closely asto wound",
+  "replace": "closely as to wound",
+  "why": "p. 169: 'as to' two words in print."
+ },
+ {
+  "passage": "0199",
+  "find": "GREAT is the power",
+  "replace": "Great is the power",
+  "why": "p. 170: first word in capitals at paragraph start; normal case per conventions."
+ },
+ {
+  "passage": "0199",
+  "find": "And thereby mine eyes did merit\n\nTo adore what in Thee they saw,",
+  "replace": "And thereby mine eyes did merit To adore what in Thee they saw.",
+  "why": "p. 170: stanza XXXII's last line split into its own paragraph and ending comma; print ends with a full stop."
+ },
+ {
+  "passage": "0200",
+  "find": "bind them with a hair of her\n\nen el 3a a ae\n\ni eee er we a\n\n+ 2 a Fad\n\nGRACE THE CAUSE OF MERIT. 171\n\nweed; that is a great work",
+  "replace": "bind them with a hair of her head; that is a great work",
+  "why": "pp. 170–171: show-through garbage and p. 171's running head/page number removed; 'weed' is 'head' in print; paragraph continues across the page break."
+ },
+ {
+  "passage": "0200",
+  "find": "* When Thou didst regard me.’",
+  "replace": "‘ When Thou didst regard me.’",
+  "why": "p. 171: opening quotation mark read as '*'."
+ },
+ {
+  "passage": "0203",
+  "find": "enlightens it —as the sun",
+  "replace": "enlightens it—as the sun",
+  "why": "p. 173: the dash opens a line in print; no space belongs before it."
+ },
+ {
+  "passage": "0203",
+  "find": "no more: as hath done.’*",
+  "replace": "no more: as it is written, ‘I will not remember all his iniquities that he hath done.’*",
+  "why": "p. 173: the page's last line ('it is written, ‘I will not remember all his iniquities that he') was lost; restored (print's worn 'iniquitics' read as 'iniquities')."
+ },
+ {
+  "passage": "0204",
+  "find": "STANZA XXXII.\n\nDespise me not,\n\nFor if I was swarthy once, Thou canst regard me now; Since Thou hast regarded me,\n\nGrace and beauty hast Thou given me.",
+  "replace": "STANZA XXXIII.\n\nDespise me not, For if I was swarthy once, Thou canst regard me now; Since Thou hast regarded me, Grace and beauty hast Thou given me.",
+  "why": "p. 175: heading is STANZA XXXIII.; the stanza's five lines form one paragraph."
+ },
+ {
+  "passage": "0206",
+  "find": "words of §. John",
+  "replace": "words of S. John",
+  "why": "p. 176: 'S.' misread as '§'."
+ },
+ {
+  "passage": "0206",
+  "find": "that Imay know Thee",
+  "replace": "that I may know Thee",
+  "why": "p. 176: missing space."
+ },
+ {
+  "passage": "0206",
+  "find": "Nowa soul which",
+  "replace": "Now a soul which",
+  "why": "p. 176: missing space."
+ },
+ {
+  "passage": "0207",
+  "find": "saying: *I am black",
+  "replace": "saying: ‘I am black",
+  "why": "p. 177: opening quotation mark read as '*'."
+ },
+ {
+  "passage": "0207",
+  "find": "mercy unto me as.to bring",
+  "replace": "mercy unto me as to bring",
+  "why": "p. 177: stray full stop (a speck in print)."
+ },
+ {
+  "passage": "0208",
+  "find": "the prophet Isaias addressed\n\n* Cant. i. 4. + Matth, xiii, 12. t Ib. xxv, 28.\n\nVOL, I. N to the people of Israel",
+  "replace": "the prophet Isaias addressed to the people of Israel",
+  "why": "pp. 177–178: p. 177's footnotes and signature ('VOL. II. N') removed; paragraph runs on across the page."
+ },
+ {
+  "passage": "0209",
+  "find": "the king hath a mind to honour,’",
+  "replace": "the king hath a mind to honour.’",
+  "why": "p. 178: full stop in print (checked on an enlarged crop)."
+ },
+ {
+  "passage": "0209",
+  "find": "THE BRIDEGROOM. The little white dove Has returned to the ark with the bough; And now the turtle-dove\n\nHer desired mate On the green banks has found.",
+  "replace": "THE BRIDEGROOM.\n\nThe little white dove Has returned to the ark with the bough; And now the turtle-dove Her desired mate On the green banks has found.",
+  "why": "p. 179: speaker's name is its own paragraph; the stanza's five lines form one paragraph."
+ },
+ {
+  "passage": "0210",
+  "find": "hands of God, He calls it a dove",
+  "replace": "hands of God. He calls it a dove",
+  "why": "p. 179: full stop in print."
+ },
+ {
+  "passage": "0212",
+  "find": "calls the soul the turtledove, because",
+  "replace": "calls the soul the turtle-dove, because",
+  "why": "p. 180: 'turtle-dove' (hyphenated word broken at its hyphen)."
+ },
+ {
+  "passage": "0212",
+  "find": "nor min-gleth with",
+  "replace": "nor mingleth with",
+  "why": "p. 180: line-end hyphenation joined."
+ },
+ {
+  "passage": "0212",
+  "find": "soul’s love-and anxiety",
+  "replace": "soul’s love and anxiety",
+  "why": "p. 180: speck read as a hyphen."
+ },
+ {
+  "passage": "0212",
+  "find": "such that it. cannot",
+  "replace": "such that it cannot",
+  "why": "p. 180: speck read as a full stop."
+ },
+ {
+  "passage": "0212",
+  "find": "until it shall find the Bride-\n\nTHE TWO DOVES. 181.\n\nAnd because",
+  "replace": "until it shall find the Bridegroom to its perfect contentment.\n\nAnd because",
+  "why": "p. 180: the page's last line 'groom to its perfect contentment.' was lost; restored. p. 181's running head removed; 'And because' opens a new indented paragraph."
+ },
+ {
+  "passage": "0213",
+  "find": "THE Bridegroom proceeds",
+  "replace": "The Bridegroom proceeds",
+  "why": "p. 181: first word in capitals; normal case."
+ },
+ {
+  "passage": "0213",
+  "find": "And in solitude, alone\n\nHath the Beloved guided her,\n\nIn solitude also wounded with her love.",
+  "replace": "And in solitude, alone Hath the Beloved guided her, In solitude also wounded with her love.",
+  "why": "p. 182: stanza XXXV's lines form one paragraph."
+ },
+ {
+  "passage": "0216",
+  "find": "* Alone hath the Beloved",
+  "replace": "‘ Alone hath the Beloved",
+  "why": "p. 183: opening quotation mark read as '*'."
+ },
+ {
+  "passage": "0218",
+  "find": "THE BRIDE, Let us rejoice, O my Beloved! Let us go forth to see ourselves in Thy beauty, To the mountain and the hill,\n\nWhere the pure water flows;\n\nLet us enter into the heart of the thicket.",
+  "replace": "THE BRIDE.\n\nLet us rejoice, O my Beloved! Let us go forth to see ourselves in Thy beauty, To the mountain and the hill, Where the pure water flows; Let us enter into the heart of the thicket.",
+  "why": "p. 186: speaker 'THE BRIDE.' (full stop) is its own paragraph; stanza XXXVI's lines form one paragraph."
+ },
+ {
+  "passage": "0221",
+  "find": "* To the mountain and the hill.’",
+  "replace": "‘ To the mountain and the hill.’",
+  "why": "p. 187: opening quotation mark read as '*'."
+ },
+ {
+  "passage": "0221",
+  "find": "says: § Let us go forth",
+  "replace": "says: ‘ Let us go forth",
+  "why": "p. 188: opening quotation mark read as '§'."
+ },
+ {
+  "passage": "0221",
+  "find": "‘to the hill, the meaning",
+  "replace": "‘to the hill,’ the meaning",
+  "why": "p. 188: closing quotation mark lost."
+ },
+ {
+  "passage": "0222",
+  "find": "which it makes. ‘Let us enter",
+  "replace": "which it makes.\n\n‘Let us enter",
+  "why": "p. 189: ‘Let us enter into the heart of the thicket;’ begins a new indented paragraph in print."
+ },
+ {
+  "passage": "0225",
+  "find": "Which are all secret,\n\nThere we shall enter in,\n\nAnd taste",
+  "replace": "Which are all secret, There we shall enter in, And taste",
+  "why": "p. 191: Stanza XXXVII's five lines are one stanza paragraph; text split them into three."
+ },
+ {
+  "passage": "0226",
+  "find": "Divine Wisdom —that is",
+  "replace": "Divine Wisdom—that is",
+  "why": "p. 192: stray space before the em dash (the text's dashes are unspaced)."
+ },
+ {
+  "passage": "0226",
+  "find": "hidden in God, They, that is",
+  "replace": "hidden in God. They, that is",
+  "why": "p. 192: print has a full stop after 'God', OCR comma."
+ },
+ {
+  "passage": "0228",
+  "find": "* And there we shall enter in,’",
+  "replace": "‘And there we shall enter in,’",
+  "why": "p. 193: opening quote misread as '*'."
+ },
+ {
+  "passage": "0228",
+  "find": "with it.\n\n* Coloss, ii. 3. + Exod. xxiii, 20-28, t Cant. ii. 13, 14.\n\nVoL. II. O Moreover",
+  "replace": "with it. Moreover",
+  "why": "pp. 193–194: p. 193's footnotes and signature 'VOL. II. O' left in the text; 'Moreover' at the top of p. 194 is not indented, so the paragraph runs on."
+ },
+ {
+  "passage": "0228",
+  "find": "united in Spiritual matrimony",
+  "replace": "united in spiritual matrimony",
+  "why": "p. 194: print has lower-case 'spiritual matrimony'."
+ },
+ {
+  "passage": "0230",
+  "find": "pomegranates.’\"* The soul",
+  "replace": "pomegranates.’* The soul",
+  "why": "p. 195: stray straight double quote before the note mark."
+ },
+ {
+  "passage": "0231",
+  "find": "O Thou, my Life!\n\nWhat Thou gavest me the other day.",
+  "replace": "O Thou, my Life! What Thou gavest me the other day.",
+  "why": "p. 196: Stanza XXXVIII's last line split off from the stanza paragraph."
+ },
+ {
+  "passage": "0232",
+  "find": "equal His love, For though",
+  "replace": "equal His love. For though",
+  "why": "p. 197: print has a full stop after 'His love'."
+ },
+ {
+  "passage": "0232",
+  "find": "given to it in that transformation,",
+  "replace": "given to it in that transformation.",
+  "why": "p. 197: paragraph ends with a full stop in print, OCR comma."
+ },
+ {
+  "passage": "0234",
+  "find": "bestow upon it, but the\n\nentire surrender of itself to Him in true love, without any regard to its own advantage. ‘The second reason",
+  "replace": "bestow upon it, but the entire surrender of itself to Him in true love, without any regard to its own advantage.\n\nThe second reason",
+  "why": "pp. 198–199: the paragraph runs across the page break (no indent at 'entire'); 'The second reason' begins a new indented paragraph in print, and the '‘' before it is spurious."
+ },
+ {
+  "passage": "0234",
+  "find": "receives from Him through",
+  "replace": "receives from Him through the intellect.",
+  "why": "p. 199: the paragraph's last line 'the intellect.' was lost."
+ },
+ {
+  "passage": "0235",
+  "find": "‘ other day, and what",
+  "replace": "‘ other day,’ and what",
+  "why": "p. 199: closing quote after 'other day,' lost."
+ },
+ {
+  "passage": "0235",
+  "find": "so it says *What.’",
+  "replace": "so it says ‘What.’",
+  "why": "p. 199: opening quote misread as '*'."
+ },
+ {
+  "passage": "0238",
+  "find": "STANZA XXXIX,",
+  "replace": "STANZA XXXIX.",
+  "why": "p. 202: heading ends with a full stop."
+ },
+ {
+  "passage": "0238",
+  "find": "For inasmuch as the soul",
+  "replace": "But inasmuch as the soul",
+  "why": "p. 202: print reads 'But inasmuch' (small capitals 'BUT')."
+ },
+ {
+  "passage": "0238",
+  "find": "The grove and its beauty\n\nIn the serene night,",
+  "replace": "The grove and its beauty In the serene night,",
+  "why": "p. 202: Stanza XXXIX's lines split; the fifth line continues in passage 0239 (see its continues fix)."
+ },
+ {
+  "passage": "0239",
+  "continues": true,
+  "why": "p. 202: its first paragraph is the last line of Stanza XXXIX ('With the fire that consumes but without pain.'), which continues the stanza paragraph ending passage 0238."
+ },
+ {
+  "passage": "0239",
+  "find": "infinite love of God. 'The breathing of the air.' This",
+  "replace": "infinite love of God.\n\n‘The breathing of the air.’ This",
+  "why": "p. 202: ‘The breathing of the air.’ begins a new indented paragraph; straight quotes made curly."
+ },
+ {
+  "passage": "0240",
+  "find": "he said: * Because you are sons",
+  "replace": "he said: ‘Because you are sons",
+  "why": "p. 203: opening quote misread as '*'."
+ },
+ {
+  "passage": "0240",
+  "find": "Abba, Father. * The Blessed",
+  "replace": "Abba, Father.’* The Blessed",
+  "why": "p. 203: closing quote lost before the note mark."
+ },
+ {
+  "passage": "0241",
+  "find": "Thou hast Sent Me, and hast loved",
+  "replace": "Thou hast sent Me, and hast loved",
+  "why": "p. 204: lower-case 'sent' in print."
+ },
+ {
+  "passage": "0241",
+  "find": "loved Me, { that is",
+  "replace": "loved Me,’ { that is",
+  "why": "p. 204: closing quote lost before the note mark."
+ },
+ {
+  "passage": "0241",
+  "find": "Thus 18 souls have this vk ene by participation which the Bax has by nature, and are therefore really gods by partici-a like unto God",
+  "replace": "Thus souls have this great blessing by participation which the Son has by nature, and are therefore really gods by participation like unto God",
+  "why": "p. 205: first two lines garbled by OCR ('18', 'vk ene', 'Bax', 'partici-a'); restored from the page image."
+ },
+ {
+  "passage": "0243",
+  "find": "* The song of the sweet nightingale.’",
+  "replace": "‘The song of the sweet nightingale.’",
+  "why": "p. 205: opening quote misread as '*'."
+ },
+ {
+  "passage": "0244",
+  "find": "perfect jubilation. And\n\nthat this voice",
+  "replace": "perfect jubilation. And that this voice",
+  "why": "p. 207: no paragraph break in print ('that this voice' is mid-sentence on line 2)."
+ },
+ {
+  "passage": "0247",
+  "find": "absorbed therein— and that",
+  "replace": "absorbed therein—and that",
+  "why": "p. 209: stray space after the em dash (line-end dash in print)."
+ },
+ {
+  "passage": "0248",
+  "find": "in this life is in perfect love",
+  "replace": "in this life is transformed in perfect love",
+  "why": "p. 210: 'transformed' (end of the first line) lost."
+ },
+ {
+  "passage": "0248",
+  "find": "load upon the soul,’* But",
+  "replace": "load upon the soul.’* But",
+  "why": "p. 210: full stop, not comma, after 'soul'."
+ },
+ {
+  "passage": "0248",
+  "find": "None saw it;\n\nNeither did Aminadab appear. The siege was intermitted, And the cavalry dismounted\n\nAt the vision of the waters,",
+  "replace": "None saw it; Neither did Aminadab appear. The siege was intermitted, And the cavalry dismounted At the vision of the waters.",
+  "why": "p. 210: Stanza XL's lines split into three paragraphs; last line ends with a full stop in print."
+ },
+ {
+  "passage": "0250",
+  "find": "*Neither did Aminadab appear.'",
+  "replace": "‘Neither did Aminadab appear.’",
+  "why": "p. 211: opening quote misread as '*', closing straight quote made curly."
+ },
+ {
+  "passage": "0250",
+  "find": "recollection with the\n\n* Cant. viii. 5; iii. 6.\n\nBridegroom.",
+  "replace": "recollection with the Bridegroom.",
+  "why": "pp. 211–212: p. 211's footnote left in the paragraph, which runs on across the page break."
+ },
+ {
+  "passage": "0250",
+  "find": "such terror,that he",
+  "replace": "such terror, that he",
+  "why": "p. 212: missing space after comma."
+ },
+ {
+  "passage": "0250",
+  "find": "applied to them, This siege",
+  "replace": "applied to them. This siege",
+  "why": "p. 212: full stop, not comma, after 'them'."
+ },
+ {
+  "passage": "0251",
+  "find": "* The cavalry dismounted",
+  "replace": "‘The cavalry dismounted",
+  "why": "p. 212: opening quote misread as '*'."
+ },
+ {
+  "passage": "0251",
+  "find": "God.’ *..: yer ast st S li ‘ = -_ —— A Et = —e,; iy Spree). Coa a ae AP bee oe LF rod ead te ets me\n\nmie) ot Zz \\ C iek 7 oj\n\n_-ENCA MPMI sr BY TH THE WATERS ¢ oF LIFE. | 213 —_ Pais tc be obeaeea that the cavalry did not dismount to te of the waters,",
+  "replace": "God.’ *\n\nIt is to be observed that the cavalry did not dismount to taste of the waters,",
+  "why": "pp. 212–213: show-through debris and p. 213's running head removed; p. 213's first paragraph (indented) garbled ('Pais tc be obeaeea', 'to te of'), restored as 'It is to be observed that the cavalry did not dismount to taste of the waters,'."
+ },
+ {
+  "passage": "0252",
+  "continues": true,
+  "why": "p. 213: 'tasting substantially…' continues 0251's last paragraph mid-sentence ('is incapable of / tasting'), no indent."
+ },
+ {
+  "passage": "0252",
+  "find": "in secula seculorum.",
+  "replace": "in sæcula sæculorum.",
+  "why": "p. 213: print has the æ ligature: 'in sæcula sæculorum'."
+ }
+]

@@ -2168,6 +2168,27 @@
  },
  {
   "collection": "medieval",
+  "file": "../theologians/bernard-letters.xml",
+  "div": "ii",
+  "title": "To the Reader",
+  "item": "5.6b"
+ },
+ {
+  "collection": "medieval",
+  "file": "../theologians/bernard-letters.xml",
+  "div": "iii",
+  "title": "Contents",
+  "item": "5.6b"
+ },
+ {
+  "collection": "medieval",
+  "file": "../theologians/bernard-letters.xml",
+  "div": "lxiii.i",
+  "title": "Note to the Following Treatise.",
+  "item": "5.6b"
+ },
+ {
+  "collection": "medieval",
   "file": "../theologians/teresa-castle2.xml",
   "div": "ii",
   "title": "Note",

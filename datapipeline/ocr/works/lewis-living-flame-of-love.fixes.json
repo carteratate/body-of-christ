@@ -1,0 +1,840 @@
+[
+ {
+  "passage": "0001",
+  "find": "PROLOGUE. oie is not without some unwillingness that, to satisfy the - requests of others, I enter upon the explanation of the four Ay stanzas which are the subject of this treatise. My unwil-eanaae arises from the fact that they relate to matters so _ interior and spiritual as to baffle the powers of language. The i apictival transcends the sensual, and he speaks but indiffe- _ rently of the affections of the spirit who has not an affectionate _ spirit himself.",
+  "replace": "PROLOGUE.\n\nIt is not without some unwillingness that, to satisfy the requests of others, I enter upon the explanation of the four stanzas which are the subject of this treatise. My unwillingness arises from the fact that they relate to matters so interior and spiritual as to baffle the powers of language. The spiritual transcends the sensual, and he speaks but indifferently of the affections of the spirit who has not an affectionate spirit himself.",
+  "why": "p. 217: heading PROLOGUE. is its own paragraph; OCR debris ('oie', '-', 'Ay', 'eanaae', '_', 'i apictival') replaced with the printed words; checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "the way of es knowledge herein, and ‘to have given me some fervour of\n\nspirit, I have",
+  "replace": "the way of knowledge herein, and to have given me some fervour of spirit, I have",
+  "why": "p. 217: stray 'es' and a speck read as ‘; false paragraph break mid-sentence (no indent in print)."
+ },
+ {
+  "passage": "0001",
+  "find": "nothing but\n\nthe defects and errors, and I therefore submit the whole to _ the better",
+  "replace": "nothing but the defects and errors, and I therefore submit the whole to the better",
+  "why": "p. 217: false paragraph break mid-sentence and stray '_'."
+ },
+ {
+  "passage": "0001",
+  "find": "in reliance\n\non the Holy Writings",
+  "replace": "in reliance on the Holy Writings",
+  "why": "p. 217: false paragraph break mid-sentence."
+ },
+ {
+  "passage": "0002",
+  "find": "acy So: ‘ndiMing @riSMtMtiiGh Taos thea God tasks favours",
+  "replace": "There is nothing strange in the fact that God bestows favours",
+  "why": "p. 217 last line / p. 218: opening words garbled by show-through; restored from the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "ly My soul in its inmost depth!",
+  "replace": "STANZAS.\n\nI\n\nO living Flame of Love, That woundest tenderly My soul in its inmost depth!",
+  "why": "p. 219: heading STANZAS., numeral I and the stanza's first two lines lost to show-through; restored from the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "O sweet burn!\n\nO delicious wound!",
+  "replace": "O sweet burn! O delicious wound!",
+  "why": "p. 219: stanza II's lines are one paragraph; false break after its first line."
+ },
+ {
+  "passage": "0003",
+  "find": "Thou hast changed it into\n\nIII O Lamps of fire,",
+  "replace": "Thou hast changed it into life.\n\nIII\n\nO Lamps of fire,",
+  "why": "p. 219: stanza II's last word 'life.' lost; numeral III is its own paragraph."
+ },
+ {
+  "passage": "0003",
+  "find": "of Christ, feeling herself all on fire in the feeling also that ‘the rivers of living water’ her as our Lord hath promised of faithful that as she is so vehemently transformed in profoundly",
+  "replace": "The Bride of Christ, feeling herself all on fire in the Divine union, feeling also that ‘the rivers of living water’ are flowing from her as our Lord hath promised of faithful souls,* imagines that as she is so vehemently transformed in God, so profoundly",
+  "why": "pp. 219–220: the explanation's first words and the right-hand words of its four lines on p. 219 lost ('The Bride', 'Divine union,', 'are flowing from', 'souls,*', 'imagines', 'God, so'); restored from the page image (note call * as printed)."
+ },
+ {
+  "passage": "0004",
+  "find": "i. *O living Flame of love.—In",
+  "replace": "i. ‘ O living Flame of love.’—In",
+  "why": "p. 220: opening quote misread as '*' and closing quote dropped."
+ },
+ {
+  "passage": "0006",
+  "find": "itisnot to be supposed that all others are like them. 8. Peter loved the words of Christ, for he replied, *‘ Lord, to whom shall we go? Thou hast the words of eternal life.* The woman",
+  "replace": "it is not to be supposed that all others are like them. S. Peter loved the words of Christ, for he replied, ‘ Lord, to whom shall we go? Thou hast the words of eternal life.’* The woman",
+  "why": "p. 222: 'itisnot' run together; 'S. Peter' misread '8.'; a stray '*' before the opening quote and the closing quote before the note call lost."
+ },
+ {
+  "passage": "0006",
+  "find": "of everlasting ife in this fire",
+  "replace": "of everlasting life in this fire",
+  "why": "p. 222: 'life' lost its first letter."
+ },
+ {
+  "passage": "0007",
+  "find": "children of men, f that is",
+  "replace": "children of men,’ f that is",
+  "why": "p. 223: closing quote before the note call lost."
+ },
+ {
+  "passage": "0009",
+  "find": "to its ulti-. ae GOD THE CENTRE OF THE SOUL. 295\n\nmate and deepest",
+  "replace": "to its ultimate and deepest",
+  "why": "pp. 224–225: 'ultimate' split across the page with p. 225's running head, debris and a false paragraph break inside."
+ },
+ {
+  "passage": "0009",
+  "find": "with all its\n\nstrength.",
+  "replace": "with all its strength.",
+  "why": "p. 225: false paragraph break mid-sentence (no indent in print)."
+ },
+ {
+  "passage": "0010",
+  "find": "the more tender, the\n\n* S. John xiv. 2.",
+  "replace": "the more tender, the",
+  "why": "p. 225: the page's footnote (S. John xiv. 2) was left in the text as a paragraph; footnotes are left out."
+ },
+ {
+  "passage": "0011",
+  "continues": true,
+  "why": "p. 226: its first paragraph runs on from 0010's last ('… the more tender, the / more vehemently'); no indent in print."
+ },
+ {
+  "passage": "0011",
+  "find": "VOL. II. Q more vehemently",
+  "replace": "more vehemently",
+  "why": "p. 225: the signature 'VOL. II. Q' left at the start of the text."
+ },
+ {
+  "passage": "0011",
+  "find": "absorbs the soul— which",
+  "replace": "absorbs the soul — which",
+  "why": "p. 226: spaced dash as printed and as elsewhere in this paragraph."
+ },
+ {
+  "passage": "0012",
+  "find": "Thou dost not oppress nor vex,",
+  "replace": "Thou dost not afflict, nor vex,",
+  "why": "p. 227: print reads 'afflict,' (top line), not 'oppress'."
+ },
+ {
+  "passage": "0012",
+  "find": "Holy Ghost, who “thereby disposes",
+  "replace": "Holy Ghost, who thereby disposes",
+  "why": "p. 227: a speck read as an opening quote."
+ },
+ {
+  "passage": "0012",
+  "find": "and endures great afflictions of spirit",
+  "replace": "and endures grievous afflictions of spirit",
+  "why": "p. 227: print reads 'grievous', not 'great'."
+ },
+ {
+  "passage": "0013",
+  "continues": true,
+  "why": "p. 227: its first paragraph runs on from 0012's last ('… overflow into / the senses'); no indent in print."
+ },
+ {
+  "passage": "0013",
+  "find": "senses; for then the flame",
+  "replace": "the senses; for then the flame",
+  "why": "p. 227: the word 'the' before 'senses' lost at the passage split."
+ },
+ {
+  "passage": "0014",
+  "find": "v. * Perfect Thy work, if it be Thy will;’ that is, do Thou perfect the spiritual marriage in the Beatifie Vision.",
+  "replace": "v. ‘ Perfect Thy work, if it be Thy will;’ that is, do Thou perfect the spiritual marriage in the Beatific Vision.",
+  "why": "p. 228: opening quote misread as '*'; 'Beatifie' for 'Beatific'."
+ },
+ {
+  "passage": "0014",
+  "find": "pity on its’ natural frailty",
+  "replace": "pity on its natural frailty",
+  "why": "p. 228: stray apostrophe; print reads 'its natural'."
+ },
+ {
+  "passage": "0014",
+  "find": "that Pike soul regards",
+  "replace": "that the soul regards",
+  "why": "p. 228–229: 'the' at the head of p. 229 garbled to 'Pike'."
+ },
+ {
+  "passage": "0017",
+  "find": "$0 far as itis possible",
+  "replace": "so far as it is possible",
+  "why": "p. 231: 'so' misread '$0'; 'it is' run together."
+ },
+ {
+  "passage": "0017",
+  "find": "as 8. John records, ‘ profiteth nothing, t but",
+  "replace": "as S. John records, ‘ profiteth nothing,’ t but",
+  "why": "p. 231: 'S.' misread '8.'; closing quote before the note call lost."
+ },
+ {
+  "passage": "0018",
+  "find": "2, Because it separates the soul aid God.",
+  "replace": "2. Because it separates the soul and God.",
+  "why": "p. 231: '2,' for '2.'; 'aid' for 'and' (stain on the page)."
+ },
+ {
+  "passage": "0018",
+  "find": "so high a state, The soul being",
+  "replace": "so high a state. The soul being",
+  "why": "p. 231: full stop misread as a comma."
+ },
+ {
+  "passage": "0019",
+  "find": "length of time. *He pleased God",
+  "replace": "length of time. ‘ He pleased God",
+  "why": "p. 233: opening quote misread as '*'."
+ },
+ {
+  "passage": "0019",
+  "find": "out of the midst of iniquity.* The constant",
+  "replace": "out of the midst of iniquity.’* The constant",
+  "why": "p. 233: closing quote before the note call lost."
+ },
+ {
+  "passage": "0021",
+  "find": "desired Thee— when my impatient",
+  "replace": "desired Thee—when my impatient",
+  "why": "p. 234: dash at a line end; no space, as with the other dashes in this paragraph."
+ },
+ {
+  "passage": "0021",
+  "find": "hearkenest to it— ‘Break Thou the slender web",
+  "replace": "hearkenest to it—Break Thou the slender web",
+  "why": "pp. 234–235: no quotation mark in print before 'Break' (an unmatched ‘ was added), and no space after the line-end dash."
+ },
+ {
+  "passage": "0021",
+  "find": "without end for evermore.\n\nO tender hand!",
+  "replace": "without end for evermore.\n\nSTANZA II.\n\nO sweet burn! O delicious wound! O tender hand!",
+  "why": "p. 235: heading STANZA II. and the stanza's first two lines lost (show-through over the italic verse)."
+ },
+ {
+  "passage": "0023",
+  "find": "i, £O sweet burn.’",
+  "replace": "i. ‘ O sweet burn.’",
+  "why": "p. 236: 'i.' and the opening quote garbled ('i, £')."
+ },
+ {
+  "passage": "0023",
+  "find": "according to 8. Gregory,f",
+  "replace": "according to S. Gregory,f",
+  "why": "p. 236: 'S.' misread '8.'."
+ },
+ {
+  "passage": "0023",
+  "find": "said to be sweet. |",
+  "replace": "said to be sweet.",
+  "why": "p. 236: stray '|' after the paragraph's last word; no mark in print."
+ },
+ {
+  "passage": "0024",
+  "find": "tasteth all things, * whatsoever",
+  "replace": "tasteth all things, ‘ whatsoever",
+  "why": "p. 237: opening quote misread as '*'."
+ },
+ {
+  "passage": "0024",
+  "find": "ii. §O delicious wound,’",
+  "replace": "ii. ‘ O delicious wound,’",
+  "why": "p. 237: opening quote misread as '§'."
+ },
+ {
+  "passage": "0026",
+  "find": "the herb reside— diffuse itself",
+  "replace": "the herb reside—diffuse itself",
+  "why": "p. 239: dash at a line end; no space, as with the other dashes in this paragraph."
+ },
+ {
+  "passage": "0027",
+  "find": "a lofty tree. ' The kingdom of Heaven",
+  "replace": "a lofty tree. ‘ The kingdom of Heaven",
+  "why": "p. 239: straight quote for the printed opening ‘."
+ },
+ {
+  "passage": "0027",
+  "find": "in the branches thereof.' The soul",
+  "replace": "in the branches thereof.’ The soul",
+  "why": "p. 239: straight quote for the printed closing ’ (the print's note call * after it is not added)."
+ },
+ {
+  "passage": "0029",
+  "continues": true,
+  "why": "p. 241: its first paragraph runs on from 0028's (page opens mid-sentence 'the bodily senses will never become…', no indent; p. 240 ends 'who shall trust too much to')."
+ },
+ {
+  "passage": "0029",
+  "find": "TF sien\n\n? ae\n\nee bodily senses",
+  "replace": "the bodily senses",
+  "why": "p. 241: show-through debris 'TF sien', '? ae' and the garbled first word 'ee' for 'the'; page opens 'the bodily senses'."
+ },
+ {
+  "passage": "0029",
+  "find": "into the ‘senses, for",
+  "replace": "into the senses, for",
+  "why": "p. 241: a speck before 'senses' read as a quotation mark; no quote in print."
+ },
+ {
+  "passage": "0029",
+  "find": "case of 8. Paul,",
+  "replace": "case of S. Paul,",
+  "why": "p. 241: 'S. Paul' misread as '8. Paul'."
+ },
+ {
+  "passage": "0033",
+  "find": "‘Savouring of everlasting life’ What",
+  "replace": "‘Savouring of everlasting life.’ What",
+  "why": "p. 243: the full stop inside the closing quote was lost."
+ },
+ {
+  "passage": "0033",
+  "find": "over-cometh",
+  "replace": "overcometh",
+  "why": "p. 243: line-end hyphen ('over-/cometh') kept; one word."
+ },
+ {
+  "passage": "0037",
+  "find": "Tobias was acceptable to\n\nOs gt ee ee Fe ee\n\nty ie ~_et ae | a; =\n\n4 s -\n\nTHE CROSS, THE WAY TO GOD. 247 God, therefore",
+  "replace": "Tobias was acceptable to God, therefore",
+  "why": "pp. 246–247: show-through debris and the p. 247 running head ('THE CROSS, THE WAY TO GOD. 247') removed; the sentence runs on across the page break with no indent."
+ },
+ {
+  "passage": "0040",
+  "find": "circumstances: *‘ How great",
+  "replace": "circumstances: ‘ How great",
+  "why": "p. 248: spurious '*' before the quotation; print has no note mark here."
+ },
+ {
+  "passage": "0041",
+  "find": "created things. ‘All this is our old life",
+  "replace": "created things. All this is our old life",
+  "why": "p. 249: spurious opening quote; 'All this is our old life' is not a quotation in print."
+ },
+ {
+  "passage": "0042",
+  "find": "keeps in mind the eternal years.* The",
+  "replace": "keeps in ‘mind the eternal years.’* The",
+  "why": "p. 250: the quotation marks around 'mind the eternal years' were lost."
+ },
+ {
+  "passage": "0042",
+  "find": "into motions Divine, For the soul",
+  "replace": "into motions Divine. For the soul",
+  "why": "p. 250: full stop misread as a comma."
+ },
+ {
+  "passage": "0042",
+  "find": "saying with S. Paul,\n\n‘I live, now not I",
+  "replace": "saying with S. Paul, ‘I live, now not I",
+  "why": "pp. 250–251: one paragraph across the page break; p. 251 opens '‘I live…' with no indent."
+ },
+ {
+  "passage": "0043",
+  "find": "‘0 delicious wound,’",
+  "replace": "‘O delicious wound,’",
+  "why": "p. 251: 'O' misread as zero."
+ },
+ {
+  "passage": "0043",
+  "find": "‘*O tender hand,’",
+  "replace": "‘O tender hand,’",
+  "why": "p. 251: spurious '*' inside the quotation; no note mark in print."
+ },
+ {
+  "passage": "0044",
+  "find": "the soul is as it were ‘keeping a perpetual feast",
+  "replace": "the soul is as it were keeping a perpetual feast",
+  "why": "p. 251: a speck at the line start read as a quotation mark; no quote in print."
+ },
+ {
+  "passage": "0044",
+  "find": "STANZA III. O Lamps of fire, In whose splendours The deep caverns of sense, Obscure and dark, With unwonted brightness Give light and heat together to the Beloved,\n\nEXPLANATION,",
+  "replace": "STANZA III.\n\nO Lamps of fire, In whose splendours The deep caverns of sense, Obscure and dark, With unwonted brightness Give light and heat together to the Beloved.\n\nEXPLANATION.",
+  "why": "p. 252: the heading 'STANZA III.' is its own line, the stanza its own paragraph ending with a full stop ('to the Beloved.'), and the heading is 'EXPLANATION.' (comma misread)."
+ },
+ {
+  "passage": "0045",
+  "find": "that experience. Bridegroom for the great mercies",
+  "replace": "that experience.\n\nThe bride-soul from her inmost heart gives thanks to the Bridegroom for the great mercies",
+  "why": "pp. 252–253: p. 253's first line 'The bride-soul from her inmost heart gives thanks to the' was lost; it opens a new, indented paragraph."
+ },
+ {
+  "passage": "0046",
+  "find": "i. 'O Lamps of fire.— Premising",
+  "replace": "i. ‘O Lamps of fire.’— Premising",
+  "why": "p. 253: straight quote for the opening ‘ and the closing ’ lost."
+ },
+ {
+  "passage": "0047",
+  "find": "from which light and love proceed,",
+  "replace": "from which light and love proceed.",
+  "why": "p. 254: paragraph ends with a full stop, not a comma."
+ },
+ {
+  "passage": "0047",
+  "find": "following words: *O the Lord,",
+  "replace": "following words: ‘O the Lord,",
+  "why": "p. 254: the opening quotation mark misread as '*'."
+ },
+ {
+  "passage": "0047",
+  "find": "iniquity and wickedness appears that",
+  "replace": "iniquity and wickedness and sin, and no man of himself is innocent before Thee.’* It appears that",
+  "why": "pp. 254–255: p. 255's first line 'and sin, and no man of himself is innocent before Thee.’* It' was lost (note-call * as printed)."
+ },
+ {
+  "passage": "0049",
+  "find": "‘lamp of fire passing before him,",
+  "replace": "‘lamp of fire passing’ before him,",
+  "why": "p. 255: the closing quotation mark after 'passing' was lost (with its note mark ‡, left to code)."
+ },
+ {
+  "passage": "0049",
+  "find": "Amor-rhites",
+  "replace": "Amorrhites",
+  "why": "p. 255: line-end hyphen ('Amor-/rhites') kept; one word."
+ },
+ {
+  "passage": "0050",
+  "find": "like aheap of wheat set about with lilies.” *",
+  "replace": "like a heap of wheat set about with lilies.’ *",
+  "why": "p. 256: 'a heap' run together, and the closing quote is a single ’ in print."
+ },
+ {
+  "passage": "0051",
+  "find": "though lamps of fire, =, also waters",
+  "replace": "though lamps of fire, were also waters",
+  "why": "pp. 256–257: p. 257 opens 'were also waters'; the word was garbled to '=,'."
+ },
+ {
+  "passage": "0051",
+  "find": "Holy Ghost: *I will pour",
+  "replace": "Holy Ghost: ‘I will pour",
+  "why": "p. 257: the opening quotation mark misread as '*'."
+ },
+ {
+  "passage": "0051",
+  "find": "fire of Jove in an act",
+  "replace": "fire of love in an act",
+  "why": "p. 257: 'love' misread as 'Jove'."
+ },
+ {
+  "passage": "0051",
+  "find": "saying, *O Lamps of fire.’",
+  "replace": "saying, ‘O Lamps of fire.’",
+  "why": "p. 257: the opening quotation mark misread as '*'."
+ },
+ {
+  "passage": "0052",
+  "find": "in the flames of the lamps, itself\n\n* Ezech. xxxvi. 25,26. + 2 Mac.ii.1. { Ib.i.22. § Cant. viii. 6.\n\nVOL. I. 8 transformed in flame.",
+  "replace": "in the flames of the lamps, itself transformed in flame.",
+  "why": "pp. 257–258: p. 257's footnotes and signature ('VOL. II. S') removed; the sentence runs on across the page break with no indent."
+ },
+ {
+  "passage": "0053",
+  "find": "to which the soul more perfect and more durable",
+  "replace": "to which the soul is now admitted, are more continuous than they used to be, more perfect and more durable",
+  "why": "pp. 258–259: p. 259's first line 'is now admitted, are more continuous than they used to be,' was lost."
+ },
+ {
+  "passage": "0054",
+  "find": "will be darkness, Which ina manner",
+  "replace": "will be darkness, which in a manner",
+  "why": "p. 259: 'which' printed lower case ('dark-/ness, which'), and 'in a' run together."
+ },
+ {
+  "passage": "0059",
+  "find": "the will,\n\n* Ps. xli. 1. and the emptiness",
+  "replace": "the will, and the emptiness",
+  "why": "p. 262/263: the foot-note '* Ps. xli. 1.' was set into the text with a paragraph break mid-sentence; the print runs 'the will, and the emptiness' on."
+ },
+ {
+  "passage": "0059",
+  "find": "saying, ‘ As the hart",
+  "replace": "saying, ‘As the hart",
+  "why": "p. 262: stray space after the opening quote."
+ },
+ {
+  "passage": "0059",
+  "find": "the soul's desires",
+  "replace": "the soul’s desires",
+  "why": "p. 263: straight apostrophe; curly like the text around it."
+ },
+ {
+  "passage": "0062",
+  "find": "year: ‘ For six months",
+  "replace": "year: ‘For six months",
+  "why": "p. 265: stray space after the opening quote."
+ },
+ {
+  "passage": "0062",
+  "find": "with ‘ certain perfumes",
+  "replace": "with ‘certain perfumes",
+  "why": "p. 265: stray space after the opening quote."
+ },
+ {
+  "passage": "0070",
+  "continues": true,
+  "why": "p. 271: its first paragraph runs on from 0069's mid-sentence ('that is, I / will leave them below'); no indent in print."
+ },
+ {
+  "passage": "0070",
+  "find": "BRIGHT. SUN IN CLEAR AIR. a7 a them below",
+  "replace": "will leave them below",
+  "why": "p. 271: running head 'BRIGHT SUN IN CLEAR AIR.' and debris replaced the page's first words 'will leave'; checked against the page image."
+ },
+ {
+  "passage": "0070",
+  "find": "‘ that are drawn.away",
+  "replace": "‘that are drawn away",
+  "why": "p. 271: stray space after the quote and a period for a space."
+ },
+ {
+  "passage": "0070",
+  "find": "clean, 0 thou",
+  "replace": "clean, O thou",
+  "why": "p. 271: zero read for the letter O."
+ },
+ {
+  "passage": "0071",
+  "find": "though ‘ having in it",
+  "replace": "though ‘having in it",
+  "why": "p. 272: stray space after the opening quote."
+ },
+ {
+  "passage": "0072",
+  "find": "riches of ayn and graces; for being God, He doeth the work of God as God. _ §8. These",
+  "replace": "riches of His gifts and graces; for being God, He doeth the work of God as God.\n\n§ 8. These",
+  "why": "p. 272/273: 'His gifts' garbled to 'ayn' at the page turn, and § 8 is a new indented paragraph in print ('_' debris removed)."
+ },
+ {
+  "passage": "0073",
+  "find": "arise and thou shouldest",
+  "replace": "arise and meditate, resume thine interior acts, for it is necessary that thou shouldest",
+  "why": "p. 273: the page's last line was filed away as a note and is missing."
+ },
+ {
+  "passage": "0074",
+  "find": "lead their penitents into may not be tied",
+  "replace": "lead their penitents into greater solitude, liberty, and tranquillity, so that their spirit may not be tied",
+  "why": "p. 275: the page's first line is missing."
+ },
+ {
+  "passage": "0074",
+  "find": "that build it.‡",
+  "replace": "that build it.’‡",
+  "why": "p. 275: closing quote lost before the note-call."
+ },
+ {
+  "passage": "0075",
+  "continues": true,
+  "why": "p. 276: its first paragraph runs on from 0074's ('Say not, / therefore, that thy penitent'); no indent in print."
+ },
+ {
+  "passage": "0075",
+  "find": "* Paexx.4. +S. Jamesid7. } Ps cxxvil. § Prov. xvi. 1, 9.\n\nrT? therefore,",
+  "replace": "therefore,",
+  "why": "p. 275/276: garbled foot-notes of p. 275 and debris 'rT?' before the text; p. 276 begins 'therefore, that thy penitent'."
+ },
+ {
+  "passage": "0075",
+  "find": "by faith, The intellect",
+  "replace": "by faith. The intellect",
+  "why": "p. 276: a full stop, not a comma."
+ },
+ {
+  "passage": "0076",
+  "find": "light and love in intellect and the will",
+  "replace": "light and love in this delicate communication, He informs equally the intellect and the will",
+  "why": "p. 277: the page's first line is missing."
+ },
+ {
+  "passage": "0076",
+  "find": "and at\n\nanother, love",
+  "replace": "and at another, love",
+  "why": "p. 277: one paragraph in print; no break."
+ },
+ {
+  "passage": "0076",
+  "find": "the will's idleness",
+  "replace": "the will’s idleness",
+  "why": "p. 277: straight apostrophe; curly like the text around it."
+ },
+ {
+  "passage": "0078",
+  "find": "soul, ‘ perceiveth",
+  "replace": "soul, ‘perceiveth",
+  "why": "p. 278: stray space after the opening quote."
+ },
+ {
+  "passage": "0079",
+  "find": "God nota little",
+  "replace": "God not a little",
+  "why": "p. 279: words run together."
+ },
+ {
+  "passage": "0079",
+  "find": "or annibilation of",
+  "replace": "or annihilation of",
+  "why": "p. 279: 'annihilation' misread."
+ },
+ {
+  "passage": "0079",
+  "find": "saying, ‘ You have devoured the vineyard.’ *;",
+  "replace": "saying, ‘You have devoured the vineyard.’ *",
+  "why": "p. 280: stray space after the quote, and a stray ';' after the note-call (print ends the paragraph 'vineyard.’*')."
+ },
+ {
+  "passage": "0081",
+  "continues": true,
+  "why": "p. 281: its first paragraph runs on from 0080's ('God’s will that / a particular soul'); no indent in print."
+ },
+ {
+  "passage": "0082",
+  "find": "you did not feed … I will",
+  "replace": "you did not feed. … I will",
+  "why": "p. 282: the print has a full stop after 'feed' before the points ('feed. . . .')."
+ },
+ {
+  "passage": "0083",
+  "find": "saying: ‘ Woe to you lawyers",
+  "replace": "saying: ‘Woe to you lawyers",
+  "why": "p. 283: stray space after the opening quote."
+ },
+ {
+  "passage": "0086",
+  "find": "drawing them forth, like fish with a trifling bait, “out of",
+  "replace": "dragging them forth, like fish with a trifling bait, out of",
+  "why": "p. 285: print reads 'dragging them forth … bait, out of' (no quotation mark); OCR misread."
+ },
+ {
+  "passage": "0086",
+  "find": "grievous losses, Satan stations",
+  "replace": "grievous losses. Satan stations",
+  "why": "p. 285: full stop after 'losses' in print."
+ },
+ {
+  "passage": "0088",
+  "find": "§16. The third blind guide of the soul is the soul itself, \"which,",
+  "replace": "§ 16. The third blind guide of the soul is the soul itself, which,",
+  "why": "p. 287: '§ 16.' as printed; stray double quote before 'which' is OCR debris."
+ },
+ {
+  "passage": "0088",
+  "find": "elicited before, and as\n\nit appears",
+  "replace": "elicited before, and as it appears",
+  "why": "p. 287: one paragraph in print (no indent at 'it appears')."
+ },
+ {
+  "passage": "0088",
+  "find": "to remain stationary. —",
+  "replace": "to remain stationary.",
+  "why": "p. 287: stray dash after 'stationary.' is a speck, not in print."
+ },
+ {
+  "passage": "0090",
+  "find": "in a like ___ iy, ‘Obscure and dark.’—The eye sees not in two ways,",
+  "replace": "in a like way enlightened and made rich by a possession so grand and so glorious.\n\niv. ‘Obscure and dark.’—The eye sees not in two ways,",
+  "why": "p. 289: the page's first two lines ('way enlightened … so glorious.') were lost to garbage, and the new paragraph 'iv. ‘Obscure and dark.’' (indented, line-number iv.) was mangled; restored from the page image. 0091 continues this paragraph."
+ },
+ {
+  "passage": "0091",
+  "continues": true,
+  "why": "p. 289: its first paragraph ('either because it is in darkness…') continues the 'iv. ‘Obscure and dark.’' paragraph that ends 0090 (no indent in print)."
+ },
+ {
+  "passage": "0092",
+  "find": "blind wid another",
+  "replace": "blind and another",
+  "why": "p. 289: 'blind and another'."
+ },
+ {
+  "passage": "0092",
+  "find": "where ‘there is no knowledge",
+  "replace": "where there is no knowledge",
+  "why": "p. 289: no quotation mark before 'there' (speck)."
+ },
+ {
+  "passage": "0092",
+  "find": "soulonly to darkness again. As‘ day",
+  "replace": "soul only to darkness again. As ‘day",
+  "why": "p. 290: 'soul only'; 'As ‘day' spacing."
+ },
+ {
+  "passage": "0094",
+  "find": "according to circumstances, nothing beside the cloud",
+  "replace": "according to circumstances, and men will take the cloud for God, because they see nothing beside the cloud",
+  "why": "p. 291: the page's first line 'and men will take the cloud for God, because they see' was missing."
+ },
+ {
+  "passage": "0095",
+  "find": "is it nota supernatural",
+  "replace": "is it not a supernatural",
+  "why": "p. 291: 'not a'."
+ },
+ {
+  "passage": "0095",
+  "find": "nothing more than natural, So, then",
+  "replace": "nothing more than natural. So, then",
+  "why": "p. 291: full stop after 'natural'."
+ },
+ {
+  "passage": "0095",
+  "find": "wholly sensands thou canst",
+  "replace": "wholly sensual, thou canst",
+  "why": "p. 292: 'thou art wholly sensual, thou canst'."
+ },
+ {
+  "passage": "0096",
+  "find": "He gave it— for it was",
+  "replace": "He gave it—for it was",
+  "why": "p. 292: dash at line end, no space; joined."
+ },
+ {
+  "passage": "0098",
+  "find": "interchange-of love",
+  "replace": "interchange of love",
+  "why": "p. 294: 'interchange of' (no hyphen; speck)."
+ },
+ {
+  "passage": "0098",
+  "find": "His Father, * All My things",
+  "replace": "His Father, ‘All My things",
+  "why": "p. 294: opening quotation mark misread as '*'."
+ },
+ {
+  "passage": "0099",
+  "find": "fire of love therein. sg \"BEAUTY OF THE SOUL IN GOD. ¥* 1 must here observe",
+  "replace": "fire of love therein.\n\nI must here observe",
+  "why": "p. 295: running head 'BEAUTY OF THE SOUL IN GOD.' and debris removed; 'I must here observe' opens a new indented paragraph at the top of p. 295."
+ },
+ {
+  "passage": "0099",
+  "find": "and Iin them.",
+  "replace": "and I in them.",
+  "why": "p. 295: 'I in them'."
+ },
+ {
+  "passage": "0100",
+  "find": "any created object,",
+  "replace": "any created object.",
+  "why": "p. 295: ends with a full stop."
+ },
+ {
+  "passage": "0100",
+  "find": "soul offersto Himinunion.",
+  "replace": "soul offers to Him in union.",
+  "why": "p. 296: word spacing."
+ },
+ {
+  "passage": "0100",
+  "find": "show forth My praise.* 2.",
+  "replace": "show forth My praise.’* 2.",
+  "why": "p. 296: closing quotation mark lost before the note call."
+ },
+ {
+  "passage": "0100",
+  "find": "for what He is. |",
+  "replace": "for what He is.",
+  "why": "p. 296: stray '|' after 'He is.' is debris (no note there)."
+ },
+ {
+  "passage": "0100",
+  "find": "three’ sttcelpil perfections",
+  "replace": "three principal perfections",
+  "why": "p. 296: 'three principal perfections'."
+ },
+ {
+  "passage": "0100",
+  "find": "EXPLANATION,",
+  "replace": "EXPLANATION.",
+  "why": "p. 296: heading ends with a full stop."
+ },
+ {
+  "passage": "0101",
+  "find": "The soul too observes the way He produces them and their effects",
+  "replace": "The soul too observes on the way He produces them and on their effects",
+  "why": "p. 296: print has 'observes on the way … and on their effects'."
+ },
+ {
+  "passage": "0103",
+  "find": "the government,” that is",
+  "replace": "the government,* that is",
+  "why": "p. 298: the note call after 'government,' is '*' (Is. ix. 6), misread as a closing quote."
+ },
+ {
+  "passage": "0106",
+  "find": "when it beholds not. an angel",
+  "replace": "when it beholds not an angel",
+  "why": "p. 300: no full stop after 'not' (speck)."
+ },
+ {
+  "passage": "0106",
+  "find": "There are two reasons a ~ an Sek * Ye SU | a Ps = -_\n\nj ——\n\n- i Ned\n\nbd I Pi.",
+  "replace": "There are two reasons",
+  "why": "p. 300: show-through debris after the page's last line removed."
+ },
+ {
+  "passage": "0107",
+  "find": "e a « for this 1. It is now",
+  "replace": "for this: 1. It is now",
+  "why": "p. 301: debris before 'for this:'; colon restored."
+ },
+ {
+  "passage": "0107",
+  "continues": true,
+  "why": "p. 301: 'for this: 1. It is now…' continues 0106's last paragraph ('There are two reasons') from p. 300; no indent."
+ },
+ {
+  "passage": "0108",
+  "find": "and asa brother",
+  "replace": "and as a brother",
+  "why": "p. 301: 'as a'."
+ },
+ {
+  "passage": "0108",
+  "find": "whichare the marvellous",
+  "replace": "which are the marvellous",
+  "why": "p. 302: 'which are' (tight setting)."
+ },
+ {
+  "passage": "0108",
+  "find": "splendour of gold,which is",
+  "replace": "splendour of gold, which is",
+  "why": "p. 302: word space (tight setting)."
+ },
+ {
+  "passage": "0109",
+  "find": "dwellest.’-—He is said",
+  "replace": "dwellest.’—He is said",
+  "why": "p. 302: single em dash."
+ },
+ {
+  "passage": "0109",
+  "find": "nor can RB EE But in this secrecy i\n\nHe is not hidden",
+  "replace": "nor can any intellect ascertain how it is effected. But in this secrecy He is not hidden",
+  "why": "p. 302–303: p. 303's first line 'any intellect ascertain how it is effected. But in this secrecy' garbled; paragraph runs on (no indent at 'He is not hidden')."
+ },
+ {
+  "passage": "0109",
+  "find": "He seemed as one sleeping within. O how blessed",
+  "replace": "He seemed as one sleeping within.\n\nO how blessed",
+  "why": "p. 303: 'O how blessed …' is a new indented paragraph."
+ },
+ {
+  "passage": "0111",
+  "find": "why I quit the subject,",
+  "replace": "why I quit the subject.",
+  "why": "p. 304: treatise ends with a full stop."
+ },
+ {
+  "passage": "0074",
+  "find": "Israel,” will",
+  "replace": "Israel,* will",
+  "why": "p. 275: the note call after \"Israel,\" is a \"*\", read as a closing double quote."
+ }
+]
