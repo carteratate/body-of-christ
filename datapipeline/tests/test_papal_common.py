@@ -702,3 +702,28 @@ def test_a_page_without_paren_callers_keeps_its_parenthesised_years(built):
 def test_a_caller_between_two_words_leaves_a_space(built):
     text = "\n".join(p.content for p in built["vicesimus-quintus-annus"].passages)
     assert "on the Liturgy and have" in text and "anticipated” the Dogmatic" in text
+
+
+@vendored
+def test_phase_2_pages_build_as_printed(built):
+    # The address that opens an unnumbered page is its preamble; the text keeps its count.
+    assert [p.anchor for p in built["quae-ad-nos"].passages] == ["quae-ad-nos/preamble",
+                                                                 "quae-ad-nos/2"]
+    # A number the page misprints, and one it lost.
+    labels = lambda slug: [p.unit_label for p in built[slug].passages if p.unit_label]
+    assert labels("sacra-propediem")[:3] == ["§1", "§2", "§3"]
+    assert "§10" in labels("ad-extremas")
+    # The address misprinted "T o" is the preamble.
+    assert built["maximam-gravissimamque"].passages[0].content.startswith("To the eminent")
+    # A Latin signature closes the text; the page's source note is not text.
+    last = built["allorche-fummo-chiamati"].passages[-1].content
+    assert last.endswith("\n\nBENEDICTUS PP. XV") and "AAS 7" not in last
+
+
+def test_a_title_with_an_accent_is_its_own_slug():
+    sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
+    import vendor_sources
+    assert vendor_sources._slug("Allorché fummo chiamati") == "allorche-fummo-chiamati"
+    assert papal_common._disambiguate_title("Allorché fummo chiamati",
+                                            "allorche-fummo-chiamati", 1915) \
+        == "Allorché fummo chiamati"

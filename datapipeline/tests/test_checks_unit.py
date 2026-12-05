@@ -730,3 +730,9 @@ def test_a_numbered_closing_date_is_not_required():
     units = [SourceUnit("x.html", "1", "Text.", "body"), SourceUnit("x.html", "2", "Text.", "body"),
              SourceUnit("x.html", "3", "Given at Rome, 1 May 1900.", "body")]
     assert Q.numbered_paragraphs(_papal_doc(1, 2), units).missing == []
+
+
+def test_a_sentence_ends_at_a_closing_quote_after_its_stop():
+    text = 'They asked, "If aught is wanting, instruct us." Then the Constitution was published.'
+    assert C.split_sentences(text) == ['they asked, "if aught is wanting, instruct us."',
+                                       "then the constitution was published."]
