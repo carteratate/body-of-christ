@@ -291,8 +291,9 @@ DOCUMENTS: dict[str, tuple[Doc, ...]] = {
             rejected="The Arians' petitions to Jovian against Athanasius, which the "
                      "emperor rebuffs"),),
     # Letter XLVI, from Sardica: the bishops' subscriptions after Athanasius's letter.
-    "xxv.iii.iv.i": (Doc("p10", "p12", "Bishops at Sardica", "Subscriptions of the Bishops "
-                                                             "at Sardica"),),
+    # The bishops, and two Roman presbyters and a deacon, sign in their own names.
+    "xxv.iii.iv.i": (Doc("p10", "p12", "Signatories at Sardica", "Subscriptions of the "
+                                                                 "Signatories at Sardica"),),
     "xxv.iii.iv.xii": (Doc("p3", "p3", "Anonymous", "From the Life of Pachomius"),),
     "xxv.iii.iv.xiii": (Doc("p2", "p2", "Anonymous", "From the Life of Pachomius"),),
 }
