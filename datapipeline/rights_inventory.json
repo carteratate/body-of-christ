@@ -6445,6 +6445,37 @@
   "planned_for": null
  },
  {
+  "work": "Closing Messages of the Council",
+  "author": "Second Vatican Council",
+  "collection": "councils",
+  "source_path": "councils/vat2-closing-messages-of-the-council.html",
+  "document_id": "2360efd2-a986-5991-a682-e8aa8087ef83",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/paul-vi/en/speeches/1965/documents/hf_p-vi_spe_19651208_epilogo-concilio-padri.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
+ },
+ {
   "work": "Dei Verbum",
   "author": "Second Vatican Council",
   "collection": "councils",
@@ -6564,6 +6595,37 @@
   "checked_by": null,
   "checked_on": null,
   "planned_for": null
+ },
+ {
+  "work": "Joint Catholic–Orthodox Declaration",
+  "author": "Pope Paul VI and Patriarch Athenagoras I",
+  "collection": "councils",
+  "source_path": "councils/vat2-joint-catholic-orthodox-declaration.html",
+  "document_id": "a44c8456-d53b-5aea-b215-4981adcb4c82",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/paul-vi/en/speeches/1965/documents/hf_p-vi_spe_19651207_common-declaration.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
  },
  {
   "work": "Lumen Gentium",

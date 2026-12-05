@@ -6,7 +6,7 @@
   "catechism": "worktree-bridge-cse_01MzvQVhQofyfUudPetZQnd3 7ae3d38",
   "church-fathers": "worktree-bridge-cse_01MzvQViEs9wBfe6rarDy8XB 7e34df7",
   "church-law": "feat/papal-sweep-1 5e66041b",
-  "councils": "feat/papal-sweep-1 5e66041b",
+  "councils": "feat/vat2-closing-texts 08f3a3f1",
   "encyclicals": "feat/papal-sweep-1 5e66041b",
   "medieval": "feat/5.6b-bernard-letters 8d40f3c5",
   "papal-documents": "feat/papal-sweep-1 5e66041b",
@@ -879,6 +879,46 @@
    "covered_chars": 54198,
    "pct": 100.0
   },
+  "councils/vat2-closing-messages-of-the-council-to-artists.html": {
+   "body_chars": 1606,
+   "covered_chars": 1606,
+   "pct": 100.0
+  },
+  "councils/vat2-closing-messages-of-the-council-to-men-of-thought-and-science.html": {
+   "body_chars": 2775,
+   "covered_chars": 2775,
+   "pct": 100.0
+  },
+  "councils/vat2-closing-messages-of-the-council-to-rulers.html": {
+   "body_chars": 2947,
+   "covered_chars": 2947,
+   "pct": 100.0
+  },
+  "councils/vat2-closing-messages-of-the-council-to-the-poor-the-sick-and-the-suffering.html": {
+   "body_chars": 1957,
+   "covered_chars": 1957,
+   "pct": 100.0
+  },
+  "councils/vat2-closing-messages-of-the-council-to-the-workers.html": {
+   "body_chars": 3093,
+   "covered_chars": 3093,
+   "pct": 100.0
+  },
+  "councils/vat2-closing-messages-of-the-council-to-the-young.html": {
+   "body_chars": 2833,
+   "covered_chars": 2833,
+   "pct": 100.0
+  },
+  "councils/vat2-closing-messages-of-the-council-to-women.html": {
+   "body_chars": 2845,
+   "covered_chars": 2845,
+   "pct": 100.0
+  },
+  "councils/vat2-closing-messages-of-the-council.html": {
+   "body_chars": 2171,
+   "covered_chars": 2171,
+   "pct": 100.0
+  },
   "councils/vat2-dei-verbum.html": {
    "body_chars": 28163,
    "covered_chars": 28163,
@@ -907,6 +947,11 @@
   "councils/vat2-inter-mirifica.html": {
    "body_chars": 19345,
    "covered_chars": 19345,
+   "pct": 100.0
+  },
+  "councils/vat2-joint-catholic-orthodox-declaration.html": {
+   "body_chars": 4331,
+   "covered_chars": 4331,
    "pct": 100.0
   },
   "councils/vat2-lumen-gentium.html": {
@@ -2459,6 +2504,13 @@
    "covered_chars": 48031,
    "pct": 100.0
   },
+  "2360efd2-a986-5991-a682-e8aa8087ef83": {
+   "collection": "councils",
+   "source_file": "vat2-closing-messages-of-the-council-to-artists.html",
+   "body_chars": 20227,
+   "covered_chars": 20227,
+   "pct": 100.0
+  },
   "24045146-8f8f-5865-adfb-b93e97780dd6": {
    "collection": "bible",
    "source_file": "eng-web-c_usfm/40-MALeng-web-c.usfm",
@@ -3997,6 +4049,13 @@
    "source_file": "eng-web-c_usfm/07-JOSeng-web-c.usfm",
    "body_chars": 92892,
    "covered_chars": 92892,
+   "pct": 100.0
+  },
+  "a44c8456-d53b-5aea-b215-4981adcb4c82": {
+   "collection": "councils",
+   "source_file": "vat2-joint-catholic-orthodox-declaration.html",
+   "body_chars": 4331,
+   "covered_chars": 4331,
    "pct": 100.0
   },
   "a510ccd1-2127-5472-830a-ed0d9263207f": {

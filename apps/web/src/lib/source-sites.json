@@ -1023,7 +1023,7 @@
     {
      "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
      "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
-     "documents": 143
+     "documents": 145
     }
    ],
    "documents": [
@@ -1213,6 +1213,11 @@
      "collection": "councils"
     },
     {
+     "document_id": "2360efd2-a986-5991-a682-e8aa8087ef83",
+     "title": "Closing Messages of the Council",
+     "collection": "councils"
+    },
+    {
      "document_id": "4451c2f8-e836-58ab-a2eb-495a9cacef89",
      "title": "Dei Verbum",
      "collection": "councils"
@@ -1240,6 +1245,11 @@
     {
      "document_id": "b4285357-dc78-5c8b-98f1-b50fdf6c83e1",
      "title": "Inter Mirifica",
+     "collection": "councils"
+    },
+    {
+     "document_id": "a44c8456-d53b-5aea-b215-4981adcb4c82",
+     "title": "Joint Catholic–Orthodox Declaration",
      "collection": "councils"
     },
     {
