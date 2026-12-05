@@ -10,13 +10,19 @@ the treatise's pages, and the clean-up keeps the notes apart. The note calls the
 keeps (`*`, `†`, `‡`, `§`, and the OCR's readings of them) are taken off here
 (`strip_calls`).
 
-A treatise is its Argument and Prologue, then its books' chapters. Each "CHAPTER N." is
+A treatise in books (the *Ascent*) is its Argument and Prologue, then its books' chapters. Each "CHAPTER N." is
 followed by Lewis's title for it, one paragraph (the work's fixes set it so), unless it opens
 on a stanza (Book II, Chapter I); the title goes into the chapter label, clipped at 140
 characters as the CCEL works' are, and a title the clip cuts also opens the chapter's text as
 its heading (#445's marks), so the reader shows it whole. The chapters must run 1, 2, 3
 within each book. A passage is a chapter, cut at paragraphs where it runs past `MAX_CHARS`. Every
 passage carries the scanned-text label (`ocr.label`).
+
+A stanza commentary (the *Living Flame*) is its Prologue, then "STANZAS." with the poem
+whole, then one chapter per stanza: the first opens at the "EXPLANATION." after the poem
+(Lewis does not print Stanza I again), each later one at its "STANZA N." heading, with the
+stanza's verse as its first paragraph. The stanzas must run 1, 2, 3 to the count the
+treatise names.
 """
 from __future__ import annotations
 
@@ -54,11 +60,14 @@ class Treatise:
     year: int
     books: int
     chapters: tuple[int, ...]   # chapters in each book, from the volume's contents
+    stanzas: int = 0            # a stanza commentary's stanzas (then no books)
 
 
 TREATISES = (
     Treatise("lewis-ascent-of-mount-carmel", "completeworksofs01johnuoft",
              "ascent-of-mount-carmel", "The Ascent of Mount Carmel", 1585, 3, (15, 32, 44)),
+    Treatise("lewis-living-flame-of-love", "completeworksofs02johnuoft",
+             "living-flame-of-love", "The Living Flame of Love", 1585, 0, (), stanzas=4),
 )
 
 _ROMAN = {"I": 1, "V": 5, "X": 10, "L": 50}
@@ -84,9 +93,10 @@ _CAPITALS = re.compile(r"^[^a-z]{12,}$")
 
 # The note calls: the marks themselves (the OCR reads a dagger as "{", "|" or "¢" too), a
 # dagger read as a lone "t" or "f" after a sentence's or a quotation's end ("disciple’ f
-# of Christ", "fatness.’f"), and a figure read for one ("defiled with it.’1 He").
-_CALL_MARKS = re.compile(r"\s?[*†‡§¶‖|{}¢®©+]+")
-_READ_CALL = re.compile(r"(?<=[.,;:!?’”'])\s?[tf](?=\s|$)")
+# of Christ", "fatness.’f", "His power,t—then"), and a figure read for one ("defiled with
+# it.’1 He"). Lewis's own section mark before a number ("iii. § 1.") is text and stays.
+_CALL_MARKS = re.compile(r"\s?(?:§(?!\s?\d)|[*†‡¶‖|{}¢®©+])+")
+_READ_CALL = re.compile(r"(?<=[.,;:!?’”'])\s?[tf](?=\s|$|—)")
 _FIGURE_CALL = re.compile(r"(?<=[.,;:!?][’”])\d(?=\s[A-Z])")
 
 
@@ -112,8 +122,57 @@ class _Chapter:
     pages: list[str] = field(default_factory=list)
 
 
+_STANZA_HEAD = re.compile(r"^STANZA ([IVXL]+)\.$")
+# The title over the treatise ("LIVING FLAME OF LOVE."), the stanzas' numerals and each
+# stanza's "EXPLANATION." heading: headings, never text.
+_STANZA_DROPPED = re.compile(r"^([A-Z ]+ OF [A-Z ]+\.|[IVXL]+|EXPLANATION\.)$")
+
+
+def stanza_chapters(treatise: Treatise, passages: list[dict]) -> list[_Chapter]:
+    """A stanza commentary's chapters, in order: Prologue, the stanzas, then one per stanza."""
+    out: list[_Chapter] = []
+    for p in passages:
+        for k, para in enumerate(q.strip() for q in p["text"].split("\n\n") if q.strip()):
+            if k == 0 and p.get("continues"):
+                if not out or not out[-1].paragraphs:
+                    raise ValueError(f"{treatise.work}: {p['id']} continues no paragraph")
+                out[-1].paragraphs[-1] += " " + para
+                for pg in p["pages"]:     # the paragraph runs onto this passage's pages
+                    if pg and pg not in out[-1].pages:
+                        out[-1].pages.append(pg)
+                continue
+            done = sum(1 for c in out if c.key.startswith("stanza-"))
+            if para == "PROLOGUE." and not out:
+                out.append(_Chapter("prologue", "Prologue"))
+            elif para == "STANZAS." and [c.key for c in out] == ["prologue"]:
+                out.append(_Chapter("stanzas", "The Stanzas"))
+            elif para == "EXPLANATION." and out and out[-1].key == "stanzas":
+                out.append(_Chapter("stanza-1", "Stanza I"))
+            elif m := _STANZA_HEAD.match(para):
+                if not done or roman(m.group(1)) != done + 1:
+                    raise ValueError(f"{treatise.work}: {para!r} after stanza {done}")
+                out.append(_Chapter(f"stanza-{done + 1}", f"Stanza {m.group(1)}"))
+            elif _STANZA_DROPPED.match(para) or para.upper() == para and not out:
+                continue
+            else:
+                if not out:
+                    raise ValueError(f"{treatise.work}: text outside a chapter in {p['id']}: {para[:60]!r}")
+                out[-1].paragraphs.append(para)
+            if out:
+                for pg in p["pages"]:
+                    if pg and pg not in out[-1].pages:
+                        out[-1].pages.append(pg)
+    if (n := sum(1 for c in out if c.key.startswith("stanza-"))) != treatise.stanzas:
+        raise ValueError(f"{treatise.work}: {n} stanzas, the treatise has {treatise.stanzas}")
+    if empty := [c.key for c in out if not c.paragraphs]:
+        raise ValueError(f"{treatise.work}: chapters with no text: {empty}")
+    return out
+
+
 def chapters(treatise: Treatise, passages: list[dict]) -> list[_Chapter]:
     """The treatise's chapters, in order, read off the frozen passages' paragraphs."""
+    if treatise.stanzas:
+        return stanza_chapters(treatise, passages)
     out: list[_Chapter] = []
     book = 0
     title_next = False
