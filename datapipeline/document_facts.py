@@ -194,6 +194,18 @@ FATHERS_DATES = {
     # NPNF1-12: both series at Antioch, the exact date not to be fixed.
     _CF + "npnf112/iv": (381, "between 381 and 398", "II (Spanish), John Chrysostom, p. 495"),
     _CF + "npnf112/v": (381, "between 381 and 398", "II (Spanish), John Chrysostom, p. 495"),
+    # NPNF1-13: Galatians, Ephesians and the Pastorals at Antioch; Philippians, Colossians
+    # (399, after Eutropius's fall) and Thessalonians at Constantinople.
+    _CF + "npnf113/iii.iii": (381, "between 381 and 398", "II (Spanish), John Chrysostom, p. 496"),
+    _CF + "npnf113/iii.iv": (381, "between 381 and 398", "II (Spanish), John Chrysostom, p. 497"),
+    _CF + "npnf113/iv.iii": (398, "between 398 and 404", "II (Spanish), John Chrysostom, p. 497"),
+    _CF + "npnf113/iv.iv": (399, "399", "II (Spanish), John Chrysostom, p. 498"),
+    _CF + "npnf113/iv.v": (398, "between 398 and 404", "II (Spanish), John Chrysostom, p. 499"),
+    _CF + "npnf113/iv.vi": (398, "between 398 and 404", "II (Spanish), John Chrysostom, p. 499"),
+    _CF + "npnf113/v.iii": (381, "between 381 and 398", "II (Spanish), John Chrysostom, p. 500"),
+    _CF + "npnf113/v.iv": (381, "between 381 and 398", "II (Spanish), John Chrysostom, p. 500"),
+    _CF + "npnf113/v.v": (381, "between 381 and 398", "II (Spanish), John Chrysostom, p. 500"),
+    _CF + "npnf113/v.vi": (381, "between 381 and 398", "II (Spanish), John Chrysostom, p. 500"),
 }
 # Works inside a container, by (work_id, work_key), as FATHERS_DATES.
 FATHERS_WORK_DATES = {
@@ -249,7 +261,8 @@ FATHERS_GENRES = {
     **{_CF + k: "treatise" for k in _TREATISE},
     **{_CF + k: "commentary" for k in ("third-fourth-century/vi.ii", "third-century-3/iv.iv",
                                        "npnf110/iii", "npnf111/vi", "npnf111/vii",
-                                       "npnf112/iv", "npnf112/v")},
+                                       "npnf112/iv", "npnf112/v",
+                                       *(f"npnf113/{d}" for d in ('iii.iii', 'iii.iv', 'iv.iii', 'iv.iv', 'iv.v', 'iv.vi', 'v.iii', 'v.iv', 'v.v', 'v.vi')))},
     **{_CF + k: "sermon" for k in ("on-the-holy-trinity/iv.vii", "third-century-3/xi.ix",
                                    "third-century-3/xi.x", "npnf208/viii", "npnf207/ii",
                                    "npnf207/iii", "npnf210/iv.iii", "npnf212/ii.v",
@@ -346,6 +359,17 @@ TRANSLATION_BY_KEY = {
     "church-fathers/npnf112.xml#iv": ("H. K. Cornish and J. Medley, revised by Talbot W. "
                                       "Chambers (1889)"),
     "church-fathers/npnf112.xml#v": "J. Ashworth, revised by Talbot W. Chambers (1889)",
+    # NPNF1-13 (5.6a): the Oxford translations (each part's title page and preface).
+    "church-fathers/npnf113.xml#iii.iii": "Oxford translation, revised by Gross Alexander (1889)",
+    "church-fathers/npnf113.xml#iii.iv": "W. J. Copeland, revised by Gross Alexander (1889)",
+    "church-fathers/npnf113.xml#iv.iii": "W. C. Cotton, revised by John A. Broadus (1889)",
+    "church-fathers/npnf113.xml#iv.iv": "J. Ashworth, revised by John A. Broadus (1889)",
+    "church-fathers/npnf113.xml#iv.v": "James Tweed, revised by John A. Broadus (1889)",
+    "church-fathers/npnf113.xml#iv.vi": "James Tweed, revised by John A. Broadus (1889)",
+    "church-fathers/npnf113.xml#v.iii": "James Tweed, edited by Philip Schaff (1889)",
+    "church-fathers/npnf113.xml#v.iv": "James Tweed, edited by Philip Schaff (1889)",
+    "church-fathers/npnf113.xml#v.v": "James Tweed, edited by Philip Schaff (1889)",
+    "church-fathers/npnf113.xml#v.vi": "James Tweed, edited by Philip Schaff (1889)",
     # NPNF1-09 (5.6a): Stephens's, with two friends', and the Statues in the Oxford
     # translation he revised (Schaff's preface; each work's title page).
     **{f"church-fathers/npnf109.xml#{k}": _STEPHENS

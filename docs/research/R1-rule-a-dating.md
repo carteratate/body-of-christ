@@ -466,6 +466,12 @@ Quasten's list of spurious writings (p. 523) reports Holl's proof that *In paral
 
 **Rule A.** Bernard (Doctor, 1830) passes by limit 2. The one letter Eales prints by another writer, Letter XXXIV, is Hildebert of Lavardin's to Bernard: bishop of Le Mans from 1096 and archbishop of Tours from 1125 until his death in 1133, who defended the Church's rights against Louis VI ([Catholic Encyclopedia, "Hildebert of Lavardin"](https://www.newadvent.org/cathen/07350b.htm)). His hesitation to acknowledge Innocent II, which Letter XXXVI answers, was not a schism: no Church act names him. It stays, credited to him as its work's author.
 
+## Addendum (5.6a, 4 Dec 2026): Chrysostom (NPNF1-13)
+
+**Rule A.** Chrysostom's commentary and homilies alone; limit 2 passes them.
+
+**Rule H.** Quasten (Spanish II, pp. 496 to 500): the commentary on Galatians, once a series of homilies, at Antioch after those on Corinthians (p. 496); the twenty-four on Ephesians at Antioch (p. 497); the fifteen on Philippians from the Constantinople years, against Baur's Antioch (p. 497); the twelve on Colossians at Constantinople in 399, just after Eutropius's fall (p. 498); the eleven on First and five on Second Thessalonians at Constantinople (p. 499); the eighteen on First and ten on Second Timothy, six on Titus and three on Philemon at Antioch (p. 500). None is doubted. Genuine.
+
 ## Files
 
 - `datapipeline/registry/rule_a_R1.json`: 216 entries, as described above, and 16 more for Cyprian's correspondents since 3.1 (232).

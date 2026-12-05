@@ -391,6 +391,10 @@ for _div in ("vi", "vii"):
 for _div in ("iv", "v"):
     DOCUMENTS[f"church-fathers/npnf112/{_div}"] = {
         "certainty": "genuine", "basis": f"{R1}, 5.6a addendum (Chrysostom, NPNF1-12)"}
+# NPNF1-13: the commentary on Galatians and the homilies on Ephesians to Philemon, undoubted.
+for _div in ('iii.iii', 'iii.iv', 'iv.iii', 'iv.iv', 'iv.v', 'iv.vi', 'v.iii', 'v.iv', 'v.v', 'v.vi'):
+    DOCUMENTS[f"church-fathers/npnf113/{_div}"] = {
+        "certainty": "genuine", "basis": f"{R1}, 5.6a addendum (Chrysostom, NPNF1-13)"}
 
 # ---------------------------------------------------------- 5.6a: Leo and Gregory the Great
 
