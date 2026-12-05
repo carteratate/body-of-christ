@@ -527,6 +527,12 @@ Webb translated from Gerberon's edition as Migne reprints it (PL 158; his introd
 
 **Rule A.** Anselm (Doctor, 1720) passes by limit 2. Gaunilo, a Benedictine monk of Marmoutier near Tours in the eleventh century, wrote *Pro insipiente* against the Proslogion ([Britannica, "Gaunilo"](https://www.britannica.com/biography/Gaunilo)); no source read records a condemnation, excommunication or schism. He stays, under his own name.
 
+## Addendum (5.6b, 4 Dec 2026): Henry Suso, the Little Book of Eternal Wisdom and the Life
+
+**Rule H.** Both works are Suso's. The *Little Book of Eternal Wisdom* (*Büchlein der ewigen Weisheit*, about 1328–30) is his own; the 1910 volume sets before it Walter Hilton's "Parable of the Pilgrim" from the *Scale of Perfection* in Augustine Baker's abridgement, credited to Hilton as its own work, and its foreword is C. H. McKenna's and its translator's note anonymous (both left out). The *Life* (the *Vita*, the first book of the *Exemplar*, which Suso put together about 1361–62, a few years before his death in 1366) is written in the third person about "the Servitor"; it rests partly on notes his spiritual daughter Elsbeth Stagel, a Dominican nun of Töss, took of his conversations, which he says he found and revised. How much of the text is hers is disputed; the book itself and the critical tradition present it as Suso's redaction, so it is credited to him, with the dispute in the document's note (Catholic Encyclopedia, "Blessed Henry Suso"; the research for this PR, 4 Dec 2026).
+
+**Rule A.** Suso was suspected in his lifetime for defending Meister Eckhart, and lost his lectorship after the Dominican chapter of 1330, but no Church act condemned either work, and neither was on the Index. Gregory XVI confirmed his cult in 1831. Hilton is already in the corpus (his *Scale* and *Treatise*). Nothing applies.
+
 ## Files
 
 - `datapipeline/registry/rule_a_R1.json`: 216 entries, as described above, and 16 more for Cyprian's correspondents since 3.1 (232).

@@ -56,7 +56,8 @@ def _labels(doc) -> list[str]:
 
 def test_the_documents_under_the_collection_key():
     docs = _built()
-    assert sorted(docs) == ["Abandonment, or Absolute Surrender to Divine Providence",
+    assert sorted(docs) == ["A Little Book of Eternal Wisdom",
+                            "Abandonment, or Absolute Surrender to Divine Providence",
                             "An Essay in Aid of a Grammar of Assent",
                             "An Essay on the Development of Christian Doctrine",
                             "Apologia pro Vita Sua",
@@ -77,6 +78,7 @@ def test_the_documents_under_the_collection_key():
                             "The Glories of Mary",
                             "The Idea of a University",
                             "The Interior Castle",
+                            "The Life of Blessed Henry Suso by Himself",
                             "The Life of St. Teresa of Jesus",
                             "The Practice of the Presence of God",
                             "The Scale (or Ladder) of Perfection",
@@ -91,7 +93,8 @@ def test_the_documents_under_the_collection_key():
                             "Alphonsus Liguori", "Brother Lawrence", "John Henry Newman",
                             "Anonymous", "Walter Hilton", "Blaise Pascal", "G. K. Chesterton",
                             "Thomas Aquinas (compiler)", "Jean-Pierre de Caussade",
-                            "Catherine of Siena", "Bernard of Clairvaux", "Anselm")
+                            "Catherine of Siena", "Bernard of Clairvaux", "Anselm",
+                            "Henry Suso")
         # The source key is the file's path under sources/.
         assert "../" + d.metadata["source_key"] == d.metadata["source_file"]
     assert (_castle().year, _life().year) == (1577, 1565)
@@ -1498,3 +1501,80 @@ def test_devotions_keep_webbs_scripture_references_as_footnotes():
     # Webb's forms: the Vulgate's "Jerem." and a reference after "Cp.".
     assert {"Jerem. iii. 1.", "Cp. 1 Cor. ix. 7.", "Cp. Prov. xx. 9."} <= notes
 
+# --------------------------------------------------------------------------- Suso
+
+def _wisdom():
+    return _built()["A Little Book of Eternal Wisdom"]
+
+
+def _suso_life():
+    return _built()["The Life of Blessed Henry Suso by Himself"]
+
+
+def test_wisdom_is_hiltons_parable_the_preface_and_three_parts():
+    doc = _wisdom()
+    assert (doc.author, doc.year) == ("Henry Suso", 1328)
+    assert doc.translation == T.ANONYMOUS_1910
+    labels = _labels(doc)
+    assert labels[:3] == ["The Parable of the Pilgrim", "Blessed Henry Suso’s Preface to His Book",
+                          "Part I · Chapter I. How Some Persons Are Unconsciously Attracted by God"]
+    assert labels[-1] == "Part III · On Saturday, or At Compline"
+    works = [(w.work_key, w.title, w.author) for w in doc.works]
+    assert works == [("ii.ii", "The Parable of the Pilgrim", "Walter Hilton"),
+                     ("ii.iv", "Preface", "Henry Suso"), ("iv", "Part I", "Henry Suso"),
+                     ("v", "Part II", "Henry Suso"),
+                     ("vi", "Part III. One Hundred Meditations and Prayers", "Henry Suso")]
+    # The preface's closing rubric runs into the book's title: both lead Part I.
+    first = next(p for p in doc.passages if p.chapter_key == "iv.i")
+    assert _heads(first)[:3] == [("Here ends the Preface, and follows", 2, False),
+                                 ("LITTLE BOOK OF ETERNAL WISDOM", 1, False),
+                                 ("PART THE FIRST.", 1, False)]
+    text = _text(doc)
+    # McKenna's foreword, the translator's note and the title page are not Suso's.
+    assert "PUBLISHERS TO THE HOLY SEE" not in text
+    assert sum(p.metadata.get("editor_note_count", 0) for p in doc.passages) == 14
+    # Its nine Scripture notes stay as footnotes, four as the edition meant them.
+    notes = [f["text"] for p in doc.passages for f in p.metadata.get("footnotes") or []]
+    assert len(notes) == 9
+    assert {"Wisd. viii. 2.", "Jer. xxix. 11.", "Psalm cxlv. 2.", "Psalm xxxii. 1."} <= set(notes)
+
+
+def test_suso_life_chapters_and_the_chapter_printed_inside_another():
+    doc = _suso_life()
+    assert (doc.author, doc.year, doc.translation) == ("Henry Suso", 1362, T.KNOX_1865)
+    labels = _labels(doc)
+    assert labels[:2] == ["Prologue", "Chapter I. Introductory"]
+    assert len(labels) == 58          # the Prologue and 57 chapters
+    # Chapter LIII is printed inside LII's div; it is a chapter of its own.
+    assert "Chapter LIII. Maxims, Conformable to Right Reason, for the Guidance of an " \
+        "Exterior Man Into His Interior" in labels
+    eagle = next(p for p in doc.passages if p.chapter_key == "iii.l")
+    assert [h[1] for h in _heads(eagle)] == [1, 1, None]     # a Scripture epigraph
+    text = _text(doc)
+    assert "THE END." not in text and "ROBSON AND SON" not in text   # the printer's lines
+    assert "etc. *" not in text                       # an asterisk that calls no note
+    assert sum(p.metadata.get("editor_note_count", 0) for p in doc.passages) == 12
+    # Knox's note on the Latin of John i. 3-4 keeps its reference as a footnote.
+    notes = [f["text"] for p in doc.passages for f in p.metadata.get("footnotes") or []]
+    assert notes == ["John i. 3, 4."]
+
+
+def test_wisdom_parable_is_dated_and_credited_as_hiltons_english():
+    import json
+
+    import card_notes
+    works = json.load(open(os.path.join(os.path.dirname(__file__), "..", "registry",
+                                        "works.json"), encoding="utf-8"))
+    entry = next(e for e in works if e["document_id"] == _wisdom().id)
+    parable = next(w for w in entry["works"] if w["work_key"] == "ii.ii")
+    assert (parable["author"], parable["year"], parable["date_display"]) == \
+        ("Walter Hilton", 1390, "c. 1390")
+    # Its record line names Baker's abridgement, not the book's translation, through the
+    # publish's own path (where the document carries its published key, `theologians`).
+    import dataclasses
+    import publication
+    (done,), _ = publication.prepare([dataclasses.replace(_wisdom(), collection="theologians")])
+    lines = {p.anchor: (p.metadata or {}).get("translator") for p in done.passages}
+    assert {a for a, t in lines.items() if t} == {
+        "ii.ii", "ii.ii/from-p4", "ii.ii/from-p10", "ii.ii/from-p15"}
+    assert lines["ii.ii"] == card_notes.BAKER_ABRIDGEMENT

@@ -87,6 +87,14 @@ WEBB_1903 = "Clement C. J. Webb (1903)"
 DEVOTIONS_NOTE = ("Webb's selection without the Proslogion, which TheoCorpus gives in "
                   "Sidney Norton Deane's translation; two of its meditations and two of its "
                   "prayers are not Anselm's.")
+KNOX_1865 = "Thomas Francis Knox (1865)"
+ANONYMOUS_1910 = "Anonymous translation (Burns Oates & Washbourne, about 1910)"
+SUSO_LIFE_NOTE = ("Written in the third person about \"the Servitor\" and finished by its "
+                  "subject late in life, partly from notes the Dominican nun Elsbeth Stagel "
+                  "took of his conversations; how much is hers is disputed.")
+WISDOM_NOTE = ("Translated from Cardinal Diepenbrock's German, with Walter Hilton's \"Parable "
+               "of the Pilgrim\", from the Scale of Perfection in Augustine Baker's "
+               "abridgement, set before it.")
 LIFE_NOTE = ("Teresa's chapter headings, left out of the original translation, follow "
              "Benedict Zimmerman's 1904 edition.")
 
@@ -420,6 +428,8 @@ TEXT_FIXES = {("desales-devout_life.xml", "iii.xvii-p2"): (("upon to you", "open
               # Meditation I § III's title; the file's own div title for it reads "so
               # long as we have Him within us".
               ("anselm-devotions.xml", "iii.iii.iii-p1"): (("so long as e we", "so long as we"),),
+              # The Life's chapter XLI: an asterisk after "etc." that calls no note.
+              ("suso-susolife.xml", "iii.xli-p4"): ((", etc. *", ", etc."),),
               # Letter V to Céline is dated 12 March 1889 (Carmel of Lisieux, LT 85); the
               # file prints 1899, two years after her death.
               ("therese-autobio.xml", "xxii.v-p1"): (("March 12, 1899.", "March 12, 1889."),),
@@ -2426,6 +2436,126 @@ def _devotions_chapters(root):
         for k, piece in enumerate(pieces):
             out.append(_devotions_piece(piece, book, lead if k == 0 else ()))
     return out
+# --------------------------------------------------------------------------- Suso
+
+# Henry Suso's Little Book of Eternal Wisdom (Burns Oates & Washbourne, imprimatur 1910;
+# anonymous, from Diepenbrock's German) and his Life by Himself (Knox, 1865, from
+# Diepenbrock's edition). Each chapter's heading lines (`<h2>`, `<h3>`: "CHAPTER I.", its
+# title) lead it, marked level 1, the title repeating the label; a part's or book's lines
+# lead its first chapter. The Little Book's pieces are works (D6): Walter Hilton's
+# "Parable of the Pilgrim" (in Augustine Baker's abridgement), which the volume sets
+# before the book, credited to him; Suso's preface and the book's three parts, the third
+# the Hundred Meditations. Left out: the title pages, C. H. McKenna's foreword, the
+# translator's note and preface, the contents, the notes (rule G) and CCEL's indexes.
+# The Life's chapter LIII stands inside chapter LII's div; it is cut out at its heading.
+# R1 addendum (4 Dec 2026): Suso's authorship, Stagel's disputed share and rule A.
+_SUSO_CHAPTER = re.compile(r"^CHAPTER ([IVXL]+)\.?\s*(.*)$")
+
+
+def _suso_heads(div) -> list[str]:
+    """The heading lines over a div's text (none after it)."""
+    heads = []
+    for el in div:
+        if el.tag in _HEAD_TAGS and _text(el):
+            heads.append(_text(el))
+        elif el.tag != "pb" and (_text(el) or len(el)):
+            break
+    return heads
+
+
+def _suso_label(heads: list[str]) -> str:
+    """"Chapter I. How Some Persons …" from the chapter's lines, or its one line."""
+    m = _SUSO_CHAPTER.match(heads[0]) if heads else None
+    # The number and title on two lines, or on one ("CHAPTER VIII. AN EXPLANATION …").
+    named = m and (m.group(2) or len(heads) > 1)
+    title = _title(m.group(2) or heads[1] if named else heads[0]).rstrip(".")
+    # Title case lowers a leading minor word and the word after a dash ("on the …").
+    title = re.sub(r"(^|\.—|“)(\w)", lambda x: x.group(1) + x.group(2).upper(), title)
+    return _clip(f"Chapter {m.group(1)}. {title}" if named else title)
+
+
+def _suso_plan(book, div, lead=(), work_key=None):
+    heads = _suso_heads(div)
+    label = _suso_label(heads)
+    # The title line repeats the label; a Scripture line set under it ("As the eagle …")
+    # is an epigraph.
+    own = tuple((h, None) if h[:1] in "\"“" else
+                (h, 1, headings.normalized(label).endswith(headings.normalized(h)))
+                for h in heads)
+    return (book, div, ChapterPlan(label=label, lead=tuple(lead) + own,
+                                   work_key=work_key))
+
+
+# Scripture notes as the editions meant them, by note id (what the note prints, the
+# reference it stands for). The Little Book's: a verse whose book the sentence names
+# ("the Book of Wisdom", "viii.2"), the Vulgate's "Jeremias", a misprinted psalm ("Praise
+# the Lord, O my soul, in my life I will praise the Lord" is Ps. cxlv. 2, the Vulgate's
+# verse 1 being its title, printed "cxiv. i.") and a verse printed as a Roman "i.". The Life's: Knox's note on the Latin
+# reading of John i. 3–4, whose reference follows the Latin it explains.
+_SUSO_NOTE_FIXES = {"suso-wisdom.xml": {"iv.i-p1.1": ("viii.2", "Wisd. viii. 2"),
+                                        "iv.xvi-p1.1": ("Jeremias xxix. 11", "Jer. xxix. 11"),
+                                        "v.v-p1.1": ("Psalm cxiv. i.", "Psalm cxlv. 2."),
+                                        "v.v-p6.1": ("Psalm xxxii. i.", "Psalm xxxii. 1.")},
+                    "suso-susolife.xml": {"iii.lv-p3.1": ("(Joan. i. 3, 4)", "John i. 3, 4.")}}
+
+
+def _suso_notes(root, file):
+    """A fixed note keeps only its reference; the rest of it goes, as rule G's do."""
+    for note in root.iter("note"):
+        if fix := _SUSO_NOTE_FIXES[file].get(note.get("id")):
+            paras = [e for e in note if e.tag == "p"]
+            if not paras or fix[0] not in _text(paras[0]):
+                raise ValueError(f"{file}: note {note.get('id')} has no {fix[0]!r}")
+            for para in paras[1:]:
+                note.remove(para)
+            for child in list(paras[0]):
+                paras[0].remove(child)
+            paras[0].text = fix[1]
+
+
+def _wisdom_chapters(root):
+    _suso_notes(root, "suso-wisdom.xml")
+    # The preface ends on a rubric ("Here ends the Preface, and follows") that runs into
+    # the book's title, its own div: both lead the first part.
+    preface = _div(root, "ii.iv")
+    rubric = next(p for p in preface if p.get("id") == "ii.iv-p8")
+    preface.remove(rubric)
+    out = [_suso_plan(None, _div(root, "ii.ii"), work_key="ii.ii"),
+           _suso_plan(None, preface, work_key="ii.iv")]
+    title = [(_text(rubric), 2)] + [(h, 1) for h in _suso_heads(_div(root, "iii"))]
+    for key, book in (("iv", "Part I"), ("v", "Part II"), ("vi", "Part III")):
+        part = _div(root, key)
+        lead = (title if key == "iv" else []) + [(h, 1) for h in _suso_heads(part)]
+        # The third part's two title lines printed as paragraphs ("ONE HUNDRED
+        # MEDITATIONS AND PRAYERS," "COMPRISED IN FEW WORDS.").
+        lead += [(_text(p), 2) for p in part if p.tag == "p" and _text(p)]
+        for k, chapter in enumerate(_div2s(part)):
+            out.append(_suso_plan(book, chapter, lead if k == 0 else (), work_key=key))
+    return out
+
+
+def _susolife_chapters(root):
+    _suso_notes(root, "suso-susolife.xml")
+    out = [_suso_plan(None, _div(root, "ii.iii"))]
+    life = _div(root, "iii")
+    lead = [(h, 1) for h in _suso_heads(life)]
+    for k, chapter in enumerate(_div2s(life)):
+        # A second chapter printed inside this one's div (LIII inside LII): its heading
+        # lines and what follows go to a div of their own.
+        starts = [i for i, el in enumerate(chapter) if el.tag in _HEAD_TAGS
+                  and _SUSO_CHAPTER.match(_text(el))][1:]
+        if starts:
+            second = Element("div2", {"id": chapter.get("id") + "-b"})
+            for el in list(chapter)[starts[0]:]:
+                chapter.remove(el)
+                second.append(el)
+            out.append(_suso_plan(None, chapter, lead if k == 0 else ()))
+            out.append(_suso_plan(None, second))
+            continue
+        out.append(_suso_plan(None, chapter, lead if k == 0 else ()))
+    return out
+
+
 
 WORKS: tuple[ThmlWork, ...] = (
     ThmlWork(file="teresa-castle2.xml", url="https://ccel.org/ccel/t/teresa/castle2.xml",
@@ -2473,6 +2603,14 @@ WORKS: tuple[ThmlWork, ...] = (
              title="Some Letters of Saint Bernard", author="Bernard of Clairvaux", year=1153,
              translation=EALES_1904, chapters=_bernard_chapters, genre="letter",
              title_classes=frozenset({_BERNARD_ADDRESS_CLASS})),
+    ThmlWork(file="suso-wisdom.xml", url="https://ccel.org/ccel/s/suso/wisdom.xml",
+             title="A Little Book of Eternal Wisdom", author="Henry Suso", year=1328,
+             translation=ANONYMOUS_1910, chapters=_wisdom_chapters, genre="other",
+             notes=WISDOM_NOTE),
+    ThmlWork(file="suso-susolife.xml", url="https://ccel.org/ccel/s/suso/susolife.xml",
+             title="The Life of Blessed Henry Suso by Himself", author="Henry Suso",
+             year=1362, translation=KNOX_1865, chapters=_susolife_chapters, genre="other",
+             notes=SUSO_LIFE_NOTE),
     ThmlWork(file="pg72411.txt", url="https://www.gutenberg.org/cache/epub/72411/pg72411.txt",
              title="The Glories of Mary", author="Alphonsus Liguori", year=1750,
              translation=ANONYMOUS_1852, chapters=_glories_chapters, genre="treatise",
@@ -2586,13 +2724,18 @@ def _works(chapters, work: ThmlWork) -> list[Work] | None:
 
 
 # Works by another writer inside a document, by (file, work key): Hildebert of Lavardin's
-# letter to Bernard (Letter XXXIV; R1 addendum, 3 Dec 2026), and the four pieces of the
-# Devotions Schmitt's critical edition does not admit as Anselm's.
+# letter to Bernard (Letter XXXIV; R1 addendum, 3 Dec 2026), Hilton's Parable before Suso's
+# Little Book, and the four pieces of the Devotions Schmitt's critical edition does not
+# admit as Anselm's.
 _WORK_AUTHORS = {("bernard-letters.xml", "xxxvii"): "Hildebert of Lavardin",
+                 ("suso-wisdom.xml", "ii.ii"): "Walter Hilton",
                  **{("anselm-devotions.xml", key): "Pseudo-Anselm" for key in _DEVOTIONS_PSEUDO}}
 # A work's title where its first chapter's label is not it (a work in sections, or a
-# label clipped).
-_WORK_TITLES = {("anselm-devotions.xml", "iii.iii"):
+# label clipped; the Little Book's preface and parts).
+_WORK_TITLES = {("suso-wisdom.xml", "ii.iv"): "Preface",
+                ("suso-wisdom.xml", "iv"): "Part I", ("suso-wisdom.xml", "v"): "Part II",
+                ("suso-wisdom.xml", "vi"): "Part III. One Hundred Meditations and Prayers",
+                ("anselm-devotions.xml", "iii.iii"):
                 "Meditation I. Concerning the Dignity and the Misery of Human Nature",
                 # Meditation III's label is clipped; its work keeps the title whole.
                 ("anselm-devotions.xml", "iii.v"):

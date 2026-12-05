@@ -1559,6 +1559,16 @@
    "covered_chars": 128200,
    "pct": 100.0
   },
+  "medieval/../theologians/suso-susolife.xml": {
+   "body_chars": 362944,
+   "covered_chars": 362944,
+   "pct": 100.0
+  },
+  "medieval/../theologians/suso-wisdom.xml": {
+   "body_chars": 233528,
+   "covered_chars": 233528,
+   "pct": 100.0
+  },
   "medieval/../theologians/teresa-castle2.xml": {
    "body_chars": 337397,
    "covered_chars": 337397,
@@ -2335,6 +2345,13 @@
    "source_file": "incarnationis-mysterium.html",
    "body_chars": 42253,
    "covered_chars": 42253,
+   "pct": 100.0
+  },
+  "0a111134-2ea8-5605-b8fd-d5e2aa6e4773": {
+   "collection": "medieval",
+   "source_file": "../theologians/suso-susolife.xml",
+   "body_chars": 362944,
+   "covered_chars": 362944,
    "pct": 100.0
   },
   "0b544b87-6236-54dd-8fbc-63d700cfc5fb": {
@@ -3364,6 +3381,13 @@
    "source_file": "christifideles-laici.html",
    "body_chars": 237780,
    "covered_chars": 237780,
+   "pct": 100.0
+  },
+  "503351b0-1367-51e9-b67d-b0f0a9b7f5e7": {
+   "collection": "medieval",
+   "source_file": "../theologians/suso-wisdom.xml",
+   "body_chars": 233528,
+   "covered_chars": 233528,
    "pct": 100.0
   },
   "506ebe31-239c-509c-ba5e-b6c822d002df": {

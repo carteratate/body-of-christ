@@ -340,6 +340,10 @@ WORK_DATES = {
     # take Bernard's year.
     ("medieval/theologians-bernard-letters", "xxxvii"): (
         1130, "c. 1130", "Eales (1904), Letter XXXIV's heading: \"circa A.D. 1130\""),
+    # 5.6b: Hilton's "Parable of the Pilgrim", set before Suso's Little Book, is from his
+    # Scale of Perfection, which the corpus dates 1390 (`ingest.theologians.WORKS`).
+    ("medieval/theologians-suso-wisdom", "ii.ii"): (1390, "c. 1390",
+                                                    "the Scale's date, R1 addendum (5.6b)"),
 }
 
 

@@ -250,6 +250,21 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
         overview("A selection without the Proslogion, which TheoCorpus gives in Deane's "
                  "translation; two of the meditations and two of the prayers are by another "
                  "hand."),),
+    # 5.6b's Little Book of Eternal Wisdom (`ingest.theologians.WISDOM_NOTE`), whose card
+    # names Hilton as the Parable's author.
+    "Translated from Cardinal Diepenbrock's German, with Walter Hilton's \"Parable of the "
+    "Pilgrim\", from the Scale of Perfection in Augustine Baker's abridgement, set before "
+    "it.": (
+        overview("Translated from Cardinal Diepenbrock's German, with the Parable of the "
+                 "Pilgrim, from the Scale of Perfection in Augustine Baker's abridgement, set "
+                 "before it."),),
+    # 5.6b's Life of Blessed Henry Suso (`ingest.theologians.SUSO_LIFE_NOTE`).
+    "Written in the third person about \"the Servitor\" and finished by its subject late in "
+    "life, partly from notes the Dominican nun Elsbeth Stagel took of his conversations; how "
+    "much is hers is disputed.": (
+        overview("Written in the third person about \"the Servitor\" and finished by its "
+                 "subject late in life, partly from notes the Dominican nun Elsbeth Stagel "
+                 "took of his conversations; how much is hers is disputed."),),
     # 5.6b's Abandonment (`ingest.theologians.ABANDONMENT_NOTE`).
     "In Henri Ramière's revised edition, which arranged the treatise into books and "
     "chapters and gave them their titles.": (
@@ -472,7 +487,7 @@ SCAN_TRANSLATORS = {
     # Stromata III, which ANF left in Latin (#399).
     "alexandrianchris012826mbp": "Translated by Henry Chadwick (1954)",
 }
-TRANSLATOR_COLLECTIONS = ("councils", "church-fathers")
+TRANSLATOR_COLLECTIONS = ("councils", "church-fathers", "theologians")
 # Passages NPNF2-08 gives wholly or partly in Newman's translation (The Church of the
 # Fathers, 1840), as its notes say, by (document ID, passage anchor): each names both
 # translators (rule 3). 5.6a, Basil's Letters 2 (to paragraph 18, where "his translation
@@ -494,6 +509,12 @@ PASSAGE_TRANSLATORS.update({
     ("ffd7d4c3-305f-5935-992b-b88a0d379435", anchor): ATKINSON
     for anchor in ("xxv.iii.iv.vii", "xxv.iii.iv.vii/from-p15", "xxv.iii.iv.ix",
                    "xxv.iii.iv.ix/from-p7", "xxv.iii.iv.ix/from-p12")})
+# 5.6b: Walter Hilton's "Parable of the Pilgrim", which Suso's Little Book sets before its
+# translated text, is English, as Augustine Baker abridged the Scale it comes from.
+BAKER_ABRIDGEMENT = "In Augustine Baker's abridgement; written in English"
+PASSAGE_TRANSLATORS.update({
+    ("503351b0-1367-51e9-b67d-b0f0a9b7f5e7", anchor): BAKER_ABRIDGEMENT
+    for anchor in ("ii.ii", "ii.ii/from-p4", "ii.ii/from-p10", "ii.ii/from-p15")})
 
 
 # --------------------------------------------------------------------------- translator
@@ -509,6 +530,8 @@ _TRANSLATIONS = {
     # The Glories of Mary's and Brother Lawrence's translations name no translator (R6).
     "Anonymous translation (Dunigan, 1852)": "Anonymous translation (Dunigan, 1852)",
     "Anonymous translation (Revell, about 1895)": "Anonymous translation (Revell, about 1895)",
+    "Anonymous translation (Burns Oates & Washbourne, about 1910)":
+        "Anonymous translation (Burns Oates & Washbourne, about 1910)",
     # The Catena Aurea's Oxford translation names no single translator (5.6b; R6).
     "Oxford translation, edited by John Henry Newman (1842)":
         "Oxford translation, edited by John Henry Newman (1842)",

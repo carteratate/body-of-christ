@@ -815,28 +815,6 @@
  },
  {
   "collection": "_incoming",
-  "path": "_incoming/theologians/suso-susolife.xml",
-  "sha256": "dba92c1bfba569c87af2fae2dce78d77ddb0bf2e87def3feb70716e12e0f7bb7",
-  "bytes": 475872,
-  "url": "https://ccel.org/ccel/s/suso/susolife.xml",
-  "acquired": "2026-10-05",
-  "hashed_on": "2026-10-05",
-  "role": "vendored-unregistered",
-  "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
- },
- {
-  "collection": "_incoming",
-  "path": "_incoming/theologians/suso-wisdom.xml",
-  "sha256": "8f1129ab8a1cd9248052f8452e51441462d7a4ccf745c024764826658c8710e2",
-  "bytes": 274062,
-  "url": "https://ccel.org/ccel/s/suso/wisdom.xml",
-  "acquired": "2026-10-05",
-  "hashed_on": "2026-10-05",
-  "role": "vendored-unregistered",
-  "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
- },
- {
-  "collection": "_incoming",
   "path": "_incoming/theologians/symbolismorexpos00mhrich/symbolismorexpos00mhrich_djvu.txt",
   "sha256": "f08ca4cc973411cbe4c5c1661c43cd66687eaaad6c822c8a8d1171697a08e3bf",
   "bytes": 1933471,
@@ -7936,6 +7914,26 @@
   "sha256": "04d66187865db8c5f48d75f1898057d970f16a257df83ec772fc78724467bc0e",
   "bytes": 163703,
   "url": "https://www.gutenberg.org/cache/epub/76305/pg76305.txt",
+  "acquired": "2026-10-05",
+  "hashed_on": "2026-10-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/suso-susolife.xml",
+  "sha256": "dba92c1bfba569c87af2fae2dce78d77ddb0bf2e87def3feb70716e12e0f7bb7",
+  "bytes": 475872,
+  "url": "https://ccel.org/ccel/s/suso/susolife.xml",
+  "acquired": "2026-10-05",
+  "hashed_on": "2026-10-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/suso-wisdom.xml",
+  "sha256": "8f1129ab8a1cd9248052f8452e51441462d7a4ccf745c024764826658c8710e2",
+  "bytes": 274062,
+  "url": "https://ccel.org/ccel/s/suso/wisdom.xml",
   "acquired": "2026-10-05",
   "hashed_on": "2026-10-05",
   "role": "adapter-input"
