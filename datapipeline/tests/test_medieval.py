@@ -185,3 +185,44 @@ def test_roman_numerals_keep_capitals():
     assert roman_case("medieval", list(_built().values())) == {}
     papias = next(d for d in docs if d.id == "efc282b4-fe6a-5162-9e1b-8748c686dde1")
     assert any(re.fullmatch(r"VI\.", p.chapter_label) for p in papias.passages)
+
+
+def test_gaunilo_and_anselms_reply_are_one_document_of_two_works():
+    """The Appendix of Anselm's file: Gaunilo's "In Behalf of the Fool" and "Anselm's
+    Apologetic", each a work under its author (5.6b; Carter, 4 Nov 2026)."""
+    doc = next(d for d in build_documents() if d.title == "In Behalf of the Fool")
+    assert (doc.author, doc.year) == ("Gaunilo", 1078)
+    import json
+    works = json.load(open(os.path.join(os.path.dirname(__file__), "..", "registry",
+                                        "works.json"), encoding="utf-8"))
+    entry = next(e for e in works if e["document_id"] == doc.id)
+    assert entry["genre"] == "other"                                  # apologetics (5.6b)
+    assert [(w.work_key, w.title, w.author) for w in doc.works] == [
+        ("v.i", "In Behalf of the Fool", "Gaunilo"), ("v.ii", "Anselm's Apologetic", "Anselm")]
+    labels = []
+    for p in doc.passages:
+        if p.chapter_label not in labels:
+            labels.append(p.chapter_label)
+    # Each work cites its own title; its opening is labelled by the line under its title.
+    assert labels[:3] == ["An Answer to the Argument of Anselm in the Proslogium",
+                          "Anselm's Apologetic · In Reply to Gaunilon’s Answer in Behalf of "
+                          "the Fool", "Anselm's Apologetic · Chapter I"]
+    assert labels[-1] == "Anselm's Apologetic · Chapter X" and len(labels) == 12
+    assert doc.passages[0].reference.startswith(
+        "In Behalf of the Fool, An Answer to the Argument")
+    assert next(p for p in doc.passages if p.chapter_label.endswith("Chapter I")).reference \
+        .startswith("Anselm's Apologetic, Chapter I")
+    first = doc.passages[0]
+    marks = [(first.content[m["at"]:m["end"]], m["level"]) for m in first.metadata["headings"]]
+    assert not any(m.get("chapter_title") for m in first.metadata["headings"])
+    assert marks == [("IN BEHALF OF THE FOOL.", 1),
+                     ("AN ANSWER TO THE ARGUMENT OF ANSELM IN THE PROSLOGIUM.", 2),
+                     ("BY GAUNILON, A MONK OF MARMOUTIER.", 2)]
+    assert {p.work_key for p in doc.passages if p.chapter_label.startswith("Anselm's")} \
+        == {"v.ii"}
+    # The third-person summary under each chapter of the reply is the editor's (Schmitt
+    # prints none), so it goes.
+    ch1 = next(p for p in doc.passages if p.chapter_label == "Anselm's Apologetic · Chapter I")
+    assert "A general refutation of Gaunilon’s argument." not in ch1.content
+    assert ch1.content.startswith("CHAPTER I.\n\nYOU say—whosoever you may be")
+

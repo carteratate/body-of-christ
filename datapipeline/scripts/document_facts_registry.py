@@ -61,7 +61,10 @@ def _works(w: dict, d) -> list[dict]:
         if key in built:
             row = dataclasses.asdict(built[key])
             row["ordinal"] = rows[key]["ordinal"] if key in rows else new[key]
-            row.update(document_facts.work_facts(w["work_id"], key))
+            # A date the build gives a work (NPNF2-04's quoted documents) stands unless the
+            # table has one.
+            row.update({k: v for k, v in document_facts.work_facts(w["work_id"], key).items()
+                        if v is not None or row.get(k) is None})
             row.update(attributions.WORKS.get((w["work_id"], key), {}))
         else:
             row = {**rows[key], **{k: None for k in registry.WORK_LABELS}}

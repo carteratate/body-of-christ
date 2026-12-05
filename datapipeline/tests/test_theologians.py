@@ -4,7 +4,8 @@ Project Gutenberg text, Alphonsus Liguori, Brother Lawrence and John Henry Newma
 Cloud of Unknowing, Walter Hilton, Pascal's Pensées and Chesterton's Everlasting Man
 from CCEL ThML; Aquinas's Catena Aurea on Matthew and Mark, each quotation attributed
 to the Father quoted; and from Project Gutenberg text, Caussade, Francis de Sales's
-Maxims and Chesterton's St. Francis and Conversion."""
+Maxims and Chesterton's St. Francis and Conversion, and Catherine of Siena's Letters in
+Vida Scudder's selection; and Bernard's Letters from CCEL ThML."""
 import os, sys
 os.environ.setdefault("DATABASE_URL", "postgresql://test:test@localhost/test")
 os.environ.setdefault("OPENAI_API_KEY", "sk-test")
@@ -63,13 +64,16 @@ def test_the_documents_under_the_collection_key():
                             "Catena Aurea: Gospel of Mark",
                             "Catena Aurea: Gospel of Matthew",
                             "Introduction to the Devout Life",
+                            "Letters of Catherine Benincasa",
                             "Maxims and Counsels of St. Francis de Sales",
                             "Pensées",
                             "Revelations of Divine Love",
+                            "Some Letters of Saint Bernard",
                             "St. Francis of Assisi",
                             "The Autobiography of St. Ignatius",
                             "The Catholic Church and Conversion",
                             "The Cloud of Unknowing",
+                            "The Devotions of Saint Anselm",
                             "The Everlasting Man",
                             "The Glories of Mary",
                             "The Idea of a University",
@@ -89,6 +93,7 @@ def test_the_documents_under_the_collection_key():
                             "Alphonsus Liguori", "Brother Lawrence", "John Henry Newman",
                             "Anonymous", "Walter Hilton", "Blaise Pascal", "G. K. Chesterton",
                             "Thomas Aquinas (compiler)", "Jean-Pierre de Caussade",
+                            "Catherine of Siena", "Bernard of Clairvaux", "Anselm",
                             "Henry Suso")
         # The source key is the file's path under sources/.
         assert "../" + d.metadata["source_key"] == d.metadata["source_file"]
@@ -1285,6 +1290,216 @@ def test_english_originals_name_no_translator():
     assert document_facts.card_translator(
         {"document_id": "x", "translation": "", "source_credit": "Sourced via CCEL.org"}) is None
 
+
+# --------------------------------------------------------------------------- Bernard
+
+def _bernard():
+    return _built()["Some Letters of Saint Bernard"]
+
+
+def test_bernard_is_his_sixty_six_letters_under_their_printed_lines():
+    doc = _bernard()
+    labels = _labels(doc)
+    assert len(labels) == 75                     # 66 letters and Letter LX's 9 chapters
+    assert labels[:2] == ["Letter I. To the Canons Regular of Horricourt",
+                          "Letter II. To the Monk Adam"]
+    assert labels[-2:] == ["Letter LXV. To the Canons of Lyons, on the Conception of S. Mary",
+                           "Letter LXVI. To the Patriarch of Jerusalem"]
+    # The file's glitches in the address lines: an open bracket, a line break, a comma.
+    assert "Letter IX. To Ardutio (or Ardutius), Bishop Elect of Geneva" in labels
+    assert "Letter XIII. To the Same Pope, in the Name of Geoffrey, Bishop of Chartres" in labels
+    assert "Letter XVIII. To the Same" in labels
+    first = doc.passages[1]
+    assert _heads(first) == [("LETTER II (A.D. 1126)", 1, False), ("To the Monk Adam", 1, True)]
+    # The file prints Letter LXV's number as "XLV"; its place reads.
+    lxv = next(p for p in doc.passages if p.chapter_label.startswith("Letter LXV."))
+    assert _heads(lxv)[0] == ("LETTER LXV (circa A.D. 1140)", 1, False)
+    text = _text(doc)
+    for gone in ("NOTE TO THE FOLLOWING TREATISE", "ranked by Horst among the Treatises",
+                 "He explains and refutes the dogmas of Abaelard",     # an editors' summary
+                 "De Discretione Obedientiæ", "Heroid.",                # notes
+                 "[see below", "[sic]", "[otherwise, for us]", "[i.e., the deprivation",
+                 "reverse of this", "de vulva", "colloquia", "[restrain]",  # editors' remarks
+                 "cited from memory",
+                 "BALLANTYNE"):                                         # the colophon
+        assert gone not in text
+    assert "[by men]" in text                     # the translator's supplied words stay
+    assert "lead thee into error (Is. ix. 16). Then I reply" in text
+    # The editor's remark on Proverbs in Letter LX is a note: out, counted, its reference a
+    # footnote.
+    viii = next(p for p in doc.passages if p.chapter_label == "Letter LX · Chapter VIII")
+    assert "investigating His sayings. Faithful is the saying" in viii.content
+    assert [f["text"] for f in viii.metadata["footnotes"]] == ["Prov. xxv. 2."]
+    assert sum(p.metadata.get("editor_note_count", 0) for p in doc.passages) == 81
+    # Letter XV prints its address again as its first paragraph, with a note: that
+    # paragraph is its heading, and the note is counted; the verse note in XVIII too.
+    xv = next(p for p in doc.passages if p.chapter_label.startswith("Letter XV."))
+    assert _heads(xv) == [("LETTER XV (circa A.D. 1129)", 1, False),
+                          ("To Alvisus, Abbot of Anchin.", 1, True)]
+    assert xv.metadata["editor_note_count"] == 1
+    xviii = next(p for p in doc.passages if p.chapter_label.startswith("Letter XVIII."))
+    assert xviii.metadata["editor_note_count"] == 1
+    assert (doc.year, doc.translation) == (1153, T.EALES_1904)
+
+
+def test_bernards_treatise_against_abaelard_is_letter_lx_in_chapters():
+    labels = _labels(_bernard())
+    at = labels.index("Letter LX. To the Same, Against Certain Heads of Abaelard’s Heresies")
+    assert labels[at + 1:at + 10] == [f"Letter LX · Chapter {n}" for n in (
+        "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX")]
+    second = next(p for p in _bernard().passages if p.chapter_label == "Letter LX · Chapter II")
+    assert _heads(second) == [("CHAPTER II", 1, True)]
+
+
+def test_each_bernard_letter_is_a_work_and_hildeberts_is_his():
+    doc = _bernard()
+    assert len(doc.works) == 66
+    assert [w.author for w in doc.works if w.author != "Bernard of Clairvaux"] == [
+        "Hildebert of Lavardin"]
+    hildebert = next(w for w in doc.works if w.author == "Hildebert of Lavardin")
+    assert hildebert.title.startswith("Letter XXXIV.")
+    import document_facts                  # its own date, not Bernard's year
+    assert document_facts.work_facts("medieval/theologians-bernard-letters", "xxxvii")[
+        "date_display"] == "c. 1130"
+    # The treatise's chapters belong to Letter LX's work; no passage is a quotation.
+    assert {p.work_key for p in doc.passages if p.chapter_label.startswith("Letter LX ·")} \
+        == {"lxiii.ii"}
+    assert not any(p.passage_author for p in doc.passages)
+    # Letter LXV, against the Conception feast, carries an authority note (Carter, 4 Dec
+    # 2026), worded on the card as the CCC 2267 note is.
+    import attributions
+    import card_notes
+    note = attributions.PASSAGE_NOTES[("medieval/theologians-bernard-letters", "lxviii")]
+    assert card_notes.PASSAGE_NOTES[note].kind == "authority"
+    assert {p.chapter_key for p in doc.passages if p.chapter_label.startswith("Letter LXV.")} \
+        == {"lxviii"}
+    # The edition's reference forms are read in its notes (S. Luke xxi. 2–4).
+    assert "S. Luke xxi. 2–4." in [f["text"] for p in doc.passages
+                                   for f in p.metadata.get("footnotes") or []]
+
+
+# --------------------------------------------------------------------------- Catherine of Siena
+
+def _catherine():
+    return _built()["Letters of Catherine Benincasa"]
+
+
+def test_catherine_letters_are_scudders_seventy_without_her_commentary():
+    doc = _catherine()
+    labels = _labels(doc)
+    assert len(labels) == 70
+    assert labels[0] == "Letter 1. To Monna Alessa dei Saracini"
+    # Several letters under one heading take one label each, by place.
+    assert labels[15:18] == [
+        "Letter 16. To Neri di Landoccio dei Pagliaresi",
+        "Letter 17. To Neri di Landoccio dei Pagliaresi",
+        "Letter 18. To Neri di Landoccio dei Pagliaresi"]
+    assert sum(label.endswith("To Gregory XI") for label in labels) == 6
+    # Her sections are books over the letters her contents indents under them only.
+    assert labels[7] == ("Letters on the Consecrated Life · Letter 8. To Brother William of "
+                         "England of the Hermit Brothers of St. Augustine")
+    assert labels[12].startswith("Letter 13. To Brother Bartolomeo Dominici")
+    assert labels[42].startswith("Letters Written from Rocca d'Orcia · Letter 43.")
+    assert labels[-1] == ("Letters Describing the Experience Preceding Death · Letter 70. To "
+                          "Master Raimondo of Capua of the Order of the Preachers")
+    first = next(p for p in doc.passages if p.chapter_label == labels[7])
+    assert _heads(first) == [("LETTERS ON THE CONSECRATED LIFE", 1, False),
+                             ("TO BROTHER WILLIAM OF ENGLAND OF THE HERMIT BROTHERS OF ST. "
+                              "AUGUSTINE", 1, True)]
+    text = _text(doc)
+    for gone in ("SCUDDER", "TABLE OF PERSONS", "CHIEF EVENTS", "The young widow of noble family",
+                 "So runs the old heading", "Which letter is one of credentials",
+                 "Jesus let me still abide", "Then was Faith in a fenestre",
+                 "Come del suo voler", "These letters must now speak for themselves"):
+        assert gone not in text
+    # Daniella's letter is given from its middle, at once under its heading; Raimondo's
+    # last-but-one opens at Scudder's omission mark, read out.
+    daniella = next(p for p in doc.passages if p.chapter_label.startswith("Letters on the "
+                                                                         "Consecrated Life · Letter 9."))
+    assert daniella.content.split("\n\n")[1].startswith("Thou seest, then, that such men")
+    assert "TO MASTER RAIMONDO OF CAPUA\n\nI was breathless with grief" in text
+    assert text.rstrip().endswith("Sweet Jesus, Jesus Love.")
+    assert (doc.year, doc.translation, doc.notes) == (1380, T.SCUDDER_1905,
+                                                      T.CATHERINE_LETTERS_NOTE)
+    assert doc.metadata["gutenberg_ebook"] == 7403
+
+
+def test_scudders_commentary_is_apparatus_for_the_extractor_too():
+    from checks import source_text
+    units = source_text.gutenberg_units(os.path.join(T._SRC, "pg7403.txt"),
+                                        "../theologians/pg7403.txt")
+    body = " ".join(u.text for u in units if u.region == "body")
+    assert "So runs the old heading" not in body and "I Catherine" in body
+    # The "LETTERS" divider is the edition's, as the build reads it.
+    assert [u.region for u in units if u.text == "LETTERS"] == ["apparatus"]
+    assert sum(u.region == "heading" for u in units) == sum(
+        len(p.metadata.get("headings") or []) for p in _catherine().passages)
+
+
+def test_a_hyphen_at_a_line_end_joins_the_compound():
+    from ingest import gutenberg_text as G
+    assert G.paragraphs("the cell of true self-\nknowledge, and\nthe rest--\nthen") == [
+        ("the cell of true self-knowledge, and the rest-- then", False)]
+    assert "self-knowledge" in _text(_catherine()) and "self- " not in _text(_catherine())
+# --------------------------------------------------------------------------- Anselm
+
+def _devotions():
+    return _built()["The Devotions of Saint Anselm"]
+
+
+def test_devotions_leave_out_webbs_proslogion_and_credit_pseudo_anselm():
+    doc = _devotions()
+    labels = _labels(doc)
+    assert labels[0] == "Preface to the Meditations and Prayers"       # Anselm's own
+    assert labels[1].startswith("Meditation I · I. That we were created")
+    assert "Meditation II. Concerning the Terrors of the Day of Judgment. An Incentive to " \
+        "Tears" in labels
+    assert labels[-1] == "Letters of Spiritual Counsel · V. To Robert and the Devout Women " \
+        "under his Care"
+    text = _text(doc)
+    # The Proslogion is Deane's in TheoCorpus (one translation per work, Carter 4 Dec 2026).
+    assert "PROSLOGION" not in text and "Proslogion" not in labels[0]
+    assert "Note on the Argument" not in " ".join(labels)
+    for gone in ("INTRODUCTORY NOTE", "though Anselm had a great reputation",
+                 "PRINTED BY TURNBULL", "in Gerberon’s edition"):
+        assert gone not in text
+    # Schmitt's critical edition does not admit four pieces (R1 addendum, 4 Dec 2026).
+    # Meditations I and III, Prayers I and II.
+    assert {w.work_key for w in doc.works if w.author == "Pseudo-Anselm"} == {
+        "iii.iii", "iii.v", "iii.vii.i", "iii.vii.ii"}
+    assert len(doc.works) == 14
+    assert {w.certainty for w in doc.works if w.author == "Pseudo-Anselm"} == {"pseudonymous"}
+    # Meditation I's work is the meditation, not its first section.
+    assert next(w for w in doc.works if w.work_key == "iii.iii").title == \
+        "Meditation I. Concerning the Dignity and the Misery of Human Nature"
+    # A work keeps its title whole where the label clips it (Meditation III).
+    assert next(w for w in doc.works if w.work_key == "iii.v").title.endswith(
+        "find mercy for all our sins")
+    # A title the label clips stays shown (Meditation III).
+    m3 = next(p for p in doc.passages if p.chapter_label.startswith("Meditation III."))
+    assert not any(m.get("chapter_title") for m in m3.metadata["headings"])
+    assert sum(p.metadata.get("editor_note_count", 0) for p in doc.passages) == 174
+    assert (doc.year, doc.translation, doc.notes) == (1109, T.WEBB_1903, T.DEVOTIONS_NOTE)
+
+
+def test_devotions_mark_each_pieces_number_and_title():
+    doc = _devotions()
+    first = next(p for p in doc.passages if p.chapter_label.startswith("Prayers · I."))
+    assert _heads(first) == [("PRAYERS OF ST ANSELM", 1, False), ("I", 1, False),
+                             ("A Prayer of Praise and Thanksgiving to God.", 1, True)]
+    herlwin = next(p for p in doc.passages if "Herlivin" in p.chapter_label)
+    assert _heads(herlwin)[1][2]                        # the label says the printed title
+    # The file's stray "e" in Meditation I § III's title is read out, in label and text.
+    third = next(p for p in doc.passages if p.chapter_key == "iii.iii.iii")
+    assert third.chapter_label.endswith("so long as we have Him within us")
+    assert "as e we" not in _text(doc)
+
+
+def test_devotions_keep_webbs_scripture_references_as_footnotes():
+    notes = {f["text"] for p in _devotions().passages
+             for f in (p.metadata or {}).get("footnotes") or []}
+    # Webb's forms: the Vulgate's "Jerem." and a reference after "Cp.".
+    assert {"Jerem. iii. 1.", "Cp. 1 Cor. ix. 7.", "Cp. Prov. xx. 9."} <= notes
 
 # --------------------------------------------------------------------------- Suso
 
