@@ -553,3 +553,14 @@ def test_approvals_printed_outside_the_closing_paragraphs_are_found():
     assert creed.metadata["papal_approval"].startswith("These decisions, after being approved")
     formulas = by_title["Declaration on the Approval of Translations of the Sacramental Formulas"]
     assert formulas.metadata["papal_approval"].startswith("With the approbation of the Holy Father")
+
+
+@needs_sources
+def test_the_directory_prints_no_double_encoded_characters():
+    by_title = {d.title: d for d in build_documents()}
+    directory = by_title["Directory on Popular Piety and the Liturgy"]
+    assert not any("Â" in p.content for p in directory.passages)
+    by_unit = {p.unit_label: p.content for p in directory.passages}
+    assert "submitted to God’s plan of salvation" in by_unit["§101"]
+    assert "the Son of God “who” was rich" in by_unit["§108"]
+    assert "the Christian’s faith" in by_unit["§246"]
