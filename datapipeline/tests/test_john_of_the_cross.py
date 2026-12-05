@@ -409,6 +409,13 @@ def test_the_dark_night_holds_its_argument_and_two_books(night):
     assert last.content.startswith("In that happy night,\nIn secret, seen of none,\nAnd seeing "
                                    "nought myself,\nWithout other light or guide\nSave that which "
                                    "in my heart was burning.\n\n")
+    # The chapters printed with no title open on the poem's lines they explain; every other
+    # chapter has its title (none taken for verse).
+    from ocr.fixes import read_text
+    chapters = J.chapters(NIGHT_TEXT, read_text(NIGHT_TEXT.work)["passages"])
+    assert [c.key for c in chapters if "chapter" in c.key and not c.title] == [
+        "book-1/chapter-11", "book-2/chapter-14", "book-2/chapter-22", "book-2/chapter-24",
+        "book-2/chapter-25"]
     # The Argument's heading over its prose stays, marked (Sol r1).
     marked = [(p.content[m["at"]:m["end"]], m["level"]) for p in night.passages
               for m in (p.metadata or {}).get("headings") or []]
