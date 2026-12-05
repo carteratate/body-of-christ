@@ -705,9 +705,7 @@ _LAST_PARAGRAPH = {"syllabus-of-errors.html": "80"}
 _SITE_TEXT = {"cum-sancta-mater-ecclesia.html": re.compile(r"Perform bulk operations\b.*$", re.S),
               "exsurge-domine.html": re.compile(r"\{.*$", re.S)}
 _NUMBER_ONLY = re.compile(r"^\W*\d{1,3}\*?\W*$")
-# A citation's abbreviation: a number glued after it ("n.11") is no caller.
-_CITATION_ABBREVIATION = re.compile(
-    r"\b(?:cf|bk|sess|ch|cap|tit|vol|no|nos|art|can|lib|p|pp|n|dist)\.$", re.IGNORECASE)
+_SMALL_PAREN_NUMBER = re.compile(r"\S\s?\(\d{1,2}\)")
 _TEXT_CALLER = re.compile(r"(?<=[A-Za-z\"”’.,;:!?)])\s?\(\d{1,3}\)"
                           r"|(?<=[a-z\"”’)][.,;:])\d{1,3}(?=\s|$|[A-Z“\"])"
                           r"(?!\s+(?:Cor|Jn|John|Pt|Pet|Peter|Tim|Tm|Thes|Th|Sam|Sm|Kgs|Kg|Kings"
@@ -793,6 +791,8 @@ def html_units(path: str, source_file: str | None = None,
     if papal or vatican2:
         _mark_callers(main)
     blocks = _html_blocks(main)
+    # A page that prints no caller "(N)" under 100 prints none: "Milan (313)" is a year.
+    parens = any(_SMALL_PAREN_NUMBER.search(_FENCED.sub("", b.text)) for b in blocks)
 
     units: list[SourceUnit] = []
     rendered: list[int | None] = []
@@ -872,8 +872,10 @@ def html_units(path: str, source_file: str | None = None,
                 kept = _NORM_NUMBER.sub("", raw.lstrip(), count=1)
             kept = _FENCED.sub("", kept)
             body_text = _TEXT_CALLER.sub(
-                lambda m: m.group(0) if m.group(0)[:1].isdigit()
-                and _CITATION_ABBREVIATION.search(kept, max(0, m.start() - 8), m.start())
+                lambda m: m.group(0) if (m.group(0)[:1].isdigit()
+                                         and _CITATION_BEFORE.search(kept, max(0, m.start() - 8),
+                                                                     m.start()))
+                or (not parens and m.group(0).lstrip()[:1] == "(")
                 else "", kept)
             if source_file in _BARE_CALLER_FILES:
                 body_text = _drop_bare_callers(body_text)

@@ -658,7 +658,7 @@ def test_the_lost_spaces_are_back(built):
 def test_indulgentiarum_doctrinas_norms_are_units_and_keep_their_citations(built):
     doc = built["indulgentiarum-doctrina"]
     norms = [p for p in doc.passages if p.anchor.startswith("indulgentiarum-doctrina/norm-")]
-    assert [p.unit_label for p in norms] == [f"Norm {n}" for n in range(1, len(norms) + 1)]
+    assert [p.unit_label for p in norms] == [f"Norm {n}" for n in range(1, 21)]
     assert norms[0].reference.endswith(", Norm 1")
     # "n.11" is a citation of norm 11, not a note caller glued to "n.".
     assert 'contained in n.11 for those who are "impeded."' in doc.passages[
@@ -676,3 +676,27 @@ def test_a_chapter_heading_is_no_popes_signature():
     assert papal_common._POPE_SIGNATURE.match("PIUS XII POPE")
     assert papal_common._POPE_SIGNATURE.match("LEO XIII")
     assert not papal_common._POPE_SIGNATURE.match("CHAPTER III")
+
+
+@vendored
+def test_a_greeting_after_the_masthead_is_the_preamble(built):
+    assert built["haurietis-aquas"].passages[0].content == \
+        "Venerable Brethren: Health and Apostolic Benediction."
+    assert built["octogesima-adveniens"].passages[0].content.startswith("To Cardinal Maurice Roy")
+    assert built["vicesimus-quintus-annus"].passages[0].content.startswith(
+        "To all my Brothers in the Episcopate")
+    # A title alone above the masthead is no preamble.
+    assert not built["incarnationis-mysterium"].passages[0].anchor.endswith("/preamble")
+
+
+@vendored
+def test_a_page_without_paren_callers_keeps_its_parenthesised_years(built):
+    text = "\n".join(p.content for p in built["in-unitate-fidei"].passages)
+    assert "The Edict of Milan (313), issued" in text
+    assert "the Council of Chalcedon (451) would" in text
+
+
+@vendored
+def test_a_caller_between_two_words_leaves_a_space(built):
+    text = "\n".join(p.content for p in built["vicesimus-quintus-annus"].passages)
+    assert "on the Liturgy and have" in text and "anticipated” the Dogmatic" in text

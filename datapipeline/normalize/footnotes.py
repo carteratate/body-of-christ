@@ -43,9 +43,22 @@ def drop_caller_elements(el) -> None:
             a.decompose()
 
 
-def strip_note_callers(text: str) -> str:
-    """Remove the callers that are plain text."""
-    text = _PAREN_CALLER.sub("", _BRACKET_CALLER.sub("", text))
+def _paren_caller(m: re.Match) -> str:
+    """Nothing in place of "(35)", but a space where it alone parted two words
+    ("the Liturgy(4)and")."""
+    end = m.end()
+    if not m.group(0)[0].isspace() and end < len(m.string) \
+            and (m.string[end].isalpha() or m.string[end] in "“‘"):
+        return " "
+    return ""
+
+
+def strip_note_callers(text: str, parens: bool = True) -> str:
+    """Remove the callers that are plain text. With `parens` false, a document that
+    prints no caller "(N)", a parenthesised number is text ("the Edict of Milan (313)")."""
+    text = _BRACKET_CALLER.sub("", text)
+    if parens:
+        text = _PAREN_CALLER.sub(_paren_caller, text)
     # "contained in n.11 for those": a number after a citation's abbreviation is no caller.
     text = _GLUED_CALLER.sub(
         lambda m: m.group(0) if _CITATION_WORD.search(text, max(0, m.start() - 8), m.start())

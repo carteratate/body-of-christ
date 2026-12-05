@@ -146,6 +146,8 @@ def test_issuers():
         == ("second-vatican-council", "Second Vatican Council")
     trent = by_key["councils/ecum-19-council-of-trent"]
     assert (trent["issuer"], trent["issuer_label"]) == ("council-of-trent", "Council of Trent")
+    brief = by_key["councils/vat2-in-spiritu-sancto-closing-of-the-council"]
+    assert (brief["issuer"], brief["issuer_label"]) == ("pope-paul-vi", "Pope Paul VI")
     rerum = by_key["encyclicals/rerum-novarum"]
     assert (rerum["issuer"], rerum["issuer_label"]) == ("pope-leo-xiii", "Pope Leo XIII")
     assert {w["issuer"] for w in FILLED if w["collection"] in

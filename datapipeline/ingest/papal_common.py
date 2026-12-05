@@ -152,6 +152,7 @@ _NORMS_FROM = {"indulgentiarum-doctrina": "NORMS"}
 _NORM = re.compile(r"^n\.\s?(\d{1,2})\s?[—–]\s*")
 # A pope's signature line ("PIUS XII POPE", "PAUL VI", "PIUS PP. XI"), which closes the text
 # above it. The same pattern is health_patterns.json's R9 `signature`.
+_FIRST_PAREN_CALLER = re.compile(r"\S\s?\(\d{1,2}\)")
 _POPE_SIGNATURE = re.compile(r"^(?:LEO|PIUS|BENEDICT|GREGORY|CLEMENT|JOHN|PAUL|FRANCIS|IOANNES|PAULUS)(?: [A-Z]+)*(?: PP\.)? [IVXL]+\.?(?: POPE)?$")
 # A numbered part's heading in capitals, in those documents.
 _PART_HEADING = re.compile(r"^\d{1,2}\.\s+[A-Z][A-Z ,'’-]+$")
@@ -776,6 +777,9 @@ def _pre_tokens(items: list[_Item], first_number: int) -> tuple[list[Token], lis
                 out.append(Token("preamble", None, text, [item.segment]))
         elif not shouted:
             out.append(Token("preamble", None, text, [item.segment]))
+        elif not prose and _GREETING.search(text) and " " in text.strip():
+            # The greeting after a masthead; a lone "Blessing" is a link's label.
+            out.append(Token("preamble", None, text, [item.segment]))
         elif _is_prose(item):
             prose.append(item)
     close_prose()
@@ -915,7 +919,7 @@ def _chapter_label(text: str) -> str:
     return _WORD_OPENING.sub(lambda m: m.group(0).upper(), label)
 
 
-def _clean(text: str, slug: str, callers: bool = True) -> str:
+def _clean(text: str, slug: str, callers: bool = True, parens: bool = True) -> str:
     """The site's text made plain. With `callers` false (a printing, 1.3d), note callers
     are not looked for: the builder keeps a printing's notes out already, and its brackets
     are text ("AAS [39] 1947", The Catholic Mind's Menti Nostrae)."""
@@ -931,7 +935,7 @@ def _clean(text: str, slug: str, callers: bool = True) -> str:
     text = _TRAILING_NOTES_HEADING.sub("", text)
     if not callers:
         return clean_text(strip_boilerplate(text))
-    text = strip_note_callers(clean_text(strip_footnote_markers(strip_boilerplate(text))))
+    text = strip_note_callers(clean_text(strip_footnote_markers(strip_boilerplate(text))), parens)
     # A caller between two sentences ('soul?"(23) This') leaves them joined once it goes.
     text = repair_sentence_joins(text)
     return strip_bare_callers(text) if slug in _BARE_CALLERS else text
@@ -1017,12 +1021,14 @@ def document_from_tokens(entry: dict, collection: str, toks: list[Token], *,
     source_key = source_key or f"{collection}/{slug}"
     did = resolve_document_id(collection, source_key, id_parts or (collection, slug))
     has_sec = any(t.kind == "section" for t in toks)
+    # A page that prints no caller "(N)" under 100 prints none: its "(313)" is a year.
+    parens = any(_FIRST_PAREN_CALLER.search(t.text) for t in toks)
     meta = {"pope": author, "url": url, "source_url": url, **(passage_metadata or {})}
     units: list[_Unit] = []
 
     def emit(content: str, ref: str | None, base_anchor: str, ckey: str, clabel: str,
              unit: str | None, segments: list[Segment], held: list[Token] = ()) -> None:
-        content = _clean(content, slug, callers)
+        content = _clean(content, slug, callers, parens)
         if not content:
             return
         pieces = pack_text(content, segments, settings.MAX_PASSAGE_CHARS)
@@ -1034,7 +1040,9 @@ def document_from_tokens(entry: dict, collection: str, toks: list[Token], *,
         units.append(_Unit(content, pieces, ref, base_anchor, ckey, clabel, unit, segments,
                            marks))
 
-    pre = [t for t in toks if t.kind == "preamble"]
+    # A line naming only the document is its masthead (Incarnationis Mysterium).
+    pre = [t for t in toks if t.kind == "preamble"
+           and t.text.strip().casefold() != entry["title"].casefold()]
     if pre:
         text = strip_leading_caps("\n\n".join(t.text for t in pre).strip()).strip()
         emit(text, f"{title} — Preamble", _anchor(slug, "preamble"),
