@@ -483,7 +483,7 @@ happens not to cite). Approved by Carter on 29 November 2026 with the plan; the 
 same day, when the Catechism's footnotes were read.
 
 **Built (3 December 2026; build only, not published).** The 51 papal documents and *In Spiritu
-Sancto*, 52 documents and 2,292 passages, registered by
+Sancto*, 52 documents and 2,294 passages, registered by
 `datapipeline/scripts/papal_coverage_registry.py`. As built:
 
 - The 39 encyclicals are vendored under `sources/encyclicals/`, the other 12 under
