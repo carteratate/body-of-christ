@@ -425,6 +425,8 @@ def _issuer(document: Document) -> tuple[str | None, str | None]:
         pope = meta.get("pope")
         return (issuer_slug(pope), pope) if pope else (None, None)
     if document.collection == "councils":
+        if meta.get("pope"):            # a pope's act closing a council (In Spiritu Sancto)
+            return issuer_slug(meta["pope"]), meta["pope"]
         label = meta.get("council") or document.title
         return issuer_slug(label), label
     if document.collection == "church-law" and meta.get("pope"):
