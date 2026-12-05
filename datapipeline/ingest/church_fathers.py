@@ -1539,7 +1539,8 @@ def _npnf_document(filename, w: NpnfWork, work, parent_map):
             letter = npnf204.HEADS[npnf204.CONTINUES.get(eid, eid)].letter if w.letters \
                 else None
             chapters.append((None, elem, ChapterPlan(
-                label=_clip(doc.title), work_key=eid, work_label=letter[0] if letter else None,
+                label=_clip(doc.title), work_key=eid,
+                work_label=letter[0] if letter else doc.section,
                 any_length=True, headings=marks)))
             continue
         if w.style == "athanasius" and w.letters and eid in npnf204.CONTINUES:

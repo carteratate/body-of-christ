@@ -115,6 +115,8 @@ class Doc:
     writer: str
     title: str
     rejected: str | None = None
+    # The section number the work prints over the document, for its label.
+    section: str | None = None
 
 
 _COUNCIL_EGYPT = "Council of Alexandria (338)"
@@ -231,8 +233,10 @@ DOCUMENTS: dict[str, tuple[Doc, ...]] = {
     "xxii.ii.i": (
         Doc("p38", "p44", "Council of Sirmium (359)", "The Dated Creed of Sirmium",
             rejected="The Dated Creed of Sirmium (359), which Athanasius rejects"),
-        Doc("p50", "p50", _ARIMINUM, "Letter of the Council of Ariminum to Constantius"),
-        Doc("p58", "p59", _ARIMINUM, "Decree of the Council of Ariminum"),),
+        Doc("p50", "p50", _ARIMINUM, "Letter of the Council of Ariminum to Constantius",
+            section="Section 10"),
+        Doc("p58", "p59", _ARIMINUM, "Decree of the Council of Ariminum",
+            section="Section 11"),),
     "xxii.ii.ii": (
         Doc("p5", "p6", "Arius", "Blasphemies of Arius, from the Thalia",
             rejected="Arius's Thalia, refuted by Athanasius"),
@@ -357,8 +361,8 @@ DATES = {
     **{("xxii.ii.iii", f): (359, "359") for f in ("p96", "p101")},
     # The Tome
     **{("xxiii.ii", f): (362, "362") for f in ("p56", "p57", "p60")},
-    # The Historia Acephala: after Euzoius became bishop of Antioch (361), as it says.
-    ("xxv.ii.ii", "p51"): (361, "361 or later"),
+    # The Historia Acephala's exposition: no source dates it; Aetius died c. 367.
+    ("xxv.ii.ii", "p51"): (None, "4th century"),
     # The Letter to Jovian
     **{("xxv.iii.iv.xi", f): (363, "363") for f in ("p2", "p23")},
     ("xxv.iii.iv.i", "p10"): (343, "343"),

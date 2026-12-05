@@ -543,6 +543,8 @@ def test_npnf204_editors_matter_is_cut(athanasius):
     assert "For the translation of the text I am indebted" not in text
     # The captions over Ariminum's letter and decree go to the labels.
     assert "Copy of an Epistle from the Council to Constantius" not in text
+    synods = list(dict.fromkeys(p.chapter_label for p in athanasius["xxii.ii"].passages))
+    assert "Section 10 · Letter of the Council of Ariminum to Constantius" in synods
 
 
 def test_npnf204_quoted_documents_are_credited(athanasius):
