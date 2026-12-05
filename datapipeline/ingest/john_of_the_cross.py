@@ -30,6 +30,7 @@ follows. The stanzas must run 1, 2, 3 to the count the treatise names. The poem'
 """
 from __future__ import annotations
 
+import json
 import os
 import re
 import sys
@@ -124,6 +125,12 @@ def _call_mark(m: re.Match) -> str:
     ("him.’ ††‘Be not afraid")."""
     after = m.string[m.end():m.end() + 1]
     return " " if m.group()[:1].isspace() and after and not after.isspace() else ""
+
+
+def _open_quotes(text: str) -> str:
+    """Lewis's printer sets a thin space after an opening quote ("‘ How narrow"); the OCR
+    reads it as a space, here and there. Closed up throughout."""
+    return re.sub(r"‘ (?=\S)", "‘", text)
 
 
 def strip_calls(text: str) -> str:
@@ -315,7 +322,7 @@ def chapters(treatise: Treatise, passages: list[dict]) -> list[_Chapter]:
                     out[-1].paragraphs.append(para)
                     continue
                 # The OCR reads the small type's closing full stop as a comma at times.
-                title = strip_calls(para).rstrip('.,')
+                title = _open_quotes(strip_calls(para)).rstrip('.,')
                 out[-1].title = title + "."
                 out[-1].label += f". {title}"
             elif m := _SECTION.match(para):
@@ -401,7 +408,9 @@ def _pieces(paragraphs: list[str], heads: Iterable[str] = ()) -> list[tuple[int,
     first = 0
     for i, para in enumerate(paragraphs):
         if current and len("\n\n".join(current + [para])) > MAX_CHARS:
-            held = [current.pop()] if len(current) > 1 and current[-1] in heads else []
+            held = []
+            while len(current) > 1 and current[-1] in heads:   # a numeral and its speaker
+                held.insert(0, current.pop())
             out.append((first, "\n\n".join(current)))
             current, first = held, i - len(held)
         if not current:
@@ -413,6 +422,78 @@ def _pieces(paragraphs: list[str], heads: Iterable[str] = ()) -> list[tuple[int,
     for first, text in out:
         pieces += [(first, t) for t in split_display_passage(text, MAX_CHARS)]
     return pieces
+
+
+# Each poem's stanzas as Lewis prints them, line by line, with their numerals and, in the
+# Canticle, the speaker set over a stanza or inside it: read from the page images, since
+# the frozen texts join a stanza's lines into one paragraph.
+VERSE_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "john_of_the_cross_verse.json")
+# The chapters that hold a poem whole, where each stanza shows its numeral.
+_POEM_KEYS = frozenset({"argument", "stanzas"})
+
+
+def _norm(word: str) -> str:
+    return "".join(re.findall(r"[a-z]+", word.lower()))
+
+
+def load_verse(work: str) -> list[dict]:
+    with open(VERSE_PATH, encoding="utf-8") as f:
+        return json.load(f).get(work, [])
+
+
+def _stanza_lines(stanzas: list[dict]) -> list[tuple[str | None, list[list[str]]]]:
+    """(numeral, the stanza's parts' lines as normalized words) for each stanza, then (None,
+    lines) for each of its `variants`: the stanza as a chapter reprints it, in other words
+    ("In darkness, and in safety," for "In darkness and obscurity,")."""
+    def words(lines: list[str]) -> list[list[str]]:
+        return [[_norm(w) for w in line.split() if _norm(w)] for line in lines]
+    out: list[tuple[str | None, list[list[str]]]] = []
+    for s in stanzas:
+        out.append((s["numeral"], words([line for part in s["parts"] for line in part["lines"]])))
+        out += [(None, words(variant)) for variant in s.get("variants", [])]
+    return out
+
+
+def _as_verse(para: str, stanzas) -> tuple[str, str | None]:
+    """The paragraph with a stanza's printed line breaks where its words are a run of that
+    stanza's whole lines (a stanza, a part of one, or lines of one quoted on their own), and
+    the stanza's numeral when it opens the stanza; else the paragraph unchanged."""
+    words = para.split()
+    norm = [_norm(w) for w in words]
+    keep = [i for i, n in enumerate(norm) if n]
+    seq = [norm[i] for i in keep]
+    if not seq:
+        return para, None
+    for numeral, lines in stanzas:
+        flat = [w for line in lines for w in line]
+        starts = [sum(len(line) for line in lines[:k]) for k in range(len(lines) + 1)]
+        for a in starts[:-1]:
+            if flat[a:a + len(seq)] != seq or a + len(seq) not in starts:
+                continue
+            if len(seq) == len(lines[starts.index(a)]):
+                return para, None          # one line alone: nothing to break
+            cuts = {keep[b - a] for b in starts if a < b < a + len(seq)}
+            out = ""
+            for i, word in enumerate(words):
+                out += ("" if i == 0 else "\n" if i in cuts else " ") + word
+            return out, numeral if a == 0 else None
+    return para, None
+
+
+def verse(paragraphs: list[str], key: str, stanzas) -> tuple[list[str], dict[str, int]]:
+    """The chapter's paragraphs with verse set in its printed lines and, in a chapter that
+    holds the poem whole, each stanza's numeral before it (before its speaker, if one is set
+    over it) as a level-2 heading."""
+    out: list[str] = []
+    heads: dict[str, int] = {}
+    for para in paragraphs:
+        text, numeral = _as_verse(para, stanzas)
+        if numeral and key in _POEM_KEYS:
+            at = len(out) - 1 if out and out[-1] in SPEAKERS.values() else len(out)
+            out.insert(at, numeral)
+            heads[numeral] = 2
+        out.append(text)
+    return out, heads
 
 
 def _head_marks(content: str, heads: dict[str, int]) -> list[dict]:
@@ -435,10 +516,14 @@ def source_key(treatise: Treatise) -> str:
 def build_document(treatise: Treatise, text: dict | None = None) -> Document:
     data = text if text is not None else read_text(treatise.work)
     did = resolve_document_id(SOURCE, source_key(treatise), (SOURCE, treatise.slug))
+    stanzas = _stanza_lines(load_verse(treatise.work))
     passages: list[Passage] = []
     for chapter in chapters(treatise, data["passages"]):
         chapter_key = make_anchor(treatise.slug, *chapter.key.split("/"))
-        pieces = _pieces([strip_calls(q) for q in chapter.paragraphs], chapter.heads)
+        paras, numerals = verse([_open_quotes(strip_calls(q)) for q in chapter.paragraphs],
+                                chapter.key, stanzas)
+        chapter.heads.update(numerals)
+        pieces = _pieces(paras, chapter.heads)
         # A label is clipped as the CCEL works' are (`thml_doc`); a title it cuts opens the
         # chapter's text as its heading, so the reader still shows it whole.
         label = clip_label(chapter.label)
