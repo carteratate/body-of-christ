@@ -156,6 +156,10 @@ PASSAGE_NOTES: dict[str, Note | None] = {
     "Written before the 2018 revision of CCC 2267; for current teaching see CCC 2267.":
         caution("authority", "Written before the 2018 revision of CCC 2267; for current "
                              "teaching see CCC 2267."),
+    # 5.6b: Bernard's Letter LXV (Carter, 4 Dec 2026), as the CCC 2267 note above.
+    "Written before the Church defined the Immaculate Conception (Pius IX, Ineffabilis Deus, 1854).": caution(
+        "authority", "Written before the Church defined the Immaculate Conception (Pius IX, "
+                     "Ineffabilis Deus, 1854)."),
     # 5.6a: Basil's Letter 125, whose Greek creed is cut under rule E.
     "The Creed of Nicaea, which this letter quotes in full, is omitted: the translator left "
     "it in Greek.": caution(
@@ -230,6 +234,10 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
     "edition.": (
         overview("Fragments left at his death in 1662, in the order and numbering of Léon "
                  "Brunschvicg's edition."),),
+    # 5.6b's Letters of Catherine Benincasa (`ingest.theologians.CATHERINE_LETTERS_NOTE`).
+    "A selection of her letters, as Vida Scudder chose and translated them; some are given "
+    "in part.": (
+        overview("A selection of her letters; some are given in part."),),
     # 5.6b's Abandonment (`ingest.theologians.ABANDONMENT_NOTE`).
     "In Henri Ramière's revised edition, which arranged the treatise into books and "
     "chapters and gave them their titles.": (

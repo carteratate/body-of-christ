@@ -93,6 +93,8 @@ CHAPTER_TITLE_WORKS = frozenset({
     "church-fathers/on-the-holy-trinity.xml#iv.iii",
     "church-fathers/on-the-holy-trinity.xml#iv.iv",
     "church-fathers/city-of-god.xml#v",
+    # ANF IX's 1 Clement (its chapter subjects, as ANF I's were, are the editors').
+    "church-fathers/anf09.xml#xii.iv",
 })
 
 RULE_LINE = re.compile(r"^[—–‒―\-_\s]{3,}$")

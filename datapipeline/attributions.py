@@ -458,6 +458,10 @@ _CREED_NOTE = ("The Creed of Nicaea, which this letter quotes in full, is omitte
                "translator left it in Greek.")
 
 PASSAGE_NOTES: dict[tuple[str, str], str] = {
+    # 5.6b: Bernard's Letter LXV, to the canons of Lyons, against their new feast of Mary's
+    # Conception (Carter, 4 Dec 2026).
+    ("medieval/theologians-bernard-letters", "lxviii"):
+        "Written before the Church defined the Immaculate Conception (Pius IX, Ineffabilis Deus, 1854).",
     **{("church-fathers/apostolic-fathers/iii.ii", key):
        "Chapters 11 and 12 are a later addition by another hand."
        for key in ("iii.ii.xi", "iii.ii.xii")},

@@ -23,10 +23,11 @@ pytestmark = [
 def test_apostolic_fathers_splits_into_per_work_documents():
     path = os.path.join(_SRC, "apostolic fathers.xml")
     docs = build_documents(path)
-    clement = [d for d in docs if d.author == "Clement of Rome"
-               and "First Epistle" in d.title]
-    assert clement, [(d.author, d.title) for d in docs][:10]
-    d = clement[0]
+    # 1 Clement is built from ANF IX's complete text (`test_first_clement_…`).
+    polycarp = [d for d in docs if d.author == "Polycarp"
+                and d.title == "Epistle to the Philippians"]
+    assert polycarp, [(d.author, d.title) for d in docs][:10]
+    d = polycarp[0]
     assert d.collection == "church-fathers"
     assert d.passages and d.passages[0].chapter_key
     assert not d.passages[0].content.lstrip().startswith("[")
@@ -484,7 +485,8 @@ def test_incarnation_removals_recorded():
 def test_volume_scope_matches_the_adapter():
     assert source_text.VOLUME_SCOPE == {
         **{f: tuple(works) for f, works in cf.VOLUME_WORKS.items()},
-        **{f: tuple(w.div for w in works) for f, works in cf.NPNF_WORKS.items()}}
+        **{f: tuple(w.div for w in works) for f, works in cf.NPNF_WORKS.items()},
+        **{f: (div,) for f, div in cf.REPLACING_WORKS}}
 
 
 def test_incarnation_coverage_reads_only_its_work():
@@ -1249,3 +1251,40 @@ def test_ecclesiastical_hierarchy_keeps_its_divisions(dionysius):
              for m in (p.metadata or {}).get("headings", [])]
     assert "II. Mysterion of Illumination." in marks and "III. Contemplation." in marks
     assert not any(m.startswith("To my Fellow Presbyter") for m in marks)
+
+
+# ------------------------------------------------------------------ 1 Clement, complete
+
+def test_first_clement_is_built_complete_from_anf09():
+    """ANF IX's text, chapters I to LXV, under the document's frozen ID; ANF I's broken-off
+    text is no longer built (Carter, 4 Dec 2026)."""
+    [clement] = build_documents(os.path.join(_SRC, "anf09.xml"))
+    assert (clement.id, clement.title, clement.author) == (
+        "125d6898-c285-5a8a-b89b-83b88964db1a", "First Epistle to the Corinthians",
+        "Clement of Rome")
+    labels = list(dict.fromkeys(p.chapter_label for p in clement.passages))
+    assert len(labels) == 65
+    assert labels[58] == "Chapter LIX: Warning Against Disobedience. Prayer"
+    text = "\n".join(p.content for p in clement.passages)
+    # The great prayer ANF I lacked, and no chapter subject or editor's note in the text.
+    assert "instant in prayer and supplication" in text
+    assert "Chapter I.—" not in text and "According to I, the title is" not in text
+    assert clement.passages[0].content.startswith("The church of God which sojourns at Rome")
+    old = build_documents(os.path.join(_SRC, "apostolic fathers.xml"))
+    assert not any(d.id == clement.id for d in old)
+
+
+def test_anf01_refuses_to_build_without_the_volume_replacing_its_letter(tmp_path):
+    """Without anf09.xml beside it, ANF I would build without 1 Clement: it refuses."""
+    import shutil
+    shutil.copy(os.path.join(_SRC, "apostolic fathers.xml"), tmp_path)
+    with pytest.raises(FileNotFoundError, match="anf09.xml"):
+        build_documents(str(tmp_path / "apostolic fathers.xml"))
+
+
+def test_first_clement_refuses_a_text_missing_a_chapter(monkeypatch):
+    """The replacing text must build every chapter it prints, I to LXV."""
+    import ingest.church_fathers as cf
+    monkeypatch.setitem(cf._REPLACING_CHAPTERS, ("anf09.xml", "xii.iv"), 66)
+    with pytest.raises(ValueError, match="builds 65 chapters"):
+        build_documents(os.path.join(_SRC, "anf09.xml"))
