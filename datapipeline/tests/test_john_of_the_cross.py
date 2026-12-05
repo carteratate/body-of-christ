@@ -373,3 +373,63 @@ def test_the_passage_registry_holds_exactly_the_maxims_anchors(maxims):
         rows = [json.loads(line) for line in f if line.strip()]
     active = {r["anchor"] for r in rows if r["document_id"] == maxims.id and r["status"] == "active"}
     assert active == {p.anchor for p in maxims.passages}
+
+
+# --------------------------------------------------------------------------- the Dark Night
+
+NIGHT_TEXT = J.TREATISES[4]
+needs_night = pytest.mark.skipif(
+    not os.path.exists(FROZEN.replace(ASCENT.work, NIGHT_TEXT.work)), reason="no frozen text")
+
+
+@pytest.fixture(scope="module")
+def night():
+    return J.build_document(NIGHT_TEXT)
+
+
+@needs_night
+def test_the_dark_nights_frozen_text_passed_its_gate():
+    from ocr.fixes import read_text
+    assert read_text(NIGHT_TEXT.work)["gate"] == "pass"
+
+
+@needs_night
+def test_the_dark_night_holds_its_argument_and_two_books(night):
+    from headings import problems
+    keys = list(dict.fromkeys(p.chapter_key.split("/", 1)[1] for p in night.passages))
+    assert keys == (["argument", "book-1/opening"] + [f"book-1/chapter-{n}" for n in range(1, 15)]
+                    + [f"book-2/chapter-{n}" for n in range(1, 26)])
+    opening = next(p for p in night.passages if p.chapter_key.endswith("book-1/opening"))
+    assert opening.chapter_label == "Book I. Of the Night of Sense"
+    # Book II, Chapter XIV has no title: it opens on the lines of the poem it explains.
+    verse = next(p for p in night.passages if p.chapter_key.endswith("book-2/chapter-14"))
+    assert verse.content.startswith("O happy lot!\nForth unobserved I went,")
+    # A stanza continued across a passage goes on as lines (Book II, Chapter XXV; Sol r1).
+    last = next(p for p in night.passages if p.chapter_key.endswith("book-2/chapter-25"))
+    assert last.content.startswith("In that happy night,\nIn secret, seen of none,\nAnd seeing "
+                                   "nought myself,\nWithout other light or guide\nSave that which "
+                                   "in my heart was burning.\n\n")
+    # The chapters printed with no title open on the poem's lines they explain; every other
+    # chapter has its title (none taken for verse).
+    from ocr.fixes import read_text
+    chapters = J.chapters(NIGHT_TEXT, read_text(NIGHT_TEXT.work)["passages"])
+    assert [c.key for c in chapters if "chapter" in c.key and not c.title] == [
+        "book-1/chapter-11", "book-2/chapter-14", "book-2/chapter-22", "book-2/chapter-24",
+        "book-2/chapter-25"]
+    # The Argument's heading over its prose stays, marked (Sol r1).
+    marked = [(p.content[m["at"]:m["end"]], m["level"]) for p in night.passages
+              for m in (p.metadata or {}).get("headings") or []]
+    assert ("Object of the Preceding Stanzas", 2) in marked
+    for p in night.passages:
+        assert not re.search(r"[*†‡¶|{}¢®©~_+%€]|\bEXPLANATION\.", p.content), p.anchor
+        assert problems(p.content, (p.metadata or {}).get("headings")) == [], p.anchor
+
+
+@needs_night
+def test_the_passage_registry_holds_exactly_the_dark_nights_anchors(night):
+    import json
+    path = os.path.join(os.path.dirname(FROZEN), "..", "..", "registry", "passages", "medieval.jsonl")
+    with open(path, encoding="utf-8") as f:
+        rows = [json.loads(line) for line in f if line.strip()]
+    active = {r["anchor"] for r in rows if r["document_id"] == night.id and r["status"] == "active"}
+    assert active == {p.anchor for p in night.passages}
