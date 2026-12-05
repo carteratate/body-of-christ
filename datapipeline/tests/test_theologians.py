@@ -66,6 +66,7 @@ def test_the_documents_under_the_collection_key():
                             "Introduction to the Devout Life",
                             "Lectures on the History of the Turks in Their Relation to Europe",
                             "Letters of Catherine Benincasa",
+                            "Life and Doctrine of Saint Catherine of Genoa",
                             "Maxims and Counsels of St. Francis de Sales",
                             "Pensées",
                             "Revelations of Divine Love",
@@ -96,7 +97,7 @@ def test_the_documents_under_the_collection_key():
                             "Anonymous", "Walter Hilton", "Blaise Pascal", "G. K. Chesterton",
                             "Thomas Aquinas (compiler)", "Jean-Pierre de Caussade",
                             "Catherine of Siena", "Bernard of Clairvaux", "Anselm",
-                            "Henry Suso")
+                            "Henry Suso", "Catherine of Genoa")
         # The source key is the file's path under sources/.
         assert "../" + d.metadata["source_key"] == d.metadata["source_file"]
     assert (_castle().year, _life().year) == (1577, 1565)
@@ -1638,3 +1639,35 @@ def test_gerontius_is_the_poem_in_its_seven_sections_line_by_line():
     assert "As a rule, when Cardinal Newman's poetry is mentioned" not in text
     assert "Eternal Years" not in text and "[" not in text
     assert sum(p.metadata.get("editor_note_count", 0) for p in doc.passages) == 26
+# --------------------------------------------------------------------------- Catherine of Genoa
+
+def _genoa():
+    return _built()["Life and Doctrine of Saint Catherine of Genoa"]
+
+
+def test_genoa_is_three_works_credited_as_scholarship_holds():
+    doc = _genoa()
+    assert [(w.work_key, w.title, w.author) for w in doc.works] == [
+        ("iv", "Life", "Cattaneo Marabotto and Ettore Vernazza"),
+        ("v", "Spiritual Dialogue", "Battista Vernazza"),
+        ("vi", "Treatise on Purgatory", "Catherine of Genoa")]
+    labels = _labels(doc)
+    assert len(labels) == 103
+    assert labels[0].startswith("Life · Chapter I. Of the parents and ancestors")
+    assert labels[-1].startswith("Treatise on Purgatory · Chapter XVII.")
+    assert any(l.startswith("Spiritual Dialogue · Second Part · Chapter I.") for l in labels)
+    first = doc.passages[0]
+    assert [(t, lvl) for t, lvl, _ in _heads(first)] == [
+        ("LIFE AND DOCTRINE OF SAINT CATHERINE OF GENOA", 1), ("CHAPTER I", 1),
+        ("Of the parents and ancestors of the blessed Catherine, and how at eight years of "
+         "age she began to do penance; her gift of prayer, and of her desire to enter into "
+         "religion, and her marriage against her will.", 1)]
+    text = _text(doc)
+    for gone in ("INTRODUCTION", "publication of the Life of St Catherine of Genoa",
+                 "In the first part St. Catherine relates", "THE END"):
+        assert gone not in text
+    assert (doc.year, doc.translation, doc.notes) == (1551, T.ANONYMOUS_1907, T.GENOA_NOTE)
+
+    # The file's "CHAPTER XLL", between XL and XLII, reads XLI in label and text.
+    assert any(label.startswith("Life · Chapter XLI. In what manner") for label in labels)
+    assert "CHAPTER XLL" not in _text(doc)

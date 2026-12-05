@@ -342,17 +342,6 @@
  },
  {
   "collection": "_incoming",
-  "path": "_incoming/theologians/catherine_g-life.xml",
-  "sha256": "ee24a3b62a758a4769000b3c3eafd7f132d9bdba964bfdc74deb59ed22b53be4",
-  "bytes": 482030,
-  "url": "https://ccel.org/ccel/c/catherine_g/life.xml",
-  "acquired": "2026-10-05",
-  "hashed_on": "2026-10-05",
-  "role": "vendored-unregistered",
-  "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
- },
- {
-  "collection": "_incoming",
   "path": "_incoming/theologians/christinhismyste0000righ/christinhismyste0000righ_djvu.txt",
   "sha256": "8c17b21c24dbb854bf5b5adc4e04d371f05c4bf01c449a2842d568e563ca4231",
   "bytes": 985466,
@@ -7648,6 +7637,16 @@
   "sha256": "73309766c8c69f1805c6f35c3ad7bcadcb4af3dd83cad7104ad325e0c732d88d",
   "bytes": 711583,
   "url": "https://ccel.org/ccel/b/bernard/letters.xml",
+  "acquired": "2026-10-05",
+  "hashed_on": "2026-10-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/catherine_g-life.xml",
+  "sha256": "ee24a3b62a758a4769000b3c3eafd7f132d9bdba964bfdc74deb59ed22b53be4",
+  "bytes": 482030,
+  "url": "https://ccel.org/ccel/c/catherine_g/life.xml",
   "acquired": "2026-10-05",
   "hashed_on": "2026-10-05",
   "role": "adapter-input"

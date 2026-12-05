@@ -95,6 +95,11 @@ SUSO_LIFE_NOTE = ("Written in the third person about \"the Servitor\" and finish
 WISDOM_NOTE = ("Translated from Cardinal Diepenbrock's German, with Walter Hilton's \"Parable "
                "of the Pilgrim\", from the Scale of Perfection in Augustine Baker's "
                "abridgement, set before it.")
+ANONYMOUS_1907 = "Anonymous translation (Christian Press Association, 1907)"
+GENOA_NOTE = ("The Life was compiled after her death from the memoirs of her confessor Cattaneo "
+              "Marabotto and her disciple Ettore Vernazza; the Treatise on Purgatory gathers "
+              "her own teaching as they recorded it; the Spiritual Dialogue was written in the "
+              "1540s by Ettore's daughter Battista Vernazza.")
 LIFE_NOTE = ("Teresa's chapter headings, left out of the original translation, follow "
              "Benedict Zimmerman's 1904 edition.")
 
@@ -273,7 +278,14 @@ HEADING_DIVS = {"teresa-life.xml": frozenset({"v"}),
 # Single paragraphs by id: in the Life, Báñez's signed note on the manuscript after
 # Teresa's last line (ch. xl) and the transcriber's page marker "{p. 479}" (Relation XI);
 # in the Castle, the printers' colophon.
-NOT_BODY_PARAGRAPHS = {"teresa-life.xml": {"viii.xli-p58": "apparatus",
+NOT_BODY_PARAGRAPHS = {
+                       # The editor's argument of the Spiritual Dialogue's three parts, set
+                       # over it in the third person ("In the first part St. Catherine
+                       # relates …").
+                       "catherine_g-life.xml": {"v-p1": "apparatus", "v-p2": "apparatus",
+                                                "v-p3": "apparatus",
+                                                "vi.xvii-p11": "apparatus"},   # "THE END"
+                       "teresa-life.xml": {"viii.xli-p58": "apparatus",
                                            "ix.xi-p12": "apparatus"},
                        # The printers' colophon after the Castle's last "Amen" ("HERE ENDS
                        # THE INTERIOR CASTLE … PRINTED BY THE BENEDICTINES OF STANBROOK").
@@ -2698,6 +2710,71 @@ def _susolife_chapters(root):
 
 
 
+# --------------------------------------------------------------------------- Catherine of Genoa
+
+# Life and Doctrine of Saint Catherine of Genoa ("translated from the Italian", Christian
+# Press Association, New York, 1907): the Life (iv), the Spiritual Dialogue in three parts
+# (v) and the Treatise on Purgatory (vi), each a work (D6) credited as modern scholarship
+# holds (R1 addendum, 4 Dec 2026): the Life to Cattaneo Marabotto and Ettore Vernazza, from
+# whose memoirs it was compiled; the Dialogue to Battista Vernazza, who wrote it in the
+# 1540s; the Treatise to Catherine, her teaching as they recorded it. Each chapter's
+# "CHAPTER I" line leads it and its printed rubric is marked level 1; a part's title line
+# leads its first chapter, and the Treatise's argument under its title is marked level 2.
+# Left out: the title page (ii), the American editor's introduction (iii), the editor's
+# argument over the Dialogue (`NOT_BODY_PARAGRAPHS`), the notes (rule G; Scripture
+# references, kept as footnotes) and CCEL's indexes.
+_GENOA_RUBRIC = "ChapterSummary"
+# The file's "CHAPTER XLL", between XL and XLII, read as XLI.
+_GENOA_NUMBER_FIXES = {"iv.xl": "CHAPTER XLI"}
+_GENOA_WORKS = (("iv", "Life", "Cattaneo Marabotto and Ettore Vernazza"),
+                ("v", "Spiritual Dialogue", "Battista Vernazza"),
+                ("vi", "Treatise on Purgatory", "Catherine of Genoa"))
+
+
+def _genoa_heads(div) -> list[str]:
+    return [_text(h) for h in div if h.tag in _HEAD_TAGS and _text(h)]
+
+
+def _genoa_rubrics(div) -> list:
+    return [p for p in div if p.tag == "p" and p.get("class") == _GENOA_RUBRIC and _text(p)]
+
+
+def _genoa_chapters(root):
+    out = []
+    for key, name, _ in _GENOA_WORKS:
+        work = _div(root, key)
+        # The part's title line, and the Treatise's argument under it (level 2), lead its
+        # first chapter.
+        pending = [(h, 1) for h in _genoa_heads(work)] + [(_text(p), 2)
+                                                          for p in _genoa_rubrics(work)]
+        groups = _div2s(work)
+        for n, group in enumerate(groups):
+            chapters = [d for d in group if isinstance(d.tag, str) and d.tag == "div3"]
+            book = name
+            if chapters:                          # a part of the Dialogue
+                # Named by its place: the file heads the second "SPIRITUAL DIALOGUES PART
+                # SECOND".
+                part = ("First Part", "Second Part", "Third Part")[n]
+                book = f"{name} · {part}"
+                pending += [(h, 1) for h in _genoa_heads(group)]
+                pending += [(_text(p), 2) for p in _genoa_rubrics(group)]
+            for chapter in chapters or [group]:
+                number = _GENOA_NUMBER_FIXES.get(chapter.get("id"), _genoa_heads(chapter)[0])
+                rubric = (_genoa_rubrics(chapter) or [None])[0]
+                full = f"{_title(number)}. {_text(rubric).rstrip('. ')}" \
+                    if rubric is not None else _title(number)
+                label = _clip(full)
+                own = []
+                if rubric is not None:
+                    own.append((rubric.get("id"), 1,
+                                headings.normalized(label).endswith(
+                                    headings.normalized(_text(rubric)))))
+                out.append((book, chapter, ChapterPlan(
+                    label=label, lead=tuple(pending) + ((number, 1),),
+                    headings=tuple(own), work_key=key)))
+                pending = []
+    return out
+
 WORKS: tuple[ThmlWork, ...] = (
     ThmlWork(file="teresa-castle2.xml", url="https://ccel.org/ccel/t/teresa/castle2.xml",
              title="The Interior Castle", author="Teresa of Avila", year=1577,
@@ -2739,6 +2816,10 @@ WORKS: tuple[ThmlWork, ...] = (
              title="The Devotions of Saint Anselm", author="Anselm", year=1109,
              translation=WEBB_1903, chapters=_devotions_chapters, genre="other",
              title_classes=_DEVOTIONS_TITLES, notes=DEVOTIONS_NOTE),
+    ThmlWork(file="catherine_g-life.xml", url="https://ccel.org/ccel/c/catherine_g/life.xml",
+             title="Life and Doctrine of Saint Catherine of Genoa", author="Catherine of Genoa",
+             year=1551, translation=ANONYMOUS_1907, chapters=_genoa_chapters, genre="other",
+             title_classes=frozenset({_GENOA_RUBRIC}), notes=GENOA_NOTE),
     # The two Gutenberg texts (`ingest.gutenberg_text`); neither names its translator.
     ThmlWork(file="bernard-letters.xml", url="https://ccel.org/ccel/b/bernard/letters.xml",
              title="Some Letters of Saint Bernard", author="Bernard of Clairvaux", year=1153,
@@ -2879,10 +2960,11 @@ def _works(chapters, work: ThmlWork) -> list[Work] | None:
 # Works by another writer inside a document, by (file, work key): Hildebert of Lavardin's
 # letter to Bernard (Letter XXXIV; R1 addendum, 3 Dec 2026), Hilton's Parable before Suso's
 # Little Book, and the four pieces of the Devotions Schmitt's critical edition does not
-# admit as Anselm's.
+# admit as Anselm's, and the three parts of Catherine of Genoa's Life and Doctrine.
 _WORK_AUTHORS = {("bernard-letters.xml", "xxxvii"): "Hildebert of Lavardin",
                  ("suso-wisdom.xml", "ii.ii"): "Walter Hilton",
-                 **{("anselm-devotions.xml", key): "Pseudo-Anselm" for key in _DEVOTIONS_PSEUDO}}
+                 **{("anselm-devotions.xml", key): "Pseudo-Anselm" for key in _DEVOTIONS_PSEUDO},
+                 **{("catherine_g-life.xml", key): who for key, _, who in _GENOA_WORKS}}
 # A work's title where its first chapter's label is not it (a work in sections, or a
 # label clipped; the Little Book's preface and parts).
 _WORK_TITLES = {("suso-wisdom.xml", "ii.iv"): "Preface",
@@ -2892,7 +2974,8 @@ _WORK_TITLES = {("suso-wisdom.xml", "ii.iv"): "Preface",
                 "Meditation I. Concerning the Dignity and the Misery of Human Nature",
                 # Meditation III's label is clipped; its work keeps the title whole.
                 ("anselm-devotions.xml", "iii.v"):
-                "Meditation III. To encourage the spirit not to fall into despair, since if we truly repent, we shall without doubt find mercy for all our sins"}
+                "Meditation III. To encourage the spirit not to fall into despair, since if we truly repent, we shall without doubt find mercy for all our sins",
+                **{("catherine_g-life.xml", key): name for key, name, _ in _GENOA_WORKS}}
 
 
 def build_work(work: ThmlWork) -> Document:

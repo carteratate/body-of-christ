@@ -8,7 +8,7 @@
   "church-law": "feat/papal-sweep-1 5e66041b",
   "councils": "feat/vat2-closing-texts 08f3a3f1",
   "encyclicals": "feat/papal-sweep-1 5e66041b",
-  "medieval": "feat/5.6b-anselm 8d40f3c5",
+  "medieval": "feat/5.6b-catherine-genoa 8d40f3c5",
   "papal-documents": "feat/papal-sweep-1 5e66041b",
   "roman-curia": "feat/5.3a-ddf-additions e94b1850",
   "summa": "feat/1.7-summa-adapter 74b5329"
@@ -2228,6 +2228,11 @@
    "body_chars": 115277,
    "covered_chars": 115173,
    "pct": 99.91
+  },
+  "medieval/../theologians/catherine_g-life.xml": {
+   "body_chars": 410717,
+   "covered_chars": 410717,
+   "pct": 100.0
   }
  },
  "documents": {
@@ -5611,6 +5616,13 @@
    "body_chars": 73638,
    "covered_chars": 73514,
    "pct": 99.83
+  },
+  "7358e7bf-9c55-5f34-8eca-73fa7b65c095": {
+   "collection": "medieval",
+   "source_file": "../theologians/catherine_g-life.xml",
+   "body_chars": 410717,
+   "covered_chars": 410717,
+   "pct": 100.0
   }
  }
 }

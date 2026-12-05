@@ -533,6 +533,12 @@ Webb translated from Gerberon's edition as Migne reprints it (PL 158; his introd
 
 **Rule A.** Suso was suspected in his lifetime for defending Meister Eckhart, and lost his lectorship after the Dominican chapter of 1330, but no Church act condemned either work, and neither was on the Index. Gregory XVI confirmed his cult in 1831. Hilton is already in the corpus (his *Scale* and *Treatise*). Nothing applies.
 
+## Addendum (5.6b, 4 Dec 2026): Catherine of Genoa's Life and Doctrine (New York, 1907)
+
+**Rule H.** The 1907 volume translates the *Vita e dottrina* tradition (Genoa, 1551). The Life was compiled after her death from the memoirs of her confessor Cattaneo Marabotto and her disciple Ettore Vernazza, and given its final shape by others, probably Battista Vernazza (von Hügel, *The Mystical Element of Religion*, 1908, as summarised by EBSCO Research Starters; Catholic Encyclopedia, "St. Catherine of Genoa", newadvent.org/cathen/03446b.htm; F. D'Alpa, *Caterina da Genova e i suoi biografi*, vol. 1, p. 13). The Spiritual Dialogue is not hers: von Hügel holds it the work of Battista Vernazza, c. 1547–50, a judgment the 1946 Sheed & Ward edition accepts (EWTN reprint, ewtn.com/catholicism/library/treatise-on-purgatory-9820); Bonzi (1960–62, as D'Alpa reports, p. 25) held its first part older. The Treatise on Purgatory is her teaching as her disciples recorded it; its authorship "has never been disputed" (EWTN), though its wording is not hers verbatim (D'Alpa, p. 18). Not confirmed: Groeschel's introduction to the Paulist volume (1979).
+
+**Rule A.** The Holy Office examined her writings and found in them doctrine enough to prove her sanctity (Catholic Encyclopedia); she was beatified in 1675 and canonised in 1737. D'Alpa (p. 65) reports the works in the Spanish (1575, 1583–84) and Portuguese (1581) Indexes, never the Roman; the Holy Office's approval supersedes them. Nothing applies.
+
 ## Files
 
 - `datapipeline/registry/rule_a_R1.json`: 216 entries, as described above, and 16 more for Cyprian's correspondents since 3.1 (232).

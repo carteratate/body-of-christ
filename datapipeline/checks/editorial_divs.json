@@ -2168,6 +2168,20 @@
  },
  {
   "collection": "medieval",
+  "file": "../theologians/catherine_g-life.xml",
+  "div": "ii",
+  "title": "Title Page",
+  "item": "5.6b"
+ },
+ {
+  "collection": "medieval",
+  "file": "../theologians/catherine_g-life.xml",
+  "div": "iii",
+  "title": "Introduction",
+  "item": "5.6b"
+ },
+ {
+  "collection": "medieval",
   "file": "../theologians/suso-susolife.xml",
   "div": "ii.i",
   "title": "Translator’s Preface.",
