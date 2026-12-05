@@ -1,4 +1,4 @@
-from normalize.footnotes import strip_footnote_markers
+from normalize.footnotes import strip_footnote_markers, strip_note_callers
 
 
 def test_strips_inline_endnote_anchors():
@@ -12,3 +12,8 @@ def test_strips_after_quote():
 
 def test_leaves_text_without_markers():
     assert strip_footnote_markers("no markers here") == "no markers here"
+
+
+def test_a_citation_number_after_n_dot_is_no_caller():
+    assert strip_note_callers('contained in n.11 for those who are "impeded."') == \
+        'contained in n.11 for those who are "impeded."'

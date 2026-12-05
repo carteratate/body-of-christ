@@ -652,3 +652,27 @@ def test_the_lost_spaces_are_back(built):
     for slug, joins in papal_common._LOST_SPACES.items():
         left = set(joins) & set(words(" ".join(p.content for p in built[slug].passages)))
         assert joins and not left, (slug, sorted(left))
+
+
+@vendored
+def test_indulgentiarum_doctrinas_norms_are_units_and_keep_their_citations(built):
+    doc = built["indulgentiarum-doctrina"]
+    norms = [p for p in doc.passages if p.anchor.startswith("indulgentiarum-doctrina/norm-")]
+    assert [p.unit_label for p in norms] == [f"Norm {n}" for n in range(1, len(norms) + 1)]
+    assert norms[0].reference.endswith(", Norm 1")
+    # "n.11" is a citation of norm 11, not a note caller glued to "n.".
+    assert 'contained in n.11 for those who are "impeded."' in doc.passages[
+        [p.anchor for p in doc.passages].index("indulgentiarum-doctrina/norm-7")].content
+
+
+@vendored
+@pytest.mark.parametrize("slug, signature", [("miranda-prorsus", "PIUS XII POPE"),
+                                             ("paenitemini", "PAUL VI")])
+def test_an_unnumbered_documents_signature_ends_its_last_passage(built, slug, signature):
+    assert built[slug].passages[-1].content.endswith("\n\n" + signature)
+
+
+def test_a_chapter_heading_is_no_popes_signature():
+    assert papal_common._POPE_SIGNATURE.match("PIUS XII POPE")
+    assert papal_common._POPE_SIGNATURE.match("LEO XIII")
+    assert not papal_common._POPE_SIGNATURE.match("CHAPTER III")

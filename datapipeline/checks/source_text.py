@@ -676,6 +676,9 @@ _LAST_PARAGRAPH = {"syllabus-of-errors.html": "80"}
 _SITE_TEXT = {"cum-sancta-mater-ecclesia.html": re.compile(r"Perform bulk operations\b.*$", re.S),
               "exsurge-domine.html": re.compile(r"\{.*$", re.S)}
 _NUMBER_ONLY = re.compile(r"^\W*\d{1,3}\*?\W*$")
+# A citation's abbreviation: a number glued after it ("n.11") is no caller.
+_CITATION_ABBREVIATION = re.compile(
+    r"\b(?:cf|bk|sess|ch|cap|tit|vol|no|nos|art|can|lib|p|pp|n|dist)\.$", re.IGNORECASE)
 _TEXT_CALLER = re.compile(r"(?<=[A-Za-z\"”’.,;:!?)])\s?\(\d{1,3}\)"
                           r"|(?<=[a-z\"”’)][.,;:])\d{1,3}(?=\s|$|[A-Z“\"])"
                           r"(?!\s+(?:Cor|Jn|John|Pt|Pet|Peter|Tim|Tm|Thes|Th|Sam|Sm|Kgs|Kg|Kings"
@@ -838,7 +841,11 @@ def html_units(path: str, source_file: str | None = None,
                 # A norm's number ("n. 1—", Indulgentiarum Doctrina): the parser cites it
                 # as "Norm 1" and drops it from the text.
                 kept = _NORM_NUMBER.sub("", raw.lstrip(), count=1)
-            body_text = _TEXT_CALLER.sub("", _FENCED.sub("", kept))
+            kept = _FENCED.sub("", kept)
+            body_text = _TEXT_CALLER.sub(
+                lambda m: m.group(0) if m.group(0)[:1].isdigit()
+                and _CITATION_ABBREVIATION.search(kept, max(0, m.start() - 8), m.start())
+                else "", kept)
             if source_file in _BARE_CALLER_FILES:
                 body_text = _drop_bare_callers(body_text)
         units.append(SourceUnit(source_file, unit_id,
@@ -1180,6 +1187,17 @@ def catena_units(path: str, source_file: str) -> list[SourceUnit]:
     return [u for u in units if u.text.strip()]
 
 
+def _papal_council_pages(sources: str) -> frozenset[str]:
+    """The councils manifest's Vatican II texts a pope issued in his own name (their
+    entry names an `author`): their adapter reads them with the papal parser
+    (`ingest.councils.build_papal_page`), so this extractor does too."""
+    path = os.path.join(sources, "councils", "manifest.json")
+    if not os.path.exists(path):
+        return frozenset()
+    with open(path, encoding="utf-8") as f:
+        return frozenset(e["file"] for e in json.load(f) if e.get("author"))
+
+
 def file_units(collection: str, source_file: str, sources: str = SOURCES) -> list[SourceUnit]:
     path = os.path.join(sources, collection, source_file)
     if collection == "summa":
@@ -1196,12 +1214,14 @@ def file_units(collection: str, source_file: str, sources: str = SOURCES) -> lis
     if collection == "catechism" and source_file.endswith(".html"):
         return compendium_units(path, source_file)
     if source_file.endswith(".html"):
+        papal_page = collection == "councils" and source_file in _papal_council_pages(sources)
         return html_units(path, source_file,
-                          papal=(collection in PAPAL_COLLECTIONS
+                          papal=(collection in PAPAL_COLLECTIONS or papal_page
                                  or collection in ("church-law", "roman-curia")),
                           canon_law=collection == "canon-law",
                           amendment_marks=collection == "church-law",
-                          vatican2=collection == "councils" and source_file.startswith("vat2-"))
+                          vatican2=(collection == "councils" and source_file.startswith("vat2-")
+                                    and not papal_page))
     if source_file.endswith(".usfm"):
         return usfm_units(path, source_file)
     if source_file.endswith("ccc-us.json"):

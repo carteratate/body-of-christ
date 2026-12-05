@@ -45,7 +45,11 @@ def drop_caller_elements(el) -> None:
 
 def strip_note_callers(text: str) -> str:
     """Remove the callers that are plain text."""
-    text = _GLUED_CALLER.sub("", _PAREN_CALLER.sub("", _BRACKET_CALLER.sub("", text)))
+    text = _PAREN_CALLER.sub("", _BRACKET_CALLER.sub("", text))
+    # "contained in n.11 for those": a number after a citation's abbreviation is no caller.
+    text = _GLUED_CALLER.sub(
+        lambda m: m.group(0) if _CITATION_WORD.search(text, max(0, m.start() - 8), m.start())
+        else "", text)
     return _EMPTY_MARKER.sub("", text)
 
 

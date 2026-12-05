@@ -150,6 +150,9 @@ UNNUMBERED = frozenset({"miranda-prorsus", "paenitemini"})
 # the dating) is the document's conclusion (papal coverage plan, phase 1).
 _NORMS_FROM = {"indulgentiarum-doctrina": "NORMS"}
 _NORM = re.compile(r"^n\.\s?(\d{1,2})\s?[—–]\s*")
+# A pope's signature line ("PIUS XII POPE", "PAUL VI", "PIUS PP. XI"), which closes the text
+# above it. The same pattern is health_patterns.json's R9 `signature`.
+_POPE_SIGNATURE = re.compile(r"^(?:LEO|PIUS|BENEDICT|GREGORY|CLEMENT|JOHN|PAUL|FRANCIS|IOANNES|PAULUS)(?: [A-Z]+)*(?: PP\.)? [IVXL]+\.?(?: POPE)?$")
 # A numbered part's heading in capitals, in those documents.
 _PART_HEADING = re.compile(r"^\d{1,2}\.\s+[A-Z][A-Z ,'’-]+$")
 # Documents whose headings are marked in their passages (#445): 5.4's additions. The rest
@@ -805,6 +808,11 @@ def _unnumbered_tokens(items: list[_Item], slug: str | None = None) -> list[Toke
             toks.append(Token("section", None, "Conclusion", []))
         # A numbered norm that is a sentence ("I. 1. By divine law all the faithful are
         # required to do penance.") is text, not a heading (UNNUMBERED).
+        if opened and _POPE_SIGNATURE.match(text):              # "PIUS XII POPE"
+            last = next(i for i in range(len(toks) - 1, -1, -1) if toks[i].kind == "text")
+            toks[last] = toks[last]._replace(text=f"{toks[last].text}\n\n{text}",
+                                             segments=toks[last].segments + [item.segment])
+            continue
         norm = slug in UNNUMBERED and _FINAL_PUNCTUATION.search(text)
         part = slug in UNNUMBERED and _PART_HEADING.match(text)        # "3. RADIO"
         if is_shouting(text) or _ARTICLE.match(text) or part \
@@ -992,7 +1000,8 @@ def document_from_tokens(entry: dict, collection: str, toks: list[Token], *,
                          translation: str = "", metadata: dict | None = None,
                          passage_metadata: dict | None = None,
                          callers: bool = True,
-                         heading_levels: dict[str, int] | None = None) -> Document:
+                         heading_levels: dict[str, int] | None = None,
+                         exact_title: bool = False) -> Document:
     """A document from its tokens, by the rules every papal source shares. A document
     built from another edition than its manifest's page (1.3d's printings) names that
     edition's `url`, the `text_replaced` every passage declares, its `translation`, and any
@@ -1002,7 +1011,8 @@ def document_from_tokens(entry: dict, collection: str, toks: list[Token], *,
     1, any other level 2, or the level `heading_levels` gives its text."""
     slug, author = entry["slug"], entry["author"]
     url = url or entry["url"]
-    title = _disambiguate_title(entry["title"], slug, entry["year"])
+    title = entry["title"] if exact_title else _disambiguate_title(entry["title"], slug,
+                                                                     entry["year"])
     source_key = f"{collection}/{slug}"
     did = resolve_document_id(collection, source_key, (collection, slug))
     has_sec = any(t.kind == "section" for t in toks)
