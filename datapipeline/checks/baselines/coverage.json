@@ -8,7 +8,7 @@
   "church-law": "feat/papal-sweep-1 5e66041b",
   "councils": "feat/vat2-closing-texts 08f3a3f1",
   "encyclicals": "feat/papal-sweep-1 5e66041b",
-  "medieval": "feat/5.6b-bernard-letters 8d40f3c5",
+  "medieval": "feat/5.6b-anselm 8d40f3c5",
   "papal-documents": "feat/papal-sweep-1 5e66041b",
   "roman-curia": "feat/5.3a-ddf-additions e94b1850",
   "summa": "feat/1.7-summa-adapter 74b5329"
@@ -1590,9 +1590,9 @@
    "pct": 100.0
   },
   "medieval/proslogium-monologium-and-cur-deus-homo.xml": {
-   "body_chars": 435044,
-   "covered_chars": 392665,
-   "pct": 90.26
+   "body_chars": 433712,
+   "covered_chars": 432866,
+   "pct": 99.8
   },
   "papal-documents/apostolos-suos.html": {
    "body_chars": 35499,
@@ -2203,6 +2203,11 @@
    "body_chars": 14059391,
    "covered_chars": 14048828,
    "pct": 99.92
+  },
+  "medieval/../theologians/anselm-devotions.xml": {
+   "body_chars": 115277,
+   "covered_chars": 115173,
+   "pct": 99.91
   }
  },
  "documents": {
@@ -2905,6 +2910,13 @@
    "body_chars": 48329,
    "covered_chars": 48329,
    "pct": 100.0
+  },
+  "30230f88-3bb2-57b9-852a-626c5f9da4a5": {
+   "collection": "medieval",
+   "source_file": "../theologians/anselm-devotions.xml",
+   "body_chars": 115277,
+   "covered_chars": 115173,
+   "pct": 99.91
   },
   "3071fe45-c09f-522d-a0b5-88bbc00acdcf": {
    "collection": "papal-documents",
@@ -4991,6 +5003,13 @@
    "body_chars": 91952,
    "covered_chars": 91870,
    "pct": 99.91
+  },
+  "d2f86b15-63a7-51e5-b1ae-46e1b416f97e": {
+   "collection": "medieval",
+   "source_file": "proslogium-monologium-and-cur-deus-homo.xml",
+   "body_chars": 40201,
+   "covered_chars": 40201,
+   "pct": 100.0
   },
   "d318fc4d-d118-50ff-ac03-f90e4d149c01": {
    "collection": "church-fathers",

@@ -69,7 +69,10 @@ YEAR = {
 }
 DATE_DISPLAY = {"summa": "1265 to 1274"}
 # A genre the collection's own does not give (D5): the Compendium of the Catechism (5.5).
-GENRES = {"catechism/compendium": "compendium"}
+GENRES = {"catechism/compendium": "compendium",
+          # 5.6b: Gaunilo's reply and Anselm's answer, apologetics (`other`, as the
+          # spec's theologians are).
+          "medieval/proslogium-monologium-and-cur-deus-homo/v": "other"}
 
 # One credit naming every edition a document holds (Carter's answer 5A). Each starts
 # with the main row's credit line, which `test_document_facts` checks.
@@ -444,6 +447,8 @@ TRANSLATION_BY_KEY = {
     "church-fathers/npnf212.xml#iii.v": "James Barmby (1895)",
     "medieval/proslogium-monologium-and-cur-deus-homo.xml#iii": "Sidney Norton Deane (1903)",
     "medieval/proslogium-monologium-and-cur-deus-homo.xml#iv": "Sidney Norton Deane (1903)",
+    # 5.6b: the Appendix, Gaunilo's reply and Anselm's answer.
+    "medieval/proslogium-monologium-and-cur-deus-homo.xml#v": "Sidney Norton Deane (1903)",
     "medieval/proslogium-monologium-and-cur-deus-homo.xml#vi": "James Gardiner Vose (1854-1855)",
 }
 # Councils 1 to 7 come from Percival's volume of the Nicene and Post-Nicene Fathers.

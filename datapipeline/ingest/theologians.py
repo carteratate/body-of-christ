@@ -83,6 +83,10 @@ EALES_1904 = "Samuel J. Eales (1904)"
 SCUDDER_1905 = "Vida D. Scudder (1905)"
 CATHERINE_LETTERS_NOTE = ("A selection of her letters, as Vida Scudder chose and translated them; "
                           "some are given in part.")
+WEBB_1903 = "Clement C. J. Webb (1903)"
+DEVOTIONS_NOTE = ("Webb's selection without the Proslogion, which TheoCorpus gives in "
+                  "Sidney Norton Deane's translation; two of its meditations and two of its "
+                  "prayers are not Anselm's.")
 LIFE_NOTE = ("Teresa's chapter headings, left out of the original translation, follow "
              "Benedict Zimmerman's 1904 edition.")
 
@@ -413,6 +417,9 @@ TEXT_FIXES = {("desales-devout_life.xml", "iii.xvii-p2"): (("upon to you", "open
               # February 1380 to Raimondo (the document's note says some are given in
               # part); the cleaner would read it as a paragraph running on.
               ("pg7403.txt", "p704"): (("... I was breathless", "I was breathless"),),
+              # Meditation I § III's title; the file's own div title for it reads "so
+              # long as we have Him within us".
+              ("anselm-devotions.xml", "iii.iii.iii-p1"): (("so long as e we", "so long as we"),),
               # Letter V to Céline is dated 12 March 1889 (Carmel of Lisieux, LT 85); the
               # file prints 1899, two years after her death.
               ("therese-autobio.xml", "xxii.v-p1"): (("March 12, 1899.", "March 12, 1889."),),
@@ -1522,9 +1529,10 @@ def _cloud_chapters(root):
 # Part I's seventeenth as "CHAPTER XV", which its place corrects.
 # Hilton's 1901 printing cites a whole chapter in Arabic numerals and "St" without its stop
 # ("1 Cor. 13.", "St Matt. 5."), which `scripture_reference(vulgate=True)` reads.
-# The Pensées' notes cite "Ps. 119. 36." and "Matthew, 7:7," (scripture_notes).
+# The Pensées' notes cite "Ps. 119. 36." and "Matthew, 7:7," (scripture_notes); Webb's
+# Devotions "Jerem. iii. 1." and "Cp. 1 Cor. ix. 7.".
 _EDITION_REFERENCES = frozenset({"bernard-letters.xml", "hilton-ladder.xml", "hilton-treatise.xml",
-                                 "pascal-pensees.xml"})
+                                 "pascal-pensees.xml", "anselm-devotions.xml"})
 _SCALE_HEAD = re.compile(r"^(CHAPTER|SECTION) ([IVXL]+)\b:?\s*(.*)$")
 
 
@@ -2208,22 +2216,6 @@ def _bernard_chapters(root):
     return out
 
 
-def _works(chapters, work: ThmlWork) -> list[Work] | None:
-    """The works (D6) a plan's chapters belong to, in order, each titled by its first
-    chapter's label and credited to the document's author unless `_WORK_AUTHORS` names
-    another (a letter to the author in his letters). None where no chapter has one."""
-    out: dict[str, Work] = {}
-    for _, _, plan in chapters:
-        key = getattr(plan, "work_key", None)
-        if key and key not in out:
-            out[key] = Work(work_key=key, ordinal=len(out) + 1, title=plan.label,
-                            author=_WORK_AUTHORS.get((work.file, key), work.author))
-    return list(out.values()) or None
-
-
-# Works by another writer inside a document, by (file, work key): Hildebert of Lavardin's
-# letter to Bernard (Letter XXXIV; R1 addendum, 3 Dec 2026).
-_WORK_AUTHORS = {("bernard-letters.xml", "xxxvii"): "Hildebert of Lavardin"}
 
 
 # --------------------------------------------------------------------------- Catherine of Siena
@@ -2342,6 +2334,99 @@ def _catherine_letters_chapters(root):
         units[-1].paras.append(p)
     return _text_chapters(units)
 
+# --------------------------------------------------------------------------- Anselm
+
+# The Devotions of Saint Anselm (Webb, Methuen, 1903): Anselm's preface to his meditations
+# and prayers (iii.ii), four Meditations (iii.iii to iii.vi; the first in fourteen
+# sections), four Prayers (iii.vii) and five Letters of Spiritual Counsel (iii.viii). Each
+# piece is a work (D6). Each prints a number line ("MEDITATION II", "I"), which leads it,
+# and a title paragraph (centred, or hanging), marked level 1; Meditation I's title and the Prayers'
+# and Letters' group lines lead their first piece. Left out: the title page and contents
+# (i, ii.i), Webb's introduction (ii.ii), the Proslogion (iii.i; TheoCorpus gives it in
+# Deane's translation, one translation per work, Carter 4 Dec 2026), Webb's note before
+# the letters (iii.viii.i), his notes (rule G) and CCEL's indexes. Webb translated from
+# Gerberon's edition, which prints pieces under Anselm's name that Schmitt's critical
+# edition does not admit: Meditations I and III and Prayers I and II are credited to
+# Pseudo-Anselm (R1 addendum, 4 Dec 2026; Carter, 4 Dec 2026).
+# A piece's title paragraph: centred, or set hanging where it runs over lines.
+_DEVOTIONS_TITLES = frozenset({"center", "hang1"})
+_DEVOTIONS_PSEUDO = ("iii.iii", "iii.v", "iii.vii.i", "iii.vii.ii")
+# The divs the Devotions' document is built from; the checks' extractor reads only these
+# (`checks.source_text.VOLUME_SCOPE`), so the Proslogion left out is not counted missing.
+DEVOTIONS_SCOPE = ("iii.ii", "iii.iii", "iii.iv", "iii.v", "iii.vi", "iii.vii", "iii.viii")
+
+
+# Heading lines that are not the work's: Webb's note's, and the printer's at the end.
+_DEVOTIONS_NOT_HEADS = frozenset({"INTRODUCTORY NOTE", "PRINTED BY TURNBULL AND SPEARS, EDINBURGH"})
+
+
+def _devotions_heads(div) -> list[str]:
+    return [_text(h) for h in div if h.tag in _HEAD_TAGS and _text(h)
+            and _text(h) not in _DEVOTIONS_NOT_HEADS]
+
+
+def _devotions_title(div):
+    return next((p for p in div if p.tag == "p" and p.get("class") in _DEVOTIONS_TITLES), None)
+
+
+def _devotions_piece(div, book, lead=()):
+    """A piece under its number line (leading it) and its title (marked), labelled by
+    both as printed ("II. To Herlivin, Gondulf, and Maurice, …")."""
+    title = _devotions_title(div)
+    heads = tuple((h, 1) for h in _devotions_heads(div))
+    number = _title(heads[0][0].rstrip(".")) if heads else ""     # "Meditation II"
+    # The title as the text reads it, with the file's slips corrected (TEXT_FIXES).
+    printed = _text(title) if title is not None else ""
+    for wrong, right in TEXT_FIXES.get(("anselm-devotions.xml",
+                                        title.get("id") if title is not None else ""), ()):
+        printed = printed.replace(wrong, right)
+    full = f"{number}. {printed.rstrip('.')}" if number else printed.rstrip(".")
+    label = _clip(full)
+    own = ()
+    if title is not None:
+        # The title repeats the label only where the label shown says it whole.
+        own = ((title.get("id"), 1, headings.repeats_label(printed, label)
+                or headings.normalized(label).endswith(headings.normalized(printed))),)
+    return (book, div, ChapterPlan(label=label, lead=tuple(lead) + heads,
+                                   headings=own, work_key=div.get("id")))
+
+
+def _devotions_chapters(root):
+    out = []
+    preface = _div(root, "iii.ii")
+    out.append((None, preface, ChapterPlan(
+        label="Preface to the Meditations and Prayers",
+        lead=tuple((h, 1, True) for h in _devotions_heads(preface)),
+        work_key="iii.ii")))
+    for div_id in ("iii.iii", "iii.iv", "iii.v", "iii.vi"):
+        meditation = _div(root, div_id)
+        number = _devotions_heads(meditation)[0].rstrip(".").title()   # "Meditation II"
+        sections = _div2s(meditation) or [d for d in meditation
+                                          if isinstance(d.tag, str) and d.tag == "div3"]
+        if not sections:
+            out.append(_devotions_piece(meditation, None))
+            continue
+        # Meditation I: its number and title lead its first section; each section is
+        # labelled by its own title under the meditation's; the work takes the
+        # meditation's title (`_WORK_TITLES`).
+        title = _devotions_title(meditation)
+        lead = ((_devotions_heads(meditation)[0], 1), (_text(title), 1))
+        for k, section in enumerate(sections):
+            book, div, plan = _devotions_piece(section, number, lead if k == 0 else ())
+            out.append((book, div, ChapterPlan(label=plan.label, lead=plan.lead,
+                                               headings=plan.headings, work_key=div_id)))
+    for group, book in (("iii.vii", "Prayers"), ("iii.viii", "Letters of Spiritual Counsel")):
+        parent = _div(root, group)
+        divs = [d for d in parent if isinstance(d.tag, str) and d.tag == "div3"]
+        pieces = [d for d in divs if (d.get("title") or "").strip() != "Introductory Note."]
+        # The group's line ("PRAYERS OF ST ANSELM"; the Letters' stands in Webb's note's
+        # div) leads its first piece.
+        lead = tuple((h, 1) for d in [parent] + [d for d in divs if d not in pieces]
+                     for h in _devotions_heads(d))
+        for k, piece in enumerate(pieces):
+            out.append(_devotions_piece(piece, book, lead if k == 0 else ()))
+    return out
+
 WORKS: tuple[ThmlWork, ...] = (
     ThmlWork(file="teresa-castle2.xml", url="https://ccel.org/ccel/t/teresa/castle2.xml",
              title="The Interior Castle", author="Teresa of Avila", year=1577,
@@ -2379,6 +2464,10 @@ WORKS: tuple[ThmlWork, ...] = (
              title="The Autobiography of St. Ignatius", author="Ignatius of Loyola", year=1555,
              translation="J. F. X. O'Conor (1900)", chapters=_autobiography_chapters,
              genre="other", notes=IGNATIUS_NOTE),
+    ThmlWork(file="anselm-devotions.xml", url="https://ccel.org/ccel/a/anselm/devotions.xml",
+             title="The Devotions of Saint Anselm", author="Anselm", year=1109,
+             translation=WEBB_1903, chapters=_devotions_chapters, genre="other",
+             title_classes=_DEVOTIONS_TITLES, notes=DEVOTIONS_NOTE),
     # The two Gutenberg texts (`ingest.gutenberg_text`); neither names its translator.
     ThmlWork(file="bernard-letters.xml", url="https://ccel.org/ccel/b/bernard/letters.xml",
              title="Some Letters of Saint Bernard", author="Bernard of Clairvaux", year=1153,
@@ -2477,6 +2566,37 @@ WORKS: tuple[ThmlWork, ...] = (
              year=1265, translation=OXFORD_CATENA, chapters=_catena_chapters,
              genre="commentary"),
 )
+
+
+def _works(chapters, work: ThmlWork) -> list[Work] | None:
+    """The works (D6) a plan's chapters belong to, in order, each titled by its first
+    chapter's label (or `_WORK_TITLES`) and credited to the document's author unless
+    `_WORK_AUTHORS` names another, a "Pseudo-" author's work marked pseudonymous. None
+    where no chapter has one."""
+    out: dict[str, Work] = {}
+    for _, _, plan in chapters:
+        key = getattr(plan, "work_key", None)
+        if key and key not in out:
+            author = _WORK_AUTHORS.get((work.file, key), work.author)
+            out[key] = Work(work_key=key, ordinal=len(out) + 1,
+                            title=_WORK_TITLES.get((work.file, key), plan.label),
+                            author=author,
+                            certainty="pseudonymous" if author.startswith("Pseudo-") else None)
+    return list(out.values()) or None
+
+
+# Works by another writer inside a document, by (file, work key): Hildebert of Lavardin's
+# letter to Bernard (Letter XXXIV; R1 addendum, 3 Dec 2026), and the four pieces of the
+# Devotions Schmitt's critical edition does not admit as Anselm's.
+_WORK_AUTHORS = {("bernard-letters.xml", "xxxvii"): "Hildebert of Lavardin",
+                 **{("anselm-devotions.xml", key): "Pseudo-Anselm" for key in _DEVOTIONS_PSEUDO}}
+# A work's title where its first chapter's label is not it (a work in sections, or a
+# label clipped).
+_WORK_TITLES = {("anselm-devotions.xml", "iii.iii"):
+                "Meditation I. Concerning the Dignity and the Misery of Human Nature",
+                # Meditation III's label is clipped; its work keeps the title whole.
+                ("anselm-devotions.xml", "iii.v"):
+                "Meditation III. To encourage the spirit not to fall into despair, since if we truly repent, we shall without doubt find mercy for all our sins"}
 
 
 def build_work(work: ThmlWork) -> Document:

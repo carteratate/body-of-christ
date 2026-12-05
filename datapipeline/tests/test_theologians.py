@@ -72,6 +72,7 @@ def test_the_documents_under_the_collection_key():
                             "The Autobiography of St. Ignatius",
                             "The Catholic Church and Conversion",
                             "The Cloud of Unknowing",
+                            "The Devotions of Saint Anselm",
                             "The Everlasting Man",
                             "The Glories of Mary",
                             "The Idea of a University",
@@ -90,7 +91,7 @@ def test_the_documents_under_the_collection_key():
                             "Alphonsus Liguori", "Brother Lawrence", "John Henry Newman",
                             "Anonymous", "Walter Hilton", "Blaise Pascal", "G. K. Chesterton",
                             "Thomas Aquinas (compiler)", "Jean-Pierre de Caussade",
-                            "Catherine of Siena", "Bernard of Clairvaux")
+                            "Catherine of Siena", "Bernard of Clairvaux", "Anselm")
         # The source key is the file's path under sources/.
         assert "../" + d.metadata["source_key"] == d.metadata["source_file"]
     assert (_castle().year, _life().year) == (1577, 1565)
@@ -1437,3 +1438,63 @@ def test_a_hyphen_at_a_line_end_joins_the_compound():
     assert G.paragraphs("the cell of true self-\nknowledge, and\nthe rest--\nthen") == [
         ("the cell of true self-knowledge, and the rest-- then", False)]
     assert "self-knowledge" in _text(_catherine()) and "self- " not in _text(_catherine())
+# --------------------------------------------------------------------------- Anselm
+
+def _devotions():
+    return _built()["The Devotions of Saint Anselm"]
+
+
+def test_devotions_leave_out_webbs_proslogion_and_credit_pseudo_anselm():
+    doc = _devotions()
+    labels = _labels(doc)
+    assert labels[0] == "Preface to the Meditations and Prayers"       # Anselm's own
+    assert labels[1].startswith("Meditation I · I. That we were created")
+    assert "Meditation II. Concerning the Terrors of the Day of Judgment. An Incentive to " \
+        "Tears" in labels
+    assert labels[-1] == "Letters of Spiritual Counsel · V. To Robert and the Devout Women " \
+        "under his Care"
+    text = _text(doc)
+    # The Proslogion is Deane's in TheoCorpus (one translation per work, Carter 4 Dec 2026).
+    assert "PROSLOGION" not in text and "Proslogion" not in labels[0]
+    assert "Note on the Argument" not in " ".join(labels)
+    for gone in ("INTRODUCTORY NOTE", "though Anselm had a great reputation",
+                 "PRINTED BY TURNBULL", "in Gerberon’s edition"):
+        assert gone not in text
+    # Schmitt's critical edition does not admit four pieces (R1 addendum, 4 Dec 2026).
+    # Meditations I and III, Prayers I and II.
+    assert {w.work_key for w in doc.works if w.author == "Pseudo-Anselm"} == {
+        "iii.iii", "iii.v", "iii.vii.i", "iii.vii.ii"}
+    assert len(doc.works) == 14
+    assert {w.certainty for w in doc.works if w.author == "Pseudo-Anselm"} == {"pseudonymous"}
+    # Meditation I's work is the meditation, not its first section.
+    assert next(w for w in doc.works if w.work_key == "iii.iii").title == \
+        "Meditation I. Concerning the Dignity and the Misery of Human Nature"
+    # A work keeps its title whole where the label clips it (Meditation III).
+    assert next(w for w in doc.works if w.work_key == "iii.v").title.endswith(
+        "find mercy for all our sins")
+    # A title the label clips stays shown (Meditation III).
+    m3 = next(p for p in doc.passages if p.chapter_label.startswith("Meditation III."))
+    assert not any(m.get("chapter_title") for m in m3.metadata["headings"])
+    assert sum(p.metadata.get("editor_note_count", 0) for p in doc.passages) == 174
+    assert (doc.year, doc.translation, doc.notes) == (1109, T.WEBB_1903, T.DEVOTIONS_NOTE)
+
+
+def test_devotions_mark_each_pieces_number_and_title():
+    doc = _devotions()
+    first = next(p for p in doc.passages if p.chapter_label.startswith("Prayers · I."))
+    assert _heads(first) == [("PRAYERS OF ST ANSELM", 1, False), ("I", 1, False),
+                             ("A Prayer of Praise and Thanksgiving to God.", 1, True)]
+    herlwin = next(p for p in doc.passages if "Herlivin" in p.chapter_label)
+    assert _heads(herlwin)[1][2]                        # the label says the printed title
+    # The file's stray "e" in Meditation I § III's title is read out, in label and text.
+    third = next(p for p in doc.passages if p.chapter_key == "iii.iii.iii")
+    assert third.chapter_label.endswith("so long as we have Him within us")
+    assert "as e we" not in _text(doc)
+
+
+def test_devotions_keep_webbs_scripture_references_as_footnotes():
+    notes = {f["text"] for p in _devotions().passages
+             for f in (p.metadata or {}).get("footnotes") or []}
+    # Webb's forms: the Vulgate's "Jerem." and a reference after "Cp.".
+    assert {"Jerem. iii. 1.", "Cp. 1 Cor. ix. 7.", "Cp. Prov. xx. 9."} <= notes
+

@@ -80570,6 +80570,25 @@
   "added_on": "2026-11-28"
  },
  {
+  "id": "rm-10629",
+  "scope": "class",
+  "collection": "medieval",
+  "document_id": "30230f88-3bb2-57b9-852a-626c5f9da4a5",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Webb's notes (ThML <note>), called in the passages, among them his Gerberon numbers; only their count is kept, as editor_note_count, and their Scripture references as footnotes. Of the 180 notes in the pieces built, the six inside number lines (<h2>, <h3>) that lead a piece leave with them uncounted.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 174
+  },
+  "judgment": null,
+  "added_by": "5.6b",
+  "added_on": "2026-12-04"
+ },
+ {
   "id": "rm-10608",
   "scope": "class",
   "collection": "medieval",
@@ -81106,6 +81125,196 @@
   "judgment": null,
   "added_by": "5.6b",
   "added_on": "2026-11-22"
+ },
+ {
+  "id": "rm-10630",
+  "scope": "span",
+  "collection": "medieval",
+  "document_id": "d2f86b15-63a7-51e5-b1ae-46e1b416f97e",
+  "anchor": "v.ii.i",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's third-person summary under a chapter of Anselm's reply to Gaunilo (Schmitt prints none).",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "03726fde9e1283ff8426770318854670b5f4bb37",
+   "excerpt": "A general refutation of Gaunilon’s argument. It is shown that a being than which"
+  },
+  "judgment": null,
+  "added_by": "5.6b",
+  "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-10631",
+  "scope": "span",
+  "collection": "medieval",
+  "document_id": "d2f86b15-63a7-51e5-b1ae-46e1b416f97e",
+  "anchor": "v.ii.ii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's third-person summary under a chapter of Anselm's reply to Gaunilo (Schmitt prints none).",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "d2b7f7bb5fa137dc68d04dbb815556223b1c1400",
+   "excerpt": "The argument is continued. It is shown that a being than which a greater is inco"
+  },
+  "judgment": null,
+  "added_by": "5.6b",
+  "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-10632",
+  "scope": "span",
+  "collection": "medieval",
+  "document_id": "d2f86b15-63a7-51e5-b1ae-46e1b416f97e",
+  "anchor": "v.ii.iii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's third-person summary under a chapter of Anselm's reply to Gaunilo (Schmitt prints none).",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "ebb7d9483399de14b8f40f6578a66b4ddf66818a",
+   "excerpt": "A criticism of Gaunilon’s example, in which he tries to show that in this way th"
+  },
+  "judgment": null,
+  "added_by": "5.6b",
+  "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-10633",
+  "scope": "span",
+  "collection": "medieval",
+  "document_id": "d2f86b15-63a7-51e5-b1ae-46e1b416f97e",
+  "anchor": "v.ii.iv",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's third-person summary under a chapter of Anselm's reply to Gaunilo (Schmitt prints none).",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "647a1f63fc272176d945a6ef4af34d624bb8a437",
+   "excerpt": "The difference between the possibility of conceiving of non-existence, and under"
+  },
+  "judgment": null,
+  "added_by": "5.6b",
+  "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-10638",
+  "scope": "span",
+  "collection": "medieval",
+  "document_id": "d2f86b15-63a7-51e5-b1ae-46e1b416f97e",
+  "anchor": "v.ii.ix",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's third-person summary under a chapter of Anselm's reply to Gaunilo (Schmitt prints none).",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "d0f472f4ce52981f8f6bff4c1cf4d86e1d4385d0",
+   "excerpt": "The possibility of understanding and conceiving of the supremely great being. Th"
+  },
+  "judgment": null,
+  "added_by": "5.6b",
+  "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-10634",
+  "scope": "span",
+  "collection": "medieval",
+  "document_id": "d2f86b15-63a7-51e5-b1ae-46e1b416f97e",
+  "anchor": "v.ii.v",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's third-person summary under a chapter of Anselm's reply to Gaunilo (Schmitt prints none).",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "5353b0530c14b9fdd88f4f2ebce984a5f5bdd764",
+   "excerpt": "A particular discussion of certain statements of Gaunilon’s. In the first place,"
+  },
+  "judgment": null,
+  "added_by": "5.6b",
+  "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-10635",
+  "scope": "span",
+  "collection": "medieval",
+  "document_id": "d2f86b15-63a7-51e5-b1ae-46e1b416f97e",
+  "anchor": "v.ii.vi",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's third-person summary under a chapter of Anselm's reply to Gaunilo (Schmitt prints none).",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "da751d673751b25070b6d95b6d4215325620fe0f",
+   "excerpt": "A discussion of Gaunilon’s argument in his second chapter: that any unreal being"
+  },
+  "judgment": null,
+  "added_by": "5.6b",
+  "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-10636",
+  "scope": "span",
+  "collection": "medieval",
+  "document_id": "d2f86b15-63a7-51e5-b1ae-46e1b416f97e",
+  "anchor": "v.ii.vii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's third-person summary under a chapter of Anselm's reply to Gaunilo (Schmitt prints none).",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "5b4752911db1ccdeb3944671bfba7b7bed745175",
+   "excerpt": "In answer to another objection: that the supremely great being may be conceived "
+  },
+  "judgment": null,
+  "added_by": "5.6b",
+  "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-10637",
+  "scope": "span",
+  "collection": "medieval",
+  "document_id": "d2f86b15-63a7-51e5-b1ae-46e1b416f97e",
+  "anchor": "v.ii.viii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's third-person summary under a chapter of Anselm's reply to Gaunilo (Schmitt prints none).",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "a1320b58d39c582004bafc64ff8847bd5aaea73f",
+   "excerpt": "The example of the picture, treated in Gaunilon’s third chapter, is examined.—Fr"
+  },
+  "judgment": null,
+  "added_by": "5.6b",
+  "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-10639",
+  "scope": "span",
+  "collection": "medieval",
+  "document_id": "d2f86b15-63a7-51e5-b1ae-46e1b416f97e",
+  "anchor": "v.ii.x",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's third-person summary under a chapter of Anselm's reply to Gaunilo (Schmitt prints none).",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "0f660ab3d6ab1da27a495167d92463846b0a2ad0",
+   "excerpt": "The certainty of the foregoing argument.—The conclusion of the book."
+  },
+  "judgment": null,
+  "added_by": "5.6b",
+  "added_on": "2026-12-04"
  },
  {
   "id": "rm-10612",

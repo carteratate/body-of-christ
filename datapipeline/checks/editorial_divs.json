@@ -2168,6 +2168,13 @@
  },
  {
   "collection": "medieval",
+  "file": "../theologians/anselm-devotions.xml",
+  "div": "iii.viii.i",
+  "title": "Introductory Note.",
+  "item": "5.6b"
+ },
+ {
+  "collection": "medieval",
   "file": "../theologians/bernard-letters.xml",
   "div": "ii",
   "title": "To the Reader",

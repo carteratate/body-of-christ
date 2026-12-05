@@ -519,6 +519,14 @@ Robertson's own judgments, from introductions the build does not read, are copie
 
 **Rule H.** Quasten (Spanish II): the eighty-eight homilies on John, shorter and more polemical than those on Matthew, "probablemente hacia el año 391", at Antioch (p. 488); the thirty-four on Hebrews in his last year at Constantinople, 403 to 404, published after his death from the shorthand notes of Constantine, a priest of Antioch (p. 500). Neither is doubted. Genuine.
 
+## Addendum (5.6b, 4 Dec 2026): Anselm's Devotions (Webb, 1903) and Gaunilo
+
+Webb translated from Gerberon's edition as Migne reprints it (PL 158; his introduction), which prints under Anselm's name meditations and prayers that are not his. F. S. Schmitt's critical edition (*S. Anselmi Opera omnia*, vol. III, 1946, after Wilmart's *Auteurs spirituels*, 1932) admits 19 prayers and 3 meditations; its apparatus gives each one's Gerberon number ("prius N"). Read on archive.org: Webb's volume (`devotionofsant00anseuoft`) and Schmitt vols. III to V (`sanselmicantuari03anse`, `04anse`, `05anse`).
+
+**Rule H.** Anselm's: the Proslogion; Meditation II, "Terret me vita mea" (Schmitt Meditatio 1, prius II, vol. III p. 76); Meditation IV, "Anima christiana, anima de gravi morte resuscitata" (Meditatio 3, prius XI, p. 84); Prayer III, for friends (Oratio 18, prius XXIII, p. 71); Prayer IV, for enemies (Oratio 19, prius XXIV, p. 73); and the five letters (Epp. 13, 51, 264, 413, 414). Not Anselm's, absent from Schmitt: Meditation I, on the dignity and misery of human nature (Gerberon Med. I); Meditation III, against despair (Gerberon Med. VI); Prayer I, of praise and thanksgiving (Gerberon Or. XII); Prayer II, to the Holy Spirit (Gerberon Or. XIV, possibly John of Fécamp, unverified). Their authors are not established here; Wilmart's chapter on the meditations gathered under Anselm's name (*Auteurs spirituels*, pp. 173 ff.) and Benedicta Ward's introduction (1973) would settle them.
+
+**Rule A.** Anselm (Doctor, 1720) passes by limit 2. Gaunilo, a Benedictine monk of Marmoutier near Tours in the eleventh century, wrote *Pro insipiente* against the Proslogion ([Britannica, "Gaunilo"](https://www.britannica.com/biography/Gaunilo)); no source read records a condemnation, excommunication or schism. He stays, under his own name.
+
 ## Files
 
 - `datapipeline/registry/rule_a_R1.json`: 216 entries, as described above, and 16 more for Cyprian's correspondents since 3.1 (232).
