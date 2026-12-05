@@ -1,0 +1,277 @@
+[
+ {
+  "passage": "0001",
+  "find": "O my Gop, sweetness",
+  "replace": "O my God, sweetness",
+  "why": "p. 345: small-capital 'God' misread as 'Gop'; checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "contentment of Spirit, and in your patience",
+  "replace": "contentment of spirit, and in your patience",
+  "why": "p. 346: maxim 5 prints 'spirit' in lower case; checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "24, All apprehension",
+  "replace": "24. All apprehension",
+  "why": "p. 348: maxim number 24 printed with a full stop, not a comma."
+ },
+ {
+  "passage": "0004",
+  "find": "for this obstructs animal spirit, the pure",
+  "replace": "for this obstructs the former by reason of the contrariety between them—so, while the soul is under the dominion of the sensual and animal spirit, the pure",
+  "why": "p. 349: maxim 25's text from the first two lines of p. 349 was lost ('the former by reason of the contrariety between them—so, while the soul is under the dominion of the sensual and'); restored from the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "no created thing. _ 27. The soul",
+  "replace": "no created thing.\n\n27. The soul",
+  "why": "p. 349: maxim 27 is its own indented paragraph; debris '_' removed and paragraph break restored."
+ },
+ {
+  "passage": "0004",
+  "find": "in this life —not permanent",
+  "replace": "in this life—not permanent",
+  "why": "p. 349: dash begins a printed line ('—not permanent'); the space came from joining lines, the text writes em dashes closed."
+ },
+ {
+  "passage": "0006",
+  "find": "II.\n\nHOPE.",
+  "replace": "III.\n\nHOPE.",
+  "why": "p. 350: the Hope section is numbered 'III.' in print (II. is The Theological Virtues)."
+ },
+ {
+  "passage": "0008",
+  "find": "sight of God. 66. The worth of love",
+  "replace": "sight of God.\n\n56. The worth of love",
+  "why": "p. 353: maxim 56 opens p. 353 as its own indented paragraph and is numbered 56, not 66."
+ },
+ {
+  "passage": "0008",
+  "find": "than for the greatest service you can\n\n58.",
+  "replace": "than for the greatest service you can render Him if that be wanting.\n\n58.",
+  "why": "p. 353: maxim 57's last line 'render Him if that be wanting.' was lost; restored from the page image."
+ },
+ {
+  "passage": "0010",
+  "find": "perfect virtue. 77. To seek self",
+  "replace": "perfect virtue.\n\n77. To seek self",
+  "why": "p. 355: maxim 77 opens p. 355 as its own indented paragraph; it was run into maxim 76."
+ },
+ {
+  "passage": "0010",
+  "find": "setting their own pleasure aside —are very few",
+  "replace": "setting their own pleasure aside—are very few",
+  "why": "p. 355: dash begins a printed line ('—are very few'); space from line-joining removed, as elsewhere."
+ },
+ {
+  "passage": "0011",
+  "continues": true,
+  "why": "p. 356 (printed '365'): the page opens without indent, continuing maxim 85 ('As aromatic spices exposed to the air gradually lose') from the end of 0010."
+ },
+ {
+  "passage": "0011",
+  "find": "anagogic acts— ejaculatory prayer",
+  "replace": "anagogic acts—ejaculatory prayer",
+  "why": "p. 356: 'acts—' ends a printed line; the stray space after the em dash came from line-joining."
+ },
+ {
+  "passage": "0011",
+  "find": "and their fragrance and the strength",
+  "replace": "their fragrance and the strength",
+  "why": "p. 356 opens \"their fragrance\": the \"and\" before it is p. 355's signature (\"A A 2\") read as a word. Checked against the page images."
+ },
+ {
+  "passage": "0012",
+  "find": "resists even the first impulses,",
+  "replace": "resists even the first impulses.",
+  "why": "p. 357: maxim 100 ends with a full stop, not a comma."
+ },
+ {
+  "passage": "0013",
+  "find": "108, To the pure in heart",
+  "replace": "108. To the pure in heart",
+  "why": "p. 357: maxim number 108 printed with a full stop."
+ },
+ {
+  "passage": "0013",
+  "find": "114, God reigns only",
+  "replace": "114. God reigns only",
+  "why": "p. 358: maxim number 114 printed with a full stop."
+ },
+ {
+  "passage": "0014",
+  "find": "more than you can bear, Let all men",
+  "replace": "more than you can bear. Let all men",
+  "why": "p. 359: full stop after 'bear' in print."
+ },
+ {
+  "passage": "0015",
+  "find": "v.\n\nDISORDERLY APPETITES.",
+  "replace": "V.\n\nDISORDERLY APPETITES.",
+  "why": "p. 360: section numeral is capital 'V.' like the other numerals."
+ },
+ {
+  "passage": "0017",
+  "find": "nothing but weeds, —so also",
+  "replace": "nothing but weeds,—so also",
+  "why": "p. 362: dash begins a printed line ('—so also'); space from line-joining removed."
+ },
+ {
+  "passage": "0018",
+  "find": "pure food of the Spirit —of which",
+  "replace": "pure food of the Spirit—of which",
+  "why": "p. 363: dash begins a printed line ('—of which'); space from line-joining removed."
+ },
+ {
+  "passage": "0019",
+  "find": "natural blindness? 187<- \"The. desire} as: dasieey 1s blind! because in itself",
+  "replace": "natural blindness?\n\n167. The desire, as desire, is blind, because in itself",
+  "why": "p. 365: maxim 167 opens p. 365 as its own paragraph; its number and first words were OCR garbage ('187<- \"The. desire} as: dasieey 1s blind!'); restored to '167. The desire, as desire, is blind,' from the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "natural endowments! -for this they fell",
+  "replace": "natural endowments! for this they fell",
+  "why": "p. 366: stray hyphen before 'for' is a speck, not print."
+ },
+ {
+  "passage": "0021",
+  "find": "the owner is not disappointed. ’",
+  "replace": "the owner is not disappointed.",
+  "why": "p. 366: trailing ’ is a speck; no mark in print."
+ },
+ {
+  "passage": "0021",
+  "find": "rises with difficulty under his burden. E ee a i ee TEP ae key ia? =) eee ie — ee pear Ac \"i a Lae ies i ) mo: ae Ly\n\nee Ee ree ary }. a\n\nCAUTIONS TO DIRECTORS AND PENITENTS. 367\n\n«182, He who falls",
+  "replace": "rises with difficulty under his burden.\n\n182. He who falls",
+  "why": "p. 366–367: show-through debris after maxim 181, the p. 367 running head and page number, and '«182,' removed; maxim 182 is its own paragraph numbered '182.'."
+ },
+ {
+  "passage": "0021",
+  "find": "walk in a \"direction that is not",
+  "replace": "walk in a direction that is not",
+  "why": "p. 367: stray quotation mark before 'direction' is not in print."
+ },
+ {
+  "passage": "0024",
+  "find": "pierces the clouds,",
+  "replace": "pierces the clouds.",
+  "why": "p. 370: maxim 210 ends with a full stop, not a comma."
+ },
+ {
+  "passage": "0025",
+  "find": "eternal salvation. Pe NOD: Tiinis Ss Sy Selle dy Un Gbtalh. the desires of our heart",
+  "replace": "eternal salvation.\n\n220. There is no better way to obtain the desires of our heart",
+  "why": "p. 371: OCR garbage replaced the opening of maxim 220 ('220. There is no better way to obtain'), run into 219; restored as its own paragraph."
+ },
+ {
+  "passage": "0026",
+  "find": "spiritual —the animal",
+  "replace": "spiritual—the animal",
+  "why": "p. 371: em dash begins a line in print; no space before it (as elsewhere, e.g. 'mortified—must')."
+ },
+ {
+  "passage": "0026",
+  "find": "PLACE FOR PRAYER,",
+  "replace": "PLACE FOR PRAYER.",
+  "why": "p. 372: heading ends with a full stop."
+ },
+ {
+  "passage": "0029",
+  "find": "state of contempla-Peaks their meditations",
+  "replace": "state of contemplation, must not for that reason suppose that they are never to make their meditations",
+  "why": "p. 374–375: maxim 247's first line on p. 375 was lost to garbage ('-Peaks'); restored 'tion, must not for that reason suppose that they are never to make'."
+ },
+ {
+  "passage": "0030",
+  "find": "all good.\n\nOBEDIENCE.",
+  "replace": "all good.\n\nVII.\n\nOBEDIENCE.",
+  "why": "p. 376: section numeral 'VII.' above OBEDIENCE. is missing."
+ },
+ {
+  "passage": "0031",
+  "find": "remain quiet. 260. The devil",
+  "replace": "remain quiet.\n\n260. The devil",
+  "why": "p. 376–377: maxim 260 starts a new paragraph at the top of p. 377 (indented)."
+ },
+ {
+  "passage": "0032",
+  "find": "not been tried?’\n\nMODESTY.",
+  "replace": "not been tried?’\n\n277. The most perfect suffering brings with it the most perfect understanding.\n\nIX.\n\nMODESTY.",
+  "why": "p. 379: maxim 277 and the section numeral 'IX.' were lost; restored before MODESTY."
+ },
+ {
+  "passage": "0034",
+  "find": "ready for to God:",
+  "replace": "ready for talking and the commerce of the world is but little attentive to God:",
+  "why": "p. 381: first line of the page lost in maxim 297; restored."
+ },
+ {
+  "passage": "0036",
+  "find": "contempt of\n\nws Da\n\n316.",
+  "replace": "contempt of self, and of all that belongs to us profoundly rooted in the soul.\n\n316.",
+  "why": "p. 383: maxim 315's last two lines (top of p. 383) were replaced by garbage 'ws Da' and split off; restored."
+ },
+ {
+  "passage": "0037",
+  "find": "$22. The soul",
+  "replace": "322. The soul",
+  "why": "p. 383: maxim number 322 misread as '$22'."
+ },
+ {
+  "passage": "0037",
+  "find": "comes voacting ates faults",
+  "replace": "comes boasting, and other faults",
+  "why": "p. 384: garbled first line of the page in maxim 324."
+ },
+ {
+  "passage": "0037",
+  "find": "misery of the simi ‘men,",
+  "replace": "misery of the children of men,",
+  "why": "p. 384: garbled 'children of' in maxim 325."
+ },
+ {
+  "passage": "0037",
+  "find": "imperfect*and defective",
+  "replace": "imperfect and defective",
+  "why": "p. 384: speck read as '*'; no note call there."
+ },
+ {
+  "passage": "0037",
+  "find": "O-miserable blindness",
+  "replace": "O miserable blindness",
+  "why": "p. 384: speck read as hyphen."
+ },
+ {
+  "passage": "0039",
+  "find": "binds him.\n\nVOL. II. co\n\nPOVERTY OF SPIRIT.",
+  "replace": "binds him.\n\nPOVERTY OF SPIRIT.",
+  "why": "p. 385: page signature 'VOL. II. CC' left in the text."
+ },
+ {
+  "passage": "0040",
+  "find": "you will make no progress,",
+  "replace": "you will make no progress.",
+  "why": "p. 386: maxim 343 ends with a full stop."
+ },
+ {
+  "passage": "0041",
+  "find": "state of\n\nprivation;",
+  "replace": "state of privation;",
+  "why": "p. 387–388: maxim 353 runs across the page break (no indent at top of p. 388)."
+ },
+ {
+  "passage": "0041",
+  "find": "His own Joys and His own will.",
+  "replace": "His own joy, and His own will.",
+  "why": "p. 388: maxim 357 reads 'His own joy, and His own will.'"
+ },
+ {
+  "passage": "0042",
+  "find": "if sought for, or too eagerly,",
+  "replace": "if sought for, or clung to eagerly,",
+  "why": "p. 388: maxim 362 reads 'or clung to eagerly'."
+ }
+]

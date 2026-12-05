@@ -4,25 +4,37 @@
   "approved_applies": [
     {
       "collection": "church-fathers",
-      "release": "batch-7-2026-11",
+      "release": "batch-8-2026-12",
       "steps": [
         "stage",
         "apply",
         "rollback"
       ],
-      "reason": "Batch 7 (Carter, 29 Nov 2026): #536 Chrysostom's NPNF1-09 and #537 NPNF1-10, the Homilies on Matthew (5.6a), staged together as one release from master once their PRs have merged, and only after the int8 quantization PR has merged and Carter says to stage (Carter, 29 Nov 2026). Each live step still needs Carter's approval when it runs; the stage goes ahead when its embedding cost is under $1, reported after.",
+      "reason": "Batch 8 (Carter, 4 Dec 2026): #540 and #546 Chrysostom's NPNF1-11 and NPNF1-12 and #547 1 Clement complete from ANF IX (5.6a, Church Fathers); #541 Catherine of Siena's and #545 Bernard's Letters (5.6b) and #542, #543 and #544 John of the Cross's Living Flame, Spiritual Canticle and Spiritual Maxims (5.6c, Theology & Spirituality), merged one at a time and staged together as one release from master once all have merged. Each live step still needs Carter's approval when it runs; the stage goes ahead when its embedding cost is under $1, reported after.",
       "approved_by": "Carter",
-      "pr": 539
+      "pr": 548
+    },
+    {
+      "collection": "theologians",
+      "release": "batch-8-2026-12",
+      "steps": [
+        "stage",
+        "apply",
+        "rollback"
+      ],
+      "reason": "Batch 8 (Carter, 4 Dec 2026): #540 and #546 Chrysostom's NPNF1-11 and NPNF1-12 and #547 1 Clement complete from ANF IX (5.6a, Church Fathers); #541 Catherine of Siena's and #545 Bernard's Letters (5.6b) and #542, #543 and #544 John of the Cross's Living Flame, Spiritual Canticle and Spiritual Maxims (5.6c, Theology & Spirituality), merged one at a time and staged together as one release from master once all have merged. Each live step still needs Carter's approval when it runs; the stage goes ahead when its embedding cost is under $1, reported after.",
+      "approved_by": "Carter",
+      "pr": 548
     },
     {
       "collection": "all",
-      "release": "batch-7-2026-11",
+      "release": "batch-8-2026-12",
       "steps": [
         "apply"
       ],
-      "reason": "Only to delete the Qdrant collection batch 7's publish replaces, chunks-batch-6-2026-11, once its smoke checks pass (Carter's standing decision, 23 Nov 2026). Batch 6's entries are removed here: its smoke checks passed and chunks-batch-5-2026-11 was deleted on 29 Nov 2026 (#202, #205, #206, #207). Batch 7 (Carter, 29 Nov 2026): #536 Chrysostom's NPNF1-09 and #537 NPNF1-10, the Homilies on Matthew (5.6a), staged together as one release from master once their PRs have merged, and only after the int8 quantization PR has merged and Carter says to stage (Carter, 29 Nov 2026). Each live step still needs Carter's approval when it runs; the stage goes ahead when its embedding cost is under $1, reported after.",
+      "reason": "Only to delete the Qdrant collection batch 8's publish replaces, chunks-batch-7-2026-11, once its smoke checks pass (Carter's standing decision, 23 Nov 2026). Batch 7's entries are removed here: its smoke checks passed and chunks-batch-6-2026-11 was deleted on 3 Dec 2026 (#205). Batch 8 (Carter, 4 Dec 2026): #540 and #546 Chrysostom's NPNF1-11 and NPNF1-12 and #547 1 Clement complete from ANF IX (5.6a, Church Fathers); #541 Catherine of Siena's and #545 Bernard's Letters (5.6b) and #542, #543 and #544 John of the Cross's Living Flame, Spiritual Canticle and Spiritual Maxims (5.6c, Theology & Spirituality), merged one at a time and staged together as one release from master once all have merged. Each live step still needs Carter's approval when it runs; the stage goes ahead when its embedding cost is under $1, reported after.",
       "approved_by": "Carter",
-      "pr": 539
+      "pr": 548
     }
   ]
 }
