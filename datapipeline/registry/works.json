@@ -44500,6 +44500,48 @@
   "card_translator": "Translated by David Lewis (1864)"
  },
  {
+  "work_id": "medieval/theologians-completeworksofs01johnuoft-dark-night-of-the-soul",
+  "document_id": "95042201-7136-5695-ad1a-37280881f406",
+  "collection": "medieval",
+  "source_key": "theologians/completeworksofs01johnuoft/dark-night-of-the-soul",
+  "title": "The Dark Night of the Soul",
+  "author": "John of the Cross",
+  "frozen_on": "2026-12-04",
+  "status": "active",
+  "supersedes": [],
+  "rule_a": {
+   "applies": false,
+   "communion_start": null,
+   "communion_end": null,
+   "work_date": null,
+   "chronology_source": null,
+   "church_acts": [],
+   "decision": null,
+   "decision_basis": null
+  },
+  "attribution": {
+   "credited_as": null,
+   "certainty": null,
+   "clavis": null,
+   "basis": null,
+   "editorial_judgments": []
+  },
+  "works": [],
+  "genre": "treatise",
+  "form": null,
+  "issuer": null,
+  "issuer_label": null,
+  "year": 1585,
+  "date_display": null,
+  "translation": "",
+  "source_credit": "Translated by David Lewis (1864)",
+  "attribution_note": null,
+  "notes": null,
+  "superseded_by": null,
+  "superseded_note": null,
+  "card_translator": "Translated by David Lewis (1864)"
+ },
+ {
   "work_id": "medieval/theologians-completeworksofs02johnuoft-living-flame-of-love",
   "document_id": "f0cced6d-3ece-5bc8-8fcd-6a4a5993fe38",
   "collection": "medieval",
