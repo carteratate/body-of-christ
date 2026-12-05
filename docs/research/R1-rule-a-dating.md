@@ -502,6 +502,10 @@ The Deposition of Arius (Alexander of Alexandria's encyclical, p. 19) leaves as 
 
 Robertson's own judgments, from introductions the build does not read, are copied into the works' `editorial_judgments`: the Statement of Faith genuine (overridden by Quasten), the Life of Antony "the balance of qualified opinion is on the side of the Athanasian authorship", and Discourse IV "stands on a footing of its own".
 
+## Addendum (5.6b, 3 Dec 2026): Bernard's Letters (Eales, 1904)
+
+**Rule A.** Bernard (Doctor, 1830) passes by limit 2. The one letter Eales prints by another writer, Letter XXXIV, is Hildebert of Lavardin's to Bernard: bishop of Le Mans from 1096 and archbishop of Tours from 1125 until his death in 1133, who defended the Church's rights against Louis VI ([Catholic Encyclopedia, "Hildebert of Lavardin"](https://www.newadvent.org/cathen/07350b.htm)). His hesitation to acknowledge Innocent II, which Letter XXXVI answers, was not a schism: no Church act names him. It stays, credited to him as its work's author.
+
 ## Files
 
 - `datapipeline/registry/rule_a_R1.json`: 216 entries, as described above, and 16 more for Cyprian's correspondents since 3.1 (232).
