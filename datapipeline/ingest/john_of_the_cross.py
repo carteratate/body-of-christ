@@ -34,6 +34,7 @@ import os
 import re
 import sys
 from dataclasses import dataclass, field
+from typing import Iterable
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from identity import PIECE_MARK, anchor as make_anchor  # noqa: E402
@@ -42,6 +43,7 @@ from ingest.common import split_display_passage  # noqa: E402
 from ingest.pieces import piece_reference  # noqa: E402
 from ingest.thml_doc import _clip as clip_label  # noqa: E402
 from model import Document, Passage  # noqa: E402
+from normalize.caps import smart_title_case  # noqa: E402
 from normalize.text import clean_text  # noqa: E402
 from ocr.fixes import read_text  # noqa: E402
 from ocr.label import label_passage  # noqa: E402
@@ -65,6 +67,9 @@ class Treatise:
     books: int
     chapters: tuple[int, ...]   # chapters in each book, from the volume's contents
     stanzas: int = 0            # a stanza commentary's stanzas (then no books)
+    maxims: int = 0             # a book of maxims: how many, numbered through its sections
+    sections: int = 0           # and its numbered sections
+    genre: str = GENRE
 
 
 TREATISES = (
@@ -74,6 +79,8 @@ TREATISES = (
              "living-flame-of-love", "The Living Flame of Love", 1585, 0, (), stanzas=4),
     Treatise("lewis-spiritual-canticle", "completeworksofs02johnuoft",
              "spiritual-canticle", "A Spiritual Canticle of the Soul", 1584, 0, (), stanzas=40),
+    Treatise("lewis-spiritual-maxims", "completeworksofs02johnuoft", "spiritual-maxims",
+             "Spiritual Maxims", 1591, 0, (), maxims=363, sections=12, genre="other"),
 )
 
 _ROMAN = {"I": 1, "V": 5, "X": 10, "L": 50}
@@ -126,6 +133,8 @@ class _Chapter:
     title: str | None = None   # Lewis's title for the chapter, as printed
     paragraphs: list[str] = field(default_factory=list)
     pages: list[str] = field(default_factory=list)
+    # Headings the chapter's text holds (a speaker, a sub-head), by their text: its level.
+    heads: dict[str, int] = field(default_factory=dict)
 
 
 _STANZA_HEAD = re.compile(r"^STANZA ([IVXL]+)\.$")
@@ -149,7 +158,8 @@ def stanza_chapters(treatise: Treatise, passages: list[dict]) -> list[_Chapter]:
         nonlocal intro
         chapter = _Chapter(key, label)
         if intro is not None:
-            chapter.paragraphs, chapter.pages, intro = intro.paragraphs, intro.pages, None
+            chapter.paragraphs, chapter.pages, chapter.heads = intro.paragraphs, intro.pages, intro.heads
+            intro = None
         out.append(chapter)
 
     for p in passages:
@@ -193,6 +203,7 @@ def stanza_chapters(treatise: Treatise, passages: list[dict]) -> list[_Chapter]:
                 open_stanza(f"stanza-{a}", f"Stanzas {m.group(1)} and {m.group(2)}")
             elif para in SPEAKERS and out:
                 (intro or out[-1]).paragraphs.append(SPEAKERS[para])
+                (intro or out[-1]).heads[SPEAKERS[para]] = 3
             elif _STANZA_DROPPED.match(para) or para.upper() == para and not out:
                 continue
             else:
@@ -214,10 +225,69 @@ def stanza_chapters(treatise: Treatise, passages: list[dict]) -> list[_Chapter]:
     return out
 
 
+_SECTION_NUMERAL = re.compile(r"^([IVXL]+)\.$")
+_MAXIM = re.compile(r"^(\d+)\. ")
+
+
+def maxim_chapters(treatise: Treatise, passages: list[dict]) -> list[_Chapter]:
+    """A book of maxims' chapters: the Prologue, then one per numbered section ("IV." and
+    its title in capitals under it), whose sub-heads in capitals ("FEAR OF GOD.") stay in
+    its text, in title case, marked as level-2 headings. The maxims must run 1, 2, 3
+    through the book, and the sections too."""
+    out: list[_Chapter] = []
+    section = maxim = 0
+    title_next = False
+    for p in passages:
+        for k, para in enumerate(q.strip() for q in p["text"].split("\n\n") if q.strip()):
+            if k == 0 and p.get("continues"):
+                if not out or not out[-1].paragraphs:
+                    raise ValueError(f"{treatise.work}: {p['id']} continues no paragraph")
+                out[-1].paragraphs[-1] += " " + para
+            elif para == "PROLOGUE." and not out:
+                out.append(_Chapter("prologue", "Prologue"))
+            elif m := _SECTION_NUMERAL.match(para):
+                if roman(m.group(1)) != section + 1:
+                    raise ValueError(f"{treatise.work}: section {para!r} after {section}")
+                section += 1
+                out.append(_Chapter(f"section-{section}", f"Section {m.group(1)}"))
+                title_next = True
+            elif title_next:
+                title_next = False
+                title = smart_title_case(para).rstrip(".,")
+                out[-1].label += f". {title}"
+                out[-1].title = title + "."
+            elif para.upper() == para and not _MAXIM.match(para):
+                if not out:
+                    continue        # the book's title over its Prologue
+                head = smart_title_case(para)
+                out[-1].paragraphs.append(head)
+                out[-1].heads[head] = 2
+            else:
+                if not out:
+                    raise ValueError(f"{treatise.work}: text outside a chapter in {p['id']}: {para[:60]!r}")
+                if m := _MAXIM.match(para):
+                    if int(m.group(1)) != maxim + 1:
+                        raise ValueError(f"{treatise.work}: maxim {m.group(1)} after {maxim}")
+                    maxim += 1
+                out[-1].paragraphs.append(para)
+            if out:
+                for pg in p["pages"]:
+                    if pg and pg not in out[-1].pages:
+                        out[-1].pages.append(pg)
+    if (section, maxim) != (treatise.sections, treatise.maxims):
+        raise ValueError(f"{treatise.work}: {section} sections and {maxim} maxims, the book "
+                         f"has {treatise.sections} and {treatise.maxims}")
+    if empty := [c.key for c in out if not c.paragraphs]:
+        raise ValueError(f"{treatise.work}: chapters with no text: {empty}")
+    return out
+
+
 def chapters(treatise: Treatise, passages: list[dict]) -> list[_Chapter]:
     """The treatise's chapters, in order, read off the frozen passages' paragraphs."""
     if treatise.stanzas:
         return stanza_chapters(treatise, passages)
+    if treatise.maxims:
+        return maxim_chapters(treatise, passages)
     out: list[_Chapter] = []
     book = 0
     title_next = False
@@ -282,16 +352,17 @@ def _numeral(n: int) -> str:
     return out
 
 
-def _pieces(paragraphs: list[str]) -> list[tuple[int, str]]:
+def _pieces(paragraphs: list[str], heads: Iterable[str] = ()) -> list[tuple[int, str]]:
     """(first paragraph, text) of each piece: paragraphs packed up to `MAX_CHARS`, and a
-    longer paragraph cut on its own."""
+    longer paragraph cut on its own. A heading the text holds (`heads`) goes with the
+    paragraph under it, never ends a piece."""
+    heads = frozenset(heads)
     out: list[tuple[int, str]] = []
     current: list[str] = []
     first = 0
     for i, para in enumerate(paragraphs):
         if current and len("\n\n".join(current + [para])) > MAX_CHARS:
-            # A speaker's name goes with the stanza under it, never ends a piece.
-            held = [current.pop()] if len(current) > 1 and current[-1] in _SPEAKER_TEXT else []
+            held = [current.pop()] if len(current) > 1 and current[-1] in heads else []
             out.append((first, "\n\n".join(current)))
             current, first = held, i - len(held)
         if not current:
@@ -305,11 +376,17 @@ def _pieces(paragraphs: list[str]) -> list[tuple[int, str]]:
     return pieces
 
 
-_SPEAKER_TEXT = frozenset(SPEAKERS.values())
+def _head_marks(content: str, heads: dict[str, int]) -> list[dict]:
+    """A mark for each of the chapter's headings the passage holds, at its level."""
+    return [mark(a, b, level=heads[content[a:b]]) for a, b in paragraphs(content)
+            if content[a:b] in heads]
 
 
-def _speaker_marks(content: str) -> list[dict]:
-    return [mark(a, b, level=3) for a, b in paragraphs(content) if content[a:b] in _SPEAKER_TEXT]
+def _maxim_range(body: str) -> str | None:
+    numbers = [int(m.group(1)) for m in (_MAXIM.match(q) for q in body.split("\n\n")) if m]
+    if not numbers:
+        return None
+    return f"maxim {numbers[0]}" if len(numbers) == 1 else f"maxims {numbers[0]}–{numbers[-1]}"
 
 
 def source_key(treatise: Treatise) -> str:
@@ -322,7 +399,7 @@ def build_document(treatise: Treatise, text: dict | None = None) -> Document:
     passages: list[Passage] = []
     for chapter in chapters(treatise, data["passages"]):
         chapter_key = make_anchor(treatise.slug, *chapter.key.split("/"))
-        pieces = _pieces([strip_calls(q) for q in chapter.paragraphs])
+        pieces = _pieces([strip_calls(q) for q in chapter.paragraphs], chapter.heads)
         # A label is clipped as the CCEL works' are (`thml_doc`); a title it cuts opens the
         # chapter's text as its heading, so the reader still shows it whole.
         label = clip_label(chapter.label)
@@ -335,10 +412,15 @@ def build_document(treatise: Treatise, text: dict | None = None) -> Document:
                 + (f"-{seen[first]}" if seen[first] > 1 else ""))
             short = chapter.label.split(". ", 1)[0]
             content, marks = prepend(held if k == 1 else [], clean_text(body))
-            marks = sorted([*marks, *_speaker_marks(content)], key=lambda m: m["at"])
+            marks = sorted([*marks, *_head_marks(content, chapter.heads)], key=lambda m: m["at"])
+            # A book of maxims is cited by number ("Spiritual Maxims, Section IV, maxims
+            # 105–131"); its passages are whole maxims.
+            numbers = _maxim_range(body) if treatise.maxims else None
+            reference = (f"{treatise.title}, {short}, {numbers}" if numbers else
+                         piece_reference(f"{treatise.title}, {short}", None, None, k, len(pieces)))
             passage = Passage(
                 content=content,
-                reference=piece_reference(f"{treatise.title}, {short}", None, None, k, len(pieces)),
+                reference=reference,
                 anchor=anchor, chapter_key=chapter_key, chapter_label=label,
                 position=len(passages), unit_label=None,
                 metadata=with_headings({"pages": chapter.pages}, marks))
@@ -351,7 +433,7 @@ def build_document(treatise: Treatise, text: dict | None = None) -> Document:
                   # The scan lies in `sources/theologians/`, beside this source key's folder.
                   "source_file": f"../theologians/{treatise.scan}/",
                   "url": f"https://archive.org/details/{treatise.scan}",
-                  "genre": GENRE, "anchor_scheme": ANCHOR_SCHEME},
+                  "genre": treatise.genre, "anchor_scheme": ANCHOR_SCHEME},
         passages=passages)
 
 
