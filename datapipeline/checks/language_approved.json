@@ -40,6 +40,16 @@
   "sha1": "4f8ff8f93b7550d1508992ef2504580d52bd2869"
  },
  {
+  "document_id": "05d82d62-3b6a-5846-b3ff-292a3b783d65",
+  "anchor": "firmissimam-constantiam/8",
+  "collection": "encyclicals",
+  "title": "Firmissimam Constantiam",
+  "language": "la",
+  "words": 6,
+  "starts": "christo singuli autem alter alterius membra",
+  "sha1": "bcc309e05d62f53328bb02e010094a691a28ec1a"
+ },
+ {
   "document_id": "078efd37-bdf3-5fc2-a605-6069671b61bb",
   "anchor": "directory-on-popular-piety-and-the-liturgy/177",
   "collection": "roman-curia",
@@ -600,6 +610,16 @@
   "sha1": "e2bd711c6ebd2ba0194b46fcd54bc4c136c68eb0"
  },
  {
+  "document_id": "182b14db-4789-52ba-8e1b-0ed0659ee095",
+  "anchor": "u16",
+  "collection": "medieval",
+  "title": "Letters of Catherine Benincasa",
+  "language": "it",
+  "words": 5,
+  "starts": "neri di landoccio dei pagliaresi",
+  "sha1": "91fdd149e11330e3f547aee4b386ee7ebd234363"
+ },
+ {
   "document_id": "1d826226-c98a-5fd0-8aff-14da0ab48f75",
   "anchor": "spe-salvi/2",
   "collection": "encyclicals",
@@ -628,6 +648,26 @@
   "words": 14,
   "starts": "early church therefore reads est autem",
   "sha1": "4f61e5db5a7a18b63ae26cc410187434f6fa61b9"
+ },
+ {
+  "document_id": "20830564-4185-5a4d-9873-031cba6ee9fa",
+  "anchor": "letter-to-the-brothers-of-charity-on-patients-in-psychiatric-hospitals/sec-0/part-1",
+  "collection": "roman-curia",
+  "title": "Letter to the Brothers of Charity on Patients in Psychiatric Hospitals",
+  "language": "fr",
+  "words": 8,
+  "starts": "association provincialat des frères de la",
+  "sha1": "c775e8ce2fd6877b33798a1aa2dddab4ef785ce3"
+ },
+ {
+  "document_id": "20830564-4185-5a4d-9873-031cba6ee9fa",
+  "anchor": "letter-to-the-brothers-of-charity-on-patients-in-psychiatric-hospitals/sec-0/part-5",
+  "collection": "roman-curia",
+  "title": "Letter to the Brothers of Charity on Patients in Psychiatric Hospitals",
+  "language": "fr",
+  "words": 8,
+  "starts": "association provincialat des frères de la",
+  "sha1": "c775e8ce2fd6877b33798a1aa2dddab4ef785ce3"
  },
  {
   "document_id": "237081c4-64d8-52d2-a19e-66d6e5f01f1f",
@@ -688,6 +728,16 @@
   "words": 11,
   "starts": "nemo autem illam carnem manducat nisi",
   "sha1": "230d773941493e300388f0aa3cc3e7e3651ca1c6"
+ },
+ {
+  "document_id": "2773f1b2-0d66-5b9e-a20d-aedbdbc0c98d",
+  "anchor": "slavorum-apostoli/13",
+  "collection": "encyclicals",
+  "title": "Slavorum Apostoli",
+  "language": "la",
+  "words": 6,
+  "starts": "jesus priestly prayer ut unum sint",
+  "sha1": "8355c0f22746cec07ba9c0c53df05a90e32880cf"
  },
  {
   "document_id": "2b203418-38ab-5ae0-982a-0ce7ef1af3fb",
@@ -1260,6 +1310,26 @@
   "sha1": "1c87eba77e9624225a10bd6e12f298871eeb3674"
  },
  {
+  "document_id": "3a628741-60e6-554c-ab96-30f6359796de",
+  "anchor": "vehementer-nos/3",
+  "collection": "encyclicals",
+  "title": "Vehementer Nos",
+  "language": "la",
+  "words": 33,
+  "starts": "pernicious error civitates non possunt citra",
+  "sha1": "3760cd044e17650d46ec9073f8f07be42eed384c"
+ },
+ {
+  "document_id": "3a628741-60e6-554c-ab96-30f6359796de",
+  "anchor": "vehementer-nos/3",
+  "collection": "encyclicals",
+  "title": "Vehementer Nos",
+  "language": "la",
+  "words": 20,
+  "starts": "soul quaedam intercedat necesse est ordinata",
+  "sha1": "630379bd21f8eef5817f64ec7db5d99fecae7ce7"
+ },
+ {
   "document_id": "3accd4fa-5d35-53be-8436-a4f13c99321b",
   "anchor": "responses-to-cardinal-duka-on-the-eucharist-for-the-divorced-in-a-new-union/4",
   "collection": "roman-curia",
@@ -1410,6 +1480,16 @@
   "sha1": "85ff4adf064896b42c808e84e173c14bf6baae86"
  },
  {
+  "document_id": "5c1570db-b85e-57de-8e9d-27ecf862994a",
+  "anchor": "u8/from-p329",
+  "collection": "theologians",
+  "title": "Lectures on the History of the Turks in Their Relation to Europe",
+  "language": "la",
+  "words": 7,
+  "starts": "poet suis et ipsa roma viribus",
+  "sha1": "d668538fce0a1bbe0b0182453704d1495a47b7dd"
+ },
+ {
   "document_id": "5e3992d5-a8bb-583b-aaf9-41fedcd890d3",
   "anchor": "v.IV_1.10",
   "collection": "church-fathers",
@@ -1508,6 +1588,26 @@
   "words": 6,
   "starts": "encyclical letter ut unum sint certainly",
   "sha1": "35066ef3ad27579e05f3723ff4bc38412dcd2ec3"
+ },
+ {
+  "document_id": "6034e483-2014-5e86-a258-b2f13c6908bb",
+  "anchor": "ad-catholici-sacerdotii/10",
+  "collection": "encyclicals",
+  "title": "Ad Catholici Sacerdotii",
+  "language": "la",
+  "words": 5,
+  "starts": "quae sunt ad deum ordained",
+  "sha1": "af0a8e5d3bac648db1982cac63f174f8b0f25bee"
+ },
+ {
+  "document_id": "6034e483-2014-5e86-a258-b2f13c6908bb",
+  "anchor": "ad-catholici-sacerdotii/35",
+  "collection": "encyclicals",
+  "title": "Ad Catholici Sacerdotii",
+  "language": "la",
+  "words": 8,
+  "starts": "us agnoscite quod agitis imitamini quod",
+  "sha1": "cedf324b54aef97e3d2019091aedc4166b9a2467"
  },
  {
   "document_id": "651697d9-8c30-5204-be8e-beb54b80a68b",
@@ -1610,6 +1710,16 @@
   "sha1": "28919ce7b01bcd51cfc2461a80dc0bd098989643"
  },
  {
+  "document_id": "840e4eb1-2f80-57f1-ad88-c95870dbfbc7",
+  "anchor": "u4",
+  "collection": "theologians",
+  "title": "The Dream of Gerontius",
+  "language": "it",
+  "words": 5,
+  "starts": "day afresh afresh ha ha",
+  "sha1": "7e780b7d15549aea34fe0e336662373b3eb238c8"
+ },
+ {
   "document_id": "8548da71-b46a-5411-ac69-204ccf7322e0",
   "anchor": "council-of-vienne/series-1/canon/14",
   "collection": "councils",
@@ -1698,6 +1808,16 @@
   "words": 5,
   "starts": "jesus ut unum sint jn",
   "sha1": "6389582c2973634ba67e9a3f365a25162ba13188"
+ },
+ {
+  "document_id": "92bbeb91-9e2b-57ec-8217-f003e79c3b19",
+  "anchor": "concerning-the-reply-on-the-teaching-contained-in-ordinatio-sacerdotalis/sec-0/part-5",
+  "collection": "roman-curia",
+  "title": "Concerning the Reply on the Teaching Contained in Ordinatio Sacerdotalis",
+  "language": "la",
+  "words": 14,
+  "starts": "quod semper quod ubique et quod",
+  "sha1": "592947dbb2b1fb2a337012005ce37e950bb0f06a"
  },
  {
   "document_id": "92c7ab9f-fe71-5247-8669-44fbc67085a4",
@@ -2038,6 +2158,26 @@
   "words": 5,
   "starts": "ne leve pas mais releve",
   "sha1": "ab689b2d7b24f8564a7b7f4c8f4c7d1aef48eb9e"
+ },
+ {
+  "document_id": "97f9cfe9-b054-5268-bee6-909218e04000",
+  "anchor": "non-abbiamo-bisogno/1",
+  "collection": "encyclicals",
+  "title": "Non Abbiamo Bisogno",
+  "language": "it",
+  "words": 5,
+  "starts": "e al modo ancor m'offende",
+  "sha1": "6939b5b82da8814a1b1662e01f32d1006da5c5fb"
+ },
+ {
+  "document_id": "9949caa0-9b36-57b8-a11d-ad5e19aeaf19",
+  "anchor": "desiderio-desideravi/61",
+  "collection": "papal-documents",
+  "title": "Desiderio Desideravi",
+  "language": "la",
+  "words": 8,
+  "starts": "council fathers cum petro et sub",
+  "sha1": "7d25ba6b8dee51642f5e6c7892419f5d8f5d9e28"
  },
  {
   "document_id": "9a3661e6-dc89-509f-b191-ec2adbf5c695",

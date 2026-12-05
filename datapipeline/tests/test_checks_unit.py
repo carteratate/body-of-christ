@@ -89,6 +89,24 @@ def test_covered_and_uncovered_sentence():
     assert result.documents[doc.id].covered_chars == first
 
 
+def test_a_text_in_pages_is_measured_page_by_page():
+    rulers = "We do honor to your authority and your sovereignty, we respect your office."
+    artists = "We now address you, artists, who are taken up with beauty and work for it."
+    units = [S.SourceUnit("a.html", None, rulers, "body"),
+             S.SourceUnit("b.html", None, artists, "body")]
+    meta = {"source_files": ["a.html", "b.html"]}
+
+    def built(first, second):
+        one, two = _passage(first, anchor="m/1"), _passage(second, anchor="m/2")
+        one.metadata, two.metadata = {"source_file": "a.html"}, {"source_file": "b.html"}
+        return _doc([one, two], collection="councils-test", metadata=meta)
+
+    right = C.coverage("councils-test", [built(rulers, artists)], units).files
+    assert (right["a.html"].pct, right["b.html"].pct) == (100.0, 100.0)
+    swapped = C.coverage("councils-test", [built(artists, rulers)], units).files
+    assert (swapped["a.html"].pct, swapped["b.html"].pct) == (0.0, 0.0)
+
+
 def test_short_sentences_are_counted_apart():
     units = [S.SourceUnit("ccc.json", "1", "Too short. Amen.", "body")]
     f = C.coverage("catechism", [_doc([])], units).files["ccc.json"]
