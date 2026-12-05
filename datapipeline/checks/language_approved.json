@@ -40,6 +40,16 @@
   "sha1": "4f8ff8f93b7550d1508992ef2504580d52bd2869"
  },
  {
+  "document_id": "05d82d62-3b6a-5846-b3ff-292a3b783d65",
+  "anchor": "firmissimam-constantiam/8",
+  "collection": "encyclicals",
+  "title": "Firmissimam Constantiam",
+  "language": "la",
+  "words": 6,
+  "starts": "christo singuli autem alter alterius membra",
+  "sha1": "bcc309e05d62f53328bb02e010094a691a28ec1a"
+ },
+ {
   "document_id": "078efd37-bdf3-5fc2-a605-6069671b61bb",
   "anchor": "directory-on-popular-piety-and-the-liturgy/177",
   "collection": "roman-curia",
@@ -720,6 +730,16 @@
   "sha1": "230d773941493e300388f0aa3cc3e7e3651ca1c6"
  },
  {
+  "document_id": "2773f1b2-0d66-5b9e-a20d-aedbdbc0c98d",
+  "anchor": "slavorum-apostoli/13",
+  "collection": "encyclicals",
+  "title": "Slavorum Apostoli",
+  "language": "la",
+  "words": 6,
+  "starts": "jesus priestly prayer ut unum sint",
+  "sha1": "8355c0f22746cec07ba9c0c53df05a90e32880cf"
+ },
+ {
   "document_id": "2b203418-38ab-5ae0-982a-0ce7ef1af3fb",
   "anchor": "inter-praecipuas/1",
   "collection": "encyclicals",
@@ -1290,6 +1310,26 @@
   "sha1": "1c87eba77e9624225a10bd6e12f298871eeb3674"
  },
  {
+  "document_id": "3a628741-60e6-554c-ab96-30f6359796de",
+  "anchor": "vehementer-nos/3",
+  "collection": "encyclicals",
+  "title": "Vehementer Nos",
+  "language": "la",
+  "words": 33,
+  "starts": "pernicious error civitates non possunt citra",
+  "sha1": "3760cd044e17650d46ec9073f8f07be42eed384c"
+ },
+ {
+  "document_id": "3a628741-60e6-554c-ab96-30f6359796de",
+  "anchor": "vehementer-nos/3",
+  "collection": "encyclicals",
+  "title": "Vehementer Nos",
+  "language": "la",
+  "words": 20,
+  "starts": "soul quaedam intercedat necesse est ordinata",
+  "sha1": "630379bd21f8eef5817f64ec7db5d99fecae7ce7"
+ },
+ {
   "document_id": "3accd4fa-5d35-53be-8436-a4f13c99321b",
   "anchor": "responses-to-cardinal-duka-on-the-eucharist-for-the-divorced-in-a-new-union/4",
   "collection": "roman-curia",
@@ -1538,6 +1578,26 @@
   "words": 6,
   "starts": "encyclical letter ut unum sint certainly",
   "sha1": "35066ef3ad27579e05f3723ff4bc38412dcd2ec3"
+ },
+ {
+  "document_id": "6034e483-2014-5e86-a258-b2f13c6908bb",
+  "anchor": "ad-catholici-sacerdotii/10",
+  "collection": "encyclicals",
+  "title": "Ad Catholici Sacerdotii",
+  "language": "la",
+  "words": 5,
+  "starts": "quae sunt ad deum ordained",
+  "sha1": "af0a8e5d3bac648db1982cac63f174f8b0f25bee"
+ },
+ {
+  "document_id": "6034e483-2014-5e86-a258-b2f13c6908bb",
+  "anchor": "ad-catholici-sacerdotii/35",
+  "collection": "encyclicals",
+  "title": "Ad Catholici Sacerdotii",
+  "language": "la",
+  "words": 8,
+  "starts": "us agnoscite quod agitis imitamini quod",
+  "sha1": "cedf324b54aef97e3d2019091aedc4166b9a2467"
  },
  {
   "document_id": "651697d9-8c30-5204-be8e-beb54b80a68b",
@@ -2078,6 +2138,26 @@
   "words": 5,
   "starts": "ne leve pas mais releve",
   "sha1": "ab689b2d7b24f8564a7b7f4c8f4c7d1aef48eb9e"
+ },
+ {
+  "document_id": "97f9cfe9-b054-5268-bee6-909218e04000",
+  "anchor": "non-abbiamo-bisogno/1",
+  "collection": "encyclicals",
+  "title": "Non Abbiamo Bisogno",
+  "language": "it",
+  "words": 5,
+  "starts": "e al modo ancor m'offende",
+  "sha1": "6939b5b82da8814a1b1662e01f32d1006da5c5fb"
+ },
+ {
+  "document_id": "9949caa0-9b36-57b8-a11d-ad5e19aeaf19",
+  "anchor": "desiderio-desideravi/61",
+  "collection": "papal-documents",
+  "title": "Desiderio Desideravi",
+  "language": "la",
+  "words": 8,
+  "starts": "council fathers cum petro et sub",
+  "sha1": "7d25ba6b8dee51642f5e6c7892419f5d8f5d9e28"
  },
  {
   "document_id": "9a3661e6-dc89-509f-b191-ec2adbf5c695",

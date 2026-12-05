@@ -1,17 +1,17 @@
 {
  "measured_on": {
-  "apostolic-exhortations": "feat/203-papal-universal-law e5c9867",
+  "apostolic-exhortations": "feat/papal-sweep-1 5e66041b",
   "bible": "feat/1.4a-bible-every-verse 66c7561",
   "canon-law": "feat/400-canon-868-ore 024d6ee",
   "catechism": "worktree-bridge-cse_01MzvQVhQofyfUudPetZQnd3 7ae3d38",
   "church-fathers": "worktree-bridge-cse_01MzvQViEs9wBfe6rarDy8XB 7e34df7",
-  "councils": "feat/1.2b-trent-waterworth 656e43a",
-  "encyclicals": "worktree-bridge-cse_01A8fdmje4m5ou3yKwMSugB5 aee69b1",
+  "church-law": "feat/papal-sweep-1 5e66041b",
+  "councils": "feat/vat2-closing-texts 08f3a3f1",
+  "encyclicals": "feat/papal-sweep-1 5e66041b",
   "medieval": "feat/5.6b-bernard-letters 8d40f3c5",
-  "papal-documents": "feat/203-papal-universal-law e5c9867",
-  "summa": "feat/1.7-summa-adapter 74b5329",
-  "church-law": "feat/203-papal-universal-law e5c9867",
-  "roman-curia": "feat/5.3a-ddf-additions e94b1850"
+  "papal-documents": "feat/papal-sweep-1 5e66041b",
+  "roman-curia": "feat/5.3a-ddf-additions e94b1850",
+  "summa": "feat/1.7-summa-adapter 74b5329"
  },
  "files": {
   "apostolic-exhortations/africae-munus.html": {
@@ -31,8 +31,8 @@
   },
   "apostolic-exhortations/christifideles-laici.html": {
    "body_chars": 237780,
-   "covered_chars": 237692,
-   "pct": 99.96
+   "covered_chars": 237780,
+   "pct": 100.0
   },
   "apostolic-exhortations/christus-vivit.html": {
    "body_chars": 181617,
@@ -76,8 +76,8 @@
   },
   "apostolic-exhortations/evangelica-testificatio.html": {
    "body_chars": 50697,
-   "covered_chars": 50660,
-   "pct": 99.93
+   "covered_chars": 50697,
+   "pct": 100.0
   },
   "apostolic-exhortations/familiaris-consortio.html": {
    "body_chars": 201650,
@@ -101,8 +101,8 @@
   },
   "apostolic-exhortations/marialis-cultus.html": {
    "body_chars": 93354,
-   "covered_chars": 93200,
-   "pct": 99.84
+   "covered_chars": 93293,
+   "pct": 99.93
   },
   "apostolic-exhortations/pastores-dabo-vobis.html": {
    "body_chars": 307327,
@@ -120,29 +120,29 @@
    "pct": 100.0
   },
   "apostolic-exhortations/reconciliatio-et-paenitentia.html": {
-   "body_chars": 159128,
-   "covered_chars": 159128,
+   "body_chars": 159123,
+   "covered_chars": 159123,
    "pct": 100.0
   },
   "apostolic-exhortations/redemptionis-donum.html": {
    "body_chars": 59021,
-   "covered_chars": 58979,
-   "pct": 99.93
+   "covered_chars": 59021,
+   "pct": 100.0
   },
   "apostolic-exhortations/redemptoris-custos.html": {
    "body_chars": 49339,
-   "covered_chars": 49251,
-   "pct": 99.82
+   "covered_chars": 49339,
+   "pct": 100.0
   },
   "apostolic-exhortations/sacramentum-caritatis.html": {
-   "body_chars": 159546,
-   "covered_chars": 156000,
+   "body_chars": 159540,
+   "covered_chars": 155994,
    "pct": 97.78
   },
   "apostolic-exhortations/signum-magnum.html": {
    "body_chars": 21881,
-   "covered_chars": 21831,
-   "pct": 99.77
+   "covered_chars": 21881,
+   "pct": 100.0
   },
   "apostolic-exhortations/verbum-domini.html": {
    "body_chars": 233723,
@@ -789,10 +789,20 @@
    "covered_chars": 2002679,
    "pct": 98.94
   },
+  "church-fathers/npnf114.xml": {
+   "body_chars": 2300045,
+   "covered_chars": 2291021,
+   "pct": 99.61
+  },
+  "church-fathers/npnf113.xml": {
+   "body_chars": 2508438,
+   "covered_chars": 2504256,
+   "pct": 99.83
+  },
   "church-fathers/npnf204.xml": {
-   "body_chars": 137123,
-   "covered_chars": 137092,
-   "pct": 99.98
+   "body_chars": 2205469,
+   "covered_chars": 2181426,
+   "pct": 98.91
   },
   "church-fathers/npnf207.xml": {
    "body_chars": 1739439,
@@ -855,8 +865,8 @@
    "pct": 100.0
   },
   "church-law/universi-dominici-gregis.html": {
-   "body_chars": 74773,
-   "covered_chars": 74178,
+   "body_chars": 74768,
+   "covered_chars": 74173,
    "pct": 99.2
   },
   "councils/ecum-19-council-of-trent.html": {
@@ -879,6 +889,46 @@
    "covered_chars": 54198,
    "pct": 100.0
   },
+  "councils/vat2-closing-messages-of-the-council-to-artists.html": {
+   "body_chars": 1606,
+   "covered_chars": 1606,
+   "pct": 100.0
+  },
+  "councils/vat2-closing-messages-of-the-council-to-men-of-thought-and-science.html": {
+   "body_chars": 2775,
+   "covered_chars": 2775,
+   "pct": 100.0
+  },
+  "councils/vat2-closing-messages-of-the-council-to-rulers.html": {
+   "body_chars": 2947,
+   "covered_chars": 2947,
+   "pct": 100.0
+  },
+  "councils/vat2-closing-messages-of-the-council-to-the-poor-the-sick-and-the-suffering.html": {
+   "body_chars": 1957,
+   "covered_chars": 1957,
+   "pct": 100.0
+  },
+  "councils/vat2-closing-messages-of-the-council-to-the-workers.html": {
+   "body_chars": 3093,
+   "covered_chars": 3093,
+   "pct": 100.0
+  },
+  "councils/vat2-closing-messages-of-the-council-to-the-young.html": {
+   "body_chars": 2833,
+   "covered_chars": 2833,
+   "pct": 100.0
+  },
+  "councils/vat2-closing-messages-of-the-council-to-women.html": {
+   "body_chars": 2845,
+   "covered_chars": 2845,
+   "pct": 100.0
+  },
+  "councils/vat2-closing-messages-of-the-council.html": {
+   "body_chars": 2171,
+   "covered_chars": 2171,
+   "pct": 100.0
+  },
   "councils/vat2-dei-verbum.html": {
    "body_chars": 28163,
    "covered_chars": 28163,
@@ -899,9 +949,19 @@
    "covered_chars": 23290,
    "pct": 100.0
   },
+  "councils/vat2-in-spiritu-sancto-closing-of-the-council.html": {
+   "body_chars": 2321,
+   "covered_chars": 2321,
+   "pct": 100.0
+  },
   "councils/vat2-inter-mirifica.html": {
    "body_chars": 19345,
    "covered_chars": 19345,
+   "pct": 100.0
+  },
+  "councils/vat2-joint-catholic-orthodox-declaration.html": {
+   "body_chars": 4331,
+   "covered_chars": 4331,
    "pct": 100.0
   },
   "councils/vat2-lumen-gentium.html": {
@@ -944,9 +1004,44 @@
    "covered_chars": 40860,
    "pct": 100.0
   },
+  "encyclicals/acerbo-nimis.html": {
+   "body_chars": 25319,
+   "covered_chars": 25319,
+   "pct": 100.0
+  },
+  "encyclicals/ad-beatissimi-apostolorum.html": {
+   "body_chars": 35820,
+   "covered_chars": 35596,
+   "pct": 99.37
+  },
+  "encyclicals/ad-caeli-reginam.html": {
+   "body_chars": 26864,
+   "covered_chars": 26656,
+   "pct": 99.23
+  },
+  "encyclicals/ad-catholici-sacerdotii.html": {
+   "body_chars": 86923,
+   "covered_chars": 86923,
+   "pct": 100.0
+  },
+  "encyclicals/ad-diem-illum-laetissimum.html": {
+   "body_chars": 33386,
+   "covered_chars": 33386,
+   "pct": 100.0
+  },
   "encyclicals/aeterni-patris.html": {
    "body_chars": 46065,
    "covered_chars": 46065,
+   "pct": 100.0
+  },
+  "encyclicals/annum-sacrum.html": {
+   "body_chars": 13842,
+   "covered_chars": 13842,
+   "pct": 100.0
+  },
+  "encyclicals/arcanum-divinae.html": {
+   "body_chars": 48031,
+   "covered_chars": 48031,
    "pct": 100.0
   },
   "encyclicals/caritas-in-veritate.html": {
@@ -956,8 +1051,18 @@
   },
   "encyclicals/centesimus-annus.html": {
    "body_chars": 152748,
-   "covered_chars": 152382,
-   "pct": 99.76
+   "covered_chars": 152464,
+   "pct": 99.81
+  },
+  "encyclicals/christi-matri.html": {
+   "body_chars": 8885,
+   "covered_chars": 8885,
+   "pct": 100.0
+  },
+  "encyclicals/communium-rerum.html": {
+   "body_chars": 63909,
+   "covered_chars": 63909,
+   "pct": 100.0
   },
   "encyclicals/deus-caritas-est.html": {
    "body_chars": 87720,
@@ -969,15 +1074,30 @@
    "covered_chars": 151910,
    "pct": 100.0
   },
+  "encyclicals/diuturnum.html": {
+   "body_chars": 29208,
+   "covered_chars": 29208,
+   "pct": 100.0
+  },
   "encyclicals/dives-in-misericordia.html": {
    "body_chars": 96370,
-   "covered_chars": 96285,
-   "pct": 99.91
+   "covered_chars": 96370,
+   "pct": 100.0
+  },
+  "encyclicals/divini-illius-magistri.html": {
+   "body_chars": 74922,
+   "covered_chars": 74708,
+   "pct": 99.71
   },
   "encyclicals/dominum-et-vivificantem.html": {
    "body_chars": 171826,
-   "covered_chars": 171686,
-   "pct": 99.92
+   "covered_chars": 171768,
+   "pct": 99.97
+  },
+  "encyclicals/e-supremi.html": {
+   "body_chars": 24744,
+   "covered_chars": 24744,
+   "pct": 100.0
   },
   "encyclicals/ecclesia-de-eucharistia.html": {
    "body_chars": 92976,
@@ -985,33 +1105,63 @@
    "pct": 99.76
   },
   "encyclicals/evangelii-gaudium.html": {
-   "body_chars": 274839,
-   "covered_chars": 271504,
+   "body_chars": 274694,
+   "covered_chars": 271359,
    "pct": 98.79
   },
   "encyclicals/evangelii-nuntiandi.html": {
-   "body_chars": 114153,
-   "covered_chars": 114071,
-   "pct": 99.93
+   "body_chars": 114103,
+   "covered_chars": 114103,
+   "pct": 100.0
+  },
+  "encyclicals/evangelii-praecones.html": {
+   "body_chars": 53685,
+   "covered_chars": 53473,
+   "pct": 99.61
   },
   "encyclicals/evangelium-vitae.html": {
    "body_chars": 259696,
    "covered_chars": 259532,
    "pct": 99.94
   },
+  "encyclicals/fidei-donum.html": {
+   "body_chars": 42690,
+   "covered_chars": 42690,
+   "pct": 100.0
+  },
   "encyclicals/fides-et-ratio.html": {
    "body_chars": 191503,
-   "covered_chars": 191439,
-   "pct": 99.97
+   "covered_chars": 191503,
+   "pct": 100.0
+  },
+  "encyclicals/firmissimam-constantiam.html": {
+   "body_chars": 29601,
+   "covered_chars": 29384,
+   "pct": 99.27
   },
   "encyclicals/fratelli-tutti.html": {
    "body_chars": 222927,
    "covered_chars": 222897,
    "pct": 99.99
   },
+  "encyclicals/fulgens-corona.html": {
+   "body_chars": 30014,
+   "covered_chars": 29723,
+   "pct": 99.03
+  },
+  "encyclicals/graves-de-communi-re.html": {
+   "body_chars": 30052,
+   "covered_chars": 30052,
+   "pct": 100.0
+  },
+  "encyclicals/haurietis-aquas.html": {
+   "body_chars": 85801,
+   "covered_chars": 85801,
+   "pct": 100.0
+  },
   "encyclicals/hf_ben-xv_enc_15091920_spiritus-paraclitus.html": {
-   "body_chars": 71750,
-   "covered_chars": 71750,
+   "body_chars": 71712,
+   "covered_chars": 71712,
    "pct": 100.0
   },
   "encyclicals/hf_j-xxiii_enc_11041963_pacem.html": {
@@ -1020,8 +1170,8 @@
    "pct": 100.0
   },
   "encyclicals/hf_j-xxiii_enc_15051961_mater.html": {
-   "body_chars": 121418,
-   "covered_chars": 121418,
+   "body_chars": 121408,
+   "covered_chars": 121408,
    "pct": 100.0
   },
   "encyclicals/hf_l-xiii_enc_01111885_immortale-dei.html": {
@@ -1040,8 +1190,8 @@
    "pct": 99.95
   },
   "encyclicals/hf_l-xiii_enc_18111893_providentissimus-deus.html": {
-   "body_chars": 60252,
-   "covered_chars": 59744,
+   "body_chars": 60248,
+   "covered_chars": 59740,
    "pct": 99.16
   },
   "encyclicals/hf_l-xiii_enc_20061888_libertas.html": {
@@ -1055,18 +1205,18 @@
    "pct": 100.0
   },
   "encyclicals/hf_p-vi_enc_03091965_mysterium.html": {
-   "body_chars": 47851,
-   "covered_chars": 47851,
+   "body_chars": 47836,
+   "covered_chars": 47836,
    "pct": 100.0
   },
   "encyclicals/hf_p-vi_enc_06081964_ecclesiam.html": {
-   "body_chars": 104988,
-   "covered_chars": 104988,
+   "body_chars": 104978,
+   "covered_chars": 104978,
    "pct": 100.0
   },
   "encyclicals/hf_p-vi_enc_25071968_humanae-vitae.html": {
-   "body_chars": 39560,
-   "covered_chars": 39249,
+   "body_chars": 39555,
+   "covered_chars": 39244,
    "pct": 99.21
   },
   "encyclicals/hf_p-x_enc_19070908_pascendi-dominici-gregis.html": {
@@ -1075,8 +1225,8 @@
    "pct": 100.0
   },
   "encyclicals/hf_p-xi_enc_11121925_quas-primas.html": {
-   "body_chars": 35048,
-   "covered_chars": 34848,
+   "body_chars": 35043,
+   "covered_chars": 34843,
    "pct": 99.43
   },
   "encyclicals/hf_p-xi_enc_14031937_mit-brennender-sorge.html": {
@@ -1085,18 +1235,18 @@
    "pct": 100.0
   },
   "encyclicals/hf_p-xi_enc_19301231_casti-connubii.html": {
-   "body_chars": 104896,
-   "covered_chars": 104896,
+   "body_chars": 104887,
+   "covered_chars": 104887,
    "pct": 100.0
   },
   "encyclicals/hf_p-xi_enc_19310515_quadragesimo-anno.html": {
-   "body_chars": 114179,
-   "covered_chars": 113916,
+   "body_chars": 114169,
+   "covered_chars": 113906,
    "pct": 99.77
   },
   "encyclicals/hf_p-xi_enc_19370319_divini-redemptoris.html": {
-   "body_chars": 71857,
-   "covered_chars": 71857,
+   "body_chars": 71844,
+   "covered_chars": 71844,
    "pct": 100.0
   },
   "encyclicals/hf_p-xii_apc_19501101_munificentissimus-deus.html": {
@@ -1105,29 +1255,44 @@
    "pct": 100.0
   },
   "encyclicals/hf_p-xii_enc_12081950_humani-generis.html": {
-   "body_chars": 36233,
-   "covered_chars": 35941,
+   "body_chars": 36228,
+   "covered_chars": 35936,
    "pct": 99.19
   },
   "encyclicals/hf_p-xii_enc_20111947_mediator-dei.html": {
-   "body_chars": 144900,
-   "covered_chars": 144900,
+   "body_chars": 144881,
+   "covered_chars": 144881,
    "pct": 100.0
   },
   "encyclicals/hf_p-xii_enc_29061943_mystici-corporis-christi.html": {
-   "body_chars": 105539,
-   "covered_chars": 105330,
+   "body_chars": 105496,
+   "covered_chars": 105287,
    "pct": 99.8
   },
   "encyclicals/hf_p-xii_enc_30091943_divino-afflante-spiritu.html": {
-   "body_chars": 58069,
-   "covered_chars": 57816,
+   "body_chars": 58065,
+   "covered_chars": 57812,
    "pct": 99.56
+  },
+  "encyclicals/humanum-genus.html": {
+   "body_chars": 46533,
+   "covered_chars": 46533,
+   "pct": 100.0
+  },
+  "encyclicals/in-plurimis.html": {
+   "body_chars": 38586,
+   "covered_chars": 38586,
+   "pct": 100.0
+  },
+  "encyclicals/inscrutabili-dei-consilio.html": {
+   "body_chars": 23676,
+   "covered_chars": 23676,
+   "pct": 100.0
   },
   "encyclicals/laborem-exercens.html": {
    "body_chars": 126585,
-   "covered_chars": 126283,
-   "pct": 99.76
+   "covered_chars": 126585,
+   "pct": 100.0
   },
   "encyclicals/laudato-si.html": {
    "body_chars": 224883,
@@ -1135,8 +1300,8 @@
    "pct": 99.98
   },
   "encyclicals/lumen-fidei.html": {
-   "body_chars": 100548,
-   "covered_chars": 100548,
+   "body_chars": 100500,
+   "covered_chars": 100500,
    "pct": 100.0
   },
   "encyclicals/magnifica-humanitas.html": {
@@ -1144,25 +1309,100 @@
    "covered_chars": 232209,
    "pct": 100.0
   },
+  "encyclicals/miranda-prorsus.html": {
+   "body_chars": 72383,
+   "covered_chars": 72383,
+   "pct": 100.0
+  },
+  "encyclicals/miserentissimus-redemptor.html": {
+   "body_chars": 33311,
+   "covered_chars": 33311,
+   "pct": 100.0
+  },
+  "encyclicals/mortalium-animos.html": {
+   "body_chars": 25000,
+   "covered_chars": 25000,
+   "pct": 100.0
+  },
+  "encyclicals/non-abbiamo-bisogno.html": {
+   "body_chars": 61178,
+   "covered_chars": 61178,
+   "pct": 100.0
+  },
+  "encyclicals/octobri-mense.html": {
+   "body_chars": 25027,
+   "covered_chars": 25027,
+   "pct": 100.0
+  },
+  "encyclicals/pacem-dei-munus-pulcherrimum.html": {
+   "body_chars": 17886,
+   "covered_chars": 17681,
+   "pct": 98.85
+  },
+  "encyclicals/pastoralis-officii.html": {
+   "body_chars": 8940,
+   "covered_chars": 8940,
+   "pct": 100.0
+  },
   "encyclicals/populorum-progressio.html": {
-   "body_chars": 67648,
-   "covered_chars": 67648,
+   "body_chars": 67623,
+   "covered_chars": 67623,
+   "pct": 100.0
+  },
+  "encyclicals/quamquam-pluries.html": {
+   "body_chars": 13474,
+   "covered_chars": 13474,
+   "pct": 100.0
+  },
+  "encyclicals/quod-apostolici-muneris.html": {
+   "body_chars": 21440,
+   "covered_chars": 21440,
    "pct": 100.0
   },
   "encyclicals/redemptor-hominis.html": {
    "body_chars": 120429,
-   "covered_chars": 120088,
-   "pct": 99.72
+   "covered_chars": 120172,
+   "pct": 99.79
   },
   "encyclicals/redemptoris-mater.html": {
-   "body_chars": 135106,
-   "covered_chars": 134885,
+   "body_chars": 135118,
+   "covered_chars": 134897,
    "pct": 99.84
   },
   "encyclicals/redemptoris-missio.html": {
    "body_chars": 178209,
-   "covered_chars": 178067,
-   "pct": 99.92
+   "covered_chars": 178149,
+   "pct": 99.97
+  },
+  "encyclicals/rerum-ecclesiae.html": {
+   "body_chars": 46584,
+   "covered_chars": 46584,
+   "pct": 100.0
+  },
+  "encyclicals/sacra-virginitas.html": {
+   "body_chars": 55237,
+   "covered_chars": 55037,
+   "pct": 99.64
+  },
+  "encyclicals/sapientiae-christianae.html": {
+   "body_chars": 53678,
+   "covered_chars": 53678,
+   "pct": 100.0
+  },
+  "encyclicals/satis-cognitum.html": {
+   "body_chars": 80007,
+   "covered_chars": 80007,
+   "pct": 100.0
+  },
+  "encyclicals/sertum-laetitiae.html": {
+   "body_chars": 30111,
+   "covered_chars": 30111,
+   "pct": 100.0
+  },
+  "encyclicals/slavorum-apostoli.html": {
+   "body_chars": 60986,
+   "covered_chars": 60986,
+   "pct": 100.0
   },
   "encyclicals/sollicitudo-rei-socialis.html": {
    "body_chars": 120392,
@@ -1174,15 +1414,30 @@
    "covered_chars": 104940,
    "pct": 100.0
   },
+  "encyclicals/summi-pontificatus.html": {
+   "body_chars": 71214,
+   "covered_chars": 71014,
+   "pct": 99.72
+  },
+  "encyclicals/ubi-arcano-dei-consilio.html": {
+   "body_chars": 64775,
+   "covered_chars": 64559,
+   "pct": 99.67
+  },
   "encyclicals/ut-unum-sint.html": {
    "body_chars": 145710,
    "covered_chars": 145710,
    "pct": 100.0
   },
+  "encyclicals/vehementer-nos.html": {
+   "body_chars": 30074,
+   "covered_chars": 30074,
+   "pct": 100.0
+  },
   "encyclicals/veritatis-splendor.html": {
    "body_chars": 239627,
-   "covered_chars": 239555,
-   "pct": 99.97
+   "covered_chars": 239627,
+   "pct": 100.0
   },
   "medieval/../theologians/anonymous2-cloud.xml": {
    "body_chars": 186228,
@@ -1339,35 +1594,80 @@
    "covered_chars": 392665,
    "pct": 90.26
   },
+  "papal-documents/apostolos-suos.html": {
+   "body_chars": 35499,
+   "covered_chars": 35499,
+   "pct": 100.0
+  },
+  "papal-documents/desiderio-desideravi.html": {
+   "body_chars": 61030,
+   "covered_chars": 61030,
+   "pct": 100.0
+  },
   "papal-documents/dies-domini.html": {
    "body_chars": 115646,
    "covered_chars": 115561,
    "pct": 99.93
+  },
+  "papal-documents/in-unitate-fidei.html": {
+   "body_chars": 25070,
+   "covered_chars": 25070,
+   "pct": 100.0
+  },
+  "papal-documents/incarnationis-mysterium.html": {
+   "body_chars": 42253,
+   "covered_chars": 42253,
+   "pct": 100.0
+  },
+  "papal-documents/indulgentiarum-doctrina.html": {
+   "body_chars": 28856,
+   "covered_chars": 28856,
+   "pct": 100.0
+  },
+  "papal-documents/maximum-illud.html": {
+   "body_chars": 40512,
+   "covered_chars": 40512,
+   "pct": 100.0
   },
   "papal-documents/misericordia-et-misera.html": {
    "body_chars": 40188,
    "covered_chars": 40127,
    "pct": 99.85
   },
+  "papal-documents/misericordiae-vultus.html": {
+   "body_chars": 51015,
+   "covered_chars": 51015,
+   "pct": 100.0
+  },
   "papal-documents/mulieris-dignitatem.html": {
    "body_chars": 140140,
-   "covered_chars": 138916,
-   "pct": 99.13
+   "covered_chars": 138998,
+   "pct": 99.19
   },
   "papal-documents/novo-millennio-ineunte.html": {
-   "body_chars": 100699,
-   "covered_chars": 100603,
-   "pct": 99.9
+   "body_chars": 100705,
+   "covered_chars": 100705,
+   "pct": 100.0
+  },
+  "papal-documents/octogesima-adveniens.html": {
+   "body_chars": 64981,
+   "covered_chars": 64981,
+   "pct": 100.0
   },
   "papal-documents/ordinatio-sacerdotalis.html": {
    "body_chars": 6643,
-   "covered_chars": 6606,
-   "pct": 99.44
+   "covered_chars": 6643,
+   "pct": 100.0
   },
   "papal-documents/orientale-lumen.html": {
-   "body_chars": 66642,
-   "covered_chars": 66585,
-   "pct": 99.91
+   "body_chars": 66638,
+   "covered_chars": 66638,
+   "pct": 100.0
+  },
+  "papal-documents/paenitemini.html": {
+   "body_chars": 19471,
+   "covered_chars": 19471,
+   "pct": 100.0
   },
   "papal-documents/patris-corde.html": {
    "body_chars": 30096,
@@ -1380,24 +1680,39 @@
    "pct": 100.0
   },
   "papal-documents/rosarium-virginis-mariae.html": {
-   "body_chars": 72754,
-   "covered_chars": 72754,
+   "body_chars": 72777,
+   "covered_chars": 72777,
    "pct": 100.0
   },
   "papal-documents/salvifici-doloris.html": {
-   "body_chars": 91861,
-   "covered_chars": 91569,
-   "pct": 99.68
+   "body_chars": 91857,
+   "covered_chars": 91642,
+   "pct": 99.77
+  },
+  "papal-documents/solemni-hac-liturgia-credo-of-the-people-of-god.html": {
+   "body_chars": 19412,
+   "covered_chars": 19412,
+   "pct": 100.0
+  },
+  "papal-documents/summi-dei-verbum.html": {
+   "body_chars": 36517,
+   "covered_chars": 36517,
+   "pct": 100.0
   },
   "papal-documents/tertio-millennio-adveniente.html": {
    "body_chars": 91649,
-   "covered_chars": 91564,
-   "pct": 99.91
+   "covered_chars": 91649,
+   "pct": 100.0
   },
   "papal-documents/ubicumque-et-semper.html": {
    "body_chars": 11550,
    "covered_chars": 11550,
    "pct": 100.0
+  },
+  "papal-documents/vicesimus-quintus-annus.html": {
+   "body_chars": 33454,
+   "covered_chars": 33307,
+   "pct": 99.56
   },
   "roman-curia/a-journey-of-hope.html": {
    "body_chars": 0,
@@ -1490,8 +1805,8 @@
    "pct": 97.51
   },
   "roman-curia/declaration-on-procured-abortion.html": {
-   "body_chars": 26294,
-   "covered_chars": 26239,
+   "body_chars": 26284,
+   "covered_chars": 26229,
    "pct": 99.79
   },
   "roman-curia/declaration-on-the-approval-of-translations-of-the-sacramental-formulas.html": {
@@ -1600,8 +1915,8 @@
    "pct": 99.72
   },
   "roman-curia/iura-et-bona.html": {
-   "body_chars": 16627,
-   "covered_chars": 16597,
+   "body_chars": 16626,
+   "covered_chars": 16596,
    "pct": 99.82
   },
   "roman-curia/iuvenescit-ecclesia.html": {
@@ -1670,9 +1985,9 @@
    "pct": 99.89
   },
   "roman-curia/mysterium-filii-dei.html": {
-   "body_chars": 11464,
+   "body_chars": 10146,
    "covered_chars": 9958,
-   "pct": 86.86
+   "pct": 98.15
   },
   "roman-curia/norms-for-proceeding-in-the-discernment-of-alleged-supernatural-phenomena.html": {
    "body_chars": 46857,
@@ -1745,13 +2060,13 @@
    "pct": 99.82
   },
   "roman-curia/pastoralis-actio.html": {
-   "body_chars": 29642,
-   "covered_chars": 29604,
+   "body_chars": 29633,
+   "covered_chars": 29595,
    "pct": 99.87
   },
   "roman-curia/persona-humana.html": {
-   "body_chars": 32636,
-   "covered_chars": 32598,
+   "body_chars": 32630,
+   "covered_chars": 32592,
    "pct": 99.88
   },
   "roman-curia/placuit-deo.html": {
@@ -1947,11 +2262,39 @@
    "covered_chars": 3091,
    "pct": 100.0
   },
+  "055dab6a-725c-5a3a-96b1-474ff9a1bc52": {
+   "collection": "medieval",
+   "source_file": "../theologians/pg34022.txt",
+   "body_chars": 755113,
+   "covered_chars": 755113,
+   "pct": 100.0
+  },
+  "05d82d62-3b6a-5846-b3ff-292a3b783d65": {
+   "collection": "encyclicals",
+   "source_file": "firmissimam-constantiam.html",
+   "body_chars": 29601,
+   "covered_chars": 29384,
+   "pct": 99.27
+  },
   "05ec835e-ea8f-581d-b94d-4b38bb4a8522": {
    "collection": "church-fathers",
    "source_file": "apostolic fathers.xml",
    "body_chars": 357940,
    "covered_chars": 357940,
+   "pct": 100.0
+  },
+  "068a3eb9-e3c3-5fee-928f-4e0c47a88869": {
+   "collection": "encyclicals",
+   "source_file": "octobri-mense.html",
+   "body_chars": 25027,
+   "covered_chars": 25027,
+   "pct": 100.0
+  },
+  "069ff3d9-f7ea-580a-a148-f74ae9f9bbc1": {
+   "collection": "papal-documents",
+   "source_file": "paenitemini.html",
+   "body_chars": 19471,
+   "covered_chars": 19471,
    "pct": 100.0
   },
   "0715be7b-c108-55c0-bad8-d989fb8cdd16": {
@@ -1961,12 +2304,33 @@
    "covered_chars": 435398,
    "pct": 99.99
   },
+  "078efd37-bdf3-5fc2-a605-6069671b61bb": {
+   "collection": "roman-curia",
+   "source_file": "directory-on-popular-piety-and-the-liturgy.html",
+   "body_chars": 12515,
+   "covered_chars": 0,
+   "pct": 0.0
+  },
+  "07bc0fe4-9dad-58e7-8993-807ab8476853": {
+   "collection": "roman-curia",
+   "source_file": "clarification-on-procured-abortion.html",
+   "body_chars": 8375,
+   "covered_chars": 8306,
+   "pct": 99.18
+  },
   "083ada7e-352a-50c3-925f-6c51b2258230": {
    "collection": "papal-documents",
    "source_file": "tertio-millennio-adveniente.html",
    "body_chars": 91649,
-   "covered_chars": 91564,
-   "pct": 99.91
+   "covered_chars": 91649,
+   "pct": 100.0
+  },
+  "0ab9535f-e291-5890-8ca7-d8e439f70e81": {
+   "collection": "papal-documents",
+   "source_file": "incarnationis-mysterium.html",
+   "body_chars": 42253,
+   "covered_chars": 42253,
+   "pct": 100.0
   },
   "0b544b87-6236-54dd-8fbc-63d700cfc5fb": {
    "collection": "bible",
@@ -1982,6 +2346,13 @@
    "covered_chars": 117150,
    "pct": 100.0
   },
+  "0c56a8cc-0ec1-5076-83de-08c4ca0279e2": {
+   "collection": "encyclicals",
+   "source_file": "sapientiae-christianae.html",
+   "body_chars": 53678,
+   "covered_chars": 53678,
+   "pct": 100.0
+  },
   "0d56e1f8-53ee-55b4-9ac1-9996d018fc1a": {
    "collection": "bible",
    "source_file": "eng-web-c_usfm/53-2MAeng-web-c.usfm",
@@ -1993,8 +2364,8 @@
    "collection": "apostolic-exhortations",
    "source_file": "evangelica-testificatio.html",
    "body_chars": 50697,
-   "covered_chars": 50660,
-   "pct": 99.93
+   "covered_chars": 50697,
+   "pct": 100.0
   },
   "0e326c02-a623-538c-898b-56623197c955": {
    "collection": "church-fathers",
@@ -2024,11 +2395,32 @@
    "covered_chars": 14637,
    "pct": 100.0
   },
+  "0f4bf2fa-91bd-532d-ae2d-52fce9d318b1": {
+   "collection": "encyclicals",
+   "source_file": "miranda-prorsus.html",
+   "body_chars": 72383,
+   "covered_chars": 72383,
+   "pct": 100.0
+  },
+  "10cada7a-2679-5552-a01e-6cede2f402cc": {
+   "collection": "encyclicals",
+   "source_file": "e-supremi.html",
+   "body_chars": 24744,
+   "covered_chars": 24744,
+   "pct": 100.0
+  },
   "10d8d7c6-680c-5739-bc98-6ce557371f25": {
    "collection": "church-fathers",
    "source_file": "third-fourth-century.xml",
    "body_chars": 21464,
    "covered_chars": 21464,
+   "pct": 100.0
+  },
+  "10fad8d1-3764-5b11-8e80-226a30fff351": {
+   "collection": "encyclicals",
+   "source_file": "annum-sacrum.html",
+   "body_chars": 13842,
+   "covered_chars": 13842,
    "pct": 100.0
   },
   "12083c91-ed66-5b5c-ac89-bd4ebbadb439": {
@@ -2042,8 +2434,8 @@
    "collection": "encyclicals",
    "source_file": "redemptoris-missio.html",
    "body_chars": 178209,
-   "covered_chars": 178067,
-   "pct": 99.92
+   "covered_chars": 178149,
+   "pct": 99.97
   },
   "125d6898-c285-5a8a-b89b-83b88964db1a": {
    "collection": "church-fathers",
@@ -2058,6 +2450,13 @@
    "body_chars": 54995,
    "covered_chars": 54953,
    "pct": 99.92
+  },
+  "12bb372e-9048-5066-b33e-0b801db07235": {
+   "collection": "medieval",
+   "source_file": "../theologians/pascal-pensees.xml",
+   "body_chars": 498724,
+   "covered_chars": 498724,
+   "pct": 100.0
   },
   "12e7199e-bef2-5a25-a705-e8b6d76f3c08": {
    "collection": "church-fathers",
@@ -2122,6 +2521,20 @@
    "covered_chars": 2364,
    "pct": 98.71
   },
+  "17a1609e-209e-5663-9504-a61e7ff6cf0f": {
+   "collection": "medieval",
+   "source_file": "../theologians/pg52057.txt",
+   "body_chars": 133099,
+   "covered_chars": 133099,
+   "pct": 100.0
+  },
+  "182b14db-4789-52ba-8e1b-0ed0659ee095": {
+   "collection": "medieval",
+   "source_file": "../theologians/pg7403.txt",
+   "body_chars": 438139,
+   "covered_chars": 438139,
+   "pct": 100.0
+  },
   "186c865c-bc24-52ad-ad32-65986feca2b5": {
    "collection": "bible",
    "source_file": "eng-web-c_usfm/09-RUTeng-web-c.usfm",
@@ -2136,6 +2549,13 @@
    "covered_chars": 11986,
    "pct": 100.0
   },
+  "1980dd19-68f3-5eaf-af12-86e9336a9d6a": {
+   "collection": "encyclicals",
+   "source_file": "miserentissimus-redemptor.html",
+   "body_chars": 33311,
+   "covered_chars": 33311,
+   "pct": 100.0
+  },
   "198c81e9-e119-5153-b4b2-a436574d067a": {
    "collection": "church-fathers",
    "source_file": "third-century-2.xml",
@@ -2143,12 +2563,33 @@
    "covered_chars": 633190,
    "pct": 99.8
   },
+  "1a42cea7-0142-5eef-ba87-bdf0889bf722": {
+   "collection": "encyclicals",
+   "source_file": "divini-illius-magistri.html",
+   "body_chars": 74922,
+   "covered_chars": 74708,
+   "pct": 99.71
+  },
+  "1b076f40-5fda-5b42-9813-e2ef4510a65e": {
+   "collection": "encyclicals",
+   "source_file": "ad-caeli-reginam.html",
+   "body_chars": 26864,
+   "covered_chars": 26656,
+   "pct": 99.23
+  },
   "1b432ce6-ff64-5a1f-ae2e-a075e67d2b6c": {
    "collection": "councils",
    "source_file": "vat2-apostolicam-actuositatem.html",
    "body_chars": 61350,
    "covered_chars": 61350,
    "pct": 100.0
+  },
+  "1c33fde4-295b-5e31-90ba-95df82c8662c": {
+   "collection": "roman-curia",
+   "source_file": "responses-on-uterine-isolation.html",
+   "body_chars": 3899,
+   "covered_chars": 3831,
+   "pct": 98.26
   },
   "1d496a39-f816-530f-9fa8-bb26d015ddce": {
    "collection": "church-fathers",
@@ -2188,16 +2629,23 @@
   "1deb4103-9269-59ae-84c3-d9a691ef458c": {
    "collection": "encyclicals",
    "source_file": "hf_ben-xv_enc_15091920_spiritus-paraclitus.html",
-   "body_chars": 71750,
-   "covered_chars": 71750,
+   "body_chars": 71712,
+   "covered_chars": 71712,
+   "pct": 100.0
+  },
+  "1e10abf7-1676-5699-88f1-da8870822fa3": {
+   "collection": "encyclicals",
+   "source_file": "quamquam-pluries.html",
+   "body_chars": 13474,
+   "covered_chars": 13474,
    "pct": 100.0
   },
   "1e6cffc3-1345-5e63-8bfa-dc12c5455d49": {
    "collection": "encyclicals",
    "source_file": "evangelii-nuntiandi.html",
-   "body_chars": 114153,
-   "covered_chars": 114071,
-   "pct": 99.93
+   "body_chars": 114103,
+   "covered_chars": 114103,
+   "pct": 100.0
   },
   "1e7b5b51-54e5-55c9-aead-437858e093ec": {
    "collection": "bible",
@@ -2220,11 +2668,39 @@
    "covered_chars": 124358,
    "pct": 100.0
   },
+  "20830564-4185-5a4d-9873-031cba6ee9fa": {
+   "collection": "roman-curia",
+   "source_file": "letter-to-the-brothers-of-charity-on-patients-in-psychiatric-hospitals.html",
+   "body_chars": 7083,
+   "covered_chars": 6932,
+   "pct": 97.87
+  },
+  "211765d0-b041-5710-845f-5b6a7e016c39": {
+   "collection": "roman-curia",
+   "source_file": "response-to-bishop-cortes-on-catholic-membership-in-freemasonry.html",
+   "body_chars": 2193,
+   "covered_chars": 2010,
+   "pct": 91.66
+  },
   "22369abb-5ee4-50d2-85c8-fdf4da8fc2ce": {
    "collection": "church-fathers",
    "source_file": "apostolic fathers.xml",
    "body_chars": 10137,
    "covered_chars": 10137,
+   "pct": 100.0
+  },
+  "227a691c-e931-5e7f-a6c0-1239c0915077": {
+   "collection": "encyclicals",
+   "source_file": "arcanum-divinae.html",
+   "body_chars": 48031,
+   "covered_chars": 48031,
+   "pct": 100.0
+  },
+  "2360efd2-a986-5991-a682-e8aa8087ef83": {
+   "collection": "councils",
+   "source_file": "vat2-closing-messages-of-the-council-to-artists.html",
+   "body_chars": 20227,
+   "covered_chars": 20227,
    "pct": 100.0
   },
   "24045146-8f8f-5865-adfb-b93e97780dd6": {
@@ -2248,12 +2724,61 @@
    "covered_chars": 24487,
    "pct": 100.0
   },
+  "24b6521f-8807-59ff-b3af-27499e46693d": {
+   "collection": "roman-curia",
+   "source_file": "response-on-the-validity-of-baptism.html",
+   "body_chars": 1066,
+   "covered_chars": 945,
+   "pct": 88.65
+  },
+  "25022924-8d22-540f-9ffa-f8b190f929b4": {
+   "collection": "roman-curia",
+   "source_file": "cum-oecumenicum-concilium.html",
+   "body_chars": 6420,
+   "covered_chars": 6249,
+   "pct": 97.34
+  },
+  "257ef63d-b737-5770-bd2f-4a26fd9c40c1": {
+   "collection": "roman-curia",
+   "source_file": "article-of-commentary-on-the-responsum-ad-dubium-on-blessings.html",
+   "body_chars": 5124,
+   "covered_chars": 5076,
+   "pct": 99.06
+  },
+  "2583e66d-ac6f-5f38-be93-7ea4fe30dc1f": {
+   "collection": "roman-curia",
+   "source_file": "norms-for-proceeding-in-the-discernment-of-alleged-supernatural-phenomena.html",
+   "body_chars": 46857,
+   "covered_chars": 46675,
+   "pct": 99.61
+  },
+  "2584c215-d7b5-58fe-b90e-77ccf3185cea": {
+   "collection": "roman-curia",
+   "source_file": "pastoralis-actio.html",
+   "body_chars": 29633,
+   "covered_chars": 29595,
+   "pct": 99.87
+  },
   "26061458-4ab7-54ae-822c-2fcb9e434591": {
    "collection": "apostolic-exhortations",
    "source_file": "sacramentum-caritatis.html",
-   "body_chars": 159546,
-   "covered_chars": 156000,
+   "body_chars": 159540,
+   "covered_chars": 155994,
    "pct": 97.78
+  },
+  "272a257e-6481-557d-8623-170bd9a70020": {
+   "collection": "roman-curia",
+   "source_file": "ad-resurgendum-cum-christo.html",
+   "body_chars": 9989,
+   "covered_chars": 9816,
+   "pct": 98.27
+  },
+  "2773f1b2-0d66-5b9e-a20d-aedbdbc0c98d": {
+   "collection": "encyclicals",
+   "source_file": "slavorum-apostoli.html",
+   "body_chars": 60986,
+   "covered_chars": 60986,
+   "pct": 100.0
   },
   "28f0d5d5-9bf6-531a-862a-0a9ffed7c8ac": {
    "collection": "councils",
@@ -2261,6 +2786,13 @@
    "body_chars": 66291,
    "covered_chars": 66291,
    "pct": 100.0
+  },
+  "29338e12-2ee7-54b7-9246-f4c854f2b76b": {
+   "collection": "roman-curia",
+   "source_file": "responses-on-artificial-nutrition-and-hydration.html",
+   "body_chars": 1597,
+   "covered_chars": 1530,
+   "pct": 95.8
   },
   "29bf3975-5f39-5550-a949-6767cb666695": {
    "collection": "councils",
@@ -2283,6 +2815,34 @@
    "covered_chars": 1526,
    "pct": 100.0
   },
+  "2a30815b-7bcc-5b2b-85a4-72ebb06e3de8": {
+   "collection": "roman-curia",
+   "source_file": "letter-to-bishop-alan-clark-on-the-final-report-of-arcic.html",
+   "body_chars": 2889,
+   "covered_chars": 2570,
+   "pct": 88.96
+  },
+  "2a5ea42e-9de9-5c34-b69e-75db99ca7ebf": {
+   "collection": "papal-documents",
+   "source_file": "solemni-hac-liturgia-credo-of-the-people-of-god.html",
+   "body_chars": 19412,
+   "covered_chars": 19412,
+   "pct": 100.0
+  },
+  "2a97a3fd-c01e-5a28-9eb3-9ade5219ba3b": {
+   "collection": "roman-curia",
+   "source_file": "letter-to-ordinaries-on-the-norms-for-exorcism.html",
+   "body_chars": 2148,
+   "covered_chars": 2037,
+   "pct": 94.83
+  },
+  "2ac4030b-52a9-5e13-a3ed-c5bd4e087c7b": {
+   "collection": "roman-curia",
+   "source_file": "responses-to-bishop-negri-on-baptism-and-marriage-for-transgender-and-homosexual-persons.html",
+   "body_chars": 6284,
+   "covered_chars": 6023,
+   "pct": 95.85
+  },
   "2ac6445a-0528-500f-8574-0e62ef1d4b9e": {
    "collection": "church-fathers",
    "source_file": "third-century-3.xml",
@@ -2304,11 +2864,18 @@
    "covered_chars": 84671,
    "pct": 99.96
   },
+  "2b9d7a48-4d33-57ad-81ef-498f3d360a94": {
+   "collection": "roman-curia",
+   "source_file": "mysterium-ecclesiae.html",
+   "body_chars": 26141,
+   "covered_chars": 26111,
+   "pct": 99.89
+  },
   "2ba4a890-2d51-5a84-b6ab-4923a0487ea2": {
    "collection": "encyclicals",
    "source_file": "hf_l-xiii_enc_18111893_providentissimus-deus.html",
-   "body_chars": 60252,
-   "covered_chars": 59744,
+   "body_chars": 60248,
+   "covered_chars": 59740,
    "pct": 99.16
   },
   "2beb29ac-130e-5647-85d7-843ddd676b7c": {
@@ -2342,9 +2909,9 @@
   "3071fe45-c09f-522d-a0b5-88bbc00acdcf": {
    "collection": "papal-documents",
    "source_file": "salvifici-doloris.html",
-   "body_chars": 91861,
-   "covered_chars": 91569,
-   "pct": 99.68
+   "body_chars": 91857,
+   "covered_chars": 91642,
+   "pct": 99.77
   },
   "3097a9d7-7e3c-59f5-9bbb-9f5b23a76ae8": {
    "collection": "church-fathers",
@@ -2373,6 +2940,13 @@
    "body_chars": 201650,
    "covered_chars": 201450,
    "pct": 99.9
+  },
+  "35ac3c73-de91-513a-acd4-718f67794c1e": {
+   "collection": "roman-curia",
+   "source_file": "responses-of-the-holy-father-to-the-dubia-of-two-cardinals.html",
+   "body_chars": 16232,
+   "covered_chars": 16199,
+   "pct": 99.8
   },
   "35fbbfe6-48ae-547a-8d9f-7e5bb93f3b03": {
    "collection": "bible",
@@ -2416,12 +2990,61 @@
    "covered_chars": 938157,
    "pct": 99.98
   },
+  "397de6f4-2e52-559b-b271-7e27f70b3195": {
+   "collection": "roman-curia",
+   "source_file": "sacerdotium-ministeriale.html",
+   "body_chars": 13235,
+   "covered_chars": 13202,
+   "pct": 99.75
+  },
+  "3a0c58c7-d375-5706-a05f-77651d90df5a": {
+   "collection": "medieval",
+   "source_file": "../theologians/aquinas-catena2.xml",
+   "body_chars": 565148,
+   "covered_chars": 565148,
+   "pct": 100.0
+  },
+  "3a628741-60e6-554c-ab96-30f6359796de": {
+   "collection": "encyclicals",
+   "source_file": "vehementer-nos.html",
+   "body_chars": 30074,
+   "covered_chars": 30074,
+   "pct": 100.0
+  },
   "3a68ef3f-b829-5e95-9eeb-f1ef299c4a38": {
    "collection": "church-fathers",
    "source_file": "second-century.xml",
    "body_chars": 1199822,
    "covered_chars": 1133973,
    "pct": 94.51
+  },
+  "3accd4fa-5d35-53be-8436-a4f13c99321b": {
+   "collection": "roman-curia",
+   "source_file": "responses-to-cardinal-duka-on-the-eucharist-for-the-divorced-in-a-new-union.html",
+   "body_chars": 7973,
+   "covered_chars": 7729,
+   "pct": 96.94
+  },
+  "3baa2e1c-852b-5a28-bc01-8eb86cd611d3": {
+   "collection": "roman-curia",
+   "source_file": "the-primacy-of-the-successor-of-peter-in-the-mystery-of-the-church.html",
+   "body_chars": 17221,
+   "covered_chars": 17152,
+   "pct": 99.6
+  },
+  "3cb6177d-715c-5c20-ba08-327bd8f9125f": {
+   "collection": "medieval",
+   "source_file": "../theologians/pg63084.txt",
+   "body_chars": 239025,
+   "covered_chars": 239025,
+   "pct": 100.0
+  },
+  "3e0ac1eb-e461-5ac5-afe7-a3f1027c7759": {
+   "collection": "roman-curia",
+   "source_file": "christian-faith-and-demonology.html",
+   "body_chars": 48508,
+   "covered_chars": 48508,
+   "pct": 100.0
   },
   "3e93eb36-8361-5a2b-a1a6-267318aaf29d": {
    "collection": "bible",
@@ -2440,16 +3063,30 @@
   "3f6118ed-3afa-56f0-9980-31f50a996520": {
    "collection": "encyclicals",
    "source_file": "redemptoris-mater.html",
-   "body_chars": 135106,
-   "covered_chars": 134885,
+   "body_chars": 135118,
+   "covered_chars": 134897,
    "pct": 99.84
+  },
+  "3f63e9fa-911f-5615-b886-a07513b7824b": {
+   "collection": "roman-curia",
+   "source_file": "notification-on-the-abolition-of-the-index-of-books.html",
+   "body_chars": 2369,
+   "covered_chars": 2233,
+   "pct": 94.26
   },
   "3f772bb4-2141-5389-be2b-34c0743b4395": {
    "collection": "encyclicals",
    "source_file": "hf_p-xii_enc_30091943_divino-afflante-spiritu.html",
-   "body_chars": 58069,
-   "covered_chars": 57816,
+   "body_chars": 58065,
+   "covered_chars": 57812,
    "pct": 99.56
+  },
+  "3fba95bb-f1a7-50e2-a5ac-8320cad6f428": {
+   "collection": "roman-curia",
+   "source_file": "responses-to-some-questions-regarding-certain-aspects-of-the-doctrine-on-the-church.html",
+   "body_chars": 7341,
+   "covered_chars": 7274,
+   "pct": 99.09
   },
   "3ff1f1d7-da63-5b47-afff-6473e8b50410": {
    "collection": "church-fathers",
@@ -2462,8 +3099,8 @@
    "collection": "papal-documents",
    "source_file": "mulieris-dignitatem.html",
    "body_chars": 140140,
-   "covered_chars": 138916,
-   "pct": 99.13
+   "covered_chars": 138998,
+   "pct": 99.19
   },
   "408091b7-f2ac-51c2-b903-7483e7645e8a": {
    "collection": "bible",
@@ -2476,8 +3113,15 @@
    "collection": "apostolic-exhortations",
    "source_file": "marialis-cultus.html",
    "body_chars": 93354,
-   "covered_chars": 93200,
-   "pct": 99.84
+   "covered_chars": 93293,
+   "pct": 99.93
+  },
+  "4196b091-97f5-5615-bd23-77f45b380956": {
+   "collection": "roman-curia",
+   "source_file": "instruction-on-social-communication-and-the-doctrine-of-the-faith.html",
+   "body_chars": 22129,
+   "covered_chars": 22063,
+   "pct": 99.7
   },
   "419ab97d-8237-5a73-a5cf-9d9ee125a1cc": {
    "collection": "church-fathers",
@@ -2489,15 +3133,29 @@
   "42ca08d2-ea08-5b1c-b016-b4d75609a9c7": {
    "collection": "encyclicals",
    "source_file": "hf_p-xi_enc_19310515_quadragesimo-anno.html",
-   "body_chars": 114179,
-   "covered_chars": 113916,
+   "body_chars": 114169,
+   "covered_chars": 113906,
    "pct": 99.77
+  },
+  "432dbd04-8a2f-5e8f-af57-2b1487572c40": {
+   "collection": "roman-curia",
+   "source_file": "observations-on-the-final-report-of-arcic.html",
+   "body_chars": 27487,
+   "covered_chars": 25685,
+   "pct": 93.44
   },
   "433cf2af-194e-549f-b45d-85562d5b8b19": {
    "collection": "apostolic-exhortations",
    "source_file": "pastores-gregis.html",
    "body_chars": 237884,
    "covered_chars": 237884,
+   "pct": 100.0
+  },
+  "44499e66-e6dc-5de7-808f-91a3f5a0c0c1": {
+   "collection": "roman-curia",
+   "source_file": "note-on-the-banalization-of-sexuality.html",
+   "body_chars": 6337,
+   "covered_chars": 6337,
    "pct": 100.0
   },
   "4451945f-fec4-5ab0-8d9e-5da62287ed24": {
@@ -2514,6 +3172,20 @@
    "covered_chars": 28163,
    "pct": 100.0
   },
+  "445dc672-422c-5b6f-9b9d-723b91a74a59": {
+   "collection": "encyclicals",
+   "source_file": "acerbo-nimis.html",
+   "body_chars": 25319,
+   "covered_chars": 25319,
+   "pct": 100.0
+  },
+  "44662a78-dde7-5a96-8cfe-857d58cf26f1": {
+   "collection": "roman-curia",
+   "source_file": "placuit-deo.html",
+   "body_chars": 19201,
+   "covered_chars": 19007,
+   "pct": 98.99
+  },
   "44b734e0-b056-5f8d-92e9-0e98e3509848": {
    "collection": "medieval",
    "source_file": "../theologians/ignatius-exercises.xml",
@@ -2528,12 +3200,26 @@
    "covered_chars": 103396,
    "pct": 99.97
   },
+  "45246017-8303-50be-b98e-6ffdbf877be1": {
+   "collection": "roman-curia",
+   "source_file": "homosexualitatis-problema.html",
+   "body_chars": 23627,
+   "covered_chars": 23561,
+   "pct": 99.72
+  },
   "453ec4c8-6094-519d-8a06-2b2041f19d72": {
    "collection": "encyclicals",
    "source_file": "dives-in-misericordia.html",
    "body_chars": 96370,
-   "covered_chars": 96285,
-   "pct": 99.91
+   "covered_chars": 96370,
+   "pct": 100.0
+  },
+  "4570250a-4168-53b1-afae-a7b447d5098f": {
+   "collection": "encyclicals",
+   "source_file": "graves-de-communi-re.html",
+   "body_chars": 30052,
+   "covered_chars": 30052,
+   "pct": 100.0
   },
   "462aeb50-8fbb-5ac3-9ab2-60cdf8283d45": {
    "collection": "bible",
@@ -2563,12 +3249,33 @@
    "covered_chars": 222897,
    "pct": 99.99
   },
+  "48451032-0194-513f-8af7-a26849bd5c9c": {
+   "collection": "roman-curia",
+   "source_file": "doctrinal-note-on-the-modification-of-the-sacramental-formula-of-baptism.html",
+   "body_chars": 8127,
+   "covered_chars": 8068,
+   "pct": 99.27
+  },
+  "490f2ab1-3a1b-504b-8429-3b78bad7dc4a": {
+   "collection": "papal-documents",
+   "source_file": "indulgentiarum-doctrina.html",
+   "body_chars": 28856,
+   "covered_chars": 28856,
+   "pct": 100.0
+  },
+  "4a6d33e2-b8de-543c-8cae-4734e8d53de3": {
+   "collection": "encyclicals",
+   "source_file": "mortalium-animos.html",
+   "body_chars": 25000,
+   "covered_chars": 25000,
+   "pct": 100.0
+  },
   "4a88d63a-84b9-58e0-8196-4a0998a6311a": {
    "collection": "encyclicals",
    "source_file": "centesimus-annus.html",
    "body_chars": 152748,
-   "covered_chars": 152382,
-   "pct": 99.76
+   "covered_chars": 152464,
+   "pct": 99.81
   },
   "4b66fa28-684a-5e79-8596-6029d5de1a48": {
    "collection": "church-fathers",
@@ -2584,11 +3291,18 @@
    "covered_chars": 63132,
    "pct": 100.0
   },
+  "4c42ca30-55fd-52fd-8adf-c4c8543cc408": {
+   "collection": "roman-curia",
+   "source_file": "letter-on-eucharistic-communion-for-single-mothers.html",
+   "body_chars": 4809,
+   "covered_chars": 4600,
+   "pct": 95.65
+  },
   "4ca8de72-c75a-5e6f-8e63-5ba1a48e3ee9": {
    "collection": "encyclicals",
    "source_file": "hf_p-vi_enc_03091965_mysterium.html",
-   "body_chars": 47851,
-   "covered_chars": 47851,
+   "body_chars": 47836,
+   "covered_chars": 47836,
    "pct": 100.0
   },
   "4d9fa1b9-bed6-5917-b397-987d21bff46f": {
@@ -2605,6 +3319,20 @@
    "covered_chars": 172877,
    "pct": 99.81
   },
+  "4de8d38b-871e-530d-be8d-06f2e3684d83": {
+   "collection": "roman-curia",
+   "source_file": "oeconomicae-et-pecuniariae-quaestiones.html",
+   "body_chars": 61569,
+   "covered_chars": 61206,
+   "pct": 99.41
+  },
+  "4e1f8bed-49d6-53d9-8709-a11348ccc084": {
+   "collection": "papal-documents",
+   "source_file": "apostolos-suos.html",
+   "body_chars": 35499,
+   "covered_chars": 35499,
+   "pct": 100.0
+  },
   "4e5b9787-4b81-50ef-8441-8991cc2ae804": {
    "collection": "medieval",
    "source_file": "../theologians/hilton-treatise.xml",
@@ -2612,12 +3340,19 @@
    "covered_chars": 66053,
    "pct": 100.0
   },
+  "4ffe5961-ef2a-5a3e-b8da-019b8fdbfe8f": {
+   "collection": "encyclicals",
+   "source_file": "haurietis-aquas.html",
+   "body_chars": 85801,
+   "covered_chars": 85801,
+   "pct": 100.0
+  },
   "5017df8e-c59c-5945-a5ec-c5a0b4ad1378": {
    "collection": "apostolic-exhortations",
    "source_file": "christifideles-laici.html",
    "body_chars": 237780,
-   "covered_chars": 237692,
-   "pct": 99.96
+   "covered_chars": 237780,
+   "pct": 100.0
   },
   "506ebe31-239c-509c-ba5e-b6c822d002df": {
    "collection": "church-fathers",
@@ -2625,6 +3360,13 @@
    "body_chars": 155187,
    "covered_chars": 155153,
    "pct": 99.98
+  },
+  "517aabdf-6c5b-5025-bc9b-7a0f17760e8a": {
+   "collection": "roman-curia",
+   "source_file": "redemptionis-sacramentum.html",
+   "body_chars": 104547,
+   "covered_chars": 94547,
+   "pct": 90.43
   },
   "51f1b4df-505c-571a-be5c-208d11aa6936": {
    "collection": "bible",
@@ -2654,6 +3396,13 @@
    "covered_chars": 259532,
    "pct": 99.94
   },
+  "52e49620-0bcf-53d4-b953-21d9ee0812c9": {
+   "collection": "encyclicals",
+   "source_file": "summi-pontificatus.html",
+   "body_chars": 71214,
+   "covered_chars": 71014,
+   "pct": 99.72
+  },
   "534d8fb1-683c-5968-a13f-9f0ec60a8db7": {
    "collection": "bible",
    "source_file": "eng-web-c_usfm/17-NEHeng-web-c.usfm",
@@ -2661,12 +3410,54 @@
    "covered_chars": 53343,
    "pct": 100.0
   },
+  "53874927-ea51-542f-a757-881c5ba8c09a": {
+   "collection": "roman-curia",
+   "source_file": "responsum-to-a-dubium-regarding-the-blessing-of-the-unions-of-persons-of-the-same-sex.html",
+   "body_chars": 6127,
+   "covered_chars": 5936,
+   "pct": 96.88
+  },
+  "54631828-ed24-57d6-b9bf-66dee0dc7181": {
+   "collection": "roman-curia",
+   "source_file": "persona-humana.html",
+   "body_chars": 32630,
+   "covered_chars": 32592,
+   "pct": 99.88
+  },
+  "550f9167-8aee-5169-9611-59aabd7cafba": {
+   "collection": "encyclicals",
+   "source_file": "ad-diem-illum-laetissimum.html",
+   "body_chars": 33386,
+   "covered_chars": 33386,
+   "pct": 100.0
+  },
   "5650f85c-a460-5633-b728-521ac9f66b5f": {
    "collection": "papal-documents",
    "source_file": "orientale-lumen.html",
-   "body_chars": 66642,
-   "covered_chars": 66585,
-   "pct": 99.91
+   "body_chars": 66638,
+   "covered_chars": 66638,
+   "pct": 100.0
+  },
+  "56fcefc0-8a4b-551f-995e-e61c19c9cfe3": {
+   "collection": "roman-curia",
+   "source_file": "note-on-the-expression-sister-churches.html",
+   "body_chars": 10800,
+   "covered_chars": 10759,
+   "pct": 99.62
+  },
+  "59eb843d-bbc5-52e0-ac86-0d4cae939b8f": {
+   "collection": "councils",
+   "source_file": "vat2-in-spiritu-sancto-closing-of-the-council.html",
+   "body_chars": 2321,
+   "covered_chars": 2321,
+   "pct": 100.0
+  },
+  "5a957aa6-ebe3-5b2d-82d1-71559d78cd6a": {
+   "collection": "roman-curia",
+   "source_file": "samaritanus-bonus.html",
+   "body_chars": 79510,
+   "covered_chars": 79311,
+   "pct": 99.75
   },
   "5b81cdef-4a4f-52de-8b35-8657680f30dc": {
    "collection": "church-fathers",
@@ -2682,6 +3473,13 @@
    "covered_chars": 25185,
    "pct": 99.84
   },
+  "5d0fa10c-f6c1-5e8d-9c27-b3c1e16568f5": {
+   "collection": "roman-curia",
+   "source_file": "recentiores-episcoporum-synodi.html",
+   "body_chars": 9687,
+   "covered_chars": 9649,
+   "pct": 99.61
+  },
   "5d75dc92-df2c-5421-904f-4249590ff48a": {
    "collection": "church-fathers",
    "source_file": "third-century-2.xml",
@@ -2695,6 +3493,13 @@
    "body_chars": 359764,
    "covered_chars": 349285,
    "pct": 97.09
+  },
+  "5e411f45-a8b3-5283-8c57-974302ca846c": {
+   "collection": "roman-curia",
+   "source_file": "response-on-general-absolution.html",
+   "body_chars": 1894,
+   "covered_chars": 1825,
+   "pct": 96.36
   },
   "5ec478ab-5d1d-596a-b7cf-f54747d840fa": {
    "collection": "bible",
@@ -2724,6 +3529,13 @@
    "covered_chars": 11341,
    "pct": 98.06
   },
+  "5f8391d8-9348-5f3d-855f-fadcbe0fc36a": {
+   "collection": "roman-curia",
+   "source_file": "mysterium-filii-dei.html",
+   "body_chars": 10146,
+   "covered_chars": 9958,
+   "pct": 98.15
+  },
   "5fd6eb63-c7e8-5103-9ec3-21bede3c100d": {
    "collection": "apostolic-exhortations",
    "source_file": "ecclesia-in-africa.html",
@@ -2735,8 +3547,15 @@
    "collection": "apostolic-exhortations",
    "source_file": "signum-magnum.html",
    "body_chars": 21881,
-   "covered_chars": 21831,
-   "pct": 99.77
+   "covered_chars": 21881,
+   "pct": 100.0
+  },
+  "6034e483-2014-5e86-a258-b2f13c6908bb": {
+   "collection": "encyclicals",
+   "source_file": "ad-catholici-sacerdotii.html",
+   "body_chars": 86923,
+   "covered_chars": 86923,
+   "pct": 100.0
   },
   "61fbb9cb-7924-588f-82b1-f789439a2603": {
    "collection": "apostolic-exhortations",
@@ -2744,6 +3563,20 @@
    "body_chars": 233723,
    "covered_chars": 228959,
    "pct": 97.96
+  },
+  "6223b848-d680-53f9-b781-ecddad91aa39": {
+   "collection": "medieval",
+   "source_file": "../theologians/aquinas-catena1.xml",
+   "body_chars": 1670510,
+   "covered_chars": 1670235,
+   "pct": 99.98
+  },
+  "624bf1f4-65f9-5752-bda5-963e78ed18ae": {
+   "collection": "roman-curia",
+   "source_file": "donum-veritatis.html",
+   "body_chars": 45077,
+   "covered_chars": 45011,
+   "pct": 99.85
   },
   "62f7a128-a847-588b-84f0-51d33294b236": {
    "collection": "councils",
@@ -2756,15 +3589,29 @@
    "collection": "papal-documents",
    "source_file": "ordinatio-sacerdotalis.html",
    "body_chars": 6643,
-   "covered_chars": 6606,
-   "pct": 99.44
+   "covered_chars": 6643,
+   "pct": 100.0
+  },
+  "6412f343-1a26-5f12-8032-378571c66abf": {
+   "collection": "medieval",
+   "source_file": "../theologians/bernard-letters.xml",
+   "body_chars": 408643,
+   "covered_chars": 406776,
+   "pct": 99.54
   },
   "6462809c-3a8d-5580-b9a1-a773154a7ab1": {
    "collection": "apostolic-exhortations",
    "source_file": "redemptionis-donum.html",
    "body_chars": 59021,
-   "covered_chars": 58979,
-   "pct": 99.93
+   "covered_chars": 59021,
+   "pct": 100.0
+  },
+  "646bc39a-691e-5f98-9d3b-5e794d49ab3b": {
+   "collection": "roman-curia",
+   "source_file": "cum-de-fragmentis.html",
+   "body_chars": 1362,
+   "covered_chars": 1245,
+   "pct": 91.41
   },
   "6490507e-9475-55c0-9a64-cb20082a637c": {
    "collection": "bible",
@@ -2772,6 +3619,13 @@
    "body_chars": 15897,
    "covered_chars": 15897,
    "pct": 100.0
+  },
+  "64a94a93-dd52-5597-8def-49185d479bee": {
+   "collection": "roman-curia",
+   "source_file": "letter-on-the-cremation-of-amputated-members-and-foetuses.html",
+   "body_chars": 1285,
+   "covered_chars": 1175,
+   "pct": 91.44
   },
   "651697d9-8c30-5204-be8e-beb54b80a68b": {
    "collection": "church-fathers",
@@ -2794,11 +3648,25 @@
    "covered_chars": 7853,
    "pct": 100.0
   },
+  "6697504c-718c-5ae8-89c5-27eb16adb134": {
+   "collection": "encyclicals",
+   "source_file": "satis-cognitum.html",
+   "body_chars": 80007,
+   "covered_chars": 80007,
+   "pct": 100.0
+  },
   "67913772-1e12-5250-ba90-26ba06a0be7f": {
    "collection": "bible",
    "source_file": "eng-web-c_usfm/42-JDTeng-web-c.usfm",
    "body_chars": 57021,
    "covered_chars": 57021,
+   "pct": 100.0
+  },
+  "683cfcd6-aa0c-5ff5-9b4f-742dca6db4ad": {
+   "collection": "roman-curia",
+   "source_file": "note-on-the-minister-of-the-sacrament-of-the-anointing-of-the-sick.html",
+   "body_chars": 66,
+   "covered_chars": 66,
    "pct": 100.0
   },
   "685b8763-d3f3-5bb7-bf9f-c34efedaadf5": {
@@ -2827,6 +3695,20 @@
    "source_file": "second-century.xml",
    "body_chars": 70333,
    "covered_chars": 70333,
+   "pct": 100.0
+  },
+  "6a61ff97-e7ab-5b12-a1d2-f89f5333ad96": {
+   "collection": "encyclicals",
+   "source_file": "fulgens-corona.html",
+   "body_chars": 30014,
+   "covered_chars": 29723,
+   "pct": 99.03
+  },
+  "6a8e9457-7405-57f4-a48d-335638555ef1": {
+   "collection": "roman-curia",
+   "source_file": "considerations-on-legislative-proposals-on-the-non-discrimination-of-homosexual-persons.html",
+   "body_chars": 9760,
+   "covered_chars": 9760,
    "pct": 100.0
   },
   "6badd405-7b83-55be-a8ee-67df3236ba22": {
@@ -2878,11 +3760,25 @@
    "covered_chars": 23290,
    "pct": 100.0
   },
+  "7171aa99-9122-5e07-aefb-301f4795e3f9": {
+   "collection": "encyclicals",
+   "source_file": "communium-rerum.html",
+   "body_chars": 63909,
+   "covered_chars": 63909,
+   "pct": 100.0
+  },
   "725a33d3-8e0c-5d4b-81e4-7c2dc5aefdf6": {
    "collection": "medieval",
    "source_file": "../theologians/ignatius-autobiography.xml",
    "body_chars": 104153,
    "covered_chars": 104153,
+   "pct": 100.0
+  },
+  "72aeaad1-69b4-58bc-bdf5-561b0cf7fb36": {
+   "collection": "encyclicals",
+   "source_file": "christi-matri.html",
+   "body_chars": 8885,
+   "covered_chars": 8885,
    "pct": 100.0
   },
   "73eb7fdd-b401-5a95-a21e-0b0e9ce72188": {
@@ -2892,11 +3788,18 @@
    "covered_chars": 53356,
    "pct": 100.0
   },
+  "747daef8-c384-52a8-9ebd-2c36600fac65": {
+   "collection": "roman-curia",
+   "source_file": "libertatis-conscientia.html",
+   "body_chars": 96184,
+   "covered_chars": 95652,
+   "pct": 99.45
+  },
   "756cdf3e-f9fa-594d-9f86-0b776413abf4": {
    "collection": "encyclicals",
    "source_file": "evangelii-gaudium.html",
-   "body_chars": 274839,
-   "covered_chars": 271504,
+   "body_chars": 274694,
+   "covered_chars": 271359,
    "pct": 98.79
   },
   "760c4195-f5be-5141-90fc-8958fccd06ba": {
@@ -2906,26 +3809,40 @@
    "covered_chars": 147870,
    "pct": 100.0
   },
+  "765291c6-f795-55cc-a93a-7bd884e60fce": {
+   "collection": "roman-curia",
+   "source_file": "letter-on-the-collaboration-of-men-and-women-in-the-church-and-in-the-world.html",
+   "body_chars": 41557,
+   "covered_chars": 37792,
+   "pct": 90.94
+  },
   "7855cbe8-58e5-544b-a6f9-628cc22ba212": {
    "collection": "encyclicals",
    "source_file": "lumen-fidei.html",
-   "body_chars": 100548,
-   "covered_chars": 100548,
+   "body_chars": 100500,
+   "covered_chars": 100500,
    "pct": 100.0
   },
   "791898f1-f8b2-536c-9cf0-ec5821931bfc": {
    "collection": "apostolic-exhortations",
    "source_file": "redemptoris-custos.html",
    "body_chars": 49339,
-   "covered_chars": 49251,
-   "pct": 99.82
+   "covered_chars": 49339,
+   "pct": 100.0
   },
   "7b14f9f4-f2e0-5295-b5ad-1923a625a1b2": {
    "collection": "encyclicals",
    "source_file": "veritatis-splendor.html",
    "body_chars": 239627,
-   "covered_chars": 239555,
-   "pct": 99.97
+   "covered_chars": 239627,
+   "pct": 100.0
+  },
+  "7cf441ac-01fb-5c09-9d6c-66238deaf0d2": {
+   "collection": "roman-curia",
+   "source_file": "decree-on-cases-in-which-impotence-renders-marriage-null.html",
+   "body_chars": 1371,
+   "covered_chars": 1239,
+   "pct": 90.37
   },
   "7d1b2dd5-88c0-50f9-ad3b-d4d65999a6b7": {
    "collection": "bible",
@@ -2933,6 +3850,13 @@
    "body_chars": 72975,
    "covered_chars": 72975,
    "pct": 100.0
+  },
+  "7e3f48f5-f29e-53d8-9479-a6a3d87fb7c6": {
+   "collection": "roman-curia",
+   "source_file": "declaration-on-the-status-of-catholics-becoming-freemasons.html",
+   "body_chars": 1477,
+   "covered_chars": 1390,
+   "pct": 94.11
   },
   "7f04ae49-2ffe-5cdf-acd9-2b7e8576b441": {
    "collection": "church-fathers",
@@ -2954,6 +3878,13 @@
    "body_chars": 14509,
    "covered_chars": 14428,
    "pct": 99.44
+  },
+  "7fa592f9-b941-5a62-9a29-e20bf0e86ccc": {
+   "collection": "roman-curia",
+   "source_file": "decree-on-the-public-celebration-of-mass-for-other-christians-who-have-died.html",
+   "body_chars": 3010,
+   "covered_chars": 3010,
+   "pct": 100.0
   },
   "800373b1-d6c8-5a26-8910-8d1485b224c2": {
    "collection": "catechism",
@@ -3018,12 +3949,26 @@
    "covered_chars": 72127,
    "pct": 100.0
   },
+  "85e03726-36c2-593a-985b-a0bd6c990844": {
+   "collection": "encyclicals",
+   "source_file": "in-plurimis.html",
+   "body_chars": 38586,
+   "covered_chars": 38586,
+   "pct": 100.0
+  },
+  "85e93108-7ec7-59ae-a98a-58d6062c0699": {
+   "collection": "roman-curia",
+   "source_file": "note-on-the-morality-of-using-some-anti-covid-19-vaccines.html",
+   "body_chars": 6236,
+   "covered_chars": 6148,
+   "pct": 98.59
+  },
   "86c14cf0-1aa6-50c1-a49e-c1a2061df4e3": {
    "collection": "encyclicals",
    "source_file": "dominum-et-vivificantem.html",
    "body_chars": 171826,
-   "covered_chars": 171686,
-   "pct": 99.92
+   "covered_chars": 171768,
+   "pct": 99.97
   },
   "86c8cefe-a7cf-542b-8d2b-b7f3a8ae3e4d": {
    "collection": "bible",
@@ -3031,6 +3976,13 @@
    "body_chars": 10544,
    "covered_chars": 10544,
    "pct": 100.0
+  },
+  "87b13931-d763-5a44-b161-8923968522dc": {
+   "collection": "roman-curia",
+   "source_file": "letter-to-the-bishops-on-the-revision-of-catechism-2267-on-the-death-penalty.html",
+   "body_chars": 7470,
+   "covered_chars": 7411,
+   "pct": 99.21
   },
   "889699a4-4e87-59e9-aa73-7fa036b82a7f": {
    "collection": "encyclicals",
@@ -3052,6 +4004,13 @@
    "body_chars": 6488,
    "covered_chars": 6488,
    "pct": 100.0
+  },
+  "89ac8924-e7f0-5c15-8242-576c71d9db55": {
+   "collection": "roman-curia",
+   "source_file": "iura-et-bona.html",
+   "body_chars": 16626,
+   "covered_chars": 16596,
+   "pct": 99.82
   },
   "8b217fbe-7da2-515d-a9ad-3041866b7c63": {
    "collection": "bible",
@@ -3081,6 +4040,20 @@
    "covered_chars": 33252,
    "pct": 99.75
   },
+  "8dbd322f-bea3-5fd6-b5a9-17db4355a7dc": {
+   "collection": "roman-curia",
+   "source_file": "orationis-formas.html",
+   "body_chars": 35711,
+   "covered_chars": 35645,
+   "pct": 99.82
+  },
+  "8dbfcb5d-286e-57e9-80c9-c8dc1969d6d3": {
+   "collection": "roman-curia",
+   "source_file": "donum-vitae.html",
+   "body_chars": 65824,
+   "covered_chars": 65758,
+   "pct": 99.9
+  },
   "8dec91d5-0b9f-5121-9b5e-b921e2f1eabe": {
    "collection": "medieval",
    "source_file": "../theologians/therese-autobio.xml",
@@ -3093,6 +4066,13 @@
    "source_file": "third-century-2.xml",
    "body_chars": 11600,
    "covered_chars": 11600,
+   "pct": 100.0
+  },
+  "8e9c9c76-9be1-5e01-841a-4622c78a304d": {
+   "collection": "papal-documents",
+   "source_file": "ubicumque-et-semper.html",
+   "body_chars": 11550,
+   "covered_chars": 11550,
    "pct": 100.0
   },
   "8f8055aa-5097-5b6f-a7d7-fd390eb1068a": {
@@ -3109,12 +4089,33 @@
    "covered_chars": 232209,
    "pct": 100.0
   },
+  "92bbeb91-9e2b-57ec-8217-f003e79c3b19": {
+   "collection": "roman-curia",
+   "source_file": "concerning-the-reply-on-the-teaching-contained-in-ordinatio-sacerdotalis.html",
+   "body_chars": 11010,
+   "covered_chars": 10867,
+   "pct": 98.7
+  },
   "92c7ab9f-fe71-5247-8669-44fbc67085a4": {
    "collection": "encyclicals",
    "source_file": "fides-et-ratio.html",
    "body_chars": 191503,
-   "covered_chars": 191439,
-   "pct": 99.97
+   "covered_chars": 191503,
+   "pct": 100.0
+  },
+  "9452d2ac-6ca4-5bb0-aff4-1d245956c2a2": {
+   "collection": "encyclicals",
+   "source_file": "ubi-arcano-dei-consilio.html",
+   "body_chars": 64775,
+   "covered_chars": 64559,
+   "pct": 99.67
+  },
+  "946ade7c-cec3-58b9-9c11-a7fa89fe0c58": {
+   "collection": "roman-curia",
+   "source_file": "doctrinal-commentary-on-the-concluding-formula-of-the-professio-fidei.html",
+   "body_chars": 11985,
+   "covered_chars": 399,
+   "pct": 3.33
   },
   "9551480f-ab8c-5ab5-b46c-72b07cec3755": {
    "collection": "bible",
@@ -3130,11 +4131,25 @@
    "covered_chars": 56339,
    "pct": 100.0
   },
+  "95f2b6c0-0997-5555-8ba3-86dde970c3bc": {
+   "collection": "medieval",
+   "source_file": "../theologians/pg24526.txt",
+   "body_chars": 889535,
+   "covered_chars": 889535,
+   "pct": 100.0
+  },
   "96584290-90c2-50bc-9d3d-c353b8969e1f": {
    "collection": "church-fathers",
    "source_file": "second-century.xml",
    "body_chars": 397474,
    "covered_chars": 397474,
+   "pct": 100.0
+  },
+  "96723311-6eb4-5b12-8ab1-b7e07b00cb35": {
+   "collection": "church-law",
+   "source_file": "normas-nonnullas.html",
+   "body_chars": 11194,
+   "covered_chars": 11194,
    "pct": 100.0
   },
   "9679c400-d314-5394-b916-f6fc27b50104": {
@@ -3156,6 +4171,48 @@
    "source_file": "third-century-3.xml",
    "body_chars": 594,
    "covered_chars": 594,
+   "pct": 100.0
+  },
+  "973f2e2b-9a39-568f-aae8-53d52911e694": {
+   "collection": "roman-curia",
+   "source_file": "communionis-notio.html",
+   "body_chars": 23513,
+   "covered_chars": 23476,
+   "pct": 99.84
+  },
+  "977b6d97-0aca-5c0d-822d-53b61e5a86b7": {
+   "collection": "encyclicals",
+   "source_file": "ad-beatissimi-apostolorum.html",
+   "body_chars": 35820,
+   "covered_chars": 35596,
+   "pct": 99.37
+  },
+  "97cf4ab9-fd60-59c3-aab8-e01cb00c8aaf": {
+   "collection": "roman-curia",
+   "source_file": "fiducia-supplicans.html",
+   "body_chars": 29365,
+   "covered_chars": 29238,
+   "pct": 99.57
+  },
+  "97f9cfe9-b054-5268-bee6-909218e04000": {
+   "collection": "encyclicals",
+   "source_file": "non-abbiamo-bisogno.html",
+   "body_chars": 61178,
+   "covered_chars": 61178,
+   "pct": 100.0
+  },
+  "986c6110-26bb-50ef-b98a-1e0d1227a0e9": {
+   "collection": "papal-documents",
+   "source_file": "vicesimus-quintus-annus.html",
+   "body_chars": 33454,
+   "covered_chars": 33307,
+   "pct": 99.56
+  },
+  "9949caa0-9b36-57b8-a11d-ad5e19aeaf19": {
+   "collection": "papal-documents",
+   "source_file": "desiderio-desideravi.html",
+   "body_chars": 61030,
+   "covered_chars": 61030,
    "pct": 100.0
   },
   "995d76f9-c666-5c34-8bc3-89d495526ec9": {
@@ -3196,9 +4253,16 @@
   "9c331b8c-1f07-5c5a-8375-d70d7ca92ee8": {
    "collection": "encyclicals",
    "source_file": "hf_p-xi_enc_11121925_quas-primas.html",
-   "body_chars": 35048,
-   "covered_chars": 34848,
+   "body_chars": 35043,
+   "covered_chars": 34843,
    "pct": 99.43
+  },
+  "9ded2f3d-29b3-5cc5-834d-f472d992a8db": {
+   "collection": "roman-curia",
+   "source_file": "notification-on-the-validity-of-baptism-conferred-in-the-new-church.html",
+   "body_chars": 362,
+   "covered_chars": 329,
+   "pct": 90.88
   },
   "9df0b246-febf-52e3-b56f-fa7bf1c002de": {
    "collection": "bible",
@@ -3228,6 +4292,27 @@
    "covered_chars": 108931,
    "pct": 99.97
   },
+  "9fac0d34-03e5-5123-a977-cdfdcc72228f": {
+   "collection": "roman-curia",
+   "source_file": "instruction-on-prayers-for-healing.html",
+   "body_chars": 26403,
+   "covered_chars": 11650,
+   "pct": 44.12
+  },
+  "a129fd98-8659-56e0-907d-1556f4326af6": {
+   "collection": "roman-curia",
+   "source_file": "annus-internationalis-familiae.html",
+   "body_chars": 12013,
+   "covered_chars": 11945,
+   "pct": 99.43
+  },
+  "a1f34565-e07d-5a7a-bfb8-2ff1f092ed50": {
+   "collection": "encyclicals",
+   "source_file": "evangelii-praecones.html",
+   "body_chars": 53685,
+   "covered_chars": 53473,
+   "pct": 99.61
+  },
   "a2036bab-a233-516b-8cd9-60c69277b1cb": {
    "collection": "bible",
    "source_file": "eng-web-c_usfm/45-WISeng-web-c.usfm",
@@ -3245,9 +4330,23 @@
   "a2c444e7-7708-5fc7-9dd0-ab4bd21e11f0": {
    "collection": "encyclicals",
    "source_file": "hf_p-xii_enc_20111947_mediator-dei.html",
-   "body_chars": 144900,
-   "covered_chars": 144900,
+   "body_chars": 144881,
+   "covered_chars": 144881,
    "pct": 100.0
+  },
+  "a2c64d54-8098-5508-a5e9-71d5016fdbe8": {
+   "collection": "roman-curia",
+   "source_file": "gestis-verbisque.html",
+   "body_chars": 0,
+   "covered_chars": 0,
+   "pct": 100.0
+  },
+  "a3061f68-27ba-55db-b48d-0f06c10f7e7b": {
+   "collection": "roman-curia",
+   "source_file": "response-to-cardinal-zuppi-on-the-preservation-of-the-ashes-of-the-deceased.html",
+   "body_chars": 5049,
+   "covered_chars": 4879,
+   "pct": 96.63
   },
   "a395004b-2647-502c-b391-4cf96c7401c1": {
    "collection": "bible",
@@ -3263,12 +4362,40 @@
    "covered_chars": 92892,
    "pct": 100.0
   },
+  "a44c8456-d53b-5aea-b215-4981adcb4c82": {
+   "collection": "councils",
+   "source_file": "vat2-joint-catholic-orthodox-declaration.html",
+   "body_chars": 4331,
+   "covered_chars": 4331,
+   "pct": 100.0
+  },
+  "a510ccd1-2127-5472-830a-ed0d9263207f": {
+   "collection": "medieval",
+   "source_file": "../theologians/pg35110.txt",
+   "body_chars": 750416,
+   "covered_chars": 749948,
+   "pct": 99.94
+  },
+  "a551fd7d-94c6-55b0-910c-410e44a48986": {
+   "collection": "papal-documents",
+   "source_file": "maximum-illud.html",
+   "body_chars": 40512,
+   "covered_chars": 40512,
+   "pct": 100.0
+  },
   "a558e370-226c-5ac5-b01b-916adbe6b256": {
    "collection": "church-fathers",
    "source_file": "apostolic fathers.xml",
    "body_chars": 263975,
    "covered_chars": 263975,
    "pct": 100.0
+  },
+  "a5cf8534-cc73-53da-91a3-bb60c67c8148": {
+   "collection": "roman-curia",
+   "source_file": "responses-on-sterilization-in-catholic-hospitals.html",
+   "body_chars": 4960,
+   "covered_chars": 4082,
+   "pct": 82.3
   },
   "a68727db-80e3-589e-bbb7-8a8cfd7dec88": {
    "collection": "bible",
@@ -3280,8 +4407,8 @@
   "a9c1215f-d6e9-5cfb-9cd3-4f11376cc2c3": {
    "collection": "encyclicals",
    "source_file": "hf_p-vi_enc_06081964_ecclesiam.html",
-   "body_chars": 104988,
-   "covered_chars": 104988,
+   "body_chars": 104978,
+   "covered_chars": 104978,
    "pct": 100.0
   },
   "a9dfa0cc-a39d-5962-9068-231edc7d02fe": {
@@ -3289,6 +4416,20 @@
    "source_file": "apostolic fathers.xml",
    "body_chars": 217799,
    "covered_chars": 217799,
+   "pct": 100.0
+  },
+  "a9f7ff2c-074a-5e11-af27-51a434790258": {
+   "collection": "roman-curia",
+   "source_file": "the-moral-norm-of-humanae-vitae-and-pastoral-duty.html",
+   "body_chars": 12982,
+   "covered_chars": 12858,
+   "pct": 99.04
+  },
+  "aa025880-d498-584b-9a94-3dcc53266306": {
+   "collection": "medieval",
+   "source_file": "../theologians/pg76305.txt",
+   "body_chars": 128200,
+   "covered_chars": 128200,
    "pct": 100.0
   },
   "aa889573-50b2-5a1d-9264-f309583c0c1b": {
@@ -3329,8 +4470,22 @@
   "ac479404-9c2d-529b-8782-1f812f43c804": {
    "collection": "encyclicals",
    "source_file": "hf_p-xi_enc_19370319_divini-redemptoris.html",
-   "body_chars": 71857,
-   "covered_chars": 71857,
+   "body_chars": 71844,
+   "covered_chars": 71844,
+   "pct": 100.0
+  },
+  "ac631895-7788-51bb-ad62-8dc1992a7895": {
+   "collection": "roman-curia",
+   "source_file": "iuvenescit-ecclesia.html",
+   "body_chars": 57471,
+   "covered_chars": 57201,
+   "pct": 99.53
+  },
+  "acf64733-98f0-5480-8cc6-93797379a0ed": {
+   "collection": "papal-documents",
+   "source_file": "summi-dei-verbum.html",
+   "body_chars": 36517,
+   "covered_chars": 36517,
    "pct": 100.0
   },
   "ad120ce1-d694-50d9-9732-3843f5d755be": {
@@ -3351,8 +4506,15 @@
    "collection": "encyclicals",
    "source_file": "laborem-exercens.html",
    "body_chars": 126585,
-   "covered_chars": 126283,
-   "pct": 99.76
+   "covered_chars": 126585,
+   "pct": 100.0
+  },
+  "afce6591-76a6-5b78-83e0-93e9fdf3505c": {
+   "collection": "roman-curia",
+   "source_file": "decisions-on-the-translation-of-carnis-resurrectionem-in-the-apostles-creed.html",
+   "body_chars": 3097,
+   "covered_chars": 2908,
+   "pct": 93.9
   },
   "aff19604-39c5-5a31-abfa-05b01e21495c": {
    "collection": "apostolic-exhortations",
@@ -3375,6 +4537,13 @@
    "covered_chars": 38111,
    "pct": 99.74
   },
+  "b35a0e55-bf40-56a0-8b41-0d1e0aa8c1f1": {
+   "collection": "roman-curia",
+   "source_file": "note-on-the-force-of-the-doctrinal-decrees-concerning-the-thought-and-work-of-fr-antonio-rosmini-serbati.html",
+   "body_chars": 8932,
+   "covered_chars": 8754,
+   "pct": 98.01
+  },
   "b3a4c81b-e403-5ed2-9b9d-3e0102d7f848": {
    "collection": "encyclicals",
    "source_file": "aeterni-patris.html",
@@ -3387,6 +4556,13 @@
    "source_file": "vat2-inter-mirifica.html",
    "body_chars": 19345,
    "covered_chars": 19345,
+   "pct": 100.0
+  },
+  "b431f093-2f96-5ca0-bdac-e28978bf2cda": {
+   "collection": "roman-curia",
+   "source_file": "commentary-on-the-responses-on-artificial-nutrition-and-hydration.html",
+   "body_chars": 12206,
+   "covered_chars": 12206,
    "pct": 100.0
   },
   "b50d9641-c9ef-5b83-a3c2-c206cf64f31c": {
@@ -3402,6 +4578,27 @@
    "body_chars": 28979,
    "covered_chars": 28979,
    "pct": 100.0
+  },
+  "b5e07a01-f43b-56ed-855a-a8277593ce2a": {
+   "collection": "encyclicals",
+   "source_file": "pastoralis-officii.html",
+   "body_chars": 8940,
+   "covered_chars": 8940,
+   "pct": 100.0
+  },
+  "b72bdc2f-d454-555e-ae4d-a582c13cfbce": {
+   "collection": "roman-curia",
+   "source_file": "inter-insigniores.html",
+   "body_chars": 31856,
+   "covered_chars": 31768,
+   "pct": 99.72
+  },
+  "b83f3f51-e464-5edd-adc1-62da1bd47ab8": {
+   "collection": "roman-curia",
+   "source_file": "declaration-on-masonic-associations.html",
+   "body_chars": 1524,
+   "covered_chars": 1486,
+   "pct": 97.51
   },
   "b8747784-548d-5eba-8ab6-b36b75f58e51": {
    "collection": "church-fathers",
@@ -3431,6 +4628,20 @@
    "covered_chars": 491773,
    "pct": 100.0
   },
+  "ba99edda-440c-599c-9b2c-5e65c2896c0a": {
+   "collection": "church-law",
+   "source_file": "universi-dominici-gregis.html",
+   "body_chars": 74768,
+   "covered_chars": 74173,
+   "pct": 99.2
+  },
+  "bac90f4e-5005-52c0-977a-f7bc8e7c5a40": {
+   "collection": "roman-curia",
+   "source_file": "profession-of-faith-and-oath-of-fidelity.html",
+   "body_chars": 3963,
+   "covered_chars": 3963,
+   "pct": 100.0
+  },
   "bb2ce4ce-5b00-5a10-9a06-d1a5c1343eb2": {
    "collection": "medieval",
    "source_file": "../theologians/teresa-life.xml",
@@ -3452,6 +4663,20 @@
    "covered_chars": 8177,
    "pct": 100.0
   },
+  "bba02fd5-2f90-5313-ad42-39d40d7206b3": {
+   "collection": "roman-curia",
+   "source_file": "una-caro.html",
+   "body_chars": 137808,
+   "covered_chars": 137640,
+   "pct": 99.88
+  },
+  "bbbb892d-933f-5333-bd74-f5861d932b31": {
+   "collection": "roman-curia",
+   "source_file": "declaration-on-procured-abortion.html",
+   "body_chars": 26284,
+   "covered_chars": 26229,
+   "pct": 99.79
+  },
   "bc0bcae7-57d9-5295-9590-75aa1b5f8213": {
    "collection": "bible",
    "source_file": "eng-web-c_usfm/86-TITeng-web-c.usfm",
@@ -3462,8 +4687,8 @@
   "bc0e3979-fac3-5132-a10d-fcc2659b0b7c": {
    "collection": "encyclicals",
    "source_file": "hf_j-xxiii_enc_15051961_mater.html",
-   "body_chars": 121418,
-   "covered_chars": 121418,
+   "body_chars": 121408,
+   "covered_chars": 121408,
    "pct": 100.0
   },
   "bd4adb5d-500e-5995-ab95-3f61fdc92067": {
@@ -3480,12 +4705,40 @@
    "covered_chars": 8546,
    "pct": 100.0
   },
+  "bdb5572e-46c5-594a-923e-4f413caf1b94": {
+   "collection": "roman-curia",
+   "source_file": "doctrinal-note-on-the-participation-of-catholics-in-political-life.html",
+   "body_chars": 25769,
+   "covered_chars": 25728,
+   "pct": 99.84
+  },
+  "bdd38588-ec04-5175-a0f2-5baddf760018": {
+   "collection": "papal-documents",
+   "source_file": "octogesima-adveniens.html",
+   "body_chars": 64981,
+   "covered_chars": 64981,
+   "pct": 100.0
+  },
+  "beee7aea-2bd5-5819-bef1-df81086ce411": {
+   "collection": "roman-curia",
+   "source_file": "circular-letter-on-low-gluten-altar-breads-and-mustum.html",
+   "body_chars": 4417,
+   "covered_chars": 4174,
+   "pct": 94.5
+  },
   "bfc53bdf-1b01-5c74-9f43-f2e564f52ef9": {
    "collection": "apostolic-exhortations",
    "source_file": "christus-vivit.html",
    "body_chars": 181617,
    "covered_chars": 179875,
    "pct": 99.04
+  },
+  "c0251d16-ac46-5fd9-bfaa-380d9c717f4b": {
+   "collection": "roman-curia",
+   "source_file": "responsum-ad-dubium-on-ordinatio-sacerdotalis.html",
+   "body_chars": 1314,
+   "covered_chars": 1273,
+   "pct": 96.88
   },
   "c1b748c6-a250-5ca1-a087-4f6be5e75bbb": {
    "collection": "councils",
@@ -3529,11 +4782,18 @@
    "covered_chars": 2045,
    "pct": 97.71
   },
+  "c38b46ed-f05a-5ac0-aee9-21001d775f8d": {
+   "collection": "roman-curia",
+   "source_file": "responses-on-communion-by-intinction-and-under-the-species-of-wine-alone.html",
+   "body_chars": 1688,
+   "covered_chars": 1429,
+   "pct": 84.66
+  },
   "c3bfda64-97c2-56d3-8091-eb24c93e7931": {
    "collection": "encyclicals",
    "source_file": "hf_p-xi_enc_19301231_casti-connubii.html",
-   "body_chars": 104896,
-   "covered_chars": 104896,
+   "body_chars": 104887,
+   "covered_chars": 104887,
    "pct": 100.0
   },
   "c3c6834c-efcf-518a-b90b-25eacd6a6091": {
@@ -3543,12 +4803,26 @@
    "covered_chars": 11274,
    "pct": 100.0
   },
+  "c4fc1ed4-6b5f-58c0-9f28-65666c45084e": {
+   "collection": "medieval",
+   "source_file": "../theologians/chesterton-everlasting.xml",
+   "body_chars": 583290,
+   "covered_chars": 582721,
+   "pct": 99.9
+  },
   "c556327d-58ae-5934-ac53-ab8edb93943f": {
    "collection": "medieval",
    "source_file": "proslogium-monologium-and-cur-deus-homo.xml",
    "body_chars": 51953,
    "covered_chars": 51581,
    "pct": 99.28
+  },
+  "c5edf2ae-4d2d-57d4-9723-16375db1d53d": {
+   "collection": "roman-curia",
+   "source_file": "notification-on-the-validity-of-baptism-conferred-by-the-christian-community.html",
+   "body_chars": 561,
+   "covered_chars": 287,
+   "pct": 51.16
   },
   "c5faaf87-76a5-57f0-990f-ab3c646953a7": {
    "collection": "encyclicals",
@@ -3564,6 +4838,13 @@
    "covered_chars": 97235,
    "pct": 99.77
   },
+  "c69c3967-4848-56f2-b3da-5ef2e0f6390d": {
+   "collection": "roman-curia",
+   "source_file": "note-with-pastoral-recommendations-for-the-year-of-faith.html",
+   "body_chars": 24382,
+   "covered_chars": 24295,
+   "pct": 99.64
+  },
   "c707c2af-a7fc-5a04-acc0-6f5183c07b1e": {
    "collection": "church-fathers",
    "source_file": "apostolic fathers.xml",
@@ -3577,6 +4858,13 @@
    "body_chars": 298391,
    "covered_chars": 298391,
    "pct": 100.0
+  },
+  "c9053d4d-960c-5c34-90a6-2e83fe87994d": {
+   "collection": "roman-curia",
+   "source_file": "sacramentum-paenitentiae.html",
+   "body_chars": 10175,
+   "covered_chars": 10074,
+   "pct": 99.01
   },
   "c98dc3ec-4bb3-5e76-ab31-01177ddebf44": {
    "collection": "apostolic-exhortations",
@@ -3606,11 +4894,25 @@
    "covered_chars": 158105,
    "pct": 99.82
   },
+  "cc051d1b-45fa-587b-bcc5-26453a3085fd": {
+   "collection": "roman-curia",
+   "source_file": "venite-ad-me.html",
+   "body_chars": 150923,
+   "covered_chars": 150725,
+   "pct": 99.87
+  },
   "cc97bad6-b510-55d5-809f-e61c9a7359b1": {
    "collection": "bible",
    "source_file": "eng-web-c_usfm/82-1THeng-web-c.usfm",
    "body_chars": 9334,
    "covered_chars": 9334,
+   "pct": 100.0
+  },
+  "cd9dd037-2b65-59a1-b4a8-50eca97acd55": {
+   "collection": "medieval",
+   "source_file": "../theologians/pg73661.txt",
+   "body_chars": 87419,
+   "covered_chars": 87419,
    "pct": 100.0
   },
   "ce6927aa-b244-5d1c-8100-e16114c3403e": {
@@ -3641,6 +4943,13 @@
    "covered_chars": 151910,
    "pct": 100.0
   },
+  "cf226ff0-a9bf-5422-a199-666dc36cf79a": {
+   "collection": "encyclicals",
+   "source_file": "sertum-laetitiae.html",
+   "body_chars": 30111,
+   "covered_chars": 30111,
+   "pct": 100.0
+  },
   "cf235300-e37d-5a7a-a421-f50efff38355": {
    "collection": "church-fathers",
    "source_file": "npnf204.xml",
@@ -3659,15 +4968,22 @@
    "collection": "encyclicals",
    "source_file": "redemptor-hominis.html",
    "body_chars": 120429,
-   "covered_chars": 120088,
-   "pct": 99.72
+   "covered_chars": 120172,
+   "pct": 99.79
+  },
+  "d09c88a7-5862-5dcc-b58a-5b25ae34f07b": {
+   "collection": "roman-curia",
+   "source_file": "dominus-iesus.html",
+   "body_chars": 51791,
+   "covered_chars": 51750,
+   "pct": 99.92
   },
   "d18ff09b-ac71-5a21-8e24-2dcdf1faa4ce": {
    "collection": "papal-documents",
    "source_file": "novo-millennio-ineunte.html",
-   "body_chars": 100699,
-   "covered_chars": 100603,
-   "pct": 99.9
+   "body_chars": 100705,
+   "covered_chars": 100705,
+   "pct": 100.0
   },
   "d28f81f6-1dd8-595f-b129-b7b225e09109": {
    "collection": "bible",
@@ -3686,8 +5002,8 @@
   "d3874717-e4d2-5c05-a056-38e883b82551": {
    "collection": "encyclicals",
    "source_file": "populorum-progressio.html",
-   "body_chars": 67648,
-   "covered_chars": 67648,
+   "body_chars": 67623,
+   "covered_chars": 67623,
    "pct": 100.0
   },
   "d44a6347-ff16-5dba-9b55-7df50fe05aaa": {
@@ -3695,6 +5011,13 @@
    "source_file": "eng-web-c_usfm/27-EZKeng-web-c.usfm",
    "body_chars": 191226,
    "covered_chars": 191226,
+   "pct": 100.0
+  },
+  "d47be1e1-b64a-5f4b-bfc8-3321ef392679": {
+   "collection": "encyclicals",
+   "source_file": "rerum-ecclesiae.html",
+   "body_chars": 46584,
+   "covered_chars": 46584,
    "pct": 100.0
   },
   "d51e49eb-59c5-5f5a-980b-47f57f7fb407": {
@@ -3711,11 +5034,25 @@
    "covered_chars": 97920,
    "pct": 100.0
   },
+  "d59f7154-87b6-5b54-9222-c8214bb3c0bf": {
+   "collection": "encyclicals",
+   "source_file": "pacem-dei-munus-pulcherrimum.html",
+   "body_chars": 17886,
+   "covered_chars": 17681,
+   "pct": 98.85
+  },
+  "d6a36617-d026-5061-abd6-836dbec475e7": {
+   "collection": "encyclicals",
+   "source_file": "humanum-genus.html",
+   "body_chars": 46533,
+   "covered_chars": 46533,
+   "pct": 100.0
+  },
   "d6cc48e2-30e8-5c73-aba2-9890c339531f": {
    "collection": "papal-documents",
    "source_file": "rosarium-virginis-mariae.html",
-   "body_chars": 72754,
-   "covered_chars": 72754,
+   "body_chars": 72777,
+   "covered_chars": 72777,
    "pct": 100.0
   },
   "d853e9ed-1e4d-5b16-87f3-6543030d7e2f": {
@@ -3725,11 +5062,32 @@
    "covered_chars": 133384,
    "pct": 99.97
   },
+  "daac0a0b-3300-5e59-b270-fd264dcc40b3": {
+   "collection": "encyclicals",
+   "source_file": "fidei-donum.html",
+   "body_chars": 42690,
+   "covered_chars": 42690,
+   "pct": 100.0
+  },
   "dac28881-f92b-5c94-991a-5b244e2d49c3": {
    "collection": "church-fathers",
    "source_file": "city-of-god.xml",
    "body_chars": 2405465,
    "covered_chars": 2405409,
+   "pct": 100.0
+  },
+  "dacff6af-718a-564e-8846-39b0eeab8ecf": {
+   "collection": "roman-curia",
+   "source_file": "response-on-the-validity-of-baptism-conferred-by-the-church-of-jesus-christ-of-latter-day-saints.html",
+   "body_chars": 610,
+   "covered_chars": 569,
+   "pct": 93.28
+  },
+  "dc1ce3df-36b5-53c0-a8d6-2f667dd900ec": {
+   "collection": "medieval",
+   "source_file": "../theologians/pg22088.txt",
+   "body_chars": 673985,
+   "covered_chars": 673985,
    "pct": 100.0
   },
   "dc813ae3-8f50-5dde-b4b3-430e20eb1fd7": {
@@ -3753,6 +5111,20 @@
    "covered_chars": 26855,
    "pct": 100.0
   },
+  "ddb6c714-66fe-5599-8ac4-4903ee2953b0": {
+   "collection": "papal-documents",
+   "source_file": "in-unitate-fidei.html",
+   "body_chars": 25070,
+   "covered_chars": 25070,
+   "pct": 100.0
+  },
+  "dea730ca-05c0-55c7-8980-faac0f48fe0d": {
+   "collection": "roman-curia",
+   "source_file": "dignitas-personae.html",
+   "body_chars": 59447,
+   "covered_chars": 59408,
+   "pct": 99.93
+  },
   "debb22d8-702c-5df3-952c-6df5cd720e42": {
    "collection": "church-fathers",
    "source_file": "third-century-3.xml",
@@ -3760,12 +5132,26 @@
    "covered_chars": 210844,
    "pct": 95.75
   },
+  "e06fa493-19f0-5c1d-be89-ea7cf80a971f": {
+   "collection": "encyclicals",
+   "source_file": "sacra-virginitas.html",
+   "body_chars": 55237,
+   "covered_chars": 55037,
+   "pct": 99.64
+  },
   "e33e591b-9e2e-5059-974f-28c8e4ab6aae": {
    "collection": "councils",
    "source_file": "ecum-19-council-of-trent.html",
    "body_chars": 535924,
    "covered_chars": 530469,
    "pct": 98.98
+  },
+  "e3765065-fd03-52b2-b0a9-8ce9021dbb4d": {
+   "collection": "encyclicals",
+   "source_file": "inscrutabili-dei-consilio.html",
+   "body_chars": 23676,
+   "covered_chars": 23676,
+   "pct": 100.0
   },
   "e5f016c7-8320-50a0-886e-27a1400dab5c": {
    "collection": "church-fathers",
@@ -3781,6 +5167,13 @@
    "covered_chars": 145242,
    "pct": 100.0
   },
+  "e6856549-e233-5e88-a3e5-3e4ab0d3c35d": {
+   "collection": "roman-curia",
+   "source_file": "commentary-on-the-responses-regarding-certain-aspects-of-the-doctrine-on-the-church.html",
+   "body_chars": 15423,
+   "covered_chars": 15423,
+   "pct": 100.0
+  },
   "e73bb326-8ba6-5334-b79e-3a15c9892581": {
    "collection": "church-fathers",
    "source_file": "third-century.xml",
@@ -3788,11 +5181,18 @@
    "covered_chars": 49624,
    "pct": 95.48
   },
+  "e7e81747-f9ed-5f3c-9ece-ac8b96a1ade0": {
+   "collection": "roman-curia",
+   "source_file": "mater-populi-fidelis.html",
+   "body_chars": 77169,
+   "covered_chars": 76989,
+   "pct": 99.77
+  },
   "e7f59083-cf95-54ad-a42b-979022ed7921": {
    "collection": "encyclicals",
    "source_file": "hf_p-xii_enc_12081950_humani-generis.html",
-   "body_chars": 36233,
-   "covered_chars": 35941,
+   "body_chars": 36228,
+   "covered_chars": 35936,
    "pct": 99.19
   },
   "e847b8bb-ce69-528e-9eda-5173a795ec18": {
@@ -3800,6 +5200,13 @@
    "source_file": "third-fourth-century.xml",
    "body_chars": 78768,
    "covered_chars": 78768,
+   "pct": 100.0
+  },
+  "e84e8b21-ac0a-55a8-b4ad-00e8a16265e4": {
+   "collection": "encyclicals",
+   "source_file": "diuturnum.html",
+   "body_chars": 29208,
+   "covered_chars": 29208,
    "pct": 100.0
   },
   "e8eab985-5249-526e-81c1-81031ba9fd4e": {
@@ -3829,6 +5236,20 @@
    "body_chars": 109549,
    "covered_chars": 109549,
    "pct": 100.0
+  },
+  "eac47dd1-a075-54ca-9b29-0baff05c4a9f": {
+   "collection": "roman-curia",
+   "source_file": "antiqua-et-nova.html",
+   "body_chars": 82501,
+   "covered_chars": 82298,
+   "pct": 99.75
+  },
+  "eb0ba68e-00c7-5966-ae4d-60de5ea8acf6": {
+   "collection": "roman-curia",
+   "source_file": "libertatis-nuntius.html",
+   "body_chars": 57135,
+   "covered_chars": 57036,
+   "pct": 99.83
   },
   "eb26cfd2-ba51-56b7-b9cd-8b5fe7c8d852": {
    "collection": "church-fathers",
@@ -3865,18 +5286,32 @@
    "covered_chars": 46561,
    "pct": 100.0
   },
+  "edf56236-54d3-5161-9cf3-786e0708ea39": {
+   "collection": "roman-curia",
+   "source_file": "declaration-on-the-approval-of-translations-of-the-sacramental-formulas.html",
+   "body_chars": 1516,
+   "covered_chars": 1297,
+   "pct": 85.55
+  },
+  "ee297e63-91d3-5f41-933f-caf0abe59956": {
+   "collection": "papal-documents",
+   "source_file": "misericordiae-vultus.html",
+   "body_chars": 51015,
+   "covered_chars": 51015,
+   "pct": 100.0
+  },
   "eeb0178b-9ee0-5713-8a67-279a06e66589": {
    "collection": "encyclicals",
    "source_file": "hf_p-xii_enc_29061943_mystici-corporis-christi.html",
-   "body_chars": 105539,
-   "covered_chars": 105330,
+   "body_chars": 105496,
+   "covered_chars": 105287,
    "pct": 99.8
   },
   "ef57a4a0-0811-5189-a42b-cf488f19592b": {
    "collection": "apostolic-exhortations",
    "source_file": "reconciliatio-et-paenitentia.html",
-   "body_chars": 159128,
-   "covered_chars": 159128,
+   "body_chars": 159123,
+   "covered_chars": 159123,
    "pct": 100.0
   },
   "ef7c21a8-92fa-51b8-823f-89094bf6f565": {
@@ -3891,6 +5326,13 @@
    "source_file": "apostolic fathers.xml",
    "body_chars": 10061,
    "covered_chars": 10061,
+   "pct": 100.0
+  },
+  "efcabef2-8ac1-536a-99be-ffe3abd8fc54": {
+   "collection": "encyclicals",
+   "source_file": "quod-apostolici-muneris.html",
+   "body_chars": 21440,
+   "covered_chars": 21440,
    "pct": 100.0
   },
   "f12b1923-3690-5a7a-8da7-46bb7f1e335f": {
@@ -3914,6 +5356,13 @@
    "covered_chars": 176032,
    "pct": 100.0
   },
+  "f2502489-79f9-556b-86f1-ee7c7f543464": {
+   "collection": "roman-curia",
+   "source_file": "doctrinal-note-on-some-aspects-of-evangelization.html",
+   "body_chars": 31163,
+   "covered_chars": 31078,
+   "pct": 99.73
+  },
   "f38eed21-08f6-500b-abd7-60fd5ba9eb5d": {
    "collection": "church-fathers",
    "source_file": "on-the-holy-trinity.xml",
@@ -3927,6 +5376,20 @@
    "body_chars": 69627,
    "covered_chars": 69627,
    "pct": 100.0
+  },
+  "f4081cf1-ebc2-53c2-981a-3c8630763c46": {
+   "collection": "roman-curia",
+   "source_file": "observations-on-salvation-and-the-church-of-arcic-ii.html",
+   "body_chars": 22933,
+   "covered_chars": 22933,
+   "pct": 100.0
+  },
+  "f44aa614-93a1-5c63-b5f5-b1b8f628c4a7": {
+   "collection": "roman-curia",
+   "source_file": "considerations-regarding-proposals-to-give-legal-recognition-to-unions-between-homosexual-persons.html",
+   "body_chars": 16588,
+   "covered_chars": 12750,
+   "pct": 76.86
   },
   "f54576c1-723f-53b7-a6d0-f19945eb97c7": {
    "collection": "church-fathers",
@@ -3970,6 +5433,13 @@
    "covered_chars": 32080,
    "pct": 99.8
   },
+  "f84dc22b-e924-5ac5-9e63-26f6bca1dfeb": {
+   "collection": "roman-curia",
+   "source_file": "a-journey-of-hope.html",
+   "body_chars": 0,
+   "covered_chars": 0,
+   "pct": 100.0
+  },
   "f8faac83-ebf5-5a3c-850e-b9620465bc3d": {
    "collection": "church-fathers",
    "source_file": "apostolic fathers.xml",
@@ -3987,8 +5457,8 @@
   "f97326ef-e316-5a1b-98b9-b04b716fade3": {
    "collection": "encyclicals",
    "source_file": "hf_p-vi_enc_25071968_humanae-vitae.html",
-   "body_chars": 39560,
-   "covered_chars": 39249,
+   "body_chars": 39555,
+   "covered_chars": 39244,
    "pct": 99.21
   },
   "f9e64ef8-6874-5784-b75c-ceaf4c081d29": {
@@ -4004,6 +5474,13 @@
    "body_chars": 172712,
    "covered_chars": 172238,
    "pct": 99.73
+  },
+  "fa244261-c98c-5a6c-bdd7-af9b9443a4dd": {
+   "collection": "roman-curia",
+   "source_file": "decree-on-canons-1399-and-2318-no-longer-in-force.html",
+   "body_chars": 1338,
+   "covered_chars": 1282,
+   "pct": 95.81
   },
   "fa2cd483-2f8e-54fe-9a65-06cea946280f": {
    "collection": "church-fathers",
@@ -4033,6 +5510,13 @@
    "covered_chars": 6915,
    "pct": 99.1
   },
+  "fb73c774-c012-5763-a308-d829820992e5": {
+   "collection": "roman-curia",
+   "source_file": "dignitas-infinita.html",
+   "body_chars": 76095,
+   "covered_chars": 76007,
+   "pct": 99.88
+  },
   "fc317c73-9b67-5801-b894-22420c91168a": {
    "collection": "church-fathers",
    "source_file": "apostolic fathers.xml",
@@ -4047,810 +5531,19 @@
    "covered_chars": 38143,
    "pct": 100.0
   },
-  "ff77001d-a2db-55f9-854b-cc1b3d0f7ab7": {
-   "collection": "bible",
-   "source_file": "eng-web-c_usfm/21-PROeng-web-c.usfm",
-   "body_chars": 73638,
-   "covered_chars": 73514,
-   "pct": 99.83
-  },
-  "8e9c9c76-9be1-5e01-841a-4622c78a304d": {
-   "collection": "papal-documents",
-   "source_file": "ubicumque-et-semper.html",
-   "body_chars": 11550,
-   "covered_chars": 11550,
-   "pct": 100.0
-  },
-  "96723311-6eb4-5b12-8ab1-b7e07b00cb35": {
-   "collection": "church-law",
-   "source_file": "normas-nonnullas.html",
-   "body_chars": 11194,
-   "covered_chars": 11194,
-   "pct": 100.0
-  },
-  "ba99edda-440c-599c-9b2c-5e65c2896c0a": {
-   "collection": "church-law",
-   "source_file": "universi-dominici-gregis.html",
-   "body_chars": 74773,
-   "covered_chars": 74178,
-   "pct": 99.2
-  },
-  "07bc0fe4-9dad-58e7-8993-807ab8476853": {
-   "collection": "roman-curia",
-   "source_file": "clarification-on-procured-abortion.html",
-   "body_chars": 8375,
-   "covered_chars": 8306,
-   "pct": 99.18
-  },
-  "1c33fde4-295b-5e31-90ba-95df82c8662c": {
-   "collection": "roman-curia",
-   "source_file": "responses-on-uterine-isolation.html",
-   "body_chars": 3899,
-   "covered_chars": 3831,
-   "pct": 98.26
-  },
-  "211765d0-b041-5710-845f-5b6a7e016c39": {
-   "collection": "roman-curia",
-   "source_file": "response-to-bishop-cortes-on-catholic-membership-in-freemasonry.html",
-   "body_chars": 2193,
-   "covered_chars": 2010,
-   "pct": 91.66
-  },
-  "24b6521f-8807-59ff-b3af-27499e46693d": {
-   "collection": "roman-curia",
-   "source_file": "response-on-the-validity-of-baptism.html",
-   "body_chars": 1066,
-   "covered_chars": 945,
-   "pct": 88.65
-  },
-  "25022924-8d22-540f-9ffa-f8b190f929b4": {
-   "collection": "roman-curia",
-   "source_file": "cum-oecumenicum-concilium.html",
-   "body_chars": 6420,
-   "covered_chars": 6249,
-   "pct": 97.34
-  },
-  "2583e66d-ac6f-5f38-be93-7ea4fe30dc1f": {
-   "collection": "roman-curia",
-   "source_file": "norms-for-proceeding-in-the-discernment-of-alleged-supernatural-phenomena.html",
-   "body_chars": 46857,
-   "covered_chars": 46675,
-   "pct": 99.61
-  },
-  "2584c215-d7b5-58fe-b90e-77ccf3185cea": {
-   "collection": "roman-curia",
-   "source_file": "pastoralis-actio.html",
-   "body_chars": 29642,
-   "covered_chars": 29604,
-   "pct": 99.87
-  },
-  "272a257e-6481-557d-8623-170bd9a70020": {
-   "collection": "roman-curia",
-   "source_file": "ad-resurgendum-cum-christo.html",
-   "body_chars": 9989,
-   "covered_chars": 9816,
-   "pct": 98.27
-  },
-  "29338e12-2ee7-54b7-9246-f4c854f2b76b": {
-   "collection": "roman-curia",
-   "source_file": "responses-on-artificial-nutrition-and-hydration.html",
-   "body_chars": 1597,
-   "covered_chars": 1530,
-   "pct": 95.8
-  },
-  "2ac4030b-52a9-5e13-a3ed-c5bd4e087c7b": {
-   "collection": "roman-curia",
-   "source_file": "responses-to-bishop-negri-on-baptism-and-marriage-for-transgender-and-homosexual-persons.html",
-   "body_chars": 6284,
-   "covered_chars": 6023,
-   "pct": 95.85
-  },
-  "2b9d7a48-4d33-57ad-81ef-498f3d360a94": {
-   "collection": "roman-curia",
-   "source_file": "mysterium-ecclesiae.html",
-   "body_chars": 26141,
-   "covered_chars": 26111,
-   "pct": 99.89
-  },
-  "35ac3c73-de91-513a-acd4-718f67794c1e": {
-   "collection": "roman-curia",
-   "source_file": "responses-of-the-holy-father-to-the-dubia-of-two-cardinals.html",
-   "body_chars": 16232,
-   "covered_chars": 16199,
-   "pct": 99.8
-  },
-  "397de6f4-2e52-559b-b271-7e27f70b3195": {
-   "collection": "roman-curia",
-   "source_file": "sacerdotium-ministeriale.html",
-   "body_chars": 13235,
-   "covered_chars": 13202,
-   "pct": 99.75
-  },
-  "3accd4fa-5d35-53be-8436-a4f13c99321b": {
-   "collection": "roman-curia",
-   "source_file": "responses-to-cardinal-duka-on-the-eucharist-for-the-divorced-in-a-new-union.html",
-   "body_chars": 7973,
-   "covered_chars": 7729,
-   "pct": 96.94
-  },
-  "3baa2e1c-852b-5a28-bc01-8eb86cd611d3": {
-   "collection": "roman-curia",
-   "source_file": "the-primacy-of-the-successor-of-peter-in-the-mystery-of-the-church.html",
-   "body_chars": 17221,
-   "covered_chars": 17152,
-   "pct": 99.6
-  },
-  "3e0ac1eb-e461-5ac5-afe7-a3f1027c7759": {
-   "collection": "roman-curia",
-   "source_file": "christian-faith-and-demonology.html",
-   "body_chars": 48508,
-   "covered_chars": 48508,
-   "pct": 100.0
-  },
-  "3fba95bb-f1a7-50e2-a5ac-8320cad6f428": {
-   "collection": "roman-curia",
-   "source_file": "responses-to-some-questions-regarding-certain-aspects-of-the-doctrine-on-the-church.html",
-   "body_chars": 7341,
-   "covered_chars": 7274,
-   "pct": 99.09
-  },
-  "44662a78-dde7-5a96-8cfe-857d58cf26f1": {
-   "collection": "roman-curia",
-   "source_file": "placuit-deo.html",
-   "body_chars": 19201,
-   "covered_chars": 19007,
-   "pct": 98.99
-  },
-  "45246017-8303-50be-b98e-6ffdbf877be1": {
-   "collection": "roman-curia",
-   "source_file": "homosexualitatis-problema.html",
-   "body_chars": 23627,
-   "covered_chars": 23561,
-   "pct": 99.72
-  },
-  "48451032-0194-513f-8af7-a26849bd5c9c": {
-   "collection": "roman-curia",
-   "source_file": "doctrinal-note-on-the-modification-of-the-sacramental-formula-of-baptism.html",
-   "body_chars": 8127,
-   "covered_chars": 8068,
-   "pct": 99.27
-  },
-  "4de8d38b-871e-530d-be8d-06f2e3684d83": {
-   "collection": "roman-curia",
-   "source_file": "oeconomicae-et-pecuniariae-quaestiones.html",
-   "body_chars": 61569,
-   "covered_chars": 61206,
-   "pct": 99.41
-  },
-  "53874927-ea51-542f-a757-881c5ba8c09a": {
-   "collection": "roman-curia",
-   "source_file": "responsum-to-a-dubium-regarding-the-blessing-of-the-unions-of-persons-of-the-same-sex.html",
-   "body_chars": 6127,
-   "covered_chars": 5936,
-   "pct": 96.88
-  },
-  "54631828-ed24-57d6-b9bf-66dee0dc7181": {
-   "collection": "roman-curia",
-   "source_file": "persona-humana.html",
-   "body_chars": 32636,
-   "covered_chars": 32598,
-   "pct": 99.88
-  },
-  "56fcefc0-8a4b-551f-995e-e61c19c9cfe3": {
-   "collection": "roman-curia",
-   "source_file": "note-on-the-expression-sister-churches.html",
-   "body_chars": 10800,
-   "covered_chars": 10759,
-   "pct": 99.62
-  },
-  "5a957aa6-ebe3-5b2d-82d1-71559d78cd6a": {
-   "collection": "roman-curia",
-   "source_file": "samaritanus-bonus.html",
-   "body_chars": 79510,
-   "covered_chars": 79311,
-   "pct": 99.75
-  },
-  "5d0fa10c-f6c1-5e8d-9c27-b3c1e16568f5": {
-   "collection": "roman-curia",
-   "source_file": "recentiores-episcoporum-synodi.html",
-   "body_chars": 9687,
-   "covered_chars": 9649,
-   "pct": 99.61
-  },
-  "5f8391d8-9348-5f3d-855f-fadcbe0fc36a": {
-   "collection": "roman-curia",
-   "source_file": "mysterium-filii-dei.html",
-   "body_chars": 11464,
-   "covered_chars": 9958,
-   "pct": 86.86
-  },
-  "624bf1f4-65f9-5752-bda5-963e78ed18ae": {
-   "collection": "roman-curia",
-   "source_file": "donum-veritatis.html",
-   "body_chars": 45077,
-   "covered_chars": 45011,
-   "pct": 99.85
-  },
-  "683cfcd6-aa0c-5ff5-9b4f-742dca6db4ad": {
-   "collection": "roman-curia",
-   "source_file": "note-on-the-minister-of-the-sacrament-of-the-anointing-of-the-sick.html",
-   "body_chars": 66,
-   "covered_chars": 66,
-   "pct": 100.0
-  },
-  "6a8e9457-7405-57f4-a48d-335638555ef1": {
-   "collection": "roman-curia",
-   "source_file": "considerations-on-legislative-proposals-on-the-non-discrimination-of-homosexual-persons.html",
-   "body_chars": 9760,
-   "covered_chars": 9760,
-   "pct": 100.0
-  },
-  "747daef8-c384-52a8-9ebd-2c36600fac65": {
-   "collection": "roman-curia",
-   "source_file": "libertatis-conscientia.html",
-   "body_chars": 96184,
-   "covered_chars": 95652,
-   "pct": 99.45
-  },
-  "765291c6-f795-55cc-a93a-7bd884e60fce": {
-   "collection": "roman-curia",
-   "source_file": "letter-on-the-collaboration-of-men-and-women-in-the-church-and-in-the-world.html",
-   "body_chars": 41557,
-   "covered_chars": 37792,
-   "pct": 90.94
-  },
-  "85e93108-7ec7-59ae-a98a-58d6062c0699": {
-   "collection": "roman-curia",
-   "source_file": "note-on-the-morality-of-using-some-anti-covid-19-vaccines.html",
-   "body_chars": 6236,
-   "covered_chars": 6148,
-   "pct": 98.59
-  },
-  "87b13931-d763-5a44-b161-8923968522dc": {
-   "collection": "roman-curia",
-   "source_file": "letter-to-the-bishops-on-the-revision-of-catechism-2267-on-the-death-penalty.html",
-   "body_chars": 7470,
-   "covered_chars": 7411,
-   "pct": 99.21
-  },
-  "89ac8924-e7f0-5c15-8242-576c71d9db55": {
-   "collection": "roman-curia",
-   "source_file": "iura-et-bona.html",
-   "body_chars": 16627,
-   "covered_chars": 16597,
-   "pct": 99.82
-  },
-  "8dbd322f-bea3-5fd6-b5a9-17db4355a7dc": {
-   "collection": "roman-curia",
-   "source_file": "orationis-formas.html",
-   "body_chars": 35711,
-   "covered_chars": 35645,
-   "pct": 99.82
-  },
-  "8dbfcb5d-286e-57e9-80c9-c8dc1969d6d3": {
-   "collection": "roman-curia",
-   "source_file": "donum-vitae.html",
-   "body_chars": 65824,
-   "covered_chars": 65758,
-   "pct": 99.9
-  },
-  "946ade7c-cec3-58b9-9c11-a7fa89fe0c58": {
-   "collection": "roman-curia",
-   "source_file": "doctrinal-commentary-on-the-concluding-formula-of-the-professio-fidei.html",
-   "body_chars": 11985,
-   "covered_chars": 399,
-   "pct": 3.33
-  },
-  "973f2e2b-9a39-568f-aae8-53d52911e694": {
-   "collection": "roman-curia",
-   "source_file": "communionis-notio.html",
-   "body_chars": 23513,
-   "covered_chars": 23476,
-   "pct": 99.84
-  },
-  "97cf4ab9-fd60-59c3-aab8-e01cb00c8aaf": {
-   "collection": "roman-curia",
-   "source_file": "fiducia-supplicans.html",
-   "body_chars": 29365,
-   "covered_chars": 29238,
-   "pct": 99.57
-  },
-  "a129fd98-8659-56e0-907d-1556f4326af6": {
-   "collection": "roman-curia",
-   "source_file": "annus-internationalis-familiae.html",
-   "body_chars": 12013,
-   "covered_chars": 11945,
-   "pct": 99.43
-  },
-  "a2c64d54-8098-5508-a5e9-71d5016fdbe8": {
-   "collection": "roman-curia",
-   "source_file": "gestis-verbisque.html",
-   "body_chars": 0,
-   "covered_chars": 0,
-   "pct": 100.0
-  },
-  "a3061f68-27ba-55db-b48d-0f06c10f7e7b": {
-   "collection": "roman-curia",
-   "source_file": "response-to-cardinal-zuppi-on-the-preservation-of-the-ashes-of-the-deceased.html",
-   "body_chars": 5049,
-   "covered_chars": 4879,
-   "pct": 96.63
-  },
-  "ac631895-7788-51bb-ad62-8dc1992a7895": {
-   "collection": "roman-curia",
-   "source_file": "iuvenescit-ecclesia.html",
-   "body_chars": 57471,
-   "covered_chars": 57201,
-   "pct": 99.53
-  },
-  "b72bdc2f-d454-555e-ae4d-a582c13cfbce": {
-   "collection": "roman-curia",
-   "source_file": "inter-insigniores.html",
-   "body_chars": 31856,
-   "covered_chars": 31768,
-   "pct": 99.72
-  },
-  "b83f3f51-e464-5edd-adc1-62da1bd47ab8": {
-   "collection": "roman-curia",
-   "source_file": "declaration-on-masonic-associations.html",
-   "body_chars": 1524,
-   "covered_chars": 1486,
-   "pct": 97.51
-  },
-  "bba02fd5-2f90-5313-ad42-39d40d7206b3": {
-   "collection": "roman-curia",
-   "source_file": "una-caro.html",
-   "body_chars": 137808,
-   "covered_chars": 137640,
-   "pct": 99.88
-  },
-  "bbbb892d-933f-5333-bd74-f5861d932b31": {
-   "collection": "roman-curia",
-   "source_file": "declaration-on-procured-abortion.html",
-   "body_chars": 26294,
-   "covered_chars": 26239,
-   "pct": 99.79
-  },
-  "bdb5572e-46c5-594a-923e-4f413caf1b94": {
-   "collection": "roman-curia",
-   "source_file": "doctrinal-note-on-the-participation-of-catholics-in-political-life.html",
-   "body_chars": 25769,
-   "covered_chars": 25728,
-   "pct": 99.84
-  },
-  "c0251d16-ac46-5fd9-bfaa-380d9c717f4b": {
-   "collection": "roman-curia",
-   "source_file": "responsum-ad-dubium-on-ordinatio-sacerdotalis.html",
-   "body_chars": 1314,
-   "covered_chars": 1273,
-   "pct": 96.88
-  },
-  "d09c88a7-5862-5dcc-b58a-5b25ae34f07b": {
-   "collection": "roman-curia",
-   "source_file": "dominus-iesus.html",
-   "body_chars": 51791,
-   "covered_chars": 51750,
-   "pct": 99.92
-  },
-  "dacff6af-718a-564e-8846-39b0eeab8ecf": {
-   "collection": "roman-curia",
-   "source_file": "response-on-the-validity-of-baptism-conferred-by-the-church-of-jesus-christ-of-latter-day-saints.html",
-   "body_chars": 610,
-   "covered_chars": 569,
-   "pct": 93.28
-  },
-  "dea730ca-05c0-55c7-8980-faac0f48fe0d": {
-   "collection": "roman-curia",
-   "source_file": "dignitas-personae.html",
-   "body_chars": 59447,
-   "covered_chars": 59408,
-   "pct": 99.93
-  },
-  "e7e81747-f9ed-5f3c-9ece-ac8b96a1ade0": {
-   "collection": "roman-curia",
-   "source_file": "mater-populi-fidelis.html",
-   "body_chars": 77169,
-   "covered_chars": 76989,
-   "pct": 99.77
-  },
-  "eac47dd1-a075-54ca-9b29-0baff05c4a9f": {
-   "collection": "roman-curia",
-   "source_file": "antiqua-et-nova.html",
-   "body_chars": 82501,
-   "covered_chars": 82298,
-   "pct": 99.75
-  },
-  "eb0ba68e-00c7-5966-ae4d-60de5ea8acf6": {
-   "collection": "roman-curia",
-   "source_file": "libertatis-nuntius.html",
-   "body_chars": 57135,
-   "covered_chars": 57036,
-   "pct": 99.83
-  },
-  "f2502489-79f9-556b-86f1-ee7c7f543464": {
-   "collection": "roman-curia",
-   "source_file": "doctrinal-note-on-some-aspects-of-evangelization.html",
-   "body_chars": 31163,
-   "covered_chars": 31078,
-   "pct": 99.73
-  },
-  "f44aa614-93a1-5c63-b5f5-b1b8f628c4a7": {
-   "collection": "roman-curia",
-   "source_file": "considerations-regarding-proposals-to-give-legal-recognition-to-unions-between-homosexual-persons.html",
-   "body_chars": 16588,
-   "covered_chars": 12750,
-   "pct": 76.86
-  },
-  "f84dc22b-e924-5ac5-9e63-26f6bca1dfeb": {
-   "collection": "roman-curia",
-   "source_file": "a-journey-of-hope.html",
-   "body_chars": 0,
-   "covered_chars": 0,
-   "pct": 100.0
-  },
-  "fb73c774-c012-5763-a308-d829820992e5": {
-   "collection": "roman-curia",
-   "source_file": "dignitas-infinita.html",
-   "body_chars": 76095,
-   "covered_chars": 76007,
-   "pct": 99.88
-  },
-  "17a1609e-209e-5663-9504-a61e7ff6cf0f": {
-   "collection": "medieval",
-   "source_file": "../theologians/pg52057.txt",
-   "body_chars": 133099,
-   "covered_chars": 133099,
-   "pct": 100.0
-  },
-  "3cb6177d-715c-5c20-ba08-327bd8f9125f": {
-   "collection": "medieval",
-   "source_file": "../theologians/pg63084.txt",
-   "body_chars": 239025,
-   "covered_chars": 239025,
-   "pct": 100.0
-  },
-  "aa025880-d498-584b-9a94-3dcc53266306": {
-   "collection": "medieval",
-   "source_file": "../theologians/pg76305.txt",
-   "body_chars": 128200,
-   "covered_chars": 128200,
-   "pct": 100.0
-  },
-  "cd9dd037-2b65-59a1-b4a8-50eca97acd55": {
-   "collection": "medieval",
-   "source_file": "../theologians/pg73661.txt",
-   "body_chars": 87419,
-   "covered_chars": 87419,
-   "pct": 100.0
-  },
-  "3a0c58c7-d375-5706-a05f-77651d90df5a": {
-   "collection": "medieval",
-   "source_file": "../theologians/aquinas-catena2.xml",
-   "body_chars": 565148,
-   "covered_chars": 565148,
-   "pct": 100.0
-  },
-  "6223b848-d680-53f9-b781-ecddad91aa39": {
-   "collection": "medieval",
-   "source_file": "../theologians/aquinas-catena1.xml",
-   "body_chars": 1670510,
-   "covered_chars": 1670235,
-   "pct": 99.98
-  },
-  "055dab6a-725c-5a3a-96b1-474ff9a1bc52": {
-   "collection": "medieval",
-   "source_file": "../theologians/pg34022.txt",
-   "body_chars": 755113,
-   "covered_chars": 755113,
-   "pct": 100.0
-  },
-  "95f2b6c0-0997-5555-8ba3-86dde970c3bc": {
-   "collection": "medieval",
-   "source_file": "../theologians/pg24526.txt",
-   "body_chars": 889535,
-   "covered_chars": 889535,
-   "pct": 100.0
-  },
-  "a510ccd1-2127-5472-830a-ed0d9263207f": {
-   "collection": "medieval",
-   "source_file": "../theologians/pg35110.txt",
-   "body_chars": 750416,
-   "covered_chars": 749948,
-   "pct": 99.94
-  },
-  "dc1ce3df-36b5-53c0-a8d6-2f667dd900ec": {
-   "collection": "medieval",
-   "source_file": "../theologians/pg22088.txt",
-   "body_chars": 673985,
-   "covered_chars": 673985,
-   "pct": 100.0
-  },
-  "12bb372e-9048-5066-b33e-0b801db07235": {
-   "collection": "medieval",
-   "source_file": "../theologians/pascal-pensees.xml",
-   "body_chars": 498724,
-   "covered_chars": 498724,
-   "pct": 100.0
-  },
-  "c4fc1ed4-6b5f-58c0-9f28-65666c45084e": {
-   "collection": "medieval",
-   "source_file": "../theologians/chesterton-everlasting.xml",
-   "body_chars": 583290,
-   "covered_chars": 582721,
-   "pct": 99.9
-  },
-  "078efd37-bdf3-5fc2-a605-6069671b61bb": {
-   "collection": "roman-curia",
-   "source_file": "directory-on-popular-piety-and-the-liturgy.html",
-   "body_chars": 12515,
-   "covered_chars": 0,
-   "pct": 0.0
-  },
-  "517aabdf-6c5b-5025-bc9b-7a0f17760e8a": {
-   "collection": "roman-curia",
-   "source_file": "redemptionis-sacramentum.html",
-   "body_chars": 104547,
-   "covered_chars": 94547,
-   "pct": 90.43
-  },
-  "6412f343-1a26-5f12-8032-378571c66abf": {
-   "collection": "medieval",
-   "source_file": "../theologians/bernard-letters.xml",
-   "body_chars": 408643,
-   "covered_chars": 406776,
-   "pct": 99.54
-  },
-  "182b14db-4789-52ba-8e1b-0ed0659ee095": {
-   "collection": "medieval",
-   "source_file": "../theologians/pg7403.txt",
-   "body_chars": 438139,
-   "covered_chars": 438139,
-   "pct": 100.0
-  },
-  "20830564-4185-5a4d-9873-031cba6ee9fa": {
-   "collection": "roman-curia",
-   "source_file": "letter-to-the-brothers-of-charity-on-patients-in-psychiatric-hospitals.html",
-   "body_chars": 7083,
-   "covered_chars": 6932,
-   "pct": 97.87
-  },
-  "257ef63d-b737-5770-bd2f-4a26fd9c40c1": {
-   "collection": "roman-curia",
-   "source_file": "article-of-commentary-on-the-responsum-ad-dubium-on-blessings.html",
-   "body_chars": 5124,
-   "covered_chars": 5076,
-   "pct": 99.06
-  },
-  "2a30815b-7bcc-5b2b-85a4-72ebb06e3de8": {
-   "collection": "roman-curia",
-   "source_file": "letter-to-bishop-alan-clark-on-the-final-report-of-arcic.html",
-   "body_chars": 2889,
-   "covered_chars": 2570,
-   "pct": 88.96
-  },
-  "2a97a3fd-c01e-5a28-9eb3-9ade5219ba3b": {
-   "collection": "roman-curia",
-   "source_file": "letter-to-ordinaries-on-the-norms-for-exorcism.html",
-   "body_chars": 2148,
-   "covered_chars": 2037,
-   "pct": 94.83
-  },
-  "3f63e9fa-911f-5615-b886-a07513b7824b": {
-   "collection": "roman-curia",
-   "source_file": "notification-on-the-abolition-of-the-index-of-books.html",
-   "body_chars": 2369,
-   "covered_chars": 2233,
-   "pct": 94.26
-  },
-  "4196b091-97f5-5615-bd23-77f45b380956": {
-   "collection": "roman-curia",
-   "source_file": "instruction-on-social-communication-and-the-doctrine-of-the-faith.html",
-   "body_chars": 22129,
-   "covered_chars": 22063,
-   "pct": 99.7
-  },
-  "432dbd04-8a2f-5e8f-af57-2b1487572c40": {
-   "collection": "roman-curia",
-   "source_file": "observations-on-the-final-report-of-arcic.html",
-   "body_chars": 27487,
-   "covered_chars": 25685,
-   "pct": 93.44
-  },
-  "44499e66-e6dc-5de7-808f-91a3f5a0c0c1": {
-   "collection": "roman-curia",
-   "source_file": "note-on-the-banalization-of-sexuality.html",
-   "body_chars": 6337,
-   "covered_chars": 6337,
-   "pct": 100.0
-  },
-  "4c42ca30-55fd-52fd-8adf-c4c8543cc408": {
-   "collection": "roman-curia",
-   "source_file": "letter-on-eucharistic-communion-for-single-mothers.html",
-   "body_chars": 4809,
-   "covered_chars": 4600,
-   "pct": 95.65
-  },
-  "5e411f45-a8b3-5283-8c57-974302ca846c": {
-   "collection": "roman-curia",
-   "source_file": "response-on-general-absolution.html",
-   "body_chars": 1894,
-   "covered_chars": 1825,
-   "pct": 96.36
-  },
-  "646bc39a-691e-5f98-9d3b-5e794d49ab3b": {
-   "collection": "roman-curia",
-   "source_file": "cum-de-fragmentis.html",
-   "body_chars": 1362,
-   "covered_chars": 1245,
-   "pct": 91.41
-  },
-  "64a94a93-dd52-5597-8def-49185d479bee": {
-   "collection": "roman-curia",
-   "source_file": "letter-on-the-cremation-of-amputated-members-and-foetuses.html",
-   "body_chars": 1285,
-   "covered_chars": 1175,
-   "pct": 91.44
-  },
-  "7cf441ac-01fb-5c09-9d6c-66238deaf0d2": {
-   "collection": "roman-curia",
-   "source_file": "decree-on-cases-in-which-impotence-renders-marriage-null.html",
-   "body_chars": 1371,
-   "covered_chars": 1239,
-   "pct": 90.37
-  },
-  "7e3f48f5-f29e-53d8-9479-a6a3d87fb7c6": {
-   "collection": "roman-curia",
-   "source_file": "declaration-on-the-status-of-catholics-becoming-freemasons.html",
-   "body_chars": 1477,
-   "covered_chars": 1390,
-   "pct": 94.11
-  },
-  "7fa592f9-b941-5a62-9a29-e20bf0e86ccc": {
-   "collection": "roman-curia",
-   "source_file": "decree-on-the-public-celebration-of-mass-for-other-christians-who-have-died.html",
-   "body_chars": 3010,
-   "covered_chars": 3010,
-   "pct": 100.0
-  },
-  "92bbeb91-9e2b-57ec-8217-f003e79c3b19": {
-   "collection": "roman-curia",
-   "source_file": "concerning-the-reply-on-the-teaching-contained-in-ordinatio-sacerdotalis.html",
-   "body_chars": 11010,
-   "covered_chars": 10867,
-   "pct": 98.7
-  },
-  "9ded2f3d-29b3-5cc5-834d-f472d992a8db": {
-   "collection": "roman-curia",
-   "source_file": "notification-on-the-validity-of-baptism-conferred-in-the-new-church.html",
-   "body_chars": 362,
-   "covered_chars": 329,
-   "pct": 90.88
-  },
-  "9fac0d34-03e5-5123-a977-cdfdcc72228f": {
-   "collection": "roman-curia",
-   "source_file": "instruction-on-prayers-for-healing.html",
-   "body_chars": 26403,
-   "covered_chars": 11650,
-   "pct": 44.12
-  },
-  "a5cf8534-cc73-53da-91a3-bb60c67c8148": {
-   "collection": "roman-curia",
-   "source_file": "responses-on-sterilization-in-catholic-hospitals.html",
-   "body_chars": 4960,
-   "covered_chars": 4082,
-   "pct": 82.3
-  },
-  "a9f7ff2c-074a-5e11-af27-51a434790258": {
-   "collection": "roman-curia",
-   "source_file": "the-moral-norm-of-humanae-vitae-and-pastoral-duty.html",
-   "body_chars": 12982,
-   "covered_chars": 12858,
-   "pct": 99.04
-  },
-  "afce6591-76a6-5b78-83e0-93e9fdf3505c": {
-   "collection": "roman-curia",
-   "source_file": "decisions-on-the-translation-of-carnis-resurrectionem-in-the-apostles-creed.html",
-   "body_chars": 3097,
-   "covered_chars": 2908,
-   "pct": 93.9
-  },
-  "b35a0e55-bf40-56a0-8b41-0d1e0aa8c1f1": {
-   "collection": "roman-curia",
-   "source_file": "note-on-the-force-of-the-doctrinal-decrees-concerning-the-thought-and-work-of-fr-antonio-rosmini-serbati.html",
-   "body_chars": 8932,
-   "covered_chars": 8754,
-   "pct": 98.01
-  },
-  "b431f093-2f96-5ca0-bdac-e28978bf2cda": {
-   "collection": "roman-curia",
-   "source_file": "commentary-on-the-responses-on-artificial-nutrition-and-hydration.html",
-   "body_chars": 12206,
-   "covered_chars": 12206,
-   "pct": 100.0
-  },
-  "bac90f4e-5005-52c0-977a-f7bc8e7c5a40": {
-   "collection": "roman-curia",
-   "source_file": "profession-of-faith-and-oath-of-fidelity.html",
-   "body_chars": 3963,
-   "covered_chars": 3963,
-   "pct": 100.0
-  },
-  "beee7aea-2bd5-5819-bef1-df81086ce411": {
-   "collection": "roman-curia",
-   "source_file": "circular-letter-on-low-gluten-altar-breads-and-mustum.html",
-   "body_chars": 4417,
-   "covered_chars": 4174,
-   "pct": 94.5
-  },
-  "c38b46ed-f05a-5ac0-aee9-21001d775f8d": {
-   "collection": "roman-curia",
-   "source_file": "responses-on-communion-by-intinction-and-under-the-species-of-wine-alone.html",
-   "body_chars": 1688,
-   "covered_chars": 1429,
-   "pct": 84.66
-  },
-  "c5edf2ae-4d2d-57d4-9723-16375db1d53d": {
-   "collection": "roman-curia",
-   "source_file": "notification-on-the-validity-of-baptism-conferred-by-the-christian-community.html",
-   "body_chars": 561,
-   "covered_chars": 287,
-   "pct": 51.16
-  },
-  "c69c3967-4848-56f2-b3da-5ef2e0f6390d": {
-   "collection": "roman-curia",
-   "source_file": "note-with-pastoral-recommendations-for-the-year-of-faith.html",
-   "body_chars": 24382,
-   "covered_chars": 24295,
-   "pct": 99.64
-  },
-  "c9053d4d-960c-5c34-90a6-2e83fe87994d": {
-   "collection": "roman-curia",
-   "source_file": "sacramentum-paenitentiae.html",
-   "body_chars": 10175,
-   "covered_chars": 10074,
-   "pct": 99.01
-  },
-  "cc051d1b-45fa-587b-bcc5-26453a3085fd": {
-   "collection": "roman-curia",
-   "source_file": "venite-ad-me.html",
-   "body_chars": 150923,
-   "covered_chars": 150725,
-   "pct": 99.87
-  },
-  "e6856549-e233-5e88-a3e5-3e4ab0d3c35d": {
-   "collection": "roman-curia",
-   "source_file": "commentary-on-the-responses-regarding-certain-aspects-of-the-doctrine-on-the-church.html",
-   "body_chars": 15423,
-   "covered_chars": 15423,
-   "pct": 100.0
-  },
-  "edf56236-54d3-5161-9cf3-786e0708ea39": {
-   "collection": "roman-curia",
-   "source_file": "declaration-on-the-approval-of-translations-of-the-sacramental-formulas.html",
-   "body_chars": 1516,
-   "covered_chars": 1297,
-   "pct": 85.55
-  },
-  "f4081cf1-ebc2-53c2-981a-3c8630763c46": {
-   "collection": "roman-curia",
-   "source_file": "observations-on-salvation-and-the-church-of-arcic-ii.html",
-   "body_chars": 22933,
-   "covered_chars": 22933,
-   "pct": 100.0
-  },
-  "fa244261-c98c-5a6c-bdd7-af9b9443a4dd": {
-   "collection": "roman-curia",
-   "source_file": "decree-on-canons-1399-and-2318-no-longer-in-force.html",
-   "body_chars": 1338,
-   "covered_chars": 1282,
-   "pct": 95.81
-  },
   "fe735e20-e4da-586b-9ace-53e1842ef3c3": {
    "collection": "roman-curia",
    "source_file": "letter-on-the-indissolubility-of-marriage.html",
    "body_chars": 1921,
    "covered_chars": 1842,
    "pct": 95.89
+  },
+  "ff77001d-a2db-55f9-854b-cc1b3d0f7ab7": {
+   "collection": "bible",
+   "source_file": "eng-web-c_usfm/21-PROeng-web-c.usfm",
+   "body_chars": 73638,
+   "covered_chars": 73514,
+   "pct": 99.83
   }
  }
 }
