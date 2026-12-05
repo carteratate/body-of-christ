@@ -1487,11 +1487,15 @@ def test_mechthild_is_only_bevans_selections_from_her_book():
     assert labels[0] == "How God is to be Praised for Eight Things"
     assert labels[-1] == "The Last Poem"
     assert "How the Soul receiveth God, and how God receiveth the Soul" in labels  # centred
-    assert len(labels) == 36
+    # A title wrapped onto a centred second line is one title, not two lines of verse.
+    assert ("How the Bride casts away the Solace of Created Things, and seeks only the "
+            "Comfort of God") in labels
+    assert len(labels) == 39
     text = _text(doc)
     # Her verse keeps its lines; Bevan's own chapters, which quote her, are not here.
     assert "O Dew, abundant from the depths of Heaven;\nO sweet white Flower" in text
     for gone in ("The Cloister of Hellfde", "Gertrude von Hackeborn was not one",
                  "The seven books which compose", "Matilda was fifty-three years old",
-                 "THE END."):
+                 "The parable proceeds to relate", "How did Matilda die",
+                 "But of the heavenly Paradise Matilda only says", "THE END."):
         assert gone not in text, gone

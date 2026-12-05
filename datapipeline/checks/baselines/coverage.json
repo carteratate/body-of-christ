@@ -1485,8 +1485,8 @@
    "pct": 99.94
   },
   "medieval/../theologians/pg35811.txt": {
-   "body_chars": 39996,
-   "covered_chars": 39996,
+   "body_chars": 36584,
+   "covered_chars": 36584,
    "pct": 100.0
   },
   "medieval/../theologians/pg48927.txt": {
@@ -3028,8 +3028,8 @@
   "4d943ba9-5798-578f-9b01-76c7831c3997": {
    "collection": "medieval",
    "source_file": "../theologians/pg35811.txt",
-   "body_chars": 39996,
-   "covered_chars": 39996,
+   "body_chars": 36584,
+   "covered_chars": 36584,
    "pct": 100.0
   },
   "4d9fa1b9-bed6-5917-b397-987d21bff46f": {

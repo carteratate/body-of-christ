@@ -63,8 +63,9 @@ CRESSY_1659 = "Edited by Serenus Cressy (1659)"
 ART_AND_BOOK_1901 = "Art and Book Company edition (1901)"
 ANONYMOUS_1852 = "Anonymous translation (Dunigan, 1852)"
 ANONYMOUS_1895 = "Anonymous translation (Revell, about 1895)"
-MECHTHILD_NOTE = ("Selected passages, in this translation's order; their titles are the "
-                  "original's. The book holds only these extracts, not the whole work.")
+MECHTHILD_NOTE = ("Selected passages, in this translation's order, some shortened without a "
+                  "mark; their titles are the original's. The book holds only these "
+                  "extracts, not the whole work.")
 # The dates of Newman's texts, which their year alone would not say (5.6b).
 APOLOGIA_NOTE = "First published in 1864; this is the revised text of 1865."
 DEVELOPMENT_NOTE = "First published in 1845; this is the revised text of 1878."
@@ -395,6 +396,15 @@ _NOTE_CALL = re.compile(r"\[\d+\](?=\u2063)")
 # file reads, as it should read). The Ninth Meditation's subject reads "upon to you"; the
 # same file's contents, from the same edition, prints "open to you".
 TEXT_FIXES = {("desales-devout_life.xml", "iii.xvii-p2"): (("upon to you", "open to you"),),
+              # The last paragraph of Mechthild's "Something of Paradise" runs into Bevan's
+              # own sentence about it ("But of the heavenly Paradise Matilda only says …").
+              ("pg35811.txt", "p498"): ((" But of the heavenly Paradise Matilda only says "
+                                         "that it is for a time, and that it is the place "
+                                         "wherein the souls who have had no purgatory await "
+                                         "the Kingdom of the Lord, \"they move in sweet "
+                                         "delight, as the air moves in the sunshine,\" and "
+                                         "will one day have their crowns of glory, and will "
+                                         "reign with Christ.", ""),),
               # The editors' remarks Bernard's file prints in brackets or parentheses inside
               # the text: a cross-reference, three variant readings, a "[sic]" on the
               # print's misspelling, a gloss, an alternative rendering and "cited from
@@ -940,11 +950,15 @@ TEXT_APPARATUS = {
     "pg7403.txt": ((None, "TO MONNA ALESSA DEI SARACINI"),),
     # Bevan's Matelda (1896): her own chapters around Mechthild's, which are kept: the
     # Gleanings, the run from "The Labour of the Lord" to "Something of Paradise", and the
-    # Last Poem. The rest, her introduction to the Gleanings included, is Bevan's.
+    # Last Poem. The rest is Bevan's: her introduction to the Gleanings, her two paragraphs
+    # summing up the parable of Love's handmaidens, and from her account of Mechthild's
+    # death after the Last Poem to the end.
     "pg35811.txt": ((None, "How God is to be Praised for Eight Things."),
                     ("Matilda's Faith.", "The Labour of the Lord."),
+                    ("The parable proceeds to relate the service of each handmaiden…",
+                     "Four Things that Belong to Faith."),
                     ("The End of the Journey.", "The Last Poem."),
-                    ("The Nun Gertrude.", None)),
+                    ("How did Matilda die? We know no more.…", None)),
     # Egan's 1903 edition: his front matter and introduction before the poem, and what
     # his notes after it run on into (their second paragraphs and verse quotations).
     "pg48927.txt": ((None, ("THE DREAM OF GERONTIUS", "ß1")),
@@ -957,7 +971,7 @@ def text_apparatus(file: str, texts: list[str]) -> set[int]:
     ranges are found in order, each after the last: a start of None is where the last
     range ended (the book's first paragraph for the first), an end of None the book's
     last, and a start or an end given as several paragraphs the first place they stand
-    together. Paragraphs match with their whitespace folded, so the plans (which read `_text`) and
+    together; a start ending in "…" is the first paragraph that opens with its words. Paragraphs match with their whitespace folded, so the plans (which read `_text`) and
     the checks' extractor (which reads the file's own spaces, a no-break space in "St.
     Francis") find the same ones."""
     texts = [" ".join(t.split()) for t in texts]
@@ -966,6 +980,10 @@ def text_apparatus(file: str, texts: list[str]) -> set[int]:
     for start, end in TEXT_APPARATUS.get(file, ()):
         if start is None:
             a = at
+        elif isinstance(start, str) and start.endswith("…"):
+            # The paragraph that opens so (a long paragraph of an editor's, named by its
+            # opening words).
+            a = next(k for k in range(at, len(texts)) if texts[k].startswith(start[:-1]))
         elif isinstance(start, str):
             a = texts.index(start, at)
         else:                                 # several paragraphs, where they stand together
@@ -1982,10 +2000,17 @@ _PAGE_WIDTH = 72
 
 
 def _mechthild_chapters(root):
+    titles = _centred_titles(os.path.join(_SRC, "pg35811.txt"))
+    # A wrapped title is read as two lines of verse: it is one title line.
+    for k, el in enumerate(list(root[0])):
+        if el.tag == "verse" and " ".join(_text(line) for line in el) in titles:
+            para = Element("p", {"id": el.get("id")})
+            para.text = " ".join(_text(line) for line in el)
+            root[0].remove(el)
+            root[0].insert(k, para)
     paras = list(root[0])
     texts = [_text(p) for p in paras]
     apparatus = text_apparatus("pg35811.txt", texts)
-    titles = _centred_titles(os.path.join(_SRC, "pg35811.txt"))
 
     def classify(k, text, unit):
         if k in apparatus or _DOTS.match(text):
@@ -2013,7 +2038,13 @@ def _centred_titles(path) -> set[str]:
         # 72 columns ("      How the Soul receiveth God, and how God receiveth the Soul.").
         centred = (len(lines) == 1 and indents[0] >= 2 and len(lines[0]) - indents[0] >= 40
                    and abs((_PAGE_WIDTH - len(lines[0])) - indents[0]) <= 3)
-        if lines and (min(indents) >= gutenberg_text.TITLE_INDENT or centred):
+        # A title wrapped onto a centred second line ("How the Soul praises God for Seven
+        # Things, and God praiseth the / Soul who loves Him."): a long first line with no
+        # closing stop, a second centred further in and ending the sentence.
+        wrapped = (len(lines) == 2 and 2 <= indents[0] < gutenberg_text.TITLE_INDENT
+                   and len(lines[0].strip()) >= 55 and not lines[0].rstrip().endswith((".", ",", ";", ":"))
+                   and indents[1] >= gutenberg_text.TITLE_INDENT and lines[1].endswith("."))
+        if lines and (min(indents) >= gutenberg_text.TITLE_INDENT or centred or wrapped):
             out.add(gutenberg_text.ITALIC.sub(r"\1", " ".join(x.strip() for x in lines)))
     return out
 

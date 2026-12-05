@@ -2631,7 +2631,6 @@
 {"passage_id": "606a8f87-59f1-5b0a-8631-6e557a3d8f7f", "document_id": "4d943ba9-5798-578f-9b01-76c7831c3997", "anchor": "u12", "live_anchor": "u12", "status": "active", "frozen_on": "2026-12-05", "work_key": null}
 {"passage_id": "e4331c9c-3c4a-5b24-b159-08e4b64a619f", "document_id": "4d943ba9-5798-578f-9b01-76c7831c3997", "anchor": "u13", "live_anchor": "u13", "status": "active", "frozen_on": "2026-12-05", "work_key": null}
 {"passage_id": "dd33c42f-6f70-5d2d-b6fa-ed00682f60e2", "document_id": "4d943ba9-5798-578f-9b01-76c7831c3997", "anchor": "u14", "live_anchor": "u14", "status": "active", "frozen_on": "2026-12-05", "work_key": null}
-{"passage_id": "3cb4a917-0d29-5354-8c7c-ce8acb0533b8", "document_id": "4d943ba9-5798-578f-9b01-76c7831c3997", "anchor": "u14/from-p324", "live_anchor": "u14/from-p324", "status": "active", "frozen_on": "2026-12-05", "work_key": null}
 {"passage_id": "35893dec-9497-5941-b09f-e6e024ca1c8a", "document_id": "4d943ba9-5798-578f-9b01-76c7831c3997", "anchor": "u15", "live_anchor": "u15", "status": "active", "frozen_on": "2026-12-05", "work_key": null}
 {"passage_id": "d335eb14-306c-576b-b9ad-6ae74e054675", "document_id": "4d943ba9-5798-578f-9b01-76c7831c3997", "anchor": "u16", "live_anchor": "u16", "status": "active", "frozen_on": "2026-12-05", "work_key": null}
 {"passage_id": "61799615-0eab-5ef4-8ee4-234c0b3fe50f", "document_id": "4d943ba9-5798-578f-9b01-76c7831c3997", "anchor": "u17", "live_anchor": "u17", "status": "active", "frozen_on": "2026-12-05", "work_key": null}
@@ -2652,11 +2651,13 @@
 {"passage_id": "2ec12e27-9a3c-53ac-a2a5-4e1aa756a717", "document_id": "4d943ba9-5798-578f-9b01-76c7831c3997", "anchor": "u30", "live_anchor": "u30", "status": "active", "frozen_on": "2026-12-05", "work_key": null}
 {"passage_id": "698d54e0-ab27-52c1-881d-fd709591281b", "document_id": "4d943ba9-5798-578f-9b01-76c7831c3997", "anchor": "u31", "live_anchor": "u31", "status": "active", "frozen_on": "2026-12-05", "work_key": null}
 {"passage_id": "e0f415af-ba5d-594f-b26c-0b62ab5d4c43", "document_id": "4d943ba9-5798-578f-9b01-76c7831c3997", "anchor": "u32", "live_anchor": "u32", "status": "active", "frozen_on": "2026-12-05", "work_key": null}
-{"passage_id": "939111f8-305d-5c8b-8ecb-bcd39fee8eac", "document_id": "4d943ba9-5798-578f-9b01-76c7831c3997", "anchor": "u32/from-p486", "live_anchor": "u32/from-p486", "status": "active", "frozen_on": "2026-12-05", "work_key": null}
 {"passage_id": "9c8cb2d3-30c7-58fc-a25b-38c97758b9ff", "document_id": "4d943ba9-5798-578f-9b01-76c7831c3997", "anchor": "u33", "live_anchor": "u33", "status": "active", "frozen_on": "2026-12-05", "work_key": null}
 {"passage_id": "1c3ffe9e-aa93-50b3-8990-e81bb017d3a2", "document_id": "4d943ba9-5798-578f-9b01-76c7831c3997", "anchor": "u34", "live_anchor": "u34", "status": "active", "frozen_on": "2026-12-05", "work_key": null}
 {"passage_id": "a781f38a-3897-5449-a8a7-aa8555ab826f", "document_id": "4d943ba9-5798-578f-9b01-76c7831c3997", "anchor": "u35", "live_anchor": "u35", "status": "active", "frozen_on": "2026-12-05", "work_key": null}
 {"passage_id": "b7be1afb-2285-53b5-bc90-460ffddda056", "document_id": "4d943ba9-5798-578f-9b01-76c7831c3997", "anchor": "u36", "live_anchor": "u36", "status": "active", "frozen_on": "2026-12-05", "work_key": null}
+{"passage_id": "1cf84c95-3f11-554f-a76b-1dabe83f6b43", "document_id": "4d943ba9-5798-578f-9b01-76c7831c3997", "anchor": "u37", "live_anchor": "u37", "status": "active", "frozen_on": "2026-12-05", "work_key": null}
+{"passage_id": "76fd1a47-5de4-5bdc-8494-f9bfb48a6b7f", "document_id": "4d943ba9-5798-578f-9b01-76c7831c3997", "anchor": "u38", "live_anchor": "u38", "status": "active", "frozen_on": "2026-12-05", "work_key": null}
+{"passage_id": "0c353485-1d4b-54f8-a39c-4318146da2ca", "document_id": "4d943ba9-5798-578f-9b01-76c7831c3997", "anchor": "u39", "live_anchor": "u39", "status": "active", "frozen_on": "2026-12-05", "work_key": null}
 {"passage_id": "b4c0db57-b87e-5121-8a72-fe4463aae419", "document_id": "4d943ba9-5798-578f-9b01-76c7831c3997", "anchor": "u4", "live_anchor": "u4", "status": "active", "frozen_on": "2026-12-05", "work_key": null}
 {"passage_id": "4b27869b-a24b-5746-a368-3e643b4be703", "document_id": "4d943ba9-5798-578f-9b01-76c7831c3997", "anchor": "u5", "live_anchor": "u5", "status": "active", "frozen_on": "2026-12-05", "work_key": null}
 {"passage_id": "3e850553-f81b-5ffd-89a7-758235d8c6b1", "document_id": "4d943ba9-5798-578f-9b01-76c7831c3997", "anchor": "u6", "live_anchor": "u6", "status": "active", "frozen_on": "2026-12-05", "work_key": null}

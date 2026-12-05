@@ -74631,12 +74631,12 @@
   "anchor": null,
   "passage_id": null,
   "reason": "rule-g-editorial",
-  "detail": "Frances Bevan's notes, printed after the book and called in the extracts built; only their count is kept, as editor_note_count. None is a Scripture reference.",
+  "detail": "Frances Bevan's notes, printed after the book and called in the extracts built; only their count is kept, as editor_note_count. Of the two called there, note 8, a Scripture reference (Isaiah lx. 19, 20), is kept as a footnote and not counted here.",
   "tombstone": null,
   "church_act": null,
   "span": {
    "rule": "common._p_text_without_notes",
-   "count": 2
+   "count": 1
   },
   "judgment": null,
   "added_by": "5.6b",
