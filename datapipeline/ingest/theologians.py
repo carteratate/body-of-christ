@@ -417,9 +417,26 @@ _NOTE_CALL = re.compile(r"\[\d+\](?=\u2063)")
 # file reads, as it should read). The Ninth Meditation's subject reads "upon to you"; the
 # same file's contents, from the same edition, prints "open to you".
 TEXT_FIXES = {("desales-devout_life.xml", "iii.xvii-p2"): (("upon to you", "open to you"),),
-              # The Grounds of Faith: "re-stale" for "re-state", and the epigraph's
-              # opening quotation mark, which the file drops in Lectures II and III.
+              # The Grounds of Faith: the file's slips. "re-stale" for "re-state", the
+              # epigraph's opening quotation mark, which it drops in Lectures II and III,
+              # commas read as full stops, two full stops lost, "whoso" for "whose", a
+              # word split ("In carnation") and stray points (";.", ".Spirit").
               ("manning-grounds.xml", "iii.ii-p2"): (("re-stale", "re-state"),),
+              ("manning-grounds.xml", "iii.i-p3"): (("through whoso every", "through whose every"),),
+              ("manning-grounds.xml", "iii.i-p8"): (("and yet. because", "and yet, because"),),
+              ("manning-grounds.xml", "iii.i-p22"): (("convinced of it. and why", "convinced of it, and why"),),
+              ("manning-grounds.xml", "iii.i-p24"): (("ministered in. cope", "ministered in cope"),),
+              ("manning-grounds.xml", "iii.i-p26"): (("the stamp of God. and truth", "the stamp of God, and truth"),),
+              ("manning-grounds.xml", "iii.ii-p12"): (("Enoch to Noe. and from", "Enoch to Noe, and from"),),
+              ("manning-grounds.xml", "iii.iii-p2"): (("Jesus Christ;.", "Jesus Christ;"),),
+              ("manning-grounds.xml", "iii.iii-p24"): (("are one. as St. Paul", "are one, as St. Paul"),
+                                                       (".Spirit inwardly", "Spirit inwardly")),
+              ("manning-grounds.xml", "iii.iv-p28"): (("spiritual question The", "spiritual question. The"),),
+              ("manning-grounds.xml", "iii.iv-p32"): (("existence in God. and is", "existence in God, and is"),),
+              ("manning-grounds.xml", "iii.iv-p36"): (("yet. in fact", "yet, in fact"),),
+              ("manning-grounds.xml", "iii.iv-p44"): (("In carnation", "Incarnation"),),
+              ("manning-grounds.xml", "iii.iv-p45"): (("finger of God. which", "finger of God, which"),
+                                                      ("show His purpose The", "show His purpose. The")),
               ("manning-grounds.xml", "iii.ii-p1"): (("This is life", "“This is life"),),
               ("manning-grounds.xml", "iii.iii-p1"): (("This is life", "“This is life"),),
               # The editors' remarks Bernard's file prints in brackets or parentheses inside
