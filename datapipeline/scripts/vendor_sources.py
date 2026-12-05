@@ -21,6 +21,7 @@ import os
 import re
 import sys
 import time
+import unicodedata
 
 import httpx
 from bs4 import BeautifulSoup
@@ -36,7 +37,11 @@ _NON_SLUG = re.compile(r"[^a-z0-9]+")
 
 
 def _slug(text: str) -> str:
-    return _NON_SLUG.sub("-", text.strip().lower()).strip("-")
+    """Lower-case ASCII words joined by hyphens; an accented letter keeps its letter
+    ("Allorché" -> "allorche")."""
+    folded = "".join(c for c in unicodedata.normalize("NFKD", text)
+                     if not unicodedata.combining(c))
+    return _NON_SLUG.sub("-", folded.strip().lower()).strip("-")
 
 
 # ── Manifests (copied from the legacy ingest scripts) ────────────────────────
@@ -227,6 +232,72 @@ ENCYCLICALS = [
     ("Satis Cognitum",            "Pope Leo XIII",     1896, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_29061896_satis-cognitum.html"),
     ("Annum Sacrum",              "Pope Leo XIII",     1899, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_25051899_annum-sacrum.html"),
     ("Graves de Communi Re",      "Pope Leo XIII",     1901, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_18011901_graves-de-communi-re.html"),
+    # Papal coverage plan, phase 2 (Pope Leo XIII)
+    ("Grande Munus",               "Pope Leo XIII",    1880, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_30091880_grande-munus.html"),
+    ("Sancta Dei Civitas",         "Pope Leo XIII",    1880, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_03121880_sancta-dei-civitas.html"),
+    ("Licet Multa",                "Pope Leo XIII",    1881, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_03081881_licet-multa.html"),
+    ("Etsi Nos",                   "Pope Leo XIII",    1882, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_15021882_etsi-nos.html"),
+    ("Auspicato Concessum",        "Pope Leo XIII",    1882, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_17091882_auspicato-concessum.html"),
+    ("Cum Multa",                  "Pope Leo XIII",    1882, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_08121882_cum-multa.html"),
+    ("Supremi Apostolatus Officio","Pope Leo XIII",    1883, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_01091883_supremi-apostolatus-officio.html"),
+    ("Nobilissima Gallorum Gens",  "Pope Leo XIII",    1884, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_08021884_nobilissima-gallorum-gens.html"),
+    ("Superiore Anno",             "Pope Leo XIII",    1884, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_30081884_superiore-anno.html"),
+    ("Spectata Fides",             "Pope Leo XIII",    1885, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_27111885_spectata-fides.html"),
+    ("Quod Auctoritate",           "Pope Leo XIII",    1885, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_22121885_quod-auctoritate.html"),
+    ("Iampridem (January 6, 1886)","Pope Leo XIII",    1886, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_06011886_iampridem.html"),
+    ("Quod Multum",                "Pope Leo XIII",    1886, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_22081886_quod-multum.html"),
+    ("Pergrata",                   "Pope Leo XIII",    1886, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_14091886_pergrata.html"),
+    ("Vi è Ben Noto",              "Pope Leo XIII",    1887, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_20091887_vi-e-ben-noto.html"),
+    ("Officio Sanctissimo",        "Pope Leo XIII",    1887, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_22121887_officio-sanctissimo.html"),
+    ("Quod Anniversarius",         "Pope Leo XIII",    1888, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_01041888_quod-anniversarius.html"),
+    ("Saepe Nos",                  "Pope Leo XIII",    1888, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_24061888_saepe-nos.html"),
+    ("Paterna Caritas",            "Pope Leo XIII",    1888, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_25071888_paterna-caritas.html"),
+    ("Quam Aerumnosa",             "Pope Leo XIII",    1888, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_10121888_quam-aerumnosa.html"),
+    ("Etsi Cunctas",               "Pope Leo XIII",    1888, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_21121888_etsi-cunctas.html"),
+    ("Exeunte Iam Anno",           "Pope Leo XIII",    1888, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_25121888_exeunte-iam-anno.html"),
+    ("Magni Nobis",                "Pope Leo XIII",    1889, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_07031889_magni-nobis.html"),
+    ("Dall'alto dell'Apostolico Seggio","Pope Leo XIII",    1890, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_18901015_apostolico-seggio.html"),
+    ("Catholicae Ecclesiae",       "Pope Leo XIII",    1890, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_20111890_catholicae-ecclesiae.html"),
+    ("In Ipso",                    "Pope Leo XIII",    1891, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_03031891_in-ipso.html"),
+    ("Pastoralis vigilantiae",     "Pope Leo XIII",    1891, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_18910625_pastoralis.html"),
+    ("Au Milieu Des Sollicitudes", "Pope Leo XIII",    1892, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_16021892_au-milieu-des-sollicitudes.html"),
+    ("Quarto Abeunte Saeculo",     "Pope Leo XIII",    1892, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_16071892_quarto-abeunte-saeculo.html"),
+    ("Magnae Dei Matris",          "Pope Leo XIII",    1892, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_08091892_magnae-dei-matris.html"),
+    ("Custodi di quella Fede",     "Pope Leo XIII",    1892, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_08121892_custodi-di-quella-fede.html"),
+    ("Ad Extremas",                "Pope Leo XIII",    1893, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_24061893_ad-extremas.html"),
+    ("Constanti Hungarorum",       "Pope Leo XIII",    1893, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_02091893_constanti-hungarorum.html"),
+    ("Laetitiae Sanctae",          "Pope Leo XIII",    1893, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_08091893_laetitiae-sanctae.html"),
+    ("Non Mediocri",               "Pope Leo XIII",    1893, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_25101893_non-mediocri.html"),
+    ("Caritatis (March 19, 1894)", "Pope Leo XIII",    1894, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_19031894_caritatis.html"),
+    ("Inter Graves",               "Pope Leo XIII",    1894, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_01051894_inter-graves.html"),
+    ("Litteras a Vobis",           "Pope Leo XIII",    1894, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_02071894_litteras-a-vobis.html"),
+    ("Iucunda Semper Expectatione","Pope Leo XIII",    1894, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_08091894_iucunda-semper-expectatione.html"),
+    ("Christi Nomen",              "Pope Leo XIII",    1894, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_24121894_christi-nomen.html"),
+    ("Longinqua",                  "Pope Leo XIII",    1895, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_06011895_longinqua.html"),
+    ("Permoti Nos",                "Pope Leo XIII",    1895, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_10071895_permoti-nos.html"),
+    ("Adiutricem",                 "Pope Leo XIII",    1895, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_05091895_adiutricem.html"),
+    ("Insignes",                   "Pope Leo XIII",    1896, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_01051896_insignes.html"),
+    ("Fidentem piumque animum",    "Pope Leo XIII",    1896, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_20091896_fidentem-piumque-animum.html"),
+    ("Militantis Ecclesiae",       "Pope Leo XIII",    1897, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_01081897_militantis-ecclesiae.html"),
+    ("Augustissimae Virginis Mariae","Pope Leo XIII",    1897, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_12091897_augustissimae-virginis-mariae.html"),
+    ("Affari Vos",                 "Pope Leo XIII",    1897, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_08121897_affari-vos.html"),
+    ("Caritatis Studium",          "Pope Leo XIII",    1898, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_25071898_caritatis-studium.html"),
+    ("Spesse Volte",               "Pope Leo XIII",    1898, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_05081898_spesse-volte.html"),
+    ("Quam Religiosa",             "Pope Leo XIII",    1898, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_16081898_quam-religiosa.html"),
+    ("Diuturni Temporis",          "Pope Leo XIII",    1898, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_05091898_diuturni-temporis.html"),
+    ("Quum Diuturnum",             "Pope Leo XIII",    1898, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_25121898_quum-diuturnum.html"),
+    ("Depuis le Jour",             "Pope Leo XIII",    1899, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_08091899_depuis-le-jour.html"),
+    ("Paternae",                   "Pope Leo XIII",    1899, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_18091899_paternae.html"),
+    ("Omnibus Compertum",          "Pope Leo XIII",    1900, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_21071900_omnibus-compertum.html"),
+    ("Tametsi Futura Prospicientibus","Pope Leo XIII",    1900, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_01111900_tametsi-futura-prospicientibus.html"),
+    ("Gravissimas",                "Pope Leo XIII",    1901, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_16051901_gravissimas.html"),
+    ("Reputantibus",               "Pope Leo XIII",    1901, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_20081901_reputantibus.html"),
+    ("Urbanitatis Veteris",        "Pope Leo XIII",    1901, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_20111901_urbanitatis-veteris.html"),
+    ("In Amplissimo",              "Pope Leo XIII",    1902, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_15041902_in-amplissimo.html"),
+    ("Quod Votis",                 "Pope Leo XIII",    1902, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_30041902_quod-votis.html"),
+    ("Quae Ad Nos",                "Pope Leo XIII",    1902, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_22111902_quae-ad-nos.html"),
+    ("Fin dal Principio",          "Pope Leo XIII",    1902, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_08121902_fin-dal-principio.html"),
+    ("Dum Multa",                  "Pope Leo XIII",    1902, "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_24121902_dum-multa.html"),
     # Pope Pius X (1903–1914)
     ("Pascendi Dominici Gregis",  "Pope Pius X",       1907, "https://www.vatican.va/content/pius-x/en/encyclicals/documents/hf_p-x_enc_19070908_pascendi-dominici-gregis.html"),
     ("E Supremi",                 "Pope Pius X",       1903, "https://www.vatican.va/content/pius-x/en/encyclicals/documents/hf_p-x_enc_04101903_e-supremi.html"),
@@ -234,10 +305,31 @@ ENCYCLICALS = [
     ("Acerbo Nimis",              "Pope Pius X",       1905, "https://www.vatican.va/content/pius-x/en/encyclicals/documents/hf_p-x_enc_15041905_acerbo-nimis.html"),
     ("Vehementer Nos",            "Pope Pius X",       1906, "https://www.vatican.va/content/pius-x/en/encyclicals/documents/hf_p-x_enc_11021906_vehementer-nos.html"),
     ("Communium Rerum",           "Pope Pius X",       1909, "https://www.vatican.va/content/pius-x/en/encyclicals/documents/hf_p-x_enc_21041909_communium-rerum.html"),
+    # Papal coverage plan, phase 2 (Pope Pius X)
+    ("Iucunda Sane",               "Pope Pius X",      1904, "https://www.vatican.va/content/pius-x/en/encyclicals/documents/hf_p-x_enc_12031904_iucunda-sane.html"),
+    ("Il Fermo Proposito",         "Pope Pius X",      1905, "https://www.vatican.va/content/pius-x/en/encyclicals/documents/hf_p-x_enc_11061905_il-fermo-proposito.html"),
+    ("Tribus Circiter",            "Pope Pius X",      1906, "https://www.vatican.va/content/pius-x/en/encyclicals/documents/hf_p-x_enc_05041906_tribus-circiter.html"),
+    ("Pieni L'Animo",              "Pope Pius X",      1906, "https://www.vatican.va/content/pius-x/en/encyclicals/documents/hf_p-x_enc_28071906_pieni-l-animo.html"),
+    ("Gravissimo Officii Munere",  "Pope Pius X",      1906, "https://www.vatican.va/content/pius-x/en/encyclicals/documents/hf_p-x_enc_10081906_gravissimo-officii-munere.html"),
+    ("Une Fois Encore",            "Pope Pius X",      1907, "https://www.vatican.va/content/pius-x/en/encyclicals/documents/hf_p-x_enc_06011907_une-fois-encore.html"),
+    ("Editae Saepe",               "Pope Pius X",      1910, "https://www.vatican.va/content/pius-x/en/encyclicals/documents/hf_p-x_enc_26051910_editae-saepe.html"),
+    ("Iamdudum",                   "Pope Pius X",      1911, "https://www.vatican.va/content/pius-x/en/encyclicals/documents/hf_p-x_enc_24051911_iamdudum.html"),
+    ("Lacrimabili Statu",          "Pope Pius X",      1912, "https://www.vatican.va/content/pius-x/en/encyclicals/documents/hf_p-x_enc_07061912_lacrimabili-statu.html"),
+    ("Singulari quadam",           "Pope Pius X",      1912, "https://www.vatican.va/content/pius-x/en/encyclicals/documents/hf_p-x_enc_24091912_singulari-quadam.html"),
     # Pope Benedict XV (1914–1922)
     ("Spiritus Paraclitus",       "Pope Benedict XV",  1920, "https://www.vatican.va/content/benedict-xv/en/encyclicals/documents/hf_ben-xv_enc_15091920_spiritus-paraclitus.html"),
     ("Ad Beatissimi Apostolorum", "Pope Benedict XV",  1914, "https://www.vatican.va/content/benedict-xv/en/encyclicals/documents/hf_ben-xv_enc_01111914_ad-beatissimi-apostolorum.html"),
     ("Pacem, Dei Munus Pulcherrimum","Pope Benedict XV",  1920, "https://www.vatican.va/content/benedict-xv/en/encyclicals/documents/hf_ben-xv_enc_23051920_pacem-dei-munus-pulcherrimum.html"),
+    # Papal coverage plan, phase 2 (Pope Benedict XV)
+    ("Humani Generis Redemptionem","Pope Benedict XV", 1917, "https://www.vatican.va/content/benedict-xv/en/encyclicals/documents/hf_ben-xv_enc_15061917_humani-generis-redemptionem.html"),
+    ("Quod Iam Diu",               "Pope Benedict XV", 1918, "https://www.vatican.va/content/benedict-xv/en/encyclicals/documents/hf_ben-xv_enc_01121918_quod-iam-diu.html"),
+    ("In Hac Tanta",               "Pope Benedict XV", 1919, "https://www.vatican.va/content/benedict-xv/en/encyclicals/documents/hf_ben-xv_enc_14051919_in-hac-tanta.html"),
+    ("Paterno Iam Diu",            "Pope Benedict XV", 1919, "https://www.vatican.va/content/benedict-xv/en/encyclicals/documents/hf_ben-xv_enc_24111919_paterno-iam-diu.html"),
+    ("Principi Apostolorum Petro", "Pope Benedict XV", 1920, "https://www.vatican.va/content/benedict-xv/en/encyclicals/documents/hf_ben-xv_enc_05101920_principi-apostolorum-petro.html"),
+    ("Annus Iam Plenus",           "Pope Benedict XV", 1920, "https://www.vatican.va/content/benedict-xv/en/encyclicals/documents/hf_ben-xv_enc_01121920_annus-iam-plenus.html"),
+    ("Sacra Propediem",            "Pope Benedict XV", 1921, "https://www.vatican.va/content/benedict-xv/en/encyclicals/documents/hf_ben-xv_enc_06011921_sacra-propediem.html"),
+    ("In Praeclara Summorum",      "Pope Benedict XV", 1921, "https://www.vatican.va/content/benedict-xv/en/encyclicals/documents/hf_ben-xv_enc_30041921_in-praeclara-summorum.html"),
+    ("Fausto Appetente Die",       "Pope Benedict XV", 1921, "https://www.vatican.va/content/benedict-xv/en/encyclicals/documents/hf_ben-xv_enc_29061921_fausto-appetente-die.html"),
     # Pope Pius XI (1922–1939)
     ("Quas Primas",               "Pope Pius XI",      1925, "https://www.vatican.va/content/pius-xi/en/encyclicals/documents/hf_p-xi_enc_11121925_quas-primas.html"),
     ("Casti Connubii",            "Pope Pius XI",      1930, "https://www.vatican.va/content/pius-xi/en/encyclicals/documents/hf_p-xi_enc_19301231_casti-connubii.html"),
@@ -252,6 +344,18 @@ ENCYCLICALS = [
     ("Non Abbiamo Bisogno",       "Pope Pius XI",      1931, "https://www.vatican.va/content/pius-xi/en/encyclicals/documents/hf_p-xi_enc_29061931_non-abbiamo-bisogno.html"),
     ("Ad Catholici Sacerdotii",   "Pope Pius XI",      1935, "https://www.vatican.va/content/pius-xi/en/encyclicals/documents/hf_p-xi_enc_19351220_ad-catholici-sacerdotii.html"),
     ("Firmissimam Constantiam",   "Pope Pius XI",      1937, "https://www.vatican.va/content/pius-xi/en/encyclicals/documents/hf_p-xi_enc_19370328_firmissimam-constantiam.html"),
+    # Papal coverage plan, phase 2 (Pope Pius XI)
+    ("Rerum Omnium Perturbationem","Pope Pius XI",     1923, "https://www.vatican.va/content/pius-xi/en/encyclicals/documents/hf_p-xi_enc_26011923_rerum-omnium-perturbationem.html"),
+    ("Maximam Gravissimamque",     "Pope Pius XI",     1924, "https://www.vatican.va/content/pius-xi/en/encyclicals/documents/hf_p-xi_enc_18011924_maximam-gravissimamque.html"),
+    ("Rite Expiatis",              "Pope Pius XI",     1926, "https://www.vatican.va/content/pius-xi/en/encyclicals/documents/hf_p-xi_enc_30041926_rite-expiatis.html"),
+    ("Iniquis Afflictisque",       "Pope Pius XI",     1926, "https://www.vatican.va/content/pius-xi/en/encyclicals/documents/hf_p-xi_enc_18111926_iniquis-afflictisque.html"),
+    ("Mens Nostra",                "Pope Pius XI",     1929, "https://www.vatican.va/content/pius-xi/en/encyclicals/documents/hf_p-xi_enc_19291220_mens-nostra.html"),
+    ("Nova Impendet",              "Pope Pius XI",     1931, "https://www.vatican.va/content/pius-xi/en/encyclicals/documents/hf_p-xi_enc_02101931_nova-impendet.html"),
+    ("Caritate Christi Compulsi",  "Pope Pius XI",     1932, "https://www.vatican.va/content/pius-xi/en/encyclicals/documents/hf_p-xi_enc_03051932_caritate-christi-compulsi.html"),
+    ("Acerba Animi",               "Pope Pius XI",     1932, "https://www.vatican.va/content/pius-xi/en/encyclicals/documents/hf_p-xi_enc_29091932_acerba-animi.html"),
+    ("Dilectissima Nobis",         "Pope Pius XI",     1933, "https://www.vatican.va/content/pius-xi/en/encyclicals/documents/hf_p-xi_enc_03061933_dilectissima-nobis.html"),
+    ("Vigilanti Cura",             "Pope Pius XI",     1936, "https://www.vatican.va/content/pius-xi/en/encyclicals/documents/hf_p-xi_enc_29061936_vigilanti-cura.html"),
+    ("Ingravescentibus Malis",     "Pope Pius XI",     1937, "https://www.vatican.va/content/pius-xi/en/encyclicals/documents/hf_p-xi_enc_29091937_ingravescentibus-malis.html"),
     # Pope Pius XII (1939–1958)
     ("Mystici Corporis Christi",  "Pope Pius XII",     1943, "https://www.vatican.va/content/pius-xii/en/encyclicals/documents/hf_p-xii_enc_29061943_mystici-corporis-christi.html"),
     ("Divino Afflante Spiritu",   "Pope Pius XII",     1943, "https://www.vatican.va/content/pius-xii/en/encyclicals/documents/hf_p-xii_enc_30091943_divino-afflante-spiritu.html"),
@@ -525,6 +629,8 @@ def vendor_encyclicals(force: bool) -> None:
 APOSTOLIC_EXHORTATIONS = [
     # Pope Pius X
     ("Haerent Animo",               "Pope Pius X",       1908, "https://www.papalencyclicals.net/pius10/p10haer.htm"),
+    # Pope Benedict XV (papal coverage plan, phase 2)
+    ("Allorché fummo chiamati",    "Pope Benedict XV", 1915, "https://www.vatican.va/content/benedict-xv/en/apost_exhortations/documents/hf_ben-xv_exh_19150728_fummo-chiamati.html"),
     # Pope Pius XII
     ("Menti Nostrae",               "Pope Pius XII",     1950, "https://www.papalencyclicals.net/pius12/p12clerg.htm"),
     # Pope Paul VI

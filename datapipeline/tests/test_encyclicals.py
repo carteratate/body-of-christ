@@ -61,9 +61,9 @@ def test_pre_first_number_header_not_a_section():
 @pytest.mark.skipif(not _vendored, reason="encyclicals not vendored")
 def test_all_documents_produce_passages():
     docs = build_documents()
-    # 170 manifest entries (39 from the papal coverage plan, phase 1), 51 held for
-    # permission (1.3d), Ubi Lutetiam retired (3.3)
-    assert len(docs) == 118
+    # 265 manifest entries (39 from the papal coverage plan, phase 1, and 95 from phase 2),
+    # 51 held for permission (1.3d), Ubi Lutetiam retired (3.3)
+    assert len(docs) == 213
     for d in docs:
         assert d.passages, f"{d.title} produced no passages"
 

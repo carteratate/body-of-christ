@@ -127,6 +127,7 @@
     "pope-pius-xii": 1
    },
    "apostolic-exhortation": {
+    "pope-benedict-xv": 1,
     "pope-benedict-xvi": 4,
     "pope-francis": 7,
     "pope-john-paul-ii": 14,
@@ -148,7 +149,7 @@
    },
    "encyclical": {
     "pope-benedict-xiv": 1,
-    "pope-benedict-xv": 3,
+    "pope-benedict-xv": 12,
     "pope-benedict-xvi": 3,
     "pope-clement-xiv": 1,
     "pope-francis": 4,
@@ -156,14 +157,14 @@
     "pope-john-paul-ii": 14,
     "pope-john-xxiii": 2,
     "pope-leo-xii": 1,
-    "pope-leo-xiii": 20,
+    "pope-leo-xiii": 85,
     "pope-leo-xiv": 1,
     "pope-paul-vi": 5,
     "pope-pius-ix": 18,
     "pope-pius-vii": 1,
     "pope-pius-viii": 1,
-    "pope-pius-x": 6,
-    "pope-pius-xi": 13,
+    "pope-pius-x": 16,
+    "pope-pius-xi": 24,
     "pope-pius-xii": 13
    },
    "motu-proprio": {

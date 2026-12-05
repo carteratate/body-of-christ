@@ -295,10 +295,11 @@ def source_section_numbers(units: list[SourceUnit]) -> list[int]:
 
 
 _SECTION_REF = re.compile(r"§(\d+)\s*$")
-# 1.3a's number fixes: numbers a source misprints, which it never prints as such.
+# 1.3a's number fixes: numbers a source misprints, which it never prints as such, and
+# (papal coverage plan, phase 2) one it lost (Ad Extremas §10).
 MISPRINTED_NUMBERS = {"aeterni-patris": {21}, "humanae-vitae": {14}, "libertas": {28},
                       "mediator-dei": {106}, "menti-nostrae": {53, 54, 125},
-                      "pacem-in-terris": {95}}
+                      "pacem-in-terris": {95}, "sacra-propediem": {2}, "ad-extremas": {10}}
 # 1.1's Vatican II numbers: sections the English page numbers otherwise, which the parser
 # numbers as the Latin does (Sacrosanctum Concilium's "81." for 87; Optatam Totius's "21."
 # for 22, the English printing no 21).
