@@ -1510,6 +1510,8 @@ def _npnf_document(filename, w: NpnfWork, work, parent_map):
     # NPNF2-04: the work each letter's own text belongs to, by the letter's div, as (work
     # key, label, number), when a document by another writer opens the letter's div.
     letter_works: dict[str, tuple[str, str, str]] = {}
+    # The work of each letter number given so far, for NPNF2-04's fragments.
+    letter_keys: dict[str, str] = {}
     items = list(iter_chapters(work, parent_map, editor.skip, front_matter=lambda title: False))
     if w.style == "athanasius" and any(c.tag in ("p", "verse") for c in work):
         # NPNF2-04 prints some works as one div: its own text is the first chapter.
@@ -1577,11 +1579,17 @@ def _npnf_document(filename, w: NpnfWork, work, parent_map):
             continue
         number = head.number
         part = _letter_part(filename, elem, parent_map)
-        works.append(Work(work_key=elem.get("id"), ordinal=len(works) + 1, title=number,
-                          author=_NPNF_SENDERS.get((filename, elem.get("id")), w.author)))
+        key = elem.get("id")
+        if w.style == "athanasius" and number in letter_keys:
+            # NPNF2-04's "Another Fragment." of the Festal Letter before it: the same letter.
+            key = letter_keys[number]
+        else:
+            works.append(Work(work_key=key, ordinal=len(works) + 1, title=number,
+                              author=_NPNF_SENDERS.get((filename, elem.get("id")), w.author)))
+            letter_keys[number] = key
         # A piece with no address (Ambrose's Sermon against Auxentius) is labelled by its
         # title alone.
-        chapters.append((None, elem, ChapterPlan(label=title or number, work_key=elem.get("id"),
+        chapters.append((None, elem, ChapterPlan(label=title or number, work_key=key,
                                                  work_label=number if title else None,
                                                  any_length=True,
                                                  headings=marks)))

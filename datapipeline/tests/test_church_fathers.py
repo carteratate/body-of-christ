@@ -529,6 +529,9 @@ def test_npnf204_sections_are_labelled_by_number(athanasius):
     # The Defence of Dionysius numbers its sections only in Robertson's summaries.
     dionysius = list(dict.fromkeys(p.chapter_label for p in athanasius["xv.ii"].passages))
     assert dionysius[:3] == ["Section 1", "Section 2", "Section 3"]
+    # The Circular opens sections 3 and 6 with no summary, the number in the paragraph.
+    circular = list(dict.fromkeys(p.chapter_label for p in athanasius["xvii.ii"].passages))
+    assert circular == [f"Section {n}" for n in range(1, 24)]
 
 
 def test_npnf204_editors_matter_is_cut(athanasius):
@@ -538,6 +541,8 @@ def test_npnf204_editors_matter_is_cut(athanasius):
     assert "Chapter VI.—Authorities in Support of the Council" not in text
     assert "The ‘list of Sirmian confessions’ published by Newman" not in text
     assert "For the translation of the text I am indebted" not in text
+    # The captions over Ariminum's letter and decree go to the labels.
+    assert "Copy of an Epistle from the Council to Constantius" not in text
 
 
 def test_npnf204_quoted_documents_are_credited(athanasius):
@@ -552,6 +557,10 @@ def test_npnf204_quoted_documents_are_credited(athanasius):
     synods = athanasius["xxii.ii"]
     thalia = next(w for w in synods.works if w.work_key == "xxii.ii.ii/part-p5")
     assert thalia.author == "Arius"
+    # The Historia Acephala's quoted exposition, condemned by the chronicle.
+    chronicle = athanasius["xxv.ii.ii"]
+    exposition = next(w for w in chronicle.works if w.work_key == "xxv.ii.ii/part-p51")
+    assert exposition.author == "Patricius and Aetius"
 
 
 def test_npnf204_origen_is_cut_from_de_decretis(athanasius):
@@ -565,6 +574,8 @@ def test_npnf204_letters_carry_their_numbers(athanasius):
     festal = list(dict.fromkeys(p.chapter_label for p in athanasius["xxv.iii.iii"].passages))
     assert festal[0] == "Letter I · For 329"
     assert "Letter XXIX · Third fragment" in festal
+    # A letter's fragments are one work.
+    assert [w.title for w in athanasius["xxv.iii.iii"].works].count("Letter XXIX") == 1
     letters = athanasius["xxv.iii.iv"]
     jovian = next(w for w in letters.works if w.author == "Jovian")
     assert jovian.title == "Letter of the Emperor Jovian to Athanasius"

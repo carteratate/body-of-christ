@@ -46,6 +46,7 @@ COUNTS = {
     ("On the Councils of Ariminum and Seleucia", "xxii.ii.ii/part-p180"): 1,
     ("On the Councils of Ariminum and Seleucia", "xxii.ii.ii/part-p189"): 1,
     ("Letters of Athanasius", "xxv.iii.iv.xi/part-p23"): 3,
+    ("The Historia Acephala", "xxv.ii.ii/part-p51"): 1,
 }
 
 

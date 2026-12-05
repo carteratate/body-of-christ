@@ -231,8 +231,8 @@ DOCUMENTS: dict[str, tuple[Doc, ...]] = {
     "xxii.ii.i": (
         Doc("p38", "p44", "Council of Sirmium (359)", "The Dated Creed of Sirmium",
             rejected="The Dated Creed of Sirmium (359), which Athanasius rejects"),
-        Doc("p48", "p50", _ARIMINUM, "Letter of the Council of Ariminum to Constantius"),
-        Doc("p56", "p59", _ARIMINUM, "Decree of the Council of Ariminum"),),
+        Doc("p50", "p50", _ARIMINUM, "Letter of the Council of Ariminum to Constantius"),
+        Doc("p58", "p59", _ARIMINUM, "Decree of the Council of Ariminum"),),
     "xxii.ii.ii": (
         Doc("p5", "p6", "Arius", "Blasphemies of Arius, from the Thalia",
             rejected="Arius's Thalia, refuted by Athanasius"),
@@ -285,6 +285,10 @@ DOCUMENTS: dict[str, tuple[Doc, ...]] = {
         Doc("p60", "p60", "Paulinus of Antioch and Karterius", "Subscriptions of Paulinus "
                                                                "and Karterius"),),
     # ------------------------------------------------ Letters of Athanasius
+    # The Historia Acephala: the Anomoean exposition the chronicler quotes and condemns.
+    "xxv.ii.ii": (Doc("p51", "p55", "Patricius and Aetius", "Exposition of Patricius and Aetius",
+                      rejected="The Anomoean exposition of Patricius and Aetius, which the "
+                               "chronicle condemns"),),
     "xxv.iii.iv.xi": (
         Doc("p2", "p4", "Jovian", "Letter of the Emperor Jovian to Athanasius"),
         Doc("p23", "p35", "Anonymous", "The Arians' Petitions to Jovian",
@@ -338,7 +342,7 @@ DATES = {
     ("xxi.ii.i.ii", "p3"): (None, "before 325"),
     # De Synodis
     ("xxii.ii.i", "p38"): (359, "359"),
-    **{("xxii.ii.i", f): (359, "359") for f in ("p48", "p56")},
+    **{("xxii.ii.i", f): (359, "359") for f in ("p50", "p58")},
     **{("xxii.ii.ii", f): (None, "before 325") for f in ("p5", "p14")},
     **{("xxii.ii.ii", f): (None, "before 341") for f in ("p32", "p36")},
     ("xxii.ii.ii", "p43"): _TYRE,
@@ -353,6 +357,8 @@ DATES = {
     **{("xxii.ii.iii", f): (359, "359") for f in ("p96", "p101")},
     # The Tome
     **{("xxiii.ii", f): (362, "362") for f in ("p56", "p57", "p60")},
+    # The Historia Acephala: after Euzoius became bishop of Antioch (361), as it says.
+    ("xxv.ii.ii", "p51"): (361, "361 or later"),
     # The Letter to Jovian
     **{("xxv.iii.iv.xi", f): (363, "363") for f in ("p2", "p23")},
     ("xxv.iii.iv.i", "p10"): (343, "343"),
@@ -433,6 +439,9 @@ def _section_number(text: str) -> str | None:
 # Section numbers the volume misprints, by div: Defence of His Flight prints "6." over
 # section 16.
 SECTION_FIX = {"xix.ii.xvi": "Section 16"}
+# Sections the Circular to the Bishops of Egypt opens without a summary, its number printed
+# at the head of the paragraph ("3. And although…"), by paragraph id.
+SECTION_STARTS = {"xvii.ii.i-p19": "Section 3", "xvii.ii.i-p50": "Section 6"}
 
 
 def _italic_share(block) -> float:
@@ -519,7 +528,7 @@ def _cut(w: AthWork, elem, parent_map) -> None:
             cuts.append((after.get("id")[len(prefix):], "own"))
     if w.kind == "inline":
         for b in blocks:
-            if _role(w, b) == "summary":
+            if _role(w, b) == "summary" or b.get("id") in SECTION_STARTS:
                 cuts.append((b.get("id")[len(prefix):], "section"))
     order = {b.get("id")[len(prefix):]: k for k, b in enumerate(blocks)}
     cuts = sorted({c[0]: c for c in cuts}.values(), key=lambda c: order[c[0]])
@@ -591,8 +600,6 @@ EDITOR_NOTES = frozenset({"xxii.ii.i-p4", "xxii.ii.ii-p2", "xxii.ii.iii-p2",
 HEADINGS = {"xxv.iii.iii.i-p3": 2, "xxv.iii.iii.iv-p2": 2,
             # The Defence of Dionysius's transmitted title, over its first section.
             "xv.ii-p3": 2,
-            # De Synodis's lines over the Council of Ariminum's letter and decree.
-            "xxii.ii.i-p48": 2, "xxii.ii.i-p56": 2,
             # The record of the Arians' petitions to Jovian: its own headings.
             "xxv.iii.iv.xi-p25": 2, "xxv.iii.iv.xi-p27": 2, "xxv.iii.iv.xi-p29": 2}
 # The Circular to the Bishops of Egypt prints its section summaries in a text class.
@@ -605,7 +612,12 @@ LINES = frozenset({"viii.ii-p3", "viii.ii-p7", "ix.ii-p3", "ix.ii-p14", "xiii.ii
                    # over Hemerius's, printed in a text class.
                    "xiii.ii.i.iv-p45", "xiii.ii.ii.ii-p91",
                    "xxv.iii.iv.xi-p2",
-                   "xxii.ii.iii-p96", "xxv.iii.iv.xi-p5", "xxv.iii.iv.xi-p22"})
+                   "xxii.ii.iii-p96", "xxv.iii.iv.xi-p5", "xxv.iii.iv.xi-p22",
+                   # The captions over the Council of Ariminum's letter and decree, with
+                   # De Synodis's section numbers 10 and 11: the chapter labels carry them.
+                   "xxii.ii.i-p48", "xxii.ii.i-p56",
+                   # The Historia Acephala's caption over the exposition it quotes.
+                   "xxv.ii.ii-p49"})
 # Festal Letters known only by their opening words, which the head line quotes ("…of which
 # the commencement is, ‘Again the season of the day of the living Passover.’"): the head
 # line stays for those words, and only what precedes them is cut, by paragraph id
@@ -763,7 +775,8 @@ def _head(w: AthWork, div, kind) -> Head:
     if w.kind == "parts" and head.number:
         head.title = title
     elif w.kind in ("sections", "inline") and head.number is None:
-        head.number = FIRST_SECTION.get(div_id) or (
+        head.number = FIRST_SECTION.get(div_id) or SECTION_STARTS.get(
+            div_id.replace("/part-", "-")) or (
             title if re.fullmatch(r"Section \d+", title) else None)
     elif w.kind == "plain" and div_id == w.div:
         head.title = w.title
