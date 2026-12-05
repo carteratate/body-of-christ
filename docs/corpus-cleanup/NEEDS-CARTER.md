@@ -545,6 +545,8 @@ When Carter answers an entry, the implementer adds a line under it, `Answered <Y
 
 - **5.6b** [Phase 5, before the Catherine of Siena PR's publish]. Found by that PR (3 Dec 2026). Rule E's check flags one run in her Letters: the name in a heading Scudder prints, "LETTERS TO NERI DI LANDOCCIO DEI PAGLIARESI" (Neri di Landoccio dei Pagliaresi, her disciple). Approve it as a name, so it is listed in `checks/language_approved.json`? Recommended answer: approve; it is a person's name, which the 3.3 decision keeps, and the same name stands in the letters' labels. Until you answer, that PR's release report fails on it.
   Answered 2026-12-04: approve it as a name; it is listed in `checks/language_approved.json`.
+- **5.6b** [Phase 5, before the Bernard PR's publish]. Found by that PR (3 Dec 2026). Bernard's Letter LXV, to the canons of Lyons, argues against their new feast of Mary's Conception (about 1140), which the Church later defined as dogma (Pius IX, *Ineffabilis Deus*, 1854). Give its passages a card note, or leave it as the other historical writers are? A note would read, as the CCC 2267 note does: "Written before the Church defined the Immaculate Conception (Pius IX, Ineffabilis Deus, 1854)." Recommended answer: add the note to this letter. Readers search the Immaculate Conception, and a Doctor arguing against it without context would mislead. The Summa's article on Mary's sanctification (III q. 27) has no such note today; say if it should get one too.
+  Answered 2026-12-04: add the note to this letter (`attributions.PASSAGE_NOTES`, worded as an `authority` caution in `card_notes`).
 
 ---
 
