@@ -478,6 +478,30 @@ Quasten's list of spurious writings (p. 523) reports Holl's proof that *In paral
 
 **Rule H.** Quasten (Spanish II): the eighty-eight homilies on John, shorter and more polemical than those on Matthew, "probablemente hacia el año 391", at Antioch (p. 488); the thirty-four on Hebrews in his last year at Constantinople, 403 to 404, published after his death from the shorthand notes of Constantine, a priest of Antioch (p. 500). Neither is doubted. Genuine.
 
+## Addendum (5.6a part 2, 5 Dec 2026): Ephrem and Aphrahat (NPNF2-13)
+
+Quasten does not treat the Syriac writers (his Spanish vol. II names Ephrem only in passing), so the sources are S. P. Brock's entries "Ephrem" and "Aphrahaṭ" in the *Gorgias Encyclopedic Dictionary of the Syriac Heritage* (2011, gedsh.bethmardutho.org), his *St. Ephrem: A Brief Guide to the Main Editions and Translations* (rev. 2012, syri.ac/brock/ephrem), and Beck's CSCO editions as Brock reports them. Gwynn's own dissertation and preface doubt none of the works (rule G: the edition's judgments first).
+
+**Rule A.**
+
+| Writer | Result | Basis |
+|---|---|---|
+| Ephrem the Syrian | include, every work | a Doctor of the Church (Benedict XV, *Principi Apostolorum Petro*, 5 Oct 1920, §22): limit 2 |
+| Aphrahat | include | the Demonstrations date themselves: I to X 336/7, XI to XXII 343/4 (GEDSH). The Persian Church was then in communion; it declared its independence of Western bishops in 424 and took the Christology called Nestorian in 486. No council or pope names him; the Indexes were not searched for him this time (archive.org's search-inside returned nothing even for control terms on 5 Dec 2026, and their text was not downloaded without Carter's approval; his works were first printed in 1869). The 1907 *Catholic Encyclopedia* ("Aphraates") treats him as an orthodox witness. Presumed in communion. Not "bishop": Brock calls the later claim baseless |
+| The inquirer whose letter precedes the Demonstrations | include, credited Anonymous | unknown writer, presumed in communion (Carter, 5 Dec 2026) |
+
+**Rule H (Carter, 5 Dec 2026, accepting the recommendations).**
+
+| Work | Label | Basis |
+|---|---|---|
+| Nisibene Hymns, Hymns on the Nativity, The Pearl (*De Fide* 81 to 87), Homily on Our Lord | genuine | GEDSH lists each among the genuine works; Burkitt (1901) likewise |
+| Hymns for the Epiphany I to XII | disputed | Beck, their editor, holds only a few genuine (*Brief Guide*); Brock: "probably not by Ephrem, but nevertheless early"; Rouwhorst (*VC* 66, 2012) argues an older core is his |
+| Hymns for the Epiphany XIII to XV | Pseudo-Ephrem | Beck's dialogue poems (*Soghyatha*) 6, 5 and 4: "None of these hymns is likely to be genuine Ephrem" (*Brief Guide*) |
+| Homily On the Sinful Woman | disputed | Beck holds only its core genuine (GEDSH, *Brief Guide*) |
+| Homily On Admonition and Repentance | disputed | no modern verdict; absent from GEDSH's and Burkitt's lists of genuine works |
+
+Dates: Nisibene Hymns 350 to 373 (I to XXI 350 to 363, Gwynn after Bickell); The Pearl 363 to 373 (Edessa; *Brief Guide*, Chronology); Demonstrations as dated above. No other Church act found.
+
 ## Files
 
 - `datapipeline/registry/rule_a_R1.json`: 216 entries, as described above, and 16 more for Cyprian's correspondents since 3.1 (232).
