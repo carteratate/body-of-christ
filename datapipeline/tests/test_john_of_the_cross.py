@@ -404,6 +404,15 @@ def test_the_dark_night_holds_its_argument_and_two_books(night):
     # Book II, Chapter XIV has no title: it opens on the lines of the poem it explains.
     verse = next(p for p in night.passages if p.chapter_key.endswith("book-2/chapter-14"))
     assert verse.content.startswith("O happy lot!\nForth unobserved I went,")
+    # A stanza continued across a passage goes on as lines (Book II, Chapter XXV; Sol r1).
+    last = next(p for p in night.passages if p.chapter_key.endswith("book-2/chapter-25"))
+    assert last.content.startswith("In that happy night,\nIn secret, seen of none,\nAnd seeing "
+                                   "nought myself,\nWithout other light or guide\nSave that which "
+                                   "in my heart was burning.\n\n")
+    # The Argument's heading over its prose stays, marked (Sol r1).
+    marked = [(p.content[m["at"]:m["end"]], m["level"]) for p in night.passages
+              for m in (p.metadata or {}).get("headings") or []]
+    assert ("Object of the Preceding Stanzas", 2) in marked
     for p in night.passages:
         assert not re.search(r"[*†‡¶|{}¢®©~_+%€]|\bEXPLANATION\.", p.content), p.anchor
         assert problems(p.content, (p.metadata or {}).get("headings")) == [], p.anchor

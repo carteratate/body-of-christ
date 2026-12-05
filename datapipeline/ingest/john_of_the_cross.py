@@ -104,6 +104,9 @@ _SECTION = re.compile(r"^(ARGUMENT|PROLOGUE)\.$")
 # The treatise's own title at its head, the stanzas' heading and numerals, and a stanza's
 # heading inside a chapter ("STANZA II."): headings, never text.
 _DROPPED = re.compile(r"^(THE|[A-Z ]+ OF [A-Z ]+\.|STANZAS\.?|[IVX]+\.?|STANZA [IVX]+\.|EXPLANATION\.)$")
+# A heading in capitals inside the Argument, over the prose after the poem; the treatise's
+# own title ("THE OBSCURE NIGHT OF THE SOUL.") stands before the Argument.
+_ARGUMENT_HEAD = re.compile(r"^OBJECT OF [A-Z ]+\.$")
 # A book's title in capitals under its heading.
 _CAPITALS = re.compile(r"^[^a-z]{12,}$")
 
@@ -299,7 +302,9 @@ def chapters(treatise: Treatise, passages: list[dict]) -> list[_Chapter]:
             if k == 0 and p.get("continues"):
                 if not out or not out[-1].paragraphs:
                     raise ValueError(f"{treatise.work}: {p['id']} continues no paragraph")
-                out[-1].paragraphs[-1] += " " + para
+                # A stanza's lines go on as lines (Book II, Chapter XXV's opening stanza).
+                joint = "\n" if "\n" in out[-1].paragraphs[-1] else " "
+                out[-1].paragraphs[-1] += joint + para
             elif title_next:
                 title_next = False
                 if _STANZA.match(para):
@@ -335,6 +340,11 @@ def chapters(treatise: Treatise, passages: list[dict]) -> list[_Chapter]:
             elif out and not out[-1].key and _CAPITALS.match(para):
                 if not out[-1].title:   # the book's title, under its heading
                     out[-1].title = smart_title_case(para.rstrip("."))
+            elif _DROPPED.match(para) and out and out[-1].key == "argument" \
+                    and _ARGUMENT_HEAD.match(para):
+                head = smart_title_case(para.rstrip("."))
+                out[-1].paragraphs.append(head)      # the Argument's own heading over its
+                out[-1].heads[head] = 2              # prose ("Object of the Preceding Stanzas")
             elif _DROPPED.match(para):
                 continue
             else:
