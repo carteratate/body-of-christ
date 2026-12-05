@@ -478,6 +478,16 @@ Quasten's list of spurious writings (p. 523) reports Holl's proof that *In paral
 
 **Rule H.** Quasten (Spanish II): the eighty-eight homilies on John, shorter and more polemical than those on Matthew, "probablemente hacia el año 391", at Antioch (p. 488); the thirty-four on Hebrews in his last year at Constantinople, 403 to 404, published after his death from the shorthand notes of Constantine, a priest of Antioch (p. 500). Neither is doubted. Genuine.
 
+## Addendum (5.6b, 5 Dec 2026): Richard Rolle, The Fire of Love and The Mending of Life; The Cell of Self-Knowledge
+
+**Rule H, Rolle.** *Incendium Amoris* (about 1343) and *Emendatio Vitae* (about 1348-1349) are Rolle's, in Misyn's English of 1434-1435, as Comper's edition shows from the manuscripts (Corpus Christi College, Oxford, 236; Additional 37790). The Office of Rolle printed before them, its Legenda and Miracles, was written by the nuns of Hampole about 1380-1383, in the hope of his canonization; it is about him, not by him, and is left out.
+
+**Rule A, Rolle.** Rolle was never condemned; the office prepared for him was never authorised, and he was never canonized, but no Church act touches his works. Lollard writers later interpolated his English Psalter, a work not built here. Nothing applies.
+
+**Rule H, the Cell.** Gardner's introduction (1910): Benjamin is an English version of Richard of Saint Victor's *Benjamin Minor*, "certainly prior to Walter Hilton" (Horstman), with a close of the translator's own, and is ascribed with the Epistle of Prayer, the Epistle of Discretion and the treatise of discerning of spirits to the author of *The Cloud of Unknowing*, with whose works they travel in the manuscripts; the Doctrines are Catherine of Siena's sayings as Raymond of Capua's *Life* (finished 1395) gives them, by way of Caxton; the Song of Angels is Walter Hilton's (died 1396). The third treatise, extracts from the book of Margery Kempe printed by Wynkyn de Worde, is left out as the spec says.
+
+**Rule A, the Cell.** Catherine of Siena is a Doctor; Hilton, Richard of Saint Victor and the Cloud's author have no censure on record (Hilton and the Cloud are already in the corpus). Nothing applies.
+
 ## Files
 
 - `datapipeline/registry/rule_a_R1.json`: 216 entries, as described above, and 16 more for Cyprian's correspondents since 3.1 (232).

@@ -430,17 +430,6 @@
  },
  {
   "collection": "_incoming",
-  "path": "_incoming/theologians/gardner-cell.xml",
-  "sha256": "eba7c981f47f12c035ecaab2f89fad123574d7a9299a996163276abb193a08fb",
-  "bytes": 236948,
-  "url": "https://ccel.org/ccel/g/gardner/cell.xml",
-  "acquired": "2026-10-05",
-  "hashed_on": "2026-10-05",
-  "role": "vendored-unregistered",
-  "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
- },
- {
-  "collection": "_incoming",
   "path": "_incoming/theologians/gloriesofdivineg00sche_1/gloriesofdivineg00sche_1_djvu.txt",
   "sha256": "a07523d69ac4ff179da69e7a83a858d93d72eb306213341c524cce793df964ff",
   "bytes": 1021071,
@@ -632,17 +621,6 @@
   "sha256": "7fbec376adadfeb0df6cb48d5b10300ff7a86b528241005889a40c5c86394ee7",
   "bytes": 802049,
   "url": "https://archive.org/download/preparationforde00ligu/preparationforde00ligu_djvu.txt",
-  "acquired": "2026-10-05",
-  "hashed_on": "2026-10-05",
-  "role": "vendored-unregistered",
-  "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
- },
- {
-  "collection": "_incoming",
-  "path": "_incoming/theologians/rolle-fire.xml",
-  "sha256": "d2225fe7a3af81444df3073e2512ef14a60672241f62e7436f82e17b0358bad1",
-  "bytes": 523180,
-  "url": "https://ccel.org/ccel/r/rolle/fire.xml",
   "acquired": "2026-10-05",
   "hashed_on": "2026-10-05",
   "role": "vendored-unregistered",
@@ -6813,6 +6791,16 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/gardner-cell.xml",
+  "sha256": "eba7c981f47f12c035ecaab2f89fad123574d7a9299a996163276abb193a08fb",
+  "bytes": 236948,
+  "url": "https://ccel.org/ccel/g/gardner/cell.xml",
+  "acquired": "2026-10-05",
+  "hashed_on": "2026-10-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/hilton-ladder.xml",
   "sha256": "7a189b96ee0620e426d7de8e365483657867626b15830bc22c49e1b1b3ac735c",
   "bytes": 743898,
@@ -6977,6 +6965,16 @@
   "sha256": "04d66187865db8c5f48d75f1898057d970f16a257df83ec772fc78724467bc0e",
   "bytes": 163703,
   "url": "https://www.gutenberg.org/cache/epub/76305/pg76305.txt",
+  "acquired": "2026-10-05",
+  "hashed_on": "2026-10-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/rolle-fire.xml",
+  "sha256": "d2225fe7a3af81444df3073e2512ef14a60672241f62e7436f82e17b0358bad1",
+  "bytes": 523180,
+  "url": "https://ccel.org/ccel/r/rolle/fire.xml",
   "acquired": "2026-10-05",
   "hashed_on": "2026-10-05",
   "role": "adapter-input"

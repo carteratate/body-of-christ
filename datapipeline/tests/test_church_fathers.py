@@ -7,6 +7,7 @@ import pytest
 import registry
 from checks import source_text
 from ingest import church_fathers as cf
+from ingest import theologians
 from ingest import stromata_chadwick
 from ingest.common import _block_text, _display_terminal_char, iter_chapters
 from ingest.church_fathers import build_documents, build_all
@@ -486,7 +487,9 @@ def test_volume_scope_matches_the_adapter():
     assert source_text.VOLUME_SCOPE == {
         **{f: tuple(works) for f, works in cf.VOLUME_WORKS.items()},
         **{f: tuple(w.div for w in works) for f, works in cf.NPNF_WORKS.items()},
-        **{f: (div,) for f, div in cf.REPLACING_WORKS}}
+        **{f: (div,) for f, div in cf.REPLACING_WORKS},
+        # 5.6b: the Cell of Self-Knowledge is read only where the adapter reads it.
+        "../theologians/gardner-cell.xml": theologians.CELL_SCOPE}
 
 
 def test_incarnation_coverage_reads_only_its_work():

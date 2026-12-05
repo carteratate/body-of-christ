@@ -1229,6 +1229,11 @@
    "covered_chars": 1141879,
    "pct": 100.0
   },
+  "medieval/../theologians/gardner-cell.xml": {
+   "body_chars": 122827,
+   "covered_chars": 122827,
+   "pct": 100.0
+  },
   "medieval/../theologians/hilton-ladder.xml": {
    "body_chars": 491773,
    "covered_chars": 491773,
@@ -1312,6 +1317,11 @@
   "medieval/../theologians/pg76305.txt": {
    "body_chars": 128200,
    "covered_chars": 128200,
+   "pct": 100.0
+  },
+  "medieval/../theologians/rolle-fire.xml": {
+   "body_chars": 335050,
+   "covered_chars": 335050,
    "pct": 100.0
   },
   "medieval/../theologians/teresa-castle2.xml": {
@@ -1774,6 +1784,13 @@
    "body_chars": 115646,
    "covered_chars": 115561,
    "pct": 99.93
+  },
+  "03cb2d4b-b43c-5837-b0de-5bc91cfd6a7f": {
+   "collection": "medieval",
+   "source_file": "../theologians/gardner-cell.xml",
+   "body_chars": 122827,
+   "covered_chars": 122827,
+   "pct": 100.0
   },
   "05078775-17e4-57f7-82e5-91fb7269c2f7": {
    "collection": "bible",
@@ -2950,6 +2967,13 @@
    "body_chars": 191503,
    "covered_chars": 191439,
    "pct": 99.97
+  },
+  "9490505e-f6e5-51b8-8062-cb1e146f326a": {
+   "collection": "medieval",
+   "source_file": "../theologians/rolle-fire.xml",
+   "body_chars": 335050,
+   "covered_chars": 335050,
+   "pct": 100.0
   },
   "9551480f-ab8c-5ab5-b46c-72b07cec3755": {
    "collection": "bible",

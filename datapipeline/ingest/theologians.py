@@ -63,6 +63,15 @@ CRESSY_1659 = "Edited by Serenus Cressy (1659)"
 ART_AND_BOOK_1901 = "Art and Book Company edition (1901)"
 ANONYMOUS_1852 = "Anonymous translation (Dunigan, 1852)"
 ANONYMOUS_1895 = "Anonymous translation (Revell, about 1895)"
+MISYN_COMPER = "Richard Misyn (1435), modernized by Frances M. M. Comper (1914)"
+ROLLE_NOTE = ("A modernized text of the fifteenth-century English translation; in this copy "
+              "some of its archaic words are replaced by the glosses its notes print.")
+GARDNER_1910 = "Edited by Edmund G. Gardner (1910)"
+CELL_NOTE = ("The first treatise is an English version, with a close of its own, of Richard of "
+             "Saint Victor's Benjamin Minor; the Epistle of Prayer, the Epistle of Discretion "
+             "and the treatise of discerning of spirits are by the author of The Cloud of "
+             "Unknowing. The extracts from Margery Kempe printed with them in 1521 are not "
+             "included.")
 # The dates of Newman's texts, which their year alone would not say (5.6b).
 APOLOGIA_NOTE = "First published in 1864; this is the revised text of 1865."
 DEVELOPMENT_NOTE = "First published in 1845; this is the revised text of 1878."
@@ -260,7 +269,12 @@ HEADING_DIVS = {"teresa-life.xml": frozenset({"v"}),
 # Single paragraphs by id: in the Life, Báñez's signed note on the manuscript after
 # Teresa's last line (ch. xl) and the transcriber's page marker "{p. 479}" (Relation XI);
 # in the Castle, the printers' colophon.
-NOT_BODY_PARAGRAPHS = {"teresa-life.xml": {"viii.xli-p58": "apparatus",
+NOT_BODY_PARAGRAPHS = {# Misyn's colophons at the end of the Fire of Love's two books and of the
+                       # Mending of Life ("Explicit liber primus Incendii Amoris …", "Thus
+                       # endys the xij chapetyrs …"): the translator's, not Rolle's.
+                       "rolle-fire.xml": {pid: "apparatus" for pid in (
+                           "viii.i.xxx-p8", "viii.ii.xii-p12", "ix.xii-p24")},
+                       "teresa-life.xml": {"viii.xli-p58": "apparatus",
                                            "ix.xi-p12": "apparatus"},
                        # The printers' colophon after the Castle's last "Amen" ("HERE ENDS
                        # THE INTERIOR CASTLE … PRINTED BY THE BENEDICTINES OF STANBROOK").
@@ -1875,6 +1889,152 @@ def _conversion_chapters(root):
     return _text_chapters(_cut(paras, classify, "pg76305.txt"))
 
 
+# --------------------------------------------------------------------------- Rolle
+
+# Richard Rolle's The Fire of Love and The Mending of Life, in Richard Misyn's English of
+# 1434-1435 as Frances Comper modernized it (Methuen, 1914; the 1920 edition): each a work
+# (D6). The Fire of Love is Rolle's prologue and its two books, its chapters each under
+# "CHAPTER I" and its rubric in capitals (the edition's ChapterSummary), both level 1, the
+# rubric as the label's title; the edition's title lines lead the prologue and the first
+# chapter of each work. Left out: the title page, Comper's introduction, abbreviations and
+# prefaces, the Office of Rolle (its Legenda and Miracles, the Hampole nuns' liturgy for
+# him, not his), Misyn's prologue (the translator's), Comper's notes, bibliography and
+# glossary at the end (`editorial_divs.json`) and the notes (rule G).
+_ROLLE_HEADS = ("h1", "h2", "h3", "h4")
+
+
+def _rolle_heads(div) -> list[str]:
+    heads = []
+    for el in div:
+        if el.tag in _ROLLE_HEADS and _text(el):
+            heads.append(_text(el))
+        elif isinstance(el.tag, str) and (_text(el) or len(el)):
+            break
+    return heads
+
+
+def _rolle_plan(book, div, key, name, lead=()):
+    heads = _rolle_heads(div)
+    title_p = next((p for p in div if p.tag == "p" and _text(p)), None)
+    if title_p is None or not _caps(_text(title_p)):
+        title_p = None
+    label = _title(heads[-1].rstrip(". "))
+    if title_p is not None:
+        label += ". " + _caps_title(_text(title_p).rstrip(". "))
+    own = tuple((h, 1, title_p is None and k == len(heads) - 1) for k, h in enumerate(heads))
+    return (book, div, ChapterPlan(
+        label=_clip(label), lead=tuple(lead) + own, work_key=key, work_label=name,
+        headings=((title_p.get("id"), 1, True),) if title_p is not None else ()))
+
+
+def _rolle_chapters(root):
+    out = []
+    # The Fire of Love: Rolle's prologue (the edition's title over Misyn's and Rolle's
+    # prologues leads it), then the two books.
+    title = [(h, 1) for h in _rolle_heads(_div(root, "vii"))]
+    prologue = _div(root, "vii.ii")
+    out.append((None, prologue, ChapterPlan(
+        label="Prologue", lead=tuple(title) + tuple(
+            (h, 1, True) for h in _rolle_heads(prologue)),
+        work_key="viii", work_label="The Fire of Love")))
+    fire = _div(root, "viii")
+    pending = [(h, 1) for h in _rolle_heads(fire)]
+    for book_div in _div2s(fire):
+        heads = _rolle_heads(book_div)
+        book = _title(heads[0].rstrip(". "))
+        lead = pending + [(h, 1) for h in heads]
+        pending = []
+        for k, chapter in enumerate(d for d in book_div if isinstance(d.tag, str)
+                                    and d.tag == "div3"):
+            out.append(_rolle_plan(book, chapter, "viii", "The Fire of Love",
+                                   lead if k == 0 else ()))
+    mending = _div(root, "ix")
+    lead = [(h, 1) for h in _rolle_heads(mending)]
+    # Comper's notes, bibliography and glossary stand in the last div after the twelve
+    # chapters ("Notes", ix.xiii; `editorial_divs.json`).
+    chapters = [d for d in _div2s(mending) if (d.get("title") or "").startswith("CHAPTER")]
+    for k, chapter in enumerate(chapters):
+        out.append(_rolle_plan(None, chapter, "ix", "The Mending of Life",
+                               lead if k == 0 else ()))
+    return out
+
+
+# --------------------------------------------------------------------------- The Cell of Self-Knowledge
+
+# The Cell of Self-Knowledge: the seven treatises Henry Pepwell printed in 1521, in Edmund
+# G. Gardner's edition (Chatto & Windus, 1910). Six are built, each a work (D6) credited as
+# Gardner and later scholarship hold: Benjamin, an English version of Richard of Saint
+# Victor's Benjamin Minor with a close of the translator's own (anonymous, as the Cloud's
+# author is), in its ten chapters; Catherine of Siena's Divers Doctrines (from Raymond of
+# Capua's Life, by way of Caxton); Walter Hilton's Song of Angels; and the Epistle of
+# Prayer, the Epistle of Discretion and the treatise Of Discerning of Spirits, by the author
+# of The Cloud of Unknowing. Each piece's title line leads it, level 1, and Pepwell's rubric
+# under it ("HERE FOLLOWETH …") is level 2; Benjamin's chapters are each under "CAPITULUM I"
+# and their title in capitals. Left out: the title page, Gardner's introduction, the third
+# treatise (the extracts from Margery Kempe; the spec leaves them out), the index of names,
+# CCEL's indexes (the checks read only the divs built, `CELL_SCOPE`) and Gardner's notes
+# (rule G).
+CELL_SCOPE = ("iii", "iv", "vi", "vii", "viii", "ix")
+_CELL_HEADS = ("h2", "h3")
+
+
+def _cell_heads(div) -> list[str]:
+    heads = []
+    for el in div:
+        if el.tag in _CELL_HEADS and _text(el):
+            heads.append(_text(el))
+        elif el.tag == "p" and not _text(el):
+            continue                                  # a page break's empty paragraph
+        elif isinstance(el.tag, str) and (_text(el) or len(el)):
+            break
+    return heads
+
+
+def _cell_titles(div) -> list:
+    """The capitals paragraphs under a div's heading lines: a chapter's title, a rubric."""
+    out = []
+    for el in div:
+        if el.tag in _CELL_HEADS or (el.tag == "p" and not _text(el)):
+            continue
+        if el.tag == "p" and el.get("class") == "Centered" and _caps(_text(el)):
+            out.append(el)
+            continue
+        break
+    return out
+
+
+def _cell_chapters(root):
+    out = []
+    for key in CELL_SCOPE:
+        work = _div(root, key)
+        heads = _cell_heads(work)
+        name = _caps_title(re.sub(r"^[IVX]+\. ", "", work.get("title").strip()))
+        chapters = _div2s(work)
+        if not chapters:
+            rubric = _cell_titles(work)
+            out.append((None, work, ChapterPlan(
+                label=_clip(name), lead=tuple((h, 1, True) for h in heads),
+                headings=tuple((p.get("id"), 2, False) for p in rubric), work_key=key)))
+            continue
+        # Benjamin's prologue is the treatise div's own text, under its title and "THE
+        # PROLOGUE" (a heading after an empty paragraph, so read from all the div's lines).
+        own_heads = [_text(h) for h in work if h.tag in _CELL_HEADS and _text(h)]
+        out.append((None, work, ChapterPlan(
+            label="Prologue", work_key=key, work_label=name,
+            lead=tuple((h, 1, h == own_heads[-1]) for h in own_heads))))
+        for chapter in chapters:
+            own = _cell_heads(chapter)
+            title = _cell_titles(chapter)
+            label = _title(own[0])
+            if title:
+                label += ". " + _caps_title(_text(title[0]))
+            out.append((None, chapter, ChapterPlan(
+                label=_clip(label), work_key=key, work_label=name,
+                lead=tuple((h, 1, not title) for h in own),
+                headings=tuple((p.get("id"), 1, True) for p in title[:1]))))
+    return out
+
+
 # --------------------------------------------------------------------------- Catena Aurea
 
 # Aquinas's Catena Aurea on Matthew and Mark (the Oxford translation, 1841-1842; CCEL's
@@ -2216,14 +2376,18 @@ def _works(chapters, work: ThmlWork) -> list[Work] | None:
     for _, _, plan in chapters:
         key = getattr(plan, "work_key", None)
         if key and key not in out:
-            out[key] = Work(work_key=key, ordinal=len(out) + 1, title=plan.label,
+            out[key] = Work(work_key=key, ordinal=len(out) + 1,
+                            title=plan.work_label or plan.label,
                             author=_WORK_AUTHORS.get((work.file, key), work.author))
     return list(out.values()) or None
 
 
 # Works by another writer inside a document, by (file, work key): Hildebert of Lavardin's
 # letter to Bernard (Letter XXXIV; R1 addendum, 3 Dec 2026).
-_WORK_AUTHORS = {("bernard-letters.xml", "xxxvii"): "Hildebert of Lavardin"}
+_WORK_AUTHORS = {("bernard-letters.xml", "xxxvii"): "Hildebert of Lavardin",
+                 # The Cell of Self-Knowledge's second and fourth treatises.
+                 ("gardner-cell.xml", "iv"): "Catherine of Siena",
+                 ("gardner-cell.xml", "vi"): "Walter Hilton"}
 
 
 # --------------------------------------------------------------------------- Catherine of Siena
@@ -2384,6 +2548,15 @@ WORKS: tuple[ThmlWork, ...] = (
              title="Some Letters of Saint Bernard", author="Bernard of Clairvaux", year=1153,
              translation=EALES_1904, chapters=_bernard_chapters, genre="letter",
              title_classes=frozenset({_BERNARD_ADDRESS_CLASS})),
+    ThmlWork(file="rolle-fire.xml", url="https://ccel.org/ccel/r/rolle/fire.xml",
+             title="The Fire of Love and The Mending of Life", author="Richard Rolle",
+             year=1349, translation=MISYN_COMPER, chapters=_rolle_chapters,
+             genre="treatise", notes=ROLLE_NOTE,
+             title_classes=frozenset({"ChapterSummary", "Centered"})),
+    ThmlWork(file="gardner-cell.xml", url="https://ccel.org/ccel/g/gardner/cell.xml",
+             title="The Cell of Self-Knowledge", author="Anonymous", year=1521,
+             translation=GARDNER_1910, chapters=_cell_chapters, genre="other",
+             notes=CELL_NOTE, title_classes=frozenset({"Centered"})),
     ThmlWork(file="pg72411.txt", url="https://www.gutenberg.org/cache/epub/72411/pg72411.txt",
              title="The Glories of Mary", author="Alphonsus Liguori", year=1750,
              translation=ANONYMOUS_1852, chapters=_glories_chapters, genre="treatise",

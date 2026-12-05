@@ -238,6 +238,23 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
     "A selection of her letters, as Vida Scudder chose and translated them; some are given "
     "in part.": (
         overview("A selection of her letters; some are given in part."),),
+    # 5.6b's Fire of Love (`ingest.theologians.ROLLE_NOTE`).
+    "A modernized text of the fifteenth-century English translation; in this copy some of "
+    "its archaic words are replaced by the glosses its notes print.": (
+        overview("A modernized text of the fifteenth-century English translation; in this "
+                 "copy some of its archaic words are replaced by the glosses its notes "
+                 "print.", "wording"),),
+    # 5.6b's Cell of Self-Knowledge (`ingest.theologians.CELL_NOTE`).
+    "The first treatise is an English version, with a close of its own, of Richard of Saint "
+    "Victor's Benjamin Minor; the Epistle of Prayer, the Epistle of Discretion and the "
+    "treatise of discerning of spirits are by the author of The Cloud of Unknowing. The "
+    "extracts from Margery Kempe printed with them in 1521 are not included.": (
+        overview("The first treatise is an English version, with a close of its own, of "
+                 "Richard of Saint Victor's Benjamin Minor; the Epistle of Prayer, the "
+                 "Epistle of Discretion and the treatise of discerning of spirits are by the "
+                 "author of The Cloud of Unknowing."),
+        overview("The extracts from Margery Kempe printed with them in 1521 are not "
+                 "included.", "incomplete"),),
     # 5.6b's Abandonment (`ingest.theologians.ABANDONMENT_NOTE`).
     "In Henri Ramière's revised edition, which arranged the treatise into books and "
     "chapters and gave them their titles.": (
@@ -481,6 +498,7 @@ _TRANSLATIONS = {
         "Oxford translation, revised by Gross Alexander (1889)",
     # The Cloud's and Hilton's texts are edited Middle English, not translations (5.6b).
     "Edited by Evelyn Underhill (1922)": "Edited by Evelyn Underhill (1922)",
+    "Edited by Edmund G. Gardner (1910)": "Edited by Edmund G. Gardner (1910)",
     "Edited by Serenus Cressy (1659)": "Edited by Serenus Cressy (1659)",
     "Art and Book Company edition (1901)": "Art and Book Company edition (1901)",
 }

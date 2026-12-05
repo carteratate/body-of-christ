@@ -71,8 +71,10 @@ def test_the_documents_under_the_collection_key():
                             "St. Francis of Assisi",
                             "The Autobiography of St. Ignatius",
                             "The Catholic Church and Conversion",
+                            "The Cell of Self-Knowledge",
                             "The Cloud of Unknowing",
                             "The Everlasting Man",
+                            "The Fire of Love and The Mending of Life",
                             "The Glories of Mary",
                             "The Idea of a University",
                             "The Interior Castle",
@@ -89,7 +91,7 @@ def test_the_documents_under_the_collection_key():
                             "Thérèse of Lisieux", "Ignatius of Loyola",
                             "Alphonsus Liguori", "Brother Lawrence", "John Henry Newman",
                             "Anonymous", "Walter Hilton", "Blaise Pascal", "G. K. Chesterton",
-                            "Thomas Aquinas (compiler)", "Jean-Pierre de Caussade",
+                            "Thomas Aquinas (compiler)", "Jean-Pierre de Caussade", "Richard Rolle",
                             "Catherine of Siena", "Bernard of Clairvaux")
         # The source key is the file's path under sources/.
         assert "../" + d.metadata["source_key"] == d.metadata["source_file"]
@@ -1437,3 +1439,57 @@ def test_a_hyphen_at_a_line_end_joins_the_compound():
     assert G.paragraphs("the cell of true self-\nknowledge, and\nthe rest--\nthen") == [
         ("the cell of true self-knowledge, and the rest-- then", False)]
     assert "self-knowledge" in _text(_catherine()) and "self- " not in _text(_catherine())
+
+
+# --------------------------------------------------------------------------- Rolle
+
+def _rolle():
+    return _built()["The Fire of Love and The Mending of Life"]
+
+
+def test_rolle_is_the_fire_of_love_and_the_mending_of_life():
+    doc = _rolle()
+    assert (doc.author, doc.year) == ("Richard Rolle", 1349)
+    assert [(w.work_key, w.title) for w in doc.works] == [
+        ("viii", "The Fire of Love"), ("ix", "The Mending of Life")]
+    labels = _labels(doc)
+    assert labels[0] == "The Fire of Love · Prologue"
+    assert labels[1] == ("The Fire of Love · Book I · Chapter I. Of Man\u2019s Turning to God; "
+                         "and What Helps and What Lets His Turning")
+    assert labels[-1] == "The Mending of Life · Chapter XII. Of Contemplation"
+    first = next(p for p in doc.passages if p.chapter_key == "viii.i.i")
+    assert _heads(first)[-1] == (
+        "OF MAN\u2019S TURNING TO GOD; AND WHAT HELPS AND WHAT LETS HIS TURNING.", 1, True)
+    text = _text(doc)
+    # Comper's apparatus, the nuns' Legenda and Miracles, Misyn's prologue and colophons.
+    for gone in ("PROLOGUE OF RICHARD MISYN", "LECTION", "Explicit liber", "Thus endys",
+                 "Sister Margaret, coveting", "NOTES"):
+        assert gone not in text, gone
+    assert sum(p.metadata.get("editor_note_count", 0) for p in doc.passages) == 11
+
+
+# --------------------------------------------------------------------------- The Cell
+
+def _cell():
+    return _built()["The Cell of Self-Knowledge"]
+
+
+def test_cell_is_six_treatises_credited_by_author():
+    doc = _cell()
+    assert [(w.work_key, w.title, w.author) for w in doc.works] == [
+        ("iii", "A Treatise Named Benjamin", "Anonymous"),
+        ("iv", "Doctrines of St. Katherin of Seenes", "Catherine of Siena"),
+        ("vi", "Of the Song of Angels", "Walter Hilton"),
+        ("vii", "An Epistle of Prayer", "Anonymous"),
+        ("viii", "An Epistle of Discretion", "Anonymous"),
+        ("ix", "Of Discerning of Spirits", "Anonymous")]
+    labels = _labels(doc)
+    assert labels[:2] == ["A Treatise Named Benjamin · Prologue",
+                          "A Treatise Named Benjamin · Capitulum I. How the Virtue of Dread "
+                          "Riseth in the Affection"]
+    assert labels[-5:] == ["Doctrines of St. Katherin of Seenes", "Of the Song of Angels",
+                           "An Epistle of Prayer", "An Epistle of Discretion",
+                           "Of Discerning of Spirits"]
+    text = _text(doc)
+    assert "Margery" not in text                        # the third treatise is left out
+    assert sum(p.metadata.get("editor_note_count", 0) for p in doc.passages) == 276

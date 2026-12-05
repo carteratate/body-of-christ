@@ -2189,6 +2189,62 @@
  },
  {
   "collection": "medieval",
+  "file": "../theologians/rolle-fire.xml",
+  "div": "i",
+  "title": "THE FIRE OF LOVE ",
+  "item": "5.6b"
+ },
+ {
+  "collection": "medieval",
+  "file": "../theologians/rolle-fire.xml",
+  "div": "ii",
+  "title": "INTRODUCTION ",
+  "item": "5.6b"
+ },
+ {
+  "collection": "medieval",
+  "file": "../theologians/rolle-fire.xml",
+  "div": "iii",
+  "title": "Abbreviations ",
+  "item": "5.6b"
+ },
+ {
+  "collection": "medieval",
+  "file": "../theologians/rolle-fire.xml",
+  "div": "iv",
+  "title": "Preface Section",
+  "item": "5.6b"
+ },
+ {
+  "collection": "medieval",
+  "file": "../theologians/rolle-fire.xml",
+  "div": "v",
+  "title": "THE LEGENDA",
+  "item": "5.6b"
+ },
+ {
+  "collection": "medieval",
+  "file": "../theologians/rolle-fire.xml",
+  "div": "vi",
+  "title": "HERE BEGIN THE MIRACLES OF THE BLESSED HERMIT RICHARD. ",
+  "item": "5.6b"
+ },
+ {
+  "collection": "medieval",
+  "file": "../theologians/rolle-fire.xml",
+  "div": "vii.i",
+  "title": "PROLOGUE OF RICHARD MISYN ",
+  "item": "5.6b"
+ },
+ {
+  "collection": "medieval",
+  "file": "../theologians/rolle-fire.xml",
+  "div": "ix.xiii",
+  "title": "Notes",
+  "item": "5.6b"
+ },
+ {
+  "collection": "medieval",
   "file": "../theologians/teresa-castle2.xml",
   "div": "ii",
   "title": "Note",
