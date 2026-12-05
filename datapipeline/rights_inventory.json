@@ -11775,6 +11775,24 @@
   "planned_for": null
  },
  {
+  "work": "The Dream of Gerontius",
+  "author": "John Henry Newman",
+  "collection": "medieval",
+  "source_path": "theologians/pg48927.txt",
+  "document_id": "840e4eb1-2f80-57f1-ad88-c95870dbfbc7",
+  "edition": "Maurice Francis Egan's edition, with his introduction and notes (New York: Longmans, Green, copyright 1903; February 1910 printing); Project Gutenberg eBook #48927",
+  "translator": null,
+  "first_published": 1865,
+  "source_url": "https://www.gutenberg.org/cache/epub/48927/pg48927.txt",
+  "status": "pd-us-pre-1931",
+  "rights_holder": null,
+  "renewal_search": null,
+  "credit_line": "Sourced via Project Gutenberg",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null
+ },
+ {
   "work": "Abandonment, or Absolute Surrender to Divine Providence",
   "author": "Jean-Pierre de Caussade",
   "collection": "medieval",
@@ -16741,24 +16759,6 @@
   "checked_by": null,
   "checked_on": null,
   "planned_for": "5.6c"
- },
- {
-  "work": "The Dream of Gerontius",
-  "author": "John Henry Newman",
-  "collection": "theologians",
-  "source_path": "theologians/newman-gerontius.xml",
-  "document_id": null,
-  "edition": "1865 poem; CCEL names no printing",
-  "translator": null,
-  "first_published": 1865,
-  "source_url": "https://ccel.org/ccel/n/newman/gerontius.xml",
-  "status": "pd-us-pre-1931",
-  "rights_holder": null,
-  "renewal_search": null,
-  "credit_line": "Sourced via CCEL.org",
-  "checked_by": null,
-  "checked_on": null,
-  "planned_for": "5.6b"
  },
  {
   "work": "Matelda and the Cloister of Hellfde (selections)",

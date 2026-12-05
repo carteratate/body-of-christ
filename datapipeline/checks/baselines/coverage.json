@@ -1534,6 +1534,11 @@
    "covered_chars": 749948,
    "pct": 99.94
   },
+  "medieval/../theologians/pg48927.txt": {
+   "body_chars": 32040,
+   "covered_chars": 31927,
+   "pct": 99.65
+  },
   "medieval/../theologians/pg52057.txt": {
    "body_chars": 133099,
    "covered_chars": 133099,
@@ -3982,6 +3987,13 @@
    "body_chars": 30386,
    "covered_chars": 30340,
    "pct": 99.85
+  },
+  "840e4eb1-2f80-57f1-ad88-c95870dbfbc7": {
+   "collection": "medieval",
+   "source_file": "../theologians/pg48927.txt",
+   "body_chars": 32040,
+   "covered_chars": 31927,
+   "pct": 99.65
   },
   "841b4e0a-225f-5090-a4c0-36d8bf1a2f63": {
    "collection": "church-fathers",

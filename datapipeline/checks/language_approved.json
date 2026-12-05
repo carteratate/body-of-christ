@@ -1710,6 +1710,16 @@
   "sha1": "28919ce7b01bcd51cfc2461a80dc0bd098989643"
  },
  {
+  "document_id": "840e4eb1-2f80-57f1-ad88-c95870dbfbc7",
+  "anchor": "u4",
+  "collection": "theologians",
+  "title": "The Dream of Gerontius",
+  "language": "it",
+  "words": 5,
+  "starts": "day afresh afresh ha ha",
+  "sha1": "7e780b7d15549aea34fe0e336662373b3eb238c8"
+ },
+ {
   "document_id": "8548da71-b46a-5411-ac69-204ccf7322e0",
   "anchor": "council-of-vienne/series-1/canon/14",
   "collection": "councils",

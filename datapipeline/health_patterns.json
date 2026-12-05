@@ -256,7 +256,8 @@
    "3ca837b4-875b-5298-bbb7-80cae21d530e",
    "503351b0-1367-51e9-b67d-b0f0a9b7f5e7",
    "0a111134-2ea8-5605-b8fd-d5e2aa6e4773",
-   "5c1570db-b85e-57de-8e9d-27ecf862994a"
+   "5c1570db-b85e-57de-8e9d-27ecf862994a",
+   "840e4eb1-2f80-57f1-ad88-c95870dbfbc7"
   ],
   "authors": {
    "councils": [
@@ -544,6 +545,16 @@
     {
      "text": "5. Why then do we imitate the mad, devouring one another, warring against our own flesh?",
      "reason": "a numbered section of the homily opening with a question, not a heading"
+    }
+   ],
+   "840e4eb1-2f80-57f1-ad88-c95870dbfbc7": [
+    {
+     "text": "I go before my Judge. Ah! …",
+     "reason": "a line of verse the Soul speaks alone (§ 6), not a heading"
+    },
+    {
+     "text": "8. Come back, O Lord! how long: and be entreated for Thy servants.",
+     "reason": "a numbered verse of the Psalm the Angels sing (§ 7), not a heading"
     }
    ],
    "73acfdb3-989b-5a1d-bf3a-4e0201c63e98": [

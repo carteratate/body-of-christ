@@ -80971,6 +80971,25 @@
   "added_on": "2026-11-13"
  },
  {
+  "id": "rm-10642",
+  "scope": "class",
+  "collection": "medieval",
+  "document_id": "840e4eb1-2f80-57f1-ad88-c95870dbfbc7",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Maurice Francis Egan's notes on the poem (Project Gutenberg prints them after it, each called in the verse by its number); only their count is kept, as editor_note_count. None is a Scripture reference.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 26
+  },
+  "judgment": null,
+  "added_by": "5.6b",
+  "added_on": "2026-12-04"
+ },
+ {
   "id": "rm-10606",
   "scope": "class",
   "collection": "medieval",
