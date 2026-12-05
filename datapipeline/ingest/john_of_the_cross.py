@@ -18,11 +18,15 @@ its heading (#445's marks), so the reader shows it whole. The chapters must run 
 within each book. A passage is a chapter, cut at paragraphs where it runs past `MAX_CHARS`. Every
 passage carries the scanned-text label (`ocr.label`).
 
-A stanza commentary (the *Living Flame*) is its Prologue, then "STANZAS." with the poem
-whole, then one chapter per stanza: the first opens at the "EXPLANATION." after the poem
-(Lewis does not print Stanza I again), each later one at its "STANZA N." heading, with the
-stanza's verse as its first paragraph. The stanzas must run 1, 2, 3 to the count the
-treatise names.
+A stanza commentary (the *Living Flame*, the *Spiritual Canticle*) is its Prologue, then
+the poem whole under "STANZAS." or "DIALOGUE BETWEEN THE SOUL AND CHRIST." ("The
+Stanzas"), an Argument where Lewis prints one, then one chapter per stanza, opened by its
+"STANZA N." heading with the stanza's verse as its first paragraph. Where Lewis does not
+print Stanza I again (the *Living Flame*), its chapter opens at the "EXPLANATION." after
+the poem. An "INTRODUCTION." belongs to the stanza heading after it. A heading for two
+stanzas ("STANZAS XIV., XV.") opens one chapter for both, unless the second's own heading
+follows. The stanzas must run 1, 2, 3 to the count the treatise names. The poem's speakers
+("THE BRIDE.") stay in the text, in title case, marked as level-3 headings.
 """
 from __future__ import annotations
 
@@ -33,7 +37,7 @@ from dataclasses import dataclass, field
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from identity import PIECE_MARK, anchor as make_anchor  # noqa: E402
-from headings import Heading, prepend, with_headings  # noqa: E402
+from headings import Heading, mark, paragraphs, prepend, with_headings  # noqa: E402
 from ingest.common import split_display_passage  # noqa: E402
 from ingest.pieces import piece_reference  # noqa: E402
 from ingest.thml_doc import _clip as clip_label  # noqa: E402
@@ -68,6 +72,8 @@ TREATISES = (
              "ascent-of-mount-carmel", "The Ascent of Mount Carmel", 1585, 3, (15, 32, 44)),
     Treatise("lewis-living-flame-of-love", "completeworksofs02johnuoft",
              "living-flame-of-love", "The Living Flame of Love", 1585, 0, (), stanzas=4),
+    Treatise("lewis-spiritual-canticle", "completeworksofs02johnuoft",
+             "spiritual-canticle", "A Spiritual Canticle of the Soul", 1584, 0, (), stanzas=40),
 )
 
 _ROMAN = {"I": 1, "V": 5, "X": 10, "L": 50}
@@ -123,47 +129,86 @@ class _Chapter:
 
 
 _STANZA_HEAD = re.compile(r"^STANZA ([IVXL]+)\.$")
-# The title over the treatise ("LIVING FLAME OF LOVE."), the stanzas' numerals and each
-# stanza's "EXPLANATION." heading: headings, never text.
+_STANZAS_HEAD = re.compile(r"^STANZAS ([IVXL]+)\., ([IVXL]+)\.$")
+_POEM = frozenset({"STANZAS.", "DIALOGUE BETWEEN THE SOUL AND CHRIST."})
+SPEAKERS = {"THE BRIDE.": "The Bride.", "THE BRIDEGROOM.": "The Bridegroom.",
+            "ANSWER OF THE CREATURES.": "Answer of the Creatures."}
+# The title over the treatise ("LIVING FLAME OF LOVE."; also "EXPLANATION OF THE
+# STANZAS."), the stanzas' numerals and the "EXPLANATION." headings: headings, never text.
 _STANZA_DROPPED = re.compile(r"^([A-Z ]+ OF [A-Z ]+\.|[IVXL]+|EXPLANATION\.)$")
 
 
 def stanza_chapters(treatise: Treatise, passages: list[dict]) -> list[_Chapter]:
     """A stanza commentary's chapters, in order: Prologue, the stanzas, then one per stanza."""
     out: list[_Chapter] = []
+    done = 0                  # the last stanza a chapter covers
+    pair: int | None = None   # the second stanza of a "STANZAS N., M." chapter, until M's own
+    intro: _Chapter | None = None   # an "INTRODUCTION." waiting for its stanza's heading
+
+    def open_stanza(key: str, label: str) -> None:
+        nonlocal intro
+        chapter = _Chapter(key, label)
+        if intro is not None:
+            chapter.paragraphs, chapter.pages, intro = intro.paragraphs, intro.pages, None
+        out.append(chapter)
+
     for p in passages:
         for k, para in enumerate(q.strip() for q in p["text"].split("\n\n") if q.strip()):
             if k == 0 and p.get("continues"):
-                if not out or not out[-1].paragraphs:
+                target = intro or (out[-1] if out else None)
+                if target is None or not target.paragraphs:
                     raise ValueError(f"{treatise.work}: {p['id']} continues no paragraph")
-                out[-1].paragraphs[-1] += " " + para
+                target.paragraphs[-1] += " " + para
                 for pg in p["pages"]:     # the paragraph runs onto this passage's pages
-                    if pg and pg not in out[-1].pages:
-                        out[-1].pages.append(pg)
+                    if pg and pg not in target.pages:
+                        target.pages.append(pg)
                 continue
-            done = sum(1 for c in out if c.key.startswith("stanza-"))
             if para == "PROLOGUE." and not out:
                 out.append(_Chapter("prologue", "Prologue"))
-            elif para == "STANZAS." and [c.key for c in out] == ["prologue"]:
+            elif para in _POEM and [c.key for c in out] == ["prologue"]:
                 out.append(_Chapter("stanzas", "The Stanzas"))
+            elif para == "ARGUMENT." and out and out[-1].key == "stanzas":
+                out.append(_Chapter("argument", "Argument"))
             elif para == "EXPLANATION." and out and out[-1].key == "stanzas":
-                out.append(_Chapter("stanza-1", "Stanza I"))
+                done = 1
+                open_stanza("stanza-1", "Stanza I")
+            elif para == "INTRODUCTION.":
+                if intro is not None:
+                    raise ValueError(f"{treatise.work}: two introductions in {p['id']}")
+                intro = _Chapter("", "")
             elif m := _STANZA_HEAD.match(para):
-                if not done or roman(m.group(1)) != done + 1:
+                n = roman(m.group(1))
+                if n == pair:
+                    pair = None     # the second stanza's own commentary
+                elif n == done + 1:
+                    done, pair = n, None   # a pair with no heading for its second ends
+                else:
                     raise ValueError(f"{treatise.work}: {para!r} after stanza {done}")
-                out.append(_Chapter(f"stanza-{done + 1}", f"Stanza {m.group(1)}"))
+                open_stanza(f"stanza-{n}", f"Stanza {m.group(1)}")
+            elif m := _STANZAS_HEAD.match(para):
+                a, b = roman(m.group(1)), roman(m.group(2))
+                if a != done + 1 or b != a + 1 or pair is not None:
+                    raise ValueError(f"{treatise.work}: {para!r} after stanza {done}")
+                done, pair = b, b
+                open_stanza(f"stanza-{a}", f"Stanzas {m.group(1)} and {m.group(2)}")
+            elif para in SPEAKERS and out:
+                (intro or out[-1]).paragraphs.append(SPEAKERS[para])
             elif _STANZA_DROPPED.match(para) or para.upper() == para and not out:
                 continue
             else:
-                if not out:
+                target = intro or (out[-1] if out else None)
+                if target is None:
                     raise ValueError(f"{treatise.work}: text outside a chapter in {p['id']}: {para[:60]!r}")
-                out[-1].paragraphs.append(para)
-            if out:
+                target.paragraphs.append(para)
+            target = intro or (out[-1] if out else None)
+            if target is not None:
                 for pg in p["pages"]:
-                    if pg and pg not in out[-1].pages:
-                        out[-1].pages.append(pg)
-    if (n := sum(1 for c in out if c.key.startswith("stanza-"))) != treatise.stanzas:
-        raise ValueError(f"{treatise.work}: {n} stanzas, the treatise has {treatise.stanzas}")
+                    if pg and pg not in target.pages:
+                        target.pages.append(pg)
+    if intro is not None:
+        raise ValueError(f"{treatise.work}: an introduction with no stanza after it")
+    if done != treatise.stanzas:
+        raise ValueError(f"{treatise.work}: {done} stanzas, the treatise has {treatise.stanzas}")
     if empty := [c.key for c in out if not c.paragraphs]:
         raise ValueError(f"{treatise.work}: chapters with no text: {empty}")
     return out
@@ -245,8 +290,10 @@ def _pieces(paragraphs: list[str]) -> list[tuple[int, str]]:
     first = 0
     for i, para in enumerate(paragraphs):
         if current and len("\n\n".join(current + [para])) > MAX_CHARS:
+            # A speaker's name goes with the stanza under it, never ends a piece.
+            held = [current.pop()] if len(current) > 1 and current[-1] in _SPEAKER_TEXT else []
             out.append((first, "\n\n".join(current)))
-            current = []
+            current, first = held, i - len(held)
         if not current:
             first = i
         current.append(para)
@@ -256,6 +303,13 @@ def _pieces(paragraphs: list[str]) -> list[tuple[int, str]]:
     for first, text in out:
         pieces += [(first, t) for t in split_display_passage(text, MAX_CHARS)]
     return pieces
+
+
+_SPEAKER_TEXT = frozenset(SPEAKERS.values())
+
+
+def _speaker_marks(content: str) -> list[dict]:
+    return [mark(a, b, level=3) for a, b in paragraphs(content) if content[a:b] in _SPEAKER_TEXT]
 
 
 def source_key(treatise: Treatise) -> str:
@@ -281,6 +335,7 @@ def build_document(treatise: Treatise, text: dict | None = None) -> Document:
                 + (f"-{seen[first]}" if seen[first] > 1 else ""))
             short = chapter.label.split(". ", 1)[0]
             content, marks = prepend(held if k == 1 else [], clean_text(body))
+            marks = sorted([*marks, *_speaker_marks(content)], key=lambda m: m["at"])
             passage = Passage(
                 content=content,
                 reference=piece_reference(f"{treatise.title}, {short}", None, None, k, len(pieces)),
