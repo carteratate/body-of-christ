@@ -9771,6 +9771,24 @@
   "planned_for": null
  },
  {
+  "work": "The Flowing Light of the Godhead (selections)",
+  "author": "Mechthild of Magdeburg",
+  "collection": "medieval",
+  "source_path": "theologians/pg35811.txt",
+  "document_id": "4d943ba9-5798-578f-9b01-76c7831c3997",
+  "edition": "Extracts selected and translated by Frances Bevan in Matelda and the Cloister of Hellfde (London: James Nisbet & Co., 1896); Project Gutenberg eBook #35811",
+  "translator": "Frances Bevan",
+  "first_published": 1896,
+  "source_url": "https://www.gutenberg.org/cache/epub/35811/pg35811.txt",
+  "status": "pd-us-pre-1931",
+  "rights_holder": null,
+  "renewal_search": null,
+  "credit_line": "Sourced via Project Gutenberg",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null
+ },
+ {
   "work": "The Dream of Gerontius",
   "author": "John Henry Newman",
   "collection": "medieval",
@@ -13352,24 +13370,6 @@
   "checked_by": null,
   "checked_on": null,
   "planned_for": "5.6c"
- },
- {
-  "work": "Matelda and the Cloister of Hellfde (selections)",
-  "author": "Mechthild of Magdeburg",
-  "collection": "theologians",
-  "source_path": "theologians/pg35811.txt",
-  "document_id": null,
-  "edition": "London: James Nisbet & Co., 1896; Project Gutenberg eBook #35811",
-  "translator": "Frances Bevan",
-  "first_published": 1896,
-  "source_url": "https://www.gutenberg.org/cache/epub/35811/pg35811.txt",
-  "status": "pd-us-pre-1931",
-  "rights_holder": null,
-  "renewal_search": null,
-  "credit_line": "Sourced via Project Gutenberg",
-  "checked_by": null,
-  "checked_on": null,
-  "planned_for": "5.6b"
  },
  {
   "work": "Letters of Catherine Benincasa",

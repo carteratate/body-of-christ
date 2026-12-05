@@ -63,6 +63,8 @@ CRESSY_1659 = "Edited by Serenus Cressy (1659)"
 ART_AND_BOOK_1901 = "Art and Book Company edition (1901)"
 ANONYMOUS_1852 = "Anonymous translation (Dunigan, 1852)"
 ANONYMOUS_1895 = "Anonymous translation (Revell, about 1895)"
+MECHTHILD_NOTE = ("Selected passages, in this translation's order; their titles are the "
+                  "original's. The book holds only these extracts, not the whole work.")
 # The dates of Newman's texts, which their year alone would not say (5.6b).
 APOLOGIA_NOTE = "First published in 1864; this is the revised text of 1865."
 DEVELOPMENT_NOTE = "First published in 1845; this is the revised text of 1878."
@@ -103,7 +105,7 @@ class ThmlWork:
     # provenance, and how it prints its notes.
     ebook: int | None = None
     note_style: gutenberg_text.NoteStyle | None = None
-    verse: bool = False        # a poem: its indented blocks are verse (`gutenberg_text`)
+    verse: bool | int = False  # its indented blocks are verse (`gutenberg_text`); an int: the indent
 
     @property
     def source_key(self) -> str:
@@ -908,6 +910,13 @@ TEXT_APPARATUS = {
     "pg76305.txt": ((None, "CHAPTER I"), ("Transcriber’s Notes", None)),
     # Egan's 1903 edition: his front matter and introduction before the poem, and what
     # his notes after it run on into (their second paragraphs and verse quotations).
+    # Bevan's Matelda (1896): her own chapters around Mechthild's, which are kept: the
+    # Gleanings, the run from "The Labour of the Lord" to "Something of Paradise", and the
+    # Last Poem. The rest, her introduction to the Gleanings included, is Bevan's.
+    "pg35811.txt": ((None, "How God is to be Praised for Eight Things."),
+                    ("Matilda's Faith.", "The Labour of the Lord."),
+                    ("The End of the Journey.", "The Last Poem."),
+                    ("The Nun Gertrude.", None)),
     "pg48927.txt": ((None, ("THE DREAM OF GERONTIUS", "ß1")),
                     (("or", '"I can no more; for now it comes again,"--'), None)),
 }
@@ -1927,6 +1936,56 @@ def _gerontius_chapters(root):
             for book, div, plan in _text_chapters(_cut(paras, classify, "pg48927.txt"))]
 
 
+# --------------------------------------------------------------------------- Mechthild
+
+# Mechthild of Magdeburg's The Flowing Light of the Godhead, the extracts Frances Bevan
+# translated in Matelda and the Cloister of Hellfde (Nisbet, 1896; Project Gutenberg eBook
+# 35811): only her selections from Mechthild's book (`TEXT_APPARATUS`), each a chapter under
+# its title, which Bevan took from the original, marked level 1. The verse keeps its lines
+# (`verse=2`: Bevan indents it two spaces and centres her titles further in). Left out:
+# Bevan's own chapters on Helfta, the Beguines and Mechthild's life (which quote her), her
+# introduction to the Gleanings, her notes and the printer's lines.
+_DOTS = re.compile(r"^[.\s]+$")
+_PAGE_WIDTH = 72
+
+
+def _mechthild_chapters(root):
+    paras = list(root[0])
+    texts = [_text(p) for p in paras]
+    apparatus = text_apparatus("pg35811.txt", texts)
+    titles = _centred_titles(os.path.join(_SRC, "pg35811.txt"))
+
+    def classify(k, text, unit):
+        if k in apparatus or _DOTS.match(text):
+            return "drop"
+        if text in titles:
+            return _Unit(None, text.rstrip("."))
+        return "text"
+
+    # An extract can be all verse, which the builder's length test (paragraphs only)
+    # would read as empty.
+    return [(book, div, replace(plan, any_length=True))
+            for book, div, plan in _text_chapters(_cut(paras, classify, "pg35811.txt",
+                                                       loose=False))]
+
+
+def _centred_titles(path) -> set[str]:
+    """The book's titles: the blocks centred `gutenberg_text.TITLE_INDENT` in, as read."""
+    with open(path, encoding="utf-8", newline="") as f:
+        raw = gutenberg_text.book_text(f.read().replace("\r\n", "\n"))
+    out = set()
+    for block in re.split(r"\n[ \t]*\n", raw):
+        lines = [line.rstrip() for line in block.splitlines() if line.strip()]
+        indents = [len(x) - len(x.lstrip(" ")) for x in lines]
+        # A long title is centred less far in: one line, its margins equal on the page's
+        # 72 columns ("      How the Soul receiveth God, and how God receiveth the Soul.").
+        centred = (len(lines) == 1 and indents[0] >= 2 and len(lines[0]) - indents[0] >= 40
+                   and abs((_PAGE_WIDTH - len(lines[0])) - indents[0]) <= 3)
+        if lines and (min(indents) >= gutenberg_text.TITLE_INDENT or centred):
+            out.add(gutenberg_text.ITALIC.sub(r"\1", " ".join(x.strip() for x in lines)))
+    return out
+
+
 # --------------------------------------------------------------------------- Catena Aurea
 
 # Aquinas's Catena Aurea on Matthew and Mark (the Oxford translation, 1841-1842; CCEL's
@@ -2246,6 +2305,12 @@ WORKS: tuple[ThmlWork, ...] = (
              translation=None, chapters=_gerontius_chapters, genre="poem",
              title_classes=frozenset({_HEADING_CLASS}), ebook=48927,
              note_style=gutenberg_text.NoteStyle(inline=True), verse=True),
+    ThmlWork(file="pg35811.txt", url="https://www.gutenberg.org/cache/epub/35811/pg35811.txt",
+             title="The Flowing Light of the Godhead (selections)",
+             author="Mechthild of Magdeburg", year=1282, translation="Frances Bevan (1896)",
+             chapters=_mechthild_chapters, genre="other", notes=MECHTHILD_NOTE,
+             title_classes=frozenset({_HEADING_CLASS}), ebook=35811,
+             note_style=gutenberg_text.NoteStyle(inline=True), verse=2),
     ThmlWork(file="pg76305.txt", url="https://www.gutenberg.org/cache/epub/76305/pg76305.txt",
              title="The Catholic Church and Conversion", author="G. K. Chesterton",
              year=1926, translation=None, chapters=_conversion_chapters, genre="other",

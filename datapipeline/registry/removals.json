@@ -71489,6 +71489,25 @@
   "added_on": "2026-11-23"
  },
  {
+  "id": "rm-10648",
+  "scope": "class",
+  "collection": "medieval",
+  "document_id": "4d943ba9-5798-578f-9b01-76c7831c3997",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Frances Bevan's notes, printed after the book and called in the extracts built; only their count is kept, as editor_note_count. None is a Scripture reference.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 2
+  },
+  "judgment": null,
+  "added_by": "5.6b",
+  "added_on": "2026-12-05"
+ },
+ {
   "id": "rm-10611",
   "scope": "class",
   "collection": "medieval",

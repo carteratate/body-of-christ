@@ -1259,6 +1259,11 @@
    "covered_chars": 749948,
    "pct": 99.94
   },
+  "medieval/../theologians/pg35811.txt": {
+   "body_chars": 39996,
+   "covered_chars": 39996,
+   "pct": 100.0
+  },
   "medieval/../theologians/pg48927.txt": {
    "body_chars": 32040,
    "covered_chars": 31927,
@@ -2399,6 +2404,13 @@
    "source_file": "hf_p-vi_enc_03091965_mysterium.html",
    "body_chars": 47851,
    "covered_chars": 47851,
+   "pct": 100.0
+  },
+  "4d943ba9-5798-578f-9b01-76c7831c3997": {
+   "collection": "medieval",
+   "source_file": "../theologians/pg35811.txt",
+   "body_chars": 39996,
+   "covered_chars": 39996,
    "pct": 100.0
   },
   "4d9fa1b9-bed6-5917-b397-987d21bff46f": {
