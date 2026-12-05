@@ -7633,20 +7633,20 @@
  },
  {
   "collection": "theologians",
-  "path": "theologians/catherine_g-life.xml",
-  "sha256": "ee24a3b62a758a4769000b3c3eafd7f132d9bdba964bfdc74deb59ed22b53be4",
-  "bytes": 482030,
-  "url": "https://ccel.org/ccel/c/catherine_g/life.xml",
+  "path": "theologians/bernard-letters.xml",
+  "sha256": "73309766c8c69f1805c6f35c3ad7bcadcb4af3dd83cad7104ad325e0c732d88d",
+  "bytes": 711583,
+  "url": "https://ccel.org/ccel/b/bernard/letters.xml",
   "acquired": "2026-10-05",
   "hashed_on": "2026-10-05",
   "role": "adapter-input"
  },
  {
   "collection": "theologians",
-  "path": "theologians/bernard-letters.xml",
-  "sha256": "73309766c8c69f1805c6f35c3ad7bcadcb4af3dd83cad7104ad325e0c732d88d",
-  "bytes": 711583,
-  "url": "https://ccel.org/ccel/b/bernard/letters.xml",
+  "path": "theologians/catherine_g-life.xml",
+  "sha256": "ee24a3b62a758a4769000b3c3eafd7f132d9bdba964bfdc74deb59ed22b53be4",
+  "bytes": 482030,
+  "url": "https://ccel.org/ccel/c/catherine_g/life.xml",
   "acquired": "2026-10-05",
   "hashed_on": "2026-10-05",
   "role": "adapter-input"
