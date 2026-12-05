@@ -155,7 +155,7 @@ _NORM = re.compile(r"^n\.\s?(\d{1,2})\s?[—–]\s*")
 # above it. The same pattern is health_patterns.json's R9 `signature`.
 _INTITULATION = re.compile(r"\bSERVANT OF THE SERVANTS OF GOD\b")
 _FIRST_PAREN_CALLER = re.compile(r"\S\s?\(\d{1,2}\)")
-_POPE_SIGNATURE = re.compile(r"^(?:LEO|PIUS|BENEDICT|BENEDICTUS|GREGORY|CLEMENT|JOHN|PAUL|FRANCIS|FRANCISCUS|IOANNES|PAULUS)(?: [A-Z]+)*(?: PP\.)? [IVXL]+\.?(?: POPE)?$")
+_POPE_SIGNATURE = re.compile(r"^(?:LEO|PIUS|BENEDICT|BENEDICTUS|GREGORY|CLEMENT|JOHN|PAUL|FRANCIS|IOANNES|PAULUS)(?: [A-Z]+)*(?: PP\.)? [IVXL]+\.?(?: POPE)?$")
 # A numbered part's heading in capitals, in those documents.
 _PART_HEADING = re.compile(r"^\d{1,2}\.\s+[A-Z][A-Z ,'’-]+$")
 # Documents whose headings are marked in their passages (#445): 5.4's additions. The rest
@@ -212,8 +212,11 @@ _BARE_CALLERS = ("annus-qui-hunc", "mulieris-dignitatem")
 
 # Sources whose HTML lost the space at each of its line ends (vatican.va's Divinum Illud
 # Munus and Mirae Caritatis: "We haveseen good"). The space goes back only in the words
-# `papal_spaces.json` lists, each checked against papalencyclicals.net's text of the same
-# translation (1.3c), and after a comma or semicolon run into a word. Nothing else changes.
+# `papal_spaces.json` lists, and after a comma or semicolon run into a word. Nothing else
+# changes. The first two documents' words were checked against papalencyclicals.net's text
+# of the same translation (1.3c); the papal coverage plan's phase 2 pages' were found as
+# words the dictionary does not know that part into two it does, reviewed by hand, Latin
+# and names left as printed.
 _SPACES_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "papal_spaces.json")
 with open(_SPACES_FILE, encoding="utf-8") as _f:
     _LOST_SPACES: dict[str, dict[str, str]] = json.load(_f)
@@ -835,7 +838,7 @@ def _unnumbered_tokens(items: list[_Item], slug: str | None = None) -> list[Toke
             toks.append(Token(kind, None, text, [item.segment]))
             continue
         opened = any(t.kind == "text" for t in toks)
-        if n == 0 and _GREETING.search(text) and len(text) <= _IMPLICIT_MIN:
+        if n == 0 and _LONG_GREETING.search(text) and len(text) <= _IMPLICIT_MIN:
             # The address that opens the page ("To Cardinal Skrbensky, Archbishop of
             # Prague …", Quae Ad Nos) is the preamble; it keeps its count, so the text's
             # anchors stay. One after an earlier paragraph keeps the anchor it was built with.

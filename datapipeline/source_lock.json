@@ -1346,7 +1346,7 @@
  {
   "collection": "apostolic-exhortations",
   "path": "apostolic-exhortations/manifest.json",
-  "sha256": "9188597b75284f01f2e3b83996e6e188ca5498e18f48ae7f15cb96d7c67eef86",
+  "sha256": "3377a36697929cdc99e85757ee1d2ac1bab21aab2a10163489f4f629fa69f727",
   "bytes": 13986,
   "url": null,
   "acquired": "2026-11-23",
@@ -5614,7 +5614,7 @@
  {
   "collection": "encyclicals",
   "path": "encyclicals/manifest.json",
-  "sha256": "abbd1219b7dede4231d0e92d0bbaabb0038ac0c79166bb7f4c18b1128e0df675",
+  "sha256": "e739584ab53370a8aa94999b3a22e9f4f5ff1cbcb9890336c44ad36ea6d2f150",
   "bytes": 105624,
   "url": null,
   "acquired": "2026-12-03",
