@@ -59,7 +59,8 @@ ITEM_FILES = {"npnf204.xml": "5.6a", "npnf109.xml": "5.6a",
               "npnf112.xml": "5.6a",
               "npnf207.xml": "5.6a", "npnf208.xml": "5.6a",
               "npnf210.xml": "5.6a", "npnf212.xml": "5.6a", "npnf213.xml": "5.6a",
-              "dionysius-works.xml": "5.6a"}
+              "dionysius-works.xml": "5.6a",
+              "anf09.xml": "1-clement"}
 # Works whose item is not their file's, by source key: NPNF2-04's On the Incarnation is
 # 1.8d's; the volume's other works are 5.6a's.
 ITEM_KEYS = {"npnf204.xml#vii.ii": "1.8d"}

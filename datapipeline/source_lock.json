@@ -694,17 +694,6 @@
  },
  {
   "collection": "_incoming",
-  "path": "_incoming/theologians/pg7403.txt",
-  "sha256": "d207bb39366ef31ebf1c08078ef048c5af45d0fce8a7c28aa499d9c169645a87",
-  "bytes": 636790,
-  "url": "https://www.gutenberg.org/cache/epub/7403/pg7403.txt",
-  "acquired": "2026-10-05",
-  "hashed_on": "2026-10-05",
-  "role": "vendored-unregistered",
-  "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
- },
- {
-  "collection": "_incoming",
   "path": "_incoming/theologians/preparationforde00ligu/preparationforde00ligu_djvu.txt",
   "sha256": "7fbec376adadfeb0df6cb48d5b10300ff7a86b528241005889a40c5c86394ee7",
   "bytes": 802049,
@@ -2878,6 +2867,16 @@
  },
  {
   "collection": "church-fathers",
+  "path": "church-fathers/anf09.xml",
+  "sha256": "6a3932956be998903672d451fc3a0901b5da8ebecce85273bb6513ae9d7df09f",
+  "bytes": 4647627,
+  "url": "https://ccel.org/ccel/s/schaff/anf09.xml",
+  "acquired": "2026-12-04",
+  "hashed_on": "2026-12-04",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "church-fathers",
   "path": "church-fathers/apostolic fathers.xml",
   "sha256": "8012ea0e35b497d2fbd783f9d4fd7b3a27d98c6dc66fd427b50d7312e6dd45af",
   "bytes": 4511814,
@@ -2919,11 +2918,11 @@
  {
   "collection": "church-fathers",
   "path": "church-fathers/manifest.json",
-  "sha256": "831d09c44104bed6223fc412d24da2f34accaf7916e9bf8f9374872d2a7eec7b",
-  "bytes": 5304,
+  "sha256": "44c28f740fa4e60b5eb0f11b2906b1a9a38c867302bcc62ade28c7bfe3c5ce65",
+  "bytes": 5578,
   "url": null,
   "acquired": "unknown-before-2026-11-13",
-  "hashed_on": "2026-11-29",
+  "hashed_on": "2026-12-04",
   "role": "adapter-auxiliary"
  },
  {
@@ -6961,6 +6960,16 @@
   "sha256": "fbc29076e6f7e291f940c8ce1ba272626847ccb99c7ea5ff83c272f0e0fb979f",
   "bytes": 132874,
   "url": "https://www.gutenberg.org/cache/epub/73661/pg73661.txt",
+  "acquired": "2026-10-05",
+  "hashed_on": "2026-10-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/pg7403.txt",
+  "sha256": "d207bb39366ef31ebf1c08078ef048c5af45d0fce8a7c28aa499d9c169645a87",
+  "bytes": 636790,
+  "url": "https://www.gutenberg.org/cache/epub/7403/pg7403.txt",
   "acquired": "2026-10-05",
   "hashed_on": "2026-10-05",
   "role": "adapter-input"

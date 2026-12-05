@@ -230,6 +230,10 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
     "edition.": (
         overview("Fragments left at his death in 1662, in the order and numbering of Léon "
                  "Brunschvicg's edition."),),
+    # 5.6b's Letters of Catherine Benincasa (`ingest.theologians.CATHERINE_LETTERS_NOTE`).
+    "A selection of her letters, as Vida Scudder chose and translated them; some are given "
+    "in part.": (
+        overview("A selection of her letters; some are given in part."),),
     # 5.6b's Abandonment (`ingest.theologians.ABANDONMENT_NOTE`).
     "In Henri Ramière's revised edition, which arranged the treatise into books and "
     "chapters and gave them their titles.": (

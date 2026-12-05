@@ -37,8 +37,10 @@ from bs4 import BeautifulSoup, Comment, NavigableString, Tag
 from checks.language import latin_runs, mostly_foreign
 from ingest import theologians
 from ingest import npnf204
-from ingest.church_fathers import _NPNF_CARRIED, _ORDER_MARKED, _cut_order_marks, space_notes
-from ingest.editorial import PLAIN_CALLERS
+from ingest.church_fathers import (_NPNF_CARRIED, _ORDER_MARKED, _REPLACED_WORKS, REPLACING_WORKS,
+                                    _cut_order_marks, space_notes)
+from ingest.editorial import (_LEAD_MAX_CHARS, CHAPTER_TITLE_LINE, CHAPTER_TITLE_WORKS,
+                              PLAIN_CALLERS)
 from ingest.editorial_keep import kept_quotes, quoted_text
 from ingest.stromata_chadwick import BOOK as _CHADWICK_BOOK
 from ingest.stromata_chadwick import SOURCE_FILE as _CHADWICK_FILE
@@ -178,6 +180,12 @@ _withheld_chapters: dict[str, frozenset[tuple[str, str]]] = {}
 # replaces: ANF's Latin Stromata III, built from Chadwick's translation (#399). Its Latin
 # is withheld under rule E as before; no passage reads it.
 REPLACED_CHAPTERS = frozenset({(_CHADWICK_FILE, _CHADWICK_BOOK)})
+# A whole work another volume prints again in a fuller text (`ingest.church_fathers.
+# REPLACING_WORKS`: ANF I's 1 Clement, replaced by ANF IX's) is read as withheld too.
+
+
+def _norm_title(text: str) -> str:
+    return " ".join(re.findall(r"\w+", text.lower()))
 
 
 def withheld_chapters(path: str = REMOVALS_PATH) -> frozenset[tuple[str, str]]:
@@ -257,7 +265,8 @@ VOLUME_SCOPE = {"npnf109.xml": ("iv", "v", "vi", "vii", "viii", "ix", "x", "xi",
                                 "xiv", "xv", "xvi", "xvii", "xviii", "xix"),
                 "npnf110.xml": ("iii",), "npnf111.xml": ("vi", "vii"),
                 "npnf112.xml": ("iv", "v"),
-                "npnf204.xml": ("vii.ii", *npnf204.DIVS), "npnf207.xml": ("ii", "iii", "iv"),
+                "npnf204.xml": ("vii.ii", *npnf204.DIVS), "anf09.xml": ("xii.iv",),
+                "npnf207.xml": ("ii", "iii", "iv"),
                 "npnf208.xml": ("vii", "viii", "ix"),
                 "npnf210.xml": ("iv.i", "iv.ii", "iv.iii", "iv.iv", "iv.v", "iv.vi", "iv.vii",
                                 "iv.viii", "v"),
@@ -320,6 +329,12 @@ def thml_units(path: str, source_file: str | None = None) -> list[SourceUnit]:
         quotes.setdefault(q.first, []).append(q)
         quotes.setdefault(q.last, []).append(q)
     units: list[SourceUnit] = []
+    # A replacing work's "Chapter N.—Title" lines, which the build moves into the chapter
+    # label (`ingest.editorial.CHAPTER_TITLE_WORKS`): ANF IX's 1 Clement.
+    labelled_titles = [div for f, div in REPLACING_WORKS if f == source_file
+                       and f"church-fathers/{f}#{div}" in CHAPTER_TITLE_WORKS]
+    past_lead: set[str] = set()   # chapters that have shown a paragraph of real length
+    work_titles: dict[str, str] = {}   # the replacing work's own title, printed over ch. I
 
     def walk(el, div_id: str | None, region: str, in_div: bool) -> None:
         for child in el:
@@ -329,10 +344,15 @@ def thml_units(path: str, source_file: str | None = None) -> list[SourceUnit]:
                         or _leads_to_scope(child.get("id"), scope)):
                     continue
                 child_region = _thml_div_region(child.get("title") or "", region)
+                if child.get("id") in labelled_titles:
+                    work_titles[child.get("id")] = _norm_title(child.get("title") or "")
                 if child.get("id") in editorial:
                     child_region = "apparatus"
                 elif child.get("id") in excluded and child_region == "body":
                     child_region = "excluded"
+                elif (source_file, child.get("id")) in _REPLACED_WORKS \
+                        and child_region == "body":
+                    child_region = "withheld"     # another volume's text replaces it
                 walk(child, child.get("id") or div_id, child_region, True)
             elif in_div and not _in_scope(div_id, scope):
                 continue
@@ -354,6 +374,13 @@ def thml_units(path: str, source_file: str | None = None) -> list[SourceUnit]:
                         _paragraph_sha1(text) in removed or div_id in own_text) else region
                     if own == "body" and div_id in heading_divs:
                         own = "heading"           # a div's own heading lines (5.6b)
+                    elif own == "body" and div_id and div_id not in past_lead and any(
+                            div_id.startswith(w + ".") and (
+                                CHAPTER_TITLE_LINE.match(" ".join(text.split()))
+                                or _norm_title(text) == work_titles.get(w))
+                            for w in labelled_titles):
+                        # "Chapter V.—…", carried by the label, and the work's title
+                        own = "heading"
                     elif own == "body" and child.get("id") in paragraph_regions:
                         own = paragraph_regions[child.get("id")]
                     elif own == "body" and child.get("class") in class_regions:
@@ -367,6 +394,8 @@ def thml_units(path: str, source_file: str | None = None) -> list[SourceUnit]:
                         units.append(SourceUnit(source_file, q.anchor, text[a:b], "body"))
                         text = text[:a] + SEGMENT_BREAK + text[b:]
                     units.append(SourceUnit(source_file, div_id, text, own))
+                    if len(" ".join(text.split())) >= _LEAD_MAX_CHARS:
+                        past_lead.add(div_id)
                     # A note inside the paragraph is its own unit.
                     for note in child.iter("note"):
                         units.append(SourceUnit(source_file, div_id,

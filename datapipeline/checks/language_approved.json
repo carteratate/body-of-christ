@@ -600,6 +600,16 @@
   "sha1": "e2bd711c6ebd2ba0194b46fcd54bc4c136c68eb0"
  },
  {
+  "document_id": "182b14db-4789-52ba-8e1b-0ed0659ee095",
+  "anchor": "u16",
+  "collection": "medieval",
+  "title": "Letters of Catherine Benincasa",
+  "language": "it",
+  "words": 5,
+  "starts": "neri di landoccio dei pagliaresi",
+  "sha1": "91fdd149e11330e3f547aee4b386ee7ebd234363"
+ },
+ {
   "document_id": "1d826226-c98a-5fd0-8aff-14da0ab48f75",
   "anchor": "spe-salvi/2",
   "collection": "encyclicals",
