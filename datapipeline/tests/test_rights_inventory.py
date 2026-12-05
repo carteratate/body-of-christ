@@ -12,7 +12,7 @@ import rights_inventory as R
 ENTRIES = R.load()
 # md5 of the sorted document IDs of a master build, joined with commas: the 421 live
 # documents as of 0.2. A PR that changes the published document set updates it on purpose.
-LIVE_DOCUMENT_IDS_MD5 = "b566b4b728f6ab74719063357bebc2aa"   # 578: 5.6b's Letters of Catherine Benincasa with 5.6a's NPNF1-11 and NPNF1-12 (577)
+LIVE_DOCUMENT_IDS_MD5 = "922af696cbb1dd40c3a5e60c439c850c"   # 600: 5.6a adds NPNF2-04's twenty-two documents to 578 (Athanasius's twenty works, and Eusebius's letter and the Deposition, held as left out)
 
 
 def test_every_entry_has_required_fields_and_known_status():
