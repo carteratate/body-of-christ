@@ -746,9 +746,9 @@ def rights_rows(documents) -> list[dict]:
         planned = [r for r in rows if r["source_path"] == path and r["document_id"] is None]
         # A volume whose only row is a built work's (NPNF2-04: On the Incarnation's, 1.8d)
         # lends that row's shared facts to the others until they have rows of their own.
-        planned = planned or [{**r, "work": None, "document_id": None,
-                               **VOLUME_FACTS.get(path, {})}
-                              for r in rows if r["source_path"] == path][:1]
+        if not planned and path in VOLUME_FACTS:
+            planned = [{**r, "work": None, "document_id": None, **VOLUME_FACTS[path]}
+                       for r in rows if r["source_path"] == path][:1]
         key = (path, d.author) if any(r["author"] == d.author for r in planned) else (path,)
         volume = volumes.get(key) or next(
             r for r in planned if len(key) == 1 or r["author"] == d.author)

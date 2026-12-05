@@ -302,8 +302,10 @@ DATES = {
        for f in ("p12", "p20", "p28", "p37", "p43", "p49", "p55", "p62")},
     ("xiii.ii.ii.ii", "p6"): (None, "after 325"),
     **{("xiii.ii.ii.ii", f): _TYRE
-       for f in ("p27", "p33", "p41", "p44", "p52", "p56", "p59", "p65", "p70", "p82", "p91",
-                 "p98")},
+       for f in ("p27", "p33", "p41", "p44", "p52", "p56", "p59", "p65", "p70", "p82", "p98")},
+    # Hemerius's letter: its "Augusti and Cæsars" make 337 the earliest likely date
+    # (Robertson's note on it).
+    ("xiii.ii.ii.ii", "p91"): (337, "337 or later"),
     ("xiii.ii.ii.ii", "p108"): (337, "337"),
     # De Decretis
     **{("xiv.ii.vi", f): (None, "3rd century") for f in ("p4", "p10", "p13")},
