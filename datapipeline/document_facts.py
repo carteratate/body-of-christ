@@ -301,6 +301,10 @@ FATHERS_WORK_GENRES = {
 WORK_DATES = {
     ("summa", "XP"): (None, "compiled after 1274", "Decision log, Supplement date (4.4)"),
     ("summa", "vii"): (None, "compiled after 1274", "Decision log, Supplement date (4.4)"),
+    # 5.6b: Hildebert's letter among Bernard's, dated by its heading, so its card does not
+    # take Bernard's year.
+    ("medieval/theologians-bernard-letters", "xxxvii"): (
+        1130, "c. 1130", "Eales (1904), Letter XXXIV's heading: \"circa A.D. 1130\""),
 }
 
 
@@ -319,6 +323,9 @@ NPNF2 = "Nicene and Post-Nicene Fathers, Series II"
 # own value is not the one shown.
 TRANSLATION = {
     "church-fathers/apostolic fathers.xml": ANF,
+    # 1 Clement, complete: ANF I's translation, completed and revised by Keith (ANF IX).
+    "church-fathers/anf09.xml": ("A. Roberts and J. Donaldson, completed and revised by "
+                                 "John Keith (1896)"),
     "church-fathers/second-century.xml": ANF,
     "church-fathers/third-century.xml": ANF,
     "church-fathers/third-century-2.xml": ANF,

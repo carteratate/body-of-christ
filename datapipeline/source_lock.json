@@ -309,17 +309,6 @@
  },
  {
   "collection": "_incoming",
-  "path": "_incoming/theologians/bernard-letters.xml",
-  "sha256": "73309766c8c69f1805c6f35c3ad7bcadcb4af3dd83cad7104ad325e0c732d88d",
-  "bytes": 711583,
-  "url": "https://ccel.org/ccel/b/bernard/letters.xml",
-  "acquired": "2026-10-05",
-  "hashed_on": "2026-10-05",
-  "role": "vendored-unregistered",
-  "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
- },
- {
-  "collection": "_incoming",
   "path": "_incoming/theologians/bernarddeclirvau00bernuoft/bernarddeclirvau00bernuoft_djvu.txt",
   "sha256": "6988dd4525ee67b02930b7b9f672772ede3cd31dd638b9f4f7e7ba78d5f19a55",
   "bytes": 353791,
@@ -414,39 +403,6 @@
   "url": "https://archive.org/download/christology00pohluoft/christology00pohluoft_djvu.txt",
   "acquired": "2026-10-05",
   "hashed_on": "2026-10-05",
-  "role": "vendored-unregistered",
-  "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
- },
- {
-  "collection": "_incoming",
-  "path": "_incoming/theologians/completeworksofs02johnuoft/completeworksofs02johnuoft_djvu.txt",
-  "sha256": "4c97ebc59d643881ed0321727df5c598ab39aade342d6acf5271c637311fc045",
-  "bytes": 875181,
-  "url": "https://archive.org/download/completeworksofs02johnuoft/completeworksofs02johnuoft_djvu.txt",
-  "acquired": "2026-10-05",
-  "hashed_on": "2026-10-05",
-  "role": "vendored-unregistered",
-  "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
- },
- {
-  "collection": "_incoming",
-  "path": "_incoming/theologians/completeworksofs02johnuoft/completeworksofs02johnuoft_djvu.xml",
-  "sha256": "f04ca78b2d843d4aff68697974c651918928d2df15a9634f34983044572efa34",
-  "bytes": 12723038,
-  "url": "https://archive.org/download/completeworksofs02johnuoft/completeworksofs02johnuoft_djvu.xml",
-  "acquired": "2026-11-23",
-  "hashed_on": "2026-11-23",
-  "role": "vendored-unregistered",
-  "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
- },
- {
-  "collection": "_incoming",
-  "path": "_incoming/theologians/completeworksofs02johnuoft/completeworksofs02johnuoft_page_numbers.json",
-  "sha256": "f323c1ecdb3932f62261d8748f7bba850dd75dc436136d1c48397864f28d3cde",
-  "bytes": 86000,
-  "url": "https://archive.org/download/completeworksofs02johnuoft/completeworksofs02johnuoft_page_numbers.json",
-  "acquired": "2026-11-23",
-  "hashed_on": "2026-11-23",
   "role": "vendored-unregistered",
   "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
  },
@@ -676,17 +632,6 @@
   "sha256": "8f7043270bcf7d3c1adc19d698a77bf3de074e3882c86180b8451983113245bd",
   "bytes": 214851,
   "url": "https://www.gutenberg.org/cache/epub/35811/pg35811.txt",
-  "acquired": "2026-10-05",
-  "hashed_on": "2026-10-05",
-  "role": "vendored-unregistered",
-  "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
- },
- {
-  "collection": "_incoming",
-  "path": "_incoming/theologians/pg7403.txt",
-  "sha256": "d207bb39366ef31ebf1c08078ef048c5af45d0fce8a7c28aa499d9c169645a87",
-  "bytes": 636790,
-  "url": "https://www.gutenberg.org/cache/epub/7403/pg7403.txt",
   "acquired": "2026-10-05",
   "hashed_on": "2026-10-05",
   "role": "vendored-unregistered",
@@ -2867,6 +2812,16 @@
  },
  {
   "collection": "church-fathers",
+  "path": "church-fathers/anf09.xml",
+  "sha256": "6a3932956be998903672d451fc3a0901b5da8ebecce85273bb6513ae9d7df09f",
+  "bytes": 4647627,
+  "url": "https://ccel.org/ccel/s/schaff/anf09.xml",
+  "acquired": "2026-12-04",
+  "hashed_on": "2026-12-04",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "church-fathers",
   "path": "church-fathers/apostolic fathers.xml",
   "sha256": "8012ea0e35b497d2fbd783f9d4fd7b3a27d98c6dc66fd427b50d7312e6dd45af",
   "bytes": 4511814,
@@ -2908,8 +2863,8 @@
  {
   "collection": "church-fathers",
   "path": "church-fathers/manifest.json",
-  "sha256": "c84175def47baf0705e838c8de2bd1a75ca88718e733245e2e70992c5cb75e51",
-  "bytes": 5641,
+  "sha256": "79e86e24ce084526bf6a9e12b67ebb2274a538ebff0d3c0d872a0eb43eb8cfa9",
+  "bytes": 5915,
   "url": null,
   "acquired": "unknown-before-2026-11-13",
   "hashed_on": "2026-11-29",
@@ -6753,6 +6708,16 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/bernard-letters.xml",
+  "sha256": "73309766c8c69f1805c6f35c3ad7bcadcb4af3dd83cad7104ad325e0c732d88d",
+  "bytes": 711583,
+  "url": "https://ccel.org/ccel/b/bernard/letters.xml",
+  "acquired": "2026-10-05",
+  "hashed_on": "2026-10-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/chesterton-everlasting.xml",
   "sha256": "9b0bdba94c79ea94256263108719191702e530890e66eddfb4572c618e6ef440",
   "bytes": 603115,
@@ -6789,6 +6754,39 @@
   "sha256": "584448d72f12f7a258fa68a832f65940f6670ae1410383000c6ee642bb1e809c",
   "bytes": 87292,
   "url": "https://archive.org/download/completeworksofs01johnuoft/completeworksofs01johnuoft_page_numbers.json",
+  "acquired": "2026-11-23",
+  "hashed_on": "2026-11-23",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/completeworksofs02johnuoft/completeworksofs02johnuoft_djvu.txt",
+  "sha256": "4c97ebc59d643881ed0321727df5c598ab39aade342d6acf5271c637311fc045",
+  "bytes": 875181,
+  "url": "https://archive.org/download/completeworksofs02johnuoft/completeworksofs02johnuoft_djvu.txt",
+  "acquired": "2026-10-05",
+  "hashed_on": "2026-10-05",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/completeworksofs02johnuoft/completeworksofs02johnuoft_djvu.xml",
+  "sha256": "f04ca78b2d843d4aff68697974c651918928d2df15a9634f34983044572efa34",
+  "bytes": 12723038,
+  "url": "https://archive.org/download/completeworksofs02johnuoft/completeworksofs02johnuoft_djvu.xml",
+  "acquired": "2026-11-23",
+  "hashed_on": "2026-11-23",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/completeworksofs02johnuoft/completeworksofs02johnuoft_page_numbers.json",
+  "sha256": "f323c1ecdb3932f62261d8748f7bba850dd75dc436136d1c48397864f28d3cde",
+  "bytes": 86000,
+  "url": "https://archive.org/download/completeworksofs02johnuoft/completeworksofs02johnuoft_page_numbers.json",
   "acquired": "2026-11-23",
   "hashed_on": "2026-11-23",
   "role": "vendored-unregistered",
@@ -6960,6 +6958,16 @@
   "sha256": "fbc29076e6f7e291f940c8ce1ba272626847ccb99c7ea5ff83c272f0e0fb979f",
   "bytes": 132874,
   "url": "https://www.gutenberg.org/cache/epub/73661/pg73661.txt",
+  "acquired": "2026-10-05",
+  "hashed_on": "2026-10-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/pg7403.txt",
+  "sha256": "d207bb39366ef31ebf1c08078ef048c5af45d0fce8a7c28aa499d9c169645a87",
+  "bytes": 636790,
+  "url": "https://www.gutenberg.org/cache/epub/7403/pg7403.txt",
   "acquired": "2026-10-05",
   "hashed_on": "2026-10-05",
   "role": "adapter-input"

@@ -7,7 +7,7 @@
   "church-fathers": "worktree-bridge-cse_01MzvQViEs9wBfe6rarDy8XB 7e34df7",
   "councils": "feat/1.2b-trent-waterworth 656e43a",
   "encyclicals": "worktree-bridge-cse_01A8fdmje4m5ou3yKwMSugB5 aee69b1",
-  "medieval": "feat/5.6b-caussade-chesterton 288a4153",
+  "medieval": "feat/5.6b-bernard-letters 8d40f3c5",
   "papal-documents": "feat/203-papal-universal-law e5c9867",
   "summa": "feat/1.7-summa-adapter 74b5329",
   "church-law": "feat/203-papal-universal-law e5c9867",
@@ -744,9 +744,14 @@
    "covered_chars": 1220760,
    "pct": 100.0
   },
+  "church-fathers/anf09.xml": {
+   "body_chars": 71598,
+   "covered_chars": 71598,
+   "pct": 100.0
+  },
   "church-fathers/apostolic fathers.xml": {
-   "body_chars": 2131546,
-   "covered_chars": 2131546,
+   "body_chars": 2065866,
+   "covered_chars": 2065866,
    "pct": 100.0
   },
   "church-fathers/city-of-god.xml": {
@@ -1199,6 +1204,11 @@
    "covered_chars": 565148,
    "pct": 100.0
   },
+  "medieval/../theologians/bernard-letters.xml": {
+   "body_chars": 408643,
+   "covered_chars": 406776,
+   "pct": 99.54
+  },
   "medieval/../theologians/chesterton-everlasting.xml": {
    "body_chars": 583290,
    "covered_chars": 582721,
@@ -1287,6 +1297,11 @@
   "medieval/../theologians/pg73661.txt": {
    "body_chars": 87419,
    "covered_chars": 87419,
+   "pct": 100.0
+  },
+  "medieval/../theologians/pg7403.txt": {
+   "body_chars": 438139,
+   "covered_chars": 438139,
    "pct": 100.0
   },
   "medieval/../theologians/pg76305.txt": {
@@ -1862,9 +1877,9 @@
   },
   "125d6898-c285-5a8a-b89b-83b88964db1a": {
    "collection": "church-fathers",
-   "source_file": "apostolic fathers.xml",
-   "body_chars": 65762,
-   "covered_chars": 65762,
+   "source_file": "anf09.xml",
+   "body_chars": 71598,
+   "covered_chars": 71598,
    "pct": 100.0
   },
   "12a82ecc-e4bf-559a-9dba-8d8fbec56ac9": {
@@ -4407,6 +4422,20 @@
    "body_chars": 104547,
    "covered_chars": 94547,
    "pct": 90.43
+  },
+  "6412f343-1a26-5f12-8032-378571c66abf": {
+   "collection": "medieval",
+   "source_file": "../theologians/bernard-letters.xml",
+   "body_chars": 408643,
+   "covered_chars": 406776,
+   "pct": 99.54
+  },
+  "182b14db-4789-52ba-8e1b-0ed0659ee095": {
+   "collection": "medieval",
+   "source_file": "../theologians/pg7403.txt",
+   "body_chars": 438139,
+   "covered_chars": 438139,
+   "pct": 100.0
   }
  }
 }

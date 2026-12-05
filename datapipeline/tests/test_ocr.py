@@ -1220,3 +1220,21 @@ def test_a_page_too_short_to_measure_keeps_its_lines():
              _eline(150, ("Perfection,—", 1700, 1900))]
     kept, removed = strip_side_notes(Page(0, 2000, 3000, lines))
     assert kept == lines and removed == []
+
+
+def test_the_check_page_shows_a_stale_verdict_as_to_check_again(workdir, sources, monkeypatch):
+    from ocr.serve import render
+    from ocr.work import baseline_text
+    baseline = baseline_text(workdir.config.baseline, sources=sources)
+    monkeypatch.setattr("ocr.serve.evaluate", lambda w: evaluate(w, baseline))
+    ids = [e["id"] for e in start_check(workdir, seed=7)["sample"]]
+    record(workdir, ids[0], "matches", by="Carter")
+    record(workdir, ids[1], "matches", by="Carter")
+    passages = workdir.passages()
+    changed = next(p for p in passages if p.id == ids[1])
+    changed.fixed = changed.text + " A fix after the check."
+    workdir.save_passages(passages)
+    page = render([workdir])
+    assert page.count("<span class=done>Matches</span>") == 1
+    assert page.count("Check again (text changed)") == 1
+    assert page.index(f"{ids[1]}, ") < page.index("Check again (text changed)")
