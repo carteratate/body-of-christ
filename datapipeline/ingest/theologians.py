@@ -1888,7 +1888,9 @@ def _conversion_chapters(root):
 # prologue is the book div's own text. One chapter (Book I, IX) prints its title as a
 # paragraph in capitals, marked the same. Left out: the title page, the contents, Underhill's
 # introduction (`editorial_divs.json`), the Adornment's text in Latin before its English
-# (rule E) and the notes (rule G).
+# (rule E), the lines printed after a book's or a work's last paragraph ("The end of the
+# first book", "HERE ENDS THE BOOK OF THE ADORNMENT …") and the notes (rule G). Headings
+# printed between a chapter's paragraphs stay, level 2.
 _RUUSBROEC_WORKS = (("iv", "The Adornment of the Spiritual Marriage"),
                     ("v", "The Sparkling Stone"), ("vi", "The Book of Supreme Truth"))
 _RUUSBROEC_HEADS = ("h1", "h2", "h3")
@@ -1919,8 +1921,22 @@ def _ruusbroec_plan(book, div, work_key, work_label, lead=()):
     if title:
         label += ". " + _caps_title(title)
     own = tuple((h, 1, k == len(heads) - 1) for k, h in enumerate(heads))
+    # Headings printed between the chapter's paragraphs (Book II, LXIII's "The Gift of
+    # Fear" and the six after it) become paragraphs of their own, level 2; a line after the
+    # last paragraph closes a book or a work ("HERE ENDS …") and goes.
+    kids = list(div)
+    texts = [k for k, el in enumerate(kids) if el.tag == "p" and _text(el)]
+    inner = []
+    for k, el in enumerate(kids):
+        if el.tag in _RUUSBROEC_HEADS and _text(el) and texts and texts[0] < k < texts[-1]:
+            para = Element("p", {"id": el.get("id"), "class": _HEAD_CLASS})
+            para.text = _text(el)
+            div.remove(el)
+            div.insert(k, para)
+            inner.append((el.get("id"), 2, False))
     return (book, div, ChapterPlan(label=_clip(label), lead=tuple(lead) + own,
-                                   work_key=work_key, work_label=work_label))
+                                   headings=tuple(inner), work_key=work_key,
+                                   work_label=work_label))
 
 
 def _ruusbroec_chapters(root):
@@ -2470,7 +2486,7 @@ WORKS: tuple[ThmlWork, ...] = (
              title="The Adornment of the Spiritual Marriage, The Sparkling Stone, The Book of "
                    "Supreme Truth", author="John of Ruusbroec", year=1381,
              translation="C. A. Wynschenk Dom (1916)", chapters=_ruusbroec_chapters,
-             genre="treatise"),
+             genre="treatise", title_classes=frozenset({_HEAD_CLASS})),
     ThmlWork(file="pg72411.txt", url="https://www.gutenberg.org/cache/epub/72411/pg72411.txt",
              title="The Glories of Mary", author="Alphonsus Liguori", year=1750,
              translation=ANONYMOUS_1852, chapters=_glories_chapters, genre="treatise",

@@ -1470,3 +1470,10 @@ def test_ruusbroec_is_three_works_with_the_adornments_books():
     assert "Ecce sponsus" not in text and text.find("Behold, the Bridegroom cometh") > 0
     assert "Showing WHAT" not in text
     assert sum(p.metadata.get("editor_note_count", 0) for p in doc.passages) == 51
+    # The headings printed between Book II, LXIII's paragraphs stay, level 2; the lines
+    # closing a book or a work go.
+    inner = [doc_p.content[m["at"]:m["end"]] for doc_p in doc.passages
+             if doc_p.chapter_key == "iv.ii.lxiv" for m in doc_p.metadata.get("headings") or []
+             if m.get("level") == 2]
+    assert inner[0] == "The Gift of Fear" and inner[-1] == "The Gift of Wisdom" and len(inner) == 7
+    assert "HERE ENDS" not in text and "end of the first book" not in text.lower()
