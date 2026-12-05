@@ -539,6 +539,12 @@ Webb translated from Gerberon's edition as Migne reprints it (PL 158; his introd
 
 **Rule A.** The Holy Office examined her writings and found in them doctrine enough to prove her sanctity (Catholic Encyclopedia); she was beatified in 1675 and canonised in 1737. D'Alpa (p. 65) reports the works in the Spanish (1575, 1583–84) and Portuguese (1581) Indexes, never the Roman; the Holy Office's approval supersedes them. Nothing applies.
 
+## Addendum (5.6b, 4 Dec 2026): John Tauler, The Inner Way (Hutton, 1901)
+
+**Rule H.** Hutton's contents marks where each of his thirty-six sermons was first printed: Leipzig, 1498, the first edition, printed from Strasbourg manuscripts said to be contemporary with Tauler; Basle, 1521; or Cologne, 1543, whose editor, Peter Canisius (Noviomagus), added sermons found chiefly at St Gertrude's in Cologne (archive.org, innerwaybeingthi00tauluoft, contents; Hutton's introduction, "The Versions of Tauler's Sermons"). Modern scholarship (Vetter's edition, 1910, from the manuscripts) accepts the 1498 sermons as Tauler's: II, III, X, XI, XIV, XVI to XXV, XXXV, XXXVI, and the three Instructions on confession (Vetter 58 to 60). Of the others, Sermon V is Meister Eckhart's (DW Pr. 4), VII contains an Eckhart fragment, IX and XIII are Cologne additions of uncertain authorship, and I, IV, VI, VIII, XII, XV and XXVI to XXXIV, first printed at Basle, are pseudo-Tauler. Only the 1498 sermons and the Instructions are built (Carter, 4 Dec 2026).
+
+**Rule A.** Tauler was a Dominican, never censured; the Holy Office's decree of 5 Feb 1688 concerns an Italian novena citing him, not his work (see the hit above). Nothing applies to the sermons built. Eckhart, whose propositions John XXII condemned (In agro dominico, 1329), is not built.
+
 ## Files
 
 - `datapipeline/registry/rule_a_R1.json`: 216 entries, as described above, and 16 more for Cyprian's correspondents since 3.1 (232).

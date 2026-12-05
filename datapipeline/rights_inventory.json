@@ -11955,6 +11955,24 @@
   "planned_for": null
  },
  {
+  "work": "The Inner Way",
+  "author": "John Tauler",
+  "collection": "medieval",
+  "source_path": "theologians/tauler-inner_way.xml",
+  "document_id": "269594b9-b927-5d51-ae74-2d7e27f835c0",
+  "edition": "London: Methuen, first published May 1901, 2nd ed. November 1909",
+  "translator": "Arthur Wollaston Hutton",
+  "first_published": 1901,
+  "source_url": "https://ccel.org/ccel/t/tauler/inner_way.xml",
+  "status": "pd-us-pre-1931",
+  "rights_holder": null,
+  "renewal_search": null,
+  "credit_line": "Sourced via CCEL.org",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null
+ },
+ {
   "work": "The Interior Castle",
   "author": "Teresa of Avila",
   "collection": "medieval",
@@ -17101,24 +17119,6 @@
   "checked_by": null,
   "checked_on": null,
   "planned_for": "5.6c"
- },
- {
-  "work": "The Inner Way",
-  "author": "John Tauler",
-  "collection": "theologians",
-  "source_path": "theologians/tauler-inner_way.xml",
-  "document_id": null,
-  "edition": "London: Methuen, first published May 1901, 2nd ed. November 1909",
-  "translator": "Arthur Wollaston Hutton",
-  "first_published": 1901,
-  "source_url": "https://ccel.org/ccel/t/tauler/inner_way.xml",
-  "status": "pd-us-pre-1931",
-  "rights_holder": null,
-  "renewal_search": null,
-  "credit_line": "Sourced via CCEL.org",
-  "checked_by": null,
-  "checked_on": null,
-  "planned_for": "5.6b"
  },
  {
   "work": "The Art of Dying Well",

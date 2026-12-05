@@ -48839,6 +48839,48 @@
   "card_translator": "Anonymous translation (Burns Oates & Washbourne, about 1910)"
  },
  {
+  "work_id": "medieval/theologians-tauler-inner-way",
+  "document_id": "269594b9-b927-5d51-ae74-2d7e27f835c0",
+  "collection": "medieval",
+  "source_key": "theologians/tauler-inner_way.xml",
+  "title": "The Inner Way",
+  "author": "John Tauler",
+  "frozen_on": "2026-12-04",
+  "status": "active",
+  "supersedes": [],
+  "rule_a": {
+   "applies": false,
+   "communion_start": null,
+   "communion_end": null,
+   "work_date": null,
+   "chronology_source": null,
+   "church_acts": [],
+   "decision": null,
+   "decision_basis": null
+  },
+  "attribution": {
+   "credited_as": null,
+   "certainty": null,
+   "clavis": null,
+   "basis": null,
+   "editorial_judgments": []
+  },
+  "works": [],
+  "genre": "sermon",
+  "form": null,
+  "issuer": null,
+  "issuer_label": null,
+  "year": 1361,
+  "date_display": null,
+  "translation": "Arthur Wollaston Hutton (1901)",
+  "source_credit": "Sourced via CCEL.org",
+  "attribution_note": null,
+  "notes": "Only the volume's sermons first printed at Leipzig in 1498, with its three Instructions; its other sermons, first printed in 1521 and 1543, are of doubtful or other authorship and are left out.",
+  "superseded_by": null,
+  "superseded_note": null,
+  "card_translator": "Translated by Arthur Wollaston Hutton (1901)"
+ },
+ {
   "work_id": "medieval/theologians-teresa-castle2",
   "document_id": "4451945f-fec4-5ab0-8d9e-5da62287ed24",
   "collection": "medieval",

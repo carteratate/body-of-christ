@@ -274,6 +274,13 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
                  "and a disciple; the Treatise on Purgatory gathers her own teaching as they "
                  "recorded it; the Spiritual Dialogue was written in the 1540s by another "
                  "hand."),),
+    # 5.6b's Inner Way (`ingest.theologians.TAULER_NOTE`).
+    "Only the volume's sermons first printed at Leipzig in 1498, with its three "
+    "Instructions; its other sermons, first printed in 1521 and 1543, are of doubtful or "
+    "other authorship and are left out.": (
+        overview("Only the volume's sermons first printed at Leipzig in 1498, with its three "
+                 "Instructions; its other sermons, first printed in 1521 and 1543, are of "
+                 "doubtful or other authorship and are left out."),),
     # 5.6b's Abandonment (`ingest.theologians.ABANDONMENT_NOTE`).
     "In Henri Ramière's revised edition, which arranged the treatise into books and "
     "chapters and gave them their titles.": (
