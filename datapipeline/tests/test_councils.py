@@ -1383,5 +1383,5 @@ def test_the_closing_brief_is_paul_vis_with_its_title_and_signature():
     assert brief.author == "Pope Paul VI"
     assert brief.title == "In Spiritu Sancto (closing of the council)"
     assert brief.metadata["council"] == "Second Vatican Council"
-    assert brief.passages[0].anchor.startswith("vat2-in-spiritu-sancto-closing-of-the-council/")
+    assert brief.passages[0].anchor.startswith("in-spiritu-sancto-closing-of-the-council/")
     assert brief.passages[-1].content.endswith("PAUL VI")

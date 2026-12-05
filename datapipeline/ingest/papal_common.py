@@ -1001,20 +1001,22 @@ def document_from_tokens(entry: dict, collection: str, toks: list[Token], *,
                          passage_metadata: dict | None = None,
                          callers: bool = True,
                          heading_levels: dict[str, int] | None = None,
-                         exact_title: bool = False) -> Document:
+                         exact_title: bool = False, source_key: str | None = None,
+                         id_parts: tuple | None = None) -> Document:
     """A document from its tokens, by the rules every papal source shares. A document
     built from another edition than its manifest's page (1.3d's printings) names that
     edition's `url`, the `text_replaced` every passage declares, its `translation`, and any
     further document and passage metadata (a scanned printing's label, 1.2f), and
     `callers=False`, since its text holds no site note callers (`_clean`). A document in
     `_MARKED_HEADINGS` marks the headings each unit opens with (#445): a chapter's level
-    1, any other level 2, or the level `heading_levels` gives its text."""
+    1, any other level 2, or the level `heading_levels` gives its text. A page another
+    adapter owns names its own `source_key` and the `id_parts` its new ID derives from."""
     slug, author = entry["slug"], entry["author"]
     url = url or entry["url"]
     title = entry["title"] if exact_title else _disambiguate_title(entry["title"], slug,
                                                                      entry["year"])
-    source_key = f"{collection}/{slug}"
-    did = resolve_document_id(collection, source_key, (collection, slug))
+    source_key = source_key or f"{collection}/{slug}"
+    did = resolve_document_id(collection, source_key, id_parts or (collection, slug))
     has_sec = any(t.kind == "section" for t in toks)
     meta = {"pope": author, "url": url, "source_url": url, **(passage_metadata or {})}
     units: list[_Unit] = []

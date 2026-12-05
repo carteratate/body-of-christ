@@ -317,12 +317,15 @@ def build_papal_page(entry: dict, soup: BeautifulSoup) -> Document:
     the council's metadata (papal coverage plan, phase 1)."""
     from ingest import papal_common
 
-    slug = os.path.splitext(entry["file"])[0]
+    # Its ID and anchors as the council's own pages take theirs (`build_vatican2`).
+    slug = slugify(entry["document"])
     page = {"slug": slug, "author": entry["author"], "title": entry["document"],
             "year": entry["year"], "url": entry["url"], "file": entry["file"],
             "genre": "apostolic-letter"}
     return papal_common.document_from_tokens(
         page, "councils", papal_common.tokens(soup, slug), exact_title=True,
+        source_key=_source_key(entry),
+        id_parts=("councils", "Second Vatican Council", entry["document"]),
         metadata={"council": "Second Vatican Council",
                   "document_type": entry.get("document_type"), "year": entry["year"]})
 
