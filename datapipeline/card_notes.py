@@ -334,6 +334,22 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
                                   "the other letters belong to."),),
     "A later addition to Basil's letter to Ambrose.": (
         caution("authorship", "A later addition to Basil's letter to Ambrose."),),
+    # 5.6a part 2: NPNF2-13 (Ephrem, Aphrahat).
+    "Authorship disputed: Beck, their editor, holds only a few of these hymns to be "
+    "Ephrem's; Brock calls them probably not his, but early.": (caution(
+        "authorship", "Beck, who edited these hymns, holds only a few to be genuine; Brock "
+                      "calls them probably not genuine, but early."),),
+    "Not by Ephrem: dialogue poems later attributed to him.": (caution(
+        "authorship", "Later dialogue poems, not among the genuine works."),),
+    "Authorship unsettled: no modern study decides whether it is Ephrem's, and it is "
+    "missing from the lists of his genuine works.": (caution(
+        "authorship", "Authorship unsettled: no modern study decides it, and it is missing "
+                      "from the lists of the genuine works."),),
+    "Beck holds only its core to be Ephrem's, the rest a later expansion.": (caution(
+        "authorship", "Beck holds only its core to be genuine, the rest a later "
+                      "expansion."),),
+    "The letter of the friend whose questions the Demonstrations answer.": (
+        record("The letter of the friend whose questions the Demonstrations answer"),),
     "Not by Basil. The Second Council of Nicaea (787) quoted it as his.": (
         caution("authority", "The Second Council of Nicaea (787) quoted it as Basil's."),),
     # 3.2's fragment collections: how the text survives, on the record line.
@@ -455,6 +471,15 @@ PASSAGE_TRANSLATORS = {
                    "ix.cxxxvii", "ix.cxxxix", "ix.cciv", "ix.cciv/from-p7", "ix.ccv",
                    "ix.ccv/from-p14", "ix.ccv/from-p23", "ix.ccv/from-p26",
                    "ix.ccv/from-p27")}
+# NPNF2-13's Hymns on the Nativity XIV to XIX are Johnston's, not Morris's (Gwynn's preface).
+PASSAGE_TRANSLATORS.update({
+    ("c5338383-9ef9-59a0-bdaf-13f15e4b71d3", anchor):
+        "Translated by A. Edward Johnston, revised by John Gwynn (1898)"
+    for anchor in ("iii.v.xv", "iii.v.xv/from-p16", "iii.v.xv/from-p27", "iii.v.xvi",
+                   "iii.v.xvi/from-p35", "iii.v.xvi/from-p67", "iii.v.xvii",
+                   "iii.v.xvii/from-p23", "iii.v.xviii", "iii.v.xviii/from-p23",
+                   "iii.v.xviii/from-p40", "iii.v.xix", "iii.v.xix/from-p14", "iii.v.xx",
+                   "iii.v.xx/from-p13")})
 
 
 # --------------------------------------------------------------------------- translator

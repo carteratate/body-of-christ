@@ -452,6 +452,47 @@ WORKS[("church-fathers/dionysius-works/i.iv", "i.iv.xi")] = {
                         "other letters belong to.",
     "basis": f"Catholic Encyclopedia (1909), Dionysius the Pseudo-Areopagite; {R1_DIONYSIUS}"}
 
+# NPNF2-13 (5.6a part 2): Ephrem and Aphrahat. Gwynn's edition doubts none of them; the
+# labels follow Brock and Beck (R1, 5.6a addendum; Carter, 5 Dec 2026).
+R1_EPHREM = f"{R1}, 5.6a addendum (Ephrem and Aphrahat, NPNF2-13)"
+_GEDSH = "S. P. Brock, \"Ephrem\", Gorgias Encyclopedic Dictionary of the Syriac Heritage (2011)"
+_GUIDE = "S. P. Brock, St. Ephrem: A Brief Guide to the Main Editions and Translations (2012)"
+for _div in ("iii.iv", "iii.v", "iii.vii"):
+    DOCUMENTS[f"church-fathers/npnf213/{_div}"] = {
+        "certainty": "genuine", "basis": f"{_GEDSH}; {R1_EPHREM}"}
+DOCUMENTS["church-fathers/npnf213/iii.viii"] = {
+    "certainty": "genuine", "basis": f"{_GEDSH}; {R1_EPHREM}"}
+DOCUMENTS["church-fathers/npnf213/iii.ix"] = {
+    "certainty": "genuine", "basis": f"S. P. Brock, \"Aphrahat\", Gorgias Encyclopedic "
+                                     f"Dictionary of the Syriac Heritage (2011); {R1_EPHREM}"}
+WORKS.update({
+    ("church-fathers/npnf213/iii.vi", "iii.vi.ii"): {
+        "author": "Ephrem the Syrian", "certainty": "disputed",
+        "attribution_note": "Authorship disputed: Beck, their editor, holds only a few of "
+                            "these hymns to be Ephrem's; Brock calls them probably not his, "
+                            "but early.",
+        "basis": f"{_GUIDE}; {_GEDSH}; {R1_EPHREM}"},
+    ("church-fathers/npnf213/iii.vi", "iii.vi.xiv"): {
+        "author": "Pseudo-Ephrem", "certainty": "pseudonymous",
+        "attribution_note": "Not by Ephrem: dialogue poems later attributed to him.",
+        "basis": f"{_GUIDE} (Soghyatha 4 to 6); {R1_EPHREM}"},
+    ("church-fathers/npnf213/iii.viii", "iii.viii.iii"): {
+        "author": "Ephrem the Syrian", "certainty": "disputed",
+        "attribution_note": "Authorship unsettled: no modern study decides whether it is "
+                            "Ephrem's, and it is missing from the lists of his genuine works.",
+        "basis": f"{_GUIDE}; {_GEDSH}; {R1_EPHREM}"},
+    ("church-fathers/npnf213/iii.viii", "iii.viii.iv"): {
+        "author": "Ephrem the Syrian", "certainty": "disputed",
+        "attribution_note": "Beck holds only its core to be Ephrem's, the rest a later "
+                            "expansion.",
+        "basis": f"{_GEDSH}; {_GUIDE}; {R1_EPHREM}"},
+    ("church-fathers/npnf213/iii.ix", "iii.ix.ii"): {
+        "author": "Anonymous", "certainty": "anonymous",
+        "attribution_note": "The letter of the friend whose questions the Demonstrations "
+                            "answer.",
+        "basis": f"Gwynn, NPNF2-13, Introductory Dissertation; {R1_EPHREM}"},
+})
+
 # The Creed of Nicaea Letter 125 quotes in Greek is cut under rule E
 # (`ingest.church_fathers.NOT_ENGLISH`).
 _CREED_NOTE = ("The Creed of Nicaea, which this letter quotes in full, is omitted: the "

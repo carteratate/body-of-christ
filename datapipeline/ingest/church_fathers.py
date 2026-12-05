@@ -203,6 +203,25 @@ NPNF_WORKS = {
     "npnf213.xml": (
         NpnfWork("ii", "Gregory the Great", "Register of Letters, Books IX to XIV",
                  skip=_NPNF213_SKIP, letters=True, style="register"),
+        # 5.6a part 2: Ephrem and Aphrahat (Gwynn, 1898). Each part's title page is the
+        # editor's; so are the two Nisibene "hymns" whose only text is his bracketed note
+        # on the hymns the manuscript lacks (iii.iv.ix, iii.iv.xxiii).
+        NpnfWork("iii.iv", "Ephrem the Syrian", "The Nisibene Hymns",
+                 skip=frozenset({"iii.iv.i", "iii.iv.ix", "iii.iv.xxiii"}), style="ephrem"),
+        NpnfWork("iii.v", "Ephrem the Syrian", "Hymns on the Nativity",
+                 skip=frozenset({"iii.v.i"}), style="ephrem"),
+        # Hymns I to XII are disputed and XIII to XV not Ephrem's (Carter, 5 Dec 2026):
+        # each set a work of its own.
+        NpnfWork("iii.vi", "Ephrem the Syrian", "Hymns for the Feast of the Epiphany",
+                 skip=frozenset({"iii.vi.i"}), style="ephrem",
+                 groups=(("iii.vi.ii", ("iii.vi.ii", "Hymns I to XII")),
+                         ("iii.vi.xiv", ("iii.vi.xiv", "Hymns XIII to XV")))),
+        NpnfWork("iii.vii", "Ephrem the Syrian", "The Pearl: Seven Hymns on the Faith",
+                 skip=frozenset({"iii.vii.i"}), style="ephrem"),
+        NpnfWork("iii.viii", "Ephrem the Syrian", "Three Homilies",
+                 skip=frozenset({"iii.viii.i"}), style="ephrem", works=True),
+        NpnfWork("iii.ix", "Aphrahat", "Select Demonstrations",
+                 skip=frozenset({"iii.ix.i"}), style="ephrem", works=True),
     ),
     # Parker's Dionysius (1897, 1899): the four treatises and the letters. Parker's
     # prefaces stand in the work divs themselves, outside any chapter; his note on Divine
@@ -324,7 +343,13 @@ _PART_HEADINGS = {"iii.v.ii.xxii-p8": 2}
 # Letters in a collection that another writer sent, by (file, letter div): the sender,
 # from the letter's title line, as 1.8c credits Cyprian's correspondents ("Antipater to
 # Basil."). 3.2's labels (`attributions`) add the rest.
+# A group whose works are another writer's: NPNF2-13's Epiphany hymns XIII to XV, dialogue
+# poems none give Ephrem (Brock, Brief Guide; Carter, 5 Dec 2026).
+_GROUP_AUTHORS = {"iii.vi.xiv": "Pseudo-Ephrem"}
+
 _NPNF_SENDERS = {
+    # NPNF2-13: the inquirer's letter Aphrahat's Demonstrations answer.
+    ("npnf213.xml", "iii.ix.ii"): "Anonymous",
     ("npnf208.xml", "ix.clxxxviii"): "Antipater",
     # NPNF1-09: Innocent I's two letters in the correspondence with Chrysostom.
     ("npnf109.xml", "xviii.v"): "Innocent I", ("npnf109.xml", "xviii.vi"): "Innocent I",
@@ -1497,7 +1522,39 @@ def _homily_head(filename, elem, parent_map=None) -> _Head:
     return _Head(number, reference, lines, epigraphs=readings)
 
 
-_HEADS = {"basil": _basil_head, "lectures": _lecture_head, "orations": _oration_head,
+# NPNF2-13 (Ephrem, Aphrahat): over each hymn, homily or Demonstration the part's running
+# title, a rule line, the number line and the title line (the label says them, from the
+# div's title and number). Two parenthetical lines are Gwynn's cross-references to
+# another hymn, which go (rule G).
+_EPHREM_LINE_CLASSES = frozenset({"c8", "c16", "c21", "c30", "c37", "c52", "c53", "c54",
+                                  "Centered"})
+_EPHREM_NOTES = frozenset({"iii.v.xiv-p2", "iii.vi.iii-p2"})
+_EPHREM_HYMN = re.compile(r"^Hymn ([IVXLC]+)\.?\s*(.*)$")
+
+
+def _ephrem_head(filename, elem, parent_map=None) -> _Head:
+    blocks = [b for b in direct_blocks(elem) if _text(b)]
+    notes = [b for b in blocks if b.get("id") in _EPHREM_NOTES]
+    lines = [b for b in blocks if b.get("class") in _EPHREM_LINE_CLASSES and b not in notes]
+    title = _attr_title(elem)
+    m = _EPHREM_HYMN.match(title)
+    if m:
+        # Its title, when the div's title lacks it, from the title line under the number
+        # (Epiphany XIV's "Hymn concerning our Lord and John.").
+        own = [_text(b).strip("() .") for b in lines if b.get("class") in ("c30", "c52")]
+        return _Head(f"Hymn {m.group(1)}", m.group(2).rstrip(" .") or (own[0] if own else ""),
+                     lines, notes=notes)
+    if elem.get("type") == "Demonstration":
+        # Its number from the line over it ("Demonstration VI.—Of Monks."): the div of
+        # Demonstration VI carries none.
+        number = next(m.group(1) for b in lines
+                      if (m := re.match(r"Demonstration ([IVXLC]+)\.", _text(b))))
+        return _Head(f"Demonstration {number}", title, lines, notes=notes)
+    # A homily, or the inquirer's letter: its title is its name.
+    return _Head(title, "", lines, notes=notes)
+
+
+_HEADS = {"ephrem": _ephrem_head, "basil": _basil_head, "lectures": _lecture_head, "orations": _oration_head,
           "letters207": _letter207_head, "ambrose": _ambrose_head, "leo": _leo_head,
           "pastoral": _pastoral_head, "register": _register_head,
           "chrysostom": _chrysostom_head, "dionysius": _dionysius_head,
@@ -1542,10 +1599,12 @@ def _npnf_document(filename, w: NpnfWork, work, parent_map):
         if elem.get("id") in groups:
             group = groups[elem.get("id")]
             works.append(Work(work_key=group[0], ordinal=len(works) + 1, title=group[1],
-                              author=w.author))
+                              author=_GROUP_AUTHORS.get(group[0], w.author)))
         if w.works:
             works.append(Work(work_key=elem.get("id"), ordinal=len(works) + 1,
-                              title=head.number, author=w.author))
+                              title=head.number,
+                              author=_NPNF_SENDERS.get((filename, elem.get("id")),
+                                                       w.author)))
             # A piece with no title of its own (the Homilies on the Statues) is labelled
             # by its number alone.
             chapters.append((None, elem, ChapterPlan(

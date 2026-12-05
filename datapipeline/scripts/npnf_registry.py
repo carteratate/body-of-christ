@@ -62,7 +62,9 @@ ITEM = "5.6a"
 # NPNF1-11's, stacked on NPNF1-10's, from rm-14601 to rm-14899; NPNF1-12's, stacked on
 # NPNF1-11's, from rm-14901 to rm-15199; NPNF1-13's, stacked on NPNF1-12's, from rm-15201
 # to rm-15499; NPNF1-14's, stacked on NPNF1-13's, from rm-15501 to rm-15800.
-IDS = ((15501, 15800),)
+# 5.6a part 2's NPNF2-13 (Ephrem, Aphrahat): rm-17401 to rm-17499 (Carter's part 2
+# block, rm-17001 to rm-17999).
+IDS = ((17401, 17499),)
 COLLECTION = "church-fathers"
 NOTE_RULE = "common._p_text_without_notes"
 NOTE_DETAIL = ("Translator and editor footnotes (ThML <note>) printed inline in the passages; "
@@ -175,6 +177,7 @@ _DOCTOR_RULE_A = {"applies": True, "communion_start": None, "communion_end": Non
 _DOCTOR_212 = ("{} is a Doctor of the Church: limit 2 passes his works whatever their date "
                f"({R1_LEO_GREGORY})")
 R1_DIONYSIUS = R1_ADDENDUM.replace("(Basil)", "(Pseudo-Dionysius)")
+R1_EPHREM = R1_ADDENDUM.replace("(Basil)", "(Ephrem and Aphrahat, NPNF2-13)")
 # An unknown author, presumed in communion (Decision log "Unknown authors"), whose corpus
 # is a received work (rule D, as 5.6a's spec records).
 _DIONYSIUS_RULE_A = {"applies": False, "communion_start": None, "communion_end": None,
@@ -231,6 +234,24 @@ RULE_A = {
     **{key: {**_DOCTOR_RULE_A, "decision_basis": _DOCTOR_212.format("Gregory the Great") + "."}
        for key in ("church-fathers/npnf212/iii.iv", "church-fathers/npnf212/iii.v",
                    "church-fathers/npnf213/ii")},
+    # NPNF2-13 (5.6a part 2): Ephrem a Doctor (Benedict XV, Principi Apostolorum Petro,
+    # 1920); Aphrahat wrote in 337 and 344, in the Persian Church before it separated
+    # (424, 486), and no council or pope names him.
+    **{f"church-fathers/npnf213/{div}": {
+        **_DOCTOR_RULE_A,
+        "decision_basis": "Ephrem the Syrian is a Doctor of the Church (Benedict XV, Principi "
+                          "Apostolorum Petro, 1920): limit 2 passes his works whatever their "
+                          f"date ({R1_EPHREM})."}
+       for div in ("iii.iv", "iii.v", "iii.vi", "iii.vii", "iii.viii")},
+    "church-fathers/npnf213/iii.ix": {
+        "applies": True, "communion_start": None, "communion_end": None,
+        "work_date": "0337-01-01", "chronology_source": "GEDSH, Aphrahat (Brock)",
+        "church_acts": [], "decision": "include",
+        "decision_basis": "Aphrahat wrote the Demonstrations in 337 and 344, in the Persian "
+                          "Church, then in communion (it separated in 424 and 486); no "
+                          "council or pope names him, so he is presumed in "
+                          f"communion. The inquirer's letter is by an unknown writer, "
+                          f"presumed in communion ({R1_EPHREM})."},
     **{f"church-fathers/dionysius-works/{div}": _DIONYSIUS_RULE_A for div in ("i.ii", "i.iii", "i.iv", "iii.ii", "iii.iii")},
     "church-fathers/npnf207/ii": {
         "applies": True, "communion_start": None, "communion_end": None,
@@ -601,7 +622,16 @@ TRANSLATORS = {"npnf110.xml#iii": "George Prevost; revised by M. B. Riddle",
                "npnf113.xml#v.v": "James Tweed; edited by Philip Schaff",
                "npnf113.xml#v.vi": "James Tweed; edited by Philip Schaff",
                "npnf114.xml#iv": "G. T. Stupart; edited by Philip Schaff",
-               "npnf114.xml#v": "T. Keble; revised by Frederic Gardiner"}
+               "npnf114.xml#v": "T. Keble; revised by Frederic Gardiner",
+               "npnf213.xml#iii.iv": "J. T. Sarsfield Stopford; revised by John Gwynn",
+               "npnf213.xml#iii.v": "J. B. Morris (Hymns I to XIII, from his 1847 version) "
+                                    "and A. Edward Johnston (XIV to XIX); revised by John "
+                                    "Gwynn",
+               "npnf213.xml#iii.vi": "A. Edward Johnston; revised by John Gwynn",
+               "npnf213.xml#iii.vii": "J. B. Morris (from his 1847 version); revised by John "
+                                      "Gwynn",
+               "npnf213.xml#iii.viii": "A. Edward Johnston; revised by John Gwynn",
+               "npnf213.xml#iii.ix": "A. Edward Johnston; revised by John Gwynn"}
 # Works first published after the volume row's year: Parker's part 2, the Hierarchies (1899).
 FIRST_PUBLISHED = {"dionysius-works.xml#iii.ii": 1899, "dionysius-works.xml#iii.iii": 1899}
 

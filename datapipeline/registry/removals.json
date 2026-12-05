@@ -10273,6 +10273,44 @@
   "added_on": "2026-11-10"
  },
  {
+  "id": "rm-17403",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "3064aefc-700f-57e9-b9d4-7874d6a03f6f",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 50
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-17409",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "3064aefc-700f-57e9-b9d4-7874d6a03f6f",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 5
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
   "id": "rm-0029",
   "scope": "class",
   "collection": "church-fathers",
@@ -13011,6 +13049,44 @@
   "added_on": "2026-11-10"
  },
  {
+  "id": "rm-17404",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "4d59ae69-231d-55a2-ae9c-2495cf56b102",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 10
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-17412",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "4d59ae69-231d-55a2-ae9c-2495cf56b102",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 38
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
   "id": "rm-5025",
   "scope": "document",
   "anchor": null,
@@ -15621,6 +15697,44 @@
   "judgment": null,
   "added_by": "5.6a",
   "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-17405",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "5946d812-ebb4-53fe-81ec-e02e0cfd85a6",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 12
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-17414",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "5946d812-ebb4-53fe-81ec-e02e0cfd85a6",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 570
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
  },
  {
   "id": "rm-5016",
@@ -28000,6 +28114,63 @@
   "added_on": "2026-11-12"
  },
  {
+  "id": "rm-17406",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "9bb003cc-5fcf-5dc7-a9b8-b9b207c72adf",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 19
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-17411",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "9bb003cc-5fcf-5dc7-a9b8-b9b207c72adf",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 10
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-17402",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "9bb003cc-5fcf-5dc7-a9b8-b9b207c72adf",
+  "anchor": "iii.vi.iii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "d8f8b827696712052d3bdb2048feaeb5996dd822",
+   "excerpt": "(Nearly identical with Hymn XIII. On the Nativity.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
   "id": "rm-5015",
   "scope": "document",
   "anchor": null,
@@ -33761,6 +33932,44 @@
   "judgment": null,
   "added_by": "1.8b",
   "added_on": "2026-11-12"
+ },
+ {
+  "id": "rm-17407",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "b417fde4-b117-5de6-9100-b77f0861142d",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 5
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-17413",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "b417fde4-b117-5de6-9100-b77f0861142d",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 90
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
  },
  {
   "id": "rm-13641",
@@ -41327,6 +41536,63 @@
   "judgment": null,
   "added_by": "1.8a",
   "added_on": "2026-11-10"
+ },
+ {
+  "id": "rm-17408",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "c5338383-9ef9-59a0-bdaf-13f15e4b71d3",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 22
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-17410",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "c5338383-9ef9-59a0-bdaf-13f15e4b71d3",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 154
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-17401",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "c5338383-9ef9-59a0-bdaf-13f15e4b71d3",
+  "anchor": "iii.v.xiv",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "6386fb200c034c30b4a44b058864f0944ecd7d37",
+   "excerpt": "(Compare Hymn II. For the Epiphany.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
  },
  {
   "id": "rm-0093",

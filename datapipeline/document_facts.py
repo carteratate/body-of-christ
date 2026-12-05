@@ -108,6 +108,10 @@ COMBINED_CREDITS = {
 # `date_display` what readers see. By works.json work_id: (year, date_display, where).
 _CF = "church-fathers/"
 FATHERS_DATES = {
+    # NPNF2-13: Quasten does not treat the Syriac writers; Brock's GEDSH entries date them.
+    _CF + "npnf213/iii.iv": (350, "350 to 373", "GEDSH, Ephrem (Brock); Gwynn"),
+    _CF + "npnf213/iii.vii": (363, "363 to 373", "Brock, Brief Guide, Chronology"),
+    _CF + "npnf213/iii.ix": (337, "337 to 344", "GEDSH, Aphrahat (Brock)"),
     _CF + "apostolic-fathers/ii.ii": (96, "c. 96", "I, Clement of Rome"),
     _CF + "apostolic-fathers/iv.ii": (110, "c. 110 to 135",
                                       "I, Polycarp (Harrison's two letters)"),
@@ -213,6 +217,11 @@ FATHERS_DATES = {
 }
 # Works inside a container, by (work_id, work_key), as FATHERS_DATES.
 FATHERS_WORK_DATES = {
+    # Aphrahat dates his Demonstrations: I to X in 336/7, XI to XXII in 343/4.
+    **{(_CF + "npnf213/iii.ix", f"iii.ix.{k}"): (337, "337", "GEDSH, Aphrahat (Brock)")
+       for k in ("iii", "iv", "v", "vi", "vii")},
+    **{(_CF + "npnf213/iii.ix", f"iii.ix.{k}"): (344, "344", "GEDSH, Aphrahat (Brock)")
+       for k in ("viii", "ix", "x")},
     # 5.6a: Ambrose's Sermon against Auxentius, among his letters: Palm Sunday 386.
     (_CF + "npnf210/v", "v.vii"): (386, "386", "III (Spanish), Ambrose, p. 204"),
     (_CF + "third-century-2/iii.iv", "iii.iv.ii.i"): (200, "c. 200", "II, Hippolytus"),
@@ -275,6 +284,9 @@ FATHERS_GENRES = {
                                                               "xii", "xiii", "xiv", "xv",
                                                               "xix")))},
     _CF + "third-century/v.ii": "poem",
+    **{_CF + f"npnf213/{k}": "poem" for k in ("iii.iv", "iii.v", "iii.vi", "iii.vii")},
+    _CF + "npnf213/iii.viii": "sermon",
+    _CF + "npnf213/iii.ix": "treatise",
     _CF + "third-fourth-century/iii.vi": "poem",
     _CF + "on-the-holy-trinity/iv.ii": "manual",
     _CF + "third-fourth-century/viii.iii": "manual",
@@ -287,6 +299,7 @@ FATHERS_GENRES = {
 # Works inside a container, by (work_id, work_key).
 FATHERS_WORK_GENRES = {
     (_CF + "npnf210/v", "v.vii"): "sermon",
+    (_CF + "npnf213/iii.ix", "iii.ix.ii"): "letter",
     (_CF + "third-century-2/iii.iv", "iii.iv.ii.i"): "treatise",
     (_CF + "third-century-2/iii.iv", "iii.iv.i.x"): "commentary",
     (_CF + "third-century-2/iii.v", "iii.v.iv"): "law",
@@ -352,8 +365,17 @@ TRANSLATION = {
     "catechism": "United States edition (1997)",
 }
 # Anselm's three works share one file.
+_GWYNN = "{}, revised by John Gwynn (1898)"
 _STEPHENS = "W. R. W. Stephens (1889)"
 TRANSLATION_BY_KEY = {
+    # NPNF2-13 (5.6a part 2): Gwynn revised every translation (his preface, 1898). The
+    # Hymns on the Nativity XIV to XIX are Johnston's (`card_notes.PASSAGE_TRANSLATORS`).
+    "church-fathers/npnf213.xml#iii.iv": _GWYNN.format("J. T. Sarsfield Stopford"),
+    "church-fathers/npnf213.xml#iii.v": _GWYNN.format("J. B. Morris (1847)"),
+    "church-fathers/npnf213.xml#iii.vi": _GWYNN.format("A. Edward Johnston"),
+    "church-fathers/npnf213.xml#iii.vii": _GWYNN.format("J. B. Morris (1847)"),
+    "church-fathers/npnf213.xml#iii.viii": _GWYNN.format("A. Edward Johnston"),
+    "church-fathers/npnf213.xml#iii.ix": _GWYNN.format("A. Edward Johnston"),
     # NPNF1-11 (5.6a): the Oxford translations of Acts and Romans, revised by Stevens.
     "church-fathers/npnf111.xml#vi": ("J. Walker, J. Sheppard and H. Browne, revised by "
                                       "George B. Stevens (1889)"),
