@@ -2216,22 +2216,6 @@ def _bernard_chapters(root):
     return out
 
 
-def _works(chapters, work: ThmlWork) -> list[Work] | None:
-    """The works (D6) a plan's chapters belong to, in order, each titled by its first
-    chapter's label and credited to the document's author unless `_WORK_AUTHORS` names
-    another (a letter to the author in his letters). None where no chapter has one."""
-    out: dict[str, Work] = {}
-    for _, _, plan in chapters:
-        key = getattr(plan, "work_key", None)
-        if key and key not in out:
-            out[key] = Work(work_key=key, ordinal=len(out) + 1, title=plan.label,
-                            author=_WORK_AUTHORS.get((work.file, key), work.author))
-    return list(out.values()) or None
-
-
-# Works by another writer inside a document, by (file, work key): Hildebert of Lavardin's
-# letter to Bernard (Letter XXXIV; R1 addendum, 3 Dec 2026).
-_WORK_AUTHORS = {("bernard-letters.xml", "xxxvii"): "Hildebert of Lavardin"}
 
 
 # --------------------------------------------------------------------------- Catherine of Siena
@@ -2601,9 +2585,11 @@ def _works(chapters, work: ThmlWork) -> list[Work] | None:
     return list(out.values()) or None
 
 
-# Works by another writer inside a document, by (file, work key): the four pieces of the
+# Works by another writer inside a document, by (file, work key): Hildebert of Lavardin's
+# letter to Bernard (Letter XXXIV; R1 addendum, 3 Dec 2026), and the four pieces of the
 # Devotions Schmitt's critical edition does not admit as Anselm's.
-_WORK_AUTHORS = {("anselm-devotions.xml", key): "Pseudo-Anselm" for key in _DEVOTIONS_PSEUDO}
+_WORK_AUTHORS = {("bernard-letters.xml", "xxxvii"): "Hildebert of Lavardin",
+                 **{("anselm-devotions.xml", key): "Pseudo-Anselm" for key in _DEVOTIONS_PSEUDO}}
 # A work's title where its first chapter's label is not it (a work in sections, or a
 # label clipped).
 _WORK_TITLES = {("anselm-devotions.xml", "iii.iii"):
