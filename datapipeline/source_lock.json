@@ -12,28 +12,6 @@
  },
  {
   "collection": "_incoming",
-  "path": "_incoming/church-fathers/npnf111.xml",
-  "sha256": "46072a7fefb80b4b7ea68544b46c13fc1785bd29d99834fd2f867f8aa5e14f08",
-  "bytes": 5349065,
-  "url": "https://ccel.org/ccel/s/schaff/npnf111.xml",
-  "acquired": "2026-10-05",
-  "hashed_on": "2026-10-05",
-  "role": "vendored-unregistered",
-  "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
- },
- {
-  "collection": "_incoming",
-  "path": "_incoming/church-fathers/npnf112.xml",
-  "sha256": "b8b345e060625cdf495e888322d88e922f66e686863e818a978204c5f564a4dd",
-  "bytes": 3253154,
-  "url": "https://ccel.org/ccel/s/schaff/npnf112.xml",
-  "acquired": "2026-10-05",
-  "hashed_on": "2026-10-05",
-  "role": "vendored-unregistered",
-  "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
- },
- {
-  "collection": "_incoming",
   "path": "_incoming/church-fathers/npnf113.xml",
   "sha256": "d62c7c82b262c738739090ffaf5473aa5a76dbadf62ebee0dccac8c4a7db4762",
   "bytes": 4441248,
@@ -335,17 +313,6 @@
   "sha256": "3e07af2b11b2fb0d33582367ac785fa5de2bf2c22655e3f31ac5839c5189dc62",
   "bytes": 418881,
   "url": "https://archive.org/download/beliefofcatholic0000knox_h2r4/beliefofcatholic0000knox_h2r4_djvu.txt",
-  "acquired": "2026-10-05",
-  "hashed_on": "2026-10-05",
-  "role": "vendored-unregistered",
-  "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
- },
- {
-  "collection": "_incoming",
-  "path": "_incoming/theologians/bernard-letters.xml",
-  "sha256": "73309766c8c69f1805c6f35c3ad7bcadcb4af3dd83cad7104ad325e0c732d88d",
-  "bytes": 711583,
-  "url": "https://ccel.org/ccel/b/bernard/letters.xml",
   "acquired": "2026-10-05",
   "hashed_on": "2026-10-05",
   "role": "vendored-unregistered",
@@ -676,17 +643,6 @@
   "sha256": "8f7043270bcf7d3c1adc19d698a77bf3de074e3882c86180b8451983113245bd",
   "bytes": 214851,
   "url": "https://www.gutenberg.org/cache/epub/35811/pg35811.txt",
-  "acquired": "2026-10-05",
-  "hashed_on": "2026-10-05",
-  "role": "vendored-unregistered",
-  "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
- },
- {
-  "collection": "_incoming",
-  "path": "_incoming/theologians/pg7403.txt",
-  "sha256": "d207bb39366ef31ebf1c08078ef048c5af45d0fce8a7c28aa499d9c169645a87",
-  "bytes": 636790,
-  "url": "https://www.gutenberg.org/cache/epub/7403/pg7403.txt",
   "acquired": "2026-10-05",
   "hashed_on": "2026-10-05",
   "role": "vendored-unregistered",
@@ -2867,6 +2823,16 @@
  },
  {
   "collection": "church-fathers",
+  "path": "church-fathers/anf09.xml",
+  "sha256": "6a3932956be998903672d451fc3a0901b5da8ebecce85273bb6513ae9d7df09f",
+  "bytes": 4647627,
+  "url": "https://ccel.org/ccel/s/schaff/anf09.xml",
+  "acquired": "2026-12-04",
+  "hashed_on": "2026-12-04",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "church-fathers",
   "path": "church-fathers/apostolic fathers.xml",
   "sha256": "8012ea0e35b497d2fbd783f9d4fd7b3a27d98c6dc66fd427b50d7312e6dd45af",
   "bytes": 4511814,
@@ -2908,11 +2874,11 @@
  {
   "collection": "church-fathers",
   "path": "church-fathers/manifest.json",
-  "sha256": "8c48e463df1bb108dbfdd0bd22adf4d8ca3a0ccd11571e9cc4f2979e22eb6b87",
-  "bytes": 4717,
+  "sha256": "44c28f740fa4e60b5eb0f11b2906b1a9a38c867302bcc62ade28c7bfe3c5ce65",
+  "bytes": 5578,
   "url": null,
   "acquired": "unknown-before-2026-11-13",
-  "hashed_on": "2026-11-29",
+  "hashed_on": "2026-12-04",
   "role": "adapter-auxiliary"
  },
  {
@@ -2931,6 +2897,26 @@
   "sha256": "e110c98b1f444147bf7baf79e46e56ae6c6a1f0b2983e6fc52f2356fac7f858f",
   "bytes": 3956654,
   "url": "https://ccel.org/ccel/s/schaff/npnf110.xml",
+  "acquired": "2026-10-05",
+  "hashed_on": "2026-10-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/npnf111.xml",
+  "sha256": "46072a7fefb80b4b7ea68544b46c13fc1785bd29d99834fd2f867f8aa5e14f08",
+  "bytes": 5349065,
+  "url": "https://ccel.org/ccel/s/schaff/npnf111.xml",
+  "acquired": "2026-10-05",
+  "hashed_on": "2026-10-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/npnf112.xml",
+  "sha256": "b8b345e060625cdf495e888322d88e922f66e686863e818a978204c5f564a4dd",
+  "bytes": 3253154,
+  "url": "https://ccel.org/ccel/s/schaff/npnf112.xml",
   "acquired": "2026-10-05",
   "hashed_on": "2026-10-05",
   "role": "adapter-input"
@@ -6723,6 +6709,16 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/bernard-letters.xml",
+  "sha256": "73309766c8c69f1805c6f35c3ad7bcadcb4af3dd83cad7104ad325e0c732d88d",
+  "bytes": 711583,
+  "url": "https://ccel.org/ccel/b/bernard/letters.xml",
+  "acquired": "2026-10-05",
+  "hashed_on": "2026-10-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/chesterton-everlasting.xml",
   "sha256": "9b0bdba94c79ea94256263108719191702e530890e66eddfb4572c618e6ef440",
   "bytes": 603115,
@@ -6963,6 +6959,16 @@
   "sha256": "fbc29076e6f7e291f940c8ce1ba272626847ccb99c7ea5ff83c272f0e0fb979f",
   "bytes": 132874,
   "url": "https://www.gutenberg.org/cache/epub/73661/pg73661.txt",
+  "acquired": "2026-10-05",
+  "hashed_on": "2026-10-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/pg7403.txt",
+  "sha256": "d207bb39366ef31ebf1c08078ef048c5af45d0fce8a7c28aa499d9c169645a87",
+  "bytes": 636790,
+  "url": "https://www.gutenberg.org/cache/epub/7403/pg7403.txt",
   "acquired": "2026-10-05",
   "hashed_on": "2026-10-05",
   "role": "adapter-input"

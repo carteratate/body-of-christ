@@ -383,6 +383,14 @@ for _div in ("iv", "v", "vi", "vii", "viii", "ix", "x", "xi", "xii", "xiii", "xi
 # dates to Antioch, most probably 390, and doubts nowhere.
 DOCUMENTS["church-fathers/npnf110/iii"] = {
     "certainty": "genuine", "basis": f"{R1}, 5.6a addendum (Chrysostom, NPNF1-10)"}
+# NPNF1-11: the homilies on Acts (Constantinople, 400) and Romans (Antioch), undoubted.
+for _div in ("vi", "vii"):
+    DOCUMENTS[f"church-fathers/npnf111/{_div}"] = {
+        "certainty": "genuine", "basis": f"{R1}, 5.6a addendum (Chrysostom, NPNF1-11)"}
+# NPNF1-12: the homilies on First and Second Corinthians (Antioch), undoubted.
+for _div in ("iv", "v"):
+    DOCUMENTS[f"church-fathers/npnf112/{_div}"] = {
+        "certainty": "genuine", "basis": f"{R1}, 5.6a addendum (Chrysostom, NPNF1-12)"}
 
 # ---------------------------------------------------------- 5.6a: Leo and Gregory the Great
 
@@ -442,6 +450,10 @@ _CREED_NOTE = ("The Creed of Nicaea, which this letter quotes in full, is omitte
                "translator left it in Greek.")
 
 PASSAGE_NOTES: dict[tuple[str, str], str] = {
+    # 5.6b: Bernard's Letter LXV, to the canons of Lyons, against their new feast of Mary's
+    # Conception (Carter, 4 Dec 2026).
+    ("medieval/theologians-bernard-letters", "lxviii"):
+        "Written before the Church defined the Immaculate Conception (Pius IX, Ineffabilis Deus, 1854).",
     **{("church-fathers/apostolic-fathers/iii.ii", key):
        "Chapters 11 and 12 are a later addition by another hand."
        for key in ("iii.ii.xi", "iii.ii.xii")},
