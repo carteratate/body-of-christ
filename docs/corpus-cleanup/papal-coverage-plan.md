@@ -1,7 +1,8 @@
 # Papal documents: a coverage plan
 
-Proposal, 28 November 2026; revised 29 November 2026 after Carter agreed it (section 6). Nothing here has been built, vendored or published, and no lock entry
-was added. It answers a reader's report that three sources they cited are missing from Papal
+Proposal, 28 November 2026; revised 29 November 2026 after Carter agreed it (section 6). Phase 1
+(51 papal documents and *In Spiritu Sancto*) is built on `feat/papal-sweep-1` (December 2026)
+and not yet published; the later phases are not built. It answers a reader's report that three sources they cited are missing from Papal
 documents: Pius XII's *Exsul Familia Nazarethana* (1952), Pius XII's *Summi Pontificatus* (1939)
 and John Paul II's address to UNESCO (2 June 1980).
 
@@ -481,6 +482,41 @@ Catechism included), and **standard** (a reference work on its subject that the 
 happens not to cite). Approved by Carter on 29 November 2026 with the plan; the *Credo* was added the
 same day, when the Catechism's footnotes were read.
 
+**Built (3 December 2026; build only, not published).** The 51 papal documents and *In Spiritu
+Sancto*, 52 documents and 2,294 passages, registered by
+`datapipeline/scripts/papal_coverage_registry.py`. As built:
+
+- The 39 encyclicals are vendored under `sources/encyclicals/`, the other 12 under
+  `sources/papal-documents/`, each with its `papal_genres.csv` row citing its evidence (the page's
+  heading, or, for *Fidei Donum* and *Slavorum Apostoli*, whose headings name no genre, vatican.va's
+  filing under Encyclicals); the two jubilee bulls are `apostolic-letter`, form `bull`, as
+  Peregrinantes and Quod Hoc Ineunte are.
+  The *Credo*'s title is "Solemni Hac Liturgia (Credo of the People of God)".
+- The parser fixes these pages needed also correct 31 documents already published, which
+  republish with them; no existing passage ID or anchor changes. 21 regain the greeting printed
+  under a capitals masthead (*Redemptor Hominis*, *Centesimus Annus*, *Veritatis Splendor*, *Fides
+  et Ratio*, *Marialis Cultus* and 15 others as a new preamble passage, *Dominum et Vivificantem*
+  on its existing one). 10 lose note callers printed after a straight closing quote ("the
+  truth'(132)", *Reconciliatio et Paenitentia*; *Humanae Vitae*, *Mysterium Fidei* and others). 2
+  have words a caller had joined parted ("Gregory of Nyssa praise", *Aeterni Patris*), and 2 get
+  back years printed in parentheses ("the Council of Ephesus (431)", *Redemptoris Mater*), since a
+  page with no caller "(N)" under 100 prints none. A bull's address set in capitals ("JOHN PAUL
+  BISHOP SERVANT OF THE SERVANTS OF GOD …") is its preamble (*Incarnationis Mysterium*,
+  *Misericordiae Vultus*).
+- *Miranda Prorsus* and *Paenitemini* number no paragraph (the numbers they print open parts or
+  norms), so they build unnumbered and cite by chapter (`UNNUMBERED` in `ingest/papal_common.py`).
+- *Indulgentiarum Doctrina*'s twenty norms ("n. 1—" to "n. 20—") are units of their own under a
+  "Norms" chapter, cited "Norm 1" to "Norm 20" (`_NORMS_FROM`); its transitional norms and dating
+  are its conclusion.
+- *In Spiritu Sancto* is the seventeenth Vatican II entry in `VATICAN_II`, with its author from
+  `VATICAN_II_AUTHORS` ("Pope Paul VI"); the council's closing messages and the joint declaration
+  (section 6) are not in this build and follow as their own PR.
+- Checks changed for pages these documents brought: a sentence ends at a bracketed note caller after
+  its stop (`checks/coverage.py`); notes that open "1)" or after a rule of underscores are notes
+  (`ingest/papal_common.py`, `checks/source_text.py`); R9 does not read a pope's signature as a
+  heading, and R12 allows "Q." before a Summa question number (`health_patterns.json`). Apart
+  from the corrections above, every document already in the corpus builds as before.
+
 | Pope | Year | Document | Genre | Why | Words |
 |---|---|---|---|---|---|
 | Leo XIII | 1878 | *Inscrutabili Dei Consilio* | encyclical | standard | 4,484 |
@@ -548,14 +584,16 @@ Councils with the sixteen Vatican II documents (Carter, 29 November 2026), not i
 - **Where:** the `VATICAN_II` list in `datapipeline/scripts/vendor_sources.py`, as its seventeenth
   entry, from vatican.va's English page
   (`content/paul-vi/en/apost_letters/documents/hf_p-vi_apl_19651208_in-spiritu-sancto.html`, about
-  450 words, four paragraphs). It is the council's last act, so it sorts after *Gaudium et Spes* (7
-  December 1965).
+  450 words, four paragraphs), the council's last act (8 December 1965, a day after *Gaudium et
+  Spes*). The Library lists it with the other 1965 documents by title, as it lists them all.
 - **How it is labelled:** council "Second Vatican Council", year 1965, document type `brief`, but
   author "Pope Paul VI", because the brief is the pope's act closing the council, not a conciliar
-  decree. `build_vatican2` in `ingest/councils.py` sets the author to "Second Vatican Council" for
-  every entry today, so the entry needs an author field the builder reads (the one code change).
-  Title "In Spiritu Sancto (closing of the council)". The credit and the LEV row are the same as the
-  other Vatican II documents'.
+  decree. Its manifest entry carries that author, and `build_papal_page` in `ingest/councils.py`
+  builds an entry with an author through the papal parser, as the vatican.va papal page it is,
+  keeping the council's metadata and the ID and anchors a Vatican II page takes.
+  Title "In Spiritu Sancto (closing of the council)". It shares the other Vatican II documents' credit and
+  status; its row alone also records the LEV excerpt basis, as the Decision log row "LEV texts from
+  vatican.va" asks of every such row.
 - **Size:** with the two texts below, three documents and about 4,000 words; they ride with phase
   1's batch, which then stages Councils as well as Papal documents.
 
@@ -619,8 +657,9 @@ Add to the round Carter already plans for Carlen's translations and Tanner's cou
 
 Batch 5 is publishing now; batch 6 is #530–#533. The proposal:
 
-- **Batch 7: phase 1** (Papal documents, and Councils for the three closing texts). One addition PR, then
-  the batch's lock PR. It also carries the first runs of both checks, so the coverage file starts
+- **Batch 7: phase 1** (Papal documents, and Councils for *In Spiritu Sancto*). One addition PR, then
+  the batch's lock PR; the council's closing messages and the joint declaration follow in their own
+  PR, in the same batch if ready. It also carries the first runs of both checks, so the coverage file starts
   with phase 1's documents marked `in-corpus` and everything else `planned`, `held` or `out`.
 - **Batches 8 and 9: phase 2**, one era each.
 - **Phase 3** goes in a later batch with Church law, after the adapter work.

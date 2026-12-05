@@ -156,6 +156,10 @@ PASSAGE_NOTES: dict[str, Note | None] = {
     "Written before the 2018 revision of CCC 2267; for current teaching see CCC 2267.":
         caution("authority", "Written before the 2018 revision of CCC 2267; for current "
                              "teaching see CCC 2267."),
+    # 5.6b: Bernard's Letter LXV (Carter, 4 Dec 2026), as the CCC 2267 note above.
+    "Written before the Church defined the Immaculate Conception (Pius IX, Ineffabilis Deus, 1854).": caution(
+        "authority", "Written before the Church defined the Immaculate Conception (Pius IX, "
+                     "Ineffabilis Deus, 1854)."),
     # 5.6a: Basil's Letter 125, whose Greek creed is cut under rule E.
     "The Creed of Nicaea, which this letter quotes in full, is omitted: the translator left "
     "it in Greek.": caution(
@@ -230,6 +234,10 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
     "edition.": (
         overview("Fragments left at his death in 1662, in the order and numbering of Léon "
                  "Brunschvicg's edition."),),
+    # 5.6b's Letters of Catherine Benincasa (`ingest.theologians.CATHERINE_LETTERS_NOTE`).
+    "A selection of her letters, as Vida Scudder chose and translated them; some are given "
+    "in part.": (
+        overview("A selection of her letters; some are given in part."),),
     # 5.6b's Mechthild selections (`ingest.theologians.MECHTHILD_NOTE`).
     "Selected passages, in this translation's order; their titles are the original's. The "
     "book holds only these extracts, not the whole work.": (
@@ -474,6 +482,9 @@ _TRANSLATIONS = {
     # The Statues' Oxford translation names no translator in NPNF1-09 (5.6a).
     "Oxford translation, revised by W. R. W. Stephens (1889)":
         "Oxford translation, revised by W. R. W. Stephens (1889)",
+    # The commentary on Galatians: its Oxford translator "conceals his name" (NPNF1-13, 5.6a).
+    "Oxford translation, revised by Gross Alexander (1889)":
+        "Oxford translation, revised by Gross Alexander (1889)",
     # The Cloud's and Hilton's texts are edited Middle English, not translations (5.6b).
     "Edited by Evelyn Underhill (1922)": "Edited by Evelyn Underhill (1922)",
     "Edited by Serenus Cressy (1659)": "Edited by Serenus Cressy (1659)",

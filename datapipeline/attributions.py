@@ -387,6 +387,18 @@ DOCUMENTS["church-fathers/npnf110/iii"] = {
 for _div in ("vi", "vii"):
     DOCUMENTS[f"church-fathers/npnf111/{_div}"] = {
         "certainty": "genuine", "basis": f"{R1}, 5.6a addendum (Chrysostom, NPNF1-11)"}
+# NPNF1-12: the homilies on First and Second Corinthians (Antioch), undoubted.
+for _div in ("iv", "v"):
+    DOCUMENTS[f"church-fathers/npnf112/{_div}"] = {
+        "certainty": "genuine", "basis": f"{R1}, 5.6a addendum (Chrysostom, NPNF1-12)"}
+# NPNF1-13: the commentary on Galatians and the homilies on Ephesians to Philemon, undoubted.
+for _div in ('iii.iii', 'iii.iv', 'iv.iii', 'iv.iv', 'iv.v', 'iv.vi', 'v.iii', 'v.iv', 'v.v', 'v.vi'):
+    DOCUMENTS[f"church-fathers/npnf113/{_div}"] = {
+        "certainty": "genuine", "basis": f"{R1}, 5.6a addendum (Chrysostom, NPNF1-13)"}
+# NPNF1-14: the homilies on John (Antioch, c. 391) and Hebrews (Constantinople), undoubted.
+for _div in ("iv", "v"):
+    DOCUMENTS[f"church-fathers/npnf114/{_div}"] = {
+        "certainty": "genuine", "basis": f"{R1}, 5.6a addendum (Chrysostom, NPNF1-14)"}
 
 # ---------------------------------------------------------- 5.6a: Leo and Gregory the Great
 
@@ -446,6 +458,10 @@ _CREED_NOTE = ("The Creed of Nicaea, which this letter quotes in full, is omitte
                "translator left it in Greek.")
 
 PASSAGE_NOTES: dict[tuple[str, str], str] = {
+    # 5.6b: Bernard's Letter LXV, to the canons of Lyons, against their new feast of Mary's
+    # Conception (Carter, 4 Dec 2026).
+    ("medieval/theologians-bernard-letters", "lxviii"):
+        "Written before the Church defined the Immaculate Conception (Pius IX, Ineffabilis Deus, 1854).",
     **{("church-fathers/apostolic-fathers/iii.ii", key):
        "Chapters 11 and 12 are a later addition by another hand."
        for key in ("iii.ii.xi", "iii.ii.xii")},

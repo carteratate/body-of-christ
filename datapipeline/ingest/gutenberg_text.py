@@ -43,6 +43,18 @@ def book_text(raw: str) -> str:
     return raw[start.end():end.start()]
 
 
+_HYPHEN_END = re.compile(r"[^\W\d_]-$")
+
+
+def _joined(block: str) -> str:
+    """A paragraph's wrapped lines as one line (`paragraphs`)."""
+    out = ""
+    for line in (line.strip() for line in block.splitlines()):
+        if line:
+            out += ("" if not out or _HYPHEN_END.search(out) else " ") + line
+    return out
+
+
 # A line's number in the right margin ("… my brow,                10"), after its text.
 LINE_NUMBER = re.compile(r"(?<=\S)\s{2,}\d+$")
 VERSE_INDENT = 4
@@ -57,12 +69,14 @@ def _indent(line: str) -> int:
 
 
 def paragraphs(text: str, verse: bool | int = False) -> list[tuple[str, bool]]:
-    """The text's paragraphs, each on one line (its wrapped lines joined by a space),
-    italic marks and illustrations' captions out, each with whether it was set in
-    italics throughout. With `verse` (a poem: 5.6b's Dream of Gerontius), the line
-    numbers printed in the margin go, and a block whose every line is indented is verse:
-    its lines are kept, joined by a line break. `verse` may give the indent in spaces
-    (`VERSE_INDENT` for True); then a block indented `TITLE_INDENT` or more is a title."""
+    """The text's paragraphs, each on one line (its wrapped lines joined by a space, or
+    with none after a line that ends in a word's hyphen: a transcriber wraps a compound
+    there, "self-" over "knowledge"), italic marks and illustrations' captions out, each
+    with whether it was set in italics throughout. With `verse` (a poem: 5.6b's Dream of
+    Gerontius), the line numbers printed in the margin go, and a block whose every line is
+    indented is verse: its lines are kept, joined by a line break. `verse` may give the
+    indent in spaces (`VERSE_INDENT` for True); then a block indented `TITLE_INDENT` or
+    more is a title."""
     out = []
     indent = VERSE_INDENT if verse is True else int(verse)
     for block in re.split(r"\n[ \t]*\n", text):
@@ -74,7 +88,7 @@ def paragraphs(text: str, verse: bool | int = False) -> list[tuple[str, bool]]:
             para = "\n".join(line.strip() for line in lines)
             out.append((ITALIC.sub(r"\1", para), False))
             continue
-        para = " ".join(line.strip() for line in lines)
+        para = _joined("\n".join(lines))
         if not para or ILLUSTRATION.match(para):
             continue
         out.append((ITALIC.sub(r"\1", para), bool(ALL_ITALIC.match(para))))
