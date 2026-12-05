@@ -5809,11 +5809,30 @@
   "church_act": null,
   "span": {
    "rule": "common._p_text_without_notes",
-   "count": 260
+   "count": 329
   },
   "judgment": null,
   "added_by": "1.10b",
   "added_on": "2026-11-01"
+ },
+ {
+  "id": "rm-15801",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "125d6898-c285-5a8a-b89b-83b88964db1a",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 2
+  },
+  "judgment": null,
+  "added_by": "1-clement",
+  "added_on": "2026-12-04"
  },
  {
   "id": "rm-0013",
