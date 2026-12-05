@@ -15,6 +15,7 @@ from checks.coverage import split_sentences
 from checks.source_text import PAPAL_COLLECTIONS, SourceUnit, withheld_canons
 from identity import unit_anchor
 from ingest.bible import moves_by_code
+from ingest.papal_common import UNNUMBERED
 from ingest.pieces import unit_reference
 from model import Document
 
@@ -345,6 +346,12 @@ def numbered_paragraphs(document: Document, units: list[SourceUnit]) -> Sequence
     A built number is out of range when it is above the source's last section (which
     catches footnotes read as sections) or appears nowhere in the source body as a
     leading number (a section the adapter invented inside a gap in the numbering)."""
+    slug = (document.metadata or {}).get("source_key", "").rsplit("/", 1)[-1]
+    if document.collection in PAPAL_COLLECTIONS and slug in UNNUMBERED:
+        # It numbers no paragraph and cites by chapter: any § reference is invented.
+        return SequenceResult(out_of_range=sorted(
+            {m[1] for p in document.passages
+             for m in [_SECTION_REF.search(unit_reference(p.reference))] if m}))
     source = source_section_numbers(units)
     # Every leading number in the body, before source_section_numbers sets list items
     # and restarted note numbers aside: a built number found here is not invented.
