@@ -80,6 +80,11 @@ GENRES = {
     "Clarification": "other", "Study": "other",
     # 5.3b. D5 has no value for a directory ("principles and guidelines").
     "Directory": "other",
+    # 5.3a's further texts (Dec 2026): the Dicastery's own commentaries, and kinds D5
+    # has no value for.
+    "Commentary": "commentary", "Decisions": "response",
+    "Observations": "other", "Notification": "other", "Decree": "other",
+    "Profession of Faith": "other",
 }
 # The address's date: year first ("_19660724_"), or, on a few older pages, day first
 # ("_28051992_").
@@ -98,7 +103,8 @@ _POPE_SUBJECT = re.compile(r"^(?:The\s+)?(?:(?:Supreme|Sovereign|Roman) Pontiff|
                            # "This Instruction, prepared ... was approved by the same Pontiff"
                            r"|^This (?:Instruction|Declaration|Directory|Letter|Note|document)\b")
 _APPROVED = re.compile(
-    r"\b(?:approved|confirmed|ratified|gave (?:his )?(?:approval|assent)|the approval of)\b")
+    r"\b(?:approved|confirmed|ratified|gave (?:his )?(?:approval|assent)|the approval of"
+    r"|the approbation of)\b")
 _AUDIENCE = re.compile(r"\b[Aa]udience\b")
 _CLOSING = 6
 
@@ -109,6 +115,10 @@ _CLOSING = 6
 # commentary and are not all this office's.
 _START_AFTER = {
     "doctrinal-commentary-on-the-concluding-formula-of-the-professio-fidei": "***",
+    # The Latin heading and a contents list come first, with no "Contents" over it.
+    "observations-on-the-final-report-of-arcic":
+        "OBSERVATIONS ON THE FINAL REPORT OF ARCIC BY THE SACRED CONGREGATION FOR THE "
+        "DOCTRINE OF THE FAITH",
 }
 # Pages where the document starts at a line, which is kept (5.3b): the Directory on
 # Popular Piety prints its contents, a list of abbreviations, extracts from John Paul II's
@@ -120,7 +130,26 @@ _START_AT = {
 # references, persons and places, and subjects follow its Conclusion (5.3b).
 _END_BEFORE = {
     "directory-on-popular-piety-and-the-liturgy": "INDEX OF BIBLICAL REFERENCES",
+    # Its first note is printed "l." for "1.", so the notes are not seen as notes.
+    "responses-on-sterilization-in-catholic-hospitals":
+        "l. Cf. especially the two Allocutions to the Catholic Union of Obstetricians and to "
+        "the International Society of Hematology : AAS 43 (1951) 843-844; 50 (1958) 734-737 "
+        "and in the encyclical of Paul VI, Humanae Vitae , 14: AAS 60 (1968) 490-491.",
 }
+
+# Pages that record the Pope's approval in their opening, not their closing paragraphs:
+# the Creed decisions ("These decisions, after being approved by the Holy Father ...").
+APPROVAL_IN_OPENING = {"decisions-on-the-translation-of-carnis-resurrectionem-in-the-apostles-creed"}
+
+# Pages with no endnotes whose last part is a short numbered list, which the note cutter
+# would take for notes 1 to n (the low-gluten letter's "C. Common Norms", 1 to 7).
+# The general absolution response ends on its two numbered reasons, "1) Norm III ..." and
+# "2) Norm IV ...".
+# The Year of Faith note's bracketed notes go first, as a run, which leaves its part IV,
+# numbered 1 to 10, at the end.
+NO_NUMBERED_NOTES = {"circular-letter-on-low-gluten-altar-breads-and-mustum",
+                     "response-on-general-absolution",
+                     "note-with-pastoral-recommendations-for-the-year-of-faith"}
 
 # Paragraph numbers a page prints wrongly or not at all, by the paragraph's opening words:
 # the number it should carry, as the page's own contents list gives it (5.3b). The
@@ -136,6 +165,16 @@ NUMBER_FIXES = {
 }
 _LEADING_NUMBER = re.compile(r"^\[?\d{1,3}\s*\.?\]?\s+")
 
+# Paragraphs whose printed number is not a unit's, by their opening words: the 1992
+# Instruction on social communication numbers its articles by their headings ("1. The
+# responsibility of instructing the faithful") and numbers the two paragraphs inside
+# article 1 again from 1. Their text, number included, stays inside article 1.
+INNER_NUMBERS = (
+    "1. Bishops, in as much as they are authentic teachers of the faith",
+    "2. The faithful are also to be instructed in their duty to:",
+)
+_INNER = "\x00"   # marks such a line between _texts and tokens
+
 # "12. ...", and "[12.] ..." (Redemptionis Sacramentum, 5.3b).
 _NUM = re.compile(r"^\[?(\d{1,3})\s*\.\]?\s+(\S.*)", re.DOTALL)
 # An endnote line: "[3] ...", "(3) ...", "3. ...", "3) ...", or bare "3 Cf. ...".
@@ -146,15 +185,19 @@ _MARKER_ONLY = re.compile(r"^[\[(]?\s*\d{1,3}\s*[\])]?\.?$")
 # Inline note markers that survive as text: "(12)" after a word, and "[12]".
 _INLINE_MARKER = re.compile(r"(?<=[\w.,;:?!”\"»’')\]])\s?(?:\(\d{1,3}\)|\[\d{1,3}\])")
 # Source lines: "* AAS 82 (1990) 362-379.", "* L'Osservatore Romano, English Edition ...".
-_SOURCE_LINE = re.compile(r"^\*\s*(?:AAS\s+\d|OR\s+\d|L['’]Osservatore)")
+_SOURCE_LINE = re.compile(r"^\*\s*(?:AAS\s+\d|OR\s+\d|L['’]Osservatore|Documenta\s*,)")
 _LANG_BAR = re.compile(r"^\[\s*(?:[A-Z]{2}(?:_[A-Z]{2})?\s*-\s*)*[A-Z]{2}(?:_[A-Z]{2})?\s*\]$")
 _ROMAN = re.compile(r"^[IVXLC]{1,6}\.?$")
 # A line of asterisks between parts of the text ("* * *"): neither text nor a heading.
 _SEPARATOR = re.compile(r"^[*\s]+$")
 _ROMAN_TITLE = re.compile(r"^[IVXLC]{1,6}\.\s+\S")
 _ROMAN_PREFIX = re.compile(r"^([IVXLC]{1,6})\b")
+# A part labelled by a capital letter and bracket, and a sentence break inside a line.
+_LETTERED_TITLE = re.compile(r"^[A-H]\)\s+\S")
+_BRACKET_NUMBER_TITLE = re.compile(r"^\d{1,2}\)\s+[“\"]")
+_INNER_SENTENCE = re.compile(r"[.;:?!]\s")
 _NOTES_HEADING = re.compile(r"^(?:END)?NOTES?$|^FOOTNOTES?$", re.IGNORECASE)
-_SIGNATURE = re.compile(r"\b(?:Prefect|Secretary|Under-?Secretary|Prefetto|Segretario)\b")
+_SIGNATURE = re.compile(r"\b(?:Prefect|Secretary|Under-?Secretary|Prefetto|Segretario|Praefectus)\b")
 _PAPAL_SIGNATURE = re.compile(r"\bP[Pp]\.\s?[IVXL]+\b")
 _DATELINE = re.compile(r"^(?:Given (?:at|in) |Rome, |From the [Oo]ffices?|Vatican City|Vatican, |From the Vatican)")
 _OPENER = re.compile(r"^(?:Presentation|Introduction|Preface|Foreword|Premise|Prologue|Preamble)$",
@@ -187,6 +230,14 @@ def _texts(soup, start_after: str | None = None, start_at: str | None = None,
            end_before: str | None = None) -> list[tuple[object, str]]:
     for tag in soup.find_all(["script", "style", "nav", "header", "footer", "form"]):
         tag.decompose()
+    # Text printed in bold or italics outside any paragraph is read like a paragraph
+    # when it is a lettered heading ("<b>A. The use of gluten-free hosts and mustum</b>",
+    # the low-gluten letter) or a sentence of prose (Venite ad me's approval paragraph).
+    for run in soup.find_all(["b", "i"]):
+        text = run.get_text(" ", strip=True)
+        if run.find_parent("p") is None and (
+                _LETTERED_HEAD.match(text) or (len(text) >= 80 and text.endswith("."))):
+            run.wrap(soup.new_tag("p"))
     for sup in soup.find_all("sup"):
         m = re.fullmatch(r"\s*[\[(]?(\d{1,3})[\])]?\s*", sup.get_text())
         if not m:
@@ -213,6 +264,8 @@ def _texts(soup, start_after: str | None = None, start_at: str | None = None,
         for opening, number in NUMBER_FIXES.items():
             if t.startswith(opening):
                 t = f"{number}. {_LEADING_NUMBER.sub('', t, count=1)}"
+        if t.startswith(INNER_NUMBERS):
+            t = _INNER + t
         if t and not _LANG_BAR.match(t) and not _SOURCE_LINE.match(t) \
                 and not _MARKER_ONLY.match(t) \
                 and (t == start_after or not _SEPARATOR.match(t)):
@@ -252,13 +305,14 @@ def _note_number(text: str) -> int | None:
     return int(next(g for g in m.groups() if g))
 
 
-def cut_notes(lines: list[str]) -> list[str]:
+def cut_notes(lines: list[str], numbered_tail: bool = True) -> list[str]:
     """Drop endnotes: a Notes heading, runs of marked note lines, or a numbered tail.
 
     The numbered tail is found walking back from the end: numbered lines must descend
     by one, and unnumbered lines are continuations of the note above them. The cut
     happens only when the walk reaches note 1, so a document whose body paragraphs are
-    numbered keeps them.
+    numbered keeps them. `numbered_tail=False` skips that walk, for a page that has no
+    notes and ends on a short numbered list (`NO_NUMBERED_NOTES`).
     """
     for i, t in enumerate(lines):
         # Lettered source notes ("A) [In Nr. 1 ...: Act Syn III/II ...]") quote the
@@ -291,6 +345,8 @@ def cut_notes(lines: list[str]) -> list[str]:
             tail = lines[i:]
             if sum(1 for x in tail if _BRACKET_NOTE.match(x)) / len(tail) >= 0.6:
                 return [x for x in lines[:i] if not _BRACKET_NOTE.match(x)]
+    if not numbered_tail:
+        return lines
     expected = None
     for i in range(len(lines) - 1, -1, -1):
         n = _note_number(lines[i])
@@ -334,14 +390,26 @@ def _numbered_heading(rest: str) -> bool:
 _RANGE = re.compile(r"\s*[\[(][\d\s,\-–]+[\])]\s*$")
 
 
+def _opens_document(text: str) -> bool:
+    """A numbered paragraph of body text, not a contents entry ("1. The Diocesan Bishop
+    [19-25] 2. ...") or a numbered heading."""
+    m = _NUM.match(text)
+    return bool(m) and not _numbered_heading(m.group(2).strip()) \
+        and not re.search(r"[\[(]\d+\s*[-–]\s*\d+[\])]", text)
+
+
 def _drop_contents(items: list[tuple[object, str]]) -> list[tuple[object, str]]:
     """Remove a table of contents: its entries repeat as headings further down, without
-    the paragraph ranges a contents list prints ("Preamble [1-13]", 5.3b)."""
+    the paragraph ranges a contents list prints ("Preamble [1-13]", 5.3b). Numbered
+    paragraphs just before that repeat are the document's, not the list's: Venite ad me's
+    §1 stands ahead of its Introduction."""
     for i, (_, t) in enumerate(items):
         if _TOC.match(t) and i + 1 < len(items):
             first = _RANGE.sub("", items[i + 1][1])
             for j in range(i + 2, len(items)):
                 if items[j][1] == first:
+                    while j - 1 > i + 1 and _opens_document(items[j - 1][1]):
+                        j -= 1
                     return items[:i] + items[j:]
             return items
     return items
@@ -354,7 +422,8 @@ def _is_signature(t: str) -> bool:
 
 
 def tokens(soup, start_after: str | None = None, start_at: str | None = None,
-           end_before: str | None = None) -> list[tuple[str, int | None, str]]:
+           end_before: str | None = None, numbered_tail: bool = True
+           ) -> list[tuple[str, int | None, str]]:
     """Return ("title"|"section"|"numhead"|"para", number, text) tokens for one page;
     a "numhead" is a numbered unit's heading line, its number the unit's.
 
@@ -362,7 +431,7 @@ def tokens(soup, start_after: str | None = None, start_at: str | None = None,
     genre, title, subtitle) and are dropped: the manifest carries the title.
     """
     items = _texts(soup, start_after, start_at, end_before)
-    keep = cut_notes([t for _, t in items])
+    keep = cut_notes([t for _, t in items], numbered_tail)
     kept, j = [], 0
     for p, t in items:  # keep is an order-preserving subsequence of the texts
         if j < len(keep) and t == keep[j]:
@@ -386,6 +455,10 @@ def tokens(soup, start_after: str | None = None, start_at: str | None = None,
         if nm:
             upcoming = int(nm.group(1))
     for i, t in enumerate(lines):
+        if t.startswith(_INNER):
+            body_started = True
+            toks.append(("para", None, t[len(_INNER):]))
+            continue
         m = _NUM.match(t)
         rest = m.group(2).strip() if m else ""
         heading_like = m is not None and (_numbered_heading(rest) or _is_shouting(rest))
@@ -408,6 +481,17 @@ def tokens(soup, start_after: str | None = None, start_at: str | None = None,
             last_number = int(m.group(1))
             section_since_number = False
             toks.append(("para", last_number, rest))
+        elif body_started and _is_shouting(t) and _OFFICE.fullmatch(t):
+            continue  # the office's name printed again over a later part (5.3a, Dec 2026)
+        elif _BRACKET_NUMBER_TITLE.match(t) and len(t) <= 60 and not _INNER_SENTENCE.search(t):
+            # '5) “Reception”', a numbered title whose quotation mark reads as an ending
+            # (the ARCIC observations; 5.3a, Dec 2026)
+            toks.append(("section", None, t))
+            section_since_number = True
+        elif _LETTERED_TITLE.match(t) and len(t) <= 200 and not _INNER_SENTENCE.search(t):
+            # "B) Current theological opinions that argue for ..." (5.3a, Dec 2026)
+            toks.append(("section", None, t))
+            section_since_number = True
         elif _ROMAN.match(t) or (_ROMAN_TITLE.match(t) and len(t) <= 120):
             toks.append(("section", None, t))
             section_since_number = True
@@ -541,7 +625,8 @@ def printed_office(lines: list[str]) -> str | None:
 
 
 def _source_facts(soup, start_after: str | None = None, start_at: str | None = None,
-                  end_before: str | None = None) -> dict:
+                  end_before: str | None = None, numbered_tail: bool = True,
+                  approval_anywhere: bool = False) -> dict:
     """The AAS citation and the papal approval sentence a page prints, where it does.
     The approval is looked for only in the page's closing paragraphs, before its notes,
     where the formula stands, so a sentence about an earlier papal act is not taken."""
@@ -553,7 +638,8 @@ def _source_facts(soup, start_after: str | None = None, start_at: str | None = N
             if m:
                 out["aas"] = m.group(0).strip()
                 break
-    body = cut_notes([t for _, t in _texts(soup, start_after, start_at, end_before)])
+    body = cut_notes([t for _, t in _texts(soup, start_after, start_at, end_before)],
+                     numbered_tail)
     # A contents list printed at the foot of the page (Antiqua et Nova) and the
     # signature block (A Journey of Hope) are not the closing text.
     tocs = [i for i, t in enumerate(body) if _TOC.match(t)]
@@ -569,7 +655,10 @@ def _source_facts(soup, start_after: str | None = None, start_at: str | None = N
         first = body[0] if body else None
         preface = whole[:whole.index(first)] if first in whole else []
         closing = preface + closing
-    for text in reversed(closing):
+    # The closing paragraphs first; failing them, on a page that records its approval
+    # earlier (`APPROVAL_IN_OPENING`), the rest of the text.
+    rest = body[:-_CLOSING] if approval_anywhere else []
+    for text in list(reversed(closing)) + rest:
         if "papal_approval" not in out and _APPROVED.search(text) and _APPROVAL.search(text):
             for sentence in _sentences(text):
                 if _APPROVED.search(sentence) and _APPROVAL.search(sentence) \
@@ -613,22 +702,33 @@ _FRAME = re.compile(r"^(?:introduction|conclusion|presentation|preface|foreword|
                     r"prologue|epilogue|preamble)\b", re.IGNORECASE)
 
 
-def _tier(text: str) -> int:
-    """0 for a Part or Chapter, 1 for a numbered section, 2 for any other heading."""
-    if _DIVISION_HEAD.match(text):
+# A part labelled by a capital letter, above the roman sections inside it ("B. Doctrinal
+# Difficulties" over "I. Eucharist"), in the documents listed (5.3a, Dec 2026). Elsewhere
+# a lettered heading stays an ordinary one, as the published documents were built.
+_LETTERED_HEAD = re.compile(r"^[A-H][.)]\s+[A-Z]")
+LETTERED_PARTS = {"observations-on-the-final-report-of-arcic",
+                  "circular-letter-on-low-gluten-altar-breads-and-mustum"}
+
+
+def _tier(text: str, lettered: bool = False) -> int:
+    """0 for a Part or Chapter (or, with `lettered`, a lettered part), 1 for a numbered
+    section, 2 for any other heading."""
+    if _DIVISION_HEAD.match(text) or (lettered and _LETTERED_HEAD.match(text)
+                                       and len(text) <= 200):
         return 0
     if _SECTION_HEAD.match(text) or _ROMAN.match(text):
         return 1
     return 2
 
 
-def heading_levels(runs: list[list[str]]) -> list[list[tuple[int, bool]]]:
+def heading_levels(runs: list[list[str]], lettered: bool = False
+                   ) -> list[list[tuple[int, bool]]]:
     """(level, pairs_next) for each heading of one document, given its headings as runs
     printed one straight after another. The tiers the document uses become levels 1 to
     3, and an Introduction or Conclusion takes level 1. A bare label with another heading
     straight after it pairs with that heading at its level, and a heading straight under
     another never skips a level (1 then 3 becomes 1 then 2)."""
-    used = sorted({_tier(t) for run in runs for t in run})
+    used = sorted({_tier(t, lettered) for run in runs for t in run})
     out = []
     for run in runs:
         # A pair reads as one heading: the bare label takes its title's place.
@@ -638,7 +738,8 @@ def heading_levels(runs: list[list[str]]) -> list[list[tuple[int, bool]]]:
             pair = bool(_BARE_LABEL.match(run[k])) and k + 1 < len(run)
             groups.append(run[k:k + 2] if pair else [run[k]])
             k += 2 if pair else 1
-        raw = [1 if _FRAME.match(g[0]) else min(3, min(used.index(_tier(t)) for t in g) + 1)
+        raw = [1 if _FRAME.match(g[0]) else
+               min(3, min(used.index(_tier(t, lettered)) for t in g) + 1)
                for g in groups]
         # A heading printed above another is never deeper than it ("The Council on the
         # Devil" over "1. The text"), only the first level-1 heading of a stack opens a
@@ -664,14 +765,46 @@ def heading_levels(runs: list[list[str]]) -> list[list[tuple[int, bool]]]:
 
 # --------------------------------------------------------------------------- the build
 
+# Pages whose HTML carries characters encoded twice over and then escaped, each with the
+# character it stands for: the page prints "&Acirc;&laquo;People are called to joy", where
+# its other languages print «. Repaired in the markup before parsing, for the listed pages
+# only; each sequence is the page's own, counted when the table was made (Dec 2026).
+_DOUBLE_ENCODED = {
+    "instruction-on-prayers-for-healing": (
+        ("&acirc;&Acirc;&Acirc;&Acirc;\x80&Acirc;&Acirc;&Acirc;\x93", "\u2013"),  # 16, a dash
+        ("&acirc;&Acirc;&Acirc;&Acirc;\x80&Acirc;&Acirc;&Acirc;\x98", "\u2018"),  # 3, an opening quote
+        ("&Acirc;&laquo;", "\u00ab"),    # 57
+        ("&Acirc;&raquo;", "\u00bb"),    # 57
+        ("&Acirc;&sect;", "\u00a7"),     # 17
+        ("&Atilde;&frac14;", "\u00fc"),  # 1, Würzburg in a note
+    ),
+}
+
+
+def page_markup(slug: str, raw: bytes) -> bytes | str:
+    """The page's markup, with `_DOUBLE_ENCODED`'s repairs made where it lists the page."""
+    repairs = _DOUBLE_ENCODED.get(slug)
+    if not repairs:
+        return raw
+    text = raw.decode("utf-8")
+    for bad, good in repairs:
+        if bad not in text:
+            raise ValueError(f"roman-curia: {slug} no longer prints {bad!r}")
+        text = text.replace(bad, good)
+    return text
+
+
+
 def build_document(entry: dict, source_dir: str | None = None) -> Document:
     slug, title = entry["slug"], entry["title"]
     with open(os.path.join(source_dir or _SRC, entry["file"]), "rb") as f:
-        soup = BeautifulSoup(f.read(), "lxml")
+        soup = BeautifulSoup(page_markup(slug, f.read()), "lxml")
     start = (_START_AFTER.get(slug), _START_AT.get(slug), _END_BEFORE.get(slug))
-    facts = _source_facts(BeautifulSoup(str(soup), "lxml"), *start)
+    numbered_tail = slug not in NO_NUMBERED_NOTES
+    facts = _source_facts(BeautifulSoup(str(soup), "lxml"), *start, numbered_tail=numbered_tail,
+                          approval_anywhere=slug in APPROVAL_IN_OPENING)
     lines = [t for _, t in _texts(BeautifulSoup(str(soup), "lxml"), *start)]
-    toks = tokens(soup, *start)
+    toks = tokens(soup, *start, numbered_tail=numbered_tail)
     source_key = f"{COLLECTION}/{entry['file']}"
     did = resolve_document_id(COLLECTION, source_key, (COLLECTION, slug))
     # A document that starts after a preface is dated by the page's datelines, the
@@ -695,7 +828,7 @@ def build_document(entry: dict, source_dir: str | None = None) -> Document:
             runs[-1].append(clean_text(t))
         if k != "title":
             previous = k
-    levels = iter([lv for run in heading_levels(runs) for lv in run])
+    levels = iter([lv for run in heading_levels(runs, slug in LETTERED_PARTS) for lv in run])
 
     passages: list[Passage] = []
     seen: set[str] = set()
@@ -742,6 +875,9 @@ def build_document(entry: dict, source_dir: str | None = None) -> Document:
     def part_name() -> str:
         if sec_ord == 0:
             return "Introduction"
+        lettered = re.match(r"([A-H])[.)]\s", clabel)  # "B. Communion ...", "A) Decisions"
+        if lettered:
+            return lettered.group(1)
         m = _ROMAN_PREFIX.match(clabel)
         return m.group(1) if m else (clabel if len(clabel) <= 30 else f"Part {sec_ord}")
 

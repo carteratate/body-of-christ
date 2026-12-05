@@ -736,6 +736,45 @@ ROMAN_CURIA = [
     # (neither page names an ICEL translation; 5.2).
     ("Redemptionis Sacramentum", _CDWDS, 2004, "Instruction", _CCDDS + "rc_con_ccdds_doc_20040423_redemptionis-sacramentum_en.html"),
     ("Directory on Popular Piety and the Liturgy", _CDWDS, 2001, "Directory", _CCDDS + "rc_con_ccdds_doc_20020513_vers-direttorio_en.html"),
+    # 5.3a, further DDF teaching texts (Carter, 5 Dec 2026): Venite ad me and the 34 other
+    # English teaching documents in the office's complete list that the scope above lets
+    # in, from the 2026-11-29 expansion sweep (section 3). Appended, so the 62 above keep
+    # their order.
+    ("Venite ad Me", _DDFN, 2026, "Considerations", _DDF + "rc_ddf_doc_20261022_venite-ad-me_en.html"),
+    ("Profession of Faith and Oath of Fidelity", _CDF, 1989, "Profession of Faith", _DDF + "rc_con_cfaith_doc_19880701_professio-fidei_en.html"),
+    ("Instruction on Prayers for Healing", _CDF, 2000, "Instruction", _DDF + "rc_con_cfaith_doc_20001123_istruzione_en.html"),
+    ("Note on the Force of the Doctrinal Decrees Concerning the Thought and Work of Fr Antonio Rosmini Serbati", _CDF, 2001, "Note", _DDF + "rc_con_cfaith_doc_20010701_rosmini_en.html"),
+    ("Decisions on the Translation of Carnis Resurrectionem in the Apostles' Creed", _SCDF, 1983, "Decisions", _DDF + "rc_con_cfaith_doc_19831214_carnis-resurrectionem_en.html"),
+    ("Responses on Sterilization in Catholic Hospitals", _SCDF, 1975, "Responses", _DDF + "rc_con_cfaith_doc_19750313_quaecumque-sterilizatio_en.html"),
+    ("Observations on the Final Report of ARCIC", _SCDF, 1982, "Observations", _DDF + "rc_con_cfaith_doc_19820327_animadversiones_en.html"),
+    ("Letter to Bishop Alan Clark on the Final Report of ARCIC", _SCDF, 1982, "Letter", _DDF + "rc_con_cfaith_doc_19820327_arcic_en.html"),
+    ("Observations on Salvation and the Church of ARCIC II", _CDF, 1988, "Observations", _DDF + "rc_con_cfaith_doc_19881118_chiesa-salvezza_en.html"),
+    ("Notification on the Abolition of the Index of Books", _SCDF, 1966, "Notification", _DDF + "rc_con_cfaith_doc_19660614_de-indicis-libr-prohib_en.html"),
+    ("Decree on Canons 1399 and 2318 No Longer in Force", _SCDF, 1966, "Decree", _DDF + "rc_con_cfaith_doc_19661115_decretum_en.html"),
+    ("Letter to Ordinaries on the Norms for Exorcism", _SCDF, 1985, "Letter", _DDF + "rc_con_cfaith_doc_19850924_exorcism_en.html"),
+    ("The Moral Norm of Humanae Vitae and Pastoral Duty", _CDF, 1989, "Note", _DDF + "rc_con_cfaith_doc_19890216_norma-morale_en.html"),
+    ("Sacramentum Paenitentiae", _SCDF, 1972, "Norms", _DDF + "rc_con_cfaith_doc_19720616_sacramentum-paenitentiae_en.html"),
+    ("Response on General Absolution", _SCDF, 1978, "Response", _DDF + "rc_con_cfaith_doc_19780120_assoluzione-generale_en.html"),
+    ("Cum de Fragmentis", _SCDF, 1972, "Declaration", _DDF + "rc_con_cfaith_doc_19720502_de-fragmentis-eucharisticis_en.html"),
+    ("Letter on the Indissolubility of Marriage", _SCDF, 1973, "Letter", _DDF + "rc_con_cfaith_doc_19730411_indissolubilitate-matrimonii_en.html"),
+    ("Declaration on the Approval of Translations of the Sacramental Formulas", _SCDF, 1974, "Declaration", _DDF + "rc_con_cfaith_doc_19740125_instauratio-liturgica_en.html"),
+    ("Decree on the Public Celebration of Mass for Other Christians Who Have Died", _SCDF, 1976, "Decree", _DDF + "rc_con_cfaith_doc_19760611_aliis-christianis-defunctis_en.html"),
+    ("Decree on Cases in Which Impotence Renders Marriage Null", _SCDF, 1977, "Decree", _DDF + "rc_con_cfaith_doc_19770513_impotentia_en.html"),
+    ("Declaration on the Status of Catholics Becoming Freemasons", _SCDF, 1981, "Declaration", _DDF + "rc_con_cfaith_doc_19810217_massoni_en.html"),
+    ("Responses on Communion by Intinction and under the Species of Wine Alone", _SCDF, 1982, "Responses", _DDF + "rc_con_cfaith_doc_19821029_per-intinctionem_en.html"),
+    ("Letter on the Cremation of Amputated Members and Foetuses", _SCDF, 1967, "Letter", _DDF + "rc_con_cfaith_doc_19670307_dubia-prop-foetus_en.html"),
+    ("Notification on the Validity of Baptism Conferred by the Christian Community", _CDF, 1991, "Notification", _DDF + "rc_con_cfaith_doc_19910309_bapt-christian-community_en.html"),
+    ("Notification on the Validity of Baptism Conferred in The New Church", _CDF, 1992, "Notification", _DDF + "rc_con_cfaith_doc_19921120_bapt-new-church_en.html"),
+    ("Concerning the Reply on the Teaching Contained in Ordinatio Sacerdotalis", _CDF, 1995, "Commentary", _DDF + "rc_con_cfaith_doc_19951028_commento-dubium-ordinatio-sac_en.html"),
+    ("Circular Letter on Low-Gluten Altar Breads and Mustum", _CDF, 2003, "Letter", _DDF + "rc_con_cfaith_doc_20030724_pane-senza-glutine_en.html"),
+    ("Commentary on the Responses Regarding Certain Aspects of the Doctrine on the Church", _CDF, 2007, "Commentary", _DDF + "rc_con_cfaith_doc_20070629_commento-responsa_en.html"),
+    ("Commentary on the Responses on Artificial Nutrition and Hydration", _CDF, 2007, "Commentary", _DDF + "rc_con_cfaith_doc_20070801_nota-commento_en.html"),
+    ("Note on the Banalization of Sexuality", _CDF, 2010, "Note", _DDF + "rc_con_cfaith_doc_20101221_luce-del-mondo_en.html"),
+    ("Note with Pastoral Recommendations for the Year of Faith", _CDF, 2012, "Note", _DDF + "rc_con_cfaith_doc_20120106_nota-anno-fede_en.html"),
+    ("Article of Commentary on the Responsum ad Dubium on Blessings", _CDF, 2021, "Commentary", _DDF + "rc_con_cfaith_doc_20210222_articolo-responsum-dubium-unioni_en.html"),
+    ("Letter on Eucharistic Communion for Single Mothers", _DDFN, 2023, "Letter", _DDF + "rc_ddf_doc_20231213_risposta-madri-single_en.html"),
+    ("Instruction on Social Communication and the Doctrine of the Faith", _CDF, 1992, "Instruction", _DDF + "rc_con_cfaith_doc_19920330_istruzione-pccs_en.html"),
+    ("Letter to the Brothers of Charity on Patients in Psychiatric Hospitals", _CDF, 2020, "Letter", _DDF + "rc_con_cfaith_doc_20200330_lettera-fratellidellacarita-belgio_en.html"),
 ]
 
 

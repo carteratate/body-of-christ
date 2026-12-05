@@ -650,6 +650,26 @@
   "sha1": "4f61e5db5a7a18b63ae26cc410187434f6fa61b9"
  },
  {
+  "document_id": "20830564-4185-5a4d-9873-031cba6ee9fa",
+  "anchor": "letter-to-the-brothers-of-charity-on-patients-in-psychiatric-hospitals/sec-0/part-1",
+  "collection": "roman-curia",
+  "title": "Letter to the Brothers of Charity on Patients in Psychiatric Hospitals",
+  "language": "fr",
+  "words": 8,
+  "starts": "association provincialat des frères de la",
+  "sha1": "c775e8ce2fd6877b33798a1aa2dddab4ef785ce3"
+ },
+ {
+  "document_id": "20830564-4185-5a4d-9873-031cba6ee9fa",
+  "anchor": "letter-to-the-brothers-of-charity-on-patients-in-psychiatric-hospitals/sec-0/part-5",
+  "collection": "roman-curia",
+  "title": "Letter to the Brothers of Charity on Patients in Psychiatric Hospitals",
+  "language": "fr",
+  "words": 8,
+  "starts": "association provincialat des frères de la",
+  "sha1": "c775e8ce2fd6877b33798a1aa2dddab4ef785ce3"
+ },
+ {
   "document_id": "237081c4-64d8-52d2-a19e-66d6e5f01f1f",
   "anchor": "second-council-of-lyons/canon/10",
   "collection": "councils",
@@ -1768,6 +1788,16 @@
   "words": 5,
   "starts": "jesus ut unum sint jn",
   "sha1": "6389582c2973634ba67e9a3f365a25162ba13188"
+ },
+ {
+  "document_id": "92bbeb91-9e2b-57ec-8217-f003e79c3b19",
+  "anchor": "concerning-the-reply-on-the-teaching-contained-in-ordinatio-sacerdotalis/sec-0/part-5",
+  "collection": "roman-curia",
+  "title": "Concerning the Reply on the Teaching Contained in Ordinatio Sacerdotalis",
+  "language": "la",
+  "words": 14,
+  "starts": "quod semper quod ubique et quod",
+  "sha1": "592947dbb2b1fb2a337012005ce37e950bb0f06a"
  },
  {
   "document_id": "92c7ab9f-fe71-5247-8669-44fbc67085a4",
