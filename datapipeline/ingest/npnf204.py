@@ -135,14 +135,20 @@ DOCUMENTS: dict[str, tuple[Doc, ...]] = {
                                     "Egypt and Libya"),
         Doc("p43", "p75", _SARDICA, "Encyclical Letter of the Council of Sardica"),),
     "xiii.ii.i.iv": (
-        Doc("p3", "p9", "Constantius II", "Letters of Constantius to Athanasius"),
+        Doc("p3", "p3", "Constantius II", "First Letter of Constantius to Athanasius"),
+        Doc("p5", "p6", "Constantius II", "Second Letter of Constantius to Athanasius"),
+        Doc("p8", "p9", "Constantius II", "Third Letter of Constantius to Athanasius"),
         Doc("p13", "p17", "Julius I", "Letter of Julius to the Church of Alexandria"),
-        Doc("p22", "p27", "Constantius II", "Letters of Constantius to the Bishops and "
-                                            "the People of Alexandria"),
+        Doc("p22", "p23", "Constantius II", "Letter of Constantius to the Bishops and "
+                                            "Presbyters"),
+        Doc("p25", "p27", "Constantius II", "Letter of Constantius to the People of "
+                                            "Alexandria"),
         Doc("p30", "p32", "Constantius II", "Letter of Constantius to Nestorius"),
         Doc("p35", "p36", "Council of Jerusalem (346)", "Letter of the Council of "
                                                        "Jerusalem (346)"),
-        Doc("p45", "p53", "Ursacius and Valens", "Letters of Ursacius and Valens"),),
+        Doc("p45", "p51", "Ursacius and Valens", "Letter of Ursacius and Valens to Julius"),
+        Doc("p52", "p53", "Ursacius and Valens", "Letter of Ursacius and Valens to "
+                                                 "Athanasius"),),
     "xiii.ii.ii.i": (
         Doc("p12", "p13", "Constantine I", "Part of a Letter from the Emperor Constantine"),
         Doc("p20", "p23", "Constantine I", "Letter of Constantine to the People of "
@@ -165,7 +171,7 @@ DOCUMENTS: dict[str, tuple[Doc, ...]] = {
                                                     "Mareotis to the Prefect"),
         Doc("p52", "p53", "Bishops of Egypt", "Letter of the Bishops of Egypt to the "
                                               "Council of Tyre"),
-        Doc("p57", "p58", "Bishops of Egypt", "Letter of the Bishops of Egypt to Count "
+        Doc("p56", "p58", "Bishops of Egypt", "Letter of the Bishops of Egypt to Count "
                                               "Dionysius"),
         Doc("p59", "p61", "Bishops of Egypt", "Another Letter of the Bishops of Egypt to "
                                               "Count Dionysius"),
@@ -277,6 +283,70 @@ DOCUMENTS: dict[str, tuple[Doc, ...]] = {
     "xxv.iii.iv.xii": (Doc("p3", "p3", "Anonymous", "From the Life of Pachomius"),),
     "xxv.iii.iv.xiii": (Doc("p2", "p2", "Anonymous", "From the Life of Pachomius"),),
 }
+
+
+# Each quoted document's date, as Athanasius's account or the document itself gives it
+# (Quasten, Patrología II, pp. 38-40, for the dossier's order), by (chapter div, first
+# paragraph): (year, as shown). A card shows its work's date, so a document never takes
+# the date of the work that quotes it.
+_TYRE = (335, "335")
+DATES = {
+    # Defence Against the Arians
+    ("xiii.ii.i.i", "p17"): (338, "338"),
+    ("xiii.ii.i.ii", "p8"): (341, "341"),
+    **{("xiii.ii.i.iii", f): (343, "343") for f in ("p13", "p31", "p43")},
+    **{("xiii.ii.i.iv", f): (None, "after 343") for f in ("p3", "p5", "p8")},
+    **{("xiii.ii.i.iv", f): (346, "346") for f in ("p13", "p22", "p25", "p30", "p35")},
+    **{("xiii.ii.i.iv", f): (347, "347") for f in ("p45", "p52")},
+    **{("xiii.ii.ii.i", f): (331, "c. 331 to 335")
+       for f in ("p12", "p20", "p28", "p37", "p43", "p49", "p55", "p62")},
+    ("xiii.ii.ii.ii", "p6"): (None, "after 325"),
+    **{("xiii.ii.ii.ii", f): _TYRE
+       for f in ("p27", "p33", "p41", "p44", "p52", "p56", "p59", "p65", "p70", "p82", "p91",
+                 "p98")},
+    ("xiii.ii.ii.ii", "p108"): (337, "337"),
+    # De Decretis
+    **{("xiv.ii.vi", f): (None, "3rd century") for f in ("p4", "p10", "p13")},
+    # Apology to Constantius
+    ("xviii.ii.xxiii", "p3"): (350, "350"),
+    ("xviii.ii.xxx", "p2"): (356, "356"),
+    ("xviii.ii.xxxi", "p3"): (356, "356"),
+    # History of the Arians
+    ("xx.ii.i", "p41"): (337, "337"),
+    **{("xx.ii.iii", f): (346, "346") for f in ("p50", "p53", "p57")},
+    ("xx.ii.iii", "p63"): (350, "350"),
+    **{("xx.ii.iii", f): (347, "347") for f in ("p75", "p79")},
+    ("xx.ii.vi", "p13"): (356, "c. 356"),
+    ("xx.ii.viii", "p121"): (356, "356"),
+    # The Thalia and Arius's letter, before Nicaea; Asterius, before the Dedication
+    ("xxi.ii.i.ii", "p3"): (None, "before 325"),
+    # De Synodis
+    ("xxii.ii.i", "p38"): (359, "359"),
+    **{("xxii.ii.i", f): (359, "359") for f in ("p48", "p56")},
+    **{("xxii.ii.ii", f): (None, "before 325") for f in ("p5", "p14")},
+    **{("xxii.ii.ii", f): (None, "before 341") for f in ("p32", "p36")},
+    ("xxii.ii.ii", "p43"): _TYRE,
+    **{("xxii.ii.ii", f): (341, "341") for f in ("p48", "p54", "p69", "p79")},
+    ("xxii.ii.ii", "p88"): (344, "344"),
+    ("xxii.ii.ii", "p123"): (351, "351"),
+    ("xxii.ii.ii", "p171"): (357, "357"),
+    ("xxii.ii.ii", "p180"): (359, "359"),
+    ("xxii.ii.ii", "p189"): (360, "360"),
+    ("xxii.ii.iii", "p45"): (None, "3rd century"),
+    **{("xxii.ii.iii", f): (359, "359") for f in ("p96", "p101")},
+    # The Tome
+    **{("xxiii.ii", f): (362, "362") for f in ("p56", "p57", "p60")},
+    # The Letter to Jovian
+    **{("xxv.iii.iv.xi", f): (363, "363") for f in ("p2", "p23")},
+}
+
+
+def date_of(chapter: str) -> tuple[int | None, str] | None:
+    """The date of the quoted document `prepare` made chapter `chapter` for, or None."""
+    doc = PARTS.get(chapter)
+    if doc is None:
+        return None
+    return DATES.get((CONTINUES.get(chapter, chapter), doc.first))
 
 
 # Paragraphs cut under rule A, by chapter div: a writer rule A leaves out, quoted in
@@ -508,8 +578,16 @@ _TEXT_CLASS_SUMMARIES = frozenset({"xvii.ii"})
 # (De Synodis's "Interpretation of the Letter", the Deposition's "A Copy."), and the
 # Letter to Jovian's inner title and appendix line.
 LINES = frozenset({"viii.ii-p3", "viii.ii-p7", "ix.ii-p3", "ix.ii-p14", "xiii.ii.i.i-p3",
+                   # The editors' captions over Ursacius and Valens's letter to Julius and
+                   # over Hemerius's, printed in a text class.
+                   "xiii.ii.i.iv-p45", "xiii.ii.ii.ii-p91",
                    "xxv.iii.iv.xi-p2",
                    "xxii.ii.iii-p96", "xxv.iii.iv.xi-p5", "xxv.iii.iv.xi-p22"})
+# Festal Letters known only by their opening words, which the head line quotes ("…of which
+# the commencement is, ‘Again the season of the day of the living Passover.’"): the head
+# line stays for those words, and only what precedes them is cut, by paragraph id
+# (`church_fathers._NpnfEditor`).
+OPENINGS = frozenset({"xxv.iii.iii.xix-p1", "xxv.iii.iii.xxii-p1", "xxv.iii.iii.xxix-p1"})
 # A letter's head line: "Letter I.—For 329. …", "From Letter XXII.—(For 350.)", "*XII.—…",
 # "Letter XLVI.—Letter to the Mareotis from Sardica, a.d. 343–4.", "Another Fragment."
 _LETTER = re.compile(r"^(?:From )?(?:Letter |\*)([IVXLC]+)\.—\s*(.*)$")
@@ -636,6 +714,8 @@ def _head(w: AthWork, div, kind) -> Head:
                     title = f"{title}. {LETTER_TITLES[div_id]}"
                 head.letter = (head.number, title)
                 head.title = head.title or title
+                if b.get("id") in OPENINGS:
+                    continue            # its opening words stay; the rest is cut as a span
             else:
                 # "Another Fragment." of the letter before it: its second, third…
                 _last_letter[1] += 1

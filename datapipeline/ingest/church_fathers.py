@@ -884,6 +884,15 @@ class _NpnfEditor(Editor):
                 if id(block) not in read:
                     edit.removed.append(Removed(edit.locators[id(block)], "bracket",
                                                 span.strip()))
+            if self.source_file == npnf204.FILE and block.get("id") in npnf204.OPENINGS:
+                # A Festal Letter known by its opening words: the head line before them goes
+                # (with any note in it), the quoted words stay.
+                at = marked.index("\u2018")
+                head, marked = marked[:at], marked[at:]
+                notes = notes[head.count("\u2063"):]
+                if id(block) not in read:
+                    edit.removed.append(Removed(edit.locators[id(block)], "heading",
+                                                " ".join(head.replace("\u2063", "").split())))
             if self.source_file in _BRACKETED_SECTIONS:
                 marked = _BRACKETED_SECTION.sub(r"\1.", marked)
             if self.source_file in _ORDER_MARKED and (block.get("id") or "").startswith(
@@ -1465,8 +1474,9 @@ def _npnf_document(filename, w: NpnfWork, work, parent_map):
         if w.style == "athanasius" and eid in npnf204.PARTS:
             # A document by another writer the work quotes: a work of its own (D6).
             doc = npnf204.PARTS[eid]
+            year, shown = npnf204.date_of(eid) or (None, None)
             works.append(Work(work_key=eid, ordinal=len(works) + 1, title=doc.title,
-                              author=doc.writer))
+                              author=doc.writer, year=year, date_display=shown))
             # Inside a letter (Jovian's to Athanasius, a passage of the Life of Pachomius
             # over a letter to Orsisius), the label names the letter it stands in.
             letter = npnf204.HEADS[npnf204.CONTINUES.get(eid, eid)].letter if w.letters \

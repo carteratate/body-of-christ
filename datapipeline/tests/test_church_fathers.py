@@ -579,6 +579,27 @@ def test_npnf204_left_out_works_are_not_built(fathers):
     assert not [p for p in letters.passages if "Lucifer" in p.chapter_label]
 
 
+def test_npnf204_rejected_documents_are_the_ranges(athanasius):
+    """Each quoted document Athanasius refutes (`npnf204.Doc.rejected`) is one range of
+    `registry/rejected_voice_ranges.json`, under the same label, and no other range names
+    the volume's documents."""
+    from ingest import npnf204
+    from registry import rejected_voice as rv
+    ids = {d.id for d in athanasius.values()}
+    ranges = {(r.first_anchor, r.label) for r in rv.load_ranges() if r.document_id in ids}
+    assert ranges == {(chapter, doc.rejected) for chapter, doc in npnf204.PARTS.items()
+                      if doc.rejected}
+
+
+def test_npnf204_quoted_documents_keep_their_own_dates(athanasius):
+    defence = athanasius["xiii.ii"]
+    jerusalem = next(w for w in defence.works if w.title == "Letter of the Council of "
+                                                         "Jerusalem (335)")
+    assert jerusalem.date_display == "335"
+    synods = athanasius["xxii.ii"]
+    assert next(w for w in synods.works if w.title == "Creed of Constantinople").year == 360
+
+
 def test_npnf204_references_are_unique(athanasius):
     for d in athanasius.values():
         refs = [p.reference for p in d.passages]

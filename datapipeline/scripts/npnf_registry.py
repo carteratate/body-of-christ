@@ -707,6 +707,13 @@ TRANSLATORS = {"npnf110.xml#iii": "George Prevost; revised by M. B. Riddle",
                "npnf204.xml#xvi.ii": "H. Ellershaw",
                **{f"npnf204.xml#{k}": "Henry Burgess; revised by Miss Payne Smith"
                   for k in ("xxv.iii.ii", "xxv.iii.iii")}}
+# A volume's shared facts where its only row is a built work's, whose own facts differ
+# (On the Incarnation's row records that its translation was first printed in 1885).
+VOLUME_FACTS = {"church-fathers/npnf204.xml": {
+    "edition": "Nicene and Post-Nicene Fathers, 2nd series, vol. 4, Athanasius: Select Works and "
+               "Letters, ed. Archibald Robertson (New York: Christian Literature Company; "
+               "Oxford: Parker, 1892)",
+    "translator": "several (named in the volume)", "first_published": 1892}}
 # Works first published after the volume row's year: Parker's part 2, the Hierarchies (1899).
 FIRST_PUBLISHED = {"dionysius-works.xml#iii.ii": 1899, "dionysius-works.xml#iii.iii": 1899}
 
@@ -737,6 +744,11 @@ def rights_rows(documents) -> list[dict]:
         # another writer in a one-author volume (NPNF2-04's anonymous chronicle) takes the
         # volume's row.
         planned = [r for r in rows if r["source_path"] == path and r["document_id"] is None]
+        # A volume whose only row is a built work's (NPNF2-04: On the Incarnation's, 1.8d)
+        # lends that row's shared facts to the others until they have rows of their own.
+        planned = planned or [{**r, "work": None, "document_id": None,
+                               **VOLUME_FACTS.get(path, {})}
+                              for r in rows if r["source_path"] == path][:1]
         key = (path, d.author) if any(r["author"] == d.author for r in planned) else (path,)
         volume = volumes.get(key) or next(
             r for r in planned if len(key) == 1 or r["author"] == d.author)
