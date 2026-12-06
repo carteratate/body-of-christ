@@ -416,7 +416,7 @@ def _title_and_greeting(document: Document, letter: list) -> tuple[str, str] | N
     head = lines[number].split("—", 1)
     # NPNF2-06 prints it after the number and a full stop: "Letter XIV. To Heliodorus,
     # Monk."; the greeting is the letter's first line after Fremantle's summary (5.6a).
-    one_line = re.match(r"^(?:Epistle|Letter) [IVXLC]+\.\s+(\S.*)$", lines[number])
+    one_line = re.match(r"^Letter [IVXLC]+\.\s+(\S.*)$", lines[number])
     if one_line and len(head) == 1:
         title = one_line.group(1).strip()
         greeting = next((line for line in lines[number + 1:] if line[:1].isdigit()
