@@ -2720,6 +2720,16 @@
   "sha1": "6ae2daa6bad90e74a3ccb89269ce8d8b815af39a"
  },
  {
+  "document_id": "eaff0614-6667-5bf8-86a5-0c188f2781a6",
+  "anchor": "u3",
+  "collection": "medieval",
+  "title": "Moral Philosophy: Ethics, Deontology and Natural Law",
+  "language": "la",
+  "words": 8,
+  "starts": "telos st thomas ea quae sunt",
+  "sha1": "6e88a32dcde8240f4d50f4e87167a1a981d36a87"
+ },
+ {
   "document_id": "eb423a0c-1058-5124-ac7e-c5ab377b9ed4",
   "anchor": "ut-unum-sint/1",
   "collection": "encyclicals",
