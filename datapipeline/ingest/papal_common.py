@@ -1012,13 +1012,402 @@ def _end_of(numbered: dict[int, tuple[int, str]], number: int | None) -> int | N
     return next((i for i, (n, _) in sorted(numbered.items()) if n == number), None)
 
 
-def tokens(soup, slug: str | None = None) -> list[Token]:
+# A law's article, the unit it is cited by: "Art. 48 —", "Art 1.", "Article 5", "Can. 1671
+# §1" (papal coverage plan, phase 3). Not an article the law quotes to amend it ("Art. 1:",
+# "Art. 2.5:").
+_ARTICLE_LINE = re.compile(r"^(Art\.?|Article|Can\.)\s*(\d{1,4}|[IVXL]{1,7})\b(?![\w.]*:)(?!\s+of\b)")
+_LAW_DIVISION = re.compile(r"^(?:Title|Section|Chapter|Part|Appendix|Book|TITLE|SECTION|"
+                           r"CHAPTER|PART|APPENDIX|BOOK|General Norms|GENERAL NORMS)\b")
+_ARTICLES_MIN = 3
+_TITLE_ONLY_MAX = 150
+# A conclusion the law prints under its own heading (Ex Corde Ecclesiae): its paragraphs.
+_CONCLUSION_HEADING = re.compile(r"^\s*CONCLUSION\b", re.IGNORECASE)
+# A law that enacts a single canon (Magnum Principium's Can. 838).
+_ARTICLES_MIN_FOR = {"magnum-principium": 1}
+# After an instrument's last article, what continues it: a "§ 2.", a numbered or lettered
+# item, a quotation, an article or canon it amends ("Art. 10.1:", "CCEO – can. 1054 §1:").
+# Anything else before the dating line is the closing.
+_CONTINUATION = re.compile(r"^(?:§|\d{1,3}\s*[.)°]|[a-z]\)|\(\w{1,4}\)|[“\"«‘']"
+                           r"|(?:Art\.?|Article|Can\.|CCEO|CIC)\b)")   # an amended article quoted
+# A law's provision numbered "1)" (Divinus Perfectionis Magister).
+_PROVISION = re.compile(r"^(\d{1,2})\)\s+\S")
+# An article's number and title over the canons it groups (Mitis Iudex Dominus Iesus).
+_ARTICLE_TITLE = re.compile(r"^(?:Art\.?|Article)\s*\d{1,4}\s*[-–—]\s*[A-Z][^.;:]{0,80}$")
+_ARTICLE_BARE = re.compile(r"(?:Art\.?|Article|Can\.)\s*\d{1,4}\.?")
+# Articles numbered by a Roman numeral, standing alone ("I", "II", …: Apostolica
+# Sollicitudo, which cites them as "articles V and VIII") or opening the text ("IV. § 1.
+# In other cases …": Causas Matrimoniales).
+_ROMAN_ARTICLE = re.compile(r"^([IVXL]{1,7})(?:$|\s?\.\s)")
+
+
+def _roman(text: str) -> int:
+    values = {"I": 1, "V": 5, "X": 10, "L": 50}
+    total = 0
+    for a, b in zip(text, text[1:] + " "):
+        total += -values[a] if values.get(b, 0) > values[a] else values[a]
+    return total
+
+
+def tokens(soup, slug: str | None = None, articles: bool = False) -> list[Token]:
     """The document as an ordered list of tokens (see the module's docstring). `slug`
-    selects the per-document ends in `_LAST_PARAGRAPH` and `_LIST_END`."""
+    selects the per-document ends in `_LAST_PARAGRAPH` and `_LIST_END`. With `articles`
+    (Church law's legislation), a page that sets out articles ("Art. 1") from some point
+    on is read as its introduction, then one `article` token per article."""
+    if articles:
+        _split_double_breaks(soup)
+    if articles:        # an article's number set apart ("<center><i>Art. 1</i></center>",
+        for el in soup.find_all("center"):          # Quaerit Semper) is the article's
+            if _ARTICLE_LINE.match(el.get_text(" ", strip=True)):
+                el.name = "p"
     items = _fix_numbers(read_items(soup), slug)
+    if articles:
+        items = _split_articles([x for x in items if not PUBLICATION_NOTE.match(x.text)])
+        note = max((i for i, x in enumerate(items) if TRANSLATION_NOTE.match(x.text)),
+                   default=None)
+        if note is not None and any(_DATING.match(x.text) for x in items[:note]):
+            items = items[:note]        # the translator's note after the text (Pastor Bonus)
+        at = [i for i, x in enumerate(items) if _ARTICLE_LINE.match(x.text)]
+        roman = [i for i, x in enumerate(items) if _ROMAN_ARTICLE.match(x.text)]
+        parts = any(_ROMAN_ARTICLE.fullmatch(items[i].text) and i + 1 < len(items)
+                    and _law_heading(items[i + 1].text) for i in roman)  # a part's number
+        if len(at) < _ARTICLES_MIN and len(roman) >= _ARTICLES_MIN and not parts \
+                and [_roman(_ROMAN_ARTICLE.match(items[i].text).group(1)) for i in roman] \
+                == list(range(1, len(roman) + 1)):
+            at = roman
+        provisions = [i for i, x in enumerate(items) if _PROVISION.match(x.text)]
+        if len(at) < _ARTICLES_MIN and len(provisions) >= _ARTICLES_MIN \
+                and [int(_PROVISION.match(items[i].text).group(1)) for i in provisions] \
+                == list(range(1, len(provisions) + 1)):
+            at = provisions     # "1) It is the right of diocesan Bishops …" (Divinus
+                                # Perfectionis Magister), cited "No. 1"
+        if len(at) >= _ARTICLES_MIN_FOR.get(slug, _ARTICLES_MIN):
+            start = at[0]
+            while start and _law_heading(items[start - 1].text):    # the first heading
+                start -= 1                                          # belongs to the law
+            head = _parts(items[:start], slug)
+            return head + _article_tokens(items[start:], roman=at == roman,
+                                          provision=at == provisions)
+        if sum(1 for x in items if _ROMAN_ALONE.match(x.text)) >= 2:   # its parts' numbers,
+            items = [x._replace(text=x.text.rstrip("."),               # "I." "II.", head
+                                segment=Segment(x.segment.locator, x.text.rstrip(".")))
+                     if _ROMAN_ALONE.match(x.text) else x for x in items]  # their sections
     if slug in _PARTED:
         return _parted_tokens(items, slug)
     return _item_tokens(items, slug)
+
+
+# An article run on to the sentence before it ("… we decree the following: <br><br> Art 1.").
+_ARTICLE_RUN_ON = re.compile(
+    r"(?<=[.:;!?\"”’)\]])\s+(?=(?:Art\.?|Article|Can\.)\s*\d{1,4}\b(?![\w.]*:)[.,]?\s)")
+
+
+def _split_articles(items: list[_Item]) -> list[_Item]:
+    """Each article run on inside another block becomes a block of its own."""
+    out = []
+    for item in items:
+        loc, start = item.segment.locator, 0
+        for m in [*_ARTICLE_RUN_ON.finditer(item.text), None]:
+            part = item.text[start:m.start() if m else None].strip()
+            out.append(item._replace(text=part, segment=Segment(loc, part))
+                       if start or m else item)
+            start = m.end() if m else start
+    return out
+
+
+# A part of a law's introduction, numbered by a Roman numeral ("I.", "II. NORMS FOR …").
+_PART_LINE = re.compile(r"^([IVXL]{1,7})\.(?:\s|$)")
+# A law's printed index: its heading, and the lines under it that name a part and the
+# articles it holds ("Secretariat of State (art. 44-52)") or are short and unpunctuated;
+# a part's bare number ("I.") ends it. checks/source_text.py reads the same lines as contents.
+CONTENTS_HEADING = re.compile(r"^(?:INDEX|(?:TABLE OF )?CONTENTS)$", re.I)
+_CONTENTS_ENTRY = re.compile(r"\((?:cf\.\s*)?arts?\.", re.I)
+_CONTENTS_LINE_MAX = 80
+_CONTENTS_STOP = re.compile(r"[.!?:;”\"]$")
+_ROMAN_ALONE = re.compile(r"^[IVXL]{1,7}\.?$")
+
+
+def contents_line(text: str) -> bool:
+    """A line of a law's printed index, under its heading."""
+    return bool(_CONTENTS_ENTRY.search(text) or (len(text) < _CONTENTS_LINE_MAX
+                                                 and not _CONTENTS_STOP.search(text)))
+
+
+def _without_contents(items: list[_Item]) -> list[_Item]:
+    """A law's introduction without its printed index (Praedicate Evangelium's INDEX)."""
+    out, contents = [], False
+    for item in items:
+        text = " ".join(item.text.split())
+        if CONTENTS_HEADING.match(text):
+            contents = True
+            continue
+        contents = contents and not _NUM.match(text) and contents_line(text) \
+            and not is_shouting(text)
+        if not contents:
+            out.append(item)
+    return out
+
+
+def _parts(items: list[_Item], slug: str | None) -> list[Token]:
+    """A law's introduction as tokens. Where it falls into parts, each numbered "I.", "II."
+    and each numbering its paragraphs from 1 again (Ecclesiae Sanctae; Praedicate
+    Evangelium's preamble and principles), each part is read alone and its paragraphs
+    carry the part's number."""
+    items = _without_contents(items)
+    cuts = [i for i, x in enumerate(items)
+            if _PART_LINE.match(x.text) and (_ROMAN_ALONE.match(x.text) or is_shouting(x.text))]
+    parts = [items[a:b] for a, b in zip([0, *cuts], [*cuts, len(items)])]
+    restarts = sum(any(_NUM.match(x.text) and int(_NUM.match(x.text).group(1)) == 1 for x in part)
+                   for part in parts)
+    if len(cuts) < 2 or restarts < 2:
+        return _item_tokens(items, slug) if items else []
+    toks = _item_tokens(parts[0], slug) if parts[0] else []
+    for part in parts[1:]:
+        roman = _PART_LINE.match(part[0].text).group(1)
+        heads = [part[0]]
+        while len(heads) < len(part) and _law_heading(part[len(heads)].text) \
+                and not _NUM.match(part[len(heads)].text):
+            heads.append(part[len(heads)])      # the part's title: "II." "PRINCIPLES AND …"
+        toks.append(Token("section", None, " ".join(h.text for h in heads),
+                          [h.segment for h in heads]))
+        toks += [t._replace(part=roman) if t.kind == "para"
+                 else t._replace(kind="preface") if t.kind == "preamble" else t
+                 for t in _item_tokens(part[len(heads):], slug)]
+    return toks
+
+
+# The Pope's name under the dating line ("FRANCISCUS", "PAULUS PP. VI").
+_SIGNATURE_NAME = re.compile(r"^(?:[A-Z]{3,}\s+){0,2}[A-Z]{3,}(?:\s+PP\.)?(?:\s+[IVX]+)?\.?$")
+# Where a law was printed, under it ("L'Osservatore Romano, Weekly edition in English, 15
+# January 2021"), and the translator's note after it; checks/source_text.py reads both as
+# the site's apparatus.
+PUBLICATION_NOTE = re.compile(r"^\*?\s*L['’]Osservatore Romano\s*,?\s*Weekly [Ee]dition\b")
+TRANSLATION_NOTE = re.compile(r"^\s*TRANSLATION NOTE\s*$")
+
+
+def signed_notes(dated: str, signed: str, text: str) -> bool:
+    """A law's notes, printed straight after its dating line and the Pope's signature:
+    the first note follows his name ("POPE BENEDICT XVI", "1. PIUS X, Apostolic
+    Constitution …"; "FRANCIS", "[1] Cf. …"). checks/source_text.py reads them as notes."""
+    return bool(_DATING.match(dated) and (_SIGNATURE_NAME.match(signed)
+                                          or _POPE_SIGNATURE.match(signed))
+                and _NOTE_ONE.match(text))
+
+
+_SLUG_WORDS = re.compile(r"[^a-z0-9]+")
+# A law's part: its bare number, then its title (Divinus Perfectionis Magister).
+_NUMBERED_PART = re.compile(r"^([IVXL]{1,7}) ([A-Z].*)$")
+# The Pope's name, which ends a closing ("Francis", "FRANCISCUS", "BENEDICTUS PP. XVI"): what
+# follows is no longer the closing (Mitis Iudex's procedural rules).
+_POPE_NAME_LINE = re.compile(r"^(?:[A-Z][a-z]+|[A-Z]{3,}(?:\s+[A-Z]{3,}){0,2})(?:\s+PP\.)?"
+                             r"(?:\s+[IVX]+)?\.?$")
+# The title of an instrument issued with a law, which names a later series of articles
+# ("NORMS OF APPLICATION", Veritatis Gaudium), over the nearest heading ("GENERAL NORMS").
+_INSTRUMENT = re.compile(r"^(?:NORMS OF|(?:PROCEDURAL )?RULES\b|REGULATIONS\b|STATUTES\b)")
+# A dicastery's dating line under the norms it issued ("Rome, from the offices of the
+# Congregation for Catholic Education, December 27, 2017, …").
+_LAW_DATING = re.compile(r"^(?:Rome|Vatican City|Vatican),\s")
+# A heading naming the articles it applies ("Teachers (Apostolic Constitution, articles
+# 22-30)", Veritatis Gaudium's norms).
+_SPAN_TITLE = re.compile(r"\((?:[A-Z][\w ]+, )?(?:arts?\.|articles?)\s*[\d\s,–-]+\)$")
+_HEADING_SPAN_MAX = 200
+_NUMBERED_TITLE = re.compile(r"^\d{1,2}\.\s+(?=\S)")
+
+
+def _dated(text: str) -> bool:
+    return bool((_DATING.match(text) or _LAW_DATING.match(text)) and _DATED.search(text))
+
+
+def _title_only(text: str) -> bool:
+    """An article that so far prints only its number and title ("Art. 19 – Compliance with
+    state laws"): its text is the next paragraph."""
+    return "\n\n" not in text and (bool(_ARTICLE_BARE.fullmatch(text)) or (
+        len(text) < _TITLE_ONLY_MAX and not _FINAL_PUNCTUATION.search(text)))
+
+
+def _signatories(closing: Token) -> int:
+    """The lines a closing holds after its dating line: the dicastery's signatories."""
+    lines = closing.text.split("\n\n")
+    dated = next((i for i, x in enumerate(lines) if (_DATING.match(x) or _LAW_DATING.match(x))
+                  and _DATED.search(x)), None)
+    return len(lines) - 1 - dated if dated is not None else 0
+
+
+def _law_heading(text: str) -> bool:
+    """A heading between a law's articles: a line in capitals, a division ("Title I"), a
+    part's number ("III."), a title naming the articles it covers, or a short line
+    without final punctuation, numbered or not ("1. The Competent Forum and Tribunals")."""
+    text = _NUMBERED_TITLE.sub("", text)
+    return bool(is_shouting(text) or _LAW_DIVISION.match(text) or _ROMAN_ALONE.match(text)
+                or (len(text) < _HEADING_SPAN_MAX and _SPAN_TITLE.search(text))
+                or (_short_line(text) and not _FINAL_PUNCTUATION.search(text)))
+
+
+def _split_double_breaks(soup) -> None:
+    """A paragraph whose text a double line break divides ("… these norms.<br><br> We order
+    that all that we have decreed …", Summorum Pontificum's Art. 12) becomes two."""
+    for p in soup.find_all("p"):
+        kids = list(p.children)
+        cuts = []
+        for i, kid in enumerate(kids):
+            if getattr(kid, "name", None) != "br":
+                continue
+            nxt = next((k for k in kids[i + 1:] if getattr(k, "name", None) is not None
+                        or str(k).strip()), None)
+            if getattr(nxt, "name", None) == "br" and i not in cuts:
+                cuts.append(kids.index(nxt))
+        if not cuts:
+            continue
+        groups, current = [], []
+        for i, kid in enumerate(kids):
+            if i in cuts:
+                groups.append(current)
+                current = []
+            elif getattr(kid, "name", None) != "br" or not any(
+                    i + 1 == c or (i < c and all(not str(k).strip() for k in kids[i + 1:c]))
+                    for c in cuts):
+                current.append(kid)
+        groups.append(current)
+        groups = [g for g in groups if "".join(str(k) for k in g).strip()]
+        if len(groups) < 2:
+            continue
+        previous = p
+        for g in groups:
+            new = soup.new_tag("p")
+            for k in g:
+                new.append(k.extract() if hasattr(k, "extract") else k)
+            previous.insert_after(new)
+            previous = new
+        p.decompose()
+
+
+def _article_head(text: str, roman: bool = False,
+                  provision: bool = False) -> tuple[str, int, str] | None:
+    """(kind, number, label) for a line opening an article: ("art", 48, "Art. 48"),
+    ("can", 1671, "Can. 1671"), with `roman` ("art", 5, "Art. V"), and with `provision`
+    ("no", 3, "No. 3") for "3) …"."""
+    if provision:
+        m = _PROVISION.match(text)
+        return ("no", int(m.group(1)), f"No. {m.group(1)}") if m else None
+    if roman:
+        m = _ROMAN_ARTICLE.match(text)
+        return ("art", _roman(m.group(1)), f"Art. {m.group(1)}") if m else None
+    m = _ARTICLE_LINE.match(text)
+    if not m:
+        return None
+    kind = "can" if m.group(1) == "Can." else "art"
+    number = m.group(2)     # "Art. I -", Provida Mater Ecclesia
+    return kind, int(number) if number.isdigit() else _roman(number), \
+        f"{kind.capitalize()}. {number}"
+
+
+def _article_tokens(items: list[_Item], roman: bool = False,
+                    provision: bool = False) -> list[Token]:
+    """A law's articles: an `article` token per article, holding the paragraphs that run
+    on after it ("§ 1. …"), and the title after an article that prints only its number
+    ("Art. 1", "Presidency and Format of the Synod Assemblies"); the headings between them
+    as sections, an article's title line among them ("Art. 1 – The Competent Forum and
+    Tribunals", over the canons it groups); the text under a heading before any article as
+    one preface; a dating line or a signature, and what follows them until the next
+    article or heading, as the closing. Where the articles number from 1 again (a
+    dicastery's norms after the constitution, Veritatis Gaudium), the new series is named
+    for the heading it starts under (`Token.part`)."""
+    toks: list[Token] = []
+    series: str | None = None
+    highest: dict[str, int] = {}
+    listing = False
+    heads = [k for k, x in enumerate(items) if _article_head(x.text, roman, provision)]
+    datings = [k for k, x in enumerate(items) if (_DATING.match(x.text)
+               or _LAW_DATING.match(x.text)) and _DATED.search(x.text)]
+
+    def final(k: int) -> bool:
+        """No article between `k` and the next dating line (the instrument's last), and no
+        division begun since the last article (Pastor Bonus' appendices)."""
+        dated = next((d for d in datings if d > k), len(items))
+        before = [h for h in heads if h < k]
+        return not any(k < h < dated for h in heads) and bool(before) and not any(
+            _LAW_DIVISION.match(items[i].text) for i in range(before[-1] + 1, k))
+    for k, item in enumerate(items):
+        text = item.text
+        last = toks[-1] if toks else None
+        if k > 1 and signed_notes(items[k - 2].text, items[k - 1].text, text):
+            break
+        head = _article_head(text, roman, provision)
+        listing = last is not None and last.kind == "article" and not head \
+            and last.text.rstrip().endswith(":") or (listing and not head and not (
+                (_DATING.match(text) or _LAW_DATING.match(text)) and _DATED.search(text)))
+        listing = listing and not (is_shouting(text) or _ROMAN_ALONE.match(text)
+                                   or _LAW_DIVISION.match(text))   # a part's heading ends it
+        if listing and not (_CONTINUATION.match(text) or _law_heading(text)):
+            # After its colon, a list's items, or the one paragraph straight after it
+            # ("… replaced by the following text:"), and no other plain paragraph.
+            listing = last is not None and last.text.rstrip().endswith(":")
+        if last is not None and last.kind == "closing" and item.el.find("a") is not None \
+                and _POPE_NAME_LINE.match(last.text.rsplit("\n\n", 1)[-1]) \
+                and " ".join(a.get_text(" ", strip=True) for a in item.el.find_all("a")) \
+                == text:
+            continue        # links to related documents under the signature (Magnum Principium)
+        if not head and not listing and final(k) and last is not None \
+                and last.kind in ("article", "preface") and not _dated(text) \
+                and not _law_heading(text) and not _CONTINUATION.match(text) \
+                and not (last.kind == "article" and _title_only(last.text)) \
+                and not (last.kind == "preface" and _CONCLUSION_HEADING.match(next(
+                    (t.text for t in reversed(toks) if t.kind == "section"), ""))):
+            # After the instrument's last article (and its transitional norms), what does
+            # not continue it is the closing, to the dating line and the Pope's name.
+            toks.append(Token("closing", None, text, [item.segment], series))
+            continue
+        if listing:     # an article's list after its colon, headings and all ("The following
+            toks[-1] = last._replace(text=f"{last.text}\n\n{text}",    # disciplines are
+                                     segments=last.segments + [item.segment])   # obligatory:")
+        elif last is not None and last.kind == "article" and _ARTICLE_BARE.fullmatch(last.text):
+            toks[-1] = last._replace(text=f"{last.text}\n\n{text}",    # its number alone:
+                                     segments=last.segments + [item.segment])   # holds this
+        elif head and _ARTICLE_TITLE.match(text) and next(
+                (x.text for x in items[k + 1:] if not _law_heading(x.text)),
+                "").startswith("Can."):     # over the canons it groups, not its own text
+            toks.append(Token("section", None, text, [item.segment]))
+        elif head:
+            if head[1] <= highest.get(head[0], 0):  # a new series: named for the heading
+                headed = [t for t in reversed(toks) if t.kind == "section"      # it opens
+                          and is_shouting(t.text)]                              # under
+                opening = next((t for t in headed if _INSTRUMENT.match(t.text)),
+                               headed[0] if headed else None)
+                series = _chapter_label(opening.text) if opening else None
+                highest = {}
+            highest[head[0]] = head[1]
+            toks.append(Token("article", head[1], text, [item.segment], series))
+        elif last is not None and last.kind == "preface" and (
+                _SIGNATURE_NAME.match(text) or _POPE_SIGNATURE.match(text)
+                or (_DATING.match(text) and _DATED.search(text))) \
+                and not _LAW_DIVISION.match(text):   # a letter or a conclusion, dated, signed
+            toks[-1] = last._replace(text=f"{last.text}\n\n{text}",
+                                     segments=last.segments + [item.segment])
+        elif ((_DATING.match(text) or _LAW_DATING.match(text)) and _DATED.search(text)) \
+                or _SIGNED.match(text) or _POPE_SIGNATURE.match(text) \
+                or (last is not None and last.kind == "closing"
+                    and not _POPE_NAME_LINE.match(last.text.rsplit("\n\n", 1)[-1]) and (
+                    not _law_heading(text) or (_SIGNATURE_NAME.match(text)
+                                               and not _LAW_DIVISION.match(text))
+                    or (_signatories(last) < 2 and not is_shouting(text)))):   # signatories
+            if last is not None and last.kind == "closing":
+                toks[-1] = last._replace(text=f"{last.text}\n\n{text}",
+                                         segments=last.segments + [item.segment])
+            else:
+                toks.append(Token("closing", None, text, [item.segment], series))
+        elif _law_heading(text) and last is not None and last.kind == "section" \
+                and (_ROMAN_ALONE.match(last.text)     # "III." "General Norms"
+                     or text.upper().startswith("AND ")):   # "… CONCERNING BISHOPS" "AND THEIR …"
+            toks[-1] = last._replace(text=f"{last.text} {text}",
+                                     segments=last.segments + [item.segment])
+        elif _law_heading(text):
+            toks.append(Token("section", None, text, [item.segment], series))
+        elif last is not None and last.kind in ("article", "preface"):
+            toks[-1] = last._replace(text=f"{last.text}\n\n{text}",
+                                     segments=last.segments + [item.segment])
+        else:       # text after a heading, before any article: the heading's preface
+            toks.append(Token("preface", None, text, [item.segment]))
+    return toks
+
 
 
 # Documents in divisions that each number their paragraphs from 1 again, headed "I. AIMS
@@ -1273,6 +1662,11 @@ def document_from_tokens(entry: dict, collection: str, toks: list[Token], *,
     for t in toks:
         if t.kind == "section":
             label = _chapter_label(t.text)
+            numbered = _NUMBERED_PART.match(t.text)
+            if numbered and collection == "church-law":     # "II THE SACRED CONGREGATION …"
+                label = f"{numbered[1]}. {_chapter_label(numbered[2])}"   # a law's part
+            if t.part and any(u.chapter_label == label for u in units):
+                label = f"{t.part}, {label}"    # a later series' "Appendix I" (a law's norms)
             if cur_key is not None and sum(
                     len(h.text) for h in pending if h.kind == "epigraph") >= _EPIGRAPH_MAX:
                 # Text under a heading with no number after it, the Syllabus's section IV.
@@ -1310,9 +1704,27 @@ def document_from_tokens(entry: dict, collection: str, toks: list[Token], *,
             emit(text, f"{title}, Norm {t.number}", _anchor(slug, f"norm-{t.number}"), ckey,
                  clabel, f"Norm {t.number}", segments, held)
             continue
+        if t.kind == "article":
+            ckey, clabel = cur_key or make_anchor(slug, "sec-0"), cur_label or title
+            first = t.text.split("\n\n", 1)[0]
+            kind, _, label = _article_head(first) or _article_head(first, roman=True) \
+                or _article_head(first, provision=True)
+            text = "\n\n".join([h.text for h in pending] + [t.text])
+            segments = _with_headings(pending, t.segments)
+            held, pending = pending, []
+            empty_chapter = False
+            if t.part:      # a later series of articles (Veritatis Gaudium's norms)
+                label = f"{t.part}, {label}"
+                kind = f"{_SLUG_WORDS.sub('-', t.part.lower()).strip('-')}-{kind}"
+            emit(text, f"{title}, {label}",
+                 _anchor(slug, f"{kind}-{t.number}"), ckey,
+                 clabel, label, segments, held)
+            continue
         if t.kind == "closing":
-            part = make_anchor(slug, "closing")
-            emit(t.text, f"{title}, Conclusion", part, part, "Conclusion", None, t.segments)
+            label = f"{t.part}, Conclusion" if t.part else "Conclusion"
+            part = make_anchor(slug, "closing" if not t.part else
+                               f"{_SLUG_WORDS.sub('-', t.part.lower()).strip('-')}-closing")
+            emit(t.text, f"{title}, {label}", part, part, label, None, t.segments)
             continue
         if t.kind not in ("para", "text", "preface"):
             continue

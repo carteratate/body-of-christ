@@ -157,8 +157,8 @@ unsearchable, linked to what replaced it, as 5.4 did for UDG's 1996 text.
 | John Paul II | 1988 | *Pastor Bonus* | history: replaced by *Praedicate Evangelium* (2022) |
 | John Paul II | 1988 | *Ecclesia Dei* | history: abrogated |
 | John Paul II | 1990 | *Ex Corde Ecclesiae* | teaching with general norms |
+| John Paul II | 1997 | *Stella Maris* | |
 | John Paul II | 1998 | *Ad Tuendam Fidem* (adds canons) | |
-| John Paul II | 1999 | *Stella Maris* | |
 | John Paul II | 2001 | *Sacramentorum Sanctitatis Tutela* | history: its norms were revised in 2010 and 2021 |
 | John Paul II | 2002 | *Misericordia Dei* | |
 | Benedict XVI | 2007 | *Summorum Pontificum* | history: abrogated by *Traditionis Custodes* (2021) |
@@ -701,6 +701,59 @@ English on the LEV basis:
 
 The 45 texts of section 1's table (44 rows, *Mitis Iudex* sharing one), in Church law (Carter, 29
 November 2026), with Paul VI's four liturgical acts. Replaced texts are stored as history.
+
+**Built (5 December 2026; build only, not published)** on `feat/papal-law`, after phase 2b. 44
+documents, 1,737 passages, registered as item `papal-coverage-3` (`scripts/papal_coverage_registry.py`
+reads `ingest/papal_law.py`'s manifest), each from vatican.va's English on the LEV basis, its rights
+row a papal document's:
+
+- The pages are vendored in `sources/papal-law/` (`LEGISLATION` in `scripts/vendor_sources.py`), a
+  directory that is no collection's, as `sources/theologians/` is; the documents are Church law's,
+  built after *Universi Dominici Gregis* (`publication.SOURCE_BUILDS["church-law"]`). Section 1's
+  table names 45 texts: all but *Ecclesiae Sanctae* (1966) are here. Its four sets of norms, one per
+  council decree, each number their parts and paragraphs from 1 again inside parts of their own, so
+  the reader needs its structure set out by hand; it follows in its own PR.
+- Each page is read by the papal parser with `articles` (`papal_common.tokens`): the introduction
+  as any papal document's, then one passage per article, cited as the law cites it ("Art. 12",
+  "Can. 1671", "Art. V" where the articles are Roman numerals: "V", "V. …", "V . …" or "Art. V -",
+  as in *Apostolica Sollicitudo*, *Causas Matrimoniales*, *Stella Maris* and *Provida Mater
+  Ecclesia*), under the law's own headings; an article's number set apart in a centred line is
+  read (*Quaerit Semper*), and "Article 126 of the Apostolic Constitution …" is a reference. What the pages needed: an article run on inside
+  the paragraph before it is split off (*Summorum Pontificum*'s Art. 1 and 3); an article a law
+  quotes to amend it ("Art. 1:", *Maiorem Hac Dilectionem*) stays in the amending article; an
+  article printing only its number holds its title and text (*Episcopalis Communio*); an article's
+  title over the canons it groups is a heading (*Mitis Iudex Dominus Iesus*), but one over its own
+  text is the article (*Vos Estis Lux Mundi*); provisions numbered "1)" are cited "No. 1", under
+  their parts (*Divinus Perfectionis Magister*); an article's list after its colon stays in it,
+  numbered headings and all (*Veritatis Gaudium*'s Norms, Art. 61); a closing ends at the Pope's
+  name, so what follows it opens its own chapter (*Mitis Iudex*'s procedural rules), and begins
+  after each instrument's last article: what follows that article before its dating line, but
+  for what continues it (a "§ 2.", a numbered or lettered item, a quotation, an article it
+  amends, the list after its colon, a title-only article's text), is the closing (Carter, 6
+  Dec 2026). The check `structure.law_closing` flags a closing holding a numbered paragraph
+  or more than 1,500 characters, so a real last article cannot vanish into it. Two cases the
+  rule reads as closing text: *Apostolica Sollicitudo*'s last sentence of Art. XII ("Both the
+  General Secretary and the Special Secretaries …"), printed as a plain paragraph like the
+  formula after it, and the *Mitis* letters' transitional provision after their canons; a
+  law enacting one canon is read for it (*Magnum Principium*'s Can. 838); a heading continued on
+  a line "AND THEIR EQUIVALENTS" is one heading (*Vos Estis Lux Mundi*, 2019); a second series of
+  articles is named for its instrument (*Veritatis Gaudium*'s "Norms of Application, Art. 1"); a
+  printed index is no text (*Praedicate Evangelium*, *Pastor Bonus*), and the preamble's parts, each
+  numbering from 1, are cited "I, §1" and "II, §1"; the notes printed after the Pope's signature
+  (*Antiqua Ordinatione*), the translator's note (*Pastor Bonus*) and the line naming the issue of
+  *L'Osservatore Romano* are no text. The coverage check reads the same index, notes and note lines
+  as no text, and the note-caller rule no longer reads "Art. 12" or "CAN. 838" as a caller.
+- History (rule F, D5): *Apostolica Sollicitudo*, *Causas Matrimoniales*, *Sapientia Christiana*,
+  *Pastor Bonus*, *Summorum Pontificum* and *Vos Estis Lux Mundi* (2019) point at the law that
+  replaced each; *Ecclesia Dei* (its commission suppressed in 2019) and *Sacramentorum Sanctitatis
+  Tutela* (2001; its norms revised in 2010 and 2021) have no successor in the corpus. Their passages
+  are unsearchable (`papal_law.HISTORY`).
+- Church law's coverage is 99.92% (every page at 97.98% or more; *Ad Tuendam Fidem* and *Traditionis
+  Custodes* lose only their long titles; *Magnum Principium* the 70 characters of the sentence
+  that runs on into its canon). No published document changes.
+- Rule E flags six runs in six documents, kept as printed (Carter, 5 December 2026; Decision log
+  "Foreign text in the popes' laws"): five quotations and titles, and *Authenticum Charismatis*'
+  canon 579, printed only in Latin, the law the letter enacts.
 
 ### Phase 4: printed English for texts vatican.va lacks
 

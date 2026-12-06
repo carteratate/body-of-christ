@@ -940,6 +940,125 @@ def vendor_roman_curia(force: bool) -> None:
     _write_manifest(d, manifest)
 
 
+# The papal coverage plan's phase 3 (docs/corpus-cleanup/papal-coverage-plan.md, section 1's
+# "Legislation for Church law"): the popes' laws since 1947 with English on vatican.va,
+# published in Church law (`ingest/papal_law.py`) from `sources/papal-law/`, a directory that
+# is no collection's. Ecclesiae Sanctae (1966) is not here yet: its four sets of norms each
+# number their own parts, which the reader needs set out by hand first.
+LEGISLATION = [
+    # (title, author, year, genre, url)
+    ("Provida Mater Ecclesia", "Pope Pius XII", 1947, "apostolic-constitution",
+     "https://www.vatican.va/content/pius-xii/en/apost_constitutions/documents/hf_p-xii_apc_19470202_provida-mater-ecclesia.html"),
+    ("Primo Feliciter", "Pope Pius XII", 1948, "motu-proprio",
+     "https://www.vatican.va/content/pius-xii/en/motu_proprio/documents/hf_p-xii_motu-proprio_19480312_primo-feliciter.html"),
+    ("Sacram Liturgiam", "Pope Paul VI", 1964, "motu-proprio",
+     "https://www.vatican.va/content/paul-vi/en/motu_proprio/documents/hf_p-vi_motu-proprio_19640125_sacram-liturgiam.html"),
+    ("Apostolica Sollicitudo", "Pope Paul VI", 1965, "motu-proprio",
+     "https://www.vatican.va/content/paul-vi/en/motu_proprio/documents/hf_p-vi_motu-proprio_19650915_apostolica-sollicitudo.html"),
+    ("Sacrum Diaconatus Ordinem", "Pope Paul VI", 1967, "motu-proprio",
+     "https://www.vatican.va/content/paul-vi/en/motu_proprio/documents/hf_p-vi_motu-proprio_19670618_sacrum-diaconatus.html"),
+    ("Mysterii Paschalis", "Pope Paul VI", 1969, "motu-proprio",
+     "https://www.vatican.va/content/paul-vi/en/motu_proprio/documents/hf_p-vi_motu-proprio_19690214_mysterii-paschalis.html"),
+    ("Missale Romanum", "Pope Paul VI", 1969, "apostolic-constitution",
+     "https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html"),
+    ("Matrimonia Mixta", "Pope Paul VI", 1970, "motu-proprio",
+     "https://www.vatican.va/content/paul-vi/en/motu_proprio/documents/hf_p-vi_motu-proprio_19700331_matrimonia-mixta.html"),
+    ("Causas Matrimoniales", "Pope Paul VI", 1971, "motu-proprio",
+     "https://www.vatican.va/content/paul-vi/en/motu_proprio/documents/hf_p-vi_motu-proprio_19710328_causas-matrimoniales.html"),
+    ("Sacram Unctionem Infirmorum", "Pope Paul VI", 1972, "apostolic-constitution",
+     "https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19721130_sacram-unctionem.html"),
+    ("Sapientia Christiana", "Pope John Paul II", 1979, "apostolic-constitution",
+     "https://www.vatican.va/content/john-paul-ii/en/apost_constitutions/documents/hf_jp-ii_apc_15041979_sapientia-christiana.html"),
+    ("Divinus Perfectionis Magister", "Pope John Paul II", 1983, "apostolic-constitution",
+     "https://www.vatican.va/content/john-paul-ii/en/apost_constitutions/documents/hf_jp-ii_apc_25011983_divinus-perfectionis-magister.html"),
+    ("Pastor Bonus", "Pope John Paul II", 1988, "apostolic-constitution",
+     "https://www.vatican.va/content/john-paul-ii/en/apost_constitutions/documents/hf_jp-ii_apc_19880628_pastor-bonus.html"),
+    ("Ecclesia Dei", "Pope John Paul II", 1988, "motu-proprio",
+     "https://www.vatican.va/content/john-paul-ii/en/motu_proprio/documents/hf_jp-ii_motu-proprio_02071988_ecclesia-dei.html"),
+    ("Ex Corde Ecclesiae", "Pope John Paul II", 1990, "apostolic-constitution",
+     "https://www.vatican.va/content/john-paul-ii/en/apost_constitutions/documents/hf_jp-ii_apc_15081990_ex-corde-ecclesiae.html"),
+    ("Stella Maris", "Pope John Paul II", 1997, "motu-proprio",
+     "https://www.vatican.va/content/john-paul-ii/en/motu_proprio/documents/hf_jp-ii_motu-proprio_17031999_stella-maris.html"),
+    ("Ad Tuendam Fidem", "Pope John Paul II", 1998, "motu-proprio",
+     "https://www.vatican.va/content/john-paul-ii/en/motu_proprio/documents/hf_jp-ii_motu-proprio_30061998_ad-tuendam-fidem.html"),
+    ("Sacramentorum Sanctitatis Tutela", "Pope John Paul II", 2001, "motu-proprio",
+     "https://www.vatican.va/content/john-paul-ii/en/motu_proprio/documents/hf_jp-ii_motu-proprio_20020110_sacramentorum-sanctitatis-tutela.html"),
+    ("Misericordia Dei", "Pope John Paul II", 2002, "motu-proprio",
+     "https://www.vatican.va/content/john-paul-ii/en/motu_proprio/documents/hf_jp-ii_motu-proprio_20020502_misericordia-dei.html"),
+    ("Summorum Pontificum", "Pope Benedict XVI", 2007, "motu-proprio",
+     "https://www.vatican.va/content/benedict-xvi/en/motu_proprio/documents/hf_ben-xvi_motu-proprio_20070707_summorum-pontificum.html"),
+    ("Antiqua Ordinatione", "Pope Benedict XVI", 2008, "motu-proprio",
+     "https://www.vatican.va/content/benedict-xvi/en/apost_letters/documents/hf_ben-xvi_apl_20080621_antiqua-ordinatione.html"),
+    ("Omnium in Mentem", "Pope Benedict XVI", 2009, "motu-proprio",
+     "https://www.vatican.va/content/benedict-xvi/en/apost_letters/documents/hf_ben-xvi_apl_20091026_codex-iuris-canonici.html"),
+    ("Anglicanorum Coetibus", "Pope Benedict XVI", 2009, "apostolic-constitution",
+     "https://www.vatican.va/content/benedict-xvi/en/apost_constitutions/documents/hf_ben-xvi_apc_20091104_anglicanorum-coetibus.html"),
+    ("Quaerit Semper", "Pope Benedict XVI", 2011, "motu-proprio",
+     "https://www.vatican.va/content/benedict-xvi/en/motu_proprio/documents/hf_ben-xvi_motu-proprio_20110830_quaerit-semper.html"),
+    ("Intima Ecclesiae Natura", "Pope Benedict XVI", 2012, "motu-proprio",
+     "https://www.vatican.va/content/benedict-xvi/en/motu_proprio/documents/hf_ben-xvi_motu-proprio_20121111_caritas.html"),
+    ("Mitis et Misericors Iesus", "Pope Francis", 2015, "motu-proprio",
+     "https://www.vatican.va/content/francesco/en/motu_proprio/documents/papa-francesco-motu-proprio_20150815_mitis-et-misericors-iesus.html"),
+    ("Mitis Iudex Dominus Iesus", "Pope Francis", 2015, "motu-proprio",
+     "https://www.vatican.va/content/francesco/en/motu_proprio/documents/papa-francesco-motu-proprio_20150815_mitis-iudex-dominus-iesus.html"),
+    ("As a Loving Mother", "Pope Francis", 2016, "motu-proprio",
+     "https://www.vatican.va/content/francesco/en/motu_proprio/documents/papa-francesco-motu-proprio_20160604_come-una-madre-amorevole.html"),
+    ("Maiorem Hac Dilectionem", "Pope Francis", 2017, "motu-proprio",
+     "https://www.vatican.va/content/francesco/en/motu_proprio/documents/papa-francesco-motu-proprio_20170711_maiorem-hac-dilectionem.html"),
+    ("Magnum Principium", "Pope Francis", 2017, "motu-proprio",
+     "https://www.vatican.va/content/francesco/en/motu_proprio/documents/papa-francesco-motu-proprio_20170903_magnum-principium.html"),
+    ("Veritatis Gaudium", "Pope Francis", 2017, "apostolic-constitution",
+     "https://www.vatican.va/content/francesco/en/apost_constitutions/documents/papa-francesco_costituzione-ap_20171208_veritatis-gaudium.html"),
+    ("Learn to Take Your Leave", "Pope Francis", 2018, "motu-proprio",
+     "https://www.vatican.va/content/francesco/en/motu_proprio/documents/papa-francesco-motu-proprio-20180212_imparare-a-congedarsi.html"),
+    ("Episcopalis Communio", "Pope Francis", 2018, "apostolic-constitution",
+     "https://www.vatican.va/content/francesco/en/apost_constitutions/documents/papa-francesco_costituzione-ap_20180915_episcopalis-communio.html"),
+    ("Communis Vita", "Pope Francis", 2019, "motu-proprio",
+     "https://www.vatican.va/content/francesco/en/motu_proprio/documents/papa-francesco-motu-proprio-20190319_communis-vita.html"),
+    ("Vos Estis Lux Mundi (2019)", "Pope Francis", 2019, "motu-proprio",
+     "https://www.vatican.va/content/francesco/en/motu_proprio/documents/papa-francesco-motu-proprio-20190507_vos-estis-lux-mundi.html"),
+    ("Authenticum Charismatis", "Pope Francis", 2020, "motu-proprio",
+     "https://www.vatican.va/content/francesco/en/motu_proprio/documents/papa-francesco-motu-proprio-20201101_authenticum-charismatis.html"),
+    ("Spiritus Domini", "Pope Francis", 2021, "motu-proprio",
+     "https://www.vatican.va/content/francesco/en/motu_proprio/documents/papa-francesco-motu-proprio-20210110_spiritus-domini.html"),
+    ("Antiquum Ministerium", "Pope Francis", 2021, "motu-proprio",
+     "https://www.vatican.va/content/francesco/en/motu_proprio/documents/papa-francesco-motu-proprio-20210510_antiquum-ministerium.html"),
+    ("Pascite Gregem Dei", "Pope Francis", 2021, "apostolic-constitution",
+     "https://www.vatican.va/content/francesco/en/apost_constitutions/documents/papa-francesco_costituzione-ap_20210523_pascite-gregem-dei.html"),
+    ("Traditionis Custodes", "Pope Francis", 2021, "motu-proprio",
+     "https://www.vatican.va/content/francesco/en/motu_proprio/documents/20210716-motu-proprio-traditionis-custodes.html"),
+    ("Competentias Quasdam Decernere", "Pope Francis", 2022, "motu-proprio",
+     "https://www.vatican.va/content/francesco/en/motu_proprio/documents/20220211-motu-proprio-assegnare-alcune-competenze.html"),
+    ("Praedicate Evangelium", "Pope Francis", 2022, "apostolic-constitution",
+     "https://www.vatican.va/content/francesco/en/apost_constitutions/documents/20220319-costituzione-ap-praedicate-evangelium.html"),
+    ("Ad Charisma Tuendum", "Pope Francis", 2022, "motu-proprio",
+     "https://www.vatican.va/content/francesco/en/motu_proprio/documents/20220714-motu-proprio-ad-charisma-tuendum.html"),
+    ("Vos Estis Lux Mundi", "Pope Francis", 2023, "motu-proprio",
+     "https://www.vatican.va/content/francesco/en/motu_proprio/documents/20230325-motu-proprio-vos-estis-lux-mundi-aggiornato.html"),
+]
+
+
+def vendor_papal_law(force: bool) -> None:
+    d = os.path.join(_SOURCES, "papal-law")
+    os.makedirs(d, exist_ok=True)
+    manifest = []
+    with _client() as client:
+        for title, author, year, genre, url in LEGISLATION:
+            slug = _slug(title)
+            fname = slug + ".html"
+            if not (os.path.exists(os.path.join(d, fname)) and not force):
+                data = _fetch(client, url)
+                if data is None:
+                    raise SystemExit(f"{url}: not fetched; nothing written")
+                _save(d, fname, data, force)
+                time.sleep(_DELAY)
+            else:
+                print(f"  skip (exists): {fname}")
+            manifest.append({"title": title, "author": author, "year": year, "genre": genre,
+                             "url": url, "slug": slug, "file": fname})
+    _write_manifest(d, manifest)
+
+
 def _vatican_ii_pages(title: str, url: str) -> list[tuple[str, str]]:
     """The files and URLs of a Vatican II text: its own page, then any further parts."""
     fname = f"vat2-{_slug(title)}.html"
@@ -1156,6 +1275,7 @@ VENDORS = {
     "apostolic-exhortations": vendor_apostolic_exhortations,
     "papal-documents": vendor_papal_documents,
     "roman-curia": vendor_roman_curia,
+    "papal-law": vendor_papal_law,
     "councils": vendor_councils,
     "canon-law": vendor_canon_law,
 }

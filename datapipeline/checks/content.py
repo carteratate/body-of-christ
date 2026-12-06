@@ -61,6 +61,10 @@ Registry and collection:
   Units: the shared normalized titles.
 - `text.canon_law.ligature_corruption:canon-law`: no lowercase word holds a capital V or Y
   standing for a lost "ff" or "ffi" ligature (C-16, Sol A-005). Units: canon numbers.
+- `structure.law_closing:church-law/<document_id>`: a law's closing (papal coverage plan,
+  phase 3) holds no numbered paragraph ("§ 2.", "3.", "a)", "Art. 12", "Can. 838") and no
+  more than LAW_CLOSING_MAX characters, so a last article cannot vanish into it. Units:
+  the closing's anchor and what flagged it.
 
 Rejected voices (3.4, C-01):
 - `roles.rejected_voice:<collection>`: with the passage registry's overrides applied, every
@@ -529,6 +533,34 @@ def roman_case(collection: str, documents: list[Document]) -> Failures:
 UNIQUE_REFERENCE_PENDING = ("catechism",)
 
 
+# A law's closing holding an article: a numbered paragraph, or this much text.
+LAW_CLOSING_MAX = 1500
+_NUMBERED_PARAGRAPH = re.compile(r"^(?:§\s*\d|\d{1,3}\s*[.)°]\s|[a-z]\)\s|(?:Art\.?|Article|Can\.)\s*"
+                                 r"(?:\d|[IVXL]+\b))")
+
+
+def law_closings(collection: str, documents: list[Document]) -> Failures:
+    out: Failures = {}
+    for d in documents:
+        closings: dict[str, list[str]] = defaultdict(list)
+        for p in d.passages:
+            unit = unit_anchor(p.anchor)
+            if unit.rsplit("/", 1)[-1].split("-")[-1] == "closing" \
+                    or unit.rsplit("/", 1)[-1].startswith("closing"):
+                closings[unit].append(p.content)
+        found = []
+        for unit, pieces in closings.items():
+            text = "\n\n".join(pieces)
+            numbered = [x for x in text.split("\n\n") if _NUMBERED_PARAGRAPH.match(x.strip())]
+            if numbered:
+                found.append(f"{unit}: numbered paragraph {numbered[0][:40]!r}")
+            if len(text) > LAW_CLOSING_MAX:
+                found.append(f"{unit}: {len(text)} characters")
+        if found:
+            out[f"structure.law_closing:{collection}/{d.id}"] = found
+    return out
+
+
 def unique_references(collection: str, documents: list[Document]) -> Failures:
     out: Failures = {}
     for d in documents:
@@ -591,6 +623,8 @@ def run(collection: str, documents: list[Document], *, corrections: dict | None 
         out.update(reference_author_consistent(collection, documents))
     if collection == "canon-law":
         out.update(canon_ligature_corruption(documents))
+    if collection == "church-law":
+        out.update(law_closings(collection, documents))
     out.update(roman_case(collection, documents))
     if collection not in UNIQUE_REFERENCE_PENDING:
         out.update(unique_references(collection, documents))
