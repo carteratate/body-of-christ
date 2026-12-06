@@ -1706,7 +1706,7 @@ def test_faith_of_our_fathers_is_the_prefaces_introduction_and_chapters():
     # Gibbons's notes are counted; their Scripture references stay as footnotes.
     assert sum(p.metadata.get("editor_note_count", 0) for p in doc.passages) == 545
     notes = [f["text"] for p in doc.passages for f in p.metadata.get("footnotes") or []]
-    assert len(notes) == 379
+    assert len(notes) == 380
     # Its Douay forms: a dotted Roman book number, a reference after ", and".
     for ref in ("II. Cor. iv. 17.", "IV. Kings v.", "I. Cor. x. 16, and xi. 23-29."):
         assert ref in notes, ref
@@ -1714,6 +1714,9 @@ def test_faith_of_our_fathers_is_the_prefaces_introduction_and_chapters():
     # paragraph, its cells as printed.
     assert ("\n\nMethodist Episcopal — England — John Wesley — 1739 — Rev. Nathan Bangs in "
             "“History of all Denominations.”\n\n") in text
+    # Chapter XXVI's tables of figures: a row to a paragraph.
+    assert "\n\nFrance: 31\n\nEngland: 4\n\n" in text
+    assert "\n\nItaly 5.1\n\nSpain 5.5\n\n" in text
     # Chapter XXVI's convictions table: its heads joined, a row to a paragraph.
     assert ("Convictions (and sentences to death). Executions.\n\n1864.--France 9 5\n\n"
             "1867.--England and Wales 27 10\n\nIreland 3 0") in text
@@ -1726,3 +1729,11 @@ def test_unfold_columns_reads_a_table_column_by_column():
     assert unfold_columns(text, "One.      Two.", (0, 10)) == (
         "Before.\n\nOne.      Two.\n\n1. a b\ne f\n\nc d\ng\n\n2. h\n\ni\n\n"
         "After the table, a sentence.\n")
+
+
+def test_a_book_fix_not_found_is_an_error():
+    from ingest.gutenberg_text import book_text
+    raw = "*** START OF THE PROJECT GUTENBERG EBOOK X ***\nText.\n*** END OF THE PROJECT GUTENBERG EBOOK X ***\n"
+    assert book_text(raw, fixes=(("Text.", "Read."),)).strip() == "Read."
+    with pytest.raises(ValueError):
+        book_text(raw, fixes=(("Missing.", "Read."),))

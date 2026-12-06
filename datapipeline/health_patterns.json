@@ -703,10 +703,6 @@
      "reason": "a question of the Episcopal catechism Chapter XXVI quotes, its answer after it"
     },
     {
-     "text": "Ireland: 19 homicides to the million of inhabitants France: 31 England: 4",
-     "reason": "Chapter XXVI's list of homicides, a table read as one paragraph"
-    },
-    {
      "text": "1864.--France 9 5",
      "reason": "a row of Chapter XXVI's table of convictions and executions"
     },
@@ -719,8 +715,80 @@
      "reason": "a row of Chapter XXVI's table of convictions and executions"
     },
     {
-     "text": "Catholic. Italy 5.1 Spain 5.5 France 7.2 Prussia (Catholic) 6.5 Belgium 7.2 Austria 11.1 Ireland 3.0",
-     "reason": "Chapter XXVI's table of illegitimacy, its Catholic column, read as one paragraph"
+     "text": "Ireland: 19 homicides to the million of inhabitants",
+     "reason": "a row of Chapter XXVI's list of homicides"
+    },
+    {
+     "text": "France: 31",
+     "reason": "a row of Chapter XXVI's list of homicides"
+    },
+    {
+     "text": "England: 4",
+     "reason": "a row of Chapter XXVI's list of homicides"
+    },
+    {
+     "text": "Holland 4.0",
+     "reason": "a row of Chapter XXVI's table of illegitimacy"
+    },
+    {
+     "text": "Switzerland 5.5",
+     "reason": "a row of Chapter XXVI's table of illegitimacy"
+    },
+    {
+     "text": "Prussia (Protestant) 10.0",
+     "reason": "a row of Chapter XXVI's table of illegitimacy"
+    },
+    {
+     "text": "England and Wales 6.5",
+     "reason": "a row of Chapter XXVI's table of illegitimacy"
+    },
+    {
+     "text": "Sweden and Norway 9.6",
+     "reason": "a row of Chapter XXVI's table of illegitimacy"
+    },
+    {
+     "text": "Scotland 10.1",
+     "reason": "a row of Chapter XXVI's table of illegitimacy"
+    },
+    {
+     "text": "Denmark 11.0",
+     "reason": "a row of Chapter XXVI's table of illegitimacy"
+    },
+    {
+     "text": "German States 14.8",
+     "reason": "a row of Chapter XXVI's table of illegitimacy"
+    },
+    {
+     "text": "Wurtemburg 16.4",
+     "reason": "a row of Chapter XXVI's table of illegitimacy"
+    },
+    {
+     "text": "Italy 5.1",
+     "reason": "a row of Chapter XXVI's table of illegitimacy"
+    },
+    {
+     "text": "Spain 5.5",
+     "reason": "a row of Chapter XXVI's table of illegitimacy"
+    },
+    {
+     "text": "France 7.2",
+     "reason": "a row of Chapter XXVI's table of illegitimacy"
+    },
+    {
+     "text": "Prussia (Catholic) 6.5",
+     "reason": "a row of Chapter XXVI's table of illegitimacy"
+    },
+    {
+     "text": "Belgium 7.2",
+     "reason": "a row of Chapter XXVI's table of illegitimacy"
+    },
+    {
+     "text": "Austria 11.1",
+     "reason": "a row of Chapter XXVI's table of illegitimacy"
+    },
+    {
+     "text": "Ireland 3.0",
+     "reason": "a row of Chapter XXVI's table of illegitimacy"
     }
    ]
   }

@@ -58,10 +58,3 @@ def test_douay_forms_on_the_edition_path(note, ref):
     assert scripture_reference(note, vulgate=True) == ref
     assert scripture_reference(note) != ref
 
-
-def test_a_book_fix_not_found_is_an_error():
-    from ingest.gutenberg_text import book_text
-    raw = "*** START OF THE PROJECT GUTENBERG EBOOK X ***\nText.\n*** END OF THE PROJECT GUTENBERG EBOOK X ***\n"
-    assert book_text(raw, fixes=(("Text.", "Read."),)).strip() == "Read."
-    with pytest.raises(ValueError):
-        book_text(raw, fixes=(("Missing.", "Read."),))

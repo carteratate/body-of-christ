@@ -1499,10 +1499,10 @@ def _turks_chapters(root):
 # (`ThmlWork.columns`): each row's three cells are paragraphs, in order; its table of the
 # sects, whose rows no blank line parts, is set out row by row (`ThmlWork.book_fixes`,
 # `GIBBONS_SECTS`). Chapter XXVI's
-# three tables of figures (homicides, convictions, illegitimacy) are read as printed, a
-# paragraph each (the convictions table set out by `ThmlWork.book_fixes`, its heads joined
-# and "Wales" in its row), and listed in `not_headings`; the illegitimacy table's caption
-# is level 2.
+# three tables of figures (homicides, convictions, illegitimacy) are set out the same way,
+# a row to a paragraph in their printed words (the convictions table's heads joined and
+# "Wales" in its row); their short rows are listed in `not_headings`, and the
+# illegitimacy table's caption is level 2.
 _GIBBONS_UNITS = {"PREFACE TO THE ELEVENTH EDITION.": "Preface to the Eleventh Edition",
                   "PREFACE TO THE FORTY-SEVENTH EDITION.": "Preface to the Forty-Seventh Edition",
                   "PREFACE.": "Preface",
@@ -1599,6 +1599,56 @@ GIBBONS_SECTS = (
      'Do — America — William Penn — 1681 — American Historians.\n\n'
      'Catholic Church — Jerusalem — Jesus — 33 — New Testament.\n'))
 
+
+# Chapter XXVI's list of homicides and its table of illegitimacy, a row to a line with
+# no blank line between: their printed words, a row to a paragraph.
+GIBBONS_HOMICIDES = (
+    ('Ireland: 19 homicides to the million of inhabitants\n'
+     'France: 31\n'
+     'England: 4\n'),
+    ('Ireland: 19 homicides to the million of inhabitants\n\n'
+     'France: 31\n\n'
+     'England: 4\n'))
+GIBBONS_ILLEGITIMACY_PROTESTANT = (
+    ('Protestant.            Per cent.\n'
+     'Holland                      4.0\n'
+     'Switzerland                  5.5\n'
+     'Prussia (Protestant)        10.0\n'
+     'England and Wales            6.5\n'
+     'Sweden and Norway            9.6\n'
+     'Scotland                    10.1\n'
+     'Denmark                     11.0\n'
+     'German States               14.8\n'
+     'Wurtemburg                  16.4\n'),
+    ('Protestant. Per cent.\n\n'
+     'Holland 4.0\n\n'
+     'Switzerland 5.5\n\n'
+     'Prussia (Protestant) 10.0\n\n'
+     'England and Wales 6.5\n\n'
+     'Sweden and Norway 9.6\n\n'
+     'Scotland 10.1\n\n'
+     'Denmark 11.0\n\n'
+     'German States 14.8\n\n'
+     'Wurtemburg 16.4\n'))
+GIBBONS_ILLEGITIMACY_CATHOLIC = (
+    ('Catholic.\n'
+     'Italy                        5.1\n'
+     'Spain                        5.5\n'
+     'France                       7.2\n'
+     'Prussia (Catholic)           6.5\n'
+     'Belgium                      7.2\n'
+     'Austria                     11.1\n'
+     'Ireland                      3.0\n'),
+    ('Catholic.\n\n'
+     'Italy 5.1\n\n'
+     'Spain 5.5\n\n'
+     'France 7.2\n\n'
+     'Prussia (Catholic) 6.5\n\n'
+     'Belgium 7.2\n\n'
+     'Austria 11.1\n\n'
+     'Ireland 3.0\n'))
+# A note's reference printed without its stop ("Heb. ii 11.").
+GIBBONS_NOTE_266 = ("  266 Heb. ii 11.\n", "  266 Heb. ii. 11.\n")
 
 # Chapter XXVI's table of convictions and executions: its column heads wrap over three
 # lines and "Wales" falls under its row. Its printed words, a row to a paragraph.
@@ -3067,7 +3117,9 @@ WORKS: tuple[ThmlWork, ...] = (
              title_classes=frozenset({_HEADING_CLASS}), ebook=27435,
              note_style=gutenberg_text.NoteStyle(caller=_NOTE_NUMBER, note=_NOTE_LINE,
                                                  heading="FOOTNOTES"),
-             columns=(GIBBONS_TABLE,), book_fixes=(GIBBONS_SECTS, GIBBONS_CONVICTIONS)),
+             columns=(GIBBONS_TABLE,), book_fixes=(GIBBONS_SECTS, GIBBONS_HOMICIDES, GIBBONS_CONVICTIONS,
+                         GIBBONS_ILLEGITIMACY_PROTESTANT, GIBBONS_ILLEGITIMACY_CATHOLIC,
+                         GIBBONS_NOTE_266)),
     ThmlWork(file="pg48927.txt", url="https://www.gutenberg.org/cache/epub/48927/pg48927.txt",
              title="The Dream of Gerontius", author="John Henry Newman", year=1865,
              translation=None, chapters=_gerontius_chapters, genre="poem",

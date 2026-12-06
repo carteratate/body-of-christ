@@ -80697,7 +80697,7 @@
   "anchor": null,
   "passage_id": null,
   "reason": "rule-g-editorial",
-  "detail": "Gibbons's footnotes (Project Gutenberg prints them after the index, called by number in parentheses): his authorities and Scripture references; only their count is kept, as editor_note_count, and the Scripture references that name their book as footnotes (379; an \"Ibid.\" reference names none and is counted only).",
+  "detail": "Gibbons's footnotes (Project Gutenberg prints them after the index, called by number in parentheses): his authorities and Scripture references; only their count is kept, as editor_note_count, and the Scripture references that name their book as footnotes (380, one whose stop the source drops, \"Heb. ii 11.\", read as meant; an \"Ibid.\" reference names none and is counted only).",
   "tombstone": null,
   "church_act": null,
   "span": {
