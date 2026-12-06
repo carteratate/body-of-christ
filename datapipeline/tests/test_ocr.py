@@ -1238,6 +1238,20 @@ def test_a_side_note_records_where_it_stands_and_the_line_beside_it():
     assert sorted(r.text for r in removed) == ["Isa. xliii. 20, 21.", "Jer.", "Ps. ii."]
 
 
+def test_notes_close_together_in_different_ocr_blocks_or_margins_stay_apart():
+    from dataclasses import replace as with_
+    lines = [_side_body(100, "one two three four five six seven eight nine ten"),
+             _side_body(150, "eleven twelve thirteen fourteen fifteen sixteen seventeen x y z"),
+             _side_body(200, "alpha beta gamma delta epsilon zeta eta theta iota kappa"),
+             with_(_eline(150, ("Four", 60, 140), ("reasons", 150, 260)), block=7),
+             with_(_eline(178, ("1.", 60, 80), ("Guide.", 90, 170)), block=8),
+             # One OCR row with words in both margins: two notes.
+             with_(_eline(210, ("Ps.", 60, 140), ("ii.", 150, 200), ("8.", 1700, 1740),
+                           ("Hidden", 1750, 1900)), block=9)]
+    _, removed = strip_side_notes(Page(0, 2000, 3000, lines))
+    assert sorted(r.text for r in removed) == ["1. Guide.", "8. Hidden", "Four reasons", "Ps. ii."]
+
+
 def test_a_note_read_into_a_line_keeps_its_own_box_and_the_line_it_overlaps_most():
     lines = [_side_body(150, "one two three four five six seven eight nine ten"),
              _side_body(197, "alpha beta gamma delta epsilon zeta eta theta iota kappa"),

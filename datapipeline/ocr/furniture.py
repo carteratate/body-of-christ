@@ -595,12 +595,13 @@ def strip_side_notes(page: Page) -> tuple[list[Line], list[Removal]]:
     left = statistics.median(ln.x0 for ln in full) - slack
     right = statistics.median(ln.x1 for ln in full) + slack
     kept: list[Line] = []
-    notes: list[tuple[str, int, int, str | None, bool]] = []   # text, top, bottom, own line, left
+    # text, top, bottom, the body line it was read into, in the left margin, its OCR block
+    notes: list[tuple[str, int, int, str | None, bool, int | None]] = []
     for ln in page.lines:
         words = ln.text.split(" ")
         if len(words) != len(ln.edges):
             if ln.x1 < left or ln.x0 > right:
-                notes.append((ln.text, ln.top, ln.bottom, None, ln.x1 < left))
+                notes.append((ln.text, ln.top, ln.bottom, None, ln.x1 < left, ln.block))
             else:
                 kept.append(ln)
             continue
@@ -609,13 +610,19 @@ def strip_side_notes(page: Page) -> tuple[list[Line], list[Removal]]:
             kept.append(ln)
             continue
         rest = [k for k in range(len(words)) if k not in outside]
+        own = " ".join(words[k] for k in rest) or None
         # A note the OCR read into a body line stands beside that line; its place is its
-        # own words' box, where the reader gives their heights.
-        spans = [ln.spans[k] for k in outside] if len(ln.spans) == len(words) else []
-        top = min((t for t, _ in spans), default=ln.top)
-        bottom = max((b for _, b in spans), default=ln.bottom)
-        notes.append((" ".join(words[k] for k in outside), top, bottom,
-                      " ".join(words[k] for k in rest) or None, ln.edges[outside[0]][1] < left))
+        # own words' box, where the reader gives their heights. Words in each margin are
+        # a note of their own.
+        for side in (True, False):
+            mine = [k for k in outside if (ln.edges[k][1] < left) == side]
+            if not mine:
+                continue
+            spans = [ln.spans[k] for k in mine] if len(ln.spans) == len(words) else []
+            top = min((t for t, _ in spans), default=ln.top)
+            bottom = max((b for _, b in spans), default=ln.bottom)
+            notes.append((" ".join(words[k] for k in mine), top, bottom, own, side,
+                          None if own else ln.block))
         if rest:
             kept.append(replace(ln, text=" ".join(words[k] for k in rest),
                                 x0=ln.edges[rest[0]][0], x1=ln.edges[rest[-1]][1],
@@ -623,21 +630,23 @@ def strip_side_notes(page: Page) -> tuple[list[Line], list[Removal]]:
                                 spans=tuple(ln.spans[k] for k in rest)
                                 if len(ln.spans) == len(words) else ln.spans))
     # A note printed over several lines is one note: its lines, in one margin, follow with
-    # no more than a line's leading between them. It stands beside the line its first
-    # line was read into, else the kept line its first line overlaps most.
+    # no more than a line's leading between them, in one OCR block where the OCR read
+    # them as lines of their own. It stands beside the line its first line was read into,
+    # else the kept line its first line overlaps most.
     leading = statistics.median(ln.bottom - ln.top for ln in full) / 2
     removed: list[Removal] = []
-    last: dict[bool, Removal] = {}
-    for text, top, bottom, own, on_left in sorted(notes, key=lambda n: (n[4], n[1])):
-        prev = last.get(on_left)
-        if prev and prev.bottom is not None and top - prev.bottom <= leading:
+    last: dict[bool, tuple[Removal, int | None]] = {}
+    for text, top, bottom, own, on_left, block in sorted(notes, key=lambda n: (n[4], n[1])):
+        prev, prev_block = last.get(on_left, (None, None))
+        if prev and prev.bottom is not None and top - prev.bottom <= leading \
+                and (block is None or prev_block is None or block == prev_block):
             prev.text += " " + text
             prev.bottom = max(prev.bottom, bottom)
             continue
         note = Removal(page.leaf, page.number, "side_note", text, top, bottom,
                        own or _beside(kept, top, bottom))
         removed.append(note)
-        last[on_left] = note
+        last[on_left] = (note, block)
     return kept, removed
 
 
