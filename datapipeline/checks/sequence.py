@@ -395,7 +395,8 @@ def numbered_paragraphs(document: Document, units: list[SourceUnit]) -> Sequence
         ref = unit_reference(p.reference)
         m = _SECTION_REF.search(ref)
         if m:
-            part = _PART_REF.match(p.unit_label or "") if divided else None   # its label
+            label = p.unit_label or ""      # a division only where citation and label agree
+            part = _PART_REF.match(label) if divided and ref.endswith(f", {label}") else None
             built[(part[1] if part else "", int(m[1]))].add(_anchor_base(p.anchor))
     if divided:     # the document, not its build or a label
         return _divided_paragraphs(built, units)
