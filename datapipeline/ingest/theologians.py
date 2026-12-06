@@ -1707,8 +1707,7 @@ def _gibbons_chapters(root):
 # the fourth edition, 1918): Rickaby's prefaces of 1905 and 1918 and the three Parts, a
 # book each ("Part II. Deontology · Chapter VIII. Of the Natural Law of Conscience"), Part III
 # numbering its chapters again from I. Left out (`TEXT_APPARATUS`): the title page and the
-# censors', the contents, the Addenda et Corrigenda and the index; Rickaby's notes (rule
-# G; their Scripture references kept as footnotes). A chapter's number and its title in
+# censors', the contents and the index; Rickaby's notes (rule G). A chapter's number and its title in
 # capitals lead it, level 1; its sections ("SECTION I.--Of Ends.") are level 2. Note 16's
 # caller, which the transcription leaves out, is put back after the lines of Aeschylus it
 # glosses, and notes 12 and 13, printed on adjacent lines, are parted
