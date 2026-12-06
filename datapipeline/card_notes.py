@@ -107,6 +107,12 @@ PASSAGE_NOTES: dict[str, Note | None] = {
         ANASTASIUS,
     "From Hefele's account of the session, in W. R. Clark's translation (1896).": HEFELE,
     "Translated from another recension of this canon.": RECENSION,
+    # 5.6a part 2: Against Jovinianus I 47 and 49 (Carter, 5 Dec 2026).
+    "Jerome here quotes Theophrastus's Golden Book on Marriage at length; the quotation is left out because Theophrastus was not a Christian.": caution(
+        "incomplete", "A long quotation of Theophrastus's Golden Book on Marriage is left "
+                      "out here: he was not a Christian."),
+    "Jerome here quotes an extract from Seneca, left out because Seneca was not a Christian.": caution(
+        "incomplete", "An extract from Seneca is left out here: he was not a Christian."),
     # 5.6a part 2: De Decretis 27 (Carter, 3 Dec 2026).
     "Athanasius here quotes two passages of Origen, left out because the Church condemned "
     "Origen by name.": caution(

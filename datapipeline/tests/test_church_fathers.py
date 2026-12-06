@@ -98,8 +98,9 @@ def test_split_passages_have_complete_reader_boundaries():
     # those on First and Second Corinthians (NPNF1-12); 165 with the commentary on
     # Galatians and the homilies on Ephesians to Philemon (NPNF1-13); 167 with those on John
     # and Hebrews (NPNF1-14); 187 with Athanasius's twenty from NPNF2-04 (two more are
-    # built only to be recorded as left out).
-    assert len(docs) == 187
+    # built only to be recorded as left out); 198 with Jerome's
+    # letters, nine treatises and prefaces (NPNF2-06).
+    assert len(docs) == 198
     for doc in docs:
         groups = defaultdict(list)
         for passage in doc.passages:
@@ -1429,3 +1430,68 @@ def test_first_clement_refuses_a_text_missing_a_chapter(monkeypatch):
     monkeypatch.setitem(cf._REPLACING_CHAPTERS, ("anf09.xml", "xii.iv"), 66)
     with pytest.raises(ValueError, match="builds 65 chapters"):
         build_documents(os.path.join(_SRC, "anf09.xml"))
+
+
+# ------------------------------------------------------------------ 5.6a part 2: NPNF2-06
+
+@pytest.fixture(scope="module")
+def jerome():
+    return {d.metadata["source_key"].split("#")[1]: d
+            for d in build_documents(os.path.join(_SRC, "npnf206.xml"))}
+
+
+def _jerome_labels(document):
+    return list(dict.fromkeys(p.chapter_label for p in document.passages))
+
+
+def test_npnf206_builds_jeromes_works(jerome):
+    assert len(jerome) == 11
+    letters = jerome["v"]
+    labels = _jerome_labels(letters)
+    assert labels[0] == "Letter I · To Innocent"
+    # Letters only Fremantle summarises are not built (rule G).
+    assert not [l for l in labels if l.startswith(("Letter XXV ·", "Letter CXII ·",
+                                                   "Letter CXLVIII ·"))]
+    senders = {w.title: w.author for w in letters.works}
+    assert senders["Letter XCV"] == "Anastasius I"
+    assert senders["Letter LXXX"] == "Rufinus of Aquileia"
+    assert senders["Letter XLVI"] == "Jerome"            # written in Paula's name
+    assert _jerome_labels(jerome["vi.vi"])[:2] == ["Book I, Chapter 1", "Book I, Chapter 2 · "
+                                                   "Jovinian's introduction to his second book"]
+
+
+def test_npnf206_editors_matter_is_cut(jerome):
+    text = "\n".join(p.content for d in jerome.values() for p in d.passages)
+    assert "Not only the first of the letters but probably the earliest" not in text
+    assert "[In Migne" not in text
+    assert "The scope of the letter is as follows" not in text
+    # Fremantle's synopsis of the Dialogue Against the Pelagians, Book II.
+    assert "This book can hardly be said to form part of a dialogue" not in text
+    assert "friends Vincentius" in text                  # the space a note stood for
+    # The translators' supplied words stay.
+    assert "[that is, obviously, the prophets]" in text
+
+
+def test_npnf206_quoted_writers_are_credited(jerome):
+    from ingest import npnf206
+    from registry import rejected_voice as rv
+    authors = {w.author for d in jerome.values() for w in d.works}
+    assert {"Jovinian", "Helvidius", "Origen", "John of Jerusalem"} <= authors
+    ids = {d.id for d in jerome.values()}
+    ranges = {r.label for r in rv.load_ranges() if r.document_id in ids}
+    assert ranges == {q.rejected for q in npnf206.QUOTES if q.rejected}
+    rejected = {r.first_anchor for r in rv.load_ranges() if r.document_id in ids}
+    assert all(npnf206.PARTS[a.split("/from-")[0]].rejected for a in rejected)
+
+
+def test_npnf206_pagan_quotations_are_cut(jerome):
+    text = " ".join(p.content for p in jerome["vi.vi"].passages)
+    assert "seldom satisfied in marriage" not in text
+    assert "forgetting of reason" not in text
+    assert "he immediately proceeds thus:" in text
+
+
+def test_npnf206_references_are_unique(jerome):
+    for d in jerome.values():
+        refs = [p.reference for p in d.passages]
+        assert len(refs) == len(set(refs)), d.title
