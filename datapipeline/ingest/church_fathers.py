@@ -17,6 +17,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import unicodedata
 from dataclasses import dataclass, field, replace
 from glob import glob
 from xml.etree.ElementTree import Element, tostring
@@ -163,6 +164,20 @@ _NPNF213_SKIP = frozenset({"ii.i", "ii.ii", "ii.iii", "ii.iv", "ii.ix.vii"})
 # LVII are printed as one line saying they are omitted.
 _AUGUSTINE_LETTER_SUMMARIES = frozenset({"LVI", *(f"vii.1.{n}" for n in (
     "XII", "XXIV", "XXXII", "XLV", "XLIX", "LII", "LXX", "LXXX", "XCIV", "CCXXXVII"))})
+# NPNF1-04's editors' divs inside its works: each title page, the argument or preface
+# (On Two Souls and the Fundamental Epistle print their title over chapter 1 instead).
+_NPNF104_SKIP = frozenset({
+    "iv.iv.i", "iv.iv.ii", "iv.v.i", "iv.v.ii", "iv.vi.i", "iv.vii.i", "iv.viii.i",
+    "iv.ix.i", "iv.ix.ii", "iv.x.i", "iv.x.ii", "v.iv.i", "v.iv.ii", "v.v.i", "v.v.ii",
+    "v.vi.i", "v.vi.ii"})
+# The books of On Baptism and the Answer to Petilian, each a work (D6): {work div: ((first
+# chapter div, (work key, title)), …)}.
+_NPNF104_BOOKS = {
+    "v.iv": tuple((f"v.iv.{d}", (f"v.iv.{d}", f"Book {n}")) for n, d in (
+        ("I", "iii"), ("II", "iv"), ("III", "v"), ("IV", "vi"), ("V", "vii"), ("VI", "viii"),
+        ("VII", "ix"))),
+    "v.v": tuple((f"v.v.{d}", (f"v.v.{d}", f"Book {n}")) for n, d in (
+        ("I", "iii"), ("II", "iv"), ("III", "v")))}
 NPNF_WORKS = {
     "npnf207.xml": (
         NpnfWork("ii", "Cyril of Jerusalem", "Catechetical Lectures", skip=_NPNF207_SKIP,
@@ -321,6 +336,22 @@ NPNF_WORKS = {
         NpnfWork("vii.1", "Augustine", "Letters of Augustine",
                  skip=_AUGUSTINE_LETTER_SUMMARIES, letters=True, style="augustine-letters"),
     ),
+    # NPNF1-04: Augustine's anti-Manichaean and anti-Donatist works. Each work's title page,
+    # the editors' argument or preface (and the volume's essays) are not read.
+    "npnf104.xml": tuple(
+        NpnfWork(div, "Augustine", title, skip=_NPNF104_SKIP, style="augustine-treatise",
+                 groups=_NPNF104_BOOKS.get(div, ()))
+        for div, title in (
+            ("iv.iv", "On the Morals of the Catholic Church"),
+            ("iv.v", "On the Morals of the Manichaeans"),
+            ("iv.vi", "On Two Souls, Against the Manichaeans"),
+            ("iv.vii", "Acts or Disputation Against Fortunatus the Manichaean"),
+            ("iv.viii", "Against the Epistle of Manichaeus Called Fundamental"),
+            ("iv.ix", "Reply to Faustus the Manichaean"),
+            ("iv.x", "Concerning the Nature of Good, Against the Manichaeans"),
+            ("v.iv", "On Baptism, Against the Donatists"),
+            ("v.v", "Answer to the Letters of Petilian, the Donatist"),
+            ("v.vi", "The Correction of the Donatists"))),
     # NPNF2-04 beside On the Incarnation (`VOLUME_WORKS`): Athanasius's other works, and
     # the documents by others the volume prints with them (`ingest.npnf204`). The Four
     # Discourses are one document, each Discourse a work.
@@ -1066,6 +1097,18 @@ class _NpnfEditor(Editor):
                                                 " ".join(head.replace("\u2063", "").split())))
             if self.source_file in _BRACKETED_SECTIONS:
                 marked = _BRACKETED_SECTION.sub(r"\1.", marked)
+            if self.style == "augustine-treatise":
+                # The space the transcription lost between a speaker's name, set in another
+                # style, and "said" (Fortunatus's Acts).
+                marked = re.sub(r"\b(Fortunatus|Augustin)said\b", r"\1 said", marked)
+                # The editors' chapter number printed before a chapter's first section
+                # ("Chapter 2.—4. Petilianus said:"); the label carries it.
+                m = _TREATISE_NUMBER_PREFIX.match(marked)
+                if m:
+                    marked = marked[m.end():]
+                    if id(block) not in read:
+                        edit.removed.append(Removed(edit.locators[id(block)], "heading",
+                                                    m.group(0).strip()))
             if self.source_file in _ORDER_MARKED and (block.get("id") or "").startswith(
                     _ORDER_MARKED[self.source_file]):
                 out, spans, cuts = _cut_order_marks(marked)
@@ -1643,6 +1686,221 @@ def _augustine_letter_head(filename, elem, parent_map=None) -> _Head:
                  title[:1].upper() + title[1:], lines, notes)
 
 
+# NPNF1-04's treatises: the work's title lines over its first chapter (On Two Souls, the
+# Fundamental Epistle), a book's number line and the editor's summary of it (Faustus's
+# books, the books of On Baptism and Against Petilian), and the editors' chapter titles
+# ("Chapter 1.—How the Pretensions…"), which the label carries. Fortunatus's Acts print
+# the record's own narrative in the same class as Faustus's summaries, and keep it.
+_TREATISE_HEAD_CLASSES = frozenset({"c34", "c28", "c15", "c9", "c36", "c35", "c25", "c1",
+                                    "c38", "c39", "c59", "c61", "c62"})
+_TREATISE_CHAPTER = re.compile(r"^Chapter (\d+)\.\s*—\s*(.*)$")
+_TREATISE_NUMBER_PREFIX = re.compile(r"^\s*Chapter\.?\s*\d+\.?\s*—\s*")
+_TREATISE_BOOK = re.compile(r"^Book ([IVXLC]+)\.$")
+
+
+def _augustine_treatise_head(filename, elem, parent_map=None) -> _Head:
+    blocks = [b for b in direct_blocks(elem) if _text(b)]
+    narrative = elem.get("id", "").startswith("iv.vii.")
+    lines, cut, number, title = [], [], None, ""
+    for b in blocks:
+        t, cls = _text(b), b.get("class")
+        if cls not in _TREATISE_HEAD_CLASSES or (narrative and cls == "c39"):
+            break
+        m = _TREATISE_CHAPTER.match(t)
+        if cls == "c38" and m:
+            number, title = f"Chapter {m.group(1)}", m.group(2).rstrip(" .")
+            lines.append(b)
+        elif _TREATISE_BOOK.match(t):
+            number = f"Book {_TREATISE_BOOK.match(t).group(1)}"
+            lines.append(b)
+        elif cls in ("c39", "c59", "c61", "c62"):
+            cut.append((b, "summary"))  # the editor's summary of a book
+        else:
+            lines.append(b)
+    if number is None:
+        attr = _attr_title(elem)
+        m = re.match(r"^Chapter (\d+)$", attr)
+        number, title = (f"Chapter {m.group(1)}", "") if m else (None, attr)
+    return _Head(number, title, lines, cut=cut)
+
+
+# Against the Fundamental Epistle quotes Mani's letter at length inside Augustine's own
+# paragraphs. Each long quotation is cut out into a paragraph of its own (Carter, 6 Dec
+# 2026), by (paragraph, first words, last words); the "he says" inside it stays with it,
+# and the pieces after it are `<paragraph>b`, `<paragraph>c`. Chapter 13's paragraph is
+# all Mani's and is not cut.
+_MANI_QUOTES = (
+    ("iv.viii.xii-p2", "12. \"These,\"", "abide in everlasting life.\""),
+    ("iv.viii.xii-p3", "13. \"May the peace,\"", "obedience to the divine precepts.\""),
+    ("iv.viii.xiii-p2", "14. \"Of that matter,\"", "remained liable to corruption and death.\""),
+    ("iv.viii.xiii-p3", "15. \"Accordingly,\"", "nature of light from that of darkness.\""),
+    ("iv.viii.xvi-p2", "\"In one direction on the border", "the five natures of the pestiferous land.\""),
+    ("iv.viii.xxix-p2", "\"Here,\" he says, \"was boundless", "the five natures of the pestiferous region.\""))
+_MANI_PARAGRAPHS = frozenset({"iv.viii.xii-p2", "iv.viii.xii-p3", "iv.viii.xiii-p2",
+                              "iv.viii.xiii-p3", "iv.viii.xiv-p2", "iv.viii.xvi-p2b",
+                              "iv.viii.xxix-p2b"})
+
+
+# NPNF1-04: the opponents whose words Augustine's works print paragraph by paragraph to
+# answer them (Carter, 5 Dec 2026: credited to them, with the rejected voice), by the work
+# or book div whose chapters hold them: (the paragraph that opens their words, their name
+# or None to take it from the match, the name a label gives them, and whether their words
+# run on over the next paragraphs until "Augustin replied"). A run of Augustine's own
+# text ends at the next of their paragraphs; the record's narrative stays Augustine's.
+_SPEAKER_OPENING = r"^(?:Chapter\.?\s*\d+\.?\s*—\s*)?(?:\d+\.\s*)?"
+_NPNF104_SPEAKERS = {
+    "iv.vii": (re.compile(_SPEAKER_OPENING + r"Fortunatus\s*said\s*:"),
+               "Fortunatus the Manichaean", "Fortunatus", False),
+    "iv.ix": (re.compile(_SPEAKER_OPENING + r"Faustus said\s*:"),
+              "Faustus the Manichaean", "Faustus", True),
+    "v.v.iv": (re.compile(_SPEAKER_OPENING + r"Petilianus said\s*:"),
+               "Petilian the Donatist", "Petilian", False),
+    "iv.viii": (_MANI_PARAGRAPHS, "Mani", "Mani", False),
+    # The Council of Carthage's sentences (On Baptism, Books VI and VII).
+    **{div: (re.compile(_SPEAKER_OPENING + r"(?:Likewise |Also |And )?"
+                        r"(?P<who>[A-Z][a-zæ]+(?: [A-Z][a-zæ]+)? (?:of|from) "
+                        r"[A-Z][\w æ]+?)\s+said\s*:"), None, None, False)
+       for div in ("v.iv.viii", "v.iv.ix")}}
+_AUGUSTINE_SPEAKS = re.compile(_SPEAKER_OPENING + r"Augustine?\s*(?:said|says|replied|replies"
+                               r"|answered|answers)\b")
+_SECTION = re.compile(_SPEAKER_OPENING.replace("(?:\\d+\\.\\s*)?", "") + r"(\d+)\.\s")
+
+
+def _slice_block(elem, a: int, b: int, new_id: str):
+    """A copy of paragraph `elem` holding only characters [a, b) of its text (notes and
+    inline elements included in the count), with id `new_id`."""
+    def cut(node, a, b):
+        out = Element(node.tag, dict(node.attrib))
+        pos, last = 0, None
+
+        def take(text):
+            nonlocal pos
+            text = text or ""
+            piece = text[max(a - pos, 0):max(b - pos, 0)] if pos < b and pos + len(text) > a \
+                else ""
+            pos += len(text)
+            return piece
+
+        out.text = take(node.text)
+        for child in node:
+            length = len("".join(child.itertext()))
+            if pos < b and pos + length > a:
+                sub = cut(child, a - pos, b - pos)
+                sub.tail = None
+                out.append(sub)
+                last = sub
+            pos += length
+            tail = take(child.tail)
+            if last is None:
+                out.text = (out.text or "") + tail
+            else:
+                last.tail = (last.tail or "") + tail
+        return out
+    piece = cut(elem, a, b)
+    piece.set("id", new_id)
+    piece.tail = elem.tail
+    return piece
+
+
+def _split_quotations(root, parent_map) -> None:
+    """Cut `_MANI_QUOTES` out of their paragraphs, in place."""
+    blocks = {e.get("id"): e for e in root.iter("p") if e.get("id")}
+    for pid, first, last in _MANI_QUOTES:
+        p = blocks[pid]
+        text = "".join(p.itertext())
+        found = [list(re.finditer(r"\s+".join(map(re.escape, end.split())), text))
+                 for end in (first, last)]
+        if any(len(f) != 1 for f in found):
+            raise ValueError(f"{pid}: the quotation's ends are not printed once")
+        a, b = found[0][0].start(), found[1][0].end()
+        bounds = sorted({0, a, b, len(text)})
+        pieces = [(x, y) for x, y in zip(bounds, bounds[1:]) if text[x:y].strip()]
+        parent = parent_map[p]
+        at = list(parent).index(p)
+        parent.remove(p)
+        for k, (x, y) in enumerate(pieces):
+            piece = _slice_block(p, x, y, pid if k == 0 else pid + "bcd"[k - 1])
+            # A piece opens and closes without the space between it and its neighbour.
+            if piece.text:
+                piece.text = piece.text.lstrip()
+            parent.insert(at + k, piece)
+            parent_map[piece] = parent
+
+
+def _speakers_of(filename, div_id):
+    if filename != "npnf104.xml":
+        return None
+    return next((v for k, v in _NPNF104_SPEAKERS.items()
+                 if div_id == k or div_id.startswith(k + ".")), None)
+
+
+def _ascii_ae(name: str) -> str:
+    return name.replace("æ", "ae").replace("Æ", "Ae")
+
+
+def _slug(name: str) -> str:
+    return re.sub(r"[^a-z]+", "-", unicodedata.normalize("NFKD", name.lower())
+                  .encode("ascii", "ignore").decode()).strip("-")
+
+
+def _speaker_runs(filename, elem, head, parent_map):
+    """`elem` split where the speaker changes: (chapter div, speaker or None for
+    Augustine's own text, the label's suffix). The first part is `elem` itself, holding
+    its head lines; later parts are divs of their own, `<elem id>/from-<paragraph>`."""
+    pattern, name, short, runs_on = _speakers_of(filename, elem.get("id"))
+    blocks = direct_blocks(elem)
+    cut = {id(b) for b in head.lines + head.notes} | {id(b) for b, _ in head.cut}
+    runs: list[list] = []                   # [speaker, short name, [blocks]]
+    current = None
+    for b in blocks:
+        t = _text(b)
+        if id(b) in cut or not t:
+            if runs:
+                runs[-1][2].append(b)
+            continue
+        m = pattern.match(t) if hasattr(pattern, "match") else b.get("id") in pattern
+        if m:
+            who = name or _ascii_ae(m.group("who"))
+            current = [who, short or who, [b]]
+            runs.append(current)
+        elif current is not None and current[0] is not None and runs_on \
+                and not _AUGUSTINE_SPEAKS.match(t):
+            current[2].append(b)
+        elif current is not None and current[0] is None:
+            current[2].append(b)
+        else:
+            current = [None, None, [b]]
+            runs.append(current)
+    if not runs:
+        return [(elem, None, "")]
+    # Head lines before the first run stay with it, in `elem`.
+    out, last = [], None
+    for k, (who, short_name, run) in enumerate(runs):
+        first = next(b for b in run if _text(b) and id(b) not in cut)
+        m = _SECTION.match(_text(first))
+        if k == 0:
+            part = elem
+            suffix = f" · {short_name}" if who else ""
+        else:
+            part = Element(elem.tag, {"id": f"{elem.get('id')}/from-"
+                                            f"{first.get('id').rsplit('-', 1)[1]}",
+                                      "title": elem.get("title") or ""})
+            for b in run:
+                elem.remove(b)
+                part.append(b)
+            parent_map[part] = parent_map.get(elem)
+            _PART_DIVS.add(part.get("id"))
+            where = f", section {m.group(1)}" if m else \
+                (f", after section {last}" if last else ", continued")
+            suffix = where + (f" · {short_name}" if who else "")
+        for b in run:
+            n = _SECTION.match(_text(b) or "")
+            if n:
+                last = n.group(1)
+        out.append((part, who, suffix))
+    return out
+
+
 def _athanasius_head(filename, elem, parent_map=None) -> _Head:
     """A chapter's head in NPNF2-04, as `ingest.npnf204.prepare` worked it out."""
     h = npnf204.HEADS[elem.get("id")]
@@ -1655,7 +1913,8 @@ _HEADS = {"athanasius": _athanasius_head, "basil": _basil_head, "lectures": _lec
           "letters207": _letter207_head, "ambrose": _ambrose_head, "leo": _leo_head,
           "pastoral": _pastoral_head, "register": _register_head,
           "chrysostom": _chrysostom_head, "dionysius": _dionysius_head,
-          "homilies": _homily_head, "augustine-letters": _augustine_letter_head}
+          "homilies": _homily_head, "augustine-letters": _augustine_letter_head,
+          "augustine-treatise": _augustine_treatise_head}
 
 
 def _letter_part(filename, letter, parent_map):
@@ -1745,11 +2004,27 @@ def _npnf_document(filename, w: NpnfWork, work, parent_map):
                 label=title or head.number, work_key=elem.get("id"),
                 work_label=head.number if title else None, headings=marks)))
             continue
+        if not w.letters and w.style == "augustine-treatise" and _speakers_of(filename, eid):
+            label = f"{head.number}. {title}" if head.number and title \
+                else head.number or title
+            prefix = group[1] if group else None
+            for part, speaker, suffix in _speaker_runs(filename, elem, head, parent_map):
+                key = group[0] if group else None
+                if speaker is not None:
+                    key = f"{w.div}/{_slug(speaker)}"
+                    if key not in {wk.work_key for wk in works}:
+                        works.append(Work(work_key=key, ordinal=len(works) + 1,
+                                          title=speaker, author=speaker))
+                chapters.append((None, part, ChapterPlan(
+                    label=label + suffix, work_key=key, work_label=prefix, any_length=True,
+                    headings=marks if part is elem else ())))
+            continue
         if not w.letters:
             label = f"{head.number}. {title}" if head.number and title \
                 else head.number or title
             # NPNF2-04's Discourses name their Discourse in the label, as a book does.
-            prefix = group[1] if group and w.style == "athanasius" else None
+            prefix = group[1] if group and w.style in ("athanasius", "augustine-treatise") \
+                else None
             # NPNF2-04 keeps a short chapter: Athanasius's line between two documents he
             # quotes ("Thus wrote the Council of Rome by Julius…") is his text.
             chapters.append((None, elem, ChapterPlan(
@@ -1890,7 +2165,7 @@ def _words_of(text: str) -> list[str]:
 # Volumes whose transcription dropped the space a footnote stood before ("require<note>…
 # </note>the aid", "redemption,”<note>…</note>and adoption"): NPNF1-10, in about 1,400
 # places.
-_SPACED_NOTES = frozenset({"npnf101.xml", "npnf110.xml", "npnf111.xml", "npnf113.xml"})
+_SPACED_NOTES = frozenset({"npnf101.xml", "npnf104.xml", "npnf110.xml", "npnf111.xml", "npnf113.xml"})
 # A space goes back between a word, a closing quotation mark or parenthesis, or clause
 # punctuation before the note and a word, an opening quotation mark or a parenthesis after
 # it; a note before a closing mark (")", "”", ";", a dash) stays against it, as printed.
@@ -1951,6 +2226,8 @@ def space_notes(filename, root) -> None:
 
 def _npnf_documents(filename, root, parent_map) -> list[Document]:
     space_notes(filename, root)
+    if filename == "npnf104.xml":
+        _split_quotations(root, parent_map)
     if filename == npnf204.FILE:
         npnf204.prepare(root, parent_map)
     divs = {e.get("id"): e for e in root.iter() if e.get("id")}

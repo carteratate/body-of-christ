@@ -794,6 +794,11 @@
    "covered_chars": 1882576,
    "pct": 99.86
   },
+  "church-fathers/npnf104.xml": {
+   "body_chars": 2473122,
+   "covered_chars": 2455699,
+   "pct": 99.3
+  },
   "church-fathers/npnf114.xml": {
    "body_chars": 2300045,
    "covered_chars": 2291021,

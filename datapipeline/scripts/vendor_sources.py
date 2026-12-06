@@ -97,6 +97,9 @@ CHURCH_FATHERS = [
     {"url": "https://ccel.org/ccel/s/schaff/npnf101.xml",
      "file": "npnf101.xml",
      "title": "NPNF1-01: Augustine, Confessions and Letters"},
+    {"url": "https://ccel.org/ccel/s/schaff/npnf104.xml",
+     "file": "npnf104.xml",
+     "title": "NPNF1-04: Augustine, Anti-Manichaean and Anti-Donatist Writings"},
     {"url": "https://ccel.org/ccel/s/schaff/npnf114.xml",
      "file": "npnf114.xml",
      "title": "NPNF1-14: Chrysostom, Homilies on the Gospel of St. John and the Epistle to the "

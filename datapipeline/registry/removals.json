@@ -15251,6 +15251,44 @@
   "added_on": "2026-11-01"
  },
  {
+  "id": "rm-18334",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "2374848b-cc39-59b3-9fc7-e7d9ba803790",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 20
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18346",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "2374848b-cc39-59b3-9fc7-e7d9ba803790",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 30
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
   "id": "rm-0024",
   "scope": "class",
   "collection": "church-fathers",
@@ -16016,6 +16054,44 @@
   "added_on": "2026-11-01",
   "closed_by": "3.1",
   "closed_on": "2026-11-15"
+ },
+ {
+  "id": "rm-18335",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "356dc154-3690-5eba-80b0-61dd00b0e7ea",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 205
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18351",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "356dc154-3690-5eba-80b0-61dd00b0e7ea",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 775
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
  },
  {
   "id": "rm-0032",
@@ -18100,6 +18176,44 @@
   "added_on": "2026-11-01"
  },
  {
+  "id": "rm-18336",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "42a4b460-4ad4-5130-8d86-4db19799f339",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 20
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18345",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "42a4b460-4ad4-5130-8d86-4db19799f339",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 30
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
   "id": "rm-14028",
   "scope": "class",
   "collection": "church-fathers",
@@ -18734,6 +18848,44 @@
   "judgment": null,
   "added_by": "1.8a",
   "added_on": "2026-11-10"
+ },
+ {
+  "id": "rm-18337",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "4b774954-7c37-5a69-a634-7d3c5303a2e9",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 11
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18353",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "4b774954-7c37-5a69-a634-7d3c5303a2e9",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 103
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
  },
  {
   "id": "rm-2057",
@@ -21299,6 +21451,671 @@
   "added_on": "2026-11-10"
  },
  {
+  "id": "rm-18338",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "549e5d76-e787-55eb-bdea-6e45844b625e",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 65
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18349",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "549e5d76-e787-55eb-bdea-6e45844b625e",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 790
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18301",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "549e5d76-e787-55eb-bdea-6e45844b625e",
+  "anchor": "iv.ix.iii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editors' summary of the book",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "0d5e0dd6acfb517628a855fd03bc6bc60f48d63b",
+   "excerpt": "Who Faustus was. Faustus’s object in writing the polemical treatise that forms the basis of Augustin’s reply. Augustin’…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18302",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "549e5d76-e787-55eb-bdea-6e45844b625e",
+  "anchor": "iv.ix.iv",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editors' summary of the book",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "8e3a1de7f5568cbc945856cf415855b8f62b91ee",
+   "excerpt": "Faustus claims to believe the Gospel, yet refuses to accept the genealogical tables on various grounds which Augustin s…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18307",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "549e5d76-e787-55eb-bdea-6e45844b625e",
+  "anchor": "iv.ix.ix",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editors' summary of the book",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "64c1b14ca9f4227a61e08ae51af11f9454e500fd",
+   "excerpt": "The genealogical question is again taken up and argued on both sides."
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18303",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "549e5d76-e787-55eb-bdea-6e45844b625e",
+  "anchor": "iv.ix.v",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editors' summary of the book",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "def09e2d50c192dd5e1c8e429b16c22e9761a753",
+   "excerpt": "Faustus objects to the incarnation of God on the ground that the evangelists are at variance with each other, and that…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18304",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "549e5d76-e787-55eb-bdea-6e45844b625e",
+  "anchor": "iv.ix.vi",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editors' summary of the book",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "36335c486064f0ccda5dfd8d1ee4a9e8ca76ed74",
+   "excerpt": "Faustus’s reasons for rejecting the Old Testament, and Augustin’s animadversions thereon."
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18305",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "549e5d76-e787-55eb-bdea-6e45844b625e",
+  "anchor": "iv.ix.vii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editors' summary of the book",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "0b9124906baeb6f94b9ec7671e39b4edc5dcca96",
+   "excerpt": "Faustus claims that the Manichæans and not the Catholics are consistent believers in the Gospel, and seeks to establish…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18306",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "549e5d76-e787-55eb-bdea-6e45844b625e",
+  "anchor": "iv.ix.viii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editors' summary of the book",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "465f1f6c9056358c83a0c57c1f897aa8c6b0440b",
+   "excerpt": "Faustus avows his disbelief in the Old Testament and his disregard of its precepts, and accuses Catholics of inconsiste…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18308",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "549e5d76-e787-55eb-bdea-6e45844b625e",
+  "anchor": "iv.ix.x",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editors' summary of the book",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "cf6bc3369108367caf6c45e1408d0a123731ac7b",
+   "excerpt": "Faustus maintains that to hold to the Old Testament after the giving of the New is putting new cloth on an old garment.…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18309",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "549e5d76-e787-55eb-bdea-6e45844b625e",
+  "anchor": "iv.ix.xi",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editors' summary of the book",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "86666edce4fbf2c8968fac1492717928666d319a",
+   "excerpt": "Faustus argues that if the apostles born under the old covenant could lawfully depart from it, much more can he having…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18310",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "549e5d76-e787-55eb-bdea-6e45844b625e",
+  "anchor": "iv.ix.xii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editors' summary of the book",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "dafa417525e40499f7b098de8615f15ff3b0d01e",
+   "excerpt": "Faustus insists that the Old Testament promises are radically different from those of the New. Augustin admits a differ…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18311",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "549e5d76-e787-55eb-bdea-6e45844b625e",
+  "anchor": "iv.ix.xiii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editors' summary of the book",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "4939ce2f4853dbedea3cfb44381c64b91f48bba1",
+   "excerpt": "Faustus quotes passages to show that the Apostle Paul abandoned belief in the incarnation, to which he earlier held. Au…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18312",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "549e5d76-e787-55eb-bdea-6e45844b625e",
+  "anchor": "iv.ix.xiv",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editors' summary of the book",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "fe1eec64c5e15aa4693a667138889cb99e1a0704",
+   "excerpt": "Faustus denies that the prophets predicted Christ. Augustin proves such prediction from the New Testament, and expounds…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18317",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "549e5d76-e787-55eb-bdea-6e45844b625e",
+  "anchor": "iv.ix.xix",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editors' summary of the book",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "f03dbab8bea90681787065de23963292865d6a9b",
+   "excerpt": "Faustus rejects Christ’s declaration that He came not to destroy the law and the prophets but to fulfill them, on the g…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18313",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "549e5d76-e787-55eb-bdea-6e45844b625e",
+  "anchor": "iv.ix.xv",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editors' summary of the book",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "d5249c5801bf69337378e2ca4b8bb9b5b61e8489",
+   "excerpt": "Faustus asserts that even if the Old Testament could be shown to contain predictions, it would be of interest only to t…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18314",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "549e5d76-e787-55eb-bdea-6e45844b625e",
+  "anchor": "iv.ix.xvi",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editors' summary of the book",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "a40154450f837ff9af684dc546f47e49bfb95621",
+   "excerpt": "Faustus abhors Moses for the awful curse he has pronounced upon Christ. Augustin expounds the Christian doctrine of the…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18315",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "549e5d76-e787-55eb-bdea-6e45844b625e",
+  "anchor": "iv.ix.xvii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editors' summary of the book",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "e511743fdeee76ffb6f4f405d88f49c42af9ec42",
+   "excerpt": "Faustus rejects the Old Testament because it leaves no room for Christ. Christ the one Bridegroom suffices for His Brid…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18316",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "549e5d76-e787-55eb-bdea-6e45844b625e",
+  "anchor": "iv.ix.xviii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editors' summary of the book",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "6d9897a51e5e6408846b074b9e14e55d52f4ddb5",
+   "excerpt": "Faustus willing to believe not only that the Jewish but that all Gentile prophets wrote of Christ, if it should be prov…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18318",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "549e5d76-e787-55eb-bdea-6e45844b625e",
+  "anchor": "iv.ix.xx",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editors' summary of the book",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "10e89005c1625089499b3f3634f085c7c53ff61b",
+   "excerpt": "The relation of Christ to prophecy, continued."
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18319",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "549e5d76-e787-55eb-bdea-6e45844b625e",
+  "anchor": "iv.ix.xxi",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editors' summary of the book",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "b55ba6f97dbebb2c6248e2250f50524e2dd08f8d",
+   "excerpt": "Faustus is willing to admit that Christ may have said that He came not to destroy the law and the prophets, but to fulf…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18320",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "549e5d76-e787-55eb-bdea-6e45844b625e",
+  "anchor": "iv.ix.xxii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editors' summary of the book",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "99cc79210c829e735ec2c208b8914071aacd4155",
+   "excerpt": "Faustus repels the charge of sun-worship, and maintains that while the Manichæans believe that God’s power dwells in th…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18321",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "549e5d76-e787-55eb-bdea-6e45844b625e",
+  "anchor": "iv.ix.xxiii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editors' summary of the book",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "e8678fcd9567b5a2890d096e4b76bc045da00ff7",
+   "excerpt": "Faustus denies that Manichæans believe in two gods. Hyle no god. Augustin discusses at large the doctrine of God and Hy…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18322",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "549e5d76-e787-55eb-bdea-6e45844b625e",
+  "anchor": "iv.ix.xxiv",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editors' summary of the book",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "3d2abd6bfe78c8d8f61d4ceeb144413621156c22",
+   "excerpt": "Faustus states his objections to the morality of the law and the prophets, and Augustin seeks by the application of the…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18327",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "549e5d76-e787-55eb-bdea-6e45844b625e",
+  "anchor": "iv.ix.xxix",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editors' summary of the book",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "38faaf14acfa428cf19cc0dbbf49543f1e6e87a7",
+   "excerpt": "Faustus warns against pressing too far the argument, that if Jesus was not born He cannot have suffered. Augustin accep…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18323",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "549e5d76-e787-55eb-bdea-6e45844b625e",
+  "anchor": "iv.ix.xxv",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editors' summary of the book",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "ab2696f3bee0a38753dc23484bdf60c7a7b6cca7",
+   "excerpt": "Faustus recurs to the genealogical difficulty and insists that even according to Matthew Jesus was not Son of God until…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18324",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "549e5d76-e787-55eb-bdea-6e45844b625e",
+  "anchor": "iv.ix.xxvi",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editors' summary of the book",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "5cdf8f4ba5ec5ba7e598b167bcea551fa1ee1f1c",
+   "excerpt": "Faustus explains the Manichæan denial that man was made by God as applying to the fleshly man not to the spiritual. Aug…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18325",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "549e5d76-e787-55eb-bdea-6e45844b625e",
+  "anchor": "iv.ix.xxvii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editors' summary of the book",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "0c459e9cd8be443326ebb6a5401fa8fed5eda9c9",
+   "excerpt": "Faustus seeks to bring into ridicule the orthodox claim to believe in the infinity of God by caricaturing the anthropom…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18326",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "549e5d76-e787-55eb-bdea-6e45844b625e",
+  "anchor": "iv.ix.xxviii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editors' summary of the book",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "ecc66ddbcdb621b35fe46ee85043b0655edd0c5e",
+   "excerpt": "Faustus insists that Jesus might have died though not born, by the exercise of divine power, yet he rejects birth and d…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18328",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "549e5d76-e787-55eb-bdea-6e45844b625e",
+  "anchor": "iv.ix.xxx",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editors' summary of the book",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "b514c66b51f1dedda1c1ac1b7c5e9e9430ed4029",
+   "excerpt": "Faustus recurs to the genealogy and insists upon examining it as regards its consistency with itself. Augustin takes hi…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18329",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "549e5d76-e787-55eb-bdea-6e45844b625e",
+  "anchor": "iv.ix.xxxi",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editors' summary of the book",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "12679f887a492f189bbb77d900fdecb1f58f08fe",
+   "excerpt": "Faustus seeks to justify the docetism of the Manichæans. Augustin insists that there is nothing disgraceful in being bo…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18330",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "549e5d76-e787-55eb-bdea-6e45844b625e",
+  "anchor": "iv.ix.xxxii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editors' summary of the book",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "165b0d7382a37ffdc7238f66f3ccca267d4c6131",
+   "excerpt": "Faustus repels the insinuation that the prophecy of Paul with reference to those that should forbid to marry, abstain f…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18331",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "549e5d76-e787-55eb-bdea-6e45844b625e",
+  "anchor": "iv.ix.xxxiii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editors' summary of the book",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "1c48fc1112d90e6cfd54451b47d7f6ceeaab319e",
+   "excerpt": "The scripture passage: \"To the pure all things are pure, but to the impure and defiled is nothing pure; but even their…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18332",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "549e5d76-e787-55eb-bdea-6e45844b625e",
+  "anchor": "iv.ix.xxxiv",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editors' summary of the book",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "366c477a2b991ad67f1d0d02b3578e9605f6a2a4",
+   "excerpt": "Faustus fails to understand why he should be required either to accept or reject the New Testament as a whole, while th…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18333",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "549e5d76-e787-55eb-bdea-6e45844b625e",
+  "anchor": "iv.ix.xxxv",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editors' summary of the book",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "6baacba24cd7cef64697b8172b6cda21d677f049",
+   "excerpt": "Faustus does not think it would be a great honor to sit down with Abraham, Isaac and Jacob, whose moral characters as s…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
   "id": "rm-15226",
   "scope": "class",
   "collection": "church-fathers",
@@ -23739,6 +24556,44 @@
   "added_on": "2026-11-01"
  },
  {
+  "id": "rm-18339",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "6c20bcc3-09a0-51c5-a0c1-55121ac4b73c",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 35
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18344",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "6c20bcc3-09a0-51c5-a0c1-55121ac4b73c",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 112
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
   "id": "rm-2059",
   "scope": "class",
   "collection": "church-fathers",
@@ -24622,6 +25477,44 @@
   "added_on": "2026-11-01",
   "closed_by": "3.1",
   "closed_on": "2026-11-15"
+ },
+ {
+  "id": "rm-18340",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "72e7e866-633c-5889-9aba-f2725e062c93",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 197
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18352",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "72e7e866-633c-5889-9aba-f2725e062c93",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 543
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
  },
  {
   "id": "rm-14978",
@@ -49395,6 +50288,44 @@
   "added_on": "2026-11-28"
  },
  {
+  "id": "rm-18341",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "bff994b4-106c-5178-8c23-72e0e4a6ce3d",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 45
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18348",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "bff994b4-106c-5178-8c23-72e0e4a6ce3d",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 32
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
   "id": "rm-0091",
   "scope": "class",
   "collection": "church-fathers",
@@ -56987,6 +57918,44 @@
   "added_on": "2026-11-10"
  },
  {
+  "id": "rm-18342",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "ee2b95d5-e490-5ac3-82df-d287be5f0bf6",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 48
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18350",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "ee2b95d5-e490-5ac3-82df-d287be5f0bf6",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 55
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
   "id": "rm-0112",
   "scope": "class",
   "collection": "church-fathers",
@@ -57246,6 +58215,44 @@
   "judgment": "Erasmus is therefore wrong in ascribing it to Hugo on the ground of the style, which is not unlike that of the earlier discourses.",
   "added_by": "1.8b",
   "added_on": "2026-11-12"
+ },
+ {
+  "id": "rm-18343",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "f39d2d4e-303c-54ec-bfcf-64b43ee86e41",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 5
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18347",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "f39d2d4e-303c-54ec-bfcf-64b43ee86e41",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 41
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
  },
  {
   "id": "rm-0118",

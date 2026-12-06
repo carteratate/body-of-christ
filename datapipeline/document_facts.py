@@ -226,6 +226,20 @@ FATHERS_DATES = {
     # NPNF1-14: John at Antioch, "probablemente hacia el año 391"; Hebrews in his last year
     # at Constantinople, 403-404, published after his death from Constantine's notes.
     _CF + "npnf114/iv": (391, "c. 391", "II (Spanish), John Chrysostom, p. 488"),
+    # NPNF1-04: Augustine's anti-Manichaean and anti-Donatist works (Quasten III, Spanish,
+    # ed. Di Berardino, pp. 452-458).
+    _CF + "npnf104/iv.iv": (388, "388, at Rome", "III (Spanish), Augustine, p. 452"),
+    _CF + "npnf104/iv.v": (388, "388, at Rome", "III (Spanish), Augustine, p. 452"),
+    _CF + "npnf104/iv.vi": (392, "392", "III (Spanish), Augustine, p. 453"),
+    _CF + "npnf104/iv.vii": (392, "28 and 29 August 392, at Hippo",
+                             "III (Spanish), Augustine, p. 453"),
+    _CF + "npnf104/iv.viii": (396, "early in his episcopate",
+                              "III (Spanish), Augustine, p. 454"),
+    _CF + "npnf104/iv.ix": (397, "397 to 398", "III (Spanish), Augustine, p. 454"),
+    _CF + "npnf104/iv.x": (399, "399", "III (Spanish), Augustine, p. 455"),
+    _CF + "npnf104/v.iv": (400, "c. 400", "III (Spanish), Augustine, p. 456"),
+    _CF + "npnf104/v.v": (398, "between 398 and 401", "III (Spanish), Augustine, p. 457"),
+    _CF + "npnf104/v.vi": (417, "417", "III (Spanish), Augustine, p. 458"),
     _CF + "npnf114/v": (403, "403 or 404", "II (Spanish), John Chrysostom, p. 500"),
     _CF + "npnf113/v.vi": (381, "between 381 and 398", "II (Spanish), John Chrysostom, p. 500"),
 }
@@ -258,10 +272,12 @@ _LETTER = ("apostolic-fathers/ii.ii", "apostolic-fathers/iii.ii", "apostolic-fat
            "third-century-3/ix.iv", "third-century-3/x.iii", "third-century-3/vi.vii",
            "third-century-3/vi.viii", "third-century-3/vi.x", "npnf208/ix",
            "npnf207/iv", "npnf212/ii.iv", "npnf212/iii.v", "npnf213/ii", "dionysius-works/i.iv",
-           "npnf109/xvii", "npnf109/xviii", "npnf101/vii.1",
+           "npnf109/xvii", "npnf109/xviii", "npnf101/vii.1", "npnf104/v.vi",
            *(f"npnf204/{k}" for k in ("xii.ii", "xvii.ii", "xxiii.ii", "xxiv.ii", "xxv.iii.iii",
                                       "xxv.iii.iv")))
-_TREATISE = ("apostolic-fathers/viii.ii", "apostolic-fathers/viii.iii",
+_TREATISE = (*(f"npnf104/{k}" for k in ("iv.iv", "iv.v", "iv.vi", "iv.vii", "iv.viii",
+                                          "iv.ix", "iv.x", "v.iv", "v.v")),
+             "apostolic-fathers/viii.ii", "apostolic-fathers/viii.iii",
              "apostolic-fathers/viii.iv", "apostolic-fathers/viii.v",
              "apostolic-fathers/viii.vi", "apostolic-fathers/viii.vii",
              "apostolic-fathers/viii.viii",
@@ -411,6 +427,12 @@ TRANSLATION_BY_KEY = {
     "church-fathers/npnf114.xml#iv": "G. T. Stupart, edited by Philip Schaff (1890)",
     # NPNF1-01 (5.6a): Cunningham's Letters (the section's title page).
     "church-fathers/npnf101.xml#vii.1": "J. G. Cunningham (1886)",
+    # NPNF1-04 (5.6a): each work's title page.
+    **{f"church-fathers/npnf104.xml#{k}": "Richard Stothert (1887)"
+       for k in ("iv.iv", "iv.v", "iv.viii", "iv.ix")},
+    **{f"church-fathers/npnf104.xml#{k}": "Albert H. Newman (1887)"
+       for k in ("iv.vi", "iv.vii", "iv.x")},
+    **{f"church-fathers/npnf104.xml#{k}": "J. R. King (1887)" for k in ("v.iv", "v.v", "v.vi")},
     "church-fathers/npnf114.xml#v": "T. Keble, revised by Frederic Gardiner (1890)",
     # NPNF1-13 (5.6a): the Oxford translations (each part's title page and preface).
     "church-fathers/npnf113.xml#iii.iii": "Oxford translation, revised by Gross Alexander (1889)",

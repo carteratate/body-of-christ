@@ -399,6 +399,12 @@ for _div in ('iii.iii', 'iii.iv', 'iv.iii', 'iv.iv', 'iv.v', 'iv.vi', 'v.iii', '
 # their writers in the build (`_NPNF_SENDERS`).
 DOCUMENTS["church-fathers/npnf101/vii.1"] = {
     "certainty": "genuine", "basis": f"{R1}, 5.6a addendum (Augustine, NPNF1-01)"}
+# NPNF1-04: Augustine's anti-Manichaean and anti-Donatist works, undoubted; the opponents
+# they print to answer are credited to them in the build (`_NPNF104_SPEAKERS`).
+for _div in ("iv.iv", "iv.v", "iv.vi", "iv.vii", "iv.viii", "iv.ix", "iv.x", "v.iv", "v.v",
+             "v.vi"):
+    DOCUMENTS[f"church-fathers/npnf104/{_div}"] = {
+        "certainty": "genuine", "basis": f"{R1}, 5.6a addendum (Augustine, NPNF1-04)"}
 # NPNF1-14: the homilies on John (Antioch, c. 391) and Hebrews (Constantinople), undoubted.
 for _div in ("iv", "v"):
     DOCUMENTS[f"church-fathers/npnf114/{_div}"] = {

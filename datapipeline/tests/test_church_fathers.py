@@ -99,8 +99,9 @@ def test_split_passages_have_complete_reader_boundaries():
     # those on First and Second Corinthians (NPNF1-12); 165 with the commentary on
     # Galatians and the homilies on Ephesians to Philemon (NPNF1-13); 167 with those on John
     # and Hebrews (NPNF1-14); 187 with Athanasius's twenty from NPNF2-04 (two more are
-    # built only to be recorded as left out); 188 with Augustine's Letters (NPNF1-01).
-    assert len(docs) == 188
+    # built only to be recorded as left out); 188 with Augustine's Letters (NPNF1-01); 198
+    # with his anti-Manichaean and anti-Donatist works (NPNF1-04).
+    assert len(docs) == 198
     for doc in docs:
         groups = defaultdict(list)
         for passage in doc.passages:
@@ -1144,6 +1145,53 @@ def test_npnf101_builds_augustines_letters():
     assert "(i.e. April 15, a.d. 313)" in text
     # Spaces footnotes stood in for are back.
     assert "To Licentius from Augustin." in text and "Licentiusfrom" not in text
+
+
+def test_npnf104_credits_the_opponents_augustine_answers():
+    docs = {d.title: d for d in build_documents(os.path.join(_SRC, "npnf104.xml"))}
+    assert len(docs) == 10
+
+    def authored(doc):
+        authors = {w.work_key: w.author for w in doc.works}
+        return [(p, authors.get(p.work_key, "Augustine")) for p in doc.passages]
+
+    faustus = docs["Reply to Faustus the Manichaean"]
+    by_label = {}
+    for p, who in authored(faustus):
+        by_label.setdefault(p.chapter_label, (p, who))     # each part's first passage
+    # Faustus's words, and Augustine's reply after them, each a part of its own.
+    p, who = by_label["Book II · Faustus"]
+    assert who == "Faustus the Manichaean" and p.content.startswith("1. Faustus said:")
+    p, who = by_label["Book II, section 2"]
+    assert who == "Augustine" and p.content.startswith("2. Augustin replied:")
+    # A Faustus speech runs on until Augustine replies; no opponent part holds his reply.
+    for doc in docs.values():
+        for p, who in authored(doc):
+            if who != "Augustine":
+                assert "Augustin replied" not in p.content
+                assert "Augustin answered" not in p.content
+    # The editor's summary of each book goes.
+    assert not any(p.content.startswith("Faustus claims") for p in faustus.passages)
+    # Fortunatus's turns, with the space his name lost restored.
+    fortunatus = authored(docs["Acts or Disputation Against Fortunatus the Manichaean"])
+    assert sum(who == "Fortunatus the Manichaean" for _, who in fortunatus) == 38
+    assert not any("Fortunatussaid" in p.content for p, _ in fortunatus)
+    # Mani's long quotations cut out of Augustine's paragraphs (Carter, 6 Dec 2026).
+    mani = [(p, who) for p, who in authored(docs["Against the Epistle of Manichaeus Called "
+                                                 "Fundamental"]) if who == "Mani"]
+    assert len(mani) == 7
+    assert mani[0][0].content.startswith("12. \"These,\" he says,")
+    assert mani[0][0].content.endswith("abide in everlasting life.\"")
+    # Petilian and the bishops of Carthage, each sentence its own part.
+    petilian = authored(docs["Answer to the Letters of Petilian, the Donatist"])
+    assert sum(who == "Petilian the Donatist" for _, who in petilian) == 109
+    baptism = authored(docs["On Baptism, Against the Donatists"])
+    bishops = [(p, who) for p, who in baptism if who != "Augustine"]
+    assert len({who for _, who in bishops}) == 74
+    assert bishops[-1][0].chapter_label == "Book VII · Chapter 49 · Cyprian of Carthage"
+    text = "\n".join(p.content for d in docs.values() for p in d.passages)
+    # The editors' chapter numbers before a first section go.
+    assert "Chapter 2.—" not in text and "Chapter. 3.—" not in text
 
 
 def test_npnf114_builds_the_homilies_on_john_and_hebrews():

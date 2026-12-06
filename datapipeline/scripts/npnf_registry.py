@@ -70,7 +70,7 @@ ITEM = "5.6a"
 # NPNF1-01 rm-18001 to rm-18299, NPNF1-04 rm-18301 to rm-18599, NPNF1-05 rm-18601 to
 # rm-18899, NPNF1-06 rm-18901 to rm-19199, NPNF1-07 rm-19201 to rm-19499, NPNF1-08
 # rm-19501 to rm-19799, and the two Chrysostom additions rm-19801 to rm-19999.
-IDS = ((18001, 18299),)
+IDS = ((18301, 18599),)
 COLLECTION = "church-fathers"
 NOTE_RULE = "common._p_text_without_notes"
 NOTE_DETAIL = ("Translator and editor footnotes (ThML <note>) printed inline in the passages; "
@@ -103,6 +103,7 @@ R1_CHRYSOSTOM_113 = R1_ADDENDUM.replace("(Basil)", "(Chrysostom, NPNF1-13)")
 R1_CHRYSOSTOM_114 = R1_ADDENDUM.replace("(Basil)", "(Chrysostom, NPNF1-14)")
 R1_ATHANASIUS = R1_ADDENDUM.replace("(Basil)", "(Athanasius, NPNF2-04)")
 R1_AUGUSTINE_101 = R1_ADDENDUM.replace("(Basil)", "(Augustine, NPNF1-01)")
+R1_AUGUSTINE_104 = R1_ADDENDUM.replace("(Basil)", "(Augustine, NPNF1-04)")
 T_LUCIFERIAN = ("Removed because this letter is a forgery by a follower of Lucifer of "
                 "Cagliari's schism, who was not in communion with the Church when he wrote "
                 "it.")
@@ -136,6 +137,9 @@ EXCLUDED = {
                         f"({R1_AUGUSTINE_101}).",
                         T_NOT_CHRISTIAN, None),
     },
+    # NPNF1-04: the opponents the works print to answer them stay, credited, with the
+    # rejected voice (Carter, 5 Dec 2026); nothing is taken out.
+    "npnf104.xml": {},
     # NPNF1-09: Chrysostom is a Doctor, and the one other writer, Pope Innocent I, wrote
     # in communion.
     "npnf109.xml": {},
@@ -311,6 +315,16 @@ RULE_A = {
                           "credited to their writers, Christians writing in communion; the four "
                           "pagans' letters have removal entries (Carter, 5 Dec 2026; "
                           f"{R1_AUGUSTINE_101})."},
+    **{f"church-fathers/npnf104/{div}": {
+        **_DOCTOR_RULE_A,
+        "decision_basis": "Augustine is a Doctor of the Church: limit 2 passes his works "
+                          "whatever their date. The opponents his replies print to answer "
+                          "them (Faustus, Fortunatus, Mani's Fundamental Epistle, Petilian, "
+                          "the Council of Carthage of 256) stay in place, credited to them, "
+                          "with the rejected voice (Carter, 5 Dec 2026; "
+                          f"{R1_AUGUSTINE_104})."}
+       for div in ("iv.iv", "iv.v", "iv.vi", "iv.vii", "iv.viii", "iv.ix", "iv.x", "v.iv",
+                   "v.v", "v.vi")},
     "church-fathers/npnf110/iii": {
         **_DOCTOR_RULE_A,
         "decision_basis": "John Chrysostom is a Doctor of the Church: limit 2 passes his "
@@ -757,6 +771,10 @@ TRANSLATORS = {"npnf110.xml#iii": "George Prevost; revised by M. B. Riddle",
                "npnf113.xml#v.v": "James Tweed; edited by Philip Schaff",
                "npnf113.xml#v.vi": "James Tweed; edited by Philip Schaff",
                "npnf114.xml#iv": "G. T. Stupart; edited by Philip Schaff",
+               **{f"npnf104.xml#{k}": "Richard Stothert"
+                  for k in ("iv.iv", "iv.v", "iv.viii", "iv.ix")},
+               **{f"npnf104.xml#{k}": "Albert H. Newman" for k in ("iv.vi", "iv.vii", "iv.x")},
+               **{f"npnf104.xml#{k}": "J. R. King" for k in ("v.iv", "v.v", "v.vi")},
                "npnf114.xml#v": "T. Keble; revised by Frederic Gardiner",
                # NPNF2-04: Robertson's own, and the Oxford translations he revised.
                **{f"npnf204.xml#{k}": "Archibald Robertson"
