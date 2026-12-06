@@ -1537,7 +1537,6 @@ def _benson_chapters(root):
         if text == "BY ROBERT HUGH BENSON":          # his unheaded preface follows
             return _Unit(None, "Preface", shown=False)
         if text == "INTRODUCTORY":
-            state["book"] = "Introductory"
             return _Unit("Introductory", "Introductory", keep=0)
         if m := _BENSON_INTRO.match(text):
             state["titled"] = True
@@ -1555,8 +1554,6 @@ def _benson_chapters(root):
                 unit.label = f"{state['number']}. {title}"
             state["titled"] = True
             return "title"
-        if state["book"] and state["book"].startswith("X.") and text == "INTRODUCTION":
-            return "heading"
         if m := _BENSON_WORD.match(text):
             state["titled"] = True
             return _Unit(state["book"], _caps_title(text))
