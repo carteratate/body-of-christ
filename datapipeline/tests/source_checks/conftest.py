@@ -45,10 +45,18 @@ def built(tmp_path_factory) -> dict:
                          lambda: build_cache.source_builds(report.COLLECTIONS))
 
 
+def _checks_run(built: dict) -> report.RunResult:
+    """The checks over `built`. Through the build cache, `report.run()` builds the same
+    collections from the cache `built` was read from, and its result is cached too."""
+    if not build_cache.enabled():
+        return report.run(documents_by_collection=built)
+    with build_cache.active():
+        return build_cache.cached(report.run)
+
+
 @pytest.fixture(scope="session")
 def checks_run(tmp_path_factory, built) -> report.RunResult:
-    return _once_per_run(tmp_path_factory, "checks_run",
-                         lambda: report.run(documents_by_collection=built))
+    return _once_per_run(tmp_path_factory, "checks_run", lambda: _checks_run(built))
 
 
 @pytest.fixture(scope="session")
