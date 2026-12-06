@@ -409,6 +409,15 @@ def _title_and_greeting(document: Document, letter: list) -> tuple[str, str] | N
     number = next((i for i, line in enumerate(lines) if LETTER_NUMBER_LINE.match(line)), None)
     if number is None or number + 1 >= len(lines):
         return None
+    # NPNF2-04 prints the title on the number line itself: "Letter XLVIII.—Letter to
+    # Amun. Written before 354 a.d." (5.6a); "Letter to X" and "First Letter to X" address
+    # X, as "To X" does.
+    head = lines[number].split("—", 1)
+    if len(head) == 2 and head[1].strip():
+        title = re.sub(r"^(?:(?:First|Second) )?Letter to ", "To ", head[1].strip())
+        greeting = next((line for line in lines[number + 1:]
+                         if not line.startswith("Argument")), "")
+        return title, greeting
     greeting = next((line for line in lines[number + 2:] if not line.startswith("Argument")), "")
     title = lines[number + 1].strip()
     # A title line in parentheses: "(From Galla Placidia Augusta to Theodosius)."

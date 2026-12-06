@@ -25,7 +25,7 @@ source's adapter in `SOURCE_BUILDS`, and the nine collections a publish writes i
 | `church-law` | `canon-law`, `church-law` (Universi Dominici Gregis, 5.4) | `ingest/canon_law.py`, `ingest/universal_law.py` |
 | `councils` | `councils` | `ingest/councils.py` |
 | `papal` | `encyclicals`, `apostolic-exhortations`, `papal-documents` | `ingest/encyclicals.py`, `ingest/apostolic_exhortations.py`, `ingest/papal_documents.py` |
-| `roman-curia` | `roman-curia` | `ingest/roman_curia.py` (5.3a; the worship congregation's two liturgical norms, 5.3b) |
+| `roman-curia` | `roman-curia` | `ingest/roman_curia.py` (5.3a, with its 35 further DDF texts; the worship congregation's two liturgical norms, 5.3b) |
 | `summa` | `summa` | `ingest/summa.py` |
 | `theologians` | `medieval` (all but Boethius), 5.6b's theologians and spiritual writers from `sources/theologians/`, and 5.6c's scans | `ingest/medieval.py`, then `ingest/theologians.py` (source key `ingest.keys.THEOLOGIANS`), then `ingest/john_of_the_cross.py` (5.6c's scans) |
 
@@ -364,6 +364,17 @@ The non-V5 suite is local and uses fakes for store and embedding boundaries:
 ```bash
 python -m pytest -q
 ```
+
+Tests that build whole collections from `sources/` read them through the build cache
+(`build_cache.py`): a pickle of each adapter's output in `~/.cache/theocorpus-builds/`
+(`THEOCORPUS_BUILD_CACHE_DIR` moves it), shared by every worktree. An entry is keyed on
+the sources the build opened, the adapter and every datapipeline module it imports, the
+non-Python data files in `datapipeline/` and the Python version, so a change to any of
+them rebuilds what it affects. `THEOCORPUS_NO_BUILD_CACHE=1` turns it off; the results
+are the same either way. Publishing (`publish.py`, `run_collection.py`) never uses it.
+A test builds through the cache only where nothing is monkeypatched: call
+`build_cache.cached(adapter.build_documents)`, or wrap `SOURCE_BUILDS` calls in
+`with build_cache.active():`.
 
 The `stages/` pipeline is the separate V5 experiment. Its similarly named embedding
 stage is outside the non-V5 publication interface described here.
