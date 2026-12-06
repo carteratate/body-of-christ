@@ -1004,7 +1004,8 @@ def text_apparatus(file: str, texts: list[str]) -> set[int]:
     ranges are found in order, each after the last: a start of None is where the last
     range ended (the book's first paragraph for the first), an end of None the book's
     last, and a start or an end given as several paragraphs the first place they stand
-    together; a start ending in "…" is the first paragraph that opens with its words. Paragraphs match with their whitespace folded, so the plans (which read `_text`) and
+    together; a start ending in "…" is the first paragraph that opens with its words.
+    Paragraphs match with their whitespace folded, so the plans (which read `_text`) and
     the checks' extractor (which reads the file's own spaces, a no-break space in "St.
     Francis") find the same ones."""
     texts = [" ".join(t.split()) for t in texts]

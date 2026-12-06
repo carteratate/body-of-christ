@@ -1716,10 +1716,15 @@ def test_catholic_church_and_history_is_the_editors_preface_and_four_chapters():
     # Chapter IV's parts are level 2, their arguments level 3.
     marks = [(p.content[m["at"]:m["end"]], m.get("level")) for p in doc.passages
              for m in p.metadata.get("headings") or [] if m.get("level", 1) > 1]
-    assert marks[:2] == [("(I) THE MINOR OR MORAL ARGUMENT", 2),
-                         ("(a) That the Church has been historically wrong upon a number of "
-                          "facts: a Divine Authority would not go wrong in this fashion.", 3)]
-    assert ("II. THE MAJOR OR INTELLECTUAL ARGUMENT", 2) in marks and len(marks) == 7
+    assert marks == [("(I) THE MINOR OR MORAL ARGUMENT", 2),
+                     ("(a) That the Church has been historically wrong upon a number of "
+                      "facts: a Divine Authority would not go wrong in this fashion.", 3),
+                     ("(b) That the Church has maintained error after knowing it to be error: "
+                      "that it has lied.", 3),
+                     ("(c) That the Church is organised, therefore not of divine character.", 3),
+                     ("II. THE MAJOR OR INTELLECTUAL ARGUMENT", 2),
+                     ("(a) The Protestant argument from History.", 3),
+                     ("(b) The Sceptical or Pagan objection from History.", 3)]
     text = _text(doc)
     for gone in ("CALVERT", "Imprimatur", "⎧", "Transcriber", "Dr. Lightfoot",
                  "The object of the author has been"):
