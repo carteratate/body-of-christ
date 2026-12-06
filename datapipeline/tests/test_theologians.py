@@ -74,6 +74,7 @@ def test_the_documents_under_the_collection_key():
                             "St. Francis of Assisi",
                             "The Autobiography of St. Ignatius",
                             "The Catholic Church and Conversion",
+                            "The Catholic Church and History",
                             "The Cloud of Unknowing",
                             "The Devotions of Saint Anselm",
                             "The Dream of Gerontius",
@@ -99,7 +100,7 @@ def test_the_documents_under_the_collection_key():
                             "Thomas Aquinas (compiler)", "Jean-Pierre de Caussade",
                             "Catherine of Siena", "Bernard of Clairvaux", "Anselm",
                             "Henry Suso", "Catherine of Genoa",
-                            "John Tauler")
+                            "John Tauler", "Hilaire Belloc")
         # The source key is the file's path under sources/.
         assert "../" + d.metadata["source_key"] == d.metadata["source_file"]
     assert (_castle().year, _life().year) == (1577, 1565)
@@ -1703,3 +1704,23 @@ def test_tauler_is_only_the_1498_sermons_and_the_instructions():
     notes = [f["text"] for p in doc.passages for f in p.metadata.get("footnotes") or []]
     assert len(notes) == 11 and "Matt. xi. 11." in notes      # printed "Matt. xi. II."
     assert "Gal. vi. 14." in notes and "Eph. vi. 14." not in notes   # printed "Eph."
+
+
+# --------------------------------------------------------------------------- Belloc's History
+
+
+def test_catholic_church_and_history_is_the_prefaces_and_four_chapters():
+    doc = _built()["The Catholic Church and History"]
+    assert _labels(doc) == ["Preface", "Editor’s Preface", "I", "II", "III", "IV"]
+    assert (doc.year, doc.translation) == (1926, None)
+    # Chapter IV's parts are level 2, their arguments level 3.
+    marks = [(p.content[m["at"]:m["end"]], m.get("level")) for p in doc.passages
+             for m in p.metadata.get("headings") or [] if m.get("level", 1) > 1]
+    assert marks[:2] == [("(I) THE MINOR OR MORAL ARGUMENT", 2),
+                         ("(a) That the Church has been historically wrong upon a number of "
+                          "facts: a Divine Authority would not go wrong in this fashion.", 3)]
+    assert ("II. THE MAJOR OR INTELLECTUAL ARGUMENT", 2) in marks and len(marks) == 7
+    text = _text(doc)
+    for gone in ("CALVERT", "Imprimatur", "⎧", "Transcriber", "Dr. Lightfoot"):
+        assert gone not in text, gone
+    assert sum(p.metadata.get("editor_note_count", 0) for p in doc.passages) == 8

@@ -1569,6 +1569,11 @@
    "covered_chars": 128200,
    "pct": 100.0
   },
+  "medieval/../theologians/pg78085.txt": {
+   "body_chars": 116626,
+   "covered_chars": 116626,
+   "pct": 100.0
+  },
   "medieval/../theologians/suso-susolife.xml": {
    "body_chars": 362944,
    "covered_chars": 362944,
@@ -5305,6 +5310,13 @@
    "source_file": "eng-web-c_usfm/47-BAReng-web-c.usfm",
    "body_chars": 25415,
    "covered_chars": 25415,
+   "pct": 100.0
+  },
+  "ea6b2ed9-78b2-5f74-aba2-109d3239ba5e": {
+   "collection": "medieval",
+   "source_file": "../theologians/pg78085.txt",
+   "body_chars": 116626,
+   "covered_chars": 116626,
    "pct": 100.0
   },
   "ea854784-24b5-594c-968f-c1a878cf569c": {
