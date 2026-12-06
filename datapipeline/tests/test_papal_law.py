@@ -1,0 +1,73 @@
+"""The popes' laws in Church law (papal coverage plan, phase 3; `ingest/papal_law.py`)."""
+import os
+import sys
+
+os.environ.setdefault("DATABASE_URL", "postgresql://test:test@localhost/test")
+os.environ.setdefault("OPENAI_API_KEY", "sk-test")
+os.environ.setdefault("QDRANT_URL", "http://localhost")
+os.environ.setdefault("QDRANT_API_KEY", "x")
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+
+import pytest
+
+import registry
+from ingest import papal_law
+
+needs_sources = pytest.mark.skipif(
+    not os.path.exists(os.path.join(papal_law._SRC, "manifest.json")),
+    reason="sources/papal-law not vendored")
+
+
+@pytest.fixture(scope="module")
+def built():
+    return {d.metadata["source_key"].split("/", 1)[1]: d for d in papal_law.build_documents()}
+
+
+def _labels(doc) -> list[str]:
+    return [p.unit_label for p in doc.passages if p.unit_label]
+
+
+@needs_sources
+def test_every_law_builds_in_church_law(built):
+    assert len(built) == len(papal_law.manifest()) == 44
+    assert {d.collection for d in built.values()} == {"church-law"}
+    for slug, doc in built.items():
+        assert len({p.reference for p in doc.passages}) == len(doc.passages), slug
+        assert len({p.anchor for p in doc.passages}) == len(doc.passages), slug
+
+
+@needs_sources
+def test_history_is_unsearchable_and_points_at_its_successor(built):
+    reg = registry.load_registry()
+    for slug, doc in built.items():
+        searchable = {p.searchable for p in doc.passages}
+        assert searchable == ({False} if slug in papal_law.HISTORY else {True}), slug
+    for slug, (current, note) in papal_law.HISTORY.items():
+        entry = reg.entry_by_document[built[slug].id]
+        assert entry["superseded_by"] == (built[current].id if current else None), slug
+        assert entry["superseded_note"] == note
+
+
+@needs_sources
+def test_the_articles_each_law_sets_out(built):
+    assert _labels(built["praedicate-evangelium"])[:2] == ["I, §1", "I, §2"]
+    assert _labels(built["praedicate-evangelium"])[-1] == "Art. 250"
+    assert _labels(built["causas-matrimoniales"]) == [f"Art. {n}" for n in (
+        "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII")]
+    assert _labels(built["summorum-pontificum"]) == [f"Art. {n}" for n in range(1, 13)]
+    norms = [x for x in _labels(built["veritatis-gaudium"]) if x.startswith("Norms of")]
+    assert norms[0] == "Norms of Application, Art. 1"
+    mitis = _labels(built["mitis-iudex-dominus-iesus"])
+    assert mitis[0] == "Can. 1671" and mitis[-1] == "Art. 21"
+
+
+@needs_sources
+def test_no_index_notes_or_translators_note_is_text(built):
+    def text(slug):
+        return "\n".join(p.content for p in built[slug].passages)
+
+    assert "Secretariat of State (art. 44-52)" not in text("praedicate-evangelium")
+    assert "in AAS 1 (1909) 7-19" not in text("antiqua-ordinatione")
+    assert "Cf. Preamble" not in text("ad-charisma-tuendum")
+    assert "The translation was first completed in 1993" not in text("pastor-bonus")
+    assert "Weekly Edition in English" not in text("pascite-gregem-dei")
