@@ -228,9 +228,10 @@ FATHERS_DATES = {
     _CF + "npnf114/iv": (391, "c. 391", "II (Spanish), John Chrysostom, p. 488"),
     _CF + "npnf114/v": (403, "403 or 404", "II (Spanish), John Chrysostom, p. 500"),
     _CF + "npnf113/v.vi": (381, "between 381 and 398", "II (Spanish), John Chrysostom, p. 500"),
-    # 5.6c: Cyril on S. John, "antes del año 429"; Jouassard, begun 425 and finished 428.
+    # 5.6c: Cyril on S. John, "antes del año 429"; Quasten gives Jouassard's dating, begun
+    # in 425 and finished in 428.
     _CF + "commentaryongosp01cyri-commentary-on-john": (
-        425, "before 429", "II (Spanish), Cyril of Alexandria, pp. 132-133"),
+        425, "425 to 428", "II (Spanish), Cyril of Alexandria, pp. 132-133"),
 }
 # Works inside a container, by (work_id, work_key), as FATHERS_DATES.
 FATHERS_WORK_DATES = {
