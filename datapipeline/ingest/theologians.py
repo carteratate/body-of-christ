@@ -98,7 +98,7 @@ SUSO_LIFE_NOTE = ("Written in the third person about \"the Servitor\" and finish
 WISDOM_NOTE = ("Translated from Cardinal Diepenbrock's German, with Walter Hilton's \"Parable "
                "of the Pilgrim\", from the Scale of Perfection in Augustine Baker's "
                "abridgement, set before it.")
-HOPKINS_NOTE = ("Written between 1876 and 1889 and first published in 1918, in Robert "
+HOPKINS_NOTE = ("Written between 1875 and 1889 and first published in 1918, in Robert "
                 "Bridges's edition.")
 HANFORD_KERSHAW_1851 = "Hanford and Kershaw (1849), revised (Baltimore, 1851)"
 BALMES_NOTE = ("Written in Spanish (1842–1844) and published in French at the same time; "
@@ -2156,6 +2156,14 @@ def _first_line(paras, k: int) -> str:
 
 
 def _hopkins_chapters(root):
+    for elem in root[0]:
+        # St. Winefred's Well's Act II and its scene, read as verse (three lines, the
+        # scene in italics), are one line of the play's.
+        if elem.tag == "verse" and _text(elem).startswith("Act II."):
+            text = _text(elem)
+            for child in list(elem):
+                elem.remove(child)
+            elem.tag, elem.text = "p", text
     paras = list(root[0])
     apparatus = text_apparatus("pg22403.txt", [_text(p) for p in paras])
     state = {"book": None}

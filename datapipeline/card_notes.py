@@ -226,9 +226,9 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
                  "Fourth draws on other accounts."),),
     # Balmes prepared the French edition himself (his appendix was written for it), so
     # an English made from it is no caution on the passages.
-    "Written between 1876 and 1889 and first published in 1918, in Robert Bridges's "
+    "Written between 1875 and 1889 and first published in 1918, in Robert Bridges's "
     "edition.": (
-        overview("Written between 1876 and 1889 and first published in 1918, in Robert "
+        overview("Written between 1875 and 1889 and first published in 1918, in Robert "
                  "Bridges's edition."),),
     "Written in Spanish (1842–1844) and published in French at the same time; this English "
     "translation was made from the French.": (

@@ -1812,4 +1812,6 @@ def test_hopkins_is_his_preface_and_the_poems_from_1876():
     marked = [p.content[m["at"]:m["end"]] for p in doc.passages
               for m in p.metadata.get("headings") or []]
     assert not [h for h in marked if h.startswith(("T. ", "W. "))]
+    assert any(h.startswith("Act II.--Scene, a wood") for h in marked)
+    assert "vaulty, voluminous, …\nstupendous" in text      # two spaced dots, an ellipsis
 

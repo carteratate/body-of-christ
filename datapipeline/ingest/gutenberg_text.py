@@ -83,9 +83,10 @@ def paragraphs(text: str, verse: bool | str = False) -> list[tuple[str, bool]]:
             if from_here and len(lines) > 1 and joined.count("_") % 2 == 0 \
                     and not ALL_ITALIC.match(joined):
                 # A row of dots marking a gap in a fragment is no line of the poem.
-                # A line opening on dots (". . . when the cry within") opens on an
-                # ellipsis, which the cleaner would otherwise join to the line before.
-                para = "\n".join(re.sub(r"^\.(?: ?\.){2,} ?", "… ",
+                # Spaced dots in a line (". . . when the cry within", "voluminous, . .")
+                # are an ellipsis, which the cleaner would otherwise join to the line
+                # before or close up into two stops.
+                para = "\n".join(re.sub(r"\.(?: \.)+", "…",
                                          MARGIN_NUMBER.sub("", line.strip()))
                                   for line in lines if not re.fullmatch(r"[.\s]+", line))
                 out.append((ITALIC.sub(r"\1", para), False))
