@@ -569,6 +569,8 @@ When Carter answers an entry, the implementer adds a line under it, `Answered <Y
 - **Papal coverage plan, phase 1** [before its publish]. Found by the first sweep's build (4 Dec 2026). Rule E's check flags 8 runs of Latin or Italian in the vatican.va English of the new papal documents: Leo XIII's Latin that *Vehementer Nos* quotes after its English (two runs), "agnoscite quod agitis, imitamini quod tractatis" and "quae sunt ad Deum" (*Ad Catholici Sacerdotii*), "ut unum sint" (*Slavorum Apostoli*), "cum Petro et sub Petro" (*Desiderio Desideravi*), "singuli autem alter alterius membra" (*Firmissimam Constantiam*) and a line of Dante (*Non Abbiamo Bisogno*). Keep all 8 as printed, listed in `checks/language_approved.json`? Recommended answer: keep them; each stands beside its English or inside an English sentence of the Holy See's own text.
   Answered 2026-12-04: keep all 8 (Decision log "Quotations in the first papal sweep (papal coverage plan, phase 1)").
 
+- **5.6b** [Phase 5, before the Jarrett PR's publish]. Found by that PR (6 Dec 2026). Rule E's check flags one run in Bede Jarrett's preface to *The Abiding Presence of the Holy Ghost in the Soul*: the French title of the book he cites, Froget's *De l'Inhabitation du S. Esprit dans les âmes justes* (Lethielleux, Paris, 1890), inside his English sentence. Approve it as printed, or leave it failing? Recommended answer: approve it; it is a cited title. Until you answer, the release report fails on it.
+
 ---
 
 ## C. Things only Carter can supply

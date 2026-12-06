@@ -583,6 +583,7 @@ WRITTEN_IN_ENGLISH = frozenset({
     "aa025880-d498-584b-9a94-3dcc53266306",   # The Catholic Church and Conversion
     "5c1570db-b85e-57de-8e9d-27ecf862994a",   # Lectures on the History of the Turks
     "840e4eb1-2f80-57f1-ad88-c95870dbfbc7",   # The Dream of Gerontius
+    "b7080260-e46c-57c0-82eb-9d9bfd336f41",   # The Abiding Presence of the Holy Ghost in the Soul
 })
 
 
