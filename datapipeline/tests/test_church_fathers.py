@@ -1454,6 +1454,7 @@ def test_npnf206_builds_jeromes_works(jerome):
     letters = jerome["v"]
     labels = _jerome_labels(letters)
     assert labels[0] == "Letter I · To Innocent"
+    assert "Letter CXXX · To Demetrias" in labels                 # as printed, not CCEL's
     # Letters only Fremantle summarises are not built (rule G).
     assert not [l for l in labels if l.startswith(("Letter XXV ·", "Letter CXII ·",
                                                    "Letter CXLVIII ·"))]
@@ -1515,6 +1516,8 @@ def test_npnf206_scripture_notes_in_fremantles_forms_are_footnotes(jerome):
     # "Ibid." notes are written out from their Scripture tags, so each names its book.
     assert not any(r.lower().startswith("ib") for r in refs)
     assert "Luke ii. 43." in refs                                 # a lower-case "ib." tagged
+    for printed in ("Philip. i. 23.", "Philem. 12.", "Jude 5.", "Job iii. 3: cf. Jer. xx. 14."):
+        assert printed in refs, printed
 
 
 def test_npnf206_ezra_preface_keeps_its_extract(jerome):

@@ -113,16 +113,17 @@ def _split_head(blocks, start) -> tuple[list, list]:
 
 def letter_head(elem) -> Head:
     blocks = [b for b in direct_blocks(elem) if _text(b)]
-    first = TEXT_STARTS.get(elem.get("id"))
+    # Every translated letter's start was checked by hand; none is guessed.
+    first = TEXT_STARTS[elem.get("id")]
     ids = [b.get("id") for b in blocks]
-    if first is not None:
-        start = ids.index(f"{elem.get('id')}-{first}")
-    else:
-        # The first paragraph after the title lines and the summary.
-        start = next(k for k, b in enumerate(blocks) if not _is_line(b)) + 1
+    start = ids.index(f"{elem.get('id')}-{first}")
     lines, notes = _split_head(blocks, start)
     lines += [b for b in blocks[start:] if b.get("id") in LINES]
-    title = " ".join((elem.get("title") or "").split()).rstrip(" .")
+    # The title as the letter's printed head line gives it ("Letter CXXX. To Demetrias."),
+    # not CCEL's div title ("To Demetrius.").
+    printed = next((m.group(1) for b in lines
+                    if (m := re.match(r"^Letter [CLXVI]+\.\s+(.+)$", _text(b)))), None)
+    title = " ".join((printed or elem.get("title") or "").split()).rstrip(" .")
     return Head(f"Letter {elem.get('n')}", title, lines, notes)
 
 
@@ -356,11 +357,12 @@ class Quote:
 
 
 QUOTES = (
-    # Letter CXXIV: Origen's words, not Jerome's account of them (sections 2 to 4 and 13,
-    # p8, p18, p22, p53, are his, with the quotations inside his sentences).
+    # Letter CXXIV: Origen's words, not Jerome's account of them. Sections 2 to 4 (p8, p18,
+    # p22) are his, the quotations inside his sentences under half of each; section 13
+    # (p53) is three fifths Origen's quoted words.
     Quote("v.CXXIV", "p24", "p50", "Origen", "Origen, from the First Principles",
           rejected="Origen's teaching, which Jerome condemns"),
-    Quote("v.CXXIV", "p57", "p59", "Origen", "Origen, from the First Principles (2)",
+    Quote("v.CXXIV", "p53", "p59", "Origen", "Origen, from the First Principles (2)",
           rejected="Origen's teaching, which Jerome condemns"),
     Quote("vi.v", "p15", "p15", "Helvidius",
           "Helvidius's first argument, from Matthew 1",

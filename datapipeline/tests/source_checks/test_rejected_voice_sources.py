@@ -53,7 +53,7 @@ COUNTS = {
     ("The Perpetual Virginity of Blessed Mary", "vi.v/ch-p61"): 1,
     ("To Pammachius Against John of Jerusalem", "vi.viii/ch-p89"): 2,
     ("Letters of Jerome", "v.CXXIV/q-p24"): 7,
-    ("Letters of Jerome", "v.CXXIV/after-p50/q-p57"): 1,
+    ("Letters of Jerome", "v.CXXIV/after-p50"): 2,
     ("Against Jovinianus", "vi.vi.I/ch-p24"): 1,
     ("Against Jovinianus", "vi.vi.I/ch-p25/q-p32"): 1,
     ("Against Jovinianus", "vi.vi.II/ch-p7"): 1,
