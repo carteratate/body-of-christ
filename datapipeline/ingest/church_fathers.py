@@ -446,6 +446,13 @@ _NPNF_EDITOR_SPANS = {
     ("npnf101.xml", "vii.1.CXXX-p55"): ("Chap. VII.—",),
     ("npnf101.xml", "vii.1.CXXX-p51"): (" [contentment in English version]",),
     ("npnf101.xml", "vii.1.XCIII-p37"): (" [cut off, E.V.]",),
+    # The editor's labels on a letter's closing lines ("(In another hand.)", "(As a
+    # postscript.)"); the lines stay.
+    ("npnf101.xml", "vii.1.XCV-p35"): (" (This sentence is added by another hand.)",),
+    ("npnf101.xml", "vii.1.CXXXI-p10"): ("(In another hand.) ",),
+    ("npnf101.xml", "vii.1.CXLVI-p5"): ("(In another hand) ",),
+    ("npnf101.xml", "vii.1.CLXXII-p9"): ("(As a postscript.) ",),
+    ("npnf101.xml", "vii.1.CCI-p6"): ("(In another hand.) ",),
     # The bracket the editor's line over the fragment annexed to Letter CCL opens.
     ("npnf101.xml", "vii.1.CCL-p14"): ("]",)}
 _NPNF_NUMBER = re.compile(r"^(Chapter|Homily|Letter) ([IVXLC]+)\.$")

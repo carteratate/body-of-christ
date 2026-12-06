@@ -1133,7 +1133,8 @@ def test_npnf101_builds_augustines_letters():
                    "A Letter of Instructions", "[From Jerome to Augustin.]",
                    "We have no compunction", "[cut off, E.V.]", "English version]",
                    "Addressed, Without Salutation", "on James II. 10.", "Anti-Donatist Writings",
-                   "Annexed to this letter"):
+                   "Annexed to this letter", "another hand.)", "(In another hand",
+                   "(As a postscript.)"):
         assert editor not in text, editor
     # A chapter number inside Augustine's sentence goes, the sentence stays (Letter CXXX).
     assert "reciprocal love;\n\nbut in those by whom we are requited" in text
