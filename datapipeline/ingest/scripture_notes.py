@@ -83,14 +83,17 @@ def _edition_reference(books: str) -> re.Pattern:
     # a following "sq." or "sqq." ("2 Kings xxiii. 29 sq."); and references joined by a
     # full stop, ", and" or a bare space before the next book ("Matt. xvii. 19, and xxi.
     # 21", "Is. lx. 1. Comp. Luke xvi. 6", "xxiii. 29 sq. 2 Chron. xxxv. 20 sq.").
-    book = rf"(?:(?:[1-4]|I{{1,3}})\s?)?(?:St\.\s|S\.\s)?(?:{books}|{_BOOKS})\.?"
+    # "ib." for the book just named ("Job xvi. 19; ib. xvi. 20").
+    book = rf"(?:(?:[1-4]|I{{1,3}})\s?)?(?:St\.\s|S\.\s)?(?:{books}|{_BOOKS}|ib|Ib)\.?"
     verses = (rf"{_VERSES}(?:\.\s\d+(?=\.|$|\s?[;,:]))*{_MORE_VERSES}"
               r"(?:\s?sqq?\.)?")
-    chapter = rf"(?:{_ROMAN}\.(?:\s?{verses})?|\d+:{verses})"
+    # Chapters listed whole ("1 Sam. xxiii, xxiv.").
+    chapter = rf"(?:{_ROMAN}(?:,\s?{_ROMAN})+\.|{_ROMAN}\.(?:\s?{verses})?|\d+:{verses})"
     one = rf"(?:{book}\s{chapter}|{chapter}|ver\.\s{_VERSES}){_TAG}"
-    return re.compile(rf"^\[?{_LEAD}{book}\s{chapter}{_TAG}"
+    # A book named without a chapter ("1 Esdr.").
+    return re.compile(rf"^\[?{_LEAD}(?:{book}(?=\.?$)|{book}\s{chapter}{_TAG}"
                       rf"(?:(?:\s?(?:;|,\s?and|,|:|and|\.)\s?|\s(?=(?:[1-4]\s?)?(?:S\.\s|St\.\s)?[A-Z]))"
-                      rf"{_LEAD}{one})*")
+                      rf"{_LEAD}{one})*)")
 
 
 _EDITION_REFERENCES = {k: _edition_reference(v) for k, v in _EDITION_BOOKS.items()}
@@ -102,6 +105,9 @@ def scripture_reference(note: str, vulgate: bool | str = False) -> str | None:
     chapter set off by a comma are read too; with an edition's name (`_EDITION_BOOKS`),
     that edition's names."""
     text = " ".join(note.split())
+    if isinstance(vulgate, str):
+        # These editions' notes print a space before a full stop ("1 Esdr .", "ib . xvi").
+        text = re.sub(r"\s+\.", ".", text)
     pattern = (_EDITION_REFERENCES[vulgate] if isinstance(vulgate, str)
                else _VULGATE_REFERENCE if vulgate else _REFERENCE)
     m = pattern.match(text)
