@@ -1019,6 +1019,8 @@ _ARTICLE_LINE = re.compile(r"^(Art\.?|Article|Can\.)\s*(\d{1,4}|[IVXL]{1,7})\b(?
 _LAW_DIVISION = re.compile(r"^(?:Title|Section|Chapter|Part|Appendix|Book|TITLE|SECTION|"
                            r"CHAPTER|PART|APPENDIX|BOOK|General Norms|GENERAL NORMS)\b")
 _ARTICLES_MIN = 3
+# A law's provision numbered "1)" (Divinus Perfectionis Magister).
+_PROVISION = re.compile(r"^(\d{1,2})\)\s+\S")
 # An article's number and title over the canons it groups (Mitis Iudex Dominus Iesus).
 _ARTICLE_TITLE = re.compile(r"^(?:Art\.?|Article)\s*\d{1,4}\s*[-–—]\s*[A-Z][^.;:]{0,80}$")
 _ARTICLE_BARE = re.compile(r"(?:Art\.?|Article|Can\.)\s*\d{1,4}\.?")
@@ -1060,12 +1062,19 @@ def tokens(soup, slug: str | None = None, articles: bool = False) -> list[Token]
                 and [_roman(_ROMAN_ARTICLE.match(items[i].text).group(1)) for i in roman] \
                 == list(range(1, len(roman) + 1)):
             at = roman
+        provisions = [i for i, x in enumerate(items) if _PROVISION.match(x.text)]
+        if len(at) < _ARTICLES_MIN and len(provisions) >= _ARTICLES_MIN \
+                and [int(_PROVISION.match(items[i].text).group(1)) for i in provisions] \
+                == list(range(1, len(provisions) + 1)):
+            at = provisions     # "1) It is the right of diocesan Bishops …" (Divinus
+                                # Perfectionis Magister), cited "No. 1"
         if len(at) >= _ARTICLES_MIN:
             start = at[0]
             while start and _law_heading(items[start - 1].text):    # the first heading
                 start -= 1                                          # belongs to the law
             head = _parts(items[:start], slug)
-            return head + _article_tokens(items[start:], roman=at == roman)
+            return head + _article_tokens(items[start:], roman=at == roman,
+                                          provision=at == provisions)
         if sum(1 for x in items if _ROMAN_ALONE.match(x.text)) >= 2:   # its parts' numbers,
             items = [x._replace(text=x.text.rstrip("."),               # "I." "II.", head
                                 segment=Segment(x.segment.locator, x.text.rstrip(".")))
@@ -1172,6 +1181,12 @@ def signed_notes(dated: str, signed: str, text: str) -> bool:
 
 
 _SLUG_WORDS = re.compile(r"[^a-z0-9]+")
+# A law's part: its bare number, then its title (Divinus Perfectionis Magister).
+_NUMBERED_PART = re.compile(r"^([IVXL]{1,7}) ([A-Z].*)$")
+# The Pope's name, which ends a closing ("Francis", "FRANCISCUS", "BENEDICTUS PP. XVI"): what
+# follows is no longer the closing (Mitis Iudex's procedural rules).
+_POPE_NAME_LINE = re.compile(r"^(?:[A-Z][a-z]+|[A-Z]{3,}(?:\s+[A-Z]{3,}){0,2})(?:\s+PP\.)?"
+                             r"(?:\s+[IVX]+)?\.?$")
 # The title of an instrument issued with a law, which names a later series of articles
 # ("NORMS OF APPLICATION", Veritatis Gaudium), over the nearest heading ("GENERAL NORMS").
 _INSTRUMENT = re.compile(r"^(?:NORMS OF|(?:PROCEDURAL )?RULES\b|REGULATIONS\b|STATUTES\b)")
@@ -1195,9 +1210,14 @@ def _law_heading(text: str) -> bool:
                 or (_short_line(text) and not _FINAL_PUNCTUATION.search(text)))
 
 
-def _article_head(text: str, roman: bool = False) -> tuple[str, int, str] | None:
+def _article_head(text: str, roman: bool = False,
+                  provision: bool = False) -> tuple[str, int, str] | None:
     """(kind, number, label) for a line opening an article: ("art", 48, "Art. 48"),
-    ("can", 1671, "Can. 1671"), and with `roman` ("art", 5, "Art. V")."""
+    ("can", 1671, "Can. 1671"), with `roman` ("art", 5, "Art. V"), and with `provision`
+    ("no", 3, "No. 3") for "3) …"."""
+    if provision:
+        m = _PROVISION.match(text)
+        return ("no", int(m.group(1)), f"No. {m.group(1)}") if m else None
     if roman:
         m = _ROMAN_ARTICLE.match(text)
         return ("art", _roman(m.group(1)), f"Art. {m.group(1)}") if m else None
@@ -1210,7 +1230,8 @@ def _article_head(text: str, roman: bool = False) -> tuple[str, int, str] | None
         f"{kind.capitalize()}. {number}"
 
 
-def _article_tokens(items: list[_Item], roman: bool = False) -> list[Token]:
+def _article_tokens(items: list[_Item], roman: bool = False,
+                    provision: bool = False) -> list[Token]:
     """A law's articles: an `article` token per article, holding the paragraphs that run
     on after it ("§ 1. …"), and the title after an article that prints only its number
     ("Art. 1", "Presidency and Format of the Synod Assemblies"); the headings between them
@@ -1223,13 +1244,22 @@ def _article_tokens(items: list[_Item], roman: bool = False) -> list[Token]:
     toks: list[Token] = []
     series: str | None = None
     highest: dict[str, int] = {}
+    listing = False
     for k, item in enumerate(items):
         text = item.text
         last = toks[-1] if toks else None
         if k > 1 and signed_notes(items[k - 2].text, items[k - 1].text, text):
             break
-        head = _article_head(text, roman)
-        if last is not None and last.kind == "article" and _ARTICLE_BARE.fullmatch(last.text):
+        head = _article_head(text, roman, provision)
+        listing = last is not None and last.kind == "article" and not head \
+            and last.text.rstrip().endswith(":") or (listing and not head and not (
+                (_DATING.match(text) or _LAW_DATING.match(text)) and _DATED.search(text)))
+        listing = listing and not (is_shouting(text) or _ROMAN_ALONE.match(text)
+                                   or _LAW_DIVISION.match(text))   # a part's heading ends it
+        if listing:     # an article's list after its colon, headings and all ("The following
+            toks[-1] = last._replace(text=f"{last.text}\n\n{text}",    # disciplines are
+                                     segments=last.segments + [item.segment])   # obligatory:")
+        elif last is not None and last.kind == "article" and _ARTICLE_BARE.fullmatch(last.text):
             toks[-1] = last._replace(text=f"{last.text}\n\n{text}",    # its number alone:
                                      segments=last.segments + [item.segment])   # holds this
         elif head and _ARTICLE_TITLE.match(text) and next(
@@ -1254,7 +1284,8 @@ def _article_tokens(items: list[_Item], roman: bool = False) -> list[Token]:
                                      segments=last.segments + [item.segment])
         elif ((_DATING.match(text) or _LAW_DATING.match(text)) and _DATED.search(text)) \
                 or _SIGNED.match(text) or _POPE_SIGNATURE.match(text) \
-                or (last is not None and last.kind == "closing" and (
+                or (last is not None and last.kind == "closing"
+                    and not _POPE_NAME_LINE.match(last.text.rsplit("\n\n", 1)[-1]) and (
                     not _law_heading(text) or (_SIGNATURE_NAME.match(text)
                                                and not _LAW_DIVISION.match(text))
                     or (len(last.segments) < 3 and not is_shouting(text)))):   # signatories
@@ -1530,6 +1561,9 @@ def document_from_tokens(entry: dict, collection: str, toks: list[Token], *,
     for t in toks:
         if t.kind == "section":
             label = _chapter_label(t.text)
+            numbered = _NUMBERED_PART.match(t.text)
+            if numbered and collection == "church-law":     # "II THE SACRED CONGREGATION …"
+                label = f"{numbered[1]}. {_chapter_label(numbered[2])}"   # a law's part
             if t.part and any(u.chapter_label == label for u in units):
                 label = f"{t.part}, {label}"    # a later series' "Appendix I" (a law's norms)
             if cur_key is not None and sum(
@@ -1572,7 +1606,8 @@ def document_from_tokens(entry: dict, collection: str, toks: list[Token], *,
         if t.kind == "article":
             ckey, clabel = cur_key or make_anchor(slug, "sec-0"), cur_label or title
             first = t.text.split("\n\n", 1)[0]
-            kind, _, label = _article_head(first) or _article_head(first, roman=True)
+            kind, _, label = _article_head(first) or _article_head(first, roman=True) \
+                or _article_head(first, provision=True)
             text = "\n\n".join([h.text for h in pending] + [t.text])
             segments = _with_headings(pending, t.segments)
             held, pending = pending, []

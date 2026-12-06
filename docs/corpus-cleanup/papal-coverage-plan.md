@@ -703,7 +703,7 @@ The 45 texts of section 1's table (44 rows, *Mitis Iudex* sharing one), in Churc
 November 2026), with Paul VI's four liturgical acts. Replaced texts are stored as history.
 
 **Built (5 December 2026; build only, not published)** on `feat/papal-law`, after phase 2b. 44
-documents, 1,723 passages, registered as item `papal-coverage-3` (`scripts/papal_coverage_registry.py`
+documents, 1,740 passages, registered as item `papal-coverage-3` (`scripts/papal_coverage_registry.py`
 reads `ingest/papal_law.py`'s manifest), each from vatican.va's English on the LEV basis, its rights
 row a papal document's:
 
@@ -723,7 +723,10 @@ row a papal document's:
   quotes to amend it ("Art. 1:", *Maiorem Hac Dilectionem*) stays in the amending article; an
   article printing only its number holds its title and text (*Episcopalis Communio*); an article's
   title over the canons it groups is a heading (*Mitis Iudex Dominus Iesus*), but one over its own
-  text is the article (*Vos Estis Lux Mundi*); a second series of
+  text is the article (*Vos Estis Lux Mundi*); provisions numbered "1)" are cited "No. 1", under
+  their parts (*Divinus Perfectionis Magister*); an article's list after its colon stays in it,
+  numbered headings and all (*Veritatis Gaudium*'s Norms, Art. 61); a closing ends at the Pope's
+  name, so what follows it opens its own chapter (*Mitis Iudex*'s procedural rules); a second series of
   articles is named for its instrument (*Veritatis Gaudium*'s "Norms of Application, Art. 1"); a
   printed index is no text (*Praedicate Evangelium*, *Pastor Bonus*), and the preamble's parts, each
   numbering from 1, are cited "I, §1" and "II, §1"; the notes printed after the Pope's signature

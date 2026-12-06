@@ -70,6 +70,24 @@ def test_the_articles_each_law_sets_out(built):
     assert _labels(built["provida-mater-ecclesia"])[-10:] == [f"Art. {n}" for n in roman[:10]]
     assert _labels(built["stella-maris"]) == [f"Art. {n}" for n in roman]
     assert built["vos-estis-lux-mundi"].passages[-1].content.endswith("Francis")
+    # Provisions "1)" to "17)" under three numbered parts (Divinus Perfectionis Magister).
+    dpm = built["divinus-perfectionis-magister"]
+    assert _labels(dpm) == [f"No. {n}" for n in range(1, 18)]
+    assert {p.chapter_label for p in dpm.passages if p.unit_label} == {
+        "I. Inquiries to Be Made by Bishops",
+        "II. The Sacred Congregation for the Causes of Saints",
+        "III. Procedure in the Sacred Congregation"}
+    # An article's list after its colon stays in it (Veritatis Gaudium's Norms, Art. 61).
+    art61 = next(p for p in built["veritatis-gaudium"].passages
+                 if p.unit_label == "Norms of Application, Art. 61")
+    assert "3. In the third cycle" in art61.content
+    # The closing ends at the Pope's name; the procedural rules open their own chapter.
+    for slug in ("mitis-iudex-dominus-iesus", "mitis-et-misericors-iesus"):
+        closing = next(p for p in built[slug].passages if p.anchor.endswith("/closing"))
+        assert closing.content.endswith("Francis"), slug
+        rules = next(p for p in built[slug].passages if p.unit_label == "Art. 1"
+                     and "bishop" in p.content[:40])
+        assert rules.chapter_label.startswith("The way of proceeding"), slug
 
 
 @needs_sources
