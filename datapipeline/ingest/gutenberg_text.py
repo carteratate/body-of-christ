@@ -67,7 +67,9 @@ def unfold_columns(text: str, header: str, starts: tuple[int, ...]) -> str:
     more between words, as a row's has between its columns. A word that crosses a
     column's start is an error."""
     lines = text.split("\n")
-    at = next(k for k, line in enumerate(lines) if line.rstrip() == header)
+    at = next((k for k, line in enumerate(lines) if line.rstrip() == header), None)
+    if at is None:
+        raise ValueError(f"table header not found: {header[:40]!r}")
     out = lines[:at + 1]
     k = at + 1
     while k < len(lines):

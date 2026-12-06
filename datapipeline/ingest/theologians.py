@@ -1496,7 +1496,9 @@ def _turks_chapters(root):
 # chapters XII, XIV, XVIII and XXVI ("I. How The Popes Acquired Temporal Power.") are
 # level 2. Chapter V's table of the Apostolic Church, the Catholic Church and the
 # Protestant churches is set in three columns, read column by column
-# (`ThmlWork.columns`): each row's three cells are paragraphs, in order. Chapter XXVI's
+# (`ThmlWork.columns`): each row's three cells are paragraphs, in order; its table of the
+# sects, whose rows no blank line parts, is set out row by row (`ThmlWork.book_fixes`,
+# `GIBBONS_SECTS`). Chapter XXVI's
 # three tables of figures (homicides, convictions, illegitimacy) are read as printed, a
 # paragraph each (the convictions table set out by `ThmlWork.book_fixes`, its heads joined
 # and "Wales" in its row), and listed in `not_headings`; the illegitimacy table's caption
@@ -1505,12 +1507,99 @@ _GIBBONS_UNITS = {"PREFACE TO THE ELEVENTH EDITION.": "Preface to the Eleventh E
                   "PREFACE TO THE FORTY-SEVENTH EDITION.": "Preface to the Forty-Seventh Edition",
                   "PREFACE.": "Preface",
                   "PREFACE TO EIGHTY-THIRD REVISED EDITION.":
-                      "Preface to the Eighty-Third Revised Edition",
+                      "Preface to Eighty-Third Revised Edition",
                   "INTRODUCTION.": "Introduction"}
 # The caption over Chapter XXVI's table of illegitimacy, a heading of its own (level 2).
 _GIBBONS_CAPTION = "Percentage Of Illegitimacy In Protestant And Catholic Countries Of Europe."
 _GIBBONS_CHAPTER = re.compile(r"^Chapter ([IVXL]+)\.$")
 _GIBBONS_SECTION = re.compile(r"^(?:I|II|III)\. [A-Z].*[.?]$")
+# Chapter V's table of the sects, their places, founders, years and the authorities
+# quoted: its cells wrap and its rows have no blank line between them, so `unfold_columns`
+# cannot read it. Each row's cells, as printed, a row to a paragraph, parted by " — ".
+GIBBONS_SECTS = (
+    ('Name of         Place          Founder.        Year.     Authority\n'
+     'Sect.           of                                       Quoted.\n'
+     '                Origin.\n'
+     'Anabaptists     Germany        Nicolas         1521      Vincent\n'
+     '                               Stork                     L.\n'
+     '                                                         Milner,\n'
+     '                                                         “Religious\n'
+     '                                                         Denominations.”\n'
+     'Baptists        Rhode          Roger           1639      “The Book of\n'
+     '                Island         Williams                  Religions” by\n'
+     '                                                         John Hayward.\n'
+     'Free-Will       New            Benj.           1780      Ibid.\n'
+     'Baptists        Hampshire      Randall\n'
+     'Free            New York       Benijah         Close     Rev. A. D.\n'
+     'Communion                      Corp            of        Williams in\n'
+     'Baptists                                       18th      “History of all\n'
+     '                                               century   Denominations.”\n'
+     'Seventh-Day     United         General         1833      W. B. Gillett,\n'
+     'Baptists        States         Conference                Ibid.\n'
+     'Campbellites,   Virginia       Alex.           1813      “Book of\n'
+     'or                             Campbell                  Religions.”\n'
+     'Christians\n'
+     'Methodist       England        John            1739      Rev. Nathan\n'
+     'Episcopal                      Wesley                    Bangs in\n'
+     '                                                         “History of all\n'
+     '                                                         Denominations.”\n'
+     'Reformed        Vermont        Branch of       1814      Ibid.\n'
+     'Methodist                      the Meth.\n'
+     '                               Episcopal\n'
+     '                               Church\n'
+     'Methodist       New York       Do.             1820      Rev. W. M.\n'
+     'Society                                                  Stilwell, Ibid.\n'
+     'Methodist       Baltimore      Do.             1830      James R.\n'
+     'Protestant                                               Williams, Ibid.\n'
+     'True Wesleyan   New York       Delegates       1843      J. Timberman,\n'
+     'Methodist                      from                      Ibid.\n'
+     '                               Methodist\n'
+     '                               denominations\n'
+     'Presbyterian    Scotland       General         1560      John M. Krebs,\n'
+     '(Old School)                   Assembly                  Ibid.\n'
+     'Presbyterian    Philadelphia   General         1840      Joel Parker, D.\n'
+     '(New School)                   Assembly                  D., Ibid.\n'
+     'Episcopalian    England        Henry VIII      1534      Macaulay and\n'
+     '                                                         other English\n'
+     '                                                         Historians.\n'
+     'Lutheran        Germany        Martin Luther   1524      S. S. Schmucker\n'
+     '                                                         in “History of\n'
+     '                                                         all\n'
+     '                                                         Denominations.”\n'
+     'Unitarian       Germany        Celatius        About     Alvan Lamson,\n'
+     'Congrega-                                      1540      Ibid.\n'
+     'tionalists\n'
+     'Congrega-       England        Robert Browne   1583      E. W. Andrews,\n'
+     'tionalists                                               Ibid.\n'
+     'Quakers         England        George Fox      1647      English\n'
+     '                                                         Historians.\n'
+     'Do              America        William Penn    1681      American\n'
+     '                                                         Historians.\n'
+     'Catholic        Jerusalem      Jesus           33        New Testament.\n'
+     'Church\n'),
+    ('Name of Sect. — Place of Origin. — Founder. — Year. — Authority Quoted.\n\n'
+     'Anabaptists — Germany — Nicolas Stork — 1521 — Vincent L. Milner, “Religious Denominations.”\n\n'
+     'Baptists — Rhode Island — Roger Williams — 1639 — “The Book of Religions” by John Hayward.\n\n'
+     'Free-Will Baptists — New Hampshire — Benj. Randall — 1780 — Ibid.\n\n'
+     'Free Communion Baptists — New York — Benijah Corp — Close of 18th century — Rev. A. D. Williams in “History of all Denominations.”\n\n'
+     'Seventh-Day Baptists — United States — General Conference — 1833 — W. B. Gillett, Ibid.\n\n'
+     'Campbellites, or Christians — Virginia — Alex. Campbell — 1813 — “Book of Religions.”\n\n'
+     'Methodist Episcopal — England — John Wesley — 1739 — Rev. Nathan Bangs in “History of all Denominations.”\n\n'
+     'Reformed Methodist — Vermont — Branch of the Meth. Episcopal Church — 1814 — Ibid.\n\n'
+     'Methodist Society — New York — Do. — 1820 — Rev. W. M. Stilwell, Ibid.\n\n'
+     'Methodist Protestant — Baltimore — Do. — 1830 — James R. Williams, Ibid.\n\n'
+     'True Wesleyan Methodist — New York — Delegates from Methodist denominations — 1843 — J. Timberman, Ibid.\n\n'
+     'Presbyterian (Old School) — Scotland — General Assembly — 1560 — John M. Krebs, Ibid.\n\n'
+     'Presbyterian (New School) — Philadelphia — General Assembly — 1840 — Joel Parker, D. D., Ibid.\n\n'
+     'Episcopalian — England — Henry VIII — 1534 — Macaulay and other English Historians.\n\n'
+     'Lutheran — Germany — Martin Luther — 1524 — S. S. Schmucker in “History of all Denominations.”\n\n'
+     'Unitarian Congregationalists — Germany — Celatius — About 1540 — Alvan Lamson, Ibid.\n\n'
+     'Congregationalists — England — Robert Browne — 1583 — E. W. Andrews, Ibid.\n\n'
+     'Quakers — England — George Fox — 1647 — English Historians.\n\n'
+     'Do — America — William Penn — 1681 — American Historians.\n\n'
+     'Catholic Church — Jerusalem — Jesus — 33 — New Testament.\n'))
+
+
 # Chapter XXVI's table of convictions and executions: its column heads wrap over three
 # lines and "Wales" falls under its row. Its printed words, a row to a paragraph.
 GIBBONS_CONVICTIONS = (
@@ -2978,7 +3067,7 @@ WORKS: tuple[ThmlWork, ...] = (
              title_classes=frozenset({_HEADING_CLASS}), ebook=27435,
              note_style=gutenberg_text.NoteStyle(caller=_NOTE_NUMBER, note=_NOTE_LINE,
                                                  heading="FOOTNOTES"),
-             columns=(GIBBONS_TABLE,), book_fixes=(GIBBONS_CONVICTIONS,)),
+             columns=(GIBBONS_TABLE,), book_fixes=(GIBBONS_SECTS, GIBBONS_CONVICTIONS)),
     ThmlWork(file="pg48927.txt", url="https://www.gutenberg.org/cache/epub/48927/pg48927.txt",
              title="The Dream of Gerontius", author="John Henry Newman", year=1865,
              translation=None, chapters=_gerontius_chapters, genre="poem",

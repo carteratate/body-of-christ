@@ -1682,7 +1682,7 @@ def test_faith_of_our_fathers_is_the_prefaces_introduction_and_chapters():
     labels = _labels(doc)
     assert labels[:5] == ["Preface to the Eleventh Edition",
                           "Preface to the Forty-Seventh Edition", "Preface",
-                          "Preface to the Eighty-Third Revised Edition", "Introduction"]
+                          "Preface to Eighty-Third Revised Edition", "Introduction"]
     assert labels[5] == "Chapter I. The Blessed Trinity, the Incarnation, Etc."
     assert labels[-1] == "Chapter XXXI. Matrimony" and len(labels) == 36
     assert ("Chapter XIX. Grace—The Sacraments—Original Sin—Baptism—Its Necessity—Its "
@@ -1710,6 +1710,10 @@ def test_faith_of_our_fathers_is_the_prefaces_introduction_and_chapters():
     # Its Douay forms: a dotted Roman book number, a reference after ", and".
     for ref in ("II. Cor. iv. 17.", "IV. Kings v.", "I. Cor. x. 16, and xi. 23-29."):
         assert ref in notes, ref
+    # Chapter V's table of the sects, its rows unbroken by blank lines: a row to a
+    # paragraph, its cells as printed.
+    assert ("\n\nMethodist Episcopal — England — John Wesley — 1739 — Rev. Nathan Bangs in "
+            "“History of all Denominations.”\n\n") in text
     # Chapter XXVI's convictions table: its heads joined, a row to a paragraph.
     assert ("Convictions (and sentences to death). Executions.\n\n1864.--France 9 5\n\n"
             "1867.--England and Wales 27 10\n\nIreland 3 0") in text
