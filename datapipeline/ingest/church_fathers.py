@@ -345,6 +345,9 @@ _LETTER_PARTS = {("npnf208.xml", "ix.cxcviii"): ("ix.cxcviii-p9", "Section 2"),
                  # it under a note (cut, rule G).
                  ("npnf212.xml", "iii.v.ii.xxii"): ("iii.v.ii.xxii-p6", "Second version")}
 _LETTER_PARTS[("npnf101.xml", "vii.1.CCL")] = ("vii.1.CCL-p14", "Fragment to Classicianus")
+# Parts addressed to someone else than the letter they follow: labelled by their own
+# address alone, not under the letter's ("To Auxilius").
+_ADDRESSED_PARTS = frozenset({("npnf101.xml", "vii.1.CCL")})
 # The headings inside such a part, by paragraph id: level. The paper the second version of
 # Register II, 41 appends opens "Of the privileges of Monasteries."
 _PART_HEADINGS = {"iii.v.ii.xxii-p8": 2}
@@ -356,7 +359,7 @@ _NPNF_SENDERS = {
     # 2026); the four pagans' leave under rule A (`scripts/npnf_registry.EXCLUDED`).
     **{("npnf101.xml", f"vii.1.{n}"): sender for n, sender in (
         ("V", "Nebridius"), ("VI", "Nebridius"), ("VIII", "Nebridius"),
-        ("XXV", "Paulinus of Nola"), ("XXX", "Paulinus of Nola"),
+        ("XXV", "Paulinus of Nola and Therasia"), ("XXX", "Paulinus of Nola and Therasia"),
         ("XXXIX", "Jerome"), ("XLVI", "Publicola"), ("LXVIII", "Jerome"),
         ("LXXII", "Jerome"), ("LXXV", "Jerome"), ("LXXXI", "Jerome"),
         ("CXVII", "Dioscorus"), ("CXXIII", "Jerome"), ("CXXXVI", "Marcellinus"),
@@ -1614,7 +1617,9 @@ _AUGUSTINE_LETTER_TITLES = frozenset(f"vii.1.{p}" for p in (
     "CCXIII-p3",        # "Record, Prepared by St. Augustin, of the Proceedings…"
     "CXXIII-p3",        # "[From Jerome to Augustin.]"
     "LXVI-p3",          # "Addressed, Without Salutation, to Crispinus…"
-    "CLXVII-p3"))       # "From Augustin to Jerome on James II. 10."
+    "CLXVII-p3",        # "From Augustin to Jerome on James II. 10."
+    "CXVII-p3",         # "From Dioscorus to Augustin."
+    "CXVIII-p3"))       # "Augustin to Dioscorus."
 # The editor's notes inside a letter, by paragraph: what the letter answers or how it is
 # styled ("Jerome's answer to Letters XXVIII., XL., and LXXI."), its place ("(Enclosed in
 # the Foregoing Letter.)"), the summary over Letters LI and XXX, "(No salutation at the
@@ -1777,7 +1782,8 @@ def _npnf_document(filename, w: NpnfWork, work, parent_map):
             works.append(Work(work_key=div.get("id"), ordinal=len(works) + 1,
                               title=f"{number}, {label}", author=w.author))
             chapters.append((None, div, ChapterPlan(
-                label=f"{title}: {label}", work_key=div.get("id"), work_label=number,
+                label=label if (filename, elem.get("id")) in _ADDRESSED_PARTS
+                else f"{title}: {label}", work_key=div.get("id"), work_label=number,
                 any_length=True, headings=tuple(
                     (b.get("id"), _PART_HEADINGS[b.get("id")], False)
                     for b in direct_blocks(div) if b.get("id") in _PART_HEADINGS))))
