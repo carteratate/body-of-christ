@@ -281,9 +281,17 @@ def test_numbered_paragraphs_in_divisions_that_number_again():
     doc = _doc([_passage("x", "D, I, §1", "d/i-1"), _passage("x", "D, I, §2", "d/i-2"),
                 _passage("x", "D, II, §1", "d/ii-1"), _passage("x", "D, II, §2", "d/ii-2"),
                 _passage("x", "D, II, §2", "d/ii-2-2")])
-    result = Q.numbered_paragraphs(doc, _units(1, 2, 1, 2))
+    units = [S.SourceUnit("d.html", None, "I. AIMS", "heading"), *_units(1, 2),
+             S.SourceUnit("d.html", None, "II. EXPECTATIONS", "heading"), *_units(1, 2)]
+    result = Q.numbered_paragraphs(doc, units)
     assert result.duplicated == ["II, 2"]
     assert result.missing == [] and result.out_of_range == []
+    # Each number is checked in its own division: II's §1 lost, I's §1 cited "IV".
+    doc = _doc([_passage("x", "D, IV, §1", "d/iv-1"), _passage("x", "D, I, §2", "d/i-2"),
+                _passage("x", "D, II, §2", "d/ii-2")])
+    result = Q.numbered_paragraphs(doc, units)
+    assert result.missing == ["I, 1", "II, 1"]
+    assert result.out_of_range == ["IV, 1"]
 
 
 def _body(text, unit_id=None):

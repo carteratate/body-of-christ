@@ -742,6 +742,7 @@
   "fc89c143-9e89-566a-87fe-524055c57538",
   "fce65677-389f-5e46-821d-c961727b7b4b",
   "fcf13bc5-4db2-523c-a725-9128d115ec75",
+  "fcf9249d-d668-510e-a7f8-c54e059c0b54",
   "fd1315a5-eb66-5692-ad92-7016b33e561d",
   "fd761a33-fec6-5d27-9258-e9ba8c249f4c",
   "fdd55661-3b65-5218-96ee-b49661c2576f",
@@ -752,7 +753,7 @@
   "ff8f03eb-aaf0-5f3b-acf4-38847a495dc8"
  ],
  "from_build": {
-  "generated": "2026-12-05",
+  "generated": "2026-12-06",
   "source_keys": [
    "apostolic-exhortations/allorche-fummo-chiamati",
    "apostolic-exhortations/amoris-laetitia",
@@ -1049,9 +1050,7 @@
    "papal-documents/vicesimus-quintus-annus"
   ],
   "counts": {
-   "found": 656,
-   "missing": 13,
-   "no-fragment": 1,
+   "found": 80,
    "repeated": 1
   },
   "chunk_ids": [
@@ -1598,6 +1597,7 @@
    "fc0accc8-4974-5448-8c62-c012f16b4655",
    "fc35e5df-d3dd-522c-aca2-48b1530b331f",
    "fcf13bc5-4db2-523c-a725-9128d115ec75",
+   "fcf9249d-d668-510e-a7f8-c54e059c0b54",
    "fd1315a5-eb66-5692-ad92-7016b33e561d",
    "fdd55661-3b65-5218-96ee-b49661c2576f",
    "fdf1659a-93c1-5acb-a07f-7dbfe53d6d16",

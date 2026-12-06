@@ -296,6 +296,7 @@ def source_section_numbers(units: list[SourceUnit]) -> list[int]:
 
 _SECTION_REF = re.compile(r"§(\d+)\s*$")
 _PART_REF = re.compile(r"\b([IVXL]{1,7}), §\d+\s*$")
+_DIVISION_HEADING = re.compile(r"^([IVXL]{1,7})\.\s+[A-Z]")
 # 1.3a's number fixes: numbers a source misprints, which it never prints as such, and
 # (papal coverage plan, phase 2) one it lost (Ad Extremas §10).
 MISPRINTED_NUMBERS = {"aeterni-patris": {21}, "humanae-vitae": {14}, "libertas": {28},
@@ -395,6 +396,8 @@ def numbered_paragraphs(document: Document, units: list[SourceUnit]) -> Sequence
         if m:
             part = _PART_REF.search(ref)
             built[(part[1] if part else "", int(m[1]))].add(_anchor_base(p.anchor))
+    if any(part for part, _ in built):
+        return _divided_paragraphs(built, units)
     numbers = sorted({n for _, n in built})
     return SequenceResult(
         missing=[str(n) for n in source if n not in numbers],
@@ -402,6 +405,31 @@ def numbered_paragraphs(document: Document, units: list[SourceUnit]) -> Sequence
                     for part, n in sorted(built, key=lambda k: (k[1], k[0]))
                     if len(built[(part, n)]) > 1],
         out_of_range=[str(n) for n in numbers if n > top or n not in in_source])
+
+
+def _divided_paragraphs(built: dict[tuple[str, int], set[str]],
+                        units: list[SourceUnit]) -> SequenceResult:
+    """A document whose divisions each number from 1 (`papal_common._PARTED`): the source's
+    (division, number) pairs, read from its "II. EXPECTATIONS …" headings, against the
+    built "II, §3" references."""
+    source: list[tuple[str, int]] = []
+    part = ""
+    for u in units:
+        m = _DIVISION_HEADING.match(u.text.strip())
+        if m and not u.unit_id:
+            part = m[1]
+        elif u.region == "body" and u.unit_id and u.unit_id.isdigit():
+            source.append((part, int(u.unit_id)))
+
+    def label(key: tuple[str, int]) -> str:
+        return f"{key[0]}, {key[1]}" if key[0] else str(key[1])
+
+    return SequenceResult(
+        missing=[label(k) for k in source if k not in built],
+        duplicated=[label(k) for k in sorted(built, key=lambda k: (k[1], k[0]))
+                    if len(built[k]) > 1],
+        out_of_range=[label(k) for k in sorted(built, key=lambda k: (k[1], k[0]))
+                      if k not in source])
 
 
 # --------------------------------------------------------------------------- ThML
