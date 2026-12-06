@@ -1290,6 +1290,17 @@ def test_npnf213_doubtful_works_are_their_own(leo_gregory):
     assert "Demonstration VI · Of Monks" in _labels(demonstrations)
 
 
+def test_npnf213_scripture_notes_in_gwynns_forms_are_footnotes(leo_gregory):
+    nativity = leo_gregory[("npnf213.xml", "iii.v")]
+    refs = [f["text"] for p in nativity.passages
+            for f in ((p.metadata or {}).get("footnotes") or [])]
+    assert "Mat. xxv. 40." in refs                                 # Gwynn's "Mat."
+    assert "Is. vi. 2; Mat. xxvi. 53; 1 Tim. iii. 16." in refs   # several, kept whole
+    # Gregory's letters in the same volume keep the reader every other volume uses.
+    from ingest.scripture_notes import scripture_reference
+    assert scripture_reference("Mat. xxv. 40.") is None
+
+
 def test_npnf213_editors_matter_is_cut(leo_gregory):
     text = "\n".join(p.content for (f, k), d in leo_gregory.items() if k.startswith("iii.")
                      for p in d.passages)

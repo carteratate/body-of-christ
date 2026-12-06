@@ -67,12 +67,25 @@ _VULGATE_REFERENCE = re.compile(rf"^\[?{_V_LEAD}{_V_BOOK},?\s{_V_CHAPTER_VERSES}
                                 rf"(?:\s?(?:;|,|:|and)\s?{_V_LEAD}{_V_ONE})*")
 
 
-def scripture_reference(note: str, vulgate: bool = False) -> str | None:
+# Gwynn's NPNF2-13 (Ephrem, Aphrahat; 5.6a part 2) abbreviates some books its own way:
+# "Mat. xxv. 40", "Hebr. x. 31", "Ez. xiii. 10", "Jos. iii. 17", "1 Kin. xi. 1–4",
+# "1 Maccab. i. 19", "Isai. xxx. 27", "Zach. iv. 2", "Am. viii. 9". Read only for those
+# works (`vulgate="gwynn"`), so no other volume's footnotes change.
+_GWYNN_BOOK = (r"(?:(?:[1-4]|I{1,3})\s?)?(?:St\.\s)?"
+               rf"(?:Mat|Hebr|Ez|Jos|Kin|Maccab|Isai|Zach|Am|{_BOOKS})\.?")
+_GWYNN_ONE = rf"(?:{_GWYNN_BOOK}\s{_CHAPTER_VERSES}|{_CHAPTER_VERSES}|ver\.\s{_VERSES}){_TAG}"
+_GWYNN_REFERENCE = re.compile(rf"^\[?{_LEAD}{_GWYNN_BOOK}\s{_CHAPTER_VERSES}{_TAG}"
+                              rf"(?:\s?(?:;|,|:|and)\s?{_LEAD}{_GWYNN_ONE})*")
+
+
+def scripture_reference(note: str, vulgate: bool | str = False) -> str | None:
     """The scripture reference a translator's note opens with, as printed, or None when
     the note is not a scripture reference. With `vulgate`, the Vulgate's book names and a
-    chapter set off by a comma are read too."""
+    chapter set off by a comma are read too; with `vulgate="gwynn"`, NPNF2-13's names."""
     text = " ".join(note.split())
-    m = (_VULGATE_REFERENCE if vulgate else _REFERENCE).match(text)
+    pattern = (_GWYNN_REFERENCE if vulgate == "gwynn"
+               else _VULGATE_REFERENCE if vulgate else _REFERENCE)
+    m = pattern.match(text)
     if not m:
         return None
     ref = m.group(0).rstrip(" ,;").lstrip("[")

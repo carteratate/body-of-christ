@@ -118,7 +118,7 @@ def notes_per_piece(raw: str, parts: list[str], notes: list[tuple[int, str]]
 
 
 def footnotes(part: str, content: str, notes: list[tuple[int, str]],
-              vulgate: bool = False) -> list[dict]:
+              vulgate: bool | str = False) -> list[dict]:
     """The scripture references among a piece's removed notes, as the Catechism stores
     its footnotes (#279): `{n, text, at}`, numbered from 1 in the piece, `at` the
     offset in the cleaned `content` just after the word the note followed."""
@@ -184,7 +184,7 @@ def make_doc(*, collection: str, filename: str, author: str, title: str,
              chapters: list, source_key: str, year: int | None = None,
              extra_meta: dict | None = None, editor=None,
              works: list[Work] | None = None,
-             vulgate_references: bool = False) -> Document | None:
+             vulgate_references: bool | str = False) -> Document | None:
     """Build one Document from (book|None, chapter_elem) pairs, or (book, elem,
     `ChapterPlan`) triples. Returns None if empty.
     `source_key` names the work in the source (file, plus the work div's id when the
