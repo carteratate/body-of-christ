@@ -669,11 +669,11 @@ def _load(path: Path) -> Any:
 
 
 def _try_load(path: Path) -> tuple[bool, Any]:
-    if not path.is_file():
-        return False, None
     try:
+        if not path.is_file():
+            return False, None
         return True, _load(path)
-    except Exception:  # a corrupt or incompatible entry is rebuilt
+    except Exception:  # unreadable, corrupt or incompatible: build instead
         return False, None
 
 
@@ -770,8 +770,9 @@ def _build_and_store(base: str, inputs: dict, fn: Callable[..., T], args: tuple,
 
 def note_loaded_data() -> None:
     """Take this process's data baseline now, before adapters load any data (the test
-    suite calls it from pytest_configure)."""
-    _data_moved(_data_digest())
+    suite calls it when its root conftest is imported)."""
+    if enabled():
+        _data_moved(_data_digest())
 
 
 def reset_memos() -> None:

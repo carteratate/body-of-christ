@@ -39,6 +39,9 @@ def world(tmp_path, monkeypatch):
     monkeypatch.setattr(build_cache, "SOURCES", root / "sources")
     # The world's files were written a moment ago; real sources are older than a build.
     monkeypatch.setattr(build_cache, "_CLOCK_SLACK_NS", 0)
+    # Its own data baseline, so reset_memos() leaves this worker's real one alone.
+    monkeypatch.setattr(build_cache, "_loaded_data", {})
+    monkeypatch.setattr(build_cache, "_data_moved_under", set())
     monkeypatch.setenv(build_cache.DIR_ENV, str(tmp_path / "cache"))
     monkeypatch.delenv(build_cache.DISABLE_ENV, raising=False)
     monkeypatch.syspath_prepend(str(root))
@@ -297,3 +300,9 @@ def test_an_unwritable_cache_still_builds(world, monkeypatch, tmp_path):
     assert build_cache.cached(adapter.build_documents) == ["ALPHA TEXT"]
     assert build_cache.cached(adapter.build_documents) == ["ALPHA TEXT"]
     assert adapter.CALLS == ["alpha", "alpha"]
+
+
+def test_the_real_baseline_survives_the_cache_tests():
+    if not build_cache.enabled():
+        pytest.skip("cache off: no baseline is taken")
+    assert str(build_cache.DATAPIPELINE) in build_cache._loaded_data
