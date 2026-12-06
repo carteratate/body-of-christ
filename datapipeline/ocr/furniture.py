@@ -607,13 +607,19 @@ def strip_side_notes(page: Page) -> tuple[list[Line], list[Removal]]:
             kept.append(ln)
             continue
         rest = [k for k in range(len(words)) if k not in outside]
-        # A note the OCR read into a body line stands beside that line.
-        notes.append((" ".join(words[k] for k in outside), ln.top, ln.bottom,
+        # A note the OCR read into a body line stands beside that line; its place is its
+        # own words' box, where the reader gives their heights.
+        spans = [ln.spans[k] for k in outside] if len(ln.spans) == len(words) else []
+        top = min((t for t, _ in spans), default=ln.top)
+        bottom = max((b for _, b in spans), default=ln.bottom)
+        notes.append((" ".join(words[k] for k in outside), top, bottom,
                       " ".join(words[k] for k in rest) or None))
         if rest:
             kept.append(replace(ln, text=" ".join(words[k] for k in rest),
                                 x0=ln.edges[rest[0]][0], x1=ln.edges[rest[-1]][1],
-                                edges=tuple(ln.edges[k] for k in rest)))
+                                edges=tuple(ln.edges[k] for k in rest),
+                                spans=tuple(ln.spans[k] for k in rest)
+                                if len(ln.spans) == len(words) else ln.spans))
     removed = [Removal(page.leaf, page.number, "side_note", text, top, bottom,
                        own or _beside(kept, top, bottom))
                for text, top, bottom, own in notes]
@@ -621,14 +627,13 @@ def strip_side_notes(page: Page) -> tuple[list[Line], list[Removal]]:
 
 
 def _beside(lines: list[Line], top: int, bottom: int) -> str | None:
-    """The kept line a margin note stands beside: the one its first line overlaps most,
-    else the nearest by its middle."""
+    """The kept line a margin note's line stands beside: the one it overlaps most, else
+    the nearest by its middle."""
     if not lines:
         return None
-    first_bottom = min(bottom, top + max(1, statistics.median(ln.bottom - ln.top
-                                                              for ln in lines)))
+
     def overlap(ln: Line) -> int:
-        return min(ln.bottom, first_bottom) - max(ln.top, top)
+        return min(ln.bottom, bottom) - max(ln.top, top)
     best = max(lines, key=overlap)
     if overlap(best) > 0:
         return best.text

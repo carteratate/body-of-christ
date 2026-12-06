@@ -1189,9 +1189,11 @@ from ocr.furniture import strip_side_notes  # noqa: E402
 
 
 def _eline(top, *words):
-    """A line of (text, x0, x1) words, as the djvu XML gives them."""
-    return Line(" ".join(w[0] for w in words), words[0][1], top, words[-1][2], top + 25,
-                edges=tuple((w[1], w[2]) for w in words))
+    """A line of (text, x0, x1[, top, bottom]) words, as the djvu XML gives them."""
+    return Line(" ".join(w[0] for w in words), words[0][1], top, words[-1][2],
+                max([top + 25] + [w[4] for w in words if len(w) > 3]),
+                edges=tuple((w[1], w[2]) for w in words),
+                spans=tuple((w[3], w[4]) if len(w) > 3 else (top, top + 25) for w in words))
 
 
 def _side_body(top, text="as he is tormented who falls into the hands of", x0=300):
@@ -1232,6 +1234,20 @@ def test_a_side_note_records_where_it_stands_and_the_line_beside_it():
     # lines by their places and reads the note at its first.
     assert notes["20, 21."][:2] == (178, 203)
     assert notes["Jer."][2] == "a b c d e f"
+
+
+def test_a_note_read_into_a_line_keeps_its_own_box_and_the_line_it_overlaps_most():
+    lines = [_side_body(150, "one two three four five six seven eight nine ten"),
+             _side_body(197, "alpha beta gamma delta epsilon zeta eta theta iota kappa"),
+             _eline(170, ("Ps.", 60, 140), ("xl.", 150, 230)),
+             _eline(260, *[(w, 300 + 140 * k, 420 + 140 * k, 260, 330)
+                           for k, w in enumerate("a b c d e f".split())],
+                    ("Jer.", 1700, 1800, 262, 290))]
+    _, removed = strip_side_notes(Page(0, 2000, 3000, lines))
+    notes = {r.text: r for r in removed}
+    # 170–195 overlaps the line at 197–222 by none and the one at 150–175 by 5: that one.
+    assert notes["Ps. xl."].beside.startswith("one two")
+    assert (notes["Jer."].top, notes["Jer."].bottom) == (262, 290)
 
 
 def test_a_page_too_short_to_measure_keeps_its_lines():

@@ -32,6 +32,8 @@ class Line:
     source: str | None = None
     # Each word's left and right edge, as the djvu XML gives them (`edge_strip`).
     edges: tuple[tuple[int, int], ...] = ()
+    # And its top and bottom (`strip_side_notes`), where the reader gives them.
+    spans: tuple[tuple[int, int], ...] = ()
 
     @property
     def reading(self) -> str:
@@ -74,7 +76,8 @@ def _line(el, column: int) -> Line | None:
         return None
     return Line(" ".join(words), min(b[0] for b in boxes), min(b[1] for b in boxes),
                 max(b[2] for b in boxes), max(b[3] for b in boxes), column,
-                edges=tuple((b[0], b[2]) for b in boxes))
+                edges=tuple((b[0], b[2]) for b in boxes),
+                spans=tuple((b[1], b[3]) for b in boxes))
 
 
 def read_djvu_xml(path: str | Path, leaves: range | None = None) -> list[Page]:
