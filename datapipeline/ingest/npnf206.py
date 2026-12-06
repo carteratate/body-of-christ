@@ -101,7 +101,8 @@ def _texts(e):
 
 
 def _is_line(block) -> bool:
-    return block.get("class") in _LINE_CLASSES or bool(_LINE.match(_text(block)))
+    return (block.get("class") in _LINE_CLASSES or bool(_LINE.match(_text(block)))
+            or block.get("id") in LINES)
 
 
 def _split_head(blocks, start) -> tuple[list, list]:
@@ -120,6 +121,7 @@ def letter_head(elem) -> Head:
         # The first paragraph after the title lines and the summary.
         start = next(k for k, b in enumerate(blocks) if not _is_line(b)) + 1
     lines, notes = _split_head(blocks, start)
+    lines += [b for b in blocks[start:] if b.get("id") in LINES]
     title = " ".join((elem.get("title") or "").split()).rstrip(" .")
     return Head(f"Letter {elem.get('n')}", title, lines, notes)
 
@@ -293,6 +295,7 @@ PREFACES = {
     "vii.ii.vi": "Preface to the Commentary on Ecclesiastes",
     "vii.ii.viii": "Preface to the Four Gospels",
     "vii.iii.iv": "Preface to the Books of Samuel and Kings",
+    "vii.iii.vi": "Preface to Ezra and Nehemiah",
     "vii.iii.viii": "Preface to Job",
     "vii.iii.x": "Preface to Proverbs, Ecclesiastes and the Song of Songs",
     "vii.iii.xiii": "Preface to Daniel",
@@ -315,7 +318,7 @@ def _italic(block) -> bool:
 def preface_head(elem) -> Head:
     blocks = [b for b in direct_blocks(elem) if _text(b)]
     lines = [b for b in blocks if _is_line(b)]
-    notes = [b for b in blocks if b not in lines
+    notes = [b for b in blocks if b not in lines and b.get("id") not in PREFACE_TEXT
              and (b.get("class") in _PREFACE_EDITOR_CLASSES or _italic(b)
                   or b.get("id") in _PREFACE_EDITOR)]
     return Head(None, PREFACES[elem.get("id")], lines, notes)
@@ -353,8 +356,13 @@ class Quote:
 
 
 QUOTES = (
-    Quote("v.CXXIV", "p8", "p59", "Origen",
-          "Origen's First Principles, the passages Jerome condemns",
+    # Letter CXXIV: Origen's words, not Jerome's report of them (sections 2, 4 and 13,
+    # p8, p22, p53, are his, with the quotations inside his sentences).
+    Quote("v.CXXIV", "p18", "p18", "Origen", "Origen, from the First Principles",
+          rejected="Origen's teaching, which Jerome condemns"),
+    Quote("v.CXXIV", "p24", "p50", "Origen", "Origen, from the First Principles (2)",
+          rejected="Origen's teaching, which Jerome condemns"),
+    Quote("v.CXXIV", "p57", "p59", "Origen", "Origen, from the First Principles (3)",
           rejected="Origen's teaching, which Jerome condemns"),
     Quote("vi.v", "p15", "p15", "Helvidius",
           "Helvidius's first argument, from Matthew 1",
@@ -362,7 +370,7 @@ QUOTES = (
     Quote("vi.v", "p48", "p48", "Helvidius",
           "Helvidius's anticipated reply on 'knew her not till'",
           rejected="Helvidius's argument, which Jerome refutes"),
-    Quote("vi.v", "p61", "p73", "Helvidius",
+    Quote("vi.v", "p61", "p61", "Helvidius",
           "Helvidius's proof texts for the brethren of the Lord",
           rejected="Helvidius's argument, which Jerome refutes"),
     Quote("vi.vi.I", "p24", "p24", "Jovinian",
@@ -418,7 +426,17 @@ CONTINUES: dict[str, str] = {}
 # Seneca's extract in I 49. By paragraph id: (the first words, the last words or None for
 # the paragraph's end). Jerome's sentences around them stay.
 PAGAN_CUTS = {
-    "vi.vi.I-p422": ("\u201cBut all these conditions are seldom satisfied in marriage.", None),
-    "vi.vi.I-p453": ("\u201cThe love of beauty is the forgetting of reason",
-                     "at last hates itself.\u201d"),
+    "vi.vi.I-p422": (("\u201cBut all these conditions are seldom satisfied in marriage.", None),),
+    "vi.vi.I-p453": (("\u201cThe love of beauty is the forgetting of reason",
+                      "at last hates itself.\u201d"),
+                     # Seneca's words again, reported without quotation marks.
+                     ("What shall I say, says Seneca,", "the authority of a husband?")),
 }
+# Fremantle's lead over a translated extract, cut up to the extract's first words, by
+# paragraph id (the Ezra and Nehemiah preface: his summary, then Jerome's words).
+EDITOR_LEADS = {"vii.iii.vi-p2": "\u201cThe serpent may hiss"}
+# Paragraphs of the prefaces that are Jerome's though printed in Fremantle's classes or in
+# italics (the Ezra and Nehemiah extract).
+PREFACE_TEXT = frozenset({"vii.iii.vi-p2", "vii.iii.vi-p3", "vii.iii.vi-p4"})
+# Fremantle's heading inside a letter's text: "The Letter." in Letter CXVII.
+LINES = frozenset({"v.CXVII-p10"})

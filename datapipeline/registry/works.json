@@ -17654,10 +17654,10 @@
  },
  {
   "work_id": "church-fathers/npnf206/v",
-  "document_id": "67419dcd-4d23-5926-afc7-9ea86782c0da",
+  "document_id": "e62b7a46-aaf8-5cb0-8626-1d8b63c1ede9",
   "collection": "church-fathers",
   "source_key": "church-fathers/npnf206.xml#v",
-  "title": "Letters",
+  "title": "Letters of Jerome",
   "author": "Jerome",
   "frozen_on": "2026-12-05",
   "status": "active",
@@ -18760,9 +18760,35 @@
     "clavis_ref": null
    },
    {
-    "work_key": "v.CXXIV/q-p8",
+    "work_key": "v.CXXIV/q-p18",
     "ordinal": 84,
-    "title": "Origen's First Principles, the passages Jerome condemns",
+    "title": "Origen, from the First Principles",
+    "author": "Origen",
+    "certainty": null,
+    "attribution_note": null,
+    "notes": null,
+    "date_display": null,
+    "year": null,
+    "genre": null,
+    "clavis_ref": null
+   },
+   {
+    "work_key": "v.CXXIV/after-p18/q-p24",
+    "ordinal": 85,
+    "title": "Origen, from the First Principles (2)",
+    "author": "Origen",
+    "certainty": null,
+    "attribution_note": null,
+    "notes": null,
+    "date_display": null,
+    "year": null,
+    "genre": null,
+    "clavis_ref": null
+   },
+   {
+    "work_key": "v.CXXIV/after-p18/after-p50/q-p57",
+    "ordinal": 86,
+    "title": "Origen, from the First Principles (3)",
     "author": "Origen",
     "certainty": null,
     "attribution_note": null,
@@ -18774,7 +18800,7 @@
    },
    {
     "work_key": "v.CXXV",
-    "ordinal": 85,
+    "ordinal": 87,
     "title": "Letter CXXV",
     "author": "Jerome",
     "certainty": null,
@@ -18787,7 +18813,7 @@
    },
    {
     "work_key": "v.CXXVI",
-    "ordinal": 86,
+    "ordinal": 88,
     "title": "Letter CXXVI",
     "author": "Jerome",
     "certainty": null,
@@ -18800,7 +18826,7 @@
    },
    {
     "work_key": "v.CXXVII",
-    "ordinal": 87,
+    "ordinal": 89,
     "title": "Letter CXXVII",
     "author": "Jerome",
     "certainty": null,
@@ -18813,7 +18839,7 @@
    },
    {
     "work_key": "v.CXXVIII",
-    "ordinal": 88,
+    "ordinal": 90,
     "title": "Letter CXXVIII",
     "author": "Jerome",
     "certainty": null,
@@ -18826,7 +18852,7 @@
    },
    {
     "work_key": "v.CXXX",
-    "ordinal": 89,
+    "ordinal": 91,
     "title": "Letter CXXX",
     "author": "Jerome",
     "certainty": null,
@@ -18839,7 +18865,7 @@
    },
    {
     "work_key": "v.CXXXIII",
-    "ordinal": 90,
+    "ordinal": 92,
     "title": "Letter CXXXIII",
     "author": "Jerome",
     "certainty": null,
@@ -18852,7 +18878,7 @@
    },
    {
     "work_key": "v.CXXXV",
-    "ordinal": 91,
+    "ordinal": 93,
     "title": "Letter CXXXV",
     "author": "Innocent I",
     "certainty": null,
@@ -18865,7 +18891,7 @@
    },
    {
     "work_key": "v.CXXXVI",
-    "ordinal": 92,
+    "ordinal": 94,
     "title": "Letter CXXXVI",
     "author": "Innocent I",
     "certainty": null,
@@ -18878,7 +18904,7 @@
    },
    {
     "work_key": "v.CXXXVII",
-    "ordinal": 93,
+    "ordinal": 95,
     "title": "Letter CXXXVII",
     "author": "Innocent I",
     "certainty": null,
@@ -18891,7 +18917,7 @@
    },
    {
     "work_key": "v.CXXXVIII",
-    "ordinal": 94,
+    "ordinal": 96,
     "title": "Letter CXXXVIII",
     "author": "Jerome",
     "certainty": null,
@@ -18904,7 +18930,7 @@
    },
    {
     "work_key": "v.CXXXIX",
-    "ordinal": 95,
+    "ordinal": 97,
     "title": "Letter CXXXIX",
     "author": "Jerome",
     "certainty": null,
@@ -18917,7 +18943,7 @@
    },
    {
     "work_key": "v.CXLIV",
-    "ordinal": 96,
+    "ordinal": 98,
     "title": "Letter CXLIV",
     "author": "Augustine",
     "certainty": null,
@@ -18930,7 +18956,7 @@
    },
    {
     "work_key": "v.CXLV",
-    "ordinal": 97,
+    "ordinal": 99,
     "title": "Letter CXLV",
     "author": "Jerome",
     "certainty": null,
@@ -18943,7 +18969,7 @@
    },
    {
     "work_key": "v.CXLVI",
-    "ordinal": 98,
+    "ordinal": 100,
     "title": "Letter CXLVI",
     "author": "Jerome",
     "certainty": null,
@@ -18956,7 +18982,7 @@
    },
    {
     "work_key": "v.CXLVII",
-    "ordinal": 99,
+    "ordinal": 101,
     "title": "Letter CXLVII",
     "author": "Jerome",
     "certainty": null,
@@ -19250,19 +19276,6 @@
     "work_key": "vi.v/ch-p61",
     "ordinal": 3,
     "title": "Helvidius's proof texts for the brethren of the Lord",
-    "author": "Helvidius",
-    "certainty": null,
-    "attribution_note": null,
-    "notes": null,
-    "date_display": null,
-    "year": null,
-    "genre": null,
-    "clavis_ref": null
-   },
-   {
-    "work_key": "vi.v/ch-p73",
-    "ordinal": 4,
-    "title": "Helvidius's proof texts for the brethren of the Lord, continued",
     "author": "Helvidius",
     "certainty": null,
     "attribution_note": null,

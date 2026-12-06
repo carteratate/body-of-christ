@@ -36,7 +36,7 @@ from bs4 import BeautifulSoup, Comment, NavigableString, Tag
 
 from checks.language import latin_runs, mostly_foreign
 from ingest import theologians
-from ingest import npnf204, npnf206
+from ingest import npnf204
 from ingest.church_fathers import (_NPNF_CARRIED, _ORDER_MARKED, _REPLACED_WORKS, REPLACING_WORKS,
                                     _cut_order_marks, space_notes)
 from ingest.editorial import (_LEAD_MAX_CHARS, CHAPTER_TITLE_LINE, CHAPTER_TITLE_WORKS,

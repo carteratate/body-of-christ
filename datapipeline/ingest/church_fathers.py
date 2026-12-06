@@ -1019,20 +1019,26 @@ class _NpnfEditor(Editor):
                 if id(block) not in read:
                     edit.removed.append(Removed(edit.locators[id(block)], "bracket",
                                                 span.strip()))
-            cut = npnf206.PAGAN_CUTS.get(block.get("id")) \
-                if self.source_file == npnf206.FILE else None
-            if cut is not None:
+            spans = [(first, last, "rule-a-pagan") for first, last in
+                     npnf206.PAGAN_CUTS.get(block.get("id"), ())] \
+                if self.source_file == npnf206.FILE else []
+            if self.source_file == npnf206.FILE and block.get("id") in npnf206.EDITOR_LEADS:
+                spans.append((None, npnf206.EDITOR_LEADS[block.get("id")], "editor-note"))
+            for first, last, kind in spans:
                 # Theophrastus's and Seneca's words, quoted in Jerome's support (rule A,
-                # Carter 5 Dec 2026): from the first words to the last (or the end).
-                first, last = cut
-                at = marked.index(first)
-                stop = marked.index(last, at) + len(last) if last else len(marked)
+                # Carter 5 Dec 2026), from their first words to their last (or the end);
+                # or Fremantle's lead before an extract, up to its first words.
+                if kind == "editor-note":
+                    at, stop = 0, marked.index(last)
+                else:
+                    at = marked.index(first)
+                    stop = marked.index(last, at) + len(last) if last else len(marked)
                 gone = marked[at:stop]
                 # The notes in the words cut go with them.
                 before = marked[:at].count("\u2063")
                 notes = notes[:before] + notes[before + gone.count("\u2063"):]
                 if id(block) not in read:
-                    edit.removed.append(Removed(edit.locators[id(block)], "rule-a-pagan",
+                    edit.removed.append(Removed(edit.locators[id(block)], kind,
                                                 " ".join(gone.replace("\u2063", "").split())))
                 marked = (marked[:at].rstrip() + " " + marked[stop:].lstrip()).strip()
             marks = npnf204.MARKS.get(block.get("id")) if self.source_file == npnf204.FILE \

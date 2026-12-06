@@ -91,28 +91,10 @@
  },
  {
   "collection": "church-fathers",
-  "document_id": "3da5f47e-ca27-59f6-bc51-769bd062d219",
-  "title": "The Perpetual Virginity of Blessed Mary",
-  "first_anchor": "vi.v/ch-p73",
-  "last_anchor": "vi.v/ch-p73",
-  "label": "Helvidius's argument, which Jerome refutes",
-  "basis": "Helvidius's argument against Mary's perpetual virginity, which Jerome quotes in order to refute it."
- },
- {
-  "collection": "church-fathers",
   "document_id": "505ff063-11d5-5128-a580-f4b32b483ebf",
   "title": "To Pammachius Against John of Jerusalem",
   "first_anchor": "vi.viii/ch-p89",
   "last_anchor": "vi.viii/ch-p89/from-vi.viii-p89-2",
-  "label": "Origen's teaching, which Jerome condemns",
-  "basis": "Origen's teaching, condemned by name at the Second Council of Constantinople (553), which Jerome quotes in order to condemn it."
- },
- {
-  "collection": "church-fathers",
-  "document_id": "67419dcd-4d23-5926-afc7-9ea86782c0da",
-  "title": "Letters of Jerome",
-  "first_anchor": "v.CXXIV/q-p8",
-  "last_anchor": "v.CXXIV/q-p8/from-v.CXXIV-p57",
   "label": "Origen's teaching, which Jerome condemns",
   "basis": "Origen's teaching, condemned by name at the Second Council of Constantinople (553), which Jerome quotes in order to condemn it."
  },
@@ -268,6 +250,33 @@
   "last_anchor": "xxv.ii.ii/part-p51",
   "label": "The Anomoean exposition of Patricius and Aetius, which the chronicle condemns",
   "basis": "An Anomoean exposition that the Son is made from nothing, which the chronicle quotes after condemning its teaching."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "e62b7a46-aaf8-5cb0-8626-1d8b63c1ede9",
+  "title": "Letters of Jerome",
+  "first_anchor": "v.CXXIV/q-p18",
+  "last_anchor": "v.CXXIV/q-p18",
+  "label": "Origen's teaching, which Jerome condemns",
+  "basis": "Origen's teaching, condemned by name at the Second Council of Constantinople (553), which Jerome quotes in order to condemn it."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "e62b7a46-aaf8-5cb0-8626-1d8b63c1ede9",
+  "title": "Letters of Jerome",
+  "first_anchor": "v.CXXIV/after-p18/q-p24",
+  "last_anchor": "v.CXXIV/after-p18/q-p24/from-v.CXXIV-p50",
+  "label": "Origen's teaching, which Jerome condemns",
+  "basis": "Origen's teaching, condemned by name at the Second Council of Constantinople (553), which Jerome quotes in order to condemn it."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "e62b7a46-aaf8-5cb0-8626-1d8b63c1ede9",
+  "title": "Letters of Jerome",
+  "first_anchor": "v.CXXIV/after-p18/after-p50/q-p57",
+  "last_anchor": "v.CXXIV/after-p18/after-p50/q-p57",
+  "label": "Origen's teaching, which Jerome condemns",
+  "basis": "Origen's teaching, condemned by name at the Second Council of Constantinople (553), which Jerome quotes in order to condemn it."
  },
  {
   "collection": "church-fathers",

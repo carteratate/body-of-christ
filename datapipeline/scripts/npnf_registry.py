@@ -67,7 +67,7 @@ ITEM = "5.6a"
 # 2026), each volume its own range: NPNF2-04 rm-17001 to rm-17399, NPNF2-13 rm-17401 to
 # rm-17499, NPNF2-06 (Jerome) from rm-17501, continuing into part 2's second block,
 # rm-20001 to rm-21999 (Carter, 5 Dec 2026; rm-18001 to rm-19999 is Augustine's).
-IDS = ((17501, 17999), (20001, 21999))
+IDS = ((17501, 17999),)
 COLLECTION = "church-fathers"
 NOTE_RULE = "common._p_text_without_notes"
 NOTE_DETAIL = ("Translator and editor footnotes (ThML <note>) printed inline in the passages; "
