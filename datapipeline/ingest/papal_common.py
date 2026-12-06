@@ -1021,9 +1021,10 @@ _LAW_DIVISION = re.compile(r"^(?:Title|Section|Chapter|Part|Appendix|Book|TITLE|
 _ARTICLES_MIN = 3
 # A law that enacts a single canon (Magnum Principium's Can. 838).
 _ARTICLES_MIN_FOR = {"magnum-principium": 1}
-# After a law's last article, the Pope's own clauses that close it: "I decree that …",
-# "Everything that I have decreed …", "Consequently this is how …".
-_PROMULGATION = re.compile(r"^(?:I|We|Everything|All that|Whatever|What|This|Consequently)\b")
+# After an instrument's last article (no article before its dating line), the Pope's own
+# clauses that close it: "I decree that …", "Everything that I have decreed …", "As
+# deliberated …, I dispose …", "Consequently this is how …".
+_PROMULGATION = re.compile(r"^(?:I|We|Everything|All that|Whatever|What|This|Consequently|As|His Holiness)\b")
 # A law's provision numbered "1)" (Divinus Perfectionis Magister).
 _PROVISION = re.compile(r"^(\d{1,2})\)\s+\S")
 # An article's number and title over the canons it groups (Mitis Iudex Dominus Iesus).
@@ -1206,6 +1207,14 @@ _HEADING_SPAN_MAX = 200
 _NUMBERED_TITLE = re.compile(r"^\d{1,2}\.\s+(?=\S)")
 
 
+def _signatories(closing: Token) -> int:
+    """The lines a closing holds after its dating line: the dicastery's signatories."""
+    lines = closing.text.split("\n\n")
+    dated = next((i for i, x in enumerate(lines) if (_DATING.match(x) or _LAW_DATING.match(x))
+                  and _DATED.search(x)), None)
+    return len(lines) - 1 - dated if dated is not None else 0
+
+
 def _law_heading(text: str) -> bool:
     """A heading between a law's articles: a line in capitals, a division ("Title I"), a
     part's number ("III."), a title naming the articles it covers, or a short line
@@ -1251,8 +1260,14 @@ def _article_tokens(items: list[_Item], roman: bool = False,
     series: str | None = None
     highest: dict[str, int] = {}
     listing = False
-    last_head = max((k for k, x in enumerate(items) if _article_head(x.text, roman, provision)),
-                    default=-1)
+    heads = [k for k, x in enumerate(items) if _article_head(x.text, roman, provision)]
+    datings = [k for k, x in enumerate(items) if (_DATING.match(x.text)
+               or _LAW_DATING.match(x.text)) and _DATED.search(x.text)]
+
+    def final(k: int) -> bool:
+        """No article between `k` and the next dating line: the instrument's last."""
+        dated = next((d for d in datings if d > k), len(items))
+        return not any(k < h < dated for h in heads) and any(h < k for h in heads)
     for k, item in enumerate(items):
         text = item.text
         last = toks[-1] if toks else None
@@ -1269,8 +1284,8 @@ def _article_tokens(items: list[_Item], roman: bool = False,
                 and " ".join(a.get_text(" ", strip=True) for a in item.el.find_all("a")) \
                 == text:
             continue        # links to related documents under the signature (Magnum Principium)
-        if k > last_head and last is not None and last.kind == "article" \
-                and _PROMULGATION.match(text):     # the Pope's closing clauses
+        if last is not None and last.kind == "article" and _PROMULGATION.match(text) \
+                and not head and final(k):     # the Pope's closing clauses
             toks.append(Token("closing", None, text, [item.segment], series))
             continue
         if listing:     # an article's list after its colon, headings and all ("The following
@@ -1305,7 +1320,7 @@ def _article_tokens(items: list[_Item], roman: bool = False,
                     and not _POPE_NAME_LINE.match(last.text.rsplit("\n\n", 1)[-1]) and (
                     not _law_heading(text) or (_SIGNATURE_NAME.match(text)
                                                and not _LAW_DIVISION.match(text))
-                    or (len(last.segments) < 3 and not is_shouting(text)))):   # signatories
+                    or (_signatories(last) < 2 and not is_shouting(text)))):   # signatories
             if last is not None and last.kind == "closing":
                 toks[-1] = last._replace(text=f"{last.text}\n\n{text}",
                                          segments=last.segments + [item.segment])
