@@ -22,6 +22,10 @@
     "label": "Motu proprio"
    },
    {
+    "value": "letter",
+    "label": "Letter"
+   },
+   {
     "value": "other",
     "label": "Other"
    }
@@ -144,6 +148,7 @@
     "pope-francis": 11,
     "pope-gregory-xvi": 1,
     "pope-john-paul-ii": 27,
+    "pope-leo-xiii": 5,
     "pope-leo-xiv": 4,
     "pope-paul-iii": 1,
     "pope-paul-vi": 4,
@@ -168,6 +173,9 @@
     "pope-pius-x": 16,
     "pope-pius-xi": 24,
     "pope-pius-xii": 40
+   },
+   "letter": {
+    "pope-leo-xiii": 3
    },
    "motu-proprio": {
     "pope-benedict-xvi": 2,
