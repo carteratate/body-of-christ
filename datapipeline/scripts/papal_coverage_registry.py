@@ -17,12 +17,15 @@ Adds each one's rights-inventory row, built. The papal texts are on the basis "L
 from vatican.va", as every vatican.va papal text is, so each is excerpt-only until it
 passes its coverage checks. The Councils texts copy a Vatican II page's row, with the same
 LEV basis recorded on it, as the Decision log row "LEV texts from vatican.va" asks of
-every such row. Idempotent. The order, as for any adapter change (phase 2's item is
-`papal-coverage-2`, with `--collection apostolic-exhortations` too):
+every such row. Idempotent. The order, as for any adapter change:
 
     python3 scripts/papal_coverage_registry.py
+    # phase 1
     python3 scripts/reconcile_registry.py --item papal-coverage-1 --collection encyclicals \
         --collection papal-documents --collection councils
+    # phase 2
+    python3 scripts/reconcile_registry.py --item papal-coverage-2 --collection encyclicals \
+        --collection apostolic-exhortations --collection papal-documents
     python3 scripts/document_facts_registry.py
 """
 from __future__ import annotations

@@ -646,8 +646,17 @@ anniversary letters, and Francis's and Leo XIV's apostolic letters on saints and
   Propediem*'s §2, printed "1.", and *Ad Extremas*' §10, whose number and opening words the page
   lost, are numbered as the run leaves them; *Maximam Gravissimamque*'s address, misprinted "T o",
   is its preamble; *Allorché*'s page note ("*AAS 7 (1915) …") is not text. Slugs fold accents.
-- One published document changes: *Ubicumque et Semper* regains its closing signature
-  ("BENEDICTUS PP. XVI").
+- Published documents corrected with them: *Ubicumque et Semper* regains its closing signature
+  ("BENEDICTUS PP. XVI"); and the address an older capitals masthead carries ("ENCYCLICAL OF POPE
+  PIUS XI ON … TO OUR VENERABLE BRETHREN, THE PATRIARCHS, …") is the preamble, as printed, in 7
+  published encyclicals (*Quas Primas*, *Casti Connubii*, *Quadragesimo Anno*, *Mit Brennender
+  Sorge*, *Divini Redemptoris*, *Mystici Corporis Christi*, *Mediator Dei*) and 18 of phase 1's,
+  besides the new pages. No published anchor or ID moves.
+- vatican.va's pages of 37 of the 96 lost the space at line ends ("thedeparture",
+  "OurPontificate"): `papal_spaces.json` lists 861 joins, each read by hand, Latin, names and
+  archaic forms ("taketh", "seest") left as printed.
+- A heading printed after the greeting and before an unprinted §1 opens that section (*Grande
+  Munus*, *Custodi di Quella Fede*), where the page has further sections.
 - Rule E flags seven runs in four documents, all quotations or titles, kept as printed (Carter,
   5 December 2026; Decision log "Quotations in the second papal sweep").
 
