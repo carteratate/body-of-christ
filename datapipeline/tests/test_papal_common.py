@@ -621,7 +621,13 @@ def test_the_vatican_documents_are_the_vendor_scripts():
     urls = {vendor_sources._slug(t): u for t, _, _, u in vendor_sources.ENCYCLICALS}
     assert all(urls[s].startswith("https://www.vatican.va/content/") for s in FROM_VATICAN)
     assert set(papal_common._NEW_TRANSLATION) <= set(FROM_VATICAN)
-    assert set(papal_common._LOST_SPACES) <= set(FROM_VATICAN)
+    # The lost-space table may list any page taken from vatican.va (the papal coverage
+    # plan's phase 2 pages lost theirs too), never another site's.
+    vatican = {vendor_sources._slug(t) for lst in (vendor_sources.ENCYCLICALS,
+                                                   vendor_sources.APOSTOLIC_EXHORTATIONS,
+                                                   vendor_sources.PAPAL_DOCUMENTS)
+               for t, _, _, u in lst if u.startswith("https://www.vatican.va/content/")}
+    assert set(papal_common._LOST_SPACES) <= vatican
 
 
 @vendored
@@ -733,3 +739,26 @@ def test_a_title_with_an_accent_is_its_own_slug():
     assert papal_common._disambiguate_title("Allorché fummo chiamati",
                                             "allorche-fummo-chiamati", 1915) \
         == "Allorché fummo chiamati"
+
+
+@vendored
+def test_a_capitals_masthead_gives_its_address_to_the_preamble(built):
+    assert built["iniquis-afflictisque"].passages[0].content.startswith(
+        "TO THE VENERABLE BRETHREN, THE PATRIARCHS, PRIMATES, ARCHBISHOPS")
+    assert built["dilectissima-nobis"].passages[0].content.startswith(
+        "TO THE EMINENT CARDINALS: FRANCISCO VIDAL Y BARRAQUER")
+    # A subject's "TO" is not an address (Miserentissimus Redemptor: "… TO THE SACRED HEART").
+    assert built["miserentissimus-redemptor"].passages[0].content.startswith(
+        "TO OUR VENERABLE BRETHREN")
+    # A modern masthead keeps its greeting as text.
+    assert not built["redemptor-hominis"].passages[0].content.startswith("TO ")
+
+
+@vendored
+def test_a_heading_before_the_unprinted_first_paragraph_opens_its_section(built):
+    assert built["grande-munus"].passages[1].chapter_label \
+        == "Cyril and Methodius, Missionaries to the Slavs"
+    assert built["custodi-di-quella-fede"].passages[1].chapter_label \
+        == "Deplorable Conditions in Italy"
+    # Alone it is a subtitle: Rerum Novarum keeps its paragraphs in chunks.
+    assert built["rerum-novarum"].passages[1].chapter_label == "Paragraphs 1–20"

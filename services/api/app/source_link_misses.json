@@ -324,6 +324,7 @@
   "6e1ed5d4-2428-50db-8533-267fcc121d8c",
   "6ea66f28-83b1-5d1d-a98c-3394b659c275",
   "6f3d604d-e922-583a-a26f-4a9d307c61ee",
+  "6f79b99f-16c5-50e7-83ff-8a16c4c27465",
   "6f7d455d-a02b-5cf0-8c42-d58828000d39",
   "6fc4fb64-a376-59ea-9794-614c2fb90564",
   "7022565e-7abd-5b46-a1ea-3a95f16bcdb7",
@@ -720,7 +721,6 @@
   "fdd55661-3b65-5218-96ee-b49661c2576f",
   "fdf1659a-93c1-5acb-a07f-7dbfe53d6d16",
   "fea7b3ef-b8cf-589d-ba81-81b6bc299489",
-  "fee5428d-a431-5b43-9a7b-d7eba3df50c9",
   "ff1e99b4-b955-557b-b849-24db6ab351e2",
   "ff49331d-bb56-52a3-8a50-7b4f7b80cdda",
   "ff8f03eb-aaf0-5f3b-acf4-38847a495dc8"
@@ -951,8 +951,8 @@
    "papal-documents/vicesimus-quintus-annus"
   ],
   "counts": {
-   "found": 23,
-   "repeated": 1
+   "found": 2487,
+   "missing": 11
   },
   "chunk_ids": [
    "003874c0-dd62-541b-a39b-f73025ba3d13",
@@ -1186,6 +1186,7 @@
    "6c24afb9-4ae4-58ac-813b-f19f87811215",
    "6c4d0db4-5d03-5bb4-98f5-82d7b2590313",
    "6c665867-dc02-5f57-866c-8e066c79e2c8",
+   "6f79b99f-16c5-50e7-83ff-8a16c4c27465",
    "6f7d455d-a02b-5cf0-8c42-d58828000d39",
    "7022565e-7abd-5b46-a1ea-3a95f16bcdb7",
    "729f3f04-6b04-5c54-af17-199e7879b3eb",
@@ -1475,7 +1476,6 @@
    "fdd55661-3b65-5218-96ee-b49661c2576f",
    "fdf1659a-93c1-5acb-a07f-7dbfe53d6d16",
    "fea7b3ef-b8cf-589d-ba81-81b6bc299489",
-   "fee5428d-a431-5b43-9a7b-d7eba3df50c9",
    "ff1e99b4-b955-557b-b849-24db6ab351e2",
    "ff8f03eb-aaf0-5f3b-acf4-38847a495dc8"
   ]

@@ -689,3 +689,12 @@ def test_failing_checks_include_review_failures():
     result.review["structure.summa.one-disputation-per-article:summa"].append("SS_Q66_A5")
     assert report.grown_defects(report.failing_checks(result), known) == {
         "structure.summa.one-disputation-per-article:summa": ["SS_Q66_A5"]}
+
+
+def test_r9_allows_a_salutation_after_an_address():
+    text = ("TO THE PATRIARCHS, PRIMATES, ARCHBISHOPS, BISHOPS, AND OTHER ORDINARIES.\n\n"
+            "Venerable Brethren, Health and The Apostolic Benediction")
+    assert "R9_trailing_heading" not in _rules(_doc(_p(text), _p(anchor="b")))
+    heading = text.replace("Venerable Brethren, Health and The Apostolic Benediction",
+                           "The Duties of Bishops")
+    assert "R9_trailing_heading" in _rules(_doc(_p(heading), _p(anchor="b")))

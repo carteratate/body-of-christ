@@ -154,8 +154,25 @@ _NORM = re.compile(r"^n\.\s?(\d{1,2})\s?[—–]\s*")
 # A pope's signature line ("PIUS XII POPE", "PAUL VI", "PIUS PP. XI"), which closes the text
 # above it. The same pattern is health_patterns.json's R9 `signature`.
 _INTITULATION = re.compile(r"\bSERVANT OF THE SERVANTS OF GOD\b")
+# The address a capitals masthead carries after its subject ("ENCYCLICAL OF POPE PIUS XI ON
+# OPPRESSION OF THE CHURCH OF SPAIN TO THE EMINENT CARDINALS: …"): from the " TO " that
+# names whom the letter is to, by a title within two words.
+_MASTHEAD_ADDRESS = re.compile(
+    r"\s(TO\s(?:(?:OUR|THE|HIS|ALL|THEIR)\s){0,2}(?:VENERABLE|EMINENT|BELOVED|HIS EMINENCE|"
+    r"PATRIARCHS|ARCHBISHOPS|BISHOPS|CARDINALS?)\b.*)$")
+
+
+def _masthead_address(text: str) -> str | None:
+    """The address in a capitals masthead, or None."""
+    m = _MASTHEAD_ADDRESS.search(text)
+    # The older mastheads ("ENCYCLICAL OF POPE …") end with the address; a modern one sets
+    # its address and subject otherwise, and prints its greeting as text.
+    if not m or not is_shouting(text) or " ON " in m.group(1) \
+            or "ENCYCLICAL OF POPE" not in text:
+        return None
+    return m.group(1).strip()
 _FIRST_PAREN_CALLER = re.compile(r"\S\s?\(\d{1,2}\)")
-_POPE_SIGNATURE = re.compile(r"^(?:LEO|PIUS|BENEDICT|BENEDICTUS|GREGORY|CLEMENT|JOHN|PAUL|FRANCIS|FRANCISCUS|IOANNES|PAULUS)(?: [A-Z]+)*(?: PP\.)? [IVXL]+\.?(?: POPE)?$")
+_POPE_SIGNATURE = re.compile(r"^(?:LEO|PIUS|BENEDICT|BENEDICTUS|GREGORY|CLEMENT|JOHN|PAUL|FRANCIS|IOANNES|PAULUS)(?: [A-Z]+)*(?: PP\.)? [IVXL]+\.?(?: POPE)?$")
 # A numbered part's heading in capitals, in those documents.
 _PART_HEADING = re.compile(r"^\d{1,2}\.\s+[A-Z][A-Z ,'’-]+$")
 # Documents whose headings are marked in their passages (#445): 5.4's additions. The rest
@@ -212,8 +229,11 @@ _BARE_CALLERS = ("annus-qui-hunc", "mulieris-dignitatem")
 
 # Sources whose HTML lost the space at each of its line ends (vatican.va's Divinum Illud
 # Munus and Mirae Caritatis: "We haveseen good"). The space goes back only in the words
-# `papal_spaces.json` lists, each checked against papalencyclicals.net's text of the same
-# translation (1.3c), and after a comma or semicolon run into a word. Nothing else changes.
+# `papal_spaces.json` lists, and after a comma or semicolon run into a word. Nothing else
+# changes. The first two documents' words were checked against papalencyclicals.net's text
+# of the same translation (1.3c); the papal coverage plan's phase 2 pages' were found as
+# words the dictionary does not know that part into two it does, reviewed by hand, Latin
+# and names left as printed.
 _SPACES_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "papal_spaces.json")
 with open(_SPACES_FILE, encoding="utf-8") as _f:
     _LOST_SPACES: dict[str, dict[str, str]] = json.load(_f)
@@ -756,7 +776,9 @@ def _is_prose(item: _Item) -> bool:
 def _saluted(out: list[Token]) -> bool:
     """Whether the greeting has closed on its salutation ("… Health and Apostolic
     Benediction."): the prose after it is the text, however short (Pacem in Terris §1)."""
-    return bool(out) and out[-1].kind == "preamble" and _SALUTATION.search(out[-1].text) is not None
+    last = next((t for t in reversed(out) if t.kind != "section"), None)
+    return last is not None and last.kind == "preamble" \
+        and _SALUTATION.search(last.text) is not None
 
 
 def _pre_tokens(items: list[_Item], first_number: int) -> tuple[list[Token], list[_Item]]:
@@ -795,7 +817,14 @@ def _pre_tokens(items: list[_Item], first_number: int) -> tuple[list[Token], lis
         text = item.text
         if item.el.name in ("h2", "h3", "h4") or _EDITORIAL.search(text):
             continue
-        if is_shouting(text) and _INTITULATION.search(text) and not prose:
+        address = _masthead_address(text) if not prose and not any(
+            t.kind == "preamble" for t in out) else None
+        if address and not _INTITULATION.search(text):
+            # The address a capitals masthead carries is the preamble, as printed.
+            out.append(Token("preamble", None, address,
+                             [Segment(item.segment.locator, address)]))
+            shouted = True
+        elif is_shouting(text) and _INTITULATION.search(text) and not prose:
             # A bull's address set in capitals ("JOHN PAUL BISHOP SERVANT OF THE SERVANTS
             # OF GOD TO ALL THE FAITHFUL … HEALTH AND THE APOSTOLIC BLESSING").
             out.append(Token("preamble", None, text, [item.segment]))
@@ -808,6 +837,14 @@ def _pre_tokens(items: list[_Item], first_number: int) -> tuple[list[Token], lis
                     out.pop()
                 out.append(Token("section", None, text, [item.segment]))
             shouted = True
+        elif first_number == 2 and not para and next(
+                (t.kind for t in reversed(out) if t.kind != "section"), None) == "preamble" \
+                and _is_pre_heading(item) \
+                and not _SENTENCE_STOP.search(text):
+            # A heading after the greeting opens the unprinted §1's section (Grande Munus'
+            # "Cyril and Methodius, Missionaries to the Slavs"), when it is the first of the
+            # page's sections (`tokens` keeps it only then).
+            out.append(Token("opening-section", None, text, [item.segment]))
         elif first_number == 2:
             # Prose with no greeting before it is the unprinted §1 too, however short, when
             # the page sets its address in the masthead (Deiparae Virginis Mariae).
@@ -854,7 +891,10 @@ def _unnumbered_tokens(items: list[_Item], slug: str | None = None) -> list[Toke
             toks.append(Token(kind, None, text, [item.segment]))
             continue
         opened = any(t.kind == "text" for t in toks)
-        if n == 0 and _GREETING.search(text) and len(text) <= _IMPLICIT_MIN:
+        # After the greeting a heading opens the first section, though no text has come yet
+        # (Grande Munus' "Cyril and Methodius, Missionaries to the Slavs").
+        headed = opened or any(t.kind == "preamble" for t in toks)
+        if n == 0 and _LONG_GREETING.search(text) and len(text) <= _IMPLICIT_MIN:
             # The address that opens the page ("To Cardinal Skrbensky, Archbishop of
             # Prague …", Quae Ad Nos) is the preamble; it keeps its count, so the text's
             # anchors stay. One after an earlier paragraph keeps the anchor it was built with.
@@ -877,7 +917,7 @@ def _unnumbered_tokens(items: list[_Item], slug: str | None = None) -> list[Toke
         sentence = len(text) > 60 and _SENTENCE_STOP.search(text) is not None
         if (is_shouting(text) and not sentence) or _ARTICLE.match(text) or part \
                 or (_ROMAN.match(text) and len(text) < _BOLD_HEADING_MAX and not norm):
-            if opened:
+            if headed:
                 toks.append(Token("section", None, text, [item.segment]))
             continue
         n += 1
@@ -893,7 +933,7 @@ def _unnumbered_tokens(items: list[_Item], slug: str | None = None) -> list[Toke
                                          segments=last.segments + [item.segment])
         elif (_is_bold_only(item.el) or (_is_centered(item.el) and _is_italic_only(item.el))
               or _short_line(text)) and len(text) < _BOLD_HEADING_MAX:
-            if opened:          # before the text it is the masthead: a title, a date
+            if headed:          # before the greeting it is the masthead: a title, a date
                 toks.append(Token("section", None, text, [item.segment]))
         else:
             toks.append(Token("text", n, text, [item.segment]))
@@ -952,6 +992,11 @@ def tokens(soup, slug: str | None = None) -> list[Token]:
         body, norms = body[:at], body[at:]
     numbered = {i - first + len(kept): v for i, v in numbered.items()}
     toks = pre + _body_tokens(kept + body, numbered, 0) + _norm_tokens(norms)
+    # An opening heading is kept only on a page with further sections; alone (Rerum
+    # Novarum's "Rights and Duties of Capital and Labor") it is a subtitle.
+    sectioned = any(t.kind == "section" for t in toks)
+    toks = [t._replace(kind="section") if t.kind == "opening-section" else t
+            for t in toks if t.kind != "opening-section" or sectioned]
     if closing:
         toks.append(Token("closing", None, "\n\n".join(x.text for x in closing),
                           [x.segment for x in closing]))
@@ -1105,7 +1150,9 @@ def document_from_tokens(entry: dict, collection: str, toks: list[Token], *,
            and t.text.strip().casefold() != entry["title"].casefold()]
     if pre:
         text = "\n\n".join(t.text for t in pre).strip()
-        if not _INTITULATION.search(pre[0].text):      # an address in capitals is text
+        if not _INTITULATION.search(pre[0].text) \
+                and not (pre[0].text.startswith("TO ") and is_shouting(pre[0].text)):
+            # an address in capitals is text
             text = strip_leading_caps(text).strip()
         emit(text, f"{title} — Preamble", _anchor(slug, "preamble"),
              make_anchor(slug, "preamble"), "Preamble", None,

@@ -1,15 +1,15 @@
 {
  "measured_on": {
-  "apostolic-exhortations": "feat/papal-sweep-2 55a20500",
+  "apostolic-exhortations": "feat/papal-sweep-2 54105ae1",
   "bible": "feat/1.4a-bible-every-verse 66c7561",
   "canon-law": "feat/400-canon-868-ore 024d6ee",
   "catechism": "worktree-bridge-cse_01MzvQVhQofyfUudPetZQnd3 7ae3d38",
   "church-fathers": "worktree-bridge-cse_01MzvQViEs9wBfe6rarDy8XB 7e34df7",
   "church-law": "feat/papal-sweep-1 5e66041b",
   "councils": "feat/vat2-closing-texts 08f3a3f1",
-  "encyclicals": "feat/papal-sweep-2 55a20500",
+  "encyclicals": "feat/papal-sweep-2 54105ae1",
   "medieval": "feat/5.6b-bernard-letters 8d40f3c5",
-  "papal-documents": "feat/papal-sweep-2 55a20500",
+  "papal-documents": "feat/papal-sweep-2 54105ae1",
   "roman-curia": "feat/papal-sweep-1 5e66041b",
   "summa": "feat/1.7-summa-adapter 74b5329"
  },
@@ -1136,8 +1136,8 @@
   },
   "encyclicals/custodi-di-quella-fede.html": {
    "body_chars": 17880,
-   "covered_chars": 17850,
-   "pct": 99.83
+   "covered_chars": 17880,
+   "pct": 100.0
   },
   "encyclicals/dall-alto-dell-apostolico-seggio.html": {
    "body_chars": 33451,
@@ -1286,8 +1286,8 @@
   },
   "encyclicals/grande-munus.html": {
    "body_chars": 17811,
-   "covered_chars": 17765,
-   "pct": 99.74
+   "covered_chars": 17811,
+   "pct": 100.0
   },
   "encyclicals/graves-de-communi-re.html": {
    "body_chars": 30045,
@@ -3534,8 +3534,8 @@
    "collection": "encyclicals",
    "source_file": "grande-munus.html",
    "body_chars": 17811,
-   "covered_chars": 17765,
-   "pct": 99.74
+   "covered_chars": 17811,
+   "pct": 100.0
   },
   "404f3fab-39e8-5520-b027-9b821b6384e4": {
    "collection": "papal-documents",
@@ -4199,8 +4199,8 @@
    "collection": "encyclicals",
    "source_file": "custodi-di-quella-fede.html",
    "body_chars": 17880,
-   "covered_chars": 17850,
-   "pct": 99.83
+   "covered_chars": 17880,
+   "pct": 100.0
   },
   "6d52640c-5a62-5cf4-baeb-d41b8219458f": {
    "collection": "church-fathers",
