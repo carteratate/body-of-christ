@@ -138,7 +138,7 @@ def unremoved():
         reg.works, reg.passages, reg.redirects,
         [e for e in reg.removals if e.get("added_by") != "3.1"], reg.kept_text))
     try:
-        return build_all()
+        return build_cache.cached(build_all)
     finally:
         registry.activate(previous)
 

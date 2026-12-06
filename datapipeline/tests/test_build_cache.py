@@ -141,17 +141,23 @@ def test_the_switch_turns_the_cache_off(world, monkeypatch):
     assert not os.path.exists(os.environ[build_cache.DIR_ENV])
 
 
-def test_another_registry_bypasses_the_cache(world):
+def test_another_registry_is_its_own_entry(world):
     import registry
 
     adapter = _adapter()
     build_cache.cached(adapter.build_documents)
+    tracked = _key(adapter.build_documents)
     previous = registry.activate(registry.WorkRegistry([], [], []))
     try:
+        other = _key(adapter.build_documents)
         build_cache.cached(adapter.build_documents)
+        build_cache.cached(adapter.build_documents)
+        registry.current().removals.append({"id": "x"})   # changed in place
+        changed = _key(adapter.build_documents)
     finally:
         registry.activate(previous)
     build_cache.cached(adapter.build_documents)
+    assert len({tracked, other, changed}) == 3
     assert adapter.CALLS == ["alpha", "alpha"]
 
 
@@ -178,3 +184,14 @@ def test_a_build_under_the_editorial_log_runs_afresh(world):
     with editorial.recording():
         build_cache.cached(adapter.build_documents)
     assert adapter.CALLS == ["alpha", "alpha"]
+
+
+def test_a_source_argument_is_named_by_its_place_in_sources(world, tmp_path, monkeypatch):
+    """Worktrees whose sources/ resolve to different places share an entry."""
+    adapter = _adapter()
+    here = _key(adapter.build_documents, str(world / "sources" / "beta"))
+    elsewhere = tmp_path / "elsewhere"
+    elsewhere.mkdir()
+    (elsewhere / "sources").symlink_to(world / "sources")
+    monkeypatch.setattr(build_cache, "SOURCES", elsewhere / "sources")
+    assert _key(adapter.build_documents, str(elsewhere / "sources" / "beta")) == here

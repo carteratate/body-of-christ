@@ -20,14 +20,15 @@ are hashed into the key:
   covered because its directory's manifest or listing is read through Python;
 - any other file the build opened outside the Python installation (an OCR text kept
   outside the repository);
+- the work registry adapters resolve against: the tracked one (its files are data), or,
+  when a test activates another, a digest of that registry's contents;
 - the Python version and the cache format.
 
 The recorded inputs are those of the last build: a build that starts reading a new
 source directory does so because its code or data changed, which changes the key.
 
-A call is cached only while the work registry is the tracked one (`registry.current()`
-as loaded from its files), and never inside `ingest.editorial.recording()`, whose log a
-cached result would leave empty: those builds run afresh.
+A call is never cached inside `ingest.editorial.recording()`, whose log a cached result
+would leave empty: those builds run afresh.
 
 **Storage.** `~/.cache/theocorpus-builds/` (or `$THEOCORPUS_BUILD_CACHE_DIR`), outside
 the repository so worktrees share it. Entries are written to a temporary file and renamed,
@@ -321,15 +322,40 @@ def _is_data_file(real: str) -> bool:
     return name not in _SKIPPED_FILES and os.path.splitext(name)[1] not in _SKIPPED_SUFFIXES
 
 
+_roots_memo: dict[str, list[tuple[str, str]]] = {}
+
+
+def _source_roots() -> list[tuple[str, str]]:
+    """(path prefix, source directory) for each directory in sources/, as written and as
+    resolved: `sources/` may be a symlink to the main checkout's, or hold symlinks."""
+    base = os.path.abspath(SOURCES)
+    if base not in _roots_memo:
+        roots = []
+        try:
+            names = [e.name for e in os.scandir(base) if e.is_dir()]
+        except OSError:
+            names = []
+        for name in names:
+            path = os.path.join(base, name)
+            roots += [(path, name), (os.path.realpath(path), name)]
+        _roots_memo[base] = roots
+    return _roots_memo[base]
+
+
+def _source_location(value: str) -> tuple[str, str] | None:
+    """(source directory, path relative to sources/) of a path under sources/."""
+    for candidate in (os.path.abspath(value), os.path.realpath(value)):
+        for prefix, name in _source_roots():
+            if candidate == prefix or candidate.startswith(prefix + os.sep):
+                rel = os.path.relpath(candidate, prefix)
+                return name, name if rel == "." else os.path.join(name, rel)
+    return None
+
+
 def _source_dirs_in_path(value: str) -> set[str]:
     """The source directory a path lies in, if any."""
-    try:
-        real = os.path.realpath(value)
-        rel = os.path.relpath(real, os.path.realpath(SOURCES))
-    except (OSError, ValueError):
-        return set()
-    top = rel.split(os.sep)[0]
-    return set() if top.startswith("..") or top in ("", ".") else {top}
+    location = _source_location(value)
+    return {location[0]} if location else set()
 
 
 _tree_memo: dict[str, str] = {}
@@ -400,16 +426,18 @@ def _canonical(value: Any) -> Any:
         value = os.fspath(value)
     if isinstance(value, str):
         if os.path.exists(value):
+            location = _source_location(value)
+            if location:
+                # A source is keyed by its path in sources/; its directory's digest is in
+                # the key through the recorded inputs.
+                return ["source", location[1].replace(os.sep, "/")]
             real = os.path.realpath(value)
             try:
                 rel = os.path.relpath(real, DATAPIPELINE)
             except ValueError:
                 rel = real
             shown = rel if not rel.startswith("..") else real
-            in_sources = _source_dirs_in_path(real)
-            # Sources are hashed separately (and shared between worktrees by symlink).
-            content = "source" if in_sources else _tree_digest(Path(real))
-            return ["path", shown.replace(os.sep, "/"), content]
+            return ["path", shown.replace(os.sep, "/"), _tree_digest(Path(real))]
         return value
     if isinstance(value, (int, float, bool, type(None))):
         return value
@@ -434,27 +462,32 @@ def _path_source_dirs(value: Any) -> set[str]:
     return set()
 
 
-# --------------------------------------------------------------------------- registry guard
+# --------------------------------------------------------------------------- the registry
 
 _default_registry: object | None = None
 
 
-def _registry_is_tracked() -> bool:
-    """True while adapters resolve against the registry loaded from its files."""
+def _registry_key() -> str:
+    """"tracked" while adapters resolve against the registry loaded from its files (whose
+    files the data digest covers); otherwise a digest of the active registry's contents,
+    so a build under another registry (the Fathers without 3.1's removals) is its own
+    entry."""
     global _default_registry
+    import dataclasses
+
     import registry
 
     current = registry._current
     if current is None:
         _default_registry = registry.current()
-        return True
-    if _default_registry is None:
-        # Loaded before the first cached call: compare with the files once.
-        if current == registry.load_registry():
-            _default_registry = current
-            return True
-        return False
-    return current is _default_registry
+        return "tracked"
+    if current is _default_registry:
+        return "tracked"
+    if _default_registry is None and current == registry.load_registry():
+        _default_registry = current
+        return "tracked"
+    fields = tuple(getattr(current, f.name) for f in dataclasses.fields(current))
+    return hashlib.sha256(pickle.dumps(fields, protocol=pickle.HIGHEST_PROTOCOL)).hexdigest()
 
 
 def _observed() -> bool:
@@ -498,6 +531,7 @@ def base_key(fn: Callable, args: tuple = (), kwargs: dict | None = None) -> str:
         "call": call_identity(fn, args, kwargs or {}),
         "code": _closure(fn.__module__),
         "data": _data_digest(),
+        "registry": _registry_key(),
     }
     return hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()
 
@@ -566,7 +600,7 @@ def _note_inputs(inputs: dict) -> None:
 
 def cached(fn: Callable[..., T], *args: Any, **kwargs: Any) -> T:
     """`fn(*args, **kwargs)`, from the cache when none of its inputs changed."""
-    if not enabled() or not _registry_is_tracked() or _observed():
+    if not enabled() or _observed():
         return fn(*args, **kwargs)
     from filelock import FileLock
 
@@ -610,6 +644,7 @@ def reset_memos() -> None:
     global _data_memo
     _closure_memo.clear()
     _tree_memo.clear()
+    _roots_memo.clear()
     _data_memo = None
 
 
