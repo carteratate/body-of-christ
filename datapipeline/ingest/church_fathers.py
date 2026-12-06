@@ -992,6 +992,9 @@ class _NpnfEditor(Editor):
         super().__init__(source_file, source_key, parent_map)
         self.skips = skip
         self.style = style
+        # Augustine's own words the editors quote in a div `skip` takes out (1.8b's rule,
+        # `ingest.editorial_keep`), by the quotation's chapter anchor.
+        self.quotes = {}
 
     def skip(self, elem) -> bool:
         if elem.get("id") in self.skips:
@@ -1000,6 +1003,9 @@ class _NpnfEditor(Editor):
         return super().skip(elem)
 
     def chapter(self, elem, label):
+        quote = self.quotes.get(elem.get("id"))
+        if quote is not None:
+            return QuoteEdit(quote)
         return self._headed(super().chapter(elem, label), elem)
 
     def _headed(self, edit, elem):
@@ -1955,10 +1961,19 @@ def _npnf_document(filename, w: NpnfWork, work, parent_map):
     # The work of each letter number given so far, for NPNF2-04's fragments.
     letter_keys: dict[str, str] = {}
     items = list(iter_chapters(work, parent_map, editor.skip, front_matter=lambda title: False))
+    divs = {e.get("id"): e for e in work.iter() if e.get("id")}
+    quotes = [q for q in kept_quotes(filename) if q.div in divs]
+    editor.quotes = {q.anchor: q for q in quotes}
+    order = {e.get("id"): k for k, e in enumerate(work.iter()) if e.get("id")}
     if w.style == "athanasius" and any(c.tag in ("p", "verse") for c in work):
         # NPNF2-04 prints some works as one div: its own text is the first chapter.
         items.insert(0, (None, work))
+    pending = sorted(quotes, key=lambda q: order[q.div])
     for _, elem in items:
+        # A kept quotation stands in its editor's div's place, before the chapters after it.
+        while pending and order[pending[0].div] < order.get(elem.get("id"), -1):
+            quote = pending.pop(0)
+            chapters.append(_quote_chapter(quote, divs[quote.div], parent_map))
         head = _HEADS[w.style](filename, elem, parent_map)
         title = _clip(head.title)
         # The work's own headings stay in the text, marked (#452): Cyril's reading as an
@@ -2062,6 +2077,7 @@ def _npnf_document(filename, w: NpnfWork, work, parent_map):
                 any_length=True, headings=tuple(
                     (b.get("id"), _PART_HEADINGS[b.get("id")], False)
                     for b in direct_blocks(div) if b.get("id") in _PART_HEADINGS))))
+    chapters += [_quote_chapter(q, divs[q.div], parent_map) for q in pending]
     return _make_doc(filename, w.author, w.title, chapters, work=work, editor=editor,
                      works=works)
 

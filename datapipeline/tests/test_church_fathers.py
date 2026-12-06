@@ -1192,6 +1192,10 @@ def test_npnf104_credits_the_opponents_augustine_answers():
     bishops = [(p, who) for p, who in baptism if who != "Augustine"]
     assert len({who for _, who in bishops}) == 74
     assert bishops[-1][0].chapter_label == "Book VII · Chapter 49 · Cyprian of Carthage"
+    # Augustine's Retractations, which the editor's preface quotes, stay as his (1.8b's rule).
+    first = docs["On Baptism, Against the Donatists"].passages[0]
+    assert (first.anchor, first.chapter_label) == ("v.iv.ii/retractations", "Retractations II.18")
+    assert first.content.startswith("I have written seven books on Baptism")
     text = "\n".join(p.content for d in docs.values() for p in d.passages)
     # The editors' chapter numbers before a first section go.
     assert "Chapter 2.—" not in text and "Chapter. 3.—" not in text
