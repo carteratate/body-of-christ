@@ -1257,3 +1257,43 @@ def test_the_check_page_shows_a_stale_verdict_as_to_check_again(workdir, sources
     assert page.count("<span class=done>Matches</span>") == 1
     assert page.count("Check again (text changed)") == 1
     assert page.index(f"{ids[1]}, ") < page.index("Check again (text changed)")
+
+
+def test_the_check_page_shows_how_readers_will_see_a_passage(workdir, sources, monkeypatch):
+    import dataclasses
+    from types import SimpleNamespace
+
+    from ocr.serve import render
+    from ocr.work import baseline_text
+    baseline = baseline_text(workdir.config.baseline, sources=sources)
+    monkeypatch.setattr("ocr.serve.evaluate", lambda w: evaluate(w, baseline))
+    seen = {}
+
+    def view(data, passage_id):
+        seen["passages"] = len(data["passages"])
+        return [("BOOK I.", "heading"), ("“The beast shall honour Me.”", "text"),
+                ("OUR FATHER AMONG THE SAINTS", "dropped")]
+    monkeypatch.setattr("ocr.serve.import_module", lambda name: SimpleNamespace(view=view))
+    start_check(workdir, seed=7)
+    # Without a view the page is as before.
+    assert "How readers will see it" not in render([workdir])
+    workdir.config = dataclasses.replace(workdir.config, reader_view="ingest.anything:view")
+    page = render([workdir])
+    assert page.count("How readers will see it") == len(workdir.check()["sample"])
+    assert "<p class='heading'>BOOK I. <small>(heading)</small></p>" in page
+    assert "“The beast shall honour Me.”" in page and "<p class='dropped'>" in page
+    assert seen["passages"] == len(workdir.passages())
+    # A view that fails says so, and the check goes on.
+
+    def broken(data, passage_id):
+        raise ValueError("no chapter opens here")
+    monkeypatch.setattr("ocr.serve.import_module", lambda name: SimpleNamespace(view=broken))
+    page = render([workdir])
+    assert "How readers will see it: unavailable" in page and "no chapter opens here" in page
+    assert page.count("<button name=result value=matches>") == len(workdir.check()["sample"])
+    # So does one whose adapter will not load.
+
+    def missing(name):
+        raise ImportError("no module named ingest.anything")
+    monkeypatch.setattr("ocr.serve.import_module", missing)
+    assert "How readers will see it: unavailable" in render([workdir])

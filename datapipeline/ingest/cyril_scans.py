@@ -138,6 +138,7 @@ class _Para:
     volume: int
     pages: list[str]
     italics: list[tuple[int, int]] = field(default_factory=list)   # (start, end) in `text`
+    source: str = ""    # the id of the checked passage it comes from
 
     @property
     def all_italic(self) -> bool:
@@ -192,7 +193,8 @@ def read_paragraphs(work: Work, texts: list[dict] | None = None) -> list[_Para]:
                 mine = [(max(s, start) - start, min(e, start + len(body)) - start)
                         for s, e in spans if s < start + len(body) and e > start]
                 if body:
-                    out.append(_Para(body, volume, p["pages"], [m for m in mine if m[1] > m[0]]))
+                    out.append(_Para(body, volume, p["pages"], [m for m in mine if m[1] > m[0]],
+                                     p["id"]))
                 at += len(q) + 2
     return out
 
@@ -218,9 +220,9 @@ def split_verse(para: _Para) -> list[_Para]:
         return [para]
     lead = len(rest) - len(rest.lstrip())
     shift = cut + lead
-    return [_Para(para.text[:cut].rstrip(), para.volume, para.pages, [(s, e)]),
+    return [_Para(para.text[:cut].rstrip(), para.volume, para.pages, [(s, e)], para.source),
             _Para(rest.strip(), para.volume, para.pages,
-                  [(a - shift, b - shift) for a, b in para.italics if a >= shift])]
+                  [(a - shift, b - shift) for a, b in para.italics if a >= shift], para.source)]
 
 
 # Quotation marks for Scripture the translators set in italics (Carter, 6 Dec 2026): a
@@ -284,15 +286,20 @@ def verse_of(text: str) -> tuple[int | None, list[int]] | None:
     return (None, [int(x) for x in re.findall(r"\d+", m.group(1))]) if m else None
 
 
-def sections(work: Work, texts: list[dict] | None = None) -> list[_Section]:
+def sections(work: Work, texts: list[dict] | None = None,
+             trace: list[tuple[_Para, str, str]] | None = None) -> list[_Section]:
+    """The work's sections. `trace`, where given, gets each paragraph as the build sets it:
+    (the paragraph read, its text, its role: text, heading, epigraph or dropped)."""
     paras = read_paragraphs(work, texts)
+    trace = trace if trace is not None else []
     out: list[_Section] = [_Section(0, 0, 1)]
     book, chapter = 0, 1
     opened: list[tuple[int, str]] = []
-    pending: list[tuple[str, int]] = []     # a book's list of chapters, before its heading
+    pending: list[tuple[str, int, _Para]] = []   # a book's list of chapters, before its heading
     for para in (q for p in paras for q in split_verse(p)):
         text = para.text
         if _TITLE.match(text) or _DROPPED.match(text):
+            trace.append((para, text, "dropped"))
             continue
         m = _BOOK.match(text) or _FRAGMENTS.match(text)
         if m:
@@ -305,18 +312,17 @@ def sections(work: Work, texts: list[dict] | None = None) -> list[_Section]:
             out[-1].paragraphs.append(text)
             out[-1].volumes.append(para.volume)
             out[-1].heads[text] = 1
-            for t, level in pending:
+            trace.append((para, text, "heading"))
+            for t, level, listed in pending:
                 out[-1].paragraphs.append(t)
                 out[-1].volumes.append(para.volume)
                 if level:
                     out[-1].heads[t] = level
+                trace.append((listed, t, "heading" if level else "text"))
             pending = []
             continue
         if _TABLE.match(text) or pending:
-            if _TABLE.match(text):
-                pending.append((text, 2))
-            else:
-                pending.append((text, 0))
+            pending.append((text, 2 if _TABLE.match(text) else 0, para))
             continue
         verse = verse_of(text)
         # A verse Cyril sets out is an epigraph (#445), as the homilies' readings are: in
@@ -349,6 +355,8 @@ def sections(work: Work, texts: list[dict] | None = None) -> list[_Section]:
             section.heads[text] = 3
         section.paragraphs.append(text)
         section.volumes.append(para.volume)
+        head = section.heads.get(text)
+        trace.append((para, text, "epigraph" if head == EPIGRAPH else "heading" if head else "text"))
         for page in para.pages:
             ref = f"{numeral(para.volume)}.{page}"
             if ref not in section.pages:
@@ -479,6 +487,24 @@ def build_document(work: Work, texts: list[dict] | None = None) -> Document:
                   "url": f"https://archive.org/details/{work.scans[0]}",
                   "genre": work.genre, "anchor_scheme": ANCHOR_SCHEME},
         passages=passages)
+
+
+def reader_view(data: dict, passage_id: str) -> list[tuple[str, str]]:
+    """A checked passage as the build sets it, for the check page (1.2f): `data` is one
+    volume in the frozen form, the work's other volume read from its frozen text."""
+    work = next(w for w in WORKS if data["work"] in w.works)
+    volume = work.works.index(data["work"]) + 1
+    # The page asks for each of its passages with the same `data`: trace the work once.
+    if _traced[0] is not data:
+        texts = [data if w == data["work"] else read_text(w) for w in work.works]
+        trace: list[tuple[_Para, str, str]] = []
+        sections(work, texts, trace)
+        _traced[:] = [data, trace]
+    return [(clean_text(text), role) for para, text, role in _traced[1]
+            if para.volume == volume and para.source == passage_id]
+
+
+_traced: list = [None, []]
 
 
 def build_documents() -> list[Document]:
