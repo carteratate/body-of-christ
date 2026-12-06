@@ -24,6 +24,9 @@ are hashed into the key:
   when a test activates another, a digest of that registry's contents;
 - the Python version and the cache format.
 
+An entry is stored only if none of its inputs was written while the build ran (a source
+re-vendored from another worktree mid-build): its output might predate the write.
+
 The recorded inputs are those of the last build: a build that starts reading a new
 source directory does so because its code or data changed, which changes the key.
 
@@ -70,7 +73,7 @@ MAX_GB_ENV = "THEOCORPUS_BUILD_CACHE_MAX_GB"
 # Not inputs to a build: tooling, docs, publish bookkeeping, generated output.
 _SKIPPED_DIRS = {"sources", "tests", "releases", "samples", "scripts", ".venv",
                  "__pycache__", ".pytest_cache", ".ruff_cache"}
-_SKIPPED_FILES = {"PUBLISH_LOCK.json", "pytest.ini", "requirements.txt", ".env",
+_SKIPPED_FILES = {"PUBLISH_LOCK.json", "source_lock.json", "pytest.ini", "requirements.txt", ".env",
                   ".gitignore"}
 _SKIPPED_SUFFIXES = {".py", ".pyc", ".md", ".db", ".db-journal", ".db-wal", ".db-shm"}
 # Source directories that are staging areas, never read by a build.
@@ -118,6 +121,11 @@ def cache_dir() -> Path:
 
 # --------------------------------------------------------------------------- file digests
 
+_RECENT_NS = 2_000_000_000   # a file written this recently may still be changing
+# A file's time comes from a coarser clock than time_ns(): a write just after a build
+# starts can carry a stamp up to this much earlier.
+_CLOCK_SLACK_NS = 2_000_000_000
+
 class _DigestMemo:
     """sha256 of files, remembered across runs by (size, mtime, ctime, inode).
 
@@ -156,7 +164,7 @@ class _DigestMemo:
             for block in iter(lambda: f.read(1 << 20), b""):
                 h.update(block)
         value = h.hexdigest()
-        if time.time_ns() - max(st.st_mtime_ns, st.st_ctime_ns) > 2_000_000_000:
+        if time.time_ns() - max(st.st_mtime_ns, st.st_ctime_ns) > _RECENT_NS:
             with self._lock:
                 self._table(shard)[path] = [stamp, value]
                 self._dirty.add(shard)
@@ -283,15 +291,9 @@ def _closure(module: str) -> str:
 
 # --------------------------------------------------------------------------- data and sources
 
-_data_memo: str | None = None
-
-
-def _data_digest() -> str:
+def _data_files() -> list[str]:
     """Every non-Python input file in datapipeline/ (registry, inventories, tables)."""
-    global _data_memo
-    if _data_memo is not None:
-        return _data_memo
-    h = hashlib.sha256()
+    found = []
     for dirpath, dirnames, filenames in os.walk(DATAPIPELINE):
         rel_dir = os.path.relpath(dirpath, DATAPIPELINE)
         dirnames[:] = sorted(d for d in dirnames
@@ -301,12 +303,19 @@ def _data_digest() -> str:
             if name in _SKIPPED_FILES or os.path.splitext(name)[1] in _SKIPPED_SUFFIXES:
                 continue
             path = os.path.join(dirpath, name)
-            if os.path.islink(path) or not os.path.isfile(path):
-                continue
-            rel = os.path.relpath(path, DATAPIPELINE)
-            h.update(rel.encode() + b"\0" + _digests.digest(path).encode() + b"\n")
-    _data_memo = h.hexdigest()
-    return _data_memo
+            if not os.path.islink(path) and os.path.isfile(path):
+                found.append(path)
+    return found
+
+
+def _data_digest() -> str:
+    """Rehashed on every lookup (by stat, through the digest memo), so a data file
+    changed within a run changes the key."""
+    h = hashlib.sha256()
+    for path in _data_files():
+        rel = os.path.relpath(path, DATAPIPELINE)
+        h.update(rel.encode() + b"\0" + _digests.digest(path).encode() + b"\n")
+    return h.hexdigest()
 
 
 def _is_data_file(real: str) -> bool:
@@ -358,13 +367,29 @@ def _source_dirs_in_path(value: str) -> set[str]:
     return {location[0]} if location else set()
 
 
-_tree_memo: dict[str, str] = {}
-
-
 def _source_digest(name: str) -> str:
-    if name not in _tree_memo:
-        _tree_memo[name] = _tree_digest(SOURCES / name)
-    return _tree_memo[name]
+    return _tree_digest(SOURCES / name)
+
+
+def _changed_since(started_ns: int, roots: Iterable[str]) -> bool:
+    """True if a file or directory under `roots` was written at or after `started_ns`
+    (a directory's own times change when an entry is added or removed)."""
+    def written(path: str) -> bool:
+        try:
+            st = os.stat(path)
+        except OSError:
+            return True
+        return max(st.st_mtime_ns, st.st_ctime_ns) >= started_ns
+
+    for root in roots:
+        if not os.path.isdir(root):
+            if written(root):
+                return True
+            continue
+        for dirpath, _, filenames in os.walk(root, followlinks=True):
+            if written(dirpath) or any(written(os.path.join(dirpath, f)) for f in filenames):
+                return True
+    return False
 
 
 # --------------------------------------------------------------------------- read recording
@@ -413,7 +438,7 @@ def _outside_inputs(paths: Iterable[str]) -> tuple[set[str], set[str]]:
             continue
         if _is_data_file(real):
             continue
-        files.add(real)
+        files.add(os.path.abspath(path))
     return dirs - _SKIPPED_SOURCES, files
 
 
@@ -546,6 +571,19 @@ def full_key(base: str, inputs: dict) -> str:
     return h.hexdigest()
 
 
+def _path_args(value: Any) -> list[str]:
+    """The existing paths among the arguments."""
+    if isinstance(value, os.PathLike):
+        value = os.fspath(value)
+    if isinstance(value, str):
+        return [value] if os.path.exists(value) else []
+    if isinstance(value, (list, tuple, set, frozenset)):
+        return [p for v in value for p in _path_args(v)]
+    if isinstance(value, dict):
+        return [p for v in value.values() for p in _path_args(v)]
+    return []
+
+
 def _paths(k: str) -> tuple[Path, Path]:
     root = cache_dir() / "entries"
     return root / f"{k}.pickle", root / f"{k}.lock"
@@ -606,13 +644,17 @@ def cached(fn: Callable[..., T], *args: Any, **kwargs: Any) -> T:
 
     base = base_key(fn, args, kwargs)
     inputs = _read_index(base)
-    path, lock = _paths(full_key(base, inputs))
+    path, _ = _paths(full_key(base, inputs))
+    _, lock = _paths(base)
     hit, value = _try_load(path)
     if hit:
         _note_inputs(inputs)
         return value
     path.parent.mkdir(parents=True, exist_ok=True)
+    # One lock per call, not per key: the key may grow by the inputs the build opens.
     with FileLock(str(lock)):
+        inputs = _read_index(base)
+        path, _ = _paths(full_key(base, inputs))
         hit, value = _try_load(path)
         if hit:
             _note_inputs(inputs)
@@ -620,6 +662,7 @@ def cached(fn: Callable[..., T], *args: Any, **kwargs: Any) -> T:
         _install_hook()
         outer = getattr(_recording, "paths", None)
         _recording.paths = set()
+        started_ns = time.time_ns() - _CLOCK_SLACK_NS
         try:
             value = fn(*args, **kwargs)
             opened = _recording.paths
@@ -630,6 +673,13 @@ def cached(fn: Callable[..., T], *args: Any, **kwargs: Any) -> T:
         sources, files = _outside_inputs(opened)
         sources |= _path_source_dirs([list(args), kwargs])
         seen = {"sources": sorted(sources), "files": sorted(files)}
+        # An input written while the build ran (a source re-vendored from another
+        # worktree) may or may not be in its output: store nothing rather than file that
+        # output under the new digests.
+        roots = [str(SOURCES / name) for name in seen["sources"]] + seen["files"] \
+            + _path_args([list(args), kwargs]) + _data_files()
+        if _changed_since(started_ns, roots):
+            return value
         if seen != inputs:
             _atomic_write(_index_path(base), json.dumps(seen).encode())
             path, _ = _paths(full_key(base, seen))
@@ -641,11 +691,8 @@ def cached(fn: Callable[..., T], *args: Any, **kwargs: Any) -> T:
 
 def reset_memos() -> None:
     """Forget the digests computed in this process (tests that change files call it)."""
-    global _data_memo
     _closure_memo.clear()
-    _tree_memo.clear()
     _roots_memo.clear()
-    _data_memo = None
 
 
 def _prune() -> None:

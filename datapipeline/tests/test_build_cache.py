@@ -4,6 +4,7 @@ import importlib
 import os
 import sys
 import textwrap
+import time
 
 import pytest
 
@@ -36,6 +37,8 @@ def world(tmp_path, monkeypatch):
         (root / "sources" / name / "a.txt").write_text(f"{name} text")
     monkeypatch.setattr(build_cache, "DATAPIPELINE", root)
     monkeypatch.setattr(build_cache, "SOURCES", root / "sources")
+    # The world's files were written a moment ago; real sources are older than a build.
+    monkeypatch.setattr(build_cache, "_CLOCK_SLACK_NS", 0)
     monkeypatch.setenv(build_cache.DIR_ENV, str(tmp_path / "cache"))
     monkeypatch.delenv(build_cache.DISABLE_ENV, raising=False)
     monkeypatch.syspath_prepend(str(root))
@@ -195,3 +198,30 @@ def test_a_source_argument_is_named_by_its_place_in_sources(world, tmp_path, mon
     (elsewhere / "sources").symlink_to(world / "sources")
     monkeypatch.setattr(build_cache, "SOURCES", elsewhere / "sources")
     assert _key(adapter.build_documents, str(elsewhere / "sources" / "beta")) == here
+
+
+def test_a_source_changed_in_the_same_process_rebuilds(world):
+    adapter = _adapter()
+    build_cache.cached(adapter.build_documents)
+    (world / "sources" / "alpha" / "a.txt").write_text("alpha changed")
+    assert build_cache.cached(adapter.build_documents) == ["ALPHA CHANGED"]
+    assert adapter.CALLS == ["alpha", "alpha"]
+
+
+def test_a_source_written_during_the_build_is_not_stored(world, monkeypatch):
+    """The output may predate the write, so filing it under the new digest would be
+    stale; nothing is stored and the next call builds again."""
+    adapter = _adapter()
+    original = adapter.build_documents
+
+    def build_while_revendoring():
+        out = original()
+        time.sleep(0.05)   # past the file clock's granularity
+        (world / "sources" / "alpha" / "a.txt").write_text("alpha re-vendored")
+        return out
+
+    build_while_revendoring.__qualname__ = "build_documents"
+    build_while_revendoring.__module__ = adapter.__name__
+    assert build_cache.cached(build_while_revendoring) == ["ALPHA TEXT"]
+    assert not list((build_cache.cache_dir() / "entries").glob("*.pickle"))
+    assert build_cache.cached(adapter.build_documents) == ["ALPHA RE-VENDORED"]
