@@ -868,5 +868,23 @@
   "find": "therefore does tho Only-Begotten",
   "replace": "therefore does the Only-Begotten",
   "why": "p. 613 prints 'the'; the transcription had 'tho' (OCR 'the')"
+ },
+ {
+  "passage": "0300",
+  "find": "Divine Scriptures. 7 Jesus saith",
+  "replace": "Divine Scriptures.\n\n7 Jesus saith",
+  "why": "pp. 236, 237: the page sets the verse apart under its number, as every verse at a section's head; the transcription ran it into the paragraph before (found by the health check's note-caller rule)"
+ },
+ {
+  "passage": "0507",
+  "find": "live to God. 51 I am the Living",
+  "replace": "live to God.\n\n51 I am the Living",
+  "why": "pp. 407, 408: the page sets the verse apart under its number, as every verse at a section's head; the transcription ran it into the paragraph before (found by the health check's note-caller rule)"
+ },
+ {
+  "passage": "0540",
+  "find": "Life-giving. 63 It is the Spirit",
+  "replace": "Life-giving.\n\n63 It is the Spirit",
+  "why": "pp. 435: the page sets the verse apart under its number, as every verse at a section's head; the transcription ran it into the paragraph before (found by the health check's note-caller rule)"
  }
 ]

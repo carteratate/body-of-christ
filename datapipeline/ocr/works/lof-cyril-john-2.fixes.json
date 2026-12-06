@@ -442,5 +442,11 @@
   "find": "Gross",
   "replace": "Cross",
   "why": "p. 623 prints 'Cross'; the transcription had 'Gross' (OCR 'Cross')"
+ },
+ {
+  "passage": "0177",
+  "find": "of the Father. 30 Jesus answered",
+  "replace": "of the Father.\n\n30 Jesus answered",
+  "why": "pp. 154, 155: the page sets the verse apart under its number, as every verse at a section's head; the transcription ran it into the paragraph before (found by the health check's note-caller rule)"
  }
 ]
