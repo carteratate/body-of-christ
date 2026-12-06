@@ -570,6 +570,7 @@ When Carter answers an entry, the implementer adds a line under it, `Answered <Y
   Answered 2026-12-04: keep all 8 (Decision log "Quotations in the first papal sweep (papal coverage plan, phase 1)").
 
 - **5.6b** [Phase 5, before the Belloc PR's publish]. Found by that PR (6 Dec 2026). Rule E's check flags one run in *Europe and the Faith*, Chapter IV: "Teutonic, non-Roman, therefore non-Catholic", which is English; the check reads the "non" of the two hyphenated words as Latin. Approve it (as an English run the check misreads), or leave it failing? Recommended answer: approve it. Until you answer, the release report fails on it.
+  Answered 2026-12-06: approve it (`checks/language_approved.json`).
 
 ---
 
