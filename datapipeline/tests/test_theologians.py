@@ -1709,7 +1709,7 @@ def test_tauler_is_only_the_1498_sermons_and_the_instructions():
 # --------------------------------------------------------------------------- Belloc's History
 
 
-def test_catholic_church_and_history_is_the_prefaces_and_four_chapters():
+def test_catholic_church_and_history_is_the_editors_preface_and_four_chapters():
     doc = _built()["The Catholic Church and History"]
     assert _labels(doc) == ["Editor’s Preface", "I", "II", "III", "IV"]
     assert (doc.year, doc.translation) == (1926, None)
