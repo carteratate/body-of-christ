@@ -1495,10 +1495,10 @@ def _turks_chapters(root):
 
 
 # The Abiding Presence of the Holy Ghost in the Soul (Newman Bookshop; imprimatur 21 March
-# 1918): Bede Jarrett's preface and his thirty short chapters, each under its own heading
+# 1918): Bede Jarrett's preface and his twenty-six short chapters, each under its own heading
 # in capitals, level 1. Left out (`TEXT_APPARATUS`): the title page, the nihil obstats and
 # imprimatur, the contents, and Leo XIII's encyclical on the Holy Spirit with its note,
-# which the book prints first and the corpus holds from vatican.va. The preface's
+# which the book prints first and the corpus holds from vatican.va (excerpt-only there). The preface's
 # signature, place and date are text.
 
 
