@@ -68,11 +68,6 @@
      "collection": "church-fathers"
     },
     {
-     "document_id": "ef195a1c-a778-5146-a0fa-df7451434beb",
-     "title": "Against Jovinianus",
-     "collection": "church-fathers"
-    },
-    {
      "document_id": "d5938437-edde-503d-8c58-95b74bd276f3",
      "title": "Against Lying",
      "collection": "church-fathers"
@@ -80,16 +75,6 @@
     {
      "document_id": "9e3702c4-edb7-5504-adf8-75b23bb78da4",
      "title": "Against the Heathen",
-     "collection": "church-fathers"
-    },
-    {
-     "document_id": "023945a1-dc00-5cca-9f25-a8ec451879c9",
-     "title": "Against the Pelagians",
-     "collection": "church-fathers"
-    },
-    {
-     "document_id": "6e345eca-582c-5396-a6fe-ebb11d37ec65",
-     "title": "Against Vigilantius",
      "collection": "church-fathers"
     },
     {
@@ -488,11 +473,6 @@
      "collection": "church-fathers"
     },
     {
-     "document_id": "67419dcd-4d23-5926-afc7-9ea86782c0da",
-     "title": "Letters",
-     "collection": "church-fathers"
-    },
-    {
      "document_id": "75cc7965-7501-595d-af44-9997bb7498be",
      "title": "Letters",
      "collection": "church-fathers"
@@ -693,11 +673,6 @@
      "collection": "church-fathers"
     },
     {
-     "document_id": "c99c4af0-0781-532c-8b5d-0ab6058e7059",
-     "title": "Prefaces",
-     "collection": "church-fathers"
-    },
-    {
      "document_id": "e7750a2a-ddc8-53f5-9a88-c34ba73acd90",
      "title": "Register of Letters, Books I to VIII",
      "collection": "church-fathers"
@@ -770,11 +745,6 @@
     {
      "document_id": "7f04ae49-2ffe-5cdf-acd9-2b7e8576b441",
      "title": "The Confessions of Saint Augustine",
-     "collection": "church-fathers"
-    },
-    {
-     "document_id": "d2c1711d-fdbc-584f-ab8b-0d9974d22940",
-     "title": "The Dialogue Against the Luciferians",
      "collection": "church-fathers"
     },
     {
@@ -853,21 +823,6 @@
      "collection": "church-fathers"
     },
     {
-     "document_id": "c93e5b84-c68c-523a-9ba0-0c440a287b41",
-     "title": "The Life of Malchus, the Captive Monk",
-     "collection": "church-fathers"
-    },
-    {
-     "document_id": "13d7bbfa-fa16-581b-9840-a8e3efafe489",
-     "title": "The Life of Paulus the First Hermit",
-     "collection": "church-fathers"
-    },
-    {
-     "document_id": "90dc45cf-eb6a-5e03-991e-c3de2cf69ad6",
-     "title": "The Life of S. Hilarion",
-     "collection": "church-fathers"
-    },
-    {
      "document_id": "841b4e0a-225f-5090-a4c0-36d8bf1a2f63",
      "title": "The Martyrdom of Ignatius",
      "collection": "church-fathers"
@@ -890,11 +845,6 @@
     {
      "document_id": "9e93f3ef-cd33-598f-9aac-f2a5886d3e21",
      "title": "The Octavius of Minucius Felix",
-     "collection": "church-fathers"
-    },
-    {
-     "document_id": "3da5f47e-ca27-59f6-bc51-769bd062d219",
-     "title": "The Perpetual Virginity of Blessed Mary",
      "collection": "church-fathers"
     },
     {
@@ -978,11 +928,6 @@
      "collection": "church-fathers"
     },
     {
-     "document_id": "505ff063-11d5-5128-a580-f4b32b483ebf",
-     "title": "To Pammachius Against John of Jerusalem",
-     "collection": "church-fathers"
-    },
-    {
      "document_id": "e036fcbf-a2ef-55cc-81d2-9774cce3e07c",
      "title": "Treatise Concerning the Christian Priesthood",
      "collection": "church-fathers"
@@ -1043,6 +988,11 @@
      "collection": "councils"
     },
     {
+     "document_id": "503351b0-1367-51e9-b67d-b0f0a9b7f5e7",
+     "title": "A Little Book of Eternal Wisdom",
+     "collection": "medieval"
+    },
+    {
      "document_id": "3a0c58c7-d375-5706-a05f-77651d90df5a",
      "title": "Catena Aurea: Gospel of Mark",
      "collection": "medieval"
@@ -1068,8 +1018,18 @@
      "collection": "medieval"
     },
     {
+     "document_id": "d2f86b15-63a7-51e5-b1ae-46e1b416f97e",
+     "title": "In Behalf of the Fool",
+     "collection": "medieval"
+    },
+    {
      "document_id": "0715be7b-c108-55c0-bad8-d989fb8cdd16",
      "title": "Introduction to the Devout Life",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "7358e7bf-9c55-5f34-8eca-73fa7b65c095",
+     "title": "Life and Doctrine of Saint Catherine of Genoa",
      "collection": "medieval"
     },
     {
@@ -1113,13 +1073,28 @@
      "collection": "medieval"
     },
     {
+     "document_id": "30230f88-3bb2-57b9-852a-626c5f9da4a5",
+     "title": "The Devotions of Saint Anselm",
+     "collection": "medieval"
+    },
+    {
      "document_id": "c4fc1ed4-6b5f-58c0-9f28-65666c45084e",
      "title": "The Everlasting Man",
      "collection": "medieval"
     },
     {
+     "document_id": "269594b9-b927-5d51-ae74-2d7e27f835c0",
+     "title": "The Inner Way",
+     "collection": "medieval"
+    },
+    {
      "document_id": "4451945f-fec4-5ab0-8d9e-5da62287ed24",
      "title": "The Interior Castle",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "0a111134-2ea8-5605-b8fd-d5e2aa6e4773",
+     "title": "The Life of Blessed Henry Suso by Himself",
      "collection": "medieval"
     },
     {
@@ -1190,6 +1165,11 @@
      "collection": "medieval"
     },
     {
+     "document_id": "5c1570db-b85e-57de-8e9d-27ecf862994a",
+     "title": "Lectures on the History of the Turks in Their Relation to Europe",
+     "collection": "medieval"
+    },
+    {
      "document_id": "182b14db-4789-52ba-8e1b-0ed0659ee095",
      "title": "Letters of Catherine Benincasa",
      "collection": "medieval"
@@ -1207,6 +1187,11 @@
     {
      "document_id": "aa025880-d498-584b-9a94-3dcc53266306",
      "title": "The Catholic Church and Conversion",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "840e4eb1-2f80-57f1-ad88-c95870dbfbc7",
+     "title": "The Dream of Gerontius",
      "collection": "medieval"
     },
     {
@@ -1238,7 +1223,7 @@
     {
      "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
      "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
-     "documents": 145
+     "documents": 180
     }
    ],
    "documents": [
@@ -2083,8 +2068,18 @@
      "collection": "roman-curia"
     },
     {
+     "document_id": "257ef63d-b737-5770-bd2f-4a26fd9c40c1",
+     "title": "Article of Commentary on the Responsum ad Dubium on Blessings",
+     "collection": "roman-curia"
+    },
+    {
      "document_id": "3e0ac1eb-e461-5ac5-afe7-a3f1027c7759",
      "title": "Christian Faith and Demonology",
+     "collection": "roman-curia"
+    },
+    {
+     "document_id": "beee7aea-2bd5-5819-bef1-df81086ce411",
+     "title": "Circular Letter on Low-Gluten Altar Breads and Mustum",
      "collection": "roman-curia"
     },
     {
@@ -2093,8 +2088,23 @@
      "collection": "roman-curia"
     },
     {
+     "document_id": "b431f093-2f96-5ca0-bdac-e28978bf2cda",
+     "title": "Commentary on the Responses on Artificial Nutrition and Hydration",
+     "collection": "roman-curia"
+    },
+    {
+     "document_id": "e6856549-e233-5e88-a3e5-3e4ab0d3c35d",
+     "title": "Commentary on the Responses Regarding Certain Aspects of the Doctrine on the Church",
+     "collection": "roman-curia"
+    },
+    {
      "document_id": "973f2e2b-9a39-568f-aae8-53d52911e694",
      "title": "Communionis Notio",
+     "collection": "roman-curia"
+    },
+    {
+     "document_id": "92bbeb91-9e2b-57ec-8217-f003e79c3b19",
+     "title": "Concerning the Reply on the Teaching Contained in Ordinatio Sacerdotalis",
      "collection": "roman-curia"
     },
     {
@@ -2108,8 +2118,18 @@
      "collection": "roman-curia"
     },
     {
+     "document_id": "646bc39a-691e-5f98-9d3b-5e794d49ab3b",
+     "title": "Cum de Fragmentis",
+     "collection": "roman-curia"
+    },
+    {
      "document_id": "25022924-8d22-540f-9ffa-f8b190f929b4",
      "title": "Cum Oecumenicum Concilium",
+     "collection": "roman-curia"
+    },
+    {
+     "document_id": "afce6591-76a6-5b78-83e0-93e9fdf3505c",
+     "title": "Decisions on the Translation of Carnis Resurrectionem in the Apostles' Creed",
      "collection": "roman-curia"
     },
     {
@@ -2120,6 +2140,31 @@
     {
      "document_id": "bbbb892d-933f-5333-bd74-f5861d932b31",
      "title": "Declaration on Procured Abortion",
+     "collection": "roman-curia"
+    },
+    {
+     "document_id": "edf56236-54d3-5161-9cf3-786e0708ea39",
+     "title": "Declaration on the Approval of Translations of the Sacramental Formulas",
+     "collection": "roman-curia"
+    },
+    {
+     "document_id": "7e3f48f5-f29e-53d8-9479-a6a3d87fb7c6",
+     "title": "Declaration on the Status of Catholics Becoming Freemasons",
+     "collection": "roman-curia"
+    },
+    {
+     "document_id": "fa244261-c98c-5a6c-bdd7-af9b9443a4dd",
+     "title": "Decree on Canons 1399 and 2318 No Longer in Force",
+     "collection": "roman-curia"
+    },
+    {
+     "document_id": "7cf441ac-01fb-5c09-9d6c-66238deaf0d2",
+     "title": "Decree on Cases in Which Impotence Renders Marriage Null",
+     "collection": "roman-curia"
+    },
+    {
+     "document_id": "7fa592f9-b941-5a62-9a29-e20bf0e86ccc",
+     "title": "Decree on the Public Celebration of Mass for Other Christians Who Have Died",
      "collection": "roman-curia"
     },
     {
@@ -2188,6 +2233,16 @@
      "collection": "roman-curia"
     },
     {
+     "document_id": "9fac0d34-03e5-5123-a977-cdfdcc72228f",
+     "title": "Instruction on Prayers for Healing",
+     "collection": "roman-curia"
+    },
+    {
+     "document_id": "4196b091-97f5-5615-bd23-77f45b380956",
+     "title": "Instruction on Social Communication and the Doctrine of the Faith",
+     "collection": "roman-curia"
+    },
+    {
      "document_id": "b72bdc2f-d454-555e-ae4d-a582c13cfbce",
      "title": "Inter Insigniores",
      "collection": "roman-curia"
@@ -2203,13 +2258,43 @@
      "collection": "roman-curia"
     },
     {
+     "document_id": "4c42ca30-55fd-52fd-8adf-c4c8543cc408",
+     "title": "Letter on Eucharistic Communion for Single Mothers",
+     "collection": "roman-curia"
+    },
+    {
      "document_id": "765291c6-f795-55cc-a93a-7bd884e60fce",
      "title": "Letter on the Collaboration of Men and Women in the Church and in the World",
      "collection": "roman-curia"
     },
     {
+     "document_id": "64a94a93-dd52-5597-8def-49185d479bee",
+     "title": "Letter on the Cremation of Amputated Members and Foetuses",
+     "collection": "roman-curia"
+    },
+    {
+     "document_id": "fe735e20-e4da-586b-9ace-53e1842ef3c3",
+     "title": "Letter on the Indissolubility of Marriage",
+     "collection": "roman-curia"
+    },
+    {
+     "document_id": "2a30815b-7bcc-5b2b-85a4-72ebb06e3de8",
+     "title": "Letter to Bishop Alan Clark on the Final Report of ARCIC",
+     "collection": "roman-curia"
+    },
+    {
+     "document_id": "2a97a3fd-c01e-5a28-9eb3-9ade5219ba3b",
+     "title": "Letter to Ordinaries on the Norms for Exorcism",
+     "collection": "roman-curia"
+    },
+    {
      "document_id": "87b13931-d763-5a44-b161-8923968522dc",
      "title": "Letter to the Bishops on the Revision of Catechism 2267 on the Death Penalty",
+     "collection": "roman-curia"
+    },
+    {
+     "document_id": "20830564-4185-5a4d-9873-031cba6ee9fa",
+     "title": "Letter to the Brothers of Charity on Patients in Psychiatric Hospitals",
      "collection": "roman-curia"
     },
     {
@@ -2243,8 +2328,18 @@
      "collection": "roman-curia"
     },
     {
+     "document_id": "44499e66-e6dc-5de7-808f-91a3f5a0c0c1",
+     "title": "Note on the Banalization of Sexuality",
+     "collection": "roman-curia"
+    },
+    {
      "document_id": "56fcefc0-8a4b-551f-995e-e61c19c9cfe3",
      "title": "Note on the Expression Sister Churches",
+     "collection": "roman-curia"
+    },
+    {
+     "document_id": "b35a0e55-bf40-56a0-8b41-0d1e0aa8c1f1",
+     "title": "Note on the Force of the Doctrinal Decrees Concerning the Thought and Work of Fr Antonio Rosmini Serbati",
      "collection": "roman-curia"
     },
     {
@@ -2255,6 +2350,36 @@
     {
      "document_id": "85e93108-7ec7-59ae-a98a-58d6062c0699",
      "title": "Note on the Morality of Using Some Anti-Covid-19 Vaccines",
+     "collection": "roman-curia"
+    },
+    {
+     "document_id": "c69c3967-4848-56f2-b3da-5ef2e0f6390d",
+     "title": "Note with Pastoral Recommendations for the Year of Faith",
+     "collection": "roman-curia"
+    },
+    {
+     "document_id": "3f63e9fa-911f-5615-b886-a07513b7824b",
+     "title": "Notification on the Abolition of the Index of Books",
+     "collection": "roman-curia"
+    },
+    {
+     "document_id": "c5edf2ae-4d2d-57d4-9723-16375db1d53d",
+     "title": "Notification on the Validity of Baptism Conferred by the Christian Community",
+     "collection": "roman-curia"
+    },
+    {
+     "document_id": "9ded2f3d-29b3-5cc5-834d-f472d992a8db",
+     "title": "Notification on the Validity of Baptism Conferred in The New Church",
+     "collection": "roman-curia"
+    },
+    {
+     "document_id": "f4081cf1-ebc2-53c2-981a-3c8630763c46",
+     "title": "Observations on Salvation and the Church of ARCIC II",
+     "collection": "roman-curia"
+    },
+    {
+     "document_id": "432dbd04-8a2f-5e8f-af57-2b1487572c40",
+     "title": "Observations on the Final Report of ARCIC",
      "collection": "roman-curia"
     },
     {
@@ -2283,6 +2408,11 @@
      "collection": "roman-curia"
     },
     {
+     "document_id": "bac90f4e-5005-52c0-977a-f7bc8e7c5a40",
+     "title": "Profession of Faith and Oath of Fidelity",
+     "collection": "roman-curia"
+    },
+    {
      "document_id": "5d0fa10c-f6c1-5e8d-9c27-b3c1e16568f5",
      "title": "Recentiores Episcoporum Synodi",
      "collection": "roman-curia"
@@ -2290,6 +2420,11 @@
     {
      "document_id": "517aabdf-6c5b-5025-bc9b-7a0f17760e8a",
      "title": "Redemptionis Sacramentum",
+     "collection": "roman-curia"
+    },
+    {
+     "document_id": "5e411f45-a8b3-5283-8c57-974302ca846c",
+     "title": "Response on General Absolution",
      "collection": "roman-curia"
     },
     {
@@ -2320,6 +2455,16 @@
     {
      "document_id": "29338e12-2ee7-54b7-9246-f4c854f2b76b",
      "title": "Responses on Artificial Nutrition and Hydration",
+     "collection": "roman-curia"
+    },
+    {
+     "document_id": "c38b46ed-f05a-5ac0-aee9-21001d775f8d",
+     "title": "Responses on Communion by Intinction and under the Species of Wine Alone",
+     "collection": "roman-curia"
+    },
+    {
+     "document_id": "a5cf8534-cc73-53da-91a3-bb60c67c8148",
+     "title": "Responses on Sterilization in Catholic Hospitals",
      "collection": "roman-curia"
     },
     {
@@ -2358,8 +2503,18 @@
      "collection": "roman-curia"
     },
     {
+     "document_id": "c9053d4d-960c-5c34-90a6-2e83fe87994d",
+     "title": "Sacramentum Paenitentiae",
+     "collection": "roman-curia"
+    },
+    {
      "document_id": "5a957aa6-ebe3-5b2d-82d1-71559d78cd6a",
      "title": "Samaritanus Bonus",
+     "collection": "roman-curia"
+    },
+    {
+     "document_id": "a9f7ff2c-074a-5e11-af27-51a434790258",
+     "title": "The Moral Norm of Humanae Vitae and Pastoral Duty",
      "collection": "roman-curia"
     },
     {
@@ -2370,6 +2525,11 @@
     {
      "document_id": "bba02fd5-2f90-5313-ad42-39d40d7206b3",
      "title": "Una Caro",
+     "collection": "roman-curia"
+    },
+    {
+     "document_id": "cc051d1b-45fa-587b-bcc5-26453a3085fd",
+     "title": "Venite ad Me",
      "collection": "roman-curia"
     }
    ]
@@ -3060,6 +3220,11 @@
      "collection": "medieval"
     },
     {
+     "document_id": "15daac31-bdd7-5334-969d-7149056fb298",
+     "title": "The Book of the Foundations",
+     "collection": "medieval"
+    },
+    {
      "document_id": "95042201-7136-5695-ad1a-37280881f406",
      "title": "The Dark Night of the Soul",
      "collection": "medieval"
@@ -3067,6 +3232,11 @@
     {
      "document_id": "f0cced6d-3ece-5bc8-8fcd-6a4a5993fe38",
      "title": "The Living Flame of Love",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "8db69602-113f-5552-a9f3-30d115592fea",
+     "title": "The Way of Perfection",
      "collection": "medieval"
     },
     {

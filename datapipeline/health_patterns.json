@@ -214,6 +214,8 @@
    "c804d079-57e3-5cbc-88a0-87d11127ab89",
    "1e8b5295-89c3-5522-977d-2d695f799c35",
    "e021db8b-91c1-5606-b4c5-b86d0041da30",
+   "30230f88-3bb2-57b9-852a-626c5f9da4a5",
+   "d2f86b15-63a7-51e5-b1ae-46e1b416f97e",
    "6412f343-1a26-5f12-8032-378571c66abf",
    "182b14db-4789-52ba-8e1b-0ed0659ee095",
    "e0568c8b-d39f-5f43-9116-03ed1db98c03",
@@ -251,7 +253,13 @@
    "809380be-7582-5e71-ba25-b24cd44b7502",
    "9891623c-0031-5979-940a-131a14900411",
    "38362062-c45e-5626-95ab-912c4a32ef7d",
-   "3ca837b4-875b-5298-bbb7-80cae21d530e"
+   "3ca837b4-875b-5298-bbb7-80cae21d530e",
+   "503351b0-1367-51e9-b67d-b0f0a9b7f5e7",
+   "0a111134-2ea8-5605-b8fd-d5e2aa6e4773",
+   "5c1570db-b85e-57de-8e9d-27ecf862994a",
+   "840e4eb1-2f80-57f1-ad88-c95870dbfbc7",
+   "7358e7bf-9c55-5f34-8eca-73fa7b65c095",
+   "269594b9-b927-5d51-ae74-2d7e27f835c0"
   ],
   "authors": {
    "councils": [
@@ -541,6 +549,16 @@
      "reason": "a numbered section of the homily opening with a question, not a heading"
     }
    ],
+   "840e4eb1-2f80-57f1-ad88-c95870dbfbc7": [
+    {
+     "text": "I go before my Judge. Ah! …",
+     "reason": "a line of verse the Soul speaks alone (§ 6), not a heading"
+    },
+    {
+     "text": "8. Come back, O Lord! how long: and be entreated for Thy servants.",
+     "reason": "a numbered verse of the Psalm the Angels sing (§ 7), not a heading"
+    }
+   ],
    "73acfdb3-989b-5a1d-bf3a-4e0201c63e98": [
     {
      "text": "3. Ver. 7. “For who maketh thee to differ? For what hast thou which thou didst not receive?”",
@@ -599,6 +617,12 @@
     {
      "text": "2. Ver. 19. “Again, think ye that we are excusing ourselves unto you?”",
      "reason": "a numbered section of the homily opening with a quotation of the verse it expounds or a question, not a heading"
+    }
+   ],
+   "c5edf2ae-4d2d-57d4-9723-16375db1d53d": [
+    {
+     "text": "Rome, March 9, 1991",
+     "reason": "the dating line closing the notification (5.3a, Dec 2026), not a heading"
     }
    ],
    "1d846573-7a08-5aef-973b-cd4ad32849e4": [

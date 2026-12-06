@@ -2168,6 +2168,62 @@
  },
  {
   "collection": "medieval",
+  "file": "../theologians/catherine_g-life.xml",
+  "div": "ii",
+  "title": "Title Page",
+  "item": "5.6b"
+ },
+ {
+  "collection": "medieval",
+  "file": "../theologians/catherine_g-life.xml",
+  "div": "iii",
+  "title": "Introduction",
+  "item": "5.6b"
+ },
+ {
+  "collection": "medieval",
+  "file": "../theologians/suso-susolife.xml",
+  "div": "ii.i",
+  "title": "Translator’s Preface.",
+  "item": "5.6b"
+ },
+ {
+  "collection": "medieval",
+  "file": "../theologians/suso-susolife.xml",
+  "div": "ii.ii",
+  "title": "Contents.",
+  "item": "5.6b"
+ },
+ {
+  "collection": "medieval",
+  "file": "../theologians/suso-wisdom.xml",
+  "div": "i",
+  "title": "Title",
+  "item": "5.6b"
+ },
+ {
+  "collection": "medieval",
+  "file": "../theologians/suso-wisdom.xml",
+  "div": "ii.i",
+  "title": "Foreword",
+  "item": "5.6b"
+ },
+ {
+  "collection": "medieval",
+  "file": "../theologians/suso-wisdom.xml",
+  "div": "ii.iii",
+  "title": "Translator's Note",
+  "item": "5.6b"
+ },
+ {
+  "collection": "medieval",
+  "file": "../theologians/anselm-devotions.xml",
+  "div": "iii.viii.i",
+  "title": "Introductory Note.",
+  "item": "5.6b"
+ },
+ {
+  "collection": "medieval",
   "file": "../theologians/bernard-letters.xml",
   "div": "ii",
   "title": "To the Reader",

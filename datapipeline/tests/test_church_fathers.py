@@ -7,6 +7,7 @@ import pytest
 import registry
 from checks import source_text
 from ingest import church_fathers as cf
+from ingest import theologians
 from ingest import stromata_chadwick
 from ingest.common import _block_text, _display_terminal_char, iter_chapters
 from ingest.church_fathers import build_documents, build_all
@@ -490,7 +491,11 @@ def test_volume_scope_matches_the_adapter():
     files = set(cf.VOLUME_WORKS) | set(cf.NPNF_WORKS)
     assert source_text.VOLUME_SCOPE == {
         f: (*cf.VOLUME_WORKS.get(f, ()), *(w.div for w in cf.NPNF_WORKS.get(f, ())))
-        for f in files} | {f: (div,) for f, div in cf.REPLACING_WORKS}
+        for f in files} | {f: (div,) for f, div in cf.REPLACING_WORKS} | {
+        # 5.6b: Webb's Devotions are read only where the adapter reads them.
+        "../theologians/anselm-devotions.xml": theologians.DEVOTIONS_SCOPE,
+        # 5.6b: Tauler's 1498 sermons are read only where the adapter reads them.
+        "../theologians/tauler-inner_way.xml": theologians.TAULER_SCOPE}
 
 
 def test_npnf204_coverage_reads_only_its_works():

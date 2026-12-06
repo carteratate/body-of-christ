@@ -64,60 +64,6 @@
  },
  {
   "collection": "church-fathers",
-  "document_id": "3da5f47e-ca27-59f6-bc51-769bd062d219",
-  "title": "The Perpetual Virginity of Blessed Mary",
-  "first_anchor": "vi.v/ch-p15",
-  "last_anchor": "vi.v/ch-p15",
-  "label": "Helvidius's argument, which Jerome refutes",
-  "basis": "Helvidius's argument against Mary's perpetual virginity, which Jerome quotes in order to refute it."
- },
- {
-  "collection": "church-fathers",
-  "document_id": "3da5f47e-ca27-59f6-bc51-769bd062d219",
-  "title": "The Perpetual Virginity of Blessed Mary",
-  "first_anchor": "vi.v/ch-p48",
-  "last_anchor": "vi.v/ch-p48",
-  "label": "Helvidius's argument, which Jerome refutes",
-  "basis": "Helvidius's argument against Mary's perpetual virginity, which Jerome quotes in order to refute it."
- },
- {
-  "collection": "church-fathers",
-  "document_id": "3da5f47e-ca27-59f6-bc51-769bd062d219",
-  "title": "The Perpetual Virginity of Blessed Mary",
-  "first_anchor": "vi.v/ch-p61",
-  "last_anchor": "vi.v/ch-p61",
-  "label": "Helvidius's argument, which Jerome refutes",
-  "basis": "Helvidius's argument against Mary's perpetual virginity, which Jerome quotes in order to refute it."
- },
- {
-  "collection": "church-fathers",
-  "document_id": "3da5f47e-ca27-59f6-bc51-769bd062d219",
-  "title": "The Perpetual Virginity of Blessed Mary",
-  "first_anchor": "vi.v/ch-p73",
-  "last_anchor": "vi.v/ch-p73",
-  "label": "Helvidius's argument, which Jerome refutes",
-  "basis": "Helvidius's argument against Mary's perpetual virginity, which Jerome quotes in order to refute it."
- },
- {
-  "collection": "church-fathers",
-  "document_id": "505ff063-11d5-5128-a580-f4b32b483ebf",
-  "title": "To Pammachius Against John of Jerusalem",
-  "first_anchor": "vi.viii/ch-p89",
-  "last_anchor": "vi.viii/ch-p89/from-vi.viii-p89-2",
-  "label": "Origen's teaching, which Jerome condemns",
-  "basis": "Origen's teaching, condemned by name at the Second Council of Constantinople (553), which Jerome quotes in order to condemn it."
- },
- {
-  "collection": "church-fathers",
-  "document_id": "67419dcd-4d23-5926-afc7-9ea86782c0da",
-  "title": "Letters",
-  "first_anchor": "v.CXXIV/q-p8",
-  "last_anchor": "v.CXXIV/q-p8/from-v.CXXIV-p57",
-  "label": "Origen's teaching, which Jerome condemns",
-  "basis": "Origen's teaching, condemned by name at the Second Council of Constantinople (553), which Jerome quotes in order to condemn it."
- },
- {
-  "collection": "church-fathers",
   "document_id": "74d752e6-92eb-5fa0-a504-a84e227a79b2",
   "title": "On the Councils of Ariminum and Seleucia",
   "first_anchor": "xxii.ii.i/part-p38",
@@ -268,78 +214,6 @@
   "last_anchor": "xxv.ii.ii/part-p51",
   "label": "The Anomoean exposition of Patricius and Aetius, which the chronicle condemns",
   "basis": "An Anomoean exposition that the Son is made from nothing, which the chronicle quotes after condemning its teaching."
- },
- {
-  "collection": "church-fathers",
-  "document_id": "ef195a1c-a778-5146-a0fa-df7451434beb",
-  "title": "Against Jovinianus",
-  "first_anchor": "vi.vi.I/ch-p24",
-  "last_anchor": "vi.vi.I/ch-p24",
-  "label": "Jovinian's teaching, which Jerome refutes",
-  "basis": "Jovinian's own words, condemned by Pope Siricius (390), which Jerome quotes in order to refute them; the work answers them in what follows."
- },
- {
-  "collection": "church-fathers",
-  "document_id": "ef195a1c-a778-5146-a0fa-df7451434beb",
-  "title": "Against Jovinianus",
-  "first_anchor": "vi.vi.I/ch-p25/q-p32",
-  "last_anchor": "vi.vi.I/ch-p25/q-p32",
-  "label": "Jovinian's teaching, which Jerome refutes",
-  "basis": "Jovinian's own words, condemned by Pope Siricius (390), which Jerome quotes in order to refute them; the work answers them in what follows."
- },
- {
-  "collection": "church-fathers",
-  "document_id": "ef195a1c-a778-5146-a0fa-df7451434beb",
-  "title": "Against Jovinianus",
-  "first_anchor": "vi.vi.I/ch-p43",
-  "last_anchor": "vi.vi.I/ch-p43/from-vi.vi.I-p43-2",
-  "label": "Jovinian's teaching, which Jerome refutes",
-  "basis": "Jovinian's own words, condemned by Pope Siricius (390), which Jerome quotes in order to refute them; the work answers them in what follows."
- },
- {
-  "collection": "church-fathers",
-  "document_id": "ef195a1c-a778-5146-a0fa-df7451434beb",
-  "title": "Against Jovinianus",
-  "first_anchor": "vi.vi.II/ch-p7",
-  "last_anchor": "vi.vi.II/ch-p7",
-  "label": "Jovinian's teaching, which Jerome refutes",
-  "basis": "Jovinian's own words, condemned by Pope Siricius (390), which Jerome quotes in order to refute them; the work answers them in what follows."
- },
- {
-  "collection": "church-fathers",
-  "document_id": "ef195a1c-a778-5146-a0fa-df7451434beb",
-  "title": "Against Jovinianus",
-  "first_anchor": "vi.vi.II/ch-p77",
-  "last_anchor": "vi.vi.II/ch-p77",
-  "label": "Jovinian's teaching, which Jerome refutes",
-  "basis": "Jovinian's own words, condemned by Pope Siricius (390), which Jerome quotes in order to refute them; the work answers them in what follows."
- },
- {
-  "collection": "church-fathers",
-  "document_id": "ef195a1c-a778-5146-a0fa-df7451434beb",
-  "title": "Against Jovinianus",
-  "first_anchor": "vi.vi.II/ch-p214",
-  "last_anchor": "vi.vi.II/ch-p214",
-  "label": "Jovinian's teaching, which Jerome refutes",
-  "basis": "Jovinian's own words, condemned by Pope Siricius (390), which Jerome quotes in order to refute them; the work answers them in what follows."
- },
- {
-  "collection": "church-fathers",
-  "document_id": "ef195a1c-a778-5146-a0fa-df7451434beb",
-  "title": "Against Jovinianus",
-  "first_anchor": "vi.vi.II/ch-p218",
-  "last_anchor": "vi.vi.II/ch-p218",
-  "label": "Jovinian's teaching, which Jerome refutes",
-  "basis": "Jovinian's own words, condemned by Pope Siricius (390), which Jerome quotes in order to refute them; the work answers them in what follows."
- },
- {
-  "collection": "church-fathers",
-  "document_id": "ef195a1c-a778-5146-a0fa-df7451434beb",
-  "title": "Against Jovinianus",
-  "first_anchor": "vi.vi.II/ch-p225",
-  "last_anchor": "vi.vi.II/ch-p225",
-  "label": "Jovinian's teaching, which Jerome refutes",
-  "basis": "Jovinian's own words, condemned by Pope Siricius (390), which Jerome quotes in order to refute them; the work answers them in what follows."
  },
  {
   "collection": "church-fathers",

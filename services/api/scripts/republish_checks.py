@@ -694,6 +694,10 @@ DOMINUS_IESUS = "d09c88a7-5862-5dcc-b58a-5b25ae34f07b"
 # 5.3b's liturgical norms.
 REDEMPTIONIS_SACRAMENTUM = "517aabdf-6c5b-5025-bc9b-7a0f17760e8a"
 POPULAR_PIETY_DIRECTORY = "078efd37-bdf3-5fc2-a605-6069671b61bb"
+# 5.3a's further DDF texts (Dec 2026).
+VENITE_AD_ME = "cc051d1b-45fa-587b-bcc5-26453a3085fd"
+PRAYERS_FOR_HEALING = "9fac0d34-03e5-5123-a977-cdfdcc72228f"
+LOW_GLUTEN_LETTER = "beee7aea-2bd5-5819-bef1-df81086ce411"
 FAMILIARIS_CONSORTIO = "335e3467-a3fa-598d-892d-a75664ee4e77"
 ORDINATIO_SACERDOTALIS = "638693a3-342c-5614-9c9a-dd6817faf862"
 CONFESSIONS = "7f04ae49-2ffe-5cdf-acd9-2b7e8576b441"
@@ -1379,6 +1383,30 @@ CHECKS: list[Check] = [
         question="How should devotions like the Rosary and processions relate to the liturgy?",
         collections=("roman-curia",),
         expect=Some(Match(document=POPULAR_PIETY_DIRECTORY)),
+    ),
+    # ---- 5.3a's further DDF texts answer the questions they were added for -------------
+    SearchCheck(
+        id="5.3a.transmission-of-faith", items="5.3a",
+        proves="A question on handing on the faith today is answered from Venite ad me.",
+        question="How can the Church pass on the faith to young people in a secular culture?",
+        collections=("roman-curia",),
+        expect=Some(Match(document=VENITE_AD_ME)),
+    ),
+    SearchCheck(
+        id="5.3a.healing-services", items="5.3a",
+        proves="A question on healing services is answered from the Instruction on Prayers "
+               "for Healing.",
+        question="Are healing services with a claimed charism of healing allowed in church?",
+        collections=("roman-curia",),
+        expect=Some(Match(document=PRAYERS_FOR_HEALING)),
+    ),
+    SearchCheck(
+        id="5.3a.gluten-free-hosts", items="5.3a",
+        proves="A question on celiac disease and Communion is answered from the low-gluten "
+               "letter.",
+        question="Can someone with celiac disease receive a gluten-free host?",
+        collections=("roman-curia",),
+        expect=Some(Match(document=LOW_GLUTEN_LETTER)),
     ),
     SearchCheck(
         id="1.3d.ineffabilis-deus", items="1.3d, 2.4f",
