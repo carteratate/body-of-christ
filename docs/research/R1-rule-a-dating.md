@@ -519,6 +519,23 @@ Robertson's own judgments, from introductions the build does not read, are copie
 
 **Rule H.** Quasten (Spanish II): the eighty-eight homilies on John, shorter and more polemical than those on Matthew, "probablemente hacia el año 391", at Antioch (p. 488); the thirty-four on Hebrews in his last year at Constantinople, 403 to 404, published after his death from the shorthand notes of Constantine, a priest of Antioch (p. 500). Neither is doubted. Genuine.
 
+## Addendum (5.6a part 2, 5 Dec 2026): Jerome (NPNF2-06)
+
+Sources: Quasten vol. IV (ed. Di Berardino), read in the Spanish edition, *Patrología* III (BAC 1981; archive.org `QUASTENPatrologiaIII`, search-inside), pp. 270-295; Fremantle's prolegomena and headnotes in the volume; NPNF2-03 for Anastasius's letter on Rufinus.
+
+**Rule A.** Jerome is a Doctor (Boniface VIII, 1298): limit 2. The writers whose letters the volume translates:
+
+| Writer | Result | Basis |
+|---|---|---|
+| Damasus I, Anastasius I, Innocent I; Epiphanius of Salamis; Augustine; Pammachius and Oceanus | include, credited | in communion when they wrote |
+| Theophilus of Alexandria (Letters LXXXVII, LXXXIX, XC, CXIII) | include, credited | never condemned; Letter CXIII kept (Carter, 5 Dec 2026) |
+| Rufinus of Aquileia (Letter LXXX, his preface to the First Principles, 398) | include, credited | reconciled with Jerome in 397; Anastasius's letter to John of Jerusalem (401, NPNF2-03, pp. 432-433) is a private remark, his formal sentence names nobody, no synod tried him, and Chromatius, Paulinus of Nola and Gaudentius stayed in communion with him until 410 (Quasten pp. 292-293) (Carter, 5 Dec 2026) |
+| Letters CXLVIII to CL (Pelagius to Celantia; On the Jewish Festivals; Procopius) | not built | only Fremantle's summaries; apocryphal (Quasten pp. 282-283, Fremantle p. 295) |
+
+**Opponents quoted (Carter, 5 Dec 2026).** Jovinian (condemned by Pope Siricius, 390, and Ambrose's synod at Milan), Helvidius, Origen (Constantinople II, 553): their whole paragraphs are credited to them in the rejected voice. Pelagius and Vigilantius are quoted only inside Jerome's sentences (no whole paragraph), which stay his. John of Jerusalem, in communion, is credited without the mark. The dialogue speakers Jerome wrote are not marked. Theophrastus and Seneca, quoted in support (Against Jovinianus I 47, 49), are cut with a note: not Christians.
+
+**Dates.** Quasten: Life of Paulus 375-379, Hilarion 386-390, Malchus 390 (pp. 278-279); Against the Luciferians 382 or a little before, Against John of Jerusalem 397 (pp. 280-281); Against Vigilantius 406, Against the Pelagians 415 (pp. 282-283). Fremantle where Quasten gives none: Against Helvidius c. 383 (p. 334), Against Jovinianus 393 (p. 346). No Church act against Jerome or the writers kept.
+
 ## Files
 
 - `datapipeline/registry/rule_a_R1.json`: 216 entries, as described above, and 16 more for Cyprian's correspondents since 3.1 (232).
