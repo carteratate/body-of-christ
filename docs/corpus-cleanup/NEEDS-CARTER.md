@@ -571,6 +571,8 @@ When Carter answers an entry, the implementer adds a line under it, `Answered <Y
 
 - **5.6b** [Phase 5, before the Rickaby PR's publish]. Found by that PR (6 Dec 2026). Rule E's check flags one run in Rickaby's *Moral Philosophy* (Part II, Chapter IX): a list of citations to Plato's dialogues ("Protag. 324 A, B; Gorgias, 525; Rep. 380 B, 615; Phaedo, 113 E; Laws, 854 D"), which the check reads as Italian. It is English. Approve it, or leave it failing? Recommended answer: approve it. Until you answer, the release report fails on it.
 
+- **5.6b** [Phase 5, before the Rickaby PR's publish]. Found by that PR's review (6 Dec 2026). Rickaby's *Moral Philosophy* (the fourth edition, 1918) prints *Addenda et Corrigenda* before Part I: additions by page (much of it his own prose) and corrections ("p. 43. For daring read recklessness", "p. 103 … substitute 'neither evening star nor morning star is so wonderful'"). The file's text does not carry the corrections. The PR keeps the list as a chapter of its own, so nothing of Rickaby's is lost. Should the corrections that can be placed also be applied to the text (`TEXT_FIXES`), as the author asked? Recommended answer: yes, in a follow-up, applying only those that name a word or sentence the text still holds; the additions stay in their chapter.
+
 ---
 
 ## C. Things only Carter can supply
