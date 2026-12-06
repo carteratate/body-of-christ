@@ -707,8 +707,16 @@
      "reason": "Chapter XXVI's list of homicides, a table read as one paragraph"
     },
     {
-     "text": "Convictions (and Executions. sentences to death). 1864.--France 9 5 1867.--England and 27 10 Wales Ireland 3 0",
-     "reason": "Chapter XXVI's table of convictions, read as one paragraph"
+     "text": "1864.--France 9 5",
+     "reason": "a row of Chapter XXVI's table of convictions and executions"
+    },
+    {
+     "text": "1867.--England and Wales 27 10",
+     "reason": "a row of Chapter XXVI's table of convictions and executions"
+    },
+    {
+     "text": "Ireland 3 0",
+     "reason": "a row of Chapter XXVI's table of convictions and executions"
     },
     {
      "text": "Catholic. Italy 5.1 Spain 5.5 France 7.2 Prussia (Catholic) 6.5 Belgium 7.2 Austria 11.1 Ireland 3.0",

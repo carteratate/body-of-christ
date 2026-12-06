@@ -428,7 +428,8 @@ def gutenberg_units(path: str, source_file: str) -> list[SourceUnit]:
         raw = f.read().replace("\r\n", "\n")
     style = work.note_style
     paras, notes = gutenberg_text.split_notes(
-        gutenberg_text.paragraphs(gutenberg_text.book_text(raw, work.columns), work.verse),
+        gutenberg_text.paragraphs(
+            gutenberg_text.book_text(raw, work.columns, work.book_fixes), work.verse),
         style)
     texts = [t for t, _ in paras]
     calls = gutenberg_text.match_notes(texts, notes, style) if style else {}

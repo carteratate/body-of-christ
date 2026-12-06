@@ -35,16 +35,23 @@ ITALIC = re.compile(r"_([^_]+)_")
 ALL_ITALIC = re.compile(r"^_[^_]+_\.?$")
 
 
-def book_text(raw: str, columns: tuple[tuple[str, tuple[int, ...]], ...] = ()) -> str:
+def book_text(raw: str, columns: tuple[tuple[str, tuple[int, ...]], ...] = (),
+              fixes: tuple[tuple[str, str], ...] = ()) -> str:
     """The book: what stands between the START and END lines, with each table printed in
     columns (`columns`: its header line and where each column starts) read column by
-    column (`unfold_columns`)."""
+    column (`unfold_columns`), and each of `fixes` (printed lines, as they should read)
+    made, a table the reader cannot set out otherwise. A fix that is not found is an
+    error."""
     start, end = START.search(raw), END.search(raw)
     if not start or not end:
         raise ValueError("no Project Gutenberg START and END lines")
     text = raw[start.end():end.start()]
     for header, starts in columns:
         text = unfold_columns(text, header, starts)
+    for printed, read in fixes:
+        if text.count(printed) != 1:
+            raise ValueError(f"book fix not found once: {printed[:40]!r}")
+        text = text.replace(printed, read)
     return text
 
 
@@ -217,12 +224,13 @@ def match_notes(texts: list[str], notes: list[tuple[str, str, int]], style: Note
 
 
 def read_root(path: str, style: NoteStyle | str | None, verse: bool = False,
-              columns: tuple[tuple[str, tuple[int, ...]], ...] = ()) -> Element:
+              columns: tuple[tuple[str, tuple[int, ...]], ...] = (),
+              fixes: tuple[tuple[str, str], ...] = ()) -> Element:
     with open(path, encoding="utf-8", newline="") as f:
         raw = f.read().replace("\r\n", "\n")
     if isinstance(style, str):
         style = NoteStyle(heading=style)
-    paras, notes = split_notes(paragraphs(book_text(raw, columns), verse), style)
+    paras, notes = split_notes(paragraphs(book_text(raw, columns, fixes), verse), style)
     called = match_notes([text for text, _ in paras], notes, style) if style else {}
     root = Element("ThML")
     div = Element("div1", {"id": "text"})

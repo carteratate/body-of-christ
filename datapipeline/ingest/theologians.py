@@ -128,6 +128,9 @@ class ThmlWork:
     # Tables a Gutenberg text sets in columns: (header line, column starts), read column
     # by column (`gutenberg_text.unfold_columns`).
     columns: tuple[tuple[str, tuple[int, ...]], ...] = ()
+    # Lines of a Gutenberg text read otherwise before it is cut into paragraphs (a table
+    # whose heads wrap into its rows): (printed, read), `gutenberg_text.book_text`.
+    book_fixes: tuple[tuple[str, str], ...] = ()
 
     @property
     def source_key(self) -> str:
@@ -1495,15 +1498,33 @@ def _turks_chapters(root):
 # Protestant churches is set in three columns, read column by column
 # (`ThmlWork.columns`): each row's three cells are paragraphs, in order. Chapter XXVI's
 # three tables of figures (homicides, convictions, illegitimacy) are read as printed, a
-# paragraph each, and listed in `not_headings`.
+# paragraph each (the convictions table set out by `ThmlWork.book_fixes`, its heads joined
+# and "Wales" in its row), and listed in `not_headings`; the illegitimacy table's caption
+# is level 2.
 _GIBBONS_UNITS = {"PREFACE TO THE ELEVENTH EDITION.": "Preface to the Eleventh Edition",
                   "PREFACE TO THE FORTY-SEVENTH EDITION.": "Preface to the Forty-Seventh Edition",
                   "PREFACE.": "Preface",
                   "PREFACE TO EIGHTY-THIRD REVISED EDITION.":
                       "Preface to the Eighty-Third Revised Edition",
                   "INTRODUCTION.": "Introduction"}
+# The caption over Chapter XXVI's table of illegitimacy, a heading of its own (level 2).
+_GIBBONS_CAPTION = "Percentage Of Illegitimacy In Protestant And Catholic Countries Of Europe."
 _GIBBONS_CHAPTER = re.compile(r"^Chapter ([IVXL]+)\.$")
 _GIBBONS_SECTION = re.compile(r"^(?:I|II|III)\. [A-Z].*[.?]$")
+# Chapter XXVI's table of convictions and executions: its column heads wrap over three
+# lines and "Wales" falls under its row. Its printed words, a row to a paragraph.
+GIBBONS_CONVICTIONS = (
+    ("                     Convictions (and   Executions.\n"
+     "                     sentences to\n"
+     "                     death).\n"
+     "1864.--France                       9             5\n"
+     "1867.--England and                 27            10\n"
+     "Wales\n"
+     "Ireland                             3             0\n"),
+    ("Convictions (and sentences to death). Executions.\n\n"
+     "1864.--France 9 5\n\n"
+     "1867.--England and Wales 27 10\n\n"
+     "Ireland 3 0\n"))
 GIBBONS_TABLE = ("Apostolic Church.         Catholic Church.          Protestant Churches.",
                  (0, 26, 52))
 
@@ -1528,7 +1549,7 @@ def _gibbons_chapters(root):
             title = re.sub(r"—(\w)", lambda m: "—" + m.group(1).upper(), _caps_title(text))
             unit.label += ". " + (title + "." if title.endswith(" Etc") else title)
             return "title"
-        if _GIBBONS_SECTION.match(text) and len(text) < 80:
+        if (_GIBBONS_SECTION.match(text) and len(text) < 80) or text == _GIBBONS_CAPTION:
             return "subheading"
         return "text"
 
@@ -2957,7 +2978,7 @@ WORKS: tuple[ThmlWork, ...] = (
              title_classes=frozenset({_HEADING_CLASS}), ebook=27435,
              note_style=gutenberg_text.NoteStyle(caller=_NOTE_NUMBER, note=_NOTE_LINE,
                                                  heading="FOOTNOTES"),
-             columns=(GIBBONS_TABLE,)),
+             columns=(GIBBONS_TABLE,), book_fixes=(GIBBONS_CONVICTIONS,)),
     ThmlWork(file="pg48927.txt", url="https://www.gutenberg.org/cache/epub/48927/pg48927.txt",
              title="The Dream of Gerontius", author="John Henry Newman", year=1865,
              translation=None, chapters=_gerontius_chapters, genre="poem",
@@ -3044,7 +3065,8 @@ _WORK_TITLES = {("suso-wisdom.xml", "ii.iv"): "Preface",
 
 def build_work(work: ThmlWork) -> Document:
     path = os.path.join(_SRC, work.file)
-    root = (gutenberg_text.read_root(path, work.note_style, work.verse, work.columns) if work.ebook
+    root = (gutenberg_text.read_root(path, work.note_style, work.verse, work.columns,
+                                     work.book_fixes) if work.ebook
             else _read_root(path))
     chapters = work.chapters(root)
     _verse_blocks([div for _, div, _ in chapters], work)
