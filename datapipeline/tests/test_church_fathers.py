@@ -1298,9 +1298,11 @@ def test_npnf213_scripture_notes_in_gwynns_forms_are_footnotes(leo_gregory):
     assert "Is. vi. 2; Mat. xxvi. 53; 1 Tim. iii. 16." in refs   # several, kept whole
     assert "Ps. lxix. 4. Comp. Luke xvi. 6." in refs              # joined by a full stop
     demonstrations = leo_gregory[("npnf213.xml", "iii.ix")]
-    assert "Luke xvii. 5, and Matt. xvii. 19; xxi. 21." in [
-        f["text"] for p in demonstrations.passages
-        for f in ((p.metadata or {}).get("footnotes") or [])]
+    demo_refs = [f["text"] for p in demonstrations.passages
+                 for f in ((p.metadata or {}).get("footnotes") or [])]
+    assert "Luke xvii. 5, and Matt. xvii. 19; xxi. 21." in demo_refs
+    assert any(r.endswith("S. Matt. xxvi. 31; S. Mark xiv. 27.") for r in demo_refs)
+    assert "Cf. Eph. ii. 4. 5." in demo_refs                      # verses parted by stops
     # Gregory's letters in the same volume keep the reader every other volume uses.
     from ingest.scripture_notes import scripture_reference
     assert scripture_reference("Mat. xxv. 40.") is None
