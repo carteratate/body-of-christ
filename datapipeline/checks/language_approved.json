@@ -10,6 +10,26 @@
   "sha1": "d26d087eb8b6043a4b6e9ea42966e6f16941b997"
  },
  {
+  "document_id": "014876e8-9a92-514d-bdc4-2ee4a2a009f3",
+  "anchor": "letters/letter-107",
+  "collection": "medieval",
+  "title": "The Letters of Saint Teresa",
+  "language": "it",
+  "words": 37,
+  "starts": "redeemer ana de los angeles priora",
+  "sha1": "a772f3cdb30de2e9825039d06e7ddcd0aaccc84d"
+ },
+ {
+  "document_id": "014876e8-9a92-514d-bdc4-2ee4a2a009f3",
+  "anchor": "letters/letter-315",
+  "collection": "medieval",
+  "title": "The Letters of Saint Teresa",
+  "language": "it",
+  "words": 7,
+  "starts": "villanueva de la jara near la",
+  "sha1": "b6de253542951109c98d08e5cad18ac3b0a4e016"
+ },
+ {
   "document_id": "055dab6a-725c-5a3a-96b1-474ff9a1bc52",
   "anchor": "u12/from-p279",
   "collection": "theologians",
@@ -608,6 +628,26 @@
   "words": 12,
   "starts": "ideo non dedit humilitatem sui eum",
   "sha1": "e2bd711c6ebd2ba0194b46fcd54bc4c136c68eb0"
+ },
+ {
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.LXXII",
+  "collection": "church-fathers",
+  "title": "Letters of Augustine",
+  "language": "la",
+  "words": 13,
+  "starts": "condere soles nunc oblita mihi tot",
+  "sha1": "299cb87ea8448c95a9575ebf3721acc15f579be2"
+ },
+ {
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.LXXXII/from-p63",
+  "collection": "church-fathers",
+  "title": "Letters of Augustine",
+  "language": "la",
+  "words": 7,
+  "starts": "use non dispensative ut nostri voluere",
+  "sha1": "e944a6b00b70450c02577916ec2035c03b5309ea"
  },
  {
   "document_id": "182b14db-4789-52ba-8e1b-0ed0659ee095",

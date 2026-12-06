@@ -1118,10 +1118,12 @@ def test_npnf101_builds_augustines_letters():
     assert (letters.title, len(letters.works)) == ("Letters of Augustine", 159)
     authors = {w.work_key: w.author for w in letters.works}
     assert authors["vii.1.I"] == "Augustine"
-    assert authors["vii.1.XXXIX"] == "Jerome" and authors["vii.1.XXV"] == "Paulinus of Nola"
+    assert authors["vii.1.XXXIX"] == "Jerome"
+    assert authors["vii.1.XXV"] == authors["vii.1.XXX"] == "Paulinus of Nola and Therasia"
     assert authors["vii.1.CCI"] == "Honorius and Theodosius II"
     assert authors["vii.1.CLXV"] == "Jerome"
     fragment = [p for p in letters.passages if p.work_key == "vii.1.CCL/Classicianus"]
+    assert {p.chapter_label for p in fragment} == {"Letter CCL · Fragment to Classicianus"}
     assert fragment and fragment[0].content.startswith("To restrain those who")
     assert not fragment[-1].content.endswith("]")
     assert "vii.1.XII" not in authors and "LVI" not in authors and "vii.1.CCXXXVII" not in authors
@@ -1135,7 +1137,7 @@ def test_npnf101_builds_augustines_letters():
                    "We have no compunction", "[cut off, E.V.]", "English version]",
                    "Addressed, Without Salutation", "on James II. 10.", "Anti-Donatist Writings",
                    "Annexed to this letter", "another hand.)", "(In another hand",
-                   "(As a postscript.)"):
+                   "(As a postscript.)", "From Dioscorus to Augustin.", "Augustin to Dioscorus."):
         assert editor not in text, editor
     # A chapter number inside Augustine's sentence goes, the sentence stays (Letter CXXX).
     assert "reciprocal love;\n\nbut in those by whom we are requited" in text

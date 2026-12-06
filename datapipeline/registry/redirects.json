@@ -25564,6 +25564,16 @@
   "closed_on": "2026-11-10"
  },
  {
+  "document_id": "e882c0ca-3ca8-5951-b2c0-1773d971940e",
+  "old_passage_id": "8f8043a6-194d-5749-a969-1dffeaa0c2f9",
+  "old_anchor": "spiritual-canticle/stanzas/from-p31",
+  "new_passage_id": "7cb6229b-2427-5202-b10b-77f6b1ea1b01",
+  "new_anchor": "spiritual-canticle/stanzas/from-p52",
+  "kind": "moved",
+  "reason": "its text now lies in another piece of the unit",
+  "added_by": "5.6c"
+ },
+ {
   "document_id": "e9a89249-e5dd-5103-a05b-5d0b20dfa093",
   "old_passage_id": "8c8b71ca-2f19-5a8d-960e-05698742fe28",
   "old_anchor": "exodus/16/1/from-16-25-2",
