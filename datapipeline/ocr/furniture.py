@@ -570,7 +570,9 @@ def strip_edge(page: Page, fraction: float,
         removed.append(Removal(page.leaf, page.number, "edge_strip",
                                " ".join(words[k] for k in inside)))
         kept.append(replace(ln, text=" ".join(words[k] for k in rest),
-                            x0=ln.edges[rest[0]][0], edges=tuple(ln.edges[k] for k in rest)))
+                            x0=ln.edges[rest[0]][0], edges=tuple(ln.edges[k] for k in rest),
+                            spans=tuple(ln.spans[k] for k in rest)
+                            if len(ln.spans) == len(ln.edges) else ln.spans))
     return kept, removed
 
 
@@ -632,13 +634,21 @@ def _beside(lines: list[Line], top: int, bottom: int) -> str | None:
     if not lines:
         return None
 
+    def bounds(ln: Line) -> tuple[int, int]:
+        """The line's own words' top and bottom, where the reader gives them: a line a
+        margin word was taken from keeps its first box for the clean-up."""
+        if ln.spans and len(ln.spans) == len(ln.edges):
+            return min(t for t, _ in ln.spans), max(b for _, b in ln.spans)
+        return ln.top, ln.bottom
+
     def overlap(ln: Line) -> int:
-        return min(ln.bottom, bottom) - max(ln.top, top)
+        t, b = bounds(ln)
+        return min(b, bottom) - max(t, top)
     best = max(lines, key=overlap)
     if overlap(best) > 0:
         return best.text
     mid = (top + bottom) / 2
-    return min(lines, key=lambda ln: abs((ln.top + ln.bottom) / 2 - mid)).text
+    return min(lines, key=lambda ln: abs(sum(bounds(ln)) / 2 - mid)).text
 
 
 def clean_work(workdir, sources=None, force: bool = False,

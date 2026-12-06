@@ -1250,6 +1250,21 @@ def test_a_note_read_into_a_line_keeps_its_own_box_and_the_line_it_overlaps_most
     assert (notes["Jer."].top, notes["Jer."].bottom) == (262, 290)
 
 
+def test_a_line_a_margin_word_was_taken_from_competes_by_its_own_words():
+    # The first body line's OCR box ran down to 210 with a margin word read into it; once
+    # that word goes, a note at 192-209 stands beside the second line (195-215).
+    first = _eline(150, *[(w, 300 + 140 * k, 420 + 140 * k, 150, 175)
+                          for k, w in enumerate("one two three four five six".split())],
+                   ("Ps.", 1700, 1800, 185, 210))
+    second = _eline(195, *[(w, 300 + 140 * k, 420 + 140 * k, 195, 215)
+                           for k, w in enumerate("alpha beta gamma delta epsilon zeta".split())])
+    lines = [_side_body(100), first, second, _side_body(250), _side_body(300),
+             _eline(192, ("xl.", 60, 140, 192, 209))]
+    _, removed = strip_side_notes(Page(0, 2000, 3000, lines))
+    notes = {r.text: r for r in removed}
+    assert notes["xl."].beside == "alpha beta gamma delta epsilon zeta"
+
+
 def test_a_page_too_short_to_measure_keeps_its_lines():
     lines = [_side_body(100), _eline(150, ("In", 500, 540), ("an", 550, 590), ("obscure", 600, 760)),
              _eline(150, ("Perfection,—", 1700, 1900))]
