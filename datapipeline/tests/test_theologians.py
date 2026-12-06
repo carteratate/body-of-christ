@@ -84,6 +84,7 @@ def test_the_documents_under_the_collection_key():
                             "The Devotions of Saint Anselm",
                             "The Dream of Gerontius",
                             "The Everlasting Man",
+                            "The Faith of Our Fathers",
                             "The Fire of Love and The Mending of Life",
                             "The Flowing Light of the Godhead (selections)",
                             "The Glories of Mary",
@@ -110,7 +111,7 @@ def test_the_documents_under_the_collection_key():
                             "Henry Suso", "Catherine of Genoa",
                             "John Tauler", "John of Ruusbroec",
                             "Richard Rolle", "Mechthild of Magdeburg", "Robert Hugh Benson",
-                            "Henry Edward Manning")
+                            "Henry Edward Manning", "James Gibbons")
         # The source key is the file's path under sources/.
         assert "../" + d.metadata["source_key"] == d.metadata["source_file"]
     assert (_castle().year, _life().year) == (1577, 1565)
@@ -1921,3 +1922,68 @@ def test_lourdes_is_the_preface_and_nine_chapters():
     assert "“Jésus, ayez pitié de nous!--ayez pitié de nous!”" in text or \
         '"Jésus, ayez pitié de nous!--ayez pitié de nous!"' in text
     assert sum(p.metadata.get("editor_note_count", 0) for p in doc.passages) == 7
+
+
+# --------------------------------------------------------------------------- Gibbons
+
+
+def test_faith_of_our_fathers_is_the_prefaces_introduction_and_chapters():
+    doc = _built()["The Faith of Our Fathers"]
+    labels = _labels(doc)
+    assert labels[:5] == ["Preface to the Eleventh Edition",
+                          "Preface to the Forty-Seventh Edition", "Preface",
+                          "Preface to Eighty-Third Revised Edition", "Introduction"]
+    assert labels[5] == "Chapter I. The Blessed Trinity, the Incarnation, Etc."
+    assert labels[-1] == "Chapter XXXI. Matrimony" and len(labels) == 36
+    assert ("Chapter XIX. Grace—The Sacraments—Original Sin—Baptism—Its Necessity—Its "
+            "Effects—Manner of Baptizing") in labels
+    assert (doc.year, doc.translation) == (1876, None)
+    # A chapter's number and title lead it; a section is level 2.
+    twelfth = next(p for p in doc.passages if p.chapter_label.startswith("Chapter XII."))
+    assert _heads(twelfth) == [("Chapter XII.", 1, False),
+                               ("TEMPORAL POWER OF THE POPES.", 1, True),
+                               ("I. How The Popes Acquired Temporal Power.", 2, False)]
+    text = _text(doc)
+    for gone in ("Ninety-third Carefully Revised", "Affectionately Dedicated",
+                 "Abraham, dear to Jehovah", "Dryden, Hind and Panther"):
+        assert gone not in text, gone
+    # Chapter V's table, set in three columns, reads a cell to a paragraph, in order.
+    assert ("1. Our Savior gives pre-eminence to Peter over the other Apostles: “I will "
+            "give to thee the keys of the kingdom of heaven.”") in text
+    assert ("\n\nThe Catholic Church gives the primacy of honor and jurisdiction to Peter and "
+            "to his successors.\n\nAll other Christian communions practically deny Peter’s "
+            "supremacy over the other Apostles.") in text
+    # Gibbons's notes are counted; their Scripture references stay as footnotes.
+    assert sum(p.metadata.get("editor_note_count", 0) for p in doc.passages) == 545
+    notes = [f["text"] for p in doc.passages for f in p.metadata.get("footnotes") or []]
+    assert len(notes) == 380
+    # Its Douay forms: a dotted Roman book number, a reference after ", and".
+    for ref in ("II. Cor. iv. 17.", "IV. Kings v.", "I. Cor. x. 16, and xi. 23-29."):
+        assert ref in notes, ref
+    # Chapter V's table of the sects, its rows unbroken by blank lines: a row to a
+    # paragraph, its cells as printed.
+    assert ("\n\nMethodist Episcopal — England — John Wesley — 1739 — Rev. Nathan Bangs in "
+            "“History of all Denominations.”\n\n") in text
+    # Chapter XXVI's tables of figures: a row to a paragraph.
+    assert "\n\nFrance: 31\n\nEngland: 4\n\n" in text
+    assert "\n\nItaly 5.1\n\nSpain 5.5\n\n" in text
+    # Chapter XXVI's convictions table: its heads joined, a row to a paragraph.
+    assert ("Convictions (and sentences to death). Executions.\n\n1864.--France 9 5\n\n"
+            "1867.--England and Wales 27 10\n\nIreland 3 0") in text
+
+
+def test_unfold_columns_reads_a_table_column_by_column():
+    from ingest.gutenberg_text import unfold_columns
+    text = ("Before.\n\nOne.      Two.\n\n1. a b    c d\ne f       g\n\n2. h      i\n\n"
+            "After the table, a sentence.\n")
+    assert unfold_columns(text, "One.      Two.", (0, 10)) == (
+        "Before.\n\nOne.      Two.\n\n1. a b\ne f\n\nc d\ng\n\n2. h\n\ni\n\n"
+        "After the table, a sentence.\n")
+
+
+def test_a_book_fix_not_found_is_an_error():
+    from ingest.gutenberg_text import book_text
+    raw = "*** START OF THE PROJECT GUTENBERG EBOOK X ***\nText.\n*** END OF THE PROJECT GUTENBERG EBOOK X ***\n"
+    assert book_text(raw, fixes=(("Text.", "Read."),)).strip() == "Read."
+    with pytest.raises(ValueError):
+        book_text(raw, fixes=(("Missing.", "Read."),))

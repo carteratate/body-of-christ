@@ -1534,6 +1534,11 @@
    "covered_chars": 889535,
    "pct": 100.0
   },
+  "medieval/../theologians/pg27435.txt": {
+   "body_chars": 655768,
+   "covered_chars": 655768,
+   "pct": 100.0
+  },
   "medieval/../theologians/pg34022.txt": {
    "body_chars": 755113,
    "covered_chars": 755113,
@@ -3101,6 +3106,13 @@
    "body_chars": 1199822,
    "covered_chars": 1133973,
    "pct": 94.51
+  },
+  "3ac889d8-ad8a-5483-af4b-4260c5af6e52": {
+   "collection": "medieval",
+   "source_file": "../theologians/pg27435.txt",
+   "body_chars": 655768,
+   "covered_chars": 655768,
+   "pct": 100.0
   },
   "3accd4fa-5d35-53be-8436-a4f13c99321b": {
    "collection": "roman-curia",

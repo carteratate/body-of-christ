@@ -140,6 +140,12 @@ class ThmlWork:
     ebook: int | None = None
     note_style: gutenberg_text.NoteStyle | None = None
     verse: bool | int = False  # its indented blocks are verse (`gutenberg_text`); an int: the indent
+    # Tables a Gutenberg text sets in columns: (header line, column starts), read column
+    # by column (`gutenberg_text.unfold_columns`).
+    columns: tuple[tuple[str, tuple[int, ...]], ...] = ()
+    # Lines of a Gutenberg text read otherwise before it is cut into paragraphs (a table
+    # whose heads wrap into its rows): (printed, read), `gutenberg_text.book_text`.
+    book_fixes: tuple[tuple[str, str], ...] = ()
 
     @property
     def source_key(self) -> str:
@@ -1084,6 +1090,9 @@ TEXT_APPARATUS = {
     # Benson's Lourdes: the title page and the imprimatur before his preface, and the list
     # of illustrations after it.
     "pg18729.txt": ((None, "PREFACE."), ("LIST OF ILLUSTRATIONS.", "I.")),
+    # Gibbons: the title page, contents and dedication before the first preface, and the
+    # index after the last chapter (its footnotes are read as notes).
+    "pg27435.txt": ((None, "PREFACE TO THE ELEVENTH EDITION."), ("INDEX.", None)),
     "pg21859.txt": ((None, "PREFATORY NOTICE."),
                     ("THE TURKS.", ("I.", "THE MOTHER COUNTRY OF THE TURKS.")),
                     ("CHRONOLOGICAL TABLES.", None)),
@@ -1693,6 +1702,213 @@ def _lourdes_chapters(root):
         return "text"
 
     return _text_chapters(_cut(paras, classify, "pg18729.txt", loose=False))
+
+
+# The Faith of Our Fathers (1876; the ninety-third edition, John Murphy, 1917): the four
+# prefaces, the introduction and the thirty-one chapters. Left out: the title page, the
+# contents, the dedication (an inscription) and the index (`TEXT_APPARATUS`), and
+# Gibbons's notes (rule G; their Scripture references kept as footnotes). A chapter's
+# "Chapter I." line and the title in capitals under it lead it, level 1; the sections of
+# chapters XII, XIV, XVIII and XXVI ("I. How The Popes Acquired Temporal Power.") are
+# level 2. Chapter V's table of the Apostolic Church, the Catholic Church and the
+# Protestant churches is set in three columns, read column by column
+# (`ThmlWork.columns`): each row's three cells are paragraphs, in order; its table of the
+# sects, whose rows no blank line parts, is set out row by row (`ThmlWork.book_fixes`,
+# `GIBBONS_SECTS`). Chapter XXVI's
+# three tables of figures (homicides, convictions, illegitimacy) are set out the same way,
+# a row to a paragraph in their printed words (the convictions table's heads joined and
+# "Wales" in its row); their short rows are listed in `not_headings`, and the
+# illegitimacy table's caption is level 2.
+_GIBBONS_UNITS = {"PREFACE TO THE ELEVENTH EDITION.": "Preface to the Eleventh Edition",
+                  "PREFACE TO THE FORTY-SEVENTH EDITION.": "Preface to the Forty-Seventh Edition",
+                  "PREFACE.": "Preface",
+                  "PREFACE TO EIGHTY-THIRD REVISED EDITION.":
+                      "Preface to Eighty-Third Revised Edition",
+                  "INTRODUCTION.": "Introduction"}
+# The caption over Chapter XXVI's table of illegitimacy, a heading of its own (level 2).
+_GIBBONS_CAPTION = "Percentage Of Illegitimacy In Protestant And Catholic Countries Of Europe."
+_GIBBONS_CHAPTER = re.compile(r"^Chapter ([IVXL]+)\.$")
+_GIBBONS_SECTION = re.compile(r"^(?:I|II|III)\. [A-Z].*[.?]$")
+# Chapter V's table of the sects, their places, founders, years and the authorities
+# quoted: its cells wrap and its rows have no blank line between them, so `unfold_columns`
+# cannot read it. Each row's cells, as printed, a row to a paragraph, parted by " — ".
+GIBBONS_SECTS = (
+    ('Name of         Place          Founder.        Year.     Authority\n'
+     'Sect.           of                                       Quoted.\n'
+     '                Origin.\n'
+     'Anabaptists     Germany        Nicolas         1521      Vincent\n'
+     '                               Stork                     L.\n'
+     '                                                         Milner,\n'
+     '                                                         “Religious\n'
+     '                                                         Denominations.”\n'
+     'Baptists        Rhode          Roger           1639      “The Book of\n'
+     '                Island         Williams                  Religions” by\n'
+     '                                                         John Hayward.\n'
+     'Free-Will       New            Benj.           1780      Ibid.\n'
+     'Baptists        Hampshire      Randall\n'
+     'Free            New York       Benijah         Close     Rev. A. D.\n'
+     'Communion                      Corp            of        Williams in\n'
+     'Baptists                                       18th      “History of all\n'
+     '                                               century   Denominations.”\n'
+     'Seventh-Day     United         General         1833      W. B. Gillett,\n'
+     'Baptists        States         Conference                Ibid.\n'
+     'Campbellites,   Virginia       Alex.           1813      “Book of\n'
+     'or                             Campbell                  Religions.”\n'
+     'Christians\n'
+     'Methodist       England        John            1739      Rev. Nathan\n'
+     'Episcopal                      Wesley                    Bangs in\n'
+     '                                                         “History of all\n'
+     '                                                         Denominations.”\n'
+     'Reformed        Vermont        Branch of       1814      Ibid.\n'
+     'Methodist                      the Meth.\n'
+     '                               Episcopal\n'
+     '                               Church\n'
+     'Methodist       New York       Do.             1820      Rev. W. M.\n'
+     'Society                                                  Stilwell, Ibid.\n'
+     'Methodist       Baltimore      Do.             1830      James R.\n'
+     'Protestant                                               Williams, Ibid.\n'
+     'True Wesleyan   New York       Delegates       1843      J. Timberman,\n'
+     'Methodist                      from                      Ibid.\n'
+     '                               Methodist\n'
+     '                               denominations\n'
+     'Presbyterian    Scotland       General         1560      John M. Krebs,\n'
+     '(Old School)                   Assembly                  Ibid.\n'
+     'Presbyterian    Philadelphia   General         1840      Joel Parker, D.\n'
+     '(New School)                   Assembly                  D., Ibid.\n'
+     'Episcopalian    England        Henry VIII      1534      Macaulay and\n'
+     '                                                         other English\n'
+     '                                                         Historians.\n'
+     'Lutheran        Germany        Martin Luther   1524      S. S. Schmucker\n'
+     '                                                         in “History of\n'
+     '                                                         all\n'
+     '                                                         Denominations.”\n'
+     'Unitarian       Germany        Celatius        About     Alvan Lamson,\n'
+     'Congrega-                                      1540      Ibid.\n'
+     'tionalists\n'
+     'Congrega-       England        Robert Browne   1583      E. W. Andrews,\n'
+     'tionalists                                               Ibid.\n'
+     'Quakers         England        George Fox      1647      English\n'
+     '                                                         Historians.\n'
+     'Do              America        William Penn    1681      American\n'
+     '                                                         Historians.\n'
+     'Catholic        Jerusalem      Jesus           33        New Testament.\n'
+     'Church\n'),
+    ('Name of Sect. — Place of Origin. — Founder. — Year. — Authority Quoted.\n\n'
+     'Anabaptists — Germany — Nicolas Stork — 1521 — Vincent L. Milner, “Religious Denominations.”\n\n'
+     'Baptists — Rhode Island — Roger Williams — 1639 — “The Book of Religions” by John Hayward.\n\n'
+     'Free-Will Baptists — New Hampshire — Benj. Randall — 1780 — Ibid.\n\n'
+     'Free Communion Baptists — New York — Benijah Corp — Close of 18th century — Rev. A. D. Williams in “History of all Denominations.”\n\n'
+     'Seventh-Day Baptists — United States — General Conference — 1833 — W. B. Gillett, Ibid.\n\n'
+     'Campbellites, or Christians — Virginia — Alex. Campbell — 1813 — “Book of Religions.”\n\n'
+     'Methodist Episcopal — England — John Wesley — 1739 — Rev. Nathan Bangs in “History of all Denominations.”\n\n'
+     'Reformed Methodist — Vermont — Branch of the Meth. Episcopal Church — 1814 — Ibid.\n\n'
+     'Methodist Society — New York — Do. — 1820 — Rev. W. M. Stilwell, Ibid.\n\n'
+     'Methodist Protestant — Baltimore — Do. — 1830 — James R. Williams, Ibid.\n\n'
+     'True Wesleyan Methodist — New York — Delegates from Methodist denominations — 1843 — J. Timberman, Ibid.\n\n'
+     'Presbyterian (Old School) — Scotland — General Assembly — 1560 — John M. Krebs, Ibid.\n\n'
+     'Presbyterian (New School) — Philadelphia — General Assembly — 1840 — Joel Parker, D. D., Ibid.\n\n'
+     'Episcopalian — England — Henry VIII — 1534 — Macaulay and other English Historians.\n\n'
+     'Lutheran — Germany — Martin Luther — 1524 — S. S. Schmucker in “History of all Denominations.”\n\n'
+     'Unitarian Congregationalists — Germany — Celatius — About 1540 — Alvan Lamson, Ibid.\n\n'
+     'Congregationalists — England — Robert Browne — 1583 — E. W. Andrews, Ibid.\n\n'
+     'Quakers — England — George Fox — 1647 — English Historians.\n\n'
+     'Do — America — William Penn — 1681 — American Historians.\n\n'
+     'Catholic Church — Jerusalem — Jesus — 33 — New Testament.\n'))
+
+
+# Chapter XXVI's list of homicides and its table of illegitimacy, a row to a line with
+# no blank line between: their printed words, a row to a paragraph.
+GIBBONS_HOMICIDES = (
+    ('Ireland: 19 homicides to the million of inhabitants\n'
+     'France: 31\n'
+     'England: 4\n'),
+    ('Ireland: 19 homicides to the million of inhabitants\n\n'
+     'France: 31\n\n'
+     'England: 4\n'))
+GIBBONS_ILLEGITIMACY_PROTESTANT = (
+    ('Protestant.            Per cent.\n'
+     'Holland                      4.0\n'
+     'Switzerland                  5.5\n'
+     'Prussia (Protestant)        10.0\n'
+     'England and Wales            6.5\n'
+     'Sweden and Norway            9.6\n'
+     'Scotland                    10.1\n'
+     'Denmark                     11.0\n'
+     'German States               14.8\n'
+     'Wurtemburg                  16.4\n'),
+    ('Protestant. Per cent.\n\n'
+     'Holland 4.0\n\n'
+     'Switzerland 5.5\n\n'
+     'Prussia (Protestant) 10.0\n\n'
+     'England and Wales 6.5\n\n'
+     'Sweden and Norway 9.6\n\n'
+     'Scotland 10.1\n\n'
+     'Denmark 11.0\n\n'
+     'German States 14.8\n\n'
+     'Wurtemburg 16.4\n'))
+GIBBONS_ILLEGITIMACY_CATHOLIC = (
+    ('Catholic.\n'
+     'Italy                        5.1\n'
+     'Spain                        5.5\n'
+     'France                       7.2\n'
+     'Prussia (Catholic)           6.5\n'
+     'Belgium                      7.2\n'
+     'Austria                     11.1\n'
+     'Ireland                      3.0\n'),
+    ('Catholic.\n\n'
+     'Italy 5.1\n\n'
+     'Spain 5.5\n\n'
+     'France 7.2\n\n'
+     'Prussia (Catholic) 6.5\n\n'
+     'Belgium 7.2\n\n'
+     'Austria 11.1\n\n'
+     'Ireland 3.0\n'))
+# A note's reference printed without its stop ("Heb. ii 11.").
+GIBBONS_NOTE_266 = ("  266 Heb. ii 11.\n", "  266 Heb. ii. 11.\n")
+
+# Chapter XXVI's table of convictions and executions: its column heads wrap over three
+# lines and "Wales" falls under its row. Its printed words, a row to a paragraph.
+GIBBONS_CONVICTIONS = (
+    ("                     Convictions (and   Executions.\n"
+     "                     sentences to\n"
+     "                     death).\n"
+     "1864.--France                       9             5\n"
+     "1867.--England and                 27            10\n"
+     "Wales\n"
+     "Ireland                             3             0\n"),
+    ("Convictions (and sentences to death). Executions.\n\n"
+     "1864.--France 9 5\n\n"
+     "1867.--England and Wales 27 10\n\n"
+     "Ireland 3 0\n"))
+GIBBONS_TABLE = ("Apostolic Church.         Catholic Church.          Protestant Churches.",
+                 (0, 26, 52))
+
+
+def _gibbons_chapters(root):
+    paras = list(root[0])
+    apparatus = text_apparatus("pg27435.txt", [_text(p) for p in paras])
+    state = {"chapter": False}
+
+    def classify(k, text, unit):
+        if k in apparatus:
+            return "drop"
+        if text in _GIBBONS_UNITS:
+            return _Unit(None, _GIBBONS_UNITS[text])
+        if m := _GIBBONS_CHAPTER.match(text):
+            state["chapter"] = True
+            return _Unit(None, f"Chapter {m.group(1)}")
+        if state["chapter"] and unit is not None and unit.body == 0:
+            state["chapter"] = False
+            # Each word after a dash opens a heading of its own (Chapter XIX's
+            # "Grace—The Sacraments—Original Sin—…"); "Etc." keeps its point.
+            title = re.sub(r"—(\w)", lambda m: "—" + m.group(1).upper(), _caps_title(text))
+            unit.label += ". " + (title + "." if title.endswith(" Etc") else title)
+            return "title"
+        if (_GIBBONS_SECTION.match(text) and len(text) < 80) or text == _GIBBONS_CAPTION:
+            return "subheading"
+        return "text"
+
+    return _text_chapters(_cut(paras, classify, "pg27435.txt", loose=False))
 
 
 # The Idea of a University (no title page in the file): the preface; the nine discourses
@@ -3525,6 +3741,16 @@ WORKS: tuple[ThmlWork, ...] = (
              chapters=_lourdes_chapters, genre="other",
              title_classes=frozenset({_HEADING_CLASS}), ebook=18729,
              note_style=gutenberg_text.NoteStyle(heading="FOOTNOTES:", repeated=True)),
+    # Gibbons wrote in English (first edition December 1876): no translation.
+    ThmlWork(file="pg27435.txt", url="https://www.gutenberg.org/cache/epub/27435/pg27435.txt",
+             title="The Faith of Our Fathers", author="James Gibbons", year=1876,
+             translation=None, chapters=_gibbons_chapters, genre="other",
+             title_classes=frozenset({_HEADING_CLASS}), ebook=27435,
+             note_style=gutenberg_text.NoteStyle(caller=_NOTE_NUMBER, note=_NOTE_LINE,
+                                                 heading="FOOTNOTES"),
+             columns=(GIBBONS_TABLE,), book_fixes=(GIBBONS_SECTS, GIBBONS_HOMICIDES, GIBBONS_CONVICTIONS,
+                         GIBBONS_ILLEGITIMACY_PROTESTANT, GIBBONS_ILLEGITIMACY_CATHOLIC,
+                         GIBBONS_NOTE_266)),
     ThmlWork(file="pg48927.txt", url="https://www.gutenberg.org/cache/epub/48927/pg48927.txt",
              title="The Dream of Gerontius", author="John Henry Newman", year=1865,
              translation=None, chapters=_gerontius_chapters, genre="poem",
@@ -3625,7 +3851,8 @@ _WORK_TITLES = {("suso-wisdom.xml", "ii.iv"): "Preface",
 
 def build_work(work: ThmlWork) -> Document:
     path = os.path.join(_SRC, work.file)
-    root = (gutenberg_text.read_root(path, work.note_style, work.verse) if work.ebook
+    root = (gutenberg_text.read_root(path, work.note_style, work.verse, work.columns,
+                                     work.book_fixes) if work.ebook
             else _read_root(path))
     chapters = work.chapters(root)
     _verse_blocks([div for _, div, _ in chapters], work)
