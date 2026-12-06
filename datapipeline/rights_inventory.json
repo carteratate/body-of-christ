@@ -2876,6 +2876,24 @@
   "planned_for": null
  },
  {
+  "work": "Letters of Augustine",
+  "author": "Augustine",
+  "collection": "church-fathers",
+  "source_path": "church-fathers/npnf101.xml",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "edition": "NPNF 1st series vol. 1 (Christian Literature Company, 1886)",
+  "translator": "J. G. Cunningham",
+  "first_published": 1886,
+  "source_url": "https://ccel.org/ccel/s/schaff/npnf101.xml",
+  "status": "pd-us-pre-1931",
+  "rights_holder": null,
+  "renewal_search": null,
+  "credit_line": "Sourced via CCEL.org",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null
+ },
+ {
   "work": "A Treatise to Prove that No One Can Harm the Man Who Does Not Injure Himself",
   "author": "John Chrysostom",
   "collection": "church-fathers",

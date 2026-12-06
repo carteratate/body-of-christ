@@ -9089,6 +9089,3497 @@
   "added_on": "2026-11-10"
  },
  {
+  "id": "rm-18176",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 350
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18185",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 1581
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18103",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.C",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "e784291fa409a96999eb825cf336b2fce6bec982",
+   "excerpt": "(a.d. 409.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18157",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.CCI",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "0aa1f278d1dbb822027ea97f6deb13628a4dcb0e",
+   "excerpt": "(a.d. 419.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18158",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.CCI",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "0e700c64fed7f4b6c0df7cfef12d3f2c42dbe90b",
+   "excerpt": "(In another hand.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18159",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.CCII",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "0aa1f278d1dbb822027ea97f6deb13628a4dcb0e",
+   "excerpt": "(a.d. 419.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18160",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.CCIII",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "7aecbaddfc725ffd5ca61946073304b8a1cedf1e",
+   "excerpt": "(a.d. 420.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18162",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.CCIX",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "73418473e0117e4fbfc91e66a21c3b8657cd638e",
+   "excerpt": "(a.d. 423.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18175",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.CCL/Classicianus",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "4ff447b8ef42ca51fa6fb287bed8d40f49be58f1",
+   "excerpt": "]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18174",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.CCL/from-p9",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "081945b0c58572b39634ae9af3c3525982335257",
+   "excerpt": "[Annexed to this letter is a fragment of a letter written at the same time to Classicianus; it is as follows:—"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18161",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.CCVIII",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "73418473e0117e4fbfc91e66a21c3b8657cd638e",
+   "excerpt": "(a.d. 423.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18163",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.CCX",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "73418473e0117e4fbfc91e66a21c3b8657cd638e",
+   "excerpt": "(a.d. 423.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18164",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.CCXI",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "73418473e0117e4fbfc91e66a21c3b8657cd638e",
+   "excerpt": "(a.d. 423.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18165",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.CCXII",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "73418473e0117e4fbfc91e66a21c3b8657cd638e",
+   "excerpt": "(a.d. 423.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18166",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.CCXIII",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "27337c1e4e28a0cf0035d5d404c8498b2c31ae2a",
+   "excerpt": "(September 26TH, a.d. 426.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18168",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.CCXIX",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "ad742b83ee9e00af0c76670e6cdafc62b4509413",
+   "excerpt": "(a.d. 436.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18167",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.CCXVIII",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "ce8166dfc41f658abac5d69b72890eb51ce6319d",
+   "excerpt": "(a.d. 426.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18169",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.CCXX",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "7850d30da96da9e053dbb505c88d237e9e440f2f",
+   "excerpt": "(a.d. 427.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18172",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.CCXXIX",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "b5fdccbe2f7fe4f8b309a047b45c0bc923123a1e",
+   "excerpt": "(a.d. 429.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18170",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.CCXXVII",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "eaa2b42879a27bdbfed368914ad2123eab220e94",
+   "excerpt": "(a.d. 428 or 429.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18171",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.CCXXVIII",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "eaa2b42879a27bdbfed368914ad2123eab220e94",
+   "excerpt": "(a.d. 428 or 429.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18173",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.CCXXXI",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "b5fdccbe2f7fe4f8b309a047b45c0bc923123a1e",
+   "excerpt": "(a.d. 429.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18104",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.CI",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "e784291fa409a96999eb825cf336b2fce6bec982",
+   "excerpt": "(a.d. 409.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18105",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.CII",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "e784291fa409a96999eb825cf336b2fce6bec982",
+   "excerpt": "(a.d. 409.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18106",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.CIII",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "e784291fa409a96999eb825cf336b2fce6bec982",
+   "excerpt": "(a.d. 409.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18180",
+  "scope": "passage",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.CIII",
+  "passage_id": "a3a289f8-beb6-5ff4-879f-7606611fc6af",
+  "reason": "rule-a",
+  "detail": "Rule A: a letter of Nectarius, a pagan citizen of Calama, pleading for his town after the riot against the church there (Augustine's Letters XCI and CIV answer him); its author was not a Christian (docs/research/R1-rule-a-dating.md, 5.6a addendum (Augustine, NPNF1-01)).",
+  "tombstone": "Removed because its author was not a Christian.",
+  "church_act": null,
+  "span": null,
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18182",
+  "scope": "passage",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.CIII/from-p10",
+  "passage_id": "ca4d81f8-a8bc-5a97-929e-4e053535b286",
+  "reason": "rule-a",
+  "detail": "Rule A: a letter of Nectarius, a pagan citizen of Calama, pleading for his town after the riot against the church there (Augustine's Letters XCI and CIV answer him); its author was not a Christian (docs/research/R1-rule-a-dating.md, 5.6a addendum (Augustine, NPNF1-01)).",
+  "tombstone": "Removed because its author was not a Christian.",
+  "church_act": null,
+  "span": null,
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18181",
+  "scope": "passage",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.CIII/from-p8",
+  "passage_id": "cea9b3f2-1360-578d-a6e4-27697465368e",
+  "reason": "rule-a",
+  "detail": "Rule A: a letter of Nectarius, a pagan citizen of Calama, pleading for his town after the riot against the church there (Augustine's Letters XCI and CIV answer him); its author was not a Christian (docs/research/R1-rule-a-dating.md, 5.6a addendum (Augustine, NPNF1-01)).",
+  "tombstone": "Removed because its author was not a Christian.",
+  "church_act": null,
+  "span": null,
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18107",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.CIV",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "e784291fa409a96999eb825cf336b2fce6bec982",
+   "excerpt": "(a.d. 409.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18136",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.CL",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "63d77075510b1fd5a461edd6bdbfda7e1ec8936e",
+   "excerpt": "(a.d. 413.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18137",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.CLI",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "8a86d3ff457044c088ca2969d96f02e1199b6266",
+   "excerpt": "(a.d. 413 OR 414.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18138",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.CLI/from-p21",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "51b8fc2ed861748abb76f8a2f5c05132b5ca4945",
+   "excerpt": "(Cætera desunt.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18140",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.CLIX",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "fff353550bd5ff2b79da3de93b849db099c01623",
+   "excerpt": "(a.d. 415.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18139",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.CLVIII",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "78f130d7b8eec6ba0a8841797c235329273fd05e",
+   "excerpt": "(a.d. 414.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18141",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.CLXIII",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "78f130d7b8eec6ba0a8841797c235329273fd05e",
+   "excerpt": "(a.d. 414.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18142",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.CLXIV",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "78f130d7b8eec6ba0a8841797c235329273fd05e",
+   "excerpt": "(a.d. 414.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18146",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.CLXIX",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "fff353550bd5ff2b79da3de93b849db099c01623",
+   "excerpt": "(a.d. 415.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18143",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.CLXV",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "433c46285d262387fc8a5bf1d99fb93aad18e431",
+   "excerpt": "(a.d. 410.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18144",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.CLXVI",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "fff353550bd5ff2b79da3de93b849db099c01623",
+   "excerpt": "(a.d. 415.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18145",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.CLXVII",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "fff353550bd5ff2b79da3de93b849db099c01623",
+   "excerpt": "(a.d. 415.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18147",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.CLXXII",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "9300291d62d15235506ff37acb0e2f528b4d2dcc",
+   "excerpt": "(a.d. 416.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18148",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.CLXXII",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "8929cb905eebc7ddddb5ebcdf4adf847a9759f6c",
+   "excerpt": "(As a postscript.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18149",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.CLXXIII",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "9300291d62d15235506ff37acb0e2f528b4d2dcc",
+   "excerpt": "(a.d. 416.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18150",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.CLXXX",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "9300291d62d15235506ff37acb0e2f528b4d2dcc",
+   "excerpt": "(a.d. 416.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18151",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.CLXXX/from-p10",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "bc8defb95801aa8bfd9d7afd1a0935083b763406",
+   "excerpt": "[For translation of Letter CLXXXV. to Count Boniface, containing an exhaustive history of the Donatist schism, see Anti…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18153",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.CLXXXIX",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "d9a844cc5c8f81b4d10f0ba50542cc9500e66034",
+   "excerpt": "(a.d. 418.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18152",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.CLXXXVIII",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "9300291d62d15235506ff37acb0e2f528b4d2dcc",
+   "excerpt": "(a.d. 416.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18154",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.CXCI",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "d9a844cc5c8f81b4d10f0ba50542cc9500e66034",
+   "excerpt": "(a.d. 418.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18155",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.CXCII",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "d9a844cc5c8f81b4d10f0ba50542cc9500e66034",
+   "excerpt": "(a.d. 418.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18156",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.CXCV",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "d9a844cc5c8f81b4d10f0ba50542cc9500e66034",
+   "excerpt": "(a.d. 418.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18108",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.CXI",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "b3d39c96b0b9c1b4987c497deb67e23bced8d938",
+   "excerpt": "(November, a.d. 409.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18130",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.CXLIII",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "930d5554057af82bd51ce3aab891e0e044a42d85",
+   "excerpt": "(a.d. 412.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18131",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.CXLIV",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "930d5554057af82bd51ce3aab891e0e044a42d85",
+   "excerpt": "(a.d. 412.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18132",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.CXLV",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "d122a744e05b6874ddb6ec423b79217441c04f4e",
+   "excerpt": "(a.d. 412 or 413.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18133",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.CXLVI",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "63d77075510b1fd5a461edd6bdbfda7e1ec8936e",
+   "excerpt": "(a.d. 413.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18134",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.CXLVI",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "a58995bb121d362cda784c40f578db7609cd8ffc",
+   "excerpt": "(In another hand)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18135",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.CXLVIII",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "63d77075510b1fd5a461edd6bdbfda7e1ec8936e",
+   "excerpt": "(a.d. 413.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18109",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.CXV",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "433c46285d262387fc8a5bf1d99fb93aad18e431",
+   "excerpt": "(a.d. 410.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18110",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.CXVI",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "29d869345363b2304bcf67fa4429931bde21e643",
+   "excerpt": "(Enclosed in the Foregoing Letter.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18111",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.CXVII",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "433c46285d262387fc8a5bf1d99fb93aad18e431",
+   "excerpt": "(a.d. 410.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18112",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.CXVIII",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "433c46285d262387fc8a5bf1d99fb93aad18e431",
+   "excerpt": "(a.d. 410.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18113",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.CXXII",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "433c46285d262387fc8a5bf1d99fb93aad18e431",
+   "excerpt": "(a.d. 410.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18114",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.CXXIII",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "433c46285d262387fc8a5bf1d99fb93aad18e431",
+   "excerpt": "(a.d. 410.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18115",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.CXXIV",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "b13fc5537f35309fbdbde6fec1ff0a2f23f1e814",
+   "excerpt": "(a.d. 411.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18116",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.CXXV",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "b13fc5537f35309fbdbde6fec1ff0a2f23f1e814",
+   "excerpt": "(a.d. 411.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18117",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.CXXVI",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "b13fc5537f35309fbdbde6fec1ff0a2f23f1e814",
+   "excerpt": "(a.d. 411.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18118",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.CXXX",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "930d5554057af82bd51ce3aab891e0e044a42d85",
+   "excerpt": "(a.d. 412.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18119",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.CXXX/from-p51",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "cf3cb7c55c5db54e8a2e614d7e9d64f2b326b6be",
+   "excerpt": "[contentment in English version]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18120",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.CXXX/from-p51",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "daf0e39cba45d79630eaf9d137b632a94551bd61",
+   "excerpt": "Chap. VII.—"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18121",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.CXXXI",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "930d5554057af82bd51ce3aab891e0e044a42d85",
+   "excerpt": "(a.d. 412.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18122",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.CXXXI",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "0e700c64fed7f4b6c0df7cfef12d3f2c42dbe90b",
+   "excerpt": "(In another hand.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18123",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.CXXXII",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "930d5554057af82bd51ce3aab891e0e044a42d85",
+   "excerpt": "(a.d. 412.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18124",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.CXXXIII",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "930d5554057af82bd51ce3aab891e0e044a42d85",
+   "excerpt": "(a.d. 412.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18129",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.CXXXIX",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "930d5554057af82bd51ce3aab891e0e044a42d85",
+   "excerpt": "(a.d. 412.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18125",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.CXXXV",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "930d5554057af82bd51ce3aab891e0e044a42d85",
+   "excerpt": "(a.d. 412.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18183",
+  "scope": "passage",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.CXXXV",
+  "passage_id": "6dbacb43-2e71-577a-8f4f-769b608ec731",
+  "reason": "rule-a",
+  "detail": "Rule A: a letter of Volusianus, a pagan senator, to Augustine, asking him to answer his doubts of the faith; he was baptized only when dying, in 437, and was not a Christian when he wrote (docs/research/R1-rule-a-dating.md, 5.6a addendum (Augustine, NPNF1-01)).",
+  "tombstone": "Removed because its author was not a Christian.",
+  "church_act": null,
+  "span": null,
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18184",
+  "scope": "passage",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.CXXXV/from-p9",
+  "passage_id": "8c3519ca-821b-55bd-ba70-5ae2f3478780",
+  "reason": "rule-a",
+  "detail": "Rule A: a letter of Volusianus, a pagan senator, to Augustine, asking him to answer his doubts of the faith; he was baptized only when dying, in 437, and was not a Christian when he wrote (docs/research/R1-rule-a-dating.md, 5.6a addendum (Augustine, NPNF1-01)).",
+  "tombstone": "Removed because its author was not a Christian.",
+  "church_act": null,
+  "span": null,
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18126",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.CXXXVI",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "930d5554057af82bd51ce3aab891e0e044a42d85",
+   "excerpt": "(a.d. 412.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18127",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.CXXXVII",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "930d5554057af82bd51ce3aab891e0e044a42d85",
+   "excerpt": "(a.d. 412.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18128",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.CXXXVIII",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "930d5554057af82bd51ce3aab891e0e044a42d85",
+   "excerpt": "(a.d. 412.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18001",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.I",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "06eb8cd3d84dd301bdd4beeed29a71ad1d017307",
+   "excerpt": "(a.d. 386.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18002",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.II",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "06eb8cd3d84dd301bdd4beeed29a71ad1d017307",
+   "excerpt": "(a.d. 386.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18003",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.III",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "e304b349df6c6610087733872e44422173c506f1",
+   "excerpt": "(a.d. 387.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18004",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.IV",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "e304b349df6c6610087733872e44422173c506f1",
+   "excerpt": "(a.d. 387.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18009",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.IX",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "6805c9c8a3352f65c8a84f0176e93455d911c8b1",
+   "excerpt": "(a.d. 389.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18050",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.L",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "b2ad2648a2e6948c861d381e979e1aa588e60548",
+   "excerpt": "(a.d. 399.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18051",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.LI",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "e0bcdaff5239727bcd9767229a90543c10bd554f",
+   "excerpt": "(a.d. 399 or 400.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18052",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.LI",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "3d2eeb5c686ab6e12c331800df931cca6958c31a",
+   "excerpt": "An invitation to Crispinus, Donatist bishop at Calama, to discuss the whole question of the Donatist schism."
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18053",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.LI",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "e0b38b2aa661c6ad4006b468891bba76e3913e20",
+   "excerpt": "(No salutation at the beginning of the letter.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18054",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.LIII",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "1f99bfdebc8d406a573ceda843302ed466cd45b5",
+   "excerpt": "(a.d. 400.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18055",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.LIV",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "53e5214754e40e7b42862988bcc82e906bdc9d39",
+   "excerpt": "Styled also Book I. of Replies to Questions of Januarius."
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18056",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.LIV",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "1f99bfdebc8d406a573ceda843302ed466cd45b5",
+   "excerpt": "(a.d. 400.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18060",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.LIX",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "e6191aa083928fe3437001464b5857b9a12c4da5",
+   "excerpt": "(a.d. 401.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18057",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.LV",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "6b53b387e94508c3008a0a23da94967aa0a480d2",
+   "excerpt": "Or Book II. of Replies to Questions of Januarius."
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18058",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.LV",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "1f99bfdebc8d406a573ceda843302ed466cd45b5",
+   "excerpt": "(a.d. 400.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18059",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.LVIII",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "e6191aa083928fe3437001464b5857b9a12c4da5",
+   "excerpt": "(a.d. 401.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18061",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.LX",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "e6191aa083928fe3437001464b5857b9a12c4da5",
+   "excerpt": "(a.d. 401.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18062",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.LXI",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "e6191aa083928fe3437001464b5857b9a12c4da5",
+   "excerpt": "(a.d. 401.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18063",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.LXII",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "5ea50718d2a81ee402951559c29c6aabc8c5adde",
+   "excerpt": "(a.d. 401)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18064",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.LXIII",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "e6191aa083928fe3437001464b5857b9a12c4da5",
+   "excerpt": "(a.d. 401.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18065",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.LXIV",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "e6191aa083928fe3437001464b5857b9a12c4da5",
+   "excerpt": "(a.d. 401.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18070",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.LXIX",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "cb8c401a17f7d90b705684e366ed0e7721dc0fc9",
+   "excerpt": "(a.d. 402.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18066",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.LXV",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "cb8c401a17f7d90b705684e366ed0e7721dc0fc9",
+   "excerpt": "(a.d. 402.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18067",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.LXVI",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "cb8c401a17f7d90b705684e366ed0e7721dc0fc9",
+   "excerpt": "(a.d. 402.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18068",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.LXVII",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "cb8c401a17f7d90b705684e366ed0e7721dc0fc9",
+   "excerpt": "(a.d. 402.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18069",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.LXVIII",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "cb8c401a17f7d90b705684e366ed0e7721dc0fc9",
+   "excerpt": "(a.d. 402.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18071",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.LXXI",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "e432664fd2dc99e53fea0f9b7aadb914fb7dce40",
+   "excerpt": "(a.d. 403.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18072",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.LXXII",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "76556a363081753648bf851da427d01c5285168c",
+   "excerpt": "(a.d. 404.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18073",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.LXXIII",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "76556a363081753648bf851da427d01c5285168c",
+   "excerpt": "(a.d. 404.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18074",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.LXXIV",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "76556a363081753648bf851da427d01c5285168c",
+   "excerpt": "(a.d. 404.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18080",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.LXXIX",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "76556a363081753648bf851da427d01c5285168c",
+   "excerpt": "(a.d. 404.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18081",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.LXXIX",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "aaa1103d1e52304691045b3860e87f0f8180c19e",
+   "excerpt": "A short and stern challenge to some Manichæan teacher who had succeeded Fortunatus (supposed to be Felix)."
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18075",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.LXXV",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "76556a363081753648bf851da427d01c5285168c",
+   "excerpt": "(a.d. 404.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18076",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.LXXV",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "b0052e56d89e8eed0470053ee4fc99278c4d1bd8",
+   "excerpt": "Jerome’s answer to Letters XXVIII., XL., and LXXI."
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18077",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.LXXVI",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "cb8c401a17f7d90b705684e366ed0e7721dc0fc9",
+   "excerpt": "(a.d. 402.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18078",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.LXXVII",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "76556a363081753648bf851da427d01c5285168c",
+   "excerpt": "(a.d. 404.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18079",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.LXXVIII",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "76556a363081753648bf851da427d01c5285168c",
+   "excerpt": "(a.d. 404.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18082",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.LXXXI",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "7505f55720d66f06183ac96319d7ef8ef49f64d9",
+   "excerpt": "(a.d. 405.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18083",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.LXXXII",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "7505f55720d66f06183ac96319d7ef8ef49f64d9",
+   "excerpt": "(a.d. 405.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18084",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.LXXXII",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "64554d0796e471beb70957d9b005f6c988e2e18f",
+   "excerpt": "A Reply to Letters LXXII., LXXV., and LXXXI."
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18085",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.LXXXIII",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "7505f55720d66f06183ac96319d7ef8ef49f64d9",
+   "excerpt": "(a.d. 405.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18086",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.LXXXIV",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "7505f55720d66f06183ac96319d7ef8ef49f64d9",
+   "excerpt": "(a.d. 405.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18091",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.LXXXIX",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "4e7703cdef3152e8de8425eae4fca53611181fdc",
+   "excerpt": "(a.d. 406.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18087",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.LXXXV",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "7505f55720d66f06183ac96319d7ef8ef49f64d9",
+   "excerpt": "(a.d. 405.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18088",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.LXXXVI",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "7505f55720d66f06183ac96319d7ef8ef49f64d9",
+   "excerpt": "(a.d. 405.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18089",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.LXXXVII",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "7505f55720d66f06183ac96319d7ef8ef49f64d9",
+   "excerpt": "(a.d. 405.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18090",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.LXXXVIII",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "4e7703cdef3152e8de8425eae4fca53611181fdc",
+   "excerpt": "(a.d. 406.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18005",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.V",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "c3b610561b290f3c5519d6dc49a5492ee9d9f9f7",
+   "excerpt": "(a.d. 388.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18006",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.VI",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "6805c9c8a3352f65c8a84f0176e93455d911c8b1",
+   "excerpt": "(a.d. 389.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18007",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.VII",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "6805c9c8a3352f65c8a84f0176e93455d911c8b1",
+   "excerpt": "(a.d. 389.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18008",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.VIII",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "6805c9c8a3352f65c8a84f0176e93455d911c8b1",
+   "excerpt": "(a.d. 389.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18010",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.X",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "6805c9c8a3352f65c8a84f0176e93455d911c8b1",
+   "excerpt": "(a.d. 389.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18092",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.XC",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "38f6edfb195fe36e945b06c01077a890af12c90a",
+   "excerpt": "(a.d. 408.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18179",
+  "scope": "passage",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.XC",
+  "passage_id": "8685e422-28e2-5064-b56b-e04f403928cf",
+  "reason": "rule-a",
+  "detail": "Rule A: a letter of Nectarius, a pagan citizen of Calama, pleading for his town after the riot against the church there (Augustine's Letters XCI and CIV answer him); its author was not a Christian (docs/research/R1-rule-a-dating.md, 5.6a addendum (Augustine, NPNF1-01)).",
+  "tombstone": "Removed because its author was not a Christian.",
+  "church_act": null,
+  "span": null,
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18093",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.XCI",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "38f6edfb195fe36e945b06c01077a890af12c90a",
+   "excerpt": "(a.d. 408.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18094",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.XCII",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "38f6edfb195fe36e945b06c01077a890af12c90a",
+   "excerpt": "(a.d. 408.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18095",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.XCIII",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "38f6edfb195fe36e945b06c01077a890af12c90a",
+   "excerpt": "(a.d. 408.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18096",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.XCIII/from-p25",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "c3c14e61e883e8379983e07e91a1df7814c81bea",
+   "excerpt": "[cut off, E.V.]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18102",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.XCIX",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "fff0477a9cbec580ba51080c5213a11500996da1",
+   "excerpt": "(a.d. 408 or Beginning of 409.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18097",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.XCV",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "38f6edfb195fe36e945b06c01077a890af12c90a",
+   "excerpt": "(a.d. 408.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18098",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.XCV/from-p30",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "6bb0a7fcf6dc61d7fbe19e9f37a683104cc44411",
+   "excerpt": "(This sentence is added by another hand.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18099",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.XCVI",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "38f6edfb195fe36e945b06c01077a890af12c90a",
+   "excerpt": "(a.d. 408.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18100",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.XCVII",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "38f6edfb195fe36e945b06c01077a890af12c90a",
+   "excerpt": "(a.d. 408.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18101",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.XCVIII",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "38f6edfb195fe36e945b06c01077a890af12c90a",
+   "excerpt": "(a.d. 408.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18011",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.XI",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "6805c9c8a3352f65c8a84f0176e93455d911c8b1",
+   "excerpt": "(a.d. 389.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18012",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.XIII",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "6805c9c8a3352f65c8a84f0176e93455d911c8b1",
+   "excerpt": "(a.d. 389.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18013",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.XIV",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "6805c9c8a3352f65c8a84f0176e93455d911c8b1",
+   "excerpt": "(a.d. 389.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18018",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.XIX",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "668fdeb2938574f54ce52933b1969f92ec39a276",
+   "excerpt": "(a.d. 390.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18041",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.XL",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "f2430382c0691643ab15aa501c627941dbc10c95",
+   "excerpt": "(a.d. 397.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18042",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.XLI",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "f2430382c0691643ab15aa501c627941dbc10c95",
+   "excerpt": "(a.d. 397.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18043",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.XLII",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "f2430382c0691643ab15aa501c627941dbc10c95",
+   "excerpt": "(a.d. 397.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18044",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.XLIII",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "f2430382c0691643ab15aa501c627941dbc10c95",
+   "excerpt": "(a.d. 397.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18045",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.XLIV",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "b5e077d249a07213657fa660107bd1faf62dfe45",
+   "excerpt": "(a.d. 398.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18046",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.XLVI",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "b5e077d249a07213657fa660107bd1faf62dfe45",
+   "excerpt": "(a.d. 398.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18047",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.XLVI",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "e8c6575fd33d39ef279993c1a4e5bf1e306df58b",
+   "excerpt": "A letter propounding several cases of conscience."
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18048",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.XLVII",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "b5e077d249a07213657fa660107bd1faf62dfe45",
+   "excerpt": "(a.d. 398.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18049",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.XLVIII",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "b5e077d249a07213657fa660107bd1faf62dfe45",
+   "excerpt": "(a.d. 398.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18014",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.XV",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "668fdeb2938574f54ce52933b1969f92ec39a276",
+   "excerpt": "(a.d. 390.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18015",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.XVI",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "b8b219b343e7fe86fb3c5b4d3d4cb1f9a6bee2e3",
+   "excerpt": "(a.d. 390)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18177",
+  "scope": "passage",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.XVI",
+  "passage_id": "a9e0bee9-cdf6-5b92-8e63-5044b0f5ee45",
+  "reason": "rule-a",
+  "detail": "Rule A: a letter of Maximus of Madaura, the pagan grammarian, to Augustine, defending the gods of the city against the martyrs; its author was not a Christian (docs/research/R1-rule-a-dating.md, 5.6a addendum (Augustine, NPNF1-01)).",
+  "tombstone": "Removed because its author was not a Christian.",
+  "church_act": null,
+  "span": null,
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18178",
+  "scope": "passage",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.XVI/from-p9",
+  "passage_id": "5b0b5b3d-a166-57ca-b799-ff0a2d43fe85",
+  "reason": "rule-a",
+  "detail": "Rule A: a letter of Maximus of Madaura, the pagan grammarian, to Augustine, defending the gods of the city against the martyrs; its author was not a Christian (docs/research/R1-rule-a-dating.md, 5.6a addendum (Augustine, NPNF1-01)).",
+  "tombstone": "Removed because its author was not a Christian.",
+  "church_act": null,
+  "span": null,
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18016",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.XVII",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "668fdeb2938574f54ce52933b1969f92ec39a276",
+   "excerpt": "(a.d. 390.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18017",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.XVIII",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "668fdeb2938574f54ce52933b1969f92ec39a276",
+   "excerpt": "(a.d. 390.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18019",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.XX",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "668fdeb2938574f54ce52933b1969f92ec39a276",
+   "excerpt": "(a.d. 390.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18020",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.XXI",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "9640bebc1b9c03d243b1b18b934a850110688a29",
+   "excerpt": "(a.d. 391.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18021",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.XXII",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "afc56ee7c971e83b65cf210171cb2722ea5c0bd0",
+   "excerpt": "(a.d. 392.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18022",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.XXIII",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "afc56ee7c971e83b65cf210171cb2722ea5c0bd0",
+   "excerpt": "(a.d. 392.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18027",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.XXIX",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "569e58eb7f406bd6cb4bdc5734b69f11953d5a7b",
+   "excerpt": "(a.d. 395.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18023",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.XXV",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "ee3ca1ae76de0b1c38d13c604fb39f74039876dd",
+   "excerpt": "(a.d. 394.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18024",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.XXVI",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "569e58eb7f406bd6cb4bdc5734b69f11953d5a7b",
+   "excerpt": "(a.d. 395.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18025",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.XXVII",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "569e58eb7f406bd6cb4bdc5734b69f11953d5a7b",
+   "excerpt": "(a.d. 395.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18026",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.XXVIII",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "5d14538526cb5eda52aaf74cfcfa5012f7685f76",
+   "excerpt": "(a.d. 394 OR 395.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18028",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.XXX",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "30954850623f73c057b933d1334f0f7466485c92",
+   "excerpt": "(a.d. 396.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18029",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.XXX",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "bcd22c6aab33a48ce83cbf1daf550300e1270fe6",
+   "excerpt": "This letter of Paulinus was written before receiving a reply to his former letter, No. 27, p. 248."
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18030",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.XXXI",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "30954850623f73c057b933d1334f0f7466485c92",
+   "excerpt": "(a.d. 396.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18031",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.XXXIII",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "30954850623f73c057b933d1334f0f7466485c92",
+   "excerpt": "(a.d. 396.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18032",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.XXXIV",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "30954850623f73c057b933d1334f0f7466485c92",
+   "excerpt": "(a.d. 396.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18040",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.XXXIX",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "f2430382c0691643ab15aa501c627941dbc10c95",
+   "excerpt": "(a.d. 397.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18033",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.XXXV",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "30954850623f73c057b933d1334f0f7466485c92",
+   "excerpt": "(a.d. 396.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18034",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.XXXV",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "40d2eb16c4e7fa42f5d7ccef839ee9d29462218c",
+   "excerpt": "(Another letter to Eusebius on the same subject.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18035",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.XXXVI",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "30954850623f73c057b933d1334f0f7466485c92",
+   "excerpt": "(a.d. 396.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18036",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.XXXVI/from-p24",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "27badbad036d45bcf06d4689b55dd01a2dc73cc7",
+   "excerpt": ". . . . . . . . . ."
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18037",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.XXXVI/from-p24",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "a9ef13dd86628b8f2e83163b02f8086e3a5b3df5",
+   "excerpt": "We have no compunction in passing over about eight columns here of this letter, in which Augustin exposes, with a tedio…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18038",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.XXXVII",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "f2430382c0691643ab15aa501c627941dbc10c95",
+   "excerpt": "(a.d. 397.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18039",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.XXXVIII",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "f2430382c0691643ab15aa501c627941dbc10c95",
+   "excerpt": "(a.d. 397.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
   "id": "rm-0017",
   "scope": "class",
   "collection": "church-fathers",
