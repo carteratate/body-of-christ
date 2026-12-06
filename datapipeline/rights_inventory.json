@@ -11757,6 +11757,24 @@
   "planned_for": null
  },
  {
+  "work": "The Faith of Our Fathers",
+  "author": "James Gibbons",
+  "collection": "medieval",
+  "source_path": "theologians/pg27435.txt",
+  "document_id": "3ac889d8-ad8a-5483-af4b-4260c5af6e52",
+  "edition": "the ninety-third, carefully revised and enlarged edition (Baltimore: John Murphy, 1917); Project Gutenberg eBook #27435",
+  "translator": null,
+  "first_published": 1876,
+  "source_url": "https://www.gutenberg.org/cache/epub/27435/pg27435.txt",
+  "status": "pd-us-pre-1931",
+  "rights_holder": null,
+  "renewal_search": null,
+  "credit_line": "Sourced via Project Gutenberg",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null
+ },
+ {
   "work": "An Essay in Aid of a Grammar of Assent",
   "author": "John Henry Newman",
   "collection": "medieval",

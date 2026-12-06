@@ -539,6 +539,12 @@ Webb translated from Gerberon's edition as Migne reprints it (PL 158; his introd
 
 **Rule A.** The Holy Office examined her writings and found in them doctrine enough to prove her sanctity (Catholic Encyclopedia); she was beatified in 1675 and canonised in 1737. D'Alpa (p. 65) reports the works in the Spanish (1575, 1583–84) and Portuguese (1581) Indexes, never the Roman; the Holy Office's approval supersedes them. Nothing applies.
 
+## Addendum (5.6b, 5 Dec 2026): Gibbons's The Faith of Our Fathers (1876; the 1917 edition)
+
+**Rule H.** The book is James Gibbons's own, first published in December 1876, when he was Bishop of Richmond (the first preface is dated Richmond, 21 November 1876); he revised and enlarged it through its editions, and the file is the ninety-third (John Murphy, Baltimore, 1917), with his prefaces of 1879, 1895 and 1917.
+
+**Rule A.** Gibbons was a Catholic all his life; he was Archbishop of Baltimore from 1877 and a cardinal from 1886. No Church act concerns the book. Leo XIII's letter *Testem Benevolentiae* (1899), addressed to him, concerns the opinions called "Americanism", not this work. Nothing applies.
+
 ## Files
 
 - `datapipeline/registry/rule_a_R1.json`: 216 entries, as described above, and 16 more for Cyprian's correspondents since 3.1 (232).

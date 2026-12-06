@@ -576,6 +576,7 @@ WRITTEN_IN_ENGLISH = frozenset({
     "aa025880-d498-584b-9a94-3dcc53266306",   # The Catholic Church and Conversion
     "5c1570db-b85e-57de-8e9d-27ecf862994a",   # Lectures on the History of the Turks
     "840e4eb1-2f80-57f1-ad88-c95870dbfbc7",   # The Dream of Gerontius
+    "3ac889d8-ad8a-5483-af4b-4260c5af6e52",   # The Faith of Our Fathers
 })
 
 

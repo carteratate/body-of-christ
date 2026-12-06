@@ -125,6 +125,9 @@ class ThmlWork:
     ebook: int | None = None
     note_style: gutenberg_text.NoteStyle | None = None
     verse: bool = False        # a poem: its indented blocks are verse (`gutenberg_text`)
+    # Tables a Gutenberg text sets in columns: (header line, column starts), read column
+    # by column (`gutenberg_text.unfold_columns`).
+    columns: tuple[tuple[str, tuple[int, ...]], ...] = ()
 
     @property
     def source_key(self) -> str:
@@ -968,6 +971,9 @@ TEXT_APPARATUS = {
     # Historical Sketches I, of which the Turks are built: the title page, dedication and
     # the work's own title lines; its contents; its chronological tables, to where the
     # reading stops.
+    # Gibbons: the title page, contents and dedication before the first preface, and the
+    # index after the last chapter (its footnotes are read as notes).
+    "pg27435.txt": ((None, "PREFACE TO THE ELEVENTH EDITION."), ("INDEX.", None)),
     "pg21859.txt": ((None, "PREFATORY NOTICE."),
                     ("THE TURKS.", ("I.", "THE MOTHER COUNTRY OF THE TURKS.")),
                     ("CHRONOLOGICAL TABLES.", None)),
@@ -1477,6 +1483,56 @@ def _turks_chapters(root):
         return "text"
 
     return _text_chapters(_cut(paras, classify, "pg21859.txt", loose=False))
+
+
+# The Faith of Our Fathers (1876; the ninety-third edition, John Murphy, 1917): the four
+# prefaces, the introduction and the thirty-one chapters. Left out: the title page, the
+# contents, the dedication (an inscription) and the index (`TEXT_APPARATUS`), and
+# Gibbons's notes (rule G; their Scripture references kept as footnotes). A chapter's
+# "Chapter I." line and the title in capitals under it lead it, level 1; the sections of
+# chapters XII, XIV, XVIII and XXVI ("I. How The Popes Acquired Temporal Power.") are
+# level 2. Chapter V's table of the Apostolic Church, the Catholic Church and the
+# Protestant churches is set in three columns, read column by column
+# (`ThmlWork.columns`): each row's three cells are paragraphs, in order. Chapter XXVI's
+# three tables of figures (homicides, convictions, illegitimacy) are read as printed, a
+# paragraph each, and listed in `not_headings`.
+_GIBBONS_UNITS = {"PREFACE TO THE ELEVENTH EDITION.": "Preface to the Eleventh Edition",
+                  "PREFACE TO THE FORTY-SEVENTH EDITION.": "Preface to the Forty-Seventh Edition",
+                  "PREFACE.": "Preface",
+                  "PREFACE TO EIGHTY-THIRD REVISED EDITION.":
+                      "Preface to the Eighty-Third Revised Edition",
+                  "INTRODUCTION.": "Introduction"}
+_GIBBONS_CHAPTER = re.compile(r"^Chapter ([IVXL]+)\.$")
+_GIBBONS_SECTION = re.compile(r"^(?:I|II|III)\. [A-Z].*[.?]$")
+GIBBONS_TABLE = ("Apostolic Church.         Catholic Church.          Protestant Churches.",
+                 (0, 26, 52))
+
+
+def _gibbons_chapters(root):
+    paras = list(root[0])
+    apparatus = text_apparatus("pg27435.txt", [_text(p) for p in paras])
+    state = {"chapter": False}
+
+    def classify(k, text, unit):
+        if k in apparatus:
+            return "drop"
+        if text in _GIBBONS_UNITS:
+            return _Unit(None, _GIBBONS_UNITS[text])
+        if m := _GIBBONS_CHAPTER.match(text):
+            state["chapter"] = True
+            return _Unit(None, f"Chapter {m.group(1)}")
+        if state["chapter"] and unit is not None and unit.body == 0:
+            state["chapter"] = False
+            # Each word after a dash opens a heading of its own (Chapter XIX's
+            # "Grace—The Sacraments—Original Sin—…"); "Etc." keeps its point.
+            title = re.sub(r"—(\w)", lambda m: "—" + m.group(1).upper(), _caps_title(text))
+            unit.label += ". " + (title + "." if title.endswith(" Etc") else title)
+            return "title"
+        if _GIBBONS_SECTION.match(text) and len(text) < 80:
+            return "subheading"
+        return "text"
+
+    return _text_chapters(_cut(paras, classify, "pg27435.txt", loose=False))
 
 
 # The Idea of a University (no title page in the file): the preface; the nine discourses
@@ -2894,6 +2950,14 @@ WORKS: tuple[ThmlWork, ...] = (
              note_style=gutenberg_text.NoteStyle(
                  heading="FOOTNOTES:", repeated=True,
                  stop="PERSONAL AND LITERARY CHARACTER OF CICERO.")),
+    # Gibbons wrote in English (first edition December 1876): no translation.
+    ThmlWork(file="pg27435.txt", url="https://www.gutenberg.org/cache/epub/27435/pg27435.txt",
+             title="The Faith of Our Fathers", author="James Gibbons", year=1876,
+             translation=None, chapters=_gibbons_chapters, genre="other",
+             title_classes=frozenset({_HEADING_CLASS}), ebook=27435,
+             note_style=gutenberg_text.NoteStyle(caller=_NOTE_NUMBER, note=_NOTE_LINE,
+                                                 heading="FOOTNOTES"),
+             columns=(GIBBONS_TABLE,)),
     ThmlWork(file="pg48927.txt", url="https://www.gutenberg.org/cache/epub/48927/pg48927.txt",
              title="The Dream of Gerontius", author="John Henry Newman", year=1865,
              translation=None, chapters=_gerontius_chapters, genre="poem",
@@ -2980,7 +3044,7 @@ _WORK_TITLES = {("suso-wisdom.xml", "ii.iv"): "Preface",
 
 def build_work(work: ThmlWork) -> Document:
     path = os.path.join(_SRC, work.file)
-    root = (gutenberg_text.read_root(path, work.note_style, work.verse) if work.ebook
+    root = (gutenberg_text.read_root(path, work.note_style, work.verse, work.columns) if work.ebook
             else _read_root(path))
     chapters = work.chapters(root)
     _verse_blocks([div for _, div, _ in chapters], work)

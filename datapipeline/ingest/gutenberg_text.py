@@ -35,12 +35,60 @@ ITALIC = re.compile(r"_([^_]+)_")
 ALL_ITALIC = re.compile(r"^_[^_]+_\.?$")
 
 
-def book_text(raw: str) -> str:
-    """The book: what stands between the START and END lines."""
+def book_text(raw: str, columns: tuple[tuple[str, tuple[int, ...]], ...] = ()) -> str:
+    """The book: what stands between the START and END lines, with each table printed in
+    columns (`columns`: its header line and where each column starts) read column by
+    column (`unfold_columns`)."""
     start, end = START.search(raw), END.search(raw)
     if not start or not end:
         raise ValueError("no Project Gutenberg START and END lines")
-    return raw[start.end():end.start()]
+    text = raw[start.end():end.start()]
+    for header, starts in columns:
+        text = unfold_columns(text, header, starts)
+    return text
+
+
+_COLUMN_GAP = re.compile(r"\S {2,}\S")
+
+
+def unfold_columns(text: str, header: str, starts: tuple[int, ...]) -> str:
+    """A table set in fixed-width columns, a row to a block of lines and the blocks parted
+    by blank lines (5.6b's Gibbons, "Apostolic Church. Catholic Church. Protestant
+    Churches."), read column by column: each row's columns become paragraphs of their
+    own, in order, so a sentence no longer runs across its neighbours. The header line
+    stays. The table ends at the first block whose first line has no gap of two spaces or
+    more between words, as a row's has between its columns. A word that crosses a
+    column's start is an error."""
+    lines = text.split("\n")
+    at = next(k for k, line in enumerate(lines) if line.rstrip() == header)
+    out = lines[:at + 1]
+    k = at + 1
+    while k < len(lines):
+        if not lines[k].strip():
+            out.append(lines[k])
+            k += 1
+            continue
+        block = []
+        while k < len(lines) and lines[k].strip():
+            block.append(lines[k])
+            k += 1
+        if not _COLUMN_GAP.search(block[0]):
+            out += block              # the text after the table: no gap between columns
+            break
+        cells: list[list[str]] = [[] for _ in starts]
+        for line in block:
+            for c in starts[1:]:
+                if c < len(line) and line[c - 1] != " " and line[c] != " ":
+                    raise ValueError(f"a word crosses column {c}: {line!r}")
+            for n, (a, b) in enumerate(zip(starts, (*starts[1:], None))):
+                cell = line[a:b].strip()
+                if cell:
+                    cells[n].append(cell)
+        for n, cell in enumerate(cells):
+            if cell:
+                out += ([""] if n else []) + cell
+    out += lines[k:]
+    return "\n".join(out)
 
 
 # A line's number in the right margin ("… my brow,                10"), after its text.
@@ -168,12 +216,13 @@ def match_notes(texts: list[str], notes: list[tuple[str, str, int]], style: Note
     return out
 
 
-def read_root(path: str, style: NoteStyle | str | None, verse: bool = False) -> Element:
+def read_root(path: str, style: NoteStyle | str | None, verse: bool = False,
+              columns: tuple[tuple[str, tuple[int, ...]], ...] = ()) -> Element:
     with open(path, encoding="utf-8", newline="") as f:
         raw = f.read().replace("\r\n", "\n")
     if isinstance(style, str):
         style = NoteStyle(heading=style)
-    paras, notes = split_notes(paragraphs(book_text(raw), verse), style)
+    paras, notes = split_notes(paragraphs(book_text(raw, columns), verse), style)
     called = match_notes([text for text, _ in paras], notes, style) if style else {}
     root = Element("ThML")
     div = Element("div1", {"id": "text"})

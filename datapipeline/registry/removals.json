@@ -80690,6 +80690,25 @@
   "added_on": "2026-11-28"
  },
  {
+  "id": "rm-10650",
+  "scope": "class",
+  "collection": "medieval",
+  "document_id": "3ac889d8-ad8a-5483-af4b-4260c5af6e52",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Gibbons's footnotes (Project Gutenberg prints them after the index, called by number in parentheses): his authorities and Scripture references; only their count is kept, as editor_note_count, and the Scripture references as footnotes.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 545
+  },
+  "judgment": null,
+  "added_by": "5.6b",
+  "added_on": "2026-12-05"
+ },
+ {
   "id": "rm-10601",
   "scope": "class",
   "collection": "medieval",

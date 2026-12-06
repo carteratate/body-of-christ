@@ -78,6 +78,7 @@ def test_the_documents_under_the_collection_key():
                             "The Devotions of Saint Anselm",
                             "The Dream of Gerontius",
                             "The Everlasting Man",
+                            "The Faith of Our Fathers",
                             "The Glories of Mary",
                             "The Idea of a University",
                             "The Interior Castle",
@@ -97,7 +98,7 @@ def test_the_documents_under_the_collection_key():
                             "Anonymous", "Walter Hilton", "Blaise Pascal", "G. K. Chesterton",
                             "Thomas Aquinas (compiler)", "Jean-Pierre de Caussade",
                             "Catherine of Siena", "Bernard of Clairvaux", "Anselm",
-                            "Henry Suso", "Catherine of Genoa")
+                            "Henry Suso", "Catherine of Genoa", "James Gibbons")
         # The source key is the file's path under sources/.
         assert "../" + d.metadata["source_key"] == d.metadata["source_file"]
     assert (_castle().year, _life().year) == (1577, 1565)
@@ -1671,3 +1672,46 @@ def test_genoa_is_three_works_credited_as_scholarship_holds():
     # The file's "CHAPTER XLL", between XL and XLII, reads XLI in label and text.
     assert any(label.startswith("Life · Chapter XLI. In what manner") for label in labels)
     assert "CHAPTER XLL" not in _text(doc)
+
+
+# --------------------------------------------------------------------------- Gibbons
+
+
+def test_faith_of_our_fathers_is_the_prefaces_introduction_and_chapters():
+    doc = _built()["The Faith of Our Fathers"]
+    labels = _labels(doc)
+    assert labels[:5] == ["Preface to the Eleventh Edition",
+                          "Preface to the Forty-Seventh Edition", "Preface",
+                          "Preface to the Eighty-Third Revised Edition", "Introduction"]
+    assert labels[5] == "Chapter I. The Blessed Trinity, the Incarnation, Etc."
+    assert labels[-1] == "Chapter XXXI. Matrimony" and len(labels) == 36
+    assert ("Chapter XIX. Grace—The Sacraments—Original Sin—Baptism—Its Necessity—Its "
+            "Effects—Manner of Baptizing") in labels
+    assert (doc.year, doc.translation) == (1876, None)
+    # A chapter's number and title lead it; a section is level 2.
+    twelfth = next(p for p in doc.passages if p.chapter_label.startswith("Chapter XII."))
+    assert _heads(twelfth) == [("Chapter XII.", 1, False),
+                               ("TEMPORAL POWER OF THE POPES.", 1, True),
+                               ("I. How The Popes Acquired Temporal Power.", 2, False)]
+    text = _text(doc)
+    for gone in ("Ninety-third Carefully Revised", "Affectionately Dedicated",
+                 "Abraham, dear to Jehovah", "Dryden, Hind and Panther"):
+        assert gone not in text, gone
+    # Chapter V's table, set in three columns, reads a cell to a paragraph, in order.
+    assert ("1. Our Savior gives pre-eminence to Peter over the other Apostles: “I will "
+            "give to thee the keys of the kingdom of heaven.”") in text
+    assert ("\n\nThe Catholic Church gives the primacy of honor and jurisdiction to Peter and "
+            "to his successors.\n\nAll other Christian communions practically deny Peter’s "
+            "supremacy over the other Apostles.") in text
+    # Gibbons's notes are counted; their Scripture references stay as footnotes.
+    assert sum(p.metadata.get("editor_note_count", 0) for p in doc.passages) == 545
+    assert sum(len(p.metadata.get("footnotes") or []) for p in doc.passages) == 304
+
+
+def test_unfold_columns_reads_a_table_column_by_column():
+    from ingest.gutenberg_text import unfold_columns
+    text = ("Before.\n\nOne.      Two.\n\n1. a b    c d\ne f       g\n\n2. h      i\n\n"
+            "After the table, a sentence.\n")
+    assert unfold_columns(text, "One.      Two.", (0, 10)) == (
+        "Before.\n\nOne.      Two.\n\n1. a b\ne f\n\nc d\ng\n\n2. h\n\ni\n\n"
+        "After the table, a sentence.\n")

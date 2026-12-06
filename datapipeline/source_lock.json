@@ -7819,6 +7819,16 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/pg27435.txt",
+  "sha256": "5ee9dbeb4ec27cde2146eedc74147d1d5893ca416d6098f60b9ad8b19807f3fe",
+  "bytes": 768353,
+  "url": "https://www.gutenberg.org/cache/epub/27435/pg27435.txt",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/pg21859.txt",
   "sha256": "089560f1bea2f90461b510fced0e81cd6c0c4ebba083d7027f0d809e065e6d7e",
   "bytes": 871648,
