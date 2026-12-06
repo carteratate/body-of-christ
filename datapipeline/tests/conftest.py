@@ -6,6 +6,13 @@ import pytest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+# The build cache judges data files against what this process loads, so it takes its
+# baseline now, before any other conftest or test module imports an adapter (some read
+# data files at import).
+import build_cache  # noqa: E402
+
+build_cache.note_loaded_data()
+
 
 def pytest_configure(config):
     """Set stub environment variables before any test module imports config.
