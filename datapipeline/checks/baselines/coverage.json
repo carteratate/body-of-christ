@@ -1510,8 +1510,8 @@
    "pct": 99.92
   },
   "medieval/../theologians/pg16309.txt": {
-   "body_chars": 187917,
-   "covered_chars": 187917,
+   "body_chars": 188612,
+   "covered_chars": 188612,
    "pct": 100.0
   },
   "medieval/../theologians/pg21859.txt": {
@@ -5168,8 +5168,8 @@
   "dbae1e36-3351-5963-abc4-1e448eafb63f": {
    "collection": "medieval",
    "source_file": "../theologians/pg16309.txt",
-   "body_chars": 187917,
-   "covered_chars": 187917,
+   "body_chars": 188612,
+   "covered_chars": 188612,
    "pct": 100.0
   },
   "dc1ce3df-36b5-53c0-a8d6-2f667dd900ec": {

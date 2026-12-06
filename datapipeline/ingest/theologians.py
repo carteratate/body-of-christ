@@ -428,6 +428,13 @@ _NOTE_CALL = re.compile(r"\[\d+\](?=\u2063)")
 # file reads, as it should read). The Ninth Meditation's subject reads "upon to you"; the
 # same file's contents, from the same edition, prints "open to you".
 TEXT_FIXES = {("desales-devout_life.xml", "iii.xvii-p2"): (("upon to you", "open to you"),),
+              # Benson's Paradoxes: italic marks the transcription leaves unpaired (the
+              # preface's opening one, and three in the sermons; on p51 the stray one may
+              # be earlier, after "trusted", but the build keeps no italics either way).
+              ("pg16309.txt", "p4"): (("_These sermons", "These sermons"),),
+              ("pg16309.txt", "p51"): (("and now--_!", "and now--!"),),
+              ("pg16309.txt", "p112"): (("sinners_.", "sinners."),),
+              ("pg16309.txt", "p231"): (("His obedience_.", "His obedience."),),
               # The editors' remarks Bernard's file prints in brackets or parentheses inside
               # the text: a cross-reference, three variant readings, a "[sic]" on the
               # print's misspelling, a gloss, an alternative rendering and "cited from
@@ -502,10 +509,6 @@ TEXT_FIXES = {("desales-devout_life.xml", "iii.xvii-p2"): (("upon to you", "open
               # The CCEL file's insertions in The Everlasting Man, none in the 1925 text:
               # a title ("[Manalive]"), a gloss ("[i.e. Jesus]"), a missing letter
               # ("journalist[s]") and, after Mantalini's "demd", "(sic) [damned? dimmed?]".
-              # Benson's Paradoxes: italic marks the transcription leaves unpaired.
-              ("pg16309.txt", "p51"): (("and now--_!", "and now--!"),),
-              ("pg16309.txt", "p112"): (("sinners_.", "sinners."),),
-              ("pg16309.txt", "p231"): (("His obedience_.", "His obedience."),),
               ("chesterton-everlasting.xml", "iii-p2"): ((" [Manalive]", ""),),
               ("chesterton-everlasting.xml", "iii-p3"): (("journalist[s]", "journalists"),),
               ("chesterton-everlasting.xml", "iv.i-p7"): ((" (sic) [damned? dimmed?]", ""),),
@@ -983,10 +986,14 @@ TEXT_APPARATUS = {
     # Historical Sketches I, of which the Turks are built: the title page, dedication and
     # the work's own title lines; its contents; its chronological tables, to where the
     # reading stops.
-    # Benson's Paradoxes: the producer's line, the title page, his note on where the
-    # sermons were preached, the contents and the repeated title before "INTRODUCTORY",
-    # and Project Gutenberg's closing line.
-    "pg16309.txt": ((None, "INTRODUCTORY"),
+    # Benson's Paradoxes: the producer's line and the title; the preface's note on its
+    # italics (the build keeps none); the contents and the repeated title before
+    # "INTRODUCTORY"; and Project Gutenberg's closing line. The byline opens the preface.
+    "pg16309.txt": ((None, "BY ROBERT HUGH BENSON"),
+                    ("Italics have been used for all quotations, whether verbal or "
+                     "substantial, from Holy Scripture and other literature_.",
+                     "ROBERT HUGH BENSON HARE STREET HOUSE, BUNTINGFORD EASTER, 1913"),
+                    ("CONTENTS", "INTRODUCTORY"),
                     ("End of Project Gutenberg's Paradoxes of Catholicism, by Robert Hugh "
                      "Benson", None)),
     "pg21859.txt": ((None, "PREFATORY NOTICE."),
@@ -1505,10 +1512,11 @@ def _turks_chapters(root):
 
 
 # Paradoxes of Catholicism (1913; his preface, Easter 1913): Benson's two introductory sermons and his
-# eleven, the tenth, The Seven Words, in its introduction and seven Words. Left out
-# (`TEXT_APPARATUS`): the producer's line, the title page, his short note before the
-# contents on where the sermons were preached, the contents and the closing line; his four
-# notes (rule G). A sermon's number and title lead it, level 1, and the texts set under
+# eleven, the tenth, The Seven Words, in its introduction and seven Words, after his
+# unheaded preface (where the sermons were preached, signed Easter 1913), labelled
+# "Preface". Left out (`TEXT_APPARATUS`): the producer's line, the title page, the
+# preface's note on its italics, the contents and the closing line; his four notes
+# (rule G). A sermon's number and title lead it, level 1, and the texts set under
 # them ("Blessed are the peacemakers …--MATT. V. 9.") are epigraphs.
 _BENSON_NUMBER = re.compile(r"^([IVX]+)$")
 _BENSON_INTRO = re.compile(r"^\((i{1,2})\) ([A-Z ,]+)$")
@@ -1526,6 +1534,8 @@ def _benson_chapters(root):
     def classify(k, text, unit):
         if k in apparatus:
             return "drop"
+        if text == "BY ROBERT HUGH BENSON":          # his unheaded preface follows
+            return _Unit(None, "Preface", shown=False)
         if text == "INTRODUCTORY":
             state["book"] = "Introductory"
             return _Unit("Introductory", "Introductory", keep=0)

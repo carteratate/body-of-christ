@@ -1712,11 +1712,11 @@ def test_tauler_is_only_the_1498_sermons_and_the_instructions():
 def test_paradoxes_are_the_sermons_with_their_texts():
     doc = _built()["Paradoxes of Catholicism"]
     labels = _labels(doc)
-    assert labels[:3] == ["Introductory · (i) Jesus Christ, God and Man",
+    assert labels[:4] == ["Preface", "Introductory · (i) Jesus Christ, God and Man",
                           "Introductory · (ii) The Catholic Church, Divine and Human",
                           "I. Peace and War"]
     assert "X. The Seven Words · The Fifth Word" in labels
-    assert labels[-1] == "XI. Life and Death" and len(labels) == 20
+    assert labels[-1] == "XI. Life and Death" and len(labels) == 21
     assert (doc.year, doc.translation) == (1913, None)
     # A sermon's number and title lead it; the texts under them are epigraphs.
     first = next(p for p in doc.passages if p.chapter_label == "I. Peace and War")
@@ -1727,7 +1727,9 @@ def test_paradoxes_are_the_sermons_with_their_texts():
         ("Do not think that I am come to send peace on earth; I came not to send peace but "
          "the sword.--MATT. X. 34.", None)]
     text = _text(doc)
-    for gone in ("CONTENTS", "Produced by", "These sermons (which the following pages",
-                 "Professor Huxley", "_"):
+    for gone in ("CONTENTS", "Produced by", "Italics have been used", "Professor Huxley", "_"):
         assert gone not in text, gone
+    # His unheaded preface, signed, is the first chapter.
+    assert doc.passages[0].content.startswith("These sermons (which the following pages contain "
+                                              "in a much abbreviated form)")
     assert sum(p.metadata.get("editor_note_count", 0) for p in doc.passages) == 4
