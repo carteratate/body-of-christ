@@ -748,5 +748,125 @@
   "find": "the all wise Moses",
   "replace": "the allwise Moses",
   "why": "p. 494 prints 'allwise' as one word"
+ },
+ {
+  "passage": "0003",
+  "find": "Both",
+  "replace": "Doth",
+  "why": "p. 3 prints 'Doth'; the transcription had 'Both' (OCR 'Doth')"
+ },
+ {
+  "passage": "0166",
+  "find": "Sign,",
+  "replace": "Sion,",
+  "why": "p. 128 prints 'Sion'; the transcription had 'Sign' (OCR 'Sion')"
+ },
+ {
+  "passage": "0167",
+  "find": "you",
+  "replace": "your",
+  "why": "p. 128 prints 'your'; the transcription had 'you' (OCR 'your')"
+ },
+ {
+  "passage": "0306",
+  "find": "Example",
+  "replace": "Ensample",
+  "why": "p. 240 prints 'Ensample'; the transcription had 'Example' (OCR 'Ensample')"
+ },
+ {
+  "passage": "0325",
+  "find": "Father and, the Father",
+  "replace": "Father and the Father",
+  "why": "p. 256 prints 'Father and the Father'; the transcription had 'Father and, the Father'"
+ },
+ {
+  "passage": "0466",
+  "find": "thirst again, hut whosoever",
+  "replace": "thirst again, but whosoever",
+  "why": "p. 372 prints 'thirst again, but whosoever'; the transcription had 'thirst again, hut whosoever'"
+ },
+ {
+  "passage": "0466",
+  "find": "springing wp into",
+  "replace": "springing up into",
+  "why": "p. 372 prints 'springing up into'; the transcription had 'springing wp into'"
+ },
+ {
+  "passage": "0472",
+  "find": "denied",
+  "replace": "defiled",
+  "why": "p. 377 prints 'defiled'; the transcription had 'denied' (OCR 'defiled')"
+ },
+ {
+  "passage": "0477",
+  "find": "word?, I",
+  "replace": "words, I",
+  "why": "p. 380 prints 'words, I'; the transcription had 'word?, I' (OCR 'words')"
+ },
+ {
+  "passage": "0483",
+  "find": "action did. the Son",
+  "replace": "action did the Son",
+  "why": "p. 387 prints 'action did the Son'; the transcription had 'action did. the Son'"
+ },
+ {
+  "passage": "0550",
+  "find": "and fall of intolerable",
+  "replace": "and full of intolerable",
+  "why": "p. 442 prints 'full'; the transcription had 'fall' (OCR 'full')"
+ },
+ {
+  "passage": "0561",
+  "find": "tho",
+  "replace": "the",
+  "why": "p. 454 prints 'the'; the transcription had 'tho' (OCR 'the G')"
+ },
+ {
+  "passage": "0570",
+  "find": "Jew's",
+  "replace": "Jews",
+  "why": "p. 462 prints 'Jews'; the transcription had \"Jew's\" (OCR 'Jews')"
+ },
+ {
+  "passage": "0621",
+  "find": "denied",
+  "replace": "defiled",
+  "why": "p. 507 prints 'defiled'; the transcription had 'denied' (OCR 'defiled')"
+ },
+ {
+  "passage": "0623",
+  "find": "fall",
+  "replace": "full",
+  "why": "p. 507 prints 'full'; the transcription had 'fall' (OCR 'full')"
+ },
+ {
+  "passage": "0780",
+  "find": "denied,",
+  "replace": "defiled,",
+  "why": "p. 638 prints 'defiled'; the transcription had 'denied' (OCR 'defiled')"
+ },
+ {
+  "passage": "0686",
+  "find": "versed in tho appointments",
+  "replace": "versed in the appointments",
+  "why": "p. 560 prints 'the'; the transcription had 'tho' (OCR 'the')"
+ },
+ {
+  "passage": "0688",
+  "find": "reason of tho want",
+  "replace": "reason of the want",
+  "why": "p. 562 prints 'the'; the transcription had 'tho' (OCR 'the')"
+ },
+ {
+  "passage": "0749",
+  "find": "sower into tho offspring",
+  "replace": "sower into the offspring",
+  "why": "p. 613 prints 'the'; the transcription had 'tho' (OCR 'the')"
+ },
+ {
+  "passage": "0749",
+  "find": "therefore does tho Only-Begotten",
+  "replace": "therefore does the Only-Begotten",
+  "why": "p. 613 prints 'the'; the transcription had 'tho' (OCR 'the')"
  }
 ]

@@ -394,5 +394,53 @@
   "find": "are- by",
   "replace": "are by",
   "why": "p. 16 prints 'are by' (no hyphen; found by the health check's hyphen-space rule)"
+ },
+ {
+  "passage": "0091",
+  "find": "side,",
+  "replace": "sick,",
+  "why": "p. 80 prints 'sick'; the transcription had 'side' (OCR 'sick')"
+ },
+ {
+  "passage": "0131",
+  "find": "side.",
+  "replace": "sick.",
+  "why": "p. 117 prints 'sick'; the transcription had 'side' (OCR 'sick')"
+ },
+ {
+  "passage": "0173",
+  "find": "save one from",
+  "replace": "save me from",
+  "why": "p. 150 prints 'me'; the transcription had 'one' (OCR 'me')"
+ },
+ {
+  "passage": "0378",
+  "find": "with,",
+  "replace": "with",
+  "why": "p. 366 prints 'with'; the transcription had 'with,'"
+ },
+ {
+  "passage": "0432",
+  "find": "Names",
+  "replace": "Name's",
+  "why": "p. 421 prints \"Name's\"; the transcription had 'Names' (OCR \"Name's\")"
+ },
+ {
+  "passage": "0441",
+  "find": "Spirit an the",
+  "replace": "Spirit and the",
+  "why": "p. 429 prints 'and'; the transcription had 'an' (OCR 'and')"
+ },
+ {
+  "passage": "0590",
+  "find": "high-priest's",
+  "replace": "high priest's",
+  "why": "p. 572 prints \"high priest's\"; the transcription had \"high-priest's\""
+ },
+ {
+  "passage": "0648",
+  "find": "Gross",
+  "replace": "Cross",
+  "why": "p. 623 prints 'Cross'; the transcription had 'Gross' (OCR 'Cross')"
  }
 ]
