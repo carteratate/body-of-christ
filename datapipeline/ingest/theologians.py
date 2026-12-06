@@ -426,6 +426,57 @@ TEXT_FIXES = {("desales-devout_life.xml", "iii.xvii-p2"): (("upon to you", "open
               # Rickaby's Moral Philosophy: Part III's first chapter, "OF DUTIES TO GOD." in
               # the contents, printed "OF" over it.
               ("pg8103.txt", "p454"): (("OF DUTIES OF GOD.", "OF DUTIES TO GOD."),),
+              # The corrections Rickaby's Addenda et Corrigenda of 1918 make by page, which
+              # the file's text does not carry (Carter, 6 Dec 2026): applied wherever the
+              # words they name are found (`RICKABY_CORRECTED`). "Daring", the passion,
+              # becomes "recklessness" throughout p. 43 and on p. 95. p. 347's names "one
+              # of these prerogatives"; the text prints "those".
+              ("pg8103.txt", "p182"): (("fear and daring about", "fear and recklessness about"),
+                                       ("while daring goes up", "while recklessness goes up"),
+                                       ("fear and daring, with", "fear and recklessness, with")),
+              ("pg8103.txt", "p191"): (("or physical desires", "or psychical desires"),),
+              ("pg8103.txt", "p249"): (("would be spoiled by", "would be spoilt by"),),
+              ("pg8103.txt", "p259"): (("found its ways into", "found its way into"),),
+              ("pg8103.txt", "p260"): (("to incite the said appetite in its irascible part not "
+                                        "to shrink from danger",
+                                        "to restrain the said appetite in its irascible part "
+                                        "from shrinking from danger"),),
+              ("pg8103.txt", "p283"): (("cases of the others,", "cases of the other,"),),
+              ("pg8103.txt", "p287"): (("Fear and Daring", "Fear and Recklessness"),),
+              ("pg8103.txt", "p301"): (('"neither morning star nor evening star is so beautiful."',
+                                        '"neither evening star nor morning star is so wonderful."'),),
+              ("pg8103.txt", "p520"): (("To this query suffice it for the present to reply, that "
+                                        "God governs us for our good; and that capital punishment "
+                                        "makes for the good of the community, but never suicide. "
+                                        "(c. viii., s. viii., n. 7, p. 349.)",
+                                        "The reply is, that God is never willing that man should "
+                                        "do an inordinate act; but suicide is an inordinate act, "
+                                        "as has been shown; capital punishment is not (c. viii. "
+                                        "s. viii. n. 7, p. 349)."),),
+              ("pg8103.txt", "p564"): (("The Month for March, 1883;", "P.M.E., pp. 215-233;"),),
+              ("pg8103.txt", "p738"): ((": but the sum total of civil power is a constant "
+                                        "quantity, the same for all States.", "."),),
+              ("pg8103.txt", "p750"): (("7. The smallest State in the world is the little "
+                                        "republic of Andorra in the Pyrenees. Though it be a "
+                                        "paradox to say it, there is as much political power in "
+                                        "Andorra as in Russia,--one and the same measure of it in "
+                                        "every State. In every State there is power for civil good "
+                                        "to the full height of the emergencies that may arise. The "
+                                        "same emergencies may arise everywhere, and everywhere "
+                                        "there is full power to see that the commonwealth take no "
+                                        "harm by them. What a great empire can do for this "
+                                        "purpose, e.g., proclaim martial law, search houses, lay "
+                                        "an embargo on the means of transport, impress soldiers, "
+                                        "the same can the tiniest commonwealth do in the like "
+                                        "need. And the ordinary functions of government are the "
+                                        "same in both.",
+                                        "7. States are living organizations and grow, and their "
+                                        "powers vary with the stage of their development."),),
+              ("pg8103.txt", "p751"): (("This seems at variance with", "This brings us to consider"),),
+              ("pg8103.txt", "p794"): (("one of those prerogatives the sum of which, as we have "
+                                        "seen, is a constant quantity everywhere, (s. iv., n. 7, "
+                                        "p. 322).", "of every polity even in the most infantine "
+                                        "condition."),),
               # The editors' remarks Bernard's file prints in brackets or parentheses inside
               # the text: a cross-reference, three variant readings, a "[sic]" on the
               # print's misspelling, a gloss, an alternative rendering and "cited from
@@ -1734,13 +1785,30 @@ RICKABY_NOTES_12_13 = ("[Footnote 12: Hannibal, B.C. 409, therefore not the vict
                        "[Footnote 13: Italics mine.]\n",
                        "[Footnote 12: Hannibal, B.C. 409, therefore not the victor of Cannae.]\n\n"
                        "[Footnote 13: Italics mine.]\n")
+# The Addenda et Corrigenda entries applied to the text (`TEXT_FIXES`), by the page each
+# names, which leave the chapter: the rest, his additions, stay. p. 151's rewrites a note,
+# which is left out with the others, so it stays too.
+RICKABY_CORRECTED = ("p. 43.", "p. 49,", "p. 79.", "p. 84,", "p. 85,", "p. 94,", "p. 95.",
+                     "p. 103,", "p. 218,", "p. 237.", "p. 319,", "pp. 322-3.", "p. 323,",
+                     "p. 347,")
+
+
+def applied_corrigenda(file: str, texts: list[str]) -> set[int]:
+    """The indices of `texts` (a Gutenberg text's paragraphs) that are Addenda et Corrigenda
+    entries applied to the text (`RICKABY_CORRECTED`): left out, like the apparatus."""
+    if file != "pg8103.txt":
+        return set()
+    start = texts.index("ADDENDA ET CORRIGENDA")
+    end = texts.index("MORAL PHILOSOPHY.", start)
+    return {k for k in range(start + 1, end) if texts[k].startswith(RICKABY_CORRECTED)}
 RICKABY_NOTE_16 = ("  Old is this saying and old and old again.\n",
                    "  Old is this saying and old and old again. [Footnote 16]\n")
 
 
 def _rickaby_chapters(root):
     paras = list(root[0])
-    apparatus = text_apparatus("pg8103.txt", [_text(p) for p in paras])
+    texts = [_text(p) for p in paras]
+    apparatus = text_apparatus("pg8103.txt", texts) | applied_corrigenda("pg8103.txt", texts)
     state = {"book": None, "chapter": False}
 
     def classify(k, text, unit):

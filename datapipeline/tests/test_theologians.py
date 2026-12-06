@@ -1765,3 +1765,22 @@ def test_moral_philosophy_is_the_prefaces_and_three_parts():
     # The notes the file prints on adjacent lines, and the one whose caller it lost, are all
     # counted.
     assert sum(p.metadata.get("editor_note_count", 0) for p in doc.passages) == 21
+
+
+def test_moral_philosophy_carries_the_corrigenda():
+    """Each correction of the 1918 Addenda et Corrigenda that the text can place is
+    applied, and its entry leaves the chapter; his additions stay."""
+    from ingest.theologians import RICKABY_CORRECTED, TEXT_FIXES
+    doc = _built()["Moral Philosophy: Ethics, Deontology and Natural Law"]
+    text = _text(doc)
+    for (file, _), fixes in TEXT_FIXES.items():
+        if file == "pg8103.txt":
+            for printed, read in fixes:
+                assert read in text and printed not in text, read
+    addenda = "\n".join(p.content for p in doc.passages
+                        if p.chapter_label == "Addenda et Corrigenda")
+    for page in RICKABY_CORRECTED:
+        assert f"\n{page}" not in "\n" + addenda, page
+    for kept in ("p. 31. Aristotle calls the end", "p. 151. Rewrite the Note thus",
+                 "p. 338. To the Readings add"):
+        assert kept in addenda, kept
