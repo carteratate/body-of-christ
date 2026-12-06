@@ -630,7 +630,7 @@ encyclicals to one country's bishops (Leo XIII wrote 78 that the corpus lacks), 
 anniversary letters, and Francis's and Leo XIV's apostolic letters on saints and councils.
 
 **Built: the first PR, Leo XIII to Pius XI (5 December 2026; build only, not published)** on
-`feat/papal-sweep-2`, after the closing texts' PR. 96 documents, 1,714 passages, registered by
+`feat/papal-sweep-2`, after the closing texts' PR. 96 documents, 1,715 passages, registered by
 `scripts/papal_coverage_registry.py` (`PHASE_2_ENCYCLICALS`, `PHASE_2_EXHORTATIONS`) as item
 `papal-coverage-2`, each from vatican.va's English on the LEV basis:
 
@@ -645,7 +645,8 @@ anniversary letters, and Francis's and Leo XIV's apostolic letters on saints and
   count so no anchor moves; Latin signatures ("BENEDICTUS PP. XV") close the text; *Sacra
   Propediem*'s §2, printed "1.", and *Ad Extremas*' §10, whose number and opening words the page
   lost, are numbered as the run leaves them; *Maximam Gravissimamque*'s address, misprinted "T o",
-  is its preamble; *Allorché*'s page note ("*AAS 7 (1915) …") is not text. Slugs fold accents.
+  is its preamble; *Allorché*'s page note ("*AAS 7 (1915) …") is not text, and its address in
+  capitals ("TO THE PEOPLES NOW AT WAR AND TO THEIR RULERS") is its preamble, taking no number. Slugs fold accents.
 - Published documents corrected with them: *Ubicumque et Semper* regains its closing signature
   ("BENEDICTUS PP. XVI"); and the address an older capitals masthead carries ("ENCYCLICAL OF POPE
   PIUS XI ON … TO OUR VENERABLE BRETHREN, THE PATRIARCHS, …") is the preamble, as printed, in 7

@@ -763,7 +763,8 @@ def _is_prose(item: _Item) -> bool:
 def _saluted(out: list[Token]) -> bool:
     """Whether the greeting has closed on its salutation ("… Health and Apostolic
     Benediction."): the prose after it is the text, however short (Pacem in Terris §1)."""
-    last = next((t for t in reversed(out) if t.kind != "section"), None)
+    last = next((t for t in reversed(out) if t.kind not in ("section", "opening-section")),
+                None)
     return last is not None and last.kind == "preamble" \
         and _SALUTATION.search(last.text) is not None
 
@@ -857,6 +858,12 @@ def _pre_tokens(items: list[_Item], first_number: int) -> tuple[list[Token], lis
     return out, rest
 
 
+_CAPS_ADDRESS = re.compile(r"^TO (?:OUR|MY|THE|ALL)\b")
+# A masthead's subject after its address ("… ON MOTION PICTURES, RADIO AND TELEVISION"),
+# not the occasion an address names ("… CONGRESS ON THE OCCASION OF …").
+_CAPS_SUBJECT = re.compile(r" ON (?!THE OCCASION\b)")
+
+
 def _unnumbered_tokens(items: list[_Item], slug: str | None = None) -> list[Token]:
     """A source with no paragraph numbers. Each `<p>` keeps the running count earlier
     builds gave it, because it is that unit's anchor; only the citation drops the number.
@@ -897,6 +904,15 @@ def _unnumbered_tokens(items: list[_Item], slug: str | None = None) -> list[Toke
                 or (_ROMAN.match(text) and len(text) < _BOLD_HEADING_MAX and not norm):
             if headed:
                 toks.append(Token("section", None, text, [item.segment]))
+            elif is_shouting(text) and _CAPS_ADDRESS.match(text) \
+                    and not _CAPS_SUBJECT.search(text):
+                # The masthead's address in capitals ("TO OUR VENERABLE BROTHER CARDINAL
+                # JOACHIM MEISNER …"; "TO THE PEOPLES NOW AT WAR …", Allorché) is the preamble. It took no
+                # count, so no anchor moves. A line naming its subject too ("… ON MOTION
+                # PICTURES, RADIO AND TELEVISION", Miranda Prorsus) is the masthead.
+                address = text.rstrip("*").rstrip()      # its note's caller (Allorché)
+                toks.append(Token("preamble", None, address,
+                                  [Segment(item.segment.locator, address)]))
             continue
         n += 1
         if _EDITORIAL.search(text):

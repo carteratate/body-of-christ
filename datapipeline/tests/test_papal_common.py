@@ -762,3 +762,22 @@ def test_a_heading_before_the_unprinted_first_paragraph_opens_its_section(built)
         == "Deplorable Conditions in Italy"
     # Alone it is a subtitle: Rerum Novarum keeps its paragraphs in chunks.
     assert built["rerum-novarum"].passages[1].chapter_label == "Paragraphs 1–20"
+
+
+def test_an_unnumbered_letters_address_in_capitals_is_its_preamble(tmp_path):
+    # Allorché fummo chiamati's "TO THE PEOPLES NOW AT WAR …", and the letter on Duns Scotus
+    # (phase 2b): masthead, then the address in capitals, then unnumbered text. The address
+    # takes no count, so the text keeps its anchors.
+    doc = _build("<p>APOSTOLIC LETTER OF HIS HOLINESS BENEDICT XVI</p>"
+                 "<p>TO OUR VENERABLE BROTHER CARDINAL JOACHIM MEISNER AND TO ALL THOSE AT THE "
+                 "CONGRESS ON THE OCCASION OF THE SEVENTH CENTENARY</p>"
+                 f"<p>Rejoice, City of Cologne, {LONG}</p><p>{LONG}</p>", tmp_path)
+    assert doc.passages[0].anchor == "a-letter/preamble"
+    assert doc.passages[0].content.startswith("TO OUR VENERABLE BROTHER")
+    assert doc.passages[1].anchor == "a-letter/1"
+
+
+def test_a_capitals_line_naming_a_subject_is_the_masthead(tmp_path):
+    doc = _build("<p>ENCYCLICAL LETTER</p><p>TO OUR VENERABLE BRETHREN THE PATRIARCHS ON MOTION "
+                 f"PICTURES, RADIO AND TELEVISION</p><p>Rejoice, {LONG}</p><p>{LONG}</p>", tmp_path)
+    assert doc.passages[0].anchor == "a-letter/1"
