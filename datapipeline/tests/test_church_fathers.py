@@ -1303,6 +1303,11 @@ def test_npnf213_scripture_notes_in_gwynns_forms_are_footnotes(leo_gregory):
     assert "Luke xvii. 5, and Matt. xvii. 19; xxi. 21." in demo_refs
     assert any(r.endswith("S. Matt. xxvi. 31; S. Mark xiv. 27.") for r in demo_refs)
     assert "Cf. Eph. ii. 4. 5." in demo_refs                      # verses parted by stops
+    assert "Job xvi. 19; ib. xvi. 20." in demo_refs                 # "ib." for the same book
+    every = [f["text"] for (f_, k), d in leo_gregory.items() if k.startswith("iii.")
+             for p in d.passages for f in ((p.metadata or {}).get("footnotes") or [])]
+    assert "1 Esdr." in every                                      # a book without a chapter
+    assert "1 Sam. xxiii, xxiv." in every                          # chapters listed whole
     # Gregory's letters in the same volume keep the reader every other volume uses.
     from ingest.scripture_notes import scripture_reference
     assert scripture_reference("Mat. xxv. 40.") is None
