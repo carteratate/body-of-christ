@@ -10,6 +10,26 @@
   "sha1": "d26d087eb8b6043a4b6e9ea42966e6f16941b997"
  },
  {
+  "document_id": "014876e8-9a92-514d-bdc4-2ee4a2a009f3",
+  "anchor": "letters/letter-107",
+  "collection": "medieval",
+  "title": "The Letters of Saint Teresa",
+  "language": "it",
+  "words": 37,
+  "starts": "redeemer ana de los angeles priora",
+  "sha1": "a772f3cdb30de2e9825039d06e7ddcd0aaccc84d"
+ },
+ {
+  "document_id": "014876e8-9a92-514d-bdc4-2ee4a2a009f3",
+  "anchor": "letters/letter-315",
+  "collection": "medieval",
+  "title": "The Letters of Saint Teresa",
+  "language": "it",
+  "words": 7,
+  "starts": "villanueva de la jara near la",
+  "sha1": "b6de253542951109c98d08e5cad18ac3b0a4e016"
+ },
+ {
   "document_id": "055dab6a-725c-5a3a-96b1-474ff9a1bc52",
   "anchor": "u12/from-p279",
   "collection": "theologians",
