@@ -1107,9 +1107,6 @@ class _NpnfEditor(Editor):
             if self.source_file in _BRACKETED_SECTIONS:
                 marked = _BRACKETED_SECTION.sub(r"\1.", marked)
             if self.style == "augustine-treatise":
-                # The space the transcription lost between a speaker's name, set in another
-                # style, and "said" (Fortunatus's Acts).
-                marked = re.sub(r"\b(Fortunatus|Augustin)said\b", r"\1 said", marked)
                 # The editors' chapter number printed before a chapter's first section
                 # ("Chapter 2.—4. Petilianus said:"); the label carries it.
                 m = _TREATISE_NUMBER_PREFIX.match(marked)
@@ -1766,7 +1763,7 @@ _NPNF104_SPEAKERS = {
               "Faustus the Manichaean", "Faustus", True),
     "v.v.iv": (re.compile(_SPEAKER_OPENING + r"Petilianus said\s*:"),
                "Petilian the Donatist", "Petilian", False),
-    "iv.viii": (_MANI_PARAGRAPHS, "Mani", "Mani", False),
+    "iv.viii": (_MANI_PARAGRAPHS, "Mani", "Mani's letter", False),
     # The Council of Carthage's sentences (On Baptism, Books VI and VII).
     **{div: (re.compile(_SPEAKER_OPENING + r"(?:Likewise |Also |And )?"
                         r"(?P<who>[A-Z][a-zæ]+(?: [A-Z][a-zæ]+)? (?:of|from) "
@@ -2250,6 +2247,12 @@ def _npnf_documents(filename, root, parent_map) -> list[Document]:
     space_notes(filename, root)
     if filename == "npnf104.xml":
         _split_quotations(root, parent_map)
+        # The space the transcription lost between a speaker's name, set in another style,
+        # and "said" (Fortunatus's Acts: "<span>Fortunatus</span>said:").
+        for e in root.iter("span"):
+            if (e.text or "").strip() in ("Fortunatus", "Augustin") \
+                    and (e.tail or "").startswith("said"):
+                e.tail = " " + e.tail
     if filename == npnf204.FILE:
         npnf204.prepare(root, parent_map)
     divs = {e.get("id"): e for e in root.iter() if e.get("id")}

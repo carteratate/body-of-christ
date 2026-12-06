@@ -233,7 +233,7 @@ FATHERS_DATES = {
     _CF + "npnf104/iv.vi": (392, "392", "III (Spanish), Augustine, p. 453"),
     _CF + "npnf104/iv.vii": (392, "28 and 29 August 392, at Hippo",
                              "III (Spanish), Augustine, p. 453"),
-    _CF + "npnf104/iv.viii": (396, "early in his episcopate",
+    _CF + "npnf104/iv.viii": (396, "c. 396, early in his episcopate",
                               "III (Spanish), Augustine, p. 454"),
     _CF + "npnf104/iv.ix": (397, "397 to 398", "III (Spanish), Augustine, p. 454"),
     _CF + "npnf104/iv.x": (399, "399", "III (Spanish), Augustine, p. 455"),
