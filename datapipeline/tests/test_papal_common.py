@@ -790,3 +790,29 @@ def test_a_capitals_line_naming_a_subject_is_the_masthead(tmp_path):
     doc = _build("<p>ENCYCLICAL LETTER</p><p>TO OUR VENERABLE BRETHREN THE PATRIARCHS ON MOTION "
                  f"PICTURES, RADIO AND TELEVISION</p><p>Rejoice, {LONG}</p><p>{LONG}</p>", tmp_path)
     assert doc.passages[0].anchor == "a-letter/1"
+
+
+def test_a_dated_closing_in_rome_and_the_popes_name_close_the_text(tmp_path):
+    # Totum Amoris Est: "Rome, Saint John Lateran, 28 December 2022", then "FRANCIS".
+    doc = _build(f"<p>APOSTOLIC LETTER</p><p>{LONG}</p><p>{LONG}</p>"
+                 "<p>Rome, Saint John Lateran, 28 December 2022</p><p>FRANCIS</p>", tmp_path)
+    assert doc.passages[-1].content.endswith("28 December 2022\n\nFRANCIS")
+
+
+def test_a_bulls_address_under_its_intitulation_is_its_preamble(tmp_path):
+    # Spes Non Confundit; and "My dear brothers in the Episcopate," (A Concilio
+    # Constantinopolitano I) is a greeting.
+    doc = _build("<p>BULL OF INDICTION</p><p>FRANCIS BISHOP OF ROME SERVANT OF THE SERVANTS "
+                 "OF GOD</p><p>TO ALL WHO READ THIS LETTER MAY HOPE FILL YOUR HEARTS</p>"
+                 f"<p>1. {LONG}</p><p>2. {LONG}</p>", tmp_path)
+    assert doc.passages[0].content.endswith("MAY HOPE FILL YOUR HEARTS")
+    doc = _build(f"<p>APOSTOLIC LETTER TO THE BISHOPS</p><p>My dear brothers in the "
+                 f"Episcopate,</p><p>1. {LONG}</p><p>2. {LONG}</p>", tmp_path)
+    assert doc.passages[0].content == "My dear brothers in the Episcopate,"
+
+
+def test_a_spaced_caller_is_dropped(tmp_path):
+    # Aeterna Dei Sapientia §5: "De Incarnatione Domini ( 6 ) against the Nestorians".
+    doc = _build(f"<p>1. {LONG} De Incarnatione Domini ( 6 ) against the Nestorians.</p>"
+                 f"<p>2. {LONG}</p>", tmp_path)
+    assert "Domini against the Nestorians" in doc.passages[0].content

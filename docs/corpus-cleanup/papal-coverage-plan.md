@@ -661,7 +661,7 @@ anniversary letters, and Francis's and Leo XIV's apostolic letters on saints and
   5 December 2026; Decision log "Quotations in the second papal sweep").
 
 **Built: the second PR, Pius XII to Leo XIV (5 December 2026; build only, not published)** on
-`feat/papal-sweep-3`, after the first. 72 documents, 2,131 passages, registered as item
+`feat/papal-sweep-3`, after the first. 72 documents, 2,231 passages, registered as item
 `papal-coverage-2b` (`PHASE_2B_*` in `scripts/papal_coverage_registry.py`), from vatican.va's
 English on the LEV basis:
 
@@ -683,7 +683,14 @@ English on the LEV basis:
   ordinary case, are no text; an address in capitals under an unnumbered page's masthead is its
   preamble, taking no number (the letter on Duns Scotus, and phase 2's *Allorché fummo chiamati*,
   which regains its address with it); an address too short to stand alone opens §1 (*Dilecti
-  Amici*'s "Dear Friends,"). No published document changes.
+  Amici*'s "Dear Friends,"); a bull's address in capitals under its intitulation, and "My dear
+  brothers in the Episcopate,", are preambles (*Spes Non Confundit*, *A Concilio
+  Constantinopolitano I*); "Rome, Saint John Lateran, …" dates, with the pope's name under it
+  (*Totum Amoris Est*, *Sublimitas et Miseria Hominis*); a spaced caller "( 6 )" and the site's
+  credits under the signature are no text (*Aeterna Dei Sapientia*). *The Ideal Film* (two
+  addresses, its topics numbered "1. -" inside each) is read as a page that numbers no
+  paragraph, each address its chapter; the letter for the Year of Consecrated Life, whose three
+  divisions each number from 1, cites "I, §1" to "III, §5". No published document changes.
 - *Sacerdotii Nostri Primordia* prints no "26.": its §26 runs on inside §25 after "(26)", read as a
   caller, so the build numbers §25 then §27, as the page does.
 - Rule E flags ten runs in six documents, all titles and quotations, kept as printed (Carter,

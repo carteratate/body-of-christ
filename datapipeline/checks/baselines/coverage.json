@@ -1,15 +1,15 @@
 {
  "measured_on": {
-  "apostolic-exhortations": "feat/papal-sweep-3 3ea5590e",
+  "apostolic-exhortations": "feat/papal-sweep-3 9baa72fc",
   "bible": "feat/1.4a-bible-every-verse 66c7561",
   "canon-law": "feat/400-canon-868-ore 024d6ee",
   "catechism": "worktree-bridge-cse_01MzvQVhQofyfUudPetZQnd3 7ae3d38",
   "church-fathers": "worktree-bridge-cse_01MzvQViEs9wBfe6rarDy8XB 7e34df7",
   "church-law": "feat/papal-sweep-1 5e66041b",
   "councils": "feat/vat2-closing-texts 08f3a3f1",
-  "encyclicals": "feat/papal-sweep-3 f5a12e7e",
+  "encyclicals": "feat/papal-sweep-3 9baa72fc",
   "medieval": "feat/5.6b-bernard-letters 8d40f3c5",
-  "papal-documents": "feat/papal-sweep-3 3ea5590e",
+  "papal-documents": "feat/papal-sweep-3 9baa72fc",
   "roman-curia": "feat/papal-sweep-1 5e66041b",
   "summa": "feat/1.7-summa-adapter 74b5329"
  },
@@ -151,8 +151,8 @@
   },
   "apostolic-exhortations/the-ideal-film.html": {
    "body_chars": 62300,
-   "covered_chars": 61738,
-   "pct": 99.1
+   "covered_chars": 62300,
+   "pct": 100.0
   },
   "apostolic-exhortations/verbum-domini.html": {
    "body_chars": 233722,
@@ -1061,8 +1061,8 @@
   },
   "encyclicals/aeterna-dei-sapientia.html": {
    "body_chars": 35213,
-   "covered_chars": 35031,
-   "pct": 99.48
+   "covered_chars": 35099,
+   "pct": 99.68
   },
   "encyclicals/aeterni-patris.html": {
    "body_chars": 46059,
@@ -2246,8 +2246,8 @@
   },
   "papal-documents/a-concilio-constantinopolitano-i.html": {
    "body_chars": 25676,
-   "covered_chars": 25641,
-   "pct": 99.86
+   "covered_chars": 25676,
+   "pct": 100.0
   },
   "papal-documents/a-fidelity-that-generates-the-future.html": {
    "body_chars": 29892,
@@ -2306,8 +2306,8 @@
   },
   "papal-documents/apostolic-letter-to-all-consecrated-people-for-the-year-of-consecrated-life.html": {
    "body_chars": 28481,
-   "covered_chars": 28405,
-   "pct": 99.73
+   "covered_chars": 28481,
+   "pct": 100.0
   },
   "papal-documents/apostolic-letter-to-the-catholic-people-of-hungary-for-the-conclusion-of-the-hungarian-millennium.html": {
    "body_chars": 8496,
@@ -2511,8 +2511,8 @@
   },
   "papal-documents/sublimitas-et-miseria-hominis.html": {
    "body_chars": 30326,
-   "covered_chars": 30288,
-   "pct": 99.87
+   "covered_chars": 30326,
+   "pct": 100.0
   },
   "papal-documents/summi-dei-verbum.html": {
    "body_chars": 36510,
@@ -2531,8 +2531,8 @@
   },
   "papal-documents/totum-amoris-est.html": {
    "body_chars": 36740,
-   "covered_chars": 36698,
-   "pct": 99.89
+   "covered_chars": 36740,
+   "pct": 100.0
   },
   "papal-documents/ubicumque-et-semper.html": {
    "body_chars": 11550,
@@ -4307,8 +4307,8 @@
    "collection": "encyclicals",
    "source_file": "aeterna-dei-sapientia.html",
    "body_chars": 35213,
-   "covered_chars": 35031,
-   "pct": 99.48
+   "covered_chars": 35099,
+   "pct": 99.68
   },
   "506ebe31-239c-509c-ba5e-b6c822d002df": {
    "collection": "church-fathers",
@@ -4741,8 +4741,8 @@
    "collection": "papal-documents",
    "source_file": "a-concilio-constantinopolitano-i.html",
    "body_chars": 25676,
-   "covered_chars": 25641,
-   "pct": 99.86
+   "covered_chars": 25676,
+   "pct": 100.0
   },
   "6cfcab51-7c08-5e5b-86c5-2b51c6870e26": {
    "collection": "encyclicals",
@@ -6876,8 +6876,8 @@
    "collection": "papal-documents",
    "source_file": "apostolic-letter-to-all-consecrated-people-for-the-year-of-consecrated-life.html",
    "body_chars": 28481,
-   "covered_chars": 28405,
-   "pct": 99.73
+   "covered_chars": 28481,
+   "pct": 100.0
   },
   "f38eed21-08f6-500b-abd7-60fd5ba9eb5d": {
    "collection": "church-fathers",
@@ -6897,8 +6897,8 @@
    "collection": "papal-documents",
    "source_file": "sublimitas-et-miseria-hominis.html",
    "body_chars": 30326,
-   "covered_chars": 30288,
-   "pct": 99.87
+   "covered_chars": 30326,
+   "pct": 100.0
   },
   "f44aa614-93a1-5c63-b5f5-b1b8f628c4a7": {
    "collection": "roman-curia",
@@ -7051,15 +7051,15 @@
    "collection": "papal-documents",
    "source_file": "totum-amoris-est.html",
    "body_chars": 36740,
-   "covered_chars": 36698,
-   "pct": 99.89
+   "covered_chars": 36740,
+   "pct": 100.0
   },
   "fac4c108-459d-5021-9a6f-3d79651ed643": {
    "collection": "apostolic-exhortations",
    "source_file": "the-ideal-film.html",
    "body_chars": 62300,
-   "covered_chars": 61738,
-   "pct": 99.1
+   "covered_chars": 62300,
+   "pct": 100.0
   },
   "faf07b54-7968-53f3-891e-d8683f9c271d": {
    "collection": "church-fathers",

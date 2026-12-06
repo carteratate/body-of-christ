@@ -295,6 +295,7 @@ def source_section_numbers(units: list[SourceUnit]) -> list[int]:
 
 
 _SECTION_REF = re.compile(r"§(\d+)\s*$")
+_PART_REF = re.compile(r"\b([IVXL]{1,7}), §\d+\s*$")
 # 1.3a's number fixes: numbers a source misprints, which it never prints as such, and
 # (papal coverage plan, phase 2) one it lost (Ad Extremas §10).
 MISPRINTED_NUMBERS = {"aeterni-patris": {21}, "humanae-vitae": {14}, "libertas": {28},
@@ -385,15 +386,22 @@ def numbered_paragraphs(document: Document, units: list[SourceUnit]) -> Sequence
         if source[:1] == [2] and _opens_with_prose(units):
             recovered.add(1)
         source = sorted(set(source) | recovered)
-    built: dict[int, set[str]] = defaultdict(set)
+    # A division that numbers from 1 again cites "II, §3" (`papal_common._PARTED`): a
+    # number repeats across divisions, not within one.
+    built: dict[tuple[str, int], set[str]] = defaultdict(set)
     for p in document.passages:
-        m = _SECTION_REF.search(unit_reference(p.reference))
+        ref = unit_reference(p.reference)
+        m = _SECTION_REF.search(ref)
         if m:
-            built[int(m[1])].add(_anchor_base(p.anchor))
+            part = _PART_REF.search(ref)
+            built[(part[1] if part else "", int(m[1]))].add(_anchor_base(p.anchor))
+    numbers = sorted({n for _, n in built})
     return SequenceResult(
-        missing=[str(n) for n in source if n not in built],
-        duplicated=[str(n) for n in sorted(built) if len(built[n]) > 1],
-        out_of_range=[str(n) for n in sorted(built) if n > top or n not in in_source])
+        missing=[str(n) for n in source if n not in numbers],
+        duplicated=[f"{part}, {n}" if part else str(n)
+                    for part, n in sorted(built, key=lambda k: (k[1], k[0]))
+                    if len(built[(part, n)]) > 1],
+        out_of_range=[str(n) for n in numbers if n > top or n not in in_source])
 
 
 # --------------------------------------------------------------------------- ThML
