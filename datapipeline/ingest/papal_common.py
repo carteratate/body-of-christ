@@ -77,7 +77,7 @@ _NOTE_ONE = re.compile(r"^\s*(?:[\[(]\s*1\s*[\])]|1\s*\.|1\s*\)|1\s)")
 # Tags that sit inside a line of text, tags that break one, and tags that hold blocks.
 _INLINE = ("i", "em", "b", "strong", "span", "a", "u", "sup", "sub", "br")
 _BLOCKS = ("p", "li", "h1", "h2", "h3", "h4", "h5", "h6", "div", "blockquote", "table", "hr")
-_CONTAINERS = ("div", "font", "blockquote", "td")
+_CONTAINERS = ("div", "font", "blockquote", "td", "span")
 # How far after an <hr> the first note may sit.
 _HR_REACH = 3
 # Numbers that restart this low with entries this short are notes the source left unmarked.
@@ -340,7 +340,10 @@ def _wrap_loose_text(main) -> None:
         for node in list(container.children):
             if isinstance(node, Comment):
                 continue
-            if isinstance(node, NavigableString) or node.name in _INLINE \
+            # Inline markup holding blocks (vatican.va's `<span class="text">` around a
+            # whole letter's paragraphs, Laetamur Magnopere) is a container, not text.
+            if isinstance(node, NavigableString) \
+                    or (node.name in _INLINE and node.find(_BLOCKS) is None) \
                     or (node.name == "font" and node.find(_BLOCKS) is None):
                 run.append(node)
             else:
@@ -475,9 +478,19 @@ def _list_numbers(items: list[_Item]) -> dict[int, int]:
 _OPENING_FIXES = {"maximam-gravissimamque": {"T o the eminent Cardinals": "To the eminent Cardinals"}}
 
 
+# A masthead a page prints in ordinary case, line by line, by document (papal coverage
+# plan, phase 2): not text.
+_MASTHEAD_LINES = {"drawing-new-maps-of-hope": frozenset({
+    "Apostolic Letter", "of Pope Leo XIV on the occasion",
+    "of the 60th Anniversary of the Conciliar Declaration", "Gravissimum educationis"})}
+
+
 def _fix_numbers(items: list[_Item], slug: str | None) -> list[_Item]:
     out = []
+    masthead = _MASTHEAD_LINES.get(slug, frozenset())
     for item in items:
+        if item.text in masthead:
+            continue
         for printed, meant in _OPENING_FIXES.get(slug, {}).items():
             if item.text.startswith(printed):
                 text = meant + item.text[len(printed):]
@@ -834,7 +847,10 @@ def _unnumbered_tokens(items: list[_Item], slug: str | None = None) -> list[Toke
         if item.el.name != "p":
             continue
         if not item.el[ORDINAL_ATTR].isdigit():       # loose text: no earlier build read it
-            kind = "preamble" if _GREETING.search(text) else "preface"
+            if is_shouting(text) and not _INTITULATION.search(text):
+                continue        # the masthead (Scripturarum Thesaurus)
+            kind = "preamble" if _GREETING.search(text) or _INTITULATION.search(text) \
+                else "preface"
             toks.append(Token(kind, None, text, [item.segment]))
             continue
         opened = any(t.kind == "text" for t in toks)
@@ -856,7 +872,10 @@ def _unnumbered_tokens(items: list[_Item], slug: str | None = None) -> list[Toke
             continue
         norm = slug in UNNUMBERED and _FINAL_PUNCTUATION.search(text)
         part = slug in UNNUMBERED and _PART_HEADING.match(text)        # "3. RADIO"
-        if is_shouting(text) or _ARTICLE.match(text) or part \
+        # A sentence set in capitals ("IT IS A CAUSE FOR GREAT JOY THAT …", Laetamur
+        # Magnopere) is text, not a heading.
+        sentence = len(text) > 60 and _SENTENCE_STOP.search(text) is not None
+        if (is_shouting(text) and not sentence) or _ARTICLE.match(text) or part \
                 or (_ROMAN.match(text) and len(text) < _BOLD_HEADING_MAX and not norm):
             if opened:
                 toks.append(Token("section", None, text, [item.segment]))
@@ -865,7 +884,9 @@ def _unnumbered_tokens(items: list[_Item], slug: str | None = None) -> list[Toke
         if _EDITORIAL.search(text):
             continue
         last = toks[-1] if toks and toks[-1].kind == "text" else None
-        if _DATING.match(text) or _SIGNED.match(text) \
+        # A dating line dates ("From Rome to Bethlehem" is a heading, Scripturae Sacrae
+        # Affectus).
+        if (_DATING.match(text) and _DATED.search(text)) or _SIGNED.match(text) \
                 or (last and _short_line(text, _SIGNATURE_MAX) and item is items[-1]):
             if last:
                 toks[-1] = last._replace(text=f"{last.text}\n\n{text}",

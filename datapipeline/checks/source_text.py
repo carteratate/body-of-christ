@@ -617,6 +617,9 @@ _MASTHEAD = re.compile(r"^\s*(?:ENCYCLICAL|APOSTOLIC|LETTER)\b")
 def _is_shouting(text: str) -> bool:
     """A short all-capitals block: a heading set as a paragraph; or a masthead."""
     letters = [c for c in text if c.isalpha()]
+    if _MASTHEAD.match(text) is None and len(text.strip()) > 60 \
+            and re.search(r"[.!?][\"”’]*\s*$", text):
+        return False        # a sentence set in capitals is text (Laetamur Magnopere)
     return ((len(text) < 200 or _MASTHEAD.match(text) is not None) and len(letters) >= 4
             and sum(c.isupper() for c in letters) / len(letters) >= 0.8)
 
