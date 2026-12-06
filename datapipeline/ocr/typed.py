@@ -94,6 +94,11 @@ def read_pearse(path: Path, volume: int = 1, page: str | None = None
     end = next(i for i, el in enumerate(blocks)
                if el.name == "hr" and last in el.find_all_previous("span", class_="pb", limit=1)
                and i > start)
+    # A page marker set before the start line ("|237" over the title) gives the page.
+    for el in blocks[:start + 1]:
+        for node in el.find_all("span", class_="pb"):
+            vol, page = _marker(node) or (None, page)
+            volume = vol or volume
     out: list[TypedParagraph] = []
     for el in blocks[start + 1:end]:
         if el.name == "hr":
