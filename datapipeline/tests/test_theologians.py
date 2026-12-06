@@ -1694,6 +1694,12 @@ def test_grounds_of_faith_is_the_four_lectures_with_their_text():
          "Jesus Christ whom Thou hast sent.”", None, False)]
     text = _text(doc)
     assert "it will be well to re-state the conclusions" in text   # the file's "re-stale"
+    # Words the file splits at the print's line ends, and its misreadings, read as meant;
+    # a line-end pair that is two words stays.
+    for meant in ("assailed the doctrine of the Godhead", "Church of England,”",
+                  "the only worship not of this world", "from the Council of Arles"):
+        assert meant in " ".join(text.split()), meant
+    assert "if the Spirit of truth be come to guide" in " ".join(text.split())
     for gone in ("NINTH EDITION", "CONTENTS", "THE END", "ed. Oxon."):   # a note
         assert gone not in text, gone
     # Manning's notes are counted; their Scripture references stay as footnotes.

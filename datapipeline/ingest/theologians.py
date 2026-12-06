@@ -389,6 +389,8 @@ class _WorkEditor(Editor):
                 marked = marked.replace(printed, without)
             for printed, read in TEXT_FIXES.get((self.source_file, block.get("id")), ()):
                 marked = marked.replace(printed, read)
+            for printed, read in _FILE_FIXES.get(self.source_file, ()):
+                marked = re.sub(re.escape(printed).replace(r"\ ", r"\s+"), read, marked)
             if self.source_file in _PLUS_GREEK_FILES:
                 marked = _PLUS_GREEK.sub(r"\1", marked)
             marked = without_page_refs(callers, marked)
@@ -416,6 +418,31 @@ _NOTE_CALL = re.compile(r"\[\d+\](?=\u2063)")
 # Words a file mistranscribes, by (file, paragraph id), each with the evidence: (as the
 # file reads, as it should read). The Ninth Meditation's subject reads "upon to you"; the
 # same file's contents, from the same edition, prints "open to you".
+# A file's slips read as meant wherever they stand, each found by its own words (a space
+# in them matches a line break too): The Grounds of Faith's file drops the hyphen of a
+# word the print breaks at a line's end ("doc" / "trine"), and misreads some words.
+_FILE_FIXES = {"manning-grounds.xml": (
+    ("up held", "upheld"), ("in vested", "invested"), ("Sects with out number", "Sects without number"),
+    ("to be come extinct", "to become extinct"), ("definite out line", "definite outline"),
+    ("is in consistent", "is inconsistent"), ("al ways", "always"), ("al ready", "already"),
+    ("ever inter ceding", "ever interceding"), ("your selves", "yourselves"),
+    ("being under stood", "being understood"), ("super natural", "supernatural"),
+    ("doc trine", "doctrine"), ("through out all lands", "throughout all lands"),
+    ("pro vided", "provided"), ("presence every where", "presence everywhere"),
+    ("that no thing in it", "that nothing in it"), ("seen here after", "seen hereafter"),
+    ("Eng land", "England"), ("cities over thrown", "cities overthrown"),
+    ("with stood", "withstood"), ("se cure", "secure"), ("be in deed the one", "be indeed the one"),
+    ("How ever", "However"), ("sub stance", "substance"), ("pro cession", "procession"),
+    ("Re formation", "Reformation"), ("deter mine", "determine"), ("ap pealed", "appealed"),
+    ("arch bishop", "archbishop"), ("sit ting", "sitting"), ("like wise", "likewise"),
+    ("not withstanding", "notwithstanding"), ("one and change less", "one and changeless"),
+    ("enthroned it self", "enthroned itself"), ("for him self", "for himself"),
+    ("co -extensive", "co-extensive"), ("counter signed", "countersigned"),
+    ("worship riot of", "worship not of"), ("Council of Aries", "Council of Arles"),
+    ("chat See", "that See"), ("the Rom n,", "the Roman,"), ("when lie teamed", "when he learned"),
+    ("blind when lie came", "blind when he came"), ("Tell rue that", "Tell me that"),
+    ("not yet denned", "not yet defined"), ("clinging Closely", "clinging closely"))}
+
 TEXT_FIXES = {("desales-devout_life.xml", "iii.xvii-p2"): (("upon to you", "open to you"),),
               # The Grounds of Faith: the file's slips. "re-stale" for "re-state", the
               # epigraph's opening quotation mark, which it drops in Lectures II and III,
