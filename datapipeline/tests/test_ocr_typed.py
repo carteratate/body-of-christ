@@ -171,3 +171,14 @@ def test_italic_spans_follow_a_fix_and_unchanged_words_keep_their_setting():
     spans = [[8, 32]]                      # "Ye aslc and receive not." in italics
     fixed = carry_spans(spans, 0, "saying, Ye aslc", "saying, Ye ask")
     assert text.replace("aslc", "ask")[fixed[0][0]:fixed[0][1]] == "Ye ask and receive not."
+
+
+def test_a_fix_that_adds_a_paragraph_keeps_each_paragraphs_setting_and_page():
+    from ocr.fixes import carry_paragraphs
+    old = "Lo with all clearness.\n\n9.\n\nand see the all-wise Cyril"
+    new = "Lo with all clearness.\n\n[It is not said.]\n\n9.\n\nand see the all-wise Cyril"
+    assert carry_paragraphs(["", "", "quote smallish"], old, new,
+                            lambda values, i: "") == ["", "", "", "quote smallish"]
+    assert carry_paragraphs(["339", "340", "341"], old, new,
+                            lambda values, i: values[min(i, len(values) - 1)]) == [
+        "339", "340", "340", "341"]

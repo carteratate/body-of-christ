@@ -1,84 +1,84 @@
 [
  {
-  "passage": "0002",
+  "passage": "0003",
   "find": "I will be, with",
   "replace": "I will be with",
   "why": "p. 187 prints 'I will be with'; the transcription had 'I will be, with'"
  },
  {
-  "passage": "0006",
+  "passage": "0007",
   "find": "and Ho was",
   "replace": "and He was",
   "why": "p. 190 prints 'He'; the transcription had 'Ho' (OCR 'He')"
  },
  {
-  "passage": "0008",
+  "passage": "0009",
   "find": "hulls,",
   "replace": "bulls,",
   "why": "p. 191 prints 'bulls'; the transcription had 'hulls' (OCR 'bulls')"
  },
  {
-  "passage": "0010",
+  "passage": "0011",
   "find": "naught",
   "replace": "nought",
   "why": "p. 193 prints 'nought'; the transcription had 'naught' (OCR 'nought')"
  },
  {
-  "passage": "0010",
+  "passage": "0011",
   "find": "Foras",
   "replace": "For as",
   "why": "p. 193 prints 'For as'; the transcription had 'Foras' (OCR 'For as')"
  },
  {
-  "passage": "0015",
+  "passage": "0016",
   "find": "denied",
   "replace": "defiled",
   "why": "p. 197 prints 'defiled'; the transcription had 'denied' (OCR 'defiled')"
  },
  {
-  "passage": "0016",
+  "passage": "0017",
   "find": "co-abasementunto",
   "replace": "co-abasement unto",
   "why": "p. 198 prints 'abasement unto'; the transcription had 'abasementunto' (OCR 'abasement unto')"
  },
  {
-  "passage": "0016",
+  "passage": "0017",
   "find": "was lost; by",
   "replace": "was lost, by",
   "why": "p. 198 prints 'was lost, by'; the transcription had 'was lost; by'"
  },
  {
-  "passage": "0026",
+  "passage": "0027",
   "find": "that we might he made",
   "replace": "that WE might be made",
   "why": "p. 206 prints 'that WE might be made'; the transcription had 'that we might he made'"
  },
  {
-  "passage": "0027",
+  "passage": "0028",
   "find": "accordingto",
   "replace": "according to",
   "why": "p. 206 prints 'according to'; the transcription had 'accordingto' (OCR 'according to')"
  },
  {
-  "passage": "0050",
+  "passage": "0051",
   "find": "theredid",
   "replace": "there did",
   "why": "p. 222 prints 'there did'; the transcription had 'theredid' (OCR 'there Ephratah did')"
  },
  {
-  "passage": "0052",
+  "passage": "0053",
   "find": "hailed",
   "replace": "halted",
   "why": "p. 223 prints 'halted'; the transcription had 'hailed' (OCR 'halted')"
  },
  {
-  "passage": "0060",
+  "passage": "0061",
   "find": "Ave",
   "replace": "we",
   "why": "p. 230 prints 'we'; the transcription had 'Ave' (OCR 'we')"
  },
  {
-  "passage": "0061",
+  "passage": "0062",
   "find": "denned",
   "replace": "defined",
   "why": "p. 231 prints 'defined'; the transcription had 'denned' (OCR 'defined')"

@@ -113,8 +113,10 @@ def read_paragraphs(data: dict) -> list[_Para]:
     for p in data["passages"]:
         spans = [tuple(span) for span in p.get("italics", [])]
         settings = p.get("settings") or []
-        at, k = 0, 0
-        for q in p["text"].split("\n\n"):
+        opens = p.get("paragraph_pages") or []
+        at = 0
+        # Settings and pages go by paragraph, as the frozen text splits them.
+        for k, q in enumerate(p["text"].split("\n\n")):
             body = q.strip()
             start = at + len(q) - len(q.lstrip())
             at += len(q) + 2
@@ -122,9 +124,9 @@ def read_paragraphs(data: dict) -> list[_Para]:
                 continue
             mine = [(max(s, start) - start, min(e, start + len(body)) - start)
                     for s, e in spans if s < start + len(body) and e > start]
-            out.append(_Para(body, p["pages"][0], settings[k] if k < len(settings) else "",
+            out.append(_Para(body, opens[k] if k < len(opens) else p["pages"][0],
+                             settings[k] if k < len(settings) else "",
                              [m for m in mine if m[1] > m[0]], p.get("id", "")))
-            k += 1
     return out
 
 
@@ -135,7 +137,10 @@ def _split_theodore(text: str) -> tuple[str, str | None]:
     close = text.find('"' if text[opening] == '"' else "”", opening + 1)
     while close >= 0:
         rest = text[close + 1:].strip()
-        if not rest or (rest[:1].isupper() or rest[:1] in "'‘\"“") and len(rest) > 20:
+        # A closing mark follows a word, not a space (the transcription's stray mark in
+        # 'what are God's the "Word have not', p. 344, opens nothing and closes nothing).
+        if not text[close - 1].isspace() and (
+                not rest or (rest[:1].isupper() or rest[:1] in "'‘\"“") and len(rest) > 20):
             break
         close = text.find(text[close], close + 1)
     if close < 0 or not text[close + 1:].strip():
@@ -172,7 +177,6 @@ def sections(treatise: Treatise, data: dict | None = None,
             raise ValueError(f"{treatise.title}: {tome} Tomes read, the work has five")
         _label_sections(out)
     elif treatise is SCHOLIA:
-        out.append(_Section("scholion-1", "1"))
         for para in paras:
             m = _SCHOLION.match(para.text)
             # A scholion's title is set apart, or is the next number (the transcription
@@ -182,6 +186,8 @@ def sections(treatise: Treatise, data: dict | None = None,
                 out[-1].heads[para.text] = 2
                 out[-1].add(para)
                 continue
+            if not out:
+                raise ValueError(f"{treatise.title}: text before the first scholion's title")
             out[-1].add(para, quoted(para.text, para.italics))
         numbers = [int(s.key.split("-")[1]) for s in out]
         if numbers != list(range(1, len(numbers) + 1)):
@@ -249,13 +255,17 @@ def _runs(section: _Section) -> list[tuple[int, int, bool]]:
     rejected extract: an extract is never packed with Cyril's words."""
     paras = section.paragraphs
     rejected = [q in section.rejected for q in paras]
-    # The heading over an extract (the catena's line naming it) opens the extract's run.
+    # The heading over an extract (the catena's line naming it) opens the extract's run,
+    # even straight after another extract ("he said again").
+    opens = set()
     for k in range(len(paras) - 2, -1, -1):
         if paras[k] in section.heads and rejected[k + 1]:
             rejected[k] = True
+            opens.add(k)
+    opens = {k for k in opens if k - 1 not in opens}   # headings over it open it together
     runs, start = [], 0
     for k in range(1, len(paras) + 1):
-        if k == len(paras) or rejected[k] != rejected[start]:
+        if k == len(paras) or rejected[k] != rejected[start] or k in opens:
             runs.append((start, k, rejected[start]))
             start = k
     return runs
@@ -271,6 +281,8 @@ def build_document(treatise: Treatise, data: dict | None = None) -> Document:
     passages: list[Passage] = []
     for section in sections(treatise, data):
         chapter_key = make_anchor(treatise.slug, *section.key.split("/"))
+        # Headings as the passage's text sets them, once clean_text has normalized it.
+        heads = {clean_text(k).strip(): level for k, level in section.heads.items()}
         held = set(section.heads) | {q for q in section.paragraphs if len(q) < SHORT
                                      and q not in section.rejected}
         pieces: list[tuple[int, str, bool]] = []
@@ -284,8 +296,8 @@ def build_document(treatise: Treatise, data: dict | None = None) -> Document:
                 f"{chapter_key}{PIECE_MARK}p{first + 1}"
                 + (f"-{seen[first]}" if seen[first] > 1 else ""))
             content, _ = prepend([], clean_text(body))
-            marks = [mark(a, b, level=section.heads[content[a:b]])
-                     for a, b in paragraphs(content) if content[a:b] in section.heads]
+            marks = [mark(a, b, level=heads[content[a:b]])
+                     for a, b in paragraphs(content) if content[a:b] in heads]
             reference = piece_reference(f"{treatise.title}, {section.label}", None, None,
                                         k, len(pieces))
             passage = Passage(

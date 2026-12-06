@@ -1,14 +1,15 @@
 {
  "work": "lof-cyril-47-scholia",
- "title": "Scholia on the Incarnation of the Only-Begotten, by S. Cyril, Archbishop of Alexandria, in S. Cyril of Alexandria: That the Christ is One, Scholia on the Incarnation, Five Tomes against Nestorius, Fragments, A Library of Fathers of the Holy Catholic Church 47 (Oxford: James Parker & Co., 1881), pp. 186–236",
+ "title": "Scholia on the Incarnation of the Only-Begotten, by S. Cyril, Archbishop of Alexandria, in S. Cyril of Alexandria: That the Christ is One, Scholia on the Incarnation, Five Tomes against Nestorius, Fragments, A Library of Fathers of the Holy Catholic Church 47 (Oxford: James Parker & Co., 1881), pp. 185–236",
  "scan": "fivetomesagainst47cyri",
  "djvu_xml": "church-fathers/fivetomesagainst47cyri/fivetomesagainst47cyri_djvu.xml",
  "page_numbers": "church-fathers/fivetomesagainst47cyri/fivetomesagainst47cyri_page_numbers.json",
  "pages": [
-  "186",
+  "185",
   "236"
  ],
  "leaf_pages": {
+  "298": "185",
   "299": "186",
   "300": "187",
   "301": "188",

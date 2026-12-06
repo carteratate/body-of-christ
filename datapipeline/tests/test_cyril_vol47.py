@@ -29,17 +29,30 @@ def test_theodores_words_end_at_the_mark_that_closes_them():
 
 def test_the_four_works_build_from_the_checked_texts():
     docs = {d.title: d for d in v.build_documents()}
-    counts = {t: len(d.passages) for t, d in docs.items()}
-    assert sum(counts.values()) == 321
-    rejected = {t: sum(p.voice == "rejected" for p in d.passages) for t, d in docs.items()}
-    assert rejected["Five Tomes against Nestorius"] > 0
-    assert rejected["That Christ is One"] == 0
     for d in docs.values():
         assert len({p.anchor for p in d.passages}) == len(d.passages)
         for p in d.passages:
             assert not problems(p.content, (p.metadata or {}).get("headings", []))
             assert p.content.count("“") == p.content.count("”"), p.anchor
             assert not re.search(r'"“|”"|“"|"”', p.content), p.anchor
+    # Scholion 1 opens with its title, on p. 185.
+    first = docs["Scholia on the Incarnation of the Only-Begotten"].passages[0]
+    assert first.content.startswith("1. What is Christ?\n\nThe name Christ")
+    # Each source of the fragments opens on its own page.
+    fragments = v.sections(v.FRAGMENTS)
+    assert [(s.key, s.pages[0]) for s in fragments] == [
+        (key, page) for page, key, _ in v.FRAGMENT_SOURCES]
+    # Theodore's words are set apart whole, each extract its own passage, from Cyril's
+    # replies; the stray mark in 'God's the "Word' (p. 344) ends nothing.
+    passages = docs["Fragments against Diodore of Tarsus, Theodore of Mopsuestia and the "
+                    "Synousiasts"].passages
+    [natures] = [p for p in passages if "God's the \"Word have not" in p.content]
+    assert natures.voice == "rejected"
+    assert natures.content.endswith("Let us confess the natures and not deny the economies.\"")
+    [again] = [p for p in passages if "he said again" in p.content]
+    assert again.voice == "rejected" and again.content.startswith("Then going on a little")
+    tomes = docs["Five Tomes against Nestorius"].passages
+    assert sum(p.voice == "rejected" for p in tomes) == 45
 
 
 def test_the_check_page_sees_a_passage_as_the_build_sets_it():

@@ -225,7 +225,8 @@ def build_typed(workdir: WorkDir, sources: Path = SOURCES, passage_words: int | 
             id=f"{i:04d}", leaves=[leaf_of[p] for p in pages], pages=pages, raw_ocr=raw,
             cleaned=text, cut=False, italics=_joined_spans(group),
             settings=[para.setting for para in group]
-            if any(para.setting for para in group) else None))
+            if any(para.setting for para in group) else None,
+            paragraph_pages=[para.pages[0] for para in group]))
     workdir.save_passages(passages)
     workdir.save_cleanup({**cleanup, "typed": {"reader": source.reader,
                                                "files": list(source.files),

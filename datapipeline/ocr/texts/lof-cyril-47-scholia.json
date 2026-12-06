@@ -1,14 +1,52 @@
 {
  "work": "lof-cyril-47-scholia",
- "title": "Scholia on the Incarnation of the Only-Begotten, by S. Cyril, Archbishop of Alexandria, in S. Cyril of Alexandria: That the Christ is One, Scholia on the Incarnation, Five Tomes against Nestorius, Fragments, A Library of Fathers of the Holy Catholic Church 47 (Oxford: James Parker & Co., 1881), pp. 186–236",
+ "title": "Scholia on the Incarnation of the Only-Begotten, by S. Cyril, Archbishop of Alexandria, in S. Cyril of Alexandria: That the Christ is One, Scholia on the Incarnation, Five Tomes against Nestorius, Fragments, A Library of Fathers of the Holy Catholic Church 47 (Oxford: James Parker & Co., 1881), pp. 185–236",
  "metadata": {
   "text_source": "ocr",
   "scan_id": "fivetomesagainst47cyri"
  },
- "gate": "pass",
+ "gate": "pending",
  "passages": [
   {
    "id": "0001",
+   "pages": [
+    "185",
+    "186"
+   ],
+   "leaves": [
+    298,
+    299
+   ],
+   "text": "1. What is Christ?\n\nThe name Christ hath neither the force of a definition, nor does it denote the essence of any of what kind it is, as for example a man or a horse or an ox, but it rather makes declaration of a thing wrought. For some of them of old were anointed with oil, as then pleased God, and the anointing was a token to them of kingdom: Prophets too were spiritually anointed with the Holy Ghost, so as thence too to be named christs (and the blessed David sings in the Person of God and says, Touch not Mine anointed and do My Prophets no harm: the Prophet Habuccuc too says, Thou wentest forth for the salvation of Thy people, to save Thy christs): but in regard of Christ the Saviour of all we say that an anointing took place, yet neither symbolic, as though done with oil, nor as for the grace of Prophet's office, nor yet that which is understood as in destination for the achievement of ought, such as we say took place in the case of Cyrus, who reigned over the Persians and Medes, for he led an army against the land of the Babylonians, God Almighty over all instigating him thereto. For it was said, Thus saith the Lord to Cyrus My christ, whose right hand I held. Albeit the man was an idolater, he was called christ, by reason of being as it were anointed king by the decree from above and fore-ordained by God to mightily subdue the land of the Babylonians:----but this rather do we say .",
+   "italics": [
+    [
+     504,
+     555
+    ],
+    [
+     587,
+     658
+    ],
+    [
+     1120,
+     1134
+    ],
+    [
+     1140,
+     1184
+    ]
+   ],
+   "settings": [
+    "quote",
+    ""
+   ],
+   "paragraph_pages": [
+    "185",
+    "185"
+   ]
+  },
+  {
+   "id": "0002",
    "pages": [
     "186"
    ],
@@ -38,10 +76,15 @@
     "",
     "",
     "quote"
+   ],
+   "paragraph_pages": [
+    "186",
+    "186",
+    "186"
    ]
   },
   {
-   "id": "0002",
+   "id": "0003",
    "pages": [
     "186",
     "187"
@@ -96,10 +139,15 @@
      1582,
      1615
     ]
+   ],
+   "paragraph_pages": [
+    "186",
+    "187",
+    "187"
    ]
   },
   {
-   "id": "0003",
+   "id": "0004",
    "pages": [
     "187",
     "188"
@@ -140,10 +188,16 @@
     "quote",
     "",
     ""
+   ],
+   "paragraph_pages": [
+    "187",
+    "188",
+    "188",
+    "188"
    ]
   },
   {
-   "id": "0004",
+   "id": "0005",
    "pages": [
     "188",
     "189"
@@ -186,10 +240,14 @@
    "settings": [
     "",
     "quote"
+   ],
+   "paragraph_pages": [
+    "188",
+    "189"
    ]
   },
   {
-   "id": "0005",
+   "id": "0006",
    "pages": [
     "189",
     "190"
@@ -236,10 +294,14 @@
    "settings": [
     "",
     "quote"
+   ],
+   "paragraph_pages": [
+    "189",
+    "190"
    ]
   },
   {
-   "id": "0006",
+   "id": "0007",
    "pages": [
     "190"
    ],
@@ -260,10 +322,14 @@
    "settings": [
     "",
     "quote"
+   ],
+   "paragraph_pages": [
+    "190",
+    "190"
    ]
   },
   {
-   "id": "0007",
+   "id": "0008",
    "pages": [
     "190",
     "191"
@@ -302,10 +368,14 @@
    "settings": [
     "",
     "quote"
+   ],
+   "paragraph_pages": [
+    "190",
+    "191"
    ]
   },
   {
-   "id": "0008",
+   "id": "0009",
    "pages": [
     "191",
     "192"
@@ -344,10 +414,14 @@
    "settings": [
     "",
     "quote"
+   ],
+   "paragraph_pages": [
+    "191",
+    "192"
    ]
   },
   {
-   "id": "0009",
+   "id": "0010",
    "pages": [
     "192",
     "193"
@@ -356,10 +430,14 @@
     305,
     306
    ],
-   "text": "Union is arrived at in many ways: for some severed in disposition and mind and at variance one with another are said to be united in friendly agreement, laying aside their differences. And we say that things are united which are joined to one another or brought together in other ways, either by juxta-position or mixture or composition. When therefore we say that the Word of God was united to our nature, the mode of union is clearly above man's understanding; for it is not like one of those mentioned, but wholly ineffable and known to no one of those who are, save only to God Who knoweth all things.\n\nAnd no marvel, if we are overcome by such ideas, when if we accurately investigate our own matters how they be, we confess that the grasp of them is beyond the understanding that is in us. For after what mode we conceive that the soul of man is united to his body, who can tell? But if we, who are wont to conceive and avail to speak scantly and with difficulty must form our judgement of things so subtil and beyond understanding and speech; we say that it will befit to conceive (yet altogether less than the truth is our word) that of such sort is the union of Emmanuel, as one reckons that the soul of man too has with its own body. For the soul makes its own the things of the body although in its own nature imparticipate of its sufferings, both physical and those brought on it from without. For the body is moved to natural desires and the soul which is in it shares the perception thereof by reason of the union, but participates in no way, yet thinks that the achievement of the desire is its own enjoyment. And even though the body be struck by any or be cut with steel, it co-grieves, its own body suffering, yet will itself in its own nature suffer nought of the things inflicted."
+   "text": "Union is arrived at in many ways: for some severed in disposition and mind and at variance one with another are said to be united in friendly agreement, laying aside their differences. And we say that things are united which are joined to one another or brought together in other ways, either by juxta-position or mixture or composition. When therefore we say that the Word of God was united to our nature, the mode of union is clearly above man's understanding; for it is not like one of those mentioned, but wholly ineffable and known to no one of those who are, save only to God Who knoweth all things.\n\nAnd no marvel, if we are overcome by such ideas, when if we accurately investigate our own matters how they be, we confess that the grasp of them is beyond the understanding that is in us. For after what mode we conceive that the soul of man is united to his body, who can tell? But if we, who are wont to conceive and avail to speak scantly and with difficulty must form our judgement of things so subtil and beyond understanding and speech; we say that it will befit to conceive (yet altogether less than the truth is our word) that of such sort is the union of Emmanuel, as one reckons that the soul of man too has with its own body. For the soul makes its own the things of the body although in its own nature imparticipate of its sufferings, both physical and those brought on it from without. For the body is moved to natural desires and the soul which is in it shares the perception thereof by reason of the union, but participates in no way, yet thinks that the achievement of the desire is its own enjoyment. And even though the body be struck by any or be cut with steel, it co-grieves, its own body suffering, yet will itself in its own nature suffer nought of the things inflicted.",
+   "paragraph_pages": [
+    "192",
+    "192"
+   ]
   },
   {
-   "id": "0010",
+   "id": "0011",
    "pages": [
     "193",
     "194"
@@ -374,10 +452,16 @@
     "",
     "",
     "quote"
+   ],
+   "paragraph_pages": [
+    "193",
+    "193",
+    "194",
+    "194"
    ]
   },
   {
-   "id": "0011",
+   "id": "0012",
    "pages": [
     "194",
     "195"
@@ -397,10 +481,15 @@
     "",
     "",
     "quote"
+   ],
+   "paragraph_pages": [
+    "194",
+    "194",
+    "195"
    ]
   },
   {
-   "id": "0012",
+   "id": "0013",
    "pages": [
     "195"
    ],
@@ -422,10 +511,15 @@
     "",
     "quote",
     ""
+   ],
+   "paragraph_pages": [
+    "195",
+    "195",
+    "195"
    ]
   },
   {
-   "id": "0013",
+   "id": "0014",
    "pages": [
     "196"
    ],
@@ -443,10 +537,15 @@
     "",
     "",
     "quote"
+   ],
+   "paragraph_pages": [
+    "196",
+    "196",
+    "196"
    ]
   },
   {
-   "id": "0014",
+   "id": "0015",
    "pages": [
     "196",
     "197"
@@ -505,10 +604,14 @@
      1125,
      1147
     ]
+   ],
+   "paragraph_pages": [
+    "196",
+    "197"
    ]
   },
   {
-   "id": "0015",
+   "id": "0016",
    "pages": [
     "197",
     "198"
@@ -523,10 +626,14 @@
      1273,
      1295
     ]
+   ],
+   "paragraph_pages": [
+    "197",
+    "197"
    ]
   },
   {
-   "id": "0016",
+   "id": "0017",
    "pages": [
     "198"
    ],
@@ -539,10 +646,14 @@
      1173,
      1699
     ]
+   ],
+   "paragraph_pages": [
+    "198",
+    "198"
    ]
   },
   {
-   "id": "0017",
+   "id": "0018",
    "pages": [
     "198",
     "199"
@@ -557,10 +668,14 @@
      104,
      125
     ]
+   ],
+   "paragraph_pages": [
+    "198",
+    "199"
    ]
   },
   {
-   "id": "0018",
+   "id": "0019",
    "pages": [
     "199",
     "200"
@@ -607,10 +722,14 @@
    "settings": [
     "",
     "quote"
+   ],
+   "paragraph_pages": [
+    "199",
+    "200"
    ]
   },
   {
-   "id": "0019",
+   "id": "0020",
    "pages": [
     "200",
     "201"
@@ -629,10 +748,16 @@
      1251,
      1279
     ]
+   ],
+   "paragraph_pages": [
+    "200",
+    "200",
+    "200",
+    "201"
    ]
   },
   {
-   "id": "0020",
+   "id": "0021",
    "pages": [
     "201"
    ],
@@ -653,10 +778,13 @@
      585,
      600
     ]
+   ],
+   "paragraph_pages": [
+    "201"
    ]
   },
   {
-   "id": "0021",
+   "id": "0022",
    "pages": [
     "201",
     "202"
@@ -675,10 +803,13 @@
      821,
      873
     ]
+   ],
+   "paragraph_pages": [
+    "201"
    ]
   },
   {
-   "id": "0022",
+   "id": "0023",
    "pages": [
     "202",
     "203"
@@ -715,10 +846,16 @@
     "",
     "",
     "quote"
+   ],
+   "paragraph_pages": [
+    "202",
+    "202",
+    "202",
+    "203"
    ]
   },
   {
-   "id": "0023",
+   "id": "0024",
    "pages": [
     "203"
    ],
@@ -752,10 +889,15 @@
     "",
     "",
     "quote"
+   ],
+   "paragraph_pages": [
+    "203",
+    "203",
+    "203"
    ]
   },
   {
-   "id": "0024",
+   "id": "0025",
    "pages": [
     "203",
     "204"
@@ -774,10 +916,13 @@
      1182,
      1261
     ]
+   ],
+   "paragraph_pages": [
+    "203"
    ]
   },
   {
-   "id": "0025",
+   "id": "0026",
    "pages": [
     "204",
     "205"
@@ -801,10 +946,15 @@
     "",
     "",
     "quote"
+   ],
+   "paragraph_pages": [
+    "204",
+    "205",
+    "205"
    ]
   },
   {
-   "id": "0026",
+   "id": "0027",
    "pages": [
     "205",
     "206"
@@ -855,10 +1005,13 @@
      1697,
      1829
     ]
+   ],
+   "paragraph_pages": [
+    "205"
    ]
   },
   {
-   "id": "0027",
+   "id": "0028",
    "pages": [
     "206"
    ],
@@ -869,10 +1022,14 @@
    "settings": [
     "",
     "quote"
+   ],
+   "paragraph_pages": [
+    "206",
+    "206"
    ]
   },
   {
-   "id": "0028",
+   "id": "0029",
    "pages": [
     "206",
     "207"
@@ -915,10 +1072,13 @@
      1396,
      1453
     ]
+   ],
+   "paragraph_pages": [
+    "206"
    ]
   },
   {
-   "id": "0029",
+   "id": "0030",
    "pages": [
     "207"
    ],
@@ -944,10 +1104,15 @@
     "",
     "",
     "quote"
+   ],
+   "paragraph_pages": [
+    "207",
+    "207",
+    "207"
    ]
   },
   {
-   "id": "0030",
+   "id": "0031",
    "pages": [
     "207",
     "208"
@@ -986,10 +1151,14 @@
      836,
      920
     ]
+   ],
+   "paragraph_pages": [
+    "207",
+    "208"
    ]
   },
   {
-   "id": "0031",
+   "id": "0032",
    "pages": [
     "208",
     "209"
@@ -1057,10 +1226,19 @@
     "quote",
     "",
     "quote"
+   ],
+   "paragraph_pages": [
+    "208",
+    "208",
+    "209",
+    "209",
+    "209",
+    "209",
+    "209"
    ]
   },
   {
-   "id": "0032",
+   "id": "0033",
    "pages": [
     "209",
     "210"
@@ -1109,10 +1287,16 @@
     "quote",
     "",
     "quote"
+   ],
+   "paragraph_pages": [
+    "209",
+    "209",
+    "209",
+    "210"
    ]
   },
   {
-   "id": "0033",
+   "id": "0034",
    "pages": [
     "210"
    ],
@@ -1177,10 +1361,13 @@
      1035,
      1078
     ]
+   ],
+   "paragraph_pages": [
+    "210"
    ]
   },
   {
-   "id": "0034",
+   "id": "0035",
    "pages": [
     "210",
     "211"
@@ -1223,10 +1410,14 @@
    "settings": [
     "",
     "quote"
+   ],
+   "paragraph_pages": [
+    "210",
+    "211"
    ]
   },
   {
-   "id": "0035",
+   "id": "0036",
    "pages": [
     "211",
     "212"
@@ -1261,10 +1452,15 @@
      1241,
      1252
     ]
+   ],
+   "paragraph_pages": [
+    "211",
+    "211",
+    "212"
    ]
   },
   {
-   "id": "0036",
+   "id": "0037",
    "pages": [
     "212",
     "213"
@@ -1287,10 +1483,15 @@
      781,
      834
     ]
+   ],
+   "paragraph_pages": [
+    "212",
+    "212",
+    "212"
    ]
   },
   {
-   "id": "0037",
+   "id": "0038",
    "pages": [
     "213"
    ],
@@ -1328,10 +1529,15 @@
     "",
     "quote",
     ""
+   ],
+   "paragraph_pages": [
+    "213",
+    "213",
+    "213"
    ]
   },
   {
-   "id": "0038",
+   "id": "0039",
    "pages": [
     "213",
     "214"
@@ -1354,10 +1560,13 @@
      439,
      504
     ]
+   ],
+   "paragraph_pages": [
+    "213"
    ]
   },
   {
-   "id": "0039",
+   "id": "0040",
    "pages": [
     "214",
     "215"
@@ -1376,10 +1585,13 @@
      1512,
      1530
     ]
+   ],
+   "paragraph_pages": [
+    "214"
    ]
   },
   {
-   "id": "0040",
+   "id": "0041",
    "pages": [
     "215"
    ],
@@ -1400,10 +1612,14 @@
      1184,
      1239
     ]
+   ],
+   "paragraph_pages": [
+    "215",
+    "215"
    ]
   },
   {
-   "id": "0041",
+   "id": "0042",
    "pages": [
     "215",
     "216"
@@ -1412,10 +1628,15 @@
     328,
     329
    ],
-   "text": "And that our speech is overcome in its utmost possible expression, I will not deny, but let not the Mystery of Christ be therefore disbelieved, but let it be deservedly more marvellous: for the more it overpasses all mind and speech, the more must it be put beyond all marvel.\n\nBut we do not say that the Word made Flesh, i. e., Perfect man, is comprehended by the limit of the body (for that were most silly), but we believe that thus too It fills (as It useth) Heaven and earth and the things below: for all things are full of God, and all things little to Him. But how is He wholly both in each and in all, is hard to understand and say, yea rather is even impossible.\n\nAnd He possesses this too (as I suppose) that He is without Body and Unportioned; yet is the Body called by us the own of the Word, not in the same way as laughing is proper to a man or neighing to a horse, but because it was made His by true union, accomplishing the use of an instrument unto whatever was its nature to work, save only what belongs to sin."
+   "text": "And that our speech is overcome in its utmost possible expression, I will not deny, but let not the Mystery of Christ be therefore disbelieved, but let it be deservedly more marvellous: for the more it overpasses all mind and speech, the more must it be put beyond all marvel.\n\nBut we do not say that the Word made Flesh, i. e., Perfect man, is comprehended by the limit of the body (for that were most silly), but we believe that thus too It fills (as It useth) Heaven and earth and the things below: for all things are full of God, and all things little to Him. But how is He wholly both in each and in all, is hard to understand and say, yea rather is even impossible.\n\nAnd He possesses this too (as I suppose) that He is without Body and Unportioned; yet is the Body called by us the own of the Word, not in the same way as laughing is proper to a man or neighing to a horse, but because it was made His by true union, accomplishing the use of an instrument unto whatever was its nature to work, save only what belongs to sin.",
+   "paragraph_pages": [
+    "215",
+    "216",
+    "216"
+   ]
   },
   {
-   "id": "0042",
+   "id": "0043",
    "pages": [
     "216",
     "217"
@@ -1443,10 +1664,15 @@
     "",
     "",
     "quote"
+   ],
+   "paragraph_pages": [
+    "216",
+    "216",
+    "217"
    ]
   },
   {
-   "id": "0043",
+   "id": "0044",
    "pages": [
     "217"
    ],
@@ -1475,10 +1701,13 @@
      1036,
      1069
     ]
+   ],
+   "paragraph_pages": [
+    "217"
    ]
   },
   {
-   "id": "0044",
+   "id": "0045",
    "pages": [
     "218"
    ],
@@ -1511,10 +1740,14 @@
      940,
      972
     ]
+   ],
+   "paragraph_pages": [
+    "218",
+    "218"
    ]
   },
   {
-   "id": "0045",
+   "id": "0046",
    "pages": [
     "218"
    ],
@@ -1531,10 +1764,13 @@
      170,
      222
     ]
+   ],
+   "paragraph_pages": [
+    "218"
    ]
   },
   {
-   "id": "0046",
+   "id": "0047",
    "pages": [
     "218",
     "219"
@@ -1548,10 +1784,15 @@
     "",
     "",
     "quote"
+   ],
+   "paragraph_pages": [
+    "218",
+    "219",
+    "219"
    ]
   },
   {
-   "id": "0047",
+   "id": "0048",
    "pages": [
     "219"
    ],
@@ -1568,10 +1809,14 @@
    "settings": [
     "",
     "quote"
+   ],
+   "paragraph_pages": [
+    "219",
+    "219"
    ]
   },
   {
-   "id": "0048",
+   "id": "0049",
    "pages": [
     "219",
     "220"
@@ -1626,10 +1871,14 @@
    "settings": [
     "",
     "quote"
+   ],
+   "paragraph_pages": [
+    "219",
+    "220"
    ]
   },
   {
-   "id": "0049",
+   "id": "0050",
    "pages": [
     "220",
     "221"
@@ -1656,10 +1905,14 @@
    "settings": [
     "",
     "quote"
+   ],
+   "paragraph_pages": [
+    "220",
+    "221"
    ]
   },
   {
-   "id": "0050",
+   "id": "0051",
    "pages": [
     "221",
     "222"
@@ -1702,10 +1955,13 @@
      1653,
      1670
     ]
+   ],
+   "paragraph_pages": [
+    "221"
    ]
   },
   {
-   "id": "0051",
+   "id": "0052",
    "pages": [
     "222",
     "223"
@@ -1776,10 +2032,18 @@
     "",
     "",
     "quote"
+   ],
+   "paragraph_pages": [
+    "222",
+    "222",
+    "222",
+    "222",
+    "223",
+    "223"
    ]
   },
   {
-   "id": "0052",
+   "id": "0053",
    "pages": [
     "223",
     "224"
@@ -1826,10 +2090,13 @@
      1262,
      1366
     ]
+   ],
+   "paragraph_pages": [
+    "223"
    ]
   },
   {
-   "id": "0053",
+   "id": "0054",
    "pages": [
     "224"
    ],
@@ -1871,10 +2138,15 @@
     "",
     "quote",
     ""
+   ],
+   "paragraph_pages": [
+    "224",
+    "224",
+    "224"
    ]
   },
   {
-   "id": "0054",
+   "id": "0055",
    "pages": [
     "225"
    ],
@@ -1900,10 +2172,15 @@
     "quote",
     "",
     ""
+   ],
+   "paragraph_pages": [
+    "225",
+    "225",
+    "225"
    ]
   },
   {
-   "id": "0055",
+   "id": "0056",
    "pages": [
     "225",
     "226"
@@ -1922,10 +2199,13 @@
      808,
      841
     ]
+   ],
+   "paragraph_pages": [
+    "225"
    ]
   },
   {
-   "id": "0056",
+   "id": "0057",
    "pages": [
     "226",
     "227"
@@ -1948,10 +2228,13 @@
      1620,
      1708
     ]
+   ],
+   "paragraph_pages": [
+    "226"
    ]
   },
   {
-   "id": "0057",
+   "id": "0058",
    "pages": [
     "227",
     "228"
@@ -1982,10 +2265,14 @@
      1438,
      1467
     ]
+   ],
+   "paragraph_pages": [
+    "227",
+    "227"
    ]
   },
   {
-   "id": "0058",
+   "id": "0059",
    "pages": [
     "228",
     "229"
@@ -1994,10 +2281,14 @@
     341,
     342
    ],
-   "text": "He is called First-born and Only-Begotten, but if one should examine the force of the words, the First-born will be He Who is First-born among many brethren, the Only-Begotten as Sole, no longer First-born among many brethren. Yet is the Same one and other; how then? After one manner and another. First-born among many brethren by reason of the human nature, the Same again Only-Begotten, as Alone Begotten of the Alone God the Father. He is said to have been sanctified through the Spirit and moreover to sanctify those who come to Him; He was baptized according to the Flesh and was baptizing in the Holy Ghost; how then doth the Same both sanctify and is sanctified, baptizeth and is baptized? After one manner and another; for He is sanctified humanly, and thus is He baptized: He sanctifies Divinely and baptizeth in the Holy Ghost.\n\nHimself raising the dead was raised from the dead, and being Life by Nature is said to quicken. And how again? After one manner and another. For the Same was raised from the dead and is said to be quickened after the Flesh, yet quickens and raises the dead as God. He suffers and does not suffer , after one manner and another: for He suffers humanly in the Flesh as Man, He is impassible Divinely as God."
+   "text": "He is called First-born and Only-Begotten, but if one should examine the force of the words, the First-born will be He Who is First-born among many brethren, the Only-Begotten as Sole, no longer First-born among many brethren. Yet is the Same one and other; how then? After one manner and another. First-born among many brethren by reason of the human nature, the Same again Only-Begotten, as Alone Begotten of the Alone God the Father. He is said to have been sanctified through the Spirit and moreover to sanctify those who come to Him; He was baptized according to the Flesh and was baptizing in the Holy Ghost; how then doth the Same both sanctify and is sanctified, baptizeth and is baptized? After one manner and another; for He is sanctified humanly, and thus is He baptized: He sanctifies Divinely and baptizeth in the Holy Ghost.\n\nHimself raising the dead was raised from the dead, and being Life by Nature is said to quicken. And how again? After one manner and another. For the Same was raised from the dead and is said to be quickened after the Flesh, yet quickens and raises the dead as God. He suffers and does not suffer , after one manner and another: for He suffers humanly in the Flesh as Man, He is impassible Divinely as God.",
+   "paragraph_pages": [
+    "228",
+    "228"
+   ]
   },
   {
-   "id": "0059",
+   "id": "0060",
    "pages": [
     "229"
    ],
@@ -2034,10 +2325,13 @@
      1526,
      1537
     ]
+   ],
+   "paragraph_pages": [
+    "229"
    ]
   },
   {
-   "id": "0060",
+   "id": "0061",
    "pages": [
     "229",
     "230",
@@ -2087,20 +2381,28 @@
     "",
     "",
     "quote"
+   ],
+   "paragraph_pages": [
+    "229",
+    "230",
+    "231"
    ]
   },
   {
-   "id": "0061",
+   "id": "0062",
    "pages": [
     "231"
    ],
    "leaves": [
     344
    ],
-   "text": "Some prate concerning the Economy with flesh of the Only-Begotten and, bringing down to our frail perceptions the Mystery venerable and great and most dear to the Spirits above, whereby also we are saved, pollute the comeliness and beauty of the Truth, whereas they ought, not to try and prop up whatever seems to them right, but rather with subtil and keen eye of the mind to look into the aim of the Sacred Writings and thus to go on the right road, following what the most holy fathers have searched out, who taught by the illuminings of the Holy Ghost, defined for us the Symbol of faith, saying that the God the Word Himself Which was in mode ineffable begotten out of the Essence of the Father, by Whom all things were made which are in Heaven and which are in earth, for us men and for our salvation came down, was made flesh, was made man, suffered, ascended into heaven, will in his season come to judge quick and dead."
+   "text": "Some prate concerning the Economy with flesh of the Only-Begotten and, bringing down to our frail perceptions the Mystery venerable and great and most dear to the Spirits above, whereby also we are saved, pollute the comeliness and beauty of the Truth, whereas they ought, not to try and prop up whatever seems to them right, but rather with subtil and keen eye of the mind to look into the aim of the Sacred Writings and thus to go on the right road, following what the most holy fathers have searched out, who taught by the illuminings of the Holy Ghost, defined for us the Symbol of faith, saying that the God the Word Himself Which was in mode ineffable begotten out of the Essence of the Father, by Whom all things were made which are in Heaven and which are in earth, for us men and for our salvation came down, was made flesh, was made man, suffered, ascended into heaven, will in his season come to judge quick and dead.",
+   "paragraph_pages": [
+    "231"
+   ]
   },
   {
-   "id": "0062",
+   "id": "0063",
    "pages": [
     "231",
     "232"
@@ -2109,20 +2411,26 @@
     344,
     345
    ],
-   "text": "But there are certain who deem that they are learned and knowing and are puffed up with pride and swelling, who if they hear these words, mock, and deem that those things which are so rightly said, are mad ravings: while we specially believe that the knowledge of the Truth lay open through the illumination of the Holy Ghost to the holy Fathers. But they, as if they alone could think what is better, deem that not the Only-Begotten Son of God Himself, God the Word Which is out of His Essence, suffered in His own Flesh for us humanly, albeit conceived of as God He have in His own Nature the inability to suffer; but putting as man separately and by himself him that was born of the holy Virgin, and attributing to him to what extent it seems good to them, a kind of glory, they say that he was united to the Word of God the Father. And explaining the mode of the union, they say that there was given him by God equality of dignity or authority and to be called by like name both Christ and Son and Lord. But if the man who is invented by them be said to suffer ought, it must (they say) be referred to God the Word Himself, in that he is connected to Him by equality of worth, while in their severed natures each is what he is."
+   "text": "But there are certain who deem that they are learned and knowing and are puffed up with pride and swelling, who if they hear these words, mock, and deem that those things which are so rightly said, are mad ravings: while we specially believe that the knowledge of the Truth lay open through the illumination of the Holy Ghost to the holy Fathers. But they, as if they alone could think what is better, deem that not the Only-Begotten Son of God Himself, God the Word Which is out of His Essence, suffered in His own Flesh for us humanly, albeit conceived of as God He have in His own Nature the inability to suffer; but putting as man separately and by himself him that was born of the holy Virgin, and attributing to him to what extent it seems good to them, a kind of glory, they say that he was united to the Word of God the Father. And explaining the mode of the union, they say that there was given him by God equality of dignity or authority and to be called by like name both Christ and Son and Lord. But if the man who is invented by them be said to suffer ought, it must (they say) be referred to God the Word Himself, in that he is connected to Him by equality of worth, while in their severed natures each is what he is.",
+   "paragraph_pages": [
+    "231"
+   ]
   },
   {
-   "id": "0063",
+   "id": "0064",
    "pages": [
     "232"
    ],
    "leaves": [
     345
    ],
-   "text": "I will open the force of their opinions, so far as I can, bringing forward instances from the Sacred Writings. Christ hungered, was wearied with the journey, slept, entered into the boat, was stricken with blows by the attendants, was scourged by Pilate, received the spittle of the soldiers, who piercing with the spear His Side, offered vinegar mingled with gall to His Mouth: yea and He tasted death, suffering the Cross and other contumelies of the Jews. All these things they declare to have befallen indeed the man, but to be referred to the Person of the Very Son. But we believe, as in One God the Father Almighty, Maker of all things visible and invisible, so too in One our Lord Jesus Christ His Son. And we refuse to divide Emmanuel into man by himself and into the Word by Himself: but knowing that the Word became truly Man too as we, we say that Himself the Same is God of God, and in human wise Man as we of a woman. And we assert that by reason of the ownness of the flesh He suffered indeed infirmities, yet reserved to His Nature its impassibility, in that He was not Man alone but the Same therewith also God by Nature. And like as the Body was His own, so too the natural and blameless passions of the body and the things which by the frowardness of some were put upon Him."
+   "text": "I will open the force of their opinions, so far as I can, bringing forward instances from the Sacred Writings. Christ hungered, was wearied with the journey, slept, entered into the boat, was stricken with blows by the attendants, was scourged by Pilate, received the spittle of the soldiers, who piercing with the spear His Side, offered vinegar mingled with gall to His Mouth: yea and He tasted death, suffering the Cross and other contumelies of the Jews. All these things they declare to have befallen indeed the man, but to be referred to the Person of the Very Son. But we believe, as in One God the Father Almighty, Maker of all things visible and invisible, so too in One our Lord Jesus Christ His Son. And we refuse to divide Emmanuel into man by himself and into the Word by Himself: but knowing that the Word became truly Man too as we, we say that Himself the Same is God of God, and in human wise Man as we of a woman. And we assert that by reason of the ownness of the flesh He suffered indeed infirmities, yet reserved to His Nature its impassibility, in that He was not Man alone but the Same therewith also God by Nature. And like as the Body was His own, so too the natural and blameless passions of the body and the things which by the frowardness of some were put upon Him.",
+   "paragraph_pages": [
+    "232"
+   ]
   },
   {
-   "id": "0064",
+   "id": "0065",
    "pages": [
     "232",
     "233"
@@ -2131,10 +2439,13 @@
     345,
     346
    ],
-   "text": "He suffered without suffering Who did not therefore humble Himself that He might only be like us, but because (as I said before) He had reserved to His Nature superiority to all these things. But if we should say that through conversion or mutation of His own Nature He had passed into the nature of the flesh , it would be in all ways necessary for us even against our will to confess that the Hidden and Divine Nature was passible. But if He have remained unchanged albeit He have been made man as we, and it be a property of the Heavenly Nature that It cannot suffer, and the passible body have become His own through the union:----He suffers when the Body suffers, in that it is said to be His own body. He remains Impassible in that it is truly His property to be unable to suffer."
+   "text": "He suffered without suffering Who did not therefore humble Himself that He might only be like us, but because (as I said before) He had reserved to His Nature superiority to all these things. But if we should say that through conversion or mutation of His own Nature He had passed into the nature of the flesh , it would be in all ways necessary for us even against our will to confess that the Hidden and Divine Nature was passible. But if He have remained unchanged albeit He have been made man as we, and it be a property of the Heavenly Nature that It cannot suffer, and the passible body have become His own through the union:----He suffers when the Body suffers, in that it is said to be His own body. He remains Impassible in that it is truly His property to be unable to suffer.",
+   "paragraph_pages": [
+    "232"
+   ]
   },
   {
-   "id": "0065",
+   "id": "0066",
    "pages": [
     "233",
     "234"
@@ -2153,10 +2464,14 @@
      1309,
      1318
     ]
+   ],
+   "paragraph_pages": [
+    "233",
+    "234"
    ]
   },
   {
-   "id": "0066",
+   "id": "0067",
    "pages": [
     "234",
     "235"
@@ -2207,10 +2522,14 @@
      1291,
      1348
     ]
+   ],
+   "paragraph_pages": [
+    "234",
+    "234"
    ]
   },
   {
-   "id": "0067",
+   "id": "0068",
    "pages": [
     "235"
    ],
@@ -2223,10 +2542,16 @@
      898,
      950
     ]
+   ],
+   "paragraph_pages": [
+    "235",
+    "235",
+    "235",
+    "235"
    ]
   },
   {
-   "id": "0068",
+   "id": "0069",
    "pages": [
     "235",
     "236"
@@ -2265,6 +2590,11 @@
      1373,
      1407
     ]
+   ],
+   "paragraph_pages": [
+    "235",
+    "236",
+    "236"
    ]
   }
  ]

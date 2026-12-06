@@ -58,6 +58,8 @@ def apply_fixes(workdir: WorkDir, works_dir: Path = WORKS_DIR, **clean) -> int:
         p.fixed = None
         p.continues = p.cut   # a `continues` fix taken out of the file no longer holds
         p.text_italics = [list(span) for span in p.italics] if p.italics else None
+        p.text_settings = list(p.settings) if p.settings else None
+        p.text_paragraph_pages = list(p.paragraph_pages) if p.paragraph_pages else None
     for fix in fixes:
         passage = by_id.get(fix["passage"])
         if passage is None:
@@ -79,6 +81,14 @@ def apply_fixes(workdir: WorkDir, works_dir: Path = WORKS_DIR, **clean) -> int:
         if passage.text_italics:
             passage.text_italics = carry_spans(passage.text_italics, at, fix["find"],
                                                fix["replace"])
+        # A paragraph a fix adds is set as the text and opens on the next one's page.
+        if passage.text_settings:
+            passage.text_settings = carry_paragraphs(
+                passage.text_settings, text, passage.fixed, lambda values, i: "")
+        if passage.text_paragraph_pages:
+            passage.text_paragraph_pages = carry_paragraphs(
+                passage.text_paragraph_pages, text, passage.fixed,
+                lambda values, i: values[min(i, len(values) - 1)])
     workdir.save_passages(passages)
     return len(fixes)
 
@@ -110,6 +120,22 @@ def carry_spans(spans: list[list[int]], at: int, find: str, replace: str) -> lis
     return out
 
 
+def carry_paragraphs(values: list, old: str, new: str, fill) -> list:
+    """A value per paragraph of `old` (split at blank lines), carried to `new`: a
+    paragraph kept or changed in place keeps its value; one added takes `fill(values, i)`,
+    `i` the old paragraph it stands before."""
+    from difflib import SequenceMatcher
+
+    before, after = old.split("\n\n"), new.split("\n\n")
+    if len(values) != len(before):
+        raise ValueError(f"{len(values)} values for {len(before)} paragraphs")
+    out = []
+    for _, i1, i2, j1, j2 in SequenceMatcher(None, before, after, autojunk=False).get_opcodes():
+        for j in range(j2 - j1):
+            out.append(values[i1 + j] if i1 + j < i2 else fill(values, i2))
+    return out
+
+
 def frozen_form(workdir: WorkDir, gate: str | None = None, passages: list | None = None) -> dict:
     """The work's passages (`passages`, else the work's own) as `freeze` writes them, which
     an adapter reads."""
@@ -124,9 +150,23 @@ def frozen_form(workdir: WorkDir, gate: str | None = None, passages: list | None
                       **({"italics": [list(span) for span in
                                       (p.text_italics if p.text_italics is not None else p.italics)]}
                          if p.italics else {}),
-                      **({"settings": list(p.settings)} if p.settings else {})}
+                      **_paragraph_values("settings", p, p.settings, p.text_settings),
+                      **_paragraph_values("paragraph_pages", p, p.paragraph_pages,
+                                          p.text_paragraph_pages)}
                      for p in (passages if passages is not None else workdir.passages())],
     }
+
+
+def _paragraph_values(key: str, p, values: list | None, carried: list | None) -> dict:
+    """One value per paragraph of the passage's text, or none: a list that does not
+    match its paragraphs is refused."""
+    values = carried if carried is not None else values
+    if not values:
+        return {}
+    paragraphs = len(p.text.split("\n\n"))
+    if len(values) != paragraphs:
+        raise ValueError(f"{p.id}: {len(values)} {key} for {paragraphs} paragraphs")
+    return {key: list(values)}
 
 
 def freeze(workdir: WorkDir, texts_dir: Path = TEXTS_DIR) -> Path:
