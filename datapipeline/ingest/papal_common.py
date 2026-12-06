@@ -1024,7 +1024,8 @@ _ARTICLES_MIN_FOR = {"magnum-principium": 1}
 # After an instrument's last article (no article before its dating line), the Pope's own
 # clauses that close it: "I decree that …", "Everything that I have decreed …", "As
 # deliberated …, I dispose …", "Consequently this is how …".
-_PROMULGATION = re.compile(r"^(?:I|We|Everything|All that|Whatever|What|This|Consequently|As|His Holiness)\b")
+_PROMULGATION = re.compile(
+    r"^(?:I|We|Everything|All that|Whatever|What|This|Consequently|As|His Holiness|To this|It is my will|And so)\b")
 # A law's provision numbered "1)" (Divinus Perfectionis Magister).
 _PROVISION = re.compile(r"^(\d{1,2})\)\s+\S")
 # An article's number and title over the canons it groups (Mitis Iudex Dominus Iesus).

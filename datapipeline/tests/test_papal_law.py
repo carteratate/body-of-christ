@@ -97,13 +97,17 @@ def test_the_articles_each_law_sets_out(built):
     assert "§ 4" in canon.content
     assert not any("A key to reading" in p.content for p in built["magnum-principium"].passages)
     for slug, last in (("ad-charisma-tuendum", "Art. 6"), ("traditionis-custodes", "Art. 8"),
-                       ("communis-vita", "Art. 2"), ("veritatis-gaudium", "Art. 94")):
+                       ("communis-vita", "Art. 2"), ("veritatis-gaudium", "Art. 94"),
+                       ("provida-mater-ecclesia", "Art. X"), ("sapientia-christiana", "Art. 94"),
+                       ("antiqua-ordinatione", "Art. 122")):
         art = next(p for p in built[slug].passages if p.unit_label == last)
-        assert not any(c in art.content for c in ("I decree", "Everything that I have",
-                                                  "As deliberated", "All that I have")), slug
+        assert not any(c in art.content for c in (
+            "I decree", "Everything that I have", "As deliberated", "All that I have",
+            "To this present document", "It is my will", "And so, by our Authority")), slug
         closing = next(p for p in built[slug].passages if p.anchor.endswith("/closing"))
         assert closing.content.startswith(("I decree", "Everything that I have", "As deliberated",
-                                           "All that I have")), slug
+                                           "All that I have", "To this present document",
+                                           "It is my will", "And so, by our Authority")), slug
     assert "Provisions Concerning Bishops and Their Equivalents" in {
         p.chapter_label for p in built["vos-estis-lux-mundi-2019"].passages}
 
