@@ -265,6 +265,31 @@ def _package_modules(name: str) -> set[str]:
 _closure_memo: dict[str, str] = {}
 
 
+def _code_module(fn: Callable) -> str | None:
+    """The datapipeline module name of the file `fn` is defined in, from the file itself
+    (pytest may import a test module under another name). None outside datapipeline/."""
+    module = sys.modules.get(fn.__module__)
+    source = getattr(module, "__file__", None)
+    if not source:
+        return None
+    try:
+        rel = Path(source).resolve().relative_to(DATAPIPELINE.resolve())
+    except ValueError:
+        return None
+    parts = list(rel.with_suffix("").parts)
+    if parts and parts[-1] == "__init__":
+        parts.pop()
+    name = ".".join(parts)
+    return name if name and _module_file(name) is not None else None
+
+
+def _code_module_or_raise(fn: Callable) -> str:
+    name = _code_module(fn)
+    if name is None:
+        raise ValueError(f"build_cache cannot find {fn.__module__}'s file in datapipeline/")
+    return name
+
+
 def _closure(module: str) -> str:
     """Digest of `module` and every datapipeline module it imports. A module that
     imports by name at run time (`import_module(f"ingest.{x}")`) brings in every module
@@ -578,7 +603,7 @@ def base_key(fn: Callable, args: tuple = (), kwargs: dict | None = None,
         "format": FORMAT,
         "python": sys.version,
         "call": call_identity(fn, args, kwargs or {}),
-        "code": _closure(fn.__module__),
+        "code": _closure(_code_module_or_raise(fn)),
         "data": data or _data_digest(),
         "registry": _registry_key(),
     }
@@ -661,8 +686,10 @@ def _note_inputs(inputs: dict) -> None:
 
 
 def cached(fn: Callable[..., T], *args: Any, **kwargs: Any) -> T:
-    """`fn(*args, **kwargs)`, from the cache when none of its inputs changed."""
-    if not enabled() or _observed():
+    """`fn(*args, **kwargs)`, from the cache when none of its inputs changed. Whatever
+    goes wrong with the cache itself (no module file to hash, an unwritable directory),
+    the call builds."""
+    if not enabled() or _observed() or _code_module(fn) is None:
         return fn(*args, **kwargs)
     data = _data_digest()
     if _data_moved(data):
@@ -672,14 +699,19 @@ def cached(fn: Callable[..., T], *args: Any, **kwargs: Any) -> T:
     base = base_key(fn, args, kwargs, data=data)
     inputs = _read_index(base)
     path, _ = _paths(full_key(base, inputs))
-    _, lock = _paths(base)
+    _, lock_path = _paths(base)
     hit, value = _try_load(path)
     if hit:
         _note_inputs(inputs)
         return value
-    path.parent.mkdir(parents=True, exist_ok=True)
-    # One lock per call, not per key: the key may grow by the inputs the build opens.
-    with FileLock(str(lock)):
+    try:
+        lock_path.parent.mkdir(parents=True, exist_ok=True)
+        # One lock per call, not per key: the key may grow by the inputs the build opens.
+        lock = FileLock(str(lock_path))
+        lock.acquire()
+    except OSError:
+        return fn(*args, **kwargs)
+    try:
         if _data_moved(_data_digest()):   # changed while this call waited for the lock
             return fn(*args, **kwargs)
         inputs = _read_index(base)
@@ -688,36 +720,58 @@ def cached(fn: Callable[..., T], *args: Any, **kwargs: Any) -> T:
         if hit:
             _note_inputs(inputs)
             return value
-        _install_hook()
-        outer = getattr(_recording, "paths", None)
-        _recording.paths = set()
-        started_ns = time.time_ns() - _CLOCK_SLACK_NS
-        try:
-            value = fn(*args, **kwargs)
-            opened = _recording.paths
-        finally:
-            _recording.paths = outer
-        if outer is not None:
-            outer.update(opened)
-        sources, files = _outside_inputs(opened)
-        sources |= _path_source_dirs([list(args), kwargs])
-        seen = {"sources": sorted(sources), "files": sorted(files)}
-        # An input written while the build ran (a source re-vendored from another
-        # worktree) may or may not be in its output: store nothing rather than file that
-        # output under the new digests.
-        # Hash first, then check: a write after the hash leaves the key describing what
-        # the build read; a write before it is caught by the check.
-        path, _ = _paths(full_key(base, seen))
-        roots = [str(SOURCES / name) for name in seen["sources"]] + seen["files"] \
-            + _path_args([list(args), kwargs]) + _data_files()
-        if _changed_since(started_ns, roots):
-            return value
+        value = _build_and_store(base, inputs, fn, args, kwargs)
+    finally:
+        lock.release()
+    try:
+        _digests.flush()
+    except OSError:
+        pass
+    _prune()
+    return value
+
+
+def _build_and_store(base: str, inputs: dict, fn: Callable[..., T], args: tuple,
+                     kwargs: dict) -> T:
+    """Build, recording what the build opens; store the result unless an input changed
+    while it ran. A failed store leaves the result returned, not raised."""
+    _install_hook()
+    outer = getattr(_recording, "paths", None)
+    _recording.paths = set()
+    started_ns = time.time_ns() - _CLOCK_SLACK_NS
+    try:
+        value = fn(*args, **kwargs)
+        opened = _recording.paths
+    finally:
+        _recording.paths = outer
+    if outer is not None:
+        outer.update(opened)
+    sources, files = _outside_inputs(opened)
+    sources |= _path_source_dirs([list(args), kwargs])
+    seen = {"sources": sorted(sources), "files": sorted(files)}
+    # An input written while the build ran (a source re-vendored from another worktree)
+    # may or may not be in its output: store nothing rather than file that output under
+    # the new digests. Hash first, then check: a write after the hash leaves the key
+    # describing what the build read; a write before it is caught by the check (or, for
+    # a data file added or removed, by the data digest).
+    path, _ = _paths(full_key(base, seen))
+    roots = [str(SOURCES / name) for name in seen["sources"]] + seen["files"] \
+        + _path_args([list(args), kwargs]) + _data_files()
+    if _changed_since(started_ns, roots) or _data_moved(_data_digest()):
+        return value
+    try:
         if seen != inputs:
             _atomic_write(_index_path(base), json.dumps(seen).encode())
         _atomic_write(path, pickle.dumps(value, protocol=pickle.HIGHEST_PROTOCOL))
-    _digests.flush()
-    _prune()
+    except OSError:
+        pass
     return value
+
+
+def note_loaded_data() -> None:
+    """Take this process's data baseline now, before adapters load any data (the test
+    suite calls it from pytest_configure)."""
+    _data_moved(_data_digest())
 
 
 def reset_memos() -> None:

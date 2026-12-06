@@ -166,7 +166,7 @@ def test_another_registry_is_its_own_entry(world):
 
 def test_a_lambda_cannot_be_keyed(world):
     with pytest.raises(ValueError):
-        build_cache.cached(lambda: 1)
+        build_cache.call_identity(lambda: 1, (), {})
 
 
 def test_a_corrupt_entry_is_rebuilt(world):
@@ -256,10 +256,44 @@ def test_data_changed_while_waiting_for_the_lock_stores_nothing(world, monkeypat
     real = filelock.FileLock
 
     class EditWhileWaiting(real):
-        def __enter__(self):
+        def acquire(self, *args, **kwargs):
             (world / "table.json").write_text('{"edited": true}')
-            return super().__enter__()
+            return super().acquire(*args, **kwargs)
 
     monkeypatch.setattr(filelock, "FileLock", EditWhileWaiting)
     assert build_cache.cached(adapter.build_documents) == ["ALPHA TEXT"]
     assert not list((build_cache.cache_dir() / "entries").glob("*.pickle"))
+
+
+def test_a_function_outside_datapipeline_builds_uncached(world, tmp_path, monkeypatch):
+    """No module file to hash means no key: the call builds, and nothing is stored."""
+    (tmp_path / "elsewhere_mod.py").write_text("CALLS = []\ndef build():\n    CALLS.append(1)\n    return 1\n")
+    monkeypatch.syspath_prepend(str(tmp_path))
+    mod = importlib.import_module("elsewhere_mod")
+    try:
+        build_cache.cached(mod.build)
+        build_cache.cached(mod.build)
+    finally:
+        sys.modules.pop("elsewhere_mod", None)
+    assert mod.CALLS == [1, 1]
+
+
+def test_a_test_module_imported_under_another_name_is_hashed_from_its_file(world):
+    adapter = _adapter()
+    sys.modules["dp.fakeingest.adapter"] = adapter     # as pytest's rootdir naming would
+    try:
+        adapter.build_documents.__module__ = "dp.fakeingest.adapter"
+        assert build_cache._code_module(adapter.build_documents) == "fakeingest.adapter"
+    finally:
+        adapter.build_documents.__module__ = "fakeingest.adapter"
+        del sys.modules["dp.fakeingest.adapter"]
+
+
+def test_an_unwritable_cache_still_builds(world, monkeypatch, tmp_path):
+    blocker = tmp_path / "not-a-dir"
+    blocker.write_text("")
+    monkeypatch.setenv(build_cache.DIR_ENV, str(blocker / "cache"))
+    adapter = _adapter()
+    assert build_cache.cached(adapter.build_documents) == ["ALPHA TEXT"]
+    assert build_cache.cached(adapter.build_documents) == ["ALPHA TEXT"]
+    assert adapter.CALLS == ["alpha", "alpha"]
