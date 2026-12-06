@@ -6255,6 +6255,48 @@
   "card_translator": "Nicene and Post-Nicene Fathers, Series I"
  },
  {
+  "work_id": "church-fathers/commentaryongosp01cyri-commentary-on-john",
+  "document_id": "5dc3b00f-d6d9-589e-904d-67c505017444",
+  "collection": "church-fathers",
+  "source_key": "church-fathers/commentaryongosp01cyri/commentary-on-john",
+  "title": "Commentary on the Gospel according to S. John",
+  "author": "Cyril of Alexandria",
+  "frozen_on": "2026-12-05",
+  "status": "active",
+  "supersedes": [],
+  "rule_a": {
+   "applies": false,
+   "communion_start": null,
+   "communion_end": null,
+   "work_date": null,
+   "chronology_source": null,
+   "church_acts": [],
+   "decision": null,
+   "decision_basis": null
+  },
+  "attribution": {
+   "credited_as": null,
+   "certainty": null,
+   "clavis": null,
+   "basis": null,
+   "editorial_judgments": []
+  },
+  "works": [],
+  "genre": "commentary",
+  "form": null,
+  "issuer": null,
+  "issuer_label": null,
+  "year": 425,
+  "date_display": "before 429",
+  "translation": "",
+  "source_credit": "Translated by P. E. Pusey (1874) and T. Randell (1885)",
+  "attribution_note": null,
+  "notes": null,
+  "superseded_by": null,
+  "superseded_note": null,
+  "card_translator": "Translated by P. E. Pusey (1874) and T. Randell (1885)"
+ },
+ {
   "work_id": "church-fathers/confessions",
   "document_id": "7f04ae49-2ffe-5cdf-acd9-2b7e8576b441",
   "collection": "church-fathers",

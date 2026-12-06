@@ -2768,6 +2768,24 @@
   "planned_for": null
  },
  {
+  "work": "Commentary on the Gospel according to S. John",
+  "author": "Cyril of Alexandria",
+  "collection": "church-fathers",
+  "source_path": "church-fathers/commentaryongosp01cyri/",
+  "document_id": "5dc3b00f-d6d9-589e-904d-67c505017444",
+  "edition": "Commentary on the Gospel according to S. John, by S. Cyril, Archbishop of Alexandria, A Library of Fathers of the Holy Catholic Church 43 and 48: vol. I, S. John I–VIII, translated by P. E. Pusey (Oxford: James Parker & Co.; London: Rivingtons, 1874); vol. II, S. John IX–XXI, translated by T. Randell (London: Walter Smith, 1885); Internet Archive scans commentaryongosp01cyri and commentaryongosp02cyri. Text from Roger Pearse's transcription (tertullian.org, 2005, public domain), checked word by word against the scans",
+  "translator": "P. E. Pusey and T. Randell",
+  "first_published": 1874,
+  "source_url": "https://archive.org/details/commentaryongosp01cyri",
+  "status": "pd-us-pre-1931",
+  "rights_holder": null,
+  "renewal_search": null,
+  "credit_line": "Translated by P. E. Pusey (1874) and T. Randell (1885)",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null
+ },
+ {
   "work": "The Confessions of Saint Augustine",
   "author": "Augustine",
   "collection": "church-fathers",
