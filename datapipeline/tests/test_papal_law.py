@@ -59,6 +59,17 @@ def test_the_articles_each_law_sets_out(built):
     assert norms[0] == "Norms of Application, Art. 1"
     mitis = _labels(built["mitis-iudex-dominus-iesus"])
     assert mitis[0] == "Can. 1671" and mitis[-1] == "Art. 21"
+    # Titled articles with their own text (Vos Estis), centred labels (Quaerit Semper),
+    # "Art. I -" (Provida Mater Ecclesia) and "I ." (Stella Maris).
+    assert _labels(built["vos-estis-lux-mundi"]) == [f"Art. {n}" for n in range(1, 21)]
+    assert _labels(built["vos-estis-lux-mundi-2019"]) == [f"Art. {n}" for n in range(1, 20)]
+    assert _labels(built["quaerit-semper"]) == [f"Art. {n}" for n in range(1, 5)]
+    assert "Article 126 § 1." in next(p.content for p in built["quaerit-semper"].passages
+                                       if p.unit_label == "Art. 2")
+    roman = ("I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII")
+    assert _labels(built["provida-mater-ecclesia"])[-10:] == [f"Art. {n}" for n in roman[:10]]
+    assert _labels(built["stella-maris"]) == [f"Art. {n}" for n in roman]
+    assert built["vos-estis-lux-mundi"].passages[-1].content.endswith("Francis")
 
 
 @needs_sources

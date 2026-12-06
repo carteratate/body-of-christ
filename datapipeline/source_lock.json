@@ -8432,11 +8432,11 @@
  {
   "collection": "papal-law",
   "path": "papal-law/manifest.json",
-  "sha256": "e626c2e63cfd06a1650690cc738f057330a4ff8fa160a4ad8b69d141db8a4624",
+  "sha256": "276119b332f80efa22b90c71e5a72f200ca6ce548ea39de2088cd088b61b789b",
   "bytes": 19519,
   "url": null,
-  "acquired": "2026-12-05",
-  "hashed_on": "2026-12-05",
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-06",
   "role": "adapter-input"
  },
  {

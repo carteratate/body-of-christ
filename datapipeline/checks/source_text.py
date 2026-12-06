@@ -818,6 +818,9 @@ def html_units(path: str, source_file: str | None = None,
     in_notes = False
     seen_number = False
     last_number = 0
+    # A law's printed index, its notes after the signature, and its publication and
+    # translator's notes (papal coverage plan, phase 3) are read only on its pages.
+    law = (source_file or "").startswith("../papal-law/")
     translation_note = False
     contents = False        # under a law's printed index (Pastor Bonus, Praedicate Evangelium)
     for i, block in enumerate(blocks):
@@ -838,7 +841,7 @@ def html_units(path: str, source_file: str | None = None,
             in_notes = True     # "[1] …" with its rule outside the main element
         lines = [" ".join(u.text.split()) for u in units[-3:]
                  if _UNDERSCORE_RULE.sub("", u.text).strip()]
-        if papal and not in_notes and len(lines) > 1 and signed_notes(*lines[-2:], text):
+        if law and not in_notes and len(lines) > 1 and signed_notes(*lines[-2:], text):
             in_notes = True     # a law's notes after the Pope's name (Antiqua ordinatione)
         if not in_notes and len(text) < 40 and _NOTES_HEADING.match(text):
             in_notes = True
@@ -857,17 +860,17 @@ def html_units(path: str, source_file: str | None = None,
             if undotted and int(undotted.group(1)) == last_number + 1:
                 unit_id, body_text = undotted.group(1), undotted.group(2)
                 last_number += 1
-        if papal and not number and CONTENTS_HEADING.match(text):
+        if law and not number and CONTENTS_HEADING.match(text):
             contents = True
         elif contents and (number or not contents_line(text)):
             contents = False
-        if papal and TRANSLATION_NOTE.match(text) and not contents and seen_number:
+        if law and TRANSLATION_NOTE.match(text) and not contents and seen_number:
             translation_note = True     # to the next heading (Pastor Bonus)
         elif translation_note and (block.tag in _HTML_HEADINGS or _is_shouting(text)):
             translation_note = False
         if in_notes:
             region = "note"
-        elif translation_note or (papal and PUBLICATION_NOTE.match(text)):
+        elif translation_note or (law and PUBLICATION_NOTE.match(text)):
             region = "apparatus"
         elif contents and not CONTENTS_HEADING.match(text) and not (
                 block.tag in _HTML_HEADINGS or _is_shouting(text)):
@@ -1229,8 +1232,11 @@ def collection_files(collection: str, sources: str = SOURCES) -> list[str]:
         # sources/papal-law/, as its manifest lists them.
         from ingest import papal_law
         from ingest.universal_law import EDITIONS
+        with open(os.path.join(sources, papal_law.SOURCE_DIR, "manifest.json"),
+                  encoding="utf-8") as f:
+            laws = json.load(f)
         return ([e.file for e in EDITIONS if e.file.endswith(".html")]
-                + [f"../{papal_law.SOURCE_DIR}/{e['file']}" for e in papal_law.manifest()])
+                + [f"../{papal_law.SOURCE_DIR}/{e['file']}" for e in laws])
     if collection == "bible":
         return sorted(os.path.relpath(p, base)
                       for p in glob(os.path.join(base, "eng-web-c_usfm", "*.usfm")))

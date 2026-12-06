@@ -14,7 +14,8 @@ Adds the works.json entries that freeze the IDs of the documents
   from vatican.va's English (`PHASE_2_ENCYCLICALS`, `PHASE_2_EXHORTATIONS`);
 - phase 2's second PR: 72 documents of Pius XII to Leo XIV (`PHASE_2B_*`; item
   `papal-coverage-2b`);
-- phase 3: the popes' laws since 1947, 44 documents in Church law read from
+- phase 3: the popes' laws since 1947, 44 documents in Church law (rights rows as a
+  papal document's) read from
   `sources/papal-law/` (`ingest/papal_law.py`; item `papal-coverage-3`). The eight that are
   history point at the law that replaced each, where the corpus holds it
   (`superseded_by`, `superseded_note`; rule F, D5), once their facts are written.
@@ -148,7 +149,6 @@ PHASE_2B_PAPAL_DOCUMENTS = (
 # Vatican II page (`collection`, `source_path`).
 PAPAL_TEMPLATE = ("papal-documents", "papal-documents/ubicumque-et-semper.html")
 COUNCIL_TEMPLATE = ("councils", "councils/vat2-dignitatis-humanae.html")
-LAW_TEMPLATE = ("church-law", "church-law/universi-dominici-gregis.html")
 _ROW_FIELDS = ("edition", "translator", "first_published", "status", "rights_holder",
                "renewal_search", "credit_line", "checked_by", "checked_on", "excerpt_basis")
 
@@ -221,7 +221,7 @@ def add_rows(rows: list[dict], docs: list) -> bool:
     """A built row for each document that has none (found by its document ID); True when
     the rows changed. Raises when a document's source path is another row's."""
     templates = {key: next(r for r in rows if (r["collection"], r["source_path"]) == key)
-                 for key in (PAPAL_TEMPLATE, COUNCIL_TEMPLATE, LAW_TEMPLATE)}
+                 for key in (PAPAL_TEMPLATE, COUNCIL_TEMPLATE)}
     manifests = {s: _manifest(s) for s in _SOURCES}
     have = {r["document_id"] for r in rows}
     changed = False
@@ -234,8 +234,8 @@ def add_rows(rows: list[dict], docs: list) -> bool:
         path = f"{papal_law.SOURCE_DIR if law else source}/{entry['file']}"
         if any(r["source_path"] == path for r in rows):
             raise ValueError(f"{path}: another row names this file")
-        template = templates[COUNCIL_TEMPLATE if source == "councils"
-                             else LAW_TEMPLATE if law else PAPAL_TEMPLATE]
+        # A law's row is a papal one (the vatican.va English, LEV), filed in Church law.
+        template = templates[COUNCIL_TEMPLATE if source == "councils" else PAPAL_TEMPLATE]
         row = {"work": d.title, "author": d.author, "collection": source,
                "source_path": path, "document_id": d.id}
         for field in _ROW_FIELDS:

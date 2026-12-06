@@ -1015,7 +1015,7 @@ def _end_of(numbered: dict[int, tuple[int, str]], number: int | None) -> int | N
 # A law's article, the unit it is cited by: "Art. 48 —", "Art 1.", "Article 5", "Can. 1671
 # §1" (papal coverage plan, phase 3). Not an article the law quotes to amend it ("Art. 1:",
 # "Art. 2.5:").
-_ARTICLE_LINE = re.compile(r"^(Art\.?|Article|Can\.)\s*(\d{1,4})\b(?![\w.]*:)")
+_ARTICLE_LINE = re.compile(r"^(Art\.?|Article|Can\.)\s*(\d{1,4}|[IVXL]{1,7})\b(?![\w.]*:)(?!\s+of\b)")
 _LAW_DIVISION = re.compile(r"^(?:Title|Section|Chapter|Part|Appendix|Book|TITLE|SECTION|"
                            r"CHAPTER|PART|APPENDIX|BOOK|General Norms|GENERAL NORMS)\b")
 _ARTICLES_MIN = 3
@@ -1025,7 +1025,7 @@ _ARTICLE_BARE = re.compile(r"(?:Art\.?|Article|Can\.)\s*\d{1,4}\.?")
 # Articles numbered by a Roman numeral, standing alone ("I", "II", …: Apostolica
 # Sollicitudo, which cites them as "articles V and VIII") or opening the text ("IV. § 1.
 # In other cases …": Causas Matrimoniales).
-_ROMAN_ARTICLE = re.compile(r"^([IVXL]{1,7})(?:$|\.\s)")
+_ROMAN_ARTICLE = re.compile(r"^([IVXL]{1,7})(?:$|\s?\.\s)")
 
 
 def _roman(text: str) -> int:
@@ -1041,6 +1041,10 @@ def tokens(soup, slug: str | None = None, articles: bool = False) -> list[Token]
     selects the per-document ends in `_LAST_PARAGRAPH` and `_LIST_END`. With `articles`
     (Church law's legislation), a page that sets out articles ("Art. 1") from some point
     on is read as its introduction, then one `article` token per article."""
+    if articles:        # an article's number set apart ("<center><i>Art. 1</i></center>",
+        for el in soup.find_all("center"):          # Quaerit Semper) is the article's
+            if _ARTICLE_LINE.match(el.get_text(" ", strip=True)):
+                el.name = "p"
     items = _fix_numbers(read_items(soup), slug)
     if articles:
         items = _split_articles([x for x in items if not PUBLICATION_NOTE.match(x.text)])
@@ -1201,7 +1205,9 @@ def _article_head(text: str, roman: bool = False) -> tuple[str, int, str] | None
     if not m:
         return None
     kind = "can" if m.group(1) == "Can." else "art"
-    return kind, int(m.group(2)), f"{kind.capitalize()}. {m.group(2)}"
+    number = m.group(2)     # "Art. I -", Provida Mater Ecclesia
+    return kind, int(number) if number.isdigit() else _roman(number), \
+        f"{kind.capitalize()}. {number}"
 
 
 def _article_tokens(items: list[_Item], roman: bool = False) -> list[Token]:
@@ -1226,7 +1232,9 @@ def _article_tokens(items: list[_Item], roman: bool = False) -> list[Token]:
         if last is not None and last.kind == "article" and _ARTICLE_BARE.fullmatch(last.text):
             toks[-1] = last._replace(text=f"{last.text}\n\n{text}",    # its number alone:
                                      segments=last.segments + [item.segment])   # holds this
-        elif head and _ARTICLE_TITLE.match(text):
+        elif head and _ARTICLE_TITLE.match(text) and next(
+                (x.text for x in items[k + 1:] if not _law_heading(x.text)),
+                "").startswith("Can."):     # over the canons it groups, not its own text
             toks.append(Token("section", None, text, [item.segment]))
         elif head:
             if head[1] <= highest.get(head[0], 0):  # a new series: named for the heading

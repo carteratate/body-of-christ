@@ -157,8 +157,8 @@ unsearchable, linked to what replaced it, as 5.4 did for UDG's 1996 text.
 | John Paul II | 1988 | *Pastor Bonus* | history: replaced by *Praedicate Evangelium* (2022) |
 | John Paul II | 1988 | *Ecclesia Dei* | history: abrogated |
 | John Paul II | 1990 | *Ex Corde Ecclesiae* | teaching with general norms |
+| John Paul II | 1997 | *Stella Maris* | |
 | John Paul II | 1998 | *Ad Tuendam Fidem* (adds canons) | |
-| John Paul II | 1999 | *Stella Maris* | |
 | John Paul II | 2001 | *Sacramentorum Sanctitatis Tutela* | history: its norms were revised in 2010 and 2021 |
 | John Paul II | 2002 | *Misericordia Dei* | |
 | Benedict XVI | 2007 | *Summorum Pontificum* | history: abrogated by *Traditionis Custodes* (2021) |
@@ -703,9 +703,9 @@ The 45 texts of section 1's table (44 rows, *Mitis Iudex* sharing one), in Churc
 November 2026), with Paul VI's four liturgical acts. Replaced texts are stored as history.
 
 **Built (5 December 2026; build only, not published)** on `feat/papal-law`, after phase 2b. 44
-documents, 1,708 passages, registered as item `papal-coverage-3` (`scripts/papal_coverage_registry.py`
+documents, 1,723 passages, registered as item `papal-coverage-3` (`scripts/papal_coverage_registry.py`
 reads `ingest/papal_law.py`'s manifest), each from vatican.va's English on the LEV basis, its rights
-row copied from *Universi Dominici Gregis*':
+row a papal document's:
 
 - The pages are vendored in `sources/papal-law/` (`LEGISLATION` in `scripts/vendor_sources.py`), a
   directory that is no collection's, as `sources/theologians/` is; the documents are Church law's,
@@ -715,12 +715,15 @@ row copied from *Universi Dominici Gregis*':
   the reader needs its structure set out by hand; it follows in its own PR.
 - Each page is read by the papal parser with `articles` (`papal_common.tokens`): the introduction
   as any papal document's, then one passage per article, cited as the law cites it ("Art. 12",
-  "Can. 1671", "Art. V" where the articles are Roman numerals, *Apostolica Sollicitudo* and *Causas
-  Matrimoniales*), under the law's own headings. What the pages needed: an article run on inside
+  "Can. 1671", "Art. V" where the articles are Roman numerals: "V", "V. …", "V . …" or "Art. V -",
+  as in *Apostolica Sollicitudo*, *Causas Matrimoniales*, *Stella Maris* and *Provida Mater
+  Ecclesia*), under the law's own headings; an article's number set apart in a centred line is
+  read (*Quaerit Semper*), and "Article 126 of the Apostolic Constitution …" is a reference. What the pages needed: an article run on inside
   the paragraph before it is split off (*Summorum Pontificum*'s Art. 1 and 3); an article a law
   quotes to amend it ("Art. 1:", *Maiorem Hac Dilectionem*) stays in the amending article; an
   article printing only its number holds its title and text (*Episcopalis Communio*); an article's
-  title over the canons it groups is a heading (*Mitis Iudex Dominus Iesus*); a second series of
+  title over the canons it groups is a heading (*Mitis Iudex Dominus Iesus*), but one over its own
+  text is the article (*Vos Estis Lux Mundi*); a second series of
   articles is named for its instrument (*Veritatis Gaudium*'s "Norms of Application, Art. 1"); a
   printed index is no text (*Praedicate Evangelium*, *Pastor Bonus*), and the preamble's parts, each
   numbering from 1, are cited "I, §1" and "II, §1"; the notes printed after the Pope's signature
