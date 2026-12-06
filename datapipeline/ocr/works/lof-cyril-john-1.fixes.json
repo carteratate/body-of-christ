@@ -886,5 +886,41 @@
   "find": "Life-giving. 63 It is the Spirit",
   "replace": "Life-giving.\n\n63 It is the Spirit",
   "why": "pp. 435: the page sets the verse apart under its number, as every verse at a section's head; the transcription ran it into the paragraph before (found by the health check's note-caller rule)"
+ },
+ {
+  "passage": "0058",
+  "find": "overstepping",
+  "replace": "o'erstepping",
+  "why": "p. 45 prints \"o'erstepping\"; the transcription had 'overstepping'"
+ },
+ {
+  "passage": "0288",
+  "find": "strengthened",
+  "replace": "strengtheneth",
+  "why": "p. 226 prints 'strengtheneth'; the transcription had 'strengthened'"
+ },
+ {
+  "passage": "0347",
+  "find": "1",
+  "replace": "I",
+  "why": "p. 274 prints 'I'; the transcription had '1' (OCR 'J')"
+ },
+ {
+  "passage": "0461",
+  "find": "i. e.,.",
+  "replace": "i. e.,",
+  "why": "p. 368 prints 'i. e.,'; the transcription had 'i. e.,.'"
+ },
+ {
+  "passage": "0547",
+  "find": "bade,",
+  "replace": "back,",
+  "why": "p. 441 prints 'back'; the transcription had 'bade' (OCR 'hack')"
+ },
+ {
+  "passage": "0623",
+  "find": "him, in the sepulchre",
+  "replace": "him in the sepulchre",
+  "why": "p. 508 prints 'him in the sepulchre'; the transcription had 'him, in the sepulchre'"
  }
 ]

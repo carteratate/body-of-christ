@@ -79,7 +79,8 @@ def test_the_commentary_builds_from_both_volumes():
     assert {p.metadata["scan_id"] for p in doc.passages} == set(cs.COMMENTARY_ON_JOHN.scans)
     assert len({p.anchor for p in doc.passages}) == len(doc.passages)
     # A passage is printed in one volume: vol. I's last words never open vol. II's first.
-    assert all(p.metadata["scan_id"] == cs.COMMENTARY_ON_JOHN.scans[0]
-               for p in doc.passages if p.content.endswith("Thanks be to CHRIST"))
+    [closing] = [p for p in doc.passages if "Thanks be to CHRIST" in p.content]
+    assert closing.content.endswith("Thanks be to CHRIST")
+    assert closing.metadata["scan_id"] == cs.COMMENTARY_ON_JOHN.scans[0]
     # A verse set out goes with the paragraph under it, so a piece may run a little over.
     assert all(len(p.content) <= cs.MAX_CHARS + 600 for p in doc.passages)

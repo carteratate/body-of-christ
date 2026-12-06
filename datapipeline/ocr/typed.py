@@ -233,7 +233,9 @@ def align_ocr(texts: list[str], ocr: str, k: int = 6) -> list[str]:
 
     # Each passage's stretch runs from where its first word falls to where the next
     # passage's does, so every OCR word between the two belongs to exactly one passage.
-    los = [to_ocr(start, False) if end > start else None for start, end in bounds]
+    # A start projected from the anchor before it never passes the anchor after it.
+    los = [min(to_ocr(start, False), to_ocr(start, True)) if end > start else None
+           for start, end in bounds]
     # A start projected from an anchor never falls before the one before it.
     floor = 0
     for k, lo in enumerate(los):
@@ -315,6 +317,12 @@ _CONFUSED = {frozenset(p) for p in (
 COMMON = 5
 
 
+def _looks_like(typed: str, ocr: str) -> bool:
+    """Whether the OCR's word shares most of its letters with the transcription's, as a
+    misreading does ("things" read "tilings"); "dead" and "alive" do not."""
+    return SequenceMatcher(None, typed, ocr, autojunk=False).ratio() >= 0.5
+
+
 def _confusable(typed: str, ocr: str) -> bool:
     sm = SequenceMatcher(None, typed, ocr, autojunk=False)
     swaps = [(typed[i1:i2], ocr[j1:j2]) for tag, i1, i2, j1, j2 in sm.get_opcodes()
@@ -383,8 +391,8 @@ def disagreements(passage: OcrPassage, names: frozenset[str] = frozenset(),
             # Two real words are a disagreement ("like" against "unlike", "mortal" against
             # "immortal"), unless the transcription's word is a common one and the OCR's
             # differs from it only in letters this OCR takes for others ("be" read "he"),
-            # or is one the work hardly uses and no part of it ("things" read "tilings",
-            # "was" read "teas"). A rare word of the transcription's
+            # or is one the work hardly uses, shares most of its letters ("things" read
+            # "tilings", "was" read "teas") and is no part of it. A rare word of the transcription's
             # may be its own slip ("tho" for "the"), so it stays.
             if ocr_ok and len(typed) == len(ocr_words) and all(
                     t == o or (counts[t] >= COMMON and (
@@ -392,7 +400,7 @@ def disagreements(passage: OcrPassage, names: frozenset[str] = frozenset(),
                         # A rare word, unless it is the transcription's word with a
                         # part of two letters or more added ("mortal" against
                         # "immortal"); a letter lost or a mark added is the OCR's.
-                        or (counts[o] < COMMON
+                        or (counts[o] < COMMON and _looks_like(t, o)
                             and not (t in o and len(o) - len(t) >= 2))))
                     for t, o in zip(typed, ocr_words)):
                 continue
