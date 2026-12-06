@@ -1743,7 +1743,7 @@ def test_balmes_withholds_exactly_his_untranslated_paragraphs():
     """`_BALMES_FOREIGN` is what rule E's test finds mostly foreign, æ and œ read as ae and
     oe; `_BALMES_LATIN` are Latin paragraphs it reads as English, Latin's "in" being an
     English word to it, and headings over Latin only."""
-    from checks.language import _ENGLISH, _LATIN, mostly_foreign
+    from checks.language import _ENGLISH, mostly_foreign
     from ingest import gutenberg_text as G
     from normalize.text import _LIGATURES
     work = next(w for w in T.WORKS if w.file == "pg50436.txt")
@@ -1752,10 +1752,20 @@ def test_balmes_withholds_exactly_his_untranslated_paragraphs():
     apparatus = T.text_apparatus(work.file, texts)
     found = {k + 1 for k, t in enumerate(texts)
              if k not in apparatus and mostly_foreign(t.translate(_LIGATURES))}
-    assert found == set(T._BALMES_FOREIGN)
+    assert found - set(T._BALMES_KEPT) == set(T._BALMES_FOREIGN)
+    assert set(T._BALMES_KEPT) <= found
+    # A Latin paragraph or heading withheld holds no English word that Latin lacks.
     for k in T._BALMES_LATIN:
         words = re.findall(r"[^\W\d_]+", texts[k - 1].translate(_LIGATURES).lower())
-        latin = sum(w in _LATIN for w in words)
-        english = sum(w in _ENGLISH and w not in ("in", "a", "non", "sit") for w in words)
-        assert latin > english or T._caps(texts[k - 1]), texts[k - 1][:60]
+        assert not [w for w in words if w in _ENGLISH
+                    and w not in ("in", "a", "his", "non", "sit", "i")], texts[k - 1][:60]
+    # Balmes's English before a quotation stays.
+    text = _text(_built()["Protestantism and Catholicity Compared in Their Effects on the "
+                          "Civilization of Europe"])
+    for kept in ("Plato also lays down various rules with respect to the relations",
+                 "The following inscription is placed at the head of the 1st chapter",
+                 "says he in his letter 192"):
+        assert kept in text, kept
+    for gone in ("Quare octo argumentis", "in Monologuium", "Incipit prooemium"):
+        assert gone not in text, gone
 

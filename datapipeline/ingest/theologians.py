@@ -291,26 +291,32 @@ TAULER_SERMONS = ("v", "vi", "xiii", "xiv", "xvii", "xix", "xx", "xxi", "xxii", 
 # the chapters quote, and the documents the notes give in the original (Note 15's
 # canons of councils, Note 28's and Note 33's authorities, Note 41's Anselm and the
 # bishops' letter of the Council of Sens, …). Equal to what `checks.language.
-# mostly_foreign` finds there, its æ and œ read as the corpus spells them, ae and oe
-# (`tests/test_theologians.py`).
+# mostly_foreign` finds there, its æ and œ read as the corpus spells them, ae and oe, but
+# for `_BALMES_KEPT` (`tests/test_theologians.py`).
 _BALMES_FOREIGN = (
     491, 527, 588, 1055, 1088, 1500, 1504, 1510, 1514, 1517, 1519, 1523, 1524, 1527, 1530,
     1533, 1535, 1536, 1539, 1542, 1548, 1551, 1553, 1554, 1555, 1556, 1558, 1560, 1562, 1564,
     1567, 1570, 1571, 1574, 1577, 1579, 1582, 1583, 1587, 1588, 1591, 1592, 1595, 1602,
     1607, 1610, 1612, 1615, 1620, 1621, 1625, 1628, 1632, 1635, 1637, 1638, 1640, 1643,
     1647, 1649, 1652, 1655, 1658, 1661, 1664, 1667, 1668, 1670, 1671, 1674, 1676, 1677,
-    1678, 1679, 1680, 1683, 1686, 1689, 1692, 1714, 1816, 1817, 1820, 1821, 1822, 1823,
-    1824, 1826, 1829, 1832, 1833, 1834, 1835, 1837, 1838, 1841, 1843, 1855, 1884, 1886,
+    1678, 1679, 1680, 1683, 1686, 1689, 1692, 1816, 1817, 1820, 1821, 1822, 1823,
+    1824, 1826, 1829, 1832, 1833, 1834, 1835, 1837, 1838, 1841, 1843, 1884, 1886,
     1895, 1896, 1897, 1898, 1900, 1901, 1902, 1904, 1905, 1907, 1908, 1909, 1910, 1936,
     1959, 1961, 1962, 1965, 1966, 1995, 1996, 1997, 1999, 2003, 2004, 2005, 2006, 2007,
-    2008, 2013, 2014, 2015, 2016, 2018, 2020, 2022, 2023,)
-# And nine whole paragraphs of Latin that test reads as English, Latin's "in" being an
+    2008, 2013, 2014, 2015, 2016, 2018, 2020, 2022,)
+# And ten whole paragraphs of Latin that test reads as English, Latin's "in" being an
 # English word to it ("in quo consistit, et in quo differt"): six of Note 15's canons,
 # Note 31's Aquinas, Note 33's Suarez and the Council of Sens's letter to Innocent II in
-# Note 41; with the seven headings that stood over Latin only ("DIVUS THOMAS.",
-# "SUAREZ.", "EPISTOLA CCCLXX.").
-_BALMES_LATIN = (1507, 1545, 1568, 1580, 1598, 1629, 1830, 1885, 2017,
-                 1883, 1894, 1899, 1903, 1906, 2002, 2012)
+# Note 41, and Note 28's "Quare octo argumentis …"; with the nine headings that stood over
+# Latin only ("DIVUS THOMAS.", "SUAREZ.", "EPISTOLA CCCLXX.", Anselm's titles).
+_BALMES_LATIN = (1507, 1545, 1568, 1580, 1598, 1629, 1825, 1830, 1885, 2017,
+                 1883, 1894, 1899, 1903, 1906, 1994, 1998, 2002, 2012)
+# Three paragraphs that test reads as foreign which open in Balmes's English before the
+# Latin they quote ("Plato also lays down various rules …", Note 16; Note 30's inscription;
+# Bernard on Abelard, Note 41): kept, their quotations with the others (`checks.
+# source_text` reads them as body, `KEPT_FOREIGN_PARAGRAPHS`).
+_BALMES_KEPT = (1714, 1855, 2023)
+KEPT_FOREIGN_PARAGRAPHS = {"pg50436.txt": frozenset(f"p{k}" for k in _BALMES_KEPT)}
 NOT_BODY_PARAGRAPHS = {
                        # The editor's argument of the Spiritual Dialogue's three parts, set
                        # over it in the third person ("In the first part St. Catherine
@@ -2078,7 +2084,7 @@ def _balmes_chapters(root):
             return _Unit(None, f"Chapter {m.group(1)}")
         if text == "NOTES.":
             state["book"] = "Notes"
-            return _Unit("Notes", "Notes", keep=0)          # takes Note 1's label
+            return _Unit("Notes", "Notes")                  # takes Note 1's label
         if m := _BALMES_NOTE.match(text):
             return _Unit("Notes", f"Note {m.group(1)}")
         if text == "APPENDIX.":                             # among the notes, after 26
@@ -2092,7 +2098,7 @@ def _balmes_chapters(root):
             return "subheading"       # inside a note; not a letter's signature, in capitals
         return "text"
 
-    return _text_chapters(_cut(paras, classify, "pg50436.txt", loose=False))
+    return _text_chapters(_cut(paras, classify, "pg50436.txt"))
 
 
 # --------------------------------------------------------------------------- Gerontius
