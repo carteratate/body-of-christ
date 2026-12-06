@@ -1311,6 +1311,7 @@ def test_npnf213_scripture_notes_in_gwynns_forms_are_footnotes(leo_gregory):
     # "Ib." notes are written out from their Scripture tags, so each names its book.
     assert not any(r.startswith(("Ib", "ib")) for r in every)
     assert "Dan. ii. 38." in every and "e. q. Matt. ix. 29." in every
+    assert "Psa. lxxxii. 7." in every                             # an "Ib." tagged Ps. 82:7
     assert "Ezek. xlvii. 1, sq." in every                         # a comma before "sq."
     # Gregory's letters in the same volume keep the reader every other volume uses.
     from ingest.scripture_notes import scripture_reference

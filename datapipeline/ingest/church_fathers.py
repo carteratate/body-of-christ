@@ -589,17 +589,8 @@ def _source_key(filename, work=None) -> str:
 _REFERENCE_FORMS = {("npnf213.xml", "iii."): "gwynn"}
 
 
-_ROMANS = ((10, "x"), (9, "ix"), (5, "v"), (4, "iv"), (1, "i"))
-_IBID = re.compile(r"^\s*Ib(?:id)?\b")
+_IBID = re.compile(r"^\s*ib(?:id)?\b", re.IGNORECASE)
 _PASSAGE = re.compile(r"^(?P<book>.+?)\s(?P<chapter>\d+)\.(?P<verses>\d.*)$")
-
-
-def _lower_roman(n: int) -> str:
-    out = ""
-    for value, numeral in ((100, "c"), (90, "xc"), (50, "l"), (40, "xl")) + _ROMANS:
-        while n >= value:
-            out, n = out + numeral, n - value
-    return out
 
 
 def resolve_ibid(filename, root) -> None:
@@ -618,7 +609,7 @@ def resolve_ibid(filename, root) -> None:
                 continue
             for child in list(ref):
                 ref.remove(child)
-            ref.text = (f"{m.group('book')} {_lower_roman(int(m.group('chapter')))}. "
+            ref.text = (f"{m.group('book')} {_roman_lower(int(m.group('chapter')))}. "
                         f"{m.group('verses')}")
 
 
