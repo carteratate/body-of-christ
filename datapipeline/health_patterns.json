@@ -259,7 +259,8 @@
    "5c1570db-b85e-57de-8e9d-27ecf862994a",
    "840e4eb1-2f80-57f1-ad88-c95870dbfbc7",
    "7358e7bf-9c55-5f34-8eca-73fa7b65c095",
-   "3ac889d8-ad8a-5483-af4b-4260c5af6e52"
+   "3ac889d8-ad8a-5483-af4b-4260c5af6e52",
+   "eaff0614-6667-5bf8-86a5-0c188f2781a6"
   ],
   "authors": {
    "councils": [
@@ -789,6 +790,24 @@
     {
      "text": "Ireland 3.0",
      "reason": "a row of Chapter XXVI's table of illegitimacy"
+    }
+   ],
+   "eaff0614-6667-5bf8-86a5-0c188f2781a6": [
+    {
+     "text": "12. The means chosen may be of four several characters:--",
+     "reason": "a numbered paragraph leading into its list"
+    },
+    {
+     "text": "In that sleep of death what dreams may come!--",
+     "reason": "a line of Hamlet quoted"
+    },
+    {
+     "text": "He will hold thee-- Something better than his dog, a little dearer than his horse",
+     "reason": "lines of Tennyson quoted"
+    },
+    {
+     "text": "The ruler is the servant of the good of the people, not of the will of the people, except inasmuch as--",
+     "reason": "a sentence leading into its list"
     }
    ]
   }
