@@ -573,10 +573,13 @@ When Carter answers an entry, the implementer adds a line under it, `Answered <Y
   Answered 2026-12-06: (1), keep them as printed, approved under rule E (`checks/language_approved.json`; Decision log "Balmes's quotations (5.6b)").
 
 - **5.6b** [Phase 5, before the Hopkins PR's publish]. Found by that PR (6 Dec 2026). Rule A for four of Hopkins's poems. Bridges dates the three Early Poems (For a Picture of St. Dorothea, Heaven-Haven, The Habit of Perfection) and No. 52, Summa, to Hopkins's Oxford years, "all dating about 1866"; The Habit of Perfection's first draft is dated 18 and 19 January 1866, and Hopkins was received into the Church on 21 October 1866. What should readers find? (1) Not these four: they were written, or cannot be shown to be written, before his reception, and are left out under rule A, as Newman's Anglican works are. (2) All four, as the poems of a young man on his way into the Church. Recommended answer: (1); the build already leaves them out (rm-10658). Heaven-Haven and The Habit of Perfection are well known, so say if you would rather keep them.
+  Answered 2026-12-06: (1), leave them out, as built (Decision log "Hopkins's early poems and Summa (5.6b)").
 
 - **5.6b** [Phase 5, before the Hopkins PR's publish]. Found by that PR (6 Dec 2026). Rule E's check flags one run: the title Hopkins gave his sonnet No. 50, the Vulgate's Jeremiah 12:1 ("Justus quidem tu es, Domine, si disputem tecum …"), whose opening lines the sonnet translates ("Thou art indeed just, Lord, if I contend / With thee"). Approve it as printed, so it is listed in `checks/language_approved.json`? Recommended answer: approve; it is the poem's title, translated by the poem itself (decision 3.3). Until you answer, the release report fails on it.
+  Answered 2026-12-06: approve it as printed, its two words the page broke at a hyphen mended (Decision log "Hopkins's No. 50 title (5.6b)").
 
 - **5.6b** [Phase 5, before the Hopkins PR's publish]. Found by that PR's review (6 Dec 2026). Bridges's edition has 74 poems; the Project Gutenberg transcription stops at No. 72, so No. 73, the hymn "Thee, God, I come from" (probably 1885), and No. 74, "To him who ever thought with love of me", are missing. Both are in the 1918 printing, which the Internet Archive has as a scan. Add them, from the scan (a download outside `_incoming`, and an OCR of two short pages), in a follow-up PR? Recommended answer: yes; both are short and Catholic in subject, and coverage is the aim.
+  Answered 2026-12-06: yes, add them from the 1918 scan in a follow-up PR; the download is approved (Decision log "Hopkins's Nos. 73 and 74 (5.6b)").
 
 ---
 

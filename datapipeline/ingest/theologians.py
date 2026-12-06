@@ -473,6 +473,10 @@ TEXT_FIXES = {("desales-devout_life.xml", "iii.xvii-p2"): (("upon to you", "open
               # Hopkins's St. Winefred's Well, No. 58 in the edition and in Bridges's notes
               # ("58. ST. WINEFRED."), is numbered 53 in the transcription.
               ("pg22403.txt", "p359"): (("53 St. Winefred's Well", "58 St. Winefred's Well"),),
+              # No. 50's Latin title (Jeremiah 12:1, Vulgate; approved by Carter, 6 Dec 2026):
+              # two words the page broke at a hyphen, which the transcription keeps.
+              ("pg22403.txt", "p329"): (("verum-tamen", "verumtamen"),
+                                        ("prospera-tur", "prosperatur")),
               # The editors' remarks Bernard's file prints in brackets or parentheses inside
               # the text: a cross-reference, three variant readings, a "[sic]" on the
               # print's misspelling, a gloss, an alternative rendering and "cited from
