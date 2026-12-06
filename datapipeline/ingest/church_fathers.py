@@ -594,6 +594,39 @@ def _source_key(filename, work=None) -> str:
 _REFERENCE_FORMS = {("npnf206.xml", ""): "fremantle"}
 
 
+_ROMANS = ((10, "x"), (9, "ix"), (5, "v"), (4, "iv"), (1, "i"))
+_IBID = re.compile(r"^\s*Ib(?:id)?\b")
+_PASSAGE = re.compile(r"^(?P<book>.+?)\s(?P<chapter>\d+)\.(?P<verses>\d.*)$")
+
+
+def _lower_roman(n: int) -> str:
+    out = ""
+    for value, numeral in ((100, "c"), (90, "xc"), (50, "l"), (40, "xl")) + _ROMANS:
+        while n >= value:
+            out, n = out + numeral, n - value
+    return out
+
+
+def resolve_ibid(filename, root) -> None:
+    """In the works whose notes are read in an edition's forms (`_REFERENCE_FORMS`), a
+    Scripture reference printed "Ib." or "Ibid." is written out from its tag's passage
+    ("Ib. ii. 38" tagged Dan. 2.38 reads "Dan. ii. 38"), so the footnote names its book."""
+    prefixes = [prefix for name, prefix in _REFERENCE_FORMS if name == filename]
+    if not prefixes:
+        return
+    for note in root.iter("note"):
+        if not any((note.get("id") or "").startswith(p) for p in prefixes):
+            continue
+        for ref in note.iter("scripRef"):
+            m = _PASSAGE.match(ref.get("passage") or "")
+            if m is None or not _IBID.match("".join(ref.itertext())):
+                continue
+            for child in list(ref):
+                ref.remove(child)
+            ref.text = (f"{m.group('book')} {_lower_roman(int(m.group('chapter')))}. "
+                        f"{m.group('verses')}")
+
+
 def reference_forms(filename: str, div: str | None) -> str | bool:
     """The edition whose Scripture forms a work's notes are read in, or False."""
     return next((f for (name, prefix), f in _REFERENCE_FORMS.items()
@@ -1939,6 +1972,7 @@ def space_notes(filename, root) -> None:
 
 def _npnf_documents(filename, root, parent_map) -> list[Document]:
     space_notes(filename, root)
+    resolve_ibid(filename, root)
     if filename == npnf204.FILE:
         npnf204.prepare(root, parent_map)
     if filename == npnf206.FILE:

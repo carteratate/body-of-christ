@@ -83,17 +83,22 @@ def _edition_reference(books: str) -> re.Pattern:
     # a following "sq." or "sqq." ("2 Kings xxiii. 29 sq."); and references joined by a
     # full stop, ", and" or a bare space before the next book ("Matt. xvii. 19, and xxi.
     # 21", "Is. lx. 1. Comp. Luke xvi. 6", "xxiii. 29 sq. 2 Chron. xxxv. 20 sq.").
-    # "ib." for the book just named ("Job xvi. 19; ib. xvi. 20").
-    book = rf"(?:(?:[1-4]|I{{1,3}})\s?)?(?:St\.\s|S\.\s)?(?:{books}|{_BOOKS}|ib|Ib)\.?"
+    book = rf"(?:(?:[1-4]|I{{1,3}})\s?)?(?:St\.\s|S\.\s)?(?:{books}|{_BOOKS})\.?"
+    # "ib." for the book just named, after a reference only ("Job xvi. 19; ib. xvi. 20"):
+    # a note that opens with it names no book and stays out.
+    later = rf"(?:{book}|ib\.|Ib\.|ibid\.|Ibid\.)"
+    # Fremantle's "Cp." before a reference and ", Vulgate." after one.
+    lead = r"(?:(?:Cf|Comp|Compare|Cp|See|Vid)\.?\s|e\.\s?[gq]\.\s)?"
+    tag = rf"(?:,\s?Vulgate|\s?\(Vulgate\)|{_TAG[3:-2]})?"
     verses = (rf"{_VERSES}(?:\.\s\d+(?=\.|$|\s?[;,:]))*{_MORE_VERSES}"
-              r"(?:\s?sqq?\.)?")
+              r"(?:\s?,?\s?sqq?\.)?")
     # Chapters listed whole ("1 Sam. xxiii, xxiv.").
     chapter = rf"(?:{_ROMAN}(?:,\s?{_ROMAN})+\.|{_ROMAN}\.(?:\s?{verses})?|\d+:{verses})"
-    one = rf"(?:{book}\s{chapter}|{chapter}|ver\.\s{_VERSES}){_TAG}"
+    one = rf"(?:{later}\s{chapter}|{chapter}|ver\.\s{_VERSES}){tag}"
     # A book named without a chapter ("1 Esdr.").
-    return re.compile(rf"^\[?{_LEAD}(?:{book}(?=\.?$)|{book}\s{chapter}{_TAG}"
+    return re.compile(rf"^\[?{lead}(?:{book}(?=\.?$)|{book}\s{chapter}{tag}"
                       rf"(?:(?:\s?(?:;|,\s?and|,|:|and|\.)\s?|\s(?=(?:[1-4]\s?)?(?:S\.\s|St\.\s)?[A-Z]))"
-                      rf"{_LEAD}{one})*)")
+                      rf"{lead}{one})*)")
 
 
 _EDITION_REFERENCES = {k: _edition_reference(v) for k, v in _EDITION_BOOKS.items()}

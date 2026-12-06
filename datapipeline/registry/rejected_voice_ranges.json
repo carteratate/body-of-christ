@@ -255,8 +255,8 @@
   "collection": "church-fathers",
   "document_id": "e62b7a46-aaf8-5cb0-8626-1d8b63c1ede9",
   "title": "Letters of Jerome",
-  "first_anchor": "v.CXXIV/q-p18",
-  "last_anchor": "v.CXXIV/q-p18",
+  "first_anchor": "v.CXXIV/q-p24",
+  "last_anchor": "v.CXXIV/q-p24/from-v.CXXIV-p50",
   "label": "Origen's teaching, which Jerome condemns",
   "basis": "Origen's teaching, condemned by name at the Second Council of Constantinople (553), which Jerome quotes in order to condemn it."
  },
@@ -264,17 +264,8 @@
   "collection": "church-fathers",
   "document_id": "e62b7a46-aaf8-5cb0-8626-1d8b63c1ede9",
   "title": "Letters of Jerome",
-  "first_anchor": "v.CXXIV/after-p18/q-p24",
-  "last_anchor": "v.CXXIV/after-p18/q-p24/from-v.CXXIV-p50",
-  "label": "Origen's teaching, which Jerome condemns",
-  "basis": "Origen's teaching, condemned by name at the Second Council of Constantinople (553), which Jerome quotes in order to condemn it."
- },
- {
-  "collection": "church-fathers",
-  "document_id": "e62b7a46-aaf8-5cb0-8626-1d8b63c1ede9",
-  "title": "Letters of Jerome",
-  "first_anchor": "v.CXXIV/after-p18/after-p50/q-p57",
-  "last_anchor": "v.CXXIV/after-p18/after-p50/q-p57",
+  "first_anchor": "v.CXXIV/after-p50/q-p57",
+  "last_anchor": "v.CXXIV/after-p50/q-p57",
   "label": "Origen's teaching, which Jerome condemns",
   "basis": "Origen's teaching, condemned by name at the Second Council of Constantinople (553), which Jerome quotes in order to condemn it."
  },
@@ -293,15 +284,6 @@
   "title": "Against Jovinianus",
   "first_anchor": "vi.vi.I/ch-p25/q-p32",
   "last_anchor": "vi.vi.I/ch-p25/q-p32",
-  "label": "Jovinian's teaching, which Jerome refutes",
-  "basis": "Jovinian's own words, condemned by Pope Siricius (390), which Jerome quotes in order to refute them; the work answers them in what follows."
- },
- {
-  "collection": "church-fathers",
-  "document_id": "ef195a1c-a778-5146-a0fa-df7451434beb",
-  "title": "Against Jovinianus",
-  "first_anchor": "vi.vi.I/ch-p43",
-  "last_anchor": "vi.vi.I/ch-p43/from-vi.vi.I-p43-2",
   "label": "Jovinian's teaching, which Jerome refutes",
   "basis": "Jovinian's own words, condemned by Pope Siricius (390), which Jerome quotes in order to refute them; the work answers them in what follows."
  },

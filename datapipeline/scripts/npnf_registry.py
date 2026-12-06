@@ -332,8 +332,10 @@ RULE_A = {
                              "informal, Carter, 5 Dec 2026), Theophilus of Alexandria's letters, "
                              "Epiphanius, Pammachius and Oceanus, Popes Damasus, Anastasius and "
                              "Innocent, and Augustine" if div == "v" else "")
-                          + ". The opponents he quotes to refute (Jovinian, Pelagius, Origen, "
-                            "Helvidius, Vigilantius) carry the rejected voice; Theophrastus's "
+                          + ". Whole paragraphs predominantly in the words of the opponents he "
+                            "quotes to refute (Jovinian, Helvidius, Origen) carry the rejected "
+                            "voice; Pelagius and Vigilantius are quoted only inside his own "
+                            "sentences, which stay his; Theophrastus's "
                             "and Seneca's words quoted in support are cut (Carter, 5 Dec 2026) "
                           f"({R1_JEROME})."}
        for div in ("v", "vi.i", "vi.ii", "vi.iii", "vi.iv", "vi.v", "vi.vi", "vi.vii",

@@ -17670,7 +17670,7 @@
    "chronology_source": null,
    "church_acts": [],
    "decision": "include",
-   "decision_basis": "Jerome is a Doctor of the Church: limit 2 passes his works whatever their date. The letters by others are by writers in communion when they wrote: Rufinus's preface of 398 (Pope Anastasius's remark of 401 informal, Carter, 5 Dec 2026), Theophilus of Alexandria's letters, Epiphanius, Pammachius and Oceanus, Popes Damasus, Anastasius and Innocent, and Augustine. The opponents he quotes to refute (Jovinian, Pelagius, Origen, Helvidius, Vigilantius) carry the rejected voice; Theophrastus's and Seneca's words quoted in support are cut (Carter, 5 Dec 2026) (docs/research/R1-rule-a-dating.md, 5.6a addendum (Jerome, NPNF2-06))."
+   "decision_basis": "Jerome is a Doctor of the Church: limit 2 passes his works whatever their date. The letters by others are by writers in communion when they wrote: Rufinus's preface of 398 (Pope Anastasius's remark of 401 informal, Carter, 5 Dec 2026), Theophilus of Alexandria's letters, Epiphanius, Pammachius and Oceanus, Popes Damasus, Anastasius and Innocent, and Augustine. Whole paragraphs predominantly in the words of the opponents he quotes to refute (Jovinian, Helvidius, Origen) carry the rejected voice; Pelagius and Vigilantius are quoted only inside his own sentences, which stay his; Theophrastus's and Seneca's words quoted in support are cut (Carter, 5 Dec 2026) (docs/research/R1-rule-a-dating.md, 5.6a addendum (Jerome, NPNF2-06))."
   },
   "attribution": {
    "credited_as": null,
@@ -18760,7 +18760,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "v.CXXIV/q-p18",
+    "work_key": "v.CXXIV/q-p24",
     "ordinal": 84,
     "title": "Origen, from the First Principles",
     "author": "Origen",
@@ -18773,7 +18773,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "v.CXXIV/after-p18/q-p24",
+    "work_key": "v.CXXIV/after-p50/q-p57",
     "ordinal": 85,
     "title": "Origen, from the First Principles (2)",
     "author": "Origen",
@@ -18786,21 +18786,8 @@
     "clavis_ref": null
    },
    {
-    "work_key": "v.CXXIV/after-p18/after-p50/q-p57",
-    "ordinal": 86,
-    "title": "Origen, from the First Principles (3)",
-    "author": "Origen",
-    "certainty": null,
-    "attribution_note": null,
-    "notes": null,
-    "date_display": null,
-    "year": null,
-    "genre": null,
-    "clavis_ref": null
-   },
-   {
     "work_key": "v.CXXV",
-    "ordinal": 87,
+    "ordinal": 86,
     "title": "Letter CXXV",
     "author": "Jerome",
     "certainty": null,
@@ -18813,7 +18800,7 @@
    },
    {
     "work_key": "v.CXXVI",
-    "ordinal": 88,
+    "ordinal": 87,
     "title": "Letter CXXVI",
     "author": "Jerome",
     "certainty": null,
@@ -18826,7 +18813,7 @@
    },
    {
     "work_key": "v.CXXVII",
-    "ordinal": 89,
+    "ordinal": 88,
     "title": "Letter CXXVII",
     "author": "Jerome",
     "certainty": null,
@@ -18839,7 +18826,7 @@
    },
    {
     "work_key": "v.CXXVIII",
-    "ordinal": 90,
+    "ordinal": 89,
     "title": "Letter CXXVIII",
     "author": "Jerome",
     "certainty": null,
@@ -18852,7 +18839,7 @@
    },
    {
     "work_key": "v.CXXX",
-    "ordinal": 91,
+    "ordinal": 90,
     "title": "Letter CXXX",
     "author": "Jerome",
     "certainty": null,
@@ -18865,7 +18852,7 @@
    },
    {
     "work_key": "v.CXXXIII",
-    "ordinal": 92,
+    "ordinal": 91,
     "title": "Letter CXXXIII",
     "author": "Jerome",
     "certainty": null,
@@ -18878,7 +18865,7 @@
    },
    {
     "work_key": "v.CXXXV",
-    "ordinal": 93,
+    "ordinal": 92,
     "title": "Letter CXXXV",
     "author": "Innocent I",
     "certainty": null,
@@ -18891,7 +18878,7 @@
    },
    {
     "work_key": "v.CXXXVI",
-    "ordinal": 94,
+    "ordinal": 93,
     "title": "Letter CXXXVI",
     "author": "Innocent I",
     "certainty": null,
@@ -18904,7 +18891,7 @@
    },
    {
     "work_key": "v.CXXXVII",
-    "ordinal": 95,
+    "ordinal": 94,
     "title": "Letter CXXXVII",
     "author": "Innocent I",
     "certainty": null,
@@ -18917,7 +18904,7 @@
    },
    {
     "work_key": "v.CXXXVIII",
-    "ordinal": 96,
+    "ordinal": 95,
     "title": "Letter CXXXVIII",
     "author": "Jerome",
     "certainty": null,
@@ -18930,7 +18917,7 @@
    },
    {
     "work_key": "v.CXXXIX",
-    "ordinal": 97,
+    "ordinal": 96,
     "title": "Letter CXXXIX",
     "author": "Jerome",
     "certainty": null,
@@ -18943,7 +18930,7 @@
    },
    {
     "work_key": "v.CXLIV",
-    "ordinal": 98,
+    "ordinal": 97,
     "title": "Letter CXLIV",
     "author": "Augustine",
     "certainty": null,
@@ -18956,7 +18943,7 @@
    },
    {
     "work_key": "v.CXLV",
-    "ordinal": 99,
+    "ordinal": 98,
     "title": "Letter CXLV",
     "author": "Jerome",
     "certainty": null,
@@ -18969,7 +18956,7 @@
    },
    {
     "work_key": "v.CXLVI",
-    "ordinal": 100,
+    "ordinal": 99,
     "title": "Letter CXLVI",
     "author": "Jerome",
     "certainty": null,
@@ -18982,7 +18969,7 @@
    },
    {
     "work_key": "v.CXLVII",
-    "ordinal": 101,
+    "ordinal": 100,
     "title": "Letter CXLVII",
     "author": "Jerome",
     "certainty": null,
@@ -19026,7 +19013,7 @@
    "chronology_source": null,
    "church_acts": [],
    "decision": "include",
-   "decision_basis": "Jerome is a Doctor of the Church: limit 2 passes his works whatever their date. The opponents he quotes to refute (Jovinian, Pelagius, Origen, Helvidius, Vigilantius) carry the rejected voice; Theophrastus's and Seneca's words quoted in support are cut (Carter, 5 Dec 2026) (docs/research/R1-rule-a-dating.md, 5.6a addendum (Jerome, NPNF2-06))."
+   "decision_basis": "Jerome is a Doctor of the Church: limit 2 passes his works whatever their date. Whole paragraphs predominantly in the words of the opponents he quotes to refute (Jovinian, Helvidius, Origen) carry the rejected voice; Pelagius and Vigilantius are quoted only inside his own sentences, which stay his; Theophrastus's and Seneca's words quoted in support are cut (Carter, 5 Dec 2026) (docs/research/R1-rule-a-dating.md, 5.6a addendum (Jerome, NPNF2-06))."
   },
   "attribution": {
    "credited_as": null,
@@ -19068,7 +19055,7 @@
    "chronology_source": null,
    "church_acts": [],
    "decision": "include",
-   "decision_basis": "Jerome is a Doctor of the Church: limit 2 passes his works whatever their date. The opponents he quotes to refute (Jovinian, Pelagius, Origen, Helvidius, Vigilantius) carry the rejected voice; Theophrastus's and Seneca's words quoted in support are cut (Carter, 5 Dec 2026) (docs/research/R1-rule-a-dating.md, 5.6a addendum (Jerome, NPNF2-06))."
+   "decision_basis": "Jerome is a Doctor of the Church: limit 2 passes his works whatever their date. Whole paragraphs predominantly in the words of the opponents he quotes to refute (Jovinian, Helvidius, Origen) carry the rejected voice; Pelagius and Vigilantius are quoted only inside his own sentences, which stay his; Theophrastus's and Seneca's words quoted in support are cut (Carter, 5 Dec 2026) (docs/research/R1-rule-a-dating.md, 5.6a addendum (Jerome, NPNF2-06))."
   },
   "attribution": {
    "credited_as": null,
@@ -19110,7 +19097,7 @@
    "chronology_source": null,
    "church_acts": [],
    "decision": "include",
-   "decision_basis": "Jerome is a Doctor of the Church: limit 2 passes his works whatever their date. The opponents he quotes to refute (Jovinian, Pelagius, Origen, Helvidius, Vigilantius) carry the rejected voice; Theophrastus's and Seneca's words quoted in support are cut (Carter, 5 Dec 2026) (docs/research/R1-rule-a-dating.md, 5.6a addendum (Jerome, NPNF2-06))."
+   "decision_basis": "Jerome is a Doctor of the Church: limit 2 passes his works whatever their date. Whole paragraphs predominantly in the words of the opponents he quotes to refute (Jovinian, Helvidius, Origen) carry the rejected voice; Pelagius and Vigilantius are quoted only inside his own sentences, which stay his; Theophrastus's and Seneca's words quoted in support are cut (Carter, 5 Dec 2026) (docs/research/R1-rule-a-dating.md, 5.6a addendum (Jerome, NPNF2-06))."
   },
   "attribution": {
    "credited_as": null,
@@ -19152,7 +19139,7 @@
    "chronology_source": null,
    "church_acts": [],
    "decision": "include",
-   "decision_basis": "Jerome is a Doctor of the Church: limit 2 passes his works whatever their date. The opponents he quotes to refute (Jovinian, Pelagius, Origen, Helvidius, Vigilantius) carry the rejected voice; Theophrastus's and Seneca's words quoted in support are cut (Carter, 5 Dec 2026) (docs/research/R1-rule-a-dating.md, 5.6a addendum (Jerome, NPNF2-06))."
+   "decision_basis": "Jerome is a Doctor of the Church: limit 2 passes his works whatever their date. Whole paragraphs predominantly in the words of the opponents he quotes to refute (Jovinian, Helvidius, Origen) carry the rejected voice; Pelagius and Vigilantius are quoted only inside his own sentences, which stay his; Theophrastus's and Seneca's words quoted in support are cut (Carter, 5 Dec 2026) (docs/research/R1-rule-a-dating.md, 5.6a addendum (Jerome, NPNF2-06))."
   },
   "attribution": {
    "credited_as": null,
@@ -19194,7 +19181,7 @@
    "chronology_source": null,
    "church_acts": [],
    "decision": "include",
-   "decision_basis": "Jerome is a Doctor of the Church: limit 2 passes his works whatever their date. The opponents he quotes to refute (Jovinian, Pelagius, Origen, Helvidius, Vigilantius) carry the rejected voice; Theophrastus's and Seneca's words quoted in support are cut (Carter, 5 Dec 2026) (docs/research/R1-rule-a-dating.md, 5.6a addendum (Jerome, NPNF2-06))."
+   "decision_basis": "Jerome is a Doctor of the Church: limit 2 passes his works whatever their date. Whole paragraphs predominantly in the words of the opponents he quotes to refute (Jovinian, Helvidius, Origen) carry the rejected voice; Pelagius and Vigilantius are quoted only inside his own sentences, which stay his; Theophrastus's and Seneca's words quoted in support are cut (Carter, 5 Dec 2026) (docs/research/R1-rule-a-dating.md, 5.6a addendum (Jerome, NPNF2-06))."
   },
   "attribution": {
    "credited_as": null,
@@ -19236,7 +19223,7 @@
    "chronology_source": null,
    "church_acts": [],
    "decision": "include",
-   "decision_basis": "Jerome is a Doctor of the Church: limit 2 passes his works whatever their date. The opponents he quotes to refute (Jovinian, Pelagius, Origen, Helvidius, Vigilantius) carry the rejected voice; Theophrastus's and Seneca's words quoted in support are cut (Carter, 5 Dec 2026) (docs/research/R1-rule-a-dating.md, 5.6a addendum (Jerome, NPNF2-06))."
+   "decision_basis": "Jerome is a Doctor of the Church: limit 2 passes his works whatever their date. Whole paragraphs predominantly in the words of the opponents he quotes to refute (Jovinian, Helvidius, Origen) carry the rejected voice; Pelagius and Vigilantius are quoted only inside his own sentences, which stay his; Theophrastus's and Seneca's words quoted in support are cut (Carter, 5 Dec 2026) (docs/research/R1-rule-a-dating.md, 5.6a addendum (Jerome, NPNF2-06))."
   },
   "attribution": {
    "credited_as": null,
@@ -19318,7 +19305,7 @@
    "chronology_source": null,
    "church_acts": [],
    "decision": "include",
-   "decision_basis": "Jerome is a Doctor of the Church: limit 2 passes his works whatever their date. The opponents he quotes to refute (Jovinian, Pelagius, Origen, Helvidius, Vigilantius) carry the rejected voice; Theophrastus's and Seneca's words quoted in support are cut (Carter, 5 Dec 2026) (docs/research/R1-rule-a-dating.md, 5.6a addendum (Jerome, NPNF2-06))."
+   "decision_basis": "Jerome is a Doctor of the Church: limit 2 passes his works whatever their date. Whole paragraphs predominantly in the words of the opponents he quotes to refute (Jovinian, Helvidius, Origen) carry the rejected voice; Pelagius and Vigilantius are quoted only inside his own sentences, which stay his; Theophrastus's and Seneca's words quoted in support are cut (Carter, 5 Dec 2026) (docs/research/R1-rule-a-dating.md, 5.6a addendum (Jerome, NPNF2-06))."
   },
   "attribution": {
    "credited_as": null,
@@ -19355,21 +19342,8 @@
     "clavis_ref": null
    },
    {
-    "work_key": "vi.vi.I/ch-p43",
-    "ordinal": 3,
-    "title": "Jovinian's case for marriage from Scripture, and his inference",
-    "author": "Jovinian",
-    "certainty": null,
-    "attribution_note": null,
-    "notes": null,
-    "date_display": null,
-    "year": null,
-    "genre": null,
-    "clavis_ref": null
-   },
-   {
     "work_key": "vi.vi.II/ch-p7",
-    "ordinal": 4,
+    "ordinal": 3,
     "title": "Jovinian's second proposition: the baptized cannot be tempted",
     "author": "Jovinian",
     "certainty": null,
@@ -19382,7 +19356,7 @@
    },
    {
     "work_key": "vi.vi.II/ch-p77",
-    "ordinal": 5,
+    "ordinal": 4,
     "title": "Jovinian on food: all creatures were made for man's use",
     "author": "Jovinian",
     "certainty": null,
@@ -19395,7 +19369,7 @@
    },
    {
     "work_key": "vi.vi.II/ch-p214",
-    "ordinal": 6,
+    "ordinal": 5,
     "title": "Jovinian's fourth proposition: one reward for all the saved",
     "author": "Jovinian",
     "certainty": null,
@@ -19408,7 +19382,7 @@
    },
    {
     "work_key": "vi.vi.II/ch-p218",
-    "ordinal": 7,
+    "ordinal": 6,
     "title": "Jovinian's fourth proposition: one reward for all the saved, continued",
     "author": "Jovinian",
     "certainty": null,
@@ -19421,7 +19395,7 @@
    },
    {
     "work_key": "vi.vi.II/ch-p225",
-    "ordinal": 8,
+    "ordinal": 7,
     "title": "Jovinian's fourth proposition: one reward for all the saved, continued",
     "author": "Jovinian",
     "certainty": null,
@@ -19465,7 +19439,7 @@
    "chronology_source": null,
    "church_acts": [],
    "decision": "include",
-   "decision_basis": "Jerome is a Doctor of the Church: limit 2 passes his works whatever their date. The opponents he quotes to refute (Jovinian, Pelagius, Origen, Helvidius, Vigilantius) carry the rejected voice; Theophrastus's and Seneca's words quoted in support are cut (Carter, 5 Dec 2026) (docs/research/R1-rule-a-dating.md, 5.6a addendum (Jerome, NPNF2-06))."
+   "decision_basis": "Jerome is a Doctor of the Church: limit 2 passes his works whatever their date. Whole paragraphs predominantly in the words of the opponents he quotes to refute (Jovinian, Helvidius, Origen) carry the rejected voice; Pelagius and Vigilantius are quoted only inside his own sentences, which stay his; Theophrastus's and Seneca's words quoted in support are cut (Carter, 5 Dec 2026) (docs/research/R1-rule-a-dating.md, 5.6a addendum (Jerome, NPNF2-06))."
   },
   "attribution": {
    "credited_as": null,
@@ -19507,7 +19481,7 @@
    "chronology_source": null,
    "church_acts": [],
    "decision": "include",
-   "decision_basis": "Jerome is a Doctor of the Church: limit 2 passes his works whatever their date. The opponents he quotes to refute (Jovinian, Pelagius, Origen, Helvidius, Vigilantius) carry the rejected voice; Theophrastus's and Seneca's words quoted in support are cut (Carter, 5 Dec 2026) (docs/research/R1-rule-a-dating.md, 5.6a addendum (Jerome, NPNF2-06))."
+   "decision_basis": "Jerome is a Doctor of the Church: limit 2 passes his works whatever their date. Whole paragraphs predominantly in the words of the opponents he quotes to refute (Jovinian, Helvidius, Origen) carry the rejected voice; Pelagius and Vigilantius are quoted only inside his own sentences, which stay his; Theophrastus's and Seneca's words quoted in support are cut (Carter, 5 Dec 2026) (docs/research/R1-rule-a-dating.md, 5.6a addendum (Jerome, NPNF2-06))."
   },
   "attribution": {
    "credited_as": null,
@@ -19602,7 +19576,7 @@
    "chronology_source": null,
    "church_acts": [],
    "decision": "include",
-   "decision_basis": "Jerome is a Doctor of the Church: limit 2 passes his works whatever their date. The opponents he quotes to refute (Jovinian, Pelagius, Origen, Helvidius, Vigilantius) carry the rejected voice; Theophrastus's and Seneca's words quoted in support are cut (Carter, 5 Dec 2026) (docs/research/R1-rule-a-dating.md, 5.6a addendum (Jerome, NPNF2-06))."
+   "decision_basis": "Jerome is a Doctor of the Church: limit 2 passes his works whatever their date. Whole paragraphs predominantly in the words of the opponents he quotes to refute (Jovinian, Helvidius, Origen) carry the rejected voice; Pelagius and Vigilantius are quoted only inside his own sentences, which stay his; Theophrastus's and Seneca's words quoted in support are cut (Carter, 5 Dec 2026) (docs/research/R1-rule-a-dating.md, 5.6a addendum (Jerome, NPNF2-06))."
   },
   "attribution": {
    "credited_as": null,

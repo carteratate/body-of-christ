@@ -1510,6 +1510,10 @@ def test_npnf206_scripture_notes_in_fremantles_forms_are_footnotes(jerome):
     assert not any(r.startswith(("Pers.", "Juv.")) for r in refs)  # Persius, Juvenal
     assert any(r.startswith("S. Matt. xviii. 18: S. John xx. 22, 23") for r in refs)
     assert any(r.startswith("2 Kings xxiii. 29 sq. 2 Chron. xxxv. 20 sq") for r in refs)
+    assert "Cp. Matt. xxvi. 40." in refs                          # Fremantle's "Cp."
+    assert "1 Cor. xv. 31, Vulgate." in refs
+    # "Ibid." notes are written out from their Scripture tags, so each names its book.
+    assert not any(r.startswith(("Ibid", "Ib")) for r in refs)
 
 
 def test_npnf206_ezra_preface_keeps_its_extract(jerome):

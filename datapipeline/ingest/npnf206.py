@@ -356,13 +356,11 @@ class Quote:
 
 
 QUOTES = (
-    # Letter CXXIV: Origen's words, not Jerome's report of them (sections 2, 4 and 13,
-    # p8, p22, p53, are his, with the quotations inside his sentences).
-    Quote("v.CXXIV", "p18", "p18", "Origen", "Origen, from the First Principles",
+    # Letter CXXIV: Origen's words, not Jerome's account of them (sections 2 to 4 and 13,
+    # p8, p18, p22, p53, are his, with the quotations inside his sentences).
+    Quote("v.CXXIV", "p24", "p50", "Origen", "Origen, from the First Principles",
           rejected="Origen's teaching, which Jerome condemns"),
-    Quote("v.CXXIV", "p24", "p50", "Origen", "Origen, from the First Principles (2)",
-          rejected="Origen's teaching, which Jerome condemns"),
-    Quote("v.CXXIV", "p57", "p59", "Origen", "Origen, from the First Principles (3)",
+    Quote("v.CXXIV", "p57", "p59", "Origen", "Origen, from the First Principles (2)",
           rejected="Origen's teaching, which Jerome condemns"),
     Quote("vi.v", "p15", "p15", "Helvidius",
           "Helvidius's first argument, from Matthew 1",
@@ -378,9 +376,6 @@ QUOTES = (
           rejected="Jovinian's teaching, which Jerome refutes"),
     Quote("vi.vi.I", "p32", "p35", "Jovinian",
           "Jovinian's four propositions",
-          rejected="Jovinian's teaching, which Jerome refutes"),
-    Quote("vi.vi.I", "p43", "p43", "Jovinian",
-          "Jovinian's case for marriage from Scripture, and his inference",
           rejected="Jovinian's teaching, which Jerome refutes"),
     Quote("vi.vi.II", "p7", "p7", "Jovinian",
           "Jovinian's second proposition: the baptized cannot be tempted",
