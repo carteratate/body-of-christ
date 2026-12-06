@@ -39,6 +39,8 @@ def world(tmp_path, monkeypatch):
     monkeypatch.setattr(build_cache, "SOURCES", root / "sources")
     # The world's files were written a moment ago; real sources are older than a build.
     monkeypatch.setattr(build_cache, "_CLOCK_SLACK_NS", 0)
+    # The fake modules were written before "this process" started importing them.
+    monkeypatch.setattr(build_cache, "_PROCESS_START_NS", time.time_ns())
     # Its own data baseline, so reset_memos() leaves this worker's real one alone.
     monkeypatch.setattr(build_cache, "_loaded_data", {})
     monkeypatch.setattr(build_cache, "_data_moved_under", set())
@@ -302,7 +304,31 @@ def test_an_unwritable_cache_still_builds(world, monkeypatch, tmp_path):
     assert adapter.CALLS == ["alpha", "alpha"]
 
 
-def test_the_real_baseline_survives_the_cache_tests():
-    if not build_cache.enabled():
-        pytest.skip("cache off: no baseline is taken")
-    assert str(build_cache.DATAPIPELINE) in build_cache._loaded_data
+
+def test_note_loaded_data_takes_a_baseline_only_when_the_cache_is_on(world, monkeypatch):
+    build_cache.note_loaded_data()
+    assert str(world) in build_cache._loaded_data
+    build_cache._loaded_data.clear()
+    monkeypatch.setenv(build_cache.DISABLE_ENV, "1")
+    build_cache.note_loaded_data()
+    assert build_cache._loaded_data == {}
+
+
+def test_an_adapter_edited_after_the_process_started_builds_uncached(world):
+    """The process may run the version it imported while the file hashes to the new one."""
+    adapter = _adapter()
+    path = world / "fakeingest" / "adapter.py"
+    time.sleep(0.05)   # past the file clock's granularity
+    path.write_text(path.read_text() + "\n# edited mid-run\n")
+    build_cache.reset_memos()
+    build_cache.cached(adapter.build_documents)
+    build_cache.cached(adapter.build_documents)
+    assert adapter.CALLS == ["alpha", "alpha"]
+    assert not list((build_cache.cache_dir() / "entries").glob("*.pickle"))
+
+
+def test_a_content_argument_is_keyed_by_its_contents_and_passed_unwrapped(world):
+    adapter = _adapter()
+    assert build_cache.cached(adapter.build_documents, build_cache.Content("beta")) == ["BETA TEXT"]
+    assert _key(adapter.build_documents, build_cache.Content("beta")) \
+        != _key(adapter.build_documents, build_cache.Content("alpha"))

@@ -128,8 +128,7 @@ def test_contents_tree_passes_the_contract_and_reaches_every_chapter(doc):
 
 
 def test_contents_tree_labels_are_us_headings():
-    from ingest.catechism import build
-    assert build(_DEFAULT_SRC).unlabelled == []
+    assert build_cache.cached(catechism.build, _DEFAULT_SRC).unlabelled == []
 
 
 def test_contents_tree_ranges_cover_every_paragraph_once(doc):

@@ -76,7 +76,7 @@ DIR_ENV = "THEOCORPUS_BUILD_CACHE_DIR"
 MAX_GB_ENV = "THEOCORPUS_BUILD_CACHE_MAX_GB"
 
 # Not inputs to a build: tooling, docs, publish bookkeeping, generated output.
-_SKIPPED_DIRS = {"sources", "tests", "releases", "samples", "scripts", ".venv",
+_SKIPPED_DIRS = {"sources", "tests", "releases", "samples", "scripts", ".venv", "ocr_work",
                  "__pycache__", ".pytest_cache", ".ruff_cache"}
 _SKIPPED_FILES = {"PUBLISH_LOCK.json", "source_lock.json", "pytest.ini", "requirements.txt", ".env",
                   ".gitignore"}
@@ -262,7 +262,25 @@ def _package_modules(name: str) -> set[str]:
     return {f"{name}.{p.stem}" for p in folder.glob("*.py") if p.stem != "__init__"}
 
 
-_closure_memo: dict[str, str] = {}
+_closure_memo: dict[str, tuple[str, int]] = {}
+# When this process started importing datapipeline code (the test suite imports this
+# module from its root conftest, before any adapter). A module file written later may
+# be loaded in either version.
+_PROCESS_START_NS = time.time_ns()
+
+
+_environment_memo: list[str] = []
+
+
+def _environment() -> str:
+    """The installed distributions and their versions (a worktree's venv can differ from
+    the lock: another lxml parses differently)."""
+    if not _environment_memo:
+        from importlib import metadata
+
+        names = sorted(f"{d.metadata['Name']}=={d.version}" for d in metadata.distributions())
+        _environment_memo.append(hashlib.sha256("\n".join(names).encode()).hexdigest())
+    return _environment_memo[0]
 
 
 def _code_module(fn: Callable) -> str | None:
@@ -290,10 +308,10 @@ def _code_module_or_raise(fn: Callable) -> str:
     return name
 
 
-def _closure(module: str) -> str:
-    """Digest of `module` and every datapipeline module it imports. A module that
-    imports by name at run time (`import_module(f"ingest.{x}")`) brings in every module
-    of the adapter packages, so whichever it picks is covered."""
+def _closure(module: str) -> tuple[str, int]:
+    """(digest, newest file time) of `module` and every datapipeline module it imports.
+    A module that imports by name at run time (`import_module(f"ingest.{x}")`) brings in
+    every module of the adapter packages, so whichever it picks is covered."""
     if module in _closure_memo:
         return _closure_memo[module]
     seen: dict[str, Path] = {}
@@ -313,9 +331,12 @@ def _closure(module: str) -> str:
                 found |= _package_modules(package)
         pending.extend(found - seen.keys())
     h = hashlib.sha256()
+    newest = 0
     for name in sorted(seen):
         h.update(name.encode() + b"\0" + hashlib.sha256(seen[name].read_bytes()).digest())
-    _closure_memo[module] = h.hexdigest()
+        st = seen[name].stat()
+        newest = max(newest, st.st_mtime_ns, st.st_ctime_ns)
+    _closure_memo[module] = (h.hexdigest(), newest)
     return _closure_memo[module]
 
 
@@ -474,9 +495,29 @@ def _outside_inputs(paths: Iterable[str]) -> tuple[set[str], set[str]]:
 
 # --------------------------------------------------------------------------- arguments
 
+class Content:
+    """An argument keyed by its contents (a digest of its pickle) and passed to the
+    builder unwrapped: `cached(report.run, documents_by_collection=Content(built))`."""
+
+    def __init__(self, value: Any) -> None:
+        self.value = value
+        self.digest = hashlib.sha256(
+            pickle.dumps(value, protocol=pickle.HIGHEST_PROTOCOL)).hexdigest()
+
+
+def _unwrap(value: Any) -> Any:
+    return value.value if isinstance(value, Content) else value
+
+
+def _call(fn: Callable[..., T], args: tuple, kwargs: dict) -> T:
+    return fn(*[_unwrap(a) for a in args], **{k: _unwrap(v) for k, v in kwargs.items()})
+
+
 def _canonical(value: Any) -> Any:
     """A stable, worktree-independent form of an argument, with the content digest of
     any path it names."""
+    if isinstance(value, Content):
+        return ["content", value.digest]
     if isinstance(value, os.PathLike):
         value = os.fspath(value)
     if isinstance(value, str):
@@ -603,7 +644,8 @@ def base_key(fn: Callable, args: tuple = (), kwargs: dict | None = None,
         "format": FORMAT,
         "python": sys.version,
         "call": call_identity(fn, args, kwargs or {}),
-        "code": _closure(_code_module_or_raise(fn)),
+        "code": _closure(_code_module_or_raise(fn))[0],
+        "environment": _environment(),
         "data": data or _data_digest(),
         "registry": _registry_key(),
     }
@@ -689,11 +731,15 @@ def cached(fn: Callable[..., T], *args: Any, **kwargs: Any) -> T:
     """`fn(*args, **kwargs)`, from the cache when none of its inputs changed. Whatever
     goes wrong with the cache itself (no module file to hash, an unwritable directory),
     the call builds."""
-    if not enabled() or _observed() or _code_module(fn) is None:
-        return fn(*args, **kwargs)
+    module = _code_module(fn)
+    if not enabled() or _observed() or module is None \
+            or _closure(module)[1] >= _PROCESS_START_NS:
+        # The last case: its code changed after this process started, so the process may
+        # run the old version while the files hash to the new one.
+        return _call(fn, args, kwargs)
     data = _data_digest()
     if _data_moved(data):
-        return fn(*args, **kwargs)
+        return _call(fn, args, kwargs)
     from filelock import FileLock
 
     base = base_key(fn, args, kwargs, data=data)
@@ -710,10 +756,10 @@ def cached(fn: Callable[..., T], *args: Any, **kwargs: Any) -> T:
         lock = FileLock(str(lock_path))
         lock.acquire()
     except OSError:
-        return fn(*args, **kwargs)
+        return _call(fn, args, kwargs)
     try:
         if _data_moved(_data_digest()):   # changed while this call waited for the lock
-            return fn(*args, **kwargs)
+            return _call(fn, args, kwargs)
         inputs = _read_index(base)
         path, _ = _paths(full_key(base, inputs))
         hit, value = _try_load(path)
@@ -740,7 +786,7 @@ def _build_and_store(base: str, inputs: dict, fn: Callable[..., T], args: tuple,
     _recording.paths = set()
     started_ns = time.time_ns() - _CLOCK_SLACK_NS
     try:
-        value = fn(*args, **kwargs)
+        value = _call(fn, args, kwargs)
         opened = _recording.paths
     finally:
         _recording.paths = outer
