@@ -1036,8 +1036,8 @@ TEXT_APPARATUS = {
     # appendix (the Latin of the passages Chapter XLIX quotes, rule E), the index
     # and the transcriber's notes.
     # Hopkins: Bridges's title page, dedication, sonnet to Hopkins and the transcriber's
-    # notes; the Early Poems and No. 52, "Summa", written before his reception (rule A, R1
-    # addendum); No. 67, which the edition gives in facsimile and the transcription leaves
+    # notes; the Early Poems and No. 52, "Summa", written, or not shown to be written after,
+    # his reception (rule A, R1 addendum); No. 67, which the edition gives in facsimile and the transcription leaves
     # out but for its first line; and Bridges's preface to his notes and his notes.
     "pg22403.txt": ((None, "AUTHOR'S PREFACE"), ("EARLY POEMS", "POEMS 1876-1889"),
                     ("52 Summa", "53"), ("67 On a piece of music", "68"),
@@ -2122,14 +2122,15 @@ def _balmes_chapters(root):
 
 # Poems of Gerard Manley Hopkins, now first published, edited with notes by Robert Bridges
 # (Humphrey Milford, 1918; Project Gutenberg eBook 22403): Hopkins's preface on his prosody,
-# the Poems of 1876-1889 (Nos. 4 to 51) and the Unfinished Poems and Fragments (53 to 72),
+# the Poems of 1876-1889 (Nos. 4 to 51) and the Unfinished Poems and Fragments (53 to 72;
+# the edition's 73 and 74, two hymns from his papers, are not in the transcription),
 # each poem a chapter labelled by Bridges's number and its title, or its first line
 # ("41. No worst, there is none"). A section's heading leads its first poem; a poem's
 # number and title lead it, level 1, and its subtitle, a part ("PART THE FIRST") or an
 # act is level 2. The poems are read as verse, a line a line (`verse` names the heading
 # they start after). Left out (`TEXT_APPARATUS`): Bridges's dedication, sonnet and notes;
-# the Early Poems and "Summa", written before Hopkins was received into the Church on 21
-# October 1866 (rule A); No. 67, given in facsimile; the transcriber's page numbers
+# the Early Poems and "Summa", written, or not shown to be written after, Hopkins's
+# reception into the Church on 21 October 1866 (rule A); No. 67, given in facsimile; the transcriber's page numbers
 # "(1)" to "(7)" in the preface and Bridges's two notes there ("* (*That is, the MS. …)"),
 # by `NoteStyle.marks`, which spares Hopkins's own "(1) it is the rhythm …".
 _HOPKINS_POEM = re.compile(r"^(\d+)(?: (.+))?$")

@@ -1806,6 +1806,8 @@ def test_hopkins_is_his_preface_and_the_poems_from_1876():
     for gone in ("two years gone, 5", "he has flung 35", "And nursing element; 10"):
         assert gone not in text, gone
     assert "morning of\nDec. 7th. 1875" in text
+    # A line opening on dots stays a line (The Woodlark).
+    assert "Is known to men more than me\n… when the cry within" in text
     # A speech of St. Winefred's Well is no heading.
     marked = [p.content[m["at"]:m["end"]] for p in doc.passages
               for m in p.metadata.get("headings") or []]

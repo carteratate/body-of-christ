@@ -576,6 +576,8 @@ When Carter answers an entry, the implementer adds a line under it, `Answered <Y
 
 - **5.6b** [Phase 5, before the Hopkins PR's publish]. Found by that PR (6 Dec 2026). Rule E's check flags one run: the title Hopkins gave his sonnet No. 50, the Vulgate's Jeremiah 12:1 ("Justus quidem tu es, Domine, si disputem tecum …"), whose opening lines the sonnet translates ("Thou art indeed just, Lord, if I contend / With thee"). Approve it as printed, so it is listed in `checks/language_approved.json`? Recommended answer: approve; it is the poem's title, translated by the poem itself (decision 3.3). Until you answer, the release report fails on it.
 
+- **5.6b** [Phase 5, before the Hopkins PR's publish]. Found by that PR's review (6 Dec 2026). Bridges's edition has 74 poems; the Project Gutenberg transcription stops at No. 72, so No. 73, the hymn "Thee, God, I come from" (probably 1885), and No. 74, "To him who ever thought with love of me", are missing. Both are in the 1918 printing, which the Internet Archive has as a scan. Add them, from the scan (a download outside `_incoming`, and an OCR of two short pages), in a follow-up PR? Recommended answer: yes; both are short and Catholic in subject, and coverage is the aim.
+
 ---
 
 ## C. Things only Carter can supply
