@@ -1796,7 +1796,7 @@ RICKABY_CORRECTED = ("p. 43.", "p. 49,", "p. 79.", "p. 84,", "p. 85,", "p. 94,",
 def applied_corrigenda(file: str, texts: list[str]) -> set[int]:
     """The indices of `texts` (a Gutenberg text's paragraphs) that are Addenda et Corrigenda
     entries applied to the text (`RICKABY_CORRECTED`): left out, like the apparatus."""
-    if file != "pg8103.txt" or "ADDENDA ET CORRIGENDA" not in texts:
+    if file != "pg8103.txt":
         return set()
     start = texts.index("ADDENDA ET CORRIGENDA")
     end = texts.index("MORAL PHILOSOPHY.", start)

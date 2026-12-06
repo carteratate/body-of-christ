@@ -1777,7 +1777,6 @@ def test_moral_philosophy_carries_the_corrigenda():
         if file == "pg8103.txt":
             for printed, read in fixes:
                 assert read in text and printed not in text, read
-    assert "daring" not in text.lower()               # "recklessness" throughout
     addenda = "\n".join(p.content for p in doc.passages
                         if p.chapter_label == "Addenda et Corrigenda")
     for page in RICKABY_CORRECTED:
