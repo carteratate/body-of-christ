@@ -612,12 +612,14 @@ _LEADING_NUMBER = re.compile(r"^\s*(?:\d{1,4}\s*\.|\W*n?\s*Can\.\s*\d+\.?)\s*")
 # PIUS XII LAMENTING … TO THE VENERABLE BRETHREN, THE PATRIARCHS, …", papal coverage plan,
 # phase 2).
 _MASTHEAD = re.compile(r"^\s*(?:ENCYCLICAL|APOSTOLIC|LETTER)\b")
+# A word only a masthead sets in capitals ("FAUSTO APPETENTE DIE ENCYCLICAL OF POPE …").
+_MASTHEAD_WORD = re.compile(r"\b(?:ENCYCLICAL|APOSTOLIC|LETTER)\b")
 
 
 def _is_shouting(text: str) -> bool:
     """A short all-capitals block: a heading set as a paragraph; or a masthead."""
     letters = [c for c in text if c.isalpha()]
-    if _MASTHEAD.match(text) is None and len(text.strip()) > 60 \
+    if not _MASTHEAD_WORD.search(text) and len(text.strip()) > 60 \
             and re.search(r"[.!?][\"”’]*\s*$", text):
         return False        # a sentence set in capitals is text (Laetamur Magnopere)
     return ((len(text) < 200 or _MASTHEAD.match(text) is not None) and len(letters) >= 4

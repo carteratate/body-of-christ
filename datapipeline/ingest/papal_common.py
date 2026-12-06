@@ -114,7 +114,7 @@ _GREETING = re.compile(
 # An address names whom it is to ("To Our Venerable Brethren", "To all the Patriarchs"),
 # which "To examine into the nature …" (Mirae Caritatis §1) does not.
 _LONG_GREETING = re.compile(
-    r"^To\s+(?:[A-Z]|all\b|the\b)|(?:Greetings?|Blessing|Benediction)[.!:]?$")
+    r"^To\s+(?:[A-Z]|all\b|the\b|my\b)|(?:Greetings?|Blessing|Benediction)[.!:]?$")
 _SALUTATION = re.compile(r"(?:Greetings?|Blessing|Benediction)[.!:]?$")
 _PREFACE_MIN = 100
 _SENTENCE_END = re.compile(r"[.!?…;:,][\"”’)]*$")
@@ -124,7 +124,7 @@ _SENTENCE_STOP = re.compile(r"[.!?][\"”’]*$")
 _IMPLICIT_MIN = 200
 # Text under a heading shorter than this is an epigraph, whatever follows it.
 _EPIGRAPH_MAX = 200
-_DATING = re.compile(r"^(?:Given\b|Done\b|\[?Dated\b|From the Vatican\b|From Rome\b)")
+_DATING = re.compile(r"^(?:Given\b|Done\b|\[?Dated\b|From the Vatican\b|From Rome\b|From Castel Gandolfo\b)")
 # What marks a dating line as a date, in a line short enough to be one.
 _DATED = re.compile(r"\b(?:1[0-9]{3}|20[0-9]{2})\b|[Pp]ontificate")
 _DATE_CARD_MAX = 300
@@ -434,14 +434,20 @@ def _past_dating(stream: list, i: int) -> int:
 
 def _notes_cut(stream: list) -> int:
     """The index in `stream` where the endnotes start, or its length. An `<hr>` counts
-    only once a numbered paragraph has passed: mastheads rule themselves off too."""
+    only once a numbered paragraph, or on an unnumbered page a paragraph of text, has
+    passed: mastheads rule themselves off too."""
     numbered = False
+    prose = False       # an unnumbered page's text has begun (its masthead rules come first)
+    unnumbered = not any(el.name != "hr" and _NUM.match(el.get_text(" ", strip=True))
+                         for el in stream)
     for i, el in enumerate(stream):
         if el.name == "hr":
-            if numbered:
+            if numbered or prose:
                 following = [x for x in stream[i + 1:i + 1 + _HR_REACH] if x.name != "hr"]
+                # On an unnumbered page only a first note says so: a short list after its
+                # rule may be a table of contents (Evangelii Gaudium).
                 if any(_NOTE_ONE.match(x.get_text(" ", strip=True)) for x in following) \
-                        or _short_list_after(stream[i + 1:]):
+                        or (numbered and _short_list_after(stream[i + 1:])):
                     return _past_dating(stream, i + 1)
             continue
         text = el.get_text(" ", strip=True)
@@ -450,6 +456,7 @@ def _notes_cut(stream: list) -> int:
             return i
         if _NUM.match(text):
             numbered = True
+        prose = prose or (unnumbered and len(text) > _IMPLICIT_MIN)
     return len(stream)
 
 
@@ -848,7 +855,9 @@ def _pre_tokens(items: list[_Item], first_number: int) -> tuple[list[Token], lis
         elif first_number == 2:
             # Prose with no greeting before it is the unprinted §1 too, however short, when
             # the page sets its address in the masthead (Deiparae Virginis Mariae).
-            opens = not any(t.kind == "preamble" for t in out)
+            opens = not any(t.kind == "preamble" and not (t.text.startswith("TO ")
+                                                          and is_shouting(t.text))
+                            for t in out)       # a masthead's address is no greeting
             if para or (len(text) > _IMPLICIT_MIN and not _LONG_GREETING.search(text)) \
                     or ((_saluted(out) or opens) and _is_prose(item)
                         and _SENTENCE_STOP.search(text) and not _GREETING.search(text)):
@@ -901,6 +910,10 @@ def _unnumbered_tokens(items: list[_Item], slug: str | None = None) -> list[Toke
             n += 1
             toks.append(Token("preamble", None, text, [item.segment]))
             continue
+        if not opened and _INTITULATION.search(text) and is_shouting(text):
+            # "JOHN PAUL II, BISHOP SERVANT OF THE SERVANTS OF GOD …" (Fidei Depositum)
+            toks.append(Token("preamble", None, text, [item.segment]))
+            continue
         if slug in _CLOSING_FROM and text.startswith(_CLOSING_FROM[slug]):
             toks.append(Token("section", None, "Conclusion", []))
         # A numbered norm that is a sentence ("I. 1. By divine law all the faithful are
@@ -914,7 +927,8 @@ def _unnumbered_tokens(items: list[_Item], slug: str | None = None) -> list[Toke
         part = slug in UNNUMBERED and _PART_HEADING.match(text)        # "3. RADIO"
         # A sentence set in capitals ("IT IS A CAUSE FOR GREAT JOY THAT …", Laetamur
         # Magnopere) is text, not a heading.
-        sentence = len(text) > 60 and _SENTENCE_STOP.search(text) is not None
+        sentence = len(text) > 60 and _SENTENCE_STOP.search(text) is not None \
+            and not re.search(r"\b(?:ENCYCLICAL|APOSTOLIC|LETTER)\b", text)
         if (is_shouting(text) and not sentence) or _ARTICLE.match(text) or part \
                 or (_ROMAN.match(text) and len(text) < _BOLD_HEADING_MAX and not norm):
             if headed:

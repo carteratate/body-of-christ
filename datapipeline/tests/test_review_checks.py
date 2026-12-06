@@ -94,6 +94,7 @@ def test_r12_note_caller(text):
     "the depths tremble. 4 Esdr. iii. 8. Thou art",          # a number before a book
     "the Cross (AAS [39] 1947, 552, 553). We",               # an AAS citation's volume
     'contained in n.11 for those who are "impeded."',        # a norm cited by number
+    "Drawing new maps of hope. 28 October 2025 marks the anniversary",  # a date
 ])
 def test_r12_skips_citations(text):
     assert "R12_note_caller" not in _rules(_doc(_p(text)))
