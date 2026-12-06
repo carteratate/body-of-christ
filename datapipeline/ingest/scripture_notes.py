@@ -81,8 +81,10 @@ _EDITION_BOOKS = {
 def _edition_reference(books: str) -> re.Pattern:
     book = rf"(?:(?:[1-4]|I{{1,3}})\s?)?(?:St\.\s)?(?:{books}|{_BOOKS})\.?"
     one = rf"(?:{book}\s{_CHAPTER_VERSES}|{_CHAPTER_VERSES}|ver\.\s{_VERSES}){_TAG}"
+    # These editions also join references with a full stop or ", and" ("Matt. xvii. 19,
+    # and xxi. 21", "Is. lx. 1. Comp. Luke xvi. 6").
     return re.compile(rf"^\[?{_LEAD}{book}\s{_CHAPTER_VERSES}{_TAG}"
-                      rf"(?:\s?(?:;|,|:|and)\s?{_LEAD}{one})*")
+                      rf"(?:\s?(?:;|,\s?and|,|:|and|\.)\s?{_LEAD}{one})*")
 
 
 _EDITION_REFERENCES = {k: _edition_reference(v) for k, v in _EDITION_BOOKS.items()}
