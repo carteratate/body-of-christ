@@ -58,5 +58,29 @@
   "find": "accordingto",
   "replace": "according to",
   "why": "p. 206 prints 'according to'; the transcription had 'accordingto' (OCR 'according to')"
+ },
+ {
+  "passage": "0050",
+  "find": "theredid",
+  "replace": "there did",
+  "why": "p. 222 prints 'there did'; the transcription had 'theredid' (OCR 'there Ephratah did')"
+ },
+ {
+  "passage": "0052",
+  "find": "hailed",
+  "replace": "halted",
+  "why": "p. 223 prints 'halted'; the transcription had 'hailed' (OCR 'halted')"
+ },
+ {
+  "passage": "0060",
+  "find": "Ave",
+  "replace": "we",
+  "why": "p. 230 prints 'we'; the transcription had 'Ave' (OCR 'we')"
+ },
+ {
+  "passage": "0061",
+  "find": "denned",
+  "replace": "defined",
+  "why": "p. 231 prints 'defined'; the transcription had 'denned' (OCR 'defined')"
  }
 ]

@@ -49,7 +49,7 @@ class Treatise:
     work: str        # the OCR work
     slug: str
     title: str
-    year: int
+    year: int | None     # Quasten's (Spanish ed., II pp. 136–138); That Christ is One undated
     genre: str = "treatise"
 
 
@@ -58,7 +58,7 @@ NESTORIUS = Treatise("lof-cyril-47-nestorius", "five-tomes-against-nestorius",
 SCHOLIA = Treatise("lof-cyril-47-scholia", "scholia-on-the-incarnation",
                    "Scholia on the Incarnation of the Only-Begotten", 431)
 CHRIST_IS_ONE = Treatise("lof-cyril-47-christ-is-one", "that-christ-is-one",
-                         "That Christ is One", 437)
+                         "That Christ is One", None)
 FRAGMENTS = Treatise("lof-cyril-47-fragments", "against-diodore-and-theodore",
                      "Fragments against Diodore of Tarsus, Theodore of Mopsuestia and the "
                      "Synousiasts", 438)
@@ -74,6 +74,7 @@ FRAGMENT_SOURCES = (
 
 _SECTION = re.compile(r"^§(\d+)\. ")
 _NUMBER = re.compile(r"^(\d+)\.$")
+_EDITORS = re.compile(r"^\[[^\[\]]*\]$")
 _SCHOLION = re.compile(r"^(\d+)\. (.+)$")
 _SPEAKER = re.compile(r"^(A|B)\s?\. ")
 # Theodore's words in the fragments: a paragraph opening with a quotation mark, or with
@@ -188,6 +189,8 @@ def sections(treatise: Treatise, data: dict | None = None) -> list[_Section]:
                 _, key, label = sources.pop(0)
                 out.append(_Section(key, label))
             section = out[-1]
+            if _EDITORS.match(para.text):     # the editors' bracketed line (p. 340)
+                continue
             if _NUMBER.match(para.text):
                 section.heads[para.text] = 2
                 section.add(para)
