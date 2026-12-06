@@ -2317,12 +2317,16 @@ _THOMPSON_SUBTITLES = frozenset({"Angels.", "The Proem", "SISTER SONGS An Offeri
 _ROMAN_LINE = re.compile(r"^\d+\.$")          # Sister Songs' "2." (a Roman one is in capitals)
 
 
-# Prose the books set among the poems, which the verse reading would keep line by line: the
-# note under New Poems' dedication, Heard on the Mountain's note on its metre, and Buona
-# Notte's headnote's letter (the headnote's own line is one line, already prose). Read as
-# paragraphs.
+# Prose the books set among the poems, which the verse reading would keep line by line,
+# the transcriber's wrap a line break: New Poems' notes (under its dedication, on Heard on
+# the Mountain's metre, on A May Burden's French original), its prose epigraphs (Wisdom
+# over Sight and Insight, St John over The Dread of Height, A Holocaust's) and The Heart's
+# subtitle, and Buona Notte's headnote's letter (the headnote's own line is one line,
+# already prose). Read as paragraphs.
 _THOMPSON_PROSE = ("Note.—This dedication", "(The metre of the second",
-                   '"Why do you talk of never enjoying')
+                   "NOTE. The first two stanzas", "‘Wisdom is easily seen",
+                   "If ye were blind, ye should have no sin", "‘No man ever attained supreme",
+                   "(To my Critic, who had objected", '"Why do you talk of never enjoying')
 
 
 def _thompson_chapters(file: str):
@@ -2356,7 +2360,7 @@ def _thompson_chapters(file: str):
                 label = poems[text]
                 if file == "pg1469.txt" and label == "Epilogue":
                     state["epilogues"] += 1          # Love in Dian's Lap's, then the Judgment's
-                    label = ("Epilogue: To the Poet’s Sitter" if state["epilogues"] == 1
+                    label = ("Epilogue to the Poet’s Sitter" if state["epilogues"] == 1
                              else "Epilogue to A Judgment in Heaven")
                 if label in ("Dedication", "Preface"):
                     state["book"] = None

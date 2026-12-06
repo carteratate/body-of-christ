@@ -1852,6 +1852,7 @@ def test_thompsons_books_are_his_poems_as_their_contents_name_them():
     # Prose among the poems reads as paragraphs, not the transcription's lines.
     assert "while the dear friend and great Poet to whom it was addressed" in _text(docs["New Poems"])
     assert "or do you expect I shall do so soon?" in _text(selected)
+    assert "from a French original—I have forgotten what." in _text(docs["New Poems"])
     text = _text(selected)
     # Correlated Greatness and A Counsel of Moderation are New Poems' (The Heart, Ultimum).
     for gone in ("BIOGRAPHICAL NOTE", "ASSUMPTA MARIA", "THE HOUND OF HEAVEN", "ENVOY",
