@@ -796,9 +796,12 @@ def _pre_tokens(items: list[_Item], first_number: int) -> tuple[list[Token], lis
                 out.append(Token("section", None, text, [item.segment]))
             shouted = True
         elif first_number == 2:
+            # Prose with no greeting before it is the unprinted §1 too, however short, when
+            # the page sets its address in the masthead (Deiparae Virginis Mariae).
+            opens = not any(t.kind == "preamble" for t in out)
             if para or (len(text) > _IMPLICIT_MIN and not _LONG_GREETING.search(text)) \
-                    or (_saluted(out) and _is_prose(item) and _SENTENCE_STOP.search(text)
-                        and not _GREETING.search(text)):
+                    or ((_saluted(out) or opens) and _is_prose(item)
+                        and _SENTENCE_STOP.search(text) and not _GREETING.search(text)):
                 para.append(item)
             elif not _short_line(text) or _GREETING.search(text):
                 out.append(Token("preamble", None, text, [item.segment]))

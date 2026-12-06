@@ -326,6 +326,7 @@ PREFACE_MIN = 100
 def _opens_with_prose(units: list[SourceUnit]) -> bool:
     """Whether unnumbered prose long enough to be a first paragraph precedes the numbers."""
     saluted = False
+    greeted = False     # a salutation or an address has been read
     for u in units:
         if u.region == "body" and u.unit_id:
             return False
@@ -334,10 +335,11 @@ def _opens_with_prose(units: list[SourceUnit]) -> bool:
         text = u.text.strip()
         if len(u.text) > IMPLICIT_FIRST_MIN and not _SALUTATION.search(text):
             return True
-        if saluted and len(text) >= PREFACE_MIN and _SENTENCE_STOP.search(text) \
-                and not _SALUTATION.search(text):
+        if (saluted or not greeted) and len(text) >= PREFACE_MIN \
+                and _SENTENCE_STOP.search(text) and not _SALUTATION.search(text):
             return True
         saluted = bool(_SALUTED.search(text))
+        greeted = greeted or bool(_SALUTATION.search(text))
     return False
 
 

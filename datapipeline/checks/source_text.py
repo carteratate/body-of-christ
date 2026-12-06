@@ -608,10 +608,16 @@ _CANON_NUMBER = re.compile(r"^\W*n?\s*Can\.\s*(\d+)")
 _LEADING_NUMBER = re.compile(r"^\s*(?:\d{1,4}\s*\.|\W*n?\s*Can\.\s*\d+\.?)\s*")
 
 
+# A papal page's masthead, which the parser drops however long it is ("ENCYCLICAL OF POPE
+# PIUS XII LAMENTING … TO THE VENERABLE BRETHREN, THE PATRIARCHS, …", papal coverage plan,
+# phase 2).
+_MASTHEAD = re.compile(r"^\s*(?:ENCYCLICAL|APOSTOLIC|LETTER)\b")
+
+
 def _is_shouting(text: str) -> bool:
-    """A short all-capitals block: a heading set as a paragraph."""
+    """A short all-capitals block: a heading set as a paragraph; or a masthead."""
     letters = [c for c in text if c.isalpha()]
-    return (len(text) < 200 and len(letters) >= 4
+    return ((len(text) < 200 or _MASTHEAD.match(text) is not None) and len(letters) >= 4
             and sum(c.isupper() for c in letters) / len(letters) >= 0.8)
 
 
