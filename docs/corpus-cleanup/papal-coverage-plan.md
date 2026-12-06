@@ -726,8 +726,9 @@ row copied from *Universi Dominici Gregis*':
   are unsearchable (`papal_law.HISTORY`).
 - Church law's coverage is 99.92% (every page at 97.98% or more; *Ad Tuendam Fidem* and *Traditionis
   Custodes* lose only their long titles). No published document changes.
-- Rule E flags six runs in six documents; they wait for Carter (NEEDS-CARTER, papal coverage plan,
-  phase 3), *Authenticum Charismatis*' canon 579, printed only in Latin, among them.
+- Rule E flags six runs in six documents, kept as printed (Carter, 5 December 2026; Decision log
+  "Foreign text in the popes' laws"): five quotations and titles, and *Authenticum Charismatis*'
+  canon 579, printed only in Latin, the law the letter enacts.
 
 ### Phase 4: printed English for texts vatican.va lacks
 
