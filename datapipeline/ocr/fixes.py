@@ -87,7 +87,7 @@ def frozen_form(workdir: WorkDir, gate: str | None = None, passages: list | None
         "title": config.title,
         "metadata": ocr_metadata(config.scan),
         "gate": gate,
-        "passages": [{"id": p.id, "pages": p.pages, "leaves": p.leaves, "text": p.text,
+        "passages": [{"id": p.id, "pages": list(p.pages), "leaves": list(p.leaves), "text": p.text,
                       **({"continues": True} if p.continues else {})}
                      for p in (passages if passages is not None else workdir.passages())],
     }
