@@ -70,6 +70,7 @@ def test_the_documents_under_the_collection_key():
                             "Life and Doctrine of Saint Catherine of Genoa",
                             "Lourdes",
                             "Maxims and Counsels of St. Francis de Sales",
+                            "Moral Philosophy: Ethics, Deontology and Natural Law",
                             "Paradoxes of Catholicism",
                             "Pensées",
                             "Revelations of Divine Love",
@@ -111,7 +112,8 @@ def test_the_documents_under_the_collection_key():
                             "Henry Suso", "Catherine of Genoa",
                             "John Tauler", "John of Ruusbroec",
                             "Richard Rolle", "Mechthild of Magdeburg", "Robert Hugh Benson",
-                            "Henry Edward Manning", "James Gibbons")
+                            "Henry Edward Manning", "James Gibbons",
+                            "Joseph Rickaby")
         # The source key is the file's path under sources/.
         assert "../" + d.metadata["source_key"] == d.metadata["source_file"]
     assert (_castle().year, _life().year) == (1577, 1565)
@@ -1987,3 +1989,30 @@ def test_a_book_fix_not_found_is_an_error():
     assert book_text(raw, fixes=(("Text.", "Read."),)).strip() == "Read."
     with pytest.raises(ValueError):
         book_text(raw, fixes=(("Missing.", "Read."),))
+
+
+# --------------------------------------------------------------------------- Rickaby
+
+
+def test_moral_philosophy_is_the_prefaces_and_three_parts():
+    doc = _built()["Moral Philosophy: Ethics, Deontology and Natural Law"]
+    labels = _labels(doc)
+    assert labels[:4] == ["Preface (1905)", "Preface to the Fourth Edition (1918)",
+                          "Addenda et Corrigenda",
+                          "Part I. Ethics · Chapter I. Of the Object-matter and Partition of "
+                          "Moral Philosophy"]
+    assert "Part III. Natural Law · Chapter I. Of Duties to God" in labels   # the file's "OF"
+    assert labels[-1] == "Part III. Natural Law · Appendix" and len(labels) == 22
+    assert (doc.year, doc.translation) == (1892, None)
+    text = _text(doc)
+    for gone in ("Illustration", "A-----", "Footnote", "INDEX"):
+        assert gone not in text, gone
+    # The formula under the diagram is set as a line of text.
+    assert "EV varies (UC. AE) / AU." in text
+    # The Appendix's closing note is marked, level 2.
+    appendix = [p for p in doc.passages if p.chapter_label.endswith("Appendix")]
+    assert ("NOTE ON ROUSSEAU.", 2) in [(p.content[m["at"]:m["end"]], m.get("level"))
+                                        for p in appendix for m in p.metadata.get("headings") or []]
+    # The notes the file prints on adjacent lines, and the one whose caller it lost, are all
+    # counted.
+    assert sum(p.metadata.get("editor_note_count", 0) for p in doc.passages) == 21

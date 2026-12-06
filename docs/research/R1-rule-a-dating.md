@@ -591,6 +591,12 @@ Webb translated from Gerberon's edition as Migne reprints it (PL 158; his introd
 
 **Rule A.** Gibbons was a Catholic all his life; he was Archbishop of Baltimore from 1877 and a cardinal from 1886. No Church act concerns the book. Leo XIII's letter *Testem Benevolentiae* (1899), addressed to him, concerns the opinions called "Americanism", not this work. Nothing applies.
 
+## Addendum (5.6b, 6 Dec 2026): Rickaby's Moral Philosophy (1892; the fourth edition, 1918)
+
+**Rule H.** The manual is Joseph Rickaby's own, a volume of the Stonyhurst Philosophical Series (first edition 1892; his prefaces of 1905 and 1918).
+
+**Rule A.** Rickaby (1845–1932), an English Jesuit, was a Catholic all his life; the book carries the Society's and the diocese's nihil obstat, imprimi potest and imprimatur, and no Church act concerns it. Nothing applies.
+
 ## Files
 
 - `datapipeline/registry/rule_a_R1.json`: 216 entries, as described above, and 16 more for Cyprian's correspondents since 3.1 (232).

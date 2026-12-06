@@ -574,6 +574,14 @@ When Carter answers an entry, the implementer adds a line under it, `Answered <Y
 
 - **5.6b** [Phase 5, before the Lourdes PR's publish]. Found by that PR (5 Dec 2026). Rule E's check flags 16 runs in 5 passages of Benson's *Lourdes*: the French acclamations and invocations of the procession of the Blessed Sacrament and the pilgrims, quoted in his English account of them ("Seigneur, guérissez nos malades!", "Mère du Sauveur, priez pour nous!", "Hosanna au Fils de David!", "Je suis guéri!"). His narrative says what is happening around each but does not translate them. Approve them as printed, or cut them? Recommended answer: approve them; they are the account's own record of the prayers, and cutting them would leave Benson describing a procession whose words are gone. Until you answer, the release report fails on them.
   Answered 2026-12-05: keep all 16 as printed (`checks/language_approved.json`).
+- **5.6b** [Phase 5, before the Rickaby PR's publish]. Found by that PR (6 Dec 2026). Rule E's check flags one run in Rickaby's *Moral Philosophy* (Part II, Chapter IX): a list of citations to Plato's dialogues ("Protag. 324 A, B; Gorgias, 525; Rep. 380 B, 615; Phaedo, 113 E; Laws, 854 D"), which the check reads as Italian. It is English. Approve it, or leave it failing? Recommended answer: approve it. Until you answer, the release report fails on it.
+  Answered 2026-12-06: approve it (`checks/language_approved.json`).
+
+- **5.6b** [Phase 5, before the Rickaby PR's publish]. Found by that PR's review (6 Dec 2026). Rickaby's *Moral Philosophy* (the fourth edition, 1918) prints *Addenda et Corrigenda* before Part I: additions by page (much of it his own prose) and corrections ("p. 43. For daring read recklessness", "p. 103 … substitute 'neither evening star nor morning star is so wonderful'"). The file's text does not carry the corrections. The PR keeps the list as a chapter of its own, so nothing of Rickaby's is lost. Should the corrections that can be placed also be applied to the text (`TEXT_FIXES`), as the author asked? Recommended answer: yes, in a follow-up, applying only those that name a word or sentence the text still holds; the additions stay in their chapter.
+  Answered 2026-12-06: yes, apply the corrections that can be placed, in a follow-up PR.
+
+- **5.6b** [Phase 5, before the Rickaby PR's publish]. Found when the *Addenda et Corrigenda* became a chapter (6 Dec 2026). Rule E's check flags one run in its entry for p. 31: St Thomas's Latin term "ea quae sunt ad finem" (the means), which Rickaby gives beside Aristotle's Greek, inside his English sentence. Approve it as printed, or leave it failing? Recommended answer: approve it; it is a term of art in an English sentence (decision 3.3). Until you answer, the release report fails on it.
+  Answered 2026-12-06: approve it (`checks/language_approved.json`; Decision log "Rickaby's ea quae sunt ad finem (5.6b)").
 
 ---
 

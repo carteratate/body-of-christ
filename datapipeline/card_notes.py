@@ -614,6 +614,7 @@ WRITTEN_IN_ENGLISH = frozenset({
     "ade0e50a-7039-52ba-a24f-d3a6f57f74c5",   # The Grounds of Faith
     "ddbc7996-a591-52de-b7b1-32db5561afc7",   # Lourdes
     "3ac889d8-ad8a-5483-af4b-4260c5af6e52",   # The Faith of Our Fathers
+    "eaff0614-6667-5bf8-86a5-0c188f2781a6",   # Moral Philosophy
 })
 
 

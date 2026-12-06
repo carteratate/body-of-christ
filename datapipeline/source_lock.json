@@ -7947,6 +7947,16 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/pg8103.txt",
+  "sha256": "04ea62ff3ee9090fdc408575fb0018dc70efded26e9c7490c04c127a24f2ba1d",
+  "bytes": 634246,
+  "url": "https://www.gutenberg.org/cache/epub/8103/pg8103.txt",
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-06",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/pg21859.txt",
   "sha256": "089560f1bea2f90461b510fced0e81cd6c0c4ebba083d7027f0d809e065e6d7e",
   "bytes": 871648,
