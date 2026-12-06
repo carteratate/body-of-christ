@@ -26,7 +26,8 @@ are hashed into the key:
 
 Code and loaded data are judged as the process holds them: the code digest is taken once
 per process (it runs the modules it imported), and once a data file changes under a
-running process, its calls build without the cache (it may hold the old registry).
+running process, its calls build without the cache for the rest of the process (it may
+hold the old registry), even if the file changes back.
 
 An entry is stored only if none of its inputs was written while the build ran (a source
 re-vendored from another worktree mid-build): its output might predate the write.
@@ -552,6 +553,21 @@ def call_identity(fn: Callable, args: tuple, kwargs: dict) -> dict:
 
 
 _loaded_data: dict[str, str] = {}   # datapipeline → the data digest this process first saw
+_data_moved_under: set[str] = set()  # datapipelines whose data changed under this process
+
+
+def _data_moved(data: str) -> bool:
+    """True once a data file has changed since this process first looked, for the rest
+    of the process: what it loaded (the registry, the broken-word table) may be either
+    version, so neither its output nor the cache's is known to match. It builds and
+    stores nothing, even if the files change back."""
+    where = str(DATAPIPELINE)
+    if where in _data_moved_under:
+        return True
+    if _loaded_data.setdefault(where, data) != data:
+        _data_moved_under.add(where)
+        return True
+    return False
 
 
 def base_key(fn: Callable, args: tuple = (), kwargs: dict | None = None,
@@ -649,10 +665,7 @@ def cached(fn: Callable[..., T], *args: Any, **kwargs: Any) -> T:
     if not enabled() or _observed():
         return fn(*args, **kwargs)
     data = _data_digest()
-    if _loaded_data.setdefault(str(DATAPIPELINE), data) != data:
-        # A data file changed since this process first looked: what it loaded (the
-        # registry, the broken-word table) may be the old version, so neither its
-        # output nor the cache's matches what it would build. Build, store nothing.
+    if _data_moved(data):
         return fn(*args, **kwargs)
     from filelock import FileLock
 
@@ -667,6 +680,8 @@ def cached(fn: Callable[..., T], *args: Any, **kwargs: Any) -> T:
     path.parent.mkdir(parents=True, exist_ok=True)
     # One lock per call, not per key: the key may grow by the inputs the build opens.
     with FileLock(str(lock)):
+        if _data_moved(_data_digest()):   # changed while this call waited for the lock
+            return fn(*args, **kwargs)
         inputs = _read_index(base)
         path, _ = _paths(full_key(base, inputs))
         hit, value = _try_load(path)
@@ -710,6 +725,7 @@ def reset_memos() -> None:
     _closure_memo.clear()
     _roots_memo.clear()
     _loaded_data.clear()
+    _data_moved_under.clear()
 
 
 def _prune() -> None:

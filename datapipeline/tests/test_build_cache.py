@@ -237,3 +237,29 @@ def test_a_data_file_changed_under_a_running_process_bypasses_the_cache(world):
     build_cache.cached(adapter.build_documents)
     assert adapter.CALLS == ["alpha", "alpha", "alpha"]
     assert len(list((build_cache.cache_dir() / "entries").glob("*.pickle"))) == 1
+
+
+def test_the_bypass_lasts_even_when_the_data_changes_back(world):
+    adapter = _adapter()
+    build_cache.cached(adapter.build_documents)
+    (world / "table.json").write_text('{"a": 1}')
+    build_cache.cached(adapter.build_documents)
+    (world / "table.json").write_text("{}")
+    build_cache.cached(adapter.build_documents)
+    assert adapter.CALLS == ["alpha", "alpha", "alpha"]
+
+
+def test_data_changed_while_waiting_for_the_lock_stores_nothing(world, monkeypatch):
+    adapter = _adapter()
+    import filelock
+
+    real = filelock.FileLock
+
+    class EditWhileWaiting(real):
+        def __enter__(self):
+            (world / "table.json").write_text('{"edited": true}')
+            return super().__enter__()
+
+    monkeypatch.setattr(filelock, "FileLock", EditWhileWaiting)
+    assert build_cache.cached(adapter.build_documents) == ["ALPHA TEXT"]
+    assert not list((build_cache.cache_dir() / "entries").glob("*.pickle"))
