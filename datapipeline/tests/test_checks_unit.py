@@ -303,6 +303,12 @@ def test_numbered_paragraphs_in_divisions_that_number_again():
                 _passage("x", "A Concilio Constantinopolitano I, §2", "c/2", "§2")])
     result = Q.numbered_paragraphs(doc, _units(1, 2))
     assert result.missing == [] and result.out_of_range == [] and result.duplicated == []
+    # A citation that lost its division is not saved by its label keeping it.
+    doc = _doc([_passage("x", "D, §1", "d/i-1", "I, §1"), _passage("x", "D, I, §2", "d/i-2", "I, §2"),
+                _passage("x", "D, II, §1", "d/ii-1", "II, §1"),
+                _passage("x", "D, II, §2", "d/ii-2", "II, §2")], **letter)
+    result = Q.numbered_paragraphs(doc, units)
+    assert result.missing == ["I, 1"] and result.out_of_range == ["1"]
     # Another document is never checked by division, whatever its labels say.
     doc = _doc([_passage("x", "D, §1", "d/1", "I, §1"), _passage("x", "D, §2", "d/2", "§2")],
                collection="papal-documents", metadata={"source_key": "papal-documents/other"})
