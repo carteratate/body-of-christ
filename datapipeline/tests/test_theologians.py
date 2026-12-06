@@ -68,6 +68,7 @@ def test_the_documents_under_the_collection_key():
                             "Lectures on the History of the Turks in Their Relation to Europe",
                             "Letters of Catherine Benincasa",
                             "Life and Doctrine of Saint Catherine of Genoa",
+                            "Lourdes",
                             "Maxims and Counsels of St. Francis de Sales",
                             "Paradoxes of Catholicism",
                             "Pensées",
@@ -1904,3 +1905,19 @@ def test_grounds_of_faith_is_the_four_lectures_with_their_text():
     # Manning's notes are counted; their Scripture references stay as footnotes.
     assert sum(p.metadata.get("editor_note_count", 0) for p in doc.passages) == 9
     assert sum(len(p.metadata.get("footnotes") or []) for p in doc.passages) == 7
+
+
+# --------------------------------------------------------------------------- Benson's Lourdes
+
+
+def test_lourdes_is_the_preface_and_nine_chapters():
+    doc = _built()["Lourdes"]
+    assert _labels(doc) == ["Preface", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"]
+    assert (doc.year, doc.translation) == (1914, None)
+    text = _text(doc)
+    for gone in ("Nihil Obstat", "LIST OF ILLUSTRATIONS", "Frontispiece", "Transcriber",
+                 "The epithet is deliberate"):
+        assert gone not in text, gone
+    assert "“Jésus, ayez pitié de nous!--ayez pitié de nous!”" in text or \
+        '"Jésus, ayez pitié de nous!--ayez pitié de nous!"' in text
+    assert sum(p.metadata.get("editor_note_count", 0) for p in doc.passages) == 7

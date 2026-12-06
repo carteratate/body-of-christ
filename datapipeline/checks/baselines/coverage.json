@@ -2268,6 +2268,11 @@
    "body_chars": 335050,
    "covered_chars": 335050,
    "pct": 100.0
+  },
+  "medieval/../theologians/pg18729.txt": {
+   "body_chars": 99479,
+   "covered_chars": 99388,
+   "pct": 99.91
   }
  },
  "documents": {
@@ -5707,6 +5712,13 @@
    "body_chars": 335050,
    "covered_chars": 335050,
    "pct": 100.0
+  },
+  "ddbc7996-a591-52de-b7b1-32db5561afc7": {
+   "collection": "medieval",
+   "source_file": "../theologians/pg18729.txt",
+   "body_chars": 99479,
+   "covered_chars": 99388,
+   "pct": 99.91
   }
  }
 }

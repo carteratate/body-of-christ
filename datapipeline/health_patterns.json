@@ -265,7 +265,8 @@
    "03cb2d4b-b43c-5837-b0de-5bc91cfd6a7f",
    "4d943ba9-5798-578f-9b01-76c7831c3997",
    "dbae1e36-3351-5963-abc4-1e448eafb63f",
-   "ade0e50a-7039-52ba-a24f-d3a6f57f74c5"
+   "ade0e50a-7039-52ba-a24f-d3a6f57f74c5",
+   "ddbc7996-a591-52de-b7b1-32db5561afc7"
   ],
   "authors": {
    "councils": [
@@ -739,6 +740,12 @@
     {
      "text": "ROBERT HUGH BENSON HARE STREET HOUSE, BUNTINGFORD EASTER, 1913",
      "reason": "the preface's signature, place and date"
+    }
+   ],
+   "ddbc7996-a591-52de-b7b1-32db5561afc7": [
+    {
+     "text": "Church of our Lady of Lourdes, New York, Lent, 1914",
+     "reason": "the preface's place and date, under its signature"
     }
    ]
   }

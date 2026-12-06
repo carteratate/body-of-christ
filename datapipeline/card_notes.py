@@ -612,6 +612,7 @@ WRITTEN_IN_ENGLISH = frozenset({
     "840e4eb1-2f80-57f1-ad88-c95870dbfbc7",   # The Dream of Gerontius
     "dbae1e36-3351-5963-abc4-1e448eafb63f",   # Paradoxes of Catholicism
     "ade0e50a-7039-52ba-a24f-d3a6f57f74c5",   # The Grounds of Faith
+    "ddbc7996-a591-52de-b7b1-32db5561afc7",   # Lourdes
 })
 
 

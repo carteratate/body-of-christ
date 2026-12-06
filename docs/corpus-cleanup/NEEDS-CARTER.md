@@ -572,6 +572,9 @@ When Carter answers an entry, the implementer adds a line under it, `Answered <Y
 - **Papal coverage plan, phase 1** [before its publish]. Found by the first sweep's build (4 Dec 2026). Rule E's check flags 8 runs of Latin or Italian in the vatican.va English of the new papal documents: Leo XIII's Latin that *Vehementer Nos* quotes after its English (two runs), "agnoscite quod agitis, imitamini quod tractatis" and "quae sunt ad Deum" (*Ad Catholici Sacerdotii*), "ut unum sint" (*Slavorum Apostoli*), "cum Petro et sub Petro" (*Desiderio Desideravi*), "singuli autem alter alterius membra" (*Firmissimam Constantiam*) and a line of Dante (*Non Abbiamo Bisogno*). Keep all 8 as printed, listed in `checks/language_approved.json`? Recommended answer: keep them; each stands beside its English or inside an English sentence of the Holy See's own text.
   Answered 2026-12-04: keep all 8 (Decision log "Quotations in the first papal sweep (papal coverage plan, phase 1)").
 
+- **5.6b** [Phase 5, before the Lourdes PR's publish]. Found by that PR (5 Dec 2026). Rule E's check flags 16 runs in 5 passages of Benson's *Lourdes*: the French acclamations and invocations of the procession of the Blessed Sacrament and the pilgrims, quoted in his English account of them ("Seigneur, guérissez nos malades!", "Mère du Sauveur, priez pour nous!", "Hosanna au Fils de David!", "Je suis guéri!"). His narrative says what is happening around each but does not translate them. Approve them as printed, or cut them? Recommended answer: approve them; they are the account's own record of the prayers, and cutting them would leave Benson describing a procession whose words are gone. Until you answer, the release report fails on them.
+  Answered 2026-12-05: keep all 16 as printed (`checks/language_approved.json`).
+
 ---
 
 ## C. Things only Carter can supply

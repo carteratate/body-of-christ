@@ -579,6 +579,12 @@ Webb translated from Gerberon's edition as Migne reprints it (PL 158; his introd
 
 **Rule A.** Manning was received into the Catholic Church on 6 April 1851, so the lectures fall in his Catholic years. He was Archbishop of Westminster from 1865 and a cardinal from 1875; no Church act concerns this work. His Anglican sermons (CCEL `manning_henry/sermons01` to `sermons04`, 1843 to 1850) are before his reception and are not built. Nothing applies.
 
+## Addendum (5.6b, 5 Dec 2026): Benson's Lourdes (1914)
+
+**Rule H.** The account is Robert Hugh Benson's own, of a visit to Lourdes in August 1908, written for the *Ave Maria* and reprinted as a book in 1914 with his preface (Lent 1914).
+
+**Rule A.** Benson was received into the Catholic Church in September 1903; the visit and the book fall in his Catholic years, and the book carries a nihil obstat and an imprimatur (Southwark, 15 May 1914). No Church act concerns it. Nothing applies.
+
 ## Files
 
 - `datapipeline/registry/rule_a_R1.json`: 216 entries, as described above, and 16 more for Cyprian's correspondents since 3.1 (232).
