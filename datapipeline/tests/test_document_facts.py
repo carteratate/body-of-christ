@@ -134,7 +134,8 @@ def test_papal_forms_are_1_3b_s():
         "papal-documents/unam-sanctam": "bull", "papal-documents/exsurge-domine": "bull",
         "papal-documents/sublimis-deus": "bull", "papal-documents/inter-cunctas": "bull",
         "papal-documents/incarnationis-mysterium": "bull",
-        "papal-documents/misericordiae-vultus": "bull"}
+        "papal-documents/misericordiae-vultus": "bull",
+        "papal-documents/spes-non-confundit": "bull"}     # papal coverage plan, phase 2b
 
 
 def test_issuers():

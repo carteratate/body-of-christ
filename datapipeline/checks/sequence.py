@@ -15,7 +15,7 @@ from checks.coverage import split_sentences
 from checks.source_text import PAPAL_COLLECTIONS, SourceUnit, withheld_canons
 from identity import unit_anchor
 from ingest.bible import moves_by_code
-from ingest.papal_common import UNNUMBERED
+from ingest.papal_common import _PARTED, UNNUMBERED
 from ingest.pieces import unit_reference
 from model import Document
 
@@ -295,6 +295,8 @@ def source_section_numbers(units: list[SourceUnit]) -> list[int]:
 
 
 _SECTION_REF = re.compile(r"§(\d+)\s*$")
+_PART_REF = re.compile(r"^([IVXL]{1,7}), §\d+$")
+_DIVISION_HEADING = re.compile(r"^([IVXL]{1,7})\.\s+[A-Z]")
 # 1.3a's number fixes: numbers a source misprints, which it never prints as such, and
 # (papal coverage plan, phase 2) one it lost (Ad Extremas §10).
 MISPRINTED_NUMBERS = {"aeterni-patris": {21}, "humanae-vitae": {14}, "libertas": {28},
@@ -326,6 +328,7 @@ PREFACE_MIN = 100
 def _opens_with_prose(units: list[SourceUnit]) -> bool:
     """Whether unnumbered prose long enough to be a first paragraph precedes the numbers."""
     saluted = False
+    greeted = False     # a salutation or an address has been read
     for u in units:
         if u.region == "body" and u.unit_id:
             return False
@@ -334,10 +337,11 @@ def _opens_with_prose(units: list[SourceUnit]) -> bool:
         text = u.text.strip()
         if len(u.text) > IMPLICIT_FIRST_MIN and not _SALUTATION.search(text):
             return True
-        if saluted and len(text) >= PREFACE_MIN and _SENTENCE_STOP.search(text) \
-                and not _SALUTATION.search(text):
+        if (saluted or not greeted) and len(text) >= PREFACE_MIN \
+                and _SENTENCE_STOP.search(text) and not _SALUTATION.search(text):
             return True
         saluted = bool(_SALUTED.search(text))
+        greeted = greeted or bool(_SALUTATION.search(text))
     return False
 
 
@@ -383,15 +387,50 @@ def numbered_paragraphs(document: Document, units: list[SourceUnit]) -> Sequence
         if source[:1] == [2] and _opens_with_prose(units):
             recovered.add(1)
         source = sorted(set(source) | recovered)
-    built: dict[int, set[str]] = defaultdict(set)
+    # A division that numbers from 1 again cites "II, §3" (`papal_common._PARTED`): a
+    # number repeats across divisions, not within one.
+    divided = slug in _PARTED
+    built: dict[tuple[str, int], set[str]] = defaultdict(set)
     for p in document.passages:
-        m = _SECTION_REF.search(unit_reference(p.reference))
+        ref = unit_reference(p.reference)
+        m = _SECTION_REF.search(ref)
         if m:
-            built[int(m[1])].add(_anchor_base(p.anchor))
+            part = _PART_REF.match(p.unit_label or "") if divided else None   # its label
+            built[(part[1] if part else "", int(m[1]))].add(_anchor_base(p.anchor))
+    if divided:     # the document, not its build or a label
+        return _divided_paragraphs(built, units)
+    numbers = sorted({n for _, n in built})
     return SequenceResult(
-        missing=[str(n) for n in source if n not in built],
-        duplicated=[str(n) for n in sorted(built) if len(built[n]) > 1],
-        out_of_range=[str(n) for n in sorted(built) if n > top or n not in in_source])
+        missing=[str(n) for n in source if n not in numbers],
+        duplicated=[f"{part}, {n}" if part else str(n)
+                    for part, n in sorted(built, key=lambda k: (k[1], k[0]))
+                    if len(built[(part, n)]) > 1],
+        out_of_range=[str(n) for n in numbers if n > top or n not in in_source])
+
+
+def _divided_paragraphs(built: dict[tuple[str, int], set[str]],
+                        units: list[SourceUnit]) -> SequenceResult:
+    """A document whose divisions each number from 1 (`papal_common._PARTED`): the source's
+    (division, number) pairs, read from its "II. EXPECTATIONS …" headings, against the
+    built "II, §3" references."""
+    source: list[tuple[str, int]] = []
+    part = ""
+    for u in units:
+        m = _DIVISION_HEADING.match(u.text.strip())
+        if m and not u.unit_id:
+            part = m[1]
+        elif u.region == "body" and u.unit_id and u.unit_id.isdigit():
+            source.append((part, int(u.unit_id)))
+
+    def label(key: tuple[str, int]) -> str:
+        return f"{key[0]}, {key[1]}" if key[0] else str(key[1])
+
+    return SequenceResult(
+        missing=[label(k) for k in source if k not in built],
+        duplicated=[label(k) for k in sorted(built, key=lambda k: (k[1], k[0]))
+                    if len(built[k]) > 1],
+        out_of_range=[label(k) for k in sorted(built, key=lambda k: (k[1], k[0]))
+                      if k not in source])
 
 
 # --------------------------------------------------------------------------- ThML

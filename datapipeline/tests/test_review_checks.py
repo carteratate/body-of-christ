@@ -94,6 +94,7 @@ def test_r12_note_caller(text):
     "the depths tremble. 4 Esdr. iii. 8. Thou art",          # a number before a book
     "the Cross (AAS [39] 1947, 552, 553). We",               # an AAS citation's volume
     'contained in n.11 for those who are "impeded."',        # a norm cited by number
+    "Drawing new maps of hope. 28 October 2025 marks the anniversary",  # a date
 ])
 def test_r12_skips_citations(text):
     assert "R12_note_caller" not in _rules(_doc(_p(text)))
@@ -698,3 +699,11 @@ def test_r9_allows_a_salutation_after_an_address():
     heading = text.replace("Venerable Brethren, Health and The Apostolic Benediction",
                            "The Duties of Bishops")
     assert "R9_trailing_heading" in _rules(_doc(_p(heading), _p(anchor="b")))
+
+
+def test_r9_allows_a_preamble_ending_in_its_address():
+    # Spes Non Confundit's intitulation, then its address and blessing in capitals.
+    text = ("FRANCIS BISHOP OF ROME SERVANT OF THE SERVANTS OF GOD\n\n"
+            "TO ALL WHO READ THIS LETTER MAY HOPE FILL YOUR HEARTS")
+    assert "R9_trailing_heading" not in _rules(_doc(_p(text, anchor="x/preamble"), _p(anchor="b")))
+    assert "R9_trailing_heading" in _rules(_doc(_p(text, anchor="x/1"), _p(anchor="b")))

@@ -271,10 +271,13 @@ def test_list_bodies_are_kept(built):
 @vendored
 def test_no_passage_is_a_wall_of_citations(built):
     marker = re.compile(r"AAS|Ibid\.|op\. cit\.|Cf\.")
-    # The Syllabus cites its source after each short proposition.
+    # The Syllabus cites its source after each short proposition. A wall is several
+    # citations: one or two in a short passage are the text's own (Ad Sinarum Gentem's "(Cf.
+    # John 15. 6)").
     walls = [p.anchor for slug, d in built.items() if slug != "syllabus-of-errors"
              for p in d.passages
-             if len(marker.findall(p.content)) * 1000 / len(p.content) >= 4]
+             if len(marker.findall(p.content)) >= 3
+             and len(marker.findall(p.content)) * 1000 / len(p.content) >= 4]
     assert walls == []
 
 
@@ -330,10 +333,17 @@ def test_dating_after_the_prayers_joins_the_last_prayer(tmp_path):
 
 
 def test_long_opening_paragraph_may_begin_with_a_vocative(tmp_path):
-    doc = _build(f"<p>To Our Sons.</p><p>Beloved sons and venerable brothers, {LONG}</p><p>2. {LONG}</p>",
-                 tmp_path)
+    doc = _build(f"<p>To Our Beloved Sons and Brothers.</p><p>Beloved sons and venerable "
+                 f"brothers, {LONG}</p><p>2. {LONG}</p>", tmp_path)
     assert [p.unit_label for p in doc.passages] == [None, "§1", "§2"]
     assert doc.passages[1].content.startswith("Beloved sons")
+
+
+def test_a_short_address_opens_the_first_paragraph(tmp_path):
+    # Dilecti Amici's "Dear Friends,": too short to stand as a passage of its own.
+    doc = _build(f"<p>Dear Friends,</p><p>1. {LONG}</p><p>2. {LONG}</p>", tmp_path)
+    assert [p.unit_label for p in doc.passages] == ["§1", "§2"]
+    assert doc.passages[0].content.startswith("Dear Friends,\n\n")
 
 
 def test_preface_keeps_prose_ending_in_a_semicolon(tmp_path):
@@ -765,9 +775,8 @@ def test_a_heading_before_the_unprinted_first_paragraph_opens_its_section(built)
 
 
 def test_an_unnumbered_letters_address_in_capitals_is_its_preamble(tmp_path):
-    # Allorché fummo chiamati's "TO THE PEOPLES NOW AT WAR …", and the letter on Duns Scotus
-    # (phase 2b): masthead, then the address in capitals, then unnumbered text. The address
-    # takes no count, so the text keeps its anchors.
+    # The letter on Duns Scotus: masthead, then "TO OUR VENERABLE BROTHER … ON THE OCCASION
+    # OF …", then unnumbered text. The address takes no count, so the text keeps its anchors.
     doc = _build("<p>APOSTOLIC LETTER OF HIS HOLINESS BENEDICT XVI</p>"
                  "<p>TO OUR VENERABLE BROTHER CARDINAL JOACHIM MEISNER AND TO ALL THOSE AT THE "
                  "CONGRESS ON THE OCCASION OF THE SEVENTH CENTENARY</p>"
@@ -781,3 +790,29 @@ def test_a_capitals_line_naming_a_subject_is_the_masthead(tmp_path):
     doc = _build("<p>ENCYCLICAL LETTER</p><p>TO OUR VENERABLE BRETHREN THE PATRIARCHS ON MOTION "
                  f"PICTURES, RADIO AND TELEVISION</p><p>Rejoice, {LONG}</p><p>{LONG}</p>", tmp_path)
     assert doc.passages[0].anchor == "a-letter/1"
+
+
+def test_a_dated_closing_in_rome_and_the_popes_name_close_the_text(tmp_path):
+    # Totum Amoris Est: "Rome, Saint John Lateran, 28 December 2022", then "FRANCIS".
+    doc = _build(f"<p>APOSTOLIC LETTER</p><p>{LONG}</p><p>{LONG}</p>"
+                 "<p>Rome, Saint John Lateran, 28 December 2022</p><p>FRANCIS</p>", tmp_path)
+    assert doc.passages[-1].content.endswith("28 December 2022\n\nFRANCIS")
+
+
+def test_a_bulls_address_under_its_intitulation_is_its_preamble(tmp_path):
+    # Spes Non Confundit; and "My dear brothers in the Episcopate," (A Concilio
+    # Constantinopolitano I) is a greeting.
+    doc = _build("<p>BULL OF INDICTION</p><p>FRANCIS BISHOP OF ROME SERVANT OF THE SERVANTS "
+                 "OF GOD</p><p>TO ALL WHO READ THIS LETTER MAY HOPE FILL YOUR HEARTS</p>"
+                 f"<p>1. {LONG}</p><p>2. {LONG}</p>", tmp_path)
+    assert doc.passages[0].content.endswith("MAY HOPE FILL YOUR HEARTS")
+    doc = _build(f"<p>APOSTOLIC LETTER TO THE BISHOPS</p><p>My dear brothers in the "
+                 f"Episcopate,</p><p>1. {LONG}</p><p>2. {LONG}</p>", tmp_path)
+    assert doc.passages[0].content == "My dear brothers in the Episcopate,"
+
+
+def test_a_spaced_caller_is_dropped(tmp_path):
+    # Aeterna Dei Sapientia §5: "De Incarnatione Domini ( 6 ) against the Nestorians".
+    doc = _build(f"<p>1. {LONG} De Incarnatione Domini ( 6 ) against the Nestorians.</p>"
+                 f"<p>2. {LONG}</p>", tmp_path)
+    assert "Domini against the Nestorians" in doc.passages[0].content
