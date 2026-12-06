@@ -630,7 +630,7 @@ encyclicals to one country's bishops (Leo XIII wrote 78 that the corpus lacks), 
 anniversary letters, and Francis's and Leo XIV's apostolic letters on saints and councils.
 
 **Built: the first PR, Leo XIII to Pius XI (5 December 2026; build only, not published)** on
-`feat/papal-sweep-2`, after the closing texts' PR. 96 documents, 1,710 passages, registered by
+`feat/papal-sweep-2`, after the closing texts' PR. 96 documents, 1,714 passages, registered by
 `scripts/papal_coverage_registry.py` (`PHASE_2_ENCYCLICALS`, `PHASE_2_EXHORTATIONS`) as item
 `papal-coverage-2`, each from vatican.va's English on the LEV basis:
 
