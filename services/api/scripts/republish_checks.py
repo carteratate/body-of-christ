@@ -704,6 +704,13 @@ CONFESSIONS = "7f04ae49-2ffe-5cdf-acd9-2b7e8576b441"
 INCARNATION = "cf235300-e37d-5a7a-a421-f50efff38355"
 OCTAVIUS = "9e93f3ef-cd33-598f-9aac-f2a5886d3e21"
 ARCHELAUS = "0e326c02-a623-538c-898b-56623197c955"
+# Athanasius (NPNF2-04, #565): the documents his works quote to refute, kept as rejected
+# voice (Carter, 3 Dec 2026; R1 addendum "Athanasius").
+ATHANASIUS_DE_SYNODIS = "74d752e6-92eb-5fa0-a504-a84e227a79b2"
+ATHANASIUS_LETTERS = "ffd7d4c3-305f-5935-992b-b88a0d379435"
+ATHANASIUS_DISCOURSES = "1d846573-7a08-5aef-973b-cd4ad32849e4"
+ATHANASIUS_DEFENCE = "265ed2dc-0450-523a-a28c-ccbf94b5f951"
+HISTORIA_ACEPHALA = "e077d1e6-6805-52c1-b9ce-4977418c32d3"
 CYPRIAN_EPISTLES = "aaf1a0e4-9bf5-5e26-9eaf-8f4f38ff60fe"
 TO_HIS_WIFE = "3717ce05-ad42-5ec3-b3ce-ff3964908e05"
 APPAREL_OF_WOMEN = "e73bb326-8ba6-5334-b79e-3a15c9892581"
@@ -1507,8 +1514,8 @@ CHECKS: list[Check] = [
     # ---- 3.4 and 2.4d: rejected voices ------------------------------------------------
     SqlCheck(
         id="3.4.rejected-voice-ranges", items="3.4, 1.7",
-        proves="Exactly 3.4's passages, and the Summa's objections, carry the rejected "
-               "role.",
+        proves="Exactly 3.4's passages, the Summa's objections and the documents "
+               "Athanasius quotes to refute carry the rejected role.",
         sql=f"""
             SELECT c.document_id::text AS key, count(*) AS n
             FROM chunks c JOIN documents d ON d.id = c.document_id
@@ -1517,11 +1524,16 @@ CHECKS: list[Check] = [
         """,
         expect=CountsBy(
             {EXSURGE_DOMINE: 41, SYLLABUS: 80, CONSTANCE: 4, EPHESUS: 4, OCTAVIUS: 10,
-             ARCHELAUS: 11},
+             ARCHELAUS: 11, ATHANASIUS_DE_SYNODIS: 18, ATHANASIUS_LETTERS: 3,
+             ATHANASIUS_DISCOURSES: 1, ATHANASIUS_DEFENCE: 1, HISTORIA_ACEPHALA: 1},
             at_least={SUMMA: 10_000},
             names={EXSURGE_DOMINE: "Exsurge Domine", SYLLABUS: "Syllabus",
                    CONSTANCE: "Constance", EPHESUS: "Ephesus", OCTAVIUS: "Octavius",
-                   ARCHELAUS: "Acts of Archelaus", SUMMA: "Summa"},
+                   ARCHELAUS: "Acts of Archelaus", SUMMA: "Summa",
+                   ATHANASIUS_DE_SYNODIS: "De Synodis", ATHANASIUS_LETTERS: "Athanasius's Letters",
+                   ATHANASIUS_DISCOURSES: "Discourses against the Arians",
+                   ATHANASIUS_DEFENCE: "Defence against the Arians",
+                   HISTORIA_ACEPHALA: "Historia Acephala"},
         ),
     ),
     SearchCheck(
