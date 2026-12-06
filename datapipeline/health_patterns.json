@@ -260,7 +260,9 @@
    "840e4eb1-2f80-57f1-ad88-c95870dbfbc7",
    "7358e7bf-9c55-5f34-8eca-73fa7b65c095",
    "269594b9-b927-5d51-ae74-2d7e27f835c0",
-   "e781bd12-6c7a-534e-a786-63dded3af173"
+   "e781bd12-6c7a-534e-a786-63dded3af173",
+   "9490505e-f6e5-51b8-8062-cb1e146f326a",
+   "03cb2d4b-b43c-5837-b0de-5bc91cfd6a7f"
   ],
   "authors": {
    "councils": [
@@ -656,6 +658,32 @@
     {
      "text": "2. What then is the reward of so great a change? What is the recompense?",
      "reason": "a numbered section of the homily opening with a question, not a heading"
+    }
+   ],
+   "03cb2d4b-b43c-5837-b0de-5bc91cfd6a7f": [
+    {
+     "text": "DEO GRATIAS",
+     "reason": "the explicit closing the treatise (the scribe's or printer's), not a heading"
+    },
+    {
+     "text": "DEO GRATIS",
+     "reason": "the explicit closing the treatise (the scribe's or printer's), not a heading"
+    },
+    {
+     "text": "EXPLICIT",
+     "reason": "the explicit closing the treatise (the scribe's or printer's), not a heading"
+    },
+    {
+     "text": "FINIS",
+     "reason": "the explicit closing the treatise (the scribe's or printer's), not a heading"
+    },
+    {
+     "text": "FINIT EPISTOLA",
+     "reason": "the explicit closing the treatise (the scribe's or printer's), not a heading"
+    },
+    {
+     "text": "Finis. DEO GRATIAS",
+     "reason": "the explicit closing the treatise (the scribe's or printer's), not a heading"
     }
    ]
   }

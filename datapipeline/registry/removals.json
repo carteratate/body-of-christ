@@ -80475,6 +80475,25 @@
   "added_on": "2026-11-12"
  },
  {
+  "id": "rm-10647",
+  "scope": "class",
+  "collection": "medieval",
+  "document_id": "03cb2d4b-b43c-5837-b0de-5bc91cfd6a7f",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Edmund G. Gardner's notes (ThML <note>) in the six treatises built: glosses, variant readings and sources; only their count is kept, as editor_note_count, and their Scripture references as footnotes.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 276
+  },
+  "judgment": null,
+  "added_by": "5.6b",
+  "added_on": "2026-12-05"
+ },
+ {
   "id": "rm-10615",
   "scope": "class",
   "collection": "medieval",
@@ -81026,6 +81045,25 @@
   "judgment": null,
   "added_by": "5.6b",
   "added_on": "2026-11-23"
+ },
+ {
+  "id": "rm-10646",
+  "scope": "class",
+  "collection": "medieval",
+  "document_id": "9490505e-f6e5-51b8-8062-cb1e146f326a",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Frances Comper's notes (ThML <note>) in the texts built: glosses of archaic words and remarks, none a Scripture reference, among them her note that she left out a passage of Book I, ch. xii, which a passage note now says; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 11
+  },
+  "judgment": null,
+  "added_by": "5.6b",
+  "added_on": "2026-12-05"
  },
  {
   "id": "rm-10614",
