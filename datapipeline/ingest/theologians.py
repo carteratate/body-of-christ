@@ -1705,7 +1705,7 @@ def _gibbons_chapters(root):
 
 # Moral Philosophy: Ethics, Deontology and Natural Law (Stonyhurst Philosophical Series;
 # the fourth edition, 1918): Rickaby's prefaces of 1905 and 1918 and the three Parts, a
-# book each ("Part III. Natural Law · Chapter I. Of the Unity of Man"), Part III
+# book each ("Part II. Deontology · Chapter VIII. Of the Natural Law of Conscience"), Part III
 # numbering its chapters again from I. Left out (`TEXT_APPARATUS`): the title page and the
 # censors', the contents, the Addenda et Corrigenda and the index; Rickaby's notes (rule
 # G; their Scripture references kept as footnotes). A chapter's number and its title in
