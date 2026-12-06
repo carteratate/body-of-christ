@@ -437,6 +437,7 @@ _FILE_FIXES = {"manning-grounds.xml": (
     ("arch bishop", "archbishop"), ("sit ting", "sitting"), ("like wise", "likewise"),
     ("not withstanding", "notwithstanding"), ("one and change less", "one and changeless"),
     ("enthroned it self", "enthroned itself"), ("for him self", "for himself"),
+    ("reach up ward", "reach upward"), ("founded up on", "founded upon"),
     ("co -extensive", "co-extensive"), ("counter signed", "countersigned"),
     ("worship riot of", "worship not of"), ("Council of Aries", "Council of Arles"),
     ("chat See", "that See"), ("the Rom n,", "the Roman,"), ("when lie teamed", "when he learned"),
