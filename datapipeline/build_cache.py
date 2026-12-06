@@ -24,6 +24,10 @@ are hashed into the key:
   when a test activates another, a digest of that registry's contents;
 - the Python version and the cache format.
 
+Code and loaded data are judged as the process holds them: the code digest is taken once
+per process (it runs the modules it imported), and once a data file changes under a
+running process, its calls build without the cache (it may hold the old registry).
+
 An entry is stored only if none of its inputs was written while the build ran (a source
 re-vendored from another worktree mid-build): its output might predate the write.
 
@@ -376,10 +380,10 @@ def _changed_since(started_ns: int, roots: Iterable[str]) -> bool:
     (a directory's own times change when an entry is added or removed)."""
     def written(path: str) -> bool:
         try:
-            st = os.stat(path)
+            stats = (os.lstat(path), os.stat(path))   # a symlink retargeted, or its target
         except OSError:
             return True
-        return max(st.st_mtime_ns, st.st_ctime_ns) >= started_ns
+        return any(max(st.st_mtime_ns, st.st_ctime_ns) >= started_ns for st in stats)
 
     for root in roots:
         if not os.path.isdir(root):
@@ -547,7 +551,11 @@ def call_identity(fn: Callable, args: tuple, kwargs: dict) -> dict:
             "args": _canonical(list(args)), "kwargs": _canonical(dict(kwargs))}
 
 
-def base_key(fn: Callable, args: tuple = (), kwargs: dict | None = None) -> str:
+_loaded_data: dict[str, str] = {}   # datapipeline → the data digest this process first saw
+
+
+def base_key(fn: Callable, args: tuple = (), kwargs: dict | None = None,
+             data: str | None = None) -> str:
     """The key of the call, its code and the datapipeline data files; the sources and
     other files the build opens are added by `full_key`."""
     payload = {
@@ -555,7 +563,7 @@ def base_key(fn: Callable, args: tuple = (), kwargs: dict | None = None) -> str:
         "python": sys.version,
         "call": call_identity(fn, args, kwargs or {}),
         "code": _closure(fn.__module__),
-        "data": _data_digest(),
+        "data": data or _data_digest(),
         "registry": _registry_key(),
     }
     return hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()
@@ -640,9 +648,15 @@ def cached(fn: Callable[..., T], *args: Any, **kwargs: Any) -> T:
     """`fn(*args, **kwargs)`, from the cache when none of its inputs changed."""
     if not enabled() or _observed():
         return fn(*args, **kwargs)
+    data = _data_digest()
+    if _loaded_data.setdefault(str(DATAPIPELINE), data) != data:
+        # A data file changed since this process first looked: what it loaded (the
+        # registry, the broken-word table) may be the old version, so neither its
+        # output nor the cache's matches what it would build. Build, store nothing.
+        return fn(*args, **kwargs)
     from filelock import FileLock
 
-    base = base_key(fn, args, kwargs)
+    base = base_key(fn, args, kwargs, data=data)
     inputs = _read_index(base)
     path, _ = _paths(full_key(base, inputs))
     _, lock = _paths(base)
@@ -676,13 +690,15 @@ def cached(fn: Callable[..., T], *args: Any, **kwargs: Any) -> T:
         # An input written while the build ran (a source re-vendored from another
         # worktree) may or may not be in its output: store nothing rather than file that
         # output under the new digests.
+        # Hash first, then check: a write after the hash leaves the key describing what
+        # the build read; a write before it is caught by the check.
+        path, _ = _paths(full_key(base, seen))
         roots = [str(SOURCES / name) for name in seen["sources"]] + seen["files"] \
             + _path_args([list(args), kwargs]) + _data_files()
         if _changed_since(started_ns, roots):
             return value
         if seen != inputs:
             _atomic_write(_index_path(base), json.dumps(seen).encode())
-            path, _ = _paths(full_key(base, seen))
         _atomic_write(path, pickle.dumps(value, protocol=pickle.HIGHEST_PROTOCOL))
     _digests.flush()
     _prune()
@@ -693,6 +709,7 @@ def reset_memos() -> None:
     """Forget the digests computed in this process (tests that change files call it)."""
     _closure_memo.clear()
     _roots_memo.clear()
+    _loaded_data.clear()
 
 
 def _prune() -> None:

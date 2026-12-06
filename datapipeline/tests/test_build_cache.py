@@ -225,3 +225,15 @@ def test_a_source_written_during_the_build_is_not_stored(world, monkeypatch):
     assert build_cache.cached(build_while_revendoring) == ["ALPHA TEXT"]
     assert not list((build_cache.cache_dir() / "entries").glob("*.pickle"))
     assert build_cache.cached(adapter.build_documents) == ["ALPHA RE-VENDORED"]
+
+
+def test_a_data_file_changed_under_a_running_process_bypasses_the_cache(world):
+    """The process may hold the old data (the registry is loaded once): it builds, and
+    stores nothing under the new digest."""
+    adapter = _adapter()
+    build_cache.cached(adapter.build_documents)
+    (world / "table.json").write_text('{"a": 1}')
+    build_cache.cached(adapter.build_documents)
+    build_cache.cached(adapter.build_documents)
+    assert adapter.CALLS == ["alpha", "alpha", "alpha"]
+    assert len(list((build_cache.cache_dir() / "entries").glob("*.pickle"))) == 1
