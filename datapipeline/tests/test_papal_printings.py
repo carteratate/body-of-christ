@@ -303,7 +303,7 @@ def test_benzigers_leo_xiii_letters_build_whole_from_the_book():
     titles, subheads or notes, and names what the book leaves out."""
     import registry
 
-    docs ={d.metadata["source_key"].split("/", 1)[1]: d for d in papal_common.build_documents(
+    docs = {d.metadata["source_key"].split("/", 1)[1]: d for d in papal_common.build_documents(
         "papal-documents", os.path.join(_SOURCES, "papal-documents"))
         if d.metadata.get("source_file") == "greatencyclicall00cathuoft/"}
     ends = {
