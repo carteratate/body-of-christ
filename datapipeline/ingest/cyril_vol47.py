@@ -88,6 +88,7 @@ class _Para:
     page: str
     setting: str = ""
     italics: list[tuple[int, int]] = field(default_factory=list)  # (start, end) in text
+    source: str = ""    # the id of the checked passage it comes from
 
 
 @dataclass
@@ -98,9 +99,11 @@ class _Section:
     heads: dict[str, int] = field(default_factory=dict)
     rejected: set[str] = field(default_factory=set)
     pages: list[str] = field(default_factory=list)
+    sources: list[_Para] = field(default_factory=list)   # each paragraph's, in step
 
     def add(self, para: _Para, text: str | None = None) -> None:
         self.paragraphs.append(text if text is not None else para.text)
+        self.sources.append(para)
         if para.page not in self.pages:
             self.pages.append(para.page)
 
@@ -120,7 +123,7 @@ def read_paragraphs(data: dict) -> list[_Para]:
             mine = [(max(s, start) - start, min(e, start + len(body)) - start)
                     for s, e in spans if s < start + len(body) and e > start]
             out.append(_Para(body, p["pages"][0], settings[k] if k < len(settings) else "",
-                             [m for m in mine if m[1] > m[0]]))
+                             [m for m in mine if m[1] > m[0]], p.get("id", "")))
             k += 1
     return out
 
@@ -140,8 +143,13 @@ def _split_theodore(text: str) -> tuple[str, str | None]:
     return text[:close + 1].strip(), text[close + 1:].strip()
 
 
-def sections(treatise: Treatise, data: dict | None = None) -> list[_Section]:
-    paras = read_paragraphs(data if data is not None else read_text(treatise.work))
+def sections(treatise: Treatise, data: dict | None = None,
+             dropped: list[_Para] | None = None,
+             paras: list[_Para] | None = None) -> list[_Section]:
+    """The work's sections; `dropped`, where given, gets each paragraph the build leaves out."""
+    if paras is None:
+        paras = read_paragraphs(data if data is not None else read_text(treatise.work))
+    dropped = dropped if dropped is not None else []
     out: list[_Section] = []
     if treatise is NESTORIUS:
         tome = 0
@@ -149,6 +157,7 @@ def sections(treatise: Treatise, data: dict | None = None) -> list[_Section]:
             if para.setting == "quote small":      # a Tome's summary: a Tome opens
                 tome += 1
                 out.append(_Section(f"tome-{tome}", f"Tome {numeral(tome)}"))
+                dropped.append(para)
                 continue
             section = out[-1]
             m = _SECTION.match(para.text)
@@ -180,6 +189,7 @@ def sections(treatise: Treatise, data: dict | None = None) -> list[_Section]:
     elif treatise is CHRIST_IS_ONE:
         for para in paras:
             if para.setting == "quote":            # the summary at its head
+                dropped.append(para)
                 continue
             if not out or (len("\n\n".join(out[-1].paragraphs)) > MAX_SECTION_CHARS
                            and para.text.startswith("A.")):
@@ -195,6 +205,7 @@ def sections(treatise: Treatise, data: dict | None = None) -> list[_Section]:
                 out.append(_Section(key, label))
             section = out[-1]
             if _EDITORS.match(para.text):     # the editors' bracketed line (p. 340)
+                dropped.append(para)
                 continue
             if _NUMBER.match(para.text):
                 section.heads[para.text] = 2
@@ -216,6 +227,7 @@ def sections(treatise: Treatise, data: dict | None = None) -> list[_Section]:
             while before.paragraphs and before.paragraphs[-1] in before.heads:
                 text = before.paragraphs.pop()
                 after.paragraphs.insert(0, text)
+                after.sources.insert(0, before.sources.pop())
                 after.heads[text] = before.heads.pop(text)
         if [s.key for s in out] != [k for _, k, _ in FRAGMENT_SOURCES]:
             raise ValueError(f"{treatise.title}: sources read {[s.key for s in out]}")
@@ -292,6 +304,26 @@ def build_document(treatise: Treatise, data: dict | None = None) -> Document:
                   "url": f"https://archive.org/details/{SCAN}",
                   "genre": treatise.genre, "anchor_scheme": ANCHOR_SCHEME},
         passages=passages)
+
+
+def reader_view(data: dict, passage_id: str) -> list[tuple[str, str]]:
+    """A checked passage as the build sets it, for the check page (1.2f): each of its
+    paragraphs with its role (text, heading, rejected, or dropped)."""
+    treatise = next(t for t in TREATISES if t.work == data["work"])
+    dropped: list[_Para] = []
+    out: list[tuple[int, str, str]] = []
+    paras = read_paragraphs(data)
+    order = {id(p): k for k, p in enumerate(paras)}
+    for section in sections(treatise, data, dropped, paras):
+        rejected = [False] * len(section.paragraphs)
+        for lo, hi, r in _runs(section):
+            rejected[lo:hi] = [r] * (hi - lo)
+        for k, (para, text) in enumerate(zip(section.sources, section.paragraphs)):
+            if para.source == passage_id:
+                role = "heading" if text in section.heads else "rejected" if rejected[k] else "text"
+                out.append((order[id(para)], clean_text(text), role))
+    out += [(order[id(p)], clean_text(p.text), "dropped") for p in dropped if p.source == passage_id]
+    return [(text, role) for _, text, role in sorted(out, key=lambda e: e[0])]
 
 
 def build_documents() -> list[Document]:

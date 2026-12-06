@@ -94,5 +94,6 @@
   "minimum": 5,
   "maximum": 5,
   "unit": "work"
- }
+ },
+ "reader_view": "ingest.cyril_vol47:reader_view"
 }

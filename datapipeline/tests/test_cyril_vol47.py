@@ -40,3 +40,14 @@ def test_the_four_works_build_from_the_checked_texts():
             assert not problems(p.content, (p.metadata or {}).get("headings", []))
             assert p.content.count("“") == p.content.count("”"), p.anchor
             assert not re.search(r'"“|”"|“"|"”', p.content), p.anchor
+
+
+def test_the_check_page_sees_a_passage_as_the_build_sets_it():
+    from ocr.fixes import read_text
+    data = read_text(v.NESTORIUS.work)
+    views = {p["id"]: v.reader_view(data, p["id"]) for p in data["passages"]}
+    roles = [role for view in views.values() for _, role in view]
+    # The Tomes' summaries are left out, Nestorius's words set apart as rejected.
+    assert roles.count("dropped") == 5 and roles.count("rejected") == 45
+    assert all(views.values())
+    assert any("“" in text for view in views.values() for text, role in view if role == "text")
