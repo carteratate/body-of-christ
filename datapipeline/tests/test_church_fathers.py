@@ -1112,27 +1112,35 @@ def test_npnf113_builds_galatians_to_philemon():
 
 def test_npnf101_builds_augustines_letters():
     (letters,) = build_documents(os.path.join(_SRC, "npnf101.xml"))
-    # 169 letters printed, eleven only as the translator's summary (`_AUGUSTINE_LETTER_SUMMARIES`).
-    assert (letters.title, len(letters.works)) == ("Letters of Augustine", 158)
+    # 169 letters printed, eleven only as the translator's summary (`_AUGUSTINE_LETTER_SUMMARIES`),
+    # and the fragment to Classicianus annexed to Letter CCL, a work of its own.
+    assert (letters.title, len(letters.works)) == ("Letters of Augustine", 159)
     authors = {w.work_key: w.author for w in letters.works}
     assert authors["vii.1.I"] == "Augustine"
     assert authors["vii.1.XXXIX"] == "Jerome" and authors["vii.1.XXV"] == "Paulinus of Nola"
     assert authors["vii.1.CCI"] == "Honorius and Theodosius II"
+    assert authors["vii.1.CLXV"] == "Jerome"
+    fragment = [p for p in letters.passages if p.work_key == "vii.1.CCL/Classicianus"]
+    assert fragment and fragment[0].content.startswith("To restrain those who")
+    assert not fragment[-1].content.endswith("]")
     assert "vii.1.XII" not in authors and "LVI" not in authors and "vii.1.CCXXXVII" not in authors
     first = letters.passages[0]
     assert first.chapter_label == "Letter I · To Hermogenianus"
     # The number line and the dating go; Augustine's salutation stays.
     assert first.content.startswith("To Hermogenianus Augustin Sends Greeting.\n\n1. ")
     text = "\n".join(p.content for p in letters.passages)
-    for editor in ("Chap. ", "a.d. ", "(Enclosed in the Foregoing Letter.)", "Cætera desunt",
+    for editor in ("Chap. ", "(a.d. ", "(Enclosed in the Foregoing Letter.)", "Cætera desunt",
                    "A Letter of Instructions", "[From Jerome to Augustin.]",
-                   "We have no compunction", "[cut off, E.V.]", "English version]"):
+                   "We have no compunction", "[cut off, E.V.]", "English version]",
+                   "Addressed, Without Salutation", "on James II. 10.", "Anti-Donatist Writings",
+                   "Annexed to this letter"):
         assert editor not in text, editor
     # A chapter number inside Augustine's sentence goes, the sentence stays (Letter CXXX).
     assert "reciprocal love;\n\nbut in those by whom we are requited" in text
     # Readings his argument rests on stay; a supplied referent stays.
     assert "(translated by Aug., \u201cDraw near unto Him, and be enlightened\u201d)" in text
     assert "[holiness, LXX.]" in text and "they [the LXX.]" in text
+    assert "(i.e. April 15, a.d. 313)" in text
     # Spaces footnotes stood in for are back.
     assert "To Licentius from Augustin." in text and "Licentiusfrom" not in text
 

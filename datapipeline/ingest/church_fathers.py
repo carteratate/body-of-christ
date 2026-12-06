@@ -344,6 +344,7 @@ _LETTER_PARTS = {("npnf208.xml", "ix.cxcviii"): ("ix.cxcviii-p9", "Section 2"),
                  # form, with a paper on monasteries' privileges, which Barmby prints after
                  # it under a note (cut, rule G).
                  ("npnf212.xml", "iii.v.ii.xxii"): ("iii.v.ii.xxii-p6", "Second version")}
+_LETTER_PARTS[("npnf101.xml", "vii.1.CCL")] = ("vii.1.CCL-p14", "Fragment to Classicianus")
 # The headings inside such a part, by paragraph id: level. The paper the second version of
 # Register II, 41 appends opens "Of the privileges of Monasteries."
 _PART_HEADINGS = {"iii.v.ii.xxii-p8": 2}
@@ -360,7 +361,7 @@ _NPNF_SENDERS = {
         ("LXXII", "Jerome"), ("LXXV", "Jerome"), ("LXXXI", "Jerome"),
         ("CXVII", "Dioscorus"), ("CXXIII", "Jerome"), ("CXXXVI", "Marcellinus"),
         ("CLVIII", "Evodius of Uzalis"), ("CLXIII", "Evodius of Uzalis"),
-        ("CLXXII", "Jerome"), ("CXCV", "Jerome"),
+        ("CLXV", "Jerome"), ("CLXXII", "Jerome"), ("CXCV", "Jerome"),
         ("CCI", "Honorius and Theodosius II"), ("CCII", "Jerome"))},
     ("npnf208.xml", "ix.clxxxviii"): "Antipater",
     # NPNF1-09: Innocent I's two letters in the correspondence with Chrysostom.
@@ -410,6 +411,10 @@ _NPNF_KEPT_REFERENCES = {
     ("npnf101.xml", "vii.1.XCII-p10"): (
         ("[translated by Aug., \u201cDraw near unto Him, and be enlightened\u201d]",
          "(translated by Aug., \u201cDraw near unto Him, and be enlightened\u201d)"),),
+    # Letter LXXXVIII: the translator's gloss on the date of Anulinus's report, which the
+    # shared rule would cut for its "a.d."; it stays, in parentheses.
+    ("npnf101.xml", "vii.1.LXXXVIII-p14"): (("[i.e. April 15, a.d. 313]",
+                                             "(i.e. April 15, a.d. 313)"),),
     ("npnf113.xml", "iv.iii.vi-p14"): (("[comp. Philip. iv. 5.]", "(Philip. iv. 5.)"),),
     # The Septuagint's numbering beside four psalms Chrysostom quotes in its wording
     # (NPNF1-14, Hebrews XXI), bracketed by the editor; the brackets go.
@@ -440,7 +445,9 @@ _NPNF_EDITOR_SPANS = {
     # CXXX), and the English Version's rendering beside two verses he quotes.
     ("npnf101.xml", "vii.1.CXXX-p55"): ("Chap. VII.—",),
     ("npnf101.xml", "vii.1.CXXX-p51"): (" [contentment in English version]",),
-    ("npnf101.xml", "vii.1.XCIII-p37"): (" [cut off, E.V.]",)}
+    ("npnf101.xml", "vii.1.XCIII-p37"): (" [cut off, E.V.]",),
+    # The bracket the editor's line over the fragment annexed to Letter CCL opens.
+    ("npnf101.xml", "vii.1.CCL-p14"): ("]",)}
 _NPNF_NUMBER = re.compile(r"^(Chapter|Homily|Letter) ([IVXLC]+)\.$")
 _CANONICA = re.compile(r"^\(?Canonica \w+\.?\)?$")
 # NPNF2-07: Cyril's number lines ("Lecture IV.", "FIRST CATECHETICAL LECTURE"), Gregory's
@@ -1598,14 +1605,19 @@ _AUGUSTINE_LETTER_TITLES = frozenset(f"vii.1.{p}" for p in (
     "CLXVI-p3",         # "A Treatise on the Origin of the Human Soul, Addressed to Jerome."
     "CCXI-p3",          # "In This Letter Augustin Rebukes the Nuns…"
     "CCXIII-p3",        # "Record, Prepared by St. Augustin, of the Proceedings…"
-    "CXXIII-p3"))       # "[From Jerome to Augustin.]"
+    "CXXIII-p3",        # "[From Jerome to Augustin.]"
+    "LXVI-p3",          # "Addressed, Without Salutation, to Crispinus…"
+    "CLXVII-p3"))       # "From Augustin to Jerome on James II. 10."
 # The editor's notes inside a letter, by paragraph: what the letter answers or how it is
 # styled ("Jerome's answer to Letters XXVIII., XL., and LXXI."), its place ("(Enclosed in
 # the Foregoing Letter.)"), the summary over Letters LI and XXX, "(No salutation at the
 # beginning of the letter.)", his omission in Letter XXXVI, and "(Cætera desunt.)".
 _AUGUSTINE_LETTER_NOTES = frozenset(f"vii.1.{p}" for p in (
     "XXX-p3", "XXXV-p3", "XXXVI-p27", "XXXVI-p28", "XLVI-p3", "LI-p3", "LI-p4", "LIV-p2",
-    "LV-p2", "LXXV-p3", "LXXIX-p3", "LXXXII-p3", "CXI-p2", "CXVI-p2", "CLI-p24"))
+    "LV-p2", "LXXV-p3", "LXXIX-p3", "LXXXII-p3", "CXI-p2", "CXVI-p2", "CLI-p24",
+    # His pointer to Letter CLXXXV in the Anti-Donatist Writings, and his line over the
+    # fragment annexed to Letter CCL ("[Annexed to this letter is a fragment…").
+    "CLXXX-p19", "CCL-p13"))
 
 
 def _augustine_letter_head(filename, elem, parent_map=None) -> _Head:

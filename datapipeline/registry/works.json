@@ -8356,7 +8356,7 @@
     "work_key": "vii.1.CLXV",
     "ordinal": 124,
     "title": "Letter CLXV",
-    "author": "Augustine",
+    "author": "Jerome",
     "certainty": null,
     "attribution_note": null,
     "notes": null,
@@ -8769,8 +8769,21 @@
     "clavis_ref": null
    },
    {
-    "work_key": "vii.1.CCLIV",
+    "work_key": "vii.1.CCL/Classicianus",
     "ordinal": 156,
+    "title": "Letter CCL, Fragment to Classicianus",
+    "author": "Augustine",
+    "certainty": null,
+    "attribution_note": null,
+    "notes": null,
+    "date_display": null,
+    "year": null,
+    "genre": null,
+    "clavis_ref": null
+   },
+   {
+    "work_key": "vii.1.CCLIV",
+    "ordinal": 157,
     "title": "Letter CCLIV",
     "author": "Augustine",
     "certainty": null,
@@ -8783,7 +8796,7 @@
    },
    {
     "work_key": "vii.1.CCLXIII",
-    "ordinal": 157,
+    "ordinal": 158,
     "title": "Letter CCLXIII",
     "author": "Augustine",
     "certainty": null,
@@ -8796,7 +8809,7 @@
    },
    {
     "work_key": "vii.1.CCLXIX",
-    "ordinal": 158,
+    "ordinal": 159,
     "title": "Letter CCLXIX",
     "author": "Augustine",
     "certainty": null,

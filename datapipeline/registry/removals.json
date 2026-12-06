@@ -9089,7 +9089,7 @@
   "added_on": "2026-11-10"
  },
  {
-  "id": "rm-18169",
+  "id": "rm-18171",
   "scope": "class",
   "collection": "church-fathers",
   "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
@@ -9101,14 +9101,14 @@
   "church_act": null,
   "span": {
    "rule": "ingest.editorial.classify_lines (heading)",
-   "count": 346
+   "count": 348
   },
   "judgment": null,
   "added_by": "5.6a",
   "added_on": "2026-12-05"
  },
  {
-  "id": "rm-18178",
+  "id": "rm-18180",
   "scope": "class",
   "collection": "church-fathers",
   "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
@@ -9127,7 +9127,7 @@
   "added_on": "2026-12-05"
  },
  {
-  "id": "rm-18103",
+  "id": "rm-18102",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
@@ -9216,6 +9216,44 @@
   "span": {
    "sha1": "73418473e0117e4fbfc91e66a21c3b8657cd638e",
    "excerpt": "(a.d. 423.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18170",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.CCL/Classicianus",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "4ff447b8ef42ca51fa6fb287bed8d40f49be58f1",
+   "excerpt": "]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18169",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.CCL/from-p9",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "081945b0c58572b39634ae9af3c3525982335257",
+   "excerpt": "[Annexed to this letter is a fragment of a letter written at the same time to Classicianus; it is as follows:—"
   },
   "judgment": null,
   "added_by": "5.6a",
@@ -9450,7 +9488,7 @@
   "added_on": "2026-12-05"
  },
  {
-  "id": "rm-18104",
+  "id": "rm-18103",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
@@ -9469,7 +9507,7 @@
   "added_on": "2026-12-05"
  },
  {
-  "id": "rm-18105",
+  "id": "rm-18104",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
@@ -9488,7 +9526,7 @@
   "added_on": "2026-12-05"
  },
  {
-  "id": "rm-18106",
+  "id": "rm-18105",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
@@ -9507,7 +9545,7 @@
   "added_on": "2026-12-05"
  },
  {
-  "id": "rm-18173",
+  "id": "rm-18175",
   "scope": "passage",
   "collection": "church-fathers",
   "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
@@ -9523,7 +9561,7 @@
   "added_on": "2026-12-05"
  },
  {
-  "id": "rm-18175",
+  "id": "rm-18177",
   "scope": "passage",
   "collection": "church-fathers",
   "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
@@ -9539,7 +9577,7 @@
   "added_on": "2026-12-05"
  },
  {
-  "id": "rm-18174",
+  "id": "rm-18176",
   "scope": "passage",
   "collection": "church-fathers",
   "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
@@ -9555,7 +9593,7 @@
   "added_on": "2026-12-05"
  },
  {
-  "id": "rm-18107",
+  "id": "rm-18106",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
@@ -9574,7 +9612,7 @@
   "added_on": "2026-12-05"
  },
  {
-  "id": "rm-18134",
+  "id": "rm-18133",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
@@ -9593,7 +9631,7 @@
   "added_on": "2026-12-05"
  },
  {
-  "id": "rm-18135",
+  "id": "rm-18134",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
@@ -9612,7 +9650,7 @@
   "added_on": "2026-12-05"
  },
  {
-  "id": "rm-18136",
+  "id": "rm-18135",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
@@ -9631,7 +9669,7 @@
   "added_on": "2026-12-05"
  },
  {
-  "id": "rm-18138",
+  "id": "rm-18137",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
@@ -9650,7 +9688,7 @@
   "added_on": "2026-12-05"
  },
  {
-  "id": "rm-18137",
+  "id": "rm-18136",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
@@ -9669,7 +9707,7 @@
   "added_on": "2026-12-05"
  },
  {
-  "id": "rm-18139",
+  "id": "rm-18138",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
@@ -9688,7 +9726,7 @@
   "added_on": "2026-12-05"
  },
  {
-  "id": "rm-18140",
+  "id": "rm-18139",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
@@ -9707,7 +9745,7 @@
   "added_on": "2026-12-05"
  },
  {
-  "id": "rm-18144",
+  "id": "rm-18143",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
@@ -9726,7 +9764,7 @@
   "added_on": "2026-12-05"
  },
  {
-  "id": "rm-18141",
+  "id": "rm-18140",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
@@ -9745,7 +9783,7 @@
   "added_on": "2026-12-05"
  },
  {
-  "id": "rm-18142",
+  "id": "rm-18141",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
@@ -9764,7 +9802,7 @@
   "added_on": "2026-12-05"
  },
  {
-  "id": "rm-18143",
+  "id": "rm-18142",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
@@ -9783,7 +9821,7 @@
   "added_on": "2026-12-05"
  },
  {
-  "id": "rm-18145",
+  "id": "rm-18144",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
@@ -9802,7 +9840,7 @@
   "added_on": "2026-12-05"
  },
  {
-  "id": "rm-18146",
+  "id": "rm-18145",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
@@ -9821,7 +9859,7 @@
   "added_on": "2026-12-05"
  },
  {
-  "id": "rm-18147",
+  "id": "rm-18146",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
@@ -9834,6 +9872,25 @@
   "span": {
    "sha1": "9300291d62d15235506ff37acb0e2f528b4d2dcc",
    "excerpt": "(a.d. 416.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18147",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.CLXXX/from-p10",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "bc8defb95801aa8bfd9d7afd1a0935083b763406",
+   "excerpt": "[For translation of Letter CLXXXV. to Count Boniface, containing an exhaustive history of the Donatist schism, see Anti…"
   },
   "judgment": null,
   "added_by": "5.6a",
@@ -9935,7 +9992,7 @@
   "added_on": "2026-12-05"
  },
  {
-  "id": "rm-18108",
+  "id": "rm-18107",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
@@ -9954,7 +10011,7 @@
   "added_on": "2026-12-05"
  },
  {
-  "id": "rm-18129",
+  "id": "rm-18128",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
@@ -9973,7 +10030,7 @@
   "added_on": "2026-12-05"
  },
  {
-  "id": "rm-18130",
+  "id": "rm-18129",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
@@ -9992,7 +10049,7 @@
   "added_on": "2026-12-05"
  },
  {
-  "id": "rm-18131",
+  "id": "rm-18130",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
@@ -10011,7 +10068,7 @@
   "added_on": "2026-12-05"
  },
  {
-  "id": "rm-18132",
+  "id": "rm-18131",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
@@ -10030,7 +10087,7 @@
   "added_on": "2026-12-05"
  },
  {
-  "id": "rm-18133",
+  "id": "rm-18132",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
@@ -10049,7 +10106,7 @@
   "added_on": "2026-12-05"
  },
  {
-  "id": "rm-18109",
+  "id": "rm-18108",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
@@ -10068,7 +10125,7 @@
   "added_on": "2026-12-05"
  },
  {
-  "id": "rm-18110",
+  "id": "rm-18109",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
@@ -10087,7 +10144,7 @@
   "added_on": "2026-12-05"
  },
  {
-  "id": "rm-18111",
+  "id": "rm-18110",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
@@ -10106,7 +10163,7 @@
   "added_on": "2026-12-05"
  },
  {
-  "id": "rm-18112",
+  "id": "rm-18111",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
@@ -10125,7 +10182,7 @@
   "added_on": "2026-12-05"
  },
  {
-  "id": "rm-18113",
+  "id": "rm-18112",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
@@ -10144,7 +10201,7 @@
   "added_on": "2026-12-05"
  },
  {
-  "id": "rm-18114",
+  "id": "rm-18113",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
@@ -10163,7 +10220,7 @@
   "added_on": "2026-12-05"
  },
  {
-  "id": "rm-18115",
+  "id": "rm-18114",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
@@ -10182,7 +10239,7 @@
   "added_on": "2026-12-05"
  },
  {
-  "id": "rm-18116",
+  "id": "rm-18115",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
@@ -10201,7 +10258,7 @@
   "added_on": "2026-12-05"
  },
  {
-  "id": "rm-18117",
+  "id": "rm-18116",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
@@ -10220,7 +10277,7 @@
   "added_on": "2026-12-05"
  },
  {
-  "id": "rm-18118",
+  "id": "rm-18117",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
@@ -10239,7 +10296,7 @@
   "added_on": "2026-12-05"
  },
  {
-  "id": "rm-18119",
+  "id": "rm-18118",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
@@ -10258,7 +10315,7 @@
   "added_on": "2026-12-05"
  },
  {
-  "id": "rm-18120",
+  "id": "rm-18119",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
@@ -10277,7 +10334,7 @@
   "added_on": "2026-12-05"
  },
  {
-  "id": "rm-18121",
+  "id": "rm-18120",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
@@ -10296,7 +10353,7 @@
   "added_on": "2026-12-05"
  },
  {
-  "id": "rm-18122",
+  "id": "rm-18121",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
@@ -10315,7 +10372,7 @@
   "added_on": "2026-12-05"
  },
  {
-  "id": "rm-18123",
+  "id": "rm-18122",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
@@ -10334,7 +10391,7 @@
   "added_on": "2026-12-05"
  },
  {
-  "id": "rm-18128",
+  "id": "rm-18127",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
@@ -10353,7 +10410,7 @@
   "added_on": "2026-12-05"
  },
  {
-  "id": "rm-18124",
+  "id": "rm-18123",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
@@ -10372,7 +10429,7 @@
   "added_on": "2026-12-05"
  },
  {
-  "id": "rm-18176",
+  "id": "rm-18178",
   "scope": "passage",
   "collection": "church-fathers",
   "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
@@ -10388,7 +10445,7 @@
   "added_on": "2026-12-05"
  },
  {
-  "id": "rm-18177",
+  "id": "rm-18179",
   "scope": "passage",
   "collection": "church-fathers",
   "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
@@ -10404,7 +10461,7 @@
   "added_on": "2026-12-05"
  },
  {
-  "id": "rm-18125",
+  "id": "rm-18124",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
@@ -10423,7 +10480,7 @@
   "added_on": "2026-12-05"
  },
  {
-  "id": "rm-18126",
+  "id": "rm-18125",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
@@ -10442,7 +10499,7 @@
   "added_on": "2026-12-05"
  },
  {
-  "id": "rm-18127",
+  "id": "rm-18126",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
@@ -11259,7 +11316,7 @@
   "added_on": "2026-12-05"
  },
  {
-  "id": "rm-18092",
+  "id": "rm-18091",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
@@ -11348,25 +11405,6 @@
   "span": {
    "sha1": "4e7703cdef3152e8de8425eae4fca53611181fdc",
    "excerpt": "(a.d. 406.)"
-  },
-  "judgment": null,
-  "added_by": "5.6a",
-  "added_on": "2026-12-05"
- },
- {
-  "id": "rm-18091",
-  "scope": "span",
-  "collection": "church-fathers",
-  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
-  "anchor": "vii.1.LXXXVIII",
-  "passage_id": null,
-  "reason": "rule-g-editorial",
-  "detail": "A bracketed comment by the editor inside the text",
-  "tombstone": null,
-  "church_act": null,
-  "span": {
-   "sha1": "0a46cd75b31f324159f14c254b4a1f3bcf45fb46",
-   "excerpt": "[i.e. April 15, a.d. 313]"
   },
   "judgment": null,
   "added_by": "5.6a",
@@ -11468,7 +11506,7 @@
   "added_on": "2026-12-05"
  },
  {
-  "id": "rm-18093",
+  "id": "rm-18092",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
@@ -11487,7 +11525,7 @@
   "added_on": "2026-12-05"
  },
  {
-  "id": "rm-18172",
+  "id": "rm-18174",
   "scope": "passage",
   "collection": "church-fathers",
   "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
@@ -11503,7 +11541,7 @@
   "added_on": "2026-12-05"
  },
  {
-  "id": "rm-18094",
+  "id": "rm-18093",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
@@ -11522,7 +11560,7 @@
   "added_on": "2026-12-05"
  },
  {
-  "id": "rm-18095",
+  "id": "rm-18094",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
@@ -11541,7 +11579,7 @@
   "added_on": "2026-12-05"
  },
  {
-  "id": "rm-18096",
+  "id": "rm-18095",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
@@ -11560,7 +11598,7 @@
   "added_on": "2026-12-05"
  },
  {
-  "id": "rm-18097",
+  "id": "rm-18096",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
@@ -11579,7 +11617,7 @@
   "added_on": "2026-12-05"
  },
  {
-  "id": "rm-18102",
+  "id": "rm-18101",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
@@ -11598,7 +11636,7 @@
   "added_on": "2026-12-05"
  },
  {
-  "id": "rm-18098",
+  "id": "rm-18097",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
@@ -11617,7 +11655,7 @@
   "added_on": "2026-12-05"
  },
  {
-  "id": "rm-18099",
+  "id": "rm-18098",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
@@ -11636,7 +11674,7 @@
   "added_on": "2026-12-05"
  },
  {
-  "id": "rm-18100",
+  "id": "rm-18099",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
@@ -11655,7 +11693,7 @@
   "added_on": "2026-12-05"
  },
  {
-  "id": "rm-18101",
+  "id": "rm-18100",
   "scope": "span",
   "collection": "church-fathers",
   "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
@@ -11959,7 +11997,7 @@
   "added_on": "2026-12-05"
  },
  {
-  "id": "rm-18170",
+  "id": "rm-18172",
   "scope": "passage",
   "collection": "church-fathers",
   "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
@@ -11975,7 +12013,7 @@
   "added_on": "2026-12-05"
  },
  {
-  "id": "rm-18171",
+  "id": "rm-18173",
   "scope": "passage",
   "collection": "church-fathers",
   "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
