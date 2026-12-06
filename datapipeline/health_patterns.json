@@ -259,7 +259,8 @@
    "5c1570db-b85e-57de-8e9d-27ecf862994a",
    "840e4eb1-2f80-57f1-ad88-c95870dbfbc7",
    "7358e7bf-9c55-5f34-8eca-73fa7b65c095",
-   "269594b9-b927-5d51-ae74-2d7e27f835c0"
+   "269594b9-b927-5d51-ae74-2d7e27f835c0",
+   "b7080260-e46c-57c0-82eb-9d9bfd336f41"
   ],
   "authors": {
    "councils": [
@@ -655,6 +656,20 @@
     {
      "text": "2. What then is the reward of so great a change? What is the recompense?",
      "reason": "a numbered section of the homily opening with a question, not a heading"
+    }
+   ],
+   "b7080260-e46c-57c0-82eb-9d9bfd336f41": [
+    {
+     "text": "BEDE JARRETT, O. P.",
+     "reason": "the preface's signature"
+    },
+    {
+     "text": "THE RECTORY OF OUR LADY OF LOURDES,",
+     "reason": "the preface's place"
+    },
+    {
+     "text": "New York, February 11, 1918",
+     "reason": "the preface's date"
     }
    ]
   }

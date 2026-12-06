@@ -48437,6 +48437,48 @@
   "card_translator": ""
  },
  {
+  "work_id": "medieval/theologians-pg34855-txt",
+  "document_id": "b7080260-e46c-57c0-82eb-9d9bfd336f41",
+  "collection": "medieval",
+  "source_key": "theologians/pg34855.txt",
+  "title": "The Abiding Presence of the Holy Ghost in the Soul",
+  "author": "Bede Jarrett",
+  "frozen_on": "2026-12-06",
+  "status": "active",
+  "supersedes": [],
+  "rule_a": {
+   "applies": false,
+   "communion_start": null,
+   "communion_end": null,
+   "work_date": null,
+   "chronology_source": null,
+   "church_acts": [],
+   "decision": null,
+   "decision_basis": null
+  },
+  "attribution": {
+   "credited_as": null,
+   "certainty": null,
+   "clavis": null,
+   "basis": null,
+   "editorial_judgments": []
+  },
+  "works": [],
+  "genre": "other",
+  "form": null,
+  "issuer": null,
+  "issuer_label": null,
+  "year": 1918,
+  "date_display": null,
+  "translation": "",
+  "source_credit": "Sourced via Project Gutenberg",
+  "attribution_note": null,
+  "notes": null,
+  "superseded_by": null,
+  "superseded_note": null,
+  "card_translator": ""
+ },
+ {
   "work_id": "medieval/theologians-pg35110-txt",
   "document_id": "a510ccd1-2127-5472-830a-ed0d9263207f",
   "collection": "medieval",

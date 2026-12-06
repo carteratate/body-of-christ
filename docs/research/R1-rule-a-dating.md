@@ -545,6 +545,12 @@ Webb translated from Gerberon's edition as Migne reprints it (PL 158; his introd
 
 **Rule A.** Tauler was a Dominican, never censured; the Holy Office's decree of 5 Feb 1688 concerns an Italian novena citing him, not his work (see the hit above). Nothing applies to the sermons built. Eckhart, whose propositions John XXII condemned (In agro dominico, 1329), is not built.
 
+## Addendum (5.6b, 6 Dec 2026): Bede Jarrett's The Abiding Presence of the Holy Ghost in the Soul (1918)
+
+**Rule H.** The chapters and preface are Bede Jarrett's own (preface dated New York, 11 February 1918); the encyclical the book prints first is Leo XIII's and is not built from this file.
+
+**Rule A.** Jarrett (1881–1934), an English Dominican, was a Catholic all his life; the book carries the Order's nihil obstats and an imprimatur (New York, 21 March 1918), and no Church act concerns it. Nothing applies.
+
 ## Files
 
 - `datapipeline/registry/rule_a_R1.json`: 216 entries, as described above, and 16 more for Cyprian's correspondents since 3.1 (232).
