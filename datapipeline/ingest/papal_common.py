@@ -790,7 +790,8 @@ def _is_prose(item: _Item) -> bool:
 def _saluted(out: list[Token]) -> bool:
     """Whether the greeting has closed on its salutation ("… Health and Apostolic
     Benediction."): the prose after it is the text, however short (Pacem in Terris §1)."""
-    last = next((t for t in reversed(out) if t.kind != "section"), None)
+    last = next((t for t in reversed(out) if t.kind not in ("section", "opening-section")),
+                None)
     return last is not None and last.kind == "preamble" \
         and _SALUTATION.search(last.text) is not None
 
