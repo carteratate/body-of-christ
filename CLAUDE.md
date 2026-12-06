@@ -38,6 +38,9 @@ cd datapipeline && python3 publish.py stage --collection bible --release <name>
 # With the sources about 6 min on the Lenovo, against 22 serially. A serial run
 # (`python3 -m pytest tests`) is still fine and gives the same results.
 cd datapipeline && python3 -m pytest tests -n auto --dist loadscope
+# Collection builds from sources/ are cached across runs and worktrees in
+# ~/.cache/theocorpus-builds/ (`datapipeline/build_cache.py`, keyed on the sources, the
+# adapter's code and the data files). THEOCORPUS_NO_BUILD_CACHE=1 turns it off.
 
 # Docker (prod-like)
 docker build -t theocorpus-api services/api

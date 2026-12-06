@@ -12,6 +12,7 @@ from collections import Counter
 
 import pytest
 
+import build_cache
 import contents
 from checks import content, structure
 from config import settings
@@ -641,7 +642,7 @@ def test_recovered_file_holds_only_edition_text_with_its_page():
 
 @pytest.fixture(scope="module")
 def built():
-    return build_document(_SRC)
+    return build_cache.cached(build_document, _SRC)
 
 
 @pytest.mark.sources

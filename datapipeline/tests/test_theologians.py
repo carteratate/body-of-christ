@@ -17,6 +17,7 @@ import re
 
 import pytest
 
+import build_cache
 import headings
 from ingest import theologians as T
 
@@ -30,7 +31,7 @@ _docs = None
 def _built():
     global _docs
     if _docs is None:
-        _docs = {d.title: d for d in T.build_documents()}
+        _docs = {d.title: d for d in build_cache.cached(T.build_documents)}
     return _docs
 
 
