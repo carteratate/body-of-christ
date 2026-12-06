@@ -4,8 +4,6 @@
   "receivethe": "receive the"
  },
  "augustissimae-virginis-mariae": {
-  "Domin": "Do min",
-  "Ecclus": "Eccl us",
   "Weearnestly": "We earnestly",
   "everyside": "every side",
   "incessantlyfrom": "incessantly from",
@@ -24,8 +22,7 @@
   "heavensent": "heaven sent"
  },
  "caritate-christi-compulsi": {
-  "Iviii": "I viii",
-  "Ixvii": "I xvii"
+  "taketh": "take th"
  },
  "caritatis-studium": {
   "ApostolicSee": "Apostolic See",
@@ -113,6 +110,7 @@
   "muchof": "much of",
   "naturallyinclined": "naturally inclined",
   "needsmost": "needs most",
+  "noless": "no less",
   "notinferior": "not inferior",
   "ofChrist": "of Christ",
   "ofDivine": "of Divine",
@@ -138,6 +136,7 @@
   "shallrise": "shall rise",
   "shouldagain": "should again",
   "shouldbesides": "should besides",
+  "shouldco": "should co",
   "soconspicuously": "so conspicuously",
   "strivingfor": "striving for",
   "sustenanceof": "sustenance of",
@@ -194,6 +193,7 @@
   "constructingbuildings": "constructing buildings",
   "dealingis": "dealing is",
   "deemsholy": "deems holy",
+  "divinetruth": "divine truth",
   "eliminateslavery": "eliminate slavery",
   "foreignland": "foreign land",
   "fromthose": "from those",
@@ -271,33 +271,24 @@
   "thedesired": "the desired",
   "thegood": "the good"
  },
- "cum-multa": {
-  "intrusted": "in trusted"
- },
  "depuis-le-jour": {
-  "Catechismus": "Catechism us",
-  "Meaux": "Me aux",
   "Virtuein": "Virtue in",
   "acourageous": "a courageous",
   "andlive": "and live",
-  "fortiter": "for titer",
   "gracewill": "grace will",
   "intrusting": "in trusting",
-  "nobis": "no bis",
+  "meanwhilewith": "meanwhile with",
   "ofSeptember": "of September",
   "ofexemplary": "of exemplary",
-  "salus": "sal us",
   "theApostolic": "the Apostolic"
  },
  "dilectissima-nobis": {
-  "Infact": "In fact",
-  "Primas": "Prim as"
+  "Infact": "In fact"
  },
  "diuturni-temporis": {
   "ApostolicBenediction": "Apostolic Benediction",
   "BenedictXIII": "Benedict XIII",
   "Finallywe": "Finally we",
-  "Loreto": "Lore to",
   "Wehave": "We have",
   "againallowed": "again allowed",
   "aidedby": "aided by",
@@ -513,13 +504,11 @@
   "theypreserve": "they preserve",
   "todefeat": "to defeat"
  },
- "editae-saepe": {
-  "Synodus": "Synod us"
- },
  "etsi-cunctas": {
   "Ourpontificate": "Our pontificate",
   "andlasting": "and lasting",
   "considerationfor": "consideration for",
+  "embracewith": "embrace with",
   "falseinterpretation": "false interpretation",
   "guardingagainst": "guarding against",
   "hasalways": "has always",
@@ -534,8 +523,9 @@
   "tothe": "to the",
   "yougifts": "you gifts"
  },
- "fausto-appetente-die": {
-  "Dominicus": "Dominic us"
+ "exeunte-iam-anno": {
+  "raisest": "raise st",
+  "seest": "see st"
  },
  "fidentem-piumque-animum": {
   "Andconcerning": "And concerning",
@@ -565,10 +555,12 @@
   "greatcrowds": "great crowds",
   "havefrom": "have from",
   "imaginedwho": "imagined who",
+  "infaith": "in faith",
   "inprayer": "in prayer",
   "isOur": "is Our",
   "isgrowing": "is growing",
   "lastfor": "last for",
+  "manwith": "man with",
   "maternalindulgence": "maternal indulgence",
   "morepressingly": "more pressingly",
   "mostlovingly": "most lovingly",
@@ -578,6 +570,7 @@
   "ofsins": "of sins",
   "ofthe": "of the",
   "ourPredecessors": "our Predecessors",
+  "ourfaith": "our faith",
   "peaceand": "peace and",
   "powerfulpatroness": "powerful patroness",
   "proposeparticularly": "propose particularly",
@@ -600,21 +593,11 @@
   "whichfor": "which for",
   "whichis": "which is"
  },
- "fin-dal-principio": {
-  "Manus": "Man us",
-  "animo": "an imo",
-  "estis": "est is",
-  "gregis": "greg is",
-  "indocility": "in docility",
-  "misit": "mis it",
-  "mitto": "mit to"
- },
  "grande-munus": {
   "theCatholic": "the Catholic"
  },
  "gravissimas": {
   "Diligentlyfoster": "Diligently foster",
-  "Netto": "Net to",
   "OurPontificate": "Our Pontificate",
   "bemore": "be more",
   "benevolencewe": "benevolence we",
@@ -635,32 +618,22 @@
   "toexert": "to exert",
   "toyour": "to your"
  },
- "iamdudum": {
-  "incorrupted": "in corrupted"
- },
- "iampridem-january-6-1886": {
-  "Ignat": "I gnat"
- },
  "in-amplissimo": {
   "Lordupon": "Lord upon",
   "affectionfor": "affection for",
   "atoken": "a token",
   "factthat": "fact that",
   "itsreverence": "its reverence",
+  "ofNorth": "of North",
   "ofall": "of all",
   "theSupreme": "the Supreme",
   "towhom": "to whom",
   "weentertain": "we entertain",
   "whichgive": "which give"
  },
- "in-hac-tanta": {
-  "toties": "to ties"
- },
- "ingravescentibus-malis": {
-  "Leonis": "Leon is"
- },
  "iniquis-afflictisque": {
-  "fellowcitizens": "fellow citizens"
+  "fellowcitizens": "fellow citizens",
+  "longsuffering": "long suffering"
  },
  "insignes": {
   "andin": "and in",
@@ -670,8 +643,9 @@
   "tothe": "to the"
  },
  "iucunda-sane": {
-  "Augustin": "August in",
-  "heartnay": "heart nay"
+  "heartnay": "heart nay",
+  "humbleth": "humble th",
+  "longsuffering": "long suffering"
  },
  "laetitiae-sanctae": {
   "OurLord": "Our Lord",
@@ -683,7 +657,7 @@
   "andto": "and to"
  },
  "mens-nostra": {
-  "Nobis": "No bis"
+  "mayst": "may st"
  },
  "mirae-caritatis": {
   "Butneither": "But neither",
@@ -739,17 +713,8 @@
   "wholevirtue": "whole virtue",
   "withall": "with all"
  },
- "non-mediocri": {
-  "Henares": "He nares"
- },
- "officio-sanctissimo": {
-  "Mayence": "May ence",
-  "Nobis": "No bis",
-  "Novatus": "No vatus"
- },
  "pastoralis-vigilantiae": {
   "Congressof": "Congress of",
-  "Netto": "Net to",
   "andnurse": "and nurse",
   "andthe": "and the",
   "areassociated": "are associated",
@@ -787,9 +752,6 @@
   "willbe": "will be",
   "yourlabours": "your labours"
  },
- "paterna-caritas": {
-  "Adano": "Ada no"
- },
  "paternae": {
   "andApostolic": "and Apostolic"
  },
@@ -812,7 +774,7 @@
   "commongood": "common good",
   "eachone": "each one",
   "effectnationwide": "effect nationwide",
-  "everywhereto": "every whereto",
+  "everywhereto": "everywhere to",
   "findsolutions": "find solutions",
   "forand": "for and",
   "forwill": "for will",
@@ -832,6 +794,7 @@
   "thecongress": "the congress",
   "theirplans": "their plans",
   "thelaws": "the laws",
+  "thepath": "the path",
   "thepeople": "the people",
   "theseconsiderations": "these considerations",
   "togreater": "to greater",
@@ -841,9 +804,6 @@
   "youyourselves": "you yourselves"
  },
  "principi-apostolorum-petro": {
-  "Amidea": "Am idea",
-  "Martinus": "Martin us",
-  "Nilus": "Nil us",
   "feastday": "feast day",
   "feastdays": "feast days"
  },
@@ -865,6 +825,7 @@
   "thatthey": "that they",
   "thatyou": "that you",
   "thedeparture": "the departure",
+  "thefaith": "the faith",
   "tolet": "to let",
   "toprevent": "to prevent",
   "toyou": "to you",
@@ -930,9 +891,6 @@
   "theCatholic": "the Catholic",
   "youto": "you to"
  },
- "quarto-abeunte-saeculo": {
-  "abovementioned": "above mentioned"
- },
  "quod-anniversarius": {
   "confessiondevoutly": "confession devoutly",
   "customof": "custom of",
@@ -948,7 +906,6 @@
   "tortureswhich": "tortures which"
  },
  "quod-auctoritate": {
-  "amore": "a more",
   "andfor": "and for",
   "arein": "are in",
   "evenin": "even in",
@@ -958,6 +915,7 @@
  },
  "quod-multum": {
   "ApostolicBenediction": "Apostolic Benediction",
+  "Hungarywith": "Hungary with",
   "Weearnestly": "We earnestly",
   "alsopromises": "also promises",
   "beenconsecrated": "been consecrated",
@@ -978,15 +936,11 @@
   "OurPontificate": "Our Pontificate",
   "Ourapostolic": "Our apostolic"
  },
- "rerum-omnium-perturbationem": {
-  "flatteries": "flatt eries",
-  "inadaptable": "in adaptable"
- },
  "rite-expiatis": {
-  "Maior": "Mai or"
+  "nonCatholics": "non Catholics"
  },
- "sacra-propediem": {
-  "toties": "to ties"
+ "singulari-quadam": {
+  "nonCatholics": "non Catholics"
  },
  "spectata-fides": {
   "Christianwisdom": "Christian wisdom",
@@ -995,12 +949,14 @@
   "intrusting": "in trusting",
   "manyof": "many of",
   "notin": "not in",
+  "sakeboth": "sake both",
   "willgive": "will give"
  },
  "spesse-volte": {
   "Christiancharacter": "Christian character",
   "DearChildren": "Dear Children",
   "Indisplaying": "In displaying",
+  "Uswith": "Us with",
   "Weintend": "We intend",
   "affectionreceive": "affection receive",
   "againstthe": "against the",
@@ -1143,6 +1099,7 @@
   "aFrench": "a French",
   "amisfortune": "a misfortune",
   "farfrom": "far from",
+  "gainable": "gain able",
   "graciouslyhearkening": "graciously hearkening",
   "heavenlygraces": "heavenly graces",
   "intercessionof": "intercession of",
@@ -1156,11 +1113,8 @@
   "whichnature": "which nature",
   "yourzeal": "your zeal"
  },
- "supremi-apostolatus-officio": {
-  "Loreto": "Lore to"
- },
- "tribus-circiter": {
-  "Romanus": "Roman us"
+ "tametsi-futura-prospicientibus": {
+  "preserveth": "preserve th"
  },
  "une-fois-encore": {
   "petits": "pet its"
@@ -1200,6 +1154,7 @@
   "theCatholicism": "the Catholicism",
   "theLatin": "the Latin",
   "thedisciples": "the disciples",
+  "theearth": "the earth",
   "thehigh": "the high",
   "theoutstanding": "the outstanding",
   "thepractice": "the practice",

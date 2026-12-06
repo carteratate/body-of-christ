@@ -621,7 +621,13 @@ def test_the_vatican_documents_are_the_vendor_scripts():
     urls = {vendor_sources._slug(t): u for t, _, _, u in vendor_sources.ENCYCLICALS}
     assert all(urls[s].startswith("https://www.vatican.va/content/") for s in FROM_VATICAN)
     assert set(papal_common._NEW_TRANSLATION) <= set(FROM_VATICAN)
-    assert set(papal_common._LOST_SPACES) <= set(FROM_VATICAN)
+    # The lost-space table may list any page taken from vatican.va (the papal coverage
+    # plan's phase 2 pages lost theirs too), never another site's.
+    vatican = {vendor_sources._slug(t) for lst in (vendor_sources.ENCYCLICALS,
+                                                   vendor_sources.APOSTOLIC_EXHORTATIONS,
+                                                   vendor_sources.PAPAL_DOCUMENTS)
+               for t, _, _, u in lst if u.startswith("https://www.vatican.va/content/")}
+    assert set(papal_common._LOST_SPACES) <= vatican
 
 
 @vendored
