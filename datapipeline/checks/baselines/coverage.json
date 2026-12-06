@@ -1569,6 +1569,11 @@
    "covered_chars": 128200,
    "pct": 100.0
   },
+  "medieval/../theologians/pg8442.txt": {
+   "body_chars": 385803,
+   "covered_chars": 385803,
+   "pct": 100.0
+  },
   "medieval/../theologians/suso-susolife.xml": {
    "body_chars": 362944,
    "covered_chars": 362944,
@@ -5284,6 +5289,13 @@
    "source_file": "diuturnum.html",
    "body_chars": 29208,
    "covered_chars": 29208,
+   "pct": 100.0
+  },
+  "e855ebc6-71d5-5800-ac93-204bb3ca3e1a": {
+   "collection": "medieval",
+   "source_file": "../theologians/pg8442.txt",
+   "body_chars": 385803,
+   "covered_chars": 385803,
    "pct": 100.0
   },
   "e8eab985-5249-526e-81c1-81031ba9fd4e": {

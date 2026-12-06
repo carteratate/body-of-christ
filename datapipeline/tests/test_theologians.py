@@ -63,6 +63,7 @@ def test_the_documents_under_the_collection_key():
                             "Apologia pro Vita Sua",
                             "Catena Aurea: Gospel of Mark",
                             "Catena Aurea: Gospel of Matthew",
+                            "Europe and the Faith",
                             "Introduction to the Devout Life",
                             "Lectures on the History of the Turks in Their Relation to Europe",
                             "Letters of Catherine Benincasa",
@@ -99,7 +100,7 @@ def test_the_documents_under_the_collection_key():
                             "Thomas Aquinas (compiler)", "Jean-Pierre de Caussade",
                             "Catherine of Siena", "Bernard of Clairvaux", "Anselm",
                             "Henry Suso", "Catherine of Genoa",
-                            "John Tauler")
+                            "John Tauler", "Hilaire Belloc")
         # The source key is the file's path under sources/.
         assert "../" + d.metadata["source_key"] == d.metadata["source_file"]
     assert (_castle().year, _life().year) == (1577, 1565)
@@ -1703,3 +1704,31 @@ def test_tauler_is_only_the_1498_sermons_and_the_instructions():
     notes = [f["text"] for p in doc.passages for f in p.metadata.get("footnotes") or []]
     assert len(notes) == 11 and "Matt. xi. 11." in notes      # printed "Matt. xi. II."
     assert "Gal. vi. 14." in notes and "Eph. vi. 14." not in notes   # printed "Eph."
+
+
+# --------------------------------------------------------------------------- Belloc
+
+
+def test_europe_and_the_faith_is_the_introduction_and_ten_chapters():
+    doc = _built()["Europe and the Faith"]
+    labels = _labels(doc)
+    assert labels[0] == "Introduction. The Catholic Conscience of History"
+    assert "III. What Was the “Fall” of the Roman Empire?" in labels
+    assert labels[-1] == "X. Conclusion" and len(labels) == 11
+    assert (doc.year, doc.translation) == (1920, None)
+    text = _text(doc)
+    for gone in ("Sine auctoritate", "Footnote", "The Muratorian Fragment is older", "[1]"):
+        assert gone not in text, gone
+    # His notes stood inside his paragraphs; the text closes up where each was.
+    assert "long before the third century the Catholic Church" in text
+    assert sum(p.metadata.get("editor_note_count", 0) for p in doc.passages) == 26
+
+
+def test_embedded_notes_are_taken_out_and_numbered():
+    import re as _re
+    from ingest import gutenberg_text as G
+    style = G.NoteStyle(embedded=_re.compile(r"\s?\[Footnote: (.*?)\]", _re.S))
+    paras, notes = G.split_notes([("One [Footnote: a\nnote.] two.", False),
+                                  ("Three [Footnote: b.]", False)], style)
+    assert paras == [("One[1] two.", False), ("Three[2]", False)]
+    assert notes == [("1", "a note.", 1), ("2", "b.", 2)]
