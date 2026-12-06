@@ -1513,7 +1513,8 @@ def test_npnf206_scripture_notes_in_fremantles_forms_are_footnotes(jerome):
     assert "Cp. Matt. xxvi. 40." in refs                          # Fremantle's "Cp."
     assert "1 Cor. xv. 31, Vulgate." in refs
     # "Ibid." notes are written out from their Scripture tags, so each names its book.
-    assert not any(r.startswith(("Ibid", "Ib")) for r in refs)
+    assert not any(r.lower().startswith("ib") for r in refs)
+    assert "Luke ii. 43." in refs                                 # a lower-case "ib." tagged
 
 
 def test_npnf206_ezra_preface_keeps_its_extract(jerome):

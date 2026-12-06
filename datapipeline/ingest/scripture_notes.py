@@ -69,11 +69,12 @@ _VULGATE_REFERENCE = re.compile(rf"^\[?{_V_LEAD}{_V_BOOK},?\s{_V_CHAPTER_VERSES}
 
 # Editions that abbreviate some books their own way (5.6a part 2), read only for their
 # works (`vulgate=<edition>`), so no other volume's footnotes change: Gwynn's NPNF2-13
-# ("Mat. xxv. 40", "Hebr. x. 31", "Ez. xiii. 10", "1 Kin. xi. 1–4") and Fremantle's
+# ("Mat. xxv. 40", "Hebr. x. 31", "Ez. xiii. 10", "1 Kin. xi. 1–4"; "Psa." where its tag
+# writes out an "Ib.") and Fremantle's
 # NPNF2-06 ("Joh. iv. 14", "Nu. xxi. 9", "Phi. iii. 19", "1 Th. v. 17", "Psa. cxxxvii. 3",
 # "2 Chr. xx. 5", "Jud. vi. 37", "Jerem. ii. 32", "Ph. iv. 18", "Ecc. xi. 2").
 _EDITION_BOOKS = {
-    "gwynn": "Mat|Hebr|Ez|Jos|Kin|Maccab|Isai|Zach|Am",
+    "gwynn": "Mat|Hebr|Ez|Jos|Kin|Maccab|Isai|Zach|Am|Psa",
     "fremantle": "Joh|Nu|Phi|Th|Psa|Chr|Jud|Am|Jerem|Ph|Ecc",
 }
 
