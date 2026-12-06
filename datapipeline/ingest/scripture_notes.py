@@ -88,10 +88,10 @@ def _edition_reference(books: str) -> re.Pattern:
     # a note that opens with it names no book and stays out.
     later = rf"(?:{book}|ib\.|Ib\.|ibid\.|Ibid\.)"
     # Fremantle's "Cp." before a reference and ", Vulgate." after one.
-    lead = r"(?:(?:Cf|Comp|Compare|Cp|See|Vid)\.?\s)?"
+    lead = r"(?:(?:Cf|Comp|Compare|Cp|See|Vid)\.?\s|e\.\s?[gq]\.\s)?"
     tag = rf"(?:,\s?Vulgate|\s?\(Vulgate\)|{_TAG[3:-2]})?"
     verses = (rf"{_VERSES}(?:\.\s\d+(?=\.|$|\s?[;,:]))*{_MORE_VERSES}"
-              r"(?:\s?sqq?\.)?")
+              r"(?:\s?,?\s?sqq?\.)?")
     # Chapters listed whole ("1 Sam. xxiii, xxiv.").
     chapter = rf"(?:{_ROMAN}(?:,\s?{_ROMAN})+\.|{_ROMAN}\.(?:\s?{verses})?|\d+:{verses})"
     one = rf"(?:{later}\s{chapter}|{chapter}|ver\.\s{_VERSES}){tag}"

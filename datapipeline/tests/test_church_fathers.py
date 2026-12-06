@@ -1308,7 +1308,10 @@ def test_npnf213_scripture_notes_in_gwynns_forms_are_footnotes(leo_gregory):
              for p in d.passages for f in ((p.metadata or {}).get("footnotes") or [])]
     assert "1 Esdr." in every                                      # a book without a chapter
     assert "1 Sam. xxiii, xxiv." in every                          # chapters listed whole
-    assert not any(r.startswith(("Ib.", "ib.")) for r in every)   # names no book: out
+    # "Ib." notes are written out from their Scripture tags, so each names its book.
+    assert not any(r.startswith(("Ib", "ib")) for r in every)
+    assert "Dan. ii. 38." in every and "e. q. Matt. ix. 29." in every
+    assert "Ezek. xlvii. 1, sq." in every                         # a comma before "sq."
     # Gregory's letters in the same volume keep the reader every other volume uses.
     from ingest.scripture_notes import scripture_reference
     assert scripture_reference("Mat. xxv. 40.") is None
