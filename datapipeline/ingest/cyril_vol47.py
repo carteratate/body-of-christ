@@ -20,8 +20,9 @@ read from the frozen texts `ocr/texts/lof-cyril-47-*.json`:
 The words of Nestorius, Diodore and Theodore that Cyril quotes are the positions he
 rejects (Carter, 5 Dec 2026): each extract is a passage of its own with `voice`
 "rejected", as the Summa's objections are. Nestorius's are set apart in the print (the
-transcription's blockquotes); Diodore's open "DIODORE. \"…"; Theodore's open with a
-quotation mark, under the line naming them, or follow Cyril's own "…the same Theodore
+transcription's blockquotes); Diodore's open "DIODORE. \"…", or with a quotation mark
+under the catena's line citing them; Theodore's open with a quotation mark, under the line
+naming them, or follow Cyril's own "…the same Theodore
 again said," in one paragraph (p. 360). Where Cyril answers in the same paragraph, the
 extract ends at its closing mark. Scripture set in italics is quoted, as in the
 Commentary on S. John (`cyril_scans.quoted`).
@@ -242,7 +243,13 @@ def sections(treatise: Treatise, data: dict | None = None,
                 section.heads[para.text] = 3
                 section.add(para)
             elif (section.key.startswith("against-theodore") and _THEODORE.match(para.text)
-                  or section.key == "against-diodore" and _DIODORE.match(para.text)):
+                  or section.key == "against-diodore" and (
+                      _DIODORE.match(para.text)
+                      # or his words opening straight under the catena's line citing
+                      # them ("and again citing Diodore who says,", pp. 331–332)
+                      or para.text[:1] in "\"“" and section.paragraphs
+                      and section.paragraphs[-1] in section.heads
+                      and not _CYRIL.match(section.paragraphs[-1]))):
                 words, answer = _split_theodore(quoted(para.text, para.italics))
                 section.rejected.add(words)
                 section.add(para, words)

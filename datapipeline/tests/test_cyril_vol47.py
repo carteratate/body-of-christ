@@ -67,6 +67,10 @@ def test_the_four_works_build_from_the_checked_texts():
     # Diodore's words are set apart from Cyril's replies (pp. 330–333).
     diodore = [p for p in passages if "DIODORE. \"" in p.content]
     assert len(diodore) == 5 and all(p.voice == "rejected" for p in diodore)
+    # And his words opening straight under the catena's line citing them (pp. 331–332).
+    for words in ("\"For the Godhead did not immediately", "\"The Perfect Likeness of God"):
+        [p] = [p for p in passages if words in p.content]
+        assert p.voice == "rejected" and "CYRIL." not in p.content
     assert not any("\n\nCYRIL. " in p.content for p in diodore)
     # The rubric over each work's opening words is a heading, not a quotation.
     assert sum(p.content[h["at"]:h["end"]] in ("of which the beginning is", "which begins")
