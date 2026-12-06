@@ -72,16 +72,18 @@ _ROLES = {"text": "", "heading": "heading", "epigraph": "epigraph",
           "rejected": "rejected", "dropped": "dropped"}
 
 
-def reader_view(workdir: WorkDir, passages: list) -> Callable[[str], str] | None:
+def reader_view(workdir: WorkDir, passages: list,
+                gate: str | None = None) -> Callable[[str], str] | None:
     """The work's view of a passage as readers will see it, as HTML, where its config
     names one: the adapter's function given `passages`, the ones the page shows, in the
-    frozen form. A view that fails shows that it is unavailable; the check goes on."""
+    frozen form with the gate's status (`gate`), as `freeze` would write it. A view that
+    fails shows that it is unavailable; the check goes on."""
     if not workdir.config.reader_view:
         return None
     try:
         module, _, name = workdir.config.reader_view.partition(":")
         view = getattr(import_module(module), name)
-        data = frozen_form(workdir, passages=passages)
+        data = frozen_form(workdir, gate, passages=passages)
     except Exception as exc:                     # noqa: BLE001 - the page must still load
         message = _unavailable(exc)
         return lambda passage_id: message
@@ -129,7 +131,7 @@ def render(workdirs: list[WorkDir]) -> str:
                    f"<p>{result.checked} of {result.required} checked.</p>")
         snapshot = wd.passages()
         passages = {p.id: p for p in snapshot}
-        view = reader_view(wd, snapshot)
+        view = reader_view(wd, snapshot, result.status)
         # A verdict the gate no longer counts, because the text changed after it, shows as
         # to check again, not as its old result.
         stale = set(result.stale)

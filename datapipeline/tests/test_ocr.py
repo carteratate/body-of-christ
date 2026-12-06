@@ -1252,6 +1252,7 @@ def test_the_check_page_shows_how_readers_will_see_a_passage(workdir, sources, m
 
     def view(data, passage_id):
         seen["passages"] = len(data["passages"])
+        seen["gate"] = data["gate"]
         return [("BOOK I.", "heading"), ("“The beast shall honour Me.”", "text"),
                 ("OUR FATHER AMONG THE SAINTS", "dropped")]
     monkeypatch.setattr("ocr.serve.import_module", lambda name: SimpleNamespace(view=view))
@@ -1264,6 +1265,7 @@ def test_the_check_page_shows_how_readers_will_see_a_passage(workdir, sources, m
     assert "<p class='heading'>BOOK I. <small>(heading)</small></p>" in page
     assert "“The beast shall honour Me.”" in page and "<p class='dropped'>" in page
     assert seen["passages"] == len(workdir.passages())
+    assert seen["gate"] == evaluate(workdir, baseline).status
     # A view that fails says so, and the check goes on.
 
     def broken(data, passage_id):
