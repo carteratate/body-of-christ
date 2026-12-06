@@ -1499,6 +1499,11 @@
    "covered_chars": 264660,
    "pct": 100.0
   },
+  "medieval/../theologians/manning-grounds.xml": {
+   "body_chars": 125120,
+   "covered_chars": 122492,
+   "pct": 97.9
+  },
   "medieval/../theologians/pascal-pensees.xml": {
    "body_chars": 498724,
    "covered_chars": 498724,
@@ -1508,6 +1513,11 @@
    "body_chars": 54995,
    "covered_chars": 54953,
    "pct": 99.92
+  },
+  "medieval/../theologians/pg16309.txt": {
+   "body_chars": 188612,
+   "covered_chars": 188612,
+   "pct": 100.0
   },
   "medieval/../theologians/pg21859.txt": {
    "body_chars": 396292,
@@ -1538,6 +1548,11 @@
    "body_chars": 750416,
    "covered_chars": 749948,
    "pct": 99.94
+  },
+  "medieval/../theologians/pg35811.txt": {
+   "body_chars": 36584,
+   "covered_chars": 36584,
+   "pct": 100.0
   },
   "medieval/../theologians/pg48927.txt": {
    "body_chars": 32040,
@@ -2238,6 +2253,31 @@
    "body_chars": 410717,
    "covered_chars": 410717,
    "pct": 100.0
+  },
+  "medieval/../theologians/tauler-inner_way.xml": {
+   "body_chars": 224336,
+   "covered_chars": 224336,
+   "pct": 100.0
+  },
+  "medieval/../theologians/ruysbroeck-adornment.xml": {
+   "body_chars": 363466,
+   "covered_chars": 363466,
+   "pct": 100.0
+  },
+  "medieval/../theologians/gardner-cell.xml": {
+   "body_chars": 122827,
+   "covered_chars": 122827,
+   "pct": 100.0
+  },
+  "medieval/../theologians/rolle-fire.xml": {
+   "body_chars": 335050,
+   "covered_chars": 335050,
+   "pct": 100.0
+  },
+  "medieval/../theologians/pg18729.txt": {
+   "body_chars": 99479,
+   "covered_chars": 99388,
+   "pct": 99.91
   }
  },
  "documents": {
@@ -3359,6 +3399,13 @@
    "source_file": "hf_p-vi_enc_03091965_mysterium.html",
    "body_chars": 47836,
    "covered_chars": 47836,
+   "pct": 100.0
+  },
+  "4d943ba9-5798-578f-9b01-76c7831c3997": {
+   "collection": "medieval",
+   "source_file": "../theologians/pg35811.txt",
+   "body_chars": 36584,
+   "covered_chars": 36584,
    "pct": 100.0
   },
   "4d9fa1b9-bed6-5917-b397-987d21bff46f": {
@@ -4572,6 +4619,13 @@
    "covered_chars": 3404,
    "pct": 100.0
   },
+  "ade0e50a-7039-52ba-a24f-d3a6f57f74c5": {
+   "collection": "medieval",
+   "source_file": "../theologians/manning-grounds.xml",
+   "body_chars": 125120,
+   "covered_chars": 122492,
+   "pct": 97.9
+  },
   "aec23e47-0dba-555c-9cdc-b9984668f8ea": {
    "collection": "apostolic-exhortations",
    "source_file": "gaudete-et-exsultate.html",
@@ -5167,6 +5221,13 @@
    "covered_chars": 569,
    "pct": 93.28
   },
+  "dbae1e36-3351-5963-abc4-1e448eafb63f": {
+   "collection": "medieval",
+   "source_file": "../theologians/pg16309.txt",
+   "body_chars": 188612,
+   "covered_chars": 188612,
+   "pct": 100.0
+  },
   "dc1ce3df-36b5-53c0-a8d6-2f667dd900ec": {
    "collection": "medieval",
    "source_file": "../theologians/pg22088.txt",
@@ -5635,6 +5696,41 @@
    "body_chars": 410717,
    "covered_chars": 410717,
    "pct": 100.0
+  },
+  "269594b9-b927-5d51-ae74-2d7e27f835c0": {
+   "collection": "medieval",
+   "source_file": "../theologians/tauler-inner_way.xml",
+   "body_chars": 224336,
+   "covered_chars": 224336,
+   "pct": 100.0
+  },
+  "e781bd12-6c7a-534e-a786-63dded3af173": {
+   "collection": "medieval",
+   "source_file": "../theologians/ruysbroeck-adornment.xml",
+   "body_chars": 363466,
+   "covered_chars": 363466,
+   "pct": 100.0
+  },
+  "03cb2d4b-b43c-5837-b0de-5bc91cfd6a7f": {
+   "collection": "medieval",
+   "source_file": "../theologians/gardner-cell.xml",
+   "body_chars": 122827,
+   "covered_chars": 122827,
+   "pct": 100.0
+  },
+  "9490505e-f6e5-51b8-8062-cb1e146f326a": {
+   "collection": "medieval",
+   "source_file": "../theologians/rolle-fire.xml",
+   "body_chars": 335050,
+   "covered_chars": 335050,
+   "pct": 100.0
+  },
+  "ddbc7996-a591-52de-b7b1-32db5561afc7": {
+   "collection": "medieval",
+   "source_file": "../theologians/pg18729.txt",
+   "body_chars": 99479,
+   "covered_chars": 99388,
+   "pct": 99.91
   }
  }
 }

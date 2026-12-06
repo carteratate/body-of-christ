@@ -259,6 +259,14 @@
    "5c1570db-b85e-57de-8e9d-27ecf862994a",
    "840e4eb1-2f80-57f1-ad88-c95870dbfbc7",
    "7358e7bf-9c55-5f34-8eca-73fa7b65c095",
+   "269594b9-b927-5d51-ae74-2d7e27f835c0",
+   "e781bd12-6c7a-534e-a786-63dded3af173",
+   "9490505e-f6e5-51b8-8062-cb1e146f326a",
+   "03cb2d4b-b43c-5837-b0de-5bc91cfd6a7f",
+   "4d943ba9-5798-578f-9b01-76c7831c3997",
+   "dbae1e36-3351-5963-abc4-1e448eafb63f",
+   "ade0e50a-7039-52ba-a24f-d3a6f57f74c5",
+   "ddbc7996-a591-52de-b7b1-32db5561afc7",
    "3ac889d8-ad8a-5483-af4b-4260c5af6e52"
   ],
   "authors": {
@@ -655,6 +663,90 @@
     {
      "text": "2. What then is the reward of so great a change? What is the recompense?",
      "reason": "a numbered section of the homily opening with a question, not a heading"
+    }
+   ],
+   "03cb2d4b-b43c-5837-b0de-5bc91cfd6a7f": [
+    {
+     "text": "DEO GRATIAS",
+     "reason": "the explicit closing the treatise (the scribe's or printer's), not a heading"
+    },
+    {
+     "text": "DEO GRATIS",
+     "reason": "the explicit closing the treatise (the scribe's or printer's), not a heading"
+    },
+    {
+     "text": "EXPLICIT",
+     "reason": "the explicit closing the treatise (the scribe's or printer's), not a heading"
+    },
+    {
+     "text": "FINIS",
+     "reason": "the explicit closing the treatise (the scribe's or printer's), not a heading"
+    },
+    {
+     "text": "FINIT EPISTOLA",
+     "reason": "the explicit closing the treatise (the scribe's or printer's), not a heading"
+    },
+    {
+     "text": "Finis. DEO GRATIAS",
+     "reason": "the explicit closing the treatise (the scribe's or printer's), not a heading"
+    }
+   ],
+   "4d943ba9-5798-578f-9b01-76c7831c3997": [
+    {
+     "text": "Then spake the spirit to the soul--",
+     "reason": "a sentence leading into the speech that follows, not a heading"
+    },
+    {
+     "text": "Then spake the soul in joyful fear--",
+     "reason": "a sentence leading into the speech that follows, not a heading"
+    },
+    {
+     "text": "The Herald said--",
+     "reason": "a sentence leading into the speech that follows, not a heading"
+    },
+    {
+     "text": "But the soul made answer--",
+     "reason": "a sentence leading into the speech that follows, not a heading"
+    },
+    {
+     "text": "Thus spake the soul to her desire--",
+     "reason": "a sentence leading into the speech that follows, not a heading"
+    },
+    {
+     "text": "Then spake the Host--",
+     "reason": "a sentence leading into the speech that follows, not a heading"
+    },
+    {
+     "text": "Then sped the messenger swiftly home, and said--",
+     "reason": "a sentence leading into the speech that follows, not a heading"
+    },
+    {
+     "text": "And they ask--",
+     "reason": "a sentence leading into the speech that follows, not a heading"
+    },
+    {
+     "text": "The soul said--",
+     "reason": "a sentence leading into the speech that follows, not a heading"
+    },
+    {
+     "text": "Then doth God praise the soul, and the words of His praise sound sweetly, thus--",
+     "reason": "a sentence leading into the speech that follows, not a heading"
+    },
+    {
+     "text": "The soul saith--",
+     "reason": "a sentence leading into the speech that follows, not a heading"
+    }
+   ],
+   "dbae1e36-3351-5963-abc4-1e448eafb63f": [
+    {
+     "text": "ROBERT HUGH BENSON HARE STREET HOUSE, BUNTINGFORD EASTER, 1913",
+     "reason": "the preface's signature, place and date"
+    }
+   ],
+   "ddbc7996-a591-52de-b7b1-32db5561afc7": [
+    {
+     "text": "Church of our Lady of Lourdes, New York, Lent, 1914",
+     "reason": "the preface's place and date, under its signature"
     }
    ],
    "3ac889d8-ad8a-5483-af4b-4260c5af6e52": [

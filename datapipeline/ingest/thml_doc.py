@@ -45,7 +45,7 @@ class ChapterPlan:
     # Headings the work prints outside the chapter's paragraphs (a book's or part's own
     # title over its first chapter, a prayer's title): (text, level), and whether it
     # repeats the chapter label. Each opens the chapter's text, marked, in order.
-    lead: tuple[tuple[str, int] | tuple[str, int, bool], ...] = ()
+    lead: tuple[tuple[str, int | None] | tuple[str, int, bool], ...] = ()
 
 
 # The Panegyric's chapters carry the editor's "Argument I" as their short title (1.8c).

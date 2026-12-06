@@ -126,7 +126,8 @@ def test_build_restores_book_iii_in_english_with_its_ids():
     import card_notes
     from ingest.church_fathers import build_all
     reg = registry.current()
-    built = next(d for d in build_all() if d.id == sc.STROMATA)
+    import build_cache
+    built = next(d for d in build_cache.cached(build_all) if d.id == sc.STROMATA)
     # As `publication.prepare` stores the card's notes (4.4).
     doc = card_notes.apply(built, reg.entry_by_document[sc.STROMATA])
     assert doc.metadata["card_translator"] == "Ante-Nicene Fathers (1885–1896)"
