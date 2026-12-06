@@ -1745,6 +1745,7 @@ def _words_of(text: str) -> list[str]:
 # Volumes whose transcription dropped the space a footnote stood before ("require<note>…
 # </note>the aid", "redemption,”<note>…</note>and adoption"): NPNF1-10, in about 1,400
 # places.
+_SPACED_SUBTREES = {"npnf213.xml": ("iii",)}
 _SPACED_NOTES = frozenset({"npnf110.xml", "npnf111.xml", "npnf113.xml"})
 # A space goes back between a word, a closing quotation mark or parenthesis, or clause
 # punctuation before the note and a word, an opening quotation mark or a parenthesis after
@@ -1772,8 +1773,18 @@ def space_notes(filename, root) -> None:
     (`_NOTE_BEFORE`, `_NOTE_AFTER`), so stripping the note does not run the words
     together, and the space before a manuscript count run into the word before it
     ("ἄλλοι2 mss."). Only for `_SPACED_NOTES`."""
+    if filename in _SPACED_SUBTREES:
+        # Only some works of the volume (NPNF2-13's Ephrem and Aphrahat; Gregory's letters
+        # in it keep their text as built).
+        for sub in [e for e in root.iter() if e.get("id") in _SPACED_SUBTREES[filename]]:
+            _space_notes_in(sub)
+        return
     if filename not in _SPACED_NOTES:
         return
+    _space_notes_in(root)
+
+
+def _space_notes_in(root) -> None:
     for element in root.iter():
         for attr in ("text", "tail"):
             value = getattr(element, attr)

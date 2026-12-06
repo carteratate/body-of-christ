@@ -217,6 +217,8 @@ FATHERS_DATES = {
 }
 # Works inside a container, by (work_id, work_key), as FATHERS_DATES.
 FATHERS_WORK_DATES = {
+    # The inquirer's letter, which Demonstration I answers in 337.
+    (_CF + "npnf213/iii.ix", "iii.ix.ii"): (337, "by 337", "GEDSH, Aphrahat (Brock)"),
     # Aphrahat dates his Demonstrations: I to X in 336/7, XI to XXII in 343/4.
     **{(_CF + "npnf213/iii.ix", f"iii.ix.{k}"): (337, "337", "GEDSH, Aphrahat (Brock)")
        for k in ("iii", "iv", "v", "vi", "vii")},
@@ -371,7 +373,8 @@ TRANSLATION_BY_KEY = {
     # NPNF2-13 (5.6a part 2): Gwynn revised every translation (his preface, 1898). The
     # Hymns on the Nativity XIV to XIX are Johnston's (`card_notes.PASSAGE_TRANSLATORS`).
     "church-fathers/npnf213.xml#iii.iv": _GWYNN.format("J. T. Sarsfield Stopford"),
-    "church-fathers/npnf213.xml#iii.v": _GWYNN.format("J. B. Morris (1847)"),
+    "church-fathers/npnf213.xml#iii.v": _GWYNN.format("J. B. Morris (1847; Hymns I to XIII) "
+                                                      "and A. Edward Johnston (XIV to XIX)"),
     "church-fathers/npnf213.xml#iii.vi": _GWYNN.format("A. Edward Johnston"),
     "church-fathers/npnf213.xml#iii.vii": _GWYNN.format("J. B. Morris (1847)"),
     "church-fathers/npnf213.xml#iii.viii": _GWYNN.format("A. Edward Johnston"),

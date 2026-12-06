@@ -480,6 +480,20 @@ PASSAGE_TRANSLATORS.update({
                    "iii.v.xvii/from-p23", "iii.v.xviii", "iii.v.xviii/from-p23",
                    "iii.v.xviii/from-p40", "iii.v.xix", "iii.v.xix/from-p14", "iii.v.xx",
                    "iii.v.xx/from-p13")})
+# The rest are Morris's (1847), revised by Gwynn.
+PASSAGE_TRANSLATORS.update({
+    ("c5338383-9ef9-59a0-bdaf-13f15e4b71d3", anchor):
+        "Translated by J. B. Morris (1847), revised by John Gwynn (1898)"
+    for anchor in (
+        "iii.v.ii", "iii.v.ii/from-p22", "iii.v.ii/from-p29", "iii.v.ii/from-p36",
+        "iii.v.iii", "iii.v.iii/from-p21", "iii.v.iii/from-p35", "iii.v.iv",
+        "iii.v.iv/from-p9", "iii.v.iv/from-p19", "iii.v.iv/from-p19-2",
+        "iii.v.iv/from-p41", "iii.v.iv/from-p47", "iii.v.iv/from-p47-2", "iii.v.v",
+        "iii.v.v/from-p25", "iii.v.v/from-p45", "iii.v.vi", "iii.v.vii",
+        "iii.v.vii/from-p23", "iii.v.viii", "iii.v.ix", "iii.v.ix/from-p22",
+        "iii.v.ix/from-p38", "iii.v.x", "iii.v.xi", "iii.v.xii",
+        "iii.v.xii/from-p16", "iii.v.xiii", "iii.v.xiii/from-p20", "iii.v.xiv",
+        "iii.v.xiv/from-p26", "iii.v.xiv/from-p51")})
 
 
 # --------------------------------------------------------------------------- translator

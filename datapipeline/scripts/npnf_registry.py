@@ -152,7 +152,15 @@ EXCLUDED = {
                       f"Council of Constantinople (553), anathema 11 ({R1_LEO_GREGORY}).",
                       T_EUTYCHES, CONSTANTINOPLE_II),
     },
-    "npnf213.xml": {},
+    # NPNF2-13: the Epiphany's Hymn II is the Nativity's Hymn XIII in Johnston's version
+    # (Gwynn: "Nearly identical"); one copy only, the Nativity's (Carter, 5 Dec 2026).
+    "npnf213.xml": {
+        "iii.vi.iii": ("duplicate",
+                       "Ephrem's Hymn II for the Epiphany is his Hymn XIII on the Nativity in "
+                       "another version (Gwynn's note on it); the Nativity's copy, in Morris's "
+                       "translation, stays, and this one is retired (Carter, 5 Dec 2026).",
+                       T_DUPLICATE, None),
+    },
 }
 
 # Each document's rule A record (works.json `rule_a`), by works.json work_id. Basil is a
