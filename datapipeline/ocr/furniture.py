@@ -630,16 +630,19 @@ def strip_side_notes(page: Page) -> tuple[list[Line], list[Removal]]:
                                 spans=tuple(ln.spans[k] for k in rest)
                                 if len(ln.spans) == len(words) else ln.spans))
     # A note printed over several lines is one note: its lines, in one margin, follow with
-    # no more than a line's leading between them, in one OCR block where the OCR read
-    # them as lines of their own. It stands beside the line its first line was read into,
-    # else the kept line its first line overlaps most.
-    leading = statistics.median(ln.bottom - ln.top for ln in full) / 2
+    # no more than half a line between them, or a quarter of one where the OCR put them in
+    # different blocks (Ascent, leaf 203: "Examples of / Jeremias and / Jonas," in three);
+    # a line opening with a number ("1. God is the Guide.") opens a note of its own. It
+    # stands beside the line its first line was read into, else the kept line its first
+    # line overlaps most.
+    height = statistics.median(ln.bottom - ln.top for ln in full)
     removed: list[Removal] = []
     last: dict[bool, tuple[Removal, int | None]] = {}
     for text, top, bottom, own, on_left, block in sorted(notes, key=lambda n: (n[4], n[1])):
         prev, prev_block = last.get(on_left, (None, None))
-        if prev and prev.bottom is not None and top - prev.bottom <= leading \
-                and (block is None or prev_block is None or block == prev_block):
+        same = block is None or prev_block is None or block == prev_block
+        if prev and prev.bottom is not None and not _NOTE_NUMBER.match(text) \
+                and top - prev.bottom <= height / (2 if same else 4):
             prev.text += " " + text
             prev.bottom = max(prev.bottom, bottom)
             continue
@@ -648,6 +651,9 @@ def strip_side_notes(page: Page) -> tuple[list[Line], list[Removal]]:
         removed.append(note)
         last[on_left] = (note, block)
     return kept, removed
+
+
+_NOTE_NUMBER = re.compile(r"^\d+\.\s")
 
 
 def _beside(lines: list[Line], top: int, bottom: int) -> str | None:

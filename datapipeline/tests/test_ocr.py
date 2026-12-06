@@ -1250,6 +1250,14 @@ def test_notes_close_together_in_different_ocr_blocks_or_margins_stay_apart():
                            ("Hidden", 1750, 1900)), block=9)]
     _, removed = strip_side_notes(Page(0, 2000, 3000, lines))
     assert sorted(r.text for r in removed) == ["1. Guide.", "8. Hidden", "Four reasons", "Ps. ii."]
+    # But one note the OCR split into blocks, its lines tight together, is one note
+    # (Ascent, leaf 203).
+    lines = [_side_body(800 + 50 * k) for k in range(6)] + [
+        with_(_eline(823, ("Examples", 60, 160), ("of", 170, 200)), block=2),
+        with_(_eline(852, ("Jeremias", 60, 160), ("and", 170, 210)), block=3),
+        with_(_eline(881, ("Jonas,", 60, 140)), block=4)]
+    _, removed = strip_side_notes(Page(0, 2000, 3000, lines))
+    assert [r.text for r in removed] == ["Examples of Jeremias and Jonas,"]
 
 
 def test_a_note_read_into_a_line_keeps_its_own_box_and_the_line_it_overlaps_most():
