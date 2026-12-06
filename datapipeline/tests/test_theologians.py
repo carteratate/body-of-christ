@@ -1700,6 +1700,9 @@ def test_grounds_of_faith_is_the_four_lectures_with_their_text():
                   "the only worship not of this world", "from the Council of Arles"):
         assert meant in " ".join(text.split()), meant
     assert "if the Spirit of truth be come to guide" in " ".join(text.split())
+    # A section's Roman number keeps its capitals ("II.", not "Ii.").
+    assert "\n\nII. But, further, it is evident" in text
+    assert "\n\nIII. And now we must advance" in text
     for gone in ("NINTH EDITION", "CONTENTS", "THE END", "ed. Oxon."):   # a note
         assert gone not in text, gone
     # Manning's notes are counted; their Scripture references stay as footnotes.

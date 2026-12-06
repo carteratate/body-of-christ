@@ -1501,8 +1501,8 @@
   },
   "medieval/../theologians/manning-grounds.xml": {
    "body_chars": 125120,
-   "covered_chars": 122865,
-   "pct": 98.2
+   "covered_chars": 122492,
+   "pct": 97.9
   },
   "medieval/../theologians/pascal-pensees.xml": {
    "body_chars": 498724,
@@ -4569,8 +4569,8 @@
    "collection": "medieval",
    "source_file": "../theologians/manning-grounds.xml",
    "body_chars": 125120,
-   "covered_chars": 122865,
-   "pct": 98.2
+   "covered_chars": 122492,
+   "pct": 97.9
   },
   "aec23e47-0dba-555c-9cdc-b9984668f8ea": {
    "collection": "apostolic-exhortations",

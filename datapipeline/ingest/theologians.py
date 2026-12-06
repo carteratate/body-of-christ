@@ -457,6 +457,10 @@ TEXT_FIXES = {("desales-devout_life.xml", "iii.xvii-p2"): (("upon to you", "open
               ("manning-grounds.xml", "iii.i-p26"): (("the stamp of God. and truth", "the stamp of God, and truth"),),
               ("manning-grounds.xml", "iii.ii-p12"): (("Enoch to Noe. and from", "Enoch to Noe, and from"),),
               ("manning-grounds.xml", "iii.iii-p2"): (("Jesus Christ;.", "Jesus Christ;"),),
+              ("manning-grounds.xml", "iii.iii-p32"): (("been m the world", "been in the world"),),
+              ("manning-grounds.xml", "iii.iii-p33"): (("primacy or Rome", "primacy of Rome"),
+                                                       ("from the beginning Tell me",
+                                                        "from the beginning. Tell me")),
               ("manning-grounds.xml", "iii.iii-p24"): (("are one. as St. Paul", "are one, as St. Paul"),
                                                        (".Spirit inwardly", "Spirit inwardly")),
               ("manning-grounds.xml", "iii.iv-p28"): (("spiritual question The", "spiritual question. The"),),
@@ -1641,7 +1645,10 @@ _KEEP_CAPS = frozenset({("anonymous2-cloud.xml", "lxxxi-p13"),
                         ("chesterton-everlasting.xml", "v.vii-p47"),
                         # The Pensées' two fragments opening "II Macc."
                         ("pascal-pensees.xml", "xiv-p69"),
-                        ("pascal-pensees.xml", "xiv-p120")})
+                        ("pascal-pensees.xml", "xiv-p120"),
+                        # The Grounds of Faith's sections opening "II." and "III."
+                        ("manning-grounds.xml", "iii.i-p11"), ("manning-grounds.xml", "iii.ii-p17"),
+                        ("manning-grounds.xml", "iii.iii-p11"), ("manning-grounds.xml", "iii.iii-p19")})
 
 
 def _cloud_chapters(root):
