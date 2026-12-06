@@ -112,10 +112,21 @@ def _theologians_inputs() -> dict[str, str]:
     return {f"{SOURCE_DIR}/{w.file}": w.url for w in WORKS}
 
 
+def _papal_law_inputs() -> dict[str, str]:
+    """The pages the papal coverage plan's phase 3 publishes in Church law
+    (`ingest/papal_law.py`), from `sources/papal-law/manifest.json`, with their URL; the
+    manifest itself is read too."""
+    path = SOURCES / "papal-law" / "manifest.json"
+    if not path.exists():
+        return {}
+    entries = json.loads(path.read_text(encoding="utf-8"))
+    return {"papal-law/manifest.json": None, **{f"papal-law/{e['file']}": e["url"] for e in entries}}
+
+
 # Source directories that are not a collection key but which an adapter reads, with the
 # files it reads (by path under sources/) and their URLs. Any other file there is
 # vendored-unregistered.
-_ADAPTER_DIRS = {"theologians": _theologians_inputs}
+_ADAPTER_DIRS = {"theologians": _theologians_inputs, "papal-law": _papal_law_inputs}
 
 # Vendored files no registered adapter publishes, with the reason on record.
 _UNREGISTERED_NOTES = {
