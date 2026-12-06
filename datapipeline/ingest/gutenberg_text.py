@@ -98,6 +98,10 @@ class NoteStyle:
     # several works of which one is built (5.6b's Turks, before Historical Sketches I's
     # Cicero).
     stop: str | None = None
+    # The paragraph from which notes are read; those before it are left as they stand,
+    # for the plan's apparatus to drop (5.6b's Campion: the editor's introduction and the
+    # Latin text, with their own note blocks, before the English translation).
+    begin: str | None = None
 
 
 def _caps_line(text: str) -> bool:
@@ -120,6 +124,9 @@ def split_notes(paras: list[tuple[str, bool]], style: NoteStyle | str | None
         paras = paras[:[text for text, _ in paras].index(style.stop)]
     texts = [text for text, _ in paras]
     k = 0
+    if style.begin is not None:
+        k = texts.index(style.begin)
+        body.extend(paras[:k])
     while k < len(paras):
         text = texts[k]
         if style.inline and (m := style.note.match(text)):
@@ -153,8 +160,9 @@ def match_notes(texts: list[str], notes: list[tuple[str, str, int]], style: Note
     the call's end, its label):
     for each note in order, the first call with its label after the last one matched and
     in a paragraph before the note. A note with no caller is an error."""
+    first = texts.index(style.begin) if style.begin is not None else 0   # calls from there
     calls = [(k, m.start(), m.end(), m.group(1)) for k, text in enumerate(texts)
-             for m in style.caller.finditer(text)]
+             if k >= first for m in style.caller.finditer(text)]
     out: dict[tuple[int, int], tuple[str, int, str]] = {}
     i = 0
     for label, text, place in notes:

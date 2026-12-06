@@ -48227,6 +48227,48 @@
   "card_translator": "Translated by W. F. Trotter (1910)"
  },
  {
+  "work_id": "medieval/theologians-pg13133-txt",
+  "document_id": "e68d99a3-e066-5ac6-acb5-beae88e205d6",
+  "collection": "medieval",
+  "source_key": "theologians/pg13133.txt",
+  "title": "Ten Reasons",
+  "author": "Edmund Campion",
+  "frozen_on": "2026-12-06",
+  "status": "active",
+  "supersedes": [],
+  "rule_a": {
+   "applies": false,
+   "communion_start": null,
+   "communion_end": null,
+   "work_date": null,
+   "chronology_source": null,
+   "church_acts": [],
+   "decision": null,
+   "decision_basis": null
+  },
+  "attribution": {
+   "credited_as": null,
+   "certainty": null,
+   "clavis": null,
+   "basis": null,
+   "editorial_judgments": []
+  },
+  "works": [],
+  "genre": "treatise",
+  "form": null,
+  "issuer": null,
+  "issuer_label": null,
+  "year": 1581,
+  "date_display": null,
+  "translation": "Joseph Rickaby (1910)",
+  "source_credit": "Sourced via Project Gutenberg",
+  "attribution_note": null,
+  "notes": null,
+  "superseded_by": null,
+  "superseded_note": null,
+  "card_translator": "Translated by Joseph Rickaby (1910)"
+ },
+ {
   "work_id": "medieval/theologians-pg13871-txt",
   "document_id": "12a82ecc-e4bf-559a-9dba-8d8fbec56ac9",
   "collection": "medieval",

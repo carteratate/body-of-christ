@@ -94,6 +94,9 @@ LATIN_OMITTED = overview(
 # build carries must be here: the check refuses one
 # that is not, so a new note is given its kind before it ships.
 PASSAGE_NOTES: dict[str, Note | None] = {
+    # 5.6b: Campion's Tenth Reason, one sentence of which Rickaby paraphrased.
+    "The translator paraphrases one sentence of this chapter.": caution(
+        "wording", "The translator paraphrases one sentence of this chapter."),
     "Abridged in Schroeder (1937).": ABRIDGED,
     "Summarised by Schroeder (1937); not the full text of this canon.": SUMMARY,
     "Extract, in R. J. Deferrari's translation of Denzinger, The Sources of Catholic Dogma "
