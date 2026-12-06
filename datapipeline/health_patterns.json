@@ -263,7 +263,8 @@
    "e781bd12-6c7a-534e-a786-63dded3af173",
    "9490505e-f6e5-51b8-8062-cb1e146f326a",
    "03cb2d4b-b43c-5837-b0de-5bc91cfd6a7f",
-   "4d943ba9-5798-578f-9b01-76c7831c3997"
+   "4d943ba9-5798-578f-9b01-76c7831c3997",
+   "dbae1e36-3351-5963-abc4-1e448eafb63f"
   ],
   "authors": {
    "councils": [
@@ -731,6 +732,12 @@
     {
      "text": "The soul saith--",
      "reason": "a sentence leading into the speech that follows, not a heading"
+    }
+   ],
+   "dbae1e36-3351-5963-abc4-1e448eafb63f": [
+    {
+     "text": "ROBERT HUGH BENSON HARE STREET HOUSE, BUNTINGFORD EASTER, 1913",
+     "reason": "the preface's signature, place and date"
     }
    ]
   }

@@ -69,6 +69,7 @@ def test_the_documents_under_the_collection_key():
                             "Letters of Catherine Benincasa",
                             "Life and Doctrine of Saint Catherine of Genoa",
                             "Maxims and Counsels of St. Francis de Sales",
+                            "Paradoxes of Catholicism",
                             "Pensées",
                             "Revelations of Divine Love",
                             "Some Letters of Saint Bernard",
@@ -106,7 +107,7 @@ def test_the_documents_under_the_collection_key():
                             "Catherine of Siena", "Bernard of Clairvaux", "Anselm",
                             "Henry Suso", "Catherine of Genoa",
                             "John Tauler", "John of Ruusbroec",
-                            "Richard Rolle", "Mechthild of Magdeburg")
+                            "Richard Rolle", "Mechthild of Magdeburg", "Robert Hugh Benson")
         # The source key is the file's path under sources/.
         assert "../" + d.metadata["source_key"] == d.metadata["source_file"]
     assert (_castle().year, _life().year) == (1577, 1565)
@@ -1836,3 +1837,32 @@ def test_mechthild_is_only_bevans_selections_from_her_book():
                  "The parable proceeds to relate", "How did Matilda die",
                  "But of the heavenly Paradise Matilda only says", "THE END."):
         assert gone not in text, gone
+
+
+# --------------------------------------------------------------------------- Benson
+
+
+def test_paradoxes_are_the_sermons_with_their_texts():
+    doc = _built()["Paradoxes of Catholicism"]
+    labels = _labels(doc)
+    assert labels[:4] == ["Preface", "Introductory · (i) Jesus Christ, God and Man",
+                          "Introductory · (ii) The Catholic Church, Divine and Human",
+                          "I. Peace and War"]
+    assert "X. The Seven Words · The Fifth Word" in labels
+    assert labels[-1] == "XI. Life and Death" and len(labels) == 21
+    assert (doc.year, doc.translation) == (1913, None)
+    # A sermon's number and title lead it; the texts under them are epigraphs.
+    first = next(p for p in doc.passages if p.chapter_label == "I. Peace and War")
+    assert [(t, lvl) for t, lvl, _ in _heads(first)] == [
+        ("I", 1), ("PEACE AND WAR", 1),
+        ("Blessed are the peacemakers; for they shall be called the children of God.--MATT. "
+         "V. 9.", None),
+        ("Do not think that I am come to send peace on earth; I came not to send peace but "
+         "the sword.--MATT. X. 34.", None)]
+    text = _text(doc)
+    for gone in ("CONTENTS", "Produced by", "Italics have been used", "Professor Huxley", "_"):
+        assert gone not in text, gone
+    # His unheaded preface, signed, is the first chapter.
+    assert doc.passages[0].content.startswith("These sermons (which the following pages contain "
+                                              "in a much abbreviated form)")
+    assert sum(p.metadata.get("editor_note_count", 0) for p in doc.passages) == 4
