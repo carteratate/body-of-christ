@@ -414,7 +414,7 @@ class _WorkEditor(Editor):
             # dropped, though it repeats the label `Editor` would drop it for.
             if block.tag == "p" and edit.dropped.get(id(block)) == "heading" and (
                     block.get("class") in self.title_classes
-                    or self.source_file in _LETTER_FILES
+                    or self.source_file in _YEAR_LINE_FILES
                     and _YEAR_LINE.fullmatch(_text(block))):
                 del edit.dropped[id(block)]
                 edit.removed = [x for x in edit.removed
@@ -604,6 +604,8 @@ _GLUED_STEP = re.compile(r"([a-z][.!?”])(\d{1,2}\. [A-Z])")
 # holding only its year ("1889."), which `Editor` takes for a section number.
 _LETTER_FILES = frozenset({"therese-autobio.xml"})
 _YEAR_LINE = re.compile(r"\d{4}\.?")
+# Works whose year line (Sister Songs' preface's "1895.", under Thompson's name) stays.
+_YEAR_LINE_FILES = _LETTER_FILES | {"pg1731.txt"}
 # A letter's salutation printed in capitals up to its ",—" ("MY DEAR LITTLE CÉLINE,—"):
 # set in title case as a whole.
 _SALUTATION = re.compile(r"^([A-ZÀ-ÖØ-Þ’'][A-ZÀ-ÖØ-Þ’' ]*[A-ZÀ-ÖØ-Þ]),—")
@@ -2250,8 +2252,8 @@ _THOMPSON_POEMS = {
         "DEDICATION. TO WILFRID AND ALICE MEYNELL.": "Dedication",
         "I. BEFORE HER PORTRAIT IN YOUTH.": "I. Before Her Portrait in Youth",
         "II. TO A POET BREAKING SILENCE.": "II. To a Poet Breaking Silence",
-        "III. “MANUS ANIMAM PINXIT.”": "III. “Manus Animam Pinxit”",
-        "IV. A CARRIER SONG.": "IV. A Carrier Song",
+        "III. “MANUS ANIMAM PINXIT.”": "III. Manus Animam Pinxit",
+        "IV. A CARRIER SONG.": "IV. A Carrier-Song",
         "V. SCALA JACOBI PORTAQUE EBURNEA.": "V. Scala Jacobi Portaque Eburnea",
         "VI. GILDED GOLD.": "VI. Gilded Gold", "VII. HER PORTRAIT.": "VII. Her Portrait",
         "EPILOGUE.": "Epilogue",
@@ -2262,7 +2264,7 @@ _THOMPSON_POEMS = {
         "A JUDGMENT IN HEAVEN.": "A Judgment in Heaven", "DAISY.": "Daisy",
         "THE MAKING OF VIOLA.": "The Making of Viola",
         "TO MY GODCHILD FRANCIS M. W. M.": "To My Godchild",
-        "THE POPPY. TO MONICA.": "The Poppy",
+        "THE POPPY. TO MONICA.": "To Poppy",
         "TO MONICA THOUGHT DYING.": "To Monica Thought Dying"},
     "pg1731.txt": {"PREFACE": "Preface",
                    # The dedication leads the poem, with its title and "The Proem".
@@ -2278,32 +2280,32 @@ _THOMPSON_POEMS = {
         "ANY SAINT": "Any Saint", "ASSUMPTA MARIA": "Assumpta Maria",
         "THE AFTER WOMAN": "The After Woman", "GRACE OF THE WAY": "Grace of the Way",
         "RETROSPECT": "Retrospect",
-        "A GIRL’S SIN I.—IN HER EYES": "A Girl’s Sin—in Her Eyes",
-        "A GIRL’S SIN II.—IN HIS EYES": "A Girl’s Sin—in His Eyes",
+        "A GIRL’S SIN I.—IN HER EYES": "A Girl’s Sin—in her Eyes",
+        "A GIRL’S SIN II.—IN HIS EYES": "A Girl’s Sin—in his Eyes",
         "LOVE DECLARED": "Love Declared", "THE WAY OF A MAID": "The Way of a Maid",
         "BEGINNING OF END": "Beginning of the End", "PENELOPE": "Penelope",
-        "THE END OF IT": "The End of It", "EPILOGUE": "Epilogue",
+        "THE END OF IT": "The End of it", "EPILOGUE": "Epilogue",
         "ODE TO THE SETTING SUN": "Ode to the Setting Sun",
         "A CAPTAIN OF SONG": "A Captain of Song", "AGAINST URANIA": "Against Urania",
         "AN ANTHEM OF EARTH": "An Anthem of Earth",
         "‘EX ORE INFANTIUM’": "‘Ex Ore Infantium’", "A QUESTION": "A Question",
-        "FIELD-FLOWER": "Field-Flower", "THE CLOUD’S SWAN-SONG": "The Cloud’s Swan-Song",
+        "FIELD-FLOWER": "Field-flower", "THE CLOUD’S SWAN-SONG": "The Cloud’s Swan-Song",
         "TO THE SINKING SUN": "To the Sinking Sun", "GRIEF’S HARMONICS": "Grief’s Harmonics",
         "MEMORAT MEMORIA": "Memorat Memoria", "JULY FUGITIVE": "July Fugitive",
-        "TO A SNOW-FLAKE": "To a Snow-Flake", "NOCTURN": "Nocturn",
+        "TO A SNOW-FLAKE": "To a Snow-flake", "NOCTURN": "Nocturn",
         "A MAY BURDEN": "A May Burden", "A DEAD ASTRONOMER": "A Dead Astronomer",
-        "‘CHOSE VUE’": "‘Chose Vue’", "‘WHERETO ART THOU COME?’": "‘Whereto Art Thou Come?’",
+        "‘CHOSE VUE’": "‘Chose Vue’", "‘WHERETO ART THOU COME?’": "‘Whereto art thou come’",
         "HEAVEN AND HELL": "Heaven and Hell", "TO A CHILD": "To a Child", "HERMES": "Hermes",
         "HOUSE OF BONDAGE": "House of Bondage", "THE HEART": "The Heart",
         "A SUNSET": "A Sunset", "HEARD ON THE MOUNTAIN": "Heard on the Mountain",
-        "LOVE’S ALMSMAN PLAINETH HIS FARE": "Love’s Almsman Plaineth His Fare",
+        "LOVE’S ALMSMAN PLAINETH HIS FARE": "Love’s Almsman Plaineth his Fare",
         "A HOLOCAUST": "A Holocaust", "BENEATH A PHOTOGRAPH": "Beneath a Photograph",
-        "AFTER HER GOING": "After Her Going", "MY LADY THE TYRANNESS": "My Lady the Tyranness",
-        "UNTO THIS LAST": "Unto This Last", "ULTIMUM": "Ultimum", "ENVOY": "Envoy"},
+        "AFTER HER GOING": "After her Going", "MY LADY THE TYRANNESS": "My Lady the Tyranness",
+        "UNTO THIS LAST": "Unto this Last", "ULTIMUM": "Ultimum", "ENVOY": "Envoy"},
     "pg41215.txt": {
         "LINES": "Lines: To W.M.", "A COUNSEL OF MODERATION": "A Counsel of Moderation",
         "CORRELATED GREATNESS": "Correlated Greatness",
-        'From "THE VICTORIAN ODE"': "From “The Victorian Ode”", "ST MONICA": "St Monica",
+        'From "THE VICTORIAN ODE"': 'From "The Victorian Ode"', "ST MONICA": "St Monica",
         "BUONA NOTTE": "Buona Notte", "ARAB LOVE SONG": "Arab Love Song",
         "THE KINGDOM OF GOD": "The Kingdom of God"},
 }
@@ -2311,8 +2313,8 @@ _THOMPSON_POEMS = {
 # below; a dedication's signature is text.
 _THOMPSON_TEXT = frozenset({"F. T.", "FRANCIS THOMPSON.", "1895."})
 _THOMPSON_SUBTITLES = frozenset({"Angels.", "The Proem", "SISTER SONGS An Offering to Two Sisters",
-                                 "Written for the Queen's Golden Jubilee Day, 1897"})
-_ROMAN_LINE = re.compile(r"^[IVX]+\.?$|^\d+\.$")
+                                 "Written for the Queen's Golden Jubilee Day, 1897", "To W.M."})
+_ROMAN_LINE = re.compile(r"^\d+\.$")          # Sister Songs' "2." (a Roman one is in capitals)
 
 
 def _thompson_chapters(file: str):
@@ -2321,7 +2323,10 @@ def _thompson_chapters(file: str):
     def chapters(root):
         paras = list(root[0])
         apparatus = text_apparatus(file, [_text(p) for p in paras])
-        state = {"book": None, "epilogues": 0}
+        # Selected's eight poems all stand in its Miscellaneous Poems, whose heading is
+        # left out with the poems before them.
+        state = {"book": "Miscellaneous Poems" if file == "pg41215.txt" else None,
+                 "epilogues": 0}
 
         def classify(k, text, unit):
             if k in apparatus:

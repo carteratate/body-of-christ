@@ -1837,9 +1837,19 @@ def test_thompsons_books_are_his_poems_as_their_contents_name_them():
     assert new[:2] == ["Dedication", "Sight and Insight · The Mistress of Vision"]
     assert new[-1] == "Ultima · Envoy" and len(new) == 54
     selected = docs["Selected Poems of Francis Thompson"]
-    assert _labels(selected) == ["Lines: To W.M.", "A Counsel of Moderation",
-                                 "Correlated Greatness", "From “The Victorian Ode”", "St Monica",
-                                 "Buona Notte", "Arab Love Song", "The Kingdom of God"]
+    assert _labels(selected) == ["Miscellaneous Poems · " + t for t in (
+        "Lines: To W.M.", "A Counsel of Moderation", "Correlated Greatness",
+        'From "The Victorian Ode"', "St Monica", "Buona Notte", "Arab Love Song",
+        "The Kingdom of God")]
+    # Labels as the contents print them.
+    for label in ("Love in Dian’s Lap · III. Manus Animam Pinxit",
+                  "Love in Dian’s Lap · IV. A Carrier-Song", "Poems on Children · To Poppy"):
+        assert label in poems, label
+    assert "Miscellaneous Poems · ‘Whereto art thou come’" in new
+    # The preface keeps Patmore's lines as verse and its date; Lines keeps "To W.M.".
+    preface = _text(docs["Sister Songs: An Offering to Two Sisters"])
+    assert "“O baby Spring,\nThat flutter’st" in preface and "FRANCIS THOMPSON.\n\n1895." in preface
+    assert "To W.M." in _text(selected)
     text = _text(selected)
     for gone in ("BIOGRAPHICAL NOTE", "ASSUMPTA MARIA", "THE HOUND OF HEAVEN", "ENVOY"):
         assert gone not in text, gone

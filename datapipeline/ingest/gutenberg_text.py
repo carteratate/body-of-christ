@@ -92,6 +92,15 @@ def paragraphs(text: str, verse: bool | str = False) -> list[tuple[str, bool]]:
                 out.append((ITALIC.sub(r"\1", para), False))
                 continue
             from_here = from_here or ITALIC.sub(r"\1", joined) == verse
+            if not from_here and len(lines) > 1 and all(
+                    line.startswith(VERSE_INDENT) and not line.startswith(2 * VERSE_INDENT)
+                    for line in lines):
+                # Before that heading, a quotation set off by a narrow indent (Sister Songs'
+                # preface quoting Patmore) is verse too; a centred title or dedication is
+                # indented further.
+                out.append((ITALIC.sub(r"\1", "\n".join(line.strip() for line in lines)),
+                            False))
+                continue
         if verse is True:
             lines = [LINE_NUMBER.sub("", line) for line in lines]
         if verse is True and lines and all(line.startswith(VERSE_INDENT) for line in lines):
