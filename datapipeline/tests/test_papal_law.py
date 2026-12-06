@@ -122,3 +122,21 @@ def test_no_index_notes_or_translators_note_is_text(built):
     assert "Cf. Preamble" not in text("ad-charisma-tuendum")
     assert "The translation was first completed in 1993" not in text("pastor-bonus")
     assert "Weekly Edition in English" not in text("pascite-gregem-dei")
+
+
+def test_a_closing_holding_an_article_is_flagged():
+    from checks import content
+    from model import Document, Passage
+
+    def doc(closing: str) -> Document:
+        def p(anchor, text):
+            return Passage(content=text, reference=anchor, anchor=anchor, chapter_key="c",
+                           chapter_label="C", position=0)
+        return Document(id="d", collection="church-law", title="L", author="Pope", year=2000,
+                        passages=[p("l/art-1", "Art. 1. Text."), p("l/closing", closing)])
+
+    assert content.law_closings("church-law", [doc("I decree this.\n\nGiven in Rome, 2000.")]) == {}
+    flagged = content.law_closings("church-law", [doc("I decree this.\n\n§ 2. More law.")])
+    assert flagged["structure.law_closing:church-law/d"][0].startswith("l/closing: numbered")
+    long = content.law_closings("church-law", [doc("I decree. " + "x" * 1600)])
+    assert long["structure.law_closing:church-law/d"] == ["l/closing: 1610 characters"]

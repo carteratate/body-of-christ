@@ -703,7 +703,7 @@ The 45 texts of section 1's table (44 rows, *Mitis Iudex* sharing one), in Churc
 November 2026), with Paul VI's four liturgical acts. Replaced texts are stored as history.
 
 **Built (5 December 2026; build only, not published)** on `feat/papal-law`, after phase 2b. 44
-documents, 1,736 passages, registered as item `papal-coverage-3` (`scripts/papal_coverage_registry.py`
+documents, 1,737 passages, registered as item `papal-coverage-3` (`scripts/papal_coverage_registry.py`
 reads `ingest/papal_law.py`'s manifest), each from vatican.va's English on the LEV basis, its rights
 row a papal document's:
 
@@ -726,8 +726,15 @@ row a papal document's:
   text is the article (*Vos Estis Lux Mundi*); provisions numbered "1)" are cited "No. 1", under
   their parts (*Divinus Perfectionis Magister*); an article's list after its colon stays in it,
   numbered headings and all (*Veritatis Gaudium*'s Norms, Art. 61); a closing ends at the Pope's
-  name, so what follows it opens its own chapter (*Mitis Iudex*'s procedural rules), and begins at
-  the Pope's clause after the last article ("I decree that …", "Everything that I have …"); a
+  name, so what follows it opens its own chapter (*Mitis Iudex*'s procedural rules), and begins
+  after each instrument's last article: what follows that article before its dating line, but
+  for what continues it (a "§ 2.", a numbered or lettered item, a quotation, an article it
+  amends, the list after its colon, a title-only article's text), is the closing (Carter, 6
+  Dec 2026). The check `structure.law_closing` flags a closing holding a numbered paragraph
+  or more than 1,500 characters, so a real last article cannot vanish into it. Two cases the
+  rule reads as closing text: *Apostolica Sollicitudo*'s last sentence of Art. XII ("Both the
+  General Secretary and the Special Secretaries …"), printed as a plain paragraph like the
+  formula after it, and the *Mitis* letters' transitional provision after their canons; a
   law enacting one canon is read for it (*Magnum Principium*'s Can. 838); a heading continued on
   a line "AND THEIR EQUIVALENTS" is one heading (*Vos Estis Lux Mundi*, 2019); a second series of
   articles is named for its instrument (*Veritatis Gaudium*'s "Norms of Application, Art. 1"); a
