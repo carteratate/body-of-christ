@@ -203,16 +203,24 @@ def split_verse(para: _Para) -> list[_Para]:
     if not para.italics or verse_of(para.text) is None:
         return [para]
     s, e = para.italics[0]
+    # A verse runs on across a word the transcription sets upright ("69 And we believe"):
+    # to the end of the last italic run that follows with no sentence's end between.
+    for s2, e2 in para.italics[1:]:
+        gap = para.text[e:s2]
+        if len(gap) > 12 or re.search(r"[.?!]", gap) or re.search(r"[.?!][”’\"')]*$", para.text[s:e]):
+            break
+        e = e2
     m = re.match(r"[\s.,;:?!”’\"')]*", para.text[e:])
     cut = e + (m.end() if m else 0)
     rest = para.text[cut:]
-    if s > 20 or len(re.findall(r"[^\W\d_]", rest)) < 40:
+    # Commentary opens a sentence of its own.
+    if s > 20 or len(re.findall(r"[^\W\d_]", rest)) < 40 or not rest.lstrip()[:1].isupper():
         return [para]
     lead = len(rest) - len(rest.lstrip())
     shift = cut + lead
     return [_Para(para.text[:cut].rstrip(), para.volume, para.pages, [(s, e)]),
             _Para(rest.strip(), para.volume, para.pages,
-                  [(a - shift, b - shift) for a, b in para.italics[1:] if a >= shift])]
+                  [(a - shift, b - shift) for a, b in para.italics if a >= shift])]
 
 
 # Quotation marks for Scripture the translators set in italics (Carter, 6 Dec 2026): a
@@ -228,9 +236,10 @@ def _enclosed(text: str, s: int, e: int) -> bool:
     run = text[s:e].strip()
     if run[:1] in _QUOTES or run[-1:] in _QUOTES:
         return True
+    # A pair of marks around it, past any spaces and its closing punctuation.
     before = text[:s].rstrip()[-1:]
     after = text[e:].lstrip(" ,;:.?!")[:1]
-    return bool(before) and before in _QUOTES or bool(after) and after in "\"”’'" and before != ""
+    return bool(before) and before in "\"“‘'" and bool(after) and after in "\"”’'"
 
 
 def quoted(text: str, spans: list[tuple[int, int]]) -> str:
@@ -239,7 +248,10 @@ def quoted(text: str, spans: list[tuple[int, int]]) -> str:
     # the Father", its "I" set roman) is one run.
     merged: list[tuple[int, int]] = []
     for s, e in spans:
-        if merged and re.fullmatch(r"\s*[A-Za-z]{1,2}\s*", text[merged[-1][1]:s]):
+        # Only where the first run does not end a clause ("above all, if from above" is
+        # two quotations).
+        if merged and re.fullmatch(r"\s*[A-Za-z]{1,2}\s*", text[merged[-1][1]:s]) \
+                and not re.search(r"[,.;:?!]\s*$", text[merged[-1][0]:merged[-1][1]]):
             merged[-1] = (merged[-1][0], e)
         else:
             merged.append((s, e))

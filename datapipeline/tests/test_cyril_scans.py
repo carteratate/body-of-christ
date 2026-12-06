@@ -120,3 +120,24 @@ def test_a_verse_set_out_is_an_epigraph_and_commentary_after_it_is_not(monkeypat
     [section] = [s for s in cs.sections(cs.COMMENTARY_ON_JOHN, texts) if s.book]
     assert section.heads[verse] == cs.EPIGRAPH
     assert section.paragraphs[-1] == "He says, “Behold the Lamb”, plainly, and much more of Cyril's own words here."
+
+
+def test_quotes_stay_with_their_own_words():
+    # A quotation mark opening the next sentence does not enclose the run before it.
+    t = "He says, I am the Good Shepherd. 'Certainly therefore,' he goes on."
+    assert cs.quoted(t, _spans(t, "I am the Good Shepherd.")).startswith(
+        "He says, “I am the Good Shepherd.” 'Certainly")
+    # Two quotations parted by Cyril's own short word stay two.
+    t = "He is above all, if from above, and so on."
+    assert cs.quoted(t, _spans(t, "above all,", "from above,")) \
+        == "He is “above all”, if “from above”, and so on."
+
+
+def test_a_verse_runs_on_across_an_upright_word():
+    para = cs._Para("69 And we believe and are sure that Thou art that Christ. Peter speaks "
+                    "for them all here, as one who loved Him most of all.", 1, ["1"], [])
+    t = para.text
+    para.italics = _spans(t, "And", "believe and are sure that Thou art that Christ.")
+    verse, comment = cs.split_verse(para)
+    assert verse.text == "69 And we believe and are sure that Thou art that Christ."
+    assert comment.text.startswith("Peter speaks")
