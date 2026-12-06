@@ -694,6 +694,41 @@ English on the LEV basis:
 The 45 texts of section 1's table (44 rows, *Mitis Iudex* sharing one), in Church law (Carter, 29
 November 2026), with Paul VI's four liturgical acts. Replaced texts are stored as history.
 
+**Built (5 December 2026; build only, not published)** on `feat/papal-law`, after phase 2b. 44
+documents, 1,708 passages, registered as item `papal-coverage-3` (`scripts/papal_coverage_registry.py`
+reads `ingest/papal_law.py`'s manifest), each from vatican.va's English on the LEV basis, its rights
+row copied from *Universi Dominici Gregis*':
+
+- The pages are vendored in `sources/papal-law/` (`LEGISLATION` in `scripts/vendor_sources.py`), a
+  directory that is no collection's, as `sources/theologians/` is; the documents are Church law's,
+  built after *Universi Dominici Gregis* (`publication.SOURCE_BUILDS["church-law"]`). Section 1's
+  table names 45 texts: all but *Ecclesiae Sanctae* (1966) are here. Its four sets of norms, one per
+  council decree, each number their parts and paragraphs from 1 again inside parts of their own, so
+  the reader needs its structure set out by hand; it follows in its own PR.
+- Each page is read by the papal parser with `articles` (`papal_common.tokens`): the introduction
+  as any papal document's, then one passage per article, cited as the law cites it ("Art. 12",
+  "Can. 1671", "Art. V" where the articles are Roman numerals, *Apostolica Sollicitudo* and *Causas
+  Matrimoniales*), under the law's own headings. What the pages needed: an article run on inside
+  the paragraph before it is split off (*Summorum Pontificum*'s Art. 1 and 3); an article a law
+  quotes to amend it ("Art. 1:", *Maiorem Hac Dilectionem*) stays in the amending article; an
+  article printing only its number holds its title and text (*Episcopalis Communio*); an article's
+  title over the canons it groups is a heading (*Mitis Iudex Dominus Iesus*); a second series of
+  articles is named for its instrument (*Veritatis Gaudium*'s "Norms of Application, Art. 1"); a
+  printed index is no text (*Praedicate Evangelium*, *Pastor Bonus*), and the preamble's parts, each
+  numbering from 1, are cited "I, §1" and "II, §1"; the notes printed after the Pope's signature
+  (*Antiqua Ordinatione*), the translator's note (*Pastor Bonus*) and the line naming the issue of
+  *L'Osservatore Romano* are no text. The coverage check reads the same index, notes and note lines
+  as no text, and the note-caller rule no longer reads "Art. 12" or "CAN. 838" as a caller.
+- History (rule F, D5): *Apostolica Sollicitudo*, *Causas Matrimoniales*, *Sapientia Christiana*,
+  *Pastor Bonus*, *Summorum Pontificum* and *Vos Estis Lux Mundi* (2019) point at the law that
+  replaced each; *Ecclesia Dei* (its commission suppressed in 2019) and *Sacramentorum Sanctitatis
+  Tutela* (2001; its norms revised in 2010 and 2021) have no successor in the corpus. Their passages
+  are unsearchable (`papal_law.HISTORY`).
+- Church law's coverage is 99.92% (every page at 97.98% or more; *Ad Tuendam Fidem* and *Traditionis
+  Custodes* lose only their long titles). No published document changes.
+- Rule E flags six runs in six documents; they wait for Carter (NEEDS-CARTER, papal coverage plan,
+  phase 3), *Authenticum Charismatis*' canon 579, printed only in Latin, among them.
+
 ### Phase 4: printed English for texts vatican.va lacks
 
 From section 3's table, the twelve whose English was printed before 1931 first: *Apostolicae
