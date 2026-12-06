@@ -70,6 +70,8 @@ def test_the_documents_under_the_collection_key():
                             "Life and Doctrine of Saint Catherine of Genoa",
                             "Maxims and Counsels of St. Francis de Sales",
                             "Pensées",
+                            "Protestantism and Catholicity Compared in Their Effects on the "
+                            "Civilization of Europe",
                             "Revelations of Divine Love",
                             "Some Letters of Saint Bernard",
                             "St. Francis of Assisi",
@@ -100,7 +102,7 @@ def test_the_documents_under_the_collection_key():
                             "Thomas Aquinas (compiler)", "Jean-Pierre de Caussade",
                             "Catherine of Siena", "Bernard of Clairvaux", "Anselm",
                             "Henry Suso", "Catherine of Genoa",
-                            "John Tauler")
+                            "John Tauler", "Jaime Balmes")
         # The source key is the file's path under sources/.
         assert "../" + d.metadata["source_key"] == d.metadata["source_file"]
     assert (_castle().year, _life().year) == (1577, 1565)
@@ -1704,3 +1706,56 @@ def test_tauler_is_only_the_1498_sermons_and_the_instructions():
     notes = [f["text"] for p in doc.passages for f in p.metadata.get("footnotes") or []]
     assert len(notes) == 11 and "Matt. xi. 11." in notes      # printed "Matt. xi. II."
     assert "Gal. vi. 14." in notes and "Eph. vi. 14." not in notes   # printed "Eph."
+
+
+# --------------------------------------------------------------------------- Balmes
+
+
+def test_balmes_is_the_preface_the_chapters_and_the_notes():
+    doc = _built()["Protestantism and Catholicity Compared in Their Effects on the "
+                   "Civilization of Europe"]
+    labels = _labels(doc)
+    assert labels[:2] == ["Author's Preface", "Chapter I. Name and Nature of Protestantism"]
+    assert "Chapter VIII. Fanaticism--Its Definition.--Fanaticism in the Catholic Church" in labels
+    assert labels[73:75] == ["Chapter LXXIII. Summary.--Declaration of the Author",
+                             "Notes · Note 1"]
+    i = labels.index("Notes · Appendix. A few words on Puigblanch, Villeneuve, and Llorente")
+    assert labels[i - 1:i + 2:2] == ["Notes · Note 26", "Notes · Note 27"]
+    assert labels[-1] == "Notes · Note 41" and len(labels) == 116
+    assert (doc.year, doc.translation) == (1844, T.HANFORD_KERSHAW_1851)
+    text = _text(doc)
+    # The transcriber's callers leave; Balmes's own words around them stay.
+    assert not re.search(r"\[(\d+|[a-zA-Z])\]", text)
+    assert "(See note at the end of the vol.)" in text
+    for gone in ("PREFACE TO THE AMERICAN EDITION", "NOTICE OF THE AUTHOR", "TABLE OF",
+                 "NOTE (a)", "INDEX", "Transcriber", "DIVUS THOMAS", "EPISTOLA CCCLXX",
+                 "Hic Sanctus Doctor", "Os homini sublime dedit"):
+        assert gone not in text, gone
+    assert sum(p.metadata.get("editor_note_count", 0) for p in doc.passages) == 14
+    # Inside a note, a heading is level 2; a letter's signature in capitals is text.
+    marked = {(p.content[m["at"]:m["end"]], m.get("level")) for p in doc.passages
+              for m in p.metadata.get("headings") or []}
+    assert ("TITLES OF THE POPE.", 2) in marked
+    assert not any(h.startswith("LOUIS, CARDINAL") for h, _ in marked)
+
+
+def test_balmes_withholds_exactly_his_untranslated_paragraphs():
+    """`_BALMES_FOREIGN` is what rule E's test finds mostly foreign, æ and œ read as ae and
+    oe; `_BALMES_LATIN` are Latin paragraphs it reads as English, Latin's "in" being an
+    English word to it, and headings over Latin only."""
+    from checks.language import _ENGLISH, _LATIN, mostly_foreign
+    from ingest import gutenberg_text as G
+    from normalize.text import _LIGATURES
+    work = next(w for w in T.WORKS if w.file == "pg50436.txt")
+    root = G.read_root(os.path.join(T._SRC, work.file), work.note_style)
+    texts = [T._text(p) for p in root[0]]
+    apparatus = T.text_apparatus(work.file, texts)
+    found = {k + 1 for k, t in enumerate(texts)
+             if k not in apparatus and mostly_foreign(t.translate(_LIGATURES))}
+    assert found == set(T._BALMES_FOREIGN)
+    for k in T._BALMES_LATIN:
+        words = re.findall(r"[^\W\d_]+", texts[k - 1].translate(_LIGATURES).lower())
+        latin = sum(w in _LATIN for w in words)
+        english = sum(w in _ENGLISH and w not in ("in", "a", "non", "sit") for w in words)
+        assert latin > english or T._caps(texts[k - 1]), texts[k - 1][:60]
+

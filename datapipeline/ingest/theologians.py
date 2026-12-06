@@ -98,6 +98,9 @@ SUSO_LIFE_NOTE = ("Written in the third person about \"the Servitor\" and finish
 WISDOM_NOTE = ("Translated from Cardinal Diepenbrock's German, with Walter Hilton's \"Parable "
                "of the Pilgrim\", from the Scale of Perfection in Augustine Baker's "
                "abridgement, set before it.")
+HANFORD_KERSHAW_1851 = "Hanford and Kershaw (1849), revised (Baltimore, 1851)"
+BALMES_NOTE = ("Written in Spanish (1842–1844) and published in French at the same time; "
+               "this English translation was made from the French.")
 ANONYMOUS_1907 = "Anonymous translation (Christian Press Association, 1907)"
 GENOA_NOTE = ("The Life was compiled after her death from the memoirs of her confessor Cattaneo "
               "Marabotto and her disciple Ettore Vernazza; the Treatise on Purgatory gathers "
@@ -284,6 +287,30 @@ HEADING_DIVS = {"teresa-life.xml": frozenset({"v"}),
 # Tauler's sermons of the Leipzig edition of 1498, by div (the "Tauler" section below).
 TAULER_SERMONS = ("v", "vi", "xiii", "xiv", "xvii", "xix", "xx", "xxi", "xxii", "xxiii",
                   "xxiv", "xxv", "xxvi", "xxvii", "xxviii", "xxxviii", "xxxix")
+# Balmes's paragraphs in Latin or French, untranslated (rule E, 3.3): five verses and lines
+# the chapters quote, and the documents the notes give in the original (Note 15's
+# canons of councils, Note 28's and Note 33's authorities, Note 41's Anselm and the
+# bishops' letter of the Council of Sens, …). Equal to what `checks.language.
+# mostly_foreign` finds there, its æ and œ read as the corpus spells them, ae and oe
+# (`tests/test_theologians.py`).
+_BALMES_FOREIGN = (
+    491, 527, 588, 1055, 1088, 1500, 1504, 1510, 1514, 1517, 1519, 1523, 1524, 1527, 1530,
+    1533, 1535, 1536, 1539, 1542, 1548, 1551, 1553, 1554, 1555, 1556, 1558, 1560, 1562, 1564,
+    1567, 1570, 1571, 1574, 1577, 1579, 1582, 1583, 1587, 1588, 1591, 1592, 1595, 1602,
+    1607, 1610, 1612, 1615, 1620, 1621, 1625, 1628, 1632, 1635, 1637, 1638, 1640, 1643,
+    1647, 1649, 1652, 1655, 1658, 1661, 1664, 1667, 1668, 1670, 1671, 1674, 1676, 1677,
+    1678, 1679, 1680, 1683, 1686, 1689, 1692, 1714, 1816, 1817, 1820, 1821, 1822, 1823,
+    1824, 1826, 1829, 1832, 1833, 1834, 1835, 1837, 1838, 1841, 1843, 1855, 1884, 1886,
+    1895, 1896, 1897, 1898, 1900, 1901, 1902, 1904, 1905, 1907, 1908, 1909, 1910, 1936,
+    1959, 1961, 1962, 1965, 1966, 1995, 1996, 1997, 1999, 2003, 2004, 2005, 2006, 2007,
+    2008, 2013, 2014, 2015, 2016, 2018, 2020, 2022, 2023,)
+# And nine whole paragraphs of Latin that test reads as English, Latin's "in" being an
+# English word to it ("in quo consistit, et in quo differt"): six of Note 15's canons,
+# Note 31's Aquinas, Note 33's Suarez and the Council of Sens's letter to Innocent II in
+# Note 41; with the seven headings that stood over Latin only ("DIVUS THOMAS.",
+# "SUAREZ.", "EPISTOLA CCCLXX.").
+_BALMES_LATIN = (1507, 1545, 1568, 1580, 1598, 1629, 1830, 1885, 2017,
+                 1883, 1894, 1899, 1903, 1906, 2002, 2012)
 NOT_BODY_PARAGRAPHS = {
                        # The editor's argument of the Spiritual Dialogue's three parts, set
                        # over it in the third person ("In the first part St. Catherine
@@ -296,6 +323,8 @@ NOT_BODY_PARAGRAPHS = {
                        # last Instruction.
                        "tauler-inner_way.xml": {**{f"{d}-p2": "withheld" for d in TAULER_SERMONS},
                                                 "xl.iii-p6": "apparatus"},
+                       "pg50436.txt": {f"p{k}": "withheld"
+                                       for k in _BALMES_FOREIGN + _BALMES_LATIN},
                        "teresa-life.xml": {"viii.xli-p58": "apparatus",
                                            "ix.xi-p12": "apparatus"},
                        # The printers' colophon after the Castle's last "Amen" ("HERE ENDS
@@ -986,6 +1015,13 @@ TEXT_APPARATUS = {
     # his notes after it run on into (their second paragraphs and verse quotations).
     "pg48927.txt": ((None, ("THE DREAM OF GERONTIUS", "ß1")),
                     (("or", '"I can no more; for now it comes again,"--'), None)),
+    # Balmes: the title page; the American editor's preface and notice of the author, the
+    # contents, the table of notes and the title repeated over Chapter I; and the second
+    # appendix (the Latin of the passages Chapter XLIX quotes, rule E), the index
+    # and the transcriber's notes.
+    "pg50436.txt": ((None, "AUTHOR'S PREFACE."),
+                    ("PREFACE TO THE AMERICAN EDITION.", "CHAPTER I."),
+                    (("APPENDIX.", "NOTE (a), p. 289."), None)),
 }
 
 
@@ -1997,6 +2033,68 @@ def _conversion_chapters(root):
     return _text_chapters(_cut(paras, classify, "pg76305.txt"))
 
 
+# --------------------------------------------------------------------------- Balmes
+
+# Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe
+# (1842–1844), in Hanford and Kershaw's translation from the French (1849) as revised for
+# Murphy's Baltimore edition (second edition, 1851; Project Gutenberg eBook 50436): the
+# author's preface, the seventy-three chapters, and his forty-one notes, printed after
+# them, each a chapter ("Notes · Note 1"), with his appendix on Puigblanch, Villeneuve and
+# Llorente, written for the French edition, among them after Note 26. A chapter's number
+# and title in capitals lead it, level 1, as a note's heading ("NOTE 1, p. 26.") leads it;
+# the heading over the notes leads the first; a heading inside a note ("TITLES OF THE
+# POPE.") is level 2. Left out (`TEXT_APPARATUS`): the title page, the American editor's
+# preface and notice of the author, the contents, the table of notes, the second appendix
+# and the index; the transcriber's "[n]" and "[a]" pointing to the notes and to the second
+# appendix, which the edition does not print (`NoteStyle.marks`); the footnotes ("[A]"
+# to "[O]", rule G); and the Latin the notes quote, a paragraph at a time (rule E).
+_BALMES_CHAPTER = re.compile(r"^CHAPTER ([IVXL]+)\.$")
+_BALMES_NOTE = re.compile(r"^NOTE (\d+), p\. \d+\.$")
+
+
+def _balmes_title(text: str) -> str:
+    """A chapter's title in capitals as a label: each part between dashes ("FANATICISM--ITS
+    DEFINITION.--FANATICISM IN THE CATHOLIC CHURCH.") in title case, the dashes kept;
+    "d'œil" as French prints it."""
+    parts = re.split(r"(\.?--)", text.rstrip(". "))
+    out = "".join(p if i % 2 else _caps_title(p) for i, p in enumerate(parts))
+    return out.replace("Coup D'œil", "Coup d'œil")
+
+
+def _balmes_chapters(root):
+    paras = list(root[0])
+    apparatus = text_apparatus("pg50436.txt", [_text(p) for p in paras])
+    state = {"book": None, "title": False}
+
+    def classify(k, text, unit):
+        if k in apparatus:
+            return "drop"
+        if k + 1 in _BALMES_FOREIGN or k + 1 in _BALMES_LATIN:
+            return "text"                     # withheld by the editor (rule E), unmarked
+        if text == "AUTHOR'S PREFACE.":
+            return _Unit(None, "Author's Preface")
+        if m := _BALMES_CHAPTER.match(text):
+            state["title"] = True
+            return _Unit(None, f"Chapter {m.group(1)}")
+        if text == "NOTES.":
+            state["book"] = "Notes"
+            return _Unit("Notes", "Notes", keep=0)          # takes Note 1's label
+        if m := _BALMES_NOTE.match(text):
+            return _Unit("Notes", f"Note {m.group(1)}")
+        if text == "APPENDIX.":                             # among the notes, after 26
+            state["title"] = True
+            return _Unit("Notes", "Appendix")
+        if state["title"] and unit is not None and unit.body == 0:
+            state["title"] = False
+            unit.label += ". " + (_balmes_title(text) if _caps(text) else text.rstrip("."))
+            return "title"
+        if state["book"] and _caps(text) and len(text) < 60 and not text.endswith('"'):
+            return "subheading"       # inside a note; not a letter's signature, in capitals
+        return "text"
+
+    return _text_chapters(_cut(paras, classify, "pg50436.txt", loose=False))
+
+
 # --------------------------------------------------------------------------- Gerontius
 
 # The Dream of Gerontius (1865), in Maurice Francis Egan's edition (Longmans, 1903; the
@@ -2970,6 +3068,15 @@ WORKS: tuple[ThmlWork, ...] = (
              translation=SCUDDER_1905, chapters=_catherine_letters_chapters, genre="letter",
              title_classes=frozenset({_HEADING_CLASS}), ebook=7403,
              notes=CATHERINE_LETTERS_NOTE),
+    ThmlWork(file="pg50436.txt", url="https://www.gutenberg.org/cache/epub/50436/pg50436.txt",
+             title="Protestantism and Catholicity Compared in Their Effects on the "
+                   "Civilization of Europe",
+             author="Jaime Balmes", year=1844, translation=HANFORD_KERSHAW_1851,
+             chapters=_balmes_chapters, genre="treatise",
+             title_classes=frozenset({_HEADING_CLASS}), ebook=50436, notes=BALMES_NOTE,
+             note_style=gutenberg_text.NoteStyle(
+                 caller=re.compile(r"\[([A-Z])\]"), note=re.compile(r"^\[([A-Z])\]\s*(.*)$", re.S),
+                 inline=True, marks=re.compile(r"\s*\[(?:\d+|[a-z])\]"))),
     ThmlWork(file="anonymous2-cloud.xml", url="https://ccel.org/ccel/a/anonymous2/cloud.xml",
              title="The Cloud of Unknowing", author="Anonymous", year=1375,
              translation=UNDERHILL_1922, chapters=_cloud_chapters, genre="treatise",

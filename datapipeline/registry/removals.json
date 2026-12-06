@@ -80785,6 +80785,25 @@
   "added_on": "2026-12-04"
  },
  {
+  "id": "rm-10657",
+  "scope": "class",
+  "collection": "medieval",
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The 15 footnotes of Balmes's book (Project Gutenberg prints each after its paragraph, \"[A]\" to \"[O]\"): his asides and references ([A], [N], [O]), the translator's ([C], \"When this was written.--Tr.\"), glosses of the Spanish offices and tributes ([B], [F] to [I]), the Latin of Augustine's dialogue he translates ([D]) and the notes of the authors he quotes ([J] to [M]); none opens with a Scripture reference. 14 are counted, as editor_note_count; the fifteenth, Note 33's \"[E] An extract from Bellarmine … is here omitted\", leaves with the Latin of Suarez it is printed in (rule E).",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 14
+  },
+  "judgment": null,
+  "added_by": "5.6b",
+  "added_on": "2026-12-06"
+ },
+ {
   "id": "rm-10643",
   "scope": "class",
   "collection": "medieval",

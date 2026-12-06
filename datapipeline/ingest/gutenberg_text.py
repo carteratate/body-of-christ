@@ -87,7 +87,9 @@ class NoteStyle:
     paragraph, each with the label as group 1 (`note` has the text as group 2). With
     `heading`, the notes stand under that heading: once after the text (ended by `end`,
     the rest of the book left out) or, with `repeated`, after each chapter, each block
-    ended by a heading in capitals. With `inline`, any paragraph `note` matches is one."""
+    ended by a heading in capitals. With `inline`, any paragraph `note` matches is one.
+    `marks` finds a transcriber's mark the book does not print, which leaves each of the
+    book's paragraphs (Balmes's "[n]" pointing to his notes, which are chapters)."""
     caller: re.Pattern = CALLER
     note: re.Pattern = NOTE
     heading: str | None = None
@@ -98,6 +100,7 @@ class NoteStyle:
     # several works of which one is built (5.6b's Turks, before Historical Sketches I's
     # Cicero).
     stop: str | None = None
+    marks: re.Pattern | None = None
 
 
 def _caps_line(text: str) -> bool:
@@ -142,7 +145,7 @@ def split_notes(paras: list[tuple[str, bool]], style: NoteStyle | str | None
             if not style.repeated:
                 break                     # the rest (an index) is left out
             continue
-        body.append(paras[k])
+        body.append((style.marks.sub("", text), paras[k][1]) if style.marks else paras[k])
         k += 1
     return body, notes
 
