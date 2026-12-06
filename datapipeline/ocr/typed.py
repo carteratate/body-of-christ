@@ -49,6 +49,7 @@ class TypedParagraph:
     volume: int
     pages: list[str] = field(default_factory=list)   # the printed pages it runs over
     continues: bool = False
+    italics: list[str] = field(default_factory=list)  # its runs in italics, in order
 
 
 # Pearse's page marker: `<span class=pb>|12</span>`, or `|vol2. p.1` where a file runs on
@@ -100,24 +101,59 @@ def read_pearse(path: Path, volume: int = 1, page: str | None = None
             continue
         pages: list[str | None] = []
         parts: list[str] = []
+        flags: list[bool] = []     # each part in italics or not
         for node in el.descendants:
             if getattr(node, "name", None) == "span" and "pb" in (node.get("class") or []):
                 vol, page = _marker(node) or (None, page)
                 volume = vol or volume
             elif isinstance(node, str) and not _in_marker(node):
                 parts.append(str(node))
+                flags.append(_in_italics(node, el))
                 if node.strip() and (not pages or pages[-1] != page):
                     pages.append(page)
         text = re.sub(r"\s+", " ", "".join(parts).replace("\xa0", " ")).strip()
         if not text or _BRACKETED.match(text) or _PEARSE_LINES.match(text):
             continue
-        out.append(TypedParagraph(text, volume, pages))
+        out.append(TypedParagraph(text, volume, pages, italics=_italic_runs(parts, flags)))
     # Text before the first file's first marker is on the page before it.
     first = _marker(markers[0])[1]
     for para in out:
         if None in para.pages:
             para.pages = [str(int(first) - 1) if p is None else p for p in para.pages]
     return out, volume, page
+
+
+def _in_italics(node, block) -> bool:
+    for a in node.parents:
+        if a is block:
+            return False
+        if getattr(a, "name", None) in ("i", "em"):
+            return True
+    return False
+
+
+def _italic_runs(parts: list[str], flags: list[bool]) -> list[str]:
+    """The paragraph's runs in italics, as its text reads them: neighbouring italic parts
+    with only spaces between them make one run."""
+    runs: list[str] = []
+    current: list[str] | None = None
+    for text, italic in zip(parts, flags):
+        if italic:
+            current = (current or []) + [text]
+        elif current is not None and not text.strip():
+            current.append(text)
+        else:
+            if current is not None:
+                runs.append(current)
+            current = None
+    if current is not None:
+        runs.append(current)
+    out = []
+    for run in runs:
+        t = re.sub(r"\s+", " ", "".join(run).replace("\xa0", " ")).strip()
+        if t:
+            out.append(t)
+    return out
 
 
 def _in_marker(node) -> bool:
@@ -169,7 +205,7 @@ def build_typed(workdir: WorkDir, sources: Path = SOURCES, passage_words: int | 
                        key=int)
         passages.append(OcrPassage(
             id=f"{i:04d}", leaves=[leaf_of[p] for p in pages], pages=pages, raw_ocr=raw,
-            cleaned=text, cut=False))
+            cleaned=text, cut=False, italics=[r for para in group for r in para.italics]))
     workdir.save_passages(passages)
     workdir.save_cleanup({**cleanup, "typed": {"reader": source.reader,
                                                "files": list(source.files),
@@ -233,8 +269,13 @@ def align_ocr(texts: list[str], ocr: str, k: int = 6) -> list[str]:
 
     # Each passage's stretch runs from where its first word falls to where the next
     # passage's does, so every OCR word between the two belongs to exactly one passage.
+    def next_anchor(i: int) -> int:
+        """Where the OCR has the first anchor at or after typed word `i`."""
+        x = bisect_left(ai, i)
+        return chain[x][1] if chain and x < len(chain) else len(words)
+
     # A start projected from the anchor before it never passes the anchor after it.
-    los = [min(to_ocr(start, False), to_ocr(start, True)) if end > start else None
+    los = [min(to_ocr(start, False), next_anchor(start)) if end > start else None
            for start, end in bounds]
     # A start projected from an anchor never falls before the one before it.
     floor = 0

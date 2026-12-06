@@ -47,6 +47,7 @@ SOURCE = "church-fathers"
 AUTHOR = "Cyril of Alexandria"
 MAX_CHARS = 3500
 MAX_SECTION_CHARS = 60_000
+EPIGRAPH = "epigraph"   # a `heads` value: the paragraph is marked as an epigraph, not a heading
 SHORT = 160      # a paragraph this short never ends a passage that more text follows
 
 
@@ -136,6 +137,13 @@ class _Para:
     text: str
     volume: int
     pages: list[str]
+    italics: list[str] = field(default_factory=list)   # its runs in italics, in order
+
+    @property
+    def all_italic(self) -> bool:
+        """Set wholly in italics, but for a verse's numbers: a verse Cyril sets out."""
+        letters = len(re.findall(r"[^\W\d_]", self.text))
+        return bool(letters) and len(re.findall(r"[^\W\d_]", "".join(self.italics))) >= 0.9 * letters
 
 
 @dataclass
@@ -174,10 +182,39 @@ def read_paragraphs(work: Work, texts: list[dict] | None = None) -> list[_Para]:
     out: list[_Para] = []
     for volume, data in enumerate(texts, 1):
         for p in data["passages"]:
+            runs = list(p.get("italics", []))
             for q in p["text"].split("\n\n"):
-                if q.strip():
-                    out.append(_Para(q.strip(), volume, p["pages"]))
+                if not q.strip():
+                    continue
+                # The passage's italic runs, in order, that this paragraph holds.
+                mine, at = [], 0
+                while runs and (i := q.find(runs[0], at)) >= 0:
+                    mine.append(runs.pop(0))
+                    at = i + len(mine[-1])
+                out.append(_Para(q.strip(), volume, p["pages"], mine))
     return out
+
+
+# Quotation marks for Scripture the translators set in italics (Carter, 6 Dec 2026): a
+# run of two words or more, in Latin letters, not already quoted. A comma, semicolon or
+# colon the run ends with stays outside the marks.
+_TRAILING = re.compile(r"[,;:]+$")
+
+
+def quoted(text: str, runs: list[str]) -> str:
+    out, at = [], 0
+    for run in runs:
+        i = text.find(run, at)
+        if i < 0:
+            continue
+        before = text[i - 1:i]
+        if len(run.split()) < 2 or not re.search(r"[A-Za-z]", run) or before in "\"“‘'" and before:
+            continue
+        trail = _TRAILING.search(run)
+        inner = run[:trail.start()] if trail else run
+        out += [text[at:i], "“", inner.rstrip(), "”", trail.group() if trail else ""]
+        at = i + len(run)
+    return "".join(out) + text[at:]
 
 
 def verse_of(text: str) -> tuple[int | None, list[int]] | None:
@@ -225,6 +262,11 @@ def sections(work: Work, texts: list[dict] | None = None) -> list[_Section]:
                 pending.append((text, 0))
             continue
         verse = verse_of(text)
+        # A verse Cyril sets out is an epigraph (#445), as the homilies' readings are: in
+        # italics as printed, so not quoted. Scripture quoted in the commentary is.
+        lemma = bool(book) and (verse is not None or para.all_italic) and not _CHAPTER.match(text)
+        if not lemma:
+            text = quoted(text, para.italics)
         section = out[-1]
         body = _VERSE_HEAD.sub("", text)
         opens = next((c for c, words in GOSPEL_CHAPTERS if c == chapter + 1
@@ -241,7 +283,9 @@ def sections(work: Work, texts: list[dict] | None = None) -> list[_Section]:
                 section = _opened_by_verse(out, _Section(book, chapter, para.volume,
                                                          first_verse=verses[0]))
             section.verses += [v for v in verses if not section.verses or v > section.verses[-1]]
+        if lemma:
             section.lemmas.add(text)
+            section.heads[text] = EPIGRAPH
         elif _CHAPTER.match(text):
             section.heads[text] = 2
         elif _CAPITALS.match(text) and book:
@@ -346,7 +390,8 @@ def build_document(work: Work, texts: list[dict] | None = None) -> Document:
                 f"{chapter_key}{PIECE_MARK}p{first + 1}"
                 + (f"-{seen[first]}" if seen[first] > 1 else ""))
             content, _ = prepend([], clean_text(body))
-            marks = [mark(a, b, level=section.heads[content[a:b]])
+            marks = [mark(a, b, role="epigraph") if section.heads[content[a:b]] == EPIGRAPH
+                     else mark(a, b, level=section.heads[content[a:b]])
                      for a, b in paragraphs(content) if content[a:b] in section.heads]
             reference = piece_reference(f"{work.title}, {section.label}", None, None,
                                         k, len(pieces))

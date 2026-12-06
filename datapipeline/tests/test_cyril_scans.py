@@ -84,3 +84,18 @@ def test_the_commentary_builds_from_both_volumes():
     assert closing.metadata["scan_id"] == cs.COMMENTARY_ON_JOHN.scans[0]
     # A verse set out goes with the paragraph under it, so a piece may run a little over.
     assert all(len(p.content) <= cs.MAX_CHARS + 600 for p in doc.passages)
+
+
+def test_scripture_in_italics_is_quoted_and_a_verse_set_out_is_an_epigraph(monkeypatch):
+    assert cs.quoted("says Isaiah, The beast shall honour Me, and so on.",
+                     ["The beast shall honour Me,"]) == "says Isaiah, “The beast shall honour Me”, and so on."
+    # One word, Greek, or a run already in quotation marks stays as it is.
+    assert cs.quoted("the Word, “In the beginning”, λόγος", ["Word,", "In the beginning", "λόγος"]) \
+        == "the Word, “In the beginning”, λόγος"
+    monkeypatch.setattr(cs, "GOSPEL_CHAPTERS", ())
+    texts = _texts([(["BOOK I.", "26 I baptize with water.", "He says, Behold the Lamb, plainly."],
+                     "7")])
+    texts[0]["passages"][0]["italics"] = ["I baptize with water.", "Behold the Lamb,"]
+    [section] = [s for s in cs.sections(cs.COMMENTARY_ON_JOHN, texts) if s.book]
+    assert section.heads["26 I baptize with water."] == cs.EPIGRAPH
+    assert section.paragraphs[-1] == "He says, “Behold the Lamb”, plainly."
