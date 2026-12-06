@@ -3,17 +3,25 @@ buttons that record the result as `python3 -m ocr check` does. Run on the machin
 holds the work directory, and open it from a phone or laptop:
 
     python3 -m ocr serve <work> [<work> ...] --by NAME --port 8090
+
+Where a work's config names a `reader_view` in its adapter, each passage also shows, folded
+under its text, how readers will see it once built: the quotation marks the build adds,
+the headings and epigraphs it marks, rejected words set apart and what it leaves out
+(Carter, 6 Dec 2026). The check is still of the text beside the images.
 """
 from __future__ import annotations
 
 import html
 import threading
+from collections.abc import Callable
+from importlib import import_module
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, quote
 from urllib.request import urlopen
 
 from ocr.gate import evaluate, record, start_check, text_hash
+from ocr.fixes import frozen_form
 from ocr.work import WORK_ROOT, WorkConfig, WorkDir
 
 # Page images, fetched once and served from here: a phone loading dozens of large scans
@@ -30,6 +38,11 @@ h1 { font-size: 22px; } h2 { font-size: 18px; margin-top: 2.5em; }
 img { width: 100%; border: 1px solid #8888; margin-bottom: 8px; }
 .done { color: #2a7a2a; font-weight: bold; } .diff { color: #b3261e; font-weight: bold; }
 button { font-size: 16px; padding: 8px 14px; margin: 6px 6px 6px 0; }
+details.view { margin: 8px 0; } details.view summary { cursor: pointer; font-weight: bold; }
+.view p { margin: 0 0 0.8em; } .view .heading { font-weight: bold; }
+.view .epigraph { font-style: italic; opacity: 0.8; border-left: 3px solid #8888; padding-left: 10px; }
+.view .rejected { border-left: 3px solid #b3261e88; padding-left: 10px; }
+.view .dropped { text-decoration: line-through; opacity: 0.55; }
 textarea { width: 100%; font-size: 16px; box-sizing: border-box; }
 """
 
@@ -54,6 +67,35 @@ def cached_image(config: WorkConfig, leaf: int, cache: Path = IMAGE_CACHE) -> Pa
     return path
 
 
+# How a role in the reader view is drawn, and what its tag says.
+_ROLES = {"text": "", "heading": "heading", "epigraph": "epigraph",
+          "rejected": "rejected", "dropped": "dropped"}
+
+
+def reader_view(workdir: WorkDir) -> Callable[[str], list[tuple[str, str]]] | None:
+    """The work's view of a passage as readers will see it, where its config names one:
+    the adapter's function given the work's passages in the frozen form."""
+    if not workdir.config.reader_view:
+        return None
+    module, _, name = workdir.config.reader_view.partition(":")
+    view = getattr(import_module(module), name)
+    data = frozen_form(workdir)
+    return lambda passage_id: view(data, passage_id)
+
+
+def _view_html(paragraphs: list[tuple[str, str]]) -> str:
+    out = []
+    for text, role in paragraphs:
+        css = _ROLES.get(role, "")
+        label = f" <small>({role})</small>" if role in ("heading", "epigraph", "rejected", "dropped") else ""
+        out.append(f"<p class='{css}'>{html.escape(text)}{label}</p>")
+    return ("<details class=view><summary>How readers will see it</summary>"
+            "<p><small>The same words, as the build sets them: quotation marks it adds, "
+            "headings and epigraphs it marks, rejected words set apart, and what it leaves "
+            "out (struck through). Not part of the check.</small></p>"
+            + "".join(out) + "</details>")
+
+
 def render(workdirs: list[WorkDir]) -> str:
     out = ["<!doctype html><meta charset=utf-8>",
            "<meta name=viewport content='width=device-width, initial-scale=1'>",
@@ -69,6 +111,7 @@ def render(workdirs: list[WorkDir]) -> str:
         out.append(f"<h1>{html.escape(wd.config.title)}</h1>{note}"
                    f"<p>{result.checked} of {result.required} checked.</p>")
         passages = {p.id: p for p in wd.passages()}
+        view = reader_view(wd)
         # A verdict the gate no longer counts, because the text changed after it, shows as
         # to check again, not as its old result.
         stale = set(result.stale)
@@ -87,7 +130,8 @@ def render(workdirs: list[WorkDir]) -> str:
             key = f"{html.escape(wd.config.work)}|{html.escape(p.id)}"
             out.append(
                 f"<h2 id='{key}'>{html.escape(p.id)}, {html.escape(p.page_ref())} {state}</h2>"
-                f"<div class=pair><div class=text>{html.escape(p.text)}</div><div>{images}</div></div>"
+                f"<div class=pair><div><div class=text>{html.escape(p.text)}</div>"
+                f"{_view_html(view(p.id)) if view else ''}</div><div>{images}</div></div>"
                 f"<form method=post><input type=hidden name=key value='{key}'>"
                 f"<input type=hidden name=shown value='{text_hash(p.text)}'>"
                 "<button name=result value=matches>Matches</button>"
