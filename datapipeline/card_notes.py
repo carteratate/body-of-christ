@@ -226,6 +226,10 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
                  "Fourth draws on other accounts."),),
     # Balmes prepared the French edition himself (his appendix was written for it), so
     # an English made from it is no caution on the passages.
+    "Written between 1876 and 1889 and first published in 1918, in Robert Bridges's "
+    "edition.": (
+        overview("Written between 1876 and 1889 and first published in 1918, in Robert "
+                 "Bridges's edition."),),
     "Written in Spanish (1842–1844) and published in French at the same time; this English "
     "translation was made from the French.": (
         overview("Written in Spanish (1842–1844) and published in French at the same time; "
@@ -589,6 +593,7 @@ WRITTEN_IN_ENGLISH = frozenset({
     "aa025880-d498-584b-9a94-3dcc53266306",   # The Catholic Church and Conversion
     "5c1570db-b85e-57de-8e9d-27ecf862994a",   # Lectures on the History of the Turks
     "840e4eb1-2f80-57f1-ad88-c95870dbfbc7",   # The Dream of Gerontius
+    "762b9768-b760-5ce2-bf12-434f6782c9e2",   # Poems of Gerard Manley Hopkins
 })
 
 

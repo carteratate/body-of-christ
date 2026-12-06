@@ -58,26 +58,45 @@ def _joined(block: str) -> str:
     return out
 
 
-def paragraphs(text: str, verse: bool = False) -> list[tuple[str, bool]]:
+def paragraphs(text: str, verse: bool | str = False) -> list[tuple[str, bool]]:
     """The text's paragraphs, each on one line (its wrapped lines joined by a space, or
     with none after a line that ends in a word's hyphen: a transcriber wraps a compound
     there, "self-" over "knowledge"), italic marks and illustrations' captions out, each
     with whether it was set in italics throughout. With `verse` (a poem: 5.6b's Dream of
     Gerontius), the line numbers printed in the margin go, and a block whose every line is
-    indented is verse: its lines are kept, joined by a line break."""
+    indented is verse: its lines are kept, joined by a line break. With `verse` the text of
+    a heading (a book of short poems set flush or barely indented: 5.6b's Hopkins), every
+    block after that heading of two lines or more that is not in italics (a poem's title)
+    is verse, however it is indented."""
     out = []
+    from_here = False
     for block in re.split(r"\n[ \t]*\n", text):
         lines = [line for line in block.splitlines() if line.strip()]
-        if verse:
+        if isinstance(verse, str):
+            joined = _joined("\n".join(lines))
+            # A title's italics may run on into the next block ("_12" "The Windhover:"
+            # over "to Christ our Lord_"): a block with an italic mark unpaired is no verse.
+            if from_here and len(lines) > 1 and joined.count("_") % 2 == 0 \
+                    and not ALL_ITALIC.match(joined):
+                # A row of dots marking a gap in a fragment is no line of the poem.
+                para = "\n".join(line.strip() for line in lines
+                                  if not re.fullmatch(r"[.\s]+", line))
+                out.append((ITALIC.sub(r"\1", para), False))
+                continue
+            from_here = from_here or ITALIC.sub(r"\1", joined) == verse
+        if verse is True:
             lines = [LINE_NUMBER.sub("", line) for line in lines]
-        if verse and lines and all(line.startswith(VERSE_INDENT) for line in lines):
+        if verse is True and lines and all(line.startswith(VERSE_INDENT) for line in lines):
             para = "\n".join(line.strip() for line in lines)
             out.append((ITALIC.sub(r"\1", para), False))
             continue
         para = _joined("\n".join(lines))
         if not para or ILLUSTRATION.match(para):
             continue
-        out.append((ITALIC.sub(r"\1", para), bool(ALL_ITALIC.match(para))))
+        # An italic mark left alone at a paragraph's edge: the transcriber's italics run
+        # across a blank line (Hopkins's "_36 The Leaden Echo …" over "(Maidens' song …)_").
+        out.append((re.sub(r"^_(?=\S)|(?<=\S)_$", "", ITALIC.sub(r"\1", para)),
+                    bool(ALL_ITALIC.match(para))))
     return out
 
 

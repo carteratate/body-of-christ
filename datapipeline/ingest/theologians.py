@@ -98,6 +98,8 @@ SUSO_LIFE_NOTE = ("Written in the third person about \"the Servitor\" and finish
 WISDOM_NOTE = ("Translated from Cardinal Diepenbrock's German, with Walter Hilton's \"Parable "
                "of the Pilgrim\", from the Scale of Perfection in Augustine Baker's "
                "abridgement, set before it.")
+HOPKINS_NOTE = ("Written between 1876 and 1889 and first published in 1918, in Robert "
+                "Bridges's edition.")
 HANFORD_KERSHAW_1851 = "Hanford and Kershaw (1849), revised (Baltimore, 1851)"
 BALMES_NOTE = ("Written in Spanish (1842–1844) and published in French at the same time; "
                "this English translation was made from the French.")
@@ -130,7 +132,8 @@ class ThmlWork:
     # provenance, and how it prints its notes.
     ebook: int | None = None
     note_style: gutenberg_text.NoteStyle | None = None
-    verse: bool = False        # a poem: its indented blocks are verse (`gutenberg_text`)
+    verse: bool | str = False  # a poem: its indented blocks are verse, or every block
+                               # after the heading named (`gutenberg_text.paragraphs`)
 
     @property
     def source_key(self) -> str:
@@ -467,6 +470,9 @@ _NOTE_CALL = re.compile(r"\[\d+\](?=\u2063)")
 # file reads, as it should read). The Ninth Meditation's subject reads "upon to you"; the
 # same file's contents, from the same edition, prints "open to you".
 TEXT_FIXES = {("desales-devout_life.xml", "iii.xvii-p2"): (("upon to you", "open to you"),),
+              # Hopkins's St. Winefred's Well, No. 58 in the edition and in Bridges's notes
+              # ("58. ST. WINEFRED."), is numbered 53 in the transcription.
+              ("pg22403.txt", "p359"): (("53 St. Winefred's Well", "58 St. Winefred's Well"),),
               # The editors' remarks Bernard's file prints in brackets or parentheses inside
               # the text: a cross-reference, three variant readings, a "[sic]" on the
               # print's misspelling, a gloss, an alternative rendering and "cited from
@@ -945,7 +951,7 @@ def _ignatius_walk(div, book: str | None, prefix: str | None, out: list,
 _AUTOBIOGRAPHY = ("v", "vi", "vii", "viii", "ix", "x", "xi", "xii")
 _CHAPTER_NUMBER = re.compile(r"^CHAPTER ([IVXL]+)$")
 # Short words the title case capitalizes inside a summary ("Wounded At the Siege").
-_MINOR_WORDS = re.compile(r"(?<=\s)(?:At|As|Into)(?=\s)")
+_MINOR_WORDS = re.compile(r"(?<![.:]\s)(?<=\s)(?:At|As|Into)(?=\s)")
 
 
 def _autobiography_chapters(root):
@@ -1029,6 +1035,13 @@ TEXT_APPARATUS = {
     # contents, the table of notes and the title repeated over Chapter I; and the second
     # appendix (the Latin of the passages Chapter XLIX quotes, rule E), the index
     # and the transcriber's notes.
+    # Hopkins: Bridges's title page, dedication, sonnet to Hopkins and the transcriber's
+    # notes; the Early Poems and No. 52, "Summa", written before his reception (rule A, R1
+    # addendum); No. 67, which the edition gives in facsimile and the transcription leaves
+    # out but for its first line; and Bridges's preface to his notes and his notes.
+    "pg22403.txt": ((None, "AUTHOR'S PREFACE"), ("EARLY POEMS", "POEMS 1876-1889"),
+                    ("52 Summa", "53"), ("67 On a piece of music", "68"),
+                    ("EDITOR'S NOTES", None)),
     "pg50436.txt": ((None, "AUTHOR'S PREFACE."),
                     ("PREFACE TO THE AMERICAN EDITION.", "CHAPTER I."),
                     (("APPENDIX.", "NOTE (a), p. 289."), None)),
@@ -2105,6 +2118,82 @@ def _balmes_chapters(root):
     return _text_chapters(_cut(paras, classify, "pg50436.txt"))
 
 
+# --------------------------------------------------------------------------- Hopkins
+
+# Poems of Gerard Manley Hopkins, now first published, edited with notes by Robert Bridges
+# (Humphrey Milford, 1918; Project Gutenberg eBook 22403): Hopkins's preface on his prosody,
+# the Poems of 1876-1889 (Nos. 4 to 51) and the Unfinished Poems and Fragments (53 to 72),
+# each poem a chapter labelled by Bridges's number and its title, or its first line
+# ("41. No worst, there is none"). A section's heading leads its first poem; a poem's
+# number and title lead it, level 1, and its subtitle, a part ("PART THE FIRST") or an
+# act is level 2. The poems are read as verse, a line a line (`verse` names the heading
+# they start after). Left out (`TEXT_APPARATUS`): Bridges's dedication, sonnet and notes;
+# the Early Poems and "Summa", written before Hopkins was received into the Church on 21
+# October 1866 (rule A); No. 67, given in facsimile; the transcriber's page numbers
+# "(1)" to "(7)" in the preface and Bridges's two notes there ("* (*That is, the MS. …)"),
+# by `NoteStyle.marks`, which spares Hopkins's own "(1) it is the rhythm …".
+_HOPKINS_POEM = re.compile(r"^(\d+)(?: (.+))?$")
+_HOPKINS_SECTIONS = {"POEMS 1876-1889": "Poems 1876–1889",
+                     "UNFINISHED POEMS & FRAGMENTS": "Unfinished Poems and Fragments"}
+
+
+def _first_line(paras, k: int) -> str:
+    """An untitled poem's first line, the first of the verse at or after `k`, as its
+    label, to its first stop: the printer's capitals on its opening words set as words
+    ("NO worst, there is none." to "No worst, there is none"; "I WAKE and feel" to "I wake
+    and feel")."""
+    verse = next(p for p in paras[k:] if p.tag == "verse")
+    words = re.split(r"(?<=[.!?]) ", _text(verse[0]))[0].rstrip(" .,;:!?-").split(" ")
+    for i, word in enumerate(words):
+        if not (len(word) > 1 and word.isupper()):
+            if word != "I":
+                break
+            continue
+        words[i] = word.capitalize() if i == 0 else word.lower()
+    return " ".join(words)
+
+
+def _hopkins_chapters(root):
+    paras = list(root[0])
+    apparatus = text_apparatus("pg22403.txt", [_text(p) for p in paras])
+    state = {"book": None}
+
+    def classify(k, text, unit):
+        if k in apparatus:
+            return "drop"
+        if text == "AUTHOR'S PREFACE":
+            return _Unit(None, "Author's Preface")
+        if text in _HOPKINS_SECTIONS:
+            state["book"] = _HOPKINS_SECTIONS[text]
+            return _Unit(state["book"], "Section")          # takes its first poem's label
+        prose = paras[k].tag == "p"                # a verse block is the poem's lines
+        if state["book"] and prose and (m := _HOPKINS_POEM.match(text)):
+            title = m.group(2)
+            nxt = paras[k + 1]
+            if title is None and nxt.tag == "p" and nxt.get("class") != "italic":
+                state["title"] = True           # its title is the next line (No. 28)
+                return _Unit(state["book"], m.group(1))
+            if title is None:                   # untitled, or No. 50's Latin title
+                title = _first_line(paras, k + 1)
+            elif _caps(title):
+                title = _caps_title(title)
+            # A title to its colon ("The Silver Jubilee: To James First Bishop of …").
+            return _Unit(state["book"], f"{m.group(1)}. {title.split(':')[0].rstrip(';')}")
+        if state.pop("title", False):
+            unit.label += ". " + text
+            return "title"
+        if state["book"] and unit is not None and unit.body == 0 and prose:
+            return "subheading"                 # a subtitle, a part's or an act's line
+        if state["book"] and (_caps(text) or text.startswith("Act II.")) and prose:
+            return "subheading"                 # "PART THE SECOND", "THE GOLDEN ECHO"
+        return "text"
+
+    # A poem can be all verse, which the builder's length test (paragraphs only) would read
+    # as empty.
+    return [(book, div, replace(plan, any_length=True))
+            for book, div, plan in _text_chapters(_cut(paras, classify, "pg22403.txt"))]
+
+
 # --------------------------------------------------------------------------- Gerontius
 
 # The Dream of Gerontius (1865), in Maurice Francis Egan's edition (Longmans, 1903; the
@@ -3078,6 +3167,14 @@ WORKS: tuple[ThmlWork, ...] = (
              translation=SCUDDER_1905, chapters=_catherine_letters_chapters, genre="letter",
              title_classes=frozenset({_HEADING_CLASS}), ebook=7403,
              notes=CATHERINE_LETTERS_NOTE),
+    # Hopkins wrote in English: no translation (`card_notes.WRITTEN_IN_ENGLISH`).
+    ThmlWork(file="pg22403.txt", url="https://www.gutenberg.org/cache/epub/22403/pg22403.txt",
+             title="Poems of Gerard Manley Hopkins", author="Gerard Manley Hopkins",
+             year=1889, translation=None, chapters=_hopkins_chapters, genre="poem",
+             title_classes=frozenset({_HEADING_CLASS}), ebook=22403, notes=HOPKINS_NOTE,
+             verse="(7) EARLY POEMS",
+             note_style=gutenberg_text.NoteStyle(
+                 marks=re.compile(r"\([1-7]\) ?+(?![Ii]t )|\* \(\*[^)]*\)"))),
     ThmlWork(file="pg50436.txt", url="https://www.gutenberg.org/cache/epub/50436/pg50436.txt",
              title="Protestantism and Catholicity Compared in Their Effects on the "
                    "Civilization of Europe",
