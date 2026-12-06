@@ -1187,14 +1187,14 @@ def test_npnf104_credits_the_opponents_augustine_answers():
     assert mani[0][0].content.endswith("abide in everlasting life.\"")
     # Petilian and the bishops of Carthage, each sentence its own part.
     petilian = authored(docs["Answer to the Letters of Petilian, the Donatist"])
-    assert sum(who == "Petilian the Donatist" for _, who in petilian) == 133
+    assert sum(who == "Petilian the Donatist" for _, who in petilian) == 131
     # Book II's first quotation follows "In the very beginning of the letter"; the long
     # quotations in Books I and III are cut out of Augustine's paragraphs, an interrupted
     # one whole, and the Donatist council of Bagai's sentence is its own.
     assert any(p.content.startswith("2. In the very beginning of the letter Petilianus said")
                for p, who in petilian if who == "Petilian the Donatist")
     assert sum(who == "Petilian the Donatist" and p.chapter_label.startswith("Book III")
-               for p, who in petilian) == 22
+               for p, who in petilian) == 20
     assert sum(who == "Donatist Council of Bagai" for _, who in petilian) == 2
     where = next(p for p, who in petilian if who == "Petilian the Donatist"
                  and p.content.startswith("36. \"And where,\" he says,"))

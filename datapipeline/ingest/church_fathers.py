@@ -1778,7 +1778,6 @@ _QUOTATIONS = (
     ('v.v.v.xxxvi-p1', '"Although this,', 'those whom we cast out."', *_PETILIAN),
     ('v.v.v.xliv-p1', '"This being so,', 'treasure, bringeth forth evil things,\u2019"', *_PETILIAN),
     ('v.v.v.l-p2', '"This is the', 'flee ye to a third"', *_PETILIAN),
-    ('v.v.v.li-p1', '"For you asserted,', 'by whom he is baptized."', *_PETILIAN),
     ('v.v.v.li-p1', '"This assertion is', 'in the name of C\u00e6cilianus."', *_PETILIAN),
     ('v.v.v.lii-p1', '"The conscience,', 'receives not faith but guilt."', *_PETILIAN),
     ('v.v.v.lii-p1', '"For everything has', 'his washing profiteth him nothing.\u2019"', *_PETILIAN),
@@ -1961,7 +1960,11 @@ def _speaker_runs(filename, elem, head, parent_map):
             continue
         quoted = _QUOTED_IDS.get(b.get("id"))
         m = pattern.match(t) if pattern is not None and quoted is None else None
-        if quoted is not None or m:
+        if quoted is not None and current is not None and current[0] == quoted[0] \
+                and _QUOTED_IDS.get(current[2][-1].get("id")) == quoted:
+            # A quotation going on into the next paragraph (§25's verse) stays one part.
+            current[2].append(b)
+        elif quoted is not None or m:
             who, short_name = quoted or (name or _ascii_ae(m.group("who")), None)
             current = [who, short_name or short or who, [b]]
             runs.append(current)
