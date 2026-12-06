@@ -203,7 +203,7 @@ NPNF_WORKS = {
     # 5.6a part 2: Jerome (Fremantle, 1893). The letters Fremantle only summarises are not
     # read (`npnf206.SUMMARY_ONLY`); his prolegomena and prefaces are not either.
     npnf206.FILE: (
-        NpnfWork("v", "Jerome", "Letters", skip=npnf206.SUMMARY_ONLY, letters=True,
+        NpnfWork("v", "Jerome", "Letters of Jerome", skip=npnf206.SUMMARY_ONLY, letters=True,
                  style="jerome"),
         *(NpnfWork(div, "Jerome", title, style="jerome") for div, title in (
             ("vi.i", "The Life of Paulus the First Hermit"),

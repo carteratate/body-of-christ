@@ -47,6 +47,21 @@ COUNTS = {
     ("On the Councils of Ariminum and Seleucia", "xxii.ii.ii/part-p189"): 1,
     ("Letters of Athanasius", "xxv.iii.iv.xi/part-p23"): 3,
     ("The Historia Acephala", "xxv.ii.ii/part-p51"): 1,
+    # 5.6a part 2, NPNF2-06: Jovinian, Helvidius and Origen in Jerome (Carter, 5 Dec 2026).
+    ("The Perpetual Virginity of Blessed Mary", "vi.v/ch-p15"): 1,
+    ("The Perpetual Virginity of Blessed Mary", "vi.v/ch-p48"): 1,
+    ("The Perpetual Virginity of Blessed Mary", "vi.v/ch-p61"): 1,
+    ("The Perpetual Virginity of Blessed Mary", "vi.v/ch-p73"): 1,
+    ("To Pammachius Against John of Jerusalem", "vi.viii/ch-p89"): 2,
+    ("Letters of Jerome", "v.CXXIV/q-p8"): 11,
+    ("Against Jovinianus", "vi.vi.I/ch-p24"): 1,
+    ("Against Jovinianus", "vi.vi.I/ch-p25/q-p32"): 1,
+    ("Against Jovinianus", "vi.vi.I/ch-p43"): 2,
+    ("Against Jovinianus", "vi.vi.II/ch-p7"): 1,
+    ("Against Jovinianus", "vi.vi.II/ch-p77"): 1,
+    ("Against Jovinianus", "vi.vi.II/ch-p214"): 1,
+    ("Against Jovinianus", "vi.vi.II/ch-p218"): 1,
+    ("Against Jovinianus", "vi.vi.II/ch-p225"): 1,
 }
 
 
