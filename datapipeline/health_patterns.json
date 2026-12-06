@@ -691,7 +691,7 @@
   "not_after": [
    "\\b[ivxlc]+[.,;]?[\"”’)]?$",
    "\\d[.:][\"”’)]?$",
-   "\\b(?:[Vv]er|[Bb]k|[Cc]f|sess|cap|constitut|ch|chap|c|p|pp|vol|n|[Nn]o|[Nn]os|art|q|a|sect|sec|lib|ep|hom|serm|Trin)\\.[\"”’)]?$",
+   "\\b(?:[Vv]er|[Bb]k|[Cc]f|sess|cap|constitut|ch|chap|c|p|pp|vol|n|[Nn]o|[Nn]os|art|q|a|sect|sec|lib|ep|hom|serm|Trin|ann)\\.[\"”’)]?$",
    "\\bAAS\\.? \\[$",
    "\\b[Cc]hapter(?: \\d{1,3})? \\[$",
    "\\b[a-z]+ty-(?:first|second|third|fourth|fifth|sixth|seventh|eighth|ninth) \\[$",
