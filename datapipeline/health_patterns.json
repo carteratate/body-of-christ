@@ -260,6 +260,15 @@
    "840e4eb1-2f80-57f1-ad88-c95870dbfbc7",
    "7358e7bf-9c55-5f34-8eca-73fa7b65c095",
    "269594b9-b927-5d51-ae74-2d7e27f835c0",
+   "e781bd12-6c7a-534e-a786-63dded3af173",
+   "9490505e-f6e5-51b8-8062-cb1e146f326a",
+   "03cb2d4b-b43c-5837-b0de-5bc91cfd6a7f",
+   "4d943ba9-5798-578f-9b01-76c7831c3997",
+   "dbae1e36-3351-5963-abc4-1e448eafb63f",
+   "ade0e50a-7039-52ba-a24f-d3a6f57f74c5",
+   "ddbc7996-a591-52de-b7b1-32db5561afc7",
+   "3ac889d8-ad8a-5483-af4b-4260c5af6e52",
+   "eaff0614-6667-5bf8-86a5-0c188f2781a6",
    "e855ebc6-71d5-5800-ac93-204bb3ca3e1a"
   ],
   "authors": {
@@ -656,6 +665,242 @@
     {
      "text": "2. What then is the reward of so great a change? What is the recompense?",
      "reason": "a numbered section of the homily opening with a question, not a heading"
+    }
+   ],
+   "03cb2d4b-b43c-5837-b0de-5bc91cfd6a7f": [
+    {
+     "text": "DEO GRATIAS",
+     "reason": "the explicit closing the treatise (the scribe's or printer's), not a heading"
+    },
+    {
+     "text": "DEO GRATIS",
+     "reason": "the explicit closing the treatise (the scribe's or printer's), not a heading"
+    },
+    {
+     "text": "EXPLICIT",
+     "reason": "the explicit closing the treatise (the scribe's or printer's), not a heading"
+    },
+    {
+     "text": "FINIS",
+     "reason": "the explicit closing the treatise (the scribe's or printer's), not a heading"
+    },
+    {
+     "text": "FINIT EPISTOLA",
+     "reason": "the explicit closing the treatise (the scribe's or printer's), not a heading"
+    },
+    {
+     "text": "Finis. DEO GRATIAS",
+     "reason": "the explicit closing the treatise (the scribe's or printer's), not a heading"
+    }
+   ],
+   "4d943ba9-5798-578f-9b01-76c7831c3997": [
+    {
+     "text": "Then spake the spirit to the soul--",
+     "reason": "a sentence leading into the speech that follows, not a heading"
+    },
+    {
+     "text": "Then spake the soul in joyful fear--",
+     "reason": "a sentence leading into the speech that follows, not a heading"
+    },
+    {
+     "text": "The Herald said--",
+     "reason": "a sentence leading into the speech that follows, not a heading"
+    },
+    {
+     "text": "But the soul made answer--",
+     "reason": "a sentence leading into the speech that follows, not a heading"
+    },
+    {
+     "text": "Thus spake the soul to her desire--",
+     "reason": "a sentence leading into the speech that follows, not a heading"
+    },
+    {
+     "text": "Then spake the Host--",
+     "reason": "a sentence leading into the speech that follows, not a heading"
+    },
+    {
+     "text": "Then sped the messenger swiftly home, and said--",
+     "reason": "a sentence leading into the speech that follows, not a heading"
+    },
+    {
+     "text": "And they ask--",
+     "reason": "a sentence leading into the speech that follows, not a heading"
+    },
+    {
+     "text": "The soul said--",
+     "reason": "a sentence leading into the speech that follows, not a heading"
+    },
+    {
+     "text": "Then doth God praise the soul, and the words of His praise sound sweetly, thus--",
+     "reason": "a sentence leading into the speech that follows, not a heading"
+    },
+    {
+     "text": "The soul saith--",
+     "reason": "a sentence leading into the speech that follows, not a heading"
+    }
+   ],
+   "dbae1e36-3351-5963-abc4-1e448eafb63f": [
+    {
+     "text": "ROBERT HUGH BENSON HARE STREET HOUSE, BUNTINGFORD EASTER, 1913",
+     "reason": "the preface's signature, place and date"
+    }
+   ],
+   "ddbc7996-a591-52de-b7b1-32db5561afc7": [
+    {
+     "text": "Church of our Lady of Lourdes, New York, Lent, 1914",
+     "reason": "the preface's place and date, under its signature"
+    }
+   ],
+   "3ac889d8-ad8a-5483-af4b-4260c5af6e52": [
+    {
+     "text": "They are afraid to tell the truth of her, for",
+     "reason": "the Introduction's lead-in to the couplet it quotes"
+    },
+    {
+     "text": "Q. By what special ordinance of Christ are sins committed after Baptism to be pardoned?",
+     "reason": "a question of the Episcopal catechism Chapter XXVI quotes, its answer after it"
+    },
+    {
+     "text": "Q. Who is the minister of absolution?",
+     "reason": "a question of the Episcopal catechism Chapter XXVI quotes, its answer after it"
+    },
+    {
+     "text": "Q. Do you mean that a Priest can really absolve?",
+     "reason": "a question of the Episcopal catechism Chapter XXVI quotes, its answer after it"
+    },
+    {
+     "text": "Q. In what place of the Holy Scripture is it recorded that Christ gave this power to the priesthood?",
+     "reason": "a question of the Episcopal catechism Chapter XXVI quotes, its answer after it"
+    },
+    {
+     "text": "Q. What does the prayer-book (or Book of Common Prayer) say?",
+     "reason": "a question of the Episcopal catechism Chapter XXVI quotes, its answer after it"
+    },
+    {
+     "text": "Q. For what purpose hath Christ given this power to Priests to pronounce absolution in His name?",
+     "reason": "a question of the Episcopal catechism Chapter XXVI quotes, its answer after it"
+    },
+    {
+     "text": "Q. What must precede the absolution of the penitent?",
+     "reason": "a question of the Episcopal catechism Chapter XXVI quotes, its answer after it"
+    },
+    {
+     "text": "Q. What is weighty matter?",
+     "reason": "a question of the Episcopal catechism Chapter XXVI quotes, its answer after it"
+    },
+    {
+     "text": "Q. At what times in particular does the Church so order?",
+     "reason": "a question of the Episcopal catechism Chapter XXVI quotes, its answer after it"
+    },
+    {
+     "text": "Q. Is there any other class of persons to whom confession is profitable?",
+     "reason": "a question of the Episcopal catechism Chapter XXVI quotes, its answer after it"
+    },
+    {
+     "text": "1864.--France 9 5",
+     "reason": "a row of Chapter XXVI's table of convictions and executions"
+    },
+    {
+     "text": "1867.--England and Wales 27 10",
+     "reason": "a row of Chapter XXVI's table of convictions and executions"
+    },
+    {
+     "text": "Ireland 3 0",
+     "reason": "a row of Chapter XXVI's table of convictions and executions"
+    },
+    {
+     "text": "Ireland: 19 homicides to the million of inhabitants",
+     "reason": "a row of Chapter XXVI's list of homicides"
+    },
+    {
+     "text": "France: 31",
+     "reason": "a row of Chapter XXVI's list of homicides"
+    },
+    {
+     "text": "England: 4",
+     "reason": "a row of Chapter XXVI's list of homicides"
+    },
+    {
+     "text": "Holland 4.0",
+     "reason": "a row of Chapter XXVI's table of illegitimacy"
+    },
+    {
+     "text": "Switzerland 5.5",
+     "reason": "a row of Chapter XXVI's table of illegitimacy"
+    },
+    {
+     "text": "Prussia (Protestant) 10.0",
+     "reason": "a row of Chapter XXVI's table of illegitimacy"
+    },
+    {
+     "text": "England and Wales 6.5",
+     "reason": "a row of Chapter XXVI's table of illegitimacy"
+    },
+    {
+     "text": "Sweden and Norway 9.6",
+     "reason": "a row of Chapter XXVI's table of illegitimacy"
+    },
+    {
+     "text": "Scotland 10.1",
+     "reason": "a row of Chapter XXVI's table of illegitimacy"
+    },
+    {
+     "text": "Denmark 11.0",
+     "reason": "a row of Chapter XXVI's table of illegitimacy"
+    },
+    {
+     "text": "German States 14.8",
+     "reason": "a row of Chapter XXVI's table of illegitimacy"
+    },
+    {
+     "text": "Wurtemburg 16.4",
+     "reason": "a row of Chapter XXVI's table of illegitimacy"
+    },
+    {
+     "text": "Italy 5.1",
+     "reason": "a row of Chapter XXVI's table of illegitimacy"
+    },
+    {
+     "text": "Spain 5.5",
+     "reason": "a row of Chapter XXVI's table of illegitimacy"
+    },
+    {
+     "text": "France 7.2",
+     "reason": "a row of Chapter XXVI's table of illegitimacy"
+    },
+    {
+     "text": "Prussia (Catholic) 6.5",
+     "reason": "a row of Chapter XXVI's table of illegitimacy"
+    },
+    {
+     "text": "Belgium 7.2",
+     "reason": "a row of Chapter XXVI's table of illegitimacy"
+    },
+    {
+     "text": "Austria 11.1",
+     "reason": "a row of Chapter XXVI's table of illegitimacy"
+    },
+    {
+     "text": "Ireland 3.0",
+     "reason": "a row of Chapter XXVI's table of illegitimacy"
+    }
+   ],
+   "eaff0614-6667-5bf8-86a5-0c188f2781a6": [
+    {
+     "text": "12. The means chosen may be of four several characters:--",
+     "reason": "a numbered paragraph leading into its list"
+    },
+    {
+     "text": "In that sleep of death what dreams may come!--",
+     "reason": "a line of Hamlet quoted"
+    },
+    {
+     "text": "He will hold thee-- Something better than his dog, a little dearer than his horse",
+     "reason": "lines of Tennyson quoted"
+    },
+    {
+     "text": "The ruler is the servant of the good of the people, not of the will of the people, except inasmuch as--",
+     "reason": "a sentence leading into its list"
     }
    ]
   }

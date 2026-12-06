@@ -2,7 +2,14 @@ import os
 
 import pytest
 
-from ingest.catechism import build_document, _DEFAULT_SRC
+import build_cache
+from ingest import catechism
+from ingest.catechism import _DEFAULT_SRC
+
+
+def build_document(src):
+    """The Catechism build from the real source, through the build cache."""
+    return build_cache.cached(catechism.build_document, src)
 
 pytestmark = [
     pytest.mark.sources,
@@ -121,8 +128,7 @@ def test_contents_tree_passes_the_contract_and_reaches_every_chapter(doc):
 
 
 def test_contents_tree_labels_are_us_headings():
-    from ingest.catechism import build
-    assert build(_DEFAULT_SRC).unlabelled == []
+    assert build_cache.cached(catechism.build, _DEFAULT_SRC).unlabelled == []
 
 
 def test_contents_tree_ranges_cover_every_paragraph_once(doc):

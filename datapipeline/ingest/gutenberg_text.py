@@ -36,17 +36,71 @@ ITALIC = re.compile(r"_([^_]+)_")
 ALL_ITALIC = re.compile(r"^_[^_]+_\.?$")
 
 
-def book_text(raw: str) -> str:
-    """The book: what stands between the START and END lines."""
+def book_text(raw: str, columns: tuple[tuple[str, tuple[int, ...]], ...] = (),
+              fixes: tuple[tuple[str, str], ...] = ()) -> str:
+    """The book: what stands between the START and END lines, with each table printed in
+    columns (`columns`: its header line and where each column starts) read column by
+    column (`unfold_columns`), and each of `fixes` (printed lines, as they should read)
+    made, a table the reader cannot set out otherwise. A fix that is not found is an
+    error."""
     start, end = START.search(raw), END.search(raw)
     if not start or not end:
         raise ValueError("no Project Gutenberg START and END lines")
-    return raw[start.end():end.start()]
+    text = raw[start.end():end.start()]
+    for header, starts in columns:
+        text = unfold_columns(text, header, starts)
+    for printed, read in fixes:
+        if text.count(printed) != 1:
+            raise ValueError(f"book fix not found once: {printed[:40]!r}")
+        text = text.replace(printed, read)
+    return text
 
 
-# A line's number in the right margin ("… my brow,                10"), after its text.
-LINE_NUMBER = re.compile(r"(?<=\S)\s{2,}\d+$")
-VERSE_INDENT = "    "
+_COLUMN_GAP = re.compile(r"\S {2,}\S")
+
+
+def unfold_columns(text: str, header: str, starts: tuple[int, ...]) -> str:
+    """A table set in fixed-width columns, a row to a block of lines and the blocks parted
+    by blank lines (5.6b's Gibbons, "Apostolic Church. Catholic Church. Protestant
+    Churches."), read column by column: each row's columns become paragraphs of their
+    own, in order, so a sentence no longer runs across its neighbours. The header line
+    stays. The table ends at the first block whose first line has no gap of two spaces or
+    more between words, as a row's has between its columns. A word that crosses a
+    column's start is an error."""
+    lines = text.split("\n")
+    at = next((k for k, line in enumerate(lines) if line.rstrip() == header), None)
+    if at is None:
+        raise ValueError(f"table header not found: {header[:40]!r}")
+    out = lines[:at + 1]
+    k = at + 1
+    while k < len(lines):
+        if not lines[k].strip():
+            out.append(lines[k])
+            k += 1
+            continue
+        block = []
+        while k < len(lines) and lines[k].strip():
+            block.append(lines[k])
+            k += 1
+        if not _COLUMN_GAP.search(block[0]):
+            out += block              # the text after the table: no gap between columns
+            break
+        cells: list[list[str]] = [[] for _ in starts]
+        for line in block:
+            for c in starts[1:]:
+                if c < len(line) and line[c - 1] != " " and line[c] != " ":
+                    raise ValueError(f"a word crosses column {c}: {line!r}")
+            for n, (a, b) in enumerate(zip(starts, (*starts[1:], None))):
+                cell = line[a:b].strip()
+                if cell:
+                    cells[n].append(cell)
+        for n, cell in enumerate(cells):
+            if cell:
+                out += ([""] if n else []) + cell
+    out += lines[k:]
+    return "\n".join(out)
+
+
 _HYPHEN_END = re.compile(r"[^\W\d_]-$")
 
 
@@ -59,19 +113,36 @@ def _joined(block: str) -> str:
     return out
 
 
-def paragraphs(text: str, verse: bool = False) -> list[tuple[str, bool]]:
+# A line's number in the right margin ("… my brow,                10"), after its text.
+LINE_NUMBER = re.compile(r"(?<=\S)\s{2,}\d+$")
+VERSE_INDENT = 4
+# A book whose verse is indented less (`verse` given as its indent: Bevan's Mechthild, 2)
+# centres its titles further in; a block every line of which is indented this far is a
+# title, one paragraph, not verse.
+TITLE_INDENT = 7
+
+
+def _indent(line: str) -> int:
+    return len(line) - len(line.lstrip(" "))
+
+
+def paragraphs(text: str, verse: bool | int = False) -> list[tuple[str, bool]]:
     """The text's paragraphs, each on one line (its wrapped lines joined by a space, or
     with none after a line that ends in a word's hyphen: a transcriber wraps a compound
     there, "self-" over "knowledge"), italic marks and illustrations' captions out, each
     with whether it was set in italics throughout. With `verse` (a poem: 5.6b's Dream of
     Gerontius), the line numbers printed in the margin go, and a block whose every line is
-    indented is verse: its lines are kept, joined by a line break."""
+    indented is verse: its lines are kept, joined by a line break. `verse` may give the
+    indent in spaces (`VERSE_INDENT` for True); then a block indented `TITLE_INDENT` or
+    more is a title."""
     out = []
+    indent = VERSE_INDENT if verse is True else int(verse)
     for block in re.split(r"\n[ \t]*\n", text):
         lines = [line for line in block.splitlines() if line.strip()]
         if verse:
             lines = [LINE_NUMBER.sub("", line) for line in lines]
-        if verse and lines and all(line.startswith(VERSE_INDENT) for line in lines):
+        if verse and lines and all(_indent(line) >= indent for line in lines) and not (
+                verse is not True and min(map(_indent, lines)) >= TITLE_INDENT):
             para = "\n".join(line.strip() for line in lines)
             out.append((ITALIC.sub(r"\1", para), False))
             continue
@@ -184,12 +255,14 @@ def match_notes(texts: list[str], notes: list[tuple[str, str, int]], style: Note
     return out
 
 
-def read_root(path: str, style: NoteStyle | str | None, verse: bool = False) -> Element:
+def read_root(path: str, style: NoteStyle | str | None, verse: bool | int = False,
+              columns: tuple[tuple[str, tuple[int, ...]], ...] = (),
+              fixes: tuple[tuple[str, str], ...] = ()) -> Element:
     with open(path, encoding="utf-8", newline="") as f:
         raw = f.read().replace("\r\n", "\n")
     if isinstance(style, str):
         style = NoteStyle(heading=style)
-    paras, notes = split_notes(paragraphs(book_text(raw), verse), style)
+    paras, notes = split_notes(paragraphs(book_text(raw, columns, fixes), verse), style)
     called = match_notes([text for text, _ in paras], notes, style) if style else {}
     root = Element("ThML")
     div = Element("div1", {"id": "text"})

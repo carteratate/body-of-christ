@@ -6,7 +6,15 @@ os.environ.setdefault("QDRANT_API_KEY", "x")
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 import pytest
-from ingest.medieval import build_documents
+
+import build_cache
+from ingest import medieval
+
+
+def build_documents():
+    """The medieval build from the real sources, through the build cache."""
+    return build_cache.cached(medieval.build_documents)
+
 
 _SRC = os.path.join(os.path.dirname(os.path.dirname(__file__)), "sources", "medieval")
 pytestmark = pytest.mark.skipif(
@@ -157,7 +165,8 @@ def test_no_label_cut_mid_word():
     """A label taken from its div's title holds the title whole, or cut between words."""
     from ingest.church_fathers import _read_root
     from publication import SOURCE_ADAPTERS
-    docs = list(_built().values()) + SOURCE_ADAPTERS["church-fathers"]()
+    with build_cache.active():
+        docs = list(_built().values()) + SOURCE_ADAPTERS["church-fathers"]()
     titles: dict[str, dict[str, str]] = {}
     cut = []
     for d in docs:
@@ -180,7 +189,8 @@ def test_roman_numerals_keep_capitals():
     import re
     from publication import SOURCE_ADAPTERS
     from checks.content import roman_case
-    docs = SOURCE_ADAPTERS["church-fathers"]()
+    with build_cache.active():
+        docs = SOURCE_ADAPTERS["church-fathers"]()
     assert roman_case("church-fathers", docs) == {}
     assert roman_case("medieval", list(_built().values())) == {}
     papias = next(d for d in docs if d.id == "efc282b4-fe6a-5162-9e1b-8748c686dde1")
