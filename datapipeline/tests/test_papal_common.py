@@ -246,8 +246,7 @@ def test_taken_anchors_name_a_never_live_unit(monkeypatch, tmp_path):
     assert doc.passages[1].unit_label == "§1"
 
 
-@pytest.fixture(scope="module")
-def built():
+def _every_manifest_entry() -> dict:
     # Every manifest entry, the documents 1.3d holds for permission included: the parser
     # still has to read them for their return.
     docs = []
@@ -256,6 +255,12 @@ def built():
             docs += [papal_common.build_document(e, module.COLLECTION, module._SRC)
                      for e in json.load(f)]
     return {d.metadata["source_key"].split("/", 1)[1]: d for d in docs}
+
+
+@pytest.fixture(scope="module")
+def built():
+    import build_cache
+    return build_cache.cached(_every_manifest_entry)
 
 
 def _chars(doc) -> int:
@@ -652,3 +657,53 @@ def test_the_lost_spaces_are_back(built):
     for slug, joins in papal_common._LOST_SPACES.items():
         left = set(joins) & set(words(" ".join(p.content for p in built[slug].passages)))
         assert joins and not left, (slug, sorted(left))
+
+
+@vendored
+def test_indulgentiarum_doctrinas_norms_are_units_and_keep_their_citations(built):
+    doc = built["indulgentiarum-doctrina"]
+    norms = [p for p in doc.passages if p.anchor.startswith("indulgentiarum-doctrina/norm-")]
+    assert [p.unit_label for p in norms] == [f"Norm {n}" for n in range(1, 21)]
+    assert norms[0].reference.endswith(", Norm 1")
+    # "n.11" is a citation of norm 11, not a note caller glued to "n.".
+    assert 'contained in n.11 for those who are "impeded."' in doc.passages[
+        [p.anchor for p in doc.passages].index("indulgentiarum-doctrina/norm-7")].content
+
+
+@vendored
+@pytest.mark.parametrize("slug, signature", [("miranda-prorsus", "PIUS XII POPE"),
+                                             ("paenitemini", "PAUL VI")])
+def test_an_unnumbered_documents_signature_ends_its_last_passage(built, slug, signature):
+    assert built[slug].passages[-1].content.endswith("\n\n" + signature)
+
+
+def test_a_chapter_heading_is_no_popes_signature():
+    assert papal_common._POPE_SIGNATURE.match("PIUS XII POPE")
+    assert papal_common._POPE_SIGNATURE.match("LEO XIII")
+    assert not papal_common._POPE_SIGNATURE.match("CHAPTER III")
+
+
+@vendored
+def test_a_greeting_after_the_masthead_is_the_preamble(built):
+    assert built["haurietis-aquas"].passages[0].content == \
+        "Venerable Brethren: Health and Apostolic Benediction."
+    assert built["octogesima-adveniens"].passages[0].content.startswith("To Cardinal Maurice Roy")
+    assert built["vicesimus-quintus-annus"].passages[0].content.startswith(
+        "To all my Brothers in the Episcopate")
+    # A bull's address in capitals is its preamble; the title line above it is masthead.
+    assert built["incarnationis-mysterium"].passages[0].content.startswith(
+        "JOHN PAUL BISHOP SERVANT OF THE SERVANTS OF GOD TO ALL THE FAITHFUL")
+    assert built["misericordiae-vultus"].passages[0].content.endswith("GRACE, MERCY, AND PEACE")
+
+
+@vendored
+def test_a_page_without_paren_callers_keeps_its_parenthesised_years(built):
+    text = "\n".join(p.content for p in built["in-unitate-fidei"].passages)
+    assert "The Edict of Milan (313), issued" in text
+    assert "the Council of Chalcedon (451) would" in text
+
+
+@vendored
+def test_a_caller_between_two_words_leaves_a_space(built):
+    text = "\n".join(p.content for p in built["vicesimus-quintus-annus"].passages)
+    assert "on the Liturgy and have" in text and "anticipated” the Dogmatic" in text

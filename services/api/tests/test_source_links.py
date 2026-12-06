@@ -258,3 +258,19 @@ def test_the_catechism_refusal_keeps_the_cover():
         {**_doc_row(None, "catechism"), "title": reader_access.CATECHISM_TITLE},
         {"id": uuid.UUID(CHUNK), "content": GS22}]
     assert _refusal(pool, "ccc-1127") == catechism_pages.COVER_URL
+
+
+def test_the_refusal_for_a_message_s_chapter_links_to_that_message_s_page():
+    rulers = ("https://www.vatican.va/content/paul-vi/en/speeches/1965/documents/"
+              "hf_p-vi_spe_19651208_epilogo-concilio-governanti.html")
+    row = _doc_row()
+    row["metadata"] = {"url": VATICAN, "part_urls": {"To Rulers": rulers}}
+    pool = FakePool()
+    pool.conn.fetchrow.side_effect = [row, {"id": uuid.UUID(CHUNK), "content": "",
+                                            "unit_label": "To Rulers"}]
+    with patch("app.routes.documents.get_pool", return_value=pool):
+        with pytest.raises(HTTPException) as caught:
+            asyncio.run(get_document_reader(DOC, anchor=None, chapter="msgs/to-rulers",
+                                            user=None))
+    assert caught.value.detail["source_url"] == rulers
+    assert "chapter_key=$2" in pool.conn.fetchrow.await_args.args[0]

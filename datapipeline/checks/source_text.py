@@ -36,6 +36,7 @@ from bs4 import BeautifulSoup, Comment, NavigableString, Tag
 
 from checks.language import latin_runs, mostly_foreign
 from ingest import theologians
+from ingest import npnf204
 from ingest.church_fathers import (_NPNF_CARRIED, _ORDER_MARKED, _REPLACED_WORKS, REPLACING_WORKS,
                                     _cut_order_marks, space_notes)
 from ingest.editorial import (_LEAD_MAX_CHARS, CHAPTER_TITLE_LINE, CHAPTER_TITLE_WORKS,
@@ -260,14 +261,16 @@ def excluded_divs(path: str = REMOVALS_PATH) -> frozenset[tuple[str, str]]:
 # them is not part of any built work (NPNF2-04's other works wait for 5.6a; an NPNF volume
 # 5.6a adds has title pages, prolegomena and indexes around its works), so it is not read.
 # The adapter names the same divs (`ingest.church_fathers.VOLUME_WORKS` and `NPNF_WORKS`).
-VOLUME_SCOPE = {f"../{theologians.SOURCE_DIR}/gardner-cell.xml": theologians.CELL_SCOPE,
+VOLUME_SCOPE = {f"../{theologians.SOURCE_DIR}/anselm-devotions.xml": theologians.DEVOTIONS_SCOPE,
+                f"../{theologians.SOURCE_DIR}/tauler-inner_way.xml": theologians.TAULER_SCOPE,
+                f"../{theologians.SOURCE_DIR}/gardner-cell.xml": theologians.CELL_SCOPE,
                 "npnf109.xml": ("iv", "v", "vi", "vii", "viii", "ix", "x", "xi", "xii", "xiii",
                                 "xiv", "xv", "xvi", "xvii", "xviii", "xix"),
                 "npnf110.xml": ("iii",), "npnf111.xml": ("vi", "vii"),
                 "npnf112.xml": ("iv", "v"),
                 "npnf113.xml": ('iii.iii', 'iii.iv', 'iv.iii', 'iv.iv', 'iv.v', 'iv.vi', 'v.iii', 'v.iv', 'v.v', 'v.vi'),
                 "npnf114.xml": ("iv", "v"),
-                "npnf204.xml": ("vii.ii",), "anf09.xml": ("xii.iv",),
+                "npnf204.xml": ("vii.ii", *npnf204.DIVS), "anf09.xml": ("xii.iv",),
                 "npnf207.xml": ("ii", "iii", "iv"),
                 "npnf208.xml": ("vii", "viii", "ix"),
                 "npnf210.xml": ("iv.i", "iv.ii", "iv.iii", "iv.iv", "iv.v", "iv.vi", "iv.vii",
@@ -427,7 +430,7 @@ def gutenberg_units(path: str, source_file: str) -> list[SourceUnit]:
         raw = f.read().replace("\r\n", "\n")
     style = work.note_style
     paras, notes = gutenberg_text.split_notes(
-        gutenberg_text.paragraphs(gutenberg_text.book_text(raw)), style)
+        gutenberg_text.paragraphs(gutenberg_text.book_text(raw), work.verse), style)
     texts = [t for t, _ in paras]
     calls = gutenberg_text.match_notes(texts, notes, style) if style else {}
     for (k, start), (_, end, _) in sorted(calls.items(), reverse=True):
@@ -571,11 +574,17 @@ _NOTES_HEADING = re.compile(r"^(?:end|foot)?notes?\b|^references:?$", re.IGNOREC
 _UNDOTTED_NUMBER = re.compile(r"^\s*(\d{1,3})\s+([A-Z“\"].*)", re.DOTALL)
 # How many blocks after a horizontal rule note 1 may sit.
 _NOTE_REACH = 3
-_NOTE_START = re.compile(r"^\s*(?:\[\s*1\s*\]|\(\s*1\s*\)|1\s*\.|1\s)")
+_NOTE_START = re.compile(r"^\s*(?:\[\s*1\s*\]|\(\s*1\s*\)|1\s*\.|1\s*\)|1\s)")
+# A numbered norm's number, as `ingest.papal_common._NORM` reads it.
+_NORM_NUMBER = re.compile(r"^n\.\s?\d{1,2}\s?[—–]\s*")
+# A rule typed as underscores before the first note, in the same paragraph.
+_UNDERSCORE_RULE = re.compile(r"^_{5,}\s*")
 _BRACKET_NOTE_START = re.compile(r"^\s*(?:\[\s*1\s*\]|\(\s*1\s*\))")
 _SITE_CHROME = re.compile(
     r"^copyright\s*©|^©\s*copyright|automatically notified|more information about this site"
-    r"|fan of our facebook|^search tips$|^sitemap$|return to (?:the )?home|^last updated\b",
+    r"|fan of our facebook|^search tips$|^sitemap$|return to (?:the )?home|^last updated\b"
+    # An editor's lead-in the papal parser leaves out (its `_EDITORIAL`).
+    r"|^following is the text of the joint catholic-orthodox declaration\b",
     re.IGNORECASE)
 # "12. Text", and "131.Later" where the source left out the space (but not "1.5").
 _PARA_NUMBER = re.compile(r"^\s*(\d{1,4})\s*\.(?=\s|$|[^\d\s])")
@@ -704,7 +713,8 @@ _LAST_PARAGRAPH = {"syllabus-of-errors.html": "80"}
 _SITE_TEXT = {"cum-sancta-mater-ecclesia.html": re.compile(r"Perform bulk operations\b.*$", re.S),
               "exsurge-domine.html": re.compile(r"\{.*$", re.S)}
 _NUMBER_ONLY = re.compile(r"^\W*\d{1,3}\*?\W*$")
-_TEXT_CALLER = re.compile(r"(?<=[A-Za-z\"”’.,;:!?)])\s?\(\d{1,3}\)"
+_SMALL_PAREN_NUMBER = re.compile(r"\S\s?\(\d{1,2}\)")
+_TEXT_CALLER = re.compile(r"(?<=[A-Za-z\"”’'.,;:!?)])\s?\(\d{1,3}\)"
                           r"|(?<=[a-z\"”’)][.,;:])\d{1,3}(?=\s|$|[A-Z“\"])"
                           r"(?!\s+(?:Cor|Jn|John|Pt|Pet|Peter|Tim|Tm|Thes|Th|Sam|Sm|Kgs|Kg|Kings"
                           r"|Chr|Mac|Macc|Mc|Esd)\b)")
@@ -789,6 +799,8 @@ def html_units(path: str, source_file: str | None = None,
     if papal or vatican2:
         _mark_callers(main)
     blocks = _html_blocks(main)
+    # A page that prints no caller "(N)" under 100 prints none: "Milan (313)" is a year.
+    parens = any(_SMALL_PAREN_NUMBER.search(_FENCED.sub("", b.text)) for b in blocks)
 
     units: list[SourceUnit] = []
     rendered: list[int | None] = []
@@ -810,7 +822,8 @@ def html_units(path: str, source_file: str | None = None,
         raw = block.text
         block = block._replace(text=_FENCED.sub(r"\1", raw))
         text = " ".join(block.text.split())
-        if not in_notes and units and _BRACKET_NOTE_START.match(text) and text.startswith("["):
+        ruled = _UNDERSCORE_RULE.sub("", text)      # "_____ [1] Cf. …" (Desiderio Desideravi)
+        if not in_notes and units and _BRACKET_NOTE_START.match(ruled) and ruled.startswith("["):
             in_notes = True     # "[1] …" with its rule outside the main element
         if not in_notes and len(text) < 40 and _NOTES_HEADING.match(text):
             in_notes = True
@@ -861,7 +874,17 @@ def html_units(path: str, source_file: str | None = None,
             kept = _LEADING_NUMBER.sub("", raw, count=1) if number else raw
             if unit_id and not number and (m := _UNDOTTED_NUMBER.match(raw)):
                 kept = m.group(2)
-            body_text = _TEXT_CALLER.sub("", _FENCED.sub("", kept))
+            elif not number and _NORM_NUMBER.match(raw.lstrip()):
+                # A norm's number ("n. 1—", Indulgentiarum Doctrina): the parser cites it
+                # as "Norm 1" and drops it from the text.
+                kept = _NORM_NUMBER.sub("", raw.lstrip(), count=1)
+            kept = _FENCED.sub("", kept)
+            body_text = _TEXT_CALLER.sub(
+                lambda m: m.group(0) if (m.group(0)[:1].isdigit()
+                                         and _CITATION_BEFORE.search(kept, max(0, m.start() - 8),
+                                                                     m.start()))
+                or (not parens and m.group(0).lstrip()[:1] == "(")
+                else "", kept)
             if source_file in _BARE_CALLER_FILES:
                 body_text = _drop_bare_callers(body_text)
         units.append(SourceUnit(source_file, unit_id,
@@ -1160,7 +1183,9 @@ def collection_files(collection: str, sources: str = SOURCES) -> list[str]:
             # layer by size; `tests/test_papal_pdf.py` checks it against its own index and
             # its run of numbered paragraphs.
             entries = [e for e in entries if not e["file"].endswith(".pdf")]
-        files = [e["file"] for e in entries]
+        # A text in several pages names each in its `parts`, its own page first.
+        files = [f for e in entries
+                 for f in ([p["file"] for p in e["parts"]] if e.get("parts") else [e["file"]])]
         if collection == theologians.COLLECTION:
             # 5.6b's works, read from sources/theologians/ (`ingest.theologians`).
             files += [f"../{theologians.SOURCE_DIR}/{w.file}" for w in theologians.WORKS]
@@ -1203,6 +1228,20 @@ def catena_units(path: str, source_file: str) -> list[SourceUnit]:
     return [u for u in units if u.text.strip()]
 
 
+def _papal_council_pages(sources: str) -> frozenset[str]:
+    """The councils manifest's Vatican II texts on vatican.va's papal pages: those a pope
+    issued in his own name (their entry names an `author`), which their adapter reads
+    with the papal parser (`ingest.councils.build_papal_page`), and the pages of a text in
+    several parts (the closing messages, `build_parts`). This extractor reads them so too."""
+    path = os.path.join(sources, "councils", "manifest.json")
+    if not os.path.exists(path):
+        return frozenset()
+    with open(path, encoding="utf-8") as f:
+        entries = json.load(f)
+    return frozenset(f for e in entries if e.get("author") or e.get("parts")
+                     for f in ([p["file"] for p in e["parts"]] if e.get("parts") else [e["file"]]))
+
+
 def file_units(collection: str, source_file: str, sources: str = SOURCES) -> list[SourceUnit]:
     path = os.path.join(sources, collection, source_file)
     if collection == "summa":
@@ -1219,12 +1258,14 @@ def file_units(collection: str, source_file: str, sources: str = SOURCES) -> lis
     if collection == "catechism" and source_file.endswith(".html"):
         return compendium_units(path, source_file)
     if source_file.endswith(".html"):
+        papal_page = collection == "councils" and source_file in _papal_council_pages(sources)
         return html_units(path, source_file,
-                          papal=(collection in PAPAL_COLLECTIONS
+                          papal=(collection in PAPAL_COLLECTIONS or papal_page
                                  or collection in ("church-law", "roman-curia")),
                           canon_law=collection == "canon-law",
                           amendment_marks=collection == "church-law",
-                          vatican2=collection == "councils" and source_file.startswith("vat2-"))
+                          vatican2=(collection == "councils" and source_file.startswith("vat2-")
+                                    and not papal_page))
     if source_file.endswith(".usfm"):
         return usfm_units(path, source_file)
     if source_file.endswith("ccc-us.json"):

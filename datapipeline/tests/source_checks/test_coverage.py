@@ -67,5 +67,12 @@ def test_no_passage_holds_a_ccel_description(built, collection):
         os.path.join(source_text.SOURCES, collection, name))
         for name in source_text.collection_files(collection) if name.endswith(".xml")}
     assert sum(bool(t) for t in descriptions.values()) >= 4
-    passages = [p for d in built[collection] for p in d.passages]
-    assert source_text.description_leaks(descriptions, passages) == []
+    # Each document against its own file's blurb: a common phrase ("in the middle of the
+    # fourteenth century") in one work is no leak of another file's blurb.
+    sources = {(d.metadata or {}).get("source_file") for d in built[collection]}
+    assert [f for f, t in descriptions.items() if t and f not in sources] == []
+    leaks = [leak for d in built[collection]
+             for leak in source_text.description_leaks(
+                 {f: t for f, t in descriptions.items()
+                  if f == (d.metadata or {}).get("source_file")}, d.passages)]
+    assert leaks == []

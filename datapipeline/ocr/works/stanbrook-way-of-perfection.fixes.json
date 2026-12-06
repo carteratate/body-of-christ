@@ -1,0 +1,4742 @@
+[
+ {
+  "passage": "0001",
+  "find": "THE sisters of",
+  "replace": "The sisters of",
+  "why": "p. 2: the Introduction's first word is set in capitals in print; normal case."
+ },
+ {
+  "passage": "0001",
+  "find": "Dominic Banez,",
+  "replace": "Dominic Bañez,",
+  "why": "p. 2: print has 'Bañez' with a tilde."
+ },
+ {
+  "passage": "0003",
+  "find": "THE REASON WHY I FOUNDED THIS CONVENT\n\nIN SUCH AUSTERE OBSERVANCE",
+  "replace": "CHAPTER I\n\nTHE REASON WHY I FOUNDED THIS CONVENT IN SUCH AUSTERE OBSERVANCE",
+  "why": "p. 5: the 'CHAPTER I' heading was missing from the text (restored), and the chapter title is one heading printed over two lines."
+ },
+ {
+  "passage": "0003",
+  "find": "1. THIS convent",
+  "replace": "1. This convent",
+  "why": "p. 5: chapter's first word set in capitals in print; normal case."
+ },
+ {
+  "passage": "0004",
+  "find": "\n\n6 Life, ch. xxxv. 13; ch. xxxvi. 26; ch. xxxix. 14. Found, ch. I. 1-4. Castle, M. v. ch. iv. 5.",
+  "replace": "",
+  "why": "p. 6: page-foot note 5 (Life, ch. xxxv. 13 ...) leaked into the text as a paragraph; removed."
+ },
+ {
+  "passage": "0005",
+  "find": "6 Psalm cxviii. 53: 'Defectio tenuit me, pro peccatoribus derelinquentibus legem tuam.' ",
+  "replace": "",
+  "why": "p. 6: page-foot note 6 (Psalm cxviii. 53 ...) leaked in before the page's first line; removed."
+ },
+ {
+  "passage": "0005",
+  "continues": true,
+  "why": "p. 7: 'treat Thee worst?' runs on from 0004's last paragraph ('Must those who owe Thee most always'), no indent in print."
+ },
+ {
+  "passage": "0006",
+  "find": "a thou sand false",
+  "replace": "a thousand false",
+  "why": "p. 8: 'thou-sand' hyphenated at the line end; joined."
+ },
+ {
+  "passage": "0006",
+  "find": "\n\nix. 15. 'It may be said that the fever of love or desire is no less a fever than is that of temperature. One heats the soul and the other the body. Avarice is one of our fevers; impurity is our fever, luxury is another; ambition and wrath are both our fevers'. (S. Ambros.,Hom. in 5. Luc. lib. iv. in cap. iv. sub fine).",
+  "replace": "\n\nCHAPTER II",
+  "why": "p. 8: page-foot note 8 (Excl. ix. 15 ...) leaked in as a paragraph; removed. p. 9: the 'CHAPTER II' heading was missing before the chapter title; restored."
+ },
+ {
+  "passage": "0007",
+  "find": "I. Do not suppose",
+  "replace": "1. Do not suppose",
+  "why": "p. 9: paragraph number printed '1.', OCR read 'I.'."
+ },
+ {
+  "passage": "0007",
+  "find": " 1Life, ch. xxxvi. 25. Ref. ii. 2. Const. 9. Concep. ch. ii. 12; ch. iii. 5. your care",
+  "replace": " your care",
+  "why": "p. 9: page-foot note 1 leaked into the paragraph across the page break; removed."
+ },
+ {
+  "passage": "0008",
+  "find": "\n\n2 St. Teresa dearly loved poverty. She was about to make a foundation at Toledo with twelve thousand ducats left her by a rich merchant, but for certain reasons she was not able to come to an agreement with the persons responsible for the payment of this sum, at which she was greatly pleased, saying: ' Now that the money-god has been pulled down, I feel more hopeful that the foundation will be made'. (Fuente, vol. vi. 284, n. 15). From the Relation of Mother Mary of St. Joseph. ",
+  "replace": " ",
+  "why": "p. 10: page-foot note 2 (St. Teresa dearly loved poverty ...) leaked in at the page break; removed, and 'God forbid' on p. 11 continues the paragraph (no indent)."
+ },
+ {
+  "passage": "0010",
+  "find": "3 CAT//?, M. i. ch. ii. 21. Visit. 20, 21, 22, 34, 36. ",
+  "replace": "",
+  "why": "p. 11: page-foot note 3 (Castle, M. i. ...) leaked in before p. 12's first line; removed."
+ },
+ {
+  "passage": "0010",
+  "continues": true,
+  "why": "p. 12: 'will not discuss' continues 0009's last paragraph ('so I'), no indent in print."
+ },
+ {
+  "passage": "0011",
+  "find": "\n\n4 Life, ch. xi. 3.",
+  "replace": "",
+  "why": "p. 13: page-foot note 4 leaked in as a paragraph; removed."
+ },
+ {
+  "passage": "0012",
+  "find": "5 * St. Clare often taught the sisters that the Order would be pleasing to God while endowed with poverty, and that it would always prosper as long as it was fortified by the tower of strictest poverty.' (Acta SS., Aug. 12). While founding the convent of St. Joseph at Avila, St. Teresa tells us: ' St. Clare appeared to me in great beauty and bade me take courage and go on with what I had begun; she would help me. I began to have a great devotion to St. Clare; and she has so truly kept her word, that a monastery of nuns of her Order in our neighbour hood helped us to live; and, what is of more importance, by little and little she so perfectly fulfilled my desire, that the poverty which the blessed Saint observes in her own house is observed in this and we are living on alms.' (Life, ch. xxxiii, 15.). ",
+  "replace": "",
+  "why": "p. 13: page-foot note 5 (St. Clare often taught ...) leaked in before p. 14's first line; removed."
+ },
+ {
+  "passage": "0012",
+  "continues": true,
+  "why": "p. 14: 'Let us to this extent' continues 0011's last paragraph, no indent in print."
+ },
+ {
+  "passage": "0012",
+  "find": "Day of Judg ment",
+  "replace": "Day of Judgment",
+  "why": "p. 14: 'Judg-ment' hyphenated at the line end; joined."
+ },
+ {
+  "passage": "0013",
+  "find": "\n\n6 On Hermitages, Rule 2. Const. 34. Visit. 13. Found, ch. xiv. 4. Life, ch. xxxvi. 31. Sisters Isabel of St. Dominic and Teresa of Jesus say that the principal hermitages built by St. Teresa at St. Joseph's, Avila, were 1. Christ at the column, with St. Peter shedding tears of repentance; 2. The Annunciation; 3. St. Catherine of Alexandria; 4. St. Francis of Assisi; 5. St. Augustine; 6. St. Jerome, (in a subter ranean grotto); 7. St. Dominic and St. Catherine of Sienna; 8. St. Hilarion; 9. St. Alexis. (CEuvres,Vol.v. p. 42).",
+  "replace": "",
+  "why": "p. 14: page-foot note 6 (On Hermitages ...) leaked in as a paragraph; removed."
+ },
+ {
+  "passage": "0013",
+  "find": "\n\n7 This happened in the case of Don Bernardino de Mendoza, brother of the Bishop of Avila, and founder of the convent of Valladolid. (Found, ch. x. 2).",
+  "replace": "",
+  "why": "p. 14: page-foot note 7 (Don Bernardino de Mendoza) leaked in as a paragraph; removed."
+ },
+ {
+  "passage": "0013",
+  "find": "\n\n8 Const. 24. Mother Agnes of Jesus says: ' Our holy Mother was so It is",
+  "replace": " It is",
+  "why": "p. 14-15: page-foot note 8 leaked in; removed. 'It is the will of God' at the top of p. 15 has no indent, so it continues paragraph 8."
+ },
+ {
+  "passage": "0013",
+  "find": "I cannot remem ber",
+  "replace": "I cannot remember",
+  "why": "p. 15: 'remem-ber' hyphenated at the line end; joined."
+ },
+ {
+  "passage": "0013",
+  "find": "SISTERS CON STANTLY",
+  "replace": "SISTERS CONSTANTLY",
+  "why": "p. 15: 'CON-STANTLY' hyphenated at the line end in the chapter title; joined."
+ },
+ {
+  "passage": "0013",
+  "find": "AN ARDENT APPEAL",
+  "replace": "AN ARDENT APPEAL TO GOD.",
+  "why": "p. 15: the title's last line 'TO GOD.' was split off into the next passage; restored here (removed from 0014)."
+ },
+ {
+  "passage": "0014",
+  "find": "TO GOD. (although",
+  "replace": "1. Let us now return to the reason why our Lord has assembled us in this house, in which I am most anxious that we should please His Majesty. Seeing how great are the disasters of these times1 (although",
+  "why": "p. 15: the chapter's first four printed lines ('1. LET us now return ... disasters of these times') were missing from the text and are restored ('LET' in normal case; note call 1 as printed); 'TO GOD.' belongs to the title and moves to 0013."
+ },
+ {
+  "passage": "0014",
+  "find": " many tears. May God enlighten them, for there are many miseries both in their country and in our own. I travel to many places and talk to many people, and I can only say that we are often worse than the beasts, for we do not understand the great dignity of our souls and we degrade them with the base things of this world. May God give us light!",
+  "replace": "",
+  "why": "p. 16: the end of page-foot note 1 (letter to Don Lorenzo de Cepeda: 'many tears ... May God give us light!') leaked in at the page break; removed, so 'to help these servants of God' reads on."
+ },
+ {
+  "passage": "0015",
+  "find": "to trans act worldly",
+  "replace": "to transact worldly",
+  "why": "p. 17: 'trans-act' hyphenated at the line end; joined."
+ },
+ {
+  "passage": "0015",
+  "find": "a stran ger",
+  "replace": "a stranger",
+  "why": "p. 17: 'stran-ger' hyphenated; joined."
+ },
+ {
+  "passage": "0015",
+  "find": "things transi tory",
+  "replace": "things transitory",
+  "why": "p. 17: 'transi-tory' hyphenated; joined."
+ },
+ {
+  "passage": "0015",
+  "find": "will par don",
+  "replace": "will pardon",
+  "why": "p. 18: 'par-don' hyphenated; joined."
+ },
+ {
+  "passage": "0016",
+  "find": "all about per fection",
+  "replace": "all about perfection",
+  "why": "p. 18: 'per-fection' hyphenated; joined."
+ },
+ {
+  "passage": "0016",
+  "find": "some peo ple",
+  "replace": "some people",
+  "why": "p. 19: 'peo-ple' hyphenated; joined."
+ },
+ {
+  "passage": "0016",
+  "find": "a ques tion",
+  "replace": "a question",
+  "why": "p. 19: 'ques-tion' hyphenated; joined."
+ },
+ {
+  "passage": "0017",
+  "find": "not ungrate ful",
+  "replace": "not ungrateful",
+  "why": "p. 19: 'ungrate-ful' hyphenated; joined."
+ },
+ {
+  "passage": "0017",
+  "find": "\n\n0 Way ofPerf. ch. i. 4, 5; ch. xx. 2. Found, ch. i. 5. ReL ii. 13.",
+  "replace": "",
+  "why": "p. 19: page-foot note 5 leaked in as a paragraph; removed."
+ },
+ {
+  "passage": "0018",
+  "find": "6 Escorial, ch. iv. Treats of three very important matters touching the spiritual life. ",
+  "replace": "",
+  "why": "p. 19: page-foot note 6 leaked in before p. 20's first line; removed."
+ },
+ {
+  "passage": "0018",
+  "continues": true,
+  "why": "p. 20: 'wert in the world' continues 0017's paragraph 4 ('whilst Thou'), no indent in print."
+ },
+ {
+  "passage": "0019",
+  "find": "7 The following passage as far as ' though they are but women' is not in the MSS. of Valladolid, and even in that of the Escorial it has been scratched out, but has been restored with the exception of two lines which remain illegible. ",
+  "replace": "",
+  "why": "p. 20: page-foot note 7 leaked in before p. 21's first line; removed."
+ },
+ {
+  "passage": "0019",
+  "continues": true,
+  "why": "p. 21: 'was instituted' continues 0018's paragraph ('endure that what'), no indent in print."
+ },
+ {
+  "passage": "0020",
+  "find": "your dis ciplines",
+  "replace": "your disciplines",
+  "why": "p. 22: 'dis-ciplines' hyphenated; joined."
+ },
+ {
+  "passage": "0020",
+  "find": "\n\n8 Don Alvaro de Mendoza, a member of the family of the Counts of Ribadavia, for some time first chaplain of San Juan de los Reyes at Toledo, was nominated to the See of Avila in 1560, and became very intimate with St. Teresa, whose convent he took under his protection and jurisdiction. In 1577 he was promoted to the See of Palencia, and three years later he, together with the Archbishops of Toledo and Seville, was commissioned by the Pope to watch over the interests of the Discalced Carmelites. He died April 19, 1586, and was buried in the chapel of the convent of St. Joseph at Avila, where his tomb is still preserved. St. Teresa very frequently speaks of him, always in terms of the highest veneration. AN EXHORTATION TO OBEY THE RULE. THREE VERY IM\n\nPORTANT",
+  "replace": "\n\nCHAPTER IV.\n\nAN EXHORTATION TO OBEY THE RULE. THREE VERY IMPORTANT",
+  "why": "p. 22: page-foot note 8 (Don Alvaro de Mendoza) leaked in and ran into the chapter title; removed. p. 23: the 'CHAPTER IV.' heading was missing; restored (its note call left off). Title lines joined, 'IM-PORTANT' unhyphenated."
+ },
+ {
+  "passage": "0020",
+  "find": "ONE MUST\n\nSTRIVE AFTER SUBLIME PERFECTION IN ORDER TO ACCOM\n\nPLISH SO",
+  "replace": "ONE MUST STRIVE AFTER SUBLIME PERFECTION IN ORDER TO ACCOMPLISH SO",
+  "why": "p. 23: chapter IV's title is one heading over four lines; joined, 'ACCOM-PLISH' unhyphenated."
+ },
+ {
+  "passage": "0021",
+  "find": "great an enter prise",
+  "replace": "great an enterprise",
+  "why": "p. 23: 'enter-prise' hyphenated; joined."
+ },
+ {
+  "passage": "0021",
+  "find": "and Constitu tions",
+  "replace": "and Constitutions",
+  "why": "p. 23: 'Constitu-tions' hyphenated; joined."
+ },
+ {
+  "passage": "0021",
+  "find": "our duty,\n\n1 Valladolid edition, ch. iv.; Escorial, ch. v. although",
+  "replace": "our duty, although",
+  "why": "p. 23: page-foot note 1 leaked in at the page break; removed. 'although there are very diverse ways' on p. 24 continues the paragraph (no indent)."
+ },
+ {
+  "passage": "0022",
+  "find": "2, The first chapter",
+  "replace": "2. The first chapter",
+  "why": "p. 24: paragraph number printed '2.'."
+ },
+ {
+  "passage": "0023",
+  "find": "detach ment",
+  "replace": "detachment",
+  "why": "p. 25: 'detach-ment' hyphenated; joined."
+ },
+ {
+  "passage": "0023",
+  "find": "true hu mility",
+  "replace": "true humility",
+  "why": "p. 25: 'hu-mility' hyphenated; joined."
+ },
+ {
+  "passage": "0023",
+  "find": "this command ment",
+  "replace": "this commandment",
+  "why": "p. 25: 'command-ment' hyphenated; joined."
+ },
+ {
+  "passage": "0023",
+  "find": "by defecT; we only",
+  "replace": "by defect we only",
+  "why": "p. 25: OCR 'defecT;' — print reads 'defect we only' (no semicolon)."
+ },
+ {
+  "passage": "0027",
+  "find": "\"Rule 5. *Rule 14. Const. 5. ",
+  "replace": "",
+  "why": "p. 27: page-foot notes 5 and 6 (Rule 5. / Rule 14. Const. 5.) leaked in before p. 28's first line; removed."
+ },
+ {
+  "passage": "0027",
+  "continues": true,
+  "why": "p. 28: 'another. It seems superfluous' continues 0026's last paragraph ('our charity for one'), no indent in print."
+ },
+ {
+  "passage": "0027",
+  "find": "left every thing?",
+  "replace": "left everything?",
+  "why": "p. 28: 'every-thing' hyphenated at the line end; joined."
+ },
+ {
+  "passage": "0027",
+  "find": "There fore, I do",
+  "replace": "Therefore, I do",
+  "why": "p. 28: 'There-fore' hyphenated; joined."
+ },
+ {
+  "passage": "0027",
+  "find": "not under stand",
+  "replace": "not understand",
+  "why": "p. 28: 'under-stand' hyphenated; joined."
+ },
+ {
+  "passage": "0027",
+  "find": "enlightens me.\"",
+  "replace": "enlightens me.7",
+  "why": "p. 28: note call 7 after 'me.' was garbled into a stray double quote."
+ },
+ {
+  "passage": "0029",
+  "find": "man of\n\ns Life, ch. xxxvii. 6; ch. xj. 24. ReL ii. 8. indifferent",
+  "replace": "man of indifferent",
+  "why": "p. 29-30: page-foot note 8 leaked in at the page break and split the paragraph; removed, paragraph rejoined ('indifferent character' on p. 30 has no indent)."
+ },
+ {
+  "passage": "0029",
+  "find": "of under standing",
+  "replace": "of understanding",
+  "why": "p. 30: 'under-standing' hyphenated; joined."
+ },
+ {
+  "passage": "0029",
+  "find": "can deteft this",
+  "replace": "can detect this",
+  "why": "p. 30: OCR 'deteft' for 'detect'."
+ },
+ {
+  "passage": "0029",
+  "find": "on religions subjects",
+  "replace": "on religious subjects",
+  "why": "p. 30: OCR 'religions' for 'religious'."
+ },
+ {
+  "passage": "0029",
+  "find": "1 1. In these",
+  "replace": "11. In these",
+  "why": "p. 30: paragraph number '11.' split by a space."
+ },
+ {
+  "passage": "0029",
+  "find": "great mis take",
+  "replace": "great mistake",
+  "why": "p. 30: 'mis-take' hyphenated; joined."
+ },
+ {
+  "passage": "0030",
+  "find": "*Qastle. M. vi. ch. viii. 10, 1 1. Found, ch. xix. I, ",
+  "replace": "",
+  "why": "p. 30: page-foot note 9 leaked in before p. 31's first line; removed."
+ },
+ {
+  "passage": "0030",
+  "continues": true,
+  "why": "p. 31: 'seeking guidance' continues 0029's paragraph 11 ('for want of'), no indent in print."
+ },
+ {
+  "passage": "0030",
+  "find": "what affefts their",
+  "replace": "what affects their",
+  "why": "p. 31: OCR 'affefts' for 'affects'."
+ },
+ {
+  "passage": "0030",
+  "find": "must besought,",
+  "replace": "must be sought,",
+  "why": "p. 31: print has 'be sought' (two words)."
+ },
+ {
+  "passage": "0030",
+  "find": "He cer tainly",
+  "replace": "He certainly",
+  "why": "p. 31: 'cer-tainly' hyphenated; joined."
+ },
+ {
+  "passage": "0030",
+  "find": "i 3. Since",
+  "replace": "13. Since",
+  "why": "p. 31: paragraph number printed '13.'."
+ },
+ {
+  "passage": "0030",
+  "find": "on this subjecl,",
+  "replace": "on this subject,",
+  "why": "p. 31: OCR 'subjecl' for 'subject'."
+ },
+ {
+  "passage": "0030",
+  "find": "treat the defeft lightly",
+  "replace": "treat the defect lightly",
+  "why": "p. 32: OCR 'defeft' for 'defect'."
+ },
+ {
+  "passage": "0031",
+  "find": "their con science",
+  "replace": "their conscience",
+  "why": "p. 32: 'con-science' hyphenated; joined."
+ },
+ {
+  "passage": "0031",
+  "find": "other direftor",
+  "replace": "other director",
+  "why": "p. 32: OCR 'direftor' for 'director'."
+ },
+ {
+  "passage": "0031",
+  "find": "be sur prised",
+  "replace": "be surprised",
+  "why": "p. 32: 'sur-prised' hyphenated; joined."
+ },
+ {
+  "passage": "0031",
+  "find": "SHOULD BEHAVE\n\nTOWARDS THEM.",
+  "replace": "SHOULD BEHAVE TOWARDS THEM.",
+  "why": "p. 32: chapter V's title is one heading; its last line was split off as a paragraph."
+ },
+ {
+  "passage": "0031",
+  "find": "i. MAY God",
+  "replace": "1. May God",
+  "why": "p. 32: paragraph number printed '1.'; chapter's first word in capitals, normal case."
+ },
+ {
+  "passage": "0031",
+  "find": "\n\n10 In this as in other places, when St. Teresa alludes to 'her own house' or ' convent' she always refers to that of the Incarnation.",
+  "replace": "",
+  "why": "p. 32: page-foot note 10 leaked in as a paragraph; removed."
+ },
+ {
+  "passage": "0032",
+  "find": "1 Valladolid edition, ch. vi.; Escorial, ch. viii. ",
+  "replace": "",
+  "why": "p. 32: page-foot note 1 (chapter V) leaked in before p. 33's first line; removed."
+ },
+ {
+  "passage": "0032",
+  "continues": true,
+  "why": "p. 33: 'fear lest the unfortunate culprit' continues 0031's paragraph 1 ('grave sins for'), no indent in print."
+ },
+ {
+  "passage": "0032",
+  "find": "are pre serving",
+  "replace": "are preserving",
+  "why": "p. 33: 'pre-serving' hyphenated; joined."
+ },
+ {
+  "passage": "0032",
+  "find": "requisite light.z For",
+  "replace": "requisite light.2 For",
+  "why": "p. 33: note call 2 garbled to 'z'."
+ },
+ {
+  "passage": "0032",
+  "find": "ordinary con fessors,",
+  "replace": "ordinary confessors,",
+  "why": "p. 33: 'con-fessors' hyphenated; joined."
+ },
+ {
+  "passage": "0032",
+  "find": "own con fessors,",
+  "replace": "own confessors,",
+  "why": "p. 33: 'con-fessors' hyphenated; joined."
+ },
+ {
+  "passage": "0032",
+  "find": "\n\n2 The holy Mother often charged her daughters, both by word of mouth and in her books, to endeavour to talk to learned and prudent theologians. She recommended the Dominicans for this purpose, on account of the sound doctrine taught by this holy Order. (Fuente, vol. vi. 280, n. 3. From the deposition of Father Giles Gonzalez de Avila.)\n\n3 'Or of the Provincial' was added afterwards above the line. With the exception of St. Joseph's, Avila, the convents were under the jurisdiction of the Provincial of the Order.",
+  "replace": "",
+  "why": "p. 33: page-foot notes 2 and 3 leaked in as paragraphs; removed."
+ },
+ {
+  "passage": "0033",
+  "find": "4 Life, ch. xiii. 21, 28. ",
+  "replace": "",
+  "why": "p. 33: page-foot note 4 leaked in before p. 34's first line; removed."
+ },
+ {
+  "passage": "0033",
+  "continues": true,
+  "why": "p. 34: 'forbid that the religious' continues 0032's last paragraph ('scholars. God'), no indent in print."
+ },
+ {
+  "passage": "0033",
+  "find": "and learned. 6 If",
+  "replace": "and learned.6 If",
+  "why": "p. 34: note call 6 separated from its word by a stray space."
+ },
+ {
+  "passage": "0034",
+  "find": "b Life, ch. v. 6. * Life, ch. xxv. 18. Castle, M. vi. ch. viii. 10. ",
+  "replace": "",
+  "why": "p. 34: page-foot notes 5 and 6 leaked in before p. 35's first line; removed."
+ },
+ {
+  "passage": "0034",
+  "continues": true,
+  "why": "p. 35: 'some other priest' continues 0033's paragraph 2 ('should sometimes go to'), no indent in print."
+ },
+ {
+  "passage": "0034",
+  "find": "No thing, however",
+  "replace": "Nothing, however",
+  "why": "p. 35: 'No-thing' hyphenated at the line end; joined."
+ },
+ {
+  "passage": "0037",
+  "continues": true,
+  "why": "p. 37: its first paragraph runs on from 0036's ('not / merely by my advice'; no indent in print)."
+ },
+ {
+  "passage": "0037",
+  "find": "7 The Vicar, either the Bishop's nominee or the General's. merely",
+  "replace": "merely",
+  "why": "p. 36: foot-note 7 leaked into the text; a page-foot note leaked into the text; removed. Checked against the page image."
+ },
+ {
+  "passage": "0037",
+  "find": "his only objecl: is",
+  "replace": "his only object is",
+  "why": "p. 37: OCR 'objecl:' for 'object'."
+ },
+ {
+  "passage": "0037",
+  "find": "myself, miser able as I am",
+  "replace": "myself, miserable as I am",
+  "why": "p. 37: line-end hyphenation 'miser-/able' left split."
+ },
+ {
+  "passage": "0037",
+  "find": "Amen.\n\nRETURNS TO THE SUBJECT",
+  "replace": "Amen.\n\nCHAPTER VI\n\nRETURNS TO THE SUBJECT",
+  "why": "p. 38: the heading 'CHAPTER VI' is missing from the text; restored (note call dropped)."
+ },
+ {
+  "passage": "0038",
+  "find": "i. I HAVE wandered",
+  "replace": "1. I have wandered",
+  "why": "p. 38: paragraph number '1.' read as 'i.'; chapter's first word set in capitals written in normal case."
+ },
+ {
+  "passage": "0038",
+  "find": "our Lord\n\n1 Valladolid edition, ch. vii.; Escorial, ch. ix.\n\n2 Life, ch. vii. 33-37; ch. xvi. 12; ch. xxx. 6. Castle, M. ii. ch. i. 12. is pleased",
+  "replace": "our Lord is pleased",
+  "why": "p. 38: foot-notes 1 and 2 leaked between pp. 38 and 39, splitting the paragraph; removed and joined. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "but a dream —when the difference",
+  "replace": "but a dream — when the difference",
+  "why": "p. 39: dash at a line start lost the space the text uses everywhere else around '—'."
+ },
+ {
+  "passage": "0040",
+  "find": "\"3. You will declare",
+  "replace": "3. You will declare",
+  "why": "p. 40: stray double quote before the paragraph number (a speck in print)."
+ },
+ {
+  "passage": "0041",
+  "find": "merits the name of LOVE, for",
+  "replace": "merits the name of love, for",
+  "why": "p. 41: 'love' is set in small capitals; written plainly per the conventions."
+ },
+ {
+  "passage": "0043",
+  "continues": true,
+  "why": "p. 42: its first paragraph runs on from 0042's ('their affection / for it to last'; no indent in print)."
+ },
+ {
+  "passage": "0043",
+  "find": "4 Acts xx. 35: 'Beatius est magis dare quam accipere.' for it to last",
+  "replace": "for it to last",
+  "why": "p. 41: foot-note 4 leaked into the text; a page-foot note leaked into the text; removed. Checked against the page image."
+ },
+ {
+  "passage": "0043",
+  "find": "our only good!\n\n5 Castle, M. vi. ch. xi. 10. Life, ch. xxiv. 8. Rel I. 16; ii. 8.\n\n6 Life, ch. ii. 4; ch. v. 9; ch. xxi. 1. Way of Perf. ch. xli. 4, 5.\n\nGIVES ADVICE HOW TO OBTAIN IT.",
+  "replace": "our only good!\n\nCHAPTER VII\n\nCONTINUES TO TREAT OF SPIRITUAL LOVE, AND GIVES ADVICE HOW TO OBTAIN IT.",
+  "why": "pp. 42-43: foot-notes 5 and 6 removed; the heading 'CHAPTER VII' and the title's first line 'CONTINUES TO TREAT OF SPIRITUAL LOVE, AND' were lost; restored as one title paragraph."
+ },
+ {
+  "passage": "0044",
+  "find": "1. IT is strange",
+  "replace": "1. It is strange",
+  "why": "p. 43: chapter's first word set in capitals; written in normal case."
+ },
+ {
+  "passage": "0045",
+  "continues": true,
+  "why": "p. 44: its first paragraph runs on from 0044's ('inveighing against / what is a perfect hell'; no indent in print)."
+ },
+ {
+  "passage": "0045",
+  "find": "1 Valladolid edition, ch. viii.; Escorial, ch. xi. what is a perfect hell",
+  "replace": "what is a perfect hell",
+  "why": "p. 43: foot-note 1 leaked into the text; a page-foot note leaked into the text; removed. Checked against the page image."
+ },
+ {
+  "passage": "0046",
+  "continues": true,
+  "why": "p. 45: its first paragraph runs on from 0045's ('their friends aright, more / by actions'; no indent in print)."
+ },
+ {
+  "passage": "0046",
+  "find": "2 St. Teresa always looked cheerful, however much the trials of her friends may have grieved her. (Fuente, vol. vi. 310, n. 9). Deposition of Mary of St. Francis. by actions",
+  "replace": "by actions",
+  "why": "p. 44: foot-note 2 leaked into the text; a page-foot note leaked into the text; removed. Checked against the page image."
+ },
+ {
+  "passage": "0046",
+  "find": "I say, ' If they",
+  "replace": "I say, 'If they",
+  "why": "p. 45: stray space after the opening quote."
+ },
+ {
+  "passage": "0046",
+  "find": "the thing it self is",
+  "replace": "the thing itself is",
+  "why": "p. 45: line-end hyphenation 'it-/self' left split."
+ },
+ {
+  "passage": "0047",
+  "find": "gives as\n\n3 Life, ch. vii. 32-37; ch. xvi. 12; ch. xxx. 6. Castle, M. ii. ch. i. 12.\n\n4 Castle, M. v. ch. iii. 11.",
+  "replace": "gives as",
+  "why": "p. 46: foot-notes 3 and 4 leaked as paragraphs at the passage's end; a page-foot note leaked into the text; removed. Checked against the page image."
+ },
+ {
+  "passage": "0048",
+  "continues": true,
+  "why": "p. 47: its first paragraph runs on from 0047's ('gives as / much pain'; no indent in print)."
+ },
+ {
+  "passage": "0048",
+  "find": "3 'No one was in the company of this glorious Mother without receiving some consolation. All found solace from her in their crosses; she felt a deep compassion for the trials of the weak, whom she upheld by her words and prayers when she could do no more for them.' (Statement made by Father Peter of the Purification: Relaciones historicas de los siglos xvi. y xvii. publicadas por la Sociedad de Bibliofilos\n\nvol. xxxii. p. 305. Madrid, 1896). much pain",
+  "replace": "much pain",
+  "why": "p. 46: foot-note 5 leaked into the text as two paragraphs; a page-foot note leaked into the text; removed. Checked against the page image."
+ },
+ {
+  "passage": "0049",
+  "find": "Especially is this ne cessary",
+  "replace": "Especially is this necessary",
+  "why": "p. 47: line-end hyphenation 'ne-/cessary' left split."
+ },
+ {
+  "passage": "0049",
+  "find": "should refleft that",
+  "replace": "should reflect that",
+  "why": "p. 47: OCR 'refleft' for 'reflect'."
+ },
+ {
+  "passage": "0049",
+  "find": "Other wise, the devil",
+  "replace": "Otherwise, the devil",
+  "why": "p. 47: line-end hyphenation 'Other-/wise' left split."
+ },
+ {
+  "passage": "0050",
+  "continues": true,
+  "why": "p. 48: its first paragraph runs on from 0049's ('watch and pray, for / prayer is'; no indent in print)."
+ },
+ {
+  "passage": "0050",
+  "find": "6 St. Luke xxi. 36: ' Vigilate itaque omni tempore.' prayer is",
+  "replace": "prayer is",
+  "why": "p. 47: foot-note 6 leaked into the text; a page-foot note leaked into the text; removed. Checked against the page image."
+ },
+ {
+  "passage": "0050",
+  "find": "I in tended saying",
+  "replace": "I intended saying",
+  "why": "p. 48: line-end hyphenation 'in-/tended' left split."
+ },
+ {
+  "passage": "0050",
+  "find": "we lead; there fore I leave",
+  "replace": "we lead; therefore I leave",
+  "why": "p. 48: line-end hyphenation 'there-/fore' left split."
+ },
+ {
+  "passage": "0050",
+  "find": "quite perfeft.",
+  "replace": "quite perfect.",
+  "why": "p. 48: OCR 'perfeft' for 'perfect'."
+ },
+ {
+  "passage": "0050",
+  "find": "any conspi cuous fault",
+  "replace": "any conspicuous fault",
+  "why": "p. 48: line-end hyphenation 'conspi-/cuous' left split."
+ },
+ {
+  "passage": "0050",
+  "find": "in such acase by",
+  "replace": "in such a case by",
+  "why": "p. 48: words run together ('acase')."
+ },
+ {
+  "passage": "0051",
+  "find": "the convent\" and to",
+  "replace": "the convent11 and to",
+  "why": "p. 49: note call 11 misread as a double quote; restored as the figure."
+ },
+ {
+  "passage": "0051",
+  "find": "and to\n\n10 Castle, M. vii. ch. iv. 22.",
+  "replace": "and to",
+  "why": "p. 49: foot-note 10 leaked as a paragraph at the passage's end; a page-foot note leaked into the text; removed. Checked against the page image."
+ },
+ {
+  "passage": "0051",
+  "find": "the Rule! 10 There is",
+  "replace": "the Rule! There is",
+  "why": "p. 49: a superscript note call, set apart by the OCR with a space, which the call-stripper misses (Sol review)."
+ },
+ {
+  "passage": "0052",
+  "continues": true,
+  "why": "p. 50: its first paragraph runs on from 0051's ('the convent and to / take it on ourselves'; no indent in print)."
+ },
+ {
+  "passage": "0052",
+  "find": "11 Life, ch. xxxi. 27. The Saint used to fold up the mantles of the nuns of the Incarnation. take it on",
+  "replace": "take it on",
+  "why": "p. 49: foot-note 11 leaked into the text; a page-foot note leaked into the text; removed. Checked against the page image."
+ },
+ {
+  "passage": "0052",
+  "find": "inflict severe\n\n12 Life, ch. xxxiv. 9 sqq. concerning Fr. Garcia de Toledo.",
+  "replace": "inflict severe",
+  "why": "p. 50: foot-note 12 leaked as a paragraph at the passage's end; a page-foot note leaked into the text; removed. Checked against the page image."
+ },
+ {
+  "passage": "0053",
+  "continues": true,
+  "why": "p. 51: its first paragraph runs on from 0052's ('inflict severe / punishment'; no indent in print)."
+ },
+ {
+  "passage": "0053",
+  "find": "18 Castle, M. v. ch. iii. 11. punishment.",
+  "replace": "punishment.",
+  "why": "p. 50: foot-note 13 (read '18') leaked into the text; a page-foot note leaked into the text; removed. Checked against the page image."
+ },
+ {
+  "passage": "0053",
+  "find": "some other con vent",
+  "replace": "some other convent",
+  "why": "p. 51: line-end hyphenation 'con-/vent' left split."
+ },
+ {
+  "passage": "0053",
+  "find": "an incur able plague",
+  "replace": "an incurable plague",
+  "why": "p. 51: line-end hyphenation 'incur-/able' left split."
+ },
+ {
+  "passage": "0053",
+  "find": "Amen. TREATS OF THE GREAT ADVANTAGE OF DETACHING OUR SELVES",
+  "replace": "Amen.\n\nCHAPTER VIII.\n\nTREATS OF THE GREAT ADVANTAGE OF DETACHING OURSELVES",
+  "why": "pp. 51-52: chapter VIII's title was run into the last paragraph of ch. VII and its heading 'CHAPTER VIII.' was missing; restored as separate paragraphs; 'OUR-/SELVES' joined."
+ },
+ {
+  "passage": "0054",
+  "find": "2. Human affection for our relatives. i. Now we will",
+  "replace": "2. Human affection for our relatives.\n\n1. Now we will",
+  "why": "p. 52: the first paragraph was run into the editors' outline, and its number '1.' read as 'i.'."
+ },
+ {
+  "passage": "0055",
+  "continues": true,
+  "why": "p. 54: its first paragraph runs on from 0054's ('my guilt would / not have been'; no indent in print)."
+ },
+ {
+  "passage": "0055",
+  "find": "4 Const. 1 6. not have been",
+  "replace": "not have been",
+  "why": "p. 53: foot-note 4 leaked into the text; a page-foot note leaked into the text; removed. Checked against the page image."
+ },
+ {
+  "passage": "0055",
+  "find": "it seems impos sible",
+  "replace": "it seems impossible",
+  "why": "p. 54: line-end hyphenation 'impos-/sible' left split."
+ },
+ {
+  "passage": "0055",
+  "find": "brought to gether here",
+  "replace": "brought together here",
+  "why": "p. 54: line-end hyphenation 'to-/gether' left split."
+ },
+ {
+  "passage": "0055",
+  "find": "not detached-she is not well",
+  "replace": "not detached — she is not well",
+  "why": "p. 54: an em dash at line end read as a hyphen."
+ },
+ {
+  "passage": "0055",
+  "find": "her rela tions until",
+  "replace": "her relations until",
+  "why": "p. 54: line-end hyphenation 'rela-/tions' left split."
+ },
+ {
+  "passage": "0056",
+  "continues": true,
+  "why": "p. 55: its first paragraph runs on from 0055's ('from this bond, / having obtained'; no indent in print)."
+ },
+ {
+  "passage": "0056",
+  "find": "5 Const. 14, 15. having obtained",
+  "replace": "having obtained",
+  "why": "p. 54: foot-note 5 leaked into the text; a page-foot note leaked into the text; removed. Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "do herself!no harm",
+  "replace": "do herself no harm",
+  "why": "p. 55: a speck read as '!'."
+ },
+ {
+  "passage": "0056",
+  "find": "will injure her self and",
+  "replace": "will injure herself and",
+  "why": "p. 55: line-end hyphenation 'her-/self' left split."
+ },
+ {
+  "passage": "0056",
+  "find": "TRUER FRIENDS! THIS, HOWEVER, DOES NOT\n\nSUFFICE UNLESS",
+  "replace": "TRUER FRIENDS: THIS, HOWEVER, DOES NOT SUFFICE UNLESS",
+  "why": "p. 55: chapter IX's title split into two paragraphs, and its colon read as '!'."
+ },
+ {
+  "passage": "0056",
+  "find": "i, OH, if we religious",
+  "replace": "1. Oh, if we religious",
+  "why": "p. 55: paragraph number '1.' read as 'i,'; chapter's first word in capitals written in normal case."
+ },
+ {
+  "passage": "0056",
+  "find": "their amuse ments",
+  "replace": "their amusements",
+  "why": "p. 55: line-end hyphenation 'amuse-/ments' left split."
+ },
+ {
+  "passage": "0056",
+  "find": "being given\n\n6 Life, ch. ii. 6; ch. vii. 10, 12; ch. xxiv. 8. Rel. i. 6; ibid. x.\n\n1 Valladolid edition, ch. x.; Escorial, ch. xiv. to the community",
+  "replace": "being given to the community",
+  "why": "p. 55: foot-notes 6 and 1 leaked between pp. 55 and 56, splitting the paragraph; removed and joined. Checked against the page image."
+ },
+ {
+  "passage": "0057",
+  "find": "considered a defeat in religious",
+  "replace": "considered a defect in religious",
+  "why": "p. 56: OCR 'defeat' for 'defect'."
+ },
+ {
+  "passage": "0059",
+  "find": "DETACHED FROM OURSELVES; HOW THIS VIRTUE AND\n\nHUMILITY GO TOGETHER.",
+  "replace": "DETACHED FROM OURSELVES: HOW THIS VIRTUE AND HUMILITY GO TOGETHER.",
+  "why": "p. 58: chapter X's title split into two paragraphs, and its colon read as ';'."
+ },
+ {
+  "passage": "0059",
+  "find": "1. SEPARATED from",
+  "replace": "1. Separated from",
+  "why": "p. 58: chapter's first word set in capitals; written in normal case."
+ },
+ {
+  "passage": "0059",
+  "find": "against the\n\n1 Valladolid edition, ch. xi.; Escorial, ch. xv. Treats of the humility accompanying the two virtues of detachment and the perfect love already described. robbers",
+  "replace": "against the robbers",
+  "why": "p. 58: foot-note 1 leaked between pp. 58 and 59, splitting the paragraph; removed and joined."
+ },
+ {
+  "passage": "0060",
+  "find": "they are two\n\n2St. Matt. x. 36: 'Inimici hominis domestici ejus-'\n\n3 St. Teresa practised strict poverty and disliked the nuns' becoming attached to any little article given them for their use. She therefore often made them change cells, breviaries, etc. (Fuente, vol. vi. 310, n. 1 6.) Deposition of Mary of St. Francis.\n\n4Escorial edition, ch. xvi. Of mortifying ourselves during sickness.\n\nbLife, ch. xxxi. 23 sqq. sisters who",
+  "replace": "they are two sisters who",
+  "why": "p. 59: foot-notes 2-5 leaked between pp. 59 and 60, splitting the paragraph; removed and joined."
+ },
+ {
+  "passage": "0061",
+  "find": "however bitter\n\n6 St. Matt. iii. 3: 'Quoniam ipsorum est regnum caelorum.'",
+  "replace": "however bitter",
+  "why": "p. 60: foot-note 6 leaked as a paragraph at the passage's end; a page-foot note leaked into the text; removed. Checked against the page image."
+ },
+ {
+  "passage": "0062",
+  "continues": true,
+  "why": "p. 61: its first paragraph runs on from 0061's ('however bitter / the world may find them'; no indent in print)."
+ },
+ {
+  "passage": "0062",
+  "find": "7Apoc. ii. 17. Castle, M. ii. ch. i. 13. the world",
+  "replace": "the world",
+  "why": "p. 60: foot-note 7 leaked into the text; a page-foot note leaked into the text; removed. Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "nuns who * Castle, M. i. ch, ii. 14; M. iii. ch. ii. 9. Concep. ch. ii. 20. Const. 21. are offended",
+  "replace": "nuns who are offended",
+  "why": "p. 61: foot-note 8 leaked into the text across the page break; a page-foot note leaked into the text; removed. Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "themselves aft in such",
+  "replace": "themselves act in such",
+  "why": "p. 62: OCR 'aft' for 'act'."
+ },
+ {
+  "passage": "0063",
+  "find": "delicate con stitutions",
+  "replace": "delicate constitutions",
+  "why": "p. 62: line-end hyphenation 'con-/stitutions' left split."
+ },
+ {
+  "passage": "0063",
+  "find": "moderation or dis cretion: I0 this",
+  "replace": "moderation or discretion: 10 this",
+  "why": "p. 62: line-end hyphenation 'dis-/cretion' left split; note call 10 garbled as 'I0'."
+ },
+ {
+  "passage": "0063",
+  "find": "we are hence forth dispensed",
+  "replace": "we are henceforth dispensed",
+  "why": "p. 62: line-end hyphenation 'hence-/forth' left split."
+ },
+ {
+  "passage": "0063",
+  "find": "discretion: 10 this lasts",
+  "replace": "discretion: this lasts",
+  "why": "p. 61: a superscript note call, set apart by the OCR with a space, which the call-stripper misses (Sol review)."
+ },
+ {
+  "passage": "0064",
+  "find": "the doftor supports",
+  "replace": "the doctor supports",
+  "why": "p. 62: OCR 'doftor' for 'doctor'."
+ },
+ {
+  "passage": "0064",
+  "find": "sees that\n\n9 Life, ch. xxiv. 2. ReL xi. 2.\n\n10 Castle, M. i. ch. ii. 19. Way ofTerf. ch. xxxix. 4. 11 Castle, M. iii, ch. ii. n. Const. 21. too much",
+  "replace": "sees that too much",
+  "why": "p. 62: foot-notes 9-11 leaked between pp. 62 and 63, splitting the paragraph; removed and joined."
+ },
+ {
+  "passage": "0064",
+  "find": "among nuns\\ May He",
+  "replace": "among nuns! May He",
+  "why": "p. 63: OCR '\\' for '!'."
+ },
+ {
+  "passage": "0064",
+  "find": "and com plained of it",
+  "replace": "and complained of it",
+  "why": "p. 63: line-end hyphenation 'com-/plained' left split."
+ },
+ {
+  "passage": "0065",
+  "find": "i. To be continually",
+  "replace": "1. To be continually",
+  "why": "p. 63: paragraph number '1.' read as 'i.'."
+ },
+ {
+  "passage": "0065",
+  "find": "taking any thing extra",
+  "replace": "taking anything extra",
+  "why": "p. 64: line-end hyphenation 'any-/thing' left split."
+ },
+ {
+  "passage": "0065",
+  "find": "in how ever small",
+  "replace": "in however small",
+  "why": "p. 64: line-end hyphenation 'how-/ever' left split."
+ },
+ {
+  "passage": "0067",
+  "find": "serious ill ness attended",
+  "replace": "serious illness attended",
+  "why": "p. 65: line-end hyphenation 'ill-/ness' left split."
+ },
+ {
+  "passage": "0067",
+  "find": "If a nun con stantly",
+  "replace": "If a nun constantly",
+  "why": "p. 65: line-end hyphenation 'con-/stantly' left split."
+ },
+ {
+  "passage": "0067",
+  "find": "Let us re member",
+  "replace": "Let us remember",
+  "why": "p. 66: line-end hyphenation 're-/member' left split."
+ },
+ {
+  "passage": "0068",
+  "find": "SEEKS AFTER PERFECTION\n\nMUST DESPISE HONOURS.",
+  "replace": "SEEKS AFTER PERFECTION MUST DESPISE HONOURS.",
+  "why": "p. 67: chapter XII's title split into two paragraphs."
+ },
+ {
+  "passage": "0069",
+  "find": "i. LET us now speak",
+  "replace": "1. Let us now speak",
+  "why": "p. 67: paragraph number '1.' read as 'i.'; chapter's first word in capitals written in normal case."
+ },
+ {
+  "passage": "0070",
+  "find": "is ac quired little",
+  "replace": "is acquired little",
+  "why": "p. 68: line-end hyphenation 'ac-/quired' left split."
+ },
+ {
+  "passage": "0070",
+  "find": "martyrdom? 'Long/ because",
+  "replace": "martyrdom? 'Long,' because",
+  "why": "p. 68: OCR '/' for the comma and closing quote."
+ },
+ {
+  "passage": "0070",
+  "find": "very short indeed.\n\ns * Either to die or to suffer,' the genuine form of St. Teresa's motto, which occurs also in an undated letter to a Carmelite nun •(circa 1578). The usual wording, 'To suffer or to die,' is nowhere to be found in the Saint's writings. Life, ch. xl. 27. 3 sqq.",
+  "replace": "very short indeed.",
+  "why": "p. 68: foot-note 8 leaked as a paragraph at the passage's end; a page-foot note leaked into the text; removed. Checked against the page image."
+ },
+ {
+  "passage": "0071",
+  "continues": true,
+  "why": "p. 69: its first paragraph runs on from 0070's (\"How do we know\" opens p. 69 with no indent)."
+ },
+ {
+  "passage": "0071",
+  "find": "9 One of the nuns asked our holy Mother how to become a saint. She answered: 'Daughter, we are soon going to make a foundation; then you will learn the way.' They went, and the sister met with a great many trials: she told them to the Saint, who replied: 'Daughter, did you not ask me to teach you how to become a saint? This is the way' — meaning that sanctity lay in suffering for God. (Fuente, vol. vi. 318, nn. 20, 21. Deposition of Isabel of Jesus.) How do we know",
+  "replace": "How do we know",
+  "why": "p. 68: note 9 a page-foot note leaked into the text; removed (checked against the page image)."
+ },
+ {
+  "passage": "0071",
+  "find": "thinking, * I am her senior",
+  "replace": "thinking, 'I am her senior",
+  "why": "p. 69: opening quote misread as '*'."
+ },
+ {
+  "passage": "0072",
+  "find": "prove con tagious",
+  "replace": "prove contagious",
+  "why": "p. 69: 'con-tagious' broken at line end; joined."
+ },
+ {
+  "passage": "0072",
+  "find": "you must be-\n\n10 Life, ch. xxi. 12; ch. xxvii. 16. Rel. i. 28. Castle, M. v. ch. iii. 10-12. Cencep.ch.ii. 15. lieve that",
+  "replace": "you must believe that",
+  "why": "pp. 69-70: note 10 leaked between 'be-' and 'lieve'; removed and the word joined."
+ },
+ {
+  "passage": "0072",
+  "find": "detachment from everything.\"",
+  "replace": "detachment from everything.11",
+  "why": "p. 70: note call 11 garbled as a double quote."
+ },
+ {
+  "passage": "0072",
+  "find": "By * forsaking all things'\" I do",
+  "replace": "By 'forsaking all things'12 I do",
+  "why": "p. 70: opening quote misread as '*' and note call 12 garbled as a double quote."
+ },
+ {
+  "passage": "0072",
+  "find": "less), '3 but",
+  "replace": "less),13 but",
+  "why": "p. 70: note call 13 garbled as \"'3\" (read as a quote)."
+ },
+ {
+  "passage": "0072",
+  "find": "specu lations",
+  "replace": "speculations",
+  "why": "p. 70: 'specu-lations' broken at line end; joined."
+ },
+ {
+  "passage": "0073",
+  "continues": true,
+  "why": "p. 71: 'them. They give you' continues the sentence '…that you might spurn' from p. 70 (no indent)."
+ },
+ {
+  "passage": "0073",
+  "find": "\"Escorial edition, ch. xix. That care for honour and for the wisdom of this world must be avoided in order to arrive at true \\visdom.\n\n12 St. Matt. xix. 27. St. Mark, x. 28. St. Luke xviii. 28: ' Reli-quimus omnia, et secuti sumus Te.'\n\n. ch. ii. 30, 32, 33. Way ofPerj. ch. xxxvi. 2-7. them.",
+  "replace": "them.",
+  "why": "p. 70: notes 11-13 a page-foot note leaked into the text; removed (checked against the page image)."
+ },
+ {
+  "passage": "0073",
+  "find": "what pro gress",
+  "replace": "what progress",
+  "why": "p. 71: 'pro-gress' broken at line end; joined."
+ },
+ {
+  "passage": "0073",
+  "find": "will refledt upon",
+  "replace": "will reflect upon",
+  "why": "p. 71: OCR 'refledt' for 'reflect' (ct ligature)."
+ },
+ {
+  "passage": "0073",
+  "find": "He per formed",
+  "replace": "He performed",
+  "why": "p. 71: 'per-formed' broken at line end; joined."
+ },
+ {
+  "passage": "0075",
+  "find": "are left\n\n14 Const. 25. weaker than",
+  "replace": "are left weaker than",
+  "why": "pp. 72-73: note 14 leaked across the page break, splitting the paragraph; removed and joined."
+ },
+ {
+  "passage": "0075",
+  "find": "ask you: ' Are you",
+  "replace": "ask you: 'Are you",
+  "why": "p. 73: stray space after the opening quote."
+ },
+ {
+  "passage": "0075",
+  "find": "OF THE WORLD\n\nIN ORDER TO ATTAIN TRUE WISDOM.",
+  "replace": "OF THE WORLD IN ORDER TO ATTAIN TRUE WISDOM.",
+  "why": "p. 73: chapter XIII title split in two; joined into one heading paragraph."
+ },
+ {
+  "passage": "0076",
+  "find": "i. I OFTEN tell",
+  "replace": "1. I often tell",
+  "why": "p. 73: paragraph number '1.' misread as 'i.'; chapter's first word in capitals written in normal case."
+ },
+ {
+  "passage": "0076",
+  "find": "to me! '2 Now",
+  "replace": "to me!'2 Now",
+  "why": "p. 73: stray space before the closing quote."
+ },
+ {
+  "passage": "0076",
+  "find": "wrong rights \\ Do",
+  "replace": "wrong rights! Do",
+  "why": "p. 73: '!' misread as a backslash."
+ },
+ {
+  "passage": "0076",
+  "find": "in a monastery\n\n1 Valladolid edition, ch. xiv.; Escorial, continuation of ch. xix.",
+  "replace": "in a monastery",
+  "why": "p. 73: note 1 a page-foot note leaked into the text; removed (checked against the page image)."
+ },
+ {
+  "passage": "0077",
+  "continues": true,
+  "why": "p. 74: 'who will only bear a cross' continues the sentence from p. 73 (no indent)."
+ },
+ {
+  "passage": "0077",
+  "find": "2 Const. 30. who will",
+  "replace": "who will",
+  "why": "p. 73: note 2 a page-foot note leaked into the text; removed (checked against the page image)."
+ },
+ {
+  "passage": "0078",
+  "find": "to write ( You may",
+  "replace": "to write 'You may",
+  "why": "p. 74: opening quote misread as '('."
+ },
+ {
+  "passage": "0079",
+  "find": "4 [ Found, ch. i. 3. Casf/e, M. vii. ch. iv, 22. 5 Const. 5.\n\n3. What",
+  "replace": "3. What",
+  "why": "p. 75: notes 4-5 a page-foot note leaked into the text; removed (checked against the page image)."
+ },
+ {
+  "passage": "0079",
+  "find": "esteemed and respefted;",
+  "replace": "esteemed and respected;",
+  "why": "p. 76: OCR 'respefted' for 'respected'."
+ },
+ {
+  "passage": "0079",
+  "find": "this treasure.\"",
+  "replace": "this treasure.6",
+  "why": "p. 76: note call 6 garbled as a double quote."
+ },
+ {
+  "passage": "0080",
+  "find": "God has given\n\n* Visit. 24, 25, 42. Const. 17, 41.",
+  "replace": "God has given",
+  "why": "p. 77: note 8 a page-foot note leaked into the text; removed (checked against the page image)."
+ },
+ {
+  "passage": "0081",
+  "continues": true,
+  "why": "p. 78: 'our vocation' continues the sentence '…to whom God has given' from p. 77 (no indent)."
+ },
+ {
+  "passage": "0081",
+  "find": "9 'Four years' probation.' There appears to be no record of such a custom, so that the thought presents itself that this was arranged between the Saint and the Bishop of Avila, who at that time was Superior of the convent of St. Joseph. It is certain that St. Teresa acted on this principle, because Maria de San Jose (Maria Davila), one of the first four Novices, was only professed on July 2, 1566, nearly four years after her entrance, our vocation",
+  "replace": "our vocation",
+  "why": "p. 77: note 9 a page-foot note leaked into the text; removed (checked against the page image)."
+ },
+ {
+  "passage": "0081",
+  "find": "may not pos sess it",
+  "replace": "may not possess it",
+  "why": "p. 78: 'pos-sess' broken at line end; joined."
+ },
+ {
+  "passage": "0082",
+  "find": "pleasing God,\" and",
+  "replace": "pleasing God,11 and",
+  "why": "p. 78: note call 11 garbled as a double quote."
+ },
+ {
+  "passage": "0082",
+  "find": "with the charafter I",
+  "replace": "with the character I",
+  "why": "p. 78: OCR 'charafter' for 'character'."
+ },
+ {
+  "passage": "0082",
+  "find": "and morti fication",
+  "replace": "and mortification",
+  "why": "p. 78: 'morti-fication' broken at line end; joined."
+ },
+ {
+  "passage": "0082",
+  "find": "or in six\n\n™ Found, ch. xxviii. 37.\n\n11 Castle, M. v. ch. iv. 5. Found, ch. i. 3. Life, ch. xxxv. 13.\n\n. xiv] RELIGIOUS SPIRIT\n\nCHAP\n\nmonths, I fear",
+  "replace": "or in six months, I fear",
+  "why": "pp. 78-79: notes 10-11 and p. 79's running head leaked across the page break, splitting the paragraph; removed and joined."
+ },
+ {
+  "passage": "0082",
+  "find": "THE QUALIFICATIONS\n\nHERE DESCRIBED.",
+  "replace": "THE QUALIFICATIONS HERE DESCRIBED.",
+  "why": "p. 79: chapter XIV title split in two; joined into one heading paragraph."
+ },
+ {
+  "passage": "0083",
+  "find": "1. I BELIEVE that",
+  "replace": "1. I believe that",
+  "why": "p. 79: chapter's first word in capitals written in normal case."
+ },
+ {
+  "passage": "0084",
+  "continues": true,
+  "why": "p. 80: 'clings firmly to it' continues the sentence '…what is right,' from p. 79 (no indent)."
+ },
+ {
+  "passage": "0084",
+  "find": "1 Valladolid edition, ch. xv.; Escorial, ch. xxi. clings firmly",
+  "replace": "clings firmly",
+  "why": "p. 79: note 1 a page-foot note leaked into the text; removed (checked against the page image)."
+ },
+ {
+  "passage": "0084",
+  "find": "when prac tical advice",
+  "replace": "when practical advice",
+  "why": "p. 80: 'prac-tical' broken at line end; joined."
+ },
+ {
+  "passage": "0085",
+  "find": "for her self and pray",
+  "replace": "for herself and pray",
+  "why": "p. 81: 'her-self' broken at line end; joined."
+ },
+ {
+  "passage": "0085",
+  "find": "great misfor tune.",
+  "replace": "great misfortune.",
+  "why": "p. 82: 'misfor-tune' broken at line end; joined."
+ },
+ {
+  "passage": "0085",
+  "find": "OURSELVES\n\nEVEN WHEN UNJUSTLY BLAMED.",
+  "replace": "OURSELVES EVEN WHEN UNJUSTLY BLAMED.",
+  "why": "p. 82: chapter XV title split in two; joined into one heading paragraph."
+ },
+ {
+  "passage": "0086",
+  "find": "i. I AM overwhelmed",
+  "replace": "1. I am overwhelmed",
+  "why": "p. 82: paragraph number '1.' misread as 'i.'; chapter's first word in capitals written in normal case."
+ },
+ {
+  "passage": "0086",
+  "find": "you pradtise it",
+  "replace": "you practise it",
+  "why": "p. 82: OCR 'pradtise' for 'practise'."
+ },
+ {
+  "passage": "0086",
+  "find": "yet His\n\n5 When making a fresh foundation, St. Teresa always admitted two or three good, but poor young girls without dowry, and she said they were a great comfort to her. (Fufittt, vol. vi. 317, n. 12.) Deposition of Isabel of Jesus.\n\n1 Valladolid edition, ch. xvi.; Escorial, ch. xxii.",
+  "replace": "yet His",
+  "why": "p. 82: notes 5 and 1 a page-foot note leaked into the text; removed (checked against the page image)."
+ },
+ {
+  "passage": "0087",
+  "continues": true,
+  "why": "p. 83: 'Majesty has never given me' continues the sentence '…yet His' from p. 82 (no indent)."
+ },
+ {
+  "passage": "0087",
+  "find": "'* Const. 30,47. Majesty",
+  "replace": "Majesty",
+  "why": "p. 82: note 2 a page-foot note leaked into the text; removed (checked against the page image)."
+ },
+ {
+  "passage": "0087",
+  "find": "save of God,",
+  "replace": "save of God.",
+  "why": "p. 83: the paragraph ends with a full stop, not a comma."
+ },
+ {
+  "passage": "0089",
+  "find": "from suffer ing",
+  "replace": "from suffering",
+  "why": "p. 85: 'suffer-ing' broken at line end; joined."
+ },
+ {
+  "passage": "0089",
+  "find": "Thou knowest, 0 my only Good!",
+  "replace": "Thou knowest, O my only Good!",
+  "why": "p. 85: 'O' misread as zero."
+ },
+ {
+  "passage": "0089",
+  "find": "think well of\n\nstruments used by the Holy Ghost to do me good and to further my salvation. Believe me, Father,' she added, 'the best and most efficient means of winning heaven is patience during trials; this makes man master and ruler of himself, as our Lord told His Apostles.' I remember that sometimes, when I spoke to her about scandals that had been spread about her, she used to laugh and say: ' I should have done far worse things if our Lord had not upheld me. What we must fear and what I feel the most, is the harm the soul does to itself by such slander: 1 should be willing to suffer not only all kinds of insults, but any tor tures, to prevent an offence against God, and to deliver that soul from sin. As for the person who is slandered, the only harm she suffers is to have an opportunity of gaining merit.' (Deposition of Father Peter of the Purification, Discalced Carmelite: Las Rclacioncs historicas de /os siglos xvi. y xvii. publlcadas por la Sociedad de Bibl'wfilos espanoles, vol. xxxii. 309. Madrid, 1896).\n\n7 Prov. xxiv. 16: 'Septies enim cadet Justus, et resurget.'",
+  "replace": "think well of",
+  "why": "p. 85: the end of note 6 and note 7 a page-foot note leaked into the text; removed (checked against the page image)."
+ },
+ {
+  "passage": "0090",
+  "continues": true,
+  "why": "p. 86: 'a thing so vile as I am' continues the sentence '…think well of' from p. 85 (no indent)."
+ },
+ {
+  "passage": "0090",
+  "find": "8 I John. i. 8: ' Si dixerimus quoniam peccatum non habemus, veritas in nobis non est,' a thing",
+  "replace": "a thing",
+  "why": "p. 85: note 8 a page-foot note leaked into the text; removed (checked against the page image)."
+ },
+ {
+  "passage": "0091",
+  "find": "such an aftion",
+  "replace": "such an action",
+  "why": "p. 86: OCR 'aftion' for 'action'."
+ },
+ {
+  "passage": "0091",
+  "find": "so, by.word of mouth",
+  "replace": "so, by word of mouth",
+  "why": "p. 86: stray full stop."
+ },
+ {
+  "passage": "0091",
+  "find": "however strift your",
+  "replace": "however strict your",
+  "why": "p. 86: OCR 'strift' for 'strict'."
+ },
+ {
+  "passage": "0091",
+  "find": "blamed her.IZ He",
+  "replace": "blamed her.12 He",
+  "why": "p. 87: note call 12 garbled as 'IZ'."
+ },
+ {
+  "passage": "0091",
+  "find": "the cross.1' When",
+  "replace": "the cross.13 When",
+  "why": "p. 87: note call 13 garbled as \"1'\"."
+ },
+ {
+  "passage": "0092",
+  "find": "two peo ple",
+  "replace": "two people",
+  "why": "p. 87: 'peo-ple' broken at line end; joined."
+ },
+ {
+  "passage": "0092",
+  "find": "be obtained.\n\n12 Life, xxvii. 7. Excl. v. 2, 3. Castle, M. vii. ch. i. 14. M. vi. ch. xi. 12. Re/, vii. 26.\n\n13 St. Luke xxiii. 40: * Neque tu times Deum, quod in eadem dam-natione es?'\n\nTHE GAME OF CHESS.",
+  "replace": "be obtained.\n\nCHAPTER XVI.1\n\nTHE GAME OF CHESS.",
+  "why": "p. 87: notes 12-13 leaked; removed. p. 88: the heading 'CHAPTER XVI.' (with its note call 1) was missing from the text; restored."
+ },
+ {
+  "passage": "0093",
+  "find": "i. Do not imagine",
+  "replace": "1. Do not imagine",
+  "why": "p. 88: paragraph number '1.' misread as 'i.'."
+ },
+ {
+  "passage": "0093",
+  "find": "so soon as can\n\n1 Fuente, ch. xvi. This chapter is omitted in the Valladolid edition as far as paragraph 3. Continuation of ch. xxiii. in Escorial.\n\n* Const. 27. humility.3",
+  "replace": "so soon as can humility.3",
+  "why": "pp. 88-89: notes 1-2 leaked across the page break, splitting the paragraph; removed and joined."
+ },
+ {
+  "passage": "0094",
+  "find": "I ad vise every",
+  "replace": "I advise every",
+  "why": "p. 89: 'ad-vise' broken at line end; joined."
+ },
+ {
+  "passage": "0094",
+  "find": "all Chris tians",
+  "replace": "all Christians",
+  "why": "p. 89: 'Chris-tians' broken at line end; joined."
+ },
+ {
+  "passage": "0094",
+  "find": "people who under stand",
+  "replace": "people who understand",
+  "why": "p. 89: 'under-stand' broken at line end; joined."
+ },
+ {
+  "passage": "0094",
+  "find": "if he is\n\n3 Castle, M. iv. ch. ii. 8. Life, ch. xxii. 16.",
+  "replace": "if he is",
+  "why": "p. 89: note 3 a page-foot note leaked into the text; removed (checked against the page image)."
+ },
+ {
+  "passage": "0094",
+  "find": "2. 7 Perhaps you ask me",
+  "replace": "2. Perhaps you ask me",
+  "why": "p. 89: a superscript note call, set apart by the OCR with a space, which the call-stripper misses (Sol review)."
+ },
+ {
+  "passage": "0095",
+  "continues": true,
+  "why": "p. 90: 'a Christian in anything but name)' continues the sentence '…if he is' from p. 89 (no indent)."
+ },
+ {
+  "passage": "0095",
+  "find": "4< Non horruisti Virginis uterum ' Te Deum. Castle, M. i. ch. ii. 9; M. ii. ch. i. i 3; M. iii. ch. i. i 5; ch. ii. 3,8; M. iv. ch. ii. 8. 5 Cant. iv. 9: ' Vulnerasti cor meum … in uno crine colli tui.' 6 Life, ch. x. 2; ch. xix. 2. ' Escorial,ch. xxiv. Shows how necessary the foregoing explanations were as an introduction to the treatise on prayer. * Life, ch. iv. 11; ch. xi. 20. Found, ch. v. 2, 3. Castle, M. ii. ch. i. 19,20; M. vi. ch. vii. 12. a Christian",
+  "replace": "a Christian",
+  "why": "p. 89: notes 4-8 a page-foot note leaked into the text; removed (checked against the page image)."
+ },
+ {
+  "passage": "0095",
+  "find": "'place the board/ but",
+  "replace": "'place the board,' but",
+  "why": "p. 90: closing quote and comma misread as '/'."
+ },
+ {
+  "passage": "0096",
+  "find": "great effort un less",
+  "replace": "great effort unless",
+  "why": "p. 90: 'un-less' broken at line end; joined."
+ },
+ {
+  "passage": "0096",
+  "find": "as for contem plation",
+  "replace": "as for contemplation",
+  "why": "p. 90: 'contem-plation' broken at line end; joined."
+ },
+ {
+  "passage": "0096",
+  "find": "I cannot, how ever, believe",
+  "replace": "I cannot, however, believe",
+  "why": "p. 91: 'how-ever' broken at line end; joined."
+ },
+ {
+  "passage": "0096",
+  "find": "raise them. to contemplation",
+  "replace": "raise them to contemplation",
+  "why": "p. 91: stray full stop (a speck)."
+ },
+ {
+  "passage": "0096",
+  "find": "what is im pure",
+  "replace": "what is impure",
+  "why": "p. 91: 'im-pure' broken at line end; joined."
+ },
+ {
+  "passage": "0097",
+  "find": "to bear\n\nuLife, ch. xxii. 22, 23. Castle. M. iv. ch. i. 3. Concep. ch. v. 3. Way ofTerf. ch. xli. 2. Thee in his arms",
+  "replace": "to bear Thee in his arms",
+  "why": "pp. 91-92: note 10 leaked across the page break, splitting the paragraph; removed and joined."
+ },
+ {
+  "passage": "0097",
+  "find": "with dark ness",
+  "replace": "with darkness",
+  "why": "p. 92: 'dark-ness' broken at line end; joined."
+ },
+ {
+  "passage": "0097",
+  "find": "as my aftions are",
+  "replace": "as my actions are",
+  "why": "p. 92: OCR 'aftions' for 'actions'."
+ },
+ {
+  "passage": "0097",
+  "find": "they are on\n\n11 St. Matt. iv. 5: 'Tune diabolus statuit eum super pinnaculum templi.'",
+  "replace": "they are on",
+  "why": "p. 92: note 11 a page-foot note leaked into the text; removed (checked against the page image)."
+ },
+ {
+  "passage": "0098",
+  "continues": true,
+  "why": "p. 93: 'the way to be lost' continues the sentence '…they are on' from p. 92 (no indent)."
+ },
+ {
+  "passage": "0098",
+  "find": "12 Escorial edition, ch. xxvi. God can sometimes raise a worldly soul to perfect contemplation, and the reasons for His doing so. This chapter is very noteworthy. the way",
+  "replace": "the way",
+  "why": "p. 92: note 12 a page-foot note leaked into the text; removed (checked against the page image)."
+ },
+ {
+  "passage": "0098",
+  "find": "and tender ness of",
+  "replace": "and tenderness of",
+  "why": "p. 93: 'tender-ness' broken at line end; joined."
+ },
+ {
+  "passage": "0098",
+  "find": "them to contem plation",
+  "replace": "them to contemplation",
+  "why": "p. 93: 'contem-plation' broken at line end; joined."
+ },
+ {
+  "passage": "0098",
+  "find": "a terrible misfor tune",
+  "replace": "a terrible misfortune",
+  "why": "p. 93: 'misfor-tune' broken at line end; joined."
+ },
+ {
+  "passage": "0098",
+  "find": "few who corre spond",
+  "replace": "few who correspond",
+  "why": "p. 93: 'corre-spond' broken at line end; joined."
+ },
+ {
+  "passage": "0099",
+  "find": "nCasf/e, M. iv. ch. iii. 9, 10; M. v. ch. i, 2,3; ch. ii.4,5; ch. iii. 2,6, 12. \"Cast/e, M. v. ch. i, 3. Life, ch. xi. 2-4; ch. xxii. 18, 19. laSt. Luke xii. 37: 'Et transiens ministrabit illis.' 1() Psalm liv. 15: 'Qui simul mecum dulces capiebas cibos.' Re/, iv. 6,\n\n7. O happy",
+  "replace": "7. O happy",
+  "why": "p. 93: notes 13-16 leaked as a paragraph; removed."
+ },
+ {
+  "passage": "0100",
+  "find": "the \"Way/ It looks",
+  "replace": "the 'Way.' It looks",
+  "why": "p. 94: quotes and full stop misread (\"Way/)."
+ },
+ {
+  "passage": "0101",
+  "continues": true,
+  "why": "p. 95: 'not to notice it' continues the sentence '…If people tell us' from p. 94 (no indent)."
+ },
+ {
+  "passage": "0101",
+  "find": "17 Life, ch. xl. 30. ls Psalm xxxii. 19: * Ipse dixit et facta sunt/ 19 Philip, ii. 13: ' Qui operatur in vobis et velle et perficere.' 20 Way ofPerf. ch. xvii. 4. Castle, M. vi. ch. xi. iz. not to notice",
+  "replace": "not to notice",
+  "why": "p. 94: notes 17-20 a page-foot note leaked into the text; removed (checked against the page image)."
+ },
+ {
+  "passage": "0101",
+  "find": "nor saints!* That",
+  "replace": "nor saints!' That",
+  "why": "p. 95: closing quote misread as '*'."
+ },
+ {
+  "passage": "0101",
+  "find": "any imper-fedtion",
+  "replace": "any imperfection",
+  "why": "p. 95: 'imper-fection' broken at line end and 'ct' misread; joined."
+ },
+ {
+  "passage": "0101",
+  "find": "to the plough,\" as",
+  "replace": "to the plough,21 as",
+  "why": "p. 95: note call 21 garbled as a double quote."
+ },
+ {
+  "passage": "0101",
+  "find": "no respedter of persons.\" Both",
+  "replace": "no respecter of persons.22 Both",
+  "why": "p. 95: OCR 'respedter' for 'respecter'; note call 22 garbled as a double quote."
+ },
+ {
+  "passage": "0101",
+  "find": "and contem plation. It may",
+  "replace": "and contemplation. It may",
+  "why": "p. 95: 'contem-plation' broken at line end; joined."
+ },
+ {
+  "passage": "0101",
+  "find": "Amen! THAT SOME SOULS",
+  "replace": "Amen!\n\nCHAPTER XVII.1\n\nTHAT SOME SOULS",
+  "why": "p. 96: the heading 'CHAPTER XVII.' (with its note call 1) was missing and the title was run into the last paragraph of ch. XVI; heading restored and title made its own paragraph."
+ },
+ {
+  "passage": "0101",
+  "find": "CONTENT TO GO BY\n\nTHE WAY OUR LORD",
+  "replace": "CONTENT TO GO BY THE WAY OUR LORD",
+  "why": "p. 96: chapter XVII title split in two; joined into one heading paragraph."
+ },
+ {
+  "passage": "0102",
+  "find": "6. The cross the surest way. i. I SEEM now",
+  "replace": "6. The cross the surest way.\n\n1. I seem now",
+  "why": "p. 96: the editors' outline was run into paragraph 1; split (outline otherwise left as is). Paragraph number '1.' misread as 'i.'; chapter's first word in capitals written in normal case."
+ },
+ {
+  "passage": "0102",
+  "find": "in their com-\n\n1 Valladolid edition, ch. xix.; Escorial, ch. xxvii. 2Ch. xvi. I. 3 St. Luke x. 42: 'Recumbe in novissimo loco/ Life, ch. xxii. 18, 4 Castle, M. iv. ch. ii. 8. 5 Castle, M. iii. ch. ii. 16. pany,",
+  "replace": "in their company,",
+  "why": "pp. 96-97: notes 1-5 leaked between 'com-' and 'pany', splitting the paragraph; removed and the word joined."
+ },
+ {
+  "passage": "0103",
+  "find": "think of God\n\n8 'Castle, M. v. ch. iii. 4, 5.;St. Matt. xx. 12. *Life, ch. ix. 6. they are troubled",
+  "replace": "think of God they are troubled",
+  "why": "pp. 97-98: notes 6-8 leaked across the page break, splitting the paragraph; removed and joined."
+ },
+ {
+  "passage": "0104",
+  "find": "Ave Marias and Pater nosters",
+  "replace": "Ave Marias and Paternosters",
+  "why": "p. 98: 'Pater-nosters' broken at line end; joined."
+ },
+ {
+  "passage": "0104",
+  "find": "many conso lations",
+  "replace": "many consolations",
+  "why": "p. 98: 'conso-lations' broken at line end; joined."
+ },
+ {
+  "passage": "0104",
+  "find": "spiritual consola tions",
+  "replace": "spiritual consolations",
+  "why": "p. 98: 'consola-tions' broken at line end; joined."
+ },
+ {
+  "passage": "0104",
+  "find": "detachment,\n\n9 Lift, ch. xv. 1 6; ch. xix. 2; ch. xx. 38. Re/, ii. 15; vii. 7; viii. 7, 9. Castle, M. vi. ch. iii. 25; ch. v. 5; ch. ix. 9.",
+  "replace": "detachment,",
+  "why": "p. 98: note 9 a page-foot note leaked into the text; removed (checked against the page image)."
+ },
+ {
+  "passage": "0105",
+  "continues": true,
+  "why": "p. 99: 'and other virtues are the safest' continues the sentence '…detachment,' from p. 98 (no indent)."
+ },
+ {
+  "passage": "0105",
+  "find": "10 Castle, M. vi. ch. vi. 6-9. and other",
+  "replace": "and other",
+  "why": "p. 98: note 10 a page-foot note leaked into the text; removed (checked against the page image)."
+ },
+ {
+  "passage": "0105",
+  "find": "as per fect as",
+  "replace": "as perfect as",
+  "why": "p. 99: 'per-fect' broken at line end; joined."
+ },
+ {
+  "passage": "0105",
+  "find": "was holy,\" though",
+  "replace": "was holy,11 though",
+  "why": "p. 99: note call 11 garbled as a double quote."
+ },
+ {
+  "passage": "0105",
+  "find": "a contem plative;",
+  "replace": "a contemplative;",
+  "why": "p. 99: 'contem-plative' broken at line end; joined."
+ },
+ {
+  "passage": "0105",
+  "find": "to the aftive life",
+  "replace": "to the active life",
+  "why": "p. 99: OCR 'aftive' for 'active'."
+ },
+ {
+  "passage": "0105",
+  "find": "the ' better part'13 makes them oblivious of them selves",
+  "replace": "the 'better part'13 makes them oblivious of themselves",
+  "why": "p. 99: stray space after the opening quote; 'them-selves' broken at line end, joined."
+ },
+ {
+  "passage": "0105",
+  "find": "Martha. Refled: that",
+  "replace": "Martha. Reflect that",
+  "why": "p. 99: OCR 'Refled:' for 'Reflect'."
+ },
+ {
+  "passage": "0106",
+  "find": "another?'4 Not",
+  "replace": "another?14 Not",
+  "why": "p. 100: note call 14 garbled to '4 (stray apostrophe); checked against the page image."
+ },
+ {
+  "passage": "0106",
+  "find": "\n\n14 Escorial, ch. xxviii. How much is gained by preparing ourselves for contemplation and the bad result of making our own choice.\n\n15 Life, ch. xii. 5-8, 12; ch. xxii. 13, 15-19.",
+  "replace": "",
+  "why": "p. 100: notes 14 and 15, a page-foot note that had leaked into the text, removed; checked against the page image."
+ },
+ {
+  "passage": "0107",
+  "continues": true,
+  "why": "p. 101: its first paragraph ('best, since God never permits…') runs on from 0106's last (no indent in print)."
+ },
+ {
+  "passage": "0107",
+  "find": "16 Life, ch. xi. 16-20. On the Cross, ch. xv. 17; ch. xxvii. 4. Castle, M. ii. ch. i. 15, 17. Way ofPerf. ch. vii. 7. ",
+  "replace": "",
+  "why": "p. 100: note 16, a page-foot note that had leaked into the text, removed; checked against the page image."
+ },
+ {
+  "passage": "0107",
+  "find": "SHOWS THAT CON TEMPLATIVES",
+  "replace": "SHOWS THAT CONTEMPLATIVES",
+  "why": "p. 101: chapter title word broken at a line end, joined."
+ },
+ {
+  "passage": "0108",
+  "find": "i. DAUGHTERS, I assure",
+  "replace": "1. Daughters, I assure",
+  "why": "p. 101: paragraph number misread as 'i.'; chapter's first word in normal case."
+ },
+ {
+  "passage": "0108",
+  "find": "must be wine— inebriated",
+  "replace": "must be wine: inebriated",
+  "why": "p. 102: the colon after 'wine' (before note call 3) was misread as a dash."
+ },
+ {
+  "passage": "0109",
+  "find": "\n\n7 St. Matt. xxv. 2: 'Quinque autem ex eis erant fatuae, et quinque prudentes.' 8 Ch. xvii. 2.",
+  "replace": "",
+  "why": "p. 103: notes 7 and 8, a page-foot note that had leaked into the text, removed; checked against the page image."
+ },
+ {
+  "passage": "0111",
+  "find": "true test\" — not",
+  "replace": "true test12 — not",
+  "why": "p. 105: note call 12 garbled to a double quote; checked against the page image."
+ },
+ {
+  "passage": "0111",
+  "find": "given by the\n\n11 l Love, Who dost love me more than I can love myself, or than I can conceive, why do I wish for more than Thou dost will to give me? … Perhaps what my soul fancies would be its gain, might be its ruin. If I ask Thee to free me from a cross by which Thou seek-est to mortify me, what do I ask of Thee, O my God? If I entreat Thee to send me such a trial perhaps it may be beyond my patience, which is too weak to bear the heavy burden: or if I were to endure it, but were wanting in humility, I might fancy that I had performed some great deed, while Thou, O my God! didst do it all' (Excl. xvi. Prioress",
+  "replace": "given by the Prioress",
+  "why": "pp. 105–106: note 9 ('Love, Who dost love me…') leaked into the paragraph across the page break; removed and the paragraph rejoined ('given by the Prioress')."
+ },
+ {
+  "passage": "0112",
+  "find": "I men tion",
+  "replace": "I mention",
+  "why": "p. 106: word broken at a line end, joined."
+ },
+ {
+  "passage": "0112",
+  "find": "cannot under stand",
+  "replace": "cannot understand",
+  "why": "p. 106: word broken at a line end, joined."
+ },
+ {
+  "passage": "0112",
+  "find": "not under taken",
+  "replace": "not undertaken",
+  "why": "p. 106: word broken at a line end, joined."
+ },
+ {
+  "passage": "0112",
+  "find": "experienced con fessor",
+  "replace": "experienced confessor",
+  "why": "p. 106: word broken at a line end, joined."
+ },
+ {
+  "passage": "0112",
+  "find": "well known fad: that",
+  "replace": "well known fact that",
+  "why": "p. 106: OCR misread 'fact' as 'fad:'."
+ },
+ {
+  "passage": "0112",
+  "find": "time! Much CHAP. XVIII\n\nhas been written on this subjedl;",
+  "replace": "time! Much has been written on this subject;",
+  "why": "pp. 106–107: running head 'CHAP. XVIII' and a false paragraph break at the page turn removed; 'subjedl' misread for 'subject'."
+ },
+ {
+  "passage": "0113",
+  "find": "nothing to fear! HOW SOULS SHOULD PRAY IF THEY CANNOT MAKE USE\n\nOF THE UNDERSTANDING IN PRAYER.",
+  "replace": "nothing to fear!\n\nCHAPTER XIX.\n\nHOW SOULS SHOULD PRAY IF THEY CANNOT MAKE USE OF THE UNDERSTANDING IN PRAYER.",
+  "why": "p. 108: the 'CHAPTER XIX.' heading was missing and restored; the chapter title had been run into the last paragraph of ch. XVIII and split in two; made one heading paragraph."
+ },
+ {
+  "passage": "0114",
+  "find": "i. IT is a long time",
+  "replace": "1. It is a long time",
+  "why": "p. 108: paragraph number misread as 'i.'; chapter's first word in normal case."
+ },
+ {
+  "passage": "0114",
+  "find": "attention fixed/ there",
+  "replace": "attention fixed,2 there",
+  "why": "p. 108: comma and note call 2 garbled to '/'."
+ },
+ {
+  "passage": "0114",
+  "find": "the last judg ment",
+  "replace": "the last judgment",
+  "why": "p. 108: word broken at a line end, joined."
+ },
+ {
+  "passage": "0114",
+  "find": "the mercies God\n\n1 Valladolid edition, ch. xxi.; Escorial, ch. xxx.\n\n3 'The habit of recollection is not to be gained by force of arms, but with calmness, which will enable you to practise it for a longer space of time … There is no remedy for having given up a habit of recollection except to recommence it, otherwise the soul will continue to lose it more and more every day, and God grant it may realise its danger' (Castle, M. ii. ch. i. 18).\n\n3 Life, ch. iv. 10, 14. * Found, ch. v. 2, 3. has granted",
+  "replace": "the mercies God has granted",
+  "why": "pp. 108–109: notes 1–4 leaked between the pages; removed and the paragraph rejoined ('the mercies God has granted us')."
+ },
+ {
+  "passage": "0115",
+  "find": "he is at times, Even if",
+  "replace": "he is at times. Even if",
+  "why": "p. 109: full stop misread as a comma."
+ },
+ {
+  "passage": "0115",
+  "find": "being killed,he risks",
+  "replace": "being killed, he risks",
+  "why": "p. 109: missing space after the comma (tight line in print)."
+ },
+ {
+  "passage": "0116",
+  "continues": true,
+  "why": "p. 110: its first paragraph ('hindered by other people…') runs on from 0115's last (no indent in print)."
+ },
+ {
+  "passage": "0116",
+  "find": "6Such are the Meditations of St. Peter of Alcantara. ",
+  "replace": "",
+  "why": "p. 109: note 5, a page-foot note that had leaked into the text, removed; checked against the page image."
+ },
+ {
+  "passage": "0118",
+  "continues": true,
+  "why": "p. 112: its first paragraph ('Francis, and many other saints…') runs on from 0117's last (no indent in print)."
+ },
+ {
+  "passage": "0118",
+  "find": "Sulpicius Severus, in his Dialogues, tells us that St. Martin, hav ing set fire to a heathen temple, prevented the flames from spreading ",
+  "replace": "",
+  "why": "p. 111: note 9 (first lines), a page-foot note that had leaked into the text, removed; checked against the page image."
+ },
+ {
+  "passage": "0118",
+  "find": "they had evi dently",
+  "replace": "they had evidently",
+  "why": "p. 112: word broken at a line end, joined."
+ },
+ {
+  "passage": "0118",
+  "find": "under his feet/\" Do",
+  "replace": "under his feet.'12 Do",
+  "why": "p. 112: full stop, closing quote and note call 12 garbled to '/\"'."
+ },
+ {
+  "passage": "0118",
+  "find": "There are fires of a tepid elsewhere by standing in their way (ch. vii.). By his prayers he made a cool and refreshing space for himself in the midst of a burning room. He freed a whole district from an annual hailstorm which used to devastate it. A tempest in the Tuscan Sea was calmed by an invocation of the 'God of St. Martin' uttered by a heathen merchant (ch. xiv.). (From the Nicene and Post-Nicene Fathers, Oxford, 1894.)",
+  "replace": "There are fires of a tepid",
+  "why": "p. 112: the rest of note 9 (St. Martin) a page-foot note that had leaked into the text, removed; checked against the page image."
+ },
+ {
+  "passage": "0119",
+  "continues": true,
+  "why": "p. 113: its first paragraph ('love for God, which any passing event…') runs on from 0118's last (no indent in print)."
+ },
+ {
+  "passage": "0119",
+  "find": "10 St. Francis stopped the swallows twittering during his sermon. At another time he preached to the birds who gathered round and listened, and flew away at his bidding, singing sweetly in praise of God. At Rimini he spoke to a multitude of fish which ranged themelves in front of him in the river to listen. This miracle so touched some of the heretics of the city as to convert them. ( The Little Flowers of St. Francis of Assisi, chs. xvii. xl.)\n\n11 Job. v. 23: *Et bestiae terrae pacificae erunt tibi.'\n\n12 Psalm viii. 8: 'Omnis subjecisti sub pedibus ejus.' ",
+  "replace": "",
+  "why": "p. 112: notes 10, 11 and 12, a page-foot note that had leaked into the text, removed; checked against the page image."
+ },
+ {
+  "passage": "0120",
+  "find": "obtain this\n\n13 Castle, M. vi. ch, vi. 8, 9. Life, ch. xviii. 12 sqq. 14 Castle, M. vi. ch. iv. 3. Rel. ix. 4.\n\n15 Life, ch. xix. water for",
+  "replace": "obtain this water for",
+  "why": "pp. 113–114: notes 13–15 leaked between the pages; removed and the paragraph rejoined."
+ },
+ {
+  "passage": "0120",
+  "find": "mire con-trafted by",
+  "replace": "mire contracted by",
+  "why": "p. 114: line-end break joined and 'trafted' misread for 'tracted'."
+ },
+ {
+  "passage": "0120",
+  "find": "sensible devotion/6 obtained",
+  "replace": "sensible devotion,16 obtained",
+  "why": "p. 114: comma and note call 16 garbled to '/6'."
+ },
+ {
+  "passage": "0120",
+  "find": "imbibed direftly from",
+  "replace": "imbibed directly from",
+  "why": "p. 114: 'ct' ligature misread as 'ft'."
+ },
+ {
+  "passage": "0120",
+  "find": "subject ' living water/ for",
+  "replace": "subject 'living water,' for",
+  "why": "p. 114: stray space after the opening quote; ',’' garbled to '/'."
+ },
+ {
+  "passage": "0121",
+  "find": "into danger\n\n16 Castle, M. iv. ch. i. 4-7; ch. ii. 4. while He",
+  "replace": "into danger while He",
+  "why": "pp. 114–115: note 16 leaked between the pages; removed and the paragraph rejoined."
+ },
+ {
+  "passage": "0122",
+  "find": "loss of life.\n\n17 The Saint herself. Castle, M. vi. ch. xi. 8. Rel. iv. 1. Concep. ch. vii. 2. Life, ch. xx. Blessed",
+  "replace": "loss of life. Blessed",
+  "why": "pp. 115–116: note 17 removed; 'Blessed be He…' at the top of p. 116 has no indent, so it continues the paragraph."
+ },
+ {
+  "passage": "0124",
+  "continues": true,
+  "why": "p. 117: its first paragraph ('our sentiments are fruitless…') runs on from 0123's last (no indent in print)."
+ },
+ {
+  "passage": "0124",
+  "find": "ls St. John vii. 37: <Si quis sitit veniat ad me, et bibat.' Escorial edition, ch. xxxii. Tells us how we can sometimes moderate super natural impulses. ",
+  "replace": "",
+  "why": "p. 116: note 18, a page-foot note that had leaked into the text, removed; checked against the page image."
+ },
+ {
+  "passage": "0124",
+  "find": "other subject.'19 Occasionally",
+  "replace": "other subject.19 Occasionally",
+  "why": "p. 117: stray apostrophe before note call 19 (none in print)."
+ },
+ {
+  "passage": "0124",
+  "find": "I do not consi der",
+  "replace": "I do not consider",
+  "why": "p. 117: word broken at a line end, joined."
+ },
+ {
+  "passage": "0124",
+  "find": "\n\n19 Castle p, M. vi. ch. vi. 6.",
+  "replace": "",
+  "why": "p. 117: note 19, a page-foot note that had leaked into the text, removed; checked against the page image."
+ },
+ {
+  "passage": "0125",
+  "continues": true,
+  "why": "p. 118: its first paragraph ('sometimes this is impossible…') runs on from 0124's last (no indent in print)."
+ },
+ {
+  "passage": "0125",
+  "find": "•' Horn. vii. 24: 'Quis me liberabit de corpore mortis huj us?' ",
+  "replace": "",
+  "why": "p. 117: note 20, a page-foot note that had leaked into the text, removed; checked against the page image."
+ },
+ {
+  "passage": "0125",
+  "find": "living longer\" we",
+  "replace": "living longer21 we",
+  "why": "p. 118: note call 21 garbled to a double quote."
+ },
+ {
+  "passage": "0125",
+  "find": "i 3. But what if the devil were in any way con cerned",
+  "replace": "13. But what if the devil were in any way concerned",
+  "why": "p. 118: paragraph number '13.' misread as 'i 3.'; 'concerned' broken at a line end, joined."
+ },
+ {
+  "passage": "0125",
+  "find": "see God sooner.\" I",
+  "replace": "see God sooner.22 I",
+  "why": "p. 118: note call 22 garbled to a double quote."
+ },
+ {
+  "passage": "0125",
+  "find": "\n\n21 Excl. xiv. 4.",
+  "replace": "",
+  "why": "p. 118: note 21, a page-foot note that had leaked into the text, removed; checked against the page image."
+ },
+ {
+  "passage": "0126",
+  "continues": true,
+  "why": "p. 119: its first paragraph ('utterly blinded…') runs on from 0125's last (no indent in print)."
+ },
+ {
+  "passage": "0126",
+  "find": "22 The hermit Heron was so austere that he refused to join the brethren even at their usual feast at Easter. Deceived by his presumption, he obeyed the order of Satan, disguised as an angel of light, who assured the recluse that if he threw himself down a deep well in the neighbourhood he would prove his sanctity by remaining unhurt. Heron was pulled out by the brethren and died three days afterwards from the injuries he had received, still persisting in his delusion. The Abbot Paphnutius considered that he had committed suicide and was with great difficulty persuaded to allow him the usual memorial and oblation granted to those at rest. (Cassian's Conferences, Conference of the Abbot Moses, ch. v.) The edition used by St. Teresa is not known, CHAP\n\n",
+  "replace": "",
+  "why": "p. 118: note 22 and a running-head fragment ('CHAP') leaked into the text; removed."
+ },
+ {
+  "passage": "0127",
+  "find": "'\\iany man thirst",
+  "replace": "'If any man thirst",
+  "why": "p. 119: 'If' garbled to '\\i' and run into 'any'."
+ },
+ {
+  "passage": "0127",
+  "find": "for His own sake. SHOWS HOW",
+  "replace": "for His own sake.\n\nCHAPTER XX.\n\nSHOWS HOW",
+  "why": "p. 120: the 'CHAPTER XX.' heading was missing and restored; the chapter title had been run into the last paragraph of ch. XIX."
+ },
+ {
+  "passage": "0128",
+  "find": "i. THE last chapter",
+  "replace": "1. The last chapter",
+  "why": "p. 120: paragraph number misread as 'i.'; chapter's first word in normal case."
+ },
+ {
+  "passage": "0128",
+  "find": "'many mansions.'* I",
+  "replace": "'many mansions.'2 I",
+  "why": "p. 120: note call 2 garbled to '*'."
+ },
+ {
+  "passage": "0128",
+  "find": "other means/ His mercy",
+  "replace": "other means.' His mercy",
+  "why": "p. 120: full stop and closing quote garbled to '/'."
+ },
+ {
+  "passage": "0128",
+  "find": "He hin ders no one",
+  "replace": "He hinders no one",
+  "why": "p. 120: word broken at a line end, joined."
+ },
+ {
+  "passage": "0128",
+  "find": "\n\n1 Valladolid edition, ch. xxii.; Escorial, ch. xxxiii.\n\n2 St. John xiv. 2: * In domo Patris mei mansiones multae sunt. Castle, Introd. p. xxviii. M. i. ch. i, 2. CHAP",
+  "replace": "",
+  "why": "p. 120: notes 1 and 2 and a running-head fragment ('CHAP'), a page-foot note that had leaked into the text, removed; checked against the page image."
+ },
+ {
+  "passage": "0129",
+  "continues": true,
+  "why": "p. 121: its first paragraph ('they would be frightened at much water…') runs on from 0128's last (no indent in print)."
+ },
+ {
+  "passage": "0129",
+  "find": "by ' children' I mean",
+  "replace": "by 'children' I mean",
+  "why": "p. 121: stray space after the opening quote."
+ },
+ {
+  "passage": "0129",
+  "find": "\n\n3 Escorial edition, ch. xxxiv. Advice to the sisters to encourage people to practise prayer.",
+  "replace": "",
+  "why": "p. 121: note 3, a page-foot note that had leaked into the text, removed; checked against the page image."
+ },
+ {
+  "passage": "0130",
+  "continues": true,
+  "why": "p. 122: its first paragraph ('be better for us to be without it…') runs on from 0129's last (no indent in print)."
+ },
+ {
+  "passage": "0130",
+  "find": "4 Cuenta de perdones — beads strung together, blessed by the Pope, who attached to them certain indulgences on condition of reciting the prescribed prayers. Don Vicente de Fuente says he saw two which are kept in St. Christopher's church, Salamanca. ",
+  "replace": "",
+  "why": "p. 121: note 4, a page-foot note that had leaked into the text, removed; checked against the page image."
+ },
+ {
+  "passage": "0131",
+  "continues": true,
+  "why": "p. 123: its first paragraph ('afterwards, however, it will make him…') runs on from 0130's last (no indent in print)."
+ },
+ {
+  "passage": "0131",
+  "find": "5 Way of P erf. ch. iii. 3-5; iv. i, 2. ",
+  "replace": "",
+  "why": "p. 122: note 5, a page-foot note that had leaked into the text, removed; checked against the page image."
+ },
+ {
+  "passage": "0131",
+  "find": "more in clined",
+  "replace": "more inclined",
+  "why": "p. 123: word broken at a line end, joined."
+ },
+ {
+  "passage": "0131",
+  "find": "yourselves: ' I do not",
+  "replace": "yourselves: 'I do not",
+  "why": "p. 123: stray space after the opening quote."
+ },
+ {
+  "passage": "0131",
+  "find": "worldly ways —they would",
+  "replace": "worldly ways — they would",
+  "why": "p. 123: dash spaced like the text's other dashes (it falls at a line start in print)."
+ },
+ {
+  "passage": "0131",
+  "find": "a new dialed: would",
+  "replace": "a new dialect would",
+  "why": "p. 123: OCR misread 'dialect' as 'dialed:'."
+ },
+ {
+  "passage": "0131",
+  "find": "you cannot under stand as I do",
+  "replace": "you cannot understand as I do",
+  "why": "p. 123: word broken at a line end, joined."
+ },
+ {
+  "passage": "0131",
+  "find": "\n\n6 In most of the Carmelite convents in Spain the following lines are painted in the lobby:",
+  "replace": "",
+  "why": "p. 123: note 6, a page-foot note that had leaked into the text, removed; checked against the page image."
+ },
+ {
+  "passage": "0132",
+  "continues": true,
+  "why": "p. 124: its first paragraph ('for the prayer of which I am about to speak…') runs on from 0131's last (no indent in print)."
+ },
+ {
+  "passage": "0132",
+  "find": "Hermana, uno de dos: O callar 6 hablar con Dios; Que en la casa de Teresa Esta ciencia se profesa. ",
+  "replace": "",
+  "why": "p. 123: the verse of note 6, a page-foot note that had leaked into the text, removed; checked against the page image."
+ },
+ {
+  "passage": "0132",
+  "find": "hitherto done. Amen,",
+  "replace": "hitherto done. Amen.",
+  "why": "p. 124: full stop misread as a comma."
+ },
+ {
+  "passage": "0132",
+  "find": "AND TO HEED\n\nNO OBSTACLES",
+  "replace": "AND TO HEED NO OBSTACLES",
+  "why": "p. 124: chapter XXI's title split in two; joined into one heading paragraph."
+ },
+ {
+  "passage": "0132",
+  "find": "\n\n7 Const. 14.",
+  "replace": "",
+  "why": "p. 124: note 7, a page-foot note that had leaked into the text, removed; checked against the page image."
+ },
+ {
+  "passage": "0133",
+  "continues": true,
+  "why": "p. 125: its first paragraph ('compared with the prize…') runs on from 0132's last (no indent in print)."
+ },
+ {
+  "passage": "0133",
+  "find": "1 Valladolid edition, ch. xxiii.; Escorial, ch. xxxv. ",
+  "replace": "",
+  "why": "p. 124: note 1, a page-foot note that had leaked into the text, removed; checked against the page image."
+ },
+ {
+  "passage": "0133",
+  "find": "enough for them/ So they",
+  "replace": "enough for them.' So they",
+  "why": "p. 125: full stop and closing quote garbled to '/'."
+ },
+ {
+  "passage": "0134",
+  "continues": true,
+  "why": "p. 126: its first paragraph ('meditate on other mysteries…') runs on from 0133's last (no indent in print)."
+ },
+ {
+  "passage": "0134",
+  "find": "* 'Sic enim rncepta pergitur via secure ' (Imitation, bk. iii. ch. xxvii. 5. *Life, ch. xv. 5, 7, 8. Castle, M. ii. ch. i. 16, 19. ",
+  "replace": "",
+  "why": "p. 125: notes 2 and 3, a page-foot note that had leaked into the text, removed; checked against the page image."
+ },
+ {
+  "passage": "0134",
+  "find": "people so fasti dious",
+  "replace": "people so fastidious",
+  "why": "p. 126: word broken at a line end, joined."
+ },
+ {
+  "passage": "0134",
+  "find": "with out discussing",
+  "replace": "without discussing",
+  "why": "p. 126: word broken at a line end, joined."
+ },
+ {
+  "passage": "0134",
+  "find": "most care fully written",
+  "replace": "most carefully written",
+  "why": "p. 126: word broken at a line end, joined."
+ },
+ {
+  "passage": "0134",
+  "find": "on the subjedt, and",
+  "replace": "on the subject, and",
+  "why": "p. 126: 'ct' ligature misread as 'dt'."
+ },
+ {
+  "passage": "0135",
+  "continues": true,
+  "why": "p. 127: its first paragraph ('some considerations on the words of the Pater Noster…') runs on from 0134's last (no indent in print)."
+ },
+ {
+  "passage": "0135",
+  "find": "4 In 1559 the Grand Inquisitor, Don Fernando de Valdes, published an Index in which, besides many heretical books, he also proscribed excellent Catholic works of devotion on the plea that they were unfit for * the wives of carpenters. ' St. Teresa herself suffered very severely by this unprecedented regulation, as she tells us in her Life, ch. xxvi. 6: 'When we were deprived of many books written in Spanish [literally, 'When they took away many books' — de romance — 'in the vulgar tongue, lest they be read'] … I felt it deeply — for some of these books were a great comfort to me, and I could not read them in Latin — our Lord said to me: \" Be not troubled: I will give thee a living book …\" His Majesty has been to me a veritable Book, in which I saw all truth ' (Morel-Fatio, Les Lectures de Sainte Therese, Paris, 1908.) ",
+  "replace": "",
+  "why": "p. 126: note 4, a page-foot note that had leaked into the text, removed; checked against the page image."
+ },
+ {
+  "passage": "0136",
+  "find": "bear it away'* — and",
+  "replace": "bear it away'6 — and",
+  "why": "p. 127: note call 6 garbled to '*'."
+ },
+ {
+  "passage": "0136",
+  "find": "\n\n3 Escorial edition, ch. xxxvi. Continues the same subject: that the objections raised by people against mental prayer are false, and we must not trust everybody's word.",
+  "replace": "",
+  "why": "p. 127: note 5, a page-foot note that had leaked into the text, removed; checked against the page image."
+ },
+ {
+  "passage": "0137",
+  "continues": true,
+  "why": "p. 128: its first paragraph ('streamlet. How can they travel…') runs on from 0136's last (no indent in print)."
+ },
+ {
+  "passage": "0137",
+  "find": "6 St. Matt. xi. 12: * Violenti rapiunt illud/ ",
+  "replace": "",
+  "why": "p. 127: note 6, a page-foot note that had leaked into the text, removed; checked against the page image."
+ },
+ {
+  "passage": "0138",
+  "find": "5, O my God",
+  "replace": "5. O my God",
+  "why": "p. 128: paragraph number's full stop misread as a comma."
+ },
+ {
+  "passage": "0138",
+  "find": "The real ser vant of God",
+  "replace": "The real servant of God",
+  "why": "p. 129: word broken at a line end, joined."
+ },
+ {
+  "passage": "0138",
+  "find": "the truth, over comes all",
+  "replace": "the truth, overcomes all",
+  "why": "p. 129: word broken at a line end, joined."
+ },
+ {
+  "passage": "0138",
+  "find": "blessed Sacra ment.",
+  "replace": "blessed Sacrament.",
+  "why": "p. 129: word broken at a line end, joined."
+ },
+ {
+  "passage": "0139",
+  "continues": true,
+  "why": "p. 130: its first paragraph ('feel sure you are on the right road…') runs on from 0138's last (no indent in print)."
+ },
+ {
+  "passage": "0139",
+  "find": "7 Excl. x. 9. ^Tound. ch. iii. 3. ",
+  "replace": "",
+  "why": "p. 129: notes 7 and 8, a page-foot note that had leaked into the text, removed; checked against the page image."
+ },
+ {
+  "passage": "0139",
+  "find": "If they answer * Yes' —",
+  "replace": "If they answer 'Yes' —",
+  "why": "p. 130: opening quote misread as '* '."
+ },
+ {
+  "passage": "0139",
+  "find": "\n\n9 Rule 5.\n\n10 As far as I can understand, the gate by which to enter this castle is prayer and meditation. I do not allude more to mental than to vocal prayer; for if it is prayer at all, the mind must take part in it. If a person neither considers to Whom he is addressing himself, what he asks, nor what he is who ventures to speak to God, although his lips may utter many words, I do not call it prayer. Sometimes, indeed, one may pray devoutly without making all these considerations because one has practised them at other times. The custom of speaking to God Almighty as freely as with a slave — caring nothing whether one's words are suitable or not, but simply saying the first thing that comes to the mind from being learnt by heart by frequent repetition, cannot be called prayer: God grant that no Christian may address Him in this manner! (Castle, M. i. ch. i. 9.)",
+  "replace": "\n\nCHAPTER XXII.",
+  "why": "pp. 130–131: notes 9 and 10 removed; the 'CHAPTER XXII.' heading (p. 131) was missing and restored before its title."
+ },
+ {
+  "passage": "0140",
+  "find": "i. You must know",
+  "replace": "1. You must know",
+  "why": "p. 131: paragraph number misread as 'i.'; chapter's first word in normal case."
+ },
+ {
+  "passage": "0140",
+  "find": "to pray men tally.",
+  "replace": "to pray mentally.",
+  "why": "p. 131: word broken at a line end, joined."
+ },
+ {
+  "passage": "0140",
+  "find": "due respecl: to",
+  "replace": "due respect to",
+  "why": "p. 131: OCR misread 'respect' as 'respecl:'."
+ },
+ {
+  "passage": "0140",
+  "find": "what you your self are",
+  "replace": "what you yourself are",
+  "why": "p. 131: word broken at a line end, joined."
+ },
+ {
+  "passage": "0140",
+  "find": "brought in contadt concerning",
+  "replace": "brought in contact concerning",
+  "why": "p. 131: 'ct' ligature misread as 'dt'."
+ },
+ {
+  "passage": "0140",
+  "find": "person of rank,\n\n^alladolid edition, ch. xxiv.; Escorial, ch. xxxvii. whom",
+  "replace": "person of rank, whom",
+  "why": "pp. 131–132: note 1 leaked between the pages; removed and the paragraph rejoined."
+ },
+ {
+  "passage": "0140",
+  "find": "such cus toms",
+  "replace": "such customs",
+  "why": "p. 132: word broken at a line end, joined."
+ },
+ {
+  "passage": "0144",
+  "continues": true,
+  "why": "p. 135: its first paragraph runs on from 0143's ('to Whom you / are about to speak'; no indent in print)."
+ },
+ {
+  "passage": "0144",
+  "find": "a Escorial edition, ch. xxxviii- Continues to explain mental prayer. are about",
+  "replace": "are about",
+  "why": "p. 134: footnote 5 leaked into the text at the passage start; removed (checked against the page image)."
+ },
+ {
+  "passage": "0145",
+  "find": "medi tate",
+  "replace": "meditate",
+  "why": "p. 136: line-end hyphenation 'medi-tate' joined."
+ },
+ {
+  "passage": "0145",
+  "find": "Amen. HOW IMPORTANT IT IS",
+  "replace": "Amen.\n\nCHAPTER XXIII\n\nHOW IMPORTANT IT IS",
+  "why": "p. 137: chapter heading 'CHAPTER XXIII' missing and the chapter title run into the last paragraph of ch. XXII; restored as separate paragraphs."
+ },
+ {
+  "passage": "0146",
+  "find": "i. How I have wandered",
+  "replace": "1. How I have wandered",
+  "why": "p. 137: paragraph number '1.' misread as 'i.'."
+ },
+ {
+  "passage": "0146",
+  "find": "are ex plained",
+  "replace": "are explained",
+  "why": "p. 137: line-end hyphenation 'ex-plained' joined."
+ },
+ {
+  "passage": "0146",
+  "find": "First ly,",
+  "replace": "Firstly,",
+  "why": "p. 137: line-end hyphenation 'First-ly' joined."
+ },
+ {
+  "passage": "0146",
+  "find": "called * giving': in fad:,",
+  "replace": "called 'giving': in fact,",
+  "why": "p. 137: OCR garbles; print reads ‘giving’: in fact,."
+ },
+ {
+  "passage": "0146",
+  "find": "want of affe&ion",
+  "replace": "want of affection",
+  "why": "p. 137: OCR garble of the ct ligature in 'affection'."
+ },
+ {
+  "passage": "0147",
+  "continues": true,
+  "why": "p. 138: its first paragraph runs on from 0146's ('who, after / receiving'; no indent in print)."
+ },
+ {
+  "passage": "0147",
+  "find": "1 Valladolid edition, ch. xxv.; Escorial, ch. xxxix. receiving",
+  "replace": "receiving",
+  "why": "p. 137: footnote 1 leaked into the text at the passage start; removed."
+ },
+ {
+  "passage": "0147",
+  "find": "When I say ' entirely'",
+  "replace": "When I say 'entirely'",
+  "why": "p. 138: stray space inside the opening quote."
+ },
+ {
+  "passage": "0147",
+  "find": "lawful duties 3 or illness",
+  "replace": "lawful duties or illness",
+  "why": "p. 138: a superscript note call, set apart by the OCR with a space, which the call-stripper misses (Sol review)."
+ },
+ {
+  "passage": "0149",
+  "find": "to suc ceed",
+  "replace": "to succeed",
+  "why": "p. 139: line-end hyphenation 'suc-ceed' joined."
+ },
+ {
+  "passage": "0149",
+  "find": "this foun tain",
+  "replace": "this fountain",
+  "why": "p. 140: line-end hyphenation 'foun-tain' joined."
+ },
+ {
+  "passage": "0149",
+  "find": "Lord's good ness",
+  "replace": "Lord's goodness",
+  "why": "p. 140: line-end hyphenation 'good-ness' joined."
+ },
+ {
+  "passage": "0149",
+  "find": "a hun dredfold",
+  "replace": "a hundredfold",
+  "why": "p. 140: line-end hyphenation 'hun-dredfold' joined."
+ },
+ {
+  "passage": "0149",
+  "find": "after me. HOW VOCAL PRAYER MAY BE MADE WITH PERFECTION.\n\nITS CLOSE CONNEXION",
+  "replace": "after me.\n\nCHAPTER XXIV.\n\nHOW VOCAL PRAYER MAY BE MADE WITH PERFECTION. ITS CLOSE CONNEXION",
+  "why": "p. 141: heading 'CHAPTER XXIV.' missing, the title run into ch. XXIII's last paragraph and split in two; restored heading and joined the title as one paragraph."
+ },
+ {
+  "passage": "0150",
+  "find": "obtaining recollection. 1. Now let me",
+  "replace": "obtaining recollection.\n\n1. Now let me",
+  "why": "p. 141: paragraph 1 run into the tail of the editors' outline; separated (outline left as is)."
+ },
+ {
+  "passage": "0150",
+  "find": "for me to say: I\n\n1 Valladolid edition, ch. xxvi; Escorial, continuation of ch. xxxix.",
+  "replace": "for me to say: I",
+  "why": "p. 141: footnote 1 leaked into the text as a paragraph; removed."
+ },
+ {
+  "passage": "0151",
+  "continues": true,
+  "why": "p. 142: its first paragraph runs on from 0150's ('to say: I / leave the decision'; no indent in print)."
+ },
+ {
+  "passage": "0151",
+  "find": "2 Escorial edition, ch. xl. leave the decision",
+  "replace": "leave the decision",
+  "why": "p. 141: footnote 2 leaked into the text at the passage start; removed."
+ },
+ {
+  "passage": "0151",
+  "find": "Credo, *I believe",
+  "replace": "Credo, 'I believe",
+  "why": "p. 142: opening quote misread as '*'."
+ },
+ {
+  "passage": "0151",
+  "find": "that *I believe/ If",
+  "replace": "that 'I believe.' If",
+  "why": "p. 142: OCR garble; print reads ‘I believe.’ If."
+ },
+ {
+  "passage": "0151",
+  "find": "If you tell me, that",
+  "replace": "If you tell me that",
+  "why": "p. 142: no comma in print (a speck read as a comma)."
+ },
+ {
+  "passage": "0151",
+  "find": "strong affec tion and respecft",
+  "replace": "strong affection and respect",
+  "why": "p. 142: line-end hyphenation 'affec-tion' joined and 'respecft' garble fixed."
+ },
+ {
+  "passage": "0151",
+  "find": "we can not speak",
+  "replace": "we cannot speak",
+  "why": "p. 142: line-end hyphenation 'can-not' joined."
+ },
+ {
+  "passage": "0152",
+  "continues": true,
+  "why": "p. 143: its first paragraph runs on from 0151's ('conversation / or let our thoughts'; no indent in print)."
+ },
+ {
+  "passage": "0152",
+  "find": "3St. Matt.'-vi. 6: * Tu autem, cum oraveris, intra in cubiculum tuum, et clauso ostio, ora Fatrem tuum in abscondito.' or let",
+  "replace": "or let",
+  "why": "p. 142: footnote 3 leaked into the text at the passage start; removed."
+ },
+ {
+  "passage": "0152",
+  "find": "over them selves",
+  "replace": "over themselves",
+  "why": "p. 143: line-end hyphenation 'them-selves' joined."
+ },
+ {
+  "passage": "0153",
+  "find": "far off* that",
+  "replace": "far off that",
+  "why": "p. 144: stray '*' (speck) after 'off'."
+ },
+ {
+  "passage": "0153",
+  "find": "find it diffi cult",
+  "replace": "find it difficult",
+  "why": "p. 144: line-end hyphenation 'diffi-cult' joined."
+ },
+ {
+  "passage": "0153",
+  "find": "speaking of ' mental prayer'",
+  "replace": "speaking of 'mental prayer'",
+  "why": "p. 144: stray space inside the opening quote."
+ },
+ {
+  "passage": "0153",
+  "find": "to accus tom yourselves",
+  "replace": "to accustom yourselves",
+  "why": "p. 144: line-end hyphenation 'accus-tom' joined."
+ },
+ {
+  "passage": "0153",
+  "find": "is indispensable. THAT GREAT PROFIT",
+  "replace": "is indispensable.\n\nCHAPTER XXV.\n\nTHAT GREAT PROFIT",
+  "why": "p. 145: heading 'CHAPTER XXV.' missing and the chapter title run into ch. XXIV's last paragraph; restored as separate paragraphs."
+ },
+ {
+  "passage": "0154",
+  "find": "i. To prove to you",
+  "replace": "1. To prove to you",
+  "why": "p. 145: paragraph number '1.' misread as 'i.'."
+ },
+ {
+  "passage": "0154",
+  "find": "made per fectly",
+  "replace": "made perfectly",
+  "why": "p. 145: line-end hyphenation 'per-fectly' joined."
+ },
+ {
+  "passage": "0154",
+  "find": "to perfed: con templation.4",
+  "replace": "to perfect contemplation.4",
+  "why": "p. 145: 'perfed:' garble of 'perfect' and line-end hyphenation 'con-templation' joined (note call left as is)."
+ },
+ {
+  "passage": "0154",
+  "find": "becomes impos sible",
+  "replace": "becomes impossible",
+  "why": "p. 145: line-end hyphenation 'impos-sible' joined."
+ },
+ {
+  "passage": "0154",
+  "find": "every good work\n\n1 Valladolid edition, ch. xxvii.; Escorial, ch. xli.\n\n'*Concep. ch. iv. I, sqq.\n\nALife, ch. xviii. 1-3, 14-19. ReL i. I; viii. 7. Castle, M. v. ch. i. 3> sqq-mankind could",
+  "replace": "every good work mankind could",
+  "why": "pp. 145-146: footnotes 1-3 of p. 145 leaked into the paragraph, splitting 'every good work / mankind could'; removed and the paragraph rejoined."
+ },
+ {
+  "passage": "0156",
+  "continues": true,
+  "why": "p. 147: its first paragraph runs on from 0155's ('for our Lord / was pleased'; no indent in print)."
+ },
+ {
+  "passage": "0156",
+  "find": "1 Castle, M. v. ch. ii. 1-5. was pleased",
+  "replace": "was pleased",
+  "why": "p. 146: footnote 4 leaked into the text at the passage start; removed."
+ },
+ {
+  "passage": "0156",
+  "find": "as I told you. SHOWS HOW TO COLLECT",
+  "replace": "as I told you.\n\nCHAPTER XXVI.\n\nSHOWS HOW TO COLLECT",
+  "why": "p. 148: heading 'CHAPTER XXVI.' missing and the chapter title run into ch. XXV's last paragraph; restored as separate paragraphs."
+ },
+ {
+  "passage": "0157",
+  "find": "i. LET us return",
+  "replace": "1. Let us return",
+  "why": "p. 148: paragraph number '1.' misread as 'i.'; chapter's first word in capitals written in normal case."
+ },
+ {
+  "passage": "0157",
+  "find": "teaching you — Believe me",
+  "replace": "teaching you — believe me",
+  "why": "p. 148: 'believe' is lower case in print."
+ },
+ {
+  "passage": "0157",
+  "find": "and you will\n\n^Valladolid edition, ch. xxviii.; Escorial, ch. xlii.\n\n2 The word used is pensamiento sometimes used by the Saint for the imagination and sometimes for wandering thoughts. Hugh of St. Victor and Francis of St. Thomas define it as 'a wandering of the mind, aimless and useless, in which the thoughts roam hither and thither.' Perhaps 'idle fancies' would sometimes be the right interpretation, find Him",
+  "replace": "and you will find Him",
+  "why": "pp. 148-149: footnotes 1-2 of p. 148 leaked into the paragraph, splitting 'you will / find Him'; removed and rejoined."
+ },
+ {
+  "passage": "0158",
+  "find": "who can not pursue",
+  "replace": "who cannot pursue",
+  "why": "p. 149: line-end hyphenation 'can-not' joined."
+ },
+ {
+  "passage": "0158",
+  "find": "the bride says.3\n\n3 Cant. vii. 10: 'Ego dilecto meo, et ad me conversio ejus.' You will find",
+  "replace": "the bride says.3 You will find",
+  "why": "pp. 149-150: footnote 3 leaked into the text and split the paragraph; p. 150 opens 'You will find' with no indent. Removed and rejoined."
+ },
+ {
+  "passage": "0160",
+  "find": "5. <O Prince",
+  "replace": "5. 'O Prince",
+  "why": "p. 151: opening quote misread as '<'."
+ },
+ {
+  "passage": "0160",
+  "find": "hast passed/5",
+  "replace": "hast passed.'5",
+  "why": "p. 151: OCR garble of the closing stop and quote (passed.’); note call kept."
+ },
+ {
+  "passage": "0160",
+  "find": "trample you under foot",
+  "replace": "trample you underfoot",
+  "why": "p. 151: 'under-foot' broken at the line end; joined."
+ },
+ {
+  "passage": "0161",
+  "find": "Do not be lieve this",
+  "replace": "Do not believe this",
+  "why": "p. 152: line-end hyphenation 'be-lieve' joined."
+ },
+ {
+  "passage": "0161",
+  "find": "use alittle self-constraint",
+  "replace": "use a little self-constraint",
+  "why": "p. 152: missing space 'a little'."
+ },
+ {
+  "passage": "0161",
+  "find": "to recoiled: yourselves and to pifture",
+  "replace": "to recollect yourselves and to picture",
+  "why": "p. 152: OCR garbles of the ct ligature ('recollect', 'picture')."
+ },
+ {
+  "passage": "0161",
+  "find": "be done with out danger",
+  "replace": "be done without danger",
+  "why": "p. 152: line-end hyphenation 'with-out' joined."
+ },
+ {
+  "passage": "0161",
+  "find": "personal experience.\n\n7 'Our good Jesus and His most blessed Mother are too good com pany to be left, and He is well pleased if we grieve at His pains, even though sometimes at the cost of our own comfort and pleasure.' (Castle, M. vi. ch. vii. 16).\n\n8 Escorial, ch. xliii. Continuation of the same subject. Commences to explain a devout and pleasant way of reciting the Pater Noster,",
+  "replace": "personal experience.",
+  "why": "p. 152: footnotes 7 and 8 leaked into the text as paragraphs; removed."
+ },
+ {
+  "passage": "0163",
+  "find": "and persua sion",
+  "replace": "and persuasion",
+  "why": "p. 153: line-end hyphenation 'persua-sion' joined."
+ },
+ {
+  "passage": "0163",
+  "find": "accustomed our selves",
+  "replace": "accustomed ourselves",
+  "why": "p. 153: line-end hyphenation 'our-selves' joined."
+ },
+ {
+  "passage": "0163",
+  "find": "its Bride groom",
+  "replace": "its Bridegroom",
+  "why": "p. 153: line-end hyphenation 'Bride-groom' joined."
+ },
+ {
+  "passage": "0163",
+  "find": "He teaches you.\" He will",
+  "replace": "He teaches you.11 He will",
+  "why": "p. 154: note call 11 misread as a double quote mark (no quote in print); restored as the note call."
+ },
+ {
+  "passage": "0163",
+  "find": "SHOULD DESPISE ALL",
+  "replace": "SHOULD DESPISE ALL PRIDE OF BIRTH.",
+  "why": "p. 154: the chapter title's last line 'PRIDE OF BIRTH.' was split off into the next passage; joined to the title here."
+ },
+ {
+  "passage": "0164",
+  "find": "PRIDE OF BIRTH. more suitably",
+  "replace": "'OUR FATHER WHO ART IN HEAVEN.'\n\n1. O my God, how worthy art Thou to be the Father of such a Son, and how manifest it is that He is Thy Son indeed! Mayest Thou be for ever praised! Would not this great favour have come more suitably",
+  "why": "p. 154: lost text: the sub-heading 'OUR FATHER WHO ART IN HEAVEN.' and the first four lines of paragraph 1 ('1. O my God … have come') were missing; title tail moved to 0163. Checked against the page image."
+ },
+ {
+  "passage": "0164",
+  "find": "the * heaven ' is like",
+  "replace": "the 'heaven' is like",
+  "why": "p. 155: opening quote misread as '*' and stray spaces inside the quotes."
+ },
+ {
+  "passage": "0165",
+  "find": "such miser able wretches",
+  "replace": "such miserable wretches",
+  "why": "p. 155: line-end hyphenation 'miser-able' joined."
+ },
+ {
+  "passage": "0165",
+  "find": "Ogood Jesus!",
+  "replace": "O good Jesus!",
+  "why": "p. 156: missing space after 'O'."
+ },
+ {
+  "passage": "0165",
+  "find": "to the ex clusion",
+  "replace": "to the exclusion",
+  "why": "p. 156: line-end hyphenation 'ex-clusion' joined."
+ },
+ {
+  "passage": "0165",
+  "find": "both for Thy self and",
+  "replace": "both for Thyself and",
+  "why": "p. 156: line-end hyphenation 'Thy-self' joined."
+ },
+ {
+  "passage": "0165",
+  "find": "can stay Thy hand/",
+  "replace": "can stay Thy hand.",
+  "why": "p. 156: the full stop (and note call 2) garbled to '/'; stop restored."
+ },
+ {
+  "passage": "0167",
+  "continues": true,
+  "why": "p. 158: its first paragraph runs on from 0166's ('until she / understands'; no indent in print)."
+ },
+ {
+  "passage": "0167",
+  "find": "3 Some medieval writers thought the name Bartholomew was derived from the Chaldean word Bar (Son) and the name of Ptolemy, as though the Apostle had been a descendant of the Macedonian dynasty, understands",
+  "replace": "understands",
+  "why": "p. 157: footnote 3 leaked into the text at the passage start; removed."
+ },
+ {
+  "passage": "0167",
+  "find": "PRACTISING IT. [fiSCORIAL: BEGINS TO TEACH\n\nHOW TO RECOLLECT THE MIND.] assure you",
+  "replace": "PRACTISING IT. [ESCORIAL: BEGINS TO TEACH HOW TO RECOLLECT THE MIND.]\n\n'WHO ART IN HEAVEN.'\n\n1. Do you suppose it is of little consequence whether or not you know what this heaven is, and where you must seek your most holy Father? I assure you",
+  "why": "p. 158: title split in two and 'ESCORIAL' garbled; lost text: the sub-heading 'WHO ART IN HEAVEN.' and the first three lines of paragraph 1 ('1. Do you suppose … Father? I') were missing and the title ran into the paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0168",
+  "find": "within himself,3 It is",
+  "replace": "within himself.3 It is",
+  "why": "p. 159: full stop misread as a comma."
+ },
+ {
+  "passage": "0168",
+  "find": "every whisper, how ever low",
+  "replace": "every whisper, however low",
+  "why": "p. 159: line-end hyphenation 'how-ever' joined."
+ },
+ {
+  "passage": "0168",
+  "find": "realising at\n\n9 Castle, M. i. ch. ii. 8.\n\n3 This quotation is from a medieval book bearing the title Soliloquia of St. Augustine, which was translated into Spanish from the edition of Venice of 1512, and published, together with the Meditations and the Manuale (hence St. Teresa's mistake) at Valladolid in 1515 and again at Medina del Campo in 1553, and at Toledo in 1565. The passage alluded to occurs in chapter xxxi. St. Teresa quotes it also in her Life (ch. xl. 10) and in the Interior Castle, M. iv. ch. iii. 3, and St. John of the Cross quotes another passage from the same work in the Ascent of Mount Carmel, bk. i. ch. v. 1.\n\n4 Life, ch. xiv. 7, 8; ch. xviii. 20, the same time",
+  "replace": "realising at the same time",
+  "why": "pp. 159-160: footnotes 2-4 of p. 159 leaked into the paragraph, splitting 'realising at / the same time'; removed and rejoined."
+ },
+ {
+  "passage": "0169",
+  "find": "under the impres sion",
+  "replace": "under the impression",
+  "why": "p. 160: line-end hyphenation 'impres-sion' joined."
+ },
+ {
+  "passage": "0169",
+  "find": "my humility ', I neither",
+  "replace": "my humility, I neither",
+  "why": "p. 160: stray quote mark (no quote in print; 'humility' is italic)."
+ },
+ {
+  "passage": "0169",
+  "find": "but ad dress Him",
+  "replace": "but address Him",
+  "why": "p. 160: line-end hyphenation 'ad-dress' joined."
+ },
+ {
+  "passage": "0169",
+  "find": "Bridegroom: some times in one way",
+  "replace": "Bridegroom: sometimes in one way",
+  "why": "p. 160: line-end hyphenation 'some-times' joined."
+ },
+ {
+  "passage": "0169",
+  "find": "It is called * recollection',6",
+  "replace": "It is called 'recollection',6",
+  "why": "p. 160: opening quote misread as '*'."
+ },
+ {
+  "passage": "0169",
+  "find": "the soul\n\n6Escorial edition, ch. xlvii. Begins to explain the prayer of recollection.",
+  "replace": "the soul",
+  "why": "p. 160: footnote 5 leaked into the text as a paragraph; removed."
+ },
+ {
+  "passage": "0170",
+  "continues": true,
+  "why": "p. 161: its first paragraph runs on from 0169's ('the soul / collects together'; no indent in print)."
+ },
+ {
+  "passage": "0170",
+  "find": "*Life, ch. xiv. 2, sqq. Re/, viii. 3, 23. collets together",
+  "replace": "collects together",
+  "why": "p. 160: footnote 6 leaked into the text at the passage start; removed, and 'collets' garble of 'collects' fixed (p. 161)."
+ },
+ {
+  "passage": "0170",
+  "find": "to enclose them selves",
+  "replace": "to enclose themselves",
+  "why": "p. 161: line-end hyphenation 'them-selves' joined."
+ },
+ {
+  "passage": "0170",
+  "find": "look at any thing nor",
+  "replace": "look at anything nor",
+  "why": "p. 161: line-end hyphenation 'any-thing' joined."
+ },
+ {
+  "passage": "0170",
+  "find": "terra fir ma",
+  "replace": "terra firma",
+  "why": "p. 161: OCR split 'firma' (printed whole, italic)."
+ },
+ {
+  "passage": "0173",
+  "find": "this prayer tho roughly",
+  "replace": "this prayer thoroughly",
+  "why": "p. 163: line-end hyphenation 'tho-roughly' joined."
+ },
+ {
+  "passage": "0173",
+  "find": "because thefe is no structure",
+  "replace": "because there is no structure",
+  "why": "p. 163: OCR garble 'thefe' for 'there'."
+ },
+ {
+  "passage": "0173",
+  "find": "filled with vir tues, and the more perfecl",
+  "replace": "filled with virtues, and the more perfect",
+  "why": "p. 163: line-end hyphenation 'vir-tues' joined and 'perfecl' garble of 'perfect' fixed."
+ },
+ {
+  "passage": "0173",
+  "find": "seated on a\n\n' Escorial, ch. xlviii. Makes a comparison and suggests a way of accustoming the soul to retire within itself.\n\n8 Castle, M. i. ch. i. 2, sqc.. 9 Castle, M. ii. ch. i. 1-4. throne",
+  "replace": "seated on a throne",
+  "why": "pp. 163-164: footnotes 7-9 of p. 163 leaked into the paragraph, splitting 'seated on a / throne'; removed and rejoined."
+ },
+ {
+  "passage": "0174",
+  "find": "overlook this faft.",
+  "replace": "overlook this fact.",
+  "why": "p. 164: OCR garble of the ct ligature in 'fact'."
+ },
+ {
+  "passage": "0174",
+  "find": "to give our selves up",
+  "replace": "to give ourselves up",
+  "why": "p. 164: line-end hyphenation 'our-selves' joined."
+ },
+ {
+  "passage": "0175",
+  "continues": true,
+  "why": "p. 165: its first paragraph runs on from 0174's ('I should / not have left Him'; no indent in print)."
+ },
+ {
+  "passage": "0175",
+  "find": "10 Remember that the Word, the Son of God, together with the Father and the Holy Ghost, is hidden in essence and in presence in the inmost being of the soul. The soul, therefore, that will find Him must go out from all things in will and affection, and enter into the profoundest recollection, and all things must be to it as if they existed not … O thou soul, most beautiful of creatures, who so earnestly longest to know the place where thy Beloved is, that thou mayest seek not have left Him",
+  "replace": "not have left Him",
+  "why": "p. 164: footnote 10 leaked into the text at the passage start; removed."
+ },
+ {
+  "passage": "0175",
+  "find": "so narrow a compass!\" Thus",
+  "replace": "so narrow a compass!11 Thus",
+  "why": "p. 165: note call 11 misread as a double quote mark (no quote in print); restored as the note call."
+ },
+ {
+  "passage": "0175",
+  "find": "manifest Himself\" until",
+  "replace": "manifest Himself12 until",
+  "why": "p. 165: note call 12 misread as a double quote mark (no quote in print); restored as the note call."
+ },
+ {
+  "passage": "0176",
+  "find": "1 2. The chief point",
+  "replace": "12. The chief point",
+  "why": "p. 165: paragraph number is '12.', OCR split it."
+ },
+ {
+  "passage": "0176",
+  "find": " He only takes Him and be united to Him! Thou art thyself that very tabernacle where He dwells, the secret chamber of His retreat where He is hidden. Rejoice, therefore, and exult, because all thy good and all thy hope is so near thee as to be within thee; yea, rather rejoice that thou canst not be without it, for lo, 'the kingdom of God is within you.' (St. Luke xvii. 21.) St. John of the Cross, Spiritual Canticle, stanza i. 7.8,\n\n11 Life ', ch. xviii. 1 7.",
+  "replace": " He only takes",
+  "why": "p. 165: page-foot notes (end of note 10, note 11) leaked into the text; removed."
+ },
+ {
+  "passage": "0177",
+  "find": "12 Castle, M. vii. ch. i. 9-12. 13 Castle, M. iv. ch. i. 5; ch, ii. 5. what we give",
+  "replace": "what we give",
+  "why": "p. 165: page-foot notes 12 and 13 leaked into the start of the passage; removed."
+ },
+ {
+  "passage": "0177",
+  "continues": true,
+  "why": "p. 166: 'what we give Him' runs on from 0176's last sentence ('He only takes'); no indent in print."
+ },
+ {
+  "passage": "0177",
+  "find": "give Him self entirely",
+  "replace": "give Himself entirely",
+  "why": "p. 166: 'Him-self' hyphenated at line end; joined."
+ },
+ {
+  "passage": "0177",
+  "find": "'Who art in heaven '?",
+  "replace": "'Who art in heaven'?",
+  "why": "p. 166: stray space before closing quote."
+ },
+ {
+  "passage": "0177",
+  "find": "cost him dear. CONTINUES THE INSTRUCTION ON THE PRAYER OF RECOL LECTION. THAT IT IS OF LITTLE CONSEQUENCE WHETHER\n\nOR NO THE PRIORESS LIKES US.",
+  "replace": "cost him dear.\n\nCHAPTER XXIX.\n\nCONTINUES THE INSTRUCTION ON THE PRAYER OF RECOLLECTION. THAT IT IS OF LITTLE CONSEQUENCE WHETHER OR NO THE PRIORESS LIKES US.",
+  "why": "p. 167: 'CHAPTER XXIX.' heading missing (restored); chapter title run into the last paragraph of ch. XXVIII and split in two; made one paragraph, 'RECOL-LECTION' joined."
+ },
+ {
+  "passage": "0178",
+  "find": "i. FOR the love",
+  "replace": "1. For the love",
+  "why": "p. 167: paragraph number '1.' misread 'i.'; chapter's first word in normal case."
+ },
+ {
+  "passage": "0178",
+  "find": "last our life time.",
+  "replace": "last our lifetime.",
+  "why": "p. 167: 'life-time' hyphenated at line end; joined."
+ },
+ {
+  "passage": "0178",
+  "find": "favourite — to morrow,",
+  "replace": "favourite — to-morrow,",
+  "why": "p. 167: 'to-morrow' (hyphen at line end, as 'To-day' in the same sentence); OCR dropped the hyphen and split the word."
+ },
+ {
+  "passage": "0178",
+  "find": "your * kingdom is",
+  "replace": "your 'kingdom is",
+  "why": "p. 167: opening quote misread '*'."
+ },
+ {
+  "passage": "0178",
+  "find": "wish to be so\n\n1 Valladolid edition, ch. xxxi.; Escorial, continuation of ch. xlviii.",
+  "replace": "wish to be so",
+  "why": "p. 167: page-foot note 1 leaked into the text; removed."
+ },
+ {
+  "passage": "0178",
+  "find": "Perseverance needed to acquire it. 1. For the love of God",
+  "replace": "Perseverance needed to acquire it.\n\n1. For the love of God",
+  "why": "p. 167: the editors' outline of ch. XXIX ends with \"acquire it.\"; Teresa's paragraph 1 opens on its own line below it."
+ },
+ {
+  "passage": "0179",
+  "find": "2 St. John xviii. 36: ' Regnum meum non est de hoc mundo.' 3 Escorial edition, ch. xlix. Continues the same subject. This chap ter is very useful. for the sake",
+  "replace": "for the sake",
+  "why": "p. 167: page-foot notes 2 and 3 leaked into the start of the passage; removed."
+ },
+ {
+  "passage": "0179",
+  "continues": true,
+  "why": "p. 168: 'for the sake of that Lord' continues 0178's last sentence ('wish to be so'); no indent."
+ },
+ {
+  "passage": "0179",
+  "find": "your Bride groom Who",
+  "replace": "your Bridegroom Who",
+  "why": "p. 168: 'Bride-groom' hyphenated at line end; joined."
+ },
+ {
+  "passage": "0179",
+  "find": "had * never seen",
+  "replace": "had 'never seen",
+  "why": "p. 168: opening quote misread '*'."
+ },
+ {
+  "passage": "0179",
+  "find": "as sin cerely as",
+  "replace": "as sincerely as",
+  "why": "p. 168: 'sin-cerely' line-end hyphen; joined."
+ },
+ {
+  "passage": "0179",
+  "find": "from enter ing into",
+  "replace": "from entering into",
+  "why": "p. 168: 'enter-ing' line-end hyphen; joined."
+ },
+ {
+  "passage": "0179",
+  "find": "I say ' the soul seeks'",
+  "replace": "I say 'the soul seeks'",
+  "why": "p. 168: stray space after opening quote."
+ },
+ {
+  "passage": "0179",
+  "find": " This\n\n4 Psalm xxxvi. 25: <Et non vidi justum derelictum. '",
+  "replace": " This",
+  "why": "p. 168: page-foot note 4 leaked into the text; removed."
+ },
+ {
+  "passage": "0179",
+  "find": "afflicted.' 5 Either you",
+  "replace": "afflicted.' Either you",
+  "why": "p. 167: a superscript note call, set apart by the OCR with a space, which the call-stripper misses (Sol review)."
+ },
+ {
+  "passage": "0180",
+  "find": "5 Psalm xxxiii. 19: 'Juxta est Dominus iis, qui tribulato sunt corde.' * grace' is always",
+  "replace": "'grace' is always",
+  "why": "p. 168: page-foot note 5 leaked into the start of the passage; removed; opening quote of 'grace' misread '*'."
+ },
+ {
+  "passage": "0180",
+  "continues": true,
+  "why": "p. 169: ''grace' is always implied' completes 0179's last sentence ('This'); no indent."
+ },
+ {
+  "passage": "0180",
+  "find": "nothing — nothing— nor",
+  "replace": "nothing — nothing — nor",
+  "why": "p. 169: dash after the second 'nothing' spaced like the text's other dashes."
+ },
+ {
+  "passage": "0181",
+  "find": "to accus tom ourselves",
+  "replace": "to accustom ourselves",
+  "why": "p. 169: 'accus-tom' line-end hyphen; joined."
+ },
+ {
+  "passage": "0181",
+  "find": "keep them occu pied within oursouls.",
+  "replace": "keep them occupied within our souls.",
+  "why": "p. 170: 'occu-pied' line-end hyphen joined; 'our souls' two words."
+ },
+ {
+  "passage": "0181",
+  "find": "enjoy our com pany.",
+  "replace": "enjoy our company.",
+  "why": "p. 170: 'com-pany' line-end hyphen; joined."
+ },
+ {
+  "passage": "0182",
+  "find": "7Escorial edition, ch. 1. Explains the great advantages of this mode of prayer. to it.",
+  "replace": "to it.",
+  "why": "p. 170: page-foot note 7 leaked into the start of the passage; removed."
+ },
+ {
+  "passage": "0182",
+  "continues": true,
+  "why": "p. 171: 'to it.' completes 0181's last sentence ('those unaccustomed'); no indent."
+ },
+ {
+  "passage": "0182",
+  "find": "by seek ing the holy",
+  "replace": "by seeking the holy",
+  "why": "p. 171: 'seek-ing' line-end hyphen; joined."
+ },
+ {
+  "passage": "0182",
+  "find": "length. Per haps all",
+  "replace": "length. Perhaps all",
+  "why": "p. 171: 'Per-haps' line-end hyphen; joined."
+ },
+ {
+  "passage": "0183",
+  "find": "understand this.\n\nCHAPTER XXX.\n\nTHE IMPORTANCE OF UNDERSTANDING THE MEANING",
+  "replace": "understand this.",
+  "why": "p. 172: chapter XXX's heading and the first line of its title moved to the next passage, so the title (split between 0183 and 0184) is one paragraph after its heading."
+ },
+ {
+  "passage": "0184",
+  "find": "OF OUR PRAYERS. THE WORDS OF THE PATER NOSTER! 'HALLOWED BE THY NAME; THY KINGDOM COME.' HOW THESE APPLY TO THE PRAYER OF QUIET, OF WHICH THE\n\nEXPLANATION IS BEGUN.",
+  "replace": "CHAPTER XXX.\n\nTHE IMPORTANCE OF UNDERSTANDING THE MEANING OF OUR PRAYERS. THE WORDS OF THE PATER NOSTER: 'HALLOWED BE THY NAME; THY KINGDOM COME.' HOW THESE APPLY TO THE PRAYER OF QUIET, OF WHICH THE EXPLANATION IS BEGUN.",
+  "why": "p. 172: chapter title made one paragraph (its first line came from the end of 0183, heading moved with it); 'NOSTER!' is 'NOSTER:' in print."
+ },
+ {
+  "passage": "0184",
+  "find": "< HALLOWED BE THY NAME/",
+  "replace": "'HALLOWED BE THY NAME.'",
+  "why": "p. 172: sub-heading's quotes and stop garbled."
+ },
+ {
+  "passage": "0184",
+  "find": "careful to gratify\n\n1 Valladolid edition, ch. xxxii.; Escorial, ch. li. him, to avoid",
+  "replace": "careful to gratify him, to avoid",
+  "why": "p. 172-173: page-foot note 1 leaked into the paragraph and split it; removed and paragraph rejoined (no indent on p. 173)."
+ },
+ {
+  "passage": "0184",
+  "find": "serious con sideration.",
+  "replace": "serious consideration.",
+  "why": "p. 173: 'con-sideration' line-end hyphen; joined."
+ },
+ {
+  "passage": "0184",
+  "find": "submit Thy self to Him.",
+  "replace": "submit Thyself to Him.",
+  "why": "p. 173: 'Thy-self' line-end hyphen; joined."
+ },
+ {
+  "passage": "0184",
+  "find": "ask it of Thee, Having",
+  "replace": "ask it of Thee. Having",
+  "why": "p. 173: full stop after 'Thee', not a comma."
+ },
+ {
+  "passage": "0185",
+  "find": "come in us— ' Hallowed be",
+  "replace": "come in us — 'Hallowed be",
+  "why": "p. 174: dash spaced like the text's others; stray space after the opening quote."
+ },
+ {
+  "passage": "0186",
+  "find": "in perfect peace\n\n2Escorial edition, ch. iii. Comments on the words: 'Hallowed be Thy name; Thy kingdom come.' Commences the explanation of the prayer of quiet. and feels supreme",
+  "replace": "in perfect peace and feels supreme",
+  "why": "pp. 174-175: page-foot note 2 leaked into the paragraph and split it; removed and paragraph rejoined (no indent on p. 175)."
+ },
+ {
+  "passage": "0187",
+  "find": "the begin ning of pure",
+  "replace": "the beginning of pure",
+  "why": "p. 175: 'begin-ning' line-end hyphen; joined."
+ },
+ {
+  "passage": "0187",
+  "find": "a contradic tion.",
+  "replace": "a contradiction.",
+  "why": "p. 176: 'contradic-tion' line-end hyphen; joined."
+ },
+ {
+  "passage": "0187",
+  "find": "my men tioning the",
+  "replace": "my mentioning the",
+  "why": "p. 176: 'men-tioning' line-end hyphen; joined."
+ },
+ {
+  "passage": "0188",
+  "find": "she con template,",
+  "replace": "she contemplate,",
+  "why": "p. 176: 'con-template' line-end hyphen; joined."
+ },
+ {
+  "passage": "0188",
+  "find": "to contempla tion yourselves",
+  "replace": "to contemplation yourselves",
+  "why": "p. 176: 'contempla-tion' line-end hyphen; joined."
+ },
+ {
+  "passage": "0188",
+  "find": "need not read this part, CONTINUES THE SAME SUBJECT AND DESCRIBES THE PRAYER OF QUIET. GIVES ADVICE TO SOULS IN THAT STATE.\n\nTHIS CHAPTER IS VERY NOTEWORTHY.",
+  "replace": "need not read this part.\n\nCHAPTER XXXI.\n\nCONTINUES THE SAME SUBJECT AND DESCRIBES THE PRAYER OF QUIET. GIVES ADVICE TO SOULS IN THAT STATE. THIS CHAPTER IS VERY NOTEWORTHY.",
+  "why": "pp. 176-177: 'part.' ends with a stop; 'CHAPTER XXXI.' heading missing (restored); the chapter title was run into the paragraph and split in two; made one paragraph."
+ },
+ {
+  "passage": "0189",
+  "find": "'THY KINGDOM COME/",
+  "replace": "'THY KINGDOM COME.'",
+  "why": "p. 177: sub-heading's stop and closing quote garbled."
+ },
+ {
+  "passage": "0189",
+  "find": "i. NEVERTHELESS, my daughters",
+  "replace": "1. Nevertheless, my daughters",
+  "why": "p. 177: paragraph number '1.' misread 'i.'; chapter's first word in normal case."
+ },
+ {
+  "passage": "0189",
+  "find": "and in some\n\n1 Valladolid edition, ch. xxxiii.; Escorial, continuation of ch. Hi. and ch. liii.",
+  "replace": "and in some",
+  "why": "p. 177: page-foot note 1 leaked into the text; removed."
+ },
+ {
+  "passage": "0190",
+  "find": "9 Life, ch. xiv., xv. Concep. ch. iv. Castle, M. iv. ch. i. 4, 5; ch. ii. 3-8; ch. iii. 7. manner, in no way",
+  "replace": "manner, in no way",
+  "why": "p. 177: page-foot note 2 leaked into the start of the passage; removed."
+ },
+ {
+  "passage": "0190",
+  "continues": true,
+  "why": "p. 178: 'manner, in no way connected' completes 0189's last sentence ('and in some'); no indent."
+ },
+ {
+  "passage": "0190",
+  "find": "the heavenly Father,. But",
+  "replace": "the heavenly Father. But",
+  "why": "p. 178: stray comma (a speck) before the full stop."
+ },
+ {
+  "passage": "0190",
+  "find": "stir3; all aftion seems",
+  "replace": "stir3; all action seems",
+  "why": "p. 178: 'action' misread 'aftion'."
+ },
+ {
+  "passage": "0191",
+  "find": "*Life, ch. xv. I, loving God",
+  "replace": "loving God",
+  "why": "p. 178: page-foot note 3 leaked into the start of the passage; removed."
+ },
+ {
+  "passage": "0191",
+  "continues": true,
+  "why": "p. 179: 'loving God' completes 0190's last sentence ('impede their'); no indent."
+ },
+ {
+  "passage": "0191",
+  "find": "His * kingdom'.",
+  "replace": "His 'kingdom'.",
+  "why": "p. 179: opening quote misread '*'."
+ },
+ {
+  "passage": "0191",
+  "find": "may be * hallowed'.",
+  "replace": "may be 'hallowed'.",
+  "why": "p. 179: opening quote misread '*'."
+ },
+ {
+  "passage": "0192",
+  "find": "4 St. Matt. xvii. 4: ' Domine, … faciamus hie tria tabernacuia.' to understand",
+  "replace": "to understand",
+  "why": "p. 179: page-foot note 4 leaked into the start of the passage; removed."
+ },
+ {
+  "passage": "0192",
+  "continues": true,
+  "why": "p. 180: 'to understand by any one' completes 0191's last sentence ('that is difficult'); no indent."
+ },
+ {
+  "passage": "0192",
+  "find": "will recog nise it",
+  "replace": "will recognise it",
+  "why": "p. 180: 'recog-nise' line-end hyphen; joined."
+ },
+ {
+  "passage": "0192",
+  "find": "to what ever they may",
+  "replace": "to whatever they may",
+  "why": "p. 180: 'what-ever' line-end hyphen; joined."
+ },
+ {
+  "passage": "0192",
+  "find": "a great contemplative,' who",
+  "replace": "a great contemplative,7 who",
+  "why": "p. 180: note call 7 misread as an apostrophe (a stray quote mark in the text); restored as the figure."
+ },
+ {
+  "passage": "0192",
+  "find": "such entire satis-\n\n5 St. Teresa, afraid of having betrayed what favours she had received, changes the pronoun to the third person. (QLuvres).\n\nKLi/e, ch. xvii. 6. Rel. viii. 6. Concep. ch. vii. Castle, M. vii. ch. i. 14; ch. iv. 17. Way ofPerf. ch. xvii. 4.",
+  "replace": "such entire satisfaction, I believe that during most of the time the prayer of quiet lasts, the will must be united to Him Who alone can satisfy it.",
+  "why": "pp. 180-181: page-foot notes 5 and 6 removed; the word 'satis-faction' and the rest of the sentence (p. 181, first three lines, at the start of 0193 behind note 7) brought back here so the paragraph ends whole."
+ },
+ {
+  "passage": "0193",
+  "find": "' St. Teresa wrote on the margin of the Toledo edition that the contemplative was Father Francis Borgia, Duke of Gandia. The Book of the Life, ch. xxiv. 4, gives an account of her friendship with him, faction, I believe that during most of the time the prayer of quiet lasts, the will must be united to Him Who alone can satisfy it.\n\n5. Perhaps",
+  "replace": "5. Perhaps",
+  "why": "p. 180-181: page-foot note 7 removed; the end of paragraph 4 ('faction, I believe … satisfy it.') moved to the end of 0192, where its sentence starts."
+ },
+ {
+  "passage": "0194",
+  "find": "the same way.8 Sometimes\n\n-I am only speaking of myself — I long",
+  "replace": "the same way.8 Sometimes — I am only speaking of myself — I long",
+  "why": "p. 182: paragraph wrongly split at a line-initial dash; rejoined and the dash restored (print 'Sometimes —I am only speaking of myself—I long')."
+ },
+ {
+  "passage": "0195",
+  "find": "most impor tant.",
+  "replace": "most important.",
+  "why": "p. 182: 'impor-tant' line-end hyphen; joined."
+ },
+ {
+  "passage": "0195",
+  "find": "(or imagination N than",
+  "replace": "(or imagination) than",
+  "why": "p. 182: closing parenthesis misread 'N'."
+ },
+ {
+  "passage": "0195",
+  "find": "instead of profit ing,",
+  "replace": "instead of profiting,",
+  "why": "p. 182: 'profit-ing' line-end hyphen; joined."
+ },
+ {
+  "passage": "0195",
+  "find": "enjoy its sweet ness while",
+  "replace": "enjoy its sweetness while",
+  "why": "p. 183: 'sweet-ness' line-end hyphen; joined."
+ },
+ {
+  "passage": "0196",
+  "find": "from that of union,\"' in which",
+  "replace": "from that of union,11 in which",
+  "why": "p. 183: note call 11 misread as quote marks; restored as the figure."
+ },
+ {
+  "passage": "0196",
+  "find": "hardly to be con scious",
+  "replace": "hardly to be conscious",
+  "why": "p. 183: 'con-scious' line-end hyphen; joined."
+ },
+ {
+  "passage": "0196",
+  "find": "what I say is import ant,",
+  "replace": "what I say is important,",
+  "why": "p. 183: 'import-ant' line-end hyphen; joined."
+ },
+ {
+  "passage": "0196",
+  "find": "keeping them occu pied",
+  "replace": "keeping them occupied",
+  "why": "p. 183: 'occu-pied' line-end hyphen; joined."
+ },
+ {
+  "passage": "0196",
+  "find": "which is a\n\n10 Concep. ch. iv. 6. Castle, M. iv. ch. iii. 9.\n\n11 Life, ch. xvii. 5, 6. peaceful",
+  "replace": "which is a peaceful",
+  "why": "pp. 183-184: page-foot notes 10 and 11 leaked into the paragraph and split it; removed and paragraph rejoined (no indent on p. 184)."
+ },
+ {
+  "passage": "0197",
+  "find": "they may help your\n\n12 Everybody is not so distressed and assaulted by these weaknesses as I have been for many years … The thing is inevitable, therefore do not let it disturb or distress you, but let the mill clack on while we grind our wheat; that is, let us continue to work with our will and intellect. (Castle, M. iv. ch. i. 12).\n\n13 The Spanish proverb says; Quien mucho abarca, poco aprieta — too large a load is most of it dropped. souls, and",
+  "replace": "they may help your souls, and",
+  "why": "pp. 184-185: page-foot notes 12 and 13 leaked into the paragraph and split it; removed and paragraph rejoined (no indent on p. 185)."
+ },
+ {
+  "passage": "0198",
+  "find": "detached from every thing in",
+  "replace": "detached from everything in",
+  "why": "p. 185: 'every-thing' line-end hyphen; joined."
+ },
+ {
+  "passage": "0199",
+  "find": "prayer mechanically\n\n14 Castle, M. iv. ch. ii. 7; M. v. ch. ii. 4, 5; ch. iv. 2, 9.\n\n15 Castle, M. iv. ch. ii. 6, 7. and hurriedly",
+  "replace": "prayer mechanically and hurriedly",
+  "why": "pp. 186-187: page-foot notes 14 and 15 leaked into the paragraph and split it; removed and paragraph rejoined (no indent on p. 187)."
+ },
+ {
+  "passage": "0199",
+  "find": "utmost importance.\n\nCHAPTER XXXII.1\n\nBE DONE ON EARTH AS IT IS IN HEAVEN. HOW MUCH IS EFFECTED BY UTTERING THESE WORDS WITH ATTENTION,",
+  "replace": "utmost importance.",
+  "why": "p. 187: chapter XXXII's heading and partial title moved to the next passage, where the rest of its title sits; see 0200."
+ },
+ {
+  "passage": "0200",
+  "find": "AND HOW RICHLY GOD REWARDS US FOR IT. brethren:",
+  "replace": "CHAPTER XXXII.\n\nEXPLAINS THE WORDS OF THE PATER NOSTER: 'THY WILL BE DONE ON EARTH AS IT IS IN HEAVEN.' HOW MUCH IS EFFECTED BY UTTERING THESE WORDS WITH ATTENTION, AND HOW RICHLY GOD REWARDS US FOR IT.\n\n'THY WILL BE DONE ON EARTH AS IT IS IN HEAVEN.'\n\n1. So great is the gift that our good Master has asked for us and has taught us to beg for ourselves, that it includes all we can desire in this life. He has done us the immense favour of making us His brethren:",
+  "why": "p. 187: chapter title rebuilt as one paragraph (its first line 'EXPLAINS THE WORDS OF THE PATER NOSTER: 'THY WILL' was lost; the rest was split across 0199 and 0200), heading moved with it; the sub-heading 'THY WILL BE DONE ON EARTH AS IT IS IN HEAVEN.' and the first four lines of paragraph 1 ('1. So great is the gift … making us His') were lost and are restored from the page."
+ },
+ {
+  "passage": "0200",
+  "find": "whilst demand ing so much",
+  "replace": "whilst demanding so much",
+  "why": "p. 188: 'demand-ing' line-end hyphen; joined."
+ },
+ {
+  "passage": "0200",
+  "find": "the words, *I wish that",
+  "replace": "the words, 'I wish that",
+  "why": "p. 188: opening quote misread '*'."
+ },
+ {
+  "passage": "0200",
+  "find": "we yield Him our wills/",
+  "replace": "we yield Him our wills.2",
+  "why": "p. 188: full stop and note call 2 garbled into '/'."
+ },
+ {
+  "passage": "0200",
+  "find": "it is possi ble for",
+  "replace": "it is possible for",
+  "why": "p. 188: 'possi-ble' line-end hyphen; joined."
+ },
+ {
+  "passage": "0200",
+  "find": "realise its import ance.",
+  "replace": "realise its importance.",
+  "why": "p. 188: 'import-ance' line-end hyphen; joined."
+ },
+ {
+  "passage": "0201",
+  "find": "2 Life, ch. xx. 30. Castle, M. v, ch. iii. 3. Found, ch. v. 10. this pretext,",
+  "replace": "this pretext,",
+  "why": "p. 188: page-foot note 2 leaked into the start of the passage; removed."
+ },
+ {
+  "passage": "0201",
+  "continues": true,
+  "why": "p. 189: 'this pretext' completes 0200's last sentence ('without even'); no indent."
+ },
+ {
+  "passage": "0201",
+  "find": "on our behalf— it would",
+  "replace": "on our behalf — it would",
+  "why": "p. 189: dash spaced like the text's others."
+ },
+ {
+  "passage": "0201",
+  "find": "Thine.3 MayestThou be blessed",
+  "replace": "Thine.3 Mayest Thou be blessed",
+  "why": "p. 189: 'Mayest Thou' two words."
+ },
+ {
+  "passage": "0201",
+  "find": "and may\n\n* Foundations, Prologue 1,2; ch. v. 6, 7, all creation praise Thee: may Thy name be ever more glorified!",
+  "replace": "and may all creation praise Thee: may Thy name be evermore glorified!",
+  "why": "pp. 189-190: page-foot note 3 leaked into the paragraph and split it; removed and rejoined (no indent on p. 190); 'ever-more' line-end hyphen joined."
+ },
+ {
+  "passage": "0203",
+  "find": "4 Sister Dorothy of the Cross says that whenever any of her daugh ters asked the Saint how to advance in virtue, she answered: 'By perfect obedience to the Rule'. (Fucnfe, vol. vi. 282, n. 3.) behalf.",
+  "replace": "behalf.",
+  "why": "p. 190: page-foot note 4 leaked into the start of the passage; removed."
+ },
+ {
+  "passage": "0203",
+  "continues": true,
+  "why": "p. 191: 'behalf.' completes 0202's last sentence ('on your'); no indent."
+ },
+ {
+  "passage": "0203",
+  "find": "is not so luke warm",
+  "replace": "is not so lukewarm",
+  "why": "p. 191: 'luke-warm' line-end hyphen; joined."
+ },
+ {
+  "passage": "0203",
+  "find": "truthfully and reso lutely.",
+  "replace": "truthfully and resolutely.",
+  "why": "p. 191: 'reso-lutely' line-end hyphen; joined."
+ },
+ {
+  "passage": "0203",
+  "find": "in propor tion to His affe&ion for us.",
+  "replace": "in proportion to His affection for us.",
+  "why": "p. 191: 'propor-tion' line-end hyphen joined; 'affection' garbled '&'."
+ },
+ {
+  "passage": "0204",
+  "find": "'' Although perforce we satisfy our obligation to avoid sin, yet we fall far short of what must be done in order to obtain perfect conformity to the will of God. What do you think, my daughters, is His will? That we may become quite perfect and so be made one with Him and with His Father, as He prayed we might be … There is no need for us to receive any special gifts from God in order to arrive at conformity with His will; He has done enough in giving us His Son to teach us the way … Our Lord asks but two things of us: love for Him and for our neighbour; these are what we must strive to obtain. Let us try to do His will perfectly; then we shall be united to Him (Castle, M. v. ch. iii. 7).\n\n''Escorial edition, ch. iv. That religious are bound to fulfil their vows by their actions. suffer much",
+  "replace": "suffer much",
+  "why": "p. 191: the passage opened with page-foot notes 5 and 6; removed."
+ },
+ {
+  "passage": "0204",
+  "continues": true,
+  "why": "p. 192: 'suffer much for Him' completes 0203's last sentence ('For fervent love can'); no indent."
+ },
+ {
+  "passage": "0205",
+  "find": "words of empty compli ment,",
+  "replace": "words of empty compliment,",
+  "why": "p. 192: 'compli-ment' line-end hyphen; joined."
+ },
+ {
+  "passage": "0205",
+  "find": "must both say and aft,",
+  "replace": "must both say and act,",
+  "why": "p. 192: 'act' misread 'aft'."
+ },
+ {
+  "passage": "0205",
+  "find": "Yet sometimes,\n\n7 The Saint was never impatient at her trials, but used to say: 'Let us bear this persecution and suffering, my daughters, for they come with our Lord's permission.' (Deposition of Mother Mary of St. Joseph. Fuente, vol. vi. 284, n. 11.)",
+  "replace": "Yet sometimes,",
+  "why": "p. 192: page-foot note 7 leaked into the text; removed."
+ },
+ {
+  "passage": "0206",
+  "find": "6 While Father Jerome Gratian was staying at Veas with St. Teresa, he bade her ask our Lord whether she should make a foundation first at Seville or at Madrid. The answer was, l At Madrid '. The Father not only do we",
+  "replace": "not only do we",
+  "why": "p. 192: start of page-foot note 8 leaked into the start of the passage; removed."
+ },
+ {
+  "passage": "0206",
+  "continues": true,
+  "why": "p. 193: 'not only do we offer God our jewel' completes 0205's last sentence ('Yet sometimes,'); no indent."
+ },
+ {
+  "passage": "0207",
+  "find": "nor is it necessary, for Visitor replied: 'I, however, am of opinion that it should be at Seville.' The Saint made no answer, and immediately began to pre pare to go there. Two or three days later Father Gratian asked her why she had obeyed him, who was only guided by reasons of prudence, rather than our Lord, although she had made a vow always to do what was most perfect. She said that she could not be so sure of any revela tion as she was of her Superior's command being the will of God, for she might be mistaken in revelations, but of this there could be no mistake. The Father ordered her to consult our Lord again: she was told that she had done well in obeying, and was to go to Seville. (Tepes, bk. ii. ch. xxvii.)\n\n9Rtt. v. 3. \"Way ofPerf. ch. xix. 4. everything,",
+  "replace": "nor is it necessary, for everything,",
+  "why": "pp. 193-194: rest of page-foot note 8 and notes 9-10 leaked into the paragraph and split it; removed and rejoined (no indent on p. 194)."
+ },
+ {
+  "passage": "0208",
+  "find": "send me perse cutions,",
+  "replace": "send me persecutions,",
+  "why": "p. 194: 'perse-cutions' line-end hyphen; joined."
+ },
+ {
+  "passage": "0208",
+  "find": "with our base ness and",
+  "replace": "with our baseness and",
+  "why": "p. 194: 'base-ness' line-end hyphen; joined."
+ },
+ {
+  "passage": "0208",
+  "find": "how to do the same.\" The more",
+  "replace": "how to do the same.11 The more",
+  "why": "p. 194: note call 11 misread as a double quote; restored as the figure."
+ },
+ {
+  "passage": "0209",
+  "find": "1 1. While we do not know",
+  "replace": "11. While we do not know",
+  "why": "p. 194: paragraph number '11.' split by OCR."
+ },
+ {
+  "passage": "0209",
+  "find": "what is called 'rapture/ His",
+  "replace": "what is called 'rapture.' His",
+  "why": "p. 195: stop and closing quote garbled '/'."
+ },
+ {
+  "passage": "0209",
+  "find": "what she asks of Him/3 only",
+  "replace": "what she asks of Him,13 only",
+  "why": "p. 195: comma and note call 13 garbled '/3'."
+ },
+ {
+  "passage": "0209",
+  "find": "exterior senses 12 lest",
+  "replace": "exterior senses lest",
+  "why": "p. 194: a superscript note call, set apart by the OCR with a space, which the call-stripper misses (Sol review)."
+ },
+ {
+  "passage": "0210",
+  "find": "means of our intelleft but",
+  "replace": "means of our intellect but",
+  "why": "p. 196: 'intellect' misread 'intelleft'."
+ },
+ {
+  "passage": "0210",
+  "find": "our own nothing ness and",
+  "replace": "our own nothingness and",
+  "why": "p. 196: 'nothing-ness' line-end hyphen; joined."
+ },
+ {
+  "passage": "0210",
+  "find": "raise you to con templation,",
+  "replace": "raise you to contemplation,",
+  "why": "p. 196: 'con-templation' line-end hyphen; joined."
+ },
+ {
+  "passage": "0210",
+  "find": "'Thy will be done'. HOW NEEDFUL IT IS FOR US THAT GOD SHOULD GRANT OUR DEMAND IN THE PATER NOSTERI * GIVE US THIS\n\nDAY OUR DAILY BREAD.*",
+  "replace": "'Thy will be done'.\n\nCHAPTER XXXIII.\n\nHOW NEEDFUL IT IS FOR US THAT GOD SHOULD GRANT OUR DEMAND IN THE PATER NOSTER: 'GIVE US THIS DAY OUR DAILY BREAD.'",
+  "why": "p. 197: 'CHAPTER XXXIII.' heading missing (restored); chapter title run into ch. XXXII's last paragraph and split in two; made one paragraph; 'NOSTERI *' is 'NOSTER: '' and 'BREAD.*' is 'BREAD.''."
+ },
+ {
+  "passage": "0210",
+  "find": "\n\n'GIVE US THIS DAY OUR DAILY",
+  "replace": "\n\n'GIVE US THIS DAY OUR DAILY BREAD.'",
+  "why": "p. 197: the petition set as a heading over paragraph 1, whole (its last word had been left at the start of 0211)."
+ },
+ {
+  "passage": "0211",
+  "find": "BREAD/ 1. OUR good",
+  "replace": "BREAD.'\n\n1. Our good",
+  "why": "p. 197: 'BREAD.'' closes the section heading (the '/' is a garbled quote); paragraph 1 starts after it as its own paragraph, first word 'OUR' set in capitals in print."
+ },
+ {
+  "passage": "0211",
+  "find": "BREAD.'\n\n",
+  "replace": "",
+  "why": "p. 197: the end of the petition 'GIVE US THIS DAY OUR DAILY BREAD.', whose first part ends 0210; it goes back to the heading there (one heading in print), and 0211 opens with paragraph 1."
+ },
+ {
+  "passage": "0211",
+  "find": "scandal monger",
+  "replace": "scandal-monger",
+  "why": "p. 197: 'scandal-monger' is hyphenated at the line end; a compound, keep the hyphen."
+ },
+ {
+  "passage": "0212",
+  "continues": true,
+  "why": "p. 198: its first paragraph runs on from 0211's paragraph 2 ('ought to give / a good example'; no indent in print)."
+ },
+ {
+  "passage": "0212",
+  "find": "1 Valladolid edition, ch. xxxv.; Escorial, ch. lvii. a good",
+  "replace": "a good",
+  "why": "p. 197: the page-foot note 1 leaked into the text; removed."
+ },
+ {
+  "passage": "0212",
+  "find": "pro mised",
+  "replace": "promised",
+  "why": "p. 198: line-end break 'pro-mised' joined."
+ },
+ {
+  "passage": "0212",
+  "find": "ful filled",
+  "replace": "fulfilled",
+  "why": "p. 198: line-end break 'ful-filled' joined."
+ },
+ {
+  "passage": "0212",
+  "find": "exces sive",
+  "replace": "excessive",
+  "why": "p. 198: line-end break 'exces-sive' joined."
+ },
+ {
+  "passage": "0213",
+  "continues": true,
+  "why": "p. 199: its first paragraph runs on from 0212's paragraph 4 ('it would be / for us'; no indent in print)."
+ },
+ {
+  "passage": "0213",
+  "find": "2 Escorial edition, ch. lviii. Treats of the great mercy shown us by the eternal Father in allowing His Son to remain with us in the most holy Sacrament. for us",
+  "replace": "for us",
+  "why": "p. 198: the page-foot note 2 leaked into the text; removed."
+ },
+ {
+  "passage": "0215",
+  "find": "3 I went to say Mass at her convent [at Medina del Campo] and was given a strongly perfumed towel when I washed my fingers. I thoughtlessly took offence at it, and told the holy Mother afterwards that she should order such an abuse to be stopped in her communi ties, for though I thought the corporals and altar-linen ought to be scented, it did not seem right to me that towels for toilet purposes should be so. She answered me with charming grace, saying: 'Now, you must not be annoyed, for the nuns learnt this defect from me. When I remember how our Lord reproached the Pharisee who had invited Him as a guest for not showing Him more attentions, I wish everything, from the threshold of the church-door, to be saturated with orange-flower water.' I was ashamed of my hastiness and set myself to look closely at everything relating nearly or remotely to the Blessed Sacrament. For this reason, her friars and nuns have grown so careful in the matter that the altars in their churches are kept more cleanly than in any part of the world of which I know. (From a letter of Yepes to Fr. Luis de Leon. Fuente, vol. vi. 139, n. 53, 54.)\n\n4 Escorial, ch. lix. A petition to the Father. come to us",
+  "replace": "come to us",
+  "why": "p. 200: page-foot notes 3 and 4 leaked into the text; removed."
+ },
+ {
+  "passage": "0215",
+  "continues": true,
+  "why": "p. 201: its first paragraph runs on from 0214's paragraph 6 ('Why must every good thing / come to us'; no indent in print)."
+ },
+ {
+  "passage": "0216",
+  "find": "*Give us our daily bread'",
+  "replace": "'Give us our daily bread'",
+  "why": "p. 201: opening quote misread as '*'."
+ },
+ {
+  "passage": "0216",
+  "find": "we know-that was done",
+  "replace": "we know—that was done",
+  "why": "p. 201: em dash misread as a hyphen."
+ },
+ {
+  "passage": "0216",
+  "find": "His man hood",
+  "replace": "His manhood",
+  "why": "p. 201: line-end break 'man-hood' joined."
+ },
+ {
+  "passage": "0216",
+  "find": "says: ' Our bread'",
+  "replace": "says: 'Our bread'",
+  "why": "p. 201: stray space after the opening quote."
+ },
+ {
+  "passage": "0216",
+  "find": "rank-\n\nD The wording of the Lord's Prayer in Spanish is: 'El pan nuestro de cada dia danosle hoy' — literally, 'Our daily bread, give us it to-day,' ing us",
+  "replace": "ranking us",
+  "why": "pp. 201-202: page-foot note 5 leaked between 'rank-' and 'ing'; removed and the word joined."
+ },
+ {
+  "passage": "0216",
+  "find": "CHAPTER XXXI V.T",
+  "replace": "CHAPTER XXXIV.",
+  "why": "p. 202: chapter heading garbled; print 'CHAPTER XXXIV.' (note call dropped)."
+ },
+ {
+  "passage": "0216",
+  "find": "HOLY COMMUNION.\n\nAN EXPLANATION OF THE WORD c DAILY '.",
+  "replace": "HOLY COMMUNION. AN EXPLANATION OF THE WORD 'DAILY'.",
+  "why": "p. 202: the chapter title is one heading (its third line was split off); quote misread as 'c'."
+ },
+ {
+  "passage": "0217",
+  "find": "11. Holy Communion. i. THE good Jesus",
+  "replace": "11. Holy Communion.\n\n1. The good Jesus",
+  "why": "p. 202: paragraph 1 run into the outline; number '1.' misread 'i.'; first word in capitals in print."
+ },
+ {
+  "passage": "0217",
+  "find": "His sole object in abiding\n\n1 Valladolid edition, ch. xxxvi.; Escorial, ch. lx. with us",
+  "replace": "His sole object in abiding with us",
+  "why": "pp. 202-203: page-foot note 1 leaked into the paragraph, splitting it; removed and joined."
+ },
+ {
+  "passage": "0219",
+  "find": "them your selves",
+  "replace": "them yourselves",
+  "why": "p. 204: line-end break 'your-selves' joined."
+ },
+ {
+  "passage": "0219",
+  "find": "our mealst It",
+  "replace": "our meals? It",
+  "why": "p. 204: '?' misread as 't'."
+ },
+ {
+  "passage": "0219",
+  "find": "us * to fix",
+  "replace": "us 'to fix",
+  "why": "p. 204: opening quote misread as '*'."
+ },
+ {
+  "passage": "0219",
+  "find": "as ask ing God",
+  "replace": "as asking God",
+  "why": "p. 204: line-end break 'ask-ing' joined."
+ },
+ {
+  "passage": "0220",
+  "continues": true,
+  "why": "p. 205: its first paragraph runs on from 0219's paragraph 4 ('this day', that / you may'; no indent in print)."
+ },
+ {
+  "passage": "0220",
+  "find": "2Coloss. iii. i: 'Quae sursum sunt quaerite.' you may",
+  "replace": "you may",
+  "why": "p. 204: page-foot note 2 leaked into the text; removed."
+ },
+ {
+  "passage": "0220",
+  "find": "hid den",
+  "replace": "hidden",
+  "why": "p. 205: line-end break 'hid-den' joined."
+ },
+ {
+  "passage": "0220",
+  "find": "Bride groom",
+  "replace": "Bridegroom",
+  "why": "p. 205: line-end break 'Bride-groom' joined."
+ },
+ {
+  "passage": "0220",
+  "find": "As for me. daughters",
+  "replace": "As for me, daughters",
+  "why": "p. 205: comma misread as a full stop."
+ },
+ {
+  "passage": "0223",
+  "find": "dwell ing",
+  "replace": "dwelling",
+  "why": "p. 207: line-end break 'dwell-ing' joined."
+ },
+ {
+  "passage": "0223",
+  "find": "the fa£t",
+  "replace": "the fact",
+  "why": "p. 208: 'ct' ligature misread as '£t'."
+ },
+ {
+  "passage": "0223",
+  "find": "oppor tunity",
+  "replace": "opportunity",
+  "why": "p. 208: line-end break 'oppor-tunity' joined."
+ },
+ {
+  "passage": "0224",
+  "find": "s Saint Teresa felt an unspeakable joy, when founding a fresh con vent, at the thought that there would be one more church in which the Blessed Sacrament would be reserved (see Life, ch. xxxvi. 5). It was this that gave her strength to bear all the hardships of the journey and the other labours, which she had to go through. While she was at St. Joseph's at Avila she was often enraptured after communicating and could not leave the little Communion grille, but had to be removed by the nuns. While she was at Toledo she went into an ecstasy after receiving the Blessed Sacrament. The sacristan, not suspecting what had happened, used great force to make the holy Mother sit down, even pulling her by both hands, but she remained leaning against the wall in a rapture, and was as immovable as a stone until she came to herself. She was seen to rise several feet in the air in the choir of St. Joseph's, Avila, after having communicated. (Rib era, bk. iv. ch. xii.) have a living",
+  "replace": "have a living",
+  "why": "p. 208: page-foot note 8 leaked into the text; removed."
+ },
+ {
+  "passage": "0224",
+  "continues": true,
+  "why": "p. 209: its first paragraph runs on from 0223's paragraph 9 ('if we / have a living faith'; no indent in print)."
+ },
+ {
+  "passage": "0224",
+  "find": "glori fied",
+  "replace": "glorified",
+  "why": "p. 209: line-end break 'glori-fied' joined."
+ },
+ {
+  "passage": "0224",
+  "find": "ven ture",
+  "replace": "venture",
+  "why": "p. 209: line-end break 'ven-ture' joined."
+ },
+ {
+  "passage": "0224",
+  "find": "under stands",
+  "replace": "understands",
+  "why": "p. 209: line-end break 'under-stands' joined."
+ },
+ {
+  "passage": "0226",
+  "continues": true,
+  "why": "p. 210: its first paragraph runs on from 0225's paragraph 10 ('If obedience calls / you'; no indent in print)."
+ },
+ {
+  "passage": "0227",
+  "find": "ii. When you have",
+  "replace": "11. When you have",
+  "why": "p. 211: paragraph number '11.' misread 'ii.'."
+ },
+ {
+  "passage": "0228",
+  "find": "12 Ltfe^ ch. xxxix. 31, 32.\n\n13 Life, ch. xvi. 3; xviii. 10, 18; xxxviii. 24. Rel. iii. 6,7, 19; iv. 4, 5; ix. 1 2,-i3, 20, 26. CONTINUES THE FOREGOING",
+  "replace": "CHAPTER XXXV.\n\nCONTINUES THE FOREGOING",
+  "why": "p. 212: page-foot notes 12 and 13 leaked into the text (removed); p. 213: the 'CHAPTER XXXV.' heading was missing and is restored."
+ },
+ {
+  "passage": "0228",
+  "find": "i. ALTHOUGH I had",
+  "replace": "1. Although I had",
+  "why": "p. 213: paragraph number '1.' misread 'i.'; first word in capitals in print."
+ },
+ {
+  "passage": "0228",
+  "find": "Recoiled: yourselves in the same man ner",
+  "replace": "Recollect yourselves in the same manner",
+  "why": "p. 213: 'Recollect' misread; line-end break 'man-ner' joined."
+ },
+ {
+  "passage": "0228",
+  "find": "well-dis posed",
+  "replace": "well-disposed",
+  "why": "p. 213: line-end break 'well-dis-posed' joined (hyphen in 'well-disposed' is real)."
+ },
+ {
+  "passage": "0229",
+  "continues": true,
+  "why": "p. 214: its first paragraph runs on from 0228's paragraph 2 ('for us to / cultivate'; no indent in print)."
+ },
+ {
+  "passage": "0229",
+  "find": "edition, ch. xxxvii.; Escorial, ch. Ixii. cultivate",
+  "replace": "cultivate",
+  "why": "p. 213: the tail of page-foot note 1 leaked into the text; removed."
+ },
+ {
+  "passage": "0229",
+  "find": "fre quently",
+  "replace": "frequently",
+  "why": "p. 214: line-end break 'fre-quently' joined."
+ },
+ {
+  "passage": "0229",
+  "find": "con tinue",
+  "replace": "continue",
+  "why": "p. 214: line-end break 'con-tinue' joined."
+ },
+ {
+  "passage": "0229",
+  "find": "find ing",
+  "replace": "finding",
+  "why": "p. 214: line-end break 'find-ing' joined."
+ },
+ {
+  "passage": "0230",
+  "find": "crea tures",
+  "replace": "creatures",
+  "why": "p. 215: line-end break 'crea-tures' joined."
+ },
+ {
+  "passage": "0230",
+  "find": "mer cifully",
+  "replace": "mercifully",
+  "why": "p. 215: line-end break 'mer-cifully' joined."
+ },
+ {
+  "passage": "0230",
+  "find": "sacra ments",
+  "replace": "sacraments",
+  "why": "p. 215: line-end break 'sacra-ments' joined."
+ },
+ {
+  "passage": "0231",
+  "find": "de serve",
+  "replace": "deserve",
+  "why": "p. 216: line-end break 'de-serve' joined."
+ },
+ {
+  "passage": "0231",
+  "find": "pre sence",
+  "replace": "presence",
+  "why": "p. 216: line-end break 'pre-sence' joined."
+ },
+ {
+  "passage": "0231",
+  "find": "pro pitiate",
+  "replace": "propitiate",
+  "why": "p. 216: line-end break 'pro-pitiate' joined."
+ },
+ {
+  "passage": "0231",
+  "find": "impor tunity",
+  "replace": "importunity",
+  "why": "p. 216: line-end break 'impor-tunity' joined."
+ },
+ {
+  "passage": "0231",
+  "find": "un rewarded",
+  "replace": "unrewarded",
+  "why": "p. 216: line-end break 'un-rewarded' joined."
+ },
+ {
+  "passage": "0231",
+  "find": "render ing",
+  "replace": "rendering",
+  "why": "p. 216: line-end break 'render-ing' joined."
+ },
+ {
+  "passage": "0231",
+  "find": "perish!3\n\nON THE WORDS",
+  "replace": "perish!3\n\nCHAPTER XXXVI.\n\nON THE WORDS",
+  "why": "p. 217: the 'CHAPTER XXXVI.' heading was missing and is restored."
+ },
+ {
+  "passage": "0232",
+  "find": "4 FORGIVE US OUR TRESPASSES AS WE\n\nFORGIVE THEM THAT TRESPASS\n\nAGAINST US'.",
+  "replace": "'FORGIVE US OUR TRESPASSES AS WE FORGIVE THEM THAT TRESPASS AGAINST US'.",
+  "why": "p. 217: the section heading is one paragraph; its lines were split and the opening quote misread as '4'."
+ },
+ {
+  "passage": "0232",
+  "find": "i. OUR kind Master",
+  "replace": "1. Our kind Master",
+  "why": "p. 217: paragraph number '1.' misread 'i.'; first word in capitals in print."
+ },
+ {
+  "passage": "0233",
+  "continues": true,
+  "why": "p. 218: its first paragraph runs on from 0232's paragraph 2 ('rejoiced in injuries / and persecutions'; no indent in print)."
+ },
+ {
+  "passage": "0233",
+  "find": "^alladolid edition, ch. xxxviii.; Escorial, ch. Ixiii. and persecutions",
+  "replace": "and persecutions",
+  "why": "p. 217: page-foot note 1 leaked into the text; removed."
+ },
+ {
+  "passage": "0233",
+  "find": "pay ment",
+  "replace": "payment",
+  "why": "p. 218: line-end break 'pay-ment' joined."
+ },
+ {
+  "passage": "0233",
+  "find": "crea tures",
+  "replace": "creatures",
+  "why": "p. 218: line-end break 'crea-tures' joined."
+ },
+ {
+  "passage": "0233",
+  "find": "unre servedly",
+  "replace": "unreservedly",
+  "why": "p. 218: line-end break 'unre-servedly' joined."
+ },
+ {
+  "passage": "0233",
+  "find": "indeed for give me",
+  "replace": "indeed forgive me",
+  "why": "p. 219: line-end break 'for-give' joined."
+ },
+ {
+  "passage": "0234",
+  "find": "such * honour'",
+  "replace": "such 'honour'",
+  "why": "p. 219: opening quote misread as '*'."
+ },
+ {
+  "passage": "0237",
+  "find": "says: ' Because",
+  "replace": "says: 'Because",
+  "why": "p. 222: stray space after the opening quote."
+ },
+ {
+  "passage": "0237",
+  "find": "miserable ' honour'",
+  "replace": "miserable 'honour'",
+  "why": "p. 222: stray space after the opening quote."
+ },
+ {
+  "passage": "0238",
+  "find": "j.9 Notice, sisters, that Christ says, ' As we have forgiven our debtors/ to show",
+  "replace": "7.9 Notice, sisters, that Christ says, 'As we have forgiven our debtors,' to show",
+  "why": "p. 223: paragraph number '7.' misread 'j.'; stray space after the quote; ',' and closing quote misread as '/'."
+ },
+ {
+  "passage": "0238",
+  "find": "to for give others",
+  "replace": "to forgive others",
+  "why": "p. 223: line-end break 'for-give' joined."
+ },
+ {
+  "passage": "0238",
+  "find": "her self holy",
+  "replace": "herself holy",
+  "why": "p. 223: line-end break 'her-self' joined."
+ },
+ {
+  "passage": "0238",
+  "find": "a per son she",
+  "replace": "a person she",
+  "why": "p. 223: line-end break 'per-son' joined."
+ },
+ {
+  "passage": "0238",
+  "find": "He bestow\n\nbEscorial edition, ch. lxv. Treats of the effects left by perfect prayer.\n\n9 St. Teresa wrote against this paragraph on the margin of the original manuscript: ' Effects produced by the good Spirit,' sublime",
+  "replace": "He bestow sublime",
+  "why": "pp. 223-224: page-foot notes 8 and 9 leaked into the paragraph, splitting it; removed and joined."
+ },
+ {
+  "passage": "0238",
+  "find": "to bear, 10 so our Lord",
+  "replace": "to bear, so our Lord",
+  "why": "p. 223: a superscript note call, set apart by the OCR with a space, which the call-stripper misses (Sol review)."
+ },
+ {
+  "passage": "0239",
+  "find": "over throws",
+  "replace": "overthrows",
+  "why": "p. 224: line-end break 'over-throws' joined."
+ },
+ {
+  "passage": "0239",
+  "find": "be known, \" and reveal",
+  "replace": "be known,11 and reveal",
+  "why": "p. 224: the note call 11 was misread as a double quote; restored as a note call for code to remove."
+ },
+ {
+  "passage": "0239",
+  "find": "for them.\" It is",
+  "replace": "for them.12 It is",
+  "why": "p. 224: the note call 12 was misread as a double quote; restored as a note call for code to remove."
+ },
+ {
+  "passage": "0239",
+  "find": "render God\n\n10 Way of P erf. ch. xviii. i.\n\n11 A devout person, while talking to our holy Mother, said: 'Well, Mother, you may be a saint, but you don't seem one to me. ' St. Teresa was delighted, and answered: 'God reward you for those words. You tell the truth, and you know what I really am.' (Deposition of Damiana of Jesus. Fuente, vol. vi. 305, nn. 5, 6.)",
+  "replace": "render God",
+  "why": "p. 224: page-foot notes 10 and 11 leaked into the text; removed."
+ },
+ {
+  "passage": "0240",
+  "continues": true,
+  "why": "p. 225: its first paragraph runs on from 0239's paragraph 8 ('to render God / greater service'; no indent in print)."
+ },
+ {
+  "passage": "0240",
+  "find": "l*Life, ch. xxxi. 17, greater service.",
+  "replace": "greater service.",
+  "why": "p. 224: page-foot note 12 leaked into the text; removed."
+ },
+ {
+  "passage": "0240",
+  "find": "annoy ances",
+  "replace": "annoyances",
+  "why": "p. 225: line-end break 'annoy-ances' joined."
+ },
+ {
+  "passage": "0240",
+  "find": "per fection,13",
+  "replace": "perfection,13",
+  "why": "p. 225: line-end break 'per-fection' joined."
+ },
+ {
+  "passage": "0240",
+  "find": "the deVil",
+  "replace": "the devil",
+  "why": "p. 225: OCR case error."
+ },
+ {
+  "passage": "0240",
+  "find": "be lack ing",
+  "replace": "be lacking",
+  "why": "p. 225: line-end break 'lack-ing' joined."
+ },
+ {
+  "passage": "0240",
+  "find": "has ap proached",
+  "replace": "has approached",
+  "why": "p. 225: line-end break 'ap-proached' joined."
+ },
+ {
+  "passage": "0240",
+  "find": "instantly and\n\n13 Castle, M. vi. ch. viii. 5. Life, ch. xix. 2, willingly",
+  "replace": "instantly and willingly",
+  "why": "pp. 225-226: page-foot note 13 leaked into the paragraph, splitting it; removed and joined."
+ },
+ {
+  "passage": "0240",
+  "find": "well-affefited",
+  "replace": "well-affected",
+  "why": "p. 226: 'ct' ligature misread."
+ },
+ {
+  "passage": "0240",
+  "find": "oppor tunity",
+  "replace": "opportunity",
+  "why": "p. 226: line-end break 'oppor-tunity' joined."
+ },
+ {
+  "passage": "0241",
+  "find": "1. I repeat that",
+  "replace": "11. I repeat that",
+  "why": "p. 226: paragraph number is '11.' in print."
+ },
+ {
+  "passage": "0241",
+  "find": "I have de scribed",
+  "replace": "I have described",
+  "why": "p. 226: line-end break 'de-scribed' joined."
+ },
+ {
+  "passage": "0241",
+  "find": "I never, saw one who was un forgiving",
+  "replace": "I never saw one who was unforgiving",
+  "why": "p. 226: a speck read as a comma; line-end break 'un-forgiving' joined."
+ },
+ {
+  "passage": "0241",
+  "find": "our debtors. OF THE BEAUTIES OF THE PATER NOSTER AND THE GREAT\n\nCONSOLATION IT BRINGS US.",
+  "replace": "our debtors.\n\nCHAPTER XXXVII.\n\nOF THE BEAUTIES OF THE PATER NOSTER AND THE GREAT CONSOLATION IT BRINGS US.",
+  "why": "p. 227: the 'CHAPTER XXXVII.' heading was missing (restored) and the chapter title was run into the last paragraph of ch. XXXVI and split in two; made one heading paragraph."
+ },
+ {
+  "passage": "0242",
+  "find": "temptation.' i. THE sublime",
+  "replace": "temptation.'\n\n1. The sublime",
+  "why": "p. 227: paragraph 1 run into the outline; '1.' misread 'i.'; first word in capitals in print."
+ },
+ {
+  "passage": "0242",
+  "find": "comprised in it,z so",
+  "replace": "comprised in it,2 so",
+  "why": "p. 227: note call 2 misread as 'z'."
+ },
+ {
+  "passage": "0242",
+  "find": "divine graces.\n\n1 Valladolid edition, ch. xxxix.; Escorial, continuation of ch. lxv.\n\n2 Blessed Angela of Foligno said: 'I recited the \"Our Father\" with so much contrition and recollection, pronouncing every word, that, though I was plunged in great anguish by the thought of my sins, I yet received immense consolation and tasted something of the bliss God grants His beloved. I have never found a better way for realising His mercy than by saying the prayer which Jesus Himself taught us.' (Miniature Lives of the Saints, by Rev. H. S. Bowden.)",
+  "replace": "divine graces.",
+  "why": "p. 227: page-foot notes 1 and 2 leaked into the text; removed."
+ },
+ {
+  "passage": "0243",
+  "find": "sub jects",
+  "replace": "subjects",
+  "why": "p. 228: line-end break 'sub-jects' joined."
+ },
+ {
+  "passage": "0243",
+  "find": "the mean ing obscure",
+  "replace": "the meaning obscure",
+  "why": "p. 228: line-end break 'mean-ing' joined."
+ },
+ {
+  "passage": "0243",
+  "find": "super natural",
+  "replace": "supernatural",
+  "why": "p. 228: line-end break 'super-natural' joined."
+ },
+ {
+  "passage": "0243",
+  "find": "and for giving others",
+  "replace": "and forgiving others",
+  "why": "p. 229: line-end break 'for-giving' joined."
+ },
+ {
+  "passage": "0243",
+  "find": "and par don wrongs",
+  "replace": "and pardon wrongs",
+  "why": "p. 229: line-end break 'par-don' joined."
+ },
+ {
+  "passage": "0243",
+  "find": "shall do that*.",
+  "replace": "shall do that'.",
+  "why": "p. 229: closing quote misread as '*'."
+ },
+ {
+  "passage": "0245",
+  "find": "*LEAD us NOT INTO TEMP TATION, BUT DELIVER US FROM EVIL, LoRD\\ TREATS OF",
+  "replace": "'Lead us not into temptation, but deliver us from evil, Lord'.\n\nCHAPTER XXXVIII.\n\nTREATS OF",
+  "why": "p. 230: the closing petition is set in small capitals (written plainly), with its quotes misread and 'TEMP-TATION' split; p. 231: the 'CHAPTER XXXVIII.' heading was missing (restored) and the chapter title was run into paragraph 4."
+ },
+ {
+  "passage": "0245",
+  "find": "PETITION, C LEAD US NOT",
+  "replace": "PETITION, 'LEAD US NOT",
+  "why": "p. 231: opening quote misread as 'C'."
+ },
+ {
+  "passage": "0245",
+  "find": "TEMPTATIONS WHICH\n\nCOME FROM THE DEVIL.",
+  "replace": "TEMPTATIONS WHICH COME FROM THE DEVIL.",
+  "why": "p. 231: the chapter title is one heading; its last line was split off."
+ },
+ {
+  "passage": "0245",
+  "find": "deceptive virtues. 'AND LEAD US NOT INTO TEMPTA TION, BUT DELIVER US FROM EVIL.\n\nAMEN;\n\ni. WE must",
+  "replace": "deceptive virtues.\n\n'AND LEAD US NOT INTO TEMPTATION, BUT DELIVER US FROM EVIL. AMEN.'\n\n1. We must",
+  "why": "p. 231: the section heading was run into the outline and split; 'TEMPTA-TION' joined and 'AMEN.'' restored; paragraph number '1.' misread 'i.'; first word in capitals in print."
+ },
+ {
+  "passage": "0245",
+  "find": "perse cutions",
+  "replace": "persecutions",
+  "why": "p. 231: line-end break 'perse-cutions' joined."
+ },
+ {
+  "passage": "0245",
+  "find": "unmistak able",
+  "replace": "unmistakable",
+  "why": "p. 231: line-end break 'unmistak-able' joined."
+ },
+ {
+  "passage": "0245",
+  "find": "effecT:,",
+  "replace": "effect,",
+  "why": "p. 231: 'ct' ligature misread as 'cT:'."
+ },
+ {
+  "passage": "0246",
+  "continues": true,
+  "why": "p. 232: its first paragraph runs on from 0245's paragraph 1 (no indent in print; 'for thus they / hope for a richer booty')."
+ },
+ {
+  "passage": "0246",
+  "find": "1 Valladolid edition, ch. xl.; Escorial, ch. lxvi.\n\n2 Castle, M. vi. ch. iv. 19; M. vii. ch. iii. 4. Excl. xiv. 3. Life, ch. xl. 27. hope for",
+  "replace": "hope for",
+  "why": "p. 231: footnotes 1 and 2 of p. 231 leaked into the text before p. 232's first words; removed."
+ },
+ {
+  "passage": "0248",
+  "find": "In con solations",
+  "replace": "In consolations",
+  "why": "p. 233: line-end hyphen 'con-solations' left as a space."
+ },
+ {
+  "passage": "0248",
+  "find": "more striftly bound",
+  "replace": "more strictly bound",
+  "why": "p. 233: OCR 'striftly' for 'strictly' (ct ligature)."
+ },
+ {
+  "passage": "0248",
+  "find": "we negledl to acquire\n\n4 Castle, M, v, ch. iii. 9, 10, the virtue",
+  "replace": "we neglect to acquire the virtue",
+  "why": "p. 233-234: OCR 'negledl' for 'neglect'; footnote 4 of p. 233 leaked into the paragraph across the page break; removed and paragraph rejoined."
+ },
+ {
+  "passage": "0248",
+  "find": "Sus-pefting no evil",
+  "replace": "Suspecting no evil",
+  "why": "p. 234: line-end hyphen kept and OCR 'pefting' for 'pecting'."
+ },
+ {
+  "passage": "0248",
+  "find": "harm to him self and",
+  "replace": "harm to himself and",
+  "why": "p. 234: line-end hyphen 'him-self' left as a space."
+ },
+ {
+  "passage": "0248",
+  "find": "dangerous temp tation",
+  "replace": "dangerous temptation",
+  "why": "p. 234: line-end hyphen 'temp-tation' left as a space."
+ },
+ {
+  "passage": "0249",
+  "find": "a wise provi dence",
+  "replace": "a wise providence",
+  "why": "p. 234: line-end hyphen 'provi-dence' left as a space."
+ },
+ {
+  "passage": "0249",
+  "find": "talk or com plain of me",
+  "replace": "talk or complain of me",
+  "why": "p. 235: line-end hyphen 'com-plain' left as a space."
+ },
+ {
+  "passage": "0249",
+  "find": "that it is a faft.",
+  "replace": "that it is a fact.",
+  "why": "p. 235: OCR 'faft' for 'fact' (ct ligature)."
+ },
+ {
+  "passage": "0250",
+  "find": "come from else where,",
+  "replace": "come from elsewhere,",
+  "why": "p. 235: line-end hyphen 'else-where' left as a space."
+ },
+ {
+  "passage": "0251",
+  "find": "as well as our selves.",
+  "replace": "as well as ourselves.",
+  "why": "p. 236: line-end hyphen 'our-selves' left as a space."
+ },
+ {
+  "passage": "0251",
+  "find": "it is super fluous,",
+  "replace": "it is superfluous,",
+  "why": "p. 236: line-end hyphen 'super-fluous' left as a space."
+ },
+ {
+  "passage": "0251",
+  "find": "everything is ac complished.",
+  "replace": "everything is accomplished.",
+  "why": "p. 237: line-end hyphen 'ac-complished' left as a space."
+ },
+ {
+  "passage": "0252",
+  "find": "than he needs— I mean",
+  "replace": "than he needs — I mean",
+  "why": "p. 237: dash at line end; spaced like the text's other em dashes."
+ },
+ {
+  "passage": "0252",
+  "find": "it would not\n\n*Concep^ ch. ii. n, 12. Castle, M. iii. ch. ii. 4, 5. Letter to Don Lorenzo de Cepeda of Jan. 2, 1577. Life, ch. xi. 3. grieve him",
+  "replace": "it would not grieve him",
+  "why": "p. 237-238: footnote 6 of p. 237 leaked into the paragraph across the page break; removed and paragraph rejoined."
+ },
+ {
+  "passage": "0253",
+  "find": "1 1. A monk",
+  "replace": "11. A monk",
+  "why": "p. 238: paragraph number '11.' split by OCR."
+ },
+ {
+  "passage": "0254",
+  "find": "any oppor tunity occurs",
+  "replace": "any opportunity occurs",
+  "why": "p. 239: line-end hyphen 'oppor-tunity' left as a space."
+ },
+ {
+  "passage": "0254",
+  "find": "We are so ac customed to saying that we want nothing antf are",
+  "replace": "We are so accustomed to saying that we want nothing and are",
+  "why": "p. 239: line-end hyphen 'ac-customed' left as a space; OCR 'antf' for 'and' (speck on the d)."
+ },
+ {
+  "passage": "0254",
+  "find": "habit of assert ing it",
+  "replace": "habit of asserting it",
+  "why": "p. 239: line-end hyphen 'assert-ing' left as a space."
+ },
+ {
+  "passage": "0254",
+  "find": "them in another. CONTINUES THE SAME SUBJECT. A DESCRIPTION OF DIF FERENT KINDS OF TEMPTATIONS AND OF THE MEANS OF\n\nFREEING THE SOUL FROM THEM.",
+  "replace": "them in another.\n\nCHAPTER XXXIX.\n\nCONTINUES THE SAME SUBJECT. A DESCRIPTION OF DIFFERENT KINDS OF TEMPTATIONS AND OF THE MEANS OF FREEING THE SOUL FROM THEM.",
+  "why": "p. 240: chapter heading 'CHAPTER XXXIX.' missing (restored); the chapter title was run into the last paragraph of p. 239 and split over two paragraphs, with 'DIF-FERENT' unjoined."
+ },
+ {
+  "passage": "0255",
+  "find": "i. BEWARE, daughters, of a certain kind of humi lity",
+  "replace": "1. Beware, daughters, of a certain kind of humility",
+  "why": "p. 240: OCR 'i.' for '1.'; chapter's first word in capitals to normal case; line-end hyphen 'humi-lity' left as a space."
+ },
+ {
+  "passage": "0255",
+  "find": "religious community/ The evil",
+  "replace": "religious community.' The evil",
+  "why": "p. 240: OCR '/' for the full stop and closing quote."
+ },
+ {
+  "passage": "0255",
+  "find": "Every thing such a person",
+  "replace": "Everything such a person",
+  "why": "p. 240: line-end hyphen 'Every-thing' left as a space."
+ },
+ {
+  "passage": "0255",
+  "find": "wrong in herself.\n\n1 Valladolid edition, ch. xli.; EscoriaJ, continuation of ch. Ixvii.\n\n* Life, ch. x. 4; ch. xxiii. 3, 45. Castle, M. i. ch. ii. 1 1.",
+  "replace": "wrong in herself.",
+  "why": "p. 240: footnotes 1 and 2 of p. 240 leaked into the text; removed."
+ },
+ {
+  "passage": "0257",
+  "find": "to make our selves think",
+  "replace": "to make ourselves think",
+  "why": "p. 242: line-end hyphen 'our-selves' left as a space."
+ },
+ {
+  "passage": "0257",
+  "find": "divine things. ' This",
+  "replace": "divine things.' This",
+  "why": "p. 242: stray space inside the closing quote."
+ },
+ {
+  "passage": "0257",
+  "find": "the begin ning of",
+  "replace": "the beginning of",
+  "why": "p. 242: line-end hyphen 'begin-ning' left as a space."
+ },
+ {
+  "passage": "0257",
+  "find": "Be sure to men tion these",
+  "replace": "Be sure to mention these",
+  "why": "p. 242: line-end hyphen 'men-tion' left as a space."
+ },
+ {
+  "passage": "0257",
+  "find": "hide nothing from him. Al-\n\n3 Castle, M. i. ch. ii. 19. Re/, iii. 12.",
+  "replace": "hide nothing from him.",
+  "why": "p. 242: footnote 3 of p. 242 leaked into the text; removed. The word 'Al-ways' broken over the page is completed at the start of 0258."
+ },
+ {
+  "passage": "0258",
+  "continues": true,
+  "why": "p. 243: its first paragraph runs on from 0257's paragraph 6 (no indent in print; 'hide nothing from him. Al-/ways begin')."
+ },
+ {
+  "passage": "0258",
+  "find": "Escorial, ch. lxviii. Continues the same subject and gives counsel about temptations, ways begin",
+  "replace": "Always begin",
+  "why": "p. 242-243: footnote 4 of p. 242 leaked into the text before p. 243's first words; removed, and 'Al-ways' (split over the page) restored here."
+ },
+ {
+  "passage": "0259",
+  "continues": true,
+  "why": "p. 244: its first paragraph runs on from 0258's paragraph 8 (no indent in print; 'deception than / at witnessing')."
+ },
+ {
+  "passage": "0259",
+  "find": "5 Castle, M, vi. ch. iii. 18; ch. ix. 10. Life, ch. xxvi. 4. at witnessing",
+  "replace": "at witnessing",
+  "why": "p. 243: footnote 5 of p. 243 leaked into the text before p. 244's first words; removed."
+ },
+ {
+  "passage": "0259",
+  "find": "in the Pater Noster. GOD,\n\nTREATS OF FEAR.",
+  "replace": "in the Pater Noster.\n\nCHAPTER XL.\n\nHOW, BY ALWAYS LIVING IN THE LOVE AND FEAR OF GOD, WE SHALL BE SAFE AMONG THESE TEMPTATIONS. TREATS OF FEAR.",
+  "why": "p. 245: chapter heading 'CHAPTER XL.' missing (restored); most of the chapter title lost, only 'GOD,' and 'TREATS OF FEAR.' left, 'GOD,' run into the last paragraph of p. 244; title restored whole as one paragraph."
+ },
+ {
+  "passage": "0260",
+  "find": "1. GIVE us, O our good Master!",
+  "replace": "1. Give us, O our good Master!",
+  "why": "p. 245: chapter's first word in capitals to normal case."
+ },
+ {
+  "passage": "0261",
+  "continues": true,
+  "why": "p. 246: its first paragraph runs on from 0260's paragraph 2 (no indent in print; 'therefore / they call')."
+ },
+ {
+  "passage": "0261",
+  "find": "1 Valladolid edition, ch. xlii.; Escorial, ch. lxix. they call",
+  "replace": "they call",
+  "why": "p. 245: footnote 1 of p. 245 leaked into the text before p. 246's first words; removed."
+ },
+ {
+  "passage": "0261",
+  "find": "St. Paul or the Magdalen— in three",
+  "replace": "St. Paul or the Magdalen — in three",
+  "why": "p. 246: em dash spaced like the text's other em dashes."
+ },
+ {
+  "passage": "0261",
+  "find": "and pray fervently.\n\n2 Acts, ix. 19, 20.",
+  "replace": "and pray fervently.",
+  "why": "p. 246: footnote 2 of p. 246 leaked into the text; removed."
+ },
+ {
+  "passage": "0262",
+  "continues": true,
+  "why": "p. 247: its first paragraph runs on from 0261's paragraph 3 (no indent in print; 'pray fervently. / They must be very humble')."
+ },
+ {
+  "passage": "0262",
+  "find": "3 Castle, M. iv. ch. iii. 10, They must",
+  "replace": "They must",
+  "why": "p. 246: footnote 3 of p. 246 leaked into the text before p. 247's first words; removed."
+ },
+ {
+  "passage": "0262",
+  "find": "from practising\n\n4 Castle, M. vi. ch. ix. 10.",
+  "replace": "from practising",
+  "why": "p. 247: footnote 4 of p. 247 leaked into the text; removed."
+ },
+ {
+  "passage": "0263",
+  "continues": true,
+  "why": "p. 248: its first paragraph runs on from 0262's paragraph 5 (no indent in print; 'from practising / prayer by making')."
+ },
+ {
+  "passage": "0263",
+  "find": "3 Castle, M. vi. ch. ix. 8. 6 Escorial edition, ch. lxx. Treats of the love of God. prayer by",
+  "replace": "prayer by",
+  "why": "p. 247: footnotes 5 and 6 of p. 247 leaked into the text before p. 248's first words; removed."
+ },
+ {
+  "passage": "0264",
+  "find": "this love imme diately",
+  "replace": "this love immediately",
+  "why": "p. 248: line-end hyphen 'imme-diately' left as a space."
+ },
+ {
+  "passage": "0264",
+  "find": "make the com parison",
+  "replace": "make the comparison",
+  "why": "p. 248: line-end hyphen 'com-parison' left as a space."
+ },
+ {
+  "passage": "0264",
+  "find": "and the vani ties of",
+  "replace": "and the vanities of",
+  "why": "p. 249: line-end hyphen 'vani-ties' left as a space."
+ },
+ {
+  "passage": "0266",
+  "continues": true,
+  "why": "p. 250: its first paragraph runs on from 0265's paragraph 8 (no indent in print; 'How appalling is / the place')."
+ },
+ {
+  "passage": "0266",
+  "find": "7 Excl. lii. 4; x. 5. the place",
+  "replace": "the place",
+  "why": "p. 249: footnote 7 of p. 249 leaked into the text before p. 250's first words; removed."
+ },
+ {
+  "passage": "0266",
+  "find": "will fear no thing, but",
+  "replace": "will fear nothing, but",
+  "why": "p. 250: line-end hyphen 'no-thing' left as a space."
+ },
+ {
+  "passage": "0266",
+  "find": "into these hidden temptations. TREATS OF THE FEAR OF GOD, AND THAT WE OUGHT TO\n\nAVOID VENIAL SINS.",
+  "replace": "into these hidden temptations.\n\nCHAPTER XLI.\n\nTREATS OF THE FEAR OF GOD, AND THAT WE OUGHT TO AVOID VENIAL SINS.",
+  "why": "p. 251: chapter heading 'CHAPTER XLI.' missing (restored); the chapter title was run into the last paragraph of p. 250 and split over two paragraphs."
+ },
+ {
+  "passage": "0267",
+  "find": "i. HAVE I enlarged",
+  "replace": "1. Have I enlarged",
+  "why": "p. 251: OCR 'i.' for '1.'; chapter's first word in capitals to normal case."
+ },
+ {
+  "passage": "0268",
+  "continues": true,
+  "why": "p. 252: its first paragraph runs on from 0267's paragraph 2 (no indent in print; 'I have learnt / what it is')."
+ },
+ {
+  "passage": "0268",
+  "find": "1 Valladolid edition, ch. xliii.; Escorial, ch. lxxi. what it is",
+  "replace": "what it is",
+  "why": "p. 251: footnote 1 of p. 251 leaked into the text before p. 252's first words; removed."
+ },
+ {
+  "passage": "0268",
+  "find": "be our defence.\n\nofPerf. ch. xvi. 4, 6. Concep. ch. v. 3.",
+  "replace": "be our defence.",
+  "why": "p. 252: footnote 2 of p. 252 leaked into the text; removed."
+ },
+ {
+  "passage": "0269",
+  "find": "in fad:, they will",
+  "replace": "in fact, they will",
+  "why": "p. 253: OCR 'fad:,' for 'fact,' (ct ligature)."
+ },
+ {
+  "passage": "0269",
+  "find": "not to negled: it until",
+  "replace": "not to neglect it until",
+  "why": "p. 253: OCR 'negled:' for 'neglect' (ct ligature)."
+ },
+ {
+  "passage": "0269",
+  "find": "with full con sent and",
+  "replace": "with full consent and",
+  "why": "p. 253: line-end hyphen 'con-sent' left as a space."
+ },
+ {
+  "passage": "0269",
+  "find": "be called * small',",
+  "replace": "be called 'small',",
+  "why": "p. 253: OCR '* ' for the opening quote."
+ },
+ {
+  "passage": "0269",
+  "find": "'Lord, although\n\n3 Life, ch. xxxi. 10.",
+  "replace": "'Lord, although",
+  "why": "p. 253: footnote 3 of p. 253 leaked into the text; removed."
+ },
+ {
+  "passage": "0270",
+  "continues": true,
+  "why": "p. 254: its first paragraph runs on from 0269's paragraph 3 (no indent in print; 'Lord, although / this displeases Thee')."
+ },
+ {
+  "passage": "0270",
+  "find": "4 Concep. ch. ii. 27, this displeases",
+  "replace": "this displeases",
+  "why": "p. 253: footnote 4 of p. 253 leaked into the text before p. 254's first words; removed."
+ },
+ {
+  "passage": "0272",
+  "continues": true,
+  "why": "p. 256: its first paragraph runs on from 0271's paragraph 6 (no indent in print; 'Since such a person as I / speak of')."
+ },
+ {
+  "passage": "0272",
+  "find": "6 St. Teresa's influence over the irreligious is shown by an incident which occurred when she was on her way to make the foundation of Seville. She and the nuns were in the same field with some disorderly soldiers and other men who began to quarrel violently with one another. They drew their arms and began to fight. The sisters terrified ran to their Mother as chickens take refuge beneath their parent's wings. The Saint said to the combatants: 'My brothers, remember that you are in the presence of God, Who is to be your Judge.' Struck with horror at her words, the men ceased their conflict and took to flight. (Ribera's Life of St. Teresa, bk. iv. ch. xxi.)\n\nWhen on her foundations, the holy Mother sometimes employed mule-drivers who were given to swearing and bad language, from which they always abstained out of respect for her when she was present. They often said that nothing on earth gave them so much pleasure as listening to her conversation. (Ibid. bk. ii, ch. xviii.) speak of is",
+  "replace": "speak of is",
+  "why": "p. 255: the long footnote 6 of p. 255 (two paragraphs) leaked into the text before p. 256's first words; removed."
+ },
+ {
+  "passage": "0273",
+  "find": "others imperfect: because they",
+  "replace": "others imperfect because they",
+  "why": "p. 256: stray colon; the print has no stop after 'imperfect'."
+ },
+ {
+  "passage": "0273",
+  "find": "what sub-jects it is",
+  "replace": "what subjects it is",
+  "why": "p. 256: line-end hyphen 'sub-jects' kept."
+ },
+ {
+  "passage": "0273",
+  "find": "our right to\n\n, CORDIALITY\n\nCHAP «o lest we should offend speak, we dare not do soj£ w ^ LA, or we speak weU of what^t ^^\n\n8- As for!S, IT, ^ behave in such a way with try to be genial \"*<»**£ th may take\n\n' M nd to e ve those you have to deal.w wish to\n\nnversauon pleasure in your conversa rf ^ irmtate your life \"*\"££ v rtue.8 This is an frightened and deter ed^om important matter or jmn- • t ^ ^ ^ ^ are; the more cordial they o g becalise sisters. Although you may be ^ ^^ their conversation is no^wnay ^ yQu wU never keep aloof from the, Wg ^ w try\n\nthem and win ^ ^ and\n\nspecially when they %OUT;Stteor Use, sisters, that God ^ > no-are for9;uchytrining matters as you u pge > ^ let these things alarm ^ you rw it> Reep a courage, or you ^^SeLt to offend God pure ^tenuon and a fim^so ^^ for.nstead L I said, but do not tramm y ft & num. of advancing msanftity you wo ^^ her of imperfeftions which th ^ about in other way, and y^ yQu ^ ^ others as you might hav^ jne. ^ ^^ rft|- •^tt^s^^W",
+  "replace": "our right to speak, we dare not do so lest we should offend God, or we speak well of what we ought to hate.7\n\n8. As far as you can without offending God, try to be genial and to behave in such a way with those you have to deal with that they may take pleasure in your conversation and may wish to imitate your life and manners, instead of being frightened and deterred from virtue.8 This is an important matter for nuns: the more holy they are, the more cordial they ought to be with their sisters. Although you may be pained because their conversation is not what you could wish, still, never keep aloof from them, for thus you will help them and win their love. We ought to try our best to be sociable and to humour and please those with whom we talk, especially when they are our sisters.\n\n9. Try to realise, sisters, that God does not care for such trifling matters as you suppose, and do not let these things alarm your soul and damp your courage, or you will lose greatly by it. Keep a pure intention and a firm resolve not to offend God, as I said, but do not trammel your soul, for instead of advancing in sanctity you would contract a number of imperfections which the devil would bring about in other ways, and you would not help others as you might have done. You see that",
+  "why": "p. 257: the whole page was OCR garbage (the page is printed askew); replaced with the page's text read line by line from the image: the end of paragraph 7, paragraphs 8 and 9 (to 'You see that', which runs on to p. 258). Running head removed; note calls 7 and 8 kept where printed."
+ },
+ {
+  "passage": "0274",
+  "continues": true,
+  "why": "p. 258: its first paragraph runs on from 0273's paragraph 9 (no indent in print; 'You see that / with these two things')."
+ },
+ {
+  "passage": "0274",
+  "find": "f«^, vol. vi. 37°' n'^' 17 with these two things",
+  "replace": "with these two things",
+  "why": "p. 257: the tail of footnote 8 ('Fuente, vol. vi. 370, n. 4)') and the signature '17' of p. 257 leaked as garbage before p. 258's first words; removed."
+ },
+ {
+  "passage": "0274",
+  "find": "cannot be abso lutely sure",
+  "replace": "cannot be absolutely sure",
+  "why": "p. 258: line-end hyphen 'abso-lutely' left as a space."
+ },
+ {
+  "passage": "0274",
+  "find": "to ask for ourselves, 'Bur DELIVER us FROM EVIL. AMEN/\n\nCHAPTER XLII.'\n\nTREATS OF THE FINAL WORDS OF THE PATER NOSTERI\n\nCBUT DELIVER US FROM EVIL. AMEN.' ate, these words",
+  "replace": "to ask for ourselves, 'But deliver us from evil. Amen.'\n\nCHAPTER XLII.\n\nTREATS OF THE FINAL WORDS OF THE PATER NOSTER: 'BUT DELIVER US FROM EVIL. AMEN.'\n\n'BUT DELIVER US FROM EVIL. AMEN.'\n\n1. I think the good Jesus might well have made this prayer for Himself, for we see, by His speech to His Apostles, how weary He was of this life. 'With desire have I desired to eat this Pasch with you.'2 As this was to be the last supper He ever ate, these words",
+  "why": "p. 258: OCR garble in the small-capital quotation ('Bur', 'AMEN/'); stray quote (garbled note call) after 'CHAPTER XLII.'; chapter title split and garbled ('NOSTERI', 'CBUT'), joined as one paragraph; the display line 'BUT DELIVER US FROM EVIL. AMEN.' restored as its own paragraph (as for ch. XXXVIII); the first five lines of paragraph 1 (from 'I think the good Jesus' to 'He ever') were lost and are restored from the page image; chapter's first word written in normal case. The editors' outline is missing and left so."
+ },
+ {
+  "passage": "0274",
+  "find": "in peace in His king dom,",
+  "replace": "in peace in His kingdom,",
+  "why": "p. 259: line-end hyphen 'king-dom' left as a space."
+ },
+ {
+  "passage": "0275",
+  "find": "of the saints— they 'can do",
+  "replace": "of the saints — they 'can do",
+  "why": "p. 260: dash at line end; spaced like the text's other em dashes."
+ },
+ {
+  "passage": "0276",
+  "find": "living any longer— besides,",
+  "replace": "living any longer — besides,",
+  "why": "p. 261: dash at line end; spaced like the text's other em dashes."
+ },
+ {
+  "passage": "0277",
+  "continues": true,
+  "why": "p. 262: its first paragraph runs on from 0276's paragraph 4 (no indent in print; 'this supreme / good')."
+ },
+ {
+  "passage": "0277",
+  "find": "7 Castle, M. vi. ch. xi. 9; M. vii. ch. iii. 14. Excl. vi.; xii. 2; xiv. Poems I. and II. on the words ' I die because I do not die/ good, but",
+  "replace": "good, but",
+  "why": "p. 261: footnote 7 of p. 261 leaked into the text before p. 262's first words; removed."
+ },
+ {
+  "passage": "0277",
+  "find": "the Sun of righteous ness never",
+  "replace": "the Sun of righteousness never",
+  "why": "p. 262: line-end hyphen 'righteous-ness' left as a space."
+ },
+ {
+  "passage": "0277",
+  "find": "we prefer false hood;",
+  "replace": "we prefer falsehood;",
+  "why": "p. 262: line-end hyphen 'false-hood' left as a space."
+ },
+ {
+  "passage": "0277",
+  "find": "and to realise 3 Excl. xvi.",
+  "replace": "and to realise",
+  "why": "p. 262: footnote 8 of p. 262 (misread '3') leaked onto the end of the paragraph; removed."
+ },
+ {
+  "passage": "0278",
+  "continues": true,
+  "why": "p. 263: its first paragraph runs on from 0277's paragraph 6 (no indent in print; 'to consider and to realise / to Whom')."
+ },
+ {
+  "passage": "0278",
+  "find": "9 Escorial edition, ch. Ixxiii. In which the book is concluded. to Whom",
+  "replace": "to Whom",
+  "why": "p. 262: footnote 9 of p. 262 leaked into the text before p. 263's first words; removed."
+ },
+ {
+  "passage": "0279",
+  "continues": true,
+  "why": "p. 264: its first paragraph runs on from 0278's paragraph 7 (no indent in print; 'I cannot find any more / to say')."
+ },
+ {
+  "passage": "0279",
+  "find": "10 Way of P erf. ch. xix. 4. to say.",
+  "replace": "to say.",
+  "why": "p. 263: footnote 10 of p. 263 leaked into the text before p. 264's first words; removed."
+ },
+ {
+  "passage": "0279",
+  "find": "if they under stood it,",
+  "replace": "if they understood it,",
+  "why": "p. 264: line-end hyphen 'under-stood' left as a space."
+ },
+ {
+  "passage": "0280",
+  "find": "wish me to con tinue,",
+  "replace": "wish me to continue,",
+  "why": "p. 264: line-end hyphen 'con-tinue' left as a space."
+ },
+ {
+  "passage": "0280",
+  "find": "the way I have de scribed",
+  "replace": "the way I have described",
+  "why": "p. 264: line-end hyphen 'de-scribed' left as a space."
+ },
+ {
+  "passage": "0280",
+  "find": "Father Dominic Banez,",
+  "replace": "Father Dominic Bañez,",
+  "why": "p. 264: the print has 'Bañez' with a tilde."
+ }
+]

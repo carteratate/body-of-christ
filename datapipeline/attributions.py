@@ -452,6 +452,47 @@ WORKS[("church-fathers/dionysius-works/i.iv", "i.iv.xi")] = {
                         "other letters belong to.",
     "basis": f"Catholic Encyclopedia (1909), Dionysius the Pseudo-Areopagite; {R1_DIONYSIUS}"}
 
+# ---------------------------------------------------------- 5.6a: Athanasius, NPNF2-04
+
+# NPNF2-04 (5.6a, part 2): Athanasius is a Doctor. Quasten (Patrología II, BAC 1978,
+# pp. 25-70) doubts the Fourth Discourse against the Arians ("no cabe considerar a
+# Atanasio como autor", p. 31), lists the Statement of Faith among the spurious works
+# (p. 34), and reports Hefele's doubt of the two letters from Sardica, which Schwartz and
+# others hold genuine (p. 69). The Historia Acephala is a fourth-century Alexandrian
+# chronicle and the Index the Syriac collection's introduction to the Festal Letters (p.
+# 25). The documents by others the works quote are credited to their writers in the build
+# (`ingest.npnf204.DOCUMENTS`).
+R1_ATHANASIUS = f"{R1}, 5.6a addendum (Athanasius, NPNF2-04)"
+for _div in ("vi.ii", "xi.ii", "xii.ii", "xiii.ii", "xiv.ii", "xv.ii", "xvi.ii", "xvii.ii",
+             "xviii.ii", "xix.ii", "xx.ii", "xxi.ii", "xxii.ii", "xxiii.ii", "xxiv.ii",
+             "xxv.iii.iii", "xxv.iii.iv"):
+    DOCUMENTS[f"church-fathers/npnf204/{_div}"] = {"certainty": "genuine",
+                                                   "basis": R1_ATHANASIUS}
+DOCUMENTS["church-fathers/npnf204/x.ii"] = {
+    "credited_as": "Pseudo-Athanasius", "certainty": "pseudonymous",
+    "attribution_note": "Not by Athanasius. Schwartz proposed Eustathius of Antioch; "
+                        "Scheidweiler, Marcellus of Ancyra.",
+    "basis": f"Quasten, Patrología II, p. 34; {R1_ATHANASIUS}"}
+for _div, _what in (("xxv.ii.ii", "A fourth-century chronicle of Alexandria, partly "
+                                  "preserved in a Latin translation."),
+                    ("xxv.iii.ii", "The introduction to the Syriac collection of the Festal "
+                                   "Letters, giving the date and events of each year.")):
+    DOCUMENTS[f"church-fathers/npnf204/{_div}"] = {
+        "credited_as": "Anonymous", "certainty": "anonymous", "attribution_note": _what,
+        "basis": f"Quasten, Patrología II, p. 25; {R1_ATHANASIUS}"}
+WORKS[("church-fathers/npnf204/xxi.ii", "xxi.ii.vi.i")] = {
+    "author": "Pseudo-Athanasius", "certainty": "pseudonymous",
+    "attribution_note": "Not by Athanasius: unlike the first three in content, style and "
+                        "aim, it is written against Marcellus of Ancyra's followers; its "
+                        "author is unknown.",
+    "basis": f"Quasten, Patrología II, pp. 31-32; {R1_ATHANASIUS}"}
+WORKS.update({("church-fathers/npnf204/xxv.iii.iv", _div): {
+    "author": "Athanasius", "certainty": "disputed",
+    "attribution_note": "Known only in Latin; Hefele doubts it, Schwartz and others hold "
+                        "it genuine.",
+    "basis": f"Quasten, Patrología II, p. 69; {R1_ATHANASIUS}"}
+    for _div in ("xxv.iii.iv.i", "xxv.iii.iv.ii")})
+
 # The Creed of Nicaea Letter 125 quotes in Greek is cut under rule E
 # (`ingest.church_fathers.NOT_ENGLISH`).
 _CREED_NOTE = ("The Creed of Nicaea, which this letter quotes in full, is omitted: the "
@@ -497,6 +538,10 @@ PASSAGE_NOTES: dict[tuple[str, str], str] = {
     ("church-fathers/npnf213/ii", "ii.vii.xxx/from-p45"):
         "The request for Saint Sixtus's relics and its grant, in this passage, may be a "
         "later addition: Bede's copy and the Lucca manuscript lack them.",
+    # De Decretis 27: Origen's two passages are cut under rule A (Carter, 3 Dec 2026).
+    ("church-fathers/npnf204/xiv.ii", "xiv.ii.vi/part-p26"):
+        "Athanasius here quotes two passages of Origen, left out because the Church "
+        "condemned Origen by name.",
 }
 
 # Fields the registry's `attribution` object takes from DOCUMENTS; the rest are facts.
