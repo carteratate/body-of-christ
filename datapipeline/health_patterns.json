@@ -127,7 +127,8 @@
   "max_chars": 90,
   "final_punctuation": "[.!?:;,\"”’)\\]…]$",
   "signature": "^(?:LEO|PIUS|BENEDICT|BENEDICTUS|GREGORY|CLEMENT|JOHN|PAUL|FRANCIS|IOANNES|PAULUS)(?: [A-Z]+)*(?: PP\\.)? [IVXL]+\\.?(?: POPE)?$",
-  "salutation": "(?:Greetings?|Blessing|Benediction)[.!:]?$"
+  "salutation": "(?:Greetings?|Blessing|Benediction)[.!:]?$",
+  "preamble_address": "^TO (?:OUR|MY|THE|ALL)\\b"
  },
  "R10_site_boilerplate": {
   "_comment": "Block rule. A website's own text inside a passage (C-05, Opus A-005, Opus-2 B-008), matched case-insensitively.",

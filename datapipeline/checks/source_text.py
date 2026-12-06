@@ -618,13 +618,15 @@ _MASTHEAD = re.compile(r"^\s*(?:ENCYCLICAL|APOSTOLIC|LETTER)\b")
 _MASTHEAD_WORD = re.compile(r"\b(?:ENCYCLICAL|APOSTOLIC|LETTER)\b")
 
 
-def _is_shouting(text: str) -> bool:
-    """A short all-capitals block: a heading set as a paragraph; or a masthead."""
+def _is_shouting(text: str, papal: bool = False) -> bool:
+    """A short all-capitals block: a heading set as a paragraph; on a papal page, a
+    masthead too, though not a sentence set in capitals."""
     letters = [c for c in text if c.isalpha()]
-    if not _MASTHEAD_WORD.search(text) and len(text.strip()) > 60 \
+    if papal and not _MASTHEAD_WORD.search(text) and len(text.strip()) > 60 \
             and re.search(r"[.!?][\"”’]*\s*$", text):
         return False        # a sentence set in capitals is text (Laetamur Magnopere)
-    return ((len(text) < 200 or _MASTHEAD.match(text) is not None) and len(letters) >= 4
+    masthead = papal and _MASTHEAD.match(text) is not None
+    return ((len(text) < 200 or masthead) and len(letters) >= 4
             and sum(c.isupper() for c in letters) / len(letters) >= 0.8)
 
 
@@ -874,7 +876,7 @@ def html_units(path: str, source_file: str | None = None,
             region = "apparatus"
         elif block.all_link:
             region = "toc"
-        elif block.tag in _HTML_HEADINGS or (not number and _is_shouting(text)):
+        elif block.tag in _HTML_HEADINGS or (not number and _is_shouting(text, papal)):
             region = "heading"
         else:
             region = "body"

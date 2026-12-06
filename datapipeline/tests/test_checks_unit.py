@@ -276,6 +276,16 @@ def test_numbered_paragraphs_gap_duplicate_and_out_of_range():
     assert result.out_of_range == ["9"]
 
 
+def test_numbered_paragraphs_in_divisions_that_number_again():
+    # The letter for the Year of Consecrated Life: "I, §1" and "II, §1" are not one number twice.
+    doc = _doc([_passage("x", "D, I, §1", "d/i-1"), _passage("x", "D, I, §2", "d/i-2"),
+                _passage("x", "D, II, §1", "d/ii-1"), _passage("x", "D, II, §2", "d/ii-2"),
+                _passage("x", "D, II, §2", "d/ii-2-2")])
+    result = Q.numbered_paragraphs(doc, _units(1, 2, 1, 2))
+    assert result.duplicated == ["II, 2"]
+    assert result.missing == [] and result.out_of_range == []
+
+
 def _body(text, unit_id=None):
     return S.SourceUnit("d.html", unit_id, text, "body")
 

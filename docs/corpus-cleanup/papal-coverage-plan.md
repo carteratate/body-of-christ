@@ -630,7 +630,7 @@ encyclicals to one country's bishops (Leo XIII wrote 78 that the corpus lacks), 
 anniversary letters, and Francis's and Leo XIV's apostolic letters on saints and councils.
 
 **Built: the first PR, Leo XIII to Pius XI (5 December 2026; build only, not published)** on
-`feat/papal-sweep-2`, after the closing texts' PR. 96 documents, 1,710 passages, registered by
+`feat/papal-sweep-2`, after the closing texts' PR. 96 documents, 1,715 passages, registered by
 `scripts/papal_coverage_registry.py` (`PHASE_2_ENCYCLICALS`, `PHASE_2_EXHORTATIONS`) as item
 `papal-coverage-2`, each from vatican.va's English on the LEV basis:
 
@@ -645,7 +645,8 @@ anniversary letters, and Francis's and Leo XIV's apostolic letters on saints and
   count so no anchor moves; Latin signatures ("BENEDICTUS PP. XV") close the text; *Sacra
   Propediem*'s §2, printed "1.", and *Ad Extremas*' §10, whose number and opening words the page
   lost, are numbered as the run leaves them; *Maximam Gravissimamque*'s address, misprinted "T o",
-  is its preamble; *Allorché*'s page note ("*AAS 7 (1915) …") is not text. Slugs fold accents.
+  is its preamble; *Allorché*'s page note ("*AAS 7 (1915) …") is not text, and its address in
+  capitals ("TO THE PEOPLES NOW AT WAR AND TO THEIR RULERS") is its preamble, taking no number. Slugs fold accents.
 - Published documents corrected with them: *Ubicumque et Semper* regains its closing signature
   ("BENEDICTUS PP. XVI"); and the address an older capitals masthead carries ("ENCYCLICAL OF POPE
   PIUS XI ON … TO OUR VENERABLE BRETHREN, THE PATRIARCHS, …") is the preamble, as printed, in 7
@@ -661,7 +662,7 @@ anniversary letters, and Francis's and Leo XIV's apostolic letters on saints and
   5 December 2026; Decision log "Quotations in the second papal sweep").
 
 **Built: the second PR, Pius XII to Leo XIV (5 December 2026; build only, not published)** on
-`feat/papal-sweep-3`, after the first. 72 documents, 2,131 passages, registered as item
+`feat/papal-sweep-3`, after the first. 72 documents, 2,231 passages, registered as item
 `papal-coverage-2b` (`PHASE_2B_*` in `scripts/papal_coverage_registry.py`), from vatican.va's
 English on the LEV basis:
 
@@ -683,7 +684,14 @@ English on the LEV basis:
   ordinary case, are no text; an address in capitals under an unnumbered page's masthead is its
   preamble, taking no number (the letter on Duns Scotus, and phase 2's *Allorché fummo chiamati*,
   which regains its address with it); an address too short to stand alone opens §1 (*Dilecti
-  Amici*'s "Dear Friends,"). No published document changes.
+  Amici*'s "Dear Friends,"); a bull's address in capitals under its intitulation, and "My dear
+  brothers in the Episcopate,", are preambles (*Spes Non Confundit*, *A Concilio
+  Constantinopolitano I*); "Rome, Saint John Lateran, …" dates, with the pope's name under it
+  (*Totum Amoris Est*, *Sublimitas et Miseria Hominis*); a spaced caller "( 6 )" and the site's
+  credits under the signature are no text (*Aeterna Dei Sapientia*). *The Ideal Film* (two
+  addresses, its topics numbered "1. -" inside each) is read as a page that numbers no
+  paragraph, each address its chapter; the letter for the Year of Consecrated Life, whose three
+  divisions each number from 1, cites "I, §1" to "III, §5". No published document changes.
 - *Sacerdotii Nostri Primordia* prints no "26.": its §26 runs on inside §25 after "(26)", read as a
   caller, so the build numbers §25 then §27, as the page does.
 - Rule E flags ten runs in six documents, all titles and quotations, kept as printed (Carter,
