@@ -1802,4 +1802,12 @@ def test_hopkins_is_his_preface_and_the_poems_from_1876():
     # Verse keeps its lines.
     windhover = next(p for p in doc.passages if p.chapter_label.endswith("The Windhover"))
     assert "I CAUGHT this morning morning's minion, king-\ndom of daylight's" in windhover.content
+    # Bridges's line numbers in the margin leave the lines; a year in a line stays.
+    for gone in ("two years gone, 5", "he has flung 35", "And nursing element; 10"):
+        assert gone not in text, gone
+    assert "morning of\nDec. 7th. 1875" in text
+    # A speech of St. Winefred's Well is no heading.
+    marked = [p.content[m["at"]:m["end"]] for p in doc.passages
+              for m in p.metadata.get("headings") or []]
+    assert not [h for h in marked if h.startswith(("T. ", "W. "))]
 

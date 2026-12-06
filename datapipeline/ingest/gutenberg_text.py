@@ -45,6 +45,10 @@ def book_text(raw: str) -> str:
 
 # A line's number in the right margin ("… my brow,                10"), after its text.
 LINE_NUMBER = re.compile(r"(?<=\S)\s{2,}\d+$")
+# In a book read as verse after a heading, a line's number in the margin, set off by one
+# space or more ("But Harry--in his hands he has flung 35"); a year ends no such line
+# ("drowned between midnight and morning of Dec. 7th. 1875").
+MARGIN_NUMBER = re.compile(r"(?<=[^\d\s])\s+\d{1,3}$")
 VERSE_INDENT = "    "
 _HYPHEN_END = re.compile(r"[^\W\d_]-$")
 
@@ -79,7 +83,7 @@ def paragraphs(text: str, verse: bool | str = False) -> list[tuple[str, bool]]:
             if from_here and len(lines) > 1 and joined.count("_") % 2 == 0 \
                     and not ALL_ITALIC.match(joined):
                 # A row of dots marking a gap in a fragment is no line of the poem.
-                para = "\n".join(line.strip() for line in lines
+                para = "\n".join(MARGIN_NUMBER.sub("", line.strip()) for line in lines
                                   if not re.fullmatch(r"[.\s]+", line))
                 out.append((ITALIC.sub(r"\1", para), False))
                 continue
@@ -190,7 +194,8 @@ def match_notes(texts: list[str], notes: list[tuple[str, str, int]], style: Note
     return out
 
 
-def read_root(path: str, style: NoteStyle | str | None, verse: bool = False) -> Element:
+def read_root(path: str, style: NoteStyle | str | None, verse: bool | str = False
+              ) -> Element:
     with open(path, encoding="utf-8", newline="") as f:
         raw = f.read().replace("\r\n", "\n")
     if isinstance(style, str):

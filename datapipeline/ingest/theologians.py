@@ -2182,7 +2182,8 @@ def _hopkins_chapters(root):
         if state.pop("title", False):
             unit.label += ". " + text
             return "title"
-        if state["book"] and unit is not None and unit.body == 0 and prose:
+        if state["book"] and unit is not None and unit.body == 0 and prose \
+                and not re.match(r"[A-Z]\. ", text):   # a speech of the play ("T. WHAT is it")
             return "subheading"                 # a subtitle, a part's or an act's line
         if state["book"] and (_caps(text) or text.startswith("Act II.")) and prose:
             return "subheading"                 # "PART THE SECOND", "THE GOLDEN ECHO"
