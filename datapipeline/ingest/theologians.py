@@ -981,10 +981,10 @@ TEXT_APPARATUS = {
     # index after the last chapter (its footnotes are read as notes).
     "pg27435.txt": ((None, "PREFACE TO THE ELEVENTH EDITION."), ("INDEX.", None)),
     # Rickaby's Moral Philosophy: the title page and the censors' before his preface of
-    # 1905; the contents, the Addenda et Corrigenda (corrections by page) and the
-    # repeated title before Part I; and the index.
-    "pg8103.txt": ((None, "PREFACE (1905)."), ("CONTENTS.", "PART I. ETHICS."),
-                   ("INDEX", None)),
+    # 1905; the contents; the repeated title before Part I; and the index. His Addenda et
+    # Corrigenda of 1918 (additions and corrections by page) stay, a chapter of their own.
+    "pg8103.txt": ((None, "PREFACE (1905)."), ("CONTENTS.", "ADDENDA ET CORRIGENDA"),
+                   ("MORAL PHILOSOPHY.", "PART I. ETHICS."), ("INDEX", None)),
     "pg21859.txt": ((None, "PREFATORY NOTICE."),
                     ("THE TURKS.", ("I.", "THE MOTHER COUNTRY OF THE TURKS.")),
                     ("CHRONOLOGICAL TABLES.", None)),
@@ -1713,17 +1713,23 @@ def _gibbons_chapters(root):
 # caller, which the transcription leaves out, is put back after the lines of Aeschylus it
 # glosses, and notes 12 and 13, printed on adjacent lines, are parted
 # (`ThmlWork.book_fixes`). Part III's one sentence of its own leads its first chapter, and
-# its appendix, after the last chapter, is a chapter of its own. The diagram in Part III,
-# Chapter I, drawn in characters, is left out.
+# its appendix, after the last chapter, is a chapter of its own (its "NOTE ON ROUSSEAU."
+# level 2). The diagram in Part III, Chapter II, drawn in characters, is left out, and the
+# formula under it is set as a line of text. The Addenda et Corrigenda of the 1918
+# edition, printed before Part I, are a chapter of their own.
 _RICKABY_PREFACES = {"PREFACE (1905).": "Preface (1905)",
                      "PREFACE TO THE FOURTH EDITION (1918)":
                          "Preface to the Fourth Edition (1918)"}
 _RICKABY_PART = re.compile(r"^PART (I|II|III)\. (.+)\.$")
 _RICKABY_CHAPTER = re.compile(r"^CHAPTER ([IVX]+)\.$")
-# The diagram in Part III, Chapter I (an agent drawn along a line of means towards an end,
+# The diagram in Part III, Chapter II (an agent drawn along a line of means towards an end,
 # an untoward circumstance pressing on it), drawn in characters: it cannot be set as text,
 # and the paragraphs under it name each of its letters. Left out.
 RICKABY_DIAGRAM = ('[Illustration:\n\n   C\n (   )\n   U\n   |\n   |\n   A-----------------------------------E(   )V\n]\n', "")
+# The formula under the diagram, which the transcription sets as an illustration (and
+# the reader would drop as one): "EV varies UC . AE over AU", set as a line of text.
+RICKABY_FORMULA = ("[Illustration:\n              UC . AE\n  EV *varies* -------\n                AU\n]\n",
+                   "EV varies (UC . AE) / AU.\n")
 # Notes 12 and 13, printed on adjacent lines, are two notes.
 RICKABY_NOTES_12_13 = ("[Footnote 12: Hannibal, B.C. 409, therefore not the victor of Cannae.]\n"
                        "[Footnote 13: Italics mine.]\n",
@@ -1759,6 +1765,10 @@ def _rickaby_chapters(root):
             return "subheading"
         if text == "APPENDIX":                    # to Part III, after its last chapter
             return _Unit(state["book"], "Appendix")
+        if text == "ADDENDA ET CORRIGENDA":
+            return _Unit(None, "Addenda et Corrigenda")
+        if text == "NOTE ON ROUSSEAU.":           # closing the Appendix
+            return "subheading"
         return "text"
 
     return _text_chapters(_cut(paras, classify, "pg8103.txt", loose=False))
@@ -3198,7 +3208,8 @@ WORKS: tuple[ThmlWork, ...] = (
              note_style=gutenberg_text.NoteStyle(
                  caller=re.compile(r"\[Footnote (\d+)\]"),
                  note=re.compile(r"^\[Footnote (\d+): (.*?)\]$", re.S), inline=True),
-             book_fixes=(RICKABY_NOTES_12_13, RICKABY_NOTE_16, RICKABY_DIAGRAM)),
+             book_fixes=(RICKABY_NOTES_12_13, RICKABY_NOTE_16, RICKABY_DIAGRAM,
+                         RICKABY_FORMULA)),
     ThmlWork(file="pg48927.txt", url="https://www.gutenberg.org/cache/epub/48927/pg48927.txt",
              title="The Dream of Gerontius", author="John Henry Newman", year=1865,
              translation=None, chapters=_gerontius_chapters, genre="poem",

@@ -1575,8 +1575,8 @@
    "pct": 100.0
   },
   "medieval/../theologians/pg8103.txt": {
-   "body_chars": 566733,
-   "covered_chars": 566733,
+   "body_chars": 570163,
+   "covered_chars": 570163,
    "pct": 100.0
   },
   "medieval/../theologians/suso-susolife.xml": {
@@ -5336,8 +5336,8 @@
   "eaff0614-6667-5bf8-86a5-0c188f2781a6": {
    "collection": "medieval",
    "source_file": "../theologians/pg8103.txt",
-   "body_chars": 566733,
-   "covered_chars": 566733,
+   "body_chars": 570163,
+   "covered_chars": 570163,
    "pct": 100.0
   },
   "eb0ba68e-00c7-5966-ae4d-60de5ea8acf6": {
