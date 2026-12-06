@@ -1,6 +1,5 @@
 {
  "affari-vos": {
-  "outstep": "out step",
   "receivethe": "receive the"
  },
  "augustissimae-virginis-mariae": {
@@ -20,9 +19,6 @@
  "auspicato-concessum": {
   "bewept": "be wept",
   "heavensent": "heaven sent"
- },
- "caritate-christi-compulsi": {
-  "taketh": "take th"
  },
  "caritatis-studium": {
   "ApostolicSee": "Apostolic See",
@@ -276,7 +272,6 @@
   "acourageous": "a courageous",
   "andlive": "and live",
   "gracewill": "grace will",
-  "intrusting": "in trusting",
   "meanwhilewith": "meanwhile with",
   "ofSeptember": "of September",
   "ofexemplary": "of exemplary",
@@ -523,10 +518,6 @@
   "tothe": "to the",
   "yougifts": "you gifts"
  },
- "exeunte-iam-anno": {
-  "raisest": "raise st",
-  "seest": "see st"
- },
  "fidentem-piumque-animum": {
   "Andconcerning": "And concerning",
   "ChristJesus": "Christ Jesus",
@@ -540,7 +531,7 @@
   "aclaim": "a claim",
   "alternatelyrecite": "alternately recite",
   "andrecommend": "and recommend",
-  "aremark": "are mark",
+  "aremark": "a remark",
   "becalled": "be called",
   "befull": "be full",
   "bothdelightful": "both delightful",
@@ -632,8 +623,7 @@
   "whichgive": "which give"
  },
  "iniquis-afflictisque": {
-  "fellowcitizens": "fellow citizens",
-  "longsuffering": "long suffering"
+  "fellowcitizens": "fellow citizens"
  },
  "insignes": {
   "andin": "and in",
@@ -643,9 +633,7 @@
   "tothe": "to the"
  },
  "iucunda-sane": {
-  "heartnay": "heart nay",
-  "humbleth": "humble th",
-  "longsuffering": "long suffering"
+  "heartnay": "heart nay"
  },
  "laetitiae-sanctae": {
   "OurLord": "Our Lord",
@@ -655,9 +643,6 @@
  },
  "licet-multa": {
   "andto": "and to"
- },
- "mens-nostra": {
-  "mayst": "may st"
  },
  "mirae-caritatis": {
   "Butneither": "But neither",
@@ -936,17 +921,10 @@
   "OurPontificate": "Our Pontificate",
   "Ourapostolic": "Our apostolic"
  },
- "rite-expiatis": {
-  "nonCatholics": "non Catholics"
- },
- "singulari-quadam": {
-  "nonCatholics": "non Catholics"
- },
  "spectata-fides": {
   "Christianwisdom": "Christian wisdom",
   "OurPredecessor": "Our Predecessor",
   "andhopefulness": "and hopefulness",
-  "intrusting": "in trusting",
   "manyof": "many of",
   "notin": "not in",
   "sakeboth": "sake both",
@@ -1099,7 +1077,6 @@
   "aFrench": "a French",
   "amisfortune": "a misfortune",
   "farfrom": "far from",
-  "gainable": "gain able",
   "graciouslyhearkening": "graciously hearkening",
   "heavenlygraces": "heavenly graces",
   "intercessionof": "intercession of",
@@ -1112,12 +1089,6 @@
   "theutterance": "the utterance",
   "whichnature": "which nature",
   "yourzeal": "your zeal"
- },
- "tametsi-futura-prospicientibus": {
-  "preserveth": "preserve th"
- },
- "une-fois-encore": {
-  "petits": "pet its"
  },
  "urbanitatis-veteris": {
   "Asfor": "As for",
