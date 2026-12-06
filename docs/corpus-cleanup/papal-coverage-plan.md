@@ -686,8 +686,8 @@ English on the LEV basis:
   Amici*'s "Dear Friends,"). No published document changes.
 - *Sacerdotii Nostri Primordia* prints no "26.": its §26 runs on inside §25 after "(26)", read as a
   caller, so the build numbers §25 then §27, as the page does.
-- Rule E flags ten runs in six documents, all titles and quotations; they wait for Carter
-  (NEEDS-CARTER, papal coverage plan, phase 2b).
+- Rule E flags ten runs in six documents, all titles and quotations, kept as printed (Carter,
+  5 December 2026; Decision log "Quotations in the third papal sweep").
 
 ### Phase 3: legislation in Church law
 
