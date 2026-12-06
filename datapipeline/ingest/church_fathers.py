@@ -589,11 +589,19 @@ def _source_key(filename, work=None) -> str:
     return f"church-fathers/{filename}" + (f"#{work.get('id')}" if work is not None else "")
 
 
+# Volumes whose notes print Scripture in their own forms, by (file, work div prefix): the
+# edition `scripture_notes.scripture_reference` reads them as.
+_REFERENCE_FORMS = {("npnf206.xml", ""): "fremantle"}
+
+
 def _make_doc(filename, author, title, chapters, work=None, editor=None, works=None):
     """`work` is the div holding the work when the file holds several."""
+    div = work.get("id") if work is not None else ""
+    forms = next((f for (name, prefix), f in _REFERENCE_FORMS.items()
+                  if name == filename and (div or "").startswith(prefix)), False)
     return make_doc(collection="church-fathers", filename=filename, author=author,
                     title=title, chapters=chapters, source_key=_source_key(filename, work),
-                    editor=editor, works=works)
+                    editor=editor, works=works, vulgate_references=forms)
 
 
 def _work_title(div) -> str:

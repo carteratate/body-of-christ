@@ -1500,3 +1500,11 @@ def test_npnf206_references_are_unique(jerome):
     for d in jerome.values():
         refs = [p.reference for p in d.passages]
         assert len(refs) == len(set(refs)), d.title
+
+
+def test_npnf206_scripture_notes_in_fremantles_forms_are_footnotes(jerome):
+    refs = [f["text"] for d in jerome.values() for p in d.passages
+            for f in ((p.metadata or {}).get("footnotes") or [])]
+    assert any(r.startswith("Joh. ") for r in refs)              # Fremantle's "Joh."
+    assert any(r.startswith("Nu. ") for r in refs)
+    assert not any(r.startswith(("Pers.", "Juv.")) for r in refs)  # Persius, Juvenal
