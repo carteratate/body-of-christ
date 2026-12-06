@@ -1138,6 +1138,9 @@ def signed_notes(dated: str, signed: str, text: str) -> bool:
 
 
 _SLUG_WORDS = re.compile(r"[^a-z0-9]+")
+# The title of an instrument issued with a law, which names a later series of articles
+# ("NORMS OF APPLICATION", Veritatis Gaudium), over the nearest heading ("GENERAL NORMS").
+_INSTRUMENT = re.compile(r"^(?:NORMS OF|(?:PROCEDURAL )?RULES\b|REGULATIONS\b|STATUTES\b)")
 # A dicastery's dating line under the norms it issued ("Rome, from the offices of the
 # Congregation for Catholic Education, December 27, 2017, …").
 _LAW_DATING = re.compile(r"^(?:Rome|Vatican City|Vatican),\s")
@@ -1197,8 +1200,10 @@ def _article_tokens(items: list[_Item], roman: bool = False) -> list[Token]:
             toks.append(Token("section", None, text, [item.segment]))
         elif head:
             if head[1] <= highest.get(head[0], 0):  # a new series: named for the heading
-                opening = next((t for t in reversed(toks) if t.kind == "section"   # it opens
-                                and is_shouting(t.text)), None)                    # under
+                headed = [t for t in reversed(toks) if t.kind == "section"      # it opens
+                          and is_shouting(t.text)]                              # under
+                opening = next((t for t in headed if _INSTRUMENT.match(t.text)),
+                               headed[0] if headed else None)
                 series = _chapter_label(opening.text) if opening else None
                 highest = {}
             highest[head[0]] = head[1]
