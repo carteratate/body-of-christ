@@ -86,6 +86,23 @@ def test_the_commentary_builds_from_both_volumes():
     assert all(len(p.content) <= cs.MAX_CHARS + 600 for p in doc.passages)
 
 
+@pytest.mark.skipif(not (TEXTS_DIR / "lof-cyril-john-2.json").exists(),
+                    reason="frozen OCR texts not present")
+def test_the_check_page_sees_a_passage_as_the_build_sets_it():
+    from ocr.fixes import read_text
+    data = read_text("lof-cyril-john-1")
+    view = cs.reader_view(data, "0266")
+    roles = [role for _, role in view]
+    assert roles.count("epigraph") == 1 and set(roles) == {"text", "epigraph"}
+    [verse] = [text for text, role in view if role == "epigraph"]
+    assert verse.startswith("Sir, Thou hast nothing to draw with") and "“" not in verse
+    assert any("“" in text for text, role in view if role == "text")
+    # Every passage the check can draw shows something; the titles the build leaves out
+    # show as left out.
+    assert all(cs.reader_view(data, p["id"]) for p in data["passages"])
+    assert "dropped" in {role for _, role in cs.reader_view(data, "0006")}
+
+
 def _spans(text, *runs):
     out, at = [], 0
     for run in runs:

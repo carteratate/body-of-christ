@@ -747,5 +747,6 @@
   "minimum": 5,
   "maximum": 10,
   "unit": "work"
- }
+ },
+ "reader_view": "ingest.cyril_scans:reader_view"
 }
