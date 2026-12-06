@@ -137,13 +137,14 @@ class _Para:
     text: str
     volume: int
     pages: list[str]
-    italics: list[str] = field(default_factory=list)   # its runs in italics, in order
+    italics: list[tuple[int, int]] = field(default_factory=list)   # (start, end) in `text`
 
     @property
     def all_italic(self) -> bool:
         """Set wholly in italics, but for a verse's numbers: a verse Cyril sets out."""
         letters = len(re.findall(r"[^\W\d_]", self.text))
-        return bool(letters) and len(re.findall(r"[^\W\d_]", "".join(self.italics))) >= 0.9 * letters
+        italic = sum(len(re.findall(r"[^\W\d_]", self.text[s:e])) for s, e in self.italics)
+        return bool(letters) and italic >= 0.9 * letters
 
 
 @dataclass
@@ -182,40 +183,75 @@ def read_paragraphs(work: Work, texts: list[dict] | None = None) -> list[_Para]:
     out: list[_Para] = []
     for volume, data in enumerate(texts, 1):
         for p in data["passages"]:
-            runs = list(p.get("italics", []))
+            spans = [tuple(span) for span in p.get("italics", [])]
+            at = 0
             for q in p["text"].split("\n\n"):
-                if not q.strip():
-                    continue
-                # The passage's italic runs, in order, that this paragraph holds.
-                mine, at = [], 0
-                while runs and (i := q.find(runs[0], at)) >= 0:
-                    mine.append(runs.pop(0))
-                    at = i + len(mine[-1])
-                out.append(_Para(q.strip(), volume, p["pages"], mine))
+                lead = len(q) - len(q.lstrip())
+                body = q.strip()
+                start = at + lead
+                mine = [(max(s, start) - start, min(e, start + len(body)) - start)
+                        for s, e in spans if s < start + len(body) and e > start]
+                if body:
+                    out.append(_Para(body, volume, p["pages"], [m for m in mine if m[1] > m[0]]))
+                at += len(q) + 2
     return out
+
+
+def split_verse(para: _Para) -> list[_Para]:
+    """A verse Cyril sets out and his commentary after it in one paragraph (as Pearse
+    sometimes joins them): the verse, to the end of its italic run, and the commentary."""
+    if not para.italics or verse_of(para.text) is None:
+        return [para]
+    s, e = para.italics[0]
+    m = re.match(r"[\s.,;:?!”’\"')]*", para.text[e:])
+    cut = e + (m.end() if m else 0)
+    rest = para.text[cut:]
+    if s > 20 or len(re.findall(r"[^\W\d_]", rest)) < 40:
+        return [para]
+    lead = len(rest) - len(rest.lstrip())
+    shift = cut + lead
+    return [_Para(para.text[:cut].rstrip(), para.volume, para.pages, [(s, e)]),
+            _Para(rest.strip(), para.volume, para.pages,
+                  [(a - shift, b - shift) for a, b in para.italics[1:] if a >= shift])]
 
 
 # Quotation marks for Scripture the translators set in italics (Carter, 6 Dec 2026): a
 # run of two words or more, in Latin letters, not already quoted. A comma, semicolon or
 # colon the run ends with stays outside the marks.
 _TRAILING = re.compile(r"[,;:]+$")
+_QUOTES = "\"“‘'”’"
 
 
-def quoted(text: str, runs: list[str]) -> str:
+def _enclosed(text: str, s: int, e: int) -> bool:
+    """Whether the text already quotes the run: a quotation mark at its edges, or next to
+    them past any spaces and the run's closing punctuation."""
+    run = text[s:e].strip()
+    if run[:1] in _QUOTES or run[-1:] in _QUOTES:
+        return True
+    before = text[:s].rstrip()[-1:]
+    after = text[e:].lstrip(" ,;:.?!")[:1]
+    return bool(before) and before in _QUOTES or bool(after) and after in "\"”’'" and before != ""
+
+
+def quoted(text: str, spans: list[tuple[int, int]]) -> str:
     out, at = [], 0
-    for run in runs:
-        i = text.find(run, at)
-        if i < 0:
-            continue
-        before = text[i - 1:i]
-        # Not a run the text already quotes, inside or out.
-        if len(run.split()) < 2 or not re.search(r"[A-Za-z]", run) \
-                or (before and before in "\"“‘'") or run[:1] in "\"“‘'":
+    # A quotation the transcription interrupts with a word of one or two letters ("but I and
+    # the Father", its "I" set roman) is one run.
+    merged: list[tuple[int, int]] = []
+    for s, e in spans:
+        if merged and re.fullmatch(r"\s*[A-Za-z]{1,2}\s*", text[merged[-1][1]:s]):
+            merged[-1] = (merged[-1][0], e)
+        else:
+            merged.append((s, e))
+    for s, e in merged:
+        run = text[s:e]
+        if s < at or len(run.split()) < 2 or not re.search(r"[A-Za-z]", run) \
+                or _enclosed(text, s, e):
             continue
         trail = _TRAILING.search(run)
         inner = run[:trail.start()] if trail else run
-        out += [text[at:i], "“", inner.rstrip(), "”", trail.group() if trail else ""]
-        at = i + len(run)
+        out += [text[at:s], "“", inner.rstrip(), "”", trail.group() if trail else ""]
+        at = e
     return "".join(out) + text[at:]
 
 
@@ -235,7 +271,7 @@ def sections(work: Work, texts: list[dict] | None = None) -> list[_Section]:
     book, chapter = 0, 1
     opened: list[tuple[int, str]] = []
     pending: list[tuple[str, int]] = []     # a book's list of chapters, before its heading
-    for para in paras:
+    for para in (q for p in paras for q in split_verse(p)):
         text = para.text
         if _TITLE.match(text) or _DROPPED.match(text):
             continue
@@ -267,7 +303,7 @@ def sections(work: Work, texts: list[dict] | None = None) -> list[_Section]:
         # A verse Cyril sets out is an epigraph (#445), as the homilies' readings are: in
         # italics as printed, so not quoted. Scripture quoted in the commentary is.
         lemma = bool(book) and (verse is not None or para.all_italic) and not _CHAPTER.match(text)
-        if not lemma:
+        if not lemma and not _CAPITALS.match(text):
             text = quoted(text, para.italics)
         section = out[-1]
         body = _VERSE_HEAD.sub("", text)
@@ -331,6 +367,15 @@ def _volume_runs(volumes: list[int]) -> list[tuple[int, int]]:
     return runs
 
 
+def _quote_spans(text: str) -> list[tuple[int, int]]:
+    """The quotations the adapter set, as spans no cut may fall inside."""
+    out = []
+    for m in re.finditer(r"“[^“”]*”", text):
+        if m.end() - m.start() < MAX_CHARS:
+            out.append((m.start(), m.end()))
+    return out
+
+
 def _pieces(paragraphs_: list[str], heads) -> list[tuple[int, str]]:
     """(first paragraph, text) of each piece: paragraphs packed up to `MAX_CHARS`, a
     longer one cut on its own; a heading goes with the paragraph under it."""
@@ -355,7 +400,7 @@ def _pieces(paragraphs_: list[str], heads) -> list[tuple[int, str]]:
         out.append((first, "\n\n".join(current)))
     pieces: list[tuple[int, str]] = []
     for first, text in out:
-        cut = split_display_passage(text, MAX_CHARS)
+        cut = split_display_passage(text, MAX_CHARS, keep=_quote_spans(text))
         # A cut that leaves headings and verses on their own puts them back on the text
         # under them.
         while len(cut) > 1 and all(q in heads for q in cut[0].split("\n\n")):
@@ -392,9 +437,11 @@ def build_document(work: Work, texts: list[dict] | None = None) -> Document:
                 f"{chapter_key}{PIECE_MARK}p{first + 1}"
                 + (f"-{seen[first]}" if seen[first] > 1 else ""))
             content, _ = prepend([], clean_text(body))
-            marks = [mark(a, b, role="epigraph") if section.heads[content[a:b]] == EPIGRAPH
-                     else mark(a, b, level=section.heads[content[a:b]])
-                     for a, b in paragraphs(content) if content[a:b] in section.heads]
+            # The heads as the text cleaner leaves them ("God ," becomes "God,").
+            heads = {clean_text(k).strip(): v for k, v in section.heads.items()}
+            marks = [mark(a, b, role="epigraph") if heads[content[a:b]] == EPIGRAPH
+                     else mark(a, b, level=heads[content[a:b]])
+                     for a, b in paragraphs(content) if content[a:b] in heads]
             reference = piece_reference(f"{work.title}, {section.label}", None, None,
                                         k, len(pieces))
             passage = Passage(

@@ -49,7 +49,8 @@ class TypedParagraph:
     volume: int
     pages: list[str] = field(default_factory=list)   # the printed pages it runs over
     continues: bool = False
-    italics: list[str] = field(default_factory=list)  # its runs in italics, in order
+    # Its runs in italics, as (start, end) in `text`.
+    italics: list[tuple[int, int]] = field(default_factory=list)
 
 
 # Pearse's page marker: `<span class=pb>|12</span>`, or `|vol2. p.1` where a file runs on
@@ -111,10 +112,10 @@ def read_pearse(path: Path, volume: int = 1, page: str | None = None
                 flags.append(_in_italics(node, el))
                 if node.strip() and (not pages or pages[-1] != page):
                     pages.append(page)
-        text = re.sub(r"\s+", " ", "".join(parts).replace("\xa0", " ")).strip()
+        text, italics = _normalized(parts, flags)
         if not text or _BRACKETED.match(text) or _PEARSE_LINES.match(text):
             continue
-        out.append(TypedParagraph(text, volume, pages, italics=_italic_runs(parts, flags)))
+        out.append(TypedParagraph(text, volume, pages, italics=italics))
     # Text before the first file's first marker is on the page before it.
     first = _marker(markers[0])[1]
     for para in out:
@@ -132,28 +133,34 @@ def _in_italics(node, block) -> bool:
     return False
 
 
-def _italic_runs(parts: list[str], flags: list[bool]) -> list[str]:
-    """The paragraph's runs in italics, as its text reads them: neighbouring italic parts
-    with only spaces between them make one run."""
-    runs: list[str] = []
-    current: list[str] | None = None
-    for text, italic in zip(parts, flags):
-        if italic:
-            current = (current or []) + [text]
-        elif current is not None and not text.strip():
-            current.append(text)
+def _normalized(parts: list[str], flags: list[bool]) -> tuple[str, list[tuple[int, int]]]:
+    """The paragraph's text, its spaces closed up, and its runs in italics as (start, end)
+    in that text: neighbouring italic parts with only spaces between them make one run,
+    and a run's spaces at either end are not in it."""
+    chars: list[tuple[str, bool]] = []
+    for part, italic in zip(parts, flags):
+        for ch in part.replace("\xa0", " "):
+            if ch.isspace():
+                if chars and chars[-1][0] != " ":
+                    chars.append((" ", italic))
+            else:
+                chars.append((ch, italic))
+    while chars and chars[-1][0] == " ":
+        chars.pop()
+    text = "".join(c for c, _ in chars)
+    runs: list[tuple[int, int]] = []
+    k = 0
+    while k < len(chars):
+        if chars[k][1] and chars[k][0] != " ":
+            start = end = k
+            while k < len(chars) and (chars[k][1] or chars[k][0] == " "):
+                if chars[k][0] != " ":
+                    end = k
+                k += 1
+            runs.append((start, end + 1))
         else:
-            if current is not None:
-                runs.append(current)
-            current = None
-    if current is not None:
-        runs.append(current)
-    out = []
-    for run in runs:
-        t = re.sub(r"\s+", " ", "".join(run).replace("\xa0", " ")).strip()
-        if t:
-            out.append(t)
-    return out
+            k += 1
+    return text, runs
 
 
 def _in_marker(node) -> bool:
@@ -205,12 +212,21 @@ def build_typed(workdir: WorkDir, sources: Path = SOURCES, passage_words: int | 
                        key=int)
         passages.append(OcrPassage(
             id=f"{i:04d}", leaves=[leaf_of[p] for p in pages], pages=pages, raw_ocr=raw,
-            cleaned=text, cut=False, italics=[r for para in group for r in para.italics]))
+            cleaned=text, cut=False, italics=_joined_spans(group)))
     workdir.save_passages(passages)
     workdir.save_cleanup({**cleanup, "typed": {"reader": source.reader,
                                                "files": list(source.files),
                                                "paragraphs": len(paras)}})
     return len(passages)
+
+
+def _joined_spans(group: list[TypedParagraph]) -> list[list[int]]:
+    """The paragraphs' italic runs as offsets in their text joined by blank lines."""
+    out, at = [], 0
+    for para in group:
+        out += [[at + s, at + e] for s, e in para.italics]
+        at += len(para.text) + 2
+    return out
 
 
 def align_ocr(texts: list[str], ocr: str, k: int = 6) -> list[str]:
