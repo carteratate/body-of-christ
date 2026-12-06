@@ -39,7 +39,7 @@ img { width: 100%; border: 1px solid #8888; margin-bottom: 8px; }
 .done { color: #2a7a2a; font-weight: bold; } .diff { color: #b3261e; font-weight: bold; }
 button { font-size: 16px; padding: 8px 14px; margin: 6px 6px 6px 0; }
 details.view { margin: 8px 0; } details.view summary { cursor: pointer; font-weight: bold; }
-.view p { margin: 0 0 0.8em; } .view .heading { font-weight: bold; }
+.view p { margin: 0 0 0.8em; white-space: pre-wrap; } .view .heading { font-weight: bold; }
 .view .epigraph { font-style: italic; opacity: 0.8; border-left: 3px solid #8888; padding-left: 10px; }
 .view .rejected { border-left: 3px solid #b3261e88; padding-left: 10px; }
 .view .dropped { text-decoration: line-through; opacity: 0.55; }
@@ -72,15 +72,32 @@ _ROLES = {"text": "", "heading": "heading", "epigraph": "epigraph",
           "rejected": "rejected", "dropped": "dropped"}
 
 
-def reader_view(workdir: WorkDir) -> Callable[[str], list[tuple[str, str]]] | None:
-    """The work's view of a passage as readers will see it, where its config names one:
-    the adapter's function given the work's passages in the frozen form."""
+def reader_view(workdir: WorkDir, passages: list) -> Callable[[str], str] | None:
+    """The work's view of a passage as readers will see it, as HTML, where its config
+    names one: the adapter's function given `passages`, the ones the page shows, in the
+    frozen form. A view that fails shows that it is unavailable; the check goes on."""
     if not workdir.config.reader_view:
         return None
-    module, _, name = workdir.config.reader_view.partition(":")
-    view = getattr(import_module(module), name)
-    data = frozen_form(workdir)
-    return lambda passage_id: view(data, passage_id)
+    try:
+        module, _, name = workdir.config.reader_view.partition(":")
+        view = getattr(import_module(module), name)
+        data = frozen_form(workdir, passages=passages)
+    except Exception as exc:                     # noqa: BLE001 - the page must still load
+        message = _unavailable(exc)
+        return lambda passage_id: message
+
+    def html_for(passage_id: str) -> str:
+        try:
+            return _view_html(view(data, passage_id))
+        except Exception as exc:                 # noqa: BLE001
+            return _unavailable(exc)
+    return html_for
+
+
+def _unavailable(exc: Exception) -> str:
+    return ("<details class=view><summary>How readers will see it: unavailable</summary>"
+            f"<p><small>{html.escape(type(exc).__name__)}: {html.escape(str(exc))}</small></p>"
+            "</details>")
 
 
 def _view_html(paragraphs: list[tuple[str, str]]) -> str:
@@ -110,8 +127,9 @@ def render(workdirs: list[WorkDir]) -> str:
         note = f"<p>{html.escape(wd.config.check_note)}</p>" if wd.config.check_note else ""
         out.append(f"<h1>{html.escape(wd.config.title)}</h1>{note}"
                    f"<p>{result.checked} of {result.required} checked.</p>")
-        passages = {p.id: p for p in wd.passages()}
-        view = reader_view(wd)
+        snapshot = wd.passages()
+        passages = {p.id: p for p in snapshot}
+        view = reader_view(wd, snapshot)
         # A verdict the gate no longer counts, because the text changed after it, shows as
         # to check again, not as its old result.
         stale = set(result.stale)
@@ -131,7 +149,7 @@ def render(workdirs: list[WorkDir]) -> str:
             out.append(
                 f"<h2 id='{key}'>{html.escape(p.id)}, {html.escape(p.page_ref())} {state}</h2>"
                 f"<div class=pair><div><div class=text>{html.escape(p.text)}</div>"
-                f"{_view_html(view(p.id)) if view else ''}</div><div>{images}</div></div>"
+                f"{view(p.id) if view else ''}</div><div>{images}</div></div>"
                 f"<form method=post><input type=hidden name=key value='{key}'>"
                 f"<input type=hidden name=shown value='{text_hash(p.text)}'>"
                 "<button name=result value=matches>Matches</button>"

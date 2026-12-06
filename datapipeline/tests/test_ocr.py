@@ -1264,3 +1264,17 @@ def test_the_check_page_shows_how_readers_will_see_a_passage(workdir, sources, m
     assert "<p class='heading'>BOOK I. <small>(heading)</small></p>" in page
     assert "“The beast shall honour Me.”" in page and "<p class='dropped'>" in page
     assert seen["passages"] == len(workdir.passages())
+    # A view that fails says so, and the check goes on.
+
+    def broken(data, passage_id):
+        raise ValueError("no chapter opens here")
+    monkeypatch.setattr("ocr.serve.import_module", lambda name: SimpleNamespace(view=broken))
+    page = render([workdir])
+    assert "How readers will see it: unavailable" in page and "no chapter opens here" in page
+    assert page.count("<button name=result value=matches>") == len(workdir.check()["sample"])
+    # So does one whose adapter will not load.
+
+    def missing(name):
+        raise ImportError("no module named ingest.anything")
+    monkeypatch.setattr("ocr.serve.import_module", missing)
+    assert "How readers will see it: unavailable" in render([workdir])

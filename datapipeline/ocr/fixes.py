@@ -78,8 +78,9 @@ def apply_fixes(workdir: WorkDir, works_dir: Path = WORKS_DIR, **clean) -> int:
     return len(fixes)
 
 
-def frozen_form(workdir: WorkDir, gate: str | None = None) -> dict:
-    """The work's passages as `freeze` writes them, which an adapter reads."""
+def frozen_form(workdir: WorkDir, gate: str | None = None, passages: list | None = None) -> dict:
+    """The work's passages (`passages`, else the work's own) as `freeze` writes them, which
+    an adapter reads."""
     config = workdir.config
     return {
         "work": config.work,
@@ -88,7 +89,7 @@ def frozen_form(workdir: WorkDir, gate: str | None = None) -> dict:
         "gate": gate,
         "passages": [{"id": p.id, "pages": p.pages, "leaves": p.leaves, "text": p.text,
                       **({"continues": True} if p.continues else {})}
-                     for p in workdir.passages()],
+                     for p in (passages if passages is not None else workdir.passages())],
     }
 
 
