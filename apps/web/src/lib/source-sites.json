@@ -3910,6 +3910,26 @@
      "collection": "medieval"
     },
     {
+     "document_id": "d128f03e-1df3-5cd1-8268-d91cc5458043",
+     "title": "Amantissimae Voluntatis",
+     "collection": "papal-documents"
+    },
+    {
+     "document_id": "44ddaee4-49b0-50fd-9ad6-214cec11ad9a",
+     "title": "Apostolicae Curae",
+     "collection": "papal-documents"
+    },
+    {
+     "document_id": "b9e6baaa-2163-55c1-af1a-938b1ab0d175",
+     "title": "Au Milieu des Consolations",
+     "collection": "papal-documents"
+    },
+    {
+     "document_id": "f7dd3ae6-6a13-5353-a0b4-894d26334ff3",
+     "title": "En Tout Temps",
+     "collection": "papal-documents"
+    },
+    {
      "document_id": "616dfaea-6099-593e-951f-2b017a7ec938",
      "title": "Exsurge Domine",
      "collection": "papal-documents",
@@ -3923,13 +3943,33 @@
      "collection": "papal-documents"
     },
     {
+     "document_id": "1a8ed7d0-3233-57b7-b11e-3aca3a6b470d",
+     "title": "Praeclara Gratulationis Publicae",
+     "collection": "papal-documents"
+    },
+    {
      "document_id": "2f92bbcb-619d-5d04-b9e0-e8be423b2feb",
      "title": "Sublimis Deus",
      "collection": "papal-documents"
     },
     {
+     "document_id": "3ef3687d-655a-5e6a-9e58-4919dbaff157",
+     "title": "Testem Benevolentiae",
+     "collection": "papal-documents"
+    },
+    {
      "document_id": "aaf92092-6fe2-5381-b027-640ee8ad8420",
      "title": "Unam Sanctam",
+     "collection": "papal-documents"
+    },
+    {
+     "document_id": "4a040bcf-ecd2-5547-8373-32966b8b763c",
+     "title": "Vigesimo Quinto Anno",
+     "collection": "papal-documents"
+    },
+    {
+     "document_id": "f6044ab3-e9a0-501c-b987-1831716e5da1",
+     "title": "Vigilantiae Studiique",
      "collection": "papal-documents"
     },
     {

@@ -772,6 +772,51 @@ count). For the five Denzinger documents among them, the whole printed text repl
 extracts under the row "Fuller texts over Deferrari's extracts (5.0)". The printings after 1930 wait
 for the non-renewal searches or permission (settled, section 6).
 
+**Built: the first PR, Benziger's Leo XIII (6 December 2026; build only, not published)** on
+`feat/papal-printings-1`. *The Great Encyclical Letters of Pope Leo XIII* (New York: Benziger,
+1903; Internet Archive `greatencyclicall00cathuoft`) prints 30 texts. 20 have English on
+vatican.va. Of the 10 that have none, the 8 letters come in here: 8 documents and 199 passages in
+Papal documents, registered as item `papal-coverage-4`. Neither *Apostolicae Curae* nor *Testem
+Benevolentiae* had a Deferrari extract to replace.
+
+| Document | Year | Kind (vatican.va) | The book's title, pages | Passages |
+|---|---|---|---|---|
+| *Praeclara Gratulationis Publicae* | 1894 | apostolic letter | The Reunion of Christendom, pp. 303–319 | 43 |
+| *Amantissimae Voluntatis* | 1895 | apostolic letter | To the English People, pp. 336–349 | 20 |
+| *Apostolicae Curae* | 1896 | apostolic letter, issued as a bull | Anglican Orders, pp. 392–406 | 21 |
+| *Testem Benevolentiae* | 1899 | letter | True and False Americanism in Religion, pp. 441–453 | 16 |
+| *Au Milieu des Consolations* | 1900 | letter | The Religious Congregations in France, I, pp. 495–504 | 25 |
+| *En Tout Temps* | 1901 | letter | The same, II, pp. 504–512 | 16 |
+| *Vigesimo Quinto Anno* | 1902 | apostolic letter | Review of His Pontificate, pp. 554–580 | 45 |
+| *Vigilantiae Studiique* | 1902 | apostolic letter, issued as a brief | The Holy Scriptures; The Biblical Commission, pp. 537–543 | 13 |
+
+- **How they are built:** each letter is one OCR work, `ocr/works/benziger-1903-<letter>.json`. Each
+  went through four steps:
+  - the clean-up;
+  - Sonnet correction ($0.97 for all eight);
+  - an Opus proofread of every passage against the page images (177 fixes, `*.fixes.json`);
+  - Carter's sampled check.
+
+  The frozen text is built as a printed-only document from `ingest/papal_printings.json`, as *Inter
+  Cunctas* is. The printing numbers no paragraphs, so the units are its paragraphs in order
+  (`numbered: false`). *Amantissimae Voluntatis*' closing prayer and its two heading lines make one
+  unit.
+- **Left out:** the book's own titles, date lines and footnotes. Also the two subheads it sets in
+  *Au Milieu des Consolations*, "Origin and Object" and "Services to Civil Society": the French
+  original on vatican.va has neither (rule G). The book also omits each letter's address and dating
+  line. Each document's notes name what its printing omits, as an extract's do.
+- **The printing's misprints stay** as printed: "fevor" (*Apostolicae Curae*, p. 405), "rather too
+  be wished for" (*Praeclara*, p. 319), "devasted" (*Amantissimae*, p. 338), "unforseen" (*En Tout
+  Temps*, p. 509).
+- **Rights:** each row is `pd-us-pre-1931` and names the printing (copyright 1903). The credit line
+  is "Translation from The Great Encyclical Letters of Pope Leo XIII (Benziger, 1903)".
+- **Not in this PR:** the book's two other texts without vatican.va English, both waiting for
+  Carter's decision (NEEDS-CARTER).
+  - *Officiorum ac Munerum* (1897) is the law of the Index, which the 1917 Code replaced. By phase
+    3's rule it would be history in Church law, which cannot build from a scan yet.
+  - *Quae Mari Sinico* (1902) reorders the Church in the Philippines, mostly by erecting dioceses:
+    an administrative act.
+
 ### Held for the permission round
 
 Add to the round Carter already plans for Carlen's translations and Tanner's council gaps (ADR

@@ -296,6 +296,38 @@ def test_inter_cunctas_holds_the_questions_deferrari_prints():
     assert "some of them are notedly heretical" in by_number[11].content
 
 
+@vendored
+def test_benzigers_leo_xiii_letters_build_whole_from_the_book():
+    """Phase 4's first PR: eight letters vatican.va has in no English, from Benziger's 1903
+    Great Encyclical Letters. Each runs from its first words to its last, without the book's
+    titles, subheads or notes, and names what the book leaves out."""
+    docs = {d.metadata["source_key"].split("/", 1)[1]: d for d in papal_common.build_documents(
+        "papal-documents", os.path.join(_SOURCES, "papal-documents"))
+        if d.metadata.get("source_file") == "greatencyclicall00cathuoft/"}
+    ends = {
+        "praeclara-gratulationis-publicae": ("The splendid tokens", "one Fold and one Shepherd."),
+        "amantissimae-voluntatis": ("Some time since", "in our heavenly home. Amen."),
+        "apostolicae-curae": ("We have dedicated", "by the showing of these presents."),
+        "testem-benevolentiae": ("We send you this letter", "Our Apostolical Benediction."),
+        "au-milieu-des-consolations": ("Amid the consolations", "France, the Apostolic Benediction."),
+        "en-tout-temps": ("At all times the religious", "most true to Us in the Lord."),
+        "vigesimo-quinto-anno": ("Having come to the twenty-fifth", "committed to your care."),
+        "vigilantiae-studiique": ("Faithful to the tradition", "to the contrary notwithstanding."),
+    }
+    assert set(docs) == set(ends)
+    for slug, (first, last) in ends.items():
+        doc = docs[slug]
+        assert doc.passages[0].content.startswith(first), slug
+        assert doc.passages[-1].content.endswith(last), slug
+        assert doc.author == "Pope Leo XIII" and doc.notes.startswith("This English printing"), slug
+    text = "\n".join(p.content for p in docs["au-milieu-des-consolations"].passages)
+    assert "ORIGIN AND OBJECT" not in text and "SERVICES TO CIVIL SOCIETY" not in text
+    prayer = docs["amantissimae-voluntatis"].passages[-1].content
+    assert prayer.startswith("To the Blessed Virgin.\n\nPrayer for England.\n\nO Blessed Virgin")
+    curae = docs["apostolicae-curae"].metadata
+    assert (curae["genre"], curae["form"]) == ("apostolic-letter", "bull")
+
+
 # ---------------------------------------------------------------- additions (5.9)
 
 def test_an_addition_follows_its_paragraph_in_its_own_chapter(monkeypatch):

@@ -4723,5 +4723,943 @@
    }
   ],
   "notes": "Only extracts of this bull are given, in R. J. Deferrari's translation of Denzinger (1957): questions 5–8 and 11–39 of those to be put to followers of Wyclif and Hus. Questions 1–4, 9 and 10, and the rest of the bull, are not available on TheoCorpus at present."
+ },
+ "papal-documents/praeclara-gratulationis-publicae": {
+  "source": "ocr",
+  "work": "benziger-1903-praeclara-gratulationis",
+  "file": "greatencyclicall00cathuoft/",
+  "url": "https://archive.org/details/greatencyclicall00cathuoft",
+  "translation": "The Great Encyclical Letters of Pope Leo XIII (New York: Benziger Brothers, 1903)",
+  "numbered": false,
+  "document": {
+   "title": "Praeclara Gratulationis Publicae",
+   "author": "Pope Leo XIII",
+   "year": 1894
+  },
+  "notes": "This English printing (Benziger, 1903) gives the letter without its address to the rulers and peoples of the world and its dating line; they are not available on TheoCorpus at present.",
+  "units": [
+   {
+    "opens": "The splendid tokens of public rejoicing",
+    "unit": 1
+   },
+   {
+    "opens": "The special missions sent by kings and",
+    "unit": 2
+   },
+   {
+    "opens": "A great deal, however, has been wanting",
+    "unit": 3
+   },
+   {
+    "opens": "This thought has been, and is, a source",
+    "unit": 4
+   },
+   {
+    "opens": "But since We hold upon this earth the",
+    "unit": 5
+   },
+   {
+    "opens": "Pressed on to Our intent by charity,",
+    "unit": 6
+   },
+   {
+    "opens": "And here, indeed, is a duty which the",
+    "unit": 7
+   },
+   {
+    "opens": "Do Thou, above all, O Saviour and",
+    "unit": 8
+   },
+   {
+    "opens": "As We consider the mystery of this",
+    "unit": 9
+   },
+   {
+    "opens": "First of all, then, We cast an",
+    "unit": 10
+   },
+   {
+    "opens": "The principal subject of contention is",
+    "unit": 11
+   },
+   {
+    "opens": "And, accordingly, if we refer to the",
+    "unit": 12
+   },
+   {
+    "opens": "We have recalled these things",
+    "unit": 13
+   },
+   {
+    "opens": "Therefore, Our mouth is open to you, to",
+    "unit": 14
+   },
+   {
+    "opens": "Weigh carefully in your minds and",
+    "unit": 15
+   },
+   {
+    "opens": "Nor is there any reason for you to fear",
+    "unit": 16
+   },
+   {
+    "opens": "Suffer that We should address you more",
+    "unit": 17
+   },
+   {
+    "opens": "With no less affection do We now look",
+    "unit": 18
+   },
+   {
+    "opens": "Nay, more, things have already come to",
+    "unit": 19
+   },
+   {
+    "opens": "Therefore it is, that having lost all",
+    "unit": 20
+   },
+   {
+    "opens": "It is on this account that many of",
+    "unit": 21
+   },
+   {
+    "opens": "With the example of such men before",
+    "unit": 22
+   },
+   {
+    "opens": "To complete the harmony of this most",
+    "unit": 23
+   },
+   {
+    "opens": "On this account let them consider how",
+    "unit": 24
+   },
+   {
+    "opens": "But this freedom is not of a kind to",
+    "unit": 25
+   },
+   {
+    "opens": "Nothing is more foreign to her",
+    "unit": 26
+   },
+   {
+    "opens": "Such a policy is a violation of the",
+    "unit": 27
+   },
+   {
+    "opens": "Hence the State has its own peculiar",
+    "unit": 28
+   },
+   {
+    "opens": "There is likewise a great danger",
+    "unit": 29
+   },
+   {
+    "opens": "Although We have spoken on this subject",
+    "unit": 30
+   },
+   {
+    "opens": "Were this twofold danger averted, and",
+    "unit": 31
+   },
+   {
+    "opens": "The first regards the dignity and",
+    "unit": 32
+   },
+   {
+    "opens": "Moreover there would be a marked",
+    "unit": 33
+   },
+   {
+    "opens": "We behold the condition of Europe. For",
+    "unit": 34
+   },
+   {
+    "opens": "As in its external relations, so in the",
+    "unit": 35
+   },
+   {
+    "opens": "There are two questions, forsooth — the",
+    "unit": 36
+   },
+   {
+    "opens": "As regards the political question,",
+    "unit": 37
+   },
+   {
+    "opens": "With these thoughts in Our mind and",
+    "unit": 38
+   },
+   {
+    "opens": "And these abundant benefits would not",
+    "unit": 39
+   },
+   {
+    "opens": "Let us one and all, then, for the sake",
+    "unit": 40
+   },
+   {
+    "opens": "We are well aware of the long labors",
+    "unit": 41
+   },
+   {
+    "opens": "The last years of the past century left",
+    "unit": 42
+   },
+   {
+    "opens": "May God, who is rich in mercy, and in",
+    "unit": 43
+   }
+  ]
+ },
+ "papal-documents/amantissimae-voluntatis": {
+  "source": "ocr",
+  "work": "benziger-1903-amantissimae-voluntatis",
+  "file": "greatencyclicall00cathuoft/",
+  "url": "https://archive.org/details/greatencyclicall00cathuoft",
+  "translation": "The Great Encyclical Letters of Pope Leo XIII (New York: Benziger Brothers, 1903)",
+  "numbered": false,
+  "document": {
+   "title": "Amantissimae Voluntatis",
+   "author": "Pope Leo XIII",
+   "year": 1895
+  },
+  "notes": "This English printing (Benziger, 1903) gives the letter without its address to the English who seek the kingdom of Christ in the unity of the faith; it is not available on TheoCorpus at present.",
+  "units": [
+   {
+    "opens": "Some time since, in an apostolic letter",
+    "unit": 1
+   },
+   {
+    "opens": "The love and care of the Roman Pontiffs",
+    "unit": 2
+   },
+   {
+    "opens": "Having resolved to address this letter",
+    "unit": 3
+   },
+   {
+    "opens": "But, in the storms which devasted",
+    "unit": 4
+   },
+   {
+    "opens": "We can hardly say how cordially We",
+    "unit": 5
+   },
+   {
+    "opens": "Looking at all this, We do not doubt",
+    "unit": 6
+   },
+   {
+    "opens": "We have heard with singular joy of the",
+    "unit": 7
+   },
+   {
+    "opens": "But if the prayer of the righteous man",
+    "unit": 8
+   },
+   {
+    "opens": "These simple truths are indeed known to",
+    "unit": 9
+   },
+   {
+    "opens": "And how abundant are not the choice",
+    "unit": 10
+   },
+   {
+    "opens": "It is impossible that men grounded in",
+    "unit": 11
+   },
+   {
+    "opens": "And here no thought is more welcome to",
+    "unit": 12
+   },
+   {
+    "opens": "With loving heart, then, We turn to you",
+    "unit": 13
+   },
+   {
+    "opens": "In such a cause We, first of all, call",
+    "unit": 14
+   },
+   {
+    "opens": "And in regard to this there is another",
+    "unit": 15
+   },
+   {
+    "opens": "Whilst We so earnestly press upon Our",
+    "unit": 16
+   },
+   {
+    "opens": "We therefore humbly call on St.",
+    "unit": 17
+   },
+   {
+    "opens": "Finally, may the divine prayer of",
+    "unit": 18
+   },
+   {
+    "opens": "Finally, We desire all manner of",
+    "unit": 19
+   },
+   {
+    "opens": "To the Blessed Virgin.",
+    "unit": 20
+   },
+   {
+    "opens": "Prayer for England.",
+    "unit": "+"
+   },
+   {
+    "opens": "O Blessed Virgin Mary, Mother of God",
+    "unit": "+"
+   }
+  ]
+ },
+ "papal-documents/apostolicae-curae": {
+  "source": "ocr",
+  "work": "benziger-1903-apostolicae-curae",
+  "file": "greatencyclicall00cathuoft/",
+  "url": "https://archive.org/details/greatencyclicall00cathuoft",
+  "translation": "The Great Encyclical Letters of Pope Leo XIII (New York: Benziger Brothers, 1903)",
+  "numbered": false,
+  "document": {
+   "title": "Apostolicae Curae",
+   "author": "Pope Leo XIII",
+   "year": 1896
+  },
+  "notes": "This English printing (Benziger, 1903) gives the letter without its opening (\"Leo, Bishop, Servant of the Servants of God, for perpetual remembrance\") and its dating line; they are not available on TheoCorpus at present.",
+  "units": [
+   {
+    "opens": "We have dedicated to the welfare of the",
+    "unit": 1
+   },
+   {
+    "opens": "It is pleasing to acknowledge the",
+    "unit": 2
+   },
+   {
+    "opens": "With the same mind and intention We",
+    "unit": 3
+   },
+   {
+    "opens": "It has, therefore, pleased Us to",
+    "unit": 4
+   },
+   {
+    "opens": "This order for discussing the matter",
+    "unit": 5
+   },
+   {
+    "opens": "To all rightly estimating these matters",
+    "unit": 6
+   },
+   {
+    "opens": "This becomes even still clearer when we",
+    "unit": 7
+   },
+   {
+    "opens": "The authority of Julius III. and of",
+    "unit": 8
+   },
+   {
+    "opens": "And here it is important to observe",
+    "unit": 9
+   },
+   {
+    "opens": "Hence it must be clear to every one",
+    "unit": 10
+   },
+   {
+    "opens": "In the examination of any rite for the",
+    "unit": 11
+   },
+   {
+    "opens": "The same holds good of Episcopal",
+    "unit": 12
+   },
+   {
+    "opens": "For the full and accurate understanding",
+    "unit": 13
+   },
+   {
+    "opens": "Several of the more shrewd Anglican",
+    "unit": 14
+   },
+   {
+    "opens": "With this inherent defect of form is",
+    "unit": 15
+   },
+   {
+    "opens": "All these matters have been long and",
+    "unit": 16
+   },
+   {
+    "opens": "Wherefore, strictly adhering in this",
+    "unit": 17
+   },
+   {
+    "opens": "It remains for Us to say that even as",
+    "unit": 18
+   },
+   {
+    "opens": "We decree that these Letters and all",
+    "unit": 19
+   },
+   {
+    "opens": "We will that there shall be given to",
+    "unit": 20
+   }
+  ]
+ },
+ "papal-documents/testem-benevolentiae": {
+  "source": "ocr",
+  "work": "benziger-1903-testem-benevolentiae",
+  "file": "greatencyclicall00cathuoft/",
+  "url": "https://archive.org/details/greatencyclicall00cathuoft",
+  "translation": "The Great Encyclical Letters of Pope Leo XIII (New York: Benziger Brothers, 1903)",
+  "numbered": false,
+  "document": {
+   "title": "Testem Benevolentiae",
+   "author": "Pope Leo XIII",
+   "year": 1899
+  },
+  "notes": "This English printing (Benziger, 1903) gives the letter without its dating line; it is not available on TheoCorpus at present.",
+  "units": [
+   {
+    "opens": "We send you this letter as a testimony",
+    "unit": 1
+   },
+   {
+    "opens": "You are aware, beloved Son, that the",
+    "unit": 2
+   },
+   {
+    "opens": "The principles on which the new",
+    "unit": 3
+   },
+   {
+    "opens": "Nor is the suppression to be considered",
+    "unit": 4
+   },
+   {
+    "opens": "The rule of life which is laid down for",
+    "unit": 5
+   },
+   {
+    "opens": "But in the matter of which we are now",
+    "unit": 6
+   },
+   {
+    "opens": "We come now in due course to what are",
+    "unit": 7
+   },
+   {
+    "opens": "For one who examines the matter",
+    "unit": 8
+   },
+   {
+    "opens": "With this opinion about natural virtue,",
+    "unit": 9
+   },
+   {
+    "opens": "From this species of contempt of the",
+    "unit": 10
+   },
+   {
+    "opens": "What they add to this — namely, that",
+    "unit": 11
+   },
+   {
+    "opens": "If there are any, therefore, who prefer",
+    "unit": 12
+   },
+   {
+    "opens": "Lastly, not to delay too long, it is",
+    "unit": 13
+   },
+   {
+    "opens": "Hence, from all that We have hitherto",
+    "unit": 14
+   },
+   {
+    "opens": "What We write, Beloved Son, to you in",
+    "unit": 15
+   },
+   {
+    "opens": "To you and all the faithful of America",
+    "unit": 16
+   }
+  ]
+ },
+ "papal-documents/vigilantiae-studiique": {
+  "source": "ocr",
+  "work": "benziger-1903-vigilantiae",
+  "file": "greatencyclicall00cathuoft/",
+  "url": "https://archive.org/details/greatencyclicall00cathuoft",
+  "translation": "The Great Encyclical Letters of Pope Leo XIII (New York: Benziger Brothers, 1903)",
+  "numbered": false,
+  "document": {
+   "title": "Vigilantiae Studiique",
+   "author": "Pope Leo XIII",
+   "year": 1902
+  },
+  "notes": "This English printing (Benziger, 1903) gives the letter without its dating line; it is not available on TheoCorpus at present.",
+  "units": [
+   {
+    "opens": "Faithful to the tradition of",
+    "unit": 1
+   },
+   {
+    "opens": "Wherefore, We have warned all",
+    "unit": 2
+   },
+   {
+    "opens": "Wherefore, it has seemed good to Us to",
+    "unit": 3
+   },
+   {
+    "opens": "In the first place, having established",
+    "unit": 4
+   },
+   {
+    "opens": "Wherefore they should devote themselves",
+    "unit": 5
+   },
+   {
+    "opens": "In what concerns the integral",
+    "unit": 6
+   },
+   {
+    "opens": "Doubtless there may arise an occasion",
+    "unit": 7
+   },
+   {
+    "opens": "In the third place, it is of importance",
+    "unit": 8
+   },
+   {
+    "opens": "Hence this commission will have as its",
+    "unit": 9
+   },
+   {
+    "opens": "Having, therefore, in view to ensure",
+    "unit": 10
+   },
+   {
+    "opens": "The commission will hold its fixed",
+    "unit": 11
+   },
+   {
+    "opens": "In order to furnish members of the",
+    "unit": 12
+   },
+   {
+    "opens": "Moreover, We have confidence that",
+    "unit": 13
+   }
+  ]
+ },
+ "papal-documents/au-milieu-des-consolations": {
+  "source": "ocr",
+  "work": "benziger-1903-au-milieu-des-consolations",
+  "file": "greatencyclicall00cathuoft/",
+  "url": "https://archive.org/details/greatencyclicall00cathuoft",
+  "translation": "The Great Encyclical Letters of Pope Leo XIII (New York: Benziger Brothers, 1903)",
+  "numbered": false,
+  "document": {
+   "title": "Au Milieu des Consolations",
+   "author": "Pope Leo XIII",
+   "year": 1900
+  },
+  "notes": "This English printing (Benziger, 1903) gives the letter without its address to Cardinal Richard and its dating line; they are not available on TheoCorpus at present.",
+  "units": [
+   {
+    "opens": "Amid the consolations afforded Us",
+    "unit": 1
+   },
+   {
+    "opens": "In the name of the heavy cares which",
+    "unit": 2
+   },
+   {
+    "opens": "The religious orders, as every one",
+    "unit": 3
+   },
+   {
+    "opens": "Their vows, made freely and",
+    "unit": 4
+   },
+   {
+    "opens": "This is why wherever the Church is in",
+    "unit": 5
+   },
+   {
+    "opens": "But it is not to the Church alone that",
+    "unit": 6
+   },
+   {
+    "opens": "Whilst their doctors shed renown on the",
+    "unit": 7
+   },
+   {
+    "opens": "When the small number of priests or the",
+    "unit": 8
+   },
+   {
+    "opens": "Such, briefly indicated, are the merits",
+    "unit": 9
+   },
+   {
+    "opens": "In this noble arena in which the",
+    "unit": 10
+   },
+   {
+    "opens": "The disappearance of these champions of",
+    "unit": 11
+   },
+   {
+    "opens": "So admirable is the activity of the",
+    "unit": 12
+   },
+   {
+    "opens": "It is, moreover, precisely upon the",
+    "unit": 13
+   },
+   {
+    "opens": "Under these circumstances, to deprive",
+    "unit": 14
+   },
+   {
+    "opens": "It is easy to see that all the great",
+    "unit": 15
+   },
+   {
+    "opens": "But, looking at the question from a",
+    "unit": 16
+   },
+   {
+    "opens": "To strike at the religious orders would",
+    "unit": 17
+   },
+   {
+    "opens": "Lastly, We should point out that to",
+    "unit": 18
+   },
+   {
+    "opens": "Now, in a State of such advanced",
+    "unit": 19
+   },
+   {
+    "opens": "Of course We are not unaware that as a",
+    "unit": 20
+   },
+   {
+    "opens": "There is no need to give any more",
+    "unit": 21
+   },
+   {
+    "opens": "Passing over in silence other",
+    "unit": 22
+   },
+   {
+    "opens": "We should be overwhelmed with the",
+    "unit": 23
+   },
+   {
+    "opens": "In any case the duty which is at",
+    "unit": 24
+   },
+   {
+    "opens": "May the Lord vouchsafe to hear Our",
+    "unit": 25
+   }
+  ],
+  "editorial": [
+   {
+    "opens": "ORIGIN AND OBJECT.",
+    "why": "A subheading of the book's text, not of the letter: the French original on vatican.va sets none (rule G)."
+   },
+   {
+    "opens": "SERVICES TO CIVIL SOCIETY.",
+    "why": "A subheading of the book's text, not of the letter: the French original on vatican.va sets none (rule G)."
+   }
+  ]
+ },
+ "papal-documents/en-tout-temps": {
+  "source": "ocr",
+  "work": "benziger-1903-en-tout-temps",
+  "file": "greatencyclicall00cathuoft/",
+  "url": "https://archive.org/details/greatencyclicall00cathuoft",
+  "translation": "The Great Encyclical Letters of Pope Leo XIII (New York: Benziger Brothers, 1903)",
+  "numbered": false,
+  "document": {
+   "title": "En Tout Temps",
+   "author": "Pope Leo XIII",
+   "year": 1901
+  },
+  "notes": "This English printing (Benziger, 1903) gives the letter without its address to the superiors of the religious orders and its dating line; they are not available on TheoCorpus at present.",
+  "units": [
+   {
+    "opens": "At all times the religious families",
+    "unit": 1
+   },
+   {
+    "opens": "Remembering Our sacred duties, and",
+    "unit": 2
+   },
+   {
+    "opens": "And now We feel moved to open to you",
+    "unit": 3
+   },
+   {
+    "opens": "Among the many motives of courage which",
+    "unit": 4
+   },
+   {
+    "opens": "It is clear that they consider the",
+    "unit": 5
+   },
+   {
+    "opens": "If you followed the maxims and the ways",
+    "unit": 6
+   },
+   {
+    "opens": "But no one appreciates the exceptional",
+    "unit": 7
+   },
+   {
+    "opens": "Already, in other acts, We have made",
+    "unit": 8
+   },
+   {
+    "opens": "If, among the dearest remembrances of",
+    "unit": 9
+   },
+   {
+    "opens": "We, moreover, wish to recall for your",
+    "unit": 10
+   },
+   {
+    "opens": "If He places obstacles and obstructions",
+    "unit": 11
+   },
+   {
+    "opens": "Endeavor, therefore, to correspond to",
+    "unit": 12
+   },
+   {
+    "opens": "On this point you will recall the",
+    "unit": 13
+   },
+   {
+    "opens": "Dear sons, the charity of the Lord",
+    "unit": 14
+   },
+   {
+    "opens": "Well-beloved Sons, turn to the divine",
+    "unit": 15
+   },
+   {
+    "opens": "May you find, besides, some consolation",
+    "unit": 16
+   }
+  ]
+ },
+ "papal-documents/vigesimo-quinto-anno": {
+  "source": "ocr",
+  "work": "benziger-1903-pervenuti",
+  "file": "greatencyclicall00cathuoft/",
+  "url": "https://archive.org/details/greatencyclicall00cathuoft",
+  "translation": "The Great Encyclical Letters of Pope Leo XIII (New York: Benziger Brothers, 1903)",
+  "numbered": false,
+  "document": {
+   "title": "Vigesimo Quinto Anno",
+   "author": "Pope Leo XIII",
+   "year": 1902
+  },
+  "notes": "This English printing (Benziger, 1903) gives the letter without its address to the patriarchs, primates, archbishops and bishops and its dating line; they are not available on TheoCorpus at present.",
+  "units": [
+   {
+    "opens": "Having come to the twenty-fifth year of",
+    "unit": 1
+   },
+   {
+    "opens": "After paying a just tribute of",
+    "unit": 2
+   },
+   {
+    "opens": "We would wish, Venerable Brothers, to",
+    "unit": 3
+   },
+   {
+    "opens": "During the whole course of her history",
+    "unit": 4
+   },
+   {
+    "opens": "Certainly, no one who takes a just and",
+    "unit": 5
+   },
+   {
+    "opens": "What wonder, then, if the Catholic",
+    "unit": 6
+   },
+   {
+    "opens": "Those proofs of the intrinsic",
+    "unit": 7
+   },
+   {
+    "opens": "We do not, indeed, hereby pretend to",
+    "unit": 8
+   },
+   {
+    "opens": "The struggle against the Church thus",
+    "unit": 9
+   },
+   {
+    "opens": "This system of practical atheism must",
+    "unit": 10
+   },
+   {
+    "opens": "Perhaps We may be accused of",
+    "unit": 11
+   },
+   {
+    "opens": "It is in consequence of this condition",
+    "unit": 12
+   },
+   {
+    "opens": "Along with the family, the political",
+    "unit": 13
+   },
+   {
+    "opens": "Consequent upon the repudiation of",
+    "unit": 14
+   },
+   {
+    "opens": "This lamentable confusion in the realm",
+    "unit": 15
+   },
+   {
+    "opens": "Those who start on a dangerous descent",
+    "unit": 16
+   },
+   {
+    "opens": "In presence of the immensity of the",
+    "unit": 17
+   },
+   {
+    "opens": "First of all, it behooves them to",
+    "unit": 18
+   },
+   {
+    "opens": "The doctrine is also taught that the",
+    "unit": 19
+   },
+   {
+    "opens": "So also was confidence reposed in the",
+    "unit": 20
+   },
+   {
+    "opens": "Just as Christianity cannot penetrate",
+    "unit": 21
+   },
+   {
+    "opens": "In the domestic circle, the Church is",
+    "unit": 22
+   },
+   {
+    "opens": "Fully aware of this divine power, We,",
+    "unit": 23
+   },
+   {
+    "opens": "It is especially for the disinherited",
+    "unit": 24
+   },
+   {
+    "opens": "The more the Catholic Church devotes",
+    "unit": 25
+   },
+   {
+    "opens": "The Church the enemy of knowledge and",
+    "unit": 26
+   },
+   {
+    "opens": "The Church the enemy of liberty! Ah,",
+    "unit": 27
+   },
+   {
+    "opens": "The Church the usurper of the rights of",
+    "unit": 28
+   },
+   {
+    "opens": "Far from oppressing the State, history",
+    "unit": 29
+   },
+   {
+    "opens": "It is therefore assuredly with",
+    "unit": 30
+   },
+   {
+    "opens": "It becomes more evident day by day that",
+    "unit": 31
+   },
+   {
+    "opens": "As regards the religious orders and",
+    "unit": 32
+   },
+   {
+    "opens": "Judging by the consequences which have",
+    "unit": 33
+   },
+   {
+    "opens": "In making man a being destined to live",
+    "unit": 34
+   },
+   {
+    "opens": "As for Us, We never weary as often as",
+    "unit": 35
+   },
+   {
+    "opens": "We would not wish that the remembrance",
+    "unit": 36
+   },
+   {
+    "opens": "While so many powers conspire against",
+    "unit": 37
+   },
+   {
+    "opens": "There is nothing more natural than",
+    "unit": 38
+   },
+   {
+    "opens": "God, who gives to the Church such great",
+    "unit": 39
+   },
+   {
+    "opens": "Thus our sorrows are tempered by the",
+    "unit": 40
+   },
+   {
+    "opens": "In what concerns Us, Venerable",
+    "unit": 41
+   },
+   {
+    "opens": "The clergy will be firmly sustained by",
+    "unit": 42
+   },
+   {
+    "opens": "It is therefore to Him, that at this",
+    "unit": 43
+   },
+   {
+    "opens": "May the triumph of truth and of justice",
+    "unit": 44
+   },
+   {
+    "opens": "Meanwhile as a pledge of the most",
+    "unit": 45
+   }
+  ]
  }
 }
