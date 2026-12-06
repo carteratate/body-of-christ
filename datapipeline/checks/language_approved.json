@@ -1500,6 +1500,856 @@
   "sha1": "85ff4adf064896b42c808e84e173c14bf6baae86"
  },
  {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u10/from-p407",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "fr",
+  "words": 9,
+  "starts": "work entitled coup d'oeil sur les",
+  "sha1": "4575e808490a1b5ae1635fdbad2659159339894a"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u103",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 10,
+  "starts": "maxim quod semper quod ubique quod",
+  "sha1": "11d1ec96c02c5e4034e6cdd64261f7efb31e4081"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u104",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 13,
+  "starts": "god ad tantum malum evitandum declaramus",
+  "sha1": "57894757c2e83659b29e008484116d353e1445b9"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u105",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 31,
+  "starts": "st chapter ad vos o reges",
+  "sha1": "0b833f9af16f1d0077fbaef510933f593b16447d"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u105/from-p1858",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 11,
+  "starts": "david os habent et non loquentur",
+  "sha1": "9a0e239043b47f2bcb45019a506fcc91cd94eacc"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u105/from-p1858-2",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "fr",
+  "words": 6,
+  "starts": "painting de la main du greco",
+  "sha1": "40b04a65a7038347c8c4e9d3a2bbdac03f7be15a"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u105/from-p1859",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 9,
+  "starts": "emperor nero rempublicam non esse tuam",
+  "sha1": "5489035920fb98f579a5b58aa25e550446ed774f"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u105/from-p1859",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 25,
+  "starts": "enemies rex eligitur non ut sui",
+  "sha1": "8a2a0bad92fe55b62eabea871ee86a476f8a0747"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u105/from-p1860",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 16,
+  "starts": "says numquid ego concepi omnem hanc",
+  "sha1": "03680459df46bd4a8af11916c2c73fbf82dcff4e"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u105/from-p1860",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 27,
+  "starts": "command facite judicium et justitiam liberate",
+  "sha1": "3b275e7bd5477e2160cc8a0536225fbc65031a83"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u105/from-p1860-2",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 8,
+  "starts": "labor potestas accepta non honor sed",
+  "sha1": "089082a10854bed4e0c86193018654f657dcc07b"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u108",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 16,
+  "starts": "odium bonorum et proborum conspirant cum",
+  "sha1": "09a884a42342f1cc0870a31e89c7a33cda5369a4"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u108",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 7,
+  "starts": "says illis nomen factionis accommodandum est",
+  "sha1": "57ce0d5be8a0280f3bbfad43275e8470bfb3d588"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u108/from-p1918",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 18,
+  "starts": "levi qui dixerunt patri suo et",
+  "sha1": "32f77ebaddcfce3fe47d8443010f4a0d1a3dfbec"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u113",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 7,
+  "starts": "ab alienis st peter answered ab",
+  "sha1": "21a02e843b614d3cb3a68f94a4f5e49f6af61a7c"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u113/from-p1985",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 7,
+  "starts": "eo quod id tributum servatae mercedes",
+  "sha1": "87806dddd60658e3e5be61570fd3cec1788a581c"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u116",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 17,
+  "starts": "letter sapit arium cum de gratia",
+  "sha1": "6ec8e4647e21ab1fc09233d0893e0a27402adf53"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u14/from-p466",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 6,
+  "starts": "logicians post hoc ergo propter hoc",
+  "sha1": "563ade1581db1482a3a5343697a7167e4f7b4998"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u20",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 15,
+  "starts": "subjects neque enim dominandi cupiditate imperant",
+  "sha1": "31ffd87ce7eb511ddb31cc445c361b44c4388f7d"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u22/from-p565-2",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "fr",
+  "words": 13,
+  "starts": "time ago called observations sociales politiques",
+  "sha1": "bd15a293257bacd9406f6074dcffb79e2bbb97d7"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u26/from-p611",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 9,
+  "starts": "burning lips quid vis videre quod",
+  "sha1": "61c7bc0a949d404cc383976f88c80e65b9b1beaf"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u28/from-p637",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 30,
+  "starts": "inesse quin etiam sanctum aliquid et",
+  "sha1": "d281dffa077974a22b4bf2a7dd923bcec238f265"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u28/from-p640",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 13,
+  "starts": "distinction exceptis admodum paucis qui non",
+  "sha1": "5ade18329c52dda4587eb47af7b5ea4b4b4e0892"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u28/from-p640",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 13,
+  "starts": "severe remarks nemo enim illic vitia",
+  "sha1": "a37d1004ab160a8c65735cd112ce3446d7bfe3fc"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u28/from-p640",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 6,
+  "starts": "distinction non libidine sed ob nobilitatem",
+  "sha1": "b50279b99b5239f75288b2db6e138a0446eca01c"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u28/from-p642",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 12,
+  "starts": "quibus primum virgines quaeque ductae sunt",
+  "sha1": "1305446fee8befea487c787fdd6ed1692736f618"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u28/from-p642",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 22,
+  "starts": "uxores habent britanni deni duodenique inter",
+  "sha1": "9af2a6ae6f3d7483f364f7f18153988faadf3da5"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u28/from-p652",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 7,
+  "starts": "germans nulla est occultatio quod et",
+  "sha1": "cf2fc385351b6608d148cc0254ac6f1d04dfab35"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u30/from-p674",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "fr",
+  "words": 125,
+  "starts": "faut il des censeurs il en",
+  "sha1": "7ba85cb2cf3a3dd38ca72beaf3d0ad1e2ba892fd"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u30/from-p675",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "fr",
+  "words": 29,
+  "starts": "dans les monarchies says montesquieu il",
+  "sha1": "9065a6347250ab1ec195798d017d7edfc62f5d4c"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u30/from-p677",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "fr",
+  "words": 39,
+  "starts": "rome deux magistrats particuliers avaient la",
+  "sha1": "47d9c7901d4aac1c9259d0bb0ea08d3767557378"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u30/from-p677",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "fr",
+  "words": 26,
+  "starts": "été corrompu qu'ils notent la tiédeur",
+  "sha1": "951d7ebfeb4f63b05b7dbbbb9677fadaf04590ec"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u30/from-p677",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "fr",
+  "words": 18,
+  "starts": "outre l'aréopage says montesquieu il y",
+  "sha1": "9e28c65251c7009437296ca052edc71c24984fb5"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u34/from-p726",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "fr",
+  "words": 83,
+  "starts": "last century henri viii says montesquieu",
+  "sha1": "1527d19bf4b213e962e846b9ec1ea58822e6a00b"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u34/from-p726-2",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "fr",
+  "words": 17,
+  "starts": "rich ones j'ai dit que les",
+  "sha1": "0bca4e0e496d5c05b9f6fa2866033db37b796756"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u34/from-p726-2",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "fr",
+  "words": 46,
+  "starts": "la pauvreté particulière dérive de la",
+  "sha1": "57b4c3528b6389c85986cb06297502e4c82f89eb"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u34/from-p726-2",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "fr",
+  "words": 8,
+  "starts": "following words quand la nation est",
+  "sha1": "d6654e54720e1ba7dbc610a5af2418d04812b978"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u34/from-p726-2",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "fr",
+  "words": 38,
+  "starts": "sent que les recours passagers vaudraient",
+  "sha1": "f5134bc31cc6129e0e731e66329a6780be37d191"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u38",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "fr",
+  "words": 13,
+  "starts": "mémoire pour le rétablissement de l'ordre",
+  "sha1": "fb134b81646b9d277477d113020853daec522a6a"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u44/from-p907",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 9,
+  "starts": "words per eum qui judicaturus est",
+  "sha1": "7b2d8a1af6f49b45922636e8bc491546006a0cd8"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u49/from-p1011",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 46,
+  "starts": "deo constitutus istud non dico non",
+  "sha1": "60a6e8537e85ac0cf716255d42b56b7046cc6d1c"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u49/from-p1011",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 11,
+  "starts": "deo sed de re ipsa disserit",
+  "sha1": "6f01f4901047d720f8dca9a7ec33a90b96eca238"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u49/from-p1011",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 5,
+  "starts": "god non est potestas nisi",
+  "sha1": "8f4720feec48d965c488c6d47bcdabf40499137f"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u53/from-p1086",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "fr",
+  "words": 30,
+  "starts": "el año pasado presenté á v",
+  "sha1": "a57f8717c5552120b062752a1c95fedf318933b2"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u53/from-p1087",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 23,
+  "starts": "subditis accepit potestatem singulari modestia exercet",
+  "sha1": "b8464b8d7f74b4067437cb8b2ed279911259cd4e"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u53/from-p1095",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 22,
+  "starts": "majesty primum est deorum cultus deos",
+  "sha1": "0e3d0a34ab7660ee7df4487b5ff3571fb6b0d3da"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u53/from-p1095",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 6,
+  "starts": "ungodly man sit igitur jam hoc",
+  "sha1": "c3ad8cefb7886650042529df84ca67e114a21f0a"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u53/from-p1095",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 49,
+  "starts": "principio persuasum civibus dominos esse omnium",
+  "sha1": "e4e992fcabaef2e8d94bc4b9f62d3a306a9bf1db"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u54/from-p1103",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 7,
+  "starts": "quae sunt ad finem sed voluntas",
+  "sha1": "8e5c5c6349c5eab6bb9cc7a72739e4752dfa1a21"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u54/from-p1103",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 34,
+  "starts": "quae imperantur ad hoc quod legis",
+  "sha1": "c1186607c0c422b3d00e6462eca48bafad0fded1"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u54/from-p1103",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 17,
+  "starts": "voluntate ut supra dictum est quaest",
+  "sha1": "ee577b00b869f1d32f31d5213c929948e956b31a"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u54/from-p1103",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 17,
+  "starts": "society quaedam rationis ordinatio ad bonum",
+  "sha1": "eedaa445e9fcd3ac98d8fe8038ce0a22fc08a132"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u54/from-p1105",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 11,
+  "starts": "lawgivers decree just things si quidem",
+  "sha1": "edfe34d8070a5d798cecbc75740c8d4006cdcab8"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u54/from-p1106",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 48,
+  "starts": "laws injustae autem sunt leges dupliciter",
+  "sha1": "a4f585b84c7db3198eb6d0514362fa868f18246a"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u54/from-p1112",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 17,
+  "starts": "governing powers sic imperia quaedam esse",
+  "sha1": "1f69f12fbdd61ee3998490eb212a58ae5f06b1e0"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u55/from-p1127",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 78,
+  "starts": "man injustae autem sunt leges dupliciter",
+  "sha1": "054de116d032b4919f85810e20cda4f80a5fee38"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u55/from-p1127",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 12,
+  "starts": "princ lex esse non videtur quae",
+  "sha1": "2d3169b5ea50ba66d53bde0804550df6b65a4b3e"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u55/from-p1127",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 92,
+  "starts": "foro conscientiae non obligant nisi forte",
+  "sha1": "4605963680f54da952e0565832b6d2452af9bb64"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u57",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 42,
+  "starts": "judge quilibet tyrannus potest et debet",
+  "sha1": "62f3d35c1ace6228b8e5f6ad479a541652b6c72b"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u59/from-p1185",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "fr",
+  "words": 5,
+  "starts": "discours sur la democratie moderne",
+  "sha1": "41581e8b66321f28eaf6905e4217a3022008d7ed"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u73/from-p1379",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "fr",
+  "words": 19,
+  "starts": "confuting heretics l'abbé goujet discours sur",
+  "sha1": "68f91efc47fd9005f009102d62f6a9b067787973"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u78",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 23,
+  "starts": "calvinists singuli volunt catholici et apostolici",
+  "sha1": "a02785d81b2de9923d5664aadb260072b81630e6"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u78",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 19,
+  "starts": "antichrist si audieris nuncupari marcionitas valentinianos",
+  "sha1": "c0845b9fbb2500162b4b48e0cb9018383b95ed0b"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u78",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 43,
+  "starts": "ecclesia ipsum catholicae nomen quod non",
+  "sha1": "dcf72f07e48a038b943d8337dd51392ab81308c3"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u78",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 31,
+  "starts": "haereticorum civitatibus et hoc propriis oculis",
+  "sha1": "f4607bb3eff04d4d3a6af4724e05561d1ba468ce"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u81",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 33,
+  "starts": "altum sublatos modo ad hanc modo",
+  "sha1": "35eb013b542ebb6d17447d07fae569d40ad1f0b1"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u81",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 13,
+  "starts": "quo tandem religionis capite congruunt inter",
+  "sha1": "7415358885fe1cb87565616ea81cee428cc1cbb4"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u81",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 29,
+  "starts": "faith si diutius steterit mundus iterum",
+  "sha1": "9e57752d63b1bfa4dab17e85ebde3e75d3db32e1"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u81",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 25,
+  "starts": "capite ad calcem si percurras omnia",
+  "sha1": "c5d8f9f23ebdbacf1129bab83a9e71fc65d2b4b6"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u82",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 24,
+  "starts": "doctrina usu ac solertia imperita et",
+  "sha1": "4a1ffa23007a34ff50b98b08c1bd63330473c6c0"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u82",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 26,
+  "starts": "sixteenth century louis vives jam mens",
+  "sha1": "4de34cffaa2481fc1aee5ff0a4484a39a2da06d7"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u82",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 44,
+  "starts": "abdito illa naturae arcana possit penetrare",
+  "sha1": "67ed87ecbf16b6a5e00721138aee285b8eb365ca"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u82",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 25,
+  "starts": "infimis illis ac villissimis ut nihil",
+  "sha1": "98710ab27282ad4e86be33578dd5c22c1ccccdea"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u82",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 12,
+  "starts": "quarum nulla tantum est humanum ingenium",
+  "sha1": "a3f5908133337b60723977c4d8c8264fc6202ffe"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u82",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 5,
+  "starts": "universitate artium est verum sed",
+  "sha1": "fa67a5b87486a5c5fe8008d88290f61b50c7f824"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u87",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 21,
+  "starts": "de coelo non sinam vel vos",
+  "sha1": "867563b438b5bf02890c053faaeab7b21b73c2e7"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u87/from-p1486",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 51,
+  "starts": "familiar intercourse et si inter nos",
+  "sha1": "0355304b62c32d8a55182dd24a90ddd49ee7a6b5"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u87/from-p1486",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 31,
+  "starts": "dead verisimile est exceptis paucis omnes",
+  "sha1": "758d4f428749467f58cc504b259f56bb4579041e"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u87/from-p1488",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "fr",
+  "words": 5,
+  "starts": "je veux que la mort",
+  "sha1": "8ff05334ed6cb578d62fc355c4625199476807a3"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u89/from-p1617",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 24,
+  "starts": "slave becomes free concilium berghamstedae anno",
+  "sha1": "0483dcf35fee6202bacfc42513cacc7d114ef6db"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u90",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 40,
+  "starts": "scandalous language oportet profecto secundum ea",
+  "sha1": "19d58ef291392be22ee09a04ebdc3d1420307c3b"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u90",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 16,
+  "starts": "lucem produci si quid autem matrem",
+  "sha1": "7927e3ab72bbbfeb54fd45a752949b210c817caf"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u90",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 52,
+  "starts": "advanced age quando igitur jam mulieres",
+  "sha1": "8533da5f4a76b1a7cd616bcd1ca8a16bb9c6f62b"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u90/from-p1715",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 50,
+  "starts": "propter multitudinem autem liberorum ne plures",
+  "sha1": "a7208b7ea50ebe9718746bdc5de604a7e413a75f"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u90/from-p1720",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 31,
+  "starts": "beings atque hoc facile assequitur scriptor",
+  "sha1": "3d322a1d3cd7e17bae4a3c1fc58af5b7e9699894"
+ },
+ {
   "document_id": "5c1570db-b85e-57de-8e9d-27ecf862994a",
   "anchor": "u8/from-p329",
   "collection": "theologians",
