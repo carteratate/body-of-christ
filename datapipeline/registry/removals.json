@@ -81412,6 +81412,25 @@
   "added_on": "2026-12-04"
  },
  {
+  "id": "rm-10651",
+  "scope": "class",
+  "collection": "medieval",
+  "document_id": "dbae1e36-3351-5963-abc4-1e448eafb63f",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Benson's four footnotes (Project Gutenberg prints them after their paragraphs, \"[Footnote 1: …]\"): when two sermons were preached, and whom two passages refer to (Huxley; Francis Thompson's Health and Holiness); none a Scripture reference; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 4
+  },
+  "judgment": null,
+  "added_by": "5.6b",
+  "added_on": "2026-12-05"
+ },
+ {
   "id": "rm-10612",
   "scope": "class",
   "collection": "medieval",

@@ -502,6 +502,10 @@ TEXT_FIXES = {("desales-devout_life.xml", "iii.xvii-p2"): (("upon to you", "open
               # The CCEL file's insertions in The Everlasting Man, none in the 1925 text:
               # a title ("[Manalive]"), a gloss ("[i.e. Jesus]"), a missing letter
               # ("journalist[s]") and, after Mantalini's "demd", "(sic) [damned? dimmed?]".
+              # Benson's Paradoxes: italic marks the transcription leaves unpaired.
+              ("pg16309.txt", "p51"): (("and now--_!", "and now--!"),),
+              ("pg16309.txt", "p112"): (("sinners_.", "sinners."),),
+              ("pg16309.txt", "p231"): (("His obedience_.", "His obedience."),),
               ("chesterton-everlasting.xml", "iii-p2"): ((" [Manalive]", ""),),
               ("chesterton-everlasting.xml", "iii-p3"): (("journalist[s]", "journalists"),),
               ("chesterton-everlasting.xml", "iv.i-p7"): ((" (sic) [damned? dimmed?]", ""),),
@@ -979,6 +983,12 @@ TEXT_APPARATUS = {
     # Historical Sketches I, of which the Turks are built: the title page, dedication and
     # the work's own title lines; its contents; its chronological tables, to where the
     # reading stops.
+    # Benson's Paradoxes: the producer's line, the title page, his note on where the
+    # sermons were preached, the contents and the repeated title before "INTRODUCTORY",
+    # and Project Gutenberg's closing line.
+    "pg16309.txt": ((None, "INTRODUCTORY"),
+                    ("End of Project Gutenberg's Paradoxes of Catholicism, by Robert Hugh "
+                     "Benson", None)),
     "pg21859.txt": ((None, "PREFATORY NOTICE."),
                     ("THE TURKS.", ("I.", "THE MOTHER COUNTRY OF THE TURKS.")),
                     ("CHRONOLOGICAL TABLES.", None)),
@@ -1081,7 +1091,8 @@ def _cut(paras, classify, file: str, loose: bool = True) -> list[_Unit]:
     """Cut the paragraphs into units. `classify(k, text, unit)` returns "drop" (no text:
     a repeated title, a Latin incipit), "heading" (a heading line, whatever it looks
     like), "title" (a unit's own title line, level 1 before its first text though not in
-    capitals), "subheading" (one at level 2 wherever it stands), "text" (text, whatever it
+    capitals), "subheading" (one at level 2 wherever it stands), "epigraph" (a text set
+    under a title, marked as one), "text" (text, whatever it
     looks like), a `_Unit` the paragraph opens, or None (text, or a heading by its look).
     Without `loose`, only a line in capitals or italics is a heading by its look (the
     Newman works). A unit with no more text than its `keep` (only its headings, or a part's line of
@@ -1116,6 +1127,9 @@ def _cut(paras, classify, file: str, loose: bool = True) -> list[_Unit]:
         if isinstance(kind, _Unit) and not kind.shown:
             continue                          # an editor's numbering, a label only
         unit.paras.append(p)
+        if kind == "epigraph":                # a text set under a title, marked
+            unit.heads.append((p, None, text))
+            continue
         if heading:
             opening = unit.body <= unit.keep and kind != "subheading" and (
                 _caps(text) or isinstance(kind, _Unit) or kind == "title")   # its own title
@@ -1488,6 +1502,63 @@ def _turks_chapters(root):
         return "text"
 
     return _text_chapters(_cut(paras, classify, "pg21859.txt", loose=False))
+
+
+# Paradoxes of Catholicism (1913; his preface, Easter 1913): Benson's two introductory sermons and his
+# eleven, the tenth, The Seven Words, in its introduction and seven Words. Left out
+# (`TEXT_APPARATUS`): the producer's line, the title page, his short note before the
+# contents on where the sermons were preached, the contents and the closing line; his four
+# notes (rule G). A sermon's number and title lead it, level 1, and the texts set under
+# them ("Blessed are the peacemakers …--MATT. V. 9.") are epigraphs.
+_BENSON_NUMBER = re.compile(r"^([IVX]+)$")
+_BENSON_INTRO = re.compile(r"^\((i{1,2})\) ([A-Z ,]+)$")
+_BENSON_WORD = re.compile(r"^THE (FIRST|SECOND|THIRD|FOURTH|FIFTH|SIXTH|SEVENTH) WORD$")
+# An epigraph under a title ends with its reference ("--MATT. V. 9.", "--II COR. X. 5.",
+# "I TIM. I. 15.") or, a Word's, is set in italics.
+_BENSON_REFERENCE = re.compile(r"(?:I{1,3} )?[A-Z]{2,}\.? [IVXLCx]+\. [\d, ]+\.$")
+
+
+def _benson_chapters(root):
+    paras = list(root[0])
+    apparatus = text_apparatus("pg16309.txt", [_text(p) for p in paras])
+    state = {"book": None, "number": None, "titled": False}
+
+    def classify(k, text, unit):
+        if k in apparatus:
+            return "drop"
+        if text == "INTRODUCTORY":
+            state["book"] = "Introductory"
+            return _Unit("Introductory", "Introductory", keep=0)
+        if m := _BENSON_INTRO.match(text):
+            state["titled"] = True
+            return _Unit("Introductory", f"({m.group(1)}) {_caps_title(m.group(2))}")
+        if m := _BENSON_NUMBER.match(text):
+            state["number"], state["book"] = m.group(1), None
+            return _Unit(None, m.group(1))
+        if state["number"] and unit is not None and unit.body == 0 and _caps(text) \
+                and unit.label == state["number"]:
+            title = _caps_title(text)
+            if state["number"] == "X":            # The Seven Words: its parts are units
+                state["book"] = f"X. {title}"
+                unit.book, unit.label, unit.keep = state["book"], "Introduction", 0
+            else:
+                unit.label = f"{state['number']}. {title}"
+            state["titled"] = True
+            return "title"
+        if state["book"] and state["book"].startswith("X.") and text == "INTRODUCTION":
+            return "heading"
+        if m := _BENSON_WORD.match(text):
+            state["titled"] = True
+            return _Unit(state["book"], _caps_title(text))
+        if state["titled"] and unit is not None and unit.body == 0 and (
+                _BENSON_REFERENCE.search(text) or paras[k].get("class") == "italic"):
+            return "epigraph"
+        if unit is not None and unit.body == 0 and _caps(text):
+            return "heading"                       # The Seven Words' 'THE "THREE HOURS"'
+        state["titled"] = False
+        return "text"
+
+    return _text_chapters(_cut(paras, classify, "pg16309.txt", loose=False))
 
 
 # The Idea of a University (no title page in the file): the preface; the nine discourses
@@ -2956,6 +3027,14 @@ WORKS: tuple[ThmlWork, ...] = (
              note_style=gutenberg_text.NoteStyle(
                  heading="FOOTNOTES:", repeated=True,
                  stop="PERSONAL AND LITERARY CHARACTER OF CICERO.")),
+    # Benson was received in 1903; he preached these in 1912-1913 (his preface, Easter
+    # 1913). He wrote in English: no translation.
+    ThmlWork(file="pg16309.txt", url="https://www.gutenberg.org/cache/epub/16309/pg16309.txt",
+             title="Paradoxes of Catholicism", author="Robert Hugh Benson", year=1913,
+             translation=None, chapters=_benson_chapters, genre="sermon",
+             title_classes=frozenset({_HEADING_CLASS}), ebook=16309,
+             note_style=gutenberg_text.NoteStyle(
+                 note=re.compile(r"^\[Footnote (\d+): (.*?)\]$", re.S), inline=True)),
     ThmlWork(file="pg48927.txt", url="https://www.gutenberg.org/cache/epub/48927/pg48927.txt",
              title="The Dream of Gerontius", author="John Henry Newman", year=1865,
              translation=None, chapters=_gerontius_chapters, genre="poem",
