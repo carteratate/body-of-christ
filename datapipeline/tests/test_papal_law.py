@@ -88,6 +88,21 @@ def test_the_articles_each_law_sets_out(built):
         rules = next(p for p in built[slug].passages if p.unit_label == "Art. 1"
                      and "bishop" in p.content[:40])
         assert rules.chapter_label.startswith("The way of proceeding"), slug
+    # Loop 3: "Article 17" run on to Art. 16 (Veritatis Gaudium's Norms); a law enacting one
+    # canon (Magnum Principium); the Pope's closing clauses start the closing (Ad Charisma
+    # Tuendum, Traditionis Custodes); a heading continued on its next line (Vos Estis 2019).
+    norms = [x for x in _labels(built["veritatis-gaudium"]) if x.startswith("Norms of")]
+    assert norms[:20] == [f"Norms of Application, Art. {n}" for n in range(1, 21)]
+    canon = next(p for p in built["magnum-principium"].passages if p.unit_label == "Can. 838")
+    assert "§ 4" in canon.content
+    assert not any("A key to reading" in p.content for p in built["magnum-principium"].passages)
+    for slug, last in (("ad-charisma-tuendum", "Art. 6"), ("traditionis-custodes", "Art. 8")):
+        art = next(p for p in built[slug].passages if p.unit_label == last)
+        assert "I decree" not in art.content and "Everything that I have" not in art.content, slug
+        closing = next(p for p in built[slug].passages if p.anchor.endswith("/closing"))
+        assert closing.content.startswith(("I decree", "Everything that I have")), slug
+    assert "Provisions Concerning Bishops and Their Equivalents" in {
+        p.chapter_label for p in built["vos-estis-lux-mundi-2019"].passages}
 
 
 @needs_sources

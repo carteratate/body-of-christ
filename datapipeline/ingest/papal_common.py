@@ -1019,6 +1019,11 @@ _ARTICLE_LINE = re.compile(r"^(Art\.?|Article|Can\.)\s*(\d{1,4}|[IVXL]{1,7})\b(?
 _LAW_DIVISION = re.compile(r"^(?:Title|Section|Chapter|Part|Appendix|Book|TITLE|SECTION|"
                            r"CHAPTER|PART|APPENDIX|BOOK|General Norms|GENERAL NORMS)\b")
 _ARTICLES_MIN = 3
+# A law that enacts a single canon (Magnum Principium's Can. 838).
+_ARTICLES_MIN_FOR = {"magnum-principium": 1}
+# After a law's last article, the Pope's own clauses that close it: "I decree that …",
+# "Everything that I have decreed …", "Consequently this is how …".
+_PROMULGATION = re.compile(r"^(?:I|We|Everything|All that|Whatever|What|This|Consequently)\b")
 # A law's provision numbered "1)" (Divinus Perfectionis Magister).
 _PROVISION = re.compile(r"^(\d{1,2})\)\s+\S")
 # An article's number and title over the canons it groups (Mitis Iudex Dominus Iesus).
@@ -1068,7 +1073,7 @@ def tokens(soup, slug: str | None = None, articles: bool = False) -> list[Token]
                 == list(range(1, len(provisions) + 1)):
             at = provisions     # "1) It is the right of diocesan Bishops …" (Divinus
                                 # Perfectionis Magister), cited "No. 1"
-        if len(at) >= _ARTICLES_MIN:
+        if len(at) >= _ARTICLES_MIN_FOR.get(slug, _ARTICLES_MIN):
             start = at[0]
             while start and _law_heading(items[start - 1].text):    # the first heading
                 start -= 1                                          # belongs to the law
@@ -1085,7 +1090,8 @@ def tokens(soup, slug: str | None = None, articles: bool = False) -> list[Token]
 
 
 # An article run on to the sentence before it ("… we decree the following: <br><br> Art 1.").
-_ARTICLE_RUN_ON = re.compile(r"(?<=[.:;!?\"”’)\]])\s+(?=(?:Art\.?|Can\.)\s*\d{1,4}\b(?![\w.]*:)[.,]?\s)")
+_ARTICLE_RUN_ON = re.compile(
+    r"(?<=[.:;!?\"”’)\]])\s+(?=(?:Art\.?|Article|Can\.)\s*\d{1,4}\b(?![\w.]*:)[.,]?\s)")
 
 
 def _split_articles(items: list[_Item]) -> list[_Item]:
@@ -1245,6 +1251,8 @@ def _article_tokens(items: list[_Item], roman: bool = False,
     series: str | None = None
     highest: dict[str, int] = {}
     listing = False
+    last_head = max((k for k, x in enumerate(items) if _article_head(x.text, roman, provision)),
+                    default=-1)
     for k, item in enumerate(items):
         text = item.text
         last = toks[-1] if toks else None
@@ -1256,6 +1264,15 @@ def _article_tokens(items: list[_Item], roman: bool = False,
                 (_DATING.match(text) or _LAW_DATING.match(text)) and _DATED.search(text)))
         listing = listing and not (is_shouting(text) or _ROMAN_ALONE.match(text)
                                    or _LAW_DIVISION.match(text))   # a part's heading ends it
+        if last is not None and last.kind == "closing" and item.el.find("a") is not None \
+                and _POPE_NAME_LINE.match(last.text.rsplit("\n\n", 1)[-1]) \
+                and " ".join(a.get_text(" ", strip=True) for a in item.el.find_all("a")) \
+                == text:
+            continue        # links to related documents under the signature (Magnum Principium)
+        if k > last_head and last is not None and last.kind == "article" \
+                and _PROMULGATION.match(text):     # the Pope's closing clauses
+            toks.append(Token("closing", None, text, [item.segment], series))
+            continue
         if listing:     # an article's list after its colon, headings and all ("The following
             toks[-1] = last._replace(text=f"{last.text}\n\n{text}",    # disciplines are
                                      segments=last.segments + [item.segment])   # obligatory:")
@@ -1295,7 +1312,8 @@ def _article_tokens(items: list[_Item], roman: bool = False,
             else:
                 toks.append(Token("closing", None, text, [item.segment], series))
         elif _law_heading(text) and last is not None and last.kind == "section" \
-                and _ROMAN_ALONE.match(last.text):      # "III." "General Norms"
+                and (_ROMAN_ALONE.match(last.text)     # "III." "General Norms"
+                     or text.upper().startswith("AND ")):   # "… CONCERNING BISHOPS" "AND THEIR …"
             toks[-1] = last._replace(text=f"{last.text} {text}",
                                      segments=last.segments + [item.segment])
         elif _law_heading(text):

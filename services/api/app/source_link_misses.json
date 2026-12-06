@@ -1164,9 +1164,9 @@
    "papal-documents/vicesimus-quintus-annus"
   ],
   "counts": {
-   "found": 1667,
+   "found": 1664,
    "missing": 2,
-   "no-fragment": 3,
+   "no-fragment": 2,
    "repeated": 68
   },
   "chunk_ids": [

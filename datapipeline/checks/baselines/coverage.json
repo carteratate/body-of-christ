@@ -5,7 +5,7 @@
   "canon-law": "feat/400-canon-868-ore 024d6ee",
   "catechism": "worktree-bridge-cse_01MzvQVhQofyfUudPetZQnd3 7ae3d38",
   "church-fathers": "worktree-bridge-cse_01MzvQViEs9wBfe6rarDy8XB 7e34df7",
-  "church-law": "feat/papal-law 43d1cc05",
+  "church-law": "feat/papal-law 0d30c1f7",
   "councils": "feat/vat2-closing-texts 08f3a3f1",
   "encyclicals": "feat/papal-sweep-3 9baa72fc",
   "medieval": "feat/5.6b-bernard-letters 8d40f3c5",
@@ -946,8 +946,8 @@
   },
   "church-law/../papal-law/magnum-principium.html": {
    "body_chars": 7578,
-   "covered_chars": 7578,
-   "pct": 100.0
+   "covered_chars": 7508,
+   "pct": 99.08
   },
   "church-law/../papal-law/maiorem-hac-dilectionem.html": {
    "body_chars": 6905,
@@ -6438,8 +6438,8 @@
    "collection": "church-law",
    "source_file": "../papal-law/magnum-principium.html",
    "body_chars": 7578,
-   "covered_chars": 7578,
-   "pct": 100.0
+   "covered_chars": 7508,
+   "pct": 99.08
   },
   "bd4adb5d-500e-5995-ab95-3f61fdc92067": {
    "collection": "councils",

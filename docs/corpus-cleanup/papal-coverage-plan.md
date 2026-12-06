@@ -703,7 +703,7 @@ The 45 texts of section 1's table (44 rows, *Mitis Iudex* sharing one), in Churc
 November 2026), with Paul VI's four liturgical acts. Replaced texts are stored as history.
 
 **Built (5 December 2026; build only, not published)** on `feat/papal-law`, after phase 2b. 44
-documents, 1,740 passages, registered as item `papal-coverage-3` (`scripts/papal_coverage_registry.py`
+documents, 1,736 passages, registered as item `papal-coverage-3` (`scripts/papal_coverage_registry.py`
 reads `ingest/papal_law.py`'s manifest), each from vatican.va's English on the LEV basis, its rights
 row a papal document's:
 
@@ -726,7 +726,10 @@ row a papal document's:
   text is the article (*Vos Estis Lux Mundi*); provisions numbered "1)" are cited "No. 1", under
   their parts (*Divinus Perfectionis Magister*); an article's list after its colon stays in it,
   numbered headings and all (*Veritatis Gaudium*'s Norms, Art. 61); a closing ends at the Pope's
-  name, so what follows it opens its own chapter (*Mitis Iudex*'s procedural rules); a second series of
+  name, so what follows it opens its own chapter (*Mitis Iudex*'s procedural rules), and begins at
+  the Pope's clause after the last article ("I decree that …", "Everything that I have …"); a
+  law enacting one canon is read for it (*Magnum Principium*'s Can. 838); a heading continued on
+  a line "AND THEIR EQUIVALENTS" is one heading (*Vos Estis Lux Mundi*, 2019); a second series of
   articles is named for its instrument (*Veritatis Gaudium*'s "Norms of Application, Art. 1"); a
   printed index is no text (*Praedicate Evangelium*, *Pastor Bonus*), and the preamble's parts, each
   numbering from 1, are cited "I, §1" and "II, §1"; the notes printed after the Pope's signature
@@ -739,7 +742,8 @@ row a papal document's:
   Tutela* (2001; its norms revised in 2010 and 2021) have no successor in the corpus. Their passages
   are unsearchable (`papal_law.HISTORY`).
 - Church law's coverage is 99.92% (every page at 97.98% or more; *Ad Tuendam Fidem* and *Traditionis
-  Custodes* lose only their long titles). No published document changes.
+  Custodes* lose only their long titles; *Magnum Principium* the 70 characters of the sentence
+  that runs on into its canon). No published document changes.
 - Rule E flags six runs in six documents, kept as printed (Carter, 5 December 2026; Decision log
   "Foreign text in the popes' laws"): five quotations and titles, and *Authenticum Charismatis*'
   canon 579, printed only in Latin, the law the letter enacts.
