@@ -166,6 +166,9 @@ class OcrPassage:
     continues: bool = False      # opens inside the paragraph the passage before it ends
     cut: bool | None = False     # the clean-up cut it from that paragraph (`continues` is this
                                  # or a tracked fix's `continues: true`); None: not recorded
+    # A work built from a typed transcription: the runs it sets in italics, in order
+    # (`ocr/typed.py`); the adapter reads them, the check does not.
+    italics: list[str] | None = None
 
     @property
     def base(self) -> str:
