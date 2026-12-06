@@ -1732,21 +1732,63 @@ def _augustine_treatise_head(filename, elem, parent_map=None) -> _Head:
     return _Head(number, title, lines, cut=cut)
 
 
-# Against the Fundamental Epistle quotes Mani's letter at length inside Augustine's own
-# paragraphs. Each long quotation is cut out into a paragraph of its own (Carter, 6 Dec
-# 2026), by (paragraph, first words, last words); the "he says" inside it stays with it,
-# and the pieces after it are `<paragraph>b`, `<paragraph>c`. Chapter 13's paragraph is
-# all Mani's and is not cut.
-_MANI_QUOTES = (
-    ("iv.viii.xii-p2", "12. \"These,\"", "abide in everlasting life.\""),
-    ("iv.viii.xii-p3", "13. \"May the peace,\"", "obedience to the divine precepts.\""),
-    ("iv.viii.xiii-p2", "14. \"Of that matter,\"", "remained liable to corruption and death.\""),
-    ("iv.viii.xiii-p3", "15. \"Accordingly,\"", "nature of light from that of darkness.\""),
-    ("iv.viii.xvi-p2", "\"In one direction on the border", "the five natures of the pestiferous land.\""),
-    ("iv.viii.xxix-p2", "\"Here,\" he says, \"was boundless", "the five natures of the pestiferous region.\""))
-_MANI_PARAGRAPHS = frozenset({"iv.viii.xii-p2", "iv.viii.xii-p3", "iv.viii.xiii-p2",
-                              "iv.viii.xiii-p3", "iv.viii.xiv-p2", "iv.viii.xvi-p2b",
-                              "iv.viii.xxix-p2b"})
+# NPNF1-04's opponents quoted at length inside Augustine's own paragraphs: Mani's letter in
+# the Fundamental Epistle, Petilian's second letter in Against Petilian III, and Cyprian's
+# address opening the Council of Carthage (On Baptism VI.6). Each quotation is cut out into
+# a paragraph of its own (Carter, 6 Dec 2026), credited to its speaker, by (paragraph, its
+# first words, its last words, speaker, the name a label gives him); a paragraph's
+# quotations are listed in reading order. A "he says" inside a quotation stays with it;
+# a lead-in before it stays Augustine's. The pieces of a paragraph after its first are
+# `<paragraph>b`, `<paragraph>c`, …. Short phrases worked into his sentences, Scripture,
+# Augustine quoting his own earlier letter, and his reports of what Petilian says ("He
+# says that I slide…") stay his.
+_MANI = ("Mani", "Mani's letter")
+_PETILIAN = ("Petilian the Donatist", "Petilian")
+_QUOTATIONS = (
+    ("iv.viii.xii-p2", '12. "These,"', 'abide in everlasting life."', *_MANI),
+    ("iv.viii.xii-p3", '13. "May the peace,"', 'obedience to the divine precepts."', *_MANI),
+    ("iv.viii.xiii-p2", '14. "Of that matter,"', 'remained liable to corruption and death."',
+     *_MANI),
+    ("iv.viii.xiii-p3", '15. "Accordingly,"', 'nature of light from that of darkness."', *_MANI),
+    ("iv.viii.xiv-p2", '16. "In the beginning,', 'can ever move or disturb them."', *_MANI),
+    ("iv.viii.xvi-p2", '"In one direction on the border',
+     'the five natures of the pestiferous land."', *_MANI),
+    ("iv.viii.xxix-p2", '"Here," he says, "was boundless',
+     'the five natures of the pestiferous region."', *_MANI),
+    ("v.iv.viii.vi-p1", '"Ye have read,"', 'judging of our actions."',
+     "Cyprian of Carthage", "Cyprian of Carthage"),
+    ("v.v.v.xiv-p2", '"Let those men cast in', 'the water wherein they washed;"', *_PETILIAN),
+    ("v.v.v.xxii-p1", '"I bind you in your', 'I bind and convince you."', *_PETILIAN),
+    ("v.v.v.xxvii-p1", '"to that argument of your', 'have imagined what was probable."',
+     *_PETILIAN),
+    ("v.v.v.xxvii-p1", '"Who is the man, and', 'to be examined by him."', *_PETILIAN),
+    ("v.v.v.xxx-p1", '"that you are unacquainted with', 'to be examined by him."', *_PETILIAN),
+    ("v.v.v.xxxi-p1", '"is the word that I', 'receives not faith but guilt."', *_PETILIAN),
+    ("v.v.v.xxxv-p3", '"since both prophets and apostles', 'believe with a good conscience?"',
+     *_PETILIAN),
+    ("v.v.v.xxxvi-p1", '"Yet you obstinately aver that',
+     'criminals whom we justly condemned."', *_PETILIAN),
+    ("v.v.v.xxxvi-p1", '"I will demonstrate in my', 'those whom we cast out."', *_PETILIAN),
+    ("v.v.v.xliv-p1", '"This being so, brethren, what',
+     'treasure, bringeth forth evil things,\u2019"', *_PETILIAN),
+    ("v.v.v.l-p2", '"This is the commandment of', 'flee ye to a third"', *_PETILIAN),
+    ("v.v.v.li-p1", '"This assertion is meaningless, and', 'in the name of C\u00e6cilianus."',
+     *_PETILIAN),
+    ("v.v.v.lii-p1", '"of one that gives in', 'receives not faith but guilt."', *_PETILIAN),
+    ("v.v.v.lii-p1", '"For everything has its existence',
+     'his washing profiteth him nothing.\u2019"', *_PETILIAN),
+    ("v.v.v.lii-p1", '"For everything has its existence', 'born again of good seed."',
+     *_PETILIAN),
+    ("v.v.v.lii-p1", '"This being so, brethren, what', 'men gather grapes of thorns?\u2019"',
+     *_PETILIAN),
+    ("v.v.v.lii-p1", '"\u2018A good man, out of', 'his washing profiteth him nothing,\u2019"',
+     *_PETILIAN),
+    ("v.v.v.lii-p1", '"Where is now that voice,', 'the root of the Christian."', *_PETILIAN),
+    ("v.v.v.liii-p1", '"He who said, \u2018I planted,', 'confirmed what we had done?\u2019"',
+     *_PETILIAN),
+    ("v.v.v.liv-p1", '"those words of the apostle,', 'in whom ye have believed?"', *_PETILIAN))
+# The pieces `_split_quotations` cut out, by paragraph id: (speaker, label name).
+_QUOTED_IDS: dict[str, tuple[str, str]] = {}
 
 
 # NPNF1-04: the opponents whose words Augustine's works print paragraph by paragraph to
@@ -1761,13 +1803,20 @@ _NPNF104_SPEAKERS = {
                "Fortunatus the Manichaean", "Fortunatus", False),
     "iv.ix": (re.compile(_SPEAKER_OPENING + r"Faustus said\s*:"),
               "Faustus the Manichaean", "Faustus", True),
-    "v.v.iv": (re.compile(_SPEAKER_OPENING + r"Petilianus said\s*:"),
+    # Book II quotes Petilian's letter section by section, the first after "In the very
+    # beginning of the letter".
+    "v.v.iv": (re.compile(_SPEAKER_OPENING + r"(?:In the very beginning of the letter )?"
+                                             r"Petilianus said\s*:"),
                "Petilian the Donatist", "Petilian", False),
-    "iv.viii": (_MANI_PARAGRAPHS, "Mani", "Mani's letter", False),
-    # The Council of Carthage's sentences (On Baptism, Books VI and VII).
-    **{div: (re.compile(_SPEAKER_OPENING + r"(?:Likewise |Also |And )?"
-                        r"(?P<who>[A-Z][a-zæ]+(?: [A-Z][a-zæ]+)? (?:of|from) "
-                        r"[A-Z][\w æ]+?)\s+said\s*:"), None, None, False)
+    # Only the quotations `_QUOTATIONS` cuts out (Mani's; Petilian's in Book III).
+    "iv.viii": (None, None, None, False),
+    "v.v.v": (None, None, None, False),
+    # The Council of Carthage's sentences (On Baptism, Books VI and VII): "Caecilius of
+    # Bilta said:", "The elder Felix of Migirpa said:", "Also another Felix of Ammacura
+    # said:", "Demetrius of the Lesser Leptis said:", "Dativus of Badiæ said \"…".
+    **{div: (re.compile(_SPEAKER_OPENING + r"(?:Likewise |Also |And )?(?:[Aa]nother )?"
+                        r"(?:The elder )?(?P<who>[A-Z][a-zæ]+(?: [A-Z][a-zæ]+)? (?:of|from) "
+                        r"(?:the )?[A-Z][\w æ]+?)\s+said\s*(?::|(?=\"))"), None, None, False)
        for div in ("v.iv.viii", "v.iv.ix")}}
 _AUGUSTINE_SPEAKS = re.compile(_SPEAKER_OPENING + r"Augustine?\s*(?:said|says|replied|replies"
                                r"|answered|answers)\b")
@@ -1811,28 +1860,39 @@ def _slice_block(elem, a: int, b: int, new_id: str):
 
 
 def _split_quotations(root, parent_map) -> None:
-    """Cut `_MANI_QUOTES` out of their paragraphs, in place."""
+    """Cut `_QUOTATIONS` out of their paragraphs, in place, and record the pieces in
+    `_QUOTED_IDS`."""
     blocks = {e.get("id"): e for e in root.iter("p") if e.get("id")}
-    for pid, first, last in _MANI_QUOTES:
+    by_paragraph: dict[str, list] = {}
+    for pid, first, last, speaker, short in _QUOTATIONS:
+        by_paragraph.setdefault(pid, []).append((first, last, (speaker, short)))
+    for pid, quotes in by_paragraph.items():
         p = blocks[pid]
         text = "".join(p.itertext())
-        found = [list(re.finditer(r"\s+".join(map(re.escape, end.split())), text))
-                 for end in (first, last)]
-        if any(len(f) != 1 for f in found):
-            raise ValueError(f"{pid}: the quotation's ends are not printed once")
-        a, b = found[0][0].start(), found[1][0].end()
-        bounds = sorted({0, a, b, len(text)})
+        spans, at = [], 0
+        for first, last, who in quotes:
+            m1 = re.compile(r"\s+".join(map(re.escape, first.split()))).search(text, at)
+            m2 = m1 and re.compile(r"\s+".join(map(re.escape, last.split()))).search(
+                text, m1.end())
+            if not (m1 and m2):
+                raise ValueError(f"{pid}: the quotation {first!r} … {last!r} is not printed")
+            spans.append((m1.start(), m2.end(), who))
+            at = m2.end()
+        bounds = sorted({0, len(text)} | {x for a, b, _ in spans for x in (a, b)})
         pieces = [(x, y) for x, y in zip(bounds, bounds[1:]) if text[x:y].strip()]
         parent = parent_map[p]
-        at = list(parent).index(p)
+        where = list(parent).index(p)
         parent.remove(p)
         for k, (x, y) in enumerate(pieces):
-            piece = _slice_block(p, x, y, pid if k == 0 else pid + "bcd"[k - 1])
-            # A piece opens and closes without the space between it and its neighbour.
+            piece = _slice_block(p, x, y, pid if k == 0 else pid + "bcdefghijklmn"[k - 1])
+            # A piece opens without the space between it and the piece before.
             if piece.text:
                 piece.text = piece.text.lstrip()
-            parent.insert(at + k, piece)
+            parent.insert(where + k, piece)
             parent_map[piece] = parent
+            who = next((w for a, b, w in spans if (a, b) == (x, y)), None)
+            if who is not None:
+                _QUOTED_IDS[piece.get("id")] = who
 
 
 def _speakers_of(filename, div_id):
@@ -1866,10 +1926,11 @@ def _speaker_runs(filename, elem, head, parent_map):
             if runs:
                 runs[-1][2].append(b)
             continue
-        m = pattern.match(t) if hasattr(pattern, "match") else b.get("id") in pattern
-        if m:
-            who = name or _ascii_ae(m.group("who"))
-            current = [who, short or who, [b]]
+        quoted = _QUOTED_IDS.get(b.get("id"))
+        m = pattern.match(t) if pattern is not None and quoted is None else None
+        if quoted is not None or m:
+            who, short_name = quoted or (name or _ascii_ae(m.group("who")), None)
+            current = [who, short_name or short or who, [b]]
             runs.append(current)
         elif current is not None and current[0] is not None and runs_on \
                 and not _AUGUSTINE_SPEAKS.match(t):
@@ -1882,7 +1943,7 @@ def _speaker_runs(filename, elem, head, parent_map):
     if not runs:
         return [(elem, None, "")]
     # Head lines before the first run stay with it, in `elem`.
-    out, last = [], None
+    out, last, seen = [], None, {}
     for k, (who, short_name, run) in enumerate(runs):
         first = next(b for b in run if _text(b) and id(b) not in cut)
         m = _SECTION.match(_text(first))
@@ -1900,6 +1961,11 @@ def _speaker_runs(filename, elem, head, parent_map):
             _PART_DIVS.add(part.get("id"))
             where = f", section {m.group(1)}" if m else \
                 (f", after section {last}" if last else ", continued")
+            # Pieces cut from one paragraph share their place: numbered, so every
+            # reference stays unique ("after section 64 (2)").
+            seen[where] = seen.get(where, 0) + 1
+            if seen[where] > 1:
+                where += f" ({seen[where]})"
             suffix = where + (f" · {short_name}" if who else "")
         for b in run:
             n = _SECTION.match(_text(b) or "")

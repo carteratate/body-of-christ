@@ -66,10 +66,28 @@
   "collection": "church-fathers",
   "document_id": "356dc154-3690-5eba-80b0-61dd00b0e7ea",
   "title": "On Baptism, Against the Donatists",
+  "first_anchor": "v.iv.viii.vi/from-p1b",
+  "last_anchor": "v.iv.viii.vi/from-p1b",
+  "label": "Cyprian, on rebaptism; answered by Augustine",
+  "basis": "Cyprian's sentence at the Council of Carthage (256), on rebaptizing those baptized by heretics, which Augustine quotes in order to answer it; the work answers it in what follows."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "356dc154-3690-5eba-80b0-61dd00b0e7ea",
+  "title": "On Baptism, Against the Donatists",
   "first_anchor": "v.iv.viii.viii",
   "last_anchor": "v.iv.viii.viii",
   "label": "Caecilius of Bilta, at the Council of Carthage (256), on rebaptism; answered by Augustine",
   "basis": "Caecilius of Bilta's sentence at the Council of Carthage (256), on rebaptizing those baptized by heretics, which Augustine quotes in order to answer it; the work answers it in what follows."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "356dc154-3690-5eba-80b0-61dd00b0e7ea",
+  "title": "On Baptism, Against the Donatists",
+  "first_anchor": "v.iv.viii.ix",
+  "last_anchor": "v.iv.viii.ix",
+  "label": "Felix of Migirpa, at the Council of Carthage (256), on rebaptism; answered by Augustine",
+  "basis": "Felix of Migirpa's sentence at the Council of Carthage (256), on rebaptizing those baptized by heretics, which Augustine quotes in order to answer it; the work answers it in what follows."
  },
  {
   "collection": "church-fathers",
@@ -174,6 +192,15 @@
   "collection": "church-fathers",
   "document_id": "356dc154-3690-5eba-80b0-61dd00b0e7ea",
   "title": "On Baptism, Against the Donatists",
+  "first_anchor": "v.iv.viii.xxii",
+  "last_anchor": "v.iv.viii.xxii",
+  "label": "Dativus of Badiae, at the Council of Carthage (256), on rebaptism; answered by Augustine",
+  "basis": "Dativus of Badiae's sentence at the Council of Carthage (256), on rebaptizing those baptized by heretics, which Augustine quotes in order to answer it; the work answers it in what follows."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "356dc154-3690-5eba-80b0-61dd00b0e7ea",
+  "title": "On Baptism, Against the Donatists",
   "first_anchor": "v.iv.viii.xxiii",
   "last_anchor": "v.iv.viii.xxiii",
   "label": "Successus of Abbir Germaniciana, at the Council of Carthage (256), on rebaptism; answered by Augustine",
@@ -239,8 +266,8 @@
   "title": "On Baptism, Against the Donatists",
   "first_anchor": "v.iv.viii.xxx",
   "last_anchor": "v.iv.viii.xxx",
-  "label": "Another Januarius of Vicus Caesaris, at the Council of Carthage (256), on rebaptism; answered by Augustine",
-  "basis": "Another Januarius of Vicus Caesaris's sentence at the Council of Carthage (256), on rebaptizing those baptized by heretics, which Augustine quotes in order to answer it; the work answers it in what follows."
+  "label": "Januarius of Vicus Caesaris, at the Council of Carthage (256), on rebaptism; answered by Augustine",
+  "basis": "Januarius of Vicus Caesaris's sentence at the Council of Carthage (256), on rebaptizing those baptized by heretics, which Augustine quotes in order to answer it; the work answers it in what follows."
  },
  {
   "collection": "church-fathers",
@@ -248,8 +275,8 @@
   "title": "On Baptism, Against the Donatists",
   "first_anchor": "v.iv.viii.xxxi",
   "last_anchor": "v.iv.viii.xxxi",
-  "label": "Another Secundinus of Carpis, at the Council of Carthage (256), on rebaptism; answered by Augustine",
-  "basis": "Another Secundinus of Carpis's sentence at the Council of Carthage (256), on rebaptizing those baptized by heretics, which Augustine quotes in order to answer it; the work answers it in what follows."
+  "label": "Secundinus of Carpis, at the Council of Carthage (256), on rebaptism; answered by Augustine",
+  "basis": "Secundinus of Carpis's sentence at the Council of Carthage (256), on rebaptizing those baptized by heretics, which Augustine quotes in order to answer it; the work answers it in what follows."
  },
  {
   "collection": "church-fathers",
@@ -266,8 +293,8 @@
   "title": "On Baptism, Against the Donatists",
   "first_anchor": "v.iv.viii.xxxiii",
   "last_anchor": "v.iv.viii.xxxiii",
-  "label": "Another Felix of Uthina, at the Council of Carthage (256), on rebaptism; answered by Augustine",
-  "basis": "Another Felix of Uthina's sentence at the Council of Carthage (256), on rebaptizing those baptized by heretics, which Augustine quotes in order to answer it; the work answers it in what follows."
+  "label": "Felix of Uthina, at the Council of Carthage (256), on rebaptism; answered by Augustine",
+  "basis": "Felix of Uthina's sentence at the Council of Carthage (256), on rebaptizing those baptized by heretics, which Augustine quotes in order to answer it; the work answers it in what follows."
  },
  {
   "collection": "church-fathers",
@@ -327,10 +354,37 @@
   "collection": "church-fathers",
   "document_id": "356dc154-3690-5eba-80b0-61dd00b0e7ea",
   "title": "On Baptism, Against the Donatists",
+  "first_anchor": "v.iv.viii.xl",
+  "last_anchor": "v.iv.viii.xl",
+  "label": "Felix of Ammacura, at the Council of Carthage (256), on rebaptism; answered by Augustine",
+  "basis": "Felix of Ammacura's sentence at the Council of Carthage (256), on rebaptizing those baptized by heretics, which Augustine quotes in order to answer it; the work answers it in what follows."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "356dc154-3690-5eba-80b0-61dd00b0e7ea",
+  "title": "On Baptism, Against the Donatists",
+  "first_anchor": "v.iv.viii.xli",
+  "last_anchor": "v.iv.viii.xli",
+  "label": "Januarius of Muzuli, at the Council of Carthage (256), on rebaptism; answered by Augustine",
+  "basis": "Januarius of Muzuli's sentence at the Council of Carthage (256), on rebaptizing those baptized by heretics, which Augustine quotes in order to answer it; the work answers it in what follows."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "356dc154-3690-5eba-80b0-61dd00b0e7ea",
+  "title": "On Baptism, Against the Donatists",
   "first_anchor": "v.iv.viii.xlii",
   "last_anchor": "v.iv.viii.xlii",
   "label": "Adelphius of Thasbalte, at the Council of Carthage (256), on rebaptism; answered by Augustine",
   "basis": "Adelphius of Thasbalte's sentence at the Council of Carthage (256), on rebaptizing those baptized by heretics, which Augustine quotes in order to answer it; the work answers it in what follows."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "356dc154-3690-5eba-80b0-61dd00b0e7ea",
+  "title": "On Baptism, Against the Donatists",
+  "first_anchor": "v.iv.viii.xliii",
+  "last_anchor": "v.iv.viii.xliii",
+  "label": "Demetrius of the Lesser Leptis, at the Council of Carthage (256), on rebaptism; answered by Augustine",
+  "basis": "Demetrius of the Lesser Leptis's sentence at the Council of Carthage (256), on rebaptizing those baptized by heretics, which Augustine quotes in order to answer it; the work answers it in what follows."
  },
  {
   "collection": "church-fathers",
@@ -417,6 +471,15 @@
   "collection": "church-fathers",
   "document_id": "356dc154-3690-5eba-80b0-61dd00b0e7ea",
   "title": "On Baptism, Against the Donatists",
+  "first_anchor": "v.iv.ix.x",
+  "last_anchor": "v.iv.ix.x",
+  "label": "Felix of Marazana, at the Council of Carthage (256), on rebaptism; answered by Augustine",
+  "basis": "Felix of Marazana's sentence at the Council of Carthage (256), on rebaptizing those baptized by heretics, which Augustine quotes in order to answer it; the work answers it in what follows."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "356dc154-3690-5eba-80b0-61dd00b0e7ea",
+  "title": "On Baptism, Against the Donatists",
   "first_anchor": "v.iv.ix.xi",
   "last_anchor": "v.iv.ix.xi",
   "label": "Paul of Bobba, at the Council of Carthage (256), on rebaptism; answered by Augustine",
@@ -464,8 +527,8 @@
   "title": "On Baptism, Against the Donatists",
   "first_anchor": "v.iv.ix.xvi",
   "last_anchor": "v.iv.ix.xvi",
-  "label": "Another Saturninus of Tucca, at the Council of Carthage (256), on rebaptism; answered by Augustine",
-  "basis": "Another Saturninus of Tucca's sentence at the Council of Carthage (256), on rebaptizing those baptized by heretics, which Augustine quotes in order to answer it; the work answers it in what follows."
+  "label": "Saturninus of Tucca, at the Council of Carthage (256), on rebaptism; answered by Augustine",
+  "basis": "Saturninus of Tucca's sentence at the Council of Carthage (256), on rebaptizing those baptized by heretics, which Augustine quotes in order to answer it; the work answers it in what follows."
  },
  {
   "collection": "church-fathers",
@@ -552,10 +615,28 @@
   "collection": "church-fathers",
   "document_id": "356dc154-3690-5eba-80b0-61dd00b0e7ea",
   "title": "On Baptism, Against the Donatists",
+  "first_anchor": "v.iv.ix.xxvi",
+  "last_anchor": "v.iv.ix.xxvi",
+  "label": "Lucius of Membresa, at the Council of Carthage (256), on rebaptism; answered by Augustine",
+  "basis": "Lucius of Membresa's sentence at the Council of Carthage (256), on rebaptizing those baptized by heretics, which Augustine quotes in order to answer it; the work answers it in what follows."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "356dc154-3690-5eba-80b0-61dd00b0e7ea",
+  "title": "On Baptism, Against the Donatists",
+  "first_anchor": "v.iv.ix.xxvii",
+  "last_anchor": "v.iv.ix.xxvii",
+  "label": "Felix of Buslaceni, at the Council of Carthage (256), on rebaptism; answered by Augustine",
+  "basis": "Felix of Buslaceni's sentence at the Council of Carthage (256), on rebaptizing those baptized by heretics, which Augustine quotes in order to answer it; the work answers it in what follows."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "356dc154-3690-5eba-80b0-61dd00b0e7ea",
+  "title": "On Baptism, Against the Donatists",
   "first_anchor": "v.iv.ix.xxviii",
   "last_anchor": "v.iv.ix.xxviii",
-  "label": "Another Saturninus of Abitini, at the Council of Carthage (256), on rebaptism; answered by Augustine",
-  "basis": "Another Saturninus of Abitini's sentence at the Council of Carthage (256), on rebaptizing those baptized by heretics, which Augustine quotes in order to answer it; the work answers it in what follows."
+  "label": "Saturninus of Abitini, at the Council of Carthage (256), on rebaptism; answered by Augustine",
+  "basis": "Saturninus of Abitini's sentence at the Council of Carthage (256), on rebaptizing those baptized by heretics, which Augustine quotes in order to answer it; the work answers it in what follows."
  },
  {
   "collection": "church-fathers",
@@ -572,8 +653,8 @@
   "title": "On Baptism, Against the Donatists",
   "first_anchor": "v.iv.ix.xxx",
   "last_anchor": "v.iv.ix.xxx",
-  "label": "Another Julianus of Marcelliana, at the Council of Carthage (256), on rebaptism; answered by Augustine",
-  "basis": "Another Julianus of Marcelliana's sentence at the Council of Carthage (256), on rebaptizing those baptized by heretics, which Augustine quotes in order to answer it; the work answers it in what follows."
+  "label": "Julianus of Marcelliana, at the Council of Carthage (256), on rebaptism; answered by Augustine",
+  "basis": "Julianus of Marcelliana's sentence at the Council of Carthage (256), on rebaptizing those baptized by heretics, which Augustine quotes in order to answer it; the work answers it in what follows."
  },
  {
   "collection": "church-fathers",
@@ -590,8 +671,8 @@
   "title": "On Baptism, Against the Donatists",
   "first_anchor": "v.iv.ix.xxxii",
   "last_anchor": "v.iv.ix.xxxii",
-  "label": "Another Victor of Assuras, at the Council of Carthage (256), on rebaptism; answered by Augustine",
-  "basis": "Another Victor of Assuras's sentence at the Council of Carthage (256), on rebaptizing those baptized by heretics, which Augustine quotes in order to answer it; the work answers it in what follows."
+  "label": "Victor of Assuras, at the Council of Carthage (256), on rebaptism; answered by Augustine",
+  "basis": "Victor of Assuras's sentence at the Council of Carthage (256), on rebaptizing those baptized by heretics, which Augustine quotes in order to answer it; the work answers it in what follows."
  },
  {
   "collection": "church-fathers",
@@ -628,6 +709,15 @@
   "last_anchor": "v.iv.ix.xxxvi",
   "label": "Peter of Hippo Diarrhytus, at the Council of Carthage (256), on rebaptism; answered by Augustine",
   "basis": "Peter of Hippo Diarrhytus's sentence at the Council of Carthage (256), on rebaptizing those baptized by heretics, which Augustine quotes in order to answer it; the work answers it in what follows."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "356dc154-3690-5eba-80b0-61dd00b0e7ea",
+  "title": "On Baptism, Against the Donatists",
+  "first_anchor": "v.iv.ix.xxxvii",
+  "last_anchor": "v.iv.ix.xxxvii",
+  "label": "Lucius of Ausafa, at the Council of Carthage (256), on rebaptism; answered by Augustine",
+  "basis": "Lucius of Ausafa's sentence at the Council of Carthage (256), on rebaptizing those baptized by heretics, which Augustine quotes in order to answer it; the work answers it in what follows."
  },
  {
   "collection": "church-fathers",
@@ -691,6 +781,15 @@
   "last_anchor": "v.iv.ix.xliv",
   "label": "Secundianus of Thambei, at the Council of Carthage (256), on rebaptism; answered by Augustine",
   "basis": "Secundianus of Thambei's sentence at the Council of Carthage (256), on rebaptizing those baptized by heretics, which Augustine quotes in order to answer it; the work answers it in what follows."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "356dc154-3690-5eba-80b0-61dd00b0e7ea",
+  "title": "On Baptism, Against the Donatists",
+  "first_anchor": "v.iv.ix.xlv",
+  "last_anchor": "v.iv.ix.xlv",
+  "label": "Aurelius of Chullabi, at the Council of Carthage (256), on rebaptism; answered by Augustine",
+  "basis": "Aurelius of Chullabi's sentence at the Council of Carthage (256), on rebaptizing those baptized by heretics, which Augustine quotes in order to answer it; the work answers it in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1024,6 +1123,15 @@
   "last_anchor": "iv.ix.xxxv/from-p12",
   "label": "Faustus the Manichaean; answered by Augustine",
   "basis": "Faustus's own words, from his Capitula, which Augustine copies section by section in order to answer them (Retractations II, 7); the work answers each in what follows."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "72e7e866-633c-5889-9aba-f2725e062c93",
+  "title": "Answer to the Letters of Petilian, the Donatist",
+  "first_anchor": "v.v.iv.i/from-p2",
+  "last_anchor": "v.v.iv.i/from-p2",
+  "label": "Petilian the Donatist; answered by Augustine",
+  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1994,6 +2102,186 @@
   "title": "Answer to the Letters of Petilian, the Donatist",
   "first_anchor": "v.v.iv.cix",
   "last_anchor": "v.v.iv.cix",
+  "label": "Petilian the Donatist; answered by Augustine",
+  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "72e7e866-633c-5889-9aba-f2725e062c93",
+  "title": "Answer to the Letters of Petilian, the Donatist",
+  "first_anchor": "v.v.v.xiv/from-p2b",
+  "last_anchor": "v.v.v.xiv/from-p2b",
+  "label": "Petilian the Donatist; answered by Augustine",
+  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "72e7e866-633c-5889-9aba-f2725e062c93",
+  "title": "Answer to the Letters of Petilian, the Donatist",
+  "first_anchor": "v.v.v.xxii/from-p1b",
+  "last_anchor": "v.v.v.xxii/from-p1b",
+  "label": "Petilian the Donatist; answered by Augustine",
+  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "72e7e866-633c-5889-9aba-f2725e062c93",
+  "title": "Answer to the Letters of Petilian, the Donatist",
+  "first_anchor": "v.v.v.xxvii/from-p1b",
+  "last_anchor": "v.v.v.xxvii/from-p1b",
+  "label": "Petilian the Donatist; answered by Augustine",
+  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "72e7e866-633c-5889-9aba-f2725e062c93",
+  "title": "Answer to the Letters of Petilian, the Donatist",
+  "first_anchor": "v.v.v.xxvii/from-p1d",
+  "last_anchor": "v.v.v.xxvii/from-p1d",
+  "label": "Petilian the Donatist; answered by Augustine",
+  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "72e7e866-633c-5889-9aba-f2725e062c93",
+  "title": "Answer to the Letters of Petilian, the Donatist",
+  "first_anchor": "v.v.v.xxx/from-p1b",
+  "last_anchor": "v.v.v.xxx/from-p1b",
+  "label": "Petilian the Donatist; answered by Augustine",
+  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "72e7e866-633c-5889-9aba-f2725e062c93",
+  "title": "Answer to the Letters of Petilian, the Donatist",
+  "first_anchor": "v.v.v.xxxi/from-p1b",
+  "last_anchor": "v.v.v.xxxi/from-p1b",
+  "label": "Petilian the Donatist; answered by Augustine",
+  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "72e7e866-633c-5889-9aba-f2725e062c93",
+  "title": "Answer to the Letters of Petilian, the Donatist",
+  "first_anchor": "v.v.v.xxxv/from-p3b",
+  "last_anchor": "v.v.v.xxxv/from-p3b",
+  "label": "Petilian the Donatist; answered by Augustine",
+  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "72e7e866-633c-5889-9aba-f2725e062c93",
+  "title": "Answer to the Letters of Petilian, the Donatist",
+  "first_anchor": "v.v.v.xxxvi/from-p1b",
+  "last_anchor": "v.v.v.xxxvi/from-p1b",
+  "label": "Petilian the Donatist; answered by Augustine",
+  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "72e7e866-633c-5889-9aba-f2725e062c93",
+  "title": "Answer to the Letters of Petilian, the Donatist",
+  "first_anchor": "v.v.v.xxxvi/from-p1d",
+  "last_anchor": "v.v.v.xxxvi/from-p1d",
+  "label": "Petilian the Donatist; answered by Augustine",
+  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "72e7e866-633c-5889-9aba-f2725e062c93",
+  "title": "Answer to the Letters of Petilian, the Donatist",
+  "first_anchor": "v.v.v.xliv/from-p1b",
+  "last_anchor": "v.v.v.xliv/from-p1b",
+  "label": "Petilian the Donatist; answered by Augustine",
+  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "72e7e866-633c-5889-9aba-f2725e062c93",
+  "title": "Answer to the Letters of Petilian, the Donatist",
+  "first_anchor": "v.v.v.l/from-p2b",
+  "last_anchor": "v.v.v.l/from-p2b",
+  "label": "Petilian the Donatist; answered by Augustine",
+  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "72e7e866-633c-5889-9aba-f2725e062c93",
+  "title": "Answer to the Letters of Petilian, the Donatist",
+  "first_anchor": "v.v.v.li/from-p1b",
+  "last_anchor": "v.v.v.li/from-p1b",
+  "label": "Petilian the Donatist; answered by Augustine",
+  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "72e7e866-633c-5889-9aba-f2725e062c93",
+  "title": "Answer to the Letters of Petilian, the Donatist",
+  "first_anchor": "v.v.v.lii/from-p1b",
+  "last_anchor": "v.v.v.lii/from-p1b",
+  "label": "Petilian the Donatist; answered by Augustine",
+  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "72e7e866-633c-5889-9aba-f2725e062c93",
+  "title": "Answer to the Letters of Petilian, the Donatist",
+  "first_anchor": "v.v.v.lii/from-p1d",
+  "last_anchor": "v.v.v.lii/from-p1d",
+  "label": "Petilian the Donatist; answered by Augustine",
+  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "72e7e866-633c-5889-9aba-f2725e062c93",
+  "title": "Answer to the Letters of Petilian, the Donatist",
+  "first_anchor": "v.v.v.lii/from-p1f",
+  "last_anchor": "v.v.v.lii/from-p1f",
+  "label": "Petilian the Donatist; answered by Augustine",
+  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "72e7e866-633c-5889-9aba-f2725e062c93",
+  "title": "Answer to the Letters of Petilian, the Donatist",
+  "first_anchor": "v.v.v.lii/from-p1h",
+  "last_anchor": "v.v.v.lii/from-p1h",
+  "label": "Petilian the Donatist; answered by Augustine",
+  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "72e7e866-633c-5889-9aba-f2725e062c93",
+  "title": "Answer to the Letters of Petilian, the Donatist",
+  "first_anchor": "v.v.v.lii/from-p1j",
+  "last_anchor": "v.v.v.lii/from-p1j",
+  "label": "Petilian the Donatist; answered by Augustine",
+  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "72e7e866-633c-5889-9aba-f2725e062c93",
+  "title": "Answer to the Letters of Petilian, the Donatist",
+  "first_anchor": "v.v.v.lii/from-p1l",
+  "last_anchor": "v.v.v.lii/from-p1l",
+  "label": "Petilian the Donatist; answered by Augustine",
+  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "72e7e866-633c-5889-9aba-f2725e062c93",
+  "title": "Answer to the Letters of Petilian, the Donatist",
+  "first_anchor": "v.v.v.liii/from-p1b",
+  "last_anchor": "v.v.v.liii/from-p1b",
+  "label": "Petilian the Donatist; answered by Augustine",
+  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "72e7e866-633c-5889-9aba-f2725e062c93",
+  "title": "Answer to the Letters of Petilian, the Donatist",
+  "first_anchor": "v.v.v.liv/from-p1b",
+  "last_anchor": "v.v.v.liv/from-p1b",
   "label": "Petilian the Donatist; answered by Augustine",
   "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
  },
