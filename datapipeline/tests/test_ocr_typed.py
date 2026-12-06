@@ -1,0 +1,95 @@
+"""A scanned work built from a typed transcription and checked against the OCR (`ocr/typed.py`)."""
+from __future__ import annotations
+
+import json
+
+from ocr.gate import evaluate
+from ocr.typed import align_ocr, disagreements, read_pearse, unsettled
+from ocr.work import Baseline, OcrPassage, WorkConfig, WorkDir
+
+PAGE = """<html><body>
+<p align="center"><b>Cyril of Alexandria, Commentary on John. Book 1.</b></p>
+<hr>
+<p align="center">[Translated by P. E. Pusey]</p>
+<p align="center"><b>INTRODUCTION.</b></p>
+<p>The Lord will give utterance<A HREF="#1"><SUP>1</SUP></A> to them
+<A NAME="p2"><SPAN CLASS=pb>|2</SPAN></A> who evangelize.</p>
+<p><b>[Introduction]</b></p>
+<p><A NAME="p3"><SPAN CLASS=pb>|3</SPAN></A> Let us now say this.</p>
+<hr>
+<p align="left"><A NAME="p1"><SPAN CLASS=pb>|vol2. p.1</SPAN></A></p>
+<p>BOOK VI.</p>
+<p align="center"><b>Cyril Arch-Bishop of Alexandria on the Gospel according to John, Book VI.</b></p>
+<hr>
+<p class="editorial">[Page running titles]</p>
+<p>2 <i>Danger of speaking.</i></p>
+<hr>
+<p>This text was transcribed by Roger Pearse.</p>
+</body></html>"""
+
+
+def test_pearse_page_read_with_pages_volumes_and_his_own_lines_left_out(tmp_path):
+    path = tmp_path / "page.htm"
+    path.write_text(PAGE, encoding="utf-8")
+    paras, volume, page = read_pearse(path)
+    assert [(p.text, p.volume, p.pages) for p in paras] == [
+        ("INTRODUCTION.", 1, ["1"]),
+        ("The Lord will give utterance to them who evangelize.", 1, ["1", "2"]),
+        ("Let us now say this.", 1, ["3"]),
+        ("BOOK VI.", 2, ["1"]),
+    ]
+    assert (volume, page) == (2, "1")
+
+
+def _passage(text: str, ocr: str, pid: str = "0001") -> OcrPassage:
+    return OcrPassage(id=pid, leaves=[10], pages=["7"], raw_ocr=ocr, cleaned=text, cut=False)
+
+
+def test_the_ocrs_own_misreadings_are_not_disagreements():
+    text = "But we believeth the Lord, and continued on the words of Christ that be true."
+    ocr = "Hut we helieveth the Lord, and con- 12 tinued on S. Matth. v. 3 the words of Chri st that he true."
+    counts = {"but": 9, "be": 9, "believeth": 1}
+    assert disagreements(_passage(text, ocr), counts=counts) == []
+
+
+def test_the_transcriptions_slips_are_disagreements():
+    text = "And thetruth of the preation is written in faith that thy fail not."
+    ocr = "And the truth of the creation is written in faith that thy faith fail not."
+    found = [(d.typed, d.ocr) for d in disagreements(_passage(text, ocr), counts={})]
+    assert found == [("thetruth", "the truth"), ("preation", "creation"), ("", "faith")]
+    d = disagreements(_passage(text, ocr))[1]
+    assert text[d.at:d.at + len(d.typed)] == "preation"
+
+
+def test_the_ocr_is_aligned_to_each_passage_in_order():
+    texts = ["one two three four five six seven eight nine ten",
+             "alpha beta gamma delta epsilon zeta eta theta iota kappa"]
+    ocr = ("noise one two three four five six seven eight nine ten "
+           "alpha beta gamma delta epsilon zeta eta theta iota kappa tail")
+    assert align_ocr(texts, ocr) == [texts[0], texts[1]]
+
+
+def _typed_work(tmp_path, settled=None):
+    works = tmp_path / "works"
+    works.mkdir(parents=True)
+    config = WorkConfig(work="typed", title="Typed", scan="scan", pages=("7", "7"),
+                        baseline=Baseline("b.html", "^S", "^E"),
+                        typed={"reader": "pearse", "files": [], "volume": 1})
+    w = WorkDir(config, root=tmp_path / "work")
+    w.save_passages([_passage("The preation of the world.", "The creation of the world.")])
+    if settled is not None:
+        (works / "typed.settled.json").write_text(json.dumps(settled), encoding="utf-8")
+    return w, works
+
+
+def test_the_gate_waits_until_every_disagreement_is_settled(tmp_path, monkeypatch):
+    w, works = _typed_work(tmp_path)
+    import ocr.typed
+    monkeypatch.setattr(ocr.typed, "WORKS_DIR", works)
+    assert [d.typed for d in unsettled(w, works)] == ["preation"]
+    result = evaluate(w, baseline=["The xqzv world."])
+    assert result.status == "pending" and "not settled" in result.reasons[0]
+
+    w, works = _typed_work(tmp_path / "b", settled=[
+        {"passage": "0001", "typed": "preation", "ocr": "creation", "why": "p. 7 prints it"}])
+    assert unsettled(w, works) == []

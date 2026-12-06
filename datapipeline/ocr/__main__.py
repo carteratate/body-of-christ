@@ -1,6 +1,8 @@
 """OCR clean-up tool (corpus-cleanup item 1.2f). Run from datapipeline/:
 
     python3 -m ocr clean   <work>             # furniture out, passages written
+    python3 -m ocr typed   <work>             # passages from a typed transcription instead
+    python3 -m ocr compare <work>             # its unsettled disagreements with the OCR
     python3 -m ocr correct <work>             # model correction, within the work's ceiling
     python3 -m ocr fix     <work>             # apply ocr/works/<work>.fixes.json
     python3 -m ocr sample  <work>             # draw the person's sample (once)
@@ -24,7 +26,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="python3 -m ocr", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="command", required=True)
-    for name in ("clean", "correct", "fix", "sample", "check", "gate", "freeze"):
+    for name in ("clean", "typed", "compare", "correct", "fix", "sample", "check", "gate", "freeze"):
         p = sub.add_parser(name)
         p.add_argument("work")
         if name == "clean":
@@ -56,6 +58,14 @@ def main(argv: list[str] | None = None) -> int:
         r = clean_work(workdir, force=args.force)
         print(f"{len(workdir.passages())} passages, {len(r.removals)} removals, "
               f"{len(r.hyphens)} line-end breaks, {len(r.notes)} note blocks")
+    elif args.command == "typed":
+        from ocr.typed import build_typed
+        print(f"{build_typed(workdir)} passages from the transcription")
+    elif args.command == "compare":
+        from ocr.typed import write_compare
+        path, n = write_compare(workdir)
+        print(f"{n} unsettled disagreements: {path}")
+        return 1 if n else 0
     elif args.command == "correct":
         from ocr.correct import AnthropicCorrector, run_correction
         res = run_correction(workdir, AnthropicCorrector(workdir.config.model),

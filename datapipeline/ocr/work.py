@@ -104,6 +104,9 @@ class WorkConfig:
     unit_closes: tuple[str, ...] = ()   # the editor's unlabelled paragraphs that close a unit
     unit_bounds: tuple[dict, ...] = ()  # bounded units: each text's first and last paragraph
     names: tuple[str, ...] = ()
+    # Built from a typed transcription of the same printing instead of the OCR, and
+    # checked against it (`ocr/typed.py`): {"reader", "files", "volume"}.
+    typed: dict | None = None
     check_note: str = ""         # what the check page tells the person about this work's text
     model: str = "claude-sonnet-5-5"
     ceiling_usd: float = 2.00
