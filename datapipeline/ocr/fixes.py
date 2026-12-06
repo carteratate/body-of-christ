@@ -57,6 +57,7 @@ def apply_fixes(workdir: WorkDir, works_dir: Path = WORKS_DIR, **clean) -> int:
     for p in passages:
         p.fixed = None
         p.continues = p.cut   # a `continues` fix taken out of the file no longer holds
+        p.text_italics = [list(span) for span in p.italics] if p.italics else None
     for fix in fixes:
         passage = by_id.get(fix["passage"])
         if passage is None:
@@ -73,9 +74,40 @@ def apply_fixes(workdir: WorkDir, works_dir: Path = WORKS_DIR, **clean) -> int:
         if text.count(fix["find"]) != 1:
             raise ValueError(f"{fix['passage']}: {fix['find']!r} occurs "
                              f"{text.count(fix['find'])} times, not once")
+        at = text.index(fix["find"])
         passage.fixed = text.replace(fix["find"], fix["replace"])
+        if passage.text_italics:
+            passage.text_italics = carry_spans(passage.text_italics, at, fix["find"],
+                                               fix["replace"])
     workdir.save_passages(passages)
     return len(fixes)
+
+
+def carry_spans(spans: list[list[int]], at: int, find: str, replace: str) -> list[list[int]]:
+    """Spans in a text after `find` at `at` became `replace`. The characters the two share
+    at either end keep their formatting; only the changed ones between are remapped: a
+    span before them keeps its place, one after them moves by the difference, and one
+    they touch keeps its start and ends where the change does or past it."""
+    head = 0
+    while head < min(len(find), len(replace)) and find[head] == replace[head]:
+        head += 1
+    tail = 0
+    while tail < min(len(find), len(replace)) - head and find[-1 - tail] == replace[-1 - tail]:
+        tail += 1
+    start, removed, added = at + head, len(find) - head - tail, len(replace) - head - tail
+    end, delta = start + removed, added - removed
+    out = []
+    for s, e in spans:
+        if e <= start:
+            out.append([s, e])
+        elif s >= end:
+            out.append([s + delta, e + delta])
+        else:
+            s2 = s if s <= start else start
+            e2 = e + delta if e >= end else start + added
+            if e2 > s2:
+                out.append([s2, e2])
+    return out
 
 
 def freeze(workdir: WorkDir, texts_dir: Path = TEXTS_DIR) -> Path:
@@ -89,7 +121,8 @@ def freeze(workdir: WorkDir, texts_dir: Path = TEXTS_DIR) -> Path:
         "gate": result.status,
         "passages": [{"id": p.id, "pages": p.pages, "leaves": p.leaves, "text": p.text,
                       **({"continues": True} if p.continues else {}),
-                      **({"italics": p.italics} if p.italics else {}),
+                      **({"italics": p.text_italics if p.text_italics is not None
+                                         else p.italics} if p.italics else {}),
                       **({"settings": p.settings} if p.settings else {})}
                      for p in workdir.passages()],
     }

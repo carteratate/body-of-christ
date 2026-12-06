@@ -166,9 +166,11 @@ class OcrPassage:
     continues: bool = False      # opens inside the paragraph the passage before it ends
     cut: bool | None = False     # the clean-up cut it from that paragraph (`continues` is this
                                  # or a tracked fix's `continues: true`); None: not recorded
-    # A work built from a typed transcription: the runs it sets in italics, in order
-    # (`ocr/typed.py`); the adapter reads them, the check does not.
-    italics: list[str] | None = None
+    # A work built from a typed transcription: the runs it sets in italics, as [start, end]
+    # in `cleaned` (`ocr/typed.py`), and as carried through the fixes into `text`
+    # (`fixes.apply_fixes`); the adapter reads them, the check does not.
+    italics: list[list[int]] | None = None
+    text_italics: list[list[int]] | None = None
     # And how it sets each paragraph apart, in order ("" for the text, "quote", "quote
     # small"), where any is.
     settings: list[str] | None = None

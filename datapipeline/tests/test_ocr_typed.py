@@ -163,3 +163,11 @@ def test_a_typed_work_with_no_passages_does_not_pass(tmp_path):
                         typed={"reader": "pearse", "files": [], "volume": 1})
     result = evaluate(WorkDir(config, root=tmp_path / "work"), baseline=["The world."])
     assert result.status == "pending" and "no passages" in result.reasons[0]
+
+
+def test_italic_spans_follow_a_fix_and_unchanged_words_keep_their_setting():
+    from ocr.fixes import carry_spans
+    text = "saying, Ye aslc and receive not."
+    spans = [[8, 32]]                      # "Ye aslc and receive not." in italics
+    fixed = carry_spans(spans, 0, "saying, Ye aslc", "saying, Ye ask")
+    assert text.replace("aslc", "ask")[fixed[0][0]:fixed[0][1]] == "Ye ask and receive not."

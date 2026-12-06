@@ -86,18 +86,64 @@ def test_the_commentary_builds_from_both_volumes():
     assert all(len(p.content) <= cs.MAX_CHARS + 600 for p in doc.passages)
 
 
-def test_scripture_in_italics_is_quoted_and_a_verse_set_out_is_an_epigraph(monkeypatch):
-    assert cs.quoted("says Isaiah, The beast shall honour Me, and so on.",
-                     ["The beast shall honour Me,"]) == "says Isaiah, “The beast shall honour Me”, and so on."
-    # One word, Greek, or a run already in quotation marks stays as it is.
-    assert cs.quoted("the Word, “In the beginning”, λόγος", ["Word,", "In the beginning", "λόγος"]) \
-        == "the Word, “In the beginning”, λόγος"
-    assert cs.quoted('He said, "Manifoldly and in many modes," and', ['"Manifoldly and in many modes,"']) \
-        == 'He said, "Manifoldly and in many modes," and'
+def _spans(text, *runs):
+    out, at = [], 0
+    for run in runs:
+        i = text.index(run, at)
+        out.append((i, i + len(run)))
+        at = i + len(run)
+    return out
+
+
+def test_scripture_in_italics_is_quoted_by_its_place_and_not_twice():
+    t = "says Isaiah, The beast shall honour Me, and so on."
+    assert cs.quoted(t, _spans(t, "The beast shall honour Me,")) \
+        == "says Isaiah, “The beast shall honour Me”, and so on."
+    # One word, Greek, or a run the text already quotes, with or without a space inside
+    # its marks, stays as it is.
+    t = 'the Word, " If Thou hadst been here" λόγος'
+    assert cs.quoted(t, _spans(t, "Word,", "If Thou hadst been here", "λόγος")) == t
+    # The run is found by its place, not its words: the italic one is the second.
+    t = "being a Man, he said, being a Man."
+    s = t.rindex("being a Man")
+    assert cs.quoted(t, [(s, s + len("being a Man"))]) == "being a Man, he said, “being a Man”."
+
+
+def test_a_verse_set_out_is_an_epigraph_and_commentary_after_it_is_not(monkeypatch):
     monkeypatch.setattr(cs, "GOSPEL_CHAPTERS", ())
-    texts = _texts([(["BOOK I.", "26 I baptize with water.", "He says, Behold the Lamb, plainly."],
-                     "7")])
-    texts[0]["passages"][0]["italics"] = ["I baptize with water.", "Behold the Lamb,"]
+    verse = "26 I baptize with water."
+    comment = "He says, Behold the Lamb, plainly, and much more of Cyril's own words here."
+    texts = _texts([(["BOOK I.", verse + " " + comment], "7")])
+    whole = verse + " " + comment
+    texts[0]["passages"][0]["italics"] = [[a + 9, b + 9] for a, b in _spans(
+        whole, "I baptize with water.", "Behold the Lamb,")]
     [section] = [s for s in cs.sections(cs.COMMENTARY_ON_JOHN, texts) if s.book]
-    assert section.heads["26 I baptize with water."] == cs.EPIGRAPH
-    assert section.paragraphs[-1] == "He says, “Behold the Lamb”, plainly."
+    assert section.heads[verse] == cs.EPIGRAPH
+    assert section.paragraphs[-1] == "He says, “Behold the Lamb”, plainly, and much more of Cyril's own words here."
+
+
+def test_quotes_stay_with_their_own_words():
+    # A quotation mark opening the next sentence does not enclose the run before it.
+    t = "He says, I am the Good Shepherd. 'Certainly therefore,' he goes on."
+    assert cs.quoted(t, _spans(t, "I am the Good Shepherd.")).startswith(
+        "He says, “I am the Good Shepherd.” 'Certainly")
+    # A run that crosses a quotation mark the text already has is left as it is.
+    t = 'that "the Son of Man" is glorified, he says.'
+    assert cs.quoted(t, _spans(t, 'the Son of Man" is glorified,')) == t
+    # Nor one that begins or ends a quotation the text already has.
+    t = '"We know," say they, "that God has spoken unto Moses": certainly.'
+    assert cs.quoted(t, _spans(t, "that God has spoken unto Moses")) == t
+    # Two quotations parted by Cyril's own short word stay two.
+    t = "He is above all, if from above, and so on."
+    assert cs.quoted(t, _spans(t, "above all,", "from above,")) \
+        == "He is “above all”, if “from above”, and so on."
+
+
+def test_a_verse_runs_on_across_an_upright_word():
+    para = cs._Para("69 And we believe and are sure that Thou art that Christ. Peter speaks "
+                    "for them all here, as one who loved Him most of all.", 1, ["1"], [])
+    t = para.text
+    para.italics = _spans(t, "And", "believe and are sure that Thou art that Christ.")
+    verse, comment = cs.split_verse(para)
+    assert verse.text == "69 And we believe and are sure that Thou art that Christ."
+    assert comment.text.startswith("Peter speaks")

@@ -87,7 +87,7 @@ class _Para:
     text: str
     page: str
     setting: str = ""
-    italics: list[str] = field(default_factory=list)
+    italics: list[tuple[int, int]] = field(default_factory=list)  # (start, end) in text
 
 
 @dataclass
@@ -108,15 +108,20 @@ class _Section:
 def read_paragraphs(data: dict) -> list[_Para]:
     out = []
     for p in data["passages"]:
-        runs = list(p.get("italics", []))
+        spans = [tuple(span) for span in p.get("italics", [])]
         settings = p.get("settings") or []
-        for k, q in enumerate(t for t in p["text"].split("\n\n") if t.strip()):
-            mine, at = [], 0
-            while runs and (i := q.find(runs[0], at)) >= 0:
-                mine.append(runs.pop(0))
-                at = i + len(mine[-1])
-            out.append(_Para(q.strip(), p["pages"][0], settings[k] if k < len(settings) else "",
-                             mine))
+        at, k = 0, 0
+        for q in p["text"].split("\n\n"):
+            body = q.strip()
+            start = at + len(q) - len(q.lstrip())
+            at += len(q) + 2
+            if not body:
+                continue
+            mine = [(max(s, start) - start, min(e, start + len(body)) - start)
+                    for s, e in spans if s < start + len(body) and e > start]
+            out.append(_Para(body, p["pages"][0], settings[k] if k < len(settings) else "",
+                             [m for m in mine if m[1] > m[0]]))
+            k += 1
     return out
 
 
