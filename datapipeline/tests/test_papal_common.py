@@ -271,10 +271,13 @@ def test_list_bodies_are_kept(built):
 @vendored
 def test_no_passage_is_a_wall_of_citations(built):
     marker = re.compile(r"AAS|Ibid\.|op\. cit\.|Cf\.")
-    # The Syllabus cites its source after each short proposition.
+    # The Syllabus cites its source after each short proposition. A wall is several
+    # citations: one or two in a short passage are the text's own (Ad Sinarum Gentem's "(Cf.
+    # John 15. 6)").
     walls = [p.anchor for slug, d in built.items() if slug != "syllabus-of-errors"
              for p in d.passages
-             if len(marker.findall(p.content)) * 1000 / len(p.content) >= 4]
+             if len(marker.findall(p.content)) >= 3
+             and len(marker.findall(p.content)) * 1000 / len(p.content) >= 4]
     assert walls == []
 
 
