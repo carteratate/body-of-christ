@@ -63,6 +63,18 @@ CRESSY_1659 = "Edited by Serenus Cressy (1659)"
 ART_AND_BOOK_1901 = "Art and Book Company edition (1901)"
 ANONYMOUS_1852 = "Anonymous translation (Dunigan, 1852)"
 ANONYMOUS_1895 = "Anonymous translation (Revell, about 1895)"
+TAULER_NOTE = ("Only the volume's sermons first printed at Leipzig in 1498, with its three "
+               "Instructions; its other sermons, first printed in 1521 and 1543, are of "
+               "doubtful or other authorship and are left out.")
+MISYN_COMPER = "Richard Misyn (1434-1435), modernized by Frances M. M. Comper (1914)"
+ROLLE_NOTE = ("A modernized text of the fifteenth-century English translation; in this copy "
+              "some of its archaic words are replaced by the glosses its notes print.")
+GARDNER_1910 = "Edited by Edmund G. Gardner (1910)"
+CELL_NOTE = ("The first treatise is an English version, with a close of its own, of Richard of "
+             "Saint Victor's Benjamin Minor; the Epistle of Prayer, the Epistle of Discretion "
+             "and the treatise of discerning of spirits are by the author of The Cloud of "
+             "Unknowing. The extracts from Margery Kempe printed with them in 1521 are not "
+             "included.")
 MECHTHILD_NOTE = ("Selected passages, in this translation's order, some shortened without a "
                   "mark; their titles are the original's. The book holds only these "
                   "extracts, not the whole work.")
@@ -86,6 +98,23 @@ EALES_1904 = "Samuel J. Eales (1904)"
 SCUDDER_1905 = "Vida D. Scudder (1905)"
 CATHERINE_LETTERS_NOTE = ("A selection of her letters, as Vida Scudder chose and translated them; "
                           "some are given in part.")
+WEBB_1903 = "Clement C. J. Webb (1903)"
+DEVOTIONS_NOTE = ("Webb's selection without the Proslogion, which TheoCorpus gives in "
+                  "Sidney Norton Deane's translation; two of its meditations and two of its "
+                  "prayers are not Anselm's.")
+KNOX_1865 = "Thomas Francis Knox (1865)"
+ANONYMOUS_1910 = "Anonymous translation (Burns Oates & Washbourne, about 1910)"
+SUSO_LIFE_NOTE = ("Written in the third person about \"the Servitor\" and finished by its "
+                  "subject late in life, partly from notes the Dominican nun Elsbeth Stagel "
+                  "took of his conversations; how much is hers is disputed.")
+WISDOM_NOTE = ("Translated from Cardinal Diepenbrock's German, with Walter Hilton's \"Parable "
+               "of the Pilgrim\", from the Scale of Perfection in Augustine Baker's "
+               "abridgement, set before it.")
+ANONYMOUS_1907 = "Anonymous translation (Christian Press Association, 1907)"
+GENOA_NOTE = ("The Life was compiled after her death from the memoirs of her confessor Cattaneo "
+              "Marabotto and her disciple Ettore Vernazza; the Treatise on Purgatory gathers "
+              "her own teaching as they recorded it; the Spiritual Dialogue was written in the "
+              "1540s by Ettore's daughter Battista Vernazza.")
 LIFE_NOTE = ("Teresa's chapter headings, left out of the original translation, follow "
              "Benedict Zimmerman's 1904 edition.")
 
@@ -264,7 +293,30 @@ HEADING_DIVS = {"teresa-life.xml": frozenset({"v"}),
 # Single paragraphs by id: in the Life, Báñez's signed note on the manuscript after
 # Teresa's last line (ch. xl) and the transcriber's page marker "{p. 479}" (Relation XI);
 # in the Castle, the printers' colophon.
-NOT_BODY_PARAGRAPHS = {"teresa-life.xml": {"viii.xli-p58": "apparatus",
+# Tauler's sermons of the Leipzig edition of 1498, by div (the "Tauler" section below).
+TAULER_SERMONS = ("v", "vi", "xiii", "xiv", "xvii", "xix", "xx", "xxi", "xxii", "xxiii",
+                  "xxiv", "xxv", "xxvi", "xxvii", "xxviii", "xxxviii", "xxxix")
+NOT_BODY_PARAGRAPHS = {
+                       # The editor's argument of the Spiritual Dialogue's three parts, set
+                       # over it in the third person ("In the first part St. Catherine
+                       # relates …").
+                       "catherine_g-life.xml": {"v-p1": "apparatus", "v-p2": "apparatus",
+                                                "v-p3": "apparatus",
+                                                "vi.xvii-p11": "apparatus"},   # "THE END"
+                       # Each Tauler sermon's text in Latin, its English the next paragraph (rule E,
+                       # 3.3: a whole Latin paragraph goes), and the printer's line after the
+                       # last Instruction.
+                       "tauler-inner_way.xml": {**{f"{d}-p2": "withheld" for d in TAULER_SERMONS},
+                                                "xl.iii-p6": "apparatus"},
+                       # The Adornment's text in Latin ("Ecce sponsus venit, / exile [sic] obviam ei."), its
+                       # English the next paragraph (rule E, 3.3: a whole Latin paragraph goes).
+                       "ruysbroeck-adornment.xml": {"iv.i-p1": "withheld", "iv.i-p2": "withheld"},
+                       # Misyn's colophons at the end of the Fire of Love's two books and of the
+                       # Mending of Life ("Explicit liber primus Incendii Amoris …", "Thus
+                       # endys the xij chapetyrs …"): the translator's, not Rolle's.
+                       "rolle-fire.xml": {pid: "apparatus" for pid in (
+                           "viii.i.xxx-p8", "viii.ii.xii-p12", "ix.xii-p24")},
+                       "teresa-life.xml": {"viii.xli-p58": "apparatus",
                                            "ix.xi-p12": "apparatus"},
                        # The printers' colophon after the Castle's last "Amen" ("HERE ENDS
                        # THE INTERIOR CASTLE … PRINTED BY THE BENEDICTINES OF STANBROOK").
@@ -426,6 +478,11 @@ TEXT_FIXES = {("desales-devout_life.xml", "iii.xvii-p2"): (("upon to you", "open
               # February 1380 to Raimondo (the document's note says some are given in
               # part); the cleaner would read it as a paragraph running on.
               ("pg7403.txt", "p704"): (("... I was breathless", "I was breathless"),),
+              # Meditation I § III's title; the file's own div title for it reads "so
+              # long as we have Him within us".
+              ("anselm-devotions.xml", "iii.iii.iii-p1"): (("so long as e we", "so long as we"),),
+              # The Life's chapter XLI: an asterisk after "etc." that calls no note.
+              ("suso-susolife.xml", "iii.xli-p4"): ((", etc. *", ", etc."),),
               # The Gutenberg file of Gerontius prints "§" as "ß" and "ï" as "Ô" (the
               # printed "§ 1" and "Kyrie eleïson").
               **{("pg48927.txt", f"p{k}"): ((f"ß{n}", f"§ {n}"), (f"ß {n}", f"§ {n}"))
@@ -948,6 +1005,12 @@ TEXT_APPARATUS = {
                     ("HODDER AND STOUGHTON'S PEOPLE'S LIBRARY", None)),
     "pg76305.txt": ((None, "CHAPTER I"), ("Transcriber’s Notes", None)),
     "pg7403.txt": ((None, "TO MONNA ALESSA DEI SARACINI"),),
+    # Historical Sketches I, of which the Turks are built: the title page, dedication and
+    # the work's own title lines; its contents; its chronological tables, to where the
+    # reading stops.
+    "pg21859.txt": ((None, "PREFATORY NOTICE."),
+                    ("THE TURKS.", ("I.", "THE MOTHER COUNTRY OF THE TURKS.")),
+                    ("CHRONOLOGICAL TABLES.", None)),
     # Bevan's Matelda (1896): her own chapters around Mechthild's, which are kept: the
     # Gleanings, the run from "The Labour of the Lord" to "Something of Paradise", and the
     # Last Poem. The rest is Bevan's: her introduction to the Gleanings, her two paragraphs
@@ -1420,6 +1483,57 @@ def _development_chapters(root):
     return _text_chapters(_cut(paras, classify, "pg35110.txt", loose=False))
 
 
+# Lectures on the History of the Turks in Their Relation to Europe (1854), the first work
+# of Historical Sketches I (Longmans, 1908; Project Gutenberg eBook 21859): Newman's
+# prefatory notice, the nine lectures in their four parts, and his two notes after them.
+# A part's number and title ("I.", "THE MOTHER COUNTRY OF THE TURKS.") lead its first
+# lecture, level 1; a lecture's number and its title in italics ("LECTURE II.", "The
+# Tartars.") lead it, the title as the label's ("Lecture II. The Tartars"); a section's
+# number ("1.") is level 2. Left out: the volume's title page and dedication, the
+# contents, the separators, the chronological tables (lists), Newman's footnotes (rule G)
+# and the rest of the volume (Cicero, Apollonius, Primitive Christianity, from his
+# Anglican years), which is not read (`NoteStyle.stop`).
+_TURKS_PART = re.compile(rf"^({_NEWMAN_ROMAN})\.$")
+_TURKS_LECTURE = re.compile(rf"^LECTURE ({_NEWMAN_ROMAN}|\d)\.$")
+_TURKS_NOTE = re.compile(r"^NOTE ON PAGE (.+)\.$")
+_TURKS_SECTION = re.compile(r"^\d+\.?$")
+
+
+def _turks_chapters(root):
+    paras = list(root[0])
+    apparatus = text_apparatus("pg21859.txt", [_text(p) for p in paras])
+    state = {"book": None, "lecture": False, "part": False}
+
+    def classify(k, text, unit):
+        if k in apparatus:
+            return "drop"
+        if text == "PREFATORY NOTICE.":
+            return _Unit(None, "Prefatory Notice")
+        if _TURKS_PART.match(text):
+            state["part"] = True
+            return _Unit(state["book"], "Part", keep=0)      # takes its first lecture's
+        if state["part"]:
+            state["part"] = False                          # the part's title, next
+            state["book"] = _caps_title(text.rstrip(","))
+            unit.book = state["book"]
+            return "heading"
+        if m := _TURKS_LECTURE.match(text):
+            n = m.group(1)
+            state["lecture"] = True
+            return _Unit(state["book"], f"Lecture {'I' if n == '1' else n}")
+        if state["lecture"] and unit is not None and unit.body == 0:
+            state["lecture"] = False
+            unit.label += ". " + text.rstrip(".")           # its title, in italics
+            return "title"
+        if m := _TURKS_NOTE.match(text):
+            return _Unit(None, f"Note on Page {m.group(1).replace('ETC', 'etc.')}")
+        if _TURKS_SECTION.match(text):
+            return "subheading"
+        return "text"
+
+    return _text_chapters(_cut(paras, classify, "pg21859.txt", loose=False))
+
+
 # The Idea of a University (no title page in the file): the preface; the nine discourses
 # of University Teaching; and University Subjects, its introductory letter, advertisement
 # and ten lectures; and Newman's note on page 478. Left out: the title lines, contents,
@@ -1573,9 +1687,10 @@ def _cloud_chapters(root):
 # Part I's seventeenth as "CHAPTER XV", which its place corrects.
 # Hilton's 1901 printing cites a whole chapter in Arabic numerals and "St" without its stop
 # ("1 Cor. 13.", "St Matt. 5."), which `scripture_reference(vulgate=True)` reads.
-# The Pensées' notes cite "Ps. 119. 36." and "Matthew, 7:7," (scripture_notes).
+# The Pensées' notes cite "Ps. 119. 36." and "Matthew, 7:7," (scripture_notes); Webb's
+# Devotions "Jerem. iii. 1." and "Cp. 1 Cor. ix. 7.".
 _EDITION_REFERENCES = frozenset({"bernard-letters.xml", "hilton-ladder.xml", "hilton-treatise.xml",
-                                 "pascal-pensees.xml"})
+                                 "pascal-pensees.xml", "anselm-devotions.xml"})
 _SCALE_HEAD = re.compile(r"^(CHAPTER|SECTION) ([IVXL]+)\b:?\s*(.*)$")
 
 
@@ -1984,6 +2099,291 @@ def _gerontius_chapters(root):
     # would read as empty.
     return [(book, div, replace(plan, any_length=True))
             for book, div, plan in _text_chapters(_cut(paras, classify, "pg48927.txt"))]
+# --------------------------------------------------------------------------- Tauler
+
+# John Tauler's sermons in Arthur Wollaston Hutton's The Inner Way (Methuen, 1901; the 1909
+# edition): only those of the first printed edition (Leipzig, 1498), which scholarship holds
+# to be Tauler's, and the three Instructions on confession printed with them (Vetter 58-60;
+# Carter, 4 Dec 2026). Left out: the title pages, Hutton's introduction, the sermons first
+# printed at Basle (1521) or Cologne (1543), I, IV to IX, XII, XIII, XV and XXVI to XXXIV
+# (Sermon V is Eckhart's, VII holds an Eckhart fragment, IX and XIII are of uncertain
+# authorship, the rest pseudo-Tauler; R1 addendum, 4 Dec 2026), each sermon's Latin text
+# (its English follows, rule E) and the notes (rule G). Each sermon's lines ("SERMON II", its
+# feast) lead it, level 1, the feast repeating the label; the edition's argument under them
+# is level 2. The checks read only the divs built (`TAULER_SCOPE`).
+TAULER_SCOPE = TAULER_SERMONS + ("xl",)
+# Sermon XI's first note, "Matt. xi. II.", prints verse 11 as a Roman II; Sermon XIV's note
+# on "God forbid that I should glory save in the Cross" cites Ephesians for Galatians vi. 14.
+_TAULER_NOTE_FIXES = {"xiv-p4.1": ("Matt. xi. II.", "Matt. xi. 11."),
+                      "xvii-p16.1": ("Eph. vi. 14.", "Gal. vi. 14.")}
+_TAULER_HEADS = ("h2", "h3", "h4", "h5")       # a feast line is set as small as h5
+
+
+def _tauler_plan(div, lead=()):
+    heads = [_text(h) for h in div if h.tag in _TAULER_HEADS and _text(h)]
+    number, feast = heads[0], heads[1:]
+    label = _clip(". ".join([_title(number)] + [_title(f).rstrip(".") for f in feast]))
+    own = tuple((h, 1, k == len(heads) - 1) for k, h in enumerate(heads))   # the last, the title
+    argument = tuple((p.get("id"), 2, False) for p in div
+                     if p.tag == "p" and p.get("class") == "ChapterSummary" and _text(p))
+    return (None, div, ChapterPlan(label=label, lead=tuple(lead) + own, headings=argument))
+
+
+def _tauler_chapters(root):
+    for note in root.iter("note"):
+        if fix := _TAULER_NOTE_FIXES.get(note.get("id")):
+            # One paragraph, its reference split by a <scripRef>: set it whole.
+            (para,) = [e for e in note if e.tag == "p"]
+            if _text(para) != fix[0]:
+                raise ValueError(f"tauler-inner_way.xml: note {note.get('id')} reads "
+                                 f"{_text(para)!r}")
+            for child in list(para):
+                para.remove(child)
+            para.text = fix[1]
+    out = [_tauler_plan(_div(root, key)) for key in TAULER_SERMONS]
+    group = _div(root, "xl")
+    lead = [(h, 1) for h in (_text(e) for e in group if e.tag in _TAULER_HEADS) if h]
+    for k, div in enumerate(_div2s(group)):
+        out.append(_tauler_plan(div, lead if k == 0 else ()))
+    return out
+
+
+# --------------------------------------------------------------------------- Ruusbroec
+
+# John of Ruusbroec's Adornment of the Spiritual Marriage (in three books), The Sparkling
+# Stone and The Book of Supreme Truth, in C. A. Wynschenk Dom's translation, edited by
+# Evelyn Underhill (Dent, 1916): each a work (D6), its title over its first chapter. A
+# chapter's lines ("CHAPTER I", its title) lead it, level 1, the title as the label's; a
+# book's lines ("HERE BEGINS", "THE FIRST BOOK") lead its first chapter, and the first book's
+# prologue is the book div's own text. One chapter (Book I, IX) prints its title as a
+# paragraph in capitals, marked the same. Left out: the title page, the contents, Underhill's
+# introduction (`editorial_divs.json`), the Adornment's text in Latin before its English
+# (rule E), the lines printed after a book's or a work's last paragraph ("The end of the
+# first book", "HERE ENDS THE BOOK OF THE ADORNMENT …") and the notes (rule G). Headings
+# printed between a chapter's paragraphs stay, level 2.
+_RUUSBROEC_WORKS = (("iv", "The Adornment of the Spiritual Marriage"),
+                    ("v", "The Sparkling Stone"), ("vi", "The Book of Supreme Truth"))
+_RUUSBROEC_HEADS = ("h1", "h2", "h3")
+
+
+def _ruusbroec_heads(div) -> list[str]:
+    """The heading lines over a div's text (not a closing line after it, "HERE ENDS …")."""
+    heads = []
+    for el in div:
+        if el.tag in _RUUSBROEC_HEADS and _text(el):
+            heads.append(_text(el))
+        elif isinstance(el.tag, str) and (_text(el) or len(el)):
+            break
+    return heads
+
+
+def _ruusbroec_plan(book, div, work_key, work_label, lead=()):
+    heads = _ruusbroec_heads(div)
+    if len(heads) == 1:
+        first = next((p for p in div if p.tag == "p" and _text(p)), None)
+        if first is not None and _caps(_text(first)):
+            # Book I, IX prints its title as a paragraph in capitals: it leads the
+            # chapter as a heading line, as the others' do.
+            div.remove(first)
+            heads.append(_text(first))
+    number, title = heads[0], (heads[1] if len(heads) > 1 else None)
+    label = _title(number.rstrip(". "))
+    if title:
+        label += ". " + _caps_title(title)
+    own = tuple((h, 1, k == len(heads) - 1) for k, h in enumerate(heads))
+    # Headings printed between the chapter's paragraphs (Book II, LXIII's "The Gift of
+    # Fear" and the six after it) become paragraphs of their own, level 2; a line after the
+    # last paragraph closes a book or a work ("HERE ENDS …") and goes.
+    kids = list(div)
+    texts = [k for k, el in enumerate(kids) if el.tag == "p" and _text(el)]
+    inner = []
+    for k, el in enumerate(kids):
+        if el.tag in _RUUSBROEC_HEADS and _text(el) and texts and texts[0] < k < texts[-1]:
+            para = Element("p", {"id": el.get("id"), "class": _HEAD_CLASS})
+            para.text = _text(el)
+            div.remove(el)
+            div.insert(k, para)
+            inner.append((el.get("id"), 2, False))
+    return (book, div, ChapterPlan(label=_clip(label), lead=tuple(lead) + own,
+                                   headings=tuple(inner), work_key=work_key,
+                                   work_label=work_label))
+
+
+def _ruusbroec_chapters(root):
+    out = []
+    for key, name in _RUUSBROEC_WORKS:
+        work = _div(root, key)
+        pending = [(h, 1) for h in _ruusbroec_heads(work)]
+        parts = _div2s(work)
+        books = [d for d in parts if [c for c in d if isinstance(c.tag, str) and c.tag == "div3"]]
+        if not books:                              # The Sparkling Stone, Supreme Truth
+            for k, chapter in enumerate(parts):
+                out.append(_ruusbroec_plan(None, chapter, key, name, pending if k == 0 else ()))
+            continue
+        for book_div in books:
+            heads = _ruusbroec_heads(book_div)
+            book = _caps_title(next(h for h in heads if h.startswith("THE ")))
+            chapters = [c for c in book_div if isinstance(c.tag, str) and c.tag == "div3"]
+            if any(p.tag == "p" and _text(p) for p in book_div):
+                # The first book's prologue: the book div's own text, under its lines.
+                out.append((book, book_div, ChapterPlan(
+                    label="Prologue", lead=tuple(pending) + tuple(
+                        (h, 1, h.startswith("PROLOGUE")) for h in heads),
+                    work_key=key, work_label=name)))
+                pending = []
+                lead_next = ()
+            else:
+                lead_next = tuple(pending) + tuple((h, 1) for h in heads)
+                pending = []
+            for k, chapter in enumerate(chapters):
+                out.append(_ruusbroec_plan(book, chapter, key, name, lead_next if k == 0 else ()))
+    return out
+
+
+# --------------------------------------------------------------------------- Rolle
+
+# Richard Rolle's The Fire of Love and The Mending of Life, in Richard Misyn's English of
+# 1434-1435 as Frances Comper modernized it (Methuen, 1914; the 1920 edition): each a work
+# (D6). The Fire of Love is Rolle's prologue and its two books, its chapters each under
+# "CHAPTER I" and its rubric in capitals (the edition's ChapterSummary), both level 1, the
+# rubric as the label's title; the edition's title lines lead the prologue and the first
+# chapter of each work. Left out: the title page, Comper's introduction, abbreviations and
+# prefaces, the Office of Rolle (its Legenda and Miracles, the Hampole nuns' liturgy for
+# him, not his), Misyn's prologue (the translator's), Comper's notes, bibliography and
+# glossary at the end (`editorial_divs.json`) and the notes (rule G).
+_ROLLE_HEADS = ("h1", "h2", "h3", "h4")
+
+
+def _rolle_heads(div) -> list[str]:
+    heads = []
+    for el in div:
+        if el.tag in _ROLLE_HEADS and _text(el):
+            heads.append(_text(el))
+        elif isinstance(el.tag, str) and (_text(el) or len(el)):
+            break
+    return heads
+
+
+def _rolle_plan(book, div, key, name, lead=()):
+    heads = _rolle_heads(div)
+    title_p = next((p for p in div if p.tag == "p" and _text(p)), None)
+    if title_p is None or not _caps(_text(title_p)):
+        title_p = None
+    label = _title(heads[-1].rstrip(". "))
+    if title_p is not None:
+        label += ". " + _caps_title(_text(title_p).rstrip(". "))
+    own = tuple((h, 1, title_p is None and k == len(heads) - 1) for k, h in enumerate(heads))
+    return (book, div, ChapterPlan(
+        label=_clip(label), lead=tuple(lead) + own, work_key=key, work_label=name,
+        headings=((title_p.get("id"), 1, True),) if title_p is not None else ()))
+
+
+def _rolle_chapters(root):
+    out = []
+    # The Fire of Love: Rolle's prologue (the edition's title over Misyn's and Rolle's
+    # prologues leads it), then the two books.
+    title = [(h, 1) for h in _rolle_heads(_div(root, "vii"))]
+    prologue = _div(root, "vii.ii")
+    out.append((None, prologue, ChapterPlan(
+        label="Prologue", lead=tuple(title) + tuple(
+            (h, 1, True) for h in _rolle_heads(prologue)),
+        work_key="viii", work_label="The Fire of Love")))
+    fire = _div(root, "viii")
+    pending = [(h, 1) for h in _rolle_heads(fire)]
+    for book_div in _div2s(fire):
+        heads = _rolle_heads(book_div)
+        book = _title(heads[0].rstrip(". "))
+        lead = pending + [(h, 1) for h in heads]
+        pending = []
+        for k, chapter in enumerate(d for d in book_div if isinstance(d.tag, str)
+                                    and d.tag == "div3"):
+            out.append(_rolle_plan(book, chapter, "viii", "The Fire of Love",
+                                   lead if k == 0 else ()))
+    mending = _div(root, "ix")
+    lead = [(h, 1) for h in _rolle_heads(mending)]
+    # Comper's notes, bibliography and glossary stand in the last div after the twelve
+    # chapters ("Notes", ix.xiii; `editorial_divs.json`).
+    chapters = [d for d in _div2s(mending) if (d.get("title") or "").startswith("CHAPTER")]
+    for k, chapter in enumerate(chapters):
+        out.append(_rolle_plan(None, chapter, "ix", "The Mending of Life",
+                               lead if k == 0 else ()))
+    return out
+
+
+# --------------------------------------------------------------------------- The Cell of Self-Knowledge
+
+# The Cell of Self-Knowledge: the seven treatises Henry Pepwell printed in 1521, in Edmund
+# G. Gardner's edition (Chatto & Windus, 1910). Six are built, each a work (D6) credited as
+# Gardner and later scholarship hold: Benjamin, an English version of Richard of Saint
+# Victor's Benjamin Minor with a close of the translator's own (anonymous, as the Cloud's
+# author is), in its ten chapters; Catherine of Siena's Divers Doctrines (from Raymond of
+# Capua's Life, by way of Caxton); Walter Hilton's Song of Angels; and the Epistle of
+# Prayer, the Epistle of Discretion and the treatise Of Discerning of Spirits, by the author
+# of The Cloud of Unknowing. Each piece's title line leads it, level 1, and Pepwell's rubric
+# under it ("HERE FOLLOWETH …") is level 2; Benjamin's chapters are each under "CAPITULUM I"
+# and their title in capitals. Left out: the title page, Gardner's introduction, the third
+# treatise (the extracts from Margery Kempe; the spec leaves them out), the index of names,
+# CCEL's indexes (the checks read only the divs built, `CELL_SCOPE`) and Gardner's notes
+# (rule G).
+CELL_SCOPE = ("iii", "iv", "vi", "vii", "viii", "ix")
+_CELL_HEADS = ("h2", "h3")
+
+
+def _cell_heads(div) -> list[str]:
+    heads = []
+    for el in div:
+        if el.tag in _CELL_HEADS and _text(el):
+            heads.append(_text(el))
+        elif el.tag == "p" and not _text(el):
+            continue                                  # a page break's empty paragraph
+        elif isinstance(el.tag, str) and (_text(el) or len(el)):
+            break
+    return heads
+
+
+def _cell_titles(div) -> list:
+    """The capitals paragraphs under a div's heading lines: a chapter's title, a rubric."""
+    out = []
+    for el in div:
+        if el.tag in _CELL_HEADS or (el.tag == "p" and not _text(el)):
+            continue
+        if el.tag == "p" and el.get("class") == "Centered" and _caps(_text(el)):
+            out.append(el)
+            continue
+        break
+    return out
+
+
+def _cell_chapters(root):
+    out = []
+    for key in CELL_SCOPE:
+        work = _div(root, key)
+        heads = _cell_heads(work)
+        name = _caps_title(re.sub(r"^[IVX]+\. ", "", work.get("title").strip()))
+        chapters = _div2s(work)
+        if not chapters:
+            rubric = _cell_titles(work)
+            out.append((None, work, ChapterPlan(
+                label=_clip(name), lead=tuple((h, 1, True) for h in heads),
+                headings=tuple((p.get("id"), 2, False) for p in rubric), work_key=key)))
+            continue
+        # Benjamin's prologue is the treatise div's own text, under its title and "THE
+        # PROLOGUE" (a heading after an empty paragraph, so read from all the div's lines).
+        own_heads = [_text(h) for h in work if h.tag in _CELL_HEADS and _text(h)]
+        out.append((None, work, ChapterPlan(
+            label="Prologue", work_key=key, work_label=name,
+            lead=tuple((h, 1, h == own_heads[-1]) for h in own_heads))))
+        for chapter in chapters:
+            own = _cell_heads(chapter)
+            title = _cell_titles(chapter)
+            label = _title(own[0])
+            if title:
+                label += ". " + _caps_title(_text(title[0]))
+            out.append((None, chapter, ChapterPlan(
+                label=_clip(label), work_key=key, work_label=name,
+                lead=tuple((h, 1, not title) for h in own),
+                headings=tuple((p.get("id"), 1, True) for p in title[:1]))))
+    return out
 
 
 # --------------------------------------------------------------------------- Mechthild
@@ -2382,22 +2782,6 @@ def _bernard_chapters(root):
     return out
 
 
-def _works(chapters, work: ThmlWork) -> list[Work] | None:
-    """The works (D6) a plan's chapters belong to, in order, each titled by its first
-    chapter's label and credited to the document's author unless `_WORK_AUTHORS` names
-    another (a letter to the author in his letters). None where no chapter has one."""
-    out: dict[str, Work] = {}
-    for _, _, plan in chapters:
-        key = getattr(plan, "work_key", None)
-        if key and key not in out:
-            out[key] = Work(work_key=key, ordinal=len(out) + 1, title=plan.label,
-                            author=_WORK_AUTHORS.get((work.file, key), work.author))
-    return list(out.values()) or None
-
-
-# Works by another writer inside a document, by (file, work key): Hildebert of Lavardin's
-# letter to Bernard (Letter XXXIV; R1 addendum, 3 Dec 2026).
-_WORK_AUTHORS = {("bernard-letters.xml", "xxxvii"): "Hildebert of Lavardin"}
 
 
 # --------------------------------------------------------------------------- Catherine of Siena
@@ -2516,6 +2900,284 @@ def _catherine_letters_chapters(root):
         units[-1].paras.append(p)
     return _text_chapters(units)
 
+# --------------------------------------------------------------------------- Anselm
+
+# The Devotions of Saint Anselm (Webb, Methuen, 1903): Anselm's preface to his meditations
+# and prayers (iii.ii), four Meditations (iii.iii to iii.vi; the first in fourteen
+# sections), four Prayers (iii.vii) and five Letters of Spiritual Counsel (iii.viii). Each
+# piece is a work (D6). Each prints a number line ("MEDITATION II", "I"), which leads it,
+# and a title paragraph (centred, or hanging), marked level 1; Meditation I's title and the Prayers'
+# and Letters' group lines lead their first piece. Left out: the title page and contents
+# (i, ii.i), Webb's introduction (ii.ii), the Proslogion (iii.i; TheoCorpus gives it in
+# Deane's translation, one translation per work, Carter 4 Dec 2026), Webb's note before
+# the letters (iii.viii.i), his notes (rule G) and CCEL's indexes. Webb translated from
+# Gerberon's edition, which prints pieces under Anselm's name that Schmitt's critical
+# edition does not admit: Meditations I and III and Prayers I and II are credited to
+# Pseudo-Anselm (R1 addendum, 4 Dec 2026; Carter, 4 Dec 2026).
+# A piece's title paragraph: centred, or set hanging where it runs over lines.
+_DEVOTIONS_TITLES = frozenset({"center", "hang1"})
+_DEVOTIONS_PSEUDO = ("iii.iii", "iii.v", "iii.vii.i", "iii.vii.ii")
+# The divs the Devotions' document is built from; the checks' extractor reads only these
+# (`checks.source_text.VOLUME_SCOPE`), so the Proslogion left out is not counted missing.
+DEVOTIONS_SCOPE = ("iii.ii", "iii.iii", "iii.iv", "iii.v", "iii.vi", "iii.vii", "iii.viii")
+
+
+# Heading lines that are not the work's: Webb's note's, and the printer's at the end.
+_DEVOTIONS_NOT_HEADS = frozenset({"INTRODUCTORY NOTE", "PRINTED BY TURNBULL AND SPEARS, EDINBURGH"})
+
+
+def _devotions_heads(div) -> list[str]:
+    return [_text(h) for h in div if h.tag in _HEAD_TAGS and _text(h)
+            and _text(h) not in _DEVOTIONS_NOT_HEADS]
+
+
+def _devotions_title(div):
+    return next((p for p in div if p.tag == "p" and p.get("class") in _DEVOTIONS_TITLES), None)
+
+
+def _devotions_piece(div, book, lead=()):
+    """A piece under its number line (leading it) and its title (marked), labelled by
+    both as printed ("II. To Herlivin, Gondulf, and Maurice, …")."""
+    title = _devotions_title(div)
+    heads = tuple((h, 1) for h in _devotions_heads(div))
+    number = _title(heads[0][0].rstrip(".")) if heads else ""     # "Meditation II"
+    # The title as the text reads it, with the file's slips corrected (TEXT_FIXES).
+    printed = _text(title) if title is not None else ""
+    for wrong, right in TEXT_FIXES.get(("anselm-devotions.xml",
+                                        title.get("id") if title is not None else ""), ()):
+        printed = printed.replace(wrong, right)
+    full = f"{number}. {printed.rstrip('.')}" if number else printed.rstrip(".")
+    label = _clip(full)
+    own = ()
+    if title is not None:
+        # The title repeats the label only where the label shown says it whole.
+        own = ((title.get("id"), 1, headings.repeats_label(printed, label)
+                or headings.normalized(label).endswith(headings.normalized(printed))),)
+    return (book, div, ChapterPlan(label=label, lead=tuple(lead) + heads,
+                                   headings=own, work_key=div.get("id")))
+
+
+def _devotions_chapters(root):
+    out = []
+    preface = _div(root, "iii.ii")
+    out.append((None, preface, ChapterPlan(
+        label="Preface to the Meditations and Prayers",
+        lead=tuple((h, 1, True) for h in _devotions_heads(preface)),
+        work_key="iii.ii")))
+    for div_id in ("iii.iii", "iii.iv", "iii.v", "iii.vi"):
+        meditation = _div(root, div_id)
+        number = _devotions_heads(meditation)[0].rstrip(".").title()   # "Meditation II"
+        sections = _div2s(meditation) or [d for d in meditation
+                                          if isinstance(d.tag, str) and d.tag == "div3"]
+        if not sections:
+            out.append(_devotions_piece(meditation, None))
+            continue
+        # Meditation I: its number and title lead its first section; each section is
+        # labelled by its own title under the meditation's; the work takes the
+        # meditation's title (`_WORK_TITLES`).
+        title = _devotions_title(meditation)
+        lead = ((_devotions_heads(meditation)[0], 1), (_text(title), 1))
+        for k, section in enumerate(sections):
+            book, div, plan = _devotions_piece(section, number, lead if k == 0 else ())
+            out.append((book, div, ChapterPlan(label=plan.label, lead=plan.lead,
+                                               headings=plan.headings, work_key=div_id)))
+    for group, book in (("iii.vii", "Prayers"), ("iii.viii", "Letters of Spiritual Counsel")):
+        parent = _div(root, group)
+        divs = [d for d in parent if isinstance(d.tag, str) and d.tag == "div3"]
+        pieces = [d for d in divs if (d.get("title") or "").strip() != "Introductory Note."]
+        # The group's line ("PRAYERS OF ST ANSELM"; the Letters' stands in Webb's note's
+        # div) leads its first piece.
+        lead = tuple((h, 1) for d in [parent] + [d for d in divs if d not in pieces]
+                     for h in _devotions_heads(d))
+        for k, piece in enumerate(pieces):
+            out.append(_devotions_piece(piece, book, lead if k == 0 else ()))
+    return out
+# --------------------------------------------------------------------------- Suso
+
+# Henry Suso's Little Book of Eternal Wisdom (Burns Oates & Washbourne, imprimatur 1910;
+# anonymous, from Diepenbrock's German) and his Life by Himself (Knox, 1865, from
+# Diepenbrock's edition). Each chapter's heading lines (`<h2>`, `<h3>`: "CHAPTER I.", its
+# title) lead it, marked level 1, the title repeating the label; a part's or book's lines
+# lead its first chapter. The Little Book's pieces are works (D6): Walter Hilton's
+# "Parable of the Pilgrim" (in Augustine Baker's abridgement), which the volume sets
+# before the book, credited to him; Suso's preface and the book's three parts, the third
+# the Hundred Meditations. Left out: the title pages, C. H. McKenna's foreword, the
+# translator's note and preface, the contents, the notes (rule G) and CCEL's indexes.
+# The Life's chapter LIII stands inside chapter LII's div; it is cut out at its heading.
+# R1 addendum (4 Dec 2026): Suso's authorship, Stagel's disputed share and rule A.
+_SUSO_CHAPTER = re.compile(r"^CHAPTER ([IVXL]+)\.?\s*(.*)$")
+
+
+def _suso_heads(div) -> list[str]:
+    """The heading lines over a div's text (none after it)."""
+    heads = []
+    for el in div:
+        if el.tag in _HEAD_TAGS and _text(el):
+            heads.append(_text(el))
+        elif el.tag != "pb" and (_text(el) or len(el)):
+            break
+    return heads
+
+
+def _suso_label(heads: list[str]) -> str:
+    """"Chapter I. How Some Persons …" from the chapter's lines, or its one line."""
+    m = _SUSO_CHAPTER.match(heads[0]) if heads else None
+    # The number and title on two lines, or on one ("CHAPTER VIII. AN EXPLANATION …").
+    named = m and (m.group(2) or len(heads) > 1)
+    title = _title(m.group(2) or heads[1] if named else heads[0]).rstrip(".")
+    # Title case lowers a leading minor word and the word after a dash ("on the …").
+    title = re.sub(r"(^|\.—|“)(\w)", lambda x: x.group(1) + x.group(2).upper(), title)
+    return _clip(f"Chapter {m.group(1)}. {title}" if named else title)
+
+
+def _suso_plan(book, div, lead=(), work_key=None):
+    heads = _suso_heads(div)
+    label = _suso_label(heads)
+    # The title line repeats the label; a Scripture line set under it ("As the eagle …")
+    # is an epigraph.
+    own = tuple((h, None) if h[:1] in "\"“" else
+                (h, 1, headings.normalized(label).endswith(headings.normalized(h)))
+                for h in heads)
+    return (book, div, ChapterPlan(label=label, lead=tuple(lead) + own,
+                                   work_key=work_key))
+
+
+# Scripture notes as the editions meant them, by note id (what the note prints, the
+# reference it stands for). The Little Book's: a verse whose book the sentence names
+# ("the Book of Wisdom", "viii.2"), the Vulgate's "Jeremias", a misprinted psalm ("Praise
+# the Lord, O my soul, in my life I will praise the Lord" is Ps. cxlv. 2, the Vulgate's
+# verse 1 being its title, printed "cxiv. i.") and a verse printed as a Roman "i.". The Life's: Knox's note on the Latin
+# reading of John i. 3–4, whose reference follows the Latin it explains.
+_SUSO_NOTE_FIXES = {"suso-wisdom.xml": {"iv.i-p1.1": ("viii.2", "Wisd. viii. 2"),
+                                        "iv.xvi-p1.1": ("Jeremias xxix. 11", "Jer. xxix. 11"),
+                                        "v.v-p1.1": ("Psalm cxiv. i.", "Psalm cxlv. 2."),
+                                        "v.v-p6.1": ("Psalm xxxii. i.", "Psalm xxxii. 1.")},
+                    "suso-susolife.xml": {"iii.lv-p3.1": ("(Joan. i. 3, 4)", "John i. 3, 4.")}}
+
+
+def _suso_notes(root, file):
+    """A fixed note keeps only its reference; the rest of it goes, as rule G's do."""
+    for note in root.iter("note"):
+        if fix := _SUSO_NOTE_FIXES[file].get(note.get("id")):
+            paras = [e for e in note if e.tag == "p"]
+            if not paras or fix[0] not in _text(paras[0]):
+                raise ValueError(f"{file}: note {note.get('id')} has no {fix[0]!r}")
+            for para in paras[1:]:
+                note.remove(para)
+            for child in list(paras[0]):
+                paras[0].remove(child)
+            paras[0].text = fix[1]
+
+
+def _wisdom_chapters(root):
+    _suso_notes(root, "suso-wisdom.xml")
+    # The preface ends on a rubric ("Here ends the Preface, and follows") that runs into
+    # the book's title, its own div: both lead the first part.
+    preface = _div(root, "ii.iv")
+    rubric = next(p for p in preface if p.get("id") == "ii.iv-p8")
+    preface.remove(rubric)
+    out = [_suso_plan(None, _div(root, "ii.ii"), work_key="ii.ii"),
+           _suso_plan(None, preface, work_key="ii.iv")]
+    title = [(_text(rubric), 2)] + [(h, 1) for h in _suso_heads(_div(root, "iii"))]
+    for key, book in (("iv", "Part I"), ("v", "Part II"), ("vi", "Part III")):
+        part = _div(root, key)
+        lead = (title if key == "iv" else []) + [(h, 1) for h in _suso_heads(part)]
+        # The third part's two title lines printed as paragraphs ("ONE HUNDRED
+        # MEDITATIONS AND PRAYERS," "COMPRISED IN FEW WORDS.").
+        lead += [(_text(p), 2) for p in part if p.tag == "p" and _text(p)]
+        for k, chapter in enumerate(_div2s(part)):
+            out.append(_suso_plan(book, chapter, lead if k == 0 else (), work_key=key))
+    return out
+
+
+def _susolife_chapters(root):
+    _suso_notes(root, "suso-susolife.xml")
+    out = [_suso_plan(None, _div(root, "ii.iii"))]
+    life = _div(root, "iii")
+    lead = [(h, 1) for h in _suso_heads(life)]
+    for k, chapter in enumerate(_div2s(life)):
+        # A second chapter printed inside this one's div (LIII inside LII): its heading
+        # lines and what follows go to a div of their own.
+        starts = [i for i, el in enumerate(chapter) if el.tag in _HEAD_TAGS
+                  and _SUSO_CHAPTER.match(_text(el))][1:]
+        if starts:
+            second = Element("div2", {"id": chapter.get("id") + "-b"})
+            for el in list(chapter)[starts[0]:]:
+                chapter.remove(el)
+                second.append(el)
+            out.append(_suso_plan(None, chapter, lead if k == 0 else ()))
+            out.append(_suso_plan(None, second))
+            continue
+        out.append(_suso_plan(None, chapter, lead if k == 0 else ()))
+    return out
+
+
+
+# --------------------------------------------------------------------------- Catherine of Genoa
+
+# Life and Doctrine of Saint Catherine of Genoa ("translated from the Italian", Christian
+# Press Association, New York, 1907): the Life (iv), the Spiritual Dialogue in three parts
+# (v) and the Treatise on Purgatory (vi), each a work (D6) credited as modern scholarship
+# holds (R1 addendum, 4 Dec 2026): the Life to Cattaneo Marabotto and Ettore Vernazza, from
+# whose memoirs it was compiled; the Dialogue to Battista Vernazza, who wrote it in the
+# 1540s; the Treatise to Catherine, her teaching as they recorded it. Each chapter's
+# "CHAPTER I" line leads it and its printed rubric is marked level 1; a part's title line
+# leads its first chapter, and the Treatise's argument under its title is marked level 2.
+# Left out: the title page (ii), the American editor's introduction (iii), the editor's
+# argument over the Dialogue (`NOT_BODY_PARAGRAPHS`), the notes (rule G; Scripture
+# references, kept as footnotes) and CCEL's indexes.
+_GENOA_RUBRIC = "ChapterSummary"
+# The file's "CHAPTER XLL", between XL and XLII, read as XLI.
+_GENOA_NUMBER_FIXES = {"iv.xl": "CHAPTER XLI"}
+_GENOA_WORKS = (("iv", "Life", "Cattaneo Marabotto and Ettore Vernazza"),
+                ("v", "Spiritual Dialogue", "Battista Vernazza"),
+                ("vi", "Treatise on Purgatory", "Catherine of Genoa"))
+
+
+def _genoa_heads(div) -> list[str]:
+    return [_text(h) for h in div if h.tag in _HEAD_TAGS and _text(h)]
+
+
+def _genoa_rubrics(div) -> list:
+    return [p for p in div if p.tag == "p" and p.get("class") == _GENOA_RUBRIC and _text(p)]
+
+
+def _genoa_chapters(root):
+    out = []
+    for key, name, _ in _GENOA_WORKS:
+        work = _div(root, key)
+        # The part's title line, and the Treatise's argument under it (level 2), lead its
+        # first chapter.
+        pending = [(h, 1) for h in _genoa_heads(work)] + [(_text(p), 2)
+                                                          for p in _genoa_rubrics(work)]
+        groups = _div2s(work)
+        for n, group in enumerate(groups):
+            chapters = [d for d in group if isinstance(d.tag, str) and d.tag == "div3"]
+            book = name
+            if chapters:                          # a part of the Dialogue
+                # Named by its place: the file heads the second "SPIRITUAL DIALOGUES PART
+                # SECOND".
+                part = ("First Part", "Second Part", "Third Part")[n]
+                book = f"{name} · {part}"
+                pending += [(h, 1) for h in _genoa_heads(group)]
+                pending += [(_text(p), 2) for p in _genoa_rubrics(group)]
+            for chapter in chapters or [group]:
+                number = _GENOA_NUMBER_FIXES.get(chapter.get("id"), _genoa_heads(chapter)[0])
+                rubric = (_genoa_rubrics(chapter) or [None])[0]
+                full = f"{_title(number)}. {_text(rubric).rstrip('. ')}" \
+                    if rubric is not None else _title(number)
+                label = _clip(full)
+                own = []
+                if rubric is not None:
+                    own.append((rubric.get("id"), 1,
+                                headings.normalized(label).endswith(
+                                    headings.normalized(_text(rubric)))))
+                out.append((book, chapter, ChapterPlan(
+                    label=label, lead=tuple(pending) + ((number, 1),),
+                    headings=tuple(own), work_key=key)))
+                pending = []
+    return out
+
 WORKS: tuple[ThmlWork, ...] = (
     ThmlWork(file="teresa-castle2.xml", url="https://ccel.org/ccel/t/teresa/castle2.xml",
              title="The Interior Castle", author="Teresa of Avila", year=1577,
@@ -2553,11 +3215,46 @@ WORKS: tuple[ThmlWork, ...] = (
              title="The Autobiography of St. Ignatius", author="Ignatius of Loyola", year=1555,
              translation="J. F. X. O'Conor (1900)", chapters=_autobiography_chapters,
              genre="other", notes=IGNATIUS_NOTE),
+    ThmlWork(file="anselm-devotions.xml", url="https://ccel.org/ccel/a/anselm/devotions.xml",
+             title="The Devotions of Saint Anselm", author="Anselm", year=1109,
+             translation=WEBB_1903, chapters=_devotions_chapters, genre="other",
+             title_classes=_DEVOTIONS_TITLES, notes=DEVOTIONS_NOTE),
+    ThmlWork(file="catherine_g-life.xml", url="https://ccel.org/ccel/c/catherine_g/life.xml",
+             title="Life and Doctrine of Saint Catherine of Genoa", author="Catherine of Genoa",
+             year=1551, translation=ANONYMOUS_1907, chapters=_genoa_chapters, genre="other",
+             title_classes=frozenset({_GENOA_RUBRIC}), notes=GENOA_NOTE),
     # The two Gutenberg texts (`ingest.gutenberg_text`); neither names its translator.
     ThmlWork(file="bernard-letters.xml", url="https://ccel.org/ccel/b/bernard/letters.xml",
              title="Some Letters of Saint Bernard", author="Bernard of Clairvaux", year=1153,
              translation=EALES_1904, chapters=_bernard_chapters, genre="letter",
              title_classes=frozenset({_BERNARD_ADDRESS_CLASS})),
+    ThmlWork(file="suso-wisdom.xml", url="https://ccel.org/ccel/s/suso/wisdom.xml",
+             title="A Little Book of Eternal Wisdom", author="Henry Suso", year=1328,
+             translation=ANONYMOUS_1910, chapters=_wisdom_chapters, genre="other",
+             notes=WISDOM_NOTE),
+    ThmlWork(file="suso-susolife.xml", url="https://ccel.org/ccel/s/suso/susolife.xml",
+             title="The Life of Blessed Henry Suso by Himself", author="Henry Suso",
+             year=1362, translation=KNOX_1865, chapters=_susolife_chapters, genre="other",
+             notes=SUSO_LIFE_NOTE),
+    ThmlWork(file="tauler-inner_way.xml", url="https://ccel.org/ccel/t/tauler/inner_way.xml",
+             title="The Inner Way", author="John Tauler", year=1361,
+             translation="Arthur Wollaston Hutton (1901)", chapters=_tauler_chapters,
+             genre="sermon", notes=TAULER_NOTE),
+    ThmlWork(file="ruysbroeck-adornment.xml",
+             url="https://ccel.org/ccel/r/ruysbroeck/adornment.xml",
+             title="The Adornment of the Spiritual Marriage, The Sparkling Stone, The Book of "
+                   "Supreme Truth", author="John of Ruusbroec", year=1381,
+             translation="C. A. Wynschenk Dom (1916)", chapters=_ruusbroec_chapters,
+             genre="treatise", title_classes=frozenset({_HEAD_CLASS})),
+    ThmlWork(file="rolle-fire.xml", url="https://ccel.org/ccel/r/rolle/fire.xml",
+             title="The Fire of Love and The Mending of Life", author="Richard Rolle",
+             year=1349, translation=MISYN_COMPER, chapters=_rolle_chapters,
+             genre="treatise", notes=ROLLE_NOTE,
+             title_classes=frozenset({"ChapterSummary", "Centered"})),
+    ThmlWork(file="gardner-cell.xml", url="https://ccel.org/ccel/g/gardner/cell.xml",
+             title="The Cell of Self-Knowledge", author="Anonymous", year=1521,
+             translation=GARDNER_1910, chapters=_cell_chapters, genre="other",
+             notes=CELL_NOTE, title_classes=frozenset({"Centered"})),
     ThmlWork(file="pg72411.txt", url="https://www.gutenberg.org/cache/epub/72411/pg72411.txt",
              title="The Glories of Mary", author="Alphonsus Liguori", year=1750,
              translation=ANONYMOUS_1852, chapters=_glories_chapters, genre="treatise",
@@ -2612,6 +3309,13 @@ WORKS: tuple[ThmlWork, ...] = (
              title="St. Francis of Assisi", author="G. K. Chesterton", year=1923,
              translation=None, chapters=_st_francis_chapters, genre="other",
              title_classes=frozenset({_HEADING_CLASS}), ebook=63084),
+    ThmlWork(file="pg21859.txt", url="https://www.gutenberg.org/cache/epub/21859/pg21859.txt",
+             title="Lectures on the History of the Turks in Their Relation to Europe",
+             author=NEWMAN, year=1854, translation=None, chapters=_turks_chapters,
+             genre="other", title_classes=frozenset({_HEADING_CLASS}), ebook=21859,
+             note_style=gutenberg_text.NoteStyle(
+                 heading="FOOTNOTES:", repeated=True,
+                 stop="PERSONAL AND LITERARY CHARACTER OF CICERO.")),
     ThmlWork(file="pg48927.txt", url="https://www.gutenberg.org/cache/epub/48927/pg48927.txt",
              title="The Dream of Gerontius", author="John Henry Newman", year=1865,
              translation=None, chapters=_gerontius_chapters, genre="poem",
@@ -2662,6 +3366,47 @@ WORKS: tuple[ThmlWork, ...] = (
              year=1265, translation=OXFORD_CATENA, chapters=_catena_chapters,
              genre="commentary"),
 )
+
+
+def _works(chapters, work: ThmlWork) -> list[Work] | None:
+    """The works (D6) a plan's chapters belong to, in order, each titled by `_WORK_TITLES`,
+    else its plan's `work_label` (Ruusbroec's three), else its first chapter's label, and
+    credited to the document's author unless `_WORK_AUTHORS` names another, a "Pseudo-"
+    author's work marked pseudonymous. None where no chapter has one."""
+    out: dict[str, Work] = {}
+    for _, _, plan in chapters:
+        key = getattr(plan, "work_key", None)
+        if key and key not in out:
+            author = _WORK_AUTHORS.get((work.file, key), work.author)
+            out[key] = Work(work_key=key, ordinal=len(out) + 1,
+                            title=_WORK_TITLES.get((work.file, key), plan.work_label or plan.label),
+                            author=author,
+                            certainty="pseudonymous" if author.startswith("Pseudo-") else None)
+    return list(out.values()) or None
+
+
+# Works by another writer inside a document, by (file, work key): Hildebert of Lavardin's
+# letter to Bernard (Letter XXXIV; R1 addendum, 3 Dec 2026), Hilton's Parable before Suso's
+# Little Book, and the four pieces of the Devotions Schmitt's critical edition does not
+# admit as Anselm's, and the three parts of Catherine of Genoa's Life and Doctrine.
+_WORK_AUTHORS = {("bernard-letters.xml", "xxxvii"): "Hildebert of Lavardin",
+                 ("suso-wisdom.xml", "ii.ii"): "Walter Hilton",
+                 # The Cell of Self-Knowledge's second and fourth treatises.
+                 ("gardner-cell.xml", "iv"): "Catherine of Siena",
+                 ("gardner-cell.xml", "vi"): "Walter Hilton",
+                 **{("anselm-devotions.xml", key): "Pseudo-Anselm" for key in _DEVOTIONS_PSEUDO},
+                 **{("catherine_g-life.xml", key): who for key, _, who in _GENOA_WORKS}}
+# A work's title where its first chapter's label is not it (a work in sections, or a
+# label clipped; the Little Book's preface and parts).
+_WORK_TITLES = {("suso-wisdom.xml", "ii.iv"): "Preface",
+                ("suso-wisdom.xml", "iv"): "Part I", ("suso-wisdom.xml", "v"): "Part II",
+                ("suso-wisdom.xml", "vi"): "Part III. One Hundred Meditations and Prayers",
+                ("anselm-devotions.xml", "iii.iii"):
+                "Meditation I. Concerning the Dignity and the Misery of Human Nature",
+                # Meditation III's label is clipped; its work keeps the title whole.
+                ("anselm-devotions.xml", "iii.v"):
+                "Meditation III. To encourage the spirit not to fall into despair, since if we truly repent, we shall without doubt find mercy for all our sins",
+                **{("catherine_g-life.xml", key): name for key, name, _ in _GENOA_WORKS}}
 
 
 def build_work(work: ThmlWork) -> Document:

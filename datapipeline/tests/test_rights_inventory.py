@@ -12,7 +12,7 @@ import rights_inventory as R
 ENTRIES = R.load()
 # md5 of the sorted document IDs of a master build, joined with commas: the 421 live
 # documents as of 0.2. A PR that changes the published document set updates it on purpose.
-LIVE_DOCUMENT_IDS_MD5 = "84e22eb8d6a2bd834e2ce880e04cfdd7"   # 648: master's 646, with 5.6b's Dream of Gerontius (#557, stacked) and Mechthild's Flowing Light (selections)
+LIVE_DOCUMENT_IDS_MD5 = "33f71bac68f25e897764ade67a32258f"   # 721: 5.6b adds Mechthild's Flowing Light of the Godhead (Bevan's selections) to master's 720
 
 
 def test_every_entry_has_required_fields_and_known_status():
@@ -114,9 +114,10 @@ def test_approval_is_all_or_nothing():
 def test_inventory_matches_the_built_works_exactly():
     import hashlib
 
+    import build_cache
     from publication import SOURCE_BUILDS
 
-    documents = {c: SOURCE_BUILDS[c]() for c in SOURCE_BUILDS}
+    documents = build_cache.source_builds(SOURCE_BUILDS)
     # The built document IDs (0.2 acceptance: the 421 live ones, and 1.8b's 14 new works):
     # the built inputs are the ones in use.
     ids = sorted(d.id for docs in documents.values() for d in docs)

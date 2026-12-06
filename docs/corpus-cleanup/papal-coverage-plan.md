@@ -510,7 +510,7 @@ Sancto*, 52 documents and 2,294 passages, registered by
   are its conclusion.
 - *In Spiritu Sancto* is the seventeenth Vatican II entry in `VATICAN_II`, with its author from
   `VATICAN_II_AUTHORS` ("Pope Paul VI"); the council's closing messages and the joint declaration
-  (section 6) are not in this build and follow as their own PR.
+  (section 6) are in their own PR (below).
 - Checks changed for pages these documents brought: a sentence ends at a bracketed note caller after
   its stop (`checks/coverage.py`); notes that open "1)" or after a rule of underscores are notes
   (`ingest/papal_common.py`, `checks/source_text.py`); R9 does not read a pope's signature as a
@@ -608,6 +608,16 @@ Two other texts of the council's last days, with English on vatican.va, come in 
 - **The Joint Catholic–Orthodox Declaration** of Paul VI and Patriarch Athenagoras (7 December
   1965), lifting the excommunications of 1054, read in the council's last public session. Author
   "Pope Paul VI and Patriarch Athenagoras I", labelled a joint declaration.
+- **Built (5 December 2026; build only, not published)** on `feat/vat2-closing-texts`, their own PR
+  after #564: "Closing Messages of the Council" (8 passages, one chapter per message) and "Joint
+  Catholic–Orthodox Declaration" (5 passages, §1 to §5), each at 100% coverage. vatican.va prints
+  each message as its own page, titled "Address of Pope Paul VI to …"; the document reads all
+  eight (`VATICAN_II_PARTS` in `scripts/vendor_sources.py`, `build_parts` in
+  `ingest/councils.py`) in the order of the ceremony: Paul VI's address to the council fathers,
+  which introduced the messages, first. Each chapter links to its own page, and the coverage check
+  measures every page against the document (`metadata.source_files`). The declaration is read
+  like the brief, through the papal parser; the editor's lead-in "Following is the text of …" is
+  not text. Its issuer is its two authors.
 - Not on vatican.va in English: John XXIII's opening address *Gaudet Mater Ecclesia* (11 October
   1962); a 1963 printing exists (section 3). *Lumen Gentium*'s Preliminary Note of Explanation is
   already in the corpus inside *Lumen Gentium*.

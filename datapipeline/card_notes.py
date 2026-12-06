@@ -107,6 +107,11 @@ PASSAGE_NOTES: dict[str, Note | None] = {
         ANASTASIUS,
     "From Hefele's account of the session, in W. R. Clark's translation (1896).": HEFELE,
     "Translated from another recension of this canon.": RECENSION,
+    # 5.6a part 2: De Decretis 27 (Carter, 3 Dec 2026).
+    "Athanasius here quotes two passages of Origen, left out because the Church condemned "
+    "Origen by name.": caution(
+        "incomplete", "Two passages of Origen quoted here are left out: the Church "
+                      "condemned Origen by name."),
     # The rejected-voice label says "condemned"; the sentence's absence is the caution,
     # and the caution names the bull that states the council's verdict (5.9).
     "Articles the council condemned, not its teaching. Its sentence is not available on "
@@ -125,6 +130,9 @@ PASSAGE_NOTES: dict[str, Note | None] = {
        for n in (29, 30)},
     "This canon is a later addition.": caution(
         "authorship", "This canon is a later addition."),
+    # 5.6b: Rolle's Fire of Love, Book I, ch. xii, which Comper shortened.
+    "The modern editor left out a short passage of this chapter.": caution(
+        "incomplete", "The modern editor left out a short passage of this chapter."),
     PARTIAL.text: PARTIAL,
     "This printing cuts the paragraph short with “&c.”": caution(
         "incomplete", "This printing cuts the paragraph short with “&c.”"),
@@ -238,6 +246,61 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
     "A selection of her letters, as Vida Scudder chose and translated them; some are given "
     "in part.": (
         overview("A selection of her letters; some are given in part."),),
+    # 5.6b's Devotions of Saint Anselm (`ingest.theologians.DEVOTIONS_NOTE`).
+    "Webb's selection without the Proslogion, which TheoCorpus gives in Sidney Norton "
+    "Deane's translation; two of its meditations and two of its prayers are not "
+    "Anselm's.": (
+        overview("A selection without the Proslogion, which TheoCorpus gives in Deane's "
+                 "translation; two of the meditations and two of the prayers are by another "
+                 "hand."),),
+    # 5.6b's Little Book of Eternal Wisdom (`ingest.theologians.WISDOM_NOTE`), whose card
+    # names Hilton as the Parable's author.
+    "Translated from Cardinal Diepenbrock's German, with Walter Hilton's \"Parable of the "
+    "Pilgrim\", from the Scale of Perfection in Augustine Baker's abridgement, set before "
+    "it.": (
+        overview("Translated from Cardinal Diepenbrock's German, with the Parable of the "
+                 "Pilgrim, from the Scale of Perfection in Augustine Baker's abridgement, set "
+                 "before it."),),
+    # 5.6b's Life of Blessed Henry Suso (`ingest.theologians.SUSO_LIFE_NOTE`).
+    "Written in the third person about \"the Servitor\" and finished by its subject late in "
+    "life, partly from notes the Dominican nun Elsbeth Stagel took of his conversations; how "
+    "much is hers is disputed.": (
+        overview("Written in the third person about \"the Servitor\" and finished by its "
+                 "subject late in life, partly from notes the Dominican nun Elsbeth Stagel "
+                 "took of his conversations; how much is hers is disputed."),),
+    # 5.6b's Life and Doctrine of Saint Catherine of Genoa (`ingest.theologians.GENOA_NOTE`).
+    "The Life was compiled after her death from the memoirs of her confessor Cattaneo "
+    "Marabotto and her disciple Ettore Vernazza; the Treatise on Purgatory gathers her own "
+    "teaching as they recorded it; the Spiritual Dialogue was written in the 1540s by "
+    "Ettore's daughter Battista Vernazza.": (
+        overview("The Life was compiled after her death from the memoirs of her confessor "
+                 "and a disciple; the Treatise on Purgatory gathers her own teaching as they "
+                 "recorded it; the Spiritual Dialogue was written in the 1540s by another "
+                 "hand."),),
+    # 5.6b's Inner Way (`ingest.theologians.TAULER_NOTE`).
+    "Only the volume's sermons first printed at Leipzig in 1498, with its three "
+    "Instructions; its other sermons, first printed in 1521 and 1543, are of doubtful or "
+    "other authorship and are left out.": (
+        overview("Only the volume's sermons first printed at Leipzig in 1498, with its three "
+                 "Instructions; its other sermons, first printed in 1521 and 1543, are of "
+                 "doubtful or other authorship and are left out."),),
+    # 5.6b's Fire of Love (`ingest.theologians.ROLLE_NOTE`).
+    "A modernized text of the fifteenth-century English translation; in this copy some of "
+    "its archaic words are replaced by the glosses its notes print.": (
+        overview("A modernized text of the fifteenth-century English translation; in this "
+                 "copy some of its archaic words are replaced by the glosses its notes "
+                 "print.", "wording"),),
+    # 5.6b's Cell of Self-Knowledge (`ingest.theologians.CELL_NOTE`).
+    "The first treatise is an English version, with a close of its own, of Richard of Saint "
+    "Victor's Benjamin Minor; the Epistle of Prayer, the Epistle of Discretion and the "
+    "treatise of discerning of spirits are by the author of The Cloud of Unknowing. The "
+    "extracts from Margery Kempe printed with them in 1521 are not included.": (
+        overview("The first treatise is an English version, with a close of its own, of "
+                 "Richard of Saint Victor's Benjamin Minor; the Epistle of Prayer, the "
+                 "Epistle of Discretion and the treatise of discerning of spirits are by the "
+                 "author of The Cloud of Unknowing."),
+        overview("The extracts from Margery Kempe printed with them in 1521 are not "
+                 "included.", "incomplete"),),
     # 5.6b's Mechthild selections (`ingest.theologians.MECHTHILD_NOTE`).
     "Selected passages, in this translation's order, some shortened without a mark; their "
     "titles are the original's. The book holds only these extracts, not the whole work.": (
@@ -340,6 +403,25 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
                                   "the other letters belong to."),),
     "A later addition to Basil's letter to Ambrose.": (
         caution("authorship", "A later addition to Basil's letter to Ambrose."),),
+    # 5.6a part 2: NPNF2-04 (the header names Pseudo-Athanasius or Anonymous).
+    "Not by Athanasius. Schwartz proposed Eustathius of Antioch; Scheidweiler, Marcellus "
+    "of Ancyra.": (caution("authorship", "Schwartz proposed Eustathius of Antioch as the "
+                                         "author; Scheidweiler, Marcellus of Ancyra."),),
+    "Not by Athanasius: unlike the first three in content, style and aim, it is written "
+    "against Marcellus of Ancyra's followers; its author is unknown.": (caution(
+        "authorship", "Unlike the first three Discourses in content, style and aim, it is "
+                      "written against Marcellus of Ancyra's followers; its author is "
+                      "unknown."),),
+    "Known only in Latin; Hefele doubts it, Schwartz and others hold it genuine.": (caution(
+        "authorship", "Known only in Latin; Hefele doubts it, Schwartz and others hold it "
+                      "genuine."),),
+    "A fourth-century chronicle of Alexandria, partly preserved in a Latin translation.": (
+        overview("A fourth-century chronicle of Alexandria, partly preserved in a Latin "
+                 "translation."),),
+    "The introduction to the Syriac collection of the Festal Letters, giving the date and "
+    "events of each year.": (overview("The introduction to the Syriac collection of the "
+                                      "Festal Letters, giving the date and events of each "
+                                      "year."),),
     "Not by Basil. The Second Council of Nicaea (787) quoted it as his.": (
         caution("authority", "The Second Council of Nicaea (787) quoted it as Basil's."),),
     # 3.2's fragment collections: how the text survives, on the record line.
@@ -447,7 +529,7 @@ SCAN_TRANSLATORS = {
     # Stromata III, which ANF left in Latin (#399).
     "alexandrianchris012826mbp": "Translated by Henry Chadwick (1954)",
 }
-TRANSLATOR_COLLECTIONS = ("councils", "church-fathers")
+TRANSLATOR_COLLECTIONS = ("councils", "church-fathers", "theologians")
 # Passages NPNF2-08 gives wholly or partly in Newman's translation (The Church of the
 # Fathers, 1840), as its notes say, by (document ID, passage anchor): each names both
 # translators (rule 3). 5.6a, Basil's Letters 2 (to paragraph 18, where "his translation
@@ -461,6 +543,20 @@ PASSAGE_TRANSLATORS = {
                    "ix.cxxxvii", "ix.cxxxix", "ix.cciv", "ix.cciv/from-p7", "ix.ccv",
                    "ix.ccv/from-p14", "ix.ccv/from-p23", "ix.ccv/from-p26",
                    "ix.ccv/from-p27")}
+# NPNF2-04's personal letters are Robertson's translation, except Letters LII (to the
+# monks) and LIV (to Serapion), which he reprints from Miles Atkinson's in the Oxford
+# Library of the Fathers (1843) (his introduction to the letters; Quasten's list).
+ATKINSON = "Translated by Miles Atkinson, revised by Archibald Robertson (1892)"
+PASSAGE_TRANSLATORS.update({
+    ("ffd7d4c3-305f-5935-992b-b88a0d379435", anchor): ATKINSON
+    for anchor in ("xxv.iii.iv.vii", "xxv.iii.iv.vii/from-p15", "xxv.iii.iv.ix",
+                   "xxv.iii.iv.ix/from-p7", "xxv.iii.iv.ix/from-p12")})
+# 5.6b: Walter Hilton's "Parable of the Pilgrim", which Suso's Little Book sets before its
+# translated text, is English, as Augustine Baker abridged the Scale it comes from.
+BAKER_ABRIDGEMENT = "In Augustine Baker's abridgement; written in English"
+PASSAGE_TRANSLATORS.update({
+    ("503351b0-1367-51e9-b67d-b0f0a9b7f5e7", anchor): BAKER_ABRIDGEMENT
+    for anchor in ("ii.ii", "ii.ii/from-p4", "ii.ii/from-p10", "ii.ii/from-p15")})
 
 
 # --------------------------------------------------------------------------- translator
@@ -476,6 +572,10 @@ _TRANSLATIONS = {
     # The Glories of Mary's and Brother Lawrence's translations name no translator (R6).
     "Anonymous translation (Dunigan, 1852)": "Anonymous translation (Dunigan, 1852)",
     "Anonymous translation (Revell, about 1895)": "Anonymous translation (Revell, about 1895)",
+    "Anonymous translation (Burns Oates & Washbourne, about 1910)":
+        "Anonymous translation (Burns Oates & Washbourne, about 1910)",
+    "Anonymous translation (Christian Press Association, 1907)":
+        "Anonymous translation (Christian Press Association, 1907)",
     # The Catena Aurea's Oxford translation names no single translator (5.6b; R6).
     "Oxford translation, edited by John Henry Newman (1842)":
         "Oxford translation, edited by John Henry Newman (1842)",
@@ -487,6 +587,7 @@ _TRANSLATIONS = {
         "Oxford translation, revised by Gross Alexander (1889)",
     # The Cloud's and Hilton's texts are edited Middle English, not translations (5.6b).
     "Edited by Evelyn Underhill (1922)": "Edited by Evelyn Underhill (1922)",
+    "Edited by Edmund G. Gardner (1910)": "Edited by Edmund G. Gardner (1910)",
     "Edited by Serenus Cressy (1659)": "Edited by Serenus Cressy (1659)",
     "Art and Book Company edition (1901)": "Art and Book Company edition (1901)",
 }
@@ -507,6 +608,7 @@ WRITTEN_IN_ENGLISH = frozenset({
     "c4fc1ed4-6b5f-58c0-9f28-65666c45084e",   # The Everlasting Man
     "3cb6177d-715c-5c20-ba08-327bd8f9125f",   # St. Francis of Assisi
     "aa025880-d498-584b-9a94-3dcc53266306",   # The Catholic Church and Conversion
+    "5c1570db-b85e-57de-8e9d-27ecf862994a",   # Lectures on the History of the Turks
     "840e4eb1-2f80-57f1-ad88-c95870dbfbc7",   # The Dream of Gerontius
 })
 

@@ -3,14 +3,16 @@
     cd datapipeline
     python3 scripts/papal_coverage_registry.py [--today YYYY-MM-DD]
 
-Adds the works.json entries that freeze the IDs of the 52 documents
+Adds the works.json entries that freeze the IDs of the 54 documents
 `docs/corpus-cleanup/papal-coverage-plan.md` section 5 names for phase 1: 39 encyclicals
-and 12 other papal documents from vatican.va's English, and Paul VI's brief closing the
-Second Vatican Council (*In Spiritu Sancto*), which goes into Councils with the council's
-sixteen documents (Carter, 29 Nov 2026). Adds each one's rights-inventory row, built:
+and 12 other papal documents from vatican.va's English, and three texts of the Second
+Vatican Council's last days, which go into Councils with the council's sixteen documents
+(Carter, 29 Nov 2026): Paul VI's brief closing it (*In Spiritu Sancto*), the Joint
+Catholic–Orthodox Declaration and the closing messages (their own PR). Adds each one's
+rights-inventory row, built:
 the vatican.va papal texts on the basis "LEV texts from vatican.va", as every vatican.va
 papal text is, so each is excerpt-only until it passes its coverage checks. The brief
-copies a Vatican II page's row, with the same LEV basis recorded on it, as the Decision log
+and the other two copy a Vatican II page's row, with the same LEV basis recorded on it, as the Decision log
 row "LEV texts from vatican.va" asks of every such row. Idempotent. The order, as for any adapter change:
 
     python3 scripts/papal_coverage_registry.py
@@ -54,7 +56,9 @@ PAPAL_DOCUMENTS = (
     "vicesimus-quintus-annus", "apostolos-suos", "incarnationis-mysterium",
     "misericordiae-vultus", "desiderio-desideravi", "in-unitate-fidei",
 )
-COUNCILS = ("vat2-in-spiritu-sancto-closing-of-the-council",)
+COUNCILS = ("vat2-in-spiritu-sancto-closing-of-the-council",
+            # The council's last days, their own PR (Carter, 29 Nov 2026).
+            "vat2-joint-catholic-orthodox-declaration", "vat2-closing-messages-of-the-council")
 # The rows each new row copies its rights facts from: a vatican.va papal text, and a
 # Vatican II page (`collection`, `source_path`).
 PAPAL_TEMPLATE = ("papal-documents", "papal-documents/ubicumque-et-semper.html")
