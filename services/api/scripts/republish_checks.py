@@ -694,6 +694,10 @@ DOMINUS_IESUS = "d09c88a7-5862-5dcc-b58a-5b25ae34f07b"
 # 5.3b's liturgical norms.
 REDEMPTIONIS_SACRAMENTUM = "517aabdf-6c5b-5025-bc9b-7a0f17760e8a"
 POPULAR_PIETY_DIRECTORY = "078efd37-bdf3-5fc2-a605-6069671b61bb"
+# 5.3a's further DDF texts (Dec 2026).
+VENITE_AD_ME = "cc051d1b-45fa-587b-bcc5-26453a3085fd"
+PRAYERS_FOR_HEALING = "9fac0d34-03e5-5123-a977-cdfdcc72228f"
+LOW_GLUTEN_LETTER = "beee7aea-2bd5-5819-bef1-df81086ce411"
 FAMILIARIS_CONSORTIO = "335e3467-a3fa-598d-892d-a75664ee4e77"
 ORDINATIO_SACERDOTALIS = "638693a3-342c-5614-9c9a-dd6817faf862"
 CONFESSIONS = "7f04ae49-2ffe-5cdf-acd9-2b7e8576b441"
@@ -722,6 +726,8 @@ VATICAN_II = (
     "88c5b670-accc-5b2a-b936-7b1c205b3ffa", "28f0d5d5-9bf6-531a-862a-0a9ffed7c8ac",
     "29bf3975-5f39-5550-a949-6767cb666695", "13b94869-cf9c-590d-9573-66f1bd6ea457",
     "59eb843d-bbc5-52e0-ac86-0d4cae939b8f",     # In Spiritu Sancto, Paul VI's closing brief
+    "a44c8456-d53b-5aea-b215-4981adcb4c82",     # the Joint Catholic–Orthodox Declaration
+    "2360efd2-a986-5991-a682-e8aa8087ef83",     # the council's closing messages
 )
 
 # 3.1's targets (PR #386), each the documents its removal entries sit on.
@@ -1061,7 +1067,7 @@ CHECKS: list[Check] = [
     SqlCheck(
         id="4.2.vatican-ii-no-note-cards", items="4.2, 1.1",
         proves="Vatican II's footnotes are no longer cards: no searchable passage of the "
-               "17 documents opens with \"Cf.\" or \"See\".",
+               "19 documents opens with \"Cf.\" or \"See\".",
         sql=f"""
             SELECT count(*) AS note_cards FROM chunks c JOIN documents d ON d.id = c.document_id
             WHERE c.document_id = ANY($1::uuid[]) AND {VISIBLE}
@@ -1377,6 +1383,30 @@ CHECKS: list[Check] = [
         question="How should devotions like the Rosary and processions relate to the liturgy?",
         collections=("roman-curia",),
         expect=Some(Match(document=POPULAR_PIETY_DIRECTORY)),
+    ),
+    # ---- 5.3a's further DDF texts answer the questions they were added for -------------
+    SearchCheck(
+        id="5.3a.transmission-of-faith", items="5.3a",
+        proves="A question on handing on the faith today is answered from Venite ad me.",
+        question="How can the Church pass on the faith to young people in a secular culture?",
+        collections=("roman-curia",),
+        expect=Some(Match(document=VENITE_AD_ME)),
+    ),
+    SearchCheck(
+        id="5.3a.healing-services", items="5.3a",
+        proves="A question on healing services is answered from the Instruction on Prayers "
+               "for Healing.",
+        question="Are healing services with a claimed charism of healing allowed in church?",
+        collections=("roman-curia",),
+        expect=Some(Match(document=PRAYERS_FOR_HEALING)),
+    ),
+    SearchCheck(
+        id="5.3a.gluten-free-hosts", items="5.3a",
+        proves="A question on celiac disease and Communion is answered from the low-gluten "
+               "letter.",
+        question="Can someone with celiac disease receive a gluten-free host?",
+        collections=("roman-curia",),
+        expect=Some(Match(document=LOW_GLUTEN_LETTER)),
     ),
     SearchCheck(
         id="1.3d.ineffabilis-deus", items="1.3d, 2.4f",
