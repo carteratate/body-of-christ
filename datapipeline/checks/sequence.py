@@ -389,14 +389,15 @@ def numbered_paragraphs(document: Document, units: list[SourceUnit]) -> Sequence
         source = sorted(set(source) | recovered)
     # A division that numbers from 1 again cites "II, §3" (`papal_common._PARTED`): a
     # number repeats across divisions, not within one.
+    divided = slug in _PARTED
     built: dict[tuple[str, int], set[str]] = defaultdict(set)
     for p in document.passages:
         ref = unit_reference(p.reference)
         m = _SECTION_REF.search(ref)
         if m:
-            part = _PART_REF.match(p.unit_label or "")    # its label, not its title
+            part = _PART_REF.match(p.unit_label or "") if divided else None   # its label
             built[(part[1] if part else "", int(m[1]))].add(_anchor_base(p.anchor))
-    if slug in _PARTED or any(part for part, _ in built):   # the document, not its build
+    if divided:     # the document, not its build or a label
         return _divided_paragraphs(built, units)
     numbers = sorted({n for _, n in built})
     return SequenceResult(
