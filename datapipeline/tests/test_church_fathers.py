@@ -1508,3 +1508,13 @@ def test_npnf206_scripture_notes_in_fremantles_forms_are_footnotes(jerome):
     assert any(r.startswith("Joh. ") for r in refs)              # Fremantle's "Joh."
     assert any(r.startswith("Nu. ") for r in refs)
     assert not any(r.startswith(("Pers.", "Juv.")) for r in refs)  # Persius, Juvenal
+    assert any(r.startswith("S. Matt. xviii. 18: S. John xx. 22, 23") for r in refs)
+    assert any(r.startswith("2 Kings xxiii. 29 sq. 2 Chron. xxxv. 20 sq") for r in refs)
+
+
+def test_npnf206_ezra_preface_keeps_its_extract(jerome):
+    ezra = [p.content for p in jerome["vii"].passages
+            if p.chapter_label == "Preface to Ezra and Nehemiah"]
+    assert ezra and ezra[0].startswith("\u201cThe serpent may hiss")
+    assert "Cut off my tongue" in ezra[0]
+    assert "This Preface is addressed to Domnio" not in ezra[0]

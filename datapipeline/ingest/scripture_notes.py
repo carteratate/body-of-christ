@@ -79,12 +79,18 @@ _EDITION_BOOKS = {
 
 
 def _edition_reference(books: str) -> re.Pattern:
-    book = rf"(?:(?:[1-4]|I{{1,3}})\s?)?(?:St\.\s)?(?:{books}|{_BOOKS})\.?"
-    one = rf"(?:{book}\s{_CHAPTER_VERSES}|{_CHAPTER_VERSES}|ver\.\s{_VERSES}){_TAG}"
-    # These editions also join references with a full stop or ", and" ("Matt. xvii. 19,
-    # and xxi. 21", "Is. lx. 1. Comp. Luke xvi. 6").
-    return re.compile(rf"^\[?{_LEAD}{book}\s{_CHAPTER_VERSES}{_TAG}"
-                      rf"(?:\s?(?:;|,\s?and|,|:|and|\.)\s?{_LEAD}{one})*")
+    # "S. Matt." as well as "St. Matt."; verses parted by full stops ("Eph. ii. 4. 5.") and
+    # a following "sq." or "sqq." ("2 Kings xxiii. 29 sq."); and references joined by a
+    # full stop, ", and" or a bare space before the next book ("Matt. xvii. 19, and xxi.
+    # 21", "Is. lx. 1. Comp. Luke xvi. 6", "xxiii. 29 sq. 2 Chron. xxxv. 20 sq.").
+    book = rf"(?:(?:[1-4]|I{{1,3}})\s?)?(?:St\.\s|S\.\s)?(?:{books}|{_BOOKS})\.?"
+    verses = (rf"{_VERSES}(?:\.\s\d+(?=\.|$|\s?[;,:]))*{_MORE_VERSES}"
+              r"(?:\s?sqq?\.)?")
+    chapter = rf"(?:{_ROMAN}\.(?:\s?{verses})?|\d+:{verses})"
+    one = rf"(?:{book}\s{chapter}|{chapter}|ver\.\s{_VERSES}){_TAG}"
+    return re.compile(rf"^\[?{_LEAD}{book}\s{chapter}{_TAG}"
+                      rf"(?:(?:\s?(?:;|,\s?and|,|:|and|\.)\s?|\s(?=(?:[1-4]\s?)?(?:S\.\s|St\.\s)?[A-Z]))"
+                      rf"{_LEAD}{one})*")
 
 
 _EDITION_REFERENCES = {k: _edition_reference(v) for k, v in _EDITION_BOOKS.items()}
