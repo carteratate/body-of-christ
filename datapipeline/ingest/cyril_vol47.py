@@ -295,7 +295,8 @@ def build_document(treatise: Treatise, data: dict | None = None) -> Document:
             anchor = chapter_key if k == 1 else (
                 f"{chapter_key}{PIECE_MARK}p{first + 1}"
                 + (f"-{seen[first]}" if seen[first] > 1 else ""))
-            content, _ = prepend([], clean_text(body))
+            # Each paragraph cleaned alone, so no heading runs into its neighbour (p. 330).
+            content, _ = prepend([], "\n\n".join(clean_text(q) for q in body.split("\n\n")))
             marks = [mark(a, b, level=heads[content[a:b]])
                      for a, b in paragraphs(content) if content[a:b] in heads]
             reference = piece_reference(f"{treatise.title}, {section.label}", None, None,

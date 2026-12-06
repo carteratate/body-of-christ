@@ -51,6 +51,10 @@ def test_the_four_works_build_from_the_checked_texts():
     assert natures.content.endswith("Let us confess the natures and not deny the economies.\"")
     [again] = [p for p in passages if "he said again" in p.content]
     assert again.voice == "rejected" and again.content.startswith("Then going on a little")
+    # Each heading keeps its mark, the ellipsis-led catena line after "20." (p. 330) too.
+    [twenty] = [p for p in passages if p.anchor.endswith("against-diodore/from-p58")]
+    marked = [twenty.content[h["at"]:h["end"]] for h in twenty.metadata["headings"]]
+    assert marked[:2] == ["20.", "… what wise Cyril put forth against Diodore and wrote thus,"]
     tomes = docs["Five Tomes against Nestorius"].passages
     assert sum(p.voice == "rejected" for p in tomes) == 45
 
