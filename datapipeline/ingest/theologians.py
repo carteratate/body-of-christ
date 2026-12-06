@@ -98,7 +98,7 @@ SUSO_LIFE_NOTE = ("Written in the third person about \"the Servitor\" and finish
 WISDOM_NOTE = ("Translated from Cardinal Diepenbrock's German, with Walter Hilton's \"Parable "
                "of the Pilgrim\", from the Scale of Perfection in Augustine Baker's "
                "abridgement, set before it.")
-THOMPSON_SELECTED_NOTE = ("Only the eight poems first collected here, after his death; the "
+THOMPSON_SELECTED_NOTE = ("Only the six poems first collected here, after his death; the "
                           "rest of the selection is in his Poems, Sister Songs and New Poems.")
 _BRACE_CALLER = re.compile(r"\{(\d+)\}")
 _BRACE_NOTE = re.compile(r"^\{(\d+)\}\s*(.*)$", re.S)
@@ -1054,15 +1054,16 @@ TEXT_APPARATUS = {
                     ("52 Summa", "53"), ("67 On a piece of music", "68"),
                     ("EDITOR'S NOTES", None)),
     # Thompson: each book's title page and contents (its notes are read as notes); of
-    # Selected Poems, all but the eight poems first collected there (the rest is printed in
+    # Selected Poems, all but the six poems first collected there (the rest is printed in
     # the three books, from which Selected takes it), Meynell's note and the publisher's
     # advertisements.
     "pg1469.txt": ((None, "DEDICATION. TO WILFRID AND ALICE MEYNELL."),),
     "pg1731.txt": ((None, "PREFACE"),),
     "pg1471.txt": ((None, "DEDICATION"),),
-    "pg41215.txt": ((None, "LINES"), ("THE WAY OF A MAID", "A COUNSEL OF MODERATION"),
-                    ('From "ASSUMPTA MARIA"', "CORRELATED GREATNESS"),
-                    ("JULY FUGITIVE", 'From "THE VICTORIAN ODE"'),
+    "pg41215.txt": ((None, "LINES"),
+                    # A Counsel of Moderation and Correlated Greatness are in New Poems,
+                    # the close of Ultimum and the second sonnet of The Heart.
+                    ("THE WAY OF A MAID", 'From "THE VICTORIAN ODE"'),
                     ("TO THE SINKING SUN", "BUONA NOTTE"), ("ENVOY", None)),
     "pg50436.txt": ((None, "AUTHOR'S PREFACE."),
                     ("PREFACE TO THE AMERICAN EDITION.", "CHAPTER I."),
@@ -2231,7 +2232,7 @@ def _hopkins_chapters(root):
 # Francis Thompson's three books of poems in Burns and Oates's printings, Poems (1893; the
 # 1909 printing, Project Gutenberg eBook 1469), Sister Songs (1895; the 1908 printing, eBook
 # 1731) and New Poems (1897; the third edition, 1907, eBook 1471), and of Selected Poems
-# (Methuen and Burns and Oates, 1908, eBook 41215) only the eight poems first collected there
+# (Methuen and Burns and Oates, 1908, eBook 41215) only the six poems first collected there
 # after his death. Each poem is a chapter labelled by its title as the book's contents gives
 # it, in its book's section ("Miscellaneous Poems · The Hound of Heaven"); a dedication and
 # Thompson's preface to Sister Songs are chapters of their own. A section's heading leads its
@@ -2303,8 +2304,7 @@ _THOMPSON_POEMS = {
         "AFTER HER GOING": "After her Going", "MY LADY THE TYRANNESS": "My Lady the Tyranness",
         "UNTO THIS LAST": "Unto this Last", "ULTIMUM": "Ultimum", "ENVOY": "Envoy"},
     "pg41215.txt": {
-        "LINES": "Lines: To W.M.", "A COUNSEL OF MODERATION": "A Counsel of Moderation",
-        "CORRELATED GREATNESS": "Correlated Greatness",
+        "LINES": "Lines: To W.M.",
         'From "THE VICTORIAN ODE"': 'From "The Victorian Ode"', "ST MONICA": "St Monica",
         "BUONA NOTTE": "Buona Notte", "ARAB LOVE SONG": "Arab Love Song",
         "THE KINGDOM OF GOD": "The Kingdom of God"},
@@ -2337,7 +2337,7 @@ def _thompson_chapters(file: str):
                 elem.tag, elem.text = "p", text
         paras = list(root[0])
         apparatus = text_apparatus(file, [_text(p) for p in paras])
-        # Selected's eight poems all stand in its Miscellaneous Poems, whose heading is
+        # Selected's six poems all stand in its Miscellaneous Poems, whose heading is
         # left out with the poems before them.
         state = {"book": "Miscellaneous Poems" if file == "pg41215.txt" else None,
                  "epilogues": 0}

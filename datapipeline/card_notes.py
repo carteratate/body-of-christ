@@ -224,16 +224,16 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
     "other accounts.": (
         overview("Its Conversations are attributed to Joseph de Beaufort; the close of the "
                  "Fourth draws on other accounts."),),
-    # Balmes prepared the French edition himself (his appendix was written for it), so
-    # an English made from it is no caution on the passages.
-    "Only the eight poems first collected here, after his death; the rest of the selection is "
+    "Only the six poems first collected here, after his death; the rest of the selection is "
     "in his Poems, Sister Songs and New Poems.": (
-        overview("Only the eight poems first collected here, after his death; the rest of the "
+        overview("Only the six poems first collected here, after his death; the rest of the "
                  "selection is in his Poems, Sister Songs and New Poems.", "incomplete"),),
     "Written between 1875 and 1889 and first published in 1918, in Robert Bridges's "
     "edition.": (
         overview("Written between 1875 and 1889 and first published in 1918, in Robert "
                  "Bridges's edition."),),
+    # Balmes prepared the French edition himself (his appendix was written for it), so
+    # an English made from it is no caution on the passages.
     "Written in Spanish (1842–1844) and published in French at the same time; this English "
     "translation was made from the French.": (
         overview("Written in Spanish (1842–1844) and published in French at the same time; "

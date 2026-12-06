@@ -559,7 +559,7 @@ Webb translated from Gerberon's edition as Migne reprints it (PL 158; his introd
 
 ## Addendum (5.6b, 6 Dec 2026): Francis Thompson's Poems (1893), Sister Songs (1895), New Poems (1897) and Selected Poems (1908)
 
-**Rule H.** The poems are Thompson's own. Of Selected Poems, edited by Wilfrid Meynell after his death, only the eight poems first collected there are built; The Kingdom of God was found among his papers when he died, as Meynell's note says.
+**Rule H.** The poems are Thompson's own. Of Selected Poems, edited by Wilfrid Meynell after his death, only the six poems first collected there are built; The Kingdom of God was found among his papers when he died, as Meynell's note says.
 
 **Rule A.** Thompson (1859–1907) was a Catholic all his life, and no Church act concerns his poems. Nothing applies.
 

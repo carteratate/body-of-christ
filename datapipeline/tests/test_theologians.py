@@ -1838,8 +1838,7 @@ def test_thompsons_books_are_his_poems_as_their_contents_name_them():
     assert new[-1] == "Ultima · Envoy" and len(new) == 54
     selected = docs["Selected Poems of Francis Thompson"]
     assert _labels(selected) == ["Miscellaneous Poems · " + t for t in (
-        "Lines: To W.M.", "A Counsel of Moderation", "Correlated Greatness",
-        'From "The Victorian Ode"', "St Monica", "Buona Notte", "Arab Love Song",
+        "Lines: To W.M.", 'From "The Victorian Ode"', "St Monica", "Buona Notte", "Arab Love Song",
         "The Kingdom of God")]
     # Labels as the contents print them.
     for label in ("Love in Dian’s Lap · III. Manus Animam Pinxit",
@@ -1854,7 +1853,9 @@ def test_thompsons_books_are_his_poems_as_their_contents_name_them():
     assert "while the dear friend and great Poet to whom it was addressed" in _text(docs["New Poems"])
     assert "or do you expect I shall do so soon?" in _text(selected)
     text = _text(selected)
-    for gone in ("BIOGRAPHICAL NOTE", "ASSUMPTA MARIA", "THE HOUND OF HEAVEN", "ENVOY"):
+    # Correlated Greatness and A Counsel of Moderation are New Poems' (The Heart, Ultimum).
+    for gone in ("BIOGRAPHICAL NOTE", "ASSUMPTA MARIA", "THE HOUND OF HEAVEN", "ENVOY",
+                 "CORRELATED GREATNESS", "A COUNSEL OF MODERATION"):
         assert gone not in text, gone
     # The notes leave, counted; the verse keeps its lines.
     assert [sum(p.metadata.get("editor_note_count", 0) for p in docs[t].passages)
