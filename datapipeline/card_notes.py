@@ -226,6 +226,10 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
                  "Fourth draws on other accounts."),),
     # Balmes prepared the French edition himself (his appendix was written for it), so
     # an English made from it is no caution on the passages.
+    "Only the eight poems first collected here, after his death; the rest of the selection is "
+    "in his Poems, Sister Songs and New Poems.": (
+        overview("Only the eight poems first collected here, after his death; the rest of the "
+                 "selection is in his Poems, Sister Songs and New Poems.", "incomplete"),),
     "Written between 1875 and 1889 and first published in 1918, in Robert Bridges's "
     "edition.": (
         overview("Written between 1875 and 1889 and first published in 1918, in Robert "
@@ -594,6 +598,10 @@ WRITTEN_IN_ENGLISH = frozenset({
     "5c1570db-b85e-57de-8e9d-27ecf862994a",   # Lectures on the History of the Turks
     "840e4eb1-2f80-57f1-ad88-c95870dbfbc7",   # The Dream of Gerontius
     "762b9768-b760-5ce2-bf12-434f6782c9e2",   # Poems of Gerard Manley Hopkins
+    "8686b38d-190e-5540-b37b-e696dece8e74",   # Poems
+    "17a4836f-dea7-50ff-8a19-16d25163da21",   # Sister Songs: An Offering to Two Sisters
+    "32673326-2dc0-5cbe-a28c-8528d3075e70",   # New Poems
+    "9b979088-9281-5c1d-93d5-8802b1e44852",   # Selected Poems of Francis Thompson
 })
 
 

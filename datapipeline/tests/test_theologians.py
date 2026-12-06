@@ -69,11 +69,15 @@ def test_the_documents_under_the_collection_key():
                             "Letters of Catherine Benincasa",
                             "Life and Doctrine of Saint Catherine of Genoa",
                             "Maxims and Counsels of St. Francis de Sales",
+                            "New Poems",
                             "Pensées",
+                            "Poems",
                             "Poems of Gerard Manley Hopkins",
                             "Protestantism and Catholicity Compared in Their Effects on the "
                             "Civilization of Europe",
                             "Revelations of Divine Love",
+                            "Selected Poems of Francis Thompson",
+                            "Sister Songs: An Offering to Two Sisters",
                             "Some Letters of Saint Bernard",
                             "St. Francis of Assisi",
                             "The Autobiography of St. Ignatius",
@@ -103,7 +107,8 @@ def test_the_documents_under_the_collection_key():
                             "Thomas Aquinas (compiler)", "Jean-Pierre de Caussade",
                             "Catherine of Siena", "Bernard of Clairvaux", "Anselm",
                             "Henry Suso", "Catherine of Genoa",
-                            "John Tauler", "Jaime Balmes", "Gerard Manley Hopkins")
+                            "John Tauler", "Jaime Balmes", "Gerard Manley Hopkins",
+                            "Francis Thompson")
         # The source key is the file's path under sources/.
         assert "../" + d.metadata["source_key"] == d.metadata["source_file"]
     assert (_castle().year, _life().year) == (1577, 1565)
@@ -1814,4 +1819,33 @@ def test_hopkins_is_his_preface_and_the_poems_from_1876():
     assert not [h for h in marked if h.startswith(("T. ", "W. "))]
     assert any(h.startswith("Act II.--Scene, a wood") for h in marked)
     assert "vaulty, voluminous, …\nstupendous" in text      # two spaced dots, an ellipsis
+
+
+# --------------------------------------------------------------------------- Thompson
+
+
+def test_thompsons_books_are_his_poems_as_their_contents_name_them():
+    docs = _built()
+    poems = _labels(docs["Poems"])
+    assert poems[:2] == ["Dedication", "Love in Dian’s Lap · I. Before Her Portrait in Youth"]
+    assert "Miscellaneous Poems · The Hound of Heaven" in poems
+    assert "Miscellaneous Poems · Epilogue to A Judgment in Heaven" in poems
+    assert poems[-1] == "Poems on Children · To Monica Thought Dying" and len(poems) == 21
+    assert _labels(docs["Sister Songs: An Offering to Two Sisters"]) == [
+        "Preface", "The Proem", "Part the First", "Part the Second", "Inscription"]
+    new = _labels(docs["New Poems"])
+    assert new[:2] == ["Dedication", "Sight and Insight · The Mistress of Vision"]
+    assert new[-1] == "Ultima · Envoy" and len(new) == 54
+    selected = docs["Selected Poems of Francis Thompson"]
+    assert _labels(selected) == ["Lines: To W.M.", "A Counsel of Moderation",
+                                 "Correlated Greatness", "From “The Victorian Ode”", "St Monica",
+                                 "Buona Notte", "Arab Love Song", "The Kingdom of God"]
+    text = _text(selected)
+    for gone in ("BIOGRAPHICAL NOTE", "ASSUMPTA MARIA", "THE HOUND OF HEAVEN", "ENVOY"):
+        assert gone not in text, gone
+    # The notes leave, counted; the verse keeps its lines.
+    assert [sum(p.metadata.get("editor_note_count", 0) for p in docs[t].passages)
+            for t in ("Poems", "New Poems", "Selected Poems of Francis Thompson")] == [1, 2, 3]
+    hound = next(p for p in docs["Poems"].passages if p.chapter_label.endswith("Hound of Heaven"))
+    assert "I FLED Him, down the nights and down the days;\nI fled Him, down the arches of the years;" in hound.content
 

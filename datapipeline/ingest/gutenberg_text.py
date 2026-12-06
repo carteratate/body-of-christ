@@ -70,8 +70,8 @@ def paragraphs(text: str, verse: bool | str = False) -> list[tuple[str, bool]]:
     Gerontius), the line numbers printed in the margin go, and a block whose every line is
     indented is verse: its lines are kept, joined by a line break. With `verse` the text of
     a heading (a book of short poems set flush or barely indented: 5.6b's Hopkins), every
-    block after that heading of two lines or more that is not in italics (a poem's title)
-    is verse, however it is indented."""
+    block after that heading of two lines or more that is not in italics or capitals
+    throughout (a poem's title) is verse, however it is indented."""
     out = []
     from_here = False
     for block in re.split(r"\n[ \t]*\n", text):
@@ -81,7 +81,7 @@ def paragraphs(text: str, verse: bool | str = False) -> list[tuple[str, bool]]:
             # A title's italics may run on into the next block ("_12" "The Windhover:"
             # over "to Christ our Lord_"): a block with an italic mark unpaired is no verse.
             if from_here and len(lines) > 1 and joined.count("_") % 2 == 0 \
-                    and not ALL_ITALIC.match(joined):
+                    and not ALL_ITALIC.match(joined) and not _caps_line(joined):
                 # A row of dots marking a gap in a fragment is no line of the poem.
                 # Spaced dots in a line (". . . when the cry within", "voluminous, . .")
                 # are an ellipsis, which the cleaner would otherwise join to the line

@@ -261,7 +261,11 @@
    "7358e7bf-9c55-5f34-8eca-73fa7b65c095",
    "269594b9-b927-5d51-ae74-2d7e27f835c0",
    "5b02a966-16c7-5e68-8d32-49331f26ee2c",
-   "762b9768-b760-5ce2-bf12-434f6782c9e2"
+   "762b9768-b760-5ce2-bf12-434f6782c9e2",
+   "8686b38d-190e-5540-b37b-e696dece8e74",
+   "17a4836f-dea7-50ff-8a19-16d25163da21",
+   "32673326-2dc0-5cbe-a28c-8528d3075e70",
+   "9b979088-9281-5c1d-93d5-8802b1e44852"
   ],
   "authors": {
    "councils": [
@@ -675,6 +679,16 @@
     {
      "text": "W. Ah yes!",
      "reason": "a speech of St. Winefred's Well, one line long"
+    }
+   ],
+   "32673326-2dc0-5cbe-a28c-8528d3075e70": [
+    {
+     "text": "In the chaos of preordination, and night of our forebeings.—",
+     "reason": "an epigraph of From the Night of Forebeing (Sir Thomas Browne)"
+    },
+    {
+     "text": "Et lux in tenebris erat, et tenebrae eam non comprehenderunt.—",
+     "reason": "an epigraph of From the Night of Forebeing (St. John)"
     }
    ]
   }

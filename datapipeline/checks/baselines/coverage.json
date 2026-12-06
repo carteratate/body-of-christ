@@ -1509,6 +1509,21 @@
    "covered_chars": 54953,
    "pct": 99.92
   },
+  "medieval/../theologians/pg1469.txt": {
+   "body_chars": 58684,
+   "covered_chars": 58684,
+   "pct": 100.0
+  },
+  "medieval/../theologians/pg1471.txt": {
+   "body_chars": 132619,
+   "covered_chars": 132619,
+   "pct": 100.0
+  },
+  "medieval/../theologians/pg1731.txt": {
+   "body_chars": 46746,
+   "covered_chars": 46746,
+   "pct": 100.0
+  },
   "medieval/../theologians/pg21859.txt": {
    "body_chars": 396292,
    "covered_chars": 396292,
@@ -1538,6 +1553,11 @@
    "body_chars": 750416,
    "covered_chars": 749948,
    "pct": 99.94
+  },
+  "medieval/../theologians/pg41215.txt": {
+   "body_chars": 7740,
+   "covered_chars": 7740,
+   "pct": 100.0
   },
   "medieval/../theologians/pg48927.txt": {
    "body_chars": 32040,
