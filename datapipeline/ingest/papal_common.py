@@ -71,7 +71,8 @@ _TRAILING_NOTES_HEADING = re.compile(r"\s*REFERENCES:?\s*$")
 # A list of the document's contents printed after its text.
 _CONTENTS_HEADING = re.compile(r"^(?:INDEX|CONTENTS|TABLE OF CONTENTS)$", re.IGNORECASE)
 _NOTE_TARGET = re.compile(r"^_(?:ftn|edn)\d+$")
-_NOTE_ONE = re.compile(r"^\s*(?:[\[(]\s*1\s*[\])]|1\s*\.|1\s)")
+# Note 1 as "[1]", "(1)", "1.", "1 " or "1)" (Vicesimus Quintus Annus: "1) AAS 56 …").
+_NOTE_ONE = re.compile(r"^\s*(?:[\[(]\s*1\s*[\])]|1\s*\.|1\s*\)|1\s)")
 # Tags that sit inside a line of text, tags that break one, and tags that hold blocks.
 _INLINE = ("i", "em", "b", "strong", "span", "a", "u", "sup", "sub", "br")
 _BLOCKS = ("p", "li", "h1", "h2", "h3", "h4", "h5", "h6", "div", "blockquote", "table", "hr")
@@ -139,6 +140,23 @@ _SIGNATURE_MAX = 40
 _LAST_PARAGRAPH = {"syllabus-of-errors": 80}
 # Where a list ends and the document's own prose follows it, unnumbered (C-01).
 _LIST_END = {"exsurge-domine": 41}
+# Documents that number no paragraph: the numbers they print open their parts ("1. GENERAL
+# INSTRUCTION", Miranda Prorsus) or their norms ("I. 1. By divine law", Paenitemini), so
+# they are read as unnumbered and cite by chapter (papal coverage plan, phase 1).
+UNNUMBERED = frozenset({"miranda-prorsus", "paenitemini"})
+# Documents whose numbered paragraphs are followed, under a heading, by norms numbered
+# "n. 1—" to "n. 20—" (Indulgentiarum Doctrina): the heading that opens them. Each norm is
+# a unit of its own, cited "Norm 1", and what follows the last norm (transitional norms,
+# the dating) is the document's conclusion (papal coverage plan, phase 1).
+_NORMS_FROM = {"indulgentiarum-doctrina": "NORMS"}
+_NORM = re.compile(r"^n\.\s?(\d{1,2})\s?[—–]\s*")
+# A pope's signature line ("PIUS XII POPE", "PAUL VI", "PIUS PP. XI"), which closes the text
+# above it. The same pattern is health_patterns.json's R9 `signature`.
+_INTITULATION = re.compile(r"\bSERVANT OF THE SERVANTS OF GOD\b")
+_FIRST_PAREN_CALLER = re.compile(r"\S\s?\(\d{1,2}\)")
+_POPE_SIGNATURE = re.compile(r"^(?:LEO|PIUS|BENEDICT|GREGORY|CLEMENT|JOHN|PAUL|FRANCIS|IOANNES|PAULUS)(?: [A-Z]+)*(?: PP\.)? [IVXL]+\.?(?: POPE)?$")
+# A numbered part's heading in capitals, in those documents.
+_PART_HEADING = re.compile(r"^\d{1,2}\.\s+[A-Z][A-Z ,'’-]+$")
 # Documents whose headings are marked in their passages (#445): 5.4's additions. The rest
 # of the papal collection keeps its headings unmarked until #445 marks it as a whole.
 _MARKED_HEADINGS = frozenset({"amoris-laetitia", "ubicumque-et-semper"})
@@ -151,7 +169,10 @@ _SITE_CUT = {
     "exsurge-domine": re.compile(r"\s*\{.*$", re.DOTALL),
 }
 # Lines an editor or translator wrote about the document (C-18), never emitted.
-_EDITORIAL = re.compile(r"Holy Father addressed|Translation by")
+# An editor's lead-in, not the text: "Following is the text of the joint Catholic-Orthodox
+# declaration, approved by …" (the Joint Catholic–Orthodox Declaration of 1965).
+_EDITORIAL = re.compile(r"Holy Father addressed|Translation by"
+                        r"|^Following is the text of the joint Catholic-Orthodox declaration\b")
 _ENTITY_FIXES = {"&quuot;": "”"}
 # The number as misprinted, which a fix replaces: "Z 1. ", "1 4. " (split by markup), "28, ".
 _MISPRINTED_NUMBER = re.compile(r"^(?:[A-Z] )?\d[\d ]*[.,]\s+")
@@ -345,9 +366,19 @@ def _stream(main) -> list:
     return out
 
 
+# A rule typed as underscores, which some pages set before the first note in its paragraph
+# (Desiderio Desideravi: "_____ <br/><br/> <a name="_ftn1">[1]</a> Cf. …").
+_UNDERSCORE_RULE = re.compile(r"^_{5,}$")
+
+
 def _is_note_target(el) -> bool:
     first = next((c for c in el.children
                   if getattr(c, "name", None) or str(c).strip()), None)
+    while first is not None and not getattr(first, "name", None) \
+            and _UNDERSCORE_RULE.match(str(first).strip()):
+        first = next((c for c in first.next_siblings
+                      if (getattr(c, "name", None) not in (None, "br"))
+                      or (not getattr(c, "name", None) and str(c).strip())), None)
     while getattr(first, "name", None) in ("sup", "font", "span", "b", "i"):
         first = next((c for c in first.children
                       if getattr(c, "name", None) or str(c).strip()), None)
@@ -651,6 +682,32 @@ def _body_tokens(items: list[_Item], numbered: dict[int, tuple[int, str]],
     return toks + prayers
 
 
+def _norm_tokens(items: list[_Item]) -> list[Token]:
+    """A heading's numbered norms (`_NORMS_FROM`): a section for the heading, a `norm`
+    token per norm with the lines that continue it, and everything after the last norm
+    (further headings, the dating, the signature) as the closing."""
+    if not items:
+        return []
+    toks = [Token("section", None, items[0].text, [items[0].segment])]
+    rest = items[1:]
+    for i, item in enumerate(rest):
+        m = _NORM.match(item.text)
+        if m:
+            body = item.text[m.end():]
+            toks.append(Token("norm", int(m.group(1)), body,
+                              [Segment(item.segment.locator, body)]))
+        elif toks[-1].kind == "norm" and not _short_line(item.text):
+            last = toks[-1]
+            toks[-1] = last._replace(text=f"{last.text}\n\n{item.text}",
+                                     segments=last.segments + [item.segment])
+        else:
+            tail = rest[i:]
+            toks.append(Token("closing", None, "\n\n".join(x.text for x in tail),
+                              [x.segment for x in tail]))
+            break
+    return toks
+
+
 def _is_pre_heading(item: _Item) -> bool:
     text = item.text
     return ((_short_line(text) or _INTRODUCTION.match(text) is not None)
@@ -707,7 +764,12 @@ def _pre_tokens(items: list[_Item], first_number: int) -> tuple[list[Token], lis
         text = item.text
         if item.el.name in ("h2", "h3", "h4") or _EDITORIAL.search(text):
             continue
-        if is_shouting(text) or _is_division(item):
+        if is_shouting(text) and _INTITULATION.search(text) and not prose:
+            # A bull's address set in capitals ("JOHN PAUL BISHOP SERVANT OF THE SERVANTS
+            # OF GOD TO ALL THE FAITHFUL … HEALTH AND THE APOSTOLIC BLESSING").
+            out.append(Token("preamble", None, text, [item.segment]))
+            shouted = True
+        elif is_shouting(text) or _is_division(item):
             if (_INTRODUCTION.match(text) or _ROMAN.match(text) or _MAJOR.match(text)) \
                     and not _CONTENTS_RANGE.search(text):
                 close_prose()
@@ -723,6 +785,9 @@ def _pre_tokens(items: list[_Item], first_number: int) -> tuple[list[Token], lis
             elif not _short_line(text) or _GREETING.search(text):
                 out.append(Token("preamble", None, text, [item.segment]))
         elif not shouted:
+            out.append(Token("preamble", None, text, [item.segment]))
+        elif not prose and _GREETING.search(text) and " " in text.strip():
+            # The greeting after a masthead; a lone "Blessing" is a link's label.
             out.append(Token("preamble", None, text, [item.segment]))
         elif _is_prose(item):
             prose.append(item)
@@ -754,8 +819,17 @@ def _unnumbered_tokens(items: list[_Item], slug: str | None = None) -> list[Toke
         opened = any(t.kind == "text" for t in toks)
         if slug in _CLOSING_FROM and text.startswith(_CLOSING_FROM[slug]):
             toks.append(Token("section", None, "Conclusion", []))
-        if is_shouting(text) or _ARTICLE.match(text) \
-                or (_ROMAN.match(text) and len(text) < _BOLD_HEADING_MAX):
+        # A numbered norm that is a sentence ("I. 1. By divine law all the faithful are
+        # required to do penance.") is text, not a heading (UNNUMBERED).
+        if opened and _POPE_SIGNATURE.match(text):              # "PIUS XII POPE"
+            last = next(i for i in range(len(toks) - 1, -1, -1) if toks[i].kind == "text")
+            toks[last] = toks[last]._replace(text=f"{toks[last].text}\n\n{text}",
+                                             segments=toks[last].segments + [item.segment])
+            continue
+        norm = slug in UNNUMBERED and _FINAL_PUNCTUATION.search(text)
+        part = slug in UNNUMBERED and _PART_HEADING.match(text)        # "3. RADIO"
+        if is_shouting(text) or _ARTICLE.match(text) or part \
+                or (_ROMAN.match(text) and len(text) < _BOLD_HEADING_MAX and not norm):
             if opened:
                 toks.append(Token("section", None, text, [item.segment]))
             continue
@@ -795,6 +869,8 @@ def tokens(soup, slug: str | None = None) -> list[Token]:
     """The document as an ordered list of tokens (see the module's docstring). `slug`
     selects the per-document ends in `_LAST_PARAGRAPH` and `_LIST_END`."""
     items = _fix_numbers(read_items(soup), slug)
+    if slug in UNNUMBERED:
+        return _unnumbered_tokens(items, slug)
     numbered = _numbered(items)
     if numbered:
         items = _split_run_on(items, numbered)
@@ -821,8 +897,12 @@ def tokens(soup, slug: str | None = None) -> list[Token]:
     first = min(numbered)
     pre, kept = _pre_tokens(items[:first], numbered[first][0])
     body = items[first:]
+    norms: list[_Item] = []
+    if slug in _NORMS_FROM:
+        at = next(j for j, item in enumerate(body) if item.text == _NORMS_FROM[slug])
+        body, norms = body[:at], body[at:]
     numbered = {i - first + len(kept): v for i, v in numbered.items()}
-    toks = pre + _body_tokens(kept + body, numbered, 0)
+    toks = pre + _body_tokens(kept + body, numbered, 0) + _norm_tokens(norms)
     if closing:
         toks.append(Token("closing", None, "\n\n".join(x.text for x in closing),
                           [x.segment for x in closing]))
@@ -848,7 +928,7 @@ def _chapter_label(text: str) -> str:
     return _WORD_OPENING.sub(lambda m: m.group(0).upper(), label)
 
 
-def _clean(text: str, slug: str, callers: bool = True) -> str:
+def _clean(text: str, slug: str, callers: bool = True, parens: bool = True) -> str:
     """The site's text made plain. With `callers` false (a printing, 1.3d), note callers
     are not looked for: the builder keeps a printing's notes out already, and its brackets
     are text ("AAS [39] 1947", The Catholic Mind's Menti Nostrae)."""
@@ -864,7 +944,7 @@ def _clean(text: str, slug: str, callers: bool = True) -> str:
     text = _TRAILING_NOTES_HEADING.sub("", text)
     if not callers:
         return clean_text(strip_boilerplate(text))
-    text = strip_note_callers(clean_text(strip_footnote_markers(strip_boilerplate(text))))
+    text = strip_note_callers(clean_text(strip_footnote_markers(strip_boilerplate(text))), parens)
     # A caller between two sentences ('soul?"(23) This') leaves them joined once it goes.
     text = repair_sentence_joins(text)
     return strip_bare_callers(text) if slug in _BARE_CALLERS else text
@@ -933,26 +1013,31 @@ def document_from_tokens(entry: dict, collection: str, toks: list[Token], *,
                          translation: str = "", metadata: dict | None = None,
                          passage_metadata: dict | None = None,
                          callers: bool = True,
-                         heading_levels: dict[str, int] | None = None) -> Document:
+                         heading_levels: dict[str, int] | None = None,
+                         source_key: str | None = None,
+                         id_parts: tuple | None = None) -> Document:
     """A document from its tokens, by the rules every papal source shares. A document
     built from another edition than its manifest's page (1.3d's printings) names that
     edition's `url`, the `text_replaced` every passage declares, its `translation`, and any
     further document and passage metadata (a scanned printing's label, 1.2f), and
     `callers=False`, since its text holds no site note callers (`_clean`). A document in
     `_MARKED_HEADINGS` marks the headings each unit opens with (#445): a chapter's level
-    1, any other level 2, or the level `heading_levels` gives its text."""
+    1, any other level 2, or the level `heading_levels` gives its text. A page another
+    adapter owns names its own `source_key` and the `id_parts` its new ID derives from."""
     slug, author = entry["slug"], entry["author"]
     url = url or entry["url"]
     title = _disambiguate_title(entry["title"], slug, entry["year"])
-    source_key = f"{collection}/{slug}"
-    did = resolve_document_id(collection, source_key, (collection, slug))
+    source_key = source_key or f"{collection}/{slug}"
+    did = resolve_document_id(collection, source_key, id_parts or (collection, slug))
     has_sec = any(t.kind == "section" for t in toks)
+    # A page that prints no caller "(N)" under 100 prints none: its "(313)" is a year.
+    parens = any(_FIRST_PAREN_CALLER.search(t.text) for t in toks)
     meta = {"pope": author, "url": url, "source_url": url, **(passage_metadata or {})}
     units: list[_Unit] = []
 
     def emit(content: str, ref: str | None, base_anchor: str, ckey: str, clabel: str,
              unit: str | None, segments: list[Segment], held: list[Token] = ()) -> None:
-        content = _clean(content, slug, callers)
+        content = _clean(content, slug, callers, parens)
         if not content:
             return
         pieces = pack_text(content, segments, settings.MAX_PASSAGE_CHARS)
@@ -964,9 +1049,13 @@ def document_from_tokens(entry: dict, collection: str, toks: list[Token], *,
         units.append(_Unit(content, pieces, ref, base_anchor, ckey, clabel, unit, segments,
                            marks))
 
-    pre = [t for t in toks if t.kind == "preamble"]
+    # A line naming only the document is its masthead (Incarnationis Mysterium).
+    pre = [t for t in toks if t.kind == "preamble"
+           and t.text.strip().casefold() != entry["title"].casefold()]
     if pre:
-        text = strip_leading_caps("\n\n".join(t.text for t in pre).strip()).strip()
+        text = "\n\n".join(t.text for t in pre).strip()
+        if not _INTITULATION.search(pre[0].text):      # an address in capitals is text
+            text = strip_leading_caps(text).strip()
         emit(text, f"{title} — Preamble", _anchor(slug, "preamble"),
              make_anchor(slug, "preamble"), "Preamble", None,
              [s for t in pre for s in t.segments])
@@ -1017,6 +1106,15 @@ def document_from_tokens(entry: dict, collection: str, toks: list[Token], *,
             part = make_anchor(slug, f"prayer-{k}")
             emit("\n\n".join(s.text for s in t.segments), f"{title}, {label}", part, part, label,
                  None, t.segments)
+            continue
+        if t.kind == "norm":
+            ckey, clabel = cur_key or make_anchor(slug, "sec-0"), cur_label or "Norms"
+            text = "\n\n".join([h.text for h in pending] + [t.text])
+            segments = _with_headings(pending, t.segments)
+            held, pending = pending, []
+            empty_chapter = False
+            emit(text, f"{title}, Norm {t.number}", _anchor(slug, f"norm-{t.number}"), ckey,
+                 clabel, f"Norm {t.number}", segments, held)
             continue
         if t.kind == "closing":
             part = make_anchor(slug, "closing")

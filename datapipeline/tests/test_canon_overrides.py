@@ -222,8 +222,9 @@ def test_source_text_withholds_latin_and_retired_canons(tmp_path):
 
 @pytest.fixture(scope="module")
 def built():
+    import build_cache
     from ingest.canon_law import build_documents
-    return build_documents()[0]
+    return build_cache.cached(build_documents)[0]
 
 
 @vendored

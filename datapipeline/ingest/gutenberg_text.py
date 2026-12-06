@@ -43,6 +43,9 @@ def book_text(raw: str) -> str:
     return raw[start.end():end.start()]
 
 
+# A line's number in the right margin ("… my brow,                10"), after its text.
+LINE_NUMBER = re.compile(r"(?<=\S)\s{2,}\d+$")
+VERSE_INDENT = "    "
 _HYPHEN_END = re.compile(r"[^\W\d_]-$")
 
 
@@ -55,14 +58,23 @@ def _joined(block: str) -> str:
     return out
 
 
-def paragraphs(text: str) -> list[tuple[str, bool]]:
+def paragraphs(text: str, verse: bool = False) -> list[tuple[str, bool]]:
     """The text's paragraphs, each on one line (its wrapped lines joined by a space, or
     with none after a line that ends in a word's hyphen: a transcriber wraps a compound
     there, "self-" over "knowledge"), italic marks and illustrations' captions out, each
-    with whether it was set in italics throughout."""
+    with whether it was set in italics throughout. With `verse` (a poem: 5.6b's Dream of
+    Gerontius), the line numbers printed in the margin go, and a block whose every line is
+    indented is verse: its lines are kept, joined by a line break."""
     out = []
     for block in re.split(r"\n[ \t]*\n", text):
-        para = _joined(block)
+        lines = [line for line in block.splitlines() if line.strip()]
+        if verse:
+            lines = [LINE_NUMBER.sub("", line) for line in lines]
+        if verse and lines and all(line.startswith(VERSE_INDENT) for line in lines):
+            para = "\n".join(line.strip() for line in lines)
+            out.append((ITALIC.sub(r"\1", para), False))
+            continue
+        para = _joined("\n".join(lines))
         if not para or ILLUSTRATION.match(para):
             continue
         out.append((ITALIC.sub(r"\1", para), bool(ALL_ITALIC.match(para))))
@@ -82,6 +94,10 @@ class NoteStyle:
     repeated: bool = False
     inline: bool = False
     end: re.Pattern = INDEX
+    # The paragraph where the work read ends, the rest of the book unread: a volume of
+    # several works of which one is built (5.6b's Turks, before Historical Sketches I's
+    # Cicero).
+    stop: str | None = None
 
 
 def _caps_line(text: str) -> bool:
@@ -100,6 +116,8 @@ def split_notes(paras: list[tuple[str, bool]], style: NoteStyle | str | None
         return paras, []
     body: list[tuple[str, bool]] = []
     notes: list[tuple[str, str, int]] = []
+    if style.stop is not None:
+        paras = paras[:[text for text, _ in paras].index(style.stop)]
     texts = [text for text, _ in paras]
     k = 0
     while k < len(paras):
@@ -150,22 +168,35 @@ def match_notes(texts: list[str], notes: list[tuple[str, str, int]], style: Note
     return out
 
 
-def read_root(path: str, style: NoteStyle | str | None) -> Element:
+def read_root(path: str, style: NoteStyle | str | None, verse: bool = False) -> Element:
     with open(path, encoding="utf-8", newline="") as f:
         raw = f.read().replace("\r\n", "\n")
     if isinstance(style, str):
         style = NoteStyle(heading=style)
-    paras, notes = split_notes(paragraphs(book_text(raw)), style)
+    paras, notes = split_notes(paragraphs(book_text(raw), verse), style)
     called = match_notes([text for text, _ in paras], notes, style) if style else {}
     root = Element("ThML")
     div = Element("div1", {"id": "text"})
     root.append(div)
     for k, (para, italic) in enumerate(paras):
+        calls = sorted((start, end, text, label) for (pk, start), (text, end, label)
+                       in called.items() if pk == k)
+        if "\n" in para:
+            # A verse block (`paragraphs(verse=True)`): one `<l>` a line, as ThML's.
+            block = Element("verse", {"id": f"p{k + 1}"})
+            at = 0
+            for line in para.split("\n"):
+                l_elem = Element("l")
+                _fill(l_elem, line, [(s - at, e - at, t, n) for s, e, t, n in calls
+                                     if at <= s < at + len(line)])
+                block.append(l_elem)
+                at += len(line) + 1
+            div.append(block)
+            continue
         # A paragraph set in italics throughout (a discourse's argument, a prayer's
         # subtitle) carries the class `italic`.
         p = Element("p", {"id": f"p{k + 1}", **({"class": "italic"} if italic else {})})
-        _fill(p, para, sorted((start, end, text, label) for (pk, start), (text, end, label)
-                              in called.items() if pk == k))
+        _fill(p, para, calls)
         div.append(p)
     return root
 

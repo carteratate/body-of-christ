@@ -329,3 +329,22 @@ def test_summa_print_scans_are_unread_editions_with_their_url(tree):
     assert entry["role"] == "vendored-unregistered" and "1.7" in entry["note"]
     assert entry["url"] == f"https://archive.org/download/{scan}/{scan}_djvu.txt"
     assert by_path["summa/summa.xml"]["role"] == "adapter-input"
+
+
+def test_the_pages_of_a_text_in_parts_are_adapter_inputs(tree):
+    sources, lock = tree
+    enc = sources / "encyclicals"
+    (enc / "msgs.html").write_text("<p>To the council fathers</p>", encoding="utf-8")
+    (enc / "msgs-to-rulers.html").write_text("<p>To rulers</p>", encoding="utf-8")
+    entries = json.loads((enc / "manifest.json").read_text())
+    entries.append({"file": "msgs.html", "url": "https://example.org/fathers", "parts": [
+        {"label": "To the Council Fathers", "file": "msgs.html",
+         "url": "https://example.org/fathers"},
+        {"label": "To Rulers", "file": "msgs-to-rulers.html", "url": "https://example.org/rulers"},
+    ]})
+    (enc / "manifest.json").write_text(json.dumps(entries), encoding="utf-8")
+    run("--write", sources, lock)
+    by_path = {e["path"]: e for e in json.loads(lock.read_text())}
+    assert by_path["encyclicals/msgs-to-rulers.html"]["role"] == "adapter-input"
+    assert by_path["encyclicals/msgs-to-rulers.html"]["url"] == "https://example.org/rulers"
+    assert by_path["encyclicals/msgs.html"]["url"] == "https://example.org/fathers"
