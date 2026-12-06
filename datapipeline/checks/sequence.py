@@ -295,7 +295,7 @@ def source_section_numbers(units: list[SourceUnit]) -> list[int]:
 
 
 _SECTION_REF = re.compile(r"§(\d+)\s*$")
-_PART_REF = re.compile(r"\b([IVXL]{1,7}), §\d+\s*$")
+_PART_REF = re.compile(r"^([IVXL]{1,7}), §\d+$")
 _DIVISION_HEADING = re.compile(r"^([IVXL]{1,7})\.\s+[A-Z]")
 # 1.3a's number fixes: numbers a source misprints, which it never prints as such, and
 # (papal coverage plan, phase 2) one it lost (Ad Extremas §10).
@@ -394,7 +394,7 @@ def numbered_paragraphs(document: Document, units: list[SourceUnit]) -> Sequence
         ref = unit_reference(p.reference)
         m = _SECTION_REF.search(ref)
         if m:
-            part = _PART_REF.search(ref)
+            part = _PART_REF.match(p.unit_label or "")    # its label, not its title
             built[(part[1] if part else "", int(m[1]))].add(_anchor_base(p.anchor))
     if any(part for part, _ in built):
         return _divided_paragraphs(built, units)
