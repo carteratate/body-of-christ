@@ -67,23 +67,36 @@ _VULGATE_REFERENCE = re.compile(rf"^\[?{_V_LEAD}{_V_BOOK},?\s{_V_CHAPTER_VERSES}
                                 rf"(?:\s?(?:;|,|:|and)\s?{_V_LEAD}{_V_ONE})*")
 
 
-# Gwynn's NPNF2-13 (Ephrem, Aphrahat; 5.6a part 2) abbreviates some books its own way:
-# "Mat. xxv. 40", "Hebr. x. 31", "Ez. xiii. 10", "Jos. iii. 17", "1 Kin. xi. 1–4",
-# "1 Maccab. i. 19", "Isai. xxx. 27", "Zach. iv. 2", "Am. viii. 9". Read only for those
-# works (`vulgate="gwynn"`), so no other volume's footnotes change.
-_GWYNN_BOOK = (r"(?:(?:[1-4]|I{1,3})\s?)?(?:St\.\s)?"
-               rf"(?:Mat|Hebr|Ez|Jos|Kin|Maccab|Isai|Zach|Am|{_BOOKS})\.?")
-_GWYNN_ONE = rf"(?:{_GWYNN_BOOK}\s{_CHAPTER_VERSES}|{_CHAPTER_VERSES}|ver\.\s{_VERSES}){_TAG}"
-_GWYNN_REFERENCE = re.compile(rf"^\[?{_LEAD}{_GWYNN_BOOK}\s{_CHAPTER_VERSES}{_TAG}"
-                              rf"(?:\s?(?:;|,|:|and)\s?{_LEAD}{_GWYNN_ONE})*")
+# Editions that abbreviate some books their own way (5.6a part 2), read only for their
+# works (`vulgate=<edition>`), so no other volume's footnotes change: Gwynn's NPNF2-13
+# ("Mat. xxv. 40", "Hebr. x. 31", "Ez. xiii. 10", "1 Kin. xi. 1–4") and Fremantle's
+# NPNF2-06 ("Joh. iv. 14", "Nu. xxi. 9", "Phi. iii. 19", "1 Th. v. 17", "Psa. cxxxvii. 3",
+# "2 Chr. xx. 5", "Jud. vi. 37", "Jerem. ii. 32", "Ph. iv. 18", "Ecc. xi. 2").
+_EDITION_BOOKS = {
+    "gwynn": "Mat|Hebr|Ez|Jos|Kin|Maccab|Isai|Zach|Am",
+    "fremantle": "Joh|Nu|Phi|Th|Psa|Chr|Jud|Am|Jerem|Ph|Ecc",
+}
+
+
+def _edition_reference(books: str) -> re.Pattern:
+    book = rf"(?:(?:[1-4]|I{{1,3}})\s?)?(?:St\.\s)?(?:{books}|{_BOOKS})\.?"
+    one = rf"(?:{book}\s{_CHAPTER_VERSES}|{_CHAPTER_VERSES}|ver\.\s{_VERSES}){_TAG}"
+    # These editions also join references with a full stop or ", and" ("Matt. xvii. 19,
+    # and xxi. 21", "Is. lx. 1. Comp. Luke xvi. 6").
+    return re.compile(rf"^\[?{_LEAD}{book}\s{_CHAPTER_VERSES}{_TAG}"
+                      rf"(?:\s?(?:;|,\s?and|,|:|and|\.)\s?{_LEAD}{one})*")
+
+
+_EDITION_REFERENCES = {k: _edition_reference(v) for k, v in _EDITION_BOOKS.items()}
 
 
 def scripture_reference(note: str, vulgate: bool | str = False) -> str | None:
     """The scripture reference a translator's note opens with, as printed, or None when
     the note is not a scripture reference. With `vulgate`, the Vulgate's book names and a
-    chapter set off by a comma are read too; with `vulgate="gwynn"`, NPNF2-13's names."""
+    chapter set off by a comma are read too; with an edition's name (`_EDITION_BOOKS`),
+    that edition's names."""
     text = " ".join(note.split())
-    pattern = (_GWYNN_REFERENCE if vulgate == "gwynn"
+    pattern = (_EDITION_REFERENCES[vulgate] if isinstance(vulgate, str)
                else _VULGATE_REFERENCE if vulgate else _REFERENCE)
     m = pattern.match(text)
     if not m:

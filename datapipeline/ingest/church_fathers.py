@@ -585,7 +585,7 @@ def _source_key(filename, work=None) -> str:
 
 
 # Volumes whose notes print Scripture in their own forms, by (file, work div prefix): the
-# reader `scripture_notes.scripture_reference` uses for them.
+# edition `scripture_notes.scripture_reference` reads them as.
 _REFERENCE_FORMS = {("npnf213.xml", "iii."): "gwynn"}
 
 
