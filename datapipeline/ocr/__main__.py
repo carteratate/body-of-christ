@@ -66,7 +66,11 @@ def main(argv: list[str] | None = None) -> int:
         print(f"{build_typed(workdir)} passages from the transcription")
     elif args.command == "compare":
         from ocr.typed import write_compare
-        path, n = write_compare(workdir)
+        try:
+            path, n = write_compare(workdir)
+        except RuntimeError as exc:
+            print(exc)
+            return 1
         print(f"{n} unsettled disagreements: {path}")
         return 1 if n else 0
     elif args.command == "correct":

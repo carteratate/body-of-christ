@@ -621,6 +621,7 @@
   "passage": "0723",
   "typed": "wickednesses",
   "ocr": "wichednesses",
+  "before": "clean, put away your",
   "why": "p. 592 prints it as the transcription has it"
  },
  {
@@ -1593,7 +1594,7 @@
   "passage": "0723",
   "typed": "wickednesses",
   "ocr": "wichednesses",
-  "occurrence": 2,
+  "before": "Eyes, cease from your",
   "why": "p. 592 prints it as the transcription has it"
  },
  {
@@ -1661,5 +1662,17 @@
   "typed": "behoved",
   "ocr": "believed",
   "why": "p. 673 prints it as the transcription has it"
+ },
+ {
+  "passage": "0260",
+  "typed": "Jacob's",
+  "ocr": "Jacobus",
+  "why": "p. 203 prints it as the transcription has it (the OCR read the possessive's apostrophe as a letter)"
+ },
+ {
+  "passage": "0700",
+  "typed": "flesh's",
+  "ocr": "fleshes",
+  "why": "p. 571 prints it as the transcription has it (the OCR read the possessive's apostrophe as a letter)"
  }
 ]

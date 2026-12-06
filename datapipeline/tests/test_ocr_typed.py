@@ -3,8 +3,10 @@ from __future__ import annotations
 
 import json
 
+import pytest
+
 from ocr.gate import evaluate
-from ocr.typed import align_ocr, disagreements, read_pearse, unsettled
+from ocr.typed import align_ocr, disagreements, read_pearse, unsettled, write_compare
 from ocr.work import Baseline, OcrPassage, WorkConfig, WorkDir
 
 PAGE = """<html><body>
@@ -120,10 +122,39 @@ def test_a_settlement_covers_one_place_only(tmp_path):
                         baseline=Baseline("b.html", "^S", "^E"),
                         typed={"reader": "pearse", "files": [], "volume": 1})
     w = WorkDir(config, root=tmp_path / "work")
-    w.save_passages([_passage("The preation and the preation.", "The creation and the creation.")])
+    w.save_passages([_passage("The preation and the second preation.",
+                              "The creation and the second creation.")])
+    # Named by the words before it, a settlement holds its place when a fix elsewhere in
+    # the passage takes away the pair's first place.
+    (works / "typed.settled.json").write_text(json.dumps([
+        {"passage": "0001", "typed": "preation", "ocr": "creation",
+         "before": "and the second", "why": "p. 7"}]))
+    assert [d.before for d in unsettled(w, works)] == ["The"]
+    w.save_passages([_passage("The creation and the second preation.",
+                              "The creation and the second creation.")])
+    assert unsettled(w, works) == []
+    # Without words, it settles one place only.
     (works / "typed.settled.json").write_text(json.dumps([
         {"passage": "0001", "typed": "preation", "ocr": "creation", "why": "p. 7"}]))
-    assert [d.occurrence for d in unsettled(w, works)] == [2]
+    w.save_passages([_passage("The preation and the second preation.",
+                              "The creation and the second creation.")])
+    assert len(unsettled(w, works)) == 1
+
+
+def test_compare_refuses_a_work_not_built(tmp_path):
+    config = WorkConfig(work="typed", title="Typed", scan="scan", pages=("7", "7"),
+                        baseline=Baseline("b.html", "^S", "^E"),
+                        typed={"reader": "pearse", "files": [], "volume": 1})
+    with pytest.raises(RuntimeError, match="no passages"):
+        write_compare(WorkDir(config, root=tmp_path / "work"))
+
+
+def test_an_added_part_is_a_disagreement_and_a_lost_letter_is_not():
+    counts = {"mortal": 9, "christ": 9, "the": 9}
+    text = "The flesh is mortal, said Christ the Lord."
+    ocr = "The flesh is immortal, said Christy th Lord."
+    found = [(d.typed, d.ocr) for d in disagreements(_passage(text, ocr), counts=counts)]
+    assert found == [("mortal", "immortal")]
 
 
 def test_a_typed_work_with_no_passages_does_not_pass(tmp_path):

@@ -275,6 +275,16 @@ def _opened_by_verse(out: list[_Section], section: _Section) -> _Section:
     return section
 
 
+def _volume_runs(volumes: list[int]) -> list[tuple[int, int]]:
+    """(start, end) of each run of paragraphs printed in one volume."""
+    runs, start = [], 0
+    for k in range(1, len(volumes) + 1):
+        if k == len(volumes) or volumes[k] != volumes[start]:
+            runs.append((start, k))
+            start = k
+    return runs
+
+
 def _pieces(paragraphs_: list[str], heads) -> list[tuple[int, str]]:
     """(first paragraph, text) of each piece: paragraphs packed up to `MAX_CHARS`, a
     longer one cut on its own; a heading goes with the paragraph under it."""
@@ -320,8 +330,14 @@ def build_document(work: Work, texts: list[dict] | None = None) -> Document:
         chapter_key = make_anchor(work.slug, *section.key.split("/"))
         # A heading, a verse set out (numbered or not: a short paragraph), go with the
         # paragraph under them.
-        pieces = _pieces(section.paragraphs, set(section.heads) | section.lemmas
-                         | {q for q in section.paragraphs if len(q) < SHORT})
+        held = set(section.heads) | section.lemmas \
+            | {q for q in section.paragraphs if len(q) < SHORT}
+        # A passage is printed in one volume: a section that runs from the first into the
+        # second (Book VI on John 9) is packed in two runs, one per volume.
+        pieces = []
+        for lo, hi in _volume_runs(section.volumes):
+            pieces += [(lo + first, text)
+                       for first, text in _pieces(section.paragraphs[lo:hi], held)]
         seen: dict[int, int] = {}
         for k, (first, body) in enumerate(pieces, 1):
             scan = texts[section.volumes[first] - 1]["metadata"]["scan_id"]

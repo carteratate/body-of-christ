@@ -234,6 +234,11 @@ def align_ocr(texts: list[str], ocr: str, k: int = 6) -> list[str]:
     # Each passage's stretch runs from where its first word falls to where the next
     # passage's does, so every OCR word between the two belongs to exactly one passage.
     los = [to_ocr(start, False) if end > start else None for start, end in bounds]
+    # A start projected from an anchor never falls before the one before it.
+    floor = 0
+    for k, lo in enumerate(los):
+        if lo is not None:
+            los[k] = floor = max(lo, floor)
     out = []
     for k, (start, end) in enumerate(bounds):
         if los[k] is None:
@@ -256,15 +261,11 @@ class Disagreement:
     context: str      # the passage's text around it
     page: str | None
     at: int = -1      # where `typed` stands in the passage's text
-    occurrence: int = 1   # the same pair's how-manieth place in the passage
+    before: str = ""  # the passage's words just before it, which place it
 
     @property
-    def key(self) -> str:
-        return _key(self.passage, self.typed, self.ocr, self.occurrence)
-
-
-def _key(passage: str, typed: str, ocr: str, occurrence: int = 1) -> str:
-    return f"{passage}|{typed}|{ocr}" + (f"|{occurrence}" if occurrence > 1 else "")
+    def pair(self) -> tuple[str, str, str]:
+        return (self.passage, self.typed, self.ocr)
 
 
 def _tokens(text: str) -> list[tuple[str, int, int]]:
@@ -346,7 +347,6 @@ def disagreements(passage: OcrPassage, names: frozenset[str] = frozenset(),
     while last and ops and ops[-1][0] == "insert":
         ops.pop()
     out = []
-    seen: Counter = Counter()
     for tag, i1, i2, j1, j2 in ops:
         if tag == "equal":
             continue
@@ -380,14 +380,20 @@ def disagreements(passage: OcrPassage, names: frozenset[str] = frozenset(),
             if not ocr_ok and all(_known(w, names) or w in attested or counts[w] >= COMMON
                                   for w in typed):
                 continue
-            # Two real words are a disagreement ("like" against "unlike"), unless the
-            # transcription's word is a common one and the OCR's is one the work hardly uses
-            # ("things" read "tilings", "was" read "teas") or differs from it only in letters
-            # this OCR takes for others ("be" read "he"). A rare word of the transcription's
+            # Two real words are a disagreement ("like" against "unlike", "mortal" against
+            # "immortal"), unless the transcription's word is a common one and the OCR's
+            # differs from it only in letters this OCR takes for others ("be" read "he"),
+            # or is one the work hardly uses and no part of it ("things" read "tilings",
+            # "was" read "teas"). A rare word of the transcription's
             # may be its own slip ("tho" for "the"), so it stays.
             if ocr_ok and len(typed) == len(ocr_words) and all(
-                    t == o or (counts[t] >= COMMON
-                               and (counts[o] < COMMON or _confusable(t, o)))
+                    t == o or (counts[t] >= COMMON and (
+                        _confusable(t, o)
+                        # A rare word, unless it is the transcription's word with a
+                        # part of two letters or more added ("mortal" against
+                        # "immortal"); a letter lost or a mark added is the OCR's.
+                        or (counts[o] < COMMON
+                            and not (t in o and len(o) - len(t) >= 2))))
                     for t, o in zip(typed, ocr_words)):
                 continue
             # Margin matter or a note's mark read into the line beside a word the
@@ -405,10 +411,9 @@ def disagreements(passage: OcrPassage, names: frozenset[str] = frozenset(),
         end = a[i2 - 1][2] if i2 > i1 else start
         lo, hi = max(0, start - 60), min(len(text), end + 60)
         ocr_text = " ".join(passage.raw_ocr[t[1]:t[2]] for t in b[j1:j2])
-        seen[(text[start:end], ocr_text)] += 1
         out.append(Disagreement(
             passage.id, text[start:end], ocr_text, text[lo:hi].replace("\n", " "),
-            _page_at(passage, start), start, seen[(text[start:end], ocr_text)]))
+            _page_at(passage, start), start, _before(text, start)))
     return out
 
 
@@ -430,6 +435,11 @@ _CLOSING = re.compile(r"\b(end o[fr] the \w+ book|cyril arch ?bishop of alexandr
 _ROMAN = re.compile(r"^[ivxlcdm]+$")
 
 
+def _before(text: str, at: int, words: int = 4) -> str:
+    """The `words` words before `at`, which tell one place of a pair from another."""
+    return " ".join(text[:at].split()[-words:])
+
+
 def _page_at(passage: OcrPassage, offset: int) -> str | None:
     return passage.pages[0] if passage.pages else None
 
@@ -441,18 +451,40 @@ def read_settled(work: str, works_dir: Path | None = None) -> list[dict]:
 
 def unsettled(workdir: WorkDir, works_dir: Path | None = None) -> list[Disagreement]:
     """The disagreements no fix has removed and `<work>.settled.json` does not settle. A
-    settled entry is `{"passage", "typed", "ocr", "why"}`, with `"occurrence": n` for the
-    same pair's nth place in the passage: the page reads as the transcription."""
-    settled = {_key(s["passage"], s["typed"], s["ocr"], s.get("occurrence", 1))
-               for s in read_settled(workdir.config.work, works_dir)}
+    settled entry is `{"passage", "typed", "ocr", "why"}`, with `"before"`, the words just
+    before the place (or the last of them), where the passage holds the same pair more than once: the page reads
+    as the transcription. Each entry settles one place."""
+    entries: dict[tuple, list[dict]] = {}
+    for e in read_settled(workdir.config.work, works_dir):
+        entries.setdefault((e["passage"], e["typed"], e["ocr"]), []).append(e)
     names = frozenset(fold(n) for n in workdir.config.names)
     passages = workdir.passages()
     counts = Counter(t[0] for p in passages for t in _tokens(p.text))
     attested = frozenset(t[0] for p in passages for t in _tokens(p.raw_ocr))
-    return [d for k, p in enumerate(passages)
-            for d in disagreements(p, names, counts, attested, first=k == 0,
-                                   last=k == len(passages) - 1)
-            if d.key not in settled]
+    found = [d for k, p in enumerate(passages)
+             for d in disagreements(p, names, counts, attested, first=k == 0,
+                                    last=k == len(passages) - 1)]
+    out = []
+    # An entry naming its place settles that place; one without settles the first place
+    # of its pair that no other entry names.
+    def names_it(e: dict, d: Disagreement) -> bool:
+        return "before" in e and d.before.endswith(e["before"])
+
+    for d in sorted(found, key=lambda d: not any(
+            names_it(e, d) for e in entries.get(d.pair, []))):
+        pool = entries.get(d.pair, [])
+        e = next((e for e in pool if names_it(e, d)), None) \
+            or next((e for e in pool if "before" not in e), None)
+        if e is None:
+            out.append(d)
+        else:
+            pool.remove(e)
+    return sorted(out, key=lambda d: (d.passage, d.at))
+
+
+def compare_ready(workdir: WorkDir) -> None:
+    if not workdir.passages():
+        raise RuntimeError(f"{workdir.config.work}: no passages; run `python3 -m ocr typed` first")
 
 
 def write_compare(workdir: WorkDir, works_dir: Path | None = None) -> tuple[Path, int]:
@@ -460,6 +492,7 @@ def write_compare(workdir: WorkDir, works_dir: Path | None = None) -> tuple[Path
     with its passage, page, scan image and the text around it."""
     from dataclasses import asdict
 
+    compare_ready(workdir)
     open_ = unsettled(workdir, works_dir)
     leaves = {p.id: p.leaves for p in workdir.passages()}
     workdir._write("compare.json", [asdict(d) for d in open_])
