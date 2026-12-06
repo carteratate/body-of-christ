@@ -388,5 +388,11 @@
   "find": "xxi.1-6 After",
   "replace": "xxi. 1 After",
   "why": "p. 694 prints 'xxi. 1 ' at the head of the verse; the other numbers stand at the start of later lines, or the chapter in the margin (the transcription had 'xxi.1-6 ')"
+ },
+ {
+  "passage": "0016",
+  "find": "are- by",
+  "replace": "are by",
+  "why": "p. 16 prints 'are by' (no hyphen; found by the health check's hyphen-space rule)"
  }
 ]

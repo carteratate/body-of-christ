@@ -730,5 +730,23 @@
   "find": "Chap. v.2, 3, 4 After",
   "replace": "Chap. v. After",
   "why": "p. 235 prints 'Chap. v. ' at the head of the verse; the other numbers stand at the start of later lines, or the chapter in the margin (the transcription had 'Chap. v.2, 3, 4 ')"
+ },
+ {
+  "passage": "0539",
+  "find": "things- which",
+  "replace": "things which",
+  "why": "p. 434 prints 'things which' (no hyphen; found by the health check's hyphen-space rule)"
+ },
+ {
+  "passage": "0609",
+  "find": "did- he",
+  "replace": "did he",
+  "why": "p. 494 prints 'did he' (no hyphen; found by the health check's hyphen-space rule)"
+ },
+ {
+  "passage": "0609",
+  "find": "the all wise Moses",
+  "replace": "the allwise Moses",
+  "why": "p. 494 prints 'allwise' as one word"
  }
 ]
