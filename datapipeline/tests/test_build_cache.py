@@ -356,3 +356,21 @@ def test_a_disabled_cache_never_pickles_a_content_argument(world, monkeypatch):
     content = build_cache.Content(Unpicklable())
     monkeypatch.setattr(adapter, "build_documents", lambda value: "built")
     assert build_cache.cached(adapter.build_documents, content) == "built"
+
+
+def test_the_builders_own_package_is_part_of_the_key(world):
+    adapter = _adapter()
+    before = _key(adapter.build_documents)
+    (world / "fakeingest" / "__init__.py").write_text("SETTING = 1\n")
+    assert _key(adapter.build_documents) != before
+
+
+def test_an_input_vanishing_while_it_is_hashed_builds_instead(world, monkeypatch):
+    adapter = _adapter()
+
+    def vanished(*args, **kwargs):
+        raise FileNotFoundError("removed between stat and open")
+
+    monkeypatch.setattr(build_cache._digests, "digest", vanished)
+    assert build_cache.cached(adapter.build_documents) == ["ALPHA TEXT"]
+    assert adapter.CALLS == ["alpha"]

@@ -315,7 +315,9 @@ def _closure(module: str) -> tuple[str, tuple[Path, ...]]:
     if module in _closure_memo:
         return _closure_memo[module]
     seen: dict[str, Path] = {}
-    pending = [module]
+    # The module and its packages, whose __init__ runs first on import.
+    parts = module.split(".")
+    pending = [".".join(parts[:i]) for i in range(1, len(parts) + 1)]
     while pending:
         name = pending.pop()
         if name in seen:
@@ -753,14 +755,17 @@ def cached(fn: Callable[..., T], *args: Any, **kwargs: Any) -> T:
         # The last case: its code changed after this process started, so the process may
         # run the old version while the files hash to the new one.
         return _call(fn, args, kwargs)
-    data = _data_digest()
-    if _data_moved(data):
-        return _call(fn, args, kwargs)
     from filelock import FileLock
 
-    base = base_key(fn, args, kwargs, data=data)
-    inputs = _read_index(base)
-    path, _ = _paths(full_key(base, inputs))
+    try:
+        data = _data_digest()
+        if _data_moved(data):
+            return _call(fn, args, kwargs)
+        base = base_key(fn, args, kwargs, data=data)
+        inputs = _read_index(base)
+        path, _ = _paths(full_key(base, inputs))
+    except OSError:   # an input vanished while it was hashed
+        return _call(fn, args, kwargs)
     _, lock_path = _paths(base)
     hit, value = _try_load(path)
     if hit:
@@ -774,11 +779,14 @@ def cached(fn: Callable[..., T], *args: Any, **kwargs: Any) -> T:
     except OSError:
         return _call(fn, args, kwargs)
     try:
-        # Changed while this call waited for the lock.
-        if _data_moved(_data_digest()) or _code_moved(module):
+        try:
+            # Changed while this call waited for the lock.
+            if _data_moved(_data_digest()) or _code_moved(module):
+                return _call(fn, args, kwargs)
+            inputs = _read_index(base)
+            path, _ = _paths(full_key(base, inputs))
+        except OSError:
             return _call(fn, args, kwargs)
-        inputs = _read_index(base)
-        path, _ = _paths(full_key(base, inputs))
         hit, value = _try_load(path)
         if hit:
             _note_inputs(inputs)
@@ -817,11 +825,14 @@ def _build_and_store(base: str, inputs: dict, fn: Callable[..., T], args: tuple,
     # the new digests. Hash first, then check: a write after the hash leaves the key
     # describing what the build read; a write before it is caught by the check (or, for
     # a data file added or removed, by the data digest).
-    path, _ = _paths(full_key(base, seen))
-    roots = [str(SOURCES / name) for name in seen["sources"]] + seen["files"] \
-        + _path_args([list(args), kwargs]) + _data_files()
-    if _changed_since(started_ns, roots) or _data_moved(_data_digest()) \
-            or _code_moved(_code_module_or_raise(fn)):
+    try:
+        path, _ = _paths(full_key(base, seen))
+        roots = [str(SOURCES / name) for name in seen["sources"]] + seen["files"] \
+            + _path_args([list(args), kwargs]) + _data_files()
+        if _changed_since(started_ns, roots) or _data_moved(_data_digest()) \
+                or _code_moved(_code_module_or_raise(fn)):
+            return value
+    except OSError:   # an input vanished while it was hashed: store nothing
         return value
     try:
         if seen != inputs:
