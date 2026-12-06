@@ -86,6 +86,8 @@ _LIBANIUS = ("Rule A: a letter of Libanius, the pagan sophist, to Basil; its aut
 RETIRED_IDS = frozenset(f"rm-{n}" for n in range(11522, 11532))
 T_DUPLICATE = ("Removed because this letter is Gregory of Nazianzus's Letter 66, which "
                "TheoCorpus gives in his own Select Letters.")
+T_EPHREM_HYMN = ("Removed because this hymn is Ephrem's Hymn XIII on the Nativity, which "
+                 "TheoCorpus gives among his Hymns on the Nativity.")
 T_EUTYCHES = ("Removed because the Church condemned Eutyches by name, and TheoCorpus leaves "
               "out every work of an author it has condemned by name.")
 CONSTANTINOPLE_II = {"issuer": "Second Council of Constantinople", "date": "0553-06-02",
@@ -173,7 +175,7 @@ EXCLUDED = {
                        "Ephrem's Hymn II for the Epiphany is his Hymn XIII on the Nativity in "
                        "another version (Gwynn's note on it); the Nativity's copy, in Morris's "
                        "translation, stays, and this one is retired (Carter, 5 Dec 2026).",
-                       T_DUPLICATE, None),
+                       T_EPHREM_HYMN, None),
     },
     # NPNF2-04: the two letters to Lucifer of Cagliari, which Saltet showed to be a
     # Luciferian's forgeries (Carter, 4 Dec 2026).
