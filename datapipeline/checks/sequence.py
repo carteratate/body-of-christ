@@ -15,7 +15,7 @@ from checks.coverage import split_sentences
 from checks.source_text import PAPAL_COLLECTIONS, SourceUnit, withheld_canons
 from identity import unit_anchor
 from ingest.bible import moves_by_code
-from ingest.papal_common import UNNUMBERED
+from ingest.papal_common import _PARTED, UNNUMBERED
 from ingest.pieces import unit_reference
 from model import Document
 
@@ -396,7 +396,7 @@ def numbered_paragraphs(document: Document, units: list[SourceUnit]) -> Sequence
         if m:
             part = _PART_REF.match(p.unit_label or "")    # its label, not its title
             built[(part[1] if part else "", int(m[1]))].add(_anchor_base(p.anchor))
-    if any(part for part, _ in built):
+    if slug in _PARTED or any(part for part, _ in built):   # the document, not its build
         return _divided_paragraphs(built, units)
     numbers = sorted({n for _, n in built})
     return SequenceResult(

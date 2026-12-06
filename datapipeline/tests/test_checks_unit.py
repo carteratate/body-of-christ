@@ -292,6 +292,12 @@ def test_numbered_paragraphs_in_divisions_that_number_again():
     result = Q.numbered_paragraphs(doc, units)
     assert result.missing == ["I, 1", "II, 1"]
     assert result.out_of_range == ["IV, 1"]
+    # The letter is checked by division even when a build lost its divisions.
+    slug = "apostolic-letter-to-all-consecrated-people-for-the-year-of-consecrated-life"
+    doc = _doc([_passage("x", "D, §1", "d/1", "§1"), _passage("x", "D, §2", "d/2", "§2")],
+               collection="papal-documents", metadata={"source_key": f"papal-documents/{slug}"})
+    result = Q.numbered_paragraphs(doc, units)
+    assert result.missing == ["I, 1", "I, 2", "II, 1", "II, 2"]
     # A title ending in a numeral is no division (A Concilio Constantinopolitano I).
     doc = _doc([_passage("x", "A Concilio Constantinopolitano I, §1", "c/1", "§1"),
                 _passage("x", "A Concilio Constantinopolitano I, §2", "c/2", "§2")])
