@@ -339,8 +339,9 @@ NPNF_WORKS = {
         for w in npnf204.WORKS),
 }
 # Works inside a document another author wrote (`NpnfWork.groups`), by work key: the
-# Fourth Discourse, which Quasten does not give to Athanasius.
-_GROUP_AUTHORS = {"xxi.ii.vi.i": "Pseudo-Athanasius"}
+# Fourth Discourse, which Quasten does not give to Athanasius; NPNF2-13's Epiphany hymns
+# XIII to XV, dialogue poems none give Ephrem (Brock, Brief Guide; Carter, 5 Dec 2026).
+_GROUP_AUTHORS = {"xxi.ii.vi.i": "Pseudo-Athanasius", "iii.vi.xiv": "Pseudo-Ephrem"}
 # A letter part of which is another writer's, cut into a work of its own at the paragraph
 # that opens that part, by (file, letter div): (first paragraph id, the part's label).
 # Letter 197's second section, on the relics of Dionysius of Milan, is not Basil's
@@ -356,9 +357,6 @@ _PART_HEADINGS = {"iii.v.ii.xxii-p8": 2}
 # Letters in a collection that another writer sent, by (file, letter div): the sender,
 # from the letter's title line, as 1.8c credits Cyprian's correspondents ("Antipater to
 # Basil."). 3.2's labels (`attributions`) add the rest.
-# A group whose works are another writer's: NPNF2-13's Epiphany hymns XIII to XV, dialogue
-# poems none give Ephrem (Brock, Brief Guide; Carter, 5 Dec 2026).
-_GROUP_AUTHORS = {"iii.vi.xiv": "Pseudo-Ephrem"}
 
 _NPNF_SENDERS = {
     # NPNF2-13: the inquirer's letter Aphrahat's Demonstrations answer.
