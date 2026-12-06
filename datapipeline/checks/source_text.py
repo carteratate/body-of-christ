@@ -421,9 +421,11 @@ def gutenberg_units(path: str, source_file: str) -> list[SourceUnit]:
     between the START and END lines, before its notes heading; each note (and a note
     printed under its caller's paragraph, `ingest.theologians.NOTES_IN_PLACE`) is "note". A
     paragraph in capitals throughout is "heading"; the edition's front matter and
-    contents (`ingest.theologians.TEXT_APPARATUS`), and the editor's words cut from a
-    paragraph (`TEXT_FIXES`), are "apparatus"; a paragraph mostly in
-    another language is "withheld". unit_id is the paragraph's number (`p<k>`)."""
+    contents (`ingest.theologians.TEXT_APPARATUS`), the Corrigenda entries the build
+    applies (`applied_corrigenda`), and the editor's words cut from a paragraph
+    (`TEXT_FIXES` read as ""), are "apparatus"; a paragraph mostly in another language
+    is "withheld". A paragraph is read with the build's other corrections
+    (`ingest.theologians.TEXT_FIXES`). unit_id is the paragraph's number (`p<k>`)."""
     from ingest import gutenberg_text
     name = source_file.removeprefix(f"../{theologians.SOURCE_DIR}/")
     work = next(w for w in theologians.WORKS if w.file == name)
@@ -438,7 +440,15 @@ def gutenberg_units(path: str, source_file: str) -> list[SourceUnit]:
     calls = gutenberg_text.match_notes(texts, notes, style) if style else {}
     for (k, start), (_, end, _) in sorted(calls.items(), reverse=True):
         texts[k] = texts[k][:start] + texts[k][end:]
-    apparatus = theologians.text_apparatus(name, texts)
+    apparatus = theologians.text_apparatus(name, texts) \
+        | theologians.applied_corrigenda(name, texts)
+    # The words the build corrects (`theologians.TEXT_FIXES`) are read corrected, as the
+    # build applies them: after the apparatus is found. A fix that cuts words (read as "")
+    # is left to the loop below, which records the cut words as apparatus.
+    for k in range(len(texts)):
+        for printed, read in theologians.TEXT_FIXES.get((name, f"p{k + 1}"), ()):
+            if read:
+                texts[k] = texts[k].replace(printed, read)
     # A note printed under its caller's paragraph (`theologians.NOTES_IN_PLACE`).
     in_place = (theologians.in_place_notes(texts, apparatus)
                 if name in theologians.NOTES_IN_PLACE else {})
