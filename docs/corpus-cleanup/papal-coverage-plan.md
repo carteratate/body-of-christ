@@ -680,7 +680,10 @@ English on the LEV basis:
   "From Castel Gandolfo, …" a dating line); "To my …" is an address; a page numbering from 2 whose
   address is in its masthead has its first paragraph as §1; on a page that numbers no paragraph,
   a rule followed by "(1)" starts the notes; *Drawing New Maps of Hope*'s masthead lines, in
-  ordinary case, are no text. No published document changes.
+  ordinary case, are no text; an address in capitals under an unnumbered page's masthead is its
+  preamble, taking no number (the letter on Duns Scotus, and phase 2's *Allorché fummo chiamati*,
+  which regains its address with it); an address too short to stand alone opens §1 (*Dilecti
+  Amici*'s "Dear Friends,"). No published document changes.
 - *Sacerdotii Nostri Primordia* prints no "26.": its §26 runs on inside §25 after "(26)", read as a
   caller, so the build numbers §25 then §27, as the page does.
 - Rule E flags ten runs in six documents, all titles and quotations; they wait for Carter

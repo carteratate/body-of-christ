@@ -1,6 +1,6 @@
 {
  "measured_on": {
-  "apostolic-exhortations": "feat/papal-sweep-3 f5a12e7e",
+  "apostolic-exhortations": "feat/papal-sweep-3 3ea5590e",
   "bible": "feat/1.4a-bible-every-verse 66c7561",
   "canon-law": "feat/400-canon-868-ore 024d6ee",
   "catechism": "worktree-bridge-cse_01MzvQVhQofyfUudPetZQnd3 7ae3d38",
@@ -9,7 +9,7 @@
   "councils": "feat/vat2-closing-texts 08f3a3f1",
   "encyclicals": "feat/papal-sweep-3 f5a12e7e",
   "medieval": "feat/5.6b-bernard-letters 8d40f3c5",
-  "papal-documents": "feat/papal-sweep-3 f5a12e7e",
+  "papal-documents": "feat/papal-sweep-3 3ea5590e",
   "roman-curia": "feat/papal-sweep-1 5e66041b",
   "summa": "feat/1.7-summa-adapter 74b5329"
  },
@@ -2296,8 +2296,8 @@
   },
   "papal-documents/apostolic-letter-on-the-seventh-centenary-of-the-death-of-blessed-john-duns-scotus.html": {
    "body_chars": 6690,
-   "covered_chars": 6411,
-   "pct": 95.83
+   "covered_chars": 6690,
+   "pct": 100.0
   },
   "papal-documents/apostolic-letter-proclaiming-saint-john-of-avila-a-doctor-of-the-church.html": {
    "body_chars": 23551,
@@ -4202,8 +4202,8 @@
    "collection": "papal-documents",
    "source_file": "apostolic-letter-on-the-seventh-centenary-of-the-death-of-blessed-john-duns-scotus.html",
    "body_chars": 6690,
-   "covered_chars": 6411,
-   "pct": 95.83
+   "covered_chars": 6690,
+   "pct": 100.0
   },
   "4a6d33e2-b8de-543c-8cae-4734e8d53de3": {
    "collection": "encyclicals",
