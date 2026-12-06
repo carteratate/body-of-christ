@@ -30,7 +30,7 @@ SUMMARY_ONLY = frozenset({
 
 # The paragraph each translated letter's own text opens with, by div ("p5" is "<div>-p5");
 # what stands before it, other than the title line, is Fremantle's (checked by hand, 5 Dec
-# 2026). A letter not listed opens at its first paragraph after the summary.
+# 2026). Every translated letter is listed.
 TEXT_STARTS = {
     "v.I": "p5", "v.II": "p3", "v.III": "p4", "v.IV": "p3", "v.V": "p3", "v.VI": "p3",
     "v.VII": "p4", "v.VIII": "p3", "v.IX": "p3", "v.X": "p4", "v.XI": "p3", "v.XII":
