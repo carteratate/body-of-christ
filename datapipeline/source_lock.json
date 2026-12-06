@@ -7897,6 +7897,16 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/manning-grounds.xml",
+  "sha256": "c4467154f74ec31da9a38545d7b7f24e81b8cded48625b9ba0f2af7eacb05a0c",
+  "bytes": 153308,
+  "url": "https://ccel.org/ccel/m/manning_henry/grounds.xml",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/pascal-pensees.xml",
   "sha256": "37033b976d68c6efe1524ad2bfaf3da7f6c0f4ef94bd5d4228585390207938ff",
   "bytes": 732500,

@@ -420,6 +420,8 @@ class _WorkEditor(Editor):
                 marked = marked.replace(printed, without)
             for printed, read in TEXT_FIXES.get((self.source_file, block.get("id")), ()):
                 marked = marked.replace(printed, read)
+            for printed, read in _FILE_FIXES.get(self.source_file, ()):
+                marked = marked.replace(printed, read)
             if self.source_file in _PLUS_GREEK_FILES:
                 marked = _PLUS_GREEK.sub(r"\1", marked)
             marked = without_page_refs(callers, marked)
@@ -447,6 +449,32 @@ _NOTE_CALL = re.compile(r"\[\d+\](?=\u2063)")
 # Words a file mistranscribes, by (file, paragraph id), each with the evidence: (as the
 # file reads, as it should read). The Ninth Meditation's subject reads "upon to you"; the
 # same file's contents, from the same edition, prints "open to you".
+# A file's slips read as meant wherever they stand, each found by its own words: The
+# Grounds of Faith's file drops the hyphen of a
+# word the print breaks at a line's end ("doc" / "trine"), and misreads some words.
+_FILE_FIXES = {"manning-grounds.xml": (
+    ("up held", "upheld"), ("in vested", "invested"), ("Sects with out number", "Sects without number"),
+    ("to be come extinct", "to become extinct"), ("definite out line", "definite outline"),
+    ("is in consistent", "is inconsistent"), ("al ways", "always"), ("al ready", "already"),
+    ("ever inter ceding", "ever interceding"), ("your selves", "yourselves"),
+    ("being under stood", "being understood"), ("super natural", "supernatural"),
+    ("doc trine", "doctrine"), ("through out all lands", "throughout all lands"),
+    ("pro vided", "provided"), ("presence every where", "presence everywhere"),
+    ("that no thing in it", "that nothing in it"), ("seen here after", "seen hereafter"),
+    ("Eng land", "England"), ("cities over thrown", "cities overthrown"),
+    ("with stood", "withstood"), ("se cure", "secure"), ("be in deed the one", "be indeed the one"),
+    ("How ever", "However"), ("sub stance", "substance"), ("pro cession", "procession"),
+    ("Re formation", "Reformation"), ("deter mine", "determine"), ("ap pealed", "appealed"),
+    ("arch bishop", "archbishop"), ("sit ting", "sitting"), ("like wise", "likewise"),
+    ("not withstanding", "notwithstanding"), ("one and change less", "one and changeless"),
+    ("enthroned it self", "enthroned itself"), ("for him self", "for himself"),
+    ("reach up ward", "reach upward"), ("founded up on", "founded upon"),
+    ("co -extensive", "co-extensive"), ("counter signed", "countersigned"),
+    ("worship riot of", "worship not of"), ("Council of Aries", "Council of Arles"),
+    ("chat See", "that See"), ("the Rom n,", "the Roman,"), ("when lie teamed", "when he learned"),
+    ("blind when lie came", "blind when he came"), ("Tell rue that", "Tell me that"),
+    ("not yet denned", "not yet defined"), ("clinging Closely", "clinging closely"))}
+
 TEXT_FIXES = {("desales-devout_life.xml", "iii.xvii-p2"): (("upon to you", "open to you"),),
               # The last paragraph of Mechthild's "Something of Paradise" runs into Bevan's
               # own sentence about it ("But of the heavenly Paradise Matilda only says …").
@@ -464,6 +492,32 @@ TEXT_FIXES = {("desales-devout_life.xml", "iii.xvii-p2"): (("upon to you", "open
               ("pg16309.txt", "p51"): (("and now--_!", "and now--!"),),
               ("pg16309.txt", "p112"): (("sinners_.", "sinners."),),
               ("pg16309.txt", "p231"): (("His obedience_.", "His obedience."),),
+              # The Grounds of Faith: the file's slips. "re-stale" for "re-state", the
+              # epigraph's opening quotation mark, which it drops in Lectures II and III,
+              # commas read as full stops, two full stops lost, "whoso" for "whose", a
+              # word split ("In carnation") and stray points (";.", ".Spirit").
+              ("manning-grounds.xml", "iii.ii-p2"): (("re-stale", "re-state"),),
+              ("manning-grounds.xml", "iii.i-p3"): (("through whoso every", "through whose every"),),
+              ("manning-grounds.xml", "iii.i-p8"): (("and yet. because", "and yet, because"),),
+              ("manning-grounds.xml", "iii.i-p22"): (("convinced of it. and why", "convinced of it, and why"),),
+              ("manning-grounds.xml", "iii.i-p24"): (("ministered in. cope", "ministered in cope"),),
+              ("manning-grounds.xml", "iii.i-p26"): (("the stamp of God. and truth", "the stamp of God, and truth"),),
+              ("manning-grounds.xml", "iii.ii-p12"): (("Enoch to Noe. and from", "Enoch to Noe, and from"),),
+              ("manning-grounds.xml", "iii.iii-p2"): (("Jesus Christ;.", "Jesus Christ;"),),
+              ("manning-grounds.xml", "iii.iii-p32"): (("been m the world", "been in the world"),),
+              ("manning-grounds.xml", "iii.iii-p33"): (("primacy or Rome", "primacy of Rome"),
+                                                       ("from the beginning Tell me",
+                                                        "from the beginning. Tell me")),
+              ("manning-grounds.xml", "iii.iii-p24"): (("are one. as St. Paul", "are one, as St. Paul"),
+                                                       (".Spirit inwardly", "Spirit inwardly")),
+              ("manning-grounds.xml", "iii.iv-p28"): (("spiritual question The", "spiritual question. The"),),
+              ("manning-grounds.xml", "iii.iv-p32"): (("existence in God. and is", "existence in God, and is"),),
+              ("manning-grounds.xml", "iii.iv-p36"): (("yet. in fact", "yet, in fact"),),
+              ("manning-grounds.xml", "iii.iv-p44"): (("In carnation", "Incarnation"),),
+              ("manning-grounds.xml", "iii.iv-p45"): (("finger of God. which", "finger of God, which"),
+                                                      ("show His purpose The", "show His purpose. The")),
+              ("manning-grounds.xml", "iii.ii-p1"): (("This is life", "“This is life"),),
+              ("manning-grounds.xml", "iii.iii-p1"): (("This is life", "“This is life"),),
               # The editors' remarks Bernard's file prints in brackets or parentheses inside
               # the text: a cross-reference, three variant readings, a "[sic]" on the
               # print's misspelling, a gloss, an alternative rendering and "cited from
@@ -1724,7 +1778,10 @@ _KEEP_CAPS = frozenset({("anonymous2-cloud.xml", "lxxxi-p13"),
                         ("chesterton-everlasting.xml", "v.vii-p47"),
                         # The Pensées' two fragments opening "II Macc."
                         ("pascal-pensees.xml", "xiv-p69"),
-                        ("pascal-pensees.xml", "xiv-p120")})
+                        ("pascal-pensees.xml", "xiv-p120"),
+                        # The Grounds of Faith's sections opening "II." and "III."
+                        ("manning-grounds.xml", "iii.i-p11"), ("manning-grounds.xml", "iii.ii-p17"),
+                        ("manning-grounds.xml", "iii.iii-p11"), ("manning-grounds.xml", "iii.iii-p19")})
 
 
 def _cloud_chapters(root):
@@ -2606,6 +2663,36 @@ def _catena_finish(doc: Document) -> Document:
     return doc
 
 
+# --------------------------------------------------------------------------- Manning
+
+# The Grounds of Faith (1852; the ninth edition, Burns & Oates, after 1875): its four
+# lectures (iii.i to iii.iv). Left out: the title page and contents (i, ii), the
+# printer's "THE END" and CCEL's indexes (iv). Each lecture's lines stay in the text, marked: "LECTURE I." and its title
+# at level 1 (the title repeats the label), and its text, St John xvii. 3, under them as an
+# epigraph with its reference. Manning's notes go (rule G); their Scripture references
+# are kept as footnotes.
+_MANNING_LECTURE = re.compile(r"^LECTURE ([IV]+)\.$")
+
+
+def _grounds_chapters(root):
+    out = []
+    for lecture in _div2s(_div(root, "iii")):
+        heads = [_text(h) for h in lecture if h.tag in _HEAD_TAGS and _text(h)]
+        m = _MANNING_LECTURE.match(heads[0]) if heads else None
+        # The printer's "THE END" closes the last lecture, a heading of its own: not
+        # Manning's, and not a heading the text keeps.
+        if heads[3:] == ["THE END"]:
+            heads = heads[:3]
+        if not m or len(heads) != 3:
+            raise ValueError(f"manning-grounds.xml: unexpected heads {heads!r}")
+        label = f"Lecture {m.group(1)}. {_title(heads[1]).rstrip('.')}"
+        text = next(p for p in lecture if p.tag == "p")
+        out.append((None, lecture, ChapterPlan(
+            label=label, lead=((heads[0], 1), (heads[1], 1, True), (heads[2], None)),
+            headings=((text.get("id"), None, False),))))
+    return out
+
+
 # --------------------------------------------------------------------------- Pascal, Chesterton
 
 # Pensées (Trotter, 1910, the Harvard Classics text): the fourteen sections of
@@ -3442,6 +3529,11 @@ WORKS: tuple[ThmlWork, ...] = (
              url="https://ccel.org/ccel/c/chesterton/everlasting.xml",
              title="The Everlasting Man", author="G. K. Chesterton", year=1925,
              translation=None, chapters=_everlasting_chapters, genre="other"),   # apologetics
+    # Manning gave the lectures in 1852, as a Catholic (received 1851); the file is the
+    # ninth edition. He wrote in English: no translation.
+    ThmlWork(file="manning-grounds.xml", url="https://ccel.org/ccel/m/manning_henry/grounds.xml",
+             title="The Grounds of Faith", author="Henry Edward Manning", year=1852,
+             translation=None, chapters=_grounds_chapters, genre="other"),   # lectures
     # Aquinas compiled the Matthew in 1262-1264 and the Mark about 1265.
     ThmlWork(file="aquinas-catena1.xml", url="https://ccel.org/ccel/a/aquinas/catena1.xml",
              title="Catena Aurea: Gospel of Matthew", author="Thomas Aquinas (compiler)",

@@ -611,6 +611,7 @@ WRITTEN_IN_ENGLISH = frozenset({
     "5c1570db-b85e-57de-8e9d-27ecf862994a",   # Lectures on the History of the Turks
     "840e4eb1-2f80-57f1-ad88-c95870dbfbc7",   # The Dream of Gerontius
     "dbae1e36-3351-5963-abc4-1e448eafb63f",   # Paradoxes of Catholicism
+    "ade0e50a-7039-52ba-a24f-d3a6f57f74c5",   # The Grounds of Faith
 })
 
 

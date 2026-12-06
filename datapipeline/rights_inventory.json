@@ -11721,6 +11721,24 @@
   "planned_for": null
  },
  {
+  "work": "The Grounds of Faith",
+  "author": "Henry Edward Manning",
+  "collection": "medieval",
+  "source_path": "theologians/manning-grounds.xml",
+  "document_id": "ade0e50a-7039-52ba-a24f-d3a6f57f74c5",
+  "edition": "ninth edition, Burns & Oates and Benziger Brothers, after 1875",
+  "translator": null,
+  "first_published": 1852,
+  "source_url": "https://ccel.org/ccel/m/manning_henry/grounds.xml",
+  "status": "pd-us-pre-1931",
+  "rights_holder": null,
+  "renewal_search": null,
+  "credit_line": "Sourced via CCEL.org",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null
+ },
+ {
   "work": "Pensées",
   "author": "Blaise Pascal",
   "collection": "medieval",
