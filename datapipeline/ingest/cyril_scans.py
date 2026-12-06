@@ -208,7 +208,9 @@ def quoted(text: str, runs: list[str]) -> str:
         if i < 0:
             continue
         before = text[i - 1:i]
-        if len(run.split()) < 2 or not re.search(r"[A-Za-z]", run) or before in "\"“‘'" and before:
+        # Not a run the text already quotes, inside or out.
+        if len(run.split()) < 2 or not re.search(r"[A-Za-z]", run) \
+                or (before and before in "\"“‘'") or run[:1] in "\"“‘'":
             continue
         trail = _TRAILING.search(run)
         inner = run[:trail.start()] if trail else run

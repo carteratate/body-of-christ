@@ -92,6 +92,8 @@ def test_scripture_in_italics_is_quoted_and_a_verse_set_out_is_an_epigraph(monke
     # One word, Greek, or a run already in quotation marks stays as it is.
     assert cs.quoted("the Word, “In the beginning”, λόγος", ["Word,", "In the beginning", "λόγος"]) \
         == "the Word, “In the beginning”, λόγος"
+    assert cs.quoted('He said, "Manifoldly and in many modes," and', ['"Manifoldly and in many modes,"']) \
+        == 'He said, "Manifoldly and in many modes," and'
     monkeypatch.setattr(cs, "GOSPEL_CHAPTERS", ())
     texts = _texts([(["BOOK I.", "26 I baptize with water.", "He says, Behold the Lamb, plainly."],
                      "7")])
