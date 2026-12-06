@@ -13,7 +13,11 @@ Adds the works.json entries that freeze the IDs of the documents
 - phase 2's first PR: 95 encyclicals and one apostolic exhortation of Leo XIII to Pius XI,
   from vatican.va's English (`PHASE_2_ENCYCLICALS`, `PHASE_2_EXHORTATIONS`);
 - phase 2's second PR: 72 documents of Pius XII to Leo XIV (`PHASE_2B_*`; item
-  `papal-coverage-2b`).
+  `papal-coverage-2b`);
+- phase 3: the popes' laws since 1947, 44 documents in Church law read from
+  `sources/papal-law/` (`ingest/papal_law.py`; item `papal-coverage-3`). The eight that are
+  history point at the law that replaced each, where the corpus holds it
+  (`superseded_by`, `superseded_note`; rule F, D5), once their facts are written.
 
 Adds each one's rights-inventory row, built. The papal texts are on the basis "LEV texts
 from vatican.va", as every vatican.va papal text is, so each is excerpt-only until it
@@ -29,6 +33,8 @@ every such row. Idempotent. The order, as for any adapter change:
     python3 scripts/reconcile_registry.py --item papal-coverage-2 --collection encyclicals \
         --collection apostolic-exhortations --collection papal-documents
     python3 scripts/document_facts_registry.py
+    # phase 3: after the facts, run this script again for the supersessions
+    python3 scripts/reconcile_registry.py --item papal-coverage-3 --collection church-law
 """
 from __future__ import annotations
 
@@ -45,6 +51,7 @@ if DATAPIPELINE not in sys.path:
 
 import registry  # noqa: E402
 import rights_inventory  # noqa: E402
+from ingest import papal_law  # noqa: E402
 from publication import SOURCE_BUILDS  # noqa: E402
 
 ENCYCLICALS = (
@@ -141,11 +148,13 @@ PHASE_2B_PAPAL_DOCUMENTS = (
 # Vatican II page (`collection`, `source_path`).
 PAPAL_TEMPLATE = ("papal-documents", "papal-documents/ubicumque-et-semper.html")
 COUNCIL_TEMPLATE = ("councils", "councils/vat2-dignitatis-humanae.html")
+LAW_TEMPLATE = ("church-law", "church-law/universi-dominici-gregis.html")
 _ROW_FIELDS = ("edition", "translator", "first_published", "status", "rights_holder",
                "renewal_search", "credit_line", "checked_by", "checked_on", "excerpt_basis")
 
 
-_SOURCES = ("encyclicals", "papal-documents", "apostolic-exhortations", "councils")
+_SOURCES = ("encyclicals", "papal-documents", "apostolic-exhortations", "councils",
+            papal_law.COLLECTION)
 
 
 def wanted() -> list[tuple[str, str]]:
@@ -153,7 +162,8 @@ def wanted() -> list[tuple[str, str]]:
             + [("papal-documents", s) for s in PAPAL_DOCUMENTS + PHASE_2B_PAPAL_DOCUMENTS]
             + [("apostolic-exhortations", s)
                for s in PHASE_2_EXHORTATIONS + PHASE_2B_EXHORTATIONS]
-            + [("councils", s) for s in COUNCILS])
+            + [("councils", s) for s in COUNCILS]
+            + [(papal_law.COLLECTION, e["slug"]) for e in papal_law.manifest()])
 
 
 def documents() -> list:
@@ -172,10 +182,33 @@ def register(reg: registry.WorkRegistry, docs: list, today: str) -> bool:
         if (d.collection, d.metadata["source_key"]) not in reg.document_by_key:
             registry.register_new_work(reg, d, today)
             changed = True
+    return supersede(reg) or changed
+
+
+def supersede(reg: registry.WorkRegistry) -> bool:
+    """Point phase 3's history documents at the law that replaced each (`papal_law.HISTORY`);
+    True when the registry changed. Waits for their facts, as 5.4's did."""
+    def entry(slug: str) -> dict:
+        key = (papal_law.COLLECTION, f"{papal_law.COLLECTION}/{slug}")
+        return reg.entry_by_document[reg.document_by_key[key]]
+
+    entries = {slug: entry(slug) for slug in papal_law.HISTORY}
+    if not all(registry.has_facts(e) for e in entries.values()):
+        print("run scripts/document_facts_registry.py, then this again for the supersessions")
+        return False
+    changed = False
+    for slug, (current, note) in papal_law.HISTORY.items():
+        target = entry(current)["document_id"] if current else None
+        e = entries[slug]
+        if e.get("superseded_by") != target or e.get("superseded_note") != note:
+            e["superseded_by"], e["superseded_note"] = target, note
+            changed = True
     return changed
 
 
 def _manifest(source: str) -> dict[str, dict]:
+    if source == papal_law.COLLECTION:
+        return {e["slug"]: e for e in papal_law.manifest()}
     with open(os.path.join(DATAPIPELINE, "sources", source, "manifest.json"),
               encoding="utf-8") as f:
         entries = json.load(f)
@@ -188,7 +221,7 @@ def add_rows(rows: list[dict], docs: list) -> bool:
     """A built row for each document that has none (found by its document ID); True when
     the rows changed. Raises when a document's source path is another row's."""
     templates = {key: next(r for r in rows if (r["collection"], r["source_path"]) == key)
-                 for key in (PAPAL_TEMPLATE, COUNCIL_TEMPLATE)}
+                 for key in (PAPAL_TEMPLATE, COUNCIL_TEMPLATE, LAW_TEMPLATE)}
     manifests = {s: _manifest(s) for s in _SOURCES}
     have = {r["document_id"] for r in rows}
     changed = False
@@ -197,10 +230,12 @@ def add_rows(rows: list[dict], docs: list) -> bool:
             continue
         source, slug = d.metadata["source_key"].split("/", 1)
         entry = manifests[source][slug]
-        path = f"{source}/{entry['file']}"
+        law = source == papal_law.COLLECTION
+        path = f"{papal_law.SOURCE_DIR if law else source}/{entry['file']}"
         if any(r["source_path"] == path for r in rows):
             raise ValueError(f"{path}: another row names this file")
-        template = templates[COUNCIL_TEMPLATE if source == "councils" else PAPAL_TEMPLATE]
+        template = templates[COUNCIL_TEMPLATE if source == "councils"
+                             else LAW_TEMPLATE if law else PAPAL_TEMPLATE]
         row = {"work": d.title, "author": d.author, "collection": source,
                "source_path": path, "document_id": d.id}
         for field in _ROW_FIELDS:
