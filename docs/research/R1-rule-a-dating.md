@@ -545,6 +545,12 @@ Webb translated from Gerberon's edition as Migne reprints it (PL 158; his introd
 
 **Rule A.** Tauler was a Dominican, never censured; the Holy Office's decree of 5 Feb 1688 concerns an Italian novena citing him, not his work (see the hit above). Nothing applies to the sermons built. Eckhart, whose propositions John XXII condemned (In agro dominico, 1329), is not built.
 
+## Addendum (5.6b, 5 Dec 2026): John of Ruusbroec, The Adornment of the Spiritual Marriage, The Sparkling Stone, The Book of Supreme Truth
+
+**Rule H.** All three are Ruusbroec's, in the Flemish of his own manuscripts (the Groenendaal codices), and none is doubted: the *Adornment* (*Die geestelike brulocht*, about 1335), *The Sparkling Stone* (*Vanden blinkenden steen*) and *The Book of Supreme Truth* (*Boecsken der verclaringhe*, also called the *Samuel*), which he wrote late in life to explain passages of the *Adornment* that had been misread. Underhill's introduction (1916) gives the same account.
+
+**Rule A.** Jean Gerson criticised the third book of the *Adornment* (about 1400) as tending to pantheism; Jan van Schoonhoven, a canon of Groenendaal, defended it, and no Church act followed. Ruusbroec's works were never on the Index. Pius X confirmed his cult (beatification) in 1908. Nothing applies.
+
 ## Files
 
 - `datapipeline/registry/rule_a_R1.json`: 216 entries, as described above, and 16 more for Cyprian's correspondents since 3.1 (232).

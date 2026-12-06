@@ -2245,6 +2245,27 @@
  },
  {
   "collection": "medieval",
+  "file": "../theologians/ruysbroeck-adornment.xml",
+  "div": "i",
+  "title": "Title Page",
+  "item": "5.6b"
+ },
+ {
+  "collection": "medieval",
+  "file": "../theologians/ruysbroeck-adornment.xml",
+  "div": "ii",
+  "title": "CONTENTS ",
+  "item": "5.6b"
+ },
+ {
+  "collection": "medieval",
+  "file": "../theologians/ruysbroeck-adornment.xml",
+  "div": "iii",
+  "title": "INTRODUCTION ",
+  "item": "5.6b"
+ },
+ {
+  "collection": "medieval",
   "file": "../theologians/teresa-castle2.xml",
   "div": "ii",
   "title": "Note",

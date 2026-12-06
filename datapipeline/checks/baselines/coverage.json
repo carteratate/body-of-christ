@@ -2238,6 +2238,11 @@
    "body_chars": 224336,
    "covered_chars": 224336,
    "pct": 100.0
+  },
+  "medieval/../theologians/ruysbroeck-adornment.xml": {
+   "body_chars": 363466,
+   "covered_chars": 363466,
+   "pct": 100.0
   }
  },
  "documents": {
@@ -5634,6 +5639,13 @@
    "source_file": "../theologians/tauler-inner_way.xml",
    "body_chars": 224336,
    "covered_chars": 224336,
+   "pct": 100.0
+  },
+  "e781bd12-6c7a-534e-a786-63dded3af173": {
+   "collection": "medieval",
+   "source_file": "../theologians/ruysbroeck-adornment.xml",
+   "body_chars": 363466,
+   "covered_chars": 363466,
    "pct": 100.0
   }
  }

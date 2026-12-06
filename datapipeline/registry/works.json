@@ -48773,6 +48773,88 @@
   "card_translator": ""
  },
  {
+  "work_id": "medieval/theologians-ruysbroeck-adornment",
+  "document_id": "e781bd12-6c7a-534e-a786-63dded3af173",
+  "collection": "medieval",
+  "source_key": "theologians/ruysbroeck-adornment.xml",
+  "title": "The Adornment of the Spiritual Marriage, The Sparkling Stone, The Book of Supreme Truth",
+  "author": "John of Ruusbroec",
+  "frozen_on": "2026-12-05",
+  "status": "active",
+  "supersedes": [],
+  "rule_a": {
+   "applies": false,
+   "communion_start": null,
+   "communion_end": null,
+   "work_date": null,
+   "chronology_source": null,
+   "church_acts": [],
+   "decision": null,
+   "decision_basis": null
+  },
+  "attribution": {
+   "credited_as": null,
+   "certainty": null,
+   "clavis": null,
+   "basis": null,
+   "editorial_judgments": []
+  },
+  "works": [
+   {
+    "work_key": "iv",
+    "ordinal": 1,
+    "title": "The Adornment of the Spiritual Marriage",
+    "author": "John of Ruusbroec",
+    "certainty": null,
+    "attribution_note": null,
+    "notes": null,
+    "date_display": null,
+    "year": null,
+    "genre": null,
+    "clavis_ref": null
+   },
+   {
+    "work_key": "v",
+    "ordinal": 2,
+    "title": "The Sparkling Stone",
+    "author": "John of Ruusbroec",
+    "certainty": null,
+    "attribution_note": null,
+    "notes": null,
+    "date_display": null,
+    "year": null,
+    "genre": null,
+    "clavis_ref": null
+   },
+   {
+    "work_key": "vi",
+    "ordinal": 3,
+    "title": "The Book of Supreme Truth",
+    "author": "John of Ruusbroec",
+    "certainty": null,
+    "attribution_note": null,
+    "notes": null,
+    "date_display": null,
+    "year": null,
+    "genre": null,
+    "clavis_ref": null
+   }
+  ],
+  "genre": "treatise",
+  "form": null,
+  "issuer": null,
+  "issuer_label": null,
+  "year": 1381,
+  "date_display": null,
+  "translation": "C. A. Wynschenk Dom (1916)",
+  "source_credit": "Sourced via CCEL.org",
+  "attribution_note": null,
+  "notes": null,
+  "superseded_by": null,
+  "superseded_note": null,
+  "card_translator": "Translated by C. A. Wynschenk Dom (1916)"
+ },
+ {
   "work_id": "medieval/theologians-suso-susolife",
   "document_id": "0a111134-2ea8-5605-b8fd-d5e2aa6e4773",
   "collection": "medieval",

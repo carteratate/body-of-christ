@@ -73,6 +73,8 @@ def test_the_documents_under_the_collection_key():
                             "Revelations of Divine Love",
                             "Some Letters of Saint Bernard",
                             "St. Francis of Assisi",
+                            "The Adornment of the Spiritual Marriage, The Sparkling Stone, "
+                            "The Book of Supreme Truth",
                             "The Autobiography of St. Ignatius",
                             "The Catholic Church and Conversion",
                             "The Cloud of Unknowing",
@@ -100,7 +102,7 @@ def test_the_documents_under_the_collection_key():
                             "Thomas Aquinas (compiler)", "Jean-Pierre de Caussade",
                             "Catherine of Siena", "Bernard of Clairvaux", "Anselm",
                             "Henry Suso", "Catherine of Genoa",
-                            "John Tauler")
+                            "John Tauler", "John of Ruusbroec")
         # The source key is the file's path under sources/.
         assert "../" + d.metadata["source_key"] == d.metadata["source_file"]
     assert (_castle().year, _life().year) == (1577, 1565)
@@ -1704,3 +1706,41 @@ def test_tauler_is_only_the_1498_sermons_and_the_instructions():
     notes = [f["text"] for p in doc.passages for f in p.metadata.get("footnotes") or []]
     assert len(notes) == 11 and "Matt. xi. 11." in notes      # printed "Matt. xi. II."
     assert "Gal. vi. 14." in notes and "Eph. vi. 14." not in notes   # printed "Eph."
+
+
+# --------------------------------------------------------------------------- Ruusbroec
+
+def _ruusbroec():
+    return _built()["The Adornment of the Spiritual Marriage, The Sparkling Stone, "
+                    "The Book of Supreme Truth"]
+
+
+def test_ruusbroec_is_three_works_with_the_adornments_books():
+    doc = _ruusbroec()
+    assert (doc.author, doc.year, doc.translation) == (
+        "John of Ruusbroec", 1381, "C. A. Wynschenk Dom (1916)")
+    assert [(w.work_key, w.title) for w in doc.works] == [
+        ("iv", "The Adornment of the Spiritual Marriage"), ("v", "The Sparkling Stone"),
+        ("vi", "The Book of Supreme Truth")]
+    labels = _labels(doc)
+    assert labels[0] == "The Adornment of the Spiritual Marriage · The First Book · Prologue"
+    assert ("The Adornment of the Spiritual Marriage · The First Book · Chapter IX. Showing "
+            "What Christ Will Do in the Day of Doom") in labels
+    assert "The Sparkling Stone · Prologue" in labels
+    assert labels[-1].startswith("The Book of Supreme Truth · Chapter XIV.")
+    first = doc.passages[0]
+    assert _heads(first) == [("THE ADORNMENT OF THE SPIRITUAL MARRIAGE", 1, False),
+                             ("HERE BEGINS", 1, False), ("THE FIRST BOOK", 1, False),
+                             ("PROLOGUE", 1, True)]
+    text = _text(doc)
+    # The text in Latin goes (rule E); its English follows. Underhill's introduction too.
+    assert "Ecce sponsus" not in text and text.find("Behold, the Bridegroom cometh") > 0
+    assert "Showing WHAT" not in text
+    assert sum(p.metadata.get("editor_note_count", 0) for p in doc.passages) == 51
+    # The headings printed between Book II, LXIII's paragraphs stay, level 2; the lines
+    # closing a book or a work go.
+    inner = [doc_p.content[m["at"]:m["end"]] for doc_p in doc.passages
+             if doc_p.chapter_key == "iv.ii.lxiv" for m in doc_p.metadata.get("headings") or []
+             if m.get("level") == 2]
+    assert inner[0] == "The Gift of Fear" and inner[-1] == "The Gift of Wisdom" and len(inner) == 7
+    assert "HERE ENDS" not in text and "end of the first book" not in text.lower()

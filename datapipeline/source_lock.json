@@ -573,17 +573,6 @@
  },
  {
   "collection": "_incoming",
-  "path": "_incoming/theologians/ruysbroeck-adornment.xml",
-  "sha256": "64cf59936ef8a2c3f7fa93620dfe737a1aa772336bd65afa71fc0682b0d933d1",
-  "bytes": 503384,
-  "url": "https://ccel.org/ccel/r/ruysbroeck/adornment.xml",
-  "acquired": "2026-10-05",
-  "hashed_on": "2026-10-05",
-  "role": "vendored-unregistered",
-  "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
- },
- {
-  "collection": "_incoming",
   "path": "_incoming/theologians/sacramentsdogmat01pohluoft/sacramentsdogmat01pohluoft_djvu.txt",
   "sha256": "917346be29e1a99849d9b4a207e552a7de216fdb8384f3688d3c3c2374ed7cf1",
   "bytes": 689669,
@@ -8065,6 +8054,16 @@
   "sha256": "04d66187865db8c5f48d75f1898057d970f16a257df83ec772fc78724467bc0e",
   "bytes": 163703,
   "url": "https://www.gutenberg.org/cache/epub/76305/pg76305.txt",
+  "acquired": "2026-10-05",
+  "hashed_on": "2026-10-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/ruysbroeck-adornment.xml",
+  "sha256": "64cf59936ef8a2c3f7fa93620dfe737a1aa772336bd65afa71fc0682b0d933d1",
+  "bytes": 503384,
+  "url": "https://ccel.org/ccel/r/ruysbroeck/adornment.xml",
   "acquired": "2026-10-05",
   "hashed_on": "2026-10-05",
   "role": "adapter-input"
