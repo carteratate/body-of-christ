@@ -1228,12 +1228,14 @@ def test_a_side_note_records_where_it_stands_and_the_line_beside_it():
                     ("Jer.", 1700, 1800))]                                  # read into a line
     kept, removed = strip_side_notes(Page(0, 2000, 3000, lines))
     notes = {r.text: (r.top, r.bottom, r.beside) for r in removed}
-    assert notes["Isa. xliii."] == (150, 175, "eleven twelve thirteen fourteen fifteen sixteen "
-                                              "seventeen x y z")
-    # A note's second line stands beside the line it overlaps; an adapter joins a note's
-    # lines by their places and reads the note at its first.
-    assert notes["20, 21."][:2] == (178, 203)
+    # A note printed over two lines is one note, beside the line its first line overlaps.
+    assert notes["Isa. xliii. 20, 21."] == (150, 203, "eleven twelve thirteen fourteen fifteen "
+                                                      "sixteen seventeen x y z")
     assert notes["Jer."][2] == "a b c d e f"
+    # A note further down the same margin is a note of its own.
+    lines.append(_eline(260, ("Ps.", 60, 140), ("ii.", 150, 200)))
+    _, removed = strip_side_notes(Page(0, 2000, 3000, lines))
+    assert sorted(r.text for r in removed) == ["Isa. xliii. 20, 21.", "Jer.", "Ps. ii."]
 
 
 def test_a_note_read_into_a_line_keeps_its_own_box_and_the_line_it_overlaps_most():

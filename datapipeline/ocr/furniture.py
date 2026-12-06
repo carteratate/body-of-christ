@@ -595,12 +595,12 @@ def strip_side_notes(page: Page) -> tuple[list[Line], list[Removal]]:
     left = statistics.median(ln.x0 for ln in full) - slack
     right = statistics.median(ln.x1 for ln in full) + slack
     kept: list[Line] = []
-    notes: list[tuple[str, int, int, str | None]] = []
+    notes: list[tuple[str, int, int, str | None, bool]] = []   # text, top, bottom, own line, left
     for ln in page.lines:
         words = ln.text.split(" ")
         if len(words) != len(ln.edges):
             if ln.x1 < left or ln.x0 > right:
-                notes.append((ln.text, ln.top, ln.bottom, None))
+                notes.append((ln.text, ln.top, ln.bottom, None, ln.x1 < left))
             else:
                 kept.append(ln)
             continue
@@ -615,16 +615,29 @@ def strip_side_notes(page: Page) -> tuple[list[Line], list[Removal]]:
         top = min((t for t, _ in spans), default=ln.top)
         bottom = max((b for _, b in spans), default=ln.bottom)
         notes.append((" ".join(words[k] for k in outside), top, bottom,
-                      " ".join(words[k] for k in rest) or None))
+                      " ".join(words[k] for k in rest) or None, ln.edges[outside[0]][1] < left))
         if rest:
             kept.append(replace(ln, text=" ".join(words[k] for k in rest),
                                 x0=ln.edges[rest[0]][0], x1=ln.edges[rest[-1]][1],
                                 edges=tuple(ln.edges[k] for k in rest),
                                 spans=tuple(ln.spans[k] for k in rest)
                                 if len(ln.spans) == len(words) else ln.spans))
-    removed = [Removal(page.leaf, page.number, "side_note", text, top, bottom,
+    # A note printed over several lines is one note: its lines, in one margin, follow with
+    # no more than a line's leading between them. It stands beside the line its first
+    # line was read into, else the kept line its first line overlaps most.
+    leading = statistics.median(ln.bottom - ln.top for ln in full) / 2
+    removed: list[Removal] = []
+    last: dict[bool, Removal] = {}
+    for text, top, bottom, own, on_left in sorted(notes, key=lambda n: (n[4], n[1])):
+        prev = last.get(on_left)
+        if prev and prev.bottom is not None and top - prev.bottom <= leading:
+            prev.text += " " + text
+            prev.bottom = max(prev.bottom, bottom)
+            continue
+        note = Removal(page.leaf, page.number, "side_note", text, top, bottom,
                        own or _beside(kept, top, bottom))
-               for text, top, bottom, own in notes]
+        removed.append(note)
+        last[on_left] = note
     return kept, removed
 
 
