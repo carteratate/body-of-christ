@@ -55,6 +55,13 @@ def test_the_four_works_build_from_the_checked_texts():
     [twenty] = [p for p in passages if p.anchor.endswith("against-diodore/from-p58")]
     marked = [twenty.content[h["at"]:h["end"]] for h in twenty.metadata["headings"]]
     assert marked[:2] == ["20.", "… what wise Cyril put forth against Diodore and wrote thus,"]
+    # Theodore's words Cyril quotes inside his own paragraph (p. 360) are set apart, under
+    # the line naming them; a speaker line ("THEODORE.") never ends a passage.
+    [baptized] = [p for p in passages if "made to them who were to be baptized" in p.content]
+    assert baptized.voice == "rejected" and baptized.content.endswith("king of all.\"")
+    assert not any(v._SPEAKER.match(p.content.split("\n\n")[-1]) for p in passages)
+    # The last part of That Christ is One ends on the work's last page.
+    assert [s.label for s in v.sections(v.CHRIST_IS_ONE)][-1] == "pp. 303–319"
     tomes = docs["Five Tomes against Nestorius"].passages
     assert sum(p.voice == "rejected" for p in tomes) == 45
 

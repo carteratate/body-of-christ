@@ -76,7 +76,11 @@ _SECTION = re.compile(r"^§(\d+)\. ")
 _NUMBER = re.compile(r"^(\d+)\.$")
 _EDITORS = re.compile(r"^\[[^\[\]]*\]$")
 _SCHOLION = re.compile(r"^(\d+)\. (.+)$")
-_SPEAKER = re.compile(r"^(A|B)\s?\. ")
+# The catena's speaker lines, set as text ("THEODORE.", "S. CYRIL."): headings.
+_SPEAKER = re.compile(r"^(?:S\. )?(?:CYRIL|THEODORE|DIODORE)\.$")
+# A line naming Theodore's words, then the words, in one paragraph (p. 360: "the same
+# Theodore again said, \"But this testimony…\"").
+_NAMED = re.compile(r"^(.{0,200}?\bTheodore\b.{0,100}?\b(?:said|says|saith|writes|wrote),) (?=[\"“])")
 # Theodore's words in the fragments: a paragraph opening with a quotation mark, or with
 # his name before it ("Theodore. \"But yea…", "The words of Theodore. \"What is man…").
 _THEODORE = re.compile(r"^(?:(?:The words of )?Theodore\. )?[\"“]")
@@ -152,8 +156,9 @@ def sections(treatise: Treatise, data: dict | None = None,
              dropped: list[_Para] | None = None,
              paras: list[_Para] | None = None) -> list[_Section]:
     """The work's sections; `dropped`, where given, gets each paragraph the build leaves out."""
+    data = data if data is not None else read_text(treatise.work)
     if paras is None:
-        paras = read_paragraphs(data if data is not None else read_text(treatise.work))
+        paras = read_paragraphs(data)
     dropped = dropped if dropped is not None else []
     out: list[_Section] = []
     if treatise is NESTORIUS:
@@ -201,8 +206,14 @@ def sections(treatise: Treatise, data: dict | None = None,
                            and para.text.startswith("A.")):
                 out.append(_Section(f"part-{len(out) + 1}", ""))
             out[-1].add(para, quoted(para.text, para.italics))
-        for s in out:
-            s.label = f"pp. {s.pages[0]}–{s.pages[-1]}"
+        # A part ends where its last paragraph does: on its passage's last page, or on the
+        # page the next part opens on, whichever comes first.
+        last = {p.get("id", ""): p["pages"][-1] for p in data["passages"]}
+        for s, after in zip(out, out[1:] + [None]):
+            end = int(last.get(s.sources[-1].source, s.pages[-1]))
+            if after is not None:
+                end = min(end, int(after.pages[0]))
+            s.label = f"pp. {s.pages[0]}–{max(end, int(s.pages[-1]))}"
     else:
         sources = list(FRAGMENT_SOURCES)
         for para in paras:
@@ -216,7 +227,7 @@ def sections(treatise: Treatise, data: dict | None = None,
             if _NUMBER.match(para.text):
                 section.heads[para.text] = 2
                 section.add(para)
-            elif para.setting.startswith("quote"):
+            elif para.setting.startswith("quote") or _SPEAKER.match(para.text):
                 section.heads[para.text] = 3
                 section.add(para)
             elif section.key.startswith("against-theodore") and _THEODORE.match(para.text):
@@ -225,6 +236,14 @@ def sections(treatise: Treatise, data: dict | None = None,
                 section.add(para, words)
                 if answer:
                     section.add(para, answer)
+            elif section.key.startswith("against-theodore") and _NAMED.match(
+                    text := quoted(para.text, para.italics)) and text.rstrip()[-1:] in "\"”":
+                naming = _NAMED.match(text).group(1)
+                section.heads[naming] = 3
+                section.add(para, naming)
+                words = text[len(naming):].strip()
+                section.rejected.add(words)
+                section.add(para, words)
             else:
                 section.add(para, quoted(para.text, para.italics))
         # A source's first heading printed on the page before it opens (its "1.") goes
