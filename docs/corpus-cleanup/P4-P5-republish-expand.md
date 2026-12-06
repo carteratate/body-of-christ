@@ -1518,6 +1518,7 @@ A fresh key `papal` is proposed rather than reusing `papal-documents`. Reusing i
   - *Europe and the Faith* (document `e855ebc6-71d5-5800-ac93-204bb3ca3e1a`, 114 passages, 392,125 characters, genre `other`, year 1920; card names no translator, `card_notes.WRITTEN_IN_ENGLISH`): the introduction and ten chapters ("III. What Was the “Fall” of the Roman Empire?"). A chapter's number and title, printed as one heading ("I WHAT WAS THE ROMAN EMPIRE?"), lead it, level 1; Chapter V's "THE EVIDENCE" is level 2.
   - Left out (`TEXT_APPARATUS`): the title, its motto ("Sine auctoritate nulla vita"), the byline and the contents; the book's title repeated over Chapter I; and Belloc's notes (rm-10653: 26 counted, none a Scripture reference). Project Gutenberg prints them inside his paragraphs ("[Footnote: …]", unnumbered): `gutenberg_text.NoteStyle.embedded` takes each out, numbers it and leaves a caller, so it is read as any other note; the source check reads them the same way.
   - Opts into H7 and H8 and passes. Coverage 100%. Rule E flags one run, which is English: "Teutonic, non-Roman, therefore non-Catholic" (the hyphenated "non" reads as Latin): a question in `NEEDS-CARTER.md`. The earlier documents build as before.
+
 ### 5.6c. Scanned works, one PR per work
 
 - **Type:** PR per work, then ops publish

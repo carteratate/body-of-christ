@@ -981,7 +981,9 @@ TEXT_APPARATUS = {
     # reading stops.
     # Belloc's Europe and the Faith: the title, its Latin motto, the byline and the
     # contents before the introduction.
-    "pg8442.txt": ((None, "INTRODUCTION THE CATHOLIC CONSCIENCE OF HISTORY"),),
+    "pg8442.txt": ((None, "INTRODUCTION THE CATHOLIC CONSCIENCE OF HISTORY"),
+                   # The book's title repeated over Chapter I.
+                   ("EUROPE AND THE FAITH", "I WHAT WAS THE ROMAN EMPIRE?")),
     "pg21859.txt": ((None, "PREFATORY NOTICE."),
                     ("THE TURKS.", ("I.", "THE MOTHER COUNTRY OF THE TURKS.")),
                     ("CHRONOLOGICAL TABLES.", None)),
@@ -1507,7 +1509,7 @@ def _belloc_chapters(root):
     apparatus = text_apparatus("pg8442.txt", [_text(p) for p in paras])
 
     def classify(k, text, unit):
-        if k in apparatus or text == "EUROPE AND THE FAITH":
+        if k in apparatus:
             return "drop"
         if _caps(text) and (m := _BELLOC_CHAPTER.match(text)):
             number = "Introduction" if m.group(1) == "INTRODUCTION" else m.group(1)
