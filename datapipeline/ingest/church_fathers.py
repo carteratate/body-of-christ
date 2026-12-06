@@ -589,11 +589,15 @@ def _source_key(filename, work=None) -> str:
 _REFERENCE_FORMS = {("npnf213.xml", "iii."): "gwynn"}
 
 
+def reference_forms(filename: str, div: str | None) -> str | bool:
+    """The edition whose Scripture forms a work's notes are read in, or False."""
+    return next((f for (name, prefix), f in _REFERENCE_FORMS.items()
+                 if name == filename and (div or "").startswith(prefix)), False)
+
+
 def _make_doc(filename, author, title, chapters, work=None, editor=None, works=None):
     """`work` is the div holding the work when the file holds several."""
-    div = work.get("id") if work is not None else ""
-    forms = next((f for (name, prefix), f in _REFERENCE_FORMS.items()
-                  if name == filename and (div or "").startswith(prefix)), False)
+    forms = reference_forms(filename, work.get("id") if work is not None else "")
     return make_doc(collection="church-fathers", filename=filename, author=author,
                     title=title, chapters=chapters, source_key=_source_key(filename, work),
                     editor=editor, works=works, vulgate_references=forms)
