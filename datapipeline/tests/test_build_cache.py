@@ -332,3 +332,27 @@ def test_a_content_argument_is_keyed_by_its_contents_and_passed_unwrapped(world)
     assert build_cache.cached(adapter.build_documents, build_cache.Content("beta")) == ["BETA TEXT"]
     assert _key(adapter.build_documents, build_cache.Content("beta")) \
         != _key(adapter.build_documents, build_cache.Content("alpha"))
+
+
+def test_a_helper_edited_after_its_closure_was_hashed_builds_uncached(world):
+    """The digest is kept per process; the file times are checked on every call."""
+    adapter = _adapter()
+    build_cache.cached(adapter.build_documents)              # hashes the closure
+    time.sleep(0.05)
+    (world / "fakehelper.py").write_text("def shout(s):\n    return s.upper() + '!'\n")
+    (world / "sources" / "alpha" / "a.txt").write_text("alpha changed")   # forces a miss
+    build_cache.cached(adapter.build_documents)
+    assert len(list((build_cache.cache_dir() / "entries").glob("*.pickle"))) == 1
+
+
+def test_a_disabled_cache_never_pickles_a_content_argument(world, monkeypatch):
+    monkeypatch.setenv(build_cache.DISABLE_ENV, "1")
+
+    class Unpicklable:
+        def __reduce__(self):
+            raise AssertionError("pickled")
+
+    adapter = _adapter()
+    content = build_cache.Content(Unpicklable())
+    monkeypatch.setattr(adapter, "build_documents", lambda value: "built")
+    assert build_cache.cached(adapter.build_documents, content) == "built"

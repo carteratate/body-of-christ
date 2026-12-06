@@ -262,7 +262,7 @@ def _package_modules(name: str) -> set[str]:
     return {f"{name}.{p.stem}" for p in folder.glob("*.py") if p.stem != "__init__"}
 
 
-_closure_memo: dict[str, tuple[str, int]] = {}
+_closure_memo: dict[str, tuple[str, tuple[Path, ...]]] = {}
 # When this process started importing datapipeline code (the test suite imports this
 # module from its root conftest, before any adapter). A module file written later may
 # be loaded in either version.
@@ -308,8 +308,8 @@ def _code_module_or_raise(fn: Callable) -> str:
     return name
 
 
-def _closure(module: str) -> tuple[str, int]:
-    """(digest, newest file time) of `module` and every datapipeline module it imports.
+def _closure(module: str) -> tuple[str, tuple[Path, ...]]:
+    """(digest, files) of `module` and every datapipeline module it imports.
     A module that imports by name at run time (`import_module(f"ingest.{x}")`) brings in
     every module of the adapter packages, so whichever it picks is covered."""
     if module in _closure_memo:
@@ -331,13 +331,23 @@ def _closure(module: str) -> tuple[str, int]:
                 found |= _package_modules(package)
         pending.extend(found - seen.keys())
     h = hashlib.sha256()
-    newest = 0
     for name in sorted(seen):
         h.update(name.encode() + b"\0" + hashlib.sha256(seen[name].read_bytes()).digest())
-        st = seen[name].stat()
-        newest = max(newest, st.st_mtime_ns, st.st_ctime_ns)
-    _closure_memo[module] = (h.hexdigest(), newest)
+    _closure_memo[module] = (h.hexdigest(), tuple(seen[name] for name in sorted(seen)))
     return _closure_memo[module]
+
+
+def _code_moved(module: str) -> bool:
+    """True if a file of `module`'s closure was written after this process started
+    importing: it may run either version. Checked afresh on every call (stats only)."""
+    for path in _closure(module)[1]:
+        try:
+            st = path.stat()
+        except OSError:
+            return True
+        if max(st.st_mtime_ns, st.st_ctime_ns) >= _PROCESS_START_NS:
+            return True
+    return False
 
 
 # --------------------------------------------------------------------------- data and sources
@@ -501,8 +511,15 @@ class Content:
 
     def __init__(self, value: Any) -> None:
         self.value = value
-        self.digest = hashlib.sha256(
-            pickle.dumps(value, protocol=pickle.HIGHEST_PROTOCOL)).hexdigest()
+        self._digest: str | None = None
+
+    @property
+    def digest(self) -> str:
+        """Computed only when a key is built (never with the cache off)."""
+        if self._digest is None:
+            self._digest = hashlib.sha256(
+                pickle.dumps(self.value, protocol=pickle.HIGHEST_PROTOCOL)).hexdigest()
+        return self._digest
 
 
 def _unwrap(value: Any) -> Any:
@@ -732,8 +749,7 @@ def cached(fn: Callable[..., T], *args: Any, **kwargs: Any) -> T:
     goes wrong with the cache itself (no module file to hash, an unwritable directory),
     the call builds."""
     module = _code_module(fn)
-    if not enabled() or _observed() or module is None \
-            or _closure(module)[1] >= _PROCESS_START_NS:
+    if not enabled() or _observed() or module is None or _code_moved(module):
         # The last case: its code changed after this process started, so the process may
         # run the old version while the files hash to the new one.
         return _call(fn, args, kwargs)
@@ -803,7 +819,8 @@ def _build_and_store(base: str, inputs: dict, fn: Callable[..., T], args: tuple,
     path, _ = _paths(full_key(base, seen))
     roots = [str(SOURCES / name) for name in seen["sources"]] + seen["files"] \
         + _path_args([list(args), kwargs]) + _data_files()
-    if _changed_since(started_ns, roots) or _data_moved(_data_digest()):
+    if _changed_since(started_ns, roots) or _data_moved(_data_digest()) \
+            or _code_moved(_code_module_or_raise(fn)):
         return value
     try:
         if seen != inputs:
