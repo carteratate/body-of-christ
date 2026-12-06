@@ -1509,6 +1509,11 @@
    "covered_chars": 54953,
    "pct": 99.92
   },
+  "medieval/../theologians/pg18729.txt": {
+   "body_chars": 99479,
+   "covered_chars": 99388,
+   "pct": 99.91
+  },
   "medieval/../theologians/pg21859.txt": {
    "body_chars": 396292,
    "covered_chars": 396292,
@@ -5194,6 +5199,13 @@
    "body_chars": 25070,
    "covered_chars": 25070,
    "pct": 100.0
+  },
+  "ddbc7996-a591-52de-b7b1-32db5561afc7": {
+   "collection": "medieval",
+   "source_file": "../theologians/pg18729.txt",
+   "body_chars": 99479,
+   "covered_chars": 99388,
+   "pct": 99.91
   },
   "dea730ca-05c0-55c7-8980-faac0f48fe0d": {
    "collection": "roman-curia",

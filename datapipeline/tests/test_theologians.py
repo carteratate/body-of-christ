@@ -67,6 +67,7 @@ def test_the_documents_under_the_collection_key():
                             "Lectures on the History of the Turks in Their Relation to Europe",
                             "Letters of Catherine Benincasa",
                             "Life and Doctrine of Saint Catherine of Genoa",
+                            "Lourdes",
                             "Maxims and Counsels of St. Francis de Sales",
                             "Pensées",
                             "Revelations of Divine Love",
@@ -99,7 +100,7 @@ def test_the_documents_under_the_collection_key():
                             "Thomas Aquinas (compiler)", "Jean-Pierre de Caussade",
                             "Catherine of Siena", "Bernard of Clairvaux", "Anselm",
                             "Henry Suso", "Catherine of Genoa",
-                            "John Tauler")
+                            "John Tauler", "Robert Hugh Benson")
         # The source key is the file's path under sources/.
         assert "../" + d.metadata["source_key"] == d.metadata["source_file"]
     assert (_castle().year, _life().year) == (1577, 1565)
@@ -1703,3 +1704,19 @@ def test_tauler_is_only_the_1498_sermons_and_the_instructions():
     notes = [f["text"] for p in doc.passages for f in p.metadata.get("footnotes") or []]
     assert len(notes) == 11 and "Matt. xi. 11." in notes      # printed "Matt. xi. II."
     assert "Gal. vi. 14." in notes and "Eph. vi. 14." not in notes   # printed "Eph."
+
+
+# --------------------------------------------------------------------------- Benson's Lourdes
+
+
+def test_lourdes_is_the_preface_and_nine_chapters():
+    doc = _built()["Lourdes"]
+    assert _labels(doc) == ["Preface", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"]
+    assert (doc.year, doc.translation) == (1914, None)
+    text = _text(doc)
+    for gone in ("Nihil Obstat", "LIST OF ILLUSTRATIONS", "Frontispiece", "Transcriber",
+                 "The epithet is deliberate"):
+        assert gone not in text, gone
+    assert "“Jésus, ayez pitié de nous!--ayez pitié de nous!”" in text or \
+        '"Jésus, ayez pitié de nous!--ayez pitié de nous!"' in text
+    assert sum(p.metadata.get("editor_note_count", 0) for p in doc.passages) == 7

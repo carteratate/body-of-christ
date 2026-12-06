@@ -259,7 +259,8 @@
    "5c1570db-b85e-57de-8e9d-27ecf862994a",
    "840e4eb1-2f80-57f1-ad88-c95870dbfbc7",
    "7358e7bf-9c55-5f34-8eca-73fa7b65c095",
-   "269594b9-b927-5d51-ae74-2d7e27f835c0"
+   "269594b9-b927-5d51-ae74-2d7e27f835c0",
+   "ddbc7996-a591-52de-b7b1-32db5561afc7"
   ],
   "authors": {
    "councils": [
@@ -655,6 +656,12 @@
     {
      "text": "2. What then is the reward of so great a change? What is the recompense?",
      "reason": "a numbered section of the homily opening with a question, not a heading"
+    }
+   ],
+   "ddbc7996-a591-52de-b7b1-32db5561afc7": [
+    {
+     "text": "Church of our Lady of Lourdes, New York, Lent, 1914",
+     "reason": "the preface's place and date, under its signature"
     }
    ]
   }

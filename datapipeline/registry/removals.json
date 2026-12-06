@@ -81431,6 +81431,25 @@
   "added_on": "2026-11-27"
  },
  {
+  "id": "rm-10652",
+  "scope": "class",
+  "collection": "medieval",
+  "document_id": "ddbc7996-a591-52de-b7b1-32db5561afc7",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Benson's seven footnotes (Project Gutenberg prints them after each chapter, under \"FOOTNOTES:\"): Zola's novel, the registered cures, the date of the visit and other remarks; none a Scripture reference; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 7
+  },
+  "judgment": null,
+  "added_by": "5.6b",
+  "added_on": "2026-12-05"
+ },
+ {
   "id": "rm-10605",
   "scope": "class",
   "collection": "medieval",

@@ -11703,6 +11703,24 @@
   "planned_for": null
  },
  {
+  "work": "Lourdes",
+  "author": "Robert Hugh Benson",
+  "collection": "medieval",
+  "source_path": "theologians/pg18729.txt",
+  "document_id": "ddbc7996-a591-52de-b7b1-32db5561afc7",
+  "edition": "St. Louis: B. Herder, and London: Manresa Press, 1914 (imprimatur 15 May 1914); Project Gutenberg eBook #18729",
+  "translator": null,
+  "first_published": 1914,
+  "source_url": "https://www.gutenberg.org/cache/epub/18729/pg18729.txt",
+  "status": "pd-us-pre-1931",
+  "rights_holder": null,
+  "renewal_search": null,
+  "credit_line": "Sourced via Project Gutenberg",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null
+ },
+ {
   "work": "Lectures on the History of the Turks in Their Relation to Europe",
   "author": "John Henry Newman",
   "collection": "medieval",
