@@ -980,8 +980,10 @@ TEXT_APPARATUS = {
     # the work's own title lines; its contents; its chronological tables, to where the
     # reading stops.
     # Belloc's Catholic Church and History: the series page, the title page, the nihil
-    # obstat and imprimatur and the printing history before his preface.
-    "pg78085.txt": ((None, "PREFACE"),
+    # obstat and imprimatur, the printing history, and the unsigned preface, a synopsis in
+    # the third person ("The object of the author has been …"), before his editor's
+    # preface.
+    "pg78085.txt": ((None, "EDITOR’S PREFACE"),
                     # The title over Chapter I, and Chapter IV's diagram of the arguments.
                     ("THE CATHOLIC CHURCH AND HISTORY", "I"),
                     ("⎧…", "We begin by defining what we mean by the words “the Church,” or "
@@ -1012,8 +1014,7 @@ def text_apparatus(file: str, texts: list[str]) -> set[int]:
         if start is None:
             a = at
         elif isinstance(start, str) and start.endswith("…"):
-            # The paragraph that opens so (a long paragraph of an editor's, named by its
-            # opening words).
+            # A paragraph named by its opening words (a long one).
             a = next(k for k in range(at, len(texts)) if texts[k].startswith(start[:-1]))
         elif isinstance(start, str):
             a = texts.index(start, at)
@@ -1504,10 +1505,10 @@ def _turks_chapters(root):
 
 
 # The Catholic Church and History (Macmillan, 1926; the Calvert Series, which Belloc
-# edited): his preface, his editor's preface and the four chapters. Left out
-# (`TEXT_APPARATUS`): the series page, the title page, the nihil obstat and imprimatur and
-# the printing history; the title repeated over Chapter I; Chapter IV's diagram of the
-# arguments, drawn with braces, which cannot be set as text and restates the outline
+# edited): his editor's preface and the four chapters. Left out (`TEXT_APPARATUS`): the
+# series page, the title page, the nihil obstat and imprimatur, the printing history and
+# the unsigned preface, a synopsis in the third person; the title repeated over Chapter I;
+# Chapter IV's diagram of the arguments, drawn with braces, which repeats the outline
 # Chapter III gives in prose; and his notes, printed after the text (rule G). A chapter
 # is headed by its number alone ("I"), level 1; in Chapter IV the two parts ("(I) THE
 # MINOR OR MORAL ARGUMENT") are level 2 and their arguments ("(b) That the Church has
@@ -1530,8 +1531,6 @@ def _history_chapters(root):
     def classify(k, text, unit):
         if k in apparatus:
             return "drop"
-        if text == "PREFACE":
-            return _Unit(None, "Preface")
         if text == "EDITOR’S PREFACE":
             return _Unit(None, "Editor’s Preface")
         if m := _HISTORY_CHAPTER.match(text):
