@@ -236,6 +236,11 @@ def _enclosed(text: str, s: int, e: int) -> bool:
     run = text[s:e].strip()
     if run[:1] in _QUOTES or run[-1:] in _QUOTES:
         return True
+    # A mark touching either edge: the run begins or ends a quotation the text already
+    # has ('"From above" means', '"We know," say they, "that God has spoken"').
+    touching = text[:s][-1:] + text[e:].lstrip(",;:.?!")[:1]
+    if any(ch in _QUOTES for ch in touching):
+        return True
     # A pair of marks around it, past any spaces and its closing punctuation.
     before = text[:s].rstrip()[-1:]
     after = text[e:].lstrip(" ,;:.?!")[:1]
@@ -257,8 +262,10 @@ def quoted(text: str, spans: list[tuple[int, int]]) -> str:
             merged.append((s, e))
     for s, e in merged:
         run = text[s:e]
+        # Not a run that crosses a quotation mark the text already has ('that "the Son
+        # of Man" is glorified' set in italics whole).
         if s < at or len(run.split()) < 2 or not re.search(r"[A-Za-z]", run) \
-                or _enclosed(text, s, e):
+                or _enclosed(text, s, e) or re.search(r'["“”]', run.strip()[1:-1]):
             continue
         trail = _TRAILING.search(run)
         inner = run[:trail.start()] if trail else run

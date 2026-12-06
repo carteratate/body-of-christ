@@ -127,6 +127,12 @@ def test_quotes_stay_with_their_own_words():
     t = "He says, I am the Good Shepherd. 'Certainly therefore,' he goes on."
     assert cs.quoted(t, _spans(t, "I am the Good Shepherd.")).startswith(
         "He says, “I am the Good Shepherd.” 'Certainly")
+    # A run that crosses a quotation mark the text already has is left as it is.
+    t = 'that "the Son of Man" is glorified, he says.'
+    assert cs.quoted(t, _spans(t, 'the Son of Man" is glorified,')) == t
+    # Nor one that begins or ends a quotation the text already has.
+    t = '"We know," say they, "that God has spoken unto Moses": certainly.'
+    assert cs.quoted(t, _spans(t, "that God has spoken unto Moses")) == t
     # Two quotations parted by Cyril's own short word stay two.
     t = "He is above all, if from above, and so on."
     assert cs.quoted(t, _spans(t, "above all,", "from above,")) \
