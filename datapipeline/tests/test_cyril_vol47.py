@@ -38,6 +38,9 @@ def test_the_four_works_build_from_the_checked_texts():
     # Scholion 1 opens with its title, on p. 185.
     first = docs["Scholia on the Incarnation of the Only-Begotten"].passages[0]
     assert first.content.startswith("1. What is Christ?\n\nThe name Christ")
+    # Its title repeats the section's label, and is marked so (H8).
+    assert first.metadata["headings"][0] == {"at": 0, "end": 18, "level": 1,
+                                             "role": "heading", "chapter_title": True}
     # Each source of the fragments opens on its own page.
     fragments = v.sections(v.FRAGMENTS)
     assert [(s.key, s.pages[0]) for s in fragments] == [
@@ -57,8 +60,17 @@ def test_the_four_works_build_from_the_checked_texts():
     assert marked[:2] == ["20.", "… what wise Cyril put forth against Diodore and wrote thus,"]
     # Theodore's words Cyril quotes inside his own paragraph (p. 360) are set apart, under
     # the line naming them; a speaker line ("THEODORE.") never ends a passage.
-    [baptized] = [p for p in passages if "made to them who were to be baptized" in p.content]
-    assert baptized.voice == "rejected" and baptized.content.endswith("king of all.\"")
+    [baptized] = [p for p in passages if "But this testimony we found not" in p.content]
+    assert baptized.voice == "rejected" and baptized.content.startswith("\"But this testimony")
+    [lead_in] = [p for p in passages if p.content.endswith("the same Theodore again said,")]
+    assert lead_in.voice is None and lead_in.content.startswith("S. CYRIL.")
+    # Diodore's words are set apart from Cyril's replies (pp. 330–333).
+    diodore = [p for p in passages if "DIODORE. \"" in p.content]
+    assert len(diodore) == 5 and all(p.voice == "rejected" for p in diodore)
+    assert not any("\n\nCYRIL. " in p.content for p in diodore)
+    # The rubric over each work's opening words is a heading, not a quotation.
+    assert sum(p.content[h["at"]:h["end"]] in ("of which the beginning is", "which begins")
+               for p in passages for h in p.metadata.get("headings", [])) == 4
     assert not any(v._SPEAKER.match(p.content.split("\n\n")[-1]) for p in passages)
     # The last part of That Christ is One ends on the work's last page.
     assert [s.label for s in v.sections(v.CHRIST_IS_ONE)][-1] == "pp. 303–319"

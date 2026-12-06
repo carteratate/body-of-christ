@@ -6,21 +6,25 @@ read from the frozen texts `ocr/texts/lof-cyril-47-*.json`:
 - the Five Tomes against Nestorius (pp. 1–184): a section per Tome, found by the
   translator's summary at its head, which is left out (rule G), and cut at Cyril's
   numbered sections ("§3.") where a Tome runs past `MAX_SECTION_CHARS`;
-- the Scholia on the Incarnation (pp. 186–236): a section per numbered scholion
-  ("2. How we must understand Emmanuel."), its title a level-2 heading;
+- the Scholia on the Incarnation (pp. 185–236): a section per numbered scholion
+  ("2. How we must understand Emmanuel."), its title a level-1 heading that repeats the
+  section's label (`chapter_title`);
 - That Christ is One (pp. 237–319): the dialogue with Hermias, cut at its speakers' turns
   into sections by length, labelled by their pages; the summary at its head left out;
 - the fragments against Diodore, Theodore and the Synousiasts (pp. 320–377): a section
   per work they come from, each fragment's number a level-2 heading and the catena's line
-  naming its source ("The same from the first book against Theodore.") a level-3 one.
+  naming its source ("The same from the first book against Theodore."), its speaker lines
+  ("THEODORE.", "S. CYRIL.") and the rubric over each work's opening words ("of which the
+  beginning is") level-3 ones.
 
-The words of Nestorius and Theodore that Cyril quotes at length are the positions he
+The words of Nestorius, Diodore and Theodore that Cyril quotes are the positions he
 rejects (Carter, 5 Dec 2026): each extract is a passage of its own with `voice`
 "rejected", as the Summa's objections are. Nestorius's are set apart in the print (the
-transcription's blockquotes); Theodore's open with a quotation mark, under the line
-naming them, and where Cyril answers in the same paragraph the extract ends at its
-closing mark. The Diodore fragments are Cyril's own words. Scripture set in italics is
-quoted, as in the Commentary on S. John (`cyril_scans.quoted`).
+transcription's blockquotes); Diodore's open "DIODORE. \"…"; Theodore's open with a
+quotation mark, under the line naming them, or follow Cyril's own "…the same Theodore
+again said," in one paragraph (p. 360). Where Cyril answers in the same paragraph, the
+extract ends at its closing mark. Scripture set in italics is quoted, as in the
+Commentary on S. John (`cyril_scans.quoted`).
 """
 from __future__ import annotations
 
@@ -30,7 +34,7 @@ import sys
 from dataclasses import dataclass, field
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from headings import mark, paragraphs, prepend, with_headings  # noqa: E402
+from headings import mark, paragraphs, with_headings  # noqa: E402
 from identity import PIECE_MARK, anchor as make_anchor  # noqa: E402
 from ingest.cyril_scans import AUTHOR, MAX_CHARS, MAX_SECTION_CHARS, SOURCE, SHORT, _pieces, numeral, quoted  # noqa: E402
 from ingest.pieces import piece_reference  # noqa: E402
@@ -84,6 +88,12 @@ _NAMED = re.compile(r"^(.{0,200}?\bTheodore\b.{0,100}?\b(?:said|says|saith|write
 # Theodore's words in the fragments: a paragraph opening with a quotation mark, or with
 # his name before it ("Theodore. \"But yea…", "The words of Theodore. \"What is man…").
 _THEODORE = re.compile(r"^(?:(?:The words of )?Theodore\. )?[\"“]")
+# Diodore's words in the fragments against him: "DIODORE. \"For while the Lord…\"" (p. 330).
+_DIODORE = re.compile(r"^DIODORE\. [\"“]")
+# The rubric over each source's opening words (its incipit): a heading, not a quotation.
+_RUBRIC = re.compile(r"^(?:of which the beginning is|which begins)$")
+# A speaker line naming Cyril: his words follow, never an extract of another's.
+_CYRIL = re.compile(r"^(?:S\. )?CYRIL\.$")
 
 
 @dataclass
@@ -188,7 +198,7 @@ def sections(treatise: Treatise, data: dict | None = None,
             # sets 26's as text).
             if m and (para.setting == "quote" or int(m.group(1)) == len(out) + 1):
                 out.append(_Section(f"scholion-{m.group(1)}", para.text))
-                out[-1].heads[para.text] = 2
+                out[-1].heads[para.text] = 1     # the scholion's title (`chapter_title`)
                 out[-1].add(para)
                 continue
             if not out:
@@ -227,10 +237,12 @@ def sections(treatise: Treatise, data: dict | None = None,
             if _NUMBER.match(para.text):
                 section.heads[para.text] = 2
                 section.add(para)
-            elif para.setting.startswith("quote") or _SPEAKER.match(para.text):
+            elif para.setting.startswith("quote") or _SPEAKER.match(para.text) \
+                    or _RUBRIC.match(para.text):
                 section.heads[para.text] = 3
                 section.add(para)
-            elif section.key.startswith("against-theodore") and _THEODORE.match(para.text):
+            elif (section.key.startswith("against-theodore") and _THEODORE.match(para.text)
+                  or section.key == "against-diodore" and _DIODORE.match(para.text)):
                 words, answer = _split_theodore(quoted(para.text, para.italics))
                 section.rejected.add(words)
                 section.add(para, words)
@@ -239,7 +251,6 @@ def sections(treatise: Treatise, data: dict | None = None,
             elif section.key.startswith("against-theodore") and _NAMED.match(
                     text := quoted(para.text, para.italics)) and text.rstrip()[-1:] in "\"”":
                 naming = _NAMED.match(text).group(1)
-                section.heads[naming] = 3
                 section.add(para, naming)
                 words = text[len(naming):].strip()
                 section.rejected.add(words)
@@ -278,7 +289,8 @@ def _runs(section: _Section) -> list[tuple[int, int, bool]]:
     # even straight after another extract ("he said again").
     opens = set()
     for k in range(len(paras) - 2, -1, -1):
-        if paras[k] in section.heads and rejected[k + 1]:
+        # Not Cyril's speaker line: his words follow it (p. 360).
+        if paras[k] in section.heads and rejected[k + 1] and not _CYRIL.match(paras[k]):
             rejected[k] = True
             opens.add(k)
     opens = {k for k in opens if k - 1 not in opens}   # headings over it open it together
@@ -315,8 +327,11 @@ def build_document(treatise: Treatise, data: dict | None = None) -> Document:
                 f"{chapter_key}{PIECE_MARK}p{first + 1}"
                 + (f"-{seen[first]}" if seen[first] > 1 else ""))
             # Each paragraph cleaned alone, so no heading runs into its neighbour (p. 330).
-            content, _ = prepend([], "\n\n".join(clean_text(q) for q in body.split("\n\n")))
-            marks = [mark(a, b, level=heads[content[a:b]])
+            content = "\n\n".join(clean_text(q) for q in body.split("\n\n"))
+            # A scholion's title repeats its section's label: `chapter_title` (H8).
+            marks = [mark(a, b, level=heads[content[a:b]],
+                          chapter_title=heads[content[a:b]] == 1
+                          and content[a:b] == clean_text(section.label).strip())
                      for a, b in paragraphs(content) if content[a:b] in heads]
             reference = piece_reference(f"{treatise.title}, {section.label}", None, None,
                                         k, len(pieces))
