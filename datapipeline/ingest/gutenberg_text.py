@@ -98,6 +98,10 @@ class NoteStyle:
     # several works of which one is built (5.6b's Turks, before Historical Sketches I's
     # Cicero).
     stop: str | None = None
+    # Notes printed inside the paragraph they belong to, unnumbered (5.6b's Belloc,
+    # "… third century [Footnote: The Muratorian Fragment …]"): each is taken out and
+    # numbered in order, a caller "[n]" left in its place, so it is read as any other.
+    embedded: re.Pattern | None = None
 
 
 def _caps_line(text: str) -> bool:
@@ -118,6 +122,15 @@ def split_notes(paras: list[tuple[str, bool]], style: NoteStyle | str | None
     notes: list[tuple[str, str, int]] = []
     if style.stop is not None:
         paras = paras[:[text for text, _ in paras].index(style.stop)]
+    if style.embedded is not None:
+        taken: list[tuple[str, str, int]] = []
+
+        def take(m, k):
+            taken.append((str(len(taken) + 1), " ".join(m.group(1).split()), k + 1))
+            return f"[{len(taken)}]"
+        paras = [(style.embedded.sub(lambda m, k=k: take(m, k), text), italic)
+                 for k, (text, italic) in enumerate(paras)]
+        return paras, taken
     texts = [text for text, _ in paras]
     k = 0
     while k < len(paras):

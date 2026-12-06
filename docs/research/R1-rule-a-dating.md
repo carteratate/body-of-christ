@@ -545,6 +545,12 @@ Webb translated from Gerberon's edition as Migne reprints it (PL 158; his introd
 
 **Rule A.** Tauler was a Dominican, never censured; the Holy Office's decree of 5 Feb 1688 concerns an Italian novena citing him, not his work (see the hit above). Nothing applies to the sermons built. Eckhart, whose propositions John XXII condemned (In agro dominico, 1329), is not built.
 
+## Addendum (5.6b, 6 Dec 2026): Belloc's Europe and the Faith (1920)
+
+**Rule H.** The book is Hilaire Belloc's own (1920), his essay on the Faith as the soul of European history; the introduction states its thesis in the first person.
+
+**Rule A.** Belloc was a Catholic from birth; no Church act concerns the book. Nothing applies.
+
 ## Files
 
 - `datapipeline/registry/rule_a_R1.json`: 216 entries, as described above, and 16 more for Cyprian's correspondents since 3.1 (232).
