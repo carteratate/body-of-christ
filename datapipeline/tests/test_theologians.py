@@ -1850,6 +1850,9 @@ def test_thompsons_books_are_his_poems_as_their_contents_name_them():
     preface = _text(docs["Sister Songs: An Offering to Two Sisters"])
     assert "“O baby Spring,\nThat flutter’st" in preface and "FRANCIS THOMPSON.\n\n1895." in preface
     assert "To W.M." in _text(selected)
+    # Prose among the poems reads as paragraphs, not the transcription's lines.
+    assert "while the dear friend and great Poet to whom it was addressed" in _text(docs["New Poems"])
+    assert "or do you expect I shall do so soon?" in _text(selected)
     text = _text(selected)
     for gone in ("BIOGRAPHICAL NOTE", "ASSUMPTA MARIA", "THE HOUND OF HEAVEN", "ENVOY"):
         assert gone not in text, gone

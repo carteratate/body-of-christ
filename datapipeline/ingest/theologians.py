@@ -2317,10 +2317,23 @@ _THOMPSON_SUBTITLES = frozenset({"Angels.", "The Proem", "SISTER SONGS An Offeri
 _ROMAN_LINE = re.compile(r"^\d+\.$")          # Sister Songs' "2." (a Roman one is in capitals)
 
 
+# Prose the books set among the poems, which the verse reading would keep line by line: the
+# note under New Poems' dedication, Heard on the Mountain's note on its metre, and Buona
+# Notte's headnote with the letter it quotes. Read as paragraphs.
+_THOMPSON_PROSE = ("Note.—This dedication", "(The metre of the second", "Jane Williams",
+                   '"Why do you talk of never enjoying')
+
+
 def _thompson_chapters(file: str):
     poems = _THOMPSON_POEMS[file]
 
     def chapters(root):
+        for elem in root[0]:
+            if elem.tag == "verse" and _text(elem).startswith(_THOMPSON_PROSE):
+                text = _text(elem)
+                for child in list(elem):
+                    elem.remove(child)
+                elem.tag, elem.text = "p", text
         paras = list(root[0])
         apparatus = text_apparatus(file, [_text(p) for p in paras])
         # Selected's eight poems all stand in its Miscellaneous Poems, whose heading is
