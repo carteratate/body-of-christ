@@ -301,7 +301,9 @@ def test_benzigers_leo_xiii_letters_build_whole_from_the_book():
     """Phase 4's first PR: eight letters vatican.va has in no English, from Benziger's 1903
     Great Encyclical Letters. Each runs from its first words to its last, without the book's
     titles, subheads or notes, and names what the book leaves out."""
-    docs = {d.metadata["source_key"].split("/", 1)[1]: d for d in papal_common.build_documents(
+    import registry
+
+    docs ={d.metadata["source_key"].split("/", 1)[1]: d for d in papal_common.build_documents(
         "papal-documents", os.path.join(_SOURCES, "papal-documents"))
         if d.metadata.get("source_file") == "greatencyclicall00cathuoft/"}
     ends = {
@@ -319,7 +321,10 @@ def test_benzigers_leo_xiii_letters_build_whole_from_the_book():
         doc = docs[slug]
         assert doc.passages[0].content.startswith(first), slug
         assert doc.passages[-1].content.endswith(last), slug
-        assert doc.author == "Pope Leo XIII" and doc.notes.startswith("This English printing"), slug
+        assert doc.author == "Pope Leo XIII", slug
+        # The notes survive the registry's facts, which a stage writes (works.json).
+        assert registry.apply_document_facts(doc).notes == doc.notes, slug
+        assert doc.notes.startswith("This English printing"), slug
     text = "\n".join(p.content for p in docs["au-milieu-des-consolations"].passages)
     assert "ORIGIN AND OBJECT" not in text and "SERVICES TO CIVIL SOCIETY" not in text
     prayer = docs["amantissimae-voluntatis"].passages[-1].content
