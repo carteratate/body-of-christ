@@ -390,7 +390,7 @@ class _WorkEditor(Editor):
             for printed, read in TEXT_FIXES.get((self.source_file, block.get("id")), ()):
                 marked = marked.replace(printed, read)
             for printed, read in _FILE_FIXES.get(self.source_file, ()):
-                marked = re.sub(re.escape(printed).replace(r"\ ", r"\s+"), read, marked)
+                marked = marked.replace(printed, read)
             if self.source_file in _PLUS_GREEK_FILES:
                 marked = _PLUS_GREEK.sub(r"\1", marked)
             marked = without_page_refs(callers, marked)
@@ -418,8 +418,8 @@ _NOTE_CALL = re.compile(r"\[\d+\](?=\u2063)")
 # Words a file mistranscribes, by (file, paragraph id), each with the evidence: (as the
 # file reads, as it should read). The Ninth Meditation's subject reads "upon to you"; the
 # same file's contents, from the same edition, prints "open to you".
-# A file's slips read as meant wherever they stand, each found by its own words (a space
-# in them matches a line break too): The Grounds of Faith's file drops the hyphen of a
+# A file's slips read as meant wherever they stand, each found by its own words: The
+# Grounds of Faith's file drops the hyphen of a
 # word the print breaks at a line's end ("doc" / "trine"), and misreads some words.
 _FILE_FIXES = {"manning-grounds.xml": (
     ("up held", "upheld"), ("in vested", "invested"), ("Sects with out number", "Sects without number"),
