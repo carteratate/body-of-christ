@@ -20,6 +20,7 @@ from importlib import import_module
 
 import asyncpg
 
+import build_cache
 import card_notes
 import collection_keys
 import contents
@@ -40,7 +41,8 @@ CACHE_PATH = os.path.join(DATAPIPELINE, "cache.db")
 def _build_from(module_name: str, builder_name: str, single: bool = False) -> list[Document]:
     """Load only the selected source adapter and normalize its builder return shape."""
     builder = getattr(import_module(f"ingest.{module_name}"), builder_name)
-    built = builder()
+    # Tests that build whole collections opt in to the on-disk build cache.
+    built = build_cache.cached(builder) if build_cache.is_active() else builder()
     return [built] if single else built
 
 
@@ -65,11 +67,12 @@ SOURCE_BUILDS: dict[str, SourceAdapter] = {
     "councils": lambda: _build_from("councils", "build_documents"),
     "encyclicals": lambda: _build_from("encyclicals", "build_documents"),
     # The medieval works, then 5.6b's theologians and spiritual writers, then 5.6c's
-    # scanned John of the Cross, under the source key in `ingest.keys`; published as
+    # scanned John of the Cross and Teresa, under the source key in `ingest.keys`; published as
     # `theologians` below.
     THEOLOGIANS: lambda: (_build_from("medieval", "build_documents")
                           + _build_from("theologians", "build_documents")
-                          + _build_from("john_of_the_cross", "build_documents")),
+                          + _build_from("john_of_the_cross", "build_documents")
+                          + _build_from("teresa_scans", "build_documents")),
     "papal-documents": lambda: _build_from("papal_documents", "build_documents"),
     # The Dicastery for the Doctrine of the Faith's documents (5.3a).
     "roman-curia": lambda: _build_from("roman_curia", "build_documents"),

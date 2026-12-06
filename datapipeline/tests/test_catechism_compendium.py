@@ -6,6 +6,7 @@ import os
 
 import pytest
 
+import build_cache
 from ingest import catechism_compendium as C
 
 PAGE = """<html><body><div id="corpo">
@@ -112,7 +113,7 @@ needs_page = pytest.mark.skipif(not os.path.exists(C._DEFAULT_SRC),
 
 @pytest.fixture(scope="module")
 def vendored():
-    return C.build()
+    return build_cache.cached(C.build)
 
 
 @needs_page

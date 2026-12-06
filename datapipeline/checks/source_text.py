@@ -262,6 +262,8 @@ def excluded_divs(path: str = REMOVALS_PATH) -> frozenset[tuple[str, str]]:
 # 5.6a adds has title pages, prolegomena and indexes around its works), so it is not read.
 # The adapter names the same divs (`ingest.church_fathers.VOLUME_WORKS` and `NPNF_WORKS`).
 VOLUME_SCOPE = {f"../{theologians.SOURCE_DIR}/anselm-devotions.xml": theologians.DEVOTIONS_SCOPE,
+                f"../{theologians.SOURCE_DIR}/tauler-inner_way.xml": theologians.TAULER_SCOPE,
+                f"../{theologians.SOURCE_DIR}/gardner-cell.xml": theologians.CELL_SCOPE,
                 "npnf109.xml": ("iv", "v", "vi", "vii", "viii", "ix", "x", "xi", "xii", "xiii",
                                 "xiv", "xv", "xvi", "xvii", "xviii", "xix"),
                 "npnf110.xml": ("iii",), "npnf111.xml": ("vi", "vii"),
@@ -419,9 +421,10 @@ def gutenberg_units(path: str, source_file: str) -> list[SourceUnit]:
     between the START and END lines, before its notes heading; each note (and a note
     printed under its caller's paragraph, `ingest.theologians.NOTES_IN_PLACE`) is "note". A
     paragraph in capitals throughout is "heading"; the edition's front matter and
-    contents (`ingest.theologians.TEXT_APPARATUS`), and the Corrigenda entries the build
-    applies (`applied_corrigenda`), are "apparatus"; a paragraph mostly in
-    another language is "withheld". A paragraph is read with the build's corrections
+    contents (`ingest.theologians.TEXT_APPARATUS`), the Corrigenda entries the build
+    applies (`applied_corrigenda`), and the editor's words cut from a paragraph
+    (`TEXT_FIXES` read as ""), are "apparatus"; a paragraph mostly in another language
+    is "withheld". A paragraph is read with the build's other corrections
     (`ingest.theologians.TEXT_FIXES`). unit_id is the paragraph's number (`p<k>`)."""
     from ingest import gutenberg_text
     name = source_file.removeprefix(f"../{theologians.SOURCE_DIR}/")
@@ -440,16 +443,27 @@ def gutenberg_units(path: str, source_file: str) -> list[SourceUnit]:
     apparatus = theologians.text_apparatus(name, texts) \
         | theologians.applied_corrigenda(name, texts)
     # The words the build corrects (`theologians.TEXT_FIXES`) are read corrected, as the
-    # build applies them: after the apparatus is found.
+    # build applies them: after the apparatus is found. A fix that cuts words (read as "")
+    # is left to the loop below, which records the cut words as apparatus.
     for k in range(len(texts)):
         for printed, read in theologians.TEXT_FIXES.get((name, f"p{k + 1}"), ()):
-            texts[k] = texts[k].replace(printed, read)
+            if read:
+                texts[k] = texts[k].replace(printed, read)
     # A note printed under its caller's paragraph (`theologians.NOTES_IN_PLACE`).
     in_place = (theologians.in_place_notes(texts, apparatus)
                 if name in theologians.NOTES_IN_PLACE else {})
     for k, n in in_place.items():
         texts[k - 1] = texts[k - 1].replace(f"[{n}]", "")
     units = []
+    # The editor's own words cut from a paragraph (`theologians.TEXT_FIXES` read as "")
+    # are apparatus, not body.
+    for (file, pid), fixes in theologians.TEXT_FIXES.items():
+        if file == name:
+            k = int(pid.removeprefix("p")) - 1
+            for printed, read in fixes:
+                if not read and printed in texts[k]:
+                    texts[k] = texts[k].replace(printed, "")
+                    units.append(SourceUnit(source_file, pid, printed, "apparatus"))
     for k, text in enumerate(texts):
         letters = [c for c in text if c.isalpha()]
         region = ("apparatus" if k in apparatus

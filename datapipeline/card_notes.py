@@ -130,6 +130,9 @@ PASSAGE_NOTES: dict[str, Note | None] = {
        for n in (29, 30)},
     "This canon is a later addition.": caution(
         "authorship", "This canon is a later addition."),
+    # 5.6b: Rolle's Fire of Love, Book I, ch. xii, which Comper shortened.
+    "The modern editor left out a short passage of this chapter.": caution(
+        "incomplete", "The modern editor left out a short passage of this chapter."),
     PARTIAL.text: PARTIAL,
     "This printing cuts the paragraph short with “&c.”": caution(
         "incomplete", "This printing cuts the paragraph short with “&c.”"),
@@ -274,6 +277,36 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
                  "and a disciple; the Treatise on Purgatory gathers her own teaching as they "
                  "recorded it; the Spiritual Dialogue was written in the 1540s by another "
                  "hand."),),
+    # 5.6b's Inner Way (`ingest.theologians.TAULER_NOTE`).
+    "Only the volume's sermons first printed at Leipzig in 1498, with its three "
+    "Instructions; its other sermons, first printed in 1521 and 1543, are of doubtful or "
+    "other authorship and are left out.": (
+        overview("Only the volume's sermons first printed at Leipzig in 1498, with its three "
+                 "Instructions; its other sermons, first printed in 1521 and 1543, are of "
+                 "doubtful or other authorship and are left out."),),
+    # 5.6b's Fire of Love (`ingest.theologians.ROLLE_NOTE`).
+    "A modernized text of the fifteenth-century English translation; in this copy some of "
+    "its archaic words are replaced by the glosses its notes print.": (
+        overview("A modernized text of the fifteenth-century English translation; in this "
+                 "copy some of its archaic words are replaced by the glosses its notes "
+                 "print.", "wording"),),
+    # 5.6b's Cell of Self-Knowledge (`ingest.theologians.CELL_NOTE`).
+    "The first treatise is an English version, with a close of its own, of Richard of Saint "
+    "Victor's Benjamin Minor; the Epistle of Prayer, the Epistle of Discretion and the "
+    "treatise of discerning of spirits are by the author of The Cloud of Unknowing. The "
+    "extracts from Margery Kempe printed with them in 1521 are not included.": (
+        overview("The first treatise is an English version, with a close of its own, of "
+                 "Richard of Saint Victor's Benjamin Minor; the Epistle of Prayer, the "
+                 "Epistle of Discretion and the treatise of discerning of spirits are by the "
+                 "author of The Cloud of Unknowing."),
+        overview("The extracts from Margery Kempe printed with them in 1521 are not "
+                 "included.", "incomplete"),),
+    # 5.6b's Mechthild selections (`ingest.theologians.MECHTHILD_NOTE`).
+    "Selected passages, in this translation's order, some shortened without a mark; their "
+    "titles are the original's. The book holds only these extracts, not the whole work.": (
+        overview("Selected passages, in this translation's order, some shortened without a "
+                 "mark; their titles are the original's."),
+        overview("The book holds only these extracts, not the whole work.", "incomplete"),),
     # 5.6b's Abandonment (`ingest.theologians.ABANDONMENT_NOTE`).
     "In Henri Ramière's revised edition, which arranged the treatise into books and "
     "chapters and gave them their titles.": (
@@ -554,6 +587,7 @@ _TRANSLATIONS = {
         "Oxford translation, revised by Gross Alexander (1889)",
     # The Cloud's and Hilton's texts are edited Middle English, not translations (5.6b).
     "Edited by Evelyn Underhill (1922)": "Edited by Evelyn Underhill (1922)",
+    "Edited by Edmund G. Gardner (1910)": "Edited by Edmund G. Gardner (1910)",
     "Edited by Serenus Cressy (1659)": "Edited by Serenus Cressy (1659)",
     "Art and Book Company edition (1901)": "Art and Book Company edition (1901)",
 }
@@ -576,6 +610,9 @@ WRITTEN_IN_ENGLISH = frozenset({
     "aa025880-d498-584b-9a94-3dcc53266306",   # The Catholic Church and Conversion
     "5c1570db-b85e-57de-8e9d-27ecf862994a",   # Lectures on the History of the Turks
     "840e4eb1-2f80-57f1-ad88-c95870dbfbc7",   # The Dream of Gerontius
+    "dbae1e36-3351-5963-abc4-1e448eafb63f",   # Paradoxes of Catholicism
+    "ade0e50a-7039-52ba-a24f-d3a6f57f74c5",   # The Grounds of Faith
+    "ddbc7996-a591-52de-b7b1-32db5561afc7",   # Lourdes
     "3ac889d8-ad8a-5483-af4b-4260c5af6e52",   # The Faith of Our Fathers
     "eaff0614-6667-5bf8-86a5-0c188f2781a6",   # Moral Philosophy
 })
