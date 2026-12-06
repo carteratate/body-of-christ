@@ -1162,15 +1162,19 @@ def document_from_tokens(entry: dict, collection: str, toks: list[Token], *,
     # A line naming only the document is its masthead (Incarnationis Mysterium).
     pre = [t for t in toks if t.kind == "preamble"
            and t.text.strip().casefold() != entry["title"].casefold()]
+    opening: list[Token] = []
     if pre:
         text = "\n\n".join(t.text for t in pre).strip()
         if not _INTITULATION.search(pre[0].text) \
                 and not (pre[0].text.startswith("TO ") and is_shouting(pre[0].text)):
             # an address in capitals is text
             text = strip_leading_caps(text).strip()
-        emit(text, f"{title} — Preamble", _anchor(slug, "preamble"),
-             make_anchor(slug, "preamble"), "Preamble", None,
-             [s for t in pre for s in t.segments])
+        if len(text) < _SHORT_PASSAGE:      # "Dear Friends," (Dilecti Amici) opens §1
+            opening = [Token("heading", None, text, [s for t in pre for s in t.segments])]
+        else:
+            emit(text, f"{title} — Preamble", _anchor(slug, "preamble"),
+                 make_anchor(slug, "preamble"), "Preamble", None,
+                 [s for t in pre for s in t.segments])
 
     paragraphs = [t.number for t in toks if t.kind in ("para", "text")]
     bucket_range: dict[int, tuple[int, int]] = {}
@@ -1187,7 +1191,7 @@ def document_from_tokens(entry: dict, collection: str, toks: list[Token], *,
     sec_ord = 0
     cur_key = cur_label = None
     empty_chapter = False
-    pending: list[Token] = []
+    pending: list[Token] = opening
     for t in toks:
         if t.kind == "section":
             label = _chapter_label(t.text)

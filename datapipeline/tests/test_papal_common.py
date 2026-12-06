@@ -333,10 +333,17 @@ def test_dating_after_the_prayers_joins_the_last_prayer(tmp_path):
 
 
 def test_long_opening_paragraph_may_begin_with_a_vocative(tmp_path):
-    doc = _build(f"<p>To Our Sons.</p><p>Beloved sons and venerable brothers, {LONG}</p><p>2. {LONG}</p>",
-                 tmp_path)
+    doc = _build(f"<p>To Our Beloved Sons and Brothers.</p><p>Beloved sons and venerable "
+                 f"brothers, {LONG}</p><p>2. {LONG}</p>", tmp_path)
     assert [p.unit_label for p in doc.passages] == [None, "§1", "§2"]
     assert doc.passages[1].content.startswith("Beloved sons")
+
+
+def test_a_short_address_opens_the_first_paragraph(tmp_path):
+    # Dilecti Amici's "Dear Friends,": too short to stand as a passage of its own.
+    doc = _build(f"<p>Dear Friends,</p><p>1. {LONG}</p><p>2. {LONG}</p>", tmp_path)
+    assert [p.unit_label for p in doc.passages] == ["§1", "§2"]
+    assert doc.passages[0].content.startswith("Dear Friends,\n\n")
 
 
 def test_preface_keeps_prose_ending_in_a_semicolon(tmp_path):
