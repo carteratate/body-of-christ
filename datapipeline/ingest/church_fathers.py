@@ -1733,7 +1733,9 @@ def _augustine_treatise_head(filename, elem, parent_map=None) -> _Head:
 
 
 # NPNF1-04's opponents quoted at length inside Augustine's own paragraphs: Mani's letter in
-# the Fundamental Epistle, Petilian's second letter in Against Petilian III, and Cyprian's
+# the Fundamental Epistle, Petilian's letters and the Donatist council of Bagai in Against
+# Petilian I and III (an interrupted quotation, "And where," he says, "is the word…", is
+# one span, the "he says" with it), and Cyprian's
 # address opening the Council of Carthage (On Baptism VI.6). Each quotation is cut out into
 # a paragraph of its own (Carter, 6 Dec 2026), credited to its speaker, by (paragraph, its
 # first words, its last words, speaker, the name a label gives him); a paragraph's
@@ -1744,6 +1746,9 @@ def _augustine_treatise_head(filename, elem, parent_map=None) -> _Head:
 # says that I slide…") stay his.
 _MANI = ("Mani", "Mani's letter")
 _PETILIAN = ("Petilian the Donatist", "Petilian")
+# The Donatist council of Bagai (394), whose sentence on the followers of Maximianus
+# Against Petilian I quotes.
+_BAGAI = ("Donatist Council of Bagai", "Council of Bagai")
 _QUOTATIONS = (
     ("iv.viii.xii-p2", '12. "These,"', 'abide in everlasting life."', *_MANI),
     ("iv.viii.xii-p3", '13. "May the peace,"', 'obedience to the divine precepts."', *_MANI),
@@ -1757,36 +1762,31 @@ _QUOTATIONS = (
      'the five natures of the pestiferous region."', *_MANI),
     ("v.iv.viii.vi-p1", '"Ye have read,"', 'judging of our actions."',
      "Cyprian of Carthage", "Cyprian of Carthage"),
-    ("v.v.v.xiv-p2", '"Let those men cast in', 'the water wherein they washed;"', *_PETILIAN),
-    ("v.v.v.xxii-p1", '"I bind you in your', 'I bind and convince you."', *_PETILIAN),
-    ("v.v.v.xxvii-p1", '"to that argument of your', 'have imagined what was probable."',
-     *_PETILIAN),
-    ("v.v.v.xxvii-p1", '"Who is the man, and', 'to be examined by him."', *_PETILIAN),
-    ("v.v.v.xxx-p1", '"that you are unacquainted with', 'to be examined by him."', *_PETILIAN),
-    ("v.v.v.xxxi-p1", '"is the word that I', 'receives not faith but guilt."', *_PETILIAN),
-    ("v.v.v.xxxv-p3", '"since both prophets and apostles', 'believe with a good conscience?"',
-     *_PETILIAN),
-    ("v.v.v.xxxvi-p1", '"Yet you obstinately aver that',
-     'criminals whom we justly condemned."', *_PETILIAN),
-    ("v.v.v.xxxvi-p1", '"I will demonstrate in my', 'those whom we cast out."', *_PETILIAN),
-    ("v.v.v.xliv-p1", '"This being so, brethren, what',
-     'treasure, bringeth forth evil things,\u2019"', *_PETILIAN),
-    ("v.v.v.l-p2", '"This is the commandment of', 'flee ye to a third"', *_PETILIAN),
-    ("v.v.v.li-p1", '"This assertion is meaningless, and', 'in the name of C\u00e6cilianus."',
-     *_PETILIAN),
-    ("v.v.v.lii-p1", '"of one that gives in', 'receives not faith but guilt."', *_PETILIAN),
-    ("v.v.v.lii-p1", '"For everything has its existence',
-     'his washing profiteth him nothing.\u2019"', *_PETILIAN),
-    ("v.v.v.lii-p1", '"For everything has its existence', 'born again of good seed."',
-     *_PETILIAN),
-    ("v.v.v.lii-p1", '"This being so, brethren, what', 'men gather grapes of thorns?\u2019"',
-     *_PETILIAN),
-    ("v.v.v.lii-p1", '"\u2018A good man, out of', 'his washing profiteth him nothing,\u2019"',
-     *_PETILIAN),
-    ("v.v.v.lii-p1", '"Where is now that voice,', 'the root of the Christian."', *_PETILIAN),
-    ("v.v.v.liii-p1", '"He who said, \u2018I planted,', 'confirmed what we had done?\u2019"',
-     *_PETILIAN),
-    ("v.v.v.liv-p1", '"those words of the apostle,', 'in whom ye have believed?"', *_PETILIAN))
+    ('v.v.iii.x-p1', '"Seeing that the', 'find so much as burial."', *_BAGAI),
+    ('v.v.iii.xvi-p1', '"That man is', 'joined himself to a traditor."', *_PETILIAN),
+    ('v.v.iii.xix-p1', '"Because the enfolding', 'into the members of serpents"', *_BAGAI),
+    ('v.v.v.xiv-p2', '"Let those men', 'the water wherein they washed;"', *_PETILIAN),
+    ('v.v.v.xxi-p4', '"What is that what if?', 'of whom your poet says\u2019\u2014', *_PETILIAN),
+    ('v.v.v.xxi-p5', '\u2018What if I now', 'if the sky should fall?\u2019"', *_PETILIAN),
+    ('v.v.v.xxii-p1', '"But,', 'I bind and convince you."', *_PETILIAN),
+    ('v.v.v.xxvii-p1', '"But let us', 'have imagined what was probable."', *_PETILIAN),
+    ('v.v.v.xxvii-p1', '"Who is the', 'to be examined by him."', *_PETILIAN),
+    ('v.v.v.xxx-p1', '"Since I see,', 'to be examined by him."', *_PETILIAN),
+    ('v.v.v.xxxi-p1', '"And where,', 'receives not faith but guilt."', *_PETILIAN),
+    ('v.v.v.xxxv-p3', '"since both prophets', 'believe with a good conscience?"', *_PETILIAN),
+    ('v.v.v.xxxvi-p1', '"Yet you obstinately', 'criminals whom we justly condemned."', *_PETILIAN),
+    ('v.v.v.xxxvi-p1', '"Although this,', 'those whom we cast out."', *_PETILIAN),
+    ('v.v.v.xliv-p1', '"This being so,', 'treasure, bringeth forth evil things,\u2019"', *_PETILIAN),
+    ('v.v.v.l-p2', '"This is the', 'flee ye to a third"', *_PETILIAN),
+    ('v.v.v.li-p1', '"For you asserted,', 'by whom he is baptized."', *_PETILIAN),
+    ('v.v.v.li-p1', '"This assertion is', 'in the name of C\u00e6cilianus."', *_PETILIAN),
+    ('v.v.v.lii-p1', '"The conscience,', 'receives not faith but guilt."', *_PETILIAN),
+    ('v.v.v.lii-p1', '"For everything has', 'his washing profiteth him nothing.\u2019"', *_PETILIAN),
+    ('v.v.v.lii-p1', '"For everything has', 'born again of good seed."', *_PETILIAN),
+    ('v.v.v.lii-p1', '"This being so,', 'men gather grapes of thorns?\u2019"', *_PETILIAN),
+    ('v.v.v.lii-p1', '"Where is now', 'the root of the Christian."', *_PETILIAN),
+    ('v.v.v.liii-p1', '"He who said,', 'confirmed what we had done?\u2019"', *_PETILIAN),
+    ('v.v.v.liv-p1', '"For to reconsider,', 'in whom ye have believed?"', *_PETILIAN))
 # The pieces `_split_quotations` cut out, by paragraph id: (speaker, label name).
 _QUOTED_IDS: dict[str, tuple[str, str]] = {}
 
@@ -1810,6 +1810,7 @@ _NPNF104_SPEAKERS = {
                "Petilian the Donatist", "Petilian", False),
     # Only the quotations `_QUOTATIONS` cuts out (Mani's; Petilian's in Book III).
     "iv.viii": (None, None, None, False),
+    "v.v.iii": (None, None, None, False),
     "v.v.v": (None, None, None, False),
     # The Council of Carthage's sentences (On Baptism, Books VI and VII): "Caecilius of
     # Bilta said:", "The elder Felix of Migirpa said:", "Also another Felix of Ammacura
@@ -1859,6 +1860,28 @@ def _slice_block(elem, a: int, b: int, new_id: str):
     return piece
 
 
+_NUMBER_ONLY = re.compile(r"^\s*(?:Chapter\.?\s*\d+\.?\s*—\s*)?(?:\d+\.)?\s*$")
+
+
+def _note_spans(p) -> list[tuple[int, int]]:
+    """Where each note of paragraph `p` lies in its text (`itertext`, notes included)."""
+    spans, pos = [], 0
+
+    def walk(node):
+        nonlocal pos
+        pos += len(node.text or "")
+        for child in node:
+            if child.tag == "note":
+                length = len("".join(child.itertext()))
+                spans.append((pos, pos + length))
+                pos += length
+            else:
+                walk(child)
+            pos += len(child.tail or "")
+    walk(p)
+    return spans
+
+
 def _split_quotations(root, parent_map) -> None:
     """Cut `_QUOTATIONS` out of their paragraphs, in place, and record the pieces in
     `_QUOTED_IDS`."""
@@ -1876,8 +1899,18 @@ def _split_quotations(root, parent_map) -> None:
                 text, m1.end())
             if not (m1 and m2):
                 raise ValueError(f"{pid}: the quotation {first!r} … {last!r} is not printed")
-            spans.append((m1.start(), m2.end(), who))
-            at = m2.end()
+            end = m2.end()
+            # A note called right after the quotation annotates it: it goes with it.
+            for start, stop in _note_spans(p):
+                if start >= end and not text[end:start].strip():
+                    end = stop
+            start = m1.start()
+            # A quotation that opens its paragraph after the section number only takes
+            # the number with it ("36. \"And where,\" he says, …"), as the label shows.
+            if _NUMBER_ONLY.match(text[at:start]):
+                start = at
+            spans.append((start, end, who))
+            at = end
         bounds = sorted({0, len(text)} | {x for a, b, _ in spans for x in (a, b)})
         pieces = [(x, y) for x, y in zip(bounds, bounds[1:]) if text[x:y].strip()]
         parent = parent_map[p]

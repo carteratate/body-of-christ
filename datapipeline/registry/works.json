@@ -10439,10 +10439,10 @@
     "clavis_ref": null
    },
    {
-    "work_key": "v.v.iv",
+    "work_key": "v.v/donatist-council-of-bagai",
     "ordinal": 2,
-    "title": "Book II",
-    "author": "Augustine",
+    "title": "Donatist Council of Bagai",
+    "author": "Donatist Council of Bagai",
     "certainty": null,
     "attribution_note": null,
     "notes": null,
@@ -10465,8 +10465,21 @@
     "clavis_ref": null
    },
    {
-    "work_key": "v.v.v",
+    "work_key": "v.v.iv",
     "ordinal": 4,
+    "title": "Book II",
+    "author": "Augustine",
+    "certainty": null,
+    "attribution_note": null,
+    "notes": null,
+    "date_display": null,
+    "year": null,
+    "genre": null,
+    "clavis_ref": null
+   },
+   {
+    "work_key": "v.v.v",
+    "ordinal": 5,
     "title": "Book III",
     "author": "Augustine",
     "certainty": null,

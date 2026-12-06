@@ -1128,10 +1128,37 @@
   "collection": "church-fathers",
   "document_id": "72e7e866-633c-5889-9aba-f2725e062c93",
   "title": "Answer to the Letters of Petilian, the Donatist",
+  "first_anchor": "v.v.iii.x/from-p1b",
+  "last_anchor": "v.v.iii.x/from-p1b",
+  "label": "The Donatist Council of Bagai (394); answered by Augustine",
+  "basis": "The sentence of the Donatist council of Bagai (394) on the followers of Maximianus, which Augustine quotes in order to answer it; the work answers it in what follows."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "72e7e866-633c-5889-9aba-f2725e062c93",
+  "title": "Answer to the Letters of Petilian, the Donatist",
+  "first_anchor": "v.v.iii.xvi/from-p1b",
+  "last_anchor": "v.v.iii.xvi/from-p1b",
+  "label": "Petilian the Donatist; answered by Augustine",
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "72e7e866-633c-5889-9aba-f2725e062c93",
+  "title": "Answer to the Letters of Petilian, the Donatist",
+  "first_anchor": "v.v.iii.xix/from-p1b",
+  "last_anchor": "v.v.iii.xix/from-p1b",
+  "label": "The Donatist Council of Bagai (394); answered by Augustine",
+  "basis": "The sentence of the Donatist council of Bagai (394) on the followers of Maximianus, which Augustine quotes in order to answer it; the work answers it in what follows."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "72e7e866-633c-5889-9aba-f2725e062c93",
+  "title": "Answer to the Letters of Petilian, the Donatist",
   "first_anchor": "v.v.iv.i/from-p2",
   "last_anchor": "v.v.iv.i/from-p2",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1140,7 +1167,7 @@
   "first_anchor": "v.v.iv.ii",
   "last_anchor": "v.v.iv.ii",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1149,7 +1176,7 @@
   "first_anchor": "v.v.iv.iii",
   "last_anchor": "v.v.iv.iii",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1158,7 +1185,7 @@
   "first_anchor": "v.v.iv.iv",
   "last_anchor": "v.v.iv.iv",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1167,7 +1194,7 @@
   "first_anchor": "v.v.iv.v",
   "last_anchor": "v.v.iv.v",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1176,7 +1203,7 @@
   "first_anchor": "v.v.iv.vi",
   "last_anchor": "v.v.iv.vi",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1185,7 +1212,7 @@
   "first_anchor": "v.v.iv.vii",
   "last_anchor": "v.v.iv.vii",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1194,7 +1221,7 @@
   "first_anchor": "v.v.iv.viii",
   "last_anchor": "v.v.iv.viii",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1203,7 +1230,7 @@
   "first_anchor": "v.v.iv.ix",
   "last_anchor": "v.v.iv.ix",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1212,7 +1239,7 @@
   "first_anchor": "v.v.iv.x",
   "last_anchor": "v.v.iv.x",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1221,7 +1248,7 @@
   "first_anchor": "v.v.iv.xi",
   "last_anchor": "v.v.iv.xi",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1230,7 +1257,7 @@
   "first_anchor": "v.v.iv.xii",
   "last_anchor": "v.v.iv.xii",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1239,7 +1266,7 @@
   "first_anchor": "v.v.iv.xiii",
   "last_anchor": "v.v.iv.xiii",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1248,7 +1275,7 @@
   "first_anchor": "v.v.iv.xiv",
   "last_anchor": "v.v.iv.xiv",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1257,7 +1284,7 @@
   "first_anchor": "v.v.iv.xv",
   "last_anchor": "v.v.iv.xv",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1266,7 +1293,7 @@
   "first_anchor": "v.v.iv.xvi",
   "last_anchor": "v.v.iv.xvi",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1275,7 +1302,7 @@
   "first_anchor": "v.v.iv.xvii",
   "last_anchor": "v.v.iv.xvii",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1284,7 +1311,7 @@
   "first_anchor": "v.v.iv.xviii",
   "last_anchor": "v.v.iv.xviii",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1293,7 +1320,7 @@
   "first_anchor": "v.v.iv.xix",
   "last_anchor": "v.v.iv.xix",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1302,7 +1329,7 @@
   "first_anchor": "v.v.iv.xx",
   "last_anchor": "v.v.iv.xx",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1311,7 +1338,7 @@
   "first_anchor": "v.v.iv.xxi",
   "last_anchor": "v.v.iv.xxi",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1320,7 +1347,7 @@
   "first_anchor": "v.v.iv.xxii",
   "last_anchor": "v.v.iv.xxii",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1329,7 +1356,7 @@
   "first_anchor": "v.v.iv.xxiii",
   "last_anchor": "v.v.iv.xxiii",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1338,7 +1365,7 @@
   "first_anchor": "v.v.iv.xxiv",
   "last_anchor": "v.v.iv.xxiv",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1347,7 +1374,7 @@
   "first_anchor": "v.v.iv.xxv",
   "last_anchor": "v.v.iv.xxv",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1356,7 +1383,7 @@
   "first_anchor": "v.v.iv.xxvi",
   "last_anchor": "v.v.iv.xxvi",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1365,7 +1392,7 @@
   "first_anchor": "v.v.iv.xxvii",
   "last_anchor": "v.v.iv.xxvii",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1374,7 +1401,7 @@
   "first_anchor": "v.v.iv.xxviii",
   "last_anchor": "v.v.iv.xxviii",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1383,7 +1410,7 @@
   "first_anchor": "v.v.iv.xxix",
   "last_anchor": "v.v.iv.xxix",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1392,7 +1419,7 @@
   "first_anchor": "v.v.iv.xxx",
   "last_anchor": "v.v.iv.xxx",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1401,7 +1428,7 @@
   "first_anchor": "v.v.iv.xxxi",
   "last_anchor": "v.v.iv.xxxi",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1410,7 +1437,7 @@
   "first_anchor": "v.v.iv.xxxii",
   "last_anchor": "v.v.iv.xxxii",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1419,7 +1446,7 @@
   "first_anchor": "v.v.iv.xxxiii",
   "last_anchor": "v.v.iv.xxxiii",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1428,7 +1455,7 @@
   "first_anchor": "v.v.iv.xxxiv",
   "last_anchor": "v.v.iv.xxxiv",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1437,7 +1464,7 @@
   "first_anchor": "v.v.iv.xxxv",
   "last_anchor": "v.v.iv.xxxv",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1446,7 +1473,7 @@
   "first_anchor": "v.v.iv.xxxvi",
   "last_anchor": "v.v.iv.xxxvi",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1455,7 +1482,7 @@
   "first_anchor": "v.v.iv.xxxvii",
   "last_anchor": "v.v.iv.xxxvii",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1464,7 +1491,7 @@
   "first_anchor": "v.v.iv.xxxviii",
   "last_anchor": "v.v.iv.xxxviii",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1473,7 +1500,7 @@
   "first_anchor": "v.v.iv.xxxix",
   "last_anchor": "v.v.iv.xxxix",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1482,7 +1509,7 @@
   "first_anchor": "v.v.iv.xl",
   "last_anchor": "v.v.iv.xl",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1491,7 +1518,7 @@
   "first_anchor": "v.v.iv.xli",
   "last_anchor": "v.v.iv.xli",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1500,7 +1527,7 @@
   "first_anchor": "v.v.iv.xlii",
   "last_anchor": "v.v.iv.xlii",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1509,7 +1536,7 @@
   "first_anchor": "v.v.iv.xliii",
   "last_anchor": "v.v.iv.xliii",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1518,7 +1545,7 @@
   "first_anchor": "v.v.iv.xliv",
   "last_anchor": "v.v.iv.xliv",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1527,7 +1554,7 @@
   "first_anchor": "v.v.iv.xlv",
   "last_anchor": "v.v.iv.xlv",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1536,7 +1563,7 @@
   "first_anchor": "v.v.iv.xlvi",
   "last_anchor": "v.v.iv.xlvi",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1545,7 +1572,7 @@
   "first_anchor": "v.v.iv.xlvii",
   "last_anchor": "v.v.iv.xlvii",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1554,7 +1581,7 @@
   "first_anchor": "v.v.iv.xlviii",
   "last_anchor": "v.v.iv.xlviii",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1563,7 +1590,7 @@
   "first_anchor": "v.v.iv.xlix",
   "last_anchor": "v.v.iv.xlix",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1572,7 +1599,7 @@
   "first_anchor": "v.v.iv.l",
   "last_anchor": "v.v.iv.l",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1581,7 +1608,7 @@
   "first_anchor": "v.v.iv.li",
   "last_anchor": "v.v.iv.li",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1590,7 +1617,7 @@
   "first_anchor": "v.v.iv.lii",
   "last_anchor": "v.v.iv.lii",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1599,7 +1626,7 @@
   "first_anchor": "v.v.iv.liii",
   "last_anchor": "v.v.iv.liii",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1608,7 +1635,7 @@
   "first_anchor": "v.v.iv.liv",
   "last_anchor": "v.v.iv.liv",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1617,7 +1644,7 @@
   "first_anchor": "v.v.iv.lv",
   "last_anchor": "v.v.iv.lv",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1626,7 +1653,7 @@
   "first_anchor": "v.v.iv.lvi",
   "last_anchor": "v.v.iv.lvi",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1635,7 +1662,7 @@
   "first_anchor": "v.v.iv.lvii",
   "last_anchor": "v.v.iv.lvii",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1644,7 +1671,7 @@
   "first_anchor": "v.v.iv.lviii",
   "last_anchor": "v.v.iv.lviii",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1653,7 +1680,7 @@
   "first_anchor": "v.v.iv.lix",
   "last_anchor": "v.v.iv.lix",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1662,7 +1689,7 @@
   "first_anchor": "v.v.iv.lx",
   "last_anchor": "v.v.iv.lx",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1671,7 +1698,7 @@
   "first_anchor": "v.v.iv.lxi",
   "last_anchor": "v.v.iv.lxi",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1680,7 +1707,7 @@
   "first_anchor": "v.v.iv.lxii",
   "last_anchor": "v.v.iv.lxii",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1689,7 +1716,7 @@
   "first_anchor": "v.v.iv.lxiii",
   "last_anchor": "v.v.iv.lxiii",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1698,7 +1725,7 @@
   "first_anchor": "v.v.iv.lxiv",
   "last_anchor": "v.v.iv.lxiv",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1707,7 +1734,7 @@
   "first_anchor": "v.v.iv.lxv",
   "last_anchor": "v.v.iv.lxv",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1716,7 +1743,7 @@
   "first_anchor": "v.v.iv.lxvi",
   "last_anchor": "v.v.iv.lxvi",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1725,7 +1752,7 @@
   "first_anchor": "v.v.iv.lxvii",
   "last_anchor": "v.v.iv.lxvii",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1734,7 +1761,7 @@
   "first_anchor": "v.v.iv.lxviii",
   "last_anchor": "v.v.iv.lxviii",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1743,7 +1770,7 @@
   "first_anchor": "v.v.iv.lxix",
   "last_anchor": "v.v.iv.lxix",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1752,7 +1779,7 @@
   "first_anchor": "v.v.iv.lxx",
   "last_anchor": "v.v.iv.lxx",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1761,7 +1788,7 @@
   "first_anchor": "v.v.iv.lxxi",
   "last_anchor": "v.v.iv.lxxi",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1770,7 +1797,7 @@
   "first_anchor": "v.v.iv.lxxii",
   "last_anchor": "v.v.iv.lxxii",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1779,7 +1806,7 @@
   "first_anchor": "v.v.iv.lxxiii",
   "last_anchor": "v.v.iv.lxxiii",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1788,7 +1815,7 @@
   "first_anchor": "v.v.iv.lxxiv",
   "last_anchor": "v.v.iv.lxxiv",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1797,7 +1824,7 @@
   "first_anchor": "v.v.iv.lxxv",
   "last_anchor": "v.v.iv.lxxv",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1806,7 +1833,7 @@
   "first_anchor": "v.v.iv.lxxvi",
   "last_anchor": "v.v.iv.lxxvi",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1815,7 +1842,7 @@
   "first_anchor": "v.v.iv.lxxvii",
   "last_anchor": "v.v.iv.lxxvii",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1824,7 +1851,7 @@
   "first_anchor": "v.v.iv.lxxviii",
   "last_anchor": "v.v.iv.lxxviii",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1833,7 +1860,7 @@
   "first_anchor": "v.v.iv.lxxix",
   "last_anchor": "v.v.iv.lxxix",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1842,7 +1869,7 @@
   "first_anchor": "v.v.iv.lxxx",
   "last_anchor": "v.v.iv.lxxx",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1851,7 +1878,7 @@
   "first_anchor": "v.v.iv.lxxxi",
   "last_anchor": "v.v.iv.lxxxi",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1860,7 +1887,7 @@
   "first_anchor": "v.v.iv.lxxxii",
   "last_anchor": "v.v.iv.lxxxii",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1869,7 +1896,7 @@
   "first_anchor": "v.v.iv.lxxxiii",
   "last_anchor": "v.v.iv.lxxxiii",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1878,7 +1905,7 @@
   "first_anchor": "v.v.iv.lxxxiv",
   "last_anchor": "v.v.iv.lxxxiv",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1887,7 +1914,7 @@
   "first_anchor": "v.v.iv.lxxxv",
   "last_anchor": "v.v.iv.lxxxv",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1896,7 +1923,7 @@
   "first_anchor": "v.v.iv.lxxxvi",
   "last_anchor": "v.v.iv.lxxxvi",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1905,7 +1932,7 @@
   "first_anchor": "v.v.iv.lxxxvii",
   "last_anchor": "v.v.iv.lxxxvii",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1914,7 +1941,7 @@
   "first_anchor": "v.v.iv.lxxxviii",
   "last_anchor": "v.v.iv.lxxxviii",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1923,7 +1950,7 @@
   "first_anchor": "v.v.iv.lxxxix",
   "last_anchor": "v.v.iv.lxxxix",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1932,7 +1959,7 @@
   "first_anchor": "v.v.iv.xc",
   "last_anchor": "v.v.iv.xc",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1941,7 +1968,7 @@
   "first_anchor": "v.v.iv.xci",
   "last_anchor": "v.v.iv.xci",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1950,7 +1977,7 @@
   "first_anchor": "v.v.iv.xcii",
   "last_anchor": "v.v.iv.xcii",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1959,7 +1986,7 @@
   "first_anchor": "v.v.iv.xciii",
   "last_anchor": "v.v.iv.xciii/from-p1-2",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1968,7 +1995,7 @@
   "first_anchor": "v.v.iv.xciv",
   "last_anchor": "v.v.iv.xciv",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1977,7 +2004,7 @@
   "first_anchor": "v.v.iv.xcv",
   "last_anchor": "v.v.iv.xcv",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1986,7 +2013,7 @@
   "first_anchor": "v.v.iv.xcvi",
   "last_anchor": "v.v.iv.xcvi",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1995,7 +2022,7 @@
   "first_anchor": "v.v.iv.xcvii",
   "last_anchor": "v.v.iv.xcvii",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -2004,7 +2031,7 @@
   "first_anchor": "v.v.iv.xcviii",
   "last_anchor": "v.v.iv.xcviii",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -2013,7 +2040,7 @@
   "first_anchor": "v.v.iv.xcix",
   "last_anchor": "v.v.iv.xcix",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -2022,7 +2049,7 @@
   "first_anchor": "v.v.iv.c",
   "last_anchor": "v.v.iv.c",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -2031,7 +2058,7 @@
   "first_anchor": "v.v.iv.ci",
   "last_anchor": "v.v.iv.ci",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -2040,7 +2067,7 @@
   "first_anchor": "v.v.iv.cii",
   "last_anchor": "v.v.iv.cii",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -2049,7 +2076,7 @@
   "first_anchor": "v.v.iv.ciii",
   "last_anchor": "v.v.iv.ciii",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -2058,7 +2085,7 @@
   "first_anchor": "v.v.iv.civ",
   "last_anchor": "v.v.iv.civ",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -2067,7 +2094,7 @@
   "first_anchor": "v.v.iv.cv",
   "last_anchor": "v.v.iv.cv",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -2076,7 +2103,7 @@
   "first_anchor": "v.v.iv.cvi",
   "last_anchor": "v.v.iv.cvi",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -2085,7 +2112,7 @@
   "first_anchor": "v.v.iv.cvii",
   "last_anchor": "v.v.iv.cvii",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -2094,7 +2121,7 @@
   "first_anchor": "v.v.iv.cviii",
   "last_anchor": "v.v.iv.cviii",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -2103,7 +2130,7 @@
   "first_anchor": "v.v.iv.cix",
   "last_anchor": "v.v.iv.cix",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -2112,7 +2139,25 @@
   "first_anchor": "v.v.v.xiv/from-p2b",
   "last_anchor": "v.v.v.xiv/from-p2b",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "72e7e866-633c-5889-9aba-f2725e062c93",
+  "title": "Answer to the Letters of Petilian, the Donatist",
+  "first_anchor": "v.v.v.xxi/from-p4b",
+  "last_anchor": "v.v.v.xxi/from-p4b",
+  "label": "Petilian the Donatist; answered by Augustine",
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "72e7e866-633c-5889-9aba-f2725e062c93",
+  "title": "Answer to the Letters of Petilian, the Donatist",
+  "first_anchor": "v.v.v.xxi/from-p5",
+  "last_anchor": "v.v.v.xxi/from-p5",
+  "label": "Petilian the Donatist; answered by Augustine",
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -2121,7 +2166,7 @@
   "first_anchor": "v.v.v.xxii/from-p1b",
   "last_anchor": "v.v.v.xxii/from-p1b",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -2130,7 +2175,7 @@
   "first_anchor": "v.v.v.xxvii/from-p1b",
   "last_anchor": "v.v.v.xxvii/from-p1b",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -2139,7 +2184,7 @@
   "first_anchor": "v.v.v.xxvii/from-p1d",
   "last_anchor": "v.v.v.xxvii/from-p1d",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -2148,16 +2193,16 @@
   "first_anchor": "v.v.v.xxx/from-p1b",
   "last_anchor": "v.v.v.xxx/from-p1b",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
   "document_id": "72e7e866-633c-5889-9aba-f2725e062c93",
   "title": "Answer to the Letters of Petilian, the Donatist",
-  "first_anchor": "v.v.v.xxxi/from-p1b",
-  "last_anchor": "v.v.v.xxxi/from-p1b",
+  "first_anchor": "v.v.v.xxxi",
+  "last_anchor": "v.v.v.xxxi",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -2166,7 +2211,7 @@
   "first_anchor": "v.v.v.xxxv/from-p3b",
   "last_anchor": "v.v.v.xxxv/from-p3b",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -2175,7 +2220,7 @@
   "first_anchor": "v.v.v.xxxvi/from-p1b",
   "last_anchor": "v.v.v.xxxvi/from-p1b",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -2184,7 +2229,7 @@
   "first_anchor": "v.v.v.xxxvi/from-p1d",
   "last_anchor": "v.v.v.xxxvi/from-p1d",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -2193,7 +2238,7 @@
   "first_anchor": "v.v.v.xliv/from-p1b",
   "last_anchor": "v.v.v.xliv/from-p1b",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -2202,7 +2247,7 @@
   "first_anchor": "v.v.v.l/from-p2b",
   "last_anchor": "v.v.v.l/from-p2b",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -2211,7 +2256,16 @@
   "first_anchor": "v.v.v.li/from-p1b",
   "last_anchor": "v.v.v.li/from-p1b",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "72e7e866-633c-5889-9aba-f2725e062c93",
+  "title": "Answer to the Letters of Petilian, the Donatist",
+  "first_anchor": "v.v.v.li/from-p1d",
+  "last_anchor": "v.v.v.li/from-p1d",
+  "label": "Petilian the Donatist; answered by Augustine",
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -2220,7 +2274,7 @@
   "first_anchor": "v.v.v.lii/from-p1b",
   "last_anchor": "v.v.v.lii/from-p1b",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -2229,7 +2283,7 @@
   "first_anchor": "v.v.v.lii/from-p1d",
   "last_anchor": "v.v.v.lii/from-p1d",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -2238,7 +2292,7 @@
   "first_anchor": "v.v.v.lii/from-p1f",
   "last_anchor": "v.v.v.lii/from-p1f",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -2247,7 +2301,7 @@
   "first_anchor": "v.v.v.lii/from-p1h",
   "last_anchor": "v.v.v.lii/from-p1h",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -2256,16 +2310,7 @@
   "first_anchor": "v.v.v.lii/from-p1j",
   "last_anchor": "v.v.v.lii/from-p1j",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
- },
- {
-  "collection": "church-fathers",
-  "document_id": "72e7e866-633c-5889-9aba-f2725e062c93",
-  "title": "Answer to the Letters of Petilian, the Donatist",
-  "first_anchor": "v.v.v.lii/from-p1l",
-  "last_anchor": "v.v.v.lii/from-p1l",
-  "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -2274,7 +2319,7 @@
   "first_anchor": "v.v.v.liii/from-p1b",
   "last_anchor": "v.v.v.liii/from-p1b",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
@@ -2283,7 +2328,7 @@
   "first_anchor": "v.v.v.liv/from-p1b",
   "last_anchor": "v.v.v.liv/from-p1b",
   "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letter, which Augustine copies section by section in order to answer them; the work answers each in what follows."
+  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
  {
   "collection": "church-fathers",
