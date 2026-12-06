@@ -63,6 +63,9 @@ def test_a_verse_set_out_stays_with_the_commentary_under_it(monkeypatch):
     monkeypatch.setattr(cs, "MAX_CHARS", 60)
     pieces = cs._pieces(["a" * 40, "5 And the light.", "b" * 40], {"5 And the light."})
     assert [text for _, text in pieces] == ["a" * 40, "5 And the light.\n\n" + "b" * 40]
+    # Even where the paragraph under it is too long to join it whole.
+    pieces = cs._pieces(["5 And the light.", "Word. " * 20], {"5 And the light."})
+    assert pieces[0][1].startswith("5 And the light.\n\nWord.")
 
 
 @pytest.mark.skipif(not (TEXTS_DIR / "lof-cyril-john-2.json").exists(),

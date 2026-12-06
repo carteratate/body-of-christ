@@ -47,6 +47,7 @@ SOURCE = "church-fathers"
 AUTHOR = "Cyril of Alexandria"
 MAX_CHARS = 3500
 MAX_SECTION_CHARS = 60_000
+SHORT = 160      # a paragraph this short never ends a passage that more text follows
 
 
 @dataclass(frozen=True)
@@ -282,7 +283,10 @@ def _pieces(paragraphs_: list[str], heads) -> list[tuple[int, str]]:
     current: list[str] = []
     first = 0
     for i, para in enumerate(paragraphs_):
-        if current and len("\n\n".join(current + [para])) > MAX_CHARS:
+        # A piece holding only headings and verses set out waits for the paragraph under
+        # them, and is cut inside it if need be.
+        if current and len("\n\n".join(current + [para])) > MAX_CHARS \
+                and not all(q in heads for q in current):
             held = []
             while len(current) > 1 and current[-1] in heads:
                 held.insert(0, current.pop())
@@ -295,7 +299,12 @@ def _pieces(paragraphs_: list[str], heads) -> list[tuple[int, str]]:
         out.append((first, "\n\n".join(current)))
     pieces: list[tuple[int, str]] = []
     for first, text in out:
-        pieces += [(first, t) for t in split_display_passage(text, MAX_CHARS)]
+        cut = split_display_passage(text, MAX_CHARS)
+        # A cut that leaves headings and verses on their own puts them back on the text
+        # under them.
+        while len(cut) > 1 and all(q in heads for q in cut[0].split("\n\n")):
+            cut[:2] = [cut[0] + "\n\n" + cut[1]]
+        pieces += [(first, t) for t in cut]
     return pieces
 
 
@@ -307,11 +316,12 @@ def build_document(work: Work, texts: list[dict] | None = None) -> Document:
     texts = texts if texts is not None else [read_text(w) for w in work.works]
     did = resolve_document_id(SOURCE, source_key(work), (SOURCE, work.slug))
     passages: list[Passage] = []
-    short_title = "Commentary on John"
     for section in sections(work, texts):
         chapter_key = make_anchor(work.slug, *section.key.split("/"))
-        # A heading, and a verse set out, go with the paragraph under them.
-        pieces = _pieces(section.paragraphs, set(section.heads) | section.lemmas)
+        # A heading, a verse set out (numbered or not: a short paragraph), go with the
+        # paragraph under them.
+        pieces = _pieces(section.paragraphs, set(section.heads) | section.lemmas
+                         | {q for q in section.paragraphs if len(q) < SHORT})
         seen: dict[int, int] = {}
         for k, (first, body) in enumerate(pieces, 1):
             scan = texts[section.volumes[first] - 1]["metadata"]["scan_id"]
@@ -322,7 +332,7 @@ def build_document(work: Work, texts: list[dict] | None = None) -> Document:
             content, _ = prepend([], clean_text(body))
             marks = [mark(a, b, level=section.heads[content[a:b]])
                      for a, b in paragraphs(content) if content[a:b] in section.heads]
-            reference = piece_reference(f"{short_title}, {section.label}", None, None,
+            reference = piece_reference(f"{work.title}, {section.label}", None, None,
                                         k, len(pieces))
             passage = Passage(
                 content=content, reference=reference, anchor=anchor,

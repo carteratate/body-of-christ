@@ -180,7 +180,8 @@ def build_typed(workdir: WorkDir, sources: Path = SOURCES, passage_words: int | 
 def align_ocr(texts: list[str], ocr: str, k: int = 6) -> list[str]:
     """Each passage's stretch of the OCR. The two are aligned on the runs of `k` words that
     occur once in each, kept in order (the longest such chain); a passage's stretch runs
-    from where the chain puts its first word to where it puts its last."""
+    from where the chain puts its first word to where it puts the next passage's first
+    (the last passage's, to where it puts its last word)."""
     from bisect import bisect_left, bisect_right
 
     words = _tokens(ocr)
@@ -230,13 +231,17 @@ def align_ocr(texts: list[str], ocr: str, k: int = 6) -> list[str]:
         ci, cj = chain[x]
         return min(max(cj + (i - ci), 0), len(words))
 
+    # Each passage's stretch runs from where its first word falls to where the next
+    # passage's does, so every OCR word between the two belongs to exactly one passage.
+    los = [to_ocr(start, False) if end > start else None for start, end in bounds]
     out = []
-    for start, end in bounds:
-        if end == start:
+    for k, (start, end) in enumerate(bounds):
+        if los[k] is None:
             out.append("")
             continue
-        lo, hi = to_ocr(start, False), to_ocr(end - 1, True) + 1
-        hi = min(hi, len(words))
+        nxt = next((x for x in los[k + 1:] if x is not None), None)
+        lo = los[k]
+        hi = nxt if nxt is not None else min(to_ocr(end - 1, True) + 1, len(words))
         out.append(ocr[words[lo][1]:words[hi - 1][2]] if hi > lo else "")
     return out
 
@@ -251,10 +256,15 @@ class Disagreement:
     context: str      # the passage's text around it
     page: str | None
     at: int = -1      # where `typed` stands in the passage's text
+    occurrence: int = 1   # the same pair's how-manieth place in the passage
 
     @property
     def key(self) -> str:
-        return f"{self.passage}|{self.typed}|{self.ocr}"
+        return _key(self.passage, self.typed, self.ocr, self.occurrence)
+
+
+def _key(passage: str, typed: str, ocr: str, occurrence: int = 1) -> str:
+    return f"{passage}|{typed}|{ocr}" + (f"|{occurrence}" if occurrence > 1 else "")
 
 
 def _tokens(text: str) -> list[tuple[str, int, int]]:
@@ -311,44 +321,32 @@ def _confusable(typed: str, ocr: str) -> bool:
     return bool(swaps) and all(frozenset((a, b)) in _CONFUSED for a, b in swaps)
 
 
-def _known(word: str, names: frozenset[str]) -> bool:
-    return word.isdigit() or word in english_words() or word in names or _archaic(word)
-
-
-def _archaic(word: str) -> bool:
-    """The older verb forms the word list lacks: "believeth", "glorifieth", "killest",
-    "guidedst", stemmed back to a listed word."""
-    words_ = english_words()
-    for end in ("eth", "est", "edst", "st", "th"):
-        if word.endswith(end) and len(word) > len(end) + 2:
-            stem = word[:-len(end)]
-            if {stem, stem + "e", stem[:-1] if stem[-1:] == stem[-2:-1] else "",
-                    stem[:-1] + "y" if stem.endswith("i") else ""} & words_:
-                return True
-    return False
-
-
 def disagreements(passage: OcrPassage, names: frozenset[str] = frozenset(),
                   counts: Counter | None = None,
-                  attested: frozenset[str] = frozenset()) -> list[Disagreement]:
+                  attested: frozenset[str] = frozenset(),
+                  first: bool = True, last: bool = True) -> list[Disagreement]:
     """Where the passage's text and the scan's OCR of its pages differ in a way the OCR does
     not explain as its own misreading: the OCR reads other real words there, or the text's
-    own word is not a word. The OCR's text beyond the passage at either end is ignored, and
-    so are numbers and short tokens only the OCR has (margin references, note calls).
+    own word is not a word. The OCR's words before the work's first passage and after its
+    last (`first`, `last`) are ignored; between passages `align_ocr` gives each stretch of
+    the OCR to one passage, so words the transcription leaves out at a passage's end are
+    listed. Numbers and short tokens only the OCR has (margin references, note calls) are
+    ignored.
     `counts` are the transcription's word counts, for telling the OCR's confusions from its
     own; `attested`, the words the OCR reads somewhere in the work (names, rare words)."""
-    counts = counts or Counter()
+    counts = Counter(counts or {})
     text = passage.text
     a = _tokens(text)
     b = _tokens(passage.raw_ocr)
     sm = SequenceMatcher(None, [t[0] for t in a], [t[0] for t in b], autojunk=False)
     ops = sm.get_opcodes()
-    # Trim the OCR's surplus at the ends: its neighbours' text on the same pages.
-    while ops and ops[0][0] == "insert":
+    # The OCR before the work's text and after it (front matter, the end of a volume).
+    while first and ops and ops[0][0] == "insert":
         ops.pop(0)
-    while ops and ops[-1][0] == "insert":
+    while last and ops and ops[-1][0] == "insert":
         ops.pop()
     out = []
+    seen: Counter = Counter()
     for tag, i1, i2, j1, j2 in ops:
         if tag == "equal":
             continue
@@ -376,18 +374,41 @@ def disagreements(passage: OcrPassage, names: frozenset[str] = frozenset(),
             if all(w.isdigit() or len(w) == 1 for w in typed):
                 continue
         else:
-            # The two read differently. A word the transcription uses often is no slip of
-            # its own: the OCR misread it ("believeth" read "helieveth", "open" "oven").
-            if all(counts[w] >= COMMON or w in ocr_words for w in typed):
+            # The two read differently. Where the OCR's reading is no word, it misread a word
+            # the transcription has, as words go or as the work spells it elsewhere
+            # ("believeth" read "helieveth").
+            if not ocr_ok and all(_known(w, names) or w in attested or counts[w] >= COMMON
+                                  for w in typed):
                 continue
-            if not ocr_ok and all(_known(w, names) or w in attested for w in typed):
-                continue      # the OCR misread a word the transcription reads as elsewhere
+            # Two real words are a disagreement ("like" against "unlike"), unless the
+            # transcription's word is a common one and the OCR's is one the work hardly uses
+            # ("things" read "tilings", "was" read "teas") or differs from it only in letters
+            # this OCR takes for others ("be" read "he"). A rare word of the transcription's
+            # may be its own slip ("tho" for "the"), so it stays.
+            if ocr_ok and len(typed) == len(ocr_words) and all(
+                    t == o or (counts[t] >= COMMON
+                               and (counts[o] < COMMON or _confusable(t, o)))
+                    for t, o in zip(typed, ocr_words)):
+                continue
+            # Margin matter or a note's mark read into the line beside a word the
+            # transcription has ("we" read "Supra if e", "is" read "if 5").
+            if all(_known(w, names) or counts[w] >= COMMON for w in typed) and any(
+                    w.isdigit() or w in _MARGIN for w in ocr_words) \
+                    and not any(w.isdigit() for w in typed):
+                continue
+            # A common word the OCR broke into pieces with marks ("and" read "a 7 id").
+            joined = "".join(w for w in ocr_words if not w.isdigit())
+            if len(ocr_words) > len(typed) and all(counts[w] >= COMMON for w in typed) \
+                    and SequenceMatcher(None, "".join(typed), joined).ratio() >= 0.75:
+                continue
         start = a[i1][1] if i1 < len(a) else len(text)
         end = a[i2 - 1][2] if i2 > i1 else start
         lo, hi = max(0, start - 60), min(len(text), end + 60)
+        ocr_text = " ".join(passage.raw_ocr[t[1]:t[2]] for t in b[j1:j2])
+        seen[(text[start:end], ocr_text)] += 1
         out.append(Disagreement(
-            passage.id, text[start:end], " ".join(passage.raw_ocr[t[1]:t[2]] for t in b[j1:j2]),
-            text[lo:hi].replace("\n", " "), _page_at(passage, start), start))
+            passage.id, text[start:end], ocr_text, text[lo:hi].replace("\n", " "),
+            _page_at(passage, start), start, seen[(text[start:end], ocr_text)]))
     return out
 
 
@@ -420,15 +441,17 @@ def read_settled(work: str, works_dir: Path | None = None) -> list[dict]:
 
 def unsettled(workdir: WorkDir, works_dir: Path | None = None) -> list[Disagreement]:
     """The disagreements no fix has removed and `<work>.settled.json` does not settle. A
-    settled entry is `{"passage", "typed", "ocr", "why"}`: the page reads as the
-    transcription."""
-    settled = {f"{s['passage']}|{s['typed']}|{s['ocr']}" for s in read_settled(
-        workdir.config.work, works_dir)}
+    settled entry is `{"passage", "typed", "ocr", "why"}`, with `"occurrence": n` for the
+    same pair's nth place in the passage: the page reads as the transcription."""
+    settled = {_key(s["passage"], s["typed"], s["ocr"], s.get("occurrence", 1))
+               for s in read_settled(workdir.config.work, works_dir)}
     names = frozenset(fold(n) for n in workdir.config.names)
     passages = workdir.passages()
     counts = Counter(t[0] for p in passages for t in _tokens(p.text))
     attested = frozenset(t[0] for p in passages for t in _tokens(p.raw_ocr))
-    return [d for p in passages for d in disagreements(p, names, counts, attested)
+    return [d for k, p in enumerate(passages)
+            for d in disagreements(p, names, counts, attested, first=k == 0,
+                                   last=k == len(passages) - 1)
             if d.key not in settled]
 
 

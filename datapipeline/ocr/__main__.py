@@ -54,6 +54,9 @@ def main(argv: list[str] | None = None) -> int:
     workdir = WorkDir(WorkConfig.load(args.work))
 
     if args.command == "clean":
+        if workdir.config.typed:
+            print(f"{args.work} is built from a transcription: run `python3 -m ocr typed`")
+            return 1
         from ocr.furniture import clean_work
         r = clean_work(workdir, force=args.force)
         print(f"{len(workdir.passages())} passages, {len(r.removals)} removals, "

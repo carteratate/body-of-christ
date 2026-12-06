@@ -93,3 +93,42 @@ def test_the_gate_waits_until_every_disagreement_is_settled(tmp_path, monkeypatc
     w, works = _typed_work(tmp_path / "b", settled=[
         {"passage": "0001", "typed": "preation", "ocr": "creation", "why": "p. 7 prints it"}])
     assert unsettled(w, works) == []
+
+
+def test_two_real_words_disagree_unless_the_ocr_misread_a_common_word():
+    counts = {"like": 9, "unlike": 9, "things": 9, "be": 9}
+    text = "The Son is like the Father, and these things be true."
+    ocr = "The Son is unlike the Father, and these tilings he true."
+    found = [(d.typed, d.ocr) for d in disagreements(_passage(text, ocr), counts=counts)]
+    assert found == [("like", "unlike")]
+
+
+def test_words_left_out_at_a_passage_break_are_listed():
+    texts = ["one two three four five six seven eight nine ten",
+             "alpha beta gamma delta epsilon zeta eta theta iota kappa"]
+    ocr = ("one two three four five six seven eight nine ten But he rebuked them "
+           "alpha beta gamma delta epsilon zeta eta theta iota kappa")
+    raws = align_ocr(texts, ocr)
+    first = [(d.typed, d.ocr) for d in disagreements(_passage(texts[0], raws[0]), last=False)]
+    assert first == [("", "But he rebuked them")]
+
+
+def test_a_settlement_covers_one_place_only(tmp_path):
+    works = tmp_path / "works"
+    works.mkdir()
+    config = WorkConfig(work="typed", title="Typed", scan="scan", pages=("7", "7"),
+                        baseline=Baseline("b.html", "^S", "^E"),
+                        typed={"reader": "pearse", "files": [], "volume": 1})
+    w = WorkDir(config, root=tmp_path / "work")
+    w.save_passages([_passage("The preation and the preation.", "The creation and the creation.")])
+    (works / "typed.settled.json").write_text(json.dumps([
+        {"passage": "0001", "typed": "preation", "ocr": "creation", "why": "p. 7"}]))
+    assert [d.occurrence for d in unsettled(w, works)] == [2]
+
+
+def test_a_typed_work_with_no_passages_does_not_pass(tmp_path):
+    config = WorkConfig(work="typed", title="Typed", scan="scan", pages=("7", "7"),
+                        baseline=Baseline("b.html", "^S", "^E"),
+                        typed={"reader": "pearse", "files": [], "volume": 1})
+    result = evaluate(WorkDir(config, root=tmp_path / "work"), baseline=["The world."])
+    assert result.status == "pending" and "no passages" in result.reasons[0]

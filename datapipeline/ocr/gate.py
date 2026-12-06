@@ -176,12 +176,17 @@ def evaluate(workdir: WorkDir, baseline: list[str] | None = None) -> GateResult:
         unsettled_ = unsettled(workdir)
 
     reasons = []
+    if not checkable:
+        reasons.append("no passages: run `python3 -m ocr " +
+                       ("typed" if config.typed else "clean") + "` first")
     if not rate.ok:
         reasons.append(f"unrecognized-word rate {rate.rate:.2%} is above the limit "
                        f"{rate.limit:.2%} (baseline {rate.baseline_rate:.2%} + 1 point)")
     if wording:
         reasons.append("wording changed in " + ", ".join(wording))
-    if reasons:
+    if not checkable:
+        status = "pending"
+    elif reasons:
         status = "fail"
     elif redraw:
         status = "pending"
