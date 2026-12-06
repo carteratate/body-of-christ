@@ -48731,6 +48731,48 @@
   "card_translator": ""
  },
  {
+  "work_id": "medieval/theologians-pg8103-txt",
+  "document_id": "eaff0614-6667-5bf8-86a5-0c188f2781a6",
+  "collection": "medieval",
+  "source_key": "theologians/pg8103.txt",
+  "title": "Moral Philosophy: Ethics, Deontology and Natural Law",
+  "author": "Joseph Rickaby",
+  "frozen_on": "2026-12-06",
+  "status": "active",
+  "supersedes": [],
+  "rule_a": {
+   "applies": false,
+   "communion_start": null,
+   "communion_end": null,
+   "work_date": null,
+   "chronology_source": null,
+   "church_acts": [],
+   "decision": null,
+   "decision_basis": null
+  },
+  "attribution": {
+   "credited_as": null,
+   "certainty": null,
+   "clavis": null,
+   "basis": null,
+   "editorial_judgments": []
+  },
+  "works": [],
+  "genre": "manual",
+  "form": null,
+  "issuer": null,
+  "issuer_label": null,
+  "year": 1892,
+  "date_display": null,
+  "translation": "",
+  "source_credit": "Sourced via Project Gutenberg",
+  "attribution_note": null,
+  "notes": null,
+  "superseded_by": null,
+  "superseded_note": null,
+  "card_translator": ""
+ },
+ {
   "work_id": "medieval/theologians-suso-susolife",
   "document_id": "0a111134-2ea8-5605-b8fd-d5e2aa6e4773",
   "collection": "medieval",
