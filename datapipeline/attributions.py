@@ -499,6 +499,10 @@ _CREED_NOTE = ("The Creed of Nicaea, which this letter quotes in full, is omitte
                "translator left it in Greek.")
 
 PASSAGE_NOTES: dict[tuple[str, str], str] = {
+    # 5.6b: Rickaby's note, removed under rule G, says he paraphrased a sentence of
+    # Campion's Tenth Reason (the comparison of the Elizabethan persecution to the Decian).
+    ("medieval/theologians-pg13133-txt", "u11"):
+        "The translator paraphrases one sentence of this chapter.",
     # 5.6b: Bernard's Letter LXV, to the canons of Lyons, against their new feast of Mary's
     # Conception (Carter, 4 Dec 2026).
     ("medieval/theologians-bernard-letters", "lxviii"):
