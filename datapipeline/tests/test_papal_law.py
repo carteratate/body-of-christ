@@ -140,3 +140,15 @@ def test_a_closing_holding_an_article_is_flagged():
     assert flagged["structure.law_closing:church-law/d"][0].startswith("l/closing: numbered")
     long = content.law_closings("church-law", [doc("I decree. " + "x" * 1600)])
     assert long["structure.law_closing:church-law/d"] == ["l/closing: 1610 characters"]
+    # Roman-numbered articles and lettered items (Causas Matrimoniales' "XIII. …"), and a
+    # closing whose anchor has a number added.
+    for article in ("XIII. The judge of second instance …", "(a) the tribunal …", "XII",
+                    "Art. V - Secular Institutes …"):
+        assert content.law_closings("church-law", [doc(f"I decree.\n\n{article}")]), article
+
+    def numbered(anchor):
+        d = doc("I decree.\n\n§ 2. More law.")
+        d.passages[1].anchor = anchor
+        return content.law_closings("church-law", [d])
+    assert numbered("l/closing-2") and numbered("l/norms-of-application-closing-2")
+    assert not numbered("l/enclosing-note")

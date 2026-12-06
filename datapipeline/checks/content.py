@@ -535,8 +535,14 @@ UNIQUE_REFERENCE_PENDING = ("catechism",)
 
 # A law's closing holding an article: a numbered paragraph, or this much text.
 LAW_CLOSING_MAX = 1500
-_NUMBERED_PARAGRAPH = re.compile(r"^(?:§\s*\d|\d{1,3}\s*[.)°]\s|[a-z]\)\s|(?:Art\.?|Article|Can\.)\s*"
-                                 r"(?:\d|[IVXL]+\b))")
+# The numbering the parser reads as an article or an item: "§ 2.", "3.", "3)", "a)", "(a)",
+# "XIII.", "I .", "XII" alone, "Art. 12", "Art. V -", "Can. 838" (papal_common's forms).
+_NUMBERED_PARAGRAPH = re.compile(
+    r"^(?:§\s*\d|\d{1,3}\s*[.)°]\s|[a-z]\)\s|\([a-z0-9]{1,4}\)\s|[IVXL]{1,7}\s?\.(?:\s|$)|[IVXL]{1,7}$"
+    r"|(?:Art\.?|Article|Can\.)\s*(?:\d|[IVXL]+\b))")
+# A closing's anchor, with the number a repeated one is given ("…/closing-2",
+# "…/norms-of-application-closing-2").
+_CLOSING_ANCHOR = re.compile(r"(?:^|-)closing(?:-\d+)?$")
 
 
 def law_closings(collection: str, documents: list[Document]) -> Failures:
@@ -545,8 +551,7 @@ def law_closings(collection: str, documents: list[Document]) -> Failures:
         closings: dict[str, list[str]] = defaultdict(list)
         for p in d.passages:
             unit = unit_anchor(p.anchor)
-            if unit.rsplit("/", 1)[-1].split("-")[-1] == "closing" \
-                    or unit.rsplit("/", 1)[-1].startswith("closing"):
+            if _CLOSING_ANCHOR.search(unit.rsplit("/", 1)[-1]):
                 closings[unit].append(p.content)
         found = []
         for unit, pieces in closings.items():

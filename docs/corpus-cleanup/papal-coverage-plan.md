@@ -734,7 +734,14 @@ row a papal document's:
   or more than 1,500 characters, so a real last article cannot vanish into it. Two cases the
   rule reads as closing text: *Apostolica Sollicitudo*'s last sentence of Art. XII ("Both the
   General Secretary and the Special Secretaries …"), printed as a plain paragraph like the
-  formula after it, and the *Mitis* letters' transitional provision after their canons; a
+  formula after it, and the *Mitis* letters' transitional provision after their canons. Known
+  limits for laws added later, none printed by these 44, each an xfail test in
+  `tests/test_papal_common.py` (`test_limit_*`; Carter, 6 Dec 2026): a title-only article whose
+  title ends in a citation ("Art. 3 — Applications (can. 45)"); a bulleted list after an
+  article's colon, past its first item; an amended canon printed "Can. 838:" after the last
+  article, and a closing clause opening "Article 3 of this letter …"; several double line
+  breaks in one paragraph; a list after a colon running into a printed Conclusion; and a
+  second instrument's prose after the first's signature. A
   law enacting one canon is read for it (*Magnum Principium*'s Can. 838); a heading continued on
   a line "AND THEIR EQUIVALENTS" is one heading (*Vos Estis Lux Mundi*, 2019); a second series of
   articles is named for its instrument (*Veritatis Gaudium*'s "Norms of Application, Art. 1"); a
