@@ -2238,6 +2238,11 @@
    "body_chars": 410717,
    "covered_chars": 410717,
    "pct": 100.0
+  },
+  "medieval/../theologians/tauler-inner_way.xml": {
+   "body_chars": 224336,
+   "covered_chars": 224336,
+   "pct": 100.0
   }
  },
  "documents": {
@@ -5627,6 +5632,13 @@
    "source_file": "../theologians/catherine_g-life.xml",
    "body_chars": 410717,
    "covered_chars": 410717,
+   "pct": 100.0
+  },
+  "269594b9-b927-5d51-ae74-2d7e27f835c0": {
+   "collection": "medieval",
+   "source_file": "../theologians/tauler-inner_way.xml",
+   "body_chars": 224336,
+   "covered_chars": 224336,
    "pct": 100.0
   }
  }

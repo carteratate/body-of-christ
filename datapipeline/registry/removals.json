@@ -83947,6 +83947,25 @@
   "added_on": "2026-11-28"
  },
  {
+  "id": "rm-10644",
+  "scope": "class",
+  "collection": "medieval",
+  "document_id": "269594b9-b927-5d51-ae74-2d7e27f835c0",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Hutton's notes (ThML <note>) in the sermons built, called in the passages; only their count is kept, as editor_note_count, and their Scripture references as footnotes.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 13
+  },
+  "judgment": null,
+  "added_by": "5.6b",
+  "added_on": "2026-12-04"
+ },
+ {
   "id": "rm-10629",
   "scope": "class",
   "collection": "medieval",

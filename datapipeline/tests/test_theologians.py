@@ -80,6 +80,7 @@ def test_the_documents_under_the_collection_key():
                             "The Everlasting Man",
                             "The Glories of Mary",
                             "The Idea of a University",
+                            "The Inner Way",
                             "The Interior Castle",
                             "The Life of Blessed Henry Suso by Himself",
                             "The Life of St. Teresa of Jesus",
@@ -97,7 +98,8 @@ def test_the_documents_under_the_collection_key():
                             "Anonymous", "Walter Hilton", "Blaise Pascal", "G. K. Chesterton",
                             "Thomas Aquinas (compiler)", "Jean-Pierre de Caussade",
                             "Catherine of Siena", "Bernard of Clairvaux", "Anselm",
-                            "Henry Suso", "Catherine of Genoa")
+                            "Henry Suso", "Catherine of Genoa",
+                            "John Tauler")
         # The source key is the file's path under sources/.
         assert "../" + d.metadata["source_key"] == d.metadata["source_file"]
     assert (_castle().year, _life().year) == (1577, 1565)
@@ -1671,3 +1673,33 @@ def test_genoa_is_three_works_credited_as_scholarship_holds():
     # The file's "CHAPTER XLL", between XL and XLII, reads XLI in label and text.
     assert any(label.startswith("Life · Chapter XLI. In what manner") for label in labels)
     assert "CHAPTER XLL" not in _text(doc)
+# --------------------------------------------------------------------------- Tauler
+
+def _tauler():
+    return _built()["The Inner Way"]
+
+
+def test_tauler_is_only_the_1498_sermons_and_the_instructions():
+    doc = _tauler()
+    assert (doc.author, doc.year, doc.translation) == (
+        "John Tauler", 1361, "Arthur Wollaston Hutton (1901)")
+    labels = _labels(doc)
+    numbers = [label.split(".")[0] for label in labels]
+    # Carter, 4 Dec 2026: the sermons of the Leipzig edition of 1498 only.
+    assert numbers == ["Sermon " + n for n in (
+        "II", "III", "X", "XI", "XIV", "XVI", "XVII", "XVIII", "XIX", "XX", "XXI", "XXII",
+        "XXIII", "XXIV", "XXV", "XXXV", "XXXVI")] + ["Instruction I", "Instruction II",
+                                                     "Instruction III"]
+    assert labels[0] == "Sermon II. On St Barbara’s Day, or That of Any Other Holy Virgin"
+    first = doc.passages[0]
+    assert [(t, lvl, title) for t, lvl, title in _heads(first)][:2] == [
+        ("SERMON II", 1, False),
+        ("ON ST BARBARA’S DAY, OR THAT OF ANY OTHER HOLY VIRGIN", 1, True)]
+    text = _text(doc)
+    # Each sermon's Latin text goes (rule E); its English follows. The printer's line too.
+    assert "Dilectus meus loquitur" not in text and "My beloved speaketh to me" in text
+    assert "TURNBULL AND SPEARS" not in text
+    assert sum(p.metadata.get("editor_note_count", 0) for p in doc.passages) == 13
+    notes = [f["text"] for p in doc.passages for f in p.metadata.get("footnotes") or []]
+    assert len(notes) == 11 and "Matt. xi. 11." in notes      # printed "Matt. xi. II."
+    assert "Gal. vi. 14." in notes and "Eph. vi. 14." not in notes   # printed "Eph."
