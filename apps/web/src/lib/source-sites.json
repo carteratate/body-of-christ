@@ -1063,8 +1063,18 @@
      "collection": "medieval"
     },
     {
+     "document_id": "e781bd12-6c7a-534e-a786-63dded3af173",
+     "title": "The Adornment of the Spiritual Marriage, The Sparkling Stone, The Book of Supreme Truth",
+     "collection": "medieval"
+    },
+    {
      "document_id": "725a33d3-8e0c-5d4b-81e4-7c2dc5aefdf6",
      "title": "The Autobiography of St. Ignatius",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "03cb2d4b-b43c-5837-b0de-5bc91cfd6a7f",
+     "title": "The Cell of Self-Knowledge",
      "collection": "medieval"
     },
     {
@@ -1080,6 +1090,21 @@
     {
      "document_id": "c4fc1ed4-6b5f-58c0-9f28-65666c45084e",
      "title": "The Everlasting Man",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "9490505e-f6e5-51b8-8062-cb1e146f326a",
+     "title": "The Fire of Love and The Mending of Life",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "ade0e50a-7039-52ba-a24f-d3a6f57f74c5",
+     "title": "The Grounds of Faith",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "269594b9-b927-5d51-ae74-2d7e27f835c0",
+     "title": "The Inner Way",
      "collection": "medieval"
     },
     {
@@ -1170,6 +1195,11 @@
      "collection": "medieval"
     },
     {
+     "document_id": "ddbc7996-a591-52de-b7b1-32db5561afc7",
+     "title": "Lourdes",
+     "collection": "medieval"
+    },
+    {
      "document_id": "cd9dd037-2b65-59a1-b4a8-50eca97acd55",
      "title": "Maxims and Counsels of St. Francis de Sales",
      "collection": "medieval"
@@ -1177,6 +1207,11 @@
     {
      "document_id": "eaff0614-6667-5bf8-86a5-0c188f2781a6",
      "title": "Moral Philosophy: Ethics, Deontology and Natural Law",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "dbae1e36-3351-5963-abc4-1e448eafb63f",
+     "title": "Paradoxes of Catholicism",
      "collection": "medieval"
     },
     {
@@ -1197,6 +1232,11 @@
     {
      "document_id": "3ac889d8-ad8a-5483-af4b-4260c5af6e52",
      "title": "The Faith of Our Fathers",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "4d943ba9-5798-578f-9b01-76c7831c3997",
+     "title": "The Flowing Light of the Godhead (selections)",
      "collection": "medieval"
     },
     {
@@ -3225,13 +3265,28 @@
      "collection": "medieval"
     },
     {
+     "document_id": "15daac31-bdd7-5334-969d-7149056fb298",
+     "title": "The Book of the Foundations",
+     "collection": "medieval"
+    },
+    {
      "document_id": "95042201-7136-5695-ad1a-37280881f406",
      "title": "The Dark Night of the Soul",
      "collection": "medieval"
     },
     {
+     "document_id": "014876e8-9a92-514d-bdc4-2ee4a2a009f3",
+     "title": "The Letters of Saint Teresa",
+     "collection": "medieval"
+    },
+    {
      "document_id": "f0cced6d-3ece-5bc8-8fcd-6a4a5993fe38",
      "title": "The Living Flame of Love",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "8db69602-113f-5552-a9f3-30d115592fea",
+     "title": "The Way of Perfection",
      "collection": "medieval"
     },
     {
