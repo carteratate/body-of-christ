@@ -47473,6 +47473,48 @@
   "card_translator": "Translated by Samuel J. Eales (1904)"
  },
  {
+  "work_id": "medieval/theologians-bookfoundations00teregoog-book-of-the-foundations",
+  "document_id": "15daac31-bdd7-5334-969d-7149056fb298",
+  "collection": "medieval",
+  "source_key": "theologians/bookfoundations00teregoog/book-of-the-foundations",
+  "title": "The Book of the Foundations",
+  "author": "Teresa of Avila",
+  "frozen_on": "2026-12-04",
+  "status": "active",
+  "supersedes": [],
+  "rule_a": {
+   "applies": false,
+   "communion_start": null,
+   "communion_end": null,
+   "work_date": null,
+   "chronology_source": null,
+   "church_acts": [],
+   "decision": null,
+   "decision_basis": null
+  },
+  "attribution": {
+   "credited_as": null,
+   "certainty": null,
+   "clavis": null,
+   "basis": null,
+   "editorial_judgments": []
+  },
+  "works": [],
+  "genre": "other",
+  "form": null,
+  "issuer": null,
+  "issuer_label": null,
+  "year": 1573,
+  "date_display": null,
+  "translation": "",
+  "source_credit": "Translated by David Lewis (1871)",
+  "attribution_note": null,
+  "notes": null,
+  "superseded_by": null,
+  "superseded_note": null,
+  "card_translator": "Translated by David Lewis (1871)"
+ },
+ {
   "work_id": "medieval/theologians-catherine-g-life",
   "document_id": "7358e7bf-9c55-5f34-8eca-73fa7b65c095",
   "collection": "medieval",
