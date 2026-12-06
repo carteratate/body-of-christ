@@ -83,6 +83,7 @@ def test_the_documents_under_the_collection_key():
                             "The Dream of Gerontius",
                             "The Everlasting Man",
                             "The Fire of Love and The Mending of Life",
+                            "The Flowing Light of the Godhead (selections)",
                             "The Glories of Mary",
                             "The Idea of a University",
                             "The Inner Way",
@@ -105,7 +106,7 @@ def test_the_documents_under_the_collection_key():
                             "Catherine of Siena", "Bernard of Clairvaux", "Anselm",
                             "Henry Suso", "Catherine of Genoa",
                             "John Tauler", "John of Ruusbroec",
-                            "Richard Rolle")
+                            "Richard Rolle", "Mechthild of Magdeburg")
         # The source key is the file's path under sources/.
         assert "../" + d.metadata["source_key"] == d.metadata["source_file"]
     assert (_castle().year, _life().year) == (1577, 1565)
@@ -1618,6 +1619,8 @@ def test_turks_are_the_notice_nine_lectures_and_two_notes():
     assert sum(p.metadata.get("editor_note_count", 0) for p in doc.passages) == 92
     notes = [f["text"] for p in doc.passages for f in p.metadata.get("footnotes") or []]
     assert notes == ["Isai. xli. 25: Jer. i. 14; vi. 1, 22; Joel ii. 20."]
+
+
 # --------------------------------------------------------------------------- Gerontius
 
 def _gerontius():
@@ -1805,3 +1808,31 @@ def test_cell_is_six_treatises_credited_by_author():
     text = _text(doc)
     assert "Margery" not in text                        # the third treatise is left out
     assert sum(p.metadata.get("editor_note_count", 0) for p in doc.passages) == 276
+
+
+# --------------------------------------------------------------------------- Mechthild
+
+def _mechthild():
+    return _built()["The Flowing Light of the Godhead (selections)"]
+
+
+def test_mechthild_is_only_bevans_selections_from_her_book():
+    doc = _mechthild()
+    assert (doc.author, doc.year, doc.translation) == (
+        "Mechthild of Magdeburg", 1282, "Frances Bevan (1896)")
+    labels = _labels(doc)
+    assert labels[0] == "How God is to be Praised for Eight Things"
+    assert labels[-1] == "The Last Poem"
+    assert "How the Soul receiveth God, and how God receiveth the Soul" in labels  # centred
+    # A title wrapped onto a centred second line is one title, not two lines of verse.
+    assert ("How the Bride casts away the Solace of Created Things, and seeks only the "
+            "Comfort of God") in labels
+    assert len(labels) == 39
+    text = _text(doc)
+    # Her verse keeps its lines; Bevan's own chapters, which quote her, are not here.
+    assert "O Dew, abundant from the depths of Heaven;\nO sweet white Flower" in text
+    for gone in ("The Cloister of Hellfde", "Gertrude von Hackeborn was not one",
+                 "The seven books which compose", "Matilda was fifty-three years old",
+                 "The parable proceeds to relate", "How did Matilda die",
+                 "But of the heavenly Paradise Matilda only says", "THE END."):
+        assert gone not in text, gone

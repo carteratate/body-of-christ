@@ -12,7 +12,7 @@ import rights_inventory as R
 ENTRIES = R.load()
 # md5 of the sorted document IDs of a master build, joined with commas: the 421 live
 # documents as of 0.2. A PR that changes the published document set updates it on purpose.
-LIVE_DOCUMENT_IDS_MD5 = "e284a215715c785a47e2fe4453887713"   # 720: 5.6b adds Rolle's Fire of Love and Mending of Life and The Cell of Self-Knowledge to master's 718
+LIVE_DOCUMENT_IDS_MD5 = "33f71bac68f25e897764ade67a32258f"   # 721: 5.6b adds Mechthild's Flowing Light of the Godhead (Bevan's selections) to master's 720
 
 
 def test_every_entry_has_required_fields_and_known_status():

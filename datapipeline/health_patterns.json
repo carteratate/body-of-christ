@@ -262,7 +262,8 @@
    "269594b9-b927-5d51-ae74-2d7e27f835c0",
    "e781bd12-6c7a-534e-a786-63dded3af173",
    "9490505e-f6e5-51b8-8062-cb1e146f326a",
-   "03cb2d4b-b43c-5837-b0de-5bc91cfd6a7f"
+   "03cb2d4b-b43c-5837-b0de-5bc91cfd6a7f",
+   "4d943ba9-5798-578f-9b01-76c7831c3997"
   ],
   "authors": {
    "councils": [
@@ -684,6 +685,52 @@
     {
      "text": "Finis. DEO GRATIAS",
      "reason": "the explicit closing the treatise (the scribe's or printer's), not a heading"
+    }
+   ],
+   "4d943ba9-5798-578f-9b01-76c7831c3997": [
+    {
+     "text": "Then spake the spirit to the soul--",
+     "reason": "a sentence leading into the speech that follows, not a heading"
+    },
+    {
+     "text": "Then spake the soul in joyful fear--",
+     "reason": "a sentence leading into the speech that follows, not a heading"
+    },
+    {
+     "text": "The Herald said--",
+     "reason": "a sentence leading into the speech that follows, not a heading"
+    },
+    {
+     "text": "But the soul made answer--",
+     "reason": "a sentence leading into the speech that follows, not a heading"
+    },
+    {
+     "text": "Thus spake the soul to her desire--",
+     "reason": "a sentence leading into the speech that follows, not a heading"
+    },
+    {
+     "text": "Then spake the Host--",
+     "reason": "a sentence leading into the speech that follows, not a heading"
+    },
+    {
+     "text": "Then sped the messenger swiftly home, and said--",
+     "reason": "a sentence leading into the speech that follows, not a heading"
+    },
+    {
+     "text": "And they ask--",
+     "reason": "a sentence leading into the speech that follows, not a heading"
+    },
+    {
+     "text": "The soul said--",
+     "reason": "a sentence leading into the speech that follows, not a heading"
+    },
+    {
+     "text": "Then doth God praise the soul, and the words of His praise sound sweetly, thus--",
+     "reason": "a sentence leading into the speech that follows, not a heading"
+    },
+    {
+     "text": "The soul saith--",
+     "reason": "a sentence leading into the speech that follows, not a heading"
     }
    ]
   }

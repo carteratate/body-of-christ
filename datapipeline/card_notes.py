@@ -301,6 +301,12 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
                  "author of The Cloud of Unknowing."),
         overview("The extracts from Margery Kempe printed with them in 1521 are not "
                  "included.", "incomplete"),),
+    # 5.6b's Mechthild selections (`ingest.theologians.MECHTHILD_NOTE`).
+    "Selected passages, in this translation's order, some shortened without a mark; their "
+    "titles are the original's. The book holds only these extracts, not the whole work.": (
+        overview("Selected passages, in this translation's order, some shortened without a "
+                 "mark; their titles are the original's."),
+        overview("The book holds only these extracts, not the whole work.", "incomplete"),),
     # 5.6b's Abandonment (`ingest.theologians.ABANDONMENT_NOTE`).
     "In Henri Ramière's revised edition, which arranged the treatise into books and "
     "chapters and gave them their titles.": (

@@ -48600,6 +48600,48 @@
   "card_translator": ""
  },
  {
+  "work_id": "medieval/theologians-pg35811-txt",
+  "document_id": "4d943ba9-5798-578f-9b01-76c7831c3997",
+  "collection": "medieval",
+  "source_key": "theologians/pg35811.txt",
+  "title": "The Flowing Light of the Godhead (selections)",
+  "author": "Mechthild of Magdeburg",
+  "frozen_on": "2026-12-05",
+  "status": "active",
+  "supersedes": [],
+  "rule_a": {
+   "applies": false,
+   "communion_start": null,
+   "communion_end": null,
+   "work_date": null,
+   "chronology_source": null,
+   "church_acts": [],
+   "decision": null,
+   "decision_basis": null
+  },
+  "attribution": {
+   "credited_as": null,
+   "certainty": null,
+   "clavis": null,
+   "basis": null,
+   "editorial_judgments": []
+  },
+  "works": [],
+  "genre": "other",
+  "form": null,
+  "issuer": null,
+  "issuer_label": null,
+  "year": 1282,
+  "date_display": null,
+  "translation": "Frances Bevan (1896)",
+  "source_credit": "Sourced via Project Gutenberg",
+  "attribution_note": null,
+  "notes": "Selected passages, in this translation's order, some shortened without a mark; their titles are the original's. The book holds only these extracts, not the whole work.",
+  "superseded_by": null,
+  "superseded_note": null,
+  "card_translator": "Translated by Frances Bevan (1896)"
+ },
+ {
   "work_id": "medieval/theologians-pg48927-txt",
   "document_id": "840e4eb1-2f80-57f1-ad88-c95870dbfbc7",
   "collection": "medieval",
