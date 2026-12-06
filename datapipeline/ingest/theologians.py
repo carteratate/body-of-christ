@@ -1498,8 +1498,8 @@ def _turks_chapters(root):
     return _text_chapters(_cut(paras, classify, "pg21859.txt", loose=False))
 
 
-# Ten Reasons (Rationes Decem, 1581), in Joseph Rickaby's translation (Manresa Press,
-# 1914; his preface dated May 1910): Campion's preface, his ten Reasons and his
+# Ten Reasons (Rationes Decem, 1581), in Joseph Rickaby's translation (his preface dated
+# May 1910; the file names no publisher or year): Campion's preface, his ten Reasons and his
 # conclusion. Left out (`TEXT_APPARATUS`): the title page, J. H. Pollen's introduction,
 # the Latin text (rule E), Rickaby's preface, and "THE END."; Rickaby's notes (rule G),
 # printed after the translation; the notes before it, Pollen's and the Latin text's, are

@@ -87,7 +87,8 @@ class NoteStyle:
     paragraph, each with the label as group 1 (`note` has the text as group 2). With
     `heading`, the notes stand under that heading: once after the text (ended by `end`,
     the rest of the book left out) or, with `repeated`, after each chapter, each block
-    ended by a heading in capitals. With `inline`, any paragraph `note` matches is one."""
+    ended by a heading in capitals. With `inline`, any paragraph `note` matches is one.
+    With `begin`, notes are read, and their callers matched, only from that paragraph on."""
     caller: re.Pattern = CALLER
     note: re.Pattern = NOTE
     heading: str | None = None
