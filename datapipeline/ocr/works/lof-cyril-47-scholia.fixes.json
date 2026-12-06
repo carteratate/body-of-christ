@@ -1,0 +1,62 @@
+[
+ {
+  "passage": "0002",
+  "find": "I will be, with",
+  "replace": "I will be with",
+  "why": "p. 187 prints 'I will be with'; the transcription had 'I will be, with'"
+ },
+ {
+  "passage": "0006",
+  "find": "and Ho was",
+  "replace": "and He was",
+  "why": "p. 190 prints 'He'; the transcription had 'Ho' (OCR 'He')"
+ },
+ {
+  "passage": "0008",
+  "find": "hulls,",
+  "replace": "bulls,",
+  "why": "p. 191 prints 'bulls'; the transcription had 'hulls' (OCR 'bulls')"
+ },
+ {
+  "passage": "0010",
+  "find": "naught",
+  "replace": "nought",
+  "why": "p. 193 prints 'nought'; the transcription had 'naught' (OCR 'nought')"
+ },
+ {
+  "passage": "0010",
+  "find": "Foras",
+  "replace": "For as",
+  "why": "p. 193 prints 'For as'; the transcription had 'Foras' (OCR 'For as')"
+ },
+ {
+  "passage": "0015",
+  "find": "denied",
+  "replace": "defiled",
+  "why": "p. 197 prints 'defiled'; the transcription had 'denied' (OCR 'defiled')"
+ },
+ {
+  "passage": "0016",
+  "find": "co-abasementunto",
+  "replace": "co-abasement unto",
+  "why": "p. 198 prints 'abasement unto'; the transcription had 'abasementunto' (OCR 'abasement unto')"
+ },
+ {
+  "passage": "0016",
+  "find": "was lost; by",
+  "replace": "was lost, by",
+  "why": "p. 198 prints 'was lost, by'; the transcription had 'was lost; by'"
+ },
+ {
+  "passage": "0026",
+  "find": "that we might he made",
+  "replace": "that WE might be made",
+  "why": "p. 206 prints 'that WE might be made'; the transcription had 'that we might he made'"
+ },
+ {
+  "passage": "0027",
+  "find": "accordingto",
+  "replace": "according to",
+  "why": "p. 206 prints 'according to'; the transcription had 'accordingto' (OCR 'according to')"
+ }
+]

@@ -1,0 +1,512 @@
+[
+ {
+  "passage": "0005",
+  "find": "bring eth forth evil things,",
+  "replace": "bringeth forth evil things,",
+  "why": "p. 3 prints 'bringeth forth evil things'; the transcription had 'bring eth forth evil things'"
+ },
+ {
+  "passage": "0010",
+  "find": "our forefather, Adam:",
+  "replace": "our forefather Adam:",
+  "why": "p. 8 prints 'our forefather Adam:'; the transcription had 'our forefather, Adam:'"
+ },
+ {
+  "passage": "0011",
+  "find": "mail's",
+  "replace": "man's",
+  "why": "p. 9 prints \"man's\"; the transcription had \"mail's\" (OCR \"man's\")"
+ },
+ {
+  "passage": "0011",
+  "find": "it is written. As",
+  "replace": "it is written, As",
+  "why": "p. 9 prints 'it is written, As'; the transcription had 'it is written. As'"
+ },
+ {
+  "passage": "0018",
+  "find": "nowhere taught.\"",
+  "replace": "no where taught.\"",
+  "why": "p. 14 prints 'no where taught'; the transcription had 'nowhere taught' (OCR 'no where')"
+ },
+ {
+  "passage": "0019",
+  "find": "movementwhich",
+  "replace": "movement which",
+  "why": "p. 15 prints 'movement which'; the transcription had 'movementwhich' (OCR \"movement T'CtfO'vOCt which\")"
+ },
+ {
+  "passage": "0019",
+  "find": "andcircumscript,",
+  "replace": "and circumscript,",
+  "why": "p. 15 prints 'and circumscript'; the transcription had 'andcircumscript' (OCR 'and circumscripta')"
+ },
+ {
+  "passage": "0019",
+  "find": "I his",
+  "replace": "his",
+  "why": "p. 15 prints 'his'; the transcription had 'I his' (OCR 'Ids')"
+ },
+ {
+  "passage": "0021",
+  "find": "unionof",
+  "replace": "union of",
+  "why": "p. 17 prints 'union of'; the transcription had 'unionof' (OCR 'union of')"
+ },
+ {
+  "passage": "0021",
+  "find": "who wore",
+  "replace": "who were",
+  "why": "p. 17 prints 'who were'; the transcription had 'who wore' (OCR 'v ho were')"
+ },
+ {
+  "passage": "0021",
+  "find": "mixedin",
+  "replace": "mixed in",
+  "why": "p. 17 prints 'mixed in'; the transcription had 'mixedin' (OCR 'mixed in')"
+ },
+ {
+  "passage": "0022",
+  "find": "partEverlasting",
+  "replace": "part Everlasting",
+  "why": "p. 17 prints 'part Everlasting'; the transcription had 'partEverlasting' (OCR 'part Everlasting')"
+ },
+ {
+  "passage": "0033",
+  "find": "instructionconcerning",
+  "replace": "instruction concerning",
+  "why": "p. 29 prints 'instruction concerning'; the transcription had 'instructionconcerning' (OCR 'instruction H fra concerning')"
+ },
+ {
+  "passage": "0033",
+  "find": "through the holy-Virgin.",
+  "replace": "through the holy Virgin.",
+  "why": "p. 29 prints 'through the holy Virgin'; the transcription had 'through the holy-Virgin'"
+ },
+ {
+  "passage": "0034",
+  "find": "che",
+  "replace": "the",
+  "why": "p. 30 prints 'the'; the transcription had 'che' (OCR 'the')"
+ },
+ {
+  "passage": "0038",
+  "find": "Bis",
+  "replace": "His",
+  "why": "p. 34 prints 'His'; the transcription had 'Bis' (OCR 'His')"
+ },
+ {
+  "passage": "0041",
+  "find": "hot",
+  "replace": "not",
+  "why": "p. 36 prints 'not'; the transcription had 'hot' (OCR 'not')"
+ },
+ {
+  "passage": "0045",
+  "find": "saidbefits",
+  "replace": "said befits",
+  "why": "p. 41 prints 'said befits'; the transcription had 'saidbefits' (OCR 'said befits')"
+ },
+ {
+  "passage": "0049",
+  "find": "persona",
+  "replace": "persons",
+  "why": "p. 46 prints 'persons'; the transcription had 'persona' (OCR 'persons')"
+ },
+ {
+  "passage": "0049",
+  "find": "the Lord, and then, severing",
+  "replace": "the Lord, aud then, severing",
+  "why": "p. 46 prints 'the Lord, aud then, severing'; the transcription had 'the Lord, and then, severing'"
+ },
+ {
+  "passage": "0049",
+  "find": "mysticunion?",
+  "replace": "mystic union?",
+  "why": "p. 46 prints 'mystic union'; the transcription had 'mysticunion' (OCR 'mystic union')"
+ },
+ {
+  "passage": "0050",
+  "find": "unmistakably",
+  "replace": "unmistakeably",
+  "why": "p. 48 prints 'unmistakeably'; the transcription had 'unmistakably' (OCR 'unmistakeably')"
+ },
+ {
+  "passage": "0052",
+  "find": "wo",
+  "replace": "we",
+  "why": "p. 49 prints 'we'; the transcription had 'wo' (OCR 'Ave')"
+ },
+ {
+  "passage": "0054",
+  "find": "woman, if",
+  "replace": "woman,",
+  "why": "p. 51 prints 'woman,'; the transcription had 'woman, if' (OCR 'wo man')"
+ },
+ {
+  "passage": "0057",
+  "find": "oven",
+  "replace": "even",
+  "why": "p. 53 prints 'even'; the transcription had 'oven' (OCR 'even')"
+ },
+ {
+  "passage": "0059",
+  "find": "speechand",
+  "replace": "speech and",
+  "why": "p. 55 prints 'speech and'; the transcription had 'speechand' (OCR 'speech and')"
+ },
+ {
+  "passage": "0065",
+  "find": "and hereby",
+  "replace": "aud hereby",
+  "why": "p. 61 prints 'aud hereby'; the transcription had 'and hereby'"
+ },
+ {
+  "passage": "0067",
+  "find": "requiringtheir",
+  "replace": "requiring their",
+  "why": "p. 62 prints 'requiring their'; the transcription had 'requiringtheir' (OCR 'requiring their')"
+ },
+ {
+  "passage": "0070",
+  "find": "sonsand",
+  "replace": "sons and",
+  "why": "p. 65 prints 'sons and'; the transcription had 'sonsand'"
+ },
+ {
+  "passage": "0071",
+  "find": "togetherinto",
+  "replace": "together into",
+  "why": "p. 66 prints 'together into'; the transcription had 'togetherinto' (OCR 'together into')"
+ },
+ {
+  "passage": "0071",
+  "find": "andof",
+  "replace": "and of",
+  "why": "p. 66 prints 'and of'; the transcription had 'andof' (OCR 'and of')"
+ },
+ {
+  "passage": "0072",
+  "find": "synonymousone",
+  "replace": "synonymous one",
+  "why": "p. 67 prints 'synonymous one'; the transcription had 'synonymousone' (OCR 'synonymous one')"
+ },
+ {
+  "passage": "0073",
+  "find": "dost them mock",
+  "replace": "dost thou mock",
+  "why": "p. 68 prints 'thou'; the transcription had 'them' (OCR 'thou')"
+ },
+ {
+  "passage": "0083",
+  "find": "concurrenceof",
+  "replace": "concurrence of",
+  "why": "p. 75 prints 'concurrence of'; the transcription had 'concurrenceof' (OCR 'concurrence of')"
+ },
+ {
+  "passage": "0083",
+  "find": "Scripturs",
+  "replace": "Scripture",
+  "why": "p. 76 prints 'Scripture'; the transcription had 'Scripturs' (OCR 'Scripture')"
+ },
+ {
+  "passage": "0085",
+  "find": "aman-worshipper.",
+  "replace": "a man-worshipper.",
+  "why": "p. 79 prints 'a man'; the transcription had 'aman' (OCR 'a man')"
+ },
+ {
+  "passage": "0088",
+  "find": "palling",
+  "replace": "calling",
+  "why": "p. 81 prints 'calling'; the transcription had 'palling' (OCR 'calling')"
+ },
+ {
+  "passage": "0090",
+  "find": "and\\ will",
+  "replace": "and I will",
+  "why": "p. 83 prints 'and I will'; the transcription had 'and\\\\ will'"
+ },
+ {
+  "passage": "0093",
+  "find": "bareGodhead",
+  "replace": "bare Godhead",
+  "why": "p. 86 prints 'bare Godhead'; the transcription had 'bareGodhead' (OCR 'bare Godhead')"
+ },
+ {
+  "passage": "0094",
+  "find": "Tightness",
+  "replace": "rightness",
+  "why": "p. 86 prints 'rightness'; the transcription had 'Tightness' (OCR 'rightness')"
+ },
+ {
+  "passage": "0096",
+  "find": "acquisitionof a man, and",
+  "replace": "acquisition of a man, and",
+  "why": "p. 90 prints 'acquisition of a man, and'; the transcription had 'acquisitionof a man, and' (OCR 'acquisition KT 9 ns Qf jj g jj g nd')"
+ },
+ {
+  "passage": "0100",
+  "find": "respeot",
+  "replace": "respect",
+  "why": "p. 93 prints 'respect'; the transcription had 'respeot' (OCR 'respect')"
+ },
+ {
+  "passage": "0100",
+  "find": "ua",
+  "replace": "us",
+  "why": "p. 94 prints 'us'; the transcription had 'ua' (OCR 'us XV')"
+ },
+ {
+  "passage": "0103",
+  "find": "bendingof",
+  "replace": "bending of",
+  "why": "p. 97 prints 'bending of'; the transcription had 'bendingof' (OCR 'bending of')"
+ },
+ {
+  "passage": "0104",
+  "find": "continneth",
+  "replace": "continueth",
+  "why": "p. 98 prints 'continueth'; the transcription had 'continneth' (OCR 'continueth')"
+ },
+ {
+  "passage": "0104",
+  "find": "Yiew",
+  "replace": "View",
+  "why": "p. 98 prints 'View'; the transcription had 'Yiew' (OCR 'View')"
+ },
+ {
+  "passage": "0109",
+  "find": "hill?",
+  "replace": "kill?",
+  "why": "p. 103 prints 'kill'; the transcription had 'hill' (OCR 'Mil')"
+ },
+ {
+  "passage": "0110",
+  "find": "theGentiles,",
+  "replace": "the Gentiles,",
+  "why": "p. 105 prints 'the Gentiles'; the transcription had 'theGentiles' (OCR 'the Gentiles')"
+ },
+ {
+  "passage": "0116",
+  "find": "Melchisedelc,",
+  "replace": "Melchisedek,",
+  "why": "p. 110 prints 'Melchisedek'; the transcription had 'Melchisedelc' (OCR 'Melchisedeh')"
+ },
+ {
+  "passage": "0116",
+  "find": "beting",
+  "replace": "being",
+  "why": "p. 110 prints 'being'; the transcription had 'beting' (OCR \"be i'ng\")"
+ },
+ {
+  "passage": "0118",
+  "find": "emptiedtherefore",
+  "replace": "emptied therefore",
+  "why": "p. 112 prints 'emptied therefore'; the transcription had 'emptiedtherefore' (OCR 'emptied s therefore')"
+ },
+ {
+  "passage": "0123",
+  "find": "proraised",
+  "replace": "promised",
+  "why": "p. 117 prints 'promised'; the transcription had 'proraised' (OCR 'pro mised')"
+ },
+ {
+  "passage": "0124",
+  "find": "coalescencethat",
+  "replace": "coalescence that",
+  "why": "p. 118 prints 'coalescence that'; the transcription had 'coalescencethat' (OCR 'coalescence that')"
+ },
+ {
+  "passage": "0135",
+  "find": "Sow",
+  "replace": "Son",
+  "why": "p. 129 prints 'Son'; the transcription had 'Sow' (OCR 'Son')"
+ },
+ {
+  "passage": "0135",
+  "find": "truthshews",
+  "replace": "truth shews",
+  "why": "p. 129 prints 'truth shews'; the transcription had 'truthshews' (OCR 'truth T XT 11 Tx Til 1 T shews')"
+ },
+ {
+  "passage": "0137",
+  "find": "cementedby the",
+  "replace": "cemented by the",
+  "why": "p. 130 prints 'cemented by the'; the transcription had 'cementedby the' (OCR 'cemented')"
+ },
+ {
+  "passage": "0137",
+  "find": "ono",
+  "replace": "one",
+  "why": "p. 130 prints 'one'; the transcription had 'ono' (OCR 'one')"
+ },
+ {
+  "passage": "0141",
+  "find": "descending from, Heaven",
+  "replace": "descending from Heaven",
+  "why": "p. 132 prints 'descending from Heaven'; the transcription had 'descending from, Heaven'"
+ },
+ {
+  "passage": "0143",
+  "find": "yon",
+  "replace": "you",
+  "why": "p. 134 prints 'you'; the transcription had 'yon' (OCR 'you')"
+ },
+ {
+  "passage": "0143",
+  "find": "motionunto",
+  "replace": "motion unto",
+  "why": "p. 134 prints 'motion unto'; the transcription had 'motionunto' (OCR 'motion unto')"
+ },
+ {
+  "passage": "0146",
+  "find": "proceedingthrough",
+  "replace": "proceeding through",
+  "why": "p. 136 prints 'proceeding through'; the transcription had 'proceedingthrough' (OCR 'proceeding through')"
+ },
+ {
+  "passage": "0146",
+  "find": "take and, declare",
+  "replace": "take and declare",
+  "why": "p. 137 prints 'take and declare'; the transcription had 'take and, declare'"
+ },
+ {
+  "passage": "0147",
+  "find": "Melchiscdech",
+  "replace": "Melchisedech",
+  "why": "p. 138 prints 'Melchisedech'; the transcription had 'Melchiscdech' (OCR 'Melchisedech')"
+ },
+ {
+  "passage": "0150",
+  "find": "himselfwithout",
+  "replace": "himself without",
+  "why": "p. 140 prints 'himself without'; the transcription had 'himselfwithout' (OCR 'himself without')"
+ },
+ {
+  "passage": "0153",
+  "find": "God the \"Word, because",
+  "replace": "God the Word, because",
+  "why": "p. 144 prints 'God the Word, because'; the transcription had 'God the \"Word, because'"
+ },
+ {
+  "passage": "0153",
+  "find": "Lifergiving,",
+  "replace": "Life-giving,",
+  "why": "p. 145 prints 'Life-giving'; the transcription had 'Lifergiving' (OCR 'Life giving')"
+ },
+ {
+  "passage": "0154",
+  "find": "Christ wo have",
+  "replace": "Christ we have",
+  "why": "p. 146 prints 'we'; the transcription had 'wo' (OCR 'we')"
+ },
+ {
+  "passage": "0156",
+  "find": "helieveth",
+  "replace": "believeth",
+  "why": "p. 147 prints 'believeth'; the transcription had 'helieveth' (OCR 'believeth')"
+ },
+ {
+  "passage": "0157",
+  "find": "himself: and minishes",
+  "replace": "himself and minishes",
+  "why": "p. 148 prints 'himself and minishes'; the transcription had 'himself: and minishes'"
+ },
+ {
+  "passage": "0159",
+  "find": "Whoso",
+  "replace": "Whose",
+  "why": "p. 150 prints 'Whose'; the transcription had 'Whoso' (OCR 'Whose')"
+ },
+ {
+  "passage": "0165",
+  "find": "\"Why ,",
+  "replace": "\"Why,",
+  "why": "p. 153 prints 'Why,'; the transcription had 'Why ,'"
+ },
+ {
+  "passage": "0165",
+  "find": "duo",
+  "replace": "due",
+  "why": "p. 154 prints 'due'; the transcription had 'duo' (OCR 'due')"
+ },
+ {
+  "passage": "0166",
+  "find": "some Christian teachers.",
+  "replace": "some christian teachers.",
+  "why": "p. 155 prints 'some christian teachers'; the transcription had 'some Christian teachers'"
+ },
+ {
+  "passage": "0167",
+  "find": "Gross",
+  "replace": "Cross",
+  "why": "p. 156 prints 'Cross'; the transcription had 'Gross' (OCR 'Cross')"
+ },
+ {
+  "passage": "0169",
+  "find": "whoso nature",
+  "replace": "whose nature",
+  "why": "p. 158 prints 'whose nature'; the transcription had 'whoso nature'"
+ },
+ {
+  "passage": "0176",
+  "find": "Tightness",
+  "replace": "rightness",
+  "why": "p. 165 prints 'rightness'; the transcription had 'Tightness' (OCR 'rightness')"
+ },
+ {
+  "passage": "0180",
+  "find": "Hich",
+  "replace": "Rich",
+  "why": "p. 168 prints 'Rich'; the transcription had 'Hich' (OCR 'Rich')"
+ },
+ {
+  "passage": "0181",
+  "find": "nearest",
+  "replace": "hearest",
+  "why": "p. 170 prints 'hearest'; the transcription had 'nearest' (OCR 'hearest')"
+ },
+ {
+  "passage": "0182",
+  "find": "possihle,",
+  "replace": "possible,",
+  "why": "p. 170 prints 'possible'; the transcription had 'possihle' (OCR 'possible')"
+ },
+ {
+  "passage": "0182",
+  "find": "if it he",
+  "replace": "if it be",
+  "why": "p. 170 prints 'if it be'; the transcription had 'if it he'"
+ },
+ {
+  "passage": "0189",
+  "find": "eyes he darkened",
+  "replace": "eyes be darkened",
+  "why": "p. 176 prints 'eyes be darkened'; the transcription had 'eyes he darkened'"
+ },
+ {
+  "passage": "0189",
+  "find": "wavingsword,",
+  "replace": "waving sword,",
+  "why": "p. 176 prints 'waving sword'; the transcription had 'wavingsword' (OCR 'waving iii sword')"
+ },
+ {
+  "passage": "0192",
+  "find": "dio,",
+  "replace": "die,",
+  "why": "p. 178 prints 'die'; the transcription had 'dio' (OCR 'die')"
+ },
+ {
+  "passage": "0192",
+  "find": "Thee ,",
+  "replace": "Thee,",
+  "why": "p. 178 prints 'Thee,'; the transcription had 'Thee ,'"
+ },
+ {
+  "passage": "0196",
+  "find": "iudicates",
+  "replace": "indicates",
+  "why": "p. 182 prints 'indicates'; the transcription had 'iudicates' (OCR 'indicates')"
+ }
+]

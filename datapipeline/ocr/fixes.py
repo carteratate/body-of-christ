@@ -89,7 +89,8 @@ def freeze(workdir: WorkDir, texts_dir: Path = TEXTS_DIR) -> Path:
         "gate": result.status,
         "passages": [{"id": p.id, "pages": p.pages, "leaves": p.leaves, "text": p.text,
                       **({"continues": True} if p.continues else {}),
-                      **({"italics": p.italics} if p.italics else {})}
+                      **({"italics": p.italics} if p.italics else {}),
+                      **({"settings": p.settings} if p.settings else {})}
                      for p in workdir.passages()],
     }
     texts_dir.mkdir(parents=True, exist_ok=True)

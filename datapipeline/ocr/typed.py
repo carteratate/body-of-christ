@@ -50,6 +50,9 @@ class TypedParagraph:
     pages: list[str] = field(default_factory=list)   # the printed pages it runs over
     continues: bool = False
     italics: list[str] = field(default_factory=list)  # its runs in italics, in order
+    # How the transcription sets it apart: "" for the text, else its blockquote and class
+    # ("quote", "quote small"): an extract quoted at length, a summary, a source line.
+    setting: str = ""
 
 
 # Pearse's page marker: `<span class=pb>|12</span>`, or `|vol2. p.1` where a file runs on
@@ -119,7 +122,11 @@ def read_pearse(path: Path, volume: int = 1, page: str | None = None
         text = re.sub(r"\s+", " ", "".join(parts).replace("\xa0", " ")).strip()
         if not text or _BRACKETED.match(text) or _PEARSE_LINES.match(text):
             continue
-        out.append(TypedParagraph(text, volume, pages, italics=_italic_runs(parts, flags)))
+        setting = ""
+        if el.find_parent("blockquote"):
+            setting = " ".join(["quote", *(el.get("class") or [])])
+        out.append(TypedParagraph(text, volume, pages, italics=_italic_runs(parts, flags),
+                                  setting=setting))
     # Text before the first file's first marker is on the page before it.
     first = _marker(markers[0])[1]
     for para in out:
@@ -210,7 +217,9 @@ def build_typed(workdir: WorkDir, sources: Path = SOURCES, passage_words: int | 
                        key=int)
         passages.append(OcrPassage(
             id=f"{i:04d}", leaves=[leaf_of[p] for p in pages], pages=pages, raw_ocr=raw,
-            cleaned=text, cut=False, italics=[r for para in group for r in para.italics]))
+            cleaned=text, cut=False, italics=[r for para in group for r in para.italics],
+            settings=[para.setting for para in group]
+            if any(para.setting for para in group) else None))
     workdir.save_passages(passages)
     workdir.save_cleanup({**cleanup, "typed": {"reader": source.reader,
                                                "files": list(source.files),

@@ -169,6 +169,9 @@ class OcrPassage:
     # A work built from a typed transcription: the runs it sets in italics, in order
     # (`ocr/typed.py`); the adapter reads them, the check does not.
     italics: list[str] | None = None
+    # And how it sets each paragraph apart, in order ("" for the text, "quote", "quote
+    # small"), where any is.
+    settings: list[str] | None = None
 
     @property
     def base(self) -> str:
