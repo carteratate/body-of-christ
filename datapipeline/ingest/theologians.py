@@ -2319,8 +2319,9 @@ _ROMAN_LINE = re.compile(r"^\d+\.$")          # Sister Songs' "2." (a Roman one 
 
 # Prose the books set among the poems, which the verse reading would keep line by line: the
 # note under New Poems' dedication, Heard on the Mountain's note on its metre, and Buona
-# Notte's headnote with the letter it quotes. Read as paragraphs.
-_THOMPSON_PROSE = ("Note.—This dedication", "(The metre of the second", "Jane Williams",
+# Notte's headnote's letter (the headnote's own line is one line, already prose). Read as
+# paragraphs.
+_THOMPSON_PROSE = ("Note.—This dedication", "(The metre of the second",
                    '"Why do you talk of never enjoying')
 
 
