@@ -774,7 +774,8 @@ def cached(fn: Callable[..., T], *args: Any, **kwargs: Any) -> T:
     except OSError:
         return _call(fn, args, kwargs)
     try:
-        if _data_moved(_data_digest()):   # changed while this call waited for the lock
+        # Changed while this call waited for the lock.
+        if _data_moved(_data_digest()) or _code_moved(module):
             return _call(fn, args, kwargs)
         inputs = _read_index(base)
         path, _ = _paths(full_key(base, inputs))
