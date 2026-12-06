@@ -1239,14 +1239,14 @@ def test_a_side_note_records_where_it_stands_and_the_line_beside_it():
 def test_a_note_read_into_a_line_keeps_its_own_box_and_the_line_it_overlaps_most():
     lines = [_side_body(150, "one two three four five six seven eight nine ten"),
              _side_body(197, "alpha beta gamma delta epsilon zeta eta theta iota kappa"),
-             _eline(170, ("Ps.", 60, 140), ("xl.", 150, 230)),
+             _eline(170, ("Ps.", 60, 140, 170, 210), ("xl.", 150, 230, 170, 210)),
              _eline(260, *[(w, 300 + 140 * k, 420 + 140 * k, 260, 330)
                            for k, w in enumerate("a b c d e f".split())],
                     ("Jer.", 1700, 1800, 262, 290))]
     _, removed = strip_side_notes(Page(0, 2000, 3000, lines))
     notes = {r.text: r for r in removed}
-    # 170–195 overlaps the line at 197–222 by none and the one at 150–175 by 5: that one.
-    assert notes["Ps. xl."].beside.startswith("one two")
+    # 170–210 overlaps the line at 150–175 by 5 and the one at 197–222 by 13: that one.
+    assert notes["Ps. xl."].beside.startswith("alpha beta")
     assert (notes["Jer."].top, notes["Jer."].bottom) == (262, 290)
 
 
