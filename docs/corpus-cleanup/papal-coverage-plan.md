@@ -801,7 +801,7 @@ Benevolentiae* had a Deferrari extract to replace.
   Cunctas* is. The printing numbers no paragraphs, so the units are its paragraphs in order
   (`numbered: false`). *Amantissimae Voluntatis*' closing prayer and its two heading lines make one
   unit.
-- **Left out:** the book's own titles, date lines and footnotes. Also the two subheads it sets in
+- **Left out:** the book's own titles, the dates it prints under them, and its footnotes. Also the two subheads it sets in
   *Au Milieu des Consolations*, "Origin and Object" and "Services to Civil Society": the French
   original on vatican.va has neither (rule G). The book also omits each letter's address and dating
   line. Each document's notes name what its printing omits, as an extract's do.
