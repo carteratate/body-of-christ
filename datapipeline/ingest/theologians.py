@@ -2920,7 +2920,7 @@ _BALMES_FP_ON = re.compile(r"^ON (CHAPTERS?) (.+?)\.?$")
 # quotations of Fichte in Book IX, Chapter XVIII that open on dots, the first after a
 # printer's rule; Book X, Chapter VII's two terms set over two instants, a line each
 # ("not-A .. A." over "M .... N.", text, though the second is in capitals); Book X,
-# Chapter X's series "A. B. … F. . . . ."; and Chapter V's series ending a sentence
+# Chapter X's series "A. B. … F. . . . ."; and Chapter VII's series ending a sentence
 # ("e.... According"), its stop kept after the ellipsis.
 BALMES_FP_FIXES = (
     (".......... _e_, _d_, _c_, _b_, | _a_, _b_, _c_, _d_, _e_, ..........\n",
