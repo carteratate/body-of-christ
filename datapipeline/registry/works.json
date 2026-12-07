@@ -24099,21 +24099,8 @@
     "clavis_ref": null
    },
    {
-    "work_key": "ii.iv.ii/s-p73",
-    "ordinal": 15,
-    "title": "The Creed of the Dedication Council of Antioch, continued",
-    "author": "Council of Antioch (341)",
-    "certainty": null,
-    "attribution_note": null,
-    "notes": "Quoted and defended by Hilary; not a creed the Church adopted.",
-    "date_display": "341",
-    "year": 341,
-    "genre": null,
-    "clavis_ref": null
-   },
-   {
     "work_key": "ii.iv.ii/s-p88",
-    "ordinal": 16,
+    "ordinal": 15,
     "title": "The Creed of Sirmium against Photinus",
     "author": "Council of Sirmium (351)",
     "certainty": null,
@@ -24126,7 +24113,7 @@
    },
    {
     "work_key": "ii.iv.ii/s-p123/q-p124",
-    "ordinal": 17,
+    "ordinal": 16,
     "title": "Anathema I of Sirmium, again",
     "author": "Council of Sirmium (351)",
     "certainty": null,
@@ -24139,7 +24126,7 @@
    },
    {
     "work_key": "ii.iv.ii/s-p125/q-p126",
-    "ordinal": 18,
+    "ordinal": 17,
     "title": "Anathema II of Sirmium, again",
     "author": "Council of Sirmium (351)",
     "certainty": null,
@@ -24152,7 +24139,7 @@
    },
    {
     "work_key": "ii.iv.ii/s-p125/after-p126",
-    "ordinal": 19,
+    "ordinal": 18,
     "title": "Anathema III of Sirmium, again",
     "author": "Council of Sirmium (351)",
     "certainty": null,
@@ -24165,7 +24152,7 @@
    },
    {
     "work_key": "ii.iv.ii/s-p128/q-p129",
-    "ordinal": 20,
+    "ordinal": 19,
     "title": "Anathema IV of Sirmium, again",
     "author": "Council of Sirmium (351)",
     "certainty": null,
@@ -24178,7 +24165,7 @@
    },
    {
     "work_key": "ii.iv.ii/s-p130/q-p131",
-    "ordinal": 21,
+    "ordinal": 20,
     "title": "Anathema V of Sirmium, again",
     "author": "Council of Sirmium (351)",
     "certainty": null,
@@ -24191,7 +24178,7 @@
    },
    {
     "work_key": "ii.iv.ii/s-p132/q-p133",
-    "ordinal": 22,
+    "ordinal": 21,
     "title": "Anathema VI of Sirmium, again",
     "author": "Council of Sirmium (351)",
     "certainty": null,
@@ -24204,7 +24191,7 @@
    },
    {
     "work_key": "ii.iv.ii/s-p134/q-p135",
-    "ordinal": 23,
+    "ordinal": 22,
     "title": "Anathema VII of Sirmium, again",
     "author": "Council of Sirmium (351)",
     "certainty": null,
@@ -24217,7 +24204,7 @@
    },
    {
     "work_key": "ii.iv.ii/s-p136/q-p137",
-    "ordinal": 24,
+    "ordinal": 23,
     "title": "Anathema VIII of Sirmium, again",
     "author": "Council of Sirmium (351)",
     "certainty": null,
@@ -24230,7 +24217,7 @@
    },
    {
     "work_key": "ii.iv.ii/s-p138/q-p139",
-    "ordinal": 25,
+    "ordinal": 24,
     "title": "Anathema IX of Sirmium, again",
     "author": "Council of Sirmium (351)",
     "certainty": null,
@@ -24243,7 +24230,7 @@
    },
    {
     "work_key": "ii.iv.ii/s-p138/after-p139/q-p141",
-    "ordinal": 26,
+    "ordinal": 25,
     "title": "Anathema X of Sirmium, again",
     "author": "Council of Sirmium (351)",
     "certainty": null,
@@ -24256,7 +24243,7 @@
    },
    {
     "work_key": "ii.iv.ii/s-p142/q-p143",
-    "ordinal": 27,
+    "ordinal": 26,
     "title": "Anathema XI of Sirmium, again",
     "author": "Council of Sirmium (351)",
     "certainty": null,
@@ -24269,7 +24256,7 @@
    },
    {
     "work_key": "ii.iv.ii/s-p144/q-p146",
-    "ordinal": 28,
+    "ordinal": 27,
     "title": "Anathema XII of Sirmium, again",
     "author": "Council of Sirmium (351)",
     "certainty": null,
@@ -24282,7 +24269,7 @@
    },
    {
     "work_key": "ii.iv.ii/s-p147/q-p149",
-    "ordinal": 29,
+    "ordinal": 28,
     "title": "Anathema XIII of Sirmium, again",
     "author": "Council of Sirmium (351)",
     "certainty": null,
@@ -24295,7 +24282,7 @@
    },
    {
     "work_key": "ii.iv.ii/s-p147/after-p149",
-    "ordinal": 30,
+    "ordinal": 29,
     "title": "Anathema XIV of Sirmium, again",
     "author": "Council of Sirmium (351)",
     "certainty": null,
@@ -24308,7 +24295,7 @@
    },
    {
     "work_key": "ii.iv.ii/s-p147/after-p149/after-p151",
-    "ordinal": 31,
+    "ordinal": 30,
     "title": "Anathema XV of Sirmium, again",
     "author": "Council of Sirmium (351)",
     "certainty": null,
@@ -24321,7 +24308,7 @@
    },
    {
     "work_key": "ii.iv.ii/s-p147/after-p149/after-p151/after-p153",
-    "ordinal": 32,
+    "ordinal": 31,
     "title": "Anathema XVI of Sirmium, again",
     "author": "Council of Sirmium (351)",
     "certainty": null,
@@ -24334,7 +24321,7 @@
    },
    {
     "work_key": "ii.iv.ii/s-p157/q-p158",
-    "ordinal": 33,
+    "ordinal": 32,
     "title": "Anathema XVII of Sirmium, again",
     "author": "Council of Sirmium (351)",
     "certainty": null,
@@ -24347,7 +24334,7 @@
    },
    {
     "work_key": "ii.iv.ii/s-p160/q-p161",
-    "ordinal": 34,
+    "ordinal": 33,
     "title": "Anathema XVIII of Sirmium, again",
     "author": "Council of Sirmium (351)",
     "certainty": null,
@@ -24360,7 +24347,7 @@
    },
    {
     "work_key": "ii.iv.ii/s-p162/q-p163",
-    "ordinal": 35,
+    "ordinal": 34,
     "title": "Anathema XIX of Sirmium, again",
     "author": "Council of Sirmium (351)",
     "certainty": null,
@@ -24373,7 +24360,7 @@
    },
    {
     "work_key": "ii.iv.ii/s-p164/q-p165",
-    "ordinal": 36,
+    "ordinal": 35,
     "title": "Anathema XX of Sirmium, again",
     "author": "Council of Sirmium (351)",
     "certainty": null,
@@ -24386,7 +24373,7 @@
    },
    {
     "work_key": "ii.iv.ii/s-p166/q-p168",
-    "ordinal": 37,
+    "ordinal": 36,
     "title": "Anathema XXI of Sirmium, again",
     "author": "Council of Sirmium (351)",
     "certainty": null,
@@ -24399,7 +24386,7 @@
    },
    {
     "work_key": "ii.iv.ii/s-p169/q-p170",
-    "ordinal": 38,
+    "ordinal": 37,
     "title": "Anathema XXII of Sirmium, again",
     "author": "Council of Sirmium (351)",
     "certainty": null,
@@ -24412,7 +24399,7 @@
    },
    {
     "work_key": "ii.iv.ii/s-p171/q-p172",
-    "ordinal": 39,
+    "ordinal": 38,
     "title": "Anathema XXIII of Sirmium, again",
     "author": "Council of Sirmium (351)",
     "certainty": null,
@@ -24425,7 +24412,7 @@
    },
    {
     "work_key": "ii.iv.ii/s-p174/q-p175",
-    "ordinal": 40,
+    "ordinal": 39,
     "title": "Anathema XXIV of Sirmium, again",
     "author": "Council of Sirmium (351)",
     "certainty": null,
@@ -24438,7 +24425,7 @@
    },
    {
     "work_key": "ii.iv.ii/s-p176/q-p177",
-    "ordinal": 41,
+    "ordinal": 40,
     "title": "Anathema XXV of Sirmium, again",
     "author": "Council of Sirmium (351)",
     "certainty": null,
@@ -24451,7 +24438,7 @@
    },
    {
     "work_key": "ii.iv.ii/s-p178/q-p179",
-    "ordinal": 42,
+    "ordinal": 41,
     "title": "Anathema XXVI of Sirmium, again",
     "author": "Council of Sirmium (351)",
     "certainty": null,
@@ -24464,7 +24451,7 @@
    },
    {
     "work_key": "ii.iv.ii/s-p180/q-p181",
-    "ordinal": 43,
+    "ordinal": 42,
     "title": "Anathema XXVII of Sirmium, again",
     "author": "Council of Sirmium (351)",
     "certainty": null,
@@ -24477,7 +24464,7 @@
    },
    {
     "work_key": "ii.iv.ii/s-p217/q-p218",
-    "ordinal": 44,
+    "ordinal": 43,
     "title": "The Creed of Nicaea",
     "author": "Council of Nicaea (325)",
     "certainty": null,
@@ -24545,35 +24532,9 @@
     "clavis_ref": null
    },
    {
-    "work_key": "ii.v.ii.iv/s-p46",
-    "ordinal": 2,
-    "title": "Arius's letter to Alexander, continued",
-    "author": "Arius",
-    "certainty": null,
-    "attribution_note": null,
-    "notes": null,
-    "date_display": "c. 320",
-    "year": 320,
-    "genre": null,
-    "clavis_ref": null
-   },
-   {
     "work_key": "ii.v.ii.vi/s-p8",
-    "ordinal": 3,
+    "ordinal": 2,
     "title": "Arius's letter to Alexander, again",
-    "author": "Arius",
-    "certainty": null,
-    "attribution_note": null,
-    "notes": null,
-    "date_display": "c. 320",
-    "year": 320,
-    "genre": null,
-    "clavis_ref": null
-   },
-   {
-    "work_key": "ii.v.ii.vi/s-p9",
-    "ordinal": 4,
-    "title": "Arius's letter to Alexander, again, continued",
     "author": "Arius",
     "certainty": null,
     "attribution_note": null,

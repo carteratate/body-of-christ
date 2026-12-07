@@ -4178,7 +4178,7 @@
   "church_act": null,
   "span": {
    "rule": "ingest.editorial.classify_lines (heading)",
-   "count": 107
+   "count": 106
   },
   "judgment": null,
   "added_by": "5.6a",
@@ -4197,7 +4197,7 @@
   "church_act": null,
   "span": {
    "rule": "common._p_text_without_notes",
-   "count": 1336
+   "count": 1337
   },
   "judgment": null,
   "added_by": "5.6a",
@@ -7820,7 +7820,7 @@
   "church_act": null,
   "span": {
    "rule": "ingest.editorial.classify_lines (heading)",
-   "count": 5
+   "count": 2
   },
   "judgment": null,
   "added_by": "5.6a",
@@ -7839,7 +7839,7 @@
   "church_act": null,
   "span": {
    "rule": "common._p_text_without_notes",
-   "count": 53
+   "count": 54
   },
   "judgment": null,
   "added_by": "5.6a",

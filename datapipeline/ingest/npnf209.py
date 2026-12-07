@@ -38,6 +38,7 @@ class Head:
     title: str
     lines: list = field(default_factory=list)
     notes: list = field(default_factory=list)
+    headings: list = field(default_factory=list)    # (paragraph, level), kept and marked
 
 
 HEADS: dict[str, Head] = {}
@@ -116,6 +117,7 @@ def prepare(root, parent_map) -> None:
             HEADS[chapter.get("id")] = Head(label, "", own)
     PARTS.clear()
     CONTINUES.clear()
+    RUNS.clear()
     divs = {e.get("id"): e for e in root.iter() if e.get("id")}
     for q in QUOTES:
         # The work's paragraphs in reading order, wherever its sections now hold them.
@@ -130,11 +132,13 @@ def prepare(root, parent_map) -> None:
                 groups[-1][1].append(pid)
             else:
                 groups.append((holder, [pid]))
+        first = None
         for k, (_, part) in enumerate(groups):
             title = q.title if k == 0 else f"{q.title}, continued"
-            _cut_quote(Quote(q.div, part[0].rsplit("-", 1)[1], part[-1].rsplit("-", 1)[1],
+            first = _cut_quote(Quote(q.div, part[0].rsplit("-", 1)[1], part[-1].rsplit("-", 1)[1],
                              q.writer, title, q.rejected, q.year, q.date,
-                             q.caption if k == 0 else None, q.note), divs, parent_map)
+                             q.caption if k == 0 else None, q.note), divs, parent_map,
+                               first)
 
     # A section that is all cut text (De Synodis 34, the Philippopolis creed) joins the
     # section before it, so the cut stands inside a chapter that has text.
@@ -160,10 +164,12 @@ def _holder(divs, pid):
     return next(e.get("id") for e in divs.values() if any(b.get("id") == pid for b in list(e)))
 
 
-def _cut_quote(q: "Quote", divs, parent_map) -> None:
+def _cut_quote(q: "Quote", divs, parent_map, run: str | None = None) -> str:
     """Make a quoted run a chapter div of its own, after the part of its section before it,
     with the rest of the section after it in a continuation div. A caption over the run
-    (Hilary's "A copy of the creed …") becomes its head line."""
+    (Hilary's "A copy of the creed …") opens it, kept as its heading. `run` is the
+    first piece of a quotation cut across sections, whose work this piece continues;
+    the piece's id is returned."""
     first_id, last_id = f"{q.div}-{q.first}", f"{q.div}-{q.last}"
     cid = _holder(divs, first_id)
     container = divs[cid]
@@ -202,8 +208,9 @@ def _cut_quote(q: "Quote", divs, parent_map) -> None:
         parent_map[piece] = parent
         at += 1
     HEADS[piece.get("id")] = Head(head.number if opens else None, q.title,
-                                  [caption] if caption is not None else [])
+                                  headings=[(caption, 3)] if caption is not None else [])
     PARTS[piece.get("id")] = q
+    RUNS[piece.get("id")] = run or piece.get("id")
     CONTINUES[piece.get("id")] = CONTINUES.get(cid, cid)
     if any(_text(b) for b in rest):
         parent.insert(at + 1, rest)
@@ -215,6 +222,7 @@ def _cut_quote(q: "Quote", divs, parent_map) -> None:
         HEADS[rest.get("id")] = Head(f"{HEADS[origin].number}, {again}", "")
         divs[rest.get("id")] = rest
     divs[piece.get("id")] = piece
+    return run or piece.get("id")
 
 
 def head(elem) -> Head:
@@ -236,7 +244,12 @@ def head_of(elem) -> Head:
             number = f"Chapter {m.group(1)}"
             if book:
                 number = f"Book {book.group(1).upper()}, {number}"
-            return Head(number, m.group(2).rstrip(" ."), lines)
+            # A heading inside the chapter (III, 8's "In reply to those who ask whether the
+            # two natures…") is the Exposition's own: kept and marked.
+            inner = [x for x in lines if x is not b and x.get("class") == "c33"
+                     and not _CHAPTER.match(_text(x))]
+            return Head(number, m.group(2).rstrip(" ."), [x for x in lines if x not in inner],
+                        headings=[(x, 2) for x in inner])
     return Head(None, title, lines)
 
 
@@ -307,3 +320,6 @@ CUT = frozenset({f"{_SYN}-p{n}" for n in range(77, 84)})
 # The quoted runs made chapters, by chapter div id; and the section each was cut from.
 PARTS: dict[str, Quote] = {}
 CONTINUES: dict[str, str] = {}
+# Each piece's first piece: a quotation cut across sections is one work (Carter: one work
+# per creed).
+RUNS: dict[str, str] = {}

@@ -1563,7 +1563,8 @@ def _hilary_head(filename, elem, parent_map=None) -> _Head:
     """A chapter's head in NPNF2-09 (`ingest.npnf209`)."""
     h = npnf209.head(elem)
     cut = [(b, "rule-a-quotation") for b in direct_blocks(elem) if b.get("id") in npnf209.CUT]
-    return _Head(h.number, h.title, list(h.lines), list(h.notes), cut=cut)
+    return _Head(h.number, h.title, list(h.lines), list(h.notes), headings=list(h.headings),
+                 cut=cut)
 
 
 _HEADS = {"hilary": _hilary_head, "athanasius": _athanasius_head, "basil": _basil_head, "lectures": _lecture_head, "orations": _oration_head,
@@ -1624,12 +1625,13 @@ def _npnf_document(filename, w: NpnfWork, work, parent_map):
         if w.style == "hilary" and eid in npnf209.PARTS:
             # A document by another writer Hilary quotes: a work of its own (D6), labelled
             # with the section it stands in.
-            q = npnf209.PARTS[eid]
-            works.append(Work(work_key=eid, ordinal=len(works) + 1, title=q.title,
-                              author=q.writer, year=q.year, date_display=q.date,
-                              notes=q.note))
+            q, run = npnf209.PARTS[eid], npnf209.RUNS[eid]
+            if run == eid:
+                works.append(Work(work_key=eid, ordinal=len(works) + 1, title=q.title,
+                                  author=q.writer, year=q.year, date_display=q.date,
+                                  notes=q.note))
             chapters.append((None, elem, ChapterPlan(
-                label=_clip(q.title), work_key=eid,
+                label=_clip(q.title), work_key=run,
                 work_label=npnf209.HEADS[npnf209.CONTINUES[eid]].number,
                 any_length=True, headings=marks)))
             continue
@@ -1817,7 +1819,7 @@ def _words_of(text: str) -> list[str]:
 # Volumes whose transcription dropped the space a footnote stood before ("require<note>…
 # </note>the aid", "redemption,”<note>…</note>and adoption"): NPNF1-10, in about 1,400
 # places.
-_SPACED_NOTES = frozenset({"npnf110.xml", "npnf111.xml", "npnf113.xml"})
+_SPACED_NOTES = frozenset({"npnf110.xml", "npnf111.xml", "npnf113.xml", "npnf209.xml"})
 # A space goes back between a word, a closing quotation mark or parenthesis, or clause
 # punctuation before the note and a word, an opening quotation mark or a parenthesis after
 # it; a note before a closing mark (")", "”", ";", a dash) stays against it, as printed.

@@ -1482,8 +1482,18 @@ def test_npnf209_creeds_are_credited_to_their_councils(hilary):
     ids = {d.id for d in hilary.values()}
     labels = {r.label for r in rv.load_ranges() if r.document_id in ids}
     assert labels == {q.rejected for q in npnf209.QUOTES if q.rejected}
+    # One work per quotation, though it runs across sections (IV 12 and 13, VI 5 and 6).
     arius = [w for w in hilary["ii.v.ii"].works if w.author == "Arius"]
-    assert len(arius) == 4                       # IV 12 and 13, VI 5 and 6
+    assert len(arius) == 2
+    antioch = [w for w in synodis.works if w.author == "Council of Antioch (341)"]
+    assert len(antioch) == 1
+    assert {p.work_key for p in synodis.passages
+            if p.chapter_label.startswith("Section 30 · The Creed of the Dedication")} \
+        == {antioch[0].work_key}
+    # Hilary's caption over a creed stays, marked as its heading.
+    first = next(p for p in synodis.passages if p.work_key == antioch[0].work_key)
+    assert first.content.startswith("An exposition of the faith of the Church made at the")
+    assert first.metadata["headings"][0]["role"] == "heading"
 
 
 def test_npnf209_philippopolis_creed_is_cut(hilary):
@@ -1492,6 +1502,17 @@ def test_npnf209_philippopolis_creed_is_cut(hilary):
     assert "The Creed according to the Council of the East" not in text
     assert "In the exposition of this creed, concise but complete" in text   # his comment
     assert "Section 34" not in _labels(hilary["ii.iv.ii"])
+
+
+def test_npnf209_words_around_a_note_stay_apart(hilary):
+    text = " ".join(p.content for d in hilary.values() for p in d.passages)
+    assert "Let us make manwas" not in text
+    labels = _labels(hilary["iii.iv"])
+    assert not [l for l in labels if "purposefor" in l]
+    # The Exposition's heading inside III, 8 stays, marked.
+    inner = next(p for p in hilary["iii.iv"].passages
+                 if "In reply to those who ask whether the two natures" in p.content)
+    assert any(h["role"] == "heading" for h in inner.metadata["headings"])
 
 
 def test_npnf209_translators_glosses_are_cut(hilary):

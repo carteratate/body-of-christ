@@ -562,6 +562,16 @@ PASSAGE_TRANSLATORS.update({
     ("503351b0-1367-51e9-b67d-b0f0a9b7f5e7", anchor): BAKER_ABRIDGEMENT
     for anchor in ("ii.ii", "ii.ii/from-p4", "ii.ii/from-p10", "ii.ii/from-p15")})
 
+# NPNF2-09's De Trinitate: three translators, by book (Sanday's preface); the document's
+# credit names all three, each passage its own book's. By (document ID, book div).
+_TRINITY = "c92edbf7-a13a-542d-b26b-8d31f9a9b24d"
+BOOK_TRANSLATORS = {
+    **{(_TRINITY, f"ii.v.ii.{b}"): "Translated by E. W. Watson (1899)"
+       for b in ("i", "ii", "iii", "iv", "v", "vi", "vii")},
+    **{(_TRINITY, f"ii.v.ii.{b}"): "Translated by E. N. Bennett (1899)" for b in ("viii", "xii")},
+    **{(_TRINITY, f"ii.v.ii.{b}"): "Translated by S. C. Gayford (1899)"
+       for b in ("ix", "x", "xi")}}
+
 
 # --------------------------------------------------------------------------- translator
 
@@ -696,7 +706,8 @@ def _passage_translator(document: Document, p: Passage, card: str) -> str | None
     if document.collection not in TRANSLATOR_COLLECTIONS:
         return None
     named = SCAN_TRANSLATORS.get((p.metadata or {}).get("scan_id") or "") \
-        or PASSAGE_TRANSLATORS.get((document.id, p.anchor))
+        or PASSAGE_TRANSLATORS.get((document.id, p.anchor)) \
+        or BOOK_TRANSLATORS.get((document.id, p.anchor.split("/")[0]))
     return named if named and named != card else None
 
 

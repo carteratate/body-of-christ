@@ -50,10 +50,8 @@ COUNTS = {
     # 5.6a part 2, NPNF2-09: the Blasphemy of Sirmium and Arius's letter in Hilary (Carter,
     # 6 Dec 2026).
     ("De Synodis", "ii.iv.ii/s-p18"): 1,
-    ("De Trinitate", "ii.v.ii.iv/s-p44"): 1,
-    ("De Trinitate", "ii.v.ii.iv/s-p46"): 1,
-    ("De Trinitate", "ii.v.ii.vi/s-p8"): 1,
-    ("De Trinitate", "ii.v.ii.vi/s-p9"): 1,
+    ("De Trinitate", "ii.v.ii.iv/s-p44"): 2,
+    ("De Trinitate", "ii.v.ii.vi/s-p8"): 2,
 }
 
 
