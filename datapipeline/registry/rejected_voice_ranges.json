@@ -84,15 +84,6 @@
   "collection": "church-fathers",
   "document_id": "122482c1-bb00-52cb-be26-e504f113fa1b",
   "title": "On the Proceedings of Pelagius",
-  "first_anchor": "xiv.xx/from-p2d",
-  "last_anchor": "xiv.xx/from-p2d",
-  "label": "Pelagius; answered by Augustine",
-  "basis": "Pelagius's own words, from his writings and his answers at the synod of Diospolis, which Augustine quotes in order to answer them; the work answers them in what follows."
- },
- {
-  "collection": "church-fathers",
-  "document_id": "122482c1-bb00-52cb-be26-e504f113fa1b",
-  "title": "On the Proceedings of Pelagius",
   "first_anchor": "xiv.xxviii/from-p2b",
   "last_anchor": "xiv.xxviii/from-p2b",
   "label": "Pelagius; answered by Augustine",
@@ -151,15 +142,6 @@
   "last_anchor": "xiv.lviii/from-p2b",
   "label": "Pelagius; answered by Augustine",
   "basis": "Pelagius's own words, from his writings and his answers at the synod of Diospolis, which Augustine quotes in order to answer them; the work answers them in what follows."
- },
- {
-  "collection": "church-fathers",
-  "document_id": "122482c1-bb00-52cb-be26-e504f113fa1b",
-  "title": "On the Proceedings of Pelagius",
-  "first_anchor": "xiv.lxix/from-p2b",
-  "last_anchor": "xiv.lxix/from-p2b",
-  "label": "Caelestius; answered by Augustine",
-  "basis": "Caelestius's own words, from his writings and his statements at Carthage and Rome, which Augustine quotes in order to answer them; the work answers them in what follows."
  },
  {
   "collection": "church-fathers",
@@ -1704,8 +1686,8 @@
   "collection": "church-fathers",
   "document_id": "57b1d25a-10e8-5ead-a8b7-18a1f8077789",
   "title": "Against Two Letters of the Pelagians",
-  "first_anchor": "xviii.v.xvii",
-  "last_anchor": "xviii.v.xvii",
+  "first_anchor": "xviii.v.xvii/from-p2b",
+  "last_anchor": "xviii.v.xvii/from-p2b",
   "label": "The Pelagian bishops' letter to Thessalonica; answered by Augustine",
   "basis": "The words of the letter Julian of Eclanum and the Pelagian bishops with him sent to Thessalonica, which Augustine quotes in order to answer them; the work answers them in what follows."
  },
@@ -1724,6 +1706,15 @@
   "title": "Against Two Letters of the Pelagians",
   "first_anchor": "xviii.vi.ii/from-p2d",
   "last_anchor": "xviii.vi.ii/from-p2d",
+  "label": "The Pelagian bishops' letter to Thessalonica; answered by Augustine",
+  "basis": "The words of the letter Julian of Eclanum and the Pelagian bishops with him sent to Thessalonica, which Augustine quotes in order to answer them; the work answers them in what follows."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "57b1d25a-10e8-5ead-a8b7-18a1f8077789",
+  "title": "Against Two Letters of the Pelagians",
+  "first_anchor": "xviii.vi.ii/from-p2f",
+  "last_anchor": "xviii.vi.ii/from-p2f",
   "label": "The Pelagian bishops' letter to Thessalonica; answered by Augustine",
   "basis": "The words of the letter Julian of Eclanum and the Pelagian bishops with him sent to Thessalonica, which Augustine quotes in order to answer them; the work answers them in what follows."
  },
@@ -3279,8 +3270,8 @@
   "collection": "church-fathers",
   "document_id": "846343e9-b4ec-53fd-a511-16c3c08124c3",
   "title": "On Nature and Grace",
-  "first_anchor": "xii.xxxiii",
-  "last_anchor": "xii.xxxiii",
+  "first_anchor": "xii.xxxiii/from-p3b",
+  "last_anchor": "xii.xxxiii/from-p3b",
   "label": "Pelagius, his book On Nature; answered by Augustine",
   "basis": "Pelagius's own words, from his writings and his answers at the synod of Diospolis, which Augustine quotes in order to answer them; the work answers them in what follows."
  },
@@ -3288,8 +3279,8 @@
   "collection": "church-fathers",
   "document_id": "846343e9-b4ec-53fd-a511-16c3c08124c3",
   "title": "On Nature and Grace",
-  "first_anchor": "xii.xxxiii/from-p3c",
-  "last_anchor": "xii.xxxiii/from-p3c",
+  "first_anchor": "xii.xxxiii/from-p3d",
+  "last_anchor": "xii.xxxiii/from-p3d",
   "label": "Pelagius, his book On Nature; answered by Augustine",
   "basis": "Pelagius's own words, from his writings and his answers at the synod of Diospolis, which Augustine quotes in order to answer them; the work answers them in what follows."
  },
@@ -3675,6 +3666,15 @@
   "collection": "church-fathers",
   "document_id": "a583f32c-a687-58c4-82b5-9184366eb61c",
   "title": "On the Soul and Its Origin",
+  "first_anchor": "xvii.vii.xx/from-p2d",
+  "last_anchor": "xvii.vii.xx/from-p2d",
+  "label": "Vincentius Victor, on the soul's origin; answered by Augustine",
+  "basis": "Vincentius Victor's own words, from his books on the soul's origin, which Augustine quotes in order to answer them; the work answers them in what follows."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "a583f32c-a687-58c4-82b5-9184366eb61c",
+  "title": "On the Soul and Its Origin",
   "first_anchor": "xvii.vii.xxi",
   "last_anchor": "xvii.vii.xxi",
   "label": "Vincentius Victor, on the soul's origin; answered by Augustine",
@@ -3900,8 +3900,8 @@
   "collection": "church-fathers",
   "document_id": "d0dd5b04-ede8-543b-85bd-c60d259ad4a3",
   "title": "On Marriage and Concupiscence",
-  "first_anchor": "xvi.vi.xxviii",
-  "last_anchor": "xvi.vi.xxviii",
+  "first_anchor": "xvi.vi.xxviii/from-p2b",
+  "last_anchor": "xvi.vi.xxviii/from-p2b",
   "label": "Julian of Eclanum, on marriage and concupiscence; answered by Augustine",
   "basis": "Julian of Eclanum's own words, from his books and his letter, which Augustine quotes in order to answer them; the work answers them in what follows."
  },
@@ -3909,8 +3909,8 @@
   "collection": "church-fathers",
   "document_id": "d0dd5b04-ede8-543b-85bd-c60d259ad4a3",
   "title": "On Marriage and Concupiscence",
-  "first_anchor": "xvi.vi.xxviii/from-p2c",
-  "last_anchor": "xvi.vi.xxviii/from-p2c",
+  "first_anchor": "xvi.vi.xxviii/from-p2d",
+  "last_anchor": "xvi.vi.xxviii/from-p2d",
   "label": "Julian of Eclanum, on marriage and concupiscence; answered by Augustine",
   "basis": "Julian of Eclanum's own words, from his books and his letter, which Augustine quotes in order to answer them; the work answers them in what follows."
  },

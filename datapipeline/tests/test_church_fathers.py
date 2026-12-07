@@ -1243,9 +1243,20 @@ def test_npnf105_credits_the_pelagians_augustine_answers():
     counts = Counter(who for _, who in every if who != "Augustine")
     # Long quotations cut out of Augustine's paragraphs (Carter, 6 and 7 Dec 2026); the
     # quotations of one speaker his short lead-in links stay one passage.
-    assert counts == {"Pelagius": 77, "Julian of Eclanum": 38, "Caelestius": 24,
-                      "Vincentius Victor": 21,
-                      "Julian of Eclanum and the Pelagian bishops": 12}, counts
+    assert counts == {"Pelagius": 76, "Julian of Eclanum": 38, "Caelestius": 23,
+                      "Vincentius Victor": 22,
+                      "Julian of Eclanum and the Pelagian bishops": 13}, counts
+    # The widow extracts read out as a charge at Diospolis, which Pelagius denied writing,
+    # stay Augustine's report; his own answer is his.
+    assert not any(who == "Pelagius" and "In thee piety may find" in p.content
+                   for p, who in every)
+    assert any(who == "Pelagius" and p.content.startswith("\u201cWe asserted that a man")
+               for p, who in every)
+    # The Benedictine chapter numbers printed inside the text go.
+    assert not re.search(r"\[[IVXLC]+\.\]", "\n".join(p.content for p, _ in every))
+    # A remark of Augustine's before a quotation stays his.
+    assert ("Observe, indeed, how cautiously he expresses himself:", "Augustine") in {
+        (p.content, who) for p, who in every}
     # Caelestius's Breviates keep their numbers; Augustine's short lead-in goes with the
     # bishops' quotation, as "Faustus said:" does.
     breviate = next(p for p, who in every if who == "Caelestius")

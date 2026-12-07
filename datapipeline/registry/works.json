@@ -10863,19 +10863,6 @@
     "year": null,
     "genre": null,
     "clavis_ref": null
-   },
-   {
-    "work_key": "xiv/caelestius",
-    "ordinal": 2,
-    "title": "Caelestius",
-    "author": "Caelestius",
-    "certainty": null,
-    "attribution_note": null,
-    "notes": null,
-    "date_display": null,
-    "year": null,
-    "genre": null,
-    "clavis_ref": null
    }
   ],
   "genre": "treatise",

@@ -38,7 +38,7 @@ from checks.language import latin_runs, mostly_foreign
 from ingest import theologians
 from ingest import npnf204
 from ingest.church_fathers import (_NPNF_CARRIED, _ORDER_MARKED, _REPLACED_WORKS, REPLACING_WORKS,
-                                    _cut_order_marks, space_notes)
+                                    _NPNF105_INLINE_CHAPTER, _cut_order_marks, space_notes)
 from ingest.editorial import (_LEAD_MAX_CHARS, CHAPTER_TITLE_LINE, CHAPTER_TITLE_WORKS,
                               PLAIN_CALLERS)
 from ingest.editorial_keep import kept_quotes, quoted_text
@@ -393,6 +393,10 @@ def thml_units(path: str, source_file: str | None = None) -> list[SourceUnit]:
                         own = paragraph_regions[child.get("id")]
                     elif own == "body" and child.get("class") in class_regions:
                         own = class_regions[child.get("class")]
+                    if own == "body" and source_file == "npnf105.xml":
+                        # The Benedictine chapter numbers inside the text, as the adapter
+                        # cuts them ("implied. [XIV.] Now").
+                        text = _NPNF105_INLINE_CHAPTER.sub("", text)
                     if own == "body" and (mostly_foreign(text)
                                           or (source_file, div_id) in withheld
                                           or (source_file, div_id) in REPLACED_CHAPTERS):

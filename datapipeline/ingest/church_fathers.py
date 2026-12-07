@@ -1148,6 +1148,14 @@ class _NpnfEditor(Editor):
                                                 " ".join(head.replace("\u2063", "").split())))
             if self.source_file in _BRACKETED_SECTIONS:
                 marked = _BRACKETED_SECTION.sub(r"\1.", marked)
+            if self.source_file == "npnf105.xml":
+                # The Benedictine chapter number printed where a chapter begins inside a
+                # paragraph ("to be here implied. [XIV.] Now when he says"); the editors'.
+                found = _NPNF105_INLINE_CHAPTER.findall(marked)
+                marked = _NPNF105_INLINE_CHAPTER.sub("", marked)
+                if found and id(block) not in read:
+                    edit.removed.append(Removed(edit.locators[id(block)], "bracket",
+                                                " ".join(f.strip() for f in found)))
             if self.style == "augustine-treatise":
                 # The editors' chapter number printed before a chapter's first section
                 # ("Chapter 2.—4. Petilianus said:"); the label carries it.
@@ -1953,9 +1961,6 @@ _NPNF105_QUOTATIONS = (
     ('xiv.vi-p2', '“I certainly used the words, but not', 'hath given them a law for help’”', *_PELAGIUS),
     ('xiv.ix-p2', '“This I stated in the interest of', 'under the direction of a free will.”', *_PELAGIUS),
     ('xiv.xvii-p2', '“This can be proved by the Scriptures:', 'receive the kingdom of the Most. High.’”', *_PELAGIUS),
-    ('xiv.xx-p2', '“In thee piety may find a dwelling-place,', 'despises, may be honoured by thee alone.”', *_PELAGIUS),
-    ('xiv.xx-p2', '“O how happy and blessed art thou,', 'shelter on earth only in thy heart!”', *_PELAGIUS),
-    ('xiv.xx-p2', '“He worthily raises his hands to God,', 'that Thou wouldst have mercy upon me.’”', *_PELAGIUS),
     ('xiv.xx-p2', '“We asserted that a man could be', 'we at any time said such things.”', *_PELAGIUS),
     ('xiv.xxviii-p2', '“Concerning a man’s being able indeed to', 'hold, or have ever held, these opinions.”', *_PELAGIUS),
     ('xiv.xxxii-p2', '“It has,” says he, “been asserted by', 'purity the Lord wishes her to continue.”', *_PELAGIUS),
@@ -1964,7 +1969,6 @@ _NPNF105_QUOTATIONS = (
     ('xiv.xxxvi-p2', '“We have certainly said so much; but', 'He conferred them on the Apostle Paul.”', *_PELAGIUS),
     ('xiv.xlvii-p2', '“I say again, that these opinions, even', 'different from her, let him be anathema.”', *_PELAGIUS),
     ('xiv.lviii-p2', '“By the sentence of fourteen bishops our', 'set which was conspiring together for evil.”', *_PELAGIUS),
-    ('xiv.lxix-p2', '“Now how can anybody,” asks the author,', 'is distinctly declared to be a stranger?”', *_CAELESTIUS),
     ('xv.iii.ii-p2', '“I anathematize the man who either thinks', 'endeavour to disannul it deserve everlasting punishment.”', *_PELAGIUS),
     ('xv.iii.v-p2', '“We distinguish,” says he, “three things, arranging', 'solely about that which may possibly be.”', *_PELAGIUS),
     ('xv.iii.viii-p2', '“We are supposed by very ignorant persons', 'required to do by their free will.”', *_PELAGIUS),
@@ -2157,6 +2161,10 @@ _CLOSING_ONLY = re.compile(r"^[\s”’\"'.,;:!?)\]]+$")
 # quotations of one speaker ("He says:", "And he adds the names of some women,—"), goes
 # with the quotation, as "Faustus said:" does; a sentence of his own does not.
 _LEAD_IN_FILES = frozenset({"npnf105.xml"})
+# A lead-in names the speaking or writing; "Observe, indeed, how cautiously he expresses
+# himself:" is Augustine's remark on it and stays his.
+_SAYING = re.compile(r"\b(?:say|says|said|saying|writes|writing|declare|declares|stated|"
+                     r"remark|adds|enumerates|words)\b")
 _LEAD_IN_MAX = 60
 
 
@@ -2225,6 +2233,7 @@ def _split_quotations(filename, root, parent_map) -> None:
                 gap = text[before:a]
                 # Not a sentence of his own ("Mark also what follows."), which stays his.
                 if gap.strip() and len(gap.strip()) <= _LEAD_IN_MAX \
+                        and _SAYING.search(gap) \
                         and not gap.strip().endswith((".", "?", "!")) and (
                         not joined or joined[-1][2] == who):
                     if joined:
@@ -2529,6 +2538,8 @@ _LISTED_NOTES_FILES = {"npnf111.xml": "npnf111_notes.json", "npnf112.xml": "npnf
 # the other volumes print them ("2. And…").
 _BRACKETED_SECTIONS = frozenset({"npnf112.xml", "npnf114.xml"})
 _BRACKETED_SECTION = re.compile(r"\[(\d+)\.?\]")
+# NPNF1-05's Benedictine chapter numbers inside the text, with the space after them.
+_NPNF105_INLINE_CHAPTER = re.compile(r"(?:(?<=\s)|^)\[[IVXLC]+\.(?: [Aa]nd [IVXLC]+\.)?\]\s*")
 # The Oxford translators of the homilies on Acts mark with letters, "(a)" to "(p)", the
 # order in which the misplaced parts lie in the manuscripts, and label the recapitulation
 # of the reading ("(Recapitulation.)", "(Recapitulation of v. 22–31)"), their own words
