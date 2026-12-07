@@ -495,7 +495,9 @@ def test_volume_scope_matches_the_adapter():
         # 5.6b: Webb's Devotions are read only where the adapter reads them.
         "../theologians/anselm-devotions.xml": theologians.DEVOTIONS_SCOPE,
         # 5.6b: Tauler's 1498 sermons are read only where the adapter reads them.
-        "../theologians/tauler-inner_way.xml": theologians.TAULER_SCOPE}
+        "../theologians/tauler-inner_way.xml": theologians.TAULER_SCOPE,
+        # 5.6b: the Cell of Self-Knowledge is read only where the adapter reads it.
+        "../theologians/gardner-cell.xml": theologians.CELL_SCOPE}
 
 
 def test_npnf204_coverage_reads_only_its_works():

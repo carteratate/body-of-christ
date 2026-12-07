@@ -80475,6 +80475,25 @@
   "added_on": "2026-11-12"
  },
  {
+  "id": "rm-10647",
+  "scope": "class",
+  "collection": "medieval",
+  "document_id": "03cb2d4b-b43c-5837-b0de-5bc91cfd6a7f",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Edmund G. Gardner's notes (ThML <note>) in the six treatises built: glosses, variant readings and sources; only their count is kept, as editor_note_count, and their Scripture references as footnotes.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 276
+  },
+  "judgment": null,
+  "added_by": "5.6b",
+  "added_on": "2026-12-05"
+ },
+ {
   "id": "rm-10615",
   "scope": "class",
   "collection": "medieval",
@@ -80709,6 +80728,25 @@
   "added_on": "2026-11-28"
  },
  {
+  "id": "rm-10650",
+  "scope": "class",
+  "collection": "medieval",
+  "document_id": "3ac889d8-ad8a-5483-af4b-4260c5af6e52",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Gibbons's footnotes (Project Gutenberg prints them after the index, called by number in parentheses): his authorities and Scripture references; only their count is kept, as editor_note_count, and the Scripture references that name their book as footnotes (380, one whose stop the source drops, \"Heb. ii 11.\", read as meant; an \"Ibid.\" reference names none and is counted only).",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 545
+  },
+  "judgment": null,
+  "added_by": "5.6b",
+  "added_on": "2026-12-05"
+ },
+ {
   "id": "rm-10601",
   "scope": "class",
   "collection": "medieval",
@@ -80745,6 +80783,25 @@
   "judgment": null,
   "added_by": "5.6b",
   "added_on": "2026-11-23"
+ },
+ {
+  "id": "rm-10648",
+  "scope": "class",
+  "collection": "medieval",
+  "document_id": "4d943ba9-5798-578f-9b01-76c7831c3997",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Frances Bevan's notes, printed after the book and called in the extracts built; only their count is kept, as editor_note_count. One note, note 8, is called in the extracts built: its Scripture reference (Isaiah lx. 19, 20) is kept as a footnote and its remark counted.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 1
+  },
+  "judgment": null,
+  "added_by": "5.6b",
+  "added_on": "2026-12-05"
  },
  {
   "id": "rm-10611",
@@ -81047,6 +81104,25 @@
   "added_on": "2026-11-23"
  },
  {
+  "id": "rm-10646",
+  "scope": "class",
+  "collection": "medieval",
+  "document_id": "9490505e-f6e5-51b8-8062-cb1e146f326a",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Frances Comper's notes (ThML <note>) in the texts built: glosses of archaic words and remarks, none a Scripture reference, among them her note that she left out a passage of Book I, ch. xii, which a passage note now says; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 11
+  },
+  "judgment": null,
+  "added_by": "5.6b",
+  "added_on": "2026-12-05"
+ },
+ {
   "id": "rm-10614",
   "scope": "class",
   "collection": "medieval",
@@ -81201,6 +81277,25 @@
   "judgment": null,
   "added_by": "5.6b",
   "added_on": "2026-11-27"
+ },
+ {
+  "id": "rm-10649",
+  "scope": "class",
+  "collection": "medieval",
+  "document_id": "ade0e50a-7039-52ba-a24f-d3a6f57f74c5",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Manning's notes to his lectures (ThML <note>), called in the passages: two citations (Chillingworth's Works, St Leo's letter to Marcian) and seven Scripture references; only their count is kept, as editor_note_count, and the seven Scripture references are kept as footnotes.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 9
+  },
+  "judgment": null,
+  "added_by": "5.6b",
+  "added_on": "2026-12-05"
  },
  {
   "id": "rm-10610",
@@ -81431,6 +81526,25 @@
   "added_on": "2026-12-04"
  },
  {
+  "id": "rm-10651",
+  "scope": "class",
+  "collection": "medieval",
+  "document_id": "dbae1e36-3351-5963-abc4-1e448eafb63f",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Benson's four footnotes (Project Gutenberg prints them after their paragraphs, \"[Footnote 1: …]\"): when two sermons were preached, and whom two passages refer to (Huxley; Francis Thompson's Health and Holiness); none a Scripture reference; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 4
+  },
+  "judgment": null,
+  "added_by": "5.6b",
+  "added_on": "2026-12-05"
+ },
+ {
   "id": "rm-10612",
   "scope": "class",
   "collection": "medieval",
@@ -81448,6 +81562,120 @@
   "judgment": null,
   "added_by": "5.6b",
   "added_on": "2026-11-27"
+ },
+ {
+  "id": "rm-10652",
+  "scope": "class",
+  "collection": "medieval",
+  "document_id": "ddbc7996-a591-52de-b7b1-32db5561afc7",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Benson's seven footnotes (Project Gutenberg prints them after each chapter, under \"FOOTNOTES:\"): Zola's novel, the registered cures, the date of the visit and other remarks; none a Scripture reference; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 7
+  },
+  "judgment": null,
+  "added_by": "5.6b",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-10655",
+  "scope": "class",
+  "collection": "medieval",
+  "document_id": "e68d99a3-e066-5ac6-acb5-beae88e205d6",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Joseph Rickaby's seven notes to his translation (Project Gutenberg prints them after it, \"[Footnote n: …]\"): Newman on the Fathers, the Latin behind his English, and asides; none opens with a Scripture reference; only their count is kept, as editor_note_count. One says he paraphrased a sentence of the Tenth Reason; that chapter carries a passage note instead.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 7
+  },
+  "judgment": null,
+  "added_by": "5.6b",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-10645",
+  "scope": "class",
+  "collection": "medieval",
+  "document_id": "e781bd12-6c7a-534e-a786-63dded3af173",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Evelyn Underhill's notes (ThML <note>), called in the passages: commentary and the Flemish words translated, none a Scripture reference; only their count is kept, as editor_note_count. The notes inside heading lines leave with them uncounted.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 51
+  },
+  "judgment": null,
+  "added_by": "5.6b",
+  "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-10653",
+  "scope": "class",
+  "collection": "medieval",
+  "document_id": "e855ebc6-71d5-5800-ac93-204bb3ca3e1a",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Belloc's 26 notes (Project Gutenberg prints them inside his paragraphs, \"[Footnote: …]\"): his evidence, sources and asides; none a Scripture reference; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 26
+  },
+  "judgment": null,
+  "added_by": "5.6b",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-10654",
+  "scope": "class",
+  "collection": "medieval",
+  "document_id": "ea6b2ed9-78b2-5f74-aba2-109d3239ba5e",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Belloc's eight notes (Project Gutenberg prints them after the text, under \"FOOTNOTES\"): his authorities and asides; none a Scripture reference; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 8
+  },
+  "judgment": null,
+  "added_by": "5.6b",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-10656",
+  "scope": "class",
+  "collection": "medieval",
+  "document_id": "eaff0614-6667-5bf8-86a5-0c188f2781a6",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Rickaby's 21 footnotes (Project Gutenberg prints each after its paragraph, \"[Footnote n: …]\"): his authorities and asides; none opens with a Scripture reference; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 21
+  },
+  "judgment": null,
+  "added_by": "5.6b",
+  "added_on": "2026-12-06"
  },
  {
   "id": "rm-10605",
