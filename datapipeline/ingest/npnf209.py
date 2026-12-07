@@ -119,6 +119,10 @@ def prepare(root, parent_map) -> None:
     CONTINUES.clear()
     RUNS.clear()
     divs = {e.get("id"): e for e in root.iter() if e.get("id")}
+    # The transcription loses the space after "Blasphemia" in Hilary's caption over it.
+    for i in divs[f"{_SYN}-p17"].iter("i"):
+        if (i.text or "").startswith("composed"):
+            i.text = " " + i.text
     for q in QUOTES:
         # The work's paragraphs in reading order, wherever its sections now hold them.
         ids = [b.get("id") for e in root.iter() if e.tag.startswith("div")

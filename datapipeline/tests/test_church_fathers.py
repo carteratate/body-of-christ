@@ -1494,6 +1494,8 @@ def test_npnf209_creeds_are_credited_to_their_councils(hilary):
     first = next(p for p in synodis.passages if p.work_key == antioch[0].work_key)
     assert first.content.startswith("An exposition of the faith of the Church made at the")
     assert first.metadata["headings"][0]["role"] == "heading"
+    blasphemy = next(p for p in synodis.passages if p.chapter_label.startswith("Section 11"))
+    assert blasphemy.content.startswith("A copy of the Blasphemia composed at Sirmium")
 
 
 def test_npnf209_philippopolis_creed_is_cut(hilary):
