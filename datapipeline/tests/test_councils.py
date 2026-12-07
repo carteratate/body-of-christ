@@ -7,7 +7,16 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 import pytest
 from bs4 import BeautifulSoup
-from ingest.councils import build_vatican2, build_documents
+
+import build_cache
+from ingest import councils
+from ingest.councils import build_vatican2
+
+
+def build_documents():
+    """The councils build from the real sources, through the build cache."""
+    return build_cache.cached(councils.build_documents)
+
 
 _SRC = os.path.join(os.path.dirname(os.path.dirname(__file__)), "sources", "councils")
 _vendored = os.path.exists(os.path.join(_SRC, "manifest.json"))

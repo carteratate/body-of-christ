@@ -13,6 +13,21 @@ def _pct(x: float) -> str:
     return f"{x * 100:.2f}%"
 
 
+def _typed_lines(workdir: WorkDir) -> list[str]:
+    """For a work built from a typed transcription: where its text comes from, and how its
+    disagreements with the OCR were settled."""
+    config = workdir.config
+    if not config.typed:
+        return []
+    from ocr.fixes import read_fixes
+    from ocr.typed import read_settled
+    return [f"- Text from the typed transcription ({config.typed['reader']}, "
+            f"{len(config.typed['files'])} files), compared word by word with the OCR below. "
+            f"Disagreements settled from the page images: {len(read_fixes(config.work))} "
+            f"tracked fixes, {len(read_settled(config.work))} read as the transcription.",
+            ""]
+
+
 def render(workdir: WorkDir, result: GateResult) -> str:
     config = workdir.config
     passages = workdir.passages()
@@ -50,6 +65,7 @@ def render(workdir: WorkDir, result: GateResult) -> str:
         "",
         "## 2. Clean-up",
         "",
+        *_typed_lines(workdir),
         f"- Page numbers read in the furniture agree with the page map on "
         f"{cleanup.get('page_map', {}).get('agree', 0)} of {cleanup.get('page_map', {}).get('read', 0)} pages.",
         "- Furniture removed: " + (", ".join(f"{k.replace('_', ' ')} {n}" for k, n in sorted(removals.items())) or "none") + ".",

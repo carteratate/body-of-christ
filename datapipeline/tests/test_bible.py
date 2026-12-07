@@ -805,7 +805,8 @@ _vendored = os.path.isdir(os.path.join(_ROOT, "sources", "bible", "eng-web-c_usf
 
 @pytest.fixture(scope="module")
 def vendored_docs():
-    return {d.title: d for d in build_documents()}
+    import build_cache
+    return {d.title: d for d in build_cache.cached(build_documents)}
 
 
 @pytest.mark.skipif(not _vendored, reason="WEB-C USFM not vendored")
