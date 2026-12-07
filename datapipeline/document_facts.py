@@ -227,7 +227,8 @@ FATHERS_DATES = {
     # at Constantinople, 403-404, published after his death from Constantine's notes.
     _CF + "npnf114/iv": (391, "c. 391", "II (Spanish), John Chrysostom, p. 488"),
     _CF + "npnf114/v": (403, "403 or 404", "II (Spanish), John Chrysostom, p. 500"),
-    _CF + "npnf113/v.vi": (381, "between 381 and 398", "II (Spanish), John Chrysostom, p. 500"),    # NPNF2-05 (5.6a part 2): Quasten vol. III, read in the Spanish edition (Patrología II,
+    _CF + "npnf113/v.vi": (381, "between 381 and 398", "II (Spanish), John Chrysostom, p. 500"),
+    # NPNF2-05 (5.6a part 2): Quasten vol. III, read in the Spanish edition (Patrología II,
     # BAC 1978), else the volume's own table of dates.
     _CF + "npnf205/viii.i": (380, "c. 380 to 383", "II (Spanish), Gregory of Nyssa, p. 286"),
     _CF + "npnf205/viii.ii": (380, "c. 380 or 381", "II (Spanish), Gregory of Nyssa, p. 286"),
@@ -327,7 +328,8 @@ FATHERS_GENRES = {
                                   # 5.6a, NPNF2-04: the Life of Antony, the History of the
                                   # Arians, the Historia Acephala and the Festal Index.
                                   "npnf204/xvi.ii", "npnf204/xx.ii", "npnf204/xxv.ii.ii",
-                                  "npnf204/xxv.iii.ii")},    # NPNF2-05 (5.6a part 2): the treatises addressed to one person (To Eustathius, To
+                                  "npnf204/xxv.iii.ii")},
+    # NPNF2-05 (5.6a part 2): the treatises addressed to one person (To Eustathius, To
     # Ablabius, To Simplicius, On Pilgrimages) are letters; On the Soul and the Resurrection
     # is a dialogue.
     _CF + "npnf205/viii.i": "treatise",

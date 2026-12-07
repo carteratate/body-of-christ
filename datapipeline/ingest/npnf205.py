@@ -36,9 +36,9 @@ _BOOK = re.compile(r"^Book ([IVXLC]+)$")
 _EUNOMIUS_SECTION = re.compile(r"^viii\.i\.([ivxl]+)\.([ivxl]+)$")
 
 # Against Eunomius's two letters: their heads print only the number; the address is the
-# letter's own first line, which stays in the text.
-LETTER_TITLES = {"viii.i.i": ("Letter I", "Gregory to Peter, Bishop of Sebasteia"),
-                 "viii.i.ii": ("Letter II", "Peter to Gregory")}
+# letter's own first line, which stays in the text (`church_fathers._NPNF_CASED`).
+LETTER_TITLES = {"viii.i.i": ("Letter I", "To his brother Peter, Bishop of Sebasteia"),
+                 "viii.i.ii": ("Letter II", "To his brother Gregory")}
 # On the Making of Man's dedication to Peter, which the volume prints without a head, and
 # a title CCEL's div gives in straight quotes.
 NAMED = {"x.ii.ii.i": "To his brother Peter", "viii.v": "On \u201cNot Three Gods\u201d",

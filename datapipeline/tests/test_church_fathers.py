@@ -1459,8 +1459,13 @@ def test_npnf205_builds_gregory_of_nyssas_works(nyssa):
     assert {d.author for d in nyssa.values()} == {"Gregory of Nyssa"}
     eunomius = nyssa["viii.i"]
     labels = _nyssa_labels(eunomius)
-    assert labels[:3] == ["Letter I. Gregory to Peter, Bishop of Sebasteia",
-                          "Letter II. Peter to Gregory", "Book I, Section 1"]
+    assert labels[:3] == ["Letter I. To his brother Peter, Bishop of Sebasteia",
+                          "Letter II. To his brother Gregory", "Book I, Section 1"]
+    # The letters' own address lines stay in the text.
+    letters = [p for p in eunomius.passages if p.chapter_key in ("viii.i.i", "viii.i.ii")]
+    assert letters[0].content.startswith("Gregory to his brother Peter, Bishop of Sebasteia.")
+    assert any(p.content.startswith("To his most pious brother Gregory. Peter greeting in the "
+                                    "Lord.") for p in letters)
     assert labels[-1] == "Book XII, Section 5"
     # The scribes' section summaries are cut (rule G).
     text = " ".join(p.content for p in eunomius.passages)

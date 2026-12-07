@@ -1458,7 +1458,12 @@ _NPNF_CASED = {("npnf109.xml", k): v for k, v in (
     ("xviii.v-p1", "To the beloved brother John, Innocent."),
     ("xviii.vi-p1", "Innocent, bishop, to presbyters and deacons, and to all the clergy and "
                     "people of the church of Constantinople, the brethren beloved who are "
-                    "subject to the bishop John, greeting."))}
+                    "subject to the bishop John, greeting."))} | {
+    # NPNF2-05: the address lines of Gregory's letter to Peter and Peter's reply, before
+    # Against Eunomius, from which CCEL took the divs' titles.
+    ("npnf205.xml", "viii.i.i-p3"): "Gregory to his brother Peter, Bishop of Sebasteia.",
+    ("npnf205.xml", "viii.i.ii-p2"): "To his most pious brother Gregory. Peter greeting in "
+                                     "the Lord."}
 # Transmitted titles the volume prints in a body paragraph's class (the Instructions).
 _CHRYSOSTOM_TITLES = frozenset({"ix.ii-p4", "ix.iii-p2"})
 _CHRYSOSTOM_NUMBER = re.compile(r"^(Book|Letter|Homily) ([IVXLC]+)\.?\s*(.*)$")
