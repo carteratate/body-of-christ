@@ -356,14 +356,14 @@ _BALMES_FP_FOREIGN: dict[str, tuple[int, ...]] = {
         1964, 1965, 1966, 1967, 1969, 1970, 1971, 1973, 1974, 1975, 1976, 1977, 1978, 1979,
         1981, 1982, 1983, 1984, 1985, 1987, 1988, 1989, 1990, 1991, 1992, 1993, 1994, 1995,
         1996, 1997, 1998, 1999, 2015, 2016, 2018, 2019, 2020),
-    "pg49244.txt": (2124, 2126, 2129, 2130, 2132, 2134, 2136, 2137, 2138, 2139, 2140, 2142,
-                    2148, 2149, 2151, 2154)}
+    "pg49244.txt": (2125, 2127, 2130, 2131, 2133, 2135, 2137, 2138, 2139, 2140, 2141, 2143,
+                    2149, 2150, 2152, 2155)}
 # And Latin that test reads as English, Augustine's "Video igitur tempus …"; with the
 # eight lines that name the speaker over each letter of Leibniz and Clarke ("Clarke
 # Answered:", "Reply of Leibnitz."), which stand over French only.
 _BALMES_FP_LATIN: dict[str, tuple[int, ...]] = {
     "pg48149.txt": (1950, 1952, 1956, 1960, 1968, 1972, 1980, 1986),
-    "pg49244.txt": (2131,)}
+    "pg49244.txt": (2132,)}
 # Kept, though test reads it as foreign: Note 10's sentence in Balmes's English before the
 # Latin of Leibniz it quotes ("In his dissertation on the Platonic philosophy he combats
 # …"), its quotation approved with the others.
@@ -2913,10 +2913,26 @@ _BALMES_FP_BOOK = re.compile(r"^BOOK (FIRST|SECOND|THIRD|FOURTH|FIFTH|SIXTH|SEVE
                              r"NINTH|TENTH)\.$")
 _BALMES_FP_NOTES = re.compile(r"^NOTES? TO BOOK ([A-Z]+)\.$")
 _BALMES_FP_ON = re.compile(r"^ON (CHAPTERS?) (.+?)\.?$")
-# Book VIII, Chapter V's series printed in both directions, its dots set as a row
-# (".......... e, d, c, b, | a, b, …"): read with an ellipsis, it stays its own paragraph.
-BALMES_FP_SERIES = (".......... _e_, _d_, _c_, _b_, | _a_, _b_, _c_, _d_, _e_, ..........\n",
-                    "… _e_, _d_, _c_, _b_, | _a_, _b_, _c_, _d_, _e_, …\n")
+# Volume II's rows of dots that cleaning would lose, read as ellipses (`book_fixes`): a
+# run at a paragraph's end is dropped, a paragraph opening on one is joined to the one
+# before, and spaced dots go. Book VIII, Chapter V's series printed in both directions
+# (".......... e, d, c, b, | a, b, …"), and Chapter IX's continued to the right; the two
+# quotations of Fichte in Book IX, Chapter XVIII that open on dots, the first after a
+# printer's rule; Book VII, Chapter XIII's two terms set over two instants, a line each
+# ("not-A .. A." over "M .... N."); and Book X, Chapter XIV's series "A. B. … F. . . . .".
+BALMES_FP_FIXES = (
+    (".......... _e_, _d_, _c_, _b_, | _a_, _b_, _c_, _d_, _e_, ..........\n",
+     "… _e_, _d_, _c_, _b_, | _a_, _b_, _c_, _d_, _e_, …\n"),
+    ("Set us the series _a_, _b_, _c_, _d_, _e_, ..........\n",
+     "Set us the series _a_, _b_, _c_, _d_, _e_, …\n"),
+    ("supposed in the _me_....\n\n       *       *       *       *       *\n\n"
+     "... \"The conception of reality",
+     "supposed in the _me_ …\n\n       *       *       *       *       *\n\n"
+     "… \"The conception of reality"),
+    ("\n... \"If _me_ = _me_, all is supposed which is supposed in the _me_....\n",
+     "\n… \"If _me_ = _me_, all is supposed which is supposed in the _me_ …\n"),
+    ("  not-A .. A.\n  M .... N.\n", "  not-A … A.\n\n  M … N.\n"),
+    ("B. C. D. E. F. . . . . . . . . . the motion", "B. C. D. E. F. … the motion"))
 _ORDINALS = {"FIRST": "I", "SECOND": "II", "THIRD": "III", "FOURTH": "IV", "FIFTH": "V",
              "SIXTH": "VI", "SEVENTH": "VII", "EIGHTH": "VIII", "NINTH": "IX", "TENTH": "X"}
 
@@ -4460,7 +4476,7 @@ WORKS: tuple[ThmlWork, ...] = (
                translation=BROWNSON_1856, chapters=_balmes_fp_chapters(f"pg{n}.txt"),
                genre="treatise", title_classes=frozenset({_HEADING_CLASS}), ebook=n,
                note_style=gutenberg_text.NoteStyle(inline=True), book_fixes=fixes)
-      for n, v, fixes in ((48149, "I", ()), (49244, "II", (BALMES_FP_SERIES,)))),
+      for n, v, fixes in ((48149, "I", ()), (49244, "II", BALMES_FP_FIXES))),
     ThmlWork(file="anonymous2-cloud.xml", url="https://ccel.org/ccel/a/anonymous2/cloud.xml",
              title="The Cloud of Unknowing", author="Anonymous", year=1375,
              translation=UNDERHILL_1922, chapters=_cloud_chapters, genre="treatise",

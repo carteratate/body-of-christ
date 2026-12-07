@@ -2253,8 +2253,11 @@ def test_fundamental_philosophy_is_a_document_a_volume():
         assert gone not in text, gone
     assert not re.search(r"\[\d+\]", text)                 # the footnotes (rule G)
     assert "created the world from nothing.(1)" in text      # a caller to his notes stays
-    # Book VIII's series printed both ways stays a paragraph of its own.
-    assert "\n\n… e, d, c, b, | a, b, c, d, e, …\n\n" in _text(two)
+    # Rows of dots stay, as ellipses, and the paragraphs around them stay apart.
+    for kept in ("\n\n… e, d, c, b, | a, b, c, d, e, …\n\n", "series a, b, c, d, e, …\n\n",
+                 "supposed in the me …\n\n… \"The conception", "it.\"\n\n… \"If me = me",
+                 "\n\nnot-A … A.\n\nM … N.\n\n", "E. F. … the motion of A"):
+        assert kept in _text(two), kept
     assert [sum(p.metadata.get("editor_note_count", 0) for p in d.passages)
             for d in (one, two)] == [60, 99]
 
@@ -2263,7 +2266,7 @@ def test_fundamental_philosophy_withholds_exactly_its_untranslated_paragraphs():
     """`_BALMES_FP_FOREIGN` is what rule E's test finds mostly foreign, æ and œ read as ae
     and oe; `_BALMES_FP_LATIN` are Latin it reads as English and the speakers' lines over
     the letters of Leibniz and Clarke."""
-    from checks.language import _ENGLISH, mostly_foreign
+    from checks.language import mostly_foreign
     from ingest import gutenberg_text as G
     from normalize.text import _LIGATURES
     for file in ("pg48149.txt", "pg49244.txt"):
@@ -2276,11 +2279,12 @@ def test_fundamental_philosophy_withholds_exactly_its_untranslated_paragraphs():
                  if k not in apparatus and mostly_foreign(t.translate(_LIGATURES))}
         kept = set(T._BALMES_FP_KEPT.get(file, ()))
         assert found - kept == set(T._BALMES_FP_FOREIGN[file]) and kept <= found
-        for k in T._BALMES_FP_LATIN[file]:
-            words = re.findall(r"[^\W\d_]+", texts[k - 1].translate(_LIGATURES).lower())
-            assert not [w for w in words if w in _ENGLISH and w not in (
-                "in", "a", "his", "non", "sit", "i", "est", "clarke", "leibnitz", "reply",
-                "of", "answered", "answer", "s", "replied", "quam", "an")], texts[k - 1][:60]
+        # The speakers' lines over the French letters, and Augustine's Latin.
+        assert [texts[k - 1][:20] for k in T._BALMES_FP_LATIN[file]] == {
+            "pg48149.txt": ["Clarke Answered:", "Leibnitz Replied:", "Clarke Answered:",
+                            "Reply of Leibnitz.", "Clarke's Answer:", "Reply of Leibnitz:",
+                            "Clarke's Answer:", "Reply of Leibnitz:"],
+            "pg49244.txt": ['"Video igitur tempus']}[file]
     text = _text(_fp("I")) + _text(_fp("II"))
     for kept in ("In his dissertation on the Platonic philosophy he combats",
                  "Leibnitz and Clarke had a very interesting dispute on space",
