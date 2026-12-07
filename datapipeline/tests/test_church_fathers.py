@@ -1313,10 +1313,9 @@ def test_npnf106_builds_the_gospel_works_and_sermons():
     authors = {w.work_key: w.author for w in sermons.works}
     credited = [p for p in sermons.passages
                 if authors.get(p.work_key, "Augustine") not in ("Augustine",)]
-    assert [(p.content[:30], authors[p.work_key]) for p in credited] == [
-        ("“For this reason was it said,", "Maximinus the Arian")]
-    text = "
-".join(p.content for d in (mount, harmony, sermons) for p in d.passages)
+    assert [authors[p.work_key] for p in credited] == ["Maximinus the Arian"]
+    assert credited[0].content.startswith("“For this reason was it said,")
+    text = "\n".join(p.content for d in (mount, harmony, sermons) for p in d.passages)
     # The editors' heads go: the Benedictine number line, where a sermon was preached,
     # the books' summaries.
     assert "Benedictine Edition" not in text and "[LII. Ben.]" not in text
