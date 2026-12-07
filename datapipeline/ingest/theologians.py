@@ -1175,6 +1175,10 @@ TEXT_APPARATUS = {
                     ("⎧…", "We begin by defining what we mean by the words “the Church,” or "
                            "that body of pronouncement by the Church which we call “the "
                            "Faith.”")),
+    # Jarrett's Abiding Presence: the title page, the censors' and the imprimatur before
+    # his preface; the contents and Leo XIII's Divinum Illud Munus (1897), which the book
+    # prints before Jarrett's chapters and the corpus holds from vatican.va.
+    "pg34855.txt": ((None, "PREFACE"), ("TABLE OF CONTENTS", "GOD'S PRESENCE")),
     "pg21859.txt": ((None, "PREFATORY NOTICE."),
                     ("THE TURKS.", ("I.", "THE MOTHER COUNTRY OF THE TURKS.")),
                     ("CHRONOLOGICAL TABLES.", None)),
@@ -2183,6 +2187,36 @@ def _history_chapters(root):
         return "text"
 
     return _text_chapters(_cut(paras, classify, "pg78085.txt", loose=False))
+
+
+# The Abiding Presence of the Holy Ghost in the Soul (Newman Bookshop; imprimatur 21 March
+# 1918): Bede Jarrett's preface and his twenty-six short chapters, each under its own heading
+# in capitals, level 1. Left out (`TEXT_APPARATUS`): the title page, the nihil obstats and
+# imprimatur, the contents, and Leo XIII's encyclical on the Holy Spirit with its note,
+# which the book prints first and the corpus holds from vatican.va (excerpt-only there). The preface's
+# signature, place and date are text.
+
+
+# The preface's signature and place, in capitals.
+_JARRETT_SIGNATURE = frozenset({"BEDE JARRETT, O. P.", "THE RECTORY OF OUR LADY OF LOURDES,"})
+
+
+def _jarrett_chapters(root):
+    paras = list(root[0])
+    apparatus = text_apparatus("pg34855.txt", [_text(p) for p in paras])
+
+    def classify(k, text, unit):
+        if k in apparatus:
+            return "drop"
+        if text == "PREFACE":
+            return _Unit(None, "Preface")
+        if text in _JARRETT_SIGNATURE:
+            return "text"
+        if _caps(text) and len(text) < 80:
+            return _Unit(None, _caps_title(text))
+        return "text"
+
+    return _text_chapters(_cut(paras, classify, "pg34855.txt", loose=False))
 
 
 # The Idea of a University (no title page in the file): the preface; the nine discourses
@@ -4058,6 +4092,11 @@ WORKS: tuple[ThmlWork, ...] = (
              title_classes=frozenset({_HEADING_CLASS}), ebook=78085,
              note_style=gutenberg_text.NoteStyle(
                  heading="FOOTNOTES", end=re.compile(r"^Transcriber’s Note$"))),
+    # Bede Jarrett, O.P., wrote in English: no translation.
+    ThmlWork(file="pg34855.txt", url="https://www.gutenberg.org/cache/epub/34855/pg34855.txt",
+             title="The Abiding Presence of the Holy Ghost in the Soul", author="Bede Jarrett",
+             year=1918, translation=None, chapters=_jarrett_chapters, genre="other",
+             title_classes=frozenset({_HEADING_CLASS}), ebook=34855),
     ThmlWork(file="pg48927.txt", url="https://www.gutenberg.org/cache/epub/48927/pg48927.txt",
              title="The Dream of Gerontius", author="John Henry Newman", year=1865,
              translation=None, chapters=_gerontius_chapters, genre="poem",

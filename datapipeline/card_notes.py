@@ -620,6 +620,7 @@ WRITTEN_IN_ENGLISH = frozenset({
     "eaff0614-6667-5bf8-86a5-0c188f2781a6",   # Moral Philosophy
     "e855ebc6-71d5-5800-ac93-204bb3ca3e1a",   # Europe and the Faith
     "ea6b2ed9-78b2-5f74-aba2-109d3239ba5e",   # The Catholic Church and History
+    "b7080260-e46c-57c0-82eb-9d9bfd336f41",   # The Abiding Presence of the Holy Ghost in the Soul
 })
 
 

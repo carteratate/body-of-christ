@@ -1549,6 +1549,11 @@
    "covered_chars": 755113,
    "pct": 100.0
   },
+  "medieval/../theologians/pg34855.txt": {
+   "body_chars": 103677,
+   "covered_chars": 103677,
+   "pct": 100.0
+  },
   "medieval/../theologians/pg35110.txt": {
    "body_chars": 750416,
    "covered_chars": 749948,
@@ -4735,6 +4740,13 @@
    "source_file": "pastoralis-officii.html",
    "body_chars": 8940,
    "covered_chars": 8940,
+   "pct": 100.0
+  },
+  "b7080260-e46c-57c0-82eb-9d9bfd336f41": {
+   "collection": "medieval",
+   "source_file": "../theologians/pg34855.txt",
+   "body_chars": 103677,
+   "covered_chars": 103677,
    "pct": 100.0
   },
   "b72bdc2f-d454-555e-ae4d-a582c13cfbce": {

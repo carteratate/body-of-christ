@@ -78,6 +78,7 @@ def test_the_documents_under_the_collection_key():
                             "Some Letters of Saint Bernard",
                             "St. Francis of Assisi",
                             "Ten Reasons",
+                            "The Abiding Presence of the Holy Ghost in the Soul",
                             "The Adornment of the Spiritual Marriage, The Sparkling Stone, "
                             "The Book of Supreme Truth",
                             "The Autobiography of St. Ignatius",
@@ -116,7 +117,7 @@ def test_the_documents_under_the_collection_key():
                             "John Tauler", "John of Ruusbroec",
                             "Richard Rolle", "Mechthild of Magdeburg", "Robert Hugh Benson",
                             "Henry Edward Manning", "James Gibbons",
-                            "Joseph Rickaby", "Hilaire Belloc", "Edmund Campion")
+                            "Joseph Rickaby", "Hilaire Belloc", "Edmund Campion", "Bede Jarrett")
         # The source key is the file's path under sources/.
         assert "../" + d.metadata["source_key"] == d.metadata["source_file"]
     assert (_castle().year, _life().year) == (1577, 1565)
@@ -2124,3 +2125,19 @@ def test_catholic_church_and_history_is_the_editors_preface_and_four_chapters():
                  "The object of the author has been"):
         assert gone not in text, gone
     assert sum(p.metadata.get("editor_note_count", 0) for p in doc.passages) == 8
+
+
+# --------------------------------------------------------------------------- Jarrett
+
+
+def test_abiding_presence_is_jarretts_preface_and_chapters_without_the_encyclical():
+    doc = _built()["The Abiding Presence of the Holy Ghost in the Soul"]
+    labels = _labels(doc)
+    assert labels[:3] == ["Preface", "God's Presence", "Degrees of God's Presence"]
+    assert labels[-1] == "Grace" and len(labels) == 27
+    assert (doc.year, doc.translation) == (1918, None)
+    text = _text(doc)
+    # Leo XIII's encyclical, which the book prints first, is out (the corpus holds it).
+    for gone in ("VENERABLE BRETHREN", "LEO XIII, POPE", "IMPRIMATUR", "TABLE OF CONTENTS"):
+        assert gone not in text, gone
+    assert "BEDE JARRETT, O. P." in text                      # the preface's signature

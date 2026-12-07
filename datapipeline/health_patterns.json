@@ -271,7 +271,8 @@
    "eaff0614-6667-5bf8-86a5-0c188f2781a6",
    "e855ebc6-71d5-5800-ac93-204bb3ca3e1a",
    "e68d99a3-e066-5ac6-acb5-beae88e205d6",
-   "ea6b2ed9-78b2-5f74-aba2-109d3239ba5e"
+   "ea6b2ed9-78b2-5f74-aba2-109d3239ba5e",
+   "b7080260-e46c-57c0-82eb-9d9bfd336f41"
   ],
   "authors": {
    "councils": [
@@ -903,6 +904,20 @@
     {
      "text": "The ruler is the servant of the good of the people, not of the will of the people, except inasmuch as--",
      "reason": "a sentence leading into its list"
+    }
+   ],
+   "b7080260-e46c-57c0-82eb-9d9bfd336f41": [
+    {
+     "text": "BEDE JARRETT, O. P.",
+     "reason": "the preface's signature"
+    },
+    {
+     "text": "THE RECTORY OF OUR LADY OF LOURDES,",
+     "reason": "the preface's place"
+    },
+    {
+     "text": "New York, February 11, 1918",
+     "reason": "the preface's date"
     }
    ]
   }
