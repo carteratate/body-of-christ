@@ -1647,9 +1647,16 @@ def build_document(entry: dict, collection: str, src_dir: str) -> Document:
             soup = BeautifulSoup(f.read(), "lxml")
     # A third tier of headings (`h4`) is marked level 3, one tier below the rest.
     levels = {" ".join(el.get_text(" ").split()): 3 for el in soup.find_all("h4")}
-    return document_from_tokens(entry, collection,
-                                tokens(soup, entry["slug"], articles=entry["slug"] in WITH_ARTICLES),
-                                heading_levels=levels)
+    toks = tokens(soup, entry["slug"], articles=entry["slug"] in WITH_ARTICLES)
+    if entry["slug"] in WITH_ARTICLES and len(toks) > 1 and toks[-1].kind == "closing" \
+            and toks[-2].kind == "article" and _DATING.match(toks[-1].text) \
+            and len(toks[-1].text) < _DATE_CARD_MAX:
+        # A papal document's dating line joins its last unit, as on every papal page
+        # (1.3a): Vultum Dei Quaerere's, after Art. 14.
+        last, date = toks[-2], toks[-1]
+        toks = toks[:-2] + [last._replace(text=f"{last.text}\n\n{date.text}",
+                                          segments=last.segments + date.segments)]
+    return document_from_tokens(entry, collection, toks, heading_levels=levels)
 
 
 def document_from_tokens(entry: dict, collection: str, toks: list[Token], *,

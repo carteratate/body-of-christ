@@ -108,6 +108,17 @@ def test_line_end_hyphens(text):
 
 
 @needs_pdf
+def test_a_line_the_text_layer_runs_into_a_note_or_splits_at_a_caller(text):
+    """A line ending in a broken word that the text layer runs on into the note below it
+    is kept, and the note left out; a line split at a note caller is one line, whatever
+    the next line's run-on (pp. 24, 37, 120 of the booklet)."""
+    assert "many of today’s problems have arisen because of feminine emancipation" in text
+    assert "there is a part of us that resists real human growth, and any moment" in text
+    assert "John Paul II, Catechesis (22 October 1980), 5:" not in text
+    assert "analytic and diversified approach”. Several decades ago, the Spanish bishops" in text
+
+
+@needs_pdf
 def test_the_document(document):
     assert (document.title, document.year, document.metadata["genre"]) == (
         "Amoris Laetitia", 2016, "apostolic-exhortation")
@@ -174,13 +185,35 @@ def test_vultum_dei_quaerere_reads_its_paragraphs_headings_and_articles(vdq):
         "Essential elements of the contemplative life",
         "Matters calling for discernment and renewed norms", "Formation"]
     assert "The witness offered by nuns" in chapters
-    assert chapters[-3:] == ["Conclusion and Regulations", "Final Provision", "Conclusion"]
+    assert chapters[-2:] == ["Conclusion and Regulations", "Final Provision"]   # the date joins Art. 14
     assert vdq.passages[0].content.startswith("Seeking the face of God has always")
     assert vdq.passages[-1].content.endswith("the fourth of my Pontificate.")
     text = "\n".join(p.content for p in vdq.passages)
     assert "VATICAN PRESS" not in text and "AAS" not in text and "­" not in text
     # No caller left after a word or its punctuation (a verse is "Lk 2:19.51").
     assert not re.search(r"(?<!\d)[a-z”’.,;]\d{1,3}\b", text)
+
+
+@needs_vdq
+def test_vultum_dei_quaerere_as_the_booklet_prints_it(vdq):
+    """Transcribed from the booklet's pages, not from the reading: paragraph breaks, the
+    subheads over Nos. 16 and 19, the line at the foot of p. 4 the text layer runs into a
+    note, and Art. 1's numbered and dashed items."""
+    by = {}
+    for p in vdq.passages:
+        by.setdefault(p.unit_label, []).append(p)
+    first = "\n\n".join(p.content for p in by["§1"])
+    assert [x[:20] for x in first.split("\n\n")] == [
+        "Seeking the face of ", "Saint Augustine eloq", "In seeking God, we q",
+        "Through Baptism, eve"]
+    assert "have a special meaning for all consecrated persons. This is particularly the case " \
+        "for contemplatives." in " ".join(p.content for p in by["§3"])
+    assert by["§16"][0].chapter_label == "Prayer"
+    assert by["§19"][0].chapter_label == "The centrality of the word of God"
+    art1 = "\n\n".join(p.content for p in by["Art. 1"]).split("\n\n")
+    assert [x[:24] for x in art1[1:]] == [
+        "1. Those canons of the C", "2. and, more specificall", "– the Apostolic Constitu",
+        "– the Instruction Inter ", "– the Instruction Verbi "]
 
 
 @needs_vdq
