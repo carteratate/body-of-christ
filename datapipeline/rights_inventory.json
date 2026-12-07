@@ -11865,6 +11865,24 @@
   "planned_for": null
  },
  {
+  "work": "Poems of Gerard Manley Hopkins",
+  "author": "Gerard Manley Hopkins",
+  "collection": "medieval",
+  "source_path": "theologians/pg22403.txt",
+  "document_id": "762b9768-b760-5ce2-bf12-434f6782c9e2",
+  "edition": "Poems of Gerard Manley Hopkins, now first published, edited with notes by Robert Bridges, Humphrey Milford, London, 1918; Project Gutenberg eBook #22403",
+  "translator": null,
+  "first_published": 1918,
+  "source_url": "https://www.gutenberg.org/cache/epub/22403/pg22403.txt",
+  "status": "pd-us-pre-1931",
+  "rights_holder": null,
+  "renewal_search": null,
+  "credit_line": "Sourced via Project Gutenberg",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null
+ },
+ {
   "work": "The Idea of a University",
   "author": "John Henry Newman",
   "collection": "medieval",

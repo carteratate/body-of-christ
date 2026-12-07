@@ -101,6 +101,10 @@ def unfold_columns(text: str, header: str, starts: tuple[int, ...]) -> str:
     return "\n".join(out)
 
 
+# In a book read as verse after a heading, a line's number in the margin, set off by one
+# space or more ("But Harry--in his hands he has flung 35"); a year ends no such line
+# ("drowned between midnight and morning of Dec. 7th. 1875").
+MARGIN_NUMBER = re.compile(r"(?<=[^\d\s])\s+\d{1,3}$")
 _HYPHEN_END = re.compile(r"[^\W\d_]-$")
 
 
@@ -126,7 +130,7 @@ def _indent(line: str) -> int:
     return len(line) - len(line.lstrip(" "))
 
 
-def paragraphs(text: str, verse: bool | int = False) -> list[tuple[str, bool]]:
+def paragraphs(text: str, verse: bool | int | str = False) -> list[tuple[str, bool]]:
     """The text's paragraphs, each on one line (its wrapped lines joined by a space, or
     with none after a line that ends in a word's hyphen: a transcriber wraps a compound
     there, "self-" over "knowledge"), italic marks and illustrations' captions out, each
@@ -134,22 +138,45 @@ def paragraphs(text: str, verse: bool | int = False) -> list[tuple[str, bool]]:
     Gerontius), the line numbers printed in the margin go, and a block whose every line is
     indented is verse: its lines are kept, joined by a line break. `verse` may give the
     indent in spaces (`VERSE_INDENT` for True); then a block indented `TITLE_INDENT` or
-    more is a title."""
+    more is a title. With `verse` the text of a heading (a book of short poems set flush or
+    barely indented: 5.6b's Hopkins), every block after that heading of two lines or more
+    that is not in italics (a poem's title) is verse, however it is indented."""
     out = []
-    indent = VERSE_INDENT if verse is True else int(verse)
+    from_here = False
+    indent = VERSE_INDENT if verse is True else (
+        int(verse) if verse and not isinstance(verse, str) else None)
     for block in re.split(r"\n[ \t]*\n", text):
         lines = [line for line in block.splitlines() if line.strip()]
-        if verse:
+        if isinstance(verse, str):
+            joined = _joined("\n".join(lines))
+            # A title's italics may run on into the next block ("_12" "The Windhover:"
+            # over "to Christ our Lord_"): a block with an italic mark unpaired is no verse.
+            if from_here and len(lines) > 1 and joined.count("_") % 2 == 0 \
+                    and not ALL_ITALIC.match(joined):
+                # A row of dots marking a gap in a fragment is no line of the poem.
+                # Spaced dots in a line (". . . when the cry within", "voluminous, . .")
+                # are an ellipsis, which the cleaner would otherwise join to the line
+                # before or close up into two stops.
+                para = "\n".join(re.sub(r"\.(?: \.)+", "…",
+                                         MARGIN_NUMBER.sub("", line.strip()))
+                                  for line in lines if not re.fullmatch(r"[.\s]+", line))
+                out.append((ITALIC.sub(r"\1", para), False))
+                continue
+            from_here = from_here or ITALIC.sub(r"\1", joined) == verse
+        elif verse:
             lines = [LINE_NUMBER.sub("", line) for line in lines]
-        if verse and lines and all(_indent(line) >= indent for line in lines) and not (
-                verse is not True and min(map(_indent, lines)) >= TITLE_INDENT):
-            para = "\n".join(line.strip() for line in lines)
-            out.append((ITALIC.sub(r"\1", para), False))
-            continue
+            if lines and all(_indent(line) >= indent for line in lines) and not (
+                    verse is not True and min(map(_indent, lines)) >= TITLE_INDENT):
+                para = "\n".join(line.strip() for line in lines)
+                out.append((ITALIC.sub(r"\1", para), False))
+                continue
         para = _joined("\n".join(lines))
         if not para or ILLUSTRATION.match(para):
             continue
-        out.append((ITALIC.sub(r"\1", para), bool(ALL_ITALIC.match(para))))
+        # An italic mark left alone at a paragraph's edge: the transcriber's italics run
+        # across a blank line (Hopkins's "_36 The Leaden Echo …" over "(Maidens' song …)_").
+        out.append((re.sub(r"^_(?=\S)|(?<=\S)_$", "", ITALIC.sub(r"\1", para)),
+                    bool(ALL_ITALIC.match(para))))
     return out
 
 
@@ -267,7 +294,7 @@ def match_notes(texts: list[str], notes: list[tuple[str, str, int]], style: Note
     return out
 
 
-def read_root(path: str, style: NoteStyle | str | None, verse: bool | int = False,
+def read_root(path: str, style: NoteStyle | str | None, verse: bool | int | str = False,
               columns: tuple[tuple[str, tuple[int, ...]], ...] = (),
               fixes: tuple[tuple[str, str], ...] = ()) -> Element:
     with open(path, encoding="utf-8", newline="") as f:

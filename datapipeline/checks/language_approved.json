@@ -2560,6 +2560,16 @@
   "sha1": "03ecb513a3742a7b4987c41c173bec12ea3a5aeb"
  },
  {
+  "document_id": "762b9768-b760-5ce2-bf12-434f6782c9e2",
+  "anchor": "u48",
+  "collection": "medieval",
+  "title": "Poems of Gerard Manley Hopkins",
+  "language": "la",
+  "words": 23,
+  "starts": "justus quidem tu es domine si",
+  "sha1": "0ee39a6c06d4945df14818b16ccc80bb3fa3f080"
+ },
+ {
   "document_id": "7855cbe8-58e5-544b-a6f9-628cc22ba212",
   "anchor": "lumen-fidei/19",
   "collection": "encyclicals",

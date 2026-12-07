@@ -273,7 +273,8 @@
    "e68d99a3-e066-5ac6-acb5-beae88e205d6",
    "ea6b2ed9-78b2-5f74-aba2-109d3239ba5e",
    "b7080260-e46c-57c0-82eb-9d9bfd336f41",
-   "5b02a966-16c7-5e68-8d32-49331f26ee2c"
+   "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+   "762b9768-b760-5ce2-bf12-434f6782c9e2"
   ],
   "authors": {
    "councils": [
@@ -919,6 +920,24 @@
     {
      "text": "New York, February 11, 1918",
      "reason": "the preface's date"
+    }
+   ],
+   "762b9768-b760-5ce2-bf12-434f6782c9e2": [
+    {
+     "text": "T. WHAT is it, Gwen, my girl? why do you hover and haunt me?",
+     "reason": "a speech of St. Winefred's Well, one line long"
+    },
+    {
+     "text": "W. You came by Caerwys, sir?",
+     "reason": "a speech of St. Winefred's Well, one line long"
+    },
+    {
+     "text": "W. To-night, sir!",
+     "reason": "a speech of St. Winefred's Well, one line long"
+    },
+    {
+     "text": "W. Ah yes!",
+     "reason": "a speech of St. Winefred's Well, one line long"
     }
    ]
   }

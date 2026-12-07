@@ -232,6 +232,10 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
                  "Fourth draws on other accounts."),),
     # Balmes prepared the French edition himself (his appendix was written for it), so
     # an English made from it is no caution on the passages.
+    "Written between 1875 and 1889 and first published in 1918, in Robert Bridges's "
+    "edition.": (
+        overview("Written between 1875 and 1889 and first published in 1918, in Robert "
+                 "Bridges's edition."),),
     "Written in Spanish (1842–1844) and published in French at the same time; this English "
     "translation was made from the French.": (
         overview("Written in Spanish (1842–1844) and published in French at the same time; "
@@ -627,6 +631,7 @@ WRITTEN_IN_ENGLISH = frozenset({
     "e855ebc6-71d5-5800-ac93-204bb3ca3e1a",   # Europe and the Faith
     "ea6b2ed9-78b2-5f74-aba2-109d3239ba5e",   # The Catholic Church and History
     "b7080260-e46c-57c0-82eb-9d9bfd336f41",   # The Abiding Presence of the Holy Ghost in the Soul
+    "762b9768-b760-5ce2-bf12-434f6782c9e2",   # Poems of Gerard Manley Hopkins
 })
 
 
