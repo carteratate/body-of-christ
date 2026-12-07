@@ -7,8 +7,15 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 import pytest
 from bs4 import BeautifulSoup
-from ingest.encyclicals import build_documents
+
+import build_cache
+from ingest import encyclicals
 from ingest.papal_common import tokens as _tokens
+
+
+def build_documents():
+    """The encyclicals build from the real sources, through the build cache."""
+    return build_cache.cached(encyclicals.build_documents)
 
 _SRC = os.path.join(os.path.dirname(os.path.dirname(__file__)), "sources", "encyclicals")
 _vendored = os.path.exists(os.path.join(_SRC, "manifest.json"))
@@ -61,9 +68,9 @@ def test_pre_first_number_header_not_a_section():
 @pytest.mark.skipif(not _vendored, reason="encyclicals not vendored")
 def test_all_documents_produce_passages():
     docs = build_documents()
-    # 170 manifest entries (39 from the papal coverage plan, phase 1), 51 held for
-    # permission (1.3d), Ubi Lutetiam retired (3.3)
-    assert len(docs) == 118
+    # 300 manifest entries (39 from the papal coverage plan, phase 1, 95 and 35 from phase 2),
+    # 51 held for permission (1.3d), Ubi Lutetiam retired (3.3)
+    assert len(docs) == 248
     for d in docs:
         assert d.passages, f"{d.title} produced no passages"
 

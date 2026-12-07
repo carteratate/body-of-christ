@@ -220,6 +220,25 @@ NPNF_WORKS = {
     "npnf213.xml": (
         NpnfWork("ii", "Gregory the Great", "Register of Letters, Books IX to XIV",
                  skip=_NPNF213_SKIP, letters=True, style="register"),
+        # 5.6a part 2: Ephrem and Aphrahat (Gwynn, 1898). Each part's title page is the
+        # editor's; so are the two Nisibene "hymns" whose only text is his bracketed note
+        # on the hymns the manuscript lacks (iii.iv.ix, iii.iv.xxiii).
+        NpnfWork("iii.iv", "Ephrem the Syrian", "The Nisibene Hymns",
+                 skip=frozenset({"iii.iv.i", "iii.iv.ix", "iii.iv.xxiii"}), style="ephrem"),
+        NpnfWork("iii.v", "Ephrem the Syrian", "Hymns on the Nativity",
+                 skip=frozenset({"iii.v.i"}), style="ephrem"),
+        # Hymns I to XII are disputed and XIII to XV not Ephrem's (Carter, 5 Dec 2026):
+        # each set a work of its own.
+        NpnfWork("iii.vi", "Ephrem the Syrian", "Hymns for the Feast of the Epiphany",
+                 skip=frozenset({"iii.vi.i"}), style="ephrem",
+                 groups=(("iii.vi.ii", ("iii.vi.ii", "Hymns I to XII")),
+                         ("iii.vi.xiv", ("iii.vi.xiv", "Hymns XIII to XV")))),
+        NpnfWork("iii.vii", "Ephrem the Syrian", "The Pearl: Seven Hymns on the Faith",
+                 skip=frozenset({"iii.vii.i"}), style="ephrem"),
+        NpnfWork("iii.viii", "Ephrem the Syrian", "Three Homilies",
+                 skip=frozenset({"iii.viii.i"}), style="ephrem", works=True),
+        NpnfWork("iii.ix", "Aphrahat", "Select Demonstrations",
+                 skip=frozenset({"iii.ix.i"}), style="ephrem", works=True),
     ),
     # Parker's Dionysius (1897, 1899): the four treatises and the letters. Parker's
     # prefaces stand in the work divs themselves, outside any chapter; his note on Divine
@@ -337,8 +356,9 @@ NPNF_WORKS = {
         for w in npnf204.WORKS),
 }
 # Works inside a document another author wrote (`NpnfWork.groups`), by work key: the
-# Fourth Discourse, which Quasten does not give to Athanasius.
-_GROUP_AUTHORS = {"xxi.ii.vi.i": "Pseudo-Athanasius"}
+# Fourth Discourse, which Quasten does not give to Athanasius; NPNF2-13's Epiphany hymns
+# XIII to XV, dialogue poems none give Ephrem (Brock, Brief Guide; Carter, 5 Dec 2026).
+_GROUP_AUTHORS = {"xxi.ii.vi.i": "Pseudo-Athanasius", "iii.vi.xiv": "Pseudo-Ephrem"}
 # A letter part of which is another writer's, cut into a work of its own at the paragraph
 # that opens that part, by (file, letter div): (first paragraph id, the part's label).
 # Letter 197's second section, on the relics of Dionysius of Milan, is not Basil's
@@ -354,7 +374,10 @@ _PART_HEADINGS = {"iii.v.ii.xxii-p8": 2}
 # Letters in a collection that another writer sent, by (file, letter div): the sender,
 # from the letter's title line, as 1.8c credits Cyprian's correspondents ("Antipater to
 # Basil."). 3.2's labels (`attributions`) add the rest.
+
 _NPNF_SENDERS = {
+    # NPNF2-13: the inquirer's letter Aphrahat's Demonstrations answer.
+    ("npnf213.xml", "iii.ix.ii"): "Anonymous",
     # NPNF2-06: the letters to Jerome and others that the volume translates.
     **{("npnf206.xml", f"v.{n}"): sender for n, sender in (
         ("XXXV", "Damasus I"),
@@ -591,7 +614,7 @@ def _source_key(filename, work=None) -> str:
 
 # Volumes whose notes print Scripture in their own forms, by (file, work div prefix): the
 # edition `scripture_notes.scripture_reference` reads them as.
-_REFERENCE_FORMS = {("npnf206.xml", ""): "fremantle"}
+_REFERENCE_FORMS = {("npnf213.xml", "iii."): "gwynn", ("npnf206.xml", ""): "fremantle"}
 
 
 _IBID = re.compile(r"^\s*ib(?:id)?\b", re.IGNORECASE)
@@ -1625,6 +1648,38 @@ def _homily_head(filename, elem, parent_map=None) -> _Head:
     return _Head(number, reference, lines, epigraphs=readings)
 
 
+# NPNF2-13 (Ephrem, Aphrahat): over each hymn, homily or Demonstration the part's running
+# title, a rule line, the number line and the title line (the label says them, from the
+# div's title and number). Two parenthetical lines are Gwynn's cross-references to
+# another hymn, which go (rule G).
+_EPHREM_LINE_CLASSES = frozenset({"c8", "c16", "c21", "c30", "c37", "c52", "c53", "c54",
+                                  "Centered"})
+_EPHREM_NOTES = frozenset({"iii.v.xiv-p2", "iii.vi.iii-p2"})
+_EPHREM_HYMN = re.compile(r"^Hymn ([IVXLC]+)\.?\s*(.*)$")
+
+
+def _ephrem_head(filename, elem, parent_map=None) -> _Head:
+    blocks = [b for b in direct_blocks(elem) if _text(b)]
+    notes = [b for b in blocks if b.get("id") in _EPHREM_NOTES]
+    lines = [b for b in blocks if b.get("class") in _EPHREM_LINE_CLASSES and b not in notes]
+    title = _attr_title(elem)
+    m = _EPHREM_HYMN.match(title)
+    if m:
+        # Its title, when the div's title lacks it, from the title line under the number
+        # (Epiphany XIV's "Hymn concerning our Lord and John.").
+        own = [_text(b).strip("() .") for b in lines if b.get("class") in ("c30", "c52")]
+        return _Head(f"Hymn {m.group(1)}", m.group(2).rstrip(" .") or (own[0] if own else ""),
+                     lines, notes=notes)
+    if elem.get("type") == "Demonstration":
+        # Its number from the line over it ("Demonstration VI.—Of Monks."): the div of
+        # Demonstration VI carries none.
+        number = next(m.group(1) for b in lines
+                      if (m := re.match(r"Demonstration ([IVXLC]+)\.", _text(b))))
+        return _Head(f"Demonstration {number}", title, lines, notes=notes)
+    # A homily, or the inquirer's letter: its title is its name.
+    return _Head(title, "", lines, notes=notes)
+
+
 def _athanasius_head(filename, elem, parent_map=None) -> _Head:
     """A chapter's head in NPNF2-04, as `ingest.npnf204.prepare` worked it out."""
     h = npnf204.HEADS[elem.get("id")]
@@ -1642,7 +1697,7 @@ def _jerome_head(filename, elem, parent_map=None) -> _Head:
     return _Head(h.number, h.title, list(h.lines), list(h.notes))
 
 
-_HEADS = {"jerome": _jerome_head, "athanasius": _athanasius_head, "basil": _basil_head, "lectures": _lecture_head, "orations": _oration_head,
+_HEADS = {"jerome": _jerome_head, "ephrem": _ephrem_head, "athanasius": _athanasius_head, "basil": _basil_head, "lectures": _lecture_head, "orations": _oration_head,
           "letters207": _letter207_head, "ambrose": _ambrose_head, "leo": _leo_head,
           "pastoral": _pastoral_head, "register": _register_head,
           "chrysostom": _chrysostom_head, "dionysius": _dionysius_head,
@@ -1750,7 +1805,9 @@ def _npnf_document(filename, w: NpnfWork, work, parent_map):
             letter_works[eid] = (eid, title or head.number, head.number)
         if w.works:
             works.append(Work(work_key=elem.get("id"), ordinal=len(works) + 1,
-                              title=head.number, author=w.author))
+                              title=head.number,
+                              author=_NPNF_SENDERS.get((filename, elem.get("id")),
+                                                       w.author)))
             # A piece with no title of its own (the Homilies on the Statues) is labelled
             # by its number alone.
             chapters.append((None, elem, ChapterPlan(
@@ -1902,6 +1959,7 @@ def _words_of(text: str) -> list[str]:
 # Volumes whose transcription dropped the space a footnote stood before ("require<note>…
 # </note>the aid", "redemption,”<note>…</note>and adoption"): NPNF1-10, in about 1,400
 # places.
+_SPACED_SUBTREES = {"npnf213.xml": ("iii",)}
 _SPACED_NOTES = frozenset({"npnf110.xml", "npnf111.xml", "npnf113.xml", "npnf206.xml"})
 # A space goes back between a word, a closing quotation mark or parenthesis, or clause
 # punctuation before the note and a word, an opening quotation mark or a parenthesis after
@@ -1929,8 +1987,18 @@ def space_notes(filename, root) -> None:
     (`_NOTE_BEFORE`, `_NOTE_AFTER`), so stripping the note does not run the words
     together, and the space before a manuscript count run into the word before it
     ("ἄλλοι2 mss."). Only for `_SPACED_NOTES`."""
+    if filename in _SPACED_SUBTREES:
+        # Only some works of the volume (NPNF2-13's Ephrem and Aphrahat; Gregory's letters
+        # in it keep their text as built).
+        for sub in [e for e in root.iter() if e.get("id") in _SPACED_SUBTREES[filename]]:
+            _space_notes_in(sub)
+        return
     if filename not in _SPACED_NOTES:
         return
+    _space_notes_in(root)
+
+
+def _space_notes_in(root) -> None:
     for element in root.iter():
         for attr in ("text", "tail"):
             value = getattr(element, attr)

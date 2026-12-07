@@ -22,7 +22,8 @@ needs_sources = pytest.mark.skipif(not _vendored, reason="sources/church-law not
 
 @pytest.fixture(scope="module")
 def built():
-    current, original, normas = U.build_documents()
+    import build_cache
+    current, original, normas = build_cache.cached(U.build_documents)
     return current, original, normas
 
 

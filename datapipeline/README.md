@@ -365,5 +365,16 @@ The non-V5 suite is local and uses fakes for store and embedding boundaries:
 python -m pytest -q
 ```
 
+Tests that build whole collections from `sources/` read them through the build cache
+(`build_cache.py`): a pickle of each adapter's output in `~/.cache/theocorpus-builds/`
+(`THEOCORPUS_BUILD_CACHE_DIR` moves it), shared by every worktree. An entry is keyed on
+the sources the build opened, the adapter and every datapipeline module it imports, the
+non-Python data files in `datapipeline/` and the Python version, so a change to any of
+them rebuilds what it affects. `THEOCORPUS_NO_BUILD_CACHE=1` turns it off; the results
+are the same either way. Publishing (`publish.py`, `run_collection.py`) never uses it.
+A test builds through the cache only where nothing is monkeypatched: call
+`build_cache.cached(adapter.build_documents)`, or wrap `SOURCE_BUILDS` calls in
+`with build_cache.active():`.
+
 The `stages/` pipeline is the separate V5 experiment. Its similarly named embedding
 stage is outside the non-V5 publication interface described here.
