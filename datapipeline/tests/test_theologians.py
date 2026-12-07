@@ -2246,6 +2246,7 @@ def test_fundamental_philosophy_is_a_document_a_volume():
                  "NOTES TO BOOK FIRST.", "ON CHAPTER I.", "NOTE TO BOOK EIGHTH."):
         assert (head, 1) in marked, head
     assert ("FIRST PROPOSITION.", 2) in marked
+    assert not {h for h, _ in marked} & {"M … N.", "not-A … A."}       # a figure's lines
     text = _text(one) + _text(two)
     for gone in ("CONTENTS OF VOL", "O. A. BROWNSON", "Sadlier", "END OF VOL", "THE END.",
                  "Transcriber", "FUNDAMENTAL PHILOSOPHY.", "Clarke Answered:",
@@ -2253,10 +2254,12 @@ def test_fundamental_philosophy_is_a_document_a_volume():
         assert gone not in text, gone
     assert not re.search(r"\[\d+\]", text)                 # the footnotes (rule G)
     assert "created the world from nothing.(1)" in text      # a caller to his notes stays
+    assert "our organs to objects" in text and "[to]" not in text
     # Rows of dots stay, as ellipses, and the paragraphs around them stay apart.
     for kept in ("\n\n… e, d, c, b, | a, b, c, d, e, …\n\n", "series a, b, c, d, e, …\n\n",
                  "supposed in the me …\n\n… \"The conception", "it.\"\n\n… \"If me = me",
-                 "\n\nnot-A … A.\n\nM … N.\n\n", "E. F. … the motion of A"):
+                 "\n\nnot-A … A.\n\nM … N.\n\n", "E. F. … the motion of A",
+                 "a, b, c, d, e …. According"):
         assert kept in _text(two), kept
     assert [sum(p.metadata.get("editor_note_count", 0) for p in d.passages)
             for d in (one, two)] == [60, 99]

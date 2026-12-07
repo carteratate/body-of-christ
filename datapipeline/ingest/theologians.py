@@ -2919,7 +2919,9 @@ _BALMES_FP_ON = re.compile(r"^ON (CHAPTERS?) (.+?)\.?$")
 # (".......... e, d, c, b, | a, b, …"), and Chapter IX's continued to the right; the two
 # quotations of Fichte in Book IX, Chapter XVIII that open on dots, the first after a
 # printer's rule; Book X, Chapter VII's two terms set over two instants, a line each
-# ("not-A .. A." over "M .... N."); and Book X, Chapter X's series "A. B. … F. . . . .".
+# ("not-A .. A." over "M .... N.", text, though the second is in capitals); Book X,
+# Chapter X's series "A. B. … F. . . . ."; and Chapter V's series ending a sentence
+# ("e.... According"), its stop kept after the ellipsis.
 BALMES_FP_FIXES = (
     (".......... _e_, _d_, _c_, _b_, | _a_, _b_, _c_, _d_, _e_, ..........\n",
      "… _e_, _d_, _c_, _b_, | _a_, _b_, _c_, _d_, _e_, …\n"),
@@ -2932,7 +2934,13 @@ BALMES_FP_FIXES = (
     ("\n... \"If _me_ = _me_, all is supposed which is supposed in the _me_....\n",
      "\n… \"If _me_ = _me_, all is supposed which is supposed in the _me_ …\n"),
     ("  not-A .. A.\n  M .... N.\n", "  not-A … A.\n\n  M … N.\n"),
-    ("B. C. D. E. F. . . . . . . . . . the motion", "B. C. D. E. F. … the motion"))
+    ("B. C. D. E. F. . . . . . . . . . the motion", "B. C. D. E. F. … the motion"),
+    ("_e_.... According", "_e_ …. According"))
+# Volume I's "[to]", the transcriber's insertion (their notes: "The to has been added"),
+# read without the transcriber's brackets.
+BALMES_FP_TO = ("II. The relations of our organs [to] objects are intrinsically\n",
+                "II. The relations of our organs to objects are intrinsically\n")
+_BALMES_FP_FIGURE = frozenset({"not-A … A.", "M … N."})
 _ORDINALS = {"FIRST": "I", "SECOND": "II", "THIRD": "III", "FOURTH": "IV", "FIFTH": "V",
              "SIXTH": "VI", "SEVENTH": "VII", "EIGHTH": "VIII", "NINTH": "IX", "TENTH": "X"}
 
@@ -2949,6 +2957,8 @@ def _balmes_fp_chapters(file: str):
                 return "drop"
             if k + 1 in withheld:
                 return "text"                 # withheld by the editor (rule E), unmarked
+            if text in _BALMES_FP_FIGURE:     # Book X, Chapter VII's figure, in capitals
+                return "text"
             if m := _BALMES_FP_BOOK.match(text):
                 state["number"] = _ORDINALS[m.group(1)]
                 return _Unit(None, "Book")    # takes its first chapter's label
@@ -4476,7 +4486,7 @@ WORKS: tuple[ThmlWork, ...] = (
                translation=BROWNSON_1856, chapters=_balmes_fp_chapters(f"pg{n}.txt"),
                genre="treatise", title_classes=frozenset({_HEADING_CLASS}), ebook=n,
                note_style=gutenberg_text.NoteStyle(inline=True), book_fixes=fixes)
-      for n, v, fixes in ((48149, "I", ()), (49244, "II", BALMES_FP_FIXES))),
+      for n, v, fixes in ((48149, "I", (BALMES_FP_TO,)), (49244, "II", BALMES_FP_FIXES))),
     ThmlWork(file="anonymous2-cloud.xml", url="https://ccel.org/ccel/a/anonymous2/cloud.xml",
              title="The Cloud of Unknowing", author="Anonymous", year=1375,
              translation=UNDERHILL_1922, chapters=_cloud_chapters, genre="treatise",
