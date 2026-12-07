@@ -1759,7 +1759,8 @@ _NPNF105_SALUTATIONS = frozenset({
     "xvi.iv-p5",         # to Count Valerius
     "xix.iii.i-p3", "xix.iii.ii-p3"})    # to Valentinus
 _NPNF105_SEE = re.compile(r"\.?\s*\(See [^()]*\)\.?\s*$")
-_NPNF105_CHAPTER = re.compile(r"^Chapter ([0-9IVXLC]+)(?: \[[IVXLC]+\.?\])?\.?\s*(?:—\s*(.*))?$")
+# "Chapter 11 [X.]—…", "Chapter 2. [II.]—…", "Chapter 52 [XXVII. And XXVIII.]—…".
+_NPNF105_CHAPTER = re.compile(r"^Chapter ([0-9IVXLC]+)\.?(?: \[[^\]]+\])?\.?\s*(?:—\s*(.*))?$")
 
 
 def _npnf105_head(elem) -> _Head:
@@ -2154,7 +2155,7 @@ _NUMBER_ONLY = re.compile(r"^\s*(?:Chapter\.?\s*\d+\.?\s*—\s*)?(?:(?:\d+|[IVXL
 _CLOSING_ONLY = re.compile(r"^[\s”’\"'.,;:!?)\]]+$")
 # NPNF1-05: Augustine's lead-in that opens a paragraph before a quotation, or links two
 # quotations of one speaker ("He says:", "And he adds the names of some women,—"), goes
-# with the quotation, as "Faustus said:" does.
+# with the quotation, as "Faustus said:" does; a sentence of his own does not.
 _LEAD_IN_FILES = frozenset({"npnf105.xml"})
 _LEAD_IN_MAX = 60
 
@@ -2222,7 +2223,9 @@ def _split_quotations(filename, root, parent_map) -> None:
             for a, b, who in spans:
                 before = joined[-1][1] if joined else 0
                 gap = text[before:a]
-                if gap.strip() and len(gap.strip()) <= _LEAD_IN_MAX and (
+                # Not a sentence of his own ("Mark also what follows."), which stays his.
+                if gap.strip() and len(gap.strip()) <= _LEAD_IN_MAX \
+                        and not gap.strip().endswith((".", "?", "!")) and (
                         not joined or joined[-1][2] == who):
                     if joined:
                         joined[-1] = (joined[-1][0], b, who)
@@ -2447,7 +2450,9 @@ def _npnf_document(filename, w: NpnfWork, work, parent_map):
         if not w.letters and w.style == "augustine-treatise" and _speakers_of(filename, eid):
             label = f"{head.number}. {title}" if head.number and title \
                 else head.number or title
-            prefix = group[1] if group else None
+            # A book's div that opens straight into Augustine's letter (NPNF1-05's Merits
+            # III, the Soul II) is labelled by its book alone, not "Book III · Book III".
+            prefix = group[1] if group and group[1] != label else None
             for part, speaker, suffix in _speaker_runs(filename, elem, head, parent_map):
                 key = group[0] if group else None
                 if speaker is not None:

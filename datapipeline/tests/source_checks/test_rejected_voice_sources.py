@@ -157,12 +157,12 @@ COUNTS = {
         'xv.iv.vi/from-p2b', 'xv.iv.xiv/from-p2b', 'xv.iv.xx/from-p2b',
         'xv.iv.xxvi/from-p2b', 'xv.iv.xxx/from-p2b',)},
     **{('Against Two Letters of the Pelagians', a): 1 for a in (
-        'xviii.iii.iv', 'xviii.iii.ix', 'xviii.iii.x', 'xviii.iii.xii', 'xviii.iii.xxvi',
-        'xviii.iii.xxix/from-p2b', 'xviii.iii.xxx', 'xviii.iii.xxxvi', 'xviii.iii.xxxix',
-        'xviii.iii.xl', 'xviii.iii.xlii/from-p2b', 'xviii.iv.v', 'xviii.iv.x/from-p2b',
-        'xviii.iv.x/from-p2d', 'xviii.v.ii', 'xviii.v.iv', 'xviii.v.xiv', 'xviii.v.xvii',
-        'xviii.vi.ii/from-p2b', 'xviii.vi.ii/from-p2d', 'xviii.vi.ii/from-p5',
-        'xviii.vi.ii/from-p8', 'xviii.vi.xx/from-p2b',)},
+        'xviii.iii.iv/from-p2b', 'xviii.iii.ix/from-p2b', 'xviii.iii.x', 'xviii.iii.xii',
+        'xviii.iii.xxvi', 'xviii.iii.xxix/from-p2b', 'xviii.iii.xxx', 'xviii.iii.xxxvi',
+        'xviii.iii.xxxix', 'xviii.iii.xl', 'xviii.iii.xlii/from-p2b', 'xviii.iv.v',
+        'xviii.iv.x/from-p2b', 'xviii.iv.x/from-p2d', 'xviii.v.ii', 'xviii.v.iv',
+        'xviii.v.xiv', 'xviii.v.xvii', 'xviii.vi.ii/from-p2b', 'xviii.vi.ii/from-p2d',
+        'xviii.vi.ii/from-p5', 'xviii.vi.ii/from-p8', 'xviii.vi.xx/from-p2b',)},
     **{('On Man’s Perfection in Righteousness', a): 1 for a in (
         'xiii.v', 'xiii.vii', 'xiii.viii', 'xiii.ix', 'xiii.x', 'xiii.xi', 'xiii.xii',
         'xiii.xiii', 'xiii.xiv', 'xiii.xv', 'xiii.xvi', 'xiii.xvii', 'xiii.xviii',
@@ -176,7 +176,7 @@ COUNTS = {
         'xii.xlvi', 'xii.xlvii/from-p2b', 'xii.xlviii/from-p2b', 'xii.xlviii/from-p2d',
         'xii.lii/from-p2b', 'xii.liii', 'xii.lv/from-p2b', 'xii.lvi/from-p2b',
         'xii.lvi/from-p2d', 'xii.lvii/from-p2b', 'xii.lvii/from-p2d', 'xii.lvii/from-p2f',
-        'xii.lix', 'xii.lx/from-p2b', 'xii.lxi/from-p2b', 'xii.lxiii/from-p2b',
+        'xii.lix/from-p2b', 'xii.lx/from-p2b', 'xii.lxi/from-p2b', 'xii.lxiii/from-p2b',
         'xii.lxiv/from-p2b', 'xii.lxvii/from-p2b', 'xii.lxviii/from-p2b',
         'xii.lxx/from-p2b',)},
     **{('On the Soul and Its Origin', a): 1 for a in (

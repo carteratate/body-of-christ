@@ -1257,8 +1257,10 @@ def test_npnf105_credits_the_pelagians_augustine_answers():
     # Approving quotations stay Augustine's (On Nature and Grace 74's Pelagius).
     assert not any(who == "Pelagius" and p.content.startswith("\u201cWe must resist him")
                    for p, who in every)
-    # No passage is a closing mark or a lead-in alone.
-    assert min(len(p.content) for p, _ in every) >= 40
+    # No passage is a closing mark or a lead-in alone; a sentence of Augustine's own
+    # before a quotation stays his.
+    assert not any(p.content in ("\u201d", "He says:", "They say,") for p, _ in every)
+    assert ("Mark also what follows.", "Augustine") in {(p.content, who) for p, who in every}
     # Augustine's Retractations, which the editors' extracts quote, stay as his (1.8b's
     # rule), and so do the Unfinished Work and Letter 207 in the notes before Marriage II.
     first = docs["On Grace and Free Will"].passages[0]
@@ -1266,6 +1268,11 @@ def test_npnf105_credits_the_pelagians_augustine_answers():
     marriage = [p.anchor for p in docs["On Marriage and Concupiscence"].passages]
     assert "xvi.vi.i/unfinished-work" in marriage and "xvi.vi.i/letter-to-claudius" in marriage
     labels = {p.chapter_label for d in docs.values() for p in d.passages}
+    # A book that opens straight into Augustine's letter is labelled by the book alone, and
+    # "Chapter 2. [II.]—" and "Chapter 52 [XXVII. And XXVIII.]—" keep their numbers.
+    assert "Book III" in labels and "Book III · Book III" not in labels
+    assert "Book I · Chapter 2. Why This Treatise Was Addressed to Valerius" in labels
+    assert "Chapter 52. The Text of the Letter" in labels
     # The editors' cross-references after a title go.
     assert "Book III · Chapter 8. Victor\u2019s Second Error" in labels
     assert not any("(See " in label for label in labels)
