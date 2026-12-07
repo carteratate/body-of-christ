@@ -1660,7 +1660,6 @@ def test_npnf206_ezra_preface_keeps_its_extract(jerome):
     assert "This Preface is addressed to Domnio" not in ezra[0]
 
 
-
 # ------------------------------------------------------------------ 5.6a part 2: NPNF2-11
 
 @pytest.fixture(scope="module")
@@ -1722,3 +1721,6 @@ def test_npnf211_scripture_notes_are_footnotes(cassian):
             for f in ((p.metadata or {}).get("footnotes") or [])]
     assert any(r.startswith("S. Matt. ") for r in refs)
     assert not any(r.lower().startswith("ib") for r in refs)
+    # A psalm with both its numbers keeps its verses ("Ps. cxviii. (cxix.) 83.").
+    assert any(re.match(r"Ps\. [ivxlc]+\. \([ivxlc]+\.\) \d", r) for r in refs)
+    assert not any(re.fullmatch(r"Ps\. [ivxlc]+\.", r) for r in refs)

@@ -45,7 +45,7 @@ if DATAPIPELINE not in sys.path:
 
 import registry  # noqa: E402
 import rights_inventory  # noqa: E402
-from ingest import church_fathers, editorial  # noqa: E402
+from ingest import church_fathers, editorial, npnf211  # noqa: E402
 from scripts import editorial_removals as er  # noqa: E402
 
 ITEM = "5.6a"
@@ -762,6 +762,8 @@ def plan(reg: registry.WorkRegistry, today: str):
     base = registry.WorkRegistry(reg.works, rec.rows, rec.redirects, reg.removals,
                                  reg.kept_text, held_texts=reg.held_texts)
     entries, found, more = er.generate(base, documents, log, {}, today, item=ITEM)
+    latin = {d.id for d in documents
+             if d.metadata["source_key"] == f"church-fathers/npnf211.xml#{npnf211.CONFERENCES}"}
     problems += more
     for e in entries:
         if e["detail"] == er.DETAIL["rule-a-quotation"]:
@@ -776,6 +778,9 @@ def plan(reg: registry.WorkRegistry, today: str):
         if e["detail"] == er.DETAIL["not-english"]:
             # By hash only, as 3.3's rule-E entries are: no excerpt of the text cut.
             e["reason"] = "translation-in-preparation"
+            if e["document_id"] in latin:
+                # NPNF2-11's Conference II, Chapter XXIII opens in Latin, not Greek.
+                e["detail"] = e["detail"].replace("left in Greek", "left in Latin")
             e["span"] = {"rule": "ingest.church_fathers.NOT_ENGLISH",
                          "sha1": e["span"]["sha1"]}
     entries = ([e for e in entries if not (e["scope"] == "class" and

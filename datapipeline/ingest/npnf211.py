@@ -208,7 +208,11 @@ class Quote:
 
 QUOTES = (
     # Commonitory, Chapter V (93.6%): Ambrose, On the Christian Faith III, quoted in
-    # Vincent's support. [12.]'s quotation from Book II is 47.3% and stays Vincent's.
+    # Vincent's support. [12.]'s quotation from Book II is 47.3% and stays Vincent's, and so
+    # does Chapter XXXII's of Pope Sixtus (iii.xxxiii-p3): 55.5% inside quotation marks,
+    # but 48% without Vincent's own aside within them ("—evidently the faith which has
+    # obtained hitherto,—"), and closed by his comment. Celestine's (36%) and Cyril's (41%)
+    # are under half, as are the Fathers in On the Incarnation VII 24 to 30.
     Quote("iii.vi", "p4", "p4", "Ambrose", "Ambrose, On the Christian Faith, Book III"),
     # On the Incarnation I.5 (86%): Leporius's recantation to the bishops of Gaul (c. 418),
     # which Cassian quotes as a model of amendment, written after his reconciliation.

@@ -689,9 +689,10 @@ def _source_key(filename, work=None) -> str:
 
 # Volumes whose notes print Scripture in their own forms, by (file, work div prefix): the
 # edition `scripture_notes.scripture_reference` reads them as.
-# NPNF2-11's notes ("S. Matt. v. 8.", "Ib.") print Scripture as NPNF2-06's do.
+# NPNF2-11's notes ("S. Matt. v. 8.", "Ib.") print Scripture as NPNF2-06's do, and a
+# psalm with both its numbers ("Ps. cxviii. (cxix.) 83").
 _REFERENCE_FORMS = {("npnf213.xml", "iii."): "gwynn", ("npnf206.xml", ""): "fremantle",
-                    ("npnf211.xml", ""): "fremantle"}
+                    ("npnf211.xml", ""): "gibson"}
 
 
 _IBID = re.compile(r"^\s*ib(?:id)?\b", re.IGNORECASE)
