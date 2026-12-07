@@ -59,7 +59,7 @@ ITEM_FILES = {"npnf204.xml": "5.6a", "npnf109.xml": "5.6a",
               "npnf112.xml": "5.6a", "npnf113.xml": "5.6a",
               "npnf114.xml": "5.6a",
               "npnf207.xml": "5.6a", "npnf208.xml": "5.6a",
-              "npnf210.xml": "5.6a", "npnf212.xml": "5.6a", "npnf213.xml": "5.6a",
+              "npnf210.xml": "5.6a", "npnf212.xml": "5.6a", "npnf213.xml": "5.6a", "npnf205.xml": "5.6a",
               "dionysius-works.xml": "5.6a",
               "anf09.xml": "1-clement"}
 # Works whose item is not their file's, by source key: NPNF2-04's On the Incarnation is
@@ -106,6 +106,10 @@ EXCERPT = 120
 # Sentences the judgment scan flags that were read and are not about who wrote a work
 # (sha1 of the sentence -> why). Filled from the review of the flagged list.
 NOT_JUDGMENTS: dict[str, str] = {
+    # 5.6a part 2, NPNF2-05: the scribes' section summaries in Against Eunomius (cut), on
+    # Eunomius's argument, not on who wrote a work.
+    "1ea4d6ed8654": "Against Eunomius's scribe's summary (II 15): folly, created",
+    "aa4b8a04e619": "Against Eunomius's scribe's summary (IV 4): folly",
     # 5.6a, NPNF2-10: the editors' chapter summaries (cut), on doctrine, not authorship.
     "833d75869d0d": "Ambrose's editors' summary: ascribed",
     "dd5ad1635917": "Ambrose's editors' summary: attributed",

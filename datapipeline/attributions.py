@@ -493,6 +493,13 @@ WORKS.update({("church-fathers/npnf204/xxv.iii.iv", _div): {
     "basis": f"Quasten, Patrología II, p. 69; {R1_ATHANASIUS}"}
     for _div in ("xxv.iii.iv.i", "xxv.iii.iv.ii")})
 
+# NPNF2-05 (5.6a part 2): Gregory of Nyssa's works. Quasten doubts none (Patrología II,
+# pp. 282-331): On the Holy Trinity is his (Mercati), On Pilgrimages and On Infants' Early
+# Deaths, once doubted, are accepted, and no letter here is rejected.
+R1_NYSSA = f"{R1}, 5.6a addendum (Gregory of Nyssa, NPNF2-05)"
+for _div in ('viii.i', 'viii.ii', 'viii.iii', 'viii.iv', 'viii.v', 'viii.vi', 'ix.ii', 'ix.iii', 'ix.iv', 'x.ii', 'x.iii', 'xi.ii', 'xii.ii', 'xii.iii', 'xiii'):
+    DOCUMENTS[f"church-fathers/npnf205/{_div}"] = {"certainty": "genuine", "basis": R1_NYSSA}
+
 # The Creed of Nicaea Letter 125 quotes in Greek is cut under rule E
 # (`ingest.church_fathers.NOT_ENGLISH`).
 _CREED_NOTE = ("The Creed of Nicaea, which this letter quotes in full, is omitted: the "

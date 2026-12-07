@@ -227,7 +227,22 @@ FATHERS_DATES = {
     # at Constantinople, 403-404, published after his death from Constantine's notes.
     _CF + "npnf114/iv": (391, "c. 391", "II (Spanish), John Chrysostom, p. 488"),
     _CF + "npnf114/v": (403, "403 or 404", "II (Spanish), John Chrysostom, p. 500"),
-    _CF + "npnf113/v.vi": (381, "between 381 and 398", "II (Spanish), John Chrysostom, p. 500"),
+    _CF + "npnf113/v.vi": (381, "between 381 and 398", "II (Spanish), John Chrysostom, p. 500"),    # NPNF2-05 (5.6a part 2): Quasten vol. III, read in the Spanish edition (Patrología II,
+    # BAC 1978), else the volume's own table of dates.
+    _CF + "npnf205/viii.i": (380, "c. 380 to 383", "II (Spanish), Gregory of Nyssa, p. 286"),
+    _CF + "npnf205/viii.ii": (380, "c. 380 or 381", "II (Spanish), Gregory of Nyssa, p. 286"),
+    _CF + "npnf205/viii.iii": (377, "377", "NPNF2-05, Dates of Treatises"),
+    _CF + "npnf205/viii.iv": (380, "380", "NPNF2-05, Dates of Treatises"),
+    _CF + "npnf205/viii.v": (390, "probably 390 (often dated 375)", "II (Spanish), Gregory of Nyssa, p. 288"),
+    _CF + "npnf205/viii.vi": (375, "375", "NPNF2-05, Dates of Treatises"),
+    _CF + "npnf205/ix.ii": (370, "370 or 371", "II (Spanish), Gregory of Nyssa, p. 300"),
+    _CF + "npnf205/ix.iii": (395, "395", "NPNF2-05, Dates of Treatises"),
+    _CF + "npnf205/ix.iv": (383, "c. 383", "II (Spanish), Gregory of Nyssa, p. 314"),
+    _CF + "npnf205/x.ii": (379, "379", "II (Spanish), Gregory of Nyssa, pp. 293, 308"),
+    _CF + "npnf205/x.iii": (379, "379 or 380", "II (Spanish), Gregory of Nyssa, p. 290"),
+    _CF + "npnf205/xi.ii": (385, "c. 385", "II (Spanish), Gregory of Nyssa, p. 291"),
+    _CF + "npnf205/xii.ii": (381, "381", "II (Spanish), Gregory of Nyssa, p. 310"),
+    _CF + "npnf205/xii.iii": (383, "probably 383", "II (Spanish), Gregory of Nyssa, p. 308"),
 }
 # Works inside a container, by (work_id, work_key), as FATHERS_DATES.
 FATHERS_WORK_DATES = {
@@ -312,7 +327,24 @@ FATHERS_GENRES = {
                                   # 5.6a, NPNF2-04: the Life of Antony, the History of the
                                   # Arians, the Historia Acephala and the Festal Index.
                                   "npnf204/xvi.ii", "npnf204/xx.ii", "npnf204/xxv.ii.ii",
-                                  "npnf204/xxv.iii.ii")},
+                                  "npnf204/xxv.iii.ii")},    # NPNF2-05 (5.6a part 2): the treatises addressed to one person (To Eustathius, To
+    # Ablabius, To Simplicius, On Pilgrimages) are letters; On the Soul and the Resurrection
+    # is a dialogue.
+    _CF + "npnf205/viii.i": "treatise",
+    _CF + "npnf205/viii.ii": "treatise",
+    _CF + "npnf205/viii.iii": "treatise",
+    _CF + "npnf205/viii.iv": "letter",
+    _CF + "npnf205/viii.v": "letter",
+    _CF + "npnf205/viii.vi": "letter",
+    _CF + "npnf205/ix.ii": "treatise",
+    _CF + "npnf205/ix.iii": "treatise",
+    _CF + "npnf205/ix.iv": "letter",
+    _CF + "npnf205/x.ii": "treatise",
+    _CF + "npnf205/x.iii": "other",
+    _CF + "npnf205/xi.ii": "treatise",
+    _CF + "npnf205/xii.ii": "sermon",
+    _CF + "npnf205/xii.iii": "sermon",
+    _CF + "npnf205/xiii": "letter",
 }
 # Works inside a container, by (work_id, work_key).
 FATHERS_WORK_GENRES = {
@@ -436,6 +468,22 @@ TRANSLATION_BY_KEY = {
        for k in ("xii.ii", "xiii.ii", "xvii.ii", "xviii.ii", "xix.ii", "xx.ii")},
     "church-fathers/npnf204.xml#xvi.ii": "H. Ellershaw (1892)",
     **{f"church-fathers/npnf204.xml#{k}": _BURGESS for k in ("xxv.iii.ii", "xxv.iii.iii")},
+    # NPNF2-05 (5.6a part 2): the printed Contents of Volume V (1893).
+    "church-fathers/npnf205.xml#viii.i": "William Moore, Henry Austin Wilson and H. C. Ogle (1893)",
+    "church-fathers/npnf205.xml#viii.ii": "M. Day, completed and revised by William Moore (1893)",
+    "church-fathers/npnf205.xml#viii.iii": "William Moore (1893)",
+    "church-fathers/npnf205.xml#viii.iv": "Henry Austin Wilson (1893)",
+    "church-fathers/npnf205.xml#viii.v": "Henry Austin Wilson (1893)",
+    "church-fathers/npnf205.xml#viii.vi": "Henry Austin Wilson (1893)",
+    "church-fathers/npnf205.xml#ix.ii": "William Moore (1893)",
+    "church-fathers/npnf205.xml#ix.iii": "William Moore (1893)",
+    "church-fathers/npnf205.xml#ix.iv": "William Moore (1893)",
+    "church-fathers/npnf205.xml#x.ii": "Henry Austin Wilson (1893)",
+    "church-fathers/npnf205.xml#x.iii": "William Moore (1893)",
+    "church-fathers/npnf205.xml#xi.ii": "William Moore (1893)",
+    "church-fathers/npnf205.xml#xii.ii": "William Moore (1893)",
+    "church-fathers/npnf205.xml#xii.iii": "Henry Austin Wilson (1893)",
+    "church-fathers/npnf205.xml#xiii": "H. C. Ogle, Henry Austin Wilson and William Moore (1893)",
     # NPNF1-09 (5.6a): Stephens's, with two friends', and the Statues in the Oxford
     # translation he revised (Schaff's preface; each work's title page).
     **{f"church-fathers/npnf109.xml#{k}": _STEPHENS

@@ -47,6 +47,14 @@ COUNTS = {
     ("On the Councils of Ariminum and Seleucia", "xxii.ii.ii/part-p189"): 1,
     ("Letters of Athanasius", "xxv.iii.iv.xi/part-p23"): 3,
     ("The Historia Acephala", "xxv.ii.ii/part-p51"): 1,
+    # 5.6a part 2, NPNF2-05: Eunomius in Gregory of Nyssa's Against Eunomius (the rule for
+    # Jerome's opponents, Carter, 5 Dec 2026).
+    ("Against Eunomius", "viii.i.iii.xiii"): 1,
+    ("Against Eunomius", "viii.i.iii.xxiv"): 1,
+    ("Against Eunomius", "viii.i.iii.xxxiii/q-p10"): 1,
+    ("Against Eunomius", "viii.i.vi.iv/q-p11"): 1,
+    ("Against Eunomius", "viii.i.vii.ii/q-p7"): 3,
+    ("Against Eunomius", "viii.i.ix.iii"): 1,
 }
 
 

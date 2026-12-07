@@ -65,7 +65,9 @@ ITEM = "5.6a"
 # 5.6a's second part (Athanasius, Ephrem and Aphrahat, Jerome, Hilary, John Damascene,
 # Gregory of Nyssa, Cassian, Vincent of Lérins) takes rm-17001 to rm-17999 (Carter, 3 Dec
 # 2026), each volume its own range: NPNF2-04 rm-17001 to rm-17399.
-IDS = ((17001, 17399),)
+# 5.6a part 2's NPNF2-05 (Gregory of Nyssa) takes the second range of part 2's second
+# block, rm-20001 to rm-21999 (Carter, 5 Dec 2026): rm-20401 to rm-20799, after NPNF2-09's.
+IDS = ((20401, 20799),)
 COLLECTION = "church-fathers"
 NOTE_RULE = "common._p_text_without_notes"
 NOTE_DETAIL = ("Translator and editor footnotes (ThML <note>) printed inline in the passages; "
@@ -97,6 +99,9 @@ R1_CHRYSOSTOM_112 = R1_ADDENDUM.replace("(Basil)", "(Chrysostom, NPNF1-12)")
 R1_CHRYSOSTOM_113 = R1_ADDENDUM.replace("(Basil)", "(Chrysostom, NPNF1-13)")
 R1_CHRYSOSTOM_114 = R1_ADDENDUM.replace("(Basil)", "(Chrysostom, NPNF1-14)")
 R1_ATHANASIUS = R1_ADDENDUM.replace("(Basil)", "(Athanasius, NPNF2-04)")
+R1_NYSSA = R1_ADDENDUM.replace("(Basil)", "(Gregory of Nyssa, NPNF2-05)")
+T_NYSSA = ("Removed because this letter is Gregory of Nyssa's {}, which TheoCorpus gives among "
+           "his own works.")
 T_LUCIFERIAN = ("Removed because this letter is a forgery by a follower of Lucifer of "
                 "Cagliari's schism, who was not in communion with the Church when he wrote "
                 "it.")
@@ -150,6 +155,22 @@ EXCLUDED = {
                        "ix.cccxlvii", "ix.cccxlix", "ix.cccl", "ix.ccclii", "ix.cccliii")},
         # Letter 167 is Gregory of Nazianzus's Letter 66 (Fedwick), which NPNF2-07 prints in
         # his Select Letters (iv.iv.iii.v): one copy only, Gregory's (Carter, 24 Nov 2026).
+        # Letters 189 and 16 are Gregory of Nyssa's On the Holy Trinity, to Eustathius, and a
+        # passage of his Against Eunomius X, given from NPNF2-05 among his own works (Carter,
+        # 7 Dec 2026, as Letter 167).
+        "ix.cxc": ("duplicate",
+                   "Basil's Letter 189 is a shorter version of Gregory of Nyssa's On the Holy "
+                   "Trinity, to Eustathius (Mercati; Quasten, Patrología II, p. 289), given from "
+                   "NPNF2-05 (Wilson) among his works; this copy in Jackson's translation is "
+                   "retired (Carter, 7 Dec 2026).",
+                   T_NYSSA.format("On the Holy Trinity, to Eustathius"), None),
+        "ix.xvii": ("duplicate",
+                    "Basil's Letter 16 is a passage of Gregory of Nyssa's Against Eunomius, Book "
+                    "X, section 1, given from NPNF2-05 (Ogle and Wilson) in that work; this copy "
+                    "in Jackson's translation is retired (Carter, 7 Dec 2026).",
+                    T_NYSSA.format("Against Eunomius (Book X)").replace("this letter is",
+                                                                         "this letter is a passage of"),
+                    None),
         "ix.clxviii": ("duplicate",
                        "Basil's Letter 167 is Gregory of Nazianzus's Letter 66 to Eusebius of "
                        "Samosata, given from his own Select Letters (NPNF2-07, Browne and "
@@ -235,6 +256,24 @@ _PRESUMED = {"applies": False, "communion_start": None, "communion_end": None,
              "work_date": None, "chronology_source": None, "church_acts": [],
              "decision": "include"}
 RULE_A = {
+    # NPNF2-05 (5.6a part 2): Gregory of Nyssa, in communion throughout: a bishop from 372,
+    # deposed by an Arian synod in 376 and restored in 378, at Constantinople in 381, and
+    # cited as an authority by Constantinople II and Pope Agatho; no act condemns him or
+    # these works. Eunomius's words he quotes to refute are in the rejected voice; Peter of
+    # Sebaste and Basil, quoted or answering, were in communion.
+    **{f"church-fathers/npnf205/{div}": {
+        "applies": True, "communion_start": None, "communion_end": None,
+        "work_date": None, "chronology_source": f"{QUASTEN}, pp. 282-331",
+        "church_acts": [], "decision": "include",
+        "decision_basis": "Gregory of Nyssa was in communion when he wrote every work here "
+                          "(bishop of Nyssa from 372; deposed by Arian bishops in 376 and "
+                          "restored in 378). Whole paragraphs mostly in the words of Eunomius, "
+                          "condemned by name (Constantinople II, 553, anathema 11), which he "
+                          "quotes to refute carry the rejected voice"
+                          + ("; Peter of Sebaste's reply is credited to him"
+                             if div == "viii.i" else "")
+                          + f" ({R1_NYSSA})."}
+       for div in ('viii.i', 'viii.ii', 'viii.iii', 'viii.iv', 'viii.v', 'viii.vi', 'ix.ii', 'ix.iii', 'ix.iv', 'x.ii', 'x.iii', 'xi.ii', 'xii.ii', 'xii.iii', 'xiii')},
     **{f"church-fathers/npnf204/{div}": {
         **_DOCTOR_RULE_A,
         "decision_basis": "Athanasius is a Doctor of the Church: limit 2 passes his works "
@@ -735,7 +774,23 @@ TRANSLATORS = {"npnf110.xml#iii": "George Prevost; revised by M. B. Riddle",
                   for k in ("xii.ii", "xiii.ii", "xvii.ii", "xviii.ii", "xix.ii", "xx.ii")},
                "npnf204.xml#xvi.ii": "H. Ellershaw",
                **{f"npnf204.xml#{k}": "Henry Burgess; revised by Miss Payne Smith"
-                  for k in ("xxv.iii.ii", "xxv.iii.iii")}}
+                  for k in ("xxv.iii.ii", "xxv.iii.iii")},
+               # NPNF2-05: the printed Contents of Volume V (1893), work by work.
+               "npnf205.xml#viii.i": "William Moore (Book I and the letters), H. C. Ogle revised by Henry Austin Wilson (Books II, X to XII), Henry Austin Wilson (Books III to IX)",
+               "npnf205.xml#viii.ii": "M. Day, completed and revised by William Moore",
+               "npnf205.xml#viii.iii": "William Moore",
+               "npnf205.xml#viii.iv": "Henry Austin Wilson",
+               "npnf205.xml#viii.v": "Henry Austin Wilson",
+               "npnf205.xml#viii.vi": "Henry Austin Wilson",
+               "npnf205.xml#ix.ii": "William Moore",
+               "npnf205.xml#ix.iii": "William Moore",
+               "npnf205.xml#ix.iv": "William Moore",
+               "npnf205.xml#x.ii": "Henry Austin Wilson",
+               "npnf205.xml#x.iii": "William Moore",
+               "npnf205.xml#xi.ii": "William Moore",
+               "npnf205.xml#xii.ii": "William Moore",
+               "npnf205.xml#xii.iii": "Henry Austin Wilson",
+               "npnf205.xml#xiii": "H. C. Ogle (Letters I to XIV), Henry Austin Wilson (XV and XVI), William Moore (XVII and XVIII)"}
 # A volume's shared facts where its only row is a built work's, whose own facts differ
 # (On the Incarnation's row records that its translation was first printed in 1885).
 VOLUME_FACTS = {"church-fathers/npnf204.xml": {
