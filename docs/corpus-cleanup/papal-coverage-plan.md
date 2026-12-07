@@ -810,12 +810,12 @@ Benevolentiae* had a Deferrari extract to replace.
   Temps*, p. 509).
 - **Rights:** each row is `pd-us-pre-1931` and names the printing (copyright 1903). The credit line
   is "Translation from The Great Encyclical Letters of Pope Leo XIII (Benziger, 1903)".
-- **Not in this PR:** the book's two other texts without vatican.va English, both waiting for
-  Carter's decision (NEEDS-CARTER).
-  - *Officiorum ac Munerum* (1897) is the law of the Index, which the 1917 Code replaced. By phase
-    3's rule it would be history in Church law, which cannot build from a scan yet.
-  - *Quae Mari Sinico* (1902) reorders the Church in the Philippines, mostly by erecting dioceses:
-    an administrative act.
+- **Not in this PR:** the book's two other texts without vatican.va English (Carter, 6 Dec 2026).
+  - *Officiorum ac Munerum* (1897), the law of the Index, which the 1917 Code replaced, goes into
+    Church law as history (rule F) in a later PR, from this book's printing (pp. 407–421). Church
+    law cannot build from a scan yet, so that PR adds the path.
+  - *Quae Mari Sinico* (1902) stays out: it reorders the Church in the Philippines, mostly by
+    erecting dioceses, so it is an administrative act ("out: administrative", section 6).
 
 ### Held for the permission round
 
