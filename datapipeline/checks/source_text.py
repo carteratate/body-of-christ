@@ -263,12 +263,6 @@ def excluded_divs(path: str = REMOVALS_PATH) -> frozenset[tuple[str, str]]:
 # them is not part of any built work (NPNF2-04's other works wait for 5.6a; an NPNF volume
 # 5.6a adds has title pages, prolegomena and indexes around its works), so it is not read.
 # The adapter names the same divs (`ingest.church_fathers.VOLUME_WORKS` and `NPNF_WORKS`).
-# The Great Catechism's chapter divs, xi.ii.ii (the Prologue) to xi.ii.xlii.
-_NPNF205_CHAPTERS = ("ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x", "xi", "xii", "xiii",
-                     "xiv", "xv", "xvi", "xvii", "xviii", "xix", "xx", "xxi", "xxii", "xxiii",
-                     "xxiv", "xxv", "xxvi", "xxvii", "xxviii", "xxix", "xxx", "xxxi", "xxxii",
-                     "xxxiii", "xxxiv", "xxxv", "xxxvi", "xxxvii", "xxxviii", "xxxix", "xl", "xli",
-                     "xlii")
 VOLUME_SCOPE = {f"../{theologians.SOURCE_DIR}/anselm-devotions.xml": theologians.DEVOTIONS_SCOPE,
                 f"../{theologians.SOURCE_DIR}/tauler-inner_way.xml": theologians.TAULER_SCOPE,
                 f"../{theologians.SOURCE_DIR}/gardner-cell.xml": theologians.CELL_SCOPE,
@@ -284,12 +278,11 @@ VOLUME_SCOPE = {f"../{theologians.SOURCE_DIR}/anselm-devotions.xml": theologians
                 "npnf210.xml": ("iv.i", "iv.ii", "iv.iii", "iv.iv", "iv.v", "iv.vi", "iv.vii",
                                 "iv.viii", "v"),
                 "npnf212.xml": ("ii.iv", "ii.v", "iii.iv", "iii.v"), "npnf213.xml": ("ii",),
-                # NPNF2-05: the works, without the editors' divs over them (introductions,
-                # notes, arguments, the Great Catechism's Summary, xi.ii.i).
-                "npnf205.xml": ("viii.i", "viii.ii.ii", "viii.iii", "viii.iv", "viii.v", "viii.vi",
-                                "ix.ii.ii", "ix.iii", "ix.iv", "x.ii.ii", "x.iii.ii",
-                                *(f"xi.ii.{r}" for r in _NPNF205_CHAPTERS), "xii.ii", "xii.iii",
-                                "xiii"),
+                # NPNF2-05: the works; the editors' divs inside them are editorial
+                # (`editorial_divs.json`).
+                "npnf205.xml": ("viii.i", "viii.ii", "viii.iii", "viii.iv", "viii.v", "viii.vi",
+                                "ix.ii", "ix.iii", "ix.iv", "x.ii", "x.iii", "xi.ii", "xii.ii",
+                                "xii.iii", "xiii"),
                 "dionysius-works.xml": ("i.ii", "i.iii", "i.iv", "iii.ii", "iii.iii")}
 
 

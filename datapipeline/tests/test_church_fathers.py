@@ -852,7 +852,9 @@ def test_basil_rule_a_removals_cover_every_excluded_passage(basil):
             pid = reg.row_by_anchor[(letters.id, p.anchor)]["passage_id"]
             assert entries[pid]["reason"] == EXCLUDED["npnf208.xml"][
                 p.chapter_key.split("/")[0]][0], p.anchor
-            assert 11501 <= int(entries[pid]["id"].split("-")[1]) <= 11999
+            # Basil's block, or NPNF2-05's for Letters 16 and 189 (Carter, 7 Dec 2026).
+            assert 11501 <= int(entries[pid]["id"].split("-")[1]) <= 11999 or \
+                20401 <= int(entries[pid]["id"].split("-")[1]) <= 20799
 
 
 def test_basil_letter_labels_name_built_letters(basil):

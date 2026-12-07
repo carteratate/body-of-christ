@@ -3497,6 +3497,48 @@
  },
  {
   "collection": "church-fathers",
+  "file": "npnf205.xml",
+  "div": "viii.ii.i",
+  "title": "Introduction.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf205.xml",
+  "div": "ix.ii.i",
+  "title": "Preface.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf205.xml",
+  "div": "x.ii.i",
+  "title": "Note on the Treatise “On the Making of Man.”",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf205.xml",
+  "div": "x.iii.i",
+  "title": "Argument.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf205.xml",
+  "div": "xi.ii.i",
+  "title": "Summary.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf205.xml",
+  "div": "xiii.i",
+  "title": "Title Page.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
   "file": "npnf114.xml",
   "div": "iv.ii",
   "title": "Preface to the Homilies on the Gospel of St. John.",

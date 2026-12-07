@@ -274,18 +274,13 @@ BASIL_LETTER_LABELS = {
                                   "teachings the Second Council of Nicaea condemned.",
               "basis": f"{QUASTEN_BASIL} (Bousset, Melcher); {FEDWICK}; Decision log, "
                        "Basil's Letter 8 (5.6a)"},
-    # Gregory of Nyssa: Letters 10, 16, 38 and 189.
+    # Gregory of Nyssa: Letters 10 and 38 (16 and 189, his Against Eunomius X and On the Holy
+    # Trinity, are retired as duplicates of his own texts in NPNF2-05; Carter, 7 Dec 2026).
     "ix.xi": {"author": "Gregory of Nyssa", "certainty": "disputed",
               "attribution_note": _NYSSA,
               "basis": f"{QUASTEN_BASIL} (Pasquali); {FEDWICK}"},
-    "ix.xvii": {"author": "Gregory of Nyssa", "certainty": "genuine",
-                "attribution_note": "An extract from Gregory of Nyssa's Against Eunomius, "
-                                    "transmitted among Basil's letters.",
-                "basis": f"{QUASTEN_BASIL}; {FEDWICK}"},
     "ix.xxxix": {"author": "Gregory of Nyssa", "certainty": "disputed", "clavis_ref": "CPG 3196",
                  "attribution_note": _NYSSA, "basis": f"{QUASTEN_BASIL}; {FEDWICK}"},
-    "ix.cxc": {"author": "Gregory of Nyssa", "certainty": "disputed",
-               "attribution_note": _NYSSA, "basis": f"{QUASTEN_BASIL}; {FEDWICK}"},
     # Gregory of Nazianzus: Letters 47 and 169 to 171 (166 and 321 print no text; 167, his
     # Letter 66, is retired as a duplicate of his own copy in NPNF2-07).
     "ix.xlviii": {"author": "Gregory of Nazianzus", "certainty": "disputed",
