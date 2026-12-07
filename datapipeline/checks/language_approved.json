@@ -860,6 +860,16 @@
   "sha1": "cf6e354b511d25c529280a2c3ace800957964800"
  },
  {
+  "document_id": "32673326-2dc0-5cbe-a28c-8528d3075e70",
+  "anchor": "u8",
+  "collection": "medieval",
+  "title": "New Poems",
+  "language": "la",
+  "words": 11,
+  "starts": "tenebris erat et tenebrae eam non",
+  "sha1": "811912e1e4256134995f3bf9c070f0961c48ec9c"
+ },
+ {
   "document_id": "38b15a66-fbc3-560f-8a64-363a0ff24ced",
   "anchor": "u12/from-p256",
   "collection": "theologians",
