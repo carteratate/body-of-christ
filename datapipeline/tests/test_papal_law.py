@@ -29,7 +29,7 @@ def _labels(doc) -> list[str]:
 
 @needs_sources
 def test_every_law_builds_in_church_law(built):
-    assert len(built) == len(papal_law.manifest()) + len(papal_law.printed()) == 45
+    assert len(built) == len(papal_law.manifest()) + len(papal_law.printed()) == 46
     assert {d.collection for d in built.values()} == {"church-law"}
     for slug, doc in built.items():
         assert len({p.reference for p in doc.passages}) == len(doc.passages), slug
@@ -130,6 +130,26 @@ def test_officiorum_ac_munerum_is_history_from_its_printing(built):
     assert first.chapter_label == ("Chapter I. Of the Prohibited Books of Apostates, Heretics, "
                                    "Schismatics, and Other Writers.")
     assert doc.notes.startswith("This English printing (Benziger, 1903)")
+
+
+@needs_sources
+def test_ecclesiae_sanctae_cites_each_set_of_norms_by_its_number(built):
+    """Its three sets of norms each number from 1: cited "I, §1" to "III, §24", each norm
+    under its heading, each set's introduction one preface (papal coverage plan, phase 3)."""
+    doc = built["ecclesiae-sanctae"]
+    labels = _labels(doc)
+    assert labels == ([f"I, §{n}" for n in range(1, 44)] + [f"II, §{n}" for n in range(1, 45)]
+                      + [f"III, §{n}" for n in range(1, 25)])
+    assert {p.searchable for p in doc.passages} == {True}
+    assert doc.passages[0].chapter_label == "Introduction"
+    assert "POPE PAUL VI" in doc.passages[0].content or any(
+        "POPE PAUL VI" in p.content for p in doc.passages if p.chapter_label == "Introduction")
+    chapter = {p.unit_label: p.chapter_label for p in doc.passages if p.unit_label}
+    assert chapter["I, §1"].startswith("Distribution of the Clergy")
+    assert chapter["I, §6"].startswith("The Power of Diocesan Bishops")
+    assert chapter["II, §22"].startswith("III. Mortification")
+    assert chapter["II, §44"] == "Conclusion"
+    assert len({p.reference for p in doc.passages}) == len(doc.passages)
 
 
 @needs_sources

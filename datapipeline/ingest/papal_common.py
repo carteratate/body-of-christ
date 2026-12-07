@@ -644,8 +644,22 @@ def _is_heading(item: _Item) -> bool:
                                           or (_is_italic_only(item.el)
                                               and not item.text.endswith("."))):
         return True
-    return bool(_is_bold_only(item.el) or _ROMAN.match(item.text)) \
+    return bool(_is_bold_only(item.el) or _ROMAN.match(item.text) or _bold_head_cited(item.el)) \
         and len(item.text) < _BOLD_HEADING_MAX
+
+
+def _bold_head_cited(el) -> bool:
+    """A heading in bold capitals followed by the bracketed citation it implements, not in
+    bold: "<b>THE POWER OF DIOCESAN BISHOPS</b> (No. 8 of The Decree Christus Dominus)"
+    (Ecclesiae Sanctae)."""
+    kids = [c for c in el.children if getattr(c, "name", None) not in (None, "br")
+            or str(c).strip()]
+    if not kids or getattr(kids[0], "name", None) not in ("b", "strong"):
+        return False
+    head = kids[0].get_text(" ", strip=True)
+    rest = " ".join("".join(c.get_text(" ") if getattr(c, "name", None) else str(c)
+                            for c in kids[1:]).split())
+    return is_shouting(head) and bool(re.fullmatch(r"\([^()]+\)", rest))
 
 
 def _is_division(item: _Item) -> bool:
@@ -662,10 +676,16 @@ def _chapter_test(headings: list[str]):
                  and not _CONCLUSION.match(t)]
     if len(divisions) >= 2:
         return lambda t: bool(_MAJOR.match(t))
-    caps = sum(1 for t in headings if is_shouting(t))
+    caps = sum(1 for t in headings if _shouting_head(t))
     if 2 <= caps < len(headings):
-        return is_shouting
+        return _shouting_head
     return lambda t: True
+
+
+def _shouting_head(text: str) -> bool:
+    """A heading in capitals, whatever the bracketed citation after it ("THE POWER OF
+    DIOCESAN BISHOPS (No. 8 of The Decree Christus Dominus)")."""
+    return is_shouting(re.sub(r"\s*\([^()]*\)$", "", text))
 
 
 def _closing(tail: list[_Item]) -> tuple[list[_Item], list[Token]]:
@@ -775,6 +795,8 @@ def _norm_tokens(items: list[_Item]) -> list[Token]:
 
 def _is_pre_heading(item: _Item) -> bool:
     text = item.text
+    if _bold_head_cited(item.el):       # the heading of the first norm (Ecclesiae Sanctae)
+        return True
     return ((_short_line(text) or _INTRODUCTION.match(text) is not None)
             and not _GREETING.search(text) and not _CONTENTS_RANGE.search(text)
             and (not is_shouting(text) or _MAJOR.match(text) is not None))
@@ -1413,27 +1435,55 @@ def _article_tokens(items: list[_Item], roman: bool = False,
 # Documents in divisions that each number their paragraphs from 1 again, headed "I. AIMS
 # OF THE YEAR OF CONSECRATED LIFE", "II. …": each division is read alone, and its
 # paragraphs are cited with its number ("II, §3").
-_PARTED = frozenset({"apostolic-letter-to-all-consecrated-people-for-the-year-of-consecrated-life"})
+_PARTED = frozenset({"apostolic-letter-to-all-consecrated-people-for-the-year-of-consecrated-life",
+                     "ecclesiae-sanctae"})
 _NUMBERED_DIVISION = re.compile(r"^([IVXL]{1,7})\.\s+\S")
 
 
 def _parted_tokens(items: list[_Item], slug: str) -> list[Token]:
-    cuts = [i for i, x in enumerate(items) if _NUMBERED_DIVISION.match(x.text) and is_shouting(x.text)]
+    # A division is a heading "II. …" in capitals whose paragraphs number from 1 again: a
+    # numbered heading inside a division ("III. Mortification (NOS. 5 AND 12 OF THE DECREE
+    # …)", Ecclesiae Sanctae) is its section.
+    def restarts(i: int) -> bool:
+        first = next((_NUM.match(x.text) for x in items[i + 1:] if _NUM.match(x.text)), None)
+        return first is not None and int(first.group(1)) == 1
+
+    cuts = [i for i, x in enumerate(items)
+            if _NUMBERED_DIVISION.match(x.text) and is_shouting(x.text) and restarts(i)]
     # Before the first division: the masthead, then the greeting (the preamble) and the
     # introduction (one preface).
     intro = items[:cuts[0]]
-    greeting = next(i for i, x in enumerate(intro) if _GREETING.search(x.text))
-    rest = intro[greeting + 1:]
-    toks = [Token("preamble", None, intro[greeting].text, [intro[greeting].segment]),
-            Token("preface", None, "\n\n".join(x.text for x in rest), [x.segment for x in rest])]
+    greeting = next((i for i, x in enumerate(intro) if _GREETING.search(x.text)), None)
+    if greeting is None:
+        # A letter with no greeting (Ecclesiae Sanctae, a motu proprio before its norms):
+        # after its masthead, its paragraphs, dating line and signature are one preface.
+        first = next(t for t in _item_tokens(intro, slug) if t.kind in ("text", "para"))
+        start = next(i for i, x in enumerate(intro)
+                     if x.segment.locator == first.segments[0].locator)
+        rest = intro[start:]
+        toks = [Token("preface", None, "\n\n".join(x.text for x in rest),
+                      [x.segment for x in rest])]
+    else:
+        rest = intro[greeting + 1:]
+        toks = [Token("preamble", None, intro[greeting].text, [intro[greeting].segment]),
+                Token("preface", None, "\n\n".join(x.text for x in rest),
+                      [x.segment for x in rest])]
     for a, b in zip(cuts, [*cuts[1:], len(items)]):
         part = _NUMBERED_DIVISION.match(items[a].text).group(1)
         toks.append(Token("section", None, items[a].text, [items[a].segment]))
         # The text before a division's first number ("What in particular do I expect from
         # this Year of grace …?") is its preface, not the document's preamble.
-        toks += [t._replace(part=part) if t.kind == "para"
-                 else t._replace(kind="preface") if t.kind == "preamble" else t
-                 for t in _item_tokens(items[a + 1:b], slug)]
+        for t in _item_tokens(items[a + 1:b], slug):
+            t = t._replace(part=part) if t.kind == "para" \
+                else t._replace(kind="preface") if t.kind == "preamble" else t
+            if t.kind == "preface" and toks[-1].kind == "preface":
+                # A division's introduction of several paragraphs is one preface.
+                last = toks[-1]
+                t = last._replace(text=f"{last.text}\n\n{t.text}",
+                                  segments=last.segments + t.segments)
+                toks[-1] = t
+            else:
+                toks.append(t)
     return toks
 
 

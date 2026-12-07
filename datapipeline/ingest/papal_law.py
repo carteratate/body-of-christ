@@ -93,7 +93,10 @@ def build_document(entry: dict) -> Document:
     else:
         with open(os.path.join(_SRC, entry["file"]), "rb") as f:
             soup = BeautifulSoup(f.read(), "lxml")
-        toks = papal_common.tokens(soup, entry["slug"], articles=True)
+        # A law whose norms number by division (Ecclesiae Sanctae's three sets) is read by
+        # division, not by article.
+        toks = papal_common.tokens(soup, entry["slug"],
+                                   articles=entry["slug"] not in papal_common._PARTED)
         doc = papal_common.document_from_tokens(
             entry, COLLECTION, toks,
             metadata={"source_file": f"../{SOURCE_DIR}/{entry['file']}"})

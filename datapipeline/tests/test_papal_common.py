@@ -989,3 +989,37 @@ def test_limit_a_second_instruments_prose_is_not_a_closing():
                f"in prose of its own. {LONG}</p><p>Its second paragraph. {LONG}</p>"
                f"<p>Given in Rome, on 2 May 2020, the eighth year.</p>")
     assert not any(p.anchor.endswith("/closing-2") for p in doc.passages)
+
+
+def test_a_law_numbered_by_division_with_no_greeting_and_cited_headings():
+    """Ecclesiae Sanctae (papal coverage plan, phase 3): a motu proprio with no greeting,
+    then sets of norms "I." to "III." each numbering from 1. Its introduction, dating line
+    and signature are one preface; a heading in bold capitals with its citation is a
+    heading; a numbered heading inside a set that does not number from 1 again is no set."""
+    toks = tokens(_page(
+        "<p>APOSTOLIC LETTER</p><p>ECCLESIAE SANCTAE</p>"
+        f"<p>The governing of holy Church {LONG}</p><p>We order that {LONG}</p>"
+        "<p>Given at Rome at St. Peter's, August 6, 1966, in the fourth year.</p>"
+        "<p>POPE PAUL VI</p>"
+        "<p>I. NORMS FOR THE IMPLEMENTATION OF THE FIRST DECREE</p>"
+        f"<p>The Episcopal Office {LONG}</p><p>That bishops may {LONG}</p>"
+        "<p><b>THE POWER OF DIOCESAN BISHOPS<br/></b>(No. 8 of The Decree Christus Dominus)</p>"
+        f"<p>1. {LONG}</p><p>2. {LONG}</p>"
+        "<p><b>FOSTERING PASTORAL STUDY AND SCIENCE<br/></b>(NO. 16 OF THE DECREE CHRISTUS "
+        "DOMINUS<br/> AND NO. 19 OF THE DECREE PRESBYTERORUM ORDINIS)</p>"
+        f"<p>3. {LONG}</p>"
+        "<p>II. NORMS FOR THE IMPLEMENTATION OF THE SECOND DECREE</p>"
+        f"<p>1. {LONG}</p><p>2. {LONG}</p>"
+        "<p>III. MORTIFICATION (NOS. 5 AND 12 OF THE DECREE PERFECTAE CARITATIS)</p>"
+        f"<p>3. {LONG}</p>"), "ecclesiae-sanctae")
+    assert toks[0].kind == "preface" and toks[0].text.startswith("The governing")
+    assert toks[0].text.endswith("Given at Rome at St. Peter's, August 6, 1966, in the fourth "
+                                 "year.\n\nPOPE PAUL VI")
+    assert [(t.part, t.number) for t in _paras(toks)] == [
+        ("I", 1), ("I", 2), ("I", 3), ("II", 1), ("II", 2), ("II", 3)]
+    prefaces = [t for t in toks if t.kind == "preface"]
+    assert len(prefaces) == 2 and prefaces[1].text.count("\n\n") == 1   # the set's two paragraphs
+    heads = [t.text for t in toks if t.kind == "section"]
+    assert "THE POWER OF DIOCESAN BISHOPS (No. 8 of The Decree Christus Dominus)" in heads
+    assert any(h.startswith("FOSTERING PASTORAL STUDY") for h in heads)
+    assert any(h.startswith("III. MORTIFICATION") for h in heads)

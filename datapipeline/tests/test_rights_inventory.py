@@ -12,7 +12,7 @@ import rights_inventory as R
 ENTRIES = R.load()
 # md5 of the sorted document IDs of a master build, joined with commas: the 421 live
 # documents as of 0.2. A PR that changes the published document set updates it on purpose.
-LIVE_DOCUMENT_IDS_MD5 = "d6f806d3b57fade0991c9e80d4c098a2"   # 857: the papal coverage plan adds 54 (phase 1), 96 and 72 (phase 2), 44 (phase 3), and 8 and 1 (phase 4's first two PRs) to master's 582
+LIVE_DOCUMENT_IDS_MD5 = "84d422efc5394811ed478ed671202f82"   # 858: the papal coverage plan adds 54 (phase 1), 96 and 72 (phase 2), 44 and 1 (phase 3, Ecclesiae Sanctae its own PR), and 8 and 1 (phase 4's first two PRs) to master's 582
 
 
 def test_every_entry_has_required_fields_and_known_status():
