@@ -20,6 +20,7 @@ from importlib import import_module
 
 import asyncpg
 
+import build_cache
 import card_notes
 import collection_keys
 import contents
@@ -40,7 +41,8 @@ CACHE_PATH = os.path.join(DATAPIPELINE, "cache.db")
 def _build_from(module_name: str, builder_name: str, single: bool = False) -> list[Document]:
     """Load only the selected source adapter and normalize its builder return shape."""
     builder = getattr(import_module(f"ingest.{module_name}"), builder_name)
-    built = builder()
+    # Tests that build whole collections opt in to the on-disk build cache.
+    built = build_cache.cached(builder) if build_cache.is_active() else builder()
     return [built] if single else built
 
 
