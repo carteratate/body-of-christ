@@ -1327,6 +1327,8 @@ def test_npnf106_builds_the_gospel_works_and_sermons():
     assert "Conington" not in text and "Lucan, Book ii" not in text
     # Lost spaces put back.
     assert "earth!and" not in text and "Passion,when" not in text
+    assert "clause,\u201cas" not in text and "He,\u201cto lay" not in text
+    assert not any(",\u201cJesus" in p.chapter_label for p in sermons.passages)
 
 
 def test_npnf114_builds_the_homilies_on_john_and_hebrews():

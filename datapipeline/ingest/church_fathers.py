@@ -2769,6 +2769,7 @@ def _words_of(text: str) -> list[str]:
 # Volumes whose transcription dropped the space a footnote stood before ("require<note>…
 # </note>the aid", "redemption,”<note>…</note>and adoption"): NPNF1-10, in about 1,400
 # places.
+_LOST_QUOTE_SPACE = re.compile(r"([,;:!?])\u201c(?=[A-Za-z])")
 _SPACED_NOTES = frozenset({"npnf101.xml", "npnf104.xml", "npnf105.xml", "npnf106.xml", "npnf110.xml", "npnf111.xml", "npnf113.xml"})
 # A space goes back between a word, a closing quotation mark or parenthesis, or clause
 # punctuation before the note and a word, an opening quotation mark or a parenthesis after
@@ -2843,6 +2844,13 @@ def _npnf_documents(filename, root, parent_map) -> list[Document]:
         for e in root.iter("p"):
             if e.get("id") == "vi.iv.xxiii-p23" and e.text and "earth!and" in e.text:
                 e.text = e.text.replace("earth!and", "earth! and")
+        # And before an opening quotation mark ("the clause,\u201cas was supposed", nine
+        # places, seven of them in sermon titles: "Matt. xv. 21,\u201cJesus went out").
+        for e in root.iter():
+            for attr in ("text", "tail"):
+                value = getattr(e, attr)
+                if value and "\u201c" in value:
+                    setattr(e, attr, _LOST_QUOTE_SPACE.sub(r"\1 " + "\u201c", value))
     if filename in _QUOTATIONS:
         _split_quotations(filename, root, parent_map)
     if filename == "npnf104.xml":
