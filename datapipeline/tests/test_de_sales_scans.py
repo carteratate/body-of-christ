@@ -25,6 +25,8 @@ def _data(*paragraphs, continues=()):
     ("by the word of Christ.X My best chance", "by the word of Christ. My best chance"),
     ("I appeal to yourselves.J", "I appeal to yourselves."),
     ("the sixth general Council f), the book", "the sixth general Council), the book"),
+    ("from the eternal confusion. J", "from the eternal confusion."),
+    ("the great Vincent of LerinsJ also call", "the great Vincent of Lerins also call"),
 ])
 def test_note_calls_come_off(ocr, clean):
     assert D.strip_note_calls(ocr) == clean

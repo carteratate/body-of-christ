@@ -154,7 +154,8 @@ def read_paragraphs(data: dict) -> list[_Para]:
                 out[-1].also.append(p.get("id", ""))
                 out[-1].more_pages += [pg for pg in p["pages"] if pg != out[-1].page]
                 continue
-            out.append(_Para(q, p["pages"][0], p.get("id", "")))
+            out.append(_Para(q, p["pages"][0], p.get("id", ""),
+                             more_pages=list(p["pages"][1:])))
     return out
 
 
@@ -242,8 +243,10 @@ def sections(work: Work, data: dict, paras: list[_Para] | None = None,
 # three apostrophes for an asterisk ("the Scripture: ''' whence").
 # Also one set close after a word's punctuation ("Christ.X My", "yourselves.J") or before a
 # closing bracket ("Council f), the book").
+# One alone after a sentence's end that closes the paragraph ("confusion. J"), and a "J"
+# read into the word it follows ("Vincent of LerinsJ also"), which no word ends in.
 _LETTER_CALL = re.compile(r"(?<=[\w.,;:!?\"'’”)])\s[tfJ](?=\s)|(?<=[.,;:!?])[XJtf](?=\s|$)"
-                          r"|\s[tfJ](?=\))")
+                          r"|\s[tfJ](?=\))|(?<=[.!?])\s[JXtf]$|(?<=[a-z])J(?=[\s.,;:]|$)")
 _QUOTE_CALL = re.compile(r"\s?'{3}")
 
 
