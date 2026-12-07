@@ -563,6 +563,12 @@ Webb translated from Gerberon's edition as Migne reprints it (PL 158; his introd
 
 **Rule A.** Thompson (1859–1907) was a Catholic all his life, and no Church act concerns his poems. Nothing applies.
 
+## Addendum (5.6b, 6 Dec 2026): Coventry Patmore's The Unknown Eros (third edition, 1890) and Principle in Art (1889)
+
+**Rule H.** Both books are Patmore's own: the odes of The Unknown Eros (1877), with Amelia and the other poems in the same verse he added to its third edition, and the essays of Principle in Art, printed in the *St. James's Gazette* and one in the *Fortnightly Review* and collected in 1889.
+
+**Rule A.** Patmore (1823–1896) was received into the Church in Rome in 1864 (Gosse, *Coventry Patmore*, 1905). The nine odes he printed privately in April 1868, which open The Unknown Eros, are dated 1868 as Champneys dates them: Gosse's guess that some were written from his first wife's death (1862) rests, as he says, on no record of their dates, and Carter decided on 6 Dec 2026 to keep all nine (Decision log "Patmore's odes of 1868 (5.6b)"). The other odes follow them; Amelia was written "in four days at the beginning of 1878" (Gosse), and Gosse counts "some seventeen odes, also subsequent to the Unknown Eros of 1877". Patmore's 1890 preface says the edition adds "all the other poems I have written" in that verse, which he took up in the odes. The essays of Principle in Art were written for the papers in the 1880s; "Architectural Styles" restates, as it now stands, principles he had first set out some thirty years before. The poet's Angel in the House, before his reception, is not built. No Church act concerns either book. Nothing applies.
+
 ## Files
 
 - `datapipeline/registry/rule_a_R1.json`: 216 entries, as described above, and 16 more for Cyprian's correspondents since 3.1 (232).

@@ -98,6 +98,8 @@ SUSO_LIFE_NOTE = ("Written in the third person about \"the Servitor\" and finish
 WISDOM_NOTE = ("Translated from Cardinal Diepenbrock's German, with Walter Hilton's \"Parable "
                "of the Pilgrim\", from the Scale of Perfection in Augustine Baker's "
                "abridgement, set before it.")
+UNKNOWN_EROS_NOTE = ("First published in 1877; this is the third edition (1890), to which "
+                     "Patmore added Amelia and his other poems in the same verse.")
 THOMPSON_SELECTED_NOTE = ("Only the six poems first collected here, after his death; the "
                           "rest of the selection is in his Poems, Sister Songs and New Poems.")
 _BRACE_CALLER = re.compile(r"\{(\d+)\}")
@@ -1065,6 +1067,11 @@ TEXT_APPARATUS = {
                     # the close of Ultimum and the second sonnet of The Heart.
                     ("THE WAY OF A MAID", 'From "THE VICTORIAN ODE"'),
                     ("TO THE SINKING SUN", "BUONA NOTTE"), ("ENVOY", None)),
+    # Patmore: The Unknown Eros's title page and contents; Principle in Art's title page,
+    # contents and the printer's "THE END".
+    "pg13672.txt": ((None, "PREFACE TO THIRD EDITION."), ("CONTENTS", "THE UNKNOWN EROS")),
+    "pg57192.txt": ((None, "PREFACE"), ("CONTENTS", ("I", "PRINCIPLE IN ART")),
+                    ("THE END", None)),
     "pg50436.txt": ((None, "AUTHOR'S PREFACE."),
                     ("PREFACE TO THE AMERICAN EDITION.", "CHAPTER I."),
                     (("APPENDIX.", "NOTE (a), p. 289."), None)),
@@ -2379,6 +2386,94 @@ def _thompson_chapters(file: str):
     return chapters
 
 
+# --------------------------------------------------------------------------- Patmore
+
+# Coventry Patmore's The Unknown Eros in its third edition (George Bell, 1890; Project
+# Gutenberg eBook 13672), to which he added Amelia and his other poems in the same
+# "catalectic" verse: his preface, the Proem, the odes of Books I and II, and "Amelia,
+# etc.", each ode a chapter labelled by its number and title ("Book I · X. The Toys"); the
+# book's title, with its motto, leads the Proem. Read as verse, a paragraph of the ode a
+# block (`verse`). Patmore's three notes leave (rule G). And his essays Principle in Art
+# (George Bell, 1889; eBook 57192): his preface and the twenty-five essays, each a chapter
+# ("XXIV. Architectural Styles"); a number over text inside an essay is a section, level 2.
+# The odes of 1868 that open the book are dated 1868, as Champneys dates them, after his
+# reception in 1864 (Carter, 6 Dec 2026; R1 addendum).
+_PATMORE_POEM = re.compile(r"^([IVX]+)\.\s+(.+?)\.?$")
+_PATMORE_SECTIONS = {"BOOK I.": "Book I", "BOOK II.": "Book II", "AMELIA, ETC.": "Amelia, etc."}
+_PATMORE_AMELIA = frozenset({"AMELIA.", "L'ALLEGRO.", "REGINA COELI.", "THE OPEN SECRET.",
+                             "VENUS AND DEATH.", "MIGNONNE.", "ALEXANDER AND LYCON.",
+                             "SEMELE."})
+_ESSAY_NUMBER = re.compile(r"^[IVX]+$")
+
+
+def _patmore_title(text: str) -> str:
+    """A title in capitals as a label: a word after an opening quotation mark or "L'" set
+    as a word ("'IF I WERE DEAD.'" to "'If I Were Dead'", "L'Allegro"), without the stop the
+    heading prints inside the quotation, as the contents prints it."""
+    out = _caps_title(text.rstrip(". "))
+    out = re.sub(r"(^|\s)(['‘“]|L')(\w)", lambda m: m.group(1) + m.group(2) + m.group(3).upper(),
+                 out)
+    return re.sub(r"[.!?]?(['’”])$", lambda m: ("!" if m.group(0).startswith("!") else "")
+                  + m.group(1), out)
+
+
+def _unknown_eros_chapters(root):
+    paras = list(root[0])
+    apparatus = text_apparatus("pg13672.txt", [_text(p) for p in paras])
+    state = {"book": None}
+
+    def classify(k, text, unit):
+        if k in apparatus:
+            return "drop"
+        if text == "PREFACE TO THIRD EDITION.":
+            return _Unit(None, "Preface to the Third Edition")
+        if text == "THE UNKNOWN EROS":
+            return _Unit(None, "Proem")           # the book's title and motto lead it
+        if text in _PATMORE_SECTIONS:
+            state["book"] = _PATMORE_SECTIONS[text]
+            return _Unit(state["book"], "Section")
+        if paras[k].tag == "p" and state["book"] and (
+                (m := _PATMORE_POEM.match(text)) or text in _PATMORE_AMELIA):
+            title = m.group(2) if m and state["book"] != "Amelia, etc." else text
+            label = _patmore_title(title)
+            if m and state["book"] != "Amelia, etc.":
+                label = f"{m.group(1)}. {label}"
+            return _Unit(state["book"], label)
+        if text == "COVENTRY PATMORE. HASTINGS, 1890.":
+            return "text"                         # the preface's signature
+        if paras[k].tag == "p" and (_caps(text) and len(text) < 60):
+            return "subheading"                   # "PROEM.", "A PROLOGUE."
+        return "text"
+
+    return [(book, div, replace(plan, any_length=True))
+            for book, div, plan in _text_chapters(_cut(paras, classify, "pg13672.txt"))]
+
+
+def _principle_in_art_chapters(root):
+    paras = list(root[0])
+    texts = [_text(p) for p in paras]
+    apparatus = text_apparatus("pg57192.txt", texts)
+    state = {"title": False}
+
+    def classify(k, text, unit):
+        if k in apparatus:
+            return "drop"
+        if text == "PREFACE":
+            return _Unit(None, "Preface")
+        if _ESSAY_NUMBER.match(text) and k + 1 < len(texts) and _caps(texts[k + 1]) \
+                and not _ESSAY_NUMBER.match(texts[k + 1]):
+            state["title"] = True
+            return _Unit(None, text)              # an essay: its number, then its title
+        if state.pop("title", False):
+            unit.label += ". " + _patmore_title(text)
+            return "title"
+        if _ESSAY_NUMBER.match(text):
+            return "subheading"                   # a section of an essay
+        return "text"
+
+    return _text_chapters(_cut(paras, classify, "pg57192.txt"))
+
+
 # --------------------------------------------------------------------------- Gerontius
 
 # The Dream of Gerontius (1865), in Maurice Francis Egan's edition (Longmans, 1903; the
@@ -3352,6 +3447,17 @@ WORKS: tuple[ThmlWork, ...] = (
              translation=SCUDDER_1905, chapters=_catherine_letters_chapters, genre="letter",
              title_classes=frozenset({_HEADING_CLASS}), ebook=7403,
              notes=CATHERINE_LETTERS_NOTE),
+    # Patmore wrote in English: no translation (`card_notes.WRITTEN_IN_ENGLISH`).
+    ThmlWork(file="pg13672.txt", url="https://www.gutenberg.org/cache/epub/13672/pg13672.txt",
+             title="The Unknown Eros", author="Coventry Patmore", year=1877, translation=None,
+             chapters=_unknown_eros_chapters, genre="poem", notes=UNKNOWN_EROS_NOTE,
+             title_classes=frozenset({_HEADING_CLASS}), ebook=13672, verse="PROEM.",
+             note_style=gutenberg_text.NoteStyle(caller=_BRACE_CALLER, note=_BRACE_NOTE,
+                                                 heading="NOTES.")),
+    ThmlWork(file="pg57192.txt", url="https://www.gutenberg.org/cache/epub/57192/pg57192.txt",
+             title="Principle in Art", author="Coventry Patmore", year=1889, translation=None,
+             chapters=_principle_in_art_chapters, genre="other",
+             title_classes=frozenset({_HEADING_CLASS}), ebook=57192),
     # Thompson wrote in English: no translation (`card_notes.WRITTEN_IN_ENGLISH`). His notes
     # are called by their page number in braces ("{55}"), Meynell's in Selected by a letter.
     ThmlWork(file="pg1469.txt", url="https://www.gutenberg.org/cache/epub/1469/pg1469.txt",

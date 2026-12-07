@@ -1504,6 +1504,11 @@
    "covered_chars": 498724,
    "pct": 100.0
   },
+  "medieval/../theologians/pg13672.txt": {
+   "body_chars": 114903,
+   "covered_chars": 114903,
+   "pct": 100.0
+  },
   "medieval/../theologians/pg13871.txt": {
    "body_chars": 54995,
    "covered_chars": 54953,
@@ -1572,6 +1577,11 @@
   "medieval/../theologians/pg52057.txt": {
    "body_chars": 133099,
    "covered_chars": 133099,
+   "pct": 100.0
+  },
+  "medieval/../theologians/pg57192.txt": {
+   "body_chars": 260242,
+   "covered_chars": 260242,
    "pct": 100.0
   },
   "medieval/../theologians/pg63084.txt": {

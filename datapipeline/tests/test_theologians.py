@@ -73,6 +73,7 @@ def test_the_documents_under_the_collection_key():
                             "Pensées",
                             "Poems",
                             "Poems of Gerard Manley Hopkins",
+                            "Principle in Art",
                             "Protestantism and Catholicity Compared in Their Effects on the "
                             "Civilization of Europe",
                             "Revelations of Divine Love",
@@ -96,6 +97,7 @@ def test_the_documents_under_the_collection_key():
                             "The Scale (or Ladder) of Perfection",
                             "The Spiritual Exercises of St. Ignatius of Loyola",
                             "The Story of a Soul",
+                            "The Unknown Eros",
                             "Treatise Written to a Devout Man",
                             "Treatise on the Love of God"]
     for d in docs.values():
@@ -108,7 +110,7 @@ def test_the_documents_under_the_collection_key():
                             "Catherine of Siena", "Bernard of Clairvaux", "Anselm",
                             "Henry Suso", "Catherine of Genoa",
                             "John Tauler", "Jaime Balmes", "Gerard Manley Hopkins",
-                            "Francis Thompson")
+                            "Francis Thompson", "Coventry Patmore")
         # The source key is the file's path under sources/.
         assert "../" + d.metadata["source_key"] == d.metadata["source_file"]
     assert (_castle().year, _life().year) == (1577, 1565)
@@ -1863,4 +1865,26 @@ def test_thompsons_books_are_his_poems_as_their_contents_name_them():
             for t in ("Poems", "New Poems", "Selected Poems of Francis Thompson")] == [1, 2, 3]
     hound = next(p for p in docs["Poems"].passages if p.chapter_label.endswith("Hound of Heaven"))
     assert "I FLED Him, down the nights and down the days;\nI fled Him, down the arches of the years;" in hound.content
+
+
+# --------------------------------------------------------------------------- Patmore
+
+
+def test_patmores_unknown_eros_and_principle_in_art():
+    docs = _built()
+    eros = _labels(docs["The Unknown Eros"])
+    assert eros[:3] == ["Preface to the Third Edition", "Proem", "Book I · I. Saint Valentine's Day"]
+    for label in ("Book I · X. The Toys", "Book I · XIV. 'If I Were Dead'",
+                  "Book II · XVIII. Dead Language", "Amelia, etc. · L'Allegro"):
+        assert label in eros, label
+    assert eros[-1] == "Amelia, etc. · Semele" and len(eros) == 52
+    assert sum(p.metadata.get("editor_note_count", 0) for p in docs["The Unknown Eros"].passages) == 3
+    essays = _labels(docs["Principle in Art"])
+    assert essays[:2] == ["Preface", "I. Principle in Art"]
+    assert essays[-1] == "XXV. Thoughts on Knowledge, Opinion, and Inequality" and len(essays) == 26
+    # A number inside an essay is a section of it, not an essay.
+    styles = next(p for p in docs["Principle in Art"].passages
+                  if p.chapter_label == "XXIV. Architectural Styles")
+    assert ("I", 2) in [(styles.content[m["at"]:m["end"]], m.get("level"))
+                        for m in styles.metadata.get("headings") or []]
 

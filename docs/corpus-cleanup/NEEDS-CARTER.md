@@ -584,6 +584,8 @@ When Carter answers an entry, the implementer adds a line under it, `Answered <Y
 - **5.6b** [Phase 5, before the Thompson PR's publish]. Found by that PR (6 Dec 2026). Rule E's check flags one run: the Latin of the second epigraph over Thompson's *From the Night of Forebeing* (*New Poems*), St John's "Et lux in tenebris erat, et tenebrae eam non comprehenderunt" (John 1:5, Vulgate), set under Sir Thomas Browne's English. Approve it as printed, so it is listed in `checks/language_approved.json`? Recommended answer: approve, as you did Hopkins's Latin title; it is an epigraph the poem answers. Until you answer, the release report fails on it.
   Answered 2026-12-06: approve it as printed (`checks/language_approved.json`; Decision log "Thompson's Latin epigraph (5.6b)").
 
+- **5.6b** [Phase 5, before the Patmore PR's publish]. Found by that PR (6 Dec 2026). Rule E's check flags one run: the motto Patmore set over The Unknown Eros, Proverbs 8:31 in the Vulgate ("Deliciae meae esse cum filiis hominum", "my delights were to be with the children of men"). Approve it as printed, so it is listed in `checks/language_approved.json`? Recommended answer: approve, as you did Hopkins's and Thompson's Latin; it is the book's motto. Until you answer, the release report fails on it.
+
 ---
 
 ## C. Things only Carter can supply
