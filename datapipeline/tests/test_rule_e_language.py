@@ -14,6 +14,7 @@ from dataclasses import replace
 
 import pytest
 
+import build_cache
 from checks import language
 from checks.language import english_only, foreign_runs, latin_runs, run_sha1
 from ingest import church_fathers as cf
@@ -157,7 +158,7 @@ def test_a_paragraph_not_found_fails_the_build():
 @vendored
 @pytest.mark.sources
 def test_build_cuts_the_latin_and_notes_the_works():
-    docs = {d.id: d for d in cf.build_all()}
+    docs = {d.id: d for d in build_cache.cached(cf.build_all)}
     for (doc, anchor), shas in cf.NON_ENGLISH_PARAGRAPHS.items():
         p = next(p for p in docs[doc].passages if p.anchor == anchor)
         assert latin_runs(p.content) == [] and p.content
@@ -239,5 +240,6 @@ def test_approved_file_is_sorted_and_holds_no_long_text():
 @pytest.mark.sources
 def test_the_build_is_english():
     from publication import SOURCE_BUILDS
-    docs = [d for c in ("church-fathers", "encyclicals") for d in SOURCE_BUILDS[c]()]
+    with build_cache.active():
+        docs = [d for c in ("church-fathers", "encyclicals") for d in SOURCE_BUILDS[c]()]
     assert [(d.title, p.anchor, x) for d, p, x in english_only(docs)] == []

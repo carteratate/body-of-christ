@@ -7,8 +7,15 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 import pytest
 from bs4 import BeautifulSoup
-from ingest.encyclicals import build_documents
+
+import build_cache
+from ingest import encyclicals
 from ingest.papal_common import tokens as _tokens
+
+
+def build_documents():
+    """The encyclicals build from the real sources, through the build cache."""
+    return build_cache.cached(encyclicals.build_documents)
 
 _SRC = os.path.join(os.path.dirname(os.path.dirname(__file__)), "sources", "encyclicals")
 _vendored = os.path.exists(os.path.join(_SRC, "manifest.json"))

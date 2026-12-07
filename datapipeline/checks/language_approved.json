@@ -30,6 +30,46 @@
   "sha1": "b6de253542951109c98d08e5cad18ac3b0a4e016"
  },
  {
+  "document_id": "03cb2d4b-b43c-5837-b0de-5bc91cfd6a7f",
+  "anchor": "vii/from-p8-2",
+  "collection": "medieval",
+  "title": "The Cell of Self-Knowledge",
+  "language": "la",
+  "words": 12,
+  "starts": "saint paul saying thus qui adhaeret",
+  "sha1": "c009d1c906f76c71d14f81af95cfddd1f04da881"
+ },
+ {
+  "document_id": "03cb2d4b-b43c-5837-b0de-5bc91cfd6a7f",
+  "anchor": "viii",
+  "collection": "medieval",
+  "title": "The Cell of Self-Knowledge",
+  "language": "la",
+  "words": 10,
+  "starts": "apostle nemo novit quae sunt hominis",
+  "sha1": "8046cbfa76c199a16a391bdffceb92bb21d9970f"
+ },
+ {
+  "document_id": "03cb2d4b-b43c-5837-b0de-5bc91cfd6a7f",
+  "anchor": "viii/from-p2-2",
+  "collection": "medieval",
+  "title": "The Cell of Self-Knowledge",
+  "language": "la",
+  "words": 21,
+  "starts": "wise man saith thus beatus vir",
+  "sha1": "1749f1c98ac79a36d530a9f001e5ff717f7ff274"
+ },
+ {
+  "document_id": "03cb2d4b-b43c-5837-b0de-5bc91cfd6a7f",
+  "anchor": "viii/from-p2-6",
+  "collection": "medieval",
+  "title": "The Cell of Self-Knowledge",
+  "language": "la",
+  "words": 12,
+  "starts": "defail maria inquit optimam optimam partem",
+  "sha1": "3499b41b72b26e539d0c248c3b97ab286d13879e"
+ },
+ {
   "document_id": "055dab6a-725c-5a3a-96b1-474ff9a1bc52",
   "anchor": "u12/from-p279",
   "collection": "theologians",
@@ -1860,6 +1900,116 @@
   "sha1": "fc999ea4b56e5dfac7a1d5dfb337a462b204b045"
  },
  {
+  "document_id": "9490505e-f6e5-51b8-8062-cb1e146f326a",
+  "anchor": "ix.ix",
+  "collection": "medieval",
+  "title": "The Fire of Love and The Mending of Life",
+  "language": "la",
+  "words": 9,
+  "starts": "corde meo abscondi eloquia tua ut",
+  "sha1": "055b01a4fe7a7381c31960b143130358082ca7a3"
+ },
+ {
+  "document_id": "9490505e-f6e5-51b8-8062-cb1e146f326a",
+  "anchor": "ix.vi/from-p10",
+  "collection": "medieval",
+  "title": "The Fire of Love and The Mending of Life",
+  "language": "la",
+  "words": 14,
+  "starts": "psalm beatus vir qui suffert tentationem",
+  "sha1": "10dd6a41436f7e298fa40487af8e76e6ef9269ab"
+ },
+ {
+  "document_id": "9490505e-f6e5-51b8-8062-cb1e146f326a",
+  "anchor": "ix.x",
+  "collection": "medieval",
+  "title": "The Fire of Love and The Mending of Life",
+  "language": "la",
+  "words": 16,
+  "starts": "job says si lotus fuero aquis",
+  "sha1": "2b913779a0d729715e6c9ba1ecbee97c82ff34d4"
+ },
+ {
+  "document_id": "9490505e-f6e5-51b8-8062-cb1e146f326a",
+  "anchor": "viii.i.vii/from-p10",
+  "collection": "medieval",
+  "title": "The Fire of Love and The Mending of Life",
+  "language": "la",
+  "words": 12,
+  "starts": "say laetati sumus pro diebus quibus",
+  "sha1": "246e4ab750a54e4762e28858111357fe4b4a4e02"
+ },
+ {
+  "document_id": "9490505e-f6e5-51b8-8062-cb1e146f326a",
+  "anchor": "viii.i.viii/from-p7",
+  "collection": "medieval",
+  "title": "The Fire of Love and The Mending of Life",
+  "language": "la",
+  "words": 9,
+  "starts": "protectionem eorum et ignem ut luceret",
+  "sha1": "af606f1d9fba9ef3ba3d254f9e5fbca68c8b343b"
+ },
+ {
+  "document_id": "9490505e-f6e5-51b8-8062-cb1e146f326a",
+  "anchor": "viii.i.xvii/from-p9",
+  "collection": "medieval",
+  "title": "The Fire of Love and The Mending of Life",
+  "language": "la",
+  "words": 6,
+  "starts": "captivitatem virtutem eorum et pulcritudinem eorum",
+  "sha1": "10b522118e45b227e520c746aa2f8df2e44498ed"
+ },
+ {
+  "document_id": "9490505e-f6e5-51b8-8062-cb1e146f326a",
+  "anchor": "viii.i.xvii/from-p9",
+  "collection": "medieval",
+  "title": "The Fire of Love and The Mending of Life",
+  "language": "la",
+  "words": 9,
+  "starts": "written anima mea liquefacta est ut",
+  "sha1": "66c8a3ae4f7a12637405c4da7fbc5538af294e0e"
+ },
+ {
+  "document_id": "9490505e-f6e5-51b8-8062-cb1e146f326a",
+  "anchor": "viii.i.xviii",
+  "collection": "medieval",
+  "title": "The Fire of Love and The Mending of Life",
+  "language": "la",
+  "words": 8,
+  "starts": "christ quod oportuit christum pati et",
+  "sha1": "204612631177965682d6b2649a5e3e1a6763ddcc"
+ },
+ {
+  "document_id": "9490505e-f6e5-51b8-8062-cb1e146f326a",
+  "anchor": "viii.i.xx",
+  "collection": "medieval",
+  "title": "The Fire of Love and The Mending of Life",
+  "language": "la",
+  "words": 15,
+  "starts": "apostle sine intermissione orate oportet enim",
+  "sha1": "62ee2bc3720667d97d54c7d6745a3072fcd03e10"
+ },
+ {
+  "document_id": "9490505e-f6e5-51b8-8062-cb1e146f326a",
+  "anchor": "viii.i.xxi",
+  "collection": "medieval",
+  "title": "The Fire of Love and The Mending of Life",
+  "language": "la",
+  "words": 11,
+  "starts": "apostle says unicuique nostrum data est",
+  "sha1": "e16545fc8c8f562f01563f717531867fc73ff764"
+ },
+ {
+  "document_id": "9490505e-f6e5-51b8-8062-cb1e146f326a",
+  "anchor": "viii.ii.ix/from-p15",
+  "collection": "medieval",
+  "title": "The Fire of Love and The Mending of Life",
+  "language": "la",
+  "words": 11,
+  "starts": "god’s works vir insipiens non cognoscet",
+  "sha1": "476b8fd4e8dbcb11b6710fea32377cb342eff63c"
+ },
+ {
   "document_id": "95f2b6c0-0997-5555-8ba3-86dde970c3bc",
   "anchor": "u1/from-p16",
   "collection": "theologians",
@@ -2720,6 +2870,166 @@
   "sha1": "cee9b0812a54d998d5ac90ec580a3633576064aa"
  },
  {
+  "document_id": "ddbc7996-a591-52de-b7b1-32db5561afc7",
+  "anchor": "u6",
+  "collection": "medieval",
+  "title": "Lourdes",
+  "language": "fr",
+  "words": 9,
+  "starts": "multitudinous answer vous êtes la résurrection",
+  "sha1": "2a924e88c80c3ce1522302b5bd35769ab6f17884"
+ },
+ {
+  "document_id": "ddbc7996-a591-52de-b7b1-32db5561afc7",
+  "anchor": "u6",
+  "collection": "medieval",
+  "title": "Lourdes",
+  "language": "fr",
+  "words": 13,
+  "starts": "mother mère du sauveur priez pour",
+  "sha1": "4afd85f532d2df7533d62411672c977c89379bde"
+ },
+ {
+  "document_id": "ddbc7996-a591-52de-b7b1-32db5561afc7",
+  "anchor": "u6",
+  "collection": "medieval",
+  "title": "Lourdes",
+  "language": "fr",
+  "words": 27,
+  "starts": "people sauvez nous jésus nous périssons",
+  "sha1": "51fe97123af5f2321d05e49a88428939cb785d95"
+ },
+ {
+  "document_id": "ddbc7996-a591-52de-b7b1-32db5561afc7",
+  "anchor": "u6",
+  "collection": "medieval",
+  "title": "Lourdes",
+  "language": "fr",
+  "words": 16,
+  "starts": "throne mère du sauveur priez pour",
+  "sha1": "8579857e98d49ce58c79d191b358ec1cf62cd9c9"
+ },
+ {
+  "document_id": "ddbc7996-a591-52de-b7b1-32db5561afc7",
+  "anchor": "u6",
+  "collection": "medieval",
+  "title": "Lourdes",
+  "language": "fr",
+  "words": 6,
+  "starts": "priest seigneur nous vous aimons answered",
+  "sha1": "8eaf7306786312980b37b27e92f6c8788ef452ce"
+ },
+ {
+  "document_id": "ddbc7996-a591-52de-b7b1-32db5561afc7",
+  "anchor": "u6",
+  "collection": "medieval",
+  "title": "Lourdes",
+  "language": "fr",
+  "words": 8,
+  "starts": "passionate voice seigneur nous vous adorons",
+  "sha1": "b42b6423a114f52ab166adcd432125bc807d8692"
+ },
+ {
+  "document_id": "ddbc7996-a591-52de-b7b1-32db5561afc7",
+  "anchor": "u6",
+  "collection": "medieval",
+  "title": "Lourdes",
+  "language": "fr",
+  "words": 10,
+  "starts": "huge response nous vous adorons seigneur",
+  "sha1": "bb8377693df8a175e47ad66a45613ff0c3bd01c9"
+ },
+ {
+  "document_id": "ddbc7996-a591-52de-b7b1-32db5561afc7",
+  "anchor": "u6/from-p151",
+  "collection": "medieval",
+  "title": "Lourdes",
+  "language": "la",
+  "words": 7,
+  "starts": "joy je suis guéri je suis",
+  "sha1": "2caf029edeefeb27524f0f08fc0f5c3a065f0357"
+ },
+ {
+  "document_id": "ddbc7996-a591-52de-b7b1-32db5561afc7",
+  "anchor": "u6/from-p151",
+  "collection": "medieval",
+  "title": "Lourdes",
+  "language": "fr",
+  "words": 10,
+  "starts": "mercy jésus ayez pitié de nous",
+  "sha1": "b7134a8043d1e862252a0b0ef820c052810b9aac"
+ },
+ {
+  "document_id": "ddbc7996-a591-52de-b7b1-32db5561afc7",
+  "anchor": "u6/from-p151",
+  "collection": "medieval",
+  "title": "Lourdes",
+  "language": "fr",
+  "words": 9,
+  "starts": "thunder ayez pitié de nous ayez",
+  "sha1": "ec5da95e264e23667419a382c59000c4e10b3fdb"
+ },
+ {
+  "document_id": "ddbc7996-a591-52de-b7b1-32db5561afc7",
+  "anchor": "u7/from-p182",
+  "collection": "medieval",
+  "title": "Lourdes",
+  "language": "fr",
+  "words": 10,
+  "starts": "ended conçue sans péché priez pour",
+  "sha1": "a46cc3c694c0885ded0fd7b85728afe7156debec"
+ },
+ {
+  "document_id": "ddbc7996-a591-52de-b7b1-32db5561afc7",
+  "anchor": "u8",
+  "collection": "medieval",
+  "title": "Lourdes",
+  "language": "fr",
+  "words": 9,
+  "starts": "triumphant thankfulness vous êtes la résurrection",
+  "sha1": "39f703a45886c7728eca19fef3de56f794a935af"
+ },
+ {
+  "document_id": "ddbc7996-a591-52de-b7b1-32db5561afc7",
+  "anchor": "u8",
+  "collection": "medieval",
+  "title": "Lourdes",
+  "language": "fr",
+  "words": 10,
+  "starts": "infinitely moving plea seigneur celui qui",
+  "sha1": "48fe1aa9dfb8903e25d48562d9b73f73f1e0fd04"
+ },
+ {
+  "document_id": "ddbc7996-a591-52de-b7b1-32db5561afc7",
+  "anchor": "u8",
+  "collection": "medieval",
+  "title": "Lourdes",
+  "language": "fr",
+  "words": 9,
+  "starts": "seigneur faites que je marche seigneur",
+  "sha1": "d940a40bf2628d8008e51c59f49a5dab0dc87efd"
+ },
+ {
+  "document_id": "ddbc7996-a591-52de-b7b1-32db5561afc7",
+  "anchor": "u8",
+  "collection": "medieval",
+  "title": "Lourdes",
+  "language": "fr",
+  "words": 8,
+  "starts": "hands clapped voices shouted un miracle",
+  "sha1": "e7317d0d22fb29dcabcc6c667d0eafd274b49763"
+ },
+ {
+  "document_id": "ddbc7996-a591-52de-b7b1-32db5561afc7",
+  "anchor": "u8/from-p209",
+  "collection": "medieval",
+  "title": "Lourdes",
+  "language": "fr",
+  "words": 12,
+  "starts": "near enough seigneur guérissez nos malades",
+  "sha1": "ed555a8075c04c44517ab72f8623962bed81cd87"
+ },
+ {
   "document_id": "dddc9eb5-4c5a-55a2-9202-f93453fe900e",
   "anchor": "inter-multiplices/7",
   "collection": "encyclicals",
@@ -2738,6 +3048,36 @@
   "words": 5,
   "starts": "begins clerici qui cum unicis",
   "sha1": "8333882171f7a60abdf93b6080e9c62690f7e5bc"
+ },
+ {
+  "document_id": "e855ebc6-71d5-5800-ac93-204bb3ca3e1a",
+  "anchor": "u4/from-p228",
+  "collection": "medieval",
+  "title": "Europe and the Faith",
+  "language": "la",
+  "words": 6,
+  "starts": "teutonic non roman therefore non catholic",
+  "sha1": "bdbab29b9c6ecf305ac279a93cc88067dc541c68"
+ },
+ {
+  "document_id": "eaff0614-6667-5bf8-86a5-0c188f2781a6",
+  "anchor": "u12/from-p419-2",
+  "collection": "medieval",
+  "title": "Moral Philosophy: Ethics, Deontology and Natural Law",
+  "language": "it",
+  "words": 10,
+  "starts": "b gorgias rep b phaedo e",
+  "sha1": "6ae2daa6bad90e74a3ccb89269ce8d8b815af39a"
+ },
+ {
+  "document_id": "eaff0614-6667-5bf8-86a5-0c188f2781a6",
+  "anchor": "u3",
+  "collection": "medieval",
+  "title": "Moral Philosophy: Ethics, Deontology and Natural Law",
+  "language": "la",
+  "words": 8,
+  "starts": "telos st thomas ea quae sunt",
+  "sha1": "6e88a32dcde8240f4d50f4e87167a1a981d36a87"
  },
  {
   "document_id": "eb423a0c-1058-5124-ac7e-c5ab377b9ed4",

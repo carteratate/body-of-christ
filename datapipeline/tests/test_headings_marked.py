@@ -5,6 +5,7 @@ import os
 
 import pytest
 
+import build_cache
 import health
 import headings
 from ingest import catechism, councils
@@ -57,7 +58,7 @@ def _marked(passage):
 @pytest.mark.sources
 @pytest.mark.skipif(not os.path.exists(_DEFAULT_SRC), reason="catechism sources not vendored")
 def test_catechism_marks():
-    doc = catechism.build_document()
+    doc = build_cache.cached(catechism.build_document)
     by = {p.anchor: p for p in doc.passages}
     assert _marked(by["ccc/2263"]) == [("Legitimate defense", 3)]
     assert _marked(by["ccc/2258"])[:3] == [
@@ -69,7 +70,7 @@ def test_catechism_marks():
 @pytest.mark.sources
 @pytest.mark.skipif(not os.path.exists(COUNCILS_SRC), reason="councils sources not vendored")
 def test_vatican2_marks_and_only_vatican2():
-    docs = councils.build_documents()
+    docs = build_cache.cached(councils.build_documents)
     gs = next(d for d in docs if d.title == "Gaudium et Spes")
     gs79 = next(p for p in gs.passages if p.anchor == "gaudium-et-spes/79")
     assert _marked(gs79) == [("SECTION 1 The Avoidance of War", 2)]
@@ -124,7 +125,7 @@ def test_compendium_marks_each_question():
     from ingest import catechism_compendium
     if not os.path.exists(catechism_compendium._DEFAULT_SRC):
         pytest.skip("Compendium source not vendored")
-    doc = catechism_compendium.build_document()
+    doc = build_cache.cached(catechism_compendium.build_document)
     assert all(_marked(p) == [(p.content.split("\n\n")[0], 3)] for p in doc.passages)
     assert health.check_documents("catechism", [doc], report=False) == []
 
@@ -133,7 +134,7 @@ def test_compendium_marks_each_question():
 def test_roman_catechism_marks_the_translators_sub_headings_left_in_the_text():
     from ingest import roman_catechism
     try:
-        doc = roman_catechism.build_document()
+        doc = build_cache.cached(roman_catechism.build_document)
     except FileNotFoundError:
         pytest.skip("Roman Catechism OCR text not available")
     marked = sorted((p.anchor, *m) for p in doc.passages for m in _marked(p))
