@@ -191,9 +191,15 @@ def sections(work: Work, data: dict, paras: list[_Para] | None = None,
                 k += 1
                 held.append((paras[k], _plain(paras[k].text), 2))
         elif _INTRODUCTION.match(text):
-            open_section(f"part-{part}/introduction",
-                         f"Part {m_roman(part)}: {names['part']}, Introduction", para)
-            out[-1].add(para, text, 2)
+            # A Part's introduction, or an Article's (Part III, Article II, Purgatory).
+            if article:
+                open_section(f"part-{part}/article-{article}/introduction",
+                             f"Part {m_roman(part)}, Article {m_roman(article)}: "
+                             f"{names['article']}, Introduction", para)
+            else:
+                open_section(f"part-{part}/introduction",
+                             f"Part {m_roman(part)}: {names['part']}, Introduction", para)
+            out[-1].add(para, text, 3 if article else 2)
         elif m := _CHAPTER.match(text):
             n = roman(m.group(1))
             where = (f"part-{part}/article-{article}" if article else f"part-{part}")

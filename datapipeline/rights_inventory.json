@@ -11455,7 +11455,7 @@
   "author": "Francis de Sales",
   "collection": "medieval",
   "source_path": "theologians/catholiccontrove00sain/",
-  "document_id": null,
+  "document_id": "790e07ca-cf31-5507-8d5e-2b3dcb8ae10a",
   "edition": "Library of St. Francis de Sales vol. III, trans. H. B. Mackey, 3rd ed., revised and augmented (London: Burns & Oates; New York: Benziger, 1909; first ed. 1886); Internet Archive scan catholiccontrove00sain",
   "translator": "Henry Benedict Mackey",
   "first_published": 1886,
@@ -11466,7 +11466,7 @@
   "credit_line": "Translated by H. B. Mackey (1886)",
   "checked_by": null,
   "checked_on": null,
-  "planned_for": "5.6c"
+  "planned_for": null
  },
  {
   "work": "The Everlasting Man",

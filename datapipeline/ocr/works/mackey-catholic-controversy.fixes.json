@@ -10226,5 +10226,11 @@
   "find": "the death.\n\nIII. 2 C",
   "replace": "the death.",
   "why": "p. 393: signature 'III. 2 C' removed."
+ },
+ {
+  "passage": "0125",
+  "find": "imitation of the Apostles? I Now for this",
+  "replace": "imitation of the Apostles?‡ Now for this",
+  "why": "p. 124: the double dagger calling the page-foot note was read as a capital 'I'; written as the mark so the build takes it off (Carter's check)."
  }
 ]
