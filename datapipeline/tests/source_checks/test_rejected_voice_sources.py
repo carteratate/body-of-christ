@@ -138,6 +138,20 @@ COUNTS = {
         'iv.vii.iii/from-p45', 'iv.vii.iii/from-p47', 'iv.vii.iii/from-p49',
         'iv.vii.iii/from-p52', 'iv.vii.iii/from-p54', 'iv.vii.iii/from-p56',
         'iv.vii.iii/from-p58', 'iv.vii.iii/from-p60',)},
+    # 5.6a part 2, NPNF2-06: Jovinian, Helvidius and Origen in Jerome (Carter, 5 Dec 2026).
+    ("The Perpetual Virginity of Blessed Mary", "vi.v/ch-p15"): 1,
+    ("The Perpetual Virginity of Blessed Mary", "vi.v/ch-p48"): 1,
+    ("The Perpetual Virginity of Blessed Mary", "vi.v/ch-p61"): 1,
+    ("To Pammachius Against John of Jerusalem", "vi.viii/ch-p89"): 2,
+    ("Letters of Jerome", "v.CXXIV/q-p24"): 7,
+    ("Letters of Jerome", "v.CXXIV/after-p50"): 2,
+    ("Against Jovinianus", "vi.vi.I/ch-p24"): 1,
+    ("Against Jovinianus", "vi.vi.I/ch-p25/q-p32"): 1,
+    ("Against Jovinianus", "vi.vi.II/ch-p7"): 1,
+    ("Against Jovinianus", "vi.vi.II/ch-p77"): 1,
+    ("Against Jovinianus", "vi.vi.II/ch-p214"): 1,
+    ("Against Jovinianus", "vi.vi.II/ch-p218"): 1,
+    ("Against Jovinianus", "vi.vi.II/ch-p225"): 1,
 }
 
 

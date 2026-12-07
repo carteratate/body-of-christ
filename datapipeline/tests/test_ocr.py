@@ -1215,6 +1215,25 @@ def test_side_notes_go_from_either_margin_and_from_a_body_line_they_were_read_in
     assert {r.kind for r in removed} == {"side_note"}
 
 
+def test_a_side_note_records_where_it_stands_and_the_line_beside_it():
+    lines = [_side_body(100, "one two three four five six seven eight nine ten"),
+             _side_body(150, "eleven twelve thirteen fourteen fifteen sixteen seventeen x y z"),
+             _eline(150, ("Isa.", 60, 140), ("xliii.", 150, 260)),            # two lines
+             _eline(178, ("20,", 60, 110), ("21.", 120, 170)),
+             _side_body(200, "alpha beta gamma delta epsilon zeta eta theta iota kappa"),
+             _eline(250, *[(w, 300 + 140 * k, 420 + 140 * k)
+                           for k, w in enumerate("a b c d e f".split())],
+                    ("Jer.", 1700, 1800))]                                  # read into a line
+    kept, removed = strip_side_notes(Page(0, 2000, 3000, lines))
+    notes = {r.text: (r.top, r.bottom, r.beside) for r in removed}
+    assert notes["Isa. xliii."] == (150, 175, "eleven twelve thirteen fourteen fifteen sixteen "
+                                              "seventeen x y z")
+    # A note's second line stands beside the line it overlaps; an adapter joins a note's
+    # lines by their places and reads the note at its first.
+    assert notes["20, 21."][:2] == (178, 203)
+    assert notes["Jer."][2] == "a b c d e f"
+
+
 def test_a_page_too_short_to_measure_keeps_its_lines():
     lines = [_side_body(100), _eline(150, ("In", 500, 540), ("an", 550, 590), ("obscure", 600, 760)),
              _eline(150, ("Perfection,—", 1700, 1900))]
@@ -1238,3 +1257,45 @@ def test_the_check_page_shows_a_stale_verdict_as_to_check_again(workdir, sources
     assert page.count("<span class=done>Matches</span>") == 1
     assert page.count("Check again (text changed)") == 1
     assert page.index(f"{ids[1]}, ") < page.index("Check again (text changed)")
+
+
+def test_the_check_page_shows_how_readers_will_see_a_passage(workdir, sources, monkeypatch):
+    import dataclasses
+    from types import SimpleNamespace
+
+    from ocr.serve import render
+    from ocr.work import baseline_text
+    baseline = baseline_text(workdir.config.baseline, sources=sources)
+    monkeypatch.setattr("ocr.serve.evaluate", lambda w: evaluate(w, baseline))
+    seen = {}
+
+    def view(data, passage_id):
+        seen["passages"] = len(data["passages"])
+        seen["gate"] = data["gate"]
+        return [("BOOK I.", "heading"), ("“The beast shall honour Me.”", "text"),
+                ("OUR FATHER AMONG THE SAINTS", "dropped")]
+    monkeypatch.setattr("ocr.serve.import_module", lambda name: SimpleNamespace(view=view))
+    start_check(workdir, seed=7)
+    # Without a view the page is as before.
+    assert "How readers will see it" not in render([workdir])
+    workdir.config = dataclasses.replace(workdir.config, reader_view="ingest.anything:view")
+    page = render([workdir])
+    assert page.count("How readers will see it") == len(workdir.check()["sample"])
+    assert "<p class='heading'>BOOK I. <small>(heading)</small></p>" in page
+    assert "“The beast shall honour Me.”" in page and "<p class='dropped'>" in page
+    assert seen["passages"] == len(workdir.passages())
+    assert seen["gate"] == evaluate(workdir, baseline).status
+    # A view that fails says so, and the check goes on.
+
+    def broken(data, passage_id):
+        raise ValueError("no chapter opens here")
+    monkeypatch.setattr("ocr.serve.import_module", lambda name: SimpleNamespace(view=broken))
+    page = render([workdir])
+    assert "How readers will see it: unavailable" in page and "no chapter opens here" in page
+    assert page.count("<button name=result value=matches>") == len(workdir.check()["sample"])
+    # So does one whose adapter will not load.
+
+    def missing(name):
+        raise ImportError("no module named ingest.anything")
+    monkeypatch.setattr("ocr.serve.import_module", missing)
+    assert "How readers will see it: unavailable" in render([workdir])
