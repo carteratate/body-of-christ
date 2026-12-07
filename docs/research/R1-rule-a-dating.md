@@ -540,6 +540,12 @@ Robertson's own judgments, from introductions the build does not read, are copie
 
 **Rule H.** Quasten III (Spanish, ed. Di Berardino, pp. 460-467) lists all thirteen works as Augustine's; none is doubted. Genuine.
 
+## Addendum (5.6a, 7 Dec 2026): Augustine (NPNF1-06)
+
+**Rule A.** Augustine is a Doctor; limit 2 passes his works. The one excluded writer the volume quotes at length by name, Maximinus, the Arian bishop whom Sermon XC (Ben. 140) answers, stays only as the words Augustine answers, credited to him, with the rejected voice. The objections the volume reports without a writer's name, and the pagan authors Augustine quotes as witnesses (Cicero, Sallust, Virgil), stay his (Decision log, "Opponents quoted in NPNF1-06", 7 Dec 2026).
+
+**Rule H.** Quasten III (Spanish, ed. Di Berardino, pp. 450, 451 and 475) lists the Sermon on the Mount and the Harmony of the Gospels as Augustine's; the ninety-seven sermons are the Benedictines' genuine sermons 51 to 147 on the New Testament. Genuine.
+
 ## Addendum (5.6b, 4 Dec 2026): Anselm's Devotions (Webb, 1903) and Gaunilo
 
 Webb translated from Gerberon's edition as Migne reprints it (PL 158; his introduction), which prints under Anselm's name meditations and prayers that are not his. F. S. Schmitt's critical edition (*S. Anselmi Opera omnia*, vol. III, 1946, after Wilmart's *Auteurs spirituels*, 1932) admits 19 prayers and 3 meditations; its apparatus gives each one's Gerberon number ("prius N"). Read on archive.org: Webb's volume (`devotionofsant00anseuoft`) and Schmitt vols. III to V (`sanselmicantuari03anse`, `04anse`, `05anse`).

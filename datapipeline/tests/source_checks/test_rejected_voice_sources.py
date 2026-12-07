@@ -200,6 +200,10 @@ COUNTS = {
         'xvi.vi.xxxv/from-p2b', 'xvi.vi.xxxix', 'xvi.vi.xl', 'xvi.vi.xli/from-p2b',
         'xvi.vi.xlii', 'xvi.vi.xlv/from-p2b', 'xvi.vi.xlviii/from-p2b', 'xvi.vi.l',
         'xvi.vi.liv', 'xvi.vi.lvi/from-p2b', 'xvi.vi.lviii',)},
+    # 5.6a, NPNF1-06: Maximinus, whom Sermon XC answers (Carter, 7 Dec 2026),
+    # each part a range: (first anchor, passages).
+    **{('Sermons on Selected Lessons of the New Testament', a): 1 for a in (
+        'vii.xcii/from-p13b',)},
 }
 
 

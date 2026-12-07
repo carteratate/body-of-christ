@@ -2168,7 +2168,16 @@ _NPNF105_QUOTATIONS = (
     ('xviii.vi.ii-p8', '“that baptism perfectly renews men, inasmuch as', 'he has done, whether good or evil.’”', *_BISHOPS),
     ('xviii.vi.xx-p2', '“throughout nearly the whole of the West', 'subscription is extorted to confirm this dogma,”', *_BISHOPS),
 )
-_QUOTATIONS = {"npnf104.xml": _NPNF104_QUOTATIONS, "npnf105.xml": _NPNF105_QUOTATIONS}
+# NPNF1-06: Maximinus the Arian bishop, whose words Sermon XC (Ben. 140) answers (Carter,
+# 7 Dec 2026). The pagans', heretics' and Arians' objections the volume reports without a
+# name stay Augustine's, and so do the pagan authors he cites as witnesses (Cicero,
+# Sallust, Virgil; Carter, 7 Dec 2026).
+_NPNF106_QUOTATIONS = (
+    ("vii.xcii-p13", "\u201cFor this reason was it said,",
+     "for the Apostles too are one with the Father and the Son.\u201d",
+     "Maximinus the Arian", "Maximinus"),)
+_QUOTATIONS = {"npnf104.xml": _NPNF104_QUOTATIONS, "npnf105.xml": _NPNF105_QUOTATIONS,
+               "npnf106.xml": _NPNF106_QUOTATIONS}
 # The pieces `_split_quotations` cut out, by paragraph id: (speaker, label name).
 _QUOTED_IDS: dict[str, tuple[str, str]] = {}
 
@@ -2357,7 +2366,8 @@ def _split_quotations(filename, root, parent_map) -> None:
 
 
 def _speakers_of(filename, div_id):
-    speakers = {"npnf104.xml": _NPNF104_SPEAKERS, "npnf105.xml": _NPNF105_SPEAKERS}
+    speakers = {"npnf104.xml": _NPNF104_SPEAKERS, "npnf105.xml": _NPNF105_SPEAKERS,
+                "npnf106.xml": {"vii.xcii": (None, None, None, False)}}
     if filename not in speakers:
         return None
     return next((v for k, v in speakers[filename].items()
@@ -2545,6 +2555,23 @@ def _npnf_document(filename, w: NpnfWork, work, parent_map):
             continue
         if w.style == "athanasius" and w.letters:
             letter_works[eid] = (eid, title or head.number, head.number)
+        if w.works and _speakers_of(filename, eid):
+            # A sermon that quotes an opponent at length (NPNF1-06's Sermon XC): his words
+            # are a work of their own inside it.
+            works.append(Work(work_key=eid, ordinal=len(works) + 1, title=head.number,
+                              author=w.author))
+            for part, speaker, suffix in _speaker_runs(filename, elem, head, parent_map):
+                key = eid
+                if speaker is not None:
+                    key = f"{w.div}/{_slug(speaker)}"
+                    if key not in {wk.work_key for wk in works}:
+                        works.append(Work(work_key=key, ordinal=len(works) + 1,
+                                          title=speaker, author=speaker))
+                chapters.append((None, part, ChapterPlan(
+                    label=(title or head.number) + suffix, work_key=key,
+                    work_label=head.number if title else None, any_length=True,
+                    headings=marks if part is elem else ())))
+            continue
         if w.works:
             works.append(Work(work_key=elem.get("id"), ordinal=len(works) + 1,
                               title=head.number, author=w.author))

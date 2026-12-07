@@ -3326,13 +3326,13 @@
   "planned_for": null
  },
  {
-  "work": "The Harmony of the Gospels",
+  "work": "Sermons on Selected Lessons of the New Testament",
   "author": "Augustine",
   "collection": "church-fathers",
   "source_path": "church-fathers/npnf106.xml",
-  "document_id": "b4f8bfec-d6b3-57b3-8d67-52de657f37c1",
+  "document_id": "31b86bfc-292f-5ab7-9056-59599b64a3c3",
   "edition": "NPNF 1st series vol. 6 (Christian Literature Company, 1888)",
-  "translator": "S. D. F. Salmond; edited by M. B. Riddle",
+  "translator": "R. G. MacMullen; edited by Philip Schaff",
   "first_published": 1888,
   "source_url": "https://ccel.org/ccel/s/schaff/npnf106.xml",
   "status": "pd-us-pre-1931",
@@ -3344,13 +3344,13 @@
   "planned_for": null
  },
  {
-  "work": "Sermons on Selected Lessons of the New Testament",
+  "work": "The Harmony of the Gospels",
   "author": "Augustine",
   "collection": "church-fathers",
   "source_path": "church-fathers/npnf106.xml",
-  "document_id": "31b86bfc-292f-5ab7-9056-59599b64a3c3",
+  "document_id": "b4f8bfec-d6b3-57b3-8d67-52de657f37c1",
   "edition": "NPNF 1st series vol. 6 (Christian Literature Company, 1888)",
-  "translator": "R. G. MacMullen; edited by Philip Schaff",
+  "translator": "S. D. F. Salmond; edited by M. B. Riddle",
   "first_published": 1888,
   "source_url": "https://ccel.org/ccel/s/schaff/npnf106.xml",
   "status": "pd-us-pre-1931",
