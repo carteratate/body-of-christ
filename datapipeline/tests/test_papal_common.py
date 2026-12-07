@@ -246,8 +246,7 @@ def test_taken_anchors_name_a_never_live_unit(monkeypatch, tmp_path):
     assert doc.passages[1].unit_label == "§1"
 
 
-@pytest.fixture(scope="module")
-def built():
+def _every_manifest_entry() -> dict:
     # Every manifest entry, the documents 1.3d holds for permission included: the parser
     # still has to read them for their return.
     docs = []
@@ -256,6 +255,12 @@ def built():
             docs += [papal_common.build_document(e, module.COLLECTION, module._SRC)
                      for e in json.load(f)]
     return {d.metadata["source_key"].split("/", 1)[1]: d for d in docs}
+
+
+@pytest.fixture(scope="module")
+def built():
+    import build_cache
+    return build_cache.cached(_every_manifest_entry)
 
 
 def _chars(doc) -> int:

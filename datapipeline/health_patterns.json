@@ -215,12 +215,67 @@
    "c804d079-57e3-5cbc-88a0-87d11127ab89",
    "1e8b5295-89c3-5522-977d-2d695f799c35",
    "e021db8b-91c1-5606-b4c5-b86d0041da30",
+   "30230f88-3bb2-57b9-852a-626c5f9da4a5",
+   "d2f86b15-63a7-51e5-b1ae-46e1b416f97e",
    "6412f343-1a26-5f12-8032-378571c66abf",
    "182b14db-4789-52ba-8e1b-0ed0659ee095",
    "e0568c8b-d39f-5f43-9116-03ed1db98c03",
    "7c8b8883-d895-53c8-9503-a33f21767746",
    "73acfdb3-989b-5a1d-bf3a-4e0201c63e98",
-   "9fcee0c7-2569-5831-9d00-17a8e6683ecf"
+   "9fcee0c7-2569-5831-9d00-17a8e6683ecf",
+   "9e3702c4-edb7-5504-adf8-75b23bb78da4",
+   "e8fd26fa-22b6-5619-ae68-d9440c746eef",
+   "04743982-22d0-5f60-93a9-e30656e03119",
+   "a426cc7a-8181-5cff-a6e3-3bd28b276388",
+   "265ed2dc-0450-523a-a28c-ccbf94b5f951",
+   "5c12b654-1556-5dc4-89c2-0d116b75aede",
+   "c3b5b283-b06b-5d13-b5f9-3e6024d6b8bb",
+   "b066cfa4-b2ef-529b-b5dc-3482863cf798",
+   "9109eac7-c78c-587b-a302-171582967e6f",
+   "0a26f43d-3cdc-520b-8083-98e02f4c0baa",
+   "a098828c-0ef2-5c20-b0d3-1cee45c18889",
+   "0f9ffdbe-bfe3-5c23-9801-065210815ab1",
+   "1d846573-7a08-5aef-973b-cd4ad32849e4",
+   "74d752e6-92eb-5fa0-a504-a84e227a79b2",
+   "92ad22a6-e566-583f-86bc-73997f6213c0",
+   "375c13b2-89b1-5106-8097-a10de2fcdd7a",
+   "e077d1e6-6805-52c1-b9ce-4977418c32d3",
+   "0b598e82-1bb7-5c46-8e22-17f3719a12b9",
+   "5532de7e-4912-5b26-8670-5e8dc9d2b89a",
+   "ffd7d4c3-305f-5935-992b-b88a0d379435",
+   "525273c0-b8f4-5c1f-b44f-63834ce0a8ab",
+   "2d252c1a-8108-576d-bf88-9a66120fde5e",
+   "550b88e4-a75a-533d-b615-7896b88e79f2",
+   "d2c05617-342a-54dc-98d9-da4298848908",
+   "cb593a8c-1fb2-5cd3-8483-75c7ce3c2e87",
+   "d2a40f5a-8c15-5870-bee7-43825f486e38",
+   "c1c2cb76-ac74-5168-a4fd-8dabb3ed0517",
+   "790b93b0-64d2-5a94-bfe6-1ad8251cd72f",
+   "809380be-7582-5e71-ba25-b24cd44b7502",
+   "9891623c-0031-5979-940a-131a14900411",
+   "38362062-c45e-5626-95ab-912c4a32ef7d",
+   "3ca837b4-875b-5298-bbb7-80cae21d530e",
+   "503351b0-1367-51e9-b67d-b0f0a9b7f5e7",
+   "0a111134-2ea8-5605-b8fd-d5e2aa6e4773",
+   "5c1570db-b85e-57de-8e9d-27ecf862994a",
+   "840e4eb1-2f80-57f1-ad88-c95870dbfbc7",
+   "7358e7bf-9c55-5f34-8eca-73fa7b65c095",
+   "269594b9-b927-5d51-ae74-2d7e27f835c0",
+   "e781bd12-6c7a-534e-a786-63dded3af173",
+   "9490505e-f6e5-51b8-8062-cb1e146f326a",
+   "03cb2d4b-b43c-5837-b0de-5bc91cfd6a7f",
+   "4d943ba9-5798-578f-9b01-76c7831c3997",
+   "dbae1e36-3351-5963-abc4-1e448eafb63f",
+   "ade0e50a-7039-52ba-a24f-d3a6f57f74c5",
+   "ddbc7996-a591-52de-b7b1-32db5561afc7",
+   "3ac889d8-ad8a-5483-af4b-4260c5af6e52",
+   "eaff0614-6667-5bf8-86a5-0c188f2781a6",
+   "e855ebc6-71d5-5800-ac93-204bb3ca3e1a",
+   "e68d99a3-e066-5ac6-acb5-beae88e205d6",
+   "ea6b2ed9-78b2-5f74-aba2-109d3239ba5e",
+   "b7080260-e46c-57c0-82eb-9d9bfd336f41",
+   "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+   "762b9768-b760-5ce2-bf12-434f6782c9e2"
   ],
   "authors": {
    "councils": [
@@ -510,6 +565,16 @@
      "reason": "a numbered section of the homily opening with a question, not a heading"
     }
    ],
+   "840e4eb1-2f80-57f1-ad88-c95870dbfbc7": [
+    {
+     "text": "I go before my Judge. Ah! …",
+     "reason": "a line of verse the Soul speaks alone (§ 6), not a heading"
+    },
+    {
+     "text": "8. Come back, O Lord! how long: and be entreated for Thy servants.",
+     "reason": "a numbered verse of the Psalm the Angels sing (§ 7), not a heading"
+    }
+   ],
    "73acfdb3-989b-5a1d-bf3a-4e0201c63e98": [
     {
      "text": "3. Ver. 7. “For who maketh thee to differ? For what hast thou which thou didst not receive?”",
@@ -569,6 +634,312 @@
      "text": "2. Ver. 19. “Again, think ye that we are excusing ourselves unto you?”",
      "reason": "a numbered section of the homily opening with a quotation of the verse it expounds or a question, not a heading"
     }
+   ],
+   "c5edf2ae-4d2d-57d4-9723-16375db1d53d": [
+    {
+     "text": "Rome, March 9, 1991",
+     "reason": "the dating line closing the notification (5.3a, Dec 2026), not a heading"
+    }
+   ],
+   "1d846573-7a08-5aef-973b-cd4ad32849e4": [
+    {
+     "text": "He whom you mourn, divine Ulysses, fell",
+     "reason": "a line of Homer the Fourth Discourse quotes, verse"
+    }
+   ],
+   "2d252c1a-8108-576d-bf88-9a66120fde5e": [
+    {
+     "text": "It is an earnest, however, of what? of",
+     "reason": "a sentence of the homily running on into the verse it quotes, not a heading"
+    },
+    {
+     "text": "What is thy prayer, and what thy entreaty? It is",
+     "reason": "a sentence of the homily running on into the verse it quotes, not a heading"
+    }
+   ],
+   "809380be-7582-5e71-ba25-b24cd44b7502": [
+    {
+     "text": "For even a tomb, O King, of thee",
+     "reason": "a line of the verse Chrysostom quotes (Callimachus, Hymn to Zeus 8 to 9), not a heading"
+    }
+   ],
+   "3ca837b4-875b-5298-bbb7-80cae21d530e": [
+    {
+     "text": "2. However, I must now begin with what follows in the epistle. What then is set before us to speak on to-day?",
+     "reason": "a numbered section of the homily opening with a question, not a heading"
+    },
+    {
+     "text": "2. What then is the reward of so great a change? What is the recompense?",
+     "reason": "a numbered section of the homily opening with a question, not a heading"
+    }
+   ],
+   "03cb2d4b-b43c-5837-b0de-5bc91cfd6a7f": [
+    {
+     "text": "DEO GRATIAS",
+     "reason": "the explicit closing the treatise (the scribe's or printer's), not a heading"
+    },
+    {
+     "text": "DEO GRATIS",
+     "reason": "the explicit closing the treatise (the scribe's or printer's), not a heading"
+    },
+    {
+     "text": "EXPLICIT",
+     "reason": "the explicit closing the treatise (the scribe's or printer's), not a heading"
+    },
+    {
+     "text": "FINIS",
+     "reason": "the explicit closing the treatise (the scribe's or printer's), not a heading"
+    },
+    {
+     "text": "FINIT EPISTOLA",
+     "reason": "the explicit closing the treatise (the scribe's or printer's), not a heading"
+    },
+    {
+     "text": "Finis. DEO GRATIAS",
+     "reason": "the explicit closing the treatise (the scribe's or printer's), not a heading"
+    }
+   ],
+   "4d943ba9-5798-578f-9b01-76c7831c3997": [
+    {
+     "text": "Then spake the spirit to the soul--",
+     "reason": "a sentence leading into the speech that follows, not a heading"
+    },
+    {
+     "text": "Then spake the soul in joyful fear--",
+     "reason": "a sentence leading into the speech that follows, not a heading"
+    },
+    {
+     "text": "The Herald said--",
+     "reason": "a sentence leading into the speech that follows, not a heading"
+    },
+    {
+     "text": "But the soul made answer--",
+     "reason": "a sentence leading into the speech that follows, not a heading"
+    },
+    {
+     "text": "Thus spake the soul to her desire--",
+     "reason": "a sentence leading into the speech that follows, not a heading"
+    },
+    {
+     "text": "Then spake the Host--",
+     "reason": "a sentence leading into the speech that follows, not a heading"
+    },
+    {
+     "text": "Then sped the messenger swiftly home, and said--",
+     "reason": "a sentence leading into the speech that follows, not a heading"
+    },
+    {
+     "text": "And they ask--",
+     "reason": "a sentence leading into the speech that follows, not a heading"
+    },
+    {
+     "text": "The soul said--",
+     "reason": "a sentence leading into the speech that follows, not a heading"
+    },
+    {
+     "text": "Then doth God praise the soul, and the words of His praise sound sweetly, thus--",
+     "reason": "a sentence leading into the speech that follows, not a heading"
+    },
+    {
+     "text": "The soul saith--",
+     "reason": "a sentence leading into the speech that follows, not a heading"
+    }
+   ],
+   "dbae1e36-3351-5963-abc4-1e448eafb63f": [
+    {
+     "text": "ROBERT HUGH BENSON HARE STREET HOUSE, BUNTINGFORD EASTER, 1913",
+     "reason": "the preface's signature, place and date"
+    }
+   ],
+   "ddbc7996-a591-52de-b7b1-32db5561afc7": [
+    {
+     "text": "Church of our Lady of Lourdes, New York, Lent, 1914",
+     "reason": "the preface's place and date, under its signature"
+    }
+   ],
+   "3ac889d8-ad8a-5483-af4b-4260c5af6e52": [
+    {
+     "text": "They are afraid to tell the truth of her, for",
+     "reason": "the Introduction's lead-in to the couplet it quotes"
+    },
+    {
+     "text": "Q. By what special ordinance of Christ are sins committed after Baptism to be pardoned?",
+     "reason": "a question of the Episcopal catechism Chapter XXVI quotes, its answer after it"
+    },
+    {
+     "text": "Q. Who is the minister of absolution?",
+     "reason": "a question of the Episcopal catechism Chapter XXVI quotes, its answer after it"
+    },
+    {
+     "text": "Q. Do you mean that a Priest can really absolve?",
+     "reason": "a question of the Episcopal catechism Chapter XXVI quotes, its answer after it"
+    },
+    {
+     "text": "Q. In what place of the Holy Scripture is it recorded that Christ gave this power to the priesthood?",
+     "reason": "a question of the Episcopal catechism Chapter XXVI quotes, its answer after it"
+    },
+    {
+     "text": "Q. What does the prayer-book (or Book of Common Prayer) say?",
+     "reason": "a question of the Episcopal catechism Chapter XXVI quotes, its answer after it"
+    },
+    {
+     "text": "Q. For what purpose hath Christ given this power to Priests to pronounce absolution in His name?",
+     "reason": "a question of the Episcopal catechism Chapter XXVI quotes, its answer after it"
+    },
+    {
+     "text": "Q. What must precede the absolution of the penitent?",
+     "reason": "a question of the Episcopal catechism Chapter XXVI quotes, its answer after it"
+    },
+    {
+     "text": "Q. What is weighty matter?",
+     "reason": "a question of the Episcopal catechism Chapter XXVI quotes, its answer after it"
+    },
+    {
+     "text": "Q. At what times in particular does the Church so order?",
+     "reason": "a question of the Episcopal catechism Chapter XXVI quotes, its answer after it"
+    },
+    {
+     "text": "Q. Is there any other class of persons to whom confession is profitable?",
+     "reason": "a question of the Episcopal catechism Chapter XXVI quotes, its answer after it"
+    },
+    {
+     "text": "1864.--France 9 5",
+     "reason": "a row of Chapter XXVI's table of convictions and executions"
+    },
+    {
+     "text": "1867.--England and Wales 27 10",
+     "reason": "a row of Chapter XXVI's table of convictions and executions"
+    },
+    {
+     "text": "Ireland 3 0",
+     "reason": "a row of Chapter XXVI's table of convictions and executions"
+    },
+    {
+     "text": "Ireland: 19 homicides to the million of inhabitants",
+     "reason": "a row of Chapter XXVI's list of homicides"
+    },
+    {
+     "text": "France: 31",
+     "reason": "a row of Chapter XXVI's list of homicides"
+    },
+    {
+     "text": "England: 4",
+     "reason": "a row of Chapter XXVI's list of homicides"
+    },
+    {
+     "text": "Holland 4.0",
+     "reason": "a row of Chapter XXVI's table of illegitimacy"
+    },
+    {
+     "text": "Switzerland 5.5",
+     "reason": "a row of Chapter XXVI's table of illegitimacy"
+    },
+    {
+     "text": "Prussia (Protestant) 10.0",
+     "reason": "a row of Chapter XXVI's table of illegitimacy"
+    },
+    {
+     "text": "England and Wales 6.5",
+     "reason": "a row of Chapter XXVI's table of illegitimacy"
+    },
+    {
+     "text": "Sweden and Norway 9.6",
+     "reason": "a row of Chapter XXVI's table of illegitimacy"
+    },
+    {
+     "text": "Scotland 10.1",
+     "reason": "a row of Chapter XXVI's table of illegitimacy"
+    },
+    {
+     "text": "Denmark 11.0",
+     "reason": "a row of Chapter XXVI's table of illegitimacy"
+    },
+    {
+     "text": "German States 14.8",
+     "reason": "a row of Chapter XXVI's table of illegitimacy"
+    },
+    {
+     "text": "Wurtemburg 16.4",
+     "reason": "a row of Chapter XXVI's table of illegitimacy"
+    },
+    {
+     "text": "Italy 5.1",
+     "reason": "a row of Chapter XXVI's table of illegitimacy"
+    },
+    {
+     "text": "Spain 5.5",
+     "reason": "a row of Chapter XXVI's table of illegitimacy"
+    },
+    {
+     "text": "France 7.2",
+     "reason": "a row of Chapter XXVI's table of illegitimacy"
+    },
+    {
+     "text": "Prussia (Catholic) 6.5",
+     "reason": "a row of Chapter XXVI's table of illegitimacy"
+    },
+    {
+     "text": "Belgium 7.2",
+     "reason": "a row of Chapter XXVI's table of illegitimacy"
+    },
+    {
+     "text": "Austria 11.1",
+     "reason": "a row of Chapter XXVI's table of illegitimacy"
+    },
+    {
+     "text": "Ireland 3.0",
+     "reason": "a row of Chapter XXVI's table of illegitimacy"
+    }
+   ],
+   "eaff0614-6667-5bf8-86a5-0c188f2781a6": [
+    {
+     "text": "12. The means chosen may be of four several characters:--",
+     "reason": "a numbered paragraph leading into its list"
+    },
+    {
+     "text": "In that sleep of death what dreams may come!--",
+     "reason": "a line of Hamlet quoted"
+    },
+    {
+     "text": "He will hold thee-- Something better than his dog, a little dearer than his horse",
+     "reason": "lines of Tennyson quoted"
+    },
+    {
+     "text": "The ruler is the servant of the good of the people, not of the will of the people, except inasmuch as--",
+     "reason": "a sentence leading into its list"
+    }
+   ],
+   "b7080260-e46c-57c0-82eb-9d9bfd336f41": [
+    {
+     "text": "BEDE JARRETT, O. P.",
+     "reason": "the preface's signature"
+    },
+    {
+     "text": "THE RECTORY OF OUR LADY OF LOURDES,",
+     "reason": "the preface's place"
+    },
+    {
+     "text": "New York, February 11, 1918",
+     "reason": "the preface's date"
+    }
+   ],
+   "762b9768-b760-5ce2-bf12-434f6782c9e2": [
+    {
+     "text": "T. WHAT is it, Gwen, my girl? why do you hover and haunt me?",
+     "reason": "a speech of St. Winefred's Well, one line long"
+    },
+    {
+     "text": "W. You came by Caerwys, sir?",
+     "reason": "a speech of St. Winefred's Well, one line long"
+    },
+    {
+     "text": "W. To-night, sir!",
+     "reason": "a speech of St. Winefred's Well, one line long"
+    },
+    {
+     "text": "W. Ah yes!",
+     "reason": "a speech of St. Winefred's Well, one line long"
+    }
    ]
   }
  },
@@ -587,7 +958,7 @@
   ]
  },
  "R12_note_caller": {
-  "_comment": "A footnote caller left in the text (C-17): Opus A-012's \"(N)\"/\"(N*)\" after a word and a digit glued after punctuation, Opus-2 B-005's number after sentence punctuation and a space (not before a Bible book), and \"[ N ]\". not_after skips a match whose preceding 16 characters end like a Scripture citation (\"Rom. i.\", \"3:16.\") or a reference (\"cf. 1 C,or. 3:7\", a misprint in vatican.va's Ad Gentes 40, 1.1) or the bracketed volume of an Acta Apostolicae Sedis citation (\"AAS [39] 1947\", The Catholic Mind's Menti Nostrae, 1.3d), or a canon (\"can. 823 CIC\", the Roman Curia's Norms, 5.3a). A bracketed verse range after a Bible chapter (\"St. Luke writes in the second Chapter [21]\", \"Mark, Chapter 16 [9]\": the Spiritual Exercises' Mysteries, 5.6b) is a citation, and so is a psalm's Vulgate number after its ordinal (\"the forty-fifth [44]\", Newman's Development, 5.6b); \"No.\" may be capitalised (\"In No. 8 I say\", the Apologia's Tracts). A verse number after \"V.\" (\"4. V. 30 “But of Him…”\", Chrysostom's homilies on First Corinthians, 5.6a) is a citation. A capitalised \"Q.\" opens a Summa question (\"Q. 29 Art. 3\", Ubi Arcano Dei Consilio, papal coverage plan phase 1). Summa brackets are summa_bracket_numbers'.",
+  "_comment": "A footnote caller left in the text (C-17): Opus A-012's \"(N)\"/\"(N*)\" after a word and a digit glued after punctuation, Opus-2 B-005's number after sentence punctuation and a space (not before a Bible book), and \"[ N ]\". not_after skips a match whose preceding 16 characters end like a Scripture citation (\"Rom. i.\", \"3:16.\") or a reference (\"cf. 1 C,or. 3:7\", a misprint in vatican.va's Ad Gentes 40, 1.1) or the bracketed volume of an Acta Apostolicae Sedis citation (\"AAS [39] 1947\", The Catholic Mind's Menti Nostrae, 1.3d), or a canon (\"can. 823 CIC\", the Roman Curia's Norms, 5.3a). A bracketed verse range after a Bible chapter (\"St. Luke writes in the second Chapter [21]\", \"Mark, Chapter 16 [9]\": the Spiritual Exercises' Mysteries, 5.6b) is a citation, and so is a psalm's Vulgate number after its ordinal (\"the forty-fifth [44]\", Newman's Development, 5.6b); \"No.\" may be capitalised (\"In No. 8 I say\", the Apologia's Tracts). A verse number after \"V.\" (\"4. V. 30 “But of Him…”\", Chrysostom's homilies on First Corinthians, 5.6a) is a citation. A capitalised \"Q.\" opens a Summa question (\"Q. 29 Art. 3\", Ubi Arcano Dei Consilio, papal coverage plan phase 1). Summa brackets are summa_bracket_numbers'. \"ann.\" (anno) is skipped too: Campion's \"(ann. 1 Elisabeth)\" (5.6b).",
   "skip_collections": [
    "bible",
    "canon-law",
@@ -603,12 +974,12 @@
   "not_after": [
    "\\b[ivxlc]+[.,;]?[\"”’)]?$",
    "\\d[.:][\"”’)]?$",
-   "\\b(?:[Vv]er|[Bb]k|[Cc]f|sess|cap|constitut|ch|chap|c|p|pp|vol|n|[Nn]o|[Nn]os|art|q|a|sect|sec|lib|ep|hom|serm|Trin)\\.[\"”’)]?$",
    "\\bAAS\\.? \\[$",
    "\\b[Cc]hapter(?: \\d{1,3})? \\[$",
    "\\b[a-z]+ty-(?:first|second|third|fourth|fifth|sixth|seventh|eighth|ninth) \\[$",
    "\\b(?:[Vv]er|[Bb]k|[Cc]f|sess|cap|constitut|ch|chap|c|p|pp|vol|n|no|nos|art|q|Q|a|sect|sec|lib|ep|hom|serm|Trin|can|cann)\\.[\"”’)]?$",
-   "\\bV\\.$"
+   "\\bV\\.$",
+   "\\b(?:[Vv]er|[Bb]k|[Cc]f|sess|cap|constitut|ch|chap|c|p|pp|vol|n|[Nn]o|[Nn]os|art|q|a|sect|sec|lib|ep|hom|serm|Trin|ann)\\.[\"”’)]?$"
   ]
  },
  "R13_lower_start": {

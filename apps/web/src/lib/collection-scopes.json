@@ -222,16 +222,16 @@
     "label": "Note"
    },
    {
-    "value": "doctrinal-note",
-    "label": "Doctrinal note"
+    "value": "commentary",
+    "label": "Commentary"
    },
    {
     "value": "considerations",
     "label": "Considerations"
    },
    {
-    "value": "commentary",
-    "label": "Commentary"
+    "value": "doctrinal-note",
+    "label": "Doctrinal note"
    },
    {
     "value": "norms",
@@ -255,36 +255,36 @@
   "documents": [],
   "counts": {
    "commentary": {
-    "ddf": 1
+    "ddf": 5
    },
    "considerations": {
-    "ddf": 4
+    "ddf": 5
    },
    "declaration": {
-    "ddf": 10
+    "ddf": 13
    },
    "doctrinal-note": {
     "ddf": 5
    },
    "instruction": {
     "ccdds": 1,
-    "ddf": 7
+    "ddf": 9
    },
    "letter": {
-    "ddf": 12
+    "ddf": 19
    },
    "norms": {
-    "ddf": 1
+    "ddf": 2
    },
    "note": {
-    "ddf": 6
+    "ddf": 10
    },
    "other": {
     "ccdds": 1,
-    "ddf": 2
+    "ddf": 11
    },
    "response": {
-    "ddf": 12
+    "ddf": 16
    }
   }
  }

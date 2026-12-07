@@ -5,6 +5,7 @@ import re
 
 import pytest
 
+import build_cache
 from ingest import roman_catechism as R
 from ocr.furniture import Paragraph
 from ocr.units import (RomanCatechism, catechism_note, roman_catechism_heading,
@@ -142,7 +143,7 @@ needs_text = pytest.mark.skipif(not os.path.exists(FROZEN), reason="no frozen te
 
 @pytest.fixture(scope="module")
 def document():
-    return R.build_document()
+    return build_cache.cached(R.build_document)
 
 
 @needs_text

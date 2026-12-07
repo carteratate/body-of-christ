@@ -12,28 +12,6 @@
  },
  {
   "collection": "_incoming",
-  "path": "_incoming/church-fathers/npnf113.xml",
-  "sha256": "d62c7c82b262c738739090ffaf5473aa5a76dbadf62ebee0dccac8c4a7db4762",
-  "bytes": 4441248,
-  "url": "https://ccel.org/ccel/s/schaff/npnf113.xml",
-  "acquired": "2026-10-05",
-  "hashed_on": "2026-10-05",
-  "role": "vendored-unregistered",
-  "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
- },
- {
-  "collection": "_incoming",
-  "path": "_incoming/church-fathers/npnf114.xml",
-  "sha256": "b130406978fbceb7bcd0774b0e8b09905f35a020a2300c1baf02f314a2d5a70a",
-  "bytes": 4728349,
-  "url": "https://ccel.org/ccel/s/schaff/npnf114.xml",
-  "acquired": "2026-10-05",
-  "hashed_on": "2026-10-05",
-  "role": "vendored-unregistered",
-  "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
- },
- {
-  "collection": "_incoming",
   "path": "_incoming/church-law/de-aliquibus-mutationibus.html",
   "sha256": "c4b5de0d1e8b45eebc0c0d0832befd6d307bab89ac009c04a44a3ef19e716649",
   "bytes": 37052,
@@ -287,17 +265,6 @@
  },
  {
   "collection": "_incoming",
-  "path": "_incoming/theologians/anselm-devotions.xml",
-  "sha256": "ac4c75820d8cf80ee7b76ea8c59d056ee9e85d30c23876337b2a840fb629ccd9",
-  "bytes": 345840,
-  "url": "https://ccel.org/ccel/a/anselm/devotions.xml",
-  "acquired": "2026-10-05",
-  "hashed_on": "2026-10-05",
-  "role": "vendored-unregistered",
-  "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
- },
- {
-  "collection": "_incoming",
   "path": "_incoming/theologians/ascentofmindtogo0000unse/ascentofmindtogo0000unse_djvu.txt",
   "sha256": "a8f1587f911925c1b87e487c0b8fb56b8cb477f035a02c44ad1689fbf521bc92",
   "bytes": 422074,
@@ -331,17 +298,6 @@
  },
  {
   "collection": "_incoming",
-  "path": "_incoming/theologians/bookfoundations00teregoog/bookfoundations00teregoog_djvu.txt",
-  "sha256": "39cd464a4afa95685143ee54f67a3939276282d442aae9591f855d176343c57d",
-  "bytes": 944651,
-  "url": "https://archive.org/download/bookfoundations00teregoog/bookfoundations00teregoog_djvu.txt",
-  "acquired": "2026-10-05",
-  "hashed_on": "2026-10-05",
-  "role": "vendored-unregistered",
-  "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
- },
- {
-  "collection": "_incoming",
   "path": "_incoming/theologians/bwb_C0-BOH-771_5/bwb_C0-BOH-771_5_djvu.txt",
   "sha256": "4a30c3e32d0deb18bb98f20cffb2ea59ce9deb39c9c4e68a664498e58c0a8c1e",
   "bytes": 1170400,
@@ -368,17 +324,6 @@
   "sha256": "88b1e9d797e6e3bc638d6159672a1e0f944e75d5e78183e0420240dde25397b8",
   "bytes": 1726356,
   "url": "https://archive.org/download/catenaaureacomme04thom/catenaaureacomme04thom_djvu.txt",
-  "acquired": "2026-10-05",
-  "hashed_on": "2026-10-05",
-  "role": "vendored-unregistered",
-  "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
- },
- {
-  "collection": "_incoming",
-  "path": "_incoming/theologians/catherine_g-life.xml",
-  "sha256": "ee24a3b62a758a4769000b3c3eafd7f132d9bdba964bfdc74deb59ed22b53be4",
-  "bytes": 482030,
-  "url": "https://ccel.org/ccel/c/catherine_g/life.xml",
   "acquired": "2026-10-05",
   "hashed_on": "2026-10-05",
   "role": "vendored-unregistered",
@@ -452,17 +397,6 @@
  },
  {
   "collection": "_incoming",
-  "path": "_incoming/theologians/gardner-cell.xml",
-  "sha256": "eba7c981f47f12c035ecaab2f89fad123574d7a9299a996163276abb193a08fb",
-  "bytes": 236948,
-  "url": "https://ccel.org/ccel/g/gardner/cell.xml",
-  "acquired": "2026-10-05",
-  "hashed_on": "2026-10-05",
-  "role": "vendored-unregistered",
-  "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
- },
- {
-  "collection": "_incoming",
   "path": "_incoming/theologians/gloriesofdivineg00sche_1/gloriesofdivineg00sche_1_djvu.txt",
   "sha256": "a07523d69ac4ff179da69e7a83a858d93d72eb306213341c524cce793df964ff",
   "bytes": 1021071,
@@ -511,50 +445,6 @@
   "sha256": "8aa3229a22a4263a777e852b2a1e1eb6df991c1aa8aea240242d8831f15cd4bd",
   "bytes": 275946,
   "url": "https://archive.org/download/lettersofblessed00johnuoft/lettersofblessed00johnuoft_djvu.txt",
-  "acquired": "2026-10-05",
-  "hashed_on": "2026-10-05",
-  "role": "vendored-unregistered",
-  "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
- },
- {
-  "collection": "_incoming",
-  "path": "_incoming/theologians/lettersofsaintte0004card/lettersofsaintte0004card_djvu.txt",
-  "sha256": "0f87c364c8a04718308277517d3497334334ebec3e5c902c4d0a73d1edbb2eae",
-  "bytes": 632487,
-  "url": "https://archive.org/download/lettersofsaintte0004card/lettersofsaintte0004card_djvu.txt",
-  "acquired": "2026-10-05",
-  "hashed_on": "2026-10-05",
-  "role": "vendored-unregistered",
-  "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
- },
- {
-  "collection": "_incoming",
-  "path": "_incoming/theologians/lettersofsaintte03tere/lettersofsaintte03tere_djvu.txt",
-  "sha256": "31bbc181860f7a20f95883477e1d978ab872ae76fe32255ea013e528a052a07f",
-  "bytes": 587547,
-  "url": "https://archive.org/download/lettersofsaintte03tere/lettersofsaintte03tere_djvu.txt",
-  "acquired": "2026-10-05",
-  "hashed_on": "2026-10-05",
-  "role": "vendored-unregistered",
-  "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
- },
- {
-  "collection": "_incoming",
-  "path": "_incoming/theologians/letterst01tere/letterst01tere_djvu.txt",
-  "sha256": "f3c9e5208e67bc8ba086fbfd29270a3741ca0e5cecd659bb2d18e7a73e3f3e95",
-  "bytes": 595906,
-  "url": "https://archive.org/download/letterst01tere/letterst01tere_djvu.txt",
-  "acquired": "2026-10-05",
-  "hashed_on": "2026-10-05",
-  "role": "vendored-unregistered",
-  "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
- },
- {
-  "collection": "_incoming",
-  "path": "_incoming/theologians/letterst02tere/letterst02tere_djvu.txt",
-  "sha256": "b08c4b5aa309855b50a5716c69f84c71b2be73d80dfc2b728f3b537339a95ab3",
-  "bytes": 590718,
-  "url": "https://archive.org/download/letterst02tere/letterst02tere_djvu.txt",
   "acquired": "2026-10-05",
   "hashed_on": "2026-10-05",
   "role": "vendored-unregistered",
@@ -639,43 +529,10 @@
  },
  {
   "collection": "_incoming",
-  "path": "_incoming/theologians/pg35811.txt",
-  "sha256": "8f7043270bcf7d3c1adc19d698a77bf3de074e3882c86180b8451983113245bd",
-  "bytes": 214851,
-  "url": "https://www.gutenberg.org/cache/epub/35811/pg35811.txt",
-  "acquired": "2026-10-05",
-  "hashed_on": "2026-10-05",
-  "role": "vendored-unregistered",
-  "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
- },
- {
-  "collection": "_incoming",
   "path": "_incoming/theologians/preparationforde00ligu/preparationforde00ligu_djvu.txt",
   "sha256": "7fbec376adadfeb0df6cb48d5b10300ff7a86b528241005889a40c5c86394ee7",
   "bytes": 802049,
   "url": "https://archive.org/download/preparationforde00ligu/preparationforde00ligu_djvu.txt",
-  "acquired": "2026-10-05",
-  "hashed_on": "2026-10-05",
-  "role": "vendored-unregistered",
-  "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
- },
- {
-  "collection": "_incoming",
-  "path": "_incoming/theologians/rolle-fire.xml",
-  "sha256": "d2225fe7a3af81444df3073e2512ef14a60672241f62e7436f82e17b0358bad1",
-  "bytes": 523180,
-  "url": "https://ccel.org/ccel/r/rolle/fire.xml",
-  "acquired": "2026-10-05",
-  "hashed_on": "2026-10-05",
-  "role": "vendored-unregistered",
-  "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
- },
- {
-  "collection": "_incoming",
-  "path": "_incoming/theologians/ruysbroeck-adornment.xml",
-  "sha256": "64cf59936ef8a2c3f7fa93620dfe737a1aa772336bd65afa71fc0682b0d933d1",
-  "bytes": 503384,
-  "url": "https://ccel.org/ccel/r/ruysbroeck/adornment.xml",
   "acquired": "2026-10-05",
   "hashed_on": "2026-10-05",
   "role": "vendored-unregistered",
@@ -848,43 +705,10 @@
  },
  {
   "collection": "_incoming",
-  "path": "_incoming/theologians/suso-susolife.xml",
-  "sha256": "dba92c1bfba569c87af2fae2dce78d77ddb0bf2e87def3feb70716e12e0f7bb7",
-  "bytes": 475872,
-  "url": "https://ccel.org/ccel/s/suso/susolife.xml",
-  "acquired": "2026-10-05",
-  "hashed_on": "2026-10-05",
-  "role": "vendored-unregistered",
-  "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
- },
- {
-  "collection": "_incoming",
-  "path": "_incoming/theologians/suso-wisdom.xml",
-  "sha256": "8f1129ab8a1cd9248052f8452e51441462d7a4ccf745c024764826658c8710e2",
-  "bytes": 274062,
-  "url": "https://ccel.org/ccel/s/suso/wisdom.xml",
-  "acquired": "2026-10-05",
-  "hashed_on": "2026-10-05",
-  "role": "vendored-unregistered",
-  "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
- },
- {
-  "collection": "_incoming",
   "path": "_incoming/theologians/symbolismorexpos00mhrich/symbolismorexpos00mhrich_djvu.txt",
   "sha256": "f08ca4cc973411cbe4c5c1661c43cd66687eaaad6c822c8a8d1171697a08e3bf",
   "bytes": 1933471,
   "url": "https://archive.org/download/symbolismorexpos00mhrich/symbolismorexpos00mhrich_djvu.txt",
-  "acquired": "2026-10-05",
-  "hashed_on": "2026-10-05",
-  "role": "vendored-unregistered",
-  "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
- },
- {
-  "collection": "_incoming",
-  "path": "_incoming/theologians/tauler-inner_way.xml",
-  "sha256": "3aa73cbd61e2f70ed415d8695ba404a15f40386adc65caa040dd88fc4fcb58d4",
-  "bytes": 558831,
-  "url": "https://ccel.org/ccel/t/tauler/inner_way.xml",
   "acquired": "2026-10-05",
   "hashed_on": "2026-10-05",
   "role": "vendored-unregistered",
@@ -995,17 +819,6 @@
   "sha256": "9bf138599cd88d26524d80c5b6514a7dd58d8b0bfef667ff0735a0f372133144",
   "bytes": 622703,
   "url": "https://archive.org/download/thepraiseofglory00elizuoft/thepraiseofglory00elizuoft_djvu.txt",
-  "acquired": "2026-10-05",
-  "hashed_on": "2026-10-05",
-  "role": "vendored-unregistered",
-  "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
- },
- {
-  "collection": "_incoming",
-  "path": "_incoming/theologians/thewayofperfecti00tereuoft/thewayofperfecti00tereuoft_djvu.txt",
-  "sha256": "43abd2c7bbd9142a4572d76ecaaaf64c29a0913b338821ca80e1144226b70567",
-  "bytes": 580254,
-  "url": "https://archive.org/download/thewayofperfecti00tereuoft/thewayofperfecti00tereuoft_djvu.txt",
   "acquired": "2026-10-05",
   "hashed_on": "2026-10-05",
   "role": "vendored-unregistered",
@@ -2884,11 +2697,11 @@
  {
   "collection": "church-fathers",
   "path": "church-fathers/manifest.json",
-  "sha256": "44c28f740fa4e60b5eb0f11b2906b1a9a38c867302bcc62ade28c7bfe3c5ce65",
-  "bytes": 5578,
+  "sha256": "53511362f468251db04c415eca3ef1472200e60c54c014f7861c207bbdbcb906",
+  "bytes": 6215,
   "url": null,
   "acquired": "unknown-before-2026-11-13",
-  "hashed_on": "2026-12-04",
+  "hashed_on": "2026-11-29",
   "role": "adapter-auxiliary"
  },
  {
@@ -2927,6 +2740,26 @@
   "sha256": "b8b345e060625cdf495e888322d88e922f66e686863e818a978204c5f564a4dd",
   "bytes": 3253154,
   "url": "https://ccel.org/ccel/s/schaff/npnf112.xml",
+  "acquired": "2026-10-05",
+  "hashed_on": "2026-10-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/npnf113.xml",
+  "sha256": "d62c7c82b262c738739090ffaf5473aa5a76dbadf62ebee0dccac8c4a7db4762",
+  "bytes": 4441248,
+  "url": "https://ccel.org/ccel/s/schaff/npnf113.xml",
+  "acquired": "2026-10-05",
+  "hashed_on": "2026-10-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/npnf114.xml",
+  "sha256": "b130406978fbceb7bcd0774b0e8b09905f35a020a2300c1baf02f314a2d5a70a",
+  "bytes": 4728349,
+  "url": "https://ccel.org/ccel/s/schaff/npnf114.xml",
   "acquired": "2026-10-05",
   "hashed_on": "2026-10-05",
   "role": "adapter-input"
@@ -7561,12 +7394,32 @@
  },
  {
   "collection": "roman-curia",
+  "path": "roman-curia/article-of-commentary-on-the-responsum-ad-dubium-on-blessings.html",
+  "sha256": "7076a7308a0531769bacce6983dc0efe066b44bfe2a3712f73f9855e5874a4ac",
+  "bytes": 12138,
+  "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_20210222_articolo-responsum-dubium-unioni_en.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "roman-curia",
   "path": "roman-curia/christian-faith-and-demonology.html",
   "sha256": "02d05b0c47321efb8589c9d35c886e05cbff2027b69a16c30ef1d06d7e9852ce",
   "bytes": 85865,
   "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_19750626_fede-cristiana-demonologia_en.html",
   "acquired": "unknown-before-2026-09-29",
   "hashed_on": "2026-10-04",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "roman-curia",
+  "path": "roman-curia/circular-letter-on-low-gluten-altar-breads-and-mustum.html",
+  "sha256": "eaefbcd936e23ca65b14e7a91afd60eb304ff9820d04f72b15e121dd58f9b5f6",
+  "bytes": 8769,
+  "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_20030724_pane-senza-glutine_en.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
   "role": "adapter-input"
  },
  {
@@ -7581,12 +7434,42 @@
  },
  {
   "collection": "roman-curia",
+  "path": "roman-curia/commentary-on-the-responses-on-artificial-nutrition-and-hydration.html",
+  "sha256": "31f993aee7ff65513960ddaab86aff779772456cf54fafbbffdcfc01e0bd68d3",
+  "bytes": 16842,
+  "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_20070801_nota-commento_en.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "roman-curia",
+  "path": "roman-curia/commentary-on-the-responses-regarding-certain-aspects-of-the-doctrine-on-the-church.html",
+  "sha256": "a9fc58c65d664516a1b6f113312806a2ed2c33cb0f3bdfc350dac732c4a024d4",
+  "bytes": 25797,
+  "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_20070629_commento-responsa_en.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "roman-curia",
   "path": "roman-curia/communionis-notio.html",
   "sha256": "68c9f454d4559f1249d338a8a56437f0031af2d46afa674842d86269b1d27aef",
   "bytes": 38308,
   "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_28051992_communionis-notio_en.html",
   "acquired": "unknown-before-2026-09-29",
   "hashed_on": "2026-10-04",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "roman-curia",
+  "path": "roman-curia/concerning-the-reply-on-the-teaching-contained-in-ordinatio-sacerdotalis.html",
+  "sha256": "37da48d55a95bb2238d4b4e4026df1590462c0cc62c44ee986829c37786f8af4",
+  "bytes": 15705,
+  "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_19951028_commento-dubium-ordinatio-sac_en.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
   "role": "adapter-input"
  },
  {
@@ -7611,12 +7494,32 @@
  },
  {
   "collection": "roman-curia",
+  "path": "roman-curia/cum-de-fragmentis.html",
+  "sha256": "f66d2177bab6d85f465946a7078042ad050a46ad04c7a5922e14609e4f0a4e7e",
+  "bytes": 6899,
+  "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_19720502_de-fragmentis-eucharisticis_en.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "roman-curia",
   "path": "roman-curia/cum-oecumenicum-concilium.html",
   "sha256": "a1800716fb4a53f6b5a7d0990d8be225ff431ecfa0961be505f7f9e3b272f6cb",
   "bytes": 12606,
   "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_19660724_epistula_en.html",
   "acquired": "unknown-before-2026-09-29",
   "hashed_on": "2026-10-04",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "roman-curia",
+  "path": "roman-curia/decisions-on-the-translation-of-carnis-resurrectionem-in-the-apostles-creed.html",
+  "sha256": "8ec514535b2c94078e370e7794a9a03a28281fbf0b6c4dcea4830e9a6d04703b",
+  "bytes": 11801,
+  "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_19831214_carnis-resurrectionem_en.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
   "role": "adapter-input"
  },
  {
@@ -7637,6 +7540,56 @@
   "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_19741118_declaration-abortion_en.html",
   "acquired": "unknown-before-2026-09-29",
   "hashed_on": "2026-10-04",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "roman-curia",
+  "path": "roman-curia/declaration-on-the-approval-of-translations-of-the-sacramental-formulas.html",
+  "sha256": "9f4172cdec3d687200f8bb0123bee67d368718649821acae3a922283cac7dd3a",
+  "bytes": 7303,
+  "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_19740125_instauratio-liturgica_en.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "roman-curia",
+  "path": "roman-curia/declaration-on-the-status-of-catholics-becoming-freemasons.html",
+  "sha256": "c8d69b9f38a64db8f3dd803dc1565be62b21bf7c948812eec34c90289d968664",
+  "bytes": 7136,
+  "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_19810217_massoni_en.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "roman-curia",
+  "path": "roman-curia/decree-on-canons-1399-and-2318-no-longer-in-force.html",
+  "sha256": "e280cf57a2f8cb3a102cd79d8de13d21a08692a46c746774d38da47c11bccfc1",
+  "bytes": 7155,
+  "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_19661115_decretum_en.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "roman-curia",
+  "path": "roman-curia/decree-on-cases-in-which-impotence-renders-marriage-null.html",
+  "sha256": "2fd78522ea10707dfbc24f4401d9eb71cd982a8a50d2a792c39e825da6160b03",
+  "bytes": 7038,
+  "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_19770513_impotentia_en.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "roman-curia",
+  "path": "roman-curia/decree-on-the-public-celebration-of-mass-for-other-christians-who-have-died.html",
+  "sha256": "44506f8b954f7209f5dd24107307f7f9d817d80814e4d99f2e2aab7a3fb13159",
+  "bytes": 9765,
+  "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_19760611_aliis-christianis-defunctis_en.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
   "role": "adapter-input"
  },
  {
@@ -7771,6 +7724,26 @@
  },
  {
   "collection": "roman-curia",
+  "path": "roman-curia/instruction-on-prayers-for-healing.html",
+  "sha256": "4c3043aa9c8936c2c0575b09a638c363f60340f8c4a3c118d8e40ad49cc20846",
+  "bytes": 40540,
+  "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_20001123_istruzione_en.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "roman-curia",
+  "path": "roman-curia/instruction-on-social-communication-and-the-doctrine-of-the-faith.html",
+  "sha256": "b9fff1980d511fc7202e84b6972fd0a3d6c9221c9bd2e8de0798dfcf2c3e6f56",
+  "bytes": 29093,
+  "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_19920330_istruzione-pccs_en.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "roman-curia",
   "path": "roman-curia/inter-insigniores.html",
   "sha256": "c05d958d661ea80bc011367535f67952bb021ec99f5a4b37e29e4aab82e5e3b7",
   "bytes": 46848,
@@ -7801,6 +7774,16 @@
  },
  {
   "collection": "roman-curia",
+  "path": "roman-curia/letter-on-eucharistic-communion-for-single-mothers.html",
+  "sha256": "38a36e8f5cae4cf1cdee2b791231f790bc68c005d48f3165b8adccc55e2dd680",
+  "bytes": 15682,
+  "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_ddf_doc_20231213_risposta-madri-single_en.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "roman-curia",
   "path": "roman-curia/letter-on-the-collaboration-of-men-and-women-in-the-church-and-in-the-world.html",
   "sha256": "1de0d4f014fa537a7ff0ac97915c09f44b4ae0964b84d0e01f7621be26270205",
   "bytes": 48928,
@@ -7811,12 +7794,62 @@
  },
  {
   "collection": "roman-curia",
+  "path": "roman-curia/letter-on-the-cremation-of-amputated-members-and-foetuses.html",
+  "sha256": "be5ff0912d14ba1df8ecae73908e6d12329e7637cdc20bd251e5d3b30775b35e",
+  "bytes": 7057,
+  "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_19670307_dubia-prop-foetus_en.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "roman-curia",
+  "path": "roman-curia/letter-on-the-indissolubility-of-marriage.html",
+  "sha256": "9fa281eecd808f9af2a81ecea59e616c13c036c54be479c274a1886662a935e5",
+  "bytes": 7576,
+  "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_19730411_indissolubilitate-matrimonii_en.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "roman-curia",
+  "path": "roman-curia/letter-to-bishop-alan-clark-on-the-final-report-of-arcic.html",
+  "sha256": "92821dbae74d1a2193417509e8eb3d0a15ca64a6c263971305ba1adde695fcaa",
+  "bytes": 8846,
+  "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_19820327_arcic_en.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "roman-curia",
+  "path": "roman-curia/letter-to-ordinaries-on-the-norms-for-exorcism.html",
+  "sha256": "db0331f486cacc75d73e02cea43086c93f338930b3bdea09415b8d9de6662abe",
+  "bytes": 5131,
+  "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_19850924_exorcism_en.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "roman-curia",
   "path": "roman-curia/letter-to-the-bishops-on-the-revision-of-catechism-2267-on-the-death-penalty.html",
   "sha256": "5b8c7a96f0043d2fa693de975c83d2ed485c9f6e1744c834f330691f02863f08",
   "bytes": 21849,
   "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_20180801_lettera-vescovi-penadimorte_en.html",
   "acquired": "unknown-before-2026-09-29",
   "hashed_on": "2026-10-04",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "roman-curia",
+  "path": "roman-curia/letter-to-the-brothers-of-charity-on-patients-in-psychiatric-hospitals.html",
+  "sha256": "d84a9db39b36f0bdc5256e729309d25544b7e63df307718b4968f14a73b60fa8",
+  "bytes": 13878,
+  "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_20200330_lettera-fratellidellacarita-belgio_en.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
   "role": "adapter-input"
  },
  {
@@ -7842,11 +7875,11 @@
  {
   "collection": "roman-curia",
   "path": "roman-curia/manifest.json",
-  "sha256": "06e9a0458af1eea5d9e56438190964d9424962da5d704292331b5e3e7fd654fc",
-  "bytes": 32348,
+  "sha256": "a067bd40ff520cda7e8adf75228fc85bd48bdc67b8d635ac744594d62502382d",
+  "bytes": 52215,
   "url": null,
-  "acquired": "2026-11-28",
-  "hashed_on": "2026-11-28",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
   "role": "adapter-auxiliary"
  },
  {
@@ -7891,12 +7924,32 @@
  },
  {
   "collection": "roman-curia",
+  "path": "roman-curia/note-on-the-banalization-of-sexuality.html",
+  "sha256": "a43619a0f72f146d65de3a037ec64d118ecc10bb057a72eb69ace25c120c4cfd",
+  "bytes": 9834,
+  "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_20101221_luce-del-mondo_en.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "roman-curia",
   "path": "roman-curia/note-on-the-expression-sister-churches.html",
   "sha256": "c1466261cc1a1130cfe1b57392a2c4e672b2e82ff9d318dcdbe347fda55c2f2d",
   "bytes": 23107,
   "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_20000630_chiese-sorelle_en.html",
   "acquired": "unknown-before-2026-09-29",
   "hashed_on": "2026-10-04",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "roman-curia",
+  "path": "roman-curia/note-on-the-force-of-the-doctrinal-decrees-concerning-the-thought-and-work-of-fr-antonio-rosmini-serbati.html",
+  "sha256": "ddc1ad6d784247a7de9cfc327828145e2b278e9af243ec51a82833a158731779",
+  "bytes": 12946,
+  "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_20010701_rosmini_en.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
   "role": "adapter-input"
  },
  {
@@ -7917,6 +7970,66 @@
   "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_20201221_nota-vaccini-anticovid_en.html",
   "acquired": "unknown-before-2026-09-29",
   "hashed_on": "2026-10-04",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "roman-curia",
+  "path": "roman-curia/note-with-pastoral-recommendations-for-the-year-of-faith.html",
+  "sha256": "ae79682f99a1433d0fa27627ce9b61268f3ccbade74e2f0ed14a563533d95509",
+  "bytes": 49822,
+  "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_20120106_nota-anno-fede_en.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "roman-curia",
+  "path": "roman-curia/notification-on-the-abolition-of-the-index-of-books.html",
+  "sha256": "b71aee4fb9a3ba162987b4f4e9893174f38f2bfbd1fb3ff07c9fc131440aa014",
+  "bytes": 8348,
+  "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_19660614_de-indicis-libr-prohib_en.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "roman-curia",
+  "path": "roman-curia/notification-on-the-validity-of-baptism-conferred-by-the-christian-community.html",
+  "sha256": "96023d33d3a7d7c7746dd47e7859018181ef8097d153bb3db6695412f9399dda",
+  "bytes": 3623,
+  "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_19910309_bapt-christian-community_en.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "roman-curia",
+  "path": "roman-curia/notification-on-the-validity-of-baptism-conferred-in-the-new-church.html",
+  "sha256": "d529b2103d9262f466221f766afdab493a57a72182749d6bab4176b0162054d7",
+  "bytes": 3428,
+  "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_19921120_bapt-new-church_en.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "roman-curia",
+  "path": "roman-curia/observations-on-salvation-and-the-church-of-arcic-ii.html",
+  "sha256": "69d9d8d9a778792a217818ba7121be07fb4f8eea5d0ce5024de045a15521f409",
+  "bytes": 33886,
+  "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_19881118_chiesa-salvezza_en.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "roman-curia",
+  "path": "roman-curia/observations-on-the-final-report-of-arcic.html",
+  "sha256": "5e93346caef847fabb93cbfbdfe280ba93f4277dfbca7e415d0e1e0d2eb3f55b",
+  "bytes": 38752,
+  "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_19820327_animadversiones_en.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
   "role": "adapter-input"
  },
  {
@@ -7971,6 +8084,16 @@
  },
  {
   "collection": "roman-curia",
+  "path": "roman-curia/profession-of-faith-and-oath-of-fidelity.html",
+  "sha256": "6e9cc902b8bf9cf8b42d045fb6086714af03bf178b5c53c8a7ba62e1fdcf28d2",
+  "bytes": 6977,
+  "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_19880701_professio-fidei_en.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "roman-curia",
   "path": "roman-curia/recentiores-episcoporum-synodi.html",
   "sha256": "ebf18296bc257292ce87641bd3db239ca4cfb53bb3bcdf2277427675f042ef06",
   "bytes": 16748,
@@ -7987,6 +8110,16 @@
   "url": "https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20040423_redemptionis-sacramentum_en.html",
   "acquired": "2026-10-05",
   "hashed_on": "2026-10-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "roman-curia",
+  "path": "roman-curia/response-on-general-absolution.html",
+  "sha256": "9cdd3b07c161bc16813a4c2ac86e70ff33b9f73ab2fcf132cd7f7cef7773ad28",
+  "bytes": 7945,
+  "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_19780120_assoluzione-generale_en.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
   "role": "adapter-input"
  },
  {
@@ -8047,6 +8180,26 @@
   "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_20070801_risposte-usa_en.html",
   "acquired": "unknown-before-2026-09-29",
   "hashed_on": "2026-10-04",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "roman-curia",
+  "path": "roman-curia/responses-on-communion-by-intinction-and-under-the-species-of-wine-alone.html",
+  "sha256": "aca7f3a99d7930f9e90b3767199f867d1d05604639c100033a028a08553a7a01",
+  "bytes": 8391,
+  "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_19821029_per-intinctionem_en.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "roman-curia",
+  "path": "roman-curia/responses-on-sterilization-in-catholic-hospitals.html",
+  "sha256": "82a594ab0f7c50a94a7bbef75ddc652222e210edffe1b101354411609117fd66",
+  "bytes": 11117,
+  "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_19750313_quaecumque-sterilizatio_en.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
   "role": "adapter-input"
  },
  {
@@ -8121,12 +8274,32 @@
  },
  {
   "collection": "roman-curia",
+  "path": "roman-curia/sacramentum-paenitentiae.html",
+  "sha256": "7cbd44b3e5dd676256125437a628b1ef00972227066925f33b8c01fd64935c21",
+  "bytes": 17049,
+  "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_19720616_sacramentum-paenitentiae_en.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "roman-curia",
   "path": "roman-curia/samaritanus-bonus.html",
   "sha256": "e187762e908297e66db0755d04f3bfdde4c73791f4c5af2c3eab6f0dcaba5454",
   "bytes": 135741,
   "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_20200714_samaritanus-bonus_en.html",
   "acquired": "unknown-before-2026-09-29",
   "hashed_on": "2026-10-04",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "roman-curia",
+  "path": "roman-curia/the-moral-norm-of-humanae-vitae-and-pastoral-duty.html",
+  "sha256": "28056c97a87b68a8656919f2b5a8f5b4e8ff8ea4bd3e5271e5c9f0cd2fcecf98",
+  "bytes": 18221,
+  "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_19890216_norma-morale_en.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
   "role": "adapter-input"
  },
  {
@@ -8147,6 +8320,16 @@
   "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_ddf_doc_20251125_una-caro_en.html",
   "acquired": "unknown-before-2026-09-29",
   "hashed_on": "2026-10-04",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "roman-curia",
+  "path": "roman-curia/venite-ad-me.html",
+  "sha256": "010318d0f45e3c64609826a63701403286952f5899af4f5693653cda5899460b",
+  "bytes": 231911,
+  "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_ddf_doc_20261022_venite-ad-me_en.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
   "role": "adapter-input"
  },
  {
@@ -8259,6 +8442,16 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/anselm-devotions.xml",
+  "sha256": "ac4c75820d8cf80ee7b76ea8c59d056ee9e85d30c23876337b2a840fb629ccd9",
+  "bytes": 345840,
+  "url": "https://ccel.org/ccel/a/anselm/devotions.xml",
+  "acquired": "2026-10-05",
+  "hashed_on": "2026-10-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/aquinas-catena1.xml",
   "sha256": "943a6b5fd668ef021877e99f210d96b84abbbe81212fe5627c6bb206f9ce1618",
   "bytes": 3021275,
@@ -8283,6 +8476,49 @@
   "sha256": "73309766c8c69f1805c6f35c3ad7bcadcb4af3dd83cad7104ad325e0c732d88d",
   "bytes": 711583,
   "url": "https://ccel.org/ccel/b/bernard/letters.xml",
+  "acquired": "2026-10-05",
+  "hashed_on": "2026-10-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/bookfoundations00teregoog/bookfoundations00teregoog.pdf",
+  "sha256": "33c33aa97cba2f017b6002ef06f3591fe538de32ac7527b034c94c4cdddeaae1",
+  "bytes": 11754065,
+  "url": "https://archive.org/download/bookfoundations00teregoog/bookfoundations00teregoog.pdf",
+  "acquired": "2026-12-04",
+  "hashed_on": "2026-12-04",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan's page images (R6), kept beside its OCR files; the build reads the frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/bookfoundations00teregoog/bookfoundations00teregoog_djvu.txt",
+  "sha256": "39cd464a4afa95685143ee54f67a3939276282d442aae9591f855d176343c57d",
+  "bytes": 944651,
+  "url": "https://archive.org/download/bookfoundations00teregoog/bookfoundations00teregoog_djvu.txt",
+  "acquired": "2026-10-05",
+  "hashed_on": "2026-10-05",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/bookfoundations00teregoog/bookfoundations00teregoog_djvu.xml",
+  "sha256": "02f7d4f428bfb7e83cbaad67c5183471e4da5404f08c61f5c7b715b14b98a790",
+  "bytes": 9614549,
+  "url": "https://archive.org/download/bookfoundations00teregoog/bookfoundations00teregoog_djvu.xml",
+  "acquired": "2026-12-04",
+  "hashed_on": "2026-12-04",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/catherine_g-life.xml",
+  "sha256": "ee24a3b62a758a4769000b3c3eafd7f132d9bdba964bfdc74deb59ed22b53be4",
+  "bytes": 482030,
+  "url": "https://ccel.org/ccel/c/catherine_g/life.xml",
   "acquired": "2026-10-05",
   "hashed_on": "2026-10-05",
   "role": "adapter-input"
@@ -8385,6 +8621,16 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/gardner-cell.xml",
+  "sha256": "eba7c981f47f12c035ecaab2f89fad123574d7a9299a996163276abb193a08fb",
+  "bytes": 236948,
+  "url": "https://ccel.org/ccel/g/gardner/cell.xml",
+  "acquired": "2026-10-05",
+  "hashed_on": "2026-10-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/hilton-ladder.xml",
   "sha256": "7a189b96ee0620e426d7de8e365483657867626b15830bc22c49e1b1b3ac735c",
   "bytes": 743898,
@@ -8435,12 +8681,208 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/lettersofsaintte0004card/lettersofsaintte0004card.pdf",
+  "sha256": "6eb7c39ec2df99ec8c553c2278f87de9118777703ffe354202805951e94022e6",
+  "bytes": 18112944,
+  "url": "https://archive.org/download/lettersofsaintte0004card/lettersofsaintte0004card.pdf",
+  "acquired": "2026-12-04",
+  "hashed_on": "2026-12-04",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan's page images (R6), kept beside its OCR files; the build reads the frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/lettersofsaintte0004card/lettersofsaintte0004card_djvu.txt",
+  "sha256": "0f87c364c8a04718308277517d3497334334ebec3e5c902c4d0a73d1edbb2eae",
+  "bytes": 632487,
+  "url": "https://archive.org/download/lettersofsaintte0004card/lettersofsaintte0004card_djvu.txt",
+  "acquired": "2026-10-05",
+  "hashed_on": "2026-10-05",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/lettersofsaintte0004card/lettersofsaintte0004card_djvu.xml",
+  "sha256": "d2f09b29bf541c649b6d61845564eba9022fe72caf5630769cb3237c6b804d21",
+  "bytes": 9067803,
+  "url": "https://archive.org/download/lettersofsaintte0004card/lettersofsaintte0004card_djvu.xml",
+  "acquired": "2026-12-04",
+  "hashed_on": "2026-12-04",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/lettersofsaintte0004card/lettersofsaintte0004card_page_numbers.json",
+  "sha256": "ceef2c37a584440ee0aaa28aea5d79eea1c54a092f9bc8f10f83710fd4b3e78c",
+  "bytes": 69911,
+  "url": "https://archive.org/download/lettersofsaintte0004card/lettersofsaintte0004card_page_numbers.json",
+  "acquired": "2026-12-04",
+  "hashed_on": "2026-12-04",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/lettersofsaintte03tere/lettersofsaintte03tere.pdf",
+  "sha256": "5c78b34d6567d189a00fdd11dad62004e09675a3ba1dc8677708c6775760a945",
+  "bytes": 15062603,
+  "url": "https://archive.org/download/lettersofsaintte03tere/lettersofsaintte03tere.pdf",
+  "acquired": "2026-12-04",
+  "hashed_on": "2026-12-04",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan's page images (R6), kept beside its OCR files; the build reads the frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/lettersofsaintte03tere/lettersofsaintte03tere_djvu.txt",
+  "sha256": "31bbc181860f7a20f95883477e1d978ab872ae76fe32255ea013e528a052a07f",
+  "bytes": 587547,
+  "url": "https://archive.org/download/lettersofsaintte03tere/lettersofsaintte03tere_djvu.txt",
+  "acquired": "2026-10-05",
+  "hashed_on": "2026-10-05",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/lettersofsaintte03tere/lettersofsaintte03tere_djvu.xml",
+  "sha256": "ba9c3c009ec9d5b5ed8ecd49119a28776ac1daf287fc8948da1ad2e0a332e366",
+  "bytes": 7258492,
+  "url": "https://archive.org/download/lettersofsaintte03tere/lettersofsaintte03tere_djvu.xml",
+  "acquired": "2026-12-04",
+  "hashed_on": "2026-12-04",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/lettersofsaintte03tere/lettersofsaintte03tere_page_numbers.json",
+  "sha256": "d57a6813e702c864202af6f09208f8974ec3a45f779204f6b010ee38a50d2546",
+  "bytes": 58443,
+  "url": "https://archive.org/download/lettersofsaintte03tere/lettersofsaintte03tere_page_numbers.json",
+  "acquired": "2026-12-04",
+  "hashed_on": "2026-12-04",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/letterst01tere/letterst01tere.pdf",
+  "sha256": "3c0776e893cc54e6438dad3fa22b17687823ac28796fe2b5d40d6ac4f8fc4e03",
+  "bytes": 16851329,
+  "url": "https://archive.org/download/letterst01tere/letterst01tere.pdf",
+  "acquired": "2026-12-04",
+  "hashed_on": "2026-12-04",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan's page images (R6), kept beside its OCR files; the build reads the frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/letterst01tere/letterst01tere_djvu.txt",
+  "sha256": "f3c9e5208e67bc8ba086fbfd29270a3741ca0e5cecd659bb2d18e7a73e3f3e95",
+  "bytes": 595906,
+  "url": "https://archive.org/download/letterst01tere/letterst01tere_djvu.txt",
+  "acquired": "2026-10-05",
+  "hashed_on": "2026-10-05",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/letterst01tere/letterst01tere_djvu.xml",
+  "sha256": "e8f2312f1561ceb10a5919e9891373089032c3947c4fd882f0dc72938e32b62b",
+  "bytes": 7321506,
+  "url": "https://archive.org/download/letterst01tere/letterst01tere_djvu.xml",
+  "acquired": "2026-12-04",
+  "hashed_on": "2026-12-04",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/letterst01tere/letterst01tere_page_numbers.json",
+  "sha256": "f4fb955ac92d7e8cbf228ab9bad4272fed06ff9fd766bdc932b1b17a3b934139",
+  "bytes": 57224,
+  "url": "https://archive.org/download/letterst01tere/letterst01tere_page_numbers.json",
+  "acquired": "2026-12-04",
+  "hashed_on": "2026-12-04",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/letterst02tere/letterst02tere.pdf",
+  "sha256": "9bfffd40c91412f8e1adc439d029a3dd6059071d31595659ab7718f9a5a39a26",
+  "bytes": 23070225,
+  "url": "https://archive.org/download/letterst02tere/letterst02tere.pdf",
+  "acquired": "2026-12-04",
+  "hashed_on": "2026-12-04",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan's page images (R6), kept beside its OCR files; the build reads the frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/letterst02tere/letterst02tere_djvu.txt",
+  "sha256": "b08c4b5aa309855b50a5716c69f84c71b2be73d80dfc2b728f3b537339a95ab3",
+  "bytes": 590718,
+  "url": "https://archive.org/download/letterst02tere/letterst02tere_djvu.txt",
+  "acquired": "2026-10-05",
+  "hashed_on": "2026-10-05",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/letterst02tere/letterst02tere_djvu.xml",
+  "sha256": "b216cf0279a54581f4eadaee807d642ac554b3951f2c003e778be736ff595d3a",
+  "bytes": 7384082,
+  "url": "https://archive.org/download/letterst02tere/letterst02tere_djvu.xml",
+  "acquired": "2026-12-04",
+  "hashed_on": "2026-12-04",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/letterst02tere/letterst02tere_page_numbers.json",
+  "sha256": "656fc89b749cf672fc3411a66494d7764321841bb122d7b5597ab8ab29e97213",
+  "bytes": 58505,
+  "url": "https://archive.org/download/letterst02tere/letterst02tere_page_numbers.json",
+  "acquired": "2026-12-04",
+  "hashed_on": "2026-12-04",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/manning-grounds.xml",
+  "sha256": "c4467154f74ec31da9a38545d7b7f24e81b8cded48625b9ba0f2af7eacb05a0c",
+  "bytes": 153308,
+  "url": "https://ccel.org/ccel/m/manning_henry/grounds.xml",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/pascal-pensees.xml",
   "sha256": "37033b976d68c6efe1524ad2bfaf3da7f6c0f4ef94bd5d4228585390207938ff",
   "bytes": 732500,
   "url": "https://ccel.org/ccel/p/pascal/pensees.xml",
   "acquired": "2026-10-05",
   "hashed_on": "2026-10-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/pg13133.txt",
+  "sha256": "fc207fdfff6d911e6a6353035c55f681daa6711c24afb7221ae18a3c8b5ae326",
+  "bytes": 243422,
+  "url": "https://www.gutenberg.org/cache/epub/13133/pg13133.txt",
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-06",
   "role": "adapter-input"
  },
  {
@@ -8455,12 +8897,52 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/pg16309.txt",
+  "sha256": "ffa165bd0230ec48adbc1a2a980c6be547ec98376292e7ffd22b2dbb7041df5d",
+  "bytes": 217052,
+  "url": "https://www.gutenberg.org/cache/epub/16309/pg16309.txt",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/pg18729.txt",
+  "sha256": "07e2b2a30fa30eaabbf03ed838e0a4ebd1246d1ffe0257a999d428edb5aed161",
+  "bytes": 128995,
+  "url": "https://www.gutenberg.org/cache/epub/18729/pg18729.txt",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/pg21859.txt",
+  "sha256": "089560f1bea2f90461b510fced0e81cd6c0c4ebba083d7027f0d809e065e6d7e",
+  "bytes": 871648,
+  "url": "https://www.gutenberg.org/cache/epub/21859/pg21859.txt",
+  "acquired": "2026-12-04",
+  "hashed_on": "2026-12-04",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/pg22088.txt",
   "sha256": "bfa42b93d323ed1b02657923f5c70143ce9c7cd54654f8ef086e48968d5bc357",
   "bytes": 818677,
   "url": "https://www.gutenberg.org/cache/epub/22088/pg22088.txt",
   "acquired": "2026-10-05",
   "hashed_on": "2026-10-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/pg22403.txt",
+  "sha256": "4d0bc2a9ebf06d55852844997172fa2c968f0ddc5c5b43677f548052de696d49",
+  "bytes": 192558,
+  "url": "https://www.gutenberg.org/cache/epub/22403/pg22403.txt",
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-06",
   "role": "adapter-input"
  },
  {
@@ -8475,6 +8957,16 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/pg27435.txt",
+  "sha256": "5ee9dbeb4ec27cde2146eedc74147d1d5893ca416d6098f60b9ad8b19807f3fe",
+  "bytes": 768353,
+  "url": "https://www.gutenberg.org/cache/epub/27435/pg27435.txt",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/pg34022.txt",
   "sha256": "73b8afc2096161cb1b45cc78cde11f459a29826674d8d4d1f3e5bb7a433ce241",
   "bytes": 815513,
@@ -8485,12 +8977,52 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/pg34855.txt",
+  "sha256": "0dac5a7e968b9d0cac9c3117b77fecc8e168b17401bd89f036aaa76b3681c5f4",
+  "bytes": 166316,
+  "url": "https://www.gutenberg.org/cache/epub/34855/pg34855.txt",
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-06",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/pg35110.txt",
   "sha256": "511dd486875d0ace44fa7b5ec7c2dce3df71f5efd94fac6c36bb715d134b75b5",
   "bytes": 845927,
   "url": "https://www.gutenberg.org/cache/epub/35110/pg35110.txt",
   "acquired": "2026-10-05",
   "hashed_on": "2026-10-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/pg35811.txt",
+  "sha256": "8f7043270bcf7d3c1adc19d698a77bf3de074e3882c86180b8451983113245bd",
+  "bytes": 214851,
+  "url": "https://www.gutenberg.org/cache/epub/35811/pg35811.txt",
+  "acquired": "2026-10-05",
+  "hashed_on": "2026-10-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/pg48927.txt",
+  "sha256": "4380b7b5eae11a51b546ce425451bc8b44dba0017a64519e5d6004a7961c0e19",
+  "bytes": 103932,
+  "url": "https://www.gutenberg.org/cache/epub/48927/pg48927.txt",
+  "acquired": "2026-12-04",
+  "hashed_on": "2026-12-04",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/pg50436.txt",
+  "sha256": "c10a16c36fb631238fff80019aa38a5f77a64e7adb6112cf2c5bffa2f59eeade",
+  "bytes": 2248163,
+  "url": "https://www.gutenberg.org/cache/epub/50436/pg50436.txt",
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-06",
   "role": "adapter-input"
  },
  {
@@ -8555,6 +9087,86 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/pg78085.txt",
+  "sha256": "3a4ce454324345216b61fb375e41bfd75191f928b56b68557aa42675a6119e4c",
+  "bytes": 147707,
+  "url": "https://www.gutenberg.org/cache/epub/78085/pg78085.txt",
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-06",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/pg8103.txt",
+  "sha256": "04ea62ff3ee9090fdc408575fb0018dc70efded26e9c7490c04c127a24f2ba1d",
+  "bytes": 634246,
+  "url": "https://www.gutenberg.org/cache/epub/8103/pg8103.txt",
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-06",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/pg8442.txt",
+  "sha256": "c3f1d47684156b7dd45fee731eff572c81266d851906eaa0c668c30aefc1d01f",
+  "bytes": 429267,
+  "url": "https://www.gutenberg.org/cache/epub/8442/pg8442.txt",
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-06",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/rolle-fire.xml",
+  "sha256": "d2225fe7a3af81444df3073e2512ef14a60672241f62e7436f82e17b0358bad1",
+  "bytes": 523180,
+  "url": "https://ccel.org/ccel/r/rolle/fire.xml",
+  "acquired": "2026-10-05",
+  "hashed_on": "2026-10-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/ruysbroeck-adornment.xml",
+  "sha256": "64cf59936ef8a2c3f7fa93620dfe737a1aa772336bd65afa71fc0682b0d933d1",
+  "bytes": 503384,
+  "url": "https://ccel.org/ccel/r/ruysbroeck/adornment.xml",
+  "acquired": "2026-10-05",
+  "hashed_on": "2026-10-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/suso-susolife.xml",
+  "sha256": "dba92c1bfba569c87af2fae2dce78d77ddb0bf2e87def3feb70716e12e0f7bb7",
+  "bytes": 475872,
+  "url": "https://ccel.org/ccel/s/suso/susolife.xml",
+  "acquired": "2026-10-05",
+  "hashed_on": "2026-10-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/suso-wisdom.xml",
+  "sha256": "8f1129ab8a1cd9248052f8452e51441462d7a4ccf745c024764826658c8710e2",
+  "bytes": 274062,
+  "url": "https://ccel.org/ccel/s/suso/wisdom.xml",
+  "acquired": "2026-10-05",
+  "hashed_on": "2026-10-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/tauler-inner_way.xml",
+  "sha256": "3aa73cbd61e2f70ed415d8695ba404a15f40386adc65caa040dd88fc4fcb58d4",
+  "bytes": 558831,
+  "url": "https://ccel.org/ccel/t/tauler/inner_way.xml",
+  "acquired": "2026-10-05",
+  "hashed_on": "2026-10-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/teresa-castle2.xml",
   "sha256": "8ff410eb6ad0bb12f3003fc902c1ff706f506d01de3cb0e4e36ef9523b10eaf7",
   "bytes": 582155,
@@ -8582,5 +9194,49 @@
   "acquired": "2026-10-05",
   "hashed_on": "2026-10-05",
   "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/thewayofperfecti00tereuoft/thewayofperfecti00tereuoft.pdf",
+  "sha256": "169b98a21d01214be77b689afbb656c46a67383220d34f5c0c81650ec8ca99ea",
+  "bytes": 22616611,
+  "url": "https://archive.org/download/thewayofperfecti00tereuoft/thewayofperfecti00tereuoft.pdf",
+  "acquired": "2026-12-04",
+  "hashed_on": "2026-12-04",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan's page images (R6), kept beside its OCR files; the build reads the frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/thewayofperfecti00tereuoft/thewayofperfecti00tereuoft_djvu.txt",
+  "sha256": "43abd2c7bbd9142a4572d76ecaaaf64c29a0913b338821ca80e1144226b70567",
+  "bytes": 580254,
+  "url": "https://archive.org/download/thewayofperfecti00tereuoft/thewayofperfecti00tereuoft_djvu.txt",
+  "acquired": "2026-10-05",
+  "hashed_on": "2026-10-05",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/thewayofperfecti00tereuoft/thewayofperfecti00tereuoft_djvu.xml",
+  "sha256": "ce378d5e0bdd9e528009deb2cdd1088e655294f8880b377ea4ec3523da2575c6",
+  "bytes": 7201625,
+  "url": "https://archive.org/download/thewayofperfecti00tereuoft/thewayofperfecti00tereuoft_djvu.xml",
+  "acquired": "2026-12-04",
+  "hashed_on": "2026-12-04",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/thewayofperfecti00tereuoft/thewayofperfecti00tereuoft_page_numbers.json",
+  "sha256": "d9b6a6443a5c3e8378b09823dbcc891ddd151a510cf1ccb74778c3df863fa6d1",
+  "bytes": 54143,
+  "url": "https://archive.org/download/thewayofperfecti00tereuoft/thewayofperfecti00tereuoft_page_numbers.json",
+  "acquired": "2026-12-04",
+  "hashed_on": "2026-12-04",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
  }
 ]
