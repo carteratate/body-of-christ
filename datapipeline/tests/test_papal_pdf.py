@@ -208,6 +208,8 @@ def test_vultum_dei_quaerere_as_the_booklet_prints_it(vdq):
         "Through Baptism, eve"]
     assert "have a special meaning for all consecrated persons. This is particularly the case " \
         "for contemplatives." in " ".join(p.content for p in by["§3"])
+    assert "the future restoration of all things in Christ" in " ".join(
+        p.content for p in by["§2"])
     assert by["§16"][0].chapter_label == "Prayer"
     assert by["§19"][0].chapter_label == "The centrality of the word of God"
     art1 = "\n\n".join(p.content for p in by["Art. 1"]).split("\n\n")

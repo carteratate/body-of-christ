@@ -90,6 +90,7 @@ VULTUM_DEI_QUAERERE = Layout(
     body=13.3, chapter=14.0, heading=9.8, subheading=9.8,
     notes=frozenset({10.5, 7.3}), callers_below=8.0, index="VATICAN PRESS", first_page=3,
     opens=r"(?:Art\.\s*\d+|§\s?\d+\.)", short=3.0,
+    broken_words=(("restor-ation", "restoration"),),   # a hyphen left mid-line (p. 4)
     restored=(
         ("Seeking the face of god", "Seeking the face of God"),
         ("teem, rai e and thank gi ing for con ecrated life and cloi tered contem lati e life",
