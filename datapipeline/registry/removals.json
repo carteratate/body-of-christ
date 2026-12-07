@@ -81583,6 +81583,25 @@
   "added_on": "2026-12-05"
  },
  {
+  "id": "rm-10653",
+  "scope": "class",
+  "collection": "medieval",
+  "document_id": "e855ebc6-71d5-5800-ac93-204bb3ca3e1a",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Belloc's 26 notes (Project Gutenberg prints them inside his paragraphs, \"[Footnote: …]\"): his evidence, sources and asides; none a Scripture reference; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 26
+  },
+  "judgment": null,
+  "added_by": "5.6b",
+  "added_on": "2026-12-06"
+ },
+ {
   "id": "rm-10656",
   "scope": "class",
   "collection": "medieval",

@@ -3040,6 +3040,16 @@
   "sha1": "8333882171f7a60abdf93b6080e9c62690f7e5bc"
  },
  {
+  "document_id": "e855ebc6-71d5-5800-ac93-204bb3ca3e1a",
+  "anchor": "u4/from-p228",
+  "collection": "medieval",
+  "title": "Europe and the Faith",
+  "language": "la",
+  "words": 6,
+  "starts": "teutonic non roman therefore non catholic",
+  "sha1": "bdbab29b9c6ecf305ac279a93cc88067dc541c68"
+ },
+ {
   "document_id": "eaff0614-6667-5bf8-86a5-0c188f2781a6",
   "anchor": "u12/from-p419-2",
   "collection": "medieval",

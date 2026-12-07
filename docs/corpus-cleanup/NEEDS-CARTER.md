@@ -583,6 +583,9 @@ When Carter answers an entry, the implementer adds a line under it, `Answered <Y
 - **5.6b** [Phase 5, before the Rickaby PR's publish]. Found when the *Addenda et Corrigenda* became a chapter (6 Dec 2026). Rule E's check flags one run in its entry for p. 31: St Thomas's Latin term "ea quae sunt ad finem" (the means), which Rickaby gives beside Aristotle's Greek, inside his English sentence. Approve it as printed, or leave it failing? Recommended answer: approve it; it is a term of art in an English sentence (decision 3.3). Until you answer, the release report fails on it.
   Answered 2026-12-06: approve it (`checks/language_approved.json`; Decision log "Rickaby's ea quae sunt ad finem (5.6b)").
 
+- **5.6b** [Phase 5, before the Belloc PR's publish]. Found by that PR (6 Dec 2026). Rule E's check flags one run in *Europe and the Faith*, Chapter IV: "Teutonic, non-Roman, therefore non-Catholic", which is English; the check reads the "non" of the two hyphenated words as Latin. Approve it (as an English run the check misreads), or leave it failing? Recommended answer: approve it. Until you answer, the release report fails on it.
+  Answered 2026-12-06: approve it (`checks/language_approved.json`).
+
 ---
 
 ## C. Things only Carter can supply

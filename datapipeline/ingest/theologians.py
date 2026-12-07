@@ -1152,6 +1152,11 @@ TEXT_APPARATUS = {
     # Corrigenda of 1918 (additions and corrections by page) stay, a chapter of their own.
     "pg8103.txt": ((None, "PREFACE (1905)."), ("CONTENTS.", "ADDENDA ET CORRIGENDA"),
                    ("MORAL PHILOSOPHY.", "PART I. ETHICS."), ("INDEX", None)),
+    # Belloc's Europe and the Faith: the title, its Latin motto, the byline and the
+    # contents before the introduction.
+    "pg8442.txt": ((None, "INTRODUCTION THE CATHOLIC CONSCIENCE OF HISTORY"),
+                   # The book's title repeated over Chapter I.
+                   ("EUROPE AND THE FAITH", "I WHAT WAS THE ROMAN EMPIRE?")),
     "pg21859.txt": ((None, "PREFATORY NOTICE."),
                     ("THE TURKS.", ("I.", "THE MOTHER COUNTRY OF THE TURKS.")),
                     ("CHRONOLOGICAL TABLES.", None)),
@@ -2055,6 +2060,35 @@ def _rickaby_chapters(root):
         return "text"
 
     return _text_chapters(_cut(paras, classify, "pg8103.txt", loose=False))
+
+
+# Europe and the Faith (1920): Belloc's introduction and ten chapters. Left out
+# (`TEXT_APPARATUS`): the title, its motto ("Sine auctoritate nulla vita", rule E), the
+# byline and the contents; the book's title repeated over the first chapter; and his
+# notes, printed inside his paragraphs ("[Footnote: …]", `NoteStyle.embedded`; rule G).
+# A chapter's number and title, printed as one heading ("I WHAT WAS THE ROMAN
+# EMPIRE?"), lead it, level 1; Chapter V's "THE EVIDENCE" is level 2.
+_BELLOC_CHAPTER = re.compile(r"^(INTRODUCTION|[IVX]+) (.+)$")
+
+
+def _belloc_chapters(root):
+    paras = list(root[0])
+    apparatus = text_apparatus("pg8442.txt", [_text(p) for p in paras])
+
+    def classify(k, text, unit):
+        if k in apparatus:
+            return "drop"
+        if _caps(text) and (m := _BELLOC_CHAPTER.match(text)):
+            number = "Introduction" if m.group(1) == "INTRODUCTION" else m.group(1)
+            # A word opening a quotation keeps its capital (III's "“Fall”").
+            title = re.sub(r"“([a-z])", lambda x: "“" + x.group(1).upper(),
+                           _caps_title(m.group(2)))
+            return _Unit(None, f"{number}. {title}")
+        if text == "THE EVIDENCE":
+            return "subheading"
+        return "text"
+
+    return _text_chapters(_cut(paras, classify, "pg8442.txt", loose=False))
 
 
 # The Idea of a University (no title page in the file): the preface; the nine discourses
@@ -3908,6 +3942,13 @@ WORKS: tuple[ThmlWork, ...] = (
                  note=re.compile(r"^\[Footnote (\d+): (.*?)\]$", re.S), inline=True),
              book_fixes=(RICKABY_NOTES_12_13, RICKABY_NOTE_16, RICKABY_DIAGRAM,
                          RICKABY_FORMULA)),
+    # Belloc, a Catholic from birth, wrote in English: no translation.
+    ThmlWork(file="pg8442.txt", url="https://www.gutenberg.org/cache/epub/8442/pg8442.txt",
+             title="Europe and the Faith", author="Hilaire Belloc", year=1920,
+             translation=None, chapters=_belloc_chapters, genre="other",
+             title_classes=frozenset({_HEADING_CLASS}), ebook=8442,
+             note_style=gutenberg_text.NoteStyle(
+                 embedded=re.compile(r"\s?\[Footnote: (.*?)\]", re.S))),
     ThmlWork(file="pg48927.txt", url="https://www.gutenberg.org/cache/epub/48927/pg48927.txt",
              title="The Dream of Gerontius", author="John Henry Newman", year=1865,
              translation=None, chapters=_gerontius_chapters, genre="poem",

@@ -4,11 +4,12 @@ tree `ingest.thml_doc.make_doc` builds documents from.
 A Gutenberg file holds the book between its `*** START OF … ***` and `*** END OF … ***`
 lines, with Project Gutenberg's header before and its licence after; both go. The text
 is paragraphs separated by blank lines, a paragraph's lines wrapped, italics marked
-`_thus_`. A book prints its notes in one of three ways, which a work's `NoteStyle`
+`_thus_`. A book prints its notes in one of four ways, which a work's `NoteStyle`
 names: together after the text under a heading of their own ("FOOTNOTES", "NOTES:"),
 perhaps with an index after them; in a block under such a heading after each chapter
-(Newman's Development); or each as a paragraph of its own just after the paragraph that
-calls it (Newman's Apologia). A note may run on into a second paragraph. Each note is
+(Newman's Development); each as a paragraph of its own just after the paragraph that
+calls it (Newman's Apologia); or inside the paragraph it belongs to, unnumbered
+(Belloc's Europe and the Faith). A note may run on into a second paragraph. Each note is
 matched to its caller by its label, in reading order, so numbering that restarts is
 matched rightly and a bracketed or list number that calls no note is left as it is.
 
@@ -158,7 +159,8 @@ class NoteStyle:
     paragraph, each with the label as group 1 (`note` has the text as group 2). With
     `heading`, the notes stand under that heading: once after the text (ended by `end`,
     the rest of the book left out) or, with `repeated`, after each chapter, each block
-    ended by a heading in capitals. With `inline`, any paragraph `note` matches is one."""
+    ended by a heading in capitals. With `inline`, any paragraph `note` matches is one.
+    With `embedded`, each match inside a paragraph is one, taken out and numbered."""
     caller: re.Pattern = CALLER
     note: re.Pattern = NOTE
     heading: str | None = None
@@ -169,6 +171,10 @@ class NoteStyle:
     # several works of which one is built (5.6b's Turks, before Historical Sketches I's
     # Cicero).
     stop: str | None = None
+    # Notes printed inside the paragraph they belong to, unnumbered (5.6b's Belloc,
+    # "… third century [Footnote: The Muratorian Fragment …]"): each is taken out and
+    # numbered in order, a caller "[n]" left in its place, so it is read as any other.
+    embedded: re.Pattern | None = None
 
 
 def _caps_line(text: str) -> bool:
@@ -179,7 +185,8 @@ def _caps_line(text: str) -> bool:
 def split_notes(paras: list[tuple[str, bool]], style: NoteStyle | str | None
                 ) -> tuple[list[tuple[str, bool]], list[tuple[str, str, int]]]:
     """The book's own paragraphs, and its notes as (label, text, place), place being the
-    number of the book's paragraphs before the note. Without a style, all paragraphs
+    number of the book's paragraphs before the note (for an embedded note, the paragraphs
+    up to and including the one that held it). Without a style, all paragraphs
     and no notes."""
     if isinstance(style, str):
         style = NoteStyle(heading=style)
@@ -189,6 +196,15 @@ def split_notes(paras: list[tuple[str, bool]], style: NoteStyle | str | None
     notes: list[tuple[str, str, int]] = []
     if style.stop is not None:
         paras = paras[:[text for text, _ in paras].index(style.stop)]
+    if style.embedded is not None:
+        taken: list[tuple[str, str, int]] = []
+
+        def take(m, k):
+            taken.append((str(len(taken) + 1), " ".join(m.group(1).split()), k + 1))
+            return f"[{len(taken)}]"
+        paras = [(style.embedded.sub(lambda m, k=k: take(m, k), text), italic)
+                 for k, (text, italic) in enumerate(paras)]
+        return paras, taken
     texts = [text for text, _ in paras]
     k = 0
     while k < len(paras):
