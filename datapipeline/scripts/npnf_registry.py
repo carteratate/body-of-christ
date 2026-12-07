@@ -65,7 +65,9 @@ ITEM = "5.6a"
 # 5.6a's second part (Athanasius, Ephrem and Aphrahat, Jerome, Hilary, John Damascene,
 # Gregory of Nyssa, Cassian, Vincent of Lérins) takes rm-17001 to rm-17999 (Carter, 3 Dec
 # 2026), each volume its own range: NPNF2-04 rm-17001 to rm-17399.
-IDS = ((17001, 17399),)
+# 5.6a part 2's NPNF2-09 (Hilary, John of Damascus) takes the first range of part 2's second
+# block, rm-20001 to rm-21999 (Carter, 5 Dec 2026): rm-20001 to rm-20399.
+IDS = ((20001, 20399),)
 COLLECTION = "church-fathers"
 NOTE_RULE = "common._p_text_without_notes"
 NOTE_DETAIL = ("Translator and editor footnotes (ThML <note>) printed inline in the passages; "
@@ -89,6 +91,13 @@ T_EUTYCHES = ("Removed because the Church condemned Eutyches by name, and TheoCo
               "out every work of an author it has condemned by name.")
 CONSTANTINOPLE_II = {"issuer": "Second Council of Constantinople", "date": "0553-06-02",
                      "act": "anathema 11", "citation": "https://www.newadvent.org/fathers/3812.htm"}
+# The Council of Sardica's encyclical (343), which deposed and anathematised by name the
+# leaders of the Eastern bishops who met at Philippopolis (NPNF2-09's cut creed).
+SARDICA = {"issuer": "Council of Sardica", "date": "0343-01-01",
+           "act": "encyclical letter: Theodore of Heraclea, Narcissus of Neronias, Acacius of "
+                  "Caesarea, Stephen of Antioch, Ursacius, Valens, Menophantus and George "
+                  "deposed and anathematised",
+           "citation": "Athanasius, Defence Against the Arians 49 (NPNF2-04)"}
 R1_LEO_GREGORY = R1_ADDENDUM.replace("(Basil)", "(Leo and Gregory the Great)")
 R1_CHRYSOSTOM = R1_ADDENDUM.replace("(Basil)", "(Chrysostom, NPNF1-09)")
 R1_CHRYSOSTOM_110 = R1_ADDENDUM.replace("(Basil)", "(Chrysostom, NPNF1-10)")
@@ -97,6 +106,7 @@ R1_CHRYSOSTOM_112 = R1_ADDENDUM.replace("(Basil)", "(Chrysostom, NPNF1-12)")
 R1_CHRYSOSTOM_113 = R1_ADDENDUM.replace("(Basil)", "(Chrysostom, NPNF1-13)")
 R1_CHRYSOSTOM_114 = R1_ADDENDUM.replace("(Basil)", "(Chrysostom, NPNF1-14)")
 R1_ATHANASIUS = R1_ADDENDUM.replace("(Basil)", "(Athanasius, NPNF2-04)")
+R1_HILARY = R1_ADDENDUM.replace("(Basil)", "(Hilary and John of Damascus, NPNF2-09)")
 T_LUCIFERIAN = ("Removed because this letter is a forgery by a follower of Lucifer of "
                 "Cagliari's schism, who was not in communion with the Church when he wrote "
                 "it.")
@@ -235,6 +245,17 @@ _PRESUMED = {"applies": False, "communion_start": None, "communion_end": None,
              "work_date": None, "chronology_source": None, "church_acts": [],
              "decision": "include"}
 RULE_A = {
+    # NPNF2-09 (5.6a part 2): Hilary a Doctor (Pius IX, 1851), John of Damascus a Doctor
+    # (Leo XIII, 1890).
+    **{f"church-fathers/npnf209/{div}": {
+        **_DOCTOR_RULE_A,
+        "decision_basis": "Hilary of Poitiers is a Doctor of the Church: limit 2 passes his "
+                          f"works whatever their date ({R1_HILARY})."}
+       for div in ("ii.iv.ii", "ii.v.ii", "ii.vi.ii")},
+    "church-fathers/npnf209/iii.iv": {
+        **_DOCTOR_RULE_A,
+        "decision_basis": "John of Damascus is a Doctor of the Church: limit 2 passes his "
+                          f"works whatever their date ({R1_HILARY})."},
     **{f"church-fathers/npnf204/{div}": {
         **_DOCTOR_RULE_A,
         "decision_basis": "Athanasius is a Doctor of the Church: limit 2 passes his works "
@@ -633,6 +654,7 @@ def plan(reg: registry.WorkRegistry, today: str):
     base = registry.WorkRegistry(reg.works, rec.rows, rec.redirects, reg.removals,
                                  reg.kept_text, held_texts=reg.held_texts)
     entries, found, more = er.generate(base, documents, log, {}, today, item=ITEM)
+    hilary = {d.id for d in documents if d.metadata["source_file"] == "npnf209.xml"}
     problems += more
     for e in entries:
         if e["detail"] == er.DETAIL["rule-a-quotation"]:
@@ -640,6 +662,10 @@ def plan(reg: registry.WorkRegistry, today: str):
             # Second Council of Constantinople, anathema 11, the act 3.1 cites for him.
             e["reason"] = "rule-a"
             e["church_act"] = CONSTANTINOPLE_II
+            if e["document_id"] in hilary:
+                # The creed of the Eastern bishops at Philippopolis in De Synodis 33 and 34
+                # (NPNF2-09): their leaders condemned by name at Sardica.
+                e["church_act"] = SARDICA
         if e["detail"] == er.DETAIL["not-english"]:
             # By hash only, as 3.3's rule-E entries are: no excerpt of the text cut.
             e["reason"] = "translation-in-preparation"
@@ -735,7 +761,13 @@ TRANSLATORS = {"npnf110.xml#iii": "George Prevost; revised by M. B. Riddle",
                   for k in ("xii.ii", "xiii.ii", "xvii.ii", "xviii.ii", "xix.ii", "xx.ii")},
                "npnf204.xml#xvi.ii": "H. Ellershaw",
                **{f"npnf204.xml#{k}": "Henry Burgess; revised by Miss Payne Smith"
-                  for k in ("xxv.iii.ii", "xxv.iii.iii")}}
+                  for k in ("xxv.iii.ii", "xxv.iii.iii")},
+               # NPNF2-09: Sanday's preface.
+               "npnf209.xml#ii.iv.ii": "L. Pullan",
+               "npnf209.xml#ii.v.ii": "E. W. Watson (Books I to VII), E. N. Bennett (VIII and "
+                                      "XII) and S. C. Gayford (IX to XI)",
+               "npnf209.xml#ii.vi.ii": "H. F. Stewart",
+               "npnf209.xml#iii.iv": "S. D. F. Salmond"}
 # A volume's shared facts where its only row is a built work's, whose own facts differ
 # (On the Incarnation's row records that its translation was first printed in 1885).
 VOLUME_FACTS = {"church-fathers/npnf204.xml": {

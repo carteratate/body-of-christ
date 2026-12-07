@@ -46,6 +46,15 @@
  },
  {
   "collection": "church-fathers",
+  "document_id": "14bfdc74-3c65-531c-a69a-22ce47c34ac4",
+  "title": "De Synodis",
+  "first_anchor": "ii.iv.ii/s-p18",
+  "last_anchor": "ii.iv.ii/s-p18",
+  "label": "The Blasphemy of Sirmium, which Hilary condemns",
+  "basis": "The creed written at Sirmium in 357, which Hilary calls the Blasphemy and quotes in order to condemn it."
+ },
+ {
+  "collection": "church-fathers",
   "document_id": "1d846573-7a08-5aef-973b-cd4ad32849e4",
   "title": "Four Discourses Against the Arians",
   "first_anchor": "xxi.ii.i.ii/part-p3",
@@ -205,6 +214,42 @@
   "last_anchor": "iv.iii.xiii",
   "label": "Caecilius, pagan objection; answered by Octavius",
   "basis": "Caecilius's case against Christianity (chapters 5 to 13). The work's own reply: Octavius answers it from chapter 16, and Caecilius concedes in chapter 40."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "c92edbf7-a13a-542d-b26b-8d31f9a9b24d",
+  "title": "De Trinitate",
+  "first_anchor": "ii.v.ii.iv/s-p44",
+  "last_anchor": "ii.v.ii.iv/s-p44",
+  "label": "Arius's teaching, which Hilary condemns",
+  "basis": "Arius's letter to Alexander of Alexandria, condemned at the Council of Nicaea (325), which Hilary quotes in order to refute it."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "c92edbf7-a13a-542d-b26b-8d31f9a9b24d",
+  "title": "De Trinitate",
+  "first_anchor": "ii.v.ii.iv/s-p46",
+  "last_anchor": "ii.v.ii.iv/s-p46",
+  "label": "Arius's teaching, which Hilary condemns",
+  "basis": "Arius's letter to Alexander of Alexandria, condemned at the Council of Nicaea (325), which Hilary quotes in order to refute it."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "c92edbf7-a13a-542d-b26b-8d31f9a9b24d",
+  "title": "De Trinitate",
+  "first_anchor": "ii.v.ii.vi/s-p8",
+  "last_anchor": "ii.v.ii.vi/s-p8",
+  "label": "Arius's teaching, which Hilary condemns",
+  "basis": "Arius's letter to Alexander of Alexandria, condemned at the Council of Nicaea (325), which Hilary quotes in order to refute it."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "c92edbf7-a13a-542d-b26b-8d31f9a9b24d",
+  "title": "De Trinitate",
+  "first_anchor": "ii.v.ii.vi/s-p9",
+  "last_anchor": "ii.v.ii.vi/s-p9",
+  "label": "Arius's teaching, which Hilary condemns",
+  "basis": "Arius's letter to Alexander of Alexandria, condemned at the Council of Nicaea (325), which Hilary quotes in order to refute it."
  },
  {
   "collection": "church-fathers",

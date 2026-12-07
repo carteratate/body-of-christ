@@ -70,6 +70,9 @@ class SourceUnit(NamedTuple):
 _THML_TOC_TITLES = frozenset({"contents", "table of contents"})
 _THML_APPARATUS = re.compile(
     r"^(?:title pages?|indexes|indices|index|subject index(?:es)?|index of .*|errata)\.?$")
+# Divs CCEL titles as page furniture that hold an author's works: NPNF2-09's "Title Page"
+# div (`ii`) is the whole of Hilary's part of the volume.
+_MISTITLED_DIVS = frozenset({("npnf209.xml", "ii")})
 _THML_HEADINGS = frozenset({"h1", "h2", "h3", "h4", "h5", "h6"})
 _THML_DIVS = frozenset(f"div{n}" for n in range(1, 7))
 
@@ -276,6 +279,7 @@ VOLUME_SCOPE = {f"../{theologians.SOURCE_DIR}/anselm-devotions.xml": theologians
                 "npnf210.xml": ("iv.i", "iv.ii", "iv.iii", "iv.iv", "iv.v", "iv.vi", "iv.vii",
                                 "iv.viii", "v"),
                 "npnf212.xml": ("ii.iv", "ii.v", "iii.iv", "iii.v"), "npnf213.xml": ("ii",),
+                "npnf209.xml": ("ii.iv.ii", "ii.v.ii", "ii.vi.ii", "iii.iv"),
                 "dionysius-works.xml": ("i.ii", "i.iii", "i.iv", "iii.ii", "iii.iii")}
 
 
@@ -349,6 +353,8 @@ def thml_units(path: str, source_file: str | None = None) -> list[SourceUnit]:
                         or _leads_to_scope(child.get("id"), scope)):
                     continue
                 child_region = _thml_div_region(child.get("title") or "", region)
+                if (source_file, child.get("id")) in _MISTITLED_DIVS:
+                    child_region = region
                 if child.get("id") in labelled_titles:
                     work_titles[child.get("id")] = _norm_title(child.get("title") or "")
                 if child.get("id") in editorial:
@@ -502,6 +508,8 @@ def thml_divs(path: str) -> list[tuple[str, int, str, str]]:
             tag = child.tag if isinstance(child.tag, str) else ""
             if tag in _THML_DIVS:
                 r = _thml_div_region(child.get("title") or "", region)
+                if (os.path.basename(path), child.get("id")) in _MISTITLED_DIVS:
+                    r = region
                 out.append((child.get("id") or "", int(tag[3:]),
                             " ".join((child.get("title") or "").split()), r))
                 walk(child, r)

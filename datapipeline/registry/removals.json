@@ -4166,6 +4166,44 @@
   "added_on": "2026-11-28"
  },
  {
+  "id": "rm-20009",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "0902abca-1cea-5d5f-892c-d32697a65ba1",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 107
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-20016",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "0902abca-1cea-5d5f-892c-d32697a65ba1",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 1336
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
   "id": "rm-17276",
   "scope": "class",
   "collection": "church-fathers",
@@ -7768,6 +7806,188 @@
   "judgment": null,
   "added_by": "1.10b",
   "added_on": "2026-11-01"
+ },
+ {
+  "id": "rm-20010",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "14bfdc74-3c65-531c-a69a-22ce47c34ac4",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 5
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-20013",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "14bfdc74-3c65-531c-a69a-22ce47c34ac4",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 53
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-20001",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "14bfdc74-3c65-531c-a69a-22ce47c34ac4",
+  "anchor": "ii.iv.ii/s-p76",
+  "passage_id": null,
+  "reason": "rule-a",
+  "detail": "Rule A: a quotation of a writer the rule leaves out, made in the author's support, with the line joining its parts (5.6a)",
+  "tombstone": null,
+  "church_act": {
+   "issuer": "Council of Sardica",
+   "date": "0343-01-01",
+   "act": "encyclical letter: Theodore of Heraclea, Narcissus of Neronias, Acacius of Caesarea, Stephen of Antioch, Ursacius, Valens, Menophantus and George deposed and anathematised",
+   "citation": "Athanasius, Defence Against the Arians 49 (NPNF2-04)"
+  },
+  "span": {
+   "sha1": "a4331cfa7c59662bfcc7af31f8e32b728a339a04",
+   "excerpt": "The Creed according to the Council of the East."
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-20002",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "14bfdc74-3c65-531c-a69a-22ce47c34ac4",
+  "anchor": "ii.iv.ii/s-p76",
+  "passage_id": null,
+  "reason": "rule-a",
+  "detail": "Rule A: a quotation of a writer the rule leaves out, made in the author's support, with the line joining its parts (5.6a)",
+  "tombstone": null,
+  "church_act": {
+   "issuer": "Council of Sardica",
+   "date": "0343-01-01",
+   "act": "encyclical letter: Theodore of Heraclea, Narcissus of Neronias, Acacius of Caesarea, Stephen of Antioch, Ursacius, Valens, Menophantus and George deposed and anathematised",
+   "citation": "Athanasius, Defence Against the Arians 49 (NPNF2-04)"
+  },
+  "span": {
+   "sha1": "e8138b99d10550aee721567b4792ca866ba08935",
+   "excerpt": "34. “We, the holy synod met in Sardica from different provinces of the East, namely, Thebais, Egypt, Palestine, Arabia,…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-20003",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "14bfdc74-3c65-531c-a69a-22ce47c34ac4",
+  "anchor": "ii.iv.ii/s-p76",
+  "passage_id": null,
+  "reason": "rule-a",
+  "detail": "Rule A: a quotation of a writer the rule leaves out, made in the author's support, with the line joining its parts (5.6a)",
+  "tombstone": null,
+  "church_act": {
+   "issuer": "Council of Sardica",
+   "date": "0343-01-01",
+   "act": "encyclical letter: Theodore of Heraclea, Narcissus of Neronias, Acacius of Caesarea, Stephen of Antioch, Ursacius, Valens, Menophantus and George deposed and anathematised",
+   "citation": "Athanasius, Defence Against the Arians 49 (NPNF2-04)"
+  },
+  "span": {
+   "sha1": "ef6c8dbddec9e0c1fc41ce9031c8cdf39a03ea3b",
+   "excerpt": "“We believe in one God, the Father Almighty, Creator and Maker of all things, from whom all fatherhood in heaven and ea…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-20004",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "14bfdc74-3c65-531c-a69a-22ce47c34ac4",
+  "anchor": "ii.iv.ii/s-p76",
+  "passage_id": null,
+  "reason": "rule-a",
+  "detail": "Rule A: a quotation of a writer the rule leaves out, made in the author's support, with the line joining its parts (5.6a)",
+  "tombstone": null,
+  "church_act": {
+   "issuer": "Council of Sardica",
+   "date": "0343-01-01",
+   "act": "encyclical letter: Theodore of Heraclea, Narcissus of Neronias, Acacius of Caesarea, Stephen of Antioch, Ursacius, Valens, Menophantus and George deposed and anathematised",
+   "citation": "Athanasius, Defence Against the Arians 49 (NPNF2-04)"
+  },
+  "span": {
+   "sha1": "28426583037abc6bc92a14b373025c1e3c323dec",
+   "excerpt": "“And we believe in His Only-begotten Son our Lord Jesus Christ, who before all ages was begotten of the Father, God of…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-20005",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "14bfdc74-3c65-531c-a69a-22ce47c34ac4",
+  "anchor": "ii.iv.ii/s-p76",
+  "passage_id": null,
+  "reason": "rule-a",
+  "detail": "Rule A: a quotation of a writer the rule leaves out, made in the author's support, with the line joining its parts (5.6a)",
+  "tombstone": null,
+  "church_act": {
+   "issuer": "Council of Sardica",
+   "date": "0343-01-01",
+   "act": "encyclical letter: Theodore of Heraclea, Narcissus of Neronias, Acacius of Caesarea, Stephen of Antioch, Ursacius, Valens, Menophantus and George deposed and anathematised",
+   "citation": "Athanasius, Defence Against the Arians 49 (NPNF2-04)"
+  },
+  "span": {
+   "sha1": "6e2a64ecea1f9b8ba315cda943d4ae2145baf23a",
+   "excerpt": "“We believe also in the Holy Ghost, that is, the Paraclete, whom according to His promise He sent to His apostles after…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-20006",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "14bfdc74-3c65-531c-a69a-22ce47c34ac4",
+  "anchor": "ii.iv.ii/s-p76",
+  "passage_id": null,
+  "reason": "rule-a",
+  "detail": "Rule A: a quotation of a writer the rule leaves out, made in the author's support, with the line joining its parts (5.6a)",
+  "tombstone": null,
+  "church_act": {
+   "issuer": "Council of Sardica",
+   "date": "0343-01-01",
+   "act": "encyclical letter: Theodore of Heraclea, Narcissus of Neronias, Acacius of Caesarea, Stephen of Antioch, Ursacius, Valens, Menophantus and George deposed and anathematised",
+   "citation": "Athanasius, Defence Against the Arians 49 (NPNF2-04)"
+  },
+  "span": {
+   "sha1": "b6e95ad316666cc2f4a0987cfaa94f56e190e639",
+   "excerpt": "“But those who say that the Son of God is sprung from things non-existent or from another substance and not from God, a…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
  },
  {
   "id": "rm-0014",
@@ -13200,6 +13420,44 @@
   "judgment": null,
   "added_by": "5.6a",
   "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-20011",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "39507be0-d57b-548b-bb33-c017cfca58f0",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 7
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-20015",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "39507be0-d57b-548b-bb33-c017cfca58f0",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 47
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
  },
  {
   "id": "rm-0034",
@@ -48000,6 +48258,82 @@
   "judgment": null,
   "added_by": "5.6a",
   "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-20012",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "c92edbf7-a13a-542d-b26b-8d31f9a9b24d",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 14
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-20014",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "c92edbf7-a13a-542d-b26b-8d31f9a9b24d",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 850
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-20007",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "c92edbf7-a13a-542d-b26b-8d31f9a9b24d",
+  "anchor": "ii.v.ii.i/s-p30",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "6cb7815516e382280da01d7b23b3998af5e81a91",
+   "excerpt": "[substantia = ὑποστάσει]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-20008",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "c92edbf7-a13a-542d-b26b-8d31f9a9b24d",
+  "anchor": "ii.v.ii.i/s-p30",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "49d9f5915921d08bf9382a28e4a0ffcbe3af0e4e",
+   "excerpt": "[substantia]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
  },
  {
   "id": "rm-15231",

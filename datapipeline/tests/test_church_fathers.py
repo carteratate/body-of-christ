@@ -100,8 +100,9 @@ def test_split_passages_have_complete_reader_boundaries():
     # those on First and Second Corinthians (NPNF1-12); 165 with the commentary on
     # Galatians and the homilies on Ephesians to Philemon (NPNF1-13); 167 with those on John
     # and Hebrews (NPNF1-14); 187 with Athanasius's twenty from NPNF2-04 (two more are
-    # built only to be recorded as left out).
-    assert len(docs) == 187
+    # built only to be recorded as left out); 191 with Hilary's three and John of
+    # Damascus's Exposition (NPNF2-09).
+    assert len(docs) == 191
     for doc in docs:
         groups = defaultdict(list)
         for passage in doc.passages:
@@ -1437,3 +1438,63 @@ def test_first_clement_refuses_a_text_missing_a_chapter(monkeypatch):
     monkeypatch.setitem(cf._REPLACING_CHAPTERS, ("anf09.xml", "xii.iv"), 66)
     with pytest.raises(ValueError, match="builds 65 chapters"):
         build_documents(os.path.join(_SRC, "anf09.xml"))
+
+
+# ------------------------------------------------------------------ 5.6a part 2: NPNF2-09
+
+@pytest.fixture(scope="module")
+def hilary():
+    return {d.metadata["source_key"].split("#")[1]: d
+            for d in build_documents(os.path.join(_SRC, "npnf209.xml"))}
+
+
+def _labels(document):
+    return list(dict.fromkeys(p.chapter_label for p in document.passages))
+
+
+def test_npnf209_builds_hilary_and_john_of_damascus(hilary):
+    assert sorted(hilary) == ["ii.iv.ii", "ii.v.ii", "ii.vi.ii", "iii.iv"]
+    assert {d.author for d in hilary.values()} == {"Hilary of Poitiers", "John of Damascus"}
+    trinity = _labels(hilary["ii.v.ii"])
+    assert trinity[:2] == ["Book I, Section 1", "Book I, Section 2"]
+    assert "Book XII, Section 57" in trinity
+    exposition = _labels(hilary["iii.iv"])
+    assert exposition[0].startswith("Book I, Chapter I. That the Deity is incomprehensible")
+    assert len(exposition) == 100
+    for d in hilary.values():
+        refs = [p.reference for p in d.passages]
+        assert len(refs) == len(set(refs)), d.title
+
+
+def test_npnf209_creeds_are_credited_to_their_councils(hilary):
+    from ingest import npnf209
+    from registry import rejected_voice as rv
+    synodis = hilary["ii.iv.ii"]
+    authors = {w.title: w.author for w in synodis.works}
+    assert authors["The Blasphemy of Sirmium"] == "Synod of Sirmium (357)"
+    assert authors["The Creed of Nicaea"] == "Council of Nicaea (325)"
+    assert authors["Anathema XII of the Council of Ancyra"] == "Council of Ancyra (358)"
+    # The creeds Hilary defends carry a note; Nicaea's needs none.
+    notes = {w.title: w.notes for w in synodis.works}
+    assert notes["The Creed of Sirmium against Photinus"] == npnf209.DEFENDED
+    assert notes["The Creed of Nicaea"] is None
+    # Only the Blasphemy and Arius's letter carry the rejected voice (Carter, 6 Dec 2026).
+    ids = {d.id for d in hilary.values()}
+    labels = {r.label for r in rv.load_ranges() if r.document_id in ids}
+    assert labels == {q.rejected for q in npnf209.QUOTES if q.rejected}
+    arius = [w for w in hilary["ii.v.ii"].works if w.author == "Arius"]
+    assert len(arius) == 4                       # IV 12 and 13, VI 5 and 6
+
+
+def test_npnf209_philippopolis_creed_is_cut(hilary):
+    text = " ".join(p.content for p in hilary["ii.iv.ii"].passages)
+    assert "We, the holy synod met in Sardica" not in text
+    assert "The Creed according to the Council of the East" not in text
+    assert "In the exposition of this creed, concise but complete" in text   # his comment
+    assert "Section 34" not in _labels(hilary["ii.iv.ii"])
+
+
+def test_npnf209_translators_glosses_are_cut(hilary):
+    text = " ".join(p.content for p in hilary["ii.v.ii"].passages)
+    assert "[substantia" not in text
+    assert "[by conferring the title" in text            # supplied words stay
