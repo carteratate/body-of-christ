@@ -4,73 +4,61 @@
   "approved_applies": [
     {
       "collection": "church-fathers",
-      "release": "batch-9-2026-12",
+      "release": "batch-10-2026-12",
       "steps": [
         "stage",
         "apply",
         "rollback"
       ],
-      "reason": "Batch 9 (Carter, 5 Dec 2026): #550 and #552 Chrysostom's NPNF1-13 and NPNF1-14 and #565 Athanasius, NPNF2-04 (5.6a, Church Fathers); #564 the papal coverage plan's phase 1 (Papal documents and Councils, its changes to 31 existing papal documents approved as expected text) and #568 Vatican II's closing messages and the joint declaration (Councils); #567 35 further DDF teaching texts and #571 the Directory on Popular Piety's double-encoded characters (5.3a, 5.3b, Roman Curia); #553 Anselm's Devotions with Gaunilo, #555 Suso, #556 Newman's Turks, #557 Gerontius, #558 Catherine of Genoa and #560 Tauler (5.6b), #561 the Dark Night, #562 Lewis's poems in John of the Cross and #551, #554 and #563 Teresa's Way of Perfection, Foundations and Letters (5.6c, Theology & Spirituality); #559 the OCR check page. Merged one at a time and staged together as one release from master once all have merged. Each live step still needs Carter's approval when it runs; the stage goes ahead when its embedding cost is under $1, reported after.",
+      "reason": "Batch 10 (Carter, 6 Dec 2026): 5.6b's #572 Ruusbroec, #573 Rolle and the Cell of Self-Knowledge, #574 Mechthild, #579 Benson's Paradoxes, #581 Manning, #582 Benson's Lourdes, #583 Gibbons, #588 Rickaby's Moral Philosophy with #594 its Corrigenda, #584 Belloc's Europe and the Faith, #585 Campion, #586 Belloc's Catholic Church and History, #587 Jarrett, #595 Balmes and #596 Hopkins (Theology & Spirituality); the papal coverage plan's #569 phase 2 (its changes to 26 published documents approved as expected text) and #577 phase 2b (Papal documents) and #578 phase 3 (Church law); 5.6a part 2's #575 Ephrem and Aphrahat and #600 Jerome, 5.6a's #593 Augustine's Letters and 5.6c's #589 Cyril on S. John (Church Fathers); #566 (docs) and #598 (the OCR check page) change no collection. Merged one at a time and staged together as one release from master once all have merged. Each live step still needs Carter's approval when it runs; the stage goes ahead when its embedding cost is under $1, reported after.",
       "approved_by": "Carter",
-      "pr": 580
+      "pr": 0
     },
     {
-      "collection": "councils",
-      "release": "batch-9-2026-12",
+      "collection": "church-law",
+      "release": "batch-10-2026-12",
       "steps": [
         "stage",
         "apply",
         "rollback"
       ],
-      "reason": "Batch 9 (Carter, 5 Dec 2026): #550 and #552 Chrysostom's NPNF1-13 and NPNF1-14 and #565 Athanasius, NPNF2-04 (5.6a, Church Fathers); #564 the papal coverage plan's phase 1 (Papal documents and Councils, its changes to 31 existing papal documents approved as expected text) and #568 Vatican II's closing messages and the joint declaration (Councils); #567 35 further DDF teaching texts and #571 the Directory on Popular Piety's double-encoded characters (5.3a, 5.3b, Roman Curia); #553 Anselm's Devotions with Gaunilo, #555 Suso, #556 Newman's Turks, #557 Gerontius, #558 Catherine of Genoa and #560 Tauler (5.6b), #561 the Dark Night, #562 Lewis's poems in John of the Cross and #551, #554 and #563 Teresa's Way of Perfection, Foundations and Letters (5.6c, Theology & Spirituality); #559 the OCR check page. Merged one at a time and staged together as one release from master once all have merged. Each live step still needs Carter's approval when it runs; the stage goes ahead when its embedding cost is under $1, reported after.",
+      "reason": "Batch 10 (Carter, 6 Dec 2026): 5.6b's #572 Ruusbroec, #573 Rolle and the Cell of Self-Knowledge, #574 Mechthild, #579 Benson's Paradoxes, #581 Manning, #582 Benson's Lourdes, #583 Gibbons, #588 Rickaby's Moral Philosophy with #594 its Corrigenda, #584 Belloc's Europe and the Faith, #585 Campion, #586 Belloc's Catholic Church and History, #587 Jarrett, #595 Balmes and #596 Hopkins (Theology & Spirituality); the papal coverage plan's #569 phase 2 (its changes to 26 published documents approved as expected text) and #577 phase 2b (Papal documents) and #578 phase 3 (Church law); 5.6a part 2's #575 Ephrem and Aphrahat and #600 Jerome, 5.6a's #593 Augustine's Letters and 5.6c's #589 Cyril on S. John (Church Fathers); #566 (docs) and #598 (the OCR check page) change no collection. Merged one at a time and staged together as one release from master once all have merged. Each live step still needs Carter's approval when it runs; the stage goes ahead when its embedding cost is under $1, reported after.",
       "approved_by": "Carter",
-      "pr": 580
+      "pr": 0
     },
     {
       "collection": "papal",
-      "release": "batch-9-2026-12",
+      "release": "batch-10-2026-12",
       "steps": [
         "stage",
         "apply",
         "rollback"
       ],
-      "reason": "Batch 9 (Carter, 5 Dec 2026): #550 and #552 Chrysostom's NPNF1-13 and NPNF1-14 and #565 Athanasius, NPNF2-04 (5.6a, Church Fathers); #564 the papal coverage plan's phase 1 (Papal documents and Councils, its changes to 31 existing papal documents approved as expected text) and #568 Vatican II's closing messages and the joint declaration (Councils); #567 35 further DDF teaching texts and #571 the Directory on Popular Piety's double-encoded characters (5.3a, 5.3b, Roman Curia); #553 Anselm's Devotions with Gaunilo, #555 Suso, #556 Newman's Turks, #557 Gerontius, #558 Catherine of Genoa and #560 Tauler (5.6b), #561 the Dark Night, #562 Lewis's poems in John of the Cross and #551, #554 and #563 Teresa's Way of Perfection, Foundations and Letters (5.6c, Theology & Spirituality); #559 the OCR check page. Merged one at a time and staged together as one release from master once all have merged. Each live step still needs Carter's approval when it runs; the stage goes ahead when its embedding cost is under $1, reported after.",
+      "reason": "Batch 10 (Carter, 6 Dec 2026): 5.6b's #572 Ruusbroec, #573 Rolle and the Cell of Self-Knowledge, #574 Mechthild, #579 Benson's Paradoxes, #581 Manning, #582 Benson's Lourdes, #583 Gibbons, #588 Rickaby's Moral Philosophy with #594 its Corrigenda, #584 Belloc's Europe and the Faith, #585 Campion, #586 Belloc's Catholic Church and History, #587 Jarrett, #595 Balmes and #596 Hopkins (Theology & Spirituality); the papal coverage plan's #569 phase 2 (its changes to 26 published documents approved as expected text) and #577 phase 2b (Papal documents) and #578 phase 3 (Church law); 5.6a part 2's #575 Ephrem and Aphrahat and #600 Jerome, 5.6a's #593 Augustine's Letters and 5.6c's #589 Cyril on S. John (Church Fathers); #566 (docs) and #598 (the OCR check page) change no collection. Merged one at a time and staged together as one release from master once all have merged. Each live step still needs Carter's approval when it runs; the stage goes ahead when its embedding cost is under $1, reported after.",
       "approved_by": "Carter",
-      "pr": 580
-    },
-    {
-      "collection": "roman-curia",
-      "release": "batch-9-2026-12",
-      "steps": [
-        "stage",
-        "apply",
-        "rollback"
-      ],
-      "reason": "Batch 9 (Carter, 5 Dec 2026): #550 and #552 Chrysostom's NPNF1-13 and NPNF1-14 and #565 Athanasius, NPNF2-04 (5.6a, Church Fathers); #564 the papal coverage plan's phase 1 (Papal documents and Councils, its changes to 31 existing papal documents approved as expected text) and #568 Vatican II's closing messages and the joint declaration (Councils); #567 35 further DDF teaching texts and #571 the Directory on Popular Piety's double-encoded characters (5.3a, 5.3b, Roman Curia); #553 Anselm's Devotions with Gaunilo, #555 Suso, #556 Newman's Turks, #557 Gerontius, #558 Catherine of Genoa and #560 Tauler (5.6b), #561 the Dark Night, #562 Lewis's poems in John of the Cross and #551, #554 and #563 Teresa's Way of Perfection, Foundations and Letters (5.6c, Theology & Spirituality); #559 the OCR check page. Merged one at a time and staged together as one release from master once all have merged. Each live step still needs Carter's approval when it runs; the stage goes ahead when its embedding cost is under $1, reported after.",
-      "approved_by": "Carter",
-      "pr": 580
+      "pr": 0
     },
     {
       "collection": "theologians",
-      "release": "batch-9-2026-12",
+      "release": "batch-10-2026-12",
       "steps": [
         "stage",
         "apply",
         "rollback"
       ],
-      "reason": "Batch 9 (Carter, 5 Dec 2026): #550 and #552 Chrysostom's NPNF1-13 and NPNF1-14 and #565 Athanasius, NPNF2-04 (5.6a, Church Fathers); #564 the papal coverage plan's phase 1 (Papal documents and Councils, its changes to 31 existing papal documents approved as expected text) and #568 Vatican II's closing messages and the joint declaration (Councils); #567 35 further DDF teaching texts and #571 the Directory on Popular Piety's double-encoded characters (5.3a, 5.3b, Roman Curia); #553 Anselm's Devotions with Gaunilo, #555 Suso, #556 Newman's Turks, #557 Gerontius, #558 Catherine of Genoa and #560 Tauler (5.6b), #561 the Dark Night, #562 Lewis's poems in John of the Cross and #551, #554 and #563 Teresa's Way of Perfection, Foundations and Letters (5.6c, Theology & Spirituality); #559 the OCR check page. Merged one at a time and staged together as one release from master once all have merged. Each live step still needs Carter's approval when it runs; the stage goes ahead when its embedding cost is under $1, reported after.",
+      "reason": "Batch 10 (Carter, 6 Dec 2026): 5.6b's #572 Ruusbroec, #573 Rolle and the Cell of Self-Knowledge, #574 Mechthild, #579 Benson's Paradoxes, #581 Manning, #582 Benson's Lourdes, #583 Gibbons, #588 Rickaby's Moral Philosophy with #594 its Corrigenda, #584 Belloc's Europe and the Faith, #585 Campion, #586 Belloc's Catholic Church and History, #587 Jarrett, #595 Balmes and #596 Hopkins (Theology & Spirituality); the papal coverage plan's #569 phase 2 (its changes to 26 published documents approved as expected text) and #577 phase 2b (Papal documents) and #578 phase 3 (Church law); 5.6a part 2's #575 Ephrem and Aphrahat and #600 Jerome, 5.6a's #593 Augustine's Letters and 5.6c's #589 Cyril on S. John (Church Fathers); #566 (docs) and #598 (the OCR check page) change no collection. Merged one at a time and staged together as one release from master once all have merged. Each live step still needs Carter's approval when it runs; the stage goes ahead when its embedding cost is under $1, reported after.",
       "approved_by": "Carter",
-      "pr": 580
+      "pr": 0
     },
     {
       "collection": "all",
-      "release": "batch-9-2026-12",
+      "release": "batch-10-2026-12",
       "steps": [
         "apply"
       ],
-      "reason": "Only to delete the Qdrant collection batch 9's publish replaces, chunks-batch-8-2026-12, once its smoke checks pass (Carter's standing decision, 23 Nov 2026). Batch 8's entries are removed here: its smoke checks passed and chunks-batch-7-2026-11 was deleted on 5 Dec 2026 (#205). Batch 9 (Carter, 5 Dec 2026): #550 and #552 Chrysostom's NPNF1-13 and NPNF1-14 and #565 Athanasius, NPNF2-04 (5.6a, Church Fathers); #564 the papal coverage plan's phase 1 (Papal documents and Councils, its changes to 31 existing papal documents approved as expected text) and #568 Vatican II's closing messages and the joint declaration (Councils); #567 35 further DDF teaching texts and #571 the Directory on Popular Piety's double-encoded characters (5.3a, 5.3b, Roman Curia); #553 Anselm's Devotions with Gaunilo, #555 Suso, #556 Newman's Turks, #557 Gerontius, #558 Catherine of Genoa and #560 Tauler (5.6b), #561 the Dark Night, #562 Lewis's poems in John of the Cross and #551, #554 and #563 Teresa's Way of Perfection, Foundations and Letters (5.6c, Theology & Spirituality); #559 the OCR check page. Merged one at a time and staged together as one release from master once all have merged. Each live step still needs Carter's approval when it runs; the stage goes ahead when its embedding cost is under $1, reported after.",
+      "reason": "Only to delete the Qdrant collection batch 10's publish replaces, chunks-batch-9-2026-12, once its smoke checks pass (Carter's standing decision, 23 Nov 2026). Batch 9's entries are removed here: its smoke checks passed and chunks-batch-8-2026-12 was deleted on 6 Dec 2026 (#205). Batch 10 (Carter, 6 Dec 2026): 5.6b's #572 Ruusbroec, #573 Rolle and the Cell of Self-Knowledge, #574 Mechthild, #579 Benson's Paradoxes, #581 Manning, #582 Benson's Lourdes, #583 Gibbons, #588 Rickaby's Moral Philosophy with #594 its Corrigenda, #584 Belloc's Europe and the Faith, #585 Campion, #586 Belloc's Catholic Church and History, #587 Jarrett, #595 Balmes and #596 Hopkins (Theology & Spirituality); the papal coverage plan's #569 phase 2 (its changes to 26 published documents approved as expected text) and #577 phase 2b (Papal documents) and #578 phase 3 (Church law); 5.6a part 2's #575 Ephrem and Aphrahat and #600 Jerome, 5.6a's #593 Augustine's Letters and 5.6c's #589 Cyril on S. John (Church Fathers); #566 (docs) and #598 (the OCR check page) change no collection. Merged one at a time and staged together as one release from master once all have merged. Each live step still needs Carter's approval when it runs; the stage goes ahead when its embedding cost is under $1, reported after.",
       "approved_by": "Carter",
-      "pr": 580
+      "pr": 0
     }
   ]
 }
