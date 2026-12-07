@@ -178,6 +178,28 @@ _NPNF104_BOOKS = {
         ("VII", "ix"))),
     "v.v": tuple((f"v.v.{d}", (f"v.v.{d}", f"Book {n}")) for n, d in (
         ("I", "iii"), ("II", "iv"), ("III", "v")))}
+# NPNF1-05's editors' divs inside its works: each title page, the extract from the
+# Retractations (whose text `ingest.editorial_keep` keeps), the editors' notes, prefaces,
+# advertisements, arguments and abstract, and the notes before On Marriage and
+# Concupiscence II (whose two quotations of Augustine are kept too).
+_NPNF105_SKIP = frozenset({
+    *(f"{d}.i" for d in ("x", "xi", "xii", "xiii", "xiv", "xv", "xvi", "xvii", "xviii", "xix",
+                         "xx", "xxi")), "xxi.iii.i",
+    *(f"{d}.ii" for d in ("x", "xi", "xii", "xiv", "xv", "xvi", "xvii", "xviii", "xix", "xx")),
+    "xii.iii", "xiii.ii", "xiv.iii", "xvi.iii", "xvii.iii",
+    "xi.iii", "xii.iv", "xiii.iii", "xiv.iv", "xx.iii", "xvi.vi.i"})
+# (Grace and Free Will's "Abstract" div holds its chapters: its own lines are the head.)
+# The books of NPNF1-05's works in several books, each a work (D6).
+_NPNF105_BOOKS = {
+    "x": (("x.iii", ("x.iii", "Book I")), ("x.iv", ("x.iv", "Book II")),
+          ("x.v", ("x.v", "Book III"))),
+    "xv": (("xv.iii", ("xv.iii", "Book I, On the Grace of Christ")),
+           ("xv.iv", ("xv.iv", "Book II, On Original Sin"))),
+    "xvi": (("xvi.v", ("xvi.v", "Book I")), ("xvi.vi.ii", ("xvi.vi", "Book II"))),
+    "xvii": tuple((f"xvii.{d}", (f"xvii.{d}", f"Book {n}"))
+                  for d, n in (("iv", "I"), ("v", "II"), ("vi", "III"), ("vii", "IV"))),
+    "xviii": tuple((f"xviii.{d}", (f"xviii.{d}", f"Book {n}"))
+                   for d, n in (("iii", "I"), ("iv", "II"), ("v", "III"), ("vi", "IV")))}
 NPNF_WORKS = {
     "npnf207.xml": (
         NpnfWork("ii", "Cyril of Jerusalem", "Catechetical Lectures", skip=_NPNF207_SKIP,
@@ -352,6 +374,26 @@ NPNF_WORKS = {
             ("v.iv", "On Baptism, Against the Donatists"),
             ("v.v", "Answer to the Letters of Petilian, the Donatist"),
             ("v.vi", "The Correction of the Donatists"))),
+    # NPNF1-05: Augustine's anti-Pelagian works. The Gift of Perseverance, which the volume
+    # prints as the second book of the Predestination of the Saints, is a document of its
+    # own, as Augustine wrote it.
+    "npnf105.xml": tuple(
+        NpnfWork(div, "Augustine", title, skip=_NPNF105_SKIP, style="augustine-treatise",
+                 groups=_NPNF105_BOOKS.get(div, ()))
+        for div, title in (
+            ("x", "On the Merits and Forgiveness of Sins, and on the Baptism of Infants"),
+            ("xi", "On the Spirit and the Letter"),
+            ("xii", "On Nature and Grace"),
+            ("xiii", "On Man\u2019s Perfection in Righteousness"),
+            ("xiv", "On the Proceedings of Pelagius"),
+            ("xv", "On the Grace of Christ, and on Original Sin"),
+            ("xvi", "On Marriage and Concupiscence"),
+            ("xvii", "On the Soul and Its Origin"),
+            ("xviii", "Against Two Letters of the Pelagians"),
+            ("xix", "On Grace and Free Will"),
+            ("xx", "On Rebuke and Grace"),
+            ("xxi.ii", "On the Predestination of the Saints"),
+            ("xxi.iii", "On the Gift of Perseverance"))),
     # NPNF2-04 beside On the Incarnation (`VOLUME_WORKS`): Athanasius's other works, and
     # the documents by others the volume prints with them (`ingest.npnf204`). The Four
     # Discourses are one document, each Discourse a work.
@@ -1706,7 +1748,50 @@ _TREATISE_NUMBER_PREFIX = re.compile(r"^\s*Chapter\.?\s*\d+\.?\s*—\s*")
 _TREATISE_BOOK = re.compile(r"^Book ([IVXLC]+)\.$")
 
 
+# NPNF1-05 prints its heads in classes that mean different things in different works (a
+# book's summary in one is a letter's salutation in another), so its head is every line
+# before the first paragraph of the text, by the classes the text is printed in, and the
+# salutations of Augustine's own named here.
+_NPNF105_BODY_CLASSES = frozenset({None, "c27", "c8", "c52", "c53", "c54"})
+_NPNF105_SALUTATIONS = frozenset({
+    "x.v-p4",            # "To his beloved son Marcellinus, Augustin sends greeting"
+    "xiii.iv-p1",        # "Augustin to his holy brethren … Eutropius and Paulus"
+    "xvi.iv-p5",         # to Count Valerius
+    "xix.iii.i-p3", "xix.iii.ii-p3"})    # to Valentinus
+_NPNF105_CHAPTER = re.compile(r"^Chapter ([0-9IVXLC]+)(?: \[[IVXLC]+\.?\])?\.?\s*(?:—\s*(.*))?$")
+
+
+def _npnf105_head(elem) -> _Head:
+    blocks = [b for b in direct_blocks(elem) if _text(b)]
+    head = []
+    for b in blocks:
+        if b.get("class") in _NPNF105_BODY_CLASSES or b.get("id") in _NPNF105_SALUTATIONS:
+            break
+        head.append(b)
+    number, title = None, ""
+    lines, cut = [], []
+    whole = len(head) == len(blocks)        # a book's div: its title lines and summary only
+    for b in head:
+        m = _NPNF105_CHAPTER.match(_text(b))
+        if m and b.get("class") == "c46":
+            number, title = f"Chapter {m.group(1)}", (m.group(2) or "").rstrip(" .")
+            lines.append(b)
+        elif whole or len(_text(b)) >= 80:
+            cut.append((b, "summary"))      # the editor's summary of a book or work
+        else:
+            lines.append(b)
+    if number is None:
+        number, title = None, _attr_title(elem)
+    # An editors' chapter title printed inside a div, where the next chapter begins without
+    # a div of its own (Proceedings of Pelagius, chapter 21).
+    lines += [b for b in blocks[len(head):] if b.get("class") == "c46"
+              and _NPNF105_CHAPTER.match(_text(b))]
+    return _Head(number, title, lines, cut=cut)
+
+
 def _augustine_treatise_head(filename, elem, parent_map=None) -> _Head:
+    if filename == "npnf105.xml":
+        return _npnf105_head(elem)
     blocks = [b for b in direct_blocks(elem) if _text(b)]
     narrative = elem.get("id", "").startswith("iv.vii.")
     lines, cut, number, title = [], [], None, ""
@@ -2304,7 +2389,7 @@ def _words_of(text: str) -> list[str]:
 # Volumes whose transcription dropped the space a footnote stood before ("require<note>…
 # </note>the aid", "redemption,”<note>…</note>and adoption"): NPNF1-10, in about 1,400
 # places.
-_SPACED_NOTES = frozenset({"npnf101.xml", "npnf104.xml", "npnf110.xml", "npnf111.xml", "npnf113.xml"})
+_SPACED_NOTES = frozenset({"npnf101.xml", "npnf104.xml", "npnf105.xml", "npnf110.xml", "npnf111.xml", "npnf113.xml"})
 # A space goes back between a word, a closing quotation mark or parenthesis, or clause
 # punctuation before the note and a word, an opening quotation mark or a parenthesis after
 # it; a note before a closing mark (")", "”", ";", a dash) stays against it, as printed.
@@ -2365,6 +2450,13 @@ def space_notes(filename, root) -> None:
 
 def _npnf_documents(filename, root, parent_map) -> list[Document]:
     space_notes(filename, root)
+    if filename == "npnf105.xml":
+        # The first word of a treatise, set in its own style, run into the next word
+        # ("<span>However</span>absorbing", On the Merits I.1).
+        for e in root.iter("span"):
+            if e.get("class") == "c16" and len((e.text or "").strip()) > 1 \
+                    and (e.text or "").strip().isalpha() and (e.tail or "")[:1].islower():
+                e.tail = " " + e.tail
     if filename == "npnf104.xml":
         _split_quotations(root, parent_map)
         # The space the transcription lost between a speaker's name, set in another style,
