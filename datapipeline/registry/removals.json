@@ -81621,6 +81621,25 @@
   "added_on": "2026-12-06"
  },
  {
+  "id": "rm-10654",
+  "scope": "class",
+  "collection": "medieval",
+  "document_id": "ea6b2ed9-78b2-5f74-aba2-109d3239ba5e",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Belloc's eight notes (Project Gutenberg prints them after the text, under \"FOOTNOTES\"): his authorities and asides; none a Scripture reference; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 8
+  },
+  "judgment": null,
+  "added_by": "5.6b",
+  "added_on": "2026-12-06"
+ },
+ {
   "id": "rm-10656",
   "scope": "class",
   "collection": "medieval",

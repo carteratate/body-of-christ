@@ -82,6 +82,7 @@ def test_the_documents_under_the_collection_key():
                             "The Book of Supreme Truth",
                             "The Autobiography of St. Ignatius",
                             "The Catholic Church and Conversion",
+                            "The Catholic Church and History",
                             "The Cell of Self-Knowledge",
                             "The Cloud of Unknowing",
                             "The Devotions of Saint Anselm",
@@ -2097,3 +2098,29 @@ def test_notes_are_read_from_their_begin():
     assert [t for t, _ in paras] == ["A[1]", "[Footnote 1: old.]", "B", "C[1]"]
     calls = G.match_notes([t for t, _ in paras], notes, style)
     assert list(calls) == [(3, 1)] and calls[(3, 1)][0] == "new."
+
+
+# --------------------------------------------------------------------------- Belloc's History
+
+
+def test_catholic_church_and_history_is_the_editors_preface_and_four_chapters():
+    doc = _built()["The Catholic Church and History"]
+    assert _labels(doc) == ["Editor’s Preface", "I", "II", "III", "IV"]
+    assert (doc.year, doc.translation) == (1926, None)
+    # Chapter IV's parts are level 2, their arguments level 3.
+    marks = [(p.content[m["at"]:m["end"]], m.get("level")) for p in doc.passages
+             for m in p.metadata.get("headings") or [] if m.get("level", 1) > 1]
+    assert marks == [("(I) THE MINOR OR MORAL ARGUMENT", 2),
+                     ("(a) That the Church has been historically wrong upon a number of "
+                      "facts: a Divine Authority would not go wrong in this fashion.", 3),
+                     ("(b) That the Church has maintained error after knowing it to be error: "
+                      "that it has lied.", 3),
+                     ("(c) That the Church is organised, therefore not of divine character.", 3),
+                     ("II. THE MAJOR OR INTELLECTUAL ARGUMENT", 2),
+                     ("(a) The Protestant argument from History.", 3),
+                     ("(b) The Sceptical or Pagan objection from History.", 3)]
+    text = _text(doc)
+    for gone in ("CALVERT", "Imprimatur", "⎧", "Transcriber", "Dr. Lightfoot",
+                 "The object of the author has been"):
+        assert gone not in text, gone
+    assert sum(p.metadata.get("editor_note_count", 0) for p in doc.passages) == 8

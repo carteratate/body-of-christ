@@ -2293,6 +2293,11 @@
    "body_chars": 385803,
    "covered_chars": 385803,
    "pct": 100.0
+  },
+  "medieval/../theologians/pg78085.txt": {
+   "body_chars": 114779,
+   "covered_chars": 114779,
+   "pct": 100.0
   }
  },
  "documents": {
@@ -5766,6 +5771,13 @@
    "source_file": "../theologians/pg8442.txt",
    "body_chars": 385803,
    "covered_chars": 385803,
+   "pct": 100.0
+  },
+  "ea6b2ed9-78b2-5f74-aba2-109d3239ba5e": {
+   "collection": "medieval",
+   "source_file": "../theologians/pg78085.txt",
+   "body_chars": 114779,
+   "covered_chars": 114779,
    "pct": 100.0
   }
  }

@@ -1165,6 +1165,16 @@ TEXT_APPARATUS = {
     # text and its notes, and Rickaby's translator's preface, before Campion's own preface
     # in English; and "THE END." after the conclusion.
     "pg13133.txt": ((None, "PREFACE."), ("THE END.", None)),
+    # Belloc's Catholic Church and History: the series page, the title page, the nihil
+    # obstat and imprimatur, the printing history, and the unsigned preface, a synopsis in
+    # the third person ("The object of the author has been …"), before his editor's
+    # preface.
+    "pg78085.txt": ((None, "EDITOR’S PREFACE"),
+                    # The title over Chapter I, and Chapter IV's diagram of the arguments.
+                    ("THE CATHOLIC CHURCH AND HISTORY", "I"),
+                    ("⎧…", "We begin by defining what we mean by the words “the Church,” or "
+                           "that body of pronouncement by the Church which we call “the "
+                           "Faith.”")),
     "pg21859.txt": ((None, "PREFATORY NOTICE."),
                     ("THE TURKS.", ("I.", "THE MOTHER COUNTRY OF THE TURKS.")),
                     ("CHRONOLOGICAL TABLES.", None)),
@@ -1191,7 +1201,8 @@ def text_apparatus(file: str, texts: list[str]) -> set[int]:
     ranges are found in order, each after the last: a start of None is where the last
     range ended (the book's first paragraph for the first), an end of None the book's
     last, and a start or an end given as several paragraphs the first place they stand
-    together; a start ending in "…" is the first paragraph that opens with its words. Paragraphs match with their whitespace folded, so the plans (which read `_text`) and
+    together; a start ending in "…" is the first paragraph that opens with its words.
+    Paragraphs match with their whitespace folded, so the plans (which read `_text`) and
     the checks' extractor (which reads the file's own spaces, a no-break space in "St.
     Francis") find the same ones."""
     texts = [" ".join(t.split()) for t in texts]
@@ -1282,8 +1293,8 @@ def _cut(paras, classify, file: str, loose: bool = True) -> list[_Unit]:
     """Cut the paragraphs into units. `classify(k, text, unit)` returns "drop" (no text:
     a repeated title, a Latin incipit), "heading" (a heading line, whatever it looks
     like), "title" (a unit's own title line, level 1 before its first text though not in
-    capitals), "subheading" (one at level 2 wherever it stands), "epigraph" (a text set
-    under a title, marked as one), "text" (text, whatever it
+    capitals), "subheading" (one at level 2 wherever it stands), "minor" (one at level 3),
+    "epigraph" (a text set under a title, marked as one), "text" (text, whatever it
     looks like), a `_Unit` the paragraph opens, or None (text, or a heading by its look).
     Without `loose`, only a line in capitals or italics is a heading by its look (the
     Newman works). A unit with no more text than its `keep` (only its headings, or a part's line of
@@ -1309,7 +1320,7 @@ def _cut(paras, classify, file: str, loose: bool = True) -> list[_Unit]:
                 unit = kind
             heading = True
         else:
-            heading = kind in ("heading", "title", "subheading") or kind != "text" and (
+            heading = kind in ("heading", "title", "subheading", "minor") or kind != "text" and (
                 _caps(text) or p.get("class") == "italic"
                 or loose and (headings.looks_like_heading(text) and len(text) <= _TITLE_LINE_MAX
                               or _TITLE_LINE.match(text) is not None))
@@ -1322,9 +1333,9 @@ def _cut(paras, classify, file: str, loose: bool = True) -> list[_Unit]:
             unit.heads.append((p, None, text))
             continue
         if heading:
-            opening = unit.body <= unit.keep and kind != "subheading" and (
+            opening = unit.body <= unit.keep and kind not in ("subheading", "minor") and (
                 _caps(text) or isinstance(kind, _Unit) or kind == "title")   # its own title
-            unit.heads.append((p, 1 if opening else 2, text))
+            unit.heads.append((p, 1 if opening else 3 if kind == "minor" else 2, text))
         else:
             unit.body += 1
     return units
@@ -2132,6 +2143,46 @@ def _campion_chapters(root):
         return "text"
 
     return _text_chapters(_cut(paras, classify, "pg13133.txt", loose=False))
+
+
+# The Catholic Church and History (Macmillan, 1926; the Calvert Series, which Belloc
+# edited): his editor's preface and the four chapters. Left out (`TEXT_APPARATUS`): the
+# series page, the title page, the nihil obstat and imprimatur, the printing history and
+# the unsigned preface, a synopsis in the third person; the title repeated over Chapter I;
+# Chapter IV's diagram of the arguments, drawn with braces, which repeats the outline
+# Chapter III gives in prose; and his notes, printed after the text (rule G). A chapter
+# is headed by its number alone ("I"), level 1; in Chapter IV the two parts ("(I) THE
+# MINOR OR MORAL ARGUMENT") are level 2 and their arguments ("(b) That the Church has
+# maintained error …") level 3.
+_HISTORY_CHAPTER = re.compile(r"^([IV]+)$")
+_HISTORY_PARTS = ("(I) THE MINOR OR MORAL ARGUMENT", "II. THE MAJOR OR INTELLECTUAL ARGUMENT")
+_HISTORY_ARGUMENTS = (
+    "(a) That the Church has been historically wrong upon a number of facts: a Divine "
+    "Authority would not go wrong in this fashion.",
+    "(b) That the Church has maintained error after knowing it to be error: that it has lied.",
+    "(c) That the Church is organised, therefore not of divine character.",
+    "(a) The Protestant argument from History.",
+    "(b) The Sceptical or Pagan objection from History.")
+
+
+def _history_chapters(root):
+    paras = list(root[0])
+    apparatus = text_apparatus("pg78085.txt", [_text(p) for p in paras])
+
+    def classify(k, text, unit):
+        if k in apparatus:
+            return "drop"
+        if text == "EDITOR’S PREFACE":
+            return _Unit(None, "Editor’s Preface")
+        if m := _HISTORY_CHAPTER.match(text):
+            return _Unit(None, m.group(1))
+        if text in _HISTORY_PARTS:
+            return "subheading"
+        if text in _HISTORY_ARGUMENTS:
+            return "minor"
+        return "text"
+
+    return _text_chapters(_cut(paras, classify, "pg78085.txt", loose=False))
 
 
 # The Idea of a University (no title page in the file): the preface; the nine discourses
@@ -4000,6 +4051,13 @@ WORKS: tuple[ThmlWork, ...] = (
              note_style=gutenberg_text.NoteStyle(
                  note=re.compile(r"^\[Footnote (\d+): (.*?)\]$", re.S), inline=True,
                  begin="TRANSLATOR'S PREFACE.")),
+    # Belloc, a Catholic from birth, wrote in English: no translation.
+    ThmlWork(file="pg78085.txt", url="https://www.gutenberg.org/cache/epub/78085/pg78085.txt",
+             title="The Catholic Church and History", author="Hilaire Belloc", year=1926,
+             translation=None, chapters=_history_chapters, genre="other",
+             title_classes=frozenset({_HEADING_CLASS}), ebook=78085,
+             note_style=gutenberg_text.NoteStyle(
+                 heading="FOOTNOTES", end=re.compile(r"^Transcriber’s Note$"))),
     ThmlWork(file="pg48927.txt", url="https://www.gutenberg.org/cache/epub/48927/pg48927.txt",
              title="The Dream of Gerontius", author="John Henry Newman", year=1865,
              translation=None, chapters=_gerontius_chapters, genre="poem",

@@ -609,6 +609,12 @@ Webb translated from Gerberon's edition as Migne reprints it (PL 158; his introd
 
 **Rule A.** Campion was martyred at Tyburn on 1 December 1581; he was beatified in 1886 and canonised in 1970 among the Forty Martyrs of England and Wales. No Church act concerns the book. Nothing applies.
 
+## Addendum (5.6b, 6 Dec 2026): Belloc's The Catholic Church and History (1926)
+
+**Rule H.** The book is Hilaire Belloc's own, a volume of the Calvert Series he edited (Macmillan, 1926); its editor's preface is "from the same pen".
+
+**Rule A.** Belloc was a Catholic from birth; the book carries a nihil obstat and an imprimatur (New York, 16 September 1926), and no Church act concerns it. Nothing applies.
+
 ## Files
 
 - `datapipeline/registry/rule_a_R1.json`: 216 entries, as described above, and 16 more for Cyprian's correspondents since 3.1 (232).
