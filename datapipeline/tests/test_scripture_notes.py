@@ -43,3 +43,18 @@ def test_scripture_references_are_kept(note, ref):
 ])
 def test_other_notes_are_not(note):
     assert scripture_reference(note) is None
+
+
+# Gibbons's Douay forms (5.6b), read on the edition path only: a dotted Roman book
+# number, the Douay names, and a further reference after ", and".
+@pytest.mark.parametrize("note, ref", [
+    ("II. Cor. iv. 17.", "II. Cor. iv. 17."),
+    ("IV. Kings v.", "IV. Kings v."),
+    ("II. Paralip. vii. 15.", "II. Paralip. vii. 15."),
+    ("Josue xvii. 1.", "Josue xvii. 1."),
+    ("I. Cor. x. 16, and xi. 23-29.", "I. Cor. x. 16, and xi. 23-29."),
+])
+def test_douay_forms_on_the_edition_path(note, ref):
+    assert scripture_reference(note, vulgate=True) == ref
+    assert scripture_reference(note) != ref
+
