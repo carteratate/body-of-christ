@@ -7,8 +7,15 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 import pytest
 from bs4 import BeautifulSoup
-from ingest.papal_documents import build_documents
+
+import build_cache
+from ingest import papal_documents
 from ingest.papal_common import tokens as _tokens
+
+
+def build_documents():
+    """The papal documents build from the real sources, through the build cache."""
+    return build_cache.cached(papal_documents.build_documents)
 
 _SRC = os.path.join(os.path.dirname(os.path.dirname(__file__)), "sources", "papal-documents")
 _vendored = os.path.exists(os.path.join(_SRC, "manifest.json"))
@@ -17,7 +24,7 @@ _vendored = os.path.exists(os.path.join(_SRC, "manifest.json"))
 @pytest.mark.skipif(not _vendored, reason="papal-documents not vendored")
 def test_all_documents_produce_passages():
     docs = build_documents()
-    assert len(docs) == 28     # 27 from the manifest (12 from the papal coverage plan, phase 1), and Inter Cunctas from its printing (5.9)
+    assert len(docs) == 64     # 63 from the manifest (12 from the papal coverage plan's phase 1, 36 from phase 2), and Inter Cunctas from its printing (5.9)
     for d in docs:
         assert d.passages, f"{d.title} produced no passages"
 

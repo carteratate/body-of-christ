@@ -246,8 +246,7 @@ def test_taken_anchors_name_a_never_live_unit(monkeypatch, tmp_path):
     assert doc.passages[1].unit_label == "§1"
 
 
-@pytest.fixture(scope="module")
-def built():
+def _every_manifest_entry() -> dict:
     # Every manifest entry, the documents 1.3d holds for permission included: the parser
     # still has to read them for their return.
     docs = []
@@ -256,6 +255,12 @@ def built():
             docs += [papal_common.build_document(e, module.COLLECTION, module._SRC)
                      for e in json.load(f)]
     return {d.metadata["source_key"].split("/", 1)[1]: d for d in docs}
+
+
+@pytest.fixture(scope="module")
+def built():
+    import build_cache
+    return build_cache.cached(_every_manifest_entry)
 
 
 def _chars(doc) -> int:
@@ -271,10 +276,13 @@ def test_list_bodies_are_kept(built):
 @vendored
 def test_no_passage_is_a_wall_of_citations(built):
     marker = re.compile(r"AAS|Ibid\.|op\. cit\.|Cf\.")
-    # The Syllabus cites its source after each short proposition.
+    # The Syllabus cites its source after each short proposition. A wall is several
+    # citations: one or two in a short passage are the text's own (Ad Sinarum Gentem's "(Cf.
+    # John 15. 6)").
     walls = [p.anchor for slug, d in built.items() if slug != "syllabus-of-errors"
              for p in d.passages
-             if len(marker.findall(p.content)) * 1000 / len(p.content) >= 4]
+             if len(marker.findall(p.content)) >= 3
+             and len(marker.findall(p.content)) * 1000 / len(p.content) >= 4]
     assert walls == []
 
 
@@ -330,10 +338,17 @@ def test_dating_after_the_prayers_joins_the_last_prayer(tmp_path):
 
 
 def test_long_opening_paragraph_may_begin_with_a_vocative(tmp_path):
-    doc = _build(f"<p>To Our Sons.</p><p>Beloved sons and venerable brothers, {LONG}</p><p>2. {LONG}</p>",
-                 tmp_path)
+    doc = _build(f"<p>To Our Beloved Sons and Brothers.</p><p>Beloved sons and venerable "
+                 f"brothers, {LONG}</p><p>2. {LONG}</p>", tmp_path)
     assert [p.unit_label for p in doc.passages] == [None, "§1", "§2"]
     assert doc.passages[1].content.startswith("Beloved sons")
+
+
+def test_a_short_address_opens_the_first_paragraph(tmp_path):
+    # Dilecti Amici's "Dear Friends,": too short to stand as a passage of its own.
+    doc = _build(f"<p>Dear Friends,</p><p>1. {LONG}</p><p>2. {LONG}</p>", tmp_path)
+    assert [p.unit_label for p in doc.passages] == ["§1", "§2"]
+    assert doc.passages[0].content.startswith("Dear Friends,\n\n")
 
 
 def test_preface_keeps_prose_ending_in_a_semicolon(tmp_path):
@@ -621,7 +636,13 @@ def test_the_vatican_documents_are_the_vendor_scripts():
     urls = {vendor_sources._slug(t): u for t, _, _, u in vendor_sources.ENCYCLICALS}
     assert all(urls[s].startswith("https://www.vatican.va/content/") for s in FROM_VATICAN)
     assert set(papal_common._NEW_TRANSLATION) <= set(FROM_VATICAN)
-    assert set(papal_common._LOST_SPACES) <= set(FROM_VATICAN)
+    # The lost-space table may list any page taken from vatican.va (the papal coverage
+    # plan's phase 2 pages lost theirs too), never another site's.
+    vatican = {vendor_sources._slug(t) for lst in (vendor_sources.ENCYCLICALS,
+                                                   vendor_sources.APOSTOLIC_EXHORTATIONS,
+                                                   vendor_sources.PAPAL_DOCUMENTS)
+               for t, _, _, u in lst if u.startswith("https://www.vatican.va/content/")}
+    assert set(papal_common._LOST_SPACES) <= vatican
 
 
 @vendored
@@ -702,3 +723,274 @@ def test_a_page_without_paren_callers_keeps_its_parenthesised_years(built):
 def test_a_caller_between_two_words_leaves_a_space(built):
     text = "\n".join(p.content for p in built["vicesimus-quintus-annus"].passages)
     assert "on the Liturgy and have" in text and "anticipated” the Dogmatic" in text
+
+
+@vendored
+def test_phase_2_pages_build_as_printed(built):
+    # The address that opens an unnumbered page is its preamble; the text keeps its count.
+    assert [p.anchor for p in built["quae-ad-nos"].passages] == ["quae-ad-nos/preamble",
+                                                                 "quae-ad-nos/2"]
+    # A number the page misprints, and one it lost.
+    labels = lambda slug: [p.unit_label for p in built[slug].passages if p.unit_label]
+    assert labels("sacra-propediem")[:3] == ["§1", "§2", "§3"]
+    assert "§10" in labels("ad-extremas")
+    # The address misprinted "T o" is the preamble.
+    assert built["maximam-gravissimamque"].passages[0].content.startswith("To the eminent")
+    # A Latin signature closes the text; the page's source note is not text.
+    last = built["allorche-fummo-chiamati"].passages[-1].content
+    assert last.endswith("\n\nBENEDICTUS PP. XV") and "AAS 7" not in last
+
+
+def test_a_title_with_an_accent_is_its_own_slug():
+    sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
+    import vendor_sources
+    assert vendor_sources._slug("Allorché fummo chiamati") == "allorche-fummo-chiamati"
+    # Only accents go; a dash still parts words.
+    assert vendor_sources._slug("Joint Catholic–Orthodox Declaration") \
+        == "joint-catholic-orthodox-declaration"
+    assert papal_common._disambiguate_title("Joint Catholic–Orthodox Declaration",
+                                            "joint-catholic-orthodox-declaration", 1965) \
+        == "Joint Catholic–Orthodox Declaration"
+    assert papal_common._disambiguate_title("Allorché fummo chiamati",
+                                            "allorche-fummo-chiamati", 1915) \
+        == "Allorché fummo chiamati"
+
+
+@vendored
+def test_a_capitals_masthead_gives_its_address_to_the_preamble(built):
+    assert built["iniquis-afflictisque"].passages[0].content.startswith(
+        "TO THE VENERABLE BRETHREN, THE PATRIARCHS, PRIMATES, ARCHBISHOPS")
+    assert built["dilectissima-nobis"].passages[0].content.startswith(
+        "TO THE EMINENT CARDINALS: FRANCISCO VIDAL Y BARRAQUER")
+    # A subject's "TO" is not an address (Miserentissimus Redemptor: "… TO THE SACRED HEART").
+    assert built["miserentissimus-redemptor"].passages[0].content.startswith(
+        "TO OUR VENERABLE BRETHREN")
+    # A modern masthead keeps its greeting as text.
+    assert not built["redemptor-hominis"].passages[0].content.startswith("TO ")
+
+
+@vendored
+def test_a_heading_before_the_unprinted_first_paragraph_opens_its_section(built):
+    assert built["grande-munus"].passages[1].chapter_label \
+        == "Cyril and Methodius, Missionaries to the Slavs"
+    assert built["custodi-di-quella-fede"].passages[1].chapter_label \
+        == "Deplorable Conditions in Italy"
+    # Alone it is a subtitle: Rerum Novarum keeps its paragraphs in chunks.
+    assert built["rerum-novarum"].passages[1].chapter_label == "Paragraphs 1–20"
+
+
+def test_an_unnumbered_letters_address_in_capitals_is_its_preamble(tmp_path):
+    # The letter on Duns Scotus: masthead, then "TO OUR VENERABLE BROTHER … ON THE OCCASION
+    # OF …", then unnumbered text. The address takes no count, so the text keeps its anchors.
+    doc = _build("<p>APOSTOLIC LETTER OF HIS HOLINESS BENEDICT XVI</p>"
+                 "<p>TO OUR VENERABLE BROTHER CARDINAL JOACHIM MEISNER AND TO ALL THOSE AT THE "
+                 "CONGRESS ON THE OCCASION OF THE SEVENTH CENTENARY</p>"
+                 f"<p>Rejoice, City of Cologne, {LONG}</p><p>{LONG}</p>", tmp_path)
+    assert doc.passages[0].anchor == "a-letter/preamble"
+    assert doc.passages[0].content.startswith("TO OUR VENERABLE BROTHER")
+    assert doc.passages[1].anchor == "a-letter/1"
+
+
+def test_a_capitals_line_naming_a_subject_is_the_masthead(tmp_path):
+    doc = _build("<p>ENCYCLICAL LETTER</p><p>TO OUR VENERABLE BRETHREN THE PATRIARCHS ON MOTION "
+                 f"PICTURES, RADIO AND TELEVISION</p><p>Rejoice, {LONG}</p><p>{LONG}</p>", tmp_path)
+    assert doc.passages[0].anchor == "a-letter/1"
+# --- Church law's legislation (papal coverage plan, phase 3): `tokens(..., articles=True)`
+
+def _law(body: str, slug="a-law", title="A Law"):
+    entry = {"slug": slug, "title": title, "author": "Pope Francis", "year": 2020,
+             "file": f"{slug}.html", "url": "https://example.org/law", "genre": "motu-proprio"}
+    toks = papal_common.tokens(_page(body), slug, articles=True)
+    return papal_common.document_from_tokens(entry, "church-law", toks)
+
+
+def test_a_law_is_read_article_by_article():
+    doc = _law(f"<p>{LONG}</p><p>Therefore I decree the following:</p>"
+               f"<p>General Norms</p><p>Art. 1. {LONG}</p><p>§ 2. {LONG}</p>"
+               f"<p>Art. 2 {LONG}</p><p>Art. 3. {LONG}</p>"
+               "<p>Given in Rome, at Saint Peter’s, on 1 May 2020, the eighth year.</p>"
+               "<p>FRANCIS</p>")
+    arts = [p for p in doc.passages if p.unit_label and p.unit_label.startswith("Art.")]
+    assert [p.unit_label for p in arts] == ["Art. 1", "Art. 2", "Art. 3"]
+    assert [p.anchor for p in arts] == ["a-law/art-1", "a-law/art-2", "a-law/art-3"]
+    assert arts[0].chapter_label == "General Norms"
+    assert "§ 2." in arts[0].content          # the paragraphs after an article are its own
+    assert doc.passages[-1].content.endswith("FRANCIS")
+
+
+def test_an_article_run_on_in_a_paragraph_is_its_own():
+    # Summorum Pontificum: "… we decree the following: <br><br> Art 1. The Roman Missal …"
+    doc = _law(f"<p>{LONG} we decree the following:<br><br>Art 1. {LONG}</p>"
+               f"<p>Art. 2. {LONG} Art. 3. {LONG}</p><p>Art. 4. {LONG}</p>")
+    assert [p.unit_label for p in doc.passages if p.unit_label] == \
+        ["Art. 1", "Art. 2", "Art. 3", "Art. 4"]
+
+
+def test_an_article_the_law_quotes_is_not_one_of_its_own():
+    # Maiorem Hac Dilectionem amends another law's articles: "Art. 1:" then the new text.
+    doc = _law(f"<p>Art. 1</p><p>{LONG}</p><p>Art. 2</p><p>The following is modified:</p>"
+               f"<p>Art. 1:</p><p>“{LONG}”</p><p>Art. 3</p><p>{LONG}</p>")
+    assert [p.unit_label for p in doc.passages if p.unit_label] == ["Art. 1", "Art. 2", "Art. 3"]
+    assert "Art. 1:" in doc.passages[1].content
+
+
+def test_an_article_printing_only_its_number_holds_its_title():
+    # Episcopalis Communio: "Art. 1", "Presidency and Format of the Synod Assemblies", "§1. …"
+    doc = _law(f"<p>Art. 1</p><p>Presidency and Format</p><p>§1. {LONG}</p>"
+               f"<p>Art. 2</p><p>Members</p><p>§1. {LONG}</p><p>Art. 3</p><p>Sessions</p>"
+               f"<p>§1. {LONG}</p>")
+    first = doc.passages[0]
+    assert first.unit_label == "Art. 1"
+    assert first.content.startswith("Art. 1\n\nPresidency and Format\n\n§1.")
+
+
+def test_articles_numbered_in_roman_numerals():
+    # Apostolica Sollicitudo, cited as "articles V and VIII".
+    doc = _law(f"<p>{LONG}</p><p>I</p><p>{LONG}</p><p>II</p><p>{LONG}</p><p>III</p><p>{LONG}</p>")
+    arts = [p for p in doc.passages if p.unit_label]
+    assert [(p.unit_label, p.anchor) for p in arts] == \
+        [("Art. I", "a-law/art-1"), ("Art. II", "a-law/art-2"), ("Art. III", "a-law/art-3")]
+
+
+def test_a_part_number_over_a_heading_is_no_article():
+    # Divinus Perfectionis Magister: "I", "INQUIRIES TO BE MADE BY BISHOPS", "1) …".
+    doc = _law(f"<p>{LONG}</p><p>I</p><p>INQUIRIES BY BISHOPS</p><p>1) {LONG}</p>"
+               f"<p>II</p><p>THE CONGREGATION</p><p>2) {LONG}</p><p>III</p><p>THE CARDINALS</p>"
+               f"<p>3) {LONG}</p>")
+    assert not any((p.unit_label or "").startswith("Art.") for p in doc.passages)
+
+
+def test_a_second_series_of_articles_is_named_for_its_heading():
+    # Veritatis Gaudium: the Congregation's Norms of Application number from 1 again.
+    doc = _law(f"<p>Art. 1. {LONG}</p><p>Art. 2. {LONG}</p><p>Art. 3. {LONG}</p>"
+               f"<p>NORMS OF APPLICATION</p><p>Art. 1. {LONG}</p><p>Art. 2. {LONG}</p>")
+    labels = [p.unit_label for p in doc.passages if p.unit_label]
+    assert labels[3:] == ["Norms of Application, Art. 1", "Norms of Application, Art. 2"]
+    assert doc.passages[3].anchor == "a-law/norms-of-application-art-1"
+    assert len({p.reference for p in doc.passages}) == len(doc.passages)
+
+
+def test_an_articles_title_over_its_canons_is_a_heading():
+    # Mitis Iudex Dominus Iesus: "Art. 1 – The Competent Forum and Tribunals", then canons.
+    doc = _law(f"<p>Art. 1 – The Competent Forum</p><p>Can. 1671 § 1. {LONG}</p>"
+               f"<p>Can. 1672. {LONG}</p><p>Art. 2 – The Right to Challenge</p>"
+               f"<p>Can. 1674 § 1. {LONG}</p>")
+    assert [(p.unit_label, p.chapter_label) for p in doc.passages] == [
+        ("Can. 1671", "Art. 1 – The Competent Forum"), ("Can. 1672", "Art. 1 – The Competent Forum"),
+        ("Can. 1674", "Art. 2 – The Right to Challenge")]
+
+
+def test_a_laws_notes_after_the_signature_are_not_text():
+    # Antiqua Ordinatione: "POPE BENEDICT XVI", then "1. PIUS X, Apostolic Constitution …".
+    doc = _law(f"<p>Art. 1. {LONG}</p><p>Art. 2. {LONG}</p><p>Art. 3. {LONG}</p>"
+               "<p>Given at Rome, at Saint Peter’s, on 21 June 2008, the fourth of Our "
+               "Pontificate.</p><p>POPE BENEDICT XVI</p>"
+               "<p>1. PIUS X, Apostolic Constitution Sapienti consilio, in AAS 1 (1909) 7.</p>")
+    assert doc.passages[-1].content.endswith("POPE BENEDICT XVI")
+    assert not any("Sapienti consilio" in p.content for p in doc.passages)
+
+
+def test_a_laws_printed_index_is_not_text():
+    # Praedicate Evangelium's INDEX, then its preamble, part I.
+    doc = _law(f"<p>INDEX</p><p>I. Preamble</p><p>II. Principles</p>"
+               f"<p>III. General Norms (art. 1-43)</p><p>I.</p><p>PREAMBLE</p><p>1. {LONG}</p>"
+               f"<p>2. {LONG}</p><p>II.</p><p>PRINCIPLES</p><p>1. {LONG}</p><p>2. {LONG}</p>"
+               f"<p>III.</p><p>General Norms</p><p>Art. 1</p><p>{LONG}</p><p>Art. 2</p>"
+               f"<p>{LONG}</p><p>Art. 3</p><p>{LONG}</p>")
+    assert not any("(art. 1-43)" in p.content for p in doc.passages)
+    assert [p.unit_label for p in doc.passages][:4] == ["I, §1", "I, §2", "II, §1", "II, §2"]
+    assert doc.passages[4].chapter_label.startswith("III. General Norms")
+
+
+def test_a_dated_closing_in_rome_and_the_popes_name_close_the_text(tmp_path):
+    # Totum Amoris Est: "Rome, Saint John Lateran, 28 December 2022", then "FRANCIS".
+    doc = _build(f"<p>APOSTOLIC LETTER</p><p>{LONG}</p><p>{LONG}</p>"
+                 "<p>Rome, Saint John Lateran, 28 December 2022</p><p>FRANCIS</p>", tmp_path)
+    assert doc.passages[-1].content.endswith("28 December 2022\n\nFRANCIS")
+
+
+def test_a_bulls_address_under_its_intitulation_is_its_preamble(tmp_path):
+    # Spes Non Confundit; and "My dear brothers in the Episcopate," (A Concilio
+    # Constantinopolitano I) is a greeting.
+    doc = _build("<p>BULL OF INDICTION</p><p>FRANCIS BISHOP OF ROME SERVANT OF THE SERVANTS "
+                 "OF GOD</p><p>TO ALL WHO READ THIS LETTER MAY HOPE FILL YOUR HEARTS</p>"
+                 f"<p>1. {LONG}</p><p>2. {LONG}</p>", tmp_path)
+    assert doc.passages[0].content.endswith("MAY HOPE FILL YOUR HEARTS")
+    doc = _build(f"<p>APOSTOLIC LETTER TO THE BISHOPS</p><p>My dear brothers in the "
+                 f"Episcopate,</p><p>1. {LONG}</p><p>2. {LONG}</p>", tmp_path)
+    assert doc.passages[0].content == "My dear brothers in the Episcopate,"
+
+
+def test_a_spaced_caller_is_dropped(tmp_path):
+    # Aeterna Dei Sapientia §5: "De Incarnatione Domini ( 6 ) against the Nestorians".
+    doc = _build(f"<p>1. {LONG} De Incarnatione Domini ( 6 ) against the Nestorians.</p>"
+                 f"<p>2. {LONG}</p>", tmp_path)
+    assert "Domini against the Nestorians" in doc.passages[0].content
+
+
+# Known limits of a law's closing rule, for laws added later (none of phase 3's 44 prints
+# these; Sol's review of 6 Dec 2026, S1-S6). Each is strict: a fix turns it into a failure
+# to remove the mark.
+_DATED_LINE = "<p>Given in Rome, at Saint Peter’s, on 1 May 2020, the eighth year.</p><p>FRANCIS</p>"
+
+
+def _closing(doc):
+    return next((p.content for p in doc.passages if p.anchor.endswith("/closing")), "")
+
+
+def _article(doc, label):
+    return "\n\n".join(p.content for p in doc.passages if p.unit_label == label)
+
+
+@pytest.mark.xfail(strict=True, reason="known limit S1: a title ending in a citation reads as text")
+def test_limit_a_title_ending_in_a_citation_keeps_its_article_text():
+    doc = _law(f"<p>Art. 1. {LONG}</p><p>Art. 2. {LONG}</p><p>Art. 3 — Applications (can. 45)</p>"
+               f"<p>{LONG}</p><p>I decree this.</p>{_DATED_LINE}")
+    assert LONG.strip() in _article(doc, "Art. 3")
+
+
+@pytest.mark.xfail(strict=True, reason="known limit S2: only the first plain list item after a colon")
+def test_limit_a_bulleted_list_after_a_colon_stays_in_its_article():
+    doc = _law(f"<p>Art. 1. {LONG}</p><p>Art. 2. {LONG}</p><p>Art. 3. The following apply:</p>"
+               f"<ul><li>the first rule;</li><li>the second rule.</li></ul><p>I decree this.</p>"
+               f"{_DATED_LINE}")
+    assert "the second rule." in _article(doc, "Art. 3")
+
+
+@pytest.mark.xfail(strict=True, reason="known limit S3: 'Can. 838:' after a last article")
+def test_limit_an_amended_canon_after_a_last_article_continues_it():
+    doc = _law(f"<p>Art. 1. {LONG}</p><p>Art. 2. {LONG}</p><p>Art. 3. Canon 838 is amended.</p>"
+               f"<p>Can. 838: The ordering of the sacred liturgy.</p><p>I decree this.</p>"
+               f"{_DATED_LINE}")
+    assert "Can. 838:" in _article(doc, "Art. 3")
+
+
+@pytest.mark.xfail(strict=True, reason="known limit S3: 'Article N of this letter' as a clause")
+def test_limit_a_clause_naming_an_article_closes_the_law():
+    doc = _law(f"<p>Art. 1. {LONG}</p><p>Art. 2. {LONG}</p><p>Art. 3. {LONG}</p>"
+               f"<p>Article 3 of this letter takes effect immediately.</p>{_DATED_LINE}")
+    assert _closing(doc).startswith("Article 3 of this letter")
+
+
+@pytest.mark.xfail(strict=True, reason="known limit S4: several double breaks in one paragraph")
+def test_limit_several_double_breaks_in_one_paragraph_each_divide_it():
+    doc = _law(f"<p>Art. 1. {LONG}</p><p>Art. 2. {LONG}</p><p>Art. 3. The rule.<br/><br/>"
+               f"§ 2. More of it.<br/><br/>We promulgate this.</p>{_DATED_LINE}")
+    assert _closing(doc).startswith("We promulgate this.")
+
+
+@pytest.mark.xfail(strict=True, reason="known limit S5: a list after a colon runs into a Conclusion")
+def test_limit_a_printed_conclusion_ends_an_articles_list():
+    doc = _law(f"<p>Art. 1. {LONG}</p><p>Art. 2. {LONG}</p><p>Art. 3. The following apply:</p>"
+               f"<p>a) the rule;</p><p>Conclusion</p><p>{LONG}</p>{_DATED_LINE}")
+    assert "Conclusion" not in _article(doc, "Art. 3")
+    assert LONG.strip() not in _closing(doc)
+
+
+@pytest.mark.xfail(strict=True, reason="known limit S6: a second instrument's prose as a closing")
+def test_limit_a_second_instruments_prose_is_not_a_closing():
+    doc = _law(f"<p>Art. 1. {LONG}</p><p>Art. 2. {LONG}</p><p>Art. 3. {LONG}</p>"
+               f"<p>I decree this.</p>{_DATED_LINE}<p>A second letter, set out after the first, "
+               f"in prose of its own. {LONG}</p><p>Its second paragraph. {LONG}</p>"
+               f"<p>Given in Rome, on 2 May 2020, the eighth year.</p>")
+    assert not any(p.anchor.endswith("/closing-2") for p in doc.passages)
