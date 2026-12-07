@@ -48936,6 +48936,48 @@
   "card_translator": ""
  },
  {
+  "work_id": "medieval/theologians-pg50436-txt",
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "collection": "medieval",
+  "source_key": "theologians/pg50436.txt",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "author": "Jaime Balmes",
+  "frozen_on": "2026-12-06",
+  "status": "active",
+  "supersedes": [],
+  "rule_a": {
+   "applies": false,
+   "communion_start": null,
+   "communion_end": null,
+   "work_date": null,
+   "chronology_source": null,
+   "church_acts": [],
+   "decision": null,
+   "decision_basis": null
+  },
+  "attribution": {
+   "credited_as": null,
+   "certainty": null,
+   "clavis": null,
+   "basis": null,
+   "editorial_judgments": []
+  },
+  "works": [],
+  "genre": "treatise",
+  "form": null,
+  "issuer": null,
+  "issuer_label": null,
+  "year": 1844,
+  "date_display": null,
+  "translation": "Hanford and Kershaw (1849), revised (Baltimore, 1851)",
+  "source_credit": "Sourced via Project Gutenberg",
+  "attribution_note": null,
+  "notes": "Written in Spanish (1842–1844) and published in French at the same time; this English translation was made from the French.",
+  "superseded_by": null,
+  "superseded_note": null,
+  "card_translator": "Translated by Hanford and Kershaw (1849), revised (Baltimore, 1851)"
+ },
+ {
   "work_id": "medieval/theologians-pg52057-txt",
   "document_id": "17a1609e-209e-5663-9504-a61e7ff6cf0f",
   "collection": "medieval",

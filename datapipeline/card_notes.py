@@ -230,6 +230,12 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
     "other accounts.": (
         overview("Its Conversations are attributed to Joseph de Beaufort; the close of the "
                  "Fourth draws on other accounts."),),
+    # Balmes prepared the French edition himself (his appendix was written for it), so
+    # an English made from it is no caution on the passages.
+    "Written in Spanish (1842–1844) and published in French at the same time; this English "
+    "translation was made from the French.": (
+        overview("Written in Spanish (1842–1844) and published in French at the same time; "
+                 "this English translation was made from the French."),),
     # The dates of 5.6b's Newman texts (`ingest.theologians.APOLOGIA_NOTE`,
     # `DEVELOPMENT_NOTE` and `IDEA_NOTE`).
     "First published in 1864; this is the revised text of 1865.": (

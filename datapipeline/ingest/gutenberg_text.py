@@ -161,7 +161,9 @@ class NoteStyle:
     the rest of the book left out) or, with `repeated`, after each chapter, each block
     ended by a heading in capitals. With `inline`, any paragraph `note` matches is one.
     With `embedded`, each match inside a paragraph is one, taken out and numbered.
-    With `begin`, notes are read, and their callers matched, only from that paragraph on."""
+    With `begin`, notes are read, and their callers matched, only from that paragraph on.
+    `marks` finds a transcriber's mark the book does not print, which leaves each of the
+    book's paragraphs (Balmes's "[n]" pointing to his notes, which are chapters)."""
     caller: re.Pattern = CALLER
     note: re.Pattern = NOTE
     heading: str | None = None
@@ -180,6 +182,7 @@ class NoteStyle:
     # for the plan's apparatus to drop (5.6b's Campion: the editor's introduction and the
     # Latin text, with their own note blocks, before the English translation).
     begin: str | None = None
+    marks: re.Pattern | None = None
 
 
 def _caps_line(text: str) -> bool:
@@ -237,7 +240,7 @@ def split_notes(paras: list[tuple[str, bool]], style: NoteStyle | str | None
             if not style.repeated:
                 break                     # the rest (an index) is left out
             continue
-        body.append(paras[k])
+        body.append((style.marks.sub("", text), paras[k][1]) if style.marks else paras[k])
         k += 1
     return body, notes
 

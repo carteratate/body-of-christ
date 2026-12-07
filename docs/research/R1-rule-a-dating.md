@@ -621,6 +621,12 @@ Webb translated from Gerberon's edition as Migne reprints it (PL 158; his introd
 
 **Rule A.** Jarrett (1881–1934), an English Dominican, was a Catholic all his life; the book carries the Order's nihil obstats and an imprimatur (New York, 21 March 1918), and no Church act concerns it. Nothing applies.
 
+## Addendum (5.6b, 6 Dec 2026): Balmes's Protestantism and Catholicity Compared (1842–1844; the Baltimore edition, 1851)
+
+**Rule H.** The book is Jaime Balmes's own, written in Spanish (*El protestantismo comparado con el catolicismo*, 1842–1844) and published in French at the same time; the English is Hanford and Kershaw's translation from the French (1849), revised for John Murphy's Baltimore edition (1851).
+
+**Rule A.** Balmes (1810–1848), a Spanish priest, was a Catholic all his life. He submitted the book to ecclesiastical authority before publishing it, as its closing declaration says, and no Church act concerns it. Nothing applies.
+
 ## Files
 
 - `datapipeline/registry/rule_a_R1.json`: 216 entries, as described above, and 16 more for Cyprian's correspondents since 3.1 (232).

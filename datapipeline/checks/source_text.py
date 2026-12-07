@@ -423,8 +423,10 @@ def gutenberg_units(path: str, source_file: str) -> list[SourceUnit]:
     paragraph in capitals throughout is "heading"; the edition's front matter and
     contents (`ingest.theologians.TEXT_APPARATUS`), the Corrigenda entries the build
     applies (`applied_corrigenda`), and the editor's words cut from a paragraph
-    (`TEXT_FIXES` read as ""), are "apparatus"; a paragraph mostly in another language
-    is "withheld". A paragraph is read with the build's other corrections
+    (`TEXT_FIXES` read as ""), are "apparatus"; a paragraph the adapter lists by number
+    (`NOT_BODY_PARAGRAPHS`) is what it lists; a paragraph mostly in another language is
+    "withheld", unless the adapter keeps it for the English it opens with
+    (`KEPT_FOREIGN_PARAGRAPHS`). A paragraph is read with the build's other corrections
     (`ingest.theologians.TEXT_FIXES`). unit_id is the paragraph's number (`p<k>`)."""
     from ingest import gutenberg_text
     name = source_file.removeprefix(f"../{theologians.SOURCE_DIR}/")
@@ -449,6 +451,8 @@ def gutenberg_units(path: str, source_file: str) -> list[SourceUnit]:
         for printed, read in theologians.TEXT_FIXES.get((name, f"p{k + 1}"), ()):
             if read:
                 texts[k] = texts[k].replace(printed, read)
+    _, _, paragraph_regions = theologians.not_body(source_file)
+    kept = theologians.KEPT_FOREIGN_PARAGRAPHS.get(name, frozenset())
     # A note printed under its caller's paragraph (`theologians.NOTES_IN_PLACE`).
     in_place = (theologians.in_place_notes(texts, apparatus)
                 if name in theologians.NOTES_IN_PLACE else {})
@@ -467,9 +471,11 @@ def gutenberg_units(path: str, source_file: str) -> list[SourceUnit]:
     for k, text in enumerate(texts):
         letters = [c for c in text if c.isalpha()]
         region = ("apparatus" if k in apparatus
+                  else paragraph_regions[f"p{k + 1}"] if f"p{k + 1}" in paragraph_regions
                   else "note" if k in in_place
                   else "heading" if letters and all(c.isupper() for c in letters)
-                  else "withheld" if mostly_foreign(text) else "body")
+                  else "withheld" if mostly_foreign(text) and f"p{k + 1}" not in kept
+                  else "body")
         units.append(SourceUnit(source_file, f"p{k + 1}", text, region))
     units += [SourceUnit(source_file, None, text, "note") for _, text, _ in notes]
     return [u for u in units if u.text.strip()]
