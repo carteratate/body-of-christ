@@ -134,6 +134,13 @@ class ThmlWork:
     note_style: gutenberg_text.NoteStyle | None = None
     verse: bool | str = False  # a poem: its indented blocks are verse, or every block
                                # after the heading named (`gutenberg_text.paragraphs`)
+    # (file, paragraph): a file under sources/theologians/ of text the transcription lacks,
+    # put in before that paragraph (`gutenberg_text.supplemented`).
+    supplement: tuple[str, str] | None = None
+
+    def supplement_path(self) -> tuple[str, str] | None:
+        return (None if self.supplement is None
+                else (os.path.join(_SRC, self.supplement[0]), self.supplement[1]))
 
     @property
     def source_key(self) -> str:
@@ -2127,8 +2134,9 @@ def _balmes_chapters(root):
 
 # Poems of Gerard Manley Hopkins, now first published, edited with notes by Robert Bridges
 # (Humphrey Milford, 1918; Project Gutenberg eBook 22403): Hopkins's preface on his prosody,
-# the Poems of 1876-1889 (Nos. 4 to 51) and the Unfinished Poems and Fragments (53 to 72;
-# the edition's 73 and 74, two drafts from his papers, are not in the transcription),
+# the Poems of 1876-1889 (Nos. 4 to 51) and the Unfinished Poems and Fragments (53 to 74;
+# 73 and 74, two drafts from his papers, which the transcription lacks, are added from the
+# 1918 edition's scan, `ThmlWork.supplement`),
 # each poem a chapter labelled by Bridges's number and its title, or its first line
 # ("41. No worst, there is none"). A section's heading leads its first poem; a poem's
 # number and title lead it, level 1, and its subtitle, a part ("PART THE FIRST") or an
@@ -3188,6 +3196,9 @@ WORKS: tuple[ThmlWork, ...] = (
              year=1889, translation=None, chapters=_hopkins_chapters, genre="poem",
              title_classes=frozenset({_HEADING_CLASS}), ebook=22403, notes=HOPKINS_NOTE,
              verse="(7) EARLY POEMS",
+             # Nos. 73 and 74, which the transcription lacks, from the 1918 scan (Carter,
+             # 6 Dec 2026), before Bridges's notes.
+             supplement=("hopkins-1918/nos-73-74.txt", "EDITOR'S NOTES"),
              note_style=gutenberg_text.NoteStyle(
                  marks=re.compile(r"\([1-7]\) ?+(?![Ii]t )|\* \(\*[^)]*\)"))),
     ThmlWork(file="pg50436.txt", url="https://www.gutenberg.org/cache/epub/50436/pg50436.txt",
@@ -3271,7 +3282,8 @@ _WORK_TITLES = {("suso-wisdom.xml", "ii.iv"): "Preface",
 
 def build_work(work: ThmlWork) -> Document:
     path = os.path.join(_SRC, work.file)
-    root = (gutenberg_text.read_root(path, work.note_style, work.verse) if work.ebook
+    root = (gutenberg_text.read_root(path, work.note_style, work.verse, work.supplement_path())
+            if work.ebook
             else _read_root(path))
     chapters = work.chapters(root)
     _verse_blocks([div for _, div, _ in chapters], work)

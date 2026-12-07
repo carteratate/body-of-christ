@@ -1787,8 +1787,13 @@ def test_hopkins_is_his_preface_and_the_poems_from_1876():
                   "Poems 1876–1889 · 50. Thou art indeed just, Lord, if I contend",
                   "Unfinished Poems and Fragments · 58. St. Winefred's Well"):
         assert label in labels, label
-    assert labels[-1] == "Unfinished Poems and Fragments · 72. Epithalamion"
-    assert len(labels) == 68                   # the preface, 4 to 51, and 53 to 72 but 67
+    assert labels[-3:] == ["Unfinished Poems and Fragments · 72. Epithalamion",
+                           "Unfinished Poems and Fragments · 73. Thee, God, I come from, to thee go",
+                           "Unfinished Poems and Fragments · 74. To him who ever thought with love of me"]
+    assert len(labels) == 70                   # the preface, 4 to 51, and 53 to 74 but 67
+    # Nos. 73 and 74 from the 1918 scan (`supplement`): verse, the edition's last lines.
+    assert "Towards my brother, every other\nMan my mate and counterpart." in _text(doc)
+    assert "Repent he sinned and all his sins be freed." in _text(doc)
     assert (doc.year, doc.translation) == (1889, None)
     text = _text(doc)
     # Rule A: the Early Poems and Summa, before his reception; Bridges's matter.

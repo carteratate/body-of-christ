@@ -11790,7 +11790,22 @@
   "credit_line": "Sourced via Project Gutenberg",
   "checked_by": null,
   "checked_on": null,
-  "planned_for": null
+  "planned_for": null,
+  "also_from": [
+   {
+    "texts": "Nos. 73 and 74 (pages 91 and 92), which Project Gutenberg's transcription lacks",
+    "edition": "The same edition, Poems of Gerard Manley Hopkins, edited by Robert Bridges, Humphrey Milford, London, 1918: its scan on Wikimedia Commons (File:Poems of Gerard Manley Hopkins, 1918.djvu, pages 110 and 111), through Wikisource's proofread transcription, checked against the page images",
+    "translator": null,
+    "first_published": 1918,
+    "source_path": "theologians/hopkins-1918",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Poems_of_Gerard_Manley_Hopkins,_1918.djvu",
+    "status": "pd-us-pre-1931",
+    "renewal_search": null,
+    "credit_line": "Sourced via Wikisource",
+    "checked_by": null,
+    "checked_on": null
+   }
+  ]
  },
  {
   "work": "The Idea of a University",

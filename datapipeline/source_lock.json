@@ -7725,6 +7725,16 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/hopkins-1918/nos-73-74.txt",
+  "sha256": "377578936da17a20bac8d2c450e4556994a126493b411ef129652b0dfa80dbe5",
+  "bytes": 1671,
+  "url": "https://commons.wikimedia.org/wiki/File:Poems_of_Gerard_Manley_Hopkins,_1918.djvu",
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-06",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/ignatius-autobiography.xml",
   "sha256": "83a245891690b11af949368a219f3e5c910430be336d02626ddb671dabb0f093",
   "bytes": 173374,

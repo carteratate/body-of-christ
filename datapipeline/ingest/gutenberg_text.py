@@ -198,13 +198,29 @@ def match_notes(texts: list[str], notes: list[tuple[str, str, int]], style: Note
     return out
 
 
-def read_root(path: str, style: NoteStyle | str | None, verse: bool | str = False
-              ) -> Element:
+def supplemented(paras: list[tuple[str, bool]], supplement: tuple[str, str] | None
+                 ) -> list[tuple[str, bool]]:
+    """`paras` with a supplement's paragraphs put in before the paragraph `before`, for
+    `supplement` = (path, before): text the transcription lacks, transcribed from a scan of
+    the same edition (5.6b's Hopkins Nos. 73 and 74). The supplement's first paragraph says
+    where it is from and is not read; its verse is indented (`paragraphs`' `verse`)."""
+    if supplement is None:
+        return paras
+    path, before = supplement
+    with open(path, encoding="utf-8") as f:
+        added = paragraphs(f.read(), verse=True)[1:]
+    k = [text for text, _ in paras].index(before)
+    return paras[:k] + added + paras[k:]
+
+
+def read_root(path: str, style: NoteStyle | str | None, verse: bool | str = False,
+              supplement: tuple[str, str] | None = None) -> Element:
     with open(path, encoding="utf-8", newline="") as f:
         raw = f.read().replace("\r\n", "\n")
     if isinstance(style, str):
         style = NoteStyle(heading=style)
-    paras, notes = split_notes(paragraphs(book_text(raw), verse), style)
+    paras, notes = split_notes(supplemented(paragraphs(book_text(raw), verse), supplement),
+                               style)
     called = match_notes([text for text, _ in paras], notes, style) if style else {}
     root = Element("ThML")
     div = Element("div1", {"id": "text"})
