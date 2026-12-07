@@ -135,7 +135,8 @@ def test_officiorum_ac_munerum_is_history_from_its_printing(built):
 @needs_sources
 def test_ecclesiae_sanctae_cites_each_set_of_norms_by_its_number(built):
     """Its three sets of norms each number from 1: cited "I, §1" to "III, §24", each norm
-    under its heading, each set's introduction one preface (papal coverage plan, phase 3)."""
+    under its heading, each set's introduction one preface (papal coverage plan, phase 3).
+    It is history: its norms held by way of experiment until the 1983 Code."""
     from checks import sequence, source_text
 
     doc = built["ecclesiae-sanctae"]

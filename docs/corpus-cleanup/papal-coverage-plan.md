@@ -764,8 +764,12 @@ row a papal document's:
 
 **Built: *Ecclesiae Sanctae*, its own PR (6 December 2026; build only, not published)** on
 `feat/papal-law-es`, stacked on phase 4's second PR. Paul VI's motu proprio of 1966 implementing
-four of the council's decrees: 1 document and 115 passages in Church law, searchable, registered
-as item `papal-coverage-3b` with a rights row on the LEV vatican.va basis, as the other laws have.
+four of the council's decrees: 1 document and 115 passages in Church law, registered as item
+`papal-coverage-3b` with a rights row on the LEV vatican.va basis, as the other laws have.
+
+- **History (rule F):** the letter gives its norms "by way of experiment, that is until the new
+  Code of Canon Law is promulgated", so since 1983 they are history. Every passage is unsearchable,
+  with a note and no successor, as *Ecclesia Dei*'s is (`papal_law.HISTORY`).
 
 - **Its structure:** the letter, then three sets of norms. Set I covers *Christus Dominus* and
   *Presbyterorum Ordinis* (1–43), set II *Perfectae Caritatis* (1–44, in two Parts), and set III
