@@ -163,7 +163,7 @@ COUNTS = {
         'xviii.iv.x/from-p2b', 'xviii.iv.x/from-p2d', 'xviii.v.ii', 'xviii.v.iv',
         'xviii.v.xiv', 'xviii.v.xvii/from-p2b', 'xviii.vi.ii/from-p2b',
         'xviii.vi.ii/from-p2d', 'xviii.vi.ii/from-p2f', 'xviii.vi.ii/from-p5',
-        'xviii.vi.ii/from-p8', 'xviii.vi.xx/from-p2b',)},
+        'xviii.vi.xx/from-p2b',)},
     **{('On Man’s Perfection in Righteousness', a): 1 for a in (
         'xiii.v', 'xiii.vii', 'xiii.viii', 'xiii.ix', 'xiii.x', 'xiii.xi', 'xiii.xii',
         'xiii.xiii', 'xiii.xiv', 'xiii.xv', 'xiii.xvi', 'xiii.xvii', 'xiii.xviii',
@@ -181,13 +181,14 @@ COUNTS = {
         'xii.lxi/from-p2b', 'xii.lxiii/from-p2b', 'xii.lxiv/from-p2b',
         'xii.lxvii/from-p2b', 'xii.lxviii/from-p2b', 'xii.lxx/from-p2b',)},
     **{('On the Soul and Its Origin', a): 1 for a in (
-        'xvii.iv.vi/from-p2b', 'xvii.iv.viii/from-p2b', 'xvii.iv.ix/from-p2b',
-        'xvii.iv.xiii/from-p2b', 'xvii.iv.xxvi/from-p2b', 'xvii.iv.xxviii',
-        'xvii.v.viii/from-p2b', 'xvii.v.viii/from-p2d', 'xvii.v.xi/from-p2b',
-        'xvii.v.xiii/from-p2b', 'xvii.v.xiv/from-p2b', 'xvii.v.xv/from-p2b',
-        'xvii.v.xvi/from-p2b', 'xvii.vi.iv', 'xvii.vi.iv/from-p2c', 'xvii.vi.vii/from-p2b',
-        'xvii.vii.ii/from-p2b', 'xvii.vii.xx/from-p2b', 'xvii.vii.xx/from-p2d',
-        'xvii.vii.xxi', 'xvii.vii.xxvii/from-p2b', 'xvii.vii.xxxvii/from-p2b',)},
+        'xvii.iv.vi/from-p2b', 'xvii.iv.vii/from-p2b', 'xvii.iv.viii/from-p2b',
+        'xvii.iv.ix/from-p2b', 'xvii.iv.xiii/from-p2b', 'xvii.iv.xxvi/from-p2b',
+        'xvii.iv.xxviii', 'xvii.v.viii/from-p2b', 'xvii.v.viii/from-p2d',
+        'xvii.v.xi/from-p2b', 'xvii.v.xiii/from-p2b', 'xvii.v.xiv/from-p2b',
+        'xvii.v.xv/from-p2b', 'xvii.v.xvi/from-p2b', 'xvii.vi.iv', 'xvii.vi.iv/from-p2c',
+        'xvii.vi.vii/from-p2b', 'xvii.vii.ii/from-p2b', 'xvii.vii.xx/from-p2b',
+        'xvii.vii.xx/from-p2d', 'xvii.vii.xxi', 'xvii.vii.xxvii/from-p2b',
+        'xvii.vii.xxxvii/from-p2b',)},
     **{('On the Merits and Forgiveness of Sins, and on the Baptism of Infants', a): 1 for a in (
         'x.v.ii', 'x.v.v/from-p2b',)},
     **{('On Marriage and Concupiscence', a): 1 for a in (

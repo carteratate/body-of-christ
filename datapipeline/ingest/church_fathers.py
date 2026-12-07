@@ -2029,6 +2029,7 @@ _NPNF105_QUOTATIONS = (
     ('xvi.vi.lvi-p2', '“You assert that they, indeed, who have', 'Creator of the men who actually exist.”', *_JULIAN),
     ('xvi.vi.lviii-p2', '“If, before sin, God created a source', 'and that without Him nothing was made.”', *_JULIAN),
     ('xvii.iv.vi-p2', '“Through the flesh the soul fitly recovers', 'which it had deserved to be polluted.”', *_VICTOR),
+    ('xvii.iv.vii-p2', '“Why, they ask, did God', 'which could not have been sinful?”', *_VICTOR),
     ('xvii.iv.viii-p2', '“If the soul deserved to be sinful', 'even as it was unable to be.”', *_VICTOR),
     ('xvii.iv.ix-p2', '“There are other opprobrious expressions underlying the', 'again and again dashed amongst enormous rocks.”', *_VICTOR),
     ('xvii.iv.xiii-p2', '“The souls which baptism does not cleanse,', 'and with the hope of eternal happiness.”', *_VICTOR),
@@ -2072,6 +2073,7 @@ _NPNF105_QUOTATIONS = (
     ('xviii.vi.ii-p2', '“that they say that baptism is necessary', 'as far as pertains to His infancy;”', *_BISHOPS),
     ('xviii.vi.ii-p2', '“that nothing of evil passed from Adam', 'of merits which arises from human liberty.”', *_BISHOPS),
     ('xviii.vi.ii-p5', '“that the old law was, according to', 'the saints, life eternal could be conferred.”', *_BISHOPS),
+    ('xviii.vi.ii-p6', '“that free will has not perished,', 'no acceptance of persons with God.”', *_BISHOPS),
     ('xviii.vi.ii-p8', '“that baptism perfectly renews men, inasmuch as', 'he has done, whether good or evil.’”', *_BISHOPS),
     ('xviii.vi.xx-p2', '“throughout nearly the whole of the West', 'subscription is extorted to confirm this dogma,”', *_BISHOPS),
 )
