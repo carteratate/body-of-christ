@@ -828,7 +828,7 @@ passages in Church law, registered as item `papal-coverage-4b`.
   (`papal_law.HISTORY`).
 - **The text:** one OCR work, `ocr/works/benziger-1903-officiorum-ac-munerum.json`. Correction
   cost $0.12, and an Opus proofread made 39 fixes, 19 of them joining headings the clean-up had
-  split. Carter's sampled check covers 5 passages.
+  split. Carter's sampled check: 5 passages, all matching (7 December 2026); the gate passes.
 - **How Church law builds from a scan:** `papal_law.printed` lists the laws read from a printing,
   each with its units in `ingest/papal_printings.json` under `papal-law/<slug>`. Since no
   manifest lists them, its title, author, year and genre are there too. `papal_law.build_document`
