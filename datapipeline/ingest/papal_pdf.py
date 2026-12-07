@@ -68,6 +68,13 @@ class Layout:
     # compound's own; a mark is a break, and the word is joined, except in these
     # compounds, each two words the dictionary knows that do not make one.
     compounds: tuple[str, ...] = ()
+    # What the text layer loses of words set in small capitals (letters dropped, a capital
+    # read as a small one), as (the text layer's words, the printed words), each read from
+    # the page image; each must occur once.
+    restored: tuple[tuple[str, str], ...] = ()
+    # A line opening with this opens a paragraph wherever it falls (a law's "Art. 2 § 1."
+    # and "§ 2." after a full line).
+    opens: str | None = None
 
 
 # Amoris Laetitia (2016), vatican.va's PDF of the Vatican Press booklet, 264 pages.
@@ -76,7 +83,25 @@ AMORIS_LAETITIA = Layout(body=13.0, chapter=9.0, heading=8.8, subheading=12.8,
                          first_page=3, broken_words=(("deep-est", "deepest"),),
                          compounds=("self-giving", "God-given", "age-old", "self-absorption",
                                     "self-control", "never-ending"))
-LAYOUTS = {"amoris-laetitia": AMORIS_LAETITIA}
+# Vultum Dei Quaerere (2016), vatican.va's PDF of the Vatican Press booklet, 40 pages. Its
+# section headings are set in small capitals the text layer loses letters of, and so is
+# the opening of No. 1.
+VULTUM_DEI_QUAERERE = Layout(
+    body=13.3, chapter=14.0, heading=9.8, subheading=9.8,
+    notes=frozenset({10.5, 7.3}), callers_below=8.0, index="VATICAN PRESS", first_page=3,
+    opens=r"(?:Art\.\s*\d+|§\s?\d+\.)",
+    restored=(
+        ("Seeking the face of god", "Seeking the face of God"),
+        ("teem, rai e and thank gi ing for con ecrated life and cloi tered contem lati e life",
+         "Esteem, praise and thanksgiving for consecrated life and cloistered contemplative "
+         "life"),
+        ("he hurch’ accom animent and guidance", "The Church’s accompaniment and guidance"),
+        ("ential element of the contem lati e life", "Essential elements of the contemplative life"),
+        ("atter calling for di cernment and renewed norm",
+         "Matters calling for discernment and renewed norms"),
+        ("he witne offered y nun", "The witness offered by nuns"),
+        ("S S", "CONCLUSION AND REGULATIONS")))
+LAYOUTS = {"amoris-laetitia": AMORIS_LAETITIA, "vultum-dei-quaerere": VULTUM_DEI_QUAERERE}
 
 
 @dataclass
@@ -241,7 +266,8 @@ def blocks(path: str, layout: Layout) -> list[_Block]:
             following = lines[i + 1] if i + 1 < len(lines) else None
             titled = (after_short and short and line.italic == 1.0 and prev.italic < 1.0
                       and following is not None and following.italic < 1.0)
-            if numbered or last is None or last.tag != "p" or alone or titled \
+            opened = layout.opens is not None and re.match(layout.opens, text) is not None
+            if numbered or opened or last is None or last.tag != "p" or alone or titled \
                     or (indented and after_short):
                 out.append(_Block("p", [text]))
             else:
@@ -274,6 +300,11 @@ def html_text(path: str, layout: Layout) -> str:
         if found != 1:
             raise ValueError(f"{printed!r} occurs {found} times, not once: update the layout")
         texts = [(tag, text.replace(printed, word)) for tag, text in texts]
+    for layer, printed in layout.restored:
+        found = sum(text.count(layer) for _, text in texts)
+        if found != 1:
+            raise ValueError(f"{layer!r} occurs {found} times, not once: update the layout")
+        texts = [(tag, text.replace(layer, printed)) for tag, text in texts]
     parts = [f"<{tag}>{html.escape(text)}</{tag}>" for tag, text in texts]
     return '<html><body><div class="documento">' + "".join(parts) + "</div></body></html>"
 

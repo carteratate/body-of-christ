@@ -143,3 +143,58 @@ def test_unmarked_documents_keep_their_metadata():
     # Only 5.4's two additions mark headings; the rest of the papal collection waits for
     # #445 (`papal_common._MARKED_HEADINGS`).
     assert papal_common._MARKED_HEADINGS == {"amoris-laetitia", "ubicumque-et-semper"}
+
+
+# ---------------------------------------------------------------- Vultum Dei Quaerere
+
+_VDQ_SRC = os.path.join(os.path.dirname(os.path.dirname(__file__)), "sources", "papal-documents")
+_VDQ = os.path.join(_VDQ_SRC, "vultum-dei-quaerere.pdf")
+needs_vdq = pytest.mark.skipif(not os.path.exists(_VDQ), reason="the PDF is not vendored")
+
+
+@pytest.fixture(scope="module")
+def vdq():
+    with open(os.path.join(_VDQ_SRC, "manifest.json"), encoding="utf-8") as f:
+        entry = next(e for e in json.load(f) if e["slug"] == "vultum-dei-quaerere")
+    return papal_common.build_document(entry, "papal-documents", _VDQ_SRC)
+
+
+@needs_vdq
+def test_vultum_dei_quaerere_reads_its_paragraphs_headings_and_articles(vdq):
+    """Its 37 paragraphs, then the "Conclusion and Regulations" in 14 articles, read as the
+    laws' articles are (`papal_common.WITH_ARTICLES`); the headings in small capitals the
+    text layer loses letters of, restored as printed (`Layout.restored`)."""
+    labels = [p.unit_label for p in vdq.passages if p.unit_label]
+    assert list(dict.fromkeys(labels)) == [f"§{n}" for n in range(1, 38)] + [
+        f"Art. {n}" for n in range(1, 15)]
+    chapters = list(dict.fromkeys(p.chapter_label for p in vdq.passages))
+    assert chapters[:6] == [
+        "Introduction", "Esteem, praise and thanksgiving for consecrated life and cloistered "
+        "contemplative life", "The Church’s accompaniment and guidance",
+        "Essential elements of the contemplative life",
+        "Matters calling for discernment and renewed norms", "Formation"]
+    assert "The witness offered by nuns" in chapters
+    assert chapters[-3:] == ["Conclusion and Regulations", "Final Provision", "Conclusion"]
+    assert vdq.passages[0].content.startswith("Seeking the face of God has always")
+    assert vdq.passages[-1].content.endswith("the fourth of my Pontificate.")
+    text = "\n".join(p.content for p in vdq.passages)
+    assert "VATICAN PRESS" not in text and "AAS" not in text and "­" not in text
+    # No caller left after a word or its punctuation (a verse is "Lk 2:19.51").
+    assert not re.search(r"(?<!\d)[a-z”’.,;]\d{1,3}\b", text)
+
+
+@needs_vdq
+def test_vultum_dei_quaerere_every_printed_paragraph_reaches_the_text(vdq):
+    """The source checks' coverage does not read a PDF: every paragraph of the reading
+    reaches a passage, whole."""
+    from bs4 import BeautifulSoup
+
+    layout = papal_pdf.LAYOUTS["vultum-dei-quaerere"]
+    html = papal_pdf.html_text(_VDQ, layout)
+    def words(t: str) -> str:
+        return " ".join(re.findall(r"\w+", t))
+
+    text = words(" ".join(p.content for p in vdq.passages))
+    for el in BeautifulSoup(html, "lxml").find_all("p"):
+        para = words(re.sub(r"^\d{1,2}\.\s", "", el.get_text()))
+        assert para in text, para[:60]

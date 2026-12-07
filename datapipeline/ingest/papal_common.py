@@ -151,6 +151,9 @@ UNNUMBERED = frozenset({"miranda-prorsus", "paenitemini", "the-ideal-film"})
 # a unit of its own, cited "Norm 1", and what follows the last norm (transitional norms,
 # the dating) is the document's conclusion (papal coverage plan, phase 1).
 _NORMS_FROM = {"indulgentiarum-doctrina": "NORMS"}
+# A papal document (not Church law's) whose numbered text is followed by articles, read as
+# the laws are (`tokens(articles=True)`): Vultum Dei Quaerere's "Conclusion and Regulations".
+WITH_ARTICLES = frozenset({"vultum-dei-quaerere"})
 _NORM = re.compile(r"^n\.\s?(\d{1,2})\s?[—–]\s*")
 # A pope's signature line ("PIUS XII POPE", "PAUL VI", "PIUS PP. XI"), which closes the text
 # above it. The same pattern is health_patterns.json's R9 `signature`.
@@ -1104,6 +1107,12 @@ def tokens(soup, slug: str | None = None, articles: bool = False) -> list[Token]
                                 # Perfectionis Magister), cited "No. 1"
         if len(at) >= _ARTICLES_MIN_FOR.get(slug, _ARTICLES_MIN):
             start = at[0]
+            # The sentence leading into the articles under their heading ("In the light of
+            # the above, I decree and establish the following.": Vultum Dei Quaerere).
+            if start > 1 and len(items[start - 1].text) < _HEADING_MAX \
+                    and re.search(r"(?:following|as follows)[.:]$", items[start - 1].text) \
+                    and _law_heading(items[start - 2].text):
+                start -= 1
             while start and _law_heading(items[start - 1].text):    # the first heading
                 start -= 1                                          # belongs to the law
             head = _parts(items[:start], slug)
@@ -1638,7 +1647,8 @@ def build_document(entry: dict, collection: str, src_dir: str) -> Document:
             soup = BeautifulSoup(f.read(), "lxml")
     # A third tier of headings (`h4`) is marked level 3, one tier below the rest.
     levels = {" ".join(el.get_text(" ").split()): 3 for el in soup.find_all("h4")}
-    return document_from_tokens(entry, collection, tokens(soup, entry["slug"]),
+    return document_from_tokens(entry, collection,
+                                tokens(soup, entry["slug"], articles=entry["slug"] in WITH_ARTICLES),
                                 heading_levels=levels)
 
 

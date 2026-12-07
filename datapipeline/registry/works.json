@@ -52537,6 +52537,48 @@
   "card_translator": "Translation from The Great Encyclical Letters of Pope Leo XIII (Benziger, 1903)"
  },
  {
+  "work_id": "papal-documents/vultum-dei-quaerere",
+  "document_id": "4591d5d7-b0fe-5633-a4a2-4a0144e978ef",
+  "collection": "papal-documents",
+  "source_key": "papal-documents/vultum-dei-quaerere",
+  "title": "Vultum Dei Quaerere",
+  "author": "Pope Francis",
+  "frozen_on": "2026-12-06",
+  "status": "active",
+  "supersedes": [],
+  "rule_a": {
+   "applies": false,
+   "communion_start": null,
+   "communion_end": null,
+   "work_date": null,
+   "chronology_source": null,
+   "church_acts": [],
+   "decision": null,
+   "decision_basis": null
+  },
+  "attribution": {
+   "credited_as": null,
+   "certainty": null,
+   "clavis": null,
+   "basis": null,
+   "editorial_judgments": []
+  },
+  "works": [],
+  "genre": "apostolic-constitution",
+  "form": null,
+  "issuer": "pope-francis",
+  "issuer_label": "Pope Francis",
+  "year": 2016,
+  "date_display": null,
+  "translation": "Vatican English",
+  "source_credit": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "attribution_note": null,
+  "notes": null,
+  "superseded_by": null,
+  "superseded_note": null,
+  "card_translator": "The Vatican's English translation"
+ },
+ {
   "work_id": "roman-curia/a-journey-of-hope",
   "document_id": "f84dc22b-e924-5ac5-9e63-26f6bca1dfeb",
   "collection": "roman-curia",
