@@ -68,8 +68,28 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "ef195a1c-a778-5146-a0fa-df7451434beb",
+     "title": "Against Jovinianus",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "d5938437-edde-503d-8c58-95b74bd276f3",
      "title": "Against Lying",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "9e3702c4-edb7-5504-adf8-75b23bb78da4",
+     "title": "Against the Heathen",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "023945a1-dc00-5cca-9f25-a8ec451879c9",
+     "title": "Against the Pelagians",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "6e345eca-582c-5396-a6fe-ebb11d37ec65",
+     "title": "Against Vigilantius",
      "collection": "church-fathers"
     },
     {
@@ -98,6 +118,11 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "a098828c-0ef2-5c20-b0d3-1cee45c18889",
+     "title": "Apology to the Emperor Constantius",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "a2b36c64-4f0a-5d36-bbe2-97fa74c4acbc",
      "title": "Appendix to the Works of Hippolytus. Containing Dubious and Spurious Pieces",
      "collection": "church-fathers"
@@ -113,6 +138,11 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "0a26f43d-3cdc-520b-8083-98e02f4c0baa",
+     "title": "Circular to the Bishops of Egypt and Libya",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "dac28881-f92b-5c94-991a-5b244e2d49c3",
      "title": "City of God",
      "collection": "church-fathers"
@@ -120,6 +150,11 @@
     {
      "document_id": "e847b8bb-ce69-528e-9eda-5173a795ec18",
      "title": "Commentary on the Apocalypse of the Blessed John",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "525273c0-b8f4-5c1f-b44f-63834ce0a8ab",
+     "title": "Commentary on the Epistle to the Galatians",
      "collection": "church-fathers"
     },
     {
@@ -148,6 +183,26 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "265ed2dc-0450-523a-a28c-ccbf94b5f951",
+     "title": "Defence Against the Arians",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "b066cfa4-b2ef-529b-b5dc-3482863cf798",
+     "title": "Defence of Dionysius",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "c3b5b283-b06b-5d13-b5f9-3e6024d6b8bb",
+     "title": "Defence of His Flight",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "5c12b654-1556-5dc4-89c2-0d116b75aede",
+     "title": "Defence of the Nicene Definition",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "05ec835e-ea8f-581d-b94d-4b38bb4a8522",
      "title": "Dialogue with Trypho",
      "collection": "church-fathers"
@@ -155,6 +210,11 @@
     {
      "document_id": "44fd52c3-fdef-518e-a463-a3273f39764c",
      "title": "Dubious or Spurious Writings",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "a426cc7a-8181-5cff-a6e3-3bd28b276388",
+     "title": "Encyclical Letter",
      "collection": "church-fathers"
     },
     {
@@ -243,8 +303,18 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "5532de7e-4912-5b26-8670-5e8dc9d2b89a",
+     "title": "Festal Letters",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "125d6898-c285-5a8a-b89b-83b88964db1a",
      "title": "First Epistle to the Corinthians",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "1d846573-7a08-5aef-973b-cd4ad32849e4",
+     "title": "Four Discourses Against the Arians",
      "collection": "church-fathers"
     },
     {
@@ -283,6 +353,11 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "0f9ffdbe-bfe3-5c23-9801-065210815ab1",
+     "title": "History of the Arians",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "b754a44b-c0ee-52aa-8253-2277a0594f0a",
      "title": "Homilies on S. Ignatius and S. Babylas",
      "collection": "church-fathers"
@@ -293,13 +368,58 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "9891623c-0031-5979-940a-131a14900411",
+     "title": "Homilies on the Epistle to Philemon",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "d2c05617-342a-54dc-98d9-da4298848908",
+     "title": "Homilies on the Epistle to the Colossians",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "2d252c1a-8108-576d-bf88-9a66120fde5e",
+     "title": "Homilies on the Epistle to the Ephesians",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "3ca837b4-875b-5298-bbb7-80cae21d530e",
+     "title": "Homilies on the Epistle to the Hebrews",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "550b88e4-a75a-533d-b615-7896b88e79f2",
+     "title": "Homilies on the Epistle to the Philippians",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "7c8b8883-d895-53c8-9503-a33f21767746",
      "title": "Homilies on the Epistle to the Romans",
      "collection": "church-fathers"
     },
     {
+     "document_id": "809380be-7582-5e71-ba25-b24cd44b7502",
+     "title": "Homilies on the Epistle to Titus",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "73acfdb3-989b-5a1d-bf3a-4e0201c63e98",
      "title": "Homilies on the First Epistle to the Corinthians",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "cb593a8c-1fb2-5cd3-8483-75c7ce3c2e87",
+     "title": "Homilies on the First Epistle to the Thessalonians",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "c1c2cb76-ac74-5168-a4fd-8dabb3ed0517",
+     "title": "Homilies on the First Epistle to Timothy",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "38362062-c45e-5626-95ab-912c4a32ef7d",
+     "title": "Homilies on the Gospel of Saint John",
      "collection": "church-fathers"
     },
     {
@@ -310,6 +430,16 @@
     {
      "document_id": "9fcee0c7-2569-5831-9d00-17a8e6683ecf",
      "title": "Homilies on the Second Epistle to the Corinthians",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "d2a40f5a-8c15-5870-bee7-43825f486e38",
+     "title": "Homilies on the Second Epistle to the Thessalonians",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "790b93b0-64d2-5a94-bfe6-1ad8251cd72f",
+     "title": "Homilies on the Second Epistle to Timothy",
      "collection": "church-fathers"
     },
     {
@@ -343,6 +473,21 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "9bb003cc-5fcf-5dc7-a9b8-b9b207c72adf",
+     "title": "Hymns for the Feast of the Epiphany",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "c5338383-9ef9-59a0-bdaf-13f15e4b71d3",
+     "title": "Hymns on the Nativity",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "0b598e82-1bb7-5c46-8e22-17f3719a12b9",
+     "title": "Index to the Festal Letters",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "9183de34-3f09-565f-bfc8-8e6109e0f1e5",
      "title": "Instructions to Catechumens",
      "collection": "church-fathers"
@@ -358,8 +503,23 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "ffd7d4c3-305f-5935-992b-b88a0d379435",
+     "title": "Letters of Athanasius",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+     "title": "Letters of Augustine",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "274d092b-0bfd-521f-a842-d44c221524eb",
      "title": "Letters of Dionysius the Areopagite",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "e62b7a46-aaf8-5cb0-8626-1d8b63c1ede9",
+     "title": "Letters of Jerome",
      "collection": "church-fathers"
     },
     {
@@ -370,6 +530,11 @@
     {
      "document_id": "c804d079-57e3-5cbc-88a0-87d11127ab89",
      "title": "Letters to Olympias",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "9109eac7-c78c-587b-a302-171582967e6f",
+     "title": "Life of Antony",
      "collection": "church-fathers"
     },
     {
@@ -408,6 +573,11 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "04743982-22d0-5f60-93a9-e30656e03119",
+     "title": "On Luke X. 22",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "f736bb7e-eaca-553a-928f-2554b846ead7",
      "title": "On Lying",
      "collection": "church-fathers"
@@ -425,6 +595,11 @@
     {
      "document_id": "2b63e99e-01d6-5d8e-8b7b-8d3e24b6695a",
      "title": "On the Catechising of the Uninstructed",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "74d752e6-92eb-5fa0-a504-a84e227a79b2",
+     "title": "On the Councils of Ariminum and Seleucia",
      "collection": "church-fathers"
     },
     {
@@ -533,6 +708,11 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "c99c4af0-0781-532c-8b5d-0ab6058e7059",
+     "title": "Prefaces",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "e7750a2a-ddc8-53f5-9a88-c34ba73acd90",
      "title": "Register of Letters, Books I to VIII",
      "collection": "church-fathers"
@@ -540,6 +720,11 @@
     {
      "document_id": "619bfcf9-8ae3-590c-94dd-bdb9be431c11",
      "title": "Register of Letters, Books IX to XIV",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "5946d812-ebb4-53fe-81ec-e02e0cfd85a6",
+     "title": "Select Demonstrations",
      "collection": "church-fathers"
     },
     {
@@ -568,6 +753,21 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "e8fd26fa-22b6-5619-ae68-d9440c746eef",
+     "title": "Statement of Faith",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "375c13b2-89b1-5106-8097-a10de2fcdd7a",
+     "title": "Synodal Letter to the Bishops of Africa",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "92ad22a6-e566-583f-86bc-73997f6213c0",
+     "title": "Synodal Letter to the People of Antioch",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "0e326c02-a623-538c-898b-56623197c955",
      "title": "The Acts of the Disputation with the Heresiarch Manes",
      "collection": "church-fathers"
@@ -590,6 +790,11 @@
     {
      "document_id": "7f04ae49-2ffe-5cdf-acd9-2b7e8576b441",
      "title": "The Confessions of Saint Augustine",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "d2c1711d-fdbc-584f-ab8b-0d9974d22940",
+     "title": "The Dialogue Against the Luciferians",
      "collection": "church-fathers"
     },
     {
@@ -648,6 +853,11 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "e077d1e6-6805-52c1-b9ce-4977418c32d3",
+     "title": "The Historia Acephala",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "dd9983d0-9a71-565c-b716-5f9da9b8363d",
      "title": "The Homilies on the Statues to the People of Antioch",
      "collection": "church-fathers"
@@ -660,6 +870,21 @@
     {
      "document_id": "96584290-90c2-50bc-9d3d-c353b8969e1f",
      "title": "The Instructor",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "c93e5b84-c68c-523a-9ba0-0c440a287b41",
+     "title": "The Life of Malchus, the Captive Monk",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "13d7bbfa-fa16-581b-9840-a8e3efafe489",
+     "title": "The Life of Paulus the First Hermit",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "90dc45cf-eb6a-5e03-991e-c3de2cf69ad6",
+     "title": "The Life of S. Hilarion",
      "collection": "church-fathers"
     },
     {
@@ -683,8 +908,23 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "3064aefc-700f-57e9-b9d4-7874d6a03f6f",
+     "title": "The Nisibene Hymns",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "9e93f3ef-cd33-598f-9aac-f2a5886d3e21",
      "title": "The Octavius of Minucius Felix",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "4d59ae69-231d-55a2-ae9c-2495cf56b102",
+     "title": "The Pearl: Seven Hymns on the Faith",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "3da5f47e-ca27-59f6-bc51-769bd062d219",
+     "title": "The Perpetual Virginity of Blessed Mary",
      "collection": "church-fathers"
     },
     {
@@ -758,6 +998,11 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "b417fde4-b117-5de6-9100-b77f0861142d",
+     "title": "Three Homilies",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "29a7986e-a029-5564-82db-073de41e386e",
      "title": "Three Homilies Concerning the Power of Demons",
      "collection": "church-fathers"
@@ -765,6 +1010,11 @@
     {
      "document_id": "3717ce05-ad42-5ec3-b3ce-ff3964908e05",
      "title": "To His Wife",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "505ff063-11d5-5128-a580-f4b32b483ebf",
+     "title": "To Pammachius Against John of Jerusalem",
      "collection": "church-fathers"
     },
     {
@@ -828,6 +1078,11 @@
      "collection": "councils"
     },
     {
+     "document_id": "503351b0-1367-51e9-b67d-b0f0a9b7f5e7",
+     "title": "A Little Book of Eternal Wisdom",
+     "collection": "medieval"
+    },
+    {
      "document_id": "3a0c58c7-d375-5706-a05f-77651d90df5a",
      "title": "Catena Aurea: Gospel of Mark",
      "collection": "medieval"
@@ -853,8 +1108,18 @@
      "collection": "medieval"
     },
     {
+     "document_id": "d2f86b15-63a7-51e5-b1ae-46e1b416f97e",
+     "title": "In Behalf of the Fool",
+     "collection": "medieval"
+    },
+    {
      "document_id": "0715be7b-c108-55c0-bad8-d989fb8cdd16",
      "title": "Introduction to the Devout Life",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "7358e7bf-9c55-5f34-8eca-73fa7b65c095",
+     "title": "Life and Doctrine of Saint Catherine of Genoa",
      "collection": "medieval"
     },
     {
@@ -888,8 +1153,18 @@
      "collection": "medieval"
     },
     {
+     "document_id": "e781bd12-6c7a-534e-a786-63dded3af173",
+     "title": "The Adornment of the Spiritual Marriage, The Sparkling Stone, The Book of Supreme Truth",
+     "collection": "medieval"
+    },
+    {
      "document_id": "725a33d3-8e0c-5d4b-81e4-7c2dc5aefdf6",
      "title": "The Autobiography of St. Ignatius",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "03cb2d4b-b43c-5837-b0de-5bc91cfd6a7f",
+     "title": "The Cell of Self-Knowledge",
      "collection": "medieval"
     },
     {
@@ -898,13 +1173,38 @@
      "collection": "medieval"
     },
     {
+     "document_id": "30230f88-3bb2-57b9-852a-626c5f9da4a5",
+     "title": "The Devotions of Saint Anselm",
+     "collection": "medieval"
+    },
+    {
      "document_id": "c4fc1ed4-6b5f-58c0-9f28-65666c45084e",
      "title": "The Everlasting Man",
      "collection": "medieval"
     },
     {
+     "document_id": "9490505e-f6e5-51b8-8062-cb1e146f326a",
+     "title": "The Fire of Love and The Mending of Life",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "ade0e50a-7039-52ba-a24f-d3a6f57f74c5",
+     "title": "The Grounds of Faith",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "269594b9-b927-5d51-ae74-2d7e27f835c0",
+     "title": "The Inner Way",
+     "collection": "medieval"
+    },
+    {
      "document_id": "4451945f-fec4-5ab0-8d9e-5da62287ed24",
      "title": "The Interior Castle",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "0a111134-2ea8-5605-b8fd-d5e2aa6e4773",
+     "title": "The Life of Blessed Henry Suso by Himself",
      "collection": "medieval"
     },
     {
@@ -975,8 +1275,23 @@
      "collection": "medieval"
     },
     {
+     "document_id": "e855ebc6-71d5-5800-ac93-204bb3ca3e1a",
+     "title": "Europe and the Faith",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "5c1570db-b85e-57de-8e9d-27ecf862994a",
+     "title": "Lectures on the History of the Turks in Their Relation to Europe",
+     "collection": "medieval"
+    },
+    {
      "document_id": "182b14db-4789-52ba-8e1b-0ed0659ee095",
      "title": "Letters of Catherine Benincasa",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "ddbc7996-a591-52de-b7b1-32db5561afc7",
+     "title": "Lourdes",
      "collection": "medieval"
     },
     {
@@ -985,13 +1300,63 @@
      "collection": "medieval"
     },
     {
+     "document_id": "eaff0614-6667-5bf8-86a5-0c188f2781a6",
+     "title": "Moral Philosophy: Ethics, Deontology and Natural Law",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "dbae1e36-3351-5963-abc4-1e448eafb63f",
+     "title": "Paradoxes of Catholicism",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "762b9768-b760-5ce2-bf12-434f6782c9e2",
+     "title": "Poems of Gerard Manley Hopkins",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+     "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+     "collection": "medieval"
+    },
+    {
      "document_id": "3cb6177d-715c-5c20-ba08-327bd8f9125f",
      "title": "St. Francis of Assisi",
      "collection": "medieval"
     },
     {
+     "document_id": "e68d99a3-e066-5ac6-acb5-beae88e205d6",
+     "title": "Ten Reasons",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "b7080260-e46c-57c0-82eb-9d9bfd336f41",
+     "title": "The Abiding Presence of the Holy Ghost in the Soul",
+     "collection": "medieval"
+    },
+    {
      "document_id": "aa025880-d498-584b-9a94-3dcc53266306",
      "title": "The Catholic Church and Conversion",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "ea6b2ed9-78b2-5f74-aba2-109d3239ba5e",
+     "title": "The Catholic Church and History",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "840e4eb1-2f80-57f1-ad88-c95870dbfbc7",
+     "title": "The Dream of Gerontius",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "3ac889d8-ad8a-5483-af4b-4260c5af6e52",
+     "title": "The Faith of Our Fathers",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "4d943ba9-5798-578f-9b01-76c7831c3997",
+     "title": "The Flowing Light of the Godhead (selections)",
      "collection": "medieval"
     },
     {
@@ -1023,7 +1388,7 @@
     {
      "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
      "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
-     "documents": 358
+     "documents": 393
     }
    ],
    "documents": [
@@ -2933,8 +3298,18 @@
      "collection": "roman-curia"
     },
     {
+     "document_id": "257ef63d-b737-5770-bd2f-4a26fd9c40c1",
+     "title": "Article of Commentary on the Responsum ad Dubium on Blessings",
+     "collection": "roman-curia"
+    },
+    {
      "document_id": "3e0ac1eb-e461-5ac5-afe7-a3f1027c7759",
      "title": "Christian Faith and Demonology",
+     "collection": "roman-curia"
+    },
+    {
+     "document_id": "beee7aea-2bd5-5819-bef1-df81086ce411",
+     "title": "Circular Letter on Low-Gluten Altar Breads and Mustum",
      "collection": "roman-curia"
     },
     {
@@ -2943,8 +3318,23 @@
      "collection": "roman-curia"
     },
     {
+     "document_id": "b431f093-2f96-5ca0-bdac-e28978bf2cda",
+     "title": "Commentary on the Responses on Artificial Nutrition and Hydration",
+     "collection": "roman-curia"
+    },
+    {
+     "document_id": "e6856549-e233-5e88-a3e5-3e4ab0d3c35d",
+     "title": "Commentary on the Responses Regarding Certain Aspects of the Doctrine on the Church",
+     "collection": "roman-curia"
+    },
+    {
      "document_id": "973f2e2b-9a39-568f-aae8-53d52911e694",
      "title": "Communionis Notio",
+     "collection": "roman-curia"
+    },
+    {
+     "document_id": "92bbeb91-9e2b-57ec-8217-f003e79c3b19",
+     "title": "Concerning the Reply on the Teaching Contained in Ordinatio Sacerdotalis",
      "collection": "roman-curia"
     },
     {
@@ -2958,8 +3348,18 @@
      "collection": "roman-curia"
     },
     {
+     "document_id": "646bc39a-691e-5f98-9d3b-5e794d49ab3b",
+     "title": "Cum de Fragmentis",
+     "collection": "roman-curia"
+    },
+    {
      "document_id": "25022924-8d22-540f-9ffa-f8b190f929b4",
      "title": "Cum Oecumenicum Concilium",
+     "collection": "roman-curia"
+    },
+    {
+     "document_id": "afce6591-76a6-5b78-83e0-93e9fdf3505c",
+     "title": "Decisions on the Translation of Carnis Resurrectionem in the Apostles' Creed",
      "collection": "roman-curia"
     },
     {
@@ -2970,6 +3370,31 @@
     {
      "document_id": "bbbb892d-933f-5333-bd74-f5861d932b31",
      "title": "Declaration on Procured Abortion",
+     "collection": "roman-curia"
+    },
+    {
+     "document_id": "edf56236-54d3-5161-9cf3-786e0708ea39",
+     "title": "Declaration on the Approval of Translations of the Sacramental Formulas",
+     "collection": "roman-curia"
+    },
+    {
+     "document_id": "7e3f48f5-f29e-53d8-9479-a6a3d87fb7c6",
+     "title": "Declaration on the Status of Catholics Becoming Freemasons",
+     "collection": "roman-curia"
+    },
+    {
+     "document_id": "fa244261-c98c-5a6c-bdd7-af9b9443a4dd",
+     "title": "Decree on Canons 1399 and 2318 No Longer in Force",
+     "collection": "roman-curia"
+    },
+    {
+     "document_id": "7cf441ac-01fb-5c09-9d6c-66238deaf0d2",
+     "title": "Decree on Cases in Which Impotence Renders Marriage Null",
+     "collection": "roman-curia"
+    },
+    {
+     "document_id": "7fa592f9-b941-5a62-9a29-e20bf0e86ccc",
+     "title": "Decree on the Public Celebration of Mass for Other Christians Who Have Died",
      "collection": "roman-curia"
     },
     {
@@ -3038,6 +3463,16 @@
      "collection": "roman-curia"
     },
     {
+     "document_id": "9fac0d34-03e5-5123-a977-cdfdcc72228f",
+     "title": "Instruction on Prayers for Healing",
+     "collection": "roman-curia"
+    },
+    {
+     "document_id": "4196b091-97f5-5615-bd23-77f45b380956",
+     "title": "Instruction on Social Communication and the Doctrine of the Faith",
+     "collection": "roman-curia"
+    },
+    {
      "document_id": "b72bdc2f-d454-555e-ae4d-a582c13cfbce",
      "title": "Inter Insigniores",
      "collection": "roman-curia"
@@ -3053,13 +3488,43 @@
      "collection": "roman-curia"
     },
     {
+     "document_id": "4c42ca30-55fd-52fd-8adf-c4c8543cc408",
+     "title": "Letter on Eucharistic Communion for Single Mothers",
+     "collection": "roman-curia"
+    },
+    {
      "document_id": "765291c6-f795-55cc-a93a-7bd884e60fce",
      "title": "Letter on the Collaboration of Men and Women in the Church and in the World",
      "collection": "roman-curia"
     },
     {
+     "document_id": "64a94a93-dd52-5597-8def-49185d479bee",
+     "title": "Letter on the Cremation of Amputated Members and Foetuses",
+     "collection": "roman-curia"
+    },
+    {
+     "document_id": "fe735e20-e4da-586b-9ace-53e1842ef3c3",
+     "title": "Letter on the Indissolubility of Marriage",
+     "collection": "roman-curia"
+    },
+    {
+     "document_id": "2a30815b-7bcc-5b2b-85a4-72ebb06e3de8",
+     "title": "Letter to Bishop Alan Clark on the Final Report of ARCIC",
+     "collection": "roman-curia"
+    },
+    {
+     "document_id": "2a97a3fd-c01e-5a28-9eb3-9ade5219ba3b",
+     "title": "Letter to Ordinaries on the Norms for Exorcism",
+     "collection": "roman-curia"
+    },
+    {
      "document_id": "87b13931-d763-5a44-b161-8923968522dc",
      "title": "Letter to the Bishops on the Revision of Catechism 2267 on the Death Penalty",
+     "collection": "roman-curia"
+    },
+    {
+     "document_id": "20830564-4185-5a4d-9873-031cba6ee9fa",
+     "title": "Letter to the Brothers of Charity on Patients in Psychiatric Hospitals",
      "collection": "roman-curia"
     },
     {
@@ -3093,8 +3558,18 @@
      "collection": "roman-curia"
     },
     {
+     "document_id": "44499e66-e6dc-5de7-808f-91a3f5a0c0c1",
+     "title": "Note on the Banalization of Sexuality",
+     "collection": "roman-curia"
+    },
+    {
      "document_id": "56fcefc0-8a4b-551f-995e-e61c19c9cfe3",
      "title": "Note on the Expression Sister Churches",
+     "collection": "roman-curia"
+    },
+    {
+     "document_id": "b35a0e55-bf40-56a0-8b41-0d1e0aa8c1f1",
+     "title": "Note on the Force of the Doctrinal Decrees Concerning the Thought and Work of Fr Antonio Rosmini Serbati",
      "collection": "roman-curia"
     },
     {
@@ -3105,6 +3580,36 @@
     {
      "document_id": "85e93108-7ec7-59ae-a98a-58d6062c0699",
      "title": "Note on the Morality of Using Some Anti-Covid-19 Vaccines",
+     "collection": "roman-curia"
+    },
+    {
+     "document_id": "c69c3967-4848-56f2-b3da-5ef2e0f6390d",
+     "title": "Note with Pastoral Recommendations for the Year of Faith",
+     "collection": "roman-curia"
+    },
+    {
+     "document_id": "3f63e9fa-911f-5615-b886-a07513b7824b",
+     "title": "Notification on the Abolition of the Index of Books",
+     "collection": "roman-curia"
+    },
+    {
+     "document_id": "c5edf2ae-4d2d-57d4-9723-16375db1d53d",
+     "title": "Notification on the Validity of Baptism Conferred by the Christian Community",
+     "collection": "roman-curia"
+    },
+    {
+     "document_id": "9ded2f3d-29b3-5cc5-834d-f472d992a8db",
+     "title": "Notification on the Validity of Baptism Conferred in The New Church",
+     "collection": "roman-curia"
+    },
+    {
+     "document_id": "f4081cf1-ebc2-53c2-981a-3c8630763c46",
+     "title": "Observations on Salvation and the Church of ARCIC II",
+     "collection": "roman-curia"
+    },
+    {
+     "document_id": "432dbd04-8a2f-5e8f-af57-2b1487572c40",
+     "title": "Observations on the Final Report of ARCIC",
      "collection": "roman-curia"
     },
     {
@@ -3133,6 +3638,11 @@
      "collection": "roman-curia"
     },
     {
+     "document_id": "bac90f4e-5005-52c0-977a-f7bc8e7c5a40",
+     "title": "Profession of Faith and Oath of Fidelity",
+     "collection": "roman-curia"
+    },
+    {
      "document_id": "5d0fa10c-f6c1-5e8d-9c27-b3c1e16568f5",
      "title": "Recentiores Episcoporum Synodi",
      "collection": "roman-curia"
@@ -3140,6 +3650,11 @@
     {
      "document_id": "517aabdf-6c5b-5025-bc9b-7a0f17760e8a",
      "title": "Redemptionis Sacramentum",
+     "collection": "roman-curia"
+    },
+    {
+     "document_id": "5e411f45-a8b3-5283-8c57-974302ca846c",
+     "title": "Response on General Absolution",
      "collection": "roman-curia"
     },
     {
@@ -3170,6 +3685,16 @@
     {
      "document_id": "29338e12-2ee7-54b7-9246-f4c854f2b76b",
      "title": "Responses on Artificial Nutrition and Hydration",
+     "collection": "roman-curia"
+    },
+    {
+     "document_id": "c38b46ed-f05a-5ac0-aee9-21001d775f8d",
+     "title": "Responses on Communion by Intinction and under the Species of Wine Alone",
+     "collection": "roman-curia"
+    },
+    {
+     "document_id": "a5cf8534-cc73-53da-91a3-bb60c67c8148",
+     "title": "Responses on Sterilization in Catholic Hospitals",
      "collection": "roman-curia"
     },
     {
@@ -3208,8 +3733,18 @@
      "collection": "roman-curia"
     },
     {
+     "document_id": "c9053d4d-960c-5c34-90a6-2e83fe87994d",
+     "title": "Sacramentum Paenitentiae",
+     "collection": "roman-curia"
+    },
+    {
      "document_id": "5a957aa6-ebe3-5b2d-82d1-71559d78cd6a",
      "title": "Samaritanus Bonus",
+     "collection": "roman-curia"
+    },
+    {
+     "document_id": "a9f7ff2c-074a-5e11-af27-51a434790258",
+     "title": "The Moral Norm of Humanae Vitae and Pastoral Duty",
      "collection": "roman-curia"
     },
     {
@@ -3220,6 +3755,11 @@
     {
      "document_id": "bba02fd5-2f90-5313-ad42-39d40d7206b3",
      "title": "Una Caro",
+     "collection": "roman-curia"
+    },
+    {
+     "document_id": "cc051d1b-45fa-587b-bcc5-26453a3085fd",
+     "title": "Venite ad Me",
      "collection": "roman-curia"
     }
    ]
@@ -3651,6 +4191,11 @@
      "collection": "catechism"
     },
     {
+     "document_id": "5dc3b00f-d6d9-589e-904d-67c505017444",
+     "title": "Commentary on the Gospel according to S. John",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "3a68ef3f-b829-5e95-9eeb-f1ef299c4a38",
      "title": "The Stromata, or Miscellanies",
      "collection": "church-fathers",
@@ -3915,8 +4460,28 @@
      "collection": "medieval"
     },
     {
+     "document_id": "15daac31-bdd7-5334-969d-7149056fb298",
+     "title": "The Book of the Foundations",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "95042201-7136-5695-ad1a-37280881f406",
+     "title": "The Dark Night of the Soul",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "014876e8-9a92-514d-bdc4-2ee4a2a009f3",
+     "title": "The Letters of Saint Teresa",
+     "collection": "medieval"
+    },
+    {
      "document_id": "f0cced6d-3ece-5bc8-8fcd-6a4a5993fe38",
      "title": "The Living Flame of Love",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "8db69602-113f-5552-a9f3-30d115592fea",
+     "title": "The Way of Perfection",
      "collection": "medieval"
     },
     {

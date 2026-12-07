@@ -54,13 +54,17 @@ COLLECTION = "church-fathers"
 # rule G's editor (the Confessions has none), 1.8d's Robertson's On the Incarnation in
 # NPNF2-04, 1.8a's every other.
 NPNF_FILES = frozenset({"city-of-god.xml", "on-the-holy-trinity.xml"})
-ITEM_FILES = {"npnf204.xml": "1.8d", "npnf109.xml": "5.6a",
+ITEM_FILES = {"npnf204.xml": "5.6a", "npnf109.xml": "5.6a",
               "npnf110.xml": "5.6a", "npnf111.xml": "5.6a",
-              "npnf112.xml": "5.6a",
+              "npnf112.xml": "5.6a", "npnf113.xml": "5.6a",
+              "npnf114.xml": "5.6a", "npnf101.xml": "5.6a",
               "npnf207.xml": "5.6a", "npnf208.xml": "5.6a",
-              "npnf210.xml": "5.6a", "npnf212.xml": "5.6a", "npnf213.xml": "5.6a",
+              "npnf210.xml": "5.6a", "npnf212.xml": "5.6a", "npnf213.xml": "5.6a", "npnf206.xml": "5.6a",
               "dionysius-works.xml": "5.6a",
               "anf09.xml": "1-clement"}
+# Works whose item is not their file's, by source key: NPNF2-04's On the Incarnation is
+# 1.8d's; the volume's other works are 5.6a's.
+ITEM_KEYS = {"npnf204.xml#vii.ii": "1.8d"}
 ITEMS = ("1.8a", "1.8b", "1.8d", "5.6a")
 REASON = "rule-g-editorial"
 TOMBSTONE = ("This passage was an editor's note and was removed because TheoCorpus shows "
@@ -86,6 +90,10 @@ DETAIL = {
                    "whose English stays (5.6a)",
     "editor-note": "The editor's note above or after the text (an introduction, a date, an "
                    "analysis), not the author's (5.6a)",
+    "rule-a-pagan": "Rule A: words of a writer who was not a Christian, quoted in the "
+                    "author's support (5.6a)",
+    "rule-a-quotation": "Rule A: a quotation of a writer the rule leaves out, made in the "
+                        "author's support, with the line joining its parts (5.6a)",
 }
 # A chapter whose text was all the editors', by what it held (1.8b).
 WHOLE_DETAIL = {
@@ -100,6 +108,19 @@ EXCERPT = 120
 # Sentences the judgment scan flags that were read and are not about who wrote a work
 # (sha1 of the sentence -> why). Filled from the review of the flagged list.
 NOT_JUDGMENTS: dict[str, str] = {
+    # 5.6a part 2, NPNF2-06: Fremantle's summaries over the letters and treatises (cut), on
+    # their content, not on who wrote them.
+    "a5aeab202b9a": "Jerome's editor's summary (Letter LXI): repent",
+    "cc7f0e56419b": "Jerome's editor's summary (Letter LXXX): heretical",
+    "20a256473699": "Jerome's editor's summary (Letter LXXXIV): Pamphilus's eulogy",
+    "2f1110477c8e": "Jerome's editor's summary (Letter LXXXVI): forgive",
+    "9db035a27541": "Jerome's editor's summary (Letter CXXIV): authentic edition",
+    "04f7bc35caa3": "Jerome's editor's introduction (Life of Hilarion): legendary, not "
+                    "authorship",
+    "9a7490790021": "Jerome's editor's summary (Against the Pelagians): attributed",
+    "5f7afe039940": "Jerome's editor's summary (Against the Pelagians): judgment",
+    "4997e6998099": "Seneca's words cut under rule A (Against Jovinianus I 49): reason",
+    "9a635ce5de9f": "Jerome's editor's synopsis (Against the Pelagians II): forgives",
     # 5.6a, NPNF2-10: the editors' chapter summaries (cut), on doctrine, not authorship.
     "833d75869d0d": "Ambrose's editors' summary: ascribed",
     "dd5ad1635917": "Ambrose's editors' summary: attributed",
@@ -127,6 +148,15 @@ NOT_JUDGMENTS: dict[str, str] = {
     "c655dff0fee0": "Ambrose's editors' summary: forgotten",
     "f6263b4c3e34": "Ambrose's editors' summary: forgiveness",
     "f42cb9d3e556": "Ambrose's editors' summary: forgiveness",
+    # 5.6a, NPNF2-04: Robertson's section summaries (cut), on their sections' matter.
+    "e862c97e4fa0": "Robertson's summary of Against the Heathen 8: forgetting God",
+    "3a1c9f3f1cf5": "Robertson's summary of Against the Heathen 12: actions ascribed to gods",
+    "32030ec91ff0": "Robertson's summary of Against the Heathen 17: attributes ascribed",
+    "5a4f8721ff9c": "Robertson's summary of the Apology to Constantius 13: a forged letter",
+    "ac31b05bdaef": "Robertson's summary of Against the Heathen 16: whether the gods' "
+                    "existence is better authenticated",
+    "e33ab2ac52da": "Robertson's note closing De Synodis: an excursus he omits on a creed "
+                    "ascribed at Ephesus, not on this work",
     # 5.6a, NPNF2-12 and NPNF2-13.
     "172ad2f05720": "forgiving",
     "6fc2bd910f27": "forgiveness",
@@ -308,8 +338,13 @@ def holder(document, chapter_key: str, order: list[str], locator: str) -> str | 
     return pieces[0].anchor
 
 
-def item_of(file: str) -> str:
-    """The item whose entries cover a source file's removals."""
+def item_of(file: str, source_key: str | None = None) -> str:
+    """The item whose entries cover a source file's removals, or one work's
+    (`source_key`, "church-fathers/npnf204.xml#vii.ii") where `ITEM_KEYS` names it."""
+    if source_key is not None:
+        key = source_key.split("/", 1)[1] if "/" in source_key else source_key
+        if key in ITEM_KEYS:
+            return ITEM_KEYS[key]
     if file in ITEM_FILES:
         return ITEM_FILES[file]
     return "1.8b" if file in NPNF_FILES else "1.8a"
@@ -345,7 +380,7 @@ def generate(reg: registry.WorkRegistry, documents: list, log: list, live: dict[
     chapters = []
     for source_key, div, edit in log:
         file = _file_of(source_key)
-        if item_of(file) != item:
+        if item_of(file, source_key) != item:
             continue
         if isinstance(edit, str):
             skipped[file].add(div)
@@ -405,7 +440,7 @@ def generate(reg: registry.WorkRegistry, documents: list, log: list, live: dict[
     rows = [r for r in rows if r["passage_id"] not in redirected_by_me]
     doc_files = {w["document_id"]: (w["source_key"], _file_of(w["source_key"]))
                  for w in reg.works if w["collection"] == COLLECTION
-                 and item_of(_file_of(w["source_key"])) == item}
+                 and item_of(_file_of(w["source_key"]), w["source_key"]) == item}
     built = {(d.id, p.anchor) for d in documents for p in d.passages}
     for r in rows:
         if r["document_id"] not in doc_files or (r["document_id"], r["anchor"]) in built:
@@ -531,7 +566,8 @@ def sync_note_counts(removals: list[dict], documents: list, today: str,
     document keeps no note closes (entries are never deleted). Only the documents of the
     files `item` covers are synced."""
     counts = {d.id: sum((p.metadata or {}).get("editor_note_count", 0) for p in d.passages)
-              for d in documents if item_of(_file_of(d.metadata["source_key"])) == item}
+              for d in documents if item_of(_file_of(d.metadata["source_key"]),
+                                            d.metadata["source_key"]) == item}
     for e in removals:
         if e["scope"] != "class" or (e.get("span") or {}).get("rule") != \
                 "common._p_text_without_notes" or e.get("closed_by") \
