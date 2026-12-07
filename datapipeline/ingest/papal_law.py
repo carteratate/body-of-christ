@@ -74,6 +74,11 @@ HISTORY: dict[str, tuple[str | None, str]] = {
 }
 
 
+# Laws whose page prints no note callers, so a "(5)" in the text is an item's number, not a
+# caller (Ecclesiae Sanctae's subclauses).
+NO_CALLERS = frozenset({"ecclesiae-sanctae"})
+
+
 def manifest() -> list[dict]:
     with open(os.path.join(_SRC, "manifest.json"), encoding="utf-8") as f:
         return json.load(f)
@@ -99,7 +104,8 @@ def build_document(entry: dict) -> Document:
                                    articles=entry["slug"] not in papal_common._PARTED)
         doc = papal_common.document_from_tokens(
             entry, COLLECTION, toks,
-            metadata={"source_file": f"../{SOURCE_DIR}/{entry['file']}"})
+            metadata={"source_file": f"../{SOURCE_DIR}/{entry['file']}"},
+            callers=entry["slug"] not in NO_CALLERS)
     if entry["slug"] in HISTORY:
         for p in doc.passages:
             p.searchable = False

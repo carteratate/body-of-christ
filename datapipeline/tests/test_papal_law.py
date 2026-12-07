@@ -136,20 +136,26 @@ def test_officiorum_ac_munerum_is_history_from_its_printing(built):
 def test_ecclesiae_sanctae_cites_each_set_of_norms_by_its_number(built):
     """Its three sets of norms each number from 1: cited "I, §1" to "III, §24", each norm
     under its heading, each set's introduction one preface (papal coverage plan, phase 3)."""
+    from checks import sequence, source_text
+
     doc = built["ecclesiae-sanctae"]
-    labels = _labels(doc)
-    assert labels == ([f"I, §{n}" for n in range(1, 44)] + [f"II, §{n}" for n in range(1, 45)]
-                      + [f"III, §{n}" for n in range(1, 25)])
-    assert {p.searchable for p in doc.passages} == {True}
-    assert doc.passages[0].chapter_label == "Introduction"
-    assert "POPE PAUL VI" in doc.passages[0].content or any(
-        "POPE PAUL VI" in p.content for p in doc.passages if p.chapter_label == "Introduction")
+    assert _labels(doc) == ([f"I, §{n}" for n in range(1, 44)] + [f"II, §{n}" for n in range(1, 45)]
+                            + [f"III, §{n}" for n in range(1, 25)])
+    letter = doc.passages[0]
+    assert letter.chapter_label == "Introduction" and letter.content.endswith(
+        "in the fourth year of our pontificate.\n\nPOPE PAUL VI")
     chapter = {p.unit_label: p.chapter_label for p in doc.passages if p.unit_label}
     assert chapter["I, §1"].startswith("Distribution of the Clergy")
     assert chapter["I, §6"].startswith("The Power of Diocesan Bishops")
     assert chapter["II, §22"].startswith("III. Mortification")
     assert chapter["II, §44"] == "Conclusion"
-    assert len({p.reference for p in doc.passages}) == len(doc.passages)
+    # The page prints no note callers: an item's "(5)" is text.
+    assert "(5) However" in next(p.content for p in doc.passages if p.unit_label == "I, §3")
+    # The sequence check reads the sets as the parser does.
+    units = source_text.html_units(os.path.join(papal_law._SRC, "ecclesiae-sanctae.html"),
+                                   "../papal-law/ecclesiae-sanctae.html", papal=True)
+    result = sequence.numbered_paragraphs(doc, units)
+    assert result.missing == [] and result.duplicated == [] and result.out_of_range == []
 
 
 @needs_sources
