@@ -461,10 +461,177 @@ Quasten's list of spurious writings (p. 523) reports Holl's proof that *In paral
 **Rule A.** Chrysostom's homilies alone; limit 2 passes them.
 
 **Rule H.** Quasten (Spanish II, p. 495): the forty-four homilies on First Corinthians, among the best of his teaching, were preached at Antioch (Hom. 21,6 says so), and those on Second Corinthians in the same city (Hom. 26,5 calls Constantinople "there"); the exact date cannot be fixed. Hom. 7 on First Corinthians refers to his commentary on Matthew, and Hom. 27 to that on John. Neither series is doubted. Genuine. (Quasten gives thirty-three homilies on Second Corinthians; the volume, like Migne, prints thirty.)
+## Addendum (5.6a, 4 Dec 2026): Athanasius (NPNF2-04)
+
+Quasten's volume on the Greek Fathers after Nicaea, in its Spanish edition (*Patrología* II, BAC 1978; archive.org `QUASTENPatrologaII`, its OCR text read 3 Dec 2026), chapter "San Atanasio", pp. 23-70.
+
+**Rule A.** Athanasius (Doctor, 1568) passes by limit 2. His works quote many documents by others; each is credited to its writer and judged for itself (Carter, 3 Dec 2026, Decision log "Documents quoted in Athanasius's works (5.6a)"):
+
+| Writer | Where quoted | Result | Basis |
+|---|---|---|---|
+| Pope Julius I; the Councils of Alexandria (338), Sardica, Ariminum (its letter, decree and reply to Constantius) and Jerusalem (346); Alexander of Thessalonica, Hosius, Eusebius of Vercelli, Asterius of Petra, Paulinus of Antioch, Theognostus, Dionysius of Alexandria, Dionysius of Rome; the clergy and people of Alexandria and the Mareotis, the bishops of Egypt, Count Dionysius, Flavius Hemerius | Defence against the Arians, De Decretis, De Synodis, History of the Arians, the Tome | stay, credited | in communion, or presumed so |
+| Ischyras, Arsenius, Pinnes, Meletius's schedule; Ursacius and Valens's two letters | Defence against the Arians, History of the Arians | stay, credited | Ischyras's confession, Arsenius's submission and Meletius's schedule were written as the act of reconciliation, and Ursacius and Valens's letters at their recantation (347), when Julius received them; Pinnes's letter was written in the schism, which was never condemned by name (Nicaea received its clergy). all four kept, credited (Carter, 5 Dec 2026, Decision log "The Meletian documents in Athanasius's Defence (5.6a)") |
+| Constantine, Constantine II, Constantius, Jovian | Defence, Apology to Constantius, History, De Synodis, Letter LVI | stay, credited | Carter's decision of 3 Dec 2026 (Decision log "Emperors' letters in Athanasius's works (5.6a)"); Constantine and Constantius were baptized only on their deathbeds |
+| Arius (the Thalia, his letter to Alexander); Asterius the Sophist; the creeds of the Arian councils (Jerusalem 335, Antioch 341 and 344, Sirmium 351, 357 and 359, Seleucia 359, Constantinople 360) and Theophronius's | De Synodis, Discourse I, Defence | stay, rejected voice | quoted to be refuted; Arius condemned at Nicaea |
+| The Arians' petitions to Jovian (an anonymous record) | appendix to Letter LVI | stays, rejected voice | the record's own reply: Jovian dismisses them |
+| Patricius and Aetius, an Anomoean exposition (4th century; no source dates it) | Historia Acephala | stays, rejected voice | the chronicle quotes it after condemning its teaching; Aetius was deposed at Constantinople (360) |
+| Origen | De Decretis 27 | cut, with a note | quoted in support; condemned by name, Second Council of Constantinople, anathema 11 |
+| Eusebius of Caesarea, letter to his church on Nicaea | a work of its own in NPNF2-04 | leaves | Nicaea II, Session VI, calls him a patron of Arius's heresy, as for his Catena quotations (Carter, 3 Dec 2026) |
+| The two letters to Lucifer of Cagliari | Letters L and LI | leave | "Saltet ha demostrado que ambas misivas son falsificaciones de un luciferiano" (p. 70): a member of Lucifer's schism (Carter, 4 Dec 2026) |
+
+The Deposition of Arius (Alexander of Alexandria's encyclical, p. 19) leaves as a duplicate of the ANF vol. 6 copy the corpus holds (Carter, 4 Dec 2026).
+
+**Rule H.**
+
+| Work | Quasten | Credited to | Date given |
+|---|---|---|---|
+| Against the Heathen | p. 29: with On the Incarnation, "hacia el año 318" | Athanasius, genuine | c. 318 |
+| Statement of Faith | p. 34, among the spurious dogmatic writings; Schwartz proposes Eustathius of Antioch, Scheidweiler Marcellus of Ancyra | Pseudo-Athanasius, pseudonymous | none |
+| Encyclical Letter | p. 60 | Athanasius | 339 |
+| Defence against the Arians | p. 38 | Athanasius | c. 357 |
+| De Decretis; Defence of Dionysius | pp. 65-66 | Athanasius | c. 350 to 351; none |
+| Life of Antony | p. 43 | Athanasius | c. 357 |
+| Circular to the Bishops of Egypt and Libya | p. 61 | Athanasius | 356 to 357 |
+| Apology to Constantius; Defence of His Flight; History of the Arians | p. 40 | Athanasius | 357; 357; 358 |
+| Discourses I to III | pp. 30-31 | Athanasius | c. 358 |
+| Discourse IV | p. 31: "no cabe considerar a Atanasio como autor de este discurso" | Pseudo-Athanasius, pseudonymous | none |
+| De Synodis | p. 66 | Athanasius | 359 |
+| Tome to the Antiochenes; Letter to the Africans | pp. 59-60 | Athanasius, in the synods' names | 362; 369 |
+| Festal Letters | pp. 56-59 | Athanasius | 329 to 373 |
+| Letters to the Mareotis and to Alexandria from Sardica (XLVI, XLVII) | p. 69: Hefele doubts them, Schwartz and others hold them genuine | Athanasius, disputed | none |
+| Historia Acephala; the Festal Index | p. 25: a partial translation of a fourth-century Alexandrian chronicle; the Syriac collection's introduction | Anonymous | none |
+
+Robertson's own judgments, from introductions the build does not read, are copied into the works' `editorial_judgments`: the Statement of Faith genuine (overridden by Quasten), the Life of Antony "the balance of qualified opinion is on the side of the Athanasian authorship", and Discourse IV "stands on a footing of its own".
 
 ## Addendum (5.6b, 3 Dec 2026): Bernard's Letters (Eales, 1904)
 
 **Rule A.** Bernard (Doctor, 1830) passes by limit 2. The one letter Eales prints by another writer, Letter XXXIV, is Hildebert of Lavardin's to Bernard: bishop of Le Mans from 1096 and archbishop of Tours from 1125 until his death in 1133, who defended the Church's rights against Louis VI ([Catholic Encyclopedia, "Hildebert of Lavardin"](https://www.newadvent.org/cathen/07350b.htm)). His hesitation to acknowledge Innocent II, which Letter XXXVI answers, was not a schism: no Church act names him. It stays, credited to him as its work's author.
+
+## Addendum (5.6a, 4 Dec 2026): Chrysostom (NPNF1-13)
+
+**Rule A.** Chrysostom's commentary and homilies alone; limit 2 passes them.
+
+**Rule H.** Quasten (Spanish II, pp. 496 to 500): the commentary on Galatians, once a series of homilies, at Antioch after those on Corinthians (p. 496); the twenty-four on Ephesians at Antioch (p. 497); the fifteen on Philippians from the Constantinople years, against Baur's Antioch (p. 497); the twelve on Colossians at Constantinople in 399, just after Eutropius's fall (p. 498); the eleven on First and five on Second Thessalonians at Constantinople (p. 499); the eighteen on First and ten on Second Timothy, six on Titus and three on Philemon at Antioch (p. 500). None is doubted. Genuine.
+
+## Addendum (5.6a, 4 Dec 2026): Chrysostom (NPNF1-14)
+
+**Rule A.** Chrysostom's homilies alone; limit 2 passes them.
+
+**Rule H.** Quasten (Spanish II): the eighty-eight homilies on John, shorter and more polemical than those on Matthew, "probablemente hacia el año 391", at Antioch (p. 488); the thirty-four on Hebrews in his last year at Constantinople, 403 to 404, published after his death from the shorthand notes of Constantine, a priest of Antioch (p. 500). Neither is doubted. Genuine.
+
+## Addendum (5.6b, 4 Dec 2026): Anselm's Devotions (Webb, 1903) and Gaunilo
+
+Webb translated from Gerberon's edition as Migne reprints it (PL 158; his introduction), which prints under Anselm's name meditations and prayers that are not his. F. S. Schmitt's critical edition (*S. Anselmi Opera omnia*, vol. III, 1946, after Wilmart's *Auteurs spirituels*, 1932) admits 19 prayers and 3 meditations; its apparatus gives each one's Gerberon number ("prius N"). Read on archive.org: Webb's volume (`devotionofsant00anseuoft`) and Schmitt vols. III to V (`sanselmicantuari03anse`, `04anse`, `05anse`).
+
+**Rule H.** Anselm's: the Proslogion; Meditation II, "Terret me vita mea" (Schmitt Meditatio 1, prius II, vol. III p. 76); Meditation IV, "Anima christiana, anima de gravi morte resuscitata" (Meditatio 3, prius XI, p. 84); Prayer III, for friends (Oratio 18, prius XXIII, p. 71); Prayer IV, for enemies (Oratio 19, prius XXIV, p. 73); and the five letters (Epp. 13, 51, 264, 413, 414). Not Anselm's, absent from Schmitt: Meditation I, on the dignity and misery of human nature (Gerberon Med. I); Meditation III, against despair (Gerberon Med. VI); Prayer I, of praise and thanksgiving (Gerberon Or. XII); Prayer II, to the Holy Spirit (Gerberon Or. XIV, possibly John of Fécamp, unverified). Their authors are not established here; Wilmart's chapter on the meditations gathered under Anselm's name (*Auteurs spirituels*, pp. 173 ff.) and Benedicta Ward's introduction (1973) would settle them.
+
+**Rule A.** Anselm (Doctor, 1720) passes by limit 2. Gaunilo, a Benedictine monk of Marmoutier near Tours in the eleventh century, wrote *Pro insipiente* against the Proslogion ([Britannica, "Gaunilo"](https://www.britannica.com/biography/Gaunilo)); no source read records a condemnation, excommunication or schism. He stays, under his own name.
+
+## Addendum (5.6b, 4 Dec 2026): Henry Suso, the Little Book of Eternal Wisdom and the Life
+
+**Rule H.** Both works are Suso's. The *Little Book of Eternal Wisdom* (*Büchlein der ewigen Weisheit*, about 1328–30) is his own; the 1910 volume sets before it Walter Hilton's "Parable of the Pilgrim" from the *Scale of Perfection* in Augustine Baker's abridgement, credited to Hilton as its own work, and its foreword is C. H. McKenna's and its translator's note anonymous (both left out). The *Life* (the *Vita*, the first book of the *Exemplar*, which Suso put together about 1361–62, a few years before his death in 1366) is written in the third person about "the Servitor"; it rests partly on notes his spiritual daughter Elsbeth Stagel, a Dominican nun of Töss, took of his conversations, which he says he found and revised. How much of the text is hers is disputed; the book itself and the critical tradition present it as Suso's redaction, so it is credited to him, with the dispute in the document's note (Catholic Encyclopedia, "Blessed Henry Suso"; the research for this PR, 4 Dec 2026).
+
+**Rule A.** Suso was suspected in his lifetime for defending Meister Eckhart, and lost his lectorship after the Dominican chapter of 1330, but no Church act condemned either work, and neither was on the Index. Gregory XVI confirmed his cult in 1831. Hilton is already in the corpus (his *Scale* and *Treatise*). Nothing applies.
+
+## Addendum (5.6b, 4 Dec 2026): Catherine of Genoa's Life and Doctrine (New York, 1907)
+
+**Rule H.** The 1907 volume translates the *Vita e dottrina* tradition (Genoa, 1551). The Life was compiled after her death from the memoirs of her confessor Cattaneo Marabotto and her disciple Ettore Vernazza, and given its final shape by others, probably Battista Vernazza (von Hügel, *The Mystical Element of Religion*, 1908, as summarised by EBSCO Research Starters; Catholic Encyclopedia, "St. Catherine of Genoa", newadvent.org/cathen/03446b.htm; F. D'Alpa, *Caterina da Genova e i suoi biografi*, vol. 1, p. 13). The Spiritual Dialogue is not hers: von Hügel holds it the work of Battista Vernazza, c. 1547–50, a judgment the 1946 Sheed & Ward edition accepts (EWTN reprint, ewtn.com/catholicism/library/treatise-on-purgatory-9820); Bonzi (1960–62, as D'Alpa reports, p. 25) held its first part older. The Treatise on Purgatory is her teaching as her disciples recorded it; its authorship "has never been disputed" (EWTN), though its wording is not hers verbatim (D'Alpa, p. 18). Not confirmed: Groeschel's introduction to the Paulist volume (1979).
+
+**Rule A.** The Holy Office examined her writings and found in them doctrine enough to prove her sanctity (Catholic Encyclopedia); she was beatified in 1675 and canonised in 1737. D'Alpa (p. 65) reports the works in the Spanish (1575, 1583–84) and Portuguese (1581) Indexes, never the Roman; the Holy Office's approval supersedes them. Nothing applies.
+
+## Addendum (5.6b, 4 Dec 2026): John Tauler, The Inner Way (Hutton, 1901)
+
+**Rule H.** Hutton's contents marks where each of his thirty-six sermons was first printed: Leipzig, 1498, the first edition, printed from Strasbourg manuscripts said to be contemporary with Tauler; Basle, 1521; or Cologne, 1543, whose editor, Peter Canisius (Noviomagus), added sermons found chiefly at St Gertrude's in Cologne (archive.org, innerwaybeingthi00tauluoft, contents; Hutton's introduction, "The Versions of Tauler's Sermons"). Modern scholarship (Vetter's edition, 1910, from the manuscripts) accepts the 1498 sermons as Tauler's: II, III, X, XI, XIV, XVI to XXV, XXXV, XXXVI, and the three Instructions on confession (Vetter 58 to 60). Of the others, Sermon V is Meister Eckhart's (DW Pr. 4), VII contains an Eckhart fragment, IX and XIII are Cologne additions of uncertain authorship, and I, IV, VI, VIII, XII, XV and XXVI to XXXIV, first printed at Basle, are pseudo-Tauler. Only the 1498 sermons and the Instructions are built (Carter, 4 Dec 2026).
+
+**Rule A.** Tauler was a Dominican, never censured; the Holy Office's decree of 5 Feb 1688 concerns an Italian novena citing him, not his work (see the hit above). Nothing applies to the sermons built. Eckhart, whose propositions John XXII condemned (In agro dominico, 1329), is not built.
+
+## Addendum (5.6b, 5 Dec 2026): John of Ruusbroec, The Adornment of the Spiritual Marriage, The Sparkling Stone, The Book of Supreme Truth
+
+**Rule H.** All three are Ruusbroec's, in the Flemish of his own manuscripts (the Groenendaal codices), and none is doubted: the *Adornment* (*Die geestelike brulocht*, about 1335), *The Sparkling Stone* (*Vanden blinkenden steen*) and *The Book of Supreme Truth* (*Boecsken der verclaringhe*, also called the *Samuel*), which he wrote late in life to explain passages of the *Adornment* that had been misread. Underhill's introduction (1916) gives the same account.
+
+**Rule A.** Jean Gerson criticised the third book of the *Adornment* (about 1400) as tending to pantheism; Jan van Schoonhoven, a canon of Groenendaal, defended it, and no Church act followed. Ruusbroec's works were never on the Index. Pius X confirmed his cult (beatification) in 1908. Nothing applies.
+
+## Addendum (5.6b, 5 Dec 2026): Richard Rolle, The Fire of Love and The Mending of Life; The Cell of Self-Knowledge
+
+**Rule H, Rolle.** *Incendium Amoris* (about 1343) and *Emendatio Vitae* (about 1348-1349) are Rolle's, in Misyn's English of 1434-1435, as Comper's edition shows from the manuscripts (Corpus Christi College, Oxford, 236; Additional 37790). The Office of Rolle printed before them, its Legenda and Miracles, was written by the nuns of Hampole about 1380-1383, in the hope of his canonization; it is about him, not by him, and is left out.
+
+**Rule A, Rolle.** Rolle was never condemned; the office prepared for him was never authorised, and he was never canonized, but no Church act touches his works. Lollard writers later interpolated his English Psalter, a work not built here. Nothing applies.
+
+**Rule H, the Cell.** Gardner's introduction (1910): Benjamin is an English version of Richard of Saint Victor's *Benjamin Minor*, "certainly prior to Walter Hilton" (Horstman), with a close of the translator's own, and is ascribed with the Epistle of Prayer, the Epistle of Discretion and the treatise of discerning of spirits to the author of *The Cloud of Unknowing*, with whose works they travel in the manuscripts; the Doctrines are Catherine of Siena's sayings (she died in 1380) as Raymond of Capua's *Life* (finished 1395) gives them, by way of Caxton; the Song of Angels is Walter Hilton's (died 1396). The third treatise, extracts from the book of Margery Kempe printed by Wynkyn de Worde, is left out as the spec says.
+
+**Rule A, the Cell.** Catherine of Siena is a Doctor; Hilton, Richard of Saint Victor and the Cloud's author have no censure on record (Hilton and the Cloud are already in the corpus). Nothing applies.
+
+## Addendum (5.6b, 5 Dec 2026): Mechthild of Magdeburg, The Flowing Light of the Godhead (Bevan's selections)
+
+**Rule H.** *Das fließende Licht der Gottheit* is Mechthild's own, written about 1250 to 1282, its first six books as a Beguine at Magdeburg and the seventh at Helfta, gathered by her confessor Henry of Halle; it survives in Henry of Nördlingen's Alemannic version (Einsiedeln, Codex 277) and an earlier Latin translation. Bevan's titles are the book's chapter titles, as she says. Only her translated extracts are built; her own chapters about Mechthild are hers.
+
+**Rule A.** Mechthild was never condemned; her book drew criticism in her lifetime, which she records, but no Church act. She died at Helfta about 1282 (some date her death to 1294); she is venerated as a saint without formal canonization. Nothing applies.
+
+## Addendum (5.6b, 5 Dec 2026): Benson's Paradoxes of Catholicism (1913)
+
+**Rule H.** The sermons are Robert Hugh Benson's own, preached in England, in New York in Lent 1912 and as a course in S. Silvestro in Capite, Rome, in Lent 1913, as his preface (Easter 1913) says; the book prints them "in a much abbreviated form".
+
+**Rule A.** Benson, an Anglican clergyman, was received into the Catholic Church in September 1903 and ordained priest in 1904; the sermons are of 1912–1913, in his Catholic years, and he died in 1914. No Church act concerns the book. Nothing applies.
+
+## Addendum (5.6b, 5 Dec 2026): Manning's The Grounds of Faith (1852; the ninth edition)
+
+**Rule H.** The four lectures are Manning's own, given and published in 1852; the file is a later printing, the ninth edition, whose title page names him "Second Cardinal Archbishop of Westminster" (so after his creation as cardinal in 1875). CCEL's header gives "London: James Burns (1843)", the date of his Anglican sermons, which CCEL also holds; the text is the Catholic lectures.
+
+**Rule A.** Manning was received into the Catholic Church on 6 April 1851, so the lectures fall in his Catholic years. He was Archbishop of Westminster from 1865 and a cardinal from 1875; no Church act concerns this work. His Anglican sermons (CCEL `manning_henry/sermons01` to `sermons04`, 1843 to 1850) are before his reception and are not built. Nothing applies.
+
+## Addendum (5.6b, 5 Dec 2026): Benson's Lourdes (1914)
+
+**Rule H.** The account is Robert Hugh Benson's own, of a visit to Lourdes in August 1908, written for the *Ave Maria* and reprinted as a book in 1914 with his preface (Lent 1914).
+
+**Rule A.** Benson was received into the Catholic Church in September 1903; the visit and the book fall in his Catholic years, and the book carries a nihil obstat and an imprimatur (Southwark, 15 May 1914). No Church act concerns it. Nothing applies.
+
+## Addendum (5.6b, 5 Dec 2026): Gibbons's The Faith of Our Fathers (1876; the 1917 edition)
+
+**Rule H.** The book is James Gibbons's own, first published in December 1876, when he was Bishop of Richmond (the first preface is dated Richmond, 21 November 1876); he revised and enlarged it through its editions, and the file is the ninety-third (John Murphy, Baltimore, 1917), with his prefaces of 1879, 1895 and 1917.
+
+**Rule A.** Gibbons was a Catholic all his life; he was Archbishop of Baltimore from 1877 and a cardinal from 1886. No Church act concerns the book. Leo XIII's letter *Testem Benevolentiae* (1899), addressed to him, concerns the opinions called "Americanism", not this work. Nothing applies.
+
+## Addendum (5.6b, 6 Dec 2026): Rickaby's Moral Philosophy (1892; the fourth edition, 1918)
+
+**Rule H.** The manual is Joseph Rickaby's own, a volume of the Stonyhurst Philosophical Series (first edition 1892; his prefaces of 1905 and 1918).
+
+**Rule A.** Rickaby (1845–1932), an English Jesuit, was a Catholic all his life; the book carries the Society's and the diocese's nihil obstat, imprimi potest and imprimatur, and no Church act concerns it. Nothing applies.
+
+## Addendum (5.6b, 6 Dec 2026): Belloc's Europe and the Faith (1920)
+
+**Rule H.** The book is Hilaire Belloc's own (1920), his essay on the Faith as the soul of European history; the introduction states its thesis in the first person.
+
+**Rule A.** Belloc was a Catholic from birth; no Church act concerns the book. Nothing applies.
+
+## Addendum (5.6b, 6 Dec 2026): Campion's Ten Reasons (Rationes Decem, 1581), in Rickaby's English (1910)
+
+**Rule H.** The *Rationes Decem* are St Edmund Campion's own, printed secretly at Stonor Park in 1581 and left in the benches of St Mary's, Oxford, at the Commencement of 27 June 1581, as Pollen's introduction to this edition relates. Rickaby's translation is the fifth into English (Pollen's note).
+
+**Rule A.** Campion was martyred at Tyburn on 1 December 1581; he was beatified in 1886 and canonised in 1970 among the Forty Martyrs of England and Wales. No Church act concerns the book. Nothing applies.
+
+## Addendum (5.6b, 6 Dec 2026): Belloc's The Catholic Church and History (1926)
+
+**Rule H.** The book is Hilaire Belloc's own, a volume of the Calvert Series he edited (Macmillan, 1926); its editor's preface is "from the same pen".
+
+**Rule A.** Belloc was a Catholic from birth; the book carries a nihil obstat and an imprimatur (New York, 16 September 1926), and no Church act concerns it. Nothing applies.
+
+## Addendum (5.6b, 6 Dec 2026): Bede Jarrett's The Abiding Presence of the Holy Ghost in the Soul (1918)
+
+**Rule H.** The chapters and preface are Bede Jarrett's own (preface dated New York, 11 February 1918); the encyclical the book prints first is Leo XIII's and is not built from this file.
+
+**Rule A.** Jarrett (1881–1934), an English Dominican, was a Catholic all his life; the book carries the Order's nihil obstats and an imprimatur (New York, 21 March 1918), and no Church act concerns it. Nothing applies.
+
+## Addendum (5.6b, 6 Dec 2026): Balmes's Protestantism and Catholicity Compared (1842–1844; the Baltimore edition, 1851)
+
+**Rule H.** The book is Jaime Balmes's own, written in Spanish (*El protestantismo comparado con el catolicismo*, 1842–1844) and published in French at the same time; the English is Hanford and Kershaw's translation from the French (1849), revised for John Murphy's Baltimore edition (1851).
+
+**Rule A.** Balmes (1810–1848), a Spanish priest, was a Catholic all his life. He submitted the book to ecclesiastical authority before publishing it, as its closing declaration says, and no Church act concerns it. Nothing applies.
+
+## Addendum (5.6b, 6 Dec 2026): Poems of Gerard Manley Hopkins (Bridges's edition, 1918)
+
+**Rule H.** The poems are Hopkins's own, first published after his death by Robert Bridges, who arranged them and numbered them 1 to 74 (the Project Gutenberg transcription stops at 72); his notes give each poem's source and, where he knew it, its date.
+
+**Rule A.** Hopkins (1844–1889) was received into the Church by Newman on 21 October 1866, while an undergraduate at Balliol, and entered the Society of Jesus in 1868. On the chronology of Bridges's notes, four poems were written before then, or cannot be shown to be written after it: the Early Poems, No. 1 (For a Picture of St. Dorothea), No. 2 (Heaven-Haven) and No. 3 (The Habit of Perfection, its first autograph dated 18 and 19 January 1866), and No. 52 (Summa, "a contemporary autograph … written when he was still an undergraduate"), "all dating about 1866". Hopkins himself burned what he had written before he became a Jesuit, Bridges reports. Only No. 3's first draft is dated before the reception; No. 1 is "(in 1866?)", No. 2 undated, and an undergraduate's year ran to the summer of 1867. The build leaves the four out under rule A, as Carter decided on 6 Dec 2026 (NEEDS-CARTER); the poems of 1876 to 1889 (Nos. 4 to 51, the Deutschland begun in the winter of 1875) and the unfinished poems and fragments (53 to 72) are from his life as a Catholic and a Jesuit. Of the fragments, Bridges dates 54, 58, 59, 64, 65 and 69 from 1876 to 1889; the undated ones (53, 55 to 57, 60 to 63, 66, 68 and 70 to 72) he places among the drafts of those years, some on the same sheets as dated poems (No. 71 with a draft of No. 45, No. 56 with 44 to 47), and none is among the undergraduate poems he lists. The papers left at his death (H) alone would not date them: Nos. 1 and 2 are among them too. No Church act concerns them.
 
 ## Files
 

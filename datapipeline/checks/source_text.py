@@ -36,6 +36,7 @@ from bs4 import BeautifulSoup, Comment, NavigableString, Tag
 
 from checks.language import latin_runs, mostly_foreign
 from ingest import theologians
+from ingest import npnf204
 from ingest.papal_common import (CONTENTS_HEADING, PUBLICATION_NOTE, TRANSLATION_NOTE,
                                  contents_line, signed_notes)
 from ingest.church_fathers import (_NPNF_CARRIED, _ORDER_MARKED, _REPLACED_WORKS, REPLACING_WORKS,
@@ -262,11 +263,16 @@ def excluded_divs(path: str = REMOVALS_PATH) -> frozenset[tuple[str, str]]:
 # them is not part of any built work (NPNF2-04's other works wait for 5.6a; an NPNF volume
 # 5.6a adds has title pages, prolegomena and indexes around its works), so it is not read.
 # The adapter names the same divs (`ingest.church_fathers.VOLUME_WORKS` and `NPNF_WORKS`).
-VOLUME_SCOPE = {"npnf109.xml": ("iv", "v", "vi", "vii", "viii", "ix", "x", "xi", "xii", "xiii",
+VOLUME_SCOPE = {f"../{theologians.SOURCE_DIR}/anselm-devotions.xml": theologians.DEVOTIONS_SCOPE,
+                f"../{theologians.SOURCE_DIR}/tauler-inner_way.xml": theologians.TAULER_SCOPE,
+                f"../{theologians.SOURCE_DIR}/gardner-cell.xml": theologians.CELL_SCOPE,
+                "npnf109.xml": ("iv", "v", "vi", "vii", "viii", "ix", "x", "xi", "xii", "xiii",
                                 "xiv", "xv", "xvi", "xvii", "xviii", "xix"),
                 "npnf110.xml": ("iii",), "npnf111.xml": ("vi", "vii"),
                 "npnf112.xml": ("iv", "v"),
-                "npnf204.xml": ("vii.ii",), "anf09.xml": ("xii.iv",),
+                "npnf113.xml": ('iii.iii', 'iii.iv', 'iv.iii', 'iv.iv', 'iv.v', 'iv.vi', 'v.iii', 'v.iv', 'v.v', 'v.vi'),
+                "npnf114.xml": ("iv", "v"),
+                "npnf204.xml": ("vii.ii", *npnf204.DIVS), "anf09.xml": ("xii.iv",),
                 "npnf207.xml": ("ii", "iii", "iv"),
                 "npnf208.xml": ("vii", "viii", "ix"),
                 "npnf210.xml": ("iv.i", "iv.ii", "iv.iii", "iv.iv", "iv.v", "iv.vi", "iv.vii",
@@ -417,8 +423,13 @@ def gutenberg_units(path: str, source_file: str) -> list[SourceUnit]:
     between the START and END lines, before its notes heading; each note (and a note
     printed under its caller's paragraph, `ingest.theologians.NOTES_IN_PLACE`) is "note". A
     paragraph in capitals throughout is "heading"; the edition's front matter and
-    contents (`ingest.theologians.TEXT_APPARATUS`) are "apparatus"; a paragraph mostly in
-    another language is "withheld". unit_id is the paragraph's number (`p<k>`)."""
+    contents (`ingest.theologians.TEXT_APPARATUS`), the Corrigenda entries the build
+    applies (`applied_corrigenda`), and the editor's words cut from a paragraph
+    (`TEXT_FIXES` read as ""), are "apparatus"; a paragraph the adapter lists by number
+    (`NOT_BODY_PARAGRAPHS`) is what it lists; a paragraph mostly in another language is
+    "withheld", unless the adapter keeps it for the English it opens with
+    (`KEPT_FOREIGN_PARAGRAPHS`). A paragraph is read with the build's other corrections
+    (`ingest.theologians.TEXT_FIXES`). unit_id is the paragraph's number (`p<k>`)."""
     from ingest import gutenberg_text
     name = source_file.removeprefix(f"../{theologians.SOURCE_DIR}/")
     work = next(w for w in theologians.WORKS if w.file == name)
@@ -426,24 +437,47 @@ def gutenberg_units(path: str, source_file: str) -> list[SourceUnit]:
         raw = f.read().replace("\r\n", "\n")
     style = work.note_style
     paras, notes = gutenberg_text.split_notes(
-        gutenberg_text.paragraphs(gutenberg_text.book_text(raw)), style)
+        gutenberg_text.paragraphs(
+            gutenberg_text.book_text(raw, work.columns, work.book_fixes), work.verse),
+        style)
     texts = [t for t, _ in paras]
     calls = gutenberg_text.match_notes(texts, notes, style) if style else {}
     for (k, start), (_, end, _) in sorted(calls.items(), reverse=True):
         texts[k] = texts[k][:start] + texts[k][end:]
-    apparatus = theologians.text_apparatus(name, texts)
+    apparatus = theologians.text_apparatus(name, texts) \
+        | theologians.applied_corrigenda(name, texts)
+    # The words the build corrects (`theologians.TEXT_FIXES`) are read corrected, as the
+    # build applies them: after the apparatus is found. A fix that cuts words (read as "")
+    # is left to the loop below, which records the cut words as apparatus.
+    for k in range(len(texts)):
+        for printed, read in theologians.TEXT_FIXES.get((name, f"p{k + 1}"), ()):
+            if read:
+                texts[k] = texts[k].replace(printed, read)
+    _, _, paragraph_regions = theologians.not_body(source_file)
+    kept = theologians.KEPT_FOREIGN_PARAGRAPHS.get(name, frozenset())
     # A note printed under its caller's paragraph (`theologians.NOTES_IN_PLACE`).
     in_place = (theologians.in_place_notes(texts, apparatus)
                 if name in theologians.NOTES_IN_PLACE else {})
     for k, n in in_place.items():
         texts[k - 1] = texts[k - 1].replace(f"[{n}]", "")
     units = []
+    # The editor's own words cut from a paragraph (`theologians.TEXT_FIXES` read as "")
+    # are apparatus, not body.
+    for (file, pid), fixes in theologians.TEXT_FIXES.items():
+        if file == name:
+            k = int(pid.removeprefix("p")) - 1
+            for printed, read in fixes:
+                if not read and printed in texts[k]:
+                    texts[k] = texts[k].replace(printed, "")
+                    units.append(SourceUnit(source_file, pid, printed, "apparatus"))
     for k, text in enumerate(texts):
         letters = [c for c in text if c.isalpha()]
         region = ("apparatus" if k in apparatus
+                  else paragraph_regions[f"p{k + 1}"] if f"p{k + 1}" in paragraph_regions
                   else "note" if k in in_place
                   else "heading" if letters and all(c.isupper() for c in letters)
-                  else "withheld" if mostly_foreign(text) else "body")
+                  else "withheld" if mostly_foreign(text) and f"p{k + 1}" not in kept
+                  else "body")
         units.append(SourceUnit(source_file, f"p{k + 1}", text, region))
     units += [SourceUnit(source_file, None, text, "note") for _, text, _ in notes]
     return [u for u in units if u.text.strip()]

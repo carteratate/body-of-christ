@@ -69,10 +69,15 @@ def render(workdirs: list[WorkDir]) -> str:
         out.append(f"<h1>{html.escape(wd.config.title)}</h1>{note}"
                    f"<p>{result.checked} of {result.required} checked.</p>")
         passages = {p.id: p for p in wd.passages()}
+        # A verdict the gate no longer counts, because the text changed after it, shows as
+        # to check again, not as its old result.
+        stale = set(result.stale)
         for e in check["sample"]:
             p = passages[e["id"]]
             state = ""
-            if e["result"] == "matches":
+            if e["result"] != "pending" and e["id"] in stale:
+                state = "<span class=diff>Check again (text changed)</span>"
+            elif e["result"] == "matches":
                 state = "<span class=done>Matches</span>"
             elif e["result"] == "differences":
                 state = f"<span class=diff>Differs: {html.escape(e['differences'] or '')}</span>"
