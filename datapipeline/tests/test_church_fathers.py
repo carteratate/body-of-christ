@@ -1509,6 +1509,9 @@ def test_npnf209_philippopolis_creed_is_cut(hilary):
 def test_npnf209_words_around_a_note_stay_apart(hilary):
     text = " ".join(p.content for d in hilary.values() for p in d.passages)
     assert "Let us make manwas" not in text
+    assert "heavens, or Thou hast made the Maker" in text       # a space lost at italics
+    assert _labels(hilary["ii.vi.ii"]) == ["Homily on Psalm I", "Homily on Psalm LIII (LIV)",
+                                           "Homily on Psalm CXXX (CXXXI)"]
     labels = _labels(hilary["iii.iv"])
     assert not [l for l in labels if "purposefor" in l]
     # The Exposition's heading inside III, 8 stays, marked.

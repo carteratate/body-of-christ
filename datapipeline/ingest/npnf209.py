@@ -119,10 +119,12 @@ def prepare(root, parent_map) -> None:
     CONTINUES.clear()
     RUNS.clear()
     divs = {e.get("id"): e for e in root.iter() if e.get("id")}
-    # The transcription loses the space after "Blasphemia" in Hilary's caption over it.
-    for i in divs[f"{_SYN}-p17"].iter("i"):
-        if (i.text or "").startswith("composed"):
-            i.text = " " + i.text
+    # The transcription loses a space at the italics: after "Blasphemia" in Hilary's
+    # caption over it, and before "Thou hast made" in De Trinitate III 22.
+    for pid, start in ((f"{_SYN}-p17", "composed"), ("ii.v.ii.iii-p37", "Thou hast made")):
+        for i in divs[pid].iter("i"):
+            if (i.text or "").startswith(start):
+                i.text = " " + i.text
     for q in QUOTES:
         # The work's paragraphs in reading order, wherever its sections now hold them.
         ids = [b.get("id") for e in root.iter() if e.tag.startswith("div")
@@ -239,7 +241,9 @@ def head(elem) -> Head:
 def head_of(elem) -> Head:
     blocks = [b for b in direct_blocks(elem) if _text(b)]
     lines = [b for b in blocks if _is_line(b)]
-    title = " ".join((elem.get("title") or "").split()).rstrip(" .")
+    # The homilies' titles print both psalm numbers with stops: "Psalm LIII. (LIV.)".
+    title = re.sub(r"\.(?=\s*\(|\))", "",
+                   " ".join((elem.get("title") or "").split()).rstrip(" ."))
     # The Exposition numbers its chapters afresh in each book: the label names the book.
     book = re.match(r"^iii\.iv\.([ivx]+)\.", elem.get("id") or "")
     for b in lines:

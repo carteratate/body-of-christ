@@ -108,15 +108,15 @@ PASSAGE_NOTES: dict[str, Note | None] = {
     "From Hefele's account of the session, in W. R. Clark's translation (1896).": HEFELE,
     "Translated from another recension of this canon.": RECENSION,
     # 5.6a part 2: De Decretis 27 (Carter, 3 Dec 2026).
+    "Athanasius here quotes two passages of Origen, left out because the Church condemned "
+    "Origen by name.": caution(
+        "incomplete", "Two passages of Origen quoted here are left out: the Church "
+                      "condemned Origen by name."),
     # 5.6a part 2, NPNF2-09: De Synodis 34 (Carter, 6 Dec 2026).
     "Hilary here comments on the creed of the Eastern bishops at Philippopolis (343), which is left out because the Council of Sardica condemned their leaders by name.": caution(
         "incomplete", "The creed Hilary comments on here, of the Eastern bishops at "
                       "Philippopolis (343), is left out: the Council of Sardica condemned "
                       "their leaders by name."),
-    "Athanasius here quotes two passages of Origen, left out because the Church condemned "
-    "Origen by name.": caution(
-        "incomplete", "Two passages of Origen quoted here are left out: the Church "
-                      "condemned Origen by name."),
     # The rejected-voice label says "condemned"; the sentence's absence is the caution,
     # and the caution names the bull that states the council's verdict (5.9).
     "Articles the council condemned, not its teaching. Its sentence is not available on "
