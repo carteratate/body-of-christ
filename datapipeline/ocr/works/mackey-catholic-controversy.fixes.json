@@ -10232,5 +10232,11 @@
   "find": "imitation of the Apostles? I Now for this",
   "replace": "imitation of the Apostles?‡ Now for this",
   "why": "p. 124: the double dagger calling the page-foot note was read as a capital 'I'; written as the mark so the build takes it off (Carter's check)."
+ },
+ {
+  "passage": "0352",
+  "find": "the insolence of Zwinglet and other",
+  "replace": "the insolence of Zwingle† and other",
+  "why": "p. 349: the dagger calling the page-foot note was read as a 't' joined to 'Zwingle'; written as the mark so the build takes it off (Sol review)."
  }
 ]

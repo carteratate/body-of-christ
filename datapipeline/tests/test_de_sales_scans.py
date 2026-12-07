@@ -22,6 +22,13 @@ def _data(*paragraphs, continues=()):
     ("the third Council of Carthage J (at which", "the third Council of Carthage (at which"),
     ("as says the Scripture: ''' whence the Jews", "as says the Scripture: whence the Jews"),
     ("the imitation of the Apostles?‡ Now for this", "the imitation of the Apostles? Now for this"),
+    ("by the word of Christ.X My best chance", "by the word of Christ. My best chance"),
+    ("I appeal to yourselves.J", "I appeal to yourselves."),
+    ("the sixth general Council f), the book", "the sixth general Council), the book"),
+    ("from the eternal confusion. J", "from the eternal confusion."),
+    ("the great Vincent of LerinsJ also call", "the great Vincent of Lerins also call"),
+    ("in his Institutions (c. 5, § 10), where", "in his Institutions (c. 5, § 10), where"),
+    ("the insolence of Zwingle† and other", "the insolence of Zwingle and other"),
 ])
 def test_note_calls_come_off(ocr, clean):
     assert D.strip_note_calls(ocr) == clean
@@ -60,6 +67,13 @@ def test_parts_articles_and_chapters_make_the_sections():
     assert chapter.paragraphs[-1] == "I well know that the Scripture is a rule."
     # A chapter under a Part alone is level 2, under an Article level 3.
     assert sections[1].heads["CHAPTER I."] == 2 and chapter.heads["CHAPTER I."] == 3
+
+
+def test_a_passage_that_runs_on_shows_the_paragraph_it_finishes():
+    data = _data(["AUTHOR'S GENERAL INTRODUCTION.", "The living voice has a cer-"],
+                 ["tain secret strength."], continues={2})
+    assert D.reader_view(data, "0002") == [("The living voice has a certain secret strength.",
+                                            "text")]
 
 
 def test_the_check_page_shows_what_the_build_leaves_out():
