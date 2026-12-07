@@ -127,6 +127,14 @@ FATHERS_DATES = {
     _CF + "npnf206/vi.vii": (406, "406", "III (Spanish), Jerome, pp. 282-283"),
     _CF + "npnf206/vi.viii": (397, "397", "III (Spanish), Jerome, pp. 280-281"),
     _CF + "npnf206/vi.ix": (415, "415", "III (Spanish), Jerome, pp. 282-283"),
+    # NPNF2-11 (5.6a part 2): Quasten vol. IV, read in the Spanish edition (Patrología III,
+    # BAC 1981). The Institutes come before the Conferences, whose first part followed
+    # Castor's death in 425 or 426; the second was finished in 427, the third in 428-429.
+    _CF + "npnf211/iii": (434, "434", "III (Spanish), Vincent of Lérins, p. 663"),
+    _CF + "npnf211/iv.iii": (420, "between 420 and 426", "III (Spanish), John Cassian, "
+                             "pp. 616-619"),
+    _CF + "npnf211/iv.iv": (425, "425 to 429", "III (Spanish), John Cassian, p. 619"),
+    _CF + "npnf211/iv.vii": (430, "430", "III (Spanish), John Cassian, p. 621"),
     _CF + "apostolic-fathers/ii.ii": (96, "c. 96", "I, Clement of Rome"),
     _CF + "apostolic-fathers/iv.ii": (110, "c. 110 to 135",
                                       "I, Polycarp (Harrison's two letters)"),
@@ -315,6 +323,7 @@ _TREATISE = ("apostolic-fathers/viii.ii", "apostolic-fathers/viii.iii",
 FATHERS_GENRES = {
     **{_CF + k: "letter" for k in _LETTER},
     _CF + "npnf206/v": "letter",
+    **{_CF + f"npnf211/{k}": "treatise" for k in ("iii", "iv.iii", "iv.iv", "iv.vii")},
     **{_CF + f"npnf206/vi.{k}": "treatise" for k in ("iv", "v", "vi", "vii", "viii", "ix")},
     **{_CF + f"npnf206/vi.{k}": "other" for k in ("i", "ii", "iii")},
     **{_CF + k: "treatise" for k in _TREATISE},
@@ -453,6 +462,10 @@ TRANSLATION_BY_KEY = {
                                           "(1893)"
        for k in ("v", "vi.i", "vi.ii", "vi.iii", "vi.iv", "vi.v", "vi.vi", "vi.vii", "vi.viii",
                  "vi.ix", "vii")},
+    # NPNF2-11 (5.6a part 2): each part's title page.
+    "church-fathers/npnf211.xml#iii": "C. A. Heurtley (1894)",
+    **{f"church-fathers/npnf211.xml#{k}": "Edgar C. S. Gibson (1894)"
+       for k in ("iv.iii", "iv.iv", "iv.vii")},
     # NPNF1-11 (5.6a): the Oxford translations of Acts and Romans, revised by Stevens.
     "church-fathers/npnf111.xml#vi": ("J. Walker, J. Sheppard and H. Browne, revised by "
                                       "George B. Stevens (1889)"),

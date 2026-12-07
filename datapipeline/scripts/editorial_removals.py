@@ -60,6 +60,7 @@ ITEM_FILES = {"npnf204.xml": "5.6a", "npnf109.xml": "5.6a",
               "npnf114.xml": "5.6a", "npnf101.xml": "5.6a",
               "npnf207.xml": "5.6a", "npnf208.xml": "5.6a",
               "npnf210.xml": "5.6a", "npnf212.xml": "5.6a", "npnf213.xml": "5.6a", "npnf206.xml": "5.6a",
+              "npnf211.xml": "5.6a",
               "dionysius-works.xml": "5.6a",
               "anf09.xml": "1-clement"}
 # Works whose item is not their file's, by source key: NPNF2-04's On the Incarnation is
@@ -108,6 +109,23 @@ EXCERPT = 120
 # Sentences the judgment scan flags that were read and are not about who wrote a work
 # (sha1 of the sentence -> why). Filled from the review of the flagged list.
 NOT_JUDGMENTS: dict[str, str] = {
+    # 5.6a part 2, NPNF2-11: Gazet's chapter titles in On the Incarnation (the label carries
+    # them), on what is ascribed to Christ's two natures, not on who wrote a work.
+    "463f9b831c5d": "On the Incarnation V 7's title: ascribed to man",
+    "1e3b7f5f28f2": "On the Incarnation V 9's title: attributed to Christ",
+    "e4291a2c7b80": "On the Incarnation VI 22's title: ascribe to God",
+    "569d14887ff1": "On the Incarnation VII 17's title: ascribed to the Holy Ghost",
+    "7cd1d0e8c89e": "On the Incarnation VII 21's title: ascribed to Christ",
+    "64d7230b22f3": "On the Incarnation VII 22's title: ascribed to the Spirit",
+    # The Conferences' and Institutes' chapter titles (the label carries them), on doctrine
+    # and the spiritual life, not on who wrote a work.
+    "1f94a81a610a": "Conference VIII 5's title: held in a doubtful way",
+    "a13d7c618c77": "Conference IX 22's title: the Lord's Prayer, etc.",
+    "d852b400a407": "Conference XIII 2's title: merit ascribed to the man",
+    "a17a2e5a9131": "Conference XIII 12's title: good will attributed to grace",
+    "bb543a5c80c7": "Conference XIV 12's title: forgetfulness of cares",
+    "bdf0eaa0e686": "Conference XX 9's title: forgetfulness of sin",
+    "853636e2e7a9": "Institutes VIII 4's title: passions ascribed to God",
     # 5.6a part 2, NPNF2-06: Fremantle's summaries over the letters and treatises (cut), on
     # their content, not on who wrote them.
     "a5aeab202b9a": "Jerome's editor's summary (Letter LXI): repent",

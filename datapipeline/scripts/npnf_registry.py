@@ -72,7 +72,10 @@ ITEM = "5.6a"
 # NPNF1-01 rm-18001 to rm-18299, NPNF1-04 rm-18301 to rm-18599, NPNF1-05 rm-18601 to
 # rm-18899, NPNF1-06 rm-18901 to rm-19199, NPNF1-07 rm-19201 to rm-19499, NPNF1-08
 # rm-19501 to rm-19799, and the two Chrysostom additions rm-19801 to rm-19999.
-IDS = ((18001, 18299),)
+# NPNF2-11 (Vincent of Lérins and John Cassian, 5.6a part 2) takes rm-20801 to rm-21199 of
+# part 2's second block, after NPNF2-09's (rm-20001 to rm-20399) and NPNF2-05's (rm-20401
+# to rm-20799).
+IDS = ((20801, 21199),)
 COLLECTION = "church-fathers"
 NOTE_RULE = "common._p_text_without_notes"
 NOTE_DETAIL = ("Translator and editor footnotes (ThML <note>) printed inline in the passages; "
@@ -258,6 +261,8 @@ _DOCTOR_212 = ("{} is a Doctor of the Church: limit 2 passes his works whatever 
 R1_DIONYSIUS = R1_ADDENDUM.replace("(Basil)", "(Pseudo-Dionysius)")
 R1_EPHREM = R1_ADDENDUM.replace("(Basil)", "(Ephrem and Aphrahat, NPNF2-13)")
 R1_JEROME = R1_ADDENDUM.replace("(Basil)", "(Jerome, NPNF2-06)")
+R1_CASSIAN = R1_ADDENDUM.replace("(Basil)", "(Vincent of Lérins and John Cassian, NPNF2-11)")
+QUASTEN_III = "Quasten, Patrología III (BAC 1981)"
 # An unknown author, presumed in communion (Decision log "Unknown authors"), whose corpus
 # is a received work (rule D, as 5.6a's spec records).
 _DIONYSIUS_RULE_A = {"applies": False, "communion_start": None, "communion_end": None,
@@ -275,6 +280,43 @@ _PRESUMED = {"applies": False, "communion_start": None, "communion_end": None,
              "work_date": None, "chronology_source": None, "church_acts": [],
              "decision": "include"}
 RULE_A = {
+    # NPNF2-11 (5.6a part 2): Vincent of Lérins and John Cassian, both in communion when
+    # they wrote, and venerated as saints; no council or pope condemns either by name or
+    # any of these works. The Gelasian Decree's list, which names Cassian, does not count
+    # (rule A); the Second Council of Orange (529) condemned propositions on grace, naming
+    # no writer or work. Ambrose and Leporius, quoted at paragraph length, were in
+    # communion when they wrote.
+    "church-fathers/npnf211/iii": {
+        "applies": True, "communion_start": None, "communion_end": None,
+        "work_date": "0434-01-01",
+        "chronology_source": f"{QUASTEN_III}, Vincent of Lérins, pp. 662-668",
+        "church_acts": [], "decision": "include",
+        "decision_basis": "Vincent of Lérins was a priest of the monastery of Lérins, in "
+                          "communion, when he wrote the Commonitory in 434; no council or pope "
+                          "condemns him or it, and Vatican I's Dei Filius takes its last "
+                          "sentence from its chapter 23. The reading of it as aimed at "
+                          "Augustine is not a condemnation, and Quasten reports it now "
+                          "abandoned. Ambrose's words it quotes at length are credited to him "
+                          f"({R1_CASSIAN})."},
+    **{f"church-fathers/npnf211/{div}": {
+        "applies": True, "communion_start": None, "communion_end": None,
+        "work_date": date,
+        "chronology_source": f"{QUASTEN_III}, John Cassian, pp. 615-628",
+        "church_acts": [], "decision": "include",
+        "decision_basis": "John Cassian was a priest at Marseilles, in communion, when he wrote "
+                          "the Institutes, the Conferences and On the Incarnation (c. 420 to "
+                          "430), and was venerated as a saint at once in East and West "
+                          "(Quasten); no council or pope condemns him or these works by name. "
+                          "The Gelasian Decree, which lists his works among the apocrypha, "
+                          "does not count (rule A), and the Second Council of Orange (529) "
+                          "condemned propositions on grace, naming no writer or work"
+                          + (", so Conference XIII stays" if div == "iv.iv" else "")
+                          + ("; Leporius's recantation, which it quotes at length, is "
+                             "credited to him, written after his reconciliation"
+                             if div == "iv.vii" else "")
+                          + f" ({R1_CASSIAN})."}
+       for div, date in (("iv.iii", "0420-01-01"), ("iv.iv", "0425-01-01"),
+                         ("iv.vii", "0430-01-01"))},
     **{f"church-fathers/npnf204/{div}": {
         **_DOCTOR_RULE_A,
         "decision_basis": "Athanasius is a Doctor of the Church: limit 2 passes his works "
@@ -835,7 +877,10 @@ TRANSLATORS = {"npnf110.xml#iii": "George Prevost; revised by M. B. Riddle",
                   for k in ("xii.ii", "xiii.ii", "xvii.ii", "xviii.ii", "xix.ii", "xx.ii")},
                "npnf204.xml#xvi.ii": "H. Ellershaw",
                **{f"npnf204.xml#{k}": "Henry Burgess; revised by Miss Payne Smith"
-                  for k in ("xxv.iii.ii", "xxv.iii.iii")}}
+                  for k in ("xxv.iii.ii", "xxv.iii.iii")},
+               # NPNF2-11: each part's title page.
+               "npnf211.xml#iii": "C. A. Heurtley",
+               **{f"npnf211.xml#{k}": "Edgar C. S. Gibson" for k in ("iv.iii", "iv.iv", "iv.vii")}}
 # A volume's shared facts where its only row is a built work's, whose own facts differ
 # (On the Incarnation's row records that its translation was first printed in 1885).
 VOLUME_FACTS = {"church-fathers/npnf204.xml": {

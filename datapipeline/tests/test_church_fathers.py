@@ -103,8 +103,9 @@ def test_split_passages_have_complete_reader_boundaries():
     # built only to be recorded as left out); 193 with Ephrem's five and Aphrahat's
     # Demonstrations (NPNF2-13, 5.6a part 2; the Epiphany's Hymn II left out as a duplicate);
     # 204 with Jerome's letters, nine treatises and prefaces (NPNF2-06);
-    # 205 with Augustine's Letters (NPNF1-01).
-    assert len(docs) == 205
+    # 205 with Augustine's Letters (NPNF1-01); 209 with Vincent's Commonitory and
+    # Cassian's three works (NPNF2-11).
+    assert len(docs) == 209
     for doc in docs:
         groups = defaultdict(list)
         for passage in doc.passages:
@@ -1657,3 +1658,67 @@ def test_npnf206_ezra_preface_keeps_its_extract(jerome):
     assert ezra and ezra[0].startswith("\u201cThe serpent may hiss")
     assert "Cut off my tongue" in ezra[0]
     assert "This Preface is addressed to Domnio" not in ezra[0]
+
+
+
+# ------------------------------------------------------------------ 5.6a part 2: NPNF2-11
+
+@pytest.fixture(scope="module")
+def cassian():
+    return {d.metadata["source_key"].split("#")[1]: d
+            for d in build_documents(os.path.join(_SRC, "npnf211.xml"))}
+
+
+def _cassian_labels(document):
+    return list(dict.fromkeys(p.chapter_label for p in document.passages))
+
+
+def test_npnf211_builds_vincent_and_cassian(cassian):
+    assert {k: (d.title, d.author) for k, d in cassian.items()} == {
+        "iii": ("The Commonitory", "Vincent of Lérins"),
+        "iv.iii": ("The Institutes", "John Cassian"),
+        "iv.iv": ("The Conferences", "John Cassian"),
+        "iv.vii": ("On the Incarnation of the Lord, Against Nestorius", "John Cassian")}
+    institutes = _cassian_labels(cassian["iv.iii"])
+    assert institutes[0] == "Preface"                        # to Castor, moved in
+    assert institutes[1] == "Book I, Chapter I. Of the Monk's Girdle"
+    # The three parts of the Conferences are one document, each conference a work.
+    conferences = cassian["iv.iv"]
+    titles = [w.title for w in conferences.works]
+    assert titles[0] == "Preface to Conferences I to X"
+    assert "Conference XIII: The Third Conference of Abbot Chæremon. On the Protection of God" \
+        in titles
+    assert titles[-1] == "Conference XXIV: Conference of Abbot Abraham. On Mortification"
+    assert len(titles) == 3 + 22                 # Conferences XII and XXII are not translated
+    assert _cassian_labels(cassian["iii"])[0] == "Chapter I. The Object of the Following Treatise"
+
+
+def test_npnf211_editors_matter_and_latin_are_cut(cassian):
+    text = "\n".join(p.content for d in cassian.values() for p in d.passages)
+    assert "This Conference is omitted" not in text and "Not translated" not in text
+    assert "We have thought best to omit" not in text
+    assert "Nam quod semel per escarum" not in text           # rule E
+    labels = [p.chapter_label for d in cassian.values() for p in d.passages]
+    assert "Conference II, Chapter XXIII" in labels             # its Latin title not given
+    assert not any("Quemadmodum" in label for label in labels)
+    # The Commonitory's sections read as numbers, not in brackets.
+    assert cassian["iii"].passages[0].content.startswith("1. I, Peregrinus")
+
+
+def test_npnf211_quoted_writers_are_credited(cassian):
+    authors = {w.title: w.author for d in cassian.values() for w in d.works}
+    assert authors["Ambrose, On the Christian Faith, Book III"] == "Ambrose"
+    assert authors["Leporius's recantation, to the bishops of Gaul"] == "Leporius"
+
+
+def test_npnf211_references_are_unique(cassian):
+    for d in cassian.values():
+        refs = [p.reference for p in d.passages]
+        assert len(refs) == len(set(refs)), d.title
+
+
+def test_npnf211_scripture_notes_are_footnotes(cassian):
+    refs = [f["text"] for d in cassian.values() for p in d.passages
+            for f in ((p.metadata or {}).get("footnotes") or [])]
+    assert any(r.startswith("S. Matt. ") for r in refs)
+    assert not any(r.lower().startswith("ib") for r in refs)

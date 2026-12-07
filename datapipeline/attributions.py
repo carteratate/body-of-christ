@@ -547,6 +547,28 @@ for _div in ("v", "vi.i", "vi.ii", "vi.iii", "vi.iv", "vi.v", "vi.vi", "vi.vii",
         "certainty": "genuine",
         "basis": f"Quasten, Patrología III (BAC 1981), pp. 270-283; {R1_JEROME}"}
 
+# NPNF2-11 (5.6a part 2): Vincent's Commonitory and Cassian's three works. Quasten doubts
+# none of them (vol. IV, Spanish III, pp. 615-628, 662-668); the Objectiones Vincentianae,
+# which some gave Vincent, are not in the volume.
+R1_CASSIAN = f"{R1}, 5.6a addendum (Vincent of Lérins and John Cassian, NPNF2-11)"
+DOCUMENTS["church-fathers/npnf211/iii"] = {
+    "certainty": "genuine",
+    "basis": f"Quasten, Patrología III (BAC 1981), pp. 662-668; {R1_CASSIAN}"}
+for _div in ("iv.iii", "iv.iv", "iv.vii"):
+    DOCUMENTS[f"church-fathers/npnf211/{_div}"] = {
+        "certainty": "genuine",
+        "basis": f"Quasten, Patrología III (BAC 1981), pp. 615-628; {R1_CASSIAN}"}
+# Conference XIII, on the protection of God: kept (rule A names no act against Cassian or
+# it), with a note on its account of how good will begins (XIII 8, 11), which Prosper of
+# Aquitaine answered and the Second Council of Orange (529, canons 5 to 7) taught against,
+# as Cyprian's Letter 74 carries one on rebaptism.
+WORKS[("church-fathers/npnf211/iv.iv", "iv.v.iv")] = {
+    "author": "John Cassian", "certainty": "genuine",
+    "notes": "Its view that good will can begin in us before grace helps it was not adopted "
+             "by the Church: the Second Council of Orange (529) taught that even the "
+             "beginning of faith is God's gift.",
+    "basis": f"Quasten, Patrología III (BAC 1981), pp. 620, 626-627; {R1_CASSIAN}"}
+
 # The Creed of Nicaea Letter 125 quotes in Greek is cut under rule E
 # (`ingest.church_fathers.NOT_ENGLISH`).
 _CREED_NOTE = ("The Creed of Nicaea, which this letter quotes in full, is omitted: the "
