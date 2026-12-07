@@ -7725,10 +7725,20 @@
  },
  {
   "collection": "theologians",
-  "path": "theologians/hopkins-1918/nos-73-74.txt",
-  "sha256": "377578936da17a20bac8d2c450e4556994a126493b411ef129652b0dfa80dbe5",
-  "bytes": 1671,
-  "url": "https://commons.wikimedia.org/wiki/File:Poems_of_Gerard_Manley_Hopkins,_1918.djvu",
+  "path": "theologians/hopkins-1918/page-110.wiki",
+  "sha256": "28ef1f3e9531d19388a31a6b679f63b565f6e1c09c235809be95c0213ddc1c9d",
+  "bytes": 1025,
+  "url": "https://en.wikisource.org/w/index.php?title=Page:Poems_of_Gerard_Manley_Hopkins,_1918.djvu/110&action=raw&oldid=6582297",
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-06",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/hopkins-1918/page-111.wiki",
+  "sha256": "7430ac73955c60ddd283479983b0fe0b129e593888b1fc84cd6dd8cb5b3510f4",
+  "bytes": 544,
+  "url": "https://en.wikisource.org/w/index.php?title=Page:Poems_of_Gerard_Manley_Hopkins,_1918.djvu/111&action=raw&oldid=13174676",
   "acquired": "2026-12-06",
   "hashed_on": "2026-12-06",
   "role": "adapter-input"

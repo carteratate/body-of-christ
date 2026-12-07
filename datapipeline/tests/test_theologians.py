@@ -262,7 +262,12 @@ def test_source_lock_reads_the_theologians_folder():
     from scripts import source_lock as SL
 
     inputs = SL._ADAPTER_DIRS["theologians"]()
-    assert inputs == {f"theologians/{w.file}": w.url for w in T.WORKS}
+    assert inputs == {**{f"theologians/{w.file}": w.url for w in T.WORKS},
+                      **{f"theologians/{p}": u for p, u in T.HOPKINS_1918_PAGES.items()}}
+    # Hopkins's Nos. 73 and 74, read from Wikisource's pages (`supplement`), are inputs.
+    assert SL._role_and_url(SL.SOURCES, "theologians", "theologians/hopkins-1918/page-110.wiki",
+                            None, {}) == ("adapter-input", T.HOPKINS_1918_PAGES[
+                                "hopkins-1918/page-110.wiki"])
     assert SL._role_and_url(SL.SOURCES, "theologians", "theologians/teresa-life.xml",
                             None, {}) == ("adapter-input", "https://ccel.org/ccel/t/teresa/life.xml")
     assert SL._role_and_url(SL.SOURCES, "theologians", "theologians/other.xml", None, {}) \

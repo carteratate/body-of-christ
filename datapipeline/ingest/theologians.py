@@ -98,6 +98,11 @@ SUSO_LIFE_NOTE = ("Written in the third person about \"the Servitor\" and finish
 WISDOM_NOTE = ("Translated from Cardinal Diepenbrock's German, with Walter Hilton's \"Parable "
                "of the Pilgrim\", from the Scale of Perfection in Augustine Baker's "
                "abridgement, set before it.")
+# Wikisource's proofread transcription of the 1918 edition's pp. 91 and 92 (Nos. 73 and 74),
+# by the revision read (`ThmlWork.supplement`; the lock's URLs).
+HOPKINS_1918_PAGES = {
+    "hopkins-1918/page-110.wiki": "https://en.wikisource.org/w/index.php?title=Page:Poems_of_Gerard_Manley_Hopkins,_1918.djvu/110&action=raw&oldid=6582297",
+    "hopkins-1918/page-111.wiki": "https://en.wikisource.org/w/index.php?title=Page:Poems_of_Gerard_Manley_Hopkins,_1918.djvu/111&action=raw&oldid=13174676"}
 HOPKINS_NOTE = ("Written between 1875 and 1889 and first published in 1918, in Robert "
                 "Bridges's edition.")
 HANFORD_KERSHAW_1851 = "Hanford and Kershaw (1849), revised (Baltimore, 1851)"
@@ -134,13 +139,15 @@ class ThmlWork:
     note_style: gutenberg_text.NoteStyle | None = None
     verse: bool | str = False  # a poem: its indented blocks are verse, or every block
                                # after the heading named (`gutenberg_text.paragraphs`)
-    # (file, paragraph): a file under sources/theologians/ of text the transcription lacks,
-    # put in before that paragraph (`gutenberg_text.supplemented`).
-    supplement: tuple[str, str] | None = None
+    # (pages, paragraph): Wikisource pages under sources/theologians/ of text the
+    # transcription lacks, put in before that paragraph (`gutenberg_text.supplemented`).
+    supplement: tuple[tuple[str, ...], str] | None = None
 
-    def supplement_path(self) -> tuple[str, str] | None:
-        return (None if self.supplement is None
-                else (os.path.join(_SRC, self.supplement[0]), self.supplement[1]))
+    def supplement_path(self) -> tuple[tuple[str, ...], str] | None:
+        if self.supplement is None:
+            return None
+        pages, before = self.supplement
+        return tuple(os.path.join(_SRC, p) for p in pages), before
 
     @property
     def source_key(self) -> str:
@@ -2135,8 +2142,8 @@ def _balmes_chapters(root):
 # Poems of Gerard Manley Hopkins, now first published, edited with notes by Robert Bridges
 # (Humphrey Milford, 1918; Project Gutenberg eBook 22403): Hopkins's preface on his prosody,
 # the Poems of 1876-1889 (Nos. 4 to 51) and the Unfinished Poems and Fragments (53 to 74;
-# 73 and 74, two drafts from his papers, which the transcription lacks, are added from the
-# 1918 edition's scan, `ThmlWork.supplement`),
+# 73 and 74, two drafts from his papers, which the transcription lacks, are added from
+# Wikisource's proofread transcription of the 1918 edition's scan, `ThmlWork.supplement`),
 # each poem a chapter labelled by Bridges's number and its title, or its first line
 # ("41. No worst, there is none"). A section's heading leads its first poem; a poem's
 # number and title lead it, level 1, and its subtitle, a part ("PART THE FIRST") or an
@@ -3198,7 +3205,7 @@ WORKS: tuple[ThmlWork, ...] = (
              verse="(7) EARLY POEMS",
              # Nos. 73 and 74, which the transcription lacks, from the 1918 scan (Carter,
              # 6 Dec 2026), before Bridges's notes.
-             supplement=("hopkins-1918/nos-73-74.txt", "EDITOR'S NOTES"),
+             supplement=(tuple(HOPKINS_1918_PAGES), "EDITOR'S NOTES"),
              note_style=gutenberg_text.NoteStyle(
                  marks=re.compile(r"\([1-7]\) ?+(?![Ii]t )|\* \(\*[^)]*\)"))),
     ThmlWork(file="pg50436.txt", url="https://www.gutenberg.org/cache/epub/50436/pg50436.txt",
