@@ -11,7 +11,9 @@ Adds the works.json entries that freeze the IDs of the documents
   council's sixteen documents (Carter, 29 Nov 2026): Paul VI's brief closing it (*In
   Spiritu Sancto*), the Joint Catholic–Orthodox Declaration and the closing messages;
 - phase 2's first PR: 95 encyclicals and one apostolic exhortation of Leo XIII to Pius XI,
-  from vatican.va's English (`PHASE_2_ENCYCLICALS`, `PHASE_2_EXHORTATIONS`).
+  from vatican.va's English (`PHASE_2_ENCYCLICALS`, `PHASE_2_EXHORTATIONS`);
+- phase 2's second PR: 72 documents of Pius XII to Leo XIV (`PHASE_2B_*`; item
+  `papal-coverage-2b`).
 
 Adds each one's rights-inventory row, built. The papal texts are on the basis "LEV texts
 from vatican.va", as every vatican.va papal text is, so each is excerpt-only until it
@@ -97,6 +99,44 @@ PHASE_2_ENCYCLICALS = (
 PHASE_2_EXHORTATIONS = (
     "allorche-fummo-chiamati",
 )
+# Phase 2's second PR: Pius XII to Leo XIV.
+PHASE_2B_ENCYCLICALS = (
+    "saeculo-exeunte-octavo", "orientalis-ecclesiae", "communium-interpretes-dolorum",
+    "orientales-omnes-ecclesias", "quemadmodum", "deiparae-virginis-mariae",
+    "fulgens-radiatur", "optatissima-pax", "auspicia-quaedam", "in-multiplicibus-curis",
+    "redemptoris-nostri-cruciatus", "anni-sacri", "summi-maeroris", "mirabile-illud",
+    "sempiternus-rex-christus", "ingruentium-malorum", "doctor-mellifluus",
+    "ecclesiae-fastos", "ad-sinarum-gentem", "musicae-sacrae", "luctuosissimi-eventus",
+    "laetamur-admodum", "datis-nuperrime", "invicti-athletae", "le-pelerinage-de-lourdes",
+    "ad-apostolorum-principis", "meminisse-iuvat", "ad-petri-cathedram",
+    "sacerdotii-nostri-primordia", "grata-recordatio", "princeps-pastorum",
+    "aeterna-dei-sapientia", "paenitentiam-agere", "mense-maio", "sacerdotalis-caelibatus",
+)
+PHASE_2B_EXHORTATIONS = (
+    "the-ideal-film",
+)
+PHASE_2B_PAPAL_DOCUMENTS = (
+    "multiformis-sapientia-dei", "amoris-officio", "scripturarum-thesaurus",
+    "rutilans-agmen", "a-concilio-constantinopolitano-i", "dilecti-amici",
+    "augustinum-hipponensem", "sescentesima-anniversaria", "duodecimum-saeculum",
+    "letter-to-all-consecrated-persons-for-the-marian-year", "fidei-depositum",
+    "apostolic-letter-for-the-fourth-centenary-of-the-union-of-brest",
+    "apostolic-letter-for-the-350th-anniversary-of-the-union-of-uzhorod",
+    "laetamur-magnopere", "divini-amoris-scientia", "spes-aedificandi",
+    "apostolic-letter-for-the-third-centenary-of-the-union-of-the-greek-catholic-church-of-romania",
+    "e-sancti-thomae-mori",
+    "apostolic-letter-for-the-1700th-anniversary-of-the-baptism-of-the-armenian-people",
+    "apostolic-letter-to-the-catholic-people-of-hungary-for-the-conclusion-of-the-hungarian-millennium",
+    "spiritus-et-sponsa", "mane-nobiscum-domine", "the-rapid-development",
+    "apostolic-letter-on-the-seventh-centenary-of-the-death-of-blessed-john-duns-scotus",
+    "apostolic-letter-proclaiming-saint-john-of-avila-a-doctor-of-the-church",
+    "apostolic-letter-to-all-consecrated-people-for-the-year-of-consecrated-life",
+    "aperuit-illis", "admirabile-signum", "scripturae-sacrae-affectus",
+    "candor-lucis-aeternae", "totum-amoris-est", "sublimitas-et-miseria-hominis",
+    "spes-non-confundit", "drawing-new-maps-of-hope",
+    "a-fidelity-that-generates-the-future",
+    "apostolic-letter-on-the-importance-of-archaeology",
+)
 # The rows each new row copies its rights facts from: a vatican.va papal text, and a
 # Vatican II page (`collection`, `source_path`).
 PAPAL_TEMPLATE = ("papal-documents", "papal-documents/ubicumque-et-semper.html")
@@ -109,9 +149,10 @@ _SOURCES = ("encyclicals", "papal-documents", "apostolic-exhortations", "council
 
 
 def wanted() -> list[tuple[str, str]]:
-    return ([("encyclicals", s) for s in ENCYCLICALS + PHASE_2_ENCYCLICALS]
-            + [("papal-documents", s) for s in PAPAL_DOCUMENTS]
-            + [("apostolic-exhortations", s) for s in PHASE_2_EXHORTATIONS]
+    return ([("encyclicals", s) for s in ENCYCLICALS + PHASE_2_ENCYCLICALS + PHASE_2B_ENCYCLICALS]
+            + [("papal-documents", s) for s in PAPAL_DOCUMENTS + PHASE_2B_PAPAL_DOCUMENTS]
+            + [("apostolic-exhortations", s)
+               for s in PHASE_2_EXHORTATIONS + PHASE_2B_EXHORTATIONS]
             + [("councils", s) for s in COUNCILS])
 
 

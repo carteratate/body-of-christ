@@ -2540,6 +2540,36 @@
   "sha1": "9d696e366d3122c29151f35bc8523128a938b14d"
  },
  {
+  "document_id": "6c5ce2d6-8390-531d-b94f-e5c0a6c5a972",
+  "anchor": "a-concilio-constantinopolitano-i/1",
+  "collection": "papal-documents",
+  "title": "A Concilio Constantinopolitano I",
+  "language": "la",
+  "words": 19,
+  "starts": "spiritum sanctum dominum et vivificantem qui",
+  "sha1": "ff1059d1858b83099d6a7a01ad8b23e9b71f28af"
+ },
+ {
+  "document_id": "6c5ce2d6-8390-531d-b94f-e5c0a6c5a972",
+  "anchor": "a-concilio-constantinopolitano-i/10",
+  "collection": "papal-documents",
+  "title": "A Concilio Constantinopolitano I",
+  "language": "la",
+  "words": 17,
+  "starts": "spiritum sanctum dominum et vivificantem qui",
+  "sha1": "c0542404f2dab4d80e77f567fb2825a3aa68657e"
+ },
+ {
+  "document_id": "6c5ce2d6-8390-531d-b94f-e5c0a6c5a972",
+  "anchor": "a-concilio-constantinopolitano-i/3",
+  "collection": "papal-documents",
+  "title": "A Concilio Constantinopolitano I",
+  "language": "la",
+  "words": 14,
+  "starts": "words et incarnatus est de spiritu",
+  "sha1": "58bc08c530e053349ba56a42624272249c58b33f"
+ },
+ {
   "document_id": "6eb88704-07df-52f6-b8bf-64f2e026c23a",
   "anchor": "first-council-of-lyons/series-1/canon/3",
   "collection": "councils",
@@ -2558,6 +2588,16 @@
   "words": 5,
   "starts": "general form ab homine vel",
   "sha1": "03ecb513a3742a7b4987c41c173bec12ea3a5aeb"
+ },
+ {
+  "document_id": "74f7d7a5-878e-5b96-8897-70230fdd4482",
+  "anchor": "spiritus-et-sponsa/4",
+  "collection": "papal-documents",
+  "title": "Spiritus et Sponsa",
+  "language": "it",
+  "words": 5,
+  "starts": "sacred music tra le sollecitudini",
+  "sha1": "0a27f63d6038161c6ce362d7bd807f06f1afe242"
  },
  {
   "document_id": "762b9768-b760-5ce2-bf12-434f6782c9e2",
@@ -2638,6 +2678,26 @@
   "words": 6,
   "starts": "una parte piu e meno altrove",
   "sha1": "6d426ba8a0b281c7ba6887472723a526ab24ef6d"
+ },
+ {
+  "document_id": "7fdef699-54bf-57c8-bbed-421785606afb",
+  "anchor": "apostolic-letter-for-the-fourth-centenary-of-the-union-of-brest/5",
+  "collection": "papal-documents",
+  "title": "Apostolic Letter for the Fourth Centenary of the Union of Brest",
+  "language": "la",
+  "words": 6,
+  "starts": "encyclical letter ut unum sint published",
+  "sha1": "dcd91d57618430dc0cdf91741a2fbcaad82aed19"
+ },
+ {
+  "document_id": "7fdef699-54bf-57c8-bbed-421785606afb",
+  "anchor": "apostolic-letter-for-the-fourth-centenary-of-the-union-of-brest/6",
+  "collection": "papal-documents",
+  "title": "Apostolic Letter for the Fourth Centenary of the Union of Brest",
+  "language": "la",
+  "words": 5,
+  "starts": "encyclical letter ut unum sint",
+  "sha1": "b8fc4a73b652914cc48908505a3e1a32404b296b"
  },
  {
   "document_id": "82d38756-6fba-5af7-9905-fd508a620f38",
@@ -3198,6 +3258,26 @@
   "words": 8,
   "starts": "christ himself virtute ac persona ipsius",
   "sha1": "a1562a61a2cc7e8f9bb401712b4b16fd363f97ae"
+ },
+ {
+  "document_id": "96ab9cc8-6ce7-54ba-8a57-00f788bba24b",
+  "anchor": "le-pelerinage-de-lourdes/61",
+  "collection": "encyclicals",
+  "title": "Le Pèlerinage de Lourdes",
+  "language": "la",
+  "words": 33,
+  "starts": "rebus dubiis mariam cogita mariam invoces",
+  "sha1": "231edb8278640b31755e54e191e930b3a6b75f55"
+ },
+ {
+  "document_id": "96ab9cc8-6ce7-54ba-8a57-00f788bba24b",
+  "anchor": "le-pelerinage-de-lourdes/8",
+  "collection": "encyclicals",
+  "title": "Le Pèlerinage de Lourdes",
+  "language": "fr",
+  "words": 6,
+  "starts": "notre dame des vertus des miracles",
+  "sha1": "2884eea3362280d1288e150aea778ee1f2cdcbdc"
  },
  {
   "document_id": "96d72c6a-b005-5e96-9f7f-ceca57042078",
@@ -3960,6 +4040,16 @@
   "sha1": "ed555a8075c04c44517ab72f8623962bed81cd87"
  },
  {
+  "document_id": "ddc08fd0-4798-5430-9b2f-34d537f0c433",
+  "anchor": "apostolic-letter-for-the-third-centenary-of-the-union-of-the-greek-catholic-church-of-romania/12",
+  "collection": "papal-documents",
+  "title": "Apostolic Letter for the Third Centenary of the Union of the Greek-Catholic Church of Romania",
+  "language": "la",
+  "words": 7,
+  "starts": "christ cf encyclical ut unum sint",
+  "sha1": "efd20da5151ee55f4fa6cf769210f91d8220faf3"
+ },
+ {
   "document_id": "dddc9eb5-4c5a-55a2-9202-f93453fe900e",
   "anchor": "inter-multiplices/7",
   "collection": "encyclicals",
@@ -3968,6 +4058,16 @@
   "words": 13,
   "starts": "work entitled sur la situation presente",
   "sha1": "cbca284b42c2fca66153dfcaaddf55e0bd94e796"
+ },
+ {
+  "document_id": "e0d3bf3c-3342-5290-85f1-b705fde923fc",
+  "anchor": "apostolic-letter-for-the-1700th-anniversary-of-the-baptism-of-the-armenian-people/8",
+  "collection": "papal-documents",
+  "title": "Apostolic Letter for the 1700th Anniversary of the Baptism of the Armenian People",
+  "language": "la",
+  "words": 5,
+  "starts": "christ's command ut unum sint",
+  "sha1": "a003b6dbdd26562f75b9bf03d66003f6039af22b"
  },
  {
   "document_id": "e33e591b-9e2e-5059-974f-28c8e4ab6aae",

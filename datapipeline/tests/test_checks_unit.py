@@ -276,6 +276,46 @@ def test_numbered_paragraphs_gap_duplicate_and_out_of_range():
     assert result.out_of_range == ["9"]
 
 
+def test_numbered_paragraphs_in_divisions_that_number_again():
+    # The letter for the Year of Consecrated Life: "I, §1" and "II, §1" are not one number twice.
+    slug = "apostolic-letter-to-all-consecrated-people-for-the-year-of-consecrated-life"
+    letter = {"collection": "papal-documents", "metadata": {"source_key": f"papal-documents/{slug}"}}
+    doc = _doc([_passage("x", "D, I, §1", "d/i-1", "I, §1"), _passage("x", "D, I, §2", "d/i-2", "I, §2"),
+                _passage("x", "D, II, §1", "d/ii-1", "II, §1"), _passage("x", "D, II, §2", "d/ii-2", "II, §2"),
+                _passage("x", "D, II, §2", "d/ii-2-2", "II, §2")], **letter)
+    units = [S.SourceUnit("d.html", None, "I. AIMS", "heading"), *_units(1, 2),
+             S.SourceUnit("d.html", None, "II. EXPECTATIONS", "heading"), *_units(1, 2)]
+    result = Q.numbered_paragraphs(doc, units)
+    assert result.duplicated == ["II, 2"]
+    assert result.missing == [] and result.out_of_range == []
+    # Each number is checked in its own division: II's §1 lost, I's §1 cited "IV".
+    doc = _doc([_passage("x", "D, IV, §1", "d/iv-1", "IV, §1"), _passage("x", "D, I, §2", "d/i-2", "I, §2"),
+                _passage("x", "D, II, §2", "d/ii-2", "II, §2")], **letter)
+    result = Q.numbered_paragraphs(doc, units)
+    assert result.missing == ["I, 1", "II, 1"]
+    assert result.out_of_range == ["IV, 1"]
+    # The letter is checked by division even when a build lost its divisions.
+    doc = _doc([_passage("x", "D, §1", "d/1", "§1"), _passage("x", "D, §2", "d/2", "§2")], **letter)
+    result = Q.numbered_paragraphs(doc, units)
+    assert result.missing == ["I, 1", "I, 2", "II, 1", "II, 2"]
+    # A title ending in a numeral is no division (A Concilio Constantinopolitano I).
+    doc = _doc([_passage("x", "A Concilio Constantinopolitano I, §1", "c/1", "§1"),
+                _passage("x", "A Concilio Constantinopolitano I, §2", "c/2", "§2")])
+    result = Q.numbered_paragraphs(doc, _units(1, 2))
+    assert result.missing == [] and result.out_of_range == [] and result.duplicated == []
+    # A citation that lost its division is not saved by its label keeping it.
+    doc = _doc([_passage("x", "D, §1", "d/i-1", "I, §1"), _passage("x", "D, I, §2", "d/i-2", "I, §2"),
+                _passage("x", "D, II, §1", "d/ii-1", "II, §1"),
+                _passage("x", "D, II, §2", "d/ii-2", "II, §2")], **letter)
+    result = Q.numbered_paragraphs(doc, units)
+    assert result.missing == ["I, 1"] and result.out_of_range == ["1"]
+    # Another document is never checked by division, whatever its labels say.
+    doc = _doc([_passage("x", "D, §1", "d/1", "I, §1"), _passage("x", "D, §2", "d/2", "§2")],
+               collection="papal-documents", metadata={"source_key": "papal-documents/other"})
+    result = Q.numbered_paragraphs(doc, _units(1, 2))
+    assert result.missing == [] and result.out_of_range == [] and result.duplicated == []
+
+
 def _body(text, unit_id=None):
     return S.SourceUnit("d.html", unit_id, text, "body")
 

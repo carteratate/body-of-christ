@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import { COLLECTION_SCOPES } from "./collection-scopes";
 import { canonicalTranslation, createSearchDraft, transitionSearchDraft } from "./search-draft";
 
 
@@ -180,7 +181,8 @@ describe("genre and issuer scopes (5.1a)", () => {
     default_quota: 4,
     last_standard_quota: 4,
   });
-  const genres = ["encyclical", "apostolic-exhortation", "apostolic-letter", "apostolic-constitution", "motu-proprio", "other"];
+  // The kinds in the filter's order, most documents first (generated from works.json).
+  const genres = COLLECTION_SCOPES.papal.genres.map((g) => g.value);
 
   it("searches everything until something is turned off", () => {
     const draft = papal();

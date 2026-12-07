@@ -661,6 +661,42 @@ anniversary letters, and Francis's and Leo XIV's apostolic letters on saints and
 - Rule E flags seven runs in four documents, all quotations or titles, kept as printed (Carter,
   5 December 2026; Decision log "Quotations in the second papal sweep").
 
+**Built: the second PR, Pius XII to Leo XIV (5 December 2026; build only, not published)** on
+`feat/papal-sweep-3`, after the first. 72 documents, 2,231 passages, registered as item
+`papal-coverage-2b` (`PHASE_2B_*` in `scripts/papal_coverage_registry.py`), from vatican.va's
+English on the LEV basis:
+
+- 35 encyclicals (Pius XII, John XXIII, Paul VI); Pius XII's two exhortations to the cinema world
+  (*The Ideal Film*); and 36 apostolic letters, constitutions and motu proprios of Paul VI to Leo
+  XIV, among them *Fidei Depositum* and *Laetamur Magnopere*, which the Catechism document does not
+  print. Where vatican.va's listing gives only a description, the title names the letter
+  ("Apostolic Letter for the Fourth Centenary of the Union of Brest").
+- Not here: *Operosam Diem* (1996), whose English address serves the Italian text; and *Vultum Dei
+  Quaerere* (2016), whose English is only a PDF whose text layer loses its small capitals' letters
+  (its headings), which follows in its own PR, as *Amoris Laetitia* did.
+- What the pages needed: inline markup around a whole letter's paragraphs is a container
+  (*Laetamur Magnopere*); a sentence set in capitals is text, in the parser and the coverage
+  check; a capitals masthead is a heading at any length, and on an unnumbered page is no text,
+  its intitulation the preamble; a dating line dates ("From Rome to Bethlehem" is a heading,
+  "From Castel Gandolfo, …" a dating line); "To my …" is an address; a page numbering from 2 whose
+  address is in its masthead has its first paragraph as §1; on a page that numbers no paragraph,
+  a rule followed by "(1)" starts the notes; *Drawing New Maps of Hope*'s masthead lines, in
+  ordinary case, are no text; an address in capitals under an unnumbered page's masthead is its
+  preamble, taking no number (the letter on Duns Scotus, and phase 2's *Allorché fummo chiamati*,
+  which regains its address with it); an address too short to stand alone opens §1 (*Dilecti
+  Amici*'s "Dear Friends,"); a bull's address in capitals under its intitulation, and "My dear
+  brothers in the Episcopate,", are preambles (*Spes Non Confundit*, *A Concilio
+  Constantinopolitano I*); "Rome, Saint John Lateran, …" dates, with the pope's name under it
+  (*Totum Amoris Est*, *Sublimitas et Miseria Hominis*); a spaced caller "( 6 )" and the site's
+  credits under the signature are no text (*Aeterna Dei Sapientia*). *The Ideal Film* (two
+  addresses, its topics numbered "1. -" inside each) is read as a page that numbers no
+  paragraph, each address its chapter; the letter for the Year of Consecrated Life, whose three
+  divisions each number from 1, cites "I, §1" to "III, §5". No published document changes.
+- *Sacerdotii Nostri Primordia* prints no "26.": its §26 runs on inside §25 after "(26)", read as a
+  caller, so the build numbers §25 then §27, as the page does.
+- Rule E flags ten runs in six documents, all titles and quotations, kept as printed (Carter,
+  5 December 2026; Decision log "Quotations in the third papal sweep").
+
 ### Phase 3: legislation in Church law
 
 The 45 texts of section 1's table (44 rows, *Mitis Iudex* sharing one), in Church law (Carter, 29
