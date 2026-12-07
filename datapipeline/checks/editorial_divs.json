@@ -3205,6 +3205,62 @@
  },
  {
   "collection": "church-fathers",
+  "file": "npnf213.xml",
+  "div": "iii.iv.i",
+  "title": "Title Page.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf213.xml",
+  "div": "iii.iv.ix",
+  "title": "Hymn XIII.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf213.xml",
+  "div": "iii.iv.xxiii",
+  "title": "Hymn XXII-XXXIV.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf213.xml",
+  "div": "iii.v.i",
+  "title": "Title Page.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf213.xml",
+  "div": "iii.vi.i",
+  "title": "Title Page.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf213.xml",
+  "div": "iii.vii.i",
+  "title": "Title Page.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf213.xml",
+  "div": "iii.viii.i",
+  "title": "Title Page.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf213.xml",
+  "div": "iii.ix.i",
+  "title": "Title Page.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
   "file": "dionysius-works.xml",
   "div": "i.ii",
   "title": "On Divine Names",

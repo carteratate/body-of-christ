@@ -416,6 +416,22 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
                                   "the other letters belong to."),),
     "A later addition to Basil's letter to Ambrose.": (
         caution("authorship", "A later addition to Basil's letter to Ambrose."),),
+    # 5.6a part 2: NPNF2-13 (Ephrem, Aphrahat).
+    "Authorship disputed: Beck, their editor, holds only a few of these hymns to be "
+    "Ephrem's; Brock calls them probably not his, but early.": (caution(
+        "authorship", "Beck, who edited these hymns, holds only a few to be genuine; Brock "
+                      "calls them probably not genuine, but early."),),
+    "Not by Ephrem: dialogue poems later attributed to him.": (caution(
+        "authorship", "Later dialogue poems, not among the genuine works."),),
+    "Authorship unsettled: no modern study decides whether it is Ephrem's, and it is "
+    "missing from the lists of his genuine works.": (caution(
+        "authorship", "Authorship unsettled: no modern study decides it, and it is missing "
+                      "from the lists of the genuine works."),),
+    "Beck holds only its core to be Ephrem's, the rest a later expansion.": (caution(
+        "authorship", "Beck holds only its core to be genuine, the rest a later "
+                      "expansion."),),
+    "The letter of the friend whose questions the Demonstrations answer.": (
+        record("The letter of the friend whose questions the Demonstrations answer"),),
     # 5.6a part 2: NPNF2-04 (the header names Pseudo-Athanasius or Anonymous).
     "Not by Athanasius. Schwartz proposed Eustathius of Antioch; Scheidweiler, Marcellus "
     "of Ancyra.": (caution("authorship", "Schwartz proposed Eustathius of Antioch as the "
@@ -556,6 +572,29 @@ PASSAGE_TRANSLATORS = {
                    "ix.cxxxvii", "ix.cxxxix", "ix.cciv", "ix.cciv/from-p7", "ix.ccv",
                    "ix.ccv/from-p14", "ix.ccv/from-p23", "ix.ccv/from-p26",
                    "ix.ccv/from-p27")}
+# NPNF2-13's Hymns on the Nativity XIV to XIX are Johnston's, not Morris's (Gwynn's preface).
+PASSAGE_TRANSLATORS.update({
+    ("c5338383-9ef9-59a0-bdaf-13f15e4b71d3", anchor):
+        "Translated by A. Edward Johnston, revised by John Gwynn (1898)"
+    for anchor in ("iii.v.xv", "iii.v.xv/from-p16", "iii.v.xv/from-p27", "iii.v.xvi",
+                   "iii.v.xvi/from-p35", "iii.v.xvi/from-p67", "iii.v.xvii",
+                   "iii.v.xvii/from-p23", "iii.v.xviii", "iii.v.xviii/from-p23",
+                   "iii.v.xviii/from-p40", "iii.v.xix", "iii.v.xix/from-p14", "iii.v.xx",
+                   "iii.v.xx/from-p13")})
+# The rest are Morris's (1847), revised by Gwynn.
+PASSAGE_TRANSLATORS.update({
+    ("c5338383-9ef9-59a0-bdaf-13f15e4b71d3", anchor):
+        "Translated by J. B. Morris (1847), revised by John Gwynn (1898)"
+    for anchor in (
+        "iii.v.ii", "iii.v.ii/from-p22", "iii.v.ii/from-p29", "iii.v.ii/from-p36",
+        "iii.v.iii", "iii.v.iii/from-p21", "iii.v.iii/from-p35", "iii.v.iv",
+        "iii.v.iv/from-p9", "iii.v.iv/from-p19", "iii.v.iv/from-p19-2",
+        "iii.v.iv/from-p41", "iii.v.iv/from-p47", "iii.v.iv/from-p47-2", "iii.v.v",
+        "iii.v.v/from-p25", "iii.v.v/from-p45", "iii.v.vi", "iii.v.vii",
+        "iii.v.vii/from-p23", "iii.v.viii", "iii.v.ix", "iii.v.ix/from-p22",
+        "iii.v.ix/from-p38", "iii.v.x", "iii.v.xi", "iii.v.xii",
+        "iii.v.xii/from-p16", "iii.v.xiii", "iii.v.xiii/from-p20", "iii.v.xiv",
+        "iii.v.xiv/from-p26", "iii.v.xiv/from-p51")})
 # NPNF2-04's personal letters are Robertson's translation, except Letters LII (to the
 # monks) and LIV (to Serapion), which he reprints from Miles Atkinson's in the Oxford
 # Library of the Fathers (1843) (his introduction to the letters; Quasten's list).
