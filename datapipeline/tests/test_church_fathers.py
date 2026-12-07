@@ -1182,7 +1182,7 @@ def test_npnf104_credits_the_opponents_augustine_answers():
     # Mani's long quotations cut out of Augustine's paragraphs (Carter, 6 Dec 2026).
     mani = [(p, who) for p, who in authored(docs["Against the Epistle of Manichaeus Called "
                                                  "Fundamental"]) if who == "Mani"]
-    assert len(mani) == 7
+    assert len(mani) == 6       # a re-quotation of his (chapter 25) stays Augustine's
     assert mani[0][0].content.startswith("12. \"These,\" he says,")
     assert mani[0][0].content.endswith("abide in everlasting life.\"")
     # Concerning the Nature of Good quotes him at length too (four quotations).
@@ -1194,27 +1194,32 @@ def test_npnf104_credits_the_opponents_augustine_answers():
     assert record.content.startswith("3. \"When, on the calends of September,")
     # Petilian and the bishops of Carthage, each sentence its own part.
     petilian = authored(docs["Answer to the Letters of Petilian, the Donatist"])
-    assert sum(who == "Petilian the Donatist" for _, who in petilian) == 130
+    assert sum(who == "Petilian the Donatist" for _, who in petilian) == 124
     # Book II's first quotation follows "In the very beginning of the letter"; the long
     # quotations in Books I and III are cut out of Augustine's paragraphs, an interrupted
     # one whole, and the Donatist council of Bagai's sentence is its own.
     assert any(p.content.startswith("2. In the very beginning of the letter Petilianus said")
                for p, who in petilian if who == "Petilian the Donatist")
     assert sum(who == "Petilian the Donatist" and p.chapter_label.startswith("Book III")
-               for p, who in petilian) == 19
+               for p, who in petilian) == 13
     assert sum(who == "Donatist Council of Bagai" for _, who in petilian) == 2
     where = next(p for p, who in petilian if who == "Petilian the Donatist"
                  and p.content.startswith("36. \"And where,\" he says,"))
     assert where.chapter_label == "Book III · Chapter 31 · Petilian"
+    assert "wittingly? so" in where.content
+    # Augustine's own salutation opening Book I stays, at the front of its first chapter.
+    assert petilian[0][0].content.startswith("Augustin, to the well-beloved brethren")
     baptism = authored(docs["On Baptism, Against the Donatists"])
     bishops = [(p, who) for p, who in baptism if who != "Augustine"]
-    assert len({who for _, who in bishops}) == 84
+    assert len({who for _, who in bishops} - {"Council of Carthage (256)"}) == 84
     for who in ("Felix of Migirpa", "Dativus of Badiae", "Felix of Ammacura",
                 "Demetrius of the Lesser Leptis", "Castus of Sicca", "Aurelius of Chullabi"):
         assert who in {w for _, w in bishops}, who
-    # Cyprian's address opening the Council (VI.6) and his closing sentence (VII.49).
+    # Cyprian's address opening the Council, as III.3 and VI.6 quote it, and his closing
+    # sentence (VII.49).
     cyprian = [p for p, who in bishops if who == "Cyprian of Carthage"]
-    assert cyprian[0].content.startswith("\"Ye have read,\" he says,")
+    assert cyprian[0].content.startswith("\"Ye have heard,\" he says,")
+    assert any(p.content.startswith("\"Ye have read,\" he says,") for p in cyprian)
     assert cyprian[-1].chapter_label == "Book VII · Chapter 49 · Cyprian of Carthage"
     # Augustine's Retractations, which the editor's preface quotes, stay as his (1.8b's rule).
     first = docs["On Baptism, Against the Donatists"].passages[0]

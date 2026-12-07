@@ -2199,15 +2199,6 @@
   "collection": "church-fathers",
   "document_id": "72e7e866-633c-5889-9aba-f2725e062c93",
   "title": "Answer to the Letters of Petilian, the Donatist",
-  "first_anchor": "v.v.v.xxx/from-p1b",
-  "last_anchor": "v.v.v.xxx/from-p1b",
-  "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
- },
- {
-  "collection": "church-fathers",
-  "document_id": "72e7e866-633c-5889-9aba-f2725e062c93",
-  "title": "Answer to the Letters of Petilian, the Donatist",
   "first_anchor": "v.v.v.xxxi",
   "last_anchor": "v.v.v.xxxi",
   "label": "Petilian the Donatist; answered by Augustine",
@@ -2244,24 +2235,6 @@
   "collection": "church-fathers",
   "document_id": "72e7e866-633c-5889-9aba-f2725e062c93",
   "title": "Answer to the Letters of Petilian, the Donatist",
-  "first_anchor": "v.v.v.xliv/from-p1b",
-  "last_anchor": "v.v.v.xliv/from-p1b",
-  "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
- },
- {
-  "collection": "church-fathers",
-  "document_id": "72e7e866-633c-5889-9aba-f2725e062c93",
-  "title": "Answer to the Letters of Petilian, the Donatist",
-  "first_anchor": "v.v.v.l/from-p2b",
-  "last_anchor": "v.v.v.l/from-p2b",
-  "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
- },
- {
-  "collection": "church-fathers",
-  "document_id": "72e7e866-633c-5889-9aba-f2725e062c93",
-  "title": "Answer to the Letters of Petilian, the Donatist",
   "first_anchor": "v.v.v.li/from-p1b",
   "last_anchor": "v.v.v.li/from-p1b",
   "label": "Petilian the Donatist; answered by Augustine",
@@ -2273,33 +2246,6 @@
   "title": "Answer to the Letters of Petilian, the Donatist",
   "first_anchor": "v.v.v.lii/from-p1b",
   "last_anchor": "v.v.v.lii/from-p1b",
-  "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
- },
- {
-  "collection": "church-fathers",
-  "document_id": "72e7e866-633c-5889-9aba-f2725e062c93",
-  "title": "Answer to the Letters of Petilian, the Donatist",
-  "first_anchor": "v.v.v.lii/from-p1d",
-  "last_anchor": "v.v.v.lii/from-p1d",
-  "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
- },
- {
-  "collection": "church-fathers",
-  "document_id": "72e7e866-633c-5889-9aba-f2725e062c93",
-  "title": "Answer to the Letters of Petilian, the Donatist",
-  "first_anchor": "v.v.v.lii/from-p1f",
-  "last_anchor": "v.v.v.lii/from-p1f",
-  "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
- },
- {
-  "collection": "church-fathers",
-  "document_id": "72e7e866-633c-5889-9aba-f2725e062c93",
-  "title": "Answer to the Letters of Petilian, the Donatist",
-  "first_anchor": "v.v.v.lii/from-p1h",
-  "last_anchor": "v.v.v.lii/from-p1h",
   "label": "Petilian the Donatist; answered by Augustine",
   "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
  },
@@ -2516,15 +2462,6 @@
   "title": "Against the Epistle of Manichaeus Called Fundamental",
   "first_anchor": "iv.viii.xvi/from-p2b",
   "last_anchor": "iv.viii.xvi/from-p2b",
-  "label": "Mani, the Fundamental Epistle; answered by Augustine",
-  "basis": "Mani's own words, from the Fundamental Epistle, which Augustine quotes in order to refute them; the work answers them in what follows."
- },
- {
-  "collection": "church-fathers",
-  "document_id": "bff994b4-106c-5178-8c23-72e0e4a6ce3d",
-  "title": "Against the Epistle of Manichaeus Called Fundamental",
-  "first_anchor": "iv.viii.xxix/from-p2b",
-  "last_anchor": "iv.viii.xxix/from-p2b",
   "label": "Mani, the Fundamental Epistle; answered by Augustine",
   "basis": "Mani's own words, from the Fundamental Epistle, which Augustine quotes in order to refute them; the work answers them in what follows."
  },

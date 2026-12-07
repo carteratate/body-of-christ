@@ -1700,7 +1700,7 @@ def _augustine_letter_head(filename, elem, parent_map=None) -> _Head:
 # ("Chapter 1.—How the Pretensions…"), which the label carries. Fortunatus's Acts print
 # the record's own narrative in the same class as Faustus's summaries, and keep it.
 _TREATISE_HEAD_CLASSES = frozenset({"c34", "c28", "c15", "c9", "c36", "c35", "c25", "c1",
-                                    "c38", "c39", "c59", "c61", "c62"})
+                                    "c38", "c39", "c59", "c62"})
 _TREATISE_CHAPTER = re.compile(r"^Chapter (\d+)\.\s*—\s*(.*)$")
 _TREATISE_NUMBER_PREFIX = re.compile(r"^\s*Chapter\.?\s*\d+\.?\s*—\s*")
 _TREATISE_BOOK = re.compile(r"^Book ([IVXLC]+)\.$")
@@ -1721,7 +1721,7 @@ def _augustine_treatise_head(filename, elem, parent_map=None) -> _Head:
         elif _TREATISE_BOOK.match(t):
             number = f"Book {_TREATISE_BOOK.match(t).group(1)}"
             lines.append(b)
-        elif cls in ("c39", "c59", "c61", "c62"):
+        elif cls in ("c39", "c59", "c62"):
             cut.append((b, "summary"))  # the editor's summary of a book
         else:
             lines.append(b)
@@ -1761,8 +1761,6 @@ _QUOTATIONS = (
     ("iv.viii.xiv-p2", '16. "In the beginning,', 'can ever move or disturb them."', *_MANI),
     ("iv.viii.xvi-p2", '"In one direction on the border',
      'the five natures of the pestiferous land."', *_MANI),
-    ("iv.viii.xxix-p2", '"Here," he says, "was boundless',
-     'the five natures of the pestiferous region."', *_MANI),
     # Concerning the Nature of Good quotes the Fundamental Epistle and the Thesaurus.
     ("iv.x.xliv-p2", '"But the Father of the most blessed light',
      'would enjoy perpetual rest."', *_MANI),
@@ -1787,17 +1785,11 @@ _QUOTATIONS = (
     ('v.v.v.xxii-p1', '"But,', 'I bind and convince you."', *_PETILIAN),
     ('v.v.v.xxvii-p1', '"But let us', 'have imagined what was probable."', *_PETILIAN),
     ('v.v.v.xxvii-p1', '"Who is the', 'to be examined by him."', *_PETILIAN),
-    ('v.v.v.xxx-p1', '"Since I see,', 'to be examined by him."', *_PETILIAN),
     ('v.v.v.xxxi-p1', '"And where,', 'receives not faith but guilt."', *_PETILIAN),
     ('v.v.v.xxxv-p3', '"since both prophets', 'believe with a good conscience?"', *_PETILIAN),
     ('v.v.v.xxxvi-p1', '"Yet you obstinately', 'criminals whom we justly condemned."', *_PETILIAN),
     ('v.v.v.xxxvi-p1', '"Although this,', 'those whom we cast out."', *_PETILIAN),
-    ('v.v.v.xliv-p1', '"This being so,', 'treasure, bringeth forth evil things,\u2019"', *_PETILIAN),
-    ('v.v.v.l-p2', '"This is the', 'flee ye to a third"', *_PETILIAN),
     ('v.v.v.li-p1', '"This assertion is', 'in the name of C\u00e6cilianus."', *_PETILIAN),
-    ('v.v.v.lii-p1', '"The conscience,', 'receives not faith but guilt."', *_PETILIAN),
-    ('v.v.v.lii-p1', '"For everything has', 'his washing profiteth him nothing.\u2019"', *_PETILIAN),
-    ('v.v.v.lii-p1', '"This being so,', 'men gather grapes of thorns?\u2019"', *_PETILIAN),
     ('v.v.v.lii-p1', '"Where is now', 'the root of the Christian."', *_PETILIAN),
     ('v.v.v.liii-p1', '"He who said,', 'confirmed what we had done?\u2019"', *_PETILIAN),
     ('v.v.v.liv-p1', '"For to reconsider,', 'in whom ye have believed?"', *_PETILIAN))
@@ -1918,6 +1910,10 @@ def _split_quotations(root, parent_map) -> None:
             if not (m1 and m2):
                 raise ValueError(f"{pid}: the quotation {first!r} … {last!r} is not printed")
             end = m2.end()
+            # A question mark printed after the closing quotation mark closes Augustine's
+            # question about it; it goes with the quotation, not alone into the next piece.
+            if text[end:end + 1] in ("?", "!"):
+                end += 1
             # A note called right after the quotation annotates it: it goes with it.
             for start, stop in _note_spans(p):
                 if start >= end and not text[end:start].strip():
@@ -2203,7 +2199,10 @@ def _npnf_document(filename, w: NpnfWork, work, parent_map):
 # A work's own line the volume prints inside an editor's div that is skipped, moved to
 # the front of the chapter it heads: Lowliness of Mind's transmitted title stands in
 # NPNF1-09's introduction div, after the head lines and before Stephens's introduction.
-_NPNF_CARRIED = {"npnf109.xml": (("viii.ii-p4", "viii.iii"),)}
+_NPNF_CARRIED = {"npnf109.xml": (("viii.ii-p4", "viii.iii"),),
+                 # Augustine's salutation opening Against Petilian I, printed in the
+                 # book's div under the editor's summary.
+                 "npnf104.xml": (("v.v.iii-p3", "v.v.iii.i"),)}
 
 
 # NPNF1-11's editors print their notes inline in parentheses: readings of the editions and
@@ -2369,7 +2368,11 @@ def _npnf_documents(filename, root, parent_map) -> list[Document]:
     if filename == "npnf104.xml":
         _split_quotations(root, parent_map)
         # The space the transcription lost between a speaker's name, set in another style,
-        # and "said" (Fortunatus's Acts: "<span>Fortunatus</span>said:").
+        # and "said" (Fortunatus's Acts: "<span>Fortunatus</span>said:"), and after an
+        # italic question ("<i> wittingly?</i>so", Against Petilian III §36).
+        for e in root.iter("i"):
+            if (e.text or "").rstrip().endswith("?") and (e.tail or "")[:1].isalpha():
+                e.tail = " " + e.tail
         for e in root.iter("span"):
             if (e.text or "").strip() in ("Fortunatus", "Augustin") \
                     and (e.tail or "").startswith("said"):
