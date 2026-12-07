@@ -283,8 +283,9 @@ def test_a_printed_only_document_takes_its_entry_from_the_printing_and_the_genre
 
 @vendored
 def test_inter_cunctas_holds_the_questions_deferrari_prints():
-    doc = papal_common.build_documents(
-        "papal-documents", os.path.join(_SOURCES, "papal-documents"))
+    import build_cache
+    doc = build_cache.cached(papal_common.build_documents,
+                             "papal-documents", os.path.join(_SOURCES, "papal-documents"))
     doc = next(d for d in doc if d.metadata["source_key"] == "papal-documents/inter-cunctas")
     numbers = [int(x.anchor.split("/")[1]) for x in doc.passages]
     assert numbers == [5, 6, 7, 8] + list(range(11, 40))
@@ -389,14 +390,15 @@ def test_every_addition_says_why_and_passed_its_gate():
 def test_addition_coverage():
     """Every word of an addition's frozen text reaches its passages, and nothing else
     (0.1a's coverage, against the printing's pages)."""
+    import build_cache
     from ocr.fixes import read_text
 
     docs = {}
     for key, items in papal_printings.additions().items():
         collection, slug = key.split("/", 1)
         if collection not in docs:
-            docs[collection] = {d.metadata["source_key"]: d for d in papal_common.build_documents(
-                collection, os.path.join(_SOURCES, collection))}
+            docs[collection] = {d.metadata["source_key"]: d for d in build_cache.cached(
+                papal_common.build_documents, collection, os.path.join(_SOURCES, collection))}
         doc = docs[collection][key]
         for a in items:
             anchor = papal_common._anchor(slug, a.part)

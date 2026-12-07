@@ -391,6 +391,18 @@ for _div in ("vi", "vii"):
 for _div in ("iv", "v"):
     DOCUMENTS[f"church-fathers/npnf112/{_div}"] = {
         "certainty": "genuine", "basis": f"{R1}, 5.6a addendum (Chrysostom, NPNF1-12)"}
+# NPNF1-13: the commentary on Galatians and the homilies on Ephesians to Philemon, undoubted.
+for _div in ('iii.iii', 'iii.iv', 'iv.iii', 'iv.iv', 'iv.v', 'iv.vi', 'v.iii', 'v.iv', 'v.v', 'v.vi'):
+    DOCUMENTS[f"church-fathers/npnf113/{_div}"] = {
+        "certainty": "genuine", "basis": f"{R1}, 5.6a addendum (Chrysostom, NPNF1-13)"}
+# NPNF1-01: Augustine's letters, undoubted; the Christians' letters to him are credited to
+# their writers in the build (`_NPNF_SENDERS`).
+DOCUMENTS["church-fathers/npnf101/vii.1"] = {
+    "certainty": "genuine", "basis": f"{R1}, 5.6a addendum (Augustine, NPNF1-01)"}
+# NPNF1-14: the homilies on John (Antioch, c. 391) and Hebrews (Constantinople), undoubted.
+for _div in ("iv", "v"):
+    DOCUMENTS[f"church-fathers/npnf114/{_div}"] = {
+        "certainty": "genuine", "basis": f"{R1}, 5.6a addendum (Chrysostom, NPNF1-14)"}
 
 # ---------------------------------------------------------- 5.6a: Leo and Gregory the Great
 
@@ -444,12 +456,116 @@ WORKS[("church-fathers/dionysius-works/i.iv", "i.iv.xi")] = {
                         "other letters belong to.",
     "basis": f"Catholic Encyclopedia (1909), Dionysius the Pseudo-Areopagite; {R1_DIONYSIUS}"}
 
+# NPNF2-13 (5.6a part 2): Ephrem and Aphrahat. Gwynn's edition doubts none of them; the
+# labels follow Brock and Beck (R1, 5.6a addendum; Carter, 5 Dec 2026).
+R1_EPHREM = f"{R1}, 5.6a addendum (Ephrem and Aphrahat, NPNF2-13)"
+_GEDSH = "S. P. Brock, \"Ephrem\", Gorgias Encyclopedic Dictionary of the Syriac Heritage (2011)"
+_GUIDE = "S. P. Brock, St. Ephrem: A Brief Guide to the Main Editions and Translations (2012)"
+for _div in ("iii.iv", "iii.v", "iii.vii"):
+    DOCUMENTS[f"church-fathers/npnf213/{_div}"] = {
+        "certainty": "genuine", "basis": f"{_GEDSH}; {R1_EPHREM}"}
+DOCUMENTS["church-fathers/npnf213/iii.viii"] = {
+    "certainty": "genuine", "basis": f"{_GEDSH}; {R1_EPHREM}"}
+DOCUMENTS["church-fathers/npnf213/iii.ix"] = {
+    "certainty": "genuine", "basis": f"S. P. Brock, \"Aphrahat\", Gorgias Encyclopedic "
+                                     f"Dictionary of the Syriac Heritage (2011); {R1_EPHREM}"}
+WORKS.update({
+    ("church-fathers/npnf213/iii.vi", "iii.vi.ii"): {
+        "author": "Ephrem the Syrian", "certainty": "disputed",
+        "attribution_note": "Authorship disputed: Beck, their editor, holds only a few of "
+                            "these hymns to be Ephrem's; Brock calls them probably not his, "
+                            "but early.",
+        "basis": f"{_GUIDE}; {_GEDSH}; {R1_EPHREM}"},
+    ("church-fathers/npnf213/iii.vi", "iii.vi.xiv"): {
+        "author": "Pseudo-Ephrem", "certainty": "pseudonymous",
+        "attribution_note": "Not by Ephrem: dialogue poems later attributed to him.",
+        "basis": f"{_GUIDE} (Soghyatha 4 to 6); {R1_EPHREM}"},
+    ("church-fathers/npnf213/iii.viii", "iii.viii.iii"): {
+        "author": "Ephrem the Syrian", "certainty": "disputed",
+        "attribution_note": "Authorship unsettled: no modern study decides whether it is "
+                            "Ephrem's, and it is missing from the lists of his genuine works.",
+        "basis": f"{_GUIDE}; {_GEDSH}; {R1_EPHREM}"},
+    ("church-fathers/npnf213/iii.viii", "iii.viii.iv"): {
+        "author": "Ephrem the Syrian", "certainty": "disputed",
+        "attribution_note": "Beck holds only its core to be Ephrem's, the rest a later "
+                            "expansion.",
+        "basis": f"{_GEDSH}; {_GUIDE}; {R1_EPHREM}"},
+    ("church-fathers/npnf213/iii.ix", "iii.ix.ii"): {
+        "author": "Anonymous", "certainty": "anonymous",
+        "attribution_note": "The letter of the friend whose questions the Demonstrations "
+                            "answer.",
+        "basis": f"Gwynn, NPNF2-13, Introductory Dissertation; {R1_EPHREM}"},
+})
+# ---------------------------------------------------------- 5.6a: Athanasius, NPNF2-04
+
+# NPNF2-04 (5.6a, part 2): Athanasius is a Doctor. Quasten (Patrología II, BAC 1978,
+# pp. 25-70) doubts the Fourth Discourse against the Arians ("no cabe considerar a
+# Atanasio como autor", p. 31), lists the Statement of Faith among the spurious works
+# (p. 34), and reports Hefele's doubt of the two letters from Sardica, which Schwartz and
+# others hold genuine (p. 69). The Historia Acephala is a fourth-century Alexandrian
+# chronicle and the Index the Syriac collection's introduction to the Festal Letters (p.
+# 25). The documents by others the works quote are credited to their writers in the build
+# (`ingest.npnf204.DOCUMENTS`).
+R1_ATHANASIUS = f"{R1}, 5.6a addendum (Athanasius, NPNF2-04)"
+for _div in ("vi.ii", "xi.ii", "xii.ii", "xiii.ii", "xiv.ii", "xv.ii", "xvi.ii", "xvii.ii",
+             "xviii.ii", "xix.ii", "xx.ii", "xxi.ii", "xxii.ii", "xxiii.ii", "xxiv.ii",
+             "xxv.iii.iii", "xxv.iii.iv"):
+    DOCUMENTS[f"church-fathers/npnf204/{_div}"] = {"certainty": "genuine",
+                                                   "basis": R1_ATHANASIUS}
+DOCUMENTS["church-fathers/npnf204/x.ii"] = {
+    "credited_as": "Pseudo-Athanasius", "certainty": "pseudonymous",
+    "attribution_note": "Not by Athanasius. Schwartz proposed Eustathius of Antioch; "
+                        "Scheidweiler, Marcellus of Ancyra.",
+    "basis": f"Quasten, Patrología II, p. 34; {R1_ATHANASIUS}"}
+for _div, _what in (("xxv.ii.ii", "A fourth-century chronicle of Alexandria, partly "
+                                  "preserved in a Latin translation."),
+                    ("xxv.iii.ii", "The introduction to the Syriac collection of the Festal "
+                                   "Letters, giving the date and events of each year.")):
+    DOCUMENTS[f"church-fathers/npnf204/{_div}"] = {
+        "credited_as": "Anonymous", "certainty": "anonymous", "attribution_note": _what,
+        "basis": f"Quasten, Patrología II, p. 25; {R1_ATHANASIUS}"}
+WORKS[("church-fathers/npnf204/xxi.ii", "xxi.ii.vi.i")] = {
+    "author": "Pseudo-Athanasius", "certainty": "pseudonymous",
+    "attribution_note": "Not by Athanasius: unlike the first three in content, style and "
+                        "aim, it is written against Marcellus of Ancyra's followers; its "
+                        "author is unknown.",
+    "basis": f"Quasten, Patrología II, pp. 31-32; {R1_ATHANASIUS}"}
+WORKS.update({("church-fathers/npnf204/xxv.iii.iv", _div): {
+    "author": "Athanasius", "certainty": "disputed",
+    "attribution_note": "Known only in Latin; Hefele doubts it, Schwartz and others hold "
+                        "it genuine.",
+    "basis": f"Quasten, Patrología II, p. 69; {R1_ATHANASIUS}"}
+    for _div in ("xxv.iii.iv.i", "xxv.iii.iv.ii")})
+
+# NPNF2-06 (5.6a part 2): Jerome's letters, treatises and prefaces. Quasten doubts none of
+# them (vol. IV, Spanish III, pp. 270-283); the three letters he and Fremantle hold
+# apocryphal (CXLVIII to CL) are only summarised in the volume and are not built.
+R1_JEROME = f"{R1}, 5.6a addendum (Jerome, NPNF2-06)"
+for _div in ("v", "vi.i", "vi.ii", "vi.iii", "vi.iv", "vi.v", "vi.vi", "vi.vii", "vi.viii",
+             "vi.ix", "vii"):
+    DOCUMENTS[f"church-fathers/npnf206/{_div}"] = {
+        "certainty": "genuine",
+        "basis": f"Quasten, Patrología III (BAC 1981), pp. 270-283; {R1_JEROME}"}
+
 # The Creed of Nicaea Letter 125 quotes in Greek is cut under rule E
 # (`ingest.church_fathers.NOT_ENGLISH`).
 _CREED_NOTE = ("The Creed of Nicaea, which this letter quotes in full, is omitted: the "
                "translator left it in Greek.")
 
 PASSAGE_NOTES: dict[tuple[str, str], str] = {
+    # 5.6b: Comper's note, removed under rule G, says she left out a passage of Rolle's
+    # Fire of Love, Book I, ch. xii (his three temptations).
+    ("medieval/theologians-rolle-fire", "viii.i.xii"):
+        "The modern editor left out a short passage of this chapter.",
+    # 5.6b: Rickaby's note, removed under rule G, says he paraphrased a sentence of
+    # Campion's Tenth Reason (the comparison of the Elizabethan persecution to the Decian).
+    ("medieval/theologians-pg13133-txt", "u11"):
+        "The translator paraphrases one sentence of this chapter.",
+    # 5.6a part 2: Against Jovinianus I 47 and 49 (Carter, 5 Dec 2026).
+    ("church-fathers/npnf206/vi.vi", "vi.vi.I/ch-p422"):
+        "Jerome here quotes Theophrastus's Golden Book on Marriage at length; the quotation is left out because Theophrastus was not a Christian.",
+    ("church-fathers/npnf206/vi.vi", "vi.vi.I/ch-p453"):
+        "Jerome here quotes an extract from Seneca, left out because Seneca was not a Christian.",
     # 5.6b: Bernard's Letter LXV, to the canons of Lyons, against their new feast of Mary's
     # Conception (Carter, 4 Dec 2026).
     ("medieval/theologians-bernard-letters", "lxviii"):
@@ -485,6 +601,10 @@ PASSAGE_NOTES: dict[tuple[str, str], str] = {
     ("church-fathers/npnf213/ii", "ii.vii.xxx/from-p45"):
         "The request for Saint Sixtus's relics and its grant, in this passage, may be a "
         "later addition: Bede's copy and the Lucca manuscript lack them.",
+    # De Decretis 27: Origen's two passages are cut under rule A (Carter, 3 Dec 2026).
+    ("church-fathers/npnf204/xiv.ii", "xiv.ii.vi/part-p26"):
+        "Athanasius here quotes two passages of Origen, left out because the Church "
+        "condemned Origen by name.",
 }
 
 # Fields the registry's `attribution` object takes from DOCUMENTS; the rest are facts.

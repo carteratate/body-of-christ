@@ -38,6 +38,9 @@ cd datapipeline && python3 publish.py stage --collection bible --release <name>
 # With the sources about 6 min on the Lenovo, against 22 serially. A serial run
 # (`python3 -m pytest tests`) is still fine and gives the same results.
 cd datapipeline && python3 -m pytest tests -n auto --dist loadscope
+# Collection builds from sources/ are cached across runs and worktrees in
+# ~/.cache/theocorpus-builds/ (`datapipeline/build_cache.py`, keyed on the sources, the
+# adapter's code and the data files). THEOCORPUS_NO_BUILD_CACHE=1 turns it off.
 
 # Docker (prod-like)
 docker build -t theocorpus-api services/api
@@ -346,7 +349,7 @@ Production runs the `hyde_cohere_luna_seats10t80_ftsminmatch` config (`_PRODUCTI
 **How many Cohere candidates reach the listwise call is a per-pipeline seat rule**,
 `RerankConfig.terminal_seats` (`budget.TerminalSeats`, issue #235). Production seats
 `clamp(80 // collections-with-candidates, 10, 25)` per collection with no global trim, so
-a 1–3 collection search sends 25 each and a 10-collection search 10 each (pool ≤ 100).
+a 1–3 collection search sends 25 each and a 9-collection search 10 each (pool ≤ 90).
 `None` keeps the pre-#235 sizing: quota + `COHERE_KEEP_EXTRA` per collection under the
 40-seat `LLM_POOL_GLOBAL_CAP`. A focused plan's `terminal_candidate_budget` (25) still wins.
 Seats add listwise latency roughly linearly (about 0.07–0.1 s per candidate), which the
@@ -639,8 +642,9 @@ Auto-save on toggle/quota/translation change is debounced `PUT /v1/preferences` 
 ## 15. Collections — Canonical Source
 
 - **Single source of truth:** `services/api/app/rag/constants.py` (`VALID_COLLECTIONS`, equal
-  to `CANONICAL_COLLECTIONS`): the eight collections, with `papal`, `church-law` and
-  `theologians` (labels Papal documents, Church law, Theology & Spirituality). Corpus cleanup
+  to `CANONICAL_COLLECTIONS`): the nine collections, with `papal`, `church-law`,
+  `theologians` and `roman-curia` (labels Papal documents, Church law, Theology & Spirituality,
+  Roman Curia). Corpus cleanup
   5.1b merged `encyclicals`, `apostolic-exhortations` and `papal-documents` into `papal` and
   renamed `canon-law` and `medieval`; 5.1b.4 removed the old keys from the API (a plan drops
   one like any unknown key) and from `documents_collection_check` (0048).

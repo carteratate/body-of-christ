@@ -12,7 +12,7 @@ import rights_inventory as R
 ENTRIES = R.load()
 # md5 of the sorted document IDs of a master build, joined with commas: the 421 live
 # documents as of 0.2. A PR that changes the published document set updates it on purpose.
-LIVE_DOCUMENT_IDS_MD5 = "da0b702a42a2e55b49d1a6edd0fbec77"   # 856: the papal coverage plan adds 54 (phase 1), 96 and 72 (phase 2), 44 (phase 3) and 8 (phase 4's first PR) to master's 582
+LIVE_DOCUMENT_IDS_MD5 = "a7b9b20011d45e40d836fff82ac5a44c"   # 971: 971: the papal coverage plan's phase 4 adds 8 (Benziger's Leo XIII letters) to master's 963
 
 
 def test_every_entry_has_required_fields_and_known_status():
@@ -114,9 +114,10 @@ def test_approval_is_all_or_nothing():
 def test_inventory_matches_the_built_works_exactly():
     import hashlib
 
+    import build_cache
     from publication import SOURCE_BUILDS
 
-    documents = {c: SOURCE_BUILDS[c]() for c in SOURCE_BUILDS}
+    documents = build_cache.source_builds(SOURCE_BUILDS)
     # The built document IDs (0.2 acceptance: the 421 live ones, and 1.8b's 14 new works):
     # the built inputs are the ones in use.
     ids = sorted(d.id for docs in documents.values() for d in docs)
