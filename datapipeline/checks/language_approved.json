@@ -900,6 +900,26 @@
   "sha1": "cf6e354b511d25c529280a2c3ace800957964800"
  },
  {
+  "document_id": "371d6d70-918a-518e-bedf-d05aa6a90911",
+  "anchor": "missale-romanum/6",
+  "collection": "church-law",
+  "title": "Missale Romanum",
+  "language": "la",
+  "words": 24,
+  "starts": "chalice accipite et bibite ex eo",
+  "sha1": "e8bc9eec15eb0592031b9316347ca444357bab67"
+ },
+ {
+  "document_id": "371d6d70-918a-518e-bedf-d05aa6a90911",
+  "anchor": "missale-romanum/6",
+  "collection": "church-law",
+  "title": "Missale Romanum",
+  "language": "la",
+  "words": 16,
+  "starts": "bread accipite et manducate ex hoc",
+  "sha1": "fb68dd7250f946e0d15fd081f8b33fe145df739f"
+ },
+ {
   "document_id": "38b15a66-fbc3-560f-8a64-363a0ff24ced",
   "anchor": "u12/from-p256",
   "collection": "theologians",
@@ -1450,6 +1470,16 @@
   "sha1": "ee1c2b5a3e88f646223f62deca393332fbfdf659"
  },
  {
+  "document_id": "43b38666-2c71-5773-8f0d-cb23660f5a76",
+  "anchor": "ex-corde-ecclesiae/5",
+  "collection": "church-law",
+  "title": "Ex Corde Ecclesiae",
+  "language": "la",
+  "words": 8,
+  "starts": "saint augustine intellege ut credas crede",
+  "sha1": "14ba9ff9bd6eceb6c16960a351367891e3981487"
+ },
+ {
   "document_id": "453ec4c8-6094-519d-8a06-2b2041f19d72",
   "anchor": "dives-in-misericordia/4/from-e44",
   "collection": "encyclicals",
@@ -1538,6 +1568,16 @@
   "words": 7,
   "starts": "called evil etiam illud quod malum",
   "sha1": "85ff4adf064896b42c808e84e173c14bf6baae86"
+ },
+ {
+  "document_id": "55c7cd1d-8091-5570-bb09-384332cfa8ce",
+  "anchor": "ad-charisma-tuendum/art-3",
+  "collection": "church-law",
+  "title": "Ad Charisma Tuendum",
+  "language": "la",
+  "words": 5,
+  "starts": "apostolic constitution ut sit brought",
+  "sha1": "c35e2c587a020559af2a991faa25fe86db021c99"
  },
  {
   "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
@@ -2830,6 +2870,16 @@
   "sha1": "865da599b0119d9a28abbaea2aa0e17f8ea7c205"
  },
  {
+  "document_id": "93b3297a-9e0c-54e0-b77c-c0515d1fd8ce",
+  "anchor": "authenticum-charismatis/7",
+  "collection": "church-law",
+  "title": "Authenticum Charismatis",
+  "language": "la",
+  "words": 17,
+  "starts": "suo quisque territorio instituta vitae consecratae",
+  "sha1": "ed78387bf410f602d397ab93884ba4be222909c3"
+ },
+ {
   "document_id": "946ade7c-cec3-58b9-9c11-a7fa89fe0c58",
   "anchor": "doctrinal-commentary-on-the-concluding-formula-of-the-professio-fidei/10",
   "collection": "roman-curia",
@@ -4078,6 +4128,16 @@
   "words": 5,
   "starts": "begins clerici qui cum unicis",
   "sha1": "8333882171f7a60abdf93b6080e9c62690f7e5bc"
+ },
+ {
+  "document_id": "e37bd284-2d07-5253-9cbc-2fd37d158f90",
+  "anchor": "veritatis-gaudium/preface-9",
+  "collection": "church-law",
+  "title": "Veritatis Gaudium",
+  "language": "it",
+  "words": 12,
+  "starts": "peace sciences studi giudaici e relazioni",
+  "sha1": "e017ef03d4dfa049f245274625927cedf984f391"
  },
  {
   "document_id": "e855ebc6-71d5-5800-ac93-204bb3ca3e1a",

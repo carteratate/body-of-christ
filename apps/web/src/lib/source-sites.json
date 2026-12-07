@@ -1298,7 +1298,7 @@
     {
      "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
      "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
-     "documents": 348
+     "documents": 392
     }
    ],
    "documents": [
@@ -1468,8 +1468,213 @@
      "collection": "catechism"
     },
     {
+     "document_id": "55c7cd1d-8091-5570-bb09-384332cfa8ce",
+     "title": "Ad Charisma Tuendum",
+     "collection": "church-law"
+    },
+    {
+     "document_id": "a4c1f15d-46ec-5773-987e-0947c853eb11",
+     "title": "Ad Tuendam Fidem",
+     "collection": "church-law"
+    },
+    {
+     "document_id": "4f3b264c-51a0-5337-bf90-9e6a66639197",
+     "title": "Anglicanorum Coetibus",
+     "collection": "church-law"
+    },
+    {
+     "document_id": "951cc94f-858e-5e94-863a-35658553e091",
+     "title": "Antiqua Ordinatione",
+     "collection": "church-law"
+    },
+    {
+     "document_id": "c79be690-e305-5d37-9f49-1df10655aaff",
+     "title": "Antiquum Ministerium",
+     "collection": "church-law"
+    },
+    {
+     "document_id": "bd61cd3f-f023-5b06-968a-fcc973bdf164",
+     "title": "Apostolica Sollicitudo",
+     "collection": "church-law"
+    },
+    {
+     "document_id": "0d964edd-ec8f-5026-8029-bc03e0490d30",
+     "title": "As a Loving Mother",
+     "collection": "church-law"
+    },
+    {
+     "document_id": "93b3297a-9e0c-54e0-b77c-c0515d1fd8ce",
+     "title": "Authenticum Charismatis",
+     "collection": "church-law"
+    },
+    {
+     "document_id": "64b98000-72a6-559b-9cbb-87c54658d389",
+     "title": "Causas Matrimoniales",
+     "collection": "church-law"
+    },
+    {
+     "document_id": "2da14078-11f7-5917-b7ed-459d1f44b4f6",
+     "title": "Communis Vita",
+     "collection": "church-law"
+    },
+    {
+     "document_id": "7942ad7a-912c-5f52-bd71-6c3756bb0533",
+     "title": "Competentias Quasdam Decernere",
+     "collection": "church-law"
+    },
+    {
+     "document_id": "fd142944-93f2-5fb9-93df-f4e5461d08c6",
+     "title": "Divinus Perfectionis Magister",
+     "collection": "church-law"
+    },
+    {
+     "document_id": "4f2ea401-8e53-5f0d-baab-5b5c47947bf5",
+     "title": "Ecclesia Dei",
+     "collection": "church-law"
+    },
+    {
+     "document_id": "c1f9fb24-e8ce-55ee-81cb-7841f18b3f35",
+     "title": "Episcopalis Communio",
+     "collection": "church-law"
+    },
+    {
+     "document_id": "43b38666-2c71-5773-8f0d-cb23660f5a76",
+     "title": "Ex Corde Ecclesiae",
+     "collection": "church-law"
+    },
+    {
+     "document_id": "2018105c-6209-542e-90b4-ca361ace4a34",
+     "title": "Intima Ecclesiae Natura",
+     "collection": "church-law"
+    },
+    {
+     "document_id": "f6e7b338-e7e9-51e1-b162-4c4cbc5538ad",
+     "title": "Learn to Take Your Leave",
+     "collection": "church-law"
+    },
+    {
+     "document_id": "bcea01f1-9338-5289-ae95-69519b542ced",
+     "title": "Magnum Principium",
+     "collection": "church-law"
+    },
+    {
+     "document_id": "bb8e4e9c-5922-59b2-8181-060230d2bc9f",
+     "title": "Maiorem Hac Dilectionem",
+     "collection": "church-law"
+    },
+    {
+     "document_id": "16a1ecfa-e059-5377-8f13-8e36e32a0492",
+     "title": "Matrimonia Mixta",
+     "collection": "church-law"
+    },
+    {
+     "document_id": "31d0fef4-ed7d-5b1e-9729-a5c88590e630",
+     "title": "Misericordia Dei",
+     "collection": "church-law"
+    },
+    {
+     "document_id": "371d6d70-918a-518e-bedf-d05aa6a90911",
+     "title": "Missale Romanum",
+     "collection": "church-law"
+    },
+    {
+     "document_id": "46d1a0f3-81fb-5bf4-bef5-4e306da6e363",
+     "title": "Mitis et Misericors Iesus",
+     "collection": "church-law"
+    },
+    {
+     "document_id": "74afd643-e4dd-57d4-8ce6-8064bd0c16e5",
+     "title": "Mitis Iudex Dominus Iesus",
+     "collection": "church-law"
+    },
+    {
+     "document_id": "536a7774-2ee0-53eb-a552-e58769e10708",
+     "title": "Mysterii Paschalis",
+     "collection": "church-law"
+    },
+    {
      "document_id": "96723311-6eb4-5b12-8ab1-b7e07b00cb35",
      "title": "Normas Nonnullas",
+     "collection": "church-law"
+    },
+    {
+     "document_id": "16f60760-d9a5-5caf-8be9-8457e50c1d6c",
+     "title": "Omnium in Mentem",
+     "collection": "church-law"
+    },
+    {
+     "document_id": "3b1ee11e-f423-57af-9c38-3c96a3f561a6",
+     "title": "Pascite Gregem Dei",
+     "collection": "church-law"
+    },
+    {
+     "document_id": "ee13f209-5373-566d-bc50-ef51f4407de3",
+     "title": "Pastor Bonus",
+     "collection": "church-law"
+    },
+    {
+     "document_id": "2503b917-c7ad-5033-acd7-bfdb0f9f8d5d",
+     "title": "Praedicate Evangelium",
+     "collection": "church-law"
+    },
+    {
+     "document_id": "48125848-75bd-52a5-8a73-77e16985fe3d",
+     "title": "Primo Feliciter",
+     "collection": "church-law"
+    },
+    {
+     "document_id": "9231ccaf-fd8e-5c52-afd2-8bdf88e4cf88",
+     "title": "Provida Mater Ecclesia",
+     "collection": "church-law"
+    },
+    {
+     "document_id": "8696f768-a1f0-5b73-b452-59cad7530d98",
+     "title": "Quaerit Semper",
+     "collection": "church-law"
+    },
+    {
+     "document_id": "40b8b6d7-33b9-5d92-98ec-15781fae95c7",
+     "title": "Sacram Liturgiam",
+     "collection": "church-law"
+    },
+    {
+     "document_id": "5640fad6-d78d-504f-b173-62bb345afdef",
+     "title": "Sacram Unctionem Infirmorum",
+     "collection": "church-law"
+    },
+    {
+     "document_id": "57de8275-6207-5d16-b9b5-eaf7226f4f72",
+     "title": "Sacramentorum Sanctitatis Tutela",
+     "collection": "church-law"
+    },
+    {
+     "document_id": "2a0ba576-6dd5-5497-bbfe-bc3b0fd29829",
+     "title": "Sacrum Diaconatus Ordinem",
+     "collection": "church-law"
+    },
+    {
+     "document_id": "46e6540e-c9c6-5056-a1a8-30d909467e27",
+     "title": "Sapientia Christiana",
+     "collection": "church-law"
+    },
+    {
+     "document_id": "017a9194-7c27-5a6f-a36e-222104fc8dd1",
+     "title": "Spiritus Domini",
+     "collection": "church-law"
+    },
+    {
+     "document_id": "b4536e5a-9bca-56aa-a9fe-1d95efd3ac99",
+     "title": "Stella Maris",
+     "collection": "church-law"
+    },
+    {
+     "document_id": "3f519437-9d42-5fbf-966d-9c07cb01585c",
+     "title": "Summorum Pontificum",
+     "collection": "church-law"
+    },
+    {
+     "document_id": "54499724-23de-5abe-9693-13cf5d9b07f3",
+     "title": "Traditionis Custodes",
      "collection": "church-law"
     },
     {
@@ -1480,6 +1685,21 @@
     {
      "document_id": "ba99edda-440c-599c-9b2c-5e65c2896c0a",
      "title": "Universi Dominici Gregis (as amended 2013)",
+     "collection": "church-law"
+    },
+    {
+     "document_id": "e37bd284-2d07-5253-9cbc-2fd37d158f90",
+     "title": "Veritatis Gaudium",
+     "collection": "church-law"
+    },
+    {
+     "document_id": "4e36b687-10f3-591a-bee3-6ca8be36ce49",
+     "title": "Vos Estis Lux Mundi",
+     "collection": "church-law"
+    },
+    {
+     "document_id": "b8451db8-16a9-597c-b301-6be84e528790",
+     "title": "Vos Estis Lux Mundi (2019)",
      "collection": "church-law"
     },
     {

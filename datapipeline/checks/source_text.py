@@ -37,6 +37,8 @@ from bs4 import BeautifulSoup, Comment, NavigableString, Tag
 from checks.language import latin_runs, mostly_foreign
 from ingest import theologians
 from ingest import npnf204
+from ingest.papal_common import (CONTENTS_HEADING, PUBLICATION_NOTE, TRANSLATION_NOTE,
+                                 contents_line, signed_notes)
 from ingest.church_fathers import (_NPNF_CARRIED, _ORDER_MARKED, _REPLACED_WORKS, REPLACING_WORKS,
                                     _cut_order_marks, space_notes)
 from ingest.editorial import (_LEAD_MAX_CHARS, CHAPTER_TITLE_LINE, CHAPTER_TITLE_WORKS,
@@ -850,6 +852,11 @@ def html_units(path: str, source_file: str | None = None,
     in_notes = False
     seen_number = False
     last_number = 0
+    # A law's printed index, its notes after the signature, and its publication and
+    # translator's notes (papal coverage plan, phase 3) are read only on its pages.
+    law = (source_file or "").startswith("../papal-law/")
+    translation_note = False
+    contents = False        # under a law's printed index (Pastor Bonus, Praedicate Evangelium)
     for i, block in enumerate(blocks):
         if block.tag == "hr":
             if in_notes:
@@ -866,6 +873,10 @@ def html_units(path: str, source_file: str | None = None,
         ruled = _UNDERSCORE_RULE.sub("", text)      # "_____ [1] Cf. …" (Desiderio Desideravi)
         if not in_notes and units and _BRACKET_NOTE_START.match(ruled) and ruled.startswith("["):
             in_notes = True     # "[1] …" with its rule outside the main element
+        lines = [" ".join(u.text.split()) for u in units[-3:]
+                 if _UNDERSCORE_RULE.sub("", u.text).strip()]
+        if law and not in_notes and len(lines) > 1 and signed_notes(*lines[-2:], text):
+            in_notes = True     # a law's notes after the Pope's name (Antiqua ordinatione)
         if not in_notes and len(text) < 40 and _NOTES_HEADING.match(text):
             in_notes = True
             units.append(SourceUnit(source_file, None, block.text, "heading"))
@@ -883,8 +894,21 @@ def html_units(path: str, source_file: str | None = None,
             if undotted and int(undotted.group(1)) == last_number + 1:
                 unit_id, body_text = undotted.group(1), undotted.group(2)
                 last_number += 1
+        if law and not number and CONTENTS_HEADING.match(text):
+            contents = True
+        elif contents and (number or not contents_line(text)):
+            contents = False
+        if law and TRANSLATION_NOTE.match(text) and not contents and seen_number:
+            translation_note = True     # to the next heading (Pastor Bonus)
+        elif translation_note and (block.tag in _HTML_HEADINGS or _is_shouting(text)):
+            translation_note = False
         if in_notes:
             region = "note"
+        elif translation_note or (law and PUBLICATION_NOTE.match(text)):
+            region = "apparatus"
+        elif contents and not CONTENTS_HEADING.match(text) and not (
+                block.tag in _HTML_HEADINGS or _is_shouting(text)):
+            region = "toc"
         elif _SITE_CHROME.search(text):
             region = "apparatus"
         elif block.all_link:
@@ -1238,8 +1262,15 @@ def collection_files(collection: str, sources: str = SOURCES) -> list[str]:
         # Universi Dominici Gregis and Normas Nonnullas (5.4). The 1996 original is a PDF;
         # `tests/test_universal_law.py` holds it equal to the current text outside the
         # numbers Normas Nonnullas amended.
+        # The popes' laws since 1947 (papal coverage plan, phase 3) are read from
+        # sources/papal-law/, as its manifest lists them.
+        from ingest import papal_law
         from ingest.universal_law import EDITIONS
-        return [e.file for e in EDITIONS if e.file.endswith(".html")]
+        with open(os.path.join(sources, papal_law.SOURCE_DIR, "manifest.json"),
+                  encoding="utf-8") as f:
+            laws = json.load(f)
+        return ([e.file for e in EDITIONS if e.file.endswith(".html")]
+                + [f"../{papal_law.SOURCE_DIR}/{e['file']}" for e in laws])
     if collection == "bible":
         return sorted(os.path.relpath(p, base)
                       for p in glob(os.path.join(base, "eng-web-c_usfm", "*.usfm")))
