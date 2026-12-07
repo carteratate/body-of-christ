@@ -145,7 +145,7 @@ unsearchable, linked to what replaced it, as 5.4 did for UDG's 1996 text.
 | Pius XII | 1948 | *Primo Feliciter* (secular institutes) | |
 | Paul VI | 1964 | *Sacram Liturgiam* | liturgical |
 | Paul VI | 1965 | *Apostolica Sollicitudo* (Synod of Bishops) | history: replaced by *Episcopalis Communio* (2018) |
-| Paul VI | 1966 | *Ecclesiae Sanctae* (norms for the council's decrees) | |
+| Paul VI | 1966 | *Ecclesiae Sanctae* (norms for the council's decrees) | history: its norms held by way of experiment until the 1983 Code |
 | Paul VI | 1967 | *Sacrum Diaconatus Ordinem* | |
 | Paul VI | 1969 | *Missale Romanum* | liturgical |
 | Paul VI | 1969 | *Mysterii Paschalis* (calendar) | liturgical |
@@ -736,9 +736,8 @@ row a papal document's:
 - The pages are vendored in `sources/papal-law/` (`LEGISLATION` in `scripts/vendor_sources.py`), a
   directory that is no collection's, as `sources/theologians/` is; the documents are Church law's,
   built after *Universi Dominici Gregis* (`publication.SOURCE_BUILDS["church-law"]`). Section 1's
-  table names 45 texts: all but *Ecclesiae Sanctae* (1966) are here. Its four sets of norms, one per
-  council decree, each number their parts and paragraphs from 1 again inside parts of their own, so
-  the reader needs its structure set out by hand; it follows in its own PR.
+  table names 45 texts: all but *Ecclesiae Sanctae* (1966) are here. Its three sets of norms, for four of the council's
+  decrees, each number from 1 again, so it follows in its own PR (built below).
 - Each page is read by the papal parser with `articles` (`papal_common.tokens`): the introduction
   as any papal document's, then one passage per article, cited as the law cites it ("Art. 12",
   "Can. 1671", "Art. V" where the articles are Roman numerals: "V", "V. …", "V . …" or "Art. V -",
@@ -883,7 +882,7 @@ passages in Church law, registered as item `papal-coverage-4b`.
   (`papal_law.HISTORY`).
 - **The text:** one OCR work, `ocr/works/benziger-1903-officiorum-ac-munerum.json`. Correction
   cost $0.12, and an Opus proofread made 39 fixes, 19 of them joining headings the clean-up had
-  split. Carter's sampled check covers 5 passages.
+  split. Carter's sampled check: 5 passages, all matching (7 December 2026); the gate passes.
 - **How Church law builds from a scan:** `papal_law.printed` lists the laws read from a printing,
   each with its units in `ingest/papal_printings.json` under `papal-law/<slug>`. Since no
   manifest lists them, its title, author, year and genre are there too. `papal_law.build_document`
