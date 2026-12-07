@@ -65,7 +65,7 @@ CATHOLIC_CONTROVERSY = Work(
     date_display="1595 to 1596")
 LETTERS = Work(
     "mackey-letters-to-persons-in-religion", "letterstoperson00franuoft",
-    "letters-to-persons-in-religion", "Letters to Persons in Religion", 1602, "letters",
+    "letters-to-persons-in-religion", "Letters to Persons in Religion", 1602, "letter",
     "H. B. Mackey, Letters to Persons in Religion, Library of St. Francis de Sales IV, 4th "
     "ed. (London: Burns & Oates, 1909), Internet Archive scan, OCR checked against the page "
     "images (1.2f)",
