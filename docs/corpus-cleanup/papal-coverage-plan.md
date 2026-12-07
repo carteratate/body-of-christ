@@ -629,6 +629,38 @@ Pius XI, about 100; Pius XII to Leo XIV, about 70) so each batch stays reviewabl
 encyclicals to one country's bishops (Leo XIII wrote 78 that the corpus lacks), John Paul II's
 anniversary letters, and Francis's and Leo XIV's apostolic letters on saints and councils.
 
+**Built: the first PR, Leo XIII to Pius XI (5 December 2026; build only, not published)** on
+`feat/papal-sweep-2`, after the closing texts' PR. 96 documents, 1,715 passages, registered by
+`scripts/papal_coverage_registry.py` (`PHASE_2_ENCYCLICALS`, `PHASE_2_EXHORTATIONS`) as item
+`papal-coverage-2`, each from vatican.va's English on the LEV basis:
+
+- 65 of Leo XIII, 10 of Pius X, 10 of Benedict XV and 11 of Pius XI: 95 encyclicals under
+  `sources/encyclicals/`, and Benedict XV's apostolic exhortation to the peoples at war
+  (*Allorché fummo chiamati*, 1915) under `sources/apostolic-exhortations/`. Each has its
+  `papal_genres.csv` row citing the page heading. *Editae Saepe* is an encyclical by its heading
+  (the inventory had a motu proprio); *In Hac Tanta* has no form, since every vatican.va page
+  (English, Latin, Italian) calls it an encyclical letter and the bull of that day is *Sedis Huius*.
+- What the pages needed: the coverage check ends a sentence at a closing quotation mark after its
+  stop; an address that opens an unnumbered page is its preamble (*Quae Ad Nos*), keeping its
+  count so no anchor moves; Latin signatures ("BENEDICTUS PP. XV") close the text; *Sacra
+  Propediem*'s §2, printed "1.", and *Ad Extremas*' §10, whose number and opening words the page
+  lost, are numbered as the run leaves them; *Maximam Gravissimamque*'s address, misprinted "T o",
+  is its preamble; *Allorché*'s page note ("*AAS 7 (1915) …") is not text, and its address in
+  capitals ("TO THE PEOPLES NOW AT WAR AND TO THEIR RULERS") is its preamble, taking no number. Slugs fold accents.
+- Published documents corrected with them: *Ubicumque et Semper* regains its closing signature
+  ("BENEDICTUS PP. XVI"); and the address an older capitals masthead carries ("ENCYCLICAL OF POPE
+  PIUS XI ON … TO OUR VENERABLE BRETHREN, THE PATRIARCHS, …") is the preamble, as printed, in 7
+  published encyclicals (*Quas Primas*, *Casti Connubii*, *Quadragesimo Anno*, *Mit Brennender
+  Sorge*, *Divini Redemptoris*, *Mystici Corporis Christi*, *Mediator Dei*) and 18 of phase 1's,
+  besides the new pages. No published anchor or ID moves.
+- vatican.va's pages of 37 of the 96 lost the space at line ends ("thedeparture",
+  "OurPontificate"): `papal_spaces.json` lists 861 joins, each read by hand, Latin, names and
+  archaic forms ("taketh", "seest") left as printed.
+- A heading printed after the greeting and before an unprinted §1 opens that section (*Grande
+  Munus*, *Custodi di Quella Fede*), where the page has further sections.
+- Rule E flags seven runs in four documents, all quotations or titles, kept as printed (Carter,
+  5 December 2026; Decision log "Quotations in the second papal sweep").
+
 ### Phase 3: legislation in Church law
 
 The 45 texts of section 1's table (44 rows, *Mitis Iudex* sharing one), in Church law (Carter, 29

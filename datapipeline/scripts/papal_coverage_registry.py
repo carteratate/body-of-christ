@@ -1,23 +1,31 @@
-"""Register the papal coverage plan's first sweep in the work registry (phase 1).
+"""Register the papal coverage plan's sweeps in the work registry (phases 1 and 2).
 
     cd datapipeline
     python3 scripts/papal_coverage_registry.py [--today YYYY-MM-DD]
 
-Adds the works.json entries that freeze the IDs of the 54 documents
-`docs/corpus-cleanup/papal-coverage-plan.md` section 5 names for phase 1: 39 encyclicals
-and 12 other papal documents from vatican.va's English, and three texts of the Second
-Vatican Council's last days, which go into Councils with the council's sixteen documents
-(Carter, 29 Nov 2026): Paul VI's brief closing it (*In Spiritu Sancto*), the Joint
-Catholic–Orthodox Declaration and the closing messages (their own PR). Adds each one's
-rights-inventory row, built:
-the vatican.va papal texts on the basis "LEV texts from vatican.va", as every vatican.va
-papal text is, so each is excerpt-only until it passes its coverage checks. The brief
-and the other two copy a Vatican II page's row, with the same LEV basis recorded on it, as the Decision log
-row "LEV texts from vatican.va" asks of every such row. Idempotent. The order, as for any adapter change:
+Adds the works.json entries that freeze the IDs of the documents
+`docs/corpus-cleanup/papal-coverage-plan.md` section 5 names:
+
+- phase 1: 39 encyclicals and 12 other papal documents from vatican.va's English, and three
+  texts of the Second Vatican Council's last days, which go into Councils with the
+  council's sixteen documents (Carter, 29 Nov 2026): Paul VI's brief closing it (*In
+  Spiritu Sancto*), the Joint Catholic–Orthodox Declaration and the closing messages;
+- phase 2's first PR: 95 encyclicals and one apostolic exhortation of Leo XIII to Pius XI,
+  from vatican.va's English (`PHASE_2_ENCYCLICALS`, `PHASE_2_EXHORTATIONS`).
+
+Adds each one's rights-inventory row, built. The papal texts are on the basis "LEV texts
+from vatican.va", as every vatican.va papal text is, so each is excerpt-only until it
+passes its coverage checks. The Councils texts copy a Vatican II page's row, with the same
+LEV basis recorded on it, as the Decision log row "LEV texts from vatican.va" asks of
+every such row. Idempotent. The order, as for any adapter change:
 
     python3 scripts/papal_coverage_registry.py
+    # phase 1
     python3 scripts/reconcile_registry.py --item papal-coverage-1 --collection encyclicals \
         --collection papal-documents --collection councils
+    # phase 2
+    python3 scripts/reconcile_registry.py --item papal-coverage-2 --collection encyclicals \
+        --collection apostolic-exhortations --collection papal-documents
     python3 scripts/document_facts_registry.py
 """
 from __future__ import annotations
@@ -59,6 +67,36 @@ PAPAL_DOCUMENTS = (
 COUNCILS = ("vat2-in-spiritu-sancto-closing-of-the-council",
             # The council's last days, their own PR (Carter, 29 Nov 2026).
             "vat2-joint-catholic-orthodox-declaration", "vat2-closing-messages-of-the-council")
+# Phase 2, its first PR: Leo XIII to Pius XI (the plan's section 5, "Phase 2: the rest").
+PHASE_2_ENCYCLICALS = (
+    "grande-munus", "sancta-dei-civitas", "licet-multa", "etsi-nos", "auspicato-concessum",
+    "cum-multa", "supremi-apostolatus-officio", "nobilissima-gallorum-gens",
+    "superiore-anno", "spectata-fides", "quod-auctoritate", "iampridem-january-6-1886",
+    "quod-multum", "pergrata", "vi-e-ben-noto", "officio-sanctissimo", "quod-anniversarius",
+    "saepe-nos", "paterna-caritas", "quam-aerumnosa", "etsi-cunctas", "exeunte-iam-anno",
+    "magni-nobis", "dall-alto-dell-apostolico-seggio", "catholicae-ecclesiae", "in-ipso",
+    "pastoralis-vigilantiae", "au-milieu-des-sollicitudes", "quarto-abeunte-saeculo",
+    "magnae-dei-matris", "custodi-di-quella-fede", "ad-extremas", "constanti-hungarorum",
+    "laetitiae-sanctae", "non-mediocri", "caritatis-march-19-1894", "inter-graves",
+    "litteras-a-vobis", "iucunda-semper-expectatione", "christi-nomen", "longinqua",
+    "permoti-nos", "adiutricem", "insignes", "fidentem-piumque-animum",
+    "militantis-ecclesiae", "augustissimae-virginis-mariae", "affari-vos",
+    "caritatis-studium", "spesse-volte", "quam-religiosa", "diuturni-temporis",
+    "quum-diuturnum", "depuis-le-jour", "paternae", "omnibus-compertum",
+    "tametsi-futura-prospicientibus", "gravissimas", "reputantibus", "urbanitatis-veteris",
+    "in-amplissimo", "quod-votis", "quae-ad-nos", "fin-dal-principio", "dum-multa",
+    "iucunda-sane", "il-fermo-proposito", "tribus-circiter", "pieni-l-animo",
+    "gravissimo-officii-munere", "une-fois-encore", "editae-saepe", "iamdudum",
+    "lacrimabili-statu", "singulari-quadam", "humani-generis-redemptionem", "quod-iam-diu",
+    "in-hac-tanta", "paterno-iam-diu", "principi-apostolorum-petro", "annus-iam-plenus",
+    "sacra-propediem", "in-praeclara-summorum", "fausto-appetente-die",
+    "rerum-omnium-perturbationem", "maximam-gravissimamque", "rite-expiatis",
+    "iniquis-afflictisque", "mens-nostra", "nova-impendet", "caritate-christi-compulsi",
+    "acerba-animi", "dilectissima-nobis", "vigilanti-cura", "ingravescentibus-malis",
+)
+PHASE_2_EXHORTATIONS = (
+    "allorche-fummo-chiamati",
+)
 # The rows each new row copies its rights facts from: a vatican.va papal text, and a
 # Vatican II page (`collection`, `source_path`).
 PAPAL_TEMPLATE = ("papal-documents", "papal-documents/ubicumque-et-semper.html")
@@ -67,15 +105,19 @@ _ROW_FIELDS = ("edition", "translator", "first_published", "status", "rights_hol
                "renewal_search", "credit_line", "checked_by", "checked_on", "excerpt_basis")
 
 
+_SOURCES = ("encyclicals", "papal-documents", "apostolic-exhortations", "councils")
+
+
 def wanted() -> list[tuple[str, str]]:
-    return ([("encyclicals", s) for s in ENCYCLICALS]
+    return ([("encyclicals", s) for s in ENCYCLICALS + PHASE_2_ENCYCLICALS]
             + [("papal-documents", s) for s in PAPAL_DOCUMENTS]
+            + [("apostolic-exhortations", s) for s in PHASE_2_EXHORTATIONS]
             + [("councils", s) for s in COUNCILS])
 
 
 def documents() -> list:
     keys = {f"{source}/{slug}" for source, slug in wanted()}
-    docs = [d for source in ("encyclicals", "papal-documents", "councils")
+    docs = [d for source in _SOURCES
             for d in SOURCE_BUILDS[source]() if d.metadata["source_key"] in keys]
     missing = keys - {d.metadata["source_key"] for d in docs}
     if missing:
@@ -106,7 +148,7 @@ def add_rows(rows: list[dict], docs: list) -> bool:
     the rows changed. Raises when a document's source path is another row's."""
     templates = {key: next(r for r in rows if (r["collection"], r["source_path"]) == key)
                  for key in (PAPAL_TEMPLATE, COUNCIL_TEMPLATE)}
-    manifests = {s: _manifest(s) for s in ("encyclicals", "papal-documents", "councils")}
+    manifests = {s: _manifest(s) for s in _SOURCES}
     have = {r["document_id"] for r in rows}
     changed = False
     for d in docs:

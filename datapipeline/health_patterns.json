@@ -118,7 +118,7 @@
   ]
  },
  "R9_trailing_heading": {
-  "_comment": "A passage, followed by another, whose last of two or more lines is under max_chars, starts with a capital and has no final punctuation: the next section's heading glued on (C-08, Opus A-003). A block rule in these collections since 1.3a. A pope's signature line (\"LEO XIII\", \"PIUS PP. XI\") is not a heading: Quamquam Pluries signs before its prayer (papal coverage plan, phase 1).",
+  "_comment": "A passage, followed by another, whose last of two or more lines is under max_chars, starts with a capital and has no final punctuation: the next section's heading glued on (C-08, Opus A-003). A block rule in these collections since 1.3a. A pope's signature line (\"LEO XIII\", \"PIUS PP. XI\") is not a heading: Quamquam Pluries signs before its prayer (papal coverage plan, phase 1). Nor is a salutation (\"Venerable Brethren, Health and The Apostolic Benediction\") closing a preamble whose masthead address comes first (phase 2).",
   "collections": [
    "apostolic-exhortations",
    "encyclicals",
@@ -126,7 +126,8 @@
   ],
   "max_chars": 90,
   "final_punctuation": "[.!?:;,\"”’)\\]…]$",
-  "signature": "^(?:LEO|PIUS|BENEDICT|GREGORY|CLEMENT|JOHN|PAUL|FRANCIS|IOANNES|PAULUS)(?: [A-Z]+)*(?: PP\\.)? [IVXL]+\\.?(?: POPE)?$"
+  "signature": "^(?:LEO|PIUS|BENEDICT|BENEDICTUS|GREGORY|CLEMENT|JOHN|PAUL|FRANCIS|IOANNES|PAULUS)(?: [A-Z]+)*(?: PP\\.)? [IVXL]+\\.?(?: POPE)?$",
+  "salutation": "(?:Greetings?|Blessing|Benediction)[.!:]?$"
  },
  "R10_site_boilerplate": {
   "_comment": "Block rule. A website's own text inside a passage (C-05, Opus A-005, Opus-2 B-008), matched case-insensitively.",

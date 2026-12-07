@@ -18,6 +18,37 @@
   "planned_for": null
  },
  {
+  "work": "Allorché fummo chiamati",
+  "author": "Pope Benedict XV",
+  "collection": "apostolic-exhortations",
+  "source_path": "apostolic-exhortations/allorche-fummo-chiamati.html",
+  "document_id": "5ab5ef47-54f7-521b-8f6b-c0a7953fbda2",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/benedict-xv/en/apost_exhortations/documents/hf_ben-xv_exh_19150728_fummo-chiamati.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
+ },
+ {
   "work": "Amoris Laetitia",
   "author": "Pope Francis",
   "collection": "apostolic-exhortations",
@@ -7471,6 +7502,37 @@
   "planned_for": null
  },
  {
+  "work": "Acerba Animi",
+  "author": "Pope Pius XI",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/acerba-animi.html",
+  "document_id": "4cbda1f6-5480-5f6b-b774-66899818d217",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/pius-xi/en/encyclicals/documents/hf_p-xi_enc_29091932_acerba-animi.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
+ },
+ {
   "work": "Acerbo Nimis",
   "author": "Pope Pius X",
   "collection": "encyclicals",
@@ -7626,6 +7688,68 @@
   }
  },
  {
+  "work": "Ad Extremas",
+  "author": "Pope Leo XIII",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/ad-extremas.html",
+  "document_id": "57baae26-aeaf-5cc8-a3a0-6fc960fc7d8a",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_24061893_ad-extremas.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
+ },
+ {
+  "work": "Adiutricem",
+  "author": "Pope Leo XIII",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/adiutricem.html",
+  "document_id": "7bc1dbee-c5db-5219-8a61-35749713a5d5",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_05091895_adiutricem.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
+ },
+ {
   "work": "Aeterni Patris",
   "author": "Pope Leo XIII",
   "collection": "encyclicals",
@@ -7642,6 +7766,37 @@
   "checked_by": null,
   "checked_on": null,
   "planned_for": null
+ },
+ {
+  "work": "Affari Vos",
+  "author": "Pope Leo XIII",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/affari-vos.html",
+  "document_id": "35a32042-4bb4-53ce-aeff-ab6b61d3f4e3",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_08121897_affari-vos.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
  },
  {
   "work": "Allatae Sunt",
@@ -7707,6 +7862,37 @@
   "translator": null,
   "first_published": null,
   "source_url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_25051899_annum-sacrum.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
+ },
+ {
+  "work": "Annus Iam Plenus",
+  "author": "Pope Benedict XV",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/annus-iam-plenus.html",
+  "document_id": "7914a3fc-b2ed-5b4a-899e-f8d157da9c63",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/benedict-xv/en/encyclicals/documents/hf_ben-xv_enc_01121920_annus-iam-plenus.html",
   "status": "in-copyright",
   "rights_holder": "Libreria Editrice Vaticana",
   "renewal_search": null,
@@ -7886,6 +8072,99 @@
   }
  },
  {
+  "work": "Au Milieu Des Sollicitudes",
+  "author": "Pope Leo XIII",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/au-milieu-des-sollicitudes.html",
+  "document_id": "28bc2e0d-e146-53d0-9ced-1021d662d785",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_16021892_au-milieu-des-sollicitudes.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
+ },
+ {
+  "work": "Augustissimae Virginis Mariae",
+  "author": "Pope Leo XIII",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/augustissimae-virginis-mariae.html",
+  "document_id": "c4cf13d1-6fd8-55df-abfc-b650d0a723ce",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_12091897_augustissimae-virginis-mariae.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
+ },
+ {
+  "work": "Auspicato Concessum",
+  "author": "Pope Leo XIII",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/auspicato-concessum.html",
+  "document_id": "a0933664-9c43-5391-8bee-d01c08695399",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_17091882_auspicato-concessum.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
+ },
+ {
   "work": "Beneficia Dei",
   "author": "Pope Pius IX",
   "collection": "encyclicals",
@@ -7956,6 +8235,130 @@
   "checked_by": null,
   "checked_on": null,
   "planned_for": null
+ },
+ {
+  "work": "Caritate Christi Compulsi",
+  "author": "Pope Pius XI",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/caritate-christi-compulsi.html",
+  "document_id": "0882ffe6-4b83-58f0-b403-88c9a9f34aa9",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/pius-xi/en/encyclicals/documents/hf_p-xi_enc_03051932_caritate-christi-compulsi.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
+ },
+ {
+  "work": "Caritatis (March 19, 1894)",
+  "author": "Pope Leo XIII",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/caritatis-march-19-1894.html",
+  "document_id": "91cf2056-5ba9-5b7e-81fa-d6ae948391f0",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_19031894_caritatis.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
+ },
+ {
+  "work": "Caritatis Studium",
+  "author": "Pope Leo XIII",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/caritatis-studium.html",
+  "document_id": "bf129f0e-5928-5cee-b6d0-d5e975151414",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_25071898_caritatis-studium.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
+ },
+ {
+  "work": "Catholicae Ecclesiae",
+  "author": "Pope Leo XIII",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/catholicae-ecclesiae.html",
+  "document_id": "453d6383-5727-5f13-b78e-40ea354e1999",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_20111890_catholicae-ecclesiae.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
  },
  {
   "work": "Inter Praecipuas",
@@ -8039,6 +8442,37 @@
   "translator": null,
   "first_published": null,
   "source_url": "https://www.vatican.va/content/paul-vi/en/encyclicals/documents/hf_p-vi_enc_15091966_christi-matri.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
+ },
+ {
+  "work": "Christi Nomen",
+  "author": "Pope Leo XIII",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/christi-nomen.html",
+  "document_id": "968884c4-39c6-5c34-98c4-b9899a66301d",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_24121894_christi-nomen.html",
   "status": "in-copyright",
   "rights_holder": "Libreria Editrice Vaticana",
   "renewal_search": null,
@@ -8164,6 +8598,68 @@
   }
  },
  {
+  "work": "Constanti Hungarorum",
+  "author": "Pope Leo XIII",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/constanti-hungarorum.html",
+  "document_id": "f4b46f81-3252-584f-a2b9-4b41b4806644",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_02091893_constanti-hungarorum.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
+ },
+ {
+  "work": "Cum Multa",
+  "author": "Pope Leo XIII",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/cum-multa.html",
+  "document_id": "5a3cea8e-1425-5012-bf72-a7d5c4f22184",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_08121882_cum-multa.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
+ },
+ {
   "work": "Cum Nuper",
   "author": "Pope Pius IX",
   "collection": "encyclicals",
@@ -8236,6 +8732,68 @@
   "planned_for": null
  },
  {
+  "work": "Custodi di quella Fede",
+  "author": "Pope Leo XIII",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/custodi-di-quella-fede.html",
+  "document_id": "6cfcab51-7c08-5e5b-86c5-2b51c6870e26",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_08121892_custodi-di-quella-fede.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
+ },
+ {
+  "work": "Dall'alto dell'Apostolico Seggio",
+  "author": "Pope Leo XIII",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/dall-alto-dell-apostolico-seggio.html",
+  "document_id": "85faf704-790f-540c-a4ff-34361e75287d",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_18901015_apostolico-seggio.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
+ },
+ {
   "work": "Decet Quam Maxime",
   "author": "Pope Clement XIV",
   "collection": "encyclicals",
@@ -8252,6 +8810,37 @@
   "checked_by": null,
   "checked_on": null,
   "planned_for": null
+ },
+ {
+  "work": "Depuis le Jour",
+  "author": "Pope Leo XIII",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/depuis-le-jour.html",
+  "document_id": "cfd0a050-3b21-522f-bbbf-230bc08a48a4",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_08091899_depuis-le-jour.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
  },
  {
   "work": "Deus Caritas Est",
@@ -8272,6 +8861,37 @@
   "planned_for": null
  },
  {
+  "work": "Dilectissima Nobis",
+  "author": "Pope Pius XI",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/dilectissima-nobis.html",
+  "document_id": "5dea85ee-bdc2-5358-8970-cbaf4e36f1fa",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/pius-xi/en/encyclicals/documents/hf_p-xi_enc_03061933_dilectissima-nobis.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
+ },
+ {
   "work": "Dilexit Nos",
   "author": "Pope Francis",
   "collection": "encyclicals",
@@ -8288,6 +8908,37 @@
   "checked_by": null,
   "checked_on": null,
   "planned_for": null
+ },
+ {
+  "work": "Diuturni Temporis",
+  "author": "Pope Leo XIII",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/diuturni-temporis.html",
+  "document_id": "393f6f61-493c-513f-a962-5f3b58b7e6cb",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_05091898_diuturni-temporis.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
  },
  {
   "work": "Diuturnum",
@@ -8388,6 +9039,37 @@
   "planned_for": null
  },
  {
+  "work": "Dum Multa",
+  "author": "Pope Leo XIII",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/dum-multa.html",
+  "document_id": "0948cd90-83a3-5cf1-81ec-430cde6d41b2",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_24121902_dum-multa.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
+ },
+ {
   "work": "E Supremi",
   "author": "Pope Pius X",
   "collection": "encyclicals",
@@ -8437,6 +9119,37 @@
   "planned_for": null
  },
  {
+  "work": "Editae Saepe",
+  "author": "Pope Pius X",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/editae-saepe.html",
+  "document_id": "1a426c0e-4038-560c-a5d5-78cb3485f468",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/pius-x/en/encyclicals/documents/hf_p-x_enc_26051910_editae-saepe.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
+ },
+ {
   "work": "Etsi Multa",
   "author": "Pope Pius IX",
   "collection": "encyclicals",
@@ -8453,6 +9166,68 @@
   "checked_by": "Carter",
   "checked_on": "2026-11-01",
   "planned_for": null
+ },
+ {
+  "work": "Etsi Cunctas",
+  "author": "Pope Leo XIII",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/etsi-cunctas.html",
+  "document_id": "aa0edb9e-d96c-549a-b3d4-11ae4217cc1b",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_21121888_etsi-cunctas.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
+ },
+ {
+  "work": "Etsi Nos",
+  "author": "Pope Leo XIII",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/etsi-nos.html",
+  "document_id": "82cfd667-4c52-5c2b-8cdf-04877dff3fa9",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_15021882_etsi-nos.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
  },
  {
   "work": "Evangelii Gaudium",
@@ -8576,6 +9351,68 @@
   "planned_for": null
  },
  {
+  "work": "Exeunte Iam Anno",
+  "author": "Pope Leo XIII",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/exeunte-iam-anno.html",
+  "document_id": "2ccca3fa-e59b-5be2-8a8e-8790381b99e2",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_25121888_exeunte-iam-anno.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
+ },
+ {
+  "work": "Fausto Appetente Die",
+  "author": "Pope Benedict XV",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/fausto-appetente-die.html",
+  "document_id": "34ec12ec-e153-5edd-abe0-b84d1e6aa6d1",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/benedict-xv/en/encyclicals/documents/hf_ben-xv_enc_29061921_fausto-appetente-die.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
+ },
+ {
   "work": "Fidei Donum",
   "author": "Pope Pius XII",
   "collection": "encyclicals",
@@ -8585,6 +9422,37 @@
   "translator": null,
   "first_published": null,
   "source_url": "https://www.vatican.va/content/pius-xii/en/encyclicals/documents/hf_p-xii_enc_21041957_fidei-donum.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
+ },
+ {
+  "work": "Fidentem piumque animum",
+  "author": "Pope Leo XIII",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/fidentem-piumque-animum.html",
+  "document_id": "9b0ed805-9d59-51c1-9af6-e00884b376b7",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_20091896_fidentem-piumque-animum.html",
   "status": "in-copyright",
   "rights_holder": "Libreria Editrice Vaticana",
   "renewal_search": null,
@@ -8623,6 +9491,37 @@
   "checked_by": null,
   "checked_on": null,
   "planned_for": null
+ },
+ {
+  "work": "Fin dal Principio",
+  "author": "Pope Leo XIII",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/fin-dal-principio.html",
+  "document_id": "fc09f3b5-ef7d-5ec6-9c09-c693a4e37ccb",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_08121902_fin-dal-principio.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
  },
  {
   "work": "Firmissimam Constantiam",
@@ -8705,6 +9604,37 @@
   }
  },
  {
+  "work": "Grande Munus",
+  "author": "Pope Leo XIII",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/grande-munus.html",
+  "document_id": "4030df25-b92e-56dd-a4f2-02c1df44bec2",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_30091880_grande-munus.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
+ },
+ {
   "work": "Graves de Communi Re",
   "author": "Pope Leo XIII",
   "collection": "encyclicals",
@@ -8714,6 +9644,68 @@
   "translator": null,
   "first_published": null,
   "source_url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_18011901_graves-de-communi-re.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
+ },
+ {
+  "work": "Gravissimas",
+  "author": "Pope Leo XIII",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/gravissimas.html",
+  "document_id": "1a244d99-b743-5454-ba3c-8242c2486a2f",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_16051901_gravissimas.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
+ },
+ {
+  "work": "Gravissimo Officii Munere",
+  "author": "Pope Pius X",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/gravissimo-officii-munere.html",
+  "document_id": "c8e6b681-1241-5467-b456-39bd952a1a93",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/pius-x/en/encyclicals/documents/hf_p-x_enc_10081906_gravissimo-officii-munere.html",
   "status": "in-copyright",
   "rights_holder": "Libreria Editrice Vaticana",
   "renewal_search": null,
@@ -9480,6 +10472,37 @@
   }
  },
  {
+  "work": "Humani Generis Redemptionem",
+  "author": "Pope Benedict XV",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/humani-generis-redemptionem.html",
+  "document_id": "e09401d4-cad3-54c8-b90e-a9c907d8f988",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/benedict-xv/en/encyclicals/documents/hf_ben-xv_enc_15061917_humani-generis-redemptionem.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
+ },
+ {
   "work": "Humanum Genus",
   "author": "Pope Leo XIII",
   "collection": "encyclicals",
@@ -9489,6 +10512,130 @@
   "translator": null,
   "first_published": null,
   "source_url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_18840420_humanum-genus.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
+ },
+ {
+  "work": "Iamdudum",
+  "author": "Pope Pius X",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/iamdudum.html",
+  "document_id": "b36a3a75-54e9-531b-8081-00c9ef77b0e1",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/pius-x/en/encyclicals/documents/hf_p-x_enc_24051911_iamdudum.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
+ },
+ {
+  "work": "Iampridem (January 6, 1886)",
+  "author": "Pope Leo XIII",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/iampridem-january-6-1886.html",
+  "document_id": "177730cb-a4be-509d-bb02-b788c0af501b",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_06011886_iampridem.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
+ },
+ {
+  "work": "Il Fermo Proposito",
+  "author": "Pope Pius X",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/il-fermo-proposito.html",
+  "document_id": "edaaf13e-a74b-5c5f-aae7-5631a5fd02dc",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/pius-x/en/encyclicals/documents/hf_p-x_enc_11061905_il-fermo-proposito.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
+ },
+ {
+  "work": "In Amplissimo",
+  "author": "Pope Leo XIII",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/in-amplissimo.html",
+  "document_id": "c604b54f-1243-528f-9865-f27bae71f774",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_15041902_in-amplissimo.html",
   "status": "in-copyright",
   "rights_holder": "Libreria Editrice Vaticana",
   "renewal_search": null,
@@ -9529,6 +10676,68 @@
   "planned_for": null
  },
  {
+  "work": "In Hac Tanta",
+  "author": "Pope Benedict XV",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/in-hac-tanta.html",
+  "document_id": "6b4a4b61-dce6-505d-9e09-71dc98274c4f",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/benedict-xv/en/encyclicals/documents/hf_ben-xv_enc_14051919_in-hac-tanta.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
+ },
+ {
+  "work": "In Ipso",
+  "author": "Pope Leo XIII",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/in-ipso.html",
+  "document_id": "62f1616a-6925-5e4a-97f8-b6b9165001df",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_03031891_in-ipso.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
+ },
+ {
   "work": "In Plurimis",
   "author": "Pope Leo XIII",
   "collection": "encyclicals",
@@ -9538,6 +10747,37 @@
   "translator": null,
   "first_published": null,
   "source_url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_05051888_in-plurimis.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
+ },
+ {
+  "work": "In Praeclara Summorum",
+  "author": "Pope Benedict XV",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/in-praeclara-summorum.html",
+  "document_id": "7c506df3-80c6-54a5-b429-b35326190843",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/benedict-xv/en/encyclicals/documents/hf_ben-xv_enc_30041921_in-praeclara-summorum.html",
   "status": "in-copyright",
   "rights_holder": "Libreria Editrice Vaticana",
   "renewal_search": null,
@@ -9576,6 +10816,68 @@
   "checked_by": null,
   "checked_on": null,
   "planned_for": null
+ },
+ {
+  "work": "Ingravescentibus Malis",
+  "author": "Pope Pius XI",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/ingravescentibus-malis.html",
+  "document_id": "949324f7-e07c-5c44-965b-03242ceaf1f7",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/pius-xi/en/encyclicals/documents/hf_p-xi_enc_29091937_ingravescentibus-malis.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
+ },
+ {
+  "work": "Iniquis Afflictisque",
+  "author": "Pope Pius XI",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/iniquis-afflictisque.html",
+  "document_id": "b67ab51d-7680-58f4-b680-fb8c004c83ea",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/pius-xi/en/encyclicals/documents/hf_p-xi_enc_18111926_iniquis-afflictisque.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
  },
  {
   "work": "Inscrutabile",
@@ -9645,6 +10947,68 @@
   "planned_for": null
  },
  {
+  "work": "Insignes",
+  "author": "Pope Leo XIII",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/insignes.html",
+  "document_id": "0a2f84fc-f59d-53ac-a8b2-38912f8d9792",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_01051896_insignes.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
+ },
+ {
+  "work": "Inter Graves",
+  "author": "Pope Leo XIII",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/inter-graves.html",
+  "document_id": "e1e51dac-79b3-546e-a649-03701fda3a0f",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_01051894_inter-graves.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
+ },
+ {
   "work": "Cum Summi",
   "author": "Pope Clement XIV",
   "collection": "encyclicals",
@@ -9681,6 +11045,68 @@
   "planned_for": null
  },
  {
+  "work": "Iucunda Sane",
+  "author": "Pope Pius X",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/iucunda-sane.html",
+  "document_id": "e4a19c64-7d83-59e3-874f-c5e28b33791c",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/pius-x/en/encyclicals/documents/hf_p-x_enc_12031904_iucunda-sane.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
+ },
+ {
+  "work": "Iucunda Semper Expectatione",
+  "author": "Pope Leo XIII",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/iucunda-semper-expectatione.html",
+  "document_id": "e5fc0727-c338-5903-8d73-6fe0dae73949",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_08091894_iucunda-semper-expectatione.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
+ },
+ {
   "work": "Laborem Exercens",
   "author": "Pope John Paul II",
   "collection": "encyclicals",
@@ -9697,6 +11123,68 @@
   "checked_by": null,
   "checked_on": null,
   "planned_for": null
+ },
+ {
+  "work": "Lacrimabili Statu",
+  "author": "Pope Pius X",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/lacrimabili-statu.html",
+  "document_id": "fa287608-5ec3-5022-b1ac-e0014219e2b7",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/pius-x/en/encyclicals/documents/hf_p-x_enc_07061912_lacrimabili-statu.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
+ },
+ {
+  "work": "Laetitiae Sanctae",
+  "author": "Pope Leo XIII",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/laetitiae-sanctae.html",
+  "document_id": "279f38d4-3dfb-51e1-9ada-e8e55eb724b0",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_08091893_laetitiae-sanctae.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
  },
  {
   "work": "Laudato Si",
@@ -9735,6 +11223,99 @@
   "planned_for": null
  },
  {
+  "work": "Licet Multa",
+  "author": "Pope Leo XIII",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/licet-multa.html",
+  "document_id": "158ee037-2f86-5551-8113-963e02bad7a6",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_03081881_licet-multa.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
+ },
+ {
+  "work": "Litteras a Vobis",
+  "author": "Pope Leo XIII",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/litteras-a-vobis.html",
+  "document_id": "1b8ce4c5-c9f0-5188-8129-8d1647f73234",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_02071894_litteras-a-vobis.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
+ },
+ {
+  "work": "Longinqua",
+  "author": "Pope Leo XIII",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/longinqua.html",
+  "document_id": "e85f97ef-c60c-51f0-8db8-5b4822fc2c7d",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_06011895_longinqua.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
+ },
+ {
   "work": "Lumen Fidei",
   "author": "Pope Francis",
   "collection": "encyclicals",
@@ -9753,6 +11334,37 @@
   "planned_for": null
  },
  {
+  "work": "Magnae Dei Matris",
+  "author": "Pope Leo XIII",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/magnae-dei-matris.html",
+  "document_id": "b7302b42-7604-511d-92a5-f4f2c2d14d75",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_08091892_magnae-dei-matris.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
+ },
+ {
   "work": "Magnae Nobis",
   "author": "Pope Benedict XIV",
   "collection": "encyclicals",
@@ -9769,6 +11381,37 @@
   "checked_by": null,
   "checked_on": null,
   "planned_for": null
+ },
+ {
+  "work": "Magni Nobis",
+  "author": "Pope Leo XIII",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/magni-nobis.html",
+  "document_id": "10b52812-65d0-580b-9f8a-8df72093ac60",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_07031889_magni-nobis.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
  },
  {
   "work": "Magnifica Humanitas",
@@ -9807,6 +11450,68 @@
   "planned_for": null
  },
  {
+  "work": "Maximam Gravissimamque",
+  "author": "Pope Pius XI",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/maximam-gravissimamque.html",
+  "document_id": "b1e7eb84-c7fb-57bf-a641-b761b3af6573",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/pius-xi/en/encyclicals/documents/hf_p-xi_enc_18011924_maximam-gravissimamque.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
+ },
+ {
+  "work": "Mens Nostra",
+  "author": "Pope Pius XI",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/mens-nostra.html",
+  "document_id": "631d0b23-a95b-5be1-9107-a8a992f386ee",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/pius-xi/en/encyclicals/documents/hf_p-xi_enc_19291220_mens-nostra.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
+ },
+ {
   "work": "Meridionali Americae",
   "author": "Pope Pius IX",
   "collection": "encyclicals",
@@ -9841,6 +11546,37 @@
   "checked_by": "Carter",
   "checked_on": "2026-11-01",
   "planned_for": null
+ },
+ {
+  "work": "Militantis Ecclesiae",
+  "author": "Pope Leo XIII",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/militantis-ecclesiae.html",
+  "document_id": "49c826e8-c01f-5851-8930-d39f1d436eb8",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_01081897_militantis-ecclesiae.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
  },
  {
   "work": "Miranda Prorsus",
@@ -9990,6 +11726,37 @@
   "planned_for": null
  },
  {
+  "work": "Nobilissima Gallorum Gens",
+  "author": "Pope Leo XIII",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/nobilissima-gallorum-gens.html",
+  "document_id": "efd264f3-3cee-5ed1-a389-aa1263e663d6",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_08021884_nobilissima-gallorum-gens.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
+ },
+ {
   "work": "Non Abbiamo Bisogno",
   "author": "Pope Pius XI",
   "collection": "encyclicals",
@@ -9999,6 +11766,68 @@
   "translator": null,
   "first_published": null,
   "source_url": "https://www.vatican.va/content/pius-xi/en/encyclicals/documents/hf_p-xi_enc_29061931_non-abbiamo-bisogno.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
+ },
+ {
+  "work": "Non Mediocri",
+  "author": "Pope Leo XIII",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/non-mediocri.html",
+  "document_id": "17fbdcc8-8d98-5a9d-b6de-b8ba9e78864d",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_25101893_non-mediocri.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
+ },
+ {
+  "work": "Nova Impendet",
+  "author": "Pope Pius XI",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/nova-impendet.html",
+  "document_id": "a8eb4e86-693d-5c41-8961-910d72dd7884",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/pius-xi/en/encyclicals/documents/hf_p-xi_enc_02101931_nova-impendet.html",
   "status": "in-copyright",
   "rights_holder": "Libreria Editrice Vaticana",
   "renewal_search": null,
@@ -10070,6 +11899,37 @@
   "planned_for": null
  },
  {
+  "work": "Officio Sanctissimo",
+  "author": "Pope Leo XIII",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/officio-sanctissimo.html",
+  "document_id": "e352e090-31cd-5756-b173-702bc3d259a1",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_22121887_officio-sanctissimo.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
+ },
+ {
   "work": "Omnem Sollicitudinem",
   "author": "Pope Pius IX",
   "collection": "encyclicals",
@@ -10086,6 +11946,37 @@
   "checked_by": null,
   "checked_on": null,
   "planned_for": null
+ },
+ {
+  "work": "Omnibus Compertum",
+  "author": "Pope Leo XIII",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/omnibus-compertum.html",
+  "document_id": "cea5658d-a0ba-5850-a5e2-f84586f3c2be",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_21071900_omnibus-compertum.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
  },
  {
   "work": "Optime Noscitis (1855)",
@@ -10186,6 +12077,130 @@
   }
  },
  {
+  "work": "Pastoralis vigilantiae",
+  "author": "Pope Leo XIII",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/pastoralis-vigilantiae.html",
+  "document_id": "fcbeaeab-141c-5d33-8e71-dfb0250ed9b6",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_18910625_pastoralis.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
+ },
+ {
+  "work": "Paterna Caritas",
+  "author": "Pope Leo XIII",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/paterna-caritas.html",
+  "document_id": "eb8f1adf-e13d-5ed6-ad99-2931fefe9d17",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_25071888_paterna-caritas.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
+ },
+ {
+  "work": "Paternae",
+  "author": "Pope Leo XIII",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/paternae.html",
+  "document_id": "314a22c6-d097-5501-917c-6e9b4f19f4b3",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_18091899_paternae.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
+ },
+ {
+  "work": "Paterno Iam Diu",
+  "author": "Pope Benedict XV",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/paterno-iam-diu.html",
+  "document_id": "d0ebb9ad-941d-5160-b077-c4ec92a0eff5",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/benedict-xv/en/encyclicals/documents/hf_ben-xv_enc_24111919_paterno-iam-diu.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
+ },
+ {
   "work": "Peregrinantes",
   "author": "Pope Benedict XIV",
   "collection": "encyclicals",
@@ -10202,6 +12217,99 @@
   "checked_by": null,
   "checked_on": null,
   "planned_for": null
+ },
+ {
+  "work": "Pergrata",
+  "author": "Pope Leo XIII",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/pergrata.html",
+  "document_id": "d00f9b80-ff1f-5545-8205-186f88473c30",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_14091886_pergrata.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
+ },
+ {
+  "work": "Permoti Nos",
+  "author": "Pope Leo XIII",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/permoti-nos.html",
+  "document_id": "2e1f3a97-8957-5004-9049-7968f626d835",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_10071895_permoti-nos.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
+ },
+ {
+  "work": "Pieni L'Animo",
+  "author": "Pope Pius X",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/pieni-l-animo.html",
+  "document_id": "97a1d143-a44b-509c-9a36-c735f14ec09e",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/pius-x/en/encyclicals/documents/hf_p-x_enc_28071906_pieni-l-animo.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
  },
  {
   "work": "Populorum Progressio",
@@ -10240,6 +12348,37 @@
   "planned_for": null
  },
  {
+  "work": "Principi Apostolorum Petro",
+  "author": "Pope Benedict XV",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/principi-apostolorum-petro.html",
+  "document_id": "776e20bc-5868-5c2e-8cbb-f57ceafd7ca1",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/benedict-xv/en/encyclicals/documents/hf_ben-xv_enc_05101920_principi-apostolorum-petro.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
+ },
+ {
   "work": "Probe Noscitis Venerabiles",
   "author": "Pope Pius IX",
   "collection": "encyclicals",
@@ -10276,6 +12415,37 @@
   "planned_for": null
  },
  {
+  "work": "Quae Ad Nos",
+  "author": "Pope Leo XIII",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/quae-ad-nos.html",
+  "document_id": "2482470f-425b-5927-a631-55fec71b999c",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_22111902_quae-ad-nos.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
+ },
+ {
   "work": "Quae In Patriarchatu",
   "author": "Pope Pius IX",
   "collection": "encyclicals",
@@ -10292,6 +12462,68 @@
   "checked_by": null,
   "checked_on": null,
   "planned_for": null
+ },
+ {
+  "work": "Quam Aerumnosa",
+  "author": "Pope Leo XIII",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/quam-aerumnosa.html",
+  "document_id": "195b264b-ad20-53b1-a502-4d6cd02f64e3",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_10121888_quam-aerumnosa.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
+ },
+ {
+  "work": "Quam Religiosa",
+  "author": "Pope Leo XIII",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/quam-religiosa.html",
+  "document_id": "48e0ab60-a561-558d-abd0-326bde367710",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_16081898_quam-religiosa.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
  },
  {
   "work": "Quamquam Pluries",
@@ -10341,6 +12573,37 @@
   "checked_by": null,
   "checked_on": null,
   "planned_for": null
+ },
+ {
+  "work": "Quarto Abeunte Saeculo",
+  "author": "Pope Leo XIII",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/quarto-abeunte-saeculo.html",
+  "document_id": "26f8e875-c18c-50df-b7fb-757a47d1df1f",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_16071892_quarto-abeunte-saeculo.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
  },
  {
   "work": "Quartus Supra",
@@ -10415,6 +12678,37 @@
   "planned_for": null
  },
  {
+  "work": "Quod Anniversarius",
+  "author": "Pope Leo XIII",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/quod-anniversarius.html",
+  "document_id": "c897c137-f90b-5813-ba5a-0b3426f0761a",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_01041888_quod-anniversarius.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
+ },
+ {
   "work": "Quod Apostolici Muneris",
   "author": "Pope Leo XIII",
   "collection": "encyclicals",
@@ -10424,6 +12718,37 @@
   "translator": null,
   "first_published": null,
   "source_url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_28121878_quod-apostolici-muneris.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
+ },
+ {
+  "work": "Quod Auctoritate",
+  "author": "Pope Leo XIII",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/quod-auctoritate.html",
+  "document_id": "e15a374e-c767-58db-aa51-39612bf8df09",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_22121885_quod-auctoritate.html",
   "status": "in-copyright",
   "rights_holder": "Libreria Editrice Vaticana",
   "renewal_search": null,
@@ -10464,6 +12789,68 @@
   "planned_for": null
  },
  {
+  "work": "Quod Iam Diu",
+  "author": "Pope Benedict XV",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/quod-iam-diu.html",
+  "document_id": "db6ed4c2-82cf-594b-bf69-a89d230d893d",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/benedict-xv/en/encyclicals/documents/hf_ben-xv_enc_01121918_quod-iam-diu.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
+ },
+ {
+  "work": "Quod Multum",
+  "author": "Pope Leo XIII",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/quod-multum.html",
+  "document_id": "85f201ff-ced5-5edd-a675-4311b5369ffd",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_22081886_quod-multum.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
+ },
+ {
   "work": "Quod Provinciale",
   "author": "Pope Benedict XIV",
   "collection": "encyclicals",
@@ -10480,6 +12867,68 @@
   "checked_by": null,
   "checked_on": null,
   "planned_for": null
+ },
+ {
+  "work": "Quod Votis",
+  "author": "Pope Leo XIII",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/quod-votis.html",
+  "document_id": "9894cb54-3561-5a27-a03d-38d7ee4c0d6f",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_30041902_quod-votis.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
+ },
+ {
+  "work": "Quum Diuturnum",
+  "author": "Pope Leo XIII",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/quum-diuturnum.html",
+  "document_id": "a0c49350-60aa-5145-95ff-f6d9fbcbc097",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_25121898_quum-diuturnum.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
  },
  {
   "work": "Redemptor Hominis",
@@ -10536,6 +12985,37 @@
   "planned_for": null
  },
  {
+  "work": "Reputantibus",
+  "author": "Pope Leo XIII",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/reputantibus.html",
+  "document_id": "f7878352-e8c3-59c6-bc07-cac6f6594271",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_20081901_reputantibus.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
+ },
+ {
   "work": "Rerum Ecclesiae",
   "author": "Pope Pius XI",
   "collection": "encyclicals",
@@ -10545,6 +13025,99 @@
   "translator": null,
   "first_published": null,
   "source_url": "https://www.vatican.va/content/pius-xi/en/encyclicals/documents/hf_p-xi_enc_28021926_rerum-ecclesiae.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
+ },
+ {
+  "work": "Rerum Omnium Perturbationem",
+  "author": "Pope Pius XI",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/rerum-omnium-perturbationem.html",
+  "document_id": "815dff13-754f-5ad8-b8bb-ec2ed2607a28",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/pius-xi/en/encyclicals/documents/hf_p-xi_enc_26011923_rerum-omnium-perturbationem.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
+ },
+ {
+  "work": "Rite Expiatis",
+  "author": "Pope Pius XI",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/rite-expiatis.html",
+  "document_id": "240b0005-b1d2-5223-a00f-748d5f9fd3e5",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/pius-xi/en/encyclicals/documents/hf_p-xi_enc_30041926_rite-expiatis.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
+ },
+ {
+  "work": "Sacra Propediem",
+  "author": "Pope Benedict XV",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/sacra-propediem.html",
+  "document_id": "c9e3692a-ac94-544b-9076-860dfe5528dc",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/benedict-xv/en/encyclicals/documents/hf_ben-xv_enc_06011921_sacra-propediem.html",
   "status": "in-copyright",
   "rights_holder": "Libreria Editrice Vaticana",
   "renewal_search": null,
@@ -10598,6 +13171,37 @@
   }
  },
  {
+  "work": "Saepe Nos",
+  "author": "Pope Leo XIII",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/saepe-nos.html",
+  "document_id": "91a83a05-d0d7-504d-ac59-6fb0c597e11b",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_24061888_saepe-nos.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
+ },
+ {
   "work": "Saepe Venerabiles Fratres",
   "author": "Pope Pius IX",
   "collection": "encyclicals",
@@ -10614,6 +13218,37 @@
   "checked_by": null,
   "checked_on": null,
   "planned_for": null
+ },
+ {
+  "work": "Sancta Dei Civitas",
+  "author": "Pope Leo XIII",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/sancta-dei-civitas.html",
+  "document_id": "3a7c6d88-a519-52f0-a41d-15a44cf32bdc",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_03121880_sancta-dei-civitas.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
  },
  {
   "work": "Sapientiae Christianae",
@@ -10853,6 +13488,37 @@
   "planned_for": null
  },
  {
+  "work": "Singulari quadam",
+  "author": "Pope Pius X",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/singulari-quadam.html",
+  "document_id": "d03c10b2-1944-5547-9828-b653f4e79b9e",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/pius-x/en/encyclicals/documents/hf_p-x_enc_24091912_singulari-quadam.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
+ },
+ {
   "work": "Singulari Quidem",
   "author": "Pope Pius IX",
   "collection": "encyclicals",
@@ -10938,6 +13604,68 @@
   "planned_for": null
  },
  {
+  "work": "Spectata Fides",
+  "author": "Pope Leo XIII",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/spectata-fides.html",
+  "document_id": "65012278-e6f7-511a-ad3d-0a8186917784",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_27111885_spectata-fides.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
+ },
+ {
+  "work": "Spesse Volte",
+  "author": "Pope Leo XIII",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/spesse-volte.html",
+  "document_id": "bcb33847-c95e-5285-a064-e6153ccbeb47",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_05081898_spesse-volte.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
+ },
+ {
   "work": "Summa Quae",
   "author": "Pope Clement XIII",
   "collection": "encyclicals",
@@ -11003,6 +13731,130 @@
   "checked_by": null,
   "checked_on": null,
   "planned_for": null
+ },
+ {
+  "work": "Superiore Anno",
+  "author": "Pope Leo XIII",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/superiore-anno.html",
+  "document_id": "d4a0a482-f1ba-5da8-8385-9536c948fadb",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_30081884_superiore-anno.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
+ },
+ {
+  "work": "Supremi Apostolatus Officio",
+  "author": "Pope Leo XIII",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/supremi-apostolatus-officio.html",
+  "document_id": "7586d9eb-adf2-55fa-9c0c-8838cf82b810",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_01091883_supremi-apostolatus-officio.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
+ },
+ {
+  "work": "Tametsi Futura Prospicientibus",
+  "author": "Pope Leo XIII",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/tametsi-futura-prospicientibus.html",
+  "document_id": "e633380f-f840-5889-b927-4f756e980e92",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_01111900_tametsi-futura-prospicientibus.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
+ },
+ {
+  "work": "Tribus Circiter",
+  "author": "Pope Pius X",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/tribus-circiter.html",
+  "document_id": "11da9311-131a-5ab2-bf0d-05b9d2526f1c",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/pius-x/en/encyclicals/documents/hf_p-x_enc_05041906_tribus-circiter.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
  },
  {
   "work": "Ubi Arcano Dei Consilio",
@@ -11108,6 +13960,68 @@
   "planned_for": null
  },
  {
+  "work": "Une Fois Encore",
+  "author": "Pope Pius X",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/une-fois-encore.html",
+  "document_id": "19f9f688-1fb1-56b4-b3e8-8ebba5641e3b",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/pius-x/en/encyclicals/documents/hf_p-x_enc_06011907_une-fois-encore.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
+ },
+ {
+  "work": "Urbanitatis Veteris",
+  "author": "Pope Leo XIII",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/urbanitatis-veteris.html",
+  "document_id": "9594adbf-433f-5cc4-a63a-e2a886460679",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_20111901_urbanitatis-veteris.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
+ },
+ {
   "work": "Ut Unum Sint",
   "author": "Pope John Paul II",
   "collection": "encyclicals",
@@ -11173,6 +14087,68 @@
   "checked_by": null,
   "checked_on": null,
   "planned_for": null
+ },
+ {
+  "work": "Vi è Ben Noto",
+  "author": "Pope Leo XIII",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/vi-e-ben-noto.html",
+  "document_id": "f1986d14-456b-5a39-a41e-74f00505ae4e",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_20091887_vi-e-ben-noto.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
+ },
+ {
+  "work": "Vigilanti Cura",
+  "author": "Pope Pius XI",
+  "collection": "encyclicals",
+  "source_path": "encyclicals/vigilanti-cura.html",
+  "document_id": "7a557f0e-096c-5ddd-83db-23b508fe513e",
+  "edition": "English text published on vatican.va",
+  "translator": null,
+  "first_published": null,
+  "source_url": "https://www.vatican.va/content/pius-xi/en/encyclicals/documents/hf_p-xi_enc_29061936_vigilanti-cura.html",
+  "status": "in-copyright",
+  "rights_holder": "Libreria Editrice Vaticana",
+  "renewal_search": null,
+  "credit_line": "© Dicastery for Communication – Libreria Editrice Vaticana",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "excerpt_basis": {
+   "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
+   "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
+   "wording": "i testi originali del Magistero, che ogni privato ha la possibilità di scaricare liberamente dal sito internet della Santa Sede e di diffondere, purché non ne tragga profitto economico",
+   "read_on": "2026-11-16",
+   "conditions": [
+    "no economic profit: TheoCorpus stays free (Decision log \"Pricing\")",
+    "the text is taken from vatican.va",
+    "the text is shown verbatim and complete: the article names texts \"con errori o modifiche\" as what the Holy See acts against"
+   ],
+   "word_limit": null,
+   "source_host": "www.vatican.va"
+  }
  },
  {
   "work": "Mirari Vos",

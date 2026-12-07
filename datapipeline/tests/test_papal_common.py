@@ -626,7 +626,13 @@ def test_the_vatican_documents_are_the_vendor_scripts():
     urls = {vendor_sources._slug(t): u for t, _, _, u in vendor_sources.ENCYCLICALS}
     assert all(urls[s].startswith("https://www.vatican.va/content/") for s in FROM_VATICAN)
     assert set(papal_common._NEW_TRANSLATION) <= set(FROM_VATICAN)
-    assert set(papal_common._LOST_SPACES) <= set(FROM_VATICAN)
+    # The lost-space table may list any page taken from vatican.va (the papal coverage
+    # plan's phase 2 pages lost theirs too), never another site's.
+    vatican = {vendor_sources._slug(t) for lst in (vendor_sources.ENCYCLICALS,
+                                                   vendor_sources.APOSTOLIC_EXHORTATIONS,
+                                                   vendor_sources.PAPAL_DOCUMENTS)
+               for t, _, _, u in lst if u.startswith("https://www.vatican.va/content/")}
+    assert set(papal_common._LOST_SPACES) <= vatican
 
 
 @vendored
@@ -707,3 +713,76 @@ def test_a_page_without_paren_callers_keeps_its_parenthesised_years(built):
 def test_a_caller_between_two_words_leaves_a_space(built):
     text = "\n".join(p.content for p in built["vicesimus-quintus-annus"].passages)
     assert "on the Liturgy and have" in text and "anticipated” the Dogmatic" in text
+
+
+@vendored
+def test_phase_2_pages_build_as_printed(built):
+    # The address that opens an unnumbered page is its preamble; the text keeps its count.
+    assert [p.anchor for p in built["quae-ad-nos"].passages] == ["quae-ad-nos/preamble",
+                                                                 "quae-ad-nos/2"]
+    # A number the page misprints, and one it lost.
+    labels = lambda slug: [p.unit_label for p in built[slug].passages if p.unit_label]
+    assert labels("sacra-propediem")[:3] == ["§1", "§2", "§3"]
+    assert "§10" in labels("ad-extremas")
+    # The address misprinted "T o" is the preamble.
+    assert built["maximam-gravissimamque"].passages[0].content.startswith("To the eminent")
+    # A Latin signature closes the text; the page's source note is not text.
+    last = built["allorche-fummo-chiamati"].passages[-1].content
+    assert last.endswith("\n\nBENEDICTUS PP. XV") and "AAS 7" not in last
+
+
+def test_a_title_with_an_accent_is_its_own_slug():
+    sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
+    import vendor_sources
+    assert vendor_sources._slug("Allorché fummo chiamati") == "allorche-fummo-chiamati"
+    # Only accents go; a dash still parts words.
+    assert vendor_sources._slug("Joint Catholic–Orthodox Declaration") \
+        == "joint-catholic-orthodox-declaration"
+    assert papal_common._disambiguate_title("Joint Catholic–Orthodox Declaration",
+                                            "joint-catholic-orthodox-declaration", 1965) \
+        == "Joint Catholic–Orthodox Declaration"
+    assert papal_common._disambiguate_title("Allorché fummo chiamati",
+                                            "allorche-fummo-chiamati", 1915) \
+        == "Allorché fummo chiamati"
+
+
+@vendored
+def test_a_capitals_masthead_gives_its_address_to_the_preamble(built):
+    assert built["iniquis-afflictisque"].passages[0].content.startswith(
+        "TO THE VENERABLE BRETHREN, THE PATRIARCHS, PRIMATES, ARCHBISHOPS")
+    assert built["dilectissima-nobis"].passages[0].content.startswith(
+        "TO THE EMINENT CARDINALS: FRANCISCO VIDAL Y BARRAQUER")
+    # A subject's "TO" is not an address (Miserentissimus Redemptor: "… TO THE SACRED HEART").
+    assert built["miserentissimus-redemptor"].passages[0].content.startswith(
+        "TO OUR VENERABLE BRETHREN")
+    # A modern masthead keeps its greeting as text.
+    assert not built["redemptor-hominis"].passages[0].content.startswith("TO ")
+
+
+@vendored
+def test_a_heading_before_the_unprinted_first_paragraph_opens_its_section(built):
+    assert built["grande-munus"].passages[1].chapter_label \
+        == "Cyril and Methodius, Missionaries to the Slavs"
+    assert built["custodi-di-quella-fede"].passages[1].chapter_label \
+        == "Deplorable Conditions in Italy"
+    # Alone it is a subtitle: Rerum Novarum keeps its paragraphs in chunks.
+    assert built["rerum-novarum"].passages[1].chapter_label == "Paragraphs 1–20"
+
+
+def test_an_unnumbered_letters_address_in_capitals_is_its_preamble(tmp_path):
+    # Allorché fummo chiamati's "TO THE PEOPLES NOW AT WAR …", and the letter on Duns Scotus
+    # (phase 2b): masthead, then the address in capitals, then unnumbered text. The address
+    # takes no count, so the text keeps its anchors.
+    doc = _build("<p>APOSTOLIC LETTER OF HIS HOLINESS BENEDICT XVI</p>"
+                 "<p>TO OUR VENERABLE BROTHER CARDINAL JOACHIM MEISNER AND TO ALL THOSE AT THE "
+                 "CONGRESS ON THE OCCASION OF THE SEVENTH CENTENARY</p>"
+                 f"<p>Rejoice, City of Cologne, {LONG}</p><p>{LONG}</p>", tmp_path)
+    assert doc.passages[0].anchor == "a-letter/preamble"
+    assert doc.passages[0].content.startswith("TO OUR VENERABLE BROTHER")
+    assert doc.passages[1].anchor == "a-letter/1"
+
+
+def test_a_capitals_line_naming_a_subject_is_the_masthead(tmp_path):
+    doc = _build("<p>ENCYCLICAL LETTER</p><p>TO OUR VENERABLE BRETHREN THE PATRIARCHS ON MOTION "
+                 f"PICTURES, RADIO AND TELEVISION</p><p>Rejoice, {LONG}</p><p>{LONG}</p>", tmp_path)
+    assert doc.passages[0].anchor == "a-letter/1"

@@ -2590,6 +2590,16 @@
   "sha1": "33305ddfd3ddebd91aee914f3509a28bc3de3d06"
  },
  {
+  "document_id": "7a557f0e-096c-5ddd-83db-23b508fe513e",
+  "anchor": "vigilanti-cura/11",
+  "collection": "encyclicals",
+  "title": "Vigilanti Cura",
+  "language": "la",
+  "words": 11,
+  "starts": "goods eternal sic transeamus per bona",
+  "sha1": "f5bf0263696dae3c0bfbec58aea87683e759cd3b"
+ },
+ {
   "document_id": "7b14f9f4-f2e0-5295-b5ad-1923a625a1b2",
   "anchor": "veritatis-splendor/116",
   "collection": "encyclicals",
@@ -2618,6 +2628,16 @@
   "words": 15,
   "starts": "themselves sins cum iam opera ipsa",
   "sha1": "214cdcc7a46241576d18231981f0487597a1b489"
+ },
+ {
+  "document_id": "7c506df3-80c6-54a5-b429-b35326190843",
+  "anchor": "in-praeclara-summorum/4/from-e8-2",
+  "collection": "encyclicals",
+  "title": "In Praeclara Summorum",
+  "language": "it",
+  "words": 6,
+  "starts": "una parte piu e meno altrove",
+  "sha1": "6d426ba8a0b281c7ba6887472723a526ab24ef6d"
  },
  {
   "document_id": "82d38756-6fba-5af7-9905-fd508a620f38",
@@ -3400,6 +3420,16 @@
   "sha1": "fdad7b3fb1d72f82cfbf9d89d0863405d9604740"
  },
  {
+  "document_id": "a8eb4e86-693d-5c41-8961-910d72dd7884",
+  "anchor": "nova-impendet/8",
+  "collection": "encyclicals",
+  "title": "Nova Impendet",
+  "language": "fr",
+  "words": 6,
+  "starts": "predecessor adhortatio des le debut aug",
+  "sha1": "0ad5a1a4d7b5c090e9931583081ca897a6656994"
+ },
+ {
   "document_id": "ac631895-7788-51bb-ad62-8dc1992a7895",
   "anchor": "iuvenescit-ecclesia/21",
   "collection": "roman-curia",
@@ -3608,6 +3638,46 @@
   "words": 27,
   "starts": "love io dico che pensando al",
   "sha1": "3fdbeee66bfdee10c14ad84ed13e7b6fb5f0c85b"
+ },
+ {
+  "document_id": "cfd0a050-3b21-522f-bbbf-230bc08a48a4",
+  "anchor": "depuis-le-jour/2",
+  "collection": "encyclicals",
+  "title": "Depuis le Jour",
+  "language": "fr",
+  "words": 5,
+  "starts": "words au milieu des sollicitudes",
+  "sha1": "b6cdf6e81ad87cfdef2da1eff57aaa6ccbc6a24e"
+ },
+ {
+  "document_id": "cfd0a050-3b21-522f-bbbf-230bc08a48a4",
+  "anchor": "depuis-le-jour/35",
+  "collection": "encyclicals",
+  "title": "Depuis le Jour",
+  "language": "la",
+  "words": 14,
+  "starts": "praelium ipsi autem non erant de",
+  "sha1": "52a3204083d8002a7efe51ce7c03a15ce26c8da3"
+ },
+ {
+  "document_id": "cfd0a050-3b21-522f-bbbf-230bc08a48a4",
+  "anchor": "depuis-le-jour/35",
+  "collection": "encyclicals",
+  "title": "Depuis le Jour",
+  "language": "la",
+  "words": 9,
+  "starts": "bello dum volunt fortiter faccre dum",
+  "sha1": "987293e62e3845fb7fddfa1ffbf3e9e31f79690c"
+ },
+ {
+  "document_id": "cfd0a050-3b21-522f-bbbf-230bc08a48a4",
+  "anchor": "depuis-le-jour/44",
+  "collection": "encyclicals",
+  "title": "Depuis le Jour",
+  "language": "la",
+  "words": 12,
+  "starts": "blame qui ex adverso est vereatur",
+  "sha1": "54e43e89fd6b4dd86b2cddf6d7a4e0a826fe2a72"
  },
  {
   "document_id": "d318fc4d-d118-50ff-ac03-f90e4d149c01",
