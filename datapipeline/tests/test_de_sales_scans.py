@@ -27,6 +27,7 @@ def _data(*paragraphs, continues=()):
     ("the sixth general Council f), the book", "the sixth general Council), the book"),
     ("from the eternal confusion. J", "from the eternal confusion."),
     ("the great Vincent of LerinsJ also call", "the great Vincent of Lerins also call"),
+    ("in his Institutions (c. 5, § 10), where", "in his Institutions (c. 5, § 10), where"),
 ])
 def test_note_calls_come_off(ocr, clean):
     assert D.strip_note_calls(ocr) == clean

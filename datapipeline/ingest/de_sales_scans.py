@@ -28,7 +28,7 @@ from headings import mark, paragraphs, with_headings  # noqa: E402
 from identity import PIECE_MARK, anchor as make_anchor  # noqa: E402
 from ingest.pieces import piece_reference  # noqa: E402
 from ingest.common import split_display_passage  # noqa: E402
-from ingest.teresa_scans import MAX_CHARS, _capitals, roman, strip_marks  # noqa: E402
+from ingest.teresa_scans import MAX_CHARS, _capitals, _numeral, roman, strip_marks  # noqa: E402
 from ingest.teresa_scans import _title as teresa_title  # noqa: E402
 from ingest.thml_doc import _clip as clip_label  # noqa: E402
 from model import Document, Passage  # noqa: E402
@@ -112,6 +112,7 @@ class _Para:
 class _Section:
     key: str
     label: str
+    short: str = ""      # the citation ("Part II, Introduction", "Part I, Chapter IV")
     paragraphs: list[str] = field(default_factory=list)
     sources: list[_Para] = field(default_factory=list)
     heads: dict[str, int] = field(default_factory=dict)
@@ -170,8 +171,8 @@ def sections(work: Work, data: dict, paras: list[_Para] | None = None,
     names = {"part": "", "article": ""}
     k = 0
 
-    def open_section(key: str, label: str, para: _Para) -> _Section:
-        section = _Section(key, label)
+    def open_section(key: str, label: str, para: _Para, short: str = "") -> _Section:
+        section = _Section(key, label, short or label.split(":")[0])
         for p, text, level in held:
             section.add(p, text, level)
         held.clear()
@@ -203,19 +204,21 @@ def sections(work: Work, data: dict, paras: list[_Para] | None = None,
         elif _INTRODUCTION.match(text):
             # A Part's introduction, or an Article's (Part III, Article II, Purgatory).
             if article:
+                where = f"Part {_numeral(part)}, Article {_numeral(article)}"
                 open_section(f"part-{part}/article-{article}/introduction",
-                             f"Part {m_roman(part)}, Article {m_roman(article)}: "
-                             f"{names['article']}, Introduction", para)
+                             f"{where}: {names['article']}, Introduction", para,
+                             f"{where}, Introduction")
             else:
                 open_section(f"part-{part}/introduction",
-                             f"Part {m_roman(part)}: {names['part']}, Introduction", para)
+                             f"Part {_numeral(part)}: {names['part']}, Introduction", para,
+                             f"Part {_numeral(part)}, Introduction")
             out[-1].add(para, text, 3 if article else 2)
         elif m := _CHAPTER.match(text):
             n = roman(m.group(1))
             where = (f"part-{part}/article-{article}" if article else f"part-{part}")
-            prefix = (f"Part {m_roman(part)}, Article {m_roman(article)}" if article
-                      else f"Part {m_roman(part)}")
-            open_section(f"{where}/chapter-{n}", f"{prefix}, Chapter {m_roman(n)}: {_title(nxt)}",
+            prefix = (f"Part {_numeral(part)}, Article {_numeral(article)}" if article
+                      else f"Part {_numeral(part)}")
+            open_section(f"{where}/chapter-{n}", f"{prefix}, Chapter {_numeral(n)}: {_title(nxt)}",
                          para)
             # Under a Part, level 2; under an Article, level 3.
             out[-1].add(para, text, 3 if article else 2)
@@ -235,7 +238,9 @@ def sections(work: Work, data: dict, paras: list[_Para] | None = None,
     # A chapter with no text: its heading stands over a blank sheet in the Saint's
     # manuscript (Part II, Article III, Chapter XVI; the translator's bracketed line says
     # so and is left out), so it has no section.
-    return [s for s in out if any(q not in s.heads for q in s.paragraphs)]
+    kept = [s for s in out if any(q not in s.heads for q in s.paragraphs)]
+    dropped += [p for s in out if s not in kept for p in s.sources]
+    return kept
 
 
 # The OCR's readings of the note calls beyond `strip_marks`' marks: a lone "t", "f" or "J"
@@ -250,8 +255,13 @@ _LETTER_CALL = re.compile(r"(?<=[\w.,;:!?\"'’”)])\s[tfJ](?=\s)|(?<=[.,;:!?])
 _QUOTE_CALL = re.compile(r"\s?'{3}")
 
 
+# A section sign before a number cites a section ("Institutions (c. 5, § 10)"): not a call.
+_SECTION_SIGN = re.compile(r"§(?=\s?\d)")
+
+
 def strip_note_calls(text: str) -> str:
-    return strip_marks(_QUOTE_CALL.sub("", _LETTER_CALL.sub("", text)))
+    text = _SECTION_SIGN.sub("\x00", text)
+    return strip_marks(_QUOTE_CALL.sub("", _LETTER_CALL.sub("", text))).replace("\x00", "§")
 
 
 def _packed(paragraphs: list[str], heads: frozenset[str]) -> list[tuple[int, str]]:
@@ -277,15 +287,6 @@ def _packed(paragraphs: list[str], heads: frozenset[str]) -> list[tuple[int, str
     for first, text in out:
         pieces += [(first, t) for t in split_display_passage(text, MAX_CHARS)]
     return pieces
-
-
-def m_roman(n: int) -> str:
-    out = ""
-    for value, letters in ((40, "XL"), (10, "X"), (9, "IX"), (5, "V"), (4, "IV"), (1, "I")):
-        while n >= value:
-            out += letters
-            n -= value
-    return out
 
 
 def source_key(work: Work) -> str:
@@ -315,7 +316,7 @@ def build_document(work: Work, data: dict | None = None) -> Document:
                      for a, b in paragraphs(content) if content[a:b] in heads]
             passage = Passage(
                 content=content,
-                reference=piece_reference(f"{work.title}, {section.label.split(':')[0]}",
+                reference=piece_reference(f"{work.title}, {section.short}",
                                           None, None, k, len(pieces)),
                 anchor=anchor, chapter_key=chapter_key, chapter_label=label,
                 position=len(passages), unit_label=None,
