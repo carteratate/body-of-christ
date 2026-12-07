@@ -7968,5 +7968,1655 @@
   "find": "con fidence",
   "replace": "confidence",
   "why": "p. 338: line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0364",
+  "find": "There fore",
+  "replace": "Therefore",
+  "why": "p. 374: line-end hyphenation left as a space; joined Checked against the page image."
+ },
+ {
+  "passage": "0365",
+  "find": "atten tion",
+  "replace": "attention",
+  "why": "p. 375: line-end hyphenation left as a space; joined Checked against the page image."
+ },
+ {
+  "passage": "0365",
+  "find": "some thing",
+  "replace": "something",
+  "why": "p. 376: line-end hyphenation left as a space; joined Checked against the page image."
+ },
+ {
+  "passage": "0366",
+  "find": "contradic tion",
+  "replace": "contradiction",
+  "why": "p. 376: line-end hyphenation left as a space; joined Checked against the page image."
+ },
+ {
+  "passage": "0366",
+  "find": "re quired",
+  "replace": "required",
+  "why": "p. 376: line-end hyphenation left as a space; joined Checked against the page image."
+ },
+ {
+  "passage": "0366",
+  "find": "your self towards",
+  "replace": "yourselftowards",
+  "why": "p. 376: line-end hyphenation left as a space; joined Checked against the page image."
+ },
+ {
+  "passage": "0366",
+  "find": "To THE SAME.\n\nAdvice",
+  "replace": "TO THE SAME.\n\nAdvice",
+  "why": "p. 377: address line (small capitals) written wholly in capitals Checked against the page image."
+ },
+ {
+  "passage": "0366",
+  "find": "GOD wants you",
+  "replace": "God wants you",
+  "why": "p. 377: opening word in small capitals written in normal case Checked against the page image."
+ },
+ {
+  "passage": "0367",
+  "find": "said: \" Whereto art thou come? \" What",
+  "replace": "said: \"Whereto art thou come?\" What",
+  "why": "p. 377: stray spaces inside the quotation marks removed Checked against the page image."
+ },
+ {
+  "passage": "0367",
+  "find": "what ever",
+  "replace": "whatever",
+  "why": "p. 378: line-end hyphenation left as a space; joined Checked against the page image."
+ },
+ {
+  "passage": "0367",
+  "find": "dis cover",
+  "replace": "discover",
+  "why": "p. 378: line-end hyphenation left as a space; joined Checked against the page image."
+ },
+ {
+  "passage": "0368",
+  "find": "show ing",
+  "replace": "showing",
+  "why": "p. 378: line-end hyphenation left as a space; joined Checked against the page image."
+ },
+ {
+  "passage": "0369",
+  "find": "con secrating",
+  "replace": "consecrating",
+  "why": "p. 379: line-end hyphenation left as a space; joined Checked against the page image."
+ },
+ {
+  "passage": "0369",
+  "find": "affa bility",
+  "replace": "affability",
+  "why": "p. 380: line-end hyphenation left as a space; joined Checked against the page image."
+ },
+ {
+  "passage": "0370",
+  "find": "gravity witli seculars",
+  "replace": "gravity with seculars",
+  "why": "p. 380: 'with' misread 'witli' Checked against the page image."
+ },
+ {
+  "passage": "0370",
+  "find": "forms of Eeligion",
+  "replace": "forms of Religion",
+  "why": "p. 380: 'Religion' misread 'Eeligion' Checked against the page image."
+ },
+ {
+  "passage": "0370",
+  "find": "communi cate",
+  "replace": "communicate",
+  "why": "p. 380: line-end hyphenation left as a space; joined Checked against the page image."
+ },
+ {
+  "passage": "0371",
+  "find": "obli gation",
+  "replace": "obligation",
+  "why": "p. 381: line-end hyphenation left as a space; joined Checked against the page image."
+ },
+ {
+  "passage": "0371",
+  "find": "simpli city",
+  "replace": "simplicity",
+  "why": "p. 381: line-end hyphenation left as a space; joined Checked against the page image."
+ },
+ {
+  "passage": "0372",
+  "find": "autho rity",
+  "replace": "authority",
+  "why": "p. 382: line-end hyphenation left as a space; joined Checked against the page image."
+ },
+ {
+  "passage": "0372",
+  "find": "simpli city",
+  "replace": "simplicity",
+  "why": "p. 382: line-end hyphenation left as a space; joined Checked against the page image."
+ },
+ {
+  "passage": "0372",
+  "find": "occa sion",
+  "replace": "occasion",
+  "why": "p. 382: line-end hyphenation left as a space; joined Checked against the page image."
+ },
+ {
+  "passage": "0372",
+  "find": "Commu nity",
+  "replace": "Community",
+  "why": "p. 382: line-end hyphenation left as a space; joined Checked against the page image."
+ },
+ {
+  "passage": "0372",
+  "find": "morti fication",
+  "replace": "mortification",
+  "why": "p. 382: line-end hyphenation left as a space; joined Checked against the page image."
+ },
+ {
+  "passage": "0372",
+  "find": "principally for the weak",
+  "replace": "principally for the weak.",
+  "why": "p. 382: full stop at the end of the paragraph lost Checked against the page image."
+ },
+ {
+  "passage": "0373",
+  "find": "marvel lously",
+  "replace": "marvellously",
+  "why": "p. 383: line-end hyphenation left as a space; joined Checked against the page image."
+ },
+ {
+  "passage": "0373",
+  "find": "accommo dated",
+  "replace": "accommodated",
+  "why": "p. 383: line-end hyphenation left as a space; joined Checked against the page image."
+ },
+ {
+  "passage": "0374",
+  "find": "practice to Which you",
+  "replace": "practice to which you",
+  "why": "p. 384: 'which' is lower case in print Checked against the page image."
+ },
+ {
+  "passage": "0374",
+  "find": "VII.\n\nTo THE SAME.",
+  "replace": "VII.\n\nTO THE SAME.",
+  "why": "p. 384: address line (small capitals) written wholly in capitals Checked against the page image."
+ },
+ {
+  "passage": "0374",
+  "find": "per-feet confidence",
+  "replace": "perfect confidence",
+  "why": "p. 384-385: 'perfect' broken at the line end and misread 'per-feet'; joined Checked against the page image."
+ },
+ {
+  "passage": "0374",
+  "find": "equable ness",
+  "replace": "equableness",
+  "why": "p. 385: line-end hyphenation left as a space; joined Checked against the page image."
+ },
+ {
+  "passage": "0374",
+  "find": "orna ment",
+  "replace": "ornament",
+  "why": "p. 385: line-end hyphenation left as a space; joined Checked against the page image."
+ },
+ {
+  "passage": "0375",
+  "find": "A GOOD vocation",
+  "replace": "A good vocation",
+  "why": "p. 385: opening words in small capitals written in normal case Checked against the page image."
+ },
+ {
+  "passage": "0375",
+  "find": "diffi culty",
+  "replace": "difficulty",
+  "why": "p. 385: line-end hyphenation left as a space; joined Checked against the page image."
+ },
+ {
+  "passage": "0375",
+  "find": "nor has it\n\nIV. 2 B to be so firm",
+  "replace": "nor has it to be so firm",
+  "why": "p. 385-386: the sheet signature 'IV. 2 B' leaked in and split the paragraph across the page break; removed and joined Checked against the page image."
+ },
+ {
+  "passage": "0375",
+  "find": "pas sions",
+  "replace": "passions",
+  "why": "p. 386: line-end hyphenation left as a space; joined Checked against the page image."
+ },
+ {
+  "passage": "0376",
+  "find": "mis fortunes",
+  "replace": "misfortunes",
+  "why": "p. 387: line-end hyphenation left as a space; joined Checked against the page image."
+ },
+ {
+  "passage": "0377",
+  "find": "Chris tianity",
+  "replace": "Christianity",
+  "why": "p. 388: line-end hyphenation left as a space; joined Checked against the page image."
+ },
+ {
+  "passage": "0377",
+  "find": "fur nish",
+  "replace": "furnish",
+  "why": "p. 388: line-end hyphenation left as a space; joined Checked against the page image."
+ },
+ {
+  "passage": "0377",
+  "find": "infi nite",
+  "replace": "infinite",
+  "why": "p. 388: line-end hyphenation left as a space; joined Checked against the page image."
+ },
+ {
+  "passage": "0378",
+  "find": "does not say that ne gives them to us all at once, so that those who are called are per fect",
+  "replace": "does not say that he gives them to us all at once, so that those who are called are perfect",
+  "why": "p. 388: 'he' misread 'ne'; 'per-fect' line-end hyphenation joined Checked against the page image."
+ },
+ {
+  "passage": "0378",
+  "find": "(from the Greek word, Sepa-jrevrai) Therapeuts",
+  "replace": "(from the Greek word, Θεραπευται) Therapeuts",
+  "why": "p. 389: the Greek word garbled; restored as printed (unaccented) Checked against the page image."
+ },
+ {
+  "passage": "0379",
+  "find": "fre quently",
+  "replace": "frequently",
+  "why": "p. 389: line-end hyphenation left as a space; joined Checked against the page image."
+ },
+ {
+  "passage": "0379",
+  "find": "true voca tion",
+  "replace": "true vocation",
+  "why": "p. 389: line-end hyphenation left as a space; joined Checked against the page image."
+ },
+ {
+  "passage": "0379",
+  "find": "one's voca tion",
+  "replace": "one's vocation",
+  "why": "p. 389: line-end hyphenation left as a space; joined Checked against the page image."
+ },
+ {
+  "passage": "0379",
+  "find": "I. For the state of postulant.",
+  "replace": "1. For the state of postulant.",
+  "why": "p. 389: the section number is the numeral '1.', as with '2.' and '3.' that follow Checked against the page image."
+ },
+ {
+  "passage": "0379",
+  "find": "WITH regard to",
+  "replace": "With regard to",
+  "why": "p. 389: opening word in small capitals written in normal case Checked against the page image."
+ },
+ {
+  "passage": "0379",
+  "find": "so one can not well",
+  "replace": "so one cannot well",
+  "why": "p. 390: 'can-not' broken at the line end; joined Checked against the page image."
+ },
+ {
+  "passage": "0380",
+  "find": "infir mities",
+  "replace": "infirmities",
+  "why": "p. 390: line-end hyphenation left as a space; joined Checked against the page image."
+ },
+ {
+  "passage": "0380",
+  "find": "2. For taking the Tidbit, or clothing.",
+  "replace": "2. For taking the habit, or clothing.",
+  "why": "p. 390: 'habit' misread 'Tidbit' Checked against the page image."
+ },
+ {
+  "passage": "0380",
+  "find": "great fruits in Eeligion",
+  "replace": "great fruits in Religion",
+  "why": "p. 391: 'Religion' misread 'Eeligion' Checked against the page image."
+ },
+ {
+  "passage": "0381",
+  "find": "sensible (ban) mind",
+  "replace": "sensible (bon) mind",
+  "why": "p. 391: 'bon' misread 'ban' Checked against the page image."
+ },
+ {
+  "passage": "0381",
+  "find": "under stand",
+  "replace": "understand",
+  "why": "p. 391: line-end hyphenation left as a space; joined Checked against the page image."
+ },
+ {
+  "passage": "0381",
+  "find": "char acter",
+  "replace": "character",
+  "why": "p. 392: line-end hyphenation left as a space; joined Checked against the page image."
+ },
+ {
+  "passage": "0381",
+  "find": "her self",
+  "replace": "herself",
+  "why": "p. 392: line-end hyphenation left as a space; joined Checked against the page image."
+ },
+ {
+  "passage": "0381",
+  "find": "perseveres •faithfully",
+  "replace": "perseveres faithfully",
+  "why": "p. 392: speck '•' before 'faithfully' removed Checked against the page image."
+ },
+ {
+  "passage": "0382",
+  "find": "To MOTHER EOSSET.",
+  "replace": "TO MOTHER ROSSET.",
+  "why": "p. 392: address line written wholly in capitals; 'ROSSET' misread 'EOSSET' Checked against the page image."
+ },
+ {
+  "passage": "0383",
+  "find": "OUR Blessed Father",
+  "replace": "Our Blessed Father",
+  "why": "p. 392: opening word in small capitals written in normal case Checked against the page image."
+ },
+ {
+  "passage": "0383",
+  "find": "pos sible",
+  "replace": "possible",
+  "why": "p. 393: line-end hyphenation left as a space; joined Checked against the page image."
+ },
+ {
+  "passage": "0383",
+  "find": "humi lity",
+  "replace": "humility",
+  "why": "p. 393: line-end hyphenation left as a space; joined Checked against the page image."
+ },
+ {
+  "passage": "0383",
+  "find": "to Religion.\n\nTo SISTER CLAUDE-SIMPLICIAN FARDEL.",
+  "replace": "to Religion.\n\nXI.\n\nTO SISTER CLAUDE-SIMPLICIAN FARDEL.",
+  "why": "p. 394: the item number 'XI.' printed above the address is missing; restored as its own paragraph; address written wholly in capitals Checked against the page image."
+ },
+ {
+  "passage": "0383",
+  "find": "[It is the Saint's answer to the question: \" My Lord, if you were\n\na sister amongst us, what would you do to be quickly per\n\nfect?\"]",
+  "replace": "[It is the Saint's answer to the question: \"My Lord, if you were a sister amongst us, what would you do to be quickly perfect?\"]",
+  "why": "p. 394: the bracketed note was split over its three printed lines; joined into one paragraph ('per-fect' joined); stray space after the opening quotation mark removed Checked against the page image."
+ },
+ {
+  "passage": "0384",
+  "find": "IT seems to me",
+  "replace": "It seems to me",
+  "why": "p. 394: opening word in small capitals written in normal case Checked against the page image."
+ },
+ {
+  "passage": "0384",
+  "find": "when ever",
+  "replace": "whenever",
+  "why": "p. 394: line-end hyphenation left as a space; joined Checked against the page image."
+ },
+ {
+  "passage": "0384",
+  "find": "any thing",
+  "replace": "anything",
+  "why": "p. 394: line-end hyphenation left as a space; joined Checked against the page image."
+ },
+ {
+  "passage": "0384",
+  "find": "constitutions. 0 my daughter",
+  "replace": "constitutions. O my daughter",
+  "why": "p. 394: 'O' misread '0' Checked against the page image."
+ },
+ {
+  "passage": "0384",
+  "find": "Claude-Sim plician",
+  "replace": "Claude-Simplician",
+  "why": "p. 395: 'Claude-Simplician' broken at the line end; joined Checked against the page image."
+ },
+ {
+  "passage": "0384",
+  "find": "by the\" grace",
+  "replace": "by the grace",
+  "why": "p. 395: speck after 'the' read as a quotation mark; removed Checked against the page image."
+ },
+ {
+  "passage": "0385",
+  "find": "accord ing",
+  "replace": "according",
+  "why": "p. 395: line-end hyphenation left as a space; joined Checked against the page image."
+ },
+ {
+  "passage": "0385",
+  "find": "con stitutions",
+  "replace": "constitutions",
+  "why": "p. 395: line-end hyphenation left as a space; joined Checked against the page image."
+ },
+ {
+  "passage": "0385",
+  "find": "not humi liated",
+  "replace": "not humiliated",
+  "why": "p. 395: line-end hyphenation left as a space; joined Checked against the page image."
+ },
+ {
+  "passage": "0385",
+  "find": "read well.\n\nTo MOTHER FAVRE.",
+  "replace": "read well.\n\nXII.\n\nTO MOTHER FAVRE.",
+  "why": "p. 396: the item number 'XII.' printed above the address is missing; restored as its own paragraph; address written wholly in capitals Checked against the page image."
+ },
+ {
+  "passage": "0385",
+  "find": "I WILL second you",
+  "replace": "I will second you",
+  "why": "p. 396: opening words in small capitals written in normal case Checked against the page image."
+ },
+ {
+  "passage": "0385",
+  "find": "be well to morrow",
+  "replace": "be well to-morrow",
+  "why": "p. 396: 'to-morrow' broken at its hyphen at the line end; hyphen kept Checked against the page image."
+ },
+ {
+  "passage": "0386",
+  "find": "re ceived",
+  "replace": "received",
+  "why": "p. 396: line-end hyphenation left as a space; joined Checked against the page image."
+ },
+ {
+  "passage": "0386",
+  "find": "ap point",
+  "replace": "appoint",
+  "why": "p. 397: line-end hyphenation left as a space; joined Checked against the page image."
+ },
+ {
+  "passage": "0386",
+  "find": "mis tress",
+  "replace": "mistress",
+  "why": "p. 397: line-end hyphenation left as a space; joined Checked against the page image."
+ },
+ {
+  "passage": "0387",
+  "find": "abne gation",
+  "replace": "abnegation",
+  "why": "p. 397: line-end hyphenation left as a space; joined Checked against the page image."
+ },
+ {
+  "passage": "0387",
+  "find": "edifi cation",
+  "replace": "edification",
+  "why": "p. 398: line-end hyphenation left as a space; joined Checked against the page image."
+ },
+ {
+  "passage": "0387",
+  "find": "con duct",
+  "replace": "conduct",
+  "why": "p. 398: line-end hyphenation left as a space; joined Checked against the page image."
+ },
+ {
+  "passage": "0387",
+  "find": "Vive Jdsus, et Marie!",
+  "replace": "Vive Jésus, et Marie!",
+  "why": "p. 398: 'Jésus' misread 'Jdsus' Checked against the page image."
+ },
+ {
+  "passage": "0387",
+  "find": "I REJOICE that",
+  "replace": "I rejoice that",
+  "why": "p. 398: opening words in small capitals written in normal case Checked against the page image."
+ },
+ {
+  "passage": "0387",
+  "find": "sweet ness",
+  "replace": "sweetness",
+  "why": "p. 398: line-end hyphenation left as a space; joined Checked against the page image."
+ },
+ {
+  "passage": "0388",
+  "find": "and Jove this holy",
+  "replace": "and love this holy",
+  "why": "p. 399: 'love' misread 'Jove' Checked against the page image."
+ },
+ {
+  "passage": "0388",
+  "find": "with your self in",
+  "replace": "with yourself in",
+  "why": "p. 399: line-end hyphenation left as a space; joined Checked against the page image."
+ },
+ {
+  "passage": "0388",
+  "find": "un interruptedly",
+  "replace": "uninterruptedly",
+  "why": "p. 400: line-end hyphenation left as a space; joined Checked against the page image."
+ },
+ {
+  "passage": "0388",
+  "find": "Learn of me, becaiise 1 am meek and humble of heart*",
+  "replace": "Learn of me, because I am meek and humble of heart.*",
+  "why": "p. 400: 'because I' misread 'becaiise 1'; full stop before the note-call lost Checked against the page image."
+ },
+ {
+  "passage": "0389",
+  "find": "foras much",
+  "replace": "forasmuch",
+  "why": "p. 400: line-end hyphenation left as a space; joined Checked against the page image."
+ },
+ {
+  "passage": "0389",
+  "find": "any thing",
+  "replace": "anything",
+  "why": "p. 400: line-end hyphenation left as a space; joined Checked against the page image."
+ },
+ {
+  "passage": "0389",
+  "find": "appetite again … When",
+  "replace": "appetite again. … When",
+  "why": "p. 401: the full stop before the ellipsis ('again. . . .') lost Checked against the page image."
+ },
+ {
+  "passage": "0390",
+  "find": "estab lish",
+  "replace": "establish",
+  "why": "p. 401: line-end hyphenation left as a space; joined Checked against the page image."
+ },
+ {
+  "passage": "0390",
+  "find": "abne gation",
+  "replace": "abnegation",
+  "why": "p. 401: line-end hyphenation left as a space; joined Checked against the page image."
+ },
+ {
+  "passage": "0390",
+  "find": "morti fication",
+  "replace": "mortification",
+  "why": "p. 401: line-end hyphenation left as a space; joined Checked against the page image."
+ },
+ {
+  "passage": "0390",
+  "find": "putting off your\n\nIV. 2 C Vespers",
+  "replace": "putting off your Vespers",
+  "why": "p. 401-402: the sheet signature 'IV. 2 C' leaked in and split the paragraph across the page break; removed and joined Checked against the page image."
+ },
+ {
+  "passage": "0390",
+  "find": "tolera tion",
+  "replace": "toleration",
+  "why": "p. 402: line-end hyphenation left as a space; joined Checked against the page image."
+ },
+ {
+  "passage": "0391",
+  "find": "Xetters tot Darfous ffestt\\>als.",
+  "replace": "Letters for Various Festivals.",
+  "why": "p. 403: Book VI's black-letter title garbled; restored Checked against the page image."
+ },
+ {
+  "passage": "0391",
+  "find": "LETTER I.\n\nTo MOTHER DE CHANTAL.",
+  "replace": "LETTER I.\n\nTO MOTHER DE CHANTAL.",
+  "why": "p. 403: address line written wholly in capitals Checked against the page image."
+ },
+ {
+  "passage": "0391",
+  "find": "ist December 1610.",
+  "replace": "1st December 1610.",
+  "why": "p. 403: '1st' misread 'ist' Checked against the page image."
+ },
+ {
+  "passage": "0391",
+  "find": "Vir gin",
+  "replace": "Virgin",
+  "why": "p. 403: line-end hyphenation left as a space; joined Checked against the page image."
+ },
+ {
+  "passage": "0391",
+  "find": "Em manuel",
+  "replace": "Emmanuel",
+  "why": "p. 404: line-end hyphenation left as a space; joined Checked against the page image."
+ },
+ {
+  "passage": "0391",
+  "find": "To A SUPERIORESS OF THE VISITATION.",
+  "replace": "TO A SUPERIORESS OF THE VISITATION.",
+  "why": "p. 404: address line written wholly in capitals Checked against the page image."
+ },
+ {
+  "passage": "0391",
+  "find": "[Mother Fame,?]",
+  "replace": "[Mother Favre?]",
+  "why": "p. 404: 'Favre' misread 'Fame,' Checked against the page image."
+ },
+ {
+  "passage": "0391",
+  "find": "Preparation for Cliristmas. On the siveetness of",
+  "replace": "Preparation for Christmas. On the sweetness of",
+  "why": "p. 404: 'Christmas' and 'sweetness' misread Checked against the page image."
+ },
+ {
+  "passage": "0392",
+  "find": "igth December 1619. 0 MY daughter",
+  "replace": "19th December 1619.\n\nO my daughter",
+  "why": "p. 404: '19th' misread 'igth'; the date line is its own paragraph; 'O' misread '0'; opening words in small capitals written in normal case Checked against the page image."
+ },
+ {
+  "passage": "0392",
+  "find": "LETTER III.\n\nTo A SISTER OF THE VISITATION.",
+  "replace": "LETTER III.\n\nTO A SISTER OF THE VISITATION.",
+  "why": "p. 405: address line written wholly in capitals Checked against the page image."
+ },
+ {
+  "passage": "0393",
+  "find": "shep herds",
+  "replace": "shepherds",
+  "why": "p. 405: line-end hyphenation left as a space; joined Checked against the page image."
+ },
+ {
+  "passage": "0393",
+  "find": "hospi tality",
+  "replace": "hospitality",
+  "why": "p. 405: line-end hyphenation left as a space; joined Checked against the page image."
+ },
+ {
+  "passage": "0393",
+  "find": "LETTER IV.\n\nTo MOTHER DE CHANTAL.",
+  "replace": "LETTER IV.\n\nTO MOTHER DE CHANTAL.",
+  "why": "p. 406: address line written wholly in capitals Checked against the page image."
+ },
+ {
+  "passage": "0394",
+  "find": "AH! how sweet is this night, my most dear daughter! \" The heavens,\" sings the Church, \" rain down",
+  "replace": "Ah! how sweet is this night, my most dear daughter! \"The heavens,\" sings the Church, \"rain down",
+  "why": "p. 406: opening word in small capitals written in normal case; stray spaces after the opening quotation marks removed Checked against the page image."
+ },
+ {
+  "passage": "0394",
+  "find": "ad mirable",
+  "replace": "admirable",
+  "why": "p. 406: line-end hyphenation left as a space; joined Checked against the page image."
+ },
+ {
+  "passage": "0394",
+  "find": "musi cians",
+  "replace": "musicians",
+  "why": "p. 407: line-end hyphenation left as a space; joined Checked against the page image."
+ },
+ {
+  "passage": "0395",
+  "find": "liber ality",
+  "replace": "liberality",
+  "why": "p. 407: line-end hyphenation left as a space; joined Checked against the page image."
+ },
+ {
+  "passage": "0395",
+  "find": "given me. 0 Saviour",
+  "replace": "given me. O Saviour",
+  "why": "p. 407: 'O' misread '0' Checked against the page image."
+ },
+ {
+  "passage": "0395",
+  "find": "LETTER V.\n\nTo A RELIGIOUS SISTER.",
+  "replace": "LETTER V.\n\nTO A RELIGIOUS SISTER.",
+  "why": "p. 408: address line written wholly in capitals Checked against the page image."
+ },
+ {
+  "passage": "0395",
+  "find": "how all may help to\n\npreach him.",
+  "replace": "how all may help to preach him.",
+  "why": "p. 408: the italic summary split over its two printed lines; joined Checked against the page image."
+ },
+ {
+  "passage": "0395",
+  "find": "AND believe, my dear",
+  "replace": "And believe, my dear",
+  "why": "p. 408: opening word in small capitals written in normal case Checked against the page image."
+ },
+ {
+  "passage": "0395",
+  "find": "Arabia and Chaldasa",
+  "replace": "Arabia and Chaldæa",
+  "why": "p. 408: 'Chaldæa' misread 'Chaldasa' Checked against the page image."
+ },
+ {
+  "passage": "0396",
+  "find": "0 my daughter, does your envy",
+  "replace": "O my daughter, does your envy",
+  "why": "p. 408: 'O' misread '0' Checked against the page image."
+ },
+ {
+  "passage": "0396",
+  "find": "suffi ciently",
+  "replace": "sufficiently",
+  "why": "p. 409: line-end hyphenation left as a space; joined Checked against the page image."
+ },
+ {
+  "passage": "0396",
+  "find": "LETTER VI.\n\nTo A RELIGIOUS SISTER.",
+  "replace": "LETTER VI.\n\nTO A RELIGIOUS SISTER.",
+  "why": "p. 409: address line written wholly in capitals Checked against the page image."
+ },
+ {
+  "passage": "0396",
+  "find": "On the birth of the Infant J",
+  "replace": "On the birth of the Infant Jesus.",
+  "why": "p. 409: the italic summary cut short; completed as printed Checked against the page image."
+ },
+ {
+  "passage": "0397",
+  "find": "Naza reth",
+  "replace": "Nazareth",
+  "why": "p. 410: line-end hyphenation 'Naza-reth' left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0398",
+  "find": "0 my daughter, tightly",
+  "replace": "O my daughter, tightly",
+  "why": "p. 410: OCR read the interjection 'O' as the digit '0'. Checked against the page image."
+ },
+ {
+  "passage": "0398",
+  "find": "To MOTHER DE CHANTAL.",
+  "replace": "TO MOTHER DE CHANTAL.",
+  "why": "p. 411: address line (small capitals) written wholly in capitals. Checked against the page image."
+ },
+ {
+  "passage": "0398",
+  "find": "On tlie mystery",
+  "replace": "On the mystery",
+  "why": "p. 411: OCR 'tlie' for 'the' in the summary line. Checked against the page image."
+ },
+ {
+  "passage": "0398",
+  "find": "FINDING myself",
+  "replace": "Finding myself",
+  "why": "p. 411: opening word of the letter printed in small capitals; written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0398",
+  "find": "enter tain",
+  "replace": "entertain",
+  "why": "p. 411: line-end hyphenation left as a space in 'entertain'; joined. Checked against the page image."
+ },
+ {
+  "passage": "0398",
+  "find": "renuncia tion",
+  "replace": "renunciation",
+  "why": "p. 411: line-end hyphenation left as a space in 'renunciation'; joined. Checked against the page image."
+ },
+ {
+  "passage": "0398",
+  "find": "0 my daughter, how many",
+  "replace": "O my daughter, how many",
+  "why": "p. 411: OCR read the interjection 'O' as the digit '0'. Checked against the page image."
+ },
+ {
+  "passage": "0399",
+  "find": "God Has no need",
+  "replace": "God has no need",
+  "why": "p. 412: 'Has' is lower-case 'has' in print. Checked against the page image."
+ },
+ {
+  "passage": "0399",
+  "find": "To A WIDOW LADY.",
+  "replace": "TO A WIDOW LADY.",
+  "why": "p. 412: address line (small capitals) written wholly in capitals. Checked against the page image."
+ },
+ {
+  "passage": "0399",
+  "find": "On the Feast of tJie Circumcision.",
+  "replace": "On the Feast of the Circumcision.",
+  "why": "p. 412: OCR 'tJie' for 'the'. Checked against the page image."
+ },
+ {
+  "passage": "0400",
+  "find": "pro nounce",
+  "replace": "pronounce",
+  "why": "p. 413: line-end hyphenation left as a space in 'pronounce'; joined. Checked against the page image."
+ },
+ {
+  "passage": "0400",
+  "find": "impress ing",
+  "replace": "impressing",
+  "why": "p. 413: line-end hyphenation left as a space in 'impressing'; joined. Checked against the page image."
+ },
+ {
+  "passage": "0400",
+  "find": "abso lutely",
+  "replace": "absolutely",
+  "why": "p. 413: line-end hyphenation left as a space in 'absolutely'; joined. Checked against the page image."
+ },
+ {
+  "passage": "0400",
+  "find": "To A SISTER OF THE VISITATION.",
+  "replace": "TO A SISTER OF THE VISITATION.",
+  "why": "p. 413: address line (small capitals) written wholly in capitals. Checked against the page image."
+ },
+ {
+  "passage": "0400",
+  "find": "0 my daughter, if we",
+  "replace": "O my daughter, if we",
+  "why": "p. 413: OCR read the interjection 'O' as the digit '0'. Checked against the page image."
+ },
+ {
+  "passage": "0401",
+  "find": "invio lable",
+  "replace": "inviolable",
+  "why": "p. 414: line-end hyphenation left as a space in 'inviolable'; joined. Checked against the page image."
+ },
+ {
+  "passage": "0401",
+  "find": "ser vice",
+  "replace": "service",
+  "why": "p. 414: line-end hyphenation left as a space in 'service'; joined. Checked against the page image."
+ },
+ {
+  "passage": "0401",
+  "find": "phoenix",
+  "replace": "phœnix",
+  "why": "p. 414: print has the ligature 'phœnix'. Checked against the page image."
+ },
+ {
+  "passage": "0402",
+  "find": "shiver-ings",
+  "replace": "shiverings",
+  "why": "p. 415: line-end hyphenation 'shiver-ings' kept; joined. Checked against the page image."
+ },
+ {
+  "passage": "0402",
+  "find": "sub mission",
+  "replace": "submission",
+  "why": "p. 415: line-end hyphenation left as a space in 'submission'; joined. Checked against the page image."
+ },
+ {
+  "passage": "0402",
+  "find": "To A RELIGIOUS SISTER.",
+  "replace": "TO A RELIGIOUS SISTER.",
+  "why": "p. 415: address line (small capitals) written wholly in capitals. Checked against the page image."
+ },
+ {
+  "passage": "0402",
+  "find": "ANNECY, 8th January 1620. O MY DEAR DAUGHTER",
+  "replace": "Annecy, 8th January 1620.\n\nO MY DEAR DAUGHTER",
+  "why": "p. 415: date line (place name in small capitals) run into the greeting; set as its own paragraph and written plainly. Checked against the page image."
+ },
+ {
+  "passage": "0402",
+  "find": "LETTER XL\n",
+  "replace": "LETTER XI.\n",
+  "why": "p. 416: OCR 'XL' for 'XI.' in the letter number. Checked against the page image."
+ },
+ {
+  "passage": "0402",
+  "find": "To A BERNARDINE SISTER, HIS COUSIN.",
+  "replace": "TO A BERNARDINE SISTER, HIS COUSIN.",
+  "why": "p. 416: address line (small capitals) written wholly in capitals. Checked against the page image."
+ },
+ {
+  "passage": "0402",
+  "find": "OUR Lord loves",
+  "replace": "Our Lord loves",
+  "why": "p. 416: opening word of the letter printed in small capitals; written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0402",
+  "find": "If be does",
+  "replace": "If he does",
+  "why": "p. 416: OCR 'be' for 'he'. Checked against the page image."
+ },
+ {
+  "passage": "0403",
+  "find": "deter mined",
+  "replace": "determined",
+  "why": "p. 417: line-end hyphenation left as a space in 'determined'; joined. Checked against the page image."
+ },
+ {
+  "passage": "0404",
+  "find": "Say often, Vim Jtsus.",
+  "replace": "Say often, Vive Jésus.",
+  "why": "p. 417: OCR garbled 'Vive Jésus'. Checked against the page image."
+ },
+ {
+  "passage": "0404",
+  "find": "To THE SAME.",
+  "replace": "TO THE SAME.",
+  "why": "p. 417: address line (small capitals) written wholly in capitals. Checked against the page image."
+ },
+ {
+  "passage": "0404",
+  "find": "yonr grief",
+  "replace": "your grief",
+  "why": "p. 417: OCR 'yonr' for 'your'. Checked against the page image."
+ },
+ {
+  "passage": "0404",
+  "find": "my daughter;\n\nIV. 2 D let us",
+  "replace": "my daughter; let us",
+  "why": "p. 417: page signature 'IV. 2 D' broke the paragraph across the page; removed and joined. Checked against the page image."
+ },
+ {
+  "passage": "0405",
+  "find": "in peace* Ah!",
+  "replace": "in peace.* Ah!",
+  "why": "p. 419: full stop before the note mark lost. Checked against the page image."
+ },
+ {
+  "passage": "0405",
+  "find": "obedi ence",
+  "replace": "obedience",
+  "why": "p. 419: line-end hyphenation left as a space in 'obedience'; joined. Checked against the page image."
+ },
+ {
+  "passage": "0405",
+  "find": "him self",
+  "replace": "himself",
+  "why": "p. 419: line-end hyphenation left as a space in 'himself'; joined. Checked against the page image."
+ },
+ {
+  "passage": "0405",
+  "find": "To MOTHER DE CHANTAL.",
+  "replace": "TO MOTHER DE CHANTAL.",
+  "why": "p. 419: address line (small capitals) written wholly in capitals. Checked against the page image."
+ },
+ {
+  "passage": "0406",
+  "find": "and hia first",
+  "replace": "and his first",
+  "why": "p. 420: OCR 'hia' for 'his'. Checked against the page image."
+ },
+ {
+  "passage": "0406",
+  "find": "To THE SAME.",
+  "replace": "TO THE SAME.",
+  "why": "p. 420: address line (small capitals) written wholly in capitals. Checked against the page image."
+ },
+ {
+  "passage": "0406",
+  "find": "I GIVE you joy",
+  "replace": "I give you joy",
+  "why": "p. 420: opening word of the letter printed in small capitals; written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0406",
+  "find": "treasure is* and",
+  "replace": "treasure is,* and",
+  "why": "p. 420: comma before the note mark lost. Checked against the page image."
+ },
+ {
+  "passage": "0406",
+  "find": "0 my daughter, how lovely",
+  "replace": "O my daughter, how lovely",
+  "why": "p. 420: OCR read the interjection 'O' as the digit '0'. Checked against the page image."
+ },
+ {
+  "passage": "0407",
+  "find": "0 my God, shall not",
+  "replace": "O my God, shall not",
+  "why": "p. 420: OCR read the interjection 'O' as the digit '0'. Checked against the page image."
+ },
+ {
+  "passage": "0407",
+  "find": "reci procally",
+  "replace": "reciprocally",
+  "why": "p. 421: line-end hyphenation left as a space in 'reciprocally'; joined. Checked against the page image."
+ },
+ {
+  "passage": "0407",
+  "find": "contra diction",
+  "replace": "contradiction",
+  "why": "p. 421: line-end hyphenation left as a space in 'contradiction'; joined. Checked against the page image."
+ },
+ {
+  "passage": "0407",
+  "find": "de sirable",
+  "replace": "desirable",
+  "why": "p. 421: line-end hyphenation left as a space in 'desirable'; joined. Checked against the page image."
+ },
+ {
+  "passage": "0407",
+  "find": "To THE SAME.",
+  "replace": "TO THE SAME.",
+  "why": "p. 422: address line (small capitals) written wholly in capitals. Checked against the page image."
+ },
+ {
+  "passage": "0408",
+  "find": "Arise and depart, 0 north wind, and comej 0 south wind; blow through my garden, and let the aromatical spices thereof flow * 0 my most",
+  "replace": "Arise and depart, O north wind, and come, O south wind; blow through my garden, and let the aromatical spices thereof flow.* O my most",
+  "why": "p. 422: 'O' read as '0' three times, 'comej' for 'come,', full stop before the note mark lost. Checked against the page image."
+ },
+ {
+  "passage": "0408",
+  "find": "in me.t I would",
+  "replace": "in me.† I would",
+  "why": "p. 422: note mark read as 't'; written as '†'. Checked against the page image."
+ },
+ {
+  "passage": "0408",
+  "find": "sweet ness",
+  "replace": "sweetness",
+  "why": "p. 422: line-end hyphenation left as a space in 'sweetness'; joined. Checked against the page image."
+ },
+ {
+  "passage": "0408",
+  "find": "To A LADY.",
+  "replace": "TO A LADY.",
+  "why": "p. 423: address line (small capitals) written wholly in capitals. Checked against the page image."
+ },
+ {
+  "passage": "0409",
+  "find": "enter ing",
+  "replace": "entering",
+  "why": "p. 423: line-end hyphenation left as a space in 'entering'; joined. Checked against the page image."
+ },
+ {
+  "passage": "0410",
+  "find": "seek ing",
+  "replace": "seeking",
+  "why": "p. 424: line-end hyphenation left as a space in 'seeking'; joined. Checked against the page image."
+ },
+ {
+  "passage": "0410",
+  "find": "be cause",
+  "replace": "because",
+  "why": "p. 424: line-end hyphenation left as a space in 'because'; joined. Checked against the page image."
+ },
+ {
+  "passage": "0410",
+  "find": "there fore",
+  "replace": "therefore",
+  "why": "p. 424: line-end hyphenation left as a space in 'therefore'; joined. Checked against the page image."
+ },
+ {
+  "passage": "0410",
+  "find": "over flowing",
+  "replace": "overflowing",
+  "why": "p. 424: line-end hyphenation left as a space in 'overflowing'; joined. Checked against the page image."
+ },
+ {
+  "passage": "0410",
+  "find": "I mean ythe joy",
+  "replace": "I mean the joy",
+  "why": "p. 424: speck read as 'y' before 'the'. Checked against the page image."
+ },
+ {
+  "passage": "0411",
+  "find": "be tween",
+  "replace": "between",
+  "why": "p. 425: line-end hyphenation left as a space in 'between'; joined. Checked against the page image."
+ },
+ {
+  "passage": "0411",
+  "find": "To A BERNARDINE SISTER.",
+  "replace": "TO A BERNARDINE SISTER.",
+  "why": "p. 425: address line (small capitals) written wholly in capitals. Checked against the page image."
+ },
+ {
+  "passage": "0411",
+  "find": "YOUR heart",
+  "replace": "Your heart",
+  "why": "p. 425: opening word of the letter printed in small capitals; written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0411",
+  "find": "litole",
+  "replace": "little",
+  "why": "p. 425: OCR 'litole' for 'little'. Checked against the page image."
+ },
+ {
+  "passage": "0411",
+  "find": "divi nity",
+  "replace": "divinity",
+  "why": "p. 426: line-end hyphenation left as a space in 'divinity'; joined. Checked against the page image."
+ },
+ {
+  "passage": "0412",
+  "find": "insti tuted",
+  "replace": "instituted",
+  "why": "p. 426: line-end hyphenation left as a space in 'instituted'; joined. Checked against the page image."
+ },
+ {
+  "passage": "0412",
+  "find": "appear ances",
+  "replace": "appearances",
+  "why": "p. 426: line-end hyphenation left as a space in 'appearances'; joined. Checked against the page image."
+ },
+ {
+  "passage": "0412",
+  "find": "sur round",
+  "replace": "surround",
+  "why": "p. 426: line-end hyphenation left as a space in 'surround'; joined. Checked against the page image."
+ },
+ {
+  "passage": "0412",
+  "find": "inte rior",
+  "replace": "interior",
+  "why": "p. 426: line-end hyphenation left as a space in 'interior'; joined. Checked against the page image."
+ },
+ {
+  "passage": "0412",
+  "find": "the.spiritual",
+  "replace": "the spiritual",
+  "why": "p. 426: speck read as a full stop. Checked against the page image."
+ },
+ {
+  "passage": "0412",
+  "find": "To MOTHER DE CHANTAL.",
+  "replace": "TO MOTHER DE CHANTAL.",
+  "why": "p. 427: address line (small capitals) written wholly in capitals. Checked against the page image."
+ },
+ {
+  "passage": "0412",
+  "find": "IT is true",
+  "replace": "It is true",
+  "why": "p. 427: opening word of the letter printed in small capitals; written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0412",
+  "find": "morn ing",
+  "replace": "morning",
+  "why": "p. 427: line-end hyphenation left as a space in 'morning'; joined. Checked against the page image."
+ },
+ {
+  "passage": "0412",
+  "find": "him self",
+  "replace": "himself",
+  "why": "p. 427: line-end hyphenation left as a space in 'himself'; joined. Checked against the page image."
+ },
+ {
+  "passage": "0413",
+  "find": "0 dear Queen",
+  "replace": "O dear Queen",
+  "why": "p. 427: OCR read the interjection 'O' as the digit '0'. Checked against the page image."
+ },
+ {
+  "passage": "0413",
+  "find": "breasts; t for",
+  "replace": "breasts; † for",
+  "why": "p. 427: note mark read as 't'; written as '†'. Checked against the page image."
+ },
+ {
+  "passage": "0413",
+  "find": "Beloved: J Put",
+  "replace": "Beloved: ‡ Put",
+  "why": "p. 427: note mark read as 'J'; written as '‡'. Checked against the page image."
+ },
+ {
+  "passage": "0413",
+  "find": "im pression",
+  "replace": "impression",
+  "why": "p. 427: line-end hyphenation left as a space in 'impression'; joined. Checked against the page image."
+ },
+ {
+  "passage": "0413",
+  "find": "diffi culties",
+  "replace": "difficulties",
+  "why": "p. 427: line-end hyphenation left as a space in 'difficulties'; joined. Checked against the page image."
+ },
+ {
+  "passage": "0413",
+  "find": "en countering",
+  "replace": "encountering",
+  "why": "p. 427: line-end hyphenation left as a space in 'encountering'; joined. Checked against the page image."
+ },
+ {
+  "passage": "0413",
+  "find": "To A RELIGIOUS SISTER.",
+  "replace": "TO A RELIGIOUS SISTER.",
+  "why": "p. 428: address line (small capitals) written wholly in capitals. Checked against the page image."
+ },
+ {
+  "passage": "0414",
+  "find": "WELL, my dear",
+  "replace": "Well, my dear",
+  "why": "p. 428: opening word of the letter printed in small capitals; written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0414",
+  "find": "commu nicate",
+  "replace": "communicate",
+  "why": "p. 428: line-end hyphenation left as a space in 'communicate'; joined. Checked against the page image."
+ },
+ {
+  "passage": "0414",
+  "find": "re main",
+  "replace": "remain",
+  "why": "p. 429: line-end hyphenation left as a space in 'remain'; joined. Checked against the page image."
+ },
+ {
+  "passage": "0415",
+  "find": "hive- honey",
+  "replace": "hive-honey",
+  "why": "p. 429: stray space after the hyphen of 'hive-honey'. Checked against the page image."
+ },
+ {
+  "passage": "0415",
+  "find": "0 holy love",
+  "replace": "O holy love",
+  "why": "p. 429: OCR read the interjection 'O' as the digit '0'. Checked against the page image."
+ },
+ {
+  "passage": "0415",
+  "find": "Vive J^sus!",
+  "replace": "Vive Jésus!",
+  "why": "p. 429: OCR 'J^sus' for 'Jésus'. Checked against the page image."
+ },
+ {
+  "passage": "0415",
+  "find": "To MOTHER DE CHANTAL (?).",
+  "replace": "TO MOTHER DE CHANTAL (?).",
+  "why": "p. 430: address line (small capitals) written wholly in capitals. Checked against the page image."
+ },
+ {
+  "passage": "0415",
+  "find": "to day, although",
+  "replace": "to-day, although",
+  "why": "p. 430: 'to-day' (hyphenated across the line) lost its hyphen. Checked against the page image."
+ },
+ {
+  "passage": "0415",
+  "find": "accord ing",
+  "replace": "according",
+  "why": "p. 430: line-end hyphenation left as a space in 'according'; joined. Checked against the page image."
+ },
+ {
+  "passage": "0416",
+  "find": "indiffer ence",
+  "replace": "indifference",
+  "why": "p. 430: line-end hyphenation left as a space in 'indifference'; joined. Checked against the page image."
+ },
+ {
+  "passage": "0416",
+  "find": "con tinue",
+  "replace": "continue",
+  "why": "p. 431: line-end hyphenation left as a space in 'continue'; joined. Checked against the page image."
+ },
+ {
+  "passage": "0416",
+  "find": "pro fessed",
+  "replace": "professed",
+  "why": "p. 431: line-end hyphenation left as a space in 'professed'; joined. Checked against the page image."
+ },
+ {
+  "passage": "0416",
+  "find": "To THE SAME (?).",
+  "replace": "TO THE SAME (?).",
+  "why": "p. 431: address line (small capitals) written wholly in capitals. Checked against the page image."
+ },
+ {
+  "passage": "0416",
+  "find": "sweet ness",
+  "replace": "sweetness",
+  "why": "p. 431: line-end hyphenation left as a space in 'sweetness'; joined. Checked against the page image."
+ },
+ {
+  "passage": "0416",
+  "find": "hin ders",
+  "replace": "hinders",
+  "why": "p. 431: line-end hyphenation left as a space in 'hinders'; joined. Checked against the page image."
+ },
+ {
+  "passage": "0417",
+  "find": "insen sible",
+  "replace": "insensible",
+  "why": "p. 432: line-end hyphenation left as a space in 'insensible'; joined. Checked against the page image."
+ },
+ {
+  "passage": "0417",
+  "find": "per fumes",
+  "replace": "perfumes",
+  "why": "p. 432: line-end hyphenation left as a space in 'perfumes'; joined. Checked against the page image."
+ },
+ {
+  "passage": "0418",
+  "find": "0 my dear daughter, it is true",
+  "replace": "O my dear daughter, it is true",
+  "why": "p. 433: OCR read the interjection 'O' as the digit '0'. Checked against the page image."
+ },
+ {
+  "passage": "0418",
+  "find": "Chris tian",
+  "replace": "Christian",
+  "why": "p. 433: line-end hyphenation left as a space in 'Christian'; joined. Checked against the page image."
+ },
+ {
+  "passage": "0418",
+  "find": "pre sents",
+  "replace": "presents",
+  "why": "p. 433: line-end hyphenation left as a space in 'presents'; joined. Checked against the page image."
+ },
+ {
+  "passage": "0418",
+  "find": "To THE SAME (Mother de Chantal) (?).",
+  "replace": "TO THE SAME (MOTHER DE CHANTAL) (?).",
+  "why": "p. 433: address line written wholly in capitals. Checked against the page image."
+ },
+ {
+  "passage": "0419",
+  "find": "mysteri ous",
+  "replace": "mysterious",
+  "why": "p. 434: line-end hyphenation left as a space in 'mysterious'; joined. Checked against the page image."
+ },
+ {
+  "passage": "0419",
+  "find": "necessi ties",
+  "replace": "necessities",
+  "why": "p. 434: line-end hyphenation left as a space in 'necessities'; joined. Checked against the page image."
+ },
+ {
+  "passage": "0419",
+  "find": "soli tude",
+  "replace": "solitude",
+  "why": "p. 434: line-end hyphenation left as a space in 'solitude'; joined. Checked against the page image."
+ },
+ {
+  "passage": "0420",
+  "find": "pro phesy",
+  "replace": "prophesy",
+  "why": "p. 435: line-end hyphenation left as a space in 'prophesy'; joined. Checked against the page image."
+ },
+ {
+  "passage": "0420",
+  "find": "To THE SAME (?).",
+  "replace": "TO THE SAME (?).",
+  "why": "p. 435: address line (small capitals) written wholly in capitals. Checked against the page image."
+ },
+ {
+  "passage": "0420",
+  "find": "LOOK at a rose",
+  "replace": "Look at a rose",
+  "why": "p. 435: opening word of the letter printed in small capitals; written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0420",
+  "find": "cha rity",
+  "replace": "charity",
+  "why": "p. 435: line-end hyphenation left as a space in 'charity'; joined. Checked against the page image."
+ },
+ {
+  "passage": "0420",
+  "find": "estab lished",
+  "replace": "established",
+  "why": "p. 436: line-end hyphenation left as a space in 'established'; joined. Checked against the page image."
+ },
+ {
+  "passage": "0421",
+  "find": "LETTEK XXIV.",
+  "replace": "LETTER XXIV.",
+  "why": "p. 436: OCR 'LETTEK' for 'LETTER'. Checked against the page image."
+ },
+ {
+  "passage": "0421",
+  "find": "To THE SAME (?).",
+  "replace": "TO THE SAME (?).",
+  "why": "p. 436: address line (small capitals) written wholly in capitals. Checked against the page image."
+ },
+ {
+  "passage": "0421",
+  "find": "On tJie Feast of St. Peter.",
+  "replace": "On the Feast of St. Peter.",
+  "why": "p. 436: OCR 'tJie' for 'the'. Checked against the page image."
+ },
+ {
+  "passage": "0421",
+  "find": "OUR great St. Peter",
+  "replace": "Our great St. Peter",
+  "why": "p. 436: opening word of the letter printed in small capitals; written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0421",
+  "find": "deliver ance",
+  "replace": "deliverance",
+  "why": "p. 436: line-end hyphenation left as a space in 'deliverance'; joined. Checked against the page image."
+ },
+ {
+  "passage": "0421",
+  "find": "conse crate",
+  "replace": "consecrate",
+  "why": "p. 436: line-end hyphenation left as a space in 'consecrate'; joined. Checked against the page image."
+ },
+ {
+  "passage": "0421",
+  "find": "lovest thou me? t — not",
+  "replace": "lovest thou me? † — not",
+  "why": "p. 436: note mark read as 't'; written as '†'. Checked against the page image."
+ },
+ {
+  "passage": "0421",
+  "find": "dbideth in death",
+  "replace": "abideth in death",
+  "why": "p. 437: OCR 'dbideth' for 'abideth'. Checked against the page image."
+ },
+ {
+  "passage": "0422",
+  "find": "St. Peter: t When",
+  "replace": "St. Peter: † When",
+  "why": "p. 437: note mark read as 't'; written as '†'. Checked against the page image."
+ },
+ {
+  "passage": "0422",
+  "find": "didst ivalk",
+  "replace": "didst walk",
+  "why": "p. 437: OCR 'ivalk' for 'walk'. Checked against the page image."
+ },
+ {
+  "passage": "0422",
+  "find": "shalt ~be old",
+  "replace": "shalt be old",
+  "why": "p. 437: stray '~' before 'be'. Checked against the page image."
+ },
+ {
+  "passage": "0422",
+  "find": "mortifica tions",
+  "replace": "mortifications",
+  "why": "p. 437: line-end hyphenation left as a space in 'mortifications'; joined. Checked against the page image."
+ },
+ {
+  "passage": "0422",
+  "find": "accord ing",
+  "replace": "according",
+  "why": "p. 437: line-end hyphenation left as a space in 'according'; joined. Checked against the page image."
+ },
+ {
+  "passage": "0422",
+  "find": "sacrifices: t and",
+  "replace": "sacrifices: ‡ and",
+  "why": "p. 437: note mark read as 't'; it is '‡' in print. Checked against the page image."
+ },
+ {
+  "passage": "0422",
+  "find": "senti ments",
+  "replace": "sentiments",
+  "why": "p. 438: line-end hyphenation left as a space in 'sentiments'; joined. Checked against the page image."
+ },
+ {
+  "passage": "0422",
+  "find": "de sired",
+  "replace": "desired",
+  "why": "p. 438: line-end hyphenation left as a space in 'desired'; joined. Checked against the page image."
+ },
+ {
+  "passage": "0422",
+  "find": "re pose",
+  "replace": "repose",
+  "why": "p. 438: line-end hyphenation left as a space in 'repose'; joined. Checked against the page image."
+ },
+ {
+  "passage": "0422",
+  "find": "0 may God Our Saviour",
+  "replace": "O may God Our Saviour",
+  "why": "p. 438: OCR read the interjection 'O' as the digit '0'. Checked against the page image."
+ },
+ {
+  "passage": "0422",
+  "find": "To A SUPERIORESS OF THE VISITATION.",
+  "replace": "TO A SUPERIORESS OF THE VISITATION.",
+  "why": "p. 438: address line (small capitals) written wholly in capitals. Checked against the page image."
+ },
+ {
+  "passage": "0423",
+  "find": "Feast of St. Paul. How very glad",
+  "replace": "Feast of St. Paul.\n\nHow very glad",
+  "why": "p. 438: date line run into the first paragraph; set as its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0423",
+  "find": "in voluntary",
+  "replace": "involuntary",
+  "why": "p. 438: line-end hyphenation left as a space in 'involuntary'; joined. Checked against the page image."
+ },
+ {
+  "passage": "0423",
+  "find": "under stand",
+  "replace": "understand",
+  "why": "p. 438: line-end hyphenation left as a space in 'understand'; joined. Checked against the page image."
+ },
+ {
+  "passage": "0423",
+  "find": "con sent",
+  "replace": "consent",
+  "why": "p. 439: line-end hyphenation left as a space in 'consent'; joined. Checked against the page image."
+ },
+ {
+  "passage": "0423",
+  "find": "ex pects",
+  "replace": "expects",
+  "why": "p. 439: line-end hyphenation left as a space in 'expects'; joined. Checked against the page image."
+ },
+ {
+  "passage": "0423",
+  "find": "moun tains",
+  "replace": "mountains",
+  "why": "p. 439: line-end hyphenation left as a space in 'mountains'; joined. Checked against the page image."
+ },
+ {
+  "passage": "0423",
+  "find": "with haste* Ah!",
+  "replace": "with haste.* Ah!",
+  "why": "p. 439: full stop before the note mark lost. Checked against the page image."
+ },
+ {
+  "passage": "0424",
+  "find": "enter tains",
+  "replace": "entertains",
+  "why": "p. 439: line-end hyphenation left as a space in 'entertains'; joined. Checked against the page image."
+ },
+ {
+  "passage": "0424",
+  "find": "un usual",
+  "replace": "unusual",
+  "why": "p. 439: line-end hyphenation left as a space in 'unusual'; joined. Checked against the page image."
+ },
+ {
+  "passage": "0424",
+  "find": "with out",
+  "replace": "without",
+  "why": "p. 439: line-end hyphenation left as a space in 'without'; joined. Checked against the page image."
+ },
+ {
+  "passage": "0425",
+  "find": "inebri-ateth",
+  "replace": "inebriateth",
+  "why": "p. 440: line-end hyphenation 'inebri-ateth' kept; joined. Checked against the page image."
+ },
+ {
+  "passage": "0425",
+  "find": "excel lent",
+  "replace": "excellent",
+  "why": "p. 440: line-end hyphenation left as a space in 'excellent'; joined. Checked against the page image."
+ },
+ {
+  "passage": "0425",
+  "find": "out side",
+  "replace": "outside",
+  "why": "p. 440: line-end hyphenation left as a space in 'outside'; joined. Checked against the page image."
+ },
+ {
+  "passage": "0425",
+  "find": "To A SISTER OF THE VISITATION.",
+  "replace": "TO A SISTER OF THE VISITATION.",
+  "why": "p. 440: address line (small capitals) written wholly in capitals. Checked against the page image."
+ },
+ {
+  "passage": "0425",
+  "find": "AH! how lovely",
+  "replace": "Ah! how lovely",
+  "why": "p. 440: opening word of the letter printed in small capitals; written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0425",
+  "find": "con gregation",
+  "replace": "congregation",
+  "why": "p. 441: line-end hyphenation left as a space in 'congregation'; joined. Checked against the page image."
+ },
+ {
+  "passage": "0426",
+  "find": "Canticles t she",
+  "replace": "Canticles † she",
+  "why": "p. 441: note mark read as 't'; written as '†'. Checked against the page image."
+ },
+ {
+  "passage": "0426",
+  "find": "The 1 5th August",
+  "replace": "The 15th August",
+  "why": "p. 441: stray space in '15th'. Checked against the page image."
+ },
+ {
+  "passage": "0426",
+  "find": "To A SUPERIORESS OF THE VISITATION.",
+  "replace": "TO A SUPERIORESS OF THE VISITATION.",
+  "why": "p. 442: address line (small capitals) written wholly in capitals. Checked against the page image."
+ },
+ {
+  "passage": "0426",
+  "find": "7th September 1616. I LIVE in hope",
+  "replace": "7th September 1616.\n\nI live in hope",
+  "why": "p. 442: date line run into the first paragraph; set as its own paragraph, and the small-capital opening written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0426",
+  "find": "enjoy ment",
+  "replace": "enjoyment",
+  "why": "p. 442: line-end hyphenation left as a space in 'enjoyment'; joined. Checked against the page image."
+ },
+ {
+  "passage": "0426",
+  "find": "faith fully",
+  "replace": "faithfully",
+  "why": "p. 442: line-end hyphenation left as a space in 'faithfully'; joined. Checked against the page image."
+ },
+ {
+  "passage": "0427",
+  "find": "To A BERNARDINE SISTER, HIS. COUSIN.",
+  "replace": "TO A BERNARDINE SISTER, HIS COUSIN.",
+  "why": "p. 442: address line written in capitals; speck read as a full stop after 'HIS' removed. Checked against the page image."
+ },
+ {
+  "passage": "0427",
+  "find": "WE must bear",
+  "replace": "We must bear",
+  "why": "p. 442: opening word of the letter printed in small capitals; written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0427",
+  "find": "be tween",
+  "replace": "between",
+  "why": "p. 442: line-end hyphenation left as a space in 'between'; joined. Checked against the page image."
+ },
+ {
+  "passage": "0427",
+  "find": "ser vices",
+  "replace": "services",
+  "why": "p. 443: line-end hyphenation left as a space in 'services'; joined. Checked against the page image."
+ },
+ {
+  "passage": "0427",
+  "find": "Jerusa lem",
+  "replace": "Jerusalem",
+  "why": "p. 443: line-end hyphenation left as a space in 'Jerusalem'; joined. Checked against the page image."
+ },
+ {
+  "passage": "0427",
+  "find": "medi tation",
+  "replace": "meditation",
+  "why": "p. 443: line-end hyphenation left as a space in 'meditation'; joined. Checked against the page image."
+ },
+ {
+  "passage": "0427",
+  "find": "Good night, my dear daughter.\n\nBURNS AND GATES, LIMITED, LONDON.",
+  "replace": "Good night, my dear daughter.",
+  "why": "p. 443: printer's imprint at the foot of the last page removed. Checked against the page image."
  }
 ]
