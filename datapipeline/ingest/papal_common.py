@@ -1492,8 +1492,15 @@ def _label_part(part: str) -> str:
     return head + (citation or "")
 
 
+# A printing's division word and number in capitals before a title in mixed case
+# ("CHAPTER III. Of Vernacular Versions", Benziger's Officiorum ac Munerum).
+_SHOUTED_DIVISION = re.compile(
+    r"^(CHAPTER|ARTICLE|PART|SECTION|TITLE)(?=\s+[IVXLC\d]+\.?\s+\S*[a-z])")
+
+
 def _chapter_label(text: str) -> str:
     text = clean_text(text).rstrip(" -–")
+    text = _SHOUTED_DIVISION.sub(lambda m: m.group(1).capitalize(), text)
     if _ARTICLE.match(text):
         text = text.rstrip(".")
     label = ": ".join(_label_part(part) for part in text.split(": "))

@@ -5661,5 +5661,353 @@
     "unit": 45
    }
   ]
+ },
+ "papal-law/officiorum-ac-munerum": {
+  "source": "ocr",
+  "work": "benziger-1903-officiorum-ac-munerum",
+  "file": "../papal-documents/greatencyclicall00cathuoft/",
+  "url": "https://archive.org/details/greatencyclicall00cathuoft",
+  "translation": "The Great Encyclical Letters of Pope Leo XIII (New York: Benziger Brothers, 1903)",
+  "document": {
+   "title": "Officiorum ac Munerum",
+   "author": "Pope Leo XIII",
+   "year": 1897,
+   "genre": "apostolic-constitution"
+  },
+  "notes": "This English printing (Benziger, 1903) gives the constitution without its opening (\"Leo, Bishop, Servant of the Servants of God, for perpetual remembrance\") and its dating line; they are not available on TheoCorpus at present.",
+  "units": [
+   {
+    "opens": "Of all the official duties which We are",
+    "unit": "preface"
+   },
+   {
+    "opens": "Historical documents bear special",
+    "unit": "+"
+   },
+   {
+    "opens": "In the fifteenth century, after the",
+    "unit": "+"
+   },
+   {
+    "opens": "The tempest soon became more violent,",
+    "unit": "+"
+   },
+   {
+    "opens": "The interests of the public welfare,",
+    "unit": "+"
+   },
+   {
+    "opens": "The above facts clearly prove that the",
+    "unit": "+"
+   },
+   {
+    "opens": "Every one is aware of the subsequent",
+    "unit": "+"
+   },
+   {
+    "opens": "Taking into account the circumstances",
+    "unit": "+"
+   },
+   {
+    "opens": "Believing that some remedy ought to be",
+    "unit": "+"
+   },
+   {
+    "opens": "Wherefore, after mature deliberation,",
+    "unit": "+"
+   },
+   {
+    "opens": "GENERAL DECREES CONCERNING THE",
+    "unit": "section"
+   },
+   {
+    "opens": "ARTICLE I. Of the Prohibition of Books.",
+    "unit": "section"
+   },
+   {
+    "opens": "CHAPTER I. Of the Prohibited Books of",
+    "unit": "section"
+   },
+   {
+    "opens": "1. All books condemned before the year",
+    "unit": 1
+   },
+   {
+    "opens": "2. The books of apostates, heretics,",
+    "unit": 2
+   },
+   {
+    "opens": "3. Moreover, the books of",
+    "unit": 3
+   },
+   {
+    "opens": "4. The books of the above-mentioned",
+    "unit": 4
+   },
+   {
+    "opens": "CHAPTER II. Of Editions of the Original",
+    "unit": "section"
+   },
+   {
+    "opens": "5. Editions of the original text and of",
+    "unit": 5
+   },
+   {
+    "opens": "6. In the same manner, and under the",
+    "unit": 6
+   },
+   {
+    "opens": "CHAPTER III. Of Vernacular Versions of",
+    "unit": "section"
+   },
+   {
+    "opens": "7. As it has been clearly shown by",
+    "unit": 7
+   },
+   {
+    "opens": "8. All versions of the Holy Bible, in",
+    "unit": 8
+   },
+   {
+    "opens": "Nevertheless, these versions are",
+    "unit": "+"
+   },
+   {
+    "opens": "CHAPTER IV. Of Obscene Books.",
+    "unit": "section"
+   },
+   {
+    "opens": "9. Books which professedly treat of,",
+    "unit": 9
+   },
+   {
+    "opens": "10. The books of classical authors,",
+    "unit": 10
+   },
+   {
+    "opens": "CHAPTER V. Of Certain Special Kinds of",
+    "unit": "section"
+   },
+   {
+    "opens": "11. Those books are condemned which are",
+    "unit": 11
+   },
+   {
+    "opens": "12. It is forbidden to publish, read,",
+    "unit": 12
+   },
+   {
+    "opens": "13. Books or other writings which",
+    "unit": 13
+   },
+   {
+    "opens": "14. Those books, moreover, are",
+    "unit": 14
+   },
+   {
+    "opens": "CHAPTER VI. Of Sacred Pictures and",
+    "unit": "section"
+   },
+   {
+    "opens": "15. Pictures, in any style of printing,",
+    "unit": 15
+   },
+   {
+    "opens": "16. It is forbidden to all to give",
+    "unit": 16
+   },
+   {
+    "opens": "17. No books of indulgences, or",
+    "unit": 17
+   },
+   {
+    "opens": "CHAPTER VII. Of Liturgical Books and",
+    "unit": "section"
+   },
+   {
+    "opens": "18. In authentic editions of the",
+    "unit": 18
+   },
+   {
+    "opens": "19. No litanies — except the ancient",
+    "unit": 19
+   },
+   {
+    "opens": "20. No one, without license of",
+    "unit": 20
+   },
+   {
+    "opens": "CHAPTER VIII. Of Newspapers and",
+    "unit": "section"
+   },
+   {
+    "opens": "21. Newspapers and periodicals which",
+    "unit": 21
+   },
+   {
+    "opens": "Ordinaries shall take care, whenever it",
+    "unit": "+"
+   },
+   {
+    "opens": "22. No Catholics, particularly",
+    "unit": 22
+   },
+   {
+    "opens": "CHAPTER IX. Of Permission to Read and",
+    "unit": "section"
+   },
+   {
+    "opens": "23. Those only shall be allowed to read",
+    "unit": 23
+   },
+   {
+    "opens": "24. The Roman Pontiffs have placed the",
+    "unit": 24
+   },
+   {
+    "opens": "25. Bishops and other prelates with",
+    "unit": 25
+   },
+   {
+    "opens": "26. Those who have obtained apostolic",
+    "unit": 26
+   },
+   {
+    "opens": "CHAPTER X. Of the Denunciation of Bad",
+    "unit": "section"
+   },
+   {
+    "opens": "27. Although all Catholics, especially",
+    "unit": 27
+   },
+   {
+    "opens": "28. It is expedient, in denouncing bad",
+    "unit": 28
+   },
+   {
+    "opens": "29. Ordinaries, even as delegates of",
+    "unit": 29
+   },
+   {
+    "opens": "ARTICLE II. Of the Censorship of Books.",
+    "unit": "section"
+   },
+   {
+    "opens": "CHAPTER I. Of the Prelates entrusted",
+    "unit": "section"
+   },
+   {
+    "opens": "30. From what has been laid down above",
+    "unit": 30
+   },
+   {
+    "opens": "31. No one shall venture to republish",
+    "unit": 31
+   },
+   {
+    "opens": "32. Whatsoever pertains in any way to",
+    "unit": 32
+   },
+   {
+    "opens": "33. The same must be said of",
+    "unit": 33
+   },
+   {
+    "opens": "34. Vicars apostolic and missionaries",
+    "unit": 34
+   },
+   {
+    "opens": "35. The approbation of books of which",
+    "unit": 35
+   },
+   {
+    "opens": "36. Regulars must remember that, in",
+    "unit": 36
+   },
+   {
+    "opens": "37. If an author, living in Rome,",
+    "unit": 37
+   },
+   {
+    "opens": "CHAPTER II. Of the Duty of Censors in",
+    "unit": "section"
+   },
+   {
+    "opens": "38. Bishops whose duty it is to grant",
+    "unit": 38
+   },
+   {
+    "opens": "39. Censors must understand that, in",
+    "unit": 39
+   },
+   {
+    "opens": "40. If, after this examination, no",
+    "unit": 40
+   },
+   {
+    "opens": "CHAPTER III. Of the Books to be",
+    "unit": "section"
+   },
+   {
+    "opens": "41. All the faithful are bound to",
+    "unit": 41
+   },
+   {
+    "opens": "42. The secular clergy, in order to",
+    "unit": 42
+   },
+   {
+    "opens": "They are also prohibited from",
+    "unit": "+"
+   },
+   {
+    "opens": "CHAPTER IV. Of Printers and Publishers",
+    "unit": "section"
+   },
+   {
+    "opens": "43. No book liable to ecclesiastical",
+    "unit": 43
+   },
+   {
+    "opens": "44. Printers and publishers should",
+    "unit": 44
+   },
+   {
+    "opens": "45. Books condemned by the Apostolic",
+    "unit": 45
+   },
+   {
+    "opens": "46. Booksellers, especially Catholics,",
+    "unit": 46
+   },
+   {
+    "opens": "CHAPTER V. Of Penalties Against",
+    "unit": "section"
+   },
+   {
+    "opens": "47. All and every one knowingly",
+    "unit": 47
+   },
+   {
+    "opens": "48. Those who, without the approbation",
+    "unit": 48
+   },
+   {
+    "opens": "49. Those who transgress the other",
+    "unit": 49
+   },
+   {
+    "opens": "We decree that these presents and",
+    "unit": "closing"
+   },
+   {
+    "opens": "And We will that the same authority be",
+    "unit": "+"
+   },
+   {
+    "opens": "No man, therefore, may infringe or",
+    "unit": "+"
+   }
+  ]
  }
 }
