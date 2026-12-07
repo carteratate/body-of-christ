@@ -111,6 +111,22 @@ COMBINED_CREDITS = {
 # `date_display` what readers see. By works.json work_id: (year, date_display, where).
 _CF = "church-fathers/"
 FATHERS_DATES = {
+    # NPNF2-13: Quasten does not treat the Syriac writers; Brock's GEDSH entries date them.
+    _CF + "npnf213/iii.iv": (350, "350 to 373", "GEDSH, Ephrem (Brock); Gwynn"),
+    _CF + "npnf213/iii.vii": (363, "363 to 373", "Brock, Brief Guide, Chronology"),
+    _CF + "npnf213/iii.ix": (337, "337 to 344", "GEDSH, Aphrahat (Brock)"),
+    # NPNF2-06 (5.6a part 2): Quasten vol. IV, read in the Spanish edition (Patrología III,
+    # BAC 1981); Fremantle's dates where it gives none.
+    _CF + "npnf206/v": (370, "c. 370 to 418", "III (Spanish), Jerome, pp. 270-283; Fremantle"),
+    _CF + "npnf206/vi.i": (375, "375 to 379", "III (Spanish), Jerome, pp. 278-279"),
+    _CF + "npnf206/vi.ii": (386, "386 to 390", "III (Spanish), Jerome, pp. 278-279"),
+    _CF + "npnf206/vi.iii": (390, "390", "III (Spanish), Jerome, pp. 278-279"),
+    _CF + "npnf206/vi.iv": (382, "382 or a little before", "III (Spanish), Jerome, pp. 280-281"),
+    _CF + "npnf206/vi.v": (383, "c. 383", "Fremantle, NPNF2-06, p. 334"),
+    _CF + "npnf206/vi.vi": (393, "393", "Fremantle, NPNF2-06, p. 346"),
+    _CF + "npnf206/vi.vii": (406, "406", "III (Spanish), Jerome, pp. 282-283"),
+    _CF + "npnf206/vi.viii": (397, "397", "III (Spanish), Jerome, pp. 280-281"),
+    _CF + "npnf206/vi.ix": (415, "415", "III (Spanish), Jerome, pp. 282-283"),
     _CF + "apostolic-fathers/ii.ii": (96, "c. 96", "I, Clement of Rome"),
     _CF + "apostolic-fathers/iv.ii": (110, "c. 110 to 135",
                                       "I, Polycarp (Harrison's two letters)"),
@@ -242,6 +258,13 @@ FATHERS_DATES = {
 }
 # Works inside a container, by (work_id, work_key), as FATHERS_DATES.
 FATHERS_WORK_DATES = {
+    # The inquirer's letter, which Demonstration I answers in 337.
+    (_CF + "npnf213/iii.ix", "iii.ix.ii"): (337, "by 337", "GEDSH, Aphrahat (Brock)"),
+    # Aphrahat dates his Demonstrations: I to X in 336/7, XI to XXII in 343/4.
+    **{(_CF + "npnf213/iii.ix", f"iii.ix.{k}"): (337, "337", "GEDSH, Aphrahat (Brock)")
+       for k in ("iii", "iv", "v", "vi", "vii")},
+    **{(_CF + "npnf213/iii.ix", f"iii.ix.{k}"): (344, "344", "GEDSH, Aphrahat (Brock)")
+       for k in ("viii", "ix", "x")},
     # 5.6a: Athanasius's first three Discourses; the Fourth, not his, carries no date.
     **{(_CF + "npnf204/xxi.ii", key): (358, "c. 358", "II (Spanish), Athanasius, pp. 30-31")
        for key in ("xxi.ii.i.i", "xxi.ii.iii.i", "xxi.ii.iv.i")},
@@ -269,7 +292,7 @@ _LETTER = ("apostolic-fathers/ii.ii", "apostolic-fathers/iii.ii", "apostolic-fat
            "third-century-3/ix.iv", "third-century-3/x.iii", "third-century-3/vi.vii",
            "third-century-3/vi.viii", "third-century-3/vi.x", "npnf208/ix",
            "npnf207/iv", "npnf212/ii.iv", "npnf212/iii.v", "npnf213/ii", "dionysius-works/i.iv",
-           "npnf109/xvii", "npnf109/xviii",
+           "npnf109/xvii", "npnf109/xviii", "npnf101/vii.1",
            *(f"npnf204/{k}" for k in ("xii.ii", "xvii.ii", "xxiii.ii", "xxiv.ii", "xxv.iii.iii",
                                       "xxv.iii.iv")))
 _TREATISE = ("apostolic-fathers/viii.ii", "apostolic-fathers/viii.iii",
@@ -298,6 +321,9 @@ _TREATISE = ("apostolic-fathers/viii.ii", "apostolic-fathers/viii.iii",
                                                      "v.vii", "v.viii", "v.ix")))
 FATHERS_GENRES = {
     **{_CF + k: "letter" for k in _LETTER},
+    _CF + "npnf206/v": "letter",
+    **{_CF + f"npnf206/vi.{k}": "treatise" for k in ("iv", "v", "vi", "vii", "viii", "ix")},
+    **{_CF + f"npnf206/vi.{k}": "other" for k in ("i", "ii", "iii")},
     **{_CF + k: "treatise" for k in _TREATISE},
     **{_CF + k: "commentary" for k in ("third-fourth-century/vi.ii", "third-century-3/iv.iv",
                                        "npnf110/iii", "npnf111/vi", "npnf111/vii",
@@ -316,6 +342,9 @@ FATHERS_GENRES = {
                                                               "xii", "xiii", "xiv", "xv",
                                                               "xix")))},
     _CF + "third-century/v.ii": "poem",
+    **{_CF + f"npnf213/{k}": "poem" for k in ("iii.iv", "iii.v", "iii.vi", "iii.vii")},
+    _CF + "npnf213/iii.viii": "sermon",
+    _CF + "npnf213/iii.ix": "treatise",
     _CF + "third-fourth-century/iii.vi": "poem",
     _CF + "on-the-holy-trinity/iv.ii": "manual",
     _CF + "third-fourth-century/viii.iii": "manual",
@@ -332,6 +361,7 @@ FATHERS_GENRES = {
 # Works inside a container, by (work_id, work_key).
 FATHERS_WORK_GENRES = {
     (_CF + "npnf210/v", "v.vii"): "sermon",
+    (_CF + "npnf213/iii.ix", "iii.ix.ii"): "letter",
     (_CF + "third-century-2/iii.iv", "iii.iv.ii.i"): "treatise",
     (_CF + "third-century-2/iii.iv", "iii.iv.i.x"): "commentary",
     (_CF + "third-century-2/iii.v", "iii.v.iv"): "law",
@@ -359,6 +389,12 @@ WORK_DATES = {
     # Scale of Perfection, which the corpus dates 1390 (`ingest.theologians.WORKS`).
     ("medieval/theologians-suso-wisdom", "ii.ii"): (1390, "c. 1390",
                                                     "the Scale's date, R1 addendum (5.6b)"),
+    # 5.6b: the Cell of Self-Knowledge's treatises, printed together in 1521 (Gardner's
+    # introduction, 1910; R1 addendum, 5 Dec 2026).
+    **{("medieval/theologians-gardner-cell", key): (None, display, "R1 addendum (5 Dec 2026)")
+       for key, display in (("iii", "14th century"), ("iv", "before 1380"),
+                            ("vi", "before 1396"), ("vii", "late 14th century"),
+                            ("viii", "late 14th century"), ("ix", "late 14th century"))},
 }
 
 
@@ -401,6 +437,7 @@ TRANSLATION = {
     "catechism": "United States edition (1997)",
 }
 # Anselm's three works share one file.
+_GWYNN = "{}, revised by John Gwynn (1898)"
 _STEPHENS = "W. R. W. Stephens (1889)"
 # NPNF2-04 (5.6a): Robertson's own translations, and the Oxford Library of the Fathers'
 # he revised: Newman's of the doctrinal works, Miles Atkinson's of the historical tracts
@@ -411,6 +448,21 @@ _NEWMAN = "John Henry Newman, revised by Archibald Robertson (1892)"
 _ATKINSON = "Miles Atkinson, revised by Archibald Robertson (1892)"
 _BURGESS = "Henry Burgess, revised by Miss Payne Smith (1892)"
 TRANSLATION_BY_KEY = {
+    # NPNF2-13 (5.6a part 2): Gwynn revised every translation (his preface, 1898). The
+    # Hymns on the Nativity XIV to XIX are Johnston's (`card_notes.PASSAGE_TRANSLATORS`).
+    "church-fathers/npnf213.xml#iii.iv": _GWYNN.format("J. T. Sarsfield Stopford"),
+    "church-fathers/npnf213.xml#iii.v": _GWYNN.format("J. B. Morris (1847; Hymns I to XIII) "
+                                                      "and A. Edward Johnston (XIV to XIX)"),
+    "church-fathers/npnf213.xml#iii.vi": _GWYNN.format("A. Edward Johnston"),
+    "church-fathers/npnf213.xml#iii.vii": _GWYNN.format("J. B. Morris (1847)"),
+    "church-fathers/npnf213.xml#iii.viii": _GWYNN.format("A. Edward Johnston"),
+    "church-fathers/npnf213.xml#iii.ix": _GWYNN.format("A. Edward Johnston"),
+    # NPNF2-06 (5.6a part 2): Lewis and Martley's draft, revised throughout by Fremantle
+    # (his preface).
+    **{f"church-fathers/npnf206.xml#{k}": "W. H. Fremantle, with G. Lewis and W. G. Martley "
+                                          "(1893)"
+       for k in ("v", "vi.i", "vi.ii", "vi.iii", "vi.iv", "vi.v", "vi.vi", "vi.vii", "vi.viii",
+                 "vi.ix", "vii")},
     # NPNF1-11 (5.6a): the Oxford translations of Acts and Romans, revised by Stevens.
     "church-fathers/npnf111.xml#vi": ("J. Walker, J. Sheppard and H. Browne, revised by "
                                       "George B. Stevens (1889)"),
@@ -424,6 +476,8 @@ TRANSLATION_BY_KEY = {
     # NPNF1-14 (5.6a): Stupart's John (Marriott's preface), edited by Schaff; Thomas
     # Keble's Hebrews (its preface), revised by Gardiner.
     "church-fathers/npnf114.xml#iv": "G. T. Stupart, edited by Philip Schaff (1890)",
+    # NPNF1-01 (5.6a): Cunningham's Letters (the section's title page).
+    "church-fathers/npnf101.xml#vii.1": "J. G. Cunningham (1886)",
     "church-fathers/npnf114.xml#v": "T. Keble, revised by Frederic Gardiner (1890)",
     # NPNF1-13 (5.6a): the Oxford translations (each part's title page and preface).
     "church-fathers/npnf113.xml#iii.iii": "Oxford translation, revised by Gross Alexander (1889)",

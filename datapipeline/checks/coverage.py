@@ -43,8 +43,11 @@ def _drop_marker(m: re.Match) -> str:
 _WS = re.compile(r"\s+")
 _NON_ALNUM = re.compile(r"[\W_]+")
 # A sentence also ends at a bracketed note caller after its stop ("a flock.[10] This", the
-# vatican.va pages of Pius XI's encyclicals), which `normalize` then drops.
-_SENTENCE_END = re.compile(r"(?:(?<=[.!?])|(?<=[.!?]\[\d\])|(?<=[.!?]\[\d\d\])|(?<=[.!?]\[\d\d\d\]))"
+# vatican.va pages of Pius XI's encyclicals), which `normalize` then drops, and at a closing
+# quotation mark after its stop ('they asked, "If aught is wanting, instruct us." Then',
+# Paterna Caritas, papal coverage plan phase 2).
+_SENTENCE_END = re.compile(r"(?:(?<=[.!?])|(?<=[.!?]\[\d\])|(?<=[.!?]\[\d\d\])|(?<=[.!?]\[\d\d\d\])"
+                           r"|(?<=[.!?][\"”’']))"
                            r"\s+(?=[A-Z])")
 
 
