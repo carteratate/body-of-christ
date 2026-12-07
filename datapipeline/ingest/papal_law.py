@@ -63,6 +63,10 @@ HISTORY: dict[str, tuple[str | None, str]] = {
     "summorum-pontificum": (
         "traditionis-custodes",
         "Superseded text, kept as history: Traditionis Custodes (2021) abrogated it."),
+    "ecclesiae-sanctae": (
+        None,
+        "Superseded text, kept as history: its norms were given by way of experiment until the "
+        "new Code of Canon Law was promulgated, in 1983."),
     "officiorum-ac-munerum": (
         None,
         "Superseded text, kept as history: the 1917 Code of Canon Law replaced its general "
