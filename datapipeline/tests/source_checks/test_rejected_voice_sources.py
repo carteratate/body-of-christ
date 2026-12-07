@@ -138,6 +138,66 @@ COUNTS = {
         'iv.vii.iii/from-p45', 'iv.vii.iii/from-p47', 'iv.vii.iii/from-p49',
         'iv.vii.iii/from-p52', 'iv.vii.iii/from-p54', 'iv.vii.iii/from-p56',
         'iv.vii.iii/from-p58', 'iv.vii.iii/from-p60',)},
+    # 5.6a, NPNF1-05: the Pelagians Augustine quotes to answer them (Carter, 6 and 7 Dec 2026),
+    # each part a range: (first anchor, passages).
+    **{('On the Proceedings of Pelagius', a): 1 for a in (
+        'xiv.vi/from-p2b', 'xiv.ix/from-p2b', 'xiv.xvii/from-p2b', 'xiv.xx/from-p2b',
+        'xiv.xx/from-p2d', 'xiv.xxviii/from-p2b', 'xiv.xxxii/from-p2b',
+        'xiv.xxxiii/from-p2b', 'xiv.xxxiv/from-p2b', 'xiv.xxxvi/from-p2b',
+        'xiv.xlvii/from-p2b', 'xiv.lviii/from-p2b', 'xiv.lxix/from-p2b',)},
+    **{('On the Grace of Christ, and on Original Sin', a): 1 for a in (
+        'xv.iii.ii/from-p2b', 'xv.iii.v/from-p2b', 'xv.iii.viii/from-p2b',
+        'xv.iii.viii/from-p2d', 'xv.iii.xi/from-p2b', 'xv.iii.xix/from-p2b',
+        'xv.iii.xxiii/from-p2b', 'xv.iii.xxiii/from-p2d', 'xv.iii.xxiv/from-p2b',
+        'xv.iii.xxiv/from-p2d', 'xv.iii.xxix/from-p2b', 'xv.iii.xxxiii',
+        'xv.iii.xxxiii/from-p2c', 'xv.iii.xxxiv/from-p2b', 'xv.iii.xxxviii',
+        'xv.iii.xxxix', 'xv.iii.xl', 'xv.iii.xl/from-p2c', 'xv.iii.xli', 'xv.iii.xlii',
+        'xv.iii.xlii/from-p2c', 'xv.iii.xliii/from-p2b', 'xv.iii.xlv', 'xv.iii.xlvii',
+        'xv.iv.iii/from-p2b', 'xv.iv.iii/from-p2d', 'xv.iv.v/from-p2b',
+        'xv.iv.vi/from-p2b', 'xv.iv.xiv/from-p2b', 'xv.iv.xx/from-p2b',
+        'xv.iv.xxvi/from-p2b', 'xv.iv.xxx/from-p2b',)},
+    **{('Against Two Letters of the Pelagians', a): 1 for a in (
+        'xviii.iii.iv', 'xviii.iii.ix', 'xviii.iii.x', 'xviii.iii.xii', 'xviii.iii.xxvi',
+        'xviii.iii.xxix/from-p2b', 'xviii.iii.xxx', 'xviii.iii.xxxvi', 'xviii.iii.xxxix',
+        'xviii.iii.xl', 'xviii.iii.xlii/from-p2b', 'xviii.iv.v', 'xviii.iv.x/from-p2b',
+        'xviii.iv.x/from-p2d', 'xviii.v.ii', 'xviii.v.iv', 'xviii.v.xiv', 'xviii.v.xvii',
+        'xviii.vi.ii/from-p2b', 'xviii.vi.ii/from-p2d', 'xviii.vi.ii/from-p5',
+        'xviii.vi.ii/from-p8', 'xviii.vi.xx/from-p2b',)},
+    **{('On Man’s Perfection in Righteousness', a): 1 for a in (
+        'xiii.v', 'xiii.vii', 'xiii.viii', 'xiii.ix', 'xiii.x', 'xiii.xi', 'xiii.xii',
+        'xiii.xiii', 'xiii.xiv', 'xiii.xv', 'xiii.xvi', 'xiii.xvii', 'xiii.xviii',
+        'xiii.xix', 'xiii.xx/from-p2b', 'xiii.xx/from-p2d', 'xiii.xxvii/from-p2b',
+        'xiii.xlvii/from-p2b',)},
+    **{('On Nature and Grace', a): 1 for a in (
+        'xii.xii/from-p2b', 'xii.xii/from-p2d', 'xii.xii/from-p2f', 'xii.xv/from-p2b',
+        'xii.xv/from-p2d', 'xii.xv/from-p2f', 'xii.xvi/from-p2b', 'xii.xx/from-p2b',
+        'xii.xxv/from-p2b', 'xii.xxvii/from-p2b', 'xii.xxvii/from-p2d', 'xii.xxxiii',
+        'xii.xxxiii/from-p3c', 'xii.xxxvii/from-p2b', 'xii.xxxvii/from-p2d', 'xii.xxxviii',
+        'xii.xlvi', 'xii.xlvii/from-p2b', 'xii.xlviii/from-p2b', 'xii.xlviii/from-p2d',
+        'xii.lii/from-p2b', 'xii.liii', 'xii.lv/from-p2b', 'xii.lvi/from-p2b',
+        'xii.lvi/from-p2d', 'xii.lvii/from-p2b', 'xii.lvii/from-p2d', 'xii.lvii/from-p2f',
+        'xii.lix', 'xii.lx/from-p2b', 'xii.lxi/from-p2b', 'xii.lxiii/from-p2b',
+        'xii.lxiv/from-p2b', 'xii.lxvii/from-p2b', 'xii.lxviii/from-p2b',
+        'xii.lxx/from-p2b',)},
+    **{('On the Soul and Its Origin', a): 1 for a in (
+        'xvii.iv.vi/from-p2b', 'xvii.iv.viii/from-p2b', 'xvii.iv.ix/from-p2b',
+        'xvii.iv.xiii/from-p2b', 'xvii.iv.xxvi/from-p2b', 'xvii.iv.xxviii',
+        'xvii.v.viii/from-p2b', 'xvii.v.viii/from-p2d', 'xvii.v.xi/from-p2b',
+        'xvii.v.xiii/from-p2b', 'xvii.v.xiv/from-p2b', 'xvii.v.xv/from-p2b',
+        'xvii.v.xvi/from-p2b', 'xvii.vi.iv', 'xvii.vi.iv/from-p2c', 'xvii.vi.vii/from-p2b',
+        'xvii.vii.ii/from-p2b', 'xvii.vii.xx/from-p2b', 'xvii.vii.xxi',
+        'xvii.vii.xxvii/from-p2b', 'xvii.vii.xxxvii/from-p2b',)},
+    **{('On the Merits and Forgiveness of Sins, and on the Baptism of Infants', a): 1 for a in (
+        'x.v.ii', 'x.v.v/from-p2b',)},
+    **{('On Marriage and Concupiscence', a): 1 for a in (
+        'xvi.vi.viii/from-p2b', 'xvi.vi.xiii/from-p2b', 'xvi.vi.xiii/from-p2d',
+        'xvi.vi.xiii/from-p2f', 'xvi.vi.xiii/from-p2h', 'xvi.vi.xiv/from-p2b',
+        'xvi.vi.xvii/from-p2b', 'xvi.vi.xvii/from-p2d', 'xvi.vi.xviii/from-p2b',
+        'xvi.vi.xx', 'xvi.vi.xxii/from-p2b', 'xvi.vi.xxiv/from-p2b', 'xvi.vi.xxvi',
+        'xvi.vi.xxvii/from-p2b', 'xvi.vi.xxviii', 'xvi.vi.xxviii/from-p2c',
+        'xvi.vi.xxxv/from-p2b', 'xvi.vi.xxxix', 'xvi.vi.xl', 'xvi.vi.xli/from-p2b',
+        'xvi.vi.xlii', 'xvi.vi.xlv/from-p2b', 'xvi.vi.xlviii/from-p2b', 'xvi.vi.l',
+        'xvi.vi.liv', 'xvi.vi.lvi/from-p2b', 'xvi.vi.lviii',)},
 }
 
 

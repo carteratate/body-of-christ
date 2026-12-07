@@ -265,6 +265,19 @@
    "356dc154-3690-5eba-80b0-61dd00b0e7ea",
    "72e7e866-633c-5889-9aba-f2725e062c93",
    "4b774954-7c37-5a69-a634-7d3c5303a2e9",
+   "c2526e7c-4e38-54d5-8a7c-fc7e532cfb37",
+   "c4f862d8-b1c1-5916-b52a-f6cda674f2d8",
+   "846343e9-b4ec-53fd-a511-16c3c08124c3",
+   "76646929-f82f-5672-abc8-3f01c297be3a",
+   "122482c1-bb00-52cb-be26-e504f113fa1b",
+   "2edaefc8-e781-54ce-ab1f-a014554686c7",
+   "d0dd5b04-ede8-543b-85bd-c60d259ad4a3",
+   "a583f32c-a687-58c4-82b5-9184366eb61c",
+   "57b1d25a-10e8-5ead-a8b7-18a1f8077789",
+   "0e78feb8-2880-5114-abf0-c5a7b108aab1",
+   "b1122a44-30c6-5824-a2de-ee9a25ce4c41",
+   "e2cb4696-df8e-51dc-89e3-3647416548b5",
+   "256b8ea0-af0a-5644-8704-290aaad30766",
    "503351b0-1367-51e9-b67d-b0f0a9b7f5e7",
    "0a111134-2ea8-5605-b8fd-d5e2aa6e4773",
    "5c1570db-b85e-57de-8e9d-27ecf862994a",
@@ -278,6 +291,12 @@
    ]
   },
   "not_headings": {
+   "846343e9-b4ec-53fd-a511-16c3c08124c3": [
+    {
+     "text": "Sanctum mereri Spiritum,”—",
+     "reason": "second line of Ambrose's hymn, which Augustine quotes in Latin before its English (On Nature and Grace 74)"
+    }
+   ],
    "0715be7b-c108-55c0-bad8-d989fb8cdd16": [
     {
      "text": "5. The Crucified King Himself calls you by your own name: “Come, O my beloved, come, and let Me crown thee!”",
@@ -703,7 +722,7 @@
   ]
  },
  "R12_note_caller": {
-  "_comment": "A footnote caller left in the text (C-17): Opus A-012's \"(N)\"/\"(N*)\" after a word and a digit glued after punctuation, Opus-2 B-005's number after sentence punctuation and a space (not before a Bible book), and \"[ N ]\". not_after skips a match whose preceding 16 characters end like a Scripture citation (\"Rom. i.\", \"3:16.\") or a reference (\"cf. 1 C,or. 3:7\", a misprint in vatican.va's Ad Gentes 40, 1.1) or the bracketed volume of an Acta Apostolicae Sedis citation (\"AAS [39] 1947\", The Catholic Mind's Menti Nostrae, 1.3d), or a canon (\"can. 823 CIC\", the Roman Curia's Norms, 5.3a). A bracketed verse range after a Bible chapter (\"St. Luke writes in the second Chapter [21]\", \"Mark, Chapter 16 [9]\": the Spiritual Exercises' Mysteries, 5.6b) is a citation, and so is a psalm's Vulgate number after its ordinal (\"the forty-fifth [44]\", Newman's Development, 5.6b); \"No.\" may be capitalised (\"In No. 8 I say\", the Apologia's Tracts). A verse number after \"V.\" (\"4. V. 30 “But of Him…”\", Chrysostom's homilies on First Corinthians, 5.6a) is a citation, and so is the translator's numeral in \"in this number [17]\" (Augustine's Letter LV, 5.6a). A capitalised \"Q.\" opens a Summa question (\"Q. 29 Art. 3\", Ubi Arcano Dei Consilio, papal coverage plan phase 1). Summa brackets are summa_bracket_numbers'.",
+  "_comment": "A footnote caller left in the text (C-17): Opus A-012's \"(N)\"/\"(N*)\" after a word and a digit glued after punctuation, Opus-2 B-005's number after sentence punctuation and a space (not before a Bible book), and \"[ N ]\". not_after skips a match whose preceding 16 characters end like a Scripture citation (\"Rom. i.\", \"3:16.\") or a reference (\"cf. 1 C,or. 3:7\", a misprint in vatican.va's Ad Gentes 40, 1.1) or the bracketed volume of an Acta Apostolicae Sedis citation (\"AAS [39] 1947\", The Catholic Mind's Menti Nostrae, 1.3d), or a canon (\"can. 823 CIC\", the Roman Curia's Norms, 5.3a). A bracketed verse range after a Bible chapter (\"St. Luke writes in the second Chapter [21]\", \"Mark, Chapter 16 [9]\": the Spiritual Exercises' Mysteries, 5.6b) is a citation, and so is a psalm's Vulgate number after its ordinal (\"the forty-fifth [44]\", Newman's Development, 5.6b); \"No.\" may be capitalised (\"In No. 8 I say\", the Apologia's Tracts). A verse number after \"V.\" (\"4. V. 30 “But of Him…”\", Chrysostom's homilies on First Corinthians, 5.6a) is a citation, and so is the translator's numeral in \"in this number [17]\" (Augustine's Letter LV, 5.6a), and the first of his numbered list after \"four different conditions:—[1]\" (On the Merits and Forgiveness of Sins I.57, 5.6a). A capitalised \"Q.\" opens a Summa question (\"Q. 29 Art. 3\", Ubi Arcano Dei Consilio, papal coverage plan phase 1). Summa brackets are summa_bracket_numbers'.",
   "skip_collections": [
    "bible",
    "canon-law",
@@ -725,7 +744,8 @@
    "\\b[a-z]+ty-(?:first|second|third|fourth|fifth|sixth|seventh|eighth|ninth) \\[$",
    "\\b(?:[Vv]er|[Bb]k|[Cc]f|sess|cap|constitut|ch|chap|c|p|pp|vol|n|no|nos|art|q|Q|a|sect|sec|lib|ep|hom|serm|Trin|can|cann)\\.[\"”’)]?$",
    "\\bV\\.$",
-   "\\bin this number \\[$"
+   "\\bin this number \\[$",
+   "\\bconditions:—\\[$"
   ]
  },
  "R13_lower_start": {

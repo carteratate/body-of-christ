@@ -1,6 +1,6 @@
 import os
 import re
-from collections import defaultdict
+from collections import Counter, defaultdict
 
 import pytest
 
@@ -101,8 +101,9 @@ def test_split_passages_have_complete_reader_boundaries():
     # Galatians and the homilies on Ephesians to Philemon (NPNF1-13); 167 with those on John
     # and Hebrews (NPNF1-14); 187 with Athanasius's twenty from NPNF2-04 (two more are
     # built only to be recorded as left out); 188 with Augustine's Letters (NPNF1-01); 198
-    # with his anti-Manichaean and anti-Donatist works (NPNF1-04).
-    assert len(docs) == 198
+    # with his anti-Manichaean and anti-Donatist works (NPNF1-04); 211 with his
+    # anti-Pelagian works (NPNF1-05).
+    assert len(docs) == 211
     for doc in docs:
         groups = defaultdict(list)
         for passage in doc.passages:
@@ -1228,6 +1229,51 @@ def test_npnf104_credits_the_opponents_augustine_answers():
     text = "\n".join(p.content for d in docs.values() for p in d.passages)
     # The editors' chapter numbers before a first section go.
     assert "Chapter 2.—" not in text and "Chapter. 3.—" not in text
+
+
+def test_npnf105_credits_the_pelagians_augustine_answers():
+    docs = {d.title: d for d in build_documents(os.path.join(_SRC, "npnf105.xml"))}
+    assert len(docs) == 13
+
+    def authored(doc):
+        authors = {w.work_key: w.author for w in doc.works}
+        return [(p, authors.get(p.work_key, "Augustine")) for p in doc.passages]
+
+    every = [pw for d in docs.values() for pw in authored(d)]
+    counts = Counter(who for _, who in every if who != "Augustine")
+    # Long quotations cut out of Augustine's paragraphs (Carter, 6 and 7 Dec 2026); the
+    # quotations of one speaker his short lead-in links stay one passage.
+    assert counts == {"Pelagius": 77, "Julian of Eclanum": 38, "Caelestius": 24,
+                      "Vincentius Victor": 21,
+                      "Julian of Eclanum and the Pelagian bishops": 12}, counts
+    # Caelestius's Breviates keep their numbers; Augustine's short lead-in goes with the
+    # bishops' quotation, as "Faustus said:" does.
+    breviate = next(p for p, who in every if who == "Caelestius")
+    assert breviate.content.startswith("I. \u201cFirst of all,\u201d says he,")
+    assert breviate.chapter_label == "Chapter II. (1.) The First Breviate of Coelestius · Caelestius"
+    bishops = next(p for p, who in every if who == "Julian of Eclanum and the Pelagian bishops")
+    assert bishops.content.startswith("Moreover, they accuse the Roman clergy, writing,")
+    assert bishops.chapter_label.endswith(" · the Pelagian bishops")
+    # Approving quotations stay Augustine's (On Nature and Grace 74's Pelagius).
+    assert not any(who == "Pelagius" and p.content.startswith("\u201cWe must resist him")
+                   for p, who in every)
+    # No passage is a closing mark or a lead-in alone.
+    assert min(len(p.content) for p, _ in every) >= 40
+    # Augustine's Retractations, which the editors' extracts quote, stay as his (1.8b's
+    # rule), and so do the Unfinished Work and Letter 207 in the notes before Marriage II.
+    first = docs["On Grace and Free Will"].passages[0]
+    assert (first.anchor, first.chapter_label) == ("xix.ii/retractations", "Retractations II.66")
+    marriage = [p.anchor for p in docs["On Marriage and Concupiscence"].passages]
+    assert "xvi.vi.i/unfinished-work" in marriage and "xvi.vi.i/letter-to-claudius" in marriage
+    labels = {p.chapter_label for d in docs.values() for p in d.passages}
+    # The editors' cross-references after a title go.
+    assert "Book III · Chapter 8. Victor\u2019s Second Error" in labels
+    assert not any("(See " in label for label in labels)
+    text = "\n".join(p.content for d in docs.values() for p in d.passages)
+    # The editors' chapter titles go (the label carries them), and a drop cap's lost space
+    # is put back.
+    assert not re.search(r"Chapter \d+ \[[IVXLC]+\.\]\u2014", text)
+    assert "Howeverabsorbing" not in text
 
 
 def test_npnf114_builds_the_homilies_on_john_and_hebrews():

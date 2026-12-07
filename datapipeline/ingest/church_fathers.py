@@ -1758,6 +1758,7 @@ _NPNF105_SALUTATIONS = frozenset({
     "xiii.iv-p1",        # "Augustin to his holy brethren … Eutropius and Paulus"
     "xvi.iv-p5",         # to Count Valerius
     "xix.iii.i-p3", "xix.iii.ii-p3"})    # to Valentinus
+_NPNF105_SEE = re.compile(r"\.?\s*\(See [^()]*\)\.?\s*$")
 _NPNF105_CHAPTER = re.compile(r"^Chapter ([0-9IVXLC]+)(?: \[[IVXLC]+\.?\])?\.?\s*(?:—\s*(.*))?$")
 
 
@@ -1775,6 +1776,9 @@ def _npnf105_head(elem) -> _Head:
         m = _NPNF105_CHAPTER.match(_text(b))
         if m and b.get("class") == "c46":
             number, title = f"Chapter {m.group(1)}", (m.group(2) or "").rstrip(" .")
+            # The editors' cross-reference after a title ("His Second Error. (See Above in
+            # Book I. 26 [XVI.].)") goes; the label keeps the title.
+            title = _NPNF105_SEE.sub("", title).rstrip(" .")
             lines.append(b)
         elif whole or len(_text(b)) >= 80:
             cut.append((b, "summary"))      # the editor's summary of a book or work
@@ -1837,7 +1841,7 @@ _PETILIAN = ("Petilian the Donatist", "Petilian")
 # The Donatist council of Bagai (394), whose sentence on the followers of Maximianus
 # Against Petilian I quotes.
 _BAGAI = ("Donatist Council of Bagai", "Council of Bagai")
-_QUOTATIONS = (
+_NPNF104_QUOTATIONS = (
     ("iv.viii.xii-p2", '12. "These,"', 'abide in everlasting life."', *_MANI),
     ("iv.viii.xii-p3", '13. "May the peace,"', 'obedience to the divine precepts."', *_MANI),
     ("iv.viii.xiii-p2", '14. "Of that matter,"', 'remained liable to corruption and death."',
@@ -1878,6 +1882,195 @@ _QUOTATIONS = (
     ('v.v.v.lii-p1', '"Where is now', 'the root of the Christian."', *_PETILIAN),
     ('v.v.v.liii-p1', '"He who said,', 'confirmed what we had done?\u2019"', *_PETILIAN),
     ('v.v.v.liv-p1', '"For to reconsider,', 'in whom ye have believed?"', *_PETILIAN))
+# NPNF1-05: the Pelagians' words the anti-Pelagian works quote at length to answer them,
+# by the same rule (Carter, 6 Dec 2026), Vincentius Victor's included (7 Dec 2026).
+_PELAGIUS = ("Pelagius", "Pelagius")
+_CAELESTIUS = ("Caelestius", "Caelestius")
+_JULIAN = ("Julian of Eclanum", "Julian")
+_VICTOR = ("Vincentius Victor", "Vincentius Victor")
+# The letter Julian and the Pelagian bishops with him sent to Thessalonica, which Against
+# Two Letters II-IV answers: "not of Julian's alone, but common to him with several bishops".
+_BISHOPS = ("Julian of Eclanum and the Pelagian bishops", "the Pelagian bishops")
+_NPNF105_QUOTATIONS = (
+    ('x.v.ii-p2', '“But they who deny the transmission of', 'than they had previously perished by one.’”', *_PELAGIUS),
+    ('x.v.v-p2', '“Then they contend, if baptism cleanses away', 'own sins, should impute to him another’s.”', *_PELAGIUS),
+    ('xii.xii-p2', '“We are treating,” says he, “of possibility', 'be a very serious and extraordinary process.”', *_PELAGIUS),
+    ('xii.xii-p2', '“I once more repeat my position: I', 'not about what is, and is not.”', *_PELAGIUS),
+    ('xii.xii-p2', '“No man indeed is clean from pollution;', 'anything else, they are free from blame.”', *_PELAGIUS),
+    ('xii.xv-p2', '“I thank you for your kindness, because', 'not possible for a condition to be.”', *_PELAGIUS),
+    ('xii.xv-p2', '“Now, is it I that reject grace,', 'means through which the thing is accomplished?”', *_PELAGIUS),
+    ('xii.xv-p2', '“Whether he confesses it to be by', 'without sin,—every one acknowledges the thing itself.”', *_PELAGIUS),
+    ('xii.xvi-p2', '“If I were to say, man is', 'when I acknowledged the very offices themselves?”', *_PELAGIUS),
+    ('xii.xx-p2', '“as if it were written by way', 'the tongue than to subjugate wild beasts.”', *_PELAGIUS),
+    ('xii.xxv-p2', '“We have,” he says, “first of all', 'but the doing of a wrongful deed.”', *_PELAGIUS),
+    ('xii.xxvii-p2', '“Why seek Him? They are whole for', 'reason, for he did not sin afterwards.”', *_PELAGIUS),
+    ('xii.xxvii-p2', '“As to his posterity also,” says he,', 'did, since he neglected to fulfil one,”', *_PELAGIUS),
+    ('xii.xxxiii-p3', '“God, no doubt, applies His mercy even', 'should be a cause for such necessity.”', *_PELAGIUS),
+    ('xii.xxxiii-p3', '“But just in the same way it', 'man who is sound to be wounded.”', *_PELAGIUS),
+    ('xii.xxxvii-p2', '“To sin,” says he, “is quite as', 'any sin without the designation of pride.”', *_PELAGIUS),
+    ('xii.xxxvii-p2', '“Every sin,” says he, “if I mistake', 'Pride is the beginning of all sin.”', *_PELAGIUS),
+    ('xii.xxxviii-p2', '“Then again, how can one be subjected', 'it is voluntary, it can be avoided.”', *_PELAGIUS),
+    ('xii.xlvi-p2', '“who not only lived without sin, but', 'whom the Virgin Mary was espoused, John.”', *_PELAGIUS),
+    ('xii.xlvi-p2', '“Deborah, Anna the mother of Samuel, Judith,', 'her piety had no sin in it.”', *_PELAGIUS),
+    ('xii.xlvii-p2', '“This,” says he, “might be rightly asked', 'perceived that they had sinned in anything.”', *_PELAGIUS),
+    ('xii.xlviii-p2', '“But, granted that it has sometimes abstained,', 'him who had not yet committed sin?”', *_PELAGIUS),
+    ('xii.xlviii-p2', '“It is certain,” says he, “that in', 'let us deem it wicked to add.”', *_PELAGIUS),
+    ('xii.lii-p2', '“There can be no doubt,” he says,', 'cleansed in the washing of His baptism.”', *_PELAGIUS),
+    ('xii.liii-p2', '“Well, be it so,” says he, “I', 'on what they are able to be.”', *_PELAGIUS),
+    ('xii.lv-p2', '“as far as the present question is', 'have the ability to be such persons;”', *_PELAGIUS),
+    ('xii.lvi-p2', '“But you will tell me this is', 'man is able to be without sin.”', *_PELAGIUS),
+    ('xii.lvi-p2', '“What blindness of ignorance,” he exclaims, “what', 'hears ought to be attributed to God!”', *_PELAGIUS),
+    ('xii.lvii-p2', '“Now, when it is said,” he says,', 'is deemed especially to belong to God?”', *_PELAGIUS),
+    ('xii.lvii-p2', '“That this may become still plainer, we', 'will as in the necessity of nature.”', *_PELAGIUS),
+    ('xii.lvii-p2', '“Take,” says he, “for instance, my ability', 'function of speaking is to be performed.”', *_PELAGIUS),
+    ('xii.lix-p2', '“We may perceive,” says he, “the same', 'power, but lies in a natural necessity.”', *_PELAGIUS),
+    ('xii.lx-p2', '“In like manner, touching the possibility of', 'to avoid sin is not of us.”', *_PELAGIUS),
+    ('xii.lxi-p2', '“Inasmuch as, however, it is not of', 'power to be unable to avoid sin.”', *_PELAGIUS),
+    ('xii.lxiii-p2', '“The actual capacity of not sinning lies', 'belong in an especial manner to God?”', *_PELAGIUS),
+    ('xii.lxiv-p2', '“How can it be that in the', '‘But ye are not in the flesh.’”', *_PELAGIUS),
+    ('xii.lxvii-p2', '“If, therefore, both the spirit is good,', 'things should be contrary to one another?”', *_PELAGIUS),
+    ('xii.lxviii-p2', '“But why,” he asks, “should I so', 'himself,—if indeed even they say so much.”', *_PELAGIUS),
+    ('xii.lxx-p2', '“As we remarked, the passage in which', 'but to the works of the flesh.”', *_PELAGIUS),
+    ('xiii.v-p2', '“First of all,” says he, “he must', 'what cannot in any way be avoided.”', *_CAELESTIUS),
+    ('xiii.vii-p2', '“Again we must ask,” he says, “what', 'be without that which can be avoided.”', *_CAELESTIUS),
+    ('xiii.viii-p2', '“We must ask, again,” he says, “What', 'is an act, it can be avoided.”', *_CAELESTIUS),
+    ('xiii.ix-p2', '“We must again,” he says, “inquire whether', 'obligation is not more than his ability.”', *_CAELESTIUS),
+    ('xiii.x-p2', '“Again,” he says, “we have to inquire', 'commanded which cannot at all be done?”', *_CAELESTIUS),
+    ('xiii.xi-p2', '“The next question we shall have to', 'he has no doubt about God’s wishing?”', *_CAELESTIUS),
+    ('xiii.xii-p2', '“Again, this question must be asked,” he', 'one which should be in accordance therewith.”', *_CAELESTIUS),
+    ('xiii.xiii-p2', '“The next question we shall require to', 'with sin and cannot be without sin.”', *_CAELESTIUS),
+    ('xiii.xiv-p2', '“Since God made man good,” he says,', 'made so, and commanded to act so!”', *_CAELESTIUS),
+    ('xiii.xv-p2', '“The next question which must be put,”', 'as do all those which are commanded?”', *_CAELESTIUS),
+    ('xiii.xvi-p2', '“Again the question arises,” he says, “how', 'can very easily be changed by will.”', *_CAELESTIUS),
+    ('xiii.xvii-p2', '“The next question we have to ask,”', 'that which he is unable to be?”', *_CAELESTIUS),
+    ('xiii.xviii-p2', '“Again the question must be asked,” he', 'all sin is evil who can gainsay?”', *_CAELESTIUS),
+    ('xiii.xix-p2', '“And this, moreover, has to be said,”', 'any man that which cannot be avoided?”', *_CAELESTIUS),
+    ('xiii.xx-p2', '“Show me the man who is without', 'fault, if you cannot be without sin?’”', *_CAELESTIUS),
+    ('xiii.xx-p2', '“Are you yourself without sin, who say', 'I am unable to be without sin?’”', *_CAELESTIUS),
+    ('xiii.xxvii-p2', '“For,” says he, “there are passages of', 'of only one day upon the earth.’”', *_CAELESTIUS),
+    ('xiii.xlvii-p2', '“If any one say, ‘May it possibly', 'does so will, therefore it is possible.’”', *_CAELESTIUS),
+    ('xiv.vi-p2', '“I certainly used the words, but not', 'hath given them a law for help’”', *_PELAGIUS),
+    ('xiv.ix-p2', '“This I stated in the interest of', 'under the direction of a free will.”', *_PELAGIUS),
+    ('xiv.xvii-p2', '“This can be proved by the Scriptures:', 'receive the kingdom of the Most. High.’”', *_PELAGIUS),
+    ('xiv.xx-p2', '“In thee piety may find a dwelling-place,', 'despises, may be honoured by thee alone.”', *_PELAGIUS),
+    ('xiv.xx-p2', '“O how happy and blessed art thou,', 'shelter on earth only in thy heart!”', *_PELAGIUS),
+    ('xiv.xx-p2', '“He worthily raises his hands to God,', 'that Thou wouldst have mercy upon me.’”', *_PELAGIUS),
+    ('xiv.xx-p2', '“We asserted that a man could be', 'we at any time said such things.”', *_PELAGIUS),
+    ('xiv.xxviii-p2', '“Concerning a man’s being able indeed to', 'hold, or have ever held, these opinions.”', *_PELAGIUS),
+    ('xiv.xxxii-p2', '“It has,” says he, “been asserted by', 'purity the Lord wishes her to continue.”', *_PELAGIUS),
+    ('xiv.xxxiii-p2', '“This they have set down as my', '‘I have no commandment of the Lord.’”', *_PELAGIUS),
+    ('xiv.xxxiv-p2', '“Whether these are really the opinions of', 'anathematize every one who does entertain them.”', *_PELAGIUS),
+    ('xiv.xxxvi-p2', '“We have certainly said so much; but', 'He conferred them on the Apostle Paul.”', *_PELAGIUS),
+    ('xiv.xlvii-p2', '“I say again, that these opinions, even', 'different from her, let him be anathema.”', *_PELAGIUS),
+    ('xiv.lviii-p2', '“By the sentence of fourteen bishops our', 'set which was conspiring together for evil.”', *_PELAGIUS),
+    ('xiv.lxix-p2', '“Now how can anybody,” asks the author,', 'is distinctly declared to be a stranger?”', *_CAELESTIUS),
+    ('xv.iii.ii-p2', '“I anathematize the man who either thinks', 'endeavour to disannul it deserve everlasting punishment.”', *_PELAGIUS),
+    ('xv.iii.v-p2', '“We distinguish,” says he, “three things, arranging', 'solely about that which may possibly be.”', *_PELAGIUS),
+    ('xv.iii.viii-p2', '“We are supposed by very ignorant persons', 'required to do by their free will.”', *_PELAGIUS),
+    ('xv.iii.viii-p2', '“God helps us,” says he, “by His', 'manifold and ineffable gift of heavenly grace.”', *_PELAGIUS),
+    ('xv.iii.xi-p2', '“He works in us to will what', 'persuades us to everything which is good.”', *_PELAGIUS),
+    ('xv.iii.xix-p2', '“Now,” says he, “we have implanted in', 'bristling with the thorny thickets of vices.”', *_PELAGIUS),
+    ('xv.iii.xxiii-p2', '“He shows us how we ought to', 'Ghost more easily withstand the evil spirit.”', *_PELAGIUS),
+    ('xv.iii.xxiii-p2', '“Whether these are the opinions of Cœlestius', 'anathematize every one who does entertain them.”', *_PELAGIUS),
+    ('xv.iii.xxiv-p2', '“The man,” says he, “who hastens to', 'else than by his freedom of will.”', *_PELAGIUS),
+    ('xv.iii.xxiv-p2', '“Whosoever makes a right use of this”', 'that He turneth it whithersoever He willeth.’”', *_PELAGIUS),
+    ('xv.iii.xxix-p2', '“But while we have within us a', 'further defended by His own daily help.”', *_PELAGIUS),
+    ('xv.iii.xxxiii-p2', '“See,” he says, “how this epistle will', 'good works always assisted by divine help.”', *_PELAGIUS),
+    ('xv.iii.xxxiii-p2', '“Now this power of free will we', 'Christians alone is it assisted by grace.”', *_PELAGIUS),
+    ('xv.iii.xxxiv-p2', '“Those deserve judgment and condemnation, because, although', 'the Lord’s grace, and keep His commandments.”', *_PELAGIUS),
+    ('xv.iii.xxxviii-p2', '“Let them read,” says he, “the epistle', 'any good thing at all without God.”', *_PELAGIUS),
+    ('xv.iii.xxxix-p2', '“Let them also read,” says he, “my', 'help of God with man’s free will.”', *_PELAGIUS),
+    ('xv.iii.xl-p2', '“Let them read moreover” says he, “what', 'to add the help of God’s grace.”', *_PELAGIUS),
+    ('xv.iii.xl-p2', '“Let us apply ourselves with all earnestness', 'the mother’s faith and her daughter’s merit”', *_PELAGIUS),
+    ('xv.iii.xli-p2', '“Now, if even without God men show', 'assisted by the help of divine grace.”', *_PELAGIUS),
+    ('xv.iii.xlii-p2', '“Now, if even before the law, as', 'example encouraged to the perfection of righteousness!”', *_PELAGIUS),
+    ('xv.iii.xlii-p2', '“Better than they were even who lived', 'evermore warmed with the virtues of both.”', *_PELAGIUS),
+    ('xv.iii.xliii-p2', '“Now that which you wish us to', 'overcomes the evil custom of their sins.”', *_PELAGIUS),
+    ('xv.iii.xlv-p2', '“Let them also read,” says he, “my', 'and sincerely both free will and grace.”', *_PELAGIUS),
+    ('xv.iii.xlvii-p2', '“The blessed Bishop Ambrose,” says he, “in', 'purity of his understanding of the Scriptures.”', *_PELAGIUS),
+    ('xv.iv.iii-p2', '‘I said that I was in doubt', 'even appointed presbyters in the Catholic Church.’', *_CAELESTIUS),
+    ('xv.iv.iii-p2', '‘As touching the transmission of sin, I', 'be baptized. What else does he want?’', *_CAELESTIUS),
+    ('xv.iv.v-p2', '“That infants, however, ought to be baptized', 'be conferred by the gift of grace.”', *_CAELESTIUS),
+    ('xv.iv.vi-p2', '“That infants, however, must be baptized for', 'that it has been committed by man.”', *_CAELESTIUS),
+    ('xv.iv.xiv-p2', '“Everything good, and everything evil, on account', 'is in man which God has formed.”', *_PELAGIUS),
+    ('xv.iv.xx-p2', '“Who indeed is so unacquainted with Gospel', 'and to be born again in Christ?”', *_PELAGIUS),
+    ('xv.iv.xxvi-p2', '“If, indeed, any questions have arisen beyond', 'it may be corrected by your sentence.”', *_CAELESTIUS),
+    ('xv.iv.xxx-p2', '“For then,” say they, “the Creator was', 'the malady at its most desperate development.”', *_PELAGIUS),
+    ('xvi.vi.viii-p2', '“The teachers of our day, most holy', 'a vain panic into a real destruction.”', *_JULIAN),
+    ('xvi.vi.xiii-p2', '“God,” says he, “who had framed Adam', 'is the mother of all who live.”', *_JULIAN),
+    ('xvi.vi.xiii-p2', '“By that primitive name,” says he, “He', 'fruitful, and multiply, and replenish the earth.’”', *_JULIAN),
+    ('xvi.vi.xiii-p2', '“God, therefore, who created them male and', 'that power which He used in creation.”', *_JULIAN),
+    ('xvi.vi.xiii-p2', '“If, then, offspring comes only through sex,', 'that fecundity is rightly attributed to God?”', *_JULIAN),
+    ('xvi.vi.xiv-p2', '“You now who say, ‘We do not', 'the very reason why matrimony was instituted.”', *_JULIAN),
+    ('xvi.vi.xvii-p2', '“But God,” says he, “has divided in', 'whom first came the creation of bodies.”', *_JULIAN),
+    ('xvi.vi.xvii-p2', '“it is impossible for evil fruits to', 'maintain, held in possession by the devil.”', *_JULIAN),
+    ('xvi.vi.xviii-p2', '“But when the man knew his wife', 'to his having been received from God.”', *_JULIAN),
+    ('xvi.vi.xx-p2', '“After a while the divine Scripture says', 'that the sexual union was His appointment.”', *_JULIAN),
+    ('xvi.vi.xxii-p2', '“Now that pleasure, which you would have', 'fruitful, and multiply, and replenish the earth.’”', *_JULIAN),
+    ('xvi.vi.xxiv-p2', '“Now you have certainly defined as naturally', 'is conferred by God as a gift.”', *_JULIAN),
+    ('xvi.vi.xxvi-p2', '“This sexual connection of bodies,” he says,', 'even a great gift to pious men.”', *_JULIAN),
+    ('xvi.vi.xxvii-p2', '“If, indeed, you were to affirm that', 'He vouchsafes to make the human being.”', *_JULIAN),
+    ('xvi.vi.xxviii-p2', '“This likewise,” says he, “is confirmed by', 'Abimelech, and his wife, and his maid-servants.’”', *_JULIAN),
+    ('xvi.vi.xxviii-p2', '“God,” he says, “at the prayer of', 'whatever as the consequence of free will.”', *_JULIAN),
+    ('xvi.vi.xxxv-p2', '“That children, however, who are conceived in', 'set aside by so many prior admissions?”', *_JULIAN),
+    ('xvi.vi.xxxix-p2', '“By your new mode of controversy,” says', 'a great good and a great evil.”', *_JULIAN),
+    ('xvi.vi.xl-p2', '“You conclude that a human being, if', 'original sin is actually derived from marriage.”', *_JULIAN),
+    ('xvi.vi.xli-p2', '“It is true,” he goes on to', 'his perverse use of the divine appointment.”', *_JULIAN),
+    ('xvi.vi.xlii-p2', '“Certainly if evil is contracted from marriage,', 'their fruit is proved to be innocent.”', *_JULIAN),
+    ('xvi.vi.xlv-p2', '“Through what,” says he, “is sin found', 'that original sin is derived from them.”', *_JULIAN),
+    ('xvi.vi.xlviii-p2', '“He sins not who is born; he', 'through which you pretend that sin entered?”', *_JULIAN),
+    ('xvi.vi.l-p2', '“In a single man rightly is the', 'completely a Manichean who maintains original sin.”', *_JULIAN),
+    ('xvi.vi.liv-p2', '“Therefore that marriage which might have been', 'to be called a pest, not matrimony.”', *_JULIAN),
+    ('xvi.vi.lvi-p2', '“You assert that they, indeed, who have', 'Creator of the men who actually exist.”', *_JULIAN),
+    ('xvi.vi.lviii-p2', '“If, before sin, God created a source', 'and that without Him nothing was made.”', *_JULIAN),
+    ('xvii.iv.vi-p2', '“Through the flesh the soul fitly recovers', 'which it had deserved to be polluted.”', *_VICTOR),
+    ('xvii.iv.viii-p2', '“If the soul deserved to be sinful', 'even as it was unable to be.”', *_VICTOR),
+    ('xvii.iv.ix-p2', '“There are other opprobrious expressions underlying the', 'again and again dashed amongst enormous rocks.”', *_VICTOR),
+    ('xvii.iv.xiii-p2', '“The souls which baptism does not cleanse,', 'and with the hope of eternal happiness.”', *_VICTOR),
+    ('xvii.iv.xxvi-p2', '“But understand,” he says, “what it is', 'He who gives is Himself ever existent.”', *_VICTOR),
+    ('xvii.iv.xxviii-p2', '“But the apostle, by saying, ‘And He', 'their origin, and the body to propagation.”', *_VICTOR),
+    ('xvii.v.viii-p2', '“Is it,” asks he, “because the soul', 'which is also fitted for wearing clothes.”', *_VICTOR),
+    ('xvii.v.viii-p2', '“Now what do we suppose the occupier', 'which it undoubtedly conceives the craving itself.”', *_VICTOR),
+    ('xvii.v.xi-p2', '“You will not have it,” he says,', 'whereby it had deserved to be polluted.”', *_VICTOR),
+    ('xvii.v.xiii-p2', '“In this place I do not offer', 'short time, he fulfilled a long time.”', *_VICTOR),
+    ('xvii.v.xiv-p2', '“I would be bold to say”—such are', 'by grace has been prepared for him.”', *_VICTOR),
+    ('xvii.v.xv-p2', '“Now it is,” says he; “on this', 'by the guilt of their forbidden conduct.”', *_VICTOR),
+    ('xvii.v.xvi-p2', '“Or if any one is perhaps reluctant', 'effect of the divine compassion and fore-knowledge.”', *_VICTOR),
+    ('xvii.vi.iv-p2', '“But,” you say, “when we inflate a', 'us without the least diminution of ourselves.”', *_VICTOR),
+    ('xvii.vi.iv-p2', '“Is this inflation of the bag a', 'breath remaining in us notwithstanding the process.”', *_VICTOR),
+    ('xvii.vi.vii-p2', '“Elisha breathed into the face of the', 'of the dead and he lived again.”', *_VICTOR),
+    ('xvii.vii.ii-p2', '“I know,” you say, “many men of', 'subject, or prohibit himself from acquiring any!”', *_VICTOR),
+    ('xvii.vii.xx-p2', '“And as the substance congealed, which was', 'after the likeness of its outer man.”', *_VICTOR),
+    ('xvii.vii.xx-p2', '“God’s breath, therefore, made the soul; yea,', 'own body, and conformed to its image.”', *_VICTOR),
+    ('xvii.vii.xxi-p2', '“If the soul is incorporeal, what was', 'Abraham, who had died so long before?”', *_VICTOR),
+    ('xvii.vii.xxvii-p2', '“when the limbs of the body are', 'with the wound inflicted on the body,”', *_VICTOR),
+    ('xvii.vii.xxxvii-p2', '“This soul,” you say, “which has its', 'is the soul’s wisdom and sense—is another.”', *_VICTOR),
+    ('xviii.iii.iv-p2', '“Those Manicheans say,” says he, “with whom', 'sin by the necessity of their flesh.”', *_JULIAN),
+    ('xviii.iii.ix-p2', '“They say also,” he says, “that those', 'by way of hostility to the truth.”', *_JULIAN),
+    ('xviii.iii.x-p2', '“They say also,” says he, “that sexual', 'And this, without any ambiguity, is Manicheism.”', *_JULIAN),
+    ('xviii.iii.xii-p2', '“They say,” says he, “that the saints', 'were seized by death in their guilt.”', *_JULIAN),
+    ('xviii.iii.xxvi-p2', '“They also say,” says he, “that baptism', 'sins are retained in the evil flesh.”', *_JULIAN),
+    ('xviii.iii.xxix-p2', '“In opposition to these things,” he says,', 'confirmed by the authority of all Scriptures.”', *_JULIAN),
+    ('xviii.iii.xxx-p2', '“We say,” says he, “that that marriage', 'fornicators and adulterers are to be condemned.”', *_JULIAN),
+    ('xviii.iii.xxxvi-p2', '“We maintain,” says he, “that men are', 'incited by the suggestions of the devil.”', *_JULIAN),
+    ('xviii.iii.xxxix-p2', '“We say,” says he, “that the saints', 'we nevertheless know to have amended themselves.”', *_JULIAN),
+    ('xviii.iii.xl-p2', '“We confess that the grace of Christ', 'baptized people ought not to be baptized.”', *_JULIAN),
+    ('xviii.iii.xlii-p2', '“Let no one therefore seduce you, nor', 'are Manicheans, and abstain from their company;”', *_JULIAN),
+    ('xviii.iv.v-p2', '“That, driven by the fear of a', 'that the nature of men is evil.”', *_BISHOPS),
+    ('xviii.iv.x-p2', '“Under the name,” say they, “of grace,', 'evil nor to lay hold of good.”', *_BISHOPS),
+    ('xviii.iv.x-p2', '“We confess,” say they, that baptism is', 'is no acceptance of persons with God.”', *_BISHOPS),
+    ('xviii.v.ii-p2', '“that we say that the law of', 'might become the cause of greater sin.”', *_BISHOPS),
+    ('xviii.v.iv-p2', '“They assert,” say they, “that baptism, moreover,', 'the world, that is, of the devil.”', *_BISHOPS),
+    ('xviii.v.xiv-p2', '“that all the apostles or prophets are', 'some goodness in comparison with criminal men.”', *_BISHOPS),
+    ('xviii.v.xvii-p2', '“that we say that after the resurrection', 'of God, which they would not here;”', *_BISHOPS),
+    ('xviii.vi.ii-p2', '“That God is the Maker of all', 'not from nature, but from the will.”', *_BISHOPS),
+    ('xviii.vi.ii-p2', '“that they say that baptism is necessary', 'as far as pertains to His infancy;”', *_BISHOPS),
+    ('xviii.vi.ii-p2', '“that nothing of evil passed from Adam', 'of merits which arises from human liberty.”', *_BISHOPS),
+    ('xviii.vi.ii-p5', '“that the old law was, according to', 'the saints, life eternal could be conferred.”', *_BISHOPS),
+    ('xviii.vi.ii-p8', '“that baptism perfectly renews men, inasmuch as', 'he has done, whether good or evil.’”', *_BISHOPS),
+    ('xviii.vi.xx-p2', '“throughout nearly the whole of the West', 'subscription is extorted to confirm this dogma,”', *_BISHOPS),
+)
+_QUOTATIONS = {"npnf104.xml": _NPNF104_QUOTATIONS, "npnf105.xml": _NPNF105_QUOTATIONS}
 # The pieces `_split_quotations` cut out, by paragraph id: (speaker, label name).
 _QUOTED_IDS: dict[str, tuple[str, str]] = {}
 
@@ -1913,6 +2106,8 @@ _NPNF104_SPEAKERS = {
                         r"(?:The elder )?(?P<who>[A-Z][a-zæ]+(?: [A-Z][a-zæ]+)? (?:of|from) "
                         r"(?:the )?[A-Z][\w æ]+?)\s+said\s*(?::|(?=\"))"), None, None, False)
        for div in ("v.iv.viii", "v.iv.ix")}}
+# NPNF1-05: only the quotations `_QUOTATIONS` cuts out, in every work.
+_NPNF105_SPEAKERS = {w.div: (None, None, None, False) for w in NPNF_WORKS["npnf105.xml"]}
 _AUGUSTINE_SPEAKS = re.compile(_SPEAKER_OPENING + r"Augustine?\s*(?:said|says|replied|replies"
                                r"|answered|answers)\b")
 _SECTION = re.compile(_SPEAKER_OPENING.replace("(?:\\d+\\.\\s*)?", "") + r"(\d+)\.\s")
@@ -1954,7 +2149,14 @@ def _slice_block(elem, a: int, b: int, new_id: str):
     return piece
 
 
-_NUMBER_ONLY = re.compile(r"^\s*(?:Chapter\.?\s*\d+\.?\s*—\s*)?(?:\d+\.)?\s*$")
+_NUMBER_ONLY = re.compile(r"^\s*(?:Chapter\.?\s*\d+\.?\s*—\s*)?(?:(?:\d+|[IVXLC]+)\.)?\s*$")
+# Closing marks a quotation's last words stop short of.
+_CLOSING_ONLY = re.compile(r"^[\s”’\"'.,;:!?)\]]+$")
+# NPNF1-05: Augustine's lead-in that opens a paragraph before a quotation, or links two
+# quotations of one speaker ("He says:", "And he adds the names of some women,—"), goes
+# with the quotation, as "Faustus said:" does.
+_LEAD_IN_FILES = frozenset({"npnf105.xml"})
+_LEAD_IN_MAX = 60
 
 
 def _note_spans(p) -> list[tuple[int, int]]:
@@ -1976,13 +2178,13 @@ def _note_spans(p) -> list[tuple[int, int]]:
     return spans
 
 
-def _split_quotations(root, parent_map) -> None:
-    """Cut `_QUOTATIONS` out of their paragraphs, in place, and record the pieces in
-    `_QUOTED_IDS`."""
+def _split_quotations(filename, root, parent_map) -> None:
+    """Cut the volume's `_QUOTATIONS` out of their paragraphs, in place, and record the
+    pieces in `_QUOTED_IDS`."""
     _QUOTED_IDS.clear()
     blocks = {e.get("id"): e for e in root.iter("p") if e.get("id")}
     by_paragraph: dict[str, list] = {}
-    for pid, first, last, speaker, short in _QUOTATIONS:
+    for pid, first, last, speaker, short in _QUOTATIONS.get(filename, ()):
         by_paragraph.setdefault(pid, []).append((first, last, (speaker, short)))
     for pid, quotes in by_paragraph.items():
         p = blocks[pid]
@@ -2010,6 +2212,24 @@ def _split_quotations(root, parent_map) -> None:
                 start = at
             spans.append((start, end, who))
             at = end
+        # Closing marks left after a quotation's last words go with it.
+        for k, (a, b, who) in enumerate(spans):
+            stop = spans[k + 1][0] if k + 1 < len(spans) else len(text)
+            if b < stop and _CLOSING_ONLY.match(text[b:stop]):
+                spans[k] = (a, stop, who)
+        if filename in _LEAD_IN_FILES:
+            joined = []
+            for a, b, who in spans:
+                before = joined[-1][1] if joined else 0
+                gap = text[before:a]
+                if gap.strip() and len(gap.strip()) <= _LEAD_IN_MAX and (
+                        not joined or joined[-1][2] == who):
+                    if joined:
+                        joined[-1] = (joined[-1][0], b, who)
+                        continue
+                    a = before
+                joined.append((a, b, who))
+            spans = joined
         bounds = sorted({0, len(text)} | {x for a, b, _ in spans for x in (a, b)})
         pieces = [(x, y) for x, y in zip(bounds, bounds[1:]) if text[x:y].strip()]
         parent = parent_map[p]
@@ -2028,9 +2248,10 @@ def _split_quotations(root, parent_map) -> None:
 
 
 def _speakers_of(filename, div_id):
-    if filename != "npnf104.xml":
+    speakers = {"npnf104.xml": _NPNF104_SPEAKERS, "npnf105.xml": _NPNF105_SPEAKERS}
+    if filename not in speakers:
         return None
-    return next((v for k, v in _NPNF104_SPEAKERS.items()
+    return next((v for k, v in speakers[filename].items()
                  if div_id == k or div_id.startswith(k + ".")), None)
 
 
@@ -2457,8 +2678,9 @@ def _npnf_documents(filename, root, parent_map) -> list[Document]:
             if e.get("class") == "c16" and len((e.text or "").strip()) > 1 \
                     and (e.text or "").strip().isalpha() and (e.tail or "")[:1].islower():
                 e.tail = " " + e.tail
+    if filename in _QUOTATIONS:
+        _split_quotations(filename, root, parent_map)
     if filename == "npnf104.xml":
-        _split_quotations(root, parent_map)
         # The space the transcription lost between a speaker's name, set in another style,
         # and "said" (Fortunatus's Acts: "<span>Fortunatus</span>said:"), and after an
         # italic question ("<i> wittingly?</i>so", Against Petilian III §36).
