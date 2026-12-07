@@ -2918,8 +2918,8 @@ _BALMES_FP_ON = re.compile(r"^ON (CHAPTERS?) (.+?)\.?$")
 # before, and spaced dots go. Book VIII, Chapter V's series printed in both directions
 # (".......... e, d, c, b, | a, b, …"), and Chapter IX's continued to the right; the two
 # quotations of Fichte in Book IX, Chapter XVIII that open on dots, the first after a
-# printer's rule; Book VII, Chapter XIII's two terms set over two instants, a line each
-# ("not-A .. A." over "M .... N."); and Book X, Chapter XIV's series "A. B. … F. . . . .".
+# printer's rule; Book X, Chapter VII's two terms set over two instants, a line each
+# ("not-A .. A." over "M .... N."); and Book X, Chapter X's series "A. B. … F. . . . .".
 BALMES_FP_FIXES = (
     (".......... _e_, _d_, _c_, _b_, | _a_, _b_, _c_, _d_, _e_, ..........\n",
      "… _e_, _d_, _c_, _b_, | _a_, _b_, _c_, _d_, _e_, …\n"),
