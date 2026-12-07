@@ -256,6 +256,13 @@ FATHERS_DATES = {
     _CF + "npnf105/xx": (426, "c. 426 or 427, shortly after On Grace and Free Will", "III (Spanish), Augustine, p. 466"),
     _CF + "npnf105/xxi.ii": (428, "428 or 429", "III (Spanish), Augustine, p. 467; year from NPNF1-05's contents"),
     _CF + "npnf105/xxi.iii": (428, "428 or 429", "III (Spanish), Augustine, p. 467; year from NPNF1-05's contents"),
+    # NPNF1-06 (Quasten III, Spanish, pp. 450, 451 and 475): the Sermon on the Mount in his
+    # first years as a priest (Retractations I.19), the Harmony c. 400, and the Sermons over
+    # nearly forty years of preaching.
+    _CF + "npnf106/v": (393, "c. 393, early in his priesthood", "III (Spanish), Augustine, p. 450"),
+    _CF + "npnf106/vi": (400, "c. 400", "III (Spanish), Augustine, p. 451"),
+    _CF + "npnf106/vii": (391, "391 to 430, preached over nearly forty years",
+                          "III (Spanish), Augustine, p. 475"),
     _CF + "npnf114/v": (403, "403 or 404", "II (Spanish), John Chrysostom, p. 500"),
     _CF + "npnf113/v.vi": (381, "between 381 and 398", "II (Spanish), John Chrysostom, p. 500"),
 }
@@ -293,6 +300,7 @@ _LETTER = ("apostolic-fathers/ii.ii", "apostolic-fathers/iii.ii", "apostolic-fat
                                       "xxv.iii.iv")))
 _TREATISE = (*(f"npnf104/{k}" for k in ("iv.iv", "iv.v", "iv.vi", "iv.vii", "iv.viii",
                                           "iv.ix", "iv.x", "v.iv", "v.v")),
+             "npnf106/vi",
              *(f"npnf105/{k}" for k in ("x", "xi", "xii", "xiii", "xiv", "xv", "xvi", "xvii",
                                           "xviii", "xix", "xx", "xxi.ii", "xxi.iii")),
              "apostolic-fathers/viii.ii", "apostolic-fathers/viii.iii",
@@ -325,12 +333,12 @@ FATHERS_GENRES = {
     **{_CF + k: "commentary" for k in ("third-fourth-century/vi.ii", "third-century-3/iv.iv",
                                        "npnf110/iii", "npnf111/vi", "npnf111/vii",
                                        "npnf112/iv", "npnf112/v",
-                                       "npnf114/iv", "npnf114/v",
+                                       "npnf114/iv", "npnf114/v", "npnf106/v",
                                        *(f"npnf113/{d}" for d in ('iii.iii', 'iii.iv', 'iv.iii', 'iv.iv', 'iv.v', 'iv.vi', 'v.iii', 'v.iv', 'v.v', 'v.vi')),
                                        "npnf204/xi.ii")},
     **{_CF + k: "sermon" for k in ("on-the-holy-trinity/iv.vii", "third-century-3/xi.ix",
                                    "third-century-3/xi.x", "npnf208/viii", "npnf207/ii",
-                                   "npnf207/iii", "npnf210/iv.iii", "npnf212/ii.v",
+                                   "npnf207/iii", "npnf210/iv.iii", "npnf212/ii.v", "npnf106/vii",
                                    *(f"npnf109/{k}" for k in ("vii", "viii", "ix", "x", "xi",
                                                               "xii", "xiii", "xiv", "xv",
                                                               "xix")))},
@@ -458,6 +466,10 @@ TRANSLATION_BY_KEY = {
     **{f"church-fathers/npnf105.xml#{k}":
        "Robert Ernest Wallis, revised by Benjamin B. Warfield (1887)"
        for k in ("xviii", "xx", "xxi.ii", "xxi.iii")},
+    # NPNF1-06 (5.6a): each work's title page.
+    "church-fathers/npnf106.xml#v": "William Findlay, revised by D. S. Schaff (1888)",
+    "church-fathers/npnf106.xml#vi": "S. D. F. Salmond, edited by M. B. Riddle (1888)",
+    "church-fathers/npnf106.xml#vii": "R. G. MacMullen, edited by Philip Schaff (1888)",
     "church-fathers/npnf114.xml#v": "T. Keble, revised by Frederic Gardiner (1890)",
     # NPNF1-13 (5.6a): the Oxford translations (each part's title page and preface).
     "church-fathers/npnf113.xml#iii.iii": "Oxford translation, revised by Gross Alexander (1889)",

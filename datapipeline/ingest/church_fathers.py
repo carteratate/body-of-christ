@@ -394,6 +394,19 @@ NPNF_WORKS = {
             ("xx", "On Rebuke and Grace"),
             ("xxi.ii", "On the Predestination of the Saints"),
             ("xxi.iii", "On the Gift of Perseverance"))),
+    # NPNF1-06: the Sermon on the Mount and the Harmony of the Gospels (books, each a work),
+    # and the Sermons on Selected Lessons of the New Testament (each sermon a work).
+    "npnf106.xml": (
+        NpnfWork("v", "Augustine", "Our Lord\u2019s Sermon on the Mount", skip=frozenset({"v.i"}),
+                 style="augustine-treatise",
+                 groups=(("v.ii", ("v.ii", "Book I")), ("v.iii", ("v.iii", "Book II")))),
+        NpnfWork("vi", "Augustine", "The Harmony of the Gospels",
+                 skip=frozenset({"vi.i", "vi.ii", "vi.iii"}), style="augustine-treatise",
+                 groups=tuple((f"vi.{d}", (f"vi.{d}", f"Book {n}"))
+                              for d, n in (("iv", "I"), ("v", "II"), ("vi", "III"),
+                                           ("vii", "IV")))),
+        NpnfWork("vii", "Augustine", "Sermons on Selected Lessons of the New Testament",
+                 skip=frozenset({"vii.i", "vii.ii"}), style="augustine-sermons", works=True)),
     # NPNF2-04 beside On the Incarnation (`VOLUME_WORKS`): Athanasius's other works, and
     # the documents by others the volume prints with them (`ingest.npnf204`). The Four
     # Discourses are one document, each Discourse a work.
@@ -1802,9 +1815,87 @@ def _npnf105_head(elem) -> _Head:
     return _Head(number, title, lines, cut=cut)
 
 
+# NPNF1-06's Sermon on the Mount and Harmony of the Gospels: a book's div prints the work's
+# running title, "Book I." and the editor's summary of the book; a chapter's div opens with
+# the editors' chapter line ("Chapter I." or "Chapter I.—On the Authority of the Gospels."),
+# which the label carries.
+_NPNF106_HEAD_CLASSES = frozenset({"c18", "c20", "c32", "c33", "c38", "c39"})
+_NPNF106_CHAPTER = re.compile(r"^Chapter ([IVXLC]+)\.?\s*(?:—\s*(.*))?$")
+
+
+def _npnf106_head(elem) -> _Head:
+    blocks = [b for b in direct_blocks(elem) if _text(b)]
+    head = []
+    for b in blocks:
+        if b.get("class") not in _NPNF106_HEAD_CLASSES:
+            break
+        head.append(b)
+    whole = len(head) == len(blocks)        # a book's div: its title lines and summary only
+    number, title, lines, cut = None, "", [], []
+    for b in head:
+        m = _NPNF106_CHAPTER.match(_text(b))
+        if m and b.get("class") == "c39":
+            number, title = f"Chapter {m.group(1)}", (m.group(2) or "").rstrip(" .")
+            lines.append(b)
+        elif b.get("class") == "c38" or (whole and len(_text(b)) >= 80):
+            cut.append((b, "summary"))      # the editor's summary of a book
+        else:
+            lines.append(b)
+    if number is None:
+        # A book's div holds no text of its own; its title (the Sermon on the Mount's
+        # "Explanation of the first part…") is the editors' summary line, recorded as such.
+        number, title = None, "" if whole else _attr_title(elem)
+    return _Head(number, title, lines, cut=cut)
+
+
+# NPNF1-06's Sermons on Selected Lessons: over each, "Sermon I." (c33), the Benedictine
+# number in brackets ("[LI. Benedictine Edition.]", "[LII. Ben.]"), the editors' title from
+# the lesson (the label carries it) and, over a few, the Benedictines' note of where it was
+# preached ("Delivered at the Table of St. Cyprian…"); over the first, the section's running
+# title. All go. The label is the sermon's title; its work is "Sermon I (Ben. 51)", the
+# number scholars cite with it.
+_SERMON_HEAD_CLASSES = frozenset({"c18", "c20", "c33", "c1", "c38", "c55", "c56", "c58",
+                                  "c64", "c65", "c66", "c67"})
+_SERMON_NUMBER = re.compile(r"^Sermon ([IVXLC]+)\.?$")
+_SERMON_BENEDICTINE = re.compile(r"^\[([IVXLC]+)\.\s*Ben(?:\.|edictine Edition\.)\]$")
+_SERMON_TITLE_CLASSES = frozenset({"c38", "c55", "c56", "c58"})
+
+
+def _roman_value(numeral: str) -> int:
+    values = {"I": 1, "V": 5, "X": 10, "L": 50, "C": 100}
+    total = 0
+    for a, b in zip(numeral, numeral[1:] + " "):
+        total += -values[a] if values.get(b, 0) > values[a] else values[a]
+    return total
+
+
+def _augustine_sermon_head(filename, elem, parent_map=None) -> _Head:
+    blocks = [b for b in direct_blocks(elem) if _text(b)]
+    head = []
+    for b in blocks:
+        if b.get("class") not in _SERMON_HEAD_CLASSES:
+            break
+        head.append(b)
+    number = benedictine = None
+    title = ""
+    for b in head:
+        t = _text(b)
+        if _SERMON_NUMBER.match(t):
+            number = f"Sermon {_SERMON_NUMBER.match(t).group(1)}"
+        elif _SERMON_BENEDICTINE.match(t):
+            benedictine = _roman_value(_SERMON_BENEDICTINE.match(t).group(1))
+        elif b.get("class") in _SERMON_TITLE_CLASSES and not title:
+            title = t.rstrip(" .")
+    if number is None or benedictine is None:
+        raise ValueError(f"{elem.get('id')}: no sermon number or Benedictine number")
+    return _Head(f"{number} (Ben. {benedictine})", title, head)
+
+
 def _augustine_treatise_head(filename, elem, parent_map=None) -> _Head:
     if filename == "npnf105.xml":
         return _npnf105_head(elem)
+    if filename == "npnf106.xml":
+        return _npnf106_head(elem)
     blocks = [b for b in direct_blocks(elem) if _text(b)]
     narrative = elem.get("id", "").startswith("iv.vii.")
     lines, cut, number, title = [], [], None, ""
@@ -2363,7 +2454,8 @@ _HEADS = {"athanasius": _athanasius_head, "basil": _basil_head, "lectures": _lec
           "pastoral": _pastoral_head, "register": _register_head,
           "chrysostom": _chrysostom_head, "dionysius": _dionysius_head,
           "homilies": _homily_head, "augustine-letters": _augustine_letter_head,
-          "augustine-treatise": _augustine_treatise_head}
+          "augustine-treatise": _augustine_treatise_head,
+          "augustine-sermons": _augustine_sermon_head}
 
 
 def _letter_part(filename, letter, parent_map):
@@ -2632,7 +2724,7 @@ def _words_of(text: str) -> list[str]:
 # Volumes whose transcription dropped the space a footnote stood before ("require<note>…
 # </note>the aid", "redemption,”<note>…</note>and adoption"): NPNF1-10, in about 1,400
 # places.
-_SPACED_NOTES = frozenset({"npnf101.xml", "npnf104.xml", "npnf105.xml", "npnf110.xml", "npnf111.xml", "npnf113.xml"})
+_SPACED_NOTES = frozenset({"npnf101.xml", "npnf104.xml", "npnf105.xml", "npnf106.xml", "npnf110.xml", "npnf111.xml", "npnf113.xml"})
 # A space goes back between a word, a closing quotation mark or parenthesis, or clause
 # punctuation before the note and a word, an opening quotation mark or a parenthesis after
 # it; a note before a closing mark (")", "”", ";", a dash) stays against it, as printed.
@@ -2700,6 +2792,12 @@ def _npnf_documents(filename, root, parent_map) -> list[Document]:
             if e.get("class") == "c16" and len((e.text or "").strip()) > 1 \
                     and (e.text or "").strip().isalpha() and (e.tail or "")[:1].islower():
                 e.tail = " " + e.tail
+    if filename == "npnf106.xml":
+        # The space the transcription lost after an exclamation (Harmony I.23, "upon the
+        # earth!and let them").
+        for e in root.iter("p"):
+            if e.get("id") == "vi.iv.xxiii-p23" and e.text and "earth!and" in e.text:
+                e.text = e.text.replace("earth!and", "earth! and")
     if filename in _QUOTATIONS:
         _split_quotations(filename, root, parent_map)
     if filename == "npnf104.xml":
