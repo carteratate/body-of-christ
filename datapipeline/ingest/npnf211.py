@@ -41,9 +41,11 @@ _CONFERENCE = re.compile(r"^Conference\s+([IVXLC]+)\.?")
 # title lines (c5, c18, c19): heads the label carries, which the coverage check reads as
 # headings (`checks.source_text`).
 LINE_CLASSES = frozenset({"subh", "c32", "c5", "c18", "c19"})
-# The translator's notes standing for what the volume leaves untranslated: Institutes VI
-# and Conferences XII and XXII.
-_OMITTED = frozenset({"iv.iii.vi-p1", "iv.v.iii-p1", "iv.vi.vi-p1"})
+# The divs whose only text is the translator's note standing for what the volume leaves
+# untranslated ("We have thought best to omit altogether the translation of this book.",
+# "Not translated.", "This Conference is omitted."): Institutes VI and Conferences XII and
+# XXII. Not read (rule G).
+OMITTED_DIVS = frozenset({"iv.iii.vi", "iv.v.iii", "iv.vi.vi"})
 
 
 # Cassian's prefaces, by div: to Castor, over the Institutes; to the bishops each part of
@@ -53,7 +55,8 @@ PREFACES = {_INSTITUTES_PREFACE: "Preface", "iv.iv.i": "Preface to Conferences I
             "iv.vi.i": "Preface to Conferences XVIII to XXIV", "iv.vii.i": "Preface"}
 
 # The Conferences' works (D6): each part's preface, and each conference, by its first
-# chapter div; Conferences XII and XXII, which the volume does not translate, have none. The titles
+# chapter div; Conferences XII and XXII, which the volume does not translate, have none
+# (`OMITTED_DIVS`). The titles
 # are the volume's, the number joined by a colon.
 _CONFERENCE_DIVS = (
     ("iv.iv.i", None, "Preface to Conferences I to X"),
@@ -167,15 +170,16 @@ def head(elem, parent_map) -> Head:
         return Head(None, PREFACES[elem.get("id")], lines)
     if _BOOK.match(title) or _CONFERENCE.match(title):
         # A book's or conference's own lines over its chapters ("Book I.", "On Sinlessness.")
-        # leave the text; so does the translator's note standing for a book or conference
-        # the volume does not translate ("We have thought best to omit altogether the
-        # translation of this book.", "Not translated.", "This Conference is omitted").
-        omitted = [b for b in blocks if b.get("id") in _OMITTED]
-        return Head(title, "", [b for b in blocks if b not in omitted], omitted)
+        # leave the text.
+        return Head(title, "", blocks)
     m = _CHAPTER.match(title)
     if m is None:
         raise ValueError(f"{elem.get('id')}: an unread chapter head {title!r}")
-    number, own = f"Chapter {m.group(1)}", m.group(2).rstrip(" .")
+    # The title as the volume prints it, under the number: CCEL's div titles garble some
+    # ("Moses,--Nestorius", "temptation.\u201c"). A chapter printed without one keeps the
+    # div's.
+    printed = next((_text(b) for b in lines if b.get("class") == "subh"), None)
+    number, own = f"Chapter {m.group(1)}", (printed or m.group(2)).rstrip(" .")
     # A title the volume leaves in Latin is not given (rule E): the chapter is labelled
     # by its number.
     if elem.get("id") in LATIN_TITLES:
@@ -212,12 +216,17 @@ QUOTES = (
     # does Chapter XXXII's of Pope Sixtus (iii.xxxiii-p3): 55.5% inside quotation marks,
     # but 48% without Vincent's own aside within them ("—evidently the faith which has
     # obtained hitherto,—"), and closed by his comment. Celestine's (36%) and Cyril's (41%)
-    # are under half, as are the Fathers in On the Incarnation VII 24 to 30.
+    # are under half, as are the Fathers in On the Incarnation VII 24 to 30 but 27.
     Quote("iii.vi", "p4", "p4", "Ambrose", "Ambrose, On the Christian Faith, Book III"),
     # On the Incarnation I.5 (86%): Leporius's recantation to the bishops of Gaul (c. 418),
     # which Cassian quotes as a model of amendment, written after his reconciliation.
     Quote("iv.vii.ii.v", "p2", "p2", "Leporius",
           "Leporius's recantation, to the bishops of Gaul"),
+    # On the Incarnation VII 27 (69%): Augustine, on God born of men, and his Letter to
+    # Volusianus, whose quotation runs unclosed to the paragraph's end; Rufinus's sentence
+    # before them (9%) is in the same paragraph, which is never split.
+    Quote("iv.vii.viii.xxvii", "p2", "p2", "Augustine",
+          "Augustine, on God born of men, and his Letter to Volusianus"),
 )
 
 # The quoted runs made chapters by `prepare`, by chapter div id; the chapter each piece

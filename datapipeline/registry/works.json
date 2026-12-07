@@ -29134,7 +29134,7 @@
    "chronology_source": "Quasten, Patrología III (BAC 1981), John Cassian, pp. 615-628",
    "church_acts": [],
    "decision": "include",
-   "decision_basis": "John Cassian was a priest at Marseilles, in communion, when he wrote the Institutes, the Conferences and On the Incarnation (c. 420 to 430), and was venerated as a saint at once in East and West (Quasten); no council or pope condemns him or these works by name. The Gelasian Decree, which lists his works among the apocrypha, does not count (rule A), and the Second Council of Orange (529) condemned propositions on grace, naming no writer or work; Leporius's recantation, which it quotes at length, is credited to him, written after his reconciliation (docs/research/R1-rule-a-dating.md, 5.6a addendum (Vincent of Lérins and John Cassian, NPNF2-11))."
+   "decision_basis": "John Cassian was a priest at Marseilles, in communion, when he wrote the Institutes, the Conferences and On the Incarnation (c. 420 to 430), and was venerated as a saint at once in East and West (Quasten); no council or pope condemns him or these works by name. The Gelasian Decree, which lists his works among the apocrypha, does not count (rule A), and the Second Council of Orange (529) condemned propositions on grace, naming no writer or work; Leporius's recantation, which it quotes at length, is credited to him, written after his reconciliation, and Augustine's words in VII 27 to him, a Doctor (docs/research/R1-rule-a-dating.md, 5.6a addendum (Vincent of Lérins and John Cassian, NPNF2-11))."
   },
   "attribution": {
    "credited_as": null,
@@ -29149,6 +29149,19 @@
     "ordinal": 1,
     "title": "Leporius's recantation, to the bishops of Gaul",
     "author": "Leporius",
+    "certainty": null,
+    "attribution_note": null,
+    "notes": null,
+    "date_display": null,
+    "year": null,
+    "genre": null,
+    "clavis_ref": null
+   },
+   {
+    "work_key": "iv.vii.viii.xxvii",
+    "ordinal": 2,
+    "title": "Augustine, on God born of men, and his Letter to Volusianus",
+    "author": "Augustine",
     "certainty": null,
     "attribution_note": null,
     "notes": null,

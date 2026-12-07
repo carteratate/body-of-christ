@@ -312,7 +312,8 @@ RULE_A = {
                           "condemned propositions on grace, naming no writer or work"
                           + (", so Conference XIII stays" if div == "iv.iv" else "")
                           + ("; Leporius's recantation, which it quotes at length, is "
-                             "credited to him, written after his reconciliation"
+                             "credited to him, written after his reconciliation, and "
+                             "Augustine's words in VII 27 to him, a Doctor"
                              if div == "iv.vii" else "")
                           + f" ({R1_CASSIAN})."}
        for div, date in (("iv.iii", "0420-01-01"), ("iv.iv", "0425-01-01"),

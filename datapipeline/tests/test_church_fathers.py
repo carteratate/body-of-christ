@@ -1708,6 +1708,14 @@ def test_npnf211_quoted_writers_are_credited(cassian):
     authors = {w.title: w.author for d in cassian.values() for w in d.works}
     assert authors["Ambrose, On the Christian Faith, Book III"] == "Ambrose"
     assert authors["Leporius's recantation, to the bishops of Gaul"] == "Leporius"
+    assert authors["Augustine, on God born of men, and his Letter to Volusianus"] == "Augustine"
+
+
+def test_npnf211_labels_take_the_printed_titles(cassian):
+    labels = [p.chapter_label for d in cassian.values() for p in d.passages]
+    assert any(label.endswith("Moses,\u2014Nestorius, Photinus, Apollinaris")
+               for label in labels)                  # not CCEL's "Moses,--Nestorius"
+    assert not any("\u201c" == label[-1:] for label in labels)
 
 
 def test_npnf211_references_are_unique(cassian):
