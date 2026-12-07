@@ -1732,16 +1732,19 @@ def _augustine_treatise_head(filename, elem, parent_map=None) -> _Head:
     return _Head(number, title, lines, cut=cut)
 
 
-# NPNF1-04's opponents quoted at length inside Augustine's own paragraphs: Mani's letter in
-# the Fundamental Epistle, Petilian's letters and the Donatist council of Bagai in Against
-# Petilian I and III (an interrupted quotation, "And where," he says, "is the word…", is
-# one span, the "he says" with it), and Cyprian's
-# address opening the Council of Carthage (On Baptism VI.6). Each quotation is cut out into
+# NPNF1-04's opponents quoted at length inside Augustine's own paragraphs: Mani's letters in
+# the Fundamental Epistle and Concerning the Nature of Good, Petilian's letters and the
+# Donatist council of Bagai in Against Petilian I and III (an interrupted quotation, "And
+# where," he says, "is the word…", is one span, the "he says" with it), and the Council of
+# Carthage's record and Cyprian's address opening it (On Baptism II, III and VI). Each
+# quotation of 150 characters or more is cut out into
 # a paragraph of its own (Carter, 6 Dec 2026), credited to its speaker, by (paragraph, its
 # first words, its last words, speaker, the name a label gives him); a paragraph's
 # quotations are listed in reading order. A "he says" inside a quotation stays with it;
 # a lead-in before it stays Augustine's. The pieces of a paragraph after its first are
 # `<paragraph>b`, `<paragraph>c`, …. Short phrases worked into his sentences, Scripture,
+# Cyprian's letters as On Baptism II-V weave them into Augustine's argument, Augustine's
+# re-quotations of words already credited in an earlier part (Carter, 6 Dec 2026),
 # Augustine quoting his own earlier letter, and his reports of what Petilian says ("He
 # says that I slide…") stay his.
 _MANI = ("Mani", "Mani's letter")
@@ -1760,6 +1763,19 @@ _QUOTATIONS = (
      'the five natures of the pestiferous land."', *_MANI),
     ("iv.viii.xxix-p2", '"Here," he says, "was boundless',
      'the five natures of the pestiferous region."', *_MANI),
+    # Concerning the Nature of Good quotes the Fundamental Epistle and the Thesaurus.
+    ("iv.x.xliv-p2", '"But the Father of the most blessed light',
+     'would enjoy perpetual rest."', *_MANI),
+    ("iv.x.xliv-p2", '"Those souls shall adhere', 'by their own deserts."', *_MANI),
+    ("iv.x.xlvi-p2", '"Then the blessed Father', 'with all the races of darkness"', *_MANI),
+    ("iv.x.xlviii-p2", '"Therefore with wicked inventions', 'so to speak, of a full orb."',
+     *_MANI),
+    # On Baptism II prints the Council's record, its preface with Cyprian's address; III
+    # quotes the address again, and VI opens with it.
+    ("v.iv.iv.ii-p1", '"When, on the calends of September,', 'of judging of our acts therein.\u2019"',
+     "Council of Carthage (256)", "Council of Carthage"),
+    ("v.iv.v.iii-p1", '"Ye have heard,"', 'he had received instruction."',
+     "Cyprian of Carthage", "Cyprian of Carthage"),
     ("v.iv.viii.vi-p1", '"Ye have read,"', 'judging of our actions."',
      "Cyprian of Carthage", "Cyprian of Carthage"),
     ('v.v.iii.x-p1', '"Seeing that the', 'find so much as burial."', *_BAGAI),
@@ -1781,7 +1797,6 @@ _QUOTATIONS = (
     ('v.v.v.li-p1', '"This assertion is', 'in the name of C\u00e6cilianus."', *_PETILIAN),
     ('v.v.v.lii-p1', '"The conscience,', 'receives not faith but guilt."', *_PETILIAN),
     ('v.v.v.lii-p1', '"For everything has', 'his washing profiteth him nothing.\u2019"', *_PETILIAN),
-    ('v.v.v.lii-p1', '"For everything has', 'born again of good seed."', *_PETILIAN),
     ('v.v.v.lii-p1', '"This being so,', 'men gather grapes of thorns?\u2019"', *_PETILIAN),
     ('v.v.v.lii-p1', '"Where is now', 'the root of the Christian."', *_PETILIAN),
     ('v.v.v.liii-p1', '"He who said,', 'confirmed what we had done?\u2019"', *_PETILIAN),
@@ -1809,6 +1824,9 @@ _NPNF104_SPEAKERS = {
                "Petilian the Donatist", "Petilian", False),
     # Only the quotations `_QUOTATIONS` cuts out (Mani's; Petilian's in Book III).
     "iv.viii": (None, None, None, False),
+    "iv.x": (None, None, None, False),
+    "v.iv.iv": (None, None, None, False),
+    "v.iv.v": (None, None, None, False),
     "v.v.iii": (None, None, None, False),
     "v.v.v": (None, None, None, False),
     # The Council of Carthage's sentences (On Baptism, Books VI and VII): "Caecilius of
@@ -1884,6 +1902,7 @@ def _note_spans(p) -> list[tuple[int, int]]:
 def _split_quotations(root, parent_map) -> None:
     """Cut `_QUOTATIONS` out of their paragraphs, in place, and record the pieces in
     `_QUOTED_IDS`."""
+    _QUOTED_IDS.clear()
     blocks = {e.get("id"): e for e in root.iter("p") if e.get("id")}
     by_paragraph: dict[str, list] = {}
     for pid, first, last, speaker, short in _QUOTATIONS:

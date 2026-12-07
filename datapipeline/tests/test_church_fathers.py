@@ -1185,16 +1185,23 @@ def test_npnf104_credits_the_opponents_augustine_answers():
     assert len(mani) == 7
     assert mani[0][0].content.startswith("12. \"These,\" he says,")
     assert mani[0][0].content.endswith("abide in everlasting life.\"")
+    # Concerning the Nature of Good quotes him at length too (four quotations).
+    good = authored(docs["Concerning the Nature of Good, Against the Manichaeans"])
+    assert sum(who == "Mani" for _, who in good) == 4
+    # On Baptism II prints the Council's record, its preface and Cyprian's address.
+    record = next(p for p, who in authored(docs["On Baptism, Against the Donatists"])
+                  if who == "Council of Carthage (256)")
+    assert record.content.startswith("3. \"When, on the calends of September,")
     # Petilian and the bishops of Carthage, each sentence its own part.
     petilian = authored(docs["Answer to the Letters of Petilian, the Donatist"])
-    assert sum(who == "Petilian the Donatist" for _, who in petilian) == 131
+    assert sum(who == "Petilian the Donatist" for _, who in petilian) == 130
     # Book II's first quotation follows "In the very beginning of the letter"; the long
     # quotations in Books I and III are cut out of Augustine's paragraphs, an interrupted
     # one whole, and the Donatist council of Bagai's sentence is its own.
     assert any(p.content.startswith("2. In the very beginning of the letter Petilianus said")
                for p, who in petilian if who == "Petilian the Donatist")
     assert sum(who == "Petilian the Donatist" and p.chapter_label.startswith("Book III")
-               for p, who in petilian) == 20
+               for p, who in petilian) == 19
     assert sum(who == "Donatist Council of Bagai" for _, who in petilian) == 2
     where = next(p for p, who in petilian if who == "Petilian the Donatist"
                  and p.content.startswith("36. \"And where,\" he says,"))

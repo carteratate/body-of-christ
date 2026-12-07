@@ -9156,7 +9156,21 @@
    "basis": "docs/research/R1-rule-a-dating.md, 5.6a addendum (Augustine, NPNF1-04)",
    "editorial_judgments": []
   },
-  "works": [],
+  "works": [
+   {
+    "work_key": "iv.x/mani",
+    "ordinal": 1,
+    "title": "Mani",
+    "author": "Mani",
+    "certainty": null,
+    "attribution_note": null,
+    "notes": null,
+    "date_display": null,
+    "year": null,
+    "genre": null,
+    "clavis_ref": null
+   }
+  ],
   "genre": "treatise",
   "form": null,
   "issuer": null,
@@ -9226,8 +9240,21 @@
     "clavis_ref": null
    },
    {
-    "work_key": "v.iv.v",
+    "work_key": "v.iv/council-of-carthage",
     "ordinal": 3,
+    "title": "Council of Carthage (256)",
+    "author": "Council of Carthage (256)",
+    "certainty": null,
+    "attribution_note": null,
+    "notes": null,
+    "date_display": null,
+    "year": null,
+    "genre": null,
+    "clavis_ref": null
+   },
+   {
+    "work_key": "v.iv.v",
+    "ordinal": 4,
     "title": "Book III",
     "author": "Augustine",
     "certainty": null,
@@ -9239,8 +9266,21 @@
     "clavis_ref": null
    },
    {
+    "work_key": "v.iv/cyprian-of-carthage",
+    "ordinal": 5,
+    "title": "Cyprian of Carthage",
+    "author": "Cyprian of Carthage",
+    "certainty": null,
+    "attribution_note": null,
+    "notes": null,
+    "date_display": null,
+    "year": null,
+    "genre": null,
+    "clavis_ref": null
+   },
+   {
     "work_key": "v.iv.vi",
-    "ordinal": 4,
+    "ordinal": 6,
     "title": "Book IV",
     "author": "Augustine",
     "certainty": null,
@@ -9253,7 +9293,7 @@
    },
    {
     "work_key": "v.iv.vii",
-    "ordinal": 5,
+    "ordinal": 7,
     "title": "Book V",
     "author": "Augustine",
     "certainty": null,
@@ -9266,7 +9306,7 @@
    },
    {
     "work_key": "v.iv.viii",
-    "ordinal": 6,
+    "ordinal": 8,
     "title": "Book VI",
     "author": "Augustine",
     "certainty": null,
@@ -9278,21 +9318,8 @@
     "clavis_ref": null
    },
    {
-    "work_key": "v.iv/cyprian-of-carthage",
-    "ordinal": 7,
-    "title": "Cyprian of Carthage",
-    "author": "Cyprian of Carthage",
-    "certainty": null,
-    "attribution_note": null,
-    "notes": null,
-    "date_display": null,
-    "year": null,
-    "genre": null,
-    "clavis_ref": null
-   },
-   {
     "work_key": "v.iv/caecilius-of-bilta",
-    "ordinal": 8,
+    "ordinal": 9,
     "title": "Caecilius of Bilta",
     "author": "Caecilius of Bilta",
     "certainty": null,
@@ -9305,7 +9332,7 @@
    },
    {
     "work_key": "v.iv/felix-of-migirpa",
-    "ordinal": 9,
+    "ordinal": 10,
     "title": "Felix of Migirpa",
     "author": "Felix of Migirpa",
     "certainty": null,
@@ -9318,7 +9345,7 @@
    },
    {
     "work_key": "v.iv/novatus-of-thamugadis",
-    "ordinal": 10,
+    "ordinal": 11,
     "title": "Novatus of Thamugadis",
     "author": "Novatus of Thamugadis",
     "certainty": null,
@@ -9331,7 +9358,7 @@
    },
    {
     "work_key": "v.iv/nemesianus-of-tubunae",
-    "ordinal": 11,
+    "ordinal": 12,
     "title": "Nemesianus of Tubunae",
     "author": "Nemesianus of Tubunae",
     "certainty": null,
@@ -9344,7 +9371,7 @@
    },
    {
     "work_key": "v.iv/januarius-of-lambaese",
-    "ordinal": 12,
+    "ordinal": 13,
     "title": "Januarius of Lambaese",
     "author": "Januarius of Lambaese",
     "certainty": null,
@@ -9357,7 +9384,7 @@
    },
    {
     "work_key": "v.iv/lucius-of-castra-galbae",
-    "ordinal": 13,
+    "ordinal": 14,
     "title": "Lucius of Castra Galbae",
     "author": "Lucius of Castra Galbae",
     "certainty": null,
@@ -9370,7 +9397,7 @@
    },
    {
     "work_key": "v.iv/crescens-of-cirta",
-    "ordinal": 14,
+    "ordinal": 15,
     "title": "Crescens of Cirta",
     "author": "Crescens of Cirta",
     "certainty": null,
@@ -9383,7 +9410,7 @@
    },
    {
     "work_key": "v.iv/nicomedes-of-segermi",
-    "ordinal": 15,
+    "ordinal": 16,
     "title": "Nicomedes of Segermi",
     "author": "Nicomedes of Segermi",
     "certainty": null,
@@ -9396,7 +9423,7 @@
    },
    {
     "work_key": "v.iv/monnulus-of-girba",
-    "ordinal": 16,
+    "ordinal": 17,
     "title": "Monnulus of Girba",
     "author": "Monnulus of Girba",
     "certainty": null,
@@ -9409,7 +9436,7 @@
    },
    {
     "work_key": "v.iv/secundinus-of-cedias",
-    "ordinal": 17,
+    "ordinal": 18,
     "title": "Secundinus of Cedias",
     "author": "Secundinus of Cedias",
     "certainty": null,
@@ -9422,7 +9449,7 @@
    },
    {
     "work_key": "v.iv/felix-of-bagai",
-    "ordinal": 18,
+    "ordinal": 19,
     "title": "Felix of Bagai",
     "author": "Felix of Bagai",
     "certainty": null,
@@ -9435,7 +9462,7 @@
    },
    {
     "work_key": "v.iv/polianus-of-mileum",
-    "ordinal": 19,
+    "ordinal": 20,
     "title": "Polianus of Mileum",
     "author": "Polianus of Mileum",
     "certainty": null,
@@ -9448,7 +9475,7 @@
    },
    {
     "work_key": "v.iv/theogenes-of-hippo-regius",
-    "ordinal": 20,
+    "ordinal": 21,
     "title": "Theogenes of Hippo Regius",
     "author": "Theogenes of Hippo Regius",
     "certainty": null,
@@ -9461,7 +9488,7 @@
    },
    {
     "work_key": "v.iv/dativus-of-badiae",
-    "ordinal": 21,
+    "ordinal": 22,
     "title": "Dativus of Badiae",
     "author": "Dativus of Badiae",
     "certainty": null,
@@ -9474,7 +9501,7 @@
    },
    {
     "work_key": "v.iv/successus-of-abbir-germaniciana",
-    "ordinal": 22,
+    "ordinal": 23,
     "title": "Successus of Abbir Germaniciana",
     "author": "Successus of Abbir Germaniciana",
     "certainty": null,
@@ -9487,7 +9514,7 @@
    },
    {
     "work_key": "v.iv/fortunatus-of-thuccabori",
-    "ordinal": 23,
+    "ordinal": 24,
     "title": "Fortunatus of Thuccabori",
     "author": "Fortunatus of Thuccabori",
     "certainty": null,
@@ -9500,7 +9527,7 @@
    },
    {
     "work_key": "v.iv/sedatus-of-tuburbo",
-    "ordinal": 24,
+    "ordinal": 25,
     "title": "Sedatus of Tuburbo",
     "author": "Sedatus of Tuburbo",
     "certainty": null,
@@ -9513,7 +9540,7 @@
    },
    {
     "work_key": "v.iv/privatianus-of-sufetula",
-    "ordinal": 25,
+    "ordinal": 26,
     "title": "Privatianus of Sufetula",
     "author": "Privatianus of Sufetula",
     "certainty": null,
@@ -9526,7 +9553,7 @@
    },
    {
     "work_key": "v.iv/privatus-of-sufes",
-    "ordinal": 26,
+    "ordinal": 27,
     "title": "Privatus of Sufes",
     "author": "Privatus of Sufes",
     "certainty": null,
@@ -9539,7 +9566,7 @@
    },
    {
     "work_key": "v.iv/hortensianus-of-lares",
-    "ordinal": 27,
+    "ordinal": 28,
     "title": "Hortensianus of Lares",
     "author": "Hortensianus of Lares",
     "certainty": null,
@@ -9552,7 +9579,7 @@
    },
    {
     "work_key": "v.iv/cassius-of-macomades",
-    "ordinal": 28,
+    "ordinal": 29,
     "title": "Cassius of Macomades",
     "author": "Cassius of Macomades",
     "certainty": null,
@@ -9565,7 +9592,7 @@
    },
    {
     "work_key": "v.iv/januarius-of-vicus-caesaris",
-    "ordinal": 29,
+    "ordinal": 30,
     "title": "Januarius of Vicus Caesaris",
     "author": "Januarius of Vicus Caesaris",
     "certainty": null,
@@ -9578,7 +9605,7 @@
    },
    {
     "work_key": "v.iv/secundinus-of-carpis",
-    "ordinal": 30,
+    "ordinal": 31,
     "title": "Secundinus of Carpis",
     "author": "Secundinus of Carpis",
     "certainty": null,
@@ -9591,7 +9618,7 @@
    },
    {
     "work_key": "v.iv/victoricus-of-thabraca",
-    "ordinal": 31,
+    "ordinal": 32,
     "title": "Victoricus of Thabraca",
     "author": "Victoricus of Thabraca",
     "certainty": null,
@@ -9604,7 +9631,7 @@
    },
    {
     "work_key": "v.iv/felix-of-uthina",
-    "ordinal": 32,
+    "ordinal": 33,
     "title": "Felix of Uthina",
     "author": "Felix of Uthina",
     "certainty": null,
@@ -9617,7 +9644,7 @@
    },
    {
     "work_key": "v.iv/quietus-of-burug",
-    "ordinal": 33,
+    "ordinal": 34,
     "title": "Quietus of Burug",
     "author": "Quietus of Burug",
     "certainty": null,
@@ -9630,7 +9657,7 @@
    },
    {
     "work_key": "v.iv/castus-of-sicca",
-    "ordinal": 34,
+    "ordinal": 35,
     "title": "Castus of Sicca",
     "author": "Castus of Sicca",
     "certainty": null,
@@ -9643,7 +9670,7 @@
    },
    {
     "work_key": "v.iv/eucratius-of-theni",
-    "ordinal": 35,
+    "ordinal": 36,
     "title": "Eucratius of Theni",
     "author": "Eucratius of Theni",
     "certainty": null,
@@ -9656,7 +9683,7 @@
    },
    {
     "work_key": "v.iv/libosus-of-vaga",
-    "ordinal": 36,
+    "ordinal": 37,
     "title": "Libosus of Vaga",
     "author": "Libosus of Vaga",
     "certainty": null,
@@ -9669,7 +9696,7 @@
    },
    {
     "work_key": "v.iv/lucius-of-thebaste",
-    "ordinal": 37,
+    "ordinal": 38,
     "title": "Lucius of Thebaste",
     "author": "Lucius of Thebaste",
     "certainty": null,
@@ -9682,7 +9709,7 @@
    },
    {
     "work_key": "v.iv/eugenius-of-ammedera",
-    "ordinal": 38,
+    "ordinal": 39,
     "title": "Eugenius of Ammedera",
     "author": "Eugenius of Ammedera",
     "certainty": null,
@@ -9695,7 +9722,7 @@
    },
    {
     "work_key": "v.iv/felix-of-ammacura",
-    "ordinal": 39,
+    "ordinal": 40,
     "title": "Felix of Ammacura",
     "author": "Felix of Ammacura",
     "certainty": null,
@@ -9708,7 +9735,7 @@
    },
    {
     "work_key": "v.iv/januarius-of-muzuli",
-    "ordinal": 40,
+    "ordinal": 41,
     "title": "Januarius of Muzuli",
     "author": "Januarius of Muzuli",
     "certainty": null,
@@ -9721,7 +9748,7 @@
    },
    {
     "work_key": "v.iv/adelphius-of-thasbalte",
-    "ordinal": 41,
+    "ordinal": 42,
     "title": "Adelphius of Thasbalte",
     "author": "Adelphius of Thasbalte",
     "certainty": null,
@@ -9734,7 +9761,7 @@
    },
    {
     "work_key": "v.iv/demetrius-of-the-lesser-leptis",
-    "ordinal": 42,
+    "ordinal": 43,
     "title": "Demetrius of the Lesser Leptis",
     "author": "Demetrius of the Lesser Leptis",
     "certainty": null,
@@ -9747,7 +9774,7 @@
    },
    {
     "work_key": "v.iv/vincentius-of-thibari",
-    "ordinal": 43,
+    "ordinal": 44,
     "title": "Vincentius of Thibari",
     "author": "Vincentius of Thibari",
     "certainty": null,
@@ -9760,7 +9787,7 @@
    },
    {
     "work_key": "v.iv.ix",
-    "ordinal": 44,
+    "ordinal": 45,
     "title": "Book VII",
     "author": "Augustine",
     "certainty": null,
@@ -9773,7 +9800,7 @@
    },
    {
     "work_key": "v.iv/marcus-of-mactaris",
-    "ordinal": 45,
+    "ordinal": 46,
     "title": "Marcus of Mactaris",
     "author": "Marcus of Mactaris",
     "certainty": null,
@@ -9786,7 +9813,7 @@
    },
    {
     "work_key": "v.iv/satius-of-sicilibba",
-    "ordinal": 46,
+    "ordinal": 47,
     "title": "Satius of Sicilibba",
     "author": "Satius of Sicilibba",
     "certainty": null,
@@ -9799,7 +9826,7 @@
    },
    {
     "work_key": "v.iv/victor-of-gor",
-    "ordinal": 47,
+    "ordinal": 48,
     "title": "Victor of Gor",
     "author": "Victor of Gor",
     "certainty": null,
@@ -9812,7 +9839,7 @@
    },
    {
     "work_key": "v.iv/aurelius-of-utica",
-    "ordinal": 48,
+    "ordinal": 49,
     "title": "Aurelius of Utica",
     "author": "Aurelius of Utica",
     "certainty": null,
@@ -9825,7 +9852,7 @@
    },
    {
     "work_key": "v.iv/iambus-of-germaniciana",
-    "ordinal": 49,
+    "ordinal": 50,
     "title": "Iambus of Germaniciana",
     "author": "Iambus of Germaniciana",
     "certainty": null,
@@ -9838,7 +9865,7 @@
    },
    {
     "work_key": "v.iv/lucianus-of-rucuma",
-    "ordinal": 50,
+    "ordinal": 51,
     "title": "Lucianus of Rucuma",
     "author": "Lucianus of Rucuma",
     "certainty": null,
@@ -9851,7 +9878,7 @@
    },
    {
     "work_key": "v.iv/pelagianus-of-luperciana",
-    "ordinal": 51,
+    "ordinal": 52,
     "title": "Pelagianus of Luperciana",
     "author": "Pelagianus of Luperciana",
     "certainty": null,
@@ -9864,7 +9891,7 @@
    },
    {
     "work_key": "v.iv/jader-of-midila",
-    "ordinal": 52,
+    "ordinal": 53,
     "title": "Jader of Midila",
     "author": "Jader of Midila",
     "certainty": null,
@@ -9877,7 +9904,7 @@
    },
    {
     "work_key": "v.iv/felix-of-marazana",
-    "ordinal": 53,
+    "ordinal": 54,
     "title": "Felix of Marazana",
     "author": "Felix of Marazana",
     "certainty": null,
@@ -9890,7 +9917,7 @@
    },
    {
     "work_key": "v.iv/paul-of-bobba",
-    "ordinal": 54,
+    "ordinal": 55,
     "title": "Paul of Bobba",
     "author": "Paul of Bobba",
     "certainty": null,
@@ -9903,7 +9930,7 @@
    },
    {
     "work_key": "v.iv/pomponius-of-dionysiana",
-    "ordinal": 55,
+    "ordinal": 56,
     "title": "Pomponius of Dionysiana",
     "author": "Pomponius of Dionysiana",
     "certainty": null,
@@ -9916,7 +9943,7 @@
    },
    {
     "work_key": "v.iv/venantius-of-tinisa",
-    "ordinal": 56,
+    "ordinal": 57,
     "title": "Venantius of Tinisa",
     "author": "Venantius of Tinisa",
     "certainty": null,
@@ -9929,7 +9956,7 @@
    },
    {
     "work_key": "v.iv/aymnius-of-ausuaga",
-    "ordinal": 57,
+    "ordinal": 58,
     "title": "Aymnius of Ausuaga",
     "author": "Aymnius of Ausuaga",
     "certainty": null,
@@ -9942,7 +9969,7 @@
    },
    {
     "work_key": "v.iv/saturninus-of-victoriana",
-    "ordinal": 58,
+    "ordinal": 59,
     "title": "Saturninus of Victoriana",
     "author": "Saturninus of Victoriana",
     "certainty": null,
@@ -9955,7 +9982,7 @@
    },
    {
     "work_key": "v.iv/saturninus-of-tucca",
-    "ordinal": 59,
+    "ordinal": 60,
     "title": "Saturninus of Tucca",
     "author": "Saturninus of Tucca",
     "certainty": null,
@@ -9968,7 +9995,7 @@
    },
    {
     "work_key": "v.iv/marcellus-of-zama",
-    "ordinal": 60,
+    "ordinal": 61,
     "title": "Marcellus of Zama",
     "author": "Marcellus of Zama",
     "certainty": null,
@@ -9981,7 +10008,7 @@
    },
    {
     "work_key": "v.iv/irenaeus-of-ululi",
-    "ordinal": 61,
+    "ordinal": 62,
     "title": "Irenaeus of Ululi",
     "author": "Irenaeus of Ululi",
     "certainty": null,
@@ -9994,7 +10021,7 @@
    },
    {
     "work_key": "v.iv/donatus-of-cibaliana",
-    "ordinal": 62,
+    "ordinal": 63,
     "title": "Donatus of Cibaliana",
     "author": "Donatus of Cibaliana",
     "certainty": null,
@@ -10007,7 +10034,7 @@
    },
    {
     "work_key": "v.iv/zozimus-of-tharassa",
-    "ordinal": 63,
+    "ordinal": 64,
     "title": "Zozimus of Tharassa",
     "author": "Zozimus of Tharassa",
     "certainty": null,
@@ -10020,7 +10047,7 @@
    },
    {
     "work_key": "v.iv/julianus-of-telepte",
-    "ordinal": 64,
+    "ordinal": 65,
     "title": "Julianus of Telepte",
     "author": "Julianus of Telepte",
     "certainty": null,
@@ -10033,7 +10060,7 @@
    },
    {
     "work_key": "v.iv/faustus-of-timida-regia",
-    "ordinal": 65,
+    "ordinal": 66,
     "title": "Faustus of Timida Regia",
     "author": "Faustus of Timida Regia",
     "certainty": null,
@@ -10046,7 +10073,7 @@
    },
    {
     "work_key": "v.iv/geminius-of-furni",
-    "ordinal": 66,
+    "ordinal": 67,
     "title": "Geminius of Furni",
     "author": "Geminius of Furni",
     "certainty": null,
@@ -10059,7 +10086,7 @@
    },
    {
     "work_key": "v.iv/rogatianus-of-nova",
-    "ordinal": 67,
+    "ordinal": 68,
     "title": "Rogatianus of Nova",
     "author": "Rogatianus of Nova",
     "certainty": null,
@@ -10072,7 +10099,7 @@
    },
    {
     "work_key": "v.iv/therapius-of-bulla",
-    "ordinal": 68,
+    "ordinal": 69,
     "title": "Therapius of Bulla",
     "author": "Therapius of Bulla",
     "certainty": null,
@@ -10085,7 +10112,7 @@
    },
    {
     "work_key": "v.iv/lucius-of-membresa",
-    "ordinal": 69,
+    "ordinal": 70,
     "title": "Lucius of Membresa",
     "author": "Lucius of Membresa",
     "certainty": null,
@@ -10098,7 +10125,7 @@
    },
    {
     "work_key": "v.iv/felix-of-buslaceni",
-    "ordinal": 70,
+    "ordinal": 71,
     "title": "Felix of Buslaceni",
     "author": "Felix of Buslaceni",
     "certainty": null,
@@ -10111,7 +10138,7 @@
    },
    {
     "work_key": "v.iv/saturninus-of-abitini",
-    "ordinal": 71,
+    "ordinal": 72,
     "title": "Saturninus of Abitini",
     "author": "Saturninus of Abitini",
     "certainty": null,
@@ -10124,7 +10151,7 @@
    },
    {
     "work_key": "v.iv/quintus-of-aggya",
-    "ordinal": 72,
+    "ordinal": 73,
     "title": "Quintus of Aggya",
     "author": "Quintus of Aggya",
     "certainty": null,
@@ -10137,7 +10164,7 @@
    },
    {
     "work_key": "v.iv/julianus-of-marcelliana",
-    "ordinal": 73,
+    "ordinal": 74,
     "title": "Julianus of Marcelliana",
     "author": "Julianus of Marcelliana",
     "certainty": null,
@@ -10150,7 +10177,7 @@
    },
    {
     "work_key": "v.iv/tenax-of-horrea-celiae",
-    "ordinal": 74,
+    "ordinal": 75,
     "title": "Tenax of Horrea Celiae",
     "author": "Tenax of Horrea Celiae",
     "certainty": null,
@@ -10163,7 +10190,7 @@
    },
    {
     "work_key": "v.iv/victor-of-assuras",
-    "ordinal": 75,
+    "ordinal": 76,
     "title": "Victor of Assuras",
     "author": "Victor of Assuras",
     "certainty": null,
@@ -10176,7 +10203,7 @@
    },
    {
     "work_key": "v.iv/donatulus-of-capse",
-    "ordinal": 76,
+    "ordinal": 77,
     "title": "Donatulus of Capse",
     "author": "Donatulus of Capse",
     "certainty": null,
@@ -10189,7 +10216,7 @@
    },
    {
     "work_key": "v.iv/verulus-of-rusiccade",
-    "ordinal": 77,
+    "ordinal": 78,
     "title": "Verulus of Rusiccade",
     "author": "Verulus of Rusiccade",
     "certainty": null,
@@ -10202,7 +10229,7 @@
    },
    {
     "work_key": "v.iv/pudentianus-of-cuiculi",
-    "ordinal": 78,
+    "ordinal": 79,
     "title": "Pudentianus of Cuiculi",
     "author": "Pudentianus of Cuiculi",
     "certainty": null,
@@ -10215,7 +10242,7 @@
    },
    {
     "work_key": "v.iv/peter-of-hippo-diarrhytus",
-    "ordinal": 79,
+    "ordinal": 80,
     "title": "Peter of Hippo Diarrhytus",
     "author": "Peter of Hippo Diarrhytus",
     "certainty": null,
@@ -10228,7 +10255,7 @@
    },
    {
     "work_key": "v.iv/lucius-of-ausafa",
-    "ordinal": 80,
+    "ordinal": 81,
     "title": "Lucius of Ausafa",
     "author": "Lucius of Ausafa",
     "certainty": null,
@@ -10241,7 +10268,7 @@
    },
    {
     "work_key": "v.iv/felix-of-gurgites",
-    "ordinal": 81,
+    "ordinal": 82,
     "title": "Felix of Gurgites",
     "author": "Felix of Gurgites",
     "certainty": null,
@@ -10254,7 +10281,7 @@
    },
    {
     "work_key": "v.iv/pusillus-of-lamasba",
-    "ordinal": 82,
+    "ordinal": 83,
     "title": "Pusillus of Lamasba",
     "author": "Pusillus of Lamasba",
     "certainty": null,
@@ -10267,7 +10294,7 @@
    },
    {
     "work_key": "v.iv/salvianus-of-gazaufala",
-    "ordinal": 83,
+    "ordinal": 84,
     "title": "Salvianus of Gazaufala",
     "author": "Salvianus of Gazaufala",
     "certainty": null,
@@ -10280,7 +10307,7 @@
    },
    {
     "work_key": "v.iv/honoratus-of-tucca",
-    "ordinal": 84,
+    "ordinal": 85,
     "title": "Honoratus of Tucca",
     "author": "Honoratus of Tucca",
     "certainty": null,
@@ -10293,7 +10320,7 @@
    },
    {
     "work_key": "v.iv/victor-of-octavus",
-    "ordinal": 85,
+    "ordinal": 86,
     "title": "Victor of Octavus",
     "author": "Victor of Octavus",
     "certainty": null,
@@ -10306,7 +10333,7 @@
    },
    {
     "work_key": "v.iv/clarus-of-mascula",
-    "ordinal": 86,
+    "ordinal": 87,
     "title": "Clarus of Mascula",
     "author": "Clarus of Mascula",
     "certainty": null,
@@ -10319,7 +10346,7 @@
    },
    {
     "work_key": "v.iv/secundianus-of-thambei",
-    "ordinal": 87,
+    "ordinal": 88,
     "title": "Secundianus of Thambei",
     "author": "Secundianus of Thambei",
     "certainty": null,
@@ -10332,7 +10359,7 @@
    },
    {
     "work_key": "v.iv/aurelius-of-chullabi",
-    "ordinal": 88,
+    "ordinal": 89,
     "title": "Aurelius of Chullabi",
     "author": "Aurelius of Chullabi",
     "certainty": null,
@@ -10345,7 +10372,7 @@
    },
    {
     "work_key": "v.iv/litteus-of-gemelli",
-    "ordinal": 89,
+    "ordinal": 90,
     "title": "Litteus of Gemelli",
     "author": "Litteus of Gemelli",
     "certainty": null,
@@ -10358,7 +10385,7 @@
    },
    {
     "work_key": "v.iv/natalis-of-oea",
-    "ordinal": 90,
+    "ordinal": 91,
     "title": "Natalis of Oëa",
     "author": "Natalis of Oëa",
     "certainty": null,
@@ -10371,7 +10398,7 @@
    },
    {
     "work_key": "v.iv/junius-of-neapolis",
-    "ordinal": 91,
+    "ordinal": 92,
     "title": "Junius of Neapolis",
     "author": "Junius of Neapolis",
     "certainty": null,

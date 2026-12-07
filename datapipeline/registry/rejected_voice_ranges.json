@@ -66,6 +66,24 @@
   "collection": "church-fathers",
   "document_id": "356dc154-3690-5eba-80b0-61dd00b0e7ea",
   "title": "On Baptism, Against the Donatists",
+  "first_anchor": "v.iv.iv.ii",
+  "last_anchor": "v.iv.iv.ii",
+  "label": "The Council of Carthage (256), on rebaptism; answered by Augustine",
+  "basis": "The Council of Carthage's record of 256, its preface and Cyprian's address on rebaptizing those baptized by heretics, which Augustine quotes in order to answer it; the work answers it in what follows."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "356dc154-3690-5eba-80b0-61dd00b0e7ea",
+  "title": "On Baptism, Against the Donatists",
+  "first_anchor": "v.iv.v.iii/from-p1b",
+  "last_anchor": "v.iv.v.iii/from-p1b",
+  "label": "Cyprian, on rebaptism; answered by Augustine",
+  "basis": "Cyprian's sentence at the Council of Carthage (256), on rebaptizing those baptized by heretics, which Augustine quotes in order to answer it; the work answers it in what follows."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "356dc154-3690-5eba-80b0-61dd00b0e7ea",
+  "title": "On Baptism, Against the Donatists",
   "first_anchor": "v.iv.viii.vi/from-p1b",
   "last_anchor": "v.iv.viii.vi/from-p1b",
   "label": "Cyprian, on rebaptism; answered by Augustine",
@@ -2289,15 +2307,6 @@
   "collection": "church-fathers",
   "document_id": "72e7e866-633c-5889-9aba-f2725e062c93",
   "title": "Answer to the Letters of Petilian, the Donatist",
-  "first_anchor": "v.v.v.lii/from-p1j",
-  "last_anchor": "v.v.v.lii/from-p1j",
-  "label": "Petilian the Donatist; answered by Augustine",
-  "basis": "Petilian's own words, from his letters, which Augustine quotes in order to answer them; the work answers each in what follows."
- },
- {
-  "collection": "church-fathers",
-  "document_id": "72e7e866-633c-5889-9aba-f2725e062c93",
-  "title": "Answer to the Letters of Petilian, the Donatist",
   "first_anchor": "v.v.v.liii/from-p1b",
   "last_anchor": "v.v.v.liii/from-p1b",
   "label": "Petilian the Donatist; answered by Augustine",
@@ -2527,6 +2536,42 @@
   "last_anchor": "xxv.ii.ii/part-p51",
   "label": "The Anomoean exposition of Patricius and Aetius, which the chronicle condemns",
   "basis": "An Anomoean exposition that the Son is made from nothing, which the chronicle quotes after condemning its teaching."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "ee2b95d5-e490-5ac3-82df-d287be5f0bf6",
+  "title": "Concerning the Nature of Good, Against the Manichaeans",
+  "first_anchor": "iv.x.xliv/from-p2b",
+  "last_anchor": "iv.x.xliv/from-p2b",
+  "label": "Mani, the Fundamental Epistle; answered by Augustine",
+  "basis": "Mani's own words, from the Fundamental Epistle, which Augustine quotes in order to refute them; the work answers them in what follows."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "ee2b95d5-e490-5ac3-82df-d287be5f0bf6",
+  "title": "Concerning the Nature of Good, Against the Manichaeans",
+  "first_anchor": "iv.x.xliv/from-p2d",
+  "last_anchor": "iv.x.xliv/from-p2d",
+  "label": "Mani, the Fundamental Epistle; answered by Augustine",
+  "basis": "Mani's own words, from the Fundamental Epistle, which Augustine quotes in order to refute them; the work answers them in what follows."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "ee2b95d5-e490-5ac3-82df-d287be5f0bf6",
+  "title": "Concerning the Nature of Good, Against the Manichaeans",
+  "first_anchor": "iv.x.xlvi/from-p2b",
+  "last_anchor": "iv.x.xlvi/from-p2b",
+  "label": "Mani, the Fundamental Epistle; answered by Augustine",
+  "basis": "Mani's own words, from the Fundamental Epistle, which Augustine quotes in order to refute them; the work answers them in what follows."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "ee2b95d5-e490-5ac3-82df-d287be5f0bf6",
+  "title": "Concerning the Nature of Good, Against the Manichaeans",
+  "first_anchor": "iv.x.xlviii/from-p2b",
+  "last_anchor": "iv.x.xlviii/from-p2b",
+  "label": "Mani, the Fundamental Epistle; answered by Augustine",
+  "basis": "Mani's own words, from the Fundamental Epistle, which Augustine quotes in order to refute them; the work answers them in what follows."
  },
  {
   "collection": "church-fathers",
