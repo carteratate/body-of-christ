@@ -351,6 +351,83 @@
  },
  {
   "collection": "church-fathers",
+  "file": "npnf101.xml",
+  "div": "vii.1.XII",
+  "title": "Omitted",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf101.xml",
+  "div": "vii.1.XXIV",
+  "title": "to Alypius by Paulinus",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf101.xml",
+  "div": "vii.1.XXXII",
+  "title": "From Paulinus to Romanianus and Licentius",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf101.xml",
+  "div": "vii.1.XLV",
+  "title": "to Paulinus and Therasia",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf101.xml",
+  "div": "vii.1.XLIX",
+  "title": "To Honoratus",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf101.xml",
+  "div": "vii.1.LII",
+  "title": "To Severinus",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf101.xml",
+  "div": "LVI",
+  "title": "to Celer",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf101.xml",
+  "div": "vii.1.LXX",
+  "title": "To Naucelio",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf101.xml",
+  "div": "vii.1.LXXX",
+  "title": "To Paulinus",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf101.xml",
+  "div": "vii.1.XCIV",
+  "title": "From Paulinus and Therasia",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf101.xml",
+  "div": "vii.1.CCXXXVII",
+  "title": "To Ceretius",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
   "file": "npnf207.xml",
   "div": "ii.i",
   "title": "Title Page.",

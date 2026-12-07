@@ -323,8 +323,11 @@ LETTER_NUMBER_LINE = re.compile(r"^(?:Epistle|Letter) [IVXLC]+\.")
 # name the sender.
 # Title lines that name a letter's kind or subject, not its sender: "Without inscription,
 # on behalf of Elpidius", "Consolatory, to the clergy of Colonia", "Admonition to the
-# Young", "That the oath ought not to be taken" (Basil's, 5.6a).
-_SUBJECT_LINE = re.compile(r"^(?:Without|Consolatory|Commendatory|Admonition|That)\b")
+# Young", "That the oath ought not to be taken" (Basil's, 5.6a), and the other title of
+# Augustine's Letters LIV and LV ("Styled also Book I. of Replies to Questions of
+# Januarius", "Or Book II. of…"; NPNF1-01, 5.6a).
+_SUBJECT_LINE = re.compile(r"^(?:Without|Consolatory|Commendatory|Admonition|That|Styled also"
+                           r"|Or Book)\b")
 _SENDER_FORM = re.compile(r"^(?:From |The Reply |The Answer |The Letter of )|’s Answer| Replies"
                           r"| Answer| to |,? on ")
 _TITLE_SENDER = re.compile(

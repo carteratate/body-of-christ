@@ -395,6 +395,10 @@ for _div in ("iv", "v"):
 for _div in ('iii.iii', 'iii.iv', 'iv.iii', 'iv.iv', 'iv.v', 'iv.vi', 'v.iii', 'v.iv', 'v.v', 'v.vi'):
     DOCUMENTS[f"church-fathers/npnf113/{_div}"] = {
         "certainty": "genuine", "basis": f"{R1}, 5.6a addendum (Chrysostom, NPNF1-13)"}
+# NPNF1-01: Augustine's letters, undoubted; the Christians' letters to him are credited to
+# their writers in the build (`_NPNF_SENDERS`).
+DOCUMENTS["church-fathers/npnf101/vii.1"] = {
+    "certainty": "genuine", "basis": f"{R1}, 5.6a addendum (Augustine, NPNF1-01)"}
 # NPNF1-14: the homilies on John (Antioch, c. 391) and Hebrews (Constantinople), undoubted.
 for _div in ("iv", "v"):
     DOCUMENTS[f"church-fathers/npnf114/{_div}"] = {

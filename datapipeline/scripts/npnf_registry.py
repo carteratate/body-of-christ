@@ -67,7 +67,12 @@ ITEM = "5.6a"
 # 2026), each volume its own range: NPNF2-04 rm-17001 to rm-17399, NPNF2-13 rm-17401 to
 # rm-17499, NPNF2-06 (Jerome) from rm-17501, continuing into part 2's second block,
 # rm-20001 to rm-21999 (Carter, 5 Dec 2026; rm-18001 to rm-19999 is Augustine's).
-IDS = ((17501, 17999),)
+# Augustine's NPNF1 volumes, Chrysostom's discourses on Lazarus and Matthew's four missing
+# homilies take rm-18001 to rm-19999 (Carter, 5 Dec 2026), 300 for each Augustine volume:
+# NPNF1-01 rm-18001 to rm-18299, NPNF1-04 rm-18301 to rm-18599, NPNF1-05 rm-18601 to
+# rm-18899, NPNF1-06 rm-18901 to rm-19199, NPNF1-07 rm-19201 to rm-19499, NPNF1-08
+# rm-19501 to rm-19799, and the two Chrysostom additions rm-19801 to rm-19999.
+IDS = ((18001, 18299),)
 COLLECTION = "church-fathers"
 NOTE_RULE = "common._p_text_without_notes"
 NOTE_DETAIL = ("Translator and editor footnotes (ThML <note>) printed inline in the passages; "
@@ -101,6 +106,7 @@ R1_CHRYSOSTOM_112 = R1_ADDENDUM.replace("(Basil)", "(Chrysostom, NPNF1-12)")
 R1_CHRYSOSTOM_113 = R1_ADDENDUM.replace("(Basil)", "(Chrysostom, NPNF1-13)")
 R1_CHRYSOSTOM_114 = R1_ADDENDUM.replace("(Basil)", "(Chrysostom, NPNF1-14)")
 R1_ATHANASIUS = R1_ADDENDUM.replace("(Basil)", "(Athanasius, NPNF2-04)")
+R1_AUGUSTINE_101 = R1_ADDENDUM.replace("(Basil)", "(Augustine, NPNF1-01)")
 T_LUCIFERIAN = ("Removed because this letter is a forgery by a follower of Lucifer of "
                 "Cagliari's schism, who was not in communion with the Church when he wrote "
                 "it.")
@@ -114,6 +120,26 @@ NICAEA_II = {"issuer": "Second Council of Nicaea", "date": "0787-10-06",
              "citation": "Mendham, The Seventh General Council (1850), p. 346"}
 # The letters 5.6a takes out, by div: (reason, detail, tombstone, Church act).
 EXCLUDED = {
+    # NPNF1-01: the four pagans' letters Augustine's collection keeps; the Christians'
+    # stay, credited to their writers (Carter, 5 Dec 2026).
+    "npnf101.xml": {
+        "vii.1.XVI": ("rule-a",
+                      "Rule A: a letter of Maximus of Madaura, the pagan grammarian, to "
+                      "Augustine, defending the gods of the city against the martyrs; its "
+                      f"author was not a Christian ({R1_AUGUSTINE_101}).",
+                      T_NOT_CHRISTIAN, None),
+        **{div: ("rule-a",
+                 "Rule A: a letter of Nectarius, a pagan citizen of Calama, pleading for his "
+                 "town after the riot against the church there (Augustine's Letters XCI and "
+                 f"CIV answer him); its author was not a Christian ({R1_AUGUSTINE_101}).",
+                 T_NOT_CHRISTIAN, None) for div in ("vii.1.XC", "vii.1.CIII")},
+        "vii.1.CXXXV": ("rule-a",
+                        "Rule A: a letter of Volusianus, a pagan senator, to Augustine, "
+                        "asking him to answer his doubts of the faith; he was baptized only "
+                        f"when dying, in 437, and was not a Christian when he wrote "
+                        f"({R1_AUGUSTINE_101}).",
+                        T_NOT_CHRISTIAN, None),
+    },
     # NPNF1-09: Chrysostom is a Doctor, and the one other writer, Pope Innocent I, wrote
     # in communion.
     "npnf109.xml": {},
@@ -292,6 +318,13 @@ RULE_A = {
                              "I, in communion when he wrote them" if div == "xviii" else "")
                           + f" ({R1_CHRYSOSTOM})."}
        for div in _NPNF109_WORKS},
+    "church-fathers/npnf101/vii.1": {
+        **_DOCTOR_RULE_A,
+        "decision_basis": "Augustine is a Doctor of the Church: limit 2 passes his works "
+                          "whatever their date. The letters to him his collection keeps are "
+                          "credited to their writers, Christians writing in communion; the four "
+                          "pagans' letters have removal entries (Carter, 5 Dec 2026; "
+                          f"{R1_AUGUSTINE_101})."},
     "church-fathers/npnf110/iii": {
         **_DOCTOR_RULE_A,
         "decision_basis": "John Chrysostom is a Doctor of the Church: limit 2 passes his "

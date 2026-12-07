@@ -2707,12 +2707,22 @@
  {
   "collection": "church-fathers",
   "path": "church-fathers/manifest.json",
-  "sha256": "4a375ea24f47b4ac6f5b651631d81cb9ef7f0f340f8a4d8de88043515bfabada",
-  "bytes": 6470,
+  "sha256": "b0b32e8b601885f7702845880cc9633e297f3ffe692b347028913c637a99247d",
+  "bytes": 6727,
   "url": null,
   "acquired": "unknown-before-2026-11-13",
   "hashed_on": "2026-12-05",
   "role": "adapter-auxiliary"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/npnf101.xml",
+  "sha256": "5a251ba0e3ef934821f3998ba1e3ab52ea40dae02ced15fbd36bb111fd81afc0",
+  "bytes": 4837387,
+  "url": "https://ccel.org/ccel/s/schaff/npnf101.xml",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
  },
  {
   "collection": "church-fathers",
