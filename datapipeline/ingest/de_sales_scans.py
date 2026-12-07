@@ -9,12 +9,13 @@ and the marks that call them (*, †, ‡, § and the OCR's readings of them) ar
 
 *The Catholic Controversy* (vol. III, 3rd ed., 1909) is the Saint's General Introduction,
 then three Parts: I, Mission (13 chapters); II, the Rule of Faith (an introduction and eight
-Articles, each of chapters, or of text under the Article's title alone); III, the Church's
-doctrines (an introduction and three Articles). A section is a chapter, or an introduction,
-or an Article's text before its first chapter. The headings stand as printed: "PART I." and
-its title ("Mission.", in black letter) level 1, "ARTICLE I." and its title level 2,
-"INTRODUCTION." and "CHAPTER I." with its title level 3; each goes into the first section
-under it.
+Articles of chapters); III, Church Doctrines and Institutions (an introduction and two
+Articles, the second with its own introduction; the work ends unfinished in it). A section
+is the General Introduction, a Part's or an Article's introduction, or a chapter. The
+headings stand as printed: "PART I." and its title ("Mission.", in black letter) level 1,
+"ARTICLE I." and its title (one line or two) level 2, "INTRODUCTION." and "CHAPTER I." with
+its title level 2 under a Part and level 3 under an Article; each goes into the first
+section under it. A chapter with no text (II, III, XVI, a blank sheet) has no section.
 """
 from __future__ import annotations
 
@@ -171,7 +172,7 @@ def sections(work: Work, data: dict, paras: list[_Para] | None = None,
     names = {"part": "", "article": ""}
     k = 0
 
-    def open_section(key: str, label: str, para: _Para, short: str = "") -> _Section:
+    def open_section(key: str, label: str, short: str = "") -> _Section:
         section = _Section(key, label, short or label.split(":")[0])
         for p, text, level in held:
             section.add(p, text, level)
@@ -186,8 +187,7 @@ def sections(work: Work, data: dict, paras: list[_Para] | None = None,
         if _TRANSLATORS.match(text):
             dropped.append(para)
         elif _INTRO.match(text):
-            open_section("introduction", "Author's General Introduction", para)
-            out[-1].add(para, text, 1)
+            open_section("introduction", "Author's General Introduction").add(para, text, 1)
         elif m := _PART.match(text):
             part, article = roman(m.group(1)), 0
             names["part"] = _title(nxt)
@@ -205,24 +205,24 @@ def sections(work: Work, data: dict, paras: list[_Para] | None = None,
             # A Part's introduction, or an Article's (Part III, Article II, Purgatory).
             if article:
                 where = f"Part {_numeral(part)}, Article {_numeral(article)}"
-                open_section(f"part-{part}/article-{article}/introduction",
-                             f"{where}: {names['article']}, Introduction", para,
-                             f"{where}, Introduction")
+                section = open_section(f"part-{part}/article-{article}/introduction",
+                                       f"{where}: {names['article']}, Introduction",
+                                       f"{where}, Introduction")
             else:
-                open_section(f"part-{part}/introduction",
-                             f"Part {_numeral(part)}: {names['part']}, Introduction", para,
-                             f"Part {_numeral(part)}, Introduction")
-            out[-1].add(para, text, 3 if article else 2)
+                section = open_section(f"part-{part}/introduction",
+                                       f"Part {_numeral(part)}: {names['part']}, Introduction",
+                                       f"Part {_numeral(part)}, Introduction")
+            section.add(para, text, 3 if article else 2)
         elif m := _CHAPTER.match(text):
             n = roman(m.group(1))
             where = (f"part-{part}/article-{article}" if article else f"part-{part}")
             prefix = (f"Part {_numeral(part)}, Article {_numeral(article)}" if article
                       else f"Part {_numeral(part)}")
-            open_section(f"{where}/chapter-{n}", f"{prefix}, Chapter {_numeral(n)}: {_title(nxt)}",
-                         para)
+            section = open_section(f"{where}/chapter-{n}",
+                                   f"{prefix}, Chapter {_numeral(n)}: {_title(nxt)}")
             # Under a Part, level 2; under an Article, level 3.
-            out[-1].add(para, text, 3 if article else 2)
-            out[-1].add(paras[k + 1], nxt, 3 if article else 2)
+            section.add(para, text, 3 if article else 2)
+            section.add(paras[k + 1], nxt, 3 if article else 2)
             k += 1
         else:
             if held:

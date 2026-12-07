@@ -28,6 +28,7 @@ def _data(*paragraphs, continues=()):
     ("from the eternal confusion. J", "from the eternal confusion."),
     ("the great Vincent of LerinsJ also call", "the great Vincent of Lerins also call"),
     ("in his Institutions (c. 5, § 10), where", "in his Institutions (c. 5, § 10), where"),
+    ("the insolence of Zwingle† and other", "the insolence of Zwingle and other"),
 ])
 def test_note_calls_come_off(ocr, clean):
     assert D.strip_note_calls(ocr) == clean
