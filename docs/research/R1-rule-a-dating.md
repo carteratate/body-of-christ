@@ -696,11 +696,11 @@ Sources: Quasten vol. IV (ed. Di Berardino), read in the Spanish edition, *Patro
 | Ambrose, *On the Christian Faith* III, quoted in Commonitory, Chapter V (one paragraph, 93.6% his words) | include, credited | a Doctor |
 | Leporius, his recantation to the bishops of Gaul (c. 418), quoted in On the Incarnation I.5 (one paragraph, 86% his words) | include, credited | written after his reconciliation in Africa |
 
-Nestorius is quoted in On the Incarnation only inside Cassian's sentences, which stay his; no whole paragraph is mostly his words. The Conferences' abbots are Cassian's speakers and are not marked.
+Pope Sixtus III's words in Commonitory XXXII are 55.5% of their paragraph inside quotation marks, but 48% without Vincent's aside within them, and the paragraph ends with his comment: it stays Vincent's. Celestine's (36%) and Cyril's (41%) paragraphs and the Fathers in On the Incarnation VII 24 to 30 (7% to 47%) are under half. Nestorius is quoted in On the Incarnation only inside Cassian's sentences, which stay his; no whole paragraph is mostly his words. The Conferences' abbots are Cassian's speakers and are not marked.
 
 **Authenticity.** Quasten doubts none of the four works. Castor's letter to Cassian (PL 49, 53-54) is not authentic but is not in the volume; the *Objectiones Vincentianae* are lost and not his.
 
-**Dates.** Quasten: the Institutes before the Conferences, both between 420 and 430 (p. 616); the Conferences' first part after Castor's death in 425 or 426, the second finished in 427, the third 428-429 (p. 619); On the Incarnation 430 (p. 621); the Commonitory 434 (p. 663).
+**Dates.** Quasten: the Institutes before the Conferences, both between 420 and 430 (p. 616), so the Institutes before the Conferences' first part, which followed Castor's death in 425 or 426: between 420 and 426; the Conferences' first part after Castor's death in 425 or 426, the second finished in 427, the third 428-429 (p. 619); On the Incarnation 430 (p. 621); the Commonitory 434 (p. 663).
 
 ## Files
 
