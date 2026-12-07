@@ -64,7 +64,9 @@ ITEM = "5.6a"
 # to rm-15499; NPNF1-14's, stacked on NPNF1-13's, from rm-15501 to rm-15800.
 # 5.6a's second part (Athanasius, Ephrem and Aphrahat, Jerome, Hilary, John Damascene,
 # Gregory of Nyssa, Cassian, Vincent of Lérins) takes rm-17001 to rm-17999 (Carter, 3 Dec
-# 2026), each volume its own range: NPNF2-04 rm-17001 to rm-17399.
+# 2026), each volume its own range: NPNF2-04 rm-17001 to rm-17399, NPNF2-13 rm-17401 to
+# rm-17499, NPNF2-06 (Jerome) from rm-17501, continuing into part 2's second block,
+# rm-20001 to rm-21999 (Carter, 5 Dec 2026; rm-18001 to rm-19999 is Augustine's).
 # Augustine's NPNF1 volumes, Chrysostom's discourses on Lazarus and Matthew's four missing
 # homilies take rm-18001 to rm-19999 (Carter, 5 Dec 2026), 300 for each Augustine volume:
 # NPNF1-01 rm-18001 to rm-18299, NPNF1-04 rm-18301 to rm-18599, NPNF1-05 rm-18601 to
@@ -90,6 +92,8 @@ _LIBANIUS = ("Rule A: a letter of Libanius, the pagan sophist, to Basil; its aut
 RETIRED_IDS = frozenset(f"rm-{n}" for n in range(11522, 11532))
 T_DUPLICATE = ("Removed because this letter is Gregory of Nazianzus's Letter 66, which "
                "TheoCorpus gives in his own Select Letters.")
+T_EPHREM_HYMN = ("Removed because this hymn is Ephrem's Hymn XIII on the Nativity, which "
+                 "TheoCorpus gives among his Hymns on the Nativity.")
 T_EUTYCHES = ("Removed because the Church condemned Eutyches by name, and TheoCorpus leaves "
               "out every work of an author it has condemned by name.")
 CONSTANTINOPLE_II = {"issuer": "Second Council of Constantinople", "date": "0553-06-02",
@@ -191,7 +195,15 @@ EXCLUDED = {
                       f"Council of Constantinople (553), anathema 11 ({R1_LEO_GREGORY}).",
                       T_EUTYCHES, CONSTANTINOPLE_II),
     },
-    "npnf213.xml": {},
+    # NPNF2-13: the Epiphany's Hymn II is the Nativity's Hymn XIII in Johnston's version
+    # (Gwynn: "Nearly identical"); one copy only, the Nativity's (Carter, 5 Dec 2026).
+    "npnf213.xml": {
+        "iii.vi.iii": ("duplicate",
+                       "Ephrem's Hymn II for the Epiphany is his Hymn XIII on the Nativity in "
+                       "another version (Gwynn's note on it); the Nativity's copy, in Morris's "
+                       "translation, stays, and this one is retired (Carter, 5 Dec 2026).",
+                       T_EPHREM_HYMN, None),
+    },
     # NPNF2-04: the two letters to Lucifer of Cagliari, which Saltet showed to be a
     # Luciferian's forgeries (Carter, 4 Dec 2026).
     "npnf204.xml": {
@@ -244,6 +256,8 @@ _DOCTOR_RULE_A = {"applies": True, "communion_start": None, "communion_end": Non
 _DOCTOR_212 = ("{} is a Doctor of the Church: limit 2 passes his works whatever their date "
                f"({R1_LEO_GREGORY})")
 R1_DIONYSIUS = R1_ADDENDUM.replace("(Basil)", "(Pseudo-Dionysius)")
+R1_EPHREM = R1_ADDENDUM.replace("(Basil)", "(Ephrem and Aphrahat, NPNF2-13)")
+R1_JEROME = R1_ADDENDUM.replace("(Basil)", "(Jerome, NPNF2-06)")
 # An unknown author, presumed in communion (Decision log "Unknown authors"), whose corpus
 # is a received work (rule D, as 5.6a's spec records).
 _DIONYSIUS_RULE_A = {"applies": False, "communion_start": None, "communion_end": None,
@@ -348,6 +362,46 @@ RULE_A = {
     **{key: {**_DOCTOR_RULE_A, "decision_basis": _DOCTOR_212.format("Gregory the Great") + "."}
        for key in ("church-fathers/npnf212/iii.iv", "church-fathers/npnf212/iii.v",
                    "church-fathers/npnf213/ii")},
+    # NPNF2-13 (5.6a part 2): Ephrem a Doctor (Benedict XV, Principi Apostolorum Petro,
+    # 1920); Aphrahat wrote in 337 and 344, in the Persian Church before it separated
+    # (424, 486), and no council or pope names him.
+    **{f"church-fathers/npnf213/{div}": {
+        **_DOCTOR_RULE_A,
+        "decision_basis": "Ephrem the Syrian is a Doctor of the Church (Benedict XV, Principi "
+                          "Apostolorum Petro, 1920): limit 2 passes his works whatever their "
+                          f"date ({R1_EPHREM})."}
+       for div in ("iii.iv", "iii.v", "iii.vi", "iii.vii", "iii.viii")},
+    "church-fathers/npnf213/iii.ix": {
+        "applies": True, "communion_start": None, "communion_end": None,
+        "work_date": "0337-01-01", "chronology_source": "GEDSH, Aphrahat (Brock)",
+        "church_acts": [], "decision": "include",
+        "decision_basis": "Aphrahat wrote the Demonstrations in 337 and 344, in the Persian "
+                          "Church, then in communion (it separated in 424 and 486); no "
+                          "council or pope names him, so he is presumed in "
+                          f"communion. The inquirer's letter is by an unknown writer, "
+                          f"presumed in communion ({R1_EPHREM})."},
+    # NPNF2-06 (5.6a part 2): Jerome a Doctor (Boniface VIII, 1298). The letters to him and
+    # others the volume translates are by writers in communion when they wrote: Rufinus's
+    # preface (398; Anastasius's remark of 401 informal, Carter 5 Dec 2026), Theophilus's
+    # letters (400 to 405, Letter CXIII included, Carter 5 Dec 2026), Epiphanius, Pammachius
+    # and Oceanus, Popes Damasus, Anastasius and Innocent, Augustine.
+    **{f"church-fathers/npnf206/{div}": {
+        **_DOCTOR_RULE_A,
+        "decision_basis": "Jerome is a Doctor of the Church: limit 2 passes his works whatever "
+                          "their date"
+                          + (". The letters by others are by writers in communion when they "
+                             "wrote: Rufinus's preface of 398 (Pope Anastasius's remark of 401 "
+                             "informal, Carter, 5 Dec 2026), Theophilus of Alexandria's letters, "
+                             "Epiphanius, Pammachius and Oceanus, Popes Damasus, Anastasius and "
+                             "Innocent, and Augustine" if div == "v" else "")
+                          + ". Whole paragraphs predominantly in the words of the opponents he "
+                            "quotes to refute (Jovinian, Helvidius, Origen) carry the rejected "
+                            "voice; Pelagius and Vigilantius are quoted only inside his own "
+                            "sentences, which stay his; Theophrastus's "
+                            "and Seneca's words quoted in support are cut (Carter, 5 Dec 2026) "
+                          f"({R1_JEROME})."}
+       for div in ("v", "vi.i", "vi.ii", "vi.iii", "vi.iv", "vi.v", "vi.vi", "vi.vii",
+                   "vi.viii", "vi.ix", "vii")},
     **{f"church-fathers/dionysius-works/{div}": _DIONYSIUS_RULE_A for div in ("i.ii", "i.iii", "i.iv", "iii.ii", "iii.iii")},
     "church-fathers/npnf207/ii": {
         "applies": True, "communion_start": None, "communion_end": None,
@@ -673,6 +727,10 @@ def plan(reg: registry.WorkRegistry, today: str):
             # Second Council of Constantinople, anathema 11, the act 3.1 cites for him.
             e["reason"] = "rule-a"
             e["church_act"] = CONSTANTINOPLE_II
+        if e["detail"] == er.DETAIL["rule-a-pagan"]:
+            # Theophrastus's and Seneca's words quoted in Against Jovinianus (NPNF2-06): not
+            # Christians, so rule A leaves them out; no Church act is needed.
+            e["reason"] = "rule-a"
         if e["detail"] == er.DETAIL["not-english"]:
             # By hash only, as 3.3's rule-E entries are: no excerpt of the text cut.
             e["reason"] = "translation-in-preparation"
@@ -758,6 +816,15 @@ TRANSLATORS = {"npnf110.xml#iii": "George Prevost; revised by M. B. Riddle",
                "npnf113.xml#v.vi": "James Tweed; edited by Philip Schaff",
                "npnf114.xml#iv": "G. T. Stupart; edited by Philip Schaff",
                "npnf114.xml#v": "T. Keble; revised by Frederic Gardiner",
+               "npnf213.xml#iii.iv": "J. T. Sarsfield Stopford; revised by John Gwynn",
+               "npnf213.xml#iii.v": "J. B. Morris (Hymns I to XIII, from his 1847 version) "
+                                    "and A. Edward Johnston (XIV to XIX); revised by John "
+                                    "Gwynn",
+               "npnf213.xml#iii.vi": "A. Edward Johnston; revised by John Gwynn",
+               "npnf213.xml#iii.vii": "J. B. Morris (from his 1847 version); revised by John "
+                                      "Gwynn",
+               "npnf213.xml#iii.viii": "A. Edward Johnston; revised by John Gwynn",
+               "npnf213.xml#iii.ix": "A. Edward Johnston; revised by John Gwynn",
                # NPNF2-04: Robertson's own, and the Oxford translations he revised.
                **{f"npnf204.xml#{k}": "Archibald Robertson"
                   for k in ("vi.ii", "x.ii", "xi.ii", "xxiii.ii", "xxiv.ii", "xxv.ii.ii",

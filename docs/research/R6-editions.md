@@ -119,7 +119,7 @@ All are CCEL ThML, `DC.Rights` Public Domain, route clean ThML, `pd-us-pre-1931`
 | dionysius/works | *The Works of Dionysius the Areopagite*, part I London and Oxford: James Parker, 1897; part II (both *Hierarchies*) 1899. Transcribed by Roger Pearse, 2004; header "Rights: public domain" | John Parker | 731,266 |
 | anf09 (1 Clement only) | *Ante-Nicene Fathers*, vol. IX (original supplement to the American edition), ed. Allan Menzies, Edinburgh: T&T Clark, 1896. Read for *The First Epistle of Clement* (div `xii.iv`) alone, which replaces ANF I's text (Decision log, 4 Dec 2026) | A. Roberts and J. Donaldson, "completed and revised from a manuscript discovered after the publication of that volume" by John Keith (the section's title page) | 4,647,627 |
 
-- The volume identifiers in 5.6a's spec, marked "from memory", are all correct. npnf213 also holds Ephraim Syrus and Aphrahat, which 5.6a does not plan; its adapter takes Gregory's letters only.
+- The volume identifiers in 5.6a's spec, marked "from memory", are all correct. npnf213 also holds Ephraim Syrus and Aphrahat, which 5.6a's first part did not plan; its adapter then took Gregory's letters only. 5.6a's part 2 builds them (Carter, 3 Dec 2026; see the 5.6a spec, "As built, Ephrem and Aphrahat, NPNF2-13").
 - The rows are one per author per volume, because the built document titles are not known until 5.6a's adapter exists. The ingesting PR splits them into per-work rows.
 - Vol. 12's section title page for Gregory was not re-read; Barmby is named as translator on vol. 13's.
 
