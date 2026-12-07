@@ -100,6 +100,12 @@ class _Para:
     text: str
     page: str
     source: str = ""     # the id of the checked passage it comes from
+    # The passages a paragraph runs on into (`continues`), and their pages.
+    also: list[str] = field(default_factory=list)
+    more_pages: list[str] = field(default_factory=list)
+
+    def from_passage(self, passage_id: str) -> bool:
+        return passage_id == self.source or passage_id in self.also
 
 
 @dataclass
@@ -116,8 +122,9 @@ class _Section:
         self.sources.append(para)
         if level:
             self.heads[text] = level
-        if para.page not in self.pages:
-            self.pages.append(para.page)
+        for page in [para.page, *para.more_pages]:
+            if page not in self.pages:
+                self.pages.append(page)
 
 
 # Words printed with a hyphen that the page broke at it ("guess-" / "work", p. 160).
@@ -144,6 +151,8 @@ def read_paragraphs(data: dict) -> list[_Para]:
                 continue
             if k == 0 and p.get("continues") and out:
                 out[-1].text = _join(out[-1].text, q)
+                out[-1].also.append(p.get("id", ""))
+                out[-1].more_pages += [pg for pg in p["pages"] if pg != out[-1].page]
                 continue
             out.append(_Para(q, p["pages"][0], p.get("id", "")))
     return out
@@ -213,10 +222,9 @@ def sections(work: Work, data: dict, paras: list[_Para] | None = None,
             k += 1
         else:
             if held:
-                # An Article's own text before its first chapter.
-                open_section(f"part-{part}/article-{article}",
-                             f"Part {m_roman(part)}, Article {m_roman(article)}: "
-                             f"{names['article']}", para)
+                # Every Article opens on an introduction or a chapter.
+                raise ValueError(f"{work.title}: text under a heading with no section: "
+                                 f"{para.text[:60]!r}")
             if not out:
                 raise ValueError(f"{work.title}: text before the General Introduction")
             out[-1].add(para, strip_note_calls(para.text))
@@ -232,7 +240,10 @@ def sections(work: Work, data: dict, paras: list[_Para] | None = None,
 # The OCR's readings of the note calls beyond `strip_marks`' marks: a lone "t", "f" or "J"
 # for a dagger after a word ("Augustine t reckon", "Carthage J (at which"), and a run of
 # three apostrophes for an asterisk ("the Scripture: ''' whence").
-_LETTER_CALL = re.compile(r"(?<=[\w.,;:!?\"'’”)])\s[tfJ](?=\s)")
+# Also one set close after a word's punctuation ("Christ.X My", "yourselves.J") or before a
+# closing bracket ("Council f), the book").
+_LETTER_CALL = re.compile(r"(?<=[\w.,;:!?\"'’”)])\s[tfJ](?=\s)|(?<=[.,;:!?])[XJtf](?=\s|$)"
+                          r"|\s[tfJ](?=\))")
 _QUOTE_CALL = re.compile(r"\s?'{3}")
 
 
@@ -294,7 +305,10 @@ def build_document(work: Work, data: dict | None = None) -> Document:
                 f"{chapter_key}{PIECE_MARK}p{first + 1}"
                 + (f"-{seen[first]}" if seen[first] > 1 else ""))
             content = "\n\n".join(clean_text(q) for q in body.split("\n\n"))
-            marks = [mark(a, b, level=heads[content[a:b]])
+            # The General Introduction's heading repeats its label (H8).
+            marks = [mark(a, b, level=heads[content[a:b]],
+                          chapter_title=section.key == "introduction"
+                          and heads[content[a:b]] == 1)
                      for a, b in paragraphs(content) if content[a:b] in heads]
             passage = Passage(
                 content=content,
@@ -322,11 +336,11 @@ def reader_view(data: dict, passage_id: str) -> list[tuple[str, str]]:
     dropped: list[_Para] = []
     for section in sections(work, data, paras, dropped):
         for para, text in zip(section.sources, section.paragraphs):
-            if para.source == passage_id:
+            if para.from_passage(passage_id):
                 role = "heading" if text in section.heads else "text"
                 out.append((order[id(para)], clean_text(text), role))
     out += [(order[id(p)], clean_text(p.text), "dropped") for p in dropped
-            if p.source == passage_id]
+            if p.from_passage(passage_id)]
     return [(text, role) for _, text, role in sorted(out, key=lambda e: e[0])]
 
 
