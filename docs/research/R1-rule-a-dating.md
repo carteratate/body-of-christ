@@ -507,6 +507,16 @@ Robertson's own judgments, from introductions the build does not read, are copie
 
 **Rule A.** Bernard (Doctor, 1830) passes by limit 2. The one letter Eales prints by another writer, Letter XXXIV, is Hildebert of Lavardin's to Bernard: bishop of Le Mans from 1096 and archbishop of Tours from 1125 until his death in 1133, who defended the Church's rights against Louis VI ([Catholic Encyclopedia, "Hildebert of Lavardin"](https://www.newadvent.org/cathen/07350b.htm)). His hesitation to acknowledge Innocent II, which Letter XXXVI answers, was not a schism: no Church act names him. It stays, credited to him as its work's author.
 
+## Addendum (5.6a part 2, 7 Dec 2026): Gregory of Nyssa (NPNF2-05)
+
+Sources: Quasten vol. III, read in the Spanish edition, *Patrología* II (BAC 1978; archive.org `QUASTENPatrologaII`), Gregory of Nyssa, pp. 282-331; the 1893 printing's Contents of Volume V (archive.org `niceneandpostnic05unknuoft`), which names each work's translator; Silvas, *Gregory of Nyssa: The Letters* (Brill, 2007), for the Pasquali numbers.
+
+**Rule A.** Gregory was in communion when he wrote every work here: bishop of Nyssa from 372, deposed by an Arian synod in 376 and restored in 378, at the Council of Constantinople in 381, named by Theodosius's edict of 30 July 381 a standard of orthodoxy, and cited as an authority by Constantinople II and Pope Agatho. No council or pope condemned him or these works; Quasten (pp. 323-324) treats his apokatastasis as an error of speculation, not a condemned teaching. The other writers: Peter of Sebaste (his reply before Against Eunomius) and Basil (quoted), in communion; Eunomius, condemned by name at Constantinople II (553, anathema 11; Constantinople I's canon 1 names the Eunomians), whose whole paragraphs Gregory quotes to refute carry the rejected voice.
+
+**Authenticity.** Quasten doubts none: On the Holy Trinity, to Eustathius, is Gregory's (Mercati; p. 289), Basil's Letter 189 being its shorter version; On the Faith is genuine but lacks its opening and close; On Pilgrimages and On Infants' Early Deaths, once doubted, are accepted; no letter here is rejected (the letter to Flavian, once Nazianzen's, is now agreed to be Nyssa's).
+
+**Dates.** Quasten: Against Eunomius I c. 380, Books III to XII 381-383, Book II (the Refutation of Eunomius's Confession) 383 (p. 286); the Answer to Eunomius' Second Book c. 380-381 (p. 286); Not Three Gods probably 390, often dated 375 (p. 288); On Virginity 370-371 (p. 300); On the Making of Man 379 (pp. 293, 308); On the Soul and the Resurrection 379-380 (p. 290); the Great Catechism c. 385 (p. 291); Meletius 381 (p. 310); On the Baptism of Christ probably 383 (p. 308); On Pilgrimages c. 383 (p. 314). The volume's own table for the rest: On the Holy Spirit 377, To Eustathius 380, To Simplicius 375, On Infants 395.
+
 ## Addendum (5.6a, 4 Dec 2026): Chrysostom (NPNF1-13)
 
 **Rule A.** Chrysostom's commentary and homilies alone; limit 2 passes them.
