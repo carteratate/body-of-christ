@@ -52,9 +52,15 @@ _REFERENCE = re.compile(rf"^\[?{_LEAD}{_BOOK}\s{_CHAPTER_VERSES}{_TAG}"
 # chapter and verse parted by a stop ("Ps. 119. 36.", "Prov. 26. 4-5.") and a comma after
 # the book ("Matthew, 7:7,"). Read only for the works that ask for them (`vulgate=True`),
 # so no other collection's footnotes change.
+# Gibbons's Faith of Our Fathers (1917) numbers a book with a dotted Roman numeral
+# ("II. Cor. iv. 17.", "III. Kings xiv. 19.", "IV. Kings v.") and uses the Douay names
+# ("II. Paralip. vii. 15.", "Josue xvii. 1.", "Tobias xii. 12.", "Zach. i. 12.",
+# "Malach. ii. 7.", "Revel. v. 8.").
 _VULGATE_BOOKS = ("Joan|Psal|Luc|Eccli|Matth|Mach|Zacc|Thren|Thr|Ezech|Jac|Sap|Colos|"
-                  "Jerem|Osee|Ga|Cantic|Ezec|Isai")
-_V_BOOK = rf"(?:(?:[1-4]|I{{1,3}})\s?)?(?:St\.?\s|S\.\s)?(?:{_VULGATE_BOOKS}|{_BOOKS})\.?"
+                  "Jerem|Osee|Ga|Cantic|Ezec|Isai|Paralip|Josue|Tobias|Zach|Malachy|Malach|"
+                  "Revel")
+_V_BOOK = (rf"(?:(?:[1-4]|(?:IV|I{{1,3}})\.?)\s?)?(?:St\.?\s|S\.\s)?"
+           rf"(?:{_VULGATE_BOOKS}|{_BOOKS})\.?")
 # "l. 1, c. 10" is a book and chapter of another work ("Rev. l. 1, c. 10": St Bridget's
 # Revelations, liber 1, caput 10), not chapter fifty ("Psal. l. 19" is).
 _V_CHAPTER_VERSES = (rf"(?:(?!l\.\s?\d+[.,]\s?c\.){_ROMAN}[.,](?:\s?{_VERSES}{_MORE_VERSES})?"
@@ -63,8 +69,9 @@ _V_CHAPTER_VERSES = (rf"(?:(?!l\.\s?\d+[.,]\s?c\.){_ROMAN}[.,](?:\s?{_VERSES}{_M
 _V_ONE = rf"(?:{_V_BOOK}\s{_V_CHAPTER_VERSES}|{_V_CHAPTER_VERSES}|ver\.\s{_VERSES}){_TAG}"
 # Webb's Devotions (1903) also open a note with "Cp." ("Cp. 1 Cor. ix. 7.").
 _V_LEAD = r"(?:(?:Cf|Comp|Compare|Cp|See|Vid)\.?\s)?"
+# A further reference may follow ", and" (Gibbons's "I. Cor. x. 16, and xi. 23-29.").
 _VULGATE_REFERENCE = re.compile(rf"^\[?{_V_LEAD}{_V_BOOK},?\s{_V_CHAPTER_VERSES}{_TAG}"
-                                rf"(?:\s?(?:;|,|:|and)\s?{_V_LEAD}{_V_ONE})*")
+                                rf"(?:\s?(?:;|,\s?and|,|:|and)\s?{_V_LEAD}{_V_ONE})*")
 
 
 def scripture_reference(note: str, vulgate: bool = False) -> str | None:
