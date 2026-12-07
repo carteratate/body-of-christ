@@ -276,7 +276,9 @@
    "ea6b2ed9-78b2-5f74-aba2-109d3239ba5e",
    "b7080260-e46c-57c0-82eb-9d9bfd336f41",
    "5b02a966-16c7-5e68-8d32-49331f26ee2c",
-   "762b9768-b760-5ce2-bf12-434f6782c9e2"
+   "762b9768-b760-5ce2-bf12-434f6782c9e2",
+   "6483c5af-fcb8-57d4-93e2-af7341f93b7d",
+   "5e479e03-e8e7-50fd-8a1a-b9ac1ed59ca0"
   ],
   "authors": {
    "councils": [
@@ -518,6 +520,36 @@
      "reason": "a line of Homer Ambrose quotes in Greek (Concerning Repentance II.5), not a heading"
     }
    ],
+   "5e479e03-e8e7-50fd-8a1a-b9ac1ed59ca0": [
+    {
+     "text": "But, sir, if there be no such triangle----",
+     "reason": "a line of the dialogue Book V, Chapter VII imagines, broken off"
+    },
+    {
+     "text": "But you were saying drop----",
+     "reason": "a line of the same dialogue, broken off"
+    },
+    {
+     "text": "There is no question of what is in your head, but of triangles themselves--",
+     "reason": "a line of the same dialogue"
+    },
+    {
+     "text": "96. If the idea of time is not merely experimental, how explain the priority and necessity of time?",
+     "reason": "a numbered paragraph of Book VII, Chapter XII, a question"
+    },
+    {
+     "text": "… e, d, c, b, | a, b, c, d, e, …",
+     "reason": "the series Book VIII, Chapter V prints in both directions"
+    },
+    {
+     "text": "II. Why should any one of them be supposed?",
+     "reason": "the second question of a numbered list in Book X, Chapter II"
+    },
+    {
+     "text": "80. Let us imagine any series of realities. A, B, C, D, E, … M, N, P, Q, R …",
+     "reason": "a numbered paragraph of Book X, Chapter VII, ending in a series"
+    }
+   ],
    "619bfcf9-8ae3-590c-94dd-bdb9be431c11": [
     {
      "text": "Gregory to Fantinus, &c",
@@ -574,6 +606,20 @@
     {
      "text": "8. Come back, O Lord! how long: and be entreated for Thy servants.",
      "reason": "a numbered verse of the Psalm the Angels sing (§ 7), not a heading"
+    }
+   ],
+   "6483c5af-fcb8-57d4-93e2-af7341f93b7d": [
+    {
+     "text": "54. Would it emanate from the senses?",
+     "reason": "a numbered paragraph of Book I, Chapter V, a question"
+    },
+    {
+     "text": "238. From the combination of consciousness with intellectual instinct arise all the other criteria.(23)",
+     "reason": "a numbered paragraph of Book I, Chapter XXIII, with its caller to his note"
+    },
+    {
+     "text": "37. If extension is something as we have proved; what is it?",
+     "reason": "a numbered paragraph of Book III, Chapter VI, a question"
     }
    ],
    "73acfdb3-989b-5a1d-bf3a-4e0201c63e98": [

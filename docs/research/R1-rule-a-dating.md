@@ -633,6 +633,12 @@ Webb translated from Gerberon's edition as Migne reprints it (PL 158; his introd
 
 **Rule A.** Hopkins (1844–1889) was received into the Church by Newman on 21 October 1866, while an undergraduate at Balliol, and entered the Society of Jesus in 1868. On the chronology of Bridges's notes, four poems were written before then, or cannot be shown to be written after it: the Early Poems, No. 1 (For a Picture of St. Dorothea), No. 2 (Heaven-Haven) and No. 3 (The Habit of Perfection, its first autograph dated 18 and 19 January 1866), and No. 52 (Summa, "a contemporary autograph … written when he was still an undergraduate"), "all dating about 1866". Hopkins himself burned what he had written before he became a Jesuit, Bridges reports. Only No. 3's first draft is dated before the reception; No. 1 is "(in 1866?)", No. 2 undated, and an undergraduate's year ran to the summer of 1867. The build leaves the four out under rule A, as Carter decided on 6 Dec 2026 (NEEDS-CARTER); the poems of 1876 to 1889 (Nos. 4 to 51, the Deutschland begun in the winter of 1875) and the unfinished poems and fragments (53 to 72) are from his life as a Catholic and a Jesuit. Of the fragments, Bridges dates 54, 58, 59, 64, 65 and 69 from 1876 to 1889; the undated ones (53, 55 to 57, 60 to 63, 66, 68 and 70 to 72) he places among the drafts of those years, some on the same sheets as dated poems (No. 71 with a draft of No. 45, No. 56 with 44 to 47), and none is among the undergraduate poems he lists. The papers left at his death (H) alone would not date them: Nos. 1 and 2 are among them too. No Church act concerns them.
 
+## Addendum (5.6b, 7 Dec 2026): Balmes's Fundamental Philosophy (1846; Brownson's translation, 1856)
+
+**Rule H.** The work is Jaime Balmes's own, written in Spanish (*Filosofía fundamental*, Barcelona, 1846); the English is Henry F. Brownson's translation from the Spanish (New York, D. & J. Sadlier, 1856, two volumes), published with an introduction by his father, Orestes A. Brownson, which the build leaves out as an editor's matter.
+
+**Rule A.** Balmes (1810–1848), a Spanish priest, was a Catholic all his life, and no Church act concerns the work. Nothing applies.
+
 ## Files
 
 - `datapipeline/registry/rule_a_R1.json`: 216 entries, as described above, and 16 more for Cyprian's correspondents since 3.1 (232).

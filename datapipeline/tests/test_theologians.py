@@ -65,6 +65,8 @@ def test_the_documents_under_the_collection_key():
                             "Catena Aurea: Gospel of Mark",
                             "Catena Aurea: Gospel of Matthew",
                             "Europe and the Faith",
+                            "Fundamental Philosophy, Volume I",
+                            "Fundamental Philosophy, Volume II",
                             "Introduction to the Devout Life",
                             "Lectures on the History of the Turks in Their Relation to Europe",
                             "Letters of Catherine Benincasa",
@@ -2206,6 +2208,86 @@ def test_balmes_withholds_exactly_his_untranslated_paragraphs():
                  "says he in his letter 192"):
         assert kept in text, kept
     for gone in ("Quare octo argumentis", "in Monologuium", "Incipit prooemium"):
+        assert gone not in text, gone
+
+
+def _fp(volume: str):
+    return _built()[f"Fundamental Philosophy, Volume {volume}"]
+
+
+def test_fundamental_philosophy_is_a_document_a_volume():
+    one, two = _fp("I"), _fp("II")
+    for doc in (one, two):
+        assert (doc.author, doc.year, doc.translation) == ("Jaime Balmes", 1846, T.BROWNSON_1856)
+    labels = _labels(one)
+    assert labels[:2] == ["Book I. On Certainty · Chapter I. Importance and Utility of the "
+                          "Question of Certainty",
+                          "Book I. On Certainty · Chapter II. True State of the Question"]
+    # The title misprinted "I THINK: ITS--ANALYSIS." is labelled as the contents print it.
+    assert ("Book I. On Certainty · Chapter XIX. Value of the Principle, I Think:--Its "
+            "Analysis") in labels
+    assert labels[85:88] == [
+        "Book III. Extension and Space · Chapter XXXIV. Conclusion and Summing Up",
+        "Notes to Book I · On Chapter I", "Notes to Book I · On Chapter II"]
+    assert "Notes to Book I · On Chapters XXX and XXXI" in labels
+    assert labels[-4:] == ["Note to Book II · On Chapter II", "Notes to Book III · On Chapter X",
+                           "Notes to Book III · On Chapter XVII",
+                           "Notes to Book III · On Chapter XIX"] and len(labels) == 118
+    labels = _labels(two)
+    assert labels[0] == "Book IV. On Ideas · Chapter I. Cursory View of Sensism"
+    assert labels[-5:] == ["Book X. Necessity and Causality · Chapter XXI. A Glance at the Work",
+                           "Notes to Book VII · On Chapter I", "Notes to Book VII · On Chapter IV",
+                           "Note to Book VIII · Note", "Note to Book IX · Note"]
+    assert len(labels) == 135
+    # The Book's number and subject lead its first chapter with the chapter's own heading.
+    marked = {(p.content[m["at"]:m["end"]], m.get("level")) for d in (one, two)
+              for p in d.passages for m in p.metadata.get("headings") or []}
+    for head in ("BOOK FIRST.", "ON CERTAINTY.", "CHAPTER I.", "BOOK TENTH.",
+                 "NOTES TO BOOK FIRST.", "ON CHAPTER I.", "NOTE TO BOOK EIGHTH."):
+        assert (head, 1) in marked, head
+    assert ("FIRST PROPOSITION.", 2) in marked
+    text = _text(one) + _text(two)
+    for gone in ("CONTENTS OF VOL", "O. A. BROWNSON", "Sadlier", "END OF VOL", "THE END.",
+                 "Transcriber", "FUNDAMENTAL PHILOSOPHY.", "Clarke Answered:",
+                 "Reply of Leibnitz", "Grundlage der gesammten"):
+        assert gone not in text, gone
+    assert not re.search(r"\[\d+\]", text)                 # the footnotes (rule G)
+    assert "created the world from nothing.(1)" in text      # a caller to his notes stays
+    # Book VIII's series printed both ways stays a paragraph of its own.
+    assert "\n\n… e, d, c, b, | a, b, c, d, e, …\n\n" in _text(two)
+    assert [sum(p.metadata.get("editor_note_count", 0) for p in d.passages)
+            for d in (one, two)] == [60, 99]
+
+
+def test_fundamental_philosophy_withholds_exactly_its_untranslated_paragraphs():
+    """`_BALMES_FP_FOREIGN` is what rule E's test finds mostly foreign, æ and œ read as ae
+    and oe; `_BALMES_FP_LATIN` are Latin it reads as English and the speakers' lines over
+    the letters of Leibniz and Clarke."""
+    from checks.language import _ENGLISH, mostly_foreign
+    from ingest import gutenberg_text as G
+    from normalize.text import _LIGATURES
+    for file in ("pg48149.txt", "pg49244.txt"):
+        work = next(w for w in T.WORKS if w.file == file)
+        root = G.read_root(os.path.join(T._SRC, file), work.note_style,
+                           fixes=work.book_fixes)
+        texts = [T._text(p) for p in root[0]]
+        apparatus = T.text_apparatus(file, texts)
+        found = {k + 1 for k, t in enumerate(texts)
+                 if k not in apparatus and mostly_foreign(t.translate(_LIGATURES))}
+        kept = set(T._BALMES_FP_KEPT.get(file, ()))
+        assert found - kept == set(T._BALMES_FP_FOREIGN[file]) and kept <= found
+        for k in T._BALMES_FP_LATIN[file]:
+            words = re.findall(r"[^\W\d_]+", texts[k - 1].translate(_LIGATURES).lower())
+            assert not [w for w in words if w in _ENGLISH and w not in (
+                "in", "a", "his", "non", "sit", "i", "est", "clarke", "leibnitz", "reply",
+                "of", "answered", "answer", "s", "replied", "quam", "an")], texts[k - 1][:60]
+    text = _text(_fp("I")) + _text(_fp("II"))
+    for kept in ("In his dissertation on the Platonic philosophy he combats",
+                 "Leibnitz and Clarke had a very interesting dispute on space",
+                 "For the rest of this interesting discussion"):
+        assert kept in text, kept
+    for gone in ("Respondeo dicendum, quod ad inquirendum", "M. le chevalier Newton",
+                 "Video igitur tempus", "Anni Dei æternitas", "Anni Dei aeternitas"):
         assert gone not in text, gone
 
 

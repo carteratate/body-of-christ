@@ -113,6 +113,7 @@ WISDOM_NOTE = ("Translated from Cardinal Diepenbrock's German, with Walter Hilto
 HOPKINS_NOTE = ("Written between 1875 and 1889 and first published in 1918, in Robert "
                 "Bridges's edition.")
 HANFORD_KERSHAW_1851 = "Hanford and Kershaw (1849), revised (Baltimore, 1851)"
+BROWNSON_1856 = "Henry F. Brownson (1856)"
 BALMES_NOTE = ("Written in Spanish (1842–1844) and published in French at the same time; "
                "this English translation was made from the French.")
 ANONYMOUS_1907 = "Anonymous translation (Christian Press Association, 1907)"
@@ -342,7 +343,34 @@ _BALMES_LATIN = (1507, 1545, 1568, 1580, 1598, 1629, 1825, 1830, 1885, 2017,
 # ("(Concilium Matisconense secundum, anno 585.)"), as its other citations do.
 _BALMES_KEPT = (1535, 1553, 1567, 1570, 1579, 1582, 1587, 1591, 1628, 1637, 1667, 1670, 1676,
                 1714, 1855, 2023)
-KEPT_FOREIGN_PARAGRAPHS = {"pg50436.txt": frozenset(f"p{k}" for k in _BALMES_KEPT)}
+# Fundamental Philosophy's paragraphs in Latin or French, untranslated (rule E, 3.3), by
+# volume, all in Balmes's notes: in Volume I, St Thomas, Cajetan, Leibniz on God and on
+# Plato, Wolff's formula and the Leibniz–Clarke correspondence on space; in Volume II,
+# Buffier, Augustine's Confessions on time and Fénelon. Equal to what `checks.language.
+# mostly_foreign` finds there, its æ and œ read as ae and oe, but for `_BALMES_FP_KEPT`
+# (`tests/test_theologians.py`).
+_BALMES_FP_FOREIGN: dict[str, tuple[int, ...]] = {
+    "pg48149.txt": (
+        1837, 1838, 1839, 1866, 1867, 1868, 1869, 1871, 1873, 1876, 1878, 1919, 1936, 1938,
+        1940, 1942, 1944, 1946, 1951, 1953, 1954, 1955, 1957, 1958, 1959, 1961, 1962, 1963,
+        1964, 1965, 1966, 1967, 1969, 1970, 1971, 1973, 1974, 1975, 1976, 1977, 1978, 1979,
+        1981, 1982, 1983, 1984, 1985, 1987, 1988, 1989, 1990, 1991, 1992, 1993, 1994, 1995,
+        1996, 1997, 1998, 1999, 2015, 2016, 2018, 2019, 2020),
+    "pg49244.txt": (2124, 2126, 2129, 2130, 2132, 2134, 2136, 2137, 2138, 2139, 2140, 2142,
+                    2148, 2149, 2151, 2154)}
+# And Latin that test reads as English, Augustine's "Video igitur tempus …"; with the
+# eight lines that name the speaker over each letter of Leibniz and Clarke ("Clarke
+# Answered:", "Reply of Leibnitz."), which stand over French only.
+_BALMES_FP_LATIN: dict[str, tuple[int, ...]] = {
+    "pg48149.txt": (1950, 1952, 1956, 1960, 1968, 1972, 1980, 1986),
+    "pg49244.txt": (2131,)}
+# Kept, though test reads it as foreign: Note 10's sentence in Balmes's English before the
+# Latin of Leibniz it quotes ("In his dissertation on the Platonic philosophy he combats
+# …"), its quotation approved with the others.
+_BALMES_FP_KEPT = {"pg48149.txt": (1870,)}
+KEPT_FOREIGN_PARAGRAPHS = {"pg50436.txt": frozenset(f"p{k}" for k in _BALMES_KEPT),
+                           **{file: frozenset(f"p{k}" for k in ks)
+                              for file, ks in _BALMES_FP_KEPT.items()}}
 NOT_BODY_PARAGRAPHS = {
                        # The editor's argument of the Spiritual Dialogue's three parts, set
                        # over it in the third person ("In the first part St. Catherine
@@ -365,6 +393,9 @@ NOT_BODY_PARAGRAPHS = {
                            "viii.i.xxx-p8", "viii.ii.xii-p12", "ix.xii-p24")},
                        "pg50436.txt": {f"p{k}": "withheld"
                                        for k in _BALMES_FOREIGN + _BALMES_LATIN},
+                       **{file: {f"p{k}": "withheld"
+                                 for k in _BALMES_FP_FOREIGN[file] + _BALMES_FP_LATIN[file]}
+                          for file in _BALMES_FP_FOREIGN},
                        "teresa-life.xml": {"viii.xli-p58": "apparatus",
                                            "ix.xi-p12": "apparatus"},
                        # The printers' colophon after the Castle's last "Amen" ("HERE ENDS
@@ -1206,6 +1237,14 @@ TEXT_APPARATUS = {
     # Corrigenda of 1918 (additions and corrections by page) stay, a chapter of their own.
     "pg8103.txt": ((None, "PREFACE (1905)."), ("CONTENTS.", "ADDENDA ET CORRIGENDA"),
                    ("MORAL PHILOSOPHY.", "PART I. ETHICS."), ("INDEX", None)),
+    # Balmes's Fundamental Philosophy, a volume each: the title page, the contents and
+    # O. A. Brownson's introduction before Book First (Book Fourth), whose heading and
+    # subject stand over the book's title, repeated; the close of the volume and the
+    # transcriber's notes.
+    "pg48149.txt": ((None, ("BOOK FIRST.", "ON CERTAINTY.", "FUNDAMENTAL PHILOSOPHY.")),
+                    ("END OF VOL. I.", None)),
+    "pg49244.txt": ((None, ("BOOK FOURTH.", "ON IDEAS.", "FUNDAMENTAL PHILOSOPHY.")),
+                    ("THE END.", None)),
     # Belloc's Europe and the Faith: the title, its Latin motto, the byline and the
     # contents before the introduction.
     "pg8442.txt": ((None, "INTRODUCTION THE CATHOLIC CONSCIENCE OF HISTORY"),
@@ -2856,6 +2895,73 @@ def _balmes_chapters(root):
     return _text_chapters(_cut(paras, classify, "pg50436.txt"))
 
 
+# Fundamental Philosophy (Filosofía fundamental, Barcelona, 1846), in Henry F. Brownson's
+# translation from the Spanish (New York, Sadlier, 1856; Project Gutenberg eBooks 48149 and
+# 49244), a document a volume as printed: Books I to III, then IV to X. A Book's number
+# and subject ("BOOK FIRST." "ON CERTAINTY.") lead its first chapter with that chapter's
+# number and title, level 1 ("Book I. On Certainty · Chapter I. Importance and Utility of
+# the Question of Certainty"); a heading in capitals inside a chapter ("FIRST
+# PROPOSITION.") is level 2. Balmes's notes, printed after the volume's last chapter by
+# Book and chapter ("NOTES TO BOOK FIRST." "ON CHAPTER I."), are chapters ("Notes to Book
+# I · On Chapter I"; "Note to Book VIII · Note" where one stands unheaded), and his
+# callers to them ("(1)") stay. Left out (`TEXT_APPARATUS`):
+# the title page, the contents, O. A. Brownson's introduction, the book's title repeated
+# under the first Book's heading, the volume's close and the transcriber's notes; the
+# footnotes ("[1]", references, rule G); the paragraphs his notes quote untranslated
+# (`_BALMES_FP_FOREIGN`, rule E).
+_BALMES_FP_BOOK = re.compile(r"^BOOK (FIRST|SECOND|THIRD|FOURTH|FIFTH|SIXTH|SEVENTH|EIGHTH|"
+                             r"NINTH|TENTH)\.$")
+_BALMES_FP_NOTES = re.compile(r"^NOTES? TO BOOK ([A-Z]+)\.$")
+_BALMES_FP_ON = re.compile(r"^ON (CHAPTERS?) (.+?)\.?$")
+# Book VIII, Chapter V's series printed in both directions, its dots set as a row
+# (".......... e, d, c, b, | a, b, …"): read with an ellipsis, it stays its own paragraph.
+BALMES_FP_SERIES = (".......... _e_, _d_, _c_, _b_, | _a_, _b_, _c_, _d_, _e_, ..........\n",
+                    "… _e_, _d_, _c_, _b_, | _a_, _b_, _c_, _d_, _e_, …\n")
+_ORDINALS = {"FIRST": "I", "SECOND": "II", "THIRD": "III", "FOURTH": "IV", "FIFTH": "V",
+             "SIXTH": "VI", "SEVENTH": "VII", "EIGHTH": "VIII", "NINTH": "IX", "TENTH": "X"}
+
+
+def _balmes_fp_chapters(file: str):
+    def chapters(root):
+        paras = list(root[0])
+        apparatus = text_apparatus(file, [_text(p) for p in paras])
+        withheld = set(_BALMES_FP_FOREIGN[file] + _BALMES_FP_LATIN[file])
+        state = {"book": None, "number": None, "title": False}
+
+        def classify(k, text, unit):
+            if k in apparatus or text == "FUNDAMENTAL PHILOSOPHY.":
+                return "drop"
+            if k + 1 in withheld:
+                return "text"                 # withheld by the editor (rule E), unmarked
+            if m := _BALMES_FP_BOOK.match(text):
+                state["number"] = _ORDINALS[m.group(1)]
+                return _Unit(None, "Book")    # takes its first chapter's label
+            if state["number"]:               # the Book's subject
+                state["book"] = f"Book {state['number']}. {_caps_title(text.rstrip('.'))}"
+                state["number"] = None
+                return "heading"
+            if m := _BALMES_CHAPTER.match(text):
+                state["title"] = True
+                return _Unit(state["book"], f"Chapter {m.group(1)}")
+            if m := _BALMES_FP_NOTES.match(text):
+                word = text.split()[0].title()               # "Notes", or "Note" for one
+                state["book"] = f"{word} to Book {_ORDINALS[m.group(1)]}"
+                return _Unit(state["book"], word)            # takes its first note's label
+            if m := _BALMES_FP_ON.match(text):
+                numbers = re.sub(r",? AND ", " and ", m.group(2).replace(".,", ","))
+                return _Unit(state["book"], f"On {m.group(1).title()} {numbers}")
+            if state["title"] and unit is not None and unit.body == 0:
+                state["title"] = False
+                # Book I, Chapter XIX's title is misprinted "I THINK: ITS--ANALYSIS."; its
+                # label reads as the contents print it.
+                unit.label += ". " + _balmes_title(text).replace(": Its--Analysis", ":--Its Analysis")
+                return "title"
+            return None
+
+        return _text_chapters(_cut(paras, classify, file, loose=False))
+    return chapters
+
+
 # --------------------------------------------------------------------------- Hopkins
 
 # Poems of Gerard Manley Hopkins, now first published, edited with notes by Robert Bridges
@@ -4347,6 +4453,14 @@ WORKS: tuple[ThmlWork, ...] = (
              note_style=gutenberg_text.NoteStyle(
                  caller=re.compile(r"\[([A-Z])\]"), note=re.compile(r"^\[([A-Z])\]\s*(.*)$", re.S),
                  inline=True, marks=re.compile(r"\s*\[(?:\d+|[a-z])\]"))),
+    # Balmes's Fundamental Philosophy in Brownson's English from the Spanish (1856), a
+    # volume each, as Project Gutenberg prints them.
+    *(ThmlWork(file=f"pg{n}.txt", url=f"https://www.gutenberg.org/cache/epub/{n}/pg{n}.txt",
+               title=f"Fundamental Philosophy, Volume {v}", author="Jaime Balmes", year=1846,
+               translation=BROWNSON_1856, chapters=_balmes_fp_chapters(f"pg{n}.txt"),
+               genre="treatise", title_classes=frozenset({_HEADING_CLASS}), ebook=n,
+               note_style=gutenberg_text.NoteStyle(inline=True), book_fixes=fixes)
+      for n, v, fixes in ((48149, "I", ()), (49244, "II", (BALMES_FP_SERIES,)))),
     ThmlWork(file="anonymous2-cloud.xml", url="https://ccel.org/ccel/a/anonymous2/cloud.xml",
              title="The Cloud of Unknowing", author="Anonymous", year=1375,
              translation=UNDERHILL_1922, chapters=_cloud_chapters, genre="treatise",
