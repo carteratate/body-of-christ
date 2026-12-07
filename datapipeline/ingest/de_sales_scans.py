@@ -90,7 +90,7 @@ def _title_line(text: str) -> bool:
 
 def _numeral(n: int) -> str:
     out = ""
-    for value, letters in ((90, "XC"), (50, "L"), (40, "XL"), (10, "X"), (9, "IX"), (5, "V"),
+    for value, letters in ((100, "C"), (90, "XC"), (50, "L"), (40, "XL"), (10, "X"), (9, "IX"), (5, "V"),
                            (4, "IV"), (1, "I")):
         while n >= value:
             out += letters
@@ -370,8 +370,12 @@ def _bracketed(paras: list[_Para], k: int) -> int:
     """The index after the bracketed note opening at `k` (one paragraph or several)."""
     if not paras[k].text.startswith("["):
         return k
-    while k < len(paras) and not paras[k].text.rstrip(" .*†‡").endswith("]"):
+    start = k
+    while not paras[k].text.rstrip(" .*†‡").endswith("]"):
         k += 1
+        if k == len(paras) or _LETTER.match(_plain(paras[k].text)) or _BOOK.match(
+                _plain(paras[k].text)):
+            raise ValueError(f"a bracket that does not close: {paras[start].text[:60]!r}")
     return k + 1
 
 
@@ -412,9 +416,15 @@ def letters_sections(work: Work, paras: list[_Para], dropped: list[_Para]) -> li
                     k, end = end, _bracketed(paras, end)
                 return k
             k = notes(k)
-            if not subject:
+            # The translator's summary follows an address. A letter with neither address nor
+            # subject opens on the Saint's own superscription (Book II, Letter X: "Sacred
+            # challenge … to my dear daughters of the Visitation …"), which stays.
+            superscription = ""
+            if address:
                 dropped.append(paras[k])         # the summary
                 k = notes(k + 1)                 # and a note after it ("[Written with …]")
+            elif not subject:
+                superscription = strip_note_calls(paras[k].text).split(". ")[0].rstrip(".")
             body_end = k
             while body_end < len(paras) and not (_LETTER.match(_plain(paras[body_end].text))
                                                  or _BOOK.match(_plain(paras[body_end].text))):
@@ -427,9 +437,9 @@ def letters_sections(work: Work, paras: list[_Para], dropped: list[_Para]) -> li
             label = (f"Book {_numeral(book)}, "
                      + (f"Letter {_numeral(number)}" if text.startswith(("LETTER", "CHAPTER"))
                         else _numeral(number)))
-            title = address or subject
+            title = _address_title(address or subject) if address or subject else superscription
             section = _Section(f"book-{book}/letter-{number}",
-                               f"{label}: {_address_title(title)}" if title else label, label)
+                               clip_label(f"{label}: {title}") if title else label, label)
             for p, t, level in held + head:
                 section.add(p, t, level)
             held = []

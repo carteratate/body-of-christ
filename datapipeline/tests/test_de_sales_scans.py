@@ -115,14 +115,20 @@ def test_a_letter_is_a_section_without_the_translators_apparatus():
             "MY ONLY FATHER — Her own words.",
             "LETTER III.", "TO MADAME ROSE BOURGEOIS, ABBESS OF PUITS D'ORBE.", "Same Subject.",
             "ANNECY, 9th August 1619.", "YES, my daughter, I say it.",
-            "VIII.", "ON THE VOCATION TO A RELIGIOUS LIFE.", "A good vocation is a firm will."])}]}
+            "VIII.", "ON THE VOCATION TO A RELIGIOUS LIFE.", "A good vocation is a firm will.",
+            "LETTER X.", "Sacred challenge to my dear daughters. Francis, Bishop of Geneva.",
+            "The life of man upon earth is a continual war."])}]}
     dropped = []
     sections = D.sections(LT, data, dropped=dropped)
     assert [(s.key, s.label) for s in sections] == [
         ("book-1/letter-1", "Book I, Letter I: To the Filles-Dieu at Paris"),
         ("book-1/letter-3", "Book I, Letter III: To Madame Rose Bourgeois, Abbess of Puits d'Orbe"),
-        ("book-1/letter-8", "Book I, VIII: On the Vocation to a Religious Life")]
-    first, third, eighth = sections
+        ("book-1/letter-8", "Book I, VIII: On the Vocation to a Religious Life"),
+        ("book-1/letter-10", "Book I, Letter X: Sacred challenge to my dear daughters")]
+    first, third, eighth, tenth = sections
+    # A letter with no address opens on the Saint's own superscription, which stays.
+    assert tenth.paragraphs[1:] == ["Sacred challenge to my dear daughters. Francis, Bishop of Geneva.",
+                                    "The life of man upon earth is a continual war."]
     # The Book's and the letter's headings, the date line and the Saint's text stay.
     assert first.paragraphs[:4] == ["BOOK I.", "Letters Previous to the Founding of the Visitation.",
                                     "LETTER I.", "TO THE FILLES-DIEU AT PARIS."]
