@@ -59,7 +59,7 @@ ITEM_FILES = {"npnf204.xml": "5.6a", "npnf109.xml": "5.6a",
               "npnf112.xml": "5.6a", "npnf113.xml": "5.6a",
               "npnf114.xml": "5.6a",
               "npnf207.xml": "5.6a", "npnf208.xml": "5.6a",
-              "npnf210.xml": "5.6a", "npnf212.xml": "5.6a", "npnf213.xml": "5.6a",
+              "npnf210.xml": "5.6a", "npnf212.xml": "5.6a", "npnf213.xml": "5.6a", "npnf206.xml": "5.6a",
               "dionysius-works.xml": "5.6a",
               "anf09.xml": "1-clement"}
 # Works whose item is not their file's, by source key: NPNF2-04's On the Incarnation is
@@ -90,6 +90,8 @@ DETAIL = {
                    "whose English stays (5.6a)",
     "editor-note": "The editor's note above or after the text (an introduction, a date, an "
                    "analysis), not the author's (5.6a)",
+    "rule-a-pagan": "Rule A: words of a writer who was not a Christian, quoted in the "
+                    "author's support (5.6a)",
     "rule-a-quotation": "Rule A: a quotation of a writer the rule leaves out, made in the "
                         "author's support, with the line joining its parts (5.6a)",
 }
@@ -106,6 +108,19 @@ EXCERPT = 120
 # Sentences the judgment scan flags that were read and are not about who wrote a work
 # (sha1 of the sentence -> why). Filled from the review of the flagged list.
 NOT_JUDGMENTS: dict[str, str] = {
+    # 5.6a part 2, NPNF2-06: Fremantle's summaries over the letters and treatises (cut), on
+    # their content, not on who wrote them.
+    "a5aeab202b9a": "Jerome's editor's summary (Letter LXI): repent",
+    "cc7f0e56419b": "Jerome's editor's summary (Letter LXXX): heretical",
+    "20a256473699": "Jerome's editor's summary (Letter LXXXIV): Pamphilus's eulogy",
+    "2f1110477c8e": "Jerome's editor's summary (Letter LXXXVI): forgive",
+    "9db035a27541": "Jerome's editor's summary (Letter CXXIV): authentic edition",
+    "04f7bc35caa3": "Jerome's editor's introduction (Life of Hilarion): legendary, not "
+                    "authorship",
+    "9a7490790021": "Jerome's editor's summary (Against the Pelagians): attributed",
+    "5f7afe039940": "Jerome's editor's summary (Against the Pelagians): judgment",
+    "4997e6998099": "Seneca's words cut under rule A (Against Jovinianus I 49): reason",
+    "9a635ce5de9f": "Jerome's editor's synopsis (Against the Pelagians II): forgives",
     # 5.6a, NPNF2-10: the editors' chapter summaries (cut), on doctrine, not authorship.
     "833d75869d0d": "Ambrose's editors' summary: ascribed",
     "dd5ad1635917": "Ambrose's editors' summary: attributed",

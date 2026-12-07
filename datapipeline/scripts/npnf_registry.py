@@ -64,9 +64,10 @@ ITEM = "5.6a"
 # to rm-15499; NPNF1-14's, stacked on NPNF1-13's, from rm-15501 to rm-15800.
 # 5.6a's second part (Athanasius, Ephrem and Aphrahat, Jerome, Hilary, John Damascene,
 # Gregory of Nyssa, Cassian, Vincent of Lérins) takes rm-17001 to rm-17999 (Carter, 3 Dec
-# 2026), each volume its own range: NPNF2-04 rm-17001 to rm-17399, NPNF2-13 (Ephrem,
-# Aphrahat) rm-17401 to rm-17499.
-IDS = ((17401, 17499),)
+# 2026), each volume its own range: NPNF2-04 rm-17001 to rm-17399, NPNF2-13 rm-17401 to
+# rm-17499, NPNF2-06 (Jerome) from rm-17501, continuing into part 2's second block,
+# rm-20001 to rm-21999 (Carter, 5 Dec 2026; rm-18001 to rm-19999 is Augustine's).
+IDS = ((17501, 17999),)
 COLLECTION = "church-fathers"
 NOTE_RULE = "common._p_text_without_notes"
 NOTE_DETAIL = ("Translator and editor footnotes (ThML <note>) printed inline in the passages; "
@@ -230,6 +231,7 @@ _DOCTOR_212 = ("{} is a Doctor of the Church: limit 2 passes his works whatever 
                f"({R1_LEO_GREGORY})")
 R1_DIONYSIUS = R1_ADDENDUM.replace("(Basil)", "(Pseudo-Dionysius)")
 R1_EPHREM = R1_ADDENDUM.replace("(Basil)", "(Ephrem and Aphrahat, NPNF2-13)")
+R1_JEROME = R1_ADDENDUM.replace("(Basil)", "(Jerome, NPNF2-06)")
 # An unknown author, presumed in communion (Decision log "Unknown authors"), whose corpus
 # is a received work (rule D, as 5.6a's spec records).
 _DIONYSIUS_RULE_A = {"applies": False, "communion_start": None, "communion_end": None,
@@ -345,6 +347,28 @@ RULE_A = {
                           "council or pope names him, so he is presumed in "
                           f"communion. The inquirer's letter is by an unknown writer, "
                           f"presumed in communion ({R1_EPHREM})."},
+    # NPNF2-06 (5.6a part 2): Jerome a Doctor (Boniface VIII, 1298). The letters to him and
+    # others the volume translates are by writers in communion when they wrote: Rufinus's
+    # preface (398; Anastasius's remark of 401 informal, Carter 5 Dec 2026), Theophilus's
+    # letters (400 to 405, Letter CXIII included, Carter 5 Dec 2026), Epiphanius, Pammachius
+    # and Oceanus, Popes Damasus, Anastasius and Innocent, Augustine.
+    **{f"church-fathers/npnf206/{div}": {
+        **_DOCTOR_RULE_A,
+        "decision_basis": "Jerome is a Doctor of the Church: limit 2 passes his works whatever "
+                          "their date"
+                          + (". The letters by others are by writers in communion when they "
+                             "wrote: Rufinus's preface of 398 (Pope Anastasius's remark of 401 "
+                             "informal, Carter, 5 Dec 2026), Theophilus of Alexandria's letters, "
+                             "Epiphanius, Pammachius and Oceanus, Popes Damasus, Anastasius and "
+                             "Innocent, and Augustine" if div == "v" else "")
+                          + ". Whole paragraphs predominantly in the words of the opponents he "
+                            "quotes to refute (Jovinian, Helvidius, Origen) carry the rejected "
+                            "voice; Pelagius and Vigilantius are quoted only inside his own "
+                            "sentences, which stay his; Theophrastus's "
+                            "and Seneca's words quoted in support are cut (Carter, 5 Dec 2026) "
+                          f"({R1_JEROME})."}
+       for div in ("v", "vi.i", "vi.ii", "vi.iii", "vi.iv", "vi.v", "vi.vi", "vi.vii",
+                   "vi.viii", "vi.ix", "vii")},
     **{f"church-fathers/dionysius-works/{div}": _DIONYSIUS_RULE_A for div in ("i.ii", "i.iii", "i.iv", "iii.ii", "iii.iii")},
     "church-fathers/npnf207/ii": {
         "applies": True, "communion_start": None, "communion_end": None,
@@ -670,6 +694,10 @@ def plan(reg: registry.WorkRegistry, today: str):
             # Second Council of Constantinople, anathema 11, the act 3.1 cites for him.
             e["reason"] = "rule-a"
             e["church_act"] = CONSTANTINOPLE_II
+        if e["detail"] == er.DETAIL["rule-a-pagan"]:
+            # Theophrastus's and Seneca's words quoted in Against Jovinianus (NPNF2-06): not
+            # Christians, so rule A leaves them out; no Church act is needed.
+            e["reason"] = "rule-a"
         if e["detail"] == er.DETAIL["not-english"]:
             # By hash only, as 3.3's rule-E entries are: no excerpt of the text cut.
             e["reason"] = "translation-in-preparation"

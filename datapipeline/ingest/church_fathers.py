@@ -32,7 +32,7 @@ from ingest.common import (_block_text, _build_parent_map, _cf_skippable, _strip
 from ingest.editorial import (PLAIN_CALLERS, RULE_LINE, Editor, Removed, _cut_brackets, _norm,
                                _record, span_sha1, strip_editorial_lines)
 from ingest.editorial_keep import QuoteEdit, kept_quotes
-from ingest import npnf204, stromata_chadwick
+from ingest import npnf204, npnf206, stromata_chadwick
 from ingest.thml_doc import (LABEL_MAX_CHARS, ChapterPlan, _chapter_label, _clip,
                              distinct_titles, make_doc)
 
@@ -200,6 +200,23 @@ NPNF_WORKS = {
         NpnfWork("iii.v", "Gregory the Great", "Register of Letters, Books I to VIII",
                  letters=True, style="register"),
     ),
+    # 5.6a part 2: Jerome (Fremantle, 1893). The letters Fremantle only summarises are not
+    # read (`npnf206.SUMMARY_ONLY`); his prolegomena and prefaces are not either.
+    npnf206.FILE: (
+        NpnfWork("v", "Jerome", "Letters of Jerome", skip=npnf206.SUMMARY_ONLY, letters=True,
+                 style="jerome"),
+        *(NpnfWork(div, "Jerome", title, style="jerome") for div, title in (
+            ("vi.i", "The Life of Paulus the First Hermit"),
+            ("vi.ii", "The Life of S. Hilarion"),
+            ("vi.iii", "The Life of Malchus, the Captive Monk"),
+            ("vi.iv", "The Dialogue Against the Luciferians"),
+            ("vi.v", "The Perpetual Virginity of Blessed Mary"),
+            ("vi.vi", "Against Jovinianus"),
+            ("vi.vii", "Against Vigilantius"),
+            ("vi.viii", "To Pammachius Against John of Jerusalem"),
+            ("vi.ix", "Against the Pelagians"))),
+        NpnfWork("vii", "Jerome", "Prefaces", skip=npnf206.PREFACE_SKIP, style="jerome"),
+    ),
     "npnf213.xml": (
         NpnfWork("ii", "Gregory the Great", "Register of Letters, Books IX to XIV",
                  skip=_NPNF213_SKIP, letters=True, style="register"),
@@ -361,6 +378,15 @@ _PART_HEADINGS = {"iii.v.ii.xxii-p8": 2}
 _NPNF_SENDERS = {
     # NPNF2-13: the inquirer's letter Aphrahat's Demonstrations answer.
     ("npnf213.xml", "iii.ix.ii"): "Anonymous",
+    # NPNF2-06: the letters to Jerome and others that the volume translates.
+    **{("npnf206.xml", f"v.{n}"): sender for n, sender in (
+        ("XXXV", "Damasus I"),
+        ("LI", "Epiphanius of Salamis"), ("LXXX", "Rufinus of Aquileia"),
+        ("LXXXIII", "Pammachius and Oceanus"), ("LXXXVII", "Theophilus of Alexandria"),
+        ("LXXXIX", "Theophilus of Alexandria"), ("XC", "Theophilus of Alexandria"),
+        ("XCI", "Epiphanius of Salamis"), ("XCV", "Anastasius I"),
+        ("CXIII", "Theophilus of Alexandria"), ("CXXXV", "Innocent I"),
+        ("CXXXVI", "Innocent I"), ("CXXXVII", "Innocent I"), ("CXLIV", "Augustine"))},
     ("npnf208.xml", "ix.clxxxviii"): "Antipater",
     # NPNF1-09: Innocent I's two letters in the correspondence with Chrysostom.
     ("npnf109.xml", "xviii.v"): "Innocent I", ("npnf109.xml", "xviii.vi"): "Innocent I",
@@ -412,7 +438,9 @@ _NPNF_KEPT_REFERENCES = {
                                    ("[LXX. Ps. xciv.]", "LXX. Ps. xciv.")),
 }
 _NPNF_NOTE_BRACKET = re.compile(r"^\[(?:See |N\.B\.|A long passage|al\.,|as we said above"
-                                r"|Other signatures\]|Also\]$)")
+                                r"|Other signatures\]|Also\]$"
+                                # NPNF2-06: Fremantle's references to Migne's numbering.
+                                r"|In Migne, \d+\.\])")
 # The same comparison printed in parentheses, by (file, paragraph id): the span as printed.
 _NPNF_EDITOR_SPANS = {
     ("npnf208.xml", "vii.vi-p56"): (" (A.V., “of” instead of “through a woman”)",),
@@ -586,7 +614,7 @@ def _source_key(filename, work=None) -> str:
 
 # Volumes whose notes print Scripture in their own forms, by (file, work div prefix): the
 # edition `scripture_notes.scripture_reference` reads them as.
-_REFERENCE_FORMS = {("npnf213.xml", "iii."): "gwynn"}
+_REFERENCE_FORMS = {("npnf213.xml", "iii."): "gwynn", ("npnf206.xml", ""): "fremantle"}
 
 
 _IBID = re.compile(r"^\s*ib(?:id)?\b", re.IGNORECASE)
@@ -1050,6 +1078,28 @@ class _NpnfEditor(Editor):
                 if id(block) not in read:
                     edit.removed.append(Removed(edit.locators[id(block)], "bracket",
                                                 span.strip()))
+            spans = [(first, last, "rule-a-pagan") for first, last in
+                     npnf206.PAGAN_CUTS.get(block.get("id"), ())] \
+                if self.source_file == npnf206.FILE else []
+            if self.source_file == npnf206.FILE and block.get("id") in npnf206.EDITOR_LEADS:
+                spans.append((None, npnf206.EDITOR_LEADS[block.get("id")], "editor-note"))
+            for first, last, kind in spans:
+                # Theophrastus's and Seneca's words, quoted in Jerome's support (rule A,
+                # Carter 5 Dec 2026), from their first words to their last (or the end);
+                # or Fremantle's lead before an extract, up to its first words.
+                if kind == "editor-note":
+                    at, stop = 0, marked.index(last)
+                else:
+                    at = marked.index(first)
+                    stop = marked.index(last, at) + len(last) if last else len(marked)
+                gone = marked[at:stop]
+                # The notes in the words cut go with them.
+                before = marked[:at].count("\u2063")
+                notes = notes[:before] + notes[before + gone.count("\u2063"):]
+                if id(block) not in read:
+                    edit.removed.append(Removed(edit.locators[id(block)], kind,
+                                                " ".join(gone.replace("\u2063", "").split())))
+                marked = (marked[:at].rstrip() + " " + marked[stop:].lstrip()).strip()
             marks = npnf204.MARKS.get(block.get("id")) if self.source_file == npnf204.FILE \
                 else None
             if marks is not None:
@@ -1638,7 +1688,16 @@ def _athanasius_head(filename, elem, parent_map=None) -> _Head:
                  list(h.headings), list(h.summaries), cut)
 
 
-_HEADS = {"ephrem": _ephrem_head, "athanasius": _athanasius_head, "basil": _basil_head, "lectures": _lecture_head, "orations": _oration_head,
+def _jerome_head(filename, elem, parent_map=None) -> _Head:
+    """A chapter's head in NPNF2-06: a treatise's chapter as `ingest.npnf206.prepare` cut
+    it, or a letter."""
+    h = npnf206.HEADS.get(elem.get("id")) or (
+        npnf206.preface_head(elem) if elem.get("id") in npnf206.PREFACES
+        else npnf206.letter_head(elem))
+    return _Head(h.number, h.title, list(h.lines), list(h.notes))
+
+
+_HEADS = {"jerome": _jerome_head, "ephrem": _ephrem_head, "athanasius": _athanasius_head, "basil": _basil_head, "lectures": _lecture_head, "orations": _oration_head,
           "letters207": _letter207_head, "ambrose": _ambrose_head, "leo": _leo_head,
           "pastoral": _pastoral_head, "register": _register_head,
           "chrysostom": _chrysostom_head, "dionysius": _dionysius_head,
@@ -1693,6 +1752,27 @@ def _npnf_document(filename, w: NpnfWork, work, parent_map):
             works.append(Work(work_key=group[0], ordinal=len(works) + 1, title=group[1],
                               author=_GROUP_AUTHORS.get(group[0], w.author)))
         eid = elem.get("id")
+        if w.style == "jerome" and eid in npnf206.PARTS:
+            # A run of another writer's words Jerome quotes: a work of its own (D6).
+            q = npnf206.PARTS[eid]
+            works.append(Work(work_key=eid, ordinal=len(works) + 1, title=q.title,
+                              author=q.writer))
+            origin = npnf206.HEADS[npnf206.CONTINUES[eid]]
+            chapters.append((None, elem, ChapterPlan(
+                label=_clip(q.title), work_key=eid, work_label=origin.number,
+                any_length=True, headings=marks)))
+            continue
+        if w.style == "jerome" and eid in npnf206.CONTINUES:
+            # Jerome's text resuming after it: the letter's work, or the chapter again.
+            if w.letters:
+                chapters.append((None, elem, ChapterPlan(
+                    label=title, work_key=npnf206.CONTINUES[eid], work_label=head.number,
+                    any_length=True, headings=marks)))
+            else:
+                chapters.append((None, elem, ChapterPlan(
+                    label=f"{head.number}. {title}" if title else head.number,
+                    any_length=True, headings=marks)))
+            continue
         if w.style == "athanasius" and eid in npnf204.PARTS:
             # A document by another writer the work quotes: a work of its own (D6).
             doc = npnf204.PARTS[eid]
@@ -1880,7 +1960,7 @@ def _words_of(text: str) -> list[str]:
 # </note>the aid", "redemption,”<note>…</note>and adoption"): NPNF1-10, in about 1,400
 # places.
 _SPACED_SUBTREES = {"npnf213.xml": ("iii",)}
-_SPACED_NOTES = frozenset({"npnf110.xml", "npnf111.xml", "npnf113.xml"})
+_SPACED_NOTES = frozenset({"npnf110.xml", "npnf111.xml", "npnf113.xml", "npnf206.xml"})
 # A space goes back between a word, a closing quotation mark or parenthesis, or clause
 # punctuation before the note and a word, an opening quotation mark or a parenthesis after
 # it; a note before a closing mark (")", "”", ";", a dash) stays against it, as printed.
@@ -1954,6 +2034,8 @@ def _npnf_documents(filename, root, parent_map) -> list[Document]:
     resolve_ibid(filename, root)
     if filename == npnf204.FILE:
         npnf204.prepare(root, parent_map)
+    if filename == npnf206.FILE:
+        npnf206.prepare(root, parent_map)
     divs = {e.get("id"): e for e in root.iter() if e.get("id")}
     listed = {(paragraph, printed) for (f, paragraph), entries in _LISTED_NOTES.items()
               if f == filename for printed, _ in entries}

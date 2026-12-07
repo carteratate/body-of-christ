@@ -82,7 +82,7 @@ _VULGATE_REFERENCE = re.compile(rf"^\[?{_V_LEAD}{_V_BOOK},?\s{_V_CHAPTER_VERSES}
 # "2 Chr. xx. 5", "Jud. vi. 37", "Jerem. ii. 32", "Ph. iv. 18", "Ecc. xi. 2").
 _EDITION_BOOKS = {
     "gwynn": "Mat|Hebr|Ez|Jos|Kin|Maccab|Isai|Zach|Am|Psa",
-    "fremantle": "Joh|Nu|Phi|Th|Psa|Chr|Jud|Am|Jerem|Ph|Ecc",
+    "fremantle": "Joh|Nu|Philip|Phi|Th|Psa|Chr|Jud|Am|Jerem|Ph|Ecc",
 }
 
 
@@ -96,12 +96,14 @@ def _edition_reference(books: str) -> re.Pattern:
     # a note that opens with it names no book and stays out.
     later = rf"(?:{book}|ib\.|Ib\.|ibid\.|Ibid\.)"
     # Fremantle's "Cp." before a reference and ", Vulgate." after one.
-    lead = r"(?:(?:Cf|Comp|Compare|Cp|See|Vid)\.?\s|e\.\s?[gq]\.\s)?"
+    lead = r"(?:(?:[Cc]f|[Cc]omp|[Cc]ompare|Cp|[Ss]ee|Vid)\.?\s|e\.\s?[gq]\.\s)?"
     tag = rf"(?:,\s?Vulgate|\s?\(Vulgate\)|{_TAG[3:-2]})?"
     verses = (rf"{_VERSES}(?:\.\s\d+(?=\.|$|\s?[;,:]))*{_MORE_VERSES}"
               r"(?:\s?,?\s?sqq?\.)?")
     # Chapters listed whole ("1 Sam. xxiii, xxiv.").
-    chapter = rf"(?:{_ROMAN}(?:,\s?{_ROMAN})+\.|{_ROMAN}\.(?:\s?{verses})?|\d+:{verses})"
+    # A one-chapter book cited by verse alone ("Philem. 12.", "Jude 5.").
+    chapter = (rf"(?:{_ROMAN}(?:,\s?{_ROMAN})+\.|{_ROMAN}\.(?:\s?{verses})?|\d+:{verses}"
+               r"|\d+(?:\s?[-–]\s?\d+)?(?=\.?$|\s?[;,:]))")
     one = rf"(?:{later}\s{chapter}|{chapter}|ver\.\s{_VERSES}){tag}"
     # A book named without a chapter ("1 Esdr.").
     return re.compile(rf"^\[?{lead}(?:{book}(?=\.?$)|{book}\s{chapter}{tag}"

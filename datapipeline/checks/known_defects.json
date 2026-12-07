@@ -246,5 +246,9 @@
  "coverage.roman-curia.letter-to-ordinaries-on-the-norms-for-exorcism.html": {
   "fixed_by": "5.3a",
   "description": "94.83% covered: the page's title, salutation and signature, which the build leaves out"
+ },
+ "sequence.thml_chapters.missing:church-fathers/npnf206.xml#vii.iii.vi": {
+  "fixed_by": "5.6a",
+  "description": "Jerome's preface to Ezra and Nehemiah: the volume prints Fremantle's summary of it with a short extract of Jerome's words (\"The serpent may hiss ... it will still stammer out something.\"); the summary is cut (rule G) and only the extract is built, so most of the div's text is not in the passages"
  }
 }

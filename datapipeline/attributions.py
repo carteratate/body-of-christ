@@ -533,6 +533,16 @@ WORKS.update({("church-fathers/npnf204/xxv.iii.iv", _div): {
     "basis": f"Quasten, Patrología II, p. 69; {R1_ATHANASIUS}"}
     for _div in ("xxv.iii.iv.i", "xxv.iii.iv.ii")})
 
+# NPNF2-06 (5.6a part 2): Jerome's letters, treatises and prefaces. Quasten doubts none of
+# them (vol. IV, Spanish III, pp. 270-283); the three letters he and Fremantle hold
+# apocryphal (CXLVIII to CL) are only summarised in the volume and are not built.
+R1_JEROME = f"{R1}, 5.6a addendum (Jerome, NPNF2-06)"
+for _div in ("v", "vi.i", "vi.ii", "vi.iii", "vi.iv", "vi.v", "vi.vi", "vi.vii", "vi.viii",
+             "vi.ix", "vii"):
+    DOCUMENTS[f"church-fathers/npnf206/{_div}"] = {
+        "certainty": "genuine",
+        "basis": f"Quasten, Patrología III (BAC 1981), pp. 270-283; {R1_JEROME}"}
+
 # The Creed of Nicaea Letter 125 quotes in Greek is cut under rule E
 # (`ingest.church_fathers.NOT_ENGLISH`).
 _CREED_NOTE = ("The Creed of Nicaea, which this letter quotes in full, is omitted: the "
@@ -547,6 +557,11 @@ PASSAGE_NOTES: dict[tuple[str, str], str] = {
     # Campion's Tenth Reason (the comparison of the Elizabethan persecution to the Decian).
     ("medieval/theologians-pg13133-txt", "u11"):
         "The translator paraphrases one sentence of this chapter.",
+    # 5.6a part 2: Against Jovinianus I 47 and 49 (Carter, 5 Dec 2026).
+    ("church-fathers/npnf206/vi.vi", "vi.vi.I/ch-p422"):
+        "Jerome here quotes Theophrastus's Golden Book on Marriage at length; the quotation is left out because Theophrastus was not a Christian.",
+    ("church-fathers/npnf206/vi.vi", "vi.vi.I/ch-p453"):
+        "Jerome here quotes an extract from Seneca, left out because Seneca was not a Christian.",
     # 5.6b: Bernard's Letter LXV, to the canons of Lyons, against their new feast of Mary's
     # Conception (Carter, 4 Dec 2026).
     ("medieval/theologians-bernard-letters", "lxviii"):

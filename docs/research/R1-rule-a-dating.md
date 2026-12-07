@@ -656,6 +656,23 @@ Webb translated from Gerberon's edition as Migne reprints it (PL 158; his introd
 
 **Rule A.** Hopkins (1844–1889) was received into the Church by Newman on 21 October 1866, while an undergraduate at Balliol, and entered the Society of Jesus in 1868. On the chronology of Bridges's notes, four poems were written before then, or cannot be shown to be written after it: the Early Poems, No. 1 (For a Picture of St. Dorothea), No. 2 (Heaven-Haven) and No. 3 (The Habit of Perfection, its first autograph dated 18 and 19 January 1866), and No. 52 (Summa, "a contemporary autograph … written when he was still an undergraduate"), "all dating about 1866". Hopkins himself burned what he had written before he became a Jesuit, Bridges reports. Only No. 3's first draft is dated before the reception; No. 1 is "(in 1866?)", No. 2 undated, and an undergraduate's year ran to the summer of 1867. The build leaves the four out under rule A, as Carter decided on 6 Dec 2026 (NEEDS-CARTER); the poems of 1876 to 1889 (Nos. 4 to 51, the Deutschland begun in the winter of 1875) and the unfinished poems and fragments (53 to 72) are from his life as a Catholic and a Jesuit. Of the fragments, Bridges dates 54, 58, 59, 64, 65 and 69 from 1876 to 1889; the undated ones (53, 55 to 57, 60 to 63, 66, 68 and 70 to 72) he places among the drafts of those years, some on the same sheets as dated poems (No. 71 with a draft of No. 45, No. 56 with 44 to 47), and none is among the undergraduate poems he lists. The papers left at his death (H) alone would not date them: Nos. 1 and 2 are among them too. No Church act concerns them.
 
+## Addendum (5.6a part 2, 5 Dec 2026): Jerome (NPNF2-06)
+
+Sources: Quasten vol. IV (ed. Di Berardino), read in the Spanish edition, *Patrología* III (BAC 1981; archive.org `QUASTENPatrologiaIII`, search-inside), pp. 270-295; Fremantle's prolegomena and headnotes in the volume; NPNF2-03 for Anastasius's letter on Rufinus.
+
+**Rule A.** Jerome is a Doctor (Boniface VIII, 1298): limit 2. The writers whose letters the volume translates:
+
+| Writer | Result | Basis |
+|---|---|---|
+| Damasus I, Anastasius I, Innocent I; Epiphanius of Salamis; Augustine; Pammachius and Oceanus | include, credited | in communion when they wrote |
+| Theophilus of Alexandria (Letters LXXXVII, LXXXIX, XC, CXIII) | include, credited | never condemned; Letter CXIII kept (Carter, 5 Dec 2026) |
+| Rufinus of Aquileia (Letter LXXX, his preface to the First Principles, 398) | include, credited | reconciled with Jerome in 397; Anastasius's letter to John of Jerusalem (401, NPNF2-03, pp. 432-433) is a private remark, his formal sentence names nobody, no synod tried him, and Chromatius, Paulinus of Nola and Gaudentius stayed in communion with him until 410 (Quasten pp. 292-293) (Carter, 5 Dec 2026) |
+| Letters CXLVIII to CL (Pelagius to Celantia; On the Jewish Festivals; Procopius) | not built | only Fremantle's summaries; apocryphal (Quasten pp. 282-283, Fremantle p. 295) |
+
+**Opponents quoted (Carter, 5 Dec 2026).** Jovinian (condemned by Pope Siricius, 390, and Ambrose's synod at Milan), Helvidius, Origen (Constantinople II, 553): the whole paragraphs predominantly in their words are credited to them in the rejected voice. Pelagius and Vigilantius are quoted only inside Jerome's sentences (no whole paragraph), which stay his. John of Jerusalem, in communion, is credited without the mark. The dialogue speakers Jerome wrote are not marked. Theophrastus and Seneca, quoted in support (Against Jovinianus I 47, 49), are cut with a note: not Christians.
+
+**Dates.** Quasten: Life of Paulus 375-379, Hilarion 386-390, Malchus 390 (pp. 278-279); Against the Luciferians 382 or a little before, Against John of Jerusalem 397 (pp. 280-281); Against Vigilantius 406, Against the Pelagians 415 (pp. 282-283). Fremantle where Quasten gives none: Against Helvidius c. 383 (p. 334), Against Jovinianus 393 (p. 346). No Church act against Jerome or the writers kept.
+
 ## Files
 
 - `datapipeline/registry/rule_a_R1.json`: 216 entries, as described above, and 16 more for Cyprian's correspondents since 3.1 (232).

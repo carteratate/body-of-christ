@@ -115,6 +115,18 @@ FATHERS_DATES = {
     _CF + "npnf213/iii.iv": (350, "350 to 373", "GEDSH, Ephrem (Brock); Gwynn"),
     _CF + "npnf213/iii.vii": (363, "363 to 373", "Brock, Brief Guide, Chronology"),
     _CF + "npnf213/iii.ix": (337, "337 to 344", "GEDSH, Aphrahat (Brock)"),
+    # NPNF2-06 (5.6a part 2): Quasten vol. IV, read in the Spanish edition (Patrología III,
+    # BAC 1981); Fremantle's dates where it gives none.
+    _CF + "npnf206/v": (370, "c. 370 to 418", "III (Spanish), Jerome, pp. 270-283; Fremantle"),
+    _CF + "npnf206/vi.i": (375, "375 to 379", "III (Spanish), Jerome, pp. 278-279"),
+    _CF + "npnf206/vi.ii": (386, "386 to 390", "III (Spanish), Jerome, pp. 278-279"),
+    _CF + "npnf206/vi.iii": (390, "390", "III (Spanish), Jerome, pp. 278-279"),
+    _CF + "npnf206/vi.iv": (382, "382 or a little before", "III (Spanish), Jerome, pp. 280-281"),
+    _CF + "npnf206/vi.v": (383, "c. 383", "Fremantle, NPNF2-06, p. 334"),
+    _CF + "npnf206/vi.vi": (393, "393", "Fremantle, NPNF2-06, p. 346"),
+    _CF + "npnf206/vi.vii": (406, "406", "III (Spanish), Jerome, pp. 282-283"),
+    _CF + "npnf206/vi.viii": (397, "397", "III (Spanish), Jerome, pp. 280-281"),
+    _CF + "npnf206/vi.ix": (415, "415", "III (Spanish), Jerome, pp. 282-283"),
     _CF + "apostolic-fathers/ii.ii": (96, "c. 96", "I, Clement of Rome"),
     _CF + "apostolic-fathers/iv.ii": (110, "c. 110 to 135",
                                       "I, Polycarp (Harrison's two letters)"),
@@ -298,6 +310,9 @@ _TREATISE = ("apostolic-fathers/viii.ii", "apostolic-fathers/viii.iii",
                                                      "v.vii", "v.viii", "v.ix")))
 FATHERS_GENRES = {
     **{_CF + k: "letter" for k in _LETTER},
+    _CF + "npnf206/v": "letter",
+    **{_CF + f"npnf206/vi.{k}": "treatise" for k in ("iv", "v", "vi", "vii", "viii", "ix")},
+    **{_CF + f"npnf206/vi.{k}": "other" for k in ("i", "ii", "iii")},
     **{_CF + k: "treatise" for k in _TREATISE},
     **{_CF + k: "commentary" for k in ("third-fourth-century/vi.ii", "third-century-3/iv.iv",
                                        "npnf110/iii", "npnf111/vi", "npnf111/vii",
@@ -427,6 +442,12 @@ TRANSLATION_BY_KEY = {
     "church-fathers/npnf213.xml#iii.vii": _GWYNN.format("J. B. Morris (1847)"),
     "church-fathers/npnf213.xml#iii.viii": _GWYNN.format("A. Edward Johnston"),
     "church-fathers/npnf213.xml#iii.ix": _GWYNN.format("A. Edward Johnston"),
+    # NPNF2-06 (5.6a part 2): Lewis and Martley's draft, revised throughout by Fremantle
+    # (his preface).
+    **{f"church-fathers/npnf206.xml#{k}": "W. H. Fremantle, with G. Lewis and W. G. Martley "
+                                          "(1893)"
+       for k in ("v", "vi.i", "vi.ii", "vi.iii", "vi.iv", "vi.v", "vi.vi", "vi.vii", "vi.viii",
+                 "vi.ix", "vii")},
     # NPNF1-11 (5.6a): the Oxford translations of Acts and Romans, revised by Stevens.
     "church-fathers/npnf111.xml#vi": ("J. Walker, J. Sheppard and H. Browne, revised by "
                                       "George B. Stevens (1889)"),
