@@ -163,7 +163,7 @@ COUNTS = {
         'xviii.iv.x/from-p2b', 'xviii.iv.x/from-p2d', 'xviii.v.ii', 'xviii.v.iv',
         'xviii.v.xiv', 'xviii.v.xvii/from-p2b', 'xviii.vi.ii/from-p2b',
         'xviii.vi.ii/from-p2d', 'xviii.vi.ii/from-p2f', 'xviii.vi.ii/from-p5',
-        'xviii.vi.xx/from-p2b',)},
+        'xviii.vi.ii/from-p8b', 'xviii.vi.xx/from-p2b',)},
     **{('On Man’s Perfection in Righteousness', a): 1 for a in (
         'xiii.v', 'xiii.vii', 'xiii.viii', 'xiii.ix', 'xiii.x', 'xiii.xi', 'xiii.xii',
         'xiii.xiii', 'xiii.xiv', 'xiii.xv', 'xiii.xvi', 'xiii.xvii', 'xiii.xviii',
@@ -174,7 +174,7 @@ COUNTS = {
         'xii.xv/from-p2d', 'xii.xv/from-p2f', 'xii.xvi/from-p2b', 'xii.xx/from-p2b',
         'xii.xxv/from-p2b', 'xii.xxvii/from-p2b', 'xii.xxvii/from-p2d',
         'xii.xxxiii/from-p3b', 'xii.xxxiii/from-p3d', 'xii.xxxvii/from-p2b',
-        'xii.xxxvii/from-p2d', 'xii.xxxviii', 'xii.xlvi', 'xii.xlvii/from-p2b',
+        'xii.xxxvii/from-p2d', 'xii.xxxviii/from-p2b', 'xii.xlvi', 'xii.xlvii/from-p2b',
         'xii.xlviii/from-p2b', 'xii.xlviii/from-p2d', 'xii.lii/from-p2b', 'xii.liii',
         'xii.lv/from-p2b', 'xii.lvi/from-p2b', 'xii.lvi/from-p2d', 'xii.lvii/from-p2b',
         'xii.lvii/from-p2d', 'xii.lvii/from-p2f', 'xii.lix/from-p2b', 'xii.lx/from-p2b',

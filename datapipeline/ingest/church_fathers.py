@@ -2070,7 +2070,7 @@ _NPNF105_QUOTATIONS = (
     ('xviii.v.xiv-p2', '“that all the apostles or prophets are', 'some goodness in comparison with criminal men.”', *_BISHOPS),
     ('xviii.v.xvii-p2', '“that we say that after the resurrection', 'of God, which they would not here;”', *_BISHOPS),
     ('xviii.vi.ii-p2', '“That God is the Maker of all', 'not from nature, but from the will.”', *_BISHOPS),
-    ('xviii.vi.ii-p2', '“that they say that baptism is necessary', 'as far as pertains to His infancy;”', *_BISHOPS),
+    ('xviii.vi.ii-p2', '“that they say that baptism is necessary', 'in the laver of regeneration.”', *_BISHOPS),
     ('xviii.vi.ii-p2', '“that nothing of evil passed from Adam', 'of merits which arises from human liberty.”', *_BISHOPS),
     ('xviii.vi.ii-p5', '“that the old law was, according to', 'the saints, life eternal could be conferred.”', *_BISHOPS),
     ('xviii.vi.ii-p6', '“that free will has not perished,', 'no acceptance of persons with God.”', *_BISHOPS),
@@ -2168,6 +2168,10 @@ _LEAD_IN_FILES = frozenset({"npnf105.xml"})
 _SAYING = re.compile(r"\b(?:say|says|said|saying|writes|writing|declare|declares|stated|"
                      r"remark|adds|enumerates|words)\b")
 _LEAD_IN_MAX = 60
+# Lead-ins that are Augustine's remark on the words, though they name the saying: "Well,
+# but what does he mean when he says:" (Nature and Grace 38), "they conceal themselves,
+# saying" (Against Two Letters IV.2).
+_NOT_LEAD_INS = frozenset({"xii.xxxviii-p2", "xviii.vi.ii-p8"})
 
 
 def _note_spans(p) -> list[tuple[int, int]]:
@@ -2228,7 +2232,7 @@ def _split_quotations(filename, root, parent_map) -> None:
             stop = spans[k + 1][0] if k + 1 < len(spans) else len(text)
             if b < stop and _CLOSING_ONLY.match(text[b:stop]):
                 spans[k] = (a, stop, who)
-        if filename in _LEAD_IN_FILES:
+        if filename in _LEAD_IN_FILES and pid not in _NOT_LEAD_INS:
             joined = []
             for a, b, who in spans:
                 before = joined[-1][1] if joined else 0

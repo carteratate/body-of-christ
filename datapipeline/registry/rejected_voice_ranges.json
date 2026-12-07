@@ -1731,6 +1731,15 @@
   "collection": "church-fathers",
   "document_id": "57b1d25a-10e8-5ead-a8b7-18a1f8077789",
   "title": "Against Two Letters of the Pelagians",
+  "first_anchor": "xviii.vi.ii/from-p8b",
+  "last_anchor": "xviii.vi.ii/from-p8b",
+  "label": "The Pelagian bishops' letter to Thessalonica; answered by Augustine",
+  "basis": "The words of the letter Julian of Eclanum and the Pelagian bishops with him sent to Thessalonica, which Augustine quotes in order to answer them; the work answers them in what follows."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "57b1d25a-10e8-5ead-a8b7-18a1f8077789",
+  "title": "Against Two Letters of the Pelagians",
   "first_anchor": "xviii.vi.xx/from-p2b",
   "last_anchor": "xviii.vi.xx/from-p2b",
   "label": "The Pelagian bishops' letter to Thessalonica; answered by Augustine",
@@ -3297,8 +3306,8 @@
   "collection": "church-fathers",
   "document_id": "846343e9-b4ec-53fd-a511-16c3c08124c3",
   "title": "On Nature and Grace",
-  "first_anchor": "xii.xxxviii",
-  "last_anchor": "xii.xxxviii",
+  "first_anchor": "xii.xxxviii/from-p2b",
+  "last_anchor": "xii.xxxviii/from-p2b",
   "label": "Pelagius, his book On Nature; answered by Augustine",
   "basis": "Pelagius's own words, from his writings and his answers at the synod of Diospolis, which Augustine quotes in order to answer them; the work answers them in what follows."
  },

@@ -1245,7 +1245,7 @@ def test_npnf105_credits_the_pelagians_augustine_answers():
     # quotations of one speaker his short lead-in links stay one passage.
     assert counts == {"Pelagius": 76, "Julian of Eclanum": 38, "Caelestius": 23,
                       "Vincentius Victor": 23,
-                      "Julian of Eclanum and the Pelagian bishops": 12}, counts
+                      "Julian of Eclanum and the Pelagian bishops": 13}, counts
     # The widow extracts read out as a charge at Diospolis, which Pelagius denied writing,
     # stay Augustine's report; his own answer is his.
     assert not any(who == "Pelagius" and "In thee piety may find" in p.content
