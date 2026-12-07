@@ -77,6 +77,7 @@ def test_the_documents_under_the_collection_key():
                             "Revelations of Divine Love",
                             "Some Letters of Saint Bernard",
                             "St. Francis of Assisi",
+                            "Ten Reasons",
                             "The Adornment of the Spiritual Marriage, The Sparkling Stone, "
                             "The Book of Supreme Truth",
                             "The Autobiography of St. Ignatius",
@@ -114,7 +115,7 @@ def test_the_documents_under_the_collection_key():
                             "John Tauler", "John of Ruusbroec",
                             "Richard Rolle", "Mechthild of Magdeburg", "Robert Hugh Benson",
                             "Henry Edward Manning", "James Gibbons",
-                            "Joseph Rickaby", "Hilaire Belloc")
+                            "Joseph Rickaby", "Hilaire Belloc", "Edmund Campion")
         # The source key is the file's path under sources/.
         assert "../" + d.metadata["source_key"] == d.metadata["source_file"]
     assert (_castle().year, _life().year) == (1577, 1565)
@@ -2064,3 +2065,35 @@ def test_embedded_notes_are_taken_out_and_numbered():
                                   ("Three [Footnote: b.]", False)], style)
     assert paras == [("One[1] two.", False), ("Three[2]", False)]
     assert notes == [("1", "a note.", 1), ("2", "b.", 2)]
+
+
+# --------------------------------------------------------------------------- Campion
+
+
+def test_ten_reasons_is_the_translation_only():
+    doc = _built()["Ten Reasons"]
+    labels = _labels(doc)
+    assert labels[:2] == ["Preface", "First Reason. Holy Writ"]
+    assert labels[-1] == "Conclusion" and len(labels) == 12
+    assert (doc.year, doc.translation) == (1581, "Joseph Rickaby (1910)")
+    text = _text(doc)
+    # Pollen's introduction, the Latin text and the translator's preface are out.
+    for gone in ("Mark Anthony Muret", "EPISTOLA", "This is no dry controversial divinity",
+                 "transcriber", "THE END"):
+        assert gone not in text, gone
+    assert "men of letters [lilleratorum] and call him" in text
+    # Rickaby's seven notes are counted at their callers in the translation.
+    assert sum(p.metadata.get("editor_note_count", 0) for p in doc.passages) == 7
+    assert "[1]" not in text
+
+
+def test_notes_are_read_from_their_begin():
+    import re as _re
+    from ingest import gutenberg_text as G
+    style = G.NoteStyle(note=_re.compile(r"^\[Footnote (\d+): (.*?)\]$", _re.S), inline=True,
+                        begin="B")
+    paras, notes = G.split_notes([("A[1]", False), ("[Footnote 1: old.]", False), ("B", False),
+                                  ("C[1]", False), ("[Footnote 1: new.]", False)], style)
+    assert [t for t, _ in paras] == ["A[1]", "[Footnote 1: old.]", "B", "C[1]"]
+    calls = G.match_notes([t for t, _ in paras], notes, style)
+    assert list(calls) == [(3, 1)] and calls[(3, 1)][0] == "new."

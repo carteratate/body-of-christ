@@ -603,6 +603,12 @@ Webb translated from Gerberon's edition as Migne reprints it (PL 158; his introd
 
 **Rule A.** Belloc was a Catholic from birth; no Church act concerns the book. Nothing applies.
 
+## Addendum (5.6b, 6 Dec 2026): Campion's Ten Reasons (Rationes Decem, 1581), in Rickaby's English (1910)
+
+**Rule H.** The *Rationes Decem* are St Edmund Campion's own, printed secretly at Stonor Park in 1581 and left in the benches of St Mary's, Oxford, at the Commencement of 27 June 1581, as Pollen's introduction to this edition relates. Rickaby's translation is the fifth into English (Pollen's note).
+
+**Rule A.** Campion was martyred at Tyburn on 1 December 1581; he was beatified in 1886 and canonised in 1970 among the Forty Martyrs of England and Wales. No Church act concerns the book. Nothing applies.
+
 ## Files
 
 - `datapipeline/registry/rule_a_R1.json`: 216 entries, as described above, and 16 more for Cyprian's correspondents since 3.1 (232).

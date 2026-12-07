@@ -580,6 +580,10 @@ TEXT_FIXES = {("desales-devout_life.xml", "iii.xvii-p2"): (("upon to you", "open
                                         "seen, is a constant quantity everywhere, (s. iv., n. 7, "
                                         "p. 322).", "of every polity even in the most infantine "
                                         "condition."),),
+              # Campion's Ten Reasons: the transcriber's note inside the Latin word the
+              # translation prints in brackets.
+              ("pg13133.txt", "p392"): ((" {transcribers note: the Latin is interpolated "
+                                         "into the translation here}", ""),),
               # The editors' remarks Bernard's file prints in brackets or parentheses inside
               # the text: a cross-reference, three variant readings, a "[sic]" on the
               # print's misspelling, a gloss, an alternative rendering and "cited from
@@ -1157,6 +1161,10 @@ TEXT_APPARATUS = {
     "pg8442.txt": ((None, "INTRODUCTION THE CATHOLIC CONSCIENCE OF HISTORY"),
                    # The book's title repeated over Chapter I.
                    ("EUROPE AND THE FAITH", "I WHAT WAS THE ROMAN EMPIRE?")),
+    # Campion's Ten Reasons: the title page, Pollen's introduction and its notes, the Latin
+    # text and its notes, and Rickaby's translator's preface, before Campion's own preface
+    # in English; and "THE END." after the conclusion.
+    "pg13133.txt": ((None, "PREFACE."), ("THE END.", None)),
     "pg21859.txt": ((None, "PREFATORY NOTICE."),
                     ("THE TURKS.", ("I.", "THE MOTHER COUNTRY OF THE TURKS.")),
                     ("CHRONOLOGICAL TABLES.", None)),
@@ -2089,6 +2097,41 @@ def _belloc_chapters(root):
         return "text"
 
     return _text_chapters(_cut(paras, classify, "pg8442.txt", loose=False))
+
+
+# Ten Reasons (Rationes Decem, 1581), in Joseph Rickaby's translation (his preface dated
+# May 1910; the file names no publisher or year): Campion's preface, his ten Reasons and his
+# conclusion. Left out (`TEXT_APPARATUS`): the title page, J. H. Pollen's introduction,
+# the Latin text (rule E), Rickaby's preface, and "THE END."; Rickaby's notes (rule G),
+# printed after the translation; the notes before it, Pollen's and the Latin text's, are
+# not read (`NoteStyle.begin`). A Reason's number and its subject ("FIRST REASON",
+# "HOLY WRIT") lead it, level 1.
+_CAMPION_REASON = re.compile(r"^(FIRST|SECOND|THIRD|FOURTH|FIFTH|SIXTH|SEVENTH|EIGHTH|"
+                             r"NINTH|TENTH) REASON$")
+
+
+def _campion_chapters(root):
+    paras = list(root[0])
+    apparatus = text_apparatus("pg13133.txt", [_text(p) for p in paras])
+    state = {"reason": False}
+
+    def classify(k, text, unit):
+        if k in apparatus:
+            return "drop"
+        if text == "PREFACE.":
+            return _Unit(None, "Preface")
+        if text == "CONCLUSION":
+            return _Unit(None, "Conclusion")
+        if m := _CAMPION_REASON.match(text):
+            state["reason"] = True
+            return _Unit(None, f"{m.group(1).title()} Reason")
+        if state["reason"] and unit is not None and unit.body == 0:
+            state["reason"] = False
+            unit.label += ". " + _caps_title(text)
+            return "title"
+        return "text"
+
+    return _text_chapters(_cut(paras, classify, "pg13133.txt", loose=False))
 
 
 # The Idea of a University (no title page in the file): the preface; the nine discourses
@@ -3949,6 +3992,14 @@ WORKS: tuple[ThmlWork, ...] = (
              title_classes=frozenset({_HEADING_CLASS}), ebook=8442,
              note_style=gutenberg_text.NoteStyle(
                  embedded=re.compile(r"\s?\[Footnote: (.*?)\]", re.S))),
+    # Campion wrote the Rationes Decem in 1581, the year he was martyred.
+    ThmlWork(file="pg13133.txt", url="https://www.gutenberg.org/cache/epub/13133/pg13133.txt",
+             title="Ten Reasons", author="Edmund Campion", year=1581,
+             translation="Joseph Rickaby (1910)", chapters=_campion_chapters,
+             genre="treatise", title_classes=frozenset({_HEADING_CLASS}), ebook=13133,
+             note_style=gutenberg_text.NoteStyle(
+                 note=re.compile(r"^\[Footnote (\d+): (.*?)\]$", re.S), inline=True,
+                 begin="TRANSLATOR'S PREFACE.")),
     ThmlWork(file="pg48927.txt", url="https://www.gutenberg.org/cache/epub/48927/pg48927.txt",
              title="The Dream of Gerontius", author="John Henry Newman", year=1865,
              translation=None, chapters=_gerontius_chapters, genre="poem",

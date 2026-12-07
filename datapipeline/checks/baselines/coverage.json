@@ -1509,6 +1509,11 @@
    "covered_chars": 498724,
    "pct": 100.0
   },
+  "medieval/../theologians/pg13133.txt": {
+   "body_chars": 81750,
+   "covered_chars": 81415,
+   "pct": 99.59
+  },
   "medieval/../theologians/pg13871.txt": {
    "body_chars": 54995,
    "covered_chars": 54953,
@@ -5328,6 +5333,13 @@
    "body_chars": 15423,
    "covered_chars": 15423,
    "pct": 100.0
+  },
+  "e68d99a3-e066-5ac6-acb5-beae88e205d6": {
+   "collection": "medieval",
+   "source_file": "../theologians/pg13133.txt",
+   "body_chars": 81750,
+   "covered_chars": 81415,
+   "pct": 99.59
   },
   "e73bb326-8ba6-5334-b79e-3a15c9892581": {
    "collection": "church-fathers",

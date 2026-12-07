@@ -81564,6 +81564,25 @@
   "added_on": "2026-12-05"
  },
  {
+  "id": "rm-10655",
+  "scope": "class",
+  "collection": "medieval",
+  "document_id": "e68d99a3-e066-5ac6-acb5-beae88e205d6",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Joseph Rickaby's seven notes to his translation (Project Gutenberg prints them after it, \"[Footnote n: …]\"): Newman on the Fathers, the Latin behind his English, and asides; none opens with a Scripture reference; only their count is kept, as editor_note_count. One says he paraphrased a sentence of the Tenth Reason; that chapter carries a passage note instead.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 7
+  },
+  "judgment": null,
+  "added_by": "5.6b",
+  "added_on": "2026-12-06"
+ },
+ {
   "id": "rm-10645",
   "scope": "class",
   "collection": "medieval",
