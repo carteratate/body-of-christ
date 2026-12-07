@@ -522,6 +522,15 @@ _NPNF_NOTE_BRACKET = re.compile(r"^\[(?:See |N\.B\.|A long passage|al\.,|as we s
                                 r"|Other signatures\]|Also\]$)")
 # The same comparison printed in parentheses, by (file, paragraph id): the span as printed.
 _NPNF_EDITOR_SPANS = {
+    # NPNF1-06: the translator's source line under a verse Augustine quotes in the Harmony
+    # of the Gospels I ("—Virgil's Aeneid, viii. 320–324, Conington's trans."), each its own
+    # paragraph; the Sermons give the same as notes.
+    **{("npnf106.xml", pid): (line,) for pid, line in (
+        ("vi.iv.xxiii-p4", "\u2014Virgil\u2019s Eclogues, iii. v. 60;"),
+        ("vi.iv.xxiii-p10", "\u2014Virgil\u2019s Georgics, ii. 325."),
+        ("vi.iv.xxiii-p22", "\u2014Eclogue, ix. ver. 47."),
+        ("vi.iv.xxiii-p38", "\u2014Virgil\u2019s \u00c6neid, viii. 320\u2013324, Conington\u2019s trans."),
+        ("vi.iv.xxx-p8", "\u2014Lucan, Book ii. towards the end."))},
     ("npnf208.xml", "vii.vi-p56"): (" (A.V., “of” instead of “through a woman”)",),
     # The translator's source line under Gregory's quotation of Homer (Letter V).
     ("npnf207.xml", "iv.iii.iv-p6"): ("—Od. viii. 492.",),
@@ -1859,6 +1868,10 @@ _SERMON_HEAD_CLASSES = frozenset({"c18", "c20", "c33", "c1", "c38", "c55", "c56"
 _SERMON_NUMBER = re.compile(r"^Sermon ([IVXLC]+)\.?$")
 _SERMON_BENEDICTINE = re.compile(r"^\[([IVXLC]+)\.\s*Ben(?:\.|edictine Edition\.)\]$")
 _SERMON_TITLE_CLASSES = frozenset({"c38", "c55", "c56", "c58"})
+# The volume prints the Benedictine sermons 51 to 147 in order: Sermon N is Ben. N + 50. One
+# bracket misprints it: Sermon LXII, on the great supper (Luke xiv. 16), is Ben. 112, not
+# "[XCII. Ben.]", which is Sermon XLII's.
+_SERMON_BENEDICTINE_MISPRINTS = {"vii.lxiv": 92}
 
 
 def _roman_value(numeral: str) -> int:
@@ -1888,7 +1901,12 @@ def _augustine_sermon_head(filename, elem, parent_map=None) -> _Head:
             title = t.rstrip(" .")
     if number is None or benedictine is None:
         raise ValueError(f"{elem.get('id')}: no sermon number or Benedictine number")
-    return _Head(f"{number} (Ben. {benedictine})", title, head)
+    expected = _roman_value(number.split()[1]) + 50
+    if benedictine != expected and _SERMON_BENEDICTINE_MISPRINTS.get(elem.get("id")) \
+            != benedictine:
+        raise ValueError(f"{elem.get('id')}: {number} printed as Ben. {benedictine}, "
+                         f"not {expected}")
+    return _Head(f"{number} (Ben. {expected})", title, head)
 
 
 def _augustine_treatise_head(filename, elem, parent_map=None) -> _Head:

@@ -1302,6 +1302,8 @@ def test_npnf106_builds_the_gospel_works_and_sermons():
     # Each sermon a work, by its number and the Benedictine number scholars cite.
     titles = [w.title for w in sermons.works]
     assert titles[0] == "Sermon I (Ben. 51)" and "Sermon XCVII (Ben. 147)" in titles
+    # Sermon LXII's bracket misprints its Benedictine number as XCII.
+    assert "Sermon LXII (Ben. 112)" in titles and titles.count("Sermon XLII (Ben. 92)") == 1
     first = sermons.passages[0]
     assert first.chapter_label.startswith("Sermon I (Ben. 51) · Of the agreement of the")
     assert first.content.startswith("1. May He, beloved, fulfil your expectation")
@@ -1321,6 +1323,8 @@ def test_npnf106_builds_the_gospel_works_and_sermons():
     assert "Benedictine Edition" not in text and "[LII. Ben.]" not in text
     assert "Delivered at the Table of St. Cyprian" not in text
     assert "The treatise opens with a short statement" not in text
+    # The translator's source lines under Augustine's verse quotations go.
+    assert "Conington" not in text and "Lucan, Book ii" not in text
     # Lost spaces put back.
     assert "earth!and" not in text and "Passion,when" not in text
 
