@@ -1888,5 +1888,6 @@ def test_patmores_unknown_eros_and_principle_in_art():
     assert ("I", 2) in [(styles.content[m["at"]:m["end"]], m.get("level"))
                         for m in styles.metadata.get("headings") or []]
     # The verse an essay quotes keeps its lines.
-    assert "\nPinnacled dim in the intense inane" in _text(docs["Principle in Art"])
+    assert "You must love him ere to you\nHe will seem worthy of your love," in _text(
+        docs["Principle in Art"])                      # Wordsworth, in Poetical Integrity
 
