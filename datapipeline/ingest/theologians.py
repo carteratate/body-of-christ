@@ -143,11 +143,12 @@ class ThmlWork:
     # transcription lacks, put in before that paragraph (`gutenberg_text.supplemented`).
     supplement: tuple[tuple[str, ...], str] | None = None
 
-    def supplement_path(self) -> tuple[tuple[str, ...], str] | None:
+    def supplement_path(self, base: str = _SRC) -> tuple[tuple[str, ...], str] | None:
+        """The supplement's pages under `base`, the folder the work's file is read from."""
         if self.supplement is None:
             return None
         pages, before = self.supplement
-        return tuple(os.path.join(_SRC, p) for p in pages), before
+        return tuple(os.path.join(base, p) for p in pages), before
 
     @property
     def source_key(self) -> str:
