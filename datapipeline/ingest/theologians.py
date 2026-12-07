@@ -2908,7 +2908,8 @@ def _balmes_chapters(root):
 # the title page, the contents, O. A. Brownson's introduction, the book's title repeated
 # under the first Book's heading, the volume's close and the transcriber's notes; the
 # footnotes ("[1]", references, rule G); the paragraphs his notes quote untranslated
-# (`_BALMES_FP_FOREIGN`, rule E).
+# (`_BALMES_FP_FOREIGN`, rule E), with Augustine's Latin and the speakers' lines over the
+# French letters of Leibniz and Clarke (`_BALMES_FP_LATIN`).
 _BALMES_FP_BOOK = re.compile(r"^BOOK (FIRST|SECOND|THIRD|FOURTH|FIFTH|SIXTH|SEVENTH|EIGHTH|"
                              r"NINTH|TENTH)\.$")
 _BALMES_FP_NOTES = re.compile(r"^NOTES? TO BOOK ([A-Z]+)\.$")
