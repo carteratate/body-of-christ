@@ -244,6 +244,10 @@ FATHERS_DATES = {
     _CF + "npnf114/iv": (391, "c. 391", "II (Spanish), John Chrysostom, p. 488"),
     _CF + "npnf114/v": (403, "403 or 404", "II (Spanish), John Chrysostom, p. 500"),
     _CF + "npnf113/v.vi": (381, "between 381 and 398", "II (Spanish), John Chrysostom, p. 500"),
+    # 5.6c: Cyril on S. John, "antes del año 429"; Quasten gives Jouassard's dating, begun
+    # in 425 and finished in 428.
+    _CF + "commentaryongosp01cyri-commentary-on-john": (
+        425, "425 to 428", "II (Spanish), Cyril of Alexandria, pp. 132-133"),
 }
 # Works inside a container, by (work_id, work_key), as FATHERS_DATES.
 FATHERS_WORK_DATES = {
@@ -319,7 +323,8 @@ FATHERS_GENRES = {
                                        "npnf112/iv", "npnf112/v",
                                        "npnf114/iv", "npnf114/v",
                                        *(f"npnf113/{d}" for d in ('iii.iii', 'iii.iv', 'iv.iii', 'iv.iv', 'iv.v', 'iv.vi', 'v.iii', 'v.iv', 'v.v', 'v.vi')),
-                                       "npnf204/xi.ii")},
+                                       "npnf204/xi.ii",
+                                       "commentaryongosp01cyri-commentary-on-john")},
     **{_CF + k: "sermon" for k in ("on-the-holy-trinity/iv.vii", "third-century-3/xi.ix",
                                    "third-century-3/xi.x", "npnf208/viii", "npnf207/ii",
                                    "npnf207/iii", "npnf210/iv.iii", "npnf212/ii.v",
