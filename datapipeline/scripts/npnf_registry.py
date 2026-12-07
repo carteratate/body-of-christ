@@ -267,11 +267,11 @@ RULE_A = {
         "church_acts": [], "decision": "include",
         "decision_basis": "Gregory of Nyssa was in communion when he wrote every work here "
                           "(bishop of Nyssa from 372; deposed by Arian bishops in 376 and "
-                          "restored in 378). Whole paragraphs mostly in the words of Eunomius, "
-                          "condemned by name (Constantinople II, 553, anathema 11), which he "
-                          "quotes to refute carry the rejected voice"
-                          + ("; Peter of Sebaste's reply is credited to him"
-                             if div == "viii.i" else "")
+                          "restored in 378)"
+                          + (". Whole paragraphs mostly in the words of Eunomius, condemned by "
+                             "name (Constantinople II, 553, anathema 11), which he quotes to "
+                             "refute carry the rejected voice; Peter of Sebaste's reply is "
+                             "credited to him" if div == "viii.i" else "")
                           + f" ({R1_NYSSA})."}
        for div in ('viii.i', 'viii.ii', 'viii.iii', 'viii.iv', 'viii.v', 'viii.vi', 'ix.ii', 'ix.iii', 'ix.iv', 'x.ii', 'x.iii', 'xi.ii', 'xii.ii', 'xii.iii', 'xiii')},
     **{f"church-fathers/npnf204/{div}": {

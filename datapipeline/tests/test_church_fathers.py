@@ -1469,6 +1469,10 @@ def test_npnf205_builds_gregory_of_nyssas_works(nyssa):
     assert authors["Letter II"] == "Peter of Sebaste"
     assert authors["Against Eunomius"] == "Gregory of Nyssa"
     assert _nyssa_labels(nyssa["x.ii"])[1].startswith("Chapter I. Wherein is a partial")
+    making = _nyssa_labels(nyssa["x.ii"])
+    assert making[27].startswith("Chapter XXVII. That it is possible")
+    letter = [p for p in nyssa["xiii"].passages if p.chapter_label.startswith("Letter XVII")]
+    assert letter[0].content.startswith("To the most discreet and devout Sisters")
     assert _nyssa_labels(nyssa["xiii"])[1] == "Letter II · To the City of Sebasteia"
     for d in nyssa.values():
         refs = [p.reference for p in d.passages]

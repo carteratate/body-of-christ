@@ -41,7 +41,9 @@ LETTER_TITLES = {"viii.i.i": ("Letter I", "Gregory to Peter, Bishop of Sebasteia
                  "viii.i.ii": ("Letter II", "Peter to Gregory")}
 # On the Making of Man's dedication to Peter, which the volume prints without a head, and
 # a title CCEL's div gives in straight quotes.
-NAMED = {"x.ii.ii.i": "To his brother Peter", "viii.v": "On \u201cNot Three Gods\u201d"}
+NAMED = {"x.ii.ii.i": "To his brother Peter", "viii.v": "On \u201cNot Three Gods\u201d",
+         # The sermon's own title, which the volume prints under the editors' one.
+         "xii.iii": "On the Baptism of Christ: A Sermon for the Day of the Lights"}
 
 
 @dataclass
@@ -104,7 +106,9 @@ def head(elem, parent_map) -> Head:
         t = _text(b)
         if (m := _LETTER.match(t)):
             return Head(f"Letter {m.group(1)}", m.group(2), lines)
-        if b.get("class") == "c49":
+        # Most chapter heads are c49; On the Making of Man's XXVII and XXVIII, and the
+        # Great Catechism's XXX, are printed in c50.
+        if b.get("class") in ("c49", "c50"):
             if (m := _NAMED.match(t)):
                 return Head(m.group(1), "", lines)
             if (m := _CHAPTER.match(t)):
@@ -119,8 +123,10 @@ def head(elem, parent_map) -> Head:
 class Quote:
     """A run of whole paragraphs of another writer's words Gregory quotes (first to last,
     ids without the div's prefix), in one section, credited to `writer` under `title`.
-    A paragraph counts when more than half of it is the writer's quoted words, measured
-    (5.6a's paragraph rule); quotations inside Gregory's own sentences stay his.
+    A paragraph counts when more than half of it, in characters, is the writer's quoted
+    words, measured and then read (5.6a's paragraph rule, measured in characters as for
+    NPNF2-06 and NPNF2-09): Book II §5, Eunomius's creed with Gregory's criticism, is 48.8%
+    and stays his. Quotations inside Gregory's own sentences stay his.
     `rejected` labels the words of Eunomius, condemned by name (Constantinople II, 553,
     anathema 11), which Gregory quotes to refute (Carter's rule for Jerome's opponents,
     5 Dec 2026)."""
@@ -166,8 +172,29 @@ def prepare(root, parent_map) -> None:
     CONTINUES.clear()
     HEADS.clear()
     divs = {e.get("id"): e for e in root.iter() if e.get("id")}
+    _split_greeting(divs, parent_map)
     for q in QUOTES:
         _cut_quote(q, divs, parent_map)
+
+
+# Letter XVII prints its greeting, Gregory's own words, in the head line after the
+# addressee: it becomes the letter's first paragraph, as the other letters' greetings are.
+GREETINGS = {"xiii.xviii-p1": "To the most discreet and devout Sisters"}
+
+
+def _split_greeting(divs, parent_map) -> None:
+    from xml.etree.ElementTree import Element
+    for pid, start in GREETINGS.items():
+        line = divs[pid]
+        greeting = next(i for i in line if i.tag == "i"
+                        and " ".join((i.text or "").split()).startswith(start))
+        line.remove(greeting)
+        greeting.tail = None
+        para = Element("p", {"class": "c14", "id": f"{pid}-greeting"})
+        para.append(greeting)
+        parent = parent_map[line]
+        parent.insert(list(parent).index(line) + 1, para)
+        parent_map[para] = parent
 
 
 def _cut_quote(q: Quote, divs, parent_map) -> None:
