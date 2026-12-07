@@ -72,7 +72,9 @@ ITEM = "5.6a"
 # NPNF1-01 rm-18001 to rm-18299, NPNF1-04 rm-18301 to rm-18599, NPNF1-05 rm-18601 to
 # rm-18899, NPNF1-06 rm-18901 to rm-19199, NPNF1-07 rm-19201 to rm-19499, NPNF1-08
 # rm-19501 to rm-19799, and the two Chrysostom additions rm-19801 to rm-19999.
-IDS = ((18001, 18299),)
+# The follow-up correcting Basil's mislabelled Letters 348, 342 and 347 (Carter, 7 Dec
+# 2026) takes rm-21201 to rm-21299 of part 2's second block.
+IDS = ((21201, 21299),)
 COLLECTION = "church-fathers"
 NOTE_RULE = "common._p_text_without_notes"
 NOTE_DETAIL = ("Translator and editor footnotes (ThML <note>) printed inline in the passages; "
@@ -90,6 +92,8 @@ _LIBANIUS = ("Rule A: a letter of Libanius, the pagan sophist, to Basil; its aut
 # decision of 24 Nov 2026 (Decision log "Basil's Letter 8 (5.6a)"), labelled as his. The
 # removal IDs it had, rm-11522 to rm-11531, are retired, never given again.
 RETIRED_IDS = frozenset(f"rm-{n}" for n in range(11522, 11532))
+T_STAGIRIUS = ("Removed because its author, the sophist Stagirius, is not known to have "
+               "been a Christian.")
 T_DUPLICATE = ("Removed because this letter is Gregory of Nazianzus's Letter 66, which "
                "TheoCorpus gives in his own Select Letters.")
 T_EPHREM_HYMN = ("Removed because this hymn is Ephrem's Hymn XIII on the Nativity, which "
@@ -176,8 +180,17 @@ EXCLUDED = {
            for div in ("ix.xl", "ix.xli")},
         **{div: ("rule-a", _LIBANIUS, T_NOT_CHRISTIAN, None)
            for div in ("ix.cccxxxi", "ix.cccxxxiii", "ix.cccxxxv", "ix.cccxxxvi",
-                       "ix.cccxxxviii", "ix.cccxl", "ix.cccxli", "ix.cccxlii", "ix.cccxliv",
+                       "ix.cccxxxviii", "ix.cccxl", "ix.cccxli", "ix.cccxliv",
                        "ix.cccxlvii", "ix.cccxlix", "ix.cccl", "ix.ccclii", "ix.cccliii")},
+        # Letter 347, printed as Libanius's, is the sophist Stagirius's letter to Gregory of
+        # Nyssa (Pasquali 26), to which Letter 348, Gregory's, replies (Silvas, 2007): it
+        # stays out, Stagirius being possibly not a Christian (Carter, 7 Dec 2026).
+        "ix.cccxlii": ("rule-a",
+                       "Rule A: a letter of the sophist Stagirius to Gregory of Nyssa (Pasquali, "
+                       "Letter 26), transmitted among Basil's letters as Libanius's; Silvas "
+                       "(Gregory of Nyssa: The Letters, 2007) calls Stagirius possibly not a "
+                       "Christian, and errors fall toward exclusion (R1; Carter, 7 Dec 2026).",
+                       T_STAGIRIUS, None),
         # Letter 167 is Gregory of Nazianzus's Letter 66 (Fedwick), which NPNF2-07 prints in
         # his Select Letters (iv.iv.iii.v): one copy only, Gregory's (Carter, 24 Nov 2026).
         "ix.clxviii": ("duplicate",

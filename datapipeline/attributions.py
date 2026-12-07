@@ -260,6 +260,8 @@ for _work_id, _clavis in (("church-fathers/npnf208/vii", "CPG 2839"),
                           ("church-fathers/npnf208/viii", "CPG 2835"),
                           (_BASIL_LETTERS, "CPG 2900")):
     DOCUMENTS[_work_id] = {"certainty": "genuine", "clavis": _clavis, "basis": R1_BASIL}
+SILVAS = "A. M. Silvas, Gregory of Nyssa: The Letters (Brill, 2007), Letters 26 to 28"
+QUASTEN_BASIL_NYSSA = "Quasten, Patrología II (BAC 1978), p. 315"
 _NOT_BASIL = "Transmitted among Basil's letters, but not his."
 _NYSSA = "Transmitted among Basil's letters; scholars now assign it to Gregory of Nyssa."
 _NAZIANZUS = ("Transmitted among Basil's letters; Fedwick (1981) assigns it to Gregory of "
@@ -286,6 +288,20 @@ BASIL_LETTER_LABELS = {
                  "attribution_note": _NYSSA, "basis": f"{QUASTEN_BASIL}; {FEDWICK}"},
     "ix.cxc": {"author": "Gregory of Nyssa", "certainty": "disputed",
                "attribution_note": _NYSSA, "basis": f"{QUASTEN_BASIL}; {FEDWICK}"},
+    # Letters 348 and 342, printed as Basil's to Libanius: Gregory of Nyssa's Letter 27 and the
+    # first part of his Letter 28 (Pasquali), slightly altered by whoever placed them among
+    # the Libanius correspondence (Maas, 1912; Silvas, 2007). Carter, 7 Dec 2026 (Decision log
+    # "Mislabelled letters in Basil's volume (5.6a)").
+    "ix.cccxliii": {"author": "Gregory of Nyssa", "certainty": "genuine",
+                    "attribution_note": "Gregory of Nyssa's Letter 27 (Pasquali), to the "
+                                        "sophist Stagirius, transmitted among Basil's letters "
+                                        "as a letter to Libanius.",
+                    "basis": f"{SILVAS}; {QUASTEN_BASIL_NYSSA} (Maas)"},
+    "ix.cccxxxvii": {"author": "Gregory of Nyssa", "certainty": "genuine",
+                     "attribution_note": "The first part of Gregory of Nyssa's Letter 28 "
+                                         "(Pasquali), transmitted among Basil's letters as a "
+                                         "letter to Libanius.",
+                     "basis": f"{SILVAS}; {QUASTEN_BASIL_NYSSA} (Maas)"},
     # Gregory of Nazianzus: Letters 47 and 169 to 171 (166 and 321 print no text; 167, his
     # Letter 66, is retired as a duplicate of his own copy in NPNF2-07).
     "ix.xlviii": {"author": "Gregory of Nazianzus", "certainty": "disputed",
@@ -298,11 +314,12 @@ BASIL_LETTER_LABELS = {
              "attribution_note": _NAZIANZUS, "basis": FEDWICK}
        for div in ("ix.clxx", "ix.clxxi", "ix.clxxii")},
     # Basil's own letters to Libanius: Quasten counts 335 to 346 authentic, Fedwick lists
-    # these among the Dubia (342 among the Spuria). Limit 2 passes them as a Doctor's.
+    # these among the Dubia (342, among the Spuria, is Gregory of Nyssa's: above). Limit 2
+    # passes them as a Doctor's.
     **{div: {"author": "Basil", "certainty": "disputed",
              "attribution_note": _DOUBTFUL.format("Basil"),
              "basis": f"{QUASTEN_BASIL}; Fedwick (1981), Dubia and Spuria"}
-       for div in ("ix.cccxxx", "ix.cccxxxii", "ix.cccxxxiv", "ix.cccxxxvii", "ix.cccxxxix")},
+       for div in ("ix.cccxxx", "ix.cccxxxii", "ix.cccxxxiv", "ix.cccxxxix")},
     # Letter 187, the governor Antipater's reply to Letter 186, by its title line, as
     # 1.8c credits Cyprian's correspondents. No source records him as other than a
     # Christian, so rule A presumes him in communion.
@@ -318,8 +335,7 @@ BASIL_LETTER_LABELS = {
     # but 358 "spurious, or at least doubtful".
     **{div: {"author": "Pseudo-Basil", "certainty": "pseudonymous",
              "attribution_note": _NOT_BASIL, "basis": f"{FEDWICK}; {QUASTEN_BASIL}"}
-       for div in ("ix.cccxliii", "ix.cccxlv", "ix.cccxlvi", "ix.cccxlviii", "ix.cccli",
-                   "ix.cccliv")},
+       for div in ("ix.cccxlv", "ix.cccxlvi", "ix.cccxlviii", "ix.cccli", "ix.cccliv")},
     # Letter 197's second section, on Dionysius's relics (`_LETTER_PARTS`).
     "ix.cxcviii/2": {"author": "Pseudo-Basil", "certainty": "pseudonymous",
                      "attribution_note": "A later addition to Basil's letter to Ambrose.",
