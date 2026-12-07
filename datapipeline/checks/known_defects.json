@@ -15,10 +15,6 @@
   "fixed_by": "1.8e",
   "description": "93.01% covered: whole works holding their text directly in a div dropped (1.8e), and <verse> blocks (1.10b)"
  },
- "coverage.medieval.proslogium-monologium-and-cur-deus-homo.xml": {
-  "fixed_by": "5.6b",
-  "description": "90.26% covered: Gaunilo's reply with Anselm's answer (5.6b) dropped"
- },
  "sequence.bible_verses.duplicated:ESG/8": {
   "fixed_by": "1.4a",
   "description": "Esther 8:13 holds Greek addition E (4,183 characters, R3), longer than one card, so it is cut across two pieces (\"Esther 8:12–13\", \"Esther 8:13\"). 1.4a cannot shorten it: the Decision log (Esther additions numbering, R3) keeps WEB-C's verse numbers, so there are no lettered verses to cut at. Left for Carter to reassign or accept.",
@@ -140,54 +136,6 @@
   "fixed_by": "1.8e",
   "description": "whole work \"The Liturgy of the Blessed Apostles\" holds its text directly in its div and is dropped"
  },
- "sequence.thml_chapters.missing:medieval/proslogium-monologium-and-cur-deus-homo.xml#v.i": {
-  "fixed_by": "5.6b",
-  "description": "\"In Behalf of the Fool\" (Gaunilo's reply or Anselm's answer) is excluded; it comes in with 5.6b (Carter, 4 Nov 2026)"
- },
- "sequence.thml_chapters.missing:medieval/proslogium-monologium-and-cur-deus-homo.xml#v.ii": {
-  "fixed_by": "5.6b",
-  "description": "\"Anselm's Apologetic\" (Gaunilo's reply or Anselm's answer) is excluded; it comes in with 5.6b (Carter, 4 Nov 2026)"
- },
- "sequence.thml_chapters.missing:medieval/proslogium-monologium-and-cur-deus-homo.xml#v.ii.i": {
-  "fixed_by": "5.6b",
-  "description": "\"Chapter I\" (Gaunilo's reply or Anselm's answer) is excluded; it comes in with 5.6b (Carter, 4 Nov 2026)"
- },
- "sequence.thml_chapters.missing:medieval/proslogium-monologium-and-cur-deus-homo.xml#v.ii.ii": {
-  "fixed_by": "5.6b",
-  "description": "\"Chapter II\" (Gaunilo's reply or Anselm's answer) is excluded; it comes in with 5.6b (Carter, 4 Nov 2026)"
- },
- "sequence.thml_chapters.missing:medieval/proslogium-monologium-and-cur-deus-homo.xml#v.ii.iii": {
-  "fixed_by": "5.6b",
-  "description": "\"Chapter III\" (Gaunilo's reply or Anselm's answer) is excluded; it comes in with 5.6b (Carter, 4 Nov 2026)"
- },
- "sequence.thml_chapters.missing:medieval/proslogium-monologium-and-cur-deus-homo.xml#v.ii.iv": {
-  "fixed_by": "5.6b",
-  "description": "\"Chapter IV\" (Gaunilo's reply or Anselm's answer) is excluded; it comes in with 5.6b (Carter, 4 Nov 2026)"
- },
- "sequence.thml_chapters.missing:medieval/proslogium-monologium-and-cur-deus-homo.xml#v.ii.ix": {
-  "fixed_by": "5.6b",
-  "description": "\"Chapter IX\" (Gaunilo's reply or Anselm's answer) is excluded; it comes in with 5.6b (Carter, 4 Nov 2026)"
- },
- "sequence.thml_chapters.missing:medieval/proslogium-monologium-and-cur-deus-homo.xml#v.ii.v": {
-  "fixed_by": "5.6b",
-  "description": "\"Chapter V\" (Gaunilo's reply or Anselm's answer) is excluded; it comes in with 5.6b (Carter, 4 Nov 2026)"
- },
- "sequence.thml_chapters.missing:medieval/proslogium-monologium-and-cur-deus-homo.xml#v.ii.vi": {
-  "fixed_by": "5.6b",
-  "description": "\"Chapter VI\" (Gaunilo's reply or Anselm's answer) is excluded; it comes in with 5.6b (Carter, 4 Nov 2026)"
- },
- "sequence.thml_chapters.missing:medieval/proslogium-monologium-and-cur-deus-homo.xml#v.ii.vii": {
-  "fixed_by": "5.6b",
-  "description": "\"Chapter VII\" (Gaunilo's reply or Anselm's answer) is excluded; it comes in with 5.6b (Carter, 4 Nov 2026)"
- },
- "sequence.thml_chapters.missing:medieval/proslogium-monologium-and-cur-deus-homo.xml#v.ii.viii": {
-  "fixed_by": "5.6b",
-  "description": "\"Chapter VIII\" (Gaunilo's reply or Anselm's answer) is excluded; it comes in with 5.6b (Carter, 4 Nov 2026)"
- },
- "sequence.thml_chapters.missing:medieval/proslogium-monologium-and-cur-deus-homo.xml#v.ii.x": {
-  "fixed_by": "5.6b",
-  "description": "\"Chapter X\" (Gaunilo's reply or Anselm's answer) is excluded; it comes in with 5.6b (Carter, 4 Nov 2026)"
- },
  "coverage.roman-curia.considerations-regarding-proposals-to-give-legal-recognition-to-unions-between-homosexual-persons.html": {
   "fixed_by": "5.3a",
   "description": "76.86% covered: the page prints its note callers as plain \"(N)\" text, which the build removes and the coverage extractor keeps, so the sentences holding them do not match; the build holds every one of them, and leaves out only the signature line"
@@ -220,9 +168,78 @@
   "fixed_by": "5.3b",
   "description": "90.43% covered: the page's subtitle and its contents list (\"1. The Diocesan Bishop, High Priest of his Flock [19-25] ...\"), which the build leaves out, and [1.], which the check cannot match because its Preamble heading is printed between the number and the sentence; every numbered paragraph, [1.] to [186.], is built"
  },
+ "health.R12_note_caller:medieval/eaff0614-6667-5bf8-86a5-0c188f2781a6": {
+  "fixed_by": "5.6b",
+  "description": "Rickaby's Moral Philosophy prints citations the rule reads as note callers: Plato by Stephanus page (\"Rep. 558 D\", \"Gorgias, 525; Rep. 380 B\") and his own numbered references (\"(n. 4, condition [4])\", \"n. 4 [3]\"); none is a caller, and his notes are all removed and counted (rm-10656)",
+  "units": ["u7/from-p198", "u12/from-p419-2", "u21/from-p779", "u21/from-p809"]
+ },
  "health.R12_note_caller:roman-curia/078efd37-bdf3-5fc2-a605-6069671b61bb": {
   "fixed_by": "5.3b",
   "description": "Directory on Popular Piety §23: the page prints empty brackets where its Scripture references were lost (\"have mercy on me\\\" ( ); ... (...)\"); the text is kept as the page prints it, as the vatican.va basis asks (verbatim and complete)",
   "units": ["directory-on-popular-piety-and-the-liturgy/23"]
+ },
+ "coverage.roman-curia.instruction-on-prayers-for-healing.html": {
+  "fixed_by": "5.3a",
+  "description": "44.12% covered: the page's markup escapes characters it had already encoded twice (\"&Acirc;&laquo;\" for «, a dash and an opening quote as runs of \"&Acirc;\"), which the build repairs before parsing (ingest/roman_curia._DOUBLE_ENCODED) and the coverage extractor reads unrepaired, so every sentence holding one fails to match; checked mechanically against the repaired page, every body paragraph is built, and only the notes and the signature are left out (5.3a, Dec 2026)"
+ },
+ "coverage.roman-curia.notification-on-the-validity-of-baptism-conferred-by-the-christian-community.html": {
+  "fixed_by": "5.3a",
+  "description": "51.16% covered: the page's two-line text has its heading printed twice above it (\"Notification regarding the validity of the baptism conferred by the 'Christian Community' ...\"), which the build leaves out as the title; its whole text is built"
+ },
+ "coverage.roman-curia.responses-on-sterilization-in-catholic-hospitals.html": {
+  "fixed_by": "5.3a",
+  "description": "82.3% covered: the page's four endnotes, the first printed \"l.\" for \"1.\" so that the extractor reads them as body (the build ends before it, ingest/roman_curia._END_BEFORE), and the page's title block and signature lines, which the build leaves out and the coverage extractor reads as body text"
+ },
+ "coverage.roman-curia.responses-on-communion-by-intinction-and-under-the-species-of-wine-alone.html": {
+  "fixed_by": "5.3a",
+  "description": "84.66% covered: the page's title block and signature lines, which the build leaves out and the coverage extractor reads as body text"
+ },
+ "coverage.roman-curia.declaration-on-the-approval-of-translations-of-the-sacramental-formulas.html": {
+  "fixed_by": "5.3a",
+  "description": "85.55% covered: the page's title block and signature lines, which the build leaves out and the coverage extractor reads as body text, and its L'Osservatore Romano source line"
+ },
+ "coverage.roman-curia.letter-to-bishop-alan-clark-on-the-final-report-of-arcic.html": {
+  "fixed_by": "5.3a",
+  "description": "88.96% covered: the page's Latin heading, which the build leaves out (rule E), and the page's title block and signature lines, which the build leaves out and the coverage extractor reads as body text"
+ },
+ "coverage.roman-curia.decree-on-cases-in-which-impotence-renders-marriage-null.html": {
+  "fixed_by": "5.3a",
+  "description": "90.37% covered: the page's title block and signature lines, which the build leaves out and the coverage extractor reads as body text"
+ },
+ "coverage.roman-curia.notification-on-the-validity-of-baptism-conferred-in-the-new-church.html": {
+  "fixed_by": "5.3a",
+  "description": "90.88% covered: the page's signature line, which the build leaves out"
+ },
+ "coverage.roman-curia.cum-de-fragmentis.html": {
+  "fixed_by": "5.3a",
+  "description": "91.41% covered: the page's title block and signature lines, which the build leaves out and the coverage extractor reads as body text"
+ },
+ "coverage.roman-curia.letter-on-the-cremation-of-amputated-members-and-foetuses.html": {
+  "fixed_by": "5.3a",
+  "description": "91.44% covered: the page's Latin heading, which the build leaves out as its title (rule E)"
+ },
+ "coverage.roman-curia.observations-on-the-final-report-of-arcic.html": {
+  "fixed_by": "5.3a",
+  "description": "93.44% covered: the page's Latin heading, its contents list and its English title, which the build leaves out (it starts after the title, ingest/roman_curia._START_AFTER), and its three endnotes, which the extractor reads as body"
+ },
+ "coverage.roman-curia.decisions-on-the-translation-of-carnis-resurrectionem-in-the-apostles-creed.html": {
+  "fixed_by": "5.3a",
+  "description": "93.9% covered: the page's two title lines, which the build leaves out"
+ },
+ "coverage.roman-curia.declaration-on-the-status-of-catholics-becoming-freemasons.html": {
+  "fixed_by": "5.3a",
+  "description": "94.11% covered: the page's title block and signature lines, which the build leaves out and the coverage extractor reads as body text"
+ },
+ "coverage.roman-curia.notification-on-the-abolition-of-the-index-of-books.html": {
+  "fixed_by": "5.3a",
+  "description": "94.26% covered: the page's title block and signature lines, which the build leaves out and the coverage extractor reads as body text"
+ },
+ "coverage.roman-curia.circular-letter-on-low-gluten-altar-breads-and-mustum.html": {
+  "fixed_by": "5.3a",
+  "description": "94.5% covered: the page's title and its address to the presidents of the Episcopal Conferences, which the build leaves out with the title block"
+ },
+ "coverage.roman-curia.letter-to-ordinaries-on-the-norms-for-exorcism.html": {
+  "fixed_by": "5.3a",
+  "description": "94.83% covered: the page's title, salutation and signature, which the build leaves out"
  }
 }

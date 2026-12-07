@@ -295,7 +295,8 @@ vendored = pytest.mark.skipif(not _vendored, reason="canon-law not vendored")
 
 @pytest.fixture(scope="module")
 def doc():
-    return build_documents()[0]
+    import build_cache
+    return build_cache.cached(build_documents)[0]
 
 
 @pytest.fixture(scope="module")

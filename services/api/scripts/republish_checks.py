@@ -694,12 +694,23 @@ DOMINUS_IESUS = "d09c88a7-5862-5dcc-b58a-5b25ae34f07b"
 # 5.3b's liturgical norms.
 REDEMPTIONIS_SACRAMENTUM = "517aabdf-6c5b-5025-bc9b-7a0f17760e8a"
 POPULAR_PIETY_DIRECTORY = "078efd37-bdf3-5fc2-a605-6069671b61bb"
+# 5.3a's further DDF texts (Dec 2026).
+VENITE_AD_ME = "cc051d1b-45fa-587b-bcc5-26453a3085fd"
+PRAYERS_FOR_HEALING = "9fac0d34-03e5-5123-a977-cdfdcc72228f"
+LOW_GLUTEN_LETTER = "beee7aea-2bd5-5819-bef1-df81086ce411"
 FAMILIARIS_CONSORTIO = "335e3467-a3fa-598d-892d-a75664ee4e77"
 ORDINATIO_SACERDOTALIS = "638693a3-342c-5614-9c9a-dd6817faf862"
 CONFESSIONS = "7f04ae49-2ffe-5cdf-acd9-2b7e8576b441"
 INCARNATION = "cf235300-e37d-5a7a-a421-f50efff38355"
 OCTAVIUS = "9e93f3ef-cd33-598f-9aac-f2a5886d3e21"
 ARCHELAUS = "0e326c02-a623-538c-898b-56623197c955"
+# Athanasius (NPNF2-04, #565): the documents his works quote to refute, kept as rejected
+# voice (Carter, 3 Dec 2026; R1 addendum "Athanasius").
+ATHANASIUS_DE_SYNODIS = "74d752e6-92eb-5fa0-a504-a84e227a79b2"
+ATHANASIUS_LETTERS = "ffd7d4c3-305f-5935-992b-b88a0d379435"
+ATHANASIUS_DISCOURSES = "1d846573-7a08-5aef-973b-cd4ad32849e4"
+ATHANASIUS_DEFENCE = "265ed2dc-0450-523a-a28c-ccbf94b5f951"
+HISTORIA_ACEPHALA = "e077d1e6-6805-52c1-b9ce-4977418c32d3"
 CYPRIAN_EPISTLES = "aaf1a0e4-9bf5-5e26-9eaf-8f4f38ff60fe"
 TO_HIS_WIFE = "3717ce05-ad42-5ec3-b3ce-ff3964908e05"
 APPAREL_OF_WOMEN = "e73bb326-8ba6-5334-b79e-3a15c9892581"
@@ -1380,6 +1391,30 @@ CHECKS: list[Check] = [
         collections=("roman-curia",),
         expect=Some(Match(document=POPULAR_PIETY_DIRECTORY)),
     ),
+    # ---- 5.3a's further DDF texts answer the questions they were added for -------------
+    SearchCheck(
+        id="5.3a.transmission-of-faith", items="5.3a",
+        proves="A question on handing on the faith today is answered from Venite ad me.",
+        question="How can the Church pass on the faith to young people in a secular culture?",
+        collections=("roman-curia",),
+        expect=Some(Match(document=VENITE_AD_ME)),
+    ),
+    SearchCheck(
+        id="5.3a.healing-services", items="5.3a",
+        proves="A question on healing services is answered from the Instruction on Prayers "
+               "for Healing.",
+        question="Are healing services with a claimed charism of healing allowed in church?",
+        collections=("roman-curia",),
+        expect=Some(Match(document=PRAYERS_FOR_HEALING)),
+    ),
+    SearchCheck(
+        id="5.3a.gluten-free-hosts", items="5.3a",
+        proves="A question on celiac disease and Communion is answered from the low-gluten "
+               "letter.",
+        question="Can someone with celiac disease receive a gluten-free host?",
+        collections=("roman-curia",),
+        expect=Some(Match(document=LOW_GLUTEN_LETTER)),
+    ),
     SearchCheck(
         id="1.3d.ineffabilis-deus", items="1.3d, 2.4f",
         proves="Ineffabilis Deus is the 1855 printing, labelled as text from a scanned "
@@ -1479,8 +1514,8 @@ CHECKS: list[Check] = [
     # ---- 3.4 and 2.4d: rejected voices ------------------------------------------------
     SqlCheck(
         id="3.4.rejected-voice-ranges", items="3.4, 1.7",
-        proves="Exactly 3.4's passages, and the Summa's objections, carry the rejected "
-               "role.",
+        proves="Exactly 3.4's passages, the Summa's objections and the documents "
+               "Athanasius quotes to refute carry the rejected role.",
         sql=f"""
             SELECT c.document_id::text AS key, count(*) AS n
             FROM chunks c JOIN documents d ON d.id = c.document_id
@@ -1489,11 +1524,16 @@ CHECKS: list[Check] = [
         """,
         expect=CountsBy(
             {EXSURGE_DOMINE: 41, SYLLABUS: 80, CONSTANCE: 4, EPHESUS: 4, OCTAVIUS: 10,
-             ARCHELAUS: 11},
+             ARCHELAUS: 11, ATHANASIUS_DE_SYNODIS: 18, ATHANASIUS_LETTERS: 3,
+             ATHANASIUS_DISCOURSES: 1, ATHANASIUS_DEFENCE: 1, HISTORIA_ACEPHALA: 1},
             at_least={SUMMA: 10_000},
             names={EXSURGE_DOMINE: "Exsurge Domine", SYLLABUS: "Syllabus",
                    CONSTANCE: "Constance", EPHESUS: "Ephesus", OCTAVIUS: "Octavius",
-                   ARCHELAUS: "Acts of Archelaus", SUMMA: "Summa"},
+                   ARCHELAUS: "Acts of Archelaus", SUMMA: "Summa",
+                   ATHANASIUS_DE_SYNODIS: "De Synodis", ATHANASIUS_LETTERS: "Athanasius's Letters",
+                   ATHANASIUS_DISCOURSES: "Discourses against the Arians",
+                   ATHANASIUS_DEFENCE: "Defence against the Arians",
+                   HISTORIA_ACEPHALA: "Historia Acephala"},
         ),
     ),
     SearchCheck(
