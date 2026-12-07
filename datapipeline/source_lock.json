@@ -397,17 +397,6 @@
  },
  {
   "collection": "_incoming",
-  "path": "_incoming/theologians/gardner-cell.xml",
-  "sha256": "eba7c981f47f12c035ecaab2f89fad123574d7a9299a996163276abb193a08fb",
-  "bytes": 236948,
-  "url": "https://ccel.org/ccel/g/gardner/cell.xml",
-  "acquired": "2026-10-05",
-  "hashed_on": "2026-10-05",
-  "role": "vendored-unregistered",
-  "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
- },
- {
-  "collection": "_incoming",
   "path": "_incoming/theologians/gloriesofdivineg00sche_1/gloriesofdivineg00sche_1_djvu.txt",
   "sha256": "a07523d69ac4ff179da69e7a83a858d93d72eb306213341c524cce793df964ff",
   "bytes": 1021071,
@@ -540,43 +529,10 @@
  },
  {
   "collection": "_incoming",
-  "path": "_incoming/theologians/pg35811.txt",
-  "sha256": "8f7043270bcf7d3c1adc19d698a77bf3de074e3882c86180b8451983113245bd",
-  "bytes": 214851,
-  "url": "https://www.gutenberg.org/cache/epub/35811/pg35811.txt",
-  "acquired": "2026-10-05",
-  "hashed_on": "2026-10-05",
-  "role": "vendored-unregistered",
-  "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
- },
- {
-  "collection": "_incoming",
   "path": "_incoming/theologians/preparationforde00ligu/preparationforde00ligu_djvu.txt",
   "sha256": "7fbec376adadfeb0df6cb48d5b10300ff7a86b528241005889a40c5c86394ee7",
   "bytes": 802049,
   "url": "https://archive.org/download/preparationforde00ligu/preparationforde00ligu_djvu.txt",
-  "acquired": "2026-10-05",
-  "hashed_on": "2026-10-05",
-  "role": "vendored-unregistered",
-  "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
- },
- {
-  "collection": "_incoming",
-  "path": "_incoming/theologians/rolle-fire.xml",
-  "sha256": "d2225fe7a3af81444df3073e2512ef14a60672241f62e7436f82e17b0358bad1",
-  "bytes": 523180,
-  "url": "https://ccel.org/ccel/r/rolle/fire.xml",
-  "acquired": "2026-10-05",
-  "hashed_on": "2026-10-05",
-  "role": "vendored-unregistered",
-  "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
- },
- {
-  "collection": "_incoming",
-  "path": "_incoming/theologians/ruysbroeck-adornment.xml",
-  "sha256": "64cf59936ef8a2c3f7fa93620dfe737a1aa772336bd65afa71fc0682b0d933d1",
-  "bytes": 503384,
-  "url": "https://ccel.org/ccel/r/ruysbroeck/adornment.xml",
   "acquired": "2026-10-05",
   "hashed_on": "2026-10-05",
   "role": "vendored-unregistered",
@@ -7705,6 +7661,16 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/gardner-cell.xml",
+  "sha256": "eba7c981f47f12c035ecaab2f89fad123574d7a9299a996163276abb193a08fb",
+  "bytes": 236948,
+  "url": "https://ccel.org/ccel/g/gardner/cell.xml",
+  "acquired": "2026-10-05",
+  "hashed_on": "2026-10-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/hilton-ladder.xml",
   "sha256": "7a189b96ee0620e426d7de8e365483657867626b15830bc22c49e1b1b3ac735c",
   "bytes": 743898,
@@ -7931,12 +7897,32 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/manning-grounds.xml",
+  "sha256": "c4467154f74ec31da9a38545d7b7f24e81b8cded48625b9ba0f2af7eacb05a0c",
+  "bytes": 153308,
+  "url": "https://ccel.org/ccel/m/manning_henry/grounds.xml",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/pascal-pensees.xml",
   "sha256": "37033b976d68c6efe1524ad2bfaf3da7f6c0f4ef94bd5d4228585390207938ff",
   "bytes": 732500,
   "url": "https://ccel.org/ccel/p/pascal/pensees.xml",
   "acquired": "2026-10-05",
   "hashed_on": "2026-10-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/pg13133.txt",
+  "sha256": "fc207fdfff6d911e6a6353035c55f681daa6711c24afb7221ae18a3c8b5ae326",
+  "bytes": 243422,
+  "url": "https://www.gutenberg.org/cache/epub/13133/pg13133.txt",
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-06",
   "role": "adapter-input"
  },
  {
@@ -7951,12 +7937,22 @@
  },
  {
   "collection": "theologians",
-  "path": "theologians/pg13133.txt",
-  "sha256": "fc207fdfff6d911e6a6353035c55f681daa6711c24afb7221ae18a3c8b5ae326",
-  "bytes": 243422,
-  "url": "https://www.gutenberg.org/cache/epub/13133/pg13133.txt",
-  "acquired": "2026-12-06",
-  "hashed_on": "2026-12-06",
+  "path": "theologians/pg16309.txt",
+  "sha256": "ffa165bd0230ec48adbc1a2a980c6be547ec98376292e7ffd22b2dbb7041df5d",
+  "bytes": 217052,
+  "url": "https://www.gutenberg.org/cache/epub/16309/pg16309.txt",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/pg18729.txt",
+  "sha256": "07e2b2a30fa30eaabbf03ed838e0a4ebd1246d1ffe0257a999d428edb5aed161",
+  "bytes": 128995,
+  "url": "https://www.gutenberg.org/cache/epub/18729/pg18729.txt",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
   "role": "adapter-input"
  },
  {
@@ -7991,6 +7987,16 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/pg27435.txt",
+  "sha256": "5ee9dbeb4ec27cde2146eedc74147d1d5893ca416d6098f60b9ad8b19807f3fe",
+  "bytes": 768353,
+  "url": "https://www.gutenberg.org/cache/epub/27435/pg27435.txt",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/pg34022.txt",
   "sha256": "73b8afc2096161cb1b45cc78cde11f459a29826674d8d4d1f3e5bb7a433ce241",
   "bytes": 815513,
@@ -8005,6 +8011,16 @@
   "sha256": "511dd486875d0ace44fa7b5ec7c2dce3df71f5efd94fac6c36bb715d134b75b5",
   "bytes": 845927,
   "url": "https://www.gutenberg.org/cache/epub/35110/pg35110.txt",
+  "acquired": "2026-10-05",
+  "hashed_on": "2026-10-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/pg35811.txt",
+  "sha256": "8f7043270bcf7d3c1adc19d698a77bf3de074e3882c86180b8451983113245bd",
+  "bytes": 214851,
+  "url": "https://www.gutenberg.org/cache/epub/35811/pg35811.txt",
   "acquired": "2026-10-05",
   "hashed_on": "2026-10-05",
   "role": "adapter-input"
@@ -8075,6 +8091,46 @@
   "sha256": "04d66187865db8c5f48d75f1898057d970f16a257df83ec772fc78724467bc0e",
   "bytes": 163703,
   "url": "https://www.gutenberg.org/cache/epub/76305/pg76305.txt",
+  "acquired": "2026-10-05",
+  "hashed_on": "2026-10-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/pg8103.txt",
+  "sha256": "04ea62ff3ee9090fdc408575fb0018dc70efded26e9c7490c04c127a24f2ba1d",
+  "bytes": 634246,
+  "url": "https://www.gutenberg.org/cache/epub/8103/pg8103.txt",
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-06",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/pg8442.txt",
+  "sha256": "c3f1d47684156b7dd45fee731eff572c81266d851906eaa0c668c30aefc1d01f",
+  "bytes": 429267,
+  "url": "https://www.gutenberg.org/cache/epub/8442/pg8442.txt",
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-06",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/rolle-fire.xml",
+  "sha256": "d2225fe7a3af81444df3073e2512ef14a60672241f62e7436f82e17b0358bad1",
+  "bytes": 523180,
+  "url": "https://ccel.org/ccel/r/rolle/fire.xml",
+  "acquired": "2026-10-05",
+  "hashed_on": "2026-10-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/ruysbroeck-adornment.xml",
+  "sha256": "64cf59936ef8a2c3f7fa93620dfe737a1aa772336bd65afa71fc0682b0d933d1",
+  "bytes": 503384,
+  "url": "https://ccel.org/ccel/r/ruysbroeck/adornment.xml",
   "acquired": "2026-10-05",
   "hashed_on": "2026-10-05",
   "role": "adapter-input"

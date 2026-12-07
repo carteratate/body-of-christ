@@ -344,6 +344,12 @@ WORK_DATES = {
     # Scale of Perfection, which the corpus dates 1390 (`ingest.theologians.WORKS`).
     ("medieval/theologians-suso-wisdom", "ii.ii"): (1390, "c. 1390",
                                                     "the Scale's date, R1 addendum (5.6b)"),
+    # 5.6b: the Cell of Self-Knowledge's treatises, printed together in 1521 (Gardner's
+    # introduction, 1910; R1 addendum, 5 Dec 2026).
+    **{("medieval/theologians-gardner-cell", key): (None, display, "R1 addendum (5 Dec 2026)")
+       for key, display in (("iii", "14th century"), ("iv", "before 1380"),
+                            ("vi", "before 1396"), ("vii", "late 14th century"),
+                            ("viii", "late 14th century"), ("ix", "late 14th century"))},
 }
 
 

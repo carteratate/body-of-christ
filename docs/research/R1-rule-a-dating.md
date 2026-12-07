@@ -545,6 +545,64 @@ Webb translated from Gerberon's edition as Migne reprints it (PL 158; his introd
 
 **Rule A.** Tauler was a Dominican, never censured; the Holy Office's decree of 5 Feb 1688 concerns an Italian novena citing him, not his work (see the hit above). Nothing applies to the sermons built. Eckhart, whose propositions John XXII condemned (In agro dominico, 1329), is not built.
 
+## Addendum (5.6b, 5 Dec 2026): John of Ruusbroec, The Adornment of the Spiritual Marriage, The Sparkling Stone, The Book of Supreme Truth
+
+**Rule H.** All three are Ruusbroec's, in the Flemish of his own manuscripts (the Groenendaal codices), and none is doubted: the *Adornment* (*Die geestelike brulocht*, about 1335), *The Sparkling Stone* (*Vanden blinkenden steen*) and *The Book of Supreme Truth* (*Boecsken der verclaringhe*, also called the *Samuel*), which he wrote late in life to explain passages of the *Adornment* that had been misread. Underhill's introduction (1916) gives the same account.
+
+**Rule A.** Jean Gerson criticised the third book of the *Adornment* (about 1400) as tending to pantheism; Jan van Schoonhoven, a canon of Groenendaal, defended it, and no Church act followed. Ruusbroec's works were never on the Index. Pius X confirmed his cult (beatification) in 1908. Nothing applies.
+
+## Addendum (5.6b, 5 Dec 2026): Richard Rolle, The Fire of Love and The Mending of Life; The Cell of Self-Knowledge
+
+**Rule H, Rolle.** *Incendium Amoris* (about 1343) and *Emendatio Vitae* (about 1348-1349) are Rolle's, in Misyn's English of 1434-1435, as Comper's edition shows from the manuscripts (Corpus Christi College, Oxford, 236; Additional 37790). The Office of Rolle printed before them, its Legenda and Miracles, was written by the nuns of Hampole about 1380-1383, in the hope of his canonization; it is about him, not by him, and is left out.
+
+**Rule A, Rolle.** Rolle was never condemned; the office prepared for him was never authorised, and he was never canonized, but no Church act touches his works. Lollard writers later interpolated his English Psalter, a work not built here. Nothing applies.
+
+**Rule H, the Cell.** Gardner's introduction (1910): Benjamin is an English version of Richard of Saint Victor's *Benjamin Minor*, "certainly prior to Walter Hilton" (Horstman), with a close of the translator's own, and is ascribed with the Epistle of Prayer, the Epistle of Discretion and the treatise of discerning of spirits to the author of *The Cloud of Unknowing*, with whose works they travel in the manuscripts; the Doctrines are Catherine of Siena's sayings (she died in 1380) as Raymond of Capua's *Life* (finished 1395) gives them, by way of Caxton; the Song of Angels is Walter Hilton's (died 1396). The third treatise, extracts from the book of Margery Kempe printed by Wynkyn de Worde, is left out as the spec says.
+
+**Rule A, the Cell.** Catherine of Siena is a Doctor; Hilton, Richard of Saint Victor and the Cloud's author have no censure on record (Hilton and the Cloud are already in the corpus). Nothing applies.
+
+## Addendum (5.6b, 5 Dec 2026): Mechthild of Magdeburg, The Flowing Light of the Godhead (Bevan's selections)
+
+**Rule H.** *Das fließende Licht der Gottheit* is Mechthild's own, written about 1250 to 1282, its first six books as a Beguine at Magdeburg and the seventh at Helfta, gathered by her confessor Henry of Halle; it survives in Henry of Nördlingen's Alemannic version (Einsiedeln, Codex 277) and an earlier Latin translation. Bevan's titles are the book's chapter titles, as she says. Only her translated extracts are built; her own chapters about Mechthild are hers.
+
+**Rule A.** Mechthild was never condemned; her book drew criticism in her lifetime, which she records, but no Church act. She died at Helfta about 1282 (some date her death to 1294); she is venerated as a saint without formal canonization. Nothing applies.
+
+## Addendum (5.6b, 5 Dec 2026): Benson's Paradoxes of Catholicism (1913)
+
+**Rule H.** The sermons are Robert Hugh Benson's own, preached in England, in New York in Lent 1912 and as a course in S. Silvestro in Capite, Rome, in Lent 1913, as his preface (Easter 1913) says; the book prints them "in a much abbreviated form".
+
+**Rule A.** Benson, an Anglican clergyman, was received into the Catholic Church in September 1903 and ordained priest in 1904; the sermons are of 1912–1913, in his Catholic years, and he died in 1914. No Church act concerns the book. Nothing applies.
+
+## Addendum (5.6b, 5 Dec 2026): Manning's The Grounds of Faith (1852; the ninth edition)
+
+**Rule H.** The four lectures are Manning's own, given and published in 1852; the file is a later printing, the ninth edition, whose title page names him "Second Cardinal Archbishop of Westminster" (so after his creation as cardinal in 1875). CCEL's header gives "London: James Burns (1843)", the date of his Anglican sermons, which CCEL also holds; the text is the Catholic lectures.
+
+**Rule A.** Manning was received into the Catholic Church on 6 April 1851, so the lectures fall in his Catholic years. He was Archbishop of Westminster from 1865 and a cardinal from 1875; no Church act concerns this work. His Anglican sermons (CCEL `manning_henry/sermons01` to `sermons04`, 1843 to 1850) are before his reception and are not built. Nothing applies.
+
+## Addendum (5.6b, 5 Dec 2026): Benson's Lourdes (1914)
+
+**Rule H.** The account is Robert Hugh Benson's own, of a visit to Lourdes in August 1908, written for the *Ave Maria* and reprinted as a book in 1914 with his preface (Lent 1914).
+
+**Rule A.** Benson was received into the Catholic Church in September 1903; the visit and the book fall in his Catholic years, and the book carries a nihil obstat and an imprimatur (Southwark, 15 May 1914). No Church act concerns it. Nothing applies.
+
+## Addendum (5.6b, 5 Dec 2026): Gibbons's The Faith of Our Fathers (1876; the 1917 edition)
+
+**Rule H.** The book is James Gibbons's own, first published in December 1876, when he was Bishop of Richmond (the first preface is dated Richmond, 21 November 1876); he revised and enlarged it through its editions, and the file is the ninety-third (John Murphy, Baltimore, 1917), with his prefaces of 1879, 1895 and 1917.
+
+**Rule A.** Gibbons was a Catholic all his life; he was Archbishop of Baltimore from 1877 and a cardinal from 1886. No Church act concerns the book. Leo XIII's letter *Testem Benevolentiae* (1899), addressed to him, concerns the opinions called "Americanism", not this work. Nothing applies.
+
+## Addendum (5.6b, 6 Dec 2026): Rickaby's Moral Philosophy (1892; the fourth edition, 1918)
+
+**Rule H.** The manual is Joseph Rickaby's own, a volume of the Stonyhurst Philosophical Series (first edition 1892; his prefaces of 1905 and 1918).
+
+**Rule A.** Rickaby (1845–1932), an English Jesuit, was a Catholic all his life; the book carries the Society's and the diocese's nihil obstat, imprimi potest and imprimatur, and no Church act concerns it. Nothing applies.
+
+## Addendum (5.6b, 6 Dec 2026): Belloc's Europe and the Faith (1920)
+
+**Rule H.** The book is Hilaire Belloc's own (1920), his essay on the Faith as the soul of European history; the introduction states its thesis in the first person.
+
+**Rule A.** Belloc was a Catholic from birth; no Church act concerns the book. Nothing applies.
+
 ## Addendum (5.6b, 6 Dec 2026): Campion's Ten Reasons (Rationes Decem, 1581), in Rickaby's English (1910)
 
 **Rule H.** The *Rationes Decem* are St Edmund Campion's own, printed secretly at Stonor Park in 1581 and left in the benches of St Mary's, Oxford, at the Commencement of 27 June 1581, as Pollen's introduction to this edition relates. Rickaby's translation is the fifth into English (Pollen's note).
