@@ -8,7 +8,7 @@ import build_cache
 import registry
 from checks import source_text
 from ingest import church_fathers as cf
-from ingest import theologians
+from ingest import npnf211, theologians
 from ingest import stromata_chadwick
 from ingest.common import _block_text, _display_terminal_char, iter_chapters
 from ingest.church_fathers import build_documents, build_all
@@ -496,6 +496,9 @@ def test_volume_scope_matches_the_adapter():
     assert source_text.VOLUME_SCOPE == {
         f: (*cf.VOLUME_WORKS.get(f, ()), *(w.div for w in cf.NPNF_WORKS.get(f, ())))
         for f in files} | {f: (div,) for f, div in cf.REPLACING_WORKS} | {
+        # 5.6a part 2: NPNF2-11's works are read from more source divs than they are works
+        # (the Institutes' preface, the Conferences' second and third parts).
+        npnf211.FILE: npnf211.SOURCE_DIVS,
         # 5.6b: Webb's Devotions are read only where the adapter reads them.
         "../theologians/anselm-devotions.xml": theologians.DEVOTIONS_SCOPE,
         # 5.6b: Tauler's 1498 sermons are read only where the adapter reads them.
@@ -1680,7 +1683,7 @@ def test_npnf211_builds_vincent_and_cassian(cassian):
         "iv.vii": ("On the Incarnation of the Lord, Against Nestorius", "John Cassian")}
     institutes = _cassian_labels(cassian["iv.iii"])
     assert institutes[0] == "Preface"                        # to Castor, moved in
-    assert institutes[1] == "Book I, Chapter I. Of the Monk's Girdle"
+    assert institutes[1] == "Book I, Chapter I. Of the Monk\u2019s Girdle"   # as printed
     # The three parts of the Conferences are one document, each conference a work.
     conferences = cassian["iv.iv"]
     titles = [w.title for w in conferences.works]

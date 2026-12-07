@@ -281,7 +281,7 @@ VOLUME_SCOPE = {f"../{theologians.SOURCE_DIR}/anselm-devotions.xml": theologians
                                                               "iii.viii", "iii.ix"),
                 "npnf206.xml": ("v", "vi.i", "vi.ii", "vi.iii", "vi.iv", "vi.v", "vi.vi", "vi.vii",
                                 "vi.viii", "vi.ix", "vii"),
-                "npnf211.xml": ("iii", "iv.ii", "iv.iii", "iv.iv", "iv.v", "iv.vi", "iv.vii"),
+                "npnf211.xml": npnf211.SOURCE_DIVS,
                 "dionysius-works.xml": ("i.ii", "i.iii", "i.iv", "iii.ii", "iii.iii")}
 
 

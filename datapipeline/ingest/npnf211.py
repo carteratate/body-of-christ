@@ -33,6 +33,10 @@ INCARNATION = "iv.vii"
 # The Institutes' preface, to Castor (iv.ii), and the Conferences' second and third parts.
 _INSTITUTES_PREFACE = "iv.ii"
 _CONFERENCE_PARTS = ("iv.v", "iv.vi")
+# The source divs the works are read from, before `prepare` moves them: the coverage
+# check's scope (`checks.source_text.VOLUME_SCOPE`).
+SOURCE_DIVS = ("iii", _INSTITUTES_PREFACE, INSTITUTES, CONFERENCES, *_CONFERENCE_PARTS,
+               INCARNATION)
 
 _CHAPTER = re.compile(r"^Chapter\s+([IVXLC]+)\.?\s*(.*?)\.?$")
 _BOOK = re.compile(r"^Book\s+([IVXLC]+)\.?")

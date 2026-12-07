@@ -110,6 +110,16 @@
   "sha1": "bcc309e05d62f53328bb02e010094a691a28ec1a"
  },
  {
+  "document_id": "070d5bfd-d784-5ff1-9295-52c4d6eb768f",
+  "anchor": "iv.vi.iii.xvi",
+  "collection": "church-fathers",
+  "title": "The Conferences",
+  "language": "la",
+  "words": 31,
+  "starts": "useful ut conjunctionem femineam et palpationem",
+  "sha1": "24d6a9684b9941359a0b554fbb24e3030f869554"
+ },
+ {
   "document_id": "078efd37-bdf3-5fc2-a605-6069671b61bb",
   "anchor": "directory-on-popular-piety-and-the-liturgy/177",
   "collection": "roman-curia",
@@ -1568,6 +1578,16 @@
   "words": 35,
   "starts": "deo vobis collatis pias eleemosynas et",
   "sha1": "b91c5447f19b8ebf34221c3b4e58d26f93f49ce0"
+ },
+ {
+  "document_id": "4d47975b-8a93-5798-a3b3-3d81c69a5251",
+  "anchor": "iii.vi/after-p4",
+  "collection": "church-fathers",
+  "title": "The Commonitory",
+  "language": "la",
+  "words": 5,
+  "starts": "blotches non literas sed lituras",
+  "sha1": "7a5aea3598c4d46293c45f2144d69cb1f948b3d0"
  },
  {
   "document_id": "506ebe31-239c-509c-ba5e-b6c822d002df",
