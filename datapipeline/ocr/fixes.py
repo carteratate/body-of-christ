@@ -78,19 +78,26 @@ def apply_fixes(workdir: WorkDir, works_dir: Path = WORKS_DIR, **clean) -> int:
     return len(fixes)
 
 
+def frozen_form(workdir: WorkDir, gate: str | None = None, passages: list | None = None) -> dict:
+    """The work's passages (`passages`, else the work's own) as `freeze` writes them, which
+    an adapter reads."""
+    config = workdir.config
+    return {
+        "work": config.work,
+        "title": config.title,
+        "metadata": ocr_metadata(config.scan),
+        "gate": gate,
+        "passages": [{"id": p.id, "pages": list(p.pages), "leaves": list(p.leaves), "text": p.text,
+                      **({"continues": True} if p.continues else {})}
+                     for p in (passages if passages is not None else workdir.passages())],
+    }
+
+
 def freeze(workdir: WorkDir, texts_dir: Path = TEXTS_DIR) -> Path:
     """Write the work's final text with the gate's status at this moment."""
     config = workdir.config
     result = evaluate(workdir)
-    data = {
-        "work": config.work,
-        "title": config.title,
-        "metadata": ocr_metadata(config.scan),
-        "gate": result.status,
-        "passages": [{"id": p.id, "pages": p.pages, "leaves": p.leaves, "text": p.text,
-                      **({"continues": True} if p.continues else {})}
-                     for p in workdir.passages()],
-    }
+    data = frozen_form(workdir, result.status)
     texts_dir.mkdir(parents=True, exist_ok=True)
     path = texts_dir / f"{config.work}.json"
     path.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

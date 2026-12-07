@@ -105,6 +105,10 @@ class WorkConfig:
     unit_bounds: tuple[dict, ...] = ()  # bounded units: each text's first and last paragraph
     names: tuple[str, ...] = ()
     check_note: str = ""         # what the check page tells the person about this work's text
+    # "module:function" in the work's adapter that shows how a checked passage will read
+    # once built (`ocr/serve.py`): given the work's passages as `freeze` writes them and a
+    # passage's id, its paragraphs as published, each `(text, role)`.
+    reader_view: str | None = None
     model: str = "claude-sonnet-5-5"
     ceiling_usd: float = 2.00
     sample: SampleRule = field(default_factory=SampleRule)
