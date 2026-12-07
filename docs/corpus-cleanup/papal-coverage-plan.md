@@ -795,7 +795,8 @@ Benevolentiae* had a Deferrari extract to replace.
   - the clean-up;
   - Sonnet correction ($0.97 for all eight);
   - an Opus proofread of every passage against the page images (177 fixes, `*.fixes.json`);
-  - Carter's sampled check.
+  - Carter's sampled check: 45 passages (6, 5, 5, 5, 5, 5, 9 and 5), all matching, approved in chat
+    on 6 Dec 2026. Every work's gate passes.
 
   The frozen text is built as a printed-only document from `ingest/papal_printings.json`, as *Inter
   Cunctas* is. The printing numbers no paragraphs, so the units are its paragraphs in order
