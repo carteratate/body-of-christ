@@ -2396,8 +2396,8 @@ def _thompson_chapters(file: str):
 # block (`verse`). Patmore's three notes leave (rule G). And his essays Principle in Art
 # (George Bell, 1889; eBook 57192): his preface and the twenty-five essays, each a chapter
 # ("XXIV. Architectural Styles"); a number over text inside an essay is a section, level 2.
-# The odes of 1868 that open the book are dated 1868, as Champneys dates them, after his
-# reception in 1864 (Carter, 6 Dec 2026; R1 addendum).
+# The nine odes of 1868 (five in Book I, four in Book II) are dated 1868, as Champneys
+# dates them, after his reception in 1864 (Carter, 6 Dec 2026; R1 addendum).
 _PATMORE_POEM = re.compile(r"^([IVX]+)\.\s+(.+?)\.?$")
 _PATMORE_SECTIONS = {"BOOK I.": "Book I", "BOOK II.": "Book II", "AMELIA, ETC.": "Amelia, etc."}
 _PATMORE_AMELIA = frozenset({"AMELIA.", "L'ALLEGRO.", "REGINA COELI.", "THE OPEN SECRET.",
@@ -2432,13 +2432,11 @@ def _unknown_eros_chapters(root):
         if text in _PATMORE_SECTIONS:
             state["book"] = _PATMORE_SECTIONS[text]
             return _Unit(state["book"], "Section")
-        if paras[k].tag == "p" and state["book"] and (
-                (m := _PATMORE_POEM.match(text)) or text in _PATMORE_AMELIA):
-            title = m.group(2) if m and state["book"] != "Amelia, etc." else text
-            label = _patmore_title(title)
-            if m and state["book"] != "Amelia, etc.":
-                label = f"{m.group(1)}. {label}"
-            return _Unit(state["book"], label)
+        if paras[k].tag == "p" and state["book"] == "Amelia, etc." and text in _PATMORE_AMELIA:
+            return _Unit(state["book"], _patmore_title(text))
+        if paras[k].tag == "p" and state["book"] in ("Book I", "Book II") \
+                and (m := _PATMORE_POEM.match(text)):
+            return _Unit(state["book"], f"{m.group(1)}. {_patmore_title(m.group(2))}")
         if text == "COVENTRY PATMORE. HASTINGS, 1890.":
             return "text"                         # the preface's signature
         if paras[k].tag == "p" and (_caps(text) and len(text) < 60):
@@ -3457,7 +3455,8 @@ WORKS: tuple[ThmlWork, ...] = (
     ThmlWork(file="pg57192.txt", url="https://www.gutenberg.org/cache/epub/57192/pg57192.txt",
              title="Principle in Art", author="Coventry Patmore", year=1889, translation=None,
              chapters=_principle_in_art_chapters, genre="other",
-             title_classes=frozenset({_HEADING_CLASS}), ebook=57192),
+             title_classes=frozenset({_HEADING_CLASS}), ebook=57192,
+             verse=True),                      # its quotations of verse are indented
     # Thompson wrote in English: no translation (`card_notes.WRITTEN_IN_ENGLISH`). His notes
     # are called by their page number in braces ("{55}"), Meynell's in Selected by a letter.
     ThmlWork(file="pg1469.txt", url="https://www.gutenberg.org/cache/epub/1469/pg1469.txt",

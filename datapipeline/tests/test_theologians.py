@@ -1887,4 +1887,6 @@ def test_patmores_unknown_eros_and_principle_in_art():
                   if p.chapter_label == "XXIV. Architectural Styles")
     assert ("I", 2) in [(styles.content[m["at"]:m["end"]], m.get("level"))
                         for m in styles.metadata.get("headings") or []]
+    # The verse an essay quotes keeps its lines.
+    assert "\nPinnacled dim in the intense inane" in _text(docs["Principle in Art"])
 
