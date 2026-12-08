@@ -673,3 +673,5 @@ When Carter answers an entry, the implementer adds a line under it, `Answered <Y
 ### Phase 5
 
 - **R6, 5.2 and 5.6c** [Phase 5, some earlier]. All correspondence with rights holders: CCEL, ecatholic2000.com, NINS for the Newman Reader, and the Aquinas Institute if its Summa contra Gentiles text is used.
+
+- **5.6a (Bede, Ecclesiastical History)** [Phase 5, before this PR's publish]. Provisional, following precedent: (1) CCEL's copy does not print Bede's own preface, the dedication to King Ceolwulf, which Sellar has; the document starts at Book I, chapter 1, and the preface could be added later from a scan of Sellar's book (one download). (2) The Continuation of Bede after the closing prayer, annals by a later hand, is left out with the editor's note over it, as Parker's life of Titus after Dionysius's letters was (`_NPNF_TAILS`). (3) Genre `other`, as the corpus has no genre for a history. (4) Every square bracket in the text is Sellar's (notes, dates, cross-references, glosses) and goes (rule G). Recommended answer: keep as built; say if you want the preface downloaded.
