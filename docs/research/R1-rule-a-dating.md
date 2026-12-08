@@ -507,6 +507,38 @@ Robertson's own judgments, from introductions the build does not read, are copie
 
 **Rule A.** Bernard (Doctor, 1830) passes by limit 2. The one letter Eales prints by another writer, Letter XXXIV, is Hildebert of Lavardin's to Bernard: bishop of Le Mans from 1096 and archbishop of Tours from 1125 until his death in 1133, who defended the Church's rights against Louis VI ([Catholic Encyclopedia, "Hildebert of Lavardin"](https://www.newadvent.org/cathen/07350b.htm)). His hesitation to acknowledge Innocent II, which Letter XXXVI answers, was not a schism: no Church act names him. It stays, credited to him as its work's author.
 
+## Addendum (5.6a part 2, 6 Dec 2026): Hilary of Poitiers and John of Damascus (NPNF2-09)
+
+Sources: Quasten vol. IV (ed. Di Berardino), read in the Spanish edition, *Patrología* III (BAC 1981; archive.org `QUASTENPatrologiaIII`, search-inside), Hilary, pp. 46-59 and 94; Sanday's preface and Watson's introduction in the volume; Schaff-Herzog for John of Damascus.
+
+**Rule A.** Hilary is a Doctor (Pius IX, 1851) and John of Damascus a Doctor (Leo XIII, 1890): limit 2 passes both. Quasten doubts none of the four works (the three homilies are among those Jerome lists; only the homilies on the titles of Psalms 9 and 91 are doubted, and the volume has neither).
+
+**The creeds Hilary quotes (Carter, 6 Dec 2026).** Each is credited to its council:
+
+| Document | Where | Hilary | Result |
+|---|---|---|---|
+| The Blasphemy, Sirmium 357 | De Synodis §11 | condemns | credited, rejected voice |
+| Ancyra 358, twelve anathemas | §§12 to 25, each followed by his comment | explains as orthodox | credited, note "Quoted and defended by Hilary; not a creed the Church adopted." |
+| Antioch 341 (the Dedication Creed) | §§29 and 30 | defends | credited, the same note |
+| Philippopolis 343 (the Eastern bishops at Sardica) | §34 | defends | cut under rule A with a card note: the Council of Sardica deposed and anathematised their leaders by name (its encyclical, in Athanasius's Defence 49) |
+| Sirmium 351, against Photinus | §38, and its anathemas again in §§39 to 61 | commends | credited, the same note |
+| Nicaea 325 | §84 | approves | credited |
+| Arius's letter to Alexander | De Trinitate IV 12 and 13, VI 5 and 6 | condemns | credited, rejected voice |
+
+The caption Hilary sets over the Blasphemy names Hosius and Potamius; the volume's note says Hosius was forced to sign, and the title is given without names.
+
+**Dates.** Quasten: De Trinitate written in exile, c. 356 to 360 (pp. 46-49); De Synodis early 359 (pp. 50-51); the Homilies on the Psalms after his return, c. 361 to 367 (pp. 56-59). The Exposition, the third part of the Fount of Knowledge, dedicated to Cosmas of Maiuma (bishop from about 743), before John's death about 754.
+
+## Addendum (5.6a part 2, 7 Dec 2026): Gregory of Nyssa (NPNF2-05)
+
+Sources: Quasten vol. III, read in the Spanish edition, *Patrología* II (BAC 1978; archive.org `QUASTENPatrologaII`), Gregory of Nyssa, pp. 282-331; the 1893 printing's Contents of Volume V (archive.org `niceneandpostnic05unknuoft`), which names each work's translator; Silvas, *Gregory of Nyssa: The Letters* (Brill, 2007), for the Pasquali numbers.
+
+**Rule A.** Gregory was in communion when he wrote every work here: bishop of Nyssa from 372, deposed by an Arian synod in 376 and restored in 378, at the Council of Constantinople in 381, named by Theodosius's edict of 30 July 381 a standard of orthodoxy, and cited as an authority by Constantinople II and Pope Agatho. No council or pope condemned him or these works; Quasten (pp. 323-324) treats his apokatastasis as an error of speculation, not a condemned teaching. The other writers: Peter of Sebaste (his reply before Against Eunomius) and Basil (quoted), in communion; Eunomius, condemned by name at Constantinople II (553, anathema 11; Constantinople I's canon 1 names the Eunomians), whose whole paragraphs Gregory quotes to refute carry the rejected voice.
+
+**Authenticity.** Quasten doubts none: On the Holy Trinity, to Eustathius, is Gregory's (Mercati; p. 289), Basil's Letter 189 being its shorter version; On the Faith is genuine but lacks its opening and close; On Pilgrimages and On Infants' Early Deaths, once doubted, are accepted; no letter here is rejected (the letter to Flavian, once Nazianzen's, is now agreed to be Nyssa's).
+
+**Dates.** Quasten: Against Eunomius I c. 380, Books III to XII 381-383, Book II (the Refutation of Eunomius's Confession) 383 (p. 286); the Answer to Eunomius' Second Book c. 380-381 (p. 286); Not Three Gods probably 390, often dated 375 (p. 288); On Virginity 370-371 (p. 300); On the Making of Man 379 (pp. 293, 308); On the Soul and the Resurrection 379-380 (p. 290); the Great Catechism c. 385 (p. 291); Meletius 381 (p. 310); On the Baptism of Christ probably 383 (p. 308); On Pilgrimages c. 383 (p. 314). The volume's own table for the rest: On the Holy Spirit 377, To Eustathius 380, To Simplicius 375, On Infants 395.
+
 ## Addendum (5.6a, 4 Dec 2026): Chrysostom (NPNF1-13)
 
 **Rule A.** Chrysostom's commentary and homilies alone; limit 2 passes them.
@@ -551,6 +583,18 @@ Dates: Nisibene Hymns 350 to 373 (I to XXI 350 to 363, Gwynn after Bickell); The
 - Pagans, left out: Maximus of Madaura (XVI), who defends the city's gods against "the arch-martyr Namphanio (oh horror!)"; Nectarius of Calama (XC, CIII), pleading for the town after its pagan festival's riot against the church, whom Augustine's XCI and CIV answer as a pagan; and Volusianus (CXXXV), who asks for answers to steady "my hesitating acceptance" of Christian teaching and was baptized only when dying, in 437 (the Life of Melania).
 
 **Rule H.** No letter the volume translates is doubted. Letter LXXXVIII is the Catholic clergy of Hippo's, which Augustine is held to have written for them; it stays his. Genuine.
+
+## Addendum (5.6a, 6 Dec 2026): Augustine (NPNF1-04)
+
+**Rule A.** Augustine is a Doctor; limit 2 passes his works. The opponents his replies print to answer them are left out by rule A as writers (Faustus and Fortunatus, Manichaean teachers; Mani, the sect's founder; Petilian, Donatist bishop of Cirta). They stay only as the texts Augustine answers, credited to them, with the rejected voice (Decision log, "Opponents Augustine quotes at length", 5 Dec 2026). The bishops of the Council of Carthage (256), Cyprian among them, were in communion; their sentences on rebaptism carry the rejected voice because the Church did not follow them ("Cyprian and the Seventh Council of Carthage in On Baptism").
+
+**Rule H.** Quasten III (Spanish, ed. Di Berardino, pp. 452-458) lists all ten works as Augustine's; none is doubted. Genuine.
+
+## Addendum (5.6a, 7 Dec 2026): Augustine (NPNF1-05)
+
+**Rule A.** Augustine is a Doctor; limit 2 passes his works. The Pelagians his replies quote to answer them (Pelagius and Caelestius, condemned by Pope Zosimus's Tractoria in 418, and Julian of Eclanum and the bishops of his letter to Thessalonica, deposed for refusing to subscribe it) are left out by rule A as writers. Their words stay only as the texts Augustine answers, credited to them, with the rejected voice (Decision log, "Opponents Augustine quotes at length", 5 Dec 2026, and "Opponents' quotations in NPNF1-05", 7 Dec 2026). Vincentius Victor, a layman in communion whose books on the soul Augustine corrects, is credited the same way ("Vincentius Victor in On the Soul and Its Origin", Carter, 7 Dec 2026).
+
+**Rule H.** Quasten III (Spanish, ed. Di Berardino, pp. 460-467) lists all thirteen works as Augustine's; none is doubted. Genuine.
 
 ## Addendum (5.6b, 4 Dec 2026): Anselm's Devotions (Webb, 1903) and Gaunilo
 

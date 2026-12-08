@@ -2750,12 +2750,34 @@
  },
  {
   "collection": "church-fathers",
+  "path": "church-fathers/fivetomesagainst47cyri/fivetomesagainst47cyri_djvu.xml",
+  "sha256": "200e1b857a83b8cec2690c6a2bfff53ff41f4104e4ac0763656de8055205bd5f",
+  "bytes": 17342751,
+  "url": "https://archive.org/download/fivetomesagainst47cyri/fivetomesagainst47cyri_djvu.xml",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-06",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan (Cyril, LFC 47): the OCR the typed transcription is checked against (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/fivetomesagainst47cyri/fivetomesagainst47cyri_page_numbers.json",
+  "sha256": "45b18d88d2a796434ff0b7a1b99593410d777a0b26e892a6a32d9b3fc4a6bced",
+  "bytes": 89741,
+  "url": "https://archive.org/download/fivetomesagainst47cyri/fivetomesagainst47cyri_page_numbers.json",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-06",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan (Cyril, LFC 47): the OCR the typed transcription is checked against (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
   "path": "church-fathers/manifest.json",
-  "sha256": "b0b32e8b601885f7702845880cc9633e297f3ffe692b347028913c637a99247d",
-  "bytes": 6727,
+  "sha256": "ceedd7e49c2fe959a7a00699ee7517af65810e5d90e3583755fb6282713398b3",
+  "bytes": 7783,
   "url": null,
   "acquired": "unknown-before-2026-11-13",
-  "hashed_on": "2026-12-05",
+  "hashed_on": "2026-12-07",
   "role": "adapter-auxiliary"
  },
  {
@@ -2766,6 +2788,26 @@
   "url": "https://ccel.org/ccel/s/schaff/npnf101.xml",
   "acquired": "2026-12-05",
   "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/npnf104.xml",
+  "sha256": "978cdefc45de5bd5bce3aecb0f8e5bbd27129400f531c0c7b6dee88b17c677b9",
+  "bytes": 4362836,
+  "url": "https://ccel.org/ccel/s/schaff/npnf104.xml",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-06",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/npnf105.xml",
+  "sha256": "224f0e6a188ddfe691c1433c8db9a883755a9f030b71fede644d4af6c18ee63f",
+  "bytes": 4501690,
+  "url": "https://ccel.org/ccel/s/schaff/npnf105.xml",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-07",
   "role": "adapter-input"
  },
  {
@@ -2840,6 +2882,16 @@
  },
  {
   "collection": "church-fathers",
+  "path": "church-fathers/npnf205.xml",
+  "sha256": "43e87ed232457fd2d5862f72dd2d5d84fe1e8b69f4c3eec839bad04579327bf3",
+  "bytes": 4225695,
+  "url": "https://ccel.org/ccel/s/schaff/npnf205.xml",
+  "acquired": "2026-12-07",
+  "hashed_on": "2026-12-07",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "church-fathers",
   "path": "church-fathers/npnf206.xml",
   "sha256": "6bf37affb240f5a775995ab2353c00569b34990130c98649a358f30f37f41f8d",
   "bytes": 4444300,
@@ -2866,6 +2918,16 @@
   "url": "https://ccel.org/ccel/s/schaff/npnf208.xml",
   "acquired": "2026-10-05",
   "hashed_on": "2026-10-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/npnf209.xml",
+  "sha256": "b07e2fac0851444a42d2bbd11d39eb7384c518f6fd79e64b7f7bdc404e8a3cc7",
+  "bytes": 3088610,
+  "url": "https://ccel.org/ccel/s/schaff/npnf209.xml",
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-06",
   "role": "adapter-input"
  },
  {
@@ -2907,6 +2969,116 @@
   "acquired": "unknown-before-2026-09-29",
   "hashed_on": "2026-10-04",
   "role": "adapter-input"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-cyril/cyril_against_diodore_01_text.htm",
+  "sha256": "eb2f4abf6e3c0ffded96768888408e61c6e0eae59da644fbeffc209694bfa139",
+  "bytes": 47939,
+  "url": "https://www.tertullian.org/fathers/cyril_against_diodore_01_text.htm",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-06",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Cyril, LFC 47, public domain; the text of ocr/texts/lof-cyril-47-*.json, checked against the scan"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-cyril/cyril_against_nestorius_01_book1.htm",
+  "sha256": "aefee6d3f0a42f4c75ee1be603479ad9e7554298c229d9f304c57b344f1b7d42",
+  "bytes": 100823,
+  "url": "https://www.tertullian.org/fathers/cyril_against_nestorius_01_book1.htm",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-06",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Cyril, LFC 47, public domain; the text of ocr/texts/lof-cyril-47-*.json, checked against the scan"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-cyril/cyril_against_nestorius_02_book2.htm",
+  "sha256": "25ebe9c2e00a24002df687f29e48b73ade89ffac851e6b8f97f651c325ec9d9c",
+  "bytes": 114686,
+  "url": "https://www.tertullian.org/fathers/cyril_against_nestorius_02_book2.htm",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-06",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Cyril, LFC 47, public domain; the text of ocr/texts/lof-cyril-47-*.json, checked against the scan"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-cyril/cyril_against_nestorius_03_book3.htm",
+  "sha256": "033b745260e3cf0d4f42164547e8dd4e929b5eca5da8e95974eba6f13f6c440b",
+  "bytes": 102714,
+  "url": "https://www.tertullian.org/fathers/cyril_against_nestorius_03_book3.htm",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-06",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Cyril, LFC 47, public domain; the text of ocr/texts/lof-cyril-47-*.json, checked against the scan"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-cyril/cyril_against_nestorius_04_book4.htm",
+  "sha256": "32c5242f45e5a9b5296ee703cc28be875fe8d622488e3981fe1dbb22c26bce92",
+  "bytes": 77496,
+  "url": "https://www.tertullian.org/fathers/cyril_against_nestorius_04_book4.htm",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-06",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Cyril, LFC 47, public domain; the text of ocr/texts/lof-cyril-47-*.json, checked against the scan"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-cyril/cyril_against_nestorius_05_book5.htm",
+  "sha256": "0e17324525f71b4927cbc1379e8e8d6ebaeb338abce2b892bb4fd11932aa2784",
+  "bytes": 71058,
+  "url": "https://www.tertullian.org/fathers/cyril_against_nestorius_05_book5.htm",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-06",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Cyril, LFC 47, public domain; the text of ocr/texts/lof-cyril-47-*.json, checked against the scan"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-cyril/cyril_against_synousiasts_01_text.htm",
+  "sha256": "defffa726f1cfa73332af745704614823979b415428c916fc1c60c32fe0bb522",
+  "bytes": 40356,
+  "url": "https://www.tertullian.org/fathers/cyril_against_synousiasts_01_text.htm",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-06",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Cyril, LFC 47, public domain; the text of ocr/texts/lof-cyril-47-*.json, checked against the scan"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-cyril/cyril_against_theodore_01_text.htm",
+  "sha256": "c97cc91039e66a6ff45956cb33a1daf53ba2f7753526c917e2780a04ebeb121b",
+  "bytes": 37908,
+  "url": "https://www.tertullian.org/fathers/cyril_against_theodore_01_text.htm",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-06",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Cyril, LFC 47, public domain; the text of ocr/texts/lof-cyril-47-*.json, checked against the scan"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-cyril/cyril_against_theodore_02_text.htm",
+  "sha256": "028dcc4f70f5d5428b591692554ae1345ae9b801344a701a3ee222b2cb9c060a",
+  "bytes": 35114,
+  "url": "https://www.tertullian.org/fathers/cyril_against_theodore_02_text.htm",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-06",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Cyril, LFC 47, public domain; the text of ocr/texts/lof-cyril-47-*.json, checked against the scan"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-cyril/cyril_christ_is_one_01_text.htm",
+  "sha256": "ab5067e1a6adc03656b7cdc3b897f16506b35ebcc4b0fc283caa1b30bbac5ba6",
+  "bytes": 217927,
+  "url": "https://www.tertullian.org/fathers/cyril_christ_is_one_01_text.htm",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-06",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Cyril, LFC 47, public domain; the text of ocr/texts/lof-cyril-47-*.json, checked against the scan"
  },
  {
   "collection": "church-fathers",
@@ -3050,6 +3222,17 @@
   "hashed_on": "2026-12-05",
   "role": "vendored-unregistered",
   "note": "Roger Pearse's transcription of Cyril on S. John (LFC 43, 48), public domain; the text of ocr/texts/lof-cyril-john-*.json, checked against the scans"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-cyril/cyril_scholia_incarnation_01_text.htm",
+  "sha256": "39c04cb9b30efb6cccde364ebe647a3c9755b989d3c35e4e5b55df71155417b5",
+  "bytes": 140814,
+  "url": "https://www.tertullian.org/fathers/cyril_scholia_incarnation_01_text.htm",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-06",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Cyril, LFC 47, public domain; the text of ocr/texts/lof-cyril-47-*.json, checked against the scan"
  },
  {
   "collection": "church-fathers",
@@ -7879,6 +8062,28 @@
  },
  {
   "collection": "papal-documents",
+  "path": "papal-documents/greatencyclicall00cathuoft/greatencyclicall00cathuoft_djvu.xml",
+  "sha256": "da2fc2d4b1eefae32ffc4178a7ed55b6f08e37bedf94f914feba3fb617f470a3",
+  "bytes": 9867079,
+  "url": "https://archive.org/download/greatencyclicall00cathuoft/greatencyclicall00cathuoft_djvu.xml",
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-06",
+  "role": "vendored-unregistered",
+  "note": "on disk, not read by the collection's adapter"
+ },
+ {
+  "collection": "papal-documents",
+  "path": "papal-documents/greatencyclicall00cathuoft/greatencyclicall00cathuoft_page_numbers.json",
+  "sha256": "65cee0c50b5277eab08a91f171eccfaaba365787e5d1fcce24f16e99ef797281",
+  "bytes": 100462,
+  "url": "https://archive.org/download/greatencyclicall00cathuoft/greatencyclicall00cathuoft_page_numbers.json",
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-06",
+  "role": "vendored-unregistered",
+  "note": "on disk, not read by the collection's adapter"
+ },
+ {
+  "collection": "papal-documents",
   "path": "papal-documents/in-unitate-fidei.html",
   "sha256": "acbc53f346d09324dfdbff66e64a4d832dbea4d37802c9d68b89a6237e8d4632",
   "bytes": 68015,
@@ -7940,11 +8145,11 @@
  {
   "collection": "papal-documents",
   "path": "papal-documents/manifest.json",
-  "sha256": "feb7fd30fb96b6663a946714b4f0150e0347ed68e9927e21e7068054a151a952",
-  "bytes": 29235,
+  "sha256": "804868c4d3d126ffa039d2b5c995f7c583e64f697e2871afe3108885adb596fc",
+  "bytes": 29704,
   "url": null,
-  "acquired": "2026-12-03",
-  "hashed_on": "2026-12-05",
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-06",
   "role": "adapter-auxiliary"
  },
  {
@@ -8280,6 +8485,16 @@
   "role": "adapter-input"
  },
  {
+  "collection": "papal-documents",
+  "path": "papal-documents/vultum-dei-quaerere.pdf",
+  "sha256": "96dbb22af85c2c87c4a76c4671d86c89f4cce9ee664debaf5d24074d3215b6af",
+  "bytes": 1661313,
+  "url": "https://www.vatican.va/content/dam/francesco/pdf/apost_constitutions/documents/papa-francesco_costituzione-ap_20160629_vultum-dei-quaerere_en.pdf",
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-06",
+  "role": "adapter-input"
+ },
+ {
   "collection": "papal-law",
   "path": "papal-law/ad-charisma-tuendum.html",
   "sha256": "37fc5e8d5ba72898905e61673bab770216b94d5c566f677bd6e1b66f90bcf709",
@@ -8411,6 +8626,16 @@
  },
  {
   "collection": "papal-law",
+  "path": "papal-law/ecclesiae-sanctae.html",
+  "sha256": "0965c8ab54f0de8410360c4d79efd69af2cd89b488476cc5dabe62fd86c1cd8b",
+  "bytes": 115188,
+  "url": "https://www.vatican.va/content/paul-vi/en/motu_proprio/documents/hf_p-vi_motu-proprio_19660806_ecclesiae-sanctae.html",
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-06",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-law",
   "path": "papal-law/episcopalis-communio.html",
   "sha256": "007553fc005c1976ad650a8df10b96442debc1a74ee7a897d6dfeaf389e555eb",
   "bytes": 87690,
@@ -8472,8 +8697,8 @@
  {
   "collection": "papal-law",
   "path": "papal-law/manifest.json",
-  "sha256": "276119b332f80efa22b90c71e5a72f200ca6ce548ea39de2088cd088b61b789b",
-  "bytes": 19519,
+  "sha256": "b95dea1153ba11ace485ab6fb601b647ebe98d2f1e09ffd9a01ee3bc4a2f61d5",
+  "bytes": 19944,
   "url": null,
   "acquired": "2026-12-06",
   "hashed_on": "2026-12-06",

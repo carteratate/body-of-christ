@@ -283,11 +283,18 @@ def test_numbered_paragraphs_in_divisions_that_number_again():
     doc = _doc([_passage("x", "D, I, §1", "d/i-1", "I, §1"), _passage("x", "D, I, §2", "d/i-2", "I, §2"),
                 _passage("x", "D, II, §1", "d/ii-1", "II, §1"), _passage("x", "D, II, §2", "d/ii-2", "II, §2"),
                 _passage("x", "D, II, §2", "d/ii-2-2", "II, §2")], **letter)
-    units = [S.SourceUnit("d.html", None, "I. AIMS", "heading"), *_units(1, 2),
+    units = [S.SourceUnit("d.html", None, "I. AIMS FOR THE YEAR", "heading"), *_units(1, 2),
              S.SourceUnit("d.html", None, "II. EXPECTATIONS", "heading"), *_units(1, 2)]
     result = Q.numbered_paragraphs(doc, units)
     assert result.duplicated == ["II, 2"]
     assert result.missing == [] and result.out_of_range == []
+    # A numbered heading inside a division, its numbers running on, opens none: Ecclesiae
+    # Sanctae's "III. Mortification (NOS. 5 AND 12 OF THE DECREE …)" under set II.
+    inner = units + [S.SourceUnit("d.html", None, "III. MORTIFICATION (NO. 5 OF THE DECREE)",
+                                  "heading"), *_units(3)]
+    doc3 = _doc([*doc.passages[:4], _passage("x", "D, II, §3", "d/ii-3", "II, §3")], **letter)
+    result = Q.numbered_paragraphs(doc3, inner)
+    assert result.missing == [] and result.out_of_range == [] and result.duplicated == []
     # Each number is checked in its own division: II's §1 lost, I's §1 cited "IV".
     doc = _doc([_passage("x", "D, IV, §1", "d/iv-1", "IV, §1"), _passage("x", "D, I, §2", "d/i-2", "I, §2"),
                 _passage("x", "D, II, §2", "d/ii-2", "II, §2")], **letter)

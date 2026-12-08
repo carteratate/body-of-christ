@@ -1,0 +1,170 @@
+[
+ {
+  "passage": "apostolicae-curae-01",
+  "find": "''the Great Shepherd of the sheep,\" ^ Our",
+  "replace": "\"the Great Shepherd of the sheep,\" Our",
+  "why": "p. 392: the opening quotation mark was read as two apostrophes, and the call of footnote 1 (Heb. xiii. 20) was read in as \"^\"; the print reads \"the Great Shepherd of the sheep,\" Our"
+ },
+ {
+  "passage": "apostolicae-curae-01",
+  "find": "unity of the faith \" is",
+  "replace": "unity of the faith\" is",
+  "why": "p. 392: stray space before the closing quotation mark; the print reads \"...the unity of the faith\" is"
+ },
+ {
+  "passage": "apostolicae-curae-04",
+  "find": "the purpose, \" as his angel",
+  "replace": "the purpose, \"as his angel",
+  "why": "p. 394: stray space after the opening quotation mark; the print reads \"as his angel of peace and love,\""
+ },
+ {
+  "passage": "apostolicae-curae-07",
+  "find": "the invalidity of the Ordination\" and only",
+  "replace": "the invalidity of the Ordination,\" and only",
+  "why": "p. 398: comma missing; the print reads \"the invalidity of the Ordination,\" and only"
+ },
+ {
+  "passage": "apostolicae-curae-08",
+  "find": "some of the con-suitors",
+  "replace": "some of the consultors",
+  "why": "p. 399: misread and wrongly joined at the line end; the print reads \"con- sultors\" = \"consultors\""
+ },
+ {
+  "passage": "apostolicae-curae-08",
+  "find": "prove the invaUdity",
+  "replace": "prove the invalidity",
+  "why": "p. 399: misread; the print reads \"invalidity\""
+ },
+ {
+  "passage": "apostolicae-curae-08",
+  "find": "their owti ideas",
+  "replace": "their own ideas",
+  "why": "p. 399: misread; the print reads \"own\""
+ },
+ {
+  "passage": "apostolicae-curae-08",
+  "find": "in the deUvery",
+  "replace": "in the delivery",
+  "why": "p. 399: misread; the print reads \"delivery\""
+ },
+ {
+  "passage": "apostolicae-curae-08",
+  "find": "the ^'deject of form and intention\"",
+  "replace": "the \"defect of form and intention\"",
+  "why": "p. 399: opening quotation mark misread as \"^'\" and \"defect\" misread as \"deject\"; the print reads \"defect of form and intention\""
+ },
+ {
+  "passage": "apostolicae-curae-08",
+  "find": "concerning tliis form",
+  "replace": "concerning this form",
+  "why": "p. 399: misread; the print reads \"this\""
+ },
+ {
+  "passage": "apostolicae-curae-08",
+  "find": "that ndth it should",
+  "replace": "that with it should",
+  "why": "p. 399: misread; the print reads \"with\""
+ },
+ {
+  "passage": "apostolicae-curae-08",
+  "find": "himself, wdth the",
+  "replace": "himself, with the",
+  "why": "p. 399: misread; the print reads \"with\""
+ },
+ {
+  "passage": "apostolicae-curae-08",
+  "find": "\"Feria V.,\" ^ April 17, 1704:, decreed",
+  "replace": "\"Feria V.,\" April 17, 1704, decreed",
+  "why": "p. 399: the call of footnote 1 (the translators' note on \"Feria V.\") read in as \"^\", taken out; \"1704:,\" misread, the print reads \"1704,\""
+ },
+ {
+  "passage": "apostolicae-curae-08",
+  "find": "to the estabUshed custom",
+  "replace": "to the established custom",
+  "why": "p. 399: misread; the print reads \"established\""
+ },
+ {
+  "passage": "apostolicae-curae-10",
+  "find": "\"Receive the Holy GJiost,\"",
+  "replace": "\"Receive the Holy Ghost,\"",
+  "why": "p. 400: misread; the print reads \"Ghost\""
+ },
+ {
+  "passage": "apostolicae-curae-10",
+  "find": "the power '' of crynsecrating art/J of offering the true hod >j and blood of the Lord\" ^ in that sacrifice which is no \"nitde cam-mew/rration of the sacrifice offered cm. the Cross.\" ^ This",
+  "replace": "the power \"of consecrating and of offering the true body and blood of the Lord\" in that sacrifice which is no \"nude commemoration of the sacrifice offered on the Cross.\" This",
+  "why": "p. 401: garbled OCR of the italic quotations, with the calls of footnotes 1 and 2 (Council of Trent) read in as \"^\"; the print reads the power \"of consecrating and of offering the true body and blood of the Lord\" in that sacrifice which is no \"nude commemoration of the sacrifice offered on the Cross.\" This"
+ },
+ {
+  "passage": "apostolicae-curae-10",
+  "find": "the words ''for the office",
+  "replace": "the words \"for the office",
+  "why": "p. 401: opening quotation mark read as two apostrophes"
+ },
+ {
+  "passage": "apostolicae-curae-10",
+  "find": "give to the form, its due",
+  "replace": "give to the form its due",
+  "why": "p. 401: stray comma; the print reads \"give to the form its due signification\""
+ },
+ {
+  "passage": "apostolicae-curae-10",
+  "find": "as a cenum- had already",
+  "replace": "as a century had already",
+  "why": "p. 401: misread; the print reads \"a century had already elapsed\""
+ },
+ {
+  "passage": "apostolicae-curae-10",
+  "find": "power of ordaining,.lajsrain has help been recently sought for the plea of the vahdity of Orders from the otiier prayers",
+  "replace": "power of ordaining. In vain has help been recently sought for the plea of the validity of Orders from the other prayers",
+  "why": "p. 401: misread; the print reads \"ordain- ing. In vain has help ... of the validity of Orders from the other prayers\""
+ },
+ {
+  "passage": "apostolicae-curae-11",
+  "find": "work of a bi$h</p,\" etc.",
+  "replace": "work of a bishop,\" etc.",
+  "why": "p. 401: misread; the print reads \"for the office and work of a bishop,\" etc.,"
+ },
+ {
+  "passage": "apostolicae-curae-11",
+  "find": "must be undei^tood",
+  "replace": "must be understood",
+  "why": "p. 401: misread; the print reads \"understood\""
+ },
+ {
+  "passage": "apostolicae-curae-11",
+  "find": "Nor is anj-thing gained",
+  "replace": "Nor is anything gained",
+  "why": "p. 401: misread; the print reads \"anything\""
+ },
+ {
+  "passage": "apostolicae-curae-11",
+  "find": "as they sa}.* per saltum, on one vvho",
+  "replace": "as they say per saltum, on one who",
+  "why": "p. 401: misread; the print reads \"as they say per saltum, on one who\""
+ },
+ {
+  "passage": "apostolicae-curae-11",
+  "find": "sacri minisierii surnma",
+  "replace": "sacri ministerii summa",
+  "why": "p. 402: misread; the print reads \"sacri ministerii summa\""
+ },
+ {
+  "passage": "apostolicae-curae-11",
+  "find": "truly and vahdly conferred",
+  "replace": "truly and validly conferred",
+  "why": "p. 402: misread; the print reads \"validly\""
+ },
+ {
+  "passage": "apostolicae-curae-14",
+  "find": "on the \" Feria V.,\"",
+  "replace": "on the \"Feria V.,\"",
+  "why": "p. 404: stray space after the opening quotation mark; the print reads \"Feria V.,\""
+ },
+ {
+  "passage": "apostolicae-curae-15",
+  "find": "redoubling the fervor of",
+  "replace": "redoubling the fevor of",
+  "why": "p. 405: the print reads \"fevor\" (a misprint for \"fervor\"); kept as printed per the brief"
+ }
+]

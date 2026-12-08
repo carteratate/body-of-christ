@@ -135,7 +135,9 @@ def test_papal_forms_are_1_3b_s():
         "papal-documents/sublimis-deus": "bull", "papal-documents/inter-cunctas": "bull",
         "papal-documents/incarnationis-mysterium": "bull",
         "papal-documents/misericordiae-vultus": "bull",
-        "papal-documents/spes-non-confundit": "bull"}     # papal coverage plan, phase 2b
+        "papal-documents/spes-non-confundit": "bull",     # papal coverage plan, phase 2b
+        "papal-documents/apostolicae-curae": "bull",      # phase 4, from Benziger (1903)
+        "papal-documents/vigilantiae-studiique": "brief"}
 
 
 def test_issuers():

@@ -146,7 +146,7 @@ describe("a search saved with old collection keys reopens in today's (5.1b.2)", 
     expect(restore(["encyclicals", "apostolic-exhortations"]).scopes)
       .toEqual({ papal: { genres: ["encyclical", "apostolic-exhortation"] } });
     expect(restore(["papal-documents"]).scopes).toEqual({ papal: { genres: [
-      "apostolic-letter", "apostolic-constitution", "motu-proprio", "other"] } });
+      "apostolic-letter", "apostolic-constitution", "motu-proprio", "letter", "other"] } });
     const all = restore(["encyclicals", "apostolic-exhortations", "papal-documents"]);
     expect(all.collections).toEqual(["papal"]);
     expect(all).not.toHaveProperty("scopes");

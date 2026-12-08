@@ -58,9 +58,10 @@ ITEM_FILES = {"npnf204.xml": "5.6a", "npnf109.xml": "5.6a",
               "npnf110.xml": "5.6a", "npnf111.xml": "5.6a",
               "npnf112.xml": "5.6a", "npnf113.xml": "5.6a",
               "npnf114.xml": "5.6a", "npnf101.xml": "5.6a",
+              "npnf104.xml": "5.6a", "npnf105.xml": "5.6a",
               "npnf207.xml": "5.6a", "npnf208.xml": "5.6a",
-              "npnf210.xml": "5.6a", "npnf212.xml": "5.6a", "npnf213.xml": "5.6a", "npnf206.xml": "5.6a",
-              "dionysius-works.xml": "5.6a",
+              "npnf210.xml": "5.6a", "npnf212.xml": "5.6a", "npnf213.xml": "5.6a", "npnf206.xml": "5.6a", "npnf205.xml": "5.6a",
+              "npnf209.xml": "5.6a", "dionysius-works.xml": "5.6a",
               "anf09.xml": "1-clement"}
 # Works whose item is not their file's, by source key: NPNF2-04's On the Incarnation is
 # 1.8d's; the volume's other works are 5.6a's.
@@ -108,6 +109,19 @@ EXCERPT = 120
 # Sentences the judgment scan flags that were read and are not about who wrote a work
 # (sha1 of the sentence -> why). Filled from the review of the flagged list.
 NOT_JUDGMENTS: dict[str, str] = {
+    # 5.6a, NPNF1-04: the editors' chapter titles (the label carries them), on doctrine.
+    "51c39516013e": "Augustine's editors' chapter title, On Two Souls 6: attributed",
+    "cb78f0c7e159": "Augustine's editors' chapter title, Fundamental Epistle 14: doubtful",
+    "ee445919f779": "Augustine's editors' chapter title, Nature of Good 31: forgive",
+    "4eeb33746088": "Augustine's editors' chapter title, Nature of Good 43: attributed",
+    # 5.6a, NPNF1-05: the editors' chapter titles (the label carries them), on doctrine.
+    "7e3f6dbca208": "Augustine's editors' chapter title, Merits and Forgiveness I.22: attributed",
+    "f9aca476082b": "Augustine's editors' chapter title, Merits and Forgiveness II.54: inflicted",
+    "477079a9ce3a": "Augustine's editors' chapter title, Nature and Grace 59: attributed",
+    "b2631721f6d4": "Augustine's editors' chapter title, Grace of Christ 41: understood",
+    "cc46c68d9dc6": "Augustine's editors' chapter title, Grace of Christ 43: held",
+    "29ec8452a0a2": "Augustine's editors' chapter title, Original Sin 42: ascribed",
+    "c6120b47df3a": "Augustine's editors' chapter title, Grace and Free Will 15: profess",
     # 5.6a part 2, NPNF2-06: Fremantle's summaries over the letters and treatises (cut), on
     # their content, not on who wrote them.
     "a5aeab202b9a": "Jerome's editor's summary (Letter LXI): repent",
@@ -121,6 +135,10 @@ NOT_JUDGMENTS: dict[str, str] = {
     "5f7afe039940": "Jerome's editor's summary (Against the Pelagians): judgment",
     "4997e6998099": "Seneca's words cut under rule A (Against Jovinianus I 49): reason",
     "9a635ce5de9f": "Jerome's editor's synopsis (Against the Pelagians II): forgives",
+    # 5.6a part 2, NPNF2-05: the scribes' section summaries in Against Eunomius (cut), on
+    # Eunomius's argument, not on who wrote a work.
+    "1ea4d6ed8654": "Against Eunomius's scribe's summary (II 15): folly, created",
+    "aa4b8a04e619": "Against Eunomius's scribe's summary (IV 4): folly",
     # 5.6a, NPNF2-10: the editors' chapter summaries (cut), on doctrine, not authorship.
     "833d75869d0d": "Ambrose's editors' summary: ascribed",
     "dd5ad1635917": "Ambrose's editors' summary: attributed",

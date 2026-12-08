@@ -51,6 +51,9 @@ class TypedParagraph:
     continues: bool = False
     # Its runs in italics, as (start, end) in `text`.
     italics: list[tuple[int, int]] = field(default_factory=list)
+    # How the transcription sets it apart: "" for the text, else its blockquote and class
+    # ("quote", "quote small"): an extract quoted at length, a summary, a source line.
+    setting: str = ""
 
 
 # Pearse's page marker: `<span class=pb>|12</span>`, or `|vol2. p.1` where a file runs on
@@ -96,6 +99,11 @@ def read_pearse(path: Path, volume: int = 1, page: str | None = None
     end = next(i for i, el in enumerate(blocks)
                if el.name == "hr" and last in el.find_all_previous("span", class_="pb", limit=1)
                and i > start)
+    # A page marker set before the start line ("|237" over the title) gives the page.
+    for el in blocks[:start + 1]:
+        for node in el.find_all("span", class_="pb"):
+            vol, page = _marker(node) or (None, page)
+            volume = vol or volume
     out: list[TypedParagraph] = []
     for el in blocks[start + 1:end]:
         if el.name == "hr":
@@ -115,7 +123,10 @@ def read_pearse(path: Path, volume: int = 1, page: str | None = None
         text, italics = _normalized(parts, flags)
         if not text or _BRACKETED.match(text) or _PEARSE_LINES.match(text):
             continue
-        out.append(TypedParagraph(text, volume, pages, italics=italics))
+        setting = ""
+        if el.find_parent("blockquote"):
+            setting = " ".join(["quote", *(el.get("class") or [])])
+        out.append(TypedParagraph(text, volume, pages, italics=italics, setting=setting))
     # Text before the first file's first marker is on the page before it.
     first = _marker(markers[0])[1]
     for para in out:
@@ -212,7 +223,10 @@ def build_typed(workdir: WorkDir, sources: Path = SOURCES, passage_words: int | 
                        key=int)
         passages.append(OcrPassage(
             id=f"{i:04d}", leaves=[leaf_of[p] for p in pages], pages=pages, raw_ocr=raw,
-            cleaned=text, cut=False, italics=_joined_spans(group)))
+            cleaned=text, cut=False, italics=_joined_spans(group),
+            settings=[para.setting for para in group]
+            if any(para.setting for para in group) else None,
+            paragraph_pages=[para.pages[0] for para in group]))
     workdir.save_passages(passages)
     workdir.save_cleanup({**cleanup, "typed": {"reader": source.reader,
                                                "files": list(source.files),
