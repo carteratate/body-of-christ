@@ -4634,7 +4634,7 @@
    "applies": false,
    "communion_start": null,
    "communion_end": null,
-   "work_date": "0124-01-01",
+   "work_date": "0117-01-01",
    "chronology_source": "Quasten, Patrología I (BAC 1961), pp. 192-195",
    "church_acts": [],
    "decision": "include",
@@ -4680,7 +4680,7 @@
    "chronology_source": "Quasten, Patrología I (BAC 1961), p. 180",
    "church_acts": [],
    "decision": "include",
-   "decision_basis": "The record of the trial of six Christians of Numidia beheaded at Carthage on 17 July 180, by an unknown writer, presumed in communion (docs/research/R1-rule-a-dating.md, 5.6a addendum (Aristides and the Scillitan martyrs, ANF IX))."
+   "decision_basis": "The record of the trial at Carthage, 17 July 180, of Speratus and his companions (six tried, twelve named in the sentence), by an unknown writer, presumed in communion (docs/research/R1-rule-a-dating.md, 5.6a addendum (Aristides and the Scillitan martyrs, ANF IX))."
   },
   "attribution": {
    "credited_as": null,
@@ -4696,13 +4696,13 @@
   "issuer_label": null,
   "year": 180,
   "date_display": "180",
-  "translation": "J. Armitage Robinson (1891)",
+  "translation": "J. Armitage Robinson (1896)",
   "source_credit": "Sourced via CCEL.org",
   "attribution_note": "The record of the martyrs' trial at Carthage, 17 July 180.",
   "notes": null,
   "superseded_by": null,
   "superseded_note": null,
-  "card_translator": "Translated by J. Armitage Robinson (1891)"
+  "card_translator": "Translated by J. Armitage Robinson (1896)"
  },
  {
   "work_id": "church-fathers/apostolic-fathers/ii.ii",
