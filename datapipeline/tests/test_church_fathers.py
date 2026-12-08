@@ -103,8 +103,9 @@ def test_split_passages_have_complete_reader_boundaries():
     # built only to be recorded as left out); 188 with Augustine's Letters (NPNF1-01); 198
     # with his anti-Manichaean and anti-Donatist works (NPNF1-04); 211 with his
     # anti-Pelagian works (NPNF1-05); 214 with the Sermon on the Mount, the Harmony of the
-    # Gospels and the Sermons on Selected Lessons (NPNF1-06).
-    assert len(docs) == 214
+    # Gospels and the Sermons on Selected Lessons (NPNF1-06); 217 with the Tractates on John,
+    # the homilies on 1 John and the Soliloquies (NPNF1-07).
+    assert len(docs) == 217
     for doc in docs:
         groups = defaultdict(list)
         for passage in doc.passages:
@@ -1329,6 +1330,24 @@ def test_npnf106_builds_the_gospel_works_and_sermons():
     assert "earth!and" not in text and "Passion,when" not in text
     assert "clause,\u201cas" not in text and "He,\u201cto lay" not in text
     assert not any(",\u201cJesus" in p.chapter_label for p in sermons.passages)
+
+
+def test_npnf107_builds_the_tractates_homilies_and_soliloquies():
+    john, epistle, soliloquies = build_documents(os.path.join(_SRC, "npnf107.xml"))
+    assert (len(john.works), len(epistle.works), len(soliloquies.works)) == (124, 11, 2)
+    labels = [p.chapter_label for p in john.passages]
+    assert labels[0] == "Tractate I \u00b7 Chapter I. 1\u20135"
+    assert "Tractate LXVIII \u00b7 On the same passage" in labels
+    assert john.passages[0].content.startswith("1. When I give heed to what we have just read")
+    # Augustine's own prologue to the homilies on 1 John; the editor's introduction, his note
+    # on "to the Parthians" and the appendix of passages from other works are not read.
+    assert epistle.passages[0].chapter_label == "The Prologue"
+    assert epistle.passages[0].content.startswith("Ye remember, holy brethren,")
+    text = "\n".join(p.content for d in (john, epistle, soliloquies) for p in d.passages)
+    assert "manuscript copies of St. Augustin" not in text
+    assert "Contra Maximinum" not in text and "probably written at Ephesus" not in text
+    assert soliloquies.passages[0].chapter_label == "Book I"
+    assert "says he,\u201cwe be beside" not in text
 
 
 def test_npnf114_builds_the_homilies_on_john_and_hebrews():

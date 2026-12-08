@@ -263,6 +263,13 @@ FATHERS_DATES = {
     _CF + "npnf106/vi": (400, "c. 400", "III (Spanish), Augustine, p. 451"),
     _CF + "npnf106/vii": (391, "391 to 430, preached over nearly forty years",
                           "III (Spanish), Augustine, p. 475"),
+    # NPNF1-07 (Quasten III, Spanish, pp. 425, 472 and 473): the Tractates on John, whose
+    # dates are disputed (1-54 and 55-124 placed between 406 and 420); the homilies on 1 John
+    # at one Easter between 413 and 418; the Soliloquies at Cassiciacum.
+    _CF + "npnf107/iii": (406, "406 to 420 (the dates are disputed)", "III (Spanish), Augustine, p. 472"),
+    _CF + "npnf107/iv": (413, "one Easter between 413 and 418", "III (Spanish), Augustine, p. 473"),
+    _CF + "npnf107/v": (386, "November 386 to March 387, at Cassiciacum",
+                        "III (Spanish), Augustine, p. 425"),
     _CF + "npnf114/v": (403, "403 or 404", "II (Spanish), John Chrysostom, p. 500"),
     _CF + "npnf113/v.vi": (381, "between 381 and 398", "II (Spanish), John Chrysostom, p. 500"),
 }
@@ -300,7 +307,7 @@ _LETTER = ("apostolic-fathers/ii.ii", "apostolic-fathers/iii.ii", "apostolic-fat
                                       "xxv.iii.iv")))
 _TREATISE = (*(f"npnf104/{k}" for k in ("iv.iv", "iv.v", "iv.vi", "iv.vii", "iv.viii",
                                           "iv.ix", "iv.x", "v.iv", "v.v")),
-             "npnf106/vi",
+             "npnf106/vi", "npnf107/v",
              *(f"npnf105/{k}" for k in ("x", "xi", "xii", "xiii", "xiv", "xv", "xvi", "xvii",
                                           "xviii", "xix", "xx", "xxi.ii", "xxi.iii")),
              "apostolic-fathers/viii.ii", "apostolic-fathers/viii.iii",
@@ -333,7 +340,7 @@ FATHERS_GENRES = {
     **{_CF + k: "commentary" for k in ("third-fourth-century/vi.ii", "third-century-3/iv.iv",
                                        "npnf110/iii", "npnf111/vi", "npnf111/vii",
                                        "npnf112/iv", "npnf112/v",
-                                       "npnf114/iv", "npnf114/v", "npnf106/v",
+                                       "npnf114/iv", "npnf114/v", "npnf106/v", "npnf107/iii", "npnf107/iv",
                                        *(f"npnf113/{d}" for d in ('iii.iii', 'iii.iv', 'iv.iii', 'iv.iv', 'iv.v', 'iv.vi', 'v.iii', 'v.iv', 'v.v', 'v.vi')),
                                        "npnf204/xi.ii")},
     **{_CF + k: "sermon" for k in ("on-the-holy-trinity/iv.vii", "third-century-3/xi.ix",
@@ -470,6 +477,10 @@ TRANSLATION_BY_KEY = {
     "church-fathers/npnf106.xml#v": "William Findlay, revised by D. S. Schaff (1888)",
     "church-fathers/npnf106.xml#vi": "S. D. F. Salmond, edited by M. B. Riddle (1888)",
     "church-fathers/npnf106.xml#vii": "R. G. MacMullen, edited by Philip Schaff (1888)",
+    # NPNF1-07 (5.6a): each work's title page.
+    "church-fathers/npnf107.xml#iii": "John Gibb and James Innes (1888)",
+    "church-fathers/npnf107.xml#iv": "H. Browne, revised by Joseph H. Myers (1888)",
+    "church-fathers/npnf107.xml#v": "Charles C. Starbuck (1888)",
     "church-fathers/npnf114.xml#v": "T. Keble, revised by Frederic Gardiner (1890)",
     # NPNF1-13 (5.6a): the Oxford translations (each part's title page and preface).
     "church-fathers/npnf113.xml#iii.iii": "Oxford translation, revised by Gross Alexander (1889)",

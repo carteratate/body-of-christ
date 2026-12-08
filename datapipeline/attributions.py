@@ -416,6 +416,10 @@ for _div in ("x", "xi", "xii", "xiii", "xiv", "xv", "xvi", "xvii", "xviii", "xix
 for _div in ("v", "vi", "vii"):
     DOCUMENTS[f"church-fathers/npnf106/{_div}"] = {
         "certainty": "genuine", "basis": f"{R1}, 5.6a addendum (Augustine, NPNF1-06)"}
+# NPNF1-07: the Tractates on John, the homilies on 1 John and the Soliloquies, undoubted.
+for _div in ("iii", "iv", "v"):
+    DOCUMENTS[f"church-fathers/npnf107/{_div}"] = {
+        "certainty": "genuine", "basis": f"{R1}, 5.6a addendum (Augustine, NPNF1-07)"}
 # NPNF1-14: the homilies on John (Antioch, c. 391) and Hebrews (Constantinople), undoubted.
 for _div in ("iv", "v"):
     DOCUMENTS[f"church-fathers/npnf114/{_div}"] = {
