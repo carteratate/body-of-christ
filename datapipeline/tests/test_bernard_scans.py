@@ -121,3 +121,49 @@ def test_on_consideration_builds_from_its_checked_text():
     text = "\n\n".join(p.content for p in doc.passages)
     assert not B._LONE_CALL.search(text)                     # no call left standing
     assert "'The children have come to the birth,' saith the prophet" in text
+
+
+GF = B.GRACE_AND_FREE_WILL
+
+
+def test_grace_and_free_will_is_its_preface_and_chapters():
+    data = {"work": GF.work, "metadata": {"scan_id": "scan"}, "passages": [
+        {"id": "0001", "pages": ["1"], "text": "\n\n".join([
+            "THE TREATISE OF ST. BERNARD CONCERNING GRACE AND FREE WILL", "PREFACE",
+            "Brother Bernard to the Lord William, Abbat of St. Thierry.",
+            "The little work concerning grace and free will, which lately,1 I began."])},
+        {"id": "0002", "pages": ["3"], "text": "\n\n".join([
+            "CHAPTER I", "That to the merit of a good work is needed the consent of the free will.",
+            "It happened once that, when I was publicly commending the grace of God, one of the"])},
+        {"id": "0003", "pages": ["4"], "continues": True, "text": "bystanders demanded."}]}
+    trace = []
+    sections = B.grace_sections(dataclasses.replace(GF, books=1), B.read_paragraphs(data), trace)
+    assert [(s.key, s.label) for s in sections] == [
+        ("preface", "Preface"),
+        ("chapter-1", "Chapter I: That to the merit of a good work is needed the consent of the "
+                      "free will")]
+    preface, first = sections
+    assert preface.heads == {"Preface": 1}
+    assert preface.paragraphs[1:] == [
+        "Brother Bernard to the Lord William, Abbat of St. Thierry.",
+        "The little work concerning grace and free will, which lately, I began."]
+    assert first.heads["CHAPTER I"] == 1
+    assert first.paragraphs[-1].endswith("one of the bystanders demanded.")
+    assert [t for _, t, role in trace if role == "dropped"] == [
+        "THE TREATISE OF ST. BERNARD CONCERNING GRACE AND FREE WILL"]
+
+
+@pytest.mark.skipif(not (TEXTS_DIR / f"{GF.work}.json").exists(),
+                    reason="frozen OCR text not present")
+def test_grace_and_free_will_builds_from_its_checked_text():
+    doc = B.build_document(GF)
+    assert doc.author == "Bernard of Clairvaux" and doc.title == "Concerning Grace and Free Will"
+    assert len({p.anchor for p in doc.passages}) == len(doc.passages)
+    labels = list(dict.fromkeys(p.chapter_label for p in doc.passages))
+    assert labels[0] == "Preface" and len(labels) == 15
+    assert labels[-1].startswith("Chapter XIV: What part is to be assigned to grace")
+    text = "\n\n".join(p.content for p in doc.passages)
+    assert not B._LONE_CALL.search(text) and "TREATISE" not in text
+    for p in doc.passages:
+        assert not problems(p.content, (p.metadata or {}).get("headings", [])), p.anchor
+        assert not any(mark in p.content for mark in ("^", "|", "*", "†", "‡", " ' ")), p.anchor

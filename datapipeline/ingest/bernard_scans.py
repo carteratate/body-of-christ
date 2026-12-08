@@ -62,9 +62,10 @@ class Work:
     title: str           # as its rights-inventory row names it
     year: int
     genre: str
-    books: int
+    books: int           # its Books ("on-consideration"), or its chapters ("grace")
     source: str          # the document's `source` line
     date_display: str | None = None
+    kind: str = "on-consideration"   # its reader: "on-consideration" or "grace"
 
 
 ON_CONSIDERATION = Work(
@@ -73,7 +74,14 @@ ON_CONSIDERATION = Work(
     "George Lewis, Saint Bernard On Consideration (Oxford: Clarendon Press, 1908), Internet "
     "Archive scan, OCR checked against the page images (1.2f)",
     date_display="1148 to 1153")
-WORKS = (ON_CONSIDERATION,)
+GRACE_AND_FREE_WILL = Work(
+    "williams-bernard-grace-and-free-will", "treatiseofstber00bern", "grace-and-free-will",
+    "Concerning Grace and Free Will", 1128, "treatise", 14,
+    "Watkin W. Williams, The Treatise of St. Bernard concerning Grace and Free Will (London: "
+    "SPCK; New York: Macmillan, 1920), Internet Archive scan, OCR checked against the page "
+    "images (1.2f)",
+    kind="grace")
+WORKS = (ON_CONSIDERATION, GRACE_AND_FREE_WILL)
 
 _PROLOGUE = re.compile(r"^PROLOGUE\.?$")
 _BOOK = re.compile(r"^BOOK ([IVX]+)\.?$")
@@ -218,6 +226,8 @@ def sections(work: Work, data: dict,
     the build sets it: (the paragraph read, its text, its role: text, heading or dropped)."""
     paras = read_paragraphs(data)
     trace = trace if trace is not None else []
+    if work.kind == "grace":
+        return grace_sections(work, paras, trace)
     out: list[_Section] = []
     held: list[tuple[_Para, str]] = []   # a Book's heading, waiting for its first chapter
     book = chapter = 0
@@ -278,6 +288,55 @@ def sections(work: Work, data: dict,
     return out
 
 
+# The title Williams sets over the Preface.
+_GRACE_TITLE = re.compile(r"^THE TREATISE OF ST\. BERNARD CONCERNING GRACE AND FREE WILL\.?$")
+_PREFACE = re.compile(r"^PREFACE\.?$")
+
+
+def grace_sections(work: Work, paras: list[_Para],
+                   trace: list[tuple[_Para, str, str]]) -> list[_Section]:
+    """*Concerning Grace and Free Will*: Bernard's Preface (his letter to William of St.
+    Thierry, its greeting and text kept), then fourteen chapters, each "CHAPTER I" and its
+    title (level-1 and level-2 headings, as the Canticle sermons' are) over the text. The
+    book's title over the Preface is left out."""
+    out: list[_Section] = []
+    k = 0
+    while k < len(paras):
+        para = paras[k]
+        plain = strip_calls(para.text)
+        if _GRACE_TITLE.match(plain) and not out:
+            trace.append((para, para.text, "dropped"))
+        elif _PREFACE.match(plain) and not out:
+            section = _Section("preface", "Preface", "Preface")
+            out.append(section)
+            section.add(para, "Preface", 1)
+            trace.append((para, "Preface", "heading"))
+        elif m := _CHAPTER.match(plain):
+            n = roman(m.group(1))
+            if n != len(out) or k + 1 >= len(paras):
+                raise ValueError(f"{work.title}: {plain!r} after chapter {len(out) - 1}")
+            title = _text(paras[k + 1].text)
+            where = f"Chapter {_numeral(n)}"
+            section = _Section(f"chapter-{n}", f"{where}: {title.rstrip('.')}", where)
+            out.append(section)
+            section.add(para, plain, 1)
+            section.add(paras[k + 1], title, 2)
+            trace += [(para, plain, "heading"), (paras[k + 1], title, "heading")]
+            k += 1
+        else:
+            if not out:
+                raise ValueError(f"{work.title}: text before the Preface: {para.text[:60]!r}")
+            text = _text(para.text)
+            out[-1].add(para, text)
+            trace.append((para, text, "text"))
+        k += 1
+    if len(out) - 1 != work.books:
+        raise ValueError(f"{work.title}: {len(out) - 1} chapters, the work has {work.books}")
+    if empty := [s.key for s in out if all(q in s.heads for q in s.paragraphs)]:
+        raise ValueError(f"{work.title}: sections with no text: {empty}")
+    return out
+
+
 def _pieces(paragraphs: list[str], heads: frozenset[str]) -> list[tuple[int, str]]:
     """Paragraphs packed up to `MAX_CHARS`, a longer one cut on its own; headings never stand
     alone: those ending a piece go on with the text under them."""
@@ -323,9 +382,9 @@ def build_document(work: Work, data: dict | None = None) -> Document:
                 f"{chapter_key}{PIECE_MARK}p{first + 1}"
                 + (f"-{seen[first]}" if seen[first] > 1 else ""))
             content = "\n\n".join(clean_text(q) for q in body.split("\n\n"))
-            # The Prologue's heading is its label (H8).
+            # The Prologue's and the Preface's headings are their labels (H8).
             marks = [mark(a, b, level=heads[content[a:b]],
-                          chapter_title=section.key == "prologue")
+                          chapter_title=section.key in ("prologue", "preface"))
                      for a, b in paragraphs(content) if content[a:b] in heads]
             passage = Passage(
                 content=content,
