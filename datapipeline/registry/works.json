@@ -61483,6 +61483,48 @@
   "card_translator": "Translated by C. A. Wynschenk Dom (1916)"
  },
  {
+  "work_id": "medieval/theologians-stbernardssermon01bern-sermons-on-the-canticle",
+  "document_id": "c1c4a2d5-e093-51c6-9e04-c1f01f02bc78",
+  "collection": "medieval",
+  "source_key": "theologians/stbernardssermon01bern/sermons-on-the-canticle",
+  "title": "Sermons on the Canticle of Canticles",
+  "author": "Bernard of Clairvaux",
+  "frozen_on": "2026-12-07",
+  "status": "active",
+  "supersedes": [],
+  "rule_a": {
+   "applies": false,
+   "communion_start": null,
+   "communion_end": null,
+   "work_date": null,
+   "chronology_source": null,
+   "church_acts": [],
+   "decision": null,
+   "decision_basis": null
+  },
+  "attribution": {
+   "credited_as": null,
+   "certainty": null,
+   "clavis": null,
+   "basis": null,
+   "editorial_judgments": []
+  },
+  "works": [],
+  "genre": "sermon",
+  "form": null,
+  "issuer": null,
+  "issuer_label": null,
+  "year": 1135,
+  "date_display": "1135 to 1153",
+  "translation": "",
+  "source_credit": "Translated by a Priest of Mount Melleray (1920)",
+  "attribution_note": null,
+  "notes": null,
+  "superseded_by": null,
+  "superseded_note": null,
+  "card_translator": "Translated by a Priest of Mount Melleray (1920)"
+ },
+ {
   "work_id": "medieval/theologians-suso-susolife",
   "document_id": "0a111134-2ea8-5605-b8fd-d5e2aa6e4773",
   "collection": "medieval",
