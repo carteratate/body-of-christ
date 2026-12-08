@@ -1,0 +1,464 @@
+[
+ {
+  "passage": "0012",
+  "find": "Grod",
+  "replace": "God",
+  "why": "p. 12 prints 'God'; the transcription had 'Grod' (OCR 'God')"
+ },
+ {
+  "passage": "0020",
+  "find": "for tho future,",
+  "replace": "for the future,",
+  "why": "p. 20 prints 'the'; the transcription had 'tho' (OCR 'the')"
+ },
+ {
+  "passage": "0022",
+  "find": "clap,",
+  "replace": "clay,",
+  "why": "p. 22 prints 'clay'; the transcription had 'clap' (OCR 'clay')"
+ },
+ {
+  "passage": "0033",
+  "find": "troth.",
+  "replace": "truth.",
+  "why": "p. 31 prints 'truth'; the transcription had 'troth' (OCR 'truth')"
+ },
+ {
+  "passage": "0035",
+  "find": "oat",
+  "replace": "out",
+  "why": "p. 31 prints 'out'; the transcription had 'oat' (OCR 'out')"
+ },
+ {
+  "passage": "0041",
+  "find": "the hey of knowledge:",
+  "replace": "the key of knowledge:",
+  "why": "p. 35 prints 'key'; the transcription had 'hey' (OCR 'key')"
+ },
+ {
+  "passage": "0047",
+  "find": "yon",
+  "replace": "you",
+  "why": "p. 40 prints 'you'; the transcription had 'yon' (OCR 'you')"
+ },
+ {
+  "passage": "0049",
+  "find": "hecause",
+  "replace": "because",
+  "why": "p. 42 prints 'because'; the transcription had 'hecause' (OCR 'because')"
+ },
+ {
+  "passage": "0049",
+  "find": "hut",
+  "replace": "but",
+  "why": "p. 42 prints 'but'; the transcription had 'hut'"
+ },
+ {
+  "passage": "0076",
+  "find": "hereinintimated",
+  "replace": "herein intimated",
+  "why": "p. 65 prints 'herein intimated'; the transcription had 'hereinintimated' (OCR 'herein Chap intimated')"
+ },
+ {
+  "passage": "0082",
+  "find": "Bat",
+  "replace": "But",
+  "why": "p. 71 prints 'But'; the transcription had 'Bat' (OCR 'But')"
+ },
+ {
+  "passage": "0117",
+  "find": "nearest",
+  "replace": "hearest",
+  "why": "p. 105 prints 'hearest'; the transcription had 'nearest' (OCR 'hearest')"
+ },
+ {
+  "passage": "0117",
+  "find": "Gome",
+  "replace": "Come",
+  "why": "p. 106 prints 'Come'; the transcription had 'Gome' (OCR 'Come')"
+ },
+ {
+  "passage": "0131",
+  "find": "bat",
+  "replace": "but",
+  "why": "p. 117 prints 'but'; the transcription had 'bat' (OCR 'but')"
+ },
+ {
+  "passage": "0138",
+  "find": "Glod",
+  "replace": "God",
+  "why": "p. 122 prints 'God'; the transcription had 'Glod' (OCR 'God')"
+ },
+ {
+  "passage": "0173",
+  "find": "Grodhead,",
+  "replace": "Godhead,",
+  "why": "p. 151 prints 'Godhead'; the transcription had 'Grodhead' (OCR 'Godhead')"
+ },
+ {
+  "passage": "0176",
+  "find": "IMPIETY OP ARIUS",
+  "replace": "IMPIETY OF ARIUS",
+  "why": "p. 154 prints 'IMPIETY OF ARIUS'; the transcription had 'IMPIETY OP ARIUS'"
+ },
+ {
+  "passage": "0245",
+  "find": "sa\\e",
+  "replace": "save",
+  "why": "p. 219 prints 'save'; the transcription had 'sa\\\\e' (OCR 'save')"
+ },
+ {
+  "passage": "0285",
+  "find": "Eather",
+  "replace": "Rather",
+  "why": "p. 263 prints 'Rather'; the transcription had 'Eather' (OCR 'Rather')"
+ },
+ {
+  "passage": "0291",
+  "find": "improved,",
+  "replace": "reproved,",
+  "why": "p. 267 prints 'reproved'; the transcription had 'improved' (OCR 'reproved')"
+ },
+ {
+  "passage": "0294",
+  "find": "Eather",
+  "replace": "Rather",
+  "why": "p. 274 prints 'Rather'; the transcription had 'Eather' (OCR 'Rather')"
+ },
+ {
+  "passage": "0298",
+  "find": "3ompany",
+  "replace": "company",
+  "why": "p. 278 prints 'company'; the transcription had '3ompany' (OCR 'company')"
+ },
+ {
+  "passage": "0323",
+  "find": "Tightness",
+  "replace": "rightness",
+  "why": "p. 305 prints 'rightness'; the transcription had 'Tightness' (OCR 'rightness')"
+ },
+ {
+  "passage": "0323",
+  "find": "how ean it be",
+  "replace": "how can it be",
+  "why": "p. 306 prints 'can'; the transcription had 'ean' (OCR 'Cor can')"
+ },
+ {
+  "passage": "0382",
+  "find": "nearest",
+  "replace": "hearest",
+  "why": "p. 371 prints 'hearest'; the transcription had 'nearest' (OCR 'hearest')"
+ },
+ {
+  "passage": "0395",
+  "find": "brandies:",
+  "replace": "branches:",
+  "why": "p. 386 prints 'branches'; the transcription had 'brandies' (OCR 'branches')"
+ },
+ {
+  "passage": "0397",
+  "find": "ash",
+  "replace": "ask",
+  "why": "p. 388 prints 'ask'; the transcription had 'ash' (OCR 'ask')"
+ },
+ {
+  "passage": "0411",
+  "find": "Moreoyer,",
+  "replace": "Moreover,",
+  "why": "p. 405 prints 'Moreover'; the transcription had 'Moreoyer' (OCR 'Moreover')"
+ },
+ {
+  "passage": "0429",
+  "find": "surfer",
+  "replace": "suffer",
+  "why": "p. 419 prints 'suffer'; the transcription had 'surfer' (OCR 'suffer')"
+ },
+ {
+  "passage": "0482",
+  "find": "ash",
+  "replace": "ask",
+  "why": "p. 464 prints 'ask'; the transcription had 'ash' (OCR 'ask')"
+ },
+ {
+  "passage": "0508",
+  "find": "nurso",
+  "replace": "nurse",
+  "why": "p. 489 prints 'nurse'; the transcription had 'nurso' (OCR 'nurse')"
+ },
+ {
+  "passage": "0547",
+  "find": "join",
+  "replace": "may join",
+  "why": "p. 529 prints 'may '; the transcription had '' (OCR 'may')"
+ },
+ {
+  "passage": "0548",
+  "find": "fail",
+  "replace": "faith fail",
+  "why": "p. 531 prints 'faith '; the transcription had '' (OCR 'faith')"
+ },
+ {
+  "passage": "0559",
+  "find": "ia",
+  "replace": "is",
+  "why": "p. 542 prints 'is'; the transcription had 'ia' (OCR 'is')"
+ },
+ {
+  "passage": "0575",
+  "find": "creating",
+  "replace": "creating",
+  "why": "p. 559 prints 'creating'; the transcription had 'creating' (OCR 'creatine')"
+ },
+ {
+  "passage": "0605",
+  "find": "Ash",
+  "replace": "Ask",
+  "why": "p. 585 prints 'Ask'; the transcription had 'Ash' (OCR 'Ask')"
+ },
+ {
+  "passage": "0621",
+  "find": "evildoer, we",
+  "replace": "evil-doer, we",
+  "why": "p. 599 prints 'evil-doer, we'; the transcription had 'evildoer, we' (OCR 'evil Supra doer ive')"
+ },
+ {
+  "passage": "0653",
+  "find": "writ/en,",
+  "replace": "written,",
+  "why": "p. 627 prints 'written'; the transcription had 'writ/en' (OCR 'written')"
+ },
+ {
+  "passage": "0685",
+  "find": "therm",
+  "replace": "them",
+  "why": "p. 656 prints 'them'; the transcription had 'therm' (OCR 'them')"
+ },
+ {
+  "passage": "0697",
+  "find": "talceth",
+  "replace": "taketh",
+  "why": "p. 669 prints 'taketh'; the transcription had 'talceth' (OCR 'taketh')"
+ },
+ {
+  "passage": "0725",
+  "find": "fpr themselves",
+  "replace": "for themselves",
+  "why": "p. 698 prints 'for themselves'; the transcription had 'fpr themselves' (OCR 'for them selves')"
+ },
+ {
+  "passage": "0064",
+  "find": "incredu-lousness",
+  "replace": "incredulousness",
+  "why": "p. 55 prints 'incredulousness'; the transcription had 'incredu-lousness' (OCR 'incredulousness')"
+ },
+ {
+  "passage": "0096",
+  "find": "willprofit",
+  "replace": "will profit",
+  "why": "p. 85 prints 'will profit'; the transcription had 'willprofit' (OCR 'will profit')"
+ },
+ {
+  "passage": "0159",
+  "find": "luxu-riousness,",
+  "replace": "luxuriousness,",
+  "why": "p. 139 prints 'luxuriousness'; the transcription had 'luxu-riousness' (OCR 'luxuriousness')"
+ },
+ {
+  "passage": "0464",
+  "find": "youwill",
+  "replace": "you will",
+  "why": "p. 449 prints 'you will'; the transcription had 'youwill' (OCR 'you g will')"
+ },
+ {
+  "passage": "0545",
+  "find": "doesnot",
+  "replace": "does not",
+  "why": "p. 527 prints 'does not'; the transcription had 'doesnot' (OCR 'does not')"
+ },
+ {
+  "passage": "0588",
+  "find": "bytheir",
+  "replace": "by their",
+  "why": "p. 571 prints 'by their'; the transcription had 'bytheir' (OCR 'by their')"
+ },
+ {
+  "passage": "0665",
+  "find": "undeserv-ing",
+  "replace": "undeserving",
+  "why": "p. 636 prints 'undeserving'; the transcription had 'undeserv-ing' (OCR 'undeserving')"
+ },
+ {
+  "passage": "0714",
+  "find": "incorrup-tion",
+  "replace": "incorruption",
+  "why": "p. 685 prints 'incorruption'; the transcription had 'incorrup-tion' (OCR 'incorruption')"
+ },
+ {
+  "passage": "0146",
+  "find": "(From the Syriac.)\n\nIN THE SEVENTH",
+  "replace": "IN THE SEVENTH",
+  "why": "p. 128 prints this source note in the outer margin, not in the text (proofread of the fragments, items 218 to 232); margin matter is left out"
+ },
+ {
+  "passage": "0168",
+  "find": "(From the Syriac.) [He is One Son",
+  "replace": "[He is One Son",
+  "why": "p. 146 prints this source note in the outer margin, not in the text (proofread of the fragments, items 218 to 232); margin matter is left out"
+ },
+ {
+  "passage": "0176",
+  "find": "better.\n\n(From the Syriac)\n\nAND AGAIN",
+  "replace": "better.\n\nAND AGAIN",
+  "why": "p. 154 prints this source note in the outer margin, not in the text (proofread of the fragments, items 218 to 232); margin matter is left out"
+ },
+ {
+  "passage": "0176",
+  "find": "soul?\n\n(From the Greek)\n\nThere came",
+  "replace": "soul?\n\nThere came",
+  "why": "p. 154 prints this source note in the outer margin, not in the text (proofread of the fragments, items 218 to 232); margin matter is left out"
+ },
+ {
+  "passage": "0188",
+  "find": "spake?\"\n\n(From the Syriac)\n\nFROM THE EIGHTH",
+  "replace": "spake?\"\n\nFROM THE EIGHTH",
+  "why": "p. 164 prints this source note in the outer margin, not in the text (proofread of the fragments, items 218 to 232); margin matter is left out"
+ },
+ {
+  "passage": "0001",
+  "find": "S. John ix. 2, 3 And",
+  "replace": "S. John ix. 2 And",
+  "why": "p. 1 prints 'S. John ix. 2 ' at the head of the verse; the other numbers stand at the start of later lines, or the chapter in the margin (the transcription had 'S. John ix. 2, 3 ')"
+ },
+ {
+  "passage": "0075",
+  "find": "Chap. x. 1, 2, 3, 4, 5 Verily,",
+  "replace": "Chap. x. 1 Verily,",
+  "why": "p. 63 prints 'Chap. x. 1 ' at the head of the verse; the other numbers stand at the start of later lines, or the chapter in the margin (the transcription had 'Chap. x. 1, 2, 3, 4, 5 ')"
+ },
+ {
+  "passage": "0103",
+  "find": "ch. x. 18.",
+  "replace": "x. 18.",
+  "why": "p. 92 prints 'x. 18.' at the head of the verse; the other numbers stand at the start of later lines, or the chapter in the margin (the transcription had 'ch. x. 18.')"
+ },
+ {
+  "passage": "0121",
+  "find": "Chap. xi. 1, 2.",
+  "replace": "Chap. xi. 1.",
+  "why": "p. 110 prints 'Chap. xi. 1.' at the head of the verse; the other numbers stand at the start of later lines, or the chapter in the margin (the transcription had 'Chap. xi. 1, 2.')"
+ },
+ {
+  "passage": "0156",
+  "find": "Chap. xii. 1, 2.",
+  "replace": "Chap. xii. 1.",
+  "why": "p. 136 prints 'Chap. xii. 1.' at the head of the verse; the other numbers stand at the start of later lines, or the chapter in the margin (the transcription had 'Chap. xii. 1, 2.')"
+ },
+ {
+  "passage": "0190",
+  "find": "S. John xii. 49, 50.",
+  "replace": "S. John xii. 49.",
+  "why": "p. 167 prints 'S. John xii. 49.' at the head of the verse; the other numbers stand at the start of later lines, or the chapter in the margin (the transcription had 'S. John xii. 49, 50.')"
+ },
+ {
+  "passage": "0582",
+  "find": "xviii. 1, 2 When",
+  "replace": "xviii. 1 When",
+  "why": "p. 565 prints 'xviii. 1 ' at the head of the verse; the other numbers stand at the start of later lines, or the chapter in the margin (the transcription had 'xviii. 1, 2 ')"
+ },
+ {
+  "passage": "0611",
+  "find": "xviii. 24, 25, 26, 27 Annas",
+  "replace": "xviii. 24 Annas",
+  "why": "p. 590 prints 'xviii. 24 ' at the head of the verse; the other numbers stand at the start of later lines, or the chapter in the margin (the transcription had 'xviii. 24, 25, 26, 27 ')"
+ },
+ {
+  "passage": "0629",
+  "find": "xix, 1, 2, 3 Then",
+  "replace": "xix. 1 Then",
+  "why": "p. 606 prints 'xix. 1 ' at the head of the verse; the other numbers stand at the start of later lines, or the chapter in the margin (the transcription had 'xix, 1, 2, 3 ')"
+ },
+ {
+  "passage": "0678",
+  "find": "xx. 1-9 Now",
+  "replace": "xx. 1 Now",
+  "why": "p. 649 prints 'xx. 1 ' at the head of the verse; the other numbers stand at the start of later lines, or the chapter in the margin (the transcription had 'xx. 1-9 ')"
+ },
+ {
+  "passage": "0721",
+  "find": "xxi.1-6 After",
+  "replace": "xxi. 1 After",
+  "why": "p. 694 prints 'xxi. 1 ' at the head of the verse; the other numbers stand at the start of later lines, or the chapter in the margin (the transcription had 'xxi.1-6 ')"
+ },
+ {
+  "passage": "0016",
+  "find": "are- by",
+  "replace": "are by",
+  "why": "p. 16 prints 'are by' (no hyphen; found by the health check's hyphen-space rule)"
+ },
+ {
+  "passage": "0091",
+  "find": "side,",
+  "replace": "sick,",
+  "why": "p. 80 prints 'sick'; the transcription had 'side' (OCR 'sick')"
+ },
+ {
+  "passage": "0131",
+  "find": "side.",
+  "replace": "sick.",
+  "why": "p. 117 prints 'sick'; the transcription had 'side' (OCR 'sick')"
+ },
+ {
+  "passage": "0173",
+  "find": "save one from",
+  "replace": "save me from",
+  "why": "p. 150 prints 'me'; the transcription had 'one' (OCR 'me')"
+ },
+ {
+  "passage": "0378",
+  "find": "with,",
+  "replace": "with",
+  "why": "p. 366 prints 'with'; the transcription had 'with,'"
+ },
+ {
+  "passage": "0432",
+  "find": "Names",
+  "replace": "Name's",
+  "why": "p. 421 prints \"Name's\"; the transcription had 'Names' (OCR \"Name's\")"
+ },
+ {
+  "passage": "0441",
+  "find": "Spirit an the",
+  "replace": "Spirit and the",
+  "why": "p. 429 prints 'and'; the transcription had 'an' (OCR 'and')"
+ },
+ {
+  "passage": "0590",
+  "find": "high-priest's",
+  "replace": "high priest's",
+  "why": "p. 572 prints \"high priest's\"; the transcription had \"high-priest's\""
+ },
+ {
+  "passage": "0648",
+  "find": "Gross",
+  "replace": "Cross",
+  "why": "p. 623 prints 'Cross'; the transcription had 'Gross' (OCR 'Cross')"
+ },
+ {
+  "passage": "0177",
+  "find": "of the Father. 30 Jesus answered",
+  "replace": "of the Father.\n\n30 Jesus answered",
+  "why": "pp. 154, 155: the page sets the verse apart under its number, as every verse at a section's head; the transcription ran it into the paragraph before (found by the health check's note-caller rule)"
+ },
+ {
+  "passage": "0091",
+  "find": "hands, and. I will",
+  "replace": "hands, and I will",
+  "why": "p. 80 prints 'hands, and I will'; the transcription had 'hands, and. I will'"
+ },
+ {
+  "passage": "0595",
+  "find": "shall hill Him,",
+  "replace": "shall kill Him,",
+  "why": "p. 576 prints 'shall kill Him'; the transcription had 'shall hill Him'"
+ }
+]

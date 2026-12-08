@@ -1,0 +1,7 @@
+[
+{"passage": "vigilantiae-01", "find": "safe and inviolate. We gave", "replace": "safe and inviolate, We gave", "why": "p. 537: misread; the print reads \"inviolate, We gave\" (comma, not full stop)"},
+{"passage": "vigilantiae-05", "find": "opinion of the Fathers.\"* As We", "replace": "opinion of the Fathers.\" As We", "why": "p. 540: the call of footnote 1, read into the text as \"*\", taken out"},
+{"passage": "vigilantiae-06", "find": "complete sense the\n\n' Conc. Vatic, sess. iii., cap. ii. opinion of", "replace": "complete sense the opinion of", "why": "pp. 540–541: footnote 1 (\"Conc. Vatic. sess. iii., cap. ii.\") read into the text, taken out; one paragraph across the page turn, so the break is removed"},
+{"passage": "vigilantiae-08", "find": "herein laid down. We, by these", "replace": "herein laid down, We, by these", "why": "p. 542: misread; the print reads \"laid down, We, by these\" (comma)"},
+{"passage": "vigilantiae-09", "find": "any of these studies. We herewith", "replace": "any of these studies, We herewith", "why": "p. 542: misread; the print reads \"these studies, We herewith\" (comma)"}
+]

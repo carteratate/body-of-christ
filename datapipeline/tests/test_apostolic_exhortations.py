@@ -24,7 +24,7 @@ _vendored = os.path.exists(os.path.join(_SRC, "manifest.json"))
 @pytest.mark.skipif(not _vendored, reason="apostolic-exhortations not vendored")
 def test_all_documents_produce_passages():
     docs = build_documents()
-    assert len(docs) == 31
+    assert len(docs) == 33          # Allorché fummo chiamati and The Ideal Film (papal coverage plan, phase 2)
     for d in docs:
         assert d.passages, f"{d.title} produced no passages"
 

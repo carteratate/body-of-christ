@@ -10,10 +10,12 @@ alignment with the site's paragraphs decided:
 - `units`: every printed block of the text, in order, by its opening words, and the unit
   it belongs to: `"preamble"`, `"preface"` (prose before the first paragraph, 1.3a),
   `"section"` (a heading that opens a chapter), `"epigraph"` (text under a heading that
-  is no paragraph, as the site's Syllabus section IV, 1.3a), the site's paragraph number
-  it is (a number printed before it is not text) (the unit keeps that
+  is no paragraph, as the site's Syllabus section IV, 1.3a), `"closing"` (a law's clauses
+  after its last numbered provision, cited "Conclusion", as phase 3's laws are), the site's
+  paragraph number it is (a number printed before it is not text) (the unit keeps that
   anchor and ID, D1), or `"+"` for a block that continues the unit before it (a paragraph
-  the printing divides where the site does not), or `"omit"` for an editor's heading set
+  the printing divides where the site does not, or a preface or closing of several
+  paragraphs), or `"omit"` for an editor's heading set
   in the same line as the text, up to its `until` (rule G, with its `why`). A site
   paragraph the printing runs into the one before has no unit here; its anchor redirects
   to the unit holding its text.
@@ -59,8 +61,8 @@ _BROKEN_WORD = re.compile(r"[a-z]-$")    # a word broken at a line end
 @dataclass(frozen=True)
 class Unit:
     opens: str
-    unit: str | int          # "preamble", "preface", "section", "epigraph", the site's
-                             # paragraph number, "+", or "omit"
+    unit: str | int          # "preamble", "preface", "section", "epigraph", "closing",
+                             # the site's paragraph number, "+", or "omit"
     # Where the block's next unit opens inside it, if the printing sets the two on one
     # line (a greeting run into the first paragraph): the rest is the next block.
     until: str | None = None
@@ -271,10 +273,10 @@ def printed_tokens(p: Printing, blocks: list[tuple[str, str]]) -> list[Token]:
             seg = Segment(loc, text)
             if u.unit == "omit":            # an editor's heading run into the text (rule G)
                 continue
-            if u.unit in ("preamble", "preface", "section", "epigraph"):
+            if u.unit in ("preamble", "preface", "section", "epigraph", "closing"):
                 toks.append(Token(u.unit, None, text, [seg]))
             elif u.unit == "+":
-                if not toks or toks[-1].kind != kind:
+                if not toks or toks[-1].kind not in (kind, "preface", "closing"):
                     raise ValueError(f"{p.key}: {u.opens!r} continues no paragraph")
                 last = toks[-1]
                 toks[-1] = last._replace(text=f"{last.text}\n\n{text}",

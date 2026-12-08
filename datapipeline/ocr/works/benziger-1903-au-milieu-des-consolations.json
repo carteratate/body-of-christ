@@ -1,0 +1,48 @@
+{
+ "work": "benziger-1903-au-milieu-des-consolations",
+ "title": "Au milieu des consolations, \"The Religious Congregations in France\", I, in The Great Encyclical Letters of Pope Leo XIII, with a preface by John J. Wynne (New York: Benziger Brothers, 1903), pp. 495–504",
+ "scan": "greatencyclicall00cathuoft",
+ "djvu_xml": "papal-documents/greatencyclicall00cathuoft/greatencyclicall00cathuoft_djvu.xml",
+ "page_numbers": "papal-documents/greatencyclicall00cathuoft/greatencyclicall00cathuoft_page_numbers.json",
+ "pages": [
+  "495",
+  "504"
+ ],
+ "layout": "single-column",
+ "baseline": {
+  "path": "encyclicals/wikisource-catholic-magazine-and-review-v3/gregory-xvi-encyclical-letter.html",
+  "start": "^We doubt not but",
+  "end": "^This work is a translation",
+  "strip": "\\[\\s*\\d+\\s*\\]"
+ },
+ "model": "claude-sonnet-5-5",
+ "ceiling_usd": 2.0,
+ "sample": {
+  "fraction": 0.25,
+  "minimum": 5,
+  "maximum": 20,
+  "unit": "work"
+ },
+ "units": "bounded",
+ "unit_bounds": [
+  {
+   "id": "au-milieu-des-consolations",
+   "first": "^Amid the consolations afforded",
+   "last": "France, the Apostolic Benediction\\.$",
+   "keep_quotes": true
+  }
+ ],
+ "names": [],
+ "leaf_pages": {
+  "500": "495",
+  "501": "496",
+  "502": "497",
+  "503": "498",
+  "504": "499",
+  "505": "500",
+  "506": "501",
+  "507": "502",
+  "508": "503",
+  "509": "504"
+ }
+}
