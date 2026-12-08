@@ -262,6 +262,13 @@ FATHERS_DATES = {
     # in 425 and finished in 428.
     _CF + "commentaryongosp01cyri-commentary-on-john": (
         425, "425 to 428", "II (Spanish), Cyril of Alexandria, pp. 132-133"),
+    # 5.6c: Cyril, LFC 47. Quasten does not date That Christ is One ("one of the last").
+    _CF + "fivetomesagainst47cyri-five-tomes-against-nestorius": (
+        430, "spring 430", "II (Spanish), Cyril of Alexandria, p. 136"),
+    _CF + "fivetomesagainst47cyri-scholia-on-the-incarnation": (
+        431, "after 431", "II (Spanish), Cyril of Alexandria, p. 137"),
+    _CF + "fivetomesagainst47cyri-against-diodore-and-theodore": (
+        438, "c. 438", "II (Spanish), Cyril of Alexandria, p. 138"),
 }
 # Works inside a container, by (work_id, work_key), as FATHERS_DATES.
 FATHERS_WORK_DATES = {
@@ -341,6 +348,9 @@ FATHERS_GENRES = {
                                        *(f"npnf113/{d}" for d in ('iii.iii', 'iii.iv', 'iv.iii', 'iv.iv', 'iv.v', 'iv.vi', 'v.iii', 'v.iv', 'v.v', 'v.vi')),
                                        "npnf204/xi.ii",
                                        "commentaryongosp01cyri-commentary-on-john")},
+    **{_CF + f"fivetomesagainst47cyri-{k}": "treatise"
+       for k in ("five-tomes-against-nestorius", "scholia-on-the-incarnation",
+                 "that-christ-is-one", "against-diodore-and-theodore")},
     **{_CF + k: "sermon" for k in ("on-the-holy-trinity/iv.vii", "third-century-3/xi.ix",
                                    "third-century-3/xi.x", "npnf208/viii", "npnf207/ii",
                                    "npnf207/iii", "npnf210/iv.iii", "npnf212/ii.v",

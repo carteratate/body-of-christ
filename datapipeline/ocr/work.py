@@ -175,6 +175,13 @@ class OcrPassage:
     # (`fixes.apply_fixes`); the adapter reads them, the check does not.
     italics: list[list[int]] | None = None
     text_italics: list[list[int]] | None = None
+    # And how it sets each paragraph apart, in order ("" for the text, "quote", "quote
+    # small"), where any is, and the printed page each paragraph opens on; `text_settings`
+    # and `text_paragraph_pages` are the same carried through the fixes into `text`.
+    settings: list[str] | None = None
+    paragraph_pages: list[str] | None = None
+    text_settings: list[str] | None = None
+    text_paragraph_pages: list[str] | None = None
 
     @property
     def base(self) -> str:

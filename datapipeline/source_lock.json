@@ -2750,6 +2750,28 @@
  },
  {
   "collection": "church-fathers",
+  "path": "church-fathers/fivetomesagainst47cyri/fivetomesagainst47cyri_djvu.xml",
+  "sha256": "200e1b857a83b8cec2690c6a2bfff53ff41f4104e4ac0763656de8055205bd5f",
+  "bytes": 17342751,
+  "url": "https://archive.org/download/fivetomesagainst47cyri/fivetomesagainst47cyri_djvu.xml",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-06",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan (Cyril, LFC 47): the OCR the typed transcription is checked against (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/fivetomesagainst47cyri/fivetomesagainst47cyri_page_numbers.json",
+  "sha256": "45b18d88d2a796434ff0b7a1b99593410d777a0b26e892a6a32d9b3fc4a6bced",
+  "bytes": 89741,
+  "url": "https://archive.org/download/fivetomesagainst47cyri/fivetomesagainst47cyri_page_numbers.json",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-06",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan (Cyril, LFC 47): the OCR the typed transcription is checked against (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
   "path": "church-fathers/manifest.json",
   "sha256": "476b3cd0747e841550ace1b5b613c86f2ec1ef69e1f53a88778c86b9776fb78c",
   "bytes": 7003,
@@ -2920,6 +2942,116 @@
  },
  {
   "collection": "church-fathers",
+  "path": "church-fathers/pearse-cyril/cyril_against_diodore_01_text.htm",
+  "sha256": "eb2f4abf6e3c0ffded96768888408e61c6e0eae59da644fbeffc209694bfa139",
+  "bytes": 47939,
+  "url": "https://www.tertullian.org/fathers/cyril_against_diodore_01_text.htm",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-06",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Cyril, LFC 47, public domain; the text of ocr/texts/lof-cyril-47-*.json, checked against the scan"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-cyril/cyril_against_nestorius_01_book1.htm",
+  "sha256": "aefee6d3f0a42f4c75ee1be603479ad9e7554298c229d9f304c57b344f1b7d42",
+  "bytes": 100823,
+  "url": "https://www.tertullian.org/fathers/cyril_against_nestorius_01_book1.htm",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-06",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Cyril, LFC 47, public domain; the text of ocr/texts/lof-cyril-47-*.json, checked against the scan"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-cyril/cyril_against_nestorius_02_book2.htm",
+  "sha256": "25ebe9c2e00a24002df687f29e48b73ade89ffac851e6b8f97f651c325ec9d9c",
+  "bytes": 114686,
+  "url": "https://www.tertullian.org/fathers/cyril_against_nestorius_02_book2.htm",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-06",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Cyril, LFC 47, public domain; the text of ocr/texts/lof-cyril-47-*.json, checked against the scan"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-cyril/cyril_against_nestorius_03_book3.htm",
+  "sha256": "033b745260e3cf0d4f42164547e8dd4e929b5eca5da8e95974eba6f13f6c440b",
+  "bytes": 102714,
+  "url": "https://www.tertullian.org/fathers/cyril_against_nestorius_03_book3.htm",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-06",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Cyril, LFC 47, public domain; the text of ocr/texts/lof-cyril-47-*.json, checked against the scan"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-cyril/cyril_against_nestorius_04_book4.htm",
+  "sha256": "32c5242f45e5a9b5296ee703cc28be875fe8d622488e3981fe1dbb22c26bce92",
+  "bytes": 77496,
+  "url": "https://www.tertullian.org/fathers/cyril_against_nestorius_04_book4.htm",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-06",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Cyril, LFC 47, public domain; the text of ocr/texts/lof-cyril-47-*.json, checked against the scan"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-cyril/cyril_against_nestorius_05_book5.htm",
+  "sha256": "0e17324525f71b4927cbc1379e8e8d6ebaeb338abce2b892bb4fd11932aa2784",
+  "bytes": 71058,
+  "url": "https://www.tertullian.org/fathers/cyril_against_nestorius_05_book5.htm",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-06",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Cyril, LFC 47, public domain; the text of ocr/texts/lof-cyril-47-*.json, checked against the scan"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-cyril/cyril_against_synousiasts_01_text.htm",
+  "sha256": "defffa726f1cfa73332af745704614823979b415428c916fc1c60c32fe0bb522",
+  "bytes": 40356,
+  "url": "https://www.tertullian.org/fathers/cyril_against_synousiasts_01_text.htm",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-06",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Cyril, LFC 47, public domain; the text of ocr/texts/lof-cyril-47-*.json, checked against the scan"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-cyril/cyril_against_theodore_01_text.htm",
+  "sha256": "c97cc91039e66a6ff45956cb33a1daf53ba2f7753526c917e2780a04ebeb121b",
+  "bytes": 37908,
+  "url": "https://www.tertullian.org/fathers/cyril_against_theodore_01_text.htm",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-06",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Cyril, LFC 47, public domain; the text of ocr/texts/lof-cyril-47-*.json, checked against the scan"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-cyril/cyril_against_theodore_02_text.htm",
+  "sha256": "028dcc4f70f5d5428b591692554ae1345ae9b801344a701a3ee222b2cb9c060a",
+  "bytes": 35114,
+  "url": "https://www.tertullian.org/fathers/cyril_against_theodore_02_text.htm",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-06",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Cyril, LFC 47, public domain; the text of ocr/texts/lof-cyril-47-*.json, checked against the scan"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-cyril/cyril_christ_is_one_01_text.htm",
+  "sha256": "ab5067e1a6adc03656b7cdc3b897f16506b35ebcc4b0fc283caa1b30bbac5ba6",
+  "bytes": 217927,
+  "url": "https://www.tertullian.org/fathers/cyril_christ_is_one_01_text.htm",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-06",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Cyril, LFC 47, public domain; the text of ocr/texts/lof-cyril-47-*.json, checked against the scan"
+ },
+ {
+  "collection": "church-fathers",
   "path": "church-fathers/pearse-cyril/cyril_on_john_00_praefatio.htm",
   "sha256": "fb54f43802d4c269cae4b4ea417b07693a30adf955bc3e3a0f9ca1574955302f",
   "bytes": 13739,
@@ -3060,6 +3192,17 @@
   "hashed_on": "2026-12-05",
   "role": "vendored-unregistered",
   "note": "Roger Pearse's transcription of Cyril on S. John (LFC 43, 48), public domain; the text of ocr/texts/lof-cyril-john-*.json, checked against the scans"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-cyril/cyril_scholia_incarnation_01_text.htm",
+  "sha256": "39c04cb9b30efb6cccde364ebe647a3c9755b989d3c35e4e5b55df71155417b5",
+  "bytes": 140814,
+  "url": "https://www.tertullian.org/fathers/cyril_scholia_incarnation_01_text.htm",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-06",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Cyril, LFC 47, public domain; the text of ocr/texts/lof-cyril-47-*.json, checked against the scan"
  },
  {
   "collection": "church-fathers",
