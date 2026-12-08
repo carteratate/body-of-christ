@@ -331,6 +331,12 @@ NPNF_WORKS = {
     # Names (i.ii.xiv), the Syriac liturgy he appends, his essay on genuineness and the
     # appendices are not read. The letters keep the volume's title, so Basil's "Letters"
     # is not renamed.
+    # Bede's Ecclesiastical History in A. M. Sellar's revision of Giles (1907; 5.6a, from the
+    # expansion sweep's section 5): the five books (`v`), each chapter a div; the editor's
+    # preface, introduction and life of Bede are outside it. CCEL's copy does not print
+    # Bede's own preface, the dedication to King Ceolwulf.
+    "bede-history.xml": (NpnfWork("v", "Bede", "The Ecclesiastical History of the English Nation",
+                                  style="bede"),),
     "dionysius-works.xml": tuple(
         NpnfWork(div, "Pseudo-Dionysius", title, skip=frozenset({"i.ii.xiv"}),
                  style="dionysius", letters=div == "i.iv")
@@ -577,6 +583,16 @@ NOT_ENGLISH = {("npnf208.xml", "ix.cxxvi"): frozenset({
 # known]"): the editor's, as `editorial.EDITOR_BRACKET`'s are. Supplied words ("[the
 # Spirit]") and the passages Newman's version marks in brackets (Letters 2, 71, 203, 204)
 # are the translation's and stay.
+# Volumes whose every bracket is the editor's: Sellar's Bede, whose notes ("[Editor's note:
+# …]"), dates ("[601 A.D.]"), cross-references ("[I, 23.]") and glosses ("[Constantine the
+# Great]") are set in the text in brackets (rule G).
+_ALL_BRACKETS_EDITORIAL = frozenset({"bede-history.xml"})
+# An editor's note the transcription opens with "[" and never closes, by the words it ends
+# on: Sellar's note on Armorica runs into Bede's sentence in CCEL's copy, which reads "They
+# possessed" where Sellar prints "from Armorica, possessed themselves".
+_UNCLOSED_BRACKETS = {("bede-history.xml", "v.i.i-p2"): "in possession in Britain before them. They",
+                      # His cross-reference "[V, 23.]", its close read as "1".
+                      ("bede-history.xml", "v.v.xxiii-p51"): "[V, 23.1"}
 _NPNF_EDITOR_BRACKET = re.compile(r"\bA\.\s?V\.|\blxx\b", re.IGNORECASE)
 # The editors' notes in brackets inside a paragraph: Barmby's pointers to the Pastoral Rule
 # ("[See Reg. Past., Pt. II. ch. 6…]") and his notes on the manuscripts ("[N.B. This date is
@@ -682,7 +698,10 @@ _NPNF_TAILS = {("npnf207.xml", "ii.xiii"): "ii.xiii-p86",
                ("dionysius-works.xml", "iii.iii.vii"): "iii.iii.vii-p36",
                ("dionysius-works.xml", "i.iv.viii"): "i.iv.viii-p19",
                # The edition's "Thanks be to God." after Hebrews XXXIV's "Amen." (NPNF1-14).
-               ("npnf114.xml", "v.xxxviii"): "v.xxxviii-p76"}
+               ("npnf114.xml", "v.xxxviii"): "v.xxxviii-p76",
+               # The Continuation of Bede after the History's closing prayer, with the
+               # editor's note over it: annals by a later hand.
+               ("bede-history.xml", "v.v.xxiii"): "v.v.xxiii-p88"}
 
 # ------------------------------------------------------------------ 1.8c: names
 
@@ -1367,13 +1386,27 @@ class _NpnfEditor(Editor):
                     notes = [n for n, at in zip(notes, marks)
                              if not any(a <= at < b for a, b in cuts)]
                 marked = out
+            # Note callers the transcription prints as plain figures (`PLAIN_CALLERS`).
+            for printed, without in PLAIN_CALLERS.get((self.source_file, block.get("id")), ()):
+                if self.source_file == "confessions.xml":
+                    break        # the Confessions' own editor applies its callers
+                if " ".join(marked.split()).count(printed) != 1:
+                    raise ValueError(f"{block.get('id')}: {printed!r} is not printed once")
+                marked = re.sub(r"\s+".join(map(re.escape, printed.split())) + (r"\s" if printed.endswith(" ") else ""),
+                                without, marked, count=1)
             if "[" not in marked:
                 read.add(id(block))
                 return marked, notes
+            close = _UNCLOSED_BRACKETS.get((self.source_file, block.get("id")))
+            if close:
+                if marked.count(close) != 1:
+                    raise ValueError(f"{block.get('id')}: {close!r} not once in the text")
+                marked = marked.replace(close, close + "]")
             kept = _NPNF_KEPT_BRACKETS.get((self.source_file, block.get("id")), ())
             out, spans, cuts = _cut_brackets(
                 marked, lambda span: " ".join(span.split()) not in kept and bool(
-                    _NPNF_EDITOR_BRACKET.search(span) or _NPNF_NOTE_BRACKET.match(span)))
+                    self.source_file in _ALL_BRACKETS_EDITORIAL
+                    or _NPNF_EDITOR_BRACKET.search(span) or _NPNF_NOTE_BRACKET.match(span)))
             if id(block) not in read:           # paragraph_segments reads it again
                 read.add(id(block))
                 edit.removed += [Removed(edit.locators[id(block)], "bracket", t)
@@ -1707,6 +1740,26 @@ _DIONYSIUS_DIVISION = re.compile(r"[IVX]+\.\s")
 _DIONYSIUS_SUBJECTS = frozenset({"iii.ii.xv-p1"})    # Heavenly Hierarchy XV, unclassed
 _CAPUT = re.compile(r"^Caput ([IVXLC]+)$", re.IGNORECASE)
 _DIONYSIUS_LETTER = re.compile(r"^Letter ([IVXLC]+)\.\s*(.*)$")
+
+
+_BEDE_CHAPTER = re.compile(r"^CHAP\.\s*([IVXLC ]+)\.\s*(.*)$")
+_BEDE_DATE = re.compile(r"\s*\[[^\]]*\]\s*$")
+
+
+def _bede_head(filename, elem, parent_map=None) -> _Head:
+    """A chapter of Bede's History: its number and title from the `h3` ("CHAP. III. How
+    Claudius…"; the div's title is clipped), without the date the editor adds in brackets
+    ("[54 BCE]", rule G), after its book ("Book I, Chapter III")."""
+    h3 = elem.find("h3")
+    head = " ".join("".join(h3.itertext()).split()) if h3 is not None else _attr_title(elem)
+    m = _BEDE_CHAPTER.match(head)
+    if m is None:
+        raise ValueError(f"{elem.get('id')}: no chapter in {head!r}")
+    title = _BEDE_DATE.sub("", m.group(2)).rstrip(" .")
+    parent = (parent_map or {}).get(elem)
+    book = _attr_title(parent) if parent is not None else ""
+    number = f"Chapter {m.group(1).replace(' ', '')}"
+    return _Head(f"{book}, {number}" if book.startswith("Book") else number, title, [])
 
 
 def _dionysius_head(filename, elem, parent_map=None) -> _Head:
@@ -2697,7 +2750,7 @@ def _jerome_head(filename, elem, parent_map=None) -> _Head:
 _HEADS = {"nyssa": _nyssa_head, "hilary": _hilary_head, "jerome": _jerome_head, "ephrem": _ephrem_head, "athanasius": _athanasius_head, "basil": _basil_head, "lectures": _lecture_head, "orations": _oration_head,
           "letters207": _letter207_head, "ambrose": _ambrose_head, "leo": _leo_head,
           "pastoral": _pastoral_head, "register": _register_head,
-          "chrysostom": _chrysostom_head, "dionysius": _dionysius_head,
+          "chrysostom": _chrysostom_head, "dionysius": _dionysius_head, "bede": _bede_head,
           "homilies": _homily_head, "augustine-letters": _augustine_letter_head,
           "augustine-treatise": _augustine_treatise_head,
           "augustine-sermons": _augustine_sermon_head}

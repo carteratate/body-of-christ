@@ -76,7 +76,9 @@ ITEM = "5.6a"
 # 5.6a part 2's NPNF2-05 (Gregory of Nyssa) took rm-20401 to rm-20799, after NPNF2-09's.
 # NPNF1-05 (Augustine's anti-Pelagian writings) took rm-18601 to rm-18899.
 # NPNF1-06 (Augustine's Sermon on the Mount, Harmony and Sermons) took rm-18901 to rm-19199.
-IDS = ((18301, 18599),)
+# Bede's Ecclesiastical History (5.6a, the sweep's section 5) takes rm-21801 to rm-21899 of
+# part 2's second block.
+IDS = ((21801, 21899),)
 COLLECTION = "church-fathers"
 NOTE_RULE = "common._p_text_without_notes"
 NOTE_DETAIL = ("Translator and editor footnotes (ThML <note>) printed inline in the passages; "
@@ -120,6 +122,7 @@ R1_ATHANASIUS = R1_ADDENDUM.replace("(Basil)", "(Athanasius, NPNF2-04)")
 R1_AUGUSTINE_101 = R1_ADDENDUM.replace("(Basil)", "(Augustine, NPNF1-01)")
 R1_AUGUSTINE_104 = R1_ADDENDUM.replace("(Basil)", "(Augustine, NPNF1-04)")
 R1_HILARY = R1_ADDENDUM.replace("(Basil)", "(Hilary and John of Damascus, NPNF2-09)")
+R1_BEDE = R1_ADDENDUM.replace("(Basil)", "(Bede)")
 R1_NYSSA = R1_ADDENDUM.replace("(Basil)", "(Gregory of Nyssa, NPNF2-05)")
 T_NYSSA = ("Removed because this letter is Gregory of Nyssa's {}, which TheoCorpus gives among "
            "his own works.")
@@ -193,6 +196,8 @@ EXCLUDED = {
     # Parker's Dionysius: nothing leaves under rule A (Letter XI's later forger, like the
     # corpus's own writer, is presumed in communion).
     "dionysius-works.xml": {},
+    # Bede, a Doctor: nothing leaves under rule A.
+    "bede-history.xml": {},
     "npnf208.xml": {
         **{div: ("rule-a",
                  "Rule A: a letter in the name of the emperor Julian, who had abandoned the "
@@ -342,6 +347,10 @@ RULE_A = {
         "decision_basis": "Hilary of Poitiers is a Doctor of the Church: limit 2 passes his "
                           f"works whatever their date ({R1_HILARY})."}
        for div in ("ii.iv.ii", "ii.v.ii", "ii.vi.ii")},
+    "church-fathers/bede-history/v": {
+        **_DOCTOR_RULE_A,
+        "decision_basis": "Bede is a Doctor of the Church: limit 2 passes his works whatever "
+                          f"their date ({R1_BEDE})."},
     "church-fathers/npnf209/iii.iv": {
         **_DOCTOR_RULE_A,
         "decision_basis": "John of Damascus is a Doctor of the Church: limit 2 passes his "

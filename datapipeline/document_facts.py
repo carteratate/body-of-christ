@@ -307,6 +307,8 @@ FATHERS_DATES = {
     _CF + "npnf209/ii.vi.ii": (361, "c. 361 to 367", "III (Spanish), Hilary of Poitiers, "
                                                     "pp. 56-59"),
     _CF + "npnf209/iii.iv": (743, "c. 743 to 754", "Schaff-Herzog, John of Damascus"),
+    # Bede finished the History in 731, as he says in its last chapter (V 24).
+    _CF + "bede-history/v": (731, "731", "Bede, Ecclesiastical History V 24"),
     # NPNF2-05 (5.6a part 2): Quasten vol. III, read in the Spanish edition (Patrología II,
     # BAC 1978), else the volume's own table of dates.
     _CF + "npnf205/viii.i": (380, "c. 380 to 383", "II (Spanish), Gregory of Nyssa, p. 286"),
@@ -436,6 +438,7 @@ FATHERS_GENRES = {
     _CF + "npnf209/ii.v.ii": "treatise",
     _CF + "npnf209/ii.vi.ii": "commentary",
     _CF + "npnf209/iii.iv": "treatise",
+    _CF + "bede-history/v": "other",
     # NPNF2-05 (5.6a part 2): the treatises addressed to one person (To Eustathius, To
     # Ablabius, To Simplicius, On Pilgrimages) are letters; On the Soul and the Resurrection
     # is a dialogue.
@@ -527,6 +530,7 @@ TRANSLATION = {
                                    "Duckworth (1896)"),
     "church-fathers/npnf213.xml": "James Barmby (1898)",
     "church-fathers/dionysius-works.xml": "John Parker (1897 and 1899)",
+    "church-fathers/bede-history.xml": "A. M. Sellar, revising J. A. Giles (1907)",
     "church-fathers/confessions.xml": "E. B. Pusey (1838)",
     "medieval/consolation-of-philosophy.xml": "W. V. Cooper (1902)",
     "medieval/imitation-of-christ.xml": "Aloysius Croft and Harold Bolton (1940)",

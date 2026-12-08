@@ -2676,6 +2676,16 @@
  },
  {
   "collection": "church-fathers",
+  "path": "church-fathers/bede-history.xml",
+  "sha256": "d4c4d728f1ae4e7fe16cdeffc7b7f4df21a9f9b32d1065448b33e4c90aa184c1",
+  "bytes": 741546,
+  "url": "https://ccel.org/ccel/b/bede/history.xml",
+  "acquired": "2026-12-08",
+  "hashed_on": "2026-12-08",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "church-fathers",
   "path": "church-fathers/city-of-god.xml",
   "sha256": "b8ca21dfa7d553681651f85197064b0fe52ae6c17e5e17252df9301536a4ae2a",
   "bytes": 4137798,
@@ -2773,11 +2783,11 @@
  {
   "collection": "church-fathers",
   "path": "church-fathers/manifest.json",
-  "sha256": "7c7c85d3e0ed172e7c12d2d7bd0de0a5951430e0030a15866454d45d6e1a13b3",
-  "bytes": 8085,
+  "sha256": "c2ec3c6a6dfc3f68378bf2a9ddf582aea2371a64ccf4ea575cc5f4f53516b16a",
+  "bytes": 7978,
   "url": null,
   "acquired": "unknown-before-2026-11-13",
-  "hashed_on": "2026-12-07",
+  "hashed_on": "2026-12-08",
   "role": "adapter-auxiliary"
  },
  {

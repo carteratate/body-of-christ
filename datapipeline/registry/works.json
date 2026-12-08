@@ -6255,6 +6255,48 @@
   "card_translator": "Ante-Nicene Fathers (1885–1896)"
  },
  {
+  "work_id": "church-fathers/bede-history/v",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "collection": "church-fathers",
+  "source_key": "church-fathers/bede-history.xml#v",
+  "title": "The Ecclesiastical History of the English Nation",
+  "author": "Bede",
+  "frozen_on": "2026-12-08",
+  "status": "active",
+  "supersedes": [],
+  "rule_a": {
+   "applies": true,
+   "communion_start": null,
+   "communion_end": null,
+   "work_date": null,
+   "chronology_source": null,
+   "church_acts": [],
+   "decision": "include",
+   "decision_basis": "Bede is a Doctor of the Church: limit 2 passes his works whatever their date (docs/research/R1-rule-a-dating.md, 5.6a addendum (Bede))."
+  },
+  "attribution": {
+   "credited_as": null,
+   "certainty": null,
+   "clavis": null,
+   "basis": null,
+   "editorial_judgments": []
+  },
+  "works": [],
+  "genre": "other",
+  "form": null,
+  "issuer": null,
+  "issuer_label": null,
+  "year": 731,
+  "date_display": "731",
+  "translation": "A. M. Sellar, revising J. A. Giles (1907)",
+  "source_credit": "Sourced via CCEL.org",
+  "attribution_note": null,
+  "notes": null,
+  "superseded_by": null,
+  "superseded_note": null,
+  "card_translator": "Translated by A. M. Sellar, revising J. A. Giles (1907)"
+ },
+ {
   "work_id": "church-fathers/city-of-god/iv",
   "document_id": "dac28881-f92b-5c94-991a-5b244e2d49c3",
   "collection": "church-fathers",

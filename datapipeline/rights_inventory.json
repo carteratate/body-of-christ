@@ -2794,6 +2794,24 @@
   "planned_for": null
  },
  {
+  "work": "The Ecclesiastical History of the English Nation",
+  "author": "Bede",
+  "collection": "church-fathers",
+  "source_path": "church-fathers/bede-history.xml",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "edition": "Bede's Ecclesiastical History of England, a revised translation with introduction, life and notes by A. M. Sellar (London: George Bell and Sons, 1907), revising J. A. Giles",
+  "translator": "A. M. Sellar (revising J. A. Giles)",
+  "first_published": 1907,
+  "source_url": "https://ccel.org/ccel/b/bede/history.xml",
+  "status": "pd-us-pre-1931",
+  "rights_holder": null,
+  "renewal_search": null,
+  "credit_line": "Sourced via CCEL.org",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null
+ },
+ {
   "work": "City of God",
   "author": "Augustine",
   "collection": "church-fathers",

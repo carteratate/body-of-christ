@@ -744,6 +744,11 @@
    "covered_chars": 1220760,
    "pct": 100.0
   },
+  "church-fathers/bede-history.xml": {
+   "body_chars": 608540,
+   "covered_chars": 600520,
+   "pct": 98.68
+  },
   "church-fathers/anf09.xml": {
    "body_chars": 71598,
    "covered_chars": 71598,

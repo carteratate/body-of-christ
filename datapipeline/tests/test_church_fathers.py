@@ -107,8 +107,9 @@ def test_split_passages_have_complete_reader_boundaries():
     # anti-Donatist works (NPNF1-04); 219 with Hilary's three and John of Damascus's
     # Exposition (NPNF2-09); 234 with Gregory of Nyssa's fifteen (NPNF2-05); 247 with
     # Augustine's anti-Pelagian works (NPNF1-05); 250 with the Sermon on the Mount, the
-    # Harmony of the Gospels and the Sermons on Selected Lessons (NPNF1-06).
-    assert len(docs) == 250
+    # Harmony of the Gospels and the Sermons on Selected Lessons (NPNF1-06); 251 with Bede's
+    # Ecclesiastical History (Sellar).
+    assert len(docs) == 251
     for doc in docs:
         groups = defaultdict(list)
         for passage in doc.passages:
@@ -1986,3 +1987,32 @@ def test_npnf206_ezra_preface_keeps_its_extract(jerome):
     assert ezra and ezra[0].startswith("\u201cThe serpent may hiss")
     assert "Cut off my tongue" in ezra[0]
     assert "This Preface is addressed to Domnio" not in ezra[0]
+
+
+@pytest.fixture(scope="module")
+def bede():
+    docs = build_documents(os.path.join(_SRC, "bede-history.xml"))
+    assert len(docs) == 1
+    return docs[0]
+
+
+def test_bede_builds_the_history_without_the_editors_matter(bede):
+    import re
+    assert (bede.title, bede.author) == ("The Ecclesiastical History of the English Nation", "Bede")
+    labels = list(dict.fromkeys(p.chapter_label for p in bede.passages))
+    assert len(labels) == 138
+    assert labels[0] == ("Book I, Chapter I. Of the Situation of Britain and Ireland, and of "
+                         "their ancient inhabitants")
+    # The printed head, not CCEL's div title, which stops at "the islands Orcades" (the label
+    # is cut only at its own length), and no editor's date.
+    assert "Orcades into subjection to the Roman empire" in labels[2]
+    assert labels[1] == ("Book I, Chapter II. How Caius Julius Caesar was the first Roman "
+                         "that came into Britain")
+    text = "\n".join(p.content for p in bede.passages)
+    # Every bracket is Sellar's; the unclosed note on Armorica is closed and cut.
+    assert "[" not in text and "]" not in text and "Editor" not in text
+    assert "as is reported, from Armorica, possessed themselves of the southern parts" in text
+    # The note callers printed as figures, and the Continuation by a later hand, are gone.
+    assert not re.search(r"(Utta|Cyneburg|animal),\d", text)
+    assert "In the year 737, an excessive drought" not in text
+    assert text.rstrip().endswith("appear for ever before Thy face.")
