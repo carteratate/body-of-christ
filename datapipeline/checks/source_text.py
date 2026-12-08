@@ -287,6 +287,11 @@ VOLUME_SCOPE = {f"../{theologians.SOURCE_DIR}/anselm-devotions.xml": theologians
                 "npnf206.xml": ("v", "vi.i", "vi.ii", "vi.iii", "vi.iv", "vi.v", "vi.vi", "vi.vii",
                                 "vi.viii", "vi.ix", "vii"),
                 "npnf209.xml": ("ii.iv.ii", "ii.v.ii", "ii.vi.ii", "iii.iv"),
+                # NPNF2-05: the works; the editors' divs inside them are editorial
+                # (`editorial_divs.json`).
+                "npnf205.xml": ("viii.i", "viii.ii", "viii.iii", "viii.iv", "viii.v", "viii.vi",
+                                "ix.ii", "ix.iii", "ix.iv", "x.ii", "x.iii", "xi.ii", "xii.ii",
+                                "xii.iii", "xiii"),
                 "dionysius-works.xml": ("i.ii", "i.iii", "i.iv", "iii.ii", "iii.iii")}
 
 

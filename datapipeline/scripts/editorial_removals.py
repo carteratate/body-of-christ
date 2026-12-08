@@ -60,7 +60,7 @@ ITEM_FILES = {"npnf204.xml": "5.6a", "npnf109.xml": "5.6a",
               "npnf114.xml": "5.6a", "npnf101.xml": "5.6a",
               "npnf104.xml": "5.6a",
               "npnf207.xml": "5.6a", "npnf208.xml": "5.6a",
-              "npnf210.xml": "5.6a", "npnf212.xml": "5.6a", "npnf213.xml": "5.6a", "npnf206.xml": "5.6a",
+              "npnf210.xml": "5.6a", "npnf212.xml": "5.6a", "npnf213.xml": "5.6a", "npnf206.xml": "5.6a", "npnf205.xml": "5.6a",
               "npnf209.xml": "5.6a", "dionysius-works.xml": "5.6a",
               "anf09.xml": "1-clement"}
 # Works whose item is not their file's, by source key: NPNF2-04's On the Incarnation is
@@ -127,6 +127,10 @@ NOT_JUDGMENTS: dict[str, str] = {
     "5f7afe039940": "Jerome's editor's summary (Against the Pelagians): judgment",
     "4997e6998099": "Seneca's words cut under rule A (Against Jovinianus I 49): reason",
     "9a635ce5de9f": "Jerome's editor's synopsis (Against the Pelagians II): forgives",
+    # 5.6a part 2, NPNF2-05: the scribes' section summaries in Against Eunomius (cut), on
+    # Eunomius's argument, not on who wrote a work.
+    "1ea4d6ed8654": "Against Eunomius's scribe's summary (II 15): folly, created",
+    "aa4b8a04e619": "Against Eunomius's scribe's summary (IV 4): folly",
     # 5.6a, NPNF2-10: the editors' chapter summaries (cut), on doctrine, not authorship.
     "833d75869d0d": "Ambrose's editors' summary: ascribed",
     "dd5ad1635917": "Ambrose's editors' summary: attributed",
