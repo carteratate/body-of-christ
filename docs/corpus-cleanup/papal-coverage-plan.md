@@ -818,6 +818,36 @@ Benevolentiae* had a Deferrari extract to replace.
   - *Quae Mari Sinico* (1902) stays out: it reorders the Church in the Philippines, mostly by
     erecting dioceses, so it is an administrative act ("out: administrative", section 6).
 
+**Built: the second PR, *Officiorum ac Munerum* in Church law (6 December 2026; build only, not
+published)** on `feat/papal-law-printing`, stacked on the first. Leo XIII's constitution on the
+prohibition and censorship of books (1897), from the same book, pp. 407–421: 1 document and 53
+passages in Church law, registered as item `papal-coverage-4b`.
+
+- **History (rule F):** the 1917 Code of Canon Law replaced its General Decrees. Every passage is
+  unsearchable, with a note but no successor, since the corpus holds no 1917 Code
+  (`papal_law.HISTORY`).
+- **The text:** one OCR work, `ocr/works/benziger-1903-officiorum-ac-munerum.json`. Correction
+  cost $0.12, and an Opus proofread made 39 fixes, 19 of them joining headings the clean-up had
+  split. Carter's sampled check: 5 passages, all matching (7 December 2026); the gate passes.
+- **How Church law builds from a scan:** `papal_law.printed` lists the laws read from a printing,
+  each with its units in `ingest/papal_printings.json` under `papal-law/<slug>`. Since no
+  manifest lists them, its title, author, year and genre are there too. `papal_law.build_document`
+  builds one through `papal_printings.build_printed` into Church law. Two unit kinds were added
+  for it:
+  - `closing`: the constitution's clauses after decree 49, cited "Conclusion", as phase 3's laws'
+    are;
+  - `"+"` continuing a preface or a closing, so the ten paragraphs of the introduction are one
+    unit.
+- **As built:**
+  - the introduction (3 passages);
+  - the General Decrees 1 to 49, cited §1 to §49, each under its chapter: Article I's ten and
+    Article II's five. Each chapter is labelled as printed, its division word in title case
+    ("Chapter III. Of Vernacular Versions of Holy Scripture."; `_SHOUTED_DIVISION`, which changes
+    no other document's label);
+  - the closing, which Benziger prints after the decrees.
+- **Notes:** like the letters', its notes name the opening and dating line the printing omits.
+- **Rights:** `pd-us-pre-1931` on the printing, its row filed under Church law.
+
 ### Held for the permission round
 
 Add to the round Carter already plans for Carlen's translations and Tanner's council gaps (ADR

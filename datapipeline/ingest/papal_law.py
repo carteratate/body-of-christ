@@ -12,6 +12,11 @@ introduction is read as any papal document's, then each article is one passage (
 law (a law another replaced, or one abrogated) is history (rule F, D5): every passage has
 `searchable = False`, and the registry points the document at the law that replaced it
 (`superseded_by`, `superseded_note`; `scripts/papal_coverage_registry.py`).
+
+A law vatican.va has in no English is read from an English printing instead (the plan's
+phase 4): a scan through the OCR clean-up, frozen in `ocr/texts/`, with its units in
+`ingest/papal_printings.json` under `papal-law/<slug>` and its title, author, year, genre and
+form there too, since no manifest lists it (`printed`).
 """
 from __future__ import annotations
 
@@ -20,7 +25,7 @@ import os
 
 from bs4 import BeautifulSoup
 
-from ingest import papal_common
+from ingest import papal_common, papal_printings
 from model import Document
 
 COLLECTION = "church-law"
@@ -58,6 +63,10 @@ HISTORY: dict[str, tuple[str | None, str]] = {
     "summorum-pontificum": (
         "traditionis-custodes",
         "Superseded text, kept as history: Traditionis Custodes (2021) abrogated it."),
+    "officiorum-ac-munerum": (
+        None,
+        "Superseded text, kept as history: the 1917 Code of Canon Law replaced its general "
+        "decrees on the prohibition and censorship of books."),
     "vos-estis-lux-mundi-2019": (
         "vos-estis-lux-mundi",
         "Superseded text, kept as history: the definitive text of 2023 replaced these "
@@ -70,12 +79,24 @@ def manifest() -> list[dict]:
         return json.load(f)
 
 
+def printed() -> list[dict]:
+    """The laws read from a printing, as manifest entries: the printing's `document` (title,
+    author, year, genre, form), its URL and its slug."""
+    return [{**p.document, "url": p.url, "slug": p.key.split("/", 1)[1]}
+            for p in papal_printings.printed_only(SOURCE_DIR)]
+
+
 def build_document(entry: dict) -> Document:
-    with open(os.path.join(_SRC, entry["file"]), "rb") as f:
-        soup = BeautifulSoup(f.read(), "lxml")
-    toks = papal_common.tokens(soup, entry["slug"], articles=True)
-    doc = papal_common.document_from_tokens(
-        entry, COLLECTION, toks, metadata={"source_file": f"../{SOURCE_DIR}/{entry['file']}"})
+    printing = papal_printings.printing(SOURCE_DIR, entry["slug"])
+    if printing is not None:
+        doc = papal_printings.build_printed(printing, entry, COLLECTION, _SRC)
+    else:
+        with open(os.path.join(_SRC, entry["file"]), "rb") as f:
+            soup = BeautifulSoup(f.read(), "lxml")
+        toks = papal_common.tokens(soup, entry["slug"], articles=True)
+        doc = papal_common.document_from_tokens(
+            entry, COLLECTION, toks,
+            metadata={"source_file": f"../{SOURCE_DIR}/{entry['file']}"})
     if entry["slug"] in HISTORY:
         for p in doc.passages:
             p.searchable = False
@@ -83,4 +104,4 @@ def build_document(entry: dict) -> Document:
 
 
 def build_documents() -> list[Document]:
-    return [build_document(e) for e in manifest()]
+    return [build_document(e) for e in manifest() + printed()]

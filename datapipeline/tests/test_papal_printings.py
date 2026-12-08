@@ -10,7 +10,7 @@ import re
 
 import pytest
 
-from ingest import papal_common, papal_printings
+from ingest import papal_common, papal_law, papal_printings
 from ingest.papal_printings import Printing, Unit, apply_fixes, printed_tokens
 
 _DATAPIPELINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -100,7 +100,8 @@ def test_every_printing_names_its_units_in_order():
     for p in papal_printings.printings().values():
         numbers = [u.unit for u in p.units if isinstance(u.unit, int)]
         assert numbers == sorted(numbers) and len(numbers) == len(set(numbers)), p.key
-        assert all(u.unit in ("preamble", "preface", "section", "epigraph", "+", "omit")
+        assert all(u.unit in ("preamble", "preface", "section", "epigraph", "closing", "+",
+                              "omit")
                    or isinstance(u.unit, int)
                    for u in p.units)
         assert all(u.until and u.why for u in p.units if u.unit == "omit"), p.key
@@ -111,7 +112,10 @@ def test_every_printing_names_its_units_in_order():
 # ---------------------------------------------------------------- vendored checks
 
 def _manifest(collection):
-    """The collection's entries by slug, a printed-only document's (5.9) with them."""
+    """The collection's entries by slug, a printed-only document's (5.9) with them. A law
+    read from a printing (`papal-law/<slug>`, phase 4) names its own entry."""
+    if collection == papal_law.SOURCE_DIR:
+        return {e["slug"]: e for e in papal_law.manifest() + papal_law.printed()}
     with open(os.path.join(_SOURCES, collection, "manifest.json"), encoding="utf-8") as f:
         entries = {e["slug"]: e for e in json.load(f)}
     for p in papal_printings.printed_only(collection):
@@ -122,6 +126,9 @@ def _manifest(collection):
 def _built():
     for key, p in papal_printings.printings().items():
         collection, slug = key.split("/", 1)
+        if collection == papal_law.SOURCE_DIR:      # built into Church law, as history
+            yield p, papal_law.build_document(_manifest(collection)[slug])
+            continue
         src = os.path.join(_SOURCES, collection)
         yield p, papal_printings.build_document(_manifest(collection)[slug], collection, src)
 
@@ -205,6 +212,8 @@ def test_printed_documents_have_their_rights_row():
         rows = json.load(f)
     for key in papal_printings.printings():
         collection, slug = key.split("/", 1)
+        if collection == papal_law.SOURCE_DIR:      # its document is Church law's
+            collection, key = papal_law.COLLECTION, f"{papal_law.COLLECTION}/{slug}"
         did = registry.resolve_document_id(collection, key, (collection, slug))
         mine = [r for r in rows if r.get("document_id") == did]
         assert len(mine) == 1, key
@@ -229,6 +238,25 @@ def test_scanned_printings_passed_their_gate():
     for p in papal_printings.printings().values():
         if p.source == "ocr":
             assert read_text(p.work)["gate"] == "pass", p.work
+
+
+def test_a_laws_introduction_and_closing_take_several_paragraphs():
+    """A printed law (Officiorum ac Munerum, phase 4): its introduction is one preface and
+    its clauses after the last decree one closing, each continued by "+"."""
+    p = _printing([("We are bound", "preface"), ("History shows", "+"),
+                   ("CHAPTER I. Of Books.", "section"), ("1. All books", 1),
+                   ("We decree", "closing"), ("No man", "+")])
+    toks = printed_tokens(p, [("p0", "We are bound to watch."), ("p1", "History shows it."),
+                              ("p2", "CHAPTER I. Of Books."), ("p3", "1. All books are listed."),
+                              ("p4", "We decree this."), ("p5", "No man may contravene it.")])
+    assert [(t.kind, t.number, t.text) for t in toks] == [
+        ("preface", None, "We are bound to watch.\n\nHistory shows it."),
+        ("section", None, "CHAPTER I. Of Books."),
+        ("para", 1, "All books are listed."),
+        ("closing", None, "We decree this.\n\nNo man may contravene it.")]
+    with pytest.raises(ValueError, match="continues no paragraph"):
+        printed_tokens(_printing([("A heading", "section"), ("More", "+")]),
+                       [("p0", "A heading"), ("p1", "More text.")])
 
 
 def test_a_heading_run_into_the_text_is_cut_off_and_numbers_are_not_text():

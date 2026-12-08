@@ -45121,6 +45121,48 @@
   "card_translator": "The Vatican's English translation"
  },
  {
+  "work_id": "church-law/officiorum-ac-munerum",
+  "document_id": "701e3fa3-c284-5e43-8efa-7fa86f2a461a",
+  "collection": "church-law",
+  "source_key": "church-law/officiorum-ac-munerum",
+  "title": "Officiorum ac Munerum",
+  "author": "Pope Leo XIII",
+  "frozen_on": "2026-12-06",
+  "status": "active",
+  "supersedes": [],
+  "rule_a": {
+   "applies": false,
+   "communion_start": null,
+   "communion_end": null,
+   "work_date": null,
+   "chronology_source": null,
+   "church_acts": [],
+   "decision": null,
+   "decision_basis": null
+  },
+  "attribution": {
+   "credited_as": null,
+   "certainty": null,
+   "clavis": null,
+   "basis": null,
+   "editorial_judgments": []
+  },
+  "works": [],
+  "genre": "apostolic-constitution",
+  "form": null,
+  "issuer": "pope-leo-xiii",
+  "issuer_label": "Pope Leo XIII",
+  "year": 1897,
+  "date_display": null,
+  "translation": "",
+  "source_credit": "Translation from The Great Encyclical Letters of Pope Leo XIII (Benziger, 1903)",
+  "attribution_note": null,
+  "notes": "This English printing (Benziger, 1903) gives the constitution without its opening (\"Leo, Bishop, Servant of the Servants of God, for perpetual remembrance\") and its dating line; they are not available on TheoCorpus at present.",
+  "superseded_by": null,
+  "superseded_note": "Superseded text, kept as history: the 1917 Code of Canon Law replaced its general decrees on the prohibition and censorship of books.",
+  "card_translator": "Translation from The Great Encyclical Letters of Pope Leo XIII (Benziger, 1903)"
+ },
+ {
   "work_id": "church-law/omnium-in-mentem",
   "document_id": "16f60760-d9a5-5caf-8be9-8457e50c1d6c",
   "collection": "church-law",

@@ -573,6 +573,12 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
     "line; they are not available on TheoCorpus at present.": (overview(
         "This printing gives the letter without its opening (\"Leo, Bishop, Servant of the"
         f" Servants of God, for perpetual remembrance\") and its dating line; they are {NOT_AVAILABLE}.", "incomplete"),),
+    "This English printing (Benziger, 1903) gives the constitution without its opening "
+    "(\"Leo, Bishop, Servant of the Servants of God, for perpetual remembrance\") and its "
+    "dating line; they are not available on TheoCorpus at present.": (overview(
+        "This printing gives the constitution without its opening (\"Leo, Bishop, Servant "
+        "of the Servants of God, for perpetual remembrance\") and its dating line; they "
+        f"are {NOT_AVAILABLE}.", "incomplete"),),
 }
 
 # Notes a document gets that no stored fact holds, by works.json `work_id`: what a
