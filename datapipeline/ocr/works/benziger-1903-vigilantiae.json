@@ -1,0 +1,45 @@
+{
+ "work": "benziger-1903-vigilantiae",
+ "title": "Vigilantiae, \"The Holy Scriptures; The Biblical Commission\", in The Great Encyclical Letters of Pope Leo XIII, with a preface by John J. Wynne (New York: Benziger Brothers, 1903), pp. 537–543",
+ "scan": "greatencyclicall00cathuoft",
+ "djvu_xml": "papal-documents/greatencyclicall00cathuoft/greatencyclicall00cathuoft_djvu.xml",
+ "page_numbers": "papal-documents/greatencyclicall00cathuoft/greatencyclicall00cathuoft_page_numbers.json",
+ "pages": [
+  "537",
+  "543"
+ ],
+ "layout": "single-column",
+ "baseline": {
+  "path": "encyclicals/wikisource-catholic-magazine-and-review-v3/gregory-xvi-encyclical-letter.html",
+  "start": "^We doubt not but",
+  "end": "^This work is a translation",
+  "strip": "\\[\\s*\\d+\\s*\\]"
+ },
+ "model": "claude-sonnet-5-5",
+ "ceiling_usd": 2.0,
+ "sample": {
+  "fraction": 0.25,
+  "minimum": 5,
+  "maximum": 20,
+  "unit": "work"
+ },
+ "units": "bounded",
+ "unit_bounds": [
+  {
+   "id": "vigilantiae",
+   "first": "^Faithful to the tradition of watchfulness",
+   "last": "to the contrary notwithstanding\\.$",
+   "keep_quotes": true
+  }
+ ],
+ "names": [],
+ "leaf_pages": {
+  "542": "537",
+  "543": "538",
+  "544": "539",
+  "545": "540",
+  "546": "541",
+  "547": "542",
+  "548": "543"
+ }
+}

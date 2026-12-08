@@ -94,6 +94,9 @@ LATIN_OMITTED = overview(
 # build carries must be here: the check refuses one
 # that is not, so a new note is given its kind before it ships.
 PASSAGE_NOTES: dict[str, Note | None] = {
+    # 5.6b: Campion's Tenth Reason, one sentence of which Rickaby paraphrased.
+    "The translator paraphrases one sentence of this chapter.": caution(
+        "wording", "The translator paraphrases one sentence of this chapter."),
     "Abridged in Schroeder (1937).": ABRIDGED,
     "Summarised by Schroeder (1937); not the full text of this canon.": SUMMARY,
     "Extract, in R. J. Deferrari's translation of Denzinger, The Sources of Catholic Dogma "
@@ -107,6 +110,12 @@ PASSAGE_NOTES: dict[str, Note | None] = {
         ANASTASIUS,
     "From Hefele's account of the session, in W. R. Clark's translation (1896).": HEFELE,
     "Translated from another recension of this canon.": RECENSION,
+    # 5.6a part 2: Against Jovinianus I 47 and 49 (Carter, 5 Dec 2026).
+    "Jerome here quotes Theophrastus's Golden Book on Marriage at length; the quotation is left out because Theophrastus was not a Christian.": caution(
+        "incomplete", "A long quotation of Theophrastus's Golden Book on Marriage is left "
+                      "out here: he was not a Christian."),
+    "Jerome here quotes an extract from Seneca, left out because Seneca was not a Christian.": caution(
+        "incomplete", "An extract from Seneca is left out here: he was not a Christian."),
     # 5.6a part 2: De Decretis 27 (Carter, 3 Dec 2026).
     "Athanasius here quotes two passages of Origen, left out because the Church condemned "
     "Origen by name.": caution(
@@ -232,6 +241,16 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
     "other accounts.": (
         overview("Its Conversations are attributed to Joseph de Beaufort; the close of the "
                  "Fourth draws on other accounts."),),
+    # Balmes prepared the French edition himself (his appendix was written for it), so
+    # an English made from it is no caution on the passages.
+    "Written between 1875 and 1889 and first published in 1918, in Robert Bridges's "
+    "edition.": (
+        overview("Written between 1875 and 1889 and first published in 1918, in Robert "
+                 "Bridges's edition."),),
+    "Written in Spanish (1842–1844) and published in French at the same time; this English "
+    "translation was made from the French.": (
+        overview("Written in Spanish (1842–1844) and published in French at the same time; "
+                 "this English translation was made from the French."),),
     # The dates of 5.6b's Newman texts (`ingest.theologians.APOLOGIA_NOTE`,
     # `DEVELOPMENT_NOTE` and `IDEA_NOTE`).
     "First published in 1864; this is the revised text of 1865.": (
@@ -306,6 +325,12 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
                  "author of The Cloud of Unknowing."),
         overview("The extracts from Margery Kempe printed with them in 1521 are not "
                  "included.", "incomplete"),),
+    # 5.6b's Mechthild selections (`ingest.theologians.MECHTHILD_NOTE`).
+    "Selected passages, in this translation's order, some shortened without a mark; their "
+    "titles are the original's. The book holds only these extracts, not the whole work.": (
+        overview("Selected passages, in this translation's order, some shortened without a "
+                 "mark; their titles are the original's."),
+        overview("The book holds only these extracts, not the whole work.", "incomplete"),),
     # 5.6b's Abandonment (`ingest.theologians.ABANDONMENT_NOTE`).
     "In Henri Ramière's revised edition, which arranged the treatise into books and "
     "chapters and gave them their titles.": (
@@ -407,6 +432,22 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
                                   "the other letters belong to."),),
     "A later addition to Basil's letter to Ambrose.": (
         caution("authorship", "A later addition to Basil's letter to Ambrose."),),
+    # 5.6a part 2: NPNF2-13 (Ephrem, Aphrahat).
+    "Authorship disputed: Beck, their editor, holds only a few of these hymns to be "
+    "Ephrem's; Brock calls them probably not his, but early.": (caution(
+        "authorship", "Beck, who edited these hymns, holds only a few to be genuine; Brock "
+                      "calls them probably not genuine, but early."),),
+    "Not by Ephrem: dialogue poems later attributed to him.": (caution(
+        "authorship", "Later dialogue poems, not among the genuine works."),),
+    "Authorship unsettled: no modern study decides whether it is Ephrem's, and it is "
+    "missing from the lists of his genuine works.": (caution(
+        "authorship", "Authorship unsettled: no modern study decides it, and it is missing "
+                      "from the lists of the genuine works."),),
+    "Beck holds only its core to be Ephrem's, the rest a later expansion.": (caution(
+        "authorship", "Beck holds only its core to be genuine, the rest a later "
+                      "expansion."),),
+    "The letter of the friend whose questions the Demonstrations answer.": (
+        record("The letter of the friend whose questions the Demonstrations answer"),),
     # 5.6a part 2: NPNF2-04 (the header names Pseudo-Athanasius or Anonymous).
     "Not by Athanasius. Schwartz proposed Eustathius of Antioch; Scheidweiler, Marcellus "
     "of Ancyra.": (caution("authorship", "Schwartz proposed Eustathius of Antioch as the "
@@ -507,6 +548,47 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
         f"This printing quotes most of paragraph 1 and the first part of paragraph 2; the "
         f"address, the rest of paragraph 2 and paragraphs 3–10 are {NOT_AVAILABLE}.",
         "incomplete"),),
+    # Phase 4's Benziger printings (The Great Encyclical Letters of Pope Leo XIII, 1903):
+    # the book prints each text without its address or opening and its dating line.
+    "This English printing (Benziger, 1903) gives the letter without its address to "
+    "Cardinal Richard and its dating line; they are not available on TheoCorpus at "
+    "present.": (overview(
+        "This printing gives the letter without its address to Cardinal Richard and its "
+        f"dating line; they are {NOT_AVAILABLE}.", "incomplete"),),
+    "This English printing (Benziger, 1903) gives the letter without its address to the "
+    "English who seek the kingdom of Christ in the unity of the faith and its dating "
+    "line; they are not available on TheoCorpus at present.": (overview(
+        "This printing gives the letter without its address to the English who seek the "
+        f"kingdom of Christ in the unity of the faith and its dating line; they are {NOT_AVAILABLE}.", "incomplete"),),
+    "This English printing (Benziger, 1903) gives the letter without its address to the "
+    "patriarchs, primates, archbishops and bishops and its dating line; they are not "
+    "available on TheoCorpus at present.": (overview(
+        "This printing gives the letter without its address to the patriarchs, primates, "
+        f"archbishops and bishops and its dating line; they are {NOT_AVAILABLE}.", "incomplete"),),
+    "This English printing (Benziger, 1903) gives the letter without its address to the "
+    "rulers and peoples of the world and its dating line; they are not available on "
+    "TheoCorpus at present.": (overview(
+        "This printing gives the letter without its address to the rulers and peoples of "
+        f"the world and its dating line; they are {NOT_AVAILABLE}.", "incomplete"),),
+    "This English printing (Benziger, 1903) gives the letter without its address to the "
+    "superiors of the religious orders and its dating line; they are not available on "
+    "TheoCorpus at present.": (overview(
+        "This printing gives the letter without its address to the superiors of the "
+        f"religious orders and its dating line; they are {NOT_AVAILABLE}.", "incomplete"),),
+    "This English printing (Benziger, 1903) gives the letter without its dating line; it "
+    "is not available on TheoCorpus at present.": (overview(
+        f"This printing gives the letter without its dating line; it is {NOT_AVAILABLE}.", "incomplete"),),
+    "This English printing (Benziger, 1903) gives the letter without its opening (\"Leo, "
+    "Bishop, Servant of the Servants of God, for perpetual remembrance\") and its dating "
+    "line; they are not available on TheoCorpus at present.": (overview(
+        "This printing gives the letter without its opening (\"Leo, Bishop, Servant of the"
+        f" Servants of God, for perpetual remembrance\") and its dating line; they are {NOT_AVAILABLE}.", "incomplete"),),
+    "This English printing (Benziger, 1903) gives the constitution without its opening "
+    "(\"Leo, Bishop, Servant of the Servants of God, for perpetual remembrance\") and its "
+    "dating line; they are not available on TheoCorpus at present.": (overview(
+        "This printing gives the constitution without its opening (\"Leo, Bishop, Servant "
+        "of the Servants of God, for perpetual remembrance\") and its dating line; they "
+        f"are {NOT_AVAILABLE}.", "incomplete"),),
 }
 
 # Notes a document gets that no stored fact holds, by works.json `work_id`: what a
@@ -547,6 +629,29 @@ PASSAGE_TRANSLATORS = {
                    "ix.cxxxvii", "ix.cxxxix", "ix.cciv", "ix.cciv/from-p7", "ix.ccv",
                    "ix.ccv/from-p14", "ix.ccv/from-p23", "ix.ccv/from-p26",
                    "ix.ccv/from-p27")}
+# NPNF2-13's Hymns on the Nativity XIV to XIX are Johnston's, not Morris's (Gwynn's preface).
+PASSAGE_TRANSLATORS.update({
+    ("c5338383-9ef9-59a0-bdaf-13f15e4b71d3", anchor):
+        "Translated by A. Edward Johnston, revised by John Gwynn (1898)"
+    for anchor in ("iii.v.xv", "iii.v.xv/from-p16", "iii.v.xv/from-p27", "iii.v.xvi",
+                   "iii.v.xvi/from-p35", "iii.v.xvi/from-p67", "iii.v.xvii",
+                   "iii.v.xvii/from-p23", "iii.v.xviii", "iii.v.xviii/from-p23",
+                   "iii.v.xviii/from-p40", "iii.v.xix", "iii.v.xix/from-p14", "iii.v.xx",
+                   "iii.v.xx/from-p13")})
+# The rest are Morris's (1847), revised by Gwynn.
+PASSAGE_TRANSLATORS.update({
+    ("c5338383-9ef9-59a0-bdaf-13f15e4b71d3", anchor):
+        "Translated by J. B. Morris (1847), revised by John Gwynn (1898)"
+    for anchor in (
+        "iii.v.ii", "iii.v.ii/from-p22", "iii.v.ii/from-p29", "iii.v.ii/from-p36",
+        "iii.v.iii", "iii.v.iii/from-p21", "iii.v.iii/from-p35", "iii.v.iv",
+        "iii.v.iv/from-p9", "iii.v.iv/from-p19", "iii.v.iv/from-p19-2",
+        "iii.v.iv/from-p41", "iii.v.iv/from-p47", "iii.v.iv/from-p47-2", "iii.v.v",
+        "iii.v.v/from-p25", "iii.v.v/from-p45", "iii.v.vi", "iii.v.vii",
+        "iii.v.vii/from-p23", "iii.v.viii", "iii.v.ix", "iii.v.ix/from-p22",
+        "iii.v.ix/from-p38", "iii.v.x", "iii.v.xi", "iii.v.xii",
+        "iii.v.xii/from-p16", "iii.v.xiii", "iii.v.xiii/from-p20", "iii.v.xiv",
+        "iii.v.xiv/from-p26", "iii.v.xiv/from-p51")})
 # NPNF2-04's personal letters are Robertson's translation, except Letters LII (to the
 # monks) and LIV (to Serapion), which he reprints from Miles Atkinson's in the Oxford
 # Library of the Fathers (1843) (his introduction to the letters; Quasten's list).
@@ -624,6 +729,15 @@ WRITTEN_IN_ENGLISH = frozenset({
     "aa025880-d498-584b-9a94-3dcc53266306",   # The Catholic Church and Conversion
     "5c1570db-b85e-57de-8e9d-27ecf862994a",   # Lectures on the History of the Turks
     "840e4eb1-2f80-57f1-ad88-c95870dbfbc7",   # The Dream of Gerontius
+    "dbae1e36-3351-5963-abc4-1e448eafb63f",   # Paradoxes of Catholicism
+    "ade0e50a-7039-52ba-a24f-d3a6f57f74c5",   # The Grounds of Faith
+    "ddbc7996-a591-52de-b7b1-32db5561afc7",   # Lourdes
+    "3ac889d8-ad8a-5483-af4b-4260c5af6e52",   # The Faith of Our Fathers
+    "eaff0614-6667-5bf8-86a5-0c188f2781a6",   # Moral Philosophy
+    "e855ebc6-71d5-5800-ac93-204bb3ca3e1a",   # Europe and the Faith
+    "ea6b2ed9-78b2-5f74-aba2-109d3239ba5e",   # The Catholic Church and History
+    "b7080260-e46c-57c0-82eb-9d9bfd336f41",   # The Abiding Presence of the Holy Ghost in the Soul
+    "762b9768-b760-5ce2-bf12-434f6782c9e2",   # Poems of Gerard Manley Hopkins
 })
 
 

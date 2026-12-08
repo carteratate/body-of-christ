@@ -86,6 +86,11 @@ KEPT_QUOTES: tuple[KeptQuote, ...] = (
     KeptQuote("city-of-god.xml", "v.i", "v.i-p4", "v.i-p4",
               "Finding that the books on Christian Doctrine", "‘On Sacraments or Philosophy.’",
               "Retractations II.4", "Retractations"),
+    # NPNF1-04, On Baptism, the editor's preface ("Concerning it Aug. in Retract. Book II.
+    # c. xviii., says:").
+    KeptQuote("npnf104.xml", "v.iv.ii", "v.iv.ii-p6", "v.iv.ii-p6",
+              "I have written seven books on Baptism", "as the letters and act of Cyprian.",
+              "Retractations II.18", "Retractations"),
     # City of God, translator's preface: "the account given by Augustin himself".
     KeptQuote("city-of-god.xml", "iv.i", "iv.i-p3", "iv.i-p5",
               "Rome having been stormed", "and called them The City of God.",
