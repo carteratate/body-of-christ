@@ -486,7 +486,7 @@ TRANSLATION_BY_KEY = {
     "church-fathers/npnf107.xml#iv": "H. Browne, revised by Joseph H. Myers (1888)",
     "church-fathers/npnf107.xml#v": "Charles C. Starbuck (1888)",
     # NPNF1-08 (5.6a): the title page.
-    "church-fathers/npnf108.xml#ii": "The Oxford translation, condensed by A. Cleveland Coxe (1888)",
+    "church-fathers/npnf108.xml#ii": "Oxford translation, condensed by A. Cleveland Coxe (1888)",
     "church-fathers/npnf114.xml#v": "T. Keble, revised by Frederic Gardiner (1890)",
     # NPNF1-13 (5.6a): the Oxford translations (each part's title page and preface).
     "church-fathers/npnf113.xml#iii.iii": "Oxford translation, revised by Gross Alexander (1889)",
