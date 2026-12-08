@@ -472,6 +472,19 @@ NPNF_WORKS = {
             ("xx", "On Rebuke and Grace"),
             ("xxi.ii", "On the Predestination of the Saints"),
             ("xxi.iii", "On the Gift of Perseverance"))),
+    # NPNF1-06: the Sermon on the Mount and the Harmony of the Gospels (books, each a work),
+    # and the Sermons on Selected Lessons of the New Testament (each sermon a work).
+    "npnf106.xml": (
+        NpnfWork("v", "Augustine", "Our Lord\u2019s Sermon on the Mount", skip=frozenset({"v.i"}),
+                 style="augustine-treatise",
+                 groups=(("v.ii", ("v.ii", "Book I")), ("v.iii", ("v.iii", "Book II")))),
+        NpnfWork("vi", "Augustine", "The Harmony of the Gospels",
+                 skip=frozenset({"vi.i", "vi.ii", "vi.iii"}), style="augustine-treatise",
+                 groups=tuple((f"vi.{d}", (f"vi.{d}", f"Book {n}"))
+                              for d, n in (("iv", "I"), ("v", "II"), ("vi", "III"),
+                                           ("vii", "IV")))),
+        NpnfWork("vii", "Augustine", "Sermons on Selected Lessons of the New Testament",
+                 skip=frozenset({"vii.i", "vii.ii"}), style="augustine-sermons", works=True)),
     # NPNF2-04 beside On the Incarnation (`VOLUME_WORKS`): Athanasius's other works, and
     # the documents by others the volume prints with them (`ingest.npnf204`). The Four
     # Discourses are one document, each Discourse a work.
@@ -608,6 +621,15 @@ _NPNF_NOTE_BRACKET = re.compile(r"^\[(?:See |N\.B\.|A long passage|al\.,|as we s
                                 r"|In Migne, \d+\.\])")
 # The same comparison printed in parentheses, by (file, paragraph id): the span as printed.
 _NPNF_EDITOR_SPANS = {
+    # NPNF1-06: the translator's source line under a verse Augustine quotes in the Harmony
+    # of the Gospels I ("—Virgil's Aeneid, viii. 320–324, Conington's trans."), each its own
+    # paragraph; the Sermons give the same as notes.
+    **{("npnf106.xml", pid): (line,) for pid, line in (
+        ("vi.iv.xxiii-p4", "\u2014Virgil\u2019s Eclogues, iii. v. 60;"),
+        ("vi.iv.xxiii-p10", "\u2014Virgil\u2019s Georgics, ii. 325."),
+        ("vi.iv.xxiii-p22", "\u2014Eclogue, ix. ver. 47."),
+        ("vi.iv.xxiii-p38", "\u2014Virgil\u2019s \u00c6neid, viii. 320\u2013324, Conington\u2019s trans."),
+        ("vi.iv.xxx-p8", "\u2014Lucan, Book ii. towards the end."))},
     ("npnf208.xml", "vii.vi-p56"): (" (A.V., “of” instead of “through a woman”)",),
     # The translator's source line under Gregory's quotation of Homer (Letter V).
     ("npnf207.xml", "iv.iii.iv-p6"): ("—Od. viii. 492.",),
@@ -1996,9 +2018,96 @@ def _npnf105_head(elem) -> _Head:
     return _Head(number, title, lines, cut=cut)
 
 
+# NPNF1-06's Sermon on the Mount and Harmony of the Gospels: a book's div prints the work's
+# running title, "Book I." and the editor's summary of the book; a chapter's div opens with
+# the editors' chapter line ("Chapter I." or "Chapter I.—On the Authority of the Gospels."),
+# which the label carries.
+_NPNF106_HEAD_CLASSES = frozenset({"c18", "c20", "c32", "c33", "c38", "c39"})
+_NPNF106_CHAPTER = re.compile(r"^Chapter ([IVXLC]+)\.?\s*(?:—\s*(.*))?$")
+
+
+def _npnf106_head(elem) -> _Head:
+    blocks = [b for b in direct_blocks(elem) if _text(b)]
+    head = []
+    for b in blocks:
+        if b.get("class") not in _NPNF106_HEAD_CLASSES:
+            break
+        head.append(b)
+    whole = len(head) == len(blocks)        # a book's div: its title lines and summary only
+    number, title, lines, cut = None, "", [], []
+    for b in head:
+        m = _NPNF106_CHAPTER.match(_text(b))
+        if m and b.get("class") == "c39":
+            number, title = f"Chapter {m.group(1)}", (m.group(2) or "").rstrip(" .")
+            lines.append(b)
+        elif b.get("class") == "c38" or (whole and len(_text(b)) >= 80):
+            cut.append((b, "summary"))      # the editor's summary of a book
+        else:
+            lines.append(b)
+    if number is None:
+        # A book's div holds no text of its own; its title (the Sermon on the Mount's
+        # "Explanation of the first part…") is the editors' summary line, recorded as such.
+        number, title = None, "" if whole else _attr_title(elem)
+    return _Head(number, title, lines, cut=cut)
+
+
+# NPNF1-06's Sermons on Selected Lessons: over each, "Sermon I." (c33), the Benedictine
+# number in brackets ("[LI. Benedictine Edition.]", "[LII. Ben.]"), the editors' title from
+# the lesson (the label carries it) and, over a few, the Benedictines' note of where it was
+# preached ("Delivered at the Table of St. Cyprian…"); over the first, the section's running
+# title. All go. The label is the sermon's title; its work is "Sermon I (Ben. 51)", the
+# number scholars cite with it.
+_SERMON_HEAD_CLASSES = frozenset({"c18", "c20", "c33", "c1", "c38", "c55", "c56", "c58",
+                                  "c64", "c65", "c66", "c67"})
+_SERMON_NUMBER = re.compile(r"^Sermon ([IVXLC]+)\.?$")
+_SERMON_BENEDICTINE = re.compile(r"^\[([IVXLC]+)\.\s*Ben(?:\.|edictine Edition\.)\]$")
+_SERMON_TITLE_CLASSES = frozenset({"c38", "c55", "c56", "c58"})
+# The volume prints the Benedictine sermons 51 to 147 in order: Sermon N is Ben. N + 50. One
+# bracket misprints it: Sermon LXII, on the great supper (Luke xiv. 16), is Ben. 112, not
+# "[XCII. Ben.]", which is Sermon XLII's.
+_SERMON_BENEDICTINE_MISPRINTS = {"vii.lxiv": 92}
+
+
+def _roman_value(numeral: str) -> int:
+    values = {"I": 1, "V": 5, "X": 10, "L": 50, "C": 100}
+    total = 0
+    for a, b in zip(numeral, numeral[1:] + " "):
+        total += -values[a] if values.get(b, 0) > values[a] else values[a]
+    return total
+
+
+def _augustine_sermon_head(filename, elem, parent_map=None) -> _Head:
+    blocks = [b for b in direct_blocks(elem) if _text(b)]
+    head = []
+    for b in blocks:
+        if b.get("class") not in _SERMON_HEAD_CLASSES:
+            break
+        head.append(b)
+    number = benedictine = None
+    title = ""
+    for b in head:
+        t = _text(b)
+        if _SERMON_NUMBER.match(t):
+            number = f"Sermon {_SERMON_NUMBER.match(t).group(1)}"
+        elif _SERMON_BENEDICTINE.match(t):
+            benedictine = _roman_value(_SERMON_BENEDICTINE.match(t).group(1))
+        elif b.get("class") in _SERMON_TITLE_CLASSES and not title:
+            title = t.rstrip(" .")
+    if number is None or benedictine is None:
+        raise ValueError(f"{elem.get('id')}: no sermon number or Benedictine number")
+    expected = _roman_value(number.split()[1]) + 50
+    if benedictine != expected and _SERMON_BENEDICTINE_MISPRINTS.get(elem.get("id")) \
+            != benedictine:
+        raise ValueError(f"{elem.get('id')}: {number} printed as Ben. {benedictine}, "
+                         f"not {expected}")
+    return _Head(f"{number} (Ben. {expected})", title, head)
+
+
 def _augustine_treatise_head(filename, elem, parent_map=None) -> _Head:
     if filename == "npnf105.xml":
         return _npnf105_head(elem)
+    if filename == "npnf106.xml":
+        return _npnf106_head(elem)
     blocks = [b for b in direct_blocks(elem) if _text(b)]
     narrative = elem.get("id", "").startswith("iv.vii.")
     lines, cut, number, title = [], [], None, ""
@@ -2271,7 +2380,16 @@ _NPNF105_QUOTATIONS = (
     ('xviii.vi.ii-p8', '“that baptism perfectly renews men, inasmuch as', 'he has done, whether good or evil.’”', *_BISHOPS),
     ('xviii.vi.xx-p2', '“throughout nearly the whole of the West', 'subscription is extorted to confirm this dogma,”', *_BISHOPS),
 )
-_QUOTATIONS = {"npnf104.xml": _NPNF104_QUOTATIONS, "npnf105.xml": _NPNF105_QUOTATIONS}
+# NPNF1-06: Maximinus the Arian bishop, whose words Sermon XC (Ben. 140) answers (Carter,
+# 7 Dec 2026). The pagans', heretics' and Arians' objections the volume reports without a
+# name stay Augustine's, and so do the pagan authors he cites as witnesses (Cicero,
+# Sallust, Virgil; Carter, 7 Dec 2026).
+_NPNF106_QUOTATIONS = (
+    ("vii.xcii-p13", "\u201cFor this reason was it said,",
+     "for the Apostles too are one with the Father and the Son.\u201d",
+     "Maximinus the Arian", "Maximinus"),)
+_QUOTATIONS = {"npnf104.xml": _NPNF104_QUOTATIONS, "npnf105.xml": _NPNF105_QUOTATIONS,
+               "npnf106.xml": _NPNF106_QUOTATIONS}
 # The pieces `_split_quotations` cut out, by paragraph id: (speaker, label name).
 _QUOTED_IDS: dict[str, tuple[str, str]] = {}
 
@@ -2460,7 +2578,8 @@ def _split_quotations(filename, root, parent_map) -> None:
 
 
 def _speakers_of(filename, div_id):
-    speakers = {"npnf104.xml": _NPNF104_SPEAKERS, "npnf105.xml": _NPNF105_SPEAKERS}
+    speakers = {"npnf104.xml": _NPNF104_SPEAKERS, "npnf105.xml": _NPNF105_SPEAKERS,
+                "npnf106.xml": {"vii.xcii": (None, None, None, False)}}
     if filename not in speakers:
         return None
     return next((v for k, v in speakers[filename].items()
@@ -2580,7 +2699,8 @@ _HEADS = {"nyssa": _nyssa_head, "hilary": _hilary_head, "jerome": _jerome_head, 
           "pastoral": _pastoral_head, "register": _register_head,
           "chrysostom": _chrysostom_head, "dionysius": _dionysius_head,
           "homilies": _homily_head, "augustine-letters": _augustine_letter_head,
-          "augustine-treatise": _augustine_treatise_head}
+          "augustine-treatise": _augustine_treatise_head,
+          "augustine-sermons": _augustine_sermon_head}
 
 
 def _letter_part(filename, letter, parent_map):
@@ -2715,6 +2835,23 @@ def _npnf_document(filename, w: NpnfWork, work, parent_map):
             continue
         if w.style == "athanasius" and w.letters:
             letter_works[eid] = (eid, title or head.number, head.number)
+        if w.works and _speakers_of(filename, eid):
+            # A sermon that quotes an opponent at length (NPNF1-06's Sermon XC): his words
+            # are a work of their own inside it.
+            works.append(Work(work_key=eid, ordinal=len(works) + 1, title=head.number,
+                              author=w.author))
+            for part, speaker, suffix in _speaker_runs(filename, elem, head, parent_map):
+                key = eid
+                if speaker is not None:
+                    key = f"{w.div}/{_slug(speaker)}"
+                    if key not in {wk.work_key for wk in works}:
+                        works.append(Work(work_key=key, ordinal=len(works) + 1,
+                                          title=speaker, author=speaker))
+                chapters.append((None, part, ChapterPlan(
+                    label=(title or head.number) + suffix, work_key=key,
+                    work_label=head.number if title else None, any_length=True,
+                    headings=marks if part is elem else ())))
+            continue
         if w.works:
             works.append(Work(work_key=elem.get("id"), ordinal=len(works) + 1,
                               title=head.number,
@@ -2896,8 +3033,9 @@ def _words_of(text: str) -> list[str]:
 # Volumes whose transcription dropped the space a footnote stood before ("require<note>…
 # </note>the aid", "redemption,”<note>…</note>and adoption"): NPNF1-10, in about 1,400
 # places.
+_LOST_QUOTE_SPACE = re.compile(r"([,;:!?])\u201c(?=[A-Za-z])")
 _SPACED_SUBTREES = {"npnf213.xml": ("iii",)}
-_SPACED_NOTES = frozenset({"npnf101.xml", "npnf104.xml", "npnf105.xml", "npnf110.xml", "npnf111.xml", "npnf113.xml",
+_SPACED_NOTES = frozenset({"npnf101.xml", "npnf104.xml", "npnf105.xml", "npnf106.xml", "npnf110.xml", "npnf111.xml", "npnf113.xml",
                            "npnf206.xml", "npnf209.xml"})
 # A space goes back between a word, a closing quotation mark or parenthesis, or clause
 # punctuation before the note and a word, an opening quotation mark or a parenthesis after
@@ -2977,6 +3115,19 @@ def _npnf_documents(filename, root, parent_map) -> list[Document]:
             if e.get("class") == "c16" and len((e.text or "").strip()) > 1 \
                     and (e.text or "").strip().isalpha() and (e.tail or "")[:1].islower():
                 e.tail = " " + e.tail
+    if filename == "npnf106.xml":
+        # The space the transcription lost after an exclamation (Harmony I.23, "upon the
+        # earth!and let them").
+        for e in root.iter("p"):
+            if e.get("id") == "vi.iv.xxiii-p23" and e.text and "earth!and" in e.text:
+                e.text = e.text.replace("earth!and", "earth! and")
+        # And before an opening quotation mark ("the clause,\u201cas was supposed", nine
+        # places, seven of them in sermon titles: "Matt. xv. 21,\u201cJesus went out").
+        for e in root.iter():
+            for attr in ("text", "tail"):
+                value = getattr(e, attr)
+                if value and "\u201c" in value:
+                    setattr(e, attr, _LOST_QUOTE_SPACE.sub(r"\1 " + "\u201c", value))
     if filename in _QUOTATIONS:
         _split_quotations(filename, root, parent_map)
     if filename == "npnf104.xml":

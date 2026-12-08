@@ -59,6 +59,7 @@ ITEM_FILES = {"npnf204.xml": "5.6a", "npnf109.xml": "5.6a",
               "npnf112.xml": "5.6a", "npnf113.xml": "5.6a",
               "npnf114.xml": "5.6a", "npnf101.xml": "5.6a",
               "npnf104.xml": "5.6a", "npnf105.xml": "5.6a",
+              "npnf106.xml": "5.6a",
               "npnf207.xml": "5.6a", "npnf208.xml": "5.6a",
               "npnf210.xml": "5.6a", "npnf212.xml": "5.6a", "npnf213.xml": "5.6a", "npnf206.xml": "5.6a", "npnf205.xml": "5.6a",
               "npnf209.xml": "5.6a", "dionysius-works.xml": "5.6a",
@@ -114,6 +115,14 @@ NOT_JUDGMENTS: dict[str, str] = {
     "cb78f0c7e159": "Augustine's editors' chapter title, Fundamental Epistle 14: doubtful",
     "ee445919f779": "Augustine's editors' chapter title, Nature of Good 31: forgive",
     "4eeb33746088": "Augustine's editors' chapter title, Nature of Good 43: attributed",
+    # 5.6a, NPNF1-06: the editors' chapter and sermon titles (the label carries them), on
+    # which evangelist reports what, not on who wrote the work.
+    "e6ad5b238699": "Augustine's editors' chapter title, Harmony II.12: ascribed to John",
+    "453b1089e257": "Augustine's editors' chapter title, Harmony II.25: forgiven",
+    "7f1ab397f705": "Augustine's editors' chapter title, Harmony II.61: forgiving of sins",
+    "4c1cf87a55c1": "Augustine's editors' chapter title, Harmony III.7: ascribed to Jeremiah",
+    "26b41c0970b0": "Augustine's editors' chapter title, Harmony III.16: ascribed to the robbers",
+    "480d5daf99bc": "Augustine's editors' sermon title, Sermon XXI: forgiven",
     # 5.6a, NPNF1-05: the editors' chapter titles (the label carries them), on doctrine.
     "7e3f6dbca208": "Augustine's editors' chapter title, Merits and Forgiveness I.22: attributed",
     "f9aca476082b": "Augustine's editors' chapter title, Merits and Forgiveness II.54: inflicted",

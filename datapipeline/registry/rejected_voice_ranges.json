@@ -460,6 +460,15 @@
  },
  {
   "collection": "church-fathers",
+  "document_id": "31b86bfc-292f-5ab7-9056-59599b64a3c3",
+  "title": "Sermons on Selected Lessons of the New Testament",
+  "first_anchor": "vii.xcii/from-p13b",
+  "last_anchor": "vii.xcii/from-p13b",
+  "label": "Maximinus the Arian bishop; answered by Augustine",
+  "basis": "The words of Maximinus, the Arian bishop, which Augustine quotes in order to answer them (Sermon XC, Ben. 140); the sermon answers them in what follows."
+ },
+ {
+  "collection": "church-fathers",
   "document_id": "356dc154-3690-5eba-80b0-61dd00b0e7ea",
   "title": "On Baptism, Against the Donatists",
   "first_anchor": "v.iv.iv.ii",
