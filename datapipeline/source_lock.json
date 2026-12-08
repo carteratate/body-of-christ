@@ -10679,5 +10679,27 @@
   "hashed_on": "2026-12-04",
   "role": "vendored-unregistered",
   "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/treatiseofstber00bern/treatiseofstber00bern_djvu.xml",
+  "sha256": "02907b2568f9cf4aeaee446cfcafc3058ae0644e8c0baaf12bab4cf20aa4fc23",
+  "bytes": 3658315,
+  "url": "https://archive.org/download/treatiseofstber00bern/treatiseofstber00bern_djvu.xml",
+  "acquired": "2026-12-07",
+  "hashed_on": "2026-12-07",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/treatiseofstber00bern/treatiseofstber00bern_page_numbers.json",
+  "sha256": "87b264cb3970f3e261ec41a188634893c566b1e69c108ecddfed36e2fb851d7b",
+  "bytes": 25154,
+  "url": "https://archive.org/download/treatiseofstber00bern/treatiseofstber00bern_page_numbers.json",
+  "acquired": "2026-12-07",
+  "hashed_on": "2026-12-07",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
  }
 ]
