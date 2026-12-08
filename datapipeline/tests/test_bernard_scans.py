@@ -75,6 +75,7 @@ def test_a_chapter_out_of_order_is_refused():
     ("to everybody '; it will", "to everybody'; it will"),
     ("the usual answer is—' We don't care", "the usual answer is—'We don't care"),
     ('reduced to " forms ", for', 'reduced to "forms", for'),
+    ("is ' economical ' — that of the steward", "is 'economical'—that of the steward"),
 ])
 def test_single_marks_close_up(ocr, clean):
     assert B._close_up(ocr) == clean

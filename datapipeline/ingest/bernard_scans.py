@@ -10,8 +10,9 @@ passage carries the scanned-text label (`ocr.label`).
 *On Consideration* (tr. George Lewis, Oxford: Clarendon Press, 1908) is Bernard's Prologue,
 then five Books, each in chapters: "BOOK I" (a level-1 heading), the translator's bracketed
 summary of the Book ("[St. Bernard shows how unhappy a Pope must be …]", his apparatus, with
-the essays on the Schoolmen and on Mysticism he sets inside Book V's; left out), then "CHAPTER I" and the chapter's title (level-2 headings), then Bernard's numbered
-sections ("1. Well, then, where shall I begin?"), kept as printed. A section of the reader is
+the essays on the Schoolmen and on Mysticism he sets inside Book V's; left out), then
+"CHAPTER I" and the chapter's title (level-2 headings), then Bernard's numbered sections
+("1. Well, then, where shall I begin?"), kept as printed. A section of the reader is
 the Prologue or a chapter; a Book's heading goes into its first chapter. Lewis's Historical
 Introduction, Chronology and Additional Notes lie outside the OCR work's pages.
 
@@ -152,9 +153,10 @@ def read_paragraphs(data: dict) -> list[_Para]:
 def _close_quotes(text: str) -> str:
     """Lewis's single quotation marks closed up to what they enclose, read in order through
     the paragraph. A mark inside a word ("Peter's") is an apostrophe. A mark with a space, a
-    dash or a bracket before it and a word after it ("said 'I", "—' Give") opens; one after a stop or comma ("sorrow.'")
-    closes. One set off by spaces, the OCR's ("said ' I sorrow ',"), closes before a stop,
-    and otherwise opens if no quotation is open and closes if one is. A mark after a word
+    dash or a bracket before it and a word after it ("said 'I", "—' Give") opens; one after
+    a stop or comma ("sorrow.'") closes. One set off by spaces, the OCR's ("said ' I sorrow
+    ',"), closes before a stop or a dash, and otherwise opens if no quotation is open and
+    closes if one is. A mark after a word
     with a space after it ("the Saints' lives") closes an open quotation and is otherwise an
     apostrophe."""
     out: list[str] = []
@@ -170,7 +172,7 @@ def _close_quotes(text: str) -> str:
         after = text[i + 1] if i + 1 < len(text) else " "
         if before.isalnum() and after.isalnum():
             out.append(ch)                                    # an apostrophe
-        elif before == " " and after in " .,;:!?)":
+        elif before == " " and after in " .,;:!?)—":
             if open_ or after != " ":                         # closes: the space before goes
                 while out and out[-1] == " ":
                     out.pop()
@@ -251,9 +253,9 @@ def sections(work: Work, data: dict,
             chapter += 1
             title = _text(paras[k + 1].text)
             where = f"Book {_numeral(book)}, Chapter {_numeral(chapter)}"
-            section = _Section(f"book-{book}/chapter-{chapter}",
-                               f"{where}: {title[:-1] if title.endswith('.') and not title.endswith('&c.') else title}",
-                               where)
+            # The label drops the title's stop, but not the one of "&c.".
+            short_title = title[:-1] if title.endswith(".") and not title.endswith("&c.") else title
+            section = _Section(f"book-{book}/chapter-{chapter}", f"{where}: {short_title}", where)
             out.append(section)
             for p, text in held:
                 section.add(p, text, 1)
