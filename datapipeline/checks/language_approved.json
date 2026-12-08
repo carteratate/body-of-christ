@@ -670,6 +670,26 @@
   "sha1": "e2bd711c6ebd2ba0194b46fcd54bc4c136c68eb0"
  },
  {
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.LXXII",
+  "collection": "church-fathers",
+  "title": "Letters of Augustine",
+  "language": "la",
+  "words": 13,
+  "starts": "condere soles nunc oblita mihi tot",
+  "sha1": "299cb87ea8448c95a9575ebf3721acc15f579be2"
+ },
+ {
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.LXXXII/from-p63",
+  "collection": "church-fathers",
+  "title": "Letters of Augustine",
+  "language": "la",
+  "words": 7,
+  "starts": "use non dispensative ut nostri voluere",
+  "sha1": "e944a6b00b70450c02577916ec2035c03b5309ea"
+ },
+ {
   "document_id": "182b14db-4789-52ba-8e1b-0ed0659ee095",
   "anchor": "u16",
   "collection": "medieval",
@@ -898,6 +918,16 @@
   "words": 8,
   "starts": "cap non debent de consang et",
   "sha1": "cf6e354b511d25c529280a2c3ace800957964800"
+ },
+ {
+  "document_id": "32673326-2dc0-5cbe-a28c-8528d3075e70",
+  "anchor": "u8",
+  "collection": "medieval",
+  "title": "New Poems",
+  "language": "la",
+  "words": 11,
+  "starts": "tenebris erat et tenebrae eam non",
+  "sha1": "811912e1e4256134995f3bf9c070f0961c48ec9c"
  },
  {
   "document_id": "371d6d70-918a-518e-bedf-d05aa6a90911",
@@ -2970,6 +3000,66 @@
   "sha1": "33305ddfd3ddebd91aee914f3509a28bc3de3d06"
  },
  {
+  "document_id": "790e07ca-cf31-5507-8d5e-2b3dcb8ae10a",
+  "anchor": "catholic-controversy/introduction/from-p4",
+  "collection": "medieval",
+  "title": "The Catholic Controversy",
+  "language": "la",
+  "words": 7,
+  "starts": "passive scandals ab extrinseco others ab",
+  "sha1": "0f47e17102217e1ad769eec15e740976c575cd9a"
+ },
+ {
+  "document_id": "790e07ca-cf31-5507-8d5e-2b3dcb8ae10a",
+  "anchor": "catholic-controversy/part-2/article-1/chapter-5/from-p13",
+  "collection": "medieval",
+  "title": "The Catholic Controversy",
+  "language": "fr",
+  "words": 16,
+  "starts": "french ceci est la coupe du",
+  "sha1": "d3369067aa635bd9bfeec7b343ca7381f5f1b1d8"
+ },
+ {
+  "document_id": "790e07ca-cf31-5507-8d5e-2b3dcb8ae10a",
+  "anchor": "catholic-controversy/part-2/article-1/chapter-7/from-p4",
+  "collection": "medieval",
+  "title": "The Catholic Controversy",
+  "language": "fr",
+  "words": 16,
+  "starts": "french cecy est la coupe du",
+  "sha1": "310fb139b1b90c3095a44496442612eb7d1da60c"
+ },
+ {
+  "document_id": "790e07ca-cf31-5507-8d5e-2b3dcb8ae10a",
+  "anchor": "catholic-controversy/part-2/article-1/chapter-8/from-p4",
+  "collection": "medieval",
+  "title": "The Catholic Controversy",
+  "language": "la",
+  "words": 8,
+  "starts": "hoc est corpus meum cecy est",
+  "sha1": "fc7cebc48505dc1fad4f43b8efaaeead4922faf3"
+ },
+ {
+  "document_id": "790e07ca-cf31-5507-8d5e-2b3dcb8ae10a",
+  "anchor": "catholic-controversy/part-2/article-4/chapter-3",
+  "collection": "medieval",
+  "title": "The Catholic Controversy",
+  "language": "la",
+  "words": 19,
+  "starts": "debebit episcopus aut concionator illum intolerabilem",
+  "sha1": "3eb09644c51ec37c680160c70ab77890ce4b4f47"
+ },
+ {
+  "document_id": "790e07ca-cf31-5507-8d5e-2b3dcb8ae10a",
+  "anchor": "catholic-controversy/part-2/article-6/chapter-14/from-p6",
+  "collection": "medieval",
+  "title": "The Catholic Controversy",
+  "language": "la",
+  "words": 23,
+  "starts": "vile words ego autem dico ad",
+  "sha1": "0144f6a567c14d06d9118f2a52fe64ecbaf22c3f"
+ },
+ {
   "document_id": "7a557f0e-096c-5ddd-83db-23b508fe513e",
   "anchor": "vigilanti-cura/11",
   "collection": "encyclicals",
@@ -3148,6 +3238,16 @@
   "words": 5,
   "starts": "jesus ut unum sint jn",
   "sha1": "6389582c2973634ba67e9a3f365a25162ba13188"
+ },
+ {
+  "document_id": "928c3580-57d8-5fed-8379-32a6b8163fd8",
+  "anchor": "u2",
+  "collection": "medieval",
+  "title": "The Unknown Eros",
+  "language": "la",
+  "words": 14,
+  "starts": "unknown eros deliciae meae esse cum",
+  "sha1": "a2f85d5ce6683eedc3ee34b8eaa02f48a3636e9b"
  },
  {
   "document_id": "92bbeb91-9e2b-57ec-8217-f003e79c3b19",
@@ -3968,6 +4068,16 @@
   "words": 12,
   "starts": "said thus omnes gentes quasi non",
   "sha1": "5cef0ff2174af908cf48f481a4c7820ec22b00af"
+ },
+ {
+  "document_id": "bff994b4-106c-5178-8c23-72e0e4a6ce3d",
+  "anchor": "iv.viii.vii",
+  "collection": "church-fathers",
+  "title": "Against the Epistle of Manichaeus Called Fundamental",
+  "language": "la",
+  "words": 11,
+  "starts": "one existence non quia unus est",
+  "sha1": "199e2fc621711397fd3a3dc209d49cc265a4d45a"
  },
  {
   "document_id": "c254a3b6-c2cd-5425-8205-a447b91c0bdb",

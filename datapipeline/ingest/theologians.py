@@ -110,6 +110,17 @@ SUSO_LIFE_NOTE = ("Written in the third person about \"the Servitor\" and finish
 WISDOM_NOTE = ("Translated from Cardinal Diepenbrock's German, with Walter Hilton's \"Parable "
                "of the Pilgrim\", from the Scale of Perfection in Augustine Baker's "
                "abridgement, set before it.")
+# Wikisource's proofread transcription of the 1918 edition's pp. 91 and 92 (Nos. 73 and 74),
+# by the revision read (`ThmlWork.supplement`; the lock's URLs).
+HOPKINS_1918_PAGES = {
+    "hopkins-1918/page-110.wiki": "https://en.wikisource.org/w/index.php?title=Page:Poems_of_Gerard_Manley_Hopkins,_1918.djvu/110&action=raw&oldid=6582297",
+    "hopkins-1918/page-111.wiki": "https://en.wikisource.org/w/index.php?title=Page:Poems_of_Gerard_Manley_Hopkins,_1918.djvu/111&action=raw&oldid=13174676"}
+UNKNOWN_EROS_NOTE = ("First published in 1877; this is the third edition (1890), to which "
+                     "Patmore added Amelia and his other poems in the same verse.")
+THOMPSON_SELECTED_NOTE = ("Only the six poems first collected here, after his death; the "
+                          "rest of the selection is in his Poems, Sister Songs and New Poems.")
+_BRACE_CALLER = re.compile(r"\{(\d+)\}")
+_BRACE_NOTE = re.compile(r"^\{(\d+)\}\s*(.*)$", re.S)
 HOPKINS_NOTE = ("Written between 1875 and 1889 and first published in 1918, in Robert "
                 "Bridges's edition.")
 HANFORD_KERSHAW_1851 = "Hanford and Kershaw (1849), revised (Baltimore, 1851)"
@@ -154,6 +165,16 @@ class ThmlWork:
     # Lines of a Gutenberg text read otherwise before it is cut into paragraphs (a table
     # whose heads wrap into its rows): (printed, read), `gutenberg_text.book_text`.
     book_fixes: tuple[tuple[str, str], ...] = ()
+    # (pages, paragraph): Wikisource pages under sources/theologians/ of text the
+    # transcription lacks, put in before that paragraph (`gutenberg_text.supplemented`).
+    supplement: tuple[tuple[str, ...], str] | None = None
+
+    def supplement_path(self, base: str = _SRC) -> tuple[tuple[str, ...], str] | None:
+        """The supplement's pages under `base`, the folder the work's file is read from."""
+        if self.supplement is None:
+            return None
+        pages, before = self.supplement
+        return tuple(os.path.join(base, p) for p in pages), before
 
     @property
     def source_key(self) -> str:
@@ -468,7 +489,7 @@ class _WorkEditor(Editor):
             # dropped, though it repeats the label `Editor` would drop it for.
             if block.tag == "p" and edit.dropped.get(id(block)) == "heading" and (
                     block.get("class") in self.title_classes
-                    or self.source_file in _LETTER_FILES
+                    or self.source_file in _YEAR_LINE_FILES
                     and _YEAR_LINE.fullmatch(_text(block))):
                 del edit.dropped[id(block)]
                 edit.removed = [x for x in edit.removed
@@ -788,6 +809,8 @@ _GLUED_STEP = re.compile(r"([a-z][.!?”])(\d{1,2}\. [A-Z])")
 # holding only its year ("1889."), which `Editor` takes for a section number.
 _LETTER_FILES = frozenset({"therese-autobio.xml"})
 _YEAR_LINE = re.compile(r"\d{4}\.?")
+# Works whose year line (Sister Songs' preface's "1895.", under Thompson's name) stays.
+_YEAR_LINE_FILES = _LETTER_FILES | {"pg1731.txt"}
 # A letter's salutation printed in capitals up to its ",—" ("MY DEAR LITTLE CÉLINE,—"):
 # set in title case as a whole.
 _SALUTATION = re.compile(r"^([A-ZÀ-ÖØ-Þ’'][A-ZÀ-ÖØ-Þ’' ]*[A-ZÀ-ÖØ-Þ]),—")
@@ -1298,6 +1321,23 @@ TEXT_APPARATUS = {
     "pg22403.txt": ((None, "AUTHOR'S PREFACE"), ("EARLY POEMS", "POEMS 1876-1889"),
                     ("52 Summa", "53"), ("67 On a piece of music", "68"),
                     ("EDITOR'S NOTES", None)),
+    # Thompson: each book's title page and contents (its notes are read as notes); of
+    # Selected Poems, all but the six poems first collected there (the rest is printed in
+    # the three books, from which Selected takes it), Meynell's note and the publisher's
+    # advertisements.
+    "pg1469.txt": ((None, "DEDICATION. TO WILFRID AND ALICE MEYNELL."),),
+    "pg1731.txt": ((None, "PREFACE"),),
+    "pg1471.txt": ((None, "DEDICATION"),),
+    "pg41215.txt": ((None, "LINES"),
+                    # A Counsel of Moderation and Correlated Greatness are in New Poems,
+                    # the close of Ultimum and the second sonnet of The Heart.
+                    ("THE WAY OF A MAID", 'From "THE VICTORIAN ODE"'),
+                    ("TO THE SINKING SUN", "BUONA NOTTE"), ("ENVOY", None)),
+    # Patmore: The Unknown Eros's title page and contents; Principle in Art's title page,
+    # contents and the printer's "THE END".
+    "pg13672.txt": ((None, "PREFACE TO THIRD EDITION."), ("CONTENTS", "THE UNKNOWN EROS")),
+    "pg57192.txt": ((None, "PREFACE"), ("CONTENTS", ("I", "PRINCIPLE IN ART")),
+                    ("THE END", None)),
     "pg50436.txt": ((None, "AUTHOR'S PREFACE."),
                     ("PREFACE TO THE AMERICAN EDITION.", "CHAPTER I."),
                     (("APPENDIX.", "NOTE (a), p. 289."), None)),
@@ -2993,8 +3033,9 @@ def _balmes_fp_chapters(file: str):
 
 # Poems of Gerard Manley Hopkins, now first published, edited with notes by Robert Bridges
 # (Humphrey Milford, 1918; Project Gutenberg eBook 22403): Hopkins's preface on his prosody,
-# the Poems of 1876-1889 (Nos. 4 to 51) and the Unfinished Poems and Fragments (53 to 72;
-# the edition's 73 and 74, two drafts from his papers, are not in the transcription),
+# the Poems of 1876-1889 (Nos. 4 to 51) and the Unfinished Poems and Fragments (53 to 74;
+# 73 and 74, two drafts from his papers, which the transcription lacks, are added from
+# Wikisource's proofread transcription of the 1918 edition's scan, `ThmlWork.supplement`),
 # each poem a chapter labelled by Bridges's number and its title, or its first line
 # ("41. No worst, there is none"). A section's heading leads its first poem; a poem's
 # number and title lead it, level 1, and its subtitle, a part ("PART THE FIRST") or an
@@ -3073,6 +3114,244 @@ def _hopkins_chapters(root):
     # as empty.
     return [(book, div, replace(plan, any_length=True))
             for book, div, plan in _text_chapters(_cut(paras, classify, "pg22403.txt"))]
+
+
+# --------------------------------------------------------------------------- Thompson
+
+# Francis Thompson's three books of poems in Burns and Oates's printings, Poems (1893; the
+# 1909 printing, Project Gutenberg eBook 1469), Sister Songs (1895; the 1908 printing, eBook
+# 1731) and New Poems (1897; the third edition, 1907, eBook 1471), and of Selected Poems
+# (Methuen and Burns and Oates, 1908, eBook 41215) only the six poems first collected there
+# after his death. Each poem is a chapter labelled by its title as the book's contents gives
+# it, in its book's section ("Miscellaneous Poems · The Hound of Heaven"); a dedication and
+# Thompson's preface to Sister Songs are chapters of their own. A section's heading leads its
+# first poem; a poem's title leads it, level 1; a subtitle, a part ("PRELUDE.", "I."), a
+# speaker ("Angels.") or an epigraph's author is level 2. The poems are read as verse, a line
+# a line, after each book's first heading (`verse`); a long line the page turned over stands
+# as two, as the transcriptions print it, and A Judgment in Heaven keeps Thompson's asterisks
+# for the caesura. Left out: the title pages and contents (`TEXT_APPARATUS`), Thompson's notes
+# and Meynell's in Selected (rule G), and the rest of Selected Poems.
+_THOMPSON_SECTIONS = {
+    "Love in Dian’s Lap.": "Love in Dian’s Lap", "Miscellaneous Poems.": "Miscellaneous Poems",
+    "Poems on Children.": "Poems on Children", "SIGHT AND INSIGHT": "Sight and Insight",
+    "A NARROW VESSEL.": "A Narrow Vessel", "MISCELLANEOUS ODES": "Miscellaneous Odes",
+    "MISCELLANEOUS POEMS": "Miscellaneous Poems", "ULTIMA": "Ultima"}
+# Each book's poems, by the title over each, as their contents name them.
+_THOMPSON_POEMS = {
+    "pg1469.txt": {
+        "DEDICATION. TO WILFRID AND ALICE MEYNELL.": "Dedication",
+        "I. BEFORE HER PORTRAIT IN YOUTH.": "I. Before Her Portrait in Youth",
+        "II. TO A POET BREAKING SILENCE.": "II. To a Poet Breaking Silence",
+        "III. “MANUS ANIMAM PINXIT.”": "III. Manus Animam Pinxit",
+        "IV. A CARRIER SONG.": "IV. A Carrier-Song",
+        "V. SCALA JACOBI PORTAQUE EBURNEA.": "V. Scala Jacobi Portaque Eburnea",
+        "VI. GILDED GOLD.": "VI. Gilded Gold", "VII. HER PORTRAIT.": "VII. Her Portrait",
+        "EPILOGUE.": "Epilogue",
+        "TO THE DEAD CARDINAL OF WESTMINSTER.": "To the Dead Cardinal of Westminster",
+        "A FALLEN YEW.": "A Fallen Yew", "DREAM-TRYST.": "Dream-Tryst",
+        "A CORYMBUS FOR AUTUMN.": "A Corymbus for Autumn",
+        "THE HOUND OF HEAVEN.": "The Hound of Heaven",
+        "A JUDGMENT IN HEAVEN.": "A Judgment in Heaven", "DAISY.": "Daisy",
+        "THE MAKING OF VIOLA.": "The Making of Viola",
+        "TO MY GODCHILD FRANCIS M. W. M.": "To My Godchild",
+        "THE POPPY. TO MONICA.": "To Poppy",
+        "TO MONICA THOUGHT DYING.": "To Monica Thought Dying"},
+    "pg1731.txt": {"PREFACE": "Preface",
+                   # The dedication leads the poem, with its title and "The Proem".
+                   "To Monica and Madeline (Sylvia) Meynell": "The Proem",
+                   "Part the First": "Part the First", "Part the Second": "Part the Second",
+                   "Inscription": "Inscription"},
+    "pg1471.txt": {
+        "DEDICATION": "Dedication", "THE MISTRESS OF VISION.": "The Mistress of Vision",
+        "CONTEMPLATION": "Contemplation", "‘BY REASON OF THY LAW’": "‘By Reason of Thy Law’",
+        "THE DREAD OF HEIGHT": "The Dread of Height", "ORIENT ODE": "Orient Ode",
+        "NEW YEAR’S CHIMES.": "New Year’s Chimes",
+        "FROM THE NIGHT OF FOREBEING AN ODE AFTER EASTER": "From the Night of Forebeing",
+        "ANY SAINT": "Any Saint", "ASSUMPTA MARIA": "Assumpta Maria",
+        "THE AFTER WOMAN": "The After Woman", "GRACE OF THE WAY": "Grace of the Way",
+        "RETROSPECT": "Retrospect",
+        "A GIRL’S SIN I.—IN HER EYES": "A Girl’s Sin—in her Eyes",
+        "A GIRL’S SIN II.—IN HIS EYES": "A Girl’s Sin—in his Eyes",
+        "LOVE DECLARED": "Love Declared", "THE WAY OF A MAID": "The Way of a Maid",
+        "BEGINNING OF END": "Beginning of the End", "PENELOPE": "Penelope",
+        "THE END OF IT": "The End of it", "EPILOGUE": "Epilogue",
+        "ODE TO THE SETTING SUN": "Ode to the Setting Sun",
+        "A CAPTAIN OF SONG": "A Captain of Song", "AGAINST URANIA": "Against Urania",
+        "AN ANTHEM OF EARTH": "An Anthem of Earth",
+        "‘EX ORE INFANTIUM’": "‘Ex Ore Infantium’", "A QUESTION": "A Question",
+        "FIELD-FLOWER": "Field-flower", "THE CLOUD’S SWAN-SONG": "The Cloud’s Swan-Song",
+        "TO THE SINKING SUN": "To the Sinking Sun", "GRIEF’S HARMONICS": "Grief’s Harmonics",
+        "MEMORAT MEMORIA": "Memorat Memoria", "JULY FUGITIVE": "July Fugitive",
+        "TO A SNOW-FLAKE": "To a Snow-flake", "NOCTURN": "Nocturn",
+        "A MAY BURDEN": "A May Burden", "A DEAD ASTRONOMER": "A Dead Astronomer",
+        "‘CHOSE VUE’": "‘Chose Vue’", "‘WHERETO ART THOU COME?’": "‘Whereto art thou come’",
+        "HEAVEN AND HELL": "Heaven and Hell", "TO A CHILD": "To a Child", "HERMES": "Hermes",
+        "HOUSE OF BONDAGE": "House of Bondage", "THE HEART": "The Heart",
+        "A SUNSET": "A Sunset", "HEARD ON THE MOUNTAIN": "Heard on the Mountain",
+        "LOVE’S ALMSMAN PLAINETH HIS FARE": "Love’s Almsman Plaineth his Fare",
+        "A HOLOCAUST": "A Holocaust", "BENEATH A PHOTOGRAPH": "Beneath a Photograph",
+        "AFTER HER GOING": "After her Going", "MY LADY THE TYRANNESS": "My Lady the Tyranness",
+        "UNTO THIS LAST": "Unto this Last", "ULTIMUM": "Ultimum", "ENVOY": "Envoy"},
+    "pg41215.txt": {
+        "LINES": "Lines: To W.M.",
+        'From "THE VICTORIAN ODE"': 'From "The Victorian Ode"', "ST MONICA": "St Monica",
+        "BUONA NOTTE": "Buona Notte", "ARAB LOVE SONG": "Arab Love Song",
+        "THE KINGDOM OF GOD": "The Kingdom of God"},
+}
+# Lines that look like headings and are text: an epigraph's author is level 2 by the rule
+# below; a dedication's signature is text.
+_THOMPSON_TEXT = frozenset({"F. T.", "FRANCIS THOMPSON.", "1895."})
+_THOMPSON_SUBTITLES = frozenset({"Angels.", "The Proem", "SISTER SONGS An Offering to Two Sisters",
+                                 "Written for the Queen's Golden Jubilee Day, 1897", "To W.M."})
+_ROMAN_LINE = re.compile(r"^\d+\.$")          # Sister Songs' "2." (a Roman one is in capitals)
+
+
+# Prose the books set among the poems, which the verse reading would keep line by line,
+# the transcriber's wrap a line break: New Poems' notes (under its dedication, on Heard on
+# the Mountain's metre, on A May Burden's French original), its prose epigraphs (Wisdom
+# over Sight and Insight, St John over The Dread of Height, A Holocaust's) and The Heart's
+# subtitle, and Buona Notte's headnote's letter (the headnote's own line is one line,
+# already prose). Read as paragraphs.
+_THOMPSON_PROSE = ("Note.—This dedication", "(The metre of the second",
+                   "NOTE. The first two stanzas", "‘Wisdom is easily seen",
+                   "If ye were blind, ye should have no sin", "‘No man ever attained supreme",
+                   "(To my Critic, who had objected", '"Why do you talk of never enjoying')
+
+
+def _thompson_chapters(file: str):
+    poems = _THOMPSON_POEMS[file]
+
+    def chapters(root):
+        for elem in root[0]:
+            if elem.tag == "verse" and _text(elem).startswith(_THOMPSON_PROSE):
+                text = _text(elem)
+                for child in list(elem):
+                    elem.remove(child)
+                elem.tag, elem.text = "p", text
+        paras = list(root[0])
+        apparatus = text_apparatus(file, [_text(p) for p in paras])
+        # Selected's six poems all stand in its Miscellaneous Poems, whose heading is
+        # left out with the poems before them.
+        state = {"book": "Miscellaneous Poems" if file == "pg41215.txt" else None,
+                 "epilogues": 0}
+
+        def classify(k, text, unit):
+            if k in apparatus:
+                return "drop"
+            if text in _THOMPSON_SECTIONS:
+                state["book"] = _THOMPSON_SECTIONS[text]
+                # Takes its first poem's label; Sight and Insight's epigraph (a verse and its
+                # source, "WISDOM, vi.") leads that poem.
+                return _Unit(state["book"], "Section", keep=2)
+            if text in poems and paras[k].tag == "p":
+                if unit is not None and unit.label != "Section":
+                    unit.keep = 0           # a section's allowance does not pass to its poems
+                label = poems[text]
+                if file == "pg1469.txt" and label == "Epilogue":
+                    state["epilogues"] += 1          # Love in Dian's Lap's, then the Judgment's
+                    label = ("Epilogue to the Poet’s Sitter" if state["epilogues"] == 1
+                             else "Epilogue to A Judgment in Heaven")
+                if label in ("Dedication", "Preface"):
+                    state["book"] = None
+                return _Unit(state["book"], label)
+            if paras[k].tag == "p" and text not in _THOMPSON_TEXT and (
+                    _caps(text) or _ROMAN_LINE.match(text) or paras[k].get("class") == "italic"
+                    or text in _THOMPSON_SUBTITLES):
+                return "subheading"
+            return "text"
+
+        # A poem can be all verse, which the builder's length test (paragraphs only) would
+        # read as empty.
+        return [(book, div, replace(plan, any_length=True))
+                for book, div, plan in _text_chapters(_cut(paras, classify, file))]
+
+    return chapters
+
+
+# --------------------------------------------------------------------------- Patmore
+
+# Coventry Patmore's The Unknown Eros in its third edition (George Bell, 1890; Project
+# Gutenberg eBook 13672), to which he added Amelia and his other poems in the same
+# "catalectic" verse: his preface, the Proem, the odes of Books I and II, and "Amelia,
+# etc.", each ode a chapter labelled by its number and title ("Book I · X. The Toys"); the
+# book's title, with its motto, leads the Proem. Read as verse, a paragraph of the ode a
+# block (`verse`). Patmore's three notes leave (rule G). And his essays Principle in Art
+# (George Bell, 1889; eBook 57192): his preface and the twenty-five essays, each a chapter
+# ("XXIV. Architectural Styles"); a number over text inside an essay is a section, level 2.
+# The nine odes of 1868 (five in Book I, four in Book II) are dated 1868, as Champneys
+# dates them, after his reception in 1864 (Carter, 6 Dec 2026; R1 addendum).
+_PATMORE_POEM = re.compile(r"^([IVX]+)\.\s+(.+?)\.?$")
+_PATMORE_SECTIONS = {"BOOK I.": "Book I", "BOOK II.": "Book II", "AMELIA, ETC.": "Amelia, etc."}
+_PATMORE_AMELIA = frozenset({"AMELIA.", "L'ALLEGRO.", "REGINA COELI.", "THE OPEN SECRET.",
+                             "VENUS AND DEATH.", "MIGNONNE.", "ALEXANDER AND LYCON.",
+                             "SEMELE."})
+_ESSAY_NUMBER = re.compile(r"^[IVX]+$")
+
+
+def _patmore_title(text: str) -> str:
+    """A title in capitals as a label: a word after an opening quotation mark or "L'" set
+    as a word ("'IF I WERE DEAD.'" to "'If I Were Dead'", "L'Allegro"), without the stop the
+    heading prints inside the quotation, as the contents prints it."""
+    out = _caps_title(text.rstrip(". "))
+    out = re.sub(r"(^|\s)(['‘“]|L')(\w)", lambda m: m.group(1) + m.group(2) + m.group(3).upper(),
+                 out)
+    return re.sub(r"[.!?]?(['’”])$", lambda m: ("!" if m.group(0).startswith("!") else "")
+                  + m.group(1), out)
+
+
+def _unknown_eros_chapters(root):
+    paras = list(root[0])
+    apparatus = text_apparatus("pg13672.txt", [_text(p) for p in paras])
+    state = {"book": None}
+
+    def classify(k, text, unit):
+        if k in apparatus:
+            return "drop"
+        if text == "PREFACE TO THIRD EDITION.":
+            return _Unit(None, "Preface to the Third Edition")
+        if text == "THE UNKNOWN EROS":
+            return _Unit(None, "Proem")           # the book's title and motto lead it
+        if text in _PATMORE_SECTIONS:
+            state["book"] = _PATMORE_SECTIONS[text]
+            return _Unit(state["book"], "Section")
+        if paras[k].tag == "p" and state["book"] == "Amelia, etc." and text in _PATMORE_AMELIA:
+            return _Unit(state["book"], _patmore_title(text))
+        if paras[k].tag == "p" and state["book"] in ("Book I", "Book II") \
+                and (m := _PATMORE_POEM.match(text)):
+            return _Unit(state["book"], f"{m.group(1)}. {_patmore_title(m.group(2))}")
+        if text == "COVENTRY PATMORE. HASTINGS, 1890.":
+            return "text"                         # the preface's signature
+        if paras[k].tag == "p" and (_caps(text) and len(text) < 60):
+            return "subheading"                   # "PROEM.", "A PROLOGUE."
+        return "text"
+
+    return [(book, div, replace(plan, any_length=True))
+            for book, div, plan in _text_chapters(_cut(paras, classify, "pg13672.txt"))]
+
+
+def _principle_in_art_chapters(root):
+    paras = list(root[0])
+    texts = [_text(p) for p in paras]
+    apparatus = text_apparatus("pg57192.txt", texts)
+    state = {"title": False}
+
+    def classify(k, text, unit):
+        if k in apparatus:
+            return "drop"
+        if text == "PREFACE":
+            return _Unit(None, "Preface")
+        if _ESSAY_NUMBER.match(text) and k + 1 < len(texts) and _caps(texts[k + 1]) \
+                and not _ESSAY_NUMBER.match(texts[k + 1]):
+            state["title"] = True
+            return _Unit(None, text)              # an essay: its number, then its title
+        if state.pop("title", False):
+            unit.label += ". " + _patmore_title(text)
+            return "title"
+        if _ESSAY_NUMBER.match(text):
+            return "subheading"                   # a section of an essay
+        return "text"
+
+    return _text_chapters(_cut(paras, classify, "pg57192.txt"))
 
 
 # --------------------------------------------------------------------------- Gerontius
@@ -4463,12 +4742,55 @@ WORKS: tuple[ThmlWork, ...] = (
              translation=SCUDDER_1905, chapters=_catherine_letters_chapters, genre="letter",
              title_classes=frozenset({_HEADING_CLASS}), ebook=7403,
              notes=CATHERINE_LETTERS_NOTE),
+    # Patmore wrote in English: no translation (`card_notes.WRITTEN_IN_ENGLISH`).
+    ThmlWork(file="pg13672.txt", url="https://www.gutenberg.org/cache/epub/13672/pg13672.txt",
+             title="The Unknown Eros", author="Coventry Patmore", year=1877, translation=None,
+             chapters=_unknown_eros_chapters, genre="poem", notes=UNKNOWN_EROS_NOTE,
+             title_classes=frozenset({_HEADING_CLASS}), ebook=13672, verse="PROEM.",
+             note_style=gutenberg_text.NoteStyle(caller=_BRACE_CALLER, note=_BRACE_NOTE,
+                                                 heading="NOTES.")),
+    ThmlWork(file="pg57192.txt", url="https://www.gutenberg.org/cache/epub/57192/pg57192.txt",
+             title="Principle in Art", author="Coventry Patmore", year=1889, translation=None,
+             chapters=_principle_in_art_chapters, genre="other",
+             title_classes=frozenset({_HEADING_CLASS}), ebook=57192,
+             verse=True),                      # its quotations of verse are indented
+    # Thompson wrote in English: no translation (`card_notes.WRITTEN_IN_ENGLISH`). His notes
+    # are called by their page number in braces ("{55}"), Meynell's in Selected by a letter.
+    ThmlWork(file="pg1469.txt", url="https://www.gutenberg.org/cache/epub/1469/pg1469.txt",
+             title="Poems", author="Francis Thompson", year=1893, translation=None,
+             chapters=_thompson_chapters("pg1469.txt"), genre="poem",
+             title_classes=frozenset({_HEADING_CLASS}), ebook=1469,
+             verse="DEDICATION. TO WILFRID AND ALICE MEYNELL.",
+             note_style=gutenberg_text.NoteStyle(caller=_BRACE_CALLER, note=_BRACE_NOTE,
+                                                 heading="FOOTNOTES")),
+    ThmlWork(file="pg1731.txt", url="https://www.gutenberg.org/cache/epub/1731/pg1731.txt",
+             title="Sister Songs: An Offering to Two Sisters", author="Francis Thompson",
+             year=1895, translation=None, chapters=_thompson_chapters("pg1731.txt"),
+             genre="poem", title_classes=frozenset({_HEADING_CLASS}), ebook=1731,
+             verse="The Proem"),
+    ThmlWork(file="pg1471.txt", url="https://www.gutenberg.org/cache/epub/1471/pg1471.txt",
+             title="New Poems", author="Francis Thompson", year=1897, translation=None,
+             chapters=_thompson_chapters("pg1471.txt"), genre="poem",
+             title_classes=frozenset({_HEADING_CLASS}), ebook=1471, verse="DEDICATION",
+             note_style=gutenberg_text.NoteStyle(caller=_BRACE_CALLER, note=_BRACE_NOTE,
+                                                 heading="FOOTNOTES")),
+    ThmlWork(file="pg41215.txt", url="https://www.gutenberg.org/cache/epub/41215/pg41215.txt",
+             title="Selected Poems of Francis Thompson", author="Francis Thompson", year=1908,
+             translation=None, chapters=_thompson_chapters("pg41215.txt"), genre="poem",
+             title_classes=frozenset({_HEADING_CLASS}), ebook=41215, notes=THOMPSON_SELECTED_NOTE,
+             verse='DEDICATION OF "POEMS"',
+             note_style=gutenberg_text.NoteStyle(
+                 caller=re.compile(r"\[([A-Z])\]"), note=re.compile(r"^\[([A-Z])\]\s*(.*)$", re.S),
+                 inline=True)),
     # Hopkins wrote in English: no translation (`card_notes.WRITTEN_IN_ENGLISH`).
     ThmlWork(file="pg22403.txt", url="https://www.gutenberg.org/cache/epub/22403/pg22403.txt",
              title="Poems of Gerard Manley Hopkins", author="Gerard Manley Hopkins",
              year=1889, translation=None, chapters=_hopkins_chapters, genre="poem",
              title_classes=frozenset({_HEADING_CLASS}), ebook=22403, notes=HOPKINS_NOTE,
              verse="(7) EARLY POEMS",
+             # Nos. 73 and 74, which the transcription lacks, from the 1918 scan (Carter,
+             # 6 Dec 2026), before Bridges's notes.
+             supplement=(tuple(HOPKINS_1918_PAGES), "EDITOR'S NOTES"),
              note_style=gutenberg_text.NoteStyle(
                  marks=re.compile(r"\([1-7]\) ?+(?![Ii]t )|\* \(\*[^)]*\)"))),
     ThmlWork(file="pg50436.txt", url="https://www.gutenberg.org/cache/epub/50436/pg50436.txt",
@@ -4569,7 +4891,7 @@ _WORK_TITLES = {("suso-wisdom.xml", "ii.iv"): "Preface",
 def build_work(work: ThmlWork) -> Document:
     path = os.path.join(_SRC, work.file)
     root = (gutenberg_text.read_root(path, work.note_style, work.verse, work.columns,
-                                     work.book_fixes) if work.ebook
+                                     work.book_fixes, work.supplement_path()) if work.ebook
             else _read_root(path))
     chapters = work.chapters(root)
     _verse_blocks([div for _, div, _ in chapters], work)

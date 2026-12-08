@@ -323,8 +323,11 @@ LETTER_NUMBER_LINE = re.compile(r"^(?:Epistle|Letter) [IVXLC]+\.")
 # name the sender.
 # Title lines that name a letter's kind or subject, not its sender: "Without inscription,
 # on behalf of Elpidius", "Consolatory, to the clergy of Colonia", "Admonition to the
-# Young", "That the oath ought not to be taken" (Basil's, 5.6a).
-_SUBJECT_LINE = re.compile(r"^(?:Without|Consolatory|Commendatory|Admonition|That)\b")
+# Young", "That the oath ought not to be taken" (Basil's, 5.6a), and the other title of
+# Augustine's Letters LIV and LV ("Styled also Book I. of Replies to Questions of
+# Januarius", "Or Book II. of…"; NPNF1-01, 5.6a).
+_SUBJECT_LINE = re.compile(r"^(?:Without|Consolatory|Commendatory|Admonition|That|Styled also"
+                           r"|Or Book)\b")
 _SENDER_FORM = re.compile(r"^(?:From |The Reply |The Answer |The Letter of )|’s Answer| Replies"
                           r"| Answer| to |,? on ")
 _TITLE_SENDER = re.compile(
@@ -378,7 +381,8 @@ def _letter_lines(document: Document, letter: list) -> list[str]:
 
 # Words of an editor's title line before the sender's name: "The first from Flavian, Bp.
 # of Constantinople", "A Second One from Flavian", "the Synod of Chalcedon" (5.6a, Leo).
-_NOT_NAMES = frozenset({"the", "a", "first", "second", "one", "from", "of"})
+# "Pope Damasus" is Damasus I (NPNF2-06, 5.6a part 2).
+_NOT_NAMES = frozenset({"the", "a", "first", "second", "one", "from", "of", "pope"})
 # A council is credited as one ("the Synod of Chalcedon" is the Council of Chalcedon).
 _SAME_NAME = {"synod": "council"}
 
@@ -417,6 +421,14 @@ def _title_and_greeting(document: Document, letter: list) -> tuple[str, str] | N
     # Amun. Written before 354 a.d." (5.6a); "Letter to X" and "First Letter to X" address
     # X, as "To X" does.
     head = lines[number].split("—", 1)
+    # NPNF2-06 prints it after the number and a full stop: "Letter XIV. To Heliodorus,
+    # Monk."; the greeting is the letter's first line after Fremantle's summary (5.6a).
+    one_line = re.match(r"^Letter [IVXLC]+\.\s+(\S.*)$", lines[number])
+    if one_line and len(head) == 1:
+        title = one_line.group(1).strip()
+        greeting = next((line for line in lines[number + 1:] if line[:1].isdigit()
+                         or " to " in line[:80]), "")
+        return title, greeting
     if len(head) == 2 and head[1].strip():
         title = re.sub(r"^(?:(?:First|Second) )?Letter to ", "To ", head[1].strip())
         greeting = next((line for line in lines[number + 1:]

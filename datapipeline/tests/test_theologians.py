@@ -74,12 +74,17 @@ def test_the_documents_under_the_collection_key():
                             "Lourdes",
                             "Maxims and Counsels of St. Francis de Sales",
                             "Moral Philosophy: Ethics, Deontology and Natural Law",
+                            "New Poems",
                             "Paradoxes of Catholicism",
                             "Pensées",
+                            "Poems",
                             "Poems of Gerard Manley Hopkins",
+                            "Principle in Art",
                             "Protestantism and Catholicity Compared in Their Effects on the "
                             "Civilization of Europe",
                             "Revelations of Divine Love",
+                            "Selected Poems of Francis Thompson",
+                            "Sister Songs: An Offering to Two Sisters",
                             "Some Letters of Saint Bernard",
                             "St. Francis of Assisi",
                             "Ten Reasons",
@@ -108,6 +113,7 @@ def test_the_documents_under_the_collection_key():
                             "The Scale (or Ladder) of Perfection",
                             "The Spiritual Exercises of St. Ignatius of Loyola",
                             "The Story of a Soul",
+                            "The Unknown Eros",
                             "Treatise Written to a Devout Man",
                             "Treatise on the Love of God"]
     for d in docs.values():
@@ -123,7 +129,8 @@ def test_the_documents_under_the_collection_key():
                             "Richard Rolle", "Mechthild of Magdeburg", "Robert Hugh Benson",
                             "Henry Edward Manning", "James Gibbons",
                             "Joseph Rickaby", "Hilaire Belloc", "Edmund Campion", "Bede Jarrett",
-                            "Jaime Balmes", "Gerard Manley Hopkins")
+                            "Jaime Balmes", "Gerard Manley Hopkins",
+                            "Francis Thompson", "Coventry Patmore")
         # The source key is the file's path under sources/.
         assert "../" + d.metadata["source_key"] == d.metadata["source_file"]
     assert (_castle().year, _life().year) == (1577, 1565)
@@ -282,7 +289,8 @@ def test_source_lock_reads_the_theologians_folder():
     from scripts import source_lock as SL
 
     inputs = SL._ADAPTER_DIRS["theologians"]()
-    assert inputs == {f"theologians/{w.file}": w.url for w in T.WORKS}
+    assert inputs == {**{f"theologians/{w.file}": w.url for w in T.WORKS},
+                      **{f"theologians/{p}": u for p, u in T.HOPKINS_1918_PAGES.items()}}
     assert SL._role_and_url(SL.SOURCES, "theologians", "theologians/teresa-life.xml",
                             None, {}) == ("adapter-input", "https://ccel.org/ccel/t/teresa/life.xml")
     assert SL._role_and_url(SL.SOURCES, "theologians", "theologians/other.xml", None, {}) \
@@ -2314,8 +2322,13 @@ def test_hopkins_is_his_preface_and_the_poems_from_1876():
                   "Poems 1876–1889 · 50. Thou art indeed just, Lord, if I contend",
                   "Unfinished Poems and Fragments · 58. St. Winefred's Well"):
         assert label in labels, label
-    assert labels[-1] == "Unfinished Poems and Fragments · 72. Epithalamion"
-    assert len(labels) == 68                   # the preface, 4 to 51, and 53 to 72 but 67
+    assert labels[-3:] == ["Unfinished Poems and Fragments · 72. Epithalamion",
+                           "Unfinished Poems and Fragments · 73. Thee, God, I come from, to thee go",
+                           "Unfinished Poems and Fragments · 74. To him who ever thought with love of me"]
+    assert len(labels) == 70                   # the preface, 4 to 51, and 53 to 74 but 67
+    # Nos. 73 and 74 from the 1918 scan (`supplement`): verse, the edition's last lines.
+    assert "Towards my brother, every other\nMan my mate and counterpart." in _text(doc)
+    assert "Repent he sinned and all his sins be freed." in _text(doc)
     assert (doc.year, doc.translation) == (1889, None)
     text = _text(doc)
     # Rule A: the Early Poems and Summa, before his reception; Bridges's matter.
@@ -2341,4 +2354,73 @@ def test_hopkins_is_his_preface_and_the_poems_from_1876():
     assert not [h for h in marked if h.startswith(("T. ", "W. "))]
     assert any(h.startswith("Act II.--Scene, a wood") for h in marked)
     assert "vaulty, voluminous, …\nstupendous" in text      # two spaced dots, an ellipsis
+
+
+# --------------------------------------------------------------------------- Thompson
+
+
+def test_thompsons_books_are_his_poems_as_their_contents_name_them():
+    docs = _built()
+    poems = _labels(docs["Poems"])
+    assert poems[:2] == ["Dedication", "Love in Dian’s Lap · I. Before Her Portrait in Youth"]
+    assert "Miscellaneous Poems · The Hound of Heaven" in poems
+    assert "Miscellaneous Poems · Epilogue to A Judgment in Heaven" in poems
+    assert poems[-1] == "Poems on Children · To Monica Thought Dying" and len(poems) == 21
+    assert _labels(docs["Sister Songs: An Offering to Two Sisters"]) == [
+        "Preface", "The Proem", "Part the First", "Part the Second", "Inscription"]
+    new = _labels(docs["New Poems"])
+    assert new[:2] == ["Dedication", "Sight and Insight · The Mistress of Vision"]
+    assert new[-1] == "Ultima · Envoy" and len(new) == 54
+    selected = docs["Selected Poems of Francis Thompson"]
+    assert _labels(selected) == ["Miscellaneous Poems · " + t for t in (
+        "Lines: To W.M.", 'From "The Victorian Ode"', "St Monica", "Buona Notte", "Arab Love Song",
+        "The Kingdom of God")]
+    # Labels as the contents print them.
+    for label in ("Love in Dian’s Lap · III. Manus Animam Pinxit",
+                  "Love in Dian’s Lap · IV. A Carrier-Song", "Poems on Children · To Poppy"):
+        assert label in poems, label
+    assert "Miscellaneous Poems · ‘Whereto art thou come’" in new
+    # The preface keeps Patmore's lines as verse and its date; Lines keeps "To W.M.".
+    preface = _text(docs["Sister Songs: An Offering to Two Sisters"])
+    assert "“O baby Spring,\nThat flutter’st" in preface and "FRANCIS THOMPSON.\n\n1895." in preface
+    assert "To W.M." in _text(selected)
+    # Prose among the poems reads as paragraphs, not the transcription's lines.
+    assert "while the dear friend and great Poet to whom it was addressed" in _text(docs["New Poems"])
+    assert "or do you expect I shall do so soon?" in _text(selected)
+    assert "from a French original—I have forgotten what." in _text(docs["New Poems"])
+    text = _text(selected)
+    # Correlated Greatness and A Counsel of Moderation are New Poems' (The Heart, Ultimum).
+    for gone in ("BIOGRAPHICAL NOTE", "ASSUMPTA MARIA", "THE HOUND OF HEAVEN", "ENVOY",
+                 "CORRELATED GREATNESS", "A COUNSEL OF MODERATION"):
+        assert gone not in text, gone
+    # The notes leave, counted; the verse keeps its lines.
+    assert [sum(p.metadata.get("editor_note_count", 0) for p in docs[t].passages)
+            for t in ("Poems", "New Poems", "Selected Poems of Francis Thompson")] == [1, 2, 3]
+    hound = next(p for p in docs["Poems"].passages if p.chapter_label.endswith("Hound of Heaven"))
+    assert "I FLED Him, down the nights and down the days;\nI fled Him, down the arches of the years;" in hound.content
+
+
+# --------------------------------------------------------------------------- Patmore
+
+
+def test_patmores_unknown_eros_and_principle_in_art():
+    docs = _built()
+    eros = _labels(docs["The Unknown Eros"])
+    assert eros[:3] == ["Preface to the Third Edition", "Proem", "Book I · I. Saint Valentine's Day"]
+    for label in ("Book I · X. The Toys", "Book I · XIV. 'If I Were Dead'",
+                  "Book II · XVIII. Dead Language", "Amelia, etc. · L'Allegro"):
+        assert label in eros, label
+    assert eros[-1] == "Amelia, etc. · Semele" and len(eros) == 52
+    assert sum(p.metadata.get("editor_note_count", 0) for p in docs["The Unknown Eros"].passages) == 3
+    essays = _labels(docs["Principle in Art"])
+    assert essays[:2] == ["Preface", "I. Principle in Art"]
+    assert essays[-1] == "XXV. Thoughts on Knowledge, Opinion, and Inequality" and len(essays) == 26
+    # A number inside an essay is a section of it, not an essay.
+    styles = next(p for p in docs["Principle in Art"].passages
+                  if p.chapter_label == "XXIV. Architectural Styles")
+    assert ("I", 2) in [(styles.content[m["at"]:m["end"]], m.get("level"))
+                        for m in styles.metadata.get("headings") or []]
+    # The verse an essay quotes keeps its lines.
+    assert "You must love him ere to you\nHe will seem worthy of your love," in _text(
+        docs["Principle in Art"])                      # Wordsworth, in Poetical Integrity
 
