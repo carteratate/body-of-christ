@@ -1,6 +1,7 @@
 """St. Bernard's treatises from scanned editions (5.6c): the adapter, `ingest/bernard_scans.py`.
 The last test reads the frozen text and skips without it."""
 import dataclasses
+import re
 
 import pytest
 
@@ -72,9 +73,26 @@ def test_a_chapter_out_of_order_is_refused():
     ("Consider ' height ' as, ' depth '.", "Consider 'height' as, 'depth'."),
     ("St. Peter's chair and the Saints' lives", "St. Peter's chair and the Saints' lives"),
     ("to everybody '; it will", "to everybody'; it will"),
+    ("the usual answer is—' We don't care", "the usual answer is—'We don't care"),
+    ('reduced to " forms ", for', 'reduced to "forms", for'),
 ])
 def test_single_marks_close_up(ocr, clean):
     assert B._close_up(ocr) == clean
+
+
+@pytest.mark.parametrize("ocr, clean", [
+    ("cut you down? 2 ' The children", "cut you down? ' The children"),
+    ("the abyss 3 of His judgements", "the abyss of His judgements"),
+    ("through Jesus Christ.' 6", "through Jesus Christ.'"),
+    ("the comprehension of the Saints,1 and", "the comprehension of the Saints, and"),
+    # A section's number opens its paragraph and stays.
+    ("1. Well, then, where shall I begin?", "1. Well, then, where shall I begin?"),
+    # A closing mark after a comma, and an apostrophe, are not calls.
+    ("' to the birth,' saith the prophet", "' to the birth,' saith the prophet"),
+    ("We don't care", "We don't care"),
+])
+def test_note_calls_come_off_and_nothing_else(ocr, clean):
+    assert B.strip_calls(ocr) == clean
 
 
 def test_the_check_page_shows_the_build(monkeypatch):
@@ -99,3 +117,6 @@ def test_on_consideration_builds_from_its_checked_text():
         assert not problems(p.content, (p.metadata or {}).get("headings", [])), p.anchor
         assert not any(mark in p.content for mark in ("^", "|", "*", "†", "‡", " ' ")), p.anchor
     assert any("departures [from the senses]" in p.content for p in doc.passages)
+    text = "\n\n".join(p.content for p in doc.passages)
+    assert not re.search(r"(?<=\s)\d{1,2}(?=\s|$)", text)     # no call left standing
+    assert "'The children have come to the birth,' saith the prophet" in text

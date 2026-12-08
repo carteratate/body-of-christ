@@ -31,7 +31,7 @@ from headings import mark, paragraphs, with_headings  # noqa: E402
 from identity import PIECE_MARK, anchor as make_anchor  # noqa: E402
 from ingest.common import split_display_passage  # noqa: E402
 from ingest.pieces import piece_reference  # noqa: E402
-from ingest.teresa_scans import MAX_CHARS, roman, strip_marks  # noqa: E402
+from ingest.teresa_scans import _MARKS, MAX_CHARS, _mark, roman  # noqa: E402
 from ingest.thml_doc import _clip as clip_label  # noqa: E402
 from model import Document, Passage  # noqa: E402
 from normalize.text import clean_text  # noqa: E402
@@ -78,14 +78,20 @@ _PROLOGUE = re.compile(r"^PROLOGUE\.?$")
 _BOOK = re.compile(r"^BOOK ([IVX]+)\.?$")
 _CHAPTER = re.compile(r"^CHAPTER ([IVXL]+)\.?$")
 # A note call: figures set close after a word or its punctuation ("Saints,1", "knowledge '.3",
-# "immeasurable4"). A number the text means stands after a space.
+# "immeasurable4"), or set off by spaces as the OCR often leaves them ("cut you down? 2 'The
+# children", "the abyss 3 of His judgements", "Jesus Christ.' 6"). The text writes its
+# numbers in words, and a section's number opens its paragraph ("1. Well"), so a figure of
+# one or two digits standing alone after the paragraph's first word is a call.
 _CALL = re.compile(r"(?<=[A-Za-z.,;:!?'’\")\]])\d{1,2}(?=[\s.,;:!?'’\")\]]|$)")
-# Words printed with a hyphen that the page broke at it.
-_HYPHENATED: frozenset[str] = frozenset()
+_LONE_CALL = re.compile(r"(?<=\S) \d{1,2}(?=\s|$)")
 
 
 def strip_calls(text: str) -> str:
-    return strip_marks(_CALL.sub("", text))
+    """The note calls off. Only the marks themselves (*, †, ‡, …) are taken as Teresa's
+    adapter takes them: Lewis quotes in single marks, so her rules for a mark read as an
+    apostrophe or a letter would eat his closing quotation marks."""
+    text = _LONE_CALL.sub("", _CALL.sub("", text))
+    return re.sub(r"[ ]{2,}", " ", _MARKS.sub(_mark, text)).strip()
 
 
 @dataclass
@@ -120,10 +126,8 @@ class _Section:
 def _join(paragraph: str, rest: str) -> str:
     """A paragraph and its continuation in the next passage; a word the printer broke
     across them ("con-" / "descension") is joined whole."""
-    m = re.search(r"(\w+)-$", paragraph)
-    if m and rest[:1].islower():
-        word = m.group(1) + "-" + re.match(r"\w*", rest).group()
-        return paragraph + rest if word.lower() in _HYPHENATED else paragraph[:-1] + rest
+    if re.search(r"[a-z]-$", paragraph) and rest[:1].islower():
+        return paragraph[:-1] + rest
     return f"{paragraph} {rest}"
 
 
@@ -147,8 +151,8 @@ def read_paragraphs(data: dict) -> list[_Para]:
 # Single quotation marks the OCR spaced, closed up only where the way a mark faces is plain:
 def _close_quotes(text: str) -> str:
     """Lewis's single quotation marks closed up to what they enclose, read in order through
-    the paragraph. A mark inside a word ("Peter's") is an apostrophe. A mark with a space
-    before it and a word after it ("said 'I") opens; one after a stop or comma ("sorrow.'")
+    the paragraph. A mark inside a word ("Peter's") is an apostrophe. A mark with a space, a
+    dash or a bracket before it and a word after it ("said 'I", "—' Give") opens; one after a stop or comma ("sorrow.'")
     closes. One set off by spaces, the OCR's ("said ' I sorrow ',"), closes before a stop,
     and otherwise opens if no quotation is open and closes if one is. A mark after a word
     with a space after it ("the Saints' lives") closes an open quotation and is otherwise an
@@ -177,8 +181,10 @@ def _close_quotes(text: str) -> str:
                 while i + 1 < len(text) and text[i + 1] == " ":
                     i += 1
                 open_ = True
-        elif before == " " or i == 0:
-            out.append(ch)                                    # opens, already closed up
+        elif before in " —([" or i == 0:
+            out.append(ch)                                    # opens: the space after goes
+            while i + 1 < len(text) and text[i + 1] == " ":
+                i += 1
             open_ = True
         else:
             if before in ".,;:!?" or open_:
@@ -189,7 +195,15 @@ def _close_quotes(text: str) -> str:
 
 
 def _close_up(text: str) -> str:
-    return _close_quotes(re.sub(r"[ ]*—[ ]*", "—", text))
+    text = re.sub(r"[ ]*—[ ]*", "—", text)
+    # Double marks, set inside Lewis's single ones: where they pair, closed up to the words
+    # they enclose ('reduced to " forms ", for').
+    if text.count('"') % 2 == 0:
+        parts = text.split('"')
+        for n in range(1, len(parts), 2):
+            parts[n] = parts[n].strip(" ")
+        text = '"'.join(parts)
+    return _close_quotes(text)
 
 
 def _text(para_text: str) -> str:
@@ -238,7 +252,8 @@ def sections(work: Work, data: dict,
             title = _text(paras[k + 1].text)
             where = f"Book {_numeral(book)}, Chapter {_numeral(chapter)}"
             section = _Section(f"book-{book}/chapter-{chapter}",
-                               f"{where}: {title.rstrip('.')}", where)
+                               f"{where}: {title[:-1] if title.endswith('.') and not title.endswith('&c.') else title}",
+                               where)
             out.append(section)
             for p, text in held:
                 section.add(p, text, 1)
