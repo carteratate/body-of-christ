@@ -115,12 +115,12 @@ def test_split_passages_have_complete_reader_boundaries():
         for passage in doc.passages:
             # Stromata III's English keeps the Latin pieces' bounds, and with them their
             # IDs (#399); the English runs longer than the Latin.
-            # Homily II on 1 John opens with a lesson of 1,300 characters, which the
-            # first paragraph's piece holds as its epigraph (`headings.hold_headings`).
+            # Homily II on 1 John opens with a lesson of 922 characters, which its first
+            # paragraph's piece holds as its epigraph (`headings.hold_headings`).
             assert _cut_length(passage.content) <= 4_000 or (
-                (doc.id, passage.chapter_key) in ((stromata_chadwick.STROMATA,
-                                                   stromata_chadwick.BOOK),
-                                                  (_NPNF107_EPISTLE, "iv.v")))
+                (doc.id, passage.chapter_key) == (stromata_chadwick.STROMATA,
+                                                  stromata_chadwick.BOOK)
+                or (doc.id, passage.anchor) == (_NPNF107_EPISTLE, "iv.v"))
             match = re.match(r"^(.*)/p(\d+)$", passage.anchor)
             if match:
                 groups[match.group(1)].append((int(match.group(2)), passage))
