@@ -16,10 +16,8 @@ prints before Sermon LXV (as the "Preface to Sermons LXV. and LXVI."), and the a
 volume ends in Sermon LXXXVI, which Bernard left unfinished.
 
 The proofread text keeps the OCR's spacing about dashes and quotation marks, which the
-print sets close: a dash is closed up ("Cedar—The"), and within a paragraph whose double
-quotation marks pair up, an opening mark is closed up to the word after it and a closing
-mark to the word before it; where they do not pair, only a mark that plainly opens is
-(`_close_up`).
+print sets close: a dash is closed up ("Cedar—The"), and quotation marks to the words they
+enclose, where it is plain which side that is (`_close_up`).
 """
 from __future__ import annotations
 
@@ -101,8 +99,9 @@ def _is_verse(text: str) -> bool:
             and not _CLOSED_THEN_TEXT.search(text))
 
 # Words printed with a hyphen that the page broke at it ("pre-" / "eminence", vol. I p. 188;
-# "co-" / "operating", vol. II p. 124).
-_HYPHENATED = frozenset({"pre-eminence", "co-operating"})
+# "co-" / "operating", vol. II p. 124; "first-" / "born", vol. II p. 50; "to-" / "morrow",
+# vol. II p. 316).
+_HYPHENATED = frozenset({"pre-eminence", "co-operating", "first-born", "to-morrow"})
 
 
 @dataclass
@@ -170,20 +169,38 @@ def read_paragraphs(texts: list[dict]) -> list[_Para]:
     return out
 
 
+# Single quotation marks the OCR spaced, closed up only where the way a mark faces is plain:
+# an opening mark at the head, or after a comma, colon, bracket, dash or quotation mark and
+# a space, before a capital (", ' I will"); a closing mark after a stop or comma, at the end
+# or before a bracket, dash or double mark ("lips. '"). Elsewhere ("these ' babbling", "I
+# am, ' saith he, ' a man") it may face either way, and is left as the OCR set it.
+_SINGLE_OPEN = re.compile(r"""(^|[,;:(—"'] )' (?=[A-Z])""")
+_SINGLE_CLOSE = re.compile(r"""([.,;:!?]) '(?=$|[)"—])""")
+
+
 def _close_up(text: str) -> str:
-    """The print's spacing: dashes closed up, and double quotation marks closed up to what
-    they enclose where the paragraph's marks pair up."""
+    """The print's spacing: dashes closed up, and quotation marks closed up to what they
+    enclose. Double marks: where the paragraph's marks pair up, each opening mark is closed
+    up to the word after it (with a space before it, where the OCR set the space on the
+    wrong side: `and" hateth`) and each closing mark to the word before it; where they do
+    not pair, a mark that plainly opens (at the head, or after a space and before a
+    capital) or plainly closes (after a stop, at the end or before a small letter) is.
+    Single marks:
+    `_SINGLE_OPEN` and `_SINGLE_CLOSE`."""
     text = re.sub(r"[ ]*—[ ]*", "—", text)
+    text = _SINGLE_CLOSE.sub(r"\1'", _SINGLE_OPEN.sub(r"\1'", text))
     marks = [m.start() for m in re.finditer(r'"', text)]
     if len(marks) % 2:
         # Unpaired (a quotation run on from the paragraph before, a verse without its
-        # closing mark, a stray mark the print has): only a mark that plainly opens, at the
-        # paragraph's head or after a space and before a capital, is closed up.
-        return re.sub(r'(^|(?<= ))" (?=[A-Z])', r'\1"', text)
+        # closing mark, a stray mark the print has).
+        text = re.sub(r'(^|(?<= ))" (?=[A-Z])', r'\1"', text)
+        text = re.sub(r'([.,;:!?]) "$', r'\1"', text)
+        return re.sub(r'([.!?]) "(?=\s+[a-z])', r'\1"', text)
     out, last = [], 0
     for n, at in enumerate(marks):
-        if n % 2 == 0:      # opening: the space after it goes
-            out.append(text[last:at + 1])
+        if n % 2 == 0:      # opening: the space after it goes, one before it stays
+            before = text[last:at]
+            out.append(before + (" " if re.search(r"[\w,;:]$", before) else "") + '"')
             last = at + 1
             while last < len(text) and text[last] == " ":
                 last += 1

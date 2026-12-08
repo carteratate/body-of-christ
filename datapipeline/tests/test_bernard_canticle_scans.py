@@ -101,6 +101,27 @@ def test_quotation_marks_close_up_where_they_pair():
         == '"Behold, O My love. "Behold, my Beloved."'
     assert B._close_up('She says, therefore, " Draw me after Thee') \
         == 'She says, therefore, "Draw me after Thee'
+    # An unpaired mark that plainly closes is closed up too; after a comma it may open.
+    assert B._close_up('the quotation run on. " and so') == 'the quotation run on." and so'
+    assert B._close_up('and, " not in learned words') == 'and, " not in learned words'
+
+
+def test_an_opening_mark_spaced_on_the_wrong_side_keeps_a_space_before_it():
+    assert B._close_up('charity and" hateth his brother "; but') \
+        == 'charity and "hateth his brother"; but'
+
+
+@pytest.mark.parametrize("ocr, clean", [
+    ("He says, ' I will not now hear Moses,' and", "He says, 'I will not now hear Moses,' and"),
+    ("a man of unclean lips. '", "a man of unclean lips.'"),
+    ("I am, ' saith he, ' a man", "I am, ' saith he, ' a man"),
+    ("of His Mouth.' ' I will not", "of His Mouth.' 'I will not"),
+    # Words on both sides: which way the mark faces is not plain, so it stays.
+    ("these ' babbling ' lips", "these ' babbling ' lips"),
+    ("our fathers' sins", "our fathers' sins"),
+])
+def test_single_marks_close_up_where_it_is_plain(ocr, clean):
+    assert B._close_up(ocr) == clean
 
 
 def test_the_check_page_shows_each_volume_as_the_build_sets_it(monkeypatch):

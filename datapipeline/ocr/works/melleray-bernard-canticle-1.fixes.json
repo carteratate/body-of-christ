@@ -10116,5 +10116,11 @@
   "find": "he shall he humbled",
   "replace": "he shall be humbled",
   "why": "p. 413: 'he' for 'be': a typesetting slip in the print, corrected (Carter, 7 Dec 2026: correct clear slips, keep period spellings)."
+ },
+ {
+  "passage": "0263",
+  "find": "born of God com-mitteth not sin",
+  "replace": "born of God committeth not sin",
+  "why": "p. 253: 'committeth' broken at a line end, its hyphen left in the joined word (Opus review S6)."
  }
 ]
