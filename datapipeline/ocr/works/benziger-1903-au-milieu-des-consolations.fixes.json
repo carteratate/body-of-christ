@@ -1,0 +1,9 @@
+[
+{"passage": "au-milieu-des-consolations-07", "find": "represent the pubhc practice", "replace": "represent the public practice", "why": "p. 500: misread; the print reads \"public\""},
+{"passage": "au-milieu-des-consolations-07", "find": "Catholic teach ng and", "replace": "Catholic teaching and", "why": "p. 501: the print's \"i\" failed to print (\"teach ng\"); the word is \"teaching\""},
+{"passage": "au-milieu-des-consolations-07", "find": "the faithful: and abroad", "replace": "the faithful; and abroad", "why": "p. 501: misread; the print reads a semicolon after \"faithful\""},
+{"passage": "au-milieu-des-consolations-07", "find": "general intere'^ts of", "replace": "general interests of", "why": "p. 501: misread; the print reads \"interests\""},
+{"passage": "au-milieu-des-consolations-07", "find": "by th-? French (ongregations.", "replace": "by the French congregations.", "why": "p. 501: misread (damaged type); the print reads \"the French congregations\""},
+{"passage": "au-milieu-des-consolations-07", "find": "form the rery foundation", "replace": "form the very foundation", "why": "p. 501: misread; the print reads \"very\""},
+{"passage": "au-milieu-des-consolations-10", "find": "any difficulties. We have not", "replace": "any difficulties, We have not", "why": "p. 503: misread; the print reads a comma before \"We\""}
+]

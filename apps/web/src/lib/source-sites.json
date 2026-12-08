@@ -43,6 +43,11 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "f39d2d4e-303c-54ec-bfcf-64b43ee86e41",
+     "title": "Acts or Disputation Against Fortunatus the Manichaean",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "ef7c21a8-92fa-51b8-823f-89094bf6f565",
      "title": "Against Heresies: Book I",
      "collection": "church-fathers"
@@ -75,6 +80,11 @@
     {
      "document_id": "d5938437-edde-503d-8c58-95b74bd276f3",
      "title": "Against Lying",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "bff994b4-106c-5178-8c23-72e0e4a6ce3d",
+     "title": "Against the Epistle of Manichaeus Called Fundamental",
      "collection": "church-fathers"
     },
     {
@@ -115,6 +125,11 @@
     {
      "document_id": "2ddaa182-a332-559f-8bfb-e72b56a12953",
      "title": "Anonymous Treatise on Re-baptism",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "72e7e866-633c-5889-9aba-f2725e062c93",
+     "title": "Answer to the Letters of Petilian, the Donatist",
      "collection": "church-fathers"
     },
     {
@@ -165,6 +180,11 @@
     {
      "document_id": "20a3c86c-4463-520e-b8fd-e67dcebec19f",
      "title": "Concerning Repentance",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "ee2b95d5-e490-5ac3-82df-d287be5f0bf6",
+     "title": "Concerning the Nature of Good, Against the Manichaeans",
      "collection": "church-fathers"
     },
     {
@@ -558,6 +578,11 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "356dc154-3690-5eba-80b0-61dd00b0e7ea",
+     "title": "On Baptism, Against the Donatists",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "b8747784-548d-5eba-8ab6-b36b75f58e51",
      "title": "On Care to Be Had for the Dead",
      "collection": "church-fathers"
@@ -658,6 +683,16 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "6c20bcc3-09a0-51c5-a0c1-55121ac4b73c",
+     "title": "On the Morals of the Catholic Church",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "42a4b460-4ad4-5130-8d86-4db19799f339",
+     "title": "On the Morals of the Manichaeans",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "1aa96764-3fdc-5c93-bde9-bd04ad7cac7a",
      "title": "On the Mysteries",
      "collection": "church-fathers"
@@ -680,6 +715,11 @@
     {
      "document_id": "f913305f-b259-578b-a5ca-532fac927aab",
      "title": "On the Workmanship of God, or the Formation of Man",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "2374848b-cc39-59b3-9fc7-e7d9ba803790",
+     "title": "On Two Souls, Against the Manichaeans",
      "collection": "church-fathers"
     },
     {
@@ -720,6 +760,11 @@
     {
      "document_id": "619bfcf9-8ae3-590c-94dd-bdb9be431c11",
      "title": "Register of Letters, Books IX to XIV",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "549e5d76-e787-55eb-bdea-6e45844b625e",
+     "title": "Reply to Faustus the Manichaean",
      "collection": "church-fathers"
     },
     {
@@ -790,6 +835,11 @@
     {
      "document_id": "7f04ae49-2ffe-5cdf-acd9-2b7e8576b441",
      "title": "The Confessions of Saint Augustine",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "4b774954-7c37-5a69-a634-7d3c5303a2e9",
+     "title": "The Correction of the Donatists",
      "collection": "church-fathers"
     },
     {
@@ -1388,7 +1438,7 @@
     {
      "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
      "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
-     "documents": 392
+     "documents": 393
     }
    ],
    "documents": [
@@ -1620,6 +1670,11 @@
     {
      "document_id": "4f2ea401-8e53-5f0d-baab-5b5c47947bf5",
      "title": "Ecclesia Dei",
+     "collection": "church-law"
+    },
+    {
+     "document_id": "dcc128d0-5282-5dcd-ae00-6c94b951b2c6",
+     "title": "Ecclesiae Sanctae",
      "collection": "church-law"
     },
     {
@@ -4219,6 +4274,11 @@
      ]
     },
     {
+     "document_id": "701e3fa3-c284-5e43-8efa-7fa86f2a461a",
+     "title": "Officiorum ac Munerum",
+     "collection": "church-law"
+    },
+    {
      "document_id": "706adce0-8af2-5a30-877b-82e701601a53",
      "title": "Council of Basel-Ferrara-Florence",
      "collection": "councils",
@@ -4495,6 +4555,26 @@
      "collection": "medieval"
     },
     {
+     "document_id": "d128f03e-1df3-5cd1-8268-d91cc5458043",
+     "title": "Amantissimae Voluntatis",
+     "collection": "papal-documents"
+    },
+    {
+     "document_id": "44ddaee4-49b0-50fd-9ad6-214cec11ad9a",
+     "title": "Apostolicae Curae",
+     "collection": "papal-documents"
+    },
+    {
+     "document_id": "b9e6baaa-2163-55c1-af1a-938b1ab0d175",
+     "title": "Au Milieu des Consolations",
+     "collection": "papal-documents"
+    },
+    {
+     "document_id": "f7dd3ae6-6a13-5353-a0b4-894d26334ff3",
+     "title": "En Tout Temps",
+     "collection": "papal-documents"
+    },
+    {
      "document_id": "616dfaea-6099-593e-951f-2b017a7ec938",
      "title": "Exsurge Domine",
      "collection": "papal-documents",
@@ -4508,13 +4588,33 @@
      "collection": "papal-documents"
     },
     {
+     "document_id": "1a8ed7d0-3233-57b7-b11e-3aca3a6b470d",
+     "title": "Praeclara Gratulationis Publicae",
+     "collection": "papal-documents"
+    },
+    {
      "document_id": "2f92bbcb-619d-5d04-b9e0-e8be423b2feb",
      "title": "Sublimis Deus",
      "collection": "papal-documents"
     },
     {
+     "document_id": "3ef3687d-655a-5e6a-9e58-4919dbaff157",
+     "title": "Testem Benevolentiae",
+     "collection": "papal-documents"
+    },
+    {
      "document_id": "aaf92092-6fe2-5381-b027-640ee8ad8420",
      "title": "Unam Sanctam",
+     "collection": "papal-documents"
+    },
+    {
+     "document_id": "4a040bcf-ecd2-5547-8373-32966b8b763c",
+     "title": "Vigesimo Quinto Anno",
+     "collection": "papal-documents"
+    },
+    {
+     "document_id": "f6044ab3-e9a0-501c-b987-1831716e5da1",
+     "title": "Vigilantiae Studiique",
      "collection": "papal-documents"
     },
     {

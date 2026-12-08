@@ -19,6 +19,13 @@ Adds the works.json entries that freeze the IDs of the documents
   `sources/papal-law/` (`ingest/papal_law.py`; item `papal-coverage-3`). The eight that are
   history point at the law that replaced each, where the corpus holds it
   (`superseded_by`, `superseded_note`; rule F, D5), once their facts are written.
+- phase 4's first PR: eight letters of Leo XIII that vatican.va has in no English, from
+  *The Great Encyclical Letters of Pope Leo XIII* (Benziger, 1903), read through the OCR
+  clean-up (`ocr/works/benziger-1903-*.json`) and built by `ingest/papal_printings.py` as
+  printed-only documents (item `papal-coverage-4`). Their rights rows are on the printing
+  (`pd-us-pre-1931`), as Haerent Animo's and Sublimis Deus' are.
+- phase 4's second PR: Officiorum ac Munerum (1897), the law of the Index, from the same
+  book, in Church law as history (`papal_law.printed`, `HISTORY`; item `papal-coverage-4b`).
 
 Adds each one's rights-inventory row, built. The papal texts are on the basis "LEV texts
 from vatican.va", as every vatican.va papal text is, so each is excerpt-only until it
@@ -36,6 +43,9 @@ every such row. Idempotent. The order, as for any adapter change:
     python3 scripts/document_facts_registry.py
     # phase 3: after the facts, run this script again for the supersessions
     python3 scripts/reconcile_registry.py --item papal-coverage-3 --collection church-law
+    # phase 4
+    python3 scripts/reconcile_registry.py --item papal-coverage-4 --collection papal-documents
+    python3 scripts/reconcile_registry.py --item papal-coverage-4b --collection church-law
 """
 from __future__ import annotations
 
@@ -145,6 +155,24 @@ PHASE_2B_PAPAL_DOCUMENTS = (
     "a-fidelity-that-generates-the-future",
     "apostolic-letter-on-the-importance-of-archaeology",
 )
+# Phase 4's first PR: printed in Benziger's 1903 Great Encyclical Letters, which vatican.va
+# has in no English (the plan's section 5, "Phase 4").
+PHASE_4_PRINTINGS = (
+    "praeclara-gratulationis-publicae", "amantissimae-voluntatis", "apostolicae-curae",
+    "testem-benevolentiae", "au-milieu-des-consolations", "en-tout-temps",
+    "vigesimo-quinto-anno", "vigilantiae-studiique",
+)
+BENZIGER_1903 = {
+    "folder": "greatencyclicall00cathuoft/",
+    "edition": ("The Great Encyclical Letters of Pope Leo XIII, translations from approved "
+                "sources, with a preface by John J. Wynne, S.J. (New York: Benziger Brothers, "
+                "1903; copyright 1903): {pages}. Internet Archive scan "
+                "greatencyclicall00cathuoft (University of Toronto), read through the OCR "
+                "clean-up. vatican.va has the {kind} in no English"),
+    "first_published": 1903,
+    "credit_line": "Translation from The Great Encyclical Letters of Pope Leo XIII (Benziger, 1903)",
+}
+
 # The rows each new row copies its rights facts from: a vatican.va papal text, and a
 # Vatican II page (`collection`, `source_path`).
 PAPAL_TEMPLATE = ("papal-documents", "papal-documents/ubicumque-et-semper.html")
@@ -159,11 +187,13 @@ _SOURCES = ("encyclicals", "papal-documents", "apostolic-exhortations", "council
 
 def wanted() -> list[tuple[str, str]]:
     return ([("encyclicals", s) for s in ENCYCLICALS + PHASE_2_ENCYCLICALS + PHASE_2B_ENCYCLICALS]
-            + [("papal-documents", s) for s in PAPAL_DOCUMENTS + PHASE_2B_PAPAL_DOCUMENTS]
+            + [("papal-documents", s)
+               for s in PAPAL_DOCUMENTS + PHASE_2B_PAPAL_DOCUMENTS + PHASE_4_PRINTINGS]
             + [("apostolic-exhortations", s)
                for s in PHASE_2_EXHORTATIONS + PHASE_2B_EXHORTATIONS]
             + [("councils", s) for s in COUNCILS]
-            + [(papal_law.COLLECTION, e["slug"]) for e in papal_law.manifest()])
+            + [(papal_law.COLLECTION, e["slug"])
+               for e in papal_law.manifest() + papal_law.printed()])
 
 
 def documents() -> list:
@@ -208,7 +238,7 @@ def supersede(reg: registry.WorkRegistry) -> bool:
 
 def _manifest(source: str) -> dict[str, dict]:
     if source == papal_law.COLLECTION:
-        return {e["slug"]: e for e in papal_law.manifest()}
+        return {e["slug"]: e for e in papal_law.manifest() + papal_law.printed()}
     with open(os.path.join(DATAPIPELINE, "sources", source, "manifest.json"),
               encoding="utf-8") as f:
         entries = json.load(f)
@@ -229,6 +259,11 @@ def add_rows(rows: list[dict], docs: list) -> bool:
         if d.id in have:
             continue
         source, slug = d.metadata["source_key"].split("/", 1)
+        if slug in PHASE_4_PRINTINGS or (source == papal_law.COLLECTION
+                                         and slug in {e["slug"] for e in papal_law.printed()}):
+            rows.append(_printing_row(d, source, slug))
+            changed = True
+            continue
         entry = manifests[source][slug]
         law = source == papal_law.COLLECTION
         path = f"{papal_law.SOURCE_DIR if law else source}/{entry['file']}"
@@ -249,6 +284,28 @@ def add_rows(rows: list[dict], docs: list) -> bool:
         changed = True
     rows.sort(key=lambda r: (*rights_inventory.key(r)[:3], r["author"] or ""))
     return changed
+
+
+def _printing_row(d, source: str, slug: str) -> dict:
+    """A phase 4 document's row: the printing it is read from, public domain in the US as
+    printed before 1931. Its documents share the scan's folder, as two Appletons' letters do."""
+    from ingest import papal_printings
+    from ocr.fixes import read_text
+
+    # A law's printing is listed under its source folder (`papal-law/<slug>`).
+    p = papal_printings.printing(
+        papal_law.SOURCE_DIR if source == papal_law.COLLECTION else source, slug)
+    pages = read_text(p.work)["title"].rsplit(", ", 1)[1]
+    row = {"work": d.title, "author": d.author, "collection": source,
+           "source_path": f"papal-documents/{BENZIGER_1903['folder']}", "document_id": d.id,
+           "edition": BENZIGER_1903["edition"].format(
+               pages=pages, kind="law" if source == papal_law.COLLECTION else "letter"), "translator": None,
+           "first_published": BENZIGER_1903["first_published"], "source_url": p.url,
+           "status": "pd-us-pre-1931", "rights_holder": None, "renewal_search": None,
+           "credit_line": BENZIGER_1903["credit_line"], "checked_by": None,
+           "checked_on": None, "planned_for": None}
+    return {k: row[k] for k in (*rights_inventory.REQUIRED_FIELDS,
+                                 *rights_inventory.OPTIONAL_FIELDS) if k in row}
 
 
 def main(argv: list[str] | None = None) -> int:

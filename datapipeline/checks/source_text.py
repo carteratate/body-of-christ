@@ -272,6 +272,8 @@ VOLUME_SCOPE = {f"../{theologians.SOURCE_DIR}/anselm-devotions.xml": theologians
                 "npnf112.xml": ("iv", "v"),
                 "npnf113.xml": ('iii.iii', 'iii.iv', 'iv.iii', 'iv.iv', 'iv.v', 'iv.vi', 'v.iii', 'v.iv', 'v.v', 'v.vi'),
                 "npnf114.xml": ("iv", "v"), "npnf101.xml": ("vii.1",),
+                "npnf104.xml": ("iv.iv", "iv.v", "iv.vi", "iv.vii", "iv.viii", "iv.ix", "iv.x",
+                                "v.iv", "v.v", "v.vi"),
                 "npnf204.xml": ("vii.ii", *npnf204.DIVS), "anf09.xml": ("xii.iv",),
                 "npnf207.xml": ("ii", "iii", "iv"),
                 "npnf208.xml": ("vii", "viii", "ix"),
@@ -847,6 +849,11 @@ def html_units(path: str, source_file: str | None = None,
     blocks = _html_blocks(main)
     # A page that prints no caller "(N)" under 100 prints none: "Milan (313)" is a year.
     parens = any(_SMALL_PAREN_NUMBER.search(_FENCED.sub("", b.text)) for b in blocks)
+    # A law whose page prints no note callers, as the adapter builds it (`papal_law.NO_CALLERS`):
+    # its "(5)" is an item's number, text.
+    from ingest import papal_law
+    no_callers = (source_file or "").startswith(f"../{papal_law.SOURCE_DIR}/") and \
+        source_file.rsplit("/", 1)[1].removesuffix(".html") in papal_law.NO_CALLERS
 
     units: list[SourceUnit] = []
     rendered: list[int | None] = []
@@ -947,7 +954,7 @@ def html_units(path: str, source_file: str | None = None,
                 # as "Norm 1" and drops it from the text.
                 kept = _NORM_NUMBER.sub("", raw.lstrip(), count=1)
             kept = _FENCED.sub("", kept)
-            body_text = _TEXT_CALLER.sub(
+            body_text = kept if no_callers else _TEXT_CALLER.sub(
                 lambda m: m.group(0) if (m.group(0)[:1].isdigit()
                                          and _CITATION_BEFORE.search(kept, max(0, m.start() - 8),
                                                                      m.start()))

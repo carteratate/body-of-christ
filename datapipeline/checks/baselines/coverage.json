@@ -5,7 +5,7 @@
   "canon-law": "feat/400-canon-868-ore 024d6ee",
   "catechism": "worktree-bridge-cse_01MzvQVhQofyfUudPetZQnd3 7ae3d38",
   "church-fathers": "worktree-bridge-cse_01MzvQViEs9wBfe6rarDy8XB 7e34df7",
-  "church-law": "feat/papal-law 705fb49a",
+  "church-law": "feat/papal-law-es 39e1c2ca",
   "councils": "feat/vat2-closing-texts 08f3a3f1",
   "encyclicals": "feat/papal-sweep-3 9baa72fc",
   "medieval": "feat/5.6b-catherine-genoa 8d40f3c5",
@@ -793,6 +793,11 @@
    "body_chars": 1885220,
    "covered_chars": 1882576,
    "pct": 99.86
+  },
+  "church-fathers/npnf104.xml": {
+   "body_chars": 2473491,
+   "covered_chars": 2456068,
+   "pct": 99.3
   },
   "church-fathers/npnf114.xml": {
    "body_chars": 2300045,
@@ -3228,6 +3233,11 @@
    "body_chars": 7286,
    "covered_chars": 7286,
    "pct": 100.0
+  },
+  "church-law/../papal-law/ecclesiae-sanctae.html": {
+   "body_chars": 74489,
+   "covered_chars": 74213,
+   "pct": 99.63
   },
   "church-law/../papal-law/episcopalis-communio.html": {
    "body_chars": 35425,
@@ -6353,6 +6363,13 @@
    "body_chars": 15941,
    "covered_chars": 15941,
    "pct": 100.0
+  },
+  "dcc128d0-5282-5dcd-ae00-6c94b951b2c6": {
+   "collection": "church-law",
+   "source_file": "../papal-law/ecclesiae-sanctae.html",
+   "body_chars": 74489,
+   "covered_chars": 74213,
+   "pct": 99.63
   },
   "dd54c7cc-1a9a-5388-90d3-e8c4b8a95e06": {
    "collection": "church-fathers",

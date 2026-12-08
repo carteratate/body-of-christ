@@ -538,6 +538,47 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
         f"This printing quotes most of paragraph 1 and the first part of paragraph 2; the "
         f"address, the rest of paragraph 2 and paragraphs 3–10 are {NOT_AVAILABLE}.",
         "incomplete"),),
+    # Phase 4's Benziger printings (The Great Encyclical Letters of Pope Leo XIII, 1903):
+    # the book prints each text without its address or opening and its dating line.
+    "This English printing (Benziger, 1903) gives the letter without its address to "
+    "Cardinal Richard and its dating line; they are not available on TheoCorpus at "
+    "present.": (overview(
+        "This printing gives the letter without its address to Cardinal Richard and its "
+        f"dating line; they are {NOT_AVAILABLE}.", "incomplete"),),
+    "This English printing (Benziger, 1903) gives the letter without its address to the "
+    "English who seek the kingdom of Christ in the unity of the faith and its dating "
+    "line; they are not available on TheoCorpus at present.": (overview(
+        "This printing gives the letter without its address to the English who seek the "
+        f"kingdom of Christ in the unity of the faith and its dating line; they are {NOT_AVAILABLE}.", "incomplete"),),
+    "This English printing (Benziger, 1903) gives the letter without its address to the "
+    "patriarchs, primates, archbishops and bishops and its dating line; they are not "
+    "available on TheoCorpus at present.": (overview(
+        "This printing gives the letter without its address to the patriarchs, primates, "
+        f"archbishops and bishops and its dating line; they are {NOT_AVAILABLE}.", "incomplete"),),
+    "This English printing (Benziger, 1903) gives the letter without its address to the "
+    "rulers and peoples of the world and its dating line; they are not available on "
+    "TheoCorpus at present.": (overview(
+        "This printing gives the letter without its address to the rulers and peoples of "
+        f"the world and its dating line; they are {NOT_AVAILABLE}.", "incomplete"),),
+    "This English printing (Benziger, 1903) gives the letter without its address to the "
+    "superiors of the religious orders and its dating line; they are not available on "
+    "TheoCorpus at present.": (overview(
+        "This printing gives the letter without its address to the superiors of the "
+        f"religious orders and its dating line; they are {NOT_AVAILABLE}.", "incomplete"),),
+    "This English printing (Benziger, 1903) gives the letter without its dating line; it "
+    "is not available on TheoCorpus at present.": (overview(
+        f"This printing gives the letter without its dating line; it is {NOT_AVAILABLE}.", "incomplete"),),
+    "This English printing (Benziger, 1903) gives the letter without its opening (\"Leo, "
+    "Bishop, Servant of the Servants of God, for perpetual remembrance\") and its dating "
+    "line; they are not available on TheoCorpus at present.": (overview(
+        "This printing gives the letter without its opening (\"Leo, Bishop, Servant of the"
+        f" Servants of God, for perpetual remembrance\") and its dating line; they are {NOT_AVAILABLE}.", "incomplete"),),
+    "This English printing (Benziger, 1903) gives the constitution without its opening "
+    "(\"Leo, Bishop, Servant of the Servants of God, for perpetual remembrance\") and its "
+    "dating line; they are not available on TheoCorpus at present.": (overview(
+        "This printing gives the constitution without its opening (\"Leo, Bishop, Servant "
+        "of the Servants of God, for perpetual remembrance\") and its dating line; they "
+        f"are {NOT_AVAILABLE}.", "incomplete"),),
 }
 
 # Notes a document gets that no stored fact holds, by works.json `work_id`: what a

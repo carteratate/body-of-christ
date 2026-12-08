@@ -145,7 +145,7 @@ unsearchable, linked to what replaced it, as 5.4 did for UDG's 1996 text.
 | Pius XII | 1948 | *Primo Feliciter* (secular institutes) | |
 | Paul VI | 1964 | *Sacram Liturgiam* | liturgical |
 | Paul VI | 1965 | *Apostolica Sollicitudo* (Synod of Bishops) | history: replaced by *Episcopalis Communio* (2018) |
-| Paul VI | 1966 | *Ecclesiae Sanctae* (norms for the council's decrees) | |
+| Paul VI | 1966 | *Ecclesiae Sanctae* (norms for the council's decrees) | history: its norms held by way of experiment until the 1983 Code |
 | Paul VI | 1967 | *Sacrum Diaconatus Ordinem* | |
 | Paul VI | 1969 | *Missale Romanum* | liturgical |
 | Paul VI | 1969 | *Mysterii Paschalis* (calendar) | liturgical |
@@ -710,9 +710,8 @@ row a papal document's:
 - The pages are vendored in `sources/papal-law/` (`LEGISLATION` in `scripts/vendor_sources.py`), a
   directory that is no collection's, as `sources/theologians/` is; the documents are Church law's,
   built after *Universi Dominici Gregis* (`publication.SOURCE_BUILDS["church-law"]`). Section 1's
-  table names 45 texts: all but *Ecclesiae Sanctae* (1966) are here. Its four sets of norms, one per
-  council decree, each number their parts and paragraphs from 1 again inside parts of their own, so
-  the reader needs its structure set out by hand; it follows in its own PR.
+  table names 45 texts: all but *Ecclesiae Sanctae* (1966) are here. Its three sets of norms, for four of the council's
+  decrees, each number from 1 again, so it follows in its own PR (built below).
 - Each page is read by the papal parser with `articles` (`papal_common.tokens`): the introduction
   as any papal document's, then one passage per article, cited as the law cites it ("Art. 12",
   "Can. 1671", "Art. V" where the articles are Roman numerals: "V", "V. …", "V . …" or "Art. V -",
@@ -762,6 +761,35 @@ row a papal document's:
   "Foreign text in the popes' laws"): five quotations and titles, and *Authenticum Charismatis*'
   canon 579, printed only in Latin, the law the letter enacts.
 
+**Built: *Ecclesiae Sanctae*, its own PR (6 December 2026; build only, not published)** on
+`feat/papal-law-es`, stacked on phase 4's second PR. Paul VI's motu proprio of 1966 implementing
+four of the council's decrees: 1 document and 115 passages in Church law, registered as item
+`papal-coverage-3b` with a rights row on the LEV vatican.va basis, as the other laws have.
+
+- **History (rule F):** the letter gives its norms "by way of experiment, that is until the new
+  Code of Canon Law is promulgated", so since 1983 they are history. Every passage is unsearchable,
+  with a note and no successor, as *Ecclesia Dei*'s is (`papal_law.HISTORY`).
+
+- **Its structure:** the letter, then three sets of norms. Set I covers *Christus Dominus* and
+  *Presbyterorum Ordinis* (1–43), set II *Perfectae Caritatis* (1–44, in two Parts), and set III
+  *Ad Gentes* (1–24). Each set numbers from 1, so the norms are cited "I, §1" to "III, §24".
+  This is the reading by division that *the Year of Consecrated Life*'s letter already uses
+  (`papal_common._PARTED`), not the articles mode. It needed three generalisations:
+  - **No greeting:** the letter has none, so after its masthead its paragraphs, dating line and
+    signature are one preface. Before, the dating line was lost.
+  - **What counts as a set:** a heading "II. …" in capitals opens a set only where its norms
+    number from 1 again. Set II's subsections, such as "III. Mortification (NOS. 5 AND 12 OF THE
+    DECREE …)", stay its chapters.
+  - **Prefaces:** a set's introduction of several paragraphs is one preface.
+- **Its headings:** a heading in bold capitals followed by the bracketed decree it implements,
+  not in bold ("THE POWER OF DIOCESAN BISHOPS (No. 8 of The Decree Christus Dominus)"), is a
+  heading and a chapter, its citation's case notwithstanding (`_bold_head_cited`,
+  `_shouting_head`). The note-caller rule R12 reads "NO. 16" in capitals as a reference.
+- **No other document changes:** every papal, Church law, councils and Roman Curia passage's
+  label and text is unchanged by these rules.
+- **Coverage:** 99.63%. The four decree titles in its masthead are not text.
+- **Source links:** 4 of its 115 passages share a fragment with another and keep the plain URL.
+
 ### Phase 4: printed English for texts vatican.va lacks
 
 From section 3's table, the twelve whose English was printed before 1931 first: *Apostolicae
@@ -771,6 +799,82 @@ apostolic letters the 1903 *Great Encyclical Letters* prints that vatican.va lac
 count). For the five Denzinger documents among them, the whole printed text replaces Deferrari's
 extracts under the row "Fuller texts over Deferrari's extracts (5.0)". The printings after 1930 wait
 for the non-renewal searches or permission (settled, section 6).
+
+**Built: the first PR, Benziger's Leo XIII (6 December 2026; build only, not published)** on
+`feat/papal-printings-1`. *The Great Encyclical Letters of Pope Leo XIII* (New York: Benziger,
+1903; Internet Archive `greatencyclicall00cathuoft`) prints 30 texts. 20 have English on
+vatican.va. Of the 10 that have none, the 8 letters come in here: 8 documents and 199 passages in
+Papal documents, registered as item `papal-coverage-4`. Neither *Apostolicae Curae* nor *Testem
+Benevolentiae* had a Deferrari extract to replace.
+
+| Document | Year | Kind (vatican.va) | The book's title, pages | Passages |
+|---|---|---|---|---|
+| *Praeclara Gratulationis Publicae* | 1894 | apostolic letter | The Reunion of Christendom, pp. 303–319 | 43 |
+| *Amantissimae Voluntatis* | 1895 | apostolic letter | To the English People, pp. 336–349 | 20 |
+| *Apostolicae Curae* | 1896 | apostolic letter, issued as a bull | Anglican Orders, pp. 392–406 | 21 |
+| *Testem Benevolentiae* | 1899 | letter | True and False Americanism in Religion, pp. 441–453 | 16 |
+| *Au Milieu des Consolations* | 1900 | letter | The Religious Congregations in France, I, pp. 495–504 | 25 |
+| *En Tout Temps* | 1901 | letter | The same, II, pp. 504–512 | 16 |
+| *Vigesimo Quinto Anno* | 1902 | apostolic letter | Review of His Pontificate, pp. 554–580 | 45 |
+| *Vigilantiae Studiique* | 1902 | apostolic letter, issued as a brief | The Holy Scriptures; The Biblical Commission, pp. 537–543 | 13 |
+
+- **How they are built:** each letter is one OCR work, `ocr/works/benziger-1903-<letter>.json`. Each
+  went through four steps:
+  - the clean-up;
+  - Sonnet correction ($0.97 for all eight);
+  - an Opus proofread of every passage against the page images (177 fixes, `*.fixes.json`);
+  - Carter's sampled check: 45 passages (6, 5, 5, 5, 5, 5, 9 and 5), all matching, approved in chat
+    on 6 Dec 2026. Every work's gate passes.
+
+  The frozen text is built as a printed-only document from `ingest/papal_printings.json`, as *Inter
+  Cunctas* is. The printing numbers no paragraphs, so the units are its paragraphs in order
+  (`numbered: false`). *Amantissimae Voluntatis*' closing prayer and its two heading lines make one
+  unit.
+- **Left out:** the book's own titles, the dates it prints under them, and its footnotes. Also the two subheads it sets in
+  *Au Milieu des Consolations*, "Origin and Object" and "Services to Civil Society": the French
+  original on vatican.va has neither (rule G). The book also omits each letter's address and dating
+  line. Each document's notes name what its printing omits, as an extract's do.
+- **The printing's misprints stay** as printed: "fevor" (*Apostolicae Curae*, p. 405), "rather too
+  be wished for" (*Praeclara*, p. 319), "devasted" (*Amantissimae*, p. 338), "unforseen" (*En Tout
+  Temps*, p. 509).
+- **Rights:** each row is `pd-us-pre-1931` and names the printing (copyright 1903). The credit line
+  is "Translation from The Great Encyclical Letters of Pope Leo XIII (Benziger, 1903)".
+- **Not in this PR:** the book's two other texts without vatican.va English (Carter, 6 Dec 2026).
+  - *Officiorum ac Munerum* (1897), the law of the Index, which the 1917 Code replaced, goes into
+    Church law as history (rule F) in a later PR, from this book's printing (pp. 407–421). Church
+    law cannot build from a scan yet, so that PR adds the path.
+  - *Quae Mari Sinico* (1902) stays out: it reorders the Church in the Philippines, mostly by
+    erecting dioceses, so it is an administrative act ("out: administrative", section 6).
+
+**Built: the second PR, *Officiorum ac Munerum* in Church law (6 December 2026; build only, not
+published)** on `feat/papal-law-printing`, stacked on the first. Leo XIII's constitution on the
+prohibition and censorship of books (1897), from the same book, pp. 407–421: 1 document and 53
+passages in Church law, registered as item `papal-coverage-4b`.
+
+- **History (rule F):** the 1917 Code of Canon Law replaced its General Decrees. Every passage is
+  unsearchable, with a note but no successor, since the corpus holds no 1917 Code
+  (`papal_law.HISTORY`).
+- **The text:** one OCR work, `ocr/works/benziger-1903-officiorum-ac-munerum.json`. Correction
+  cost $0.12, and an Opus proofread made 39 fixes, 19 of them joining headings the clean-up had
+  split. Carter's sampled check: 5 passages, all matching (7 December 2026); the gate passes.
+- **How Church law builds from a scan:** `papal_law.printed` lists the laws read from a printing,
+  each with its units in `ingest/papal_printings.json` under `papal-law/<slug>`. Since no
+  manifest lists them, its title, author, year and genre are there too. `papal_law.build_document`
+  builds one through `papal_printings.build_printed` into Church law. Two unit kinds were added
+  for it:
+  - `closing`: the constitution's clauses after decree 49, cited "Conclusion", as phase 3's laws'
+    are;
+  - `"+"` continuing a preface or a closing, so the ten paragraphs of the introduction are one
+    unit.
+- **As built:**
+  - the introduction (3 passages);
+  - the General Decrees 1 to 49, cited §1 to §49, each under its chapter: Article I's ten and
+    Article II's five. Each chapter is labelled as printed, its division word in title case
+    ("Chapter III. Of Vernacular Versions of Holy Scripture."; `_SHOUTED_DIVISION`, which changes
+    no other document's label);
+  - the closing, which Benziger prints after the decrees.
+- **Notes:** like the letters', its notes name the opening and dating line the printing omits.
+- **Rights:** `pd-us-pre-1931` on the printing, its row filed under Church law.
 
 ### Held for the permission round
 
