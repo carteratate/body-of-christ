@@ -499,5 +499,6 @@
   "minimum": 5,
   "maximum": 20,
   "unit": "work"
- }
+ },
+ "reader_view": "ingest.granada_scans:reader_view"
 }

@@ -153,7 +153,8 @@ def _section_heading(number: int, title: str) -> str:
     return f"Section {_numeral(number)}: {_title(title) if title.isupper() else title}"
 
 
-def sections(data: dict, trace: list[tuple[_Para, str, str]] | None = None) -> list[_Section]:
+def sections(data: dict, trace: list[tuple[_Para, str, str]] | None = None,
+             chapters: int = CHAPTERS) -> list[_Section]:
     """The chapters, in order. `trace`, where given, gets each paragraph as the build sets
     it: (the paragraph read, its text, its role: text, heading or dropped)."""
     paras = read_paragraphs(data)
@@ -199,8 +200,8 @@ def sections(data: dict, trace: list[tuple[_Para, str, str]] | None = None) -> l
             out[-1].add(para, text)
             trace.append((para, text, "text"))
         k += 1
-    if chapter != CHAPTERS:
-        raise ValueError(f"{TITLE}: {chapter} chapters, the book has {CHAPTERS}")
+    if chapter != chapters:
+        raise ValueError(f"{TITLE}: {chapter} chapters, the book has {chapters}")
     if empty := [s.key for s in out if all(q in s.heads for q in s.paragraphs)]:
         raise ValueError(f"{TITLE}: chapters with no text: {empty}")
     return out

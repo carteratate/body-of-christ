@@ -10871,6 +10871,28 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/sinnersguide00luis/sinnersguide00luis_djvu.xml",
+  "sha256": "239b74b9e2e6a4e062824c30ec0ed456619aa6b756d7965a215d5af277629834",
+  "bytes": 10628334,
+  "url": "https://archive.org/download/sinnersguide00luis/sinnersguide00luis_djvu.xml",
+  "acquired": "2026-12-08",
+  "hashed_on": "2026-12-08",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/sinnersguide00luis/sinnersguide00luis_page_numbers.json",
+  "sha256": "8b3c0aa64d0c18d3b6062c4580ce0e35435aec456fc28726327beb3af8214cf2",
+  "bytes": 83420,
+  "url": "https://archive.org/download/sinnersguide00luis/sinnersguide00luis_page_numbers.json",
+  "acquired": "2026-12-08",
+  "hashed_on": "2026-12-08",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/suso-susolife.xml",
   "sha256": "dba92c1bfba569c87af2fae2dce78d77ddb0bf2e87def3feb70716e12e0f7bb7",
   "bytes": 475872,

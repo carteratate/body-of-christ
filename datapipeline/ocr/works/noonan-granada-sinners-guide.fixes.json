@@ -18643,5 +18643,1787 @@
   "find": "be-\n\ncause",
   "replace": "because",
   "why": "p. 448: false paragraph break inside the word 'because' broken at a line end; joined."
+ },
+ {
+  "passage": "0328",
+  "continues": true,
+  "why": "opens with 'plorable', the end of 'de-plorable' broken at the line end; runs on from 0327 (missed in part 10's fixes)."
+ },
+ {
+  "passage": "0375",
+  "find": "called, f Remember",
+  "replace": "called. Remember",
+  "why": "p. 448: footnote call mark '†' (read 'f') removed; the print has a full stop before it."
+ },
+ {
+  "passage": "0375",
+  "find": "courage. Let us observe",
+  "replace": "courage.\n\nLet us observe",
+  "why": "p. 449: 'Let us observe' opens a new indented paragraph at the top of p. 449; split."
+ },
+ {
+  "passage": "0375",
+  "find": "theolo-\n\ngians",
+  "replace": "theologians",
+  "why": "p. 449: false paragraph break inside the word 'theologians' broken at a line end; joined."
+ },
+ {
+  "passage": "0375",
+  "find": "afflic-\n\ntions",
+  "replace": "afflictions",
+  "why": "p. 449: false paragraph break inside the word 'afflictions' broken at a line end; joined."
+ },
+ {
+  "passage": "0375",
+  "find": "suf-\n\nfer",
+  "replace": "suffer",
+  "why": "p. 449: false paragraph break inside the word 'suffer' broken at a line end; joined."
+ },
+ {
+  "passage": "0375",
+  "find": "the third.* St. Paul",
+  "replace": "the third. St. Paul",
+  "why": "p. 449: footnote call mark '*' removed."
+ },
+ {
+  "passage": "0375",
+  "find": "tribulations. f In this",
+  "replace": "tribulations. In this",
+  "why": "p. 449: footnote call mark '†' (read 'f') removed."
+ },
+ {
+  "passage": "0375",
+  "find": "tribula-\n\ntion. I This",
+  "replace": "tribulation. I This",
+  "why": "p. 449: false paragraph break inside the word 'tribulation' broken at a line end; joined."
+ },
+ {
+  "passage": "0375",
+  "find": "tribulation. I This",
+  "replace": "tribulation. This",
+  "why": "p. 449: footnote call mark '‡' (read 'I') removed."
+ },
+ {
+  "passage": "0375",
+  "find": "ser-\n\nvant",
+  "replace": "servant",
+  "why": "p. 449: false paragraph break inside the word 'servant' broken at a line end; joined."
+ },
+ {
+  "passage": "0375",
+  "find": "in-\n\nterpreted",
+  "replace": "interpreted",
+  "why": "p. 449: false paragraph break inside the word 'interpreted' broken at a line end; joined."
+ },
+ {
+  "passage": "0375",
+  "find": "espe-\n\ncially",
+  "replace": "especially",
+  "why": "p. 449: false paragraph break inside the word 'especially' broken at a line end; joined."
+ },
+ {
+  "passage": "0376",
+  "find": "WE shall here briefly consider the impor-\n\ntance of fidelity to the duties of our\n\nstate, which vary according to our posi-\n\ntion.",
+  "replace": "We shall here briefly consider the importance of fidelity to the duties of our state, which vary according to our position.",
+  "why": "p. 450: drop-cap 'W' + capital 'E' written in normal case; false breaks beside the drop cap joined (importance, position broken at line ends)."
+ },
+ {
+  "passage": "0376",
+  "find": "all things.* This",
+  "replace": "all things. This",
+  "why": "p. 450: footnote call mark '*' removed."
+ },
+ {
+  "passage": "0376",
+  "find": "Conse-\n\nquently",
+  "replace": "Consequently",
+  "why": "p. 450: false paragraph break inside the word 'Consequently' broken at a line end; joined."
+ },
+ {
+  "passage": "0376",
+  "find": "be-\n\nhold",
+  "replace": "behold",
+  "why": "p. 450: false paragraph break inside the word 'behold' broken at a line end; joined."
+ },
+ {
+  "passage": "0376",
+  "find": "supe-\n\nriors",
+  "replace": "superiors",
+  "why": "p. 450: false paragraph break inside the word 'superiors' broken at a line end; joined."
+ },
+ {
+  "passage": "0376",
+  "find": "as to Christ.” f\n\n* 2 Tim. iv. 5.\n\n+ Ephes. vi. 5.\n\n",
+  "replace": "as to Christ.”\n\n",
+  "why": "p. 450: footnote call mark '†' (read 'f') removed; the page-foot notes ('* 2 Tim. iv. 5.', '† Ephes. vi. 5.') leaked into the text, removed."
+ },
+ {
+  "passage": "0376",
+  "find": "com-\n\nmanded",
+  "replace": "commanded",
+  "why": "p. 451: false paragraph break inside the word 'commanded' broken at a line end; joined."
+ },
+ {
+  "passage": "0376",
+  "find": "Christ.” * Many",
+  "replace": "Christ.” Many",
+  "why": "p. 451: footnote call mark '*' removed."
+ },
+ {
+  "passage": "0377",
+  "find": "Me.”f Kef rain from",
+  "replace": "Me.” Refrain from",
+  "why": "p. 451: footnote call mark '†' (read 'f') removed; 'Refrain' misread as 'Kef rain'."
+ },
+ {
+  "passage": "0377",
+  "find": "the Lord.” J Be-\n\nware",
+  "replace": "the Lord.” Beware",
+  "why": "p. 451: footnote call mark '‡' (read 'J') removed; 'Beware' broken at a line end, false break joined."
+ },
+ {
+  "passage": "0377",
+  "find": "over them.”§ Serve",
+  "replace": "over them.” Serve",
+  "why": "p. 451: footnote call mark '§' removed."
+ },
+ {
+  "passage": "0377",
+  "find": "terrible words. of the",
+  "replace": "terrible words of the",
+  "why": "p. 451: speck read as a full stop."
+ },
+ {
+  "passage": "0377",
+  "find": "to God,” || and",
+  "replace": "to God,” and",
+  "why": "p. 451: footnote call mark '‖' removed."
+ },
+ {
+  "passage": "0377",
+  "find": "them-\n\nselves",
+  "replace": "themselves",
+  "why": "p. 451: false paragraph break inside the word 'themselves' broken at a line end; joined."
+ },
+ {
+  "passage": "0377",
+  "find": "dis-\n\ncharging",
+  "replace": "discharging",
+  "why": "p. 451: false paragraph break inside the word 'discharging' broken at a line end; joined."
+ },
+ {
+  "passage": "0377",
+  "find": "their li usband",
+  "replace": "their husband",
+  "why": "p. 451: 'husband' misread."
+ },
+ {
+  "passage": "0377",
+  "find": "domestic atfairs.",
+  "replace": "domestic affairs.",
+  "why": "p. 452: 'affairs' misread."
+ },
+ {
+  "passage": "0377",
+  "find": "terri-\n\nble",
+  "replace": "terrible",
+  "why": "p. 452: false paragraph break inside the word 'terrible' broken at a line end; joined."
+ },
+ {
+  "passage": "0377",
+  "find": "high-priest Ileli",
+  "replace": "high-priest Heli",
+  "why": "p. 452: 'Heli' misread as 'Ileli'."
+ },
+ {
+  "passage": "0377",
+  "find": "chil-\n\ndren. Sudden",
+  "replace": "children. Sudden",
+  "why": "p. 452: false paragraph break inside the word 'children' broken at a line end; joined."
+ },
+ {
+  "passage": "0377",
+  "find": "for ever.* As",
+  "replace": "for ever. As",
+  "why": "p. 452: footnote call mark '*' removed."
+ },
+ {
+  "passage": "0377",
+  "find": "chil-\n\ndren are",
+  "replace": "children are",
+  "why": "p. 452: false paragraph break inside the word 'children' broken at a line end; joined."
+ },
+ {
+  "passage": "0377",
+  "find": "par-\n\nents",
+  "replace": "parents",
+  "why": "p. 452: false paragraph break inside the word 'parents' broken at a line end; joined."
+ },
+ {
+  "passage": "0378",
+  "continues": true,
+  "why": "p. 452: starts mid-word, the rest of 'There-fore' (a line-end break, not a real hyphen); runs on from 0377's last paragraph (no indent)."
+ },
+ {
+  "passage": "0378",
+  "find": "virtuous masters Teach",
+  "replace": "virtuous masters. Teach",
+  "why": "p. 452: the full stop after 'masters' dropped out of the forme (a gap is printed where it stood); restored as a misprint."
+ },
+ {
+  "passage": "0378",
+  "find": "fear of God. f Do",
+  "replace": "fear of God. Do",
+  "why": "p. 452: footnote call mark '†' (read 'f') removed."
+ },
+ {
+  "passage": "0378",
+  "find": "cor-\n\nporal",
+  "replace": "corporal",
+  "why": "p. 452: false paragraph break inside the word 'corporal' broken at a line end; joined."
+ },
+ {
+  "passage": "0378",
+  "find": "to govern\n\nThe Sinner’s Guide.\n\nshould bear",
+  "replace": "to govern should bear",
+  "why": "pp. 452–453: running head 'The Sinner's Guide.' removed and the sentence joined across the page break."
+ },
+ {
+  "passage": "0378",
+  "find": "an infidel.5’ * The",
+  "replace": "an infidel.” The",
+  "why": "p. 453: closing quotation mark misread as '5’'; footnote call mark '*' removed."
+ },
+ {
+  "passage": "0378",
+  "find": "be-\n\ncause",
+  "replace": "because",
+  "why": "p. 453: false paragraph break inside the word 'because' broken at a line end; joined."
+ },
+ {
+  "passage": "0378",
+  "find": "en-\n\ndeavor",
+  "replace": "endeavor",
+  "why": "p. 453: false paragraph break inside the word 'endeavor' broken at a line end; joined."
+ },
+ {
+  "passage": "0378",
+  "find": "Sun-\n\ndays",
+  "replace": "Sundays",
+  "why": "p. 453: false paragraph break inside the word 'Sundays' broken at a line end; joined."
+ },
+ {
+  "passage": "0378",
+  "find": "THE IMPORTANCE AND RELATIVE VALUE OF\n\nTHE VIRTUES.",
+  "replace": "THE IMPORTANCE AND RELATIVE VALUE OF THE VIRTUES.",
+  "why": "p. 454: chapter title printed over two lines; joined into one paragraph."
+ },
+ {
+  "passage": "0378",
+  "find": "A MERCHANT about",
+  "replace": "A merchant about",
+  "why": "p. 454: chapter's first word (drop-cap 'A' + capitals 'MERCHANT') written in normal case."
+ },
+ {
+  "passage": "0379",
+  "continues": true,
+  "why": "p. 454: runs on from 0378's last paragraph, the chapter's first sentence beside the drop cap (no indent)."
+ },
+ {
+  "passage": "0379",
+  "find": "stones should learn something of their\n\nrelative value, if he would make a wise\n\nselection.",
+  "replace": "stones should learn something of their relative value, if he would make a wise selection.",
+  "why": "p. 454: false breaks beside the drop cap at line ends joined."
+ },
+ {
+  "passage": "0379",
+  "find": "theolo-\n\ngical",
+  "replace": "theological",
+  "why": "p. 454: false paragraph break inside the word 'theological' broken at a line end; joined."
+ },
+ {
+  "passage": "0379",
+  "find": "immedi-\n\nate",
+  "replace": "immediate",
+  "why": "p. 454: false paragraph break inside the word 'immediate' broken at a line end; joined."
+ },
+ {
+  "passage": "0379",
+  "find": "in-\n\nterior and",
+  "replace": "interior and",
+  "why": "p. 454: false paragraph break inside the word 'interior' broken at a line end; joined."
+ },
+ {
+  "passage": "0379",
+  "find": "pious reading, yocal prayer",
+  "replace": "pious reading, vocal prayer",
+  "why": "p. 455: 'vocal' misread as 'yocal'."
+ },
+ {
+  "passage": "0379",
+  "find": "out-\n\nward",
+  "replace": "outward",
+  "why": "p. 455: false paragraph break inside the word 'outward' broken at a line end; joined."
+ },
+ {
+  "passage": "0380",
+  "find": "is with-\n\nin in golden",
+  "replace": "is within in golden",
+  "why": "p. 455: 'within' broken at a line end; false break joined."
+ },
+ {
+  "passage": "0380",
+  "find": "variety.f And",
+  "replace": "variety. And",
+  "why": "p. 455: footnote call mark '†' (read 'f') removed."
+ },
+ {
+  "passage": "0380",
+  "find": "godli-\n\nness",
+  "replace": "godliness",
+  "why": "p. 455: false paragraph break inside the word 'godliness' broken at a line end; joined."
+ },
+ {
+  "passage": "0380",
+  "find": "to come.” J According",
+  "replace": "to come.” According",
+  "why": "p. 455: footnote call mark '‡' (read 'J') removed."
+ },
+ {
+  "passage": "0380",
+  "find": "exer-\n\ncise",
+  "replace": "exercise",
+  "why": "p. 455: false paragraph break inside the word 'exercise' broken at a line end; joined."
+ },
+ {
+  "passage": "0380",
+  "find": "in truth.” * For this",
+  "replace": "in truth.” For this",
+  "why": "p. 455: footnote call mark '*' removed."
+ },
+ {
+  "passage": "0380",
+  "find": "re-\n\nsemblance",
+  "replace": "resemblance",
+  "why": "p. 456: false paragraph break inside the word 'resemblance' broken at a line end; joined."
+ },
+ {
+  "passage": "0380",
+  "find": "with a’ knowledge",
+  "replace": "with a knowledge",
+  "why": "p. 456: speck read as an apostrophe."
+ },
+ {
+  "passage": "0381",
+  "continues": true,
+  "why": "p. 456: starts mid-word, the rest of 'physi-cian' (a line-end break, not a real hyphen); runs on from 0380's last paragraph (no indent)."
+ },
+ {
+  "passage": "0381",
+  "find": "parts, in. which",
+  "replace": "parts, in which",
+  "why": "p. 456: speck read as a full stop."
+ },
+ {
+  "passage": "0381",
+  "find": "of hecatombs.* As",
+  "replace": "of hecatombs. As",
+  "why": "p. 456: footnote call mark '*' removed (its note on 'hecatombs' is a page-foot note)."
+ },
+ {
+  "passage": "0381",
+  "find": "unconscious-\n\nly",
+  "replace": "unconsciously",
+  "why": "p. 456: false paragraph break inside the word 'unconsciously' broken at a line end; joined."
+ },
+ {
+  "passage": "0381",
+  "find": "de-\n\nsired",
+  "replace": "desired",
+  "why": "p. 456: false paragraph break inside the word 'desired' broken at a line end; joined."
+ },
+ {
+  "passage": "0381",
+  "find": "know-\n\nledge",
+  "replace": "knowledge",
+  "why": "p. 456: false paragraph break inside the word 'knowledge' broken at a line end; joined."
+ },
+ {
+  "passage": "0381",
+  "find": "than holocausts.! The",
+  "replace": "than holocausts.” The",
+  "why": "p. 456: footnote call mark '†' (read '!') removed; the print has no closing quotation mark after 'holocausts.' (a slip: the quotation opens at 'I desired'), restored as a misprint."
+ },
+ {
+  "passage": "0381",
+  "find": "lit-\n\ntle",
+  "replace": "little",
+  "why": "p. 457: false paragraph break inside the word 'little' broken at a line end; joined."
+ },
+ {
+  "passage": "0381",
+  "find": "acquir-\n\ning",
+  "replace": "acquiring",
+  "why": "p. 457: false paragraph break inside the word 'acquiring' broken at a line end; joined."
+ },
+ {
+  "passage": "0381",
+  "find": "pre-\n\nserving",
+  "replace": "preserving",
+  "why": "p. 457: false paragraph break inside the word 'preserving' broken at a line end; joined."
+ },
+ {
+  "passage": "0381",
+  "find": "of words/’ says",
+  "replace": "of words,” says",
+  "why": "p. 457: comma and closing quotation mark misread as '/’'."
+ },
+ {
+  "passage": "0381",
+  "find": "want sin.”* Fasting",
+  "replace": "want sin.” Fasting",
+  "why": "p. 457: footnote call mark '*' removed."
+ },
+ {
+  "passage": "0381",
+  "find": "perform-\n\ned",
+  "replace": "performed",
+  "why": "p. 457: false paragraph break inside the word 'performed' broken at a line end; joined."
+ },
+ {
+  "passage": "0381",
+  "find": "merito-\n\nrious",
+  "replace": "meritorious",
+  "why": "p. 457: false paragraph break inside the word 'meritorious' broken at a line end; joined."
+ },
+ {
+  "passage": "0381",
+  "find": "inclina-\n\ntions",
+  "replace": "inclinations",
+  "why": "p. 457: false paragraph break inside the word 'inclinations' broken at a line end; joined."
+ },
+ {
+  "passage": "0382",
+  "continues": true,
+  "why": "p. 457: starts mid-word, the rest of 'indul-gence' (a line-end break, not a real hyphen); runs on from 0381's last paragraph (no indent)."
+ },
+ {
+  "passage": "0382",
+  "find": "vir-\n\ntue of devotion",
+  "replace": "virtue of devotion",
+  "why": "p. 457: false paragraph break inside the word 'virtue' broken at a line end; joined."
+ },
+ {
+  "passage": "0382",
+  "find": "im-\n\nmoderate",
+  "replace": "immoderate",
+  "why": "p. 458: false paragraph break inside the word 'immoderate' broken at a line end; joined."
+ },
+ {
+  "passage": "0382",
+  "find": "indulgence at. table",
+  "replace": "indulgence at table",
+  "why": "p. 458: speck read as a full stop."
+ },
+ {
+  "passage": "0382",
+  "find": "disputes,, curiosity",
+  "replace": "disputes, curiosity",
+  "why": "p. 458: doubled comma (OCR) reduced to one, as printed."
+ },
+ {
+  "passage": "0382",
+  "find": "be-\n\nsides",
+  "replace": "besides",
+  "why": "p. 458: false paragraph break inside the word 'besides' broken at a line end; joined."
+ },
+ {
+  "passage": "0382",
+  "find": "seldom be withdrawal.",
+  "replace": "seldom be withdrawn.",
+  "why": "p. 458: 'withdrawn' misread as 'withdrawal'."
+ },
+ {
+  "passage": "0382",
+  "find": "the practices wre have",
+  "replace": "the practices we have",
+  "why": "p. 458: 'we' misread as 'wre'."
+ },
+ {
+  "passage": "0382",
+  "find": "forms the end \\ the second",
+  "replace": "forms the end; the second",
+  "why": "p. 458: semicolon misread as a backslash."
+ },
+ {
+  "passage": "0382",
+  "find": "By obsetwing the counsels wre have here laid dowrn you",
+  "replace": "By observing the counsels we have here laid down you",
+  "why": "p. 458: 'observing', 'we' and 'down' misread."
+ },
+ {
+  "passage": "0382",
+  "find": "that of the. Pharisees",
+  "replace": "that of the Pharisees",
+  "why": "p. 458: speck read as a full stop."
+ },
+ {
+  "passage": "0382",
+  "find": "car-\n\nnal",
+  "replace": "carnal",
+  "why": "p. 458: false paragraph break inside the word 'carnal' broken at a line end; joined."
+ },
+ {
+  "passage": "0383",
+  "continues": true,
+  "why": "p. 458: starts mid-word, the rest of 'ex-pression' (a line-end break, not a real hyphen); runs on from 0382's last paragraph (no indent)."
+ },
+ {
+  "passage": "0383",
+  "find": "of godliness.”* Under",
+  "replace": "of godliness.” Under",
+  "why": "p. 459: footnote call mark '*' removed."
+ },
+ {
+  "passage": "0383",
+  "find": "preach-\n\ned",
+  "replace": "preached",
+  "why": "p. 459: false paragraph break inside the word 'preached' broken at a line end; joined."
+ },
+ {
+  "passage": "0383",
+  "find": "be-\n\ntween",
+  "replace": "between",
+  "why": "p. 459: false paragraph break inside the word 'between' broken at a line end; joined."
+ },
+ {
+  "passage": "0383",
+  "find": "superi-\n\nority",
+  "replace": "superiority",
+  "why": "p. 459: false paragraph break inside the word 'superiority' broken at a line end; joined."
+ },
+ {
+  "passage": "0383",
+  "find": "en-\n\njoys",
+  "replace": "enjoys",
+  "why": "p. 459: false paragraph break inside the word 'enjoys' broken at a line end; joined."
+ },
+ {
+  "passage": "0383",
+  "find": "CHAPTER XLY.",
+  "replace": "CHAPTER XLV.",
+  "why": "p. 459: chapter numeral misread ('XLY.' for 'XLV.')."
+ },
+ {
+  "passage": "0383",
+  "find": "FOUR IMPORTANT RESULTS OF THE PRECEDING\n\nDOCTRINE.",
+  "replace": "FOUR IMPORTANT RESULTS OF THE PRECEDING DOCTRINE.",
+  "why": "p. 459: chapter title printed over two lines; joined into one paragraph."
+ },
+ {
+  "passage": "0383",
+  "find": "Section I.\n\nThe Necessity of Exterior as well as Interior\n\nVirtues.",
+  "replace": "SECTION I.\n\nThe Necessity of Exterior as well as Interior Virtues.",
+  "why": "p. 459: section number printed in small capitals ('SECTION I.'); the italic section title, printed over two lines, joined into one paragraph."
+ },
+ {
+  "passage": "0383",
+  "find": "FROM the preceding principles we can de-\n\nduce four consequences of great import-\n\nance in the spiritual life. The first is\n\nthat",
+  "replace": "From the preceding principles we can deduce four consequences of great importance in the spiritual life. The first is that",
+  "why": "p. 459: drop-cap 'F' + capitals 'ROM' written in normal case; false breaks beside the drop cap joined ('deduce', 'importance' broken at line ends)."
+ },
+ {
+  "passage": "0383",
+  "find": "prac-\n\ntice",
+  "replace": "practice",
+  "why": "p. 459: false paragraph break inside the word 'practice' broken at a line end; joined."
+ },
+ {
+  "passage": "0383",
+  "find": "dig-\n\nnity",
+  "replace": "dignity",
+  "why": "p. 460: false paragraph break inside the word 'dignity' broken at a line end; joined."
+ },
+ {
+  "passage": "0383",
+  "find": "re-\n\nceive",
+  "replace": "receive",
+  "why": "p. 460: false paragraph break inside the word 'receive' broken at a line end; joined."
+ },
+ {
+  "passage": "0383",
+  "find": "dis-\n\npositions",
+  "replace": "dispositions",
+  "why": "p. 460: false paragraph break inside the word 'dispositions' broken at a line end; joined."
+ },
+ {
+  "passage": "0383",
+  "find": "There-\n\nfore he",
+  "replace": "Therefore he",
+  "why": "p. 460: false paragraph break inside the word 'Therefore' broken at a line end; joined."
+ },
+ {
+  "passage": "0383",
+  "find": "sup-\n\nport— that",
+  "replace": "support—that",
+  "why": "p. 460: 'support' broken at a line end; false break joined."
+ },
+ {
+  "passage": "0383",
+  "find": "de-\n\nfences",
+  "replace": "defences",
+  "why": "p. 460: false paragraph break inside the word 'defences' broken at a line end; joined."
+ },
+ {
+  "passage": "0384",
+  "continues": true,
+  "why": "p. 460: starts mid-word, the rest of 'Other-wise' (a line-end break, not a real hyphen); runs on from 0383's last paragraph (no indent)."
+ },
+ {
+  "passage": "0384",
+  "find": "little by little.” * The",
+  "replace": "little by little.” The",
+  "why": "p. 460: footnote call mark '*' removed."
+ },
+ {
+  "passage": "0384",
+  "find": "suc-\n\nceeded",
+  "replace": "succeeded",
+  "why": "p. 460: false paragraph break inside the word 'succeeded' broken at a line end; joined."
+ },
+ {
+  "passage": "0384",
+  "find": "de-\n\nspising",
+  "replace": "despising",
+  "why": "p. 460: false paragraph break inside the word 'despising' broken at a line end; joined."
+ },
+ {
+  "passage": "0384",
+  "find": "to mortal sin. f\n\nSection II.",
+  "replace": "to mortal sin.\n\nSECTION II.",
+  "why": "p. 460: footnote call mark '†' (read 'f') removed; section number printed in small capitals ('SECTION II.')."
+ },
+ {
+  "passage": "0384",
+  "find": "intro-\n\nduce",
+  "replace": "introduce",
+  "why": "p. 461: false paragraph break inside the word 'introduce' broken at a line end; joined."
+ },
+ {
+  "passage": "0384",
+  "find": "the exterior yirtues",
+  "replace": "the exterior virtues",
+  "why": "p. 461: 'virtues' misread as 'yirtues'."
+ },
+ {
+  "passage": "0384",
+  "find": "humil-\n\nity",
+  "replace": "humility",
+  "why": "p. 461: false paragraph break inside the word 'humility' broken at a line end; joined."
+ },
+ {
+  "passage": "0384",
+  "find": "vir-\n\ntues, besides",
+  "replace": "virtues, besides",
+  "why": "p. 461: false paragraph break inside the word 'virtues' broken at a line end; joined."
+ },
+ {
+  "passage": "0384",
+  "find": "char-\n\nity, humility",
+  "replace": "charity, humility",
+  "why": "p. 461: false paragraph break inside the word 'charity' broken at a line end; joined."
+ },
+ {
+  "passage": "0384",
+  "find": "the Lord be-holdeth the heart.” * Therefore",
+  "replace": "the Lord beholdeth the heart.” Therefore",
+  "why": "p. 461: 'beholdeth' broken at a line end (hyphen left in); joined; footnote call mark '*' removed."
+ },
+ {
+  "passage": "0384",
+  "find": "accept-\n\nable",
+  "replace": "acceptable",
+  "why": "p. 461: false paragraph break inside the word 'acceptable' broken at a line end; joined."
+ },
+ {
+  "passage": "0384",
+  "find": "Section III.\n\nVirtues that are Less must sometimes yield to\n\nthose that are Greater.",
+  "replace": "SECTION III.\n\nVirtues that are Less must sometimes yield to those that are Greater.",
+  "why": "p. 461: section number printed in small capitals ('SECTION III.'); the italic section title, printed over two lines, joined into one paragraph."
+ },
+ {
+  "passage": "0385",
+  "continues": true,
+  "why": "p. 461: starts mid-word, the rest of 'im-portant' (a line-end break, not a real hyphen); runs on from 0384's last paragraph (no indent)."
+ },
+ {
+  "passage": "0385",
+  "find": "confu-\n\nsion",
+  "replace": "confusion",
+  "why": "p. 462: false paragraph break inside the word 'confusion' broken at a line end; joined."
+ },
+ {
+  "passage": "0385",
+  "find": "Fathers/’ says",
+  "replace": "Fathers,” says",
+  "why": "p. 462: comma and closing quotation mark misread as '/’'."
+ },
+ {
+  "passage": "0385",
+  "find": "pre-\n\nserve",
+  "replace": "preserve",
+  "why": "p. 462: false paragraph break inside the word 'preserve' broken at a line end; joined."
+ },
+ {
+  "passage": "0385",
+  "find": "this virtue*. It would",
+  "replace": "this virtue. It would",
+  "why": "p. 462: speck after 'virtue' read as '*'."
+ },
+ {
+  "passage": "0385",
+  "find": "but no longer.* In support",
+  "replace": "but no longer.” In support",
+  "why": "p. 462: footnote call mark '*' removed; the print has no closing quotation mark after 'no longer.' (St. Bernard's words open at 'have established'), restored as a misprint."
+ },
+ {
+  "passage": "0385",
+  "find": "pon-\n\ntifical",
+  "replace": "pontifical",
+  "why": "p. 462: false paragraph break inside the word 'pontifical' broken at a line end; joined."
+ },
+ {
+  "passage": "0385",
+  "find": "Section IV.",
+  "replace": "SECTION IV.",
+  "why": "p. 462: section number printed in small capitals ('SECTION IV.')."
+ },
+ {
+  "passage": "0385",
+  "find": "em-\n\nbraces",
+  "replace": "embraces",
+  "why": "p. 462: false paragraph break inside the word 'embraces' broken at a line end; joined."
+ },
+ {
+  "passage": "0385",
+  "find": "in-\n\nterior virtues, such",
+  "replace": "interior virtues, such",
+  "why": "p. 462: false paragraph break inside the word 'interior' broken at a line end; joined."
+ },
+ {
+  "passage": "0385",
+  "find": "un-\n\ncleanness",
+  "replace": "uncleanness",
+  "why": "p. 463: false paragraph break inside the word 'uncleanness' broken at a line end; joined."
+ },
+ {
+  "passage": "0385",
+  "find": "se-\n\npulchres",
+  "replace": "sepulchres",
+  "why": "p. 463: false paragraph break inside the word 'sepulchres' broken at a line end; joined."
+ },
+ {
+  "passage": "0385",
+  "find": "beau-\n\ntiful",
+  "replace": "beautiful",
+  "why": "p. 463: false paragraph break inside the word 'beautiful' broken at a line end; joined."
+ },
+ {
+  "passage": "0385",
+  "find": "all filthiness.”* Such",
+  "replace": "all filthiness.” Such",
+  "why": "p. 463: footnote call mark '*' removed."
+ },
+ {
+  "passage": "0386",
+  "continues": true,
+  "why": "p. 463: starts mid-word, the rest of 'Speak-ing' (a line-end break, not a real hyphen); runs on from 0385's last paragraph (no indent)."
+ },
+ {
+  "passage": "0386",
+  "find": "com-\n\nmandment",
+  "replace": "commandment",
+  "why": "p. 463: false paragraph break inside the word 'commandment' broken at a line end; joined."
+ },
+ {
+  "passage": "0386",
+  "find": "of men.”f And again",
+  "replace": "of men.” And again",
+  "why": "p. 463: footnote call mark '†' (read 'f') removed."
+ },
+ {
+  "passage": "0386",
+  "find": "no more in yam: incense",
+  "replace": "no more in vain: incense",
+  "why": "p. 463: 'vain' misread as 'yam'."
+ },
+ {
+  "passage": "0386",
+  "find": "bearing them. ”J What",
+  "replace": "bearing them.” What",
+  "why": "p. 463: footnote call mark '‡' (read 'J') removed."
+ },
+ {
+  "passage": "0386",
+  "find": "penal-\n\nties",
+  "replace": "penalties",
+  "why": "p. 463: false paragraph break inside the word 'penalties' broken at a line end; joined."
+ },
+ {
+  "passage": "0386",
+  "find": "ob-\n\nservance",
+  "replace": "observance",
+  "why": "p. 463: false paragraph break inside the word 'observance' broken at a line end; joined."
+ },
+ {
+  "passage": "0386",
+  "find": "and practices. He tells",
+  "replace": "and practices, He tells",
+  "why": "p. 463: comma after 'practices' misread as a full stop."
+ },
+ {
+  "passage": "0386",
+  "find": "your-\n\nselves",
+  "replace": "yourselves",
+  "why": "p. 463: false paragraph break inside the word 'yourselves' broken at a line end; joined."
+ },
+ {
+  "passage": "0386",
+  "find": "be white as wool. ” *",
+  "replace": "be white as wool.”",
+  "why": "p. 464: footnote call mark '*' removed."
+ },
+ {
+  "passage": "0386",
+  "find": "actu-\n\nated",
+  "replace": "actuated",
+  "why": "p. 464: false paragraph break inside the word 'actuated' broken at a line end; joined."
+ },
+ {
+  "passage": "0386",
+  "find": "a sheep.in sacrifice",
+  "replace": "a sheep in sacrifice",
+  "why": "p. 464: speck read as a full stop."
+ },
+ {
+  "passage": "0386",
+  "find": "bless an idol.”f Why, 0 Lord!",
+  "replace": "bless an idol.” Why, O Lord!",
+  "why": "p. 464: footnote call mark '†' (read 'f') removed; 'O' misread as zero."
+ },
+ {
+  "passage": "0387",
+  "continues": true,
+  "why": "p. 464: starts mid-word, the rest of 'for-merly' (a line-end break, not a real hyphen); runs on from 0386's last paragraph (no indent)."
+ },
+ {
+  "passage": "0387",
+  "find": "their abominations.” J Behold",
+  "replace": "their abominations.” Behold",
+  "why": "p. 464: footnote call mark '‡' (read 'J') removed."
+ },
+ {
+  "passage": "0387",
+  "find": "of thy harp.”§ Even",
+  "replace": "of thy harp.” Even",
+  "why": "p. 464: footnote call mark '§' removed."
+ },
+ {
+  "passage": "0387",
+  "find": "your solemnities. ”|| Do",
+  "replace": "your solemnities.” Do",
+  "why": "p. 464: footnote call mark '‖' removed."
+ },
+ {
+  "passage": "0387",
+  "find": "and bv hatred",
+  "replace": "and by hatred",
+  "why": "p. 464: 'by' misread as 'bv'."
+ },
+ {
+  "passage": "0387",
+  "find": "true justice? Still another reason which causes God to re-\n\npel",
+  "replace": "true justice?\n\nStill another reason which causes God to repel",
+  "why": "pp. 464–465: 'Still another reason' opens a new indented paragraph at the top of p. 465 (p. 464 ends its paragraph with 'justice?'); split; 'repel' broken at a line end, joined."
+ },
+ {
+  "passage": "0387",
+  "find": "sacri-\n\nfice",
+  "replace": "sacrifice",
+  "why": "p. 465: false paragraph break inside the word 'sacrifice' broken at a line end; joined."
+ },
+ {
+  "passage": "0387",
+  "find": "this: “0 God",
+  "replace": "this: “O God",
+  "why": "p. 465: 'O' misread as zero."
+ },
+ {
+  "passage": "0387",
+  "find": "extor-\n\ntioners",
+  "replace": "extortioners",
+  "why": "p. 465: false paragraph break inside the word 'extortioners' broken at a line end; joined."
+ },
+ {
+  "passage": "0387",
+  "find": "publi-\n\ncan",
+  "replace": "publican",
+  "why": "p. 465: false paragraph break inside the word 'publican' broken at a line end; joined."
+ },
+ {
+  "passage": "0387",
+  "find": "all that I possess. ”* Does",
+  "replace": "all that I possess.” Does",
+  "why": "p. 465: footnote call mark '*' removed."
+ },
+ {
+  "passage": "0387",
+  "find": "“I am not as this publican and his",
+  "replace": "“I am not as this publican”; and his",
+  "why": "p. 465: closing quotation mark and semicolon after 'publican' lost."
+ },
+ {
+  "passage": "0388",
+  "find": "pre-\n\ntence",
+  "replace": "pretence",
+  "why": "p. 465: false paragraph break inside the word 'pretence' broken at a line end; joined."
+ },
+ {
+  "passage": "0388",
+  "find": "hypo-\n\ncrisy",
+  "replace": "hypocrisy",
+  "why": "p. 465: false paragraph break inside the word 'hypocrisy' broken at a line end; joined."
+ },
+ {
+  "passage": "0388",
+  "find": "vir-\n\ntuous",
+  "replace": "virtuous",
+  "why": "p. 465: false paragraph break inside the word 'virtuous' broken at a line end; joined."
+ },
+ {
+  "passage": "0388",
+  "find": "lead to death.57* Further",
+  "replace": "lead to death.” Further",
+  "why": "p. 466: closing quotation mark misread as '57'; footnote call mark '*' removed."
+ },
+ {
+  "passage": "0388",
+  "find": "in-\n\ncludes",
+  "replace": "includes",
+  "why": "p. 466: false paragraph break inside the word 'includes' broken at a line end; joined."
+ },
+ {
+  "passage": "0388",
+  "find": "genera-\n\ntion that curseth",
+  "replace": "generation that curseth",
+  "why": "p. 466: false paragraph break inside the word 'generation' broken at a line end; joined."
+ },
+ {
+  "passage": "0388",
+  "find": "grind-eth with their jaw- teeth",
+  "replace": "grindeth with their jaw-teeth",
+  "why": "p. 466: 'grindeth' broken at a line end (hyphen left in), joined; 'jaw-teeth' (a real hyphen, mid-line in print) closed up."
+ },
+ {
+  "passage": "0388",
+  "find": "from ofi the earth",
+  "replace": "from off the earth",
+  "why": "p. 466: 'off' misread as 'ofi'."
+ },
+ {
+  "passage": "0388",
+  "find": "from among men.55 f",
+  "replace": "from among men.”",
+  "why": "p. 466: closing quotation mark misread as '55'; footnote call mark '†' (read 'f') removed."
+ },
+ {
+  "passage": "0388",
+  "find": "Acknowl-\n\nedging",
+  "replace": "Acknowledging",
+  "why": "p. 466: false paragraph break inside the word 'Acknowledging' broken at a line end; joined."
+ },
+ {
+  "passage": "0388",
+  "find": "pub-\n\nlicans",
+  "replace": "publicans",
+  "why": "p. 466: false paragraph break inside the word 'publicans' broken at a line end; joined."
+ },
+ {
+  "passage": "0388",
+  "find": "of Heaven. 55 J And",
+  "replace": "of Heaven.” And",
+  "why": "p. 466: closing quotation mark misread as '55'; footnote call mark '‡' (read 'J') removed."
+ },
+ {
+  "passage": "0388",
+  "find": "out of my mouth.” *",
+  "replace": "out of my mouth.”",
+  "why": "p. 467: footnote call mark '*' removed."
+ },
+ {
+  "passage": "0389",
+  "find": "Thou sayest, 1 am rich",
+  "replace": "Thou sayest, I am rich",
+  "why": "p. 467: 'I' misread as '1'."
+ },
+ {
+  "passage": "0389",
+  "find": "and naked.” f Do",
+  "replace": "and naked.” Do",
+  "why": "p. 467: footnote call mark '†' (read 'f') removed."
+ },
+ {
+  "passage": "0389",
+  "find": "no-\n\nthing",
+  "replace": "nothing",
+  "why": "p. 467: false paragraph break inside the word 'nothing' broken at a line end; joined."
+ },
+ {
+  "passage": "0389",
+  "find": "than this Pharisaical justice",
+  "replace": "than this pharisaical justice",
+  "why": "p. 467: the print sets 'pharisaical' in lower case."
+ },
+ {
+  "passage": "0389",
+  "find": "in-\n\nheritance",
+  "replace": "inheritance",
+  "why": "p. 468: false paragraph break inside the word 'inheritance' broken at a line end; joined."
+ },
+ {
+  "passage": "0390",
+  "find": "The car oal Jews",
+  "replace": "The carnal Jews",
+  "why": "p. 468: 'carnal' misread as 'car oal'."
+ },
+ {
+  "passage": "0390",
+  "find": "grati-\n\nfying",
+  "replace": "gratifying",
+  "why": "p. 468: false paragraph break inside the word 'gratifying' broken at a line end; joined."
+ },
+ {
+  "passage": "0390",
+  "find": "cre-\n\nditors",
+  "replace": "creditors",
+  "why": "p. 468: false paragraph break inside the word 'creditors' broken at a line end; joined."
+ },
+ {
+  "passage": "0390",
+  "find": "pray-\n\ners",
+  "replace": "prayers",
+  "why": "p. 468: false paragraph break inside the word 'prayers' broken at a line end; joined."
+ },
+ {
+  "passage": "0390",
+  "find": "devo-\n\ntion",
+  "replace": "devotion",
+  "why": "p. 468: false paragraph break inside the word 'devotion' broken at a line end; joined."
+ },
+ {
+  "passage": "0390",
+  "find": "neigh-\n\nbor",
+  "replace": "neighbor",
+  "why": "p. 469: false paragraph break inside the word 'neighbor' broken at a line end; joined."
+ },
+ {
+  "passage": "0390",
+  "find": "coun-\n\nsels",
+  "replace": "counsels",
+  "why": "p. 469: false paragraph break inside the word 'counsels' broken at a line end; joined."
+ },
+ {
+  "passage": "0390",
+  "find": "con-\n\ndition",
+  "replace": "condition",
+  "why": "p. 469: false paragraph break inside the word 'condition' broken at a line end; joined."
+ },
+ {
+  "passage": "0390",
+  "find": "direc-\n\ntions",
+  "replace": "directions",
+  "why": "p. 469: false paragraph break inside the word 'directions' broken at a line end; joined."
+ },
+ {
+  "passage": "0390",
+  "find": "pertain-\n\ning",
+  "replace": "pertaining",
+  "why": "p. 469: false paragraph break inside the word 'pertaining' broken at a line end; joined."
+ },
+ {
+  "passage": "0391",
+  "continues": true,
+  "why": "p. 469: starts mid-word, the rest of 'con-science' (a line-end break, not a real hyphen); runs on from 0390's last paragraph (no indent)."
+ },
+ {
+  "passage": "0391",
+  "find": "pre-\n\nsumptuous",
+  "replace": "presumptuous",
+  "why": "p. 469: false paragraph break inside the word 'presumptuous' broken at a line end; joined."
+ },
+ {
+  "passage": "0391",
+  "find": "themselves wdiolly to",
+  "replace": "themselves wholly to",
+  "why": "p. 469: 'wholly' misread as 'wdiolly'."
+ },
+ {
+  "passage": "0391",
+  "find": "CHAPTER XLYI.",
+  "replace": "CHAPTER XLVI.",
+  "why": "p. 470: chapter numeral misread ('XLYI.' for 'XLVI.')."
+ },
+ {
+  "passage": "0391",
+  "find": "THE virtues of the Christian life being very\n\nnumerous, a good Christian does not\n\nnecessarily give himself to all with the\n\nsame ardor.",
+  "replace": "The virtues of the Christian life being very numerous, a good Christian does not necessarily give himself to all with the same ardor.",
+  "why": "p. 470: drop-cap 'T' + capitals 'HE' written in normal case; false breaks beside the drop cap joined."
+ },
+ {
+  "passage": "0391",
+  "find": "conse-\n\nquently",
+  "replace": "consequently",
+  "why": "p. 470: false paragraph break inside the word 'consequently' broken at a line end; joined."
+ },
+ {
+  "passage": "0391",
+  "find": "Others, in tine, prefer",
+  "replace": "Others, in fine, prefer",
+  "why": "p. 470: 'fine' misread as 'tine'."
+ },
+ {
+  "passage": "0391",
+  "find": "mo-\n\nnastic",
+  "replace": "monastic",
+  "why": "p. 470: false paragraph break inside the word 'monastic' broken at a line end; joined."
+ },
+ {
+  "passage": "0391",
+  "find": "differ-\n\nent means",
+  "replace": "different means",
+  "why": "p. 470: false paragraph break inside the word 'different' broken at a line end; joined."
+ },
+ {
+  "passage": "0392",
+  "find": "sometimes fall. Deriving.\n\nThe Sinner’s Guide.\n\nmuch profit",
+  "replace": "sometimes fall. Deriving much profit",
+  "why": "pp. 470–471: speck after 'Deriving' read as a full stop; running head 'The Sinner's Guide.' removed and the sentence joined across the page break."
+ },
+ {
+  "passage": "0392",
+  "find": "contem-\n\nplation",
+  "replace": "contemplation",
+  "why": "p. 471: false paragraph break inside the word 'contemplation' broken at a line end; joined."
+ },
+ {
+  "passage": "0392",
+  "find": "unprofit-\n\nable",
+  "replace": "unprofitable",
+  "why": "p. 471: false paragraph break inside the word 'unprofitable' broken at a line end; joined."
+ },
+ {
+  "passage": "0392",
+  "find": "un-\n\nconscious",
+  "replace": "unconscious",
+  "why": "p. 471: false paragraph break inside the word 'unconscious' broken at a line end; joined."
+ },
+ {
+  "passage": "0392",
+  "find": "elo-\n\nquence",
+  "replace": "eloquence",
+  "why": "p. 471: false paragraph break inside the word 'eloquence' broken at a line end; joined."
+ },
+ {
+  "passage": "0392",
+  "find": "his turn otter good",
+  "replace": "his turn offer good",
+  "why": "p. 472: 'offer' misread as 'otter'."
+ },
+ {
+  "passage": "0392",
+  "find": "pro-\n\nfesses",
+  "replace": "professes",
+  "why": "p. 472: false paragraph break inside the word 'professes' broken at a line end; joined."
+ },
+ {
+  "passage": "0393",
+  "continues": true,
+  "why": "p. 472: starts mid-word, the rest of 'pre-vail' (a line-end break, not a real hyphen); runs on from 0392's last paragraph (no indent)."
+ },
+ {
+  "passage": "0393",
+  "find": "interpret-\n\ning",
+  "replace": "interpreting",
+  "why": "p. 472: false paragraph break inside the word 'interpreting' broken at a line end; joined."
+ },
+ {
+  "passage": "0393",
+  "find": "each pref erred by those who had received them.* There",
+  "replace": "each preferred by those who had received them. There",
+  "why": "p. 472: 'preferred' split by a space; footnote call mark '*' removed."
+ },
+ {
+  "passage": "0393",
+  "find": "into one body,” f says",
+  "replace": "into one body,” says",
+  "why": "p. 472: footnote call mark '†' (read 'f') removed."
+ },
+ {
+  "passage": "0393",
+  "find": "mem-\n\nbers",
+  "replace": "members",
+  "why": "p. 472: false paragraph break inside the word 'members' broken at a line end; joined."
+ },
+ {
+  "passage": "0393",
+  "find": "not of the body?” * In this",
+  "replace": "not of the body?” In this",
+  "why": "p. 473: footnote call mark '*' removed."
+ },
+ {
+  "passage": "0394",
+  "find": "tem-\n\nperaments",
+  "replace": "temperaments",
+  "why": "p. 473: false paragraph break inside the word 'temperaments' broken at a line end; joined."
+ },
+ {
+  "passage": "0394",
+  "find": "con-\n\ntemplative",
+  "replace": "contemplative",
+  "why": "p. 473: false paragraph break inside the word 'contemplative' broken at a line end; joined."
+ },
+ {
+  "passage": "0394",
+  "find": "would be the body.” *",
+  "replace": "would be the body.”",
+  "why": "p. 474: footnote call mark '*' removed."
+ },
+ {
+  "passage": "0395",
+  "find": "ear, but lias no charms",
+  "replace": "ear, but has no charms",
+  "why": "p. 474: 'has' misread as 'lias'."
+ },
+ {
+  "passage": "0395",
+  "find": "table, but lias scarcely",
+  "replace": "table, but has scarcely",
+  "why": "p. 474: 'has' misread as 'lias'."
+ },
+ {
+  "passage": "0395",
+  "find": "perfec-\n\ntions",
+  "replace": "perfections",
+  "why": "p. 474: false paragraph break inside the word 'perfections' broken at a line end; joined."
+ },
+ {
+  "passage": "0395",
+  "find": "en-\n\ndowed",
+  "replace": "endowed",
+  "why": "p. 475: false paragraph break inside the word 'endowed' broken at a line end; joined."
+ },
+ {
+  "passage": "0396",
+  "continues": true,
+  "why": "p. 475: starts mid-word, the rest of 'Never-theless' (a line-end break, not a real hyphen); runs on from 0395's last paragraph (no indent)."
+ },
+ {
+  "passage": "0396",
+  "find": "con-\n\nfessions",
+  "replace": "confessions",
+  "why": "p. 475: false paragraph break inside the word 'confessions' broken at a line end; joined."
+ },
+ {
+  "passage": "0396",
+  "find": "tem-\n\nporal",
+  "replace": "temporal",
+  "why": "p. 475: false paragraph break inside the word 'temporal' broken at a line end; joined."
+ },
+ {
+  "passage": "0396",
+  "find": "har-\n\nmony",
+  "replace": "harmony",
+  "why": "p. 475: false paragraph break inside the word 'harmony' broken at a line end; joined."
+ },
+ {
+  "passage": "0396",
+  "find": "many colors,* and",
+  "replace": "many colors, and",
+  "why": "p. 476: footnote call mark '*' removed."
+ },
+ {
+  "passage": "0396",
+  "find": "scar-\n\nlet",
+  "replace": "scarlet",
+  "why": "p. 476: false paragraph break inside the word 'scarlet' broken at a line end; joined."
+ },
+ {
+  "passage": "0396",
+  "find": "with embroidery, f In",
+  "replace": "with embroidery. In",
+  "why": "p. 476: the print has a full stop after 'embroidery' (misread as a comma); footnote call mark '†' (read 'f') removed."
+ },
+ {
+  "passage": "0396",
+  "find": "expect-\n\ning",
+  "replace": "expecting",
+  "why": "p. 476: false paragraph break inside the word 'expecting' broken at a line end; joined."
+ },
+ {
+  "passage": "0396",
+  "find": "re-\n\nproach the feet",
+  "replace": "reproach the feet",
+  "why": "p. 476: false paragraph break inside the word 'reproach' broken at a line end; joined."
+ },
+ {
+  "passage": "0396",
+  "find": "re-\n\nproach the eves",
+  "replace": "reproach the eyes",
+  "why": "p. 476: 'reproach' broken at a line end, joined; 'eyes' misread as 'eves'."
+ },
+ {
+  "passage": "0397",
+  "continues": true,
+  "why": "p. 476: starts mid-word, the rest of 'not-withstanding' (a line-end break, not a real hyphen); runs on from 0396's last paragraph (no indent)."
+ },
+ {
+  "passage": "0397",
+  "find": "pro-\n\nduces",
+  "replace": "produces",
+  "why": "p. 476: false paragraph break inside the word 'produces' broken at a line end; joined."
+ },
+ {
+  "passage": "0397",
+  "find": "you wrould not",
+  "replace": "you would not",
+  "why": "p. 476: 'would' misread as 'wrould'."
+ },
+ {
+  "passage": "0397",
+  "find": "common-\n\nwealth",
+  "replace": "commonwealth",
+  "why": "p. 476: false paragraph break inside the word 'commonwealth' broken at a line end; joined."
+ },
+ {
+  "passage": "0397",
+  "find": "CHAPTER XL VII.",
+  "replace": "CHAPTER XLVII.",
+  "why": "p. 477: chapter numeral split by a space ('XL VII.' for 'XLVII.')."
+ },
+ {
+  "passage": "0397",
+  "find": "THE VIGILANCE AND CARE NECESSARY IN THE\n\nPRACTICE OF VIRTUE.",
+  "replace": "THE VIGILANCE AND CARE NECESSARY IN THE PRACTICE OF VIRTUE.",
+  "why": "p. 477: chapter title printed over two lines; joined into one paragraph."
+ },
+ {
+  "passage": "0397",
+  "find": "SINCE the rule of life which we have pro-\n\nposed includes so many counsels and so many virtues, and since our intelligence is\n\nincapable",
+  "replace": "Since the rule of life which we have proposed includes so many counsels and so many virtues, and since our intelligence is incapable",
+  "why": "p. 477: drop-cap 'S' + capitals 'INCE' written in normal case; false breaks beside the drop cap joined ('proposed' broken at a line end)."
+ },
+ {
+  "passage": "0397",
+  "find": "our-\n\nselves",
+  "replace": "ourselves",
+  "why": "p. 477: false paragraph break inside the word 'ourselves' broken at a line end; joined."
+ },
+ {
+  "passage": "0397",
+  "find": "all liis words",
+  "replace": "all his words",
+  "why": "p. 478: 'his' misread as 'liis'."
+ },
+ {
+  "passage": "0398",
+  "find": "thy soul • carefully. ” * “Walk",
+  "replace": "thy soul carefully.” “Walk",
+  "why": "p. 478: speck read as a bullet; footnote call mark '*' removed."
+ },
+ {
+  "passage": "0398",
+  "find": "with thy God.” f That",
+  "replace": "with thy God.” That",
+  "why": "p. 478: footnote call mark '†' (read 'f') removed."
+ },
+ {
+  "passage": "0398",
+  "find": "men-\n\ntioned in Ezechiel J also",
+  "replace": "mentioned in Ezechiel also",
+  "why": "p. 478: 'mentioned' broken at a line end, joined; footnote call mark '‡' (read 'J') removed."
+ },
+ {
+  "passage": "0398",
+  "find": "perfec-\n\ntion",
+  "replace": "perfection",
+  "why": "p. 478: false paragraph break inside the word 'perfection' broken at a line end; joined."
+ },
+ {
+  "passage": "0398",
+  "find": "day of Christ,” § require",
+  "replace": "day of Christ,” require",
+  "why": "p. 478: footnote call mark '§' removed."
+ },
+ {
+  "passage": "0398",
+  "find": "in His presence.” ||",
+  "replace": "in His presence.”",
+  "why": "p. 478: footnote call mark '‖' removed."
+ },
+ {
+  "passage": "0398",
+  "find": "continu-\n\nally",
+  "replace": "continually",
+  "why": "p. 478: false paragraph break inside the word 'continually' broken at a line end; joined."
+ },
+ {
+  "passage": "0398",
+  "find": "un-\n\nworthy",
+  "replace": "unworthy",
+  "why": "p. 479: false paragraph break inside the word 'unworthy' broken at a line end; joined."
+ },
+ {
+  "passage": "0399",
+  "continues": true,
+  "why": "p. 479: starts mid-word, the rest of 'vigi-lance' (a line-end break, not a real hyphen); runs on from 0398's last paragraph (no indent)."
+ },
+ {
+  "passage": "0399",
+  "find": "Cor-\n\nporal",
+  "replace": "Corporal",
+  "why": "p. 479: false paragraph break inside the word 'Corporal' broken at a line end; joined."
+ },
+ {
+  "passage": "0399",
+  "find": "CHAPTER XLYIII.",
+  "replace": "CHAPTER XLVIII.",
+  "why": "p. 479: chapter numeral misread ('XLYIII.' for 'XLVIII.')."
+ },
+ {
+  "passage": "0399",
+  "find": "THE COURAGE NECESSARY IN THE PRACTICE\n\nOF VIRTUE.",
+  "replace": "THE COURAGE NECESSARY IN THE PRACTICE OF VIRTUE.",
+  "why": "p. 479: chapter title printed over two lines; joined into one paragraph."
+ },
+ {
+  "passage": "0399",
+  "find": "Section I.\n\nThe Necessity of Courage. THE preceding chapter furnishes us with eyes to discern our duty, and this will furnish us with arms or courage to por-form it.",
+  "replace": "SECTION I.\n\nThe Necessity of Courage.\n\nThe preceding chapter furnishes us with eyes to discern our duty, and this will furnish us with arms or courage to perform it.",
+  "why": "p. 479: section number printed in small capitals ('SECTION I.'); the italic section title was run into the chapter's first paragraph, separated; drop-cap 'T' + capitals 'HE' written in normal case; 'perform' broken at a line end and joined (the print reads 'por-form', a wrong letter, corrected as a misprint)."
+ },
+ {
+  "passage": "0399",
+  "find": "lat-\n\nter",
+  "replace": "latter",
+  "why": "p. 480: false paragraph break inside the word 'latter' broken at a line end; joined."
+ },
+ {
+  "passage": "0399",
+  "find": "forti-\n\ntude",
+  "replace": "fortitude",
+  "why": "p. 480: false paragraph break inside the word 'fortitude' broken at a line end; joined."
+ },
+ {
+  "passage": "0399",
+  "find": "indis-\n\npensable",
+  "replace": "indispensable",
+  "why": "p. 480: false paragraph break inside the word 'indispensable' broken at a line end; joined."
+ },
+ {
+  "passage": "0400",
+  "find": "fast-\n\ning",
+  "replace": "fasting",
+  "why": "p. 480: false paragraph break inside the word 'fasting' broken at a line end; joined."
+ },
+ {
+  "passage": "0400",
+  "find": "sin-\n\ncerely",
+  "replace": "sincerely",
+  "why": "p. 480: false paragraph break inside the word 'sincerely' broken at a line end; joined."
+ },
+ {
+  "passage": "0400",
+  "find": "to you: •“ Take",
+  "replace": "to you: “ Take",
+  "why": "p. 480: speck read as a bullet."
+ },
+ {
+  "passage": "0400",
+  "find": "the signs ” * that will deliver My peo-pie.",
+  "replace": "the signs” that will deliver My people.",
+  "why": "pp. 480–481: footnote call mark '*' removed; 'people' broken at the page end (hyphen left in) and misread ('peo-pie'), joined and corrected."
+ },
+ {
+  "passage": "0400",
+  "find": "en-\n\nabled",
+  "replace": "enabled",
+  "why": "p. 481: false paragraph break inside the word 'enabled' broken at a line end; joined."
+ },
+ {
+  "passage": "0400",
+  "find": "consola-\n\ntions",
+  "replace": "consolations",
+  "why": "p. 481: false paragraph break inside the word 'consolations' broken at a line end; joined."
+ },
+ {
+  "passage": "0400",
+  "find": "entering it armed, to meet",
+  "replace": "entering it armed to meet",
+  "why": "p. 481: the print has no comma after 'armed' (a speck read as one)."
+ },
+ {
+  "passage": "0401",
+  "continues": true,
+  "why": "p. 481: starts mid-word, the rest of 'ene-mies' (a line-end break, not a real hyphen); runs on from 0400's last paragraph (no indent)."
+ },
+ {
+  "passage": "0401",
+  "find": "sit up, 0 Jerusalem.” * Shake",
+  "replace": "sit up, O Jerusalem.” Shake",
+  "why": "p. 481: 'O' misread as zero; footnote call mark '*' removed."
+ },
+ {
+  "passage": "0401",
+  "find": "renuncia-\n\ntion",
+  "replace": "renunciation",
+  "why": "p. 481: false paragraph break inside the word 'renunciation' broken at a line end; joined."
+ },
+ {
+  "passage": "0401",
+  "find": "fre-\n\nquently",
+  "replace": "frequently",
+  "why": "p. 482: false paragraph break inside the word 'frequently' broken at a line end; joined."
+ },
+ {
+  "passage": "0401",
+  "find": "Section II.",
+  "replace": "SECTION II.",
+  "why": "p. 482: section number printed in small capitals ('SECTION II.')."
+ },
+ {
+  "passage": "0401",
+  "find": "utter-\n\nmost",
+  "replace": "uttermost",
+  "why": "p. 482: false paragraph break inside the word 'uttermost' broken at a line end; joined."
+ },
+ {
+  "passage": "0401",
+  "find": "price of her.” * What",
+  "replace": "price of her.” What",
+  "why": "p. 482: footnote call mark '*' removed."
+ },
+ {
+  "passage": "0402",
+  "find": "vexation of mind.”* If",
+  "replace": "vexation of mind.” If",
+  "why": "p. 483: footnote call mark '*' removed."
+ },
+ {
+  "passage": "0402",
+  "find": "Heaven suf-f ereth violence, and the violent bear it away. ” f Finally",
+  "replace": "Heaven suffereth violence, and the violent bear it away.” Finally",
+  "why": "p. 483: 'suffereth' broken at a line end (hyphen left in, and split by a space), joined; footnote call mark '†' (read 'f') removed."
+ },
+ {
+  "passage": "0402",
+  "find": "Him-\n\nself",
+  "replace": "Himself",
+  "why": "p. 483: false paragraph break inside the word 'Himself' broken at a line end; joined."
+ },
+ {
+  "passage": "0402",
+  "find": "God in him.” J\n\nStimulate",
+  "replace": "God in him.”\n\nStimulate",
+  "why": "p. 483: footnote call mark '‡' (read 'J') removed."
+ },
+ {
+  "passage": "0402",
+  "find": "con-\n\ntemplating",
+  "replace": "contemplating",
+  "why": "p. 483: false paragraph break inside the word 'contemplating' broken at a line end; joined."
+ },
+ {
+  "passage": "0402",
+  "find": "mer-\n\nchant",
+  "replace": "merchant",
+  "why": "p. 483: false paragraph break inside the word 'merchant' broken at a line end; joined."
+ },
+ {
+  "passage": "0402",
+  "find": "dis-\n\nplayed",
+  "replace": "displayed",
+  "why": "p. 483: false paragraph break inside the word 'displayed' broken at a line end; joined."
+ },
+ {
+  "passage": "0402",
+  "find": "tor-\n\nture",
+  "replace": "torture",
+  "why": "p. 483: false paragraph break inside the word 'torture' broken at a line end; joined."
+ },
+ {
+  "passage": "0403",
+  "continues": true,
+  "why": "p. 484: starts mid-word, the rest of 'im-possible' (a line-end break, not a real hyphen); runs on from 0402's last paragraph (no indent)."
+ },
+ {
+  "passage": "0403",
+  "find": "to God. Eead the",
+  "replace": "to God. Read the",
+  "why": "p. 484: 'Read' misread as 'Eead'."
+ },
+ {
+  "passage": "0403",
+  "find": "al-\n\nmost",
+  "replace": "almost",
+  "why": "p. 484: false paragraph break inside the word 'almost' broken at a line end; joined."
+ },
+ {
+  "passage": "0403",
+  "find": "re-\n\nmain",
+  "replace": "remain",
+  "why": "p. 484: false paragraph break inside the word 'remain' broken at a line end; joined."
+ },
+ {
+  "passage": "0403",
+  "find": "in-\n\nclinations",
+  "replace": "inclinations",
+  "why": "p. 484: false paragraph break inside the word 'inclinations' broken at a line end; joined."
+ },
+ {
+  "passage": "0403",
+  "find": "murmur-\n\ning",
+  "replace": "murmuring",
+  "why": "p. 485: false paragraph break inside the word 'murmuring' broken at a line end; joined."
+ },
+ {
+  "passage": "0403",
+  "find": "sub-\n\nmitted",
+  "replace": "submitted",
+  "why": "p. 485: false paragraph break inside the word 'submitted' broken at a line end; joined."
+ },
+ {
+  "passage": "0404",
+  "find": "love of you. u Think",
+  "replace": "love of you. “ Think",
+  "why": "p. 485: opening quotation mark misread as 'u'."
+ },
+ {
+  "passage": "0404",
+  "find": "wea-\n\nried",
+  "replace": "wearied",
+  "why": "p. 485: false paragraph break inside the word 'wearied' broken at a line end; joined."
+ },
+ {
+  "passage": "0404",
+  "find": "in your minds.” * It",
+  "replace": "in your minds.” It",
+  "why": "p. 485: footnote call mark '*' removed."
+ },
+ {
+  "passage": "0404",
+  "find": "marvel-\n\nlous",
+  "replace": "marvellous",
+  "why": "p. 485: false paragraph break inside the word 'marvellous' broken at a line end; joined."
+ },
+ {
+  "passage": "0404",
+  "find": "con-\n\nsider His",
+  "replace": "consider His",
+  "why": "p. 485: false paragraph break inside the word 'consider' broken at a line end; joined."
+ },
+ {
+  "passage": "0404",
+  "find": "high-\n\nest",
+  "replace": "highest",
+  "why": "p. 485: false paragraph break inside the word 'highest' broken at a line end; joined."
+ },
+ {
+  "passage": "0404",
+  "find": "pre-\n\nsumptuous",
+  "replace": "presumptuous",
+  "why": "p. 485: false paragraph break inside the word 'presumptuous' broken at a line end; joined."
+ },
+ {
+  "passage": "0404",
+  "find": "fol-\n\nlowers",
+  "replace": "followers",
+  "why": "p. 485: false paragraph break inside the word 'followers' broken at a line end; joined."
+ },
+ {
+  "passage": "0404",
+  "find": "de-\n\nscribes",
+  "replace": "describes",
+  "why": "p. 485: false paragraph break inside the word 'describes' broken at a line end; joined."
+ },
+ {
+  "passage": "0404",
+  "find": "caves of the earth.55 * If",
+  "replace": "caves of the earth.” If",
+  "why": "p. 486: closing quotation mark misread as '55'; footnote call mark '*' removed."
+ },
+ {
+  "passage": "0405",
+  "continues": true,
+  "why": "p. 486: starts mid-word, the rest of 'cou-rage' (a line-end break, not a real hyphen); runs on from 0404's last paragraph (no indent)."
+ },
+ {
+  "passage": "0405",
+  "find": "fol-\n\nlow",
+  "replace": "follow",
+  "why": "p. 486: false paragraph break inside the word 'follow' broken at a line end; joined."
+ },
+ {
+  "passage": "0405",
+  "find": "him-\n\nself",
+  "replace": "himself",
+  "why": "p. 486: false paragraph break inside the word 'himself' broken at a line end; joined."
+ },
+ {
+  "passage": "0405",
+  "find": "follow Me.” f In this",
+  "replace": "follow Me.” In this",
+  "why": "p. 486: footnote call mark '†' (read 'f') removed."
+ },
+ {
+  "passage": "0405",
+  "find": "attain-\n\ning",
+  "replace": "attaining",
+  "why": "p. 486: false paragraph break inside the word 'attaining' broken at a line end; joined."
+ },
+ {
+  "passage": "0405",
+  "find": "cheer-\n\nfully",
+  "replace": "cheerfully",
+  "why": "p. 486: false paragraph break inside the word 'cheerfully' broken at a line end; joined."
+ },
+ {
+  "passage": "0405",
+  "find": "exterior life.\n\nt St. Luke ix. 23. * Heb. xi. 36, 37, 38.",
+  "replace": "exterior life.",
+  "why": "p. 486: the page-foot notes ('* Heb. xi. 36, 37, 38.', '† St. Luke ix. 23.') leaked into the text, removed. The book ends here; p. 486 has nothing after the last paragraph (no FINIS) and the next leaf is blank."
+ },
+ {
+  "passage": "0274",
+  "find": "Consider how\n\nthis fall transformed",
+  "replace": "Consider how this fall transformed",
+  "why": "pp. 324–325: one sentence across the page break, left split after the leaked page-foot notes were removed; joined."
+ },
+ {
+  "passage": "0250",
+  "find": "said: ‘‘ He shall rain snares",
+  "replace": "said: “ He shall rain snares",
+  "why": "p. 297: the print opens the quotation with a double opening mark (“ He shall rain snares upon sinners.”); the OCR read it as two single marks. Checked against the page image."
+ },
+ {
+  "passage": "0336",
+  "find": "drink.\"",
+  "replace": "drink.”",
+  "why": "p. 399: the print closes the quotation from Ecclesiasticus with a curly closing double mark (drink.”); the OCR gave a straight \". Checked against the page image."
+ },
+ {
+  "passage": "0336",
+  "find": "manners' sake",
+  "replace": "manners’ sake",
+  "why": "p. 399: same sentence; the print has a curly apostrophe (manners’ sake); the OCR gave a straight one. Checked against the page image."
  }
 ]
