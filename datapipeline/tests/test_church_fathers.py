@@ -108,8 +108,9 @@ def test_split_passages_have_complete_reader_boundaries():
     # with his anti-Manichaean and anti-Donatist works (NPNF1-04); 211 with his
     # anti-Pelagian works (NPNF1-05); 214 with the Sermon on the Mount, the Harmony of the
     # Gospels and the Sermons on Selected Lessons (NPNF1-06); 217 with the Tractates on John,
-    # the homilies on 1 John and the Soliloquies (NPNF1-07).
-    assert len(docs) == 217
+    # the homilies on 1 John and the Soliloquies (NPNF1-07); 218 with the Expositions on the
+    # Psalms (NPNF1-08).
+    assert len(docs) == 218
     for doc in docs:
         groups = defaultdict(list)
         for passage in doc.passages:
@@ -1359,6 +1360,24 @@ def test_npnf107_builds_the_tractates_homilies_and_soliloquies():
     assert "remainder of the Homily is wanting" not in text
     homily_iv = next(p for p in epistle.passages if p.chapter_label.startswith("Homily IV "))
     assert homily_iv.metadata["headings"][0]["role"] == "epigraph"
+
+
+def test_npnf108_builds_the_expositions_on_the_psalms():
+    (psalms,) = build_documents(os.path.join(_SRC, "npnf108.xml"))
+    titles = [w.title for w in psalms.works]
+    # Each psalm a work; Psalm CXIX's Preface and letters, and the parts of XXXVII, XLIX
+    # and LIX, each their own.
+    assert titles[:2] == ["Psalm I", "Psalm II"] and titles[-1] == "Psalm CL"
+    assert "Psalm CXIX, Preface" in titles and "Psalm CXIX, Beth" in titles
+    assert "Psalm XXXVII, Part 3" in titles and "Psalm LIX, Part 2" in titles
+    # Augustine's Preface to Psalm CXIX, which the editors print in a note, is his passage.
+    preface = next(p for p in psalms.passages if p.chapter_label == "Psalm CXIX, Preface")
+    assert preface.content.startswith("I have expounded all the rest of the Psalms")
+    assert preface.content.endswith("to which we have thought it right to make this Preface.")
+    text = "\n".join(p.content for p in psalms.passages)
+    # The psalms' titles from Scripture and the editors' notes on them go.
+    assert "To the end, a psalm of David." not in text and "The author says" not in text
+    assert "saith,\u201c We" not in text and "saith, \u201cWe too have" in text
 
 
 def test_npnf114_builds_the_homilies_on_john_and_hebrews():

@@ -270,6 +270,10 @@ FATHERS_DATES = {
     _CF + "npnf107/iv": (413, "one Easter between 413 and 418", "III (Spanish), Augustine, p. 473"),
     _CF + "npnf107/v": (386, "November 386 to March 387, at Cassiciacum",
                         "III (Spanish), Augustine, p. 425"),
+    # NPNF1-08 (Quasten III, Spanish, p. 474): the Expositions on the Psalms, from 392
+    # (Psalms 1-32) to 416, or after 422 for Psalm 118 (here CXIX).
+    _CF + "npnf108/ii": (392, "392 to 416, or after 422 for Psalm 118 (CXIX)",
+                         "III (Spanish), Augustine, p. 474"),
     _CF + "npnf114/v": (403, "403 or 404", "II (Spanish), John Chrysostom, p. 500"),
     _CF + "npnf113/v.vi": (381, "between 381 and 398", "II (Spanish), John Chrysostom, p. 500"),
 }
@@ -340,7 +344,7 @@ FATHERS_GENRES = {
     **{_CF + k: "commentary" for k in ("third-fourth-century/vi.ii", "third-century-3/iv.iv",
                                        "npnf110/iii", "npnf111/vi", "npnf111/vii",
                                        "npnf112/iv", "npnf112/v",
-                                       "npnf114/iv", "npnf114/v", "npnf106/v", "npnf107/iii", "npnf107/iv",
+                                       "npnf114/iv", "npnf114/v", "npnf106/v", "npnf107/iii", "npnf107/iv", "npnf108/ii",
                                        *(f"npnf113/{d}" for d in ('iii.iii', 'iii.iv', 'iv.iii', 'iv.iv', 'iv.v', 'iv.vi', 'v.iii', 'v.iv', 'v.v', 'v.vi')),
                                        "npnf204/xi.ii")},
     **{_CF + k: "sermon" for k in ("on-the-holy-trinity/iv.vii", "third-century-3/xi.ix",
@@ -481,6 +485,8 @@ TRANSLATION_BY_KEY = {
     "church-fathers/npnf107.xml#iii": "John Gibb and James Innes (1888)",
     "church-fathers/npnf107.xml#iv": "H. Browne, revised by Joseph H. Myers (1888)",
     "church-fathers/npnf107.xml#v": "Charles C. Starbuck (1888)",
+    # NPNF1-08 (5.6a): the title page.
+    "church-fathers/npnf108.xml#ii": "The Oxford translation, condensed by A. Cleveland Coxe (1888)",
     "church-fathers/npnf114.xml#v": "T. Keble, revised by Frederic Gardiner (1890)",
     # NPNF1-13 (5.6a): the Oxford translations (each part's title page and preface).
     "church-fathers/npnf113.xml#iii.iii": "Oxford translation, revised by Gross Alexander (1889)",

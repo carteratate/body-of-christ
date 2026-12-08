@@ -111,6 +111,9 @@ CHURCH_FATHERS = [
      "file": "npnf107.xml",
      "title": "NPNF1-07: Augustine, Homilies on the Gospel of John, Homilies on the First "
               "Epistle of John, Soliloquies"},
+    {"url": "https://ccel.org/ccel/s/schaff/npnf108.xml",
+     "file": "npnf108.xml",
+     "title": "NPNF1-08: Augustine, Expositions on the Psalms"},
     {"url": "https://ccel.org/ccel/s/schaff/npnf114.xml",
      "file": "npnf114.xml",
      "title": "NPNF1-14: Chrysostom, Homilies on the Gospel of St. John and the Epistle to the "

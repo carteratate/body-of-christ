@@ -904,6 +904,27 @@
  },
  {
   "collection": "church-fathers",
+  "file": "npnf108.xml",
+  "div": "ii.i",
+  "title": "Title Page.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf108.xml",
+  "div": "ii.ii",
+  "title": "Editor’s Preface.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf108.xml",
+  "div": "ii.iii",
+  "title": "Advertisement.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
   "file": "npnf104.xml",
   "div": "v.iv.iii",
   "title": "He proves that baptism can be conferred outside the Catholic communion by heretics or schismatics, but that it ought not to be received from them; and that it is of no avail to any while in a state of heresy or schism.",

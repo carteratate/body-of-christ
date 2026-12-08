@@ -552,6 +552,12 @@ Robertson's own judgments, from introductions the build does not read, are copie
 
 **Rule H.** Quasten III (Spanish, ed. Di Berardino, pp. 425, 472 and 473) lists all three works as Augustine's; none is doubted. Genuine.
 
+## Addendum (5.6a, 7 Dec 2026): Augustine (NPNF1-08)
+
+**Rule A.** Augustine is a Doctor; limit 2 passes his works. The Expositions quote no writer outside the Church at length by name. The Donatist council's sentence on the Maximianists (on Psalm LV) is Scripture the council applied (Romans iii. 15-17), unnamed in Augustine's text, and stays his, as Scripture an opponent quotes does; the longer objections are unnamed (Decision log, "Opponents quoted in NPNF1-06").
+
+**Rule H.** Quasten III (Spanish, ed. Di Berardino, p. 474) lists the Enarrationes in Psalmos as Augustine's. Genuine.
+
 ## Addendum (5.6b, 4 Dec 2026): Anselm's Devotions (Webb, 1903) and Gaunilo
 
 Webb translated from Gerberon's edition as Migne reprints it (PL 158; his introduction), which prints under Anselm's name meditations and prayers that are not his. F. S. Schmitt's critical edition (*S. Anselmi Opera omnia*, vol. III, 1946, after Wilmart's *Auteurs spirituels*, 1932) admits 19 prayers and 3 meditations; its apparatus gives each one's Gerberon number ("prius N"). Read on archive.org: Webb's volume (`devotionofsant00anseuoft`) and Schmitt vols. III to V (`sanselmicantuari03anse`, `04anse`, `05anse`).

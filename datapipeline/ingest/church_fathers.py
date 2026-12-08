@@ -421,6 +421,12 @@ NPNF_WORKS = {
                  skip=_NPNF107_HOMILIES_SKIP, style="homilies", works=True),
         NpnfWork("v", "Augustine", "Soliloquies", skip=frozenset({"v.i", "v.ii"}),
                  style="homilies", works=True)),
+    # NPNF1-08: the Expositions on the Psalms, Coxe's condensation of the Oxford
+    # translation; each psalm a work, and each part of Psalm CXIX.
+    "npnf108.xml": (
+        NpnfWork("ii", "Augustine", "Expositions on the Book of Psalms",
+                 skip=frozenset({"ii.i", "ii.ii", "ii.iii"}), style="augustine-psalms",
+                 works=True),),
     # NPNF2-04 beside On the Incarnation (`VOLUME_WORKS`): Athanasius's other works, and
     # the documents by others the volume prints with them (`ingest.npnf204`). The Four
     # Discourses are one document, each Discourse a work.
@@ -1944,6 +1950,43 @@ def _augustine_sermon_head(filename, elem, parent_map=None) -> _Head:
     return _Head(f"{number} (Ben. {expected})", title, head)
 
 
+# NPNF1-08's Expositions on the Psalms: over each, "Psalm I." (and over the first the
+# series' running title and a rule), then the psalm's title from Scripture, which the
+# editors print with their notes ("To the end, a psalm of David."); all go, and the label is
+# the psalm's number. Psalm CXIX (Lat. CXVIII) is expounded in sermons by its Hebrew
+# letters ("Aleph.", "Beth."), each a work of its own after Augustine's Preface.
+_PSALM_BODY_CLASSES = frozenset({"c26", None})
+_PSALM_NUMBER = re.compile(r"^Psalm ([IVXLC]+)\b")
+_PSALM_PARTS = "ii.CXIX."
+# Psalms XXXVII, XLIX and LIX are expounded in sermons preached at different times, printed
+# as parts ("ii.XXXVII.2", "On the Second Part of the Psalm. Preached at another time.").
+_PSALM_PART_DIV = re.compile(r"^ii\.([IVXLC]+)\.(\d+)$")
+
+
+def _augustine_psalm_head(filename, elem, parent_map=None) -> _Head:
+    blocks = [b for b in direct_blocks(elem) if _text(b)]
+    start = next((k for k, b in enumerate(blocks) if b.get("class") in _PSALM_BODY_CLASSES),
+                 None)
+    if start is None:
+        raise ValueError(f"{elem.get('id')}: no text")
+    head = blocks[:start]
+    number, letter = None, None
+    for b in head:
+        m = _PSALM_NUMBER.match(_text(b))
+        if m:
+            number = f"Psalm {m.group(1)}"
+        elif b.get("class") in ("c36", "c37"):
+            letter = _text(b).rstrip(" .")
+    if elem.get("id", "").startswith(_PSALM_PARTS):
+        number = f"Psalm CXIX, {letter or _attr_title(elem)}"
+    elif _PSALM_PART_DIV.match(elem.get("id", "")):
+        m = _PSALM_PART_DIV.match(elem.get("id", ""))
+        number = f"Psalm {m.group(1)}, Part {m.group(2)}"
+    if number is None:
+        raise ValueError(f"{elem.get('id')}: no psalm number")
+    return _Head(number, "", head)
+
+
 def _augustine_treatise_head(filename, elem, parent_map=None) -> _Head:
     if filename == "npnf105.xml":
         return _npnf105_head(elem)
@@ -2518,7 +2561,8 @@ _HEADS = {"athanasius": _athanasius_head, "basil": _basil_head, "lectures": _lec
           "chrysostom": _chrysostom_head, "dionysius": _dionysius_head,
           "homilies": _homily_head, "augustine-letters": _augustine_letter_head,
           "augustine-treatise": _augustine_treatise_head,
-          "augustine-sermons": _augustine_sermon_head}
+          "augustine-sermons": _augustine_sermon_head,
+          "augustine-psalms": _augustine_psalm_head}
 
 
 def _letter_part(filename, letter, parent_map):
@@ -2804,6 +2848,9 @@ def _words_of(text: str) -> list[str]:
 # Volumes whose transcription dropped the space before an opening quotation mark.
 _LOST_QUOTE_SPACE_FILES = frozenset({"npnf106.xml", "npnf107.xml"})
 _LOST_QUOTE_SPACE = re.compile(r"([,;:!?])\u201c(?=[A-Za-z])")
+# NPNF1-08 prints the space after the mark instead ("For Peter saith,\u201c We too have").
+_MISPLACED_QUOTE_SPACE_FILES = frozenset({"npnf108.xml"})
+_MISPLACED_QUOTE_SPACE = re.compile(r"([,;:!?])\u201c (?=[A-Z])")
 # Volumes whose transcription dropped the space a footnote stood before ("require<note>…
 # </note>the aid", "redemption,”<note>…</note>and adoption"): NPNF1-10, in about 1,400
 # places.
@@ -2830,11 +2877,61 @@ _NOTE_BEFORE = ",;:.?!)\u201d\u2019"
 _NOTE_AFTER = "\u201c\u2018("
 
 
+# NPNF1-08: Augustine's own Preface to his sermons on Psalm CXIX (Lat. CXVIII), which the
+# editors print inside their note on the psalm's number ("[The author says: “Preface.—I
+# have expounded…”—C.]"). His words stay (1.8b's rule, Carter, 12 Nov 2026): the note's
+# paragraph becomes a div of its own at the head of the psalm, without the editors'
+# wrapper.
+_PSALM_PREFACE = ("ii.CXIX", "ii.CXIX.i-p2", " Lat. CXVIII. [The author says: \u201cPreface.\u2014",
+                  "\u201d\u2014C.]")
+
+
+def _lift_psalm_preface(root) -> None:
+    div_id, pid, opening, closing = _PSALM_PREFACE
+    parents = {c: p for p in root.iter() for c in p}
+    found = {e.get("id"): e for e in root.iter() if e.get("id") in (div_id, pid)}
+    if pid not in found:
+        return
+    p = found[pid]
+    if parents[p].tag != "note":
+        return                                  # already lifted
+    last = p[-1] if len(p) else None
+    tail = ((last.tail if last is not None else p.text) or "").rstrip()
+    if not (p.text or "").startswith(opening) or not tail.endswith(closing):
+        raise ValueError(f"{pid}: the Preface is not printed as expected")
+    p.text = p.text[len(opening):]
+    if last is not None:
+        last.tail = tail[:-len(closing)]
+    else:
+        p.text = p.text.rstrip()[:-len(closing)]
+    # The note goes from the number line (its caller's place keeps its tail).
+    note = parents[p]
+    holder = parents[note]
+    kids = list(holder)
+    k = kids.index(note)
+    if note.tail:
+        if k:
+            kids[k - 1].tail = (kids[k - 1].tail or "") + note.tail
+        else:
+            holder.text = (holder.text or "") + note.tail
+    holder.remove(note)
+    p.attrib.pop("class", None)
+    p.tail = None
+    div = Element("div3", {"id": f"{div_id}.preface", "title": "Preface"})
+    div.append(p)
+    found[div_id].insert(0, div)
+
+
 def space_notes(filename, root) -> None:
     """Put back the space a footnote stands in for where a volume's transcription lost it
     (`_NOTE_BEFORE`, `_NOTE_AFTER`), so stripping the note does not run the words
     together, and the space before a manuscript count run into the word before it
-    ("ἄλλοι2 mss."). Only for `_SPACED_NOTES`."""
+    ("ἄλλοι2 mss."). Only for `_SPACED_NOTES`.
+
+    Also lifts Augustine's Preface to Psalm CXIX out of the editors' note that prints it
+    (`_lift_psalm_preface`), since the checks read the volume through this too."""
+    if filename == "npnf108.xml":
+        _lift_psalm_preface(root)
     if filename not in _SPACED_NOTES:
         return
     for element in root.iter():
@@ -2891,6 +2988,12 @@ def _npnf_documents(filename, root, parent_map) -> list[Document]:
                 value = getattr(e, attr)
                 if value and "\u201c" in value:
                     setattr(e, attr, _LOST_QUOTE_SPACE.sub(r"\1 " + "\u201c", value))
+    if filename in _MISPLACED_QUOTE_SPACE_FILES:
+        for e in root.iter():
+            for attr in ("text", "tail"):
+                value = getattr(e, attr)
+                if value and "\u201c " in value:
+                    setattr(e, attr, _MISPLACED_QUOTE_SPACE.sub(r"\1 " + "\u201c", value))
     if filename in _QUOTATIONS:
         _split_quotations(filename, root, parent_map)
     if filename == "npnf104.xml":
