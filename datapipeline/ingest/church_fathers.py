@@ -33,7 +33,7 @@ from ingest.common import (_block_text, _build_parent_map, _cf_skippable, _strip
 from ingest.editorial import (PLAIN_CALLERS, RULE_LINE, Editor, Removed, _cut_brackets, _norm,
                                _record, span_sha1, strip_editorial_lines)
 from ingest.editorial_keep import QuoteEdit, kept_quotes
-from ingest import npnf204, npnf206, npnf209, stromata_chadwick
+from ingest import npnf110, npnf204, npnf206, npnf209, stromata_chadwick
 from ingest.thml_doc import (LABEL_MAX_CHARS, ChapterPlan, _chapter_label, _clip,
                              distinct_titles, make_doc)
 
@@ -2601,6 +2601,9 @@ def _npnf_documents(filename, root, parent_map) -> list[Document]:
         npnf206.prepare(root, parent_map)
     if filename == npnf209.FILE:
         npnf209.prepare(root, parent_map)
+    if filename == npnf110.FILE:
+        # Homilies LIII, LIV, LVIII and LXXIX, whose openings CCEL lost (5.6a part 3).
+        npnf110.prepare(root, parent_map)
     divs = {e.get("id"): e for e in root.iter() if e.get("id")}
     listed = {(paragraph, printed) for (f, paragraph), entries in _LISTED_NOTES.items()
               if f == filename for printed, _ in entries}
@@ -2615,6 +2618,8 @@ def _npnf_documents(filename, root, parent_map) -> list[Document]:
     if listed - _LISTED_USED:
         raise ValueError(f"{filename}: listed notes never met (a wrong paragraph?): "
                          f"{sorted(listed - _LISTED_USED)[:5]}")
+    if filename == npnf110.FILE:
+        documents = [npnf110.label_scanned(d) for d in documents]
     return documents
 
 

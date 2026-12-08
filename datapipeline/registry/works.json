@@ -13212,6 +13212,58 @@
     "year": null,
     "genre": null,
     "clavis_ref": null
+   },
+   {
+    "work_key": "iii.homily-LIII",
+    "ordinal": 87,
+    "title": "Homily LIII",
+    "author": "John Chrysostom",
+    "certainty": null,
+    "attribution_note": null,
+    "notes": null,
+    "date_display": null,
+    "year": null,
+    "genre": null,
+    "clavis_ref": null
+   },
+   {
+    "work_key": "iii.homily-LIV",
+    "ordinal": 88,
+    "title": "Homily LIV",
+    "author": "John Chrysostom",
+    "certainty": null,
+    "attribution_note": null,
+    "notes": null,
+    "date_display": null,
+    "year": null,
+    "genre": null,
+    "clavis_ref": null
+   },
+   {
+    "work_key": "iii.homily-LVIII",
+    "ordinal": 89,
+    "title": "Homily LVIII",
+    "author": "John Chrysostom",
+    "certainty": null,
+    "attribution_note": null,
+    "notes": null,
+    "date_display": null,
+    "year": null,
+    "genre": null,
+    "clavis_ref": null
+   },
+   {
+    "work_key": "iii.homily-LXXIX",
+    "ordinal": 90,
+    "title": "Homily LXXIX",
+    "author": "John Chrysostom",
+    "certainty": null,
+    "attribution_note": null,
+    "notes": null,
+    "date_display": null,
+    "year": null,
+    "genre": null,
+    "clavis_ref": null
    }
   ],
   "genre": "commentary",
