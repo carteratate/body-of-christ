@@ -725,7 +725,7 @@ Sources: Quasten vol. IV (ed. Di Berardino), read in the Spanish edition, *Patro
 
 Sources: Quasten vol. I, read in the Spanish edition, *Patrología* I (BAC 1961; archive.org `QUASTENPatrologaI`), Aristides of Athens, pp. 192-195, and the Acts of the Scillitan martyrs, p. 180.
 
-**Rule A.** Aristides: "a man faithful in the profession of our religion" (Eusebius, HE IV 3, 3), an Athenian philosopher who addressed his Apology to Hadrian; no council or pope names him. The Scillitan Acts: the official record of the trial of six Christians of Numidia, beheaded at Carthage on 17 July 180, the oldest dated Latin document of the African Church; an unknown recorder, presumed in communion. Include both.
+**Rule A.** Aristides: "a man faithful in the profession of our religion" (Eusebius, HE IV 3, 3), an Athenian philosopher who addressed his Apology to Hadrian; no council or pope names him. The Scillitan Acts: the official record of the trial at Carthage, on 17 July 180, of Speratus and his companions (six tried; the sentence names twelve, all executed), the oldest dated Latin document of the African Church; an unknown recorder, presumed in communion. Include both.
 
 **Texts.** The Apology survives complete only in the Syriac (translated about 350; the Sinai manuscript of the sixth or seventh century), and in Greek as reworked into the romance of Barlaam and Joasaph, which Dölger gives to John Damascene (Quasten p. 193); papyrus fragments of the original Greek cover chapters 5-6 and 15-16. The Syriac is built; the Barlaam Greek is not (one copy; provisional, 7 Dec 2026).
 
