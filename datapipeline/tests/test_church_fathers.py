@@ -1885,3 +1885,12 @@ def test_npnf206_ezra_preface_keeps_its_extract(jerome):
     assert ezra and ezra[0].startswith("\u201cThe serpent may hiss")
     assert "Cut off my tongue" in ezra[0]
     assert "This Preface is addressed to Domnio" not in ezra[0]
+
+
+def test_npnf209_scripture_notes_in_the_editions_forms_are_footnotes():
+    refs = [f["text"] for d in build_documents(os.path.join(_SRC, "npnf209.xml"))
+            for p in d.passages for f in ((p.metadata or {}).get("footnotes") or [])]
+    assert any(r.startswith("Isai. ") for r in refs)              # Hilary's "Isai."
+    assert any(r.startswith("St. John ") for r in refs)
+    assert not any(r.lower().startswith("ib") for r in refs)     # "Ib." written out
+    assert "St. Matt. xv. 24; cf. x. 6." in refs                 # read to its end
