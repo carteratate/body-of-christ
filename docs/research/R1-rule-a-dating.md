@@ -721,6 +721,14 @@ Sources: Quasten vol. IV (ed. Di Berardino), read in the Spanish edition, *Patro
 
 **Dates.** Quasten: Life of Paulus 375-379, Hilarion 386-390, Malchus 390 (pp. 278-279); Against the Luciferians 382 or a little before, Against John of Jerusalem 397 (pp. 280-281); Against Vigilantius 406, Against the Pelagians 415 (pp. 282-283). Fremantle where Quasten gives none: Against Helvidius c. 383 (p. 334), Against Jovinianus 393 (p. 346). No Church act against Jerome or the writers kept.
 
+## Addendum (5.6a, 7 Dec 2026): Aristides and the Scillitan martyrs (ANF IX)
+
+Sources: Quasten vol. I, read in the Spanish edition, *Patrología* I (BAC 1961; archive.org `QUASTENPatrologaI`), Aristides of Athens, pp. 192-195, and the Acts of the Scillitan martyrs, p. 180.
+
+**Rule A.** Aristides: "a man faithful in the profession of our religion" (Eusebius, HE IV 3, 3), an Athenian philosopher who addressed his Apology to Hadrian; no council or pope names him. The Scillitan Acts: the official record of the trial of six Christians of Numidia, beheaded at Carthage on 17 July 180, the oldest dated Latin document of the African Church; an unknown recorder, presumed in communion. Include both.
+
+**Texts.** The Apology survives complete only in the Syriac (translated about 350; the Sinai manuscript of the sixth or seventh century), and in Greek as reworked into the romance of Barlaam and Joasaph, which Dölger gives to John Damascene (Quasten p. 193); papyrus fragments of the original Greek cover chapters 5-6 and 15-16. The Syriac is built; the Barlaam Greek is not (one copy; provisional, 7 Dec 2026).
+
 ## Files
 
 - `datapipeline/registry/rule_a_R1.json`: 216 entries, as described above, and 16 more for Cyprian's correspondents since 3.1 (232).
