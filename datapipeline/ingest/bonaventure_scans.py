@@ -93,22 +93,57 @@ def strip_calls(text: str) -> str:
     return re.sub(r"[ ]{2,}", " ", _MARKS.sub(_mark, text)).strip()
 
 
-# Quotation marks the OCR spaced, closed up by what stands beside each: a mark after the head,
-# a space, a dash or a bracket and before a word opens; one after a word or a stop and before
-# a space, a stop or the end closes. A mark set off by spaces after a stop or comma closes
-# before a small letter ('simple, " and thus') and opens before a capital ('saying: " Thou').
-_STOP_CLOSES = re.compile(r"""([,.;:?!]) +(["']) +(?=[a-z])""")
-_OPENS = re.compile(r"""(^|[\s—(])(["']) +(?=[A-Za-z])""")
-_CLOSES = re.compile(r"""(?<=[\w,.;:?!—]) +(["'])(?=[\s,.;:?!—)]|$)""")
+def _close_marks(text: str, quote: str) -> str:
+    """One kind of quotation mark closed up to the words it encloses, read in order through
+    the paragraph. A mark glued to the word after it (or after a dash or bracket) opens; one
+    glued to the word before it, or standing before a stop, closes; a mark inside a word is an
+    apostrophe. A mark the OCR set off by spaces on both sides opens after a colon or when no
+    quotation is open, and otherwise closes. Pairing marks in turn would flip them where one
+    quotation sits inside another."""
+    out: list[str] = []
+    open_ = False
+    i = 0
+    while i < len(text):
+        ch = text[i]
+        if ch != quote:
+            out.append(ch)
+            i += 1
+            continue
+        before = text[i - 1] if i else " "
+        after = text[i + 1] if i + 1 < len(text) else " "
+        loose_before = before in " —([" or i == 0
+        loose_after = after == " " or i + 1 == len(text)
+        if not loose_before and not loose_after:
+            opens = None                                  # inside a word: an apostrophe
+        elif loose_before and not loose_after:
+            opens = after not in ",.;:?!)"
+        elif not loose_before:
+            opens = False
+        else:                                             # set off by spaces on both sides
+            prev = "".join(out).rstrip(" ")[-1:]
+            opens = prev == ":" or not open_
+        if opens is None:
+            out.append(ch)
+        elif opens:
+            out.append(ch)
+            while i + 1 < len(text) and text[i + 1] == " ":
+                i += 1
+            open_ = True
+        else:
+            if before == " ":
+                while out and out[-1] == " ":
+                    out.pop()
+            out.append(ch)
+            open_ = False
+        i += 1
+    return "".join(out)
 
 
 def _close_up(text: str) -> str:
-    """The print's spacing: a dash closed up, and quotation marks closed up to the words they
-    enclose (`_OPENS`, `_CLOSES`). Pairing marks in turn would flip them where one quotation
-    sits inside another."""
+    """The print's spacing: a dash closed up, and double then single quotation marks closed up
+    to the words they enclose (`_close_marks`)."""
     text = re.sub(r"[ ]*—[ ]*", "—", text)
-    text = _STOP_CLOSES.sub(r"\1\2 ", text)
-    return _CLOSES.sub(r"\1", _OPENS.sub(r"\1\2", text))
+    return _close_marks(_close_marks(text, '"'), "'")
 
 
 def _text(para_text: str) -> str:

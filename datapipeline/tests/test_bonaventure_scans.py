@@ -1,6 +1,7 @@
 """St. Bonaventure's Life of Saint Francis from its scanned edition (5.6c): the adapter,
 `ingest/bonaventure_scans.py`. The last test reads the frozen text and skips without it."""
 import dataclasses
+import re
 
 import pytest
 
@@ -87,6 +88,9 @@ def test_note_calls_come_off(ocr, clean):
     ("say ' Our Father, Which art", "say 'Our Father, Which art"),
     ('name,—" the least,"—in', 'name,—"the least,"—in'),
     ("the Lord's covenant", "the Lord's covenant"),
+    ('" To the rich man or the poor? " And when', '"To the rich man or the poor?" And when'),
+    ('" This," saith he, " is what I desire"', '"This," saith he, "is what I desire"'),
+    ("for righteousness' sake", "for righteousness' sake"),
 ])
 def test_quotation_marks_close_up_by_what_stands_beside_them(ocr, clean):
     assert B._close_up(ocr) == clean
@@ -112,6 +116,9 @@ def test_the_life_builds_from_its_checked_text():
     text = "\n\n".join(p.content for p in doc.passages)
     assert not B._LONE_CALL.search(text) and "Digitized" not in text
     assert "more than 5,000 Brethren" in text
+    # No quotation mark is left set off by spaces, and none faces the wrong way where a
+    # quotation resumes after "saith he," ("saith he," is" for "saith he, "is").
+    assert not re.search(r' " |\b(?:saith|said|say) \w+(?: \w+)*," [a-z]', text)
     for p in doc.passages:
         assert not problems(p.content, (p.metadata or {}).get("headings", [])), p.anchor
         assert not any(mark in p.content for mark in ("^", "|", "*", "†", "‡")), p.anchor
