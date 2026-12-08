@@ -1,0 +1,340 @@
+"""St. Alphonsus de Liguori's ascetical works read from the Centenary Edition (ed. Eugene
+Grimm; New York: Benziger Brothers, 1886 to 1897; corpus-cleanup 5.6c): one document and
+one PR per volume.
+
+Each volume is read from 1.2f's frozen OCR text, `ocr/texts/<work>.json`, which its config
+(`ocr/works/<work>.json`) cleans from the volume's Internet Archive scan and its tracked
+fixes settle against the page images. Left out (rule G): Grimm's Notice, the contents, the
+index and every page-foot note, Alphonsus's Latin sources and the editor's "—ED." notes
+alike; the clean-up keeps the notes apart, and the figures and marks that call them are
+taken off here. Alphonsus's own dedications, introductions, prayers and hymns stay. Every
+passage carries the scanned-text label (`ocr.label`).
+
+A volume's headings are not guessed from their look. Each volume has an outline,
+`ingest/alphonsus_outline/<work>.json`: its headings in reading order, each with the
+paragraphs that print it, what it is, and how the reader shows it. An entry is
+
+- `drop`: a heading left out (the book's title over Part I);
+- `group`: a Part or a treatise, whose headings open the first section under it;
+- `section`: a meditation, reflection or chapter, the reader's unit (its `key` and
+  `label`); a treatise with no chapters is itself a section;
+- `head`: a heading inside a section (a numbered sub-head, "HYMN." and the hymn's title,
+  a prayer's title), kept in the text and marked.
+
+The build walks the text and the outline together and refuses any heading out of place,
+so a fix that breaks a heading stops the build instead of mislabelling a chapter.
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+import sys
+from dataclasses import dataclass, field
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from headings import mark, paragraphs, with_headings  # noqa: E402
+from identity import PIECE_MARK, anchor as make_anchor  # noqa: E402
+from ingest.common import split_display_passage  # noqa: E402
+from ingest.pieces import piece_reference  # noqa: E402
+from ingest.teresa_scans import MAX_CHARS, strip_marks  # noqa: E402
+from ingest.thml_doc import _clip as clip_label  # noqa: E402
+from model import Document, Passage  # noqa: E402
+from normalize.text import clean_text  # noqa: E402
+from ocr.fixes import read_text  # noqa: E402
+from ocr.label import label_passage  # noqa: E402
+from registry import ANCHOR_SCHEME, resolve_document_id  # noqa: E402
+
+# Registered under `medieval` until 5.1b.4 renames it; published as `theologians`.
+SOURCE = "medieval"
+AUTHOR = "Alphonsus Liguori"
+OUTLINE_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "alphonsus_outline")
+
+
+@dataclass(frozen=True)
+class Volume:
+    work: str            # the OCR work (`ocr/works/<work>.json`) and its outline's name
+    scan: str            # the Internet Archive item
+    slug: str            # the source key's last part and the anchors' first
+    title: str
+    year: int            # the year Alphonsus published the volume's first work
+    genre: str
+    source: str          # the document's `source` line
+    date_display: str | None = None
+
+
+def _source(title: str, volume: str, year: int) -> str:
+    return (f"{title}, by St. Alphonsus de Liguori, Centenary Edition, vol. {volume}, ed. "
+            f"Eugene Grimm (New York: Benziger Brothers, {year}), Internet Archive scan, OCR "
+            "checked against the page images (1.2f)")
+
+
+WAY_OF_SALVATION = Volume(
+    "grimm-alphonsus-way-of-salvation", "thecompleteascet02liguuoft", "way-of-salvation",
+    "The Way of Salvation and of Perfection", 1767, "treatise",
+    _source("The Way of Salvation and of Perfection", "II", 1886))
+VOLUMES = (WAY_OF_SALVATION,)
+
+# A note call: one or two figures set close after a word or its punctuation ("bread.2",
+# "Lord?1"). A figure the text means stands after a space ("chap. 1", "1. Our most").
+_CALL = re.compile(r"(?<=[A-Za-z.,;:!?'’\")\]])\d{1,2}(?=[\s.,;:!?'’\")\]—]|$)")
+# A call the OCR set off by a space ("kindled? 1 And", "Sales 3 set"): figures between
+# spaces, or before a dash or bracket. Alphonsus's own counts stand before a comma ("acts:
+# 1, Of the presence") or a stop ("1. The avoidance") and stay. A volume's PR lists every
+# figure this takes off, to show none is a number the text means ("chap. 8 of").
+_SPACED_CALL = re.compile(r"(?<=[A-Za-z.,;:!?'’\")\]]) \d{1,2}(?=[ —)]|$)")
+
+
+def strip_calls(text: str) -> str:
+    text = _SPACED_CALL.sub("", _CALL.sub("", text))
+    return strip_marks(re.sub(r"[ ]{2,}", " ", text))
+
+
+def _close_marks(text: str, quote: str) -> str:
+    """One kind of quotation mark closed up to the words it encloses, read in order through
+    the paragraph (`bellarmine_scans._close_marks`, copied while neither has merged). A mark
+    glued to the word after it opens; one glued to the word before it, or standing before a
+    stop, closes; one inside a word is an apostrophe; one the OCR set off by spaces opens
+    after a colon or where no quotation is open, and otherwise closes."""
+    out: list[str] = []
+    open_ = False
+    i = 0
+    while i < len(text):
+        ch = text[i]
+        if ch != quote:
+            out.append(ch)
+            i += 1
+            continue
+        before = text[i - 1] if i else " "
+        after = text[i + 1] if i + 1 < len(text) else " "
+        loose_before = before in " —([\n" or i == 0
+        loose_after = after in " —)\n" or i + 1 == len(text)
+        if not loose_before and not loose_after:
+            opens = None
+        elif loose_before and not loose_after:
+            opens = after not in ",.;:?!)"
+        elif not loose_before:
+            opens = False
+        else:
+            prev = "".join(out).rstrip(" ")[-1:]
+            nxt = text[i + 1:].lstrip(" ")[:1]
+            opens = ((prev == ":" and (not open_ or not nxt.islower())) or not open_
+                     or (prev in ",;" and nxt.isupper()))
+        if opens is None:
+            out.append(ch)
+        elif opens:
+            out.append(ch)
+            while i + 1 < len(text) and text[i + 1] == " ":
+                i += 1
+            open_ = True
+        else:
+            if before == " ":
+                while out and out[-1] == " ":
+                    out.pop()
+            out.append(ch)
+            open_ = False
+        i += 1
+    return "".join(out)
+
+
+def _text(para: str) -> str:
+    """A paragraph as the reader shows it: note calls off, dashes and quotation marks
+    closed up, and a printed row of dots kept as an ellipsis."""
+    text = re.sub(r"[ ]*\.{4,}[ ]*", " … ", strip_calls(para))
+    # Two single quotation marks the print sets for a double one ("''Listen").
+    text = text.replace("''", '"')
+    text = re.sub(r"[ ]*—[ ]*", "—", text)
+    return _close_marks(_close_marks(text, '"'), "'")
+
+
+@dataclass
+class _Para:
+    text: str
+    pages: list[str]
+    source: str
+    also: list[str] = field(default_factory=list)
+
+    def from_passage(self, passage_id: str) -> bool:
+        return passage_id == self.source or passage_id in self.also
+
+
+def _join(paragraph: str, rest: str) -> str:
+    """A paragraph and its continuation in the next passage: verse goes on line by line, and
+    a word the printer broke across them is joined whole."""
+    if "\n" in paragraph:
+        return f"{paragraph}\n{rest}"
+    if re.search(r"[a-z]-$", paragraph) and rest[:1].islower():
+        return paragraph[:-1] + rest
+    return f"{paragraph} {rest}"
+
+
+def read_paragraphs(data: dict) -> list[_Para]:
+    """The volume's paragraphs in order; a passage that opens inside the paragraph before it
+    (`continues`) is joined to it. A passage left empty (only page-foot notes) has none."""
+    out: list[_Para] = []
+    for p in data["passages"]:
+        for k, q in enumerate(t.strip() for t in p["text"].split("\n\n")):
+            if not q:
+                continue
+            if k == 0 and p.get("continues") and out:
+                out[-1].text = _join(out[-1].text, q)
+                out[-1].also.append(p["id"])
+                out[-1].pages += [pg for pg in p["pages"] if pg not in out[-1].pages]
+                continue
+            out.append(_Para(q, list(p["pages"]), p["id"]))
+    return out
+
+
+def load_outline(work: str) -> list[dict]:
+    with open(os.path.join(OUTLINE_DIR, f"{work}.json"), encoding="utf-8") as f:
+        return json.load(f)
+
+
+@dataclass
+class _Section:
+    key: str
+    label: str
+    short: str
+    paragraphs: list[str] = field(default_factory=list)
+    heads: dict[int, int] = field(default_factory=dict)   # paragraph index → level
+    pages: list[str] = field(default_factory=list)
+
+    def add(self, para: _Para, text: str, level: int | None = None) -> None:
+        if level:
+            self.heads[len(self.paragraphs)] = level
+        self.paragraphs.append(text)
+        for page in para.pages:
+            if page and page not in self.pages:
+                self.pages.append(page)
+
+
+def sections(volume: Volume, data: dict, outline: list[dict] | None = None,
+             trace: list[tuple[_Para, str, str]] | None = None) -> list[_Section]:
+    """The volume's sections in order. `trace`, where given, gets each paragraph as the
+    build sets it: (the paragraph read, its text, its role: text, heading or dropped)."""
+    outline = outline if outline is not None else load_outline(volume.work)
+    paras = read_paragraphs(data)
+    trace = trace if trace is not None else []
+    out: list[_Section] = []
+    held: list[tuple[_Para, str, int]] = []   # a group's headings, for its first section
+    i = k = 0
+    while k < len(paras):
+        entry = outline[i] if i < len(outline) else None
+        printed = entry["paras"] if entry else []
+        if entry and [p.text for p in paras[k:k + len(printed)]] == printed:
+            shown = entry.get("show", printed)
+            kind, level = entry["kind"], entry.get("level", 1)
+            for para, text in zip(paras[k:k + len(printed)], [*shown, *[None] * len(printed)]):
+                if kind == "drop" or text is None:
+                    trace.append((para, para.text, "dropped"))
+                elif kind == "group":
+                    held.append((para, text, level))
+                    trace.append((para, text, "heading"))
+                elif kind == "section":
+                    if para is paras[k]:
+                        out.append(_Section(entry["key"], entry["label"],
+                                            entry.get("short", entry["label"])))
+                        for p, t, lv in held:
+                            out[-1].add(p, t, lv)
+                        held.clear()
+                    out[-1].add(para, text, level)
+                    trace.append((para, text, "heading"))
+                else:                                  # head
+                    if not out or held:
+                        raise ValueError(f"{volume.title}: {text!r} outside a section")
+                    out[-1].add(para, text, level)
+                    trace.append((para, text, "heading"))
+            k += len(printed)
+            i += 1
+            continue
+        if not out or held:
+            raise ValueError(f"{volume.title}: text outside a section, or a heading out of "
+                             f"place: {paras[k].text[:80]!r} (next heading {printed!r})")
+        text = _text(paras[k].text)
+        out[-1].add(paras[k], text)
+        trace.append((paras[k], text, "text"))
+        k += 1
+    if i != len(outline) or held:
+        raise ValueError(f"{volume.title}: outline entry {i} of {len(outline)} not found: "
+                         f"{outline[i]['paras'] if i < len(outline) else held!r}")
+    if empty := [s.key for s in out if len(s.heads) == len(s.paragraphs)]:
+        raise ValueError(f"{volume.title}: sections with no text: {empty}")
+    return out
+
+
+def _pieces(paragraphs: list[str], heads: frozenset[int]) -> list[tuple[int, str]]:
+    """Paragraphs packed up to `MAX_CHARS`, a longer one cut on its own; headings never end a
+    piece: they go on with the text under them."""
+    out: list[tuple[int, list[int]]] = []
+    current: list[int] = []
+    for i, para in enumerate(paragraphs):
+        size = len("\n\n".join(paragraphs[j] for j in current + [i]))
+        if current and size > MAX_CHARS:
+            held = []
+            while current and current[-1] in heads:
+                held.insert(0, current.pop())
+            if current:
+                out.append((current[0], current))
+            current = held
+        current.append(i)
+    if current:
+        out.append((current[0], current))
+    pieces: list[tuple[int, str]] = []
+    for first, idx in out:
+        text = "\n\n".join(paragraphs[j] for j in idx)
+        pieces += [(first, t) for t in split_display_passage(text, MAX_CHARS)]
+    return pieces
+
+
+def source_key(volume: Volume) -> str:
+    return f"theologians/{volume.scan}/{volume.slug}"
+
+
+def build_document(volume: Volume, data: dict | None = None,
+                   outline: list[dict] | None = None) -> Document:
+    data = data if data is not None else read_text(volume.work)
+    did = resolve_document_id(SOURCE, source_key(volume), (SOURCE, volume.slug))
+    passages: list[Passage] = []
+    for section in sections(volume, data, outline):
+        chapter_key = make_anchor(volume.slug, *section.key.split("/"))
+        heads = {clean_text(section.paragraphs[j]): lv for j, lv in section.heads.items()}
+        pieces = _pieces(section.paragraphs, frozenset(section.heads))
+        label = clip_label(section.label)
+        seen: dict[int, int] = {}
+        for n, (first, body) in enumerate(pieces, 1):
+            seen[first] = seen.get(first, 0) + 1
+            anchor = chapter_key if n == 1 else (
+                f"{chapter_key}{PIECE_MARK}p{first + 1}"
+                + (f"-{seen[first]}" if seen[first] > 1 else ""))
+            content = "\n\n".join(clean_text(q) for q in body.split("\n\n"))
+            marks = [mark(a, b, level=heads[content[a:b]])
+                     for a, b in paragraphs(content) if content[a:b] in heads]
+            passage = Passage(
+                content=content,
+                reference=piece_reference(f"{volume.title}, {section.short}",
+                                          None, None, n, len(pieces)),
+                anchor=anchor, chapter_key=chapter_key, chapter_label=label,
+                position=len(passages), unit_label=None,
+                metadata=with_headings({"pages": section.pages}, marks))
+            passages.append(label_passage(passage, data["metadata"]["scan_id"]))
+    return Document(
+        id=did, collection=SOURCE, title=volume.title, author=AUTHOR, year=volume.year,
+        metadata={"source": volume.source, "source_key": source_key(volume),
+                  # The scan lies in `sources/theologians/`, beside this source key's folder.
+                  "source_file": f"../theologians/{volume.scan}/",
+                  "url": f"https://archive.org/details/{volume.scan}",
+                  "genre": volume.genre, "anchor_scheme": ANCHOR_SCHEME},
+        passages=passages, date_display=volume.date_display)
+
+
+def reader_view(data: dict, passage_id: str) -> list[tuple[str, str]]:
+    """A checked passage as the build sets it, for the check page (1.2f)."""
+    volume = next(v for v in VOLUMES if v.work == data["work"])
+    trace: list[tuple[_Para, str, str]] = []
+    sections(volume, data, trace=trace)
+    return [(clean_text(text), role) for para, text, role in trace
+            if para.from_passage(passage_id)]
+
+
+def build_documents() -> list[Document]:
+    return [build_document(v) for v in VOLUMES]
