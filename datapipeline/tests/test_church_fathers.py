@@ -104,10 +104,10 @@ def test_split_passages_have_complete_reader_boundaries():
     # Demonstrations (NPNF2-13, 5.6a part 2; the Epiphany's Hymn II left out as a duplicate);
     # 204 with Jerome's letters, nine treatises and prefaces (NPNF2-06);
     # 205 with Augustine's Letters (NPNF1-01); 209 with Vincent's Commonitory and
-    # Cassian's three works (NPNF2-11); 216 with Sulpicius Severus's four works, the
-    # Pseudo-Sulpician letters and the two Pelagian letters to Claudia (built only to be
-    # recorded as left out).
-    assert len(docs) == 216
+    # Cassian's three works (NPNF2-11); 214 with Sulpicius Severus's four works and the
+    # Pseudo-Sulpician letters (two more, the Pelagian letters to Claudia, are built only to
+    # be recorded as left out).
+    assert len(docs) == 214
     for doc in docs:
         groups = defaultdict(list)
         for passage in doc.passages:
