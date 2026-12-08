@@ -88,11 +88,9 @@ describe("genre and issuer filter (5.1a)", () => {
     const count = (genre: string, issuer?: string) => Object.entries(documents[genre] ?? {})
       .filter(([pope]) => issuer === undefined || pope === issuer)
       .reduce((n, [, k]) => n + k, 0);
-    expect(kinds()).toEqual([
-      ["Encyclical", "encyclical"], ["Apostolic exhortation", "apostolic-exhortation"],
-      ["Apostolic letter", "apostolic-letter"], ["Apostolic constitution", "apostolic-constitution"],
-      ["Motu proprio", "motu-proprio"], ["Other", "other"],
-    ].map(([label, genre]) => `${label}${count(genre)}`));
+    // In the generated list's order, most documents first.
+    expect(kinds()).toEqual(COLLECTION_SCOPES.papal.genres.map(
+      ({ label, value }) => `${label}${count(value)}`));
 
     fireEvent.click(screen.getByRole("button", { name: "Only Boniface VIII" }));
     expect(kinds()).toEqual(
