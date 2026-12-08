@@ -9901,6 +9901,28 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/bernarddeclirvau00bernuoft/bernarddeclirvau00bernuoft_djvu.xml",
+  "sha256": "c5329e97e74202b22e6be56e0d5cf4d4f3d49ea23ef1f87c6a55085012e5e40d",
+  "bytes": 4318171,
+  "url": "https://archive.org/download/bernarddeclirvau00bernuoft/bernarddeclirvau00bernuoft_djvu.xml",
+  "acquired": "2026-12-07",
+  "hashed_on": "2026-12-07",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/bernarddeclirvau00bernuoft/bernarddeclirvau00bernuoft_page_numbers.json",
+  "sha256": "5855a5cf9a06acb75de87d024437a686f9cab69ac8c5136cd30d36149f734cc2",
+  "bytes": 30736,
+  "url": "https://archive.org/download/bernarddeclirvau00bernuoft/bernarddeclirvau00bernuoft_page_numbers.json",
+  "acquired": "2026-12-07",
+  "hashed_on": "2026-12-07",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/bookfoundations00teregoog/bookfoundations00teregoog.pdf",
   "sha256": "33c33aa97cba2f017b6002ef06f3591fe538de32ac7527b034c94c4cdddeaae1",
   "bytes": 11754065,
