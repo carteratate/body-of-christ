@@ -10779,6 +10779,28 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/theartofdyingwel00belluoft/theartofdyingwel00belluoft_djvu.xml",
+  "sha256": "003b0b213a7c018e11f565f3b08bcc4f003532beee353c06d2955b87a04219e3",
+  "bytes": 2865789,
+  "url": "https://archive.org/download/theartofdyingwel00belluoft/theartofdyingwel00belluoft_djvu.xml",
+  "acquired": "2026-12-08",
+  "hashed_on": "2026-12-08",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/theartofdyingwel00belluoft/theartofdyingwel00belluoft_page_numbers.json",
+  "sha256": "34b4f725725e69ccc46e71684b5e6754bdb3c6b0675139b81763d74de799a9fb",
+  "bytes": 27558,
+  "url": "https://archive.org/download/theartofdyingwel00belluoft/theartofdyingwel00belluoft_page_numbers.json",
+  "acquired": "2026-12-08",
+  "hashed_on": "2026-12-08",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/therese-autobio.xml",
   "sha256": "efa45a4a96f66835f663c88c982795f2b6b5372f0628761831caeb8d5fadc463",
   "bytes": 681615,
