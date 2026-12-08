@@ -1354,3 +1354,34 @@ def test_the_check_page_shows_how_readers_will_see_a_passage(workdir, sources, m
         raise ImportError("no module named ingest.anything")
     monkeypatch.setattr("ocr.serve.import_module", missing)
     assert "How readers will see it: unavailable" in render([workdir])
+
+
+# --- Lost line-end hyphens (the Centenary Edition's Toronto scans, 5.6c) -----------------
+
+def test_a_lost_line_end_hyphen_joins_a_word_only_where_the_work_says_so():
+    # The print sets "Noth-" / "ing," and "him-" / "self"; the OCR read neither hyphen.
+    lines = ["or to acquire an estate. Noth", "ing, however, that will end",
+             "with time. Have pity on him", "self and on himself alike, for",
+             "the grace is given to me", "and to me alone it is given."]
+    page = _body(lines)
+    assert "Noth ing" in clean_pages([page]).paragraphs[0].text
+    result = clean_pages([page], lost_hyphens=True)
+    text = result.paragraphs[0].text
+    assert "estate. Nothing, however" in text          # "Noth" is no word
+    assert "pity on himself and on himself" in text    # printed whole, never as "him self"
+    assert "given to me and to me alone" in text       # "tome" is a word, never printed
+    assert {h.broken: h.reason for h in result.hyphens if h.joined} == {
+        "Noth|ing": "lost hyphen: a part is no word",
+        "him|self": "lost hyphen: never two words"}
+    assert make_config().lost_hyphens is False
+
+
+def test_a_lost_hyphen_printed_both_ways_stays_two_words_and_is_logged():
+    lines = ["the soul that would be loved by God, my be", "loved Jesus, my beloved, and",
+             "Capitals after a break open words: Saint", "Peter and Paul."]
+    result = clean_pages([_body(lines)], lost_hyphens=True)
+    text = result.paragraphs[0].text
+    assert "my be loved Jesus" in text
+    assert "Saint Peter" in text
+    assert [(h.broken, h.reason) for h in result.hyphens] == [
+        ("be|loved", "doubtful: both ways in the work")]
