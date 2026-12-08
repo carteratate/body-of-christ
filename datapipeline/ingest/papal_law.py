@@ -63,6 +63,10 @@ HISTORY: dict[str, tuple[str | None, str]] = {
     "summorum-pontificum": (
         "traditionis-custodes",
         "Superseded text, kept as history: Traditionis Custodes (2021) abrogated it."),
+    "ecclesiae-sanctae": (
+        None,
+        "Superseded text, kept as history: its norms were given by way of experiment until the "
+        "new Code of Canon Law was promulgated, in 1983."),
     "officiorum-ac-munerum": (
         None,
         "Superseded text, kept as history: the 1917 Code of Canon Law replaced its general "
@@ -72,6 +76,11 @@ HISTORY: dict[str, tuple[str | None, str]] = {
         "Superseded text, kept as history: the definitive text of 2023 replaced these "
         "norms, given for three years ad experimentum."),
 }
+
+
+# Laws whose page prints no note callers, so a "(5)" in the text is an item's number, not a
+# caller (Ecclesiae Sanctae's subclauses).
+NO_CALLERS = frozenset({"ecclesiae-sanctae"})
 
 
 def manifest() -> list[dict]:
@@ -93,10 +102,14 @@ def build_document(entry: dict) -> Document:
     else:
         with open(os.path.join(_SRC, entry["file"]), "rb") as f:
             soup = BeautifulSoup(f.read(), "lxml")
-        toks = papal_common.tokens(soup, entry["slug"], articles=True)
+        # A law whose norms number by division (Ecclesiae Sanctae's three sets) is read by
+        # division, not by article.
+        toks = papal_common.tokens(soup, entry["slug"],
+                                   articles=entry["slug"] not in papal_common._PARTED)
         doc = papal_common.document_from_tokens(
             entry, COLLECTION, toks,
-            metadata={"source_file": f"../{SOURCE_DIR}/{entry['file']}"})
+            metadata={"source_file": f"../{SOURCE_DIR}/{entry['file']}"},
+            callers=entry["slug"] not in NO_CALLERS)
     if entry["slug"] in HISTORY:
         for p in doc.passages:
             p.searchable = False

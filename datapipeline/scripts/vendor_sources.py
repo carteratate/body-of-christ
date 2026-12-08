@@ -1008,6 +1008,8 @@ LEGISLATION = [
      "https://www.vatican.va/content/paul-vi/en/motu_proprio/documents/hf_p-vi_motu-proprio_19640125_sacram-liturgiam.html"),
     ("Apostolica Sollicitudo", "Pope Paul VI", 1965, "motu-proprio",
      "https://www.vatican.va/content/paul-vi/en/motu_proprio/documents/hf_p-vi_motu-proprio_19650915_apostolica-sollicitudo.html"),
+    ("Ecclesiae Sanctae", "Pope Paul VI", 1966, "motu-proprio",
+     "https://www.vatican.va/content/paul-vi/en/motu_proprio/documents/hf_p-vi_motu-proprio_19660806_ecclesiae-sanctae.html"),
     ("Sacrum Diaconatus Ordinem", "Pope Paul VI", 1967, "motu-proprio",
      "https://www.vatican.va/content/paul-vi/en/motu_proprio/documents/hf_p-vi_motu-proprio_19670618_sacrum-diaconatus.html"),
     ("Mysterii Paschalis", "Pope Paul VI", 1969, "motu-proprio",

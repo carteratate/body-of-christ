@@ -8443,6 +8443,16 @@
  },
  {
   "collection": "papal-law",
+  "path": "papal-law/ecclesiae-sanctae.html",
+  "sha256": "0965c8ab54f0de8410360c4d79efd69af2cd89b488476cc5dabe62fd86c1cd8b",
+  "bytes": 115188,
+  "url": "https://www.vatican.va/content/paul-vi/en/motu_proprio/documents/hf_p-vi_motu-proprio_19660806_ecclesiae-sanctae.html",
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-06",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-law",
   "path": "papal-law/episcopalis-communio.html",
   "sha256": "007553fc005c1976ad650a8df10b96442debc1a74ee7a897d6dfeaf389e555eb",
   "bytes": 87690,
@@ -8504,8 +8514,8 @@
  {
   "collection": "papal-law",
   "path": "papal-law/manifest.json",
-  "sha256": "276119b332f80efa22b90c71e5a72f200ca6ce548ea39de2088cd088b61b789b",
-  "bytes": 19519,
+  "sha256": "b95dea1153ba11ace485ab6fb601b647ebe98d2f1e09ffd9a01ee3bc4a2f61d5",
+  "bytes": 19944,
   "url": null,
   "acquired": "2026-12-06",
   "hashed_on": "2026-12-06",

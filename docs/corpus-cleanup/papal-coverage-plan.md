@@ -145,7 +145,7 @@ unsearchable, linked to what replaced it, as 5.4 did for UDG's 1996 text.
 | Pius XII | 1948 | *Primo Feliciter* (secular institutes) | |
 | Paul VI | 1964 | *Sacram Liturgiam* | liturgical |
 | Paul VI | 1965 | *Apostolica Sollicitudo* (Synod of Bishops) | history: replaced by *Episcopalis Communio* (2018) |
-| Paul VI | 1966 | *Ecclesiae Sanctae* (norms for the council's decrees) | |
+| Paul VI | 1966 | *Ecclesiae Sanctae* (norms for the council's decrees) | history: its norms held by way of experiment until the 1983 Code |
 | Paul VI | 1967 | *Sacrum Diaconatus Ordinem* | |
 | Paul VI | 1969 | *Missale Romanum* | liturgical |
 | Paul VI | 1969 | *Mysterii Paschalis* (calendar) | liturgical |
@@ -710,9 +710,8 @@ row a papal document's:
 - The pages are vendored in `sources/papal-law/` (`LEGISLATION` in `scripts/vendor_sources.py`), a
   directory that is no collection's, as `sources/theologians/` is; the documents are Church law's,
   built after *Universi Dominici Gregis* (`publication.SOURCE_BUILDS["church-law"]`). Section 1's
-  table names 45 texts: all but *Ecclesiae Sanctae* (1966) are here. Its four sets of norms, one per
-  council decree, each number their parts and paragraphs from 1 again inside parts of their own, so
-  the reader needs its structure set out by hand; it follows in its own PR.
+  table names 45 texts: all but *Ecclesiae Sanctae* (1966) are here. Its three sets of norms, for four of the council's
+  decrees, each number from 1 again, so it follows in its own PR (built below).
 - Each page is read by the papal parser with `articles` (`papal_common.tokens`): the introduction
   as any papal document's, then one passage per article, cited as the law cites it ("Art. 12",
   "Can. 1671", "Art. V" where the articles are Roman numerals: "V", "V. …", "V . …" or "Art. V -",
@@ -761,6 +760,35 @@ row a papal document's:
 - Rule E flags six runs in six documents, kept as printed (Carter, 5 December 2026; Decision log
   "Foreign text in the popes' laws"): five quotations and titles, and *Authenticum Charismatis*'
   canon 579, printed only in Latin, the law the letter enacts.
+
+**Built: *Ecclesiae Sanctae*, its own PR (6 December 2026; build only, not published)** on
+`feat/papal-law-es`, stacked on phase 4's second PR. Paul VI's motu proprio of 1966 implementing
+four of the council's decrees: 1 document and 115 passages in Church law, registered as item
+`papal-coverage-3b` with a rights row on the LEV vatican.va basis, as the other laws have.
+
+- **History (rule F):** the letter gives its norms "by way of experiment, that is until the new
+  Code of Canon Law is promulgated", so since 1983 they are history. Every passage is unsearchable,
+  with a note and no successor, as *Ecclesia Dei*'s is (`papal_law.HISTORY`).
+
+- **Its structure:** the letter, then three sets of norms. Set I covers *Christus Dominus* and
+  *Presbyterorum Ordinis* (1–43), set II *Perfectae Caritatis* (1–44, in two Parts), and set III
+  *Ad Gentes* (1–24). Each set numbers from 1, so the norms are cited "I, §1" to "III, §24".
+  This is the reading by division that *the Year of Consecrated Life*'s letter already uses
+  (`papal_common._PARTED`), not the articles mode. It needed three generalisations:
+  - **No greeting:** the letter has none, so after its masthead its paragraphs, dating line and
+    signature are one preface. Before, the dating line was lost.
+  - **What counts as a set:** a heading "II. …" in capitals opens a set only where its norms
+    number from 1 again. Set II's subsections, such as "III. Mortification (NOS. 5 AND 12 OF THE
+    DECREE …)", stay its chapters.
+  - **Prefaces:** a set's introduction of several paragraphs is one preface.
+- **Its headings:** a heading in bold capitals followed by the bracketed decree it implements,
+  not in bold ("THE POWER OF DIOCESAN BISHOPS (No. 8 of The Decree Christus Dominus)"), is a
+  heading and a chapter, its citation's case notwithstanding (`_bold_head_cited`,
+  `_shouting_head`). The note-caller rule R12 reads "NO. 16" in capitals as a reference.
+- **No other document changes:** every papal, Church law, councils and Roman Curia passage's
+  label and text is unchanged by these rules.
+- **Coverage:** 99.63%. The four decree titles in its masthead are not text.
+- **Source links:** 4 of its 115 passages share a fragment with another and keep the plain URL.
 
 ### Phase 4: printed English for texts vatican.va lacks
 
