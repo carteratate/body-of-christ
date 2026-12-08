@@ -110,6 +110,11 @@ SUSO_LIFE_NOTE = ("Written in the third person about \"the Servitor\" and finish
 WISDOM_NOTE = ("Translated from Cardinal Diepenbrock's German, with Walter Hilton's \"Parable "
                "of the Pilgrim\", from the Scale of Perfection in Augustine Baker's "
                "abridgement, set before it.")
+# Wikisource's proofread transcription of the 1918 edition's pp. 91 and 92 (Nos. 73 and 74),
+# by the revision read (`ThmlWork.supplement`; the lock's URLs).
+HOPKINS_1918_PAGES = {
+    "hopkins-1918/page-110.wiki": "https://en.wikisource.org/w/index.php?title=Page:Poems_of_Gerard_Manley_Hopkins,_1918.djvu/110&action=raw&oldid=6582297",
+    "hopkins-1918/page-111.wiki": "https://en.wikisource.org/w/index.php?title=Page:Poems_of_Gerard_Manley_Hopkins,_1918.djvu/111&action=raw&oldid=13174676"}
 UNKNOWN_EROS_NOTE = ("First published in 1877; this is the third edition (1890), to which "
                      "Patmore added Amelia and his other poems in the same verse.")
 THOMPSON_SELECTED_NOTE = ("Only the six poems first collected here, after his death; the "
@@ -159,6 +164,16 @@ class ThmlWork:
     # Lines of a Gutenberg text read otherwise before it is cut into paragraphs (a table
     # whose heads wrap into its rows): (printed, read), `gutenberg_text.book_text`.
     book_fixes: tuple[tuple[str, str], ...] = ()
+    # (pages, paragraph): Wikisource pages under sources/theologians/ of text the
+    # transcription lacks, put in before that paragraph (`gutenberg_text.supplemented`).
+    supplement: tuple[tuple[str, ...], str] | None = None
+
+    def supplement_path(self, base: str = _SRC) -> tuple[tuple[str, ...], str] | None:
+        """The supplement's pages under `base`, the folder the work's file is read from."""
+        if self.supplement is None:
+            return None
+        pages, before = self.supplement
+        return tuple(os.path.join(base, p) for p in pages), before
 
     @property
     def source_key(self) -> str:
@@ -2885,8 +2900,9 @@ def _balmes_chapters(root):
 
 # Poems of Gerard Manley Hopkins, now first published, edited with notes by Robert Bridges
 # (Humphrey Milford, 1918; Project Gutenberg eBook 22403): Hopkins's preface on his prosody,
-# the Poems of 1876-1889 (Nos. 4 to 51) and the Unfinished Poems and Fragments (53 to 72;
-# the edition's 73 and 74, two drafts from his papers, are not in the transcription),
+# the Poems of 1876-1889 (Nos. 4 to 51) and the Unfinished Poems and Fragments (53 to 74;
+# 73 and 74, two drafts from his papers, which the transcription lacks, are added from
+# Wikisource's proofread transcription of the 1918 edition's scan, `ThmlWork.supplement`),
 # each poem a chapter labelled by Bridges's number and its title, or its first line
 # ("41. No worst, there is none"). A section's heading leads its first poem; a poem's
 # number and title lead it, level 1, and its subtitle, a part ("PART THE FIRST") or an
@@ -4639,6 +4655,9 @@ WORKS: tuple[ThmlWork, ...] = (
              year=1889, translation=None, chapters=_hopkins_chapters, genre="poem",
              title_classes=frozenset({_HEADING_CLASS}), ebook=22403, notes=HOPKINS_NOTE,
              verse="(7) EARLY POEMS",
+             # Nos. 73 and 74, which the transcription lacks, from the 1918 scan (Carter,
+             # 6 Dec 2026), before Bridges's notes.
+             supplement=(tuple(HOPKINS_1918_PAGES), "EDITOR'S NOTES"),
              note_style=gutenberg_text.NoteStyle(
                  marks=re.compile(r"\([1-7]\) ?+(?![Ii]t )|\* \(\*[^)]*\)"))),
     ThmlWork(file="pg50436.txt", url="https://www.gutenberg.org/cache/epub/50436/pg50436.txt",
@@ -4731,7 +4750,7 @@ _WORK_TITLES = {("suso-wisdom.xml", "ii.iv"): "Preface",
 def build_work(work: ThmlWork) -> Document:
     path = os.path.join(_SRC, work.file)
     root = (gutenberg_text.read_root(path, work.note_style, work.verse, work.columns,
-                                     work.book_fixes) if work.ebook
+                                     work.book_fixes, work.supplement_path()) if work.ebook
             else _read_root(path))
     chapters = work.chapters(root)
     _verse_blocks([div for _, div, _ in chapters], work)

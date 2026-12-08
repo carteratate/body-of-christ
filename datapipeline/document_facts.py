@@ -77,6 +77,10 @@ GENRES = {"catechism/compendium": "compendium",
 # One credit naming every edition a document holds (Carter's answer 5A). Each starts
 # with the main row's credit line, which `test_document_facts` checks.
 COMBINED_CREDITS = {
+    # Hopkins's Nos. 73 and 74, which Project Gutenberg's transcription lacks (Carter, 6 Dec
+    # 2026).
+    "medieval/theologians-pg22403-txt":
+        "Sourced via Project Gutenberg; Nos. 73 and 74 via Wikisource",
     # Stromata III, which ANF left in Latin, in Chadwick's English (#399; Carter, 21 Nov
     # 2026).
     "church-fathers/second-century/vi.iv":

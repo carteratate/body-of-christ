@@ -303,14 +303,53 @@ def match_notes(texts: list[str], notes: list[tuple[str, str, int]], style: Note
     return out
 
 
+def wikisource_page(raw: str) -> list[tuple[str, bool]]:
+    """A Wikisource "Page:" transcription of a page of verse, as `paragraphs` gives a book:
+    a poem's number alone is a paragraph, a stanza is verse (its lines joined by a line
+    break). The page's header and footer (`<noinclude>`), images, the editor's row of dots
+    (`{{separator}}`) and layout templates go; small capitals (`{{sc|Thee}}`) are set in
+    capitals, as the Gutenberg texts set an opening word."""
+    text = re.sub(r"<noinclude>.*?</noinclude>", "", raw, flags=re.S)
+    text = re.sub(r"\{\{center\|1=\[\[Image:[^\]]*\]\]\}\}|\{\{separator\|\d+\}\}|\{\{nop\}\}",
+                  "", text)
+    text = re.sub(r"\{\{center\|\{\{larger\|([^}]*)\}\}\}\}", r"\1", text)
+    text = re.sub(r"\{\{sc\|([^}]*)\}\}", lambda m: m.group(1).upper(), text)
+    text = text.replace("{{block center|", "").replace("}}", "").replace("<br />", "")
+    out = []
+    for block in re.split(r"\n[ \t]*\n", text):
+        lines = [line.strip() for line in block.splitlines() if line.strip()]
+        if lines:
+            out.append(("\n".join(lines), False))
+    return out
+
+
+def supplemented(paras: list[tuple[str, bool]],
+                 supplement: tuple[tuple[str, ...], str] | None) -> list[tuple[str, bool]]:
+    """`paras` with a supplement's paragraphs put in before the paragraph `before`, for
+    `supplement` = (pages, before): text the transcription lacks, from Wikisource's
+    proofread transcription of the same edition's scan, a page a file (5.6b's Hopkins
+    Nos. 73 and 74; `wikisource_page`)."""
+    if supplement is None:
+        return paras
+    pages, before = supplement
+    added = []
+    for page in pages:
+        with open(page, encoding="utf-8") as f:
+            added += wikisource_page(f.read())
+    k = [text for text, _ in paras].index(before)
+    return paras[:k] + added + paras[k:]
+
+
 def read_root(path: str, style: NoteStyle | str | None, verse: bool | int | str = False,
               columns: tuple[tuple[str, tuple[int, ...]], ...] = (),
-              fixes: tuple[tuple[str, str], ...] = ()) -> Element:
+              fixes: tuple[tuple[str, str], ...] = (),
+              supplement: tuple[tuple[str, ...], str] | None = None) -> Element:
     with open(path, encoding="utf-8", newline="") as f:
         raw = f.read().replace("\r\n", "\n")
     if isinstance(style, str):
         style = NoteStyle(heading=style)
-    paras, notes = split_notes(paragraphs(book_text(raw, columns, fixes), verse), style)
+    paras, notes = split_notes(
+        supplemented(paragraphs(book_text(raw, columns, fixes), verse), supplement), style)
     called = match_notes([text for text, _ in paras], notes, style) if style else {}
     root = Element("ThML")
     div = Element("div1", {"id": "text"})
