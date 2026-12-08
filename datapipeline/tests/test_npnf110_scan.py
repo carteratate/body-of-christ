@@ -75,7 +75,5 @@ def test_the_four_homilies_text_passed_its_gate():
 
 @pytest.mark.skipif(not (TEXTS_DIR / f"{N.GAPS_WORK}.json").exists(),
                     reason="frozen OCR text not present")
-@pytest.mark.xfail(strict=True, reason="the sample waits for Carter's check (ocr serve "
-                   "npnf110-matthew-gaps); drop this mark when the text is refrozen at pass")
 def test_the_lost_pages_text_passed_its_gate():
-    assert read_text(N.GAPS_WORK)["gate"] == "pass"
+    assert read_text(N.GAPS_WORK)["gate"] == "pass"     # Carter's check, 8 Dec 2026: 5 of 5
