@@ -10511,6 +10511,28 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/letterstoperson00franuoft/letterstoperson00franuoft_djvu.xml",
+  "sha256": "bd0540d7503c61595a4658e3a978420d648fb8539254c01c07a03fedac8eef75",
+  "bytes": 10989903,
+  "url": "https://archive.org/download/letterstoperson00franuoft/letterstoperson00franuoft_djvu.xml",
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-07",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/letterstoperson00franuoft/letterstoperson00franuoft_page_numbers.json",
+  "sha256": "4cf1a8e585b04f815a73e0925a7964592e5f62cc3bd461b336f2f600a1bf3567",
+  "bytes": 82932,
+  "url": "https://archive.org/download/letterstoperson00franuoft/letterstoperson00franuoft_page_numbers.json",
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-07",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/manning-grounds.xml",
   "sha256": "c4467154f74ec31da9a38545d7b7f24e81b8cded48625b9ba0f2af7eacb05a0c",
   "bytes": 153308,
