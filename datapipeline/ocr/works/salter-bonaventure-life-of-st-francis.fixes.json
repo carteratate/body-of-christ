@@ -1437,5 +1437,11 @@
   "find": "his Feast, and\n\nthat failed in reverence toward the Saint",
   "replace": "his Feast, and that failed in reverence toward the Saint",
   "why": "p. 206: the Miracles' Chapter IX head ('IX. Of them that did not observe his Feast, and that failed in reverence toward the Saint') is one heading over two lines; the OCR's paragraph break inside it is joined."
+ },
+ {
+  "passage": "0191",
+  "find": "owed Saint Francis with supreme veneration",
+  "replace": "oured Saint Francis with supreme veneration",
+  "why": "p. 191: the rest of 'hon-oured', broken over the page, was read 'owed' (the build joined 'honowed'); corrected from the page image (fresh Opus review)."
  }
 ]
