@@ -200,6 +200,10 @@ COUNTS = {
         'xvi.vi.xxxv/from-p2b', 'xvi.vi.xxxix', 'xvi.vi.xl', 'xvi.vi.xli/from-p2b',
         'xvi.vi.xlii', 'xvi.vi.xlv/from-p2b', 'xvi.vi.xlviii/from-p2b', 'xvi.vi.l',
         'xvi.vi.liv', 'xvi.vi.lvi/from-p2b', 'xvi.vi.lviii',)},
+    # 5.6a, NPNF1-06: Maximinus, whom Sermon XC answers (Carter, 7 Dec 2026),
+    # each part a range: (first anchor, passages).
+    **{('Sermons on Selected Lessons of the New Testament', a): 1 for a in (
+        'vii.xcii/from-p13b',)},
     # 5.6a part 2, NPNF2-06: Jovinian, Helvidius and Origen in Jerome (Carter, 5 Dec 2026).
     ("The Perpetual Virginity of Blessed Mary", "vi.v/ch-p15"): 1,
     ("The Perpetual Virginity of Blessed Mary", "vi.v/ch-p48"): 1,
