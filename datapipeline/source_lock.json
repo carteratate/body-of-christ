@@ -10137,6 +10137,28 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/catholiccontrove00sain/catholiccontrove00sain_djvu.xml",
+  "sha256": "2f623c3ed573aa1c378ae8e169f2723dc99c799c2a6290f607afadf3ed57c5d9",
+  "bytes": 10330353,
+  "url": "https://archive.org/download/catholiccontrove00sain/catholiccontrove00sain_djvu.xml",
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-06",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/catholiccontrove00sain/catholiccontrove00sain_page_numbers.json",
+  "sha256": "cf2a82b8c60be61d9f2283149383372d9e7d04bb88e57c60da2657f1f6d07bcb",
+  "bytes": 75603,
+  "url": "https://archive.org/download/catholiccontrove00sain/catholiccontrove00sain_page_numbers.json",
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-06",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/chesterton-everlasting.xml",
   "sha256": "9b0bdba94c79ea94256263108719191702e530890e66eddfb4572c618e6ef440",
   "bytes": 603115,
