@@ -33,7 +33,7 @@ from ingest.common import (_block_text, _build_parent_map, _cf_skippable, _strip
 from ingest.editorial import (PLAIN_CALLERS, RULE_LINE, Editor, Removed, _cut_brackets, _norm,
                                _record, span_sha1, strip_editorial_lines)
 from ingest.editorial_keep import QuoteEdit, kept_quotes
-from ingest import npnf204, npnf206, stromata_chadwick
+from ingest import npnf204, npnf206, npnf209, stromata_chadwick
 from ingest.thml_doc import (LABEL_MAX_CHARS, ChapterPlan, _chapter_label, _clip,
                              distinct_titles, make_doc)
 
@@ -238,6 +238,15 @@ NPNF_WORKS = {
             ("vi.viii", "To Pammachius Against John of Jerusalem"),
             ("vi.ix", "Against the Pelagians"))),
         NpnfWork("vii", "Jerome", "Prefaces", skip=npnf206.PREFACE_SKIP, style="jerome"),
+    ),
+    # 5.6a part 2: Hilary of Poitiers and John of Damascus. The editors' introductions
+    # (ii.iii, ii.iv.i, ii.v.i, ii.vi.i) and Lequien's prologue (iii.iii) are not read.
+    npnf209.FILE: (
+        NpnfWork("ii.iv.ii", "Hilary of Poitiers", "De Synodis", style="hilary"),
+        NpnfWork("ii.v.ii", "Hilary of Poitiers", "De Trinitate", style="hilary"),
+        NpnfWork("ii.vi.ii", "Hilary of Poitiers", "Homilies on the Psalms", style="hilary"),
+        NpnfWork("iii.iv", "John of Damascus", "An Exact Exposition of the Orthodox Faith",
+                 style="hilary"),
     ),
     "npnf213.xml": (
         NpnfWork("ii", "Gregory the Great", "Register of Letters, Books IX to XIV",
@@ -514,6 +523,8 @@ _NPNF_KEPT_BRACKETS = {
     ("npnf101.xml", "vii.1.XXVIII-p8"): ("[the LXX.]",)}
 _NPNF_NOTE_BRACKET = re.compile(r"^\[(?:See |N\.B\.|A long passage|al\.,|as we said above"
                                 r"|Other signatures\]|Also\]$"
+                                # NPNF2-09: Hilary's Latin word beside the rendering.
+                                r"|substantia\b"
                                 # NPNF2-06: Fremantle's references to Migne's numbering.
                                 r"|In Migne, \d+\.\])")
 # The same comparison printed in parentheses, by (file, paragraph id): the span as printed.
@@ -2175,6 +2186,14 @@ def _athanasius_head(filename, elem, parent_map=None) -> _Head:
                  list(h.headings), list(h.summaries), cut)
 
 
+def _hilary_head(filename, elem, parent_map=None) -> _Head:
+    """A chapter's head in NPNF2-09 (`ingest.npnf209`)."""
+    h = npnf209.head(elem)
+    cut = [(b, "rule-a-quotation") for b in direct_blocks(elem) if b.get("id") in npnf209.CUT]
+    return _Head(h.number, h.title, list(h.lines), list(h.notes), headings=list(h.headings),
+                 cut=cut)
+
+
 def _jerome_head(filename, elem, parent_map=None) -> _Head:
     """A chapter's head in NPNF2-06: a treatise's chapter as `ingest.npnf206.prepare` cut
     it, or a letter."""
@@ -2184,7 +2203,7 @@ def _jerome_head(filename, elem, parent_map=None) -> _Head:
     return _Head(h.number, h.title, list(h.lines), list(h.notes))
 
 
-_HEADS = {"jerome": _jerome_head, "ephrem": _ephrem_head, "athanasius": _athanasius_head, "basil": _basil_head, "lectures": _lecture_head, "orations": _oration_head,
+_HEADS = {"hilary": _hilary_head, "jerome": _jerome_head, "ephrem": _ephrem_head, "athanasius": _athanasius_head, "basil": _basil_head, "lectures": _lecture_head, "orations": _oration_head,
           "letters207": _letter207_head, "ambrose": _ambrose_head, "leo": _leo_head,
           "pastoral": _pastoral_head, "register": _register_head,
           "chrysostom": _chrysostom_head, "dionysius": _dionysius_head,
@@ -2269,6 +2288,19 @@ def _npnf_document(filename, w: NpnfWork, work, parent_map):
                 chapters.append((None, elem, ChapterPlan(
                     label=f"{head.number}. {title}" if title else head.number,
                     any_length=True, headings=marks)))
+            continue
+        if w.style == "hilary" and eid in npnf209.PARTS:
+            # A document by another writer Hilary quotes: a work of its own (D6), labelled
+            # with the section it stands in.
+            q, run = npnf209.PARTS[eid], npnf209.RUNS[eid]
+            if run == eid:
+                works.append(Work(work_key=eid, ordinal=len(works) + 1, title=q.title,
+                                  author=q.writer, year=q.year, date_display=q.date,
+                                  notes=q.note))
+            chapters.append((None, elem, ChapterPlan(
+                label=_clip(q.title), work_key=run,
+                work_label=npnf209.HEADS[npnf209.CONTINUES[eid]].number,
+                any_length=True, headings=marks)))
             continue
         if w.style == "athanasius" and eid in npnf204.PARTS:
             # A document by another writer the work quotes: a work of its own (D6).
@@ -2479,7 +2511,7 @@ def _words_of(text: str) -> list[str]:
 # places.
 _SPACED_SUBTREES = {"npnf213.xml": ("iii",)}
 _SPACED_NOTES = frozenset({"npnf101.xml", "npnf104.xml", "npnf110.xml", "npnf111.xml", "npnf113.xml",
-                           "npnf206.xml"})
+                           "npnf206.xml", "npnf209.xml"})
 # A space goes back between a word, a closing quotation mark or parenthesis, or clause
 # punctuation before the note and a word, an opening quotation mark or a parenthesis after
 # it; a note before a closing mark (")", "”", ";", a dash) stays against it, as printed.
@@ -2567,6 +2599,8 @@ def _npnf_documents(filename, root, parent_map) -> list[Document]:
         npnf204.prepare(root, parent_map)
     if filename == npnf206.FILE:
         npnf206.prepare(root, parent_map)
+    if filename == npnf209.FILE:
+        npnf209.prepare(root, parent_map)
     divs = {e.get("id"): e for e in root.iter() if e.get("id")}
     listed = {(paragraph, printed) for (f, paragraph), entries in _LISTED_NOTES.items()
               if f == filename for printed, _ in entries}

@@ -269,6 +269,17 @@ FATHERS_DATES = {
         431, "after 431", "II (Spanish), Cyril of Alexandria, p. 137"),
     _CF + "fivetomesagainst47cyri-against-diodore-and-theodore": (
         438, "c. 438", "II (Spanish), Cyril of Alexandria, p. 138"),
+    # NPNF2-09 (5.6a part 2): Quasten vol. IV, read in the Spanish edition (Patrología III,
+    # BAC 1981): De Trinitate written in exile (356 to 360), De Synodis early in 359, the
+    # Homilies on the Psalms after his return. John of Damascus's Exposition, the third part
+    # of the Fount of Knowledge, dedicated to Cosmas, bishop of Maiuma from about 743; John
+    # died before 754 (Schaff-Herzog).
+    _CF + "npnf209/ii.iv.ii": (359, "early 359", "III (Spanish), Hilary of Poitiers, pp. 50-51"),
+    _CF + "npnf209/ii.v.ii": (356, "c. 356 to 360", "III (Spanish), Hilary of Poitiers, "
+                                                   "pp. 46-49"),
+    _CF + "npnf209/ii.vi.ii": (361, "c. 361 to 367", "III (Spanish), Hilary of Poitiers, "
+                                                    "pp. 56-59"),
+    _CF + "npnf209/iii.iv": (743, "c. 743 to 754", "Schaff-Herzog, John of Damascus"),
 }
 # Works inside a container, by (work_id, work_key), as FATHERS_DATES.
 FATHERS_WORK_DATES = {
@@ -373,6 +384,12 @@ FATHERS_GENRES = {
                                   # Arians, the Historia Acephala and the Festal Index.
                                   "npnf204/xvi.ii", "npnf204/xx.ii", "npnf204/xxv.ii.ii",
                                   "npnf204/xxv.iii.ii")},
+    # NPNF2-09 (5.6a part 2): De Synodis is a letter to the bishops of Gaul and Britain;
+    # the Homilies on the Psalms are Hilary's commentary.
+    _CF + "npnf209/ii.iv.ii": "letter",
+    _CF + "npnf209/ii.v.ii": "treatise",
+    _CF + "npnf209/ii.vi.ii": "commentary",
+    _CF + "npnf209/iii.iv": "treatise",
 }
 # Works inside a container, by (work_id, work_key).
 FATHERS_WORK_GENRES = {
@@ -521,6 +538,12 @@ TRANSLATION_BY_KEY = {
        for k in ("xii.ii", "xiii.ii", "xvii.ii", "xviii.ii", "xix.ii", "xx.ii")},
     "church-fathers/npnf204.xml#xvi.ii": "H. Ellershaw (1892)",
     **{f"church-fathers/npnf204.xml#{k}": _BURGESS for k in ("xxv.iii.ii", "xxv.iii.iii")},
+    # NPNF2-09 (5.6a part 2): Sanday's preface names each work's translator.
+    "church-fathers/npnf209.xml#ii.iv.ii": "L. Pullan (1899)",
+    "church-fathers/npnf209.xml#ii.v.ii": "E. W. Watson, with E. N. Bennett and S. C. Gayford "
+                                          "(1899)",
+    "church-fathers/npnf209.xml#ii.vi.ii": "H. F. Stewart (1899)",
+    "church-fathers/npnf209.xml#iii.iv": "S. D. F. Salmond (1899)",
     # NPNF1-09 (5.6a): Stephens's, with two friends', and the Statues in the Oxford
     # translation he revised (Schaff's preface; each work's title page).
     **{f"church-fathers/npnf109.xml#{k}": _STEPHENS

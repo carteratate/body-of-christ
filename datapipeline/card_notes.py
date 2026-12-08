@@ -121,6 +121,11 @@ PASSAGE_NOTES: dict[str, Note | None] = {
     "Origen by name.": caution(
         "incomplete", "Two passages of Origen quoted here are left out: the Church "
                       "condemned Origen by name."),
+    # 5.6a part 2, NPNF2-09: De Synodis 34 (Carter, 6 Dec 2026).
+    "Hilary here comments on the creed of the Eastern bishops at Philippopolis (343), which is left out because the Council of Sardica condemned their leaders by name.": caution(
+        "incomplete", "The creed Hilary comments on here, of the Eastern bishops at "
+                      "Philippopolis (343), is left out: the Council of Sardica condemned "
+                      "their leaders by name."),
     # The rejected-voice label says "condemned"; the sentence's absence is the caution,
     # and the caution names the bull that states the council's verdict (5.9).
     "Articles the council condemned, not its teaching. Its sentence is not available on "
@@ -340,6 +345,11 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
     "A letter of the Church of Smyrna on Polycarp's death; its writer, Evarestus, is named "
     "in chapter XX.": (overview("Its writer, Evarestus, is named in chapter XX."),),
     "A legendary account.": (caution("authority", "A legendary account."),),
+    # 5.6a part 2, NPNF2-09: the creeds Hilary quotes in De Synodis and defends (Carter,
+    # 6 Dec 2026).
+    "Quoted and defended by Hilary; not a creed the Church adopted.": (
+        caution("authority", "Quoted and defended by Hilary; not a creed the Church "
+                             "adopted."),),
     "Not by Justin Martyr.": (),
     "Not by Justin Martyr. Riedweg (1994) proposes Marcellus of Ancyra, with a question "
     "mark.": (caution("authorship", "Riedweg (1994) proposes Marcellus of Ancyra as the "
@@ -657,6 +667,16 @@ PASSAGE_TRANSLATORS.update({
     ("503351b0-1367-51e9-b67d-b0f0a9b7f5e7", anchor): BAKER_ABRIDGEMENT
     for anchor in ("ii.ii", "ii.ii/from-p4", "ii.ii/from-p10", "ii.ii/from-p15")})
 
+# NPNF2-09's De Trinitate: three translators, by book (Sanday's preface); the document's
+# credit names all three, each passage its own book's. By (document ID, book div).
+_TRINITY = "c92edbf7-a13a-542d-b26b-8d31f9a9b24d"
+BOOK_TRANSLATORS = {
+    **{(_TRINITY, f"ii.v.ii.{b}"): "Translated by E. W. Watson (1899)"
+       for b in ("i", "ii", "iii", "iv", "v", "vi", "vii")},
+    **{(_TRINITY, f"ii.v.ii.{b}"): "Translated by E. N. Bennett (1899)" for b in ("viii", "xii")},
+    **{(_TRINITY, f"ii.v.ii.{b}"): "Translated by S. C. Gayford (1899)"
+       for b in ("ix", "x", "xi")}}
+
 
 # --------------------------------------------------------------------------- translator
 
@@ -800,7 +820,8 @@ def _passage_translator(document: Document, p: Passage, card: str) -> str | None
     if document.collection not in TRANSLATOR_COLLECTIONS:
         return None
     named = SCAN_TRANSLATORS.get((p.metadata or {}).get("scan_id") or "") \
-        or PASSAGE_TRANSLATORS.get((document.id, p.anchor))
+        or PASSAGE_TRANSLATORS.get((document.id, p.anchor)) \
+        or BOOK_TRANSLATORS.get((document.id, p.anchor.split("/")[0]))
     return named if named and named != card else None
 
 

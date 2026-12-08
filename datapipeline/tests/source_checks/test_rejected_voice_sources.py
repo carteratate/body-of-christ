@@ -152,6 +152,11 @@ COUNTS = {
     ("Against Jovinianus", "vi.vi.II/ch-p214"): 1,
     ("Against Jovinianus", "vi.vi.II/ch-p218"): 1,
     ("Against Jovinianus", "vi.vi.II/ch-p225"): 1,
+    # 5.6a part 2, NPNF2-09: the Blasphemy of Sirmium and Arius's letter in Hilary (Carter,
+    # 6 Dec 2026).
+    ("De Synodis", "ii.iv.ii/s-p18"): 1,
+    ("De Trinitate", "ii.v.ii.iv/s-p44"): 2,
+    ("De Trinitate", "ii.v.ii.vi/s-p8"): 2,
 }
 
 

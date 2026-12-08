@@ -552,6 +552,11 @@ for _div in ("v", "vi.i", "vi.ii", "vi.iii", "vi.iv", "vi.v", "vi.vi", "vi.vii",
     DOCUMENTS[f"church-fathers/npnf206/{_div}"] = {
         "certainty": "genuine",
         "basis": f"Quasten, Patrología III (BAC 1981), pp. 270-283; {R1_JEROME}"}
+# NPNF2-09 (5.6a part 2): Hilary's De Synodis, De Trinitate and Homilies on the Psalms, and
+# John of Damascus's Exposition of the Orthodox Faith. Quasten doubts none of them.
+R1_HILARY = f"{R1}, 5.6a addendum (Hilary and John of Damascus, NPNF2-09)"
+for _div in ("ii.iv.ii", "ii.v.ii", "ii.vi.ii", "iii.iv"):
+    DOCUMENTS[f"church-fathers/npnf209/{_div}"] = {"certainty": "genuine", "basis": R1_HILARY}
 
 # The Creed of Nicaea Letter 125 quotes in Greek is cut under rule E
 # (`ingest.church_fathers.NOT_ENGLISH`).
@@ -611,6 +616,10 @@ PASSAGE_NOTES: dict[tuple[str, str], str] = {
     ("church-fathers/npnf204/xiv.ii", "xiv.ii.vi/part-p26"):
         "Athanasius here quotes two passages of Origen, left out because the Church "
         "condemned Origen by name.",
+    # De Synodis 34: the Eastern bishops' creed is cut under rule A (Carter, 6 Dec 2026).
+    ("church-fathers/npnf209/ii.iv.ii", "ii.iv.ii/s-p84"):
+        "Hilary here comments on the creed of the Eastern bishops at Philippopolis (343), "
+        "which is left out because the Council of Sardica condemned their leaders by name.",
 }
 
 # Fields the registry's `attribution` object takes from DOCUMENTS; the rest are facts.

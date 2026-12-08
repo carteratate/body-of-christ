@@ -507,6 +507,28 @@ Robertson's own judgments, from introductions the build does not read, are copie
 
 **Rule A.** Bernard (Doctor, 1830) passes by limit 2. The one letter Eales prints by another writer, Letter XXXIV, is Hildebert of Lavardin's to Bernard: bishop of Le Mans from 1096 and archbishop of Tours from 1125 until his death in 1133, who defended the Church's rights against Louis VI ([Catholic Encyclopedia, "Hildebert of Lavardin"](https://www.newadvent.org/cathen/07350b.htm)). His hesitation to acknowledge Innocent II, which Letter XXXVI answers, was not a schism: no Church act names him. It stays, credited to him as its work's author.
 
+## Addendum (5.6a part 2, 6 Dec 2026): Hilary of Poitiers and John of Damascus (NPNF2-09)
+
+Sources: Quasten vol. IV (ed. Di Berardino), read in the Spanish edition, *Patrología* III (BAC 1981; archive.org `QUASTENPatrologiaIII`, search-inside), Hilary, pp. 46-59 and 94; Sanday's preface and Watson's introduction in the volume; Schaff-Herzog for John of Damascus.
+
+**Rule A.** Hilary is a Doctor (Pius IX, 1851) and John of Damascus a Doctor (Leo XIII, 1890): limit 2 passes both. Quasten doubts none of the four works (the three homilies are among those Jerome lists; only the homilies on the titles of Psalms 9 and 91 are doubted, and the volume has neither).
+
+**The creeds Hilary quotes (Carter, 6 Dec 2026).** Each is credited to its council:
+
+| Document | Where | Hilary | Result |
+|---|---|---|---|
+| The Blasphemy, Sirmium 357 | De Synodis §11 | condemns | credited, rejected voice |
+| Ancyra 358, twelve anathemas | §§12 to 25, each followed by his comment | explains as orthodox | credited, note "Quoted and defended by Hilary; not a creed the Church adopted." |
+| Antioch 341 (the Dedication Creed) | §§29 and 30 | defends | credited, the same note |
+| Philippopolis 343 (the Eastern bishops at Sardica) | §34 | defends | cut under rule A with a card note: the Council of Sardica deposed and anathematised their leaders by name (its encyclical, in Athanasius's Defence 49) |
+| Sirmium 351, against Photinus | §38, and its anathemas again in §§39 to 61 | commends | credited, the same note |
+| Nicaea 325 | §84 | approves | credited |
+| Arius's letter to Alexander | De Trinitate IV 12 and 13, VI 5 and 6 | condemns | credited, rejected voice |
+
+The caption Hilary sets over the Blasphemy names Hosius and Potamius; the volume's note says Hosius was forced to sign, and the title is given without names.
+
+**Dates.** Quasten: De Trinitate written in exile, c. 356 to 360 (pp. 46-49); De Synodis early 359 (pp. 50-51); the Homilies on the Psalms after his return, c. 361 to 367 (pp. 56-59). The Exposition, the third part of the Fount of Knowledge, dedicated to Cosmas of Maiuma (bishop from about 743), before John's death about 754.
+
 ## Addendum (5.6a, 4 Dec 2026): Chrysostom (NPNF1-13)
 
 **Rule A.** Chrysostom's commentary and homilies alone; limit 2 passes them.
