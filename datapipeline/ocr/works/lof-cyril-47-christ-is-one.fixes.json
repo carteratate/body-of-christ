@@ -1,0 +1,128 @@
+[
+ {
+  "passage": "0009",
+  "find": "another",
+  "replace": "in other",
+  "why": "p. 245 prints 'in other'; the transcription had 'another' (OCR 'mother')"
+ },
+ {
+  "passage": "0013",
+  "find": "overthrown,",
+  "replace": "o'erthrown,",
+  "why": "p. 247 prints \"o'erthrown\"; the transcription had 'overthrown'"
+ },
+ {
+  "passage": "0019",
+  "find": "that Ho has",
+  "replace": "that He has",
+  "why": "p. 253 prints 'He'; the transcription had 'Ho' (OCR 'He')"
+ },
+ {
+  "passage": "0022",
+  "find": "Tightness",
+  "replace": "rightness",
+  "why": "p. 254 prints 'rightness'; the transcription had 'Tightness' (OCR 'rightness')"
+ },
+ {
+  "passage": "0022",
+  "find": "Ho",
+  "replace": "He",
+  "why": "p. 254 prints 'He'; the transcription had 'Ho' (OCR 'He')"
+ },
+ {
+  "passage": "0026",
+  "find": "pur",
+  "replace": "our",
+  "why": "p. 257 prints 'our'; the transcription had 'pur' (OCR 'our')"
+ },
+ {
+  "passage": "0027",
+  "find": "farther",
+  "replace": "further",
+  "why": "p. 258 prints 'further'; the transcription had 'farther' (OCR 'further')"
+ },
+ {
+  "passage": "0036",
+  "find": "talkerwho",
+  "replace": "talker who",
+  "why": "p. 266 prints 'talker who'; the transcription had 'talkerwho' (OCR 'talker who')"
+ },
+ {
+  "passage": "0037",
+  "find": "hath ho come",
+  "replace": "hath he come",
+  "why": "p. 267 prints 'he'; the transcription had 'ho' (OCR 'he')"
+ },
+ {
+  "passage": "0038",
+  "find": "referenceto",
+  "replace": "reference to",
+  "why": "p. 268 prints 'reference to'; the transcription had 'referenceto' (OCR 'reference to')"
+ },
+ {
+  "passage": "0047",
+  "find": "cominginto",
+  "replace": "coming into",
+  "why": "p. 275 prints 'coming into'; the transcription had 'cominginto' (OCR 'coming into')"
+ },
+ {
+  "passage": "0052",
+  "find": "will ho be called",
+  "replace": "will he be called",
+  "why": "p. 278 prints 'he'; the transcription had 'ho' (OCR 'he')"
+ },
+ {
+  "passage": "0062",
+  "find": "hut",
+  "replace": "but",
+  "why": "p. 287 prints 'but'; the transcription had 'hut' (OCR 'but')"
+ },
+ {
+  "passage": "0063",
+  "find": "abont",
+  "replace": "about",
+  "why": "p. 288 prints 'about'; the transcription had 'abont' (OCR 'about')"
+ },
+ {
+  "passage": "0067",
+  "find": "therefore fall rightly",
+  "replace": "therefore full rightly",
+  "why": "p. 292 prints 'full'; the transcription had 'fall' (OCR 'full')"
+ },
+ {
+  "passage": "0070",
+  "find": "This is He of whom I said,",
+  "replace": "This is He of Whom I said,",
+  "why": "p. 295 prints 'This is He of Whom I said'; the transcription had 'This is He of whom I said'"
+ },
+ {
+  "passage": "0071",
+  "find": "fleshy",
+  "replace": "flesh,",
+  "why": "p. 295 prints 'flesh,'; the transcription had 'fleshy' (OCR 'flesh')"
+ },
+ {
+  "passage": "0076",
+  "find": "partalcen",
+  "replace": "partaken",
+  "why": "p. 300 prints 'partaken'; the transcription had 'partalcen'"
+ },
+ {
+  "passage": "0089",
+  "find": "oven",
+  "replace": "even",
+  "why": "p. 309 prints 'even'; the transcription had 'oven' (OCR 'even')"
+ },
+ {
+  "passage": "0095",
+  "find": "arc",
+  "replace": "are",
+  "why": "p. 314 prints 'are'; the transcription had 'arc' (OCR 'are')"
+ },
+ {
+  "passage": "0095",
+  "find": "wories,",
+  "replace": "works,",
+  "why": "p. 314 prints 'works'; the transcription had 'wories' (OCR 'ivories')"
+ }
+]

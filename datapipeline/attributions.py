@@ -468,6 +468,46 @@ WORKS[("church-fathers/dionysius-works/i.iv", "i.iv.xi")] = {
                         "other letters belong to.",
     "basis": f"Catholic Encyclopedia (1909), Dionysius the Pseudo-Areopagite; {R1_DIONYSIUS}"}
 
+# NPNF2-13 (5.6a part 2): Ephrem and Aphrahat. Gwynn's edition doubts none of them; the
+# labels follow Brock and Beck (R1, 5.6a addendum; Carter, 5 Dec 2026).
+R1_EPHREM = f"{R1}, 5.6a addendum (Ephrem and Aphrahat, NPNF2-13)"
+_GEDSH = "S. P. Brock, \"Ephrem\", Gorgias Encyclopedic Dictionary of the Syriac Heritage (2011)"
+_GUIDE = "S. P. Brock, St. Ephrem: A Brief Guide to the Main Editions and Translations (2012)"
+for _div in ("iii.iv", "iii.v", "iii.vii"):
+    DOCUMENTS[f"church-fathers/npnf213/{_div}"] = {
+        "certainty": "genuine", "basis": f"{_GEDSH}; {R1_EPHREM}"}
+DOCUMENTS["church-fathers/npnf213/iii.viii"] = {
+    "certainty": "genuine", "basis": f"{_GEDSH}; {R1_EPHREM}"}
+DOCUMENTS["church-fathers/npnf213/iii.ix"] = {
+    "certainty": "genuine", "basis": f"S. P. Brock, \"Aphrahat\", Gorgias Encyclopedic "
+                                     f"Dictionary of the Syriac Heritage (2011); {R1_EPHREM}"}
+WORKS.update({
+    ("church-fathers/npnf213/iii.vi", "iii.vi.ii"): {
+        "author": "Ephrem the Syrian", "certainty": "disputed",
+        "attribution_note": "Authorship disputed: Beck, their editor, holds only a few of "
+                            "these hymns to be Ephrem's; Brock calls them probably not his, "
+                            "but early.",
+        "basis": f"{_GUIDE}; {_GEDSH}; {R1_EPHREM}"},
+    ("church-fathers/npnf213/iii.vi", "iii.vi.xiv"): {
+        "author": "Pseudo-Ephrem", "certainty": "pseudonymous",
+        "attribution_note": "Not by Ephrem: dialogue poems later attributed to him.",
+        "basis": f"{_GUIDE} (Soghyatha 4 to 6); {R1_EPHREM}"},
+    ("church-fathers/npnf213/iii.viii", "iii.viii.iii"): {
+        "author": "Ephrem the Syrian", "certainty": "disputed",
+        "attribution_note": "Authorship unsettled: no modern study decides whether it is "
+                            "Ephrem's, and it is missing from the lists of his genuine works.",
+        "basis": f"{_GUIDE}; {_GEDSH}; {R1_EPHREM}"},
+    ("church-fathers/npnf213/iii.viii", "iii.viii.iv"): {
+        "author": "Ephrem the Syrian", "certainty": "disputed",
+        "attribution_note": "Beck holds only its core to be Ephrem's, the rest a later "
+                            "expansion.",
+        "basis": f"{_GEDSH}; {_GUIDE}; {R1_EPHREM}"},
+    ("church-fathers/npnf213/iii.ix", "iii.ix.ii"): {
+        "author": "Anonymous", "certainty": "anonymous",
+        "attribution_note": "The letter of the friend whose questions the Demonstrations "
+                            "answer.",
+        "basis": f"Gwynn, NPNF2-13, Introductory Dissertation; {R1_EPHREM}"},
+})
 # ---------------------------------------------------------- 5.6a: Athanasius, NPNF2-04
 
 # NPNF2-04 (5.6a, part 2): Athanasius is a Doctor. Quasten (Patrología II, BAC 1978,
@@ -509,12 +549,40 @@ WORKS.update({("church-fathers/npnf204/xxv.iii.iv", _div): {
     "basis": f"Quasten, Patrología II, p. 69; {R1_ATHANASIUS}"}
     for _div in ("xxv.iii.iv.i", "xxv.iii.iv.ii")})
 
+# NPNF2-06 (5.6a part 2): Jerome's letters, treatises and prefaces. Quasten doubts none of
+# them (vol. IV, Spanish III, pp. 270-283); the three letters he and Fremantle hold
+# apocryphal (CXLVIII to CL) are only summarised in the volume and are not built.
+R1_JEROME = f"{R1}, 5.6a addendum (Jerome, NPNF2-06)"
+for _div in ("v", "vi.i", "vi.ii", "vi.iii", "vi.iv", "vi.v", "vi.vi", "vi.vii", "vi.viii",
+             "vi.ix", "vii"):
+    DOCUMENTS[f"church-fathers/npnf206/{_div}"] = {
+        "certainty": "genuine",
+        "basis": f"Quasten, Patrología III (BAC 1981), pp. 270-283; {R1_JEROME}"}
+# NPNF2-09 (5.6a part 2): Hilary's De Synodis, De Trinitate and Homilies on the Psalms, and
+# John of Damascus's Exposition of the Orthodox Faith. Quasten doubts none of them.
+R1_HILARY = f"{R1}, 5.6a addendum (Hilary and John of Damascus, NPNF2-09)"
+for _div in ("ii.iv.ii", "ii.v.ii", "ii.vi.ii", "iii.iv"):
+    DOCUMENTS[f"church-fathers/npnf209/{_div}"] = {"certainty": "genuine", "basis": R1_HILARY}
+
 # The Creed of Nicaea Letter 125 quotes in Greek is cut under rule E
 # (`ingest.church_fathers.NOT_ENGLISH`).
 _CREED_NOTE = ("The Creed of Nicaea, which this letter quotes in full, is omitted: the "
                "translator left it in Greek.")
 
 PASSAGE_NOTES: dict[tuple[str, str], str] = {
+    # 5.6b: Comper's note, removed under rule G, says she left out a passage of Rolle's
+    # Fire of Love, Book I, ch. xii (his three temptations).
+    ("medieval/theologians-rolle-fire", "viii.i.xii"):
+        "The modern editor left out a short passage of this chapter.",
+    # 5.6b: Rickaby's note, removed under rule G, says he paraphrased a sentence of
+    # Campion's Tenth Reason (the comparison of the Elizabethan persecution to the Decian).
+    ("medieval/theologians-pg13133-txt", "u11"):
+        "The translator paraphrases one sentence of this chapter.",
+    # 5.6a part 2: Against Jovinianus I 47 and 49 (Carter, 5 Dec 2026).
+    ("church-fathers/npnf206/vi.vi", "vi.vi.I/ch-p422"):
+        "Jerome here quotes Theophrastus's Golden Book on Marriage at length; the quotation is left out because Theophrastus was not a Christian.",
+    ("church-fathers/npnf206/vi.vi", "vi.vi.I/ch-p453"):
+        "Jerome here quotes an extract from Seneca, left out because Seneca was not a Christian.",
     # 5.6b: Bernard's Letter LXV, to the canons of Lyons, against their new feast of Mary's
     # Conception (Carter, 4 Dec 2026).
     ("medieval/theologians-bernard-letters", "lxviii"):
@@ -554,6 +622,10 @@ PASSAGE_NOTES: dict[tuple[str, str], str] = {
     ("church-fathers/npnf204/xiv.ii", "xiv.ii.vi/part-p26"):
         "Athanasius here quotes two passages of Origen, left out because the Church "
         "condemned Origen by name.",
+    # De Synodis 34: the Eastern bishops' creed is cut under rule A (Carter, 6 Dec 2026).
+    ("church-fathers/npnf209/ii.iv.ii", "ii.iv.ii/s-p84"):
+        "Hilary here comments on the creed of the Eastern bishops at Philippopolis (343), "
+        "which is left out because the Council of Sardica condemned their leaders by name.",
 }
 
 # Fields the registry's `attribution` object takes from DOCUMENTS; the rest are facts.

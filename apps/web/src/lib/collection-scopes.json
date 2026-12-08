@@ -6,12 +6,12 @@
     "label": "Encyclical"
    },
    {
-    "value": "apostolic-exhortation",
-    "label": "Apostolic exhortation"
-   },
-   {
     "value": "apostolic-letter",
     "label": "Apostolic letter"
+   },
+   {
+    "value": "apostolic-exhortation",
+    "label": "Apostolic exhortation"
    },
    {
     "value": "apostolic-constitution",
@@ -20,6 +20,10 @@
    {
     "value": "motu-proprio",
     "label": "Motu proprio"
+   },
+   {
+    "value": "letter",
+    "label": "Letter"
    },
    {
     "value": "other",
@@ -120,6 +124,8 @@
   "counts": {
    "apostolic-constitution": {
     "pope-boniface-viii": 1,
+    "pope-francis": 1,
+    "pope-john-paul-ii": 2,
     "pope-leo-x": 1,
     "pope-martin-v": 1,
     "pope-paul-vi": 2,
@@ -127,48 +133,55 @@
     "pope-pius-xii": 1
    },
    "apostolic-exhortation": {
+    "pope-benedict-xv": 1,
     "pope-benedict-xvi": 4,
     "pope-francis": 7,
     "pope-john-paul-ii": 14,
     "pope-leo-xiv": 1,
     "pope-paul-vi": 5,
     "pope-pius-x": 1,
-    "pope-pius-xii": 1
+    "pope-pius-xii": 2
    },
    "apostolic-letter": {
     "pope-benedict-xv": 1,
+    "pope-benedict-xvi": 2,
     "pope-clement-xiv": 1,
-    "pope-francis": 4,
+    "pope-francis": 11,
     "pope-gregory-xvi": 1,
-    "pope-john-paul-ii": 10,
-    "pope-leo-xiv": 1,
+    "pope-john-paul-ii": 27,
+    "pope-leo-xiii": 5,
+    "pope-leo-xiv": 4,
     "pope-paul-iii": 1,
-    "pope-paul-vi": 2,
+    "pope-paul-vi": 4,
     "pope-pius-ix": 1
    },
    "encyclical": {
     "pope-benedict-xiv": 1,
-    "pope-benedict-xv": 3,
+    "pope-benedict-xv": 12,
     "pope-benedict-xvi": 3,
     "pope-clement-xiv": 1,
     "pope-francis": 4,
     "pope-gregory-xvi": 3,
     "pope-john-paul-ii": 14,
-    "pope-john-xxiii": 2,
+    "pope-john-xxiii": 8,
     "pope-leo-xii": 1,
-    "pope-leo-xiii": 20,
+    "pope-leo-xiii": 85,
     "pope-leo-xiv": 1,
-    "pope-paul-vi": 5,
+    "pope-paul-vi": 7,
     "pope-pius-ix": 18,
     "pope-pius-vii": 1,
     "pope-pius-viii": 1,
-    "pope-pius-x": 6,
-    "pope-pius-xi": 13,
-    "pope-pius-xii": 13
+    "pope-pius-x": 16,
+    "pope-pius-xi": 24,
+    "pope-pius-xii": 40
+   },
+   "letter": {
+    "pope-leo-xiii": 3
    },
    "motu-proprio": {
     "pope-benedict-xvi": 2,
-    "pope-john-paul-ii": 1,
+    "pope-francis": 1,
+    "pope-john-paul-ii": 3,
     "pope-paul-vi": 1
    },
    "other": {

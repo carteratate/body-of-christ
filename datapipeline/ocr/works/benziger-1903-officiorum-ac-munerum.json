@@ -1,0 +1,37 @@
+{
+ "work": "benziger-1903-officiorum-ac-munerum",
+ "title": "Officiorum ac Munerum, \"The Prohibition and Censorship of Books\", in The Great Encyclical Letters of Pope Leo XIII, with a preface by John J. Wynne (New York: Benziger Brothers, 1903), pp. 407–421",
+ "scan": "greatencyclicall00cathuoft",
+ "djvu_xml": "papal-documents/greatencyclicall00cathuoft/greatencyclicall00cathuoft_djvu.xml",
+ "page_numbers": "papal-documents/greatencyclicall00cathuoft/greatencyclicall00cathuoft_page_numbers.json",
+ "pages": [
+  "407",
+  "421"
+ ],
+ "layout": "single-column",
+ "leaf_offset": 5,
+ "baseline": {
+  "path": "encyclicals/wikisource-catholic-magazine-and-review-v3/gregory-xvi-encyclical-letter.html",
+  "start": "^We doubt not but",
+  "end": "^This work is a translation",
+  "strip": "\\[\\s*\\d+\\s*\\]"
+ },
+ "model": "claude-sonnet-5-5",
+ "ceiling_usd": 2.0,
+ "sample": {
+  "fraction": 0.25,
+  "minimum": 5,
+  "maximum": 20,
+  "unit": "work"
+ },
+ "units": "bounded",
+ "unit_bounds": [
+  {
+   "id": "officiorum-ac-munerum",
+   "first": "^Of all the official duties",
+   "last": "apostles Peter and Paul\\.$",
+   "keep_quotes": true
+  }
+ ],
+ "names": []
+}

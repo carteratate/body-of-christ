@@ -1,0 +1,265 @@
+[
+ {
+  "passage": "amantissimae-voluntatis-01",
+  "find": ". Some time since",
+  "replace": "Some time since",
+  "why": "p. 336: a stray full stop before the opening words, taken out (\"Some\" is set in small capitals)"
+ },
+ {
+  "passage": "amantissimae-voluntatis-01",
+  "find": "as is but right. We place",
+  "replace": "as is but right, We place",
+  "why": "p. 336: misread; the print reads \"right, We place\""
+ },
+ {
+  "passage": "amantissimae-voluntatis-01",
+  "find": "God's grace. We have",
+  "replace": "God's grace, We have",
+  "why": "p. 336: misread; the print reads \"grace, We have\""
+ },
+ {
+  "passage": "amantissimae-voluntatis-02",
+  "find": "design,\"^ nor",
+  "replace": "design,\" nor",
+  "why": "p. 337: the call of footnote 1, read into the text, taken out"
+ },
+ {
+  "passage": "amantissimae-voluntatis-02",
+  "find": "foolish fear.\" ^ And",
+  "replace": "foolish fear.\" And",
+  "why": "p. 337: the call of footnote 2, read into the text, taken out"
+ },
+ {
+  "passage": "amantissimae-voluntatis-02",
+  "find": "Emperor,\"* he",
+  "replace": "Emperor,\" he",
+  "why": "p. 337: the call of footnote 3, read into the text, taken out"
+ },
+ {
+  "passage": "amantissimae-voluntatis-02",
+  "find": "heresy,* after",
+  "replace": "heresy, after",
+  "why": "p. 338: the call of footnote 1, read into the text, taken out"
+ },
+ {
+  "passage": "amantissimae-voluntatis-05",
+  "find": "obtained by-prayer",
+  "replace": "obtained by prayer",
+  "why": "p. 340: \"by\" ends a line and \"prayer\" begins the next, no hyphen; the print reads \"by prayer\""
+ },
+ {
+  "passage": "amantissimae-voluntatis-05",
+  "find": "towards CathoUc faith",
+  "replace": "towards Catholic faith",
+  "why": "p. 340: misread; the print reads \"Catholic\""
+ },
+ {
+  "passage": "amantissimae-voluntatis-05",
+  "find": "rose in pubhc respect",
+  "replace": "rose in public respect",
+  "why": "p. 340: misread; the print reads \"public\""
+ },
+ {
+  "passage": "amantissimae-voluntatis-05",
+  "find": "Looking at all this. We",
+  "replace": "Looking at all this, We",
+  "why": "p. 340: misread; the print reads \"this, We\""
+ },
+ {
+  "passage": "amantissimae-voluntatis-05",
+  "find": "be glorified} Our",
+  "replace": "be glorified. Our",
+  "why": "p. 340: misread; the print reads \"glorified.\" followed by the call of footnote 1, taken out"
+ },
+ {
+  "passage": "amantissimae-voluntatis-06",
+  "find": "is the Lord} For",
+  "replace": "is the Lord. For",
+  "why": "p. 341: misread; the print reads \"Lord.\" followed by the call of footnote 1, taken out"
+ },
+ {
+  "passage": "amantissimae-voluntatis-06",
+  "find": "super-naturalized",
+  "replace": "supernaturalized",
+  "why": "p. 342: \"super-\" is broken at the line end; the word is \"supernaturalized\""
+ },
+ {
+  "passage": "amantissimae-voluntatis-06",
+  "find": "place of safety.\" ^",
+  "replace": "place of safety.\"",
+  "why": "p. 342: the call of footnote 1, read into the text, taken out"
+ },
+ {
+  "passage": "amantissimae-voluntatis-07",
+  "find": "redemption,\"^ in",
+  "replace": "redemption, in",
+  "why": "p. 342: the call of footnote 2 read as a quotation mark and caret; the print reads \"redemption,\" (italic, no quotation mark)"
+ },
+ {
+  "passage": "amantissimae-voluntatis-07",
+  "find": "be opened.^ And",
+  "replace": "be opened. And",
+  "why": "p. 342: the call of footnote 3, read into the text, taken out"
+ },
+ {
+  "passage": "amantissimae-voluntatis-08",
+  "find": "» Chrys. Horn. 30 in Gen. ^ 1 Cor. i. 30. ^ Luke xi. 9, 10. the Son",
+  "replace": "the Son",
+  "why": "p. 342: the footnotes of p. 342 (Chrys. Hom. 30 in Gen.; 1 Cor. i. 30; Luke xi. 9, 10) read into the text, taken out"
+ },
+ {
+  "passage": "amantissimae-voluntatis-08",
+  "continues": true,
+  "why": "pp. 342–343: \"And / the Son of God Himself shows us\" is one paragraph across the page turn; the passage before ends with \"And\""
+ },
+ {
+  "passage": "amantissimae-voluntatis-08",
+  "find": "may be full.^ And",
+  "replace": "may be full. And",
+  "why": "p. 343: the call of footnote 1, read into the text, taken out"
+ },
+ {
+  "passage": "amantissimae-voluntatis-08",
+  "find": "// you, then",
+  "replace": "If you, then",
+  "why": "p. 343: misread; the print reads \"If you, then\""
+ },
+ {
+  "passage": "amantissimae-voluntatis-08",
+  "find": "them that ask Him.^",
+  "replace": "them that ask Him.",
+  "why": "p. 343: the call of footnote 2, read into the text, taken out"
+ },
+ {
+  "passage": "amantissimae-voluntatis-08",
+  "find": "draw him.^",
+  "replace": "draw him.",
+  "why": "p. 343: the call of footnote 3, read into the text, taken out"
+ },
+ {
+  "passage": "amantissimae-voluntatis-09",
+  "find": "in prayer,* and",
+  "replace": "in prayer, and",
+  "why": "p. 343: the call of footnote 4, read into the text, taken out"
+ },
+ {
+  "passage": "amantissimae-voluntatis-09",
+  "find": "supplications,^ and",
+  "replace": "supplications, and",
+  "why": "p. 343: the call of footnote 5, read into the text, taken out"
+ },
+ {
+  "passage": "amantissimae-voluntatis-09",
+  "find": "our teacher,\"^ as",
+  "replace": "our teacher,\" as",
+  "why": "p. 343: the call of footnote 6, read into the text, taken out"
+ },
+ {
+  "passage": "amantissimae-voluntatis-09",
+  "find": "eyes to heaven. He again",
+  "replace": "eyes to heaven, He again",
+  "why": "p. 343: misread; the print reads \"heaven, He again\""
+ },
+ {
+  "passage": "amantissimae-voluntatis-10",
+  "find": "Son of God ^ careful",
+  "replace": "Son of God careful",
+  "why": "p. 345: the call of footnote 1, read into the text, taken out"
+ },
+ {
+  "passage": "amantissimae-voluntatis-10",
+  "find": "one baptism.^",
+  "replace": "one baptism.",
+  "why": "p. 345: the call of footnote 2, read into the text, taken out"
+ },
+ {
+  "passage": "amantissimae-voluntatis-11",
+  "find": "who v/ith gentle",
+  "replace": "who with gentle",
+  "why": "p. 345: misread; the print reads \"with\""
+ },
+ {
+  "passage": "amantissimae-voluntatis-11",
+  "find": "faitliful-ness",
+  "replace": "faithfulness",
+  "why": "p. 345: misread and broken at the line end; the print reads \"faithful-/ness\", the word \"faithfulness\""
+ },
+ {
+  "passage": "amantissimae-voluntatis-11",
+  "find": "our faith^ who",
+  "replace": "our faith, who",
+  "why": "p. 345: misread; the print reads \"faith,\" followed by the call of footnote 3, taken out"
+ },
+ {
+  "passage": "amantissimae-voluntatis-11",
+  "find": "glorious Church.* Difficulties",
+  "replace": "glorious Church. Difficulties",
+  "why": "p. 345: the call of footnote 4, read into the text, taken out"
+ },
+ {
+  "passage": "amantissimae-voluntatis-11",
+  "find": "stay your ene^g}^ Ah",
+  "replace": "stay your energy. Ah",
+  "why": "p. 345: misread; the print reads \"energy. Ah\""
+ },
+ {
+  "passage": "amantissimae-voluntatis-11",
+  "find": "enterprises, pro\\aded they",
+  "replace": "enterprises, provided they",
+  "why": "p. 345: misread; the print reads \"provided\""
+ },
+ {
+  "passage": "amantissimae-voluntatis-11",
+  "find": "His pro\\'idence shines",
+  "replace": "His providence shines",
+  "why": "p. 345: misread; the print reads \"providence\""
+ },
+ {
+  "passage": "amantissimae-voluntatis-11",
+  "find": "the same forever.^ as",
+  "replace": "the same forever, as",
+  "why": "p. 346: misread; the print reads \"forever,\" followed by the call of footnote 1, taken out"
+ },
+ {
+  "passage": "amantissimae-voluntatis-11",
+  "find": "exhorts ycju, as",
+  "replace": "exhorts you, as",
+  "why": "p. 346: misread; the print reads \"you\""
+ },
+ {
+  "passage": "amantissimae-voluntatis-11",
+  "find": "their conversation.'^",
+  "replace": "their conversation.",
+  "why": "p. 346: the call of footnote 2, read into the text, taken out"
+ },
+ {
+  "passage": "amantissimae-voluntatis-13",
+  "find": "St. Stephen: \" If holy",
+  "replace": "St. Stephen: \"If holy",
+  "why": "p. 347: a space after the opening quotation mark, taken out; the print reads \"\\\"If holy\""
+ },
+ {
+  "passage": "amantissimae-voluntatis-14",
+  "find": "title of \" Island of the Saints \";",
+  "replace": "title of \"Island of the Saints\";",
+  "why": "p. 348: spaces inside the quotation marks, taken out; the print reads \"\\\"Island of the Saints\\\";\""
+ },
+ {
+  "passage": "amantissimae-voluntatis-14",
+  "find": "Holy Ghost.} Care",
+  "replace": "Holy Ghost. Care",
+  "why": "p. 348: misread; the print reads \"Ghost.\" followed by the call of footnote 1, taken out"
+ },
+ {
+  "passage": "amantissimae-voluntatis-15",
+  "find": "as Thou hast also loved Me.\"",
+  "replace": "as Thou hast also loved Me.",
+  "why": "p. 349: the print has no quotation mark here, only the call of footnote 1 after \"Me.\" (the passage is in italics and opens without a quotation mark)"
+ },
+ {
+  "passage": "amantissimae-voluntatis-15",
+  "find": "To THE Blessed Virgin.",
+  "replace": "To the Blessed Virgin.",
+  "why": "p. 349: heading set in small capitals; written as ordinary words"
+ }
+]
