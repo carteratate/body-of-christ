@@ -98,7 +98,8 @@ def read_pearse(path: Path, volume: int = 1, page: str | None = None, start_at: 
     start = next((i for i, el in enumerate(blocks)
                   if el.name == "p" and el.get_text().strip().startswith("[Translated by")),
                  None)
-    first_marked = next(i for i, el in enumerate(blocks) if el.find("span", class_="pb"))
+    if start is None:
+        first_marked = next(i for i, el in enumerate(blocks) if el.find("span", class_="pb"))
     if start is None and start_at == "after-heading":
         start = max((i for i, el in enumerate(blocks[:first_marked])
                      if el.name in ("h1", "h2", "h3", "h4") or el.find_parent("blockquote")),

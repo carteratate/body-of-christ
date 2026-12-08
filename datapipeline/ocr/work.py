@@ -105,7 +105,7 @@ class WorkConfig:
     unit_bounds: tuple[dict, ...] = ()  # bounded units: each text's first and last paragraph
     names: tuple[str, ...] = ()
     # Built from a typed transcription of the same printing instead of the OCR, and
-    # checked against it (`ocr/typed.py`): {"reader", "files", "volume"}.
+    # checked against it (`ocr/typed.py`): {"reader", "files", "volume", "start"}.
     typed: dict | None = None
     check_note: str = ""         # what the check page tells the person about this work's text
     # "module:function" in the work's adapter that shows how a checked passage will read

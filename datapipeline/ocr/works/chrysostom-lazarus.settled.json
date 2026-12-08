@@ -3,7 +3,7 @@
   "passage": "0001",
   "typed": "1. Yesterday, on the festival of Satan, ye celebrated a spiritual feast, receiving with all favour the word we addressed to you; spending a great portion of the day in thus drinking in that rapture which is full of sobriety, and rejoicing in company with St Paul. In this way ye gained a twofold benefit, since ye were both separate from the disorderly throng of feasters, and rejoiced in a spiritual and decorous manner. Ye also partook of that cup, not overflowing with unmixed wine, but filled with spiritual instruction. While others were following the festive companies of the evil one, ye, by your presence in this place, prepared yourselves as instruments of spiritual music, and surrendered your souls to the Divine Spirit that He might influence them, and breathe His own grace into your hearts. Thus ye gave forth a melody of perfect harmony, pleasing not only to men but also to the heavenly powers",
   "ocr": "",
-  "why": "p. 1 prints this whole opening paragraph as transcribed (the OCR dropped it); the leading '1.' is the transcription's section number, carried in every discourse, not printed"
+  "why": "p. 1 prints this whole opening paragraph as transcribed (the OCR dropped it); the leading '1.' is the transcription's section number (the print numbers sections '(2.)' in Discourses I and II and '2.' in III and IV; the OCR lost this paragraph, number and all), kept so every discourse opens at its '1.'"
  },
  {
   "passage": "0009",
@@ -152,5 +152,11 @@
   "typed": "",
   "ocr": "DISCOURSE II CONCERNING LAZARUS AND THAT THE SOULS OP THOSE THAT DIE A VIOLENT DEATH DO NOT BECOME WANDERING SPIRITS CONCERNING ALSO FUTURE JUDGMENT AND CHARITY",
   "why": "p. 38 prints Discourse II's number and summary, which the work leaves out as headings, as the transcription's reader does"
+ },
+ {
+  "passage": "0049",
+  "typed": "despitefully",
+  "ocr": "de spitefully",
+  "why": "p. 50 prints 'de- spitefully', one word broken at the line's end (the tracked fix takes out the transcription's hyphen)"
  }
 ]

@@ -64,5 +64,41 @@
   "find": "puff- up",
   "replace": "puff up",
   "why": "p. 94 prints 'puff up'; the transcription had a hyphen where its line broke (OCR 'puff up')"
+ },
+ {
+  "passage": "0011",
+  "find": "manifested., His",
+  "replace": "manifested His",
+  "why": "p. 10 prints 'fully manifested His love'; the transcription had a stray full stop and comma (OCR 'manifested His')"
+ },
+ {
+  "passage": "0016",
+  "find": "hardly, but. only",
+  "replace": "hardly, but only",
+  "why": "p. 16 prints 'but only'; the transcription had a stray full stop (OCR 'but only')"
+ },
+ {
+  "passage": "0049",
+  "find": "de-spitefully",
+  "replace": "despitefully",
+  "why": "p. 50 prints 'de- spitefully', the word broken at the line's end; the transcription kept the hyphen"
+ },
+ {
+  "passage": "0053",
+  "find": "one and. closed",
+  "replace": "one and closed",
+  "why": "p. 55 prints 'open to one and closed'; the transcription had a stray full stop (OCR 'and closed')"
+ },
+ {
+  "passage": "0071",
+  "find": "6. And. that",
+  "replace": "6. And that",
+  "why": "p. 74 prints 'And that'; the transcription had a stray full stop (OCR 'And that')"
+ },
+ {
+  "passage": "0074",
+  "find": "goaded by. pain",
+  "replace": "goaded by pain",
+  "why": "p. 79 prints 'by pain'; the transcription had a stray full stop (OCR 'by pain')"
  }
 ]
