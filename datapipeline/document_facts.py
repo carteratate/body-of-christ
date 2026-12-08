@@ -262,7 +262,13 @@ FATHERS_DATES = {
     # in 425 and finished in 428.
     _CF + "commentaryongosp01cyri-commentary-on-john": (
         425, "425 to 428", "II (Spanish), Cyril of Alexandria, pp. 132-133"),
-<<<<<<< HEAD
+    # 5.6c: Cyril, LFC 47. Quasten does not date That Christ is One ("one of the last").
+    _CF + "fivetomesagainst47cyri-five-tomes-against-nestorius": (
+        430, "spring 430", "II (Spanish), Cyril of Alexandria, p. 136"),
+    _CF + "fivetomesagainst47cyri-scholia-on-the-incarnation": (
+        431, "after 431", "II (Spanish), Cyril of Alexandria, p. 137"),
+    _CF + "fivetomesagainst47cyri-against-diodore-and-theodore": (
+        438, "c. 438", "II (Spanish), Cyril of Alexandria, p. 138"),
     # NPNF2-09 (5.6a part 2): Quasten vol. IV, read in the Spanish edition (Patrología III,
     # BAC 1981): De Trinitate written in exile (356 to 360), De Synodis early in 359, the
     # Homilies on the Psalms after his return. John of Damascus's Exposition, the third part
@@ -274,15 +280,6 @@ FATHERS_DATES = {
     _CF + "npnf209/ii.vi.ii": (361, "c. 361 to 367", "III (Spanish), Hilary of Poitiers, "
                                                     "pp. 56-59"),
     _CF + "npnf209/iii.iv": (743, "c. 743 to 754", "Schaff-Herzog, John of Damascus"),
-=======
-    # 5.6c: Cyril, LFC 47. Quasten does not date That Christ is One ("one of the last").
-    _CF + "fivetomesagainst47cyri-five-tomes-against-nestorius": (
-        430, "spring 430", "II (Spanish), Cyril of Alexandria, p. 136"),
-    _CF + "fivetomesagainst47cyri-scholia-on-the-incarnation": (
-        431, "after 431", "II (Spanish), Cyril of Alexandria, p. 137"),
-    _CF + "fivetomesagainst47cyri-against-diodore-and-theodore": (
-        438, "c. 438", "II (Spanish), Cyril of Alexandria, p. 138"),
->>>>>>> origin/master
 }
 # Works inside a container, by (work_id, work_key), as FATHERS_DATES.
 FATHERS_WORK_DATES = {
