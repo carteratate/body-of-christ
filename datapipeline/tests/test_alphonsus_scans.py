@@ -118,14 +118,15 @@ def test_the_text_as_the_reader_shows_it(ocr, clean):
 CALLS = Path(__file__).parent / "fixtures" / "alphonsus_spaced_calls"
 
 
-def _spaced_calls(volume) -> list[str]:
-    """Every figure the spaced-call rule takes off a volume, with its context."""
-    out = []
+def _spaced_figures(volume) -> dict[str, list[str]]:
+    """Every figure set off by a space that the call rule weighs in a volume, with its
+    context: those it takes off as note calls and those it keeps as numbers the text means."""
+    out: dict[str, list[str]] = {"removed": [], "kept": []}
     for p in read_text(volume.work)["passages"]:
         text = A._CALL.sub("", p["text"])
         for m in A._SPACED_CALL.finditer(text):
-            if not A._keeps(text, m.start()):
-                out.append(f"{p['id']}: {text[max(0, m.start() - 30):m.end() + 12]}")
+            kind = "kept" if A._keeps(text, m.start()) else "removed"
+            out[kind].append(f"{p['id']}: {text[max(0, m.start() - 30):m.end() + 12]}")
     return out
 
 
@@ -147,7 +148,7 @@ def test_the_way_of_salvation_builds_whole():
     for p in doc.passages:
         assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
         assert is_scanned(p)
-    # The figures taken off as note calls set off by a space, each read as a call (pinned, so
-    # a change to the rule shows here).
+    # The figures set off by a space, each read: those taken off as calls and those kept as
+    # references (pinned, so a change to the rule, or a new volume, shows both lists).
     pinned = json.loads((CALLS / f"{WAY.work}.json").read_text(encoding="utf-8"))
-    assert _spaced_calls(WAY) == pinned
+    assert _spaced_figures(WAY) == pinned

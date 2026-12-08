@@ -85,8 +85,9 @@ _CALL = re.compile(r"(?<=[A-Za-z.,;:!?'’\")\]])\d{1,2}(?=[\s.,;:!?'’\")\]—
 _SPACED_CALL = re.compile(r"(?<=[A-Za-z.,;:!?'’\")\]]) \d{1,2}(?=[ —)]|$)")
 # A figure after a reference's book, chapter or abbreviation is a number the text means:
 # "(Cant. v. 2)", "—Serm. 83", "(iv. 12, 13)" (the second of a range), "chap. 8".
-_ROMAN = re.compile(r"(?i)^(?=[ivxlcdm]+$)m{0,3}(?:cm|cd|d?c{0,3})(?:xc|xl|l?x{0,3})"
-                    r"(?:ix|iv|v?i{0,3})$")
+# A chapter's numeral, as references print it ("v.", "xii.", "cxviii."): up to c, and not the
+# pronoun "I".
+_ROMAN = re.compile(r"(?i)^(?=[ivxlc]+$)c{0,3}(?:xc|xl|l?x{0,3})(?:ix|iv|v?i{0,3})$")
 # Books and works are cited capitalized ("Cant.", "Serm.", "Is."); a lowercase word with a
 # stop ends a sentence ("it is. 2"), save the reference's own markers ("v.", "chap.", "p.").
 _BOOKS = frozenset("""
@@ -95,17 +96,22 @@ _BOOKS = frozenset("""
     Lam Ezech Ezek Dan Os Joel Am Jon Mich Nah Hab Soph Agg Zach Mal Mach Matt Mark Luke
     John Act Acts Rom Cor Gal Eph Phil Col Thess Tim Tit Heb Jas Pet Apoc Rev
 """.split())
-_MARKERS = frozenset("v ver chap cap ch c l lib n no p pp q a art d dist sect tom".split())
+_MARKERS = frozenset("v ver chap cap ch c l lib n p pp q a art d dist sect tom".split())
 
 
 def _keeps(text: str, at: int) -> bool:
     """Whether the spaced figure at `at` is a number the text means: after a Roman numeral,
     a book or a reference's marker with its stop, or after another figure and a comma."""
-    word = re.split(r"[\s(—\[\"']", text[:at].rstrip())[-1]
+    before = re.split(r"[\s(—\[\"']", text[:at].rstrip())
+    word = before[-1]
     if re.fullmatch(r"\d+,", word):
         return True
     if word.endswith(".") and (bare := word[:-1]):
-        return bool(_ROMAN.match(bare)) or bare in _BOOKS or bare in _MARKERS
+        # A saint's name ending a sentence ("says St. John. 3 And") is no citation.
+        if bare in _BOOKS and len(before) > 1 and before[-2] == "St.":
+            return False
+        return ((bare != "I" and bool(_ROMAN.match(bare))) or bare in _BOOKS
+                or bare in _MARKERS)
     return False
 
 
@@ -116,12 +122,12 @@ def strip_calls(text: str) -> str:
 
 
 def _close_marks(text: str, quote: str) -> str:
-    """One kind of quotation mark closed up to the words it encloses, read in order through
-    the paragraph (`bellarmine_scans._close_marks`, copied while neither has merged; TODO:
-    share one copy once both have). A mark
-    glued to the word after it opens; one glued to the word before it, or standing before a
-    stop, closes; one inside a word is an apostrophe; one the OCR set off by spaces opens
-    after a colon or where no quotation is open, and otherwise closes."""
+    """One kind of quotation mark closed up to the words it encloses, read in order through the
+    paragraph (`bellarmine_scans._close_marks`, copied while neither has merged; TODO:
+    share one copy once both have). A mark glued to the word after it opens; one glued to
+    the word before it, or standing before a stop, closes; one inside a word is an
+    apostrophe; one the OCR set off by spaces opens after a colon or where no quotation is
+    open, and otherwise closes."""
     out: list[str] = []
     open_ = False
     i = 0
