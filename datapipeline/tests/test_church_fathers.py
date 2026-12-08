@@ -100,8 +100,11 @@ def test_split_passages_have_complete_reader_boundaries():
     # those on First and Second Corinthians (NPNF1-12); 165 with the commentary on
     # Galatians and the homilies on Ephesians to Philemon (NPNF1-13); 167 with those on John
     # and Hebrews (NPNF1-14); 187 with Athanasius's twenty from NPNF2-04 (two more are
-    # built only to be recorded as left out).
-    assert len(docs) == 187
+    # built only to be recorded as left out); 193 with Ephrem's five and Aphrahat's
+    # Demonstrations (NPNF2-13, 5.6a part 2; the Epiphany's Hymn II left out as a duplicate);
+    # 204 with Jerome's letters, nine treatises and prefaces (NPNF2-06);
+    # 205 with Augustine's Letters (NPNF1-01).
+    assert len(docs) == 205
     for doc in docs:
         groups = defaultdict(list)
         for passage in doc.passages:
@@ -815,6 +818,19 @@ def test_athanasius_atkinson_letters_name_their_translator(fathers):
     assert {k for doc, k in card_notes.PASSAGE_TRANSLATORS if doc == letters.id} \
         <= set(by_anchor)
 
+def test_npnf213_nativity_names_each_hymns_translator(leo_gregory):
+    import card_notes
+    nativity = leo_gregory[("npnf213.xml", "iii.v")]
+    done = card_notes.apply(nativity, {"card_translator": "Translated by J. B. Morris (1847; "
+                                                          "Hymns I to XIII) and A. Edward "
+                                                          "Johnston (XIV to XIX), revised by "
+                                                          "John Gwynn (1898)"})
+    by_anchor = {p.anchor: (p.metadata or {}).get("translator") for p in done.passages}
+    johnston = {f"iii.v.{n}" for n in ("xv", "xvi", "xvii", "xviii", "xix", "xx")}
+    for anchor, translator in by_anchor.items():
+        name = "Johnston" if anchor.split("/")[0] in johnston else "Morris"
+        assert name in translator, anchor
+
 
 def test_npnf_registry_lifting_an_exclusion_restores_the_letter(monkeypatch):
     from scripts import npnf_registry
@@ -1113,6 +1129,44 @@ def test_npnf113_builds_galatians_to_philemon():
     assert "years,I went" not in text and "Ephesus,and" not in text
 
 
+def test_npnf101_builds_augustines_letters():
+    (letters,) = build_documents(os.path.join(_SRC, "npnf101.xml"))
+    # 169 letters printed, eleven only as the translator's summary (`_AUGUSTINE_LETTER_SUMMARIES`),
+    # and the fragment to Classicianus annexed to Letter CCL, a work of its own.
+    assert (letters.title, len(letters.works)) == ("Letters of Augustine", 159)
+    authors = {w.work_key: w.author for w in letters.works}
+    assert authors["vii.1.I"] == "Augustine"
+    assert authors["vii.1.XXXIX"] == "Jerome"
+    assert authors["vii.1.XXV"] == authors["vii.1.XXX"] == "Paulinus of Nola and Therasia"
+    assert authors["vii.1.CCI"] == "Honorius and Theodosius II"
+    assert authors["vii.1.CLXV"] == "Jerome"
+    fragment = [p for p in letters.passages if p.work_key == "vii.1.CCL/Classicianus"]
+    assert {p.chapter_label for p in fragment} == {"Letter CCL · Fragment to Classicianus"}
+    assert fragment and fragment[0].content.startswith("To restrain those who")
+    assert not fragment[-1].content.endswith("]")
+    assert "vii.1.XII" not in authors and "LVI" not in authors and "vii.1.CCXXXVII" not in authors
+    first = letters.passages[0]
+    assert first.chapter_label == "Letter I · To Hermogenianus"
+    # The number line and the dating go; Augustine's salutation stays.
+    assert first.content.startswith("To Hermogenianus Augustin Sends Greeting.\n\n1. ")
+    text = "\n".join(p.content for p in letters.passages)
+    for editor in ("Chap. ", "(a.d. ", "(Enclosed in the Foregoing Letter.)", "Cætera desunt",
+                   "A Letter of Instructions", "[From Jerome to Augustin.]",
+                   "We have no compunction", "[cut off, E.V.]", "English version]",
+                   "Addressed, Without Salutation", "on James II. 10.", "Anti-Donatist Writings",
+                   "Annexed to this letter", "another hand.)", "(In another hand",
+                   "(As a postscript.)", "From Dioscorus to Augustin.", "Augustin to Dioscorus."):
+        assert editor not in text, editor
+    # A chapter number inside Augustine's sentence goes, the sentence stays (Letter CXXX).
+    assert "reciprocal love;\n\nbut in those by whom we are requited" in text
+    # Readings his argument rests on stay; a supplied referent stays.
+    assert "(translated by Aug., \u201cDraw near unto Him, and be enlightened\u201d)" in text
+    assert "[holiness, LXX.]" in text and "they [the LXX.]" in text
+    assert "(i.e. April 15, a.d. 313)" in text
+    # Spaces footnotes stood in for are back.
+    assert "To Licentius from Augustin." in text and "Licentiusfrom" not in text
+
+
 def test_npnf114_builds_the_homilies_on_john_and_hebrews():
     john, hebrews = build_cache.cached(build_documents, os.path.join(_SRC, "npnf114.xml"))
     assert (john.title, len(john.works)) == ("Homilies on the Gospel of Saint John", 88)
@@ -1239,8 +1293,83 @@ def test_npnf212_and_213_build_leo_and_gregorys_works(leo_gregory):
         ("npnf212.xml", "ii.v"): ("Sermons", "Leo the Great"),
         ("npnf212.xml", "iii.iv"): ("The Book of Pastoral Rule", "Gregory the Great"),
         ("npnf212.xml", "iii.v"): ("Register of Letters, Books I to VIII", "Gregory the Great"),
-        ("npnf213.xml", "ii"): ("Register of Letters, Books IX to XIV", "Gregory the Great")}
+        ("npnf213.xml", "ii"): ("Register of Letters, Books IX to XIV", "Gregory the Great"),
+        ("npnf213.xml", "iii.iv"): ("The Nisibene Hymns", "Ephrem the Syrian"),
+        ("npnf213.xml", "iii.v"): ("Hymns on the Nativity", "Ephrem the Syrian"),
+        ("npnf213.xml", "iii.vi"): ("Hymns for the Feast of the Epiphany", "Ephrem the Syrian"),
+        ("npnf213.xml", "iii.vii"): ("The Pearl: Seven Hymns on the Faith", "Ephrem the Syrian"),
+        ("npnf213.xml", "iii.viii"): ("Three Homilies", "Ephrem the Syrian"),
+        ("npnf213.xml", "iii.ix"): ("Select Demonstrations", "Aphrahat")}
     assert len(leo_gregory[("npnf212.xml", "ii.v")].works) == 48
+
+
+# ------------------------------------------------------------------ 5.6a part 2: NPNF2-13
+
+def _labels(document):
+    return list(dict.fromkeys(p.chapter_label for p in document.passages))
+
+
+def test_npnf213_ephrem_hymns_are_labelled(leo_gregory):
+    nisibene = _labels(leo_gregory[("npnf213.xml", "iii.iv")])
+    assert nisibene[:2] == ["Hymn I", "Hymn II"]
+    assert "Hymn XIII. Concerning Mar Jacob and his Companions" in nisibene
+    # The editor's notes on the lost hymns are not hymns.
+    assert len(nisibene) == 45
+    epiphany = _labels(leo_gregory[("npnf213.xml", "iii.vi")])
+    assert epiphany[-2:] == ["Hymn XIV. Hymn concerning our Lord and John", "Hymn XV"]
+
+
+def test_npnf213_doubtful_works_are_their_own(leo_gregory):
+    epiphany = leo_gregory[("npnf213.xml", "iii.vi")]
+    assert [(w.title, w.author) for w in epiphany.works] == [
+        ("Hymns I to XII", "Ephrem the Syrian"), ("Hymns XIII to XV", "Pseudo-Ephrem")]
+    homilies = leo_gregory[("npnf213.xml", "iii.viii")]
+    assert [w.title for w in homilies.works] == [
+        "On Our Lord", "On Admonition and Repentance", "On the Sinful Woman"]
+    demonstrations = leo_gregory[("npnf213.xml", "iii.ix")]
+    assert [(w.title, w.author) for w in demonstrations.works][:3] == [
+        ("Letter of an Inquirer", "Anonymous"), ("Demonstration I", "Aphrahat"),
+        ("Demonstration V", "Aphrahat")]
+    assert "Demonstration VI · Of Monks" in _labels(demonstrations)
+
+
+def test_npnf213_scripture_notes_in_gwynns_forms_are_footnotes(leo_gregory):
+    nativity = leo_gregory[("npnf213.xml", "iii.v")]
+    refs = [f["text"] for p in nativity.passages
+            for f in ((p.metadata or {}).get("footnotes") or [])]
+    assert "Mat. xxv. 40." in refs                                 # Gwynn's "Mat."
+    assert "Is. vi. 2; Mat. xxvi. 53; 1 Tim. iii. 16." in refs   # several, kept whole
+    assert "Ps. lxix. 4. Comp. Luke xvi. 6." in refs              # joined by a full stop
+    demonstrations = leo_gregory[("npnf213.xml", "iii.ix")]
+    demo_refs = [f["text"] for p in demonstrations.passages
+                 for f in ((p.metadata or {}).get("footnotes") or [])]
+    assert "Luke xvii. 5, and Matt. xvii. 19; xxi. 21." in demo_refs
+    assert any(r.endswith("S. Matt. xxvi. 31; S. Mark xiv. 27.") for r in demo_refs)
+    assert "Cf. Eph. ii. 4. 5." in demo_refs                      # verses parted by stops
+    assert "Job xvi. 19; ib. xvi. 20." in demo_refs                 # "ib." for the same book
+    every = [f["text"] for (f_, k), d in leo_gregory.items() if k.startswith("iii.")
+             for p in d.passages for f in ((p.metadata or {}).get("footnotes") or [])]
+    assert "1 Esdr." in every                                      # a book without a chapter
+    assert "1 Sam. xxiii, xxiv." in every                          # chapters listed whole
+    # "Ib." notes are written out from their Scripture tags, so each names its book.
+    assert not any(r.startswith(("Ib", "ib")) for r in every)
+    assert "Dan. ii. 38." in every and "e. q. Matt. ix. 29." in every
+    assert "Psa. lxxxii. 7." in every                             # an "Ib." tagged Ps. 82:7
+    assert "Ezek. xlvii. 1, sq." in every                         # a comma before "sq."
+    # Gregory's letters in the same volume keep the reader every other volume uses.
+    from ingest.scripture_notes import scripture_reference
+    assert scripture_reference("Mat. xxv. 40.") is None
+
+
+def test_npnf213_editors_matter_is_cut(leo_gregory):
+    text = "\n".join(p.content for (f, k), d in leo_gregory.items() if k.startswith("iii.")
+                     for p in d.passages)
+    assert "Compare Hymn II. For the Epiphany" not in text
+    assert "Nearly identical with Hymn XIII" not in text
+    assert "Hymn VIII. is wanting" not in text
+    assert "Translated by" not in text
+    # The translators' supplied words stay.
+    assert "[the tree]" in text
 
 
 def test_leo_editors_summaries_are_cut(leo_gregory):
@@ -1437,3 +1566,94 @@ def test_first_clement_refuses_a_text_missing_a_chapter(monkeypatch):
     monkeypatch.setitem(cf._REPLACING_CHAPTERS, ("anf09.xml", "xii.iv"), 66)
     with pytest.raises(ValueError, match="builds 65 chapters"):
         build_documents(os.path.join(_SRC, "anf09.xml"))
+
+
+# ------------------------------------------------------------------ 5.6a part 2: NPNF2-06
+
+@pytest.fixture(scope="module")
+def jerome():
+    return {d.metadata["source_key"].split("#")[1]: d
+            for d in build_documents(os.path.join(_SRC, "npnf206.xml"))}
+
+
+def _jerome_labels(document):
+    return list(dict.fromkeys(p.chapter_label for p in document.passages))
+
+
+def test_npnf206_builds_jeromes_works(jerome):
+    assert len(jerome) == 11
+    letters = jerome["v"]
+    labels = _jerome_labels(letters)
+    assert labels[0] == "Letter I · To Innocent"
+    assert "Letter CXXX · To Demetrias" in labels                 # as printed, not CCEL's
+    # Letters only Fremantle summarises are not built (rule G).
+    assert not [l for l in labels if l.startswith(("Letter XXV ·", "Letter CXII ·",
+                                                   "Letter CXLVIII ·"))]
+    senders = {w.title: w.author for w in letters.works}
+    assert senders["Letter XCV"] == "Anastasius I"
+    assert senders["Letter LXXX"] == "Rufinus of Aquileia"
+    assert senders["Letter XLVI"] == "Jerome"            # written in Paula's name
+    assert _jerome_labels(jerome["vi.vi"])[:2] == ["Book I, Chapter 1", "Book I, Chapter 2 · "
+                                                   "Jovinian's introduction to his second book"]
+
+
+def test_npnf206_editors_matter_is_cut(jerome):
+    text = "\n".join(p.content for d in jerome.values() for p in d.passages)
+    assert "Not only the first of the letters but probably the earliest" not in text
+    assert "[In Migne" not in text
+    assert "The scope of the letter is as follows" not in text
+    # Fremantle's synopsis of the Dialogue Against the Pelagians, Book II.
+    assert "This book can hardly be said to form part of a dialogue" not in text
+    assert "friends Vincentius" in text                  # the space a note stood for
+    # The translators' supplied words stay.
+    assert "[that is, obviously, the prophets]" in text
+
+
+def test_npnf206_quoted_writers_are_credited(jerome):
+    from ingest import npnf206
+    from registry import rejected_voice as rv
+    authors = {w.author for d in jerome.values() for w in d.works}
+    assert {"Jovinian", "Helvidius", "Origen", "John of Jerusalem"} <= authors
+    ids = {d.id for d in jerome.values()}
+    ranges = {r.label for r in rv.load_ranges() if r.document_id in ids}
+    assert ranges == {q.rejected for q in npnf206.QUOTES if q.rejected}
+    rejected = {r.first_anchor for r in rv.load_ranges() if r.document_id in ids}
+    assert all(npnf206.PARTS[a.split("/from-")[0]].rejected for a in rejected)
+
+
+def test_npnf206_pagan_quotations_are_cut(jerome):
+    text = " ".join(p.content for p in jerome["vi.vi"].passages)
+    assert "seldom satisfied in marriage" not in text
+    assert "forgetting of reason" not in text
+    assert "he immediately proceeds thus:" in text
+
+
+def test_npnf206_references_are_unique(jerome):
+    for d in jerome.values():
+        refs = [p.reference for p in d.passages]
+        assert len(refs) == len(set(refs)), d.title
+
+
+def test_npnf206_scripture_notes_in_fremantles_forms_are_footnotes(jerome):
+    refs = [f["text"] for d in jerome.values() for p in d.passages
+            for f in ((p.metadata or {}).get("footnotes") or [])]
+    assert any(r.startswith("Joh. ") for r in refs)              # Fremantle's "Joh."
+    assert any(r.startswith("Nu. ") for r in refs)
+    assert not any(r.startswith(("Pers.", "Juv.")) for r in refs)  # Persius, Juvenal
+    assert any(r.startswith("S. Matt. xviii. 18: S. John xx. 22, 23") for r in refs)
+    assert any(r.startswith("2 Kings xxiii. 29 sq. 2 Chron. xxxv. 20 sq") for r in refs)
+    assert "Cp. Matt. xxvi. 40." in refs                          # Fremantle's "Cp."
+    assert "1 Cor. xv. 31, Vulgate." in refs
+    # "Ibid." notes are written out from their Scripture tags, so each names its book.
+    assert not any(r.lower().startswith("ib") for r in refs)
+    assert "Luke ii. 43." in refs                                 # a lower-case "ib." tagged
+    for printed in ("Philip. i. 23.", "Philem. 12.", "Jude 5.", "Job iii. 3: cf. Jer. xx. 14."):
+        assert printed in refs, printed
+
+
+def test_npnf206_ezra_preface_keeps_its_extract(jerome):
+    ezra = [p.content for p in jerome["vii"].passages
+            if p.chapter_label == "Preface to Ezra and Nehemiah"]
+    assert ezra and ezra[0].startswith("\u201cThe serpent may hiss")
+    assert "Cut off my tongue" in ezra[0]
+    assert "This Preface is addressed to Domnio" not in ezra[0]

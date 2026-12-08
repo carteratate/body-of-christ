@@ -157,8 +157,8 @@ unsearchable, linked to what replaced it, as 5.4 did for UDG's 1996 text.
 | John Paul II | 1988 | *Pastor Bonus* | history: replaced by *Praedicate Evangelium* (2022) |
 | John Paul II | 1988 | *Ecclesia Dei* | history: abrogated |
 | John Paul II | 1990 | *Ex Corde Ecclesiae* | teaching with general norms |
+| John Paul II | 1997 | *Stella Maris* | |
 | John Paul II | 1998 | *Ad Tuendam Fidem* (adds canons) | |
-| John Paul II | 1999 | *Stella Maris* | |
 | John Paul II | 2001 | *Sacramentorum Sanctitatis Tutela* | history: its norms were revised in 2010 and 2021 |
 | John Paul II | 2002 | *Misericordia Dei* | |
 | Benedict XVI | 2007 | *Summorum Pontificum* | history: abrogated by *Traditionis Custodes* (2021) |
@@ -629,10 +629,138 @@ Pius XI, about 100; Pius XII to Leo XIV, about 70) so each batch stays reviewabl
 encyclicals to one country's bishops (Leo XIII wrote 78 that the corpus lacks), John Paul II's
 anniversary letters, and Francis's and Leo XIV's apostolic letters on saints and councils.
 
+**Built: the first PR, Leo XIII to Pius XI (5 December 2026; build only, not published)** on
+`feat/papal-sweep-2`, after the closing texts' PR. 96 documents, 1,715 passages, registered by
+`scripts/papal_coverage_registry.py` (`PHASE_2_ENCYCLICALS`, `PHASE_2_EXHORTATIONS`) as item
+`papal-coverage-2`, each from vatican.va's English on the LEV basis:
+
+- 65 of Leo XIII, 10 of Pius X, 10 of Benedict XV and 11 of Pius XI: 95 encyclicals under
+  `sources/encyclicals/`, and Benedict XV's apostolic exhortation to the peoples at war
+  (*Allorché fummo chiamati*, 1915) under `sources/apostolic-exhortations/`. Each has its
+  `papal_genres.csv` row citing the page heading. *Editae Saepe* is an encyclical by its heading
+  (the inventory had a motu proprio); *In Hac Tanta* has no form, since every vatican.va page
+  (English, Latin, Italian) calls it an encyclical letter and the bull of that day is *Sedis Huius*.
+- What the pages needed: the coverage check ends a sentence at a closing quotation mark after its
+  stop; an address that opens an unnumbered page is its preamble (*Quae Ad Nos*), keeping its
+  count so no anchor moves; Latin signatures ("BENEDICTUS PP. XV") close the text; *Sacra
+  Propediem*'s §2, printed "1.", and *Ad Extremas*' §10, whose number and opening words the page
+  lost, are numbered as the run leaves them; *Maximam Gravissimamque*'s address, misprinted "T o",
+  is its preamble; *Allorché*'s page note ("*AAS 7 (1915) …") is not text, and its address in
+  capitals ("TO THE PEOPLES NOW AT WAR AND TO THEIR RULERS") is its preamble, taking no number. Slugs fold accents.
+- Published documents corrected with them: *Ubicumque et Semper* regains its closing signature
+  ("BENEDICTUS PP. XVI"); and the address an older capitals masthead carries ("ENCYCLICAL OF POPE
+  PIUS XI ON … TO OUR VENERABLE BRETHREN, THE PATRIARCHS, …") is the preamble, as printed, in 7
+  published encyclicals (*Quas Primas*, *Casti Connubii*, *Quadragesimo Anno*, *Mit Brennender
+  Sorge*, *Divini Redemptoris*, *Mystici Corporis Christi*, *Mediator Dei*) and 18 of phase 1's,
+  besides the new pages. No published anchor or ID moves.
+- vatican.va's pages of 37 of the 96 lost the space at line ends ("thedeparture",
+  "OurPontificate"): `papal_spaces.json` lists 861 joins, each read by hand, Latin, names and
+  archaic forms ("taketh", "seest") left as printed.
+- A heading printed after the greeting and before an unprinted §1 opens that section (*Grande
+  Munus*, *Custodi di Quella Fede*), where the page has further sections.
+- Rule E flags seven runs in four documents, all quotations or titles, kept as printed (Carter,
+  5 December 2026; Decision log "Quotations in the second papal sweep").
+
+**Built: the second PR, Pius XII to Leo XIV (5 December 2026; build only, not published)** on
+`feat/papal-sweep-3`, after the first. 72 documents, 2,231 passages, registered as item
+`papal-coverage-2b` (`PHASE_2B_*` in `scripts/papal_coverage_registry.py`), from vatican.va's
+English on the LEV basis:
+
+- 35 encyclicals (Pius XII, John XXIII, Paul VI); Pius XII's two exhortations to the cinema world
+  (*The Ideal Film*); and 36 apostolic letters, constitutions and motu proprios of Paul VI to Leo
+  XIV, among them *Fidei Depositum* and *Laetamur Magnopere*, which the Catechism document does not
+  print. Where vatican.va's listing gives only a description, the title names the letter
+  ("Apostolic Letter for the Fourth Centenary of the Union of Brest").
+- Not here: *Operosam Diem* (1996), whose English address serves the Italian text; and *Vultum Dei
+  Quaerere* (2016), whose English is only a PDF whose text layer loses its small capitals' letters
+  (its headings), which follows in its own PR, as *Amoris Laetitia* did.
+- What the pages needed: inline markup around a whole letter's paragraphs is a container
+  (*Laetamur Magnopere*); a sentence set in capitals is text, in the parser and the coverage
+  check; a capitals masthead is a heading at any length, and on an unnumbered page is no text,
+  its intitulation the preamble; a dating line dates ("From Rome to Bethlehem" is a heading,
+  "From Castel Gandolfo, …" a dating line); "To my …" is an address; a page numbering from 2 whose
+  address is in its masthead has its first paragraph as §1; on a page that numbers no paragraph,
+  a rule followed by "(1)" starts the notes; *Drawing New Maps of Hope*'s masthead lines, in
+  ordinary case, are no text; an address in capitals under an unnumbered page's masthead is its
+  preamble, taking no number (the letter on Duns Scotus, and phase 2's *Allorché fummo chiamati*,
+  which regains its address with it); an address too short to stand alone opens §1 (*Dilecti
+  Amici*'s "Dear Friends,"); a bull's address in capitals under its intitulation, and "My dear
+  brothers in the Episcopate,", are preambles (*Spes Non Confundit*, *A Concilio
+  Constantinopolitano I*); "Rome, Saint John Lateran, …" dates, with the pope's name under it
+  (*Totum Amoris Est*, *Sublimitas et Miseria Hominis*); a spaced caller "( 6 )" and the site's
+  credits under the signature are no text (*Aeterna Dei Sapientia*). *The Ideal Film* (two
+  addresses, its topics numbered "1. -" inside each) is read as a page that numbers no
+  paragraph, each address its chapter; the letter for the Year of Consecrated Life, whose three
+  divisions each number from 1, cites "I, §1" to "III, §5". No published document changes.
+- *Sacerdotii Nostri Primordia* prints no "26.": its §26 runs on inside §25 after "(26)", read as a
+  caller, so the build numbers §25 then §27, as the page does.
+- Rule E flags ten runs in six documents, all titles and quotations, kept as printed (Carter,
+  5 December 2026; Decision log "Quotations in the third papal sweep").
+
 ### Phase 3: legislation in Church law
 
 The 45 texts of section 1's table (44 rows, *Mitis Iudex* sharing one), in Church law (Carter, 29
 November 2026), with Paul VI's four liturgical acts. Replaced texts are stored as history.
+
+**Built (5 December 2026; build only, not published)** on `feat/papal-law`, after phase 2b. 44
+documents, 1,737 passages, registered as item `papal-coverage-3` (`scripts/papal_coverage_registry.py`
+reads `ingest/papal_law.py`'s manifest), each from vatican.va's English on the LEV basis, its rights
+row a papal document's:
+
+- The pages are vendored in `sources/papal-law/` (`LEGISLATION` in `scripts/vendor_sources.py`), a
+  directory that is no collection's, as `sources/theologians/` is; the documents are Church law's,
+  built after *Universi Dominici Gregis* (`publication.SOURCE_BUILDS["church-law"]`). Section 1's
+  table names 45 texts: all but *Ecclesiae Sanctae* (1966) are here. Its four sets of norms, one per
+  council decree, each number their parts and paragraphs from 1 again inside parts of their own, so
+  the reader needs its structure set out by hand; it follows in its own PR.
+- Each page is read by the papal parser with `articles` (`papal_common.tokens`): the introduction
+  as any papal document's, then one passage per article, cited as the law cites it ("Art. 12",
+  "Can. 1671", "Art. V" where the articles are Roman numerals: "V", "V. …", "V . …" or "Art. V -",
+  as in *Apostolica Sollicitudo*, *Causas Matrimoniales*, *Stella Maris* and *Provida Mater
+  Ecclesia*), under the law's own headings; an article's number set apart in a centred line is
+  read (*Quaerit Semper*), and "Article 126 of the Apostolic Constitution …" is a reference. What the pages needed: an article run on inside
+  the paragraph before it is split off (*Summorum Pontificum*'s Art. 1 and 3); an article a law
+  quotes to amend it ("Art. 1:", *Maiorem Hac Dilectionem*) stays in the amending article; an
+  article printing only its number holds its title and text (*Episcopalis Communio*); an article's
+  title over the canons it groups is a heading (*Mitis Iudex Dominus Iesus*), but one over its own
+  text is the article (*Vos Estis Lux Mundi*); provisions numbered "1)" are cited "No. 1", under
+  their parts (*Divinus Perfectionis Magister*); an article's list after its colon stays in it,
+  numbered headings and all (*Veritatis Gaudium*'s Norms, Art. 61); a closing ends at the Pope's
+  name, so what follows it opens its own chapter (*Mitis Iudex*'s procedural rules), and begins
+  after each instrument's last article: what follows that article before its dating line, but
+  for what continues it (a "§ 2.", a numbered or lettered item, a quotation, an article it
+  amends, the list after its colon, a title-only article's text), is the closing (Carter, 6
+  Dec 2026). The check `structure.law_closing` flags a closing holding a numbered paragraph
+  or more than 1,500 characters, so a real last article cannot vanish into it. Two cases the
+  rule reads as closing text: *Apostolica Sollicitudo*'s last sentence of Art. XII ("Both the
+  General Secretary and the Special Secretaries …"), printed as a plain paragraph like the
+  formula after it, and the *Mitis* letters' transitional provision after their canons. Known
+  limits for laws added later, none printed by these 44, each an xfail test in
+  `tests/test_papal_common.py` (`test_limit_*`; Carter, 6 Dec 2026): a title-only article whose
+  title ends in a citation ("Art. 3 — Applications (can. 45)"); a bulleted list after an
+  article's colon, past its first item; an amended canon printed "Can. 838:" after the last
+  article, and a closing clause opening "Article 3 of this letter …"; several double line
+  breaks in one paragraph; a list after a colon running into a printed Conclusion; and a
+  second instrument's prose after the first's signature. A
+  law enacting one canon is read for it (*Magnum Principium*'s Can. 838); a heading continued on
+  a line "AND THEIR EQUIVALENTS" is one heading (*Vos Estis Lux Mundi*, 2019); a second series of
+  articles is named for its instrument (*Veritatis Gaudium*'s "Norms of Application, Art. 1"); a
+  printed index is no text (*Praedicate Evangelium*, *Pastor Bonus*), and the preamble's parts, each
+  numbering from 1, are cited "I, §1" and "II, §1"; the notes printed after the Pope's signature
+  (*Antiqua Ordinatione*), the translator's note (*Pastor Bonus*) and the line naming the issue of
+  *L'Osservatore Romano* are no text. The coverage check reads the same index, notes and note lines
+  as no text, and the note-caller rule no longer reads "Art. 12" or "CAN. 838" as a caller.
+- History (rule F, D5): *Apostolica Sollicitudo*, *Causas Matrimoniales*, *Sapientia Christiana*,
+  *Pastor Bonus*, *Summorum Pontificum* and *Vos Estis Lux Mundi* (2019) point at the law that
+  replaced each; *Ecclesia Dei* (its commission suppressed in 2019) and *Sacramentorum Sanctitatis
+  Tutela* (2001; its norms revised in 2010 and 2021) have no successor in the corpus. Their passages
+  are unsearchable (`papal_law.HISTORY`).
+- Church law's coverage is 99.92% (every page at 97.98% or more; *Ad Tuendam Fidem* and *Traditionis
+  Custodes* lose only their long titles; *Magnum Principium* the 70 characters of the sentence
+  that runs on into its canon). No published document changes.
+- Rule E flags six runs in six documents, kept as printed (Carter, 5 December 2026; Decision log
+  "Foreign text in the popes' laws"): five quotations and titles, and *Authenticum Charismatis*'
+  canon 579, printed only in Latin, the law the letter enacts.
 
 ### Phase 4: printed English for texts vatican.va lacks
 

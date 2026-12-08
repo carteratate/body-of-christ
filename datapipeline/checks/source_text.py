@@ -37,6 +37,8 @@ from bs4 import BeautifulSoup, Comment, NavigableString, Tag
 from checks.language import latin_runs, mostly_foreign
 from ingest import theologians
 from ingest import npnf204
+from ingest.papal_common import (CONTENTS_HEADING, PUBLICATION_NOTE, TRANSLATION_NOTE,
+                                 contents_line, signed_notes)
 from ingest.church_fathers import (_NPNF_CARRIED, _ORDER_MARKED, _REPLACED_WORKS, REPLACING_WORKS,
                                     _cut_order_marks, space_notes)
 from ingest.editorial import (_LEAD_MAX_CHARS, CHAPTER_TITLE_LINE, CHAPTER_TITLE_WORKS,
@@ -269,13 +271,16 @@ VOLUME_SCOPE = {f"../{theologians.SOURCE_DIR}/anselm-devotions.xml": theologians
                 "npnf110.xml": ("iii",), "npnf111.xml": ("vi", "vii"),
                 "npnf112.xml": ("iv", "v"),
                 "npnf113.xml": ('iii.iii', 'iii.iv', 'iv.iii', 'iv.iv', 'iv.v', 'iv.vi', 'v.iii', 'v.iv', 'v.v', 'v.vi'),
-                "npnf114.xml": ("iv", "v"),
+                "npnf114.xml": ("iv", "v"), "npnf101.xml": ("vii.1",),
                 "npnf204.xml": ("vii.ii", *npnf204.DIVS), "anf09.xml": ("xii.iv",),
                 "npnf207.xml": ("ii", "iii", "iv"),
                 "npnf208.xml": ("vii", "viii", "ix"),
                 "npnf210.xml": ("iv.i", "iv.ii", "iv.iii", "iv.iv", "iv.v", "iv.vi", "iv.vii",
                                 "iv.viii", "v"),
-                "npnf212.xml": ("ii.iv", "ii.v", "iii.iv", "iii.v"), "npnf213.xml": ("ii",),
+                "npnf212.xml": ("ii.iv", "ii.v", "iii.iv", "iii.v"), "npnf213.xml": ("ii", "iii.iv", "iii.v", "iii.vi", "iii.vii",
+                                                              "iii.viii", "iii.ix"),
+                "npnf206.xml": ("v", "vi.i", "vi.ii", "vi.iii", "vi.iv", "vi.v", "vi.vi", "vi.vii",
+                                "vi.viii", "vi.ix", "vii"),
                 "dionysius-works.xml": ("i.ii", "i.iii", "i.iv", "iii.ii", "iii.iii")}
 
 
@@ -423,8 +428,10 @@ def gutenberg_units(path: str, source_file: str) -> list[SourceUnit]:
     paragraph in capitals throughout is "heading"; the edition's front matter and
     contents (`ingest.theologians.TEXT_APPARATUS`), the Corrigenda entries the build
     applies (`applied_corrigenda`), and the editor's words cut from a paragraph
-    (`TEXT_FIXES` read as ""), are "apparatus"; a paragraph mostly in another language
-    is "withheld". A paragraph is read with the build's other corrections
+    (`TEXT_FIXES` read as ""), are "apparatus"; a paragraph the adapter lists by number
+    (`NOT_BODY_PARAGRAPHS`) is what it lists; a paragraph mostly in another language is
+    "withheld", unless the adapter keeps it for the English it opens with
+    (`KEPT_FOREIGN_PARAGRAPHS`). A paragraph is read with the build's other corrections
     (`ingest.theologians.TEXT_FIXES`). unit_id is the paragraph's number (`p<k>`)."""
     from ingest import gutenberg_text
     name = source_file.removeprefix(f"../{theologians.SOURCE_DIR}/")
@@ -449,6 +456,8 @@ def gutenberg_units(path: str, source_file: str) -> list[SourceUnit]:
         for printed, read in theologians.TEXT_FIXES.get((name, f"p{k + 1}"), ()):
             if read:
                 texts[k] = texts[k].replace(printed, read)
+    _, _, paragraph_regions = theologians.not_body(source_file)
+    kept = theologians.KEPT_FOREIGN_PARAGRAPHS.get(name, frozenset())
     # A note printed under its caller's paragraph (`theologians.NOTES_IN_PLACE`).
     in_place = (theologians.in_place_notes(texts, apparatus)
                 if name in theologians.NOTES_IN_PLACE else {})
@@ -467,9 +476,11 @@ def gutenberg_units(path: str, source_file: str) -> list[SourceUnit]:
     for k, text in enumerate(texts):
         letters = [c for c in text if c.isalpha()]
         region = ("apparatus" if k in apparatus
+                  else paragraph_regions[f"p{k + 1}"] if f"p{k + 1}" in paragraph_regions
                   else "note" if k in in_place
                   else "heading" if letters and all(c.isupper() for c in letters)
-                  else "withheld" if mostly_foreign(text) else "body")
+                  else "withheld" if mostly_foreign(text) and f"p{k + 1}" not in kept
+                  else "body")
         units.append(SourceUnit(source_file, f"p{k + 1}", text, region))
     units += [SourceUnit(source_file, None, text, "note") for _, text, _ in notes]
     return [u for u in units if u.text.strip()]
@@ -636,10 +647,23 @@ _CANON_NUMBER = re.compile(r"^\W*n?\s*Can\.\s*(\d+)")
 _LEADING_NUMBER = re.compile(r"^\s*(?:\d{1,4}\s*\.|\W*n?\s*Can\.\s*\d+\.?)\s*")
 
 
-def _is_shouting(text: str) -> bool:
-    """A short all-capitals block: a heading set as a paragraph."""
+# A papal page's masthead, which the parser drops however long it is ("ENCYCLICAL OF POPE
+# PIUS XII LAMENTING … TO THE VENERABLE BRETHREN, THE PATRIARCHS, …", papal coverage plan,
+# phase 2).
+_MASTHEAD = re.compile(r"^\s*(?:ENCYCLICAL|APOSTOLIC|LETTER)\b")
+# A word only a masthead sets in capitals ("FAUSTO APPETENTE DIE ENCYCLICAL OF POPE …").
+_MASTHEAD_WORD = re.compile(r"\b(?:ENCYCLICAL|APOSTOLIC|LETTER)\b")
+
+
+def _is_shouting(text: str, papal: bool = False) -> bool:
+    """A short all-capitals block: a heading set as a paragraph; on a papal page, a
+    masthead too, though not a sentence set in capitals."""
     letters = [c for c in text if c.isalpha()]
-    return (len(text) < 200 and len(letters) >= 4
+    if papal and not _MASTHEAD_WORD.search(text) and len(text.strip()) > 60 \
+            and re.search(r"[.!?][\"”’]*\s*$", text):
+        return False        # a sentence set in capitals is text (Laetamur Magnopere)
+    masthead = papal and _MASTHEAD.match(text) is not None
+    return ((len(text) < 200 or masthead) and len(letters) >= 4
             and sum(c.isupper() for c in letters) / len(letters) >= 0.8)
 
 
@@ -831,6 +855,11 @@ def html_units(path: str, source_file: str | None = None,
     in_notes = False
     seen_number = False
     last_number = 0
+    # A law's printed index, its notes after the signature, and its publication and
+    # translator's notes (papal coverage plan, phase 3) are read only on its pages.
+    law = (source_file or "").startswith("../papal-law/")
+    translation_note = False
+    contents = False        # under a law's printed index (Pastor Bonus, Praedicate Evangelium)
     for i, block in enumerate(blocks):
         if block.tag == "hr":
             if in_notes:
@@ -847,6 +876,10 @@ def html_units(path: str, source_file: str | None = None,
         ruled = _UNDERSCORE_RULE.sub("", text)      # "_____ [1] Cf. …" (Desiderio Desideravi)
         if not in_notes and units and _BRACKET_NOTE_START.match(ruled) and ruled.startswith("["):
             in_notes = True     # "[1] …" with its rule outside the main element
+        lines = [" ".join(u.text.split()) for u in units[-3:]
+                 if _UNDERSCORE_RULE.sub("", u.text).strip()]
+        if law and not in_notes and len(lines) > 1 and signed_notes(*lines[-2:], text):
+            in_notes = True     # a law's notes after the Pope's name (Antiqua ordinatione)
         if not in_notes and len(text) < 40 and _NOTES_HEADING.match(text):
             in_notes = True
             units.append(SourceUnit(source_file, None, block.text, "heading"))
@@ -864,13 +897,26 @@ def html_units(path: str, source_file: str | None = None,
             if undotted and int(undotted.group(1)) == last_number + 1:
                 unit_id, body_text = undotted.group(1), undotted.group(2)
                 last_number += 1
+        if law and not number and CONTENTS_HEADING.match(text):
+            contents = True
+        elif contents and (number or not contents_line(text)):
+            contents = False
+        if law and TRANSLATION_NOTE.match(text) and not contents and seen_number:
+            translation_note = True     # to the next heading (Pastor Bonus)
+        elif translation_note and (block.tag in _HTML_HEADINGS or _is_shouting(text)):
+            translation_note = False
         if in_notes:
             region = "note"
+        elif translation_note or (law and PUBLICATION_NOTE.match(text)):
+            region = "apparatus"
+        elif contents and not CONTENTS_HEADING.match(text) and not (
+                block.tag in _HTML_HEADINGS or _is_shouting(text)):
+            region = "toc"
         elif _SITE_CHROME.search(text):
             region = "apparatus"
         elif block.all_link:
             region = "toc"
-        elif block.tag in _HTML_HEADINGS or (not number and _is_shouting(text)):
+        elif block.tag in _HTML_HEADINGS or (not number and _is_shouting(text, papal)):
             region = "heading"
         else:
             region = "body"
@@ -1219,8 +1265,15 @@ def collection_files(collection: str, sources: str = SOURCES) -> list[str]:
         # Universi Dominici Gregis and Normas Nonnullas (5.4). The 1996 original is a PDF;
         # `tests/test_universal_law.py` holds it equal to the current text outside the
         # numbers Normas Nonnullas amended.
+        # The popes' laws since 1947 (papal coverage plan, phase 3) are read from
+        # sources/papal-law/, as its manifest lists them.
+        from ingest import papal_law
         from ingest.universal_law import EDITIONS
-        return [e.file for e in EDITIONS if e.file.endswith(".html")]
+        with open(os.path.join(sources, papal_law.SOURCE_DIR, "manifest.json"),
+                  encoding="utf-8") as f:
+            laws = json.load(f)
+        return ([e.file for e in EDITIONS if e.file.endswith(".html")]
+                + [f"../{papal_law.SOURCE_DIR}/{e['file']}" for e in laws])
     if collection == "bible":
         return sorted(os.path.relpath(p, base)
                       for p in glob(os.path.join(base, "eng-web-c_usfm", "*.usfm")))

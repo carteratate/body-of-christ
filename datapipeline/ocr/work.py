@@ -104,6 +104,9 @@ class WorkConfig:
     unit_closes: tuple[str, ...] = ()   # the editor's unlabelled paragraphs that close a unit
     unit_bounds: tuple[dict, ...] = ()  # bounded units: each text's first and last paragraph
     names: tuple[str, ...] = ()
+    # Built from a typed transcription of the same printing instead of the OCR, and
+    # checked against it (`ocr/typed.py`): {"reader", "files", "volume"}.
+    typed: dict | None = None
     check_note: str = ""         # what the check page tells the person about this work's text
     # "module:function" in the work's adapter that shows how a checked passage will read
     # once built (`ocr/serve.py`): given the work's passages as `freeze` writes them and a
@@ -167,6 +170,11 @@ class OcrPassage:
     continues: bool = False      # opens inside the paragraph the passage before it ends
     cut: bool | None = False     # the clean-up cut it from that paragraph (`continues` is this
                                  # or a tracked fix's `continues: true`); None: not recorded
+    # A work built from a typed transcription: the runs it sets in italics, as [start, end]
+    # in `cleaned` (`ocr/typed.py`), and as carried through the fixes into `text`
+    # (`fixes.apply_fixes`); the adapter reads them, the check does not.
+    italics: list[list[int]] | None = None
+    text_italics: list[list[int]] | None = None
 
     @property
     def base(self) -> str:

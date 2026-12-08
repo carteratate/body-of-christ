@@ -1215,6 +1215,25 @@ def test_side_notes_go_from_either_margin_and_from_a_body_line_they_were_read_in
     assert {r.kind for r in removed} == {"side_note"}
 
 
+def test_a_side_note_records_where_it_stands_and_the_line_beside_it():
+    lines = [_side_body(100, "one two three four five six seven eight nine ten"),
+             _side_body(150, "eleven twelve thirteen fourteen fifteen sixteen seventeen x y z"),
+             _eline(150, ("Isa.", 60, 140), ("xliii.", 150, 260)),            # two lines
+             _eline(178, ("20,", 60, 110), ("21.", 120, 170)),
+             _side_body(200, "alpha beta gamma delta epsilon zeta eta theta iota kappa"),
+             _eline(250, *[(w, 300 + 140 * k, 420 + 140 * k)
+                           for k, w in enumerate("a b c d e f".split())],
+                    ("Jer.", 1700, 1800))]                                  # read into a line
+    kept, removed = strip_side_notes(Page(0, 2000, 3000, lines))
+    notes = {r.text: (r.top, r.bottom, r.beside) for r in removed}
+    assert notes["Isa. xliii."] == (150, 175, "eleven twelve thirteen fourteen fifteen sixteen "
+                                              "seventeen x y z")
+    # A note's second line stands beside the line it overlaps; an adapter joins a note's
+    # lines by their places and reads the note at its first.
+    assert notes["20, 21."][:2] == (178, 203)
+    assert notes["Jer."][2] == "a b c d e f"
+
+
 def test_a_page_too_short_to_measure_keeps_its_lines():
     lines = [_side_body(100), _eline(150, ("In", 500, 540), ("an", 550, 590), ("obscure", 600, 760)),
              _eline(150, ("Perfection,—", 1700, 1900))]
