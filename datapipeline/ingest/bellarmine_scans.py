@@ -106,9 +106,11 @@ def _close_marks(text: str, quote: str) -> str:
         else:                                             # set off by spaces on both sides
             prev = "".join(out).rstrip(" ")[-1:]
             nxt = text[i + 1:].lstrip(" ")[:1]
-            # After a colon, or a comma or semicolon before a capital, it opens ("the
-            # apostle; " If I should"), as it does where no quotation is open.
-            opens = prev == ":" or not open_ or (prev in ",;" and nxt.isupper())
+            # After a colon (unless it closes an open quotation before a small letter: "unto
+            # him: " of which faith"), or a comma or semicolon before a capital ("the
+            # apostle; " If I should"), it opens, as it does where no quotation is open.
+            opens = ((prev == ":" and (not open_ or not nxt.islower())) or not open_
+                     or (prev in ",;" and nxt.isupper()))
         if opens is None:
             out.append(ch)
         elif opens:
@@ -133,8 +135,17 @@ def _close_up(text: str) -> str:
     return _close_marks(_close_marks(text, '"'), "'")
 
 
+# A printed row of dots marking words left out of a quotation ("gain......having", "us.
+# ......What"), kept as an ellipsis: the text cleaner would take a long run of dots for a
+# leader and drop it with the stop before it.
+_OMISSION = re.compile(r"[ ]*\.{4,}[ ]*")
+# "&c." run straight into the row ("thee, &c.......... Let") keeps its stop.
+_ETC_DOTS = re.compile(r"&c\.(?=\.{4,})")
+
+
 def _text(para_text: str) -> str:
-    return _close_up(strip_calls(para_text))
+    text = _OMISSION.sub(" … ", _ETC_DOTS.sub("&c. ", para_text))
+    return _close_up(strip_calls(text))
 
 
 @dataclass
@@ -162,7 +173,7 @@ class _Section:
         if level:
             self.heads[text] = level
         for page in para.pages:
-            if page not in self.pages:
+            if page and page not in self.pages:
                 self.pages.append(page)
 
 

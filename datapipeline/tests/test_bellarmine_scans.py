@@ -52,9 +52,20 @@ def test_the_preface_and_the_chapters_make_the_sections():
     ('" Charity," as says the words of the apostle; " If I should have all faith"',
      '"Charity," as says the words of the apostle; "If I should have all faith"'),
     ('" I am," saith he, " the way"', '"I am," saith he, "the way"'),
+    ('" Whosoever shall say, it shall be done unto him: " of which faith',
+     '"Whosoever shall say, it shall be done unto him:" of which faith'),
 ])
 def test_quotation_marks_close_up(ocr, clean):
     assert B._close_up(ocr) == clean
+
+
+@pytest.mark.parametrize("ocr, clean", [
+    ("to die is gain......having a desire", "to die is gain … having a desire"),
+    ("risen upon us. ......What hath pride", "risen upon us. … What hath pride"),
+    ("a trumpet before thee, &c.......... Let not", "a trumpet before thee, &c. … Let not"),
+])
+def test_a_row_of_dots_stays_an_omission(ocr, clean):
+    assert B.clean_text(B._text(ocr)) == clean
 
 
 def test_a_chapter_out_of_order_is_refused():
@@ -75,6 +86,8 @@ def test_the_art_of_dying_well_builds_from_its_checked_text():
     text = "\n\n".join(p.content for p in doc.passages)
     assert " \" " not in text and "(chap. iv. 4.)" in text
     assert "PRINTERS" not in text and 'apostle; "If I should' in text
+    assert "&c. … Murders" in text
+    assert all(page for p in doc.passages for page in p.metadata["pages"])
     for p in doc.passages:
         assert not problems(p.content, (p.metadata or {}).get("headings", [])), p.anchor
         assert not any(mark in p.content for mark in ("^", "|", "*", "†", "‡")), p.anchor
