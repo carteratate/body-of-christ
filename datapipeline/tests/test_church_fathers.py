@@ -78,6 +78,10 @@ def test_historical_filenames_resolve_to_the_original_ccel_volumes():
         assert f"<bookID>{book_id}</bookID>" in head
 
 
+# NPNF1-07's Ten Homilies on the First Epistle of John.
+_NPNF107_EPISTLE = "eebb4b1e-2d95-5f73-848f-1051c182ba11"
+
+
 def _cut_length(content: str) -> int:
     """A piece's length as the source spells it. Pieces are cut from the source text, and
     cleaning then spells each ligature out ("æ" to "ae", 1.10a); cutting the folded text
@@ -111,9 +115,12 @@ def test_split_passages_have_complete_reader_boundaries():
         for passage in doc.passages:
             # Stromata III's English keeps the Latin pieces' bounds, and with them their
             # IDs (#399); the English runs longer than the Latin.
+            # Homily II on 1 John opens with a lesson of 1,300 characters, which the
+            # first paragraph's piece holds as its epigraph (`headings.hold_headings`).
             assert _cut_length(passage.content) <= 4_000 or (
-                (doc.id, passage.chapter_key) == (stromata_chadwick.STROMATA,
-                                                  stromata_chadwick.BOOK))
+                (doc.id, passage.chapter_key) in ((stromata_chadwick.STROMATA,
+                                                   stromata_chadwick.BOOK),
+                                                  (_NPNF107_EPISTLE, "iv.v")))
             match = re.match(r"^(.*)/p(\d+)$", passage.anchor)
             if match:
                 groups[match.group(1)].append((int(match.group(2)), passage))

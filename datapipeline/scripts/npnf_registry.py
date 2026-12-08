@@ -672,6 +672,8 @@ def note_entries(documents, today: str) -> list[dict]:
         excluded = EXCLUDED.get(d.metadata["source_file"], {})
         n = sum((p.metadata or {}).get("editor_note_count", 0) for p in d.passages
                 if p.chapter_key.split("/")[0] not in excluded)
+        if not n:
+            continue                      # a work without notes (NPNF1-07's Soliloquies)
         out.append(_entry(scope="class", document_id=d.id, reason="rule-g-editorial",
                           detail=NOTE_DETAIL, span={"rule": NOTE_RULE, "count": n},
                           added_on=today))

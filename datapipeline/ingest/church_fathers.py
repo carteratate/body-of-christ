@@ -2801,11 +2801,12 @@ def _words_of(text: str) -> list[str]:
     return re.findall(r"\w+", text)
 
 
+# Volumes whose transcription dropped the space before an opening quotation mark.
+_LOST_QUOTE_SPACE_FILES = frozenset({"npnf106.xml", "npnf107.xml"})
+_LOST_QUOTE_SPACE = re.compile(r"([,;:!?])\u201c(?=[A-Za-z])")
 # Volumes whose transcription dropped the space a footnote stood before ("require<note>…
 # </note>the aid", "redemption,”<note>…</note>and adoption"): NPNF1-10, in about 1,400
 # places.
-_LOST_QUOTE_SPACE_FILES = frozenset({"npnf106.xml", "npnf107.xml"})
-_LOST_QUOTE_SPACE = re.compile(r"([,;:!?])\u201c(?=[A-Za-z])")
 _SPACED_NOTES = frozenset({"npnf101.xml", "npnf104.xml", "npnf105.xml", "npnf106.xml",
                            "npnf107.xml", "npnf110.xml", "npnf111.xml", "npnf113.xml"})
 # A space goes back between a word, a closing quotation mark or parenthesis, or clause
