@@ -102,7 +102,7 @@ _DERIVED_INPUTS = {
 }
 
 
-def _theologians_inputs() -> dict[str, str]:
+def _theologians_inputs(sources: Path = SOURCES) -> dict[str, str]:
     """The files 5.6b's adapter reads from `sources/theologians/`, with their URL. The
     adapter publishes under another collection's key (`ingest.theologians.COLLECTION`,
     `medieval` until 5.1b.3), so the directory is no registered collection's."""
@@ -113,10 +113,21 @@ def _theologians_inputs() -> dict[str, str]:
             **{f"{SOURCE_DIR}/{page}": url for page, url in HOPKINS_1918_PAGES.items()}}
 
 
+def _papal_law_inputs(sources: Path = SOURCES) -> dict[str, str]:
+    """The pages the papal coverage plan's phase 3 publishes in Church law
+    (`ingest/papal_law.py`), from `sources/papal-law/manifest.json`, with their URL; the
+    manifest itself is read too."""
+    path = sources / "papal-law" / "manifest.json"
+    if not path.exists():
+        return {}
+    entries = json.loads(path.read_text(encoding="utf-8"))
+    return {"papal-law/manifest.json": None, **{f"papal-law/{e['file']}": e["url"] for e in entries}}
+
+
 # Source directories that are not a collection key but which an adapter reads, with the
 # files it reads (by path under sources/) and their URLs. Any other file there is
 # vendored-unregistered.
-_ADAPTER_DIRS = {"theologians": _theologians_inputs}
+_ADAPTER_DIRS = {"theologians": _theologians_inputs, "papal-law": _papal_law_inputs}
 
 # Vendored files no registered adapter publishes, with the reason on record.
 _UNREGISTERED_NOTES = {
@@ -201,7 +212,7 @@ def _role_and_url(sources: Path, collection: str, rel: str,
                   manifest_name: str | None, named: dict[str, dict]) -> tuple[str, str | None]:
     """Classify one file of a registered collection or of an `_ADAPTER_DIRS` directory."""
     if collection in _ADAPTER_DIRS:
-        inputs = _ADAPTER_DIRS[collection]()
+        inputs = _ADAPTER_DIRS[collection](sources)
         return ("adapter-input", inputs[rel]) if rel in inputs \
             else ("vendored-unregistered", None)
     file_in_collection = rel.split("/", 1)[1]

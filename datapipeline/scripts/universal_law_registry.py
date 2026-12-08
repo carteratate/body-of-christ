@@ -59,7 +59,9 @@ SUPERSEDED_NOTES = {
 def documents() -> list:
     papal = [d for source, slug in PAPAL for d in SOURCE_BUILDS[source]()
              if d.metadata["source_key"] == f"{source}/{slug}"]
-    return papal + SOURCE_BUILDS[universal_law.COLLECTION]()
+    # Universi Dominici Gregis and its history only: Church law's source also builds the
+    # popes' laws since 1947 (papal coverage plan, phase 3), which are not 5.4's.
+    return papal + universal_law.build_documents()
 
 
 def register(reg: registry.WorkRegistry, docs: list, today: str) -> bool:

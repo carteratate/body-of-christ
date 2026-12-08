@@ -12,7 +12,7 @@ import pytest
 import registry
 from checks.language import mostly_foreign
 from checks.source_text import REPLACED_CHAPTERS, SOURCES
-from ingest import theologians
+from ingest import church_fathers, theologians
 from ingest.church_fathers import _read_root
 from ingest.common import _block_text, _blocks, _extract_p_text, _strip_tags, direct_blocks
 from ingest.scripture_notes import scripture_reference
@@ -137,6 +137,10 @@ def test_footnotes_are_scripture_references_after_a_word(built):
                 source = p.metadata.get("source_file", "")
                 vulgate = source.endswith(".txt") or os.path.basename(source) in \
                     theologians._EDITION_REFERENCES
+                # NPNF2-13 and NPNF2-06 (5.6a part 2): their editions' book names.
+                key = (d.metadata or {}).get("source_key", "")
+                vulgate = church_fathers.reference_forms(
+                    os.path.basename(key.split("#")[0]), key.partition("#")[2]) or vulgate
                 for n in notes:
                     if scripture_reference(n["text"], vulgate) != n["text"] \
                             or not 0 < n["at"] <= len(p.content) \

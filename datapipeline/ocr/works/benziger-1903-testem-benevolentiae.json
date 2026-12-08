@@ -1,0 +1,51 @@
+{
+ "work": "benziger-1903-testem-benevolentiae",
+ "title": "Testem Benevolentiae, \"True and False Americanism in Religion\", in The Great Encyclical Letters of Pope Leo XIII, with a preface by John J. Wynne (New York: Benziger Brothers, 1903), pp. 441–453",
+ "scan": "greatencyclicall00cathuoft",
+ "djvu_xml": "papal-documents/greatencyclicall00cathuoft/greatencyclicall00cathuoft_djvu.xml",
+ "page_numbers": "papal-documents/greatencyclicall00cathuoft/greatencyclicall00cathuoft_page_numbers.json",
+ "pages": [
+  "441",
+  "453"
+ ],
+ "layout": "single-column",
+ "baseline": {
+  "path": "encyclicals/wikisource-catholic-magazine-and-review-v3/gregory-xvi-encyclical-letter.html",
+  "start": "^We doubt not but",
+  "end": "^This work is a translation",
+  "strip": "\\[\\s*\\d+\\s*\\]"
+ },
+ "model": "claude-sonnet-5-5",
+ "ceiling_usd": 2.0,
+ "sample": {
+  "fraction": 0.25,
+  "minimum": 5,
+  "maximum": 20,
+  "unit": "work"
+ },
+ "units": "bounded",
+ "unit_bounds": [
+  {
+   "id": "testem-benevolentiae",
+   "first": "^We send you this letter",
+   "last": "Apostolical Benediction\\.$",
+   "keep_quotes": true
+  }
+ ],
+ "names": [],
+ "leaf_pages": {
+  "446": "441",
+  "447": "442",
+  "448": "443",
+  "449": "444",
+  "450": "445",
+  "451": "446",
+  "452": "447",
+  "453": "448",
+  "454": "449",
+  "455": "450",
+  "456": "451",
+  "457": "452",
+  "458": "453"
+ }
+}

@@ -1,0 +1,236 @@
+[
+ {
+  "passage": "officiorum-ac-munerum-05",
+  "find": "ARTICLE I.\n\nOf the Prohibition",
+  "replace": "ARTICLE I. Of the Prohibition",
+  "why": "p. 411: one heading, set on two lines; the clean-up broke it in two"
+ },
+ {
+  "passage": "officiorum-ac-munerum-05",
+  "find": "Schismatics, and\n\nOther Writers.",
+  "replace": "Schismatics, and Other Writers.",
+  "why": "p. 411: one heading, set on two lines; the clean-up broke it in two (the chapter title's second line split off)"
+ },
+ {
+  "passage": "officiorum-ac-munerum-06",
+  "find": "CHAPTER II.\n\nOf Editions",
+  "replace": "CHAPTER II. Of Editions",
+  "why": "p. 412: one heading, set on two lines; the clean-up broke it in two"
+ },
+ {
+  "passage": "officiorum-ac-munerum-06",
+  "find": "and of Versions\n\nnot in the Vernacular.",
+  "replace": "and of Versions not in the Vernacular.",
+  "why": "p. 412: one heading, set on two lines; the clean-up broke it in two (the title's second line split off)"
+ },
+ {
+  "passage": "officiorum-ac-munerum-06",
+  "find": "CHAPTER III.\n\nOf Vernacular",
+  "replace": "CHAPTER III. Of Vernacular",
+  "why": "p. 412: one heading, set on two lines; the clean-up broke it in two"
+ },
+ {
+  "passage": "officiorum-ac-munerum-07",
+  "find": "CHAPTER IV.\n\nOf Obscene",
+  "replace": "CHAPTER IV. Of Obscene",
+  "why": "p. 413: one heading, set on two lines; the clean-up broke it in two"
+ },
+ {
+  "passage": "officiorum-ac-munerum-07",
+  "find": "CHAPTER V.\n\nOf Certain",
+  "replace": "CHAPTER V. Of Certain",
+  "why": "p. 413: one heading, set on two lines; the clean-up broke it in two"
+ },
+ {
+  "passage": "officiorum-ac-munerum-07",
+  "find": "CHAPTER VI.\n\nOf Sacred",
+  "replace": "CHAPTER VI. Of Sacred",
+  "why": "p. 414: one heading, set on two lines; the clean-up broke it in two"
+ },
+ {
+  "passage": "officiorum-ac-munerum-08",
+  "find": "published wnthout",
+  "replace": "published without",
+  "why": "p. 415: misread; the print reads \"without\""
+ },
+ {
+  "passage": "officiorum-ac-munerum-08",
+  "find": "CHAPTER VII.\n\nOf Liturgical Books and Prayer Books,",
+  "replace": "CHAPTER VII. Of Liturgical Books and Prayer Books.",
+  "why": "p. 415: one heading, set on two lines; the clean-up broke it in two; the title ends with a full stop in the print, not a comma"
+ },
+ {
+  "passage": "officiorum-ac-munerum-08",
+  "find": "holy Apostohc See",
+  "replace": "holy Apostolic See",
+  "why": "p. 415: misread; the print reads \"Apostolic\""
+ },
+ {
+  "passage": "officiorum-ac-munerum-08",
+  "find": "new editions are prohibited,",
+  "replace": "new editions are prohibited.",
+  "why": "p. 415: the decree ends with a full stop in the print"
+ },
+ {
+  "passage": "officiorum-ac-munerum-08",
+  "find": "19. No htanies",
+  "replace": "19. No litanies",
+  "why": "p. 415: misread; the print reads \"litanies\""
+ },
+ {
+  "passage": "officiorum-ac-munerum-08",
+  "find": "the j\\Iost Holy",
+  "replace": "the Most Holy",
+  "why": "p. 415: misread; the print reads \"Most\""
+ },
+ {
+  "passage": "officiorum-ac-munerum-08",
+  "find": "authority, miay publish",
+  "replace": "authority, may publish",
+  "why": "p. 415: misread; the print reads \"may\""
+ },
+ {
+  "passage": "officiorum-ac-munerum-08",
+  "find": "of reUgious, moral",
+  "replace": "of religious, moral",
+  "why": "p. 415: misread; the print reads \"religious\""
+ },
+ {
+  "passage": "officiorum-ac-munerum-08",
+  "find": "others of Uke nature",
+  "replace": "others of like nature",
+  "why": "p. 415: misread; the print reads \"like\""
+ },
+ {
+  "passage": "officiorum-ac-munerum-08",
+  "find": "they are lo be",
+  "replace": "they are to be",
+  "why": "p. 415: misread; the print reads \"to\""
+ },
+ {
+  "passage": "officiorum-ac-munerum-08",
+  "find": "CHAPTER YIU.\n\nOf Newspapers",
+  "replace": "CHAPTER VIII. Of Newspapers",
+  "why": "p. 415: the chapter number misread (the print reads \"CHAPTER VIII.\"), and one heading, set on two lines; the clean-up broke it in two"
+ },
+ {
+  "passage": "officiorum-ac-munerum-08",
+  "find": "religion or morahty",
+  "replace": "religion or morality",
+  "why": "p. 415: misread; the print reads \"morality\""
+ },
+ {
+  "passage": "officiorum-ac-munerum-09",
+  "find": "CHAPTER IX.\n\nOf Permission",
+  "replace": "CHAPTER IX. Of Permission",
+  "why": "p. 416: one heading, set on two lines; the clean-up broke it in two"
+ },
+ {
+  "passage": "officiorum-ac-munerum-09",
+  "find": "CHAPTER X.\n\nOf the Denunciation",
+  "replace": "CHAPTER X. Of the Denunciation",
+  "why": "p. 417: one heading, set on two lines; the clean-up broke it in two"
+ },
+ {
+  "passage": "officiorum-ac-munerum-10",
+  "find": "ARTICLE II.\n\nOf the Censorship",
+  "replace": "ARTICLE II. Of the Censorship",
+  "why": "p. 417: one heading, set on two lines; the clean-up broke it in two"
+ },
+ {
+  "passage": "officiorum-ac-munerum-10",
+  "find": "CHAPTER I.\n\nOf the Prelates",
+  "replace": "CHAPTER I. Of the Prelates",
+  "why": "p. 417: one heading, set on two lines; the clean-up broke it in two"
+ },
+ {
+  "passage": "officiorum-ac-munerum-11",
+  "find": "CHAPTER II.\n\nOf the Duty",
+  "replace": "CHAPTER II. Of the Duty",
+  "why": "p. 418: one heading, set on two lines; the clean-up broke it in two"
+ },
+ {
+  "passage": "officiorum-ac-munerum-11",
+  "find": "at the end of the work,",
+  "replace": "at the end of the work.",
+  "why": "p. 419: the decree ends with a full stop in the print"
+ },
+ {
+  "passage": "officiorum-ac-munerum-12",
+  "find": "CHAPTER III.\n\nOf the Books",
+  "replace": "CHAPTER III. Of the Books",
+  "why": "p. 419: one heading, set on two lines; the clean-up broke it in two"
+ },
+ {
+  "passage": "officiorum-ac-munerum-12",
+  "find": "CHAPTER IV.\n\nOf Printers",
+  "replace": "CHAPTER IV. Of Printers",
+  "why": "p. 420: one heading, set on two lines; the clean-up broke it in two"
+ },
+ {
+  "passage": "officiorum-ac-munerum-12",
+  "find": "CHAPTER V.\n\nOf Penalties",
+  "replace": "CHAPTER V. Of Penalties",
+  "why": "p. 420: one heading, set on two lines; the clean-up broke it in two"
+ },
+ {
+  "passage": "officiorum-ac-munerum-13",
+  "find": "the Roman Pontiff.,",
+  "replace": "the Roman Pontiff.",
+  "why": "p. 420: a stray mark on the page read as a comma; the print ends \"Pontiff.\""
+ },
+ {
+  "passage": "officiorum-ac-munerum-13",
+  "find": "Those who, \\v'ithout",
+  "replace": "Those who, without",
+  "why": "p. 421: misread; the print reads \"without\""
+ },
+ {
+  "passage": "officiorum-ac-munerum-13",
+  "find": "to the gra\\ity of",
+  "replace": "to the gravity of",
+  "why": "p. 421: misread; the print reads \"gravity\""
+ },
+ {
+  "passage": "officiorum-ac-munerum-13",
+  "find": "for any oher defect",
+  "replace": "for any other defect",
+  "why": "p. 421: misread (a faint t); the print reads \"other\""
+ },
+ {
+  "passage": "officiorum-ac-munerum-13",
+  "find": "attempted kno^dngly or",
+  "replace": "attempted knowingly or",
+  "why": "p. 421: misread; the print reads \"knowingly\""
+ },
+ {
+  "passage": "officiorum-ac-munerum-13",
+  "find": "unknowingly contrar}^ to",
+  "replace": "unknowingly contrary to",
+  "why": "p. 421: misread; the print reads \"contrary\""
+ },
+ {
+  "passage": "officiorum-ac-munerum-13",
+  "find": "the contrary not^withstanding",
+  "replace": "the contrary notwithstanding",
+  "why": "p. 421: misread; the print reads \"notwithstanding\""
+ },
+ {
+  "passage": "officiorum-ac-munerum-13",
+  "find": "indication of Our wdU by",
+  "replace": "indication of Our will by",
+  "why": "p. 421: misread; the print reads \"will\""
+ },
+ {
+  "passage": "officiorum-ac-munerum-13",
+  "find": "ordination, hmitation,",
+  "replace": "ordination, limitation,",
+  "why": "p. 421: misread; the print reads \"limitation\""
+ },
+ {
+  "passage": "officiorum-ac-munerum-13",
+  "find": "incur the WTath of",
+  "replace": "incur the wrath of",
+  "why": "p. 421: misread; the print reads \"wrath\""
+ }
+]
