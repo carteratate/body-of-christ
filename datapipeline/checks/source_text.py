@@ -279,6 +279,7 @@ VOLUME_SCOPE = {f"../{theologians.SOURCE_DIR}/anselm-devotions.xml": theologians
                                 "v.iv", "v.v", "v.vi"),
                 "npnf105.xml": ("x", "xi", "xii", "xiii", "xiv", "xv", "xvi", "xvii", "xviii",
                                 "xix", "xx", "xxi.ii", "xxi.iii"),
+                "npnf106.xml": ("v", "vi", "vii"),
                 "npnf204.xml": ("vii.ii", *npnf204.DIVS), "anf09.xml": ("xii.iv",),
                 "npnf207.xml": ("ii", "iii", "iv"),
                 "npnf208.xml": ("vii", "viii", "ix"),
@@ -459,8 +460,10 @@ def gutenberg_units(path: str, source_file: str) -> list[SourceUnit]:
         raw = f.read().replace("\r\n", "\n")
     style = work.note_style
     paras, notes = gutenberg_text.split_notes(
-        gutenberg_text.paragraphs(
-            gutenberg_text.book_text(raw, work.columns, work.book_fixes), work.verse),
+        gutenberg_text.supplemented(
+            gutenberg_text.paragraphs(
+                gutenberg_text.book_text(raw, work.columns, work.book_fixes), work.verse),
+            work.supplement_path(os.path.dirname(path))),
         style)
     texts = [t for t, _ in paras]
     calls = gutenberg_text.match_notes(texts, notes, style) if style else {}

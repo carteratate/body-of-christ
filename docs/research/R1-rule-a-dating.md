@@ -596,6 +596,12 @@ Dates: Nisibene Hymns 350 to 373 (I to XXI 350 to 363, Gwynn after Bickell); The
 
 **Rule H.** Quasten III (Spanish, ed. Di Berardino, pp. 460-467) lists all thirteen works as Augustine's; none is doubted. Genuine.
 
+## Addendum (5.6a, 7 Dec 2026): Augustine (NPNF1-06)
+
+**Rule A.** Augustine is a Doctor; limit 2 passes his works. The one excluded writer the volume quotes at length by name, Maximinus, the Arian bishop whom Sermon XC (Ben. 140) answers, stays only as the words Augustine answers, credited to him, with the rejected voice. The objections the volume reports without a writer's name, and the pagan authors Augustine quotes as witnesses (Cicero, Sallust, Virgil), stay his (Decision log, "Opponents quoted in NPNF1-06", 7 Dec 2026).
+
+**Rule H.** Quasten III (Spanish, ed. Di Berardino, pp. 450, 451 and 475) lists the Sermon on the Mount and the Harmony of the Gospels as Augustine's; the ninety-seven sermons are the Benedictines' genuine sermons 51 to 147 on the New Testament. Genuine.
+
 ## Addendum (5.6b, 4 Dec 2026): Anselm's Devotions (Webb, 1903) and Gaunilo
 
 Webb translated from Gerberon's edition as Migne reprints it (PL 158; his introduction), which prints under Anselm's name meditations and prayers that are not his. F. S. Schmitt's critical edition (*S. Anselmi Opera omnia*, vol. III, 1946, after Wilmart's *Auteurs spirituels*, 1932) admits 19 prayers and 3 meditations; its apparatus gives each one's Gerberon number ("prius N"). Read on archive.org: Webb's volume (`devotionofsant00anseuoft`) and Schmitt vols. III to V (`sanselmicantuari03anse`, `04anse`, `05anse`).
@@ -706,7 +712,7 @@ Webb translated from Gerberon's edition as Migne reprints it (PL 158; his introd
 
 ## Addendum (5.6b, 6 Dec 2026): Poems of Gerard Manley Hopkins (Bridges's edition, 1918)
 
-**Rule H.** The poems are Hopkins's own, first published after his death by Robert Bridges, who arranged them and numbered them 1 to 74 (the Project Gutenberg transcription stops at 72); his notes give each poem's source and, where he knew it, its date.
+**Rule H.** The poems are Hopkins's own, first published after his death by Robert Bridges, who arranged them and numbered them 1 to 74 (the Project Gutenberg transcription stops at 72; 73 and 74 are added from the 1918 edition's scan); his notes give each poem's source and, where he knew it, its date.
 
 **Rule A.** Hopkins (1844–1889) was received into the Church by Newman on 21 October 1866, while an undergraduate at Balliol, and entered the Society of Jesus in 1868. On the chronology of Bridges's notes, four poems were written before then, or cannot be shown to be written after it: the Early Poems, No. 1 (For a Picture of St. Dorothea), No. 2 (Heaven-Haven) and No. 3 (The Habit of Perfection, its first autograph dated 18 and 19 January 1866), and No. 52 (Summa, "a contemporary autograph … written when he was still an undergraduate"), "all dating about 1866". Hopkins himself burned what he had written before he became a Jesuit, Bridges reports. Only No. 3's first draft is dated before the reception; No. 1 is "(in 1866?)", No. 2 undated, and an undergraduate's year ran to the summer of 1867. The build leaves the four out under rule A, as Carter decided on 6 Dec 2026 (NEEDS-CARTER); the poems of 1876 to 1889 (Nos. 4 to 51, the Deutschland begun in the winter of 1875) and the unfinished poems and fragments (53 to 72) are from his life as a Catholic and a Jesuit. Of the fragments, Bridges dates 54, 58, 59, 64, 65 and 69 from 1876 to 1889; the undated ones (53, 55 to 57, 60 to 63, 66, 68 and 70 to 72) he places among the drafts of those years, some on the same sheets as dated poems (No. 71 with a draft of No. 45, No. 56 with 44 to 47), and none is among the undergraduate poems he lists. The papers left at his death (H) alone would not date them: Nos. 1 and 2 are among them too. No Church act concerns them.
 
@@ -726,6 +732,24 @@ Sources: Quasten vol. IV (ed. Di Berardino), read in the Spanish edition, *Patro
 **Opponents quoted (Carter, 5 Dec 2026).** Jovinian (condemned by Pope Siricius, 390, and Ambrose's synod at Milan), Helvidius, Origen (Constantinople II, 553): the whole paragraphs predominantly in their words are credited to them in the rejected voice. Pelagius and Vigilantius are quoted only inside Jerome's sentences (no whole paragraph), which stay his. John of Jerusalem, in communion, is credited without the mark. The dialogue speakers Jerome wrote are not marked. Theophrastus and Seneca, quoted in support (Against Jovinianus I 47, 49), are cut with a note: not Christians.
 
 **Dates.** Quasten: Life of Paulus 375-379, Hilarion 386-390, Malchus 390 (pp. 278-279); Against the Luciferians 382 or a little before, Against John of Jerusalem 397 (pp. 280-281); Against Vigilantius 406, Against the Pelagians 415 (pp. 282-283). Fremantle where Quasten gives none: Against Helvidius c. 383 (p. 334), Against Jovinianus 393 (p. 346). No Church act against Jerome or the writers kept.
+
+## Addendum (5.6b, 6 Dec 2026): Francis Thompson's Poems (1893), Sister Songs (1895), New Poems (1897) and Selected Poems (1908)
+
+**Rule H.** The poems are Thompson's own. Of Selected Poems, edited by Wilfrid Meynell after his death, only the six poems first collected there are built; The Kingdom of God was found among his papers when he died, as Meynell's note says.
+
+**Rule A.** Thompson (1859–1907) was a Catholic all his life, and no Church act concerns his poems. Nothing applies.
+
+## Addendum (5.6b, 6 Dec 2026): Coventry Patmore's The Unknown Eros (third edition, 1890) and Principle in Art (1889)
+
+**Rule H.** Both books are Patmore's own: the odes of The Unknown Eros (1877), with Amelia and the other poems in the same verse he added to its third edition, and the essays of Principle in Art, printed in the *St. James's Gazette* and one in the *Fortnightly Review* and collected in 1889.
+
+**Rule A.** Patmore (1823–1896) was received into the Church in Rome in 1864 (Gosse, *Coventry Patmore*, 1905). The nine odes he printed privately in April 1868, five of which stand in Book I of The Unknown Eros and four in Book II (Champneys, *Memoirs and Correspondence*, p. 243), are dated 1868 as Champneys dates them: Gosse's guess that some were written from his first wife's death (1862) rests, as he says, on no record of their dates, and Carter decided on 6 Dec 2026 to keep all nine (Decision log "Patmore's odes of 1868 (5.6b)"). The other odes are later; Amelia was written "in four days at the beginning of 1878" (Gosse), and Gosse counts "some seventeen odes, also subsequent to the Unknown Eros of 1877". Patmore's 1890 preface says the edition adds "all the other poems I have written" in that verse, which he took up in the odes. The essays of Principle in Art were written for the papers in the 1880s; "Architectural Styles" restates, as it now stands, principles he had first set out some thirty years before. The poet's Angel in the House, before his reception, is not built. No Church act concerns either book. Nothing applies.
+
+## Addendum (5.6b, 7 Dec 2026): Balmes's Fundamental Philosophy (1846; Brownson's translation, 1856)
+
+**Rule H.** The work is Jaime Balmes's own, written in Spanish (*Filosofía fundamental*, Barcelona, 1846); the English is Henry F. Brownson's translation from the Spanish (New York, D. & J. Sadlier, 1856, two volumes), published with an introduction by his father, Orestes A. Brownson, which the build leaves out as an editor's matter.
+
+**Rule A.** Balmes (1810–1848), a Spanish priest, was a Catholic all his life, and no Church act concerns the work. Nothing applies.
 
 ## Files
 

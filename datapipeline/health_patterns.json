@@ -300,7 +300,18 @@
    "0e78feb8-2880-5114-abf0-c5a7b108aab1",
    "b1122a44-30c6-5824-a2de-ee9a25ce4c41",
    "e2cb4696-df8e-51dc-89e3-3647416548b5",
-   "256b8ea0-af0a-5644-8704-290aaad30766"
+   "256b8ea0-af0a-5644-8704-290aaad30766",
+   "9f9e37c9-cc43-53ee-82dc-c61b22151839",
+   "b4f8bfec-d6b3-57b3-8d67-52de657f37c1",
+   "31b86bfc-292f-5ab7-9056-59599b64a3c3",
+   "8686b38d-190e-5540-b37b-e696dece8e74",
+   "17a4836f-dea7-50ff-8a19-16d25163da21",
+   "32673326-2dc0-5cbe-a28c-8528d3075e70",
+   "9b979088-9281-5c1d-93d5-8802b1e44852",
+   "928c3580-57d8-5fed-8379-32a6b8163fd8",
+   "210db2cb-b9b9-5550-be1b-4ca40934e0a8",
+   "6483c5af-fcb8-57d4-93e2-af7341f93b7d",
+   "5e479e03-e8e7-50fd-8a1a-b9ac1ed59ca0"
   ],
   "authors": {
    "councils": [
@@ -984,10 +995,98 @@
      "reason": "a line of Juvenal's sixth Satire, which Augustine quotes (Letter CXXXVIII), not a heading"
     }
    ],
+   "b4f8bfec-d6b3-57b3-8d67-52de657f37c1": [
+    {
+     "text": "Good Saturn, exiled from his crown",
+     "reason": "a line of Virgil's Aeneid VIII that Augustine quotes as verse (Harmony of the Gospels I.23)"
+    },
+    {
+     "text": "He brought the race to union first",
+     "reason": "a line of the same quotation of the Aeneid"
+    },
+    {
+     "text": "And willed the land wherein he lay",
+     "reason": "a line of the same quotation of the Aeneid"
+    }
+   ],
+   "31b86bfc-292f-5ab7-9056-59599b64a3c3": [
+    {
+     "text": "And for their vanquished gods, design new temples",
+     "reason": "a line of Virgil's Aeneid I that Augustine quotes as verse (Sermon XXXI)"
+    }
+   ],
    "846343e9-b4ec-53fd-a511-16c3c08124c3": [
     {
      "text": "Sanctum mereri Spiritum,”—",
      "reason": "second line of Ambrose's hymn, which Augustine quotes in Latin before its English (On Nature and Grace 74)"
+    }
+   ],
+   "32673326-2dc0-5cbe-a28c-8528d3075e70": [
+    {
+     "text": "In the chaos of preordination, and night of our forebeings.—",
+     "reason": "an epigraph of From the Night of Forebeing (Sir Thomas Browne)"
+    },
+    {
+     "text": "Et lux in tenebris erat, et tenebrae eam non comprehenderunt.—",
+     "reason": "an epigraph of From the Night of Forebeing (St. John)"
+    }
+   ],
+   "210db2cb-b9b9-5550-be1b-4ca40934e0a8": [
+    {
+     "text": "The saying of Wordsworth concerning the Poet, that",
+     "reason": "a sentence leading into the lines it quotes"
+    },
+    {
+     "text": "Pinnacled dim in the intense inane",
+     "reason": "a line of Shelley quoted"
+    }
+   ],
+   "5e479e03-e8e7-50fd-8a1a-b9ac1ed59ca0": [
+    {
+     "text": "Set us the series a, b, c, d, e, …",
+     "reason": "a sentence of Book VIII, Chapter IX, ending in the series it sets"
+    },
+    {
+     "text": "But, sir, if there be no such triangle----",
+     "reason": "a line of the dialogue Book V, Chapter VII imagines, broken off"
+    },
+    {
+     "text": "But you were saying drop----",
+     "reason": "a line of the same dialogue, broken off"
+    },
+    {
+     "text": "There is no question of what is in your head, but of triangles themselves--",
+     "reason": "a line of the same dialogue"
+    },
+    {
+     "text": "96. If the idea of time is not merely experimental, how explain the priority and necessity of time?",
+     "reason": "a numbered paragraph of Book VII, Chapter XII, a question"
+    },
+    {
+     "text": "… e, d, c, b, | a, b, c, d, e, …",
+     "reason": "the series Book VIII, Chapter V prints in both directions"
+    },
+    {
+     "text": "II. Why should any one of them be supposed?",
+     "reason": "the second question of a numbered list in Book X, Chapter II"
+    },
+    {
+     "text": "80. Let us imagine any series of realities. A, B, C, D, E, … M, N, P, Q, R …",
+     "reason": "a numbered paragraph of Book X, Chapter VII, ending in a series"
+    }
+   ],
+   "6483c5af-fcb8-57d4-93e2-af7341f93b7d": [
+    {
+     "text": "54. Would it emanate from the senses?",
+     "reason": "a numbered paragraph of Book I, Chapter V, a question"
+    },
+    {
+     "text": "238. From the combination of consciousness with intellectual instinct arise all the other criteria.(23)",
+     "reason": "a numbered paragraph of Book I, Chapter XXIII, with its caller to his note"
+    },
+    {
+     "text": "37. If extension is something as we have proved; what is it?",
+     "reason": "a numbered paragraph of Book III, Chapter VI, a question"
     }
    ]
   }

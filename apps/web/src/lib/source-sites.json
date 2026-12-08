@@ -888,6 +888,11 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "9f9e37c9-cc43-53ee-82dc-c61b22151839",
+     "title": "Our Lord’s Sermon on the Mount",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "faf07b54-7968-53f3-891e-d8683f9c271d",
      "title": "Pamphilus",
      "collection": "church-fathers"
@@ -945,6 +950,11 @@
     {
      "document_id": "b7c98b46-5298-5307-9324-c8b2d9802b6b",
      "title": "Sermons",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "31b86bfc-292f-5ab7-9056-59599b64a3c3",
+     "title": "Sermons on Selected Lessons of the New Testament",
      "collection": "church-fathers"
     },
     {
@@ -1055,6 +1065,11 @@
     {
      "document_id": "d59e29e0-ab4c-591d-9eae-b8c3c97fa0f0",
      "title": "The Great Catechism",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "b4f8bfec-d6b3-57b3-8d67-52de657f37c1",
+     "title": "The Harmony of the Gospels",
      "collection": "church-fathers"
     },
     {
@@ -1490,6 +1505,16 @@
      "collection": "medieval"
     },
     {
+     "document_id": "6483c5af-fcb8-57d4-93e2-af7341f93b7d",
+     "title": "Fundamental Philosophy, Volume I",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "5e479e03-e8e7-50fd-8a1a-b9ac1ed59ca0",
+     "title": "Fundamental Philosophy, Volume II",
+     "collection": "medieval"
+    },
+    {
      "document_id": "5c1570db-b85e-57de-8e9d-27ecf862994a",
      "title": "Lectures on the History of the Turks in Their Relation to Europe",
      "collection": "medieval"
@@ -1515,8 +1540,18 @@
      "collection": "medieval"
     },
     {
+     "document_id": "32673326-2dc0-5cbe-a28c-8528d3075e70",
+     "title": "New Poems",
+     "collection": "medieval"
+    },
+    {
      "document_id": "dbae1e36-3351-5963-abc4-1e448eafb63f",
      "title": "Paradoxes of Catholicism",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "8686b38d-190e-5540-b37b-e696dece8e74",
+     "title": "Poems",
      "collection": "medieval"
     },
     {
@@ -1525,8 +1560,23 @@
      "collection": "medieval"
     },
     {
+     "document_id": "210db2cb-b9b9-5550-be1b-4ca40934e0a8",
+     "title": "Principle in Art",
+     "collection": "medieval"
+    },
+    {
      "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
      "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "9b979088-9281-5c1d-93d5-8802b1e44852",
+     "title": "Selected Poems of Francis Thompson",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "17a4836f-dea7-50ff-8a19-16d25163da21",
+     "title": "Sister Songs: An Offering to Two Sisters",
      "collection": "medieval"
     },
     {
@@ -1582,6 +1632,11 @@
     {
      "document_id": "12a82ecc-e4bf-559a-9dba-8d8fbec56ac9",
      "title": "The Practice of the Presence of God",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "928c3580-57d8-5fed-8379-32a6b8163fd8",
+     "title": "The Unknown Eros",
      "collection": "medieval"
     }
    ]
@@ -4846,6 +4901,14 @@
      "document_id": "891ae0fa-5a7f-518c-9d1c-9ad4f180bc77",
      "title": "Mirari Vos",
      "collection": "encyclicals"
+    },
+    {
+     "document_id": "762b9768-b760-5ce2-bf12-434f6782c9e2",
+     "title": "Poems of Gerard Manley Hopkins",
+     "collection": "medieval",
+     "texts": [
+      "Nos. 73 and 74 (pages 91 and 92), which Project Gutenberg's transcription lacks"
+     ]
     }
    ]
   }

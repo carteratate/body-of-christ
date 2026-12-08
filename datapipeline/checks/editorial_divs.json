@@ -785,6 +785,48 @@
  },
  {
   "collection": "church-fathers",
+  "file": "npnf106.xml",
+  "div": "v.i",
+  "title": "Title Page.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf106.xml",
+  "div": "vi.i",
+  "title": "Title Page.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf106.xml",
+  "div": "vi.ii",
+  "title": "Introductory Essay.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf106.xml",
+  "div": "vi.iii",
+  "title": "Translator’s Introductory Notice.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf106.xml",
+  "div": "vii.i",
+  "title": "Title Page.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf106.xml",
+  "div": "vii.ii",
+  "title": "Advertisement.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
   "file": "npnf104.xml",
   "div": "v.iv.iii",
   "title": "He proves that baptism can be conferred outside the Catholic communion by heretics or schismatics, but that it ought not to be received from them; and that it is of no avail to any while in a state of heresy or schism.",
@@ -988,6 +1030,54 @@
   "file": "npnf105.xml",
   "div": "xxi.iii.ii",
   "title": "Introduction",
+  "item": "5.6a",
+  "own_text": true
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf106.xml",
+  "div": "v.ii",
+  "title": "Explanation of the First Part of the Sermon Delivered by Our Lord on the Mount, as Contained in the Fifth Chapter of Matthew.",
+  "item": "5.6a",
+  "own_text": true
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf106.xml",
+  "div": "v.iii",
+  "title": "On the Latter Part of Our Lord’s Sermon on the Mount, Contained in the Sixth and Seventh Chapters of Matthew.",
+  "item": "5.6a",
+  "own_text": true
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf106.xml",
+  "div": "vi.iv",
+  "title": "Book I",
+  "item": "5.6a",
+  "own_text": true
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf106.xml",
+  "div": "vi.v",
+  "title": "Book II",
+  "item": "5.6a",
+  "own_text": true
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf106.xml",
+  "div": "vi.vi",
+  "title": "Book III",
+  "item": "5.6a",
+  "own_text": true
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf106.xml",
+  "div": "vi.vii",
+  "title": "Book IV",
   "item": "5.6a",
   "own_text": true
  },
