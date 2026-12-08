@@ -104,8 +104,10 @@ def test_split_passages_have_complete_reader_boundaries():
     # Demonstrations (NPNF2-13, 5.6a part 2; the Epiphany's Hymn II left out as a duplicate);
     # 204 with Jerome's letters, nine treatises and prefaces (NPNF2-06);
     # 205 with Augustine's Letters (NPNF1-01); 209 with Vincent's Commonitory and
-    # Cassian's three works (NPNF2-11).
-    assert len(docs) == 209
+    # Cassian's three works (NPNF2-11); 216 with Sulpicius Severus's four works, the
+    # Pseudo-Sulpician letters and the two Pelagian letters to Claudia (built only to be
+    # recorded as left out).
+    assert len(docs) == 216
     for doc in docs:
         groups = defaultdict(list)
         for passage in doc.passages:
@@ -1676,7 +1678,8 @@ def _cassian_labels(document):
 
 
 def test_npnf211_builds_vincent_and_cassian(cassian):
-    assert {k: (d.title, d.author) for k, d in cassian.items()} == {
+    assert {k: (d.title, d.author) for k, d in cassian.items()
+            if not k.startswith("ii.")} == {
         "iii": ("The Commonitory", "Vincent of Lérins"),
         "iv.iii": ("The Institutes", "John Cassian"),
         "iv.iv": ("The Conferences", "John Cassian"),
@@ -1735,3 +1738,30 @@ def test_npnf211_scripture_notes_are_footnotes(cassian):
     # A psalm with both its numbers keeps its verses ("Ps. cxviii. (cxix.) 83.").
     assert any(re.match(r"Ps\. [ivxlc]+\. \([ivxlc]+\.\) \d", r) for r in refs)
     assert not any(re.fullmatch(r"Ps\. [ivxlc]+\.", r) for r in refs)
+
+
+def test_npnf211_builds_sulpicius_severus(cassian):
+    assert {k: (d.title, d.author) for k, d in cassian.items() if k.startswith("ii.")} == {
+        "ii.ii": ("The Life of St. Martin", "Sulpicius Severus"),
+        "ii.iii": ("Letters of Sulpicius Severus", "Sulpicius Severus"),
+        "ii.iv": ("Dialogues", "Sulpicius Severus"),
+        "ii.v": ("Letters Attributed to Sulpicius Severus", "Pseudo-Sulpicius Severus"),
+        "ii.v.i": ("A Letter to His Sister Claudia, Concerning the Last Judgment",
+                   "Pseudo-Sulpicius Severus"),
+        "ii.v.ii": ("A Letter to His Sister Claudia, Concerning Virginity",
+                    "Pseudo-Sulpicius Severus"),
+        "ii.vi": ("The Sacred History", "Sulpicius Severus")}
+    assert _cassian_labels(cassian["ii.ii"])[0] == "Preface to Desiderius"
+    assert _cassian_labels(cassian["ii.iv"])[0] == "Dialogue I, Chapter I"
+    assert _cassian_labels(cassian["ii.vi"])[-1] == "Book II, Chapter LI"
+    assert [w.title for w in cassian["ii.iii"].works] == ["Letter I", "Letter II", "Letter III"]
+    # The Pseudo-Sulpician letters III to VII, without the two to Claudia.
+    pseudo = [w.title for w in cassian["ii.v"].works]
+    assert pseudo == ["Letter III", "Letter IV", "Letter V", "Letter VI", "Letter VII"]
+
+
+def test_npnf211_pelagian_letters_to_claudia_are_left_out():
+    from scripts.npnf_registry import EXCLUDED_DOCUMENTS
+    for div in ("ii.v.i", "ii.v.ii"):
+        reason, detail, _, act = EXCLUDED_DOCUMENTS[f"church-fathers/npnf211.xml#{div}"]
+        assert reason == "rule-a" and "Pelagius" in detail and act["issuer"] == "Pope Zosimus"

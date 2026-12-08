@@ -35,12 +35,14 @@ _INSTITUTES_PREFACE = "iv.ii"
 _CONFERENCE_PARTS = ("iv.v", "iv.vi")
 # The source divs the works are read from, before `prepare` moves them: the coverage
 # check's scope (`checks.source_text.VOLUME_SCOPE`).
-SOURCE_DIVS = ("iii", _INSTITUTES_PREFACE, INSTITUTES, CONFERENCES, *_CONFERENCE_PARTS,
+SOURCE_DIVS = ("ii.ii", "ii.iii", "ii.iv", "ii.v", "ii.vi", "iii", _INSTITUTES_PREFACE, INSTITUTES, CONFERENCES, *_CONFERENCE_PARTS,
                INCARNATION)
 
 _CHAPTER = re.compile(r"^Chapter\s+([IVXLC]+)\.?\s*(.*?)\.?$")
 _BOOK = re.compile(r"^Book\s+([IVXLC]+)\.?")
 _CONFERENCE = re.compile(r"^Conference\s+([IVXLC]+)\.?")
+_DIALOGUE = re.compile(r"^Dialogue\s+([IVXLC]+)\.?")
+_LETTER = re.compile(r"^Letter\s+([IVXLC]+)\.\s*(.*?)\.?$")
 # The classes the volume prints a chapter's number and title lines in, and a book's
 # title lines (c5, c18, c19): heads the label carries, which the coverage check reads as
 # headings (`checks.source_text`).
@@ -54,7 +56,7 @@ OMITTED_DIVS = frozenset({"iv.iii.vi", "iv.v.iii", "iv.vi.vi"})
 
 # Cassian's prefaces, by div: to Castor, over the Institutes; to the bishops each part of
 # the Conferences is addressed to; to Leo, over On the Incarnation.
-PREFACES = {_INSTITUTES_PREFACE: "Preface", "iv.iv.i": "Preface to Conferences I to X",
+PREFACES = {"ii.ii.i": "Preface to Desiderius", _INSTITUTES_PREFACE: "Preface", "iv.iv.i": "Preface to Conferences I to X",
             "iv.v.i": "Preface to Conferences XI to XVII",
             "iv.vi.i": "Preface to Conferences XVIII to XXIV", "iv.vii.i": "Preface"}
 
@@ -95,6 +97,12 @@ _CONFERENCE_DIVS = (
         ("vii", "XXIII", "The Third Conference of Abbot Theonas. On Sinlessness"),
         ("viii", "XXIV", "Conference of Abbot Abraham. On Mortification"))),
 )
+# Sulpicius's Dialogues (ii.iv): each dialogue a work, by its first chapter div.
+DIALOGUE_GROUPS = tuple((f"ii.iv.{d}.i", (f"ii.iv.{d}", f"Dialogue {n}: {t}")) for d, n, t in (
+    ("i", "I", "Concerning the Virtues of the Monks of the East"),
+    ("ii", "II", "Concerning the Virtues of St. Martin"),
+    ("iii", "III", "The Virtues of Martin Continued")))
+
 CONFERENCE_GROUPS = tuple(
     (div if n is None else f"{div}.i", (div, t if n is None else f"Conference {n}: {t}"))
     for div, n, t in _CONFERENCE_DIVS)
@@ -172,7 +180,11 @@ def head(elem, parent_map) -> Head:
         lines.append(b)
     if elem.get("id") in PREFACES:
         return Head(None, PREFACES[elem.get("id")], lines)
-    if _BOOK.match(title) or _CONFERENCE.match(title):
+    if (m := _LETTER.match(title)):
+        # Sulpicius's letters: "Letter I. To Eusebius. Against Some Envious Assailants of
+        # Martin." (the address printed as the head, the subject under it).
+        return Head(f"Letter {m.group(1)}", m.group(2), lines)
+    if _BOOK.match(title) or _CONFERENCE.match(title) or _DIALOGUE.match(title):
         # A book's or conference's own lines over its chapters ("Book I.", "On Sinlessness.")
         # leave the text.
         return Head(title, "", blocks)
@@ -194,6 +206,8 @@ def head(elem, parent_map) -> Head:
         number = f"Book {b.group(1)}, {number}"
     elif (c := _CONFERENCE.match(over)):
         number = f"Conference {c.group(1)}, {number}"
+    elif (d := _DIALOGUE.match(over)):
+        number = f"Dialogue {d.group(1)}, {number}"
     return Head(number, own, lines)
 
 
