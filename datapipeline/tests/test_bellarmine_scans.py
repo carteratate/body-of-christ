@@ -1,0 +1,69 @@
+"""St. Robert Bellarmine's spiritual works from scanned editions (5.6c): the adapter,
+`ingest/bellarmine_scans.py`. The last test reads the frozen text and skips without it."""
+import dataclasses
+
+import pytest
+
+from headings import problems
+from ingest import bellarmine_scans as B
+from ocr.fixes import TEXTS_DIR
+
+ADW = B.ART_OF_DYING_WELL
+SMALL = dataclasses.replace(ADW, chapters=2)
+
+
+def _data(*paragraphs, continues=()):
+    return {"work": ADW.work, "metadata": {"scan_id": "scan"},
+            "passages": [{"id": f"{k:04d}", "pages": [str(k)], "text": "\n\n".join(group),
+                          **({"continues": True} if k in continues else {})}
+                         for k, group in enumerate(paragraphs, 1)]}
+
+
+def _work():
+    return _data(
+        ["PREFACE OF BELLARMINE.", "Being now free from public business, I gave myself."],
+        ["CHAPTER I.", "HE WHO DESIRES TO DIE WELL, MUST LIVE WELL",
+         'Thus St. Paul speaketh: " You must needs go out of this world,"* (chap. v. 10.) and con-'],
+        ["tinueth.", "CHAPTER II", "THE SECOND PRECEPT, WHICH IS, TO DIE TO THE WORLD.",
+         "Let us now hear how St. James speaks."],
+        continues={3})
+
+
+def test_the_preface_and_the_chapters_make_the_sections():
+    sections = B.sections(SMALL, _work())
+    assert [(s.key, s.label) for s in sections] == [
+        ("preface", "Preface"),
+        ("chapter-1", "Chapter I: He Who Desires to Die Well, Must Live Well"),
+        ("chapter-2", "Chapter II: The Second Precept, Which Is, to Die to the World")]
+    preface, first, second = sections
+    assert preface.heads == {"Preface": 1}
+    assert first.heads == {"Chapter I": 1,
+                           "He Who Desires to Die Well, Must Live Well": 2}
+    # The call mark comes off, the reference in brackets stays, quotation marks close up,
+    # and a word broken across passages is joined.
+    assert first.paragraphs[-1] == ('Thus St. Paul speaketh: "You must needs go out of this '
+                                    'world," (chap. v. 10.) and continueth.')
+    # A chapter line printed without its stop is read the same.
+    assert second.heads["Chapter II"] == 1
+
+
+def test_a_chapter_out_of_order_is_refused():
+    data = _data(["PREFACE OF BELLARMINE.", "Text."], ["CHAPTER II.", "TITLE", "Text."])
+    with pytest.raises(ValueError, match="after chapter 0"):
+        B.sections(SMALL, data)
+
+
+@pytest.mark.skipif(not (TEXTS_DIR / f"{ADW.work}.json").exists(),
+                    reason="frozen OCR text not present")
+def test_the_art_of_dying_well_builds_from_its_checked_text():
+    doc = B.build_document(ADW)
+    assert doc.author == "Robert Bellarmine"
+    assert len({p.anchor for p in doc.passages}) == len(doc.passages)
+    labels = list(dict.fromkeys(p.chapter_label for p in doc.passages))
+    assert labels[0] == "Preface" and len(labels) == 17
+    assert labels[-1].startswith("Chapter XVI: The Sixteenth Precept")
+    text = "\n\n".join(p.content for p in doc.passages)
+    assert " \" " not in text and "(chap. iv. 4.)" in text
+    for p in doc.passages:
+        assert not problems(p.content, (p.metadata or {}).get("headings", [])), p.anchor
+        assert not any(mark in p.content for mark in ("^", "|", "*", "†", "‡")), p.anchor
