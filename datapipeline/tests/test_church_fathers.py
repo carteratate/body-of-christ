@@ -1348,6 +1348,10 @@ def test_npnf107_builds_the_tractates_homilies_and_soliloquies():
     assert "Contra Maximinum" not in text and "probably written at Ephesus" not in text
     assert soliloquies.passages[0].chapter_label == "Book I"
     assert "says he,\u201cwe be beside" not in text
+    # The editors' note closing Homily X goes; Homily IV's lesson is its reading.
+    assert "remainder of the Homily is wanting" not in text
+    homily_iv = next(p for p in epistle.passages if p.chapter_label.startswith("Homily IV "))
+    assert homily_iv.metadata["headings"][0]["role"] == "epigraph"
 
 
 def test_npnf114_builds_the_homilies_on_john_and_hebrews():

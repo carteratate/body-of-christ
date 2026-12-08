@@ -1694,14 +1694,22 @@ _HOMILY_BODY_CLASSES = {"npnf112.xml": frozenset({"c19", "c24"}),
                         "npnf114.xml": frozenset({"c17", "c18"}),
                         "npnf107.xml": frozenset({"c31", None})}
 _HOMILY_BODY_DEFAULT = frozenset({"c12", "c13"})
+# A reading set in the body's class (NPNF1-07's Homily IV on 1 John: its lesson).
+_HOMILY_READING_IDS = {"npnf107.xml": frozenset({"iv.vii-p3"})}
+_HOMILY_EDITOR_NOTES = {"npnf107.xml": frozenset({"iv.xiii-p69", "iv.xiii-p70"})}
 
 
 def _homily_head(filename, elem, parent_map=None) -> _Head:
     blocks = [b for b in direct_blocks(elem) if _text(b)]
     body = _HOMILY_BODY_CLASSES.get(filename, _HOMILY_BODY_DEFAULT)
-    start = next((k for k, b in enumerate(blocks) if b.get("class") in body), None)
+    start = next((k for k, b in enumerate(blocks) if b.get("class") in body
+                  and b.get("id") not in _HOMILY_READING_IDS.get(filename, ())), None)
     if start is None:
         raise ValueError(f"{elem.get('id')}: no text")
+    # The editors' note closing a homily, with its rule line (NPNF1-07's Homily X: "[The
+    # remainder of the Homily is wanting in all the manuscripts…]").
+    cut = [(b, "editor-note") for b in blocks
+           if b.get("id") in _HOMILY_EDITOR_NOTES.get(filename, ())]
     number, reference, lines, readings = None, "", [], []
     for b in blocks[:start]:
         m = _HOMILY_NUMBER.match(_text(b))
@@ -1715,7 +1723,8 @@ def _homily_head(filename, elem, parent_map=None) -> _Head:
         elif not reference and _HOMILY_REFERENCE.match(_text(b)):
             reference = _text(b).rstrip(" .")
             lines.append(b)
-        elif b.get("class") in _HOMILY_READING_CLASSES[filename]:
+        elif b.get("class") in _HOMILY_READING_CLASSES[filename] \
+                or b.get("id") in _HOMILY_READING_IDS.get(filename, ()):
             readings.append(b)
         else:
             lines.append(b)          # the series' running title, over the first homily
@@ -1739,7 +1748,7 @@ def _homily_head(filename, elem, parent_map=None) -> _Head:
                                    if _text(b).rstrip(" .") in ("Argument", "Preface")), "")
     if not reference and title.startswith("Matthew "):
         reference = "Matt. " + title[len("Matthew "):]
-    return _Head(number, reference, lines, epigraphs=readings)
+    return _Head(number, reference, lines, epigraphs=readings, cut=cut)
 
 
 # NPNF1-01's Letters of Augustine: the head over each letter is "Letter N." (class c41)
