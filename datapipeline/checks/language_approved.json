@@ -670,6 +670,26 @@
   "sha1": "e2bd711c6ebd2ba0194b46fcd54bc4c136c68eb0"
  },
  {
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.LXXII",
+  "collection": "church-fathers",
+  "title": "Letters of Augustine",
+  "language": "la",
+  "words": 13,
+  "starts": "condere soles nunc oblita mihi tot",
+  "sha1": "299cb87ea8448c95a9575ebf3721acc15f579be2"
+ },
+ {
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.LXXXII/from-p63",
+  "collection": "church-fathers",
+  "title": "Letters of Augustine",
+  "language": "la",
+  "words": 7,
+  "starts": "use non dispensative ut nostri voluere",
+  "sha1": "e944a6b00b70450c02577916ec2035c03b5309ea"
+ },
+ {
   "document_id": "182b14db-4789-52ba-8e1b-0ed0659ee095",
   "anchor": "u16",
   "collection": "medieval",
@@ -3668,6 +3688,16 @@
   "words": 12,
   "starts": "said thus omnes gentes quasi non",
   "sha1": "5cef0ff2174af908cf48f481a4c7820ec22b00af"
+ },
+ {
+  "document_id": "bff994b4-106c-5178-8c23-72e0e4a6ce3d",
+  "anchor": "iv.viii.vii",
+  "collection": "church-fathers",
+  "title": "Against the Epistle of Manichaeus Called Fundamental",
+  "language": "la",
+  "words": 11,
+  "starts": "one existence non quia unus est",
+  "sha1": "199e2fc621711397fd3a3dc209d49cc265a4d45a"
  },
  {
   "document_id": "c254a3b6-c2cd-5425-8205-a447b91c0bdb",

@@ -10,7 +10,9 @@ label as `unit_label`, through its passage-registry row (2.1's overrides, D11), 
 A label pattern may hold `{n}`, the number that ends the passage's unit anchor
 (`exsurge-domine/10` → 10), for lists whose passages are one numbered proposition each.
 
-The Summa's objections carry the role from the adapter (1.7) and are not listed here.
+The Summa's objections carry the role from the adapter (1.7) and are not listed here, nor
+are the opponents' words S. Cyril quotes in LFC 47 (5.6c, `ingest/cyril_vol47.py`): each
+extract of Nestorius or Theodore is a passage of its own, between Cyril's replies.
 """
 from __future__ import annotations
 
@@ -105,6 +107,14 @@ def labels(documents: list[Document], ranges: list[Range]) -> dict[tuple[str, st
     return out
 
 
+# Documents whose adapter marks its rejected passages (Carter, 5 Dec 2026): Cyril's Five
+# Tomes against Nestorius and his Fragments against Diodore and Theodore.
+ADAPTER_MARKED = {
+    "f73b220e-a193-520e-b797-7b498c09b1f4",
+    "236ba925-f26f-5d27-84fa-a0c67c1cc10b",
+}
+
+
 def summa_objection(collection: str, passage: Passage) -> bool:
     """A Summa objection, which 1.7's adapter marks rejected."""
     return collection == "summa" and (passage.unit_label or "").startswith("Objection")
@@ -114,7 +124,7 @@ def check(collection: str, documents: list[Document], ranges: list[Range]
           ) -> dict[str, list[str]]:
     """`roles.rejected_voice:<collection>`: every range of the collection resolves to
     anchors in the build; every passage in a range carries the role and its label; no
-    other passage carries the role but a Summa objection. `documents` have the registry's
+    other passage carries the role but a Summa objection or one of `ADAPTER_MARKED`'s. `documents` have the registry's
     overrides applied. Units: "<document ID>#<anchor>: <problem>"."""
     units = []
     mine = [r for r in ranges if r.collection == collection]
@@ -135,6 +145,7 @@ def check(collection: str, documents: list[Document], ranges: list[Range]
                     units.append(f"{d.id}#{p.anchor}: no rejected voice")
                 if p.unit_label != label:
                     units.append(f"{d.id}#{p.anchor}: label {p.unit_label!r}, not {label!r}")
-            elif p.voice == VOICE and not summa_objection(collection, p):
+            elif p.voice == VOICE and not summa_objection(collection, p) \
+                    and d.id not in ADAPTER_MARKED:
                 units.append(f"{d.id}#{p.anchor}: rejected voice outside every range")
     return {f"roles.rejected_voice:{collection}": units} if units else {}

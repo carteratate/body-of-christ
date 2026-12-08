@@ -110,11 +110,22 @@ PASSAGE_NOTES: dict[str, Note | None] = {
         ANASTASIUS,
     "From Hefele's account of the session, in W. R. Clark's translation (1896).": HEFELE,
     "Translated from another recension of this canon.": RECENSION,
+    # 5.6a part 2: Against Jovinianus I 47 and 49 (Carter, 5 Dec 2026).
+    "Jerome here quotes Theophrastus's Golden Book on Marriage at length; the quotation is left out because Theophrastus was not a Christian.": caution(
+        "incomplete", "A long quotation of Theophrastus's Golden Book on Marriage is left "
+                      "out here: he was not a Christian."),
+    "Jerome here quotes an extract from Seneca, left out because Seneca was not a Christian.": caution(
+        "incomplete", "An extract from Seneca is left out here: he was not a Christian."),
     # 5.6a part 2: De Decretis 27 (Carter, 3 Dec 2026).
     "Athanasius here quotes two passages of Origen, left out because the Church condemned "
     "Origen by name.": caution(
         "incomplete", "Two passages of Origen quoted here are left out: the Church "
                       "condemned Origen by name."),
+    # 5.6a part 2, NPNF2-09: De Synodis 34 (Carter, 6 Dec 2026).
+    "Hilary here comments on the creed of the Eastern bishops at Philippopolis (343), which is left out because the Council of Sardica condemned their leaders by name.": caution(
+        "incomplete", "The creed Hilary comments on here, of the Eastern bishops at "
+                      "Philippopolis (343), is left out: the Council of Sardica condemned "
+                      "their leaders by name."),
     # The rejected-voice label says "condemned"; the sentence's absence is the caution,
     # and the caution names the bull that states the council's verdict (5.9).
     "Articles the council condemned, not its teaching. Its sentence is not available on "
@@ -334,6 +345,11 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
     "A letter of the Church of Smyrna on Polycarp's death; its writer, Evarestus, is named "
     "in chapter XX.": (overview("Its writer, Evarestus, is named in chapter XX."),),
     "A legendary account.": (caution("authority", "A legendary account."),),
+    # 5.6a part 2, NPNF2-09: the creeds Hilary quotes in De Synodis and defends (Carter,
+    # 6 Dec 2026).
+    "Quoted and defended by Hilary; not a creed the Church adopted.": (
+        caution("authority", "Quoted and defended by Hilary; not a creed the Church "
+                             "adopted."),),
     "Not by Justin Martyr.": (),
     "Not by Justin Martyr. Riedweg (1994) proposes Marcellus of Ancyra, with a question "
     "mark.": (caution("authorship", "Riedweg (1994) proposes Marcellus of Ancyra as the "
@@ -416,6 +432,22 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
                                   "the other letters belong to."),),
     "A later addition to Basil's letter to Ambrose.": (
         caution("authorship", "A later addition to Basil's letter to Ambrose."),),
+    # 5.6a part 2: NPNF2-13 (Ephrem, Aphrahat).
+    "Authorship disputed: Beck, their editor, holds only a few of these hymns to be "
+    "Ephrem's; Brock calls them probably not his, but early.": (caution(
+        "authorship", "Beck, who edited these hymns, holds only a few to be genuine; Brock "
+                      "calls them probably not genuine, but early."),),
+    "Not by Ephrem: dialogue poems later attributed to him.": (caution(
+        "authorship", "Later dialogue poems, not among the genuine works."),),
+    "Authorship unsettled: no modern study decides whether it is Ephrem's, and it is "
+    "missing from the lists of his genuine works.": (caution(
+        "authorship", "Authorship unsettled: no modern study decides it, and it is missing "
+                      "from the lists of the genuine works."),),
+    "Beck holds only its core to be Ephrem's, the rest a later expansion.": (caution(
+        "authorship", "Beck holds only its core to be genuine, the rest a later "
+                      "expansion."),),
+    "The letter of the friend whose questions the Demonstrations answer.": (
+        record("The letter of the friend whose questions the Demonstrations answer"),),
     # 5.6a part 2: NPNF2-04 (the header names Pseudo-Athanasius or Anonymous).
     "Not by Athanasius. Schwartz proposed Eustathius of Antioch; Scheidweiler, Marcellus "
     "of Ancyra.": (caution("authorship", "Schwartz proposed Eustathius of Antioch as the "
@@ -516,6 +548,47 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
         f"This printing quotes most of paragraph 1 and the first part of paragraph 2; the "
         f"address, the rest of paragraph 2 and paragraphs 3–10 are {NOT_AVAILABLE}.",
         "incomplete"),),
+    # Phase 4's Benziger printings (The Great Encyclical Letters of Pope Leo XIII, 1903):
+    # the book prints each text without its address or opening and its dating line.
+    "This English printing (Benziger, 1903) gives the letter without its address to "
+    "Cardinal Richard and its dating line; they are not available on TheoCorpus at "
+    "present.": (overview(
+        "This printing gives the letter without its address to Cardinal Richard and its "
+        f"dating line; they are {NOT_AVAILABLE}.", "incomplete"),),
+    "This English printing (Benziger, 1903) gives the letter without its address to the "
+    "English who seek the kingdom of Christ in the unity of the faith and its dating "
+    "line; they are not available on TheoCorpus at present.": (overview(
+        "This printing gives the letter without its address to the English who seek the "
+        f"kingdom of Christ in the unity of the faith and its dating line; they are {NOT_AVAILABLE}.", "incomplete"),),
+    "This English printing (Benziger, 1903) gives the letter without its address to the "
+    "patriarchs, primates, archbishops and bishops and its dating line; they are not "
+    "available on TheoCorpus at present.": (overview(
+        "This printing gives the letter without its address to the patriarchs, primates, "
+        f"archbishops and bishops and its dating line; they are {NOT_AVAILABLE}.", "incomplete"),),
+    "This English printing (Benziger, 1903) gives the letter without its address to the "
+    "rulers and peoples of the world and its dating line; they are not available on "
+    "TheoCorpus at present.": (overview(
+        "This printing gives the letter without its address to the rulers and peoples of "
+        f"the world and its dating line; they are {NOT_AVAILABLE}.", "incomplete"),),
+    "This English printing (Benziger, 1903) gives the letter without its address to the "
+    "superiors of the religious orders and its dating line; they are not available on "
+    "TheoCorpus at present.": (overview(
+        "This printing gives the letter without its address to the superiors of the "
+        f"religious orders and its dating line; they are {NOT_AVAILABLE}.", "incomplete"),),
+    "This English printing (Benziger, 1903) gives the letter without its dating line; it "
+    "is not available on TheoCorpus at present.": (overview(
+        f"This printing gives the letter without its dating line; it is {NOT_AVAILABLE}.", "incomplete"),),
+    "This English printing (Benziger, 1903) gives the letter without its opening (\"Leo, "
+    "Bishop, Servant of the Servants of God, for perpetual remembrance\") and its dating "
+    "line; they are not available on TheoCorpus at present.": (overview(
+        "This printing gives the letter without its opening (\"Leo, Bishop, Servant of the"
+        f" Servants of God, for perpetual remembrance\") and its dating line; they are {NOT_AVAILABLE}.", "incomplete"),),
+    "This English printing (Benziger, 1903) gives the constitution without its opening "
+    "(\"Leo, Bishop, Servant of the Servants of God, for perpetual remembrance\") and its "
+    "dating line; they are not available on TheoCorpus at present.": (overview(
+        "This printing gives the constitution without its opening (\"Leo, Bishop, Servant "
+        "of the Servants of God, for perpetual remembrance\") and its dating line; they "
+        f"are {NOT_AVAILABLE}.", "incomplete"),),
 }
 
 # Notes a document gets that no stored fact holds, by works.json `work_id`: what a
@@ -556,6 +629,29 @@ PASSAGE_TRANSLATORS = {
                    "ix.cxxxvii", "ix.cxxxix", "ix.cciv", "ix.cciv/from-p7", "ix.ccv",
                    "ix.ccv/from-p14", "ix.ccv/from-p23", "ix.ccv/from-p26",
                    "ix.ccv/from-p27")}
+# NPNF2-13's Hymns on the Nativity XIV to XIX are Johnston's, not Morris's (Gwynn's preface).
+PASSAGE_TRANSLATORS.update({
+    ("c5338383-9ef9-59a0-bdaf-13f15e4b71d3", anchor):
+        "Translated by A. Edward Johnston, revised by John Gwynn (1898)"
+    for anchor in ("iii.v.xv", "iii.v.xv/from-p16", "iii.v.xv/from-p27", "iii.v.xvi",
+                   "iii.v.xvi/from-p35", "iii.v.xvi/from-p67", "iii.v.xvii",
+                   "iii.v.xvii/from-p23", "iii.v.xviii", "iii.v.xviii/from-p23",
+                   "iii.v.xviii/from-p40", "iii.v.xix", "iii.v.xix/from-p14", "iii.v.xx",
+                   "iii.v.xx/from-p13")})
+# The rest are Morris's (1847), revised by Gwynn.
+PASSAGE_TRANSLATORS.update({
+    ("c5338383-9ef9-59a0-bdaf-13f15e4b71d3", anchor):
+        "Translated by J. B. Morris (1847), revised by John Gwynn (1898)"
+    for anchor in (
+        "iii.v.ii", "iii.v.ii/from-p22", "iii.v.ii/from-p29", "iii.v.ii/from-p36",
+        "iii.v.iii", "iii.v.iii/from-p21", "iii.v.iii/from-p35", "iii.v.iv",
+        "iii.v.iv/from-p9", "iii.v.iv/from-p19", "iii.v.iv/from-p19-2",
+        "iii.v.iv/from-p41", "iii.v.iv/from-p47", "iii.v.iv/from-p47-2", "iii.v.v",
+        "iii.v.v/from-p25", "iii.v.v/from-p45", "iii.v.vi", "iii.v.vii",
+        "iii.v.vii/from-p23", "iii.v.viii", "iii.v.ix", "iii.v.ix/from-p22",
+        "iii.v.ix/from-p38", "iii.v.x", "iii.v.xi", "iii.v.xii",
+        "iii.v.xii/from-p16", "iii.v.xiii", "iii.v.xiii/from-p20", "iii.v.xiv",
+        "iii.v.xiv/from-p26", "iii.v.xiv/from-p51")})
 # NPNF2-04's personal letters are Robertson's translation, except Letters LII (to the
 # monks) and LIV (to Serapion), which he reprints from Miles Atkinson's in the Oxford
 # Library of the Fathers (1843) (his introduction to the letters; Quasten's list).
@@ -570,6 +666,16 @@ BAKER_ABRIDGEMENT = "In Augustine Baker's abridgement; written in English"
 PASSAGE_TRANSLATORS.update({
     ("503351b0-1367-51e9-b67d-b0f0a9b7f5e7", anchor): BAKER_ABRIDGEMENT
     for anchor in ("ii.ii", "ii.ii/from-p4", "ii.ii/from-p10", "ii.ii/from-p15")})
+
+# NPNF2-09's De Trinitate: three translators, by book (Sanday's preface); the document's
+# credit names all three, each passage its own book's. By (document ID, book div).
+_TRINITY = "c92edbf7-a13a-542d-b26b-8d31f9a9b24d"
+BOOK_TRANSLATORS = {
+    **{(_TRINITY, f"ii.v.ii.{b}"): "Translated by E. W. Watson (1899)"
+       for b in ("i", "ii", "iii", "iv", "v", "vi", "vii")},
+    **{(_TRINITY, f"ii.v.ii.{b}"): "Translated by E. N. Bennett (1899)" for b in ("viii", "xii")},
+    **{(_TRINITY, f"ii.v.ii.{b}"): "Translated by S. C. Gayford (1899)"
+       for b in ("ix", "x", "xi")}}
 
 
 # --------------------------------------------------------------------------- translator
@@ -714,7 +820,8 @@ def _passage_translator(document: Document, p: Passage, card: str) -> str | None
     if document.collection not in TRANSLATOR_COLLECTIONS:
         return None
     named = SCAN_TRANSLATORS.get((p.metadata or {}).get("scan_id") or "") \
-        or PASSAGE_TRANSLATORS.get((document.id, p.anchor))
+        or PASSAGE_TRANSLATORS.get((document.id, p.anchor)) \
+        or BOOK_TRANSLATORS.get((document.id, p.anchor.split("/")[0]))
     return named if named and named != card else None
 
 

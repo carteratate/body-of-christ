@@ -72,6 +72,9 @@ class SourceUnit(NamedTuple):
 _THML_TOC_TITLES = frozenset({"contents", "table of contents"})
 _THML_APPARATUS = re.compile(
     r"^(?:title pages?|indexes|indices|index|subject index(?:es)?|index of .*|errata)\.?$")
+# Divs CCEL titles as page furniture that hold an author's works: NPNF2-09's "Title Page"
+# div (`ii`) is the whole of Hilary's part of the volume.
+_MISTITLED_DIVS = frozenset({("npnf209.xml", "ii")})
 _THML_HEADINGS = frozenset({"h1", "h2", "h3", "h4", "h5", "h6"})
 _THML_DIVS = frozenset(f"div{n}" for n in range(1, 7))
 
@@ -271,13 +274,19 @@ VOLUME_SCOPE = {f"../{theologians.SOURCE_DIR}/anselm-devotions.xml": theologians
                 "npnf110.xml": ("iii",), "npnf111.xml": ("vi", "vii"),
                 "npnf112.xml": ("iv", "v"),
                 "npnf113.xml": ('iii.iii', 'iii.iv', 'iv.iii', 'iv.iv', 'iv.v', 'iv.vi', 'v.iii', 'v.iv', 'v.v', 'v.vi'),
-                "npnf114.xml": ("iv", "v"),
+                "npnf114.xml": ("iv", "v"), "npnf101.xml": ("vii.1",),
+                "npnf104.xml": ("iv.iv", "iv.v", "iv.vi", "iv.vii", "iv.viii", "iv.ix", "iv.x",
+                                "v.iv", "v.v", "v.vi"),
                 "npnf204.xml": ("vii.ii", *npnf204.DIVS), "anf09.xml": ("xii.iv",),
                 "npnf207.xml": ("ii", "iii", "iv"),
                 "npnf208.xml": ("vii", "viii", "ix"),
                 "npnf210.xml": ("iv.i", "iv.ii", "iv.iii", "iv.iv", "iv.v", "iv.vi", "iv.vii",
                                 "iv.viii", "v"),
-                "npnf212.xml": ("ii.iv", "ii.v", "iii.iv", "iii.v"), "npnf213.xml": ("ii",),
+                "npnf212.xml": ("ii.iv", "ii.v", "iii.iv", "iii.v"), "npnf213.xml": ("ii", "iii.iv", "iii.v", "iii.vi", "iii.vii",
+                                                              "iii.viii", "iii.ix"),
+                "npnf206.xml": ("v", "vi.i", "vi.ii", "vi.iii", "vi.iv", "vi.v", "vi.vi", "vi.vii",
+                                "vi.viii", "vi.ix", "vii"),
+                "npnf209.xml": ("ii.iv.ii", "ii.v.ii", "ii.vi.ii", "iii.iv"),
                 # NPNF2-05: the works; the editors' divs inside them are editorial
                 # (`editorial_divs.json`).
                 "npnf205.xml": ("viii.i", "viii.ii", "viii.iii", "viii.iv", "viii.v", "viii.vi",
@@ -356,6 +365,8 @@ def thml_units(path: str, source_file: str | None = None) -> list[SourceUnit]:
                         or _leads_to_scope(child.get("id"), scope)):
                     continue
                 child_region = _thml_div_region(child.get("title") or "", region)
+                if (source_file, child.get("id")) in _MISTITLED_DIVS:
+                    child_region = region
                 if child.get("id") in labelled_titles:
                     work_titles[child.get("id")] = _norm_title(child.get("title") or "")
                 if child.get("id") in editorial:
@@ -537,6 +548,8 @@ def thml_divs(path: str) -> list[tuple[str, int, str, str]]:
             tag = child.tag if isinstance(child.tag, str) else ""
             if tag in _THML_DIVS:
                 r = _thml_div_region(child.get("title") or "", region)
+                if (os.path.basename(path), child.get("id")) in _MISTITLED_DIVS:
+                    r = region
                 out.append((child.get("id") or "", int(tag[3:]),
                             " ".join((child.get("title") or "").split()), r))
                 walk(child, r)
@@ -849,6 +862,11 @@ def html_units(path: str, source_file: str | None = None,
     blocks = _html_blocks(main)
     # A page that prints no caller "(N)" under 100 prints none: "Milan (313)" is a year.
     parens = any(_SMALL_PAREN_NUMBER.search(_FENCED.sub("", b.text)) for b in blocks)
+    # A law whose page prints no note callers, as the adapter builds it (`papal_law.NO_CALLERS`):
+    # its "(5)" is an item's number, text.
+    from ingest import papal_law
+    no_callers = (source_file or "").startswith(f"../{papal_law.SOURCE_DIR}/") and \
+        source_file.rsplit("/", 1)[1].removesuffix(".html") in papal_law.NO_CALLERS
 
     units: list[SourceUnit] = []
     rendered: list[int | None] = []
@@ -949,7 +967,7 @@ def html_units(path: str, source_file: str | None = None,
                 # as "Norm 1" and drops it from the text.
                 kept = _NORM_NUMBER.sub("", raw.lstrip(), count=1)
             kept = _FENCED.sub("", kept)
-            body_text = _TEXT_CALLER.sub(
+            body_text = kept if no_callers else _TEXT_CALLER.sub(
                 lambda m: m.group(0) if (m.group(0)[:1].isdigit()
                                          and _CITATION_BEFORE.search(kept, max(0, m.start() - 8),
                                                                      m.start()))

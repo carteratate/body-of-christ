@@ -43,6 +43,11 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "f39d2d4e-303c-54ec-bfcf-64b43ee86e41",
+     "title": "Acts or Disputation Against Fortunatus the Manichaean",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
      "title": "Against Eunomius",
      "collection": "church-fathers"
@@ -73,8 +78,18 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "ef195a1c-a778-5146-a0fa-df7451434beb",
+     "title": "Against Jovinianus",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "d5938437-edde-503d-8c58-95b74bd276f3",
      "title": "Against Lying",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "bff994b4-106c-5178-8c23-72e0e4a6ce3d",
+     "title": "Against the Epistle of Manichaeus Called Fundamental",
      "collection": "church-fathers"
     },
     {
@@ -83,8 +98,23 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "023945a1-dc00-5cca-9f25-a8ec451879c9",
+     "title": "Against the Pelagians",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "6e345eca-582c-5396-a6fe-ebb11d37ec65",
+     "title": "Against Vigilantius",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "1731004f-ea5b-52a1-b533-56ae9377b7fe",
      "title": "Alexander of Cappadocia",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "0902abca-1cea-5d5f-892c-d32697a65ba1",
+     "title": "An Exact Exposition of the Orthodox Faith",
      "collection": "church-fathers"
     },
     {
@@ -110,6 +140,11 @@
     {
      "document_id": "9e4b60bf-edbc-5b66-b10c-6b5cf90bf0b8",
      "title": "Answer to Eunomius' Second Book",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "72e7e866-633c-5889-9aba-f2725e062c93",
+     "title": "Answer to the Letters of Petilian, the Donatist",
      "collection": "church-fathers"
     },
     {
@@ -163,6 +198,11 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "ee2b95d5-e490-5ac3-82df-d287be5f0bf6",
+     "title": "Concerning the Nature of Good, Against the Manichaeans",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "76c8f888-1ca9-5651-a718-7706948235d2",
      "title": "Concerning Virgins, to Marcellina, His Sister",
      "collection": "church-fathers"
@@ -175,6 +215,16 @@
     {
      "document_id": "1e8b5295-89c3-5522-977d-2d695f799c35",
      "title": "Correspondence with Innocent, Bishop of Rome",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "14bfdc74-3c65-531c-a69a-22ce47c34ac4",
+     "title": "De Synodis",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "c92edbf7-a13a-542d-b26b-8d31f9a9b24d",
+     "title": "De Trinitate",
      "collection": "church-fathers"
     },
     {
@@ -428,6 +478,11 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "39507be0-d57b-548b-bb33-c017cfca58f0",
+     "title": "Homilies on the Psalms",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "9fcee0c7-2569-5831-9d00-17a8e6683ecf",
      "title": "Homilies on the Second Epistle to the Corinthians",
      "collection": "church-fathers"
@@ -473,6 +528,16 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "9bb003cc-5fcf-5dc7-a9b8-b9b207c72adf",
+     "title": "Hymns for the Feast of the Epiphany",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "c5338383-9ef9-59a0-bdaf-13f15e4b71d3",
+     "title": "Hymns on the Nativity",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "0b598e82-1bb7-5c46-8e22-17f3719a12b9",
      "title": "Index to the Festal Letters",
      "collection": "church-fathers"
@@ -498,6 +563,11 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+     "title": "Letters of Augustine",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "274d092b-0bfd-521f-a842-d44c221524eb",
      "title": "Letters of Dionysius the Areopagite",
      "collection": "church-fathers"
@@ -505,6 +575,11 @@
     {
      "document_id": "dd71709e-fed2-5f55-bb96-2277522dcae8",
      "title": "Letters of Gregory of Nyssa",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "e62b7a46-aaf8-5cb0-8626-1d8b63c1ede9",
+     "title": "Letters of Jerome",
      "collection": "church-fathers"
     },
     {
@@ -540,6 +615,11 @@
     {
      "document_id": "99fd3a90-64e1-5993-97c0-46d4105da25d",
      "title": "Of the Work of Monks",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "356dc154-3690-5eba-80b0-61dd00b0e7ea",
+     "title": "On Baptism, Against the Donatists",
      "collection": "church-fathers"
     },
     {
@@ -678,6 +758,16 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "6c20bcc3-09a0-51c5-a0c1-55121ac4b73c",
+     "title": "On the Morals of the Catholic Church",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "42a4b460-4ad4-5130-8d86-4db19799f339",
+     "title": "On the Morals of the Manichaeans",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "1aa96764-3fdc-5c93-bde9-bd04ad7cac7a",
      "title": "On the Mysteries",
      "collection": "church-fathers"
@@ -705,6 +795,11 @@
     {
      "document_id": "f913305f-b259-578b-a5ca-532fac927aab",
      "title": "On the Workmanship of God, or the Formation of Man",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "2374848b-cc39-59b3-9fc7-e7d9ba803790",
+     "title": "On Two Souls, Against the Manichaeans",
      "collection": "church-fathers"
     },
     {
@@ -743,6 +838,11 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "c99c4af0-0781-532c-8b5d-0ab6058e7059",
+     "title": "Prefaces",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "e7750a2a-ddc8-53f5-9a88-c34ba73acd90",
      "title": "Register of Letters, Books I to VIII",
      "collection": "church-fathers"
@@ -750,6 +850,16 @@
     {
      "document_id": "619bfcf9-8ae3-590c-94dd-bdb9be431c11",
      "title": "Register of Letters, Books IX to XIV",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "549e5d76-e787-55eb-bdea-6e45844b625e",
+     "title": "Reply to Faustus the Manichaean",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "5946d812-ebb4-53fe-81ec-e02e0cfd85a6",
+     "title": "Select Demonstrations",
      "collection": "church-fathers"
     },
     {
@@ -815,6 +925,16 @@
     {
      "document_id": "7f04ae49-2ffe-5cdf-acd9-2b7e8576b441",
      "title": "The Confessions of Saint Augustine",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "4b774954-7c37-5a69-a634-7d3c5303a2e9",
+     "title": "The Correction of the Donatists",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "d2c1711d-fdbc-584f-ab8b-0d9974d22940",
+     "title": "The Dialogue Against the Luciferians",
      "collection": "church-fathers"
     },
     {
@@ -898,6 +1018,21 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "c93e5b84-c68c-523a-9ba0-0c440a287b41",
+     "title": "The Life of Malchus, the Captive Monk",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "13d7bbfa-fa16-581b-9840-a8e3efafe489",
+     "title": "The Life of Paulus the First Hermit",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "90dc45cf-eb6a-5e03-991e-c3de2cf69ad6",
+     "title": "The Life of S. Hilarion",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "841b4e0a-225f-5090-a4c0-36d8bf1a2f63",
      "title": "The Martyrdom of Ignatius",
      "collection": "church-fathers"
@@ -918,8 +1053,23 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "3064aefc-700f-57e9-b9d4-7874d6a03f6f",
+     "title": "The Nisibene Hymns",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "9e93f3ef-cd33-598f-9aac-f2a5886d3e21",
      "title": "The Octavius of Minucius Felix",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "4d59ae69-231d-55a2-ae9c-2495cf56b102",
+     "title": "The Pearl: Seven Hymns on the Faith",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "3da5f47e-ca27-59f6-bc51-769bd062d219",
+     "title": "The Perpetual Virginity of Blessed Mary",
      "collection": "church-fathers"
     },
     {
@@ -993,6 +1143,11 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "b417fde4-b117-5de6-9100-b77f0861142d",
+     "title": "Three Homilies",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "29a7986e-a029-5564-82db-073de41e386e",
      "title": "Three Homilies Concerning the Power of Demons",
      "collection": "church-fathers"
@@ -1000,6 +1155,11 @@
     {
      "document_id": "3717ce05-ad42-5ec3-b3ce-ff3964908e05",
      "title": "To His Wife",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "505ff063-11d5-5128-a580-f4b32b483ebf",
+     "title": "To Pammachius Against John of Jerusalem",
      "collection": "church-fathers"
     },
     {
@@ -1373,7 +1533,7 @@
     {
      "statement": "C. Carrieri and S. F. Aumenta on the Holy See's copyright law (Law CXXXII of 19 March 2011), L'Osservatore Romano, 30 March 2011, as reported by Vatican Radio the same day",
      "url": "https://www.archivioradiovaticana.va/storico/2011/03/30/nuova_legge_vaticana_sul_diritto_dautore_per_tutelare_l%E2%80%99autenticit%C3%A0/it1-474124",
-     "documents": 392
+     "documents": 394
     }
    ],
    "documents": [
@@ -1605,6 +1765,11 @@
     {
      "document_id": "4f2ea401-8e53-5f0d-baab-5b5c47947bf5",
      "title": "Ecclesia Dei",
+     "collection": "church-law"
+    },
+    {
+     "document_id": "dcc128d0-5282-5dcd-ae00-6c94b951b2c6",
+     "title": "Ecclesiae Sanctae",
      "collection": "church-law"
     },
     {
@@ -3258,6 +3423,11 @@
      "collection": "papal-documents"
     },
     {
+     "document_id": "4591d5d7-b0fe-5633-a4a2-4a0144e978ef",
+     "title": "Vultum Dei Quaerere",
+     "collection": "papal-documents"
+    },
+    {
      "document_id": "f84dc22b-e924-5ac5-9e63-26f6bca1dfeb",
      "title": "A Journey of Hope",
      "collection": "roman-curia"
@@ -4171,12 +4341,42 @@
      "collection": "catechism"
     },
     {
+     "document_id": "5dc3b00f-d6d9-589e-904d-67c505017444",
+     "title": "Commentary on the Gospel according to S. John",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "f73b220e-a193-520e-b797-7b498c09b1f4",
+     "title": "Five Tomes against Nestorius",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "236ba925-f26f-5d27-84fa-a0c67c1cc10b",
+     "title": "Fragments against Diodore of Tarsus, Theodore of Mopsuestia and the Synousiasts",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "a8493faa-d8ad-533d-8c0a-8b700f88a2e7",
+     "title": "Scholia on the Incarnation of the Only-Begotten",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "d9da6dfd-fc99-5bf6-9a53-7aad8c1d7dad",
+     "title": "That Christ is One",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "3a68ef3f-b829-5e95-9eeb-f1ef299c4a38",
      "title": "The Stromata, or Miscellanies",
      "collection": "church-fathers",
      "texts": [
       "Book III, On Marriage, chapters 1 to 18 (Stählin's sections 1 to 110; pp. 40–92), which the Ante-Nicene Fathers left in Latin"
      ]
+    },
+    {
+     "document_id": "701e3fa3-c284-5e43-8efa-7fa86f2a461a",
+     "title": "Officiorum ac Munerum",
+     "collection": "church-law"
     },
     {
      "document_id": "706adce0-8af2-5a30-877b-82e701601a53",
@@ -4455,6 +4655,26 @@
      "collection": "medieval"
     },
     {
+     "document_id": "d128f03e-1df3-5cd1-8268-d91cc5458043",
+     "title": "Amantissimae Voluntatis",
+     "collection": "papal-documents"
+    },
+    {
+     "document_id": "44ddaee4-49b0-50fd-9ad6-214cec11ad9a",
+     "title": "Apostolicae Curae",
+     "collection": "papal-documents"
+    },
+    {
+     "document_id": "b9e6baaa-2163-55c1-af1a-938b1ab0d175",
+     "title": "Au Milieu des Consolations",
+     "collection": "papal-documents"
+    },
+    {
+     "document_id": "f7dd3ae6-6a13-5353-a0b4-894d26334ff3",
+     "title": "En Tout Temps",
+     "collection": "papal-documents"
+    },
+    {
      "document_id": "616dfaea-6099-593e-951f-2b017a7ec938",
      "title": "Exsurge Domine",
      "collection": "papal-documents",
@@ -4468,13 +4688,33 @@
      "collection": "papal-documents"
     },
     {
+     "document_id": "1a8ed7d0-3233-57b7-b11e-3aca3a6b470d",
+     "title": "Praeclara Gratulationis Publicae",
+     "collection": "papal-documents"
+    },
+    {
      "document_id": "2f92bbcb-619d-5d04-b9e0-e8be423b2feb",
      "title": "Sublimis Deus",
      "collection": "papal-documents"
     },
     {
+     "document_id": "3ef3687d-655a-5e6a-9e58-4919dbaff157",
+     "title": "Testem Benevolentiae",
+     "collection": "papal-documents"
+    },
+    {
      "document_id": "aaf92092-6fe2-5381-b027-640ee8ad8420",
      "title": "Unam Sanctam",
+     "collection": "papal-documents"
+    },
+    {
+     "document_id": "4a040bcf-ecd2-5547-8373-32966b8b763c",
+     "title": "Vigesimo Quinto Anno",
+     "collection": "papal-documents"
+    },
+    {
+     "document_id": "f6044ab3-e9a0-501c-b987-1831716e5da1",
+     "title": "Vigilantiae Studiique",
      "collection": "papal-documents"
     },
     {
