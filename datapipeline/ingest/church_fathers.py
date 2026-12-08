@@ -33,7 +33,7 @@ from ingest.common import (_block_text, _build_parent_map, _cf_skippable, _strip
 from ingest.editorial import (PLAIN_CALLERS, RULE_LINE, Editor, Removed, _cut_brackets, _norm,
                                _record, span_sha1, strip_editorial_lines)
 from ingest.editorial_keep import QuoteEdit, kept_quotes
-from ingest import npnf204, npnf205, npnf206, npnf209, stromata_chadwick
+from ingest import anf03, npnf204, npnf205, npnf206, npnf209, stromata_chadwick
 from ingest.thml_doc import (LABEL_MAX_CHARS, ChapterPlan, _chapter_label, _clip,
                              distinct_titles, make_doc)
 
@@ -331,6 +331,11 @@ NPNF_WORKS = {
     # Names (i.ii.xiv), the Syriac liturgy he appends, his essay on genuineness and the
     # appendices are not read. The letters keep the volume's title, so Basil's "Letters"
     # is not renamed.
+    # ANF III (5.6a, from the expansion sweep's section 5): Tertullian's works of his
+    # Catholic years and the Passion of Perpetua and Felicitas (`ingest.anf03`).
+    anf03.FILE: tuple(NpnfWork(div, author, title, skip=anf03.SKIP, style="anf03",
+                               groups=anf03.GROUPS.get(div, ()))
+                      for div, title, author in anf03.WORKS),
     "dionysius-works.xml": tuple(
         NpnfWork(div, "Pseudo-Dionysius", title, skip=frozenset({"i.ii.xiv"}),
                  style="dionysius", letters=div == "i.iv")
@@ -486,7 +491,7 @@ NPNF_WORKS = {
 # Works inside a document another author wrote (`NpnfWork.groups`), by work key: the
 # Fourth Discourse, which Quasten does not give to Athanasius; NPNF2-13's Epiphany hymns
 # XIII to XV, dialogue poems none give Ephrem (Brock, Brief Guide; Carter, 5 Dec 2026).
-_GROUP_AUTHORS = {"xxi.ii.vi.i": "Pseudo-Athanasius", "iii.vi.xiv": "Pseudo-Ephrem",
+_GROUP_AUTHORS = {**anf03.GROUP_AUTHORS, "xxi.ii.vi.i": "Pseudo-Athanasius", "iii.vi.xiv": "Pseudo-Ephrem",
                   # NPNF2-05: Peter of Sebaste's reply to Gregory, before Against Eunomius.
                   "viii.i.ii": "Peter of Sebaste"}
 # A letter part of which is another writer's, cut into a work of its own at the paragraph
@@ -1687,6 +1692,12 @@ _CAPUT = re.compile(r"^Caput ([IVXLC]+)$", re.IGNORECASE)
 _DIONYSIUS_LETTER = re.compile(r"^Letter ([IVXLC]+)\.\s*(.*)$")
 
 
+def _anf03_head(filename, elem, parent_map=None) -> _Head:
+    """A chapter's head in ANF III (`ingest.anf03.head`)."""
+    h = anf03.head(elem, parent_map)
+    return _Head(h.number, h.title, list(h.lines), list(h.notes))
+
+
 def _dionysius_head(filename, elem, parent_map=None) -> _Head:
     blocks = [b for b in direct_blocks(elem) if _text(b)]
     lines = [b for b in blocks if b.get("class") in _DIONYSIUS_LINE_CLASSES]
@@ -2578,7 +2589,7 @@ def _jerome_head(filename, elem, parent_map=None) -> _Head:
 _HEADS = {"nyssa": _nyssa_head, "hilary": _hilary_head, "jerome": _jerome_head, "ephrem": _ephrem_head, "athanasius": _athanasius_head, "basil": _basil_head, "lectures": _lecture_head, "orations": _oration_head,
           "letters207": _letter207_head, "ambrose": _ambrose_head, "leo": _leo_head,
           "pastoral": _pastoral_head, "register": _register_head,
-          "chrysostom": _chrysostom_head, "dionysius": _dionysius_head,
+          "chrysostom": _chrysostom_head, "dionysius": _dionysius_head, "anf03": _anf03_head,
           "homilies": _homily_head, "augustine-letters": _augustine_letter_head,
           "augustine-treatise": _augustine_treatise_head}
 

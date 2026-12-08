@@ -127,6 +127,19 @@ FATHERS_DATES = {
     _CF + "npnf206/vi.vii": (406, "406", "III (Spanish), Jerome, pp. 282-283"),
     _CF + "npnf206/vi.viii": (397, "397", "III (Spanish), Jerome, pp. 280-281"),
     _CF + "npnf206/vi.ix": (415, "415", "III (Spanish), Jerome, pp. 282-283"),
+    # ANF III (5.6a): Quasten vol. II (Spanish I), Tertullian.
+    _CF + "anf03/iv.iii": (197, "197", "I (Spanish), Tertullian, pp. 555-556"),
+    _CF + "anf03/iv.v": (197, "197 (or 202)", "I (Spanish), Tertullian, pp. 591-592"),
+    _CF + "anf03/iv.viii": (197, "197", "I (Spanish), Tertullian, pp. 555-556"),
+    _CF + "anf03/iv.x": (197, "197", "I (Spanish), Tertullian, pp. 564-565"),
+    _CF + "anf03/v.iii": (200, "c. 200", "I (Spanish), Tertullian, pp. 570-571"),
+    _CF + "anf03/v.v": (200, "200", "I (Spanish), Tertullian, pp. 575-576"),
+    _CF + "anf03/vi.ii": (203, "203", "I (Spanish), Tertullian, pp. 598-599"),
+    _CF + "anf03/vi.iii": (198, "198 to 200", "I (Spanish), Tertullian, pp. 577-578"),
+    _CF + "anf03/vi.iv": (198, "198 to 200", "I (Spanish), Tertullian, pp. 594-595"),
+    _CF + "anf03/vi.v": (197, "197 (or 202)", "I (Spanish), Tertullian, pp. 589-590"),
+    _CF + "anf03/vi.vii": (200, "200 to 203", "I (Spanish), Tertullian, pp. 596-597"),
+    _CF + "anf03/vi.vi": (203, "203", "I (Spanish), The Passion of Perpetua and Felicitas, p. 179"),
     _CF + "apostolic-fathers/ii.ii": (96, "c. 96", "I, Clement of Rome"),
     _CF + "apostolic-fathers/iv.ii": (110, "c. 110 to 135",
                                       "I, Polycarp (Harrison's two letters)"),
@@ -383,6 +396,10 @@ _TREATISE = (*(f"npnf104/{k}" for k in ("iv.iv", "iv.v", "iv.vi", "iv.vii", "iv.
 FATHERS_GENRES = {
     **{_CF + k: "letter" for k in _LETTER},
     _CF + "npnf206/v": "letter",
+    **{_CF + f"anf03/{k}": "treatise" for k in ("iv.iii", "iv.v", "iv.viii", "iv.x", "v.iii",
+                                                "v.v", "v.xi", "vi.ii", "vi.iii", "vi.iv",
+                                                "vi.v", "vi.vii")},
+    _CF + "anf03/vi.vi": "other",
     **{_CF + f"npnf206/vi.{k}": "treatise" for k in ("iv", "v", "vi", "vii", "viii", "ix")},
     **{_CF + f"npnf206/vi.{k}": "other" for k in ("i", "ii", "iii")},
     **{_CF + k: "treatise" for k in _TREATISE},
@@ -533,6 +550,12 @@ _NEWMAN = "John Henry Newman, revised by Archibald Robertson (1892)"
 _ATKINSON = "Miles Atkinson, revised by Archibald Robertson (1892)"
 _BURGESS = "Henry Burgess, revised by Miss Payne Smith (1892)"
 TRANSLATION_BY_KEY = {
+    # ANF III (5.6a): each work's translator line.
+    **{f"church-fathers/anf03.xml#{k}": "S. Thelwall (1885)" for k in (
+        "iv.iii", "iv.v", "iv.x", "v.xi", "vi.ii", "vi.iii", "vi.iv", "vi.v", "vi.vii")},
+    **{f"church-fathers/anf03.xml#{k}": "Peter Holmes (1885)" for k in ("iv.viii", "v.iii",
+                                                                         "v.v")},
+    "church-fathers/anf03.xml#vi.vi": "R. E. Wallis (1885)",
     # NPNF2-13 (5.6a part 2): Gwynn revised every translation (his preface, 1898). The
     # Hymns on the Nativity XIV to XIX are Johnston's (`card_notes.PASSAGE_TRANSLATORS`).
     "church-fathers/npnf213.xml#iii.iv": _GWYNN.format("J. T. Sarsfield Stopford"),

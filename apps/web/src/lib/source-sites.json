@@ -48,6 +48,21 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "404da863-c508-5e74-9de6-c0107b068a5b",
+     "title": "Ad Martyras",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "68b44df9-901b-55a2-9239-4041383e1ce9",
+     "title": "Ad Nationes",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "7f436943-cc1e-5864-aef6-f9893d5b2c6b",
+     "title": "Against All Heresies",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
      "title": "Against Eunomius",
      "collection": "church-fathers"
@@ -75,6 +90,11 @@
     {
      "document_id": "d318fc4d-d118-50ff-ac03-f90e4d149c01",
      "title": "Against Heresies: Book V",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "7a44e3df-36bf-5300-b010-a36a929794bb",
+     "title": "Against Hermogenes",
      "collection": "church-fathers"
     },
     {
@@ -623,6 +643,11 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "289ba9cc-82d7-57dd-91bb-504c90d4a850",
+     "title": "On Baptism",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "356dc154-3690-5eba-80b0-61dd00b0e7ea",
      "title": "On Baptism, Against the Donatists",
      "collection": "church-fathers"
@@ -678,6 +703,11 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "aa1a0d8e-bd9d-517b-a259-3598cab5ee55",
+     "title": "On Patience",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "6d52640c-5a62-5cf4-baeb-d41b8219458f",
      "title": "On Patience",
      "collection": "church-fathers"
@@ -688,8 +718,18 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "e01c5608-6965-5201-bd03-13009c74d561",
+     "title": "On Prayer",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "b1122a44-30c6-5824-a2de-ee9a25ce4c41",
      "title": "On Rebuke and Grace",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "741bea73-debe-534a-a1c6-11c6251b5960",
+     "title": "On Repentance",
      "collection": "church-fathers"
     },
     {
@@ -973,6 +1013,11 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "d222f89e-fa13-563c-ab9d-60dcb190af50",
+     "title": "The Apology",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "debb22d8-702c-5df3-952c-6df5cd720e42",
      "title": "The Banquet of the Ten Virgins; or Concerning Chastity",
      "collection": "church-fathers"
@@ -1128,6 +1173,11 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "c75a2ef1-f4d8-5926-bc2a-5c0706535fea",
+     "title": "The Passion of the Holy Martyrs Perpetua and Felicitas",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "4d59ae69-231d-55a2-ae9c-2495cf56b102",
      "title": "The Pearl: Seven Hymns on the Faith",
      "collection": "church-fathers"
@@ -1135,6 +1185,11 @@
     {
      "document_id": "3da5f47e-ca27-59f6-bc51-769bd062d219",
      "title": "The Perpetual Virginity of Blessed Mary",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "124275fa-7a02-5b87-8429-89763b268dbf",
+     "title": "The Prescription Against Heretics",
      "collection": "church-fathers"
     },
     {
@@ -1165,6 +1220,16 @@
     {
      "document_id": "7f6bc9ae-3566-5deb-8dbe-895238288fda",
      "title": "The Shepherd: Visions",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "01e546f7-3dfd-5bf7-a160-d47b294133f8",
+     "title": "The Shows, or De Spectaculis",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "e7401f81-e07d-5b7b-8d46-0128c4597362",
+     "title": "The Soul's Testimony",
      "collection": "church-fathers"
     },
     {

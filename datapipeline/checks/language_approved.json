@@ -2590,6 +2590,26 @@
   "sha1": "a53089c670025e3f1e799fce6eac68007b28a29f"
  },
  {
+  "document_id": "68b44df9-901b-55a2-9239-4041383e1ce9",
+  "anchor": "iv.viii.i.vii",
+  "collection": "church-fathers",
+  "title": "Ad Nationes",
+  "language": "la",
+  "words": 8,
+  "starts": "fama malum quo non aliud velocius",
+  "sha1": "b01b20ac7a219ac7114bf931638de06bcc98ec85"
+ },
+ {
+  "document_id": "68b44df9-901b-55a2-9239-4041383e1ce9",
+  "anchor": "iv.viii.ii.xvii",
+  "collection": "church-fathers",
+  "title": "Ad Nationes",
+  "language": "la",
+  "words": 19,
+  "starts": "hic illius arma hic currus fuit",
+  "sha1": "6926b11f9c6483777f514681542668d836c166e7"
+ },
+ {
   "document_id": "6bafb4a7-2d6e-55cc-92b8-cdc221bea175",
   "anchor": "syllabus-of-errors/text-4",
   "collection": "encyclicals",

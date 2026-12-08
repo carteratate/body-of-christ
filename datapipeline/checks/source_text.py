@@ -36,7 +36,7 @@ from bs4 import BeautifulSoup, Comment, NavigableString, Tag
 
 from checks.language import latin_runs, mostly_foreign
 from ingest import theologians
-from ingest import npnf204
+from ingest import anf03, npnf204
 from ingest.papal_common import (CONTENTS_HEADING, PUBLICATION_NOTE, TRANSLATION_NOTE,
                                  contents_line, signed_notes)
 from ingest.church_fathers import (_NPNF_CARRIED, _ORDER_MARKED, _REPLACED_WORKS, REPLACING_WORKS,
@@ -294,6 +294,7 @@ VOLUME_SCOPE = {f"../{theologians.SOURCE_DIR}/anselm-devotions.xml": theologians
                 "npnf205.xml": ("viii.i", "viii.ii", "viii.iii", "viii.iv", "viii.v", "viii.vi",
                                 "ix.ii", "ix.iii", "ix.iv", "x.ii", "x.iii", "xi.ii", "xii.ii",
                                 "xii.iii", "xiii"),
+                "anf03.xml": tuple(div for div, _, _ in anf03.WORKS),
                 "dionysius-works.xml": ("i.ii", "i.iii", "i.iv", "iii.ii", "iii.iii")}
 
 
@@ -347,6 +348,10 @@ def thml_units(path: str, source_file: str | None = None) -> list[SourceUnit]:
     excluded = {d for f, d in excluded_divs() if f == source_file}
     # 5.6b's headings and editors' paragraphs inside the author's chapters.
     class_regions, heading_divs, paragraph_regions = theologians.not_body(source_file)
+    # ANF III prints each work's and chapter's head lines as paragraphs, which the label
+    # carries (`ingest.anf03.LINE_CLASSES`).
+    if source_file == anf03.FILE:
+        class_regions = {**class_regions, **{c: "heading" for c in anf03.LINE_CLASSES}}
     quotes = {}
     for q in kept_quotes(source_file):
         quotes.setdefault(q.first, []).append(q)

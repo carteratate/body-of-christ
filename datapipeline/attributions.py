@@ -565,6 +565,34 @@ R1_NYSSA = f"{R1}, 5.6a addendum (Gregory of Nyssa, NPNF2-05)"
 for _div in ('viii.i', 'viii.ii', 'viii.iii', 'viii.iv', 'viii.v', 'viii.vi', 'ix.ii', 'ix.iii', 'ix.iv', 'x.ii', 'x.iii', 'xi.ii', 'xii.ii', 'xii.iii', 'xiii'):
     DOCUMENTS[f"church-fathers/npnf205/{_div}"] = {"certainty": "genuine", "basis": R1_NYSSA}
 
+# ANF III (5.6a): Tertullian's works of his Catholic years, genuine (Quasten vol. II,
+# Spanish I); the Passion of Perpetua and Felicitas, its editor unknown; Against All
+# Heresies and Ad Nationes's appended fragment, not Tertullian's (Quasten, "Escritos no
+# auténticos").
+R1_TERTULLIAN = f"{R1}, 5.6a addendum (Tertullian, ANF III)"
+for _div in ("iv.iii", "iv.v", "iv.viii", "iv.x", "v.iii", "v.v", "vi.ii", "vi.iii", "vi.iv",
+             "vi.v", "vi.vii"):
+    DOCUMENTS[f"church-fathers/anf03/{_div}"] = {
+        "certainty": "genuine",
+        "basis": f"Quasten, Patrología I (BAC 1961), Tertullian, pp. 555-599; {R1_TERTULLIAN}"}
+DOCUMENTS["church-fathers/anf03/vi.vi"] = {
+    "certainty": "anonymous",
+    "attribution_note": "The record of the martyrdom at Carthage, 7 March 203, with "
+                        "Perpetua's own account and Saturus's vision; its editor is "
+                        "unknown, perhaps Tertullian.",
+    "basis": f"Quasten, Patrología I (BAC 1961), pp. 179-181; {R1_TERTULLIAN}"}
+DOCUMENTS["church-fathers/anf03/v.xi"] = {
+    "certainty": "pseudonymous",
+    "attribution_note": "Not by Tertullian: a catalogue of heresies appended to his "
+                        "Prescription, generally taken as a summary of Hippolytus's "
+                        "Syntagma.",
+    "basis": f"Quasten, Patrología I (BAC 1961), pp. 570, 615; {R1_TERTULLIAN}"}
+WORKS[("church-fathers/anf03/iv.viii", "iv.viii.iii")] = {
+    "author": "Pseudo-Tertullian", "certainty": "pseudonymous",
+    "attribution_note": "Not by Tertullian: a fragment of an apologetic treatise, printed "
+                        "after Ad Nationes; its style is not his.",
+    "basis": f"Quasten, Patrología I (BAC 1961), p. 614; {R1_TERTULLIAN}"}
+
 # The Creed of Nicaea Letter 125 quotes in Greek is cut under rule E
 # (`ingest.church_fathers.NOT_ENGLISH`).
 _CREED_NOTE = ("The Creed of Nicaea, which this letter quotes in full, is omitted: the "

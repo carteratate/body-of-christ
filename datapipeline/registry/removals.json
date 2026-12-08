@@ -1925,6 +1925,25 @@
   "added_on": "2026-11-10"
  },
  {
+  "id": "rm-21702",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "01e546f7-3dfd-5bf7-a160-d47b294133f8",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 32
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
   "id": "rm-17973",
   "scope": "class",
   "collection": "church-fathers",
@@ -13112,6 +13131,25 @@
   "added_on": "2026-12-07"
  },
  {
+  "id": "rm-21705",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "124275fa-7a02-5b87-8429-89763b268dbf",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 461
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
   "id": "rm-0012",
   "scope": "class",
   "collection": "church-fathers",
@@ -21225,6 +21263,25 @@
   "added_on": "2026-11-28"
  },
  {
+  "id": "rm-21709",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "289ba9cc-82d7-57dd-91bb-504c90d4a850",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 217
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
   "id": "rm-14026",
   "scope": "class",
   "collection": "church-fathers",
@@ -24379,6 +24436,25 @@
   "judgment": "Concerning Faith of Things Not Seen [De Fide Rerum Quæ Non Videntur.] This tract was thought spurious by some, but is known to be St.",
   "added_by": "1.8b",
   "added_on": "2026-11-12"
+ },
+ {
+  "id": "rm-21711",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "404da863-c508-5e74-9de6-c0107b068a5b",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 8
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
  },
  {
   "id": "rm-0036",
@@ -31012,6 +31088,25 @@
   "added_on": "2026-11-10"
  },
  {
+  "id": "rm-21703",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "68b44df9-901b-55a2-9239-4041383e1ce9",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 643
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
   "id": "rm-20519",
   "scope": "class",
   "collection": "church-fathers",
@@ -33679,6 +33774,25 @@
   "added_on": "2026-12-03"
  },
  {
+  "id": "rm-21708",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "741bea73-debe-534a-a1c6-11c6251b5960",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 115
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
   "id": "rm-17284",
   "scope": "class",
   "collection": "church-fathers",
@@ -35127,6 +35241,25 @@
   "judgment": null,
   "added_by": "5.6a",
   "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-21706",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "7a44e3df-36bf-5300-b010-a36a929794bb",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 482
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
  },
  {
   "id": "rm-14864",
@@ -38661,6 +38794,25 @@
   "judgment": null,
   "added_by": "5.6a",
   "added_on": "2026-11-23"
+ },
+ {
+  "id": "rm-21707",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "7f436943-cc1e-5864-aef6-f9893d5b2c6b",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 88
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
  },
  {
   "id": "rm-0063",
@@ -45845,6 +45997,25 @@
   "judgment": null,
   "added_by": "1.10b",
   "added_on": "2026-11-01"
+ },
+ {
+  "id": "rm-21713",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "aa1a0d8e-bd9d-517b-a259-3598cab5ee55",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 171
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
  },
  {
   "id": "rm-5020",
@@ -61441,6 +61612,25 @@
   "added_on": "2026-11-01"
  },
  {
+  "id": "rm-21712",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "c75a2ef1-f4d8-5926-bc2a-5c0706535fea",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 36
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
   "id": "rm-5002",
   "scope": "document",
   "anchor": null,
@@ -64834,6 +65024,25 @@
   "added_on": "2026-11-28"
  },
  {
+  "id": "rm-21701",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "d222f89e-fa13-563c-ab9d-60dcb190af50",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 76
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
   "id": "rm-15232",
   "scope": "class",
   "collection": "church-fathers",
@@ -66614,6 +66823,25 @@
   "added_on": "2026-11-01",
   "closed_by": "3.1",
   "closed_on": "2026-11-15"
+ },
+ {
+  "id": "rm-21710",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "e01c5608-6965-5201-bd03-13009c74d561",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 199
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
  },
  {
   "id": "rm-14301",
@@ -70987,6 +71215,25 @@
   "judgment": null,
   "added_by": "1.8a",
   "added_on": "2026-11-10"
+ },
+ {
+  "id": "rm-21704",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "e7401f81-e07d-5b7b-8d46-0128c4597362",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 11
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
  },
  {
   "id": "rm-13223",
