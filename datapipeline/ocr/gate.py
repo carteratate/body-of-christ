@@ -1,5 +1,8 @@
 """The quality gate a scanned work passes before its adapter PR can merge.
 
+A work built from a typed transcription (`ocr/typed.py`) also waits until every place the
+transcription and the OCR disagree is settled from the page.
+
 1. The unrecognized-word rate of the work's body text (notes excluded) is within 1
    percentage point of the rate on a clean typed baseline of the same period, measured
    with the same word list and the work's own names.
@@ -165,17 +168,33 @@ def evaluate(workdir: WorkDir, baseline: list[str] | None = None) -> GateResult:
             if e["result"] == "differences" and e.get("wording_changed"):
                 wording.append(e["id"])
 
+    # A work built from a typed transcription waits until every place it disagrees with
+    # the OCR is settled from the page (`ocr/typed.py`).
+    unsettled_ = []
+    if config.typed:
+        from ocr.typed import unsettled
+        unsettled_ = unsettled(workdir)
+
     reasons = []
+    if not checkable:
+        reasons.append("no passages: run `python3 -m ocr " +
+                       ("typed" if config.typed else "clean") + "` first")
     if not rate.ok:
         reasons.append(f"unrecognized-word rate {rate.rate:.2%} is above the limit "
                        f"{rate.limit:.2%} (baseline {rate.baseline_rate:.2%} + 1 point)")
     if wording:
         reasons.append("wording changed in " + ", ".join(wording))
-    if reasons:
+    if not checkable:
+        status = "pending"
+    elif reasons:
         status = "fail"
     elif redraw:
         status = "pending"
         reasons.append("the passages changed since the sample was drawn: draw it again")
+    elif unsettled_:
+        status = "pending"
+        reasons.append(f"{len(unsettled_)} places where the transcription and the OCR "
+                       "disagree are not settled: `python3 -m ocr compare`")
     elif checked < required or pending or stale:
         status = "pending"
         reasons.append(f"{checked} of {required} sampled passages checked"
