@@ -9,7 +9,7 @@ from ingest import bellarmine_scans as B
 from ocr.fixes import TEXTS_DIR
 
 ADW = B.ART_OF_DYING_WELL
-SMALL = dataclasses.replace(ADW, chapters=2)
+SMALL = dataclasses.replace(ADW, chapters=(2,))
 
 
 def _data(*paragraphs, continues=()):
@@ -70,7 +70,7 @@ def test_a_row_of_dots_stays_an_omission(ocr, clean):
 
 def test_a_chapter_out_of_order_is_refused():
     data = _data(["PREFACE OF BELLARMINE.", "Text."], ["CHAPTER II.", "TITLE", "Text."])
-    with pytest.raises(ValueError, match="after chapter 0"):
+    with pytest.raises(ValueError, match="chapter 0"):
         B.sections(SMALL, data)
 
 
