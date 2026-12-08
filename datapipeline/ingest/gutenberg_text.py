@@ -140,7 +140,8 @@ def paragraphs(text: str, verse: bool | int | str = False) -> list[tuple[str, bo
     indent in spaces (`VERSE_INDENT` for True); then a block indented `TITLE_INDENT` or
     more is a title. With `verse` the text of a heading (a book of short poems set flush or
     barely indented: 5.6b's Hopkins), every block after that heading of two lines or more
-    that is not in italics (a poem's title) is verse, however it is indented."""
+    that is not in italics or capitals throughout (a poem's title) is verse, however it is
+    indented."""
     out = []
     from_here = False
     indent = VERSE_INDENT if verse is True else (
@@ -152,7 +153,7 @@ def paragraphs(text: str, verse: bool | int | str = False) -> list[tuple[str, bo
             # A title's italics may run on into the next block ("_12" "The Windhover:"
             # over "to Christ our Lord_"): a block with an italic mark unpaired is no verse.
             if from_here and len(lines) > 1 and joined.count("_") % 2 == 0 \
-                    and not ALL_ITALIC.match(joined):
+                    and not ALL_ITALIC.match(joined) and not _caps_line(joined):
                 # A row of dots marking a gap in a fragment is no line of the poem.
                 # Spaced dots in a line (". . . when the cry within", "voluminous, . .")
                 # are an ellipsis, which the cleaner would otherwise join to the line
@@ -163,6 +164,14 @@ def paragraphs(text: str, verse: bool | int | str = False) -> list[tuple[str, bo
                 out.append((ITALIC.sub(r"\1", para), False))
                 continue
             from_here = from_here or ITALIC.sub(r"\1", joined) == verse
+            if not from_here and len(lines) > 1 and all(
+                    VERSE_INDENT <= _indent(line) < 2 * VERSE_INDENT for line in lines):
+                # Before that heading, a quotation set off by a narrow indent (Sister Songs'
+                # preface quoting Patmore) is verse too; a centred title or dedication is
+                # indented further.
+                out.append((ITALIC.sub(r"\1", "\n".join(line.strip() for line in lines)),
+                            False))
+                continue
         elif verse:
             lines = [LINE_NUMBER.sub("", line) for line in lines]
             if lines and all(_indent(line) >= indent for line in lines) and not (

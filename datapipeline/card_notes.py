@@ -241,12 +241,16 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
     "other accounts.": (
         overview("Its Conversations are attributed to Joseph de Beaufort; the close of the "
                  "Fourth draws on other accounts."),),
-    # Balmes prepared the French edition himself (his appendix was written for it), so
-    # an English made from it is no caution on the passages.
+    "Only the six poems first collected here, after his death; the rest of the selection is "
+    "in his Poems, Sister Songs and New Poems.": (
+        overview("Only the six poems first collected here, after his death; the rest of the "
+                 "selection is in his Poems, Sister Songs and New Poems.", "incomplete"),),
     "Written between 1875 and 1889 and first published in 1918, in Robert Bridges's "
     "edition.": (
         overview("Written between 1875 and 1889 and first published in 1918, in Robert "
                  "Bridges's edition."),),
+    # Balmes prepared the French edition himself (his appendix was written for it), so
+    # an English made from it is no caution on the passages.
     "Written in Spanish (1842–1844) and published in French at the same time; this English "
     "translation was made from the French.": (
         overview("Written in Spanish (1842–1844) and published in French at the same time; "
@@ -738,6 +742,10 @@ WRITTEN_IN_ENGLISH = frozenset({
     "ea6b2ed9-78b2-5f74-aba2-109d3239ba5e",   # The Catholic Church and History
     "b7080260-e46c-57c0-82eb-9d9bfd336f41",   # The Abiding Presence of the Holy Ghost in the Soul
     "762b9768-b760-5ce2-bf12-434f6782c9e2",   # Poems of Gerard Manley Hopkins
+    "8686b38d-190e-5540-b37b-e696dece8e74",   # Poems
+    "17a4836f-dea7-50ff-8a19-16d25163da21",   # Sister Songs: An Offering to Two Sisters
+    "32673326-2dc0-5cbe-a28c-8528d3075e70",   # New Poems
+    "9b979088-9281-5c1d-93d5-8802b1e44852",   # Selected Poems of Francis Thompson
 })
 
 

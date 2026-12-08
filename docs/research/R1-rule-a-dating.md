@@ -733,6 +733,12 @@ Sources: Quasten vol. IV (ed. Di Berardino), read in the Spanish edition, *Patro
 
 **Dates.** Quasten: Life of Paulus 375-379, Hilarion 386-390, Malchus 390 (pp. 278-279); Against the Luciferians 382 or a little before, Against John of Jerusalem 397 (pp. 280-281); Against Vigilantius 406, Against the Pelagians 415 (pp. 282-283). Fremantle where Quasten gives none: Against Helvidius c. 383 (p. 334), Against Jovinianus 393 (p. 346). No Church act against Jerome or the writers kept.
 
+## Addendum (5.6b, 6 Dec 2026): Francis Thompson's Poems (1893), Sister Songs (1895), New Poems (1897) and Selected Poems (1908)
+
+**Rule H.** The poems are Thompson's own. Of Selected Poems, edited by Wilfrid Meynell after his death, only the six poems first collected there are built; The Kingdom of God was found among his papers when he died, as Meynell's note says.
+
+**Rule A.** Thompson (1859–1907) was a Catholic all his life, and no Church act concerns his poems. Nothing applies.
+
 ## Files
 
 - `datapipeline/registry/rule_a_R1.json`: 216 entries, as described above, and 16 more for Cyprian's correspondents since 3.1 (232).

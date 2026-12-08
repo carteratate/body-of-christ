@@ -99302,6 +99302,25 @@
   "added_on": "2026-12-04"
  },
  {
+  "id": "rm-10661",
+  "scope": "class",
+  "collection": "medieval",
+  "document_id": "32673326-2dc0-5cbe-a28c-8528d3075e70",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Thompson's two notes to New Poems (printed under FOOTNOTES, called by their page, \"{27}\", \"{190}\"): a gloss (\"The earth.\") in Orient Ode and one on the Ark of the Egyptian temple in House of Bondage; neither a Scripture reference. Their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 2
+  },
+  "judgment": null,
+  "added_by": "5.6b",
+  "added_on": "2026-12-06"
+ },
+ {
   "id": "rm-10608",
   "scope": "class",
   "collection": "medieval",
@@ -99779,6 +99798,25 @@
   "added_on": "2026-12-04"
  },
  {
+  "id": "rm-10660",
+  "scope": "class",
+  "collection": "medieval",
+  "document_id": "8686b38d-190e-5540-b37b-e696dece8e74",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Thompson's one note to Poems, on A Judgment in Heaven (Project Gutenberg prints it under FOOTNOTES, called \"{55}\" by its page): that an asterisk marks the caesura, as the poem's lines keep it; not a Scripture reference. Its count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 1
+  },
+  "judgment": null,
+  "added_by": "5.6b",
+  "added_on": "2026-12-06"
+ },
+ {
   "id": "rm-10606",
   "scope": "class",
   "collection": "medieval",
@@ -99952,6 +99990,25 @@
   "judgment": null,
   "added_by": "1.9",
   "added_on": "2026-11-13"
+ },
+ {
+  "id": "rm-10662",
+  "scope": "class",
+  "collection": "medieval",
+  "document_id": "9b979088-9281-5c1d-93d5-8802b1e44852",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The three notes in the six poems built from Selected Poems (\"[D]\" to \"[F]\"): on the procession of the Victorian Ode, the \"camels of the night\" of Arab Love Song, and Wilfrid Meynell's on The Kingdom of God, found among Thompson's papers at his death; none a Scripture reference. Their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 3
+  },
+  "judgment": null,
+  "added_by": "5.6b",
+  "added_on": "2026-12-06"
  },
  {
   "id": "rm-10613",

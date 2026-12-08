@@ -634,6 +634,9 @@ When Carter answers an entry, the implementer adds a line under it, `Answered <Y
 - **5.6b** [Phase 5, before the Hopkins PR's publish]. Found by that PR's review (6 Dec 2026). Bridges's edition has 74 poems; the Project Gutenberg transcription stops at No. 72, so No. 73, the hymn "Thee, God, I come from" (probably 1885), and No. 74, "To him who ever thought with love of me", are missing. Both are in the 1918 printing, which the Internet Archive has as a scan. Add them, from the scan (a download outside `_incoming`, and an OCR of two short pages), in a follow-up PR? Recommended answer: yes; both are short and Catholic in subject, and coverage is the aim.
   Answered 2026-12-06: yes, add them from the 1918 scan in a follow-up PR; the download is approved (Decision log "Hopkins's Nos. 73 and 74 (5.6b)").
 
+- **5.6b** [Phase 5, before the Thompson PR's publish]. Found by that PR (6 Dec 2026). Rule E's check flags one run: the Latin of the second epigraph over Thompson's *From the Night of Forebeing* (*New Poems*), St John's "Et lux in tenebris erat, et tenebrae eam non comprehenderunt" (John 1:5, Vulgate), set under Sir Thomas Browne's English. Approve it as printed, so it is listed in `checks/language_approved.json`? Recommended answer: approve, as you did Hopkins's Latin title; it is an epigraph the poem answers. Until you answer, the release report fails on it.
+  Answered 2026-12-06: approve it as printed (`checks/language_approved.json`; Decision log "Thompson's Latin epigraph (5.6b)").
+
 ---
 
 ## C. Things only Carter can supply

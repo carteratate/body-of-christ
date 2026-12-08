@@ -804,11 +804,6 @@
    "covered_chars": 2206911,
    "pct": 96.47
   },
-  "church-fathers/npnf106.xml": {
-   "body_chars": 2573886,
-   "covered_chars": 2528670,
-   "pct": 98.24
-  },
   "church-fathers/npnf114.xml": {
    "body_chars": 2300045,
    "covered_chars": 2291021,
@@ -3413,6 +3408,31 @@
    "body_chars": 1532554,
    "covered_chars": 1525435,
    "pct": 99.54
+  },
+  "medieval/../theologians/pg1469.txt": {
+   "body_chars": 58684,
+   "covered_chars": 58684,
+   "pct": 100.0
+  },
+  "medieval/../theologians/pg1471.txt": {
+   "body_chars": 132619,
+   "covered_chars": 132619,
+   "pct": 100.0
+  },
+  "medieval/../theologians/pg1731.txt": {
+   "body_chars": 46746,
+   "covered_chars": 46746,
+   "pct": 100.0
+  },
+  "medieval/../theologians/pg41215.txt": {
+   "body_chars": 6708,
+   "covered_chars": 6708,
+   "pct": 100.0
+  },
+  "church-fathers/npnf106.xml": {
+   "body_chars": 2573886,
+   "covered_chars": 2528670,
+   "pct": 98.24
   }
  },
  "documents": {
