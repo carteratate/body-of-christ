@@ -19,7 +19,7 @@ def _book():
         ["THE SINNER’S GUIDE.", "CHAPTER I.",
          "THE FIRST MOTIVE WHICH OBLIGES US TO PRACTISE VIRTUE: HIS BEING.",
          "Two things, Christian reader,* particularly excite the will. “ Who is like to God ? ” "
-         "and the death-"],
+         "‘ It is false ’; and the death-"],
         ["bed of the just, and a con-"],
         ["tinuance.", "CHAPTER II.", "REMEDIES AGAINST PRIDE.", "SECTION I.",
          "General Remedies.", "We have already called — pride the root.", "SECTION II.",
@@ -39,8 +39,8 @@ def test_the_chapters_and_their_sections():
     # The call mark comes off, curly quotation marks close up, a word the book hyphenates
     # keeps its hyphen across passages and a line-end break is joined.
     assert first.paragraphs[-1] == ("Two things, Christian reader, particularly excite the will. "
-                                    "“Who is like to God ?” and the death-bed of the just, and "
-                                    "a continuance.")
+                                    "“Who is like to God ?” ‘It is false’; and the death-bed of "
+                                    "the just, and a continuance.")
     # A section's two printed lines make one level-3 heading inside its chapter.
     assert [h for h, v in second.heads.items() if v == 3] == [
         "Section I: General Remedies",

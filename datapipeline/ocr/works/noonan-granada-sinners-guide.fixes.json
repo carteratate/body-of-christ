@@ -20425,5 +20425,23 @@
   "find": "manners' sake",
   "replace": "manners’ sake",
   "why": "p. 399: same sentence; the print has a curly apostrophe (manners’ sake); the OCR gave a straight one. Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "God's judgment",
+  "replace": "God’s judgment",
+  "why": "the print's apostrophe is curly, as throughout the book; the OCR gave a straight one (review finding)."
+ },
+ {
+  "passage": "0288",
+  "find": "Another's Goods",
+  "replace": "Another’s Goods",
+  "why": "p. 341: the print's apostrophe is curly, as throughout the book; the OCR gave a straight one (review finding)."
+ },
+ {
+  "passage": "0335",
+  "find": "world's displeasure",
+  "replace": "world’s displeasure",
+  "why": "the print's apostrophe is curly, as throughout the book; the OCR gave a straight one (review finding)."
  }
 ]

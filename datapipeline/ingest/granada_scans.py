@@ -76,7 +76,10 @@ def _close_up(text: str) -> str:
     words it encloses."""
     text = re.sub(r"[ ]*—[ ]*", "—", text)
     text = re.sub(r"([“‘])[ ]+", r"\1", text)
-    return re.sub(r"[ ]+([”])", r"\1", text)
+    text = re.sub(r"[ ]+”", "”", text)
+    # A closing single mark before punctuation or a space; an apostrophe opening a word
+    # ("’tis") keeps its space.
+    return re.sub(r"[ ]+’(?=[\s;,.:!?”]|$)", "’", text)
 
 
 def _text(para_text: str) -> str:
@@ -191,7 +194,8 @@ def sections(data: dict, trace: list[tuple[_Para, str, str]] | None = None,
             section_no += 1
             text = _section_heading(section_no, paras[k + 1].text)
             out[-1].add(para, text, 3)
-            trace += [(para, text, "heading"), (paras[k + 1], text, "heading")]
+            # The title's own line is part of the one heading the reader shows.
+            trace += [(para, text, "heading"), (paras[k + 1], paras[k + 1].text, "dropped")]
             k += 1
         else:
             if not out:
