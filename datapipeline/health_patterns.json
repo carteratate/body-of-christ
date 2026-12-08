@@ -309,7 +309,9 @@
    "32673326-2dc0-5cbe-a28c-8528d3075e70",
    "9b979088-9281-5c1d-93d5-8802b1e44852",
    "928c3580-57d8-5fed-8379-32a6b8163fd8",
-   "210db2cb-b9b9-5550-be1b-4ca40934e0a8"
+   "210db2cb-b9b9-5550-be1b-4ca40934e0a8",
+   "6483c5af-fcb8-57d4-93e2-af7341f93b7d",
+   "5e479e03-e8e7-50fd-8a1a-b9ac1ed59ca0"
   ],
   "authors": {
    "councils": [
@@ -1037,6 +1039,54 @@
     {
      "text": "Pinnacled dim in the intense inane",
      "reason": "a line of Shelley quoted"
+    }
+   ],
+   "5e479e03-e8e7-50fd-8a1a-b9ac1ed59ca0": [
+    {
+     "text": "Set us the series a, b, c, d, e, …",
+     "reason": "a sentence of Book VIII, Chapter IX, ending in the series it sets"
+    },
+    {
+     "text": "But, sir, if there be no such triangle----",
+     "reason": "a line of the dialogue Book V, Chapter VII imagines, broken off"
+    },
+    {
+     "text": "But you were saying drop----",
+     "reason": "a line of the same dialogue, broken off"
+    },
+    {
+     "text": "There is no question of what is in your head, but of triangles themselves--",
+     "reason": "a line of the same dialogue"
+    },
+    {
+     "text": "96. If the idea of time is not merely experimental, how explain the priority and necessity of time?",
+     "reason": "a numbered paragraph of Book VII, Chapter XII, a question"
+    },
+    {
+     "text": "… e, d, c, b, | a, b, c, d, e, …",
+     "reason": "the series Book VIII, Chapter V prints in both directions"
+    },
+    {
+     "text": "II. Why should any one of them be supposed?",
+     "reason": "the second question of a numbered list in Book X, Chapter II"
+    },
+    {
+     "text": "80. Let us imagine any series of realities. A, B, C, D, E, … M, N, P, Q, R …",
+     "reason": "a numbered paragraph of Book X, Chapter VII, ending in a series"
+    }
+   ],
+   "6483c5af-fcb8-57d4-93e2-af7341f93b7d": [
+    {
+     "text": "54. Would it emanate from the senses?",
+     "reason": "a numbered paragraph of Book I, Chapter V, a question"
+    },
+    {
+     "text": "238. From the combination of consciousness with intellectual instinct arise all the other criteria.(23)",
+     "reason": "a numbered paragraph of Book I, Chapter XXIII, with its caller to his note"
+    },
+    {
+     "text": "37. If extension is something as we have proved; what is it?",
+     "reason": "a numbered paragraph of Book III, Chapter VI, a question"
     }
    ]
   }

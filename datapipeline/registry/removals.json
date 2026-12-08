@@ -99555,6 +99555,25 @@
   "added_on": "2026-12-04"
  },
  {
+  "id": "rm-10665",
+  "scope": "class",
+  "collection": "medieval",
+  "document_id": "5e479e03-e8e7-50fd-8a1a-b9ac1ed59ca0",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The 99 footnotes of Volume II of Balmes's Fundamental Philosophy (Project Gutenberg prints each after its paragraph, \"[1]\" to \"[99]\"): his references, most of them to his own Books and chapters, the rest to Condillac, Kant, the Summa, Leibniz, Homer, Fichte, Gioberti and Buffier; the Latin of St Thomas he cites (49); and his asides (5, 9, 40, 53). None opens with a Scripture reference. All 99 are counted, as editor_note_count. His notes to the Books, printed after the last chapter, are text and stay.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 99
+  },
+  "judgment": null,
+  "added_by": "5.6b",
+  "added_on": "2026-12-07"
+ },
+ {
   "id": "rm-10617",
   "scope": "class",
   "collection": "medieval",
@@ -99704,6 +99723,25 @@
   "judgment": null,
   "added_by": "5.6b",
   "added_on": "2026-12-03"
+ },
+ {
+  "id": "rm-10664",
+  "scope": "class",
+  "collection": "medieval",
+  "document_id": "6483c5af-fcb8-57d4-93e2-af7341f93b7d",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The 64 footnotes of Volume I of Balmes's Fundamental Philosophy (Project Gutenberg prints each after its paragraph, \"[1]\" to \"[64]\"): his references to Fichte, Hume, Rosmini, Descartes, Locke, Condillac, Kant, Vico, Lamennais, Leibniz and the Summa, and to his own Books and chapters; the Latin of St Thomas he cites (29 to 31); his asides (46, 56, 64); and one of the translator's, signed \"Tr.\" (45). None opens with a Scripture reference. 60 are counted, as editor_note_count; the other four, his comments on Clarke's words and on Goclenius (60 to 63), leave with the French letters they are printed in (rule E). His notes to the Books, printed after the last chapter, are text and stay.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 60
+  },
+  "judgment": null,
+  "added_by": "5.6b",
+  "added_on": "2026-12-07"
  },
  {
   "id": "rm-10658",
