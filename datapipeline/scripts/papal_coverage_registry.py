@@ -154,6 +154,8 @@ PHASE_2B_PAPAL_DOCUMENTS = (
     "spes-non-confundit", "drawing-new-maps-of-hope",
     "a-fidelity-that-generates-the-future",
     "apostolic-letter-on-the-importance-of-archaeology",
+    # Its own PR (item papal-coverage-2c): vatican.va gives its English only as a PDF.
+    "vultum-dei-quaerere",
 )
 # Phase 4's first PR: printed in Benziger's 1903 Great Encyclical Letters, which vatican.va
 # has in no English (the plan's section 5, "Phase 4").

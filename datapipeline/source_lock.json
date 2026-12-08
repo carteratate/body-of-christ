@@ -8115,11 +8115,11 @@
  {
   "collection": "papal-documents",
   "path": "papal-documents/manifest.json",
-  "sha256": "feb7fd30fb96b6663a946714b4f0150e0347ed68e9927e21e7068054a151a952",
-  "bytes": 29235,
+  "sha256": "804868c4d3d126ffa039d2b5c995f7c583e64f697e2871afe3108885adb596fc",
+  "bytes": 29704,
   "url": null,
-  "acquired": "2026-12-03",
-  "hashed_on": "2026-12-05",
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-06",
   "role": "adapter-auxiliary"
  },
  {
@@ -8452,6 +8452,16 @@
   "url": "https://www.vatican.va/content/john-paul-ii/en/apost_letters/1988/documents/hf_jp-ii_apl_19881204_vicesimus-quintus-annus.html",
   "acquired": "2026-12-03",
   "hashed_on": "2026-12-03",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-documents",
+  "path": "papal-documents/vultum-dei-quaerere.pdf",
+  "sha256": "96dbb22af85c2c87c4a76c4671d86c89f4cce9ee664debaf5d24074d3215b6af",
+  "bytes": 1661313,
+  "url": "https://www.vatican.va/content/dam/francesco/pdf/apost_constitutions/documents/papa-francesco_costituzione-ap_20160629_vultum-dei-quaerere_en.pdf",
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-06",
   "role": "adapter-input"
  },
  {
