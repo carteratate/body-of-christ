@@ -2900,16 +2900,17 @@ _NOTE_AFTER = "\u201c\u2018("
 # in the Expositions on the Psalms"): each note's paragraph, without the editor's lead-in
 # and "—C.]", becomes the Preface's own div at the head of Psalm CXIX, or the first
 # paragraph of its psalm. Other notes go, as footnotes do. (note paragraph, the editor's
-# words before Augustine's, his after them, the Preface's div or None.)
+# words before Augustine's, his after them, the Preface's div or None, and the stop the
+# sentence takes back where Coxe printed it inside his reference: "veil” [2 Cor. iii. 6.]".)
 _PSALM_NOTE_QUOTES = (
     ("ii.CXIX.i-p2", " Lat. CXVIII. [The author says: \u201cPreface.\u2014", "\u201d\u2014C.]",
-     "ii.CXIX"),
+     "ii.CXIX", ""),
     ("ii.XLVI-p2", " Lat. XLV. [In his exordium the Saint recurs to his favourite idea as follows: "
-     "\u201c", "\u201d [2 Cor. iii. 6.]\u2014C.]", None),
+     "\u201c", "\u201d [2 Cor. iii. 6.]\u2014C.]", None, "."),
     ("ii.LXXXI-p2", " Lat. LXXX. A Sermon to the people of Carthage. [He makes this preface: \u201c",
-     "\u201d\u2014C.]", None),
+     "\u201d\u2014C.]", None, ""),
     ("ii.CXXXIX-p2", " Lat. CXXXVIII. Sermon to the people. [The author says: \u201c",
-     "\u201d\u2014C.]", None))
+     "\u201d\u2014C.]", None, ""))
 
 
 _PSALM_NOTE_REFERENCE = re.compile(r"\s*\[[^\[\]]*\d[^\[\]]*\]")
@@ -2920,7 +2921,7 @@ _PSALM_STRAY_CALLER = re.compile(r"\[\d+\]")
 def _npnf108_repairs(root) -> None:
     parents = {c: p for p in root.iter() for c in p}
     ids = {e.get("id"): e for e in root.iter() if e.get("id")}
-    for pid, opening, closing, preface_div in _PSALM_NOTE_QUOTES:
+    for pid, opening, closing, preface_div, stop in _PSALM_NOTE_QUOTES:
         p = ids.get(pid)
         if p is None or parents[p].tag != "note":
             continue                            # already lifted
@@ -2931,7 +2932,7 @@ def _npnf108_repairs(root) -> None:
         # Coxe's bracketed Scripture references inside the quotation ("[Matt. xxvii. 33]")
         # are his, as the one after it is.
         lifted.text = _PSALM_NOTE_REFERENCE.sub(
-            "", text[len(opening):len(text.rstrip()) - len(closing)])
+            "", text[len(opening):len(text.rstrip()) - len(closing)]) + stop
         note = parents[p]
         holder = parents[note]
         kids = list(holder)

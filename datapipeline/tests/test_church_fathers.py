@@ -1383,6 +1383,8 @@ def test_npnf108_builds_the_expositions_on_the_psalms():
     assert first["Psalm LXXXI"].startswith("We have undertaken to speak to you")
     assert first["Psalm XLVI"].startswith("Korah is interpreted")
     assert "[" not in first["Psalm XLVI"]
+    # The sentence's stop, which Coxe printed inside his reference, is back.
+    assert first["Psalm XLVI"].split("\n\n")[0].endswith("not the letter to be a veil.")
     assert first["Prayer of St. Augustin"].startswith("Turn we to the Lord God")
     # Augustine's Preface to Psalm CXIX, which the editors print in a note, is his passage.
     preface = next(p for p in psalms.passages if p.chapter_label == "Psalm CXIX, Preface")
