@@ -1894,3 +1894,11 @@ def test_npnf209_scripture_notes_in_the_editions_forms_are_footnotes():
     assert any(r.startswith("St. John ") for r in refs)
     assert not any(r.lower().startswith("ib") for r in refs)     # "Ib." written out
     assert "St. Matt. xv. 24; cf. x. 6." in refs                 # read to its end
+
+
+def test_npnf205_scripture_notes_in_the_editions_forms_are_footnotes():
+    refs = [f["text"] for d in build_documents(os.path.join(_SRC, "npnf205.xml"))
+            for p in d.passages for f in ((p.metadata or {}).get("footnotes") or [])]
+    assert any(r.startswith("S. John ") for r in refs)            # Moore and Wilson's "S."
+    assert any(r.startswith("Cf. S. Matt. ") for r in refs)
+    assert "1 Cor. iii. 19; cf. Job v. 13." in refs                # read to its end
