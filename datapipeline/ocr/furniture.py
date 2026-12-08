@@ -79,8 +79,10 @@ _LINE_END_BREAK = re.compile(r"([^\W\d_]+)[-¬]$")
 _LINE_START_WORD = re.compile(r"^([^\W\d_]+)")
 # A line ending in a word with no hyphen, and a line opening in lower case: where the OCR
 # lost the printed hyphen (`lost_hyphens`), these are the two halves of one word.
-_LINE_END_WORD = re.compile(r"(?:^|(?<=[\s(\[“‘\"'—]))([^\W\d_]+)$")
-_LINE_START_LOWER = re.compile(r"^([^\W\d_A-Z]+)(?=[^\w]|$)")
+# The head is a whole word of two letters or more, after a space, bracket, opening mark or
+# dash: not the "s" of "God's", which an apostrophe opens.
+_LINE_END_WORD = re.compile(r"(?:^|(?<=[\s(\[“‘\"—]))([^\W\d_]{2,})$")
+_LINE_START_WORD_ONLY = re.compile(r"^([^\W\d_]+)(?=[^\w]|$)")
 _HAS_ALNUM = re.compile(r"[^\W_]")
 # A line ending a sentence or a clause, with any closing quotation mark or bracket after it.
 _CLAUSE_END = re.compile(r"[.,;:?!][\"'”’)\]]*$")
@@ -509,21 +511,32 @@ def _one_line_each(patterns: tuple[str, ...], pages: list[list[Line]], what: str
     return out
 
 
-def _lost_hyphen(head: str, tail: str, seen: Counter, pairs: Counter) -> str | None:
-    """Why a line-end word and the next line's first word, printed with a hyphen the OCR
-    lost, are one word; None when they are two. The joined form must be a word (the list,
-    or unbroken in the work). It is one word when either part alone is none ("de|spised");
-    when both are words, only when the work prints the joined form unbroken and never the
-    two side by side ("good|ness"; not "to|me", nor "be|loved", which the work prints both
-    ways: those stay two words, logged for the proofreader as doubtful)."""
-    joined = fold(head + tail)
-    if not (is_known(joined) or seen.get(joined)):
+def _lost_hyphen(text: str, piece: str, seen: Counter,
+                 pairs: Counter) -> tuple[re.Match, re.Match, bool, str] | None:
+    """A line ending in a word (`text`) and the next opening in a lower-case one (`piece`),
+    which the print may have set with a hyphen the OCR lost: (the two matches, whether
+    they are one word, why), or None when there is nothing to weigh. They are one word when
+    the joined form is a word (the list, or unbroken in the work) and either part alone is
+    none ("de|spised"). When both are words, the joined form must be in the word list, not
+    only in the work (an OCR run-together, "dooragainst", is no evidence), and the work must
+    print it and never the two side by side within a line ("good|ness"; not "to|me"). A
+    break printed both ways ("be|loved") stays two words, logged as doubtful for the
+    proofreader."""
+    end = _LINE_END_WORD.search(text)
+    low = _LINE_START_WORD_ONLY.match(piece)
+    if not end or not low or not low.group(1)[0].islower():
         return None
+    head, tail = end.group(1), low.group(1)
+    joined = fold(head + tail)
     if not is_known(head) or not is_known(tail):
-        return "lost hyphen: a part is no word"
-    if seen.get(joined) and not pairs.get((fold(head), fold(tail))):
-        return "lost hyphen: never two words"
-    return None
+        if is_known(joined) or seen.get(joined):
+            return end, low, True, "lost hyphen: a part is no word"
+        return None
+    if not (is_known(joined) and seen.get(joined)):
+        return None
+    if not pairs.get((fold(head), fold(tail))):
+        return end, low, True, "lost hyphen: never two words"
+    return end, low, False, "doubtful: both ways in the work"
 
 
 def _paragraph(lines: list[tuple[Page, Line]], seen: Counter, log: list[HyphenBreak],
@@ -551,22 +564,16 @@ def _paragraph(lines: list[tuple[Page, Line]], seen: Counter, log: list[HyphenBr
             result = (joined if ok else f"{head}-{tail}")
             log.append(HyphenBreak(page.leaf, f"{head}-|{tail}", result, ok, reason))
             text = stem + result + piece[start.end(1):]
-        elif (pairs is not None and (end := _LINE_END_WORD.search(text))
-              and (low := _LINE_START_LOWER.match(piece))
-              and (reason := _lost_hyphen(end.group(1), low.group(1), seen, pairs))):
+        elif pairs is not None and (weighed := _lost_hyphen(text, piece, seen, pairs)):
+            end, low, one, reason = weighed
             head, tail = end.group(1), low.group(1)
-            log.append(HyphenBreak(page.leaf, f"{head}|{tail}", head + tail, True, reason))
-            text = text[:end.start(1)] + head + tail + piece[low.end(1):]
-        elif (pairs is not None and (end := _LINE_END_WORD.search(text))
-              and (low := _LINE_START_LOWER.match(piece))
-              and seen.get(fold(end.group(1) + low.group(1)))
-              and pairs.get((fold(end.group(1)), fold(low.group(1))))):
-            # Printed both ways in the work ("beloved", "be loved"): kept as two words and
-            # logged, for the proofreader to settle on the page image.
-            log.append(HyphenBreak(page.leaf, f"{end.group(1)}|{low.group(1)}",
-                                   f"{end.group(1)} {low.group(1)}", False,
-                                   "doubtful: both ways in the work"))
-            text = f"{text} {piece}"
+            if one:
+                log.append(HyphenBreak(page.leaf, f"{head}|{tail}", head + tail, True, reason))
+                text = text[:end.start(1)] + head + tail + piece[low.end(1):]
+            else:
+                log.append(HyphenBreak(page.leaf, f"{head}|{tail}", f"{head} {tail}", False,
+                                       reason))
+                text = f"{text} {piece}"
         else:
             text = f"{text} {piece}"
     leaves = sorted({page.leaf for page, _ in lines})

@@ -1385,3 +1385,31 @@ def test_a_lost_hyphen_printed_both_ways_stays_two_words_and_is_logged():
     assert "Saint Peter" in text
     assert [(h.broken, h.reason) for h in result.hyphens] == [
         ("be|loved", "doubtful: both ways in the work")]
+
+
+def test_an_ocr_run_together_is_no_evidence_for_joining_two_words():
+    # Review of #637: "at the dooragainst" (the OCR dropped a space) made "door|against"
+    # one word. Two real words join only on a word-list word.
+    lines = ["he stood at the dooragainst all comers, shutting the door",
+             "against thorn and thistle alike."]
+    result = clean_pages([_body(lines)], lost_hyphens=True)
+    assert "shutting the door against thorn" in result.paragraphs[0].text
+    assert result.hyphens == []
+
+
+def test_a_lost_hyphen_is_not_read_across_punctuation_apostrophes_or_capitals():
+    lines = ["for the love of God's", "ake of it we pray, and so on to the end,",
+             "then a dash—", "ing word, and the year 18", "ing on; and Saint", "Ément too,",
+             "and then, despis", "ing it all, as good", "Ness was here."]
+    text = clean_pages([_body(lines)], lost_hyphens=True).paragraphs[0].text
+    for kept in ("God's ake", "dash— ing", "18 ing", "Saint Ément", "good Ness"):
+        assert kept in text, kept
+    assert "then, despising it all" in text   # "despis" is no word: a lost hyphen
+
+
+def test_without_lost_hyphens_no_break_is_joined_without_its_hyphen():
+    lines = ["Hitherto I have de", "spised Thee, and good", "ness itself, and him",
+             "self too."]
+    result = clean_pages([_body(lines)])
+    assert result.paragraphs[0].text == "Hitherto I have de spised Thee, and good ness itself, and him self too."
+    assert result.hyphens == []
