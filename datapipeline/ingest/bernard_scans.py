@@ -80,11 +80,11 @@ _BOOK = re.compile(r"^BOOK ([IVX]+)\.?$")
 _CHAPTER = re.compile(r"^CHAPTER ([IVXL]+)\.?$")
 # A note call: figures set close after a word or its punctuation ("Saints,1", "knowledge '.3",
 # "immeasurable4"), or set off by spaces as the OCR often leaves them ("cut you down? 2 'The
-# children", "the abyss 3 of His judgements", "Jesus Christ.' 6"). The text writes its
-# numbers in words, and a section's number opens its paragraph ("1. Well"), so a figure of
-# one or two digits standing alone after the paragraph's first word is a call.
+# children", "the abyss 3 of His judgements", "a den of robbers 1; do", "Jesus Christ.' 6").
+# The text writes its numbers in words, and a section's number opens its paragraph ("1.
+# Well"), so a figure of one or two digits standing alone after a word is a call.
 _CALL = re.compile(r"(?<=[A-Za-z.,;:!?'’\")\]])\d{1,2}(?=[\s.,;:!?'’\")\]]|$)")
-_LONE_CALL = re.compile(r"(?<=\S) \d{1,2}(?=\s|$)")
+_LONE_CALL = re.compile(r"(?<=\S) \d{1,2}(?=[\s.,;:!?]|$)")
 
 
 def strip_calls(text: str) -> str:

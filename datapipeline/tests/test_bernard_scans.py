@@ -84,6 +84,7 @@ def test_single_marks_close_up(ocr, clean):
 @pytest.mark.parametrize("ocr, clean", [
     ("cut you down? 2 ' The children", "cut you down? ' The children"),
     ("the abyss 3 of His judgements", "the abyss of His judgements"),
+    ("a den of robbers 1; do you", "a den of robbers; do you"),
     ("through Jesus Christ.' 6", "through Jesus Christ.'"),
     ("the comprehension of the Saints,1 and", "the comprehension of the Saints, and"),
     # A section's number opens its paragraph and stays.
@@ -119,5 +120,5 @@ def test_on_consideration_builds_from_its_checked_text():
         assert not any(mark in p.content for mark in ("^", "|", "*", "†", "‡", " ' ")), p.anchor
     assert any("departures [from the senses]" in p.content for p in doc.passages)
     text = "\n\n".join(p.content for p in doc.passages)
-    assert not re.search(r"(?<=\s)\d{1,2}(?=\s|$)", text)     # no call left standing
+    assert not B._LONE_CALL.search(text)                     # no call left standing
     assert "'The children have come to the birth,' saith the prophet" in text
