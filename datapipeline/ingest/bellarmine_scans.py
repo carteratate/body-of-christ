@@ -17,9 +17,9 @@ chapter.
 *The Eternal Happiness of the Saints* is Bellarmine's Preface ("PREFACE.", Dalton's English;
 the Latin *Prefatio* printed before it is left out with the contents), then five Books of
 chapters: the work's title over Book I ("THE KINGDOM OF GOD, OR THE ETERNAL HAPPINESS OF THE
-SAINTS.") is left out, each "BOOK I." is a level-1 heading of its first chapter, and each
-chapter's "CHAPTER I." and title are level 2, labelled "Book II, Chapter I: On the Beauty of
-the City of God".
+SAINTS.") and the half-title over each later Book are left out, each "BOOK I." is a level-1
+heading of its first chapter, and each chapter's "CHAPTER I." and title are level 2,
+labelled "Book II, Chapter I: On the Beauty of the City of God".
 
 The helpers that take off note calls, join a passage to the paragraph it continues, and close
 up quotation marks began as Bonaventure's (`bonaventure_scans`), copied here while neither
@@ -80,9 +80,10 @@ WORKS = (ART_OF_DYING_WELL, ETERNAL_HAPPINESS)
 
 _PREFACE = re.compile(r"^PREFACE(?: OF BELLARMINE)?\.?$")
 _BOOK = re.compile(r"^BOOK ([IVX]+)\.?$")
-# The work's title printed over its first chapter ("THE KINGDOM OF GOD, OR THE ETERNAL
-# HAPPINESS OF THE SAINTS."), left out.
-_WORK_TITLE = re.compile(r"^THE KINGDOM OF GOD\b")
+# The work's title printed over Book I ("THE KINGDOM OF GOD, OR THE ETERNAL HAPPINESS OF THE
+# SAINTS.") and as a half-title over each later Book ("THE ETERNAL HAPPINESS OF THE SAINTS,"),
+# left out.
+_WORK_TITLE = re.compile(r"^THE (?:KINGDOM OF GOD\b|ETERNAL HAPPINESS OF THE SAINTS[.,]?$)")
 _CHAPTER = re.compile(r"^CHAPTER ([IVXL]+)\.?$")
 
 # A note call: figures set close after a word or its punctuation ("world,1"). Dalton calls
@@ -241,7 +242,9 @@ def sections(work: Work, data: dict,
             out.append(section)
             section.add(para, "Preface", 1)
             trace.append((para, "Preface", "heading"))
-        elif _WORK_TITLE.match(plain) and len(work.chapters) > 1 and book == 0:
+        elif (_WORK_TITLE.match(plain) and len(work.chapters) > 1
+              and (book == 0 or (k + 1 < len(paras)
+                                 and _BOOK.match(strip_calls(paras[k + 1].text))))):
             trace.append((para, para.text, "dropped"))
         elif (m := _BOOK.match(plain)) and len(work.chapters) > 1:
             if roman(m.group(1)) != book + 1:
