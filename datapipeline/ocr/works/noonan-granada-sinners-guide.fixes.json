@@ -1,0 +1,3297 @@
+[
+ {
+  "passage": "0035",
+  "continues": true,
+  "why": "p. 52: starts mid-word ('Sa-viour'), continuing 0034's last paragraph; no indent in print."
+ },
+ {
+  "passage": "0035",
+  "find": "grati-\n\ntude",
+  "replace": "gratitude",
+  "why": "pp. 52–54: 'gratitude' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "find": "Myself.”* With",
+  "replace": "Myself.” With",
+  "why": "p. 52: footnote call mark left out."
+ },
+ {
+  "passage": "0035",
+  "find": "love.” * Ah",
+  "replace": "love.” Ah",
+  "why": "p. 53: footnote call mark left out."
+ },
+ {
+  "passage": "0035",
+  "find": "God?” f Mark",
+  "replace": "God?” Mark",
+  "why": "p. 53: footnote call mark left out (dagger read as 'f')."
+ },
+ {
+  "passage": "0035",
+  "find": "that 1 offend",
+  "replace": "that I offend",
+  "why": "p. 53: 'I' misread as '1'."
+ },
+ {
+  "passage": "0035",
+  "find": "let ns learn",
+  "replace": "let us learn",
+  "why": "p. 53: 'us' misread as 'ns'."
+ },
+ {
+  "passage": "0035",
+  "find": "God lms bestowed",
+  "replace": "God has bestowed",
+  "why": "p. 53: 'has' misread as 'lms'."
+ },
+ {
+  "passage": "0035",
+  "find": "fishes\n\nThe Sinner’s Guide.",
+  "replace": "fishes",
+  "why": "p. 54: running head leaked into text; removed."
+ },
+ {
+  "passage": "0036",
+  "continues": true,
+  "why": "p. 54: '—in short' runs on from 0035's last paragraph (no indent in print)."
+ },
+ {
+  "passage": "0036",
+  "find": "Re-\n\nward",
+  "replace": "Reward",
+  "why": "pp. 54–55: 'Reward' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "Bene-\n\nfactor",
+  "replace": "Benefactor",
+  "why": "pp. 54–55: 'Benefactor' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "in-\n\ndifference",
+  "replace": "indifference",
+  "why": "pp. 54–55: 'indifference' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "yours,” * for",
+  "replace": "yours,” for",
+  "why": "p. 54: footnote call mark left out."
+ },
+ {
+  "passage": "0037",
+  "continues": true,
+  "why": "p. 55: starts mid-word ('appre-hended'), continuing 0036's last paragraph."
+ },
+ {
+  "passage": "0037",
+  "find": "im-\n\nmolated",
+  "replace": "immolated",
+  "why": "pp. 55–56: 'immolated' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0037",
+  "find": "ap-\n\nplied",
+  "replace": "applied",
+  "why": "pp. 55–56: 'applied' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0037",
+  "find": "Redemp-\n\ntion",
+  "replace": "Redemption",
+  "why": "pp. 55–56: 'Redemption' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0037",
+  "find": "Vrhat more",
+  "replace": "What more",
+  "why": "p. 55: 'What' misread as 'Vrhat'."
+ },
+ {
+  "passage": "0037",
+  "find": "CHAPTER Y.",
+  "replace": "CHAPTER V.",
+  "why": "p. 56: chapter numeral 'V' misread as 'Y'."
+ },
+ {
+  "passage": "0037",
+  "find": "OBLIGES US TO\n\nPRACTISE VIRTUE: THE BENEFIT OF OUR\n\nJUSTIFICATION.",
+  "replace": "OBLIGES US TO PRACTISE VIRTUE: THE BENEFIT OF OUR JUSTIFICATION.",
+  "why": "p. 56: chapter title split over three paragraphs; joined into one."
+ },
+ {
+  "passage": "0037",
+  "find": "TTTHAT would the benefit of Redemption 1/1/ avail us, if it had not been followed by | f that of justification, through which the\n\nsovereign",
+  "replace": "What would the benefit of Redemption avail us, if it had not been followed by that of justification, through which the sovereign",
+  "why": "p. 56: drop-cap 'W' garbled ('TTTHAT', '1/1/', '| f') and a false paragraph break; first word in normal case."
+ },
+ {
+  "passage": "0038",
+  "continues": true,
+  "why": "p. 56: starts mid-word ('sanc-tification'), continuing 0037's last paragraph."
+ },
+ {
+  "passage": "0038",
+  "find": "per-\n\nseverance",
+  "replace": "perseverance",
+  "why": "pp. 56–57: 'perseverance' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0038",
+  "find": "dif-\n\nferent",
+  "replace": "different",
+  "why": "pp. 56–57: 'different' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0038",
+  "find": "inesti-\n\nmable",
+  "replace": "inestimable",
+  "why": "pp. 56–57: 'inestimable' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0038",
+  "find": "can-\n\nnot",
+  "replace": "cannot",
+  "why": "pp. 56–57: 'cannot' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0038",
+  "find": "ex-\n\ncept",
+  "replace": "except",
+  "why": "pp. 56–57: 'except' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0038",
+  "find": "extra-\n\nneous",
+  "replace": "extraneous",
+  "why": "pp. 56–57: 'extraneous' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0038",
+  "find": "in-\n\ncessantly",
+  "replace": "incessantly",
+  "why": "pp. 56–57: 'incessantly' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0038",
+  "find": "ex-\n\npress",
+  "replace": "express",
+  "why": "pp. 56–57: 'express' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0038",
+  "find": "justifi-\n\ncation",
+  "replace": "justification",
+  "why": "pp. 56–57: 'justification' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0038",
+  "find": "draw him.” * St.",
+  "replace": "draw him.” St.",
+  "why": "p. 57: footnote call mark left out."
+ },
+ {
+  "passage": "0038",
+  "find": "divine assistance. But to return",
+  "replace": "divine assistance.\n\nBut to return",
+  "why": "p. 57: 'But to return to our subject' opens a new indented paragraph in print; split."
+ },
+ {
+  "passage": "0039",
+  "continues": true,
+  "why": "p. 57: starts mid-word ('be-ing'), continuing 0038's last paragraph."
+ },
+ {
+  "passage": "0039",
+  "find": "m the friend-\n\nship",
+  "replace": "m the friendship",
+  "why": "pp. 57–58: 'friendship' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "restor-\n\ning",
+  "replace": "restoring",
+  "why": "pp. 57–58: 'restoring' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "liber-\n\nality",
+  "replace": "liberality",
+  "why": "pp. 57–58: 'liberality' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "misfor-\n\ntune",
+  "replace": "misfortune",
+  "why": "pp. 57–58: 'misfortune' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "s friend-\n\nship",
+  "replace": "s friendship",
+  "why": "pp. 57–58: 'friendship' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "oppo-\n\nsite",
+  "replace": "opposite",
+  "why": "pp. 57–58: 'opposite' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "e the friend-\n\nship",
+  "replace": "e the friendship",
+  "why": "pp. 57–58: 'friendship' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "es-\n\nteem",
+  "replace": "esteem",
+  "why": "pp. 57–58: 'esteem' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "en-\n\nhanced",
+  "replace": "enhanced",
+  "why": "pp. 57–58: 'enhanced' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "bestow-\n\ned",
+  "replace": "bestowed",
+  "why": "pp. 57–58: 'bestowed' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "abhor.” f The",
+  "replace": "abhor.” The",
+  "why": "p. 57: footnote call mark (dagger read as 'f') left out."
+ },
+ {
+  "passage": "0039",
+  "find": "sons of God.”* The",
+  "replace": "sons of God.” The",
+  "why": "p. 58: footnote call mark left out."
+ },
+ {
+  "passage": "0039",
+  "find": "mercy to us. If God’s",
+  "replace": "mercy to us.\n\nIf God’s",
+  "why": "p. 58: 'If God's enmity' opens a new indented paragraph in print; split."
+ },
+ {
+  "passage": "0039",
+  "find": "Now’, man’s",
+  "replace": "Now, man’s",
+  "why": "p. 58: stray apostrophe after 'Now'."
+ },
+ {
+  "passage": "0040",
+  "find": "re-\n\njected",
+  "replace": "rejected",
+  "why": "pp. 58–60: 'rejected' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0040",
+  "find": "There-\n\nfore",
+  "replace": "Therefore",
+  "why": "pp. 58–60: 'Therefore' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0040",
+  "find": "Con-\n\nsider",
+  "replace": "Consider",
+  "why": "pp. 58–60: 'Consider' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0040",
+  "find": "blas-\n\nphemies",
+  "replace": "blasphemies",
+  "why": "pp. 58–60: 'blasphemies' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0040",
+  "find": "gnash-\n\ning",
+  "replace": "gnashing",
+  "why": "pp. 58–60: 'gnashing' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0040",
+  "find": "fol-\n\nlows",
+  "replace": "follows",
+  "why": "pp. 58–60: 'follows' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0040",
+  "find": "facul-\n\nties",
+  "replace": "faculties",
+  "why": "pp. 58–60: 'faculties' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0041",
+  "continues": true,
+  "why": "p. 60: starts mid-word ('sove-reignty'), continuing 0040's last paragraph."
+ },
+ {
+  "passage": "0041",
+  "find": "More-\n\nover",
+  "replace": "Moreover",
+  "why": "pp. 60–61: 'Moreover' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0041",
+  "find": "restor-\n\ning",
+  "replace": "restoring",
+  "why": "pp. 60–61: 'restoring' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0041",
+  "find": "new creatures.” *",
+  "replace": "new creatures.”",
+  "why": "p. 61: footnote call mark left out."
+ },
+ {
+  "passage": "0042",
+  "continues": true,
+  "why": "p. 61: starts mid-word ('ex-press'), continuing 0041's last paragraph."
+ },
+ {
+  "passage": "0042",
+  "find": "insigni-\n\nficance",
+  "replace": "insignificance",
+  "why": "pp. 61–62: 'insignificance' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0042",
+  "find": "abode with him.” *",
+  "replace": "abode with him.”",
+  "why": "p. 62: footnote call mark left out."
+ },
+ {
+  "passage": "0042",
+  "find": "every abomination, f",
+  "replace": "every abomination.",
+  "why": "p. 62: print has 'abomination.' then a dagger footnote mark; OCR read '.†' as ', f'."
+ },
+ {
+  "passage": "0043",
+  "find": "jus-\n\ntification",
+  "replace": "justification",
+  "why": "pp. 62–63: 'justification' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0043",
+  "find": "mem-\n\nbers",
+  "replace": "members",
+  "why": "pp. 62–63: 'members' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0043",
+  "find": "gene-\n\nrally",
+  "replace": "generally",
+  "why": "pp. 62–63: 'generally' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0043",
+  "find": "for them-\n\n* St. John xiv. 23. t St. Matt. xii. 45. selves",
+  "replace": "for themselves",
+  "why": "pp. 62–63: page-foot notes leaked between 'them-' and 'selves'; removed and word joined."
+ },
+ {
+  "passage": "0043",
+  "find": "tells us,* that",
+  "replace": "tells us, that",
+  "why": "p. 63: footnote call mark left out."
+ },
+ {
+  "passage": "0043",
+  "find": "against Himself, f is",
+  "replace": "against Himself, is",
+  "why": "p. 63: footnote call mark (dagger read as 'f') left out."
+ },
+ {
+  "passage": "0044",
+  "find": "jus-\n\ntifies",
+  "replace": "justifies",
+  "why": "pp. 63–64: 'justifies' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0044",
+  "find": "mo-\n\nmentary",
+  "replace": "momentary",
+  "why": "pp. 63–64: 'momentary' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0044",
+  "find": "ines-\n\ntimable",
+  "replace": "inestimable",
+  "why": "pp. 63–64: 'inestimable' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0044",
+  "find": "Augus-\n\ntine",
+  "replace": "Augustine",
+  "why": "pp. 63–64: 'Augustine' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0044",
+  "find": "princi-\n\npal",
+  "replace": "principal",
+  "why": "pp. 63–64: 'principal' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0044",
+  "find": "com-\n\nmitted",
+  "replace": "committed",
+  "why": "pp. 63–64: 'committed' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0044",
+  "find": "weight of glory.” *",
+  "replace": "weight of glory.”",
+  "why": "p. 64: footnote call mark left out."
+ },
+ {
+  "passage": "0044",
+  "find": "above that of creation. f For",
+  "replace": "above that of creation. For",
+  "why": "p. 64: footnote call mark (dagger read as 'f') left out."
+ },
+ {
+  "passage": "0045",
+  "continues": true,
+  "why": "p. 64: starts mid-word ('consequen-ces'), continuing 0044's last paragraph."
+ },
+ {
+  "passage": "0045",
+  "find": "pre-\n\nserving",
+  "replace": "preserving",
+  "why": "pp. 64–65: 'preserving' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0045",
+  "find": "author-\n\nity",
+  "replace": "authority",
+  "why": "pp. 64–65: 'authority' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0045",
+  "find": "garden-\n\ner",
+  "replace": "gardener",
+  "why": "pp. 64–65: 'gardener' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0045",
+  "find": "enkin-\n\ndles",
+  "replace": "enkindles",
+  "why": "pp. 64–65: 'enkindles' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0045",
+  "find": "ren-\n\nders",
+  "replace": "renders",
+  "why": "pp. 64–65: 'renders' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0045",
+  "find": "im-\n\npels",
+  "replace": "impels",
+  "why": "pp. 64–65: 'impels' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0045",
+  "find": "ces of sin. and",
+  "replace": "ces of sin, and",
+  "why": "p. 64: comma misread as a full stop."
+ },
+ {
+  "passage": "0045",
+  "find": "as foi him",
+  "replace": "as for him",
+  "why": "p. 64: 'for' misread as 'foi'."
+ },
+ {
+  "passage": "0045",
+  "find": "condition than\n\nt Super Joan lxxii. 9.\n\n* 2 Cor. iv. 17. the consideration",
+  "replace": "condition than the consideration",
+  "why": "pp. 64–65: page-foot notes leaked across the page break; removed, paragraph rejoined."
+ },
+ {
+  "passage": "0046",
+  "continues": true,
+  "why": "p. 65: starts mid-word ('af-fections'), continuing 0045's last paragraph."
+ },
+ {
+  "passage": "0046",
+  "find": "ini-\n\nquity",
+  "replace": "iniquity",
+  "why": "pp. 65–66: 'iniquity' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0046",
+  "find": "per-\n\nseverance",
+  "replace": "perseverance",
+  "why": "pp. 65–66: 'perseverance' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0046",
+  "find": "Hea-\n\nven",
+  "replace": "Heaven",
+  "why": "pp. 65–66: 'Heaven' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0046",
+  "find": "our hearts.* Hence",
+  "replace": "our hearts. Hence",
+  "why": "p. 65: footnote call mark left out."
+ },
+ {
+  "passage": "0046",
+  "find": "abhor the Tices",
+  "replace": "abhor the vices",
+  "why": "p. 66: 'vices' misread as 'Tices'."
+ },
+ {
+  "passage": "0046",
+  "find": "in all riches. ” *",
+  "replace": "in all riches.”",
+  "why": "p. 66: footnote call mark left out."
+ },
+ {
+  "passage": "0046",
+  "find": "progress in wirtue",
+  "replace": "progress in virtue",
+  "why": "p. 66: 'virtue' misread as 'wirtue'."
+ },
+ {
+  "passage": "0046",
+  "find": "His own gifts, f The",
+  "replace": "His own gifts. The",
+  "why": "p. 66: print has 'gifts.' then a dagger footnote mark; OCR read '.†' as ', f'."
+ },
+ {
+  "passage": "0046",
+  "find": "should, be secretly",
+  "replace": "should be secretly",
+  "why": "p. 66: misprint, a stray stop ('should. be') before a lower-case word; removed."
+ },
+ {
+  "passage": "0047",
+  "continues": true,
+  "why": "p. 66: starts mid-word ('ob-serves'), continuing 0046's last paragraph."
+ },
+ {
+  "passage": "0047",
+  "find": "circum-\n\nstances",
+  "replace": "circumstances",
+  "why": "pp. 66–68: 'circumstances' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0047",
+  "find": "sacra-\n\nments",
+  "replace": "sacraments",
+  "why": "pp. 66–68: 'sacraments' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0047",
+  "find": "particu-\n\nlarly",
+  "replace": "particularly",
+  "why": "pp. 66–68: 'particularly' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0047",
+  "find": "has fallen.* Indeed",
+  "replace": "has fallen. Indeed",
+  "why": "p. 67: footnote call mark left out."
+ },
+ {
+  "passage": "0047",
+  "find": "He lias preserved",
+  "replace": "He has preserved",
+  "why": "p. 67: 'has' misread as 'lias'."
+ },
+ {
+  "passage": "0047",
+  "find": "because\" He has pardoned",
+  "replace": "because He has pardoned",
+  "why": "p. 67: stray quotation mark not in print."
+ },
+ {
+  "passage": "0047",
+  "find": "it is God AVho preserves",
+  "replace": "it is God Who preserves",
+  "why": "p. 67: 'Who' misread as 'AVho'."
+ },
+ {
+  "passage": "0047",
+  "find": "it is God AVho reforms",
+  "replace": "it is God Who reforms",
+  "why": "p. 67: 'Who' misread as 'AVho'."
+ },
+ {
+  "passage": "0047",
+  "find": "also God AArho justly",
+  "replace": "also God Who justly",
+  "why": "p. 67: 'Who' misread as 'AArho'."
+ },
+ {
+  "passage": "0047",
+  "find": "AVhat, then, should",
+  "replace": "What, then, should",
+  "why": "p. 67: 'What' misread as 'AVhat'."
+ },
+ {
+  "passage": "0047",
+  "find": "saying: Let my mouth",
+  "replace": "saying: “Let my mouth",
+  "why": "p. 67: opening quotation mark lost."
+ },
+ {
+  "passage": "0047",
+  "find": "sing Tiiy glory",
+  "replace": "sing Thy glory",
+  "why": "p. 67: 'Thy' misread as 'Tiiy'."
+ },
+ {
+  "passage": "0047",
+  "find": "day long”?f St.",
+  "replace": "day long”? St.",
+  "why": "p. 67: footnote call mark left out."
+ },
+ {
+  "passage": "0047",
+  "find": "these wrords",
+  "replace": "these words",
+  "why": "p. 67: 'words' misread as 'wrords'."
+ },
+ {
+  "passage": "0047",
+  "find": "“ AATiat means all the day long? ”",
+  "replace": "“What means all the day long?”",
+  "why": "p. 67: 'What' misread as 'AATiat'."
+ },
+ {
+  "passage": "0047",
+  "find": "Thus, 0 Lord!",
+  "replace": "Thus, O Lord!",
+  "why": "p. 68: 'O' misread as zero."
+ },
+ {
+  "passage": "0048",
+  "continues": true,
+  "why": "p. 68: starts mid-word ('prin-ciple'), continuing 0047's last paragraph."
+ },
+ {
+  "passage": "0048",
+  "find": "com-\n\nmemoration",
+  "replace": "commemoration",
+  "why": "pp. 68–69: 'commemoration' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0048",
+  "find": "bound-\n\nless",
+  "replace": "boundless",
+  "why": "pp. 68–69: 'boundless' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0048",
+  "find": "pas-\n\nsions",
+  "replace": "passions",
+  "why": "pp. 68–69: 'passions' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0048",
+  "find": "sub-\n\nmits",
+  "replace": "submits",
+  "why": "pp. 68–69: 'submits' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0048",
+  "find": "out-\n\nraged",
+  "replace": "outraged",
+  "why": "pp. 68–69: 'outraged' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0048",
+  "find": "be-\n\ntween",
+  "replace": "between",
+  "why": "pp. 68–69: 'between' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0048",
+  "find": "of Me.” * Oh!",
+  "replace": "of Me.” Oh!",
+  "why": "p. 68: footnote call mark left out."
+ },
+ {
+  "passage": "0048",
+  "find": "a thousand times. What return",
+  "replace": "a thousand times.\n\nWhat return",
+  "why": "p. 69: 'What return, then' opens a new indented paragraph in print; split."
+ },
+ {
+  "passage": "0049",
+  "continues": true,
+  "why": "p. 69: starts mid-word ('ser-vants'), continuing 0048's last paragraph."
+ },
+ {
+  "passage": "0049",
+  "find": "gra-\n\ntitude",
+  "replace": "gratitude",
+  "why": "pp. 69–70: 'gratitude' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0049",
+  "find": "Nou-\n\nrishment",
+  "replace": "Nourishment",
+  "why": "pp. 69–70: 'Nourishment' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0049",
+  "find": "ir-\n\nrevocably",
+  "replace": "irrevocably",
+  "why": "pp. 69–70: 'irrevocably' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0049",
+  "find": "enume-\n\nrated",
+  "replace": "enumerated",
+  "why": "pp. 69–70: 'enumerated' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0049",
+  "find": "pre-\n\ndestination",
+  "replace": "predestination",
+  "why": "pp. 69–70: 'predestination' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0049",
+  "find": "TO all the benefits",
+  "replace": "To all the benefits",
+  "why": "p. 70: chapter's first word (drop cap and capitals) in normal case."
+ },
+ {
+  "passage": "0049",
+  "find": "to those whom\n\nGod has chosen",
+  "replace": "to those whom God has chosen",
+  "why": "p. 70: false paragraph break beside the drop cap; joined."
+ },
+ {
+  "passage": "0049",
+  "find": "Ephesians,* thus",
+  "replace": "Ephesians, thus",
+  "why": "p. 70: footnote call mark left out."
+ },
+ {
+  "passage": "0050",
+  "continues": true,
+  "why": "p. 70: starts mid-word ('hea-venly'), continuing 0049's last paragraph."
+ },
+ {
+  "passage": "0050",
+  "find": "abso-\n\nlute",
+  "replace": "absolute",
+  "why": "pp. 70–72: 'absolute' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0050",
+  "find": "fa-\n\nther",
+  "replace": "father",
+  "why": "pp. 70–72: 'father' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0050",
+  "find": "Thy courts.” * Election",
+  "replace": "Thy courts.” Election",
+  "why": "p. 71: footnote call mark left out."
+ },
+ {
+  "passage": "0050",
+  "find": "pity on thee.” f This",
+  "replace": "pity on thee.” This",
+  "why": "p. 71: footnote call mark (dagger read as 'f') left out."
+ },
+ {
+  "passage": "0050",
+  "find": "the first-\n\nborn",
+  "replace": "the first-born",
+  "why": "p. 71: 'first-born' broken at its own hyphen at a line end, false paragraph break; joined keeping the hyphen."
+ },
+ {
+  "passage": "0050",
+  "find": "He glorified.” J A father",
+  "replace": "He glorified.” A father",
+  "why": "p. 71: footnote call mark (double dagger read as 'J') left out."
+ },
+ {
+  "passage": "0050",
+  "find": "chosen her.\n\nThe Sinner’s Guide.",
+  "replace": "chosen her.",
+  "why": "p. 72: running head leaked into text; removed."
+ },
+ {
+  "passage": "0051",
+  "find": "num-\n\nber",
+  "replace": "number",
+  "why": "p. 72: 'number' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0051",
+  "find": "avoid-\n\ning",
+  "replace": "avoiding",
+  "why": "p. 72: 'avoiding' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0051",
+  "find": "per-\n\nseverance",
+  "replace": "perseverance",
+  "why": "p. 72: 'perseverance' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0051",
+  "find": "vir-\n\ntuous",
+  "replace": "virtuous",
+  "why": "p. 72: 'virtuous' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0051",
+  "find": "Lord Jesus Christ.” *",
+  "replace": "Lord Jesus Christ.”",
+  "why": "p. 72: footnote call mark left out."
+ },
+ {
+  "passage": "0051",
+  "find": "even vThen he",
+  "replace": "even when he",
+  "why": "p. 72: 'when' misread as 'vThen'."
+ },
+ {
+  "passage": "0051",
+  "find": "from it”;f so",
+  "replace": "from it”; so",
+  "why": "p. 72: footnote call mark (dagger read as 'f') left out."
+ },
+ {
+  "passage": "0051",
+  "find": "has been# virtuous",
+  "replace": "has been virtuous",
+  "why": "p. 72: speck read as '#'; removed."
+ },
+ {
+  "passage": "0052",
+  "continues": true,
+  "why": "p. 72: starts mid-word ('Apos-tles'), continuing 0051's last paragraph."
+ },
+ {
+  "passage": "0052",
+  "find": "crea-\n\nture",
+  "replace": "creature",
+  "why": "pp. 72–74: 'creature' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0052",
+  "find": "gratui-\n\ntously",
+  "replace": "gratuitously",
+  "why": "pp. 72–74: 'gratuitously' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0052",
+  "find": "accord-\n\ning",
+  "replace": "according",
+  "why": "pp. 72–74: 'according' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0052",
+  "find": "gra-\n\ntuitous",
+  "replace": "gratuitous",
+  "why": "pp. 72–74: 'gratuitous' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0052",
+  "find": "written in heaven/5 * What",
+  "replace": "written in heaven.” What",
+  "why": "p. 73: closing '.”' misread as '/5'; footnote call mark left out."
+ },
+ {
+  "passage": "0052",
+  "find": "glorious is this elation, by",
+  "replace": "glorious is this election, by",
+  "why": "p. 73: 'election' (blotted by a pen mark) misread as 'elation'."
+ },
+ {
+  "passage": "0052",
+  "find": "dignity ofa child",
+  "replace": "dignity of a child",
+  "why": "p. 73: missing space ('of a')."
+ },
+ {
+  "passage": "0052",
+  "find": "His grace.” f Now",
+  "replace": "His grace.” Now",
+  "why": "p. 73: footnote call mark (dagger read as 'f') left out."
+ },
+ {
+  "passage": "0052",
+  "find": "begin witli this",
+  "replace": "begin with this",
+  "why": "p. 74: 'with' misread as 'witli'."
+ },
+ {
+  "passage": "0053",
+  "continues": true,
+  "why": "p. 74: starts mid-word ('na-tions'), continuing 0052's last paragraph."
+ },
+ {
+  "passage": "0053",
+  "find": "re-\n\nprobate",
+  "replace": "reprobate",
+  "why": "pp. 74–75: 'reprobate' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0053",
+  "find": "For-\n\nsake",
+  "replace": "Forsake",
+  "why": "pp. 74–75: 'Forsake' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0053",
+  "find": "Scrip-\n\nture",
+  "replace": "Scripture",
+  "why": "pp. 74–75: 'Scripture' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0053",
+  "find": "as-\n\nsured",
+  "replace": "assured",
+  "why": "pp. 74–75: 'assured' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0053",
+  "find": "“ is infinite.” * But",
+  "replace": "“ is infinite.” But",
+  "why": "p. 74: footnote call mark left out."
+ },
+ {
+  "passage": "0053",
+  "find": "in Scripture, f “for",
+  "replace": "in Scripture, “for",
+  "why": "p. 74: footnote call mark (dagger read as 'f') left out."
+ },
+ {
+  "passage": "0054",
+  "continues": true,
+  "why": "p. 75: starts mid-word ('predes-tined'), continuing 0053's last paragraph."
+ },
+ {
+  "passage": "0054",
+  "find": "Hap-\n\npier",
+  "replace": "Happier",
+  "why": "pp. 75–76: 'Happier' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0054",
+  "find": "over-\n\ncome",
+  "replace": "overcome",
+  "why": "pp. 75–76: 'overcome' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0054",
+  "find": "“ 0 happy soul",
+  "replace": "“ O happy soul",
+  "why": "p. 75: 'O' misread as zero."
+ },
+ {
+  "passage": "0054",
+  "find": "“ 0 enviable lot",
+  "replace": "“ O enviable lot",
+  "why": "p. 75: 'O' misread as zero."
+ },
+ {
+  "passage": "0054",
+  "find": "AYjII thy ears",
+  "replace": "Will thy ears",
+  "why": "p. 75: 'Will' misread as 'AYjII'."
+ },
+ {
+  "passage": "0054",
+  "find": "wast born!.But",
+  "replace": "wast born! But",
+  "why": "p. 75: speck read as a full stop."
+ },
+ {
+  "passage": "0054",
+  "find": "necessary dor salvation",
+  "replace": "necessary for salvation",
+  "why": "p. 76: 'for' misread as 'dor'."
+ },
+ {
+  "passage": "0054",
+  "find": "St. Peter tells yon",
+  "replace": "St. Peter tells you",
+  "why": "p. 76: 'you' misread as 'yon'."
+ },
+ {
+  "passage": "0054",
+  "find": "calling and election.” *",
+  "replace": "calling and election.”",
+  "why": "p. 76: footnote call mark left out."
+ },
+ {
+  "passage": "0054",
+  "find": "MOTIVE FOK PRACTISING",
+  "replace": "MOTIVE FOR PRACTISING",
+  "why": "p. 76: 'FOR' misread as 'FOK' in the chapter title."
+ },
+ {
+  "passage": "0055",
+  "find": "ad-\n\nvantages",
+  "replace": "advantages",
+  "why": "pp. 76–77: 'advantages' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0055",
+  "find": "ser-\n\nmons",
+  "replace": "sermons",
+  "why": "pp. 76–77: 'sermons' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0055",
+  "find": "con-\n\ntent",
+  "replace": "content",
+  "why": "pp. 76–77: 'content' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0055",
+  "find": "re-\n\nmember",
+  "replace": "remember",
+  "why": "pp. 76–77: 'remember' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0055",
+  "find": "ANY one of the motives",
+  "replace": "Any one of the motives",
+  "why": "p. 76: chapter's first word (drop cap and capitals) in normal case."
+ },
+ {
+  "passage": "0055",
+  "find": "wholly to\n\nthe service",
+  "replace": "wholly to the service",
+  "why": "p. 76: false paragraph break beside the drop cap; joined."
+ },
+ {
+  "passage": "0055",
+  "find": "thou shalt never sin.”*",
+  "replace": "thou shalt never sin.”",
+  "why": "p. 77: footnote call mark left out."
+ },
+ {
+  "passage": "0056",
+  "find": "posses-\n\nsion",
+  "replace": "possession",
+  "why": "pp. 77–78: 'possession' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "pronounc-\n\ned",
+  "replace": "pronounced",
+  "why": "pp. 77–78: 'pronounced' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0057",
+  "find": "re-\n\npeated",
+  "replace": "repeated",
+  "why": "pp. 78–79: 'repeated' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0057",
+  "find": "declara-\n\ntion",
+  "replace": "declaration",
+  "why": "pp. 78–79: 'declaration' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "continues": true,
+  "why": "p. 79: starts mid-word ('pre-cede'), continuing 0057's last paragraph."
+ },
+ {
+  "passage": "0058",
+  "find": "astonish-\n\nment",
+  "replace": "astonishment",
+  "why": "pp. 79–80: 'astonishment' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "beginningand",
+  "replace": "beginning and",
+  "why": "p. 79: missing space."
+ },
+ {
+  "passage": "0059",
+  "continues": true,
+  "why": "p. 80: starts mid-word ('con-tinue'), continuing 0058's last paragraph."
+ },
+ {
+  "passage": "0059",
+  "find": "im-\n\npossible",
+  "replace": "impossible",
+  "why": "pp. 80–81: 'impossible' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0059",
+  "find": "recon-\n\nciliation",
+  "replace": "reconciliation",
+  "why": "pp. 80–81: 'reconciliation' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0059",
+  "find": "im-\n\nminent",
+  "replace": "imminent",
+  "why": "pp. 80–81: 'imminent' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0059",
+  "find": "in the daylight.”* Terrible",
+  "replace": "in the daylight.” Terrible",
+  "why": "p. 80: footnote call mark left out."
+ },
+ {
+  "passage": "0060",
+  "continues": true,
+  "why": "p. 81: starts mid-word ('al-ready'), continuing 0059's last paragraph."
+ },
+ {
+  "passage": "0060",
+  "find": "Su-\n\npreme",
+  "replace": "Supreme",
+  "why": "pp. 81–82: 'Supreme' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0060",
+  "find": "ap-\n\npears",
+  "replace": "appears",
+  "why": "pp. 81–82: 'appears' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0060",
+  "find": "If lie look back",
+  "replace": "If he look back",
+  "why": "p. 81: 'he' misread as 'lie'."
+ },
+ {
+  "passage": "0060",
+  "find": "If such he the vigil",
+  "replace": "If such be the vigil",
+  "why": "p. 82: 'be' misread as 'he'."
+ },
+ {
+  "passage": "0061",
+  "continues": true,
+  "why": "p. 82: starts mid-word ('ren-der'), continuing 0060's last paragraph."
+ },
+ {
+  "passage": "0061",
+  "find": "an-\n\nswered",
+  "replace": "answered",
+  "why": "pp. 82–83: 'answered' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0061",
+  "find": "hav-\n\ning",
+  "replace": "having",
+  "why": "pp. 82–83: 'having' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0061",
+  "find": "fast-\n\ning",
+  "replace": "fasting",
+  "why": "pp. 82–83: 'fasting' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0061",
+  "find": "Enter not, 0 Lord!",
+  "replace": "Enter not, O Lord!",
+  "why": "p. 82: 'O' misread as zero."
+ },
+ {
+  "passage": "0061",
+  "find": "shall be justified.”* Arsenius",
+  "replace": "shall be justified.” Arsenius",
+  "why": "p. 82: footnote call mark left out."
+ },
+ {
+  "passage": "0061",
+  "find": "at his deatli he",
+  "replace": "at his death he",
+  "why": "p. 82: 'death' misread as 'deatli'."
+ },
+ {
+  "passage": "0061",
+  "find": "St. Aga-tho",
+  "replace": "St. Agatho",
+  "why": "p. 82: 'Agatho' broken at a line end; hyphen removed."
+ },
+ {
+  "passage": "0061",
+  "find": "St. John Clima-ehus",
+  "replace": "St. John Climachus",
+  "why": "p. 82: 'Climachus' broken at a line end and 'c' misread as 'e'; joined."
+ },
+ {
+  "passage": "0062",
+  "continues": true,
+  "why": "p. 83: starts mid-word ('supe-rior's'), continuing 0061's last paragraph."
+ },
+ {
+  "passage": "0062",
+  "find": "per-\n\nfection",
+  "replace": "perfection",
+  "why": "pp. 83–84: 'perfection' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0062",
+  "find": "in-\n\nhabited",
+  "replace": "inhabited",
+  "why": "pp. 83–84: 'inhabited' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0062",
+  "find": "ap-\n\nproached",
+  "replace": "approached",
+  "why": "pp. 83–84: 'approached' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0062",
+  "find": "accusa-\n\ntions",
+  "replace": "accusations",
+  "why": "pp. 83–84: 'accusations' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0062",
+  "find": "con-\n\ntinues",
+  "replace": "continues",
+  "why": "pp. 83–84: 'continues' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0062",
+  "find": "judg-\n\nment",
+  "replace": "judgment",
+  "why": "pp. 83–84: 'judgment' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0062",
+  "find": "com-\n\nmand",
+  "replace": "command",
+  "why": "pp. 83–84: 'command' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0062",
+  "find": "to my charge5;",
+  "replace": "to my charge’;",
+  "why": "p. 84: closing single quote misread as '5'."
+ },
+ {
+  "passage": "0062",
+  "find": "in atonement thereof.5 To",
+  "replace": "in atonement thereof.’ To",
+  "why": "p. 84: closing single quote misread as '5'."
+ },
+ {
+  "passage": "0062",
+  "find": "heard to tay:",
+  "replace": "heard to say:",
+  "why": "p. 84: 'say' misread as 'tay'."
+ },
+ {
+  "passage": "0062",
+  "find": "upon God’s mercy.5 “ Surely this was a thrilling spectacle,55 continues",
+  "replace": "upon God’s mercy.’\n\n“ Surely this was a thrilling spectacle,” continues",
+  "why": "p. 84: closing quotes misread as '5'/'55'; '“Surely this was a thrilling spectacle”' opens a new indented paragraph in print; split."
+ },
+ {
+  "passage": "0062",
+  "find": "judgment. 0 my God!",
+  "replace": "judgment. O my God!",
+  "why": "p. 84: 'O' misread as zero."
+ },
+ {
+  "passage": "0063",
+  "continues": true,
+  "why": "p. 84: starts mid-word ('in-formed'), continuing 0062's last paragraph."
+ },
+ {
+  "passage": "0063",
+  "find": "leop-\n\nard",
+  "replace": "leopard",
+  "why": "pp. 84–85: 'leopard' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "an-\n\nswer",
+  "replace": "answer",
+  "why": "pp. 84–85: 'answer' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "compara-\n\ntively",
+  "replace": "comparatively",
+  "why": "pp. 84–85: 'comparatively' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "im-\n\nagination",
+  "replace": "imagination",
+  "why": "pp. 84–85: 'imagination' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "can-\n\nnot",
+  "replace": "cannot",
+  "why": "pp. 84–85: 'cannot' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "indifferent lives? 55 If you ask",
+  "replace": "indifferent lives?” If you ask",
+  "why": "p. 84: closing quotation mark misread as '55'."
+ },
+ {
+  "passage": "0063",
+  "find": "aspiring to perfection,55 says",
+  "replace": "aspiring to perfection,” says",
+  "why": "p. 84: closing quotation mark misread as '55'."
+ },
+ {
+  "passage": "0063",
+  "find": "exacted of him.”* Do not",
+  "replace": "exacted of him.” Do not",
+  "why": "p. 85: footnote call mark left out."
+ },
+ {
+  "passage": "0064",
+  "continues": true,
+  "why": "p. 85: starts mid-word ('command-ments'), continuing 0063's last paragraph."
+ },
+ {
+  "passage": "0064",
+  "find": "encom-\n\npassed",
+  "replace": "encompassed",
+  "why": "pp. 85–86: 'encompassed' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0064",
+  "find": "dig-\n\nnities",
+  "replace": "dignities",
+  "why": "pp. 85–86: 'dignities' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0064",
+  "find": "injus-\n\ntice",
+  "replace": "injustice",
+  "why": "pp. 85–86: 'injustice' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0064",
+  "find": "the sinner appear?” f\n\nDeflect, then",
+  "replace": "the sinner appear?”\n\nReflect, then",
+  "why": "p. 85: footnote call mark (dagger read as 'f') left out; 'Reflect' misread as 'Deflect'."
+ },
+ {
+  "passage": "0064",
+  "find": "a man from death.” * The",
+  "replace": "a man from death.” The",
+  "why": "p. 86: footnote call mark left out."
+ },
+ {
+  "passage": "0064",
+  "find": "have found me.”f Unhappy",
+  "replace": "have found me.” Unhappy",
+  "why": "p. 86: footnote call mark left out."
+ },
+ {
+  "passage": "0064",
+  "find": "my ear to my masters?” J",
+  "replace": "my ear to my masters?”",
+  "why": "p. 86: footnote call mark (double dagger read as 'J') left out."
+ },
+ {
+  "passage": "0065",
+  "find": "ad-\n\nvice",
+  "replace": "advice",
+  "why": "pp. 86–88: 'advice' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0065",
+  "find": "par-\n\nticular",
+  "replace": "particular",
+  "why": "pp. 86–88: 'particular' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0065",
+  "find": "judg-\n\nment",
+  "replace": "judgment",
+  "why": "pp. 86–88: 'judgment' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0065",
+  "find": "aston-\n\nishment",
+  "replace": "astonishment",
+  "why": "pp. 86–88: 'astonishment' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0065",
+  "find": "con-\n\nsidered",
+  "replace": "considered",
+  "why": "pp. 86–88: 'considered' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0065",
+  "find": "considerations, and to\n\nThe Sinner’s Guide.\n\nkeep them",
+  "replace": "considerations, and to keep them",
+  "why": "pp. 86–87: running head leaked into text across the page break; removed, paragraph rejoined."
+ },
+ {
+  "passage": "0065",
+  "find": "PRACTISING VIRTUE:\n\nTHE THOUGHT",
+  "replace": "PRACTISING VIRTUE: THE THOUGHT",
+  "why": "p. 87: chapter title split over two paragraphs; joined into one."
+ },
+ {
+  "passage": "0065",
+  "find": "IMMEDIATELY after death",
+  "replace": "Immediately after death",
+  "why": "p. 87: chapter's first word (drop cap and capitals) in normal case."
+ },
+ {
+  "passage": "0065",
+  "find": "a day of general\n\njudgment, when",
+  "replace": "a day of general judgment, when",
+  "why": "p. 87: false paragraph break beside the drop cap; joined."
+ },
+ {
+  "passage": "0065",
+  "find": "whether it be good or evil.” *",
+  "replace": "whether it be good or evil.”",
+  "why": "p. 87: footnote call mark left out."
+ },
+ {
+  "passage": "0065",
+  "find": "like man, So prone",
+  "replace": "like man, so prone",
+  "why": "p. 87: 'so' is lower case in print."
+ },
+ {
+  "passage": "0065",
+  "find": "for the sms of my youth",
+  "replace": "for the sins of my youth",
+  "why": "p. 88: 'sins' misread as 'sms'."
+ },
+ {
+  "passage": "0066",
+  "continues": true,
+  "why": "p. 88: starts mid-word ('con-sumed'), continuing 0065's last paragraph."
+ },
+ {
+  "passage": "0066",
+  "find": "mis-\n\neries",
+  "replace": "miseries",
+  "why": "pp. 88–89: 'miseries' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0066",
+  "find": "de-\n\nstroyed",
+  "replace": "destroyed",
+  "why": "pp. 88–89: 'destroyed' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0066",
+  "find": "un-\n\nclean",
+  "replace": "unclean",
+  "why": "pp. 88–89: 'unclean' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0066",
+  "find": "ex-\n\nercised",
+  "replace": "exercised",
+  "why": "pp. 88–89: 'exercised' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0066",
+  "find": "Him-\n\nself",
+  "replace": "Himself",
+  "why": "pp. 88–89: 'Himself' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0066",
+  "find": "moth-eaten.55* And",
+  "replace": "moth-eaten.” And",
+  "why": "p. 88: closing quotation mark misread as '55'; footnote call mark left out."
+ },
+ {
+  "passage": "0066",
+  "find": "who cometli forth",
+  "replace": "who cometh forth",
+  "why": "p. 88: 'cometh' misread as 'cometli'."
+ },
+ {
+  "passage": "0066",
+  "find": "with Thee? 'Who can",
+  "replace": "with Thee? Who can",
+  "why": "p. 88: stray apostrophe not in print."
+ },
+ {
+  "passage": "0066",
+  "find": "who only art?55 f",
+  "replace": "who only art?”",
+  "why": "p. 88: closing quotation mark misread as '55'; footnote call mark (dagger) left out."
+ },
+ {
+  "passage": "0066",
+  "find": "day of judgment.55 J If",
+  "replace": "day of judgment.” If",
+  "why": "p. 88: closing quotation mark misread as '55'; footnote call mark (double dagger) left out."
+ },
+ {
+  "passage": "0066",
+  "find": "how severe will he the account",
+  "replace": "how severe will be the account",
+  "why": "p. 89: 'be' misread as 'he'."
+ },
+ {
+  "passage": "0067",
+  "find": "ini-\n\nquities",
+  "replace": "iniquities",
+  "why": "p. 89: 'iniquities' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0067",
+  "find": "min-\n\nister",
+  "replace": "minister",
+  "why": "p. 89: 'minister' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0067",
+  "find": "con-\n\nfusion",
+  "replace": "confusion",
+  "why": "p. 89: 'confusion' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0067",
+  "find": "De-\n\npart",
+  "replace": "Depart",
+  "why": "p. 89: 'Depart' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0067",
+  "find": "an-\n\ngels",
+  "replace": "angels",
+  "why": "p. 89: 'angels' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0067",
+  "find": "ter-\n\nrible",
+  "replace": "terrible",
+  "why": "p. 89: 'terrible' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0067",
+  "find": "AYhose conscience",
+  "replace": "Whose conscience",
+  "why": "p. 89: 'Whose' misread as 'AYhose'."
+ },
+ {
+  "passage": "0067",
+  "find": "Fall upon us.” *",
+  "replace": "Fall upon us.”",
+  "why": "p. 89: footnote call mark left out."
+ },
+ {
+  "passage": "0067",
+  "find": "and his angels.” f How",
+  "replace": "and his angels.” How",
+  "why": "p. 89: footnote call mark (dagger read as 'f') left out."
+ },
+ {
+  "passage": "0067",
+  "find": "His greatness? ” % When",
+  "replace": "His greatness?” When",
+  "why": "p. 89: footnote call mark (double dagger read as '%') left out."
+ },
+ {
+  "passage": "0068",
+  "continues": true,
+  "why": "p. 89: starts mid-word ('sen-tence'), continuing 0067's last paragraph."
+ },
+ {
+  "passage": "0068",
+  "find": "rep-\n\nresented",
+  "replace": "represented",
+  "why": "pp. 89–90: 'represented' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0068",
+  "find": "ex-\n\npress",
+  "replace": "express",
+  "why": "pp. 89–90: 'express' broken at a line end with a false paragraph break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0068",
+  "find": "moment: “1 saw",
+  "replace": "moment: “I saw",
+  "why": "p. 90: 'I' misread as '1'."
+ },
+ {
+  "passage": "0068",
+  "find": "hateful bird.” * And",
+  "replace": "hateful bird.” And",
+  "why": "p. 90: footnote call mark left out."
+ },
+ {
+  "passage": "0068",
+  "find": "a great miil-stone",
+  "replace": "a great mill-stone",
+  "why": "p. 90: 'mill-stone' (hyphenated mid-line in print) misread as 'miil-stone'."
+ },
+ {
+  "passage": "0068",
+  "find": "no more at all.”f In",
+  "replace": "no more at all.” In",
+  "why": "p. 90: footnote call mark left out."
+ },
+ {
+  "passage": "0068",
+  "find": "shall the wricked",
+  "replace": "shall the wicked",
+  "why": "p. 90: 'wicked' misread as 'wricked'."
+ },
+ {
+  "passage": "0068",
+  "find": "undying* worm",
+  "replace": "undying worm",
+  "why": "p. 90: speck read as '*'; removed."
+ },
+ {
+  "passage": "0001",
+  "find": "PRAC-\n\nTISE",
+  "replace": "PRACTISE",
+  "why": "pp. 13–14: 'PRACTISE' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "ex-\n\ncite",
+  "replace": "excite",
+  "why": "pp. 13–14: 'excite' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "there-\n\nfore,",
+  "replace": "therefore,",
+  "why": "pp. 13–14: 'therefore,' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "essen-\n\ntially",
+  "replace": "essentially",
+  "why": "pp. 13–14: 'essentially' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "om-\n\nnipotence,",
+  "replace": "omnipotence,",
+  "why": "pp. 13–14: 'omnipotence,' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "immuta-\n\nbility,",
+  "replace": "immutability,",
+  "why": "pp. 13–14: 'immutability,' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "HIS PER-FECTIONS.",
+  "replace": "HIS PERFECTIONS.",
+  "why": "p. 13: chapter title 'PERFECTIONS' broken at a line end ('PER-/FECTIONS'); joined. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "TWO things",
+  "replace": "Two things",
+  "why": "p. 13: chapter's first word printed in capitals (drop cap); written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "A principle\n\nof justice is one, the other the profit we\n\nmay derive",
+  "replace": "A principle of justice is one, the other the profit we may derive",
+  "why": "p. 13: a blank line where the print has no indent (one printed paragraph split at a line end); joined. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "continues": true,
+  "why": "p. 14: the passage starts mid-word, continuing the previous passage's last paragraph (no indent in print)."
+ },
+ {
+  "passage": "0002",
+  "find": "Epi-\n\ncureans,",
+  "replace": "Epicureans,",
+  "why": "pp. 14–15: 'Epicureans,' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "philo-\n\nsophy",
+  "replace": "philosophy",
+  "why": "pp. 14–15: 'philosophy' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "reve-\n\nrence",
+  "replace": "reverence",
+  "why": "pp. 14–15: 'reverence' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "hea-\n\nvenly",
+  "replace": "heavenly",
+  "why": "pp. 14–15: 'heavenly' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "exam-\n\nple,",
+  "replace": "example,",
+  "why": "pp. 14–15: 'example,' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "philosophers * proves",
+  "replace": "philosophers proves",
+  "why": "p. 15: footnote call mark leaked into the text; removed. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "Lord of Lords ”! † This",
+  "replace": "Lord of Lords”! This",
+  "why": "p. 15: footnote call mark leaked into the text; removed. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "the earth.” ‡ All",
+  "replace": "the earth.” All",
+  "why": "p. 15: footnote call mark leaked into the text; removed. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "continues": true,
+  "why": "p. 15: the passage starts mid-word, continuing the previous passage's last paragraph (no indent in print)."
+ },
+ {
+  "passage": "0003",
+  "find": "uni-\n\nverse",
+  "replace": "universe",
+  "why": "pp. 15–16: 'universe' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "mani-\n\nfest",
+  "replace": "manifest",
+  "why": "pp. 15–16: 'manifest' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "innu-\n\nmerable",
+  "replace": "innumerable",
+  "why": "pp. 15–16: 'innumerable' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "en-\n\ndowed",
+  "replace": "endowed",
+  "why": "pp. 15–16: 'endowed' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "power-\n\nful,",
+  "replace": "powerful,",
+  "why": "pp. 15–16: 'powerful,' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "know-\n\nledge",
+  "replace": "knowledge",
+  "why": "pp. 15–16: 'knowledge' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "clearer ought 1 G\n\nit not be",
+  "replace": "clearer ought it not be",
+  "why": "pp. 15–16: OCR debris '1 G' and a page-break blank line inside one paragraph; removed and joined. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "sufficient t*o cause",
+  "replace": "sufficient to cause",
+  "why": "p. 16: 'to' misread 't*o'. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "continues": true,
+  "why": "p. 16: the passage starts mid-word, continuing the previous passage's last paragraph (no indent in print)."
+ },
+ {
+  "passage": "0004",
+  "find": "be-\n\nings,",
+  "replace": "beings,",
+  "why": "pp. 16–17: 'beings,' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "begin-\n\nning",
+  "replace": "beginning",
+  "why": "pp. 16–17: 'beginning' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "our ejTes from",
+  "replace": "our eyes from",
+  "why": "p. 16: 'eyes' misread 'ejTes'. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "not God.* And",
+  "replace": "not God. And",
+  "why": "p. 17: footnote call mark leaked into the text; removed. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "same sentiment. f Therefore",
+  "replace": "same sentiment. Therefore",
+  "why": "p. 17: footnote call mark leaked into the text; removed. (read 'f') Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "continues": true,
+  "why": "p. 17: the passage starts mid-word, continuing the previous passage's last paragraph (no indent in print)."
+ },
+ {
+  "passage": "0005",
+  "find": "know-\n\nledge.",
+  "replace": "knowledge.",
+  "why": "pp. 17–18: 'knowledge.' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "pos-\n\nsessions,",
+  "replace": "possessions,",
+  "why": "pp. 17–18: 'possessions,' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "immov-\n\nable,",
+  "replace": "immovable,",
+  "why": "pp. 17–18: 'immovable,' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "understand-\n\ning,",
+  "replace": "understanding,",
+  "why": "pp. 17–18: 'understanding,' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "es-\n\nsentially",
+  "replace": "essentially",
+  "why": "pp. 17–18: 'essentially' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "immut-\n\nable",
+  "replace": "immutable",
+  "why": "pp. 17–18: 'immutable' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "circum-\n\nscribed",
+  "replace": "circumscribed",
+  "why": "pp. 17–18: 'circumscribed' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "con-tainingwithin Himself",
+  "replace": "containing within Himself",
+  "why": "p. 17: 'containing' broken at a line end and run into 'within'; joined and spaced. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "Augustine observes,* “He",
+  "replace": "Augustine observes, “He",
+  "why": "p. 18: footnote call mark leaked into the text; removed. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "continues": true,
+  "why": "p. 18: the passage starts mid-word, continuing the previous passage's last paragraph (no indent in print)."
+ },
+ {
+  "passage": "0006",
+  "find": "un-\n\nderstanding.",
+  "replace": "understanding.",
+  "why": "pp. 18–20: 'understanding.' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "vast-\n\nness,",
+  "replace": "vastness,",
+  "why": "pp. 18–20: 'vastness,' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "con-\n\ntemplate",
+  "replace": "contemplate",
+  "why": "pp. 18–20: 'contemplate' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "repre-\n\nsented",
+  "replace": "represented",
+  "why": "pp. 18–20: 'represented' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "vi-\n\nsion",
+  "replace": "vision",
+  "why": "pp. 18–20: 'vision' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "“He alone is good.”f Finally",
+  "replace": "“He alone is good.” Finally",
+  "why": "p. 18: footnote call mark leaked into the text; removed. (read 'f') Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "seated upon the cherubim/5* who",
+  "replace": "seated upon the cherubim,” who",
+  "why": "p. 19: closing ',”' misread '/5' and the footnote mark '*' removed. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "His covert 55;f or,",
+  "replace": "His covert”; or,",
+  "why": "p. 19: closing mark misread '55' and footnote mark 'f' removed. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "He “ inhabiteth light inaccessible.’5 J The prophet",
+  "replace": "He “inhabiteth light inaccessible.” The prophet",
+  "why": "p. 19: closing mark misread '’5' and footnote mark '‡' (read 'J') removed. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "more visi-le than",
+  "replace": "more visible than",
+  "why": "p. 20: 'visible' garbled 'visi-le'. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "admirably n marks",
+  "replace": "admirably remarks",
+  "why": "p. 20: 'remarks' garbled 'n marks'. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "and t) e weakness",
+  "replace": "and the weakness",
+  "why": "p. 20: 'the' garbled 't) e'. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "continues": true,
+  "why": "p. 20: the passage starts mid-word, continuing the previous passage's last paragraph (no indent in print)."
+ },
+ {
+  "passage": "0007",
+  "find": "any-\n\nthing",
+  "replace": "anything",
+  "why": "pp. 20–21: 'anything' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "power-\n\nless",
+  "replace": "powerless",
+  "why": "pp. 20–21: 'powerless' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "venera-\n\ntion,",
+  "replace": "veneration,",
+  "why": "pp. 20–21: 'veneration,' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "in-\n\nability",
+  "replace": "inability",
+  "why": "pp. 20–21: 'inability' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "immea-\n\nsurably",
+  "replace": "immeasurably",
+  "why": "pp. 20–21: 'immeasurably' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "visi-\n\nble",
+  "replace": "visible",
+  "why": "pp. 20–21: 'visible' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "Augus-\n\ntine",
+  "replace": "Augustine",
+  "why": "pp. 20–21: 'Augustine' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "words of Job: * “ Who doth",
+  "replace": "words of Job: “Who doth",
+  "why": "p. 20: footnote call mark leaked into the text; removed. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "St. Augustine lias said",
+  "replace": "St. Augustine has said",
+  "why": "p. 21: 'has' misread 'lias'. Checked against the page image."
+ },
+ {
+  "passage": "0008",
+  "continues": true,
+  "why": "p. 21: the passage starts mid-word, continuing the previous passage's last paragraph (no indent in print)."
+ },
+ {
+  "passage": "0008",
+  "find": "in-\n\nfinite",
+  "replace": "infinite",
+  "why": "pp. 21–22: 'infinite' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0008",
+  "find": "ele-\n\nment,",
+  "replace": "element,",
+  "why": "pp. 21–22: 'element,' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0008",
+  "find": "mil-\n\nlions",
+  "replace": "millions",
+  "why": "pp. 21–22: 'millions' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0008",
+  "find": "ef-\n\nfects",
+  "replace": "effects",
+  "why": "pp. 21–22: 'effects' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0008",
+  "find": "centre of the soul.”*",
+  "replace": "centre of the soul.”",
+  "why": "p. 21: footnote call mark leaked into the text; removed. Checked against the page image."
+ },
+ {
+  "passage": "0008",
+  "find": "in a single, instant",
+  "replace": "in a single instant",
+  "why": "p. 22: stray comma (speck) after 'single'; removed. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "continues": true,
+  "why": "p. 22: the passage starts mid-word, continuing the previous passage's last paragraph (no indent in print)."
+ },
+ {
+  "passage": "0009",
+  "find": "admi-\n\nration",
+  "replace": "admiration",
+  "why": "pp. 22–23: 'admiration' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "re-\n\nflections",
+  "replace": "reflections",
+  "why": "pp. 22–23: 'reflections' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "in-\n\ncomprehensibility",
+  "replace": "incomprehensibility",
+  "why": "pp. 22–23: 'incomprehensibility' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "en-\n\ndeavors",
+  "replace": "endeavors",
+  "why": "pp. 22–23: 'endeavors' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "ex-\n\ncels",
+  "replace": "excels",
+  "why": "pp. 22–23: 'excels' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "hea-\n\nven,",
+  "replace": "heaven,",
+  "why": "pp. 22–23: 'heaven,' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "no-\n\nthing",
+  "replace": "nothing",
+  "why": "pp. 22–23: 'nothing' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "Con-\n\nsequently",
+  "replace": "Consequently",
+  "why": "pp. 22–23: 'Consequently' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "Doc-\n\ntor,",
+  "replace": "Doctor,",
+  "why": "pp. 22–23: 'Doctor,' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "man-\n\nner,",
+  "replace": "manner,",
+  "why": "pp. 22–23: 'manner,' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "l, infi-\n\nnitely",
+  "replace": "l, infinitely",
+  "why": "pp. 22–23: 'infinitely' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "infi-\n\nnitely",
+  "replace": "infinitely",
+  "why": "pp. 22–23: 'infinitely' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "continues": true,
+  "why": "p. 23: the passage starts mid-word, continuing the previous passage's last paragraph (no indent in print)."
+ },
+ {
+  "passage": "0010",
+  "find": "ser-\n\nvice!",
+  "replace": "service!",
+  "why": "pp. 23–25: 'service!' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "find": "plea-\n\nsure,",
+  "replace": "pleasure,",
+  "why": "pp. 23–25: 'pleasure,' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "find": "So-\n\nvereign",
+  "replace": "Sovereign",
+  "why": "pp. 23–25: 'Sovereign' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "find": "incompre-\n\nhensible",
+  "replace": "incomprehensible",
+  "why": "pp. 23–25: 'incomprehensible' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "find": "stu-\n\npidity!",
+  "replace": "stupidity!",
+  "why": "pp. 23–25: 'stupidity!' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "find": "propor-\n\ntioned",
+  "replace": "proportioned",
+  "why": "pp. 23–25: 'proportioned' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "find": "obliga-\n\ntions",
+  "replace": "obligations",
+  "why": "pp. 23–25: 'obligations' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "find": "im-\n\nperfections",
+  "replace": "imperfections",
+  "why": "pp. 23–25: 'imperfections' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "continues": true,
+  "why": "p. 25: the passage starts mid-word, continuing the previous passage's last paragraph (no indent in print)."
+ },
+ {
+  "passage": "0011",
+  "find": "re-\n\ngarded",
+  "replace": "regarded",
+  "why": "pp. 25–26: 'regarded' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "defor-\n\nmity,",
+  "replace": "deformity,",
+  "why": "pp. 25–26: 'deformity,' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "re-\n\nvolt",
+  "replace": "revolt",
+  "why": "pp. 25–26: 'revolt' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "ob-\n\nligations",
+  "replace": "obligations",
+  "why": "pp. 25–26: 'obligations' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "in-\n\nnumerable",
+  "replace": "innumerable",
+  "why": "pp. 25–26: 'innumerable' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "ingra-\n\ntitude",
+  "replace": "ingratitude",
+  "why": "pp. 25–26: 'ingratitude' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "chil-\n\ndren",
+  "replace": "children",
+  "why": "pp. 25–26: 'children' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "be-\n\ning?",
+  "replace": "being?",
+  "why": "pp. 25–26: 'being?' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "have I sinned/5* though",
+  "replace": "have I sinned,” though",
+  "why": "p. 25: closing ',”' misread '/5' and the footnote mark '*' removed. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "WE are obliged to practise virtue and keep\n\nGod’s commandments not only because\n\nof what God is in Himself, but because\n\nof what He is to us",
+  "replace": "We are obliged to practise virtue and keep God’s commandments not only because of what God is in Himself, but because of what He is to us",
+  "why": "p. 26: chapter's first word printed in capitals (drop cap) written in normal case; and a blank line where the print has no indent (one printed paragraph split at a line end); joined. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": " 0 God!",
+  "replace": " O God!",
+  "why": "pp. 25–26: the interjection 'O' misread as the figure '0'. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "continues": true,
+  "why": "p. 26: the passage starts mid-word, continuing the previous passage's last paragraph (no indent in print)."
+ },
+ {
+  "passage": "0012",
+  "find": "innu-\n\nmerable",
+  "replace": "innumerable",
+  "why": "pp. 26–27: 'innumerable' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "dis-\n\nobedience",
+  "replace": "disobedience",
+  "why": "pp. 26–27: 'disobedience' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "fool-\n\nish",
+  "replace": "foolish",
+  "why": "pp. 26–27: 'foolish' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "Know-\n\ning",
+  "replace": "Knowing",
+  "why": "pp. 26–27: 'Knowing' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "tho>e who receive",
+  "replace": "those who receive",
+  "why": "p. 26: 'those' misread 'tho>e'. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "where is my fear? ” * Another",
+  "replace": "where is my fear? ” Another",
+  "why": "p. 27: footnote call mark leaked into the text; removed. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "and created thee? ” f This",
+  "replace": "and created thee? ” This",
+  "why": "p. 27: footnote call mark leaked into the text; removed. (read 'f') Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": " 0 fool",
+  "replace": " O fool",
+  "why": "pp. 26–27: the interjection 'O' misread as the figure '0'. Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "continues": true,
+  "why": "p. 27: the passage starts mid-word, continuing the previous passage's last paragraph (no indent in print)."
+ },
+ {
+  "passage": "0013",
+  "find": "exa-\n\nmine",
+  "replace": "examine",
+  "why": "pp. 27–29: 'examine' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": "crea-\n\nture",
+  "replace": "creature",
+  "why": "pp. 27–29: 'creature' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": "no-\n\nthing",
+  "replace": "nothing",
+  "why": "pp. 27–29: 'nothing' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": "knowl-\n\nedge",
+  "replace": "knowledge",
+  "why": "pp. 27–29: 'knowledge' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": "bene-\n\nfits",
+  "replace": "benefits",
+  "why": "pp. 27–29: 'benefits' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": "I made myself.” * This",
+  "replace": "I made myself.” This",
+  "why": "p. 28: footnote call mark leaked into the text; removed. Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": "my Lord and my. God!",
+  "replace": "my Lord and my God!",
+  "why": "p. 28: stray full stop (speck) after 'my'; removed. Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": "by whom I 'live",
+  "replace": "by whom I live",
+  "why": "p. 28: stray mark (speck) before 'live'; removed. Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": "o, 0 Lord! ",
+  "replace": "o, O Lord! ",
+  "why": "pp. 27–29: the interjection 'O' misread as the figure '0'. Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": " 0 my G",
+  "replace": " O my G",
+  "why": "pp. 27–29: the interjection 'O' misread as the figure '0'. Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": " 0 Lord",
+  "replace": " O Lord",
+  "why": "pp. 27–29: the interjection 'O' misread as the figure '0'. Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": " 0 my C",
+  "replace": " O my C",
+  "why": "pp. 27–29: the interjection 'O' misread as the figure '0'. Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": " 0 my L",
+  "replace": " O my L",
+  "why": "pp. 27–29: the interjection 'O' misread as the figure '0'. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "continues": true,
+  "why": "p. 29: the passage starts mid-word, continuing the previous passage's last paragraph (no indent in print)."
+ },
+ {
+  "passage": "0014",
+  "find": "t He com-\n\nmanded",
+  "replace": "t He commanded",
+  "why": "pp. 29–30: 'commanded' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "com-\n\nmanded",
+  "replace": "commanded",
+  "why": "pp. 29–30: 'commanded' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "con-\n\nsecrate",
+  "replace": "consecrate",
+  "why": "pp. 29–30: 'consecrate' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "vic-\n\ntory",
+  "replace": "victory",
+  "why": "pp. 29–30: 'victory' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "con-\n\ntinual",
+  "replace": "continual",
+  "why": "pp. 29–30: 'continual' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "sensi-\n\nble",
+  "replace": "sensible",
+  "why": "pp. 29–30: 'sensible' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "there-\n\nfore",
+  "replace": "therefore",
+  "why": "pp. 29–30: 'therefore' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0015",
+  "continues": true,
+  "why": "p. 30: the passage starts mid-word, continuing the previous passage's last paragraph (no indent in print)."
+ },
+ {
+  "passage": "0015",
+  "find": "un-\n\ngrateful,",
+  "replace": "ungrateful,",
+  "why": "p. 30: 'ungrateful,' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0015",
+  "find": "par-\n\nticularly",
+  "replace": "particularly",
+  "why": "p. 30: 'particularly' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0015",
+  "find": " 0 man!",
+  "replace": " O man!",
+  "why": "p. 30: the interjection 'O' misread as the figure '0'. Checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "and per-\n\nThe Sinner’s Guide.",
+  "replace": "and per-",
+  "why": "p. 31: running head 'The Sinner’s Guide.' of p. 32 leaked after the page's last word ('per-'); removed. Checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "na-\n\nture.",
+  "replace": "nature.",
+  "why": "pp. 31–32: 'nature.' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "ob-\n\nligation",
+  "replace": "obligation",
+  "why": "pp. 31–32: 'obligation' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "crea-\n\ntures",
+  "replace": "creatures",
+  "why": "pp. 31–32: 'creatures' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "de-\n\nveloped,",
+  "replace": "developed,",
+  "why": "pp. 31–32: 'developed,' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0017",
+  "continues": true,
+  "why": "p. 32: the passage starts mid-word, continuing the previous passage's last paragraph (no indent in print)."
+ },
+ {
+  "passage": "0017",
+  "find": "be-\n\ning.",
+  "replace": "being.",
+  "why": "pp. 32–33: 'being.' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0017",
+  "find": "un-\n\nceasing",
+  "replace": "unceasing",
+  "why": "pp. 32–33: 'unceasing' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0017",
+  "find": " 0 rati",
+  "replace": " O rati",
+  "why": "pp. 32–33: the interjection 'O' misread as the figure '0'. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "satis-\n\nfies",
+  "replace": "satisfies",
+  "why": "pp. 33–34: 'satisfies' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "de-\n\nspoiled",
+  "replace": "despoiled",
+  "why": "pp. 33–34: 'despoiled' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "over-\n\nflowing",
+  "replace": "overflowing",
+  "why": "pp. 33–34: 'overflowing' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "Thy commandments.” *",
+  "replace": "Thy commandments.”",
+  "why": "p. 33: footnote call mark leaked into the text; removed. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "great riches.” f Eich indeed",
+  "replace": "great riches.” Rich indeed",
+  "why": "p. 33: footnote mark '†' (read 'f') removed and 'Rich' misread 'Eich'. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": " 0 Lord",
+  "replace": " O Lord",
+  "why": "pp. 33–34: the interjection 'O' misread as the figure '0'. Checked against the page image."
+ },
+ {
+  "passage": "0019",
+  "continues": true,
+  "why": "p. 34: the passage starts mid-word, continuing the previous passage's last paragraph (no indent in print)."
+ },
+ {
+  "passage": "0019",
+  "find": "PRESERVA-\n\nTION,",
+  "replace": "PRESERVATION,",
+  "why": "pp. 34–35: 'PRESERVATION,' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0019",
+  "find": "crea-\n\ntion.",
+  "replace": "creation.",
+  "why": "pp. 34–35: 'creation.' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0019",
+  "find": "OBLIGES US TO\n\nSERVE god: THE BENEFIT",
+  "replace": "OBLIGES US TO SERVE GOD: THE BENEFIT",
+  "why": "p. 34: chapter title split over two paragraphs and 'GOD' printed in capitals read 'god'; joined and corrected. Checked against the page image."
+ },
+ {
+  "passage": "0019",
+  "find": "HIS PROVI-DENCE.",
+  "replace": "HIS PROVIDENCE.",
+  "why": "p. 34: chapter title 'PROVIDENCE' broken at a line end ('PROVI-/DENCE'); joined. Checked against the page image."
+ },
+ {
+  "passage": "0019",
+  "find": "ANOTHER motive which obliges man to\n\nserve God is the benefit of preservation.\n\nGod gave you being, and still preserves\n\nit to you",
+  "replace": "Another motive which obliges man to serve God is the benefit of preservation. God gave you being, and still preserves it to you",
+  "why": "p. 34: chapter's first word printed in capitals (drop cap) written in normal case; and a blank line where the print has no indent (one printed paragraph split at a line end); joined. Checked against the page image."
+ },
+ {
+  "passage": "0019",
+  "find": "words to him wTho held",
+  "replace": "words to him who held",
+  "why": "p. 35: 'who' misread 'wTho'. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "con-\n\nspired",
+  "replace": "conspired",
+  "why": "pp. 35–36: 'conspired' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "bene-\n\nfits",
+  "replace": "benefits",
+  "why": "pp. 35–36: 'benefits' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "pos-\n\nsessions,",
+  "replace": "possessions,",
+  "why": "pp. 35–36: 'possessions,' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "continues": true,
+  "why": "p. 36: the passage starts mid-word, continuing the previous passage's last paragraph (no indent in print)."
+ },
+ {
+  "passage": "0022",
+  "continues": true,
+  "why": "p. 37: the passage starts mid-word, continuing the previous passage's last paragraph (no indent in print)."
+ },
+ {
+  "passage": "0022",
+  "find": "ad-\n\ndresses",
+  "replace": "addresses",
+  "why": "pp. 37–38: 'addresses' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "appreci-\n\nated",
+  "replace": "appreciated",
+  "why": "pp. 37–38: 'appreciated' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "know-\n\nledge,",
+  "replace": "knowledge,",
+  "why": "pp. 37–38: 'knowledge,' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "insensible tQ so many",
+  "replace": "insensible to so many",
+  "why": "p. 37: 'to' misread 'tQ'. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "the debt yon thence",
+  "replace": "the debt you thence",
+  "why": "p. 38: 'you' misread 'yon'. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "must recognize Hjs power",
+  "replace": "must recognize His power",
+  "why": "p. 38: 'His' (damaged 'i', read 'Hjs'); corrected. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "But when be wishes",
+  "replace": "But when he wishes",
+  "why": "p. 38: 'he' misread 'be'. Checked against the page image."
+ },
+ {
+  "passage": "0023",
+  "continues": true,
+  "why": "p. 38: the passage starts mid-word, continuing the previous passage's last paragraph (no indent in print)."
+ },
+ {
+  "passage": "0023",
+  "find": "benefac-\n\ntor?",
+  "replace": "benefactor?",
+  "why": "pp. 38–39: 'benefactor?' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0023",
+  "find": "adds: 4 4 When you",
+  "replace": "adds: “When you",
+  "why": "p. 38: opening quotation mark misread '4 4'. Checked against the page image."
+ },
+ {
+  "passage": "0024",
+  "continues": true,
+  "why": "p. 39: the passage starts mid-word, continuing the previous passage's last paragraph (no indent in print)."
+ },
+ {
+  "passage": "0024",
+  "find": "crea-\n\ntures",
+  "replace": "creatures",
+  "why": "pp. 39–40: 'creatures' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0024",
+  "find": "kind-\n\nness,",
+  "replace": "kindness,",
+  "why": "pp. 39–40: 'kindness,' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0024",
+  "find": "recogniz-\n\ning",
+  "replace": "recognizing",
+  "why": "pp. 39–40: 'recognizing' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0024",
+  "find": "re-\n\nleased",
+  "replace": "released",
+  "why": "pp. 39–40: 'released' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0024",
+  "find": "con-\n\ntinued",
+  "replace": "continued",
+  "why": "pp. 39–40: 'continued' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0024",
+  "find": "an-\n\nother",
+  "replace": "another",
+  "why": "pp. 39–40: 'another' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0024",
+  "find": "to any one. — A like instance",
+  "replace": "to any one.\n\nA like instance",
+  "why": "p. 40: a new printed paragraph (indented) starts at 'A like instance'; the '—' is a pen mark in the margin. Split and the mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "continues": true,
+  "why": "p. 40: the passage starts mid-word, continuing the previous passage's last paragraph (no indent in print)."
+ },
+ {
+  "passage": "0025",
+  "find": "grati-\n\ntude",
+  "replace": "gratitude",
+  "why": "pp. 40–42: 'gratitude' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "imme-\n\ndiately",
+  "replace": "immediately",
+  "why": "pp. 40–42: 'immediately' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "pos-\n\nsessing",
+  "replace": "possessing",
+  "why": "pp. 40–42: 'possessing' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "weak-\n\nen",
+  "replace": "weaken",
+  "why": "pp. 40–42: 'weaken' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "Pliny, in\n\nThe Sinner's Guide.\n\nhis \" Natural History,\"* tells",
+  "replace": "Pliny, in his “Natural History,” tells",
+  "why": "pp. 40–41: running head 'The Sinner’s Guide.' leaked between the pages, splitting one paragraph; removed and joined, and the footnote mark '*' after 'History,”' removed. Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "continues": true,
+  "why": "p. 42: the passage starts mid-word, continuing the previous passage's last paragraph (no indent in print)."
+ },
+ {
+  "passage": "0026",
+  "find": "offen-\n\nces",
+  "replace": "offences",
+  "why": "pp. 42–43: 'offences' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "ingra-\n\ntitude,”",
+  "replace": "ingratitude,”",
+  "why": "pp. 42–43: 'ingratitude,”' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "for-\n\nget",
+  "replace": "forget",
+  "why": "pp. 42–43: 'forget' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "benefac-\n\ntor",
+  "replace": "benefactor",
+  "why": "pp. 42–43: 'benefactor' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "sove-\n\nreign,",
+  "replace": "sovereign,",
+  "why": "pp. 42–43: 'sovereign,' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "re-\n\nceived",
+  "replace": "received",
+  "why": "pp. 42–43: 'received' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "glut-\n\ntony",
+  "replace": "gluttony",
+  "why": "pp. 42–43: 'gluttony' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "crea-\n\ntures",
+  "replace": "creatures",
+  "why": "pp. 42–43: 'creatures' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "so bountiful a Benefactor. If it be so great",
+  "replace": "so bountiful a Benefactor.\n\nIf it be so great",
+  "why": "p. 42: a new printed paragraph (indented) starts at 'If it be so great'; split. Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "you have re- ceived from Him",
+  "replace": "you have received from Him",
+  "why": "p. 42: 'received' broken at a line end ('re-/ceived'); joined. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "continues": true,
+  "why": "p. 43: the passage starts mid-word, continuing the previous passage's last paragraph (no indent in print)."
+ },
+ {
+  "passage": "0027",
+  "find": "in-\n\ncrease",
+  "replace": "increase",
+  "why": "pp. 43–44: 'increase' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "adorn-\n\nments,",
+  "replace": "adornments,",
+  "why": "pp. 43–44: 'adornments,' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "un-\n\nder",
+  "replace": "under",
+  "why": "pp. 43–44: 'under' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "per-\n\nverted",
+  "replace": "perverted",
+  "why": "pp. 43–44: 'perverted' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "in-\n\nstead",
+  "replace": "instead",
+  "why": "pp. 43–44: 'instead' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "recom-\n\nmended",
+  "replace": "recommended",
+  "why": "pp. 43–44: 'recommended' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "con-\n\ntinue",
+  "replace": "continue",
+  "why": "pp. 43–44: 'continue' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "up-\n\non",
+  "replace": "upon",
+  "why": "pp. 43–44: 'upon' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "hav-\n\ning",
+  "replace": "having",
+  "why": "pp. 43–44: 'having' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "BENE-\n\nFIT",
+  "replace": "BENEFIT",
+  "why": "pp. 44–45: 'BENEFIT' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "our-\n\nselves",
+  "replace": "ourselves",
+  "why": "pp. 44–45: 'ourselves' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "incompre-\n\nhensible",
+  "replace": "incomprehensible",
+  "why": "pp. 44–45: 'incomprehensible' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "there-\n\nby",
+  "replace": "thereby",
+  "why": "pp. 44–45: 'thereby' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "mys-\n\ntery?",
+  "replace": "mystery?",
+  "why": "pp. 44–45: 'mystery?' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "ingrati-\n\ntude,",
+  "replace": "ingratitude,",
+  "why": "pp. 44–45: 'ingratitude,' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "CHAPTER IY.",
+  "replace": "CHAPTER IV.",
+  "why": "p. 44: chapter numeral 'IV' misread 'IY'. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "LET us now consider the supreme benefit of\n\ndivine love, the redemption of man. But\n\nI feel myself so unworthy, so unfitted to\n\nspeak of such a mj^stery",
+  "replace": "Let us now consider the supreme benefit of divine love, the redemption of man. But I feel myself so unworthy, so unfitted to speak of such a mystery",
+  "why": "p. 44: chapter's first word printed in capitals (drop cap) written in normal case; 'mystery' misread 'mj^stery'; and a blank line where the print has no indent (one printed paragraph split at a line end); joined. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "Hid not man, in his lethargy",
+  "replace": "Did not man, in his lethargy",
+  "why": "p. 44: 'Did' misread 'Hid'. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "supreme benefit of Bedemption?",
+  "replace": "supreme benefit of Redemption?",
+  "why": "p. 45: 'Redemption' misread 'Bedemption'. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "By a single act of Ilis will",
+  "replace": "By a single act of His will",
+  "why": "p. 45: 'His' misread 'Ilis'. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": " 0 my G",
+  "replace": " O my G",
+  "why": "pp. 44–45: the interjection 'O' misread as the figure '0'. Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "continues": true,
+  "why": "p. 45: the passage starts mid-word, continuing the previous passage's last paragraph (no indent in print)."
+ },
+ {
+  "passage": "0029",
+  "find": "re-\n\nceived",
+  "replace": "received",
+  "why": "pp. 45–47: 'received' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "sen-\n\ntence",
+  "replace": "sentence",
+  "why": "pp. 45–47: 'sentence' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "re-\n\nvolt,",
+  "replace": "revolt,",
+  "why": "pp. 45–47: 'revolt,' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "be-\n\ncomes",
+  "replace": "becomes",
+  "why": "pp. 45–47: 'becomes' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "compas-\n\nsion,",
+  "replace": "compassion,",
+  "why": "pp. 45–47: 'compassion,' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "re-\n\nsolved",
+  "replace": "resolved",
+  "why": "pp. 45–47: 'resolved' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "white as snow.” * God pronounced",
+  "replace": "white as snow.” God pronounced",
+  "why": "p. 46: footnote call mark leaked into the text; removed. Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "between God and\n\nThe Sinner's Guide.\n\nman that the Creator",
+  "replace": "between God and man that the Creator",
+  "why": "pp. 46–47: running head 'The Sinner’s Guide.' leaked between the pages, splitting one paragraph; removed and joined. Checked against the page image."
+ },
+ {
+  "passage": "0030",
+  "continues": true,
+  "why": "p. 47: the passage starts mid-word, continuing the previous passage's last paragraph (no indent in print)."
+ },
+ {
+  "passage": "0030",
+  "find": "re-\n\npaired?",
+  "replace": "repaired?",
+  "why": "pp. 47–48: 'repaired?' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0030",
+  "find": "sepa-\n\nrated",
+  "replace": "separated",
+  "why": "pp. 47–48: 'separated' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0030",
+  "find": "suffer-\n\nings",
+  "replace": "sufferings",
+  "why": "pp. 47–48: 'sufferings' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0030",
+  "find": "unit-\n\ned",
+  "replace": "united",
+  "why": "pp. 47–48: 'united' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0030",
+  "find": "mo-\n\nment",
+  "replace": "moment",
+  "why": "pp. 47–48: 'moment' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0030",
+  "find": "the sufferings of the clay.” *",
+  "replace": "the sufferings of the clay.”",
+  "why": "p. 47: footnote call mark leaked into the text; removed. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "continues": true,
+  "why": "p. 48: the passage starts mid-word, continuing the previous passage's last paragraph (no indent in print)."
+ },
+ {
+  "passage": "0031",
+  "find": "asun-\n\nder.",
+  "replace": "asunder.",
+  "why": "pp. 48–49: 'asunder.' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "receive from thy hand? ” *",
+  "replace": "receive from thy hand? ”",
+  "why": "p. 49: footnote call mark leaked into the text; removed. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "continues": true,
+  "why": "p. 49: the passage starts mid-word, continuing the previous passage's last paragraph (no indent in print)."
+ },
+ {
+  "passage": "0032",
+  "find": "circum-\n\ncised",
+  "replace": "circumcised",
+  "why": "pp. 49–50: 'circumcised' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "pov-\n\nerty",
+  "replace": "poverty",
+  "why": "pp. 49–50: 'poverty' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "vic-\n\ntim",
+  "replace": "victim",
+  "why": "pp. 49–50: 'victim' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "over-\n\nwhelmed",
+  "replace": "overwhelmed",
+  "why": "pp. 49–50: 'overwhelmed' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "look-\n\ning",
+  "replace": "looking",
+  "why": "pp. 49–50: 'looking' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "ad-\n\nmiration,",
+  "replace": "admiration,",
+  "why": "pp. 49–50: 'admiration,' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "propitia-\n\ntion",
+  "replace": "propitiation",
+  "why": "pp. 49–50: 'propitiation' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "continues": true,
+  "why": "p. 50: the passage starts mid-word, continuing the previous passage's last paragraph (no indent in print)."
+ },
+ {
+  "passage": "0033",
+  "find": ", deliv-\n\nered",
+  "replace": ", delivered",
+  "why": "pp. 50–51: 'delivered' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "under-\n\nstand",
+  "replace": "understand",
+  "why": "pp. 50–51: 'understand' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "incom-\n\nprehensible",
+  "replace": "incomprehensible",
+  "why": "pp. 50–51: 'incomprehensible' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "deliv-\n\nered",
+  "replace": "delivered",
+  "why": "pp. 50–51: 'delivered' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "Doc-\n\ntors",
+  "replace": "Doctors",
+  "why": "pp. 50–51: 'Doctors' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "exclaim wTith Hoses: “0 Lord God",
+  "replace": "exclaim with Moses: “O Lord God",
+  "why": "p. 50: 'with Moses: “O' misread 'wTith Hoses: “0'. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "and true! ” f Who would not, like Elias, J cover",
+  "replace": "and true! ” Who would not, like Elias, cover",
+  "why": "p. 50: footnote marks '†' (read 'f') and '‡' (read 'J') removed. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "While, then, wre confess",
+  "replace": "While, then, we confess",
+  "why": "p. 50: 'we' misread 'wre'. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "Oil! boundless mercy!",
+  "replace": "Oh! boundless mercy!",
+  "why": "p. 51: 'Oh' misread 'Oil'. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": " 0 Lord",
+  "replace": " O Lord",
+  "why": "pp. 50–51: the interjection 'O' misread as the figure '0'. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": " 0 best",
+  "replace": " O best",
+  "why": "pp. 50–51: the interjection 'O' misread as the figure '0'. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": " 0 good",
+  "replace": " O good",
+  "why": "pp. 50–51: the interjection 'O' misread as the figure '0'. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": " 0 fait",
+  "replace": " O fait",
+  "why": "pp. 50–51: the interjection 'O' misread as the figure '0'. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": " 0 man!",
+  "replace": " O man!",
+  "why": "pp. 50–51: the interjection 'O' misread as the figure '0'. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "celes-\n\ntial",
+  "replace": "celestial",
+  "why": "pp. 51–52: 'celestial' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "insup-\n\nportable",
+  "replace": "insupportable",
+  "why": "pp. 51–52: 'insupportable' broken at a line end, with a blank line between the halves; joined into one word in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "the ten derest of Fathers",
+  "replace": "the tenderest of Fathers",
+  "why": "p. 52: 'tenderest' split by a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": ", 0 ye cr",
+  "replace": ", O ye cr",
+  "why": "pp. 51–52: the interjection 'O' misread as the figure '0'. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": " 0 ye c",
+  "replace": " O ye c",
+  "why": "pp. 51–52: the interjection 'O' misread as the figure '0'. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": " 0 my G",
+  "replace": " O my G",
+  "why": "pp. 51–52: the interjection 'O' misread as the figure '0'. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": " 0 Lord",
+  "replace": " O Lord",
+  "why": "pp. 51–52: the interjection 'O' misread as the figure '0'. Checked against the page image."
+ }
+]
