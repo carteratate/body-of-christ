@@ -99836,6 +99836,25 @@
   "added_on": "2026-11-23"
  },
  {
+  "id": "rm-10663",
+  "scope": "class",
+  "collection": "medieval",
+  "document_id": "928c3580-57d8-5fed-8379-32a6b8163fd8",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Patmore's three notes to The Unknown Eros (printed under NOTES, called by their page, \"{29}\", \"{35}\", \"{62}\"): on the Reform Act behind \"1867\", the Alabama Treaty, and the year 1874 in which one ode was written; none a Scripture reference. Their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 3
+  },
+  "judgment": null,
+  "added_by": "5.6b",
+  "added_on": "2026-12-06"
+ },
+ {
   "id": "rm-10646",
   "scope": "class",
   "collection": "medieval",

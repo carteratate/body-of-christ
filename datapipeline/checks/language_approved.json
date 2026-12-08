@@ -2940,6 +2940,16 @@
   "sha1": "6389582c2973634ba67e9a3f365a25162ba13188"
  },
  {
+  "document_id": "928c3580-57d8-5fed-8379-32a6b8163fd8",
+  "anchor": "u2",
+  "collection": "medieval",
+  "title": "The Unknown Eros",
+  "language": "la",
+  "words": 14,
+  "starts": "unknown eros deliciae meae esse cum",
+  "sha1": "a2f85d5ce6683eedc3ee34b8eaa02f48a3636e9b"
+ },
+ {
   "document_id": "92bbeb91-9e2b-57ec-8217-f003e79c3b19",
   "anchor": "concerning-the-reply-on-the-teaching-contained-in-ordinatio-sacerdotalis/sec-0/part-5",
   "collection": "roman-curia",

@@ -241,6 +241,10 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
     "other accounts.": (
         overview("Its Conversations are attributed to Joseph de Beaufort; the close of the "
                  "Fourth draws on other accounts."),),
+    "First published in 1877; this is the third edition (1890), to which Patmore added "
+    "Amelia and his other poems in the same verse.": (
+        overview("First published in 1877; this is the third edition (1890), to which "
+                 "Patmore added Amelia and his other poems in the same verse."),),
     "Only the six poems first collected here, after his death; the rest of the selection is "
     "in his Poems, Sister Songs and New Poems.": (
         overview("Only the six poems first collected here, after his death; the rest of the "
@@ -746,6 +750,8 @@ WRITTEN_IN_ENGLISH = frozenset({
     "17a4836f-dea7-50ff-8a19-16d25163da21",   # Sister Songs: An Offering to Two Sisters
     "32673326-2dc0-5cbe-a28c-8528d3075e70",   # New Poems
     "9b979088-9281-5c1d-93d5-8802b1e44852",   # Selected Poems of Francis Thompson
+    "928c3580-57d8-5fed-8379-32a6b8163fd8",   # The Unknown Eros
+    "210db2cb-b9b9-5550-be1b-4ca40934e0a8",   # Principle in Art
 })
 
 
