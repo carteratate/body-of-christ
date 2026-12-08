@@ -58,7 +58,7 @@ ITEM_FILES = {"npnf204.xml": "5.6a", "npnf109.xml": "5.6a",
               "npnf110.xml": "5.6a", "npnf111.xml": "5.6a",
               "npnf112.xml": "5.6a", "npnf113.xml": "5.6a",
               "npnf114.xml": "5.6a", "npnf101.xml": "5.6a",
-              "npnf104.xml": "5.6a",
+              "npnf104.xml": "5.6a", "npnf105.xml": "5.6a",
               "npnf207.xml": "5.6a", "npnf208.xml": "5.6a",
               "npnf210.xml": "5.6a", "npnf212.xml": "5.6a", "npnf213.xml": "5.6a", "npnf206.xml": "5.6a", "npnf205.xml": "5.6a",
               "npnf209.xml": "5.6a", "dionysius-works.xml": "5.6a",
@@ -114,6 +114,14 @@ NOT_JUDGMENTS: dict[str, str] = {
     "cb78f0c7e159": "Augustine's editors' chapter title, Fundamental Epistle 14: doubtful",
     "ee445919f779": "Augustine's editors' chapter title, Nature of Good 31: forgive",
     "4eeb33746088": "Augustine's editors' chapter title, Nature of Good 43: attributed",
+    # 5.6a, NPNF1-05: the editors' chapter titles (the label carries them), on doctrine.
+    "7e3f6dbca208": "Augustine's editors' chapter title, Merits and Forgiveness I.22: attributed",
+    "f9aca476082b": "Augustine's editors' chapter title, Merits and Forgiveness II.54: inflicted",
+    "477079a9ce3a": "Augustine's editors' chapter title, Nature and Grace 59: attributed",
+    "b2631721f6d4": "Augustine's editors' chapter title, Grace of Christ 41: understood",
+    "cc46c68d9dc6": "Augustine's editors' chapter title, Grace of Christ 43: held",
+    "29ec8452a0a2": "Augustine's editors' chapter title, Original Sin 42: ascribed",
+    "c6120b47df3a": "Augustine's editors' chapter title, Grace and Free Will 15: profess",
     # 5.6a part 2, NPNF2-06: Fremantle's summaries over the letters and treatises (cut), on
     # their content, not on who wrote them.
     "a5aeab202b9a": "Jerome's editor's summary (Letter LXI): repent",

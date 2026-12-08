@@ -40,7 +40,7 @@ from ingest import npnf204
 from ingest.papal_common import (CONTENTS_HEADING, PUBLICATION_NOTE, TRANSLATION_NOTE,
                                  contents_line, signed_notes)
 from ingest.church_fathers import (_NPNF_CARRIED, _ORDER_MARKED, _REPLACED_WORKS, REPLACING_WORKS,
-                                    _cut_order_marks, space_notes)
+                                    _NPNF105_INLINE_CHAPTER, _cut_order_marks, space_notes)
 from ingest.editorial import (_LEAD_MAX_CHARS, CHAPTER_TITLE_LINE, CHAPTER_TITLE_WORKS,
                               PLAIN_CALLERS)
 from ingest.editorial_keep import kept_quotes, quoted_text
@@ -277,6 +277,8 @@ VOLUME_SCOPE = {f"../{theologians.SOURCE_DIR}/anselm-devotions.xml": theologians
                 "npnf114.xml": ("iv", "v"), "npnf101.xml": ("vii.1",),
                 "npnf104.xml": ("iv.iv", "iv.v", "iv.vi", "iv.vii", "iv.viii", "iv.ix", "iv.x",
                                 "v.iv", "v.v", "v.vi"),
+                "npnf105.xml": ("x", "xi", "xii", "xiii", "xiv", "xv", "xvi", "xvii", "xviii",
+                                "xix", "xx", "xxi.ii", "xxi.iii"),
                 "npnf204.xml": ("vii.ii", *npnf204.DIVS), "anf09.xml": ("xii.iv",),
                 "npnf207.xml": ("ii", "iii", "iv"),
                 "npnf208.xml": ("vii", "viii", "ix"),
@@ -408,6 +410,10 @@ def thml_units(path: str, source_file: str | None = None) -> list[SourceUnit]:
                         own = paragraph_regions[child.get("id")]
                     elif own == "body" and child.get("class") in class_regions:
                         own = class_regions[child.get("class")]
+                    if own == "body" and source_file == "npnf105.xml":
+                        # The Benedictine chapter numbers inside the text, as the adapter
+                        # cuts them ("implied. [XIV.] Now").
+                        text = _NPNF105_INLINE_CHAPTER.sub("", text)
                     if own == "body" and (mostly_foreign(text)
                                           or (source_file, div_id) in withheld
                                           or (source_file, div_id) in REPLACED_CHAPTERS):

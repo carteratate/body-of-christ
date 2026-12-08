@@ -256,6 +256,22 @@ FATHERS_DATES = {
     _CF + "npnf104/v.iv": (400, "c. 400", "III (Spanish), Augustine, p. 456"),
     _CF + "npnf104/v.v": (398, "between 398 and 401", "III (Spanish), Augustine, p. 457"),
     _CF + "npnf104/v.vi": (417, "417", "III (Spanish), Augustine, p. 458"),
+    # NPNF1-05: Augustine's anti-Pelagian works (Quasten III, Spanish, ed. Di Berardino,
+    # pp. 460-467). Predestination and Perseverance: Quasten gives no year; NPNF's contents
+    # date both 428 or 429.
+    _CF + "npnf105/x": (412, "412", "III (Spanish), Augustine, p. 460"),
+    _CF + "npnf105/xi": (412, "412, shortly after On the Merits", "III (Spanish), Augustine, p. 461"),
+    _CF + "npnf105/xii": (415, "c. 415", "III (Spanish), Augustine, p. 461"),
+    _CF + "npnf105/xiii": (415, "c. 415", "III (Spanish), Augustine, p. 462"),
+    _CF + "npnf105/xiv": (417, "end of 417", "III (Spanish), Augustine, p. 462"),
+    _CF + "npnf105/xv": (418, "mid-418", "III (Spanish), Augustine, p. 463"),
+    _CF + "npnf105/xvi": (419, "419 (Book I) and 420 (Book II)", "III (Spanish), Augustine, p. 464"),
+    _CF + "npnf105/xvii": (420, "c. 420", "III (Spanish), Augustine, p. 463"),
+    _CF + "npnf105/xviii": (420, "c. 420", "III (Spanish), Augustine, p. 464"),
+    _CF + "npnf105/xix": (426, "c. 426", "III (Spanish), Augustine, p. 466"),
+    _CF + "npnf105/xx": (426, "c. 426 or 427, shortly after On Grace and Free Will", "III (Spanish), Augustine, p. 466"),
+    _CF + "npnf105/xxi.ii": (428, "428 or 429", "III (Spanish), Augustine, p. 467; year from NPNF1-05's contents"),
+    _CF + "npnf105/xxi.iii": (428, "428 or 429", "III (Spanish), Augustine, p. 467; year from NPNF1-05's contents"),
     _CF + "npnf114/v": (403, "403 or 404", "II (Spanish), John Chrysostom, p. 500"),
     _CF + "npnf113/v.vi": (381, "between 381 and 398", "II (Spanish), John Chrysostom, p. 500"),
     # 5.6c: Cyril on S. John, "antes del año 429"; Quasten gives Jouassard's dating, begun
@@ -338,6 +354,8 @@ _LETTER = ("apostolic-fathers/ii.ii", "apostolic-fathers/iii.ii", "apostolic-fat
                                       "xxv.iii.iv")))
 _TREATISE = (*(f"npnf104/{k}" for k in ("iv.iv", "iv.v", "iv.vi", "iv.vii", "iv.viii",
                                           "iv.ix", "iv.x", "v.iv", "v.v")),
+             *(f"npnf105/{k}" for k in ("x", "xi", "xii", "xiii", "xiv", "xv", "xvi", "xvii",
+                                          "xviii", "xix", "xx", "xxi.ii", "xxi.iii")),
              "apostolic-fathers/viii.ii", "apostolic-fathers/viii.iii",
              "apostolic-fathers/viii.iv", "apostolic-fathers/viii.v",
              "apostolic-fathers/viii.vi", "apostolic-fathers/viii.vii",
@@ -551,6 +569,13 @@ TRANSLATION_BY_KEY = {
     **{f"church-fathers/npnf104.xml#{k}": "Albert H. Newman (1887)"
        for k in ("iv.vi", "iv.vii", "iv.x")},
     **{f"church-fathers/npnf104.xml#{k}": "J. R. King (1887)" for k in ("v.iv", "v.v", "v.vi")},
+    # NPNF1-05 (5.6a): the contents' note: Wallis translated the starred works, Holmes the
+    # rest; Warfield revised all (the credits page).
+    **{f"church-fathers/npnf105.xml#{k}": "Peter Holmes, revised by Benjamin B. Warfield (1887)"
+       for k in ("x", "xi", "xii", "xiii", "xiv", "xv", "xvi", "xvii", "xix")},
+    **{f"church-fathers/npnf105.xml#{k}":
+       "Robert Ernest Wallis, revised by Benjamin B. Warfield (1887)"
+       for k in ("xviii", "xx", "xxi.ii", "xxi.iii")},
     "church-fathers/npnf114.xml#v": "T. Keble, revised by Frederic Gardiner (1890)",
     # NPNF1-13 (5.6a): the Oxford translations (each part's title page and preface).
     "church-fathers/npnf113.xml#iii.iii": "Oxford translation, revised by Gross Alexander (1889)",
