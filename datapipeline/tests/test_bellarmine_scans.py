@@ -91,3 +91,45 @@ def test_the_art_of_dying_well_builds_from_its_checked_text():
     for p in doc.passages:
         assert not problems(p.content, (p.metadata or {}).get("headings", [])), p.anchor
         assert not any(mark in p.content for mark in ("^", "|", "*", "†", "‡")), p.anchor
+
+
+EH = B.ETERNAL_HAPPINESS
+
+
+def test_a_work_in_books_keys_its_chapters_by_book():
+    data = {"work": EH.work, "metadata": {"scan_id": "scan"}, "passages": [
+        {"id": "0001", "pages": ["v"],
+         "text": "PREFACE\n\nLast year, for my own use.\n\nBELLARMINE."},
+        {"id": "0002", "pages": ["1"], "text": "\n\n".join([
+            "THE KINGDOM OF GOD, OR THE ETERNAL HAPPINESS OF THE SAINTS.", "BOOK I.",
+            "CHAPTER I.", "THE EXTENT OF THE KINGDOM OF GOD.", "The kingdom of God is wide."])},
+        {"id": "0003", "pages": ["51"], "text": "\n\n".join([
+            "THE ETERNAL HAPPINESS OF THE SAINTS,", "BOOK II.", "CHAPTER I.",
+            "ON THE BEAUTY OF THE CITY OF GOD.", "Glorious things are said of thee."])}]}
+    trace = []
+    sections = B.sections(dataclasses.replace(EH, chapters=(1, 1)), data, trace)
+    assert [(s.key, s.label) for s in sections] == [
+        ("preface", "Preface"),
+        ("book-1/chapter-1", "Book I, Chapter I: The Extent of the Kingdom of God"),
+        ("book-2/chapter-1", "Book II, Chapter I: On the Beauty of the City of God")]
+    assert sections[2].heads == {"Book II": 1, "Chapter I": 2,
+                                 "On the Beauty of the City of God": 2}
+    assert [t for _, t, role in trace if role == "dropped"] == [
+        "THE KINGDOM OF GOD, OR THE ETERNAL HAPPINESS OF THE SAINTS.",
+        "THE ETERNAL HAPPINESS OF THE SAINTS,"]
+
+
+@pytest.mark.skipif(not (TEXTS_DIR / f"{EH.work}.json").exists(),
+                    reason="frozen OCR text not present")
+def test_the_eternal_happiness_builds_from_its_checked_text():
+    doc = B.build_document(EH)
+    assert len({p.anchor for p in doc.passages}) == len(doc.passages)
+    labels = list(dict.fromkeys(p.chapter_label for p in doc.passages))
+    assert labels[0] == "Preface" and len(labels) == 57
+    assert labels[-1] == "Book V, Chapter VIII: On the Crown"
+    text = "\n\n".join(p.content for p in doc.passages)
+    assert " \" " not in text and "THE ETERNAL HAPPINESS" not in text
+    assert "LAUS DEO" not in text and "PRINTERS" not in text
+    for p in doc.passages:
+        assert not problems(p.content, (p.metadata or {}).get("headings", [])), p.anchor
+        assert not any(mark in p.content for mark in ("^", "|", "*", "†", "‡")), p.anchor
