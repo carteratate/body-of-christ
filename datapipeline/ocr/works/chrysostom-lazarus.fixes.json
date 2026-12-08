@@ -100,5 +100,35 @@
   "find": "goaded by. pain",
   "replace": "goaded by pain",
   "why": "p. 79 prints 'by pain'; the transcription had a stray full stop (OCR 'by pain')"
+ },
+ {
+  "passage": "0098",
+  "find": "stretched forth. His hand",
+  "replace": "stretched forth His hand",
+  "why": "p. 107 prints 'stretched forth His hand'; the transcription had a stray full stop (OCR 'forth His')"
+ },
+ {
+  "passage": "0050",
+  "find": "covetous-ness",
+  "replace": "covetousness",
+  "why": "p. 51 prints 'covetous- ness', the word broken at the line's end; the transcription kept the hyphen"
+ },
+ {
+  "passage": "0009",
+  "find": "per-adventure",
+  "replace": "peradventure",
+  "why": "p. 8 prints 'per- adventure', the word broken at the line's end; the transcription kept the hyphen"
+ },
+ {
+  "passage": "0041",
+  "find": "Prom him",
+  "replace": "From him",
+  "why": "p. 39 prints 'From him' (the image; the OCR misreads it as the transcription does)"
+ },
+ {
+  "passage": "0026",
+  "find": "at a distance-To",
+  "replace": "at a distance. To",
+  "why": "p. 25 prints 'at a distance.' at the line's end, then 'To such an extent'; the transcription had a hyphen"
  }
 ]
