@@ -130,5 +130,59 @@
   "find": "at a distance-To",
   "replace": "at a distance. To",
   "why": "p. 25 prints 'at a distance.' at the line's end, then 'To such an extent'; the transcription had a hyphen"
+ },
+ {
+  "passage": "0019",
+  "find": "themselves from, worldly",
+  "replace": "themselves from worldly",
+  "why": "p. 18 prints 'from worldly'; the transcription had a stray comma"
+ },
+ {
+  "passage": "0047",
+  "find": "the rich, man may",
+  "replace": "the rich man may",
+  "why": "p. 48 prints 'the rich man may'; the transcription had a stray comma"
+ },
+ {
+  "passage": "0056",
+  "find": "we shall, be enabled",
+  "replace": "we shall be enabled",
+  "why": "p. 58 prints 'we shall be enabled'; the transcription had a stray comma"
+ },
+ {
+  "passage": "0090",
+  "find": "as having: risen",
+  "replace": "as having risen",
+  "why": "p. 98 prints 'as having risen'; the transcription had a stray colon"
+ },
+ {
+  "passage": "0087",
+  "find": "hear,them",
+  "replace": "hear them",
+  "why": "p. 96 prints 'hear them'; the transcription ran the words together with a comma"
+ },
+ {
+  "passage": "0070",
+  "find": "xl. 1,2, LXX",
+  "replace": "xl. 1, 2, LXX",
+  "why": "p. 73 prints 'xl. 1, 2, LXX.'; the transcription lost the space"
+ },
+ {
+  "passage": "0078",
+  "find": "with the sacrifices, Certain",
+  "replace": "with the sacrifices. Certain",
+  "why": "p. 82 prints 'sacrifices. Certain' (the image); the transcription had a comma"
+ },
+ {
+  "passage": "0081",
+  "find": "were shut out! It is",
+  "replace": "were shut out. It is",
+  "why": "p. 87 prints 'shut out.' (the image); the transcription had an exclamation mark"
+ },
+ {
+  "passage": "0086",
+  "find": "of honour and dishonour; and of all",
+  "replace": "of honour and dishonour, and of all",
+  "why": "p. 95 prints 'dishonour, and of all' (the image); the transcription had a semicolon"
  }
 ]
