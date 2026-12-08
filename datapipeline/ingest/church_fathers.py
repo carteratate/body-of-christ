@@ -1956,6 +1956,9 @@ def _augustine_sermon_head(filename, elem, parent_map=None) -> _Head:
 # the psalm's number. Psalm CXIX (Lat. CXVIII) is expounded in sermons by its Hebrew
 # letters ("Aleph.", "Beth."), each a work of its own after Augustine's Preface.
 _PSALM_BODY_CLASSES = frozenset({"c26", None})
+# Augustine's prayer "which he was wont to use after his Sermons", printed after Psalm CL
+# under the editors' heading and rubric: a work of its own (`_npnf108_repairs`).
+_PSALM_PRAYER = ("ii.CL", "ii.CL-p26", "ii.CL.prayer")
 _PSALM_NUMBERED = re.compile(r"^\d+\. ")
 _PSALM_NUMBER = re.compile(r"^Psalm ([IVXLC]+)\b")
 # A psalm's div ("ii.XIII", "ii.I_1"): its number is the div's. The printed line can be
@@ -2907,9 +2910,11 @@ _PSALM_NOTE_QUOTES = (
      "\u201d\u2014C.]", None),
     ("ii.CXXXIX-p2", " Lat. CXXXVIII. Sermon to the people. [The author says: \u201c",
      "\u201d\u2014C.]", None))
-# And Augustine's prayer "which he was wont to use after his Sermons", printed after Psalm
-# CL under the editors' heading and rubric: a work of its own.
-_PSALM_PRAYER = ("ii.CL", "ii.CL-p26", "ii.CL.prayer")
+
+
+_PSALM_NOTE_REFERENCE = re.compile(r"\s*\[[^\[\]]*\d[^\[\]]*\]")
+# A footnote's number printed outside its note ("the XIVth[4899]", Psalm CVIII).
+_PSALM_STRAY_CALLER = re.compile(r"\[\d+\]")
 
 
 def _npnf108_repairs(root) -> None:
@@ -2923,7 +2928,10 @@ def _npnf108_repairs(root) -> None:
         if not text.startswith(opening) or not text.rstrip().endswith(closing):
             raise ValueError(f"{pid}: Augustine's words are not printed as expected")
         lifted = Element("p", {"id": pid})
-        lifted.text = text[len(opening):len(text.rstrip()) - len(closing)]
+        # Coxe's bracketed Scripture references inside the quotation ("[Matt. xxvii. 33]")
+        # are his, as the one after it is.
+        lifted.text = _PSALM_NOTE_REFERENCE.sub(
+            "", text[len(opening):len(text.rstrip()) - len(closing)])
         note = parents[p]
         holder = parents[note]
         kids = list(holder)
@@ -2948,6 +2956,9 @@ def _npnf108_repairs(root) -> None:
             first = next(k for k, b in enumerate(blocks) if b.tag == "p"
                          and _psalm_body_block(b))
             psalm.insert(first, lifted)
+    for sup in root.iter("sup"):
+        if sup.text and _PSALM_STRAY_CALLER.search(sup.text):
+            sup.text = _PSALM_STRAY_CALLER.sub("", sup.text)
     psalm, start, prayer_id = _PSALM_PRAYER
     if prayer_id not in ids and start in ids:
         div = ids[psalm]
