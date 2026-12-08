@@ -48,6 +48,11 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+     "title": "Against Eunomius",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "ef7c21a8-92fa-51b8-823f-89094bf6f565",
      "title": "Against Heresies: Book I",
      "collection": "church-fathers"
@@ -135,6 +140,11 @@
     {
      "document_id": "2ddaa182-a332-559f-8bfb-e72b56a12953",
      "title": "Anonymous Treatise on Re-baptism",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "9e4b60bf-edbc-5b66-b10c-6b5cf90bf0b8",
+     "title": "Answer to Eunomius' Second Book",
      "collection": "church-fathers"
     },
     {
@@ -393,6 +403,11 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "56ebf57e-7d02-518a-a625-16f6a0d52654",
+     "title": "Funeral Oration on Meletius",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "0f9ffdbe-bfe3-5c23-9801-065210815ab1",
      "title": "History of the Arians",
      "collection": "church-fathers"
@@ -563,6 +578,11 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "dd71709e-fed2-5f55-bb96-2277522dcae8",
+     "title": "Letters of Gregory of Nyssa",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "e62b7a46-aaf8-5cb0-8626-1d8b63c1ede9",
      "title": "Letters of Jerome",
      "collection": "church-fathers"
@@ -628,6 +648,11 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "1bf618e3-816e-5677-84f2-f7d16b56b617",
+     "title": "On Infants' Early Deaths",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "04743982-22d0-5f60-93a9-e30656e03119",
      "title": "On Luke X. 22",
      "collection": "church-fathers"
@@ -658,6 +683,11 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "695e4fe2-be2a-5b8c-8a4a-93dc65f58265",
+     "title": "On Pilgrimages",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "b1122a44-30c6-5824-a2de-ee9a25ce4c41",
      "title": "On Rebuke and Grace",
      "collection": "church-fathers"
@@ -665,6 +695,11 @@
     {
      "document_id": "e73bb326-8ba6-5334-b79e-3a15c9892581",
      "title": "On the Apparel of Women",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "98ca77cd-b06c-5a69-8571-7fc9975e3316",
+     "title": "On the Baptism of Christ",
      "collection": "church-fathers"
     },
     {
@@ -703,6 +738,11 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "11491fa5-0d9a-5f65-8f7e-52175484e68b",
+     "title": "On the Faith, to Simplicius",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "256b8ea0-af0a-5644-8704-290aaad30766",
      "title": "On the Gift of Perseverance",
      "collection": "church-fathers"
@@ -733,13 +773,28 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "596333c7-3f29-53cc-8155-7398ecacc274",
+     "title": "On the Holy Spirit, Against the Followers of Macedonius",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "b270ebca-051e-5094-8370-758ad599d9ca",
      "title": "On the Holy Trinity",
      "collection": "church-fathers"
     },
     {
+     "document_id": "436e4909-a3be-5b31-b47d-d6aa119b5af2",
+     "title": "On the Holy Trinity, to Eustathius",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "cf235300-e37d-5a7a-a421-f50efff38355",
      "title": "On the Incarnation of the Word",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "2c14f4c6-5ff1-5898-a8e9-83db1e94170c",
+     "title": "On the Making of Man",
      "collection": "church-fathers"
     },
     {
@@ -793,6 +848,11 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "effd0138-9f39-546a-93ba-b4829b69dba4",
+     "title": "On the Soul and the Resurrection",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "c4f862d8-b1c1-5916-b52a-f6cda674f2d8",
      "title": "On the Spirit and the Letter",
      "collection": "church-fathers"
@@ -805,6 +865,16 @@
     {
      "document_id": "2374848b-cc39-59b3-9fc7-e7d9ba803790",
      "title": "On Two Souls, Against the Manichaeans",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "4767fcfc-7550-5c6f-a079-38149205c76c",
+     "title": "On Virginity",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "f3ab9da2-c104-5ea4-86dd-e1505619316a",
+     "title": "On “Not Three Gods,” to Ablabius",
      "collection": "church-fathers"
     },
     {
@@ -990,6 +1060,11 @@
     {
      "document_id": "0ef66418-ccf1-5dc5-9aae-f13a7560c1a8",
      "title": "The First Apology",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "d59e29e0-ab4c-591d-9eae-b8c3c97fa0f0",
+     "title": "The Great Catechism",
      "collection": "church-fathers"
     },
     {

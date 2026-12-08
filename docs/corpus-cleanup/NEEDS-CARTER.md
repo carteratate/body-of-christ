@@ -576,6 +576,10 @@ When Carter answers an entry, the implementer adds a line under it, `Answered <Y
   Answered 2026-12-06: credit them, reject two (Decision log "Creeds quoted in Hilary's De Synodis (5.6a)").
 - **5.6a (Hilary, NPNF2-09)** [Phase 5]. The Philippopolis creed's bishops had deposed Pope Julius, and Sardica condemned their leaders by name; Hilary quotes it in support. Cut it with a note, as Athanasius's supporting quotations are, or keep it credited? Recommended answer: cut with a note.
   Answered 2026-12-06: cut with a note (Decision log "The Philippopolis creed in Hilary's De Synodis (5.6a)").
+- **5.6a (Gregory of Nyssa, NPNF2-05)** [Phase 5]. Basil's Letters 189 and 16 are, in another translation, Gregory of Nyssa's On the Holy Trinity and a passage of his Against Eunomius X, which NPNF2-05 adds: retire Basil's copies, keep both, or leave Gregory's out? Recommended answer: retire Basil's.
+  Answered 2026-12-07: retire Basil's (Decision log "Gregory of Nyssa's texts among Basil's letters (5.6a)").
+- **5.6a (Gregory of Nyssa, NPNF2-05)** [Phase 5]. Basil's Letters 348 and 342 are Gregory of Nyssa's and 347 Stagirius's (Silvas): fix them in a follow-up PR, in this one, or leave them? Recommended answer: a follow-up PR.
+  Answered 2026-12-07: a follow-up PR (Decision log "Mislabelled letters in Basil's volume (5.6a)").
 - **5.6c** [Phase 5]. Found while starting John of the Cross (23 Nov 2026). Lewis's 1864 volumes hold four treatises with a rights row each, and their correction would cost about $3.10 (*Ascent*), $2.05 (*Spiritual Canticle*), $1.25 (*Dark Night*) and $0.95 (*Living Flame*) against the $2 per-work ceiling; the OCR tool also needs each volume's word-position file and page map, which are not vendored. Download them, raise the two ceilings, and make one PR per treatise?
   Answered 2026-11-23: download the two volumes' `_djvu.xml` and `_page_numbers.json` into `_incoming/theologians/`; the *Ascent*'s ceiling is $4 and the *Spiritual Canticle*'s $3, the others keep $2; one PR per treatise, starting with the *Ascent*.
 - **5.7** [Phase 5]. Approve the final About page wording, especially the list of excluded authors.
