@@ -12,7 +12,7 @@ import rights_inventory as R
 ENTRIES = R.load()
 # md5 of the sorted document IDs of a master build, joined with commas: the 421 live
 # documents as of 0.2. A PR that changes the published document set updates it on purpose.
-LIVE_DOCUMENT_IDS_MD5 = "a1a19b028085ed9ed32f8d91f23682b6"   # 973: 973: 5.6a adds Augustine's anti-Manichaean and anti-Donatist works (NPNF1-04) to master's 963
+LIVE_DOCUMENT_IDS_MD5 = "6126902e50f9d23938e919de5956bfd2"   # 981: the papal coverage plan's phase 4 adds 8 (Benziger's Leo XIII letters) to master's 973
 
 
 def test_every_entry_has_required_fields_and_known_status():

@@ -1,0 +1,326 @@
+[
+ {
+  "passage": "testem-benevolentiae-02",
+  "find": "opinions we have mentioned",
+  "replace": "opinions We have mentioned",
+  "why": "p. 442: misread; the print reads \"We have\" (capital)"
+ },
+ {
+  "passage": "testem-benevolentiae-03",
+  "find": "in obhvion",
+  "replace": "in oblivion",
+  "why": "p. 443: misread; the print reads \"oblivion\""
+ },
+ {
+  "passage": "testem-benevolentiae-03",
+  "find": "Christian teacliing",
+  "replace": "Christian teaching",
+  "why": "p. 443: misread; the print reads \"teaching\""
+ },
+ {
+  "passage": "testem-benevolentiae-03",
+  "find": "the Father} That they ure adapted",
+  "replace": "the Father. That they are adapted",
+  "why": "p. 443: the call of footnote 1 read as \"}\" (the print has a period); \"ure\" misread for \"are\""
+ },
+ {
+  "passage": "testem-benevolentiae-03",
+  "find": "apostles: 'Going",
+  "replace": "apostles: Going",
+  "why": "p. 443: stray mark before the italic quotation; the print has no quotation mark"
+ },
+ {
+  "passage": "testem-benevolentiae-03",
+  "find": "observe \\dl things",
+  "replace": "observe all things",
+  "why": "p. 443: misread; the print reads \"all things\""
+ },
+ {
+  "passage": "testem-benevolentiae-03",
+  "find": "behold I tbm with",
+  "replace": "behold I am with",
+  "why": "p. 443: misread; the print reads \"I am with\""
+ },
+ {
+  "passage": "testem-benevolentiae-03",
+  "find": "of the world? Wherefore",
+  "replace": "of the world. Wherefore",
+  "why": "p. 443: the call of footnote 2 read as \"?\"; the print has a period"
+ },
+ {
+  "passage": "testem-benevolentiae-03",
+  "find": "revealed.\" ^ Far",
+  "replace": "revealed.\" Far",
+  "why": "p. 443: the call of footnote 3, read into the text, taken out"
+ },
+ {
+  "passage": "testem-benevolentiae-04",
+  "find": "show^ed",
+  "replace": "showed",
+  "why": "p. 443: stray mark; the print reads \"showed\""
+ },
+ {
+  "passage": "testem-benevolentiae-04",
+  "find": "/ became all things to all men, that I might save all.* The",
+  "replace": "I became all things to all men, that I might save all. The",
+  "why": "p. 443: \"I\" misread as \"/\"; the call of footnote 4 read as \"*\", taken out"
+ },
+ {
+  "passage": "testem-benevolentiae-04",
+  "find": "same mind: ^ but",
+  "replace": "same mind: but",
+  "why": "p. 444: the call of footnote 1, read into the text, taken out"
+ },
+ {
+  "passage": "testem-benevolentiae-04",
+  "find": "Pistoia\"to",
+  "replace": "Pistoia \"to",
+  "why": "p. 444: the print has a space before the opening quotation mark"
+ },
+ {
+  "passage": "testem-benevolentiae-04",
+  "find": "to scnitin}^ the",
+  "replace": "to scrutiny the",
+  "why": "p. 444: misread; the print reads \"scrutiny\""
+ },
+ {
+  "passage": "testem-benevolentiae-05",
+  "find": "imitate that hberty",
+  "replace": "imitate that liberty",
+  "why": "p. 444: misread; the print reads \"liberty\""
+ },
+ {
+  "passage": "testem-benevolentiae-05",
+  "find": "Letter -vn-itten",
+  "replace": "Letter written",
+  "why": "p. 444: misread; the print reads \"written\""
+ },
+ {
+  "passage": "testem-benevolentiae-05",
+  "find": "to Catho-lies.",
+  "replace": "to Catholics.",
+  "why": "pp. 444–445: \"Catho-lics\" broken at the page turn and misread; the print reads \"Catholics\""
+ },
+ {
+  "passage": "testem-benevolentiae-05",
+  "find": "of soHcitude",
+  "replace": "of solicitude",
+  "why": "p. 445: misread; the print reads \"solicitude\""
+ },
+ {
+  "passage": "testem-benevolentiae-05",
+  "find": "a -wider field",
+  "replace": "a wider field",
+  "why": "p. 445: stray hyphen; the print reads \"a wider\""
+ },
+ {
+  "passage": "testem-benevolentiae-05",
+  "find": "to individuals, A preposterous",
+  "replace": "to individuals. A preposterous",
+  "why": "p. 445: the print has a period after \"individuals\""
+ },
+ {
+  "passage": "testem-benevolentiae-05",
+  "find": "if an}i;hing",
+  "replace": "if anything",
+  "why": "p. 445: misread; the print reads \"anything\""
+ },
+ {
+  "passage": "testem-benevolentiae-05",
+  "find": "The ficense",
+  "replace": "The license",
+  "why": "p. 445: misread; the print reads \"license\""
+ },
+ {
+  "passage": "testem-benevolentiae-05",
+  "find": "with fibert}^;",
+  "replace": "with liberty;",
+  "why": "p. 445: misread; the print reads \"liberty\""
+ },
+ {
+  "passage": "testem-benevolentiae-05",
+  "find": "welcome by L's,",
+  "replace": "welcome by Us,",
+  "why": "p. 445: misread; the print reads \"Us\""
+ },
+ {
+  "passage": "testem-benevolentiae-05",
+  "find": "the patrimon}^ of",
+  "replace": "the patrimony of",
+  "why": "p. 445: misread; the print reads \"patrimony\""
+ },
+ {
+  "passage": "testem-benevolentiae-06",
+  "find": "where He will} But",
+  "replace": "where He will. But",
+  "why": "p. 446: the call of footnote 1 read as \"}\"; the print has a period"
+ },
+ {
+  "passage": "testem-benevolentiae-06",
+  "find": "giving of Christ} For",
+  "replace": "giving of Christ. For",
+  "why": "p. 446: the call of footnote 2 read as \"}\"; the print has a period"
+ },
+ {
+  "passage": "testem-benevolentiae-06",
+  "find": "useless. \" If",
+  "replace": "useless. \"If",
+  "why": "p. 446: stray space inside the opening quotation mark"
+ },
+ {
+  "passage": "testem-benevolentiae-06",
+  "find": "heretical spirit.\" ' But",
+  "replace": "heretical spirit.\" But",
+  "why": "p. 446: the call of footnote 3, read into the text, taken out"
+ },
+ {
+  "passage": "testem-benevolentiae-06",
+  "find": "increase within.\" * That",
+  "replace": "increase within.\" That",
+  "why": "p. 446: the call of footnote 4, read into the text, taken out"
+ },
+ {
+  "passage": "testem-benevolentiae-06",
+  "find": "through men.\"* We",
+  "replace": "through men.\" We",
+  "why": "p. 447: the call of footnote 1, read into the text, taken out"
+ },
+ {
+  "passage": "testem-benevolentiae-06",
+  "find": "and slaughter,^ heard",
+  "replace": "and slaughter, heard",
+  "why": "p. 447: the call of footnote 2, read into the text, taken out"
+ },
+ {
+  "passage": "testem-benevolentiae-08",
+  "find": "free will\";^ the",
+  "replace": "free will\"; the",
+  "why": "p. 449: the call of footnote 1, read into the text, taken out"
+ },
+ {
+  "passage": "testem-benevolentiae-08",
+  "find": "of His Son? The",
+  "replace": "of His Son. The",
+  "why": "p. 449: the call of footnote 2 read as \"?\"; the print has a period"
+ },
+ {
+  "passage": "testem-benevolentiae-08",
+  "find": "the same forever? To",
+  "replace": "the same forever. To",
+  "why": "p. 449: the call of footnote 3 read as \"?\"; the print has a period"
+ },
+ {
+  "passage": "testem-benevolentiae-08",
+  "find": "humble of heart,* and",
+  "replace": "humble of heart, and",
+  "why": "p. 449: the call of footnote 4, read into the text, taken out"
+ },
+ {
+  "passage": "testem-benevolentiae-08",
+  "find": "unto death^ and",
+  "replace": "unto death, and",
+  "why": "p. 449: the call of footnote 5 read as \"^\"; the print has a comma"
+ },
+ {
+  "passage": "testem-benevolentiae-08",
+  "find": "and concupiscences? Would",
+  "replace": "and concupiscences. Would",
+  "why": "p. 449: the call of footnote 6 read as \"?\"; the print has a period"
+ },
+ {
+  "passage": "testem-benevolentiae-09",
+  "find": "are wTongly called",
+  "replace": "are wrongly called",
+  "why": "p. 449: misread; the print reads \"wrongly\""
+ },
+ {
+  "passage": "testem-benevolentiae-09",
+  "find": "little by Httle",
+  "replace": "little by little",
+  "why": "p. 449: misread; the print reads \"little\""
+ },
+ {
+  "passage": "testem-benevolentiae-09",
+  "find": "manner of Hfe is",
+  "replace": "manner of life is",
+  "why": "p. 450: misread; the print reads \"life\""
+ },
+ {
+  "passage": "testem-benevolentiae-09",
+  "find": "hy which Christ has set v^ free}",
+  "replace": "by which Christ has set us free.",
+  "why": "p. 450: misread; the print reads \"by which Christ has set us free.\" (the call of footnote 1 read as \"}\", taken out)"
+ },
+ {
+  "passage": "testem-benevolentiae-10",
+  "find": "religious hfe helps",
+  "replace": "religious life helps",
+  "why": "p. 450: misread; the print reads \"life\""
+ },
+ {
+  "passage": "testem-benevolentiae-10",
+  "find": "injurious to reUgious",
+  "replace": "injurious to religious",
+  "why": "p. 450: misread; the print reads \"religious\""
+ },
+ {
+  "passage": "testem-benevolentiae-10",
+  "find": "your owm United",
+  "replace": "your own United",
+  "why": "p. 450: misread; the print reads \"own\""
+ },
+ {
+  "passage": "testem-benevolentiae-10",
+  "find": "and civiUzation?",
+  "replace": "and civilization?",
+  "why": "p. 450: misread; the print reads \"civilization\""
+ },
+ {
+  "passage": "testem-benevolentiae-10",
+  "find": "be pubhcly erected",
+  "replace": "be publicly erected",
+  "why": "p. 450: misread; the print reads \"publicly\""
+ },
+ {
+  "passage": "testem-benevolentiae-10",
+  "find": "we find theml How",
+  "replace": "we find them! How",
+  "why": "p. 450: misread; the print reads \"them!\""
+ },
+ {
+  "passage": "testem-benevolentiae-10",
+  "find": "the continual jyrayer of a just man,'^ especially",
+  "replace": "the continual prayer of a just man, especially",
+  "why": "pp. 450–451: \"prayer\" misread; the call of footnote 1 after \"man,\", read into the text, taken out"
+ },
+ {
+  "passage": "testem-benevolentiae-10",
+  "find": "and concihate the",
+  "replace": "and conciliate the",
+  "why": "p. 451: misread; the print reads \"conciliate\""
+ },
+ {
+  "passage": "testem-benevolentiae-10",
+  "find": "together m one",
+  "replace": "together in one",
+  "why": "p. 451: misread; the print reads \"in one\""
+ },
+ {
+  "passage": "testem-benevolentiae-10",
+  "find": "above rehgious orders",
+  "replace": "above religious orders",
+  "why": "p. 451: misread; the print reads \"religious\""
+ },
+ {
+  "passage": "testem-benevolentiae-11",
+  "find": "not prudent. Beloved Son",
+  "replace": "not prudent, Beloved Son",
+  "why": "p. 451: the print has a comma after \"prudent\""
+ },
+ {
+  "passage": "testem-benevolentiae-12",
+  "find": "thee scattereth.\" *",
+  "replace": "thee scattereth.\"",
+  "why": "p. 452: the call of footnote 1, read into the text, taken out"
+ }
+]

@@ -7889,6 +7889,28 @@
  },
  {
   "collection": "papal-documents",
+  "path": "papal-documents/greatencyclicall00cathuoft/greatencyclicall00cathuoft_djvu.xml",
+  "sha256": "da2fc2d4b1eefae32ffc4178a7ed55b6f08e37bedf94f914feba3fb617f470a3",
+  "bytes": 9867079,
+  "url": "https://archive.org/download/greatencyclicall00cathuoft/greatencyclicall00cathuoft_djvu.xml",
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-06",
+  "role": "vendored-unregistered",
+  "note": "on disk, not read by the collection's adapter"
+ },
+ {
+  "collection": "papal-documents",
+  "path": "papal-documents/greatencyclicall00cathuoft/greatencyclicall00cathuoft_page_numbers.json",
+  "sha256": "65cee0c50b5277eab08a91f171eccfaaba365787e5d1fcce24f16e99ef797281",
+  "bytes": 100462,
+  "url": "https://archive.org/download/greatencyclicall00cathuoft/greatencyclicall00cathuoft_page_numbers.json",
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-06",
+  "role": "vendored-unregistered",
+  "note": "on disk, not read by the collection's adapter"
+ },
+ {
+  "collection": "papal-documents",
   "path": "papal-documents/in-unitate-fidei.html",
   "sha256": "acbc53f346d09324dfdbff66e64a4d832dbea4d37802c9d68b89a6237e8d4632",
   "bytes": 68015,
