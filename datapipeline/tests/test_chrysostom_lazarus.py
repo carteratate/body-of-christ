@@ -49,7 +49,5 @@ def test_the_four_discourses_build_with_the_catechisms_passage():
 
 @pytest.mark.skipif(not (TEXTS_DIR / f"{cl.WORK}.json").exists(),
                     reason="frozen OCR text not present")
-@pytest.mark.xfail(strict=True, reason="the sample waits for Carter's check (ocr serve "
-                   "chrysostom-lazarus); drop this mark when the text is refrozen at pass")
 def test_the_text_passed_its_gate():
     assert read_text(cl.WORK)["gate"] == "pass"
