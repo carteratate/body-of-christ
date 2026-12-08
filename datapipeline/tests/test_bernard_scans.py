@@ -1,7 +1,6 @@
 """St. Bernard's treatises from scanned editions (5.6c): the adapter, `ingest/bernard_scans.py`.
 The last test reads the frozen text and skips without it."""
 import dataclasses
-import re
 
 import pytest
 
