@@ -2011,6 +2011,8 @@ def test_bede_builds_the_history_without_the_editors_matter(bede):
     text = "\n".join(p.content for p in bede.passages)
     # Every bracket is Sellar's; the unclosed note on Armorica is closed and cut.
     assert "[" not in text and "]" not in text and "Editor" not in text
+    # So are his notes in parentheses, and his cross-references in V 24.
+    assert "(Note:" not in text and "(see III" not in text and "(ie Paul)" not in text
     assert "as is reported, from Armorica, possessed themselves of the southern parts" in text
     # The note callers printed as figures, and the Continuation by a later hand, are gone.
     assert not re.search(r"(Utta|Cyneburg|animal),\d", text)

@@ -760,4 +760,4 @@ Sources: Quasten vol. IV (ed. Di Berardino), read in the Spanish edition, *Patro
 
 Sources: Sellar's introduction and Bede's own last chapter (V 24) in the volume.
 
-**Rule A.** Bede is a Doctor (Leo XIII, 1899): limit 2 passes his works. The History is his and finished in 731, as he says in V 24. The Continuation printed after its closing prayer is annals by a later hand (Sellar, after Plummer), not Bede's, and is left out with the editor's note over it.
+**Rule A.** Bede is a Doctor (Leo XIII, 1899): limit 2 passes his works. The History is his and finished in 731, as he says in V 24. The Continuation printed after its closing prayer is annals continued by a later hand; the editor's note over it reports Plummer's view that the entries for 731 to 734 may be Bede's own. It is left out with that note (provisional, NEEDS-CARTER).

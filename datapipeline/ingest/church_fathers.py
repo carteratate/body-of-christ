@@ -590,6 +590,31 @@ _ALL_BRACKETS_EDITORIAL = frozenset({"bede-history.xml"})
 # An editor's note the transcription opens with "[" and never closes, by the words it ends
 # on: Sellar's note on Armorica runs into Bede's sentence in CCEL's copy, which reads "They
 # possessed" where Sellar prints "from Armorica, possessed themselves".
+# Volumes whose editor also sets notes in parentheses: Sellar's "(Note: St. Martin was
+# regarded…)", nested parentheses and all, and his "(see III,3)" and "(ie Paul)" in the list
+# of Bede's works (V 24); rule G.
+_NOTE_PARENS_FILES = frozenset({"bede-history.xml"})
+_NOTE_PAREN_OPEN = re.compile(r" ?\((?=Note:|see [IVX]|ie )")
+
+
+def _cut_note_parens(text: str) -> tuple[str, list[str]]:
+    """`text` without the editor's notes in parentheses (`_NOTE_PARENS_FILES`), each cut to
+    its balancing ")" with the space before it, and the spans cut."""
+    spans: list[str] = []
+    while (m := _NOTE_PAREN_OPEN.search(text)):
+        depth, end = 0, None
+        for k in range(m.end() - 1, len(text)):
+            depth += (text[k] == "(") - (text[k] == ")")
+            if depth == 0:
+                end = k + 1
+                break
+        if end is None:
+            raise ValueError(f"unclosed editor's note: {text[m.start():m.start() + 60]!r}")
+        spans.append(text[m.start():end].strip())
+        text = text[:m.start()] + text[end:]
+    return text, spans
+
+
 _UNCLOSED_BRACKETS = {("bede-history.xml", "v.i.i-p2"): "in possession in Britain before them. They",
                       # His cross-reference "[V, 23.]", its close read as "1".
                       ("bede-history.xml", "v.v.xxiii-p51"): "[V, 23.1"}
@@ -1394,6 +1419,11 @@ class _NpnfEditor(Editor):
                     raise ValueError(f"{block.get('id')}: {printed!r} is not printed once")
                 marked = re.sub(r"\s+".join(map(re.escape, printed.split())) + (r"\s" if printed.endswith(" ") else ""),
                                 without, marked, count=1)
+            if self.source_file in _NOTE_PARENS_FILES:
+                marked, spans = _cut_note_parens(marked)
+                if spans and id(block) not in read:
+                    edit.removed += [Removed(edit.locators[id(block)], "bracket", t)
+                                     for t in spans]
             if "[" not in marked:
                 read.add(id(block))
                 return marked, notes
