@@ -2,7 +2,7 @@
 to (5.6a part 3, `ingest/npnf110.py`):
 
     cd datapipeline
-    python3 scripts/npnf110_split_registry.py [--today YYYY-MM-DD] [--dry-run]
+    python3 scripts/npnf110_split_registry.py [--dry-run]
     python3 scripts/npnf_registry.py
 
 CCEL ran most of Homilies LIII, LIV, LVIII and LXXIX on under Homilies LII, LVII and
@@ -17,7 +17,6 @@ from __future__ import annotations
 import argparse
 import os
 import sys
-from datetime import date
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import identity  # noqa: E402
@@ -54,7 +53,7 @@ def _holder(doc, chapter: str, locator: str):
     return holders[0]
 
 
-def plan(reg: registry.WorkRegistry, doc, today: str):
+def plan(reg: registry.WorkRegistry, doc):
     built = {p.anchor for p in doc.passages}
     rows = [dict(r) for r in reg.passages]
     out = [dict(r) for r in reg.redirects
@@ -82,11 +81,10 @@ def plan(reg: registry.WorkRegistry, doc, today: str):
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    parser.add_argument("--today", default=date.today().isoformat())
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args(argv)
     reg = registry.current()
-    rows, out = plan(reg, build(), args.today)
+    rows, out = plan(reg, build())
     added = [r for r in out if r not in reg.redirects]
     for r in added:
         print(f"{r['old_anchor']} -> {r['new_anchor']}")

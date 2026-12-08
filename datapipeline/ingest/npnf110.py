@@ -10,8 +10,9 @@ between a footnote's call and the text after it, and the note there is spliced f
 pages. `prepare` puts the volume right before it is built, from the Toronto copy of the same
 printing, `selectlibraryofn10auguuoft`, read through the OCR tool:
 
-- each CCEL paragraph a loss runs through is cut at that note (`BREAKS`); a spliced note
-  goes, one that belongs to the text before it stays;
+- each CCEL paragraph a loss runs through is cut at that note, which goes: each of the five
+  is spliced from two pages' notes. The notes of the pages lost go with them, as the scan's
+  own notes are left out (the editors' notes are counted, never shown);
 - what the scan has there goes in between: the end of LII, LVII's lost page and its end,
   and the end of LXXVIII (`ocr/texts/npnf110-matthew-gaps.json`), and LIII's last pages,
   and the openings of LVIII and LXXIX (`ocr/texts/npnf110-matthew-four.json`); its first
@@ -230,11 +231,6 @@ class _Div:
             self.el.append(b)
 
 
-def _blocks_after(div: Element, block: Element) -> list:
-    kids = list(div)
-    return kids[kids.index(block) + 1:]
-
-
 def _insert_after(div: Element, block: Element, new: list) -> None:
     at = list(div).index(block) + 1
     for k, e in enumerate(new):
@@ -294,7 +290,7 @@ def prepare(root, parent_map, four: dict | None = None, gaps: dict | None = None
 
     # CCEL's Homily LVII: a page lost inside it, then its end lost and LVIII's opening.
     lv, p74, p85 = ids["iii.LV"], ids["iii.LV-p74"], ids["iii.LV-p85"]
-    tail = _cut(p74, "iii.LV-p75.4", keep=True)        # "nature," and its note stay
+    tail = _cut(p74, "iii.LV-p75.4", keep=False)       # spliced: "the Element" and "led away"'s
     middle = gaps["lvii-middle"]
     if len(middle) < 2 or not tail.text.lstrip().startswith("by wine"):
         raise ValueError("iii.LV-p74: the lost page does not fit")
@@ -304,7 +300,7 @@ def prepare(root, parent_map, four: dict | None = None, gaps: dict | None = None
     joined = _join(f"iii.LV-s{len(middle) - 1}", middle[-1], tail)
     _insert_after(lv, made[-1] if made else p74, [joined])
     SCANNED["iii.LV"].add(f"s{len(middle) - 1}")
-    tail = _cut(p85, "iii.LV-p85.1", keep=True)        # "dogs and asses," and its note stay
+    tail = _cut(p85, "iii.LV-p85.1", keep=False)       # spliced: LVII's note and LVIII's
     if not tail.text.lstrip().startswith("revealed to Peter"):
         raise ValueError("iii.LV-p85: CCEL's text after the cut is not LVIII's")
     end = gaps["lvii-end"]
