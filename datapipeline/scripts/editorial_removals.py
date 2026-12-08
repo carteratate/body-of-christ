@@ -65,7 +65,9 @@ ITEM_FILES = {"npnf204.xml": "5.6a", "npnf109.xml": "5.6a",
               "anf09.xml": "1-clement"}
 # Works whose item is not their file's, by source key: NPNF2-04's On the Incarnation is
 # 1.8d's; the volume's other works are 5.6a's.
-ITEM_KEYS = {"npnf204.xml#vii.ii": "1.8d"}
+ITEM_KEYS = {"npnf204.xml#vii.ii": "1.8d",
+             # ANF IX's own additions beside 1 Clement's replacement (5.6a).
+             "anf09.xml#xiii": "5.6a", "anf09.xml#xiv": "5.6a"}
 ITEMS = ("1.8a", "1.8b", "1.8d", "5.6a")
 REASON = "rule-g-editorial"
 TOMBSTONE = ("This passage was an editor's note and was removed because TheoCorpus shows "

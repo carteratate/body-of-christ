@@ -74,7 +74,9 @@ ITEM = "5.6a"
 # rm-19501 to rm-19799, and the two Chrysostom additions rm-19801 to rm-19999.
 # 5.6a part 2's NPNF2-09 (Hilary, John of Damascus) took rm-20001 to rm-20399.
 # 5.6a part 2's NPNF2-05 (Gregory of Nyssa) took rm-20401 to rm-20799, after NPNF2-09's.
-IDS = ((18301, 18599),)
+# ANF IX's Aristides and Scillitan martyrs (5.6a, the expansion sweep's section 5) take
+# rm-21601 to rm-21699 of part 2's second block.
+IDS = ((21601, 21699),)
 COLLECTION = "church-fathers"
 NOTE_RULE = "common._p_text_without_notes"
 NOTE_DETAIL = ("Translator and editor footnotes (ThML <note>) printed inline in the passages; "
@@ -115,6 +117,8 @@ R1_CHRYSOSTOM_112 = R1_ADDENDUM.replace("(Basil)", "(Chrysostom, NPNF1-12)")
 R1_CHRYSOSTOM_113 = R1_ADDENDUM.replace("(Basil)", "(Chrysostom, NPNF1-13)")
 R1_CHRYSOSTOM_114 = R1_ADDENDUM.replace("(Basil)", "(Chrysostom, NPNF1-14)")
 R1_ATHANASIUS = R1_ADDENDUM.replace("(Basil)", "(Athanasius, NPNF2-04)")
+R1_ANF09 = R1_ADDENDUM.replace("(Basil)", "(Aristides and the Scillitan martyrs, ANF IX)")
+QUASTEN_I = "Quasten, Patrología I (BAC 1961)"
 R1_AUGUSTINE_101 = R1_ADDENDUM.replace("(Basil)", "(Augustine, NPNF1-01)")
 R1_AUGUSTINE_104 = R1_ADDENDUM.replace("(Basil)", "(Augustine, NPNF1-04)")
 R1_HILARY = R1_ADDENDUM.replace("(Basil)", "(Hilary and John of Damascus, NPNF2-09)")
@@ -337,6 +341,21 @@ RULE_A = {
         **_DOCTOR_RULE_A,
         "decision_basis": "John of Damascus is a Doctor of the Church: limit 2 passes his "
                           f"works whatever their date ({R1_HILARY})."},
+    # ANF IX (5.6a): Aristides, "a man faithful in the profession of our religion"
+    # (Eusebius), and the anonymous record of the Scillitan martyrs (180); no act names
+    # either, so both are presumed in communion.
+    "church-fathers/anf09/xiii": {
+        **_PRESUMED, "work_date": "0124-01-01", "chronology_source": f"{QUASTEN_I}, pp. 192-195",
+        "decision_basis": "Aristides of Athens addressed the Apology to Hadrian, a Christian "
+                          "philosopher by Eusebius's account; no council or pope names him, "
+                          "so he is presumed in communion. The Syriac translation (c. 350) is "
+                          "built; the Greek reworked in Barlaam and Joasaph is not, one copy "
+                          f"kept ({R1_ANF09})."},
+    "church-fathers/anf09/xiv": {
+        **_PRESUMED, "work_date": "0180-07-17", "chronology_source": f"{QUASTEN_I}, p. 180",
+        "decision_basis": "The record of the trial of six Christians of Numidia beheaded at "
+                          "Carthage on 17 July 180, by an unknown writer, presumed in "
+                          f"communion ({R1_ANF09})."},
     **{f"church-fathers/npnf204/{div}": {
         **_DOCTOR_RULE_A,
         "decision_basis": "Athanasius is a Doctor of the Church: limit 2 passes his works "
@@ -874,7 +893,9 @@ def lifted(before: registry.WorkRegistry, staged: registry.WorkRegistry,
 
 
 # A work's translator where the volume's row names several (its title page).
-TRANSLATORS = {"npnf110.xml#iii": "George Prevost; revised by M. B. Riddle",
+TRANSLATORS = {"anf09.xml#xiii": "D. M. Kay",
+               "anf09.xml#xiv": "J. Armitage Robinson",
+               "npnf110.xml#iii": "George Prevost; revised by M. B. Riddle",
                "npnf111.xml#vi": "J. Walker, J. Sheppard and H. Browne; revised by George B. "
                                  "Stevens",
                "npnf111.xml#vii": "J. B. Morris and W. H. Simcox; revised by George B. "

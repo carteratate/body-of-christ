@@ -559,6 +559,17 @@ R1_NYSSA = f"{R1}, 5.6a addendum (Gregory of Nyssa, NPNF2-05)"
 for _div in ('viii.i', 'viii.ii', 'viii.iii', 'viii.iv', 'viii.v', 'viii.vi', 'ix.ii', 'ix.iii', 'ix.iv', 'x.ii', 'x.iii', 'xi.ii', 'xii.ii', 'xii.iii', 'xiii'):
     DOCUMENTS[f"church-fathers/npnf205/{_div}"] = {"certainty": "genuine", "basis": R1_NYSSA}
 
+# ANF IX (5.6a): Aristides's Apology (Eusebius, HE IV 3; the Syriac found by Rendel
+# Harris, 1889) and the Acts of the Scillitan martyrs, an anonymous record.
+R1_ANF09 = f"{R1}, 5.6a addendum (Aristides and the Scillitan martyrs, ANF IX)"
+DOCUMENTS["church-fathers/anf09/xiii"] = {
+    "certainty": "genuine",
+    "basis": f"Quasten, Patrología I (BAC 1961), pp. 192-195; {R1_ANF09}"}
+DOCUMENTS["church-fathers/anf09/xiv"] = {
+    "certainty": "anonymous",
+    "attribution_note": "The record of the martyrs' trial at Carthage, 17 July 180.",
+    "basis": f"Quasten, Patrología I (BAC 1961), p. 180; {R1_ANF09}"}
+
 # The Creed of Nicaea Letter 125 quotes in Greek is cut under rule E
 # (`ingest.church_fathers.NOT_ENGLISH`).
 _CREED_NOTE = ("The Creed of Nicaea, which this letter quotes in full, is omitted: the "

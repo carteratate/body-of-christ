@@ -105,8 +105,9 @@ def test_split_passages_have_complete_reader_boundaries():
     # 204 with Jerome's letters, nine treatises and prefaces (NPNF2-06);
     # 205 with Augustine's Letters (NPNF1-01); 215 with his anti-Manichaean and
     # anti-Donatist works (NPNF1-04); 219 with Hilary's three and John of Damascus's
-    # Exposition (NPNF2-09); 234 with Gregory of Nyssa's fifteen (NPNF2-05).
-    assert len(docs) == 234
+    # Exposition (NPNF2-09); 234 with Gregory of Nyssa's fifteen (NPNF2-05); 236 with ANF
+    # IX's Aristides and Scillitan martyrs.
+    assert len(docs) == 236
     for doc in docs:
         groups = defaultdict(list)
         for passage in doc.passages:
@@ -497,6 +498,9 @@ def test_volume_scope_matches_the_adapter():
     assert source_text.VOLUME_SCOPE == {
         f: (*cf.VOLUME_WORKS.get(f, ()), *(w.div for w in cf.NPNF_WORKS.get(f, ())))
         for f in files} | {f: (div,) for f, div in cf.REPLACING_WORKS} | {
+        # ANF IX: 1 Clement's text and the two works it adds, read from their text divs (the
+        # editors' title pages and introductions, and Aristides's Greek, are not read).
+        "anf09.xml": ("xii.iv", "xiii.iv", "xiv.iii"),
         # 5.6b: Webb's Devotions are read only where the adapter reads them.
         "../theologians/anselm-devotions.xml": theologians.DEVOTIONS_SCOPE,
         # 5.6b: Tauler's 1498 sermons are read only where the adapter reads them.
@@ -1885,3 +1889,18 @@ def test_npnf206_ezra_preface_keeps_its_extract(jerome):
     assert ezra and ezra[0].startswith("\u201cThe serpent may hiss")
     assert "Cut off my tongue" in ezra[0]
     assert "This Preface is addressed to Domnio" not in ezra[0]
+
+
+def test_anf09_adds_aristides_and_the_scillitan_martyrs():
+    docs = {d.metadata["source_key"].split("#")[1]: d
+            for d in build_documents(os.path.join(_SRC, "anf09.xml"))}
+    assert set(docs) == {"xii.iv", "xiii", "xiv"}               # 1 Clement still built
+    apology = docs["xiii"]
+    assert (apology.title, apology.author) == ("The Apology of Aristides the Philosopher",
+                                               "Aristides")
+    text = "\n".join(p.content for p in apology.passages)
+    assert text.startswith("Here follows the defence which Aristides")   # the Syriac
+    assert "Translated from the Syriac" not in text
+    martyrs = docs["xiv"]
+    assert martyrs.author == "Anonymous"
+    assert martyrs.passages[0].content.startswith("When Praesens, for the second time")

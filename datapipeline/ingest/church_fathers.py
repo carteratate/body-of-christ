@@ -309,6 +309,17 @@ NPNF_WORKS = {
     # Names (i.ii.xiv), the Syriac liturgy he appends, his essay on genuineness and the
     # appendices are not read. The letters keep the volume's title, so Basil's "Letters"
     # is not renamed.
+    # ANF IX (1896): two of its remains (5.6a, from the expansion sweep's section 5), each
+    # printed as one div after the editors' title page and introduction, which are not
+    # read. Aristides's Apology is built from the Syriac only: the Greek beside it is the
+    # text as reworked in the romance of Barlaam and Joasaph, one copy kept (provisional,
+    # 7 Dec 2026, as for NPNF2-13's hymn printed twice).
+    "anf09.xml": (
+        NpnfWork("xiii", "Aristides", "The Apology of Aristides the Philosopher",
+                 skip=frozenset({"xiii.i", "xiii.ii", "xiii.iii"}), style="anf09"),
+        NpnfWork("xiv", "Anonymous", "The Passion of the Scillitan Martyrs",
+                 skip=frozenset({"xiv.i", "xiv.ii"}), style="anf09"),
+    ),
     "dionysius-works.xml": tuple(
         NpnfWork(div, "Pseudo-Dionysius", title, skip=frozenset({"i.ii.xiv"}),
                  style="dionysius", letters=div == "i.iv")
@@ -1095,10 +1106,12 @@ def _section_chapters(work) -> list:
 
 
 def is_volume_work(document: Document) -> bool:
-    """Whether a document is one `VOLUME_WORKS` builds (1.8d's On the Incarnation), not one
-    of the NPNF additions beside it in the same volume."""
+    """Whether a document is one `VOLUME_WORKS` builds (1.8d's On the Incarnation) or a
+    `REPLACING_WORKS` text (ANF IX's 1 Clement), not one of the NPNF additions beside it in
+    the same volume."""
     file, _, div = document.metadata["source_key"].split("/", 1)[1].partition("#")
-    return div in VOLUME_WORKS.get(file, {})
+    return div in VOLUME_WORKS.get(file, {}) or (file, div) in REPLACING_WORKS or any(
+        old == (file, div) for old, _, _ in REPLACING_WORKS.values())
 
 
 def _volume_documents(filename, root, parent_map) -> list[Document]:
@@ -1635,6 +1648,23 @@ _DIONYSIUS_DIVISION = re.compile(r"[IVX]+\.\s")
 _DIONYSIUS_SUBJECTS = frozenset({"iii.ii.xv-p1"})    # Heavenly Hierarchy XV, unclassed
 _CAPUT = re.compile(r"^Caput ([IVXLC]+)$", re.IGNORECASE)
 _DIONYSIUS_LETTER = re.compile(r"^Letter ([IVXLC]+)\.\s*(.*)$")
+
+
+# ANF IX's single-div works: the lines over the text (the work's title, the editors'
+# "Translated from the Syriac.", a rule line, the Syriac's "Aristedes." line), which the
+# label carries; the text starts at the first paragraph in another class.
+_ANF09_LINE_CLASSES = frozenset({"c11", "c42", "Centered", "c24"})
+_ANF09_TITLES = {"xiii.iv": "The Apology, Translated from the Syriac",
+                 "xiv.iii": "The Passion of the Scillitan Martyrs"}
+
+
+def _anf09_head(filename, elem, parent_map=None) -> _Head:
+    lines = []
+    for b in direct_blocks(elem):
+        if b.get("class") not in _ANF09_LINE_CLASSES:
+            break
+        lines.append(b)
+    return _Head(None, _ANF09_TITLES[elem.get("id")], lines)
 
 
 def _dionysius_head(filename, elem, parent_map=None) -> _Head:
@@ -2254,7 +2284,7 @@ def _jerome_head(filename, elem, parent_map=None) -> _Head:
 _HEADS = {"nyssa": _nyssa_head, "hilary": _hilary_head, "jerome": _jerome_head, "ephrem": _ephrem_head, "athanasius": _athanasius_head, "basil": _basil_head, "lectures": _lecture_head, "orations": _oration_head,
           "letters207": _letter207_head, "ambrose": _ambrose_head, "leo": _leo_head,
           "pastoral": _pastoral_head, "register": _register_head,
-          "chrysostom": _chrysostom_head, "dionysius": _dionysius_head,
+          "chrysostom": _chrysostom_head, "dionysius": _dionysius_head, "anf09": _anf09_head,
           "homilies": _homily_head, "augustine-letters": _augustine_letter_head,
           "augustine-treatise": _augustine_treatise_head}
 
@@ -2772,9 +2802,13 @@ def build_documents(path: str) -> list[Document]:
                  in REPLACING_WORKS.items() if f == filename]
     if replacing:
         divs = {e.get("id"): e for e in root.iter() if e.get("id")}
-        return [d for div, author, title in replacing
+        docs = [d for div, author, title in replacing
                 if (d := _replacing_document(filename, divs[div], author, title,
                                              parent_map))]
+        # ANF IX also adds works of its own (`NPNF_WORKS`).
+        if filename in NPNF_WORKS:
+            docs += _npnf_documents(filename, root, parent_map)
+        return docs
     if filename in NPNF_WORKS:
         return _npnf_documents(filename, root, parent_map)
     single = _SINGLE_AUTHOR.get(filename)
