@@ -54,6 +54,11 @@ def test_the_preface_and_the_chapters_make_the_sections():
     ('" I am," saith he, " the way"', '"I am," saith he, "the way"'),
     ('" Whosoever shall say, it shall be done unto him: " of which faith',
      '"Whosoever shall say, it shall be done unto him:" of which faith'),
+    # A mark before a dash or a closing bracket closes, so the next spaced one opens.
+    ('" ye shall not be overcome" — to restrain the enemy: " and I will be"',
+     '"ye shall not be overcome"—to restrain the enemy: "and I will be"'),
+    ('the glory " revealed in us;") but which is a " fountain of living water,"',
+     'the glory "revealed in us;") but which is a "fountain of living water,"'),
 ])
 def test_quotation_marks_close_up(ocr, clean):
     assert B._close_up(ocr) == clean

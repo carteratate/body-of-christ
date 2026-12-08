@@ -83,7 +83,7 @@ _BOOK = re.compile(r"^BOOK ([IVX]+)\.?$")
 # The work's title printed over Book I ("THE KINGDOM OF GOD, OR THE ETERNAL HAPPINESS OF THE
 # SAINTS.") and as a half-title over each later Book ("THE ETERNAL HAPPINESS OF THE SAINTS,"),
 # left out.
-_WORK_TITLE = re.compile(r"^THE (?:KINGDOM OF GOD\b|ETERNAL HAPPINESS OF THE SAINTS[.,]?$)")
+_WORK_TITLE = re.compile(r"^THE (?:KINGDOM OF GOD, OR THE )?ETERNAL HAPPINESS OF THE SAINTS[.,]?$")
 _CHAPTER = re.compile(r"^CHAPTER ([IVXL]+)\.?$")
 
 # A note call: figures set close after a word or its punctuation ("world,1"). Dalton calls
@@ -100,10 +100,10 @@ def strip_calls(text: str) -> str:
 def _close_marks(text: str, quote: str) -> str:
     """One kind of quotation mark closed up to the words it encloses, read in order through
     the paragraph. A mark glued to the word after it (or after a dash or bracket) opens; one
-    glued to the word before it, or standing before a stop, closes; a mark inside a word is an
-    apostrophe. A mark the OCR set off by spaces on both sides opens after a colon or when no
-    quotation is open, and otherwise closes. Pairing marks in turn would flip them where one
-    quotation sits inside another."""
+    glued to the word before it (or before a dash or closing bracket), or standing before a
+    stop, closes; a mark inside a word is an apostrophe. A mark the OCR set off by spaces on
+    both sides opens after a colon or when no quotation is open, and otherwise closes. Pairing
+    marks in turn would flip them where one quotation sits inside another."""
     out: list[str] = []
     open_ = False
     i = 0
@@ -116,7 +116,7 @@ def _close_marks(text: str, quote: str) -> str:
         before = text[i - 1] if i else " "
         after = text[i + 1] if i + 1 < len(text) else " "
         loose_before = before in " —([" or i == 0
-        loose_after = after == " " or i + 1 == len(text)
+        loose_after = after in " —)" or i + 1 == len(text)
         if not loose_before and not loose_after:
             opens = None                                  # inside a word: an apostrophe
         elif loose_before and not loose_after:
@@ -255,7 +255,8 @@ def sections(work: Work, data: dict,
             trace.append((para, text, "heading"))
         elif m := _CHAPTER.match(plain):
             if not book or roman(m.group(1)) != chapter + 1 or k + 1 >= len(paras):
-                raise ValueError(f"{work.title}: {plain!r} after Book {book}, chapter {chapter}")
+                where = f"Book {book}, chapter {chapter}" if len(work.chapters) > 1 else f"chapter {chapter}"
+                raise ValueError(f"{work.title}: {plain!r} after {where}")
             chapter += 1
             counts[book - 1] = chapter
             raw = _text(paras[k + 1].text)

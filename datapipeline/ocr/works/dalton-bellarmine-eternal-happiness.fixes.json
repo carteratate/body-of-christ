@@ -9370,5 +9370,17 @@
   "find": "by Thy precious blood.\n\nLAUS DEO SEMPER.",
   "replace": "by Thy precious blood.",
   "why": "p. 260: the closing 'Laus Deo semper.' is the edition's, not Bellarmine's text; left out, as in The Art of Dying Well (rule G)."
+ },
+ {
+  "passage": "0147",
+  "find": "discoverthetruth",
+  "replace": "discover the truth",
+  "why": "Book V ch. 2: words run together by the OCR (review finding)."
+ },
+ {
+  "passage": "0147",
+  "find": "discoverthe\" precious pearl:\"",
+  "replace": "discover the \"precious pearl:\"",
+  "why": "Book V ch. 2: words run together by the OCR, which also turned the quotation mark (review finding)."
  }
 ]
