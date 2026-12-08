@@ -1624,7 +1624,9 @@ def test_ecclesiastical_hierarchy_keeps_its_divisions(dionysius):
 def test_first_clement_is_built_complete_from_anf09():
     """ANF IX's text, chapters I to LXV, under the document's frozen ID; ANF I's broken-off
     text is no longer built (Carter, 4 Dec 2026)."""
-    [clement] = build_cache.cached(build_documents, os.path.join(_SRC, "anf09.xml"))
+    # ANF IX also builds Aristides and the Scillitan martyrs (5.6a).
+    [clement] = [d for d in build_cache.cached(build_documents, os.path.join(_SRC, "anf09.xml"))
+                 if d.metadata["source_key"].endswith("#xii.iv")]
     assert (clement.id, clement.title, clement.author) == (
         "125d6898-c285-5a8a-b89b-83b88964db1a", "First Epistle to the Corinthians",
         "Clement of Rome")
