@@ -21980,6 +21980,44 @@
   "added_on": "2026-11-01"
  },
  {
+  "id": "rm-18906",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "31b86bfc-292f-5ab7-9056-59599b64a3c3",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 297
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-18911",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "31b86bfc-292f-5ab7-9056-59599b64a3c3",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 2640
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
   "id": "rm-0030",
   "scope": "class",
   "collection": "church-fathers",
@@ -44662,6 +44700,44 @@
   "added_on": "2026-11-10"
  },
  {
+  "id": "rm-18907",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "9f9e37c9-cc43-53ee-82dc-c61b22151839",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 48
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-18909",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "9f9e37c9-cc43-53ee-82dc-c61b22151839",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 490
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
   "id": "rm-14979",
   "scope": "class",
   "collection": "church-fathers",
@@ -50852,6 +50928,139 @@
   "judgment": null,
   "added_by": "5.6a",
   "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18908",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "b4f8bfec-d6b3-57b3-8d67-52de657f37c1",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 153
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-18910",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "b4f8bfec-d6b3-57b3-8d67-52de657f37c1",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 1185
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-18901",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b4f8bfec-d6b3-57b3-8d67-52de657f37c1",
+  "anchor": "vi.iv.xxiii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "42a8645db439fbd87ac882ac81d4a5416771f271",
+   "excerpt": "—Virgil’s Eclogues, iii. v. 60;"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-18902",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b4f8bfec-d6b3-57b3-8d67-52de657f37c1",
+  "anchor": "vi.iv.xxiii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "6cefc897c182ef33b047babddc03f7863537cbb5",
+   "excerpt": "—Virgil’s Georgics, ii. 325."
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-18903",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b4f8bfec-d6b3-57b3-8d67-52de657f37c1",
+  "anchor": "vi.iv.xxiii/from-p23",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "8a85bc11ad6d82793e65d821d8f0223dea414254",
+   "excerpt": "—Eclogue, ix. ver. 47."
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-18904",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b4f8bfec-d6b3-57b3-8d67-52de657f37c1",
+  "anchor": "vi.iv.xxiii/from-p23",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "4c9dbe653c47444f2e300dbaac1e6f65d8451b5a",
+   "excerpt": "—Virgil’s Æneid, viii. 320–324, Conington’s trans."
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-18905",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b4f8bfec-d6b3-57b3-8d67-52de657f37c1",
+  "anchor": "vi.iv.xxx",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "b05bec35e73dedd0ac582c9497f1dbac75c61008",
+   "excerpt": "—Lucan, Book ii. towards the end."
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
  },
  {
   "id": "rm-20522",

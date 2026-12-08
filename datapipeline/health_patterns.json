@@ -300,7 +300,10 @@
    "0e78feb8-2880-5114-abf0-c5a7b108aab1",
    "b1122a44-30c6-5824-a2de-ee9a25ce4c41",
    "e2cb4696-df8e-51dc-89e3-3647416548b5",
-   "256b8ea0-af0a-5644-8704-290aaad30766"
+   "256b8ea0-af0a-5644-8704-290aaad30766",
+   "9f9e37c9-cc43-53ee-82dc-c61b22151839",
+   "b4f8bfec-d6b3-57b3-8d67-52de657f37c1",
+   "31b86bfc-292f-5ab7-9056-59599b64a3c3"
   ],
   "authors": {
    "councils": [
@@ -982,6 +985,26 @@
     {
      "text": "And wasteful riot, whose destructive charms",
      "reason": "a line of Juvenal's sixth Satire, which Augustine quotes (Letter CXXXVIII), not a heading"
+    }
+   ],
+   "b4f8bfec-d6b3-57b3-8d67-52de657f37c1": [
+    {
+     "text": "Good Saturn, exiled from his crown",
+     "reason": "a line of Virgil's Aeneid VIII that Augustine quotes as verse (Harmony of the Gospels I.23)"
+    },
+    {
+     "text": "He brought the race to union first",
+     "reason": "a line of the same quotation of the Aeneid"
+    },
+    {
+     "text": "And willed the land wherein he lay",
+     "reason": "a line of the same quotation of the Aeneid"
+    }
+   ],
+   "31b86bfc-292f-5ab7-9056-59599b64a3c3": [
+    {
+     "text": "And for their vanquished gods, design new temples",
+     "reason": "a line of Virgil's Aeneid I that Augustine quotes as verse (Sermon XXXI)"
     }
    ],
    "846343e9-b4ec-53fd-a511-16c3c08124c3": [

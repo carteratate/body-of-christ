@@ -106,8 +106,9 @@ def test_split_passages_have_complete_reader_boundaries():
     # 205 with Augustine's Letters (NPNF1-01); 215 with his anti-Manichaean and
     # anti-Donatist works (NPNF1-04); 219 with Hilary's three and John of Damascus's
     # Exposition (NPNF2-09); 234 with Gregory of Nyssa's fifteen (NPNF2-05); 247 with
-    # Augustine's anti-Pelagian works (NPNF1-05).
-    assert len(docs) == 247
+    # Augustine's anti-Pelagian works (NPNF1-05); 250 with the Sermon on the Mount, the
+    # Harmony of the Gospels and the Sermons on Selected Lessons (NPNF1-06).
+    assert len(docs) == 250
     for doc in docs:
         groups = defaultdict(list)
         for passage in doc.passages:
@@ -1313,6 +1314,42 @@ def test_npnf105_credits_the_pelagians_augustine_answers():
     # is put back.
     assert not re.search(r"Chapter \d+ \[[IVXLC]+\.\]\u2014", text)
     assert "Howeverabsorbing" not in text
+
+
+def test_npnf106_builds_the_gospel_works_and_sermons():
+    mount, harmony, sermons = build_documents(os.path.join(_SRC, "npnf106.xml"))
+    assert (mount.title, len(mount.works)) == ("Our Lord’s Sermon on the Mount", 2)
+    assert (harmony.title, len(harmony.works)) == ("The Harmony of the Gospels", 4)
+    # Each sermon a work, by its number and the Benedictine number scholars cite.
+    titles = [w.title for w in sermons.works]
+    assert titles[0] == "Sermon I (Ben. 51)" and "Sermon XCVII (Ben. 147)" in titles
+    # Sermon LXII's bracket misprints its Benedictine number as XCII.
+    assert "Sermon LXII (Ben. 112)" in titles and titles.count("Sermon XLII (Ben. 92)") == 1
+    first = sermons.passages[0]
+    assert first.chapter_label.startswith("Sermon I (Ben. 51) · Of the agreement of the")
+    assert first.content.startswith("1. May He, beloved, fulfil your expectation")
+    assert mount.passages[0].chapter_label == "Book I · Chapter I"
+    assert harmony.passages[0].chapter_label == ("Book I · Chapter I. On the Authority of "
+                                                 "the Gospels")
+    # Maximinus the Arian, whom Sermon XC answers, is credited (Carter, 7 Dec 2026); the
+    # unnamed objectors and the pagan authors cited as witnesses stay Augustine's.
+    authors = {w.work_key: w.author for w in sermons.works}
+    credited = [p for p in sermons.passages
+                if authors.get(p.work_key, "Augustine") not in ("Augustine",)]
+    assert [authors[p.work_key] for p in credited] == ["Maximinus the Arian"]
+    assert credited[0].content.startswith("“For this reason was it said,")
+    text = "\n".join(p.content for d in (mount, harmony, sermons) for p in d.passages)
+    # The editors' heads go: the Benedictine number line, where a sermon was preached,
+    # the books' summaries.
+    assert "Benedictine Edition" not in text and "[LII. Ben.]" not in text
+    assert "Delivered at the Table of St. Cyprian" not in text
+    assert "The treatise opens with a short statement" not in text
+    # The translator's source lines under Augustine's verse quotations go.
+    assert "Conington" not in text and "Lucan, Book ii" not in text
+    # Lost spaces put back.
+    assert "earth!and" not in text and "Passion,when" not in text
+    assert "clause,\u201cas" not in text and "He,\u201cto lay" not in text
+    assert not any(",\u201cJesus" in p.chapter_label for p in sermons.passages)
 
 
 def test_npnf114_builds_the_homilies_on_john_and_hebrews():
