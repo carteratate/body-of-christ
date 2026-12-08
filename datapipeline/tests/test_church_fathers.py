@@ -1370,6 +1370,19 @@ def test_npnf108_builds_the_expositions_on_the_psalms():
     assert titles[:2] == ["Psalm I", "Psalm II"] and titles[-1] == "Psalm CL"
     assert "Psalm CXIX, Preface" in titles and "Psalm CXIX, Beth" in titles
     assert "Psalm XXXVII, Part 3" in titles and "Psalm LIX, Part 2" in titles
+    # Psalm XIII's own number, though its line prints "Psalm XII."; his closing prayer.
+    assert "Psalm XIII" in titles and len(set(titles)) == len(titles)
+    assert titles[-1] == "Prayer of St. Augustin"
+    first = {}
+    for p in psalms.passages:
+        first.setdefault(p.chapter_label, p.content)
+    # Psalm LXVI's first paragraph, set in another class; the three sermon openings the
+    # notes quote (Carter, 7 Dec 2026).
+    assert first["Psalm LXVI"].startswith("1. This Psalm hath on the title")
+    assert first["Psalm CXXXIX"].startswith("We had prepared us a short Psalm")
+    assert first["Psalm LXXXI"].startswith("We have undertaken to speak to you")
+    assert first["Psalm XLVI"].startswith("Korah is interpreted")
+    assert first["Prayer of St. Augustin"].startswith("Turn we to the Lord God")
     # Augustine's Preface to Psalm CXIX, which the editors print in a note, is his passage.
     preface = next(p for p in psalms.passages if p.chapter_label == "Psalm CXIX, Preface")
     assert preface.content.startswith("I have expounded all the rest of the Psalms")
@@ -1378,6 +1391,7 @@ def test_npnf108_builds_the_expositions_on_the_psalms():
     # The psalms' titles from Scripture and the editors' notes on them go.
     assert "To the end, a psalm of David." not in text and "The author says" not in text
     assert "saith,\u201c We" not in text and "saith, \u201cWe too have" in text
+    assert "by the \u201cbending" in text and "Which he was wont to use" not in text
 
 
 def test_npnf114_builds_the_homilies_on_john_and_hebrews():

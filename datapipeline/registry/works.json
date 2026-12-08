@@ -15031,7 +15031,7 @@
    {
     "work_key": "ii.XIII",
     "ordinal": 13,
-    "title": "Psalm XII",
+    "title": "Psalm XIII",
     "author": "Augustine",
     "certainty": null,
     "attribution_note": null,
@@ -17151,6 +17151,19 @@
     "work_key": "ii.CL",
     "ordinal": 176,
     "title": "Psalm CL",
+    "author": "Augustine",
+    "certainty": null,
+    "attribution_note": null,
+    "notes": null,
+    "date_display": null,
+    "year": null,
+    "genre": null,
+    "clavis_ref": null
+   },
+   {
+    "work_key": "ii.CL.prayer",
+    "ordinal": 177,
+    "title": "Prayer of St. Augustin",
     "author": "Augustine",
     "certainty": null,
     "attribution_note": null,
