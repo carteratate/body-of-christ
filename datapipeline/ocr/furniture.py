@@ -82,7 +82,7 @@ _LINE_START_WORD = re.compile(r"^([^\W\d_]+)")
 # The head is a whole word of two letters or more, after a space, bracket, opening mark or
 # dash: not the "s" of "God's", which an apostrophe opens.
 _LINE_END_WORD = re.compile(r"(?:^|(?<=[\s(\[“‘\"—]))([^\W\d_]{2,})$")
-_LINE_START_WORD_ONLY = re.compile(r"^([^\W\d_]+)(?=[^\w]|$)")
+_LINE_START_WHOLE_WORD = re.compile(r"^([^\W\d_]+)(?=[^\w]|$)")
 _HAS_ALNUM = re.compile(r"[^\W_]")
 # A line ending a sentence or a clause, with any closing quotation mark or bracket after it.
 _CLAUSE_END = re.compile(r"[.,;:?!][\"'”’)\]]*$")
@@ -523,7 +523,7 @@ def _lost_hyphen(text: str, piece: str, seen: Counter,
     break printed both ways ("be|loved") stays two words, logged as doubtful for the
     proofreader."""
     end = _LINE_END_WORD.search(text)
-    low = _LINE_START_WORD_ONLY.match(piece)
+    low = _LINE_START_WHOLE_WORD.match(piece)
     if not end or not low or not low.group(1)[0].islower():
         return None
     head, tail = end.group(1), low.group(1)

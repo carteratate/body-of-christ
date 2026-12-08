@@ -356,8 +356,8 @@ python3 -m ocr gate    <work>      # writes ocr_work/<work>/gate.md and check.md
 `ceiling_usd`, counting earlier runs. Only public-domain scan text goes to the provider.
 A scan whose OCR lost the hyphens the print sets at line ends (the Centenary Edition's
 Toronto scans read "Noth" / "ing") sets `lost_hyphens` in its config: such a break is joined
-where either part alone is no word, or the work prints the whole word and never the two side
-by side; a break printed both ways in the work ("be loved", "beloved") stays two words and
+where either part alone is no word, or the whole word is in the word list and the work prints
+it and never the two side by side; a break printed both ways in the work ("be loved", "beloved") stays two words and
 is logged in `cleanup.json` as doubtful, for the proofreader.
 The OCR writes nothing to the live stores; the work's adapter PR uses its text, labels
 each passage with `ocr.label.label_passage`, and pastes `gate.md`.
