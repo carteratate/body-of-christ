@@ -18468,6 +18468,24 @@
   "planned_for": null
  },
  {
+  "work": "Letters to Persons in Religion",
+  "author": "Francis de Sales",
+  "collection": "medieval",
+  "source_path": "theologians/letterstoperson00franuoft/",
+  "document_id": "4c53f2e6-cb18-5922-a96e-41b5b30b84d1",
+  "edition": "Library of St. Francis de Sales vol. IV, trans. H. B. Mackey, with an introduction by Bishop Hedley, 4th ed. (London: Burns & Oates; New York: Benziger, 1909; first ed. 1888); Internet Archive scan letterstoperson00franuoft",
+  "translator": "Henry Benedict Mackey",
+  "first_published": 1888,
+  "source_url": "https://archive.org/details/letterstoperson00franuoft",
+  "status": "pd-us-pre-1931",
+  "rights_holder": null,
+  "renewal_search": null,
+  "credit_line": "Translated by H. B. Mackey (1888)",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null
+ },
+ {
   "work": "The Grounds of Faith",
   "author": "Henry Edward Manning",
   "collection": "medieval",

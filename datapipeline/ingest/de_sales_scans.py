@@ -29,7 +29,7 @@ from headings import mark, paragraphs, with_headings  # noqa: E402
 from identity import PIECE_MARK, anchor as make_anchor  # noqa: E402
 from ingest.pieces import piece_reference  # noqa: E402
 from ingest.common import split_display_passage  # noqa: E402
-from ingest.teresa_scans import MAX_CHARS, _capitals, _numeral, roman, strip_marks  # noqa: E402
+from ingest.teresa_scans import MAX_CHARS, _capitals, roman, strip_marks  # noqa: E402
 from ingest.teresa_scans import _title as teresa_title  # noqa: E402
 from ingest.thml_doc import _clip as clip_label  # noqa: E402
 from model import Document, Passage  # noqa: E402
@@ -53,6 +53,7 @@ class Work:
     genre: str
     source: str          # the document's `source` line
     date_display: str | None = None
+    kind: str = "controversy"   # its reader: "controversy" or "letters"
 
 
 CATHOLIC_CONTROVERSY = Work(
@@ -62,7 +63,14 @@ CATHOLIC_CONTROVERSY = Work(
     "(London: Burns & Oates, 1909), Internet Archive scan, OCR checked against the page "
     "images (1.2f)",
     date_display="1595 to 1596")
-WORKS = (CATHOLIC_CONTROVERSY,)
+LETTERS = Work(
+    "mackey-letters-to-persons-in-religion", "letterstoperson00franuoft",
+    "letters-to-persons-in-religion", "Letters to Persons in Religion", 1602, "letter",
+    "H. B. Mackey, Letters to Persons in Religion, Library of St. Francis de Sales IV, 4th "
+    "ed. (London: Burns & Oates, 1909), Internet Archive scan, OCR checked against the page "
+    "images (1.2f)",
+    date_display="1602 to 1622", kind="letters")
+WORKS = (CATHOLIC_CONTROVERSY, LETTERS)
 
 _INTRO = re.compile(r"^AUTHOR'S GENERAL INTRODUCTION\.?$")
 _PART = re.compile(r"^PART ([IVX]+)\.$")
@@ -78,6 +86,41 @@ def _title_line(text: str) -> bool:
     """A line of a title set in capitals, not the next heading."""
     return _capitals(text) and not any(r.match(text) for r in (
         _PART, _ARTICLE, _CHAPTER, _INTRODUCTION, _INTRO))
+
+
+def _numeral(n: int) -> str:
+    out = ""
+    for value, letters in ((100, "C"), (90, "XC"), (50, "L"), (40, "XL"), (10, "X"), (9, "IX"), (5, "V"),
+                           (4, "IV"), (1, "I")):
+        while n >= value:
+            out += letters
+            n -= value
+    return out
+
+
+_SMALL = frozenset("a an and as at by for from in into of on or the to with".split())
+
+
+def _address_title(text: str) -> str:
+    """A letter's address in title case for its label: "To the Filles-Dieu at Paris",
+    "To Mother de Chantal, Superioress at Paris"; small words and a name's particle
+    ("de", "du", "la") lower-case, but the first word."""
+    def word(w: str, first: bool) -> str:
+        parts = []
+        for k, part in enumerate(w.split("-")):
+            low = part.lower()
+            if (not first or k) and low in _SMALL | {"de", "du", "la", "des"}:
+                parts.append(low)
+            elif m := re.fullmatch(r"([dl])['’](\w.*)", low):     # "d'Orbe"
+                parts.append(f"{m.group(1)}'{m.group(2)[:1].upper()}{m.group(2)[1:]}")
+            elif re.fullmatch(r"[IVXL]+\.?,?", part) or re.fullmatch(r"([A-Z]\.)+,?", part):
+                parts.append(part)          # a numeral, initials ("S.J.")
+            else:
+                parts.append(low[:1].upper() + low[1:] if low[:1].isalpha()
+                             else low[:2].upper() + low[2:])
+        return "-".join(parts)
+    words = text.rstrip(".").split(" ")
+    return " ".join(word(w, i == 0) for i, w in enumerate(words))
 
 
 def _plain(text: str) -> str:
@@ -166,6 +209,8 @@ def sections(work: Work, data: dict, paras: list[_Para] | None = None,
     """The work's sections; `dropped`, where given, gets each paragraph left out."""
     paras = paras if paras is not None else read_paragraphs(data)
     dropped = dropped if dropped is not None else []
+    if work.kind == "letters":
+        return letters_sections(work, paras, dropped)
     out: list[_Section] = []
     held: list[tuple[_Para, str, int]] = []      # headings waiting for their section
     part = article = 0
@@ -251,7 +296,7 @@ def sections(work: Work, data: dict, paras: list[_Para] | None = None,
 # One alone after a sentence's end that closes the paragraph ("confusion. J"), and a "J"
 # read into the word it follows ("Vincent of LerinsJ also"), which no word ends in.
 _LETTER_CALL = re.compile(r"(?<=[\w.,;:!?\"'’”)])\s[tfJ](?=\s)|(?<=[.,;:!?])[XJtf](?=\s|$)"
-                          r"|\s[tfJ](?=\))|(?<=[.!?])\s[JXtf]$|(?<=[a-z])J(?=[\s.,;:]|$)")
+                          r"|\s[tfJ](?=[)\]:;,])|(?<=[.!?])\s[JXtf]$|(?<=[a-z])J(?=[\s.,;:]|$)")
 _QUOTE_CALL = re.compile(r"\s?'{3}")
 
 
@@ -291,6 +336,133 @@ def _packed(paragraphs: list[str], heads: frozenset[str]) -> list[tuple[int, str
 
 def source_key(work: Work) -> str:
     return f"theologians/{work.scan}/{work.slug}"
+
+
+# The Letters' heads (vol. IV): "BOOK I." and its title (black letter), then the translator's
+# bracketed introduction to the Book; each letter's number ("LETTER I.", or "I." in Book V),
+# its address ("TO THE FILLES-DIEU AT PARIS.", "FROM MOTHER DE CHANTAL TO THE SAINT."), the
+# translator's bracketed notes on it, his one-paragraph summary, then the letter: its date
+# line where it has one, and the text.
+_BOOK = re.compile(r"^BOOK ([IVX]+)\.$")
+# (Book VI's Letter XX is printed "CHAPTER XX.")
+_LETTER = re.compile(r"^(?:LETTER |CHAPTER )?([IVXLC]+)\.$")
+_ADDRESS = re.compile(r"^(TO|FROM) [A-Z]")
+# A word or two in small capitals opening a letter that is not a greeting ("IN proportion",
+# "ST. PAUL, that", "I WAS pleased"), set in normal case; a greeting ("MY VERY DEAR
+# DAUGHTER — I") keeps its capitals.
+_OPENER = re.compile(r"^((?:[A-Z][A-Z'’.-]*)(?: [A-Z][A-Z'’.-]*)*)(?=[ ,;:!?]+(?:[a-z(]|[A-Z][a-z]))")
+
+
+def _opening(text: str) -> str:
+    m = _OPENER.match(text)
+    if not m or not any(c.isupper() for c in m.group(1)[1:]) and " " not in m.group(1):
+        return text
+    words = m.group(1).split(" ")
+    if words[0].endswith("."):          # "ST. PAUL", "M. MICHEL": a name
+        head = " ".join(w[:1] + w[1:].lower() for w in words)
+    else:                               # "I WAS", "TO-MORROW", "YES"
+        head = " ".join([words[0][:1] + words[0][1:].lower()]
+                        + [w if w == "I" else w.lower() for w in words[1:]])
+    return head + text[m.end():]
+
+
+def _bracketed(paras: list[_Para], k: int) -> int:
+    """The index after the bracketed note opening at `k` (one paragraph or several)."""
+    if not paras[k].text.startswith("["):
+        return k
+    start = k
+    while not paras[k].text.rstrip(" .*†‡").endswith("]"):
+        k += 1
+        if k == len(paras) or _LETTER.match(_plain(paras[k].text)) or _BOOK.match(
+                _plain(paras[k].text)):
+            raise ValueError(f"a bracket that does not close: {paras[start].text[:60]!r}")
+    return k + 1
+
+
+def letters_sections(work: Work, paras: list[_Para], dropped: list[_Para]) -> list[_Section]:
+    """A section per letter, its heading the letter's number and address; the translator's
+    notes and summary, the Books' introductions and the letters written to the Saint by
+    others ("FROM …") are left out."""
+    out: list[_Section] = []
+    held: list[tuple[_Para, str, int]] = []
+    book = 0
+    k = 0
+    while k < len(paras):
+        para = paras[k]
+        text = _plain(para.text)
+        if m := _BOOK.match(text):
+            book = roman(m.group(1))
+            held = [(para, text, 1), (paras[k + 1], _plain(paras[k + 1].text), 1)]
+            end = _bracketed(paras, k + 2)
+            dropped += paras[k + 2:end]
+            k = end
+            continue
+        if (m := _LETTER.match(text)) and k + 1 < len(paras):
+            number = roman(m.group(1))
+            k += 1
+            nxt = _plain(paras[k].text)
+            address = nxt if _ADDRESS.match(nxt) else ""
+            # An instruction headed by its subject ("ON THE VOCATION TO A RELIGIOUS LIFE.",
+            # Book V) instead of an address has no summary.
+            subject = "" if address or not _capitals(nxt) else nxt
+            head = [(para, text, 2)] + ([(paras[k], address or subject, 2)]
+                                        if address or subject else [])
+            k += 1 if address or subject else 0
+
+            def notes(k: int) -> int:
+                end = _bracketed(paras, k)
+                while end > k:                   # notes, one after another
+                    dropped.extend(paras[k:end])
+                    k, end = end, _bracketed(paras, end)
+                return k
+            k = notes(k)
+            # The translator's summary follows an address. A letter with neither address nor
+            # subject opens on the Saint's own superscription (Book II, Letter X: "Sacred
+            # challenge … to my dear daughters of the Visitation …"), which stays.
+            superscription = ""
+            if address:
+                dropped.append(paras[k])         # the summary
+                k = notes(k + 1)                 # and a note after it ("[Written with …]")
+            elif not subject:
+                superscription = strip_note_calls(paras[k].text).split(". ")[0].rstrip(".")
+            body_end = k
+            while body_end < len(paras) and not (_LETTER.match(_plain(paras[body_end].text))
+                                                 or _BOOK.match(_plain(paras[body_end].text))):
+                body_end += 1
+            if address.startswith("FROM "):
+                # A letter to the Saint, not his: left out, as Teresa's letters from others.
+                dropped += [p for p, _, _ in head] + paras[k:body_end]
+                k = body_end
+                continue
+            label = (f"Book {_numeral(book)}, "
+                     + (f"Letter {_numeral(number)}" if text.startswith(("LETTER", "CHAPTER"))
+                        else _numeral(number)))
+            title = _address_title(address or subject) if address or subject else superscription
+            section = _Section(f"book-{book}/letter-{number}",
+                               clip_label(f"{label}: {title}") if title else label, label)
+            for p, t, level in held + head:
+                section.add(p, t, level)
+            held = []
+            first = True
+            for p in paras[k:body_end]:
+                body = strip_note_calls(p.text)
+                # The date line, where there is one, comes first; then the letter opens.
+                if first and not _DATE.search(body[:90]):
+                    body, first = _opening(body), False
+                elif first and len(body) > 90:
+                    body, first = _opening(body), False
+                elif first:
+                    # The date line; its place in small capitals written plainly ("Annecy,").
+                    body = re.sub(r"^([A-Z])([A-Z]{2,})\b", lambda m: m[1] + m[2].lower(), body)
+                section.add(p, body)
+            out.append(section)
+            k = body_end
+            continue
+        raise ValueError(f"{work.title}: text outside a letter: {para.text[:60]!r}")
+    return out
+
+
+_DATE = re.compile(r"\b1[56]\d\d\b")
 
 
 def build_document(work: Work, data: dict | None = None) -> Document:
