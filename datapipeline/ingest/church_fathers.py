@@ -17,6 +17,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import unicodedata
 from dataclasses import dataclass, field, replace
 from glob import glob
 from xml.etree.ElementTree import Element, tostring
@@ -32,7 +33,7 @@ from ingest.common import (_block_text, _build_parent_map, _cf_skippable, _strip
 from ingest.editorial import (PLAIN_CALLERS, RULE_LINE, Editor, Removed, _cut_brackets, _norm,
                                _record, span_sha1, strip_editorial_lines)
 from ingest.editorial_keep import QuoteEdit, kept_quotes
-from ingest import npnf204, stromata_chadwick
+from ingest import npnf204, npnf205, npnf206, npnf209, stromata_chadwick
 from ingest.thml_doc import (LABEL_MAX_CHARS, ChapterPlan, _chapter_label, _clip,
                              distinct_titles, make_doc)
 
@@ -156,6 +157,49 @@ _LEO_SUMMARIES = frozenset(f"ii.iv.{n}" for n in (
 # the rest of this epistle see preceding Epistle IX."), and NPNF2-13's editors' divs
 # (title page, Barmby's literature list and his notes to the Pastoral Rule and Register).
 _NPNF213_SKIP = frozenset({"ii.i", "ii.ii", "ii.iii", "ii.iv", "ii.ix.vii"})
+# Augustine's letters that NPNF1-01 gives only as the translator's summary ("A short
+# letter to Paulinus and Therasia repeating the request…", "Omitted, as only a fragment
+# of the text of the letter is preserved"), by div id: their text is the editor's. Letter
+# CCXXXVII is his account of the letter with extracts of the hymn it answers; LVI and
+# LVII are printed as one line saying they are omitted.
+_AUGUSTINE_LETTER_SUMMARIES = frozenset({"LVI", *(f"vii.1.{n}" for n in (
+    "XII", "XXIV", "XXXII", "XLV", "XLIX", "LII", "LXX", "LXXX", "XCIV", "CCXXXVII"))})
+# NPNF1-04's editors' divs inside its works: each title page, the argument or preface
+# (On Two Souls and the Fundamental Epistle print their title over chapter 1 instead).
+_NPNF104_SKIP = frozenset({
+    "iv.iv.i", "iv.iv.ii", "iv.v.i", "iv.v.ii", "iv.vi.i", "iv.vii.i", "iv.viii.i",
+    "iv.ix.i", "iv.ix.ii", "iv.x.i", "iv.x.ii", "v.iv.i", "v.iv.ii", "v.v.i", "v.v.ii",
+    "v.vi.i", "v.vi.ii"})
+# The books of On Baptism and the Answer to Petilian, each a work (D6): {work div: ((first
+# chapter div, (work key, title)), …)}.
+_NPNF104_BOOKS = {
+    "v.iv": tuple((f"v.iv.{d}", (f"v.iv.{d}", f"Book {n}")) for n, d in (
+        ("I", "iii"), ("II", "iv"), ("III", "v"), ("IV", "vi"), ("V", "vii"), ("VI", "viii"),
+        ("VII", "ix"))),
+    "v.v": tuple((f"v.v.{d}", (f"v.v.{d}", f"Book {n}")) for n, d in (
+        ("I", "iii"), ("II", "iv"), ("III", "v")))}
+# NPNF1-05's editors' divs inside its works: each title page, the extract from the
+# Retractations (whose text `ingest.editorial_keep` keeps), the editors' notes, prefaces,
+# advertisements, arguments and abstract, and the notes before On Marriage and
+# Concupiscence II (whose two quotations of Augustine are kept too).
+_NPNF105_SKIP = frozenset({
+    *(f"{d}.i" for d in ("x", "xi", "xii", "xiii", "xiv", "xv", "xvi", "xvii", "xviii", "xix",
+                         "xx", "xxi")), "xxi.iii.i",
+    *(f"{d}.ii" for d in ("x", "xi", "xii", "xiv", "xv", "xvi", "xvii", "xviii", "xix", "xx")),
+    "xii.iii", "xiii.ii", "xiv.iii", "xvi.iii", "xvii.iii",
+    "xi.iii", "xii.iv", "xiii.iii", "xiv.iv", "xx.iii", "xvi.vi.i"})
+# (Grace and Free Will's "Abstract" div holds its chapters: its own lines are the head.)
+# The books of NPNF1-05's works in several books, each a work (D6).
+_NPNF105_BOOKS = {
+    "x": (("x.iii", ("x.iii", "Book I")), ("x.iv", ("x.iv", "Book II")),
+          ("x.v", ("x.v", "Book III"))),
+    "xv": (("xv.iii", ("xv.iii", "Book I, On the Grace of Christ")),
+           ("xv.iv", ("xv.iv", "Book II, On Original Sin"))),
+    "xvi": (("xvi.v", ("xvi.v", "Book I")), ("xvi.vi.ii", ("xvi.vi", "Book II"))),
+    "xvii": tuple((f"xvii.{d}", (f"xvii.{d}", f"Book {n}"))
+                  for d, n in (("iv", "I"), ("v", "II"), ("vi", "III"), ("vii", "IV"))),
+    "xviii": tuple((f"xviii.{d}", (f"xviii.{d}", f"Book {n}"))
+                   for d, n in (("iii", "I"), ("iv", "II"), ("v", "III"), ("vi", "IV")))}
 NPNF_WORKS = {
     "npnf207.xml": (
         NpnfWork("ii", "Cyril of Jerusalem", "Catechetical Lectures", skip=_NPNF207_SKIP,
@@ -166,6 +210,39 @@ NPNF_WORKS = {
                  style="orations", works=True),
         NpnfWork("iv", "Gregory of Nazianzus", "Select Letters", skip=_NPNF207_SKIP,
                  letters=True, style="letters207"),
+    ),
+    # NPNF2-05 (5.6a part 2): Gregory of Nyssa. The editors' introductions, notes,
+    # arguments and summaries over a work are their own divs and are not read; the title
+    # pages and prolegomena stand outside the works.
+    "npnf205.xml": (
+        NpnfWork("viii.i", "Gregory of Nyssa", "Against Eunomius", style="nyssa",
+                 groups=(("viii.i.i", ("viii.i.i", "Letter I")),
+                         ("viii.i.ii", ("viii.i.ii", "Letter II")),
+                         # Book I's first section opens the treatise.
+                         ("viii.i.iii.i", ("viii.i.iii", "Against Eunomius")))),
+        NpnfWork("viii.ii", "Gregory of Nyssa", "Answer to Eunomius' Second Book",
+                 skip=frozenset({"viii.ii.i"}), style="nyssa"),
+        NpnfWork("viii.iii", "Gregory of Nyssa",
+                 "On the Holy Spirit, Against the Followers of Macedonius", style="nyssa"),
+        NpnfWork("viii.iv", "Gregory of Nyssa", "On the Holy Trinity, to Eustathius",
+                 style="nyssa"),
+        NpnfWork("viii.v", "Gregory of Nyssa", "On \u201cNot Three Gods,\u201d to Ablabius",
+                 style="nyssa"),
+        NpnfWork("viii.vi", "Gregory of Nyssa", "On the Faith, to Simplicius", style="nyssa"),
+        NpnfWork("ix.ii", "Gregory of Nyssa", "On Virginity", skip=frozenset({"ix.ii.i"}),
+                 style="nyssa"),
+        NpnfWork("ix.iii", "Gregory of Nyssa", "On Infants' Early Deaths", style="nyssa"),
+        NpnfWork("ix.iv", "Gregory of Nyssa", "On Pilgrimages", style="nyssa"),
+        NpnfWork("x.ii", "Gregory of Nyssa", "On the Making of Man",
+                 skip=frozenset({"x.ii.i"}), style="nyssa"),
+        NpnfWork("x.iii", "Gregory of Nyssa", "On the Soul and the Resurrection",
+                 skip=frozenset({"x.iii.i"}), style="nyssa"),
+        NpnfWork("xi.ii", "Gregory of Nyssa", "The Great Catechism",
+                 skip=frozenset({"xi.ii.i"}), style="nyssa"),
+        NpnfWork("xii.ii", "Gregory of Nyssa", "Funeral Oration on Meletius", style="nyssa"),
+        NpnfWork("xii.iii", "Gregory of Nyssa", "On the Baptism of Christ", style="nyssa"),
+        NpnfWork("xiii", "Gregory of Nyssa", "Letters of Gregory of Nyssa",
+                 skip=frozenset({"xiii.i"}), letters=True, style="nyssa"),
     ),
     "npnf208.xml": (
         NpnfWork("vii", "Basil", "On the Holy Spirit", skip=frozenset({"vii.i"})),
@@ -200,9 +277,54 @@ NPNF_WORKS = {
         NpnfWork("iii.v", "Gregory the Great", "Register of Letters, Books I to VIII",
                  letters=True, style="register"),
     ),
+    # 5.6a part 2: Jerome (Fremantle, 1893). The letters Fremantle only summarises are not
+    # read (`npnf206.SUMMARY_ONLY`); his prolegomena and prefaces are not either.
+    npnf206.FILE: (
+        NpnfWork("v", "Jerome", "Letters of Jerome", skip=npnf206.SUMMARY_ONLY, letters=True,
+                 style="jerome"),
+        *(NpnfWork(div, "Jerome", title, style="jerome") for div, title in (
+            ("vi.i", "The Life of Paulus the First Hermit"),
+            ("vi.ii", "The Life of S. Hilarion"),
+            ("vi.iii", "The Life of Malchus, the Captive Monk"),
+            ("vi.iv", "The Dialogue Against the Luciferians"),
+            ("vi.v", "The Perpetual Virginity of Blessed Mary"),
+            ("vi.vi", "Against Jovinianus"),
+            ("vi.vii", "Against Vigilantius"),
+            ("vi.viii", "To Pammachius Against John of Jerusalem"),
+            ("vi.ix", "Against the Pelagians"))),
+        NpnfWork("vii", "Jerome", "Prefaces", skip=npnf206.PREFACE_SKIP, style="jerome"),
+    ),
+    # 5.6a part 2: Hilary of Poitiers and John of Damascus. The editors' introductions
+    # (ii.iii, ii.iv.i, ii.v.i, ii.vi.i) and Lequien's prologue (iii.iii) are not read.
+    npnf209.FILE: (
+        NpnfWork("ii.iv.ii", "Hilary of Poitiers", "De Synodis", style="hilary"),
+        NpnfWork("ii.v.ii", "Hilary of Poitiers", "De Trinitate", style="hilary"),
+        NpnfWork("ii.vi.ii", "Hilary of Poitiers", "Homilies on the Psalms", style="hilary"),
+        NpnfWork("iii.iv", "John of Damascus", "An Exact Exposition of the Orthodox Faith",
+                 style="hilary"),
+    ),
     "npnf213.xml": (
         NpnfWork("ii", "Gregory the Great", "Register of Letters, Books IX to XIV",
                  skip=_NPNF213_SKIP, letters=True, style="register"),
+        # 5.6a part 2: Ephrem and Aphrahat (Gwynn, 1898). Each part's title page is the
+        # editor's; so are the two Nisibene "hymns" whose only text is his bracketed note
+        # on the hymns the manuscript lacks (iii.iv.ix, iii.iv.xxiii).
+        NpnfWork("iii.iv", "Ephrem the Syrian", "The Nisibene Hymns",
+                 skip=frozenset({"iii.iv.i", "iii.iv.ix", "iii.iv.xxiii"}), style="ephrem"),
+        NpnfWork("iii.v", "Ephrem the Syrian", "Hymns on the Nativity",
+                 skip=frozenset({"iii.v.i"}), style="ephrem"),
+        # Hymns I to XII are disputed and XIII to XV not Ephrem's (Carter, 5 Dec 2026):
+        # each set a work of its own.
+        NpnfWork("iii.vi", "Ephrem the Syrian", "Hymns for the Feast of the Epiphany",
+                 skip=frozenset({"iii.vi.i"}), style="ephrem",
+                 groups=(("iii.vi.ii", ("iii.vi.ii", "Hymns I to XII")),
+                         ("iii.vi.xiv", ("iii.vi.xiv", "Hymns XIII to XV")))),
+        NpnfWork("iii.vii", "Ephrem the Syrian", "The Pearl: Seven Hymns on the Faith",
+                 skip=frozenset({"iii.vii.i"}), style="ephrem"),
+        NpnfWork("iii.viii", "Ephrem the Syrian", "Three Homilies",
+                 skip=frozenset({"iii.viii.i"}), style="ephrem", works=True),
+        NpnfWork("iii.ix", "Aphrahat", "Select Demonstrations",
+                 skip=frozenset({"iii.ix.i"}), style="ephrem", works=True),
     ),
     # Parker's Dionysius (1897, 1899): the four treatises and the letters. Parker's
     # prefaces stand in the work divs themselves, outside any chapter; his note on Divine
@@ -308,6 +430,48 @@ NPNF_WORKS = {
         NpnfWork("v", "John Chrysostom", "Homilies on the Epistle to the Hebrews",
                  skip=frozenset({"v.i", "v.ii", "v.iii"}), style="homilies", works=True),
     ),
+    # NPNF1-01: Cunningham's Letters of Augustine (1886). The Confessions before them are
+    # Pilkington's, not read: Pusey's are in the corpus (Carter, 5 Dec 2026).
+    "npnf101.xml": (
+        NpnfWork("vii.1", "Augustine", "Letters of Augustine",
+                 skip=_AUGUSTINE_LETTER_SUMMARIES, letters=True, style="augustine-letters"),
+    ),
+    # NPNF1-04: Augustine's anti-Manichaean and anti-Donatist works. Each work's title page,
+    # the editors' argument or preface (and the volume's essays) are not read.
+    "npnf104.xml": tuple(
+        NpnfWork(div, "Augustine", title, skip=_NPNF104_SKIP, style="augustine-treatise",
+                 groups=_NPNF104_BOOKS.get(div, ()))
+        for div, title in (
+            ("iv.iv", "On the Morals of the Catholic Church"),
+            ("iv.v", "On the Morals of the Manichaeans"),
+            ("iv.vi", "On Two Souls, Against the Manichaeans"),
+            ("iv.vii", "Acts or Disputation Against Fortunatus the Manichaean"),
+            ("iv.viii", "Against the Epistle of Manichaeus Called Fundamental"),
+            ("iv.ix", "Reply to Faustus the Manichaean"),
+            ("iv.x", "Concerning the Nature of Good, Against the Manichaeans"),
+            ("v.iv", "On Baptism, Against the Donatists"),
+            ("v.v", "Answer to the Letters of Petilian, the Donatist"),
+            ("v.vi", "The Correction of the Donatists"))),
+    # NPNF1-05: Augustine's anti-Pelagian works. The Gift of Perseverance, which the volume
+    # prints as the second book of the Predestination of the Saints, is a document of its
+    # own, as Augustine wrote it.
+    "npnf105.xml": tuple(
+        NpnfWork(div, "Augustine", title, skip=_NPNF105_SKIP, style="augustine-treatise",
+                 groups=_NPNF105_BOOKS.get(div, ()))
+        for div, title in (
+            ("x", "On the Merits and Forgiveness of Sins, and on the Baptism of Infants"),
+            ("xi", "On the Spirit and the Letter"),
+            ("xii", "On Nature and Grace"),
+            ("xiii", "On Man\u2019s Perfection in Righteousness"),
+            ("xiv", "On the Proceedings of Pelagius"),
+            ("xv", "On the Grace of Christ, and on Original Sin"),
+            ("xvi", "On Marriage and Concupiscence"),
+            ("xvii", "On the Soul and Its Origin"),
+            ("xviii", "Against Two Letters of the Pelagians"),
+            ("xix", "On Grace and Free Will"),
+            ("xx", "On Rebuke and Grace"),
+            ("xxi.ii", "On the Predestination of the Saints"),
+            ("xxi.iii", "On the Gift of Perseverance"))),
     # NPNF2-04 beside On the Incarnation (`VOLUME_WORKS`): Athanasius's other works, and
     # the documents by others the volume prints with them (`ingest.npnf204`). The Four
     # Discourses are one document, each Discourse a work.
@@ -320,8 +484,11 @@ NPNF_WORKS = {
         for w in npnf204.WORKS),
 }
 # Works inside a document another author wrote (`NpnfWork.groups`), by work key: the
-# Fourth Discourse, which Quasten does not give to Athanasius.
-_GROUP_AUTHORS = {"xxi.ii.vi.i": "Pseudo-Athanasius"}
+# Fourth Discourse, which Quasten does not give to Athanasius; NPNF2-13's Epiphany hymns
+# XIII to XV, dialogue poems none give Ephrem (Brock, Brief Guide; Carter, 5 Dec 2026).
+_GROUP_AUTHORS = {"xxi.ii.vi.i": "Pseudo-Athanasius", "iii.vi.xiv": "Pseudo-Ephrem",
+                  # NPNF2-05: Peter of Sebaste's reply to Gregory, before Against Eunomius.
+                  "viii.i.ii": "Peter of Sebaste"}
 # A letter part of which is another writer's, cut into a work of its own at the paragraph
 # that opens that part, by (file, letter div): (first paragraph id, the part's label).
 # Letter 197's second section, on the relics of Dionysius of Milan, is not Basil's
@@ -331,13 +498,40 @@ _LETTER_PARTS = {("npnf208.xml", "ix.cxcviii"): ("ix.cxcviii-p9", "Section 2"),
                  # form, with a paper on monasteries' privileges, which Barmby prints after
                  # it under a note (cut, rule G).
                  ("npnf212.xml", "iii.v.ii.xxii"): ("iii.v.ii.xxii-p6", "Second version")}
+_LETTER_PARTS[("npnf101.xml", "vii.1.CCL")] = ("vii.1.CCL-p14", "Fragment to Classicianus")
+# Parts addressed to someone else than the letter they follow: labelled by their own
+# address alone, not under the letter's ("To Auxilius").
+_ADDRESSED_PARTS = frozenset({("npnf101.xml", "vii.1.CCL")})
 # The headings inside such a part, by paragraph id: level. The paper the second version of
 # Register II, 41 appends opens "Of the privileges of Monasteries."
 _PART_HEADINGS = {"iii.v.ii.xxii-p8": 2}
 # Letters in a collection that another writer sent, by (file, letter div): the sender,
 # from the letter's title line, as 1.8c credits Cyprian's correspondents ("Antipater to
 # Basil."). 3.2's labels (`attributions`) add the rest.
+
 _NPNF_SENDERS = {
+    # NPNF2-13: the inquirer's letter Aphrahat's Demonstrations answer.
+    ("npnf213.xml", "iii.ix.ii"): "Anonymous",
+    # NPNF2-06: the letters to Jerome and others that the volume translates.
+    **{("npnf206.xml", f"v.{n}"): sender for n, sender in (
+        ("XXXV", "Damasus I"),
+        ("LI", "Epiphanius of Salamis"), ("LXXX", "Rufinus of Aquileia"),
+        ("LXXXIII", "Pammachius and Oceanus"), ("LXXXVII", "Theophilus of Alexandria"),
+        ("LXXXIX", "Theophilus of Alexandria"), ("XC", "Theophilus of Alexandria"),
+        ("XCI", "Epiphanius of Salamis"), ("XCV", "Anastasius I"),
+        ("CXIII", "Theophilus of Alexandria"), ("CXXXV", "Innocent I"),
+        ("CXXXVI", "Innocent I"), ("CXXXVII", "Innocent I"), ("CXLIV", "Augustine"))},
+    # NPNF1-01: the Christians' letters to Augustine his collection keeps (Carter, 5 Dec
+    # 2026); the four pagans' leave under rule A (`scripts/npnf_registry.EXCLUDED`).
+    **{("npnf101.xml", f"vii.1.{n}"): sender for n, sender in (
+        ("V", "Nebridius"), ("VI", "Nebridius"), ("VIII", "Nebridius"),
+        ("XXV", "Paulinus of Nola and Therasia"), ("XXX", "Paulinus of Nola and Therasia"),
+        ("XXXIX", "Jerome"), ("XLVI", "Publicola"), ("LXVIII", "Jerome"),
+        ("LXXII", "Jerome"), ("LXXV", "Jerome"), ("LXXXI", "Jerome"),
+        ("CXVII", "Dioscorus"), ("CXXIII", "Jerome"), ("CXXXVI", "Marcellinus"),
+        ("CLVIII", "Evodius of Uzalis"), ("CLXIII", "Evodius of Uzalis"),
+        ("CLXV", "Jerome"), ("CLXXII", "Jerome"), ("CXCV", "Jerome"),
+        ("CCI", "Honorius and Theodosius II"), ("CCII", "Jerome"))},
     ("npnf208.xml", "ix.clxxxviii"): "Antipater",
     # NPNF1-09: Innocent I's two letters in the correspondence with Chrysostom.
     ("npnf109.xml", "xviii.v"): "Innocent I", ("npnf109.xml", "xviii.vi"): "Innocent I",
@@ -380,6 +574,16 @@ _NPNF_EDITOR_BRACKET = re.compile(r"\bA\.\s?V\.|\blxx\b", re.IGNORECASE)
 # (the span as printed, what stays), replaced before the shared bracket rule
 # (`editorial.EDITOR_BRACKET`) would cut it whole.
 _NPNF_KEPT_REFERENCES = {
+    # NPNF1-01, Letter XCII: the reading Augustine's argument rests on ("if He were
+    # inaccessible… it would not be said"), which the shared rule would cut for its
+    # "translated by"; it stays, in parentheses.
+    ("npnf101.xml", "vii.1.XCII-p10"): (
+        ("[translated by Aug., \u201cDraw near unto Him, and be enlightened\u201d]",
+         "(translated by Aug., \u201cDraw near unto Him, and be enlightened\u201d)"),),
+    # Letter LXXXVIII: the translator's gloss on the date of Anulinus's report, which the
+    # shared rule would cut for its "a.d."; it stays, in parentheses.
+    ("npnf101.xml", "vii.1.LXXXVIII-p14"): (("[i.e. April 15, a.d. 313]",
+                                             "(i.e. April 15, a.d. 313)"),),
     ("npnf113.xml", "iv.iii.vi-p14"): (("[comp. Philip. iv. 5.]", "(Philip. iv. 5.)"),),
     # The Septuagint's numbering beside four psalms Chrysostom quotes in its wording
     # (NPNF1-14, Hebrews XXI), bracketed by the editor; the brackets go.
@@ -388,8 +592,20 @@ _NPNF_KEPT_REFERENCES = {
                                    ("[LXX. 6]", "LXX. 6"),
                                    ("[LXX. Ps. xciv.]", "LXX. Ps. xciv.")),
 }
+# Brackets the NPNF rule would cut that stay, by (file, paragraph id): in NPNF1-01, the
+# Septuagint's "holiness", which Augustine expounds, and a supplied referent ("they [the
+# LXX.]").
+_NPNF_KEPT_BRACKETS = {
+    ("npnf101.xml", "vii.1.LV-p155"): ("[holiness, LXX.]",),
+    ("npnf101.xml", "vii.1.XXVIII-p8"): ("[the LXX.]",)}
 _NPNF_NOTE_BRACKET = re.compile(r"^\[(?:See |N\.B\.|A long passage|al\.,|as we said above"
-                                r"|Other signatures\]|Also\]$)")
+                                r"|Other signatures\]|Also\]$"
+                                # NPNF2-05's editor in Gregory's Letter XIII (Pasquali 18).
+                                r"|What follows is unintelligible"
+                                # NPNF2-09: Hilary's Latin word beside the rendering.
+                                r"|substantia\b"
+                                # NPNF2-06: Fremantle's references to Migne's numbering.
+                                r"|In Migne, \d+\.\])")
 # The same comparison printed in parentheses, by (file, paragraph id): the span as printed.
 _NPNF_EDITOR_SPANS = {
     ("npnf208.xml", "vii.vi-p56"): (" (A.V., “of” instead of “through a woman”)",),
@@ -399,7 +615,21 @@ _NPNF_EDITOR_SPANS = {
     ("npnf213.xml", "ii.vii.xxx-p54"): (" (ministerium: in Bede, mysterium)",),
     # NPNF1-11, Acts Homily XLIX: the Authorized Version's rendering after a reference
     # whose parenthesis the transcription closes too early.
-    ("npnf111.xml", "vi.xlix-p17"): (" “A man and a wife that agree together.” E.V.)",)}
+    ("npnf111.xml", "vi.xlix-p17"): (" “A man and a wife that agree together.” E.V.)",),
+    # NPNF1-01: a Benedictine chapter number printed inside Augustine's sentence (Letter
+    # CXXX), and the English Version's rendering beside two verses he quotes.
+    ("npnf101.xml", "vii.1.CXXX-p55"): ("Chap. VII.—",),
+    ("npnf101.xml", "vii.1.CXXX-p51"): (" [contentment in English version]",),
+    ("npnf101.xml", "vii.1.XCIII-p37"): (" [cut off, E.V.]",),
+    # The editor's labels on a letter's closing lines ("(In another hand.)", "(As a
+    # postscript.)"); the lines stay.
+    ("npnf101.xml", "vii.1.XCV-p35"): (" (This sentence is added by another hand.)",),
+    ("npnf101.xml", "vii.1.CXXXI-p10"): ("(In another hand.) ",),
+    ("npnf101.xml", "vii.1.CXLVI-p5"): ("(In another hand) ",),
+    ("npnf101.xml", "vii.1.CLXXII-p9"): ("(As a postscript.) ",),
+    ("npnf101.xml", "vii.1.CCI-p6"): ("(In another hand.) ",),
+    # The bracket the editor's line over the fragment annexed to Letter CCL opens.
+    ("npnf101.xml", "vii.1.CCL-p14"): ("]",)}
 _NPNF_NUMBER = re.compile(r"^(Chapter|Homily|Letter) ([IVXLC]+)\.$")
 _CANONICA = re.compile(r"^\(?Canonica \w+\.?\)?$")
 # NPNF2-07: Cyril's number lines ("Lecture IV.", "FIRST CATECHETICAL LECTURE"), Gregory's
@@ -561,11 +791,47 @@ def _source_key(filename, work=None) -> str:
     return f"church-fathers/{filename}" + (f"#{work.get('id')}" if work is not None else "")
 
 
+# Volumes whose notes print Scripture in their own forms, by (file, work div prefix): the
+# edition `scripture_notes.scripture_reference` reads them as.
+_REFERENCE_FORMS = {("npnf213.xml", "iii."): "gwynn", ("npnf206.xml", ""): "fremantle"}
+
+
+_IBID = re.compile(r"^\s*ib(?:id)?\b", re.IGNORECASE)
+_PASSAGE = re.compile(r"^(?P<book>.+?)\s(?P<chapter>\d+)\.(?P<verses>\d.*)$")
+
+
+def resolve_ibid(filename, root) -> None:
+    """In the works whose notes are read in an edition's forms (`_REFERENCE_FORMS`), a
+    Scripture reference printed "Ib." or "Ibid." is written out from its tag's passage
+    ("Ib. ii. 38" tagged Dan. 2.38 reads "Dan. ii. 38"), so the footnote names its book."""
+    prefixes = [prefix for name, prefix in _REFERENCE_FORMS if name == filename]
+    if not prefixes:
+        return
+    for note in root.iter("note"):
+        if not any((note.get("id") or "").startswith(p) for p in prefixes):
+            continue
+        for ref in note.iter("scripRef"):
+            m = _PASSAGE.match(ref.get("passage") or "")
+            if m is None or not _IBID.match("".join(ref.itertext())):
+                continue
+            for child in list(ref):
+                ref.remove(child)
+            ref.text = (f"{m.group('book')} {_roman_lower(int(m.group('chapter')))}. "
+                        f"{m.group('verses')}")
+
+
+def reference_forms(filename: str, div: str | None) -> str | bool:
+    """The edition whose Scripture forms a work's notes are read in, or False."""
+    return next((f for (name, prefix), f in _REFERENCE_FORMS.items()
+                 if name == filename and (div or "").startswith(prefix)), False)
+
+
 def _make_doc(filename, author, title, chapters, work=None, editor=None, works=None):
     """`work` is the div holding the work when the file holds several."""
+    forms = reference_forms(filename, work.get("id") if work is not None else "")
     return make_doc(collection="church-fathers", filename=filename, author=author,
                     title=title, chapters=chapters, source_key=_source_key(filename, work),
-                    editor=editor, works=works)
+                    editor=editor, works=works, vulgate_references=forms)
 
 
 def _work_title(div) -> str:
@@ -903,6 +1169,9 @@ class _NpnfEditor(Editor):
         super().__init__(source_file, source_key, parent_map)
         self.skips = skip
         self.style = style
+        # Augustine's own words the editors quote in a div `skip` takes out (1.8b's rule,
+        # `ingest.editorial_keep`), by the quotation's chapter anchor.
+        self.quotes = {}
 
     def skip(self, elem) -> bool:
         if elem.get("id") in self.skips:
@@ -911,6 +1180,9 @@ class _NpnfEditor(Editor):
         return super().skip(elem)
 
     def chapter(self, elem, label):
+        quote = self.quotes.get(elem.get("id"))
+        if quote is not None:
+            return QuoteEdit(quote)
         return self._headed(super().chapter(elem, label), elem)
 
     def _headed(self, edit, elem):
@@ -991,6 +1263,28 @@ class _NpnfEditor(Editor):
                 if id(block) not in read:
                     edit.removed.append(Removed(edit.locators[id(block)], "bracket",
                                                 span.strip()))
+            spans = [(first, last, "rule-a-pagan") for first, last in
+                     npnf206.PAGAN_CUTS.get(block.get("id"), ())] \
+                if self.source_file == npnf206.FILE else []
+            if self.source_file == npnf206.FILE and block.get("id") in npnf206.EDITOR_LEADS:
+                spans.append((None, npnf206.EDITOR_LEADS[block.get("id")], "editor-note"))
+            for first, last, kind in spans:
+                # Theophrastus's and Seneca's words, quoted in Jerome's support (rule A,
+                # Carter 5 Dec 2026), from their first words to their last (or the end);
+                # or Fremantle's lead before an extract, up to its first words.
+                if kind == "editor-note":
+                    at, stop = 0, marked.index(last)
+                else:
+                    at = marked.index(first)
+                    stop = marked.index(last, at) + len(last) if last else len(marked)
+                gone = marked[at:stop]
+                # The notes in the words cut go with them.
+                before = marked[:at].count("\u2063")
+                notes = notes[:before] + notes[before + gone.count("\u2063"):]
+                if id(block) not in read:
+                    edit.removed.append(Removed(edit.locators[id(block)], kind,
+                                                " ".join(gone.replace("\u2063", "").split())))
+                marked = (marked[:at].rstrip() + " " + marked[stop:].lstrip()).strip()
             marks = npnf204.MARKS.get(block.get("id")) if self.source_file == npnf204.FILE \
                 else None
             if marks is not None:
@@ -1011,6 +1305,23 @@ class _NpnfEditor(Editor):
                                                 " ".join(head.replace("\u2063", "").split())))
             if self.source_file in _BRACKETED_SECTIONS:
                 marked = _BRACKETED_SECTION.sub(r"\1.", marked)
+            if self.source_file == "npnf105.xml":
+                # The Benedictine chapter number printed where a chapter begins inside a
+                # paragraph ("to be here implied. [XIV.] Now when he says"); the editors'.
+                found = _NPNF105_INLINE_CHAPTER.findall(marked)
+                marked = _NPNF105_INLINE_CHAPTER.sub("", marked)
+                if found and id(block) not in read:
+                    edit.removed.append(Removed(edit.locators[id(block)], "bracket",
+                                                " ".join(f.strip() for f in found)))
+            if self.style == "augustine-treatise":
+                # The editors' chapter number printed before a chapter's first section
+                # ("Chapter 2.—4. Petilianus said:"); the label carries it.
+                m = _TREATISE_NUMBER_PREFIX.match(marked)
+                if m:
+                    marked = marked[m.end():]
+                    if id(block) not in read:
+                        edit.removed.append(Removed(edit.locators[id(block)], "heading",
+                                                    m.group(0).strip()))
             if self.source_file in _ORDER_MARKED and (block.get("id") or "").startswith(
                     _ORDER_MARKED[self.source_file]):
                 out, spans, cuts = _cut_order_marks(marked)
@@ -1037,9 +1348,10 @@ class _NpnfEditor(Editor):
             if "[" not in marked:
                 read.add(id(block))
                 return marked, notes
+            kept = _NPNF_KEPT_BRACKETS.get((self.source_file, block.get("id")), ())
             out, spans, cuts = _cut_brackets(
-                marked, lambda span: bool(_NPNF_EDITOR_BRACKET.search(span)
-                                          or _NPNF_NOTE_BRACKET.match(span)))
+                marked, lambda span: " ".join(span.split()) not in kept and bool(
+                    _NPNF_EDITOR_BRACKET.search(span) or _NPNF_NOTE_BRACKET.match(span)))
             if id(block) not in read:           # paragraph_segments reads it again
                 read.add(id(block))
                 edit.removed += [Removed(edit.locators[id(block)], "bracket", t)
@@ -1421,7 +1733,12 @@ _NPNF_CASED = {("npnf109.xml", k): v for k, v in (
     ("xviii.v-p1", "To the beloved brother John, Innocent."),
     ("xviii.vi-p1", "Innocent, bishop, to presbyters and deacons, and to all the clergy and "
                     "people of the church of Constantinople, the brethren beloved who are "
-                    "subject to the bishop John, greeting."))}
+                    "subject to the bishop John, greeting."))} | {
+    # NPNF2-05: the address lines of Gregory's letter to Peter and Peter's reply, before
+    # Against Eunomius, from which CCEL took the divs' titles.
+    ("npnf205.xml", "viii.i.i-p3"): "Gregory to his brother Peter, Bishop of Sebasteia.",
+    ("npnf205.xml", "viii.i.ii-p2"): "To his most pious brother Gregory. Peter greeting in "
+                                     "the Lord."}
 # Transmitted titles the volume prints in a body paragraph's class (the Instructions).
 _CHRYSOSTOM_TITLES = frozenset({"ix.ii-p4", "ix.iii-p2"})
 _CHRYSOSTOM_NUMBER = re.compile(r"^(Book|Letter|Homily) ([IVXLC]+)\.?\s*(.*)$")
@@ -1539,6 +1856,694 @@ def _homily_head(filename, elem, parent_map=None) -> _Head:
     return _Head(number, reference, lines, epigraphs=readings)
 
 
+# NPNF2-13 (Ephrem, Aphrahat): over each hymn, homily or Demonstration the part's running
+# title, a rule line, the number line and the title line (the label says them, from the
+# div's title and number). Two parenthetical lines are Gwynn's cross-references to
+# another hymn, which go (rule G).
+_EPHREM_LINE_CLASSES = frozenset({"c8", "c16", "c21", "c30", "c37", "c52", "c53", "c54",
+                                  "Centered"})
+_EPHREM_NOTES = frozenset({"iii.v.xiv-p2", "iii.vi.iii-p2"})
+_EPHREM_HYMN = re.compile(r"^Hymn ([IVXLC]+)\.?\s*(.*)$")
+
+
+def _ephrem_head(filename, elem, parent_map=None) -> _Head:
+    blocks = [b for b in direct_blocks(elem) if _text(b)]
+    notes = [b for b in blocks if b.get("id") in _EPHREM_NOTES]
+    lines = [b for b in blocks if b.get("class") in _EPHREM_LINE_CLASSES and b not in notes]
+    title = _attr_title(elem)
+    m = _EPHREM_HYMN.match(title)
+    if m:
+        # Its title, when the div's title lacks it, from the title line under the number
+        # (Epiphany XIV's "Hymn concerning our Lord and John.").
+        own = [_text(b).strip("() .") for b in lines if b.get("class") in ("c30", "c52")]
+        return _Head(f"Hymn {m.group(1)}", m.group(2).rstrip(" .") or (own[0] if own else ""),
+                     lines, notes=notes)
+    if elem.get("type") == "Demonstration":
+        # Its number from the line over it ("Demonstration VI.—Of Monks."): the div of
+        # Demonstration VI carries none.
+        number = next(m.group(1) for b in lines
+                      if (m := re.match(r"Demonstration ([IVXLC]+)\.", _text(b))))
+        return _Head(f"Demonstration {number}", title, lines, notes=notes)
+    # A homily, or the inquirer's letter: its title is its name.
+    return _Head(title, "", lines, notes=notes)
+
+
+# NPNF1-01's Letters of Augustine: the head over each letter is "Letter N." (class c41)
+# and the Benedictine dating "(a.d. 386.)", with the division heads and the editor's
+# introduction over the first letter of each division. Augustine's salutation under it
+# ("To Hermogenianus Augustin Sends Greeting.") is the letter's own and stays; where the
+# editor printed a title in its place, that goes (`_AUGUSTINE_LETTER_TITLES`). The
+# Benedictine chapter lines ("Chap. I.", and in Letter VII with the editor's summary)
+# go wherever they stand.
+_AUGUSTINE_LETTER_NUMBER = re.compile(r"^Letter ([CDLXVI]+)\.$")
+_AUGUSTINE_DATE = re.compile(r"^\([^()]*a\.d\.[^()]*\)\.?$")
+_AUGUSTINE_CHAPTER = re.compile(r"^Chap\. [IVXLC]+\.(?:—[A-Z].*)?$")
+# The editor's titles printed where a salutation stands, by paragraph.
+_AUGUSTINE_LETTER_TITLES = frozenset(f"vii.1.{p}" for p in (
+    "XXIX-p3",          # "A Letter from the Presbyter of the District of Hippo to Alypius…"
+    "CXLVIII-p3",       # "A Letter of Instructions (Commonitorium)…"
+    "CLXVI-p3",         # "A Treatise on the Origin of the Human Soul, Addressed to Jerome."
+    "CCXI-p3",          # "In This Letter Augustin Rebukes the Nuns…"
+    "CCXIII-p3",        # "Record, Prepared by St. Augustin, of the Proceedings…"
+    "CXXIII-p3",        # "[From Jerome to Augustin.]"
+    "LXVI-p3",          # "Addressed, Without Salutation, to Crispinus…"
+    "CLXVII-p3",        # "From Augustin to Jerome on James II. 10."
+    "CXVII-p3",         # "From Dioscorus to Augustin."
+    "CXVIII-p3"))       # "Augustin to Dioscorus."
+# The editor's notes inside a letter, by paragraph: what the letter answers or how it is
+# styled ("Jerome's answer to Letters XXVIII., XL., and LXXI."), its place ("(Enclosed in
+# the Foregoing Letter.)"), the summary over Letters LI and XXX, "(No salutation at the
+# beginning of the letter.)", his omission in Letter XXXVI, and "(Cætera desunt.)".
+_AUGUSTINE_LETTER_NOTES = frozenset(f"vii.1.{p}" for p in (
+    "XXX-p3", "XXXV-p3", "XXXVI-p27", "XXXVI-p28", "XLVI-p3", "LI-p3", "LI-p4", "LIV-p2",
+    "LV-p2", "LXXV-p3", "LXXIX-p3", "LXXXII-p3", "CXI-p2", "CXVI-p2", "CLI-p24",
+    # His pointer to Letter CLXXXV in the Anti-Donatist Writings, and his line over the
+    # fragment annexed to Letter CCL ("[Annexed to this letter is a fragment…").
+    "CLXXX-p19", "CCL-p13"))
+
+
+def _augustine_letter_head(filename, elem, parent_map=None) -> _Head:
+    blocks = [b for b in direct_blocks(elem) if _text(b)]
+    at = next((k for k, b in enumerate(blocks) if _AUGUSTINE_LETTER_NUMBER.match(_text(b))),
+              None)
+    if at is None:
+        raise ValueError(f"{elem.get('id')}: no number line")
+    lines = blocks[:at + 1]
+    notes = [b for b in blocks[at + 1:]
+             if b.get("id") in _AUGUSTINE_LETTER_NOTES or _AUGUSTINE_DATE.match(_text(b))]
+    lines += [b for b in blocks[at + 1:] if b.get("id") in _AUGUSTINE_LETTER_TITLES
+              or _AUGUSTINE_CHAPTER.match(_text(b))]
+    title = " ".join(_attr_title(elem).split())
+    return _Head(f"Letter {_AUGUSTINE_LETTER_NUMBER.match(_text(blocks[at])).group(1)}",
+                 title[:1].upper() + title[1:], lines, notes)
+
+
+# NPNF1-04's treatises: the work's title lines over its first chapter (On Two Souls, the
+# Fundamental Epistle), a book's number line and the editor's summary of it (Faustus's
+# books, the books of On Baptism and Against Petilian), and the editors' chapter titles
+# ("Chapter 1.—How the Pretensions…"), which the label carries. Fortunatus's Acts print
+# the record's own narrative in the same class as Faustus's summaries, and keep it.
+_TREATISE_HEAD_CLASSES = frozenset({"c34", "c28", "c15", "c9", "c36", "c35", "c25", "c1",
+                                    "c38", "c39", "c59", "c62"})
+_TREATISE_CHAPTER = re.compile(r"^Chapter (\d+)\.\s*—\s*(.*)$")
+_TREATISE_NUMBER_PREFIX = re.compile(r"^\s*Chapter\.?\s*\d+\.?\s*—\s*")
+_TREATISE_BOOK = re.compile(r"^Book ([IVXLC]+)\.$")
+
+
+# NPNF1-05 prints its heads in classes that mean different things in different works (a
+# book's summary in one is a letter's salutation in another), so its head is every line
+# before the first paragraph of the text, by the classes the text is printed in, and the
+# salutations of Augustine's own named here.
+_NPNF105_BODY_CLASSES = frozenset({None, "c27", "c8", "c52", "c53", "c54"})
+_NPNF105_SALUTATIONS = frozenset({
+    "x.v-p4",            # "To his beloved son Marcellinus, Augustin sends greeting"
+    "xiii.iv-p1",        # "Augustin to his holy brethren … Eutropius and Paulus"
+    "xvi.iv-p5",         # to Count Valerius
+    "xix.iii.i-p3", "xix.iii.ii-p3"})    # to Valentinus
+_NPNF105_SEE = re.compile(r"\.?\s*\(See [^()]*\)\.?\s*$")
+# "Chapter 11 [X.]—…", "Chapter 2. [II.]—…", "Chapter 52 [XXVII. And XXVIII.]—…".
+_NPNF105_CHAPTER = re.compile(r"^Chapter ([0-9IVXLC]+)\.?(?: \[[^\]]+\])?\.?\s*(?:—\s*(.*))?$")
+
+
+def _npnf105_head(elem) -> _Head:
+    blocks = [b for b in direct_blocks(elem) if _text(b)]
+    head = []
+    for b in blocks:
+        if b.get("class") in _NPNF105_BODY_CLASSES or b.get("id") in _NPNF105_SALUTATIONS:
+            break
+        head.append(b)
+    number, title = None, ""
+    lines, cut = [], []
+    whole = len(head) == len(blocks)        # a book's div: its title lines and summary only
+    for b in head:
+        m = _NPNF105_CHAPTER.match(_text(b))
+        if m and b.get("class") == "c46":
+            number, title = f"Chapter {m.group(1)}", (m.group(2) or "").rstrip(" .")
+            # The editors' cross-reference after a title ("His Second Error. (See Above in
+            # Book I. 26 [XVI.].)") goes; the label keeps the title.
+            title = _NPNF105_SEE.sub("", title).rstrip(" .")
+            lines.append(b)
+        elif whole or len(_text(b)) >= 80:
+            cut.append((b, "summary"))      # the editor's summary of a book or work
+        else:
+            lines.append(b)
+    if number is None:
+        number, title = None, _attr_title(elem)
+    # An editors' chapter title printed inside a div, where the next chapter begins without
+    # a div of its own (Proceedings of Pelagius, chapter 21).
+    lines += [b for b in blocks[len(head):] if b.get("class") == "c46"
+              and _NPNF105_CHAPTER.match(_text(b))]
+    return _Head(number, title, lines, cut=cut)
+
+
+def _augustine_treatise_head(filename, elem, parent_map=None) -> _Head:
+    if filename == "npnf105.xml":
+        return _npnf105_head(elem)
+    blocks = [b for b in direct_blocks(elem) if _text(b)]
+    narrative = elem.get("id", "").startswith("iv.vii.")
+    lines, cut, number, title = [], [], None, ""
+    for b in blocks:
+        t, cls = _text(b), b.get("class")
+        if cls not in _TREATISE_HEAD_CLASSES or (narrative and cls == "c39"):
+            break
+        m = _TREATISE_CHAPTER.match(t)
+        if cls == "c38" and m:
+            number, title = f"Chapter {m.group(1)}", m.group(2).rstrip(" .")
+            lines.append(b)
+        elif _TREATISE_BOOK.match(t):
+            number = f"Book {_TREATISE_BOOK.match(t).group(1)}"
+            lines.append(b)
+        elif cls in ("c39", "c59", "c62"):
+            cut.append((b, "summary"))  # the editor's summary of a book
+        else:
+            lines.append(b)
+    if number is None:
+        attr = _attr_title(elem)
+        m = re.match(r"^Chapter (\d+)$", attr)
+        number, title = (f"Chapter {m.group(1)}", "") if m else (None, attr)
+    return _Head(number, title, lines, cut=cut)
+
+
+# NPNF1-04's opponents quoted at length inside Augustine's own paragraphs: Mani's letters in
+# the Fundamental Epistle and Concerning the Nature of Good, Petilian's letters and the
+# Donatist council of Bagai in Against Petilian I and III (an interrupted quotation, "And
+# where," he says, "is the word…", is one span, the "he says" with it), and the Council of
+# Carthage's record and Cyprian's address opening it (On Baptism II, III and VI). Each
+# quotation of 150 characters or more is cut out into
+# a paragraph of its own (Carter, 6 Dec 2026), credited to its speaker, by (paragraph, its
+# first words, its last words, speaker, the name a label gives him); a paragraph's
+# quotations are listed in reading order. A "he says" inside a quotation stays with it;
+# a lead-in before it stays Augustine's. The pieces of a paragraph after its first are
+# `<paragraph>b`, `<paragraph>c`, …. Short phrases worked into his sentences, Scripture,
+# Cyprian's letters as On Baptism II-V weave them into Augustine's argument, Augustine's
+# re-quotations of words already credited in an earlier part (Carter, 6 Dec 2026),
+# Augustine quoting his own earlier letter, and his reports of what Petilian says ("He
+# says that I slide…") stay his.
+_MANI = ("Mani", "Mani's letter")
+_PETILIAN = ("Petilian the Donatist", "Petilian")
+# The Donatist council of Bagai (394), whose sentence on the followers of Maximianus
+# Against Petilian I quotes.
+_BAGAI = ("Donatist Council of Bagai", "Council of Bagai")
+_NPNF104_QUOTATIONS = (
+    ("iv.viii.xii-p2", '12. "These,"', 'abide in everlasting life."', *_MANI),
+    ("iv.viii.xii-p3", '13. "May the peace,"', 'obedience to the divine precepts."', *_MANI),
+    ("iv.viii.xiii-p2", '14. "Of that matter,"', 'remained liable to corruption and death."',
+     *_MANI),
+    ("iv.viii.xiii-p3", '15. "Accordingly,"', 'nature of light from that of darkness."', *_MANI),
+    ("iv.viii.xiv-p2", '16. "In the beginning,', 'can ever move or disturb them."', *_MANI),
+    ("iv.viii.xvi-p2", '"In one direction on the border',
+     'the five natures of the pestiferous land."', *_MANI),
+    # Concerning the Nature of Good quotes the Fundamental Epistle and the Thesaurus.
+    ("iv.x.xliv-p2", '"But the Father of the most blessed light',
+     'would enjoy perpetual rest."', *_MANI),
+    ("iv.x.xliv-p2", '"Those souls shall adhere', 'by their own deserts."', *_MANI),
+    ("iv.x.xlvi-p2", '"Then the blessed Father', 'with all the races of darkness"', *_MANI),
+    ("iv.x.xlviii-p2", '"Therefore with wicked inventions', 'so to speak, of a full orb."',
+     *_MANI),
+    # On Baptism II prints the Council's record, its preface with Cyprian's address; III
+    # quotes the address again, and VI opens with it.
+    ("v.iv.iv.ii-p1", '"When, on the calends of September,', 'of judging of our acts therein.\u2019"',
+     "Council of Carthage (256)", "Council of Carthage"),
+    ("v.iv.v.iii-p1", '"Ye have heard,"', 'he had received instruction."',
+     "Cyprian of Carthage", "Cyprian of Carthage"),
+    ("v.iv.viii.vi-p1", '"Ye have read,"', 'judging of our actions."',
+     "Cyprian of Carthage", "Cyprian of Carthage"),
+    ('v.v.iii.x-p1', '"Seeing that the', 'find so much as burial."', *_BAGAI),
+    ('v.v.iii.xvi-p1', '"That man is', 'joined himself to a traditor."', *_PETILIAN),
+    ('v.v.iii.xix-p1', '"Because the enfolding', 'into the members of serpents"', *_BAGAI),
+    ('v.v.v.xiv-p2', '"Let those men', 'the water wherein they washed;"', *_PETILIAN),
+    ('v.v.v.xxi-p4', '"What is that what if?', 'of whom your poet says\u2019\u2014', *_PETILIAN),
+    ('v.v.v.xxi-p5', '\u2018What if I now', 'if the sky should fall?\u2019"', *_PETILIAN),
+    ('v.v.v.xxii-p1', '"But,', 'I bind and convince you."', *_PETILIAN),
+    ('v.v.v.xxvii-p1', '"But let us', 'have imagined what was probable."', *_PETILIAN),
+    ('v.v.v.xxvii-p1', '"Who is the', 'to be examined by him."', *_PETILIAN),
+    ('v.v.v.xxxi-p1', '"And where,', 'receives not faith but guilt."', *_PETILIAN),
+    ('v.v.v.xxxv-p3', '"since both prophets', 'believe with a good conscience?"', *_PETILIAN),
+    ('v.v.v.xxxvi-p1', '"Yet you obstinately', 'criminals whom we justly condemned."', *_PETILIAN),
+    ('v.v.v.xxxvi-p1', '"Although this,', 'those whom we cast out."', *_PETILIAN),
+    ('v.v.v.li-p1', '"This assertion is', 'in the name of C\u00e6cilianus."', *_PETILIAN),
+    ('v.v.v.lii-p1', '"Where is now', 'the root of the Christian."', *_PETILIAN),
+    ('v.v.v.liii-p1', '"He who said,', 'confirmed what we had done?\u2019"', *_PETILIAN),
+    ('v.v.v.liv-p1', '"For to reconsider,', 'in whom ye have believed?"', *_PETILIAN))
+# NPNF1-05: the Pelagians' words the anti-Pelagian works quote at length to answer them,
+# by the same rule (Carter, 6 Dec 2026), Vincentius Victor's included (7 Dec 2026).
+_PELAGIUS = ("Pelagius", "Pelagius")
+_CAELESTIUS = ("Caelestius", "Caelestius")
+_JULIAN = ("Julian of Eclanum", "Julian")
+_VICTOR = ("Vincentius Victor", "Vincentius Victor")
+# The letter Julian and the Pelagian bishops with him sent to Thessalonica, which Against
+# Two Letters II-IV answers: "not of Julian's alone, but common to him with several bishops".
+_BISHOPS = ("Julian of Eclanum and the Pelagian bishops", "the Pelagian bishops")
+_NPNF105_QUOTATIONS = (
+    ('x.v.ii-p2', '“But they who deny the transmission of', 'than they had previously perished by one.’”', *_PELAGIUS),
+    ('x.v.v-p2', '“Then they contend, if baptism cleanses away', 'own sins, should impute to him another’s.”', *_PELAGIUS),
+    ('xii.xii-p2', '“We are treating,” says he, “of possibility', 'be a very serious and extraordinary process.”', *_PELAGIUS),
+    ('xii.xii-p2', '“I once more repeat my position: I', 'not about what is, and is not.”', *_PELAGIUS),
+    ('xii.xii-p2', '“No man indeed is clean from pollution;', 'anything else, they are free from blame.”', *_PELAGIUS),
+    ('xii.xv-p2', '“I thank you for your kindness, because', 'not possible for a condition to be.”', *_PELAGIUS),
+    ('xii.xv-p2', '“Now, is it I that reject grace,', 'means through which the thing is accomplished?”', *_PELAGIUS),
+    ('xii.xv-p2', '“Whether he confesses it to be by', 'without sin,—every one acknowledges the thing itself.”', *_PELAGIUS),
+    ('xii.xvi-p2', '“If I were to say, man is', 'when I acknowledged the very offices themselves?”', *_PELAGIUS),
+    ('xii.xx-p2', '“as if it were written by way', 'the tongue than to subjugate wild beasts.”', *_PELAGIUS),
+    ('xii.xxv-p2', '“We have,” he says, “first of all', 'but the doing of a wrongful deed.”', *_PELAGIUS),
+    ('xii.xxvii-p2', '“Why seek Him? They are whole for', 'reason, for he did not sin afterwards.”', *_PELAGIUS),
+    ('xii.xxvii-p2', '“As to his posterity also,” says he,', 'did, since he neglected to fulfil one,”', *_PELAGIUS),
+    ('xii.xxxiii-p3', '“God, no doubt, applies His mercy even', 'should be a cause for such necessity.”', *_PELAGIUS),
+    ('xii.xxxiii-p3', '“But just in the same way it', 'man who is sound to be wounded.”', *_PELAGIUS),
+    ('xii.xxxvii-p2', '“To sin,” says he, “is quite as', 'any sin without the designation of pride.”', *_PELAGIUS),
+    ('xii.xxxvii-p2', '“Every sin,” says he, “if I mistake', 'Pride is the beginning of all sin.”', *_PELAGIUS),
+    ('xii.xxxviii-p2', '“Then again, how can one be subjected', 'it is voluntary, it can be avoided.”', *_PELAGIUS),
+    ('xii.xlvi-p2', '“who not only lived without sin, but', 'whom the Virgin Mary was espoused, John.”', *_PELAGIUS),
+    ('xii.xlvi-p2', '“Deborah, Anna the mother of Samuel, Judith,', 'her piety had no sin in it.”', *_PELAGIUS),
+    ('xii.xlvii-p2', '“This,” says he, “might be rightly asked', 'perceived that they had sinned in anything.”', *_PELAGIUS),
+    ('xii.xlviii-p2', '“But, granted that it has sometimes abstained,', 'him who had not yet committed sin?”', *_PELAGIUS),
+    ('xii.xlviii-p2', '“It is certain,” says he, “that in', 'let us deem it wicked to add.”', *_PELAGIUS),
+    ('xii.lii-p2', '“There can be no doubt,” he says,', 'cleansed in the washing of His baptism.”', *_PELAGIUS),
+    ('xii.liii-p2', '“Well, be it so,” says he, “I', 'on what they are able to be.”', *_PELAGIUS),
+    ('xii.lv-p2', '“as far as the present question is', 'have the ability to be such persons;”', *_PELAGIUS),
+    ('xii.lvi-p2', '“But you will tell me this is', 'man is able to be without sin.”', *_PELAGIUS),
+    ('xii.lvi-p2', '“What blindness of ignorance,” he exclaims, “what', 'hears ought to be attributed to God!”', *_PELAGIUS),
+    ('xii.lvii-p2', '“Now, when it is said,” he says,', 'is deemed especially to belong to God?”', *_PELAGIUS),
+    ('xii.lvii-p2', '“That this may become still plainer, we', 'will as in the necessity of nature.”', *_PELAGIUS),
+    ('xii.lvii-p2', '“Take,” says he, “for instance, my ability', 'function of speaking is to be performed.”', *_PELAGIUS),
+    ('xii.lix-p2', '“We may perceive,” says he, “the same', 'power, but lies in a natural necessity.”', *_PELAGIUS),
+    ('xii.lx-p2', '“In like manner, touching the possibility of', 'to avoid sin is not of us.”', *_PELAGIUS),
+    ('xii.lxi-p2', '“Inasmuch as, however, it is not of', 'power to be unable to avoid sin.”', *_PELAGIUS),
+    ('xii.lxiii-p2', '“The actual capacity of not sinning lies', 'belong in an especial manner to God?”', *_PELAGIUS),
+    ('xii.lxiv-p2', '“How can it be that in the', '‘But ye are not in the flesh.’”', *_PELAGIUS),
+    ('xii.lxvii-p2', '“If, therefore, both the spirit is good,', 'things should be contrary to one another?”', *_PELAGIUS),
+    ('xii.lxviii-p2', '“But why,” he asks, “should I so', 'himself,—if indeed even they say so much.”', *_PELAGIUS),
+    ('xii.lxx-p2', '“As we remarked, the passage in which', 'but to the works of the flesh.”', *_PELAGIUS),
+    ('xiii.v-p2', '“First of all,” says he, “he must', 'what cannot in any way be avoided.”', *_CAELESTIUS),
+    ('xiii.vii-p2', '“Again we must ask,” he says, “what', 'be without that which can be avoided.”', *_CAELESTIUS),
+    ('xiii.viii-p2', '“We must ask, again,” he says, “What', 'is an act, it can be avoided.”', *_CAELESTIUS),
+    ('xiii.ix-p2', '“We must again,” he says, “inquire whether', 'obligation is not more than his ability.”', *_CAELESTIUS),
+    ('xiii.x-p2', '“Again,” he says, “we have to inquire', 'commanded which cannot at all be done?”', *_CAELESTIUS),
+    ('xiii.xi-p2', '“The next question we shall have to', 'he has no doubt about God’s wishing?”', *_CAELESTIUS),
+    ('xiii.xii-p2', '“Again, this question must be asked,” he', 'one which should be in accordance therewith.”', *_CAELESTIUS),
+    ('xiii.xiii-p2', '“The next question we shall require to', 'with sin and cannot be without sin.”', *_CAELESTIUS),
+    ('xiii.xiv-p2', '“Since God made man good,” he says,', 'made so, and commanded to act so!”', *_CAELESTIUS),
+    ('xiii.xv-p2', '“The next question which must be put,”', 'as do all those which are commanded?”', *_CAELESTIUS),
+    ('xiii.xvi-p2', '“Again the question arises,” he says, “how', 'can very easily be changed by will.”', *_CAELESTIUS),
+    ('xiii.xvii-p2', '“The next question we have to ask,”', 'that which he is unable to be?”', *_CAELESTIUS),
+    ('xiii.xviii-p2', '“Again the question must be asked,” he', 'all sin is evil who can gainsay?”', *_CAELESTIUS),
+    ('xiii.xix-p2', '“And this, moreover, has to be said,”', 'any man that which cannot be avoided?”', *_CAELESTIUS),
+    ('xiii.xx-p2', '“Show me the man who is without', 'fault, if you cannot be without sin?’”', *_CAELESTIUS),
+    ('xiii.xx-p2', '“Are you yourself without sin, who say', 'I am unable to be without sin?’”', *_CAELESTIUS),
+    ('xiii.xxvii-p2', '“For,” says he, “there are passages of', 'of only one day upon the earth.’”', *_CAELESTIUS),
+    ('xiii.xlvii-p2', '“If any one say, ‘May it possibly', 'does so will, therefore it is possible.’”', *_CAELESTIUS),
+    ('xiv.vi-p2', '“I certainly used the words, but not', 'hath given them a law for help’”', *_PELAGIUS),
+    ('xiv.ix-p2', '“This I stated in the interest of', 'under the direction of a free will.”', *_PELAGIUS),
+    ('xiv.xvii-p2', '“This can be proved by the Scriptures:', 'receive the kingdom of the Most. High.’”', *_PELAGIUS),
+    ('xiv.xx-p2', '“We asserted that a man could be', 'we at any time said such things.”', *_PELAGIUS),
+    ('xiv.xxviii-p2', '“Concerning a man’s being able indeed to', 'hold, or have ever held, these opinions.”', *_PELAGIUS),
+    ('xiv.xxxii-p2', '“It has,” says he, “been asserted by', 'purity the Lord wishes her to continue.”', *_PELAGIUS),
+    ('xiv.xxxiii-p2', '“This they have set down as my', '‘I have no commandment of the Lord.’”', *_PELAGIUS),
+    ('xiv.xxxiv-p2', '“Whether these are really the opinions of', 'anathematize every one who does entertain them.”', *_PELAGIUS),
+    ('xiv.xxxvi-p2', '“We have certainly said so much; but', 'He conferred them on the Apostle Paul.”', *_PELAGIUS),
+    ('xiv.xlvii-p2', '“I say again, that these opinions, even', 'different from her, let him be anathema.”', *_PELAGIUS),
+    ('xiv.lviii-p2', '“By the sentence of fourteen bishops our', 'set which was conspiring together for evil.”', *_PELAGIUS),
+    ('xv.iii.ii-p2', '“I anathematize the man who either thinks', 'endeavour to disannul it deserve everlasting punishment.”', *_PELAGIUS),
+    ('xv.iii.v-p2', '“We distinguish,” says he, “three things, arranging', 'solely about that which may possibly be.”', *_PELAGIUS),
+    ('xv.iii.viii-p2', '“We are supposed by very ignorant persons', 'required to do by their free will.”', *_PELAGIUS),
+    ('xv.iii.viii-p2', '“God helps us,” says he, “by His', 'manifold and ineffable gift of heavenly grace.”', *_PELAGIUS),
+    ('xv.iii.xi-p2', '“He works in us to will what', 'persuades us to everything which is good.”', *_PELAGIUS),
+    ('xv.iii.xix-p2', '“Now,” says he, “we have implanted in', 'bristling with the thorny thickets of vices.”', *_PELAGIUS),
+    ('xv.iii.xxiii-p2', '“He shows us how we ought to', 'Ghost more easily withstand the evil spirit.”', *_PELAGIUS),
+    ('xv.iii.xxiii-p2', '“Whether these are the opinions of Cœlestius', 'anathematize every one who does entertain them.”', *_PELAGIUS),
+    ('xv.iii.xxiv-p2', '“The man,” says he, “who hastens to', 'else than by his freedom of will.”', *_PELAGIUS),
+    ('xv.iii.xxiv-p2', '“Whosoever makes a right use of this”', 'that He turneth it whithersoever He willeth.’”', *_PELAGIUS),
+    ('xv.iii.xxix-p2', '“But while we have within us a', 'further defended by His own daily help.”', *_PELAGIUS),
+    ('xv.iii.xxxiii-p2', '“See,” he says, “how this epistle will', 'good works always assisted by divine help.”', *_PELAGIUS),
+    ('xv.iii.xxxiii-p2', '“Now this power of free will we', 'Christians alone is it assisted by grace.”', *_PELAGIUS),
+    ('xv.iii.xxxiv-p2', '“Those deserve judgment and condemnation, because, although', 'the Lord’s grace, and keep His commandments.”', *_PELAGIUS),
+    ('xv.iii.xxxviii-p2', '“Let them read,” says he, “the epistle', 'any good thing at all without God.”', *_PELAGIUS),
+    ('xv.iii.xxxix-p2', '“Let them also read,” says he, “my', 'help of God with man’s free will.”', *_PELAGIUS),
+    ('xv.iii.xl-p2', '“Let them read moreover” says he, “what', 'to add the help of God’s grace.”', *_PELAGIUS),
+    ('xv.iii.xl-p2', '“Let us apply ourselves with all earnestness', 'the mother’s faith and her daughter’s merit”', *_PELAGIUS),
+    ('xv.iii.xli-p2', '“Now, if even without God men show', 'assisted by the help of divine grace.”', *_PELAGIUS),
+    ('xv.iii.xlii-p2', '“Now, if even before the law, as', 'example encouraged to the perfection of righteousness!”', *_PELAGIUS),
+    ('xv.iii.xlii-p2', '“Better than they were even who lived', 'evermore warmed with the virtues of both.”', *_PELAGIUS),
+    ('xv.iii.xliii-p2', '“Now that which you wish us to', 'overcomes the evil custom of their sins.”', *_PELAGIUS),
+    ('xv.iii.xlv-p2', '“Let them also read,” says he, “my', 'and sincerely both free will and grace.”', *_PELAGIUS),
+    ('xv.iii.xlvii-p2', '“The blessed Bishop Ambrose,” says he, “in', 'purity of his understanding of the Scriptures.”', *_PELAGIUS),
+    ('xv.iv.iii-p2', '‘I said that I was in doubt', 'even appointed presbyters in the Catholic Church.’', *_CAELESTIUS),
+    ('xv.iv.iii-p2', '‘As touching the transmission of sin, I', 'be baptized. What else does he want?’', *_CAELESTIUS),
+    ('xv.iv.v-p2', '“That infants, however, ought to be baptized', 'be conferred by the gift of grace.”', *_CAELESTIUS),
+    ('xv.iv.vi-p2', '“That infants, however, must be baptized for', 'that it has been committed by man.”', *_CAELESTIUS),
+    ('xv.iv.xiv-p2', '“Everything good, and everything evil, on account', 'is in man which God has formed.”', *_PELAGIUS),
+    ('xv.iv.xx-p2', '“Who indeed is so unacquainted with Gospel', 'and to be born again in Christ?”', *_PELAGIUS),
+    ('xv.iv.xxvi-p2', '“If, indeed, any questions have arisen beyond', 'it may be corrected by your sentence.”', *_CAELESTIUS),
+    ('xv.iv.xxx-p2', '“For then,” say they, “the Creator was', 'the malady at its most desperate development.”', *_PELAGIUS),
+    ('xvi.vi.viii-p2', '“The teachers of our day, most holy', 'a vain panic into a real destruction.”', *_JULIAN),
+    ('xvi.vi.xiii-p2', '“God,” says he, “who had framed Adam', 'is the mother of all who live.”', *_JULIAN),
+    ('xvi.vi.xiii-p2', '“By that primitive name,” says he, “He', 'fruitful, and multiply, and replenish the earth.’”', *_JULIAN),
+    ('xvi.vi.xiii-p2', '“God, therefore, who created them male and', 'that power which He used in creation.”', *_JULIAN),
+    ('xvi.vi.xiii-p2', '“If, then, offspring comes only through sex,', 'that fecundity is rightly attributed to God?”', *_JULIAN),
+    ('xvi.vi.xiv-p2', '“You now who say, ‘We do not', 'the very reason why matrimony was instituted.”', *_JULIAN),
+    ('xvi.vi.xvii-p2', '“But God,” says he, “has divided in', 'whom first came the creation of bodies.”', *_JULIAN),
+    ('xvi.vi.xvii-p2', '“it is impossible for evil fruits to', 'maintain, held in possession by the devil.”', *_JULIAN),
+    ('xvi.vi.xviii-p2', '“But when the man knew his wife', 'to his having been received from God.”', *_JULIAN),
+    ('xvi.vi.xx-p2', '“After a while the divine Scripture says', 'that the sexual union was His appointment.”', *_JULIAN),
+    ('xvi.vi.xxii-p2', '“Now that pleasure, which you would have', 'fruitful, and multiply, and replenish the earth.’”', *_JULIAN),
+    ('xvi.vi.xxiv-p2', '“Now you have certainly defined as naturally', 'is conferred by God as a gift.”', *_JULIAN),
+    ('xvi.vi.xxvi-p2', '“This sexual connection of bodies,” he says,', 'even a great gift to pious men.”', *_JULIAN),
+    ('xvi.vi.xxvii-p2', '“If, indeed, you were to affirm that', 'He vouchsafes to make the human being.”', *_JULIAN),
+    ('xvi.vi.xxviii-p2', '“This likewise,” says he, “is confirmed by', 'Abimelech, and his wife, and his maid-servants.’”', *_JULIAN),
+    ('xvi.vi.xxviii-p2', '“God,” he says, “at the prayer of', 'whatever as the consequence of free will.”', *_JULIAN),
+    ('xvi.vi.xxxv-p2', '“That children, however, who are conceived in', 'set aside by so many prior admissions?”', *_JULIAN),
+    ('xvi.vi.xxxix-p2', '“By your new mode of controversy,” says', 'a great good and a great evil.”', *_JULIAN),
+    ('xvi.vi.xl-p2', '“You conclude that a human being, if', 'original sin is actually derived from marriage.”', *_JULIAN),
+    ('xvi.vi.xli-p2', '“It is true,” he goes on to', 'his perverse use of the divine appointment.”', *_JULIAN),
+    ('xvi.vi.xlii-p2', '“Certainly if evil is contracted from marriage,', 'their fruit is proved to be innocent.”', *_JULIAN),
+    ('xvi.vi.xlv-p2', '“Through what,” says he, “is sin found', 'that original sin is derived from them.”', *_JULIAN),
+    ('xvi.vi.xlviii-p2', '“He sins not who is born; he', 'through which you pretend that sin entered?”', *_JULIAN),
+    ('xvi.vi.l-p2', '“In a single man rightly is the', 'completely a Manichean who maintains original sin.”', *_JULIAN),
+    ('xvi.vi.liv-p2', '“Therefore that marriage which might have been', 'to be called a pest, not matrimony.”', *_JULIAN),
+    ('xvi.vi.lvi-p2', '“You assert that they, indeed, who have', 'Creator of the men who actually exist.”', *_JULIAN),
+    ('xvi.vi.lviii-p2', '“If, before sin, God created a source', 'and that without Him nothing was made.”', *_JULIAN),
+    ('xvii.iv.vi-p2', '“Through the flesh the soul fitly recovers', 'which it had deserved to be polluted.”', *_VICTOR),
+    ('xvii.iv.vii-p2', '“Why, they ask, did God', 'which could not have been sinful?”', *_VICTOR),
+    ('xvii.iv.viii-p2', '“If the soul deserved to be sinful', 'even as it was unable to be.”', *_VICTOR),
+    ('xvii.iv.ix-p2', '“There are other opprobrious expressions underlying the', 'again and again dashed amongst enormous rocks.”', *_VICTOR),
+    ('xvii.iv.xiii-p2', '“The souls which baptism does not cleanse,', 'and with the hope of eternal happiness.”', *_VICTOR),
+    ('xvii.iv.xxvi-p2', '“But understand,” he says, “what it is', 'He who gives is Himself ever existent.”', *_VICTOR),
+    ('xvii.iv.xxviii-p2', '“But the apostle, by saying, ‘And He', 'their origin, and the body to propagation.”', *_VICTOR),
+    ('xvii.v.viii-p2', '“Is it,” asks he, “because the soul', 'which is also fitted for wearing clothes.”', *_VICTOR),
+    ('xvii.v.viii-p2', '“Now what do we suppose the occupier', 'which it undoubtedly conceives the craving itself.”', *_VICTOR),
+    ('xvii.v.xi-p2', '“You will not have it,” he says,', 'whereby it had deserved to be polluted.”', *_VICTOR),
+    ('xvii.v.xiii-p2', '“In this place I do not offer', 'short time, he fulfilled a long time.”', *_VICTOR),
+    ('xvii.v.xiv-p2', '“I would be bold to say”—such are', 'by grace has been prepared for him.”', *_VICTOR),
+    ('xvii.v.xv-p2', '“Now it is,” says he; “on this', 'by the guilt of their forbidden conduct.”', *_VICTOR),
+    ('xvii.v.xvi-p2', '“Or if any one is perhaps reluctant', 'effect of the divine compassion and fore-knowledge.”', *_VICTOR),
+    ('xvii.vi.iv-p2', '“But,” you say, “when we inflate a', 'us without the least diminution of ourselves.”', *_VICTOR),
+    ('xvii.vi.iv-p2', '“Is this inflation of the bag a', 'breath remaining in us notwithstanding the process.”', *_VICTOR),
+    ('xvii.vi.vii-p2', '“Elisha breathed into the face of the', 'of the dead and he lived again.”', *_VICTOR),
+    ('xvii.vii.ii-p2', '“I know,” you say, “many men of', 'subject, or prohibit himself from acquiring any!”', *_VICTOR),
+    ('xvii.vii.xx-p2', '“And as the substance congealed, which was', 'after the likeness of its outer man.”', *_VICTOR),
+    ('xvii.vii.xx-p2', '“God’s breath, therefore, made the soul; yea,', 'own body, and conformed to its image.”', *_VICTOR),
+    ('xvii.vii.xxi-p2', '“If the soul is incorporeal, what was', 'Abraham, who had died so long before?”', *_VICTOR),
+    ('xvii.vii.xxvii-p2', '“when the limbs of the body are', 'with the wound inflicted on the body,”', *_VICTOR),
+    ('xvii.vii.xxxvii-p2', '“This soul,” you say, “which has its', 'is the soul’s wisdom and sense—is another.”', *_VICTOR),
+    ('xviii.iii.iv-p2', '“Those Manicheans say,” says he, “with whom', 'sin by the necessity of their flesh.”', *_JULIAN),
+    ('xviii.iii.ix-p2', '“They say also,” he says, “that those', 'by way of hostility to the truth.”', *_JULIAN),
+    ('xviii.iii.x-p2', '“They say also,” says he, “that sexual', 'And this, without any ambiguity, is Manicheism.”', *_JULIAN),
+    ('xviii.iii.xii-p2', '“They say,” says he, “that the saints', 'were seized by death in their guilt.”', *_JULIAN),
+    ('xviii.iii.xxvi-p2', '“They also say,” says he, “that baptism', 'sins are retained in the evil flesh.”', *_JULIAN),
+    ('xviii.iii.xxix-p2', '“In opposition to these things,” he says,', 'confirmed by the authority of all Scriptures.”', *_JULIAN),
+    ('xviii.iii.xxx-p2', '“We say,” says he, “that that marriage', 'fornicators and adulterers are to be condemned.”', *_JULIAN),
+    ('xviii.iii.xxxvi-p2', '“We maintain,” says he, “that men are', 'incited by the suggestions of the devil.”', *_JULIAN),
+    ('xviii.iii.xxxix-p2', '“We say,” says he, “that the saints', 'we nevertheless know to have amended themselves.”', *_JULIAN),
+    ('xviii.iii.xl-p2', '“We confess that the grace of Christ', 'baptized people ought not to be baptized.”', *_JULIAN),
+    ('xviii.iii.xlii-p2', '“Let no one therefore seduce you, nor', 'are Manicheans, and abstain from their company;”', *_JULIAN),
+    ('xviii.iv.v-p2', '“That, driven by the fear of a', 'that the nature of men is evil.”', *_BISHOPS),
+    ('xviii.iv.x-p2', '“Under the name,” say they, “of grace,', 'evil nor to lay hold of good.”', *_BISHOPS),
+    ('xviii.iv.x-p2', '“We confess,” say they, that baptism is', 'is no acceptance of persons with God.”', *_BISHOPS),
+    ('xviii.v.ii-p2', '“that we say that the law of', 'might become the cause of greater sin.”', *_BISHOPS),
+    ('xviii.v.iv-p2', '“They assert,” say they, “that baptism, moreover,', 'the world, that is, of the devil.”', *_BISHOPS),
+    ('xviii.v.xiv-p2', '“that all the apostles or prophets are', 'some goodness in comparison with criminal men.”', *_BISHOPS),
+    ('xviii.v.xvii-p2', '“that we say that after the resurrection', 'of God, which they would not here;”', *_BISHOPS),
+    ('xviii.vi.ii-p2', '“That God is the Maker of all', 'not from nature, but from the will.”', *_BISHOPS),
+    ('xviii.vi.ii-p2', '“that they say that baptism is necessary', 'in the laver of regeneration.”', *_BISHOPS),
+    ('xviii.vi.ii-p2', '“that nothing of evil passed from Adam', 'of merits which arises from human liberty.”', *_BISHOPS),
+    ('xviii.vi.ii-p5', '“that the old law was, according to', 'the saints, life eternal could be conferred.”', *_BISHOPS),
+    ('xviii.vi.ii-p6', '“that free will has not perished,', 'no acceptance of persons with God.”', *_BISHOPS),
+    ('xviii.vi.ii-p8', '“that baptism perfectly renews men, inasmuch as', 'he has done, whether good or evil.’”', *_BISHOPS),
+    ('xviii.vi.xx-p2', '“throughout nearly the whole of the West', 'subscription is extorted to confirm this dogma,”', *_BISHOPS),
+)
+_QUOTATIONS = {"npnf104.xml": _NPNF104_QUOTATIONS, "npnf105.xml": _NPNF105_QUOTATIONS}
+# The pieces `_split_quotations` cut out, by paragraph id: (speaker, label name).
+_QUOTED_IDS: dict[str, tuple[str, str]] = {}
+
+
+# NPNF1-04: the opponents whose words Augustine's works print paragraph by paragraph to
+# answer them (Carter, 5 Dec 2026: credited to them, with the rejected voice), by the work
+# or book div whose chapters hold them: (the paragraph that opens their words, their name
+# or None to take it from the match, the name a label gives them, and whether their words
+# run on over the next paragraphs until "Augustin replied"). A run of Augustine's own
+# text ends at the next of their paragraphs; the record's narrative stays Augustine's.
+_SPEAKER_OPENING = r"^(?:Chapter\.?\s*\d+\.?\s*—\s*)?(?:\d+\.\s*)?"
+_NPNF104_SPEAKERS = {
+    "iv.vii": (re.compile(_SPEAKER_OPENING + r"Fortunatus\s*said\s*:"),
+               "Fortunatus the Manichaean", "Fortunatus", False),
+    "iv.ix": (re.compile(_SPEAKER_OPENING + r"Faustus said\s*:"),
+              "Faustus the Manichaean", "Faustus", True),
+    # Book II quotes Petilian's letter section by section, the first after "In the very
+    # beginning of the letter".
+    "v.v.iv": (re.compile(_SPEAKER_OPENING + r"(?:In the very beginning of the letter )?"
+                                             r"Petilianus said\s*:"),
+               "Petilian the Donatist", "Petilian", False),
+    # Only the quotations `_QUOTATIONS` cuts out (Mani's; Petilian's in Book III).
+    "iv.viii": (None, None, None, False),
+    "iv.x": (None, None, None, False),
+    "v.iv.iv": (None, None, None, False),
+    "v.iv.v": (None, None, None, False),
+    "v.v.iii": (None, None, None, False),
+    "v.v.v": (None, None, None, False),
+    # The Council of Carthage's sentences (On Baptism, Books VI and VII): "Caecilius of
+    # Bilta said:", "The elder Felix of Migirpa said:", "Also another Felix of Ammacura
+    # said:", "Demetrius of the Lesser Leptis said:", "Dativus of Badiæ said \"…".
+    **{div: (re.compile(_SPEAKER_OPENING + r"(?:Likewise |Also |And )?(?:[Aa]nother )?"
+                        r"(?:The elder )?(?P<who>[A-Z][a-zæ]+(?: [A-Z][a-zæ]+)? (?:of|from) "
+                        r"(?:the )?[A-Z][\w æ]+?)\s+said\s*(?::|(?=\"))"), None, None, False)
+       for div in ("v.iv.viii", "v.iv.ix")}}
+# NPNF1-05: only the quotations `_QUOTATIONS` cuts out, in every work.
+_NPNF105_SPEAKERS = {w.div: (None, None, None, False) for w in NPNF_WORKS["npnf105.xml"]}
+_AUGUSTINE_SPEAKS = re.compile(_SPEAKER_OPENING + r"Augustine?\s*(?:said|says|replied|replies"
+                               r"|answered|answers)\b")
+_SECTION = re.compile(_SPEAKER_OPENING.replace("(?:\\d+\\.\\s*)?", "") + r"(\d+)\.\s")
+
+
+def _slice_block(elem, a: int, b: int, new_id: str):
+    """A copy of paragraph `elem` holding only characters [a, b) of its text (notes and
+    inline elements included in the count), with id `new_id`."""
+    def cut(node, a, b):
+        out = Element(node.tag, dict(node.attrib))
+        pos, last = 0, None
+
+        def take(text):
+            nonlocal pos
+            text = text or ""
+            piece = text[max(a - pos, 0):max(b - pos, 0)] if pos < b and pos + len(text) > a \
+                else ""
+            pos += len(text)
+            return piece
+
+        out.text = take(node.text)
+        for child in node:
+            length = len("".join(child.itertext()))
+            if pos < b and pos + length > a:
+                sub = cut(child, a - pos, b - pos)
+                sub.tail = None
+                out.append(sub)
+                last = sub
+            pos += length
+            tail = take(child.tail)
+            if last is None:
+                out.text = (out.text or "") + tail
+            else:
+                last.tail = (last.tail or "") + tail
+        return out
+    piece = cut(elem, a, b)
+    piece.set("id", new_id)
+    piece.tail = elem.tail
+    return piece
+
+
+_NUMBER_ONLY = re.compile(r"^\s*(?:Chapter\.?\s*\d+\.?\s*—\s*)?(?:(?:\d+|[IVXLC]+)\.)?\s*$")
+# Closing marks a quotation's last words stop short of.
+_CLOSING_ONLY = re.compile(r"^[\s”’\"'.,;:!?)\]]+$")
+# NPNF1-05: Augustine's lead-in that opens a paragraph before a quotation, or links two
+# quotations of one speaker ("He says:", "And he adds the names of some women,—"), goes
+# with the quotation, as "Faustus said:" does; a sentence of his own does not.
+_LEAD_IN_FILES = frozenset({"npnf105.xml"})
+# A lead-in names the speaking or writing; "Observe, indeed, how cautiously he expresses
+# himself:" is Augustine's remark on it and stays his.
+_SAYING = re.compile(r"\b(?:say|says|said|saying|writes|writing|declare|declares|stated|"
+                     r"remark|adds|enumerates|words)\b")
+_LEAD_IN_MAX = 60
+# Lead-ins that are Augustine's remark on the words, though they name the saying: "Well,
+# but what does he mean when he says:" (Nature and Grace 38), "they conceal themselves,
+# saying" (Against Two Letters IV.2).
+_NOT_LEAD_INS = frozenset({"xii.xxxviii-p2", "xviii.vi.ii-p8"})
+
+
+def _note_spans(p) -> list[tuple[int, int]]:
+    """Where each note of paragraph `p` lies in its text (`itertext`, notes included)."""
+    spans, pos = [], 0
+
+    def walk(node):
+        nonlocal pos
+        pos += len(node.text or "")
+        for child in node:
+            if child.tag == "note":
+                length = len("".join(child.itertext()))
+                spans.append((pos, pos + length))
+                pos += length
+            else:
+                walk(child)
+            pos += len(child.tail or "")
+    walk(p)
+    return spans
+
+
+def _split_quotations(filename, root, parent_map) -> None:
+    """Cut the volume's `_QUOTATIONS` out of their paragraphs, in place, and record the
+    pieces in `_QUOTED_IDS`."""
+    _QUOTED_IDS.clear()
+    blocks = {e.get("id"): e for e in root.iter("p") if e.get("id")}
+    by_paragraph: dict[str, list] = {}
+    for pid, first, last, speaker, short in _QUOTATIONS.get(filename, ()):
+        by_paragraph.setdefault(pid, []).append((first, last, (speaker, short)))
+    for pid, quotes in by_paragraph.items():
+        p = blocks[pid]
+        text = "".join(p.itertext())
+        spans, at = [], 0
+        for first, last, who in quotes:
+            m1 = re.compile(r"\s+".join(map(re.escape, first.split()))).search(text, at)
+            m2 = m1 and re.compile(r"\s+".join(map(re.escape, last.split()))).search(
+                text, m1.end())
+            if not (m1 and m2):
+                raise ValueError(f"{pid}: the quotation {first!r} … {last!r} is not printed")
+            end = m2.end()
+            # A question mark printed after the closing quotation mark closes Augustine's
+            # question about it; it goes with the quotation, not alone into the next piece.
+            if text[end:end + 1] in ("?", "!"):
+                end += 1
+            # A note called right after the quotation annotates it: it goes with it.
+            for start, stop in _note_spans(p):
+                if start >= end and not text[end:start].strip():
+                    end = stop
+            start = m1.start()
+            # A quotation that opens its paragraph after the section number only takes
+            # the number with it ("36. \"And where,\" he says, …"), as the label shows.
+            if _NUMBER_ONLY.match(text[at:start]):
+                start = at
+            spans.append((start, end, who))
+            at = end
+        # Closing marks left after a quotation's last words go with it.
+        for k, (a, b, who) in enumerate(spans):
+            stop = spans[k + 1][0] if k + 1 < len(spans) else len(text)
+            if b < stop and _CLOSING_ONLY.match(text[b:stop]):
+                spans[k] = (a, stop, who)
+        if filename in _LEAD_IN_FILES and pid not in _NOT_LEAD_INS:
+            joined = []
+            for a, b, who in spans:
+                before = joined[-1][1] if joined else 0
+                gap = text[before:a]
+                # Not a sentence of his own ("Mark also what follows."), which stays his.
+                if gap.strip() and len(gap.strip()) <= _LEAD_IN_MAX \
+                        and _SAYING.search(gap) \
+                        and not gap.strip().endswith((".", "?", "!")) and (
+                        not joined or joined[-1][2] == who):
+                    if joined:
+                        joined[-1] = (joined[-1][0], b, who)
+                        continue
+                    a = before
+                joined.append((a, b, who))
+            spans = joined
+        bounds = sorted({0, len(text)} | {x for a, b, _ in spans for x in (a, b)})
+        pieces = [(x, y) for x, y in zip(bounds, bounds[1:]) if text[x:y].strip()]
+        parent = parent_map[p]
+        where = list(parent).index(p)
+        parent.remove(p)
+        for k, (x, y) in enumerate(pieces):
+            piece = _slice_block(p, x, y, pid if k == 0 else pid + "bcdefghijklmn"[k - 1])
+            # A piece opens without the space between it and the piece before.
+            if piece.text:
+                piece.text = piece.text.lstrip()
+            parent.insert(where + k, piece)
+            parent_map[piece] = parent
+            who = next((w for a, b, w in spans if (a, b) == (x, y)), None)
+            if who is not None:
+                _QUOTED_IDS[piece.get("id")] = who
+
+
+def _speakers_of(filename, div_id):
+    speakers = {"npnf104.xml": _NPNF104_SPEAKERS, "npnf105.xml": _NPNF105_SPEAKERS}
+    if filename not in speakers:
+        return None
+    return next((v for k, v in speakers[filename].items()
+                 if div_id == k or div_id.startswith(k + ".")), None)
+
+
+def _ascii_ae(name: str) -> str:
+    return name.replace("æ", "ae").replace("Æ", "Ae")
+
+
+def _slug(name: str) -> str:
+    return re.sub(r"[^a-z]+", "-", unicodedata.normalize("NFKD", name.lower())
+                  .encode("ascii", "ignore").decode()).strip("-")
+
+
+def _speaker_runs(filename, elem, head, parent_map):
+    """`elem` split where the speaker changes: (chapter div, speaker or None for
+    Augustine's own text, the label's suffix). The first part is `elem` itself, holding
+    its head lines; later parts are divs of their own, `<elem id>/from-<paragraph>`."""
+    pattern, name, short, runs_on = _speakers_of(filename, elem.get("id"))
+    blocks = direct_blocks(elem)
+    cut = {id(b) for b in head.lines + head.notes} | {id(b) for b, _ in head.cut}
+    runs: list[list] = []                   # [speaker, short name, [blocks]]
+    current = None
+    for b in blocks:
+        t = _text(b)
+        if id(b) in cut or not t:
+            if runs:
+                runs[-1][2].append(b)
+            continue
+        quoted = _QUOTED_IDS.get(b.get("id"))
+        m = pattern.match(t) if pattern is not None and quoted is None else None
+        if quoted is not None and current is not None and current[0] == quoted[0] \
+                and _QUOTED_IDS.get(current[2][-1].get("id")) == quoted:
+            # A quotation going on into the next paragraph (§25's verse) stays one part.
+            current[2].append(b)
+        elif quoted is not None or m:
+            who, short_name = quoted or (name or _ascii_ae(m.group("who")), None)
+            current = [who, short_name or short or who, [b]]
+            runs.append(current)
+        elif current is not None and current[0] is not None and runs_on \
+                and not _AUGUSTINE_SPEAKS.match(t):
+            current[2].append(b)
+        elif current is not None and current[0] is None:
+            current[2].append(b)
+        else:
+            current = [None, None, [b]]
+            runs.append(current)
+    if not runs:
+        return [(elem, None, "")]
+    # Head lines before the first run stay with it, in `elem`.
+    out, last, seen = [], None, {}
+    for k, (who, short_name, run) in enumerate(runs):
+        first = next(b for b in run if _text(b) and id(b) not in cut)
+        m = _SECTION.match(_text(first))
+        if k == 0:
+            part = elem
+            suffix = f" · {short_name}" if who else ""
+        else:
+            part = Element(elem.tag, {"id": f"{elem.get('id')}/from-"
+                                            f"{first.get('id').rsplit('-', 1)[1]}",
+                                      "title": elem.get("title") or ""})
+            for b in run:
+                elem.remove(b)
+                part.append(b)
+            parent_map[part] = parent_map.get(elem)
+            _PART_DIVS.add(part.get("id"))
+            where = f", section {m.group(1)}" if m else \
+                (f", after section {last}" if last else ", continued")
+            # Pieces cut from one paragraph share their place: numbered, so every
+            # reference stays unique ("after section 64 (2)").
+            seen[where] = seen.get(where, 0) + 1
+            if seen[where] > 1:
+                where += f" ({seen[where]})"
+            suffix = where + (f" · {short_name}" if who else "")
+        for b in run:
+            n = _SECTION.match(_text(b) or "")
+            if n:
+                last = n.group(1)
+        out.append((part, who, suffix))
+    return out
+
+
 def _athanasius_head(filename, elem, parent_map=None) -> _Head:
     """A chapter's head in NPNF2-04, as `ingest.npnf204.prepare` worked it out."""
     h = npnf204.HEADS[elem.get("id")]
@@ -1547,11 +2552,35 @@ def _athanasius_head(filename, elem, parent_map=None) -> _Head:
                  list(h.headings), list(h.summaries), cut)
 
 
-_HEADS = {"athanasius": _athanasius_head, "basil": _basil_head, "lectures": _lecture_head, "orations": _oration_head,
+def _nyssa_head(filename, elem, parent_map=None) -> _Head:
+    """A chapter's head in NPNF2-05 (`ingest.npnf205`)."""
+    h = npnf205.head(elem, parent_map)
+    return _Head(h.number, h.title, list(h.lines), list(h.notes))
+
+
+def _hilary_head(filename, elem, parent_map=None) -> _Head:
+    """A chapter's head in NPNF2-09 (`ingest.npnf209`)."""
+    h = npnf209.head(elem)
+    cut = [(b, "rule-a-quotation") for b in direct_blocks(elem) if b.get("id") in npnf209.CUT]
+    return _Head(h.number, h.title, list(h.lines), list(h.notes), headings=list(h.headings),
+                 cut=cut)
+
+
+def _jerome_head(filename, elem, parent_map=None) -> _Head:
+    """A chapter's head in NPNF2-06: a treatise's chapter as `ingest.npnf206.prepare` cut
+    it, or a letter."""
+    h = npnf206.HEADS.get(elem.get("id")) or (
+        npnf206.preface_head(elem) if elem.get("id") in npnf206.PREFACES
+        else npnf206.letter_head(elem))
+    return _Head(h.number, h.title, list(h.lines), list(h.notes))
+
+
+_HEADS = {"nyssa": _nyssa_head, "hilary": _hilary_head, "jerome": _jerome_head, "ephrem": _ephrem_head, "athanasius": _athanasius_head, "basil": _basil_head, "lectures": _lecture_head, "orations": _oration_head,
           "letters207": _letter207_head, "ambrose": _ambrose_head, "leo": _leo_head,
           "pastoral": _pastoral_head, "register": _register_head,
           "chrysostom": _chrysostom_head, "dionysius": _dionysius_head,
-          "homilies": _homily_head}
+          "homilies": _homily_head, "augustine-letters": _augustine_letter_head,
+          "augustine-treatise": _augustine_treatise_head}
 
 
 def _letter_part(filename, letter, parent_map):
@@ -1587,10 +2616,20 @@ def _npnf_document(filename, w: NpnfWork, work, parent_map):
     # The work of each letter number given so far, for NPNF2-04's fragments.
     letter_keys: dict[str, str] = {}
     items = list(iter_chapters(work, parent_map, editor.skip, front_matter=lambda title: False))
-    if w.style == "athanasius" and any(c.tag in ("p", "verse") for c in work):
-        # NPNF2-04 prints some works as one div: its own text is the first chapter.
+    divs = {e.get("id"): e for e in work.iter() if e.get("id")}
+    quotes = [q for q in kept_quotes(filename) if q.div in divs]
+    editor.quotes = {q.anchor: q for q in quotes}
+    order = {e.get("id"): k for k, e in enumerate(work.iter()) if e.get("id")}
+    if w.style in ("athanasius", "nyssa") and any(c.tag in ("p", "verse") for c in work):
+        # NPNF2-04 and NPNF2-05 print some works as one div: its own text is the first
+        # chapter.
         items.insert(0, (None, work))
+    pending = sorted(quotes, key=lambda q: order[q.div])
     for _, elem in items:
+        # A kept quotation stands in its editor's div's place, before the chapters after it.
+        while pending and order[pending[0].div] < order.get(elem.get("id"), -1):
+            quote = pending.pop(0)
+            chapters.append(_quote_chapter(quote, divs[quote.div], parent_map))
         head = _HEADS[w.style](filename, elem, parent_map)
         title = _clip(head.title)
         # The work's own headings stay in the text, marked (#452): Cyril's reading as an
@@ -1602,6 +2641,50 @@ def _npnf_document(filename, w: NpnfWork, work, parent_map):
             works.append(Work(work_key=group[0], ordinal=len(works) + 1, title=group[1],
                               author=_GROUP_AUTHORS.get(group[0], w.author)))
         eid = elem.get("id")
+        if w.style == "nyssa" and eid in npnf205.PARTS:
+            # A run of another writer's words Gregory quotes: a work of its own (D6),
+            # labelled with the section it stands in.
+            q = npnf205.PARTS[eid]
+            works.append(Work(work_key=eid, ordinal=len(works) + 1, title=q.title,
+                              author=q.writer))
+            chapters.append((None, elem, ChapterPlan(
+                label=_clip(q.title), work_key=eid, work_label=head.number,
+                any_length=True, headings=marks)))
+            continue
+        if w.style == "jerome" and eid in npnf206.PARTS:
+            # A run of another writer's words Jerome quotes: a work of its own (D6).
+            q = npnf206.PARTS[eid]
+            works.append(Work(work_key=eid, ordinal=len(works) + 1, title=q.title,
+                              author=q.writer))
+            origin = npnf206.HEADS[npnf206.CONTINUES[eid]]
+            chapters.append((None, elem, ChapterPlan(
+                label=_clip(q.title), work_key=eid, work_label=origin.number,
+                any_length=True, headings=marks)))
+            continue
+        if w.style == "jerome" and eid in npnf206.CONTINUES:
+            # Jerome's text resuming after it: the letter's work, or the chapter again.
+            if w.letters:
+                chapters.append((None, elem, ChapterPlan(
+                    label=title, work_key=npnf206.CONTINUES[eid], work_label=head.number,
+                    any_length=True, headings=marks)))
+            else:
+                chapters.append((None, elem, ChapterPlan(
+                    label=f"{head.number}. {title}" if title else head.number,
+                    any_length=True, headings=marks)))
+            continue
+        if w.style == "hilary" and eid in npnf209.PARTS:
+            # A document by another writer Hilary quotes: a work of its own (D6), labelled
+            # with the section it stands in.
+            q, run = npnf209.PARTS[eid], npnf209.RUNS[eid]
+            if run == eid:
+                works.append(Work(work_key=eid, ordinal=len(works) + 1, title=q.title,
+                                  author=q.writer, year=q.year, date_display=q.date,
+                                  notes=q.note))
+            chapters.append((None, elem, ChapterPlan(
+                label=_clip(q.title), work_key=run,
+                work_label=npnf209.HEADS[npnf209.CONTINUES[eid]].number,
+                any_length=True, headings=marks)))
+            continue
         if w.style == "athanasius" and eid in npnf204.PARTS:
             # A document by another writer the work quotes: a work of its own (D6).
             doc = npnf204.PARTS[eid]
@@ -1634,18 +2717,38 @@ def _npnf_document(filename, w: NpnfWork, work, parent_map):
             letter_works[eid] = (eid, title or head.number, head.number)
         if w.works:
             works.append(Work(work_key=elem.get("id"), ordinal=len(works) + 1,
-                              title=head.number, author=w.author))
+                              title=head.number,
+                              author=_NPNF_SENDERS.get((filename, elem.get("id")),
+                                                       w.author)))
             # A piece with no title of its own (the Homilies on the Statues) is labelled
             # by its number alone.
             chapters.append((None, elem, ChapterPlan(
                 label=title or head.number, work_key=elem.get("id"),
                 work_label=head.number if title else None, headings=marks)))
             continue
+        if not w.letters and w.style == "augustine-treatise" and _speakers_of(filename, eid):
+            label = f"{head.number}. {title}" if head.number and title \
+                else head.number or title
+            # A book's div that opens straight into Augustine's letter (NPNF1-05's Merits
+            # III, the Soul II) is labelled by its book alone, not "Book III · Book III".
+            prefix = group[1] if group and group[1] != label else None
+            for part, speaker, suffix in _speaker_runs(filename, elem, head, parent_map):
+                key = group[0] if group else None
+                if speaker is not None:
+                    key = f"{w.div}/{_slug(speaker)}"
+                    if key not in {wk.work_key for wk in works}:
+                        works.append(Work(work_key=key, ordinal=len(works) + 1,
+                                          title=speaker, author=speaker))
+                chapters.append((None, part, ChapterPlan(
+                    label=label + suffix, work_key=key, work_label=prefix, any_length=True,
+                    headings=marks if part is elem else ())))
+            continue
         if not w.letters:
             label = f"{head.number}. {title}" if head.number and title \
                 else head.number or title
             # NPNF2-04's Discourses name their Discourse in the label, as a book does.
-            prefix = group[1] if group and w.style == "athanasius" else None
+            prefix = group[1] if group and w.style in ("athanasius", "augustine-treatise") \
+                else None
             # NPNF2-04 keeps a short chapter: Athanasius's line between two documents he
             # quotes ("Thus wrote the Council of Rome by Julius…") is his text.
             chapters.append((None, elem, ChapterPlan(
@@ -1673,10 +2776,12 @@ def _npnf_document(filename, w: NpnfWork, work, parent_map):
             works.append(Work(work_key=div.get("id"), ordinal=len(works) + 1,
                               title=f"{number}, {label}", author=w.author))
             chapters.append((None, div, ChapterPlan(
-                label=f"{title}: {label}", work_key=div.get("id"), work_label=number,
+                label=label if (filename, elem.get("id")) in _ADDRESSED_PARTS
+                else f"{title}: {label}", work_key=div.get("id"), work_label=number,
                 any_length=True, headings=tuple(
                     (b.get("id"), _PART_HEADINGS[b.get("id")], False)
                     for b in direct_blocks(div) if b.get("id") in _PART_HEADINGS))))
+    chapters += [_quote_chapter(q, divs[q.div], parent_map) for q in pending]
     return _make_doc(filename, w.author, w.title, chapters, work=work, editor=editor,
                      works=works)
 
@@ -1684,7 +2789,10 @@ def _npnf_document(filename, w: NpnfWork, work, parent_map):
 # A work's own line the volume prints inside an editor's div that is skipped, moved to
 # the front of the chapter it heads: Lowliness of Mind's transmitted title stands in
 # NPNF1-09's introduction div, after the head lines and before Stephens's introduction.
-_NPNF_CARRIED = {"npnf109.xml": (("viii.ii-p4", "viii.iii"),)}
+_NPNF_CARRIED = {"npnf109.xml": (("viii.ii-p4", "viii.iii"),),
+                 # Augustine's salutation opening Against Petilian I, printed in the
+                 # book's div under the editor's summary.
+                 "npnf104.xml": (("v.v.iii-p3", "v.v.iii.i"),)}
 
 
 # NPNF1-11's editors print their notes inline in parentheses: readings of the editions and
@@ -1700,6 +2808,8 @@ _LISTED_NOTES_FILES = {"npnf111.xml": "npnf111_notes.json", "npnf112.xml": "npnf
 # the other volumes print them ("2. And…").
 _BRACKETED_SECTIONS = frozenset({"npnf112.xml", "npnf114.xml"})
 _BRACKETED_SECTION = re.compile(r"\[(\d+)\.?\]")
+# NPNF1-05's Benedictine chapter numbers inside the text, with the space after them.
+_NPNF105_INLINE_CHAPTER = re.compile(r"(?:(?<=\s)|^)\[[IVXLC]+\.(?: [Aa]nd [IVXLC]+\.)?\]\s*")
 # The Oxford translators of the homilies on Acts mark with letters, "(a)" to "(p)", the
 # order in which the misplaced parts lie in the manuscripts, and label the recapitulation
 # of the reading ("(Recapitulation.)", "(Recapitulation of v. 22–31)"), their own words
@@ -1786,7 +2896,9 @@ def _words_of(text: str) -> list[str]:
 # Volumes whose transcription dropped the space a footnote stood before ("require<note>…
 # </note>the aid", "redemption,”<note>…</note>and adoption"): NPNF1-10, in about 1,400
 # places.
-_SPACED_NOTES = frozenset({"npnf110.xml", "npnf111.xml", "npnf113.xml"})
+_SPACED_SUBTREES = {"npnf213.xml": ("iii",)}
+_SPACED_NOTES = frozenset({"npnf101.xml", "npnf104.xml", "npnf105.xml", "npnf110.xml", "npnf111.xml", "npnf113.xml",
+                           "npnf206.xml", "npnf209.xml"})
 # A space goes back between a word, a closing quotation mark or parenthesis, or clause
 # punctuation before the note and a word, an opening quotation mark or a parenthesis after
 # it; a note before a closing mark (")", "”", ";", a dash) stays against it, as printed.
@@ -1813,8 +2925,18 @@ def space_notes(filename, root) -> None:
     (`_NOTE_BEFORE`, `_NOTE_AFTER`), so stripping the note does not run the words
     together, and the space before a manuscript count run into the word before it
     ("ἄλλοι2 mss."). Only for `_SPACED_NOTES`."""
+    if filename in _SPACED_SUBTREES:
+        # Only some works of the volume (NPNF2-13's Ephrem and Aphrahat; Gregory's letters
+        # in it keep their text as built).
+        for sub in [e for e in root.iter() if e.get("id") in _SPACED_SUBTREES[filename]]:
+            _space_notes_in(sub)
+        return
     if filename not in _SPACED_NOTES:
         return
+    _space_notes_in(root)
+
+
+def _space_notes_in(root) -> None:
     for element in root.iter():
         for attr in ("text", "tail"):
             value = getattr(element, attr)
@@ -1847,8 +2969,35 @@ def space_notes(filename, root) -> None:
 
 def _npnf_documents(filename, root, parent_map) -> list[Document]:
     space_notes(filename, root)
+    resolve_ibid(filename, root)
+    if filename == "npnf105.xml":
+        # The first word of a treatise, set in its own style, run into the next word
+        # ("<span>However</span>absorbing", On the Merits I.1).
+        for e in root.iter("span"):
+            if e.get("class") == "c16" and len((e.text or "").strip()) > 1 \
+                    and (e.text or "").strip().isalpha() and (e.tail or "")[:1].islower():
+                e.tail = " " + e.tail
+    if filename in _QUOTATIONS:
+        _split_quotations(filename, root, parent_map)
+    if filename == "npnf104.xml":
+        # The space the transcription lost between a speaker's name, set in another style,
+        # and "said" (Fortunatus's Acts: "<span>Fortunatus</span>said:"), and after an
+        # italic question ("<i> wittingly?</i>so", Against Petilian III §36).
+        for e in root.iter("i"):
+            if (e.text or "").rstrip().endswith("?") and (e.tail or "")[:1].isalpha():
+                e.tail = " " + e.tail
+        for e in root.iter("span"):
+            if (e.text or "").strip() in ("Fortunatus", "Augustin") \
+                    and (e.tail or "").startswith("said"):
+                e.tail = " " + e.tail
     if filename == npnf204.FILE:
         npnf204.prepare(root, parent_map)
+    if filename == npnf205.FILE:
+        npnf205.prepare(root, parent_map)
+    if filename == npnf206.FILE:
+        npnf206.prepare(root, parent_map)
+    if filename == npnf209.FILE:
+        npnf209.prepare(root, parent_map)
     divs = {e.get("id"): e for e in root.iter() if e.get("id")}
     listed = {(paragraph, printed) for (f, paragraph), entries in _LISTED_NOTES.items()
               if f == filename for printed, _ in entries}

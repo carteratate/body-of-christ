@@ -178,6 +178,11 @@
   "description": "Directory on Popular Piety §23: the page prints empty brackets where its Scripture references were lost (\"have mercy on me\\\" ( ); ... (...)\"); the text is kept as the page prints it, as the vatican.va basis asks (verbatim and complete)",
   "units": ["directory-on-popular-piety-and-the-liturgy/23"]
  },
+ "health.R12_note_caller:church-fathers/3064aefc-700f-57e9-b9d4-7874d6a03f6f": {
+  "fixed_by": "5.6a",
+  "description": "Nisibene Hymn XXI, stanza 12: the edition prints empty brackets for a gap in the Syriac manuscript (\"His blessings upon our [   ], and His consolations\"); the gap is the text as it survives, so it stays",
+  "units": ["iii.iv.xxii/from-p12"]
+ },
  "coverage.roman-curia.instruction-on-prayers-for-healing.html": {
   "fixed_by": "5.3a",
   "description": "44.12% covered: the page's markup escapes characters it had already encoded twice (\"&Acirc;&laquo;\" for «, a dash and an opening quote as runs of \"&Acirc;\"), which the build repairs before parsing (ingest/roman_curia._DOUBLE_ENCODED) and the coverage extractor reads unrepaired, so every sentence holding one fails to match; checked mechanically against the repaired page, every body paragraph is built, and only the notes and the signature are left out (5.3a, Dec 2026)"
@@ -241,5 +246,9 @@
  "coverage.roman-curia.letter-to-ordinaries-on-the-norms-for-exorcism.html": {
   "fixed_by": "5.3a",
   "description": "94.83% covered: the page's title, salutation and signature, which the build leaves out"
+ },
+ "sequence.thml_chapters.missing:church-fathers/npnf206.xml#vii.iii.vi": {
+  "fixed_by": "5.6a",
+  "description": "Jerome's preface to Ezra and Nehemiah: the volume prints Fremantle's summary of it with a short extract of Jerome's words (\"The serpent may hiss ... it will still stammer out something.\"); the summary is cut (rule G) and only the extract is built, so most of the div's text is not in the passages"
  }
 }

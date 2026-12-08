@@ -507,6 +507,38 @@ Robertson's own judgments, from introductions the build does not read, are copie
 
 **Rule A.** Bernard (Doctor, 1830) passes by limit 2. The one letter Eales prints by another writer, Letter XXXIV, is Hildebert of Lavardin's to Bernard: bishop of Le Mans from 1096 and archbishop of Tours from 1125 until his death in 1133, who defended the Church's rights against Louis VI ([Catholic Encyclopedia, "Hildebert of Lavardin"](https://www.newadvent.org/cathen/07350b.htm)). His hesitation to acknowledge Innocent II, which Letter XXXVI answers, was not a schism: no Church act names him. It stays, credited to him as its work's author.
 
+## Addendum (5.6a part 2, 6 Dec 2026): Hilary of Poitiers and John of Damascus (NPNF2-09)
+
+Sources: Quasten vol. IV (ed. Di Berardino), read in the Spanish edition, *Patrología* III (BAC 1981; archive.org `QUASTENPatrologiaIII`, search-inside), Hilary, pp. 46-59 and 94; Sanday's preface and Watson's introduction in the volume; Schaff-Herzog for John of Damascus.
+
+**Rule A.** Hilary is a Doctor (Pius IX, 1851) and John of Damascus a Doctor (Leo XIII, 1890): limit 2 passes both. Quasten doubts none of the four works (the three homilies are among those Jerome lists; only the homilies on the titles of Psalms 9 and 91 are doubted, and the volume has neither).
+
+**The creeds Hilary quotes (Carter, 6 Dec 2026).** Each is credited to its council:
+
+| Document | Where | Hilary | Result |
+|---|---|---|---|
+| The Blasphemy, Sirmium 357 | De Synodis §11 | condemns | credited, rejected voice |
+| Ancyra 358, twelve anathemas | §§12 to 25, each followed by his comment | explains as orthodox | credited, note "Quoted and defended by Hilary; not a creed the Church adopted." |
+| Antioch 341 (the Dedication Creed) | §§29 and 30 | defends | credited, the same note |
+| Philippopolis 343 (the Eastern bishops at Sardica) | §34 | defends | cut under rule A with a card note: the Council of Sardica deposed and anathematised their leaders by name (its encyclical, in Athanasius's Defence 49) |
+| Sirmium 351, against Photinus | §38, and its anathemas again in §§39 to 61 | commends | credited, the same note |
+| Nicaea 325 | §84 | approves | credited |
+| Arius's letter to Alexander | De Trinitate IV 12 and 13, VI 5 and 6 | condemns | credited, rejected voice |
+
+The caption Hilary sets over the Blasphemy names Hosius and Potamius; the volume's note says Hosius was forced to sign, and the title is given without names.
+
+**Dates.** Quasten: De Trinitate written in exile, c. 356 to 360 (pp. 46-49); De Synodis early 359 (pp. 50-51); the Homilies on the Psalms after his return, c. 361 to 367 (pp. 56-59). The Exposition, the third part of the Fount of Knowledge, dedicated to Cosmas of Maiuma (bishop from about 743), before John's death about 754.
+
+## Addendum (5.6a part 2, 7 Dec 2026): Gregory of Nyssa (NPNF2-05)
+
+Sources: Quasten vol. III, read in the Spanish edition, *Patrología* II (BAC 1978; archive.org `QUASTENPatrologaII`), Gregory of Nyssa, pp. 282-331; the 1893 printing's Contents of Volume V (archive.org `niceneandpostnic05unknuoft`), which names each work's translator; Silvas, *Gregory of Nyssa: The Letters* (Brill, 2007), for the Pasquali numbers.
+
+**Rule A.** Gregory was in communion when he wrote every work here: bishop of Nyssa from 372, deposed by an Arian synod in 376 and restored in 378, at the Council of Constantinople in 381, named by Theodosius's edict of 30 July 381 a standard of orthodoxy, and cited as an authority by Constantinople II and Pope Agatho. No council or pope condemned him or these works; Quasten (pp. 323-324) treats his apokatastasis as an error of speculation, not a condemned teaching. The other writers: Peter of Sebaste (his reply before Against Eunomius) and Basil (quoted), in communion; Eunomius, condemned by name at Constantinople II (553, anathema 11; Constantinople I's canon 1 names the Eunomians), whose whole paragraphs Gregory quotes to refute carry the rejected voice.
+
+**Authenticity.** Quasten doubts none: On the Holy Trinity, to Eustathius, is Gregory's (Mercati; p. 289), Basil's Letter 189 being its shorter version; On the Faith is genuine but lacks its opening and close; On Pilgrimages and On Infants' Early Deaths, once doubted, are accepted; no letter here is rejected (the letter to Flavian, once Nazianzen's, is now agreed to be Nyssa's).
+
+**Dates.** Quasten: Against Eunomius I c. 380, Books III to XII 381-383, Book II (the Refutation of Eunomius's Confession) 383 (p. 286); the Answer to Eunomius' Second Book c. 380-381 (p. 286); Not Three Gods probably 390, often dated 375 (p. 288); On Virginity 370-371 (p. 300); On the Making of Man 379 (pp. 293, 308); On the Soul and the Resurrection 379-380 (p. 290); the Great Catechism c. 385 (p. 291); Meletius 381 (p. 310); On the Baptism of Christ probably 383 (p. 308); On Pilgrimages c. 383 (p. 314). The volume's own table for the rest: On the Holy Spirit 377, To Eustathius 380, To Simplicius 375, On Infants 395.
+
 ## Addendum (5.6a, 4 Dec 2026): Chrysostom (NPNF1-13)
 
 **Rule A.** Chrysostom's commentary and homilies alone; limit 2 passes them.
@@ -518,6 +550,51 @@ Robertson's own judgments, from introductions the build does not read, are copie
 **Rule A.** Chrysostom's homilies alone; limit 2 passes them.
 
 **Rule H.** Quasten (Spanish II): the eighty-eight homilies on John, shorter and more polemical than those on Matthew, "probablemente hacia el año 391", at Antioch (p. 488); the thirty-four on Hebrews in his last year at Constantinople, 403 to 404, published after his death from the shorthand notes of Constantine, a priest of Antioch (p. 500). Neither is doubted. Genuine.
+
+## Addendum (5.6a part 2, 5 Dec 2026): Ephrem and Aphrahat (NPNF2-13)
+
+Quasten does not treat the Syriac writers (his Spanish vol. II names Ephrem only in passing), so the sources are S. P. Brock's entries "Ephrem" and "Aphrahaṭ" in the *Gorgias Encyclopedic Dictionary of the Syriac Heritage* (2011, gedsh.bethmardutho.org), his *St. Ephrem: A Brief Guide to the Main Editions and Translations* (rev. 2012, syri.ac/brock/ephrem), and Beck's CSCO editions as Brock reports them. Gwynn's own dissertation and preface doubt none of the works (rule G: the edition's judgments first).
+
+**Rule A.**
+
+| Writer | Result | Basis |
+|---|---|---|
+| Ephrem the Syrian | include, every work | a Doctor of the Church (Benedict XV, *Principi Apostolorum Petro*, 5 Oct 1920, §22): limit 2 |
+| Aphrahat | include | the Demonstrations date themselves: I to X 336/7, XI to XXII 343/4 (GEDSH). The Persian Church was then in communion; it declared its independence of Western bishops in 424 and took the Christology called Nestorian in 486. No council or pope names him; the Indexes were not searched for him this time (archive.org's search-inside returned nothing even for control terms on 5 Dec 2026, and their text was not downloaded without Carter's approval; his works were first printed in 1869). The 1907 *Catholic Encyclopedia* ("Aphraates") treats him as an orthodox witness. Presumed in communion. Not "bishop": Brock calls the later claim baseless |
+| The inquirer whose letter precedes the Demonstrations | include, credited Anonymous | unknown writer, presumed in communion (Carter, 5 Dec 2026) |
+
+**Rule H (Carter, 5 Dec 2026, accepting the recommendations).**
+
+| Work | Label | Basis |
+|---|---|---|
+| Nisibene Hymns, Hymns on the Nativity, The Pearl (*De Fide* 81 to 87), Homily on Our Lord | genuine | GEDSH lists each among the genuine works; Burkitt (1901) likewise |
+| Hymns for the Epiphany I to XII | disputed | Beck, their editor, holds only a few genuine (*Brief Guide*); Brock: "probably not by Ephrem, but nevertheless early"; Rouwhorst (*VC* 66, 2012) argues an older core is his |
+| Hymns for the Epiphany XIII to XV | Pseudo-Ephrem | Beck's dialogue poems (*Soghyatha*) 6, 5 and 4: "None of these hymns is likely to be genuine Ephrem" (*Brief Guide*) |
+| Homily On the Sinful Woman | disputed | Beck holds only its core genuine (GEDSH, *Brief Guide*) |
+| Homily On Admonition and Repentance | disputed | no modern verdict; absent from GEDSH's and Burkitt's lists of genuine works |
+
+Dates: Nisibene Hymns 350 to 373 (I to XXI 350 to 363, Gwynn after Bickell); The Pearl 363 to 373 (Edessa; *Brief Guide*, Chronology); Demonstrations as dated above. No other Church act found.
+
+## Addendum (5.6a, 5 Dec 2026): Augustine (NPNF1-01)
+
+**Rule A.** Augustine is a Doctor; limit 2 passes his letters, the earliest (386, before his baptism) included. The letters to him his collection keeps were checked writer by writer, from the letters themselves (NPNF1-01):
+
+- Christians writing in communion, credited to them (Carter, 5 Dec 2026): Nebridius (Letters V, VI, VIII; baptized before his death, Confessions IX.3), Paulinus of Nola with his wife Therasia (XXV, XXX), Jerome (ten letters), Publicola (XLVI, cases of conscience "if a Christian…"), Dioscorus (CXVII; Augustine's reply, CXVIII, says Dioscorus places "in Christian doctrine alone" his hope of salvation), the tribune Marcellinus (CXXXVI), Evodius of Uzalis (CLVIII, CLXIII), and the emperors Honorius and Theodosius II's rescript against Pelagius and Caelestius (CCI).
+- Pagans, left out: Maximus of Madaura (XVI), who defends the city's gods against "the arch-martyr Namphanio (oh horror!)"; Nectarius of Calama (XC, CIII), pleading for the town after its pagan festival's riot against the church, whom Augustine's XCI and CIV answer as a pagan; and Volusianus (CXXXV), who asks for answers to steady "my hesitating acceptance" of Christian teaching and was baptized only when dying, in 437 (the Life of Melania).
+
+**Rule H.** No letter the volume translates is doubted. Letter LXXXVIII is the Catholic clergy of Hippo's, which Augustine is held to have written for them; it stays his. Genuine.
+
+## Addendum (5.6a, 6 Dec 2026): Augustine (NPNF1-04)
+
+**Rule A.** Augustine is a Doctor; limit 2 passes his works. The opponents his replies print to answer them are left out by rule A as writers (Faustus and Fortunatus, Manichaean teachers; Mani, the sect's founder; Petilian, Donatist bishop of Cirta). They stay only as the texts Augustine answers, credited to them, with the rejected voice (Decision log, "Opponents Augustine quotes at length", 5 Dec 2026). The bishops of the Council of Carthage (256), Cyprian among them, were in communion; their sentences on rebaptism carry the rejected voice because the Church did not follow them ("Cyprian and the Seventh Council of Carthage in On Baptism").
+
+**Rule H.** Quasten III (Spanish, ed. Di Berardino, pp. 452-458) lists all ten works as Augustine's; none is doubted. Genuine.
+
+## Addendum (5.6a, 7 Dec 2026): Augustine (NPNF1-05)
+
+**Rule A.** Augustine is a Doctor; limit 2 passes his works. The Pelagians his replies quote to answer them (Pelagius and Caelestius, condemned by Pope Zosimus's Tractoria in 418, and Julian of Eclanum and the bishops of his letter to Thessalonica, deposed for refusing to subscribe it) are left out by rule A as writers. Their words stay only as the texts Augustine answers, credited to them, with the rejected voice (Decision log, "Opponents Augustine quotes at length", 5 Dec 2026, and "Opponents' quotations in NPNF1-05", 7 Dec 2026). Vincentius Victor, a layman in communion whose books on the soul Augustine corrects, is credited the same way ("Vincentius Victor in On the Soul and Its Origin", Carter, 7 Dec 2026).
+
+**Rule H.** Quasten III (Spanish, ed. Di Berardino, pp. 460-467) lists all thirteen works as Augustine's; none is doubted. Genuine.
 
 ## Addendum (5.6b, 4 Dec 2026): Anselm's Devotions (Webb, 1903) and Gaunilo
 
@@ -620,6 +697,35 @@ Webb translated from Gerberon's edition as Migne reprints it (PL 158; his introd
 **Rule H.** The chapters and preface are Bede Jarrett's own (preface dated New York, 11 February 1918); the encyclical the book prints first is Leo XIII's and is not built from this file.
 
 **Rule A.** Jarrett (1881–1934), an English Dominican, was a Catholic all his life; the book carries the Order's nihil obstats and an imprimatur (New York, 21 March 1918), and no Church act concerns it. Nothing applies.
+
+## Addendum (5.6b, 6 Dec 2026): Balmes's Protestantism and Catholicity Compared (1842–1844; the Baltimore edition, 1851)
+
+**Rule H.** The book is Jaime Balmes's own, written in Spanish (*El protestantismo comparado con el catolicismo*, 1842–1844) and published in French at the same time; the English is Hanford and Kershaw's translation from the French (1849), revised for John Murphy's Baltimore edition (1851).
+
+**Rule A.** Balmes (1810–1848), a Spanish priest, was a Catholic all his life. He submitted the book to ecclesiastical authority before publishing it, as its closing declaration says, and no Church act concerns it. Nothing applies.
+
+## Addendum (5.6b, 6 Dec 2026): Poems of Gerard Manley Hopkins (Bridges's edition, 1918)
+
+**Rule H.** The poems are Hopkins's own, first published after his death by Robert Bridges, who arranged them and numbered them 1 to 74 (the Project Gutenberg transcription stops at 72); his notes give each poem's source and, where he knew it, its date.
+
+**Rule A.** Hopkins (1844–1889) was received into the Church by Newman on 21 October 1866, while an undergraduate at Balliol, and entered the Society of Jesus in 1868. On the chronology of Bridges's notes, four poems were written before then, or cannot be shown to be written after it: the Early Poems, No. 1 (For a Picture of St. Dorothea), No. 2 (Heaven-Haven) and No. 3 (The Habit of Perfection, its first autograph dated 18 and 19 January 1866), and No. 52 (Summa, "a contemporary autograph … written when he was still an undergraduate"), "all dating about 1866". Hopkins himself burned what he had written before he became a Jesuit, Bridges reports. Only No. 3's first draft is dated before the reception; No. 1 is "(in 1866?)", No. 2 undated, and an undergraduate's year ran to the summer of 1867. The build leaves the four out under rule A, as Carter decided on 6 Dec 2026 (NEEDS-CARTER); the poems of 1876 to 1889 (Nos. 4 to 51, the Deutschland begun in the winter of 1875) and the unfinished poems and fragments (53 to 72) are from his life as a Catholic and a Jesuit. Of the fragments, Bridges dates 54, 58, 59, 64, 65 and 69 from 1876 to 1889; the undated ones (53, 55 to 57, 60 to 63, 66, 68 and 70 to 72) he places among the drafts of those years, some on the same sheets as dated poems (No. 71 with a draft of No. 45, No. 56 with 44 to 47), and none is among the undergraduate poems he lists. The papers left at his death (H) alone would not date them: Nos. 1 and 2 are among them too. No Church act concerns them.
+
+## Addendum (5.6a part 2, 5 Dec 2026): Jerome (NPNF2-06)
+
+Sources: Quasten vol. IV (ed. Di Berardino), read in the Spanish edition, *Patrología* III (BAC 1981; archive.org `QUASTENPatrologiaIII`, search-inside), pp. 270-295; Fremantle's prolegomena and headnotes in the volume; NPNF2-03 for Anastasius's letter on Rufinus.
+
+**Rule A.** Jerome is a Doctor (Boniface VIII, 1298): limit 2. The writers whose letters the volume translates:
+
+| Writer | Result | Basis |
+|---|---|---|
+| Damasus I, Anastasius I, Innocent I; Epiphanius of Salamis; Augustine; Pammachius and Oceanus | include, credited | in communion when they wrote |
+| Theophilus of Alexandria (Letters LXXXVII, LXXXIX, XC, CXIII) | include, credited | never condemned; Letter CXIII kept (Carter, 5 Dec 2026) |
+| Rufinus of Aquileia (Letter LXXX, his preface to the First Principles, 398) | include, credited | reconciled with Jerome in 397; Anastasius's letter to John of Jerusalem (401, NPNF2-03, pp. 432-433) is a private remark, his formal sentence names nobody, no synod tried him, and Chromatius, Paulinus of Nola and Gaudentius stayed in communion with him until 410 (Quasten pp. 292-293) (Carter, 5 Dec 2026) |
+| Letters CXLVIII to CL (Pelagius to Celantia; On the Jewish Festivals; Procopius) | not built | only Fremantle's summaries; apocryphal (Quasten pp. 282-283, Fremantle p. 295) |
+
+**Opponents quoted (Carter, 5 Dec 2026).** Jovinian (condemned by Pope Siricius, 390, and Ambrose's synod at Milan), Helvidius, Origen (Constantinople II, 553): the whole paragraphs predominantly in their words are credited to them in the rejected voice. Pelagius and Vigilantius are quoted only inside Jerome's sentences (no whole paragraph), which stay his. John of Jerusalem, in communion, is credited without the mark. The dialogue speakers Jerome wrote are not marked. Theophrastus and Seneca, quoted in support (Against Jovinianus I 47, 49), are cut with a note: not Christians.
+
+**Dates.** Quasten: Life of Paulus 375-379, Hilarion 386-390, Malchus 390 (pp. 278-279); Against the Luciferians 382 or a little before, Against John of Jerusalem 397 (pp. 280-281); Against Vigilantius 406, Against the Pelagians 415 (pp. 282-283). Fremantle where Quasten gives none: Against Helvidius c. 383 (p. 334), Against Jovinianus 393 (p. 346). No Church act against Jerome or the writers kept.
 
 ## Files
 

@@ -110,6 +110,11 @@ SUSO_LIFE_NOTE = ("Written in the third person about \"the Servitor\" and finish
 WISDOM_NOTE = ("Translated from Cardinal Diepenbrock's German, with Walter Hilton's \"Parable "
                "of the Pilgrim\", from the Scale of Perfection in Augustine Baker's "
                "abridgement, set before it.")
+HOPKINS_NOTE = ("Written between 1875 and 1889 and first published in 1918, in Robert "
+                "Bridges's edition.")
+HANFORD_KERSHAW_1851 = "Hanford and Kershaw (1849), revised (Baltimore, 1851)"
+BALMES_NOTE = ("Written in Spanish (1842–1844) and published in French at the same time; "
+               "this English translation was made from the French.")
 ANONYMOUS_1907 = "Anonymous translation (Christian Press Association, 1907)"
 GENOA_NOTE = ("The Life was compiled after her death from the memoirs of her confessor Cattaneo "
               "Marabotto and her disciple Ettore Vernazza; the Treatise on Purgatory gathers "
@@ -139,7 +144,9 @@ class ThmlWork:
     # provenance, and how it prints its notes.
     ebook: int | None = None
     note_style: gutenberg_text.NoteStyle | None = None
-    verse: bool | int = False  # its indented blocks are verse (`gutenberg_text`); an int: the indent
+    # Verse (`gutenberg_text.paragraphs`): True, a poem whose indented blocks are verse; an
+    # int, the indent; a str, the heading after which every block is verse (Hopkins).
+    verse: bool | int | str = False
     # Tables a Gutenberg text sets in columns: (header line, column starts), read column
     # by column (`gutenberg_text.unfold_columns`).
     columns: tuple[tuple[str, tuple[int, ...]], ...] = ()
@@ -302,6 +309,40 @@ HEADING_DIVS = {"teresa-life.xml": frozenset({"v"}),
 # Tauler's sermons of the Leipzig edition of 1498, by div (the "Tauler" section below).
 TAULER_SERMONS = ("v", "vi", "xiii", "xiv", "xvii", "xix", "xx", "xxi", "xxii", "xxiii",
                   "xxiv", "xxv", "xxvi", "xxvii", "xxviii", "xxxviii", "xxxix")
+# Balmes's paragraphs in Latin or French, untranslated (rule E, 3.3): five verses and lines
+# the chapters quote, and the documents the notes give in the original (Note 15's
+# canons of councils, Note 28's and Note 33's authorities, Note 41's Anselm and the
+# bishops' letter of the Council of Sens, …). Equal to what `checks.language.
+# mostly_foreign` finds there, its æ and œ read as the corpus spells them, ae and oe, but
+# for `_BALMES_KEPT` (`tests/test_theologians.py`).
+_BALMES_FOREIGN = (
+    491, 527, 588, 1055, 1088, 1500, 1504, 1510, 1514, 1517, 1519, 1523, 1524, 1527, 1530,
+    1533, 1536, 1539, 1542, 1548, 1551, 1554, 1555, 1556, 1558, 1560, 1562, 1564,
+    1571, 1574, 1577, 1583, 1588, 1592, 1595, 1602,
+    1607, 1610, 1612, 1615, 1620, 1621, 1625, 1632, 1635, 1638, 1640, 1643,
+    1647, 1649, 1652, 1655, 1658, 1661, 1664, 1668, 1671, 1674, 1677,
+    1678, 1679, 1680, 1683, 1686, 1689, 1692, 1816, 1817, 1820, 1821, 1822, 1823,
+    1824, 1826, 1829, 1832, 1833, 1834, 1835, 1837, 1838, 1841, 1843, 1884, 1886,
+    1895, 1896, 1897, 1898, 1900, 1901, 1902, 1904, 1905, 1907, 1908, 1909, 1910, 1936,
+    1959, 1961, 1962, 1965, 1966, 1995, 1996, 1997, 1999, 2003, 2004, 2005, 2006, 2007,
+    2008, 2013, 2014, 2015, 2016, 2018, 2020, 2022,)
+# And ten whole paragraphs of Latin that test reads as English, Latin's "in" being an
+# English word to it ("in quo consistit, et in quo differt"): six of Note 15's canons,
+# Note 31's Aquinas, Note 33's Suarez and the Council of Sens's letter to Innocent II in
+# Note 41, and Note 28's "Quare octo argumentis …"; with the nine headings and Note 38's
+# three citations that stood over Latin only ("DIVUS THOMAS.", "SUAREZ.", "EPISTOLA
+# CCCLXX.", Anselm's titles, "(Quest. cv. 1^a 2^æ.)").
+_BALMES_LATIN = (1507, 1545, 1568, 1580, 1598, 1629, 1825, 1830, 1885, 2017,
+                 1883, 1894, 1899, 1903, 1906, 1958, 1960, 1964, 1994, 1998, 2002, 2012)
+# Paragraphs that test reads as foreign which are kept (`checks.source_text` reads them
+# as body, `KEPT_FOREIGN_PARAGRAPHS`): three that open in Balmes's English before the
+# Latin they quote ("Plato also lays down various rules …", Note 16; Note 30's inscription;
+# Bernard on Abelard, Note 41), their quotations with the others; and thirteen of Note
+# 15's citations, which name the council or letter behind the English summary over them
+# ("(Concilium Matisconense secundum, anno 585.)"), as its other citations do.
+_BALMES_KEPT = (1535, 1553, 1567, 1570, 1579, 1582, 1587, 1591, 1628, 1637, 1667, 1670, 1676,
+                1714, 1855, 2023)
+KEPT_FOREIGN_PARAGRAPHS = {"pg50436.txt": frozenset(f"p{k}" for k in _BALMES_KEPT)}
 NOT_BODY_PARAGRAPHS = {
                        # The editor's argument of the Spiritual Dialogue's three parts, set
                        # over it in the third person ("In the first part St. Catherine
@@ -322,6 +363,8 @@ NOT_BODY_PARAGRAPHS = {
                        # endys the xij chapetyrs …"): the translator's, not Rolle's.
                        "rolle-fire.xml": {pid: "apparatus" for pid in (
                            "viii.i.xxx-p8", "viii.ii.xii-p12", "ix.xii-p24")},
+                       "pg50436.txt": {f"p{k}": "withheld"
+                                       for k in _BALMES_FOREIGN + _BALMES_LATIN},
                        "teresa-life.xml": {"viii.xli-p58": "apparatus",
                                            "ix.xi-p12": "apparatus"},
                        # The printers' colophon after the Castle's last "Amen" ("HERE ENDS
@@ -584,6 +627,13 @@ TEXT_FIXES = {("desales-devout_life.xml", "iii.xvii-p2"): (("upon to you", "open
               # translation prints in brackets.
               ("pg13133.txt", "p392"): ((" {transcribers note: the Latin is interpolated "
                                          "into the translation here}", ""),),
+              # Hopkins's St. Winefred's Well, No. 58 in the edition and in Bridges's notes
+              # ("58. ST. WINEFRED."), is numbered 53 in the transcription.
+              ("pg22403.txt", "p359"): (("53 St. Winefred's Well", "58 St. Winefred's Well"),),
+              # No. 50's Latin title (Jeremiah 12:1, Vulgate; approved by Carter, 6 Dec 2026):
+              # two words the page broke at a hyphen, which the transcription keeps.
+              ("pg22403.txt", "p329"): (("verum-tamen", "verumtamen"),
+                                        ("prospera-tur", "prosperatur")),
               # The editors' remarks Bernard's file prints in brackets or parentheses inside
               # the text: a cross-reference, three variant readings, a "[sic]" on the
               # print's misspelling, a gloss, an alternative rendering and "cited from
@@ -1062,7 +1112,7 @@ def _ignatius_walk(div, book: str | None, prefix: str | None, out: list,
 _AUTOBIOGRAPHY = ("v", "vi", "vii", "viii", "ix", "x", "xi", "xii")
 _CHAPTER_NUMBER = re.compile(r"^CHAPTER ([IVXL]+)$")
 # Short words the title case capitalizes inside a summary ("Wounded At the Siege").
-_MINOR_WORDS = re.compile(r"(?<=\s)(?:At|As|Into)(?=\s)")
+_MINOR_WORDS = re.compile(r"(?<![.:]\s)(?<=\s)(?:At|As|Into)(?=\s)")
 
 
 def _autobiography_chapters(root):
@@ -1197,6 +1247,21 @@ TEXT_APPARATUS = {
     # his notes after it run on into (their second paragraphs and verse quotations).
     "pg48927.txt": ((None, ("THE DREAM OF GERONTIUS", "ß1")),
                     (("or", '"I can no more; for now it comes again,"--'), None)),
+    # Balmes: the title page; the American editor's preface and notice of the author, the
+    # contents, the table of notes and the title repeated over Chapter I; and the second
+    # appendix (the Latin of the passages Chapter XLIX quotes, rule E), the index
+    # and the transcriber's notes.
+    # Hopkins: Bridges's title page, dedication, sonnet to Hopkins and the transcriber's
+    # notes; the Early Poems and No. 52, "Summa", written, or not shown to be written after,
+    # his reception (rule A, R1 addendum); No. 67, which the edition gives in facsimile and
+    # the transcription leaves out but for its first line; and Bridges's preface to his
+    # notes and his notes.
+    "pg22403.txt": ((None, "AUTHOR'S PREFACE"), ("EARLY POEMS", "POEMS 1876-1889"),
+                    ("52 Summa", "53"), ("67 On a piece of music", "68"),
+                    ("EDITOR'S NOTES", None)),
+    "pg50436.txt": ((None, "AUTHOR'S PREFACE."),
+                    ("PREFACE TO THE AMERICAN EDITION.", "CHAPTER I."),
+                    (("APPENDIX.", "NOTE (a), p. 289."), None)),
 }
 
 
@@ -2729,6 +2794,154 @@ def _conversion_chapters(root):
     return _text_chapters(_cut(paras, classify, "pg76305.txt"))
 
 
+# --------------------------------------------------------------------------- Balmes
+
+# Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe
+# (1842–1844), in Hanford and Kershaw's translation from the French (1849) as revised for
+# Murphy's Baltimore edition (second edition, 1851; Project Gutenberg eBook 50436): the
+# author's preface, the seventy-three chapters, and his forty-one notes, printed after
+# them, each a chapter ("Notes · Note 1"), with his appendix on Puigblanch, Villeneuve and
+# Llorente, written for the French edition, among them after Note 26. A chapter's number
+# and title in capitals lead it, level 1, as a note's heading ("NOTE 1, p. 26.") leads it;
+# the heading over the notes leads the first; a heading inside a note ("TITLES OF THE
+# POPE.") is level 2. Left out (`TEXT_APPARATUS`): the title page, the American editor's
+# preface and notice of the author, the contents, the table of notes, the second appendix
+# and the index; the transcriber's "[n]" and "[a]" pointing to the notes and to the second
+# appendix, which the edition does not print (`NoteStyle.marks`); the footnotes ("[A]"
+# to "[O]", rule G); and the Latin the notes quote, a paragraph at a time (rule E).
+_BALMES_CHAPTER = re.compile(r"^CHAPTER ([IVXL]+)\.$")
+_BALMES_NOTE = re.compile(r"^NOTE (\d+), p\. \d+\.$")
+
+
+def _balmes_title(text: str) -> str:
+    """A chapter's title in capitals as a label: each part between dashes ("FANATICISM--ITS
+    DEFINITION.--FANATICISM IN THE CATHOLIC CHURCH.") in title case, the dashes kept;
+    "d'œil" as French prints it."""
+    parts = re.split(r"(\.?--)", text.rstrip(". "))
+    out = "".join(p if i % 2 else _caps_title(p) for i, p in enumerate(parts))
+    return out.replace("Coup D'œil", "Coup d'œil")
+
+
+def _balmes_chapters(root):
+    paras = list(root[0])
+    apparatus = text_apparatus("pg50436.txt", [_text(p) for p in paras])
+    state = {"book": None, "title": False}
+
+    def classify(k, text, unit):
+        if k in apparatus:
+            return "drop"
+        if k + 1 in _BALMES_FOREIGN or k + 1 in _BALMES_LATIN:
+            return "text"                     # withheld by the editor (rule E), unmarked
+        if text == "AUTHOR'S PREFACE.":
+            return _Unit(None, "Author's Preface")
+        if m := _BALMES_CHAPTER.match(text):
+            state["title"] = True
+            return _Unit(None, f"Chapter {m.group(1)}")
+        if text == "NOTES.":
+            state["book"] = "Notes"
+            return _Unit("Notes", "Notes")                  # takes Note 1's label
+        if m := _BALMES_NOTE.match(text):
+            return _Unit("Notes", f"Note {m.group(1)}")
+        if text == "APPENDIX.":                             # among the notes, after 26
+            state["title"] = True
+            return _Unit("Notes", "Appendix")
+        if state["title"] and unit is not None and unit.body == 0:
+            state["title"] = False
+            unit.label += ". " + (_balmes_title(text) if _caps(text) else text.rstrip("."))
+            return "title"
+        if state["book"] and _caps(text) and len(text) < 60 and not text.endswith('"'):
+            return "subheading"       # inside a note; not a letter's signature, in capitals
+        return "text"
+
+    return _text_chapters(_cut(paras, classify, "pg50436.txt"))
+
+
+# --------------------------------------------------------------------------- Hopkins
+
+# Poems of Gerard Manley Hopkins, now first published, edited with notes by Robert Bridges
+# (Humphrey Milford, 1918; Project Gutenberg eBook 22403): Hopkins's preface on his prosody,
+# the Poems of 1876-1889 (Nos. 4 to 51) and the Unfinished Poems and Fragments (53 to 72;
+# the edition's 73 and 74, two drafts from his papers, are not in the transcription),
+# each poem a chapter labelled by Bridges's number and its title, or its first line
+# ("41. No worst, there is none"). A section's heading leads its first poem; a poem's
+# number and title lead it, level 1, and its subtitle, a part ("PART THE FIRST") or an
+# act is level 2. The poems are read as verse, a line a line (`verse` names the heading
+# they start after). Left out (`TEXT_APPARATUS`): Bridges's dedication, sonnet and notes;
+# the Early Poems and "Summa", written, or not shown to be written after, Hopkins's
+# reception into the Church on 21 October 1866 (rule A); No. 67, given in facsimile; the
+# transcriber's page numbers "(1)" to "(7)" in the preface and Bridges's two notes there ("* (*That is, the MS. …)"),
+# by `NoteStyle.marks`, which spares Hopkins's own "(1) it is the rhythm …".
+_HOPKINS_POEM = re.compile(r"^(\d+)(?: (.+))?$")
+_HOPKINS_SECTIONS = {"POEMS 1876-1889": "Poems 1876–1889",
+                     "UNFINISHED POEMS & FRAGMENTS": "Unfinished Poems and Fragments"}
+
+
+def _first_line(paras, k: int) -> str:
+    """An untitled poem's first line, the first of the verse at or after `k`, as its
+    label, to its first stop: the printer's capitals on its opening words set as words
+    ("NO worst, there is none." to "No worst, there is none"; "I WAKE and feel" to "I wake
+    and feel")."""
+    verse = next(p for p in paras[k:] if p.tag == "verse")
+    words = re.split(r"(?<=[.!?]) ", _text(verse[0]))[0].rstrip(" .,;:!?-").split(" ")
+    for i, word in enumerate(words):
+        if not (len(word) > 1 and word.isupper()):
+            if word != "I":
+                break
+            continue
+        words[i] = word.capitalize() if i == 0 else word.lower()
+    return " ".join(words)
+
+
+def _hopkins_chapters(root):
+    for elem in root[0]:
+        # St. Winefred's Well's Act II and its scene, read as verse (three lines, the
+        # scene in italics), are one line of the play's.
+        if elem.tag == "verse" and _text(elem).startswith("Act II."):
+            text = _text(elem)
+            for child in list(elem):
+                elem.remove(child)
+            elem.tag, elem.text = "p", text
+    paras = list(root[0])
+    apparatus = text_apparatus("pg22403.txt", [_text(p) for p in paras])
+    state = {"book": None}
+
+    def classify(k, text, unit):
+        if k in apparatus:
+            return "drop"
+        if text == "AUTHOR'S PREFACE":
+            return _Unit(None, "Author's Preface")
+        if text in _HOPKINS_SECTIONS:
+            state["book"] = _HOPKINS_SECTIONS[text]
+            return _Unit(state["book"], "Section")          # takes its first poem's label
+        prose = paras[k].tag == "p"                # a verse block is the poem's lines
+        if state["book"] and prose and (m := _HOPKINS_POEM.match(text)):
+            title = m.group(2)
+            nxt = paras[k + 1]
+            if title is None and nxt.tag == "p" and nxt.get("class") != "italic":
+                state["title"] = True           # its title is the next line (No. 28)
+                return _Unit(state["book"], m.group(1))
+            if title is None:                   # untitled, or No. 50's Latin title
+                title = _first_line(paras, k + 1)
+            elif _caps(title):
+                title = _caps_title(title)
+            # A title to its colon ("The Silver Jubilee: To James First Bishop of …").
+            return _Unit(state["book"], f"{m.group(1)}. {title.split(':')[0].rstrip(';')}")
+        if state.pop("title", False):
+            unit.label += ". " + text
+            return "title"
+        if state["book"] and unit is not None and unit.body == 0 and prose \
+                and not re.match(r"[A-Z]\. ", text):   # a speech of the play ("T. WHAT is it")
+            return "subheading"                 # a subtitle, a part's or an act's line
+        if state["book"] and (_caps(text) or text.startswith("Act II.")) and prose:
+            return "subheading"                 # "PART THE SECOND", "THE GOLDEN ECHO"
+        return "text"
+
+    # A poem can be all verse, which the builder's length test (paragraphs only) would read
+    # as empty.
+    return [(book, div, replace(plan, any_length=True))
+            for book, div, plan in _text_chapters(_cut(paras, classify, "pg22403.txt"))]
+
+
 # --------------------------------------------------------------------------- Gerontius
 
 # The Dream of Gerontius (1865), in Maurice Francis Egan's edition (Longmans, 1903; the
@@ -4117,6 +4330,23 @@ WORKS: tuple[ThmlWork, ...] = (
              translation=SCUDDER_1905, chapters=_catherine_letters_chapters, genre="letter",
              title_classes=frozenset({_HEADING_CLASS}), ebook=7403,
              notes=CATHERINE_LETTERS_NOTE),
+    # Hopkins wrote in English: no translation (`card_notes.WRITTEN_IN_ENGLISH`).
+    ThmlWork(file="pg22403.txt", url="https://www.gutenberg.org/cache/epub/22403/pg22403.txt",
+             title="Poems of Gerard Manley Hopkins", author="Gerard Manley Hopkins",
+             year=1889, translation=None, chapters=_hopkins_chapters, genre="poem",
+             title_classes=frozenset({_HEADING_CLASS}), ebook=22403, notes=HOPKINS_NOTE,
+             verse="(7) EARLY POEMS",
+             note_style=gutenberg_text.NoteStyle(
+                 marks=re.compile(r"\([1-7]\) ?+(?![Ii]t )|\* \(\*[^)]*\)"))),
+    ThmlWork(file="pg50436.txt", url="https://www.gutenberg.org/cache/epub/50436/pg50436.txt",
+             title="Protestantism and Catholicity Compared in Their Effects on the "
+                   "Civilization of Europe",
+             author="Jaime Balmes", year=1844, translation=HANFORD_KERSHAW_1851,
+             chapters=_balmes_chapters, genre="treatise",
+             title_classes=frozenset({_HEADING_CLASS}), ebook=50436, notes=BALMES_NOTE,
+             note_style=gutenberg_text.NoteStyle(
+                 caller=re.compile(r"\[([A-Z])\]"), note=re.compile(r"^\[([A-Z])\]\s*(.*)$", re.S),
+                 inline=True, marks=re.compile(r"\s*\[(?:\d+|[a-z])\]"))),
     ThmlWork(file="anonymous2-cloud.xml", url="https://ccel.org/ccel/a/anonymous2/cloud.xml",
              title="The Cloud of Unknowing", author="Anonymous", year=1375,
              translation=UNDERHILL_1922, chapters=_cloud_chapters, genre="treatise",

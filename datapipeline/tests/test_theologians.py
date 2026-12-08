@@ -74,6 +74,9 @@ def test_the_documents_under_the_collection_key():
                             "Moral Philosophy: Ethics, Deontology and Natural Law",
                             "Paradoxes of Catholicism",
                             "Pensées",
+                            "Poems of Gerard Manley Hopkins",
+                            "Protestantism and Catholicity Compared in Their Effects on the "
+                            "Civilization of Europe",
                             "Revelations of Divine Love",
                             "Some Letters of Saint Bernard",
                             "St. Francis of Assisi",
@@ -117,7 +120,8 @@ def test_the_documents_under_the_collection_key():
                             "John Tauler", "John of Ruusbroec",
                             "Richard Rolle", "Mechthild of Magdeburg", "Robert Hugh Benson",
                             "Henry Edward Manning", "James Gibbons",
-                            "Joseph Rickaby", "Hilaire Belloc", "Edmund Campion", "Bede Jarrett")
+                            "Joseph Rickaby", "Hilaire Belloc", "Edmund Campion", "Bede Jarrett",
+                            "Jaime Balmes", "Gerard Manley Hopkins")
         # The source key is the file's path under sources/.
         assert "../" + d.metadata["source_key"] == d.metadata["source_file"]
     assert (_castle().year, _life().year) == (1577, 1565)
@@ -2141,3 +2145,111 @@ def test_abiding_presence_is_jarretts_preface_and_chapters_without_the_encyclica
     for gone in ("VENERABLE BRETHREN", "LEO XIII, POPE", "IMPRIMATUR", "TABLE OF CONTENTS"):
         assert gone not in text, gone
     assert "BEDE JARRETT, O. P." in text                      # the preface's signature
+
+
+# --------------------------------------------------------------------------- Balmes
+
+
+def test_balmes_is_the_preface_the_chapters_and_the_notes():
+    doc = _built()["Protestantism and Catholicity Compared in Their Effects on the "
+                   "Civilization of Europe"]
+    labels = _labels(doc)
+    assert labels[:2] == ["Author's Preface", "Chapter I. Name and Nature of Protestantism"]
+    assert "Chapter VIII. Fanaticism--Its Definition.--Fanaticism in the Catholic Church" in labels
+    assert labels[73:75] == ["Chapter LXXIII. Summary.--Declaration of the Author",
+                             "Notes · Note 1"]
+    i = labels.index("Notes · Appendix. A few words on Puigblanch, Villeneuve, and Llorente")
+    assert labels[i - 1:i + 2:2] == ["Notes · Note 26", "Notes · Note 27"]
+    assert labels[-1] == "Notes · Note 41" and len(labels) == 116
+    assert (doc.year, doc.translation) == (1844, T.HANFORD_KERSHAW_1851)
+    text = _text(doc)
+    # The transcriber's callers leave; Balmes's own words around them stay.
+    assert not re.search(r"\[(\d+|[a-zA-Z])\]", text)
+    assert "(See note at the end of the vol.)" in text
+    for gone in ("PREFACE TO THE AMERICAN EDITION", "NOTICE OF THE AUTHOR", "TABLE OF",
+                 "NOTE (a)", "INDEX", "Transcriber", "DIVUS THOMAS", "EPISTOLA CCCLXX",
+                 "Hic Sanctus Doctor", "Os homini sublime dedit"):
+        assert gone not in text, gone
+    assert sum(p.metadata.get("editor_note_count", 0) for p in doc.passages) == 14
+    # Inside a note, a heading is level 2; a letter's signature in capitals is text.
+    marked = {(p.content[m["at"]:m["end"]], m.get("level")) for p in doc.passages
+              for m in p.metadata.get("headings") or []}
+    assert ("TITLES OF THE POPE.", 2) in marked
+    assert not any(h.startswith("LOUIS, CARDINAL") for h, _ in marked)
+
+
+def test_balmes_withholds_exactly_his_untranslated_paragraphs():
+    """`_BALMES_FOREIGN` is what rule E's test finds mostly foreign, æ and œ read as ae and
+    oe; `_BALMES_LATIN` are Latin paragraphs it reads as English, Latin's "in" being an
+    English word to it, and headings over Latin only."""
+    from checks.language import _ENGLISH, mostly_foreign
+    from ingest import gutenberg_text as G
+    from normalize.text import _LIGATURES
+    work = next(w for w in T.WORKS if w.file == "pg50436.txt")
+    root = G.read_root(os.path.join(T._SRC, work.file), work.note_style)
+    texts = [T._text(p) for p in root[0]]
+    apparatus = T.text_apparatus(work.file, texts)
+    found = {k + 1 for k, t in enumerate(texts)
+             if k not in apparatus and mostly_foreign(t.translate(_LIGATURES))}
+    assert found - set(T._BALMES_KEPT) == set(T._BALMES_FOREIGN)
+    assert set(T._BALMES_KEPT) <= found
+    # A Latin paragraph or heading withheld holds no English word that Latin lacks.
+    for k in T._BALMES_LATIN:
+        words = re.findall(r"[^\W\d_]+", texts[k - 1].translate(_LIGATURES).lower())
+        assert not [w for w in words if w in _ENGLISH
+                    and w not in ("in", "a", "his", "non", "sit", "i")], texts[k - 1][:60]
+    # Balmes's English before a quotation stays.
+    text = _text(_built()["Protestantism and Catholicity Compared in Their Effects on the "
+                          "Civilization of Europe"])
+    for kept in ("Plato also lays down various rules with respect to the relations",
+                 "The following inscription is placed at the head of the 1st chapter",
+                 "says he in his letter 192"):
+        assert kept in text, kept
+    for gone in ("Quare octo argumentis", "in Monologuium", "Incipit prooemium"):
+        assert gone not in text, gone
+
+
+# --------------------------------------------------------------------------- Hopkins
+
+
+def test_hopkins_is_his_preface_and_the_poems_from_1876():
+    doc = _built()["Poems of Gerard Manley Hopkins"]
+    labels = _labels(doc)
+    assert labels[:3] == ["Author's Preface",
+                          "Poems 1876–1889 · 4. The Wreck of the Deutschland",
+                          "Poems 1876–1889 · 5. Penmaen Pool"]
+    for label in ("Poems 1876–1889 · 12. The Windhover",       # its title's italics run on
+                  "Poems 1876–1889 · 28. At the Wedding March",  # its title the next line
+                  "Poems 1876–1889 · 41. No worst, there is none",   # untitled: first line
+                  "Poems 1876–1889 · 45. I wake and feel the fell of dark, not day",
+                  "Poems 1876–1889 · 50. Thou art indeed just, Lord, if I contend",
+                  "Unfinished Poems and Fragments · 58. St. Winefred's Well"):
+        assert label in labels, label
+    assert labels[-1] == "Unfinished Poems and Fragments · 72. Epithalamion"
+    assert len(labels) == 68                   # the preface, 4 to 51, and 53 to 72 but 67
+    assert (doc.year, doc.translation) == (1889, None)
+    text = _text(doc)
+    # Rule A: the Early Poems and Summa, before his reception; Bridges's matter.
+    for gone in ("I BEAR a basket", "I HAVE desired to go", "ELECTED Silence",
+                 "THE best ideal is the true", "OUR generation already is overpast",
+                 "PREFACE TO NOTES", "Transcriber", "facsimile", "(*That is"):
+        assert gone not in text, gone
+    # The transcriber's page numbers leave; Hopkins's own enumeration stays.
+    assert "to follow the example of music" in text
+    assert "(1) it is the rhythm of common speech" in text and "(2) It is" in text
+    # Verse keeps its lines.
+    windhover = next(p for p in doc.passages if p.chapter_label.endswith("The Windhover"))
+    assert "I CAUGHT this morning morning's minion, king-\ndom of daylight's" in windhover.content
+    # Bridges's line numbers in the margin leave the lines; a year in a line stays.
+    for gone in ("two years gone, 5", "he has flung 35", "And nursing element; 10"):
+        assert gone not in text, gone
+    assert "morning of\nDec. 7th. 1875" in text
+    # A line opening on dots stays a line (The Woodlark).
+    assert "Is known to men more than me\n… when the cry within" in text
+    # A speech of St. Winefred's Well is no heading.
+    marked = [p.content[m["at"]:m["end"]] for p in doc.passages
+              for m in p.metadata.get("headings") or []]
+    assert not [h for h in marked if h.startswith(("T. ", "W. "))]
+    assert any(h.startswith("Act II.--Scene, a wood") for h in marked)
+    assert "vaulty, voluminous, …\nstupendous" in text      # two spaced dots, an ellipsis
+
