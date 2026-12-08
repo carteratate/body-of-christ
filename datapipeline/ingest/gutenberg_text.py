@@ -4,11 +4,12 @@ tree `ingest.thml_doc.make_doc` builds documents from.
 A Gutenberg file holds the book between its `*** START OF … ***` and `*** END OF … ***`
 lines, with Project Gutenberg's header before and its licence after; both go. The text
 is paragraphs separated by blank lines, a paragraph's lines wrapped, italics marked
-`_thus_`. A book prints its notes in one of three ways, which a work's `NoteStyle`
+`_thus_`. A book prints its notes in one of four ways, which a work's `NoteStyle`
 names: together after the text under a heading of their own ("FOOTNOTES", "NOTES:"),
 perhaps with an index after them; in a block under such a heading after each chapter
-(Newman's Development); or each as a paragraph of its own just after the paragraph that
-calls it (Newman's Apologia). A note may run on into a second paragraph. Each note is
+(Newman's Development); each as a paragraph of its own just after the paragraph that
+calls it (Newman's Apologia); or inside the paragraph it belongs to, unnumbered
+(Belloc's Europe and the Faith). A note may run on into a second paragraph. Each note is
 matched to its caller by its label, in reading order, so numbering that restarts is
 matched rightly and a bracketed or list number that calls no note is left as it is.
 
@@ -35,21 +36,75 @@ ITALIC = re.compile(r"_([^_]+)_")
 ALL_ITALIC = re.compile(r"^_[^_]+_\.?$")
 
 
-def book_text(raw: str) -> str:
-    """The book: what stands between the START and END lines."""
+def book_text(raw: str, columns: tuple[tuple[str, tuple[int, ...]], ...] = (),
+              fixes: tuple[tuple[str, str], ...] = ()) -> str:
+    """The book: what stands between the START and END lines, with each table printed in
+    columns (`columns`: its header line and where each column starts) read column by
+    column (`unfold_columns`), and each of `fixes` (printed lines, as they should read)
+    made, a table the reader cannot set out otherwise. A fix that is not found is an
+    error."""
     start, end = START.search(raw), END.search(raw)
     if not start or not end:
         raise ValueError("no Project Gutenberg START and END lines")
-    return raw[start.end():end.start()]
+    text = raw[start.end():end.start()]
+    for header, starts in columns:
+        text = unfold_columns(text, header, starts)
+    for printed, read in fixes:
+        if text.count(printed) != 1:
+            raise ValueError(f"book fix not found once: {printed[:40]!r}")
+        text = text.replace(printed, read)
+    return text
 
 
-# A line's number in the right margin ("… my brow,                10"), after its text.
-LINE_NUMBER = re.compile(r"(?<=\S)\s{2,}\d+$")
+_COLUMN_GAP = re.compile(r"\S {2,}\S")
+
+
+def unfold_columns(text: str, header: str, starts: tuple[int, ...]) -> str:
+    """A table set in fixed-width columns, a row to a block of lines and the blocks parted
+    by blank lines (5.6b's Gibbons, "Apostolic Church. Catholic Church. Protestant
+    Churches."), read column by column: each row's columns become paragraphs of their
+    own, in order, so a sentence no longer runs across its neighbours. The header line
+    stays. The table ends at the first block whose first line has no gap of two spaces or
+    more between words, as a row's has between its columns. A word that crosses a
+    column's start is an error."""
+    lines = text.split("\n")
+    at = next((k for k, line in enumerate(lines) if line.rstrip() == header), None)
+    if at is None:
+        raise ValueError(f"table header not found: {header[:40]!r}")
+    out = lines[:at + 1]
+    k = at + 1
+    while k < len(lines):
+        if not lines[k].strip():
+            out.append(lines[k])
+            k += 1
+            continue
+        block = []
+        while k < len(lines) and lines[k].strip():
+            block.append(lines[k])
+            k += 1
+        if not _COLUMN_GAP.search(block[0]):
+            out += block              # the text after the table: no gap between columns
+            break
+        cells: list[list[str]] = [[] for _ in starts]
+        for line in block:
+            for c in starts[1:]:
+                if c < len(line) and line[c - 1] != " " and line[c] != " ":
+                    raise ValueError(f"a word crosses column {c}: {line!r}")
+            for n, (a, b) in enumerate(zip(starts, (*starts[1:], None))):
+                cell = line[a:b].strip()
+                if cell:
+                    cells[n].append(cell)
+        for n, cell in enumerate(cells):
+            if cell:
+                out += ([""] if n else []) + cell
+    out += lines[k:]
+    return "\n".join(out)
+
+
 # In a book read as verse after a heading, a line's number in the margin, set off by one
 # space or more ("But Harry--in his hands he has flung 35"); a year ends no such line
 # ("drowned between midnight and morning of Dec. 7th. 1875").
 MARGIN_NUMBER = re.compile(r"(?<=[^\d\s])\s+\d{1,3}$")
-VERSE_INDENT = "    "
 _HYPHEN_END = re.compile(r"[^\W\d_]-$")
 
 
@@ -62,18 +117,35 @@ def _joined(block: str) -> str:
     return out
 
 
-def paragraphs(text: str, verse: bool | str = False) -> list[tuple[str, bool]]:
+# A line's number in the right margin ("… my brow,                10"), after its text.
+LINE_NUMBER = re.compile(r"(?<=\S)\s{2,}\d+$")
+VERSE_INDENT = 4
+# A book whose verse is indented less (`verse` given as its indent: Bevan's Mechthild, 2)
+# centres its titles further in; a block every line of which is indented this far is a
+# title, one paragraph, not verse.
+TITLE_INDENT = 7
+
+
+def _indent(line: str) -> int:
+    return len(line) - len(line.lstrip(" "))
+
+
+def paragraphs(text: str, verse: bool | int | str = False) -> list[tuple[str, bool]]:
     """The text's paragraphs, each on one line (its wrapped lines joined by a space, or
     with none after a line that ends in a word's hyphen: a transcriber wraps a compound
     there, "self-" over "knowledge"), italic marks and illustrations' captions out, each
     with whether it was set in italics throughout. With `verse` (a poem: 5.6b's Dream of
     Gerontius), the line numbers printed in the margin go, and a block whose every line is
-    indented is verse: its lines are kept, joined by a line break. With `verse` the text of
-    a heading (a book of short poems set flush or barely indented: 5.6b's Hopkins), every
-    block after that heading of two lines or more that is not in italics or capitals
-    throughout (a poem's title) is verse, however it is indented."""
+    indented is verse: its lines are kept, joined by a line break. `verse` may give the
+    indent in spaces (`VERSE_INDENT` for True); then a block indented `TITLE_INDENT` or
+    more is a title. With `verse` the text of a heading (a book of short poems set flush or
+    barely indented: 5.6b's Hopkins), every block after that heading of two lines or more
+    that is not in italics or capitals throughout (a poem's title) is verse, however it is
+    indented."""
     out = []
     from_here = False
+    indent = VERSE_INDENT if verse is True else (
+        int(verse) if verse and not isinstance(verse, str) else None)
     for block in re.split(r"\n[ \t]*\n", text):
         lines = [line for line in block.splitlines() if line.strip()]
         if isinstance(verse, str):
@@ -93,20 +165,20 @@ def paragraphs(text: str, verse: bool | str = False) -> list[tuple[str, bool]]:
                 continue
             from_here = from_here or ITALIC.sub(r"\1", joined) == verse
             if not from_here and len(lines) > 1 and all(
-                    line.startswith(VERSE_INDENT) and not line.startswith(2 * VERSE_INDENT)
-                    for line in lines):
+                    VERSE_INDENT <= _indent(line) < 2 * VERSE_INDENT for line in lines):
                 # Before that heading, a quotation set off by a narrow indent (Sister Songs'
                 # preface quoting Patmore) is verse too; a centred title or dedication is
                 # indented further.
                 out.append((ITALIC.sub(r"\1", "\n".join(line.strip() for line in lines)),
                             False))
                 continue
-        if verse is True:
+        elif verse:
             lines = [LINE_NUMBER.sub("", line) for line in lines]
-        if verse is True and lines and all(line.startswith(VERSE_INDENT) for line in lines):
-            para = "\n".join(line.strip() for line in lines)
-            out.append((ITALIC.sub(r"\1", para), False))
-            continue
+            if lines and all(_indent(line) >= indent for line in lines) and not (
+                    verse is not True and min(map(_indent, lines)) >= TITLE_INDENT):
+                para = "\n".join(line.strip() for line in lines)
+                out.append((ITALIC.sub(r"\1", para), False))
+                continue
         para = _joined("\n".join(lines))
         if not para or ILLUSTRATION.match(para):
             continue
@@ -124,6 +196,8 @@ class NoteStyle:
     `heading`, the notes stand under that heading: once after the text (ended by `end`,
     the rest of the book left out) or, with `repeated`, after each chapter, each block
     ended by a heading in capitals. With `inline`, any paragraph `note` matches is one.
+    With `embedded`, each match inside a paragraph is one, taken out and numbered.
+    With `begin`, notes are read, and their callers matched, only from that paragraph on.
     `marks` finds a transcriber's mark the book does not print, which leaves each of the
     book's paragraphs (Balmes's "[n]" pointing to his notes, which are chapters)."""
     caller: re.Pattern = CALLER
@@ -136,6 +210,14 @@ class NoteStyle:
     # several works of which one is built (5.6b's Turks, before Historical Sketches I's
     # Cicero).
     stop: str | None = None
+    # Notes printed inside the paragraph they belong to, unnumbered (5.6b's Belloc,
+    # "… third century [Footnote: The Muratorian Fragment …]"): each is taken out and
+    # numbered in order, a caller "[n]" left in its place, so it is read as any other.
+    embedded: re.Pattern | None = None
+    # The paragraph from which notes are read; those before it are left as they stand,
+    # for the plan's apparatus to drop (5.6b's Campion: the editor's introduction and the
+    # Latin text, with their own note blocks, before the English translation).
+    begin: str | None = None
     marks: re.Pattern | None = None
 
 
@@ -147,7 +229,8 @@ def _caps_line(text: str) -> bool:
 def split_notes(paras: list[tuple[str, bool]], style: NoteStyle | str | None
                 ) -> tuple[list[tuple[str, bool]], list[tuple[str, str, int]]]:
     """The book's own paragraphs, and its notes as (label, text, place), place being the
-    number of the book's paragraphs before the note. Without a style, all paragraphs
+    number of the book's paragraphs before the note (for an embedded note, the paragraphs
+    up to and including the one that held it). Without a style, all paragraphs
     and no notes."""
     if isinstance(style, str):
         style = NoteStyle(heading=style)
@@ -157,8 +240,20 @@ def split_notes(paras: list[tuple[str, bool]], style: NoteStyle | str | None
     notes: list[tuple[str, str, int]] = []
     if style.stop is not None:
         paras = paras[:[text for text, _ in paras].index(style.stop)]
+    if style.embedded is not None:
+        taken: list[tuple[str, str, int]] = []
+
+        def take(m, k):
+            taken.append((str(len(taken) + 1), " ".join(m.group(1).split()), k + 1))
+            return f"[{len(taken)}]"
+        paras = [(style.embedded.sub(lambda m, k=k: take(m, k), text), italic)
+                 for k, (text, italic) in enumerate(paras)]
+        return paras, taken
     texts = [text for text, _ in paras]
     k = 0
+    if style.begin is not None:
+        k = texts.index(style.begin)
+        body.extend(paras[:k])
     while k < len(paras):
         text = texts[k]
         if style.inline and (m := style.note.match(text)):
@@ -192,8 +287,9 @@ def match_notes(texts: list[str], notes: list[tuple[str, str, int]], style: Note
     the call's end, its label):
     for each note in order, the first call with its label after the last one matched and
     in a paragraph before the note. A note with no caller is an error."""
+    first = texts.index(style.begin) if style.begin is not None else 0   # calls from there
     calls = [(k, m.start(), m.end(), m.group(1)) for k, text in enumerate(texts)
-             for m in style.caller.finditer(text)]
+             if k >= first for m in style.caller.finditer(text)]
     out: dict[tuple[int, int], tuple[str, int, str]] = {}
     i = 0
     for label, text, place in notes:
@@ -207,13 +303,14 @@ def match_notes(texts: list[str], notes: list[tuple[str, str, int]], style: Note
     return out
 
 
-def read_root(path: str, style: NoteStyle | str | None, verse: bool | str = False
-              ) -> Element:
+def read_root(path: str, style: NoteStyle | str | None, verse: bool | int | str = False,
+              columns: tuple[tuple[str, tuple[int, ...]], ...] = (),
+              fixes: tuple[tuple[str, str], ...] = ()) -> Element:
     with open(path, encoding="utf-8", newline="") as f:
         raw = f.read().replace("\r\n", "\n")
     if isinstance(style, str):
         style = NoteStyle(heading=style)
-    paras, notes = split_notes(paragraphs(book_text(raw), verse), style)
+    paras, notes = split_notes(paragraphs(book_text(raw, columns, fixes), verse), style)
     called = match_notes([text for text, _ in paras], notes, style) if style else {}
     root = Element("ThML")
     div = Element("div1", {"id": "text"})

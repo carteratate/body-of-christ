@@ -397,17 +397,6 @@
  },
  {
   "collection": "_incoming",
-  "path": "_incoming/theologians/gardner-cell.xml",
-  "sha256": "eba7c981f47f12c035ecaab2f89fad123574d7a9299a996163276abb193a08fb",
-  "bytes": 236948,
-  "url": "https://ccel.org/ccel/g/gardner/cell.xml",
-  "acquired": "2026-10-05",
-  "hashed_on": "2026-10-05",
-  "role": "vendored-unregistered",
-  "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
- },
- {
-  "collection": "_incoming",
   "path": "_incoming/theologians/gloriesofdivineg00sche_1/gloriesofdivineg00sche_1_djvu.txt",
   "sha256": "a07523d69ac4ff179da69e7a83a858d93d72eb306213341c524cce793df964ff",
   "bytes": 1021071,
@@ -540,43 +529,10 @@
  },
  {
   "collection": "_incoming",
-  "path": "_incoming/theologians/pg35811.txt",
-  "sha256": "8f7043270bcf7d3c1adc19d698a77bf3de074e3882c86180b8451983113245bd",
-  "bytes": 214851,
-  "url": "https://www.gutenberg.org/cache/epub/35811/pg35811.txt",
-  "acquired": "2026-10-05",
-  "hashed_on": "2026-10-05",
-  "role": "vendored-unregistered",
-  "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
- },
- {
-  "collection": "_incoming",
   "path": "_incoming/theologians/preparationforde00ligu/preparationforde00ligu_djvu.txt",
   "sha256": "7fbec376adadfeb0df6cb48d5b10300ff7a86b528241005889a40c5c86394ee7",
   "bytes": 802049,
   "url": "https://archive.org/download/preparationforde00ligu/preparationforde00ligu_djvu.txt",
-  "acquired": "2026-10-05",
-  "hashed_on": "2026-10-05",
-  "role": "vendored-unregistered",
-  "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
- },
- {
-  "collection": "_incoming",
-  "path": "_incoming/theologians/rolle-fire.xml",
-  "sha256": "d2225fe7a3af81444df3073e2512ef14a60672241f62e7436f82e17b0358bad1",
-  "bytes": 523180,
-  "url": "https://ccel.org/ccel/r/rolle/fire.xml",
-  "acquired": "2026-10-05",
-  "hashed_on": "2026-10-05",
-  "role": "vendored-unregistered",
-  "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
- },
- {
-  "collection": "_incoming",
-  "path": "_incoming/theologians/ruysbroeck-adornment.xml",
-  "sha256": "64cf59936ef8a2c3f7fa93620dfe737a1aa772336bd65afa71fc0682b0d933d1",
-  "bytes": 503384,
-  "url": "https://ccel.org/ccel/r/ruysbroeck/adornment.xml",
   "acquired": "2026-10-05",
   "hashed_on": "2026-10-05",
   "role": "vendored-unregistered",
@@ -979,6 +935,16 @@
  },
  {
   "collection": "apostolic-exhortations",
+  "path": "apostolic-exhortations/allorche-fummo-chiamati.html",
+  "sha256": "8f118404b6cd0ba165caff424cb0f3c2705f51439f1404399312d9f568e6a705",
+  "bytes": 39877,
+  "url": "https://www.vatican.va/content/benedict-xv/en/apost_exhortations/documents/hf_ben-xv_exh_19150728_fummo-chiamati.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "apostolic-exhortations",
   "path": "apostolic-exhortations/amoris-laetitia.html",
   "sha256": "6cf8a26279658a5ca35a5757f255de30611308ac896762875210ba3f4003f7f8",
   "bytes": 35875,
@@ -1193,11 +1159,11 @@
  {
   "collection": "apostolic-exhortations",
   "path": "apostolic-exhortations/manifest.json",
-  "sha256": "054fe6dd6cbd34fb4dceff3f0f740448c01c5455730e9be1bda7ab028d2b8429",
-  "bytes": 13530,
+  "sha256": "f783fd07b23ee1303fb1db5fd069674609c6bdaa2ed408b99a90f1dfc3f685e9",
+  "bytes": 14403,
   "url": null,
   "acquired": "2026-11-23",
-  "hashed_on": "2026-11-23",
+  "hashed_on": "2026-12-05",
   "role": "adapter-auxiliary"
  },
  {
@@ -1321,6 +1287,16 @@
   "hashed_on": "2026-11-12",
   "role": "vendored-unregistered",
   "note": "on disk, not read by the collection's adapter"
+ },
+ {
+  "collection": "apostolic-exhortations",
+  "path": "apostolic-exhortations/the-ideal-film.html",
+  "sha256": "701691f6c0a52f5b96c4d21e802363219b015d33beb553215902064d12678858",
+  "bytes": 98139,
+  "url": "https://www.vatican.va/content/pius-xii/en/apost_exhortations/documents/hf_p-xii_exh_25101955_ideal-film.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
  },
  {
   "collection": "apostolic-exhortations",
@@ -2710,6 +2686,50 @@
  },
  {
   "collection": "church-fathers",
+  "path": "church-fathers/commentaryongosp01cyri/commentaryongosp01cyri_djvu.xml",
+  "sha256": "a5f7b0fe857f72eaa26ee3b0ef43dc16c9d5a1dc56c910948e4bf84561660bba",
+  "bytes": 22732696,
+  "url": "https://archive.org/download/commentaryongosp01cyri/commentaryongosp01cyri_djvu.xml",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan (Cyril on S. John): the OCR the typed transcription is checked against (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/commentaryongosp01cyri/commentaryongosp01cyri_page_numbers.json",
+  "sha256": "ef7c184af1675f47b4e4795d530e241ebf67b39fa2e46bdd6bf897b19295ed33",
+  "bytes": 128730,
+  "url": "https://archive.org/download/commentaryongosp01cyri/commentaryongosp01cyri_page_numbers.json",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan (Cyril on S. John): the OCR the typed transcription is checked against (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/commentaryongosp02cyri/commentaryongosp02cyri_djvu.xml",
+  "sha256": "a53a998a59dac7840b12b7441634fdf958ad6022e816e8ecd0cf2dd15d207fa1",
+  "bytes": 22267306,
+  "url": "https://archive.org/download/commentaryongosp02cyri/commentaryongosp02cyri_djvu.xml",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan (Cyril on S. John): the OCR the typed transcription is checked against (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/commentaryongosp02cyri/commentaryongosp02cyri_page_numbers.json",
+  "sha256": "56607fe6076837ca1ec4d508279ccc3036ff217bfdf7a2684e12509f7d0ae9d1",
+  "bytes": 129996,
+  "url": "https://archive.org/download/commentaryongosp02cyri/commentaryongosp02cyri_page_numbers.json",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan (Cyril on S. John): the OCR the typed transcription is checked against (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
   "path": "church-fathers/confessions.xml",
   "sha256": "9f47b8635f245847576fb9e0ea94934a03cbb1b426d352cb7882ca0171fe2f52",
   "bytes": 730316,
@@ -2730,13 +2750,75 @@
  },
  {
   "collection": "church-fathers",
+  "path": "church-fathers/fivetomesagainst47cyri/fivetomesagainst47cyri_djvu.xml",
+  "sha256": "200e1b857a83b8cec2690c6a2bfff53ff41f4104e4ac0763656de8055205bd5f",
+  "bytes": 17342751,
+  "url": "https://archive.org/download/fivetomesagainst47cyri/fivetomesagainst47cyri_djvu.xml",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-06",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan (Cyril, LFC 47): the OCR the typed transcription is checked against (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/fivetomesagainst47cyri/fivetomesagainst47cyri_page_numbers.json",
+  "sha256": "45b18d88d2a796434ff0b7a1b99593410d777a0b26e892a6a32d9b3fc4a6bced",
+  "bytes": 89741,
+  "url": "https://archive.org/download/fivetomesagainst47cyri/fivetomesagainst47cyri_page_numbers.json",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-06",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan (Cyril, LFC 47): the OCR the typed transcription is checked against (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
   "path": "church-fathers/manifest.json",
-  "sha256": "53511362f468251db04c415eca3ef1472200e60c54c014f7861c207bbdbcb906",
-  "bytes": 6215,
+  "sha256": "7c7c85d3e0ed172e7c12d2d7bd0de0a5951430e0030a15866454d45d6e1a13b3",
+  "bytes": 8085,
   "url": null,
   "acquired": "unknown-before-2026-11-13",
-  "hashed_on": "2026-11-29",
+  "hashed_on": "2026-12-07",
   "role": "adapter-auxiliary"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/npnf101.xml",
+  "sha256": "5a251ba0e3ef934821f3998ba1e3ab52ea40dae02ced15fbd36bb111fd81afc0",
+  "bytes": 4837387,
+  "url": "https://ccel.org/ccel/s/schaff/npnf101.xml",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/npnf104.xml",
+  "sha256": "978cdefc45de5bd5bce3aecb0f8e5bbd27129400f531c0c7b6dee88b17c677b9",
+  "bytes": 4362836,
+  "url": "https://ccel.org/ccel/s/schaff/npnf104.xml",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-06",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/npnf105.xml",
+  "sha256": "224f0e6a188ddfe691c1433c8db9a883755a9f030b71fede644d4af6c18ee63f",
+  "bytes": 4501690,
+  "url": "https://ccel.org/ccel/s/schaff/npnf105.xml",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-07",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/npnf106.xml",
+  "sha256": "3710c6985a8dfc4e4ffafc461a7a8550db609b0506535453dac252f2aa55b604",
+  "bytes": 4680096,
+  "url": "https://ccel.org/ccel/s/schaff/npnf106.xml",
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-07",
+  "role": "adapter-input"
  },
  {
   "collection": "church-fathers",
@@ -2810,6 +2892,26 @@
  },
  {
   "collection": "church-fathers",
+  "path": "church-fathers/npnf205.xml",
+  "sha256": "43e87ed232457fd2d5862f72dd2d5d84fe1e8b69f4c3eec839bad04579327bf3",
+  "bytes": 4225695,
+  "url": "https://ccel.org/ccel/s/schaff/npnf205.xml",
+  "acquired": "2026-12-07",
+  "hashed_on": "2026-12-07",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/npnf206.xml",
+  "sha256": "6bf37affb240f5a775995ab2353c00569b34990130c98649a358f30f37f41f8d",
+  "bytes": 4444300,
+  "url": "https://ccel.org/ccel/s/schaff/npnf206.xml",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "church-fathers",
   "path": "church-fathers/npnf207.xml",
   "sha256": "3ac73f4179c0b7d6e66e6fea04ae572e64c0e4a80e8fa38980b40366c8a13928",
   "bytes": 4247548,
@@ -2826,6 +2928,16 @@
   "url": "https://ccel.org/ccel/s/schaff/npnf208.xml",
   "acquired": "2026-10-05",
   "hashed_on": "2026-10-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/npnf209.xml",
+  "sha256": "b07e2fac0851444a42d2bbd11d39eb7384c518f6fd79e64b7f7bdc404e8a3cc7",
+  "bytes": 3088610,
+  "url": "https://ccel.org/ccel/s/schaff/npnf209.xml",
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-06",
   "role": "adapter-input"
  },
  {
@@ -2867,6 +2979,270 @@
   "acquired": "unknown-before-2026-09-29",
   "hashed_on": "2026-10-04",
   "role": "adapter-input"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-cyril/cyril_against_diodore_01_text.htm",
+  "sha256": "eb2f4abf6e3c0ffded96768888408e61c6e0eae59da644fbeffc209694bfa139",
+  "bytes": 47939,
+  "url": "https://www.tertullian.org/fathers/cyril_against_diodore_01_text.htm",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-06",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Cyril, LFC 47, public domain; the text of ocr/texts/lof-cyril-47-*.json, checked against the scan"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-cyril/cyril_against_nestorius_01_book1.htm",
+  "sha256": "aefee6d3f0a42f4c75ee1be603479ad9e7554298c229d9f304c57b344f1b7d42",
+  "bytes": 100823,
+  "url": "https://www.tertullian.org/fathers/cyril_against_nestorius_01_book1.htm",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-06",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Cyril, LFC 47, public domain; the text of ocr/texts/lof-cyril-47-*.json, checked against the scan"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-cyril/cyril_against_nestorius_02_book2.htm",
+  "sha256": "25ebe9c2e00a24002df687f29e48b73ade89ffac851e6b8f97f651c325ec9d9c",
+  "bytes": 114686,
+  "url": "https://www.tertullian.org/fathers/cyril_against_nestorius_02_book2.htm",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-06",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Cyril, LFC 47, public domain; the text of ocr/texts/lof-cyril-47-*.json, checked against the scan"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-cyril/cyril_against_nestorius_03_book3.htm",
+  "sha256": "033b745260e3cf0d4f42164547e8dd4e929b5eca5da8e95974eba6f13f6c440b",
+  "bytes": 102714,
+  "url": "https://www.tertullian.org/fathers/cyril_against_nestorius_03_book3.htm",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-06",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Cyril, LFC 47, public domain; the text of ocr/texts/lof-cyril-47-*.json, checked against the scan"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-cyril/cyril_against_nestorius_04_book4.htm",
+  "sha256": "32c5242f45e5a9b5296ee703cc28be875fe8d622488e3981fe1dbb22c26bce92",
+  "bytes": 77496,
+  "url": "https://www.tertullian.org/fathers/cyril_against_nestorius_04_book4.htm",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-06",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Cyril, LFC 47, public domain; the text of ocr/texts/lof-cyril-47-*.json, checked against the scan"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-cyril/cyril_against_nestorius_05_book5.htm",
+  "sha256": "0e17324525f71b4927cbc1379e8e8d6ebaeb338abce2b892bb4fd11932aa2784",
+  "bytes": 71058,
+  "url": "https://www.tertullian.org/fathers/cyril_against_nestorius_05_book5.htm",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-06",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Cyril, LFC 47, public domain; the text of ocr/texts/lof-cyril-47-*.json, checked against the scan"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-cyril/cyril_against_synousiasts_01_text.htm",
+  "sha256": "defffa726f1cfa73332af745704614823979b415428c916fc1c60c32fe0bb522",
+  "bytes": 40356,
+  "url": "https://www.tertullian.org/fathers/cyril_against_synousiasts_01_text.htm",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-06",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Cyril, LFC 47, public domain; the text of ocr/texts/lof-cyril-47-*.json, checked against the scan"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-cyril/cyril_against_theodore_01_text.htm",
+  "sha256": "c97cc91039e66a6ff45956cb33a1daf53ba2f7753526c917e2780a04ebeb121b",
+  "bytes": 37908,
+  "url": "https://www.tertullian.org/fathers/cyril_against_theodore_01_text.htm",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-06",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Cyril, LFC 47, public domain; the text of ocr/texts/lof-cyril-47-*.json, checked against the scan"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-cyril/cyril_against_theodore_02_text.htm",
+  "sha256": "028dcc4f70f5d5428b591692554ae1345ae9b801344a701a3ee222b2cb9c060a",
+  "bytes": 35114,
+  "url": "https://www.tertullian.org/fathers/cyril_against_theodore_02_text.htm",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-06",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Cyril, LFC 47, public domain; the text of ocr/texts/lof-cyril-47-*.json, checked against the scan"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-cyril/cyril_christ_is_one_01_text.htm",
+  "sha256": "ab5067e1a6adc03656b7cdc3b897f16506b35ebcc4b0fc283caa1b30bbac5ba6",
+  "bytes": 217927,
+  "url": "https://www.tertullian.org/fathers/cyril_christ_is_one_01_text.htm",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-06",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Cyril, LFC 47, public domain; the text of ocr/texts/lof-cyril-47-*.json, checked against the scan"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-cyril/cyril_on_john_00_praefatio.htm",
+  "sha256": "fb54f43802d4c269cae4b4ea417b07693a30adf955bc3e3a0f9ca1574955302f",
+  "bytes": 13739,
+  "url": "https://www.tertullian.org/fathers/cyril_on_john_00_praefatio.htm",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Cyril on S. John (LFC 43, 48), public domain; the text of ocr/texts/lof-cyril-john-*.json, checked against the scans"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-cyril/cyril_on_john_01_book1.htm",
+  "sha256": "70ca894d357ee9ef586ae7178706b5c097fd7a520e2bdc0adee8804f62970cc2",
+  "bytes": 283228,
+  "url": "https://www.tertullian.org/fathers/cyril_on_john_01_book1.htm",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Cyril on S. John (LFC 43, 48), public domain; the text of ocr/texts/lof-cyril-john-*.json, checked against the scans"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-cyril/cyril_on_john_02_book2.htm",
+  "sha256": "e961469c8785d0368ed110cfd5607ad01d553dc10d595b4ea66aef78869b29bb",
+  "bytes": 352781,
+  "url": "https://www.tertullian.org/fathers/cyril_on_john_02_book2.htm",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Cyril on S. John (LFC 43, 48), public domain; the text of ocr/texts/lof-cyril-john-*.json, checked against the scans"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-cyril/cyril_on_john_03_book3.htm",
+  "sha256": "6ebfcaceb5257b74c04ee81649c3d4175c1206fd11ac7a67fc03c3f520171d4f",
+  "bytes": 219235,
+  "url": "https://www.tertullian.org/fathers/cyril_on_john_03_book3.htm",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Cyril on S. John (LFC 43, 48), public domain; the text of ocr/texts/lof-cyril-john-*.json, checked against the scans"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-cyril/cyril_on_john_04_book4.htm",
+  "sha256": "48e4995d591bdf35a839c77cc6e0877c2b1f4f298af49b03ba39c80f87f72883",
+  "bytes": 295834,
+  "url": "https://www.tertullian.org/fathers/cyril_on_john_04_book4.htm",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Cyril on S. John (LFC 43, 48), public domain; the text of ocr/texts/lof-cyril-john-*.json, checked against the scans"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-cyril/cyril_on_john_05_book5.htm",
+  "sha256": "4c7e0b2c22b5dd0f57ac802ba4da649c2badcd99b03da2f82ff874d7c95b2744",
+  "bytes": 318930,
+  "url": "https://www.tertullian.org/fathers/cyril_on_john_05_book5.htm",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Cyril on S. John (LFC 43, 48), public domain; the text of ocr/texts/lof-cyril-john-*.json, checked against the scans"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-cyril/cyril_on_john_06_book6.htm",
+  "sha256": "6db82317ed7253d414426f340a33e632fd11508ec9bf0c7bfbf7714b486e9619",
+  "bytes": 290366,
+  "url": "https://www.tertullian.org/fathers/cyril_on_john_06_book6.htm",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Cyril on S. John (LFC 43, 48), public domain; the text of ocr/texts/lof-cyril-john-*.json, checked against the scans"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-cyril/cyril_on_john_07_book7.htm",
+  "sha256": "9f600280bed4f6aabd5b66797ecfb415f39eac9709a8cf638f0e8b3a13b206bf",
+  "bytes": 106041,
+  "url": "https://www.tertullian.org/fathers/cyril_on_john_07_book7.htm",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Cyril on S. John (LFC 43, 48), public domain; the text of ocr/texts/lof-cyril-john-*.json, checked against the scans"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-cyril/cyril_on_john_08_book8.htm",
+  "sha256": "05a5418f28e954cc47f38f44e41b4acf4ce799acfdf67a2445e5a6b6681a1c7c",
+  "bytes": 64721,
+  "url": "https://www.tertullian.org/fathers/cyril_on_john_08_book8.htm",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Cyril on S. John (LFC 43, 48), public domain; the text of ocr/texts/lof-cyril-john-*.json, checked against the scans"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-cyril/cyril_on_john_09_book9.htm",
+  "sha256": "5d7d63f593810c4d93458cbb2e7629d960174ceda28155ae25f1686ae8c520d5",
+  "bytes": 343523,
+  "url": "https://www.tertullian.org/fathers/cyril_on_john_09_book9.htm",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Cyril on S. John (LFC 43, 48), public domain; the text of ocr/texts/lof-cyril-john-*.json, checked against the scans"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-cyril/cyril_on_john_10_book10.htm",
+  "sha256": "4515261431251ec1722a84c8e1a4238e2cf665141a706bde5e12250a76660d84",
+  "bytes": 280344,
+  "url": "https://www.tertullian.org/fathers/cyril_on_john_10_book10.htm",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Cyril on S. John (LFC 43, 48), public domain; the text of ocr/texts/lof-cyril-john-*.json, checked against the scans"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-cyril/cyril_on_john_11_book11.htm",
+  "sha256": "542dd9a06c05eb5bcc7e4738d5353aaea63e9654ae7318112af9a75f0dacdb2a",
+  "bytes": 283171,
+  "url": "https://www.tertullian.org/fathers/cyril_on_john_11_book11.htm",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Cyril on S. John (LFC 43, 48), public domain; the text of ocr/texts/lof-cyril-john-*.json, checked against the scans"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-cyril/cyril_on_john_12_book12.htm",
+  "sha256": "ec1fa9b77bb3ba30fda6e305a835d4a2a1ddf5c7bf5bc795aa596f06dae595d0",
+  "bytes": 257666,
+  "url": "https://www.tertullian.org/fathers/cyril_on_john_12_book12.htm",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Cyril on S. John (LFC 43, 48), public domain; the text of ocr/texts/lof-cyril-john-*.json, checked against the scans"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-cyril/cyril_scholia_incarnation_01_text.htm",
+  "sha256": "39c04cb9b30efb6cccde364ebe647a3c9755b989d3c35e4e5b55df71155417b5",
+  "bytes": 140814,
+  "url": "https://www.tertullian.org/fathers/cyril_scholia_incarnation_01_text.htm",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-06",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Cyril, LFC 47, public domain; the text of ocr/texts/lof-cyril-47-*.json, checked against the scan"
  },
  {
   "collection": "church-fathers",
@@ -3660,12 +4036,32 @@
  },
  {
   "collection": "encyclicals",
+  "path": "encyclicals/acerba-animi.html",
+  "sha256": "e2f84396429c62e5e716c7376d866cccf940dd3f72416bfead1fea62575fa5e5",
+  "bytes": 45605,
+  "url": "https://www.vatican.va/content/pius-xi/en/encyclicals/documents/hf_p-xi_enc_29091932_acerba-animi.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
   "path": "encyclicals/acerbo-nimis.html",
   "sha256": "196ce66e19f734cb5b8543af5fc71edf0c3e02f290bba1f2a031a403070e90a7",
   "bytes": 61484,
   "url": "https://www.vatican.va/content/pius-x/en/encyclicals/documents/hf_p-x_enc_15041905_acerbo-nimis.html",
   "acquired": "2026-12-03",
   "hashed_on": "2026-12-03",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/ad-apostolorum-principis.html",
+  "sha256": "ba11b3780975b77e7609ca6a3bc7e382e2a7699c6f7928e1c0bf0184456c4b3b",
+  "bytes": 63123,
+  "url": "https://www.vatican.va/content/pius-xii/en/encyclicals/documents/hf_p-xii_enc_29061958_ad-apostolorum-principis.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
   "role": "adapter-input"
  },
  {
@@ -3710,12 +4106,72 @@
  },
  {
   "collection": "encyclicals",
+  "path": "encyclicals/ad-extremas.html",
+  "sha256": "a61115c98e6575f1ac0248ee575bd013de9da9384e833f45cb66cc5a7ff548d4",
+  "bytes": 35858,
+  "url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_24061893_ad-extremas.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/ad-petri-cathedram.html",
+  "sha256": "aba92ab0bca95db6a38c9f195c5ca2adf31c45efc9504438cff98287ff04f986",
+  "bytes": 105731,
+  "url": "https://www.vatican.va/content/john-xxiii/en/encyclicals/documents/hf_j-xxiii_enc_29061959_ad-petri.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/ad-sinarum-gentem.html",
+  "sha256": "274a8707180ec173e52e907e06c1de84ee10a033a132005e529cbd973b62f905",
+  "bytes": 51127,
+  "url": "https://www.vatican.va/content/pius-xii/en/encyclicals/documents/hf_p-xii_enc_07101954_ad-sinarum-gentem.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/adiutricem.html",
+  "sha256": "4a37f5d5899b4a55fca323155b07d970c08fa1f132e074be0fa760e3adbab2fc",
+  "bytes": 52183,
+  "url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_05091895_adiutricem.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/aeterna-dei-sapientia.html",
+  "sha256": "6ec231b29d945fa471cf2bf69f29720589c9697cd515315e13df4e79943af129",
+  "bytes": 78242,
+  "url": "https://www.vatican.va/content/john-xxiii/en/encyclicals/documents/hf_j-xxiii_enc_11111961_aeterna-dei.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
   "path": "encyclicals/aeterni-patris.html",
   "sha256": "b82104ac57cab5f17c7f0c9909bec018897a8924e8f3d78168e2b11c30942d71",
   "bytes": 86058,
   "url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_04081879_aeterni-patris.html",
   "acquired": "unknown-before-2026-09-29",
   "hashed_on": "2026-10-04",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/affari-vos.html",
+  "sha256": "da34b1130d7ba5016f98fcd64674dcf535edd89a98441e82724c3ee5a103ce6c",
+  "bytes": 40866,
+  "url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_08121897_affari-vos.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
   "role": "adapter-input"
  },
  {
@@ -3772,12 +4228,32 @@
  },
  {
   "collection": "encyclicals",
+  "path": "encyclicals/anni-sacri.html",
+  "sha256": "03184464fb084c1d9ad5c7d2d49ea6c6f855e87afa5e0e6e39516ce5504cec1a",
+  "bytes": 42295,
+  "url": "https://www.vatican.va/content/pius-xii/en/encyclicals/documents/hf_p-xii_enc_12031950_anni-sacri.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
   "path": "encyclicals/annum-sacrum.html",
   "sha256": "381a6801209284f31c01756a7e8da6844fef5a57716286d9a4f98f83bac1da85",
   "bytes": 39495,
   "url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_25051899_annum-sacrum.html",
   "acquired": "2026-12-03",
   "hashed_on": "2026-12-03",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/annus-iam-plenus.html",
+  "sha256": "c3c43b9536426d19b2f78071bdd320911bd6009b349bb9c24aad50d897307945",
+  "bytes": 42341,
+  "url": "https://www.vatican.va/content/benedict-xv/en/encyclicals/documents/hf_ben-xv_enc_01121920_annus-iam-plenus.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
   "role": "adapter-input"
  },
  {
@@ -3876,6 +4352,46 @@
  },
  {
   "collection": "encyclicals",
+  "path": "encyclicals/au-milieu-des-sollicitudes.html",
+  "sha256": "47bd56c691b247905f55aad415cce3c976abd6ff1685966c86f7787bb14f728e",
+  "bytes": 57629,
+  "url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_16021892_au-milieu-des-sollicitudes.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/augustissimae-virginis-mariae.html",
+  "sha256": "898bd835281fcd9fabebfa58ed22bb2b0c734c8d33303ac0b09df65c69d60f36",
+  "bytes": 42119,
+  "url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_12091897_augustissimae-virginis-mariae.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/auspicato-concessum.html",
+  "sha256": "5fbce6d0e7978932c6e2d2a15e4befef74586084901dd431df7ab7cc4370b704",
+  "bytes": 49695,
+  "url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_17091882_auspicato-concessum.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/auspicia-quaedam.html",
+  "sha256": "9313717257a44aead51cb626c8bf1150193c0bede36dc90043297b47f363a5a8",
+  "bytes": 40544,
+  "url": "https://www.vatican.va/content/pius-xii/en/encyclicals/documents/hf_p-xii_enc_01051948_auspicia-quaedam.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
   "path": "encyclicals/beneficia-dei.html",
   "sha256": "eb8a2ce75c361503b97ff9687bd4990be3dfdd0b4e1975cba6e161b28116203b",
   "bytes": 98511,
@@ -3940,6 +4456,36 @@
  },
  {
   "collection": "encyclicals",
+  "path": "encyclicals/caritate-christi-compulsi.html",
+  "sha256": "e1bd30bfc73887c6d56f1f631d197576cf58ddfdf156433e8e7f47d03fa52f93",
+  "bytes": 63634,
+  "url": "https://www.vatican.va/content/pius-xi/en/encyclicals/documents/hf_p-xi_enc_03051932_caritate-christi-compulsi.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/caritatis-march-19-1894.html",
+  "sha256": "6b8e9794ee49fd7ba0380f2b25d8f1a4231c1ff0290618cc40a57bc9314e8fe5",
+  "bytes": 48094,
+  "url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_19031894_caritatis.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/caritatis-studium.html",
+  "sha256": "ced128910bc9f3ae054b03e031474e3797d8b4057f3e187dfc28d9f4f4d3f60c",
+  "bytes": 46261,
+  "url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_25071898_caritatis-studium.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
   "path": "encyclicals/casti-connubii.html",
   "sha256": "03d410100f094cfef5768323f9d973094f1ef1a3aa8eef01d0f8d54cb89be28d",
   "bytes": 203448,
@@ -3948,6 +4494,16 @@
   "hashed_on": "2026-10-04",
   "role": "vendored-unregistered",
   "note": "on disk, not read by the collection's adapter"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/catholicae-ecclesiae.html",
+  "sha256": "4ac0415fc0d746eee0679f09537b7faa935c5ab5fdbef35bedde0896285b26b9",
+  "bytes": 34077,
+  "url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_20111890_catholicae-ecclesiae.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
  },
  {
   "collection": "encyclicals",
@@ -4009,6 +4565,16 @@
   "url": "https://www.vatican.va/content/paul-vi/en/encyclicals/documents/hf_p-vi_enc_15091966_christi-matri.html",
   "acquired": "2026-12-03",
   "hashed_on": "2026-12-03",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/christi-nomen.html",
+  "sha256": "735485fd7fec6b48dab43e1c14b45fcb8cc0e94b8597da24ad4d9ef9e9b083f3",
+  "bytes": 30618,
+  "url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_24121894_christi-nomen.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
   "role": "adapter-input"
  },
  {
@@ -4077,12 +4643,42 @@
  },
  {
   "collection": "encyclicals",
+  "path": "encyclicals/communium-interpretes-dolorum.html",
+  "sha256": "c9bd542dd88b5d9e33f13a7ee0e2610d7d333659f9146f55037c8c408cf49648",
+  "bytes": 39726,
+  "url": "https://www.vatican.va/content/pius-xii/en/encyclicals/documents/hf_p-xii_enc_15041945_communium-interpretes-dolorum.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
   "path": "encyclicals/communium-rerum.html",
   "sha256": "53b4182ba62f589e07cae56a0379b83175a782b470c966b15645174ffeef16b6",
   "bytes": 100936,
   "url": "https://www.vatican.va/content/pius-x/en/encyclicals/documents/hf_p-x_enc_21041909_communium-rerum.html",
   "acquired": "2026-12-03",
   "hashed_on": "2026-12-03",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/constanti-hungarorum.html",
+  "sha256": "b6279902da63cdb82482f823727f8af8a50fc74f1ddb55f24e266dd17fe8ff17",
+  "bytes": 41318,
+  "url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_02091893_constanti-hungarorum.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/cum-multa.html",
+  "sha256": "c563b2cce2bdca0e8ddf6c34e6c9cdc98dd046304b74b83721ea832fa2774294",
+  "bytes": 43577,
+  "url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_08121882_cum-multa.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
   "role": "adapter-input"
  },
  {
@@ -4147,6 +4743,36 @@
  },
  {
   "collection": "encyclicals",
+  "path": "encyclicals/custodi-di-quella-fede.html",
+  "sha256": "9d30132a379b057688c3cc421e20c54429bc769a2d38e15770c8466efd447f0b",
+  "bytes": 43395,
+  "url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_08121892_custodi-di-quella-fede.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/dall-alto-dell-apostolico-seggio.html",
+  "sha256": "98c6c9b48411d9628f0cc6957bbfd6608399962509a9140701130d42c44d1214",
+  "bytes": 60908,
+  "url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_18901015_apostolico-seggio.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/datis-nuperrime.html",
+  "sha256": "c88a5708f2cbd82c11013dcc6b7c59dd9b102c43b8a7f05f5725b3a88c558096",
+  "bytes": 36588,
+  "url": "https://www.vatican.va/content/pius-xii/en/encyclicals/documents/hf_p-xii_enc_05111956_datis-nuperrime.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
   "path": "encyclicals/decet-quam-maxime.html",
   "sha256": "de82e0724c7f2aacb05869c6a6d6825bf848c156d0edd2e79d21d28b5b7e7349",
   "bytes": 152727,
@@ -4157,12 +4783,42 @@
  },
  {
   "collection": "encyclicals",
+  "path": "encyclicals/deiparae-virginis-mariae.html",
+  "sha256": "f8880f0b5f5b254a094276eb9341cbfa750403dff91d596651d26b2201adfd13",
+  "bytes": 37452,
+  "url": "https://www.vatican.va/content/pius-xii/en/encyclicals/documents/hf_p-xii_enc_01051946_deiparae-virginis-mariae.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/depuis-le-jour.html",
+  "sha256": "f54a0b1f9a19da82c6bbbd8785f5d63a6842999bfd1fd75e4a4bf7fa96c37785",
+  "bytes": 70938,
+  "url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_08091899_depuis-le-jour.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
   "path": "encyclicals/deus-caritas-est.html",
   "sha256": "0f21533523e1bcdb06482dd3290c470be3e83024de199fbc9ac2cc8de5cdc554",
   "bytes": 137836,
   "url": "http://www.vatican.va/holy_father/benedict_xvi/encyclicals/documents/hf_ben-xvi_enc_20051225_deus-caritas-est_en.html",
   "acquired": "unknown-before-2026-09-29",
   "hashed_on": "2026-10-04",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/dilectissima-nobis.html",
+  "sha256": "5a5d110c1ddd8beab87db262c82e70431d8790367d2f08d39192347cc84409ab",
+  "bytes": 49141,
+  "url": "https://www.vatican.va/content/pius-xi/en/encyclicals/documents/hf_p-xi_enc_03061933_dilectissima-nobis.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
   "role": "adapter-input"
  },
  {
@@ -4183,6 +4839,16 @@
   "url": "https://www.papalencyclicals.net/pius07/p7diusat.htm",
   "acquired": "unknown-before-2026-09-29",
   "hashed_on": "2026-10-04",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/diuturni-temporis.html",
+  "sha256": "067968431cb7bd8c1f598365f1204d7a8197887c383a1f09aea1298d827413ff",
+  "bytes": 31888,
+  "url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_05091898_diuturni-temporis.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
   "role": "adapter-input"
  },
  {
@@ -4250,12 +4916,32 @@
  },
  {
   "collection": "encyclicals",
+  "path": "encyclicals/doctor-mellifluus.html",
+  "sha256": "cd341758647a3019f3db910b7d4774ba8c6058478c70848dac79dfa77079bff4",
+  "bytes": 73078,
+  "url": "https://www.vatican.va/content/pius-xii/en/encyclicals/documents/hf_p-xii_enc_24051953_doctor-mellifluus.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
   "path": "encyclicals/dominum-et-vivificantem.html",
   "sha256": "686b56e57a5296847669aa7d51531255aa39ef9e5e8ec89cc5fee2d3a7cda026",
   "bytes": 277151,
   "url": "https://www.vatican.va/content/john-paul-ii/en/encyclicals/documents/hf_jp-ii_enc_18051986_dominum-et-vivificantem.html",
   "acquired": "unknown-before-2026-09-29",
   "hashed_on": "2026-10-04",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/dum-multa.html",
+  "sha256": "698ef7d483ba63452c1f5c4164c8fb9c709db84e34d359d1bb43806d84df4b05",
+  "bytes": 29404,
+  "url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_24121902_dum-multa.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
   "role": "adapter-input"
  },
  {
@@ -4280,6 +4966,16 @@
  },
  {
   "collection": "encyclicals",
+  "path": "encyclicals/ecclesiae-fastos.html",
+  "sha256": "062e7bf049e8cc367efc617e0338bf2a58c08fb62fc6251e64fa0464661d1cb6",
+  "bytes": 73023,
+  "url": "https://www.vatican.va/content/pius-xii/en/encyclicals/documents/hf_p-xii_enc_05061954_ecclesiae-fastos.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
   "path": "encyclicals/ecclesiam-suam.html",
   "sha256": "2549b0e551883dd181274c37637f30f2c3507c503324482b14b1e7d67aad4da9",
   "bytes": 198450,
@@ -4288,6 +4984,16 @@
   "hashed_on": "2026-10-04",
   "role": "vendored-unregistered",
   "note": "on disk, not read by the collection's adapter"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/editae-saepe.html",
+  "sha256": "4f261af66d5ea79669adb8066d475b0cb5d7c6116487210133ef6705d39035c8",
+  "bytes": 85787,
+  "url": "https://www.vatican.va/content/pius-x/en/encyclicals/documents/hf_p-x_enc_26051910_editae-saepe.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
  },
  {
   "collection": "encyclicals",
@@ -4313,12 +5019,32 @@
  },
  {
   "collection": "encyclicals",
+  "path": "encyclicals/etsi-cunctas.html",
+  "sha256": "214679d6ac689f6526891f152c1943e6ee0c1b9f3fbc14021b6918460648d956",
+  "bytes": 27216,
+  "url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_21121888_etsi-cunctas.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
   "path": "encyclicals/etsi-multa.html",
   "sha256": "5a51a3f2133274ce7c3c0266f9ea9234a24acbf0e1a7a4ff5cca63f0206fd6ae",
   "bytes": 123322,
   "url": "https://www.papalencyclicals.net/pius09/p9etsimu.htm",
   "acquired": "unknown-before-2026-09-29",
   "hashed_on": "2026-10-04",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/etsi-nos.html",
+  "sha256": "352514556bf0858f9fc20ed90ca387c4ee7ee361a26866a4a98067625935367a",
+  "bytes": 51124,
+  "url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_15021882_etsi-nos.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
   "role": "adapter-input"
  },
  {
@@ -4383,12 +5109,32 @@
  },
  {
   "collection": "encyclicals",
+  "path": "encyclicals/exeunte-iam-anno.html",
+  "sha256": "84bfd26655aa0e490633b4cfcf0b0d3ae40db36433d642f6ba3c43e522f9d8ed",
+  "bytes": 55635,
+  "url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_25121888_exeunte-iam-anno.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
   "path": "encyclicals/exultavit-cor-nostrum.html",
   "sha256": "2eb673f21f315b5080ae7adfe83a8455bd83d2119ae0049b977feadfc50f11a6",
   "bytes": 99701,
   "url": "https://www.papalencyclicals.net/pius09/p9exulta.htm",
   "acquired": "unknown-before-2026-09-29",
   "hashed_on": "2026-10-04",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/fausto-appetente-die.html",
+  "sha256": "cedb7b95dca76711f86ad1b61c1afff5aecef19e30f1d2d5848a144c56106f45",
+  "bytes": 45646,
+  "url": "https://www.vatican.va/content/benedict-xv/en/encyclicals/documents/hf_ben-xv_enc_29061921_fausto-appetente-die.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
   "role": "adapter-input"
  },
  {
@@ -4403,12 +5149,32 @@
  },
  {
   "collection": "encyclicals",
+  "path": "encyclicals/fidentem-piumque-animum.html",
+  "sha256": "562b514e6c14afdc2f875c6cee44038d9e588d522f3fce8b5519ccc6aad56cc1",
+  "bytes": 41104,
+  "url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_20091896_fidentem-piumque-animum.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
   "path": "encyclicals/fides-et-ratio.html",
   "sha256": "5f36fcbb7826c939a959bcec24d8ee1ce23679d17c22fb78c8fc805f4ddeb6ab",
   "bytes": 276782,
   "url": "https://www.vatican.va/content/john-paul-ii/en/encyclicals/documents/hf_jp-ii_enc_14091998_fides-et-ratio.html",
   "acquired": "unknown-before-2026-09-29",
   "hashed_on": "2026-10-04",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/fin-dal-principio.html",
+  "sha256": "19059c13ff2c7492bf49067f7c841060ae4eab37a2091d25f5fede227385d898",
+  "bytes": 46642,
+  "url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_08121902_fin-dal-principio.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
   "role": "adapter-input"
  },
  {
@@ -4443,6 +5209,36 @@
  },
  {
   "collection": "encyclicals",
+  "path": "encyclicals/fulgens-radiatur.html",
+  "sha256": "b3cb46fff846d0963a0065f2224fdbe8ad00d6a9ebb18ff4b2e380e04d852b15",
+  "bytes": 70350,
+  "url": "https://www.vatican.va/content/pius-xii/en/encyclicals/documents/hf_p-xii_enc_21031947_fulgens-radiatur.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/grande-munus.html",
+  "sha256": "0008941e3000e1e5bd0d70c9fdaea83cc66bb26afe7f1695074e6571b260f377",
+  "bytes": 44810,
+  "url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_30091880_grande-munus.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/grata-recordatio.html",
+  "sha256": "fc6e909b2931de89c60ed9c302412604b741f308090d58d3c18cdc53a64d7459",
+  "bytes": 45773,
+  "url": "https://www.vatican.va/content/john-xxiii/en/encyclicals/documents/hf_j-xxiii_enc_26091959_grata-recordatio.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
   "path": "encyclicals/graves-ac-diuturnae.html",
   "sha256": "7e84804050134324d1d5fc897e63fda3f034e6a980640ab4b669703ccd953cc1",
   "bytes": 99836,
@@ -4469,6 +5265,26 @@
   "url": "https://www.papalencyclicals.net/pius09/p9gravib.htm",
   "acquired": "unknown-before-2026-09-29",
   "hashed_on": "2026-10-04",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/gravissimas.html",
+  "sha256": "9e0f782ffe9b301336579d013b30af0122347bb2b3afd4ce177f5fcda127926b",
+  "bytes": 28043,
+  "url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_16051901_gravissimas.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/gravissimo-officii-munere.html",
+  "sha256": "1df9dd951bacfadbbd9cebbfc2dca550902061512a7b12adda8f0bb69ac042b3",
+  "bytes": 42499,
+  "url": "https://www.vatican.va/content/pius-x/en/encyclicals/documents/hf_p-x_enc_10081906_gravissimo-officii-munere.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
   "role": "adapter-input"
  },
  {
@@ -4724,6 +5540,16 @@
  },
  {
   "collection": "encyclicals",
+  "path": "encyclicals/humani-generis-redemptionem.html",
+  "sha256": "35ae3373117746f4d8f159b626fa395d49a146d40557436f4bd9f161573f61d1",
+  "bytes": 61292,
+  "url": "https://www.vatican.va/content/benedict-xv/en/encyclicals/documents/hf_ben-xv_enc_15061917_humani-generis-redemptionem.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
   "path": "encyclicals/humani-generis.html",
   "sha256": "d84b99d6e7c78cd1741d282e983706f3616b0210b653605a637c2aeb82022438",
   "bytes": 130151,
@@ -4745,6 +5571,36 @@
  },
  {
   "collection": "encyclicals",
+  "path": "encyclicals/iamdudum.html",
+  "sha256": "7d40f490faa953df4007e95018aa885715966f2b26fc705d5599447e64d553a7",
+  "bytes": 48576,
+  "url": "https://www.vatican.va/content/pius-x/en/encyclicals/documents/hf_p-x_enc_24051911_iamdudum.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/iampridem-january-6-1886.html",
+  "sha256": "26439c22d848d53cd7bfce1d51a98cbb60e275ffb3e217d9be483f6d5aabebad",
+  "bytes": 42331,
+  "url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_06011886_iampridem.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/il-fermo-proposito.html",
+  "sha256": "c4eaa5177f456592ab8de57d843dc23cd3d14024be50c3dcd616a15daaf3113c",
+  "bytes": 66073,
+  "url": "https://www.vatican.va/content/pius-x/en/encyclicals/documents/hf_p-x_enc_11061905_il-fermo-proposito.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
   "path": "encyclicals/immortale-dei.html",
   "sha256": "667dad808d0e685e055625005ad386cd344a466c1f1378b2193c5ff371655bfc",
   "bytes": 149092,
@@ -4753,6 +5609,16 @@
   "hashed_on": "2026-10-04",
   "role": "vendored-unregistered",
   "note": "on disk, not read by the collection's adapter"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/in-amplissimo.html",
+  "sha256": "0b9bf629cac45d764ded62d0aaf04407643da8868c58776b552703976628a13e",
+  "bytes": 30440,
+  "url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_15041902_in-amplissimo.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
  },
  {
   "collection": "encyclicals",
@@ -4766,12 +5632,52 @@
  },
  {
   "collection": "encyclicals",
+  "path": "encyclicals/in-hac-tanta.html",
+  "sha256": "302daeabf9be44ffe643c6e3d3952f8b1a08591b4e70a13f4a8feddbc86872ea",
+  "bytes": 54386,
+  "url": "https://www.vatican.va/content/benedict-xv/en/encyclicals/documents/hf_ben-xv_enc_14051919_in-hac-tanta.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/in-ipso.html",
+  "sha256": "43d95c78281e59c54585bd0fd57a7c4d431bb30948ee9376b4132c68c90f481f",
+  "bytes": 34955,
+  "url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_03031891_in-ipso.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/in-multiplicibus-curis.html",
+  "sha256": "a340b0037ffb1c9f197191f7861fedc4299a9e403f260e84fad091447ebac34b",
+  "bytes": 39955,
+  "url": "https://www.vatican.va/content/pius-xii/en/encyclicals/documents/hf_p-xii_enc_24101948_in-multiplicibus-curis.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
   "path": "encyclicals/in-plurimis.html",
   "sha256": "008826577bc4eff15ba283b643471e145ed8643a1b696ff9e2b6ac51ed6762d5",
   "bytes": 66246,
   "url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_05051888_in-plurimis.html",
   "acquired": "2026-12-03",
   "hashed_on": "2026-12-03",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/in-praeclara-summorum.html",
+  "sha256": "1dc3e86c40e9a52161949d9b54a3f300e867a64481cb639725291484742275aa",
+  "bytes": 49153,
+  "url": "https://www.vatican.va/content/benedict-xv/en/encyclicals/documents/hf_ben-xv_enc_30041921_in-praeclara-summorum.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
   "role": "adapter-input"
  },
  {
@@ -4806,6 +5712,36 @@
  },
  {
   "collection": "encyclicals",
+  "path": "encyclicals/ingravescentibus-malis.html",
+  "sha256": "bcd2c4884c2fc50a661d3cdf34c3df81a642e34b89a2550adc525aa87be82a58",
+  "bytes": 40708,
+  "url": "https://www.vatican.va/content/pius-xi/en/encyclicals/documents/hf_p-xi_enc_29091937_ingravescentibus-malis.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/ingruentium-malorum.html",
+  "sha256": "328448cfdaea8080ad1fe15636ea5e0217a5c30851d7217c387dea326cbc91a1",
+  "bytes": 45077,
+  "url": "https://www.vatican.va/content/pius-xii/en/encyclicals/documents/hf_p-xii_enc_15091951_ingruentium-malorum.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/iniquis-afflictisque.html",
+  "sha256": "333eec28e1c971e6a47292cfcb05fc7bce5c8d4866633af4589d7c36c3527639",
+  "bytes": 60217,
+  "url": "https://www.vatican.va/content/pius-xi/en/encyclicals/documents/hf_p-xi_enc_18111926_iniquis-afflictisque.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
   "path": "encyclicals/inscrutabile.html",
   "sha256": "9b625c2ea2176b400b4a476ab666bc2bf90195dfda1990b3c57a09673de57f49",
   "bytes": 109921,
@@ -4832,6 +5768,26 @@
   "url": "https://www.papalencyclicals.net/clem14/c14inscr.htm",
   "acquired": "unknown-before-2026-09-29",
   "hashed_on": "2026-10-04",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/insignes.html",
+  "sha256": "8d7c138dfc3c83f4c9152352513b6700995d510d8afd4ddfa8334ea18d51cc04",
+  "bytes": 44478,
+  "url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_01051896_insignes.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/inter-graves.html",
+  "sha256": "96e524b66e581f637722cd923fc7405b430fa5a313d11c81a13e578d866e1009",
+  "bytes": 37044,
+  "url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_01051894_inter-graves.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
   "role": "adapter-input"
  },
  {
@@ -4867,6 +5823,36 @@
  },
  {
   "collection": "encyclicals",
+  "path": "encyclicals/invicti-athletae.html",
+  "sha256": "372d7cf37d52b3f80b8a29b68a9b533d217b9714aa7874a59ba43528ee9ebd3a",
+  "bytes": 53587,
+  "url": "https://www.vatican.va/content/pius-xii/en/encyclicals/documents/hf_p-xii_enc_16051957_invicti-athletae.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/iucunda-sane.html",
+  "sha256": "58745b6da1f8d8e47bcf366bea30a18129567dc7ec569c994a3c22849254c34f",
+  "bytes": 76899,
+  "url": "https://www.vatican.va/content/pius-x/en/encyclicals/documents/hf_p-x_enc_12031904_iucunda-sane.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/iucunda-semper-expectatione.html",
+  "sha256": "0099bc5a99f709a7ae617b5fdc7c43fd290143df34a73cef09ea37944f62084d",
+  "bytes": 44578,
+  "url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_08091894_iucunda-semper-expectatione.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
   "path": "encyclicals/laborem-exercens.html",
   "sha256": "3aab4a5e234ae9306e60dd7a281d2d0d5183048058485650ff91c223dcb62ac8",
   "bytes": 186616,
@@ -4877,12 +5863,52 @@
  },
  {
   "collection": "encyclicals",
+  "path": "encyclicals/lacrimabili-statu.html",
+  "sha256": "9c23050ded8d694cb2748bed786c99ed40be27c5019d1bbb6a9ed5bcb3c98c78",
+  "bytes": 42835,
+  "url": "https://www.vatican.va/content/pius-x/en/encyclicals/documents/hf_p-x_enc_07061912_lacrimabili-statu.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/laetamur-admodum.html",
+  "sha256": "262f9e22530a4d3d065ac77df931ac1fafd548ea55068ff992eecbda13f5a35d",
+  "bytes": 38616,
+  "url": "https://www.vatican.va/content/pius-xii/en/encyclicals/documents/hf_p-xii_enc_01111956_laetamur-admodum.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/laetitiae-sanctae.html",
+  "sha256": "a5653f8fb1ad4b55113694f4b13453c6da2847d321f404e3498f04a1e607d3f6",
+  "bytes": 46346,
+  "url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_08091893_laetitiae-sanctae.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
   "path": "encyclicals/laudato-si.html",
   "sha256": "5825a03e9be28bdff953818f31d8ddc52c1274e77f839adfb9b31be5c1f7c4c7",
   "bytes": 325136,
   "url": "https://www.vatican.va/content/francesco/en/encyclicals/documents/papa-francesco_20150524_enciclica-laudato-si.html",
   "acquired": "unknown-before-2026-09-29",
   "hashed_on": "2026-10-04",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/le-pelerinage-de-lourdes.html",
+  "sha256": "35be4a674e79969a08d98590f1ce5cacc71ca7061755a1a8ef129e51cfef76fb",
+  "bytes": 65853,
+  "url": "https://www.vatican.va/content/pius-xii/en/encyclicals/documents/hf_p-xii_enc_02071957_le-pelerinage-de-lourdes.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
   "role": "adapter-input"
  },
  {
@@ -4930,6 +5956,46 @@
  },
  {
   "collection": "encyclicals",
+  "path": "encyclicals/licet-multa.html",
+  "sha256": "95b31ea9877b39e4e4f3ee1e3b7f77360dbe27911fa8b03bd49dcf42c6b78a1d",
+  "bytes": 32463,
+  "url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_03081881_licet-multa.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/litteras-a-vobis.html",
+  "sha256": "a1ce327532c3c000907d94290281dcbbb71a6e0b2b25125ed6c81c5df415070e",
+  "bytes": 35390,
+  "url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_02071894_litteras-a-vobis.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/longinqua.html",
+  "sha256": "87dd6cfae966602beee073e56c56b840f3e51bca7d116c8e18d54fa2b6d637f3",
+  "bytes": 57993,
+  "url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_06011895_longinqua.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/luctuosissimi-eventus.html",
+  "sha256": "982678cc655f22b8e9d285f0c622416cd5f42f0ab62db9a6f09292b929deac17",
+  "bytes": 38770,
+  "url": "https://www.vatican.va/content/pius-xii/en/encyclicals/documents/hf_p-xii_enc_28101956_luctuosissimi-eventus.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
   "path": "encyclicals/lumen-fidei.html",
   "sha256": "c77ba63478be992aa63fb7286e3ec2edd8b71b20cfaa8a25f239cb96efd74edf",
   "bytes": 168787,
@@ -4940,12 +6006,32 @@
  },
  {
   "collection": "encyclicals",
+  "path": "encyclicals/magnae-dei-matris.html",
+  "sha256": "d5b52a6a72b38ddd237038045f99ae781a6dec56279619221429daee0b688c66",
+  "bytes": 52703,
+  "url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_08091892_magnae-dei-matris.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
   "path": "encyclicals/magnae-nobis.html",
   "sha256": "0a1969e12123b4a33140b6fb731672d667ae90c1db0dc5a24f3050178f263738",
   "bytes": 105238,
   "url": "https://www.papalencyclicals.net/ben14/b14magna.htm",
   "acquired": "unknown-before-2026-09-29",
   "hashed_on": "2026-10-04",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/magni-nobis.html",
+  "sha256": "3e2583eb2db1dd86c479cdb3a9f861e9769849d939a16a06965d54a7fa385c37",
+  "bytes": 29785,
+  "url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_07031889_magni-nobis.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
   "role": "adapter-input"
  },
  {
@@ -4961,11 +6047,11 @@
  {
   "collection": "encyclicals",
   "path": "encyclicals/manifest.json",
-  "sha256": "5eeca002fdd223102f4ceba6b2322c7a479ca7241bb2009b78bd13f6b73bd206",
-  "bytes": 66517,
+  "sha256": "a0b1f894d35c8ad12b12e6f6b9f087369f0687f24eedc0963d4eed4cc434e1a0",
+  "bytes": 120360,
   "url": null,
   "acquired": "2026-12-03",
-  "hashed_on": "2026-12-03",
+  "hashed_on": "2026-12-05",
   "role": "adapter-auxiliary"
  },
  {
@@ -4991,6 +6077,16 @@
  },
  {
   "collection": "encyclicals",
+  "path": "encyclicals/maximam-gravissimamque.html",
+  "sha256": "3553210921271e3396a266b3ef4c682ddcb4b20ccdcc060ef06660de964158a7",
+  "bytes": 44385,
+  "url": "https://www.vatican.va/content/pius-xi/en/encyclicals/documents/hf_p-xi_enc_18011924_maximam-gravissimamque.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
   "path": "encyclicals/mediator-dei.html",
   "sha256": "db74c9401f80ee6eb842ac331d2e5caa263f77e34bf581a49061f1854a5c05e9",
   "bytes": 251583,
@@ -4999,6 +6095,36 @@
   "hashed_on": "2026-10-04",
   "role": "vendored-unregistered",
   "note": "on disk, not read by the collection's adapter"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/meminisse-iuvat.html",
+  "sha256": "7b865799969854d3ee786c0be4a064dd75364aecc0f4a2052ad94c6c43f27177",
+  "bytes": 55217,
+  "url": "https://www.vatican.va/content/pius-xii/en/encyclicals/documents/hf_p-xii_enc_14071958_meminisse-iuvat.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/mens-nostra.html",
+  "sha256": "c54309352d094449e6a9f394ff1e3bcb878be5fe6b02008026be6b879d476b6f",
+  "bytes": 63440,
+  "url": "https://www.vatican.va/content/pius-xi/en/encyclicals/documents/hf_p-xi_enc_19291220_mens-nostra.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/mense-maio.html",
+  "sha256": "5e3f0d09e901d1381486c75227b8918a49dd58ece91eae0b773964fbe5a8e184",
+  "bytes": 44628,
+  "url": "https://www.vatican.va/content/paul-vi/en/encyclicals/documents/hf_p-vi_enc_29041965_mense-maio.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
  },
  {
   "collection": "encyclicals",
@@ -5031,6 +6157,26 @@
   "hashed_on": "2026-11-12",
   "role": "vendored-unregistered",
   "note": "on disk, not read by the collection's adapter"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/militantis-ecclesiae.html",
+  "sha256": "a74a3acf61dffd50aec57923be6cbf27f2fe7511b05ad8addab14f3aeb0c22e0",
+  "bytes": 42846,
+  "url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_01081897_militantis-ecclesiae.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/mirabile-illud.html",
+  "sha256": "61ab644a8ae2f8a6d42427b0d88b5297de263460afc7cda355948c39bab4ac09",
+  "bytes": 40383,
+  "url": "https://www.vatican.va/content/pius-xii/en/encyclicals/documents/hf_p-xii_enc_06121950_mirabile-illud.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
  },
  {
   "collection": "encyclicals",
@@ -5107,6 +6253,16 @@
  },
  {
   "collection": "encyclicals",
+  "path": "encyclicals/musicae-sacrae.html",
+  "sha256": "839dba5ecd9c295f0bac739b557b308a0aaed9b8b6e723e2450ba66231a3a57e",
+  "bytes": 79023,
+  "url": "https://www.vatican.va/content/pius-xii/en/encyclicals/documents/hf_p-xii_enc_25121955_musicae-sacrae.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
   "path": "encyclicals/mysterium-fidei.html",
   "sha256": "aa74e487ff6de3bf08cd0abf7b668cf37f9af7197d36426d71c46544ccb42f09",
   "bytes": 145257,
@@ -5159,6 +6315,16 @@
  },
  {
   "collection": "encyclicals",
+  "path": "encyclicals/nobilissima-gallorum-gens.html",
+  "sha256": "a196b9f4c6fbf70412e720619429859ba4b8d5cc77adcb016f556a9c15fae008",
+  "bytes": 44804,
+  "url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_08021884_nobilissima-gallorum-gens.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
   "path": "encyclicals/non-abbiamo-bisogno.html",
   "sha256": "af444e6c93afd5dab2af92bb295dc29ac718cd0266d9c1ffb48cc984d5bf2302",
   "bytes": 88481,
@@ -5169,12 +6335,32 @@
  },
  {
   "collection": "encyclicals",
+  "path": "encyclicals/non-mediocri.html",
+  "sha256": "09ac0556f19a9173a8754038c36863687b95eb127d464b78fdec3dc11f6b7e18",
+  "bytes": 34117,
+  "url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_25101893_non-mediocri.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
   "path": "encyclicals/nostis-et-nobiscum.html",
   "sha256": "7e3b13f76c1422bfdc02d01cf1709d1d7c0d39cc43809fe08fbf141b2088fd98",
   "bytes": 128407,
   "url": "https://www.papalencyclicals.net/pius09/p9nostis.htm",
   "acquired": "unknown-before-2026-09-29",
   "hashed_on": "2026-10-04",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/nova-impendet.html",
+  "sha256": "73ddc748cb1b0132b447709f9b999c6dce66cef0338088ff6ba02725dfe4d076",
+  "bytes": 32554,
+  "url": "https://www.vatican.va/content/pius-xi/en/encyclicals/documents/hf_p-xi_enc_02101931_nova-impendet.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
   "role": "adapter-input"
  },
  {
@@ -5210,12 +6396,42 @@
  },
  {
   "collection": "encyclicals",
+  "path": "encyclicals/officio-sanctissimo.html",
+  "sha256": "e78c62ffb88f990fe437d8bde86e3920420e7fb67464ba499c982e5378aa1059",
+  "bytes": 65509,
+  "url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_22121887_officio-sanctissimo.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
   "path": "encyclicals/omnem-sollicitudinem.html",
   "sha256": "5e3d07589d6eddfd5b819dd105f650d3a8e2c85a4320e511a26d9702b446ce65",
   "bytes": 100225,
   "url": "https://www.papalencyclicals.net/pius09/p9omnems.htm",
   "acquired": "unknown-before-2026-09-29",
   "hashed_on": "2026-10-04",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/omnibus-compertum.html",
+  "sha256": "994401944f453d9d433744ccdee578f6e996e989a36bee4aec1ba0a361637584",
+  "bytes": 31239,
+  "url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_21071900_omnibus-compertum.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/optatissima-pax.html",
+  "sha256": "7a10ac6c9f75adaa30c225b9adc4d445f277c9602acd4dbdf8986efd9b12d698",
+  "bytes": 40183,
+  "url": "https://www.vatican.va/content/pius-xii/en/encyclicals/documents/hf_p-xii_enc_18121947_optatissima-pax.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
   "role": "adapter-input"
  },
  {
@@ -5236,6 +6452,26 @@
   "url": "https://www.papalencyclicals.net/pius09/p9optim1.htm",
   "acquired": "unknown-before-2026-09-29",
   "hashed_on": "2026-10-04",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/orientales-omnes-ecclesias.html",
+  "sha256": "860555db9af5f68ef1c0df5ee4d1135ceaf84a4f9d471a3b36e540e923beca66",
+  "bytes": 93969,
+  "url": "https://www.vatican.va/content/pius-xii/en/encyclicals/documents/hf_p-xii_enc_23121945_orientales-omnes-ecclesias.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/orientalis-ecclesiae.html",
+  "sha256": "3c74daee26d60ba7c4695b0ea609d81f522eb03875f6fd8a2ae1ccb6a711f701",
+  "bytes": 66160,
+  "url": "https://www.vatican.va/content/pius-xii/en/encyclicals/documents/hf_p-xii_enc_09041944_orientalis-ecclesiae.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
   "role": "adapter-input"
  },
  {
@@ -5261,6 +6497,16 @@
  },
  {
   "collection": "encyclicals",
+  "path": "encyclicals/paenitentiam-agere.html",
+  "sha256": "43fde62f482457ac25aa3896b73ed1febbc5327b2c02c617dd1a9f8ddaae9389",
+  "bytes": 58629,
+  "url": "https://www.vatican.va/content/john-xxiii/en/encyclicals/documents/hf_j-xxiii_enc_01071962_paenitentiam.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
   "path": "encyclicals/pascendi-dominici-gregis.html",
   "sha256": "104909696543dc58803b0c09a6dd920b3378ef63a3dfb8ffce4da37b7ac8608a",
   "bytes": 222878,
@@ -5282,12 +6528,82 @@
  },
  {
   "collection": "encyclicals",
+  "path": "encyclicals/pastoralis-vigilantiae.html",
+  "sha256": "cf632eef138bb07ef11c4570f4b002c6eb0360c634d450e9a85f9aee0a400364",
+  "bytes": 39625,
+  "url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_18910625_pastoralis.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/paterna-caritas.html",
+  "sha256": "60e0fabee450635017d3f428de77ac2c7312a38f04808f6cf9612c3586c8f5ea",
+  "bytes": 39137,
+  "url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_25071888_paterna-caritas.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/paternae.html",
+  "sha256": "8160b6b3a755449ca3e5dc18c2999d6ec19fda62132e1ae2bac8d7c1cc4ff9a6",
+  "bytes": 35470,
+  "url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_18091899_paternae.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/paterno-iam-diu.html",
+  "sha256": "a0457be459ca78532f230b6399ed05eab5ef308c2669496b27b449beefdd58c2",
+  "bytes": 38030,
+  "url": "https://www.vatican.va/content/benedict-xv/en/encyclicals/documents/hf_ben-xv_enc_24111919_paterno-iam-diu.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
   "path": "encyclicals/peregrinantes.html",
   "sha256": "23cb23500fd49d57b76f818d25faa6d243ebd7aa12675f37fba7d10b84c2f98c",
   "bytes": 106226,
   "url": "https://www.papalencyclicals.net/ben14/b14pereg.htm",
   "acquired": "unknown-before-2026-09-29",
   "hashed_on": "2026-10-04",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/pergrata.html",
+  "sha256": "bde804edcba74aa7ed5e4a0e578ae1c860f38659d23473ceb86596ffe8527e16",
+  "bytes": 41405,
+  "url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_14091886_pergrata.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/permoti-nos.html",
+  "sha256": "dfdcbac4c84d170ea49cdc12a8489e86ac76321ec31c24b0811664dd4f3bbc65",
+  "bytes": 34643,
+  "url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_10071895_permoti-nos.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/pieni-l-animo.html",
+  "sha256": "807ed52af3c7876ee55be9df43ab4fcd6b394fb23ba6c8944e9c02468e8f9829",
+  "bytes": 50721,
+  "url": "https://www.vatican.va/content/pius-x/en/encyclicals/documents/hf_p-x_enc_28071906_pieni-l-animo.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
   "role": "adapter-input"
  },
  {
@@ -5308,6 +6624,26 @@
   "url": "https://www.papalencyclicals.net/pius09/p9praede.htm",
   "acquired": "unknown-before-2026-09-29",
   "hashed_on": "2026-10-04",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/princeps-pastorum.html",
+  "sha256": "c9813a9fd11b2f2d532076cb51fb04dd32cab656e185e0ecfe6cea20b6ef8c37",
+  "bytes": 99178,
+  "url": "https://www.vatican.va/content/john-xxiii/en/encyclicals/documents/hf_j-xxiii_enc_28111959_princeps.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/principi-apostolorum-petro.html",
+  "sha256": "55516555e46b583d6e67badfb75e356cf81135c59ce3a2a8412f92b8879d5fc9",
+  "bytes": 62263,
+  "url": "https://www.vatican.va/content/benedict-xv/en/encyclicals/documents/hf_ben-xv_enc_05101920_principi-apostolorum-petro.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
   "role": "adapter-input"
  },
  {
@@ -5354,12 +6690,42 @@
  },
  {
   "collection": "encyclicals",
+  "path": "encyclicals/quae-ad-nos.html",
+  "sha256": "6c1446ae29f1c269a6a8b7deafe5514bc4836240d7c7cf596ae8af613cd98255",
+  "bytes": 26662,
+  "url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_22111902_quae-ad-nos.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
   "path": "encyclicals/quae-in-patriarchatu.html",
   "sha256": "5a8c3ccbed61cbde8de601dce83b7aa4986f5606020e60775fc1a9005c4e86a6",
   "bytes": 106954,
   "url": "https://www.papalencyclicals.net/pius09/p9quaein.htm",
   "acquired": "unknown-before-2026-09-29",
   "hashed_on": "2026-10-04",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/quam-aerumnosa.html",
+  "sha256": "8a2e543b532ec5ed579236e6bcb2cf977153fae3bda569a7fbc32d61de4351dd",
+  "bytes": 32699,
+  "url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_10121888_quam-aerumnosa.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/quam-religiosa.html",
+  "sha256": "ca0084014a34e7f966f8bdec1dc95051f2cd9ee9715cab5729338594d3047412",
+  "bytes": 31361,
+  "url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_16081898_quam-religiosa.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
   "role": "adapter-input"
  },
  {
@@ -5404,6 +6770,16 @@
  },
  {
   "collection": "encyclicals",
+  "path": "encyclicals/quarto-abeunte-saeculo.html",
+  "sha256": "e02dcfa8e7cbf8ee92b8fa03170c6859053dca53092b19f78131a1f8eee92c7e",
+  "bytes": 37767,
+  "url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_16071892_quarto-abeunte-saeculo.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
   "path": "encyclicals/quartus-supra.html",
   "sha256": "e2129dfe4635caa1508768ecb5e4cfcd203f338ad3c606ef8312d89b1e11d92c",
   "bytes": 149962,
@@ -5431,6 +6807,16 @@
   "url": "https://www.papalencyclicals.net/greg16/g16quasv.htm",
   "acquired": "unknown-before-2026-09-29",
   "hashed_on": "2026-10-04",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/quemadmodum.html",
+  "sha256": "5f2c60f8cae197b249ece1cc4b7107f64d78a121b01e294f49fb592d7525fab4",
+  "bytes": 43863,
+  "url": "https://www.vatican.va/content/pius-xii/en/encyclicals/documents/hf_p-xii_enc_06011946_quemadmodum.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
   "role": "adapter-input"
  },
  {
@@ -5475,6 +6861,16 @@
  },
  {
   "collection": "encyclicals",
+  "path": "encyclicals/quod-anniversarius.html",
+  "sha256": "1410fb3f75482cb814898e2221b0f0170615ae46a80225223d201ffc484a22c5",
+  "bytes": 30086,
+  "url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_01041888_quod-anniversarius.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
   "path": "encyclicals/quod-apostolici-muneris.html",
   "sha256": "0bd9a0ffc0906f4454f1f5f39f3b8cd07fabe89f1a937182afdf760c9f469abe",
   "bytes": 48443,
@@ -5485,12 +6881,42 @@
  },
  {
   "collection": "encyclicals",
+  "path": "encyclicals/quod-auctoritate.html",
+  "sha256": "fa7fa1759ab303e6dfb1c166dbf611d1f3aabe26365ce6fa0385d31c1f862108",
+  "bytes": 39944,
+  "url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_22121885_quod-auctoritate.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
   "path": "encyclicals/quod-hoc-ineunte.html",
   "sha256": "37523682b1ebcf357c277e8e79290621ab6a7447cb3c1445f33412daa79b22b9",
   "bytes": 105045,
   "url": "https://www.papalencyclicals.net/leo12/l12quodh.htm",
   "acquired": "unknown-before-2026-09-29",
   "hashed_on": "2026-10-04",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/quod-iam-diu.html",
+  "sha256": "da42c02fca5c3b3fac2d51573b5aae27b4178573b387369ee751132b882ed764",
+  "bytes": 36169,
+  "url": "https://www.vatican.va/content/benedict-xv/en/encyclicals/documents/hf_ben-xv_enc_01121918_quod-iam-diu.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/quod-multum.html",
+  "sha256": "f56d94dfefd8c7b983d367910964ae89e75d79a1d972b9d41d53aacb7b86a8ec",
+  "bytes": 48036,
+  "url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_22081886_quod-multum.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
   "role": "adapter-input"
  },
  {
@@ -5511,6 +6937,26 @@
   "url": "https://www.papalencyclicals.net/ben14/b14quod.htm",
   "acquired": "unknown-before-2026-09-29",
   "hashed_on": "2026-10-04",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/quod-votis.html",
+  "sha256": "c0f05dda5a948b68082de2e54e06556fabc95b198f8583861838b9bebd0a56bb",
+  "bytes": 26480,
+  "url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_30041902_quod-votis.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/quum-diuturnum.html",
+  "sha256": "119bc6dfd678b7bb32523af541ee52238fc85d87e35313d3d609e2ca9e073879",
+  "bytes": 27654,
+  "url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_25121898_quum-diuturnum.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
   "role": "adapter-input"
  },
  {
@@ -5545,6 +6991,26 @@
  },
  {
   "collection": "encyclicals",
+  "path": "encyclicals/redemptoris-nostri-cruciatus.html",
+  "sha256": "4a54980f4e042242870f486a3b9e1a6053d15957fa11c3ba4f6bfc37e08d64d1",
+  "bytes": 40404,
+  "url": "https://www.vatican.va/content/pius-xii/en/encyclicals/documents/hf_p-xii_enc_15041949_redemptoris-nostri-cruciatus.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/reputantibus.html",
+  "sha256": "74c5b3947db0068ae80ccc41801e29b48e78216063f29d61ac88e6bb0720eb3a",
+  "bytes": 31831,
+  "url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_20081901_reputantibus.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
   "path": "encyclicals/rerum-ecclesiae.html",
   "sha256": "77ac7f9b74ffe45c7e7270277582dac75f4874db55cef924dc1d26cf4272fef7",
   "bytes": 72571,
@@ -5566,6 +7032,16 @@
  },
  {
   "collection": "encyclicals",
+  "path": "encyclicals/rerum-omnium-perturbationem.html",
+  "sha256": "c04446141e6a60efb8d0c8adbc215094959e16c4ae8184b06243f297ed747cb8",
+  "bytes": 60793,
+  "url": "https://www.vatican.va/content/pius-xi/en/encyclicals/documents/hf_p-xi_enc_26011923_rerum-omnium-perturbationem.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
   "path": "encyclicals/respicientes.html",
   "sha256": "653ff32e70dbb609c2aae8a883e8c8f4a1bee75083e969a4dd56b3c1c0618081",
   "bytes": 110426,
@@ -5576,12 +7052,72 @@
  },
  {
   "collection": "encyclicals",
+  "path": "encyclicals/rite-expiatis.html",
+  "sha256": "df4eb947f727566e1a97f8f4df4fd135ef945e72812a3c172c21775823c72883",
+  "bytes": 80882,
+  "url": "https://www.vatican.va/content/pius-xi/en/encyclicals/documents/hf_p-xi_enc_30041926_rite-expiatis.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/sacerdotalis-caelibatus.html",
+  "sha256": "df9cdf8ff6def059e359f12c5c9a232f174b5a60b30a7b667e9dfdd28e59f674",
+  "bytes": 120969,
+  "url": "https://www.vatican.va/content/paul-vi/en/encyclicals/documents/hf_p-vi_enc_24061967_sacerdotalis.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/sacerdotii-nostri-primordia.html",
+  "sha256": "4c8e734a0f7ffbce97673c83077f3127cd564ac4e89b21c35b18eac4740f13ed",
+  "bytes": 112337,
+  "url": "https://www.vatican.va/content/john-xxiii/en/encyclicals/documents/hf_j-xxiii_enc_19590801_sacerdotii.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/sacra-propediem.html",
+  "sha256": "23726b6777ad1fb8557adf91977305a16ac95c0cf3a6bb7464b97da74efcd34c",
+  "bytes": 51580,
+  "url": "https://www.vatican.va/content/benedict-xv/en/encyclicals/documents/hf_ben-xv_enc_06011921_sacra-propediem.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
   "path": "encyclicals/sacra-virginitas.html",
   "sha256": "ad57fbf8a56fef7b6b40c54ad40a8c508b3663ffff87cf06a329d84033686b67",
   "bytes": 102323,
   "url": "https://www.vatican.va/content/pius-xii/en/encyclicals/documents/hf_p-xii_enc_25031954_sacra-virginitas.html",
   "acquired": "2026-12-03",
   "hashed_on": "2026-12-03",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/saeculo-exeunte-octavo.html",
+  "sha256": "d760da03526cd93799c237c6f0452257d401f4981d70e96c84a3dcd0364c7fdb",
+  "bytes": 58856,
+  "url": "https://www.vatican.va/content/pius-xii/en/encyclicals/documents/hf_p-xii_enc_13061940_saeculo-exeunte-octavo.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/saepe-nos.html",
+  "sha256": "b5a47c2bdef6f081e6f663a4860a974f13253f13da0fa63dde83de87ac75e909",
+  "bytes": 32974,
+  "url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_24061888_saepe-nos.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
   "role": "adapter-input"
  },
  {
@@ -5606,6 +7142,16 @@
  },
  {
   "collection": "encyclicals",
+  "path": "encyclicals/sancta-dei-civitas.html",
+  "sha256": "fdc650f4543b26b4fb9b5fa5f23928b5e8cf693fd61b335c26e7972c86f00161",
+  "bytes": 42190,
+  "url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_03121880_sancta-dei-civitas.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
   "path": "encyclicals/sapientiae-christianae.html",
   "sha256": "2378677a96516fb26058e7cb64345a884e30effa1ada9b3b867c2ad4643c7dd8",
   "bytes": 86488,
@@ -5622,6 +7168,16 @@
   "url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_29061896_satis-cognitum.html",
   "acquired": "2026-12-03",
   "hashed_on": "2026-12-03",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/sempiternus-rex-christus.html",
+  "sha256": "95afc706ab161eecab870ce525e80946ba5bf39de3ec1f35e7d0b02a7cb93801",
+  "bytes": 75472,
+  "url": "https://www.vatican.va/content/pius-xii/en/encyclicals/documents/hf_p-xii_enc_08091951_sempiternus-rex-christus.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
   "role": "adapter-input"
  },
  {
@@ -5822,6 +7378,16 @@
  },
  {
   "collection": "encyclicals",
+  "path": "encyclicals/singulari-quadam.html",
+  "sha256": "dbbda191591cdf2bf0b86cd53cf597bcb43155c0f72f68dd63d6e6caf91f4ff5",
+  "bytes": 45791,
+  "url": "https://www.vatican.va/content/pius-x/en/encyclicals/documents/hf_p-x_enc_24091912_singulari-quadam.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
   "path": "encyclicals/singulari-quidem.html",
   "sha256": "dc547412b17e930e01d2423af73fe2701db6f2ac9a2387b9021f7b416e93d4d0",
   "bytes": 121701,
@@ -5862,6 +7428,26 @@
  },
  {
   "collection": "encyclicals",
+  "path": "encyclicals/spectata-fides.html",
+  "sha256": "5fac7126700b72d6716bf794be340ca4359dad7902d0bcb3739b6d1ce191636d",
+  "bytes": 30432,
+  "url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_27111885_spectata-fides.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/spesse-volte.html",
+  "sha256": "9a69e798664f5e0eb1917615730855f05451cff79348d1d78a5b29b4c9460af2",
+  "bytes": 46770,
+  "url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_05081898_spesse-volte.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
   "path": "encyclicals/spiritus-paraclitus.html",
   "sha256": "eecbdbe4f6b7a3b997ee97be033d35904302b5efb0f780dc16bd59435c7fb32e",
   "bytes": 174757,
@@ -5879,6 +7465,16 @@
   "url": "https://www.papalencyclicals.net/clem13/c13summa.htm",
   "acquired": "unknown-before-2026-09-29",
   "hashed_on": "2026-10-04",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/summi-maeroris.html",
+  "sha256": "65d983fee53e54035c5384257cd007568cd2d4f482fdb6a09c52241dacef6f9d",
+  "bytes": 40918,
+  "url": "https://www.vatican.va/content/pius-xii/en/encyclicals/documents/hf_p-xii_enc_19071950_summi-maeroris.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
   "role": "adapter-input"
  },
  {
@@ -5903,6 +7499,26 @@
  },
  {
   "collection": "encyclicals",
+  "path": "encyclicals/superiore-anno.html",
+  "sha256": "4e242616602dc783a5a68f5e3f91d1f6795bd35cab1217e177c07d0dd305daba",
+  "bytes": 32940,
+  "url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_30081884_superiore-anno.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/supremi-apostolatus-officio.html",
+  "sha256": "2565d4898412fc2086107734e43c8bf5fca09ff02454db97789f67ded7a16c0b",
+  "bytes": 39906,
+  "url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_01091883_supremi-apostolatus-officio.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
   "path": "encyclicals/syllabus-of-errors.html",
   "sha256": "73e64067eb330b1a5d395a4bbc5883be8abb0c421eb04e62cedab78c1617a698",
   "bytes": 119218,
@@ -5913,12 +7529,32 @@
  },
  {
   "collection": "encyclicals",
+  "path": "encyclicals/tametsi-futura-prospicientibus.html",
+  "sha256": "1ed9d1d07093091e7fb6c53dc1c881782b57603499293002ea0d872b8add4b47",
+  "bytes": 56492,
+  "url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_01111900_tametsi-futura-prospicientibus.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
   "path": "encyclicals/traditi-humilitati.html",
   "sha256": "8a78f53fa6167aac2f4654f67ae539779aedd636324046065e9f739c237b604f",
   "bytes": 104285,
   "url": "https://www.papalencyclicals.net/pius08/p8tradit.htm",
   "acquired": "unknown-before-2026-09-29",
   "hashed_on": "2026-10-04",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/tribus-circiter.html",
+  "sha256": "ab5aafd52cb7be8ba9175084c6aee1d55000a1eeeb2087e3bfd3d956d12ac1ed",
+  "bytes": 44296,
+  "url": "https://www.vatican.va/content/pius-x/en/encyclicals/documents/hf_p-x_enc_05041906_tribus-circiter.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
   "role": "adapter-input"
  },
  {
@@ -5993,6 +7629,26 @@
  },
  {
   "collection": "encyclicals",
+  "path": "encyclicals/une-fois-encore.html",
+  "sha256": "f980b07929b802c42a542aaa1f98d15d4ca1d3e20b576c8719ffcfd5d390998d",
+  "bytes": 49442,
+  "url": "https://www.vatican.va/content/pius-x/en/encyclicals/documents/hf_p-x_enc_06011907_une-fois-encore.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/urbanitatis-veteris.html",
+  "sha256": "607a2ccb5f6b45a3ba54f6100ddd672db716779659774b31cf2ac50494fafb59",
+  "bytes": 33530,
+  "url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_20111901_urbanitatis-veteris.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
   "path": "encyclicals/ut-unum-sint.html",
   "sha256": "e0518d27cc5d29c620f410cb02c7993e3ff64be86244df0d4d83e0e2dcec319d",
   "bytes": 231717,
@@ -6019,6 +7675,26 @@
   "url": "https://www.vatican.va/content/john-paul-ii/en/encyclicals/documents/hf_jp-ii_enc_06081993_veritatis-splendor.html",
   "acquired": "unknown-before-2026-09-29",
   "hashed_on": "2026-10-04",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/vi-e-ben-noto.html",
+  "sha256": "3141cfd8b5a6a335997279d23494059d36d2bcede8647a9e28ed31efe99a3745",
+  "bytes": 31505,
+  "url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_20091887_vi-e-ben-noto.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "encyclicals",
+  "path": "encyclicals/vigilanti-cura.html",
+  "sha256": "2c7eb0b40719eeb166565bc8fcf907646b50ff10aa2fe3823b41692a07f6e7a0",
+  "bytes": 54322,
+  "url": "https://www.vatican.va/content/pius-xi/en/encyclicals/documents/hf_p-xi_enc_29061936_vigilanti-cura.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
   "role": "adapter-input"
  },
  {
@@ -6114,12 +7790,162 @@
  },
  {
   "collection": "papal-documents",
+  "path": "papal-documents/a-concilio-constantinopolitano-i.html",
+  "sha256": "cd907b9cf2bc1819227f77be5197c241766207ecdc045d3a48fc90ebd8b187d4",
+  "bytes": 62215,
+  "url": "https://www.vatican.va/content/john-paul-ii/en/apost_letters/1981/documents/hf_jp-ii_apl_25031981_a-concilio-constantinopolitano-i.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-documents",
+  "path": "papal-documents/a-fidelity-that-generates-the-future.html",
+  "sha256": "c032e0b9cbc9446b2127b1eebb790258eaba86914d40a490c1d88c37154aba49",
+  "bytes": 79576,
+  "url": "https://www.vatican.va/content/leo-xiv/en/apost_letters/documents/20251208-una-fedelta.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-documents",
+  "path": "papal-documents/admirabile-signum.html",
+  "sha256": "9cbeb60466fe7eb5ec7685a6ad1fb8b80687e537d80d73e12ad37292a80e02af",
+  "bytes": 53231,
+  "url": "https://www.vatican.va/content/francesco/en/apost_letters/documents/papa-francesco-lettera-ap_20191201_admirabile-signum.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-documents",
+  "path": "papal-documents/amoris-officio.html",
+  "sha256": "9e555e18238456164e9380ddd97725756bf8eca41008cb77f7c67c185b195cf1",
+  "bytes": 42321,
+  "url": "https://www.vatican.va/content/paul-vi/en/apost_letters/documents/hf_p-vi_apl_19710715_amoris-officio.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-documents",
+  "path": "papal-documents/aperuit-illis.html",
+  "sha256": "b87fff5f188086159e94b849efb2bb660b4d6a7ea4bd6f91666aaed9e1e237b5",
+  "bytes": 64042,
+  "url": "https://www.vatican.va/content/francesco/en/motu_proprio/documents/papa-francesco-motu-proprio-20190930_aperuit-illis.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-documents",
+  "path": "papal-documents/apostolic-letter-for-the-1700th-anniversary-of-the-baptism-of-the-armenian-people.html",
+  "sha256": "15aa4c19b1f09cc49282bf9804309116eb87a6d676f68e9314a8d7de36397a66",
+  "bytes": 63359,
+  "url": "https://www.vatican.va/content/john-paul-ii/en/apost_letters/2001/documents/hf_jp-ii_apl_20010217_battesimo-armenia.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-documents",
+  "path": "papal-documents/apostolic-letter-for-the-350th-anniversary-of-the-union-of-uzhorod.html",
+  "sha256": "361f55305ec933ae0964d55006ecd00a52d106ee9c97d1c0912e9f459346163c",
+  "bytes": 50318,
+  "url": "https://www.vatican.va/content/john-paul-ii/en/apost_letters/1996/documents/hf_jp-ii_apl_19960418_union-uzhorod.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-documents",
+  "path": "papal-documents/apostolic-letter-for-the-fourth-centenary-of-the-union-of-brest.html",
+  "sha256": "d4705016dab14820ac2badf0f1f1c70aa731c90169cb35e928604c5360a4ca28",
+  "bytes": 60231,
+  "url": "https://www.vatican.va/content/john-paul-ii/en/apost_letters/1995/documents/hf_jp-ii_apl_19951112_iv-cent-union-brest.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-documents",
+  "path": "papal-documents/apostolic-letter-for-the-third-centenary-of-the-union-of-the-greek-catholic-church-of-romania.html",
+  "sha256": "6d35fac26c05d7141f341a43d0e5f5ae70f383c86999c96ad11d0d0a22813beb",
+  "bytes": 59894,
+  "url": "https://www.vatican.va/content/john-paul-ii/en/apost_letters/2000/documents/hf_jp-ii_apl_20000720_unione-romania-roma.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-documents",
+  "path": "papal-documents/apostolic-letter-on-the-importance-of-archaeology.html",
+  "sha256": "f0fcfe9567f947e078651bb71e0bf416c4a70b19626615c6c6bfc6524717c9b6",
+  "bytes": 61687,
+  "url": "https://www.vatican.va/content/leo-xiv/en/apost_letters/documents/20251211-nel-centenario-piac.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-documents",
+  "path": "papal-documents/apostolic-letter-on-the-seventh-centenary-of-the-death-of-blessed-john-duns-scotus.html",
+  "sha256": "49cf04a2b4a7af80638a4500cca86bdd83aaec47b4f6553e84f65f48532b7a16",
+  "bytes": 42840,
+  "url": "https://www.vatican.va/content/benedict-xvi/en/apost_letters/documents/hf_ben-xvi_apl_20081028_duns-scoto.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-documents",
+  "path": "papal-documents/apostolic-letter-proclaiming-saint-john-of-avila-a-doctor-of-the-church.html",
+  "sha256": "5ca3c8424dbb939b26f07edfe44ead080706711cbbbe818b7c28dbb557d31537",
+  "bytes": 59720,
+  "url": "https://www.vatican.va/content/benedict-xvi/en/apost_letters/documents/hf_ben-xvi_apl_20121007_giovanni-avila.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-documents",
+  "path": "papal-documents/apostolic-letter-to-all-consecrated-people-for-the-year-of-consecrated-life.html",
+  "sha256": "2d7fe649ea9a0c2ef82ecfe8d3160356a579492fa6bdecee11565af1ac483b43",
+  "bytes": 69922,
+  "url": "https://www.vatican.va/content/francesco/en/apost_letters/documents/papa-francesco_lettera-ap_20141121_lettera-consacrati.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-documents",
+  "path": "papal-documents/apostolic-letter-to-the-catholic-people-of-hungary-for-the-conclusion-of-the-hungarian-millennium.html",
+  "sha256": "780931f44d98981db4b0c9c01775e74360dbb7222e6f5432ae0f022642d0b9f8",
+  "bytes": 43325,
+  "url": "https://www.vatican.va/content/john-paul-ii/en/apost_letters/2001/documents/hf_jp-ii_apl_20010725_millennio-hungarico.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-documents",
   "path": "papal-documents/apostolos-suos.html",
   "sha256": "36e4c059edccc67da273eb57211e889f35513cc76734ab2eca64f39e6e045a60",
   "bytes": 82470,
   "url": "https://www.vatican.va/content/john-paul-ii/en/motu_proprio/documents/hf_jp-ii_motu-proprio_22071998_apostolos-suos.html",
   "acquired": "2026-12-03",
   "hashed_on": "2026-12-03",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-documents",
+  "path": "papal-documents/augustinum-hipponensem.html",
+  "sha256": "928e6dca2909066c4b1a44d42b3cf5fd53aa64835428e6156c4cee8062fc53a6",
+  "bytes": 131182,
+  "url": "https://www.vatican.va/content/john-paul-ii/en/apost_letters/1986/documents/hf_jp-ii_apl_26081986_augustinum-hipponensem.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
   "role": "adapter-input"
  },
  {
@@ -6146,6 +7972,16 @@
  },
  {
   "collection": "papal-documents",
+  "path": "papal-documents/candor-lucis-aeternae.html",
+  "sha256": "3939d6857fa9dd0dd20e0f4bcda5b43eec6fbd5ec711d6a7f2320282c096f487",
+  "bytes": 87306,
+  "url": "https://www.vatican.va/content/francesco/en/apost_letters/documents/papa-francesco-lettera-ap_20210325_centenario-dante.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-documents",
   "path": "papal-documents/desiderio-desideravi.html",
   "sha256": "fd1a40d6a05271fab0b956418a3397d100cb9509fd6abd8aab31eb7a2cd2a75b",
   "bytes": 109858,
@@ -6166,6 +8002,56 @@
  },
  {
   "collection": "papal-documents",
+  "path": "papal-documents/dilecti-amici.html",
+  "sha256": "8337501f5866fef91a79a7b8e48a0b1d8a7b589d6784d4432cd4e47f0fc8f1f0",
+  "bytes": 136290,
+  "url": "https://www.vatican.va/content/john-paul-ii/en/apost_letters/1985/documents/hf_jp-ii_apl_31031985_dilecti-amici.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-documents",
+  "path": "papal-documents/divini-amoris-scientia.html",
+  "sha256": "1943604bda6786c7abce54e320fb2b3fdab6cd69c5bb08e431545ff027e94da7",
+  "bytes": 72421,
+  "url": "https://www.vatican.va/content/john-paul-ii/en/apost_letters/1997/documents/hf_jp-ii_apl_19101997_divini-amoris.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-documents",
+  "path": "papal-documents/drawing-new-maps-of-hope.html",
+  "sha256": "8a5c591f3c12ad29d6bbfd1ef26db5e32110d6a4e2bf4b0de1c9f3192ab44192",
+  "bytes": 72526,
+  "url": "https://www.vatican.va/content/leo-xiv/en/apost_letters/documents/20251027-disegnare-nuove-mappe.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-documents",
+  "path": "papal-documents/duodecimum-saeculum.html",
+  "sha256": "8705cefff0e43a14f4321447e1a5faca8afeac31ea109b06f67768190676dac3",
+  "bytes": 58182,
+  "url": "https://www.vatican.va/content/john-paul-ii/en/apost_letters/1987/documents/hf_jp-ii_apl_19871204_duodecim-saeculum.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-documents",
+  "path": "papal-documents/e-sancti-thomae-mori.html",
+  "sha256": "f4b1166f48ef826e2bbd37ff7e5c79152dce6db68a4e7a370d82cb52e89aa8e4",
+  "bytes": 46422,
+  "url": "https://www.vatican.va/content/john-paul-ii/en/motu_proprio/documents/hf_jp-ii_motu-proprio_20001031_thomas-more.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-documents",
   "path": "papal-documents/exsurge-domine.html",
   "sha256": "c4bc6dda993175988e0a5d2a770b1272ad1fd7c80819e10ac252c0f4ea226a3c",
   "bytes": 113560,
@@ -6173,6 +8059,38 @@
   "acquired": "unknown-before-2026-09-29",
   "hashed_on": "2026-10-04",
   "role": "adapter-input"
+ },
+ {
+  "collection": "papal-documents",
+  "path": "papal-documents/fidei-depositum.html",
+  "sha256": "bd52f27efa1b18c248b42615ca5a23627c7bfe62d836b411d85507a6a960e421",
+  "bytes": 46986,
+  "url": "https://www.vatican.va/content/john-paul-ii/en/apost_constitutions/documents/hf_jp-ii_apc_19921011_fidei-depositum.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-documents",
+  "path": "papal-documents/greatencyclicall00cathuoft/greatencyclicall00cathuoft_djvu.xml",
+  "sha256": "da2fc2d4b1eefae32ffc4178a7ed55b6f08e37bedf94f914feba3fb617f470a3",
+  "bytes": 9867079,
+  "url": "https://archive.org/download/greatencyclicall00cathuoft/greatencyclicall00cathuoft_djvu.xml",
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-06",
+  "role": "vendored-unregistered",
+  "note": "on disk, not read by the collection's adapter"
+ },
+ {
+  "collection": "papal-documents",
+  "path": "papal-documents/greatencyclicall00cathuoft/greatencyclicall00cathuoft_page_numbers.json",
+  "sha256": "65cee0c50b5277eab08a91f171eccfaaba365787e5d1fcce24f16e99ef797281",
+  "bytes": 100462,
+  "url": "https://archive.org/download/greatencyclicall00cathuoft/greatencyclicall00cathuoft_page_numbers.json",
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-06",
+  "role": "vendored-unregistered",
+  "note": "on disk, not read by the collection's adapter"
  },
  {
   "collection": "papal-documents",
@@ -6206,12 +8124,42 @@
  },
  {
   "collection": "papal-documents",
+  "path": "papal-documents/laetamur-magnopere.html",
+  "sha256": "096637511e2bd7770ef102ef816640ede5ab61e4c5748908d3a1dd727174229b",
+  "bytes": 41124,
+  "url": "https://www.vatican.va/content/john-paul-ii/en/apost_letters/1997/documents/hf_jp-ii_apl_15081997_laetamur.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-documents",
+  "path": "papal-documents/letter-to-all-consecrated-persons-for-the-marian-year.html",
+  "sha256": "b75f9ada7b00a620ac8020fb02de57d78984461ed6f1a8bf735c1e69ec82ccc4",
+  "bytes": 66624,
+  "url": "https://www.vatican.va/content/john-paul-ii/en/apost_letters/1988/documents/hf_jp-ii_apl_19880522_litterae-encyclicae.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-documents",
+  "path": "papal-documents/mane-nobiscum-domine.html",
+  "sha256": "b0ce249cdeb65e14ea6ac38e68b8e24482de55048ef3b300219d69a344218317",
+  "bytes": 78377,
+  "url": "https://www.vatican.va/content/john-paul-ii/en/apost_letters/2004/documents/hf_jp-ii_apl_20041008_mane-nobiscum-domine.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-documents",
   "path": "papal-documents/manifest.json",
-  "sha256": "e02d8d4ffed950b15531cd5df4da04d4f7da0b08462599dec8a1baa11eb566d1",
-  "bytes": 11709,
+  "sha256": "804868c4d3d126ffa039d2b5c995f7c583e64f697e2871afe3108885adb596fc",
+  "bytes": 29704,
   "url": null,
-  "acquired": "2026-12-03",
-  "hashed_on": "2026-12-03",
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-06",
   "role": "adapter-auxiliary"
  },
  {
@@ -6252,6 +8200,16 @@
   "url": "https://www.vatican.va/content/john-paul-ii/en/apost_letters/1988/documents/hf_jp-ii_apl_15081988_mulieris-dignitatem.html",
   "acquired": "unknown-before-2026-09-29",
   "hashed_on": "2026-10-04",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-documents",
+  "path": "papal-documents/multiformis-sapientia-dei.html",
+  "sha256": "f7830f516fb37c4f67eda47b750e2eb3522672ca98b05abbcceddd410ba917c1",
+  "bytes": 54554,
+  "url": "https://www.vatican.va/content/paul-vi/en/apost_letters/documents/hf_p-vi_apl_19700927_multiformis-sapientia.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
   "role": "adapter-input"
  },
  {
@@ -6336,12 +8294,52 @@
  },
  {
   "collection": "papal-documents",
+  "path": "papal-documents/rutilans-agmen.html",
+  "sha256": "33d96500a4ae86c9f0c3dcf8c36a9090a6f3197255cc463ab394b99ed2f46bee",
+  "bytes": 49025,
+  "url": "https://www.vatican.va/content/john-paul-ii/en/apost_letters/1979/documents/hf_jp-ii_apl_08051979_rutilans-agmen.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-documents",
   "path": "papal-documents/salvifici-doloris.html",
   "sha256": "743c0dc1b2d998516a3ad4b3a166cc6f4406d16e327424841e6266138559c248",
   "bytes": 139931,
   "url": "https://www.vatican.va/content/john-paul-ii/en/apost_letters/1984/documents/hf_jp-ii_apl_11021984_salvifici-doloris.html",
   "acquired": "unknown-before-2026-09-29",
   "hashed_on": "2026-10-04",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-documents",
+  "path": "papal-documents/scripturae-sacrae-affectus.html",
+  "sha256": "4cfeaaed435ef7352b149c799305c79d208feac1cad072d51b16b307e724d2ce",
+  "bytes": 91513,
+  "url": "https://www.vatican.va/content/francesco/en/apost_letters/documents/papa-francesco-lettera-ap_20200930_scripturae-sacrae-affectus.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-documents",
+  "path": "papal-documents/scripturarum-thesaurus.html",
+  "sha256": "20db9b617f7d050a68695b2e74eb8bde8db0f9cc2d744a20415c8051c2adcd0f",
+  "bytes": 40486,
+  "url": "https://www.vatican.va/content/john-paul-ii/en/apost_constitutions/documents/hf_jp-ii_apc_19790425_scripturarum-thesaurus.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-documents",
+  "path": "papal-documents/sescentesima-anniversaria.html",
+  "sha256": "dd9c729b0e439e47e29a3b40f4ed136b8dd8e53e1ec536f38ae5020affa3ca40",
+  "bytes": 64261,
+  "url": "https://www.vatican.va/content/john-paul-ii/en/apost_letters/1987/documents/hf_jp-ii_apl_05061987_sescentesima-anniversaria.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
   "role": "adapter-input"
  },
  {
@@ -6378,12 +8376,52 @@
  },
  {
   "collection": "papal-documents",
+  "path": "papal-documents/spes-aedificandi.html",
+  "sha256": "1bbe809282b38d7b1cc4029499c986fe9a97d53737297a90b8501ecda55dc2df",
+  "bytes": 59991,
+  "url": "https://www.vatican.va/content/john-paul-ii/en/motu_proprio/documents/hf_jp-ii_motu-proprio_01101999_co-patronesses-europe.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-documents",
+  "path": "papal-documents/spes-non-confundit.html",
+  "sha256": "2476d9f7712091c534a51cbb657ba8cc8a4ed48f215616ec94a9423c120753b1",
+  "bytes": 88773,
+  "url": "https://www.vatican.va/content/francesco/en/bulls/documents/20240509_spes-non-confundit_bolla-giubileo2025.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-documents",
+  "path": "papal-documents/spiritus-et-sponsa.html",
+  "sha256": "4c2a18dc283755d987df03eb926fab8779ab3360689ed186c363f933e5e5bb5e",
+  "bytes": 58027,
+  "url": "https://www.vatican.va/content/john-paul-ii/en/apost_letters/2003/documents/hf_jp-ii_apl_20031204_spiritus-et-sponsa.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-documents",
   "path": "papal-documents/sublimis-deus.html",
   "sha256": "6af78c3195f9523d5d88cdf298a78e384c35a916d521aa87da27e8bc563d78d3",
   "bytes": 93736,
   "url": "https://www.papalencyclicals.net/paul03/p3subli.htm",
   "acquired": "unknown-before-2026-09-29",
   "hashed_on": "2026-10-04",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-documents",
+  "path": "papal-documents/sublimitas-et-miseria-hominis.html",
+  "sha256": "9c787ee993c10a028bebf5c8329595464de484c5d0ead60f2b2b25316e8de09c",
+  "bytes": 83055,
+  "url": "https://www.vatican.va/content/francesco/en/apost_letters/documents/20230619-sublimitas-et-miseria-hominis.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
   "role": "adapter-input"
  },
  {
@@ -6404,6 +8442,26 @@
   "url": "https://www.vatican.va/content/john-paul-ii/en/apost_letters/1994/documents/hf_jp-ii_apl_19941110_tertio-millennio-adveniente.html",
   "acquired": "unknown-before-2026-09-29",
   "hashed_on": "2026-10-04",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-documents",
+  "path": "papal-documents/the-rapid-development.html",
+  "sha256": "905b0c9cf4b574a049740db10f0000fd1dbaa6344f2a955be8cb5df5ba532e60",
+  "bytes": 62698,
+  "url": "https://www.vatican.va/content/john-paul-ii/en/apost_letters/2005/documents/hf_jp-ii_apl_20050124_il-rapido-sviluppo.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-documents",
+  "path": "papal-documents/totum-amoris-est.html",
+  "sha256": "47d1f107fd7f344d777acfffa5393958066072da28761fda00962c2008492063",
+  "bytes": 86701,
+  "url": "https://www.vatican.va/content/francesco/en/apost_letters/documents/20221228-totum-amoris-est.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
   "role": "adapter-input"
  },
  {
@@ -6434,6 +8492,476 @@
   "url": "https://www.vatican.va/content/john-paul-ii/en/apost_letters/1988/documents/hf_jp-ii_apl_19881204_vicesimus-quintus-annus.html",
   "acquired": "2026-12-03",
   "hashed_on": "2026-12-03",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-documents",
+  "path": "papal-documents/vultum-dei-quaerere.pdf",
+  "sha256": "96dbb22af85c2c87c4a76c4671d86c89f4cce9ee664debaf5d24074d3215b6af",
+  "bytes": 1661313,
+  "url": "https://www.vatican.va/content/dam/francesco/pdf/apost_constitutions/documents/papa-francesco_costituzione-ap_20160629_vultum-dei-quaerere_en.pdf",
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-06",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-law",
+  "path": "papal-law/ad-charisma-tuendum.html",
+  "sha256": "37fc5e8d5ba72898905e61673bab770216b94d5c566f677bd6e1b66f90bcf709",
+  "bytes": 39047,
+  "url": "https://www.vatican.va/content/francesco/en/motu_proprio/documents/20220714-motu-proprio-ad-charisma-tuendum.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-law",
+  "path": "papal-law/ad-tuendam-fidem.html",
+  "sha256": "33f75eb4f52fe484e257fae836bad483b031ac54965b5db8b01b420b2c2cee29",
+  "bytes": 45966,
+  "url": "https://www.vatican.va/content/john-paul-ii/en/motu_proprio/documents/hf_jp-ii_motu-proprio_30061998_ad-tuendam-fidem.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-law",
+  "path": "papal-law/anglicanorum-coetibus.html",
+  "sha256": "3d3c262b92594f7d63db1415935d7af9d4f095e274cd754aed9d351f3c39a8d5",
+  "bytes": 52557,
+  "url": "https://www.vatican.va/content/benedict-xvi/en/apost_constitutions/documents/hf_ben-xvi_apc_20091104_anglicanorum-coetibus.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-law",
+  "path": "papal-law/antiqua-ordinatione.html",
+  "sha256": "42dae348d48137bbfc4a8fccce8b071635618c648180bad5d02772ff927be062",
+  "bytes": 92295,
+  "url": "https://www.vatican.va/content/benedict-xvi/en/apost_letters/documents/hf_ben-xvi_apl_20080621_antiqua-ordinatione.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-law",
+  "path": "papal-law/antiquum-ministerium.html",
+  "sha256": "7bcfeaa7efce70dc2abfa8c3ee617b9895fc9d2fc9d6e54731e5f7ba4cbe9ef2",
+  "bytes": 53769,
+  "url": "https://www.vatican.va/content/francesco/en/motu_proprio/documents/papa-francesco-motu-proprio-20210510_antiquum-ministerium.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-law",
+  "path": "papal-law/apostolica-sollicitudo.html",
+  "sha256": "acdc9c58bbf08780c452cb4e028d41cbda188b0d5be4bcccf52c516b75d24439",
+  "bytes": 44697,
+  "url": "https://www.vatican.va/content/paul-vi/en/motu_proprio/documents/hf_p-vi_motu-proprio_19650915_apostolica-sollicitudo.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-law",
+  "path": "papal-law/as-a-loving-mother.html",
+  "sha256": "4d6dfe356cfd0253772d68e75730203b135b3672ef1b2b8a0158c1ca93e7667b",
+  "bytes": 38828,
+  "url": "https://www.vatican.va/content/francesco/en/motu_proprio/documents/papa-francesco-motu-proprio_20160604_come-una-madre-amorevole.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-law",
+  "path": "papal-law/authenticum-charismatis.html",
+  "sha256": "8519c25b3851d28f4b2c3d61abe53eeb19560e40b10af55fba80d5c34a5dfba6",
+  "bytes": 38642,
+  "url": "https://www.vatican.va/content/francesco/en/motu_proprio/documents/papa-francesco-motu-proprio-20201101_authenticum-charismatis.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-law",
+  "path": "papal-law/causas-matrimoniales.html",
+  "sha256": "15b272ea6face5c6b52458162dccaa324736457df1a3b138237b030becc906ed",
+  "bytes": 45029,
+  "url": "https://www.vatican.va/content/paul-vi/en/motu_proprio/documents/hf_p-vi_motu-proprio_19710328_causas-matrimoniales.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-law",
+  "path": "papal-law/communis-vita.html",
+  "sha256": "ff2978e1a9fa9694776efef399fd85eaed68ae4f5159f05965b045b97ab8a4d6",
+  "bytes": 38271,
+  "url": "https://www.vatican.va/content/francesco/en/motu_proprio/documents/papa-francesco-motu-proprio-20190319_communis-vita.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-law",
+  "path": "papal-law/competentias-quasdam-decernere.html",
+  "sha256": "77c016646ec0a6e2827632afdc0492b454f9a7e4e4b3228f999af37509240964",
+  "bytes": 47715,
+  "url": "https://www.vatican.va/content/francesco/en/motu_proprio/documents/20220211-motu-proprio-assegnare-alcune-competenze.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-law",
+  "path": "papal-law/divinus-perfectionis-magister.html",
+  "sha256": "b0c9739d1ff34e09550c6b99d497ea00fe298a6857be46f26150607120fb9d05",
+  "bytes": 50216,
+  "url": "https://www.vatican.va/content/john-paul-ii/en/apost_constitutions/documents/hf_jp-ii_apc_25011983_divinus-perfectionis-magister.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-law",
+  "path": "papal-law/ecclesia-dei.html",
+  "sha256": "d6f0abd4ff33359fa1b8681dca8e30e673355cd7293e83891cf495d2597cdf50",
+  "bytes": 42865,
+  "url": "https://www.vatican.va/content/john-paul-ii/en/motu_proprio/documents/hf_jp-ii_motu-proprio_02071988_ecclesia-dei.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-law",
+  "path": "papal-law/ecclesiae-sanctae.html",
+  "sha256": "0965c8ab54f0de8410360c4d79efd69af2cd89b488476cc5dabe62fd86c1cd8b",
+  "bytes": 115188,
+  "url": "https://www.vatican.va/content/paul-vi/en/motu_proprio/documents/hf_p-vi_motu-proprio_19660806_ecclesiae-sanctae.html",
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-06",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-law",
+  "path": "papal-law/episcopalis-communio.html",
+  "sha256": "007553fc005c1976ad650a8df10b96442debc1a74ee7a897d6dfeaf389e555eb",
+  "bytes": 87690,
+  "url": "https://www.vatican.va/content/francesco/en/apost_constitutions/documents/papa-francesco_costituzione-ap_20180915_episcopalis-communio.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-law",
+  "path": "papal-law/ex-corde-ecclesiae.html",
+  "sha256": "8fb0a5d31c8e3cb6b3c419f21fec5ac82d79db9a3b1fb499ac687aa85027c660",
+  "bytes": 104588,
+  "url": "https://www.vatican.va/content/john-paul-ii/en/apost_constitutions/documents/hf_jp-ii_apc_15081990_ex-corde-ecclesiae.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-law",
+  "path": "papal-law/intima-ecclesiae-natura.html",
+  "sha256": "9024b6bea67fa300b0cc1706e693b78d90f55690dad4104b62d701418cd906b1",
+  "bytes": 55132,
+  "url": "https://www.vatican.va/content/benedict-xvi/en/motu_proprio/documents/hf_ben-xvi_motu-proprio_20121111_caritas.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-law",
+  "path": "papal-law/learn-to-take-your-leave.html",
+  "sha256": "91d6cfae3ea09c51193a75f3d71c84177922602f4aa5eef1da55b9275389eebe",
+  "bytes": 41339,
+  "url": "https://www.vatican.va/content/francesco/en/motu_proprio/documents/papa-francesco-motu-proprio-20180212_imparare-a-congedarsi.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-law",
+  "path": "papal-law/magnum-principium.html",
+  "sha256": "c9e7e93499fde3a5e7aef9833fba5c10ac0c885c3a20c4305009e6a7f3963f4b",
+  "bytes": 43091,
+  "url": "https://www.vatican.va/content/francesco/en/motu_proprio/documents/papa-francesco-motu-proprio_20170903_magnum-principium.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-law",
+  "path": "papal-law/maiorem-hac-dilectionem.html",
+  "sha256": "6b9a95f9fca4204c047a1ee4204690c78214d6e7258fa71d28e77ef1cc922077",
+  "bytes": 42037,
+  "url": "https://www.vatican.va/content/francesco/en/motu_proprio/documents/papa-francesco-motu-proprio_20170711_maiorem-hac-dilectionem.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-law",
+  "path": "papal-law/manifest.json",
+  "sha256": "b95dea1153ba11ace485ab6fb601b647ebe98d2f1e09ffd9a01ee3bc4a2f61d5",
+  "bytes": 19944,
+  "url": null,
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-06",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-law",
+  "path": "papal-law/matrimonia-mixta.html",
+  "sha256": "ccc86a16884ea82c764c47eb70d821b87ee200557bcfab72d9304ab092fa74fb",
+  "bytes": 49631,
+  "url": "https://www.vatican.va/content/paul-vi/en/motu_proprio/documents/hf_p-vi_motu-proprio_19700331_matrimonia-mixta.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-law",
+  "path": "papal-law/misericordia-dei.html",
+  "sha256": "9690160311e191670210cfcc3b5d95c20e6ccf137f9fea38538e99a4e199e760",
+  "bytes": 59217,
+  "url": "https://www.vatican.va/content/john-paul-ii/en/motu_proprio/documents/hf_jp-ii_motu-proprio_20020502_misericordia-dei.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-law",
+  "path": "papal-law/missale-romanum.html",
+  "sha256": "515c528efb81f9991d48322e24bf78f542d90a8044746b28e694b334a76e376f",
+  "bytes": 45128,
+  "url": "https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-law",
+  "path": "papal-law/mitis-et-misericors-iesus.html",
+  "sha256": "16754b5affe310ac43d3bd175f4e8795530b4e17674488842bccb9ee6091ab4c",
+  "bytes": 71286,
+  "url": "https://www.vatican.va/content/francesco/en/motu_proprio/documents/papa-francesco-motu-proprio_20150815_mitis-et-misericors-iesus.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-law",
+  "path": "papal-law/mitis-iudex-dominus-iesus.html",
+  "sha256": "0f173b6b1bf78949631a96cbec5b0109a8b2db06aa513ae7b03291dbbe1e768e",
+  "bytes": 73813,
+  "url": "https://www.vatican.va/content/francesco/en/motu_proprio/documents/papa-francesco-motu-proprio_20150815_mitis-iudex-dominus-iesus.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-law",
+  "path": "papal-law/mysterii-paschalis.html",
+  "sha256": "e2cf378148beb5648b628c05b2460f055ee390641ddaaf45291bbd26b00e0e48",
+  "bytes": 41821,
+  "url": "https://www.vatican.va/content/paul-vi/en/motu_proprio/documents/hf_p-vi_motu-proprio_19690214_mysterii-paschalis.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-law",
+  "path": "papal-law/omnium-in-mentem.html",
+  "sha256": "ab1830a12ea1dfa559be8198bfda49430f565e0fd2ead15fc14727bce28f906f",
+  "bytes": 44294,
+  "url": "https://www.vatican.va/content/benedict-xvi/en/apost_letters/documents/hf_ben-xvi_apl_20091026_codex-iuris-canonici.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-law",
+  "path": "papal-law/pascite-gregem-dei.html",
+  "sha256": "d820af14f1db27014874c76471ad023723190bfdd6e24a8a0f29728c6e448463",
+  "bytes": 44385,
+  "url": "https://www.vatican.va/content/francesco/en/apost_constitutions/documents/papa-francesco_costituzione-ap_20210523_pascite-gregem-dei.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-law",
+  "path": "papal-law/pastor-bonus.html",
+  "sha256": "ea2bd0c29ed1a838a3c105b2a0cc9bcedd4577dff4f54b01a55c1dec40d6abaa",
+  "bytes": 195717,
+  "url": "https://www.vatican.va/content/john-paul-ii/en/apost_constitutions/documents/hf_jp-ii_apc_19880628_pastor-bonus.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-law",
+  "path": "papal-law/praedicate-evangelium.html",
+  "sha256": "8e6f0434e1c7de5cb3d5cc9c8cdd3c9232ac53b9aed7e3f1c844402044080415",
+  "bytes": 210174,
+  "url": "https://www.vatican.va/content/francesco/en/apost_constitutions/documents/20220319-costituzione-ap-praedicate-evangelium.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-law",
+  "path": "papal-law/primo-feliciter.html",
+  "sha256": "8960fe6b5b90df0a9b0e4f4e565845c8a7b67bd312baf7c1470d6a7a0c6f0efa",
+  "bytes": 44025,
+  "url": "https://www.vatican.va/content/pius-xii/en/motu_proprio/documents/hf_p-xii_motu-proprio_19480312_primo-feliciter.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-law",
+  "path": "papal-law/provida-mater-ecclesia.html",
+  "sha256": "8cafc8cf584a3735d6ec299cb710757aa5c8d18bc0eb5f6db33aabae3561a96e",
+  "bytes": 65980,
+  "url": "https://www.vatican.va/content/pius-xii/en/apost_constitutions/documents/hf_p-xii_apc_19470202_provida-mater-ecclesia.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-law",
+  "path": "papal-law/quaerit-semper.html",
+  "sha256": "41ad4908bf01dd4c95f9dc0865086866115e1963bad407a76e73c4640d7cdd5e",
+  "bytes": 40078,
+  "url": "https://www.vatican.va/content/benedict-xvi/en/motu_proprio/documents/hf_ben-xvi_motu-proprio_20110830_quaerit-semper.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-law",
+  "path": "papal-law/sacram-liturgiam.html",
+  "sha256": "a2c2517f82d9b54d48bf172aea0a1002debd5c5e5e32d0b08d1e16c44f95177c",
+  "bytes": 42629,
+  "url": "https://www.vatican.va/content/paul-vi/en/motu_proprio/documents/hf_p-vi_motu-proprio_19640125_sacram-liturgiam.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-law",
+  "path": "papal-law/sacram-unctionem-infirmorum.html",
+  "sha256": "066619749541e8765abc0f0158c38f7dd6228519747f4e490637115a0f5712ff",
+  "bytes": 43988,
+  "url": "https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19721130_sacram-unctionem.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-law",
+  "path": "papal-law/sacramentorum-sanctitatis-tutela.html",
+  "sha256": "085b379860dfb56c20a37476f8f9e40b20af7234bbc0b3ce5c44035bd1bcd057",
+  "bytes": 40662,
+  "url": "https://www.vatican.va/content/john-paul-ii/en/motu_proprio/documents/hf_jp-ii_motu-proprio_20020110_sacramentorum-sanctitatis-tutela.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-law",
+  "path": "papal-law/sacrum-diaconatus-ordinem.html",
+  "sha256": "c8c2eafd7a3710bfe5a92c2ef8f99a0151841fac2d3203101a542964ef24703c",
+  "bytes": 52164,
+  "url": "https://www.vatican.va/content/paul-vi/en/motu_proprio/documents/hf_p-vi_motu-proprio_19670618_sacrum-diaconatus.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-law",
+  "path": "papal-law/sapientia-christiana.html",
+  "sha256": "95781be2f860cf1daa9ef16a149efe718da042eea7999a3055ab40531b848fb2",
+  "bytes": 129305,
+  "url": "https://www.vatican.va/content/john-paul-ii/en/apost_constitutions/documents/hf_jp-ii_apc_15041979_sapientia-christiana.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-law",
+  "path": "papal-law/spiritus-domini.html",
+  "sha256": "b42735242ac25cd6b70f5796931256d905607cdad4ed50fd78e74eb9ac6975d2",
+  "bytes": 38760,
+  "url": "https://www.vatican.va/content/francesco/en/motu_proprio/documents/papa-francesco-motu-proprio-20210110_spiritus-domini.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-law",
+  "path": "papal-law/stella-maris.html",
+  "sha256": "eb86837f0c54d61804a4beab41b74a27604529991e2726677988aabb2cc09bb0",
+  "bytes": 50952,
+  "url": "https://www.vatican.va/content/john-paul-ii/en/motu_proprio/documents/hf_jp-ii_motu-proprio_17031999_stella-maris.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-law",
+  "path": "papal-law/summorum-pontificum.html",
+  "sha256": "7442edfd1a6e63235fd997929c1cd029304e27e255cd02155bfa01c13b1e198a",
+  "bytes": 48751,
+  "url": "https://www.vatican.va/content/benedict-xvi/en/motu_proprio/documents/hf_ben-xvi_motu-proprio_20070707_summorum-pontificum.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-law",
+  "path": "papal-law/traditionis-custodes.html",
+  "sha256": "5da199205bc790c57b753cb057d808a3b45f16d7ba54db6f80d21b0d9c0d0d06",
+  "bytes": 45221,
+  "url": "https://www.vatican.va/content/francesco/en/motu_proprio/documents/20210716-motu-proprio-traditionis-custodes.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-law",
+  "path": "papal-law/veritatis-gaudium.html",
+  "sha256": "200b2c41a40b3a1429f4044e7b560722c42efbae990292c1bfb9292d724dfc14",
+  "bytes": 207783,
+  "url": "https://www.vatican.va/content/francesco/en/apost_constitutions/documents/papa-francesco_costituzione-ap_20171208_veritatis-gaudium.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-law",
+  "path": "papal-law/vos-estis-lux-mundi-2019.html",
+  "sha256": "b7e54901981db75dee1c0541b72b4614ad91510f17ebdf82dfa4b6fbed709ca2",
+  "bytes": 55421,
+  "url": "https://www.vatican.va/content/francesco/en/motu_proprio/documents/papa-francesco-motu-proprio-20190507_vos-estis-lux-mundi.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-law",
+  "path": "papal-law/vos-estis-lux-mundi.html",
+  "sha256": "6387cfff10db2c09bf0b8989a63fece1278397ae704b2f06f1e11eb208109946",
+  "bytes": 58852,
+  "url": "https://www.vatican.va/content/francesco/en/motu_proprio/documents/20230325-motu-proprio-vos-estis-lux-mundi-aggiornato.html",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
   "role": "adapter-input"
  },
  {
@@ -7609,6 +10137,28 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/catholiccontrove00sain/catholiccontrove00sain_djvu.xml",
+  "sha256": "2f623c3ed573aa1c378ae8e169f2723dc99c799c2a6290f607afadf3ed57c5d9",
+  "bytes": 10330353,
+  "url": "https://archive.org/download/catholiccontrove00sain/catholiccontrove00sain_djvu.xml",
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-06",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/catholiccontrove00sain/catholiccontrove00sain_page_numbers.json",
+  "sha256": "cf2a82b8c60be61d9f2283149383372d9e7d04bb88e57c60da2657f1f6d07bcb",
+  "bytes": 75603,
+  "url": "https://archive.org/download/catholiccontrove00sain/catholiccontrove00sain_page_numbers.json",
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-06",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/chesterton-everlasting.xml",
   "sha256": "9b0bdba94c79ea94256263108719191702e530890e66eddfb4572c618e6ef440",
   "bytes": 603115,
@@ -7699,6 +10249,16 @@
   "sha256": "b76a42327e2a53ef47912374dd1746c70d263158cef7a62b6bb1a56f45e3c8f5",
   "bytes": 1890439,
   "url": "https://ccel.org/ccel/d/desales/love.xml",
+  "acquired": "2026-10-05",
+  "hashed_on": "2026-10-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/gardner-cell.xml",
+  "sha256": "eba7c981f47f12c035ecaab2f89fad123574d7a9299a996163276abb193a08fb",
+  "bytes": 236948,
+  "url": "https://ccel.org/ccel/g/gardner/cell.xml",
   "acquired": "2026-10-05",
   "hashed_on": "2026-10-05",
   "role": "adapter-input"
@@ -7931,12 +10491,32 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/manning-grounds.xml",
+  "sha256": "c4467154f74ec31da9a38545d7b7f24e81b8cded48625b9ba0f2af7eacb05a0c",
+  "bytes": 153308,
+  "url": "https://ccel.org/ccel/m/manning_henry/grounds.xml",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/pascal-pensees.xml",
   "sha256": "37033b976d68c6efe1524ad2bfaf3da7f6c0f4ef94bd5d4228585390207938ff",
   "bytes": 732500,
   "url": "https://ccel.org/ccel/p/pascal/pensees.xml",
   "acquired": "2026-10-05",
   "hashed_on": "2026-10-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/pg13133.txt",
+  "sha256": "fc207fdfff6d911e6a6353035c55f681daa6711c24afb7221ae18a3c8b5ae326",
+  "bytes": 243422,
+  "url": "https://www.gutenberg.org/cache/epub/13133/pg13133.txt",
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-06",
   "role": "adapter-input"
  },
  {
@@ -7981,12 +10561,32 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/pg16309.txt",
+  "sha256": "ffa165bd0230ec48adbc1a2a980c6be547ec98376292e7ffd22b2dbb7041df5d",
+  "bytes": 217052,
+  "url": "https://www.gutenberg.org/cache/epub/16309/pg16309.txt",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/pg1731.txt",
   "sha256": "0c50823a44c261d491d091ec76943cc9bdbcfbfd4fdc2323729728b2c8be1fe7",
   "bytes": 78777,
   "url": "https://www.gutenberg.org/cache/epub/1731/pg1731.txt",
   "acquired": "2026-12-06",
   "hashed_on": "2026-12-06",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/pg18729.txt",
+  "sha256": "07e2b2a30fa30eaabbf03ed838e0a4ebd1246d1ffe0257a999d428edb5aed161",
+  "bytes": 128995,
+  "url": "https://www.gutenberg.org/cache/epub/18729/pg18729.txt",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
   "role": "adapter-input"
  },
  {
@@ -8031,6 +10631,16 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/pg27435.txt",
+  "sha256": "5ee9dbeb4ec27cde2146eedc74147d1d5893ca416d6098f60b9ad8b19807f3fe",
+  "bytes": 768353,
+  "url": "https://www.gutenberg.org/cache/epub/27435/pg27435.txt",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/pg34022.txt",
   "sha256": "73b8afc2096161cb1b45cc78cde11f459a29826674d8d4d1f3e5bb7a433ce241",
   "bytes": 815513,
@@ -8041,10 +10651,30 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/pg34855.txt",
+  "sha256": "0dac5a7e968b9d0cac9c3117b77fecc8e168b17401bd89f036aaa76b3681c5f4",
+  "bytes": 166316,
+  "url": "https://www.gutenberg.org/cache/epub/34855/pg34855.txt",
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-06",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/pg35110.txt",
   "sha256": "511dd486875d0ace44fa7b5ec7c2dce3df71f5efd94fac6c36bb715d134b75b5",
   "bytes": 845927,
   "url": "https://www.gutenberg.org/cache/epub/35110/pg35110.txt",
+  "acquired": "2026-10-05",
+  "hashed_on": "2026-10-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/pg35811.txt",
+  "sha256": "8f7043270bcf7d3c1adc19d698a77bf3de074e3882c86180b8451983113245bd",
+  "bytes": 214851,
+  "url": "https://www.gutenberg.org/cache/epub/35811/pg35811.txt",
   "acquired": "2026-10-05",
   "hashed_on": "2026-10-05",
   "role": "adapter-input"
@@ -8145,6 +10775,56 @@
   "sha256": "04d66187865db8c5f48d75f1898057d970f16a257df83ec772fc78724467bc0e",
   "bytes": 163703,
   "url": "https://www.gutenberg.org/cache/epub/76305/pg76305.txt",
+  "acquired": "2026-10-05",
+  "hashed_on": "2026-10-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/pg78085.txt",
+  "sha256": "3a4ce454324345216b61fb375e41bfd75191f928b56b68557aa42675a6119e4c",
+  "bytes": 147707,
+  "url": "https://www.gutenberg.org/cache/epub/78085/pg78085.txt",
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-06",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/pg8103.txt",
+  "sha256": "04ea62ff3ee9090fdc408575fb0018dc70efded26e9c7490c04c127a24f2ba1d",
+  "bytes": 634246,
+  "url": "https://www.gutenberg.org/cache/epub/8103/pg8103.txt",
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-06",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/pg8442.txt",
+  "sha256": "c3f1d47684156b7dd45fee731eff572c81266d851906eaa0c668c30aefc1d01f",
+  "bytes": 429267,
+  "url": "https://www.gutenberg.org/cache/epub/8442/pg8442.txt",
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-06",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/rolle-fire.xml",
+  "sha256": "d2225fe7a3af81444df3073e2512ef14a60672241f62e7436f82e17b0358bad1",
+  "bytes": 523180,
+  "url": "https://ccel.org/ccel/r/rolle/fire.xml",
+  "acquired": "2026-10-05",
+  "hashed_on": "2026-10-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/ruysbroeck-adornment.xml",
+  "sha256": "64cf59936ef8a2c3f7fa93620dfe737a1aa772336bd65afa71fc0682b0d933d1",
+  "bytes": 503384,
+  "url": "https://ccel.org/ccel/r/ruysbroeck/adornment.xml",
   "acquired": "2026-10-05",
   "hashed_on": "2026-10-05",
   "role": "adapter-input"

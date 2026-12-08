@@ -30,6 +30,46 @@
   "sha1": "b6de253542951109c98d08e5cad18ac3b0a4e016"
  },
  {
+  "document_id": "03cb2d4b-b43c-5837-b0de-5bc91cfd6a7f",
+  "anchor": "vii/from-p8-2",
+  "collection": "medieval",
+  "title": "The Cell of Self-Knowledge",
+  "language": "la",
+  "words": 12,
+  "starts": "saint paul saying thus qui adhaeret",
+  "sha1": "c009d1c906f76c71d14f81af95cfddd1f04da881"
+ },
+ {
+  "document_id": "03cb2d4b-b43c-5837-b0de-5bc91cfd6a7f",
+  "anchor": "viii",
+  "collection": "medieval",
+  "title": "The Cell of Self-Knowledge",
+  "language": "la",
+  "words": 10,
+  "starts": "apostle nemo novit quae sunt hominis",
+  "sha1": "8046cbfa76c199a16a391bdffceb92bb21d9970f"
+ },
+ {
+  "document_id": "03cb2d4b-b43c-5837-b0de-5bc91cfd6a7f",
+  "anchor": "viii/from-p2-2",
+  "collection": "medieval",
+  "title": "The Cell of Self-Knowledge",
+  "language": "la",
+  "words": 21,
+  "starts": "wise man saith thus beatus vir",
+  "sha1": "1749f1c98ac79a36d530a9f001e5ff717f7ff274"
+ },
+ {
+  "document_id": "03cb2d4b-b43c-5837-b0de-5bc91cfd6a7f",
+  "anchor": "viii/from-p2-6",
+  "collection": "medieval",
+  "title": "The Cell of Self-Knowledge",
+  "language": "la",
+  "words": 12,
+  "starts": "defail maria inquit optimam optimam partem",
+  "sha1": "3499b41b72b26e539d0c248c3b97ab286d13879e"
+ },
+ {
   "document_id": "055dab6a-725c-5a3a-96b1-474ff9a1bc52",
   "anchor": "u12/from-p279",
   "collection": "theologians",
@@ -630,6 +670,26 @@
   "sha1": "e2bd711c6ebd2ba0194b46fcd54bc4c136c68eb0"
  },
  {
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.LXXII",
+  "collection": "church-fathers",
+  "title": "Letters of Augustine",
+  "language": "la",
+  "words": 13,
+  "starts": "condere soles nunc oblita mihi tot",
+  "sha1": "299cb87ea8448c95a9575ebf3721acc15f579be2"
+ },
+ {
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "anchor": "vii.1.LXXXII/from-p63",
+  "collection": "church-fathers",
+  "title": "Letters of Augustine",
+  "language": "la",
+  "words": 7,
+  "starts": "use non dispensative ut nostri voluere",
+  "sha1": "e944a6b00b70450c02577916ec2035c03b5309ea"
+ },
+ {
   "document_id": "182b14db-4789-52ba-8e1b-0ed0659ee095",
   "anchor": "u16",
   "collection": "medieval",
@@ -868,6 +928,26 @@
   "words": 11,
   "starts": "tenebris erat et tenebrae eam non",
   "sha1": "811912e1e4256134995f3bf9c070f0961c48ec9c"
+ },
+ {
+  "document_id": "371d6d70-918a-518e-bedf-d05aa6a90911",
+  "anchor": "missale-romanum/6",
+  "collection": "church-law",
+  "title": "Missale Romanum",
+  "language": "la",
+  "words": 24,
+  "starts": "chalice accipite et bibite ex eo",
+  "sha1": "e8bc9eec15eb0592031b9316347ca444357bab67"
+ },
+ {
+  "document_id": "371d6d70-918a-518e-bedf-d05aa6a90911",
+  "anchor": "missale-romanum/6",
+  "collection": "church-law",
+  "title": "Missale Romanum",
+  "language": "la",
+  "words": 16,
+  "starts": "bread accipite et manducate ex hoc",
+  "sha1": "fb68dd7250f946e0d15fd081f8b33fe145df739f"
  },
  {
   "document_id": "38b15a66-fbc3-560f-8a64-363a0ff24ced",
@@ -1420,6 +1500,16 @@
   "sha1": "ee1c2b5a3e88f646223f62deca393332fbfdf659"
  },
  {
+  "document_id": "43b38666-2c71-5773-8f0d-cb23660f5a76",
+  "anchor": "ex-corde-ecclesiae/5",
+  "collection": "church-law",
+  "title": "Ex Corde Ecclesiae",
+  "language": "la",
+  "words": 8,
+  "starts": "saint augustine intellege ut credas crede",
+  "sha1": "14ba9ff9bd6eceb6c16960a351367891e3981487"
+ },
+ {
   "document_id": "453ec4c8-6094-519d-8a06-2b2041f19d72",
   "anchor": "dives-in-misericordia/4/from-e44",
   "collection": "encyclicals",
@@ -1508,6 +1598,16 @@
   "words": 7,
   "starts": "called evil etiam illud quod malum",
   "sha1": "85ff4adf064896b42c808e84e173c14bf6baae86"
+ },
+ {
+  "document_id": "55c7cd1d-8091-5570-bb09-384332cfa8ce",
+  "anchor": "ad-charisma-tuendum/art-3",
+  "collection": "church-law",
+  "title": "Ad Charisma Tuendum",
+  "language": "la",
+  "words": 5,
+  "starts": "apostolic constitution ut sit brought",
+  "sha1": "c35e2c587a020559af2a991faa25fe86db021c99"
  },
  {
   "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
@@ -2510,6 +2610,36 @@
   "sha1": "9d696e366d3122c29151f35bc8523128a938b14d"
  },
  {
+  "document_id": "6c5ce2d6-8390-531d-b94f-e5c0a6c5a972",
+  "anchor": "a-concilio-constantinopolitano-i/1",
+  "collection": "papal-documents",
+  "title": "A Concilio Constantinopolitano I",
+  "language": "la",
+  "words": 19,
+  "starts": "spiritum sanctum dominum et vivificantem qui",
+  "sha1": "ff1059d1858b83099d6a7a01ad8b23e9b71f28af"
+ },
+ {
+  "document_id": "6c5ce2d6-8390-531d-b94f-e5c0a6c5a972",
+  "anchor": "a-concilio-constantinopolitano-i/10",
+  "collection": "papal-documents",
+  "title": "A Concilio Constantinopolitano I",
+  "language": "la",
+  "words": 17,
+  "starts": "spiritum sanctum dominum et vivificantem qui",
+  "sha1": "c0542404f2dab4d80e77f567fb2825a3aa68657e"
+ },
+ {
+  "document_id": "6c5ce2d6-8390-531d-b94f-e5c0a6c5a972",
+  "anchor": "a-concilio-constantinopolitano-i/3",
+  "collection": "papal-documents",
+  "title": "A Concilio Constantinopolitano I",
+  "language": "la",
+  "words": 14,
+  "starts": "words et incarnatus est de spiritu",
+  "sha1": "58bc08c530e053349ba56a42624272249c58b33f"
+ },
+ {
   "document_id": "6eb88704-07df-52f6-b8bf-64f2e026c23a",
   "anchor": "first-council-of-lyons/series-1/canon/3",
   "collection": "councils",
@@ -2528,6 +2658,16 @@
   "words": 5,
   "starts": "general form ab homine vel",
   "sha1": "03ecb513a3742a7b4987c41c173bec12ea3a5aeb"
+ },
+ {
+  "document_id": "74f7d7a5-878e-5b96-8897-70230fdd4482",
+  "anchor": "spiritus-et-sponsa/4",
+  "collection": "papal-documents",
+  "title": "Spiritus et Sponsa",
+  "language": "it",
+  "words": 5,
+  "starts": "sacred music tra le sollecitudini",
+  "sha1": "0a27f63d6038161c6ce362d7bd807f06f1afe242"
  },
  {
   "document_id": "762b9768-b760-5ce2-bf12-434f6782c9e2",
@@ -2560,6 +2700,76 @@
   "sha1": "33305ddfd3ddebd91aee914f3509a28bc3de3d06"
  },
  {
+  "document_id": "790e07ca-cf31-5507-8d5e-2b3dcb8ae10a",
+  "anchor": "catholic-controversy/introduction/from-p4",
+  "collection": "medieval",
+  "title": "The Catholic Controversy",
+  "language": "la",
+  "words": 7,
+  "starts": "passive scandals ab extrinseco others ab",
+  "sha1": "0f47e17102217e1ad769eec15e740976c575cd9a"
+ },
+ {
+  "document_id": "790e07ca-cf31-5507-8d5e-2b3dcb8ae10a",
+  "anchor": "catholic-controversy/part-2/article-1/chapter-5/from-p13",
+  "collection": "medieval",
+  "title": "The Catholic Controversy",
+  "language": "fr",
+  "words": 16,
+  "starts": "french ceci est la coupe du",
+  "sha1": "d3369067aa635bd9bfeec7b343ca7381f5f1b1d8"
+ },
+ {
+  "document_id": "790e07ca-cf31-5507-8d5e-2b3dcb8ae10a",
+  "anchor": "catholic-controversy/part-2/article-1/chapter-7/from-p4",
+  "collection": "medieval",
+  "title": "The Catholic Controversy",
+  "language": "fr",
+  "words": 16,
+  "starts": "french cecy est la coupe du",
+  "sha1": "310fb139b1b90c3095a44496442612eb7d1da60c"
+ },
+ {
+  "document_id": "790e07ca-cf31-5507-8d5e-2b3dcb8ae10a",
+  "anchor": "catholic-controversy/part-2/article-1/chapter-8/from-p4",
+  "collection": "medieval",
+  "title": "The Catholic Controversy",
+  "language": "la",
+  "words": 8,
+  "starts": "hoc est corpus meum cecy est",
+  "sha1": "fc7cebc48505dc1fad4f43b8efaaeead4922faf3"
+ },
+ {
+  "document_id": "790e07ca-cf31-5507-8d5e-2b3dcb8ae10a",
+  "anchor": "catholic-controversy/part-2/article-4/chapter-3",
+  "collection": "medieval",
+  "title": "The Catholic Controversy",
+  "language": "la",
+  "words": 19,
+  "starts": "debebit episcopus aut concionator illum intolerabilem",
+  "sha1": "3eb09644c51ec37c680160c70ab77890ce4b4f47"
+ },
+ {
+  "document_id": "790e07ca-cf31-5507-8d5e-2b3dcb8ae10a",
+  "anchor": "catholic-controversy/part-2/article-6/chapter-14/from-p6",
+  "collection": "medieval",
+  "title": "The Catholic Controversy",
+  "language": "la",
+  "words": 23,
+  "starts": "vile words ego autem dico ad",
+  "sha1": "0144f6a567c14d06d9118f2a52fe64ecbaf22c3f"
+ },
+ {
+  "document_id": "7a557f0e-096c-5ddd-83db-23b508fe513e",
+  "anchor": "vigilanti-cura/11",
+  "collection": "encyclicals",
+  "title": "Vigilanti Cura",
+  "language": "la",
+  "words": 11,
+  "starts": "goods eternal sic transeamus per bona",
+  "sha1": "f5bf0263696dae3c0bfbec58aea87683e759cd3b"
+ },
+ {
   "document_id": "7b14f9f4-f2e0-5295-b5ad-1923a625a1b2",
   "anchor": "veritatis-splendor/116",
   "collection": "encyclicals",
@@ -2588,6 +2798,36 @@
   "words": 15,
   "starts": "themselves sins cum iam opera ipsa",
   "sha1": "214cdcc7a46241576d18231981f0487597a1b489"
+ },
+ {
+  "document_id": "7c506df3-80c6-54a5-b429-b35326190843",
+  "anchor": "in-praeclara-summorum/4/from-e8-2",
+  "collection": "encyclicals",
+  "title": "In Praeclara Summorum",
+  "language": "it",
+  "words": 6,
+  "starts": "una parte piu e meno altrove",
+  "sha1": "6d426ba8a0b281c7ba6887472723a526ab24ef6d"
+ },
+ {
+  "document_id": "7fdef699-54bf-57c8-bbed-421785606afb",
+  "anchor": "apostolic-letter-for-the-fourth-centenary-of-the-union-of-brest/5",
+  "collection": "papal-documents",
+  "title": "Apostolic Letter for the Fourth Centenary of the Union of Brest",
+  "language": "la",
+  "words": 6,
+  "starts": "encyclical letter ut unum sint published",
+  "sha1": "dcd91d57618430dc0cdf91741a2fbcaad82aed19"
+ },
+ {
+  "document_id": "7fdef699-54bf-57c8-bbed-421785606afb",
+  "anchor": "apostolic-letter-for-the-fourth-centenary-of-the-union-of-brest/6",
+  "collection": "papal-documents",
+  "title": "Apostolic Letter for the Fourth Centenary of the Union of Brest",
+  "language": "la",
+  "words": 5,
+  "starts": "encyclical letter ut unum sint",
+  "sha1": "b8fc4a73b652914cc48908505a3e1a32404b296b"
  },
  {
   "document_id": "82d38756-6fba-5af7-9905-fd508a620f38",
@@ -2730,6 +2970,16 @@
   "sha1": "865da599b0119d9a28abbaea2aa0e17f8ea7c205"
  },
  {
+  "document_id": "93b3297a-9e0c-54e0-b77c-c0515d1fd8ce",
+  "anchor": "authenticum-charismatis/7",
+  "collection": "church-law",
+  "title": "Authenticum Charismatis",
+  "language": "la",
+  "words": 17,
+  "starts": "suo quisque territorio instituta vitae consecratae",
+  "sha1": "ed78387bf410f602d397ab93884ba4be222909c3"
+ },
+ {
   "document_id": "946ade7c-cec3-58b9-9c11-a7fa89fe0c58",
   "anchor": "doctrinal-commentary-on-the-concluding-formula-of-the-professio-fidei/10",
   "collection": "roman-curia",
@@ -2738,6 +2988,116 @@
   "words": 5,
   "starts": "therefore tuto doceri non potest",
   "sha1": "fc999ea4b56e5dfac7a1d5dfb337a462b204b045"
+ },
+ {
+  "document_id": "9490505e-f6e5-51b8-8062-cb1e146f326a",
+  "anchor": "ix.ix",
+  "collection": "medieval",
+  "title": "The Fire of Love and The Mending of Life",
+  "language": "la",
+  "words": 9,
+  "starts": "corde meo abscondi eloquia tua ut",
+  "sha1": "055b01a4fe7a7381c31960b143130358082ca7a3"
+ },
+ {
+  "document_id": "9490505e-f6e5-51b8-8062-cb1e146f326a",
+  "anchor": "ix.vi/from-p10",
+  "collection": "medieval",
+  "title": "The Fire of Love and The Mending of Life",
+  "language": "la",
+  "words": 14,
+  "starts": "psalm beatus vir qui suffert tentationem",
+  "sha1": "10dd6a41436f7e298fa40487af8e76e6ef9269ab"
+ },
+ {
+  "document_id": "9490505e-f6e5-51b8-8062-cb1e146f326a",
+  "anchor": "ix.x",
+  "collection": "medieval",
+  "title": "The Fire of Love and The Mending of Life",
+  "language": "la",
+  "words": 16,
+  "starts": "job says si lotus fuero aquis",
+  "sha1": "2b913779a0d729715e6c9ba1ecbee97c82ff34d4"
+ },
+ {
+  "document_id": "9490505e-f6e5-51b8-8062-cb1e146f326a",
+  "anchor": "viii.i.vii/from-p10",
+  "collection": "medieval",
+  "title": "The Fire of Love and The Mending of Life",
+  "language": "la",
+  "words": 12,
+  "starts": "say laetati sumus pro diebus quibus",
+  "sha1": "246e4ab750a54e4762e28858111357fe4b4a4e02"
+ },
+ {
+  "document_id": "9490505e-f6e5-51b8-8062-cb1e146f326a",
+  "anchor": "viii.i.viii/from-p7",
+  "collection": "medieval",
+  "title": "The Fire of Love and The Mending of Life",
+  "language": "la",
+  "words": 9,
+  "starts": "protectionem eorum et ignem ut luceret",
+  "sha1": "af606f1d9fba9ef3ba3d254f9e5fbca68c8b343b"
+ },
+ {
+  "document_id": "9490505e-f6e5-51b8-8062-cb1e146f326a",
+  "anchor": "viii.i.xvii/from-p9",
+  "collection": "medieval",
+  "title": "The Fire of Love and The Mending of Life",
+  "language": "la",
+  "words": 6,
+  "starts": "captivitatem virtutem eorum et pulcritudinem eorum",
+  "sha1": "10b522118e45b227e520c746aa2f8df2e44498ed"
+ },
+ {
+  "document_id": "9490505e-f6e5-51b8-8062-cb1e146f326a",
+  "anchor": "viii.i.xvii/from-p9",
+  "collection": "medieval",
+  "title": "The Fire of Love and The Mending of Life",
+  "language": "la",
+  "words": 9,
+  "starts": "written anima mea liquefacta est ut",
+  "sha1": "66c8a3ae4f7a12637405c4da7fbc5538af294e0e"
+ },
+ {
+  "document_id": "9490505e-f6e5-51b8-8062-cb1e146f326a",
+  "anchor": "viii.i.xviii",
+  "collection": "medieval",
+  "title": "The Fire of Love and The Mending of Life",
+  "language": "la",
+  "words": 8,
+  "starts": "christ quod oportuit christum pati et",
+  "sha1": "204612631177965682d6b2649a5e3e1a6763ddcc"
+ },
+ {
+  "document_id": "9490505e-f6e5-51b8-8062-cb1e146f326a",
+  "anchor": "viii.i.xx",
+  "collection": "medieval",
+  "title": "The Fire of Love and The Mending of Life",
+  "language": "la",
+  "words": 15,
+  "starts": "apostle sine intermissione orate oportet enim",
+  "sha1": "62ee2bc3720667d97d54c7d6745a3072fcd03e10"
+ },
+ {
+  "document_id": "9490505e-f6e5-51b8-8062-cb1e146f326a",
+  "anchor": "viii.i.xxi",
+  "collection": "medieval",
+  "title": "The Fire of Love and The Mending of Life",
+  "language": "la",
+  "words": 11,
+  "starts": "apostle says unicuique nostrum data est",
+  "sha1": "e16545fc8c8f562f01563f717531867fc73ff764"
+ },
+ {
+  "document_id": "9490505e-f6e5-51b8-8062-cb1e146f326a",
+  "anchor": "viii.ii.ix/from-p15",
+  "collection": "medieval",
+  "title": "The Fire of Love and The Mending of Life",
+  "language": "la",
+  "words": 11,
+  "starts": "god’s works vir insipiens non cognoscet",
+  "sha1": "476b8fd4e8dbcb11b6710fea32377cb342eff63c"
  },
  {
   "document_id": "95f2b6c0-0997-5555-8ba3-86dde970c3bc",
@@ -3050,6 +3410,26 @@
   "sha1": "a1562a61a2cc7e8f9bb401712b4b16fd363f97ae"
  },
  {
+  "document_id": "96ab9cc8-6ce7-54ba-8a57-00f788bba24b",
+  "anchor": "le-pelerinage-de-lourdes/61",
+  "collection": "encyclicals",
+  "title": "Le Pèlerinage de Lourdes",
+  "language": "la",
+  "words": 33,
+  "starts": "rebus dubiis mariam cogita mariam invoces",
+  "sha1": "231edb8278640b31755e54e191e930b3a6b75f55"
+ },
+ {
+  "document_id": "96ab9cc8-6ce7-54ba-8a57-00f788bba24b",
+  "anchor": "le-pelerinage-de-lourdes/8",
+  "collection": "encyclicals",
+  "title": "Le Pèlerinage de Lourdes",
+  "language": "fr",
+  "words": 6,
+  "starts": "notre dame des vertus des miracles",
+  "sha1": "2884eea3362280d1288e150aea778ee1f2cdcbdc"
+ },
+ {
   "document_id": "96d72c6a-b005-5e96-9f7f-ceca57042078",
   "anchor": "vi.ii/from-p6",
   "collection": "medieval",
@@ -3270,6 +3650,16 @@
   "sha1": "fdad7b3fb1d72f82cfbf9d89d0863405d9604740"
  },
  {
+  "document_id": "a8eb4e86-693d-5c41-8961-910d72dd7884",
+  "anchor": "nova-impendet/8",
+  "collection": "encyclicals",
+  "title": "Nova Impendet",
+  "language": "fr",
+  "words": 6,
+  "starts": "predecessor adhortatio des le debut aug",
+  "sha1": "0ad5a1a4d7b5c090e9931583081ca897a6656994"
+ },
+ {
   "document_id": "ac631895-7788-51bb-ad62-8dc1992a7895",
   "anchor": "iuvenescit-ecclesia/21",
   "collection": "roman-curia",
@@ -3298,6 +3688,16 @@
   "words": 20,
   "starts": "mountain ab ipso domino familiarissime celebrata",
   "sha1": "b191739a4b3e9b3f174f1afcf1fb9e492119b1a1"
+ },
+ {
+  "document_id": "b7080260-e46c-57c0-82eb-9d9bfd336f41",
+  "anchor": "u1",
+  "collection": "medieval",
+  "title": "The Abiding Presence of the Holy Ghost in the Soul",
+  "language": "fr",
+  "words": 13,
+  "starts": "de l'inhabitation du s esprit dans",
+  "sha1": "9a33f29b1c0d57053bb33abb7347e1d2616a01a8"
  },
  {
   "document_id": "b9d4a449-5cbd-516e-a7e7-f0b30e5f1754",
@@ -3368,6 +3768,16 @@
   "words": 12,
   "starts": "said thus omnes gentes quasi non",
   "sha1": "5cef0ff2174af908cf48f481a4c7820ec22b00af"
+ },
+ {
+  "document_id": "bff994b4-106c-5178-8c23-72e0e4a6ce3d",
+  "anchor": "iv.viii.vii",
+  "collection": "church-fathers",
+  "title": "Against the Epistle of Manichaeus Called Fundamental",
+  "language": "la",
+  "words": 11,
+  "starts": "one existence non quia unus est",
+  "sha1": "199e2fc621711397fd3a3dc209d49cc265a4d45a"
  },
  {
   "document_id": "c254a3b6-c2cd-5425-8205-a447b91c0bdb",
@@ -3468,6 +3878,46 @@
   "words": 27,
   "starts": "love io dico che pensando al",
   "sha1": "3fdbeee66bfdee10c14ad84ed13e7b6fb5f0c85b"
+ },
+ {
+  "document_id": "cfd0a050-3b21-522f-bbbf-230bc08a48a4",
+  "anchor": "depuis-le-jour/2",
+  "collection": "encyclicals",
+  "title": "Depuis le Jour",
+  "language": "fr",
+  "words": 5,
+  "starts": "words au milieu des sollicitudes",
+  "sha1": "b6cdf6e81ad87cfdef2da1eff57aaa6ccbc6a24e"
+ },
+ {
+  "document_id": "cfd0a050-3b21-522f-bbbf-230bc08a48a4",
+  "anchor": "depuis-le-jour/35",
+  "collection": "encyclicals",
+  "title": "Depuis le Jour",
+  "language": "la",
+  "words": 14,
+  "starts": "praelium ipsi autem non erant de",
+  "sha1": "52a3204083d8002a7efe51ce7c03a15ce26c8da3"
+ },
+ {
+  "document_id": "cfd0a050-3b21-522f-bbbf-230bc08a48a4",
+  "anchor": "depuis-le-jour/35",
+  "collection": "encyclicals",
+  "title": "Depuis le Jour",
+  "language": "la",
+  "words": 9,
+  "starts": "bello dum volunt fortiter faccre dum",
+  "sha1": "987293e62e3845fb7fddfa1ffbf3e9e31f79690c"
+ },
+ {
+  "document_id": "cfd0a050-3b21-522f-bbbf-230bc08a48a4",
+  "anchor": "depuis-le-jour/44",
+  "collection": "encyclicals",
+  "title": "Depuis le Jour",
+  "language": "la",
+  "words": 12,
+  "starts": "blame qui ex adverso est vereatur",
+  "sha1": "54e43e89fd6b4dd86b2cddf6d7a4e0a826fe2a72"
  },
  {
   "document_id": "d318fc4d-d118-50ff-ac03-f90e4d149c01",
@@ -3590,6 +4040,176 @@
   "sha1": "cee9b0812a54d998d5ac90ec580a3633576064aa"
  },
  {
+  "document_id": "ddbc7996-a591-52de-b7b1-32db5561afc7",
+  "anchor": "u6",
+  "collection": "medieval",
+  "title": "Lourdes",
+  "language": "fr",
+  "words": 9,
+  "starts": "multitudinous answer vous êtes la résurrection",
+  "sha1": "2a924e88c80c3ce1522302b5bd35769ab6f17884"
+ },
+ {
+  "document_id": "ddbc7996-a591-52de-b7b1-32db5561afc7",
+  "anchor": "u6",
+  "collection": "medieval",
+  "title": "Lourdes",
+  "language": "fr",
+  "words": 13,
+  "starts": "mother mère du sauveur priez pour",
+  "sha1": "4afd85f532d2df7533d62411672c977c89379bde"
+ },
+ {
+  "document_id": "ddbc7996-a591-52de-b7b1-32db5561afc7",
+  "anchor": "u6",
+  "collection": "medieval",
+  "title": "Lourdes",
+  "language": "fr",
+  "words": 27,
+  "starts": "people sauvez nous jésus nous périssons",
+  "sha1": "51fe97123af5f2321d05e49a88428939cb785d95"
+ },
+ {
+  "document_id": "ddbc7996-a591-52de-b7b1-32db5561afc7",
+  "anchor": "u6",
+  "collection": "medieval",
+  "title": "Lourdes",
+  "language": "fr",
+  "words": 16,
+  "starts": "throne mère du sauveur priez pour",
+  "sha1": "8579857e98d49ce58c79d191b358ec1cf62cd9c9"
+ },
+ {
+  "document_id": "ddbc7996-a591-52de-b7b1-32db5561afc7",
+  "anchor": "u6",
+  "collection": "medieval",
+  "title": "Lourdes",
+  "language": "fr",
+  "words": 6,
+  "starts": "priest seigneur nous vous aimons answered",
+  "sha1": "8eaf7306786312980b37b27e92f6c8788ef452ce"
+ },
+ {
+  "document_id": "ddbc7996-a591-52de-b7b1-32db5561afc7",
+  "anchor": "u6",
+  "collection": "medieval",
+  "title": "Lourdes",
+  "language": "fr",
+  "words": 8,
+  "starts": "passionate voice seigneur nous vous adorons",
+  "sha1": "b42b6423a114f52ab166adcd432125bc807d8692"
+ },
+ {
+  "document_id": "ddbc7996-a591-52de-b7b1-32db5561afc7",
+  "anchor": "u6",
+  "collection": "medieval",
+  "title": "Lourdes",
+  "language": "fr",
+  "words": 10,
+  "starts": "huge response nous vous adorons seigneur",
+  "sha1": "bb8377693df8a175e47ad66a45613ff0c3bd01c9"
+ },
+ {
+  "document_id": "ddbc7996-a591-52de-b7b1-32db5561afc7",
+  "anchor": "u6/from-p151",
+  "collection": "medieval",
+  "title": "Lourdes",
+  "language": "la",
+  "words": 7,
+  "starts": "joy je suis guéri je suis",
+  "sha1": "2caf029edeefeb27524f0f08fc0f5c3a065f0357"
+ },
+ {
+  "document_id": "ddbc7996-a591-52de-b7b1-32db5561afc7",
+  "anchor": "u6/from-p151",
+  "collection": "medieval",
+  "title": "Lourdes",
+  "language": "fr",
+  "words": 10,
+  "starts": "mercy jésus ayez pitié de nous",
+  "sha1": "b7134a8043d1e862252a0b0ef820c052810b9aac"
+ },
+ {
+  "document_id": "ddbc7996-a591-52de-b7b1-32db5561afc7",
+  "anchor": "u6/from-p151",
+  "collection": "medieval",
+  "title": "Lourdes",
+  "language": "fr",
+  "words": 9,
+  "starts": "thunder ayez pitié de nous ayez",
+  "sha1": "ec5da95e264e23667419a382c59000c4e10b3fdb"
+ },
+ {
+  "document_id": "ddbc7996-a591-52de-b7b1-32db5561afc7",
+  "anchor": "u7/from-p182",
+  "collection": "medieval",
+  "title": "Lourdes",
+  "language": "fr",
+  "words": 10,
+  "starts": "ended conçue sans péché priez pour",
+  "sha1": "a46cc3c694c0885ded0fd7b85728afe7156debec"
+ },
+ {
+  "document_id": "ddbc7996-a591-52de-b7b1-32db5561afc7",
+  "anchor": "u8",
+  "collection": "medieval",
+  "title": "Lourdes",
+  "language": "fr",
+  "words": 9,
+  "starts": "triumphant thankfulness vous êtes la résurrection",
+  "sha1": "39f703a45886c7728eca19fef3de56f794a935af"
+ },
+ {
+  "document_id": "ddbc7996-a591-52de-b7b1-32db5561afc7",
+  "anchor": "u8",
+  "collection": "medieval",
+  "title": "Lourdes",
+  "language": "fr",
+  "words": 10,
+  "starts": "infinitely moving plea seigneur celui qui",
+  "sha1": "48fe1aa9dfb8903e25d48562d9b73f73f1e0fd04"
+ },
+ {
+  "document_id": "ddbc7996-a591-52de-b7b1-32db5561afc7",
+  "anchor": "u8",
+  "collection": "medieval",
+  "title": "Lourdes",
+  "language": "fr",
+  "words": 9,
+  "starts": "seigneur faites que je marche seigneur",
+  "sha1": "d940a40bf2628d8008e51c59f49a5dab0dc87efd"
+ },
+ {
+  "document_id": "ddbc7996-a591-52de-b7b1-32db5561afc7",
+  "anchor": "u8",
+  "collection": "medieval",
+  "title": "Lourdes",
+  "language": "fr",
+  "words": 8,
+  "starts": "hands clapped voices shouted un miracle",
+  "sha1": "e7317d0d22fb29dcabcc6c667d0eafd274b49763"
+ },
+ {
+  "document_id": "ddbc7996-a591-52de-b7b1-32db5561afc7",
+  "anchor": "u8/from-p209",
+  "collection": "medieval",
+  "title": "Lourdes",
+  "language": "fr",
+  "words": 12,
+  "starts": "near enough seigneur guérissez nos malades",
+  "sha1": "ed555a8075c04c44517ab72f8623962bed81cd87"
+ },
+ {
+  "document_id": "ddc08fd0-4798-5430-9b2f-34d537f0c433",
+  "anchor": "apostolic-letter-for-the-third-centenary-of-the-union-of-the-greek-catholic-church-of-romania/12",
+  "collection": "papal-documents",
+  "title": "Apostolic Letter for the Third Centenary of the Union of the Greek-Catholic Church of Romania",
+  "language": "la",
+  "words": 7,
+  "starts": "christ cf encyclical ut unum sint",
+  "sha1": "efd20da5151ee55f4fa6cf769210f91d8220faf3"
+ },
+ {
   "document_id": "dddc9eb5-4c5a-55a2-9202-f93453fe900e",
   "anchor": "inter-multiplices/7",
   "collection": "encyclicals",
@@ -3600,6 +4220,16 @@
   "sha1": "cbca284b42c2fca66153dfcaaddf55e0bd94e796"
  },
  {
+  "document_id": "e0d3bf3c-3342-5290-85f1-b705fde923fc",
+  "anchor": "apostolic-letter-for-the-1700th-anniversary-of-the-baptism-of-the-armenian-people/8",
+  "collection": "papal-documents",
+  "title": "Apostolic Letter for the 1700th Anniversary of the Baptism of the Armenian People",
+  "language": "la",
+  "words": 5,
+  "starts": "christ's command ut unum sint",
+  "sha1": "a003b6dbdd26562f75b9bf03d66003f6039af22b"
+ },
+ {
   "document_id": "e33e591b-9e2e-5059-974f-28c8e4ab6aae",
   "anchor": "council-of-trent/session-23/decree-on-reformation/chapter-6",
   "collection": "councils",
@@ -3608,6 +4238,46 @@
   "words": 5,
   "starts": "begins clerici qui cum unicis",
   "sha1": "8333882171f7a60abdf93b6080e9c62690f7e5bc"
+ },
+ {
+  "document_id": "e37bd284-2d07-5253-9cbc-2fd37d158f90",
+  "anchor": "veritatis-gaudium/preface-9",
+  "collection": "church-law",
+  "title": "Veritatis Gaudium",
+  "language": "it",
+  "words": 12,
+  "starts": "peace sciences studi giudaici e relazioni",
+  "sha1": "e017ef03d4dfa049f245274625927cedf984f391"
+ },
+ {
+  "document_id": "e855ebc6-71d5-5800-ac93-204bb3ca3e1a",
+  "anchor": "u4/from-p228",
+  "collection": "medieval",
+  "title": "Europe and the Faith",
+  "language": "la",
+  "words": 6,
+  "starts": "teutonic non roman therefore non catholic",
+  "sha1": "bdbab29b9c6ecf305ac279a93cc88067dc541c68"
+ },
+ {
+  "document_id": "eaff0614-6667-5bf8-86a5-0c188f2781a6",
+  "anchor": "u12/from-p419-2",
+  "collection": "medieval",
+  "title": "Moral Philosophy: Ethics, Deontology and Natural Law",
+  "language": "it",
+  "words": 10,
+  "starts": "b gorgias rep b phaedo e",
+  "sha1": "6ae2daa6bad90e74a3ccb89269ce8d8b815af39a"
+ },
+ {
+  "document_id": "eaff0614-6667-5bf8-86a5-0c188f2781a6",
+  "anchor": "u3",
+  "collection": "medieval",
+  "title": "Moral Philosophy: Ethics, Deontology and Natural Law",
+  "language": "la",
+  "words": 8,
+  "starts": "telos st thomas ea quae sunt",
+  "sha1": "6e88a32dcde8240f4d50f4e87167a1a981d36a87"
  },
  {
   "document_id": "eb423a0c-1058-5124-ac7e-c5ab377b9ed4",

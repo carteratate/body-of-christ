@@ -24,7 +24,7 @@ _vendored = os.path.exists(os.path.join(_SRC, "manifest.json"))
 @pytest.mark.skipif(not _vendored, reason="papal-documents not vendored")
 def test_all_documents_produce_passages():
     docs = build_documents()
-    assert len(docs) == 28     # 27 from the manifest (12 from the papal coverage plan, phase 1), and Inter Cunctas from its printing (5.9)
+    assert len(docs) == 73     # 64 from the manifest (12 from the papal coverage plan's phase 1, 37 from phase 2, Vultum Dei Quaerere among them), Inter Cunctas from its printing (5.9), and 8 from Benziger's 1903 printing (phase 4)
     for d in docs:
         assert d.passages, f"{d.title} produced no passages"
 

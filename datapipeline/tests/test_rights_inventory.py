@@ -12,7 +12,7 @@ import rights_inventory as R
 ENTRIES = R.load()
 # md5 of the sorted document IDs of a master build, joined with commas: the 421 live
 # documents as of 0.2. A PR that changes the published document set updates it on purpose.
-LIVE_DOCUMENT_IDS_MD5 = "f49a2bc17a30fc31f017e499fe0d3d07"   # 725: 5.6b adds Patmore's Unknown Eros and Principle in Art to the Thompson branch's 723
+LIVE_DOCUMENT_IDS_MD5 = "873659b7e56ad43ad06927abc1fe0f25"   # 1030: 5.6b adds Coventry Patmore's The Unknown Eros and Principle in Art to #603's 1028
 
 
 def test_every_entry_has_required_fields_and_known_status():

@@ -1189,9 +1189,11 @@ from ocr.furniture import strip_side_notes  # noqa: E402
 
 
 def _eline(top, *words):
-    """A line of (text, x0, x1) words, as the djvu XML gives them."""
-    return Line(" ".join(w[0] for w in words), words[0][1], top, words[-1][2], top + 25,
-                edges=tuple((w[1], w[2]) for w in words))
+    """A line of (text, x0, x1[, top, bottom]) words, as the djvu XML gives them."""
+    return Line(" ".join(w[0] for w in words), words[0][1], top, words[-1][2],
+                max([top + 25] + [w[4] for w in words if len(w) > 3]),
+                edges=tuple((w[1], w[2]) for w in words),
+                spans=tuple((w[3], w[4]) if len(w) > 3 else (top, top + 25) for w in words))
 
 
 def _side_body(top, text="as he is tormented who falls into the hands of", x0=300):
@@ -1213,6 +1215,78 @@ def test_side_notes_go_from_either_margin_and_from_a_body_line_they_were_read_in
     assert kept[3].x1 == 1120 and len(kept[3].edges) == 6
     assert sorted(r.text for r in removed) == ["CHAP.", "Example of", "Samson."]
     assert {r.kind for r in removed} == {"side_note"}
+
+
+def test_a_side_note_records_where_it_stands_and_the_line_beside_it():
+    lines = [_side_body(100, "one two three four five six seven eight nine ten"),
+             _side_body(150, "eleven twelve thirteen fourteen fifteen sixteen seventeen x y z"),
+             _eline(150, ("Isa.", 60, 140), ("xliii.", 150, 260)),            # two lines
+             _eline(178, ("20,", 60, 110), ("21.", 120, 170)),
+             _side_body(200, "alpha beta gamma delta epsilon zeta eta theta iota kappa"),
+             _eline(250, *[(w, 300 + 140 * k, 420 + 140 * k)
+                           for k, w in enumerate("a b c d e f".split())],
+                    ("Jer.", 1700, 1800))]                                  # read into a line
+    kept, removed = strip_side_notes(Page(0, 2000, 3000, lines))
+    notes = {r.text: (r.top, r.bottom, r.beside) for r in removed}
+    # A note printed over two lines is one note, beside the line its first line overlaps.
+    assert notes["Isa. xliii. 20, 21."] == (150, 203, "eleven twelve thirteen fourteen fifteen "
+                                                      "sixteen seventeen x y z")
+    assert notes["Jer."][2] == "a b c d e f"
+    # A note further down the same margin is a note of its own.
+    lines.append(_eline(260, ("Ps.", 60, 140), ("ii.", 150, 200)))
+    _, removed = strip_side_notes(Page(0, 2000, 3000, lines))
+    assert sorted(r.text for r in removed) == ["Isa. xliii. 20, 21.", "Jer.", "Ps. ii."]
+
+
+def test_notes_close_together_in_different_ocr_blocks_or_margins_stay_apart():
+    from dataclasses import replace as with_
+    lines = [_side_body(100, "one two three four five six seven eight nine ten"),
+             _side_body(150, "eleven twelve thirteen fourteen fifteen sixteen seventeen x y z"),
+             _side_body(200, "alpha beta gamma delta epsilon zeta eta theta iota kappa"),
+             with_(_eline(150, ("Four", 60, 140), ("reasons", 150, 260)), block=7),
+             with_(_eline(178, ("1.", 60, 80), ("Guide.", 90, 170)), block=8),
+             # One OCR row with words in both margins: two notes.
+             with_(_eline(210, ("Ps.", 60, 140), ("ii.", 150, 200), ("8.", 1700, 1740),
+                           ("Hidden", 1750, 1900)), block=9)]
+    _, removed = strip_side_notes(Page(0, 2000, 3000, lines))
+    assert sorted(r.text for r in removed) == ["1. Guide.", "8. Hidden", "Four reasons", "Ps. ii."]
+    # But one note the OCR split into blocks, its lines tight together, is one note
+    # (Ascent, leaf 203).
+    lines = [_side_body(800 + 50 * k) for k in range(6)] + [
+        with_(_eline(823, ("Examples", 60, 160), ("of", 170, 200)), block=2),
+        with_(_eline(852, ("Jeremias", 60, 160), ("and", 170, 210)), block=3),
+        with_(_eline(881, ("Jonas,", 60, 140)), block=4)]
+    _, removed = strip_side_notes(Page(0, 2000, 3000, lines))
+    assert [r.text for r in removed] == ["Examples of Jeremias and Jonas,"]
+
+
+def test_a_note_read_into_a_line_keeps_its_own_box_and_the_line_it_overlaps_most():
+    lines = [_side_body(150, "one two three four five six seven eight nine ten"),
+             _side_body(197, "alpha beta gamma delta epsilon zeta eta theta iota kappa"),
+             _eline(170, ("Ps.", 60, 140, 170, 210), ("xl.", 150, 230, 170, 210)),
+             _eline(260, *[(w, 300 + 140 * k, 420 + 140 * k, 260, 330)
+                           for k, w in enumerate("a b c d e f".split())],
+                    ("Jer.", 1700, 1800, 262, 290))]
+    _, removed = strip_side_notes(Page(0, 2000, 3000, lines))
+    notes = {r.text: r for r in removed}
+    # 170–210 overlaps the line at 150–175 by 5 and the one at 197–222 by 13: that one.
+    assert notes["Ps. xl."].beside.startswith("alpha beta")
+    assert (notes["Jer."].top, notes["Jer."].bottom) == (262, 290)
+
+
+def test_a_line_a_margin_word_was_taken_from_competes_by_its_own_words():
+    # The first body line's OCR box ran down to 210 with a margin word read into it; once
+    # that word goes, a note at 192-209 stands beside the second line (195-215).
+    first = _eline(150, *[(w, 300 + 140 * k, 420 + 140 * k, 150, 175)
+                          for k, w in enumerate("one two three four five six".split())],
+                   ("Ps.", 1700, 1800, 185, 210))
+    second = _eline(195, *[(w, 300 + 140 * k, 420 + 140 * k, 195, 215)
+                           for k, w in enumerate("alpha beta gamma delta epsilon zeta".split())])
+    lines = [_side_body(100), first, second, _side_body(250), _side_body(300),
+             _eline(192, ("xl.", 60, 140, 192, 209))]
+    _, removed = strip_side_notes(Page(0, 2000, 3000, lines))
+    notes = {r.text: r for r in removed}
+    assert notes["xl."].beside == "alpha beta gamma delta epsilon zeta"
 
 
 def test_a_page_too_short_to_measure_keeps_its_lines():
@@ -1238,3 +1312,45 @@ def test_the_check_page_shows_a_stale_verdict_as_to_check_again(workdir, sources
     assert page.count("<span class=done>Matches</span>") == 1
     assert page.count("Check again (text changed)") == 1
     assert page.index(f"{ids[1]}, ") < page.index("Check again (text changed)")
+
+
+def test_the_check_page_shows_how_readers_will_see_a_passage(workdir, sources, monkeypatch):
+    import dataclasses
+    from types import SimpleNamespace
+
+    from ocr.serve import render
+    from ocr.work import baseline_text
+    baseline = baseline_text(workdir.config.baseline, sources=sources)
+    monkeypatch.setattr("ocr.serve.evaluate", lambda w: evaluate(w, baseline))
+    seen = {}
+
+    def view(data, passage_id):
+        seen["passages"] = len(data["passages"])
+        seen["gate"] = data["gate"]
+        return [("BOOK I.", "heading"), ("“The beast shall honour Me.”", "text"),
+                ("OUR FATHER AMONG THE SAINTS", "dropped")]
+    monkeypatch.setattr("ocr.serve.import_module", lambda name: SimpleNamespace(view=view))
+    start_check(workdir, seed=7)
+    # Without a view the page is as before.
+    assert "How readers will see it" not in render([workdir])
+    workdir.config = dataclasses.replace(workdir.config, reader_view="ingest.anything:view")
+    page = render([workdir])
+    assert page.count("How readers will see it") == len(workdir.check()["sample"])
+    assert "<p class='heading'>BOOK I. <small>(heading)</small></p>" in page
+    assert "“The beast shall honour Me.”" in page and "<p class='dropped'>" in page
+    assert seen["passages"] == len(workdir.passages())
+    assert seen["gate"] == evaluate(workdir, baseline).status
+    # A view that fails says so, and the check goes on.
+
+    def broken(data, passage_id):
+        raise ValueError("no chapter opens here")
+    monkeypatch.setattr("ocr.serve.import_module", lambda name: SimpleNamespace(view=broken))
+    page = render([workdir])
+    assert "How readers will see it: unavailable" in page and "no chapter opens here" in page
+    assert page.count("<button name=result value=matches>") == len(workdir.check()["sample"])
+    # So does one whose adapter will not load.
+
+    def missing(name):
+        raise ImportError("no module named ingest.anything")
+    monkeypatch.setattr("ocr.serve.import_module", missing)
+    assert "How readers will see it: unavailable" in render([workdir])

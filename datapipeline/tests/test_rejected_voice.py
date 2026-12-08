@@ -133,6 +133,10 @@ def test_check_passes_a_marked_range_and_a_summa_objection():
     summa = _doc(_p("q/1/p1", "Objection 1", "rejected"), _p("q/1/p2", "On the contrary"),
                  collection="summa")
     assert rv.check("summa", [summa], []) == {}
+    # Cyril's quotations of Nestorius and Theodore (LFC 47) are marked by their adapter.
+    nestorius = _doc(_p("five-tomes-against-nestorius/tome-1/p3", None, "rejected"),
+                     collection="church-fathers", doc_id=sorted(rv.ADAPTER_MARKED)[0])
+    assert rv.check("church-fathers", [nestorius], []) == {}
 
 
 def test_check_fails_each_wrong_passage():
