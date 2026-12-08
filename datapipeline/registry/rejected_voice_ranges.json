@@ -64,42 +64,6 @@
  },
  {
   "collection": "church-fathers",
-  "document_id": "3da5f47e-ca27-59f6-bc51-769bd062d219",
-  "title": "The Perpetual Virginity of Blessed Mary",
-  "first_anchor": "vi.v/ch-p15",
-  "last_anchor": "vi.v/ch-p15",
-  "label": "Helvidius's argument, which Jerome refutes",
-  "basis": "Helvidius's argument against Mary's perpetual virginity, which Jerome quotes in order to refute it."
- },
- {
-  "collection": "church-fathers",
-  "document_id": "3da5f47e-ca27-59f6-bc51-769bd062d219",
-  "title": "The Perpetual Virginity of Blessed Mary",
-  "first_anchor": "vi.v/ch-p48",
-  "last_anchor": "vi.v/ch-p48",
-  "label": "Helvidius's argument, which Jerome refutes",
-  "basis": "Helvidius's argument against Mary's perpetual virginity, which Jerome quotes in order to refute it."
- },
- {
-  "collection": "church-fathers",
-  "document_id": "3da5f47e-ca27-59f6-bc51-769bd062d219",
-  "title": "The Perpetual Virginity of Blessed Mary",
-  "first_anchor": "vi.v/ch-p61",
-  "last_anchor": "vi.v/ch-p61",
-  "label": "Helvidius's argument, which Jerome refutes",
-  "basis": "Helvidius's argument against Mary's perpetual virginity, which Jerome quotes in order to refute it."
- },
- {
-  "collection": "church-fathers",
-  "document_id": "505ff063-11d5-5128-a580-f4b32b483ebf",
-  "title": "To Pammachius Against John of Jerusalem",
-  "first_anchor": "vi.viii/ch-p89",
-  "last_anchor": "vi.viii/ch-p89/from-vi.viii-p89-2",
-  "label": "Origen's teaching, which Jerome condemns",
-  "basis": "Origen's teaching, condemned by name at the Second Council of Constantinople (553), which Jerome quotes in order to condemn it."
- },
- {
-  "collection": "church-fathers",
   "document_id": "356dc154-3690-5eba-80b0-61dd00b0e7ea",
   "title": "On Baptism, Against the Donatists",
   "first_anchor": "v.iv.iv.ii",
@@ -880,6 +844,42 @@
   "last_anchor": "v.iv.ix.xlix",
   "label": "Cyprian, on rebaptism; answered by Augustine",
   "basis": "Cyprian's sentence at the Council of Carthage (256), on rebaptizing those baptized by heretics, which Augustine quotes in order to answer it; the work answers it in what follows."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "3da5f47e-ca27-59f6-bc51-769bd062d219",
+  "title": "The Perpetual Virginity of Blessed Mary",
+  "first_anchor": "vi.v/ch-p15",
+  "last_anchor": "vi.v/ch-p15",
+  "label": "Helvidius's argument, which Jerome refutes",
+  "basis": "Helvidius's argument against Mary's perpetual virginity, which Jerome quotes in order to refute it."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "3da5f47e-ca27-59f6-bc51-769bd062d219",
+  "title": "The Perpetual Virginity of Blessed Mary",
+  "first_anchor": "vi.v/ch-p48",
+  "last_anchor": "vi.v/ch-p48",
+  "label": "Helvidius's argument, which Jerome refutes",
+  "basis": "Helvidius's argument against Mary's perpetual virginity, which Jerome quotes in order to refute it."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "3da5f47e-ca27-59f6-bc51-769bd062d219",
+  "title": "The Perpetual Virginity of Blessed Mary",
+  "first_anchor": "vi.v/ch-p61",
+  "last_anchor": "vi.v/ch-p61",
+  "label": "Helvidius's argument, which Jerome refutes",
+  "basis": "Helvidius's argument against Mary's perpetual virginity, which Jerome quotes in order to refute it."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "505ff063-11d5-5128-a580-f4b32b483ebf",
+  "title": "To Pammachius Against John of Jerusalem",
+  "first_anchor": "vi.viii/ch-p89",
+  "last_anchor": "vi.viii/ch-p89/from-vi.viii-p89-2",
+  "label": "Origen's teaching, which Jerome condemns",
+  "basis": "Origen's teaching, condemned by name at the Second Council of Constantinople (553), which Jerome quotes in order to condemn it."
  },
  {
   "collection": "church-fathers",
@@ -2530,6 +2530,42 @@
  },
  {
   "collection": "church-fathers",
+  "document_id": "ee2b95d5-e490-5ac3-82df-d287be5f0bf6",
+  "title": "Concerning the Nature of Good, Against the Manichaeans",
+  "first_anchor": "iv.x.xliv/from-p2b",
+  "last_anchor": "iv.x.xliv/from-p2b",
+  "label": "Mani, the Fundamental Epistle; answered by Augustine",
+  "basis": "Mani's own words, from the Fundamental Epistle, which Augustine quotes in order to refute them; the work answers them in what follows."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "ee2b95d5-e490-5ac3-82df-d287be5f0bf6",
+  "title": "Concerning the Nature of Good, Against the Manichaeans",
+  "first_anchor": "iv.x.xliv/from-p2d",
+  "last_anchor": "iv.x.xliv/from-p2d",
+  "label": "Mani, the Fundamental Epistle; answered by Augustine",
+  "basis": "Mani's own words, from the Fundamental Epistle, which Augustine quotes in order to refute them; the work answers them in what follows."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "ee2b95d5-e490-5ac3-82df-d287be5f0bf6",
+  "title": "Concerning the Nature of Good, Against the Manichaeans",
+  "first_anchor": "iv.x.xlvi/from-p2b",
+  "last_anchor": "iv.x.xlvi/from-p2b",
+  "label": "Mani, the Fundamental Epistle; answered by Augustine",
+  "basis": "Mani's own words, from the Fundamental Epistle, which Augustine quotes in order to refute them; the work answers them in what follows."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "ee2b95d5-e490-5ac3-82df-d287be5f0bf6",
+  "title": "Concerning the Nature of Good, Against the Manichaeans",
+  "first_anchor": "iv.x.xlviii/from-p2b",
+  "last_anchor": "iv.x.xlviii/from-p2b",
+  "label": "Mani, the Fundamental Epistle; answered by Augustine",
+  "basis": "Mani's own words, from the Fundamental Epistle, which Augustine quotes in order to refute them; the work answers them in what follows."
+ },
+ {
+  "collection": "church-fathers",
   "document_id": "ef195a1c-a778-5146-a0fa-df7451434beb",
   "title": "Against Jovinianus",
   "first_anchor": "vi.vi.I/ch-p24",
@@ -2590,42 +2626,6 @@
   "last_anchor": "vi.vi.II/ch-p225",
   "label": "Jovinian's teaching, which Jerome refutes",
   "basis": "Jovinian's own words, condemned by Pope Siricius (390), which Jerome quotes in order to refute them; the work answers them in what follows."
- },
- {
-  "collection": "church-fathers",
-  "document_id": "ee2b95d5-e490-5ac3-82df-d287be5f0bf6",
-  "title": "Concerning the Nature of Good, Against the Manichaeans",
-  "first_anchor": "iv.x.xliv/from-p2b",
-  "last_anchor": "iv.x.xliv/from-p2b",
-  "label": "Mani, the Fundamental Epistle; answered by Augustine",
-  "basis": "Mani's own words, from the Fundamental Epistle, which Augustine quotes in order to refute them; the work answers them in what follows."
- },
- {
-  "collection": "church-fathers",
-  "document_id": "ee2b95d5-e490-5ac3-82df-d287be5f0bf6",
-  "title": "Concerning the Nature of Good, Against the Manichaeans",
-  "first_anchor": "iv.x.xliv/from-p2d",
-  "last_anchor": "iv.x.xliv/from-p2d",
-  "label": "Mani, the Fundamental Epistle; answered by Augustine",
-  "basis": "Mani's own words, from the Fundamental Epistle, which Augustine quotes in order to refute them; the work answers them in what follows."
- },
- {
-  "collection": "church-fathers",
-  "document_id": "ee2b95d5-e490-5ac3-82df-d287be5f0bf6",
-  "title": "Concerning the Nature of Good, Against the Manichaeans",
-  "first_anchor": "iv.x.xlvi/from-p2b",
-  "last_anchor": "iv.x.xlvi/from-p2b",
-  "label": "Mani, the Fundamental Epistle; answered by Augustine",
-  "basis": "Mani's own words, from the Fundamental Epistle, which Augustine quotes in order to refute them; the work answers them in what follows."
- },
- {
-  "collection": "church-fathers",
-  "document_id": "ee2b95d5-e490-5ac3-82df-d287be5f0bf6",
-  "title": "Concerning the Nature of Good, Against the Manichaeans",
-  "first_anchor": "iv.x.xlviii/from-p2b",
-  "last_anchor": "iv.x.xlviii/from-p2b",
-  "label": "Mani, the Fundamental Epistle; answered by Augustine",
-  "basis": "Mani's own words, from the Fundamental Epistle, which Augustine quotes in order to refute them; the work answers them in what follows."
  },
  {
   "collection": "church-fathers",
