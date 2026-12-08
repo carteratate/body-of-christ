@@ -33,7 +33,7 @@ from ingest.common import (_block_text, _build_parent_map, _cf_skippable, _strip
 from ingest.editorial import (PLAIN_CALLERS, RULE_LINE, Editor, Removed, _cut_brackets, _norm,
                                _record, span_sha1, strip_editorial_lines)
 from ingest.editorial_keep import QuoteEdit, kept_quotes
-from ingest import npnf204, npnf206, npnf209, stromata_chadwick
+from ingest import npnf204, npnf205, npnf206, npnf209, stromata_chadwick
 from ingest.thml_doc import (LABEL_MAX_CHARS, ChapterPlan, _chapter_label, _clip,
                              distinct_titles, make_doc)
 
@@ -210,6 +210,39 @@ NPNF_WORKS = {
                  style="orations", works=True),
         NpnfWork("iv", "Gregory of Nazianzus", "Select Letters", skip=_NPNF207_SKIP,
                  letters=True, style="letters207"),
+    ),
+    # NPNF2-05 (5.6a part 2): Gregory of Nyssa. The editors' introductions, notes,
+    # arguments and summaries over a work are their own divs and are not read; the title
+    # pages and prolegomena stand outside the works.
+    "npnf205.xml": (
+        NpnfWork("viii.i", "Gregory of Nyssa", "Against Eunomius", style="nyssa",
+                 groups=(("viii.i.i", ("viii.i.i", "Letter I")),
+                         ("viii.i.ii", ("viii.i.ii", "Letter II")),
+                         # Book I's first section opens the treatise.
+                         ("viii.i.iii.i", ("viii.i.iii", "Against Eunomius")))),
+        NpnfWork("viii.ii", "Gregory of Nyssa", "Answer to Eunomius' Second Book",
+                 skip=frozenset({"viii.ii.i"}), style="nyssa"),
+        NpnfWork("viii.iii", "Gregory of Nyssa",
+                 "On the Holy Spirit, Against the Followers of Macedonius", style="nyssa"),
+        NpnfWork("viii.iv", "Gregory of Nyssa", "On the Holy Trinity, to Eustathius",
+                 style="nyssa"),
+        NpnfWork("viii.v", "Gregory of Nyssa", "On \u201cNot Three Gods,\u201d to Ablabius",
+                 style="nyssa"),
+        NpnfWork("viii.vi", "Gregory of Nyssa", "On the Faith, to Simplicius", style="nyssa"),
+        NpnfWork("ix.ii", "Gregory of Nyssa", "On Virginity", skip=frozenset({"ix.ii.i"}),
+                 style="nyssa"),
+        NpnfWork("ix.iii", "Gregory of Nyssa", "On Infants' Early Deaths", style="nyssa"),
+        NpnfWork("ix.iv", "Gregory of Nyssa", "On Pilgrimages", style="nyssa"),
+        NpnfWork("x.ii", "Gregory of Nyssa", "On the Making of Man",
+                 skip=frozenset({"x.ii.i"}), style="nyssa"),
+        NpnfWork("x.iii", "Gregory of Nyssa", "On the Soul and the Resurrection",
+                 skip=frozenset({"x.iii.i"}), style="nyssa"),
+        NpnfWork("xi.ii", "Gregory of Nyssa", "The Great Catechism",
+                 skip=frozenset({"xi.ii.i"}), style="nyssa"),
+        NpnfWork("xii.ii", "Gregory of Nyssa", "Funeral Oration on Meletius", style="nyssa"),
+        NpnfWork("xii.iii", "Gregory of Nyssa", "On the Baptism of Christ", style="nyssa"),
+        NpnfWork("xiii", "Gregory of Nyssa", "Letters of Gregory of Nyssa",
+                 skip=frozenset({"xiii.i"}), letters=True, style="nyssa"),
     ),
     "npnf208.xml": (
         NpnfWork("vii", "Basil", "On the Holy Spirit", skip=frozenset({"vii.i"})),
@@ -453,7 +486,9 @@ NPNF_WORKS = {
 # Works inside a document another author wrote (`NpnfWork.groups`), by work key: the
 # Fourth Discourse, which Quasten does not give to Athanasius; NPNF2-13's Epiphany hymns
 # XIII to XV, dialogue poems none give Ephrem (Brock, Brief Guide; Carter, 5 Dec 2026).
-_GROUP_AUTHORS = {"xxi.ii.vi.i": "Pseudo-Athanasius", "iii.vi.xiv": "Pseudo-Ephrem"}
+_GROUP_AUTHORS = {"xxi.ii.vi.i": "Pseudo-Athanasius", "iii.vi.xiv": "Pseudo-Ephrem",
+                  # NPNF2-05: Peter of Sebaste's reply to Gregory, before Against Eunomius.
+                  "viii.i.ii": "Peter of Sebaste"}
 # A letter part of which is another writer's, cut into a work of its own at the paragraph
 # that opens that part, by (file, letter div): (first paragraph id, the part's label).
 # Letter 197's second section, on the relics of Dionysius of Milan, is not Basil's
@@ -565,6 +600,8 @@ _NPNF_KEPT_BRACKETS = {
     ("npnf101.xml", "vii.1.XXVIII-p8"): ("[the LXX.]",)}
 _NPNF_NOTE_BRACKET = re.compile(r"^\[(?:See |N\.B\.|A long passage|al\.,|as we said above"
                                 r"|Other signatures\]|Also\]$"
+                                # NPNF2-05's editor in Gregory's Letter XIII (Pasquali 18).
+                                r"|What follows is unintelligible"
                                 # NPNF2-09: Hilary's Latin word beside the rendering.
                                 r"|substantia\b"
                                 # NPNF2-06: Fremantle's references to Migne's numbering.
@@ -1696,7 +1733,12 @@ _NPNF_CASED = {("npnf109.xml", k): v for k, v in (
     ("xviii.v-p1", "To the beloved brother John, Innocent."),
     ("xviii.vi-p1", "Innocent, bishop, to presbyters and deacons, and to all the clergy and "
                     "people of the church of Constantinople, the brethren beloved who are "
-                    "subject to the bishop John, greeting."))}
+                    "subject to the bishop John, greeting."))} | {
+    # NPNF2-05: the address lines of Gregory's letter to Peter and Peter's reply, before
+    # Against Eunomius, from which CCEL took the divs' titles.
+    ("npnf205.xml", "viii.i.i-p3"): "Gregory to his brother Peter, Bishop of Sebasteia.",
+    ("npnf205.xml", "viii.i.ii-p2"): "To his most pious brother Gregory. Peter greeting in "
+                                     "the Lord."}
 # Transmitted titles the volume prints in a body paragraph's class (the Instructions).
 _CHRYSOSTOM_TITLES = frozenset({"ix.ii-p4", "ix.iii-p2"})
 _CHRYSOSTOM_NUMBER = re.compile(r"^(Book|Letter|Homily) ([IVXLC]+)\.?\s*(.*)$")
@@ -2510,6 +2552,12 @@ def _athanasius_head(filename, elem, parent_map=None) -> _Head:
                  list(h.headings), list(h.summaries), cut)
 
 
+def _nyssa_head(filename, elem, parent_map=None) -> _Head:
+    """A chapter's head in NPNF2-05 (`ingest.npnf205`)."""
+    h = npnf205.head(elem, parent_map)
+    return _Head(h.number, h.title, list(h.lines), list(h.notes))
+
+
 def _hilary_head(filename, elem, parent_map=None) -> _Head:
     """A chapter's head in NPNF2-09 (`ingest.npnf209`)."""
     h = npnf209.head(elem)
@@ -2527,7 +2575,7 @@ def _jerome_head(filename, elem, parent_map=None) -> _Head:
     return _Head(h.number, h.title, list(h.lines), list(h.notes))
 
 
-_HEADS = {"hilary": _hilary_head, "jerome": _jerome_head, "ephrem": _ephrem_head, "athanasius": _athanasius_head, "basil": _basil_head, "lectures": _lecture_head, "orations": _oration_head,
+_HEADS = {"nyssa": _nyssa_head, "hilary": _hilary_head, "jerome": _jerome_head, "ephrem": _ephrem_head, "athanasius": _athanasius_head, "basil": _basil_head, "lectures": _lecture_head, "orations": _oration_head,
           "letters207": _letter207_head, "ambrose": _ambrose_head, "leo": _leo_head,
           "pastoral": _pastoral_head, "register": _register_head,
           "chrysostom": _chrysostom_head, "dionysius": _dionysius_head,
@@ -2572,8 +2620,9 @@ def _npnf_document(filename, w: NpnfWork, work, parent_map):
     quotes = [q for q in kept_quotes(filename) if q.div in divs]
     editor.quotes = {q.anchor: q for q in quotes}
     order = {e.get("id"): k for k, e in enumerate(work.iter()) if e.get("id")}
-    if w.style == "athanasius" and any(c.tag in ("p", "verse") for c in work):
-        # NPNF2-04 prints some works as one div: its own text is the first chapter.
+    if w.style in ("athanasius", "nyssa") and any(c.tag in ("p", "verse") for c in work):
+        # NPNF2-04 and NPNF2-05 print some works as one div: its own text is the first
+        # chapter.
         items.insert(0, (None, work))
     pending = sorted(quotes, key=lambda q: order[q.div])
     for _, elem in items:
@@ -2592,6 +2641,16 @@ def _npnf_document(filename, w: NpnfWork, work, parent_map):
             works.append(Work(work_key=group[0], ordinal=len(works) + 1, title=group[1],
                               author=_GROUP_AUTHORS.get(group[0], w.author)))
         eid = elem.get("id")
+        if w.style == "nyssa" and eid in npnf205.PARTS:
+            # A run of another writer's words Gregory quotes: a work of its own (D6),
+            # labelled with the section it stands in.
+            q = npnf205.PARTS[eid]
+            works.append(Work(work_key=eid, ordinal=len(works) + 1, title=q.title,
+                              author=q.writer))
+            chapters.append((None, elem, ChapterPlan(
+                label=_clip(q.title), work_key=eid, work_label=head.number,
+                any_length=True, headings=marks)))
+            continue
         if w.style == "jerome" and eid in npnf206.PARTS:
             # A run of another writer's words Jerome quotes: a work of its own (D6).
             q = npnf206.PARTS[eid]
@@ -2933,6 +2992,8 @@ def _npnf_documents(filename, root, parent_map) -> list[Document]:
                 e.tail = " " + e.tail
     if filename == npnf204.FILE:
         npnf204.prepare(root, parent_map)
+    if filename == npnf205.FILE:
+        npnf205.prepare(root, parent_map)
     if filename == npnf206.FILE:
         npnf206.prepare(root, parent_map)
     if filename == npnf209.FILE:

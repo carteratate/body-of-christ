@@ -219,6 +219,14 @@ COUNTS = {
     ("De Synodis", "ii.iv.ii/s-p18"): 1,
     ("De Trinitate", "ii.v.ii.iv/s-p44"): 2,
     ("De Trinitate", "ii.v.ii.vi/s-p8"): 2,
+    # 5.6a part 2, NPNF2-05: Eunomius in Gregory of Nyssa's Against Eunomius (the rule for
+    # Jerome's opponents, Carter, 5 Dec 2026).
+    ("Against Eunomius", "viii.i.iii.xiii"): 1,
+    ("Against Eunomius", "viii.i.iii.xxiv"): 1,
+    ("Against Eunomius", "viii.i.iii.xxxiii/q-p10"): 1,
+    ("Against Eunomius", "viii.i.vi.iv/q-p11"): 1,
+    ("Against Eunomius", "viii.i.vii.ii/q-p7"): 3,
+    ("Against Eunomius", "viii.i.ix.iii"): 1,
 }
 
 

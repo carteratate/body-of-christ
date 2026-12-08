@@ -105,8 +105,9 @@ def test_split_passages_have_complete_reader_boundaries():
     # 204 with Jerome's letters, nine treatises and prefaces (NPNF2-06);
     # 205 with Augustine's Letters (NPNF1-01); 215 with his anti-Manichaean and
     # anti-Donatist works (NPNF1-04); 219 with Hilary's three and John of Damascus's
-    # Exposition (NPNF2-09); 232 with Augustine's anti-Pelagian works (NPNF1-05).
-    assert len(docs) == 232
+    # Exposition (NPNF2-09); 234 with Gregory of Nyssa's fifteen (NPNF2-05); 247 with
+    # Augustine's anti-Pelagian works (NPNF1-05).
+    assert len(docs) == 247
     for doc in docs:
         groups = defaultdict(list)
         for passage in doc.passages:
@@ -869,7 +870,9 @@ def test_basil_rule_a_removals_cover_every_excluded_passage(basil):
             pid = reg.row_by_anchor[(letters.id, p.anchor)]["passage_id"]
             assert entries[pid]["reason"] == EXCLUDED["npnf208.xml"][
                 p.chapter_key.split("/")[0]][0], p.anchor
-            assert 11501 <= int(entries[pid]["id"].split("-")[1]) <= 11999
+            # Basil's block, or NPNF2-05's for Letters 16 and 189 (Carter, 7 Dec 2026).
+            assert 11501 <= int(entries[pid]["id"].split("-")[1]) <= 11999 or \
+                20401 <= int(entries[pid]["id"].split("-")[1]) <= 20799
 
 
 def test_basil_letter_labels_name_built_letters(basil):
@@ -1711,6 +1714,68 @@ def test_first_clement_refuses_a_text_missing_a_chapter(monkeypatch):
     monkeypatch.setitem(cf._REPLACING_CHAPTERS, ("anf09.xml", "xii.iv"), 66)
     with pytest.raises(ValueError, match="builds 65 chapters"):
         build_documents(os.path.join(_SRC, "anf09.xml"))
+
+
+# ------------------------------------------------------------------ 5.6a part 2: NPNF2-05
+
+@pytest.fixture(scope="module")
+def nyssa():
+    return {d.metadata["source_key"].split("#")[1]: d
+            for d in build_documents(os.path.join(_SRC, "npnf205.xml"))}
+
+
+def _nyssa_labels(document):
+    return list(dict.fromkeys(p.chapter_label for p in document.passages))
+
+
+def test_npnf205_builds_gregory_of_nyssas_works(nyssa):
+    assert len(nyssa) == 15
+    assert {d.author for d in nyssa.values()} == {"Gregory of Nyssa"}
+    eunomius = nyssa["viii.i"]
+    labels = _nyssa_labels(eunomius)
+    assert labels[:3] == ["Letter I. To his brother Peter, Bishop of Sebasteia",
+                          "Letter II. To his brother Gregory", "Book I, Section 1"]
+    # The letters' own address lines stay in the text.
+    letters = [p for p in eunomius.passages if p.chapter_key in ("viii.i.i", "viii.i.ii")]
+    assert letters[0].content.startswith("Gregory to his brother Peter, Bishop of Sebasteia.")
+    assert any(p.content.startswith("To his most pious brother Gregory. Peter greeting in the "
+                                    "Lord.") for p in letters)
+    assert labels[-1] == "Book XII, Section 5"
+    # The scribes' section summaries are cut (rule G).
+    text = " ".join(p.content for p in eunomius.passages)
+    assert "It is useless to attempt to benefit those who will not accept help" not in text
+    authors = {w.title: w.author for w in eunomius.works}
+    assert authors["Letter II"] == "Peter of Sebaste"
+    assert authors["Against Eunomius"] == "Gregory of Nyssa"
+    assert _nyssa_labels(nyssa["x.ii"])[1].startswith("Chapter I. Wherein is a partial")
+    making = _nyssa_labels(nyssa["x.ii"])
+    assert making[27].startswith("Chapter XXVII. That it is possible")
+    letter = [p for p in nyssa["xiii"].passages if p.chapter_label.startswith("Letter XVII")]
+    assert letter[0].content.startswith("To the most discreet and devout Sisters")
+    assert _nyssa_labels(nyssa["xiii"])[1] == "Letter II · To the City of Sebasteia"
+    for d in nyssa.values():
+        refs = [p.reference for p in d.passages]
+        assert len(refs) == len(set(refs)), d.title
+
+
+def test_npnf205_quoted_writers_are_credited(nyssa):
+    from ingest import npnf205
+    from registry import rejected_voice as rv
+    authors = {w.author for d in nyssa.values() for w in d.works}
+    assert {"Eunomius", "Basil", "Peter of Sebaste"} <= authors
+    ids = {d.id for d in nyssa.values()}
+    ranges = [r for r in rv.load_ranges() if r.document_id in ids]
+    assert {r.label for r in ranges} == {q.rejected for q in npnf205.QUOTES if q.rejected}
+    assert len(ranges) == 6
+    # Book V, section 2: Eunomius's attack on Basil runs over two paragraphs.
+    part = [p for p in nyssa["viii.i"].passages if p.chapter_key == "viii.i.vii.ii/q-p7"]
+    assert part[0].content.startswith("\u201cIn addition, moreover, to what we have mentioned")
+
+
+def test_npnf205_editors_bracket_is_cut(nyssa):
+    text = " ".join(p.content for p in nyssa["xiii"].passages)
+    assert "What follows is unintelligible" not in text
+    assert "[and that your Church may again prosper]" in text     # supplied words stay
 
 
 # ------------------------------------------------------------------ 5.6a part 2: NPNF2-09
