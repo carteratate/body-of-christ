@@ -10801,6 +10801,28 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/theeternalhappin00belluoft/theeternalhappin00belluoft_djvu.xml",
+  "sha256": "b0b20fd64bc999de820d55f310f2d39b53efa79b44b5375a107fcbfd863ce509",
+  "bytes": 5401983,
+  "url": "https://archive.org/download/theeternalhappin00belluoft/theeternalhappin00belluoft_djvu.xml",
+  "acquired": "2026-12-08",
+  "hashed_on": "2026-12-08",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/theeternalhappin00belluoft/theeternalhappin00belluoft_page_numbers.json",
+  "sha256": "bdf6b123f3f7a423e67d27e266938e3bc6cfc1516f9a24dc40894d20027e4e78",
+  "bytes": 47666,
+  "url": "https://archive.org/download/theeternalhappin00belluoft/theeternalhappin00belluoft_page_numbers.json",
+  "acquired": "2026-12-08",
+  "hashed_on": "2026-12-08",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/therese-autobio.xml",
   "sha256": "efa45a4a96f66835f663c88c982795f2b6b5372f0628761831caeb8d5fadc463",
   "bytes": 681615,
