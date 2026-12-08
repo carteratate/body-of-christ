@@ -58,6 +58,7 @@ ITEM_FILES = {"npnf204.xml": "5.6a", "npnf109.xml": "5.6a",
               "npnf110.xml": "5.6a", "npnf111.xml": "5.6a",
               "npnf112.xml": "5.6a", "npnf113.xml": "5.6a",
               "npnf114.xml": "5.6a", "npnf101.xml": "5.6a",
+              "npnf104.xml": "5.6a",
               "npnf207.xml": "5.6a", "npnf208.xml": "5.6a",
               "npnf210.xml": "5.6a", "npnf212.xml": "5.6a", "npnf213.xml": "5.6a", "npnf206.xml": "5.6a",
               "dionysius-works.xml": "5.6a",
@@ -108,6 +109,11 @@ EXCERPT = 120
 # Sentences the judgment scan flags that were read and are not about who wrote a work
 # (sha1 of the sentence -> why). Filled from the review of the flagged list.
 NOT_JUDGMENTS: dict[str, str] = {
+    # 5.6a, NPNF1-04: the editors' chapter titles (the label carries them), on doctrine.
+    "51c39516013e": "Augustine's editors' chapter title, On Two Souls 6: attributed",
+    "cb78f0c7e159": "Augustine's editors' chapter title, Fundamental Epistle 14: doubtful",
+    "ee445919f779": "Augustine's editors' chapter title, Nature of Good 31: forgive",
+    "4eeb33746088": "Augustine's editors' chapter title, Nature of Good 43: attributed",
     # 5.6a part 2, NPNF2-06: Fremantle's summaries over the letters and treatises (cut), on
     # their content, not on who wrote them.
     "a5aeab202b9a": "Jerome's editor's summary (Letter LXI): repent",
