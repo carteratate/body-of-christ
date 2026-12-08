@@ -745,9 +745,9 @@
    "pct": 100.0
   },
   "church-fathers/anf09.xml": {
-   "body_chars": 71598,
-   "covered_chars": 71598,
-   "pct": 100.0
+   "body_chars": 112191,
+   "covered_chars": 112154,
+   "pct": 99.97
   },
   "church-fathers/apostolic fathers.xml": {
    "body_chars": 2065866,
