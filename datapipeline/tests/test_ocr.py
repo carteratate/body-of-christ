@@ -1189,9 +1189,11 @@ from ocr.furniture import strip_side_notes  # noqa: E402
 
 
 def _eline(top, *words):
-    """A line of (text, x0, x1) words, as the djvu XML gives them."""
-    return Line(" ".join(w[0] for w in words), words[0][1], top, words[-1][2], top + 25,
-                edges=tuple((w[1], w[2]) for w in words))
+    """A line of (text, x0, x1[, top, bottom]) words, as the djvu XML gives them."""
+    return Line(" ".join(w[0] for w in words), words[0][1], top, words[-1][2],
+                max([top + 25] + [w[4] for w in words if len(w) > 3]),
+                edges=tuple((w[1], w[2]) for w in words),
+                spans=tuple((w[3], w[4]) if len(w) > 3 else (top, top + 25) for w in words))
 
 
 def _side_body(top, text="as he is tormented who falls into the hands of", x0=300):
@@ -1226,12 +1228,65 @@ def test_a_side_note_records_where_it_stands_and_the_line_beside_it():
                     ("Jer.", 1700, 1800))]                                  # read into a line
     kept, removed = strip_side_notes(Page(0, 2000, 3000, lines))
     notes = {r.text: (r.top, r.bottom, r.beside) for r in removed}
-    assert notes["Isa. xliii."] == (150, 175, "eleven twelve thirteen fourteen fifteen sixteen "
-                                              "seventeen x y z")
-    # A note's second line stands beside the line it overlaps; an adapter joins a note's
-    # lines by their places and reads the note at its first.
-    assert notes["20, 21."][:2] == (178, 203)
+    # A note printed over two lines is one note, beside the line its first line overlaps.
+    assert notes["Isa. xliii. 20, 21."] == (150, 203, "eleven twelve thirteen fourteen fifteen "
+                                                      "sixteen seventeen x y z")
     assert notes["Jer."][2] == "a b c d e f"
+    # A note further down the same margin is a note of its own.
+    lines.append(_eline(260, ("Ps.", 60, 140), ("ii.", 150, 200)))
+    _, removed = strip_side_notes(Page(0, 2000, 3000, lines))
+    assert sorted(r.text for r in removed) == ["Isa. xliii. 20, 21.", "Jer.", "Ps. ii."]
+
+
+def test_notes_close_together_in_different_ocr_blocks_or_margins_stay_apart():
+    from dataclasses import replace as with_
+    lines = [_side_body(100, "one two three four five six seven eight nine ten"),
+             _side_body(150, "eleven twelve thirteen fourteen fifteen sixteen seventeen x y z"),
+             _side_body(200, "alpha beta gamma delta epsilon zeta eta theta iota kappa"),
+             with_(_eline(150, ("Four", 60, 140), ("reasons", 150, 260)), block=7),
+             with_(_eline(178, ("1.", 60, 80), ("Guide.", 90, 170)), block=8),
+             # One OCR row with words in both margins: two notes.
+             with_(_eline(210, ("Ps.", 60, 140), ("ii.", 150, 200), ("8.", 1700, 1740),
+                           ("Hidden", 1750, 1900)), block=9)]
+    _, removed = strip_side_notes(Page(0, 2000, 3000, lines))
+    assert sorted(r.text for r in removed) == ["1. Guide.", "8. Hidden", "Four reasons", "Ps. ii."]
+    # But one note the OCR split into blocks, its lines tight together, is one note
+    # (Ascent, leaf 203).
+    lines = [_side_body(800 + 50 * k) for k in range(6)] + [
+        with_(_eline(823, ("Examples", 60, 160), ("of", 170, 200)), block=2),
+        with_(_eline(852, ("Jeremias", 60, 160), ("and", 170, 210)), block=3),
+        with_(_eline(881, ("Jonas,", 60, 140)), block=4)]
+    _, removed = strip_side_notes(Page(0, 2000, 3000, lines))
+    assert [r.text for r in removed] == ["Examples of Jeremias and Jonas,"]
+
+
+def test_a_note_read_into_a_line_keeps_its_own_box_and_the_line_it_overlaps_most():
+    lines = [_side_body(150, "one two three four five six seven eight nine ten"),
+             _side_body(197, "alpha beta gamma delta epsilon zeta eta theta iota kappa"),
+             _eline(170, ("Ps.", 60, 140, 170, 210), ("xl.", 150, 230, 170, 210)),
+             _eline(260, *[(w, 300 + 140 * k, 420 + 140 * k, 260, 330)
+                           for k, w in enumerate("a b c d e f".split())],
+                    ("Jer.", 1700, 1800, 262, 290))]
+    _, removed = strip_side_notes(Page(0, 2000, 3000, lines))
+    notes = {r.text: r for r in removed}
+    # 170–210 overlaps the line at 150–175 by 5 and the one at 197–222 by 13: that one.
+    assert notes["Ps. xl."].beside.startswith("alpha beta")
+    assert (notes["Jer."].top, notes["Jer."].bottom) == (262, 290)
+
+
+def test_a_line_a_margin_word_was_taken_from_competes_by_its_own_words():
+    # The first body line's OCR box ran down to 210 with a margin word read into it; once
+    # that word goes, a note at 192-209 stands beside the second line (195-215).
+    first = _eline(150, *[(w, 300 + 140 * k, 420 + 140 * k, 150, 175)
+                          for k, w in enumerate("one two three four five six".split())],
+                   ("Ps.", 1700, 1800, 185, 210))
+    second = _eline(195, *[(w, 300 + 140 * k, 420 + 140 * k, 195, 215)
+                           for k, w in enumerate("alpha beta gamma delta epsilon zeta".split())])
+    lines = [_side_body(100), first, second, _side_body(250), _side_body(300),
+             _eline(192, ("xl.", 60, 140, 192, 209))]
+    _, removed = strip_side_notes(Page(0, 2000, 3000, lines))
+    notes = {r.text: r for r in removed}
+    assert notes["xl."].beside == "alpha beta gamma delta epsilon zeta"
 
 
 def test_a_page_too_short_to_measure_keeps_its_lines():
