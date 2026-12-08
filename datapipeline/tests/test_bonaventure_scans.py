@@ -75,9 +75,21 @@ def test_a_chapter_out_of_order_is_refused():
     ("the Curia 1 and", "the Curia and"),
     ("the Curia,1 and", "the Curia, and"),
     ("1. There was a man", "1. There was a man"),
+    ("a company of more than 5,000 Brethren", "a company of more than 5,000 Brethren"),
 ])
 def test_note_calls_come_off(ocr, clean):
     assert B.strip_calls(ocr) == clean
+
+
+@pytest.mark.parametrize("ocr, clean", [
+    ('saying: " Thou mislikest us, a fool, and simple, " and thus',
+     'saying: "Thou mislikest us, a fool, and simple," and thus'),
+    ("say ' Our Father, Which art", "say 'Our Father, Which art"),
+    ('name,—" the least,"—in', 'name,—"the least,"—in'),
+    ("the Lord's covenant", "the Lord's covenant"),
+])
+def test_quotation_marks_close_up_by_what_stands_beside_them(ocr, clean):
+    assert B._close_up(ocr) == clean
 
 
 def test_the_check_page_shows_the_build(monkeypatch):
@@ -99,6 +111,7 @@ def test_the_life_builds_from_its_checked_text():
     assert labels[-1].startswith("Miracles after His Death, Chapter X: Of certain other")
     text = "\n\n".join(p.content for p in doc.passages)
     assert not B._LONE_CALL.search(text) and "Digitized" not in text
+    assert "more than 5,000 Brethren" in text
     for p in doc.passages:
         assert not problems(p.content, (p.metadata or {}).get("headings", [])), p.anchor
         assert not any(mark in p.content for mark in ("^", "|", "*", "†", "‡")), p.anchor

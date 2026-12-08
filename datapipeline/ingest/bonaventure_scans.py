@@ -13,11 +13,12 @@ The *Legenda Major* is Bonaventure's Prologue, then the Life, opened by the line
 BEGINNETH THE LIFE OF THE BLESSED FRANCIS" (a level-1 heading of its first chapter), in
 fifteen chapters, then the Miracles wrought after his death in ten, opened by their own line
 ("HERE BEGINNETH THE NARRATION OF CERTAIN MIRACLES …"); the lines that close each ("HERE
-ENDETH THE LIFE …") are kept as text. A chapter of the Life is "CHAPTER I" and its title, printed in small
-capitals; one of the Miracles is its numeral and title on one line ("II. Of the dead that
-were raised"). Either way the reader shows "Chapter I" and the title as level-2 headings (in
-title case, as Teresa's are), then Bonaventure's numbered sections ("1. There was a man in the
-city of Assisi"), kept as printed. A section of the reader is the Prologue or a chapter.
+ENDETH THE LIFE …") are kept as text. A chapter of the Life is "CHAPTER I" and its title,
+printed in small capitals; one of the Miracles is its numeral and title on one line ("II. Of
+the dead that were raised"). Either way the reader shows "Chapter I" and the title as level-2
+headings (the Life's in title case, as Teresa's are), then Bonaventure's numbered sections
+("1. There was a man in the city of Assisi"), kept as printed. A section of the reader is
+the Prologue or a chapter.
 """
 from __future__ import annotations
 
@@ -83,7 +84,8 @@ _MIRACLE_CHAPTER = re.compile(r"^([IVX]+)\. (\S.{0,150})$")
 # spaces after a word as the OCR leaves them ("the Curia 1 and"). The text writes its numbers
 # in words, and a section's number opens its paragraph ("1. There was").
 _CALL = re.compile(r"(?<=[A-Za-z.,;:!?'’\")\]])\d{1,2}(?=[\s.,;:!?'’\")\]]|$)")
-_LONE_CALL = re.compile(r"(?<=\S) \d{1,2}(?=[\s.,;:!?]|$)")
+# (A figure before a comma and a figure is a number: "more than 5,000 Brethren".)
+_LONE_CALL = re.compile(r"(?<=\S) \d{1,2}(?=[\s.;:!?]|,(?!\d)|$)")
 
 
 def strip_calls(text: str) -> str:
@@ -91,21 +93,22 @@ def strip_calls(text: str) -> str:
     return re.sub(r"[ ]{2,}", " ", _MARKS.sub(_mark, text)).strip()
 
 
+# Quotation marks the OCR spaced, closed up by what stands beside each: a mark after the head,
+# a space, a dash or a bracket and before a word opens; one after a word or a stop and before
+# a space, a stop or the end closes. A mark set off by spaces after a stop or comma closes
+# before a small letter ('simple, " and thus') and opens before a capital ('saying: " Thou').
+_STOP_CLOSES = re.compile(r"""([,.;:?!]) +(["']) +(?=[a-z])""")
+_OPENS = re.compile(r"""(^|[\s—(])(["']) +(?=[A-Za-z])""")
+_CLOSES = re.compile(r"""(?<=[\w,.;:?!—]) +(["'])(?=[\s,.;:?!—)]|$)""")
+
+
 def _close_up(text: str) -> str:
-    """The print's spacing: a dash closed up, and double quotation marks closed up to the
-    words they enclose where the paragraph's marks pair up."""
+    """The print's spacing: a dash closed up, and quotation marks closed up to the words they
+    enclose (`_OPENS`, `_CLOSES`). Pairing marks in turn would flip them where one quotation
+    sits inside another."""
     text = re.sub(r"[ ]*—[ ]*", "—", text)
-    if text.count('"') % 2 == 0:
-        parts = text.split('"')
-        for n in range(1, len(parts), 2):
-            parts[n] = parts[n].strip(" ")
-            # The space the OCR set on the wrong side of a mark goes back outside it.
-            if n > 0 and parts[n - 1] and parts[n - 1][-1].isalnum():
-                parts[n - 1] += " "
-        text = '"'.join(parts)
-    else:
-        text = re.sub(r'(^|(?<= ))" (?=[A-Z])', r'\1"', text)
-    return text
+    text = _STOP_CLOSES.sub(r"\1\2 ", text)
+    return _CLOSES.sub(r"\1", _OPENS.sub(r"\1\2", text))
 
 
 def _text(para_text: str) -> str:
