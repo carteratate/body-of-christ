@@ -674,6 +674,32 @@ English on the LEV basis:
 - Not here: *Operosam Diem* (1996), whose English address serves the Italian text; and *Vultum Dei
   Quaerere* (2016), whose English is only a PDF whose text layer loses its small capitals' letters
   (its headings), which follows in its own PR, as *Amoris Laetitia* did.
+- **Built: *Vultum Dei Quaerere*, its own PR (6 December 2026; build only, not published)** on
+  `feat/papal-vdq`, stacked on *Ecclesiae Sanctae*'s PR: 1 document and 53 passages in Papal
+  documents, item `papal-coverage-2c`, with the LEV rights row. The plan files it here, not in
+  Church law: section 1's legislation table does not list it.
+  - **The reading:** `ingest/papal_pdf.py` reads vatican.va's PDF of the Vatican Press booklet,
+    with its own `Layout`.
+  - **Its headings:** the text layer loses letters of the seven set in small capitals ("teem, rai e
+    and thank gi ing for con ecrated life"). They are restored as the page images print them
+    (`Layout.restored`, each required to occur once), with the "God" of No. 1's small-capital
+    opening.
+  - **Its paragraphs:** an "Art. N" or "§ N." line opens a paragraph (`Layout.opens`).
+  - **Its articles:** its 37 numbered paragraphs are followed by "Conclusion and Regulations" in
+    14 articles, read as the laws' articles are (`papal_common.WITH_ARTICLES`). The sentence
+    leading into them ("I decree and establish the following.") opens their chapter with its
+    heading. Its dating line joins Art. 14, as a papal document's joins its last unit.
+  - **Source links:** a PDF holds no page text to place a fragment in, so its links stay plain
+    (all 53 recorded in `source_link_misses.json`).
+  - **The PDF reader's fixes, and *Amoris Laetitia*:** a body line ending in a broken word that
+    the text layer runs into the note below it is its own line again (`_another_line`), and a
+    line running on past a broken word is measured by its first and last printed lines
+    (`first_baseline`; `Layout.short` for this booklet's tight right margin). These repair
+    *Amoris Laetitia*, already published, in exactly three places, which republish with this
+    PR's batch: Nos. 54 and 157 regain a printed line, and No. 150 loses a note's text that
+    had leaked in. No other document changes.
+  - **Coverage:** the source checks do not read a PDF. `tests/test_papal_pdf.py` checks that every
+    paragraph of the reading reaches a passage, word for word.
 - What the pages needed: inline markup around a whole letter's paragraphs is a container
   (*Laetamur Magnopere*); a sentence set in capitals is text, in the parser and the coverage
   check; a capitals masthead is a heading at any length, and on an unnumbered page is no text,
