@@ -103,8 +103,9 @@ def test_split_passages_have_complete_reader_boundaries():
     # built only to be recorded as left out); 193 with Ephrem's five and Aphrahat's
     # Demonstrations (NPNF2-13, 5.6a part 2; the Epiphany's Hymn II left out as a duplicate);
     # 204 with Jerome's letters, nine treatises and prefaces (NPNF2-06);
-    # 205 with Augustine's Letters (NPNF1-01).
-    assert len(docs) == 205
+    # 205 with Augustine's Letters (NPNF1-01); 215 with his anti-Manichaean and
+    # anti-Donatist works (NPNF1-04).
+    assert len(docs) == 215
     for doc in docs:
         groups = defaultdict(list)
         for passage in doc.passages:
@@ -1165,6 +1166,86 @@ def test_npnf101_builds_augustines_letters():
     assert "(i.e. April 15, a.d. 313)" in text
     # Spaces footnotes stood in for are back.
     assert "To Licentius from Augustin." in text and "Licentiusfrom" not in text
+
+
+def test_npnf104_credits_the_opponents_augustine_answers():
+    docs = {d.title: d for d in build_documents(os.path.join(_SRC, "npnf104.xml"))}
+    assert len(docs) == 10
+
+    def authored(doc):
+        authors = {w.work_key: w.author for w in doc.works}
+        return [(p, authors.get(p.work_key, "Augustine")) for p in doc.passages]
+
+    faustus = docs["Reply to Faustus the Manichaean"]
+    by_label = {}
+    for p, who in authored(faustus):
+        by_label.setdefault(p.chapter_label, (p, who))     # each part's first passage
+    # Faustus's words, and Augustine's reply after them, each a part of its own.
+    p, who = by_label["Book II · Faustus"]
+    assert who == "Faustus the Manichaean" and p.content.startswith("1. Faustus said:")
+    p, who = by_label["Book II, section 2"]
+    assert who == "Augustine" and p.content.startswith("2. Augustin replied:")
+    # A Faustus speech runs on until Augustine replies; no opponent part holds his reply.
+    for doc in docs.values():
+        for p, who in authored(doc):
+            if who != "Augustine":
+                assert "Augustin replied" not in p.content
+                assert "Augustin answered" not in p.content
+    # The editor's summary of each book goes.
+    assert not any(p.content.startswith("Faustus claims") for p in faustus.passages)
+    # Fortunatus's turns, with the space his name lost restored.
+    fortunatus = authored(docs["Acts or Disputation Against Fortunatus the Manichaean"])
+    assert sum(who == "Fortunatus the Manichaean" for _, who in fortunatus) == 38
+    assert not any("Fortunatussaid" in p.content for p, _ in fortunatus)
+    # Mani's long quotations cut out of Augustine's paragraphs (Carter, 6 Dec 2026).
+    mani = [(p, who) for p, who in authored(docs["Against the Epistle of Manichaeus Called "
+                                                 "Fundamental"]) if who == "Mani"]
+    assert len(mani) == 6       # a re-quotation of his (chapter 25) stays Augustine's
+    assert mani[0][0].content.startswith("12. \"These,\" he says,")
+    assert mani[0][0].content.endswith("abide in everlasting life.\"")
+    # Concerning the Nature of Good quotes him at length too (four quotations).
+    good = authored(docs["Concerning the Nature of Good, Against the Manichaeans"])
+    assert sum(who == "Mani" for _, who in good) == 4
+    # On Baptism II prints the Council's record, its preface and Cyprian's address.
+    record = next(p for p, who in authored(docs["On Baptism, Against the Donatists"])
+                  if who == "Council of Carthage (256)")
+    assert record.content.startswith("3. \"When, on the calends of September,")
+    # Petilian and the bishops of Carthage, each sentence its own part.
+    petilian = authored(docs["Answer to the Letters of Petilian, the Donatist"])
+    assert sum(who == "Petilian the Donatist" for _, who in petilian) == 124
+    # Book II's first quotation follows "In the very beginning of the letter"; the long
+    # quotations in Books I and III are cut out of Augustine's paragraphs, an interrupted
+    # one whole, and the Donatist council of Bagai's sentence is its own.
+    assert any(p.content.startswith("2. In the very beginning of the letter Petilianus said")
+               for p, who in petilian if who == "Petilian the Donatist")
+    assert sum(who == "Petilian the Donatist" and p.chapter_label.startswith("Book III")
+               for p, who in petilian) == 13
+    assert sum(who == "Donatist Council of Bagai" for _, who in petilian) == 2
+    where = next(p for p, who in petilian if who == "Petilian the Donatist"
+                 and p.content.startswith("36. \"And where,\" he says,"))
+    assert where.chapter_label == "Book III · Chapter 31 · Petilian"
+    assert "wittingly? so" in where.content
+    # Augustine's own salutation opening Book I stays, at the front of its first chapter.
+    assert petilian[0][0].content.startswith("Augustin, to the well-beloved brethren")
+    baptism = authored(docs["On Baptism, Against the Donatists"])
+    bishops = [(p, who) for p, who in baptism if who != "Augustine"]
+    assert len({who for _, who in bishops} - {"Council of Carthage (256)"}) == 84
+    for who in ("Felix of Migirpa", "Dativus of Badiae", "Felix of Ammacura",
+                "Demetrius of the Lesser Leptis", "Castus of Sicca", "Aurelius of Chullabi"):
+        assert who in {w for _, w in bishops}, who
+    # Cyprian's address opening the Council, as III.3 and VI.6 quote it, and his closing
+    # sentence (VII.49).
+    cyprian = [p for p, who in bishops if who == "Cyprian of Carthage"]
+    assert cyprian[0].content.startswith("\"Ye have heard,\" he says,")
+    assert any(p.content.startswith("\"Ye have read,\" he says,") for p in cyprian)
+    assert cyprian[-1].chapter_label == "Book VII · Chapter 49 · Cyprian of Carthage"
+    # Augustine's Retractations, which the editor's preface quotes, stay as his (1.8b's rule).
+    first = docs["On Baptism, Against the Donatists"].passages[0]
+    assert (first.anchor, first.chapter_label) == ("v.iv.ii/retractations", "Retractations II.18")
+    assert first.content.startswith("I have written seven books on Baptism")
+    text = "\n".join(p.content for d in docs.values() for p in d.passages)
+    # The editors' chapter numbers before a first section go.
+    assert "Chapter 2.—" not in text and "Chapter. 3.—" not in text
 
 
 def test_npnf114_builds_the_homilies_on_john_and_hebrews():
