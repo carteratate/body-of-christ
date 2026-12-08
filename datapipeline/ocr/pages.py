@@ -32,6 +32,10 @@ class Line:
     source: str | None = None
     # Each word's left and right edge, as the djvu XML gives them (`edge_strip`).
     edges: tuple[tuple[int, int], ...] = ()
+    # And its top and bottom (`strip_side_notes`), where the reader gives them.
+    spans: tuple[tuple[int, int], ...] = ()
+    # The OCR block (djvu PARAGRAPH) on its page the line was read in, where known.
+    block: int | None = None
 
     @property
     def reading(self) -> str:
@@ -59,7 +63,7 @@ class Page:
         return f"p. {self.number}" if self.number else f"scan image {self.leaf}"
 
 
-def _line(el, column: int) -> Line | None:
+def _line(el, column: int, block: int | None = None) -> Line | None:
     words, boxes = [], []
     for w in el.iter("WORD"):
         text = (w.text or "").strip()
@@ -74,7 +78,8 @@ def _line(el, column: int) -> Line | None:
         return None
     return Line(" ".join(words), min(b[0] for b in boxes), min(b[1] for b in boxes),
                 max(b[2] for b in boxes), max(b[3] for b in boxes), column,
-                edges=tuple((b[0], b[2]) for b in boxes))
+                edges=tuple((b[0], b[2]) for b in boxes),
+                spans=tuple((b[1], b[3]) for b in boxes), block=block)
 
 
 def read_djvu_xml(path: str | Path, leaves: range | None = None) -> list[Page]:
@@ -86,9 +91,10 @@ def read_djvu_xml(path: str | Path, leaves: range | None = None) -> list[Page]:
         leaf += 1
         if leaves is None or leaf in leaves:
             page = Page(leaf, int(obj.get("width", 0)), int(obj.get("height", 0)))
+            blocks: dict = {}
             for column, col in enumerate(obj.iter("PAGECOLUMN")):
                 for el in col.iter("LINE"):
-                    line = _line(el, column)
+                    line = _line(el, column, blocks.setdefault(el.getparent(), len(blocks)))
                     if line:
                         page.lines.append(line)
             pages.append(page)
