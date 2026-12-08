@@ -345,7 +345,7 @@ RULE_A = {
     # (Eusebius), and the anonymous record of the Scillitan martyrs (180); no act names
     # either, so both are presumed in communion.
     "church-fathers/anf09/xiii": {
-        **_PRESUMED, "work_date": "0124-01-01", "chronology_source": f"{QUASTEN_I}, pp. 192-195",
+        **_PRESUMED, "work_date": "0117-01-01", "chronology_source": f"{QUASTEN_I}, pp. 192-195",
         "decision_basis": "Aristides of Athens addressed the Apology to Hadrian, a Christian "
                           "philosopher by Eusebius's account; no council or pope names him, "
                           "so he is presumed in communion. The Syriac translation (c. 350) is "
@@ -353,8 +353,9 @@ RULE_A = {
                           f"kept ({R1_ANF09})."},
     "church-fathers/anf09/xiv": {
         **_PRESUMED, "work_date": "0180-07-17", "chronology_source": f"{QUASTEN_I}, p. 180",
-        "decision_basis": "The record of the trial of six Christians of Numidia beheaded at "
-                          "Carthage on 17 July 180, by an unknown writer, presumed in "
+        "decision_basis": "The record of the trial at Carthage, 17 July 180, of Speratus and "
+                          "his companions (six tried, twelve named in the sentence), by an "
+                          "unknown writer, presumed in "
                           f"communion ({R1_ANF09})."},
     **{f"church-fathers/npnf204/{div}": {
         **_DOCTOR_RULE_A,

@@ -1655,7 +1655,7 @@ _DIONYSIUS_LETTER = re.compile(r"^Letter ([IVXLC]+)\.\s*(.*)$")
 # label carries; the text starts at the first paragraph in another class.
 _ANF09_LINE_CLASSES = frozenset({"c11", "c42", "Centered", "c24"})
 _ANF09_TITLES = {"xiii.iv": "The Apology, Translated from the Syriac",
-                 "xiv.iii": "The Passion of the Scillitan Martyrs"}
+                 "xiv.iii": "The Record of the Trial"}
 
 
 def _anf09_head(filename, elem, parent_map=None) -> _Head:

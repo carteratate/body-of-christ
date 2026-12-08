@@ -523,7 +523,7 @@ _BURGESS = "Henry Burgess, revised by Miss Payne Smith (1892)"
 TRANSLATION_BY_KEY = {
     # ANF IX (5.6a): each work's title page.
     "church-fathers/anf09.xml#xiii": "D. M. Kay (1896)",
-    "church-fathers/anf09.xml#xiv": "J. Armitage Robinson (1891)",
+    "church-fathers/anf09.xml#xiv": "J. Armitage Robinson (1896)",
     # NPNF2-13 (5.6a part 2): Gwynn revised every translation (his preface, 1898). The
     # Hymns on the Nativity XIV to XIX are Johnston's (`card_notes.PASSAGE_TRANSLATORS`).
     "church-fathers/npnf213.xml#iii.iv": _GWYNN.format("J. T. Sarsfield Stopford"),
