@@ -64505,6 +64505,48 @@
   "card_translator": "Translated by David Lewis (1904)"
  },
  {
+  "work_id": "medieval/theologians-thelifeofsaintfrancis-life-of-saint-francis",
+  "document_id": "904e6cf6-8d43-5007-9f7f-1ccc9d487104",
+  "collection": "medieval",
+  "source_key": "theologians/TheLifeOfSaintFrancis/life-of-saint-francis",
+  "title": "The Life of Saint Francis",
+  "author": "Bonaventure",
+  "frozen_on": "2026-12-08",
+  "status": "active",
+  "supersedes": [],
+  "rule_a": {
+   "applies": false,
+   "communion_start": null,
+   "communion_end": null,
+   "work_date": null,
+   "chronology_source": null,
+   "church_acts": [],
+   "decision": null,
+   "decision_basis": null
+  },
+  "attribution": {
+   "credited_as": null,
+   "certainty": null,
+   "clavis": null,
+   "basis": null,
+   "editorial_judgments": []
+  },
+  "works": [],
+  "genre": "other",
+  "form": null,
+  "issuer": null,
+  "issuer_label": null,
+  "year": 1260,
+  "date_display": "1260 to 1263",
+  "translation": "",
+  "source_credit": "Translated by E. Gurney Salter (1904)",
+  "attribution_note": null,
+  "notes": null,
+  "superseded_by": null,
+  "superseded_note": null,
+  "card_translator": "Translated by E. Gurney Salter (1904)"
+ },
+ {
   "work_id": "medieval/theologians-therese-autobio",
   "document_id": "8dec91d5-0b9f-5121-9b5e-b921e2f1eabe",
   "collection": "medieval",

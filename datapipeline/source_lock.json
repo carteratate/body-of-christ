@@ -10014,6 +10014,17 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/TheLifeOfSaintFrancis/TheLifeOfSaintFrancis_djvu.xml",
+  "sha256": "f56c9c323b8e0ba00014b9b35a1a7ffecfccb272fdf4c90f703687f260630be9",
+  "bytes": 3477878,
+  "url": "https://archive.org/download/TheLifeOfSaintFrancis/TheLifeOfSaintFrancis_djvu.xml",
+  "acquired": "2026-12-07",
+  "hashed_on": "2026-12-08",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/anonymous2-cloud.xml",
   "sha256": "f29e0cf42983c39ba400a57cbcaab3c4b75868936db7f669c2d1493279b811c8",
   "bytes": 332558,
