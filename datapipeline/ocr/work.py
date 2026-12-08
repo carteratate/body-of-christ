@@ -85,6 +85,7 @@ class WorkConfig:
     # map leaves out a page the work reads (1.3d); used instead of `page_numbers`.
     leaf_pages: dict[str, str] = field(default_factory=dict)
     broken_words_continue: bool = False   # a broken word's rest never opens a paragraph
+    lost_hyphens: bool = False   # the OCR dropped line-end hyphens: rejoin a broken word
     max_paragraph_words: int | None = None   # cut longer paragraphs at a sentence end
     paragraph_opens: tuple[str, ...] = ()   # lines that open a paragraph the clean-up misses
     rule_lines: tuple[str, ...] = ()   # printed rules the OCR reads as letters, one line each

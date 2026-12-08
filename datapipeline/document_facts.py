@@ -285,6 +285,13 @@ FATHERS_DATES = {
         431, "after 431", "II (Spanish), Cyril of Alexandria, p. 137"),
     _CF + "fivetomesagainst47cyri-against-diodore-and-theodore": (
         438, "c. 438", "II (Spanish), Cyril of Alexandria, p. 138"),
+    # 5.6a: John Damascene in Allies's translation (1898). Quasten does not reach him. The
+    # Apologies answer Leo III's measures against images (726 to 730); Allies's preface
+    # (p. xi) dates the sermons on the Assumption "in or about A.D. 727".
+    _CF + "stjohndamasceneo00alliuoft-apologia-against-those-who-decry-holy-images": (
+        730, "726 to 730", "not in Quasten; Leo III's iconoclast measures, 726 to 730"),
+    _CF + "stjohndamasceneo00alliuoft-three-sermons-on-the-assumption": (
+        727, "about 727", "not in Quasten; Allies, preface, p. xi"),
     # NPNF2-09 (5.6a part 2): Quasten vol. IV, read in the Spanish edition (Patrología III,
     # BAC 1981): De Trinitate written in exile (356 to 360), De Synodis early in 359, the
     # Homilies on the Psalms after his return. John of Damascus's Exposition, the third part
@@ -396,6 +403,8 @@ FATHERS_GENRES = {
     **{_CF + f"fivetomesagainst47cyri-{k}": "treatise"
        for k in ("five-tomes-against-nestorius", "scholia-on-the-incarnation",
                  "that-christ-is-one", "against-diodore-and-theodore")},
+    _CF + "stjohndamasceneo00alliuoft-apologia-against-those-who-decry-holy-images": "treatise",
+    _CF + "stjohndamasceneo00alliuoft-three-sermons-on-the-assumption": "sermon",
     **{_CF + k: "sermon" for k in ("on-the-holy-trinity/iv.vii", "third-century-3/xi.ix",
                                    "third-century-3/xi.x", "npnf208/viii", "npnf207/ii",
                                    "npnf207/iii", "npnf210/iv.iii", "npnf212/ii.v",

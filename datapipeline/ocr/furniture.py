@@ -350,7 +350,8 @@ def clean_pages(pages: list[Page], layout: Layout | None = None,
                 rule_lines: tuple[str, ...] = (),
                 note_opens: tuple[str, ...] = (),
                 watermark: str | None = None,
-                note_start: str | None = None) -> CleanResult:
+                note_start: str | None = None,
+                lost_hyphens: bool = False) -> CleanResult:
     """The pages' body paragraphs, notes and removals. With `max_paragraph_words`, a
     paragraph is cut at the first line ending a sentence or a clause once it holds that
     many words, and the part after the cut `continues` it: a page-long paragraph is too
@@ -441,6 +442,9 @@ def clean_pages(pages: list[Page], layout: Layout | None = None,
 
     # Words that occur unbroken anywhere in the body: evidence for joining a break.
     seen = Counter(fold(w) for body in bodies for ln in body for w in words(ln.text))
+    # Words read inside a line, never at its ends: what the work prints as a word (`lost_hyphens`).
+    inner = (Counter(fold(w) for body in bodies for ln in body for w in words(ln.text)[1:-1])
+             if lost_hyphens else None)
 
     flat: list[tuple[Page, Line]] = []
     starts: list[bool] = []
@@ -468,16 +472,16 @@ def clean_pages(pages: list[Page], layout: Layout | None = None,
     continues = False
     for k, (page, line) in enumerate(flat):
         if starts[k] and current:
-            result.paragraphs.append(_paragraph(current, seen, result.hyphens, continues))
+            result.paragraphs.append(_paragraph(current, seen, result.hyphens, continues, inner))
             current, continues = [], False
         current.append((page, line))
         if (max_paragraph_words and k + 1 < len(flat) and not starts[k + 1]
                 and _CLAUSE_END.search(line.text)
                 and sum(len(ln.text.split()) for _, ln in current) >= max_paragraph_words):
-            result.paragraphs.append(_paragraph(current, seen, result.hyphens, continues))
+            result.paragraphs.append(_paragraph(current, seen, result.hyphens, continues, inner))
             current, continues = [], True
     if current:
-        result.paragraphs.append(_paragraph(current, seen, result.hyphens, continues))
+        result.paragraphs.append(_paragraph(current, seen, result.hyphens, continues, inner))
     return result
 
 
@@ -494,7 +498,7 @@ def _one_line_each(patterns: tuple[str, ...], pages: list[list[Line]], what: str
 
 
 def _paragraph(lines: list[tuple[Page, Line]], seen: Counter, log: list[HyphenBreak],
-               continues: bool = False) -> Paragraph:
+               continues: bool = False, inner: Counter | None = None) -> Paragraph:
     text = ""
     for k, (page, line) in enumerate(lines):
         piece = line.text.strip()
@@ -518,11 +522,37 @@ def _paragraph(lines: list[tuple[Page, Line]], seen: Counter, log: list[HyphenBr
             result = (joined if ok else f"{head}-{tail}")
             log.append(HyphenBreak(page.leaf, f"{head}-|{tail}", result, ok, reason))
             text = stem + result + piece[start.end(1):]
+        elif inner is not None and (lost := _lost_hyphen(text, piece, seen, inner)):
+            head, tail = lost
+            log.append(HyphenBreak(page.leaf, f"{head}|{tail}", head + tail, True,
+                                   "lost hyphen"))
+            text = text[:-len(head)] + head + tail + piece[len(tail):]
         else:
             text = f"{text} {piece}"
     leaves = sorted({page.leaf for page, _ in lines})
     raw = "\n".join(line.reading for _, line in lines)
     return Paragraph(clean_text(text), raw, leaves, continues)
+
+
+_LINE_END_WORD = re.compile(r"(?<![^\s(‘'\"“])([^\W\d_]+)$")
+
+
+def _lost_hyphen(text: str, piece: str, seen: Counter, inner: Counter) -> tuple[str, str] | None:
+    """A word broken across a line end whose hyphen the OCR did not read (`lost_hyphens`;
+    Allies, 1898: "con" / "founded"): joined when the joined form is a word (in the word
+    list or unbroken elsewhere in the work) and one half is never read as a word inside a
+    line anywhere in the work, so two words that meet at a line end ("in" / "deed") stay
+    apart. (The word list holds fragments such as "un" and "ing", so it cannot decide.)"""
+    end, start = _LINE_END_WORD.search(text), _LINE_START_WORD.match(piece)
+    if not (end and start) or not start.group(1)[0].islower():
+        return None
+    head, tail = end.group(1), start.group(1)
+    joined = head + tail
+    if inner.get(fold(head)) and inner.get(fold(tail)):
+        return None
+    if is_known(joined) or seen.get(fold(joined)):
+        return head, tail
+    return None
 
 
 def _joined(parts: list[tuple[str, bool]]) -> str:
@@ -732,7 +762,7 @@ def clean_work(workdir, sources=None, force: bool = False,
     result = clean_pages(pages, get_layout(config.layout), config.broken_words_continue,
                          config.max_paragraph_words, config.margin_numbers,
                          config.paragraph_opens, config.rule_lines, config.note_opens,
-                         config.watermark, config.note_start)
+                         config.watermark, config.note_start, config.lost_hyphens)
     result.removals.extend(strips)
     number = {p.leaf: p.number for p in pages}
     result.removals.extend(Removal(c.leaf, number[c.leaf], "note_call", f"{c.after}|{c.text}")

@@ -160,6 +160,25 @@ def test_hyphen_rejoined_only_for_known_words():
     assert "Anglo-Saxon church" in capital.paragraphs[0].text
 
 
+def test_lost_hyphens_rejoin_a_broken_word_but_not_two_words():
+    """Allies (1898): the OCR read no hyphen at a line end. With `lost_hyphens`, a word is
+    rejoined when one half is never read as a word inside a line; two words that meet at a
+    line end stay apart."""
+    def lines(*texts):
+        return Page(0, 2000, 3000, [Line(t, 150, 300 + 75 * k, 1850, 360 + 75 * k)
+                                    for k, t in enumerate(texts)])
+    page = lines("let them be all con", "founded that adore not in word but in",
+                 "deed, and the deed is done in the light")
+    off = clean_pages([page]).paragraphs[0].text
+    assert "con founded" in off                       # off by default
+    result = clean_pages([page], lost_hyphens=True)
+    text = result.paragraphs[0].text
+    assert "be all confounded that" in text
+    assert "but in deed," in text                     # "in" and "deed" are words here
+    assert [(h.broken, h.result, h.reason) for h in result.hyphens] == [
+        ("con|founded", "confounded", "lost hyphen")]
+
+
 def test_unknown_layout_is_refused():
     assert get_layout("single-column").name == "single-column"
     with pytest.raises(ValueError, match="own PR"):
