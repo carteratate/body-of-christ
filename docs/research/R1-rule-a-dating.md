@@ -552,6 +552,12 @@ Dates: Nisibene Hymns 350 to 373 (I to XXI 350 to 363, Gwynn after Bickell); The
 
 **Rule H.** No letter the volume translates is doubted. Letter LXXXVIII is the Catholic clergy of Hippo's, which Augustine is held to have written for them; it stays his. Genuine.
 
+## Addendum (5.6a, 6 Dec 2026): Augustine (NPNF1-04)
+
+**Rule A.** Augustine is a Doctor; limit 2 passes his works. The opponents his replies print to answer them are left out by rule A as writers (Faustus and Fortunatus, Manichaean teachers; Mani, the sect's founder; Petilian, Donatist bishop of Cirta). They stay only as the texts Augustine answers, credited to them, with the rejected voice (Decision log, "Opponents Augustine quotes at length", 5 Dec 2026). The bishops of the Council of Carthage (256), Cyprian among them, were in communion; their sentences on rebaptism carry the rejected voice because the Church did not follow them ("Cyprian and the Seventh Council of Carthage in On Baptism").
+
+**Rule H.** Quasten III (Spanish, ed. Di Berardino, pp. 452-458) lists all ten works as Augustine's; none is doubted. Genuine.
+
 ## Addendum (5.6b, 4 Dec 2026): Anselm's Devotions (Webb, 1903) and Gaunilo
 
 Webb translated from Gerberon's edition as Migne reprints it (PL 158; his introduction), which prints under Anselm's name meditations and prayers that are not his. F. S. Schmitt's critical edition (*S. Anselmi Opera omnia*, vol. III, 1946, after Wilmart's *Auteurs spirituels*, 1932) admits 19 prayers and 3 meditations; its apparatus gives each one's Gerberon number ("prius N"). Read on archive.org: Webb's volume (`devotionofsant00anseuoft`) and Schmitt vols. III to V (`sanselmicantuari03anse`, `04anse`, `05anse`).
