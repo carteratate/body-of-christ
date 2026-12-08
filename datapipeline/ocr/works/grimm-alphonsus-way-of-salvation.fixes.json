@@ -149,6 +149,12 @@
   "why": "p. 28: Latin 'viles-|cunt' is a line-end break; the word is 'vilescunt'. Checked against the page image."
  },
  {
+  "passage": "0015",
+  "find": "to poor wordlings, at",
+  "replace": "to poor worldlings, at",
+  "why": "p. 28: the print itself has the misprint 'wordlings' (a non-word); corrected to 'worldlings'. Checked against the page image."
+ },
+ {
   "passage": "0017",
   "find": "words: 1 have brought up cJiildren",
   "replace": "words: I have brought up children",
@@ -4124,6 +4130,12 @@
   "why": "p. 338: sub-head number '1.' misread as 'I.'. Checked against the page image."
  },
  {
+  "passage": "0349",
+  "find": "than worldings have loved",
+  "replace": "than worldlings have loved",
+  "why": "p. 338: the print itself has the misprint 'worldings' (a non-word); corrected to 'worldlings'. Checked against the page image."
+ },
+ {
   "passage": "0350",
   "find": "charity where with He",
   "replace": "charity wherewith He",
@@ -4953,6 +4965,12 @@
   "find": "jy£tf, Father",
   "replace": "yea, Father",
   "why": "p. 388: OCR 'jy£tf' for 'yea'. Checked against the page image."
+ },
+ {
+  "passage": "0398",
+  "find": "sicut in ccelo et in terra",
+  "replace": "sicut in cœlo et in terra",
+  "why": "p. 388: OCR 'ccelo' for the print's 'cœlo'. Checked against the page image."
  },
  {
   "passage": "0399",
@@ -5910,6 +5928,12 @@
   "why": "p. 448: Latin misreads ('films', 'timen', 'honoran', 'Sertn.', 'eiin', 'u' for the opening quote); the second quotation is its own indented paragraph. 'ain Ctn.' typed as it appears. Checked against the page image."
  },
  {
+  "passage": "0456",
+  "find": "Serm. 83 ain Ctn.",
+  "replace": "Serm. 83 in Cant.",
+  "why": "p. 448: the print's slip 'ain Ctn.' for 'in Cant.' (Bernard's sermons on the Canticle), corrected as a clear misprint. Checked against the page image."
+ },
+ {
   "passage": "0457",
   "find": "To love is the only true life of a spouse;\n\nFor love, love alone, her Beloved she serves; One dread, and one only, her fears can arouse,\n\nThe dread of not loving him as he deserves.\n\nTo forfeit her treasure, the love of her Lord,\n\nWere the greatest misfortune she ever could fear: She seeks no reward — for to love is reward,\n\nAnd to love is the hope which her love holds most dear.\n\nBut merely to love the dear Spouse of her heart,\n\nTo a soul once espoused can never give rest; So, of all that can serve him, or pleasure impart,\n\nThe spouse who is true ever gives him the best.\n\nEach action she does, every good she may seek,\n\nIs to please her dear King and her fealty to prove; To the heart of a spouse her best love seems but weak;\n\nWhen she loves him the most, then she longs most to love.\n\nHow great is the joy such a Spouse must impart,\n\nWhen the light of his presence shines clear in her breast I But when he withdraws, then her desolate heart\n\nIs pining in darkness, and cannot find rest. She watches her heart, lest some creature should steal\n\nA share of that love which to him is all due; For she well knows how jealous her Jesus can feel\n\nOf the love of a spouse who has sworn to be true.\n\nWherever he leads, the spouse follows him still;\n\nH e speaks, and the spouse, ever faithful, obeys; And such is her pleasure in doing his will,\n\nThat obedience alone is the joy of her days.\n\nShe seeks not for pleasures, no wishes has she,\n\nNo will of her own does she take for her guide; For the will of her Spouse the sole pleasure must be\n\nOf a soul that is chosen by Christ for his bride.\n\nSince to suffer with joy every pain here below",
   "replace": "To love is the only true life of a spouse;\nFor love, love alone, her Belovèd she serves;\nOne dread, and one only, her fears can arouse,\nThe dread of not loving him as he deserves.\n\nTo forfeit her treasure, the love of her Lord,\nWere the greatest misfortune she ever could fear:\nShe seeks no reward — for to love is reward,\nAnd to love is the hope which her love holds most dear.\n\nBut merely to love the dear Spouse of her heart,\nTo a soul once espoused can never give rest;\nSo, of all that can serve him, or pleasure impart,\nThe spouse who is true ever gives him the best.\n\nEach action she does, every good she may seek,\nIs to please her dear King and her fealty to prove;\nTo the heart of a spouse her best love seems but weak;\nWhen she loves him the most, then she longs most to love.\n\nHow great is the joy such a Spouse must impart,\nWhen the light of his presence shines clear in her breast!\nBut when he withdraws, then her desolate heart\nIs pining in darkness, and cannot find rest.\n\nShe watches her heart, lest some creature should steal\nA share of that love which to him is all due;\nFor she well knows how jealous her Jesus can feel\nOf the love of a spouse who has sworn to be true.\n\nWherever he leads, the spouse follows him still;\nHe speaks, and the spouse, ever faithful, obeys;\nAnd such is her pleasure in doing his will,\nThat obedience alone is the joy of her days.\n\nShe seeks not for pleasures, no wishes has she,\nNo will of her own does she take for her guide;\nFor the will of her Spouse the sole pleasure must be\nOf a soul that is chosen by Christ for his bride.\n\nSince to suffer with joy every pain here below",
@@ -6589,6 +6613,12 @@
   "why": "p. 495: note call misread as '?'; the print has '.' and a raised 2. Checked against the page image."
  },
  {
+  "passage": "0509",
+  "find": "I love the Father, etc … Arise",
+  "replace": "I love the Father, etc. . . . Arise",
+  "why": "p. 495: the print has 'etc. . . .'; the OCR lost the stop after 'etc' and ran the points into an ellipsis. Checked against the page image."
+ },
+ {
   "passage": "0510",
   "find": "to devour them,",
   "replace": "to devour them.",
@@ -6611,6 +6641,12 @@
   "find": "as a tinkling cymbal?",
   "replace": "as a tinkling cymbal.1",
   "why": "p. 497: note call misread as '?'; the print has '.' and a raised 1. Checked against the page image."
+ },
+ {
+  "passage": "0510",
+  "find": "out of tune: / am become",
+  "replace": "out of tune: I am become",
+  "why": "p. 497: OCR '/' for the italic 'I'. Checked against the page image."
  },
  {
   "passage": "0512",
@@ -6713,6 +6749,12 @@
   "find": "He that hear eth you",
   "replace": "He that heareth you",
   "why": "p. 507: word split in two. Checked against the page image."
+ },
+ {
+  "passage": "0520",
+  "find": "is only comformable to",
+  "replace": "is only conformable to",
+  "why": "p. 507: the print itself has the misprint 'comformable'; corrected to 'conformable'. Checked against the page image."
  },
  {
   "passage": "0521",

@@ -80,19 +80,45 @@ VOLUMES = (WAY_OF_SALVATION,)
 _CALL = re.compile(r"(?<=[A-Za-z.,;:!?'’\")\]])\d{1,2}(?=[\s.,;:!?'’\")\]—]|$)")
 # A call the OCR set off by a space ("kindled? 1 And", "Sales 3 set"): figures between
 # spaces, or before a dash or bracket. Alphonsus's own counts stand before a comma ("acts:
-# 1, Of the presence") or a stop ("1. The avoidance") and stay. A volume's PR lists every
-# figure this takes off, to show none is a number the text means ("chap. 8 of").
+# 1, Of the presence") or a stop ("1. The avoidance") and stay. Each volume's test pins
+# every figure this takes off, so a new volume's PR shows them.
 _SPACED_CALL = re.compile(r"(?<=[A-Za-z.,;:!?'’\")\]]) \d{1,2}(?=[ —)]|$)")
+# A figure after a reference's book, chapter or abbreviation is a number the text means:
+# "(Cant. v. 2)", "—Serm. 83", "(iv. 12, 13)" (the second of a range), "chap. 8".
+_ROMAN = re.compile(r"(?i)^(?=[ivxlcdm]+$)m{0,3}(?:cm|cd|d?c{0,3})(?:xc|xl|l?x{0,3})"
+                    r"(?:ix|iv|v?i{0,3})$")
+# Books and works are cited capitalized ("Cant.", "Serm.", "Is."); a lowercase word with a
+# stop ends a sentence ("it is. 2"), save the reference's own markers ("v.", "chap.", "p.").
+_BOOKS = frozenset("""
+    Art Book Cap Chap Dist Ep Epist Hom Ibid Lib Op Sect Serm St Tom Tract Ver Vol Gen Ex
+    Exod Lev Num Deut Jos Judg Kings Ps Psalm Prov Eccles Eccl Cant Wis Ecclus Is Isa Jer
+    Lam Ezech Ezek Dan Os Joel Am Jon Mich Nah Hab Soph Agg Zach Mal Mach Matt Mark Luke
+    John Act Acts Rom Cor Gal Eph Phil Col Thess Tim Tit Heb Jas Pet Apoc Rev
+""".split())
+_MARKERS = frozenset("v ver chap cap ch c l lib n no p pp q a art d dist sect tom".split())
+
+
+def _keeps(text: str, at: int) -> bool:
+    """Whether the spaced figure at `at` is a number the text means: after a Roman numeral,
+    a book or a reference's marker with its stop, or after another figure and a comma."""
+    word = re.split(r"[\s(—\[\"']", text[:at].rstrip())[-1]
+    if re.fullmatch(r"\d+,", word):
+        return True
+    if word.endswith(".") and (bare := word[:-1]):
+        return bool(_ROMAN.match(bare)) or bare in _BOOKS or bare in _MARKERS
+    return False
 
 
 def strip_calls(text: str) -> str:
-    text = _SPACED_CALL.sub("", _CALL.sub("", text))
+    text = _CALL.sub("", text)
+    text = _SPACED_CALL.sub(lambda m: m.group() if _keeps(text, m.start()) else "", text)
     return strip_marks(re.sub(r"[ ]{2,}", " ", text))
 
 
 def _close_marks(text: str, quote: str) -> str:
     """One kind of quotation mark closed up to the words it encloses, read in order through
-    the paragraph (`bellarmine_scans._close_marks`, copied while neither has merged). A mark
+    the paragraph (`bellarmine_scans._close_marks`, copied while neither has merged; TODO:
+    share one copy once both have). A mark
     glued to the word after it opens; one glued to the word before it, or standing before a
     stop, closes; one inside a word is an apostrophe; one the OCR set off by spaces opens
     after a colon or where no quotation is open, and otherwise closes."""
@@ -141,6 +167,8 @@ def _text(para: str) -> str:
     """A paragraph as the reader shows it: note calls off, dashes and quotation marks
     closed up, and a printed row of dots kept as an ellipsis."""
     text = re.sub(r"[ ]*\.{4,}[ ]*", " … ", strip_calls(para))
+    # "etc." before a printed row of spaced dots keeps its stop ("etc. . . . Arise").
+    text = re.sub(r"\b(etc|&c)\.\s*(?:\.\s*){3,}", r"\1. … ", text)
     # Two single quotation marks the print sets for a double one ("''Listen").
     text = text.replace("''", '"')
     text = re.sub(r"[ ]*—[ ]*", "—", text)
@@ -161,7 +189,7 @@ class _Para:
 def _join(paragraph: str, rest: str) -> str:
     """A paragraph and its continuation in the next passage: verse goes on line by line, and
     a word the printer broke across them is joined whole."""
-    if "\n" in paragraph:
+    if "\n" in paragraph or "\n" in rest:
         return f"{paragraph}\n{rest}"
     if re.search(r"[a-z]-$", paragraph) and rest[:1].islower():
         return paragraph[:-1] + rest

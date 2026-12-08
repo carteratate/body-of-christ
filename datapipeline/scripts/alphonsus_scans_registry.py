@@ -7,7 +7,10 @@
 For each volume `ingest.alphonsus_scans.VOLUMES` builds, adds the works.json entry that
 freezes its document ID under its source key (`theologians/<scan>/<slug>`), and marks its
 rights-inventory row built: the document ID filled in, `planned_for` cleared and its
-collection set to the build's source key (`medieval` until 5.1b.4). Idempotent. Then, as
+collection set to the build's source key (`medieval` until 5.1b.4). Idempotent. It does
+not touch the row's `edition`, `first_published` or `credit_line`: R6 dated the Grimm rows
+1887, so check each volume's year against its own scan's title page and copyright, and
+correct the row by hand before running this (vol. II's scan prints 1886). Then, as
 for any adapter change:
 
     python3 scripts/reconcile_registry.py --item 5.6c --collection medieval
