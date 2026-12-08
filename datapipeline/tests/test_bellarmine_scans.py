@@ -23,7 +23,8 @@ def _work():
     return _data(
         ["PREFACE OF BELLARMINE.", "Being now free from public business, I gave myself."],
         ["CHAPTER I.", "HE WHO DESIRES TO DIE WELL, MUST LIVE WELL",
-         'Thus St. Paul speaketh: " You must needs go out of this world,"* (chap. v. 10.) and con-'],
+         'Thus St. Paul speaketh: " You must needs go out of this world,"* (chap. v. 10.) '
+         'and con-'],
         ["tinueth.", "CHAPTER II", "THE SECOND PRECEPT, WHICH IS, TO DIE TO THE WORLD.",
          "Let us now hear how St. James speaks."],
         continues={3})
@@ -47,6 +48,15 @@ def test_the_preface_and_the_chapters_make_the_sections():
     assert second.heads["Chapter II"] == 1
 
 
+@pytest.mark.parametrize("ocr, clean", [
+    ('" Charity," as says the words of the apostle; " If I should have all faith"',
+     '"Charity," as says the words of the apostle; "If I should have all faith"'),
+    ('" I am," saith he, " the way"', '"I am," saith he, "the way"'),
+])
+def test_quotation_marks_close_up(ocr, clean):
+    assert B._close_up(ocr) == clean
+
+
 def test_a_chapter_out_of_order_is_refused():
     data = _data(["PREFACE OF BELLARMINE.", "Text."], ["CHAPTER II.", "TITLE", "Text."])
     with pytest.raises(ValueError, match="after chapter 0"):
@@ -64,6 +74,7 @@ def test_the_art_of_dying_well_builds_from_its_checked_text():
     assert labels[-1].startswith("Chapter XVI: The Sixteenth Precept")
     text = "\n\n".join(p.content for p in doc.passages)
     assert " \" " not in text and "(chap. iv. 4.)" in text
+    assert "PRINTERS" not in text and 'apostle; "If I should' in text
     for p in doc.passages:
         assert not problems(p.content, (p.metadata or {}).get("headings", [])), p.anchor
         assert not any(mark in p.content for mark in ("^", "|", "*", "†", "‡")), p.anchor

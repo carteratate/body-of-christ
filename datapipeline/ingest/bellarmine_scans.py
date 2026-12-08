@@ -105,7 +105,10 @@ def _close_marks(text: str, quote: str) -> str:
             opens = False
         else:                                             # set off by spaces on both sides
             prev = "".join(out).rstrip(" ")[-1:]
-            opens = prev == ":" or not open_
+            nxt = text[i + 1:].lstrip(" ")[:1]
+            # After a colon, or a comma or semicolon before a capital, it opens ("the
+            # apostle; " If I should"), as it does where no quotation is open.
+            opens = prev == ":" or not open_ or (prev in ",;" and nxt.isupper())
         if opens is None:
             out.append(ch)
         elif opens:

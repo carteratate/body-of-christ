@@ -5067,5 +5067,11 @@
   "find": "if we wish- tor avoid",
   "replace": "if we wish to avoid",
   "why": "p. 134: specks (show-through) read as \"-\" and \"r\"; removed. Checked against the page image."
+ },
+ {
+  "passage": "0125",
+  "find": "avoid many sins.\n\nK1CHARDSON AND SON, PRINTERS, DERBY.",
+  "replace": "avoid many sins.",
+  "why": "p. 134: the printer's imprint at the foot of the last page is not Bellarmine's text (rule G); removed (Opus review)."
  }
 ]
