@@ -1978,5 +1978,7 @@ def test_anf03_heads_and_editors_matter_leave_the_text(tertullian):
     labels = [p.chapter_label for p in tertullian["iv.viii"].passages]
     assert labels[0].startswith("Book I, Chapter I. ")
     assert any(label.startswith("Book II, Chapter I. ") for label in labels)
+    # The Prescription's chapter XVI is headed by a line in another class (c46).
+    assert any(p.chapter_label.startswith("Chapter XVI. ") for p in tertullian["v.iii"].passages)
     assert not any(p.content.startswith("Chapter ") for d in tertullian.values()
                    for p in d.passages)

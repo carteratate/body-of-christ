@@ -38,7 +38,7 @@ WORKS = (
     ("vi.iv", "On Prayer", "Tertullian"),                            # 198 to 200
     ("vi.v", "Ad Martyras", "Tertullian"),                           # 197 (or 202)
     ("vi.vi", "The Passion of the Holy Martyrs Perpetua and Felicitas", "Anonymous"),  # 203
-    ("vi.vii", "On Patience", "Tertullian"),                         # 200 to 203
+    ("vi.vii", "Of Patience", "Tertullian"),                         # 200 to 203
 )
 # Ad Nationes's appendix, a fragment not Tertullian's (Quasten: "La diferencia de estilo no
 # permite atribuirlo a Tertuliano"): a work of its own in the document, Pseudo-Tertullian.
@@ -97,7 +97,7 @@ def head(elem, parent_map) -> Head:
     attr = " ".join((elem.get("title") or "").split()).rstrip(" .")
     number, title = None, attr
     for b in lines:
-        if b.get("class") == "c30" and (m := _CHAPTER.match(_text(b))):
+        if b.get("class") in ("c30", "c46") and (m := _CHAPTER.match(_text(b))):
             number = f"Chapter {m.group(1)}"
             break
     if (m := _CHAPTER.match(attr)):
