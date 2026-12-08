@@ -1748,8 +1748,7 @@ def test_npnf211_builds_sulpicius_severus(cassian):
         "ii.v": ("Letters Attributed to Sulpicius Severus", "Pseudo-Sulpicius Severus"),
         "ii.v.i": ("A Letter to His Sister Claudia, Concerning the Last Judgment",
                    "Pseudo-Sulpicius Severus"),
-        "ii.v.ii": ("A Letter to His Sister Claudia, Concerning Virginity",
-                    "Pseudo-Sulpicius Severus"),
+        "ii.v.ii": ("A Letter to His Sister Claudia, Concerning Virginity", "Pelagius"),
         "ii.vi": ("The Sacred History", "Sulpicius Severus")}
     assert _cassian_labels(cassian["ii.ii"])[0] == "Preface to Desiderius"
     assert _cassian_labels(cassian["ii.iv"])[0] == "Dialogue I, Chapter I"

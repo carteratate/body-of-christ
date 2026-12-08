@@ -1,4 +1,4 @@
-"""NPNF2-11 (1894): Vincent of Lérins and John Cassian (5.6a part 2).
+"""NPNF2-11 (1894): Sulpicius Severus, Vincent of Lérins and John Cassian (5.6a part 2).
 
 How the volume prints a chapter's head, read for `ingest.church_fathers` (`style="cassian"`):
 
@@ -35,7 +35,8 @@ _INSTITUTES_PREFACE = "iv.ii"
 _CONFERENCE_PARTS = ("iv.v", "iv.vi")
 # The source divs the works are read from, before `prepare` moves them: the coverage
 # check's scope (`checks.source_text.VOLUME_SCOPE`).
-SOURCE_DIVS = ("ii.ii", "ii.iii", "ii.iv", "ii.v", "ii.vi", "iii", _INSTITUTES_PREFACE, INSTITUTES, CONFERENCES, *_CONFERENCE_PARTS,
+SOURCE_DIVS = ("ii.ii", "ii.iii", "ii.iv", "ii.v", "ii.vi", "iii",
+               _INSTITUTES_PREFACE, INSTITUTES, CONFERENCES, *_CONFERENCE_PARTS,
                INCARNATION)
 
 _CHAPTER = re.compile(r"^Chapter\s+([IVXLC]+)\.?\s*(.*?)\.?$")
@@ -54,9 +55,11 @@ LINE_CLASSES = frozenset({"subh", "c32", "c5", "c18", "c19"})
 OMITTED_DIVS = frozenset({"iv.iii.vi", "iv.v.iii", "iv.vi.vi"})
 
 
-# Cassian's prefaces, by div: to Castor, over the Institutes; to the bishops each part of
-# the Conferences is addressed to; to Leo, over On the Incarnation.
-PREFACES = {"ii.ii.i": "Preface to Desiderius", _INSTITUTES_PREFACE: "Preface", "iv.iv.i": "Preface to Conferences I to X",
+# The authors' prefaces, by div: Sulpicius's to Desiderius, over the Life of Martin;
+# Cassian's to Castor, over the Institutes, to the bishops each part of the Conferences is
+# addressed to, and to Leo, over On the Incarnation.
+PREFACES = {"ii.ii.i": "Preface to Desiderius",
+            _INSTITUTES_PREFACE: "Preface", "iv.iv.i": "Preface to Conferences I to X",
             "iv.v.i": "Preface to Conferences XI to XVII",
             "iv.vi.i": "Preface to Conferences XVIII to XXIV", "iv.vii.i": "Preface"}
 

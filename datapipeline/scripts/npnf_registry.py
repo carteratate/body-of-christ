@@ -117,7 +117,7 @@ T_PELAGIUS = ("Removed because scholars assign this letter to Pelagius or his ci
               "Church condemned by name, and TheoCorpus leaves out every work of an author "
               "it has condemned by name.")
 # Pope Zosimus's Epistula tractoria (418), after the Council of Carthage, condemning
-# Pelagius and Caelestius by name.
+# Pelagius and Caelestius by name. Its day is not known: the date is the month's first.
 ZOSIMUS = {"issuer": "Pope Zosimus", "date": "0418-06-01",
            "act": "Epistula tractoria, condemning Pelagius and Caelestius by name",
            "citation": "Denzinger-Hünermann 231"}

@@ -27096,27 +27096,6 @@
   "added_on": "2026-11-10"
  },
  {
-  "id": "rm-21303",
-  "scope": "document",
-  "collection": "church-fathers",
-  "document_id": "52a02e1f-ac78-51e0-93fe-8262c96e33f7",
-  "anchor": null,
-  "passage_id": null,
-  "reason": "rule-a",
-  "detail": "Rule A, limit 1: the letter to Claudia on virginity, transmitted among Sulpicius Severus's doubtful letters (Halm, CSEL 1, 224-250), is among Pelagius's certain works (Quasten, Patrología III (BAC 1981), pp. 562-563, after Greshake, Gnade als konkrete Freiheit (1972), pp. 311-312; Plinval). Left out by Carter's decision of 7 Dec 2026 (docs/research/R1-rule-a-dating.md, 5.6a addendum (Sulpicius Severus, NPNF2-11)).",
-  "tombstone": "Removed because scholars assign this letter to Pelagius or his circle, whom the Church condemned by name, and TheoCorpus leaves out every work of an author it has condemned by name.",
-  "church_act": {
-   "issuer": "Pope Zosimus",
-   "date": "0418-06-01",
-   "act": "Epistula tractoria, condemning Pelagius and Caelestius by name",
-   "citation": "Denzinger-Hünermann 231"
-  },
-  "span": null,
-  "judgment": null,
-  "added_by": "5.6a",
-  "added_on": "2026-12-07"
- },
- {
   "id": "rm-15226",
   "scope": "class",
   "collection": "church-fathers",
@@ -39512,6 +39491,27 @@
   "judgment": "600.) I have been unable to get a copy of the work of John de Soynes on Montanism, which possibly throws some light upon the Dialogue with Proclus, attributed to him by Photius.",
   "added_by": "1.8a",
   "added_on": "2026-11-10"
+ },
+ {
+  "id": "rm-21303",
+  "scope": "document",
+  "collection": "church-fathers",
+  "document_id": "8eb9ef4c-61e3-5ab1-bc34-ef2ecd2b9795",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-a",
+  "detail": "Rule A, limit 1: the letter to Claudia on virginity, transmitted among Sulpicius Severus's doubtful letters (Halm, CSEL 1, 224-250), is among Pelagius's certain works (Quasten, Patrología III (BAC 1981), pp. 562-563, after Greshake, Gnade als konkrete Freiheit (1972), pp. 311-312; Plinval). Left out by Carter's decision of 7 Dec 2026 (docs/research/R1-rule-a-dating.md, 5.6a addendum (Sulpicius Severus, NPNF2-11)).",
+  "tombstone": "Removed because scholars assign this letter to Pelagius or his circle, whom the Church condemned by name, and TheoCorpus leaves out every work of an author it has condemned by name.",
+  "church_act": {
+   "issuer": "Pope Zosimus",
+   "date": "0418-06-01",
+   "act": "Epistula tractoria, condemning Pelagius and Caelestius by name",
+   "citation": "Denzinger-Hünermann 231"
+  },
+  "span": null,
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
  },
  {
   "id": "rm-17978",
