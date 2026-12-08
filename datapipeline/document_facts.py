@@ -269,6 +269,10 @@ FATHERS_DATES = {
         431, "after 431", "II (Spanish), Cyril of Alexandria, p. 137"),
     _CF + "fivetomesagainst47cyri-against-diodore-and-theodore": (
         438, "c. 438", "II (Spanish), Cyril of Alexandria, p. 138"),
+    # 5.6a: Chrysostom's Four Discourses on Lazarus, preached at Antioch (Discourse I's
+    # heading). Quasten dates no discourse; his preaching there ran from 386 to 398.
+    _CF + "fourdiscoursesc00johngoog-four-discourses-on-lazarus": (
+        386, "at Antioch, between 386 and 398", "II (Spanish), John Chrysostom, p. 502"),
 }
 # Works inside a container, by (work_id, work_key), as FATHERS_DATES.
 FATHERS_WORK_DATES = {
@@ -348,6 +352,7 @@ FATHERS_GENRES = {
                                        *(f"npnf113/{d}" for d in ('iii.iii', 'iii.iv', 'iv.iii', 'iv.iv', 'iv.v', 'iv.vi', 'v.iii', 'v.iv', 'v.v', 'v.vi')),
                                        "npnf204/xi.ii",
                                        "commentaryongosp01cyri-commentary-on-john")},
+    _CF + "fourdiscoursesc00johngoog-four-discourses-on-lazarus": "sermon",
     **{_CF + f"fivetomesagainst47cyri-{k}": "treatise"
        for k in ("five-tomes-against-nestorius", "scholia-on-the-incarnation",
                  "that-christ-is-one", "against-diodore-and-theodore")},

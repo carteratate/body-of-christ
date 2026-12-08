@@ -6978,6 +6978,48 @@
   "card_translator": "Translated by P. E. Pusey (1881)"
  },
  {
+  "work_id": "church-fathers/fourdiscoursesc00johngoog-four-discourses-on-lazarus",
+  "document_id": "6a188562-8ddf-56e6-87af-d56faf5b0863",
+  "collection": "church-fathers",
+  "source_key": "church-fathers/fourdiscoursesc00johngoog/four-discourses-on-lazarus",
+  "title": "Four Discourses, Chiefly on the Parable of the Rich Man and Lazarus",
+  "author": "John Chrysostom",
+  "frozen_on": "2026-12-07",
+  "status": "active",
+  "supersedes": [],
+  "rule_a": {
+   "applies": false,
+   "communion_start": null,
+   "communion_end": null,
+   "work_date": null,
+   "chronology_source": null,
+   "church_acts": [],
+   "decision": null,
+   "decision_basis": null
+  },
+  "attribution": {
+   "credited_as": null,
+   "certainty": null,
+   "clavis": null,
+   "basis": null,
+   "editorial_judgments": []
+  },
+  "works": [],
+  "genre": "sermon",
+  "form": null,
+  "issuer": null,
+  "issuer_label": null,
+  "year": 386,
+  "date_display": "at Antioch, between 386 and 398",
+  "translation": "",
+  "source_credit": "Translated by F. Allen (1869)",
+  "attribution_note": null,
+  "notes": null,
+  "superseded_by": null,
+  "superseded_note": null,
+  "card_translator": "Translated by F. Allen (1869)"
+ },
+ {
   "work_id": "church-fathers/incarnation",
   "document_id": "cf235300-e37d-5a7a-a421-f50efff38355",
   "collection": "church-fathers",

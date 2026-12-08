@@ -37,10 +37,15 @@ class TypedSource:
     reader: str
     files: tuple[str, ...]
     volume: int = 1
+    # Where each page's text starts. By default after his "[Translated by …]" line, or one
+    # block before his first page marker (the title line it sits on). "after-heading": after
+    # the page's last heading or set-apart summary before that marker, for pages whose
+    # first paragraph opens before any marker (Chrysostom's Discourses on Lazarus, II).
+    start: str = ""
 
     @classmethod
     def from_dict(cls, d: dict) -> "TypedSource":
-        return cls(d["reader"], tuple(d["files"]), d.get("volume", 1))
+        return cls(d["reader"], tuple(d["files"]), d.get("volume", 1), d.get("start", ""))
 
 
 @dataclass
@@ -73,7 +78,7 @@ def _marker(el) -> tuple[int | None, str] | None:
     return (int(m.group(1)) if m.group(1) else None, m.group(2)) if m else None
 
 
-def read_pearse(path: Path, volume: int = 1, page: str | None = None
+def read_pearse(path: Path, volume: int = 1, page: str | None = None, start_at: str = ""
                 ) -> tuple[list[TypedParagraph], int, str | None]:
     """One of Pearse's pages as paragraphs, each with the printed pages it runs over.
     The text runs to the first rule after his last page marker; after it come the running
@@ -93,8 +98,14 @@ def read_pearse(path: Path, volume: int = 1, page: str | None = None
     start = next((i for i, el in enumerate(blocks)
                   if el.name == "p" and el.get_text().strip().startswith("[Translated by")),
                  None)
+    first_marked = next(i for i, el in enumerate(blocks) if el.find("span", class_="pb"))
+    if start is None and start_at == "after-heading":
+        start = max((i for i, el in enumerate(blocks[:first_marked])
+                     if el.name in ("h1", "h2", "h3", "h4") or el.find_parent("blockquote")),
+                    default=first_marked - 1)
+        page = None                # text before the first marker is on the page before it
     if start is None:
-        start = next(i for i, el in enumerate(blocks) if el.find("span", class_="pb")) - 1
+        start = first_marked - 1
     last = markers[-1]
     end = next(i for i, el in enumerate(blocks)
                if el.name == "hr" and last in el.find_all_previous("span", class_="pb", limit=1)
@@ -185,7 +196,7 @@ def read_typed(source: TypedSource, sources: Path = SOURCES) -> list[TypedParagr
     out: list[TypedParagraph] = []
     volume, page = 1, None
     for rel in source.files:
-        paras, volume, page = read_pearse(sources / rel, volume, page)
+        paras, volume, page = read_pearse(sources / rel, volume, page, source.start)
         out += paras
     return out
 

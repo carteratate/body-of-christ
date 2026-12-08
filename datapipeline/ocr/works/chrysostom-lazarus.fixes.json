@@ -1,0 +1,68 @@
+[
+ {
+  "passage": "0001",
+  "find": "and. gluttony",
+  "replace": "and gluttony",
+  "why": "p. 2 prints 'wine and luxury and gluttony'; the transcription had a stray full stop (OCR 'and gluttony')"
+ },
+ {
+  "passage": "0009",
+  "find": "other bo able",
+  "replace": "other be able",
+  "why": "p. 8 prints 'be'; the transcription had 'bo' (OCR 'be')"
+ },
+ {
+  "passage": "0012",
+  "find": "(Matt. xxi. 3 9,)",
+  "replace": "(Matt. xxi. 19,)",
+  "why": "p. 11 prints 'Matt. xxi. 19'; the transcription had '3 9' (OCR '19')"
+ },
+ {
+  "passage": "0012",
+  "find": "man, Pie himself",
+  "replace": "man, He himself",
+  "why": "p. 11 prints 'He himself'; the transcription had 'Pie' (OCR 'He')"
+ },
+ {
+  "passage": "0022",
+  "find": "soul denies the body",
+  "replace": "soul defiles the body",
+  "why": "p. 21 prints 'the soul defiles the body'; the transcription had 'denies' (OCR 'defiles')"
+ },
+ {
+  "passage": "0052",
+  "find": "(e1laqon.)",
+  "replace": "(ἔλαθον.)",
+  "why": "p. 53 prints the Greek ἔλαθον; the transcription had the Latin-letter code 'e1laqon' (OCR 'eXudov')"
+ },
+ {
+  "passage": "0059",
+  "find": "by the cars,",
+  "replace": "by the ears,",
+  "why": "p. 62 prints 'entering by the ears'; the transcription had 'cars' (OCR 'ears')"
+ },
+ {
+  "passage": "0080",
+  "find": "Prom this we learn",
+  "replace": "From this we learn",
+  "why": "p. 86 prints 'From this we learn'; the transcription had 'Prom' (OCR 'From')"
+ },
+ {
+  "passage": "0084",
+  "find": "talcing up",
+  "replace": "taking up",
+  "why": "p. 91 prints 'taking up our discourse'; the transcription had 'talcing' (OCR 'taking')"
+ },
+ {
+  "passage": "0099",
+  "find": "beeause of his integrity",
+  "replace": "because of his integrity",
+  "why": "p. 108 prints 'because of his integrity'; the transcription had 'beeause' (OCR 'because')"
+ },
+ {
+  "passage": "0086",
+  "find": "puff- up",
+  "replace": "puff up",
+  "why": "p. 94 prints 'puff up'; the transcription had a hyphen where its line broke (OCR 'puff up')"
+ }
+]
