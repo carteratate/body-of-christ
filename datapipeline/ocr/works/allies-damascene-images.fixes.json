@@ -48,6 +48,17 @@
   "why": "p. 9: the call mark of a note at the foot of the page (the note is left out); checked against the page image."
  },
  {
+  "passage": "0008",
+  "find": "xai eiri T& &Kpov TTjs pdj3dov. another.",
+  "replace": "another.",
+  "why": "p. 9: a note at the foot of the page in Greek, read into the text after the page break; it is left out (rule E). Checked against the page image."
+ },
+ {
+  "passage": "0008",
+  "continues": true,
+  "why": "p. 10: the sentence runs on from the passage before; no new paragraph. Checked against the page image."
+ },
+ {
   "passage": "0009",
   "find": "God,*",
   "replace": "God,",
@@ -168,6 +179,23 @@
   "why": "p. 69: the call mark of a note at the foot of the page (the note is left out); checked against the page image."
  },
  {
+  "passage": "0044",
+  "find": "organisation\n\nπολιτικὴ εὐπραγία; 17 5£",
+  "replace": "organisation",
+  "why": "p. 69: the first line of a note at the foot of the page in Greek, kept as a paragraph; it is left out (rule E). Checked against the page image."
+ },
+ {
+  "passage": "0045",
+  "find": "5i5acr/caXwr. X^crr/ot/cT) ^0o5os tffTiv avrij. belongs",
+  "replace": "belongs",
+  "why": "p. 70: a note at the foot of the page in Greek, read into the text after the page break; it is left out (rule E). Checked against the page image."
+ },
+ {
+  "passage": "0045",
+  "continues": true,
+  "why": "p. 70: the sentence runs on from the passage before; no new paragraph. Checked against the page image."
+ },
+ {
   "passage": "0046",
   "find": "says, * And",
   "replace": "says, 'And",
@@ -234,6 +262,12 @@
   "why": "p. 88: the opening quotation mark, left out in correction; checked against the page image."
  },
  {
+  "passage": "0057",
+  "find": "Theodore ^Eliotes",
+  "replace": "Theodore Æliotes",
+  "why": "p. 90: the ligature Æ misread. Checked against the page image."
+ },
+ {
   "passage": "0059",
   "find": "nature,*",
   "replace": "nature,",
@@ -250,6 +284,29 @@
   "find": "Godhead,*",
   "replace": "Godhead,",
   "why": "p. 102: the call mark of a note at the foot of the page (the note is left out); checked against the page image."
+ },
+ {
+  "passage": "0065",
+  "find": "then we are\n\nde6rr]Ti yap Kdff VTrocrracnv TjvuTai, Kai dvo 0u(rets iv\n\nffjutiv (rw/x,art rou xpiOToP, r)vo}/j.ei>ai K.a.6' vw",
+  "replace": "then we are",
+  "why": "p. 102: a note at the foot of the page in Greek, kept as two paragraphs; it is left out (rule E). Checked against the page image."
+ },
+ {
+  "passage": "0066",
+  "find": "s, /ecu T&V dvo <pvo~eo}v \\j^f.riyo^v, rov crw/mroj, TT}S OeoTTjTos, Tr^eu^tari/ccDs'/xaAXoi' 5r) d/J.<f>oiv /car' ti/jifiu'ov Ka TauTi^6fj.fvoi ' v<pi(TTd/j.e6a. yap irporov, Kai Tore cvovfjicda ' d\\a Kara avvava. Kpaffiv TOV crw/j-aros Kai d't/^aros. united",
+  "replace": "united",
+  "why": "p. 103: a note at the foot of the page in Greek, read into the text after the page break; it is left out (rule E). Checked against the page image."
+ },
+ {
+  "passage": "0066",
+  "continues": true,
+  "why": "p. 103: the sentence runs on from the passage before; no new paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0070",
+  "find": "holy mountain/ The",
+  "replace": "holy mountain.' The",
+  "why": "p. 110: a closing quotation mark misread. Checked against the page image."
  },
  {
   "passage": "0071",
@@ -274,6 +331,12 @@
   "find": "faith. * He",
   "replace": "faith. He",
   "why": "p. 114: the call mark of a note at the foot of the page (the note is left out); checked against the page image."
+ },
+ {
+  "passage": "0073",
+  "find": "God's/ how",
+  "replace": "God's,' how",
+  "why": "p. 113: a closing quotation mark misread. Checked against the page image."
  },
  {
   "passage": "0074",
@@ -382,6 +445,12 @@
   "find": "Severtanus of the Gabali",
   "replace": "Severianus of the Gabali",
   "why": "p. 139: a heading set in italic, misread; checked against the page image."
+ },
+ {
+  "passage": "0090",
+  "find": "Fourth Homily. — 4 Moses",
+  "replace": "Fourth Homily. — 'Moses",
+  "why": "p. 139: an opening quotation mark read as '4'. Checked against the page image."
  },
  {
   "passage": "0091",

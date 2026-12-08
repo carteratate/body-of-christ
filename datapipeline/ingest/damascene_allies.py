@@ -83,8 +83,8 @@ class Testimony:
     note: str | None = None
 
 
-PSEUDO_DIONYSIUS = "Pseudo-Dionysius the Areopagite"
-BASIL = "Basil of Caesarea"
+PSEUDO_DIONYSIUS = "Pseudo-Dionysius"
+BASIL = "Basil"
 NYSSA = "Gregory of Nyssa"
 CHRYSOSTOM = "John Chrysostom"
 LEONTIUS = "Leontius of Neapolis"
@@ -159,10 +159,10 @@ PART_3 = (
     Testimony("The same.", 1, 1, LEONTIUS),
     Testimony("The same.", 1, 1, LEONTIUS),
     Testimony("The same.", 1, 2, LEONTIUS),
-    Testimony("Saint Athanasius against the Arians.", 2, 1, "Athanasius of Alexandria"),
+    Testimony("Saint Athanasius against the Arians.", 2, 1, "Athanasius"),
     Testimony("The same, to Antiochus the Ruler.", 1, 1, PSEUDO_ATHANASIUS, "pseudonymous",
               QUESTIONS_NOTE),
-    Testimony("St Ambrose of Milan, to the Emperor Gratian", 3, 1, "Ambrose of Milan"),
+    Testimony("St Ambrose of Milan, to the Emperor Gratian", 3, 1, "Ambrose"),
     Testimony("St Cyril of Jerusalem, twelfth Instruction.", 1, 1, "Cyril of Jerusalem"),
     Testimony("St John Chrysostom, on the Machabees.", 1, 1, CHRYSOSTOM),
     Testimony("The same, against Julian the Apostate.", 2, 1, CHRYSOSTOM),

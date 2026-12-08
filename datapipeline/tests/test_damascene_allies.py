@@ -44,6 +44,10 @@ def test_documents_build_whole_and_well_formed(docs):
             assert not re.search(r"[*†‡]|ST JOHN DAMASCENE|TREATISE ON IMAGES|A few Testimonies"
                                  r"|[Ͱ-Ͽἀ-῿]", p.content), p.anchor
             assert "SERMON" not in p.content and "PART I" not in p.content
+            # Nor the OCR's reading of Greek: its marks, a capital or a figure inside a word.
+            assert not re.search(r"[/\\<>^$£{}|&]|[a-z][A-Z]|\w\(", p.content), p.anchor
+            assert not [w for w in re.findall(r"\b\w*(?:[^\W\d_]\d|\d[^\W\d_])\w*\b", p.content)
+                        if not re.fullmatch(r"\d+(st|nd|rd|th)", w)], p.anchor
     assert images.passages[0].content.startswith("WITH the ever-present conviction")
     assert sermons.passages[0].content.startswith("THE memory of the just")
 
@@ -55,11 +59,11 @@ def test_testimonies_are_works_of_their_writers(docs):
     assert len(works) == len(built) == 61
     by_title = {w.title: w for w in works.values()}
     assert by_title["St Denis the Areopagite. From his Letter to Bishop Titus."].author == \
-        "Pseudo-Dionysius the Areopagite"
+        "Pseudo-Dionysius"
     hundred = next(w for t, w in by_title.items() if t.startswith("St Athanasius, from the Hundred"))
     assert (hundred.author, hundred.certainty) == ("Pseudo-Athanasius", "pseudonymous")
     isaias = by_title["St Basil, from his ' Commentary on Isaias.'"]
-    assert (isaias.author, isaias.certainty) == ("Basil of Caesarea", "disputed")
+    assert (isaias.author, isaias.certainty) == ("Basil", "disputed")
     # Every passage of a testimony is its writer's alone; Damascene's are no work's.
     for p in images.passages:
         if p.work_key:

@@ -18,6 +18,35 @@
   "why": "p. 148: the call mark of a note at the foot of the page (the note is left out); checked against the page image."
  },
  {
+  "passage": "0006",
+  "find": "holy (6e6(j>povo<!) Anne",
+  "replace": "holy Anne",
+  "why": "p. 156: the Greek word the translator gives in brackets (θεόφρονος), its bracket misread; left out (rule E). Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "soul.^ I",
+  "replace": "soul. I",
+  "why": "p. 161: the call mark of a note at the foot of the page (the note is left out). Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "find": "T(f yap deig \\6yq> €v rrj yaffrpi ffov (ncrjvJxravTi avdpuireia 0i5(ris rbv\n\naprov, rrjv eavTTJs airap-^v e/c r&v G&V ayvwv cuyudrwp\n\n) oTrTijj/ji.evr)v TTUJS Kai dpTOTTOiov/j.evr)v inro rov deiov etc. wrestling",
+  "replace": "wrestling",
+  "why": "p. 161: a note at the foot of the page in Greek, read into the text after the page break; it is left out (rule E). Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "continues": true,
+  "why": "p. 162: the sentence runs on from the passage before; no new paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": " (<j>0opa rrjv a<j)0ap(riav xaP&rai)> and",
+  "replace": " and",
+  "why": "p. 163: the Greek the translator gives in brackets, its brackets misread; left out (rule E). Checked against the page image."
+ },
+ {
   "passage": "0013",
   "find": ": * Who",
   "replace": ": 'Who",
