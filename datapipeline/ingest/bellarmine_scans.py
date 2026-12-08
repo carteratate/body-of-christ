@@ -15,8 +15,10 @@ title in title case, as Teresa's are (level 2). Scripture references in brackets
 chapter.
 
 The helpers that take off note calls, join a passage to the paragraph it continues, and close
-up quotation marks are Bonaventure's (`bonaventure_scans`), copied here while neither has
-merged; the PR that merges second makes one import the other's.
+up quotation marks began as Bonaventure's (`bonaventure_scans`), copied here while neither
+has merged. This `_close_marks` is the superset to keep (it adds the colon and the comma or
+semicolon rules, which change nothing in Bonaventure's text); this note-call rule is the
+narrower one, since Dalton's references print verse figures after a space.
 """
 from __future__ import annotations
 
