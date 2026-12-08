@@ -1,0 +1,56 @@
+[
+ {
+  "passage": "0001",
+  "find": "the beginningof",
+  "replace": "the beginning of",
+  "why": "p. 320 prints 'the beginning of'; the transcription had 'the beginningof' (OCR 'tlie beginning of')"
+ },
+ {
+  "passage": "0013",
+  "find": "Matures, i.e. who mingle the flesh",
+  "replace": "Natures, i.e. who mingle the flesh",
+  "why": "p. 334 prints 'Natures, i.e. who mingle the flesh'; the transcription had 'Matures, i.e. who mingle the flesh' (OCR 'tracks')"
+ },
+ {
+  "passage": "0016",
+  "find": "haveit",
+  "replace": "have it",
+  "why": "p. 339 prints 'have it'; the transcription had 'haveit' (OCR 'have it')"
+ },
+ {
+  "passage": "0017",
+  "find": "9.",
+  "replace": "[It is not said to which book the following belong.]\n\n9.",
+  "why": "p. 340 prints '[It is not said to which book the following belong.]\\n\\n9'; the transcription had '9' (OCR 'It is not said to which book the following belong')"
+ },
+ {
+  "passage": "0022",
+  "find": "astonished",
+  "replace": "astonied",
+  "why": "p. 346 prints 'astonied'; the transcription had 'astonished' (OCR 'astonied')"
+ },
+ {
+  "passage": "0041",
+  "find": "For ho ought,",
+  "replace": "For he ought,",
+  "why": "p. 361 prints 'he'; the transcription had 'ho' (OCR 'he')"
+ },
+ {
+  "passage": "0041",
+  "find": "would it bo congruous",
+  "replace": "would it be congruous",
+  "why": "p. 362 prints 'be'; the transcription had 'bo' (OCR 'be')"
+ },
+ {
+  "passage": "0043",
+  "find": "nob",
+  "replace": "not",
+  "why": "p. 365 prints 'not'; the transcription had 'nob' (OCR 'not')"
+ },
+ {
+  "passage": "0055",
+  "find": "shall wo escape",
+  "replace": "shall we escape",
+  "why": "p. 374 prints 'we'; the transcription had 'wo' (OCR 'we')"
+ }
+]
