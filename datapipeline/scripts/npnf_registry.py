@@ -74,6 +74,8 @@ ITEM = "5.6a"
 # rm-19501 to rm-19799, and the two Chrysostom additions rm-19801 to rm-19999.
 # 5.6a part 2's NPNF2-09 (Hilary, John of Damascus) took rm-20001 to rm-20399.
 # 5.6a part 2's NPNF2-05 (Gregory of Nyssa) took rm-20401 to rm-20799, after NPNF2-09's.
+# NPNF1-05 (Augustine's anti-Pelagian writings) took rm-18601 to rm-18899.
+# NPNF1-06 (Augustine's Sermon on the Mount, Harmony and Sermons) took rm-18901 to rm-19199.
 IDS = ((18301, 18599),)
 COLLECTION = "church-fathers"
 NOTE_RULE = "common._p_text_without_notes"
@@ -121,6 +123,8 @@ R1_HILARY = R1_ADDENDUM.replace("(Basil)", "(Hilary and John of Damascus, NPNF2-
 R1_NYSSA = R1_ADDENDUM.replace("(Basil)", "(Gregory of Nyssa, NPNF2-05)")
 T_NYSSA = ("Removed because this letter is Gregory of Nyssa's {}, which TheoCorpus gives among "
            "his own works.")
+R1_AUGUSTINE_105 = R1_ADDENDUM.replace("(Basil)", "(Augustine, NPNF1-05)")
+R1_AUGUSTINE_106 = R1_ADDENDUM.replace("(Basil)", "(Augustine, NPNF1-06)")
 T_LUCIFERIAN = ("Removed because this letter is a forgery by a follower of Lucifer of "
                 "Cagliari's schism, who was not in communion with the Church when he wrote "
                 "it.")
@@ -157,6 +161,11 @@ EXCLUDED = {
     # NPNF1-04: the opponents the works print to answer them stay, credited, with the
     # rejected voice (Carter, 5 Dec 2026); nothing is taken out.
     "npnf104.xml": {},
+    # NPNF1-05: likewise the Pelagians the works quote to answer them (Carter, 6 and 7 Dec
+    # 2026); nothing is taken out.
+    "npnf105.xml": {},
+    # NPNF1-06: Augustine's own works throughout; nothing is taken out.
+    "npnf106.xml": {},
     # NPNF1-09: Chrysostom is a Doctor, and the one other writer, Pope Innocent I, wrote
     # in communion.
     "npnf109.xml": {},
@@ -397,6 +406,21 @@ RULE_A = {
                           f"{R1_AUGUSTINE_104})."}
        for div in ("iv.iv", "iv.v", "iv.vi", "iv.vii", "iv.viii", "iv.ix", "iv.x", "v.iv",
                    "v.v", "v.vi")},
+    **{f"church-fathers/npnf105/{div}": {
+        **_DOCTOR_RULE_A,
+        "decision_basis": "Augustine is a Doctor of the Church: limit 2 passes his works "
+                          "whatever their date. The Pelagians his replies quote at length to "
+                          "answer them (Pelagius, Caelestius, Julian of Eclanum, Vincentius "
+                          "Victor) stay in place, credited to them, with the rejected voice "
+                          "(Carter, 6 and 7 Dec 2026; "
+                          f"{R1_AUGUSTINE_105})."}
+       for div in ("x", "xi", "xii", "xiii", "xiv", "xv", "xvi", "xvii", "xviii", "xix", "xx",
+                   "xxi.ii", "xxi.iii")},
+    **{f"church-fathers/npnf106/{div}": {
+        **_DOCTOR_RULE_A,
+        "decision_basis": "Augustine is a Doctor of the Church: limit 2 passes his works "
+                          f"whatever their date ({R1_AUGUSTINE_106})."}
+       for div in ("v", "vi", "vii")},
     "church-fathers/npnf110/iii": {
         **_DOCTOR_RULE_A,
         "decision_basis": "John Chrysostom is a Doctor of the Church: limit 2 passes his "
@@ -896,6 +920,13 @@ TRANSLATORS = {"npnf110.xml#iii": "George Prevost; revised by M. B. Riddle",
                   for k in ("iv.iv", "iv.v", "iv.viii", "iv.ix")},
                **{f"npnf104.xml#{k}": "Albert H. Newman" for k in ("iv.vi", "iv.vii", "iv.x")},
                **{f"npnf104.xml#{k}": "J. R. King" for k in ("v.iv", "v.v", "v.vi")},
+               **{f"npnf105.xml#{k}": "Peter Holmes; revised by Benjamin B. Warfield"
+                  for k in ("x", "xi", "xii", "xiii", "xiv", "xv", "xvi", "xvii", "xix")},
+               **{f"npnf105.xml#{k}": "Robert Ernest Wallis; revised by Benjamin B. Warfield"
+                  for k in ("xviii", "xx", "xxi.ii", "xxi.iii")},
+               "npnf106.xml#v": "William Findlay; revised by D. S. Schaff",
+               "npnf106.xml#vi": "S. D. F. Salmond; edited by M. B. Riddle",
+               "npnf106.xml#vii": "R. G. MacMullen; edited by Philip Schaff",
                "npnf114.xml#v": "T. Keble; revised by Frederic Gardiner",
                "npnf213.xml#iii.iv": "J. T. Sarsfield Stopford; revised by John Gwynn",
                "npnf213.xml#iii.v": "J. B. Morris (Hymns I to XIII, from his 1847 version) "
