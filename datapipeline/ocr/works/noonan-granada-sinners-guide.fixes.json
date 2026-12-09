@@ -20443,5 +20443,11 @@
   "find": "world's displeasure",
   "replace": "world’s displeasure",
   "why": "the print's apostrophe is curly, as throughout the book; the OCR gave a straight one (review finding)."
+ },
+ {
+  "passage": "0085",
+  "find": "suit of my depraved life",
+  "replace": "sult of my depraved life",
+  "why": "p. 107: 're-sult' broken at the line end; the OCR read 'sult' as 'suit' (fresh review finding)."
  }
 ]
