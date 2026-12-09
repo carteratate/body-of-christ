@@ -799,6 +799,16 @@
    "covered_chars": 2456068,
    "pct": 99.3
   },
+  "church-fathers/npnf105.xml": {
+   "body_chars": 2287606,
+   "covered_chars": 2206911,
+   "pct": 96.47
+  },
+  "church-fathers/npnf106.xml": {
+   "body_chars": 2573886,
+   "covered_chars": 2528670,
+   "pct": 98.24
+  },
   "church-fathers/npnf114.xml": {
    "body_chars": 2300045,
    "covered_chars": 2291021,
@@ -825,14 +835,9 @@
    "pct": 99.83
   },
   "church-fathers/npnf208.xml": {
-   "body_chars": 1304714,
-   "covered_chars": 1295490,
+   "body_chars": 1287095,
+   "covered_chars": 1278005,
    "pct": 99.29
-  },
-  "church-fathers/npnf209.xml": {
-   "body_chars": 1532554,
-   "covered_chars": 1525435,
-   "pct": 99.54
   },
   "church-fathers/npnf210.xml": {
    "body_chars": 1810208,
@@ -1555,8 +1560,8 @@
    "pct": 100.0
   },
   "medieval/../theologians/pg22403.txt": {
-   "body_chars": 85935,
-   "covered_chars": 85935,
+   "body_chars": 86832,
+   "covered_chars": 86832,
    "pct": 100.0
   },
   "medieval/../theologians/pg24526.txt": {
@@ -1589,10 +1594,20 @@
    "covered_chars": 36584,
    "pct": 100.0
   },
+  "medieval/../theologians/pg48149.txt": {
+   "body_chars": 896721,
+   "covered_chars": 896721,
+   "pct": 100.0
+  },
   "medieval/../theologians/pg48927.txt": {
    "body_chars": 32040,
    "covered_chars": 31927,
    "pct": 99.65
+  },
+  "medieval/../theologians/pg49244.txt": {
+   "body_chars": 907519,
+   "covered_chars": 907519,
+   "pct": 100.0
   },
   "medieval/../theologians/pg50436.txt": {
    "body_chars": 1937280,
@@ -3397,6 +3412,46 @@
   "church-law/../papal-law/vos-estis-lux-mundi.html": {
    "body_chars": 21449,
    "covered_chars": 21449,
+   "pct": 100.0
+  },
+  "church-fathers/npnf205.xml": {
+   "body_chars": 2332756,
+   "covered_chars": 2330195,
+   "pct": 99.89
+  },
+  "church-fathers/npnf209.xml": {
+   "body_chars": 1532554,
+   "covered_chars": 1525435,
+   "pct": 99.54
+  },
+  "medieval/../theologians/pg13672.txt": {
+   "body_chars": 114903,
+   "covered_chars": 114903,
+   "pct": 100.0
+  },
+  "medieval/../theologians/pg1469.txt": {
+   "body_chars": 58684,
+   "covered_chars": 58684,
+   "pct": 100.0
+  },
+  "medieval/../theologians/pg1471.txt": {
+   "body_chars": 132619,
+   "covered_chars": 132619,
+   "pct": 100.0
+  },
+  "medieval/../theologians/pg1731.txt": {
+   "body_chars": 46746,
+   "covered_chars": 46746,
+   "pct": 100.0
+  },
+  "medieval/../theologians/pg41215.txt": {
+   "body_chars": 6708,
+   "covered_chars": 6708,
+   "pct": 100.0
+  },
+  "medieval/../theologians/pg57192.txt": {
+   "body_chars": 260242,
+   "covered_chars": 260242,
    "pct": 100.0
   }
  },

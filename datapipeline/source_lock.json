@@ -2773,11 +2773,11 @@
  {
   "collection": "church-fathers",
   "path": "church-fathers/manifest.json",
-  "sha256": "0347dca33f3330e4682d9d2421c4db668f99b1c021f0cada331cd3d53287365a",
-  "bytes": 7262,
+  "sha256": "7c7c85d3e0ed172e7c12d2d7bd0de0a5951430e0030a15866454d45d6e1a13b3",
+  "bytes": 8085,
   "url": null,
   "acquired": "unknown-before-2026-11-13",
-  "hashed_on": "2026-12-06",
+  "hashed_on": "2026-12-07",
   "role": "adapter-auxiliary"
  },
  {
@@ -2798,6 +2798,26 @@
   "url": "https://ccel.org/ccel/s/schaff/npnf104.xml",
   "acquired": "2026-12-05",
   "hashed_on": "2026-12-06",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/npnf105.xml",
+  "sha256": "224f0e6a188ddfe691c1433c8db9a883755a9f030b71fede644d4af6c18ee63f",
+  "bytes": 4501690,
+  "url": "https://ccel.org/ccel/s/schaff/npnf105.xml",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-07",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/npnf106.xml",
+  "sha256": "3710c6985a8dfc4e4ffafc461a7a8550db609b0506535453dac252f2aa55b604",
+  "bytes": 4680096,
+  "url": "https://ccel.org/ccel/s/schaff/npnf106.xml",
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-07",
   "role": "adapter-input"
  },
  {
@@ -2868,6 +2888,16 @@
   "url": "https://ccel.org/ccel/s/schaff/npnf204.xml",
   "acquired": "2026-10-05",
   "hashed_on": "2026-10-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/npnf205.xml",
+  "sha256": "43e87ed232457fd2d5862f72dd2d5d84fe1e8b69f4c3eec839bad04579327bf3",
+  "bytes": 4225695,
+  "url": "https://ccel.org/ccel/s/schaff/npnf205.xml",
+  "acquired": "2026-12-07",
+  "hashed_on": "2026-12-07",
   "role": "adapter-input"
  },
  {
@@ -10075,6 +10105,28 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/bernarddeclirvau00bernuoft/bernarddeclirvau00bernuoft_djvu.xml",
+  "sha256": "c5329e97e74202b22e6be56e0d5cf4d4f3d49ea23ef1f87c6a55085012e5e40d",
+  "bytes": 4318171,
+  "url": "https://archive.org/download/bernarddeclirvau00bernuoft/bernarddeclirvau00bernuoft_djvu.xml",
+  "acquired": "2026-12-07",
+  "hashed_on": "2026-12-07",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/bernarddeclirvau00bernuoft/bernarddeclirvau00bernuoft_page_numbers.json",
+  "sha256": "5855a5cf9a06acb75de87d024437a686f9cab69ac8c5136cd30d36149f734cc2",
+  "bytes": 30736,
+  "url": "https://archive.org/download/bernarddeclirvau00bernuoft/bernarddeclirvau00bernuoft_page_numbers.json",
+  "acquired": "2026-12-07",
+  "hashed_on": "2026-12-07",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/bookfoundations00teregoog/bookfoundations00teregoog.pdf",
   "sha256": "33c33aa97cba2f017b6002ef06f3591fe538de32ac7527b034c94c4cdddeaae1",
   "bytes": 11754065,
@@ -10115,6 +10167,28 @@
   "acquired": "2026-10-05",
   "hashed_on": "2026-10-05",
   "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/catholiccontrove00sain/catholiccontrove00sain_djvu.xml",
+  "sha256": "2f623c3ed573aa1c378ae8e169f2723dc99c799c2a6290f607afadf3ed57c5d9",
+  "bytes": 10330353,
+  "url": "https://archive.org/download/catholiccontrove00sain/catholiccontrove00sain_djvu.xml",
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-06",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/catholiccontrove00sain/catholiccontrove00sain_page_numbers.json",
+  "sha256": "cf2a82b8c60be61d9f2283149383372d9e7d04bb88e57c60da2657f1f6d07bcb",
+  "bytes": 75603,
+  "url": "https://archive.org/download/catholiccontrove00sain/catholiccontrove00sain_page_numbers.json",
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-06",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
  },
  {
   "collection": "theologians",
@@ -10240,6 +10314,26 @@
   "url": "https://ccel.org/ccel/h/hilton/treatise.xml",
   "acquired": "2026-10-05",
   "hashed_on": "2026-10-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/hopkins-1918/page-110.wiki",
+  "sha256": "28ef1f3e9531d19388a31a6b679f63b565f6e1c09c235809be95c0213ddc1c9d",
+  "bytes": 1025,
+  "url": "https://en.wikisource.org/w/index.php?title=Page:Poems_of_Gerard_Manley_Hopkins,_1918.djvu/110&action=raw&oldid=6582297",
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-06",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/hopkins-1918/page-111.wiki",
+  "sha256": "7430ac73955c60ddd283479983b0fe0b129e593888b1fc84cd6dd8cb5b3510f4",
+  "bytes": 544,
+  "url": "https://en.wikisource.org/w/index.php?title=Page:Poems_of_Gerard_Manley_Hopkins,_1918.djvu/111&action=raw&oldid=13174676",
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-06",
   "role": "adapter-input"
  },
  {
@@ -10450,6 +10544,28 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/letterstoperson00franuoft/letterstoperson00franuoft_djvu.xml",
+  "sha256": "bd0540d7503c61595a4658e3a978420d648fb8539254c01c07a03fedac8eef75",
+  "bytes": 10989903,
+  "url": "https://archive.org/download/letterstoperson00franuoft/letterstoperson00franuoft_djvu.xml",
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-07",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/letterstoperson00franuoft/letterstoperson00franuoft_page_numbers.json",
+  "sha256": "4cf1a8e585b04f815a73e0925a7964592e5f62cc3bd461b336f2f600a1bf3567",
+  "bytes": 82932,
+  "url": "https://archive.org/download/letterstoperson00franuoft/letterstoperson00franuoft_page_numbers.json",
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-07",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/manning-grounds.xml",
   "sha256": "c4467154f74ec31da9a38545d7b7f24e81b8cded48625b9ba0f2af7eacb05a0c",
   "bytes": 153308,
@@ -10480,6 +10596,16 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/pg13672.txt",
+  "sha256": "a56911f6f7e6db8232d4366c3e0f73e76f38de6d0c02f31cf4f0dbd2a0b04fb2",
+  "bytes": 143713,
+  "url": "https://www.gutenberg.org/cache/epub/13672/pg13672.txt",
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-06",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/pg13871.txt",
   "sha256": "1f4df307f62f2be596e4be48afce14067cea1a1f54c957639087386b180716e9",
   "bytes": 80593,
@@ -10490,12 +10616,42 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/pg1469.txt",
+  "sha256": "470086e07432cbe353b8f6195d5e2cc74a3a5e71c3a01d2ae6903fb19d3a4c58",
+  "bytes": 95001,
+  "url": "https://www.gutenberg.org/cache/epub/1469/pg1469.txt",
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-06",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/pg1471.txt",
+  "sha256": "683a19efea5b2981fe3da11708659b0493e5115c531bc98a30a1c5c703ab9ff3",
+  "bytes": 183748,
+  "url": "https://www.gutenberg.org/cache/epub/1471/pg1471.txt",
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-06",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/pg16309.txt",
   "sha256": "ffa165bd0230ec48adbc1a2a980c6be547ec98376292e7ffd22b2dbb7041df5d",
   "bytes": 217052,
   "url": "https://www.gutenberg.org/cache/epub/16309/pg16309.txt",
   "acquired": "2026-12-05",
   "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/pg1731.txt",
+  "sha256": "0c50823a44c261d491d091ec76943cc9bdbcfbfd4fdc2323729728b2c8be1fe7",
+  "bytes": 78777,
+  "url": "https://www.gutenberg.org/cache/epub/1731/pg1731.txt",
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-06",
   "role": "adapter-input"
  },
  {
@@ -10600,12 +10756,42 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/pg41215.txt",
+  "sha256": "9c8ad37c42b5fe8daf8c0ff7ee87c05e1749264b4edb9abf359fb593cffdbeff",
+  "bytes": 220020,
+  "url": "https://www.gutenberg.org/cache/epub/41215/pg41215.txt",
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-06",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/pg48149.txt",
+  "sha256": "bd3b97d78b82b138b48d4f5df72d55f75440b08be291fcc7231a324a16389d71",
+  "bytes": 1022656,
+  "url": "https://www.gutenberg.org/cache/epub/48149/pg48149.txt",
+  "acquired": "2026-12-07",
+  "hashed_on": "2026-12-07",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/pg48927.txt",
   "sha256": "4380b7b5eae11a51b546ce425451bc8b44dba0017a64519e5d6004a7961c0e19",
   "bytes": 103932,
   "url": "https://www.gutenberg.org/cache/epub/48927/pg48927.txt",
   "acquired": "2026-12-04",
   "hashed_on": "2026-12-04",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/pg49244.txt",
+  "sha256": "a6f35a23f5335f2acce1f1697e5c99e9257a6e07f2a3cbd91eeb185772f814b3",
+  "bytes": 1006295,
+  "url": "https://www.gutenberg.org/cache/epub/49244/pg49244.txt",
+  "acquired": "2026-12-07",
+  "hashed_on": "2026-12-07",
   "role": "adapter-input"
  },
  {
@@ -10626,6 +10812,16 @@
   "url": "https://www.gutenberg.org/cache/epub/52057/pg52057.txt",
   "acquired": "2026-10-05",
   "hashed_on": "2026-10-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/pg57192.txt",
+  "sha256": "deffeef789117945b57f7e6cea44b0ba8a7caf6e6cab54b5c16bba745331cbc5",
+  "bytes": 292504,
+  "url": "https://www.gutenberg.org/cache/epub/57192/pg57192.txt",
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-06",
   "role": "adapter-input"
  },
  {
@@ -10829,6 +11025,28 @@
   "url": "https://archive.org/download/thewayofperfecti00tereuoft/thewayofperfecti00tereuoft_page_numbers.json",
   "acquired": "2026-12-04",
   "hashed_on": "2026-12-04",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/treatiseofstber00bern/treatiseofstber00bern_djvu.xml",
+  "sha256": "02907b2568f9cf4aeaee446cfcafc3058ae0644e8c0baaf12bab4cf20aa4fc23",
+  "bytes": 3658315,
+  "url": "https://archive.org/download/treatiseofstber00bern/treatiseofstber00bern_djvu.xml",
+  "acquired": "2026-12-07",
+  "hashed_on": "2026-12-07",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/treatiseofstber00bern/treatiseofstber00bern_page_numbers.json",
+  "sha256": "87b264cb3970f3e261ec41a188634893c566b1e69c108ecddfed36e2fb851d7b",
+  "bytes": 25154,
+  "url": "https://archive.org/download/treatiseofstber00bern/treatiseofstber00bern_page_numbers.json",
+  "acquired": "2026-12-07",
+  "hashed_on": "2026-12-07",
   "role": "vendored-unregistered",
   "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
  }
