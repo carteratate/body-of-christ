@@ -1,0 +1,65 @@
+{
+ "work": "benziger-1903-pervenuti",
+ "title": "Pervenuti all'anno vigesimoquinto, \"Review of His Pontificate\", in The Great Encyclical Letters of Pope Leo XIII, with a preface by John J. Wynne (New York: Benziger Brothers, 1903), pp. 554–580",
+ "scan": "greatencyclicall00cathuoft",
+ "djvu_xml": "papal-documents/greatencyclicall00cathuoft/greatencyclicall00cathuoft_djvu.xml",
+ "page_numbers": "papal-documents/greatencyclicall00cathuoft/greatencyclicall00cathuoft_page_numbers.json",
+ "pages": [
+  "554",
+  "580"
+ ],
+ "layout": "single-column",
+ "baseline": {
+  "path": "encyclicals/wikisource-catholic-magazine-and-review-v3/gregory-xvi-encyclical-letter.html",
+  "start": "^We doubt not but",
+  "end": "^This work is a translation",
+  "strip": "\\[\\s*\\d+\\s*\\]"
+ },
+ "model": "claude-sonnet-5-5",
+ "ceiling_usd": 2.0,
+ "sample": {
+  "fraction": 0.25,
+  "minimum": 5,
+  "maximum": 20,
+  "unit": "work"
+ },
+ "units": "bounded",
+ "unit_bounds": [
+  {
+   "id": "pervenuti",
+   "first": "^Having come to the twenty-fifth year",
+   "last": "faithful com-? ?mitted to your care\\.$",
+   "keep_quotes": true
+  }
+ ],
+ "names": [],
+ "leaf_pages": {
+  "559": "554",
+  "560": "555",
+  "561": "556",
+  "562": "557",
+  "563": "558",
+  "564": "559",
+  "565": "560",
+  "566": "561",
+  "567": "562",
+  "568": "563",
+  "569": "564",
+  "570": "565",
+  "571": "566",
+  "572": "567",
+  "573": "568",
+  "574": "569",
+  "575": "570",
+  "576": "571",
+  "577": "572",
+  "578": "573",
+  "579": "574",
+  "580": "575",
+  "581": "576",
+  "582": "577",
+  "583": "578",
+  "584": "579",
+  "585": "580"
+ }
+}

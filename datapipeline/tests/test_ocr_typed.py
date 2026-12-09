@@ -1,0 +1,184 @@
+"""A scanned work built from a typed transcription and checked against the OCR (`ocr/typed.py`)."""
+from __future__ import annotations
+
+import json
+
+import pytest
+
+from ocr.gate import evaluate
+from ocr.typed import align_ocr, disagreements, read_pearse, unsettled, write_compare
+from ocr.work import Baseline, OcrPassage, WorkConfig, WorkDir
+
+PAGE = """<html><body>
+<p align="center"><b>Cyril of Alexandria, Commentary on John. Book 1.</b></p>
+<hr>
+<p align="center">[Translated by P. E. Pusey]</p>
+<p align="center"><b>INTRODUCTION.</b></p>
+<p>The Lord will give utterance<A HREF="#1"><SUP>1</SUP></A> to them
+<A NAME="p2"><SPAN CLASS=pb>|2</SPAN></A> who evangelize.</p>
+<p><b>[Introduction]</b></p>
+<p><A NAME="p3"><SPAN CLASS=pb>|3</SPAN></A> Let us now say this.</p>
+<hr>
+<p align="left"><A NAME="p1"><SPAN CLASS=pb>|vol2. p.1</SPAN></A></p>
+<p>BOOK VI.</p>
+<p align="center"><b>Cyril Arch-Bishop of Alexandria on the Gospel according to John, Book VI.</b></p>
+<hr>
+<p class="editorial">[Page running titles]</p>
+<p>2 <i>Danger of speaking.</i></p>
+<hr>
+<p>This text was transcribed by Roger Pearse.</p>
+</body></html>"""
+
+
+def test_pearse_page_read_with_pages_volumes_and_his_own_lines_left_out(tmp_path):
+    path = tmp_path / "page.htm"
+    path.write_text(PAGE, encoding="utf-8")
+    paras, volume, page = read_pearse(path)
+    assert [(p.text, p.volume, p.pages) for p in paras] == [
+        ("INTRODUCTION.", 1, ["1"]),
+        ("The Lord will give utterance to them who evangelize.", 1, ["1", "2"]),
+        ("Let us now say this.", 1, ["3"]),
+        ("BOOK VI.", 2, ["1"]),
+    ]
+    assert (volume, page) == (2, "1")
+
+
+def _passage(text: str, ocr: str, pid: str = "0001") -> OcrPassage:
+    return OcrPassage(id=pid, leaves=[10], pages=["7"], raw_ocr=ocr, cleaned=text, cut=False)
+
+
+def test_the_ocrs_own_misreadings_are_not_disagreements():
+    text = "But we believeth the Lord, and continued on the words of Christ that be true."
+    ocr = "Hut we helieveth the Lord, and con- 12 tinued on S. Matth. v. 3 the words of Chri st that he true."
+    counts = {"but": 9, "be": 9, "believeth": 1}
+    assert disagreements(_passage(text, ocr), counts=counts) == []
+
+
+def test_the_transcriptions_slips_are_disagreements():
+    text = "And thetruth of the preation is written in faith that thy fail not."
+    ocr = "And the truth of the creation is written in faith that thy faith fail not."
+    found = [(d.typed, d.ocr) for d in disagreements(_passage(text, ocr), counts={})]
+    assert found == [("thetruth", "the truth"), ("preation", "creation"), ("", "faith")]
+    d = disagreements(_passage(text, ocr))[1]
+    assert text[d.at:d.at + len(d.typed)] == "preation"
+
+
+def test_the_ocr_is_aligned_to_each_passage_in_order():
+    texts = ["one two three four five six seven eight nine ten",
+             "alpha beta gamma delta epsilon zeta eta theta iota kappa"]
+    ocr = ("noise one two three four five six seven eight nine ten "
+           "alpha beta gamma delta epsilon zeta eta theta iota kappa tail")
+    assert align_ocr(texts, ocr) == [texts[0], texts[1]]
+
+
+def _typed_work(tmp_path, settled=None):
+    works = tmp_path / "works"
+    works.mkdir(parents=True)
+    config = WorkConfig(work="typed", title="Typed", scan="scan", pages=("7", "7"),
+                        baseline=Baseline("b.html", "^S", "^E"),
+                        typed={"reader": "pearse", "files": [], "volume": 1})
+    w = WorkDir(config, root=tmp_path / "work")
+    w.save_passages([_passage("The preation of the world.", "The creation of the world.")])
+    if settled is not None:
+        (works / "typed.settled.json").write_text(json.dumps(settled), encoding="utf-8")
+    return w, works
+
+
+def test_the_gate_waits_until_every_disagreement_is_settled(tmp_path, monkeypatch):
+    w, works = _typed_work(tmp_path)
+    import ocr.typed
+    monkeypatch.setattr(ocr.typed, "WORKS_DIR", works)
+    assert [d.typed for d in unsettled(w, works)] == ["preation"]
+    result = evaluate(w, baseline=["The xqzv world."])
+    assert result.status == "pending" and "not settled" in result.reasons[0]
+
+    w, works = _typed_work(tmp_path / "b", settled=[
+        {"passage": "0001", "typed": "preation", "ocr": "creation", "why": "p. 7 prints it"}])
+    assert unsettled(w, works) == []
+
+
+def test_two_real_words_disagree_unless_the_ocr_misread_a_common_word():
+    counts = {"like": 9, "unlike": 9, "things": 9, "be": 9}
+    text = "The Son is like the Father, and these things be true."
+    ocr = "The Son is unlike the Father, and these tilings he true."
+    found = [(d.typed, d.ocr) for d in disagreements(_passage(text, ocr), counts=counts)]
+    assert found == [("like", "unlike")]
+
+
+def test_words_left_out_at_a_passage_break_are_listed():
+    texts = ["one two three four five six seven eight nine ten",
+             "alpha beta gamma delta epsilon zeta eta theta iota kappa"]
+    ocr = ("one two three four five six seven eight nine ten But he rebuked them "
+           "alpha beta gamma delta epsilon zeta eta theta iota kappa")
+    raws = align_ocr(texts, ocr)
+    first = [(d.typed, d.ocr) for d in disagreements(_passage(texts[0], raws[0]), last=False)]
+    assert first == [("", "But he rebuked them")]
+
+
+def test_a_settlement_covers_one_place_only(tmp_path):
+    works = tmp_path / "works"
+    works.mkdir()
+    config = WorkConfig(work="typed", title="Typed", scan="scan", pages=("7", "7"),
+                        baseline=Baseline("b.html", "^S", "^E"),
+                        typed={"reader": "pearse", "files": [], "volume": 1})
+    w = WorkDir(config, root=tmp_path / "work")
+    w.save_passages([_passage("The preation and the second preation.",
+                              "The creation and the second creation.")])
+    # Named by the words before it, a settlement holds its place when a fix elsewhere in
+    # the passage takes away the pair's first place.
+    (works / "typed.settled.json").write_text(json.dumps([
+        {"passage": "0001", "typed": "preation", "ocr": "creation",
+         "before": "and the second", "why": "p. 7"}]))
+    assert [d.before for d in unsettled(w, works)] == ["The"]
+    w.save_passages([_passage("The creation and the second preation.",
+                              "The creation and the second creation.")])
+    assert unsettled(w, works) == []
+    # Without words, it settles one place only.
+    (works / "typed.settled.json").write_text(json.dumps([
+        {"passage": "0001", "typed": "preation", "ocr": "creation", "why": "p. 7"}]))
+    w.save_passages([_passage("The preation and the second preation.",
+                              "The creation and the second creation.")])
+    assert len(unsettled(w, works)) == 1
+
+
+def test_compare_refuses_a_work_not_built(tmp_path):
+    config = WorkConfig(work="typed", title="Typed", scan="scan", pages=("7", "7"),
+                        baseline=Baseline("b.html", "^S", "^E"),
+                        typed={"reader": "pearse", "files": [], "volume": 1})
+    with pytest.raises(RuntimeError, match="no passages"):
+        write_compare(WorkDir(config, root=tmp_path / "work"))
+
+
+def test_an_added_part_is_a_disagreement_and_a_lost_letter_is_not():
+    counts = {"mortal": 9, "christ": 9, "the": 9}
+    text = "The flesh is mortal, said Christ the Lord."
+    ocr = "The flesh is immortal, said Christy th Lord."
+    found = [(d.typed, d.ocr) for d in disagreements(_passage(text, ocr), counts=counts)]
+    assert found == [("mortal", "immortal")]
+
+
+def test_a_typed_work_with_no_passages_does_not_pass(tmp_path):
+    config = WorkConfig(work="typed", title="Typed", scan="scan", pages=("7", "7"),
+                        baseline=Baseline("b.html", "^S", "^E"),
+                        typed={"reader": "pearse", "files": [], "volume": 1})
+    result = evaluate(WorkDir(config, root=tmp_path / "work"), baseline=["The world."])
+    assert result.status == "pending" and "no passages" in result.reasons[0]
+
+
+def test_italic_spans_follow_a_fix_and_unchanged_words_keep_their_setting():
+    from ocr.fixes import carry_spans
+    text = "saying, Ye aslc and receive not."
+    spans = [[8, 32]]                      # "Ye aslc and receive not." in italics
+    fixed = carry_spans(spans, 0, "saying, Ye aslc", "saying, Ye ask")
+    assert text.replace("aslc", "ask")[fixed[0][0]:fixed[0][1]] == "Ye ask and receive not."
+
+
+def test_a_fix_that_adds_a_paragraph_keeps_each_paragraphs_setting_and_page():
+    from ocr.fixes import carry_paragraphs
+    old = "Lo with all clearness.\n\n9.\n\nand see the all-wise Cyril"
+    new = "Lo with all clearness.\n\n[It is not said.]\n\n9.\n\nand see the all-wise Cyril"
+    assert carry_paragraphs(["", "", "quote smallish"], old, new,
+                            lambda values, i: "") == ["", "", "", "quote smallish"]
+    assert carry_paragraphs(["339", "340", "341"], old, new,
+                            lambda values, i: values[min(i, len(values) - 1)]) == [
+        "339", "340", "340", "341"]

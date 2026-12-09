@@ -204,6 +204,33 @@ COUNTS = {
     # each part a range: (first anchor, passages).
     **{('Sermons on Selected Lessons of the New Testament', a): 1 for a in (
         'vii.xcii/from-p13b',)},
+    # 5.6a part 2, NPNF2-06: Jovinian, Helvidius and Origen in Jerome (Carter, 5 Dec 2026).
+    ("The Perpetual Virginity of Blessed Mary", "vi.v/ch-p15"): 1,
+    ("The Perpetual Virginity of Blessed Mary", "vi.v/ch-p48"): 1,
+    ("The Perpetual Virginity of Blessed Mary", "vi.v/ch-p61"): 1,
+    ("To Pammachius Against John of Jerusalem", "vi.viii/ch-p89"): 2,
+    ("Letters of Jerome", "v.CXXIV/q-p24"): 7,
+    ("Letters of Jerome", "v.CXXIV/after-p50"): 2,
+    ("Against Jovinianus", "vi.vi.I/ch-p24"): 1,
+    ("Against Jovinianus", "vi.vi.I/ch-p25/q-p32"): 1,
+    ("Against Jovinianus", "vi.vi.II/ch-p7"): 1,
+    ("Against Jovinianus", "vi.vi.II/ch-p77"): 1,
+    ("Against Jovinianus", "vi.vi.II/ch-p214"): 1,
+    ("Against Jovinianus", "vi.vi.II/ch-p218"): 1,
+    ("Against Jovinianus", "vi.vi.II/ch-p225"): 1,
+    # 5.6a part 2, NPNF2-09: the Blasphemy of Sirmium and Arius's letter in Hilary (Carter,
+    # 6 Dec 2026).
+    ("De Synodis", "ii.iv.ii/s-p18"): 1,
+    ("De Trinitate", "ii.v.ii.iv/s-p44"): 2,
+    ("De Trinitate", "ii.v.ii.vi/s-p8"): 2,
+    # 5.6a part 2, NPNF2-05: Eunomius in Gregory of Nyssa's Against Eunomius (the rule for
+    # Jerome's opponents, Carter, 5 Dec 2026).
+    ("Against Eunomius", "viii.i.iii.xiii"): 1,
+    ("Against Eunomius", "viii.i.iii.xxiv"): 1,
+    ("Against Eunomius", "viii.i.iii.xxxiii/q-p10"): 1,
+    ("Against Eunomius", "viii.i.vi.iv/q-p11"): 1,
+    ("Against Eunomius", "viii.i.vii.ii/q-p7"): 3,
+    ("Against Eunomius", "viii.i.ix.iii"): 1,
 }
 
 

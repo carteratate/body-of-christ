@@ -61,6 +61,10 @@ Registry and collection:
   Units: the shared normalized titles.
 - `text.canon_law.ligature_corruption:canon-law`: no lowercase word holds a capital V or Y
   standing for a lost "ff" or "ffi" ligature (C-16, Sol A-005). Units: canon numbers.
+- `structure.law_closing:church-law/<document_id>`: a law's closing (papal coverage plan,
+  phase 3) holds no numbered paragraph ("§ 2.", "3.", "a)", "Art. 12", "Can. 838") and no
+  more than LAW_CLOSING_MAX characters, so a last article cannot vanish into it. Units:
+  the closing's anchor and what flagged it.
 
 Rejected voices (3.4, C-01):
 - `roles.rejected_voice:<collection>`: with the passage registry's overrides applied, every
@@ -377,7 +381,8 @@ def _letter_lines(document: Document, letter: list) -> list[str]:
 
 # Words of an editor's title line before the sender's name: "The first from Flavian, Bp.
 # of Constantinople", "A Second One from Flavian", "the Synod of Chalcedon" (5.6a, Leo).
-_NOT_NAMES = frozenset({"the", "a", "first", "second", "one", "from", "of"})
+# "Pope Damasus" is Damasus I (NPNF2-06, 5.6a part 2).
+_NOT_NAMES = frozenset({"the", "a", "first", "second", "one", "from", "of", "pope"})
 # A council is credited as one ("the Synod of Chalcedon" is the Council of Chalcedon).
 _SAME_NAME = {"synod": "council"}
 
@@ -416,6 +421,14 @@ def _title_and_greeting(document: Document, letter: list) -> tuple[str, str] | N
     # Amun. Written before 354 a.d." (5.6a); "Letter to X" and "First Letter to X" address
     # X, as "To X" does.
     head = lines[number].split("—", 1)
+    # NPNF2-06 prints it after the number and a full stop: "Letter XIV. To Heliodorus,
+    # Monk."; the greeting is the letter's first line after Fremantle's summary (5.6a).
+    one_line = re.match(r"^Letter [IVXLC]+\.\s+(\S.*)$", lines[number])
+    if one_line and len(head) == 1:
+        title = one_line.group(1).strip()
+        greeting = next((line for line in lines[number + 1:] if line[:1].isdigit()
+                         or " to " in line[:80]), "")
+        return title, greeting
     if len(head) == 2 and head[1].strip():
         title = re.sub(r"^(?:(?:First|Second) )?Letter to ", "To ", head[1].strip())
         greeting = next((line for line in lines[number + 1:]
@@ -541,6 +554,39 @@ def roman_case(collection: str, documents: list[Document]) -> Failures:
 UNIQUE_REFERENCE_PENDING = ("catechism",)
 
 
+# A law's closing holding an article: a numbered paragraph, or this much text.
+LAW_CLOSING_MAX = 1500
+# The numbering the parser reads as an article or an item: "§ 2.", "3.", "3)", "a)", "(a)",
+# "XIII.", "I .", "XII" alone, "Art. 12", "Art. V -", "Can. 838" (papal_common's forms).
+_NUMBERED_PARAGRAPH = re.compile(
+    r"^(?:§\s*\d|\d{1,3}\s*[.)°]\s|[a-z]\)\s|\([a-z0-9]{1,4}\)\s|[IVXL]{1,7}\s?\.(?:\s|$)|[IVXL]{1,7}$"
+    r"|(?:Art\.?|Article|Can\.)\s*(?:\d|[IVXL]+\b))")
+# A closing's anchor, with the number a repeated one is given ("…/closing-2",
+# "…/norms-of-application-closing-2").
+_CLOSING_ANCHOR = re.compile(r"(?:^|-)closing(?:-\d+)?$")
+
+
+def law_closings(collection: str, documents: list[Document]) -> Failures:
+    out: Failures = {}
+    for d in documents:
+        closings: dict[str, list[str]] = defaultdict(list)
+        for p in d.passages:
+            unit = unit_anchor(p.anchor)
+            if _CLOSING_ANCHOR.search(unit.rsplit("/", 1)[-1]):
+                closings[unit].append(p.content)
+        found = []
+        for unit, pieces in closings.items():
+            text = "\n\n".join(pieces)
+            numbered = [x for x in text.split("\n\n") if _NUMBERED_PARAGRAPH.match(x.strip())]
+            if numbered:
+                found.append(f"{unit}: numbered paragraph {numbered[0][:40]!r}")
+            if len(text) > LAW_CLOSING_MAX:
+                found.append(f"{unit}: {len(text)} characters")
+        if found:
+            out[f"structure.law_closing:{collection}/{d.id}"] = found
+    return out
+
+
 def unique_references(collection: str, documents: list[Document]) -> Failures:
     out: Failures = {}
     for d in documents:
@@ -603,6 +649,8 @@ def run(collection: str, documents: list[Document], *, corrections: dict | None 
         out.update(reference_author_consistent(collection, documents))
     if collection == "canon-law":
         out.update(canon_ligature_corruption(documents))
+    if collection == "church-law":
+        out.update(law_closings(collection, documents))
     out.update(roman_case(collection, documents))
     if collection not in UNIQUE_REFERENCE_PENDING:
         out.update(unique_references(collection, documents))

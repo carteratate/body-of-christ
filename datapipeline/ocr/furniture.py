@@ -90,6 +90,12 @@ class Removal:
                      # margin_number | note_call (`pdf.py`) | rule | watermark | edge_strip |
                      # side_note
     text: str
+    # A side note's place (`strip_side_notes`): its top and bottom in image pixels, and
+    # the text line it stands beside, as kept, for an adapter that turns the margin's
+    # scripture references into footnotes.
+    top: int | None = None
+    bottom: int | None = None
+    beside: str | None = None
 
 
 @dataclass
@@ -564,7 +570,9 @@ def strip_edge(page: Page, fraction: float,
         removed.append(Removal(page.leaf, page.number, "edge_strip",
                                " ".join(words[k] for k in inside)))
         kept.append(replace(ln, text=" ".join(words[k] for k in rest),
-                            x0=ln.edges[rest[0]][0], edges=tuple(ln.edges[k] for k in rest)))
+                            x0=ln.edges[rest[0]][0], edges=tuple(ln.edges[k] for k in rest),
+                            spans=tuple(ln.spans[k] for k in rest)
+                            if len(ln.spans) == len(ln.edges) else ln.spans))
     return kept, removed
 
 
@@ -578,7 +586,8 @@ def strip_side_notes(page: Page) -> tuple[list[Line], list[Removal]]:
     notes an editor set in the outer margin beside the text ("Example of Samson", Lewis's
     John of the Cross, 5.6c) and running heads set there ("CHAP. VI."). The block's edges
     are the medians of its full lines' ends. A margin word the OCR read into a body line
-    goes from it; a line left with no words goes."""
+    goes from it; a line left with no words goes. Each removal records where the note
+    stands and the kept line beside it (`Removal.beside`)."""
     full = [ln for ln in page.lines if len(ln.edges) >= 6]
     if len(full) < SIDE_NOTE_FULL_LINES:
         return page.lines, []
@@ -586,12 +595,13 @@ def strip_side_notes(page: Page) -> tuple[list[Line], list[Removal]]:
     left = statistics.median(ln.x0 for ln in full) - slack
     right = statistics.median(ln.x1 for ln in full) + slack
     kept: list[Line] = []
-    removed: list[Removal] = []
+    # text, top, bottom, the body line it was read into, in the left margin, its OCR block
+    notes: list[tuple[str, int, int, str | None, bool, int | None]] = []
     for ln in page.lines:
         words = ln.text.split(" ")
         if len(words) != len(ln.edges):
             if ln.x1 < left or ln.x0 > right:
-                removed.append(Removal(page.leaf, page.number, "side_note", ln.text))
+                notes.append((ln.text, ln.top, ln.bottom, None, ln.x1 < left, ln.block))
             else:
                 kept.append(ln)
             continue
@@ -599,14 +609,74 @@ def strip_side_notes(page: Page) -> tuple[list[Line], list[Removal]]:
         if not outside:
             kept.append(ln)
             continue
-        removed.append(Removal(page.leaf, page.number, "side_note",
-                               " ".join(words[k] for k in outside)))
         rest = [k for k in range(len(words)) if k not in outside]
+        own = " ".join(words[k] for k in rest) or None
+        # A note the OCR read into a body line stands beside that line; its place is its
+        # own words' box, where the reader gives their heights. Words in each margin are
+        # a note of their own.
+        for side in (True, False):
+            mine = [k for k in outside if (ln.edges[k][1] < left) == side]
+            if not mine:
+                continue
+            spans = [ln.spans[k] for k in mine] if len(ln.spans) == len(words) else []
+            top = min((t for t, _ in spans), default=ln.top)
+            bottom = max((b for _, b in spans), default=ln.bottom)
+            notes.append((" ".join(words[k] for k in mine), top, bottom, own, side,
+                          None if own else ln.block))
         if rest:
             kept.append(replace(ln, text=" ".join(words[k] for k in rest),
                                 x0=ln.edges[rest[0]][0], x1=ln.edges[rest[-1]][1],
-                                edges=tuple(ln.edges[k] for k in rest)))
+                                edges=tuple(ln.edges[k] for k in rest),
+                                spans=tuple(ln.spans[k] for k in rest)
+                                if len(ln.spans) == len(words) else ln.spans))
+    # A note printed over several lines is one note: its lines, in one margin, follow with
+    # no more than half a line between them, or a quarter of one where the OCR put them in
+    # different blocks (Ascent, leaf 203: "Examples of / Jeremias and / Jonas," in three);
+    # a line opening with a number ("1. God is the Guide.") opens a note of its own. It
+    # stands beside the line its first line was read into, else the kept line its first
+    # line overlaps most.
+    height = statistics.median(ln.bottom - ln.top for ln in full)
+    removed: list[Removal] = []
+    last: dict[bool, tuple[Removal, int | None]] = {}
+    for text, top, bottom, own, on_left, block in sorted(notes, key=lambda n: (n[4], n[1])):
+        prev, prev_block = last.get(on_left, (None, None))
+        same = block is None or prev_block is None or block == prev_block
+        if prev and prev.bottom is not None and not _NOTE_NUMBER.match(text) \
+                and top - prev.bottom <= height / (2 if same else 4):
+            prev.text += " " + text
+            prev.bottom = max(prev.bottom, bottom)
+            continue
+        note = Removal(page.leaf, page.number, "side_note", text, top, bottom,
+                       own or _beside(kept, top, bottom))
+        removed.append(note)
+        last[on_left] = (note, block)
     return kept, removed
+
+
+_NOTE_NUMBER = re.compile(r"^\d+\.\s")
+
+
+def _beside(lines: list[Line], top: int, bottom: int) -> str | None:
+    """The kept line a margin note's line stands beside: the one it overlaps most, else
+    the nearest by its middle."""
+    if not lines:
+        return None
+
+    def bounds(ln: Line) -> tuple[int, int]:
+        """The line's own words' top and bottom, where the reader gives them: a line a
+        margin word was taken from keeps its first box for the clean-up."""
+        if ln.spans and len(ln.spans) == len(ln.edges):
+            return min(t for t, _ in ln.spans), max(b for _, b in ln.spans)
+        return ln.top, ln.bottom
+
+    def overlap(ln: Line) -> int:
+        t, b = bounds(ln)
+        return min(b, bottom) - max(t, top)
+    best = max(lines, key=overlap)
+    if overlap(best) > 0:
+        return best.text
+    mid = (top + bottom) / 2
+    return min(lines, key=lambda ln: abs(sum(bounds(ln)) / 2 - mid)).text
 
 
 def clean_work(workdir, sources=None, force: bool = False,

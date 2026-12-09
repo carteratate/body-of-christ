@@ -3,74 +3,26 @@
   "reason": "Live writes only for a collection and release listed below, added in a reviewed PR. See docs/2026-09-28-corpus-cleanup-plan.md, D2 and D7.",
   "approved_applies": [
     {
-      "collection": "church-fathers",
-      "release": "batch-9-2026-12",
-      "steps": [
-        "stage",
-        "apply",
-        "rollback"
-      ],
-      "reason": "Batch 9 (Carter, 5 Dec 2026): #550 and #552 Chrysostom's NPNF1-13 and NPNF1-14 and #565 Athanasius, NPNF2-04 (5.6a, Church Fathers); #564 the papal coverage plan's phase 1 (Papal documents and Councils, its changes to 31 existing papal documents approved as expected text) and #568 Vatican II's closing messages and the joint declaration (Councils); #567 35 further DDF teaching texts and #571 the Directory on Popular Piety's double-encoded characters (5.3a, 5.3b, Roman Curia); #553 Anselm's Devotions with Gaunilo, #555 Suso, #556 Newman's Turks, #557 Gerontius, #558 Catherine of Genoa and #560 Tauler (5.6b), #561 the Dark Night, #562 Lewis's poems in John of the Cross and #551, #554 and #563 Teresa's Way of Perfection, Foundations and Letters (5.6c, Theology & Spirituality); #559 the OCR check page. Merged one at a time and staged together as one release from master once all have merged. Each live step still needs Carter's approval when it runs; the stage goes ahead when its embedding cost is under $1, reported after.",
-      "approved_by": "Carter",
-      "pr": 580
-    },
-    {
-      "collection": "councils",
-      "release": "batch-9-2026-12",
-      "steps": [
-        "stage",
-        "apply",
-        "rollback"
-      ],
-      "reason": "Batch 9 (Carter, 5 Dec 2026): #550 and #552 Chrysostom's NPNF1-13 and NPNF1-14 and #565 Athanasius, NPNF2-04 (5.6a, Church Fathers); #564 the papal coverage plan's phase 1 (Papal documents and Councils, its changes to 31 existing papal documents approved as expected text) and #568 Vatican II's closing messages and the joint declaration (Councils); #567 35 further DDF teaching texts and #571 the Directory on Popular Piety's double-encoded characters (5.3a, 5.3b, Roman Curia); #553 Anselm's Devotions with Gaunilo, #555 Suso, #556 Newman's Turks, #557 Gerontius, #558 Catherine of Genoa and #560 Tauler (5.6b), #561 the Dark Night, #562 Lewis's poems in John of the Cross and #551, #554 and #563 Teresa's Way of Perfection, Foundations and Letters (5.6c, Theology & Spirituality); #559 the OCR check page. Merged one at a time and staged together as one release from master once all have merged. Each live step still needs Carter's approval when it runs; the stage goes ahead when its embedding cost is under $1, reported after.",
-      "approved_by": "Carter",
-      "pr": 580
-    },
-    {
-      "collection": "papal",
-      "release": "batch-9-2026-12",
-      "steps": [
-        "stage",
-        "apply",
-        "rollback"
-      ],
-      "reason": "Batch 9 (Carter, 5 Dec 2026): #550 and #552 Chrysostom's NPNF1-13 and NPNF1-14 and #565 Athanasius, NPNF2-04 (5.6a, Church Fathers); #564 the papal coverage plan's phase 1 (Papal documents and Councils, its changes to 31 existing papal documents approved as expected text) and #568 Vatican II's closing messages and the joint declaration (Councils); #567 35 further DDF teaching texts and #571 the Directory on Popular Piety's double-encoded characters (5.3a, 5.3b, Roman Curia); #553 Anselm's Devotions with Gaunilo, #555 Suso, #556 Newman's Turks, #557 Gerontius, #558 Catherine of Genoa and #560 Tauler (5.6b), #561 the Dark Night, #562 Lewis's poems in John of the Cross and #551, #554 and #563 Teresa's Way of Perfection, Foundations and Letters (5.6c, Theology & Spirituality); #559 the OCR check page. Merged one at a time and staged together as one release from master once all have merged. Each live step still needs Carter's approval when it runs; the stage goes ahead when its embedding cost is under $1, reported after.",
-      "approved_by": "Carter",
-      "pr": 580
-    },
-    {
-      "collection": "roman-curia",
-      "release": "batch-9-2026-12",
-      "steps": [
-        "stage",
-        "apply",
-        "rollback"
-      ],
-      "reason": "Batch 9 (Carter, 5 Dec 2026): #550 and #552 Chrysostom's NPNF1-13 and NPNF1-14 and #565 Athanasius, NPNF2-04 (5.6a, Church Fathers); #564 the papal coverage plan's phase 1 (Papal documents and Councils, its changes to 31 existing papal documents approved as expected text) and #568 Vatican II's closing messages and the joint declaration (Councils); #567 35 further DDF teaching texts and #571 the Directory on Popular Piety's double-encoded characters (5.3a, 5.3b, Roman Curia); #553 Anselm's Devotions with Gaunilo, #555 Suso, #556 Newman's Turks, #557 Gerontius, #558 Catherine of Genoa and #560 Tauler (5.6b), #561 the Dark Night, #562 Lewis's poems in John of the Cross and #551, #554 and #563 Teresa's Way of Perfection, Foundations and Letters (5.6c, Theology & Spirituality); #559 the OCR check page. Merged one at a time and staged together as one release from master once all have merged. Each live step still needs Carter's approval when it runs; the stage goes ahead when its embedding cost is under $1, reported after.",
-      "approved_by": "Carter",
-      "pr": 580
-    },
-    {
       "collection": "theologians",
-      "release": "batch-9-2026-12",
+      "release": "batch-12-2026-12",
       "steps": [
         "stage",
         "apply",
         "rollback"
       ],
-      "reason": "Batch 9 (Carter, 5 Dec 2026): #550 and #552 Chrysostom's NPNF1-13 and NPNF1-14 and #565 Athanasius, NPNF2-04 (5.6a, Church Fathers); #564 the papal coverage plan's phase 1 (Papal documents and Councils, its changes to 31 existing papal documents approved as expected text) and #568 Vatican II's closing messages and the joint declaration (Councils); #567 35 further DDF teaching texts and #571 the Directory on Popular Piety's double-encoded characters (5.3a, 5.3b, Roman Curia); #553 Anselm's Devotions with Gaunilo, #555 Suso, #556 Newman's Turks, #557 Gerontius, #558 Catherine of Genoa and #560 Tauler (5.6b), #561 the Dark Night, #562 Lewis's poems in John of the Cross and #551, #554 and #563 Teresa's Way of Perfection, Foundations and Letters (5.6c, Theology & Spirituality); #559 the OCR check page. Merged one at a time and staged together as one release from master once all have merged. Each live step still needs Carter's approval when it runs; the stage goes ahead when its embedding cost is under $1, reported after.",
+      "reason": "Batch 12 (Carter, 8 Dec 2026): 5.6c's #623 (Bernard's On Consideration, Lewis 1908) and #626 (Bernard's Concerning Grace and Free Will, Williams 1920) (Theology & Spirituality); these were the PRs in progress when the lock PR started at the 00:30 UTC deadline. Merged one at a time and staged together as one release from master once all have merged. Each live step still needs Carter's approval when it runs; the stage goes ahead when its embedding cost is under $1, reported after.",
       "approved_by": "Carter",
-      "pr": 580
+      "pr": 642
     },
     {
       "collection": "all",
-      "release": "batch-9-2026-12",
+      "release": "batch-12-2026-12",
       "steps": [
         "apply"
       ],
-      "reason": "Only to delete the Qdrant collection batch 9's publish replaces, chunks-batch-8-2026-12, once its smoke checks pass (Carter's standing decision, 23 Nov 2026). Batch 8's entries are removed here: its smoke checks passed and chunks-batch-7-2026-11 was deleted on 5 Dec 2026 (#205). Batch 9 (Carter, 5 Dec 2026): #550 and #552 Chrysostom's NPNF1-13 and NPNF1-14 and #565 Athanasius, NPNF2-04 (5.6a, Church Fathers); #564 the papal coverage plan's phase 1 (Papal documents and Councils, its changes to 31 existing papal documents approved as expected text) and #568 Vatican II's closing messages and the joint declaration (Councils); #567 35 further DDF teaching texts and #571 the Directory on Popular Piety's double-encoded characters (5.3a, 5.3b, Roman Curia); #553 Anselm's Devotions with Gaunilo, #555 Suso, #556 Newman's Turks, #557 Gerontius, #558 Catherine of Genoa and #560 Tauler (5.6b), #561 the Dark Night, #562 Lewis's poems in John of the Cross and #551, #554 and #563 Teresa's Way of Perfection, Foundations and Letters (5.6c, Theology & Spirituality); #559 the OCR check page. Merged one at a time and staged together as one release from master once all have merged. Each live step still needs Carter's approval when it runs; the stage goes ahead when its embedding cost is under $1, reported after.",
+      "reason": "Only to delete the Qdrant collection batch 12's publish replaces, chunks-batch-11-2026-12, once its smoke checks pass (Carter's standing decision, 23 Nov 2026). Batch 11's entries are removed here: its smoke checks passed and chunks-batch-10-2026-12 was deleted on 8 Dec 2026 (#205). Batch 12 (Carter, 8 Dec 2026): 5.6c's #623 (Bernard's On Consideration, Lewis 1908) and #626 (Bernard's Concerning Grace and Free Will, Williams 1920) (Theology & Spirituality); these were the PRs in progress when the lock PR started at the 00:30 UTC deadline. Merged one at a time and staged together as one release from master once all have merged. Each live step still needs Carter's approval when it runs; the stage goes ahead when its embedding cost is under $1, reported after.",
       "approved_by": "Carter",
-      "pr": 580
+      "pr": 642
     }
   ]
 }
