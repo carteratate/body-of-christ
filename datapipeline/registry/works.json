@@ -68293,6 +68293,48 @@
   "card_translator": "Translation edited by Eugene Grimm (Centenary Edition, 1886)"
  },
  {
+  "work_id": "medieval/theologians-thecompleteascet04liguuoft-incarnation",
+  "document_id": "a15010a4-6b4d-5353-aecd-4cf5c6676e87",
+  "collection": "medieval",
+  "source_key": "theologians/thecompleteascet04liguuoft/incarnation",
+  "title": "The Incarnation, Birth and Infancy of Jesus Christ",
+  "author": "Alphonsus Liguori",
+  "frozen_on": "2026-12-09",
+  "status": "active",
+  "supersedes": [],
+  "rule_a": {
+   "applies": false,
+   "communion_start": null,
+   "communion_end": null,
+   "work_date": null,
+   "chronology_source": null,
+   "church_acts": [],
+   "decision": null,
+   "decision_basis": null
+  },
+  "attribution": {
+   "credited_as": null,
+   "certainty": null,
+   "clavis": null,
+   "basis": null,
+   "editorial_judgments": []
+  },
+  "works": [],
+  "genre": "treatise",
+  "form": null,
+  "issuer": null,
+  "issuer_label": null,
+  "year": 1758,
+  "date_display": null,
+  "translation": "",
+  "source_credit": "Translation edited by Eugene Grimm (Centenary Edition, 1886)",
+  "attribution_note": null,
+  "notes": null,
+  "superseded_by": null,
+  "superseded_note": null,
+  "card_translator": "Translation edited by Eugene Grimm (Centenary Edition, 1886)"
+ },
+ {
   "work_id": "medieval/theologians-therese-autobio",
   "document_id": "8dec91d5-0b9f-5121-9b5e-b921e2f1eabe",
   "collection": "medieval",

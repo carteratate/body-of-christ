@@ -91,7 +91,7 @@ GREAT_MEANS = _vol("grimm-alphonsus-great-means", "TheCompleteAsceticalWorksOfSt
                    "treatise", "III", 1886, parts=("grimm-alphonsus-great-means-intro",))
 INCARNATION = _vol("grimm-alphonsus-incarnation", "thecompleteascet04liguuoft", "incarnation",
                    "The Incarnation, Birth and Infancy of Jesus Christ", 1758, "treatise",
-                   "IV", 1886)
+                   "IV", 1887)
 PASSION = _vol("grimm-alphonsus-passion", "PassionDeathOfJesusChristV5", "passion",
                "The Passion and the Death of Jesus Christ", 1761, "treatise", "V", 1886)
 HOLY_EUCHARIST = _vol("grimm-alphonsus-holy-eucharist", "alphonsusworks06alfouoft",
@@ -128,10 +128,10 @@ LETTERS = tuple(
         (5, "thecompleteascet22liguuoft",
          "Letters of St. Alphonsus, Special Correspondence: Scientific Letters, II", 1771,
          "XXII", 1897, "1771 to 1787")))
-STAGED = (GREAT_MEANS, INCARNATION, PASSION, HOLY_EUCHARIST, VICTORIES, TRUE_SPOUSE, DIGNITY,
+STAGED = (GREAT_MEANS, PASSION, HOLY_EUCHARIST, VICTORIES, TRUE_SPOUSE, DIGNITY,
           HOLY_MASS, PREACHING, MISCELLANY, *LETTERS)
 
-VOLUMES = (WAY_OF_SALVATION,)
+VOLUMES = (WAY_OF_SALVATION, INCARNATION)
 
 # A note call: one or two figures set close after a word or its punctuation ("bread.2",
 # "Lord?1"). A figure the text means stands after a space ("chap. 1", "1. Our most").

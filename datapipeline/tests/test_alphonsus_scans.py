@@ -154,6 +154,38 @@ def test_the_way_of_salvation_builds_whole():
     assert _spaced_figures(WAY) == pinned
 
 
+def test_the_incarnation_builds_whole():
+    vol = A.INCARNATION
+    doc = _frozen(vol)
+    chapters = list(dict.fromkeys(p.chapter_key for p in doc.passages))
+    assert len(chapters) == 161
+    groups = {}
+    for k in chapters:
+        group = k.split("/")[1]
+        groups[group] = groups.get(group, 0) + 1
+    # The Novena's twelve discourses, the five sets of meditations (Advent's eighteen,
+    # Meditation XV over "SECOND SUNDAY." as printed), the other Novena meditations with
+    # their Chaplet, the three feasts, the five hymns, the twelve Stations, the forty Darts
+    # of Fire with their hymn, Pious Sentiments, the short pieces after them and the Novena
+    # to the Holy Name.
+    assert groups == {
+        "discourses": 12, "advent": 18, "novena": 9, "christmas-octave": 12,
+        "epiphany-octave": 8, "other-advent": 8, "other-novena": 10,
+        "feast-circumcision": 1, "feast-epiphany": 1, "feast-holy-name": 1, "hymns": 5,
+        "stations": 12, "darts-of-fire": 40, "sighs-of-love": 1, "aspirations": 1,
+        "maxims": 1, "daily-acts": 1, "mental-prayer": 1, "ejaculatory-prayers": 1,
+        "pious-sentiments": 7, "hymn-aspirations-to-jesus": 1, "holy-name-novena": 9,
+        "hymn-to-the-infant-jesus": 1}
+    assert doc.year == 1758 and doc.metadata["genre"] == "treatise"
+    # The editor's appendix on indulgences is left out (rule G).
+    assert not any("Indulgences Attached" in p.content for p in doc.passages)
+    for p in doc.passages:
+        assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
+        assert is_scanned(p)
+    pinned = json.loads((CALLS / f"{vol.work}.json").read_text(encoding="utf-8"))
+    assert _spaced_figures(vol) == pinned
+
+
 def test_a_volume_splices_a_part_at_its_marker_and_appends_the_rest():
     import dataclasses
 
