@@ -11128,6 +11128,28 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/thecompleteascet02liguuoft/thecompleteascet02liguuoft_djvu.xml",
+  "sha256": "ffd0823145ff0bc0e40105b153b7e7bd9034c3c767621fe170658e01affae6f7",
+  "bytes": 13790911,
+  "url": "https://archive.org/download/thecompleteascet02liguuoft/thecompleteascet02liguuoft_djvu.xml",
+  "acquired": "2026-12-08",
+  "hashed_on": "2026-12-08",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/thecompleteascet02liguuoft/thecompleteascet02liguuoft_page_numbers.json",
+  "sha256": "cd352b6b97d97b89d20136614a37f4877fd03bb00147ae83fe178dba8f573306",
+  "bytes": 90720,
+  "url": "https://archive.org/download/thecompleteascet02liguuoft/thecompleteascet02liguuoft_page_numbers.json",
+  "acquired": "2026-12-08",
+  "hashed_on": "2026-12-08",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/theeternalhappin00belluoft/theeternalhappin00belluoft_djvu.xml",
   "sha256": "b0b20fd64bc999de820d55f310f2d39b53efa79b44b5375a107fcbfd863ce509",
   "bytes": 5401983,

@@ -74,8 +74,8 @@ SOURCE_BUILDS: dict[str, SourceAdapter] = {
     "encyclicals": lambda: _build_from("encyclicals", "build_documents"),
     # The medieval works, then 5.6b's theologians and spiritual writers, then 5.6c's
     # scanned John of the Cross, Teresa, Francis de Sales, Bernard, Bonaventure,
-    # Bellarmine's Art of Dying Well and Bernard's Sermons on the Canticle, under the source
-    # key in `ingest.keys`; published as `theologians` below.
+    # Bellarmine and Alphonsus, under the source key in `ingest.keys`; published as
+    # `theologians` below.
     THEOLOGIANS: lambda: (_build_from("medieval", "build_documents")
                           + _build_from("theologians", "build_documents")
                           + _build_from("john_of_the_cross", "build_documents")
@@ -84,7 +84,8 @@ SOURCE_BUILDS: dict[str, SourceAdapter] = {
                           + _build_from("bernard_scans", "build_documents")
                           + _build_from("bonaventure_scans", "build_documents")
                           + _build_from("bellarmine_scans", "build_documents")
-                          + _build_from("bernard_canticle_scans", "build_documents")),
+                          + _build_from("bernard_canticle_scans", "build_documents")
+                          + _build_from("alphonsus_scans", "build_documents")),
     "papal-documents": lambda: _build_from("papal_documents", "build_documents"),
     # The Dicastery for the Doctrine of the Faith's documents (5.3a).
     "roman-curia": lambda: _build_from("roman_curia", "build_documents"),
