@@ -1380,3 +1380,62 @@ def test_the_check_page_shows_how_readers_will_see_a_passage(workdir, sources, m
         raise ImportError("no module named ingest.anything")
     monkeypatch.setattr("ocr.serve.import_module", missing)
     assert "How readers will see it: unavailable" in render([workdir])
+
+
+# --- Lost line-end hyphens (the Centenary Edition's Toronto scans, 5.6c) -----------------
+
+def test_a_lost_line_end_hyphen_joins_a_word_only_where_the_work_says_so():
+    # The print sets "Noth-" / "ing," and "him-" / "self"; the OCR read neither hyphen.
+    lines = ["or to acquire an estate. Noth", "ing, however, that will end",
+             "with time. Have pity on him", "self and on himself alike, for",
+             "the grace is given to me", "and to me alone it is given."]
+    page = _body(lines)
+    assert "Noth ing" in clean_pages([page]).paragraphs[0].text
+    result = clean_pages([page], lost_hyphens=True)
+    text = result.paragraphs[0].text
+    assert "estate. Nothing, however" in text          # "Noth" is no word
+    assert "pity on himself and on himself" in text    # printed whole, never as "him self"
+    assert "given to me and to me alone" in text       # "tome" is a word, never printed
+    assert {h.broken: h.reason for h in result.hyphens if h.joined} == {
+        "Noth|ing": "lost hyphen: a part is no word",
+        "him|self": "lost hyphen: never two words"}
+    assert make_config().lost_hyphens is False
+
+
+def test_a_lost_hyphen_printed_both_ways_stays_two_words_and_is_logged():
+    lines = ["the soul that would be loved by God, my be", "loved Jesus, my beloved, and",
+             "Capitals after a break open words: Saint", "Peter and Paul."]
+    result = clean_pages([_body(lines)], lost_hyphens=True)
+    text = result.paragraphs[0].text
+    assert "my be loved Jesus" in text
+    assert "Saint Peter" in text
+    assert [(h.broken, h.reason) for h in result.hyphens] == [
+        ("be|loved", "doubtful: both ways in the work")]
+
+
+def test_an_ocr_run_together_is_no_evidence_for_joining_two_words():
+    # Review of #637: "at the dooragainst" (the OCR dropped a space) made "door|against"
+    # one word. Two real words join only on a word-list word.
+    lines = ["he stood at the dooragainst all comers, shutting the door",
+             "against thorn and thistle alike."]
+    result = clean_pages([_body(lines)], lost_hyphens=True)
+    assert "shutting the door against thorn" in result.paragraphs[0].text
+    assert result.hyphens == []
+
+
+def test_a_lost_hyphen_is_not_read_across_punctuation_apostrophes_or_capitals():
+    lines = ["for the love of God's", "ake of it we pray, and so on to the end,",
+             "then a dash—", "ing word, and the year 18", "ing on; and Saint", "Ément too,",
+             "and then, despis", "ing it all, as good", "Ness was here."]
+    text = clean_pages([_body(lines)], lost_hyphens=True).paragraphs[0].text
+    for kept in ("God's ake", "dash— ing", "18 ing", "Saint Ément", "good Ness"):
+        assert kept in text, kept
+    assert "then, despising it all" in text   # "despis" is no word: a lost hyphen
+
+
+def test_without_lost_hyphens_no_break_is_joined_without_its_hyphen():
+    lines = ["Hitherto I have de", "spised Thee, and good", "ness itself, and him",
+             "self too."]
+    result = clean_pages([_body(lines)])
+    assert result.paragraphs[0].text == "Hitherto I have de spised Thee, and good ness itself, and him self too."
+    assert result.hyphens == []

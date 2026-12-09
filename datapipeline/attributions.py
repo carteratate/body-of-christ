@@ -274,18 +274,13 @@ BASIL_LETTER_LABELS = {
                                   "teachings the Second Council of Nicaea condemned.",
               "basis": f"{QUASTEN_BASIL} (Bousset, Melcher); {FEDWICK}; Decision log, "
                        "Basil's Letter 8 (5.6a)"},
-    # Gregory of Nyssa: Letters 10, 16, 38 and 189.
+    # Gregory of Nyssa: Letters 10 and 38 (16 and 189, his Against Eunomius X and On the Holy
+    # Trinity, are retired as duplicates of his own texts in NPNF2-05; Carter, 7 Dec 2026).
     "ix.xi": {"author": "Gregory of Nyssa", "certainty": "disputed",
               "attribution_note": _NYSSA,
               "basis": f"{QUASTEN_BASIL} (Pasquali); {FEDWICK}"},
-    "ix.xvii": {"author": "Gregory of Nyssa", "certainty": "genuine",
-                "attribution_note": "An extract from Gregory of Nyssa's Against Eunomius, "
-                                    "transmitted among Basil's letters.",
-                "basis": f"{QUASTEN_BASIL}; {FEDWICK}"},
     "ix.xxxix": {"author": "Gregory of Nyssa", "certainty": "disputed", "clavis_ref": "CPG 3196",
                  "attribution_note": _NYSSA, "basis": f"{QUASTEN_BASIL}; {FEDWICK}"},
-    "ix.cxc": {"author": "Gregory of Nyssa", "certainty": "disputed",
-               "attribution_note": _NYSSA, "basis": f"{QUASTEN_BASIL}; {FEDWICK}"},
     # Gregory of Nazianzus: Letters 47 and 169 to 171 (166 and 321 print no text; 167, his
     # Letter 66, is retired as a duplicate of his own copy in NPNF2-07).
     "ix.xlviii": {"author": "Gregory of Nazianzus", "certainty": "disputed",
@@ -405,6 +400,21 @@ for _div in ("iv.iv", "iv.v", "iv.vi", "iv.vii", "iv.viii", "iv.ix", "iv.x", "v.
              "v.vi"):
     DOCUMENTS[f"church-fathers/npnf104/{_div}"] = {
         "certainty": "genuine", "basis": f"{R1}, 5.6a addendum (Augustine, NPNF1-04)"}
+# NPNF1-05: Augustine's anti-Pelagian works, undoubted; the opponents they quote to answer
+# are credited to them in the build (`_QUOTATIONS`).
+for _div in ("x", "xi", "xii", "xiii", "xiv", "xv", "xvi", "xvii", "xviii", "xix", "xx",
+             "xxi.ii", "xxi.iii"):
+    DOCUMENTS[f"church-fathers/npnf105/{_div}"] = {
+        "certainty": "genuine", "basis": f"{R1}, 5.6a addendum (Augustine, NPNF1-05)"}
+# NPNF1-06: the Sermon on the Mount, the Harmony of the Gospels and the ninety-seven
+# Sermons on Selected Lessons (the Benedictines' genuine sermons 51 to 147), undoubted.
+for _div in ("v", "vi", "vii"):
+    DOCUMENTS[f"church-fathers/npnf106/{_div}"] = {
+        "certainty": "genuine", "basis": f"{R1}, 5.6a addendum (Augustine, NPNF1-06)"}
+# NPNF1-07: the Tractates on John, the homilies on 1 John and the Soliloquies, undoubted.
+for _div in ("iii", "iv", "v"):
+    DOCUMENTS[f"church-fathers/npnf107/{_div}"] = {
+        "certainty": "genuine", "basis": f"{R1}, 5.6a addendum (Augustine, NPNF1-07)"}
 # NPNF1-14: the homilies on John (Antioch, c. 391) and Hebrews (Constantinople), undoubted.
 for _div in ("iv", "v"):
     DOCUMENTS[f"church-fathers/npnf114/{_div}"] = {
@@ -557,6 +567,12 @@ for _div in ("v", "vi.i", "vi.ii", "vi.iii", "vi.iv", "vi.v", "vi.vi", "vi.vii",
 R1_HILARY = f"{R1}, 5.6a addendum (Hilary and John of Damascus, NPNF2-09)"
 for _div in ("ii.iv.ii", "ii.v.ii", "ii.vi.ii", "iii.iv"):
     DOCUMENTS[f"church-fathers/npnf209/{_div}"] = {"certainty": "genuine", "basis": R1_HILARY}
+# NPNF2-05 (5.6a part 2): Gregory of Nyssa's works. Quasten doubts none (Patrología II,
+# pp. 282-331): On the Holy Trinity is his (Mercati), On Pilgrimages and On Infants' Early
+# Deaths, once doubted, are accepted, and no letter here is rejected.
+R1_NYSSA = f"{R1}, 5.6a addendum (Gregory of Nyssa, NPNF2-05)"
+for _div in ('viii.i', 'viii.ii', 'viii.iii', 'viii.iv', 'viii.v', 'viii.vi', 'ix.ii', 'ix.iii', 'ix.iv', 'x.ii', 'x.iii', 'xi.ii', 'xii.ii', 'xii.iii', 'xiii'):
+    DOCUMENTS[f"church-fathers/npnf205/{_div}"] = {"certainty": "genuine", "basis": R1_NYSSA}
 
 # The Creed of Nicaea Letter 125 quotes in Greek is cut under rule E
 # (`ingest.church_fathers.NOT_ENGLISH`).

@@ -105,6 +105,17 @@ CHURCH_FATHERS = [
     {"url": "https://ccel.org/ccel/s/schaff/npnf104.xml",
      "file": "npnf104.xml",
      "title": "NPNF1-04: Augustine, Anti-Manichaean and Anti-Donatist Writings"},
+    {"url": "https://ccel.org/ccel/s/schaff/npnf105.xml",
+     "file": "npnf105.xml",
+     "title": "NPNF1-05: Augustine, Anti-Pelagian Writings"},
+    {"url": "https://ccel.org/ccel/s/schaff/npnf106.xml",
+     "file": "npnf106.xml",
+     "title": "NPNF1-06: Augustine, Sermon on the Mount, Harmony of the Gospels, Homilies on the "
+              "Gospels"},
+    {"url": "https://ccel.org/ccel/s/schaff/npnf107.xml",
+     "file": "npnf107.xml",
+     "title": "NPNF1-07: Augustine, Homilies on the Gospel of John, Homilies on the First "
+              "Epistle of John, Soliloquies"},
     {"url": "https://ccel.org/ccel/s/schaff/npnf114.xml",
      "file": "npnf114.xml",
      "title": "NPNF1-14: Chrysostom, Homilies on the Gospel of St. John and the Epistle to the "
