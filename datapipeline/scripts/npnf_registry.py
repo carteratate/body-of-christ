@@ -71,13 +71,15 @@ ITEM = "5.6a"
 # homilies take rm-18001 to rm-19999 (Carter, 5 Dec 2026), 300 for each Augustine volume:
 # NPNF1-01 rm-18001 to rm-18299, NPNF1-04 rm-18301 to rm-18599, NPNF1-05 rm-18601 to
 # rm-18899, NPNF1-06 rm-18901 to rm-19199, NPNF1-07 rm-19201 to rm-19499, NPNF1-08
-# rm-19501 to rm-19799, and the two Chrysostom additions rm-19801 to rm-19999.
+# rm-19501 to rm-19799, and the two Chrysostom additions rm-19801 to rm-19999 (the
+# discourses on Lazarus rm-19801 to rm-19900, Matthew's four homilies rm-19901 to rm-19999).
 # 5.6a part 2's NPNF2-09 (Hilary, John of Damascus) took rm-20001 to rm-20399.
 # 5.6a part 2's NPNF2-05 (Gregory of Nyssa) took rm-20401 to rm-20799, after NPNF2-09's.
 # NPNF1-05 (Augustine's anti-Pelagian writings) took rm-18601 to rm-18899.
 # NPNF1-06 (Augustine's Sermon on the Mount, Harmony and Sermons) took rm-18901 to rm-19199.
 # NPNF1-07 (Augustine's Tractates on John, homilies on 1 John, Soliloquies) took rm-19201 to rm-19499.
 # NPNF1-08 (Augustine's Expositions on the Psalms) took rm-19501 to rm-19799.
+# NPNF1-10's four homilies put back (Chrysostom) took rm-19901 to rm-19999.
 IDS = ((18301, 18599),)
 COLLECTION = "church-fathers"
 NOTE_RULE = "common._p_text_without_notes"

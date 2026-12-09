@@ -1011,11 +1011,16 @@ def test_npnf110_builds_the_homilies_on_matthew():
     [doc] = build_cache.cached(build_documents, os.path.join(_SRC, "npnf110.xml"))
     assert doc.title == "Homilies on the Gospel of Saint Matthew"
     labels = list(dict.fromkeys(p.chapter_label for p in doc.passages))
-    # The printed numbers, not CCEL's div numbering, which skips the four missing homilies.
+    # The printed numbers, not CCEL's div numbering, which skips the four homilies its
+    # transcription lacks; they come from the scan, in their places (`ingest.npnf110`).
     assert labels[:2] == ["Homily I", "Homily II · Matt. I. 1"]
-    assert "Homily LV · Matt. XVI. 24" in labels and len(labels) == 86
-    assert not any(label.startswith(("Homily LIII ", "Homily LIV ", "Homily LVIII ",
-                                     "Homily LXXIX ")) for label in labels)
+    assert "Homily LV · Matt. XVI. 24" in labels and len(labels) == 90
+    numbers = [label.split(" · ")[0] for label in labels]
+    assert numbers[51:56] == ["Homily LII", "Homily LIII", "Homily LIV", "Homily LV",
+                              "Homily LVI"]
+    assert numbers[56:60] == ["Homily LVII", "Homily LVIII", "Homily LIX", "Homily LX"]
+    assert numbers[77:80] == ["Homily LXXVIII", "Homily LXXIX", "Homily LXXX"]
+    assert [w.title for w in doc.works] == [n.split(" · ")[0] for n in numbers]
     # The space a footnote stood in for, which CCEL's transcription dropped, is back.
     text = "\n".join(p.content for p in doc.passages)
     assert "to require the aid of the written Word" in text and "requirethe" not in text
