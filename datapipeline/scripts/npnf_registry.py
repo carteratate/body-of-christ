@@ -71,12 +71,15 @@ ITEM = "5.6a"
 # homilies take rm-18001 to rm-19999 (Carter, 5 Dec 2026), 300 for each Augustine volume:
 # NPNF1-01 rm-18001 to rm-18299, NPNF1-04 rm-18301 to rm-18599, NPNF1-05 rm-18601 to
 # rm-18899, NPNF1-06 rm-18901 to rm-19199, NPNF1-07 rm-19201 to rm-19499, NPNF1-08
-# rm-19501 to rm-19799, and the two Chrysostom additions rm-19801 to rm-19999.
+# rm-19501 to rm-19799, and the two Chrysostom additions rm-19801 to rm-19999 (the
+# discourses on Lazarus rm-19801 to rm-19900, Matthew's four homilies rm-19901 to rm-19999).
 # 5.6a part 2's NPNF2-09 (Hilary, John of Damascus) took rm-20001 to rm-20399.
 # 5.6a part 2's NPNF2-05 (Gregory of Nyssa) took rm-20401 to rm-20799, after NPNF2-09's.
 # NPNF1-05 (Augustine's anti-Pelagian writings) took rm-18601 to rm-18899.
 # NPNF1-06 (Augustine's Sermon on the Mount, Harmony and Sermons) took rm-18901 to rm-19199.
 # NPNF1-07 (Augustine's Tractates on John, homilies on 1 John, Soliloquies) took rm-19201 to rm-19499.
+# NPNF1-08 (Augustine's Expositions on the Psalms) took rm-19501 to rm-19799.
+# NPNF1-10's four homilies put back (Chrysostom) took rm-19901 to rm-19999.
 IDS = ((18301, 18599),)
 COLLECTION = "church-fathers"
 NOTE_RULE = "common._p_text_without_notes"
@@ -127,6 +130,7 @@ T_NYSSA = ("Removed because this letter is Gregory of Nyssa's {}, which TheoCorp
 R1_AUGUSTINE_105 = R1_ADDENDUM.replace("(Basil)", "(Augustine, NPNF1-05)")
 R1_AUGUSTINE_106 = R1_ADDENDUM.replace("(Basil)", "(Augustine, NPNF1-06)")
 R1_AUGUSTINE_107 = R1_ADDENDUM.replace("(Basil)", "(Augustine, NPNF1-07)")
+R1_AUGUSTINE_108 = R1_ADDENDUM.replace("(Basil)", "(Augustine, NPNF1-08)")
 T_LUCIFERIAN = ("Removed because this letter is a forgery by a follower of Lucifer of "
                 "Cagliari's schism, who was not in communion with the Church when he wrote "
                 "it.")
@@ -170,6 +174,8 @@ EXCLUDED = {
     "npnf106.xml": {},
     # NPNF1-07: Augustine's own works throughout; nothing is taken out.
     "npnf107.xml": {},
+    # NPNF1-08: Augustine's own work throughout; nothing is taken out.
+    "npnf108.xml": {},
     # NPNF1-09: Chrysostom is a Doctor, and the one other writer, Pope Innocent I, wrote
     # in communion.
     "npnf109.xml": {},
@@ -430,6 +436,10 @@ RULE_A = {
         "decision_basis": "Augustine is a Doctor of the Church: limit 2 passes his works "
                           f"whatever their date ({R1_AUGUSTINE_107})."}
        for div in ("iii", "iv", "v")},
+    "church-fathers/npnf108/ii": {
+        **_DOCTOR_RULE_A,
+        "decision_basis": "Augustine is a Doctor of the Church: limit 2 passes his works "
+                          f"whatever their date ({R1_AUGUSTINE_108})."},
     "church-fathers/npnf110/iii": {
         **_DOCTOR_RULE_A,
         "decision_basis": "John Chrysostom is a Doctor of the Church: limit 2 passes his "
@@ -941,6 +951,7 @@ TRANSLATORS = {"npnf110.xml#iii": "George Prevost; revised by M. B. Riddle",
                "npnf107.xml#iii": "John Gibb and James Innes",
                "npnf107.xml#iv": "H. Browne; revised by Joseph H. Myers",
                "npnf107.xml#v": "Charles C. Starbuck",
+               "npnf108.xml#ii": "The Oxford translation; condensed by A. Cleveland Coxe",
                "npnf114.xml#v": "T. Keble; revised by Frederic Gardiner",
                "npnf213.xml#iii.iv": "J. T. Sarsfield Stopford; revised by John Gwynn",
                "npnf213.xml#iii.v": "J. B. Morris (Hymns I to XIII, from his 1847 version) "
