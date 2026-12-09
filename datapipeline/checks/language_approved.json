@@ -4150,6 +4150,16 @@
   "sha1": "199e2fc621711397fd3a3dc209d49cc265a4d45a"
  },
  {
+  "document_id": "c1c4a2d5-e093-51c6-9e04-c1f01f02bc78",
+  "anchor": "sermons-on-the-canticle/sermon-78/from-p9",
+  "collection": "medieval",
+  "title": "Sermons on the Canticle of Canticles",
+  "language": "la",
+  "words": 5,
+  "starts": "prevented non invenire sed praevenire",
+  "sha1": "faaf64184107d698a6ef53ba924c27e427f23a33"
+ },
+ {
   "document_id": "c254a3b6-c2cd-5425-8205-a447b91c0bdb",
   "anchor": "deus-caritas-est/17",
   "collection": "encyclicals",
