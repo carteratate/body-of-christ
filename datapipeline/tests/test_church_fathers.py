@@ -109,8 +109,9 @@ def test_split_passages_have_complete_reader_boundaries():
     # Augustine's anti-Pelagian works (NPNF1-05); 250 with the Sermon on the Mount, the
     # Harmony of the Gospels and the Sermons on Selected Lessons (NPNF1-06); 254 with
     # NPNF2-03's Lives of Illustrious Men (Jerome's and Gennadius's), Jerome's Apology against
-    # Rufinus and Pope Anastasius's letter on Rufinus.
-    assert len(docs) == 254
+    # Rufinus and Pope Anastasius's letter on Rufinus; 261 with Rufinus's seven works before
+    # 401.
+    assert len(docs) == 261
     for doc in docs:
         groups = defaultdict(list)
         for passage in doc.passages:
@@ -1998,8 +1999,10 @@ def npnf203_docs():
 
 def test_npnf203_builds_jerome_gennadius_and_anastasius(npnf203_docs):
     from ingest import npnf203
-    assert set(npnf203_docs) == {div for div, _, _ in npnf203.WORKS}
-    authors = {k: d.author for k, d in npnf203_docs.items()}
+    assert set(npnf203_docs) == ({div for div, _, _ in npnf203.WORKS}
+                                 | {div for div, _, _ in npnf203.RUFINUS})
+    authors = {k: d.author for k, d in npnf203_docs.items()
+               if k in {div for div, _, _ in npnf203.WORKS}}
     assert authors == {"v.iii": "Jerome", "v.iv": "Gennadius of Marseilles",
                        "vi.x": "Pope Anastasius I", "vi.xii": "Jerome"}
     # Theodoret's and Rufinus's works wait for the rule A call: none is read.
@@ -2020,3 +2023,22 @@ def test_npnf203_builds_jerome_gennadius_and_anastasius(npnf203_docs):
     letter = npnf203_docs["vi.x"].passages
     assert letter[0].content.startswith("1. The kind words of approval")
     assert "was written in the year 401" not in "\n".join(p.content for p in letter)
+
+
+def test_npnf203_builds_rufinus_before_401(npnf203_docs):
+    from ingest import npnf203
+    rufinus = {k: d for k, d in npnf203_docs.items() if d.author == "Rufinus of Aquileia"}
+    # Only his works before Pope Anastasius I's letter of 401 (Carter, 9 Dec 2026).
+    assert set(rufinus) == {div for div, _, _ in npnf203.RUFINUS}
+    assert all(year < 401 for _, _, year in npnf203.RUFINUS)
+    for later in ("vi.iii", "vi.xi", "vi.xiv", "vi.xvi", "vi.xvii", "vi.xviii", "vi.xx"):
+        assert later not in npnf203_docs
+    text = "\n".join(p.content for d in rufinus.values() for p in d.passages)
+    # The editor's account over each work, and his preface to the Creed, go.
+    assert "While Rufinus was staying at Pinetum" not in text
+    assert "This exposition of the Creed was made at the request of Laurentius" not in text
+    assert "Credo in Deo Patre omnipotenti" not in text
+    creed = rufinus["vi.xiii"]
+    labels = list(dict.fromkeys(p.chapter_label for p in creed.passages))
+    assert labels[:3] == ["Section 1", "Section 2", "Section 3. I Believe in God the Father Almighty"]
+    assert rufinus["vi.ix"].passages[0].content.startswith("1. It has been brought to my knowledge")

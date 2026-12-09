@@ -45,7 +45,7 @@ if DATAPIPELINE not in sys.path:
 
 import registry  # noqa: E402
 import rights_inventory  # noqa: E402
-from ingest import church_fathers, editorial  # noqa: E402
+from ingest import church_fathers, editorial, npnf203  # noqa: E402
 from scripts import editorial_removals as er  # noqa: E402
 
 ITEM = "5.6a"
@@ -76,9 +76,9 @@ ITEM = "5.6a"
 # 5.6a part 2's NPNF2-05 (Gregory of Nyssa) took rm-20401 to rm-20799, after NPNF2-09's.
 # NPNF1-05 (Augustine's anti-Pelagian writings) took rm-18601 to rm-18899.
 # NPNF1-06 (Augustine's Sermon on the Mount, Harmony and Sermons) took rm-18901 to rm-19199.
-# NPNF2-03's Jerome, Gennadius and Anastasius (5.6a, the sweep's section 5) take
-# rm-21901 to rm-21999 of part 2's second block.
-IDS = ((21901, 21999),)
+# NPNF2-03's Jerome, Gennadius and Anastasius (5.6a, the sweep's section 5) took rm-21901
+# to rm-21910; its Rufinus takes rm-21911 to rm-21950 of part 2's second block.
+IDS = ((21911, 21950),)
 COLLECTION = "church-fathers"
 NOTE_RULE = "common._p_text_without_notes"
 NOTE_DETAIL = ("Translator and editor footnotes (ThML <note>) printed inline in the passages; "
@@ -352,6 +352,17 @@ RULE_A = {
         "decision_basis": "Jerome is a Doctor of the Church: limit 2 passes his works "
                           f"whatever their date ({R1_NPNF203})."}
        for div in ("v.iii", "vi.xii")},
+    # Rufinus (Carter, 9 Dec 2026): R1's method; Pope Anastasius I's letter of 401 separates
+    # him from communion, so only his works before it are built (`ingest.npnf203.RUFINUS`).
+    **{f"church-fathers/npnf203/{div}": {
+        "applies": True, "communion_start": None, "communion_end": "0401-01-01",
+        "work_date": f"0{year}-01-01",
+        "chronology_source": "Quasten, Patrología III (BAC 1981), pp. 294-298",
+        "church_acts": [], "decision": "include",
+        "decision_basis": "Rufinus wrote this before 401, when Pope Anastasius I wrote of him "
+                          "that he was separated from communion with Rome (his letter to John "
+                          f"of Jerusalem); R1's method ({R1_NPNF203}; Carter, 9 Dec 2026)."}
+       for div, _, year in npnf203.RUFINUS},
     "church-fathers/npnf203/v.iv": {
         **_PRESUMED, "work_date": "0477-01-01",
         "chronology_source": "Quasten, Patrología III (BAC 1981), pp. 307-308",
@@ -923,6 +934,7 @@ TRANSLATORS = {"npnf203.xml#v.iii": "Ernest Cushing Richardson",
                "npnf203.xml#v.iv": "Ernest Cushing Richardson",
                "npnf203.xml#vi.x": "W. H. Fremantle",
                "npnf203.xml#vi.xii": "W. H. Fremantle",
+               **{f"npnf203.xml#{div}": "W. H. Fremantle" for div, _, _ in npnf203.RUFINUS},
                "npnf110.xml#iii": "George Prevost; revised by M. B. Riddle",
                "npnf111.xml#vi": "J. Walker, J. Sheppard and H. Browne; revised by George B. "
                                  "Stevens",

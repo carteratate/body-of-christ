@@ -306,6 +306,12 @@ FATHERS_DATES = {
     _CF + "npnf203/v.iv": (477, "between 477 and 494", "III (Spanish), pp. 307-308"),
     _CF + "npnf203/vi.x": (401, "401", "NPNF2-03, the editor's note over the letter"),
     _CF + "npnf203/vi.xii": (401, "401 and 402", "III (Spanish), Jerome, pp. 282-283"),
+    # Rufinus (5.6a): Quasten's dates for his works before 401.
+    **{_CF + f"npnf203/{div}": (year, {397: "397 or 398", 398: "398", 400: "400"}[year],
+                                "III (Spanish), Rufinus, pp. 294-298")
+       for div, year in (("vi.v", 397), ("vi.vi", 397), ("vi.vii", 398), ("vi.viii", 398),
+                         ("vi.ix", 400), ("vi.xiii", 400))},
+    _CF + "npnf203/vi.xv": (400, "before 401", "III (Spanish), Rufinus, p. 296"),
     _CF + "npnf209/ii.iv.ii": (359, "early 359", "III (Spanish), Hilary of Poitiers, pp. 50-51"),
     _CF + "npnf209/ii.v.ii": (356, "c. 356 to 360", "III (Spanish), Hilary of Poitiers, "
                                                    "pp. 46-49"),
@@ -443,6 +449,8 @@ FATHERS_GENRES = {
     _CF + "npnf209/iii.iv": "treatise",
     _CF + "npnf203/v.iii": "other", _CF + "npnf203/v.iv": "other",
     _CF + "npnf203/vi.x": "letter", _CF + "npnf203/vi.xii": "treatise",
+    **{_CF + f"npnf203/{d}": "treatise" for d in ("vi.vi", "vi.ix", "vi.xiii")},
+    **{_CF + f"npnf203/{d}": "other" for d in ("vi.v", "vi.vii", "vi.viii", "vi.xv")},
     # NPNF2-05 (5.6a part 2): the treatises addressed to one person (To Eustathius, To
     # Ablabius, To Simplicius, On Pilgrimages) are letters; On the Soul and the Resurrection
     # is a dialogue.
@@ -625,6 +633,8 @@ TRANSLATION_BY_KEY = {
     "church-fathers/npnf203.xml#v.iv": "Ernest Cushing Richardson (1892)",
     "church-fathers/npnf203.xml#vi.x": "W. H. Fremantle (1892)",
     "church-fathers/npnf203.xml#vi.xii": "W. H. Fremantle (1892)",
+    **{f"church-fathers/npnf203.xml#{d}": "W. H. Fremantle (1892)"
+       for d in ("vi.v", "vi.vi", "vi.vii", "vi.viii", "vi.ix", "vi.xiii", "vi.xv")},
     "church-fathers/npnf209.xml#ii.iv.ii": "L. Pullan (1899)",
     "church-fathers/npnf209.xml#ii.v.ii": "E. W. Watson, with E. N. Bennett and S. C. Gayford "
                                           "(1899)",
