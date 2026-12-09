@@ -63,6 +63,18 @@ def _text(block) -> str:
     return " ".join("".join(_texts(block)).split())
 
 
+def _carried(elem, parent) -> int:
+    count = 0
+    for c in (parent if parent is not None else [elem]):
+        if c.get("type") != "Chapter":
+            continue
+        n = (c.get("n") or "").strip()
+        count = int(n) if n.isdigit() else count + 1
+        if c is elem:
+            break
+    return count
+
+
 def head(elem, parent_map) -> Head:
     """The number, title and head lines of a chapter of NPNF2-03's works read here."""
     blocks = [b for b in direct_blocks(elem) if _text(b)]
@@ -78,9 +90,10 @@ def head(elem, parent_map) -> Head:
     n = (elem.get("n") or "").strip()
     parent = parent_map.get(elem)
     if elem.get("type") == "Chapter":
-        # The Apology's chapters carry no number after the first: their place in the book.
-        siblings = [c for c in parent if c.get("type") == "Chapter"] if parent is not None else []
-        number = f"Chapter {n or siblings.index(elem) + 1}"
+        # The Apology's chapters carry a number only here and there: each without one
+        # follows the last numbered before it (Book II prints its chapters 26 to 32 only as
+        # an editor's note, so the div after them is numbered 33).
+        number = f"Chapter {n or _carried(elem, parent)}"
     for b in lines:
         if (m := _CHAPTER.match(_text(b))):
             number = f"Chapter {m.group(1)}"

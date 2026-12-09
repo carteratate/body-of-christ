@@ -360,6 +360,7 @@ RULE_A = {
                           f"communion ({R1_NPNF203})."},
     "church-fathers/npnf203/vi.x": {
         **_PRESUMED, "work_date": "0401-01-01",
+        "chronology_source": "NPNF2-03, the editor's note over the letter (Jerome, Apology III 21)",
         "decision_basis": "Pope Anastasius I (399 to 401), writing as bishop of Rome "
                           f"({R1_NPNF203})."},
     "church-fathers/npnf209/iii.iv": {

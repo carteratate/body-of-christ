@@ -2010,6 +2010,9 @@ def test_npnf203_builds_jerome_gennadius_and_anastasius(npnf203_docs):
     labels = list(dict.fromkeys(p.chapter_label for p in apology.passages))
     assert labels[1].startswith("Book I, Chapter 2. Others have translated Origen")
     assert labels[-1].startswith("Book III, Chapter 44.")
+    # Book II's numbers carry on after the chapters the volume gives only as a note.
+    book2 = [label for label in labels if label.startswith("Book II,")]
+    assert book2[-1].startswith("Book II, Chapter 35.")
     text = "\n".join(p.content for p in apology.passages)
     # The editor's matter opening each book is not read.
     assert "Summary of the Chapters" not in text and "The two first books formed" not in text
