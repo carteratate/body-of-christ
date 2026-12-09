@@ -200,10 +200,10 @@ def test_the_incarnation_builds_whole():
         group = k.split("/")[1]
         groups[group] = groups.get(group, 0) + 1
     # The Novena's twelve discourses, the five sets of meditations (Advent's eighteen,
-    # Meditation XV over "SECOND SUNDAY." as printed), the other Novena meditations with
-    # their Chaplet, the three feasts, the five hymns, the twelve Stations, the forty Darts
-    # of Fire with their hymn, Pious Sentiments, the short pieces after them and the Novena
-    # to the Holy Name.
+    # Meditation XV's misprinted "SECOND SUNDAY." corrected to THIRD), the other Novena
+    # meditations with their Chaplet, the three feasts, the five hymns, the twelve
+    # Stations, the forty Darts of Fire with their hymn, Pious Sentiments, the short pieces
+    # after them and the Novena to the Holy Name.
     assert groups == {
         "discourses": 12, "advent": 18, "novena": 9, "christmas-octave": 12,
         "epiphany-octave": 8, "other-advent": 8, "other-novena": 10,
