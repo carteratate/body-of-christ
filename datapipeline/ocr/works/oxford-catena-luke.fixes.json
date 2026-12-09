@@ -32063,5 +32063,3103 @@
   "find": "is good, for them in the order",
   "replace": "is good for them in the order",
   "why": "p. 514: no comma after 'good' in print."
+ },
+ {
+  "passage": "0757",
+  "continues": true,
+  "why": "p. 564: its first paragraph runs on from the previous passage's last (no indent, no new name in print). Checked against the page image."
+ },
+ {
+  "passage": "0757",
+  "find": "unmerciful. 5. Pseudo-Basil.",
+  "replace": "unmerciful.\n\nPseudo-Basil.",
+  "why": "p. 564: margin reference digit (\"In Esai. 5.\") leaked into the text; new quotation \"Pseudo-Basil.\" split into its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0757",
+  "find": " Pseudo-Chrys. Or as",
+  "replace": "\n\nPseudo-Chrys. Or as",
+  "why": "p. 565: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0757",
+  "find": "own tor-\n\nments, but",
+  "replace": "own torments, but",
+  "why": "p. 565: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0757",
+  "find": "endless tor ments. Therefore it is not said, being in torment, but tor-\n\nments. For",
+  "replace": "endless torments. Therefore it is not said, being in torment, but torments. For",
+  "why": "p. 565: \"tor ments\" (line end, no hyphen printed) and \"tor-/ments\" broken by a false paragraph break: joined as \"torments\". Checked against the page image."
+ },
+ {
+  "passage": "0758",
+  "find": "punish-\n\nment smites",
+  "replace": "punishment smites",
+  "why": "p. 565: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0758",
+  "find": "to our view, But the rich",
+  "replace": "to our view. But the rich",
+  "why": "p. 565: the print has a full stop before \"But\", not a comma. Checked against the page image."
+ },
+ {
+  "passage": "0758",
+  "find": "Abraham sitting\n\nbefore",
+  "replace": "Abraham sitting before",
+  "why": "pp. 565-566: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0758",
+  "find": "turned away even Greg. them that abode within his gate. Greg. And this rich man ' forsooth",
+  "replace": "turned away even them that abode within his gate.\n\nGreg. And this rich man forsooth",
+  "why": "p. 566: margin name \"Greg.\" leaked mid-sentence and a stray mark before \"forsooth\": removed; new quotation \"Greg.\" split. Checked against the page image."
+ },
+ {
+  "passage": "0758",
+  "find": " Theophyl. He does",
+  "replace": "\n\nTheophyl. He does",
+  "why": "p. 566: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0759",
+  "continues": true,
+  "why": "p. 566: its first paragraph runs on from the previous passage's last (no indent, no new name in print). Checked against the page image."
+ },
+ {
+  "passage": "0759",
+  "find": "him from Hom.de himself.",
+  "replace": "him from himself.",
+  "why": "p. 566: margin reference \"Hom. de Div.\" leaked into the text: removed. Checked against the page image."
+ },
+ {
+  "passage": "0759",
+  "find": " Pseudo-Chrys. Great",
+  "replace": "\n\nPseudo-Chrys. Great",
+  "why": "p. 566: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0759",
+  "find": "can re-\n\nceive.",
+  "replace": "can receive.",
+  "why": "p. 566: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0760",
+  "continues": true,
+  "why": "p. 566: its first paragraph runs on from the previous passage's last (no indent, no new name in print). Checked against the page image."
+ },
+ {
+  "passage": "0760",
+  "find": "in riches. Chrys. See the rich",
+  "replace": "in riches. See the rich",
+  "why": "p. 566: \"Chrys.\" here is only the margin's (\"Chrys. Conc. 2. de Laz.\"); the text line has no name and runs on (\"riches. See the rich man\"): margin leak removed, no split (margin-only attribution, reported). Checked against the page image."
+ },
+ {
+  "passage": "0760",
+  "find": "before starving. Laz. Tilings are",
+  "replace": "before starving. Things are",
+  "why": "p. 566: margin fragment \"Laz.\" removed; \"Tilings\" misread for \"Things\". Checked against the page image."
+ },
+ {
+  "passage": "0760",
+  "find": "which ut poor",
+  "replace": "which poor",
+  "why": "p. 566: margin fragment \"ut\" (from \"Greg. ut sup.\") removed. Checked against the page image."
+ },
+ {
+  "passage": "0760",
+  "find": " Greg. For that rich",
+  "replace": "\n\nGreg. For that rich",
+  "why": "p. 566: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0760",
+  "find": " Basil. But he receives a meet re-\n\nward,",
+  "replace": "\n\nBasil. But he receives a meet reward,",
+  "why": "p. 567: new quotation \"Basil.\" split into its own paragraph, and \"re-/ward\" across a false paragraph break joined. Checked against the page image."
+ },
+ {
+  "passage": "0760",
+  "find": " Chrys. But not because",
+  "replace": "\n\nChrys. But not because",
+  "why": "p. 567: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0760",
+  "find": " Greg. \"We may",
+  "replace": "\n\nGreg. We may",
+  "why": "p. 567: new quotation \"Greg.\" split; stray quotation mark before \"We\" (none in print) removed. Checked against the page image."
+ },
+ {
+  "passage": "0760",
+  "find": " Ambrose. He is",
+  "replace": "\n\nAmbrose. He is",
+  "why": "p. 567: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0760",
+  "find": " Greg. But what means",
+  "replace": "\n\nGreg. But what means",
+  "why": "p. 567: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0761",
+  "continues": true,
+  "why": "p. 567: its first paragraph runs on from the previous passage's last (no indent, no new name in print). Checked against the page image."
+ },
+ {
+  "passage": "0761",
+  "find": " Chrys. His tongue",
+  "replace": "\n\nChrys. His tongue",
+  "why": "p. 567: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0761",
+  "find": " Chrys. Or, in that",
+  "replace": "\n\nChrys. Or, in that",
+  "why": "p. 567: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0761",
+  "find": "wings, see-\n\ning",
+  "replace": "wings, seeing",
+  "why": "p. 567: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0761",
+  "find": "itself has 18, bodilv hands, for it is written, Death and life are in the hands\n\nof the tongue.",
+  "replace": "itself has bodily hands, for it is written, Death and life are in the hands of the tongue.",
+  "why": "pp. 567-568: margin reference fragment \"18,\" removed, \"bodilv\" misread for \"bodily\", and false paragraph break before \"of the tongue\" joined. Checked against the page image."
+ },
+ {
+  "passage": "0761",
+  "find": "Greg. Greg. Nyss. As the most excellent of mirrors represents 5' an imasre of the face, iust such as the face itself which is Beat. ° °",
+  "replace": "Greg. Nyss. As the most excellent of mirrors represents an image of the face, just such as the face itself which is",
+  "why": "p. 568: doubled name (margin's \"Greg.\") reduced to \"Greg. Nyss.\"; margin fragments (\"5'\", \"Beat. ° °\") removed; \"imasre\"/\"iust\" misread for \"image\"/\"just\". Checked against the page image."
+ },
+ {
+  "passage": "0762",
+  "continues": true,
+  "why": "p. 568: its first paragraph runs on from the previous passage's last (no indent, no new name in print). Checked against the page image."
+ },
+ {
+  "passage": "0762",
+  "find": "for it Chrys. follows, And Abraham said unto him, Son, §c. Chrys. 3. jjgjjQid tne kindness",
+  "replace": "for it follows, And Abraham said unto him, Son, &c.\n\nChrys. Behold the kindness",
+  "why": "p. 568: margin \"Chrys.\" leaked mid-sentence, \"§c.\" is \"&c.\", and the new quotation \"Chrys. Behold the kindness\" was garbled (\"3. jjgjjQid tne\"): split and corrected. Checked against the page image."
+ },
+ {
+  "passage": "0762",
+  "find": "likeivise",
+  "replace": "likewise",
+  "why": "p. 568: misread \"likeivise\" for \"likewise\". Checked against the page image."
+ },
+ {
+  "passage": "0762",
+  "find": "evil things\n\nin this life.",
+  "replace": "evil things in this life.",
+  "why": "p. 568: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0762",
+  "find": "Aug. Aug. All this then is said to him because he chose the EvTib happiness of the world, and loved no other life but that in 38. which",
+  "replace": "Aug. All this then is said to him because he chose the happiness of the world, and loved no other life but that in which",
+  "why": "p. 568: doubled name (margin's \"Aug.\") reduced to one; margin fragments \"EvTib\" and \"38.\" removed. Checked against the page image."
+ },
+ {
+  "passage": "0762",
+  "find": "received\n\nevil things",
+  "replace": "received evil things",
+  "why": "p. 568: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0762",
+  "find": "of this\n\nlife,",
+  "replace": "of this life,",
+  "why": "p. 568: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0762",
+  "find": "of sin,\n\nfor we",
+  "replace": "of sin, for we",
+  "why": "p. 568: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0762",
+  "find": "liable Chrys. to death. Chrys. He says, Thou receivedst good things in deLaza'ro. ^V life,",
+  "replace": "liable to death.\n\nChrys. He says, Thou receivedst good things in thy life,",
+  "why": "p. 568: margin \"Chrys.\" leaked mid-sentence and margin \"de Lazaro.\" garbled \"thy\": removed/corrected; new quotation \"Chrys.\" split. Checked against the page image."
+ },
+ {
+  "passage": "0762",
+  "find": "abound-\n\ning",
+  "replace": "abounding",
+  "why": "p. 568: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0763",
+  "continues": true,
+  "why": "p. 568: its first paragraph runs on from the previous passage's last (no indent, no new name in print). Checked against the page image."
+ },
+ {
+  "passage": "0763",
+  "find": "righteous-\n\nness",
+  "replace": "righteousness",
+  "why": "p. 568: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0763",
+  "find": "pro-\n\nvoke",
+  "replace": "provoke",
+  "why": "p. 569: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0763",
+  "find": "joy inU)lsup\" transitory",
+  "replace": "joy in transitory",
+  "why": "p. 569: margin \"ubi sup.\" leaked into \"in\": removed. Checked against the page image."
+ },
+ {
+  "passage": "0763",
+  "find": "judg-\n\nment",
+  "replace": "judgment",
+  "why": "p. 569: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0763",
+  "find": " Chrys. But you will say",
+  "replace": "\n\nChrys. But you will say",
+  "why": "p. 569: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0764",
+  "continues": true,
+  "why": "p. 569: its first paragraph runs on from the previous passage's last (no indent, no new name in print). Checked against the page image."
+ },
+ {
+  "passage": "0764",
+  "find": " Theophyl. The great",
+  "replace": "\n\nTheophyl. The great",
+  "why": "p. 569: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0764",
+  "find": " Chrys. The gulf",
+  "replace": "\n\nChrys. The gulf",
+  "why": "p. 569: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0764",
+  "find": " Chrys. As if he says",
+  "replace": "\n\nChrys. As if he says",
+  "why": "p. 569: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0764",
+  "find": " Greg. For as the wicked",
+  "replace": "\n\nGreg. For as the wicked",
+  "why": "pp. 569-570: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0764",
+  "find": "com-\n\npassion",
+  "replace": "compassion",
+  "why": "p. 570: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0764",
+  "find": "unrigh-\n\nteous",
+  "replace": "unrighteous",
+  "why": "p. 570: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0764",
+  "find": " Theoihyl. You may",
+  "replace": "\n\nTheophyl. You may",
+  "why": "p. 570: new quotation split; name misread \"Theoihyl.\" for \"Theophyl.\". Checked against the page image."
+ },
+ {
+  "passage": "0765",
+  "continues": true,
+  "why": "p. 570: its first paragraph runs on from the previous passage's last (no indent, no new name in print). Checked against the page image."
+ },
+ {
+  "passage": "0765",
+  "find": "righteous Qu. and to God. Aug. For it is shewn by the unchangeableness U' °* ^ne Divine",
+  "replace": "righteous and to God.\n\nAug. For it is shewn by the unchangeableness of the Divine",
+  "why": "p. 570: margin fragments \"Qu.\" and \"U' °* ^ne\" (garbling \"of the\") removed; new quotation \"Aug.\" split. Checked against the page image."
+ },
+ {
+  "passage": "0766",
+  "find": "hope •was",
+  "replace": "hope was",
+  "why": "p. 571: stray mark before \"was\" removed. Checked against the page image."
+ },
+ {
+  "passage": "0766",
+  "find": " Aug. He asks",
+  "replace": "\n\nAug. He asks",
+  "why": "p. 571: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0766",
+  "find": " Chrys. Now mark",
+  "replace": "\n\nChrys. Now mark",
+  "why": "p. 571: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0766",
+  "find": "who Avhile",
+  "replace": "who while",
+  "why": "p. 571: misread \"Avhile\" for \"while\". Checked against the page image."
+ },
+ {
+  "passage": "0766",
+  "find": " Greg. And here we",
+  "replace": "\n\nGreg. And here we",
+  "why": "p. 571: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0766",
+  "find": "remem-\n\nbered",
+  "replace": "remembered",
+  "why": "p. 571: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0766",
+  "find": "punish-\n\nment may",
+  "replace": "punishment may",
+  "why": "p. 571: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0766",
+  "find": "uuprofitably",
+  "replace": "unprofitably",
+  "why": "p. 571: misread \"uuprofitably\" for \"unprofitably\". Checked against the page image."
+ },
+ {
+  "passage": "0766",
+  "find": "let them, hear them.",
+  "replace": "let them hear them.",
+  "why": "p. 571: stray comma after \"them\" (none in print) removed. Checked against the page image."
+ },
+ {
+  "passage": "0767",
+  "find": " Ambrose. In this place",
+  "replace": "\n\nAmbrose. In this place",
+  "why": "p. 572: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0767",
+  "find": "Heretics. in Greg. But he who had despised the words of God, sup- ' posed",
+  "replace": "Heretics.\n\nGreg. But he who had despised the words of God, supposed",
+  "why": "p. 572: margin fragment \"in\" removed, new quotation \"Greg.\" split, \"sup-/posed\" (with a stray mark) joined. Checked against the page image."
+ },
+ {
+  "passage": "0767",
+  "find": "Plence",
+  "replace": "Hence",
+  "why": "p. 572: misread \"Plence\" for \"Hence\". Checked against the page image."
+ },
+ {
+  "passage": "0767",
+  "find": "they vmuld repent",
+  "replace": "they would repent",
+  "why": "p. 572: misread \"vmuld\" for \"would\". Checked against the page image."
+ },
+ {
+  "passage": "0767",
+  "find": "he judged lib. the like of his brethren. Greg. Nyss. But we are also taught ' something",
+  "replace": "he judged the like of his brethren.\n\nGreg. Nyss. But we are also taught something",
+  "why": "p. 572: margin fragment \"lib.\" and a stray mark removed; new quotation \"Greg. Nyss.\" split. Checked against the page image."
+ },
+ {
+  "passage": "0767",
+  "find": "after he Greg. has put off his body is out of the reach of his passions. Greg. sup* But soon",
+  "replace": "after he has put off his body is out of the reach of his passions.\n\nGreg. But soon",
+  "why": "p. 572: margin \"Greg.\" leaked mid-sentence and \"sup*\" after the text's \"Greg.\": removed; new quotation \"Greg.\" split. Checked against the page image."
+ },
+ {
+  "passage": "0767",
+  "find": "Hoses",
+  "replace": "Moses",
+  "why": "p. 572: misread \"Hoses\" for \"Moses\". Checked against the page image."
+ },
+ {
+  "passage": "0767",
+  "find": "Ciirys. Chrys. But that",
+  "replace": "Chrys. But that",
+  "why": "p. 572: doubled name (margin's, misread \"Ciirys.\") reduced to \"Chrys.\". Checked against the page image."
+ },
+ {
+  "passage": "0768",
+  "continues": true,
+  "why": "p. 572: its first paragraph runs on from the previous passage's last (no indent, no new name in print). Checked against the page image."
+ },
+ {
+  "passage": "0768",
+  "find": "wor-\n\nthy",
+  "replace": "worthy",
+  "why": "p. 572: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0768",
+  "find": "resur-\n\nrection",
+  "replace": "resurrection",
+  "why": "p. 573: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0770",
+  "continues": true,
+  "why": "p. 573: its first paragraph runs on from the previous passage's last (no indent, no new name in print). Checked against the page image."
+ },
+ {
+  "passage": "0770",
+  "find": " Greg. Lazarus then",
+  "replace": "\n\nGreg. Lazarus then",
+  "why": "p. 573: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0770",
+  "find": "from Aug. knowledge, as the crumbs fell from the table. Aug. But the sup. jJQgg ^vliicli licked",
+  "replace": "from knowledge, as the crumbs fell from the table.\n\nAug. But the dogs which licked",
+  "why": "p. 574: margin \"Aug.\" leaked mid-sentence and margin \"sup.\" removed; new quotation \"Aug.\" split; \"jJQgg ^vliicli\" misread for \"dogs which\". Checked against the page image."
+ },
+ {
+  "passage": "0770",
+  "find": " Greg. Sometimes",
+  "replace": "\n\nGreg. Sometimes",
+  "why": "p. 574: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0770",
+  "find": "according to 23. that, That the tongue of thy dogs may be red by the very blood g' of thy",
+  "replace": "according to that, That the tongue of thy dogs may be red by the very blood of thy",
+  "why": "p. 574: margin reference fragments (\"23.\", \"g'\", from \"Ps. 68, 23. Vulg.\") removed. Checked against the page image."
+ },
+ {
+  "passage": "0771",
+  "continues": true,
+  "why": "p. 574: its first paragraph runs on from the previous passage's last (no indent, no new name in print). Checked against the page image."
+ },
+ {
+  "passage": "0771",
+  "find": "from tor-Aug. ments, whom nevertheless they recognise as sons. Aug. ii. -^ty ^ie ^ve brothers whom he says he has in his father's 39. house",
+  "replace": "from torments, whom nevertheless they recognise as sons.\n\nAug. By the five brothers whom he says he has in his father's house",
+  "why": "p. 574: margin \"Aug.\" inside \"tor-ments\" removed and the word joined; new quotation \"Aug.\" split; \"ii. -^ty ^ie ^ve\" (margin plus garbled \"By the five\") and \"39.\" corrected. Checked against the page image."
+ },
+ {
+  "passage": "0771",
+  "find": "Manichseus",
+  "replace": "Manichæus",
+  "why": "p. 575: misread \"Manichseus\" for \"Manichæus\" (printed æ). Checked against the page image."
+ },
+ {
+  "passage": "0771",
+  "find": " Greg. But the Jewish",
+  "replace": "\n\nGreg. But the Jewish",
+  "why": "p. 575: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0773",
+  "continues": true,
+  "why": "p. 575: its first paragraph runs on from the previous passage's last (no indent, no new name in print). Checked against the page image."
+ },
+ {
+  "passage": "0773",
+  "find": "to be rich? Aug. Again also that story may be so under-su?' stood",
+  "replace": "to be rich?\n\nAug. Again also that story may be so understood",
+  "why": "p. 576: new quotation \"Aug.\" split; margin \"su?'\" (from \"Aug. ubi sup.\") inside \"under-stood\" removed and the word joined. Checked against the page image."
+ },
+ {
+  "passage": "0773",
+  "find": "OAvn",
+  "replace": "own",
+  "why": "p. 576: misread \"OAvn\" for \"own\". Checked against the page image."
+ },
+ {
+  "passage": "0774",
+  "find": " Cyril. Now there",
+  "replace": "\n\nCyril. Now there",
+  "why": "p. 577: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0774",
+  "find": "men-\n\ntioned",
+  "replace": "mentioned",
+  "why": "p. 577: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0774",
+  "find": " Theophyl. Or, lie says",
+  "replace": "\n\nTheophyl. Or, He says",
+  "why": "p. 577: new quotation \"Theophyl.\" split; \"lie\" misread for \"He\". Checked against the page image."
+ },
+ {
+  "passage": "0774",
+  "find": "Phari-\n\nsees",
+  "replace": "Pharisees",
+  "why": "p. 577: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0774",
+  "find": "ask, II it",
+  "replace": "ask, If it",
+  "why": "p. 577: \"II\" for \"If\" (the print's f is broken and reads like \"Il\"; the sense is \"If\"). Checked against the page image."
+ },
+ {
+  "passage": "0774",
+  "find": "But ob-\n\nvol. in. 2 p serve, that",
+  "replace": "But observe, that",
+  "why": "pp. 577-578: signature \"VOL. III. 2 P\" at the foot of p. 577 removed and \"ob-/serve\" joined across the page. Checked against the page image."
+ },
+ {
+  "passage": "0774",
+  "find": "Tor our Lord",
+  "replace": "For our Lord",
+  "why": "p. 578: misread \"Tor\" for \"For\". Checked against the page image."
+ },
+ {
+  "passage": "0775",
+  "continues": true,
+  "why": "p. 578: its first paragraph runs on from the previous passage's last (no indent, no new name in print). Checked against the page image."
+ },
+ {
+  "passage": "0775",
+  "find": "sea, fyc. Bede.",
+  "replace": "sea, &c.\n\nBede.",
+  "why": "p. 578: \"fyc.\" is \"&c.\"; new quotation \"Bede.\" split. Checked against the page image."
+ },
+ {
+  "passage": "0775",
+  "find": " Chrys. But by the",
+  "replace": "\n\nChrys. But by the",
+  "why": "p. 578: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0775",
+  "find": "ex-\n\nceeding",
+  "replace": "exceeding",
+  "why": "p. 578: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0775",
+  "find": "tres-\n\npass",
+  "replace": "trespass",
+  "why": "p. 578: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0776",
+  "find": " Theophyl. As if He",
+  "replace": "\n\nTheophyl. As if He",
+  "why": "p. 579: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0776",
+  "find": "par-\n\ndon",
+  "replace": "pardon",
+  "why": "p. 579: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0776",
+  "find": "upbraid-\n\ning",
+  "replace": "upbraiding",
+  "why": "p. 579: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0776",
+  "find": "cor-\n\nrection",
+  "replace": "correction",
+  "why": "p. 579: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0776",
+  "find": "consistencj7",
+  "replace": "consistency",
+  "why": "p. 579: misread \"consistencj7\" for \"consistency\". Checked against the page image."
+ },
+ {
+  "passage": "0776",
+  "find": " Bede. But we must",
+  "replace": "\n\nBede. But we must",
+  "why": "p. 579: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0777",
+  "continues": true,
+  "why": "p. 579: its first paragraph runs on from the previous passage's last (no indent, no new name in print). Checked against the page image."
+ },
+ {
+  "passage": "0777",
+  "find": " Theophyl. But some one",
+  "replace": "\n\nTheophyl. But some one",
+  "why": "p. 579: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0777",
+  "find": "represented.\n\n2 p2\n\nAmbrose.",
+  "replace": "represented.\n\nAmbrose.",
+  "why": "pp. 579-580: signature \"2 P 2\" removed. Checked against the page image."
+ },
+ {
+  "passage": "0777",
+  "find": "sharp-\n\nness",
+  "replace": "sharpness",
+  "why": "p. 580: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0777",
+  "find": "And 22. the Apostles said unto the Lord, Increase our faith. Greg. ' That is",
+  "replace": "And the Apostles said unto the Lord, Increase our faith.\n\nGreg. That is",
+  "why": "p. 580: margin fragment \"22.\" (from \"Greg. 22. Mor. c. 21.\") and a stray mark removed; new quotation \"Greg.\" split. Checked against the page image."
+ },
+ {
+  "passage": "0778",
+  "continues": true,
+  "why": "p. 580: its first paragraph runs on from the previous passage's last (no indent, no new name in print). Checked against the page image."
+ },
+ {
+  "passage": "0778",
+  "find": "unto per-de fection. Aug. We may indeed understand that they asked ii. f°r the increase of that faith by which men believe in the 39. things",
+  "replace": "unto perfection.\n\nAug. We may indeed understand that they asked for the increase of that faith by which men believe in the things",
+  "why": "p. 580: margin fragments (\"de\", \"ii. f°r\" for \"for\", \"39.\") removed, \"per-fection\" joined; new quotation \"Aug.\" split. Checked against the page image."
+ },
+ {
+  "passage": "0778",
+  "find": "seed, tyc. Two",
+  "replace": "seed, &c. Two",
+  "why": "p. 580: \"tyc.\" is \"&c.\". Checked against the page image."
+ },
+ {
+  "passage": "0778",
+  "find": "power of faith, ciirys. Chrys. He mentions the mustard seed, because, though Matt. smaU m size> it; is mightier",
+  "replace": "power of faith.\n\nChrys. He mentions the mustard seed, because, though small in size, it is mightier",
+  "why": "p. 580: the Theophylact quotation ends \"of faith.\" and \"Chrys.\" opens a new printed paragraph (margin \"ciirys.\" and \"Matt.\" leaked); \"smaU m size> it;\" misread for \"small in size, it\". Checked against the page image."
+ },
+ {
+  "passage": "0778",
+  "find": "trans-\n\nplant",
+  "replace": "transplant",
+  "why": "p. 581: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0778",
+  "find": "ac-\n\ncount",
+  "replace": "account",
+  "why": "p. 581: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0779",
+  "find": "repre-\n\nsented",
+  "replace": "represented",
+  "why": "p. 581: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0779",
+  "find": " Ambrose. Or this is said",
+  "replace": "\n\nAmbrose. Or this is said",
+  "why": "p. 581: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0779",
+  "find": " Chrys. The mulberry",
+  "replace": "\n\nChrys. The mulberry",
+  "why": "p. 581: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0779",
+  "find": "sit down to meat? wherewith I may sup",
+  "replace": "sit down to meat?\n\n8. And will not rather say unto him, Make ready wherewith I may sup",
+  "why": "pp. 581-582: lost text: verse 8's first line (\"8. And will not rather say unto him, Make ready\", foot of p. 581) was missing; restored as its own verse paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0780",
+  "find": "servant plow-\n\ning, $c. de Aug. Or else; To the many who understand not this faith Quaest m ^e ^ru^ already present, our Lord might seem not to 39. have answered",
+  "replace": "servant plowing, &c.\n\nAug. Or else; To the many who understand not this faith in the truth already present, our Lord might seem not to have answered",
+  "why": "p. 582: \"plow-/ing\" joined, \"$c.\" is \"&c.\", margin fragments (\"de\", \"Quaest\", \"39.\") removed, \"m ^e ^ru^\" misread for \"in the truth\"; \"Aug.\" opens a new printed paragraph: split. Checked against the page image."
+ },
+ {
+  "passage": "0780",
+  "find": "And there\n\nappears",
+  "replace": "And there appears",
+  "why": "p. 582: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0780",
+  "find": "sup-\n\npose",
+  "replace": "suppose",
+  "why": "p. 582: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0780",
+  "find": "serv-\n\ning",
+  "replace": "serving",
+  "why": "p. 582: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0780",
+  "find": "foolish meu,",
+  "replace": "foolish men,",
+  "why": "p. 582: misread \"meu\" for \"men\". Checked against the page image."
+ },
+ {
+  "passage": "0780",
+  "find": "la-\n\nbours",
+  "replace": "labours",
+  "why": "p. 582: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0781",
+  "find": " Ambrose. For we know",
+  "replace": "\n\nAmbrose. For we know",
+  "why": "p. 583: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0781",
+  "find": " Bede. He bids",
+  "replace": "\n\nBede. He bids",
+  "why": "p. 583: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0782",
+  "find": "though 1 preach",
+  "replace": "though I preach",
+  "why": "p. 583: misread \"1\" for \"I\". Checked against the page image."
+ },
+ {
+  "passage": "0782",
+  "find": "ser-\n\nvice",
+  "replace": "service",
+  "why": "p. 583: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0782",
+  "find": "sub-\n\nject",
+  "replace": "subject",
+  "why": "p. 584: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0782",
+  "find": "conclusion, -So likewise",
+  "replace": "conclusion, So likewise",
+  "why": "p. 584: stray dash before \"So\" removed. Checked against the page image."
+ },
+ {
+  "passage": "0782",
+  "find": "we have Cor. done that which it was our duty to do. Bede. Servants, „ I sav, because bought with a price: unprofitable, for the Lord 2. *\n\n8, needeth not our good things, or because the sufferings of\n\nthis present",
+  "replace": "we have done that which it was our duty to do.\n\nBede. Servants, I say, because bought with a price; unprofitable, for the Lord needeth not our good things, or because the sufferings of this present",
+  "why": "p. 584: margin references (\"1 Cor. 6, 20.\", \"Ps. 16, 2.\", \"Rom. 8, 18.\") leaked: removed; new quotation \"Bede.\" split; \"„\" removed, \"sav\" for \"say\", \"price:\" for \"price;\" as printed; false paragraph breaks joined. Checked against the page image."
+ },
+ {
+  "passage": "0783",
+  "find": "1 1. And it came",
+  "replace": "11. And it came",
+  "why": "p. 584: verse number \"11.\" misread as \"1 1.\". Checked against the page image."
+ },
+ {
+  "passage": "0783",
+  "find": " Tit. Bost. Saying,",
+  "replace": "\n\nTit. Bost. Saying,",
+  "why": "p. 585: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0783",
+  "find": "wait-\n\ning",
+  "replace": "waiting",
+  "why": "p. 585: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0784",
+  "continues": true,
+  "why": "p. 585: its first paragraph runs on from the previous passage's last (no indent, no new name in print). Checked against the page image."
+ },
+ {
+  "passage": "0784",
+  "find": " Tit. Bost. They pronounce",
+  "replace": "\n\nTit. Bost. They pronounce",
+  "why": "p. 585: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0784",
+  "find": " Theo-\n\nphyl. They do not",
+  "replace": "\n\nTheophyl. They do not",
+  "why": "p. 585: name broken across the line (\"Theo-/phyl.\") written whole; new quotation split. Checked against the page image."
+ },
+ {
+  "passage": "0784",
+  "find": "puri-\n\nfication. Theophyl. Therefore",
+  "replace": "purification.\n\nTheophyl. Therefore",
+  "why": "p. 586: \"puri-/fication\" joined across a false paragraph break; new quotation \"Theophyl.\" split. Checked against the page image."
+ },
+ {
+  "passage": "0784",
+  "find": " Cyril. Whereby",
+  "replace": "\n\nCyril. Whereby",
+  "why": "p. 586: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0785",
+  "find": " Tit. Bost. When he",
+  "replace": "\n\nTit. Bost. When he",
+  "why": "p. 586: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0785",
+  "find": "Samaritan. Theophyl. We may",
+  "replace": "Samaritan.\n\nTheophyl. We may",
+  "why": "p. 586: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0785",
+  "find": " Tit. Bost. Wherein",
+  "replace": "\n\nTit. Bost. Wherein",
+  "why": "p. 586: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0785",
+  "find": "made thee whole. de Aug. The lepers may be taken mystically for those who, ii. navmg no knowledge of the true faith, profess various erro- 40. neous doctrines. For they do not conceal their ignorance,\n\nbut blazen",
+  "replace": "made thee whole.\n\nAug. The lepers may be taken mystically for those who, having no knowledge of the true faith, profess various erroneous doctrines. For they do not conceal their ignorance, but blazen",
+  "why": "p. 586: margin fragments (\"de\", \"ii.\", \"40.\") removed, \"navmg\" misread for \"having\", \"erro-/neous\" joined, false paragraph break before \"but blazen\" joined; new quotation \"Aug.\" split. Checked against the page image."
+ },
+ {
+  "passage": "0786",
+  "continues": true,
+  "why": "p. 586: its first paragraph runs on from the previous passage's last (no indent, no new name in print). Checked against the page image."
+ },
+ {
+  "passage": "0786",
+  "find": "infu-\n\nsion of the Holy Spirit. \"Whoever",
+  "replace": "infusion of the Holy Spirit. Whoever",
+  "why": "p. 587: \"infu-/sion\" joined across a false paragraph break; stray quotation mark before \"Whoever\" removed. Checked against the page image."
+ },
+ {
+  "passage": "0786",
+  "find": "proclaim-\n\ning",
+  "replace": "proclaiming",
+  "why": "p. 587: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0786",
+  "find": "pros-\n\ntrate",
+  "replace": "prostrate",
+  "why": "p. 587: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0786",
+  "find": "kneiv",
+  "replace": "knew",
+  "why": "p. 587: misread \"kneiv\" for \"knew\". Checked against the page image."
+ },
+ {
+  "passage": "0787",
+  "continues": true,
+  "why": "p. 587: its first paragraph runs on from the previous passage's last (no indent, no new name in print). Checked against the page image."
+ },
+ {
+  "passage": "0787",
+  "find": "interpretation \" guardian,\"",
+  "replace": "interpretation \"guardian,\"",
+  "why": "p. 587: space after the opening quotation mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0787",
+  "find": " Bede. He fell",
+  "replace": "\n\nBede. He fell",
+  "why": "p. 587: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0787",
+  "find": "com-\n\nmanded",
+  "replace": "commanded",
+  "why": "p. 587: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0787",
+  "find": "neg-\n\nlected",
+  "replace": "neglected",
+  "why": "p. 588: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0787",
+  "find": "Where-\n\nfore",
+  "replace": "Wherefore",
+  "why": "p. 588: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0787",
+  "find": "this iHs exemplified",
+  "replace": "this it is exemplified",
+  "why": "p. 588: misread \"iHs\" for \"it is\". Checked against the page image."
+ },
+ {
+  "passage": "0787",
+  "find": "2 1. Neither",
+  "replace": "21. Neither",
+  "why": "p. 588: verse number \"21.\" misread as \"2 1.\". Checked against the page image."
+ },
+ {
+  "passage": "0787",
+  "find": "Pha?'isees",
+  "replace": "Pharisees",
+  "why": "p. 588: misread \"Pha?'isees\" for \"Pharisees\". Checked against the page image."
+ },
+ {
+  "passage": "0787",
+  "find": "king-\n\ndom of God come",
+  "replace": "kingdom of God come",
+  "why": "p. 588: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0787",
+  "find": "says, \" Seek",
+  "replace": "says, \"Seek",
+  "why": "p. 588: space after the opening quotation mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0788",
+  "continues": true,
+  "why": "p. 588: its first paragraph runs on from the previous passage's last (no indent, no new name in print). Checked against the page image."
+ },
+ {
+  "passage": "0788",
+  "find": "Pro-\n\nphets",
+  "replace": "Prophets",
+  "why": "p. 588: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0788",
+  "find": "king-\n\ndom of God would",
+  "replace": "kingdom of God would",
+  "why": "p. 588: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0788",
+  "find": " Cyril. Now it is only",
+  "replace": "\n\nCyril. Now it is only",
+  "why": "p. 588: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0788",
+  "find": "For behold the\n\nkingdom",
+  "replace": "For behold the kingdom",
+  "why": "p. 588: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0788",
+  "find": "you and Greg. vour own nearts to receive it. Tor every man who is justi-de fied by faith and the grace of God, and adorned with virtues,\n\nsec. l-ii-i\n\nDeum. may obtain the kingdom of heaven. Greg. Nyss. Or, perhaps",
+  "replace": "you and your own hearts to receive it. For every man who is justified by faith and the grace of God, and adorned with virtues, may obtain the kingdom of heaven.\n\nGreg. Nyss. Or, perhaps",
+  "why": "p. 588: margin reference (\"Greg. lib. de prop. sec. Deum.\") leaked into the text and separate lines: removed; \"vour own nearts\" for \"your own hearts\", \"Tor\" for \"For\", \"justi-/fied\" joined; new quotation \"Greg. Nyss.\" split. Checked against the page image."
+ },
+ {
+  "passage": "0788",
+  "find": "that joy-that",
+  "replace": "that joy that",
+  "why": "p. 589: stray hyphen between \"joy\" and \"that\" removed. Checked against the page image."
+ },
+ {
+  "passage": "0788",
+  "find": "in -the world",
+  "replace": "in the world",
+  "why": "p. 589: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0788",
+  "find": "re-\n\njoice. Bede. Or the kingdom of God means that He Him-\n\nself",
+  "replace": "rejoice.\n\nBede. Or the kingdom of God means that He Himself",
+  "why": "p. 589: \"re-/joice\" and \"Him-/self\" joined; new quotation \"Bede.\" split. Checked against the page image."
+ },
+ {
+  "passage": "0789",
+  "continues": true,
+  "why": "p. 589: its first paragraph runs on from the previous passage's last (no indent, no new name in print). Checked against the page image."
+ },
+ {
+  "passage": "0789",
+  "find": "come, fyc, meaning",
+  "replace": "come, &c., meaning",
+  "why": "p. 589: \"fyc,\" is \"&c.,\". Checked against the page image."
+ },
+ {
+  "passage": "0789",
+  "find": "re-\n\nproaches",
+  "replace": "reproaches",
+  "why": "p. 589: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0789",
+  "find": " Theophyl. For their",
+  "replace": "\n\nTheophyl. For their",
+  "why": "p. 589: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0789",
+  "find": " Bede. Or, by the day",
+  "replace": "\n\nBede. Or, by the day",
+  "why": "p. 590: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0790",
+  "continues": true,
+  "why": "p. 590: its first paragraph runs on from the previous passage's last (no indent, no new name in print). Checked against the page image."
+ },
+ {
+  "passage": "0790",
+  "find": " Euseb. As if",
+  "replace": "\n\nEuseb. As if",
+  "why": "p. 590: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0790",
+  "find": "lighteneth, fyc.",
+  "replace": "lighteneth, &c.",
+  "why": "p. 590: \"fyc.\" is \"&c.\". Checked against the page image."
+ },
+ {
+  "passage": "0791",
+  "find": "the Apostle Thess. says, We shall be caught up together with them in the ' clouds.",
+  "replace": "the Apostle says, We shall be caught up together with them in the clouds.",
+  "why": "p. 590: margin reference \"1 Thess. 4, 17.\" leaked (\"Thess.\" and a stray mark): removed. Checked against the page image."
+ },
+ {
+  "passage": "0791",
+  "find": " Cyril. Now His disciples",
+  "replace": "\n\nCyril. Now His disciples",
+  "why": "p. 590: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0791",
+  "find": "mani-\n\nfestation",
+  "replace": "manifestation",
+  "why": "p. 590: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0792",
+  "find": "flood came, and de-\n\nstroyed",
+  "replace": "flood came, and destroyed",
+  "why": "p. 591: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0792",
+  "find": "heaven, and de-\n\nstroyed",
+  "replace": "heaven, and destroyed",
+  "why": "p. 591: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0792",
+  "find": " Chrys. For refusing",
+  "replace": "\n\nChrys. For refusing",
+  "why": "p. 591: paragraph break inside a printed paragraph (word broken at a line or page end): joined. Checked against the page image."
+ },
+ {
+  "passage": "0721",
+  "continues": true,
+  "why": "p. 536: its first paragraph runs on from the previous passage's last (no indent or new name in print)."
+ },
+ {
+  "passage": "0721",
+  "find": "'perishing",
+  "replace": "perishing",
+  "why": "p. 536: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0721",
+  "find": "degra- * dation. ",
+  "replace": "degradation.\n\n",
+  "why": "p. 536: new printed paragraph/verse: split. Checked against the page image."
+ },
+ {
+  "passage": "0721",
+  "find": "hap-sup* piness",
+  "replace": "happiness",
+  "why": "p. 536: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0721",
+  "find": "the\n\npresence",
+  "replace": "the presence",
+  "why": "p. 536: paragraph runs on in print (no indent, no new name): joined. Checked against the page image."
+ },
+ {
+  "passage": "0721",
+  "find": " Aug. of",
+  "replace": " of",
+  "why": "p. 536: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0721",
+  "find": "J will arise. Aug. For he SUP-",
+  "replace": "I will arise.\n\nAug. For he",
+  "why": "p. 536: new quotation opens at \"Aug.\" in the text line: split into its own paragraph; OCR misreadings around it corrected. Checked against the page image."
+ },
+ {
+  "passage": "0721",
+  "find": "u coming",
+  "replace": "\"coming",
+  "why": "p. 536: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0721",
+  "find": "esta-\n\nblished",
+  "replace": "established",
+  "why": "p. 536: paragraph runs on in print (no indent, no new name): joined; word broken at the line end joined. Checked against the page image."
+ },
+ {
+  "passage": "0721",
+  "find": " Ambrose. How merciful! lie,",
+  "replace": "\n\nAmbrose. How merciful! He,",
+  "why": "p. 536: new quotation opens at \"Ambrose.\" in the text line: split into its own paragraph; OCR misreadings around it corrected. Checked against the page image."
+ },
+ {
+  "passage": "0721",
+  "find": "/ have sinned,-",
+  "replace": "I have sinned;",
+  "why": "p. 536: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0722",
+  "continues": true,
+  "why": "p. 537: its first paragraph runs on from the previous passage's last (no indent or new name in print)."
+ },
+ {
+  "passage": "0722",
+  "find": "Fa-\n\nther's",
+  "replace": "Father's",
+  "why": "p. 537: paragraph runs on in print (no indent, no new name): joined; word broken at the line end joined. Checked against the page image."
+ },
+ {
+  "passage": "0722",
+  "find": "thee. Chrys.",
+  "replace": "thee.\n\nChrys.",
+  "why": "p. 537: new printed paragraph/verse: split. Checked against the page image."
+ },
+ {
+  "passage": "0722",
+  "find": "har>e",
+  "replace": "have",
+  "why": "p. 537: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0722",
+  "find": "be-\n\nfore",
+  "replace": "before",
+  "why": "p. 537: paragraph runs on in print (no indent, no new name): joined; word broken at the line end joined. Checked against the page image."
+ },
+ {
+  "passage": "0722",
+  "find": "ni}'",
+  "replace": "my",
+  "why": "p. 537: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0722",
+  "find": "salvation. Ambrose.",
+  "replace": "salvation.\n\nAmbrose.",
+  "why": "p. 537: new printed paragraph/verse: split. Checked against the page image."
+ },
+ {
+  "passage": "0722",
+  "find": "frori",
+  "replace": "from",
+  "why": "p. 537: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0722",
+  "find": "adds, / am",
+  "replace": "adds, I am",
+  "why": "p. 537: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0723",
+  "find": " Greg. engraved",
+  "replace": " engraved",
+  "why": "p. 537: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0723",
+  "find": " Chrys. ought",
+  "replace": " ought",
+  "why": "p. 538: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0723",
+  "find": " Chrys. Who after 14. £]ia|- }ie SK[C\\}",
+  "replace": "\n\nChrys. Who after that he said,",
+  "why": "p. 538: new quotation opens at \"Chrys.\" in the text line: split into its own paragraph; OCR misreadings around it corrected. Checked against the page image."
+ },
+ {
+  "passage": "0723",
+  "find": "fill good Rom.",
+  "replace": "all good",
+  "why": "p. 538: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0723",
+  "find": "fol-\n\nlows,",
+  "replace": "follows,",
+  "why": "p. 538: paragraph runs on in print (no indent, no new name): joined; word broken at the line end joined. Checked against the page image."
+ },
+ {
+  "passage": "0723",
+  "find": "like-\n\nwise,",
+  "replace": "likewise,",
+  "why": "p. 538: paragraph runs on in print (no indent, no new name): joined; word broken at the line end joined. Checked against the page image."
+ },
+ {
+  "passage": "0723",
+  "find": "pro-\n\nvided",
+  "replace": "provided",
+  "why": "p. 538: paragraph runs on in print (no indent, no new name): joined; word broken at the line end joined. Checked against the page image."
+ },
+ {
+  "passage": "0723",
+  "find": " Aug. added,",
+  "replace": " added,",
+  "why": "p. 538: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0723",
+  "find": "off. Aug.",
+  "replace": "off.\n\nAug.",
+  "why": "p. 538: new printed paragraph/verse: split. Checked against the page image."
+ },
+ {
+  "passage": "0723",
+  "find": "SUP- ]ie",
+  "replace": "he",
+  "why": "p. 538: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0723",
+  "find": "pi u sly",
+  "replace": "piously",
+  "why": "p. 538: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0723",
+  "find": "God\n\nis",
+  "replace": "God is",
+  "why": "p. 538: paragraph runs on in print (no indent, no new name): joined. Checked against the page image."
+ },
+ {
+  "passage": "0723",
+  "find": " Chrys. Now",
+  "replace": " Now",
+  "why": "p. 538: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0723",
+  "find": "\n\n' wa^ t°",
+  "replace": " wait to",
+  "why": "p. 538: paragraph runs on in print (no indent, no new name): joined. Checked against the page image."
+ },
+ {
+  "passage": "0723",
+  "find": "Rom. ",
+  "replace": "",
+  "why": "p. 538: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0723",
+  "find": " Greg. and",
+  "replace": " and",
+  "why": "p. 538: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0723",
+  "find": "pity. Greg.",
+  "replace": "pity.\n\nGreg.",
+  "why": "p. 538: new printed paragraph/verse: split. Checked against the page image."
+ },
+ {
+  "passage": "0723",
+  "find": "sup* ",
+  "replace": "",
+  "why": "p. 538: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0723",
+  "find": "meet\n\nhim,",
+  "replace": "meet him,",
+  "why": "p. 538: paragraph runs on in print (no indent, no new name): joined. Checked against the page image."
+ },
+ {
+  "passage": "0723",
+  "find": "fell\n\non",
+  "replace": "fell on",
+  "why": "p. 538: paragraph runs on in print (no indent, no new name): joined. Checked against the page image."
+ },
+ {
+  "passage": "0724",
+  "continues": true,
+  "why": "p. 538: its first paragraph runs on from the previous passage's last (no indent or new name in print)."
+ },
+ {
+  "passage": "0724",
+  "find": "tra-Chrys. dition,",
+  "replace": "tradition,",
+  "why": "p. 538: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0724",
+  "find": " Chrys. Patreet ^or wna^ e^se",
+  "replace": "\n\nChrys. For what else",
+  "why": "p. 538: new quotation opens at \"Chrys.\" in the text line: split into its own paragraph; OCR misreadings around it corrected. Checked against the page image."
+ },
+ {
+  "passage": "0724",
+  "find": "Fil. ",
+  "replace": "",
+  "why": "p. 538: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0724",
+  "find": "to\n\nGod.",
+  "replace": "to God.",
+  "why": "p. 538: paragraph runs on in print (no indent, no new name): joined. Checked against the page image."
+ },
+ {
+  "passage": "0724",
+  "find": "fore-\n\nknowledge,",
+  "replace": "foreknowledge,",
+  "why": "p. 538: paragraph runs on in print (no indent, no new name): joined; word broken at the line end joined. Checked against the page image."
+ },
+ {
+  "passage": "0724",
+  "find": "Iiis",
+  "replace": "His",
+  "why": "p. 539: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0725",
+  "continues": true,
+  "why": "p. 539: its first paragraph runs on from the previous passage's last (no indent or new name in print)."
+ },
+ {
+  "passage": "0725",
+  "find": "that lie promised",
+  "replace": "that he promised",
+  "why": "p. 539: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0725",
+  "find": "him, §c. He",
+  "replace": "him, &c. He",
+  "why": "p. 539: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0725",
+  "find": "disdained. Chrys.",
+  "replace": "disdained.\n\nChrys.",
+  "why": "p. 539: new printed paragraph/verse: split. Checked against the page image."
+ },
+ {
+  "passage": "0725",
+  "find": "opera-\n\ntion.",
+  "replace": "operation.",
+  "why": "p. 539: paragraph runs on in print (no indent, no new name): joined; word broken at the line end joined. Checked against the page image."
+ },
+ {
+  "passage": "0725",
+  "find": "him. Theophyl.",
+  "replace": "him.\n\nTheophyl.",
+  "why": "p. 539: new printed paragraph/verse: split. Checked against the page image."
+ },
+ {
+  "passage": "0725",
+  "find": "adminis-\n\ntering",
+  "replace": "administering",
+  "why": "p. 539: paragraph runs on in print (no indent, no new name): joined; word broken at the line end joined. Checked against the page image."
+ },
+ {
+  "passage": "0725",
+  "find": "Christ. Aug.",
+  "replace": "Christ.\n\nAug.",
+  "why": "p. 539: new printed paragraph/verse: split. Checked against the page image."
+ },
+ {
+  "passage": "0725",
+  "find": "reconciliation. Ambrose.",
+  "replace": "reconciliation.\n\nAmbrose.",
+  "why": "p. 539: new printed paragraph/verse: split. Checked against the page image."
+ },
+ {
+  "passage": "0725",
+  "find": "hand. Bede.",
+  "replace": "hand.\n\nBede.",
+  "why": "p. 539: new printed paragraph/verse: split. Checked against the page image."
+ },
+ {
+  "passage": "0725",
+  "find": "work-\n\ning,",
+  "replace": "working,",
+  "why": "p. 539: paragraph runs on in print (no indent, no new name): joined; word broken at the line end joined. Checked against the page image."
+ },
+ {
+  "passage": "0725",
+  "find": "strengthened. Aug.",
+  "replace": "strengthened.\n\nAug.",
+  "why": "p. 539: new printed paragraph/verse: split. Checked against the page image."
+ },
+ {
+  "passage": "0725",
+  "find": "par-\n\nticipation",
+  "replace": "participation",
+  "why": "p. 539: paragraph runs on in print (no indent, no new name): joined; word broken at the line end joined. Checked against the page image."
+ },
+ {
+  "passage": "0725",
+  "find": "finger. Chrys.",
+  "replace": "finger.\n\nChrys.",
+  "why": "p. 539: new printed paragraph/verse: split. Checked against the page image."
+ },
+ {
+  "passage": "0725",
+  "find": "ring:",
+  "replace": "ring",
+  "why": "p. 539: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0725",
+  "find": "\n\n., ubl",
+  "replace": "",
+  "why": "p. 539: paragraph runs on in print (no indent, no new name): joined. Checked against the page image."
+ },
+ {
+  "passage": "0725",
+  "find": "be-trothment,",
+  "replace": "betrothment,",
+  "why": "p. 540: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0726",
+  "continues": true,
+  "why": "p. 540: its first paragraph runs on from the previous passage's last (no indent or new name in print)."
+ },
+ {
+  "passage": "0726",
+  "find": "united\n\nby",
+  "replace": "united by",
+  "why": "p. 540: paragraph runs on in print (no indent, no new name): joined. Checked against the page image."
+ },
+ {
+  "passage": "0726",
+  "find": " Aug. But",
+  "replace": " But",
+  "why": "p. 540: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0726",
+  "find": "sup- ",
+  "replace": "",
+  "why": "p. 540: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0726",
+  "find": " Chrys. ",
+  "replace": "\n\n",
+  "why": "p. 540: new printed paragraph/verse: split. Checked against the page image."
+ },
+ {
+  "passage": "0726",
+  "find": "Hom.de ^jie saj,e 0f C0Vering",
+  "replace": "the sake of covering",
+  "why": "p. 540: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0726",
+  "find": "\n\net ° duobus",
+  "replace": "",
+  "why": "p. 540: paragraph runs on in print (no indent, no new name): joined. Checked against the page image."
+ },
+ {
+  "passage": "0727",
+  "continues": true,
+  "why": "p. 540: its first paragraph runs on from the previous passage's last (no indent or new name in print)."
+ },
+ {
+  "passage": "0727",
+  "find": "foot, aud a",
+  "replace": "foot, and a",
+  "why": "p. 540: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0727",
+  "find": "Aug. the Son consenting;",
+  "replace": "the Son consenting",
+  "why": "p. 540: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0727",
+  "find": " Aug. Or, sup\"",
+  "replace": "\n\nAug. Or,",
+  "why": "p. 540: new quotation opens at \"Aug.\" in the text line: split into its own paragraph; OCR misreadings around it corrected. Checked against the page image."
+ },
+ {
+  "passage": "0727",
+  "find": "eat. Ambrose.",
+  "replace": "eat.\n\nAmbrose.",
+  "why": "p. 540: new printed paragraph/verse: split. Checked against the page image."
+ },
+ {
+  "passage": "0727",
+  "find": "Chrys. sins. ",
+  "replace": "sins.\n\n",
+  "why": "p. 540: new printed paragraph/verse: split. Checked against the page image."
+ },
+ {
+  "passage": "0727",
+  "find": "again. Ambrose.",
+  "replace": "again.\n\nAmbrose.",
+  "why": "p. 540: new printed paragraph/verse: split. Checked against the page image."
+ },
+ {
+  "passage": "0727",
+  "find": "repentance. Theophyl.",
+  "replace": "repentance.\n\nTheophyl.",
+  "why": "p. 541: new printed paragraph/verse: split. Checked against the page image."
+ },
+ {
+  "passage": "0727",
+  "find": "merry. Aug.",
+  "replace": "merry.\n\nAug.",
+  "why": "p. 541: new printed paragraph/verse: split. Checked against the page image."
+ },
+ {
+  "passage": "0729",
+  "find": "\"While",
+  "replace": "While",
+  "why": "p. 542: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0729",
+  "find": "field. Aug.",
+  "replace": "field.\n\nAug.",
+  "why": "p. 542: new printed paragraph/verse: split. Checked against the page image."
+ },
+ {
+  "passage": "0729",
+  "find": "Gos-\n\npel.",
+  "replace": "Gospel.",
+  "why": "p. 542: paragraph runs on in print (no indent, no new name): joined; word broken at the line end joined. Checked against the page image."
+ },
+ {
+  "passage": "0729",
+  "find": "fyc. that-",
+  "replace": "&c. that",
+  "why": "p. 542: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0729",
+  "find": "asks iri a",
+  "replace": "asks in a",
+  "why": "p. 542: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0729",
+  "find": "fyc.",
+  "replace": "&c.",
+  "why": "p. 542: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0729",
+  "find": " io. because",
+  "replace": " because",
+  "why": "p. 542: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0729",
+  "find": "his\n\nsake",
+  "replace": "his sake",
+  "why": "p. 542: paragraph runs on in print (no indent, no new name): joined. Checked against the page image."
+ },
+ {
+  "passage": "0729",
+  "find": "Isa. ",
+  "replace": "",
+  "why": "p. 542: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0729",
+  "find": " 15. have",
+  "replace": " have",
+  "why": "p. 542: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0730",
+  "find": "fyc.",
+  "replace": "&c.",
+  "why": "p. 542: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0730",
+  "find": "come iu, his",
+  "replace": "come in, his",
+  "why": "p. 543: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0730",
+  "find": "said, / was",
+  "replace": "said, I was",
+  "why": "p. 543: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0730",
+  "find": "kid, §c. Under",
+  "replace": "kid, &c. Under",
+  "why": "p. 543: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0731",
+  "find": "Antichrist. Aug.",
+  "replace": "Antichrist.\n\nAug.",
+  "why": "p. 543: new printed paragraph/verse: split. Checked against the page image."
+ },
+ {
+  "passage": "0731",
+  "find": "Him-\n\nself",
+  "replace": "Himself",
+  "why": "p. 543: paragraph runs on in print (no indent, no new name): joined; word broken at the line end joined. Checked against the page image."
+ },
+ {
+  "passage": "0731",
+  "find": "hioi",
+  "replace": "him",
+  "why": "p. 543: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0731",
+  "find": "of\n\nthe",
+  "replace": "of the",
+  "why": "p. 544: paragraph runs on in print (no indent, no new name): joined. Checked against the page image."
+ },
+ {
+  "passage": "0731",
+  "find": "with in the ",
+  "replace": "with the ",
+  "why": "p. 544: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0731",
+  "find": "Judaea. ",
+  "replace": "Judæa.\n\n",
+  "why": "p. 544: new printed paragraph/verse: split. Checked against the page image."
+ },
+ {
+  "passage": "0731",
+  "find": " 21- gavest",
+  "replace": " gavest",
+  "why": "p. 544: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0731",
+  "find": "masum. ",
+  "replace": "",
+  "why": "p. 544: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0731",
+  "find": "Pharisee\n\njustifying",
+  "replace": "Pharisee justifying",
+  "why": "p. 544: paragraph runs on in print (no indent, no new name): joined. Checked against the page image."
+ },
+ {
+  "passage": "0732",
+  "continues": true,
+  "why": "p. 544: its first paragraph runs on from the previous passage's last (no indent or new name in print)."
+ },
+ {
+  "passage": "0732",
+  "find": " Aug. thy",
+  "replace": " thy",
+  "why": "p. 544: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0732",
+  "find": "fyc. Aug. sup. rp^g }iai40ts are tjie",
+  "replace": "&c.\n\nAug. The harlots are the",
+  "why": "p. 544: new quotation opens at \"Aug.\" in the text line: split into its own paragraph; OCR misreadings around it corrected. Checked against the page image."
+ },
+ {
+  "passage": "0732",
+  "find": "whom\n\nhe",
+  "replace": "whom he",
+  "why": "p. 544: paragraph runs on in print (no indent, no new name): joined. Checked against the page image."
+ },
+ {
+  "passage": "0732",
+  "find": "marriage\n\nof",
+  "replace": "marriage of",
+  "why": "p. 544: paragraph runs on in print (no indent, no new name): joined. Checked against the page image."
+ },
+ {
+  "passage": "0732",
+  "find": "Hier. desire. ",
+  "replace": "desire.\n\n",
+  "why": "p. 544: new printed paragraph/verse: split. Checked against the page image."
+ },
+ {
+  "passage": "0732",
+  "find": "j-Qr j^m yie fulfil",
+  "replace": "for him the fatted",
+  "why": "p. 544: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0732",
+  "find": "saved. Aug.",
+  "replace": "saved.\n\nAug.",
+  "why": "p. 544: new printed paragraph/verse: split. Checked against the page image."
+ },
+ {
+  "passage": "0732",
+  "find": "Hier. ",
+  "replace": "",
+  "why": "p. 544: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0732",
+  "find": "me. Jerome.",
+  "replace": "me.\n\nJerome.",
+  "why": "p. 544: new printed paragraph/verse: split. Checked against the page image."
+ },
+ {
+  "passage": "0732",
+  "find": "sup. a rpi^g js",
+  "replace": "\"This is",
+  "why": "p. 544: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0732",
+  "find": "brother. Ambrose.",
+  "replace": "brother.\n\nAmbrose.",
+  "why": "p. 544: new printed paragraph/verse: split. Checked against the page image."
+ },
+ {
+  "passage": "0732",
+  "find": "com-\n\nmunion",
+  "replace": "communion",
+  "why": "p. 544: paragraph runs on in print (no indent, no new name): joined; word broken at the line end joined. Checked against the page image."
+ },
+ {
+  "passage": "0733",
+  "find": "Aug. Aug.",
+  "replace": "Aug.",
+  "why": "p. 544: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0733",
+  "find": "sup. fiave",
+  "replace": "have",
+  "why": "p. 544: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0733",
+  "find": "things/'",
+  "replace": "things,\"",
+  "why": "p. 545: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0733",
+  "find": "rejoicing. Ambrose.",
+  "replace": "rejoicing.\n\nAmbrose.",
+  "why": "p. 545: new printed paragraph/verse: split. Checked against the page image."
+ },
+ {
+  "passage": "0733",
+  "find": "tilings",
+  "replace": "things",
+  "why": "p. 545: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0733",
+  "find": "also. Theophyl.",
+  "replace": "also.\n\nTheophyl.",
+  "why": "p. 545: new printed paragraph/verse: split. Checked against the page image."
+ },
+ {
+  "passage": "0734",
+  "continues": true,
+  "why": "p. 545: its first paragraph runs on from the previous passage's last (no indent or new name in print)."
+ },
+ {
+  "passage": "0734",
+  "find": "sinners. Tit.",
+  "replace": "sinners.\n\nTit.",
+  "why": "p. 545: new printed paragraph/verse: split. Checked against the page image."
+ },
+ {
+  "passage": "0734",
+  "find": "laud,",
+  "replace": "land,",
+  "why": "p. 545: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0734",
+  "find": "sal-\n\nvation,",
+  "replace": "salvation,",
+  "why": "p. 545: paragraph runs on in print (no indent, no new name): joined; word broken at the line end joined. Checked against the page image."
+ },
+ {
+  "passage": "0734",
+  "find": "virtues. Theophyl.",
+  "replace": "virtues.\n\nTheophyl.",
+  "why": "p. 545: new printed paragraph/verse: split. Checked against the page image."
+ },
+ {
+  "passage": "0734",
+  "find": "joy. Chrys.",
+  "replace": "joy.\n\nChrys.",
+  "why": "p. 545: new printed paragraph/verse: split. Checked against the page image."
+ },
+ {
+  "passage": "0734",
+  "find": "\n\nVOL. III. 2 N",
+  "replace": "",
+  "why": "p. 545: paragraph runs on in print (no indent, no new name): joined. Checked against the page image."
+ },
+ {
+  "passage": "0734",
+  "find": "others. Theophyl.",
+  "replace": "others.\n\nTheophyl.",
+  "why": "p. 546: new printed paragraph/verse: split. Checked against the page image."
+ },
+ {
+  "passage": "0734",
+  "find": "Pha-\n\nrisees,",
+  "replace": "Pharisees,",
+  "why": "p. 546: paragraph runs on in print (no indent, no new name): joined; word broken at the line end joined. Checked against the page image."
+ },
+ {
+  "passage": "0734",
+  "find": "reason\n\nrefuse",
+  "replace": "reason refuse",
+  "why": "p. 546: paragraph runs on in print (no indent, no new name): joined. Checked against the page image."
+ },
+ {
+  "passage": "0734",
+  "find": " Hier. ",
+  "replace": "\n\n",
+  "why": "p. 546: new printed paragraph/verse: split. Checked against the page image."
+ },
+ {
+  "passage": "0734",
+  "find": "sup. £jie;ustjce 0f Goti",
+  "replace": "the justice of God",
+  "why": "p. 546: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0734",
+  "find": "savs,",
+  "replace": "says,",
+  "why": "p. 546: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0735",
+  "continues": true,
+  "why": "p. 546: its first paragraph runs on from the previous passage's last (no indent or new name in print)."
+ },
+ {
+  "passage": "0735",
+  "find": "7, J J * 24. ",
+  "replace": "",
+  "why": "p. 546: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0735",
+  "find": "Matt. ",
+  "replace": "",
+  "why": "p. 546: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0735",
+  "find": "auger",
+  "replace": "anger",
+  "why": "p. 546: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0735",
+  "find": "' Zebedee. ",
+  "replace": "Zebedee.\n\n",
+  "why": "p. 546: new printed paragraph/verse: split. Checked against the page image."
+ },
+ {
+  "passage": "0735",
+  "find": " fur\n\nsome",
+  "replace": " for some",
+  "why": "p. 546: paragraph runs on in print (no indent, no new name): joined. Checked against the page image."
+ },
+ {
+  "passage": "0735",
+  "find": "excelleut",
+  "replace": "excellent",
+  "why": "p. 546: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0735",
+  "find": "re-\n\njoices",
+  "replace": "rejoices",
+  "why": "p. 546: paragraph runs on in print (no indent, no new name): joined; word broken at the line end joined. Checked against the page image."
+ },
+ {
+  "passage": "0735",
+  "find": "perishing. Theophyl.",
+  "replace": "perishing.\n\nTheophyl.",
+  "why": "p. 546: new printed paragraph/verse: split. Checked against the page image."
+ },
+ {
+  "passage": "0735",
+  "find": "Kings ",
+  "replace": "",
+  "why": "p. 546: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0735",
+  "find": " ' they",
+  "replace": " they",
+  "why": "p. 546: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0735",
+  "find": "prophets. Ambrose.",
+  "replace": "prophets.\n\nAmbrose.",
+  "why": "p. 546: new printed paragraph/verse: split. Checked against the page image."
+ },
+ {
+  "passage": "0735",
+  "find": "bro-\n\nther",
+  "replace": "brother",
+  "why": "p. 546: paragraph runs on in print (no indent, no new name): joined; word broken at the line end joined. Checked against the page image."
+ },
+ {
+  "passage": "0736",
+  "continues": true,
+  "why": "p. 546: its first paragraph runs on from the previous passage's last (no indent or new name in print)."
+ },
+ {
+  "passage": "0736",
+  "find": "our-\n\nselves",
+  "replace": "ourselves",
+  "why": "p. 547: paragraph runs on in print (no indent, no new name): joined; word broken at the line end joined. Checked against the page image."
+ },
+ {
+  "passage": "0736",
+  "find": "mur-\n\nmured",
+  "replace": "murmured",
+  "why": "p. 548: paragraph runs on in print (no indent, no new name): joined; word broken at the line end joined. Checked against the page image."
+ },
+ {
+  "passage": "0737",
+  "continues": true,
+  "why": "p. 548: its first paragraph runs on from the previous passage's last (no indent or new name in print)."
+ },
+ {
+  "passage": "0737",
+  "find": "And Hs said",
+  "replace": "And He said",
+  "why": "p. 549: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0737",
+  "find": "ivas",
+  "replace": "was",
+  "why": "p. 549: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0737",
+  "find": "man. Pseudo-Chrys.",
+  "replace": "man.\n\nPseudo-Chrys.",
+  "why": "p. 549: new printed paragraph/verse: split. Checked against the page image."
+ },
+ {
+  "passage": "0737",
+  "find": "man-\n\nkind,",
+  "replace": "mankind,",
+  "why": "p. 549: paragraph runs on in print (no indent, no new name): joined; word broken at the line end joined. Checked against the page image."
+ },
+ {
+  "passage": "0737",
+  "find": "be-\n\ncomes",
+  "replace": "becomes",
+  "why": "p. 549: paragraph runs on in print (no indent, no new name): joined; word broken at the line end joined. Checked against the page image."
+ },
+ {
+  "passage": "0737",
+  "find": "privi-\n\nleges",
+  "replace": "privileges",
+  "why": "p. 549: paragraph runs on in print (no indent, no new name): joined; word broken at the line end joined. Checked against the page image."
+ },
+ {
+  "passage": "0737",
+  "find": "steward. Bede.",
+  "replace": "steward.\n\nBede.",
+  "why": "p. 549: new printed paragraph/verse: split. Checked against the page image."
+ },
+ {
+  "passage": "0737",
+  "find": "possesses. Ambrose.",
+  "replace": "possesses.\n\nAmbrose.",
+  "why": "p. 549: new printed paragraph/verse: split. Checked against the page image."
+ },
+ {
+  "passage": "0737",
+  "find": "others. Theophyl.",
+  "replace": "others.\n\nTheophyl.",
+  "why": "p. 549: new printed paragraph/verse: split. Checked against the page image."
+ },
+ {
+  "passage": "0737",
+  "find": "him. Pseudo-Chrys.",
+  "replace": "him.\n\nPseudo-Chrys.",
+  "why": "p. 549: new printed paragraph/verse: split. Checked against the page image."
+ },
+ {
+  "passage": "0738",
+  "continues": true,
+  "why": "p. 549: its first paragraph runs on from the previous passage's last (no indent or new name in print)."
+ },
+ {
+  "passage": "0738",
+  "find": "faith-\n\nful",
+  "replace": "faithful",
+  "why": "p. 549: paragraph runs on in print (no indent, no new name): joined; word broken at the line end joined. Checked against the page image."
+ },
+ {
+  "passage": "0738",
+  "find": "manage-\n\nment,",
+  "replace": "management,",
+  "why": "p. 549: paragraph runs on in print (no indent, no new name): joined; word broken at the line end joined. Checked against the page image."
+ },
+ {
+  "passage": "0738",
+  "find": "Phil. 1,23. ",
+  "replace": "",
+  "why": "p. 549: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0738",
+  "find": "within himself What",
+  "replace": "within himself, What",
+  "why": "p. 549: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0738",
+  "find": "Matt. ",
+  "replace": "",
+  "why": "p. 550: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0738",
+  "find": "an-\n\nother.",
+  "replace": "another.",
+  "why": "p. 550: paragraph runs on in print (no indent, no new name): joined; word broken at the line end joined. Checked against the page image."
+ },
+ {
+  "passage": "0739",
+  "continues": true,
+  "why": "p. 550: its first paragraph runs on from the previous passage's last (no indent or new name in print)."
+ },
+ {
+  "passage": "0739",
+  "find": "more-\n\nover",
+  "replace": "moreover",
+  "why": "p. 550: paragraph runs on in print (no indent, no new name): joined; word broken at the line end joined. Checked against the page image."
+ },
+ {
+  "passage": "0739",
+  "find": "oil. Bede.",
+  "replace": "oil.\n\nBede.",
+  "why": "p. 550: new printed paragraph/verse: split. Checked against the page image."
+ },
+ {
+  "passage": "0739",
+  "find": "the\n\nwant",
+  "replace": "the want",
+  "why": "p. 550: paragraph runs on in print (no indent, no new name): joined. Checked against the page image."
+ },
+ {
+  "passage": "0739",
+  "find": " Aug will",
+  "replace": " will",
+  "why": "p. 550: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0739",
+  "find": " Aug. Or be-ii. cause",
+  "replace": "\n\nAug. Or because",
+  "why": "p. 550: new quotation opens at \"Aug.\" in the text line: split into its own paragraph; OCR misreadings around it corrected. Checked against the page image."
+ },
+ {
+  "passage": "0739",
+  "find": " 34. be",
+  "replace": " be",
+  "why": "p. 550: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0739",
+  "find": "measures\n\nof",
+  "replace": "measures of",
+  "why": "p. 550: paragraph runs on in print (no indent, no new name): joined. Checked against the page image."
+ },
+ {
+  "passage": "0739",
+  "find": "those\n\nthings",
+  "replace": "those things",
+  "why": "p. 550: paragraph runs on in print (no indent, no new name): joined. Checked against the page image."
+ },
+ {
+  "passage": "0740",
+  "find": "And 1 say",
+  "replace": "And I say",
+  "why": "p. 551: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0740",
+  "find": "\n\nevil,",
+  "replace": "\n\n12. And if ye have not been faithful in that which is another man's, who shall give you that which is your own?\n\n13. No servant can serve two masters: for either he will hate the one, and love the other; or else he will hold to the one, and despise the other. Ye cannot serve God and mammon.\n\nAug. The steward whom his lord cast out of his stewardship is nevertheless commended because he provided himself against the future. As it follows, And the lord commended the unjust steward, because he had done wisely; we ought not however to take the whole for our imitation. For we should never act deceitfully against our Lord in order that from the fraud itself we may give alms.\n\nOrigen. But because the Gentiles say that wisdom is a virtue, and define it to be the experience of what is good, evil,",
+  "why": "p. 551: restored text the OCR lost at the foot of p. 551: verses 12 and 13, Aug.'s quotation (\"The steward whom his lord cast out ... give alms.\"), and the opening of Origen's (\"But because the Gentiles say ... experience of what is good,\"), each its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0740",
+  "find": "what\n\nis",
+  "replace": "what is",
+  "why": "p. 552: paragraph runs on in print (no indent, no new name): joined. Checked against the page image."
+ },
+ {
+  "passage": "0740",
+  "find": " 3, signifies",
+  "replace": " signifies",
+  "why": "p. 552: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0740",
+  "find": " 19\" wisdom",
+  "replace": " wisdom",
+  "why": "p. 552: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0740",
+  "find": "wras",
+  "replace": "was",
+  "why": "p. 552: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0740",
+  "find": " Aug. admired,",
+  "replace": " admired,",
+  "why": "p. 552: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0740",
+  "find": " Aug. sup*",
+  "replace": "\n\nAug.",
+  "why": "p. 552: new quotation opens at \"Aug.\" in the text line: split into its own paragraph; OCR misreadings around it corrected. Checked against the page image."
+ },
+ {
+  "passage": "0741",
+  "find": "fyc. ",
+  "replace": "&c.\n\n",
+  "why": "p. 552: new printed paragraph/verse: split. Checked against the page image."
+ },
+ {
+  "passage": "0741",
+  "find": "son. Theophyl.",
+  "replace": "son.\n\nTheophyl.",
+  "why": "p. 552: new printed paragraph/verse: split. Checked against the page image."
+ },
+ {
+  "passage": "0741",
+  "find": "behold-\n\ning",
+  "replace": "beholding",
+  "why": "p. 552: paragraph runs on in print (no indent, no new name): joined; word broken at the line end joined. Checked against the page image."
+ },
+ {
+  "passage": "0741",
+  "find": "trea-i% sures.",
+  "replace": "treasures.",
+  "why": "p. 552: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0741",
+  "find": "humay\\ '",
+  "replace": "human",
+  "why": "p. 552: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0741",
+  "find": "the\n\nthings",
+  "replace": "the things",
+  "why": "p. 552: paragraph runs on in print (no indent, no new name): joined. Checked against the page image."
+ },
+ {
+  "passage": "0741",
+  "find": " Greg. In",
+  "replace": " In",
+  "why": "p. 552: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0741",
+  "find": "is.' ",
+  "replace": "",
+  "why": "p. 552: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0742",
+  "continues": true,
+  "why": "p. 552: its first paragraph runs on from the previous passage's last (no indent or new name in print)."
+ },
+ {
+  "passage": "0742",
+  "find": "fyc. ",
+  "replace": "&c.\n\n",
+  "why": "p. 553: new printed paragraph/verse: split. Checked against the page image."
+ },
+ {
+  "passage": "0742",
+  "find": "\" riches.\"",
+  "replace": "\"riches.\"",
+  "why": "p. 553: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0742",
+  "find": "\" Make",
+  "replace": "\"Make",
+  "why": "p. 553: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0742",
+  "find": "into.",
+  "replace": "into,",
+  "why": "p. 553: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0742",
+  "find": "four-\n\nfold.",
+  "replace": "fourfold.",
+  "why": "p. 553: paragraph runs on in print (no indent, no new name): joined; word broken at the line end joined. Checked against the page image."
+ },
+ {
+  "passage": "0742",
+  "find": "if \\ou seek",
+  "replace": "if you seek",
+  "why": "p. 553: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0742",
+  "find": "unrighteous-\n\nness;",
+  "replace": "unrighteousness;",
+  "why": "p. 553: paragraph runs on in print (no indent, no new name): joined; word broken at the line end joined. Checked against the page image."
+ },
+ {
+  "passage": "0743",
+  "find": "right-\n\neous,",
+  "replace": "righteous,",
+  "why": "p. 553: paragraph runs on in print (no indent, no new name): joined; word broken at the line end joined. Checked against the page image."
+ },
+ {
+  "passage": "0743",
+  "find": "spiritual. Ambrose.",
+  "replace": "spiritual.\n\nAmbrose.",
+  "why": "p. 553: new printed paragraph/verse: split. Checked against the page image."
+ },
+ {
+  "passage": "0743",
+  "find": "en-\n\nticements",
+  "replace": "enticements",
+  "why": "p. 553: paragraph runs on in print (no indent, no new name): joined; word broken at the line end joined. Checked against the page image."
+ },
+ {
+  "passage": "0743",
+  "find": "riches. Basil.",
+  "replace": "riches.\n\nBasil.",
+  "why": "p. 553: new printed paragraph/verse: split. Checked against the page image."
+ },
+ {
+  "passage": "0743",
+  "find": " l. which",
+  "replace": " which",
+  "why": "p. 554: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0743",
+  "find": "un-\n\nrighteousness",
+  "replace": "unrighteousness",
+  "why": "p. 554: paragraph runs on in print (no indent, no new name): joined; word broken at the line end joined. Checked against the page image."
+ },
+ {
+  "passage": "0743",
+  "find": "fol-\n\nlows,",
+  "replace": "follows,",
+  "why": "p. 554: paragraph runs on in print (no indent, no new name): joined; word broken at the line end joined. Checked against the page image."
+ },
+ {
+  "passage": "0743",
+  "find": "ever-\n\nlasting habitations.\n\nGreg. ",
+  "replace": "everlasting habitations.\n\n",
+  "why": "p. 554: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0743",
+  "find": "ever-Mor …\n\n14.' lasting",
+  "replace": "everlasting",
+  "why": "p. 554: paragraph runs on in print (no indent, no new name): joined. Checked against the page image."
+ },
+ {
+  "passage": "0743",
+  "find": "give\n\nwe",
+  "replace": "give we",
+  "why": "p. 554: paragraph runs on in print (no indent, no new name): joined. Checked against the page image."
+ },
+ {
+  "passage": "0743",
+  "find": "benefits\n\nupon",
+  "replace": "benefits upon",
+  "why": "p. 554: paragraph runs on in print (no indent, no new name): joined. Checked against the page image."
+ },
+ {
+  "passage": "0744",
+  "find": "Aug. Aug.",
+  "replace": "Aug.",
+  "why": "p. 554: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0744",
+  "find": "habita- ' tions",
+  "replace": "habitations",
+  "why": "p. 554: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0744",
+  "find": "them\n\naloft",
+  "replace": "them aloft",
+  "why": "p. 554: paragraph runs on in print (no indent, no new name): joined. Checked against the page image."
+ },
+ {
+  "passage": "0744",
+  "find": "wings. de Aug.",
+  "replace": "wings.\n\nAug.",
+  "why": "p. 554: new printed paragraph/verse: split. Checked against the page image."
+ },
+ {
+  "passage": "0744",
+  "find": "EvlTii. to ^e receivecl \"^0",
+  "replace": "to be received into",
+  "why": "p. 554: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0744",
+  "find": " 34. debtors",
+  "replace": " debtors",
+  "why": "p. 554: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0744",
+  "find": "in\n\nthis",
+  "replace": "in this",
+  "why": "p. 554: paragraph runs on in print (no indent, no new name): joined. Checked against the page image."
+ },
+ {
+  "passage": "0744",
+  "find": "to\n\ntheir",
+  "replace": "to their",
+  "why": "p. 554: paragraph runs on in print (no indent, no new name): joined. Checked against the page image."
+ },
+ {
+  "passage": "0744",
+  "find": "goods. Ambrose.",
+  "replace": "goods.\n\nAmbrose.",
+  "why": "p. 554: new printed paragraph/verse: split. Checked against the page image."
+ },
+ {
+  "passage": "0744",
+  "find": "saints. Chrys.",
+  "replace": "saints.\n\nChrys.",
+  "why": "p. 555: new printed paragraph/verse: split. Checked against the page image."
+ },
+ {
+  "passage": "0744",
+  "find": "There-\n\nfore",
+  "replace": "Therefore",
+  "why": "p. 555: paragraph runs on in print (no indent, no new name): joined; word broken at the line end joined. Checked against the page image."
+ },
+ {
+  "passage": "0744",
+  "find": "friend-\n\nship",
+  "replace": "friendship",
+  "why": "p. 555: paragraph runs on in print (no indent, no new name): joined; word broken at the line end joined. Checked against the page image."
+ },
+ {
+  "passage": "0744",
+  "find": "alms-\n\ngiving.",
+  "replace": "almsgiving.",
+  "why": "p. 555: paragraph runs on in print (no indent, no new name): joined; word broken at the line end joined. Checked against the page image."
+ },
+ {
+  "passage": "0745",
+  "find": "charily",
+  "replace": "charity",
+  "why": "p. 555: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0745",
+  "find": "adding, lie that",
+  "replace": "adding, He that",
+  "why": "p. 555: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0745",
+  "find": "oivn? ",
+  "replace": "own?\n\n",
+  "why": "p. 555: new printed paragraph/verse: split. Checked against the page image."
+ },
+ {
+  "passage": "0745",
+  "find": "II is",
+  "replace": "His",
+  "why": "p. 555: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0746",
+  "continues": true,
+  "why": "p. 556: its first paragraph runs on from the previous passage's last (no indent or new name in print)."
+ },
+ {
+  "passage": "0746",
+  "find": "masters. Ambrose.",
+  "replace": "masters.\n\nAmbrose.",
+  "why": "p. 556: new printed paragraph/verse: split. Checked against the page image."
+ },
+ {
+  "passage": "0746",
+  "find": "saying,\n\nFor",
+  "replace": "saying, For",
+  "why": "p. 556: paragraph runs on in print (no indent, no new name): joined. Checked against the page image."
+ },
+ {
+  "passage": "0746",
+  "find": " de he",
+  "replace": " he",
+  "why": "p. 556: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0746",
+  "find": " Aug. But v'",
+  "replace": "\n\nAug. But",
+  "why": "p. 556: new quotation opens at \"Aug.\" in the text line: split into its own paragraph; OCR misreadings around it corrected. Checked against the page image."
+ },
+ {
+  "passage": "0746",
+  "find": "36.;por",
+  "replace": "For",
+  "why": "p. 556: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0746",
+  "find": "answers\n\nthat",
+  "replace": "answers that",
+  "why": "p. 556: paragraph runs on in print (no indent, no new name): joined. Checked against the page image."
+ },
+ {
+  "passage": "0746",
+  "find": "Cyp.il.",
+  "replace": "Cyril.",
+  "why": "p. 556: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0746",
+  "find": " ex transfer",
+  "replace": " transfer",
+  "why": "p. 556: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0746",
+  "find": "riches. Bede.",
+  "replace": "riches.\n\nBede.",
+  "why": "p. 556: new printed paragraph/verse: split. Checked against the page image."
+ },
+ {
+  "passage": "0746",
+  "find": " 12, iniquity,",
+  "replace": " iniquity,",
+  "why": "p. 556: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0746",
+  "find": "\n\nCor. 1 J",
+  "replace": "",
+  "why": "p. 556: paragraph runs on in print (no indent, no new name): joined. Checked against the page image."
+ },
+ {
+  "passage": "0747",
+  "find": "mar-\n\nrieth",
+  "replace": "marrieth",
+  "why": "p. 557: paragraph runs on in print (no indent, no new name): joined; word broken at the line end joined. Checked against the page image."
+ },
+ {
+  "passage": "0747",
+  "find": "com-\n\nmitteth.",
+  "replace": "committeth",
+  "why": "p. 557: verse 18's word broken at the line end joined, and the stray full stop after \"committeth\" removed (typesetting slip; print has only a speck). Checked against the page image."
+ },
+ {
+  "passage": "0747",
+  "find": "ei-\n\nther",
+  "replace": "either",
+  "why": "p. 557: paragraph runs on in print (no indent, no new name): joined; word broken at the line end joined. Checked against the page image."
+ },
+ {
+  "passage": "0747",
+  "find": "pro-\n\nfitable,",
+  "replace": "profitable,",
+  "why": "p. 557: paragraph runs on in print (no indent, no new name): joined; word broken at the line end joined. Checked against the page image."
+ },
+ {
+  "passage": "0747",
+  "find": "actions. Theophyl.",
+  "replace": "actions.\n\nTheophyl.",
+  "why": "p. 557: new printed paragraph/verse: split. Checked against the page image."
+ },
+ {
+  "passage": "0747",
+  "find": "There-\n\nfore",
+  "replace": "Therefore",
+  "why": "p. 557: paragraph runs on in print (no indent, no new name): joined; word broken at the line end joined. Checked against the page image."
+ },
+ {
+  "passage": "0747",
+  "find": " Bede. They justify them-\n\nselves",
+  "replace": "\n\nBede. They justify themselves",
+  "why": "p. 557: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0747",
+  "find": "follows, Bat God",
+  "replace": "follows, But God",
+  "why": "p. 557: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0747",
+  "find": "hearts. Theophyl.",
+  "replace": "hearts.\n\nTheophyl.",
+  "why": "p. 557: new printed paragraph/verse: split. Checked against the page image."
+ },
+ {
+  "passage": "0748",
+  "find": "JSTow",
+  "replace": "Now",
+  "why": "p. 557: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0748",
+  "find": "Eeut. ",
+  "replace": "",
+  "why": "p. 558: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0748",
+  "find": "thev",
+  "replace": "they",
+  "why": "p. 558: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0748",
+  "find": "Pro-\n\nphets were until John. ",
+  "replace": "Prophets were until John.\n\n",
+  "why": "p. 558: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0748",
+  "find": " ciirys. ",
+  "replace": "\n\n",
+  "why": "p. 558: new printed paragraph/verse: split. Checked against the page image."
+ },
+ {
+  "passage": "0748",
+  "find": "on\n\n' ",
+  "replace": "on ",
+  "why": "p. 558: paragraph runs on in print (no indent, no new name): joined. Checked against the page image."
+ },
+ {
+  "passage": "0748",
+  "find": "Pseudo- ",
+  "replace": "",
+  "why": "p. 558: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0748",
+  "find": "Chrys. ■> ■ 19. had not ceased,",
+  "replace": "had not ceased",
+  "why": "p. 558: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0748",
+  "find": "imp.,( j1QW » were t]ie",
+  "replace": "\"how\" were the",
+  "why": "p. 558: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0748",
+  "find": "have\n\nbeen",
+  "replace": "have been",
+  "why": "p. 558: paragraph runs on in print (no indent, no new name): joined. Checked against the page image."
+ },
+ {
+  "passage": "0748",
+  "find": "Tes-\n\ntament?",
+  "replace": "Testament?",
+  "why": "p. 558: paragraph runs on in print (no indent, no new name): joined; word broken at the line end joined. Checked against the page image."
+ },
+ {
+  "passage": "0749",
+  "continues": true,
+  "why": "p. 558: its first paragraph runs on from the previous passage's last (no indent or new name in print)."
+ },
+ {
+  "passage": "0749",
+  "find": "it. Ambrose.",
+  "replace": "it.\n\nAmbrose.",
+  "why": "p. 558: new printed paragraph/verse: split. Checked against the page image."
+ },
+ {
+  "passage": "0749",
+  "find": "heavenly. Euseb.",
+  "replace": "heavenly.\n\nEuseb.",
+  "why": "p. 558: new printed paragraph/verse: split. Checked against the page image."
+ },
+ {
+  "passage": "0749",
+  "find": "and\n\nalmost",
+  "replace": "and almost",
+  "why": "p. 558: paragraph runs on in print (no indent, no new name): joined. Checked against the page image."
+ },
+ {
+  "passage": "0749",
+  "find": " de that",
+  "replace": " that",
+  "why": "p. 558: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0749",
+  "find": " Aug. They Ev. Th.",
+  "replace": "\n\nAug. They",
+  "why": "p. 558: new quotation opens at \"Aug.\" in the text line: split into its own paragraph; OCR misreadings around it corrected. Checked against the page image."
+ },
+ {
+  "passage": "0749",
+  "find": " 87. only",
+  "replace": " only",
+  "why": "p. 558: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0750",
+  "find": "noLion,",
+  "replace": "notion,",
+  "why": "p. 559: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0750",
+  "find": "little",
+  "replace": "tittle",
+  "why": "p. 559: OCR \"little\" for print \"tittle\". Checked against the page image."
+ },
+ {
+  "passage": "0750",
+  "find": "commilteth adultery: and ivho-soever",
+  "replace": "committeth adultery: and whosoever",
+  "why": "p. 559: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0750",
+  "find": "com-mittethadaltery;",
+  "replace": "committeth adultery;",
+  "why": "p. 559: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0750",
+  "find": "com-\n\nmands of the Law. ",
+  "replace": "commands of the Law.\n\n",
+  "why": "p. 559: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0750",
+  "find": "\" If",
+  "replace": "\"If",
+  "why": "p. 559: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0750",
+  "find": "away/'",
+  "replace": "away,\"",
+  "why": "p. 559: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0750",
+  "find": "re-\n\njoiced",
+  "replace": "rejoiced",
+  "why": "p. 559: paragraph runs on in print (no indent, no new name): joined; word broken at the line end joined. Checked against the page image."
+ },
+ {
+  "passage": "0750",
+  "find": "sous",
+  "replace": "sons",
+  "why": "p. 559: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0751",
+  "find": "of thv union.",
+  "replace": "of thy union.",
+  "why": "p. 560: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0751",
+  "find": "hear",
+  "replace": "bear",
+  "why": "p. 560: OCR \"hear\" for print \"bear\" (\"oughtest thou to bear with\"). Checked against the page image."
+ },
+ {
+  "passage": "0751",
+  "find": "lie added, Whosoever puttetli away his ivife, Sj-c.",
+  "replace": "He added, Whosoever putteth away his wife, &c.",
+  "why": "p. 560: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0751",
+  "find": "whom-\n\nsoever",
+  "replace": "whomsoever",
+  "why": "p. 560: paragraph runs on in print (no indent, no new name): joined; word broken at the line end joined. Checked against the page image."
+ },
+ {
+  "passage": "0751",
+  "find": "let nut persecution",
+  "replace": "let not persecution",
+  "why": "p. 560: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0752",
+  "find": "sump-\n\ntuously",
+  "replace": "sumptuously",
+  "why": "p. 560: paragraph runs on in print (no indent, no new name): joined; word broken at the line end joined. Checked against the page image."
+ },
+ {
+  "passage": "0752",
+  "find": "Phari-\n\nsees",
+  "replace": "Pharisees",
+  "why": "p. 560: paragraph runs on in print (no indent, no new name): joined; word broken at the line end joined. Checked against the page image."
+ },
+ {
+  "passage": "0752",
+  "find": "&;c. ",
+  "replace": "&c.\n\n",
+  "why": "p. 560: new printed paragraph/verse: split. Checked against the page image."
+ },
+ {
+  "passage": "0752",
+  "find": "shadow. Ambrose.",
+  "replace": "shadow.\n\nAmbrose.",
+  "why": "p. 561: new printed paragraph/verse: split. Checked against the page image."
+ },
+ {
+  "passage": "0752",
+  "find": "linen, bysso. ",
+  "replace": "linen.\n\n",
+  "why": "p. 561: new printed paragraph/verse: split. Checked against the page image."
+ },
+ {
+  "passage": "0752",
+  "find": "linen. Greg.",
+  "replace": "linen.\n\nGreg.",
+  "why": "p. 561: new printed paragraph/verse: split. Checked against the page image."
+ },
+ {
+  "passage": "0752",
+  "find": "Greg, ",
+  "replace": "",
+  "why": "p. 561: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0752",
+  "find": "faEv. ",
+  "replace": "",
+  "why": "p. 561: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0752",
+  "find": "others. Chrys.",
+  "replace": "others.\n\nChrys.",
+  "why": "p. 561: new printed paragraph/verse: split. Checked against the page image."
+ },
+ {
+  "passage": "0752",
+  "find": " Chrys. with",
+  "replace": " with",
+  "why": "p. 561: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0752",
+  "find": " ut them",
+  "replace": " them",
+  "why": "p. 561: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0752",
+  "find": "day. Greg.",
+  "replace": "day.\n\nGreg.",
+  "why": "p. 561: new printed paragraph/verse: split. Checked against the page image."
+ },
+ {
+  "passage": "0753",
+  "find": "Lazarus. Ambrose.",
+  "replace": "Lazarus.\n\nAmbrose.",
+  "why": "p. 561: new printed paragraph/verse: split. Checked against the page image."
+ },
+ {
+  "passage": "0753",
+  "find": "expressed. Chrys.",
+  "replace": "expressed.\n\nChrys.",
+  "why": "p. 561: new printed paragraph/verse: split. Checked against the page image."
+ },
+ {
+  "passage": "0753",
+  "find": "\" one",
+  "replace": "\"one",
+  "why": "p. 561: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0753",
+  "find": "him. Cyril.",
+  "replace": "him.\n\nCyril.",
+  "why": "p. 561: new printed paragraph/verse: split. Checked against the page image."
+ },
+ {
+  "passage": "0754",
+  "continues": true,
+  "why": "p. 562: its first paragraph runs on from the previous passage's last (no indent or new name in print)."
+ },
+ {
+  "passage": "0754",
+  "find": "vol. in. 2 o ",
+  "replace": "",
+  "why": "p. 562: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0754",
+  "find": "de of sores. Pseudo-Chrvs.",
+  "replace": "of sores.\n\nPseudo-Chrys.",
+  "why": "p. 562: new quotation opens at \"Pseudo-Chrys.\" in the text line: split into its own paragraph; OCR misreadings around it corrected. Checked against the page image."
+ },
+ {
+  "passage": "0754",
+  "find": "reason, * ",
+  "replace": "reason, ",
+  "why": "p. 562: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0754",
+  "find": "crumbs, §c. As",
+  "replace": "crumbs, &c. As",
+  "why": "p. 562: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0754",
+  "find": " Aug. needy,",
+  "replace": " needy,",
+  "why": "p. 562: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0754",
+  "find": " Aug. For '",
+  "replace": "\n\nAug. For",
+  "why": "p. 562: new quotation opens at \"Aug.\" in the text line: split into its own paragraph; OCR misreadings around it corrected. Checked against the page image."
+ },
+ {
+  "passage": "0754",
+  "find": "pro-\n\nperty of a ward. in ",
+  "replace": "property of a ward.\n\n",
+  "why": "p. 562: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0754",
+  "find": " \" forth",
+  "replace": " forth",
+  "why": "p. 562: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0755",
+  "continues": true,
+  "why": "p. 562: its first paragraph runs on from the previous passage's last (no indent or new name in print)."
+ },
+ {
+  "passage": "0755",
+  "find": " sup. ",
+  "replace": "\n\n",
+  "why": "p. 562: new printed paragraph/verse: split. Checked against the page image."
+ },
+ {
+  "passage": "0755",
+  "find": "wash\n\nand",
+  "replace": "wash and",
+  "why": "p. 562: paragraph runs on in print (no indent, no new name): joined. Checked against the page image."
+ },
+ {
+  "passage": "0755",
+  "find": "lick. ubi Greg.",
+  "replace": "lick.\n\nGreg.",
+  "why": "p. 562: new printed paragraph/verse: split. Checked against the page image."
+ },
+ {
+  "passage": "0755",
+  "find": "judg-sup' ments.",
+  "replace": "judgments.",
+  "why": "p. 562: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0755",
+  "find": "man's\n\ngate,",
+  "replace": "man's gate,",
+  "why": "p. 562: paragraph runs on in print (no indent, no new name): joined. Checked against the page image."
+ },
+ {
+  "passage": "0755",
+  "find": "venge-\n\nance",
+  "replace": "vengeance",
+  "why": "p. 562: paragraph runs on in print (no indent, no new name): joined; word broken at the line end joined. Checked against the page image."
+ },
+ {
+  "passage": "0755",
+  "find": "tor-\n\nments,",
+  "replace": "torments,",
+  "why": "p. 563: paragraph runs on in print (no indent, no new name): joined; word broken at the line end joined. Checked against the page image."
+ },
+ {
+  "passage": "0755",
+  "find": "like-\n\nwise",
+  "replace": "likewise",
+  "why": "p. 563: paragraph runs on in print (no indent, no new name): joined; word broken at the line end joined. Checked against the page image."
+ },
+ {
+  "passage": "0755",
+  "find": "tormented. ",
+  "replace": "tormented.\n\n26. And beside all this, between us and you there is a great gulf fixed: so that they which would pass from hence to you cannot; neither can they pass to us, that would come from thence.\n\nPseudo-Chrys. We have heard how both fared on earth, let us see what their condition is among the dead. That which was temporal has passed away; that which follows is eternal. Both died; the one angels receive, the other torments; for it is said, And it came to pass, that the beggar died and was carried by the angels, &c. Those great sufferings are suddenly exchanged for bliss. He is carried after all his labours, because he had fainted, or at least that he might not tire by walking; and he was carried by angels. One angel was not sufficient to carry the poor man, but many come, that they may make a joyful band, each angel rejoicing to touch so great a burden. Gladly do they thus encumber themselves, that so they may bring men to the kingdom of heaven. But he was carried into Abraham's bosom, that he ",
+  "why": "p. 563: restored text the OCR lost on p. 563: verse 26 and the opening of Pseudo-Chrys.'s quotation (\"We have heard how both fared on earth ... into Abraham's bosom, that he\"), which runs on into the existing \"might be embraced\" on p. 564. Checked against the page image."
+ },
+ {
+  "passage": "0755",
+  "find": "\n\nwants.\n\nAug. ",
+  "replace": " wants.\n\n",
+  "why": "p. 564: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0755",
+  "find": "Aenin['g' ",
+  "replace": "",
+  "why": "p. 564: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0755",
+  "find": " 16. so",
+  "replace": " so",
+  "why": "p. 564: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0755",
+  "find": "you\n\ncould",
+  "replace": "you could",
+  "why": "p. 564: paragraph runs on in print (no indent, no new name): joined. Checked against the page image."
+ },
+ {
+  "passage": "0756",
+  "continues": true,
+  "why": "p. 564: its first paragraph runs on from the previous passage's last (no indent or new name in print)."
+ },
+ {
+  "passage": "0756",
+  "find": "under-\n\nstand",
+  "replace": "understand",
+  "why": "p. 564: paragraph runs on in print (no indent, no new name): joined; word broken at the line end joined. Checked against the page image."
+ },
+ {
+  "passage": "0756",
+  "find": "pre-\n\neminence of faith. in ",
+  "replace": "pre-eminence of faith.\n\n",
+  "why": "p. 564: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0756",
+  "find": "40. tne",
+  "replace": "the",
+  "why": "p. 564: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0756",
+  "find": "into\n\ntheir",
+  "replace": "into their",
+  "why": "p. 564: paragraph runs on in print (no indent, no new name): joined. Checked against the page image."
+ },
+ {
+  "passage": "0756",
+  "find": "glory,\n\nby",
+  "replace": "glory, by",
+  "why": "p. 564: paragraph runs on in print (no indent, no new name): joined. Checked against the page image."
+ },
+ {
+  "passage": "0756",
+  "find": " Chrys. it",
+  "replace": " it",
+  "why": "p. 564: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0756",
+  "find": "died. Chrys.",
+  "replace": "died.\n\nChrys.",
+  "why": "p. 564: new printed paragraph/verse: split. Checked against the page image."
+ },
+ {
+  "passage": "0756",
+  "find": "in-Tad aeea m body ',",
+  "replace": "indeed in body,",
+  "why": "p. 564: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0756",
+  "find": "Cor. ",
+  "replace": "",
+  "why": "p. 564: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0756",
+  "find": "from\n\nthe",
+  "replace": "from the",
+  "why": "p. 564: paragraph runs on in print (no indent, no new name): joined. Checked against the page image."
+ },
+ {
+  "passage": "0756",
+  "find": " Chrys. than",
+  "replace": " than",
+  "why": "p. 564: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0756",
+  "find": "de* t°",
+  "replace": "to",
+  "why": "p. 564: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0756",
+  "find": "Lazaro. ",
+  "replace": "",
+  "why": "p. 564: OCR misreading or margin/stray matter corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0756",
+  "find": "flat-\n\nterers;",
+  "replace": "flatterers;",
+  "why": "p. 564: paragraph runs on in print (no indent, no new name): joined; word broken at the line end joined. Checked against the page image."
+ },
+ {
+  "passage": "0756",
+  "find": "tomb. Aug.",
+  "replace": "tomb.\n\nAug.",
+  "why": "p. 564: new printed paragraph/verse: split. Checked against the page image."
  }
 ]
