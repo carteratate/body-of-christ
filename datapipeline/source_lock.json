@@ -10165,6 +10165,28 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/alfonsusworks17liguuoft/alfonsusworks17liguuoft_djvu.xml",
+  "sha256": "691baa090bcfe172e852b7e8579c0d0de63fa4f614aaf4a313b8e2c7f614a38b",
+  "bytes": 13338098,
+  "url": "https://archive.org/download/alfonsusworks17liguuoft/alfonsusworks17liguuoft_djvu.xml",
+  "acquired": "2026-12-09",
+  "hashed_on": "2026-12-09",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/alfonsusworks17liguuoft/alfonsusworks17liguuoft_page_numbers.json",
+  "sha256": "616e6e64aebf7a6570a7b11cc9fcd9cd414e3a44ec67d89152118b7e8c47fdf7",
+  "bytes": 91525,
+  "url": "https://archive.org/download/alfonsusworks17liguuoft/alfonsusworks17liguuoft_page_numbers.json",
+  "acquired": "2026-12-09",
+  "hashed_on": "2026-12-09",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/alphonsusworks18liguuoft/alphonsusworks18liguuoft_djvu.xml",
   "sha256": "5e5b8dfcf0ce8f010b8f09c2bd05df7bb2abdc76d5870bfcf9647aa850a03fd3",
   "bytes": 15449599,

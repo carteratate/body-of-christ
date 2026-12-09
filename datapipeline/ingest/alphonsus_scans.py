@@ -107,6 +107,8 @@ HOLY_MASS = _vol("grimm-alphonsus-holy-mass", "alphonsusworks13liguuoft", "holy-
                  "The Holy Mass", 1761, "treatise", "XIII", 1889)
 PREACHING = _vol("grimm-alphonsus-preaching", "alphonsusworks15liguuoft", "preaching",
                  "Preaching", 1761, "treatise", "XV", 1890)
+MISCELLANY = _vol("grimm-alphonsus-miscellany", "alfonsusworks17liguuoft", "miscellany",
+                  "Miscellany", 1749, "other", "XVII", 1890)
 LETTERS = tuple(
     _vol(f"grimm-alphonsus-letters-{k}", scan, f"letters-{k}", title, year, "letter", vol,
          printed, date_display)
@@ -127,7 +129,7 @@ LETTERS = tuple(
          "Letters of St. Alphonsus, Special Correspondence: Scientific Letters, II", 1771,
          "XXII", 1897, "1771 to 1787")))
 STAGED = (GREAT_MEANS, INCARNATION, PASSION, HOLY_EUCHARIST, VICTORIES, TRUE_SPOUSE, DIGNITY,
-          HOLY_MASS, PREACHING, *LETTERS)
+          HOLY_MASS, PREACHING, MISCELLANY, *LETTERS)
 
 VOLUMES = (WAY_OF_SALVATION,)
 
