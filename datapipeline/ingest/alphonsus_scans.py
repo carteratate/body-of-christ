@@ -128,10 +128,10 @@ LETTERS = tuple(
         (5, "thecompleteascet22liguuoft",
          "Letters of St. Alphonsus, Special Correspondence: Scientific Letters, II", 1771,
          "XXII", 1897, "1771 to 1787")))
-STAGED = (GREAT_MEANS, PASSION, HOLY_EUCHARIST, VICTORIES, TRUE_SPOUSE, DIGNITY,
+STAGED = (PASSION, HOLY_EUCHARIST, VICTORIES, TRUE_SPOUSE, DIGNITY,
           HOLY_MASS, PREACHING, MISCELLANY, *LETTERS)
 
-VOLUMES = (WAY_OF_SALVATION, INCARNATION)
+VOLUMES = (WAY_OF_SALVATION, GREAT_MEANS, INCARNATION)
 
 # A note call: one or two figures set close after a word or its punctuation ("bread.2",
 # "Lord?1"). A figure the text means stands after a space ("chap. 1", "1. Our most").
@@ -303,14 +303,19 @@ def read_volume(volume: "Volume", texts: dict[str, dict] | None = None) -> dict:
         if not marks:
             out.append(p)
             continue
+        if len(marks) > 1:
+            raise ValueError(f"{volume.title}: passage {p['id']} holds {len(marks)} markers")
         k = marks[0]
         part = _SPLICE.match(paras[k].strip()).group(1)
         if part not in volume.parts:
             raise ValueError(f"{volume.title}: {paras[k]!r} names no part of the volume")
         out.append({**p, "text": "\n\n".join(paras[:k])})
         out += passages(part)
-        out.append({**p, "id": p["id"] + "+", "text": "\n\n".join(paras[k + 1:]),
-                    "continues": False})
+        # The text after the marker carries on the spliced leaf's last sentence when it
+        # opens in lower case ("favors. Prayer…"): a paragraph never does.
+        rest = "\n\n".join(paras[k + 1:])
+        out.append({**p, "id": p["id"] + "+", "text": rest,
+                    "continues": rest[:1].islower()})
         spliced.add(part)
     for part in volume.parts:
         if part not in spliced:
