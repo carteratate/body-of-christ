@@ -68461,6 +68461,48 @@
   "card_translator": "Translated by Watkin W. Williams (1920)"
  },
  {
+  "work_id": "medieval/theologians-treatisetruedevotionblessedvirgin-true-devotion",
+  "document_id": "6c6f6665-96e6-5dad-a978-ee5d50d9136c",
+  "collection": "medieval",
+  "source_key": "theologians/TreatiseTrueDevotionBlessedVirgin/true-devotion",
+  "title": "A Treatise on the True Devotion to the Blessed Virgin",
+  "author": "Louis-Marie Grignion de Montfort",
+  "frozen_on": "2026-12-08",
+  "status": "active",
+  "supersedes": [],
+  "rule_a": {
+   "applies": false,
+   "communion_start": null,
+   "communion_end": null,
+   "work_date": null,
+   "chronology_source": null,
+   "church_acts": [],
+   "decision": null,
+   "decision_basis": null
+  },
+  "attribution": {
+   "credited_as": null,
+   "certainty": null,
+   "clavis": null,
+   "basis": null,
+   "editorial_judgments": []
+  },
+  "works": [],
+  "genre": "treatise",
+  "form": null,
+  "issuer": null,
+  "issuer_label": null,
+  "year": 1712,
+  "date_display": null,
+  "translation": "",
+  "source_credit": "Translated by Frederick William Faber (1863)",
+  "attribution_note": null,
+  "notes": null,
+  "superseded_by": null,
+  "superseded_note": null,
+  "card_translator": "Translated by Frederick William Faber (1863)"
+ },
+ {
   "work_id": "papal-documents/a-concilio-constantinopolitano-i",
   "document_id": "6c5ce2d6-8390-531d-b94f-e5c0a6c5a972",
   "collection": "papal-documents",

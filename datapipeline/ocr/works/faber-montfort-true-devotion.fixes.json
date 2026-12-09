@@ -2119,5 +2119,1567 @@
   "find": "state of life?\n\nTHE BLESSED VIRGIN.",
   "replace": "state of life?",
   "why": "p. 118-119: running head leaked at the passage end; removed. Checked against the page image."
+ },
+ {
+  "passage": "0106",
+  "find": "\n\nTRUE DEVOTION TO",
+  "replace": "",
+  "why": "p. 120: running head left in the text; removed."
+ },
+ {
+  "passage": "0107",
+  "find": "Depositum custody — \" My",
+  "replace": "Depositum custodi, — “ My",
+  "why": "p. 120: print has 'Depositum custodi,—“'; OCR 'custody' and lost comma."
+ },
+ {
+  "passage": "0107",
+  "find": "\n\nTHE BLESSED VIRGIN.",
+  "replace": "",
+  "why": "p. 121: running head left in the text; removed."
+ },
+ {
+  "passage": "0108",
+  "continues": true,
+  "why": "p. 121: starts mid-sentence ('by your intercession'), no indent; continues 0107's paragraph."
+ },
+ {
+  "passage": "0108",
+  "find": "sin. ’ ’ Virgo",
+  "replace": "sin.” Virgo",
+  "why": "p. 121: closing double quote read as two singles."
+ },
+ {
+  "passage": "0108",
+  "find": "detinet\n\nGoogle\n\nTRUE DEVOTION TO\n\nmerita, nepereant; detinet gratias, ne effluant; detinet dcemones, noceant; detinet Filium, nepecca - tores percutiat (Si Bonav. In Specul. B. F.).",
+  "replace": "detinet merita, ne pereant; detinet gratias, ne effluant; detinet dæmones, ne noceant; detinet Filium, ne peccatores percutiat (St. Bonav. In Specul. B. V.).",
+  "why": "pp. 121-122: Google stamp and running head removed, paragraph joined across the page break; Latin corrected as printed ('ne pereant', 'dæmones, ne noceant', 'ne peccatores' joined, 'St.', 'B. V.')."
+ },
+ {
+  "passage": "0109",
+  "find": "fidelity to Grod",
+  "replace": "fidelity to God",
+  "why": "p. 122: 'Grod' misread."
+ },
+ {
+  "passage": "0109",
+  "find": "anchor. M We fasten",
+  "replace": "anchor. “ We fasten",
+  "why": "p. 122: opening quote read as 'M'."
+ },
+ {
+  "passage": "0109",
+  "find": "ad jirmam ancoram",
+  "replace": "ad firmam ancoram",
+  "why": "p. 122: 'firmam' misread."
+ },
+ {
+  "passage": "0109",
+  "find": "ark of Hoe!",
+  "replace": "ark of Noe!",
+  "why": "p. 122: 'Noe' misread."
+ },
+ {
+  "passage": "0109",
+  "find": "non peccabunty — u They",
+  "replace": "non peccabunt, — “ They",
+  "why": "p. 122: comma read as 'y', opening quote as 'u'."
+ },
+ {
+  "passage": "0109",
+  "find": "\n\nTHE BLESSED VIRGIN.",
+  "replace": "",
+  "why": "p. 123: running head left in the text; removed."
+ },
+ {
+  "passage": "0110",
+  "continues": true,
+  "why": "p. 123: 'Blessed are the faithless children' is set flush left (no indent); it continues 0109's paragraph from p. 122."
+ },
+ {
+  "passage": "0110",
+  "find": "Fidelia permanet",
+  "replace": "Fidelis permanet",
+  "why": "p. 123: 'Fidelis' misread."
+ },
+ {
+  "passage": "0110",
+  "find": "\n\nTRUE DEVOTION TO",
+  "replace": "",
+  "why": "p. 124: running head left in the text; removed."
+ },
+ {
+  "passage": "0111",
+  "continues": true,
+  "why": "p. 124: starts mid-word ('couraged', second half of 'dis-couraged' broken at the line end on p. 123); continues 0110's paragraph. Hyphen left for code to join."
+ },
+ {
+  "passage": "0111",
+  "find": "all your\n\nTHE BLESSED VIRGIN.\n\ntreasures,",
+  "replace": "all your treasures,",
+  "why": "p. 125: running head removed; paragraph runs on across the page break (no indent)."
+ },
+ {
+  "passage": "0112",
+  "find": "Hœc facta",
+  "replace": "Hæc facta",
+  "why": "p. 125: print has 'Hæc' (æ, not œ)."
+ },
+ {
+  "passage": "0112",
+  "find": "\n\nTRUE DEVOTION TO",
+  "replace": "",
+  "why": "p. 126: running head left in the text; removed."
+ },
+ {
+  "passage": "0113",
+  "continues": true,
+  "why": "p. 126: starts mid-sentence ('because he is a worldling'), no indent; continues 0112's paragraph."
+ },
+ {
+  "passage": "0113",
+  "find": "not bom of blood",
+  "replace": "not born of blood",
+  "why": "p. 126: 'born' read as 'bom'."
+ },
+ {
+  "passage": "0113",
+  "find": "Damascene, u Having confidence in you, 0 Mother",
+  "replace": "Damascene, “ Having confidence in you, O Mother",
+  "why": "p. 126: opening quote read as 'u', 'O' as '0'."
+ },
+ {
+  "passage": "0113",
+  "find": "I shall, give battle",
+  "replace": "I shall give battle",
+  "why": "p. 126: stray comma (speck) after 'shall'; print has none."
+ },
+ {
+  "passage": "0113",
+  "find": "Spem tuam habeas, 0 Deipara, servabor; defen - sionem",
+  "replace": "Spem tuam habens, O Deipara, servabor; defensionem",
+  "why": "p. 126: 'habens' misread, 'O' read as '0', 'defensionem' broken at the line end; joined."
+ },
+ {
+  "passage": "0113",
+  "find": "persequar\n\nTHE BLESSED YIBG1K.\n\ninimicos meos et infugam vertam, habens proteo-tionem et auxilium tuum; nam tibi devotum esse est arma qucedam salutis quce Deus Ms dot quos",
+  "replace": "persequar inimicos meos et in fugam vertam, habens protectionem et auxilium tuum; nam tibi devotum esse est arma quædam salutis quæ Deus his dat quos",
+  "why": "pp. 126-127: garbled running head removed, paragraph joined across the page; Latin corrected as printed ('in fugam', 'protectionem' joined, 'quædam', 'quæ', 'his dat')."
+ },
+ {
+  "passage": "0114",
+  "find": "the explanation of it\n\n",
+  "replace": "the explanation of it.\n\n",
+  "why": "p. 127: full stop lost after 'of it'."
+ },
+ {
+  "passage": "0114",
+  "find": "\n\nTRUE DEVOTION TO",
+  "replace": "",
+  "why": "p. 128: running head left in the text; removed."
+ },
+ {
+  "passage": "0115",
+  "continues": true,
+  "why": "p. 128: starts mid-sentence ('was blind, might'), no indent; continues 0114's paragraph."
+ },
+ {
+  "passage": "0115",
+  "find": "\n\nTHE BLESSED VIRGIN.",
+  "replace": "",
+  "why": "p. 129: running head left in the text; removed."
+ },
+ {
+  "passage": "0116",
+  "continues": true,
+  "why": "p. 129: starts mid-sentence ('with the world'), no indent; continues 0115's paragraph."
+ },
+ {
+  "passage": "0116",
+  "find": "full of envy\n\nTHUS DEVOTION TO\n\nagainst his brother",
+  "replace": "full of envy against his brother",
+  "why": "p. 130: garbled running head removed; paragraph joined across the page break (no indent)."
+ },
+ {
+  "passage": "0117",
+  "find": "in ccelestibus debiles",
+  "replace": "in cœlestibus debiles",
+  "why": "p. 130: print has 'cœlestibus' (œ)."
+ },
+ {
+  "passage": "0117",
+  "find": "tendernesses of. Jacob",
+  "replace": "tendernesses of Jacob",
+  "why": "p. 130: speck read as a full stop."
+ },
+ {
+  "passage": "0117",
+  "find": "\n\nTHE BLESSED VIRGIN.",
+  "replace": "",
+  "why": "p. 131: running head left in the text; removed."
+ },
+ {
+  "passage": "0118",
+  "continues": true,
+  "why": "p. 131: starts mid-sentence ('because they do not think'), no indent; continues 0117's paragraph."
+ },
+ {
+  "passage": "0118",
+  "find": "love oarth only",
+  "replace": "love earth only",
+  "why": "p. 131: misprint 'oarth' in the print itself (wrong letter); corrected to 'earth'."
+ },
+ {
+  "passage": "0118",
+  "find": "low into\n\nGoogle\n\nTRUE DEVOTION TO\n\nthe dust;",
+  "replace": "low into the dust;",
+  "why": "pp. 131-132: Google stamp and running head removed; paragraph joined across the page break."
+ },
+ {
+  "passage": "0119",
+  "find": "dear mo-\n\nTHE BLESSED VIRGIN.\n\nther.",
+  "replace": "dear mother.",
+  "why": "pp. 132-133: running head removed; 'mother' broken across the page; joined."
+ },
+ {
+  "passage": "0120",
+  "find": "and home -keepers",
+  "replace": "and home-keepers",
+  "why": "p. 133: real hyphen in 'home-keepers' (mid-line); stray space removed."
+ },
+ {
+  "passage": "0120",
+  "find": "the will of Grod",
+  "replace": "the will of God",
+  "why": "p. 133: 'Grod' misread."
+ },
+ {
+  "passage": "0120",
+  "find": "outward works\n\nTRUE DEVOTION TO\n\nmay be,",
+  "replace": "outward works may be,",
+  "why": "pp. 133-134: running head removed; paragraph joined across the page break."
+ },
+ {
+  "passage": "0120",
+  "find": "Esaus «and reprobates",
+  "replace": "Esaus and reprobates",
+  "why": "p. 134: speck read as '«'."
+ },
+ {
+  "passage": "0120",
+  "find": "Gloria et divitice in domo ejm y — u Glory",
+  "replace": "Gloria et divitiæ in domo ejus, — “ Glory",
+  "why": "p. 134: 'divitiæ', 'ejus,' misread; opening quote read as 'u'."
+ },
+ {
+  "passage": "0121",
+  "find": "dilecta taker-\n\nGoogle\n\nI3£\n\nTHE BLESSED VIRGIN.\n\nnacula tua! — u How lovely are Thy tabernacles!’ y",
+  "replace": "dilecta tabernacula tua! — “ How lovely are Thy tabernacles!”",
+  "why": "pp. 134-135: Google stamp, page number and running head removed; 'tabernacula' broken across the page, joined; opening quote read as 'u', closing double quote garbled."
+ },
+ {
+  "passage": "0121",
+  "find": "Mother and Mistress, They love",
+  "replace": "Mother and Mistress. They love",
+  "why": "p. 135: full stop read as a comma."
+ },
+ {
+  "passage": "0121",
+  "find": "bottom of their hearts.* They",
+  "replace": "bottom of their hearts. They",
+  "why": "p. 135: speck read as '*'."
+ },
+ {
+  "passage": "0121",
+  "find": "They bring 1 them",
+  "replace": "They bring them",
+  "why": "p. 135: speck read as '1'."
+ },
+ {
+  "passage": "0121",
+  "find": "His disciples’ and friends",
+  "replace": "His disciples and friends",
+  "why": "p. 135: speck at the line end read as an apostrophe."
+ },
+ {
+  "passage": "0121",
+  "find": "predestinate do, who*\n\nGoogle",
+  "replace": "predestinate do, who",
+  "why": "p. 135: speck read as '*' and Google stamp removed."
+ },
+ {
+  "passage": "0122",
+  "continues": true,
+  "why": "p. 136: starts mid-sentence ('relish and practise'), no indent; continues 0121's paragraph."
+ },
+ {
+  "passage": "0122",
+  "find": "TRUE DEVOTION TO\n\nrelish",
+  "replace": "relish",
+  "why": "p. 136: running head left in the text; removed."
+ },
+ {
+  "passage": "0122",
+  "find": "His holy Mother. •",
+  "replace": "His holy Mother.",
+  "why": "p. 136: speck read as '•'."
+ },
+ {
+  "passage": "0122",
+  "find": "those of Bebecca",
+  "replace": "those of Rebecca",
+  "why": "p. 136: 'Rebecca' misread."
+ },
+ {
+  "passage": "0122",
+  "find": "shall\n\nGoogle\n\nTHE BLESSED VIRGIN.\n\nreceive",
+  "replace": "shall receive",
+  "why": "pp. 136-137: Google stamp and running head removed; paragraph joined across the page break."
+ },
+ {
+  "passage": "0123",
+  "find": "a good port They lay",
+  "replace": "a good port. They lay",
+  "why": "p. 137: full stop lost."
+ },
+ {
+  "passage": "0123",
+  "find": "openness of heart They",
+  "replace": "openness of heart. They",
+  "why": "p. 137: full stop lost."
+ },
+ {
+  "passage": "0123",
+  "find": "throne. 0 what happiness! u Think",
+  "replace": "throne. O what happiness! “ Think",
+  "why": "p. 137: 'O' read as '0', opening quote as 'u'."
+ },
+ {
+  "passage": "0123",
+  "find": "in sinu Abrahce quam in sinu Marice,",
+  "replace": "in sinu Abrahæ quam in sinu Mariæ,",
+  "why": "p. 137: 'Abrahæ', 'Mariæ' (æ) misread."
+ },
+ {
+  "passage": "0123",
+  "find": "\n\nTRUE DEVOTION TO\n\nThe reprobate",
+  "replace": "\n\nThe reprobate",
+  "why": "p. 138: running head left in the text; removed. The paragraph opens with an indent at the head of p. 138."
+ },
+ {
+  "passage": "0124",
+  "find": "Beati qui custo - diunt",
+  "replace": "Beati qui custodiunt",
+  "why": "p. 138: 'custodiunt' broken at the line end; joined."
+ },
+ {
+  "passage": "0124",
+  "find": "that is to say, u Blessed",
+  "replace": "that is to say, “ Blessed",
+  "why": "p. 138: opening quote read as 'u'."
+ },
+ {
+  "passage": "0124",
+  "find": "I myself may\n\nGoogle\n\nTHE BLESflFT) VIRGIN.\n\nconduct them",
+  "replace": "I myself may conduct them",
+  "why": "pp. 138-139: Google stamp and garbled running head removed; paragraph joined across the page break."
+ },
+ {
+  "passage": "0124",
+  "find": "devotion. 0 holy Virgin, my good* Mother",
+  "replace": "devotion. O holy Virgin, my good Mother",
+  "why": "p. 139: 'O' read as '0'; speck read as '*'."
+ },
+ {
+  "passage": "0124",
+  "find": "qui decli-nant a mandatis tuis! — cc Cursed",
+  "replace": "qui declinant a mandatis tuis! — “ Cursed",
+  "why": "p. 139: 'declinant' broken at the line end, joined; opening quote read as 'cc'."
+ },
+ {
+  "passage": "0125",
+  "find": "diligo, — u I love",
+  "replace": "diligo, — “ I love",
+  "why": "p. 139: opening quote read as 'u'."
+ },
+ {
+  "passage": "0125",
+  "find": "(2)\n\nGoogle\n\nTRUE DEVOTION TO\n\nshe loves",
+  "replace": "(2) she loves",
+  "why": "pp. 139-140: Google stamp and running head removed; paragraph joined across the page break."
+ },
+ {
+  "passage": "0125",
+  "find": "Jacob dileori,",
+  "replace": "Jacob dilexi,",
+  "why": "p. 140: 'dilexi' misread."
+ },
+ {
+  "passage": "0125",
+  "find": "In Israel hcereditare.",
+  "replace": "In Israel hæreditare.",
+  "why": "p. 140: 'hæreditare' (æ) misread."
+ },
+ {
+  "passage": "0125",
+  "find": "from all\n\nGoogle\n\nTHE BLESSED YIBGlff.",
+  "replace": "from all",
+  "why": "pp. 140-141: Google stamp and garbled running head removed."
+ },
+ {
+  "passage": "0126",
+  "continues": true,
+  "why": "p. 141: starts mid-sentence ('sorts of evils'), no indent; continues 0125's paragraph."
+ },
+ {
+  "passage": "0126",
+  "find": "upon i hem all",
+  "replace": "upon them all",
+  "why": "p. 141: 'them' misread."
+ },
+ {
+  "passage": "0126",
+  "find": "meis, — u My son",
+  "replace": "meis, — “ My son",
+  "why": "p. 141: opening quote read as 'u'."
+ },
+ {
+  "passage": "0126",
+  "find": "\n\nGoogle\n\nTRUE DEVOTION TO",
+  "replace": "",
+  "why": "p. 142: Google stamp and running head removed."
+ },
+ {
+  "passage": "0127",
+  "continues": true,
+  "why": "p. 142: starts mid-sentence ('attachment to creatures'), no indent; continues 0126's paragraph."
+ },
+ {
+  "passage": "0127",
+  "find": "impure and\n\nGoogle\n\nTHE BLESSED VIRGIN.\n\nimperfect in them, but die neither",
+  "replace": "impure and imperfect in them, but she neither",
+  "why": "pp. 142-143: Google stamp and running head removed, paragraph joined across the page break; 'she' misread as 'die'."
+ },
+ {
+  "passage": "0127",
+  "find": "the good winch grace",
+  "replace": "the good which grace",
+  "why": "p. 143: 'which' misread."
+ },
+ {
+  "passage": "0128",
+  "find": "\n\nTRUE DEVOTION TO",
+  "replace": "",
+  "why": "p. 144: running head left in the text; removed."
+ },
+ {
+  "passage": "0129",
+  "continues": true,
+  "why": "p. 144: 'With these garments' is set flush left at the head of the page (no indent); it continues 0128's last paragraph ('(4) Finally, ...')."
+ },
+ {
+  "passage": "0129",
+  "find": "De rove coelesti,",
+  "replace": "De rore cœlesti,",
+  "why": "p. 144: 'rore' misread; print has 'cœlesti' (œ)."
+ },
+ {
+  "passage": "0129",
+  "find": "in omni benedictions spiritali",
+  "replace": "in omni benedictione spiritali",
+  "why": "p. 144: 'benedictione' misread."
+ },
+ {
+  "passage": "0129",
+  "find": "De pinguedine terra?,",
+  "replace": "De pinguedine terræ,",
+  "why": "p. 144: 'terræ' (æ) misread."
+ },
+ {
+  "passage": "0129",
+  "find": "command them,\n\nGoogle\n\nTHE BLESSED VIRGIN.\n\n— Dominabuntur",
+  "replace": "command them, — Dominabuntur",
+  "why": "pp. 144-145: Google stamp and running head removed; paragraph joined across the page break."
+ },
+ {
+  "passage": "0130",
+  "find": "H. The second duty",
+  "replace": "II. The second duty",
+  "why": "p. 145: the numeral 'II.' read as 'H.'."
+ },
+ {
+  "passage": "0130",
+  "find": "A genera - tionibus",
+  "replace": "A generationibus",
+  "why": "p. 145: 'generationibus' broken at the line end; joined."
+ },
+ {
+  "passage": "0130",
+  "find": "Ad ubera porta -\n\nTRUE DEVOTION TO\n\nbimini They",
+  "replace": "Ad ubera portabimini. They",
+  "why": "pp. 145-146: running head removed; 'portabimini' broken across the page, joined; full stop lost."
+ },
+ {
+  "passage": "0130",
+  "find": "a fade olei.",
+  "replace": "a facie olei.",
+  "why": "p. 146: 'facie' misread."
+ },
+ {
+  "passage": "0131",
+  "find": "IIL The third good",
+  "replace": "III. The third good",
+  "why": "p. 146: numeral 'III.' misread."
+ },
+ {
+  "passage": "0131",
+  "find": "by her liand",
+  "replace": "by her hand",
+  "why": "p. 146: 'hand' misread."
+ },
+ {
+  "passage": "0131",
+  "find": "says St Bernard",
+  "replace": "says St. Bernard",
+  "why": "p. 146: full stop lost after 'St'."
+ },
+ {
+  "passage": "0131",
+  "find": "nor the\n\nGoogle\n\nTHE BLESSED VIRGIN.\n\nheretics with their subtleties, can ever come, — * Ipsa tenente, non corruis..",
+  "replace": "nor the heretics with their subtleties, can ever come, — Ipsâ tenente, non corruis.",
+  "why": "pp. 146-147: Google stamp and running head removed, paragraph joined across the page break; speck read as '*' and a second full stop removed; print has 'Ipsâ' with circumflex."
+ },
+ {
+  "passage": "0132",
+  "find": "greatest good\n\nTRUE DEVOTION TO\n\nwhich the sweet",
+  "replace": "greatest good which the sweet",
+  "why": "pp. 147-148: running head removed; paragraph joined across the page break."
+ },
+ {
+  "passage": "0133",
+  "find": "Dominus, — u Behold",
+  "replace": "Dominus, — “ Behold",
+  "why": "p. 148: opening quote read as 'u'."
+ },
+ {
+  "passage": "0133",
+  "find": "hath blest.’' This",
+  "replace": "hath blest.” This",
+  "why": "p. 148: closing double quote garbled."
+ },
+ {
+  "passage": "0133",
+  "find": "Jesus Christ,\n\nTHE BLESSED VIRGIN.\n\nshe preserves",
+  "replace": "Jesus Christ, she preserves",
+  "why": "pp. 148-149: running head removed; paragraph joined across the page break."
+ },
+ {
+  "passage": "0133",
+  "find": "III. THE WONDERFUL EFFECTS WHICH THIS DE-\n\nVOTION PRODUCES IN THE SOUL WHICH IS\n\nFAITHFUL TO IT.",
+  "replace": "III. THE WONDERFUL EFFECTS WHICH THIS DEVOTION PRODUCES IN THE SOUL WHICH IS FAITHFUL TO IT.",
+  "why": "p. 149: chapter head (in small capitals over three lines) joined into one paragraph; 'DEVOTION' broken at the line end, joined."
+ },
+ {
+  "passage": "0134",
+  "find": "or as a\n\nTRUE DEVOTION TO\n\nspiteful serpent",
+  "replace": "or as a spiteful serpent",
+  "why": "pp. 149-150: running head removed; paragraph joined across the page break."
+ },
+ {
+  "passage": "0134",
+  "find": "keep it in* the Church",
+  "replace": "keep it in the Church",
+  "why": "p. 150: speck read as '*'."
+ },
+ {
+  "passage": "0134",
+  "find": "\n\nTHE BLESSED VIRGIN.",
+  "replace": "",
+  "why": "p. 151: running head left in the text; removed."
+ },
+ {
+  "passage": "0135",
+  "continues": true,
+  "why": "p. 151: starts mid-sentence ('man, and into the Heart of God'), no indent; continues 0134's paragraph."
+ },
+ {
+  "passage": "0135",
+  "find": "pardon with\n\nTRUE DEVOTION TO\n\ngreat lowliness",
+  "replace": "pardon with great lowliness",
+  "why": "pp. 151-152: running head removed; paragraph joined across the page break."
+ },
+ {
+  "passage": "0136",
+  "find": "with confidence, u Behold Mary",
+  "replace": "with confidence, “ Behold Mary",
+  "why": "p. 152: opening quote read as 'u'."
+ },
+ {
+  "passage": "0136",
+  "find": "Turn mm ego, salvum me fac, — u I am thine, holy Virgin; save me or,",
+  "replace": "Tuus sum ego, salvum me fac, — “ I am thine, holy Virgin; save me:” or,",
+  "why": "p. 152: 'Tuus sum' misread; opening quote read as 'u'; ':”' after 'save me' lost."
+ },
+ {
+  "passage": "0136",
+  "find": "Accepi te in mea, — u I have",
+  "replace": "Accepi te in mea, — “ I have",
+  "why": "p. 152: opening quote read as 'u'."
+ },
+ {
+  "passage": "0136",
+  "find": "Ecce, Domina, scdvatrix mea, fiduciali - ter agam et non timebo, quia fortitude mea,",
+  "replace": "Ecce, Domina, salvatrix mea, fiducialiter agam et non timebo, quia fortitudo mea,",
+  "why": "p. 152: 'salvatrix', 'fortitudo' misread; 'fiducialiter' broken at the line end, joined."
+ },
+ {
+  "passage": "0136",
+  "find": "Tuus\n\nGoogle\n\nTHE BLESSED VIRGIN.\n\nlotus ego sum, et omnia, mea tua surd; 0 virgo glorwsa, super omnia benedicta, ponam te ut sig-naculum",
+  "replace": "Tuus totus ego sum, et omnia mea tua sunt; O virgo gloriosa, super omnia benedicta, ponam te ut signaculum",
+  "why": "pp. 152-153: Google stamp and running head removed, paragraph joined; Latin corrected as printed ('totus', no comma after 'omnia', 'sunt', 'O', 'gloriosa', 'signaculum' joined)."
+ },
+ {
+  "passage": "0136",
+  "find": "dilectio tua. u My dear",
+  "replace": "dilectio tua. “ My dear",
+  "why": "p. 153: opening quote read as 'u'."
+ },
+ {
+  "passage": "0136",
+  "find": "in the Lord … I am",
+  "replace": "in the Lord. . . . I am",
+  "why": "p. 153: print has 'Lord.' then '. . .' at the start of the next line."
+ },
+ {
+  "passage": "0136",
+  "find": "belongs to you; 0 glorious",
+  "replace": "belongs to you; O glorious",
+  "why": "p. 153: 'O' read as '0'."
+ },
+ {
+  "passage": "0137",
+  "find": "cor meum y neque",
+  "replace": "cor meum, neque",
+  "why": "p. 153: comma read as 'y'."
+ },
+ {
+  "passage": "0137",
+  "find": "anima mea, — u Lord",
+  "replace": "anima mea, — “ Lord",
+  "why": "p. 153: opening quote read as 'u'."
+ },
+ {
+  "passage": "0137",
+  "find": "and so all\n\nGoogle\n\nTRUE DEVOTION TO\n\nthe trust you onee had",
+  "replace": "and so all the trust you once had",
+  "why": "pp. 153-154: Google stamp and running head removed, paragraph joined across the page break; 'once' misread."
+ },
+ {
+  "passage": "0138",
+  "find": "anima Marios, ut magnificet Domi - num: sit in singulis spiriius Maries,",
+  "replace": "anima Mariæ, ut magnificet Dominum: sit in singulis spiritus Mariæ,",
+  "why": "p. 154: 'Mariæ' (twice) and 'spiritus' misread; 'Dominum' broken at the line end, joined."
+ },
+ {
+  "passage": "0138",
+  "find": "and fill\n\nGoogle\n\nTHE BLESSED VIRGIN.\n\nthem foil to",
+  "replace": "and fill them full to",
+  "why": "pp. 154-155: Google stamp and running head removed, paragraph joined across the page break; 'full' misread."
+ },
+ {
+  "passage": "0138",
+  "find": "Ut adveniat regnwtn tuum, adveniat regnum Marion",
+  "replace": "Ut adveniat regnum tuum, adveniat regnum Mariæ.",
+  "why": "p. 155: 'regnum' and 'Mariæ.' misread."
+ },
+ {
+  "passage": "0139",
+  "find": "nihil cepimus, — u We have",
+  "replace": "nihil cepimus, — “ We have",
+  "why": "p. 155: opening quote read as 'u'."
+ },
+ {
+  "passage": "0139",
+  "find": "parum, — u You have laboured much, and gained little Jesus",
+  "replace": "parum, — “ You have laboured much, and gained little:” Jesus",
+  "why": "p. 155: opening quote read as 'u'; ':”' after 'little' lost."
+ },
+ {
+  "passage": "0139",
+  "find": "the holy of\n\nTRUE DEVOTION TO\n\nholies",
+  "replace": "the holy of holies",
+  "why": "pp. 155-156: running head removed; paragraph joined across the page break."
+ },
+ {
+  "passage": "0139",
+  "find": "the mould of God Si formam",
+  "replace": "the mould of God:” Si formam",
+  "why": "p. 156: ':”' after 'God' lost."
+ },
+ {
+  "passage": "0140",
+  "find": "from some\n\nGoogle\n\nTHE BLESSED VIRGIN.\n\nblow awkwardly",
+  "replace": "from some blow awkwardly",
+  "why": "pp. 156-157: Google stamp and running head removed; paragraph joined across the page break."
+ },
+ {
+  "passage": "0140",
+  "find": "doingyour actions",
+  "replace": "doing your actions",
+  "why": "p. 157: two words, set tight in print."
+ },
+ {
+  "passage": "0140",
+  "find": "\n\nTRUE DEVOTION TO",
+  "replace": "",
+  "why": "p. 158: running head left in the text; removed."
+ },
+ {
+  "passage": "0029",
+  "continues": true,
+  "why": "p. 33: opens 'crushing his head', the rest of the sentence '… will go the length of' that ends 0028; runs on (missed in part 1's fixes)."
+ },
+ {
+  "passage": "0141",
+  "continues": true,
+  "why": "p. 158: starts 'her distaff' with no indent; continues 0140's last paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0141",
+  "find": "Him. 0 prodigy",
+  "replace": "Him. O prodigy",
+  "why": "p. 158: 'O' read as zero."
+ },
+ {
+  "passage": "0141",
+  "find": "Moreover,\n\nOQle\n\nTHE BLESSED VIRGIN.\n\nshe offers",
+  "replace": "Moreover, she offers",
+  "why": "pp. 158-159: running head and page debris at the page break removed; paragraph joined across the break."
+ },
+ {
+  "passage": "0141",
+  "find": "criminal handB.",
+  "replace": "criminal hands.",
+  "why": "p. 159: 'hands' misread."
+ },
+ {
+  "passage": "0142",
+  "find": "Yon never",
+  "replace": "You never",
+  "why": "p. 159: 'You' misread."
+ },
+ {
+  "passage": "0142",
+  "find": "If you say i Mary,’ she says 6 God.’ St Elizabeth",
+  "replace": "If you say ‘Mary,’ she says ‘God.’ St. Elizabeth",
+  "why": "p. 159: opening quotes read 'i'/'6'; 'St.' has its full stop in print."
+ },
+ {
+  "passage": "0142",
+  "find": "Dominion, —",
+  "replace": "Dominum, —",
+  "why": "p. 159: Latin 'Dominum' misread."
+ },
+ {
+  "passage": "0142",
+  "find": "IV. PARTICULAR PRACTICES OF THIS\n\nDEVOTION.",
+  "replace": "IV. PARTICULAR PRACTICES OF THIS DEVOTION.",
+  "why": "p. 159: chapter head over two lines joined into one paragraph."
+ },
+ {
+  "passage": "0142",
+  "find": "1. External Practices. Although",
+  "replace": "1. External Practices.\n\nAlthough",
+  "why": "p. 159: centred italic head '1. External Practices.' is its own paragraph."
+ },
+ {
+  "passage": "0142",
+  "find": " observ-\n\nTRUE DEVOTION TO",
+  "replace": " observ-",
+  "why": "p. 160: running head at the end of the passage removed; 'observ-' continues in 0143."
+ },
+ {
+  "passage": "0143",
+  "continues": true,
+  "why": "p. 160: starts mid-word with 'ances.' (second half of 'observ-ances', broken at the line end of p. 159); no indent; continues 0142."
+ },
+ {
+  "passage": "0143",
+  "find": "ances. Hcec oportet facere, et illa non omittere - We",
+  "replace": "ances. Hæc oportet facere, et illa non omittere. We",
+  "why": "p. 160: 'Hæc' misread; full stop after 'omittere' read as a dash."
+ },
+ {
+  "passage": "0143",
+  "find": "not, as St Gregory",
+  "replace": "not, as St. Gregory",
+  "why": "p. 160: 'St.' has its full stop in print."
+ },
+ {
+  "passage": "0143",
+  "find": "call 6 exterior’",
+  "replace": "call ‘exterior’",
+  "why": "p. 160: opening quote read as '6'."
+ },
+ {
+  "passage": "0143",
+  "find": "not at present\n\nTHE BLESSED VIRGIN.\n\nerected",
+  "replace": "not at present erected",
+  "why": "pp. 160-161: running head and page debris at the page break removed; paragraph joined across the break."
+ },
+ {
+  "passage": "0144",
+  "find": "or No - verim me",
+  "replace": "or Noverim me",
+  "why": "p. 161: 'Noverim' broken at a line end; joined."
+ },
+ {
+  "passage": "0144",
+  "find": "Ave marie Stella",
+  "replace": "Ave maris stella",
+  "why": "p. 161: 'Ave maris stella' misread (lower-case 's' in print)."
+ },
+ {
+  "passage": "0144",
+  "find": "and works\n\nTRUE DEVOTION TO\n\neach day",
+  "replace": "and works each day",
+  "why": "pp. 161-162: running head and page debris at the page break removed; paragraph joined across the break."
+ },
+ {
+  "passage": "0144",
+  "find": "the Am maris stella, and in addition a Bosary daily, or,. if not a whole Bosary,",
+  "replace": "the Ave maris stella, and in addition a Rosary daily, or, if not a whole Rosary,",
+  "why": "p. 162: 'Ave' and 'Rosary' misread; stray full stop (a speck) after 'or,'."
+ },
+ {
+  "passage": "0145",
+  "find": " they have\n\nTHE BLESSED VIRGIN.",
+  "replace": " they have",
+  "why": "p. 163: running head at the end of the passage removed; the sentence continues in 0146."
+ },
+ {
+  "passage": "0146",
+  "continues": true,
+  "why": "p. 163: starts 'made it.' with no indent; continues 0145's last paragraph."
+ },
+ {
+  "passage": "0146",
+  "find": "sunt, — I am all",
+  "replace": "sunt, — “I am all",
+  "why": "p. 163: opening quotation mark lost."
+ },
+ {
+  "passage": "0146",
+  "find": "and this\n\nTRUE DEVOTION TO",
+  "replace": "and this",
+  "why": "p. 164: running head at the end of the passage removed; continues in 0147."
+ },
+ {
+  "passage": "0147",
+  "continues": true,
+  "why": "p. 164: starts 'woman, according' with no indent; continues 0146's last paragraph."
+ },
+ {
+  "passage": "0147",
+  "find": "Sub tuum presidium",
+  "replace": "Sub tuum præsidium",
+  "why": "p. 164: 'æ' in 'præsidium' as printed."
+ },
+ {
+  "passage": "0147",
+  "find": "benediction.*\n\nTHE BLESSED VIRGIN,\n\nIt is",
+  "replace": "benediction.\n\nIt is",
+  "why": "pp. 164-165: foot-note mark removed (the French note at the foot of pp. 164-165 is not in the text); running head removed. 'It is perfectly' is indented in print, a new paragraph."
+ },
+ {
+  "passage": "0147",
+  "find": "Let us say\n\nTRUE DEVOTION TO",
+  "replace": "Let us say",
+  "why": "p. 166: running head at the end of the passage removed; continues in 0148."
+ },
+ {
+  "passage": "0148",
+  "continues": true,
+  "why": "p. 166: starts 'the same of the irons' with no indent; continues 0147's last paragraph."
+ },
+ {
+  "passage": "0148",
+  "find": "They set ns at",
+  "replace": "They set us at",
+  "why": "p. 166: 'us' misread."
+ },
+ {
+  "passage": "0148",
+  "find": "constraint* like",
+  "replace": "constraint, like",
+  "why": "p. 166: comma read as '*'."
+ },
+ {
+  "passage": "0148",
+  "find": "in vinoulis charitatis, — u I will",
+  "replace": "in vinculis charitatis, — “I will",
+  "why": "p. 166: 'vinculis' misread; opening quote read as 'u'."
+ },
+ {
+  "passage": "0148",
+  "find": "of the\n\nGoogle\n\nTHE BLESSED VIRGIN.",
+  "replace": "of the",
+  "why": "p. 167: Google stamp and running head at the end of the passage removed; continues in 0149."
+ },
+ {
+  "passage": "0149",
+  "continues": true,
+  "why": "p. 167: starts 'perfect renewal' with no indent; continues 0148's last paragraph."
+ },
+ {
+  "passage": "0149",
+  "find": "renewal lie has",
+  "replace": "renewal he has",
+  "why": "p. 167: 'he' misread."
+ },
+ {
+  "passage": "0149",
+  "find": "charitatis. 0 my dear",
+  "replace": "charitatis. O my dear",
+  "why": "p. 167: 'O' read as zero."
+ },
+ {
+  "passage": "0149",
+  "find": "and let us\n\nTRUE DEVOTION TO",
+  "replace": "and let us",
+  "why": "p. 168: running head at the end of the passage removed; continues in 0150."
+ },
+ {
+  "passage": "0150",
+  "continues": true,
+  "why": "p. 168: starts 'cast far from us' with no indent; continues 0149's last paragraph."
+ },
+ {
+  "passage": "0150",
+  "find": "Dirum - pamus",
+  "replace": "Dirumpamus",
+  "why": "p. 168: 'Dirumpamus' broken at a line end; joined."
+ },
+ {
+  "passage": "0150",
+  "find": "and eur neck",
+  "replace": "and our neck",
+  "why": "p. 168: 'our' misread (a speck on the o)."
+ },
+ {
+  "passage": "0150",
+  "find": "et ne atjicias concilia mea",
+  "replace": "et ne abjicias consilia mea",
+  "why": "p. 168: Latin 'abjicias consilia' misread."
+ },
+ {
+  "passage": "0150",
+  "find": "ad me - ipsum",
+  "replace": "ad meipsum",
+  "why": "p. 168: 'meipsum' broken at a line end ('me-/ipsum'); joined."
+ },
+ {
+  "passage": "0150",
+  "find": "Christ, u the chained",
+  "replace": "Christ, “the chained",
+  "why": "p. 168: opening quote read as 'u'."
+ },
+ {
+  "passage": "0150",
+  "find": "their feet* Father\n\nGoogle\n\nTHE BLESSED VIRGIN.\n\nVincent",
+  "replace": "their feet. Father Vincent",
+  "why": "pp. 168-169: full stop read as '*'; running head and page debris at the page break removed; paragraph joined across the break."
+ },
+ {
+  "passage": "0150",
+  "find": "publicl j drag",
+  "replace": "publicly drag",
+  "why": "p. 169: 'publicly' misread."
+ },
+ {
+  "passage": "0151",
+  "find": "which choice\n\nTRUE DEVOTION TO\n\nwas made",
+  "replace": "which choice was made",
+  "why": "pp. 169-170: running head and page debris at the page break removed; paragraph joined across the break."
+ },
+ {
+  "passage": "0151",
+  "find": "say < the slave of Jesus in Mary,’ c the slavery of Mary in Jesus.’",
+  "replace": "say ‘the slave of Jesus in Mary,’ ‘the slavery of Mary in Jesus.’",
+  "why": "p. 170: opening quotes read as '<' and 'c'."
+ },
+ {
+  "passage": "0151",
+  "find": "‘ the slavery of the holy Virgin but I think it is better to say 6 the slave",
+  "replace": "‘ the slavery of the holy Virgin;’ but I think it is better to say ‘the slave",
+  "why": "p. 170: lost ';’' after 'Virgin'; opening quote read as '6'."
+ },
+ {
+  "passage": "0151",
+  "find": "in Si Sulpice",
+  "replace": "in St. Sulpice",
+  "why": "p. 170: 'St.' misread."
+ },
+ {
+  "passage": "0152",
+  "find": "to say L the slavery",
+  "replace": "to say ‘the slavery",
+  "why": "p. 170: opening quote read as 'L'."
+ },
+ {
+  "passage": "0152",
+  "find": "going to Tours;\n\nGoogle\n\nTHE BLESSED VIRGIN.\n\nthat he",
+  "replace": "going to Tours; that he",
+  "why": "pp. 170-171: running head and page debris at the page break removed; paragraph joined across the break."
+ },
+ {
+  "passage": "0152",
+  "find": "and that 'Tours only",
+  "replace": "and that Tours only",
+  "why": "p. 171: a speck before 'Tours' read as a quote mark; the print has none."
+ },
+ {
+  "passage": "0152",
+  "find": "residing mid reigning",
+  "replace": "residing and reigning",
+  "why": "p. 171: 'and' misread."
+ },
+ {
+  "passage": "0152",
+  "find": "men, u 0 Jesus",
+  "replace": "men, “O Jesus",
+  "why": "p. 171: opening quote read as 'u', 'O' as zero."
+ },
+ {
+  "passage": "0153",
+  "find": "Lord Jems of Mary, and our Blessed Lady Mary of Jems.",
+  "replace": "Lord Jesus of Mary, and our Blessed Lady Mary of Jesus.",
+  "why": "p. 171: 'Jesus' misread twice."
+ },
+ {
+  "passage": "0153",
+  "find": "stop now. to explain",
+  "replace": "stop now to explain",
+  "why": "p. 171: a speck after 'now' read as a full stop."
+ },
+ {
+  "passage": "0153",
+  "find": "the Word.\n\nGoogle\n\nTKUE DEVOTION TO",
+  "replace": "the Word.",
+  "why": "p. 172: Google stamp and running head at the end of the passage removed."
+ },
+ {
+  "passage": "0154",
+  "continues": true,
+  "why": "p. 172: 'I will content myself' is set flush with no indent; continues 0153's last paragraph ('The time would not permit me ...')."
+ },
+ {
+  "passage": "0154",
+  "find": "Jesus ingrediens vnundum dicit, Ecce venio, ut fa-dam voluntatem tuam.",
+  "replace": "Jesus ingrediens mundum dicit, Ecce venio, ut faciam voluntatem tuam.",
+  "why": "p. 172: Latin 'mundum' misread; 'faciam' broken at a line end and misread."
+ },
+ {
+  "passage": "0154",
+  "find": "cum fidudd ad thronum gratia.",
+  "replace": "cum fiduciâ ad thronum gratiæ.",
+  "why": "p. 172: Latin 'fiduciâ' and 'gratiæ' misread (accent and ligature as printed)."
+ },
+ {
+  "passage": "0154",
+  "find": "Magnificentia Dd,",
+  "replace": "Magnificentia Dei,",
+  "why": "p. 172: 'Dei' misread."
+ },
+ {
+  "passage": "0154",
+  "find": "solummodb ibi magnijicus Do -\n\nTHE BLESSED VIRGIN.\n\nminus.",
+  "replace": "solummodò ibi magnificus Dominus.",
+  "why": "pp. 172-173: 'solummodò' and 'magnificus' misread; running head removed and 'Do-minus' joined across the page break."
+ },
+ {
+  "passage": "0154",
+  "find": "His glory' for",
+  "replace": "His glory for",
+  "why": "p. 173: stray quote mark."
+ },
+ {
+  "passage": "0155",
+  "find": "(the Ajigelical Salutation)",
+  "replace": "(the Angelical Salutation)",
+  "why": "p. 173: 'Angelical' misread."
+ },
+ {
+  "passage": "0155",
+  "find": "Jesus Christ,\n\nTRUE DEVOTION TO\n\nthe Fruit",
+  "replace": "Jesus Christ, the Fruit",
+  "why": "pp. 173-174: running head and page debris at the page break removed; paragraph joined across the break."
+ },
+ {
+  "passage": "0156",
+  "find": "Alan de la Boche",
+  "replace": "Alan de la Roche",
+  "why": "p. 174: 'Roche' misread."
+ },
+ {
+  "passage": "0156",
+  "find": "Scias enim et securh intelligas et inde lath omnibus",
+  "replace": "Scias enim et securè intelligas et inde latè omnibus",
+  "why": "p. 174: Latin 'securè', 'latè' misread (accents as printed)."
+ },
+ {
+  "passage": "0156",
+  "find": "propinquum cetemce damnationis horrere et acediari 7 ac",
+  "replace": "propinquum æternæ damnationis horrere et acediari, ac",
+  "why": "p. 174: 'æternæ' misread; comma read as '7'."
+ },
+ {
+  "passage": "0156",
+  "find": "at onc$ terrible",
+  "replace": "at once terrible",
+  "why": "p. 174: 'once' misread."
+ },
+ {
+  "passage": "0156",
+  "find": "That\n\nGoogle\n\nTHE BLISSED VIRGIN.\n\nis their horror. They would rather wear a ser* pent",
+  "replace": "That is their horror. They would rather wear a serpent",
+  "why": "pp. 174-175: running head and page debris at the page break removed; paragraph joined across the break. 'serpent' joined at the line end."
+ },
+ {
+  "passage": "0157",
+  "find": "others. 0 predestinate",
+  "replace": "others. O predestinate",
+  "why": "p. 175: 'O' read as zero."
+ },
+ {
+  "passage": "0157",
+  "find": "Our Father.,It is",
+  "replace": "Our Father. It is",
+  "why": "p. 175: a speck in the margin read as a comma."
+ },
+ {
+  "passage": "0157",
+  "find": "an archangel,\n\nGoogle\n\nTRUE DEVOTION TO\n\nin order",
+  "replace": "an archangel, in order",
+  "why": "pp. 175-176: running head and page debris at the page break removed; paragraph joined across the break."
+ },
+ {
+  "passage": "0157",
+  "find": "secret eharms",
+  "replace": "secret charms",
+  "why": "p. 176: 'charms' misread."
+ },
+ {
+  "passage": "0158",
+  "find": "with saying *the Little",
+  "replace": "with saying the Little",
+  "why": "p. 176: a speck before 'the' read as '*'."
+ },
+ {
+  "passage": "0158",
+  "find": "but & whole",
+  "replace": "but a whole",
+  "why": "p. 176: 'a' misread."
+ },
+ {
+  "passage": "0158",
+  "find": "eternal bene-\n\nGoogle\n\nTHE BLESSED VIRGIN.\n\ndictions in heaven: qui seminal in benedictionibus, de benedictionibus et metet",
+  "replace": "eternal benedictions in heaven: qui seminat in benedictionibus, de benedictionibus et metet.",
+  "why": "pp. 176-177: running head and page debris at the page break removed; paragraph joined across the break. 'bene-dictions' joined; Latin 'seminat' misread; lost final full stop."
+ },
+ {
+  "passage": "0159",
+  "find": "fly when\n\nTBUE DEVOTION TO\n\nthey hear",
+  "replace": "fly when they hear",
+  "why": "pp. 177-178: running head and page debris at the page break removed; paragraph joined across the break."
+ },
+ {
+  "passage": "0159",
+  "find": "Fecit potentiam inbrachio suo, dispersit superbos mente cordis suu",
+  "replace": "Fecit potentiam in brachio suo, dispersit superbos mente cordis sui.",
+  "why": "p. 178: 'in brachio' run together; 'sui.' misread."
+ },
+ {
+  "passage": "0159",
+  "find": "those who\n\nwish to be perfect.",
+  "replace": "those who wish to be perfect.",
+  "why": "p. 178: centred italic head over two lines joined into one paragraph."
+ },
+ {
+  "passage": "0160",
+  "find": "by Mary, icith Mary,",
+  "replace": "by Mary, with Mary,",
+  "why": "p. 178: italic 'with' misread."
+ },
+ {
+  "passage": "0160",
+  "find": "Qui spiritu Pei aguntur, ii sunt filii Pei.",
+  "replace": "Qui spiritu Dei aguntur, ii sunt filii Dei.",
+  "why": "p. 178: Latin 'Dei' misread twice."
+ },
+ {
+  "passage": "0160",
+  "find": "the children\n\nGoogle\n\nTHE BLESSED VIRGIN.",
+  "replace": "the children",
+  "why": "p. 179: Google stamp and running head at the end of the passage removed; continues in 0161."
+ },
+ {
+  "passage": "0161",
+  "continues": true,
+  "why": "p. 179: starts 'of Mary, and consequently' with no indent; continues 0160's last paragraph."
+ },
+ {
+  "passage": "0161",
+  "find": "Sit in singulis Marks anima, ut magnijicet Dominum; sit in singulis spiritus Marries, ut exsuUet in Deo",
+  "replace": "Sit in singulis Mariæ anima, ut magnificet Dominum; sit in singulis spiritus Mariæ, ut exsultet in Deo",
+  "why": "p. 179: Latin 'Mariæ' (twice, ligature as printed), 'magnificet', 'exsultet' misread."
+ },
+ {
+  "passage": "0161",
+  "find": "to rejoioe in God",
+  "replace": "to rejoice in God",
+  "why": "p. 179: 'rejoice' misread."
+ },
+ {
+  "passage": "0161",
+  "find": "odour of sanctify,",
+  "replace": "odour of sanctity,",
+  "why": "p. 179: 'sanctity' misread."
+ },
+ {
+  "passage": "0161",
+  "find": "hearing Masp,",
+  "replace": "hearing Mass,",
+  "why": "p. 179: 'Mass' misread."
+ },
+ {
+  "passage": "0161",
+  "find": "we must de-\n\nGoogle\n\nTRUE DEVOTION TO",
+  "replace": "we must de-",
+  "why": "p. 180: Google stamp and running head at the end of the passage removed; 'de-' continues in 0162."
+ },
+ {
+  "passage": "0162",
+  "continues": true,
+  "why": "p. 180: starts mid-word with 'liver' (second half of 'de-liver', broken at the line end of p. 179); continues 0161's last paragraph."
+ },
+ {
+  "passage": "0162",
+  "find": "which always t follows",
+  "replace": "which always follows",
+  "why": "p. 180: a speck in the margin read as 't'."
+ },
+ {
+  "passage": "0162",
+  "find": "of every virtue\n\nTHE BLESSED VIRGIN.",
+  "replace": "of every virtue",
+  "why": "p. 181: running head at the end of the passage removed; continues in 0163."
+ },
+ {
+  "passage": "0163",
+  "continues": true,
+  "why": "p. 181: starts 'and perfection' with no indent; continues 0162's last paragraph."
+ },
+ {
+  "passage": "0163",
+  "find": "paradise, riches,\n\nTRUE DEVOTION 10",
+  "replace": "paradise, riches,",
+  "why": "p. 182: running head (and signature 'O' debris) at the end of the passage removed; continues in 0164."
+ },
+ {
+  "passage": "0164",
+  "continues": true,
+  "why": "p. 182: starts 'beauties, rarities' with no indent; continues 0163's last paragraph."
+ },
+ {
+  "passage": "0164",
+  "find": "hand of Grod,",
+  "replace": "hand of God,",
+  "why": "p. 182: 'God' misread."
+ },
+ {
+  "passage": "0164",
+  "find": "and varions blossoms",
+  "replace": "and various blossoms",
+  "why": "p. 182: 'various' misread."
+ },
+ {
+  "passage": "0164",
+  "find": "the iron that\n\nTHE BLESSED VIBGIX.\n\nis cast into it is changed, by exoessive heat",
+  "replace": "the iron that is cast into it is changed, by excessive heat",
+  "why": "pp. 182-183: running head and page debris at the page break removed; paragraph joined across the break. 'excessive' misread."
+ },
+ {
+  "passage": "0164",
+  "find": "from the earth* and",
+  "replace": "from the earth, and",
+  "why": "p. 183: comma read as '*'."
+ },
+ {
+  "passage": "0164",
+  "find": "also stylet the",
+  "replace": "also styles the",
+  "why": "p. 183: 'styles' misread."
+ },
+ {
+  "passage": "0164",
+  "find": "leaves it By it He eame",
+  "replace": "leaves it. By it He came",
+  "why": "p. 183: lost full stop; 'came' misread."
+ },
+ {
+  "passage": "0165",
+  "find": "Hortus con -\n\nGoogle\n\nTBUE DEVOTION TO\n\nclusus, soror mea sponsa, hortus conclusus, fans signatus;",
+  "replace": "Hortus conclusus, soror mea sponsa, hortus conclusus, fons signatus;",
+  "why": "pp. 183-184: running head and page debris at the page break removed; paragraph joined across the break. 'con-clusus' joined; Latin 'fons' misread."
+ },
+ {
+  "passage": "0166",
+  "find": "do every thing\n\nTHE BLESSED VIRGIN.",
+  "replace": "do every thing",
+  "why": "p. 185: running head at the end of the passage removed; continues in 0167."
+ },
+ {
+  "passage": "0167",
+  "continues": true,
+  "why": "p. 185: starts 'for her, as a servant' with no indent; continues 0166's last paragraph."
+ },
+ {
+  "passage": "0167",
+  "find": "You must renounce 1 86\n\nTRUE DEVOTION' TO",
+  "replace": "You must renounce",
+  "why": "p. 186: page number and running head at the end of the passage removed; continues in 0168."
+ },
+ {
+  "passage": "0168",
+  "continues": true,
+  "why": "p. 186: starts 'your corrupt interior' with no indent; continues 0167's last paragraph (the numbered 'Before Communion' paragraph)."
+ },
+ {
+  "passage": "0168",
+  "find": "Tuns totus ego mm, et omma mea tua mnt, — I am",
+  "replace": "Tuus totus ego sum, et omnia mea tua sunt, — I am",
+  "why": "p. 186: Latin 'Tuus', 'sum', 'omnia', 'sunt' misread."
+ },
+ {
+  "passage": "0168",
+  "find": "Deus in medio ejas r non commovebitwr. Yon will",
+  "replace": "Deus in medio ejus, non commovebitur. You will",
+  "why": "p. 186: Latin 'ejus,' and 'commovebitur' misread; 'You' misread."
+ },
+ {
+  "passage": "0168",
+  "find": "and that yon will honour",
+  "replace": "and that you will honour",
+  "why": "p. 186: 'you' misread."
+ },
+ {
+  "passage": "0168",
+  "find": "ask her\n\nGoogle\n\nTHE BLESSED VIRGIN.\n\nfor her heart by these tender words: Aceipio te in mea <mni% praibe mihi cor timm, 0 Maria!",
+  "replace": "ask her for her heart by these tender words: Accipio te in mea omnia, præbe mihi cor tuum, O Maria!",
+  "why": "pp. 186-187: running head and page debris at the page break removed; paragraph joined across the break. Latin line re-transcribed: 'Accipio', 'omnia,', 'præbe' (ligature as printed), 'tuum', 'O' misread."
+ },
+ {
+  "passage": "0169",
+  "find": "receiving Je3us Christ",
+  "replace": "receiving Jesus Christ",
+  "why": "p. 187: 'Jesus' misread."
+ },
+ {
+  "passage": "0169",
+  "find": "into the house, of His",
+  "replace": "into the house of His",
+  "why": "p. 187: a speck after 'house' read as a comma."
+ },
+ {
+  "passage": "0169",
+  "find": "Tmui eum, nec dimittam donee introdueam ilium in domum matris meee, et in cubiculum genitrids meoe (Cant. iii. 4).",
+  "replace": "Tenui eum, nec dimittam donec introducam illum in domum matris meæ, et in cubiculum genitricis meæ (Cant. iii. 4).",
+  "why": "p. 187: Latin re-transcribed: 'Tenui', 'donec', 'introducam', 'illum', 'meæ' (twice), 'genitricis' misread."
+ },
+ {
+  "passage": "0169",
+  "find": "Surge, Domine > in requiem tuam, tu et area sanctificationis tuas.",
+  "replace": "Surge, Domine, in requiem tuam, tu et arca sanctificationis tuæ.",
+  "why": "p. 187: comma read as '>'; Latin 'arca', 'tuæ' misread."
+ },
+ {
+  "passage": "0169",
+  "find": "put no con-\n\nTBUE DEVOTION TO\n\nfidence",
+  "replace": "put no confidence",
+  "why": "pp. 187-188: running head and page debris at the page break removed; paragraph joined across the break. 'con-fidence' joined."
+ },
+ {
+  "passage": "0169",
+  "find": "only in Maly,",
+  "replace": "only in Mary,",
+  "why": "p. 188: 'Mary' misread."
+ },
+ {
+  "passage": "0170",
+  "find": "Domine non mm dignus",
+  "replace": "Domine non sum dignus",
+  "why": "p. 188: Latin 'sum' misread."
+ },
+ {
+  "passage": "0170",
+  "find": "Hcec mea maxima fducia, hcec tota ratio spei mece.",
+  "replace": "Hæc mea maxima fiducia, hæc tota ratio spei meæ.",
+  "why": "p. 188: Latin 'Hæc', 'fiducia', 'hæc', 'meæ' misread."
+ },
+ {
+  "passage": "0170",
+  "find": "will love Hinrx\n\nTHE BLESSED YIBGIN.",
+  "replace": "will love Him",
+  "why": "p. 189: 'Him' misread; running head at the end of the passage removed; continues in 0171."
+ },
+ {
+  "passage": "0171",
+  "continues": true,
+  "why": "p. 189: starts 'perfectly, will embrace' with no indent; continues 0170's last paragraph."
+ },
+ {
+  "passage": "0171",
+  "find": "veriite.",
+  "replace": "venite.",
+  "why": "p. 189: Latin 'venite' misread."
+ },
+ {
+  "passage": "0171",
+  "find": "Ne respirias, Domine, peccata mea, — 66 Lord, look not at my sins Sed oculi tui videant ceguitates Marice, — u But",
+  "replace": "Ne respicias, Domine, peccata mea, — “Lord, look not at my sins;” Sed oculi tui videant æquitates Mariæ, — “But",
+  "why": "p. 189: Latin 'respicias', 'æquitates', 'Mariæ' misread; opening quotes read as '66'/'u'; lost ';”' after 'sins'."
+ },
+ {
+  "passage": "0171",
+  "find": "merits of Mary and then",
+  "replace": "merits of Mary:” and then",
+  "why": "p. 189: lost ':”' after 'Mary'."
+ },
+ {
+  "passage": "0171",
+  "find": "Inirmcus homo",
+  "replace": "Inimicus homo",
+  "why": "p. 189: Latin 'Inimicus' misread."
+ },
+ {
+  "passage": "0171",
+  "find": "these sins or you",
+  "replace": "these sins;” or you",
+  "why": "p. 189: lost ';”' after 'sins'."
+ },
+ {
+  "passage": "0171",
+  "find": "Te opor - tet crescere, me autem minuij —",
+  "replace": "Te oportet crescere, me autem minui, —",
+  "why": "p. 189: 'oportet' broken at a line end, joined; 'minui,' misread."
+ },
+ {
+  "passage": "0171",
+  "find": "and I must\n\nTRUE DEVOTION TO\n\nbe still less' than I have been.” Cresdte et rmd-tiptieaminij — “ 0 Jesus",
+  "replace": "and I must be still less than I have been.” Crescite et multiplicamini, — “O Jesus",
+  "why": "pp. 189-190: running head and page debris at the page break removed; paragraph joined across the break. a speck after 'less' read as a quote; Latin 'Crescite et multiplicamini,' misread ('mul-tiplicamini' broken at a line end); 'O' read as zero."
+ },
+ {
+  "passage": "0172",
+  "find": "Holy Ghost famishes",
+  "replace": "Holy Ghost furnishes",
+  "why": "p. 190: 'furnishes' misread."
+ },
+ {
+  "passage": "0172",
+  "find": "leave Mary to aot for",
+  "replace": "leave Mary to act for",
+  "why": "p. 190: 'act' misread."
+ },
+ {
+  "passage": "0172",
+  "find": "seeing, tastr ing,",
+  "replace": "seeing, tasting,",
+  "why": "p. 190: 'tasting' broken at a line end; joined."
+ },
+ {
+  "passage": "0172",
+  "find": "Justus mem ex fide vmL",
+  "replace": "Justus meus ex fide vivit.",
+  "why": "p. 190: Latin 'meus' (smudged in print) and 'vivit.' misread."
+ },
+ {
+  "passage": "0172",
+  "find": "CONSECRATION OP OURSELVES TO JESUS CHRIST,\n\nTHE INCARNATE WISDOM, BY THE HANDS OP\n\nMARY.",
+  "replace": "CONSECRATION OF OURSELVES TO JESUS CHRIST, THE INCARNATE WISDOM, BY THE HANDS OF MARY.",
+  "why": "p. 190: head printed in small capitals over three lines; joined into one paragraph; 'OF' misread twice."
+ },
+ {
+  "passage": "0172",
+  "find": "0 Eternal and Incarnate Wisdom I 0 sweetest",
+  "replace": "O Eternal and Incarnate Wisdom! O sweetest",
+  "why": "p. 190: 'O' read as zero twice; '!' read as 'I'."
+ },
+ {
+  "passage": "0172",
+  "find": "also in\n\nTHE BLBSSE& VIRGIN.\n\nthe Virginal",
+  "replace": "also in the Virginal",
+  "why": "pp. 190-191: running head and page debris at the page break removed; paragraph joined across the break."
+ },
+ {
+  "passage": "0173",
+  "find": "under God.\n\nTRUE DEVOTION TO\n\nI salute",
+  "replace": "under God.\n\nI salute",
+  "why": "p. 192: running head removed; 'I salute thee' is indented in print, a new paragraph."
+ },
+ {
+  "passage": "0174",
+  "find": "Receive, 0 benignant",
+  "replace": "Receive, O benignant",
+  "why": "p. 192: 'O' read as zero."
+ },
+ {
+  "passage": "0174",
+  "find": "I protest\n\nGoogle\n\nTHE BLESSED VIRGIN.\n\nthat I wish",
+  "replace": "I protest that I wish",
+  "why": "pp. 192-193: running head and page debris at the page break removed; paragraph joined across the break."
+ },
+ {
+  "passage": "0174",
+  "find": "0 admirable Mother",
+  "replace": "O admirable Mother",
+  "why": "p. 193: 'O' read as zero."
+ },
+ {
+  "passage": "0174",
+  "find": "receive me. 0 Mother",
+  "replace": "receive me. O Mother",
+  "why": "p. 193: 'O' read as zero."
+ },
+ {
+  "passage": "0174",
+  "find": "thou teaehest",
+  "replace": "thou teachest",
+  "why": "p. 193: 'teachest' misread."
+ },
+ {
+  "passage": "0174",
+  "find": "0 faithful Virgin",
+  "replace": "O faithful Virgin",
+  "why": "p. 193: 'O' read as zero."
+ },
+ {
+  "passage": "0174",
+  "find": "intelliget hsec?",
+  "replace": "intelliget hæc?",
+  "why": "p. 193: Latin 'hæc' misread."
+ },
+ {
+  "passage": "0174",
+  "find": "“ Who can receive this, let him receive it. Who is wise",
+  "replace": "“ Who can receive this, let him receive it.\n\nWho is wise",
+  "why": "p. 193: the English is printed as two centred lines, like the Latin over it; kept as two lines."
+ },
+ {
+  "passage": "0174",
+  "find": "\n\nlonpox: PRINTED BY ROBSON, LEVEY, AND FRANRLYN, Great New*fetreet and Fetter Lane.",
+  "replace": "",
+  "why": "p. 193: printer's line ('LONDON: PRINTED BY ROBSON, LEVEY, AND FRANKLYN, Great New-street and Fetter Lane.') is not text; removed."
  }
 ]
