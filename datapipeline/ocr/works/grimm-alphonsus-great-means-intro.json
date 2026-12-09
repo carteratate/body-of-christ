@@ -1,0 +1,32 @@
+{
+ "work": "grimm-alphonsus-great-means-intro",
+ "title": "The Great Means of Salvation and of Perfection, Centenary Edition vol. III (Benziger, 1886), Introduction pp. 20–21, from the Better World Books copy (the Toronto scan lacks this leaf)",
+ "scan": "bwb_W9-CTR-079",
+ "djvu_xml": "theologians/bwb_W9-CTR-079/bwb_W9-CTR-079_djvu.xml",
+ "page_numbers": "theologians/bwb_W9-CTR-079/bwb_W9-CTR-079_page_numbers.json",
+ "pages": [
+  "20",
+  "21"
+ ],
+ "leaf_pages": {
+  "21": "20",
+  "22": "21"
+ },
+ "layout": "single-column",
+ "lost_hyphens": false,
+ "baseline": {
+  "path": "medieval/on-loving-god.xml",
+  "start": "^Hitherto you have been wont to seek prayers",
+  "end": "^1:6 16:2"
+ },
+ "names": [],
+ "check_note": "Each passage is about 350 words of the Centenary Edition's English of St. Alphonsus de Liguori's The Great Means of Salvation and of Perfection (ed. Eugene Grimm), headings included: Alphonsus's dedication, each work, part, chapter and section's number and title as printed, and his hymns line by line. Left out on purpose: running heads and page numbers, the notes at the foot of the page (the editor's notes and Alphonsus's Latin sources) and the marks that call them, the editor's Notice, the contents, the index and library stamps. Judge only the words of the translation and its headings.",
+ "model": "claude-sonnet-5-5",
+ "ceiling_usd": 2.0,
+ "sample": {
+  "fraction": 0.25,
+  "minimum": 5,
+  "maximum": 20,
+  "unit": "work"
+ }
+}
