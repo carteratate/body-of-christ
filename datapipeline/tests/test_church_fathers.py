@@ -2000,13 +2000,18 @@ def test_bede_builds_the_history_without_the_editors_matter(bede):
     import re
     assert (bede.title, bede.author) == ("The Ecclesiastical History of the English Nation", "Bede")
     labels = list(dict.fromkeys(p.chapter_label for p in bede.passages))
-    assert len(labels) == 138
-    assert labels[0] == ("Book I, Chapter I. Of the Situation of Britain and Ireland, and of "
+    # CCEL's 138 chapters, and Bede's preface and Book I ch. 7 and Book V ch. 6, which its
+    # copy lacks, from Gutenberg's text of the same translation (`ingest.bede`).
+    assert len(labels) == 141
+    assert labels[0] == "Preface"
+    assert labels[1] == ("Book I, Chapter I. Of the Situation of Britain and Ireland, and of "
                          "their ancient inhabitants")
+    assert labels[7] == "Book I, Chapter VII. The Passion of St. Alban and his companions"
+    assert any(label.startswith("Book V, Chapter VI. How, both by his prayers") for label in labels)
     # The printed head, not CCEL's div title, which stops at "the islands Orcades" (the label
     # is cut only at its own length), and no editor's date.
-    assert "Orcades into subjection to the Roman empire" in labels[2]
-    assert labels[1] == ("Book I, Chapter II. How Caius Julius Caesar was the first Roman "
+    assert "Orcades into subjection to the Roman empire" in labels[3]
+    assert labels[2] == ("Book I, Chapter II. How Caius Julius Caesar was the first Roman "
                          "that came into Britain")
     text = "\n".join(p.content for p in bede.passages)
     # Every bracket is Sellar's; the unclosed note on Armorica is closed and cut.
@@ -2018,3 +2023,6 @@ def test_bede_builds_the_history_without_the_editors_matter(bede):
     assert not re.search(r"(Utta|Cyneburg|animal),\d", text)
     assert "In the year 737, an excessive drought" not in text
     assert text.rstrip().endswith("appear for ever before Thy face.")
+    assert bede.passages[0].content.startswith("To the most glorious king Ceolwulf.")
+    assert "And fruitful Britain noble Alban rears." in text      # Fortunatus's line, I 7
+    assert "[pg" not in text

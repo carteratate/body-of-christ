@@ -33,7 +33,7 @@ from ingest.common import (_block_text, _build_parent_map, _cf_skippable, _strip
 from ingest.editorial import (PLAIN_CALLERS, RULE_LINE, Editor, Removed, _cut_brackets, _norm,
                                _record, span_sha1, strip_editorial_lines)
 from ingest.editorial_keep import QuoteEdit, kept_quotes
-from ingest import npnf204, npnf205, npnf206, npnf209, stromata_chadwick
+from ingest import bede, npnf204, npnf205, npnf206, npnf209, stromata_chadwick
 from ingest.thml_doc import (LABEL_MAX_CHARS, ChapterPlan, _chapter_label, _clip,
                              distinct_titles, make_doc)
 
@@ -1789,6 +1789,8 @@ def _bede_head(filename, elem, parent_map=None) -> _Head:
     ("[54 BCE]", rule G), after its book ("Book I, Chapter III")."""
     h3 = elem.find("h3")
     head = " ".join("".join(h3.itertext()).split()) if h3 is not None else _attr_title(elem)
+    if head == "PREFACE":
+        return _Head(None, "Preface", [])      # Bede's, to King Ceolwulf (`ingest.bede`)
     m = _BEDE_CHAPTER.match(head)
     if m is None:
         raise ValueError(f"{elem.get('id')}: no chapter in {head!r}")
@@ -3334,6 +3336,9 @@ def build_documents(path: str) -> list[Document]:
     root = _read_root(path)
     parent_map = _build_parent_map(root)
     docs: list[Document] = []
+    if filename == bede.FILE:
+        # The preface and the two chapters CCEL's copy lacks, from Gutenberg's text.
+        bede.prepare(root, parent_map, os.path.dirname(path))
 
     if filename in VOLUME_WORKS:
         docs = _volume_documents(filename, root, parent_map)
