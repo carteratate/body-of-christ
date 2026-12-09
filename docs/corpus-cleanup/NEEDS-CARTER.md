@@ -667,5 +667,6 @@ When Carter answers an entry, the implementer adds a line under it, `Answered <Y
 - **R6, 5.2 and 5.6c** [Phase 5, some earlier]. All correspondence with rights holders: CCEL, ecatholic2000.com, NINS for the Newman Reader, and the Aquinas Institute if its Summa contra Gentiles text is used.
 
 - **5.6a (John Damascene, Allies's *On Holy Images*)** [Phase 5, with NPNF2 1–3's rule A calls]. Damascene's Part III quotes Socrates's *Church History* (I 18, Constantine closing the temples) and Theodoret's *Religious History* (the Life of Simeon Stylites, small images of him in Rome). Both are held out of the build until you decide rule A for Socrates and Theodoret, as you asked for NPNF2 1–3. When you do, a testimony you keep is one `TESTIMONIES` entry's writer filled in (`ingest/damascene_allies.py`).
+  Answered 2026-12-09: both are built (Decision log "Rule A: Rufinus, Socrates, Sozomen and Theodoret (5.6a)").
 
 - **5.6a (John Damascene, Allies's *On Holy Images*)** [Phase 5, before this PR's publish]. Provisional, following precedent: the sermons are dated "about 727" from Allies's preface (Quasten does not reach Damascene; later scholarship puts them nearer 740); the *Commentary on Isaiah* is credited to Basil with certainty `disputed`; the Acts of Maximus and the Life of Mary of Egypt are credited Anonymous. Recommended answer: keep as built.

@@ -56,7 +56,7 @@ def test_testimonies_are_works_of_their_writers(docs):
     images = docs[d.IMAGES.slug]
     works = {w.work_key: w for w in images.works}
     built = [t for part in d.TESTIMONIES.values() for t in part if t.writer]
-    assert len(works) == len(built) == 61
+    assert len(works) == len(built) == 63
     by_title = {w.title: w for w in works.values()}
     assert by_title["St Denis the Areopagite. From his Letter to Bishop Titus."].author == \
         "Pseudo-Dionysius"
@@ -73,15 +73,17 @@ def test_testimonies_are_works_of_their_writers(docs):
     assert commentary and all(p.work_key is None for p in commentary)
 
 
-def test_rule_a_and_held_writers_are_not_built(docs):
+def test_rule_a_writers_are_not_built_and_the_held_ones_are(docs):
     text = "\n".join(p.content for p in docs[d.IMAGES.slug].passages)
     titles = " ".join(w.title for w in docs[d.IMAGES.slug].works)
-    for name in ("Socrates", "Theodore, Bishop of Cyrus", "Eusebius"):
-        assert name not in titles
-    # Their quotations go with their headings.
-    assert "After this the Emperor Constantine, being most zealous" not in text
-    assert "It is superfluous to speak of Italy" not in text
+    authors = {w.author for w in docs[d.IMAGES.slug].works}
+    # Eusebius is out under rule A, his quotation with its heading.
+    assert "Eusebius" not in titles
     assert "Hence, even now the inhabitants cherish the place" not in text
+    # Socrates and Theodoret, held until Carter's call (9 Dec 2026), are built.
+    assert {"Socrates Scholasticus", "Theodoret of Cyrus"} <= authors
+    assert "After this the Emperor Constantine, being most zealous" in text
+    assert "It is superfluous to speak of Italy" in text
     skipped = []
     d.sections(d.IMAGES, skipped=skipped)
-    assert len(skipped) == 3 and all(t.writer is None for t, _ in skipped)
+    assert len(skipped) == 1 and skipped[0][0].writer is None

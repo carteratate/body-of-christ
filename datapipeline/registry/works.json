@@ -42504,8 +42504,21 @@
     "clavis_ref": null
    },
    {
-    "work_key": "part-3-testimony-7",
+    "work_key": "part-3-testimony-6",
     "ordinal": 27,
+    "title": "From the Spiritual History of Theodore, Bishop of Cyrus. From the ' Life of St Simon Stylites.'",
+    "author": "Theodoret of Cyrus",
+    "certainty": "genuine",
+    "attribution_note": null,
+    "notes": null,
+    "date_display": null,
+    "year": null,
+    "genre": null,
+    "clavis_ref": null
+   },
+   {
+    "work_key": "part-3-testimony-7",
+    "ordinal": 28,
     "title": "St Basil, from his ' Commentary on Isaias.'",
     "author": "Basil",
     "certainty": "disputed",
@@ -42518,7 +42531,7 @@
    },
    {
     "work_key": "part-3-testimony-8",
-    "ordinal": 28,
+    "ordinal": 29,
     "title": "The same.",
     "author": "Basil",
     "certainty": "disputed",
@@ -42531,7 +42544,7 @@
    },
    {
     "work_key": "part-3-testimony-9",
-    "ordinal": 29,
+    "ordinal": 30,
     "title": "St Athanasius, from the Hundred Chapters addressed to Antiochus, the Prefect, according to Question and Answer. — Chap. xxxviii.",
     "author": "Pseudo-Athanasius",
     "certainty": "pseudonymous",
@@ -42544,7 +42557,7 @@
    },
    {
     "work_key": "part-3-testimony-10",
-    "ordinal": 30,
+    "ordinal": 31,
     "title": "St John Chrysostom, on the ' Third Psalm, on David, and Absalom.'",
     "author": "John Chrysostom",
     "certainty": "genuine",
@@ -42557,7 +42570,7 @@
    },
    {
     "work_key": "part-3-testimony-11",
-    "ordinal": 31,
+    "ordinal": 32,
     "title": "St Cyril of Alexandria, from his ' Address to the Emperor Theodosius.'",
     "author": "Cyril of Alexandria",
     "certainty": "genuine",
@@ -42570,7 +42583,7 @@
    },
    {
     "work_key": "part-3-testimony-12",
-    "ordinal": 32,
+    "ordinal": 33,
     "title": "The same, from his ' Treasures.'",
     "author": "Cyril of Alexandria",
     "certainty": "genuine",
@@ -42583,7 +42596,7 @@
    },
    {
     "work_key": "part-3-testimony-13",
-    "ordinal": 33,
+    "ordinal": 34,
     "title": "The same, from his Poem, on the ' Revelation of Christ being signified through all the Teaching of Moses. On Abraham and Melchisedech.' — Chap. vi.",
     "author": "Cyril of Alexandria",
     "certainty": "genuine",
@@ -42596,7 +42609,7 @@
    },
    {
     "work_key": "part-3-testimony-14",
-    "ordinal": 34,
+    "ordinal": 35,
     "title": "St Gregory of Nazianzen, from His Sermon on the ' Son,' ii.",
     "author": "Gregory of Nazianzus",
     "certainty": "genuine",
@@ -42609,7 +42622,7 @@
    },
    {
     "work_key": "part-3-testimony-15",
-    "ordinal": 35,
+    "ordinal": 36,
     "title": "St Chrysostom,from his Third ' Commentary on the Colossians.'",
     "author": "John Chrysostom",
     "certainty": "genuine",
@@ -42622,7 +42635,7 @@
    },
    {
     "work_key": "part-3-testimony-16",
-    "ordinal": 36,
+    "ordinal": 37,
     "title": "The same, from his ' Commentary on the Hebrews.' — Chap. xvii.",
     "author": "John Chrysostom",
     "certainty": "genuine",
@@ -42635,7 +42648,7 @@
    },
    {
     "work_key": "part-3-testimony-18",
-    "ordinal": 37,
+    "ordinal": 38,
     "title": "John of Antioch, also called Malala, from his Chronography concerning the ' Woman with the Issue of Blood, who erected a Monument to Christ.'",
     "author": "John Malalas",
     "certainty": "genuine",
@@ -42647,8 +42660,21 @@
     "clavis_ref": null
    },
    {
+    "work_key": "part-3-testimony-19",
+    "ordinal": 39,
+    "title": "From the ' Ecclesiastical History of Socrates, ' Book I. Chap. xviii., on the Emperor Constantine.",
+    "author": "Socrates Scholasticus",
+    "certainty": "genuine",
+    "attribution_note": null,
+    "notes": null,
+    "date_display": null,
+    "year": null,
+    "genre": null,
+    "clavis_ref": null
+   },
+   {
     "work_key": "part-3-testimony-20",
-    "ordinal": 38,
+    "ordinal": 40,
     "title": "Stephen Bostrenus, against the Jews.— Chap. iv.",
     "author": "Stephen of Bostra",
     "certainty": "genuine",
@@ -42661,7 +42687,7 @@
    },
    {
     "work_key": "part-3-testimony-21",
-    "ordinal": 39,
+    "ordinal": 41,
     "title": "The same.",
     "author": "Stephen of Bostra",
     "certainty": "genuine",
@@ -42674,7 +42700,7 @@
    },
    {
     "work_key": "part-3-testimony-22",
-    "ordinal": 40,
+    "ordinal": 42,
     "title": "St Leontius of Naples, in Cyprus, against the Jews — Book v.",
     "author": "Leontius of Neapolis",
     "certainty": "genuine",
@@ -42687,7 +42713,7 @@
    },
    {
     "work_key": "part-3-testimony-23",
-    "ordinal": 41,
+    "ordinal": 43,
     "title": "The same, from the 3rd Book.",
     "author": "Leontius of Neapolis",
     "certainty": "genuine",
@@ -42700,32 +42726,6 @@
    },
    {
     "work_key": "part-3-testimony-24",
-    "ordinal": 42,
-    "title": "The same.",
-    "author": "Leontius of Neapolis",
-    "certainty": "genuine",
-    "attribution_note": null,
-    "notes": null,
-    "date_display": null,
-    "year": null,
-    "genre": null,
-    "clavis_ref": null
-   },
-   {
-    "work_key": "part-3-testimony-25",
-    "ordinal": 43,
-    "title": "The same.",
-    "author": "Leontius of Neapolis",
-    "certainty": "genuine",
-    "attribution_note": null,
-    "notes": null,
-    "date_display": null,
-    "year": null,
-    "genre": null,
-    "clavis_ref": null
-   },
-   {
-    "work_key": "part-3-testimony-26",
     "ordinal": 44,
     "title": "The same.",
     "author": "Leontius of Neapolis",
@@ -42738,7 +42738,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "part-3-testimony-27",
+    "work_key": "part-3-testimony-25",
     "ordinal": 45,
     "title": "The same.",
     "author": "Leontius of Neapolis",
@@ -42751,8 +42751,34 @@
     "clavis_ref": null
    },
    {
-    "work_key": "part-3-testimony-28",
+    "work_key": "part-3-testimony-26",
     "ordinal": 46,
+    "title": "The same.",
+    "author": "Leontius of Neapolis",
+    "certainty": "genuine",
+    "attribution_note": null,
+    "notes": null,
+    "date_display": null,
+    "year": null,
+    "genre": null,
+    "clavis_ref": null
+   },
+   {
+    "work_key": "part-3-testimony-27",
+    "ordinal": 47,
+    "title": "The same.",
+    "author": "Leontius of Neapolis",
+    "certainty": "genuine",
+    "attribution_note": null,
+    "notes": null,
+    "date_display": null,
+    "year": null,
+    "genre": null,
+    "clavis_ref": null
+   },
+   {
+    "work_key": "part-3-testimony-28",
+    "ordinal": 48,
     "title": "Saint Athanasius against the Arians. — Book III.",
     "author": "Athanasius",
     "certainty": "genuine",
@@ -42765,7 +42791,7 @@
    },
    {
     "work_key": "part-3-testimony-29",
-    "ordinal": 47,
+    "ordinal": 49,
     "title": "The same, to Antiochus the Ruler.",
     "author": "Pseudo-Athanasius",
     "certainty": "pseudonymous",
@@ -42778,7 +42804,7 @@
    },
    {
     "work_key": "part-3-testimony-30",
-    "ordinal": 48,
+    "ordinal": 50,
     "title": "St Ambrose of Milan, to the Emperor Gratian concerning the Incarnation of God the Word.",
     "author": "Ambrose",
     "certainty": "genuine",
@@ -42791,7 +42817,7 @@
    },
    {
     "work_key": "part-3-testimony-31",
-    "ordinal": 49,
+    "ordinal": 51,
     "title": "St Cyril of Jerusalem, twelfth Instruction.",
     "author": "Cyril of Jerusalem",
     "certainty": "genuine",
@@ -42804,7 +42830,7 @@
    },
    {
     "work_key": "part-3-testimony-32",
-    "ordinal": 50,
+    "ordinal": 52,
     "title": "St John Chrysostom, on the Machabees.",
     "author": "John Chrysostom",
     "certainty": "genuine",
@@ -42817,7 +42843,7 @@
    },
    {
     "work_key": "part-3-testimony-33",
-    "ordinal": 51,
+    "ordinal": 53,
     "title": "The same, against Julian the Apostate. — 1st Book.",
     "author": "John Chrysostom",
     "certainty": "genuine",
@@ -42830,7 +42856,7 @@
    },
    {
     "work_key": "part-3-testimony-34",
-    "ordinal": 52,
+    "ordinal": 54,
     "title": "The same, on the Piscina.",
     "author": "John Chrysostom",
     "certainty": "genuine",
@@ -42843,7 +42869,7 @@
    },
    {
     "work_key": "part-3-testimony-35",
-    "ordinal": 53,
+    "ordinal": 55,
     "title": "Severianus of the Gabali, on the Cross.",
     "author": "Severian of Gabala",
     "certainty": "genuine",
@@ -42856,7 +42882,7 @@
    },
    {
     "work_key": "part-3-testimony-36",
-    "ordinal": 54,
+    "ordinal": 56,
     "title": "Jerome, Priest of Jerusalem, on the Holy Trinity.",
     "author": "Jerome of Jerusalem",
     "certainty": "genuine",
@@ -42869,7 +42895,7 @@
    },
    {
     "work_key": "part-3-testimony-37",
-    "ordinal": 55,
+    "ordinal": 57,
     "title": "Simeon of Mount Thaumastus on Images.",
     "author": "Simeon Stylites the Younger",
     "certainty": "genuine",
@@ -42882,7 +42908,7 @@
    },
    {
     "work_key": "part-3-testimony-38",
-    "ordinal": 56,
+    "ordinal": 58,
     "title": "Athanasius, Archbishop of Antioch, to Simeon, Bishop of the Bostri, on the Sabbath.",
     "author": "Anastasius I of Antioch",
     "certainty": "genuine",
@@ -42895,7 +42921,7 @@
    },
    {
     "work_key": "part-3-testimony-39",
-    "ordinal": 57,
+    "ordinal": 59,
     "title": "The same. — 3rd Homily.",
     "author": "Anastasius I of Antioch",
     "certainty": "genuine",
@@ -42908,7 +42934,7 @@
    },
    {
     "work_key": "part-3-testimony-40",
-    "ordinal": 58,
+    "ordinal": 60,
     "title": "St Athanasius of Mount Sinai on the New Sabbath, and on St Thomas the Apostle.",
     "author": "Anastasius of Sinai",
     "certainty": "genuine",
@@ -42921,7 +42947,7 @@
    },
    {
     "work_key": "part-3-testimony-41",
-    "ordinal": 59,
+    "ordinal": 61,
     "title": "From the Life of the Abbot Daniel, on Eulogius the Quarryman.",
     "author": "Anonymous",
     "certainty": "anonymous",
@@ -42934,7 +42960,7 @@
    },
    {
     "work_key": "part-3-testimony-42",
-    "ordinal": 60,
+    "ordinal": 62,
     "title": "From the Life of St Mary of Egypt.",
     "author": "Anonymous",
     "certainty": "anonymous",
@@ -42947,7 +42973,7 @@
    },
    {
     "work_key": "part-3-testimony-43",
-    "ordinal": 61,
+    "ordinal": 63,
     "title": "St Methodius, Bishop of the Patari, on the Resurrection.",
     "author": "Methodius of Olympus",
     "certainty": "genuine",

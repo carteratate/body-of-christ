@@ -18,7 +18,9 @@ Jerome and Hilary quote are; Damascene's "Commentary" after it is his. `TESTIMON
 them in the order printed: the opening of the heading, how many paragraphs the heading
 and the quotation run to, and whose words they are. Writers the corpus leaves out under
 rule A are not built: Eusebius of Caesarea (Nicaea II; Decision log "Eusebius's letter on
-Nicaea") and, until Carter decides rule A for them, Socrates and Theodoret (`HELD`).
+Nicaea"). Socrates and Theodoret, held until Carter's rule A call on them, are built
+(Carter, 9 Dec 2026: Socrates in communion; Theodoret's works kept but for his writings
+against Cyril's Twelve Chapters, which this is not).
 
 Left out: running heads, page numbers and the notes at the foot of the page (in the OCR's
 clean-up), the translator's preface and the index (outside the pages read), the
@@ -78,7 +80,7 @@ class Testimony:
     opens: str              # the heading's first words, as the frozen text prints them
     heads: int              # paragraphs the heading runs to
     body: int               # paragraphs of the quotation
-    writer: str | None      # None: not built (`HELD`, or out under rule A)
+    writer: str | None      # None: not built (out under rule A)
     certainty: str = "genuine"
     note: str | None = None
 
@@ -98,7 +100,6 @@ ISAIAH_NOTE = ("Damascene quotes it as Basil's; the Commentary on Isaiah is amon
                "whose authorship scholars dispute.")
 QUESTIONS_NOTE = ("Damascene quotes it as Athanasius's; the Questions to Antiochus the Duke "
                   "are not his.")
-HELD = "held for Carter's rule A call (8 Dec 2026)"
 
 # Part I's florilegium.
 PART_1 = (
@@ -135,7 +136,7 @@ PART_3 = (
     Testimony("St Basil, from his Homily on the Forty", 2, 1, BASIL),
     Testimony("The same, on the Thirty Chapters on the", 2, 1, BASIL),
     Testimony("St John Chrysostom, from his ' Commentary on", 2, 1, CHRYSOSTOM),
-    Testimony("From the Spiritual History of Theodore, Bishop", 3, 1, None, note=HELD),
+    Testimony("From the Spiritual History of Theodore, Bishop", 3, 1, "Theodoret of Cyrus"),
     Testimony("St Basil, from his ' Commentary on Isaias.", 1, 1, BASIL, "disputed", ISAIAH_NOTE),
     Testimony("The same.", 1, 1, BASIL, "disputed", ISAIAH_NOTE),
     Testimony("St Athanasius, from the Hundred Chapters", 4, 1, PSEUDO_ATHANASIUS, "pseudonymous",
@@ -150,7 +151,7 @@ PART_3 = (
     Testimony("Eusebius Pamphilius, from the Fifth Book", 3, 1, None,
               note="rule A: Eusebius of Caesarea, as for his letter on Nicaea"),
     Testimony("John of Antioch, also called Malala, from his", 4, 2, "John Malalas"),
-    Testimony("From the ' Ecclesiastical History of Socrates", 3, 1, None, note=HELD),
+    Testimony("From the ' Ecclesiastical History of Socrates", 3, 1, "Socrates Scholasticus"),
     Testimony("Stephen Bostrenus, against the Jews", 2, 1, "Stephen of Bostra"),
     Testimony("The same.", 1, 1, "Stephen of Bostra"),
     Testimony("St Leontius of Naples, in Cyprus, against the", 2, 1, LEONTIUS),
