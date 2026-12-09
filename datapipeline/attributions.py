@@ -400,6 +400,17 @@ for _div in ("iv.iv", "iv.v", "iv.vi", "iv.vii", "iv.viii", "iv.ix", "iv.x", "v.
              "v.vi"):
     DOCUMENTS[f"church-fathers/npnf104/{_div}"] = {
         "certainty": "genuine", "basis": f"{R1}, 5.6a addendum (Augustine, NPNF1-04)"}
+# NPNF1-05: Augustine's anti-Pelagian works, undoubted; the opponents they quote to answer
+# are credited to them in the build (`_QUOTATIONS`).
+for _div in ("x", "xi", "xii", "xiii", "xiv", "xv", "xvi", "xvii", "xviii", "xix", "xx",
+             "xxi.ii", "xxi.iii"):
+    DOCUMENTS[f"church-fathers/npnf105/{_div}"] = {
+        "certainty": "genuine", "basis": f"{R1}, 5.6a addendum (Augustine, NPNF1-05)"}
+# NPNF1-06: the Sermon on the Mount, the Harmony of the Gospels and the ninety-seven
+# Sermons on Selected Lessons (the Benedictines' genuine sermons 51 to 147), undoubted.
+for _div in ("v", "vi", "vii"):
+    DOCUMENTS[f"church-fathers/npnf106/{_div}"] = {
+        "certainty": "genuine", "basis": f"{R1}, 5.6a addendum (Augustine, NPNF1-06)"}
 # NPNF1-14: the homilies on John (Antioch, c. 391) and Hebrews (Constantinople), undoubted.
 for _div in ("iv", "v"):
     DOCUMENTS[f"church-fathers/npnf114/{_div}"] = {
