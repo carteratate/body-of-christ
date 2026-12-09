@@ -30,6 +30,46 @@
   "sha1": "b6de253542951109c98d08e5cad18ac3b0a4e016"
  },
  {
+  "document_id": "03cb2d4b-b43c-5837-b0de-5bc91cfd6a7f",
+  "anchor": "vii/from-p8-2",
+  "collection": "medieval",
+  "title": "The Cell of Self-Knowledge",
+  "language": "la",
+  "words": 12,
+  "starts": "saint paul saying thus qui adhaeret",
+  "sha1": "c009d1c906f76c71d14f81af95cfddd1f04da881"
+ },
+ {
+  "document_id": "03cb2d4b-b43c-5837-b0de-5bc91cfd6a7f",
+  "anchor": "viii",
+  "collection": "medieval",
+  "title": "The Cell of Self-Knowledge",
+  "language": "la",
+  "words": 10,
+  "starts": "apostle nemo novit quae sunt hominis",
+  "sha1": "8046cbfa76c199a16a391bdffceb92bb21d9970f"
+ },
+ {
+  "document_id": "03cb2d4b-b43c-5837-b0de-5bc91cfd6a7f",
+  "anchor": "viii/from-p2-2",
+  "collection": "medieval",
+  "title": "The Cell of Self-Knowledge",
+  "language": "la",
+  "words": 21,
+  "starts": "wise man saith thus beatus vir",
+  "sha1": "1749f1c98ac79a36d530a9f001e5ff717f7ff274"
+ },
+ {
+  "document_id": "03cb2d4b-b43c-5837-b0de-5bc91cfd6a7f",
+  "anchor": "viii/from-p2-6",
+  "collection": "medieval",
+  "title": "The Cell of Self-Knowledge",
+  "language": "la",
+  "words": 12,
+  "starts": "defail maria inquit optimam optimam partem",
+  "sha1": "3499b41b72b26e539d0c248c3b97ab286d13879e"
+ },
+ {
   "document_id": "055dab6a-725c-5a3a-96b1-474ff9a1bc52",
   "anchor": "u12/from-p279",
   "collection": "theologians",
@@ -880,6 +920,36 @@
   "sha1": "cf6e354b511d25c529280a2c3ace800957964800"
  },
  {
+  "document_id": "32673326-2dc0-5cbe-a28c-8528d3075e70",
+  "anchor": "u8",
+  "collection": "medieval",
+  "title": "New Poems",
+  "language": "la",
+  "words": 11,
+  "starts": "tenebris erat et tenebrae eam non",
+  "sha1": "811912e1e4256134995f3bf9c070f0961c48ec9c"
+ },
+ {
+  "document_id": "371d6d70-918a-518e-bedf-d05aa6a90911",
+  "anchor": "missale-romanum/6",
+  "collection": "church-law",
+  "title": "Missale Romanum",
+  "language": "la",
+  "words": 24,
+  "starts": "chalice accipite et bibite ex eo",
+  "sha1": "e8bc9eec15eb0592031b9316347ca444357bab67"
+ },
+ {
+  "document_id": "371d6d70-918a-518e-bedf-d05aa6a90911",
+  "anchor": "missale-romanum/6",
+  "collection": "church-law",
+  "title": "Missale Romanum",
+  "language": "la",
+  "words": 16,
+  "starts": "bread accipite et manducate ex hoc",
+  "sha1": "fb68dd7250f946e0d15fd081f8b33fe145df739f"
+ },
+ {
   "document_id": "38b15a66-fbc3-560f-8a64-363a0ff24ced",
   "anchor": "u12/from-p256",
   "collection": "theologians",
@@ -1430,6 +1500,16 @@
   "sha1": "ee1c2b5a3e88f646223f62deca393332fbfdf659"
  },
  {
+  "document_id": "43b38666-2c71-5773-8f0d-cb23660f5a76",
+  "anchor": "ex-corde-ecclesiae/5",
+  "collection": "church-law",
+  "title": "Ex Corde Ecclesiae",
+  "language": "la",
+  "words": 8,
+  "starts": "saint augustine intellege ut credas crede",
+  "sha1": "14ba9ff9bd6eceb6c16960a351367891e3981487"
+ },
+ {
   "document_id": "453ec4c8-6094-519d-8a06-2b2041f19d72",
   "anchor": "dives-in-misericordia/4/from-e44",
   "collection": "encyclicals",
@@ -1500,6 +1580,16 @@
   "sha1": "b91c5447f19b8ebf34221c3b4e58d26f93f49ce0"
  },
  {
+  "document_id": "4c53f2e6-cb18-5922-a96e-41b5b30b84d1",
+  "anchor": "letters-to-persons-in-religion/book-6/letter-4",
+  "collection": "medieval",
+  "title": "Letters to Persons in Religion",
+  "language": "it",
+  "words": 6,
+  "starts": "milk le miel succer le lait",
+  "sha1": "12bee2fa620e0bedef2366e02ecb34d0750b7bd6"
+ },
+ {
   "document_id": "506ebe31-239c-509c-ba5e-b6c822d002df",
   "anchor": "iii.iv.ii.v.vi",
   "collection": "church-fathers",
@@ -1518,6 +1608,866 @@
   "words": 7,
   "starts": "called evil etiam illud quod malum",
   "sha1": "85ff4adf064896b42c808e84e173c14bf6baae86"
+ },
+ {
+  "document_id": "55c7cd1d-8091-5570-bb09-384332cfa8ce",
+  "anchor": "ad-charisma-tuendum/art-3",
+  "collection": "church-law",
+  "title": "Ad Charisma Tuendum",
+  "language": "la",
+  "words": 5,
+  "starts": "apostolic constitution ut sit brought",
+  "sha1": "c35e2c587a020559af2a991faa25fe86db021c99"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u10/from-p407",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "fr",
+  "words": 9,
+  "starts": "work entitled coup d'oeil sur les",
+  "sha1": "4575e808490a1b5ae1635fdbad2659159339894a"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u103",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 10,
+  "starts": "maxim quod semper quod ubique quod",
+  "sha1": "11d1ec96c02c5e4034e6cdd64261f7efb31e4081"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u104",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 13,
+  "starts": "god ad tantum malum evitandum declaramus",
+  "sha1": "57894757c2e83659b29e008484116d353e1445b9"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u105",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 31,
+  "starts": "st chapter ad vos o reges",
+  "sha1": "0b833f9af16f1d0077fbaef510933f593b16447d"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u105/from-p1858",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 11,
+  "starts": "david os habent et non loquentur",
+  "sha1": "9a0e239043b47f2bcb45019a506fcc91cd94eacc"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u105/from-p1858-2",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "fr",
+  "words": 6,
+  "starts": "painting de la main du greco",
+  "sha1": "40b04a65a7038347c8c4e9d3a2bbdac03f7be15a"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u105/from-p1859",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 9,
+  "starts": "emperor nero rempublicam non esse tuam",
+  "sha1": "5489035920fb98f579a5b58aa25e550446ed774f"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u105/from-p1859",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 25,
+  "starts": "enemies rex eligitur non ut sui",
+  "sha1": "8a2a0bad92fe55b62eabea871ee86a476f8a0747"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u105/from-p1860",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 16,
+  "starts": "says numquid ego concepi omnem hanc",
+  "sha1": "03680459df46bd4a8af11916c2c73fbf82dcff4e"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u105/from-p1860",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 27,
+  "starts": "command facite judicium et justitiam liberate",
+  "sha1": "3b275e7bd5477e2160cc8a0536225fbc65031a83"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u105/from-p1860-2",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 8,
+  "starts": "labor potestas accepta non honor sed",
+  "sha1": "089082a10854bed4e0c86193018654f657dcc07b"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u108",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 16,
+  "starts": "odium bonorum et proborum conspirant cum",
+  "sha1": "09a884a42342f1cc0870a31e89c7a33cda5369a4"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u108",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 7,
+  "starts": "says illis nomen factionis accommodandum est",
+  "sha1": "57ce0d5be8a0280f3bbfad43275e8470bfb3d588"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u108/from-p1918",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 18,
+  "starts": "levi qui dixerunt patri suo et",
+  "sha1": "32f77ebaddcfce3fe47d8443010f4a0d1a3dfbec"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u113",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 7,
+  "starts": "ab alienis st peter answered ab",
+  "sha1": "21a02e843b614d3cb3a68f94a4f5e49f6af61a7c"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u113/from-p1985",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 7,
+  "starts": "eo quod id tributum servatae mercedes",
+  "sha1": "87806dddd60658e3e5be61570fd3cec1788a581c"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u116",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 17,
+  "starts": "letter sapit arium cum de gratia",
+  "sha1": "6ec8e4647e21ab1fc09233d0893e0a27402adf53"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u14/from-p466",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 6,
+  "starts": "logicians post hoc ergo propter hoc",
+  "sha1": "563ade1581db1482a3a5343697a7167e4f7b4998"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u20",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 15,
+  "starts": "subjects neque enim dominandi cupiditate imperant",
+  "sha1": "31ffd87ce7eb511ddb31cc445c361b44c4388f7d"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u22/from-p565-2",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "fr",
+  "words": 13,
+  "starts": "time ago called observations sociales politiques",
+  "sha1": "bd15a293257bacd9406f6074dcffb79e2bbb97d7"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u26/from-p611",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 9,
+  "starts": "burning lips quid vis videre quod",
+  "sha1": "61c7bc0a949d404cc383976f88c80e65b9b1beaf"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u28/from-p637",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 30,
+  "starts": "inesse quin etiam sanctum aliquid et",
+  "sha1": "d281dffa077974a22b4bf2a7dd923bcec238f265"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u28/from-p640",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 13,
+  "starts": "distinction exceptis admodum paucis qui non",
+  "sha1": "5ade18329c52dda4587eb47af7b5ea4b4b4e0892"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u28/from-p640",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 13,
+  "starts": "severe remarks nemo enim illic vitia",
+  "sha1": "a37d1004ab160a8c65735cd112ce3446d7bfe3fc"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u28/from-p640",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 6,
+  "starts": "distinction non libidine sed ob nobilitatem",
+  "sha1": "b50279b99b5239f75288b2db6e138a0446eca01c"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u28/from-p642",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 12,
+  "starts": "quibus primum virgines quaeque ductae sunt",
+  "sha1": "1305446fee8befea487c787fdd6ed1692736f618"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u28/from-p642",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 22,
+  "starts": "uxores habent britanni deni duodenique inter",
+  "sha1": "9af2a6ae6f3d7483f364f7f18153988faadf3da5"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u28/from-p652",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 7,
+  "starts": "germans nulla est occultatio quod et",
+  "sha1": "cf2fc385351b6608d148cc0254ac6f1d04dfab35"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u30/from-p674",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "fr",
+  "words": 125,
+  "starts": "faut il des censeurs il en",
+  "sha1": "7ba85cb2cf3a3dd38ca72beaf3d0ad1e2ba892fd"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u30/from-p675",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "fr",
+  "words": 29,
+  "starts": "dans les monarchies says montesquieu il",
+  "sha1": "9065a6347250ab1ec195798d017d7edfc62f5d4c"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u30/from-p677",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "fr",
+  "words": 39,
+  "starts": "rome deux magistrats particuliers avaient la",
+  "sha1": "47d9c7901d4aac1c9259d0bb0ea08d3767557378"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u30/from-p677",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "fr",
+  "words": 26,
+  "starts": "été corrompu qu'ils notent la tiédeur",
+  "sha1": "951d7ebfeb4f63b05b7dbbbb9677fadaf04590ec"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u30/from-p677",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "fr",
+  "words": 18,
+  "starts": "outre l'aréopage says montesquieu il y",
+  "sha1": "9e28c65251c7009437296ca052edc71c24984fb5"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u34/from-p726",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "fr",
+  "words": 83,
+  "starts": "last century henri viii says montesquieu",
+  "sha1": "1527d19bf4b213e962e846b9ec1ea58822e6a00b"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u34/from-p726-2",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "fr",
+  "words": 17,
+  "starts": "rich ones j'ai dit que les",
+  "sha1": "0bca4e0e496d5c05b9f6fa2866033db37b796756"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u34/from-p726-2",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "fr",
+  "words": 46,
+  "starts": "la pauvreté particulière dérive de la",
+  "sha1": "57b4c3528b6389c85986cb06297502e4c82f89eb"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u34/from-p726-2",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "fr",
+  "words": 8,
+  "starts": "following words quand la nation est",
+  "sha1": "d6654e54720e1ba7dbc610a5af2418d04812b978"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u34/from-p726-2",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "fr",
+  "words": 38,
+  "starts": "sent que les recours passagers vaudraient",
+  "sha1": "f5134bc31cc6129e0e731e66329a6780be37d191"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u38",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "fr",
+  "words": 13,
+  "starts": "mémoire pour le rétablissement de l'ordre",
+  "sha1": "fb134b81646b9d277477d113020853daec522a6a"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u44/from-p907",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 9,
+  "starts": "words per eum qui judicaturus est",
+  "sha1": "7b2d8a1af6f49b45922636e8bc491546006a0cd8"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u49/from-p1011",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 46,
+  "starts": "deo constitutus istud non dico non",
+  "sha1": "60a6e8537e85ac0cf716255d42b56b7046cc6d1c"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u49/from-p1011",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 11,
+  "starts": "deo sed de re ipsa disserit",
+  "sha1": "6f01f4901047d720f8dca9a7ec33a90b96eca238"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u49/from-p1011",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 5,
+  "starts": "god non est potestas nisi",
+  "sha1": "8f4720feec48d965c488c6d47bcdabf40499137f"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u53/from-p1086",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "fr",
+  "words": 30,
+  "starts": "el año pasado presenté á v",
+  "sha1": "a57f8717c5552120b062752a1c95fedf318933b2"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u53/from-p1087",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 23,
+  "starts": "subditis accepit potestatem singulari modestia exercet",
+  "sha1": "b8464b8d7f74b4067437cb8b2ed279911259cd4e"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u53/from-p1095",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 22,
+  "starts": "majesty primum est deorum cultus deos",
+  "sha1": "0e3d0a34ab7660ee7df4487b5ff3571fb6b0d3da"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u53/from-p1095",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 6,
+  "starts": "ungodly man sit igitur jam hoc",
+  "sha1": "c3ad8cefb7886650042529df84ca67e114a21f0a"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u53/from-p1095",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 49,
+  "starts": "principio persuasum civibus dominos esse omnium",
+  "sha1": "e4e992fcabaef2e8d94bc4b9f62d3a306a9bf1db"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u54/from-p1103",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 7,
+  "starts": "quae sunt ad finem sed voluntas",
+  "sha1": "8e5c5c6349c5eab6bb9cc7a72739e4752dfa1a21"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u54/from-p1103",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 34,
+  "starts": "quae imperantur ad hoc quod legis",
+  "sha1": "c1186607c0c422b3d00e6462eca48bafad0fded1"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u54/from-p1103",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 17,
+  "starts": "voluntate ut supra dictum est quaest",
+  "sha1": "ee577b00b869f1d32f31d5213c929948e956b31a"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u54/from-p1103",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 17,
+  "starts": "society quaedam rationis ordinatio ad bonum",
+  "sha1": "eedaa445e9fcd3ac98d8fe8038ce0a22fc08a132"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u54/from-p1105",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 11,
+  "starts": "lawgivers decree just things si quidem",
+  "sha1": "edfe34d8070a5d798cecbc75740c8d4006cdcab8"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u54/from-p1106",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 48,
+  "starts": "laws injustae autem sunt leges dupliciter",
+  "sha1": "a4f585b84c7db3198eb6d0514362fa868f18246a"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u54/from-p1112",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 17,
+  "starts": "governing powers sic imperia quaedam esse",
+  "sha1": "1f69f12fbdd61ee3998490eb212a58ae5f06b1e0"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u55/from-p1127",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 78,
+  "starts": "man injustae autem sunt leges dupliciter",
+  "sha1": "054de116d032b4919f85810e20cda4f80a5fee38"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u55/from-p1127",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 12,
+  "starts": "princ lex esse non videtur quae",
+  "sha1": "2d3169b5ea50ba66d53bde0804550df6b65a4b3e"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u55/from-p1127",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 92,
+  "starts": "foro conscientiae non obligant nisi forte",
+  "sha1": "4605963680f54da952e0565832b6d2452af9bb64"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u57",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 42,
+  "starts": "judge quilibet tyrannus potest et debet",
+  "sha1": "62f3d35c1ace6228b8e5f6ad479a541652b6c72b"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u59/from-p1185",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "fr",
+  "words": 5,
+  "starts": "discours sur la democratie moderne",
+  "sha1": "41581e8b66321f28eaf6905e4217a3022008d7ed"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u73/from-p1379",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "fr",
+  "words": 19,
+  "starts": "confuting heretics l'abbé goujet discours sur",
+  "sha1": "68f91efc47fd9005f009102d62f6a9b067787973"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u78",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 23,
+  "starts": "calvinists singuli volunt catholici et apostolici",
+  "sha1": "a02785d81b2de9923d5664aadb260072b81630e6"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u78",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 19,
+  "starts": "antichrist si audieris nuncupari marcionitas valentinianos",
+  "sha1": "c0845b9fbb2500162b4b48e0cb9018383b95ed0b"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u78",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 43,
+  "starts": "ecclesia ipsum catholicae nomen quod non",
+  "sha1": "dcf72f07e48a038b943d8337dd51392ab81308c3"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u78",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 31,
+  "starts": "haereticorum civitatibus et hoc propriis oculis",
+  "sha1": "f4607bb3eff04d4d3a6af4724e05561d1ba468ce"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u81",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 33,
+  "starts": "altum sublatos modo ad hanc modo",
+  "sha1": "35eb013b542ebb6d17447d07fae569d40ad1f0b1"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u81",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 13,
+  "starts": "quo tandem religionis capite congruunt inter",
+  "sha1": "7415358885fe1cb87565616ea81cee428cc1cbb4"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u81",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 29,
+  "starts": "faith si diutius steterit mundus iterum",
+  "sha1": "9e57752d63b1bfa4dab17e85ebde3e75d3db32e1"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u81",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 25,
+  "starts": "capite ad calcem si percurras omnia",
+  "sha1": "c5d8f9f23ebdbacf1129bab83a9e71fc65d2b4b6"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u82",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 24,
+  "starts": "doctrina usu ac solertia imperita et",
+  "sha1": "4a1ffa23007a34ff50b98b08c1bd63330473c6c0"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u82",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 26,
+  "starts": "sixteenth century louis vives jam mens",
+  "sha1": "4de34cffaa2481fc1aee5ff0a4484a39a2da06d7"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u82",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 44,
+  "starts": "abdito illa naturae arcana possit penetrare",
+  "sha1": "67ed87ecbf16b6a5e00721138aee285b8eb365ca"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u82",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 25,
+  "starts": "infimis illis ac villissimis ut nihil",
+  "sha1": "98710ab27282ad4e86be33578dd5c22c1ccccdea"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u82",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 12,
+  "starts": "quarum nulla tantum est humanum ingenium",
+  "sha1": "a3f5908133337b60723977c4d8c8264fc6202ffe"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u82",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 5,
+  "starts": "universitate artium est verum sed",
+  "sha1": "fa67a5b87486a5c5fe8008d88290f61b50c7f824"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u87",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 21,
+  "starts": "de coelo non sinam vel vos",
+  "sha1": "867563b438b5bf02890c053faaeab7b21b73c2e7"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u87/from-p1486",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 51,
+  "starts": "familiar intercourse et si inter nos",
+  "sha1": "0355304b62c32d8a55182dd24a90ddd49ee7a6b5"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u87/from-p1486",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 31,
+  "starts": "dead verisimile est exceptis paucis omnes",
+  "sha1": "758d4f428749467f58cc504b259f56bb4579041e"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u87/from-p1488",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "fr",
+  "words": 5,
+  "starts": "je veux que la mort",
+  "sha1": "8ff05334ed6cb578d62fc355c4625199476807a3"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u89/from-p1617",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 24,
+  "starts": "slave becomes free concilium berghamstedae anno",
+  "sha1": "0483dcf35fee6202bacfc42513cacc7d114ef6db"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u90",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 40,
+  "starts": "scandalous language oportet profecto secundum ea",
+  "sha1": "19d58ef291392be22ee09a04ebdc3d1420307c3b"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u90",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 16,
+  "starts": "lucem produci si quid autem matrem",
+  "sha1": "7927e3ab72bbbfeb54fd45a752949b210c817caf"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u90",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 52,
+  "starts": "advanced age quando igitur jam mulieres",
+  "sha1": "8533da5f4a76b1a7cd616bcd1ca8a16bb9c6f62b"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u90/from-p1715",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 50,
+  "starts": "propter multitudinem autem liberorum ne plures",
+  "sha1": "a7208b7ea50ebe9718746bdc5de604a7e413a75f"
+ },
+ {
+  "document_id": "5b02a966-16c7-5e68-8d32-49331f26ee2c",
+  "anchor": "u90/from-p1720",
+  "collection": "medieval",
+  "title": "Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe",
+  "language": "la",
+  "words": 31,
+  "starts": "beings atque hoc facile assequitur scriptor",
+  "sha1": "3d322a1d3cd7e17bae4a3c1fc58af5b7e9699894"
  },
  {
   "document_id": "5c1570db-b85e-57de-8e9d-27ecf862994a",
@@ -1620,6 +2570,106 @@
   "sha1": "6bc04505716e7e899b815dd48deed650915a22e9"
  },
  {
+  "document_id": "5e479e03-e8e7-50fd-8a1a-b9ac1ed59ca0",
+  "anchor": "u1",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume II",
+  "language": "la",
+  "words": 5,
+  "starts": "intellectu quod prius non fuerit",
+  "sha1": "009a3a1a60de74a7df59b385e179c9fc2aaa28ef"
+ },
+ {
+  "document_id": "5e479e03-e8e7-50fd-8a1a-b9ac1ed59ca0",
+  "anchor": "u101/from-p1539",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume II",
+  "language": "la",
+  "words": 12,
+  "starts": "thought percipit se habere animam intellectivam",
+  "sha1": "b0140dbb37293d59e22066138301163a1fd48b2b"
+ },
+ {
+  "document_id": "5e479e03-e8e7-50fd-8a1a-b9ac1ed59ca0",
+  "anchor": "u30",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume II",
+  "language": "la",
+  "words": 7,
+  "starts": "contained ipsum enim lumen intellectuale quod",
+  "sha1": "81dce02557643263bdf85ed638010db2d1c25141"
+ },
+ {
+  "document_id": "5e479e03-e8e7-50fd-8a1a-b9ac1ed59ca0",
+  "anchor": "u30",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume II",
+  "language": "la",
+  "words": 10,
+  "starts": "nobis nihil est aliud quam quaedam",
+  "sha1": "981110ab4a3be01ace1a935ed6bff13c3ce13d70"
+ },
+ {
+  "document_id": "5e479e03-e8e7-50fd-8a1a-b9ac1ed59ca0",
+  "anchor": "u30",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume II",
+  "language": "la",
+  "words": 14,
+  "starts": "us oportet igitur naturaliter nobis esse",
+  "sha1": "e86aaf1c0ff6e41b6b7ce15731f46f57a8ccaf86"
+ },
+ {
+  "document_id": "5e479e03-e8e7-50fd-8a1a-b9ac1ed59ca0",
+  "anchor": "u46",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume II",
+  "language": "la",
+  "words": 5,
+  "starts": "non division denote non distinction",
+  "sha1": "71562be8f7de4d3342cbb9cd97590e5329949c48"
+ },
+ {
+  "document_id": "5e479e03-e8e7-50fd-8a1a-b9ac1ed59ca0",
+  "anchor": "u52",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume II",
+  "language": "la",
+  "words": 9,
+  "starts": "time impossibile est idem simul esse",
+  "sha1": "cf2a1b9abe14eb042672fa558287102145372c2e"
+ },
+ {
+  "document_id": "5e479e03-e8e7-50fd-8a1a-b9ac1ed59ca0",
+  "anchor": "u61/from-p978",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume II",
+  "language": "la",
+  "words": 5,
+  "starts": "quodlibet est vel non est",
+  "sha1": "49539e8ce81de91a5601a93ebc876c9321af9acd"
+ },
+ {
+  "document_id": "5e479e03-e8e7-50fd-8a1a-b9ac1ed59ca0",
+  "anchor": "u7",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume II",
+  "language": "la",
+  "words": 5,
+  "starts": "intellectu quod prius non fuerit",
+  "sha1": "009a3a1a60de74a7df59b385e179c9fc2aaa28ef"
+ },
+ {
+  "document_id": "5e479e03-e8e7-50fd-8a1a-b9ac1ed59ca0",
+  "anchor": "u8/from-p258",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume II",
+  "language": "la",
+  "words": 5,
+  "starts": "intellectu quod prius non fuerit",
+  "sha1": "009a3a1a60de74a7df59b385e179c9fc2aaa28ef"
+ },
+ {
   "document_id": "5fd6eb63-c7e8-5103-9ec3-21bede3c100d",
   "anchor": "ecclesia-in-africa/137",
   "collection": "apostolic-exhortations",
@@ -1650,6 +2700,206 @@
   "sha1": "cedf324b54aef97e3d2019091aedc4166b9a2467"
  },
  {
+  "document_id": "6483c5af-fcb8-57d4-93e2-af7341f93b7d",
+  "anchor": "u104",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume I",
+  "language": "fr",
+  "words": 7,
+  "starts": "philosophy discours sur la méthode p",
+  "sha1": "ece6fd9816777ec3ff74b217303df14373ec270a"
+ },
+ {
+  "document_id": "6483c5af-fcb8-57d4-93e2-af7341f93b7d",
+  "anchor": "u104/from-p1901",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume I",
+  "language": "fr",
+  "words": 7,
+  "starts": "opinions discours sur la méthode p",
+  "sha1": "deef971075e68429bfec32894464f61713ecfa36"
+ },
+ {
+  "document_id": "6483c5af-fcb8-57d4-93e2-af7341f93b7d",
+  "anchor": "u105",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume I",
+  "language": "fr",
+  "words": 7,
+  "starts": "distinctly conceive discours sur la méthode",
+  "sha1": "c8d6fd030903cf96daaa23914253e31720b698fd"
+ },
+ {
+  "document_id": "6483c5af-fcb8-57d4-93e2-af7341f93b7d",
+  "anchor": "u27/from-p729",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume I",
+  "language": "it",
+  "words": 10,
+  "starts": "b b c c d d",
+  "sha1": "8bc28d46371246c2428d954bf0a57f7cf409cd03"
+ },
+ {
+  "document_id": "6483c5af-fcb8-57d4-93e2-af7341f93b7d",
+  "anchor": "u28/from-p745",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume I",
+  "language": "it",
+  "words": 6,
+  "starts": "equation z e e ex x",
+  "sha1": "47fbaa958b50cfb3ef45211e4a2065cf4d8e8af1"
+ },
+ {
+  "document_id": "6483c5af-fcb8-57d4-93e2-af7341f93b7d",
+  "anchor": "u55/from-p1284",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume I",
+  "language": "la",
+  "words": 5,
+  "starts": "square root ar ab ac",
+  "sha1": "1a699e0c54c183a395e4f8304db0610208c11b1a"
+ },
+ {
+  "document_id": "6483c5af-fcb8-57d4-93e2-af7341f93b7d",
+  "anchor": "u55/from-p1284",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume I",
+  "language": "la",
+  "words": 7,
+  "starts": "right angled triangle ar ab ac",
+  "sha1": "4b2842a2dff2ce6c93674615b3c80f5b206fe123"
+ },
+ {
+  "document_id": "6483c5af-fcb8-57d4-93e2-af7341f93b7d",
+  "anchor": "u91",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume I",
+  "language": "la",
+  "words": 6,
+  "starts": "motto nec tamen quasi pythius apollo",
+  "sha1": "1e4e96c0be05ffc42689d63f830f934f31d31e3b"
+ },
+ {
+  "document_id": "6483c5af-fcb8-57d4-93e2-af7341f93b7d",
+  "anchor": "u94",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume I",
+  "language": "la",
+  "words": 6,
+  "starts": "useful nihil utile nisi quod honestum",
+  "sha1": "caf3f139d7793e51bb7d88f8efe1b3ec4e42c803"
+ },
+ {
+  "document_id": "6483c5af-fcb8-57d4-93e2-af7341f93b7d",
+  "anchor": "u95",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume I",
+  "language": "fr",
+  "words": 23,
+  "starts": "tiré des principes de leur commun",
+  "sha1": "775dbfcf77271433a5148d14fe1d371c394280de"
+ },
+ {
+  "document_id": "6483c5af-fcb8-57d4-93e2-af7341f93b7d",
+  "anchor": "u95",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume I",
+  "language": "fr",
+  "words": 14,
+  "starts": "say malebranche est avec spinoza le",
+  "sha1": "ce591de6534fe448b822c1789bc76bc2fb18dff4"
+ },
+ {
+  "document_id": "6483c5af-fcb8-57d4-93e2-af7341f93b7d",
+  "anchor": "u96",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume I",
+  "language": "la",
+  "words": 13,
+  "starts": "dei natura qui est actus purus",
+  "sha1": "07def86d26c91308f5751d7144180ddc9aaab755"
+ },
+ {
+  "document_id": "6483c5af-fcb8-57d4-93e2-af7341f93b7d",
+  "anchor": "u96",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume I",
+  "language": "fr",
+  "words": 32,
+  "starts": "que la dernière raison des choses",
+  "sha1": "11096f87f23ca6b8d880f38d0fac9b6ca2f25606"
+ },
+ {
+  "document_id": "6483c5af-fcb8-57d4-93e2-af7341f93b7d",
+  "anchor": "u96",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume I",
+  "language": "la",
+  "words": 6,
+  "starts": "deo ut ibi ab aeterno fuit",
+  "sha1": "1698cf91ff10d3eb827fde8ec7f1dcca46572479"
+ },
+ {
+  "document_id": "6483c5af-fcb8-57d4-93e2-af7341f93b7d",
+  "anchor": "u96",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume I",
+  "language": "fr",
+  "words": 17,
+  "starts": "cette substance étant une raison suffisante",
+  "sha1": "728bc8d9323fcee005894d8f2da4ce46815c065e"
+ },
+ {
+  "document_id": "6483c5af-fcb8-57d4-93e2-af7341f93b7d",
+  "anchor": "u96",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume I",
+  "language": "la",
+  "words": 10,
+  "starts": "rebus acquirit et habet diversas potentias",
+  "sha1": "8aa14c1cc54b5370ae9204a062f8a5a46f34c945"
+ },
+ {
+  "document_id": "6483c5af-fcb8-57d4-93e2-af7341f93b7d",
+  "anchor": "u96",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume I",
+  "language": "la",
+  "words": 23,
+  "starts": "says respondeo dicendum quod dicere animam",
+  "sha1": "ec864187503d197e1fd3d0c99476a858711904ba"
+ },
+ {
+  "document_id": "6483c5af-fcb8-57d4-93e2-af7341f93b7d",
+  "anchor": "u96",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume I",
+  "language": "la",
+  "words": 20,
+  "starts": "cera continue per motum nascentes et",
+  "sha1": "ee71107399d0a883cd1b446c3cd0ec5998b2f76d"
+ },
+ {
+  "document_id": "6483c5af-fcb8-57d4-93e2-af7341f93b7d",
+  "anchor": "u96",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume I",
+  "language": "la",
+  "words": 7,
+  "starts": "se diversitatem habens ut supra probatum",
+  "sha1": "efb37272de180b4696e5836dd2df5ee33b663967"
+ },
+ {
+  "document_id": "6483c5af-fcb8-57d4-93e2-af7341f93b7d",
+  "anchor": "u96",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume I",
+  "language": "la",
+  "words": 44,
+  "starts": "words valentinum weigelium qui non tantum",
+  "sha1": "ff9ceecdc54dc3cead0fb3db7e03b644ddc5914d"
+ },
+ {
   "document_id": "651697d9-8c30-5204-be8e-beb54b80a68b",
   "anchor": "iv.iv.x/from-p11",
   "collection": "church-fathers",
@@ -1668,6 +2918,36 @@
   "words": 26,
   "starts": "encyclical qui pluribus nov th allocution",
   "sha1": "9d696e366d3122c29151f35bc8523128a938b14d"
+ },
+ {
+  "document_id": "6c5ce2d6-8390-531d-b94f-e5c0a6c5a972",
+  "anchor": "a-concilio-constantinopolitano-i/1",
+  "collection": "papal-documents",
+  "title": "A Concilio Constantinopolitano I",
+  "language": "la",
+  "words": 19,
+  "starts": "spiritum sanctum dominum et vivificantem qui",
+  "sha1": "ff1059d1858b83099d6a7a01ad8b23e9b71f28af"
+ },
+ {
+  "document_id": "6c5ce2d6-8390-531d-b94f-e5c0a6c5a972",
+  "anchor": "a-concilio-constantinopolitano-i/10",
+  "collection": "papal-documents",
+  "title": "A Concilio Constantinopolitano I",
+  "language": "la",
+  "words": 17,
+  "starts": "spiritum sanctum dominum et vivificantem qui",
+  "sha1": "c0542404f2dab4d80e77f567fb2825a3aa68657e"
+ },
+ {
+  "document_id": "6c5ce2d6-8390-531d-b94f-e5c0a6c5a972",
+  "anchor": "a-concilio-constantinopolitano-i/3",
+  "collection": "papal-documents",
+  "title": "A Concilio Constantinopolitano I",
+  "language": "la",
+  "words": 14,
+  "starts": "words et incarnatus est de spiritu",
+  "sha1": "58bc08c530e053349ba56a42624272249c58b33f"
  },
  {
   "document_id": "6eb88704-07df-52f6-b8bf-64f2e026c23a",
@@ -1690,6 +2970,26 @@
   "sha1": "03ecb513a3742a7b4987c41c173bec12ea3a5aeb"
  },
  {
+  "document_id": "74f7d7a5-878e-5b96-8897-70230fdd4482",
+  "anchor": "spiritus-et-sponsa/4",
+  "collection": "papal-documents",
+  "title": "Spiritus et Sponsa",
+  "language": "it",
+  "words": 5,
+  "starts": "sacred music tra le sollecitudini",
+  "sha1": "0a27f63d6038161c6ce362d7bd807f06f1afe242"
+ },
+ {
+  "document_id": "762b9768-b760-5ce2-bf12-434f6782c9e2",
+  "anchor": "u48",
+  "collection": "medieval",
+  "title": "Poems of Gerard Manley Hopkins",
+  "language": "la",
+  "words": 23,
+  "starts": "justus quidem tu es domine si",
+  "sha1": "0ee39a6c06d4945df14818b16ccc80bb3fa3f080"
+ },
+ {
   "document_id": "7855cbe8-58e5-544b-a6f9-628cc22ba212",
   "anchor": "lumen-fidei/19",
   "collection": "encyclicals",
@@ -1708,6 +3008,76 @@
   "words": 5,
   "starts": "amor ipse notitia est love",
   "sha1": "33305ddfd3ddebd91aee914f3509a28bc3de3d06"
+ },
+ {
+  "document_id": "790e07ca-cf31-5507-8d5e-2b3dcb8ae10a",
+  "anchor": "catholic-controversy/introduction/from-p4",
+  "collection": "medieval",
+  "title": "The Catholic Controversy",
+  "language": "la",
+  "words": 7,
+  "starts": "passive scandals ab extrinseco others ab",
+  "sha1": "0f47e17102217e1ad769eec15e740976c575cd9a"
+ },
+ {
+  "document_id": "790e07ca-cf31-5507-8d5e-2b3dcb8ae10a",
+  "anchor": "catholic-controversy/part-2/article-1/chapter-5/from-p13",
+  "collection": "medieval",
+  "title": "The Catholic Controversy",
+  "language": "fr",
+  "words": 16,
+  "starts": "french ceci est la coupe du",
+  "sha1": "d3369067aa635bd9bfeec7b343ca7381f5f1b1d8"
+ },
+ {
+  "document_id": "790e07ca-cf31-5507-8d5e-2b3dcb8ae10a",
+  "anchor": "catholic-controversy/part-2/article-1/chapter-7/from-p4",
+  "collection": "medieval",
+  "title": "The Catholic Controversy",
+  "language": "fr",
+  "words": 16,
+  "starts": "french cecy est la coupe du",
+  "sha1": "310fb139b1b90c3095a44496442612eb7d1da60c"
+ },
+ {
+  "document_id": "790e07ca-cf31-5507-8d5e-2b3dcb8ae10a",
+  "anchor": "catholic-controversy/part-2/article-1/chapter-8/from-p4",
+  "collection": "medieval",
+  "title": "The Catholic Controversy",
+  "language": "la",
+  "words": 8,
+  "starts": "hoc est corpus meum cecy est",
+  "sha1": "fc7cebc48505dc1fad4f43b8efaaeead4922faf3"
+ },
+ {
+  "document_id": "790e07ca-cf31-5507-8d5e-2b3dcb8ae10a",
+  "anchor": "catholic-controversy/part-2/article-4/chapter-3",
+  "collection": "medieval",
+  "title": "The Catholic Controversy",
+  "language": "la",
+  "words": 19,
+  "starts": "debebit episcopus aut concionator illum intolerabilem",
+  "sha1": "3eb09644c51ec37c680160c70ab77890ce4b4f47"
+ },
+ {
+  "document_id": "790e07ca-cf31-5507-8d5e-2b3dcb8ae10a",
+  "anchor": "catholic-controversy/part-2/article-6/chapter-14/from-p6",
+  "collection": "medieval",
+  "title": "The Catholic Controversy",
+  "language": "la",
+  "words": 23,
+  "starts": "vile words ego autem dico ad",
+  "sha1": "0144f6a567c14d06d9118f2a52fe64ecbaf22c3f"
+ },
+ {
+  "document_id": "7a557f0e-096c-5ddd-83db-23b508fe513e",
+  "anchor": "vigilanti-cura/11",
+  "collection": "encyclicals",
+  "title": "Vigilanti Cura",
+  "language": "la",
+  "words": 11,
+  "starts": "goods eternal sic transeamus per bona",
+  "sha1": "f5bf0263696dae3c0bfbec58aea87683e759cd3b"
  },
  {
   "document_id": "7b14f9f4-f2e0-5295-b5ad-1923a625a1b2",
@@ -1738,6 +3108,36 @@
   "words": 15,
   "starts": "themselves sins cum iam opera ipsa",
   "sha1": "214cdcc7a46241576d18231981f0487597a1b489"
+ },
+ {
+  "document_id": "7c506df3-80c6-54a5-b429-b35326190843",
+  "anchor": "in-praeclara-summorum/4/from-e8-2",
+  "collection": "encyclicals",
+  "title": "In Praeclara Summorum",
+  "language": "it",
+  "words": 6,
+  "starts": "una parte piu e meno altrove",
+  "sha1": "6d426ba8a0b281c7ba6887472723a526ab24ef6d"
+ },
+ {
+  "document_id": "7fdef699-54bf-57c8-bbed-421785606afb",
+  "anchor": "apostolic-letter-for-the-fourth-centenary-of-the-union-of-brest/5",
+  "collection": "papal-documents",
+  "title": "Apostolic Letter for the Fourth Centenary of the Union of Brest",
+  "language": "la",
+  "words": 6,
+  "starts": "encyclical letter ut unum sint published",
+  "sha1": "dcd91d57618430dc0cdf91741a2fbcaad82aed19"
+ },
+ {
+  "document_id": "7fdef699-54bf-57c8-bbed-421785606afb",
+  "anchor": "apostolic-letter-for-the-fourth-centenary-of-the-union-of-brest/6",
+  "collection": "papal-documents",
+  "title": "Apostolic Letter for the Fourth Centenary of the Union of Brest",
+  "language": "la",
+  "words": 5,
+  "starts": "encyclical letter ut unum sint",
+  "sha1": "b8fc4a73b652914cc48908505a3e1a32404b296b"
  },
  {
   "document_id": "82d38756-6fba-5af7-9905-fd508a620f38",
@@ -1850,6 +3250,16 @@
   "sha1": "6389582c2973634ba67e9a3f365a25162ba13188"
  },
  {
+  "document_id": "928c3580-57d8-5fed-8379-32a6b8163fd8",
+  "anchor": "u2",
+  "collection": "medieval",
+  "title": "The Unknown Eros",
+  "language": "la",
+  "words": 14,
+  "starts": "unknown eros deliciae meae esse cum",
+  "sha1": "a2f85d5ce6683eedc3ee34b8eaa02f48a3636e9b"
+ },
+ {
   "document_id": "92bbeb91-9e2b-57ec-8217-f003e79c3b19",
   "anchor": "concerning-the-reply-on-the-teaching-contained-in-ordinatio-sacerdotalis/sec-0/part-5",
   "collection": "roman-curia",
@@ -1870,6 +3280,16 @@
   "sha1": "865da599b0119d9a28abbaea2aa0e17f8ea7c205"
  },
  {
+  "document_id": "93b3297a-9e0c-54e0-b77c-c0515d1fd8ce",
+  "anchor": "authenticum-charismatis/7",
+  "collection": "church-law",
+  "title": "Authenticum Charismatis",
+  "language": "la",
+  "words": 17,
+  "starts": "suo quisque territorio instituta vitae consecratae",
+  "sha1": "ed78387bf410f602d397ab93884ba4be222909c3"
+ },
+ {
   "document_id": "946ade7c-cec3-58b9-9c11-a7fa89fe0c58",
   "anchor": "doctrinal-commentary-on-the-concluding-formula-of-the-professio-fidei/10",
   "collection": "roman-curia",
@@ -1878,6 +3298,116 @@
   "words": 5,
   "starts": "therefore tuto doceri non potest",
   "sha1": "fc999ea4b56e5dfac7a1d5dfb337a462b204b045"
+ },
+ {
+  "document_id": "9490505e-f6e5-51b8-8062-cb1e146f326a",
+  "anchor": "ix.ix",
+  "collection": "medieval",
+  "title": "The Fire of Love and The Mending of Life",
+  "language": "la",
+  "words": 9,
+  "starts": "corde meo abscondi eloquia tua ut",
+  "sha1": "055b01a4fe7a7381c31960b143130358082ca7a3"
+ },
+ {
+  "document_id": "9490505e-f6e5-51b8-8062-cb1e146f326a",
+  "anchor": "ix.vi/from-p10",
+  "collection": "medieval",
+  "title": "The Fire of Love and The Mending of Life",
+  "language": "la",
+  "words": 14,
+  "starts": "psalm beatus vir qui suffert tentationem",
+  "sha1": "10dd6a41436f7e298fa40487af8e76e6ef9269ab"
+ },
+ {
+  "document_id": "9490505e-f6e5-51b8-8062-cb1e146f326a",
+  "anchor": "ix.x",
+  "collection": "medieval",
+  "title": "The Fire of Love and The Mending of Life",
+  "language": "la",
+  "words": 16,
+  "starts": "job says si lotus fuero aquis",
+  "sha1": "2b913779a0d729715e6c9ba1ecbee97c82ff34d4"
+ },
+ {
+  "document_id": "9490505e-f6e5-51b8-8062-cb1e146f326a",
+  "anchor": "viii.i.vii/from-p10",
+  "collection": "medieval",
+  "title": "The Fire of Love and The Mending of Life",
+  "language": "la",
+  "words": 12,
+  "starts": "say laetati sumus pro diebus quibus",
+  "sha1": "246e4ab750a54e4762e28858111357fe4b4a4e02"
+ },
+ {
+  "document_id": "9490505e-f6e5-51b8-8062-cb1e146f326a",
+  "anchor": "viii.i.viii/from-p7",
+  "collection": "medieval",
+  "title": "The Fire of Love and The Mending of Life",
+  "language": "la",
+  "words": 9,
+  "starts": "protectionem eorum et ignem ut luceret",
+  "sha1": "af606f1d9fba9ef3ba3d254f9e5fbca68c8b343b"
+ },
+ {
+  "document_id": "9490505e-f6e5-51b8-8062-cb1e146f326a",
+  "anchor": "viii.i.xvii/from-p9",
+  "collection": "medieval",
+  "title": "The Fire of Love and The Mending of Life",
+  "language": "la",
+  "words": 6,
+  "starts": "captivitatem virtutem eorum et pulcritudinem eorum",
+  "sha1": "10b522118e45b227e520c746aa2f8df2e44498ed"
+ },
+ {
+  "document_id": "9490505e-f6e5-51b8-8062-cb1e146f326a",
+  "anchor": "viii.i.xvii/from-p9",
+  "collection": "medieval",
+  "title": "The Fire of Love and The Mending of Life",
+  "language": "la",
+  "words": 9,
+  "starts": "written anima mea liquefacta est ut",
+  "sha1": "66c8a3ae4f7a12637405c4da7fbc5538af294e0e"
+ },
+ {
+  "document_id": "9490505e-f6e5-51b8-8062-cb1e146f326a",
+  "anchor": "viii.i.xviii",
+  "collection": "medieval",
+  "title": "The Fire of Love and The Mending of Life",
+  "language": "la",
+  "words": 8,
+  "starts": "christ quod oportuit christum pati et",
+  "sha1": "204612631177965682d6b2649a5e3e1a6763ddcc"
+ },
+ {
+  "document_id": "9490505e-f6e5-51b8-8062-cb1e146f326a",
+  "anchor": "viii.i.xx",
+  "collection": "medieval",
+  "title": "The Fire of Love and The Mending of Life",
+  "language": "la",
+  "words": 15,
+  "starts": "apostle sine intermissione orate oportet enim",
+  "sha1": "62ee2bc3720667d97d54c7d6745a3072fcd03e10"
+ },
+ {
+  "document_id": "9490505e-f6e5-51b8-8062-cb1e146f326a",
+  "anchor": "viii.i.xxi",
+  "collection": "medieval",
+  "title": "The Fire of Love and The Mending of Life",
+  "language": "la",
+  "words": 11,
+  "starts": "apostle says unicuique nostrum data est",
+  "sha1": "e16545fc8c8f562f01563f717531867fc73ff764"
+ },
+ {
+  "document_id": "9490505e-f6e5-51b8-8062-cb1e146f326a",
+  "anchor": "viii.ii.ix/from-p15",
+  "collection": "medieval",
+  "title": "The Fire of Love and The Mending of Life",
+  "language": "la",
+  "words": 11,
+  "starts": "god’s works vir insipiens non cognoscet",
+  "sha1": "476b8fd4e8dbcb11b6710fea32377cb342eff63c"
  },
  {
   "document_id": "95f2b6c0-0997-5555-8ba3-86dde970c3bc",
@@ -2190,6 +3720,26 @@
   "sha1": "a1562a61a2cc7e8f9bb401712b4b16fd363f97ae"
  },
  {
+  "document_id": "96ab9cc8-6ce7-54ba-8a57-00f788bba24b",
+  "anchor": "le-pelerinage-de-lourdes/61",
+  "collection": "encyclicals",
+  "title": "Le Pèlerinage de Lourdes",
+  "language": "la",
+  "words": 33,
+  "starts": "rebus dubiis mariam cogita mariam invoces",
+  "sha1": "231edb8278640b31755e54e191e930b3a6b75f55"
+ },
+ {
+  "document_id": "96ab9cc8-6ce7-54ba-8a57-00f788bba24b",
+  "anchor": "le-pelerinage-de-lourdes/8",
+  "collection": "encyclicals",
+  "title": "Le Pèlerinage de Lourdes",
+  "language": "fr",
+  "words": 6,
+  "starts": "notre dame des vertus des miracles",
+  "sha1": "2884eea3362280d1288e150aea778ee1f2cdcbdc"
+ },
+ {
   "document_id": "96d72c6a-b005-5e96-9f7f-ceca57042078",
   "anchor": "vi.ii/from-p6",
   "collection": "medieval",
@@ -2410,6 +3960,16 @@
   "sha1": "fdad7b3fb1d72f82cfbf9d89d0863405d9604740"
  },
  {
+  "document_id": "a8eb4e86-693d-5c41-8961-910d72dd7884",
+  "anchor": "nova-impendet/8",
+  "collection": "encyclicals",
+  "title": "Nova Impendet",
+  "language": "fr",
+  "words": 6,
+  "starts": "predecessor adhortatio des le debut aug",
+  "sha1": "0ad5a1a4d7b5c090e9931583081ca897a6656994"
+ },
+ {
   "document_id": "ac631895-7788-51bb-ad62-8dc1992a7895",
   "anchor": "iuvenescit-ecclesia/21",
   "collection": "roman-curia",
@@ -2438,6 +3998,16 @@
   "words": 20,
   "starts": "mountain ab ipso domino familiarissime celebrata",
   "sha1": "b191739a4b3e9b3f174f1afcf1fb9e492119b1a1"
+ },
+ {
+  "document_id": "b7080260-e46c-57c0-82eb-9d9bfd336f41",
+  "anchor": "u1",
+  "collection": "medieval",
+  "title": "The Abiding Presence of the Holy Ghost in the Soul",
+  "language": "fr",
+  "words": 13,
+  "starts": "de l'inhabitation du s esprit dans",
+  "sha1": "9a33f29b1c0d57053bb33abb7347e1d2616a01a8"
  },
  {
   "document_id": "b9d4a449-5cbd-516e-a7e7-f0b30e5f1754",
@@ -2620,6 +4190,46 @@
   "sha1": "3fdbeee66bfdee10c14ad84ed13e7b6fb5f0c85b"
  },
  {
+  "document_id": "cfd0a050-3b21-522f-bbbf-230bc08a48a4",
+  "anchor": "depuis-le-jour/2",
+  "collection": "encyclicals",
+  "title": "Depuis le Jour",
+  "language": "fr",
+  "words": 5,
+  "starts": "words au milieu des sollicitudes",
+  "sha1": "b6cdf6e81ad87cfdef2da1eff57aaa6ccbc6a24e"
+ },
+ {
+  "document_id": "cfd0a050-3b21-522f-bbbf-230bc08a48a4",
+  "anchor": "depuis-le-jour/35",
+  "collection": "encyclicals",
+  "title": "Depuis le Jour",
+  "language": "la",
+  "words": 14,
+  "starts": "praelium ipsi autem non erant de",
+  "sha1": "52a3204083d8002a7efe51ce7c03a15ce26c8da3"
+ },
+ {
+  "document_id": "cfd0a050-3b21-522f-bbbf-230bc08a48a4",
+  "anchor": "depuis-le-jour/35",
+  "collection": "encyclicals",
+  "title": "Depuis le Jour",
+  "language": "la",
+  "words": 9,
+  "starts": "bello dum volunt fortiter faccre dum",
+  "sha1": "987293e62e3845fb7fddfa1ffbf3e9e31f79690c"
+ },
+ {
+  "document_id": "cfd0a050-3b21-522f-bbbf-230bc08a48a4",
+  "anchor": "depuis-le-jour/44",
+  "collection": "encyclicals",
+  "title": "Depuis le Jour",
+  "language": "la",
+  "words": 12,
+  "starts": "blame qui ex adverso est vereatur",
+  "sha1": "54e43e89fd6b4dd86b2cddf6d7a4e0a826fe2a72"
+ },
+ {
   "document_id": "d318fc4d-d118-50ff-ac03-f90e4d149c01",
   "anchor": "ix.vii.xiv/from-p9",
   "collection": "church-fathers",
@@ -2740,6 +4350,176 @@
   "sha1": "cee9b0812a54d998d5ac90ec580a3633576064aa"
  },
  {
+  "document_id": "ddbc7996-a591-52de-b7b1-32db5561afc7",
+  "anchor": "u6",
+  "collection": "medieval",
+  "title": "Lourdes",
+  "language": "fr",
+  "words": 9,
+  "starts": "multitudinous answer vous êtes la résurrection",
+  "sha1": "2a924e88c80c3ce1522302b5bd35769ab6f17884"
+ },
+ {
+  "document_id": "ddbc7996-a591-52de-b7b1-32db5561afc7",
+  "anchor": "u6",
+  "collection": "medieval",
+  "title": "Lourdes",
+  "language": "fr",
+  "words": 13,
+  "starts": "mother mère du sauveur priez pour",
+  "sha1": "4afd85f532d2df7533d62411672c977c89379bde"
+ },
+ {
+  "document_id": "ddbc7996-a591-52de-b7b1-32db5561afc7",
+  "anchor": "u6",
+  "collection": "medieval",
+  "title": "Lourdes",
+  "language": "fr",
+  "words": 27,
+  "starts": "people sauvez nous jésus nous périssons",
+  "sha1": "51fe97123af5f2321d05e49a88428939cb785d95"
+ },
+ {
+  "document_id": "ddbc7996-a591-52de-b7b1-32db5561afc7",
+  "anchor": "u6",
+  "collection": "medieval",
+  "title": "Lourdes",
+  "language": "fr",
+  "words": 16,
+  "starts": "throne mère du sauveur priez pour",
+  "sha1": "8579857e98d49ce58c79d191b358ec1cf62cd9c9"
+ },
+ {
+  "document_id": "ddbc7996-a591-52de-b7b1-32db5561afc7",
+  "anchor": "u6",
+  "collection": "medieval",
+  "title": "Lourdes",
+  "language": "fr",
+  "words": 6,
+  "starts": "priest seigneur nous vous aimons answered",
+  "sha1": "8eaf7306786312980b37b27e92f6c8788ef452ce"
+ },
+ {
+  "document_id": "ddbc7996-a591-52de-b7b1-32db5561afc7",
+  "anchor": "u6",
+  "collection": "medieval",
+  "title": "Lourdes",
+  "language": "fr",
+  "words": 8,
+  "starts": "passionate voice seigneur nous vous adorons",
+  "sha1": "b42b6423a114f52ab166adcd432125bc807d8692"
+ },
+ {
+  "document_id": "ddbc7996-a591-52de-b7b1-32db5561afc7",
+  "anchor": "u6",
+  "collection": "medieval",
+  "title": "Lourdes",
+  "language": "fr",
+  "words": 10,
+  "starts": "huge response nous vous adorons seigneur",
+  "sha1": "bb8377693df8a175e47ad66a45613ff0c3bd01c9"
+ },
+ {
+  "document_id": "ddbc7996-a591-52de-b7b1-32db5561afc7",
+  "anchor": "u6/from-p151",
+  "collection": "medieval",
+  "title": "Lourdes",
+  "language": "la",
+  "words": 7,
+  "starts": "joy je suis guéri je suis",
+  "sha1": "2caf029edeefeb27524f0f08fc0f5c3a065f0357"
+ },
+ {
+  "document_id": "ddbc7996-a591-52de-b7b1-32db5561afc7",
+  "anchor": "u6/from-p151",
+  "collection": "medieval",
+  "title": "Lourdes",
+  "language": "fr",
+  "words": 10,
+  "starts": "mercy jésus ayez pitié de nous",
+  "sha1": "b7134a8043d1e862252a0b0ef820c052810b9aac"
+ },
+ {
+  "document_id": "ddbc7996-a591-52de-b7b1-32db5561afc7",
+  "anchor": "u6/from-p151",
+  "collection": "medieval",
+  "title": "Lourdes",
+  "language": "fr",
+  "words": 9,
+  "starts": "thunder ayez pitié de nous ayez",
+  "sha1": "ec5da95e264e23667419a382c59000c4e10b3fdb"
+ },
+ {
+  "document_id": "ddbc7996-a591-52de-b7b1-32db5561afc7",
+  "anchor": "u7/from-p182",
+  "collection": "medieval",
+  "title": "Lourdes",
+  "language": "fr",
+  "words": 10,
+  "starts": "ended conçue sans péché priez pour",
+  "sha1": "a46cc3c694c0885ded0fd7b85728afe7156debec"
+ },
+ {
+  "document_id": "ddbc7996-a591-52de-b7b1-32db5561afc7",
+  "anchor": "u8",
+  "collection": "medieval",
+  "title": "Lourdes",
+  "language": "fr",
+  "words": 9,
+  "starts": "triumphant thankfulness vous êtes la résurrection",
+  "sha1": "39f703a45886c7728eca19fef3de56f794a935af"
+ },
+ {
+  "document_id": "ddbc7996-a591-52de-b7b1-32db5561afc7",
+  "anchor": "u8",
+  "collection": "medieval",
+  "title": "Lourdes",
+  "language": "fr",
+  "words": 10,
+  "starts": "infinitely moving plea seigneur celui qui",
+  "sha1": "48fe1aa9dfb8903e25d48562d9b73f73f1e0fd04"
+ },
+ {
+  "document_id": "ddbc7996-a591-52de-b7b1-32db5561afc7",
+  "anchor": "u8",
+  "collection": "medieval",
+  "title": "Lourdes",
+  "language": "fr",
+  "words": 9,
+  "starts": "seigneur faites que je marche seigneur",
+  "sha1": "d940a40bf2628d8008e51c59f49a5dab0dc87efd"
+ },
+ {
+  "document_id": "ddbc7996-a591-52de-b7b1-32db5561afc7",
+  "anchor": "u8",
+  "collection": "medieval",
+  "title": "Lourdes",
+  "language": "fr",
+  "words": 8,
+  "starts": "hands clapped voices shouted un miracle",
+  "sha1": "e7317d0d22fb29dcabcc6c667d0eafd274b49763"
+ },
+ {
+  "document_id": "ddbc7996-a591-52de-b7b1-32db5561afc7",
+  "anchor": "u8/from-p209",
+  "collection": "medieval",
+  "title": "Lourdes",
+  "language": "fr",
+  "words": 12,
+  "starts": "near enough seigneur guérissez nos malades",
+  "sha1": "ed555a8075c04c44517ab72f8623962bed81cd87"
+ },
+ {
+  "document_id": "ddc08fd0-4798-5430-9b2f-34d537f0c433",
+  "anchor": "apostolic-letter-for-the-third-centenary-of-the-union-of-the-greek-catholic-church-of-romania/12",
+  "collection": "papal-documents",
+  "title": "Apostolic Letter for the Third Centenary of the Union of the Greek-Catholic Church of Romania",
+  "language": "la",
+  "words": 7,
+  "starts": "christ cf encyclical ut unum sint",
+  "sha1": "efd20da5151ee55f4fa6cf769210f91d8220faf3"
+ },
+ {
   "document_id": "dddc9eb5-4c5a-55a2-9202-f93453fe900e",
   "anchor": "inter-multiplices/7",
   "collection": "encyclicals",
@@ -2750,6 +4530,16 @@
   "sha1": "cbca284b42c2fca66153dfcaaddf55e0bd94e796"
  },
  {
+  "document_id": "e0d3bf3c-3342-5290-85f1-b705fde923fc",
+  "anchor": "apostolic-letter-for-the-1700th-anniversary-of-the-baptism-of-the-armenian-people/8",
+  "collection": "papal-documents",
+  "title": "Apostolic Letter for the 1700th Anniversary of the Baptism of the Armenian People",
+  "language": "la",
+  "words": 5,
+  "starts": "christ's command ut unum sint",
+  "sha1": "a003b6dbdd26562f75b9bf03d66003f6039af22b"
+ },
+ {
   "document_id": "e33e591b-9e2e-5059-974f-28c8e4ab6aae",
   "anchor": "council-of-trent/session-23/decree-on-reformation/chapter-6",
   "collection": "councils",
@@ -2758,6 +4548,46 @@
   "words": 5,
   "starts": "begins clerici qui cum unicis",
   "sha1": "8333882171f7a60abdf93b6080e9c62690f7e5bc"
+ },
+ {
+  "document_id": "e37bd284-2d07-5253-9cbc-2fd37d158f90",
+  "anchor": "veritatis-gaudium/preface-9",
+  "collection": "church-law",
+  "title": "Veritatis Gaudium",
+  "language": "it",
+  "words": 12,
+  "starts": "peace sciences studi giudaici e relazioni",
+  "sha1": "e017ef03d4dfa049f245274625927cedf984f391"
+ },
+ {
+  "document_id": "e855ebc6-71d5-5800-ac93-204bb3ca3e1a",
+  "anchor": "u4/from-p228",
+  "collection": "medieval",
+  "title": "Europe and the Faith",
+  "language": "la",
+  "words": 6,
+  "starts": "teutonic non roman therefore non catholic",
+  "sha1": "bdbab29b9c6ecf305ac279a93cc88067dc541c68"
+ },
+ {
+  "document_id": "eaff0614-6667-5bf8-86a5-0c188f2781a6",
+  "anchor": "u12/from-p419-2",
+  "collection": "medieval",
+  "title": "Moral Philosophy: Ethics, Deontology and Natural Law",
+  "language": "it",
+  "words": 10,
+  "starts": "b gorgias rep b phaedo e",
+  "sha1": "6ae2daa6bad90e74a3ccb89269ce8d8b815af39a"
+ },
+ {
+  "document_id": "eaff0614-6667-5bf8-86a5-0c188f2781a6",
+  "anchor": "u3",
+  "collection": "medieval",
+  "title": "Moral Philosophy: Ethics, Deontology and Natural Law",
+  "language": "la",
+  "words": 8,
+  "starts": "telos st thomas ea quae sunt",
+  "sha1": "6e88a32dcde8240f4d50f4e87167a1a981d36a87"
  },
  {
   "document_id": "eb423a0c-1058-5124-ac7e-c5ab377b9ed4",

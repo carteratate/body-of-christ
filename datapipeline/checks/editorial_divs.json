@@ -3075,6 +3075,27 @@
  },
  {
   "collection": "medieval",
+  "file": "../theologians/manning-grounds.xml",
+  "div": "i",
+  "title": "Title Page.",
+  "item": "5.6b"
+ },
+ {
+  "collection": "medieval",
+  "file": "../theologians/manning-grounds.xml",
+  "div": "ii",
+  "title": "Prefatory Material.",
+  "item": "5.6b"
+ },
+ {
+  "collection": "medieval",
+  "file": "../theologians/manning-grounds.xml",
+  "div": "ii.i",
+  "title": "Contents.",
+  "item": "5.6b"
+ },
+ {
+  "collection": "medieval",
   "file": "../theologians/teresa-castle2.xml",
   "div": "ii",
   "title": "Note",
@@ -4014,6 +4035,62 @@
  },
  {
   "collection": "church-fathers",
+  "file": "npnf213.xml",
+  "div": "iii.iv.i",
+  "title": "Title Page.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf213.xml",
+  "div": "iii.iv.ix",
+  "title": "Hymn XIII.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf213.xml",
+  "div": "iii.iv.xxiii",
+  "title": "Hymn XXII-XXXIV.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf213.xml",
+  "div": "iii.v.i",
+  "title": "Title Page.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf213.xml",
+  "div": "iii.vi.i",
+  "title": "Title Page.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf213.xml",
+  "div": "iii.vii.i",
+  "title": "Title Page.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf213.xml",
+  "div": "iii.viii.i",
+  "title": "Title Page.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf213.xml",
+  "div": "iii.ix.i",
+  "title": "Title Page.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
   "file": "dionysius-works.xml",
   "div": "i.ii",
   "title": "On Divine Names",
@@ -4306,6 +4383,524 @@
  },
  {
   "collection": "church-fathers",
+  "file": "npnf206.xml",
+  "div": "v.C",
+  "title": "From Theophilus.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf206.xml",
+  "div": "v.CI",
+  "title": "From Augustine.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf206.xml",
+  "div": "v.CII",
+  "title": "To Augustine.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf206.xml",
+  "div": "v.CIII",
+  "title": "To Augustine.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf206.xml",
+  "div": "v.CIV",
+  "title": "From Augustine.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf206.xml",
+  "div": "v.CL",
+  "title": "From Procopius to Jerome.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf206.xml",
+  "div": "v.CV",
+  "title": "To Augustine.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf206.xml",
+  "div": "v.CVI",
+  "title": "To Sunnias and Fretela.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf206.xml",
+  "div": "v.CX",
+  "title": "From Augustine.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf206.xml",
+  "div": "v.CXI",
+  "title": "From Augustine to Præsidius.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf206.xml",
+  "div": "v.CXII",
+  "title": "To Augustine.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf206.xml",
+  "div": "v.CXIX",
+  "title": "To Minervius and Alexander.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf206.xml",
+  "div": "v.CXL",
+  "title": "To Cyprian the Presbyter.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf206.xml",
+  "div": "v.CXLI",
+  "title": "To Augustine.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf206.xml",
+  "div": "v.CXLII",
+  "title": "To Augustine.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf206.xml",
+  "div": "v.CXLIII",
+  "title": "To Alypius and Augustine.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf206.xml",
+  "div": "v.CXLIX",
+  "title": "On the Jewish Festivals.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf206.xml",
+  "div": "v.CXLVIII",
+  "title": "To the Matron Celantia.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf206.xml",
+  "div": "v.CXV",
+  "title": "To Augustine.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf206.xml",
+  "div": "v.CXVI",
+  "title": "From Augustine.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf206.xml",
+  "div": "v.CXX",
+  "title": "To Hedibia.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf206.xml",
+  "div": "v.CXXI",
+  "title": "To Algasia.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf206.xml",
+  "div": "v.CXXIX",
+  "title": "To Dardanus.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf206.xml",
+  "div": "v.CXXXI",
+  "title": "From Augustine.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf206.xml",
+  "div": "v.CXXXII",
+  "title": "From Augustine.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf206.xml",
+  "div": "v.CXXXIV",
+  "title": "To Augustine.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf206.xml",
+  "div": "v.LIX",
+  "title": "To Marcella.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf206.xml",
+  "div": "v.LVI",
+  "title": "From Augustine.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf206.xml",
+  "div": "v.LXIV",
+  "title": "To Fabiola.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf206.xml",
+  "div": "v.LXV",
+  "title": "To Principia.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf206.xml",
+  "div": "v.LXVII",
+  "title": "From Augustine.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf206.xml",
+  "div": "v.LXXII",
+  "title": "To Vitalis.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf206.xml",
+  "div": "v.LXXIII",
+  "title": "To Evangelus.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf206.xml",
+  "div": "v.LXXIV",
+  "title": "To Rufinus of Rome.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf206.xml",
+  "div": "v.LXXVIII",
+  "title": "To Fabiola.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf206.xml",
+  "div": "v.XCII",
+  "title": "The Synodical Letter of Theophilus to the Bishops of Palestine and of Cyprus.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf206.xml",
+  "div": "v.XCIII",
+  "title": "From the Bishops of Palestine to Theophilus.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf206.xml",
+  "div": "v.XCIV",
+  "title": "From Dionysius to Theophilus.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf206.xml",
+  "div": "v.XCVI",
+  "title": "From Theophilus.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf206.xml",
+  "div": "v.XCVIII",
+  "title": "From Theophilus.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf206.xml",
+  "div": "v.XIX",
+  "title": "From Pope Damasus.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf206.xml",
+  "div": "v.XVIII",
+  "title": "To Pope Damasus.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf206.xml",
+  "div": "v.XX",
+  "title": "To Pope Damasus.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf206.xml",
+  "div": "v.XXI",
+  "title": "To Damasus.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf206.xml",
+  "div": "v.XXIX",
+  "title": "To Marcella.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf206.xml",
+  "div": "v.XXV",
+  "title": "To Marcella.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf206.xml",
+  "div": "v.XXVI",
+  "title": "To Marcella.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf206.xml",
+  "div": "v.XXVIII",
+  "title": "To Marcella.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf206.xml",
+  "div": "v.XXX",
+  "title": "To Paula.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf206.xml",
+  "div": "v.XXXIV",
+  "title": "To Marcella.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf206.xml",
+  "div": "v.XXXVI",
+  "title": "To Pope Damasus.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf206.xml",
+  "div": "v.XXXVII",
+  "title": "To Marcella.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf206.xml",
+  "div": "vii.i",
+  "title": "Introduction.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf206.xml",
+  "div": "vii.ii.vii",
+  "title": "Prefaces to the Vulgate Version of the New Testament.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf206.xml",
+  "div": "vii.iii.i",
+  "title": "Introduction.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf206.xml",
+  "div": "vii.iii.ii",
+  "title": "Preface to Genesis.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf206.xml",
+  "div": "vii.iii.iii",
+  "title": "Joshua, Judges, and Ruth.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf206.xml",
+  "div": "vii.iii.ix",
+  "title": "Psalms.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf206.xml",
+  "div": "vii.iii.v",
+  "title": "Chronicles.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf206.xml",
+  "div": "vii.iii.vii",
+  "title": "Esther.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf206.xml",
+  "div": "vii.iii.xi",
+  "title": "Isaiah.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf206.xml",
+  "div": "vii.iii.xii",
+  "title": "Jeremiah and Ezekiel.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf206.xml",
+  "div": "vii.iii.xiv",
+  "title": "The Twelve Minor Prophets.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf206.xml",
+  "div": "vii.iii.xix",
+  "title": "Books of Solomon.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf206.xml",
+  "div": "vii.iii.xv",
+  "title": "Translations from the Septuagint and Chaldee.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf206.xml",
+  "div": "vii.iii.xvi",
+  "title": "Chronicles.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf206.xml",
+  "div": "vii.iii.xvii",
+  "title": "Book of Job.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf206.xml",
+  "div": "vii.iii.xx",
+  "title": "Tobit and Judith.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf206.xml",
+  "div": "vii.iv.i",
+  "title": "Introduction.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf206.xml",
+  "div": "vii.iv.v",
+  "title": "Ephesians.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf206.xml",
+  "div": "vii.iv.vi",
+  "title": "Philemon.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf206.xml",
+  "div": "vii.iv.vii",
+  "title": "Titus.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf206.xml",
+  "div": "vii.iv.viii",
+  "title": "Isaiah.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf206.xml",
+  "div": "vii.iv.xi",
+  "title": "Daniel.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
   "file": "npnf114.xml",
   "div": "iv.ii",
   "title": "Preface to the Homilies on the Gospel of St. John.",
@@ -4323,6 +4918,125 @@
   "file": "npnf114.xml",
   "div": "v.iii",
   "title": "Introduction.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "medieval",
+  "file": "../theologians/rolle-fire.xml",
+  "div": "i",
+  "title": "THE FIRE OF LOVE ",
+  "item": "5.6b"
+ },
+ {
+  "collection": "medieval",
+  "file": "../theologians/rolle-fire.xml",
+  "div": "ii",
+  "title": "INTRODUCTION ",
+  "item": "5.6b"
+ },
+ {
+  "collection": "medieval",
+  "file": "../theologians/rolle-fire.xml",
+  "div": "iii",
+  "title": "Abbreviations ",
+  "item": "5.6b"
+ },
+ {
+  "collection": "medieval",
+  "file": "../theologians/rolle-fire.xml",
+  "div": "iv",
+  "title": "Preface Section",
+  "item": "5.6b"
+ },
+ {
+  "collection": "medieval",
+  "file": "../theologians/rolle-fire.xml",
+  "div": "v",
+  "title": "THE LEGENDA",
+  "item": "5.6b"
+ },
+ {
+  "collection": "medieval",
+  "file": "../theologians/rolle-fire.xml",
+  "div": "vi",
+  "title": "HERE BEGIN THE MIRACLES OF THE BLESSED HERMIT RICHARD. ",
+  "item": "5.6b"
+ },
+ {
+  "collection": "medieval",
+  "file": "../theologians/rolle-fire.xml",
+  "div": "vii.i",
+  "title": "PROLOGUE OF RICHARD MISYN ",
+  "item": "5.6b"
+ },
+ {
+  "collection": "medieval",
+  "file": "../theologians/rolle-fire.xml",
+  "div": "ix.xiii",
+  "title": "Notes",
+  "item": "5.6b"
+ },
+ {
+  "collection": "medieval",
+  "file": "../theologians/ruysbroeck-adornment.xml",
+  "div": "i",
+  "title": "Title Page",
+  "item": "5.6b"
+ },
+ {
+  "collection": "medieval",
+  "file": "../theologians/ruysbroeck-adornment.xml",
+  "div": "ii",
+  "title": "CONTENTS ",
+  "item": "5.6b"
+ },
+ {
+  "collection": "medieval",
+  "file": "../theologians/ruysbroeck-adornment.xml",
+  "div": "iii",
+  "title": "INTRODUCTION ",
+  "item": "5.6b"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf205.xml",
+  "div": "viii.ii.i",
+  "title": "Introduction.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf205.xml",
+  "div": "ix.ii.i",
+  "title": "Preface.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf205.xml",
+  "div": "x.ii.i",
+  "title": "Note on the Treatise “On the Making of Man.”",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf205.xml",
+  "div": "x.iii.i",
+  "title": "Argument.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf205.xml",
+  "div": "xi.ii.i",
+  "title": "Summary.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf205.xml",
+  "div": "xiii.i",
+  "title": "Title Page.",
   "item": "5.6a"
  }
 ]

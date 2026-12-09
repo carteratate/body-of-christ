@@ -168,10 +168,25 @@
   "fixed_by": "5.3b",
   "description": "90.43% covered: the page's subtitle and its contents list (\"1. The Diocesan Bishop, High Priest of his Flock [19-25] ...\"), which the build leaves out, and [1.], which the check cannot match because its Preamble heading is printed between the number and the sentence; every numbered paragraph, [1.] to [186.], is built"
  },
+ "health.R12_note_caller:medieval/6483c5af-fcb8-57d4-93e2-af7341f93b7d": {
+  "fixed_by": "5.6b",
+  "description": "Volume I of Balmes's Fundamental Philosophy prints its callers to his notes, \"(1)\" to \"(32)\", at the end of a chapter's paragraph; the notes are text, built as chapters after the last chapter (\"Notes to Book I · On Chapter I\"), so the callers stay. u97 is his citation \"(Quodlibet. 7 A. 2)\" in the note on Chapter XI. His footnotes are removed and counted (rm-10664)",
+  "units": ["u1/from-p143", "u2/from-p168", "u3/from-p205", "u4/from-p231", "u5/from-p247", "u7/from-p308", "u8/from-p329", "u9/from-p342", "u10/from-p359", "u11/from-p378", "u12/from-p395", "u13/from-p437", "u14/from-p448", "u15/from-p478", "u16/from-p485", "u17/from-p502", "u18/from-p522", "u19/from-p549", "u20/from-p579", "u21/from-p607", "u22/from-p628", "u23/from-p656", "u24/from-p677", "u25/from-p706", "u28/from-p745", "u31/from-p825", "u32/from-p864", "u36/from-p978", "u62/from-p1408", "u69/from-p1538", "u71/from-p1576", "u97"]
+ },
+ "health.R12_note_caller:medieval/eaff0614-6667-5bf8-86a5-0c188f2781a6": {
+  "fixed_by": "5.6b",
+  "description": "Rickaby's Moral Philosophy prints citations the rule reads as note callers: Plato by Stephanus page (\"Rep. 558 D\", \"Gorgias, 525; Rep. 380 B\") and his own numbered references (\"(n. 4, condition [4])\", \"n. 4 [3]\"); none is a caller, and his notes are all removed and counted (rm-10656)",
+  "units": ["u7/from-p198", "u12/from-p419-2", "u21/from-p779", "u21/from-p809"]
+ },
  "health.R12_note_caller:roman-curia/078efd37-bdf3-5fc2-a605-6069671b61bb": {
   "fixed_by": "5.3b",
   "description": "Directory on Popular Piety §23: the page prints empty brackets where its Scripture references were lost (\"have mercy on me\\\" ( ); ... (...)\"); the text is kept as the page prints it, as the vatican.va basis asks (verbatim and complete)",
   "units": ["directory-on-popular-piety-and-the-liturgy/23"]
+ },
+ "health.R12_note_caller:church-fathers/3064aefc-700f-57e9-b9d4-7874d6a03f6f": {
+  "fixed_by": "5.6a",
+  "description": "Nisibene Hymn XXI, stanza 12: the edition prints empty brackets for a gap in the Syriac manuscript (\"His blessings upon our [   ], and His consolations\"); the gap is the text as it survives, so it stays",
+  "units": ["iii.iv.xxii/from-p12"]
  },
  "coverage.roman-curia.instruction-on-prayers-for-healing.html": {
   "fixed_by": "5.3a",
@@ -236,5 +251,9 @@
  "coverage.roman-curia.letter-to-ordinaries-on-the-norms-for-exorcism.html": {
   "fixed_by": "5.3a",
   "description": "94.83% covered: the page's title, salutation and signature, which the build leaves out"
+ },
+ "sequence.thml_chapters.missing:church-fathers/npnf206.xml#vii.iii.vi": {
+  "fixed_by": "5.6a",
+  "description": "Jerome's preface to Ezra and Nehemiah: the volume prints Fremantle's summary of it with a short extract of Jerome's words (\"The serpent may hiss ... it will still stammer out something.\"); the summary is cut (rule G) and only the extract is built, so most of the div's text is not in the passages"
  }
 }
