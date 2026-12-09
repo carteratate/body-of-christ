@@ -23432,6 +23432,266 @@
   "added_by": "1.10b"
  },
  {
+  "document_id": "e021db8b-91c1-5606-b4c5-b86d0041da30",
+  "old_passage_id": "f0abe530-f054-54e7-8d46-f53de9a869f6",
+  "old_anchor": "iii.LII/from-p117",
+  "new_passage_id": "84d83c21-3f3b-5694-b144-d20a386da91c",
+  "new_anchor": "iii.homily-LIII/from-p112",
+  "kind": "moved",
+  "reason": "its text is Homily LIII's, which CCEL's transcription ran on under Homily LII; it now stands under Homily LIII",
+  "added_by": "5.6a"
+ },
+ {
+  "document_id": "e021db8b-91c1-5606-b4c5-b86d0041da30",
+  "old_passage_id": "7e767b84-b8d2-51bd-9928-f30c787f7cb9",
+  "old_anchor": "iii.LII/from-p138",
+  "new_passage_id": "ecc45f07-2e82-5103-b2b6-b56f76409a8c",
+  "new_anchor": "iii.homily-LIII/from-p136",
+  "kind": "moved",
+  "reason": "its text is Homily LIII's, which CCEL's transcription ran on under Homily LII; it now stands under Homily LIII",
+  "added_by": "5.6a"
+ },
+ {
+  "document_id": "e021db8b-91c1-5606-b4c5-b86d0041da30",
+  "old_passage_id": "f44760db-4d38-53c1-a317-01e7ff6c05ab",
+  "old_anchor": "iii.LII/from-p156",
+  "new_passage_id": "58694085-393c-5754-9816-6c9f0f26b79d",
+  "new_anchor": "iii.homily-LIV",
+  "kind": "moved",
+  "reason": "its text is Homily LIV's, which CCEL's transcription ran on under Homily LII; it now stands under Homily LIV",
+  "added_by": "5.6a"
+ },
+ {
+  "document_id": "e021db8b-91c1-5606-b4c5-b86d0041da30",
+  "old_passage_id": "77a62fc1-e640-54f2-b3fd-e6c111ed880b",
+  "old_anchor": "iii.LII/from-p178",
+  "new_passage_id": "046d341b-9c0e-53be-9f61-7b8cb9d3f913",
+  "new_anchor": "iii.homily-LIV/from-p178",
+  "kind": "moved",
+  "reason": "its text is Homily LIV's, which CCEL's transcription ran on under Homily LII; it now stands under Homily LIV",
+  "added_by": "5.6a"
+ },
+ {
+  "document_id": "e021db8b-91c1-5606-b4c5-b86d0041da30",
+  "old_passage_id": "58ae9ecd-975d-5008-ace7-a8e9f59b1b09",
+  "old_anchor": "iii.LII/from-p195",
+  "new_passage_id": "d92186d8-670d-5065-a212-f9cd1dca804c",
+  "new_anchor": "iii.homily-LIV/from-p195",
+  "kind": "moved",
+  "reason": "its text is Homily LIV's, which CCEL's transcription ran on under Homily LII; it now stands under Homily LIV",
+  "added_by": "5.6a"
+ },
+ {
+  "document_id": "e021db8b-91c1-5606-b4c5-b86d0041da30",
+  "old_passage_id": "8fa57038-06c0-552f-95c7-2a81b0a12d4b",
+  "old_anchor": "iii.LII/from-p209",
+  "new_passage_id": "bdc6d0dd-013c-5385-8a47-a730a4ff8467",
+  "new_anchor": "iii.homily-LIV/from-p209",
+  "kind": "moved",
+  "reason": "its text is Homily LIV's, which CCEL's transcription ran on under Homily LII; it now stands under Homily LIV",
+  "added_by": "5.6a"
+ },
+ {
+  "document_id": "e021db8b-91c1-5606-b4c5-b86d0041da30",
+  "old_passage_id": "bfb69715-a227-5b4f-a434-86bbe1b464b3",
+  "old_anchor": "iii.LII/from-p227",
+  "new_passage_id": "e51eeb9a-006e-53f9-b873-fb6a262b2642",
+  "new_anchor": "iii.homily-LIV/from-p227",
+  "kind": "moved",
+  "reason": "its text is Homily LIV's, which CCEL's transcription ran on under Homily LII; it now stands under Homily LIV",
+  "added_by": "5.6a"
+ },
+ {
+  "document_id": "e021db8b-91c1-5606-b4c5-b86d0041da30",
+  "old_passage_id": "d1f3dc34-a4ab-5234-b14a-1778f4ff41e2",
+  "old_anchor": "iii.LII/from-p243",
+  "new_passage_id": "6c975b04-3acc-5635-853a-e6d55ced1a0c",
+  "new_anchor": "iii.homily-LIV/from-p243",
+  "kind": "moved",
+  "reason": "its text is Homily LIV's, which CCEL's transcription ran on under Homily LII; it now stands under Homily LIV",
+  "added_by": "5.6a"
+ },
+ {
+  "document_id": "e021db8b-91c1-5606-b4c5-b86d0041da30",
+  "old_passage_id": "563fd4ca-405d-5990-9e36-ef0c6dda2f6d",
+  "old_anchor": "iii.LII/from-p254",
+  "new_passage_id": "4c4538ce-f15e-5e4f-8d28-f0f1376bf9c4",
+  "new_anchor": "iii.homily-LIV/from-p254",
+  "kind": "moved",
+  "reason": "its text is Homily LIV's, which CCEL's transcription ran on under Homily LII; it now stands under Homily LIV",
+  "added_by": "5.6a"
+ },
+ {
+  "document_id": "e021db8b-91c1-5606-b4c5-b86d0041da30",
+  "old_passage_id": "a7388583-1067-59f7-b441-844af9453103",
+  "old_anchor": "iii.LII/from-p265",
+  "new_passage_id": "32cb48b1-7185-5793-baf2-1f6eea222850",
+  "new_anchor": "iii.homily-LIV/from-p265",
+  "kind": "moved",
+  "reason": "its text is Homily LIV's, which CCEL's transcription ran on under Homily LII; it now stands under Homily LIV",
+  "added_by": "5.6a"
+ },
+ {
+  "document_id": "e021db8b-91c1-5606-b4c5-b86d0041da30",
+  "old_passage_id": "eaebcc2c-a463-5c21-bfce-54f9c00943cf",
+  "old_anchor": "iii.LII/from-p77",
+  "new_passage_id": "e7ca1494-315f-5132-a7af-ea97f92b2b45",
+  "new_anchor": "iii.homily-LIII",
+  "kind": "moved",
+  "reason": "its text is Homily LIII's, which CCEL's transcription ran on under Homily LII; it now stands under Homily LIII",
+  "added_by": "5.6a"
+ },
+ {
+  "document_id": "e021db8b-91c1-5606-b4c5-b86d0041da30",
+  "old_passage_id": "d79cb01b-3baa-51ec-ae5b-7e188dce1fd7",
+  "old_anchor": "iii.LII/from-p94",
+  "new_passage_id": "9dd1eb13-649b-55f7-ac16-c0e23640cfb4",
+  "new_anchor": "iii.homily-LIII/from-p93",
+  "kind": "moved",
+  "reason": "its text is Homily LIII's, which CCEL's transcription ran on under Homily LII; it now stands under Homily LIII",
+  "added_by": "5.6a"
+ },
+ {
+  "document_id": "e021db8b-91c1-5606-b4c5-b86d0041da30",
+  "old_passage_id": "bbf892cd-1398-52ad-9d9b-4ae71df0de95",
+  "old_anchor": "iii.LV/from-p108",
+  "new_passage_id": "9d3a472f-ff76-5e12-8287-83dc027835ec",
+  "new_anchor": "iii.homily-LVIII/from-p100",
+  "kind": "moved",
+  "reason": "its text is Homily LVIII's, which CCEL's transcription ran on under Homily LVII; it now stands under Homily LVIII",
+  "added_by": "5.6a"
+ },
+ {
+  "document_id": "e021db8b-91c1-5606-b4c5-b86d0041da30",
+  "old_passage_id": "a72911e3-afc9-55e4-bd0d-6bbec09aef93",
+  "old_anchor": "iii.LV/from-p123",
+  "new_passage_id": "b2a82081-6264-5aaa-8080-52e72017b232",
+  "new_anchor": "iii.homily-LVIII/from-p118",
+  "kind": "moved",
+  "reason": "its text is Homily LVIII's, which CCEL's transcription ran on under Homily LVII; it now stands under Homily LVIII",
+  "added_by": "5.6a"
+ },
+ {
+  "document_id": "e021db8b-91c1-5606-b4c5-b86d0041da30",
+  "old_passage_id": "0f12d82d-da50-544d-96ec-9d00e959517a",
+  "old_anchor": "iii.LV/from-p131",
+  "new_passage_id": "66eb26ae-0a99-50bd-9759-1f723ebafc88",
+  "new_anchor": "iii.homily-LVIII/from-p130",
+  "kind": "moved",
+  "reason": "its text is Homily LVIII's, which CCEL's transcription ran on under Homily LVII; it now stands under Homily LVIII",
+  "added_by": "5.6a"
+ },
+ {
+  "document_id": "e021db8b-91c1-5606-b4c5-b86d0041da30",
+  "old_passage_id": "c2d57364-7371-5f50-84f7-f9d1af7ac660",
+  "old_anchor": "iii.LV/from-p137",
+  "new_passage_id": "ac5fac98-366e-50c1-867a-a185c91cefc9",
+  "new_anchor": "iii.homily-LVIII/from-p136",
+  "kind": "moved",
+  "reason": "its text is Homily LVIII's, which CCEL's transcription ran on under Homily LVII; it now stands under Homily LVIII",
+  "added_by": "5.6a"
+ },
+ {
+  "document_id": "e021db8b-91c1-5606-b4c5-b86d0041da30",
+  "old_passage_id": "21d454de-0511-5a24-8833-2cf124b5090b",
+  "old_anchor": "iii.LV/from-p148",
+  "new_passage_id": "084f9520-1d76-51b2-8811-5e6f3e11f88e",
+  "new_anchor": "iii.homily-LVIII/from-p147",
+  "kind": "moved",
+  "reason": "its text is Homily LVIII's, which CCEL's transcription ran on under Homily LVII; it now stands under Homily LVIII",
+  "added_by": "5.6a"
+ },
+ {
+  "document_id": "e021db8b-91c1-5606-b4c5-b86d0041da30",
+  "old_passage_id": "913f7b60-5e69-5b7e-a2f5-53e118fc1946",
+  "old_anchor": "iii.LV/from-p153",
+  "new_passage_id": "141845b3-ba52-51b3-b501-5a865be6beee",
+  "new_anchor": "iii.homily-LVIII/from-p153",
+  "kind": "moved",
+  "reason": "its text is Homily LVIII's, which CCEL's transcription ran on under Homily LVII; it now stands under Homily LVIII",
+  "added_by": "5.6a"
+ },
+ {
+  "document_id": "e021db8b-91c1-5606-b4c5-b86d0041da30",
+  "old_passage_id": "bce34218-6b27-5955-9236-68f7dccd0e93",
+  "old_anchor": "iii.LV/from-p79",
+  "new_passage_id": "6e051fb2-805f-59cc-b732-4cf9fa2c78da",
+  "new_anchor": "iii.LV/from-p78",
+  "kind": "merged",
+  "reason": "its opening unit no longer opens a piece",
+  "added_by": "5.6a"
+ },
+ {
+  "document_id": "e021db8b-91c1-5606-b4c5-b86d0041da30",
+  "old_passage_id": "da791376-5104-5d3d-be56-07470e6eabf4",
+  "old_anchor": "iii.LV/from-p93",
+  "new_passage_id": "273fe73a-c8a5-5f97-820c-08b2897f0297",
+  "new_anchor": "iii.homily-LVIII/from-s12",
+  "kind": "moved",
+  "reason": "its text is Homily LVIII's, which CCEL's transcription ran on under Homily LVII; it now stands under Homily LVIII",
+  "added_by": "5.6a"
+ },
+ {
+  "document_id": "e021db8b-91c1-5606-b4c5-b86d0041da30",
+  "old_passage_id": "371bebb0-fd94-54c2-9d48-68e3cb1a3721",
+  "old_anchor": "iii.LXXV/from-p106",
+  "new_passage_id": "68006c77-82d4-5853-9e20-97f2f3a8b619",
+  "new_anchor": "iii.homily-LXXIX/from-p106",
+  "kind": "moved",
+  "reason": "its text is Homily LXXIX's, which CCEL's transcription ran on under Homily LXXVIII; it now stands under Homily LXXIX",
+  "added_by": "5.6a"
+ },
+ {
+  "document_id": "e021db8b-91c1-5606-b4c5-b86d0041da30",
+  "old_passage_id": "be808254-b48d-5e16-8f6b-8bc8e37f8220",
+  "old_anchor": "iii.LXXV/from-p59",
+  "new_passage_id": "b31673e8-bfe4-573b-a210-cd6558ca1079",
+  "new_anchor": "iii.homily-LXXIX",
+  "kind": "moved",
+  "reason": "its text is Homily LXXIX's, which CCEL's transcription ran on under Homily LXXVIII; it now stands under Homily LXXIX",
+  "added_by": "5.6a"
+ },
+ {
+  "document_id": "e021db8b-91c1-5606-b4c5-b86d0041da30",
+  "old_passage_id": "8b19b065-1149-58e3-9411-b97f2b661740",
+  "old_anchor": "iii.LXXV/from-p67",
+  "new_passage_id": "cdd2b019-4e16-5dbd-914c-5bf0df29e634",
+  "new_anchor": "iii.homily-LXXIX/from-p62",
+  "kind": "moved",
+  "reason": "its text is Homily LXXIX's, which CCEL's transcription ran on under Homily LXXVIII; it now stands under Homily LXXIX",
+  "added_by": "5.6a"
+ },
+ {
+  "document_id": "e021db8b-91c1-5606-b4c5-b86d0041da30",
+  "old_passage_id": "bf5eb5f1-3ec2-536d-a03f-8bd26ab3935b",
+  "old_anchor": "iii.LXXV/from-p76",
+  "new_passage_id": "058b193a-7dd3-50a5-8976-c0c6614a9131",
+  "new_anchor": "iii.homily-LXXIX/from-p71",
+  "kind": "moved",
+  "reason": "its text is Homily LXXIX's, which CCEL's transcription ran on under Homily LXXVIII; it now stands under Homily LXXIX",
+  "added_by": "5.6a"
+ },
+ {
+  "document_id": "e021db8b-91c1-5606-b4c5-b86d0041da30",
+  "old_passage_id": "102fae33-05d4-5dfe-8322-265d0117e399",
+  "old_anchor": "iii.LXXV/from-p89",
+  "new_passage_id": "74bee212-9d44-5586-99ea-1cb39d35cef9",
+  "new_anchor": "iii.homily-LXXIX/from-p89",
+  "kind": "moved",
+  "reason": "its text is Homily LXXIX's, which CCEL's transcription ran on under Homily LXXVIII; it now stands under Homily LXXIX",
+  "added_by": "5.6a"
+ },
+ {
+  "document_id": "e021db8b-91c1-5606-b4c5-b86d0041da30",
+  "old_passage_id": "7123941e-231a-5afc-b133-11960a9d04cb",
+  "old_anchor": "iii.LXXV/from-p96",
+  "new_passage_id": "d7a128a6-6e01-588d-a86b-e64ae6fa2491",
+  "new_anchor": "iii.homily-LXXIX/from-p96",
+  "kind": "moved",
+  "reason": "its text is Homily LXXIX's, which CCEL's transcription ran on under Homily LXXVIII; it now stands under Homily LXXIX",
+  "added_by": "5.6a"
+ },
+ {
   "document_id": "e33e591b-9e2e-5059-974f-28c8e4ab6aae",
   "old_passage_id": "fbc70223-5ebc-5229-aa00-85b0592b8362",
   "old_anchor": "council-of-trent/canon/11",
