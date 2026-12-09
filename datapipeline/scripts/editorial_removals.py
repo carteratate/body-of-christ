@@ -83,6 +83,7 @@ DETAIL = {
                     "recorded by 1.8c",
     "provenance": "The editor's source line for the fragment (C-22)",
     "bracket": "A bracketed comment by the editor inside the text",
+    "note-caller": "The call mark of an editor's note, printed in the text as a plain figure",
     "section": "The editor's note under its own heading at the end of the chapter",
     "r4-heading": "A heading line above the book's contents (\"Book N.\", \"Contents.\", a "
                   "rule line), as R4 lists; the chapter label keeps the same information",

@@ -576,6 +576,10 @@ def unexplained_changes(before: str, after: str, removed: list[str]) -> list[str
     for tag, i1, i2, j1, j2 in SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
         if tag == "delete":
             lost += a[i1:i2]
+        elif tag == "replace" and i2 - i1 == j2 - j1 and all(
+                x.startswith(y) and x[len(y):].isdigit() for x, y in zip(a[i1:i2], b[j1:j2])):
+            # A note's call mark glued to the word before it ("mulct4" read "mulct").
+            lost += [x[len(y):] for x, y in zip(a[i1:i2], b[j1:j2])]
         elif tag != "equal":
             problems.append(f"{tag}: {' '.join(a[i1:i2])[:80]!r} -> {' '.join(b[j1:j2])[:80]!r}")
     expected = [w for text in removed for w in _words(text)]

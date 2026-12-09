@@ -1419,6 +1419,13 @@ class _NpnfEditor(Editor):
                     raise ValueError(f"{block.get('id')}: {printed!r} is not printed once")
                 marked = re.sub(r"\s+".join(map(re.escape, printed.split())) + (r"\s" if printed.endswith(" ") else ""),
                                 without, marked, count=1)
+                # Recorded once, though the block is read again (paragraph_segments).
+                # The figure alone ("Utta,2" printed, "Utta," kept: "2").
+                kept = os.path.commonprefix([printed.strip(), without.strip()])
+                for g in [printed.strip()[len(kept):]] if printed.strip() != kept else []:
+                    r = Removed(edit.locators[id(block)], "note-caller", g)
+                    if r not in edit.removed:
+                        edit.removed.append(r)
             if self.source_file in _NOTE_PARENS_FILES:
                 marked, spans = _cut_note_parens(marked)
                 if spans and id(block) not in read:
