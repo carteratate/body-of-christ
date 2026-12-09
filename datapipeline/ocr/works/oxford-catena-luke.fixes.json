@@ -15907,5 +15907,3033 @@
   "find": "then 5-",
   "replace": "then",
   "why": "pp. 243–244: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0325",
+  "continues": true,
+  "why": "p. 244: the passage opens without an indent in print, mid-sentence or mid-word, continuing the previous passage's last paragraph."
+ },
+ {
+  "passage": "0325",
+  "find": "mystery. Theophyl.",
+  "replace": "mystery.\n\nTheophyl.",
+  "why": "p. 244: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0325",
+  "find": "the 35,",
+  "replace": "the",
+  "why": "p. 244: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0325",
+  "find": "and 6*",
+  "replace": "and",
+  "why": "p. 244: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0326",
+  "continues": true,
+  "why": "pp. 244–245: the passage opens without an indent in print, mid-sentence or mid-word, continuing the previous passage's last paragraph."
+ },
+ {
+  "passage": "0326",
+  "find": "equal. Ambrose;",
+  "replace": "equal.\n\nAmbrose;",
+  "why": "pp. 244–245: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0326",
+  "find": "world. Cyril;",
+  "replace": "world.\n\nCyril;",
+  "why": "pp. 244–245: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0326",
+  "find": "Him. Ambrose;",
+  "replace": "Him.\n\nAmbrose;",
+  "why": "pp. 244–245: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0326",
+  "find": "Body a we",
+  "replace": "Body we",
+  "why": "pp. 244–245: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0326",
+  "find": "de-\n\nparted,",
+  "replace": "departed,",
+  "why": "pp. 244–245: a blank line where the print has no indent (same printed paragraph); joined. Checked against the page image."
+ },
+ {
+  "passage": "0327",
+  "continues": true,
+  "why": "p. 245: the passage opens without an indent in print, mid-sentence or mid-word, continuing the previous passage's last paragraph."
+ },
+ {
+  "passage": "0327",
+  "find": "prophet. 27.",
+  "replace": "prophet.\n\n27.",
+  "why": "p. 245: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0327",
+  "find": "pre-\n\npare",
+  "replace": "prepare",
+  "why": "p. 245: a blank line where the print has no indent (same printed paragraph); joined. Checked against the page image."
+ },
+ {
+  "passage": "0327",
+  "find": "king-\n\ndom",
+  "replace": "kingdom",
+  "why": "p. 245: a blank line where the print has no indent (same printed paragraph); joined. Checked against the page image."
+ },
+ {
+  "passage": "0327",
+  "find": "foresaw Cyril, that",
+  "replace": "foresaw that",
+  "why": "p. 245: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0327",
+  "find": "Jesus, u how",
+  "replace": "Jesus, how",
+  "why": "p. 245: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0328",
+  "continues": true,
+  "why": "pp. 245–246: the passage opens without an indent in print, mid-sentence or mid-word, continuing the previous passage's last paragraph."
+ },
+ {
+  "passage": "0328",
+  "find": "A St. Ambrose seems from the context by u our Body\" to signify the Church. God,",
+  "replace": "God,",
+  "why": "pp. 245–246: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0328",
+  "find": "he occ knows. Tit.",
+  "replace": "he knows.\n\nTit.",
+  "why": "pp. 245–246: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0328",
+  "find": "went notout into",
+  "replace": "went not out into",
+  "why": "pp. 245–246: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0328",
+  "find": "caring Simeon for",
+  "replace": "caring for",
+  "why": "pp. 245–246: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0328",
+  "find": "man. Greek",
+  "replace": "man.\n\nGreek",
+  "why": "pp. 245–246: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0328",
+  "find": "flatterer. Ambrose;",
+  "replace": "flatterer.\n\nAmbrose;",
+  "why": "pp. 245–246: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0328",
+  "find": "reed. sup. Greek",
+  "replace": "reed.\n\nGreek",
+  "why": "pp. 245–246: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0329",
+  "continues": true,
+  "why": "pp. 246–247: the passage opens without an indent in print, mid-sentence or mid-word, continuing the previous passage's last paragraph."
+ },
+ {
+  "passage": "0329",
+  "find": "men Chrys. wn0 ijve luxuriously. Chrys.",
+  "replace": "men who live luxuriously.\n\nChrys.",
+  "why": "pp. 246–247: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0329",
+  "find": "relaxes in",
+  "replace": "relaxes",
+  "why": "pp. 246–247: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0329",
+  "find": "ep.ad rig0rous",
+  "replace": "rigorous",
+  "why": "pp. 246–247: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0329",
+  "find": "frail\n\nand",
+  "replace": "frail and",
+  "why": "pp. 246–247: a blank line where the print has no indent (same printed paragraph); joined. Checked against the page image."
+ },
+ {
+  "passage": "0329",
+  "find": "Cyril. soul must a^so",
+  "replace": "soul must also",
+  "why": "pp. 246–247: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0329",
+  "find": "workings\n\nsup.",
+  "replace": "workings",
+  "why": "pp. 246–247: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0329",
+  "find": "body. Cyril;",
+  "replace": "body.\n\nCyril;",
+  "why": "pp. 246–247: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0329",
+  "find": "hair. Chrys.",
+  "replace": "hair.\n\nChrys.",
+  "why": "pp. 246–247: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0329",
+  "find": "natu-37. rally",
+  "replace": "naturally",
+  "why": "pp. 246–247: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0329",
+  "find": "purpose. Ambrose;",
+  "replace": "purpose.\n\nAmbrose;",
+  "why": "pp. 246–247: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0330",
+  "find": "you, m,ore than",
+  "replace": "you, more than",
+  "why": "pp. 247–248: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0330",
+  "find": "God. Am-\n\nbrose;",
+  "replace": "God.\n\nAmbrose;",
+  "why": "pp. 247–248: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0330",
+  "find": "baptized. Cyril;",
+  "replace": "baptized.\n\nCyril;",
+  "why": "pp. 247–248: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0330",
+  "find": "his clothing\", and",
+  "replace": "his clothing, and",
+  "why": "pp. 247–248: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0330",
+  "find": "angel. Titus",
+  "replace": "angel.\n\nTitus",
+  "why": "pp. 247–248: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0330",
+  "find": "Christ. Greek",
+  "replace": "Christ.\n\nGreek",
+  "why": "pp. 247–248: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0330",
+  "find": "which fob-low, Before",
+  "replace": "which follow, Before",
+  "why": "pp. 247–248: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0331",
+  "find": "thee. Ambrose;",
+  "replace": "thee.\n\nAmbrose;",
+  "why": "p. 248: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0331",
+  "find": "greater Chrys. prophet",
+  "replace": "greater prophet",
+  "why": "p. 248: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0331",
+  "find": "Baptist. Chrys.",
+  "replace": "Baptist.\n\nChrys.",
+  "why": "p. 248: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0331",
+  "find": "sup. j^or^ jg jnc]ee(i",
+  "replace": "Lord is indeed",
+  "why": "p. 248: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0331",
+  "find": "pre-\n\neminence",
+  "replace": "pre-eminence",
+  "why": "p. 248: a blank line where the print has no indent (same printed paragraph); joined. Checked against the page image."
+ },
+ {
+  "passage": "0331",
+  "find": "honestly and' zealously,",
+  "replace": "honestly and zealously,",
+  "why": "p. 248: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0331",
+  "find": "nothing lib. idle",
+  "replace": "nothing idle",
+  "why": "p. 248: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0331",
+  "find": "becomingly. Isid. Peletjs; John 'was",
+  "replace": "becomingly.\n\nIsid. Peleus; John was",
+  "why": "p. 248: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0332",
+  "find": "he. Bede;",
+  "replace": "he.\n\nBede;",
+  "why": "pp. 248–249: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0332",
+  "find": "explana-\n\ntion,",
+  "replace": "explanation,",
+  "why": "pp. 248–249: a blank line where the print has no indent (same printed paragraph); joined. Checked against the page image."
+ },
+ {
+  "passage": "0332",
+  "find": "he ivho is",
+  "replace": "he who is",
+  "why": "pp. 248–249: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0332",
+  "find": "he. Chrys.",
+  "replace": "he.\n\nChrys.",
+  "why": "pp. 248–249: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0332",
+  "find": "John. Ambrose;",
+  "replace": "John.\n\nAmbrose;",
+  "why": "pp. 248–249: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0332",
+  "find": "men. Cyril;",
+  "replace": "men.\n\nCyril;",
+  "why": "pp. 248–249: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0333",
+  "find": "a devil. and",
+  "replace": "a devil.\n\n34. The Son of man is come eating and drinking; and",
+  "why": "pp. 249–250: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0334",
+  "find": "Chrys. Chrvs.",
+  "replace": "Chrys.",
+  "why": "p. 250: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0334",
+  "find": "God. Ambrose;",
+  "replace": "God.\n\nAmbrose;",
+  "why": "p. 250: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0334",
+  "find": "sin. Euseb.",
+  "replace": "sin.\n\nEuseb.",
+  "why": "p. 250: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0334",
+  "find": "the Phaiisees in",
+  "replace": "the Pharisees in",
+  "why": "p. 250: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0334",
+  "find": "receiving Pp.51,",
+  "replace": "receiving",
+  "why": "p. 250: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0334",
+  "find": "That 4*",
+  "replace": "That",
+  "why": "p. 250: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0334",
+  "find": "God, SfC. Bede;",
+  "replace": "God, &c.\n\nBede;",
+  "why": "p. 250: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0334",
+  "find": "despised. Ambrose;",
+  "replace": "despised.\n\nAmbrose;",
+  "why": "p. 250: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0334",
+  "find": "the 6.",
+  "replace": "the",
+  "why": "p. 250: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0335",
+  "find": "market-place. Bede;",
+  "replace": "market-place.\n\nBede;",
+  "why": "pp. 250–251: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0335",
+  "find": "praise. Ambrose;",
+  "replace": "praise.\n\nAmbrose;",
+  "why": "pp. 250–251: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0335",
+  "find": "framed. Greg.",
+  "replace": "framed.\n\nGreg.",
+  "why": "pp. 250–251: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0336",
+  "continues": true,
+  "why": "pp. 251–252: the passage opens without an indent in print, mid-sentence or mid-word, continuing the previous passage's last paragraph."
+ },
+ {
+  "passage": "0336",
+  "find": "wept. Aug.",
+  "replace": "wept.\n\nAug.",
+  "why": "pp. 251–252: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0336",
+  "find": "We have^y% mourned,",
+  "replace": "We have mourned,",
+  "why": "pp. 251–252: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0336",
+  "find": "not ivept, it",
+  "replace": "not wept, it",
+  "why": "pp. 251–252: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0336",
+  "find": "devil. Cyril;",
+  "replace": "devil.\n\nCyril;",
+  "why": "pp. 251–252: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0336",
+  "find": "devil. Aug.",
+  "replace": "devil.\n\nAug.",
+  "why": "pp. 251–252: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0336",
+  "find": "drinking, fyc. Tit.",
+  "replace": "drinking, &c.\n\nTit.",
+  "why": "pp. 251–252: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0336",
+  "find": "lest Pie should",
+  "replace": "lest He should",
+  "why": "pp. 251–252: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0336",
+  "find": "wine. Cyril;",
+  "replace": "wine.\n\nCyril;",
+  "why": "pp. 251–252: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0336",
+  "find": "children. Ambrose;",
+  "replace": "children.\n\nAmbrose;",
+  "why": "pp. 251–252: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0336",
+  "find": "those Chrys. who",
+  "replace": "those who",
+  "why": "pp. 251–252: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0336",
+  "find": "just. Chrys.",
+  "replace": "just.\n\nChrys.",
+  "why": "pp. 251–252: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0336",
+  "find": "108. *ne",
+  "replace": "the",
+  "why": "pp. 251–252: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0337",
+  "continues": true,
+  "why": "pp. 252–253: the passage opens without an indent in print, mid-sentence or mid-word, continuing the previous passage's last paragraph."
+ },
+ {
+  "passage": "0337",
+  "find": "them. Ambrose;",
+  "replace": "them.\n\nAmbrose;",
+  "why": "pp. 252–253: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0337",
+  "find": "taken Aug. up,",
+  "replace": "taken up,",
+  "why": "pp. 252–253: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0337",
+  "find": "out. Aug.",
+  "replace": "out.\n\nAug.",
+  "why": "pp. 252–253: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0337",
+  "find": "of ointment, and",
+  "replace": "of ointment,\n\n38. And stood at his feet behind him weeping, and",
+  "why": "pp. 252–253: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0338",
+  "find": "little. 48.",
+  "replace": "little.\n\n48.",
+  "why": "pp. 253–254: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0338",
+  "find": "the\n\npenitent,",
+  "replace": "the penitent,",
+  "why": "pp. 253–254: a blank line where the print has no indent (same printed paragraph); joined. Checked against the page image."
+ },
+ {
+  "passage": "0338",
+  "find": "him, fyc. Greg. Greg.",
+  "replace": "him, &c.\n\nGreg.",
+  "why": "pp. 253–254: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0338",
+  "find": "instruction, Mul. F°r",
+  "replace": "instruction. For",
+  "why": "pp. 253–254: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0338",
+  "find": "Peccat. Up with t]ie clreamings",
+  "replace": "up with the dreamings",
+  "why": "pp. 253–254: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0338",
+  "find": "of\n\njudgment",
+  "replace": "of judgment",
+  "why": "pp. 253–254: a blank line where the print has no indent (same printed paragraph); joined. Checked against the page image."
+ },
+ {
+  "passage": "0338",
+  "find": "the Pharisees'1 house,",
+  "replace": "the Pharisees' house,",
+  "why": "pp. 253–254: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0339",
+  "find": "ointment. Bede;",
+  "replace": "ointment.\n\nBede;",
+  "why": "p. 254: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0339",
+  "find": "holding\n\nointment,",
+  "replace": "holding ointment,",
+  "why": "p. 254: a blank line where the print has no indent (same printed paragraph); joined. Checked against the page image."
+ },
+ {
+  "passage": "0339",
+  "find": "preserving Greg, the",
+  "replace": "preserving the",
+  "why": "p. 254: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0339",
+  "find": "sweet. Greg.",
+  "replace": "sweet.\n\nGreg.",
+  "why": "p. 254: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0339",
+  "find": "the in",
+  "replace": "the",
+  "why": "p. 254: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0339",
+  "find": "of Ev- mercy,",
+  "replace": "of mercy,",
+  "why": "p. 254: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0339",
+  "find": "she\n\nwas",
+  "replace": "she was",
+  "why": "p. 254: a blank line where the print has no indent (same printed paragraph); joined. Checked against the page image."
+ },
+ {
+  "passage": "0339",
+  "find": "there\n\nwas",
+  "replace": "there was",
+  "why": "p. 254: a blank line where the print has no indent (same printed paragraph); joined. Checked against the page image."
+ },
+ {
+  "passage": "0339",
+  "find": "Observe\n\nwith",
+  "replace": "Observe with",
+  "why": "p. 254: a blank line where the print has no indent (same printed paragraph); joined. Checked against the page image."
+ },
+ {
+  "passage": "0339",
+  "find": "weep Greg- even",
+  "replace": "weep even",
+  "why": "p. 254: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0339",
+  "find": "feast! Greg.",
+  "replace": "feast!\n\nGreg.",
+  "why": "p. 254: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0339",
+  "find": "her sup …\n\nown",
+  "replace": "her own",
+  "why": "p. 254: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0340",
+  "continues": true,
+  "why": "pp. 254–255: the passage opens without an indent in print, mid-sentence or mid-word, continuing the previous passage's last paragraph."
+ },
+ {
+  "passage": "0340",
+  "find": "with he?- tears. Greg.",
+  "replace": "with her tears.\n\nGreg.",
+  "why": "pp. 254–255: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0340",
+  "find": "she 33 was",
+  "replace": "she was",
+  "why": "pp. 254–255: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0340",
+  "find": "She onceEvang. displayed",
+  "replace": "She once displayed",
+  "why": "pp. 254–255: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0340",
+  "find": "sin. Chrys.",
+  "replace": "sin.\n\nChrys.",
+  "why": "pp. 254–255: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0340",
+  "find": "out-\n\nwardly,",
+  "replace": "outwardly,",
+  "why": "pp. 254–255: a blank line where the print has no indent (same printed paragraph); joined. Checked against the page image."
+ },
+ {
+  "passage": "0341",
+  "find": "Now ivhen the",
+  "replace": "Now when the",
+  "why": "pp. 255–256: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0341",
+  "find": "per-\n\nceiving",
+  "replace": "perceiving",
+  "why": "pp. 255–256: a blank line where the print has no indent (same printed paragraph); joined. Checked against the page image."
+ },
+ {
+  "passage": "0342",
+  "continues": true,
+  "why": "pp. 256–257: the passage opens without an indent in print, mid-sentence or mid-word, continuing the previous passage's last paragraph."
+ },
+ {
+  "passage": "0342",
+  "find": "him, Gloss. Simon,",
+  "replace": "him, Simon,",
+  "why": "pp. 256–257: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0342",
+  "find": "to sag unto thee. Gloss.",
+  "replace": "to say unto thee.\n\nGloss.",
+  "why": "pp. 256–257: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0342",
+  "find": "this Lyra",
+  "replace": "this",
+  "why": "pp. 256–257: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0342",
+  "find": "Pharisee loc.",
+  "replace": "Pharisee",
+  "why": "pp. 256–257: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0342",
+  "find": "is Gi;eg. said,",
+  "replace": "is said,",
+  "why": "pp. 256–257: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0342",
+  "find": "Master, sag on. Greg.",
+  "replace": "Master, say on.\n\nGreg.",
+  "why": "pp. 256–257: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0342",
+  "find": "parable '",
+  "replace": "parable",
+  "why": "pp. 256–257: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0342",
+  "find": "follows, Tliere was",
+  "replace": "follows, There was",
+  "why": "pp. 256–257: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0342",
+  "find": "debtors, fyc. Tit.",
+  "replace": "debtors, &c.\n\nTit.",
+  "why": "pp. 256–257: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0342",
+  "find": "Gloss, theg",
+  "replace": "they",
+  "why": "pp. 256–257: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0342",
+  "find": "to pag, he",
+  "replace": "to pay, he",
+  "why": "pp. 256–257: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0342",
+  "find": "both. Gloss. '",
+  "replace": "both.\n\nGloss.",
+  "why": "pp. 256–257: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0342",
+  "find": "only Gr.eg. by",
+  "replace": "only by",
+  "why": "pp. 256–257: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0342",
+  "find": "God. Greg.",
+  "replace": "God.\n\nGreg.",
+  "why": "pp. 256–257: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0342",
+  "find": "answers, / suppose,",
+  "replace": "answers, I suppose,",
+  "why": "pp. 256–257: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0342",
+  "find": "into thg house,",
+  "replace": "into thy house,",
+  "why": "pp. 256–257: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0342",
+  "find": "hath icashed my",
+  "replace": "hath washed my",
+  "why": "pp. 256–257: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0342",
+  "find": "tears. Tit.",
+  "replace": "tears.\n\nTit.",
+  "why": "pp. 256–257: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0343",
+  "find": "responsible. Greg.",
+  "replace": "responsible.\n\nGreg.",
+  "why": "p. 257: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0343",
+  "find": "charity, so3301J1rj much",
+  "replace": "charity, so much",
+  "why": "p. 257: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0343",
+  "find": "consumed. Tit. Bost. ButEvan*",
+  "replace": "consumed.\n\nTit. Bost. But",
+  "why": "p. 257: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0343",
+  "find": "little. Chrys.",
+  "replace": "little.\n\nChrys.",
+  "why": "p. 257: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0343",
+  "find": "self-confi-\n\ndent,",
+  "replace": "self-confident,",
+  "why": "p. 257: a blank line where the print has no indent (same printed paragraph); joined. Checked against the page image."
+ },
+ {
+  "passage": "0343",
+  "find": "Physician Greg. was",
+  "replace": "Physician was",
+  "why": "p. 257: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0343",
+  "find": "still sick;ublsuP* for",
+  "replace": "still sick; for",
+  "why": "p. 257: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0343",
+  "find": "for give th",
+  "replace": "forgiveth",
+  "why": "p. 257: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0344",
+  "continues": true,
+  "why": "pp. 257–258: the passage opens without an indent in print, mid-sentence or mid-word, continuing the previous passage's last paragraph."
+ },
+ {
+  "passage": "0344",
+  "find": "VOL. III. s receive",
+  "replace": "receive",
+  "why": "pp. 257–258: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0344",
+  "find": "for. Theophyl.",
+  "replace": "for.\n\nTheophyl.",
+  "why": "pp. 257–258: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0344",
+  "find": "righ-\n\nteousness,",
+  "replace": "righteousness,",
+  "why": "pp. 257–258: a blank line where the print has no indent (same printed paragraph); joined. Checked against the page image."
+ },
+ {
+  "passage": "0344",
+  "find": "God. Ambrose;",
+  "replace": "God.\n\nAmbrose;",
+  "why": "pp. 257–258: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0344",
+  "find": "to Severus have",
+  "replace": "to have",
+  "why": "pp. 257–258: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0344",
+  "find": "faith. Greek",
+  "replace": "faith.\n\nGreek",
+  "why": "pp. 257–258: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0344",
+  "find": "chenus. ^ie f°ur",
+  "replace": "the four",
+  "why": "pp. 257–258: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0344",
+  "find": "ex-\n\nample,",
+  "replace": "example,",
+  "why": "pp. 257–258: a blank line where the print has no indent (same printed paragraph); joined. Checked against the page image."
+ },
+ {
+  "passage": "0344",
+  "find": "indeed wrho is",
+  "replace": "indeed who is",
+  "why": "pp. 257–258: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0344",
+  "find": "pour-\n\ning",
+  "replace": "pouring",
+  "why": "pp. 257–258: a blank line where the print has no indent (same printed paragraph); joined. Checked against the page image."
+ },
+ {
+  "passage": "0345",
+  "continues": true,
+  "why": "pp. 258–259: the passage opens without an indent in print, mid-sentence or mid-word, continuing the previous passage's last paragraph."
+ },
+ {
+  "passage": "0345",
+  "find": "more Aug. perfect. Aug.",
+  "replace": "more perfect.\n\nAug.",
+  "why": "pp. 258–259: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0345",
+  "find": "same H^'Mary did",
+  "replace": "same Mary did",
+  "why": "pp. 258–259: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0345",
+  "find": "when 79. at",
+  "replace": "when at",
+  "why": "pp. 258–259: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0345",
+  "find": "thought\n\nworthy",
+  "replace": "thought worthy",
+  "why": "pp. 258–259: a blank line where the print has no indent (same printed paragraph); joined. Checked against the page image."
+ },
+ {
+  "passage": "0345",
+  "find": "when\n\nhe",
+  "replace": "when he",
+  "why": "pp. 258–259: a blank line where the print has no indent (same printed paragraph); joined. Checked against the page image."
+ },
+ {
+  "passage": "0345",
+  "find": "he John",
+  "replace": "he",
+  "why": "pp. 258–259: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0345",
+  "find": "his feel with",
+  "replace": "his feet with",
+  "why": "pp. 258–259: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0345",
+  "find": "Gentiles. Ambrose;",
+  "replace": "Gentiles.\n\nAmbrose;",
+  "why": "pp. 258–259: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0346",
+  "continues": true,
+  "why": "p. 259: the passage opens without an indent in print, mid-sentence or mid-word, continuing the previous passage's last paragraph."
+ },
+ {
+  "passage": "0346",
+  "find": "ointment. Greg.",
+  "replace": "ointment.\n\nGreg.",
+  "why": "p. 259: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0346",
+  "find": "opposed. Am-\n\nbrose;",
+  "replace": "opposed.\n\nAmbrose;",
+  "why": "p. 259: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0346",
+  "find": "sit-\n\nting",
+  "replace": "sitting",
+  "why": "p. 259: a blank line where the print has no indent (same printed paragraph); joined. Checked against the page image."
+ },
+ {
+  "passage": "0347",
+  "continues": true,
+  "why": "pp. 259–260: the passage opens without an indent in print, mid-sentence or mid-word, continuing the previous passage's last paragraph."
+ },
+ {
+  "passage": "0347",
+  "find": "s 2 refreshing",
+  "replace": "refreshing",
+  "why": "pp. 259–260: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0347",
+  "find": "righteous. Greg.",
+  "replace": "righteous.\n\nGreg.",
+  "why": "pp. 259–260: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0347",
+  "find": "feet °f our",
+  "replace": "feet of our",
+  "why": "pp. 259–260: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0347",
+  "find": "to aily even",
+  "replace": "to any even",
+  "why": "pp. 259–260: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0347",
+  "find": "the jowest members",
+  "replace": "the lowest members",
+  "why": "pp. 259–260: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0347",
+  "find": "abound. Ambrose;",
+  "replace": "abound.\n\nAmbrose;",
+  "why": "pp. 259–260: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0347",
+  "find": "to Greg- be",
+  "replace": "to be",
+  "why": "pp. 259–260: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0347",
+  "find": "Christ. Greg. The sup. x.",
+  "replace": "Christ.\n\nGreg. The",
+  "why": "pp. 259–260: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0348",
+  "continues": true,
+  "why": "pp. 260–261: the passage opens without an indent in print, mid-sentence or mid-word, continuing the previous passage's last paragraph."
+ },
+ {
+  "passage": "0348",
+  "find": "site hath trashed",
+  "replace": "she hath washed",
+  "why": "pp. 260–261: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0348",
+  "find": "love. Ambrose;",
+  "replace": "love.\n\nAmbrose;",
+  "why": "pp. 260–261: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0348",
+  "find": "but Greg, modesty. Greg.",
+  "replace": "but modesty.\n\nGreg.",
+  "why": "pp. 260–261: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0348",
+  "find": "head sup'",
+  "replace": "head",
+  "why": "pp. 260–261: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0348",
+  "find": "believe,\n\nhe",
+  "replace": "believe, he",
+  "why": "pp. 260–261: a blank line where the print has no indent (same printed paragraph); joined. Checked against the page image."
+ },
+ {
+  "passage": "0349",
+  "continues": true,
+  "why": "p. 261: the passage opens without an indent in print, mid-sentence or mid-word, continuing the previous passage's last paragraph."
+ },
+ {
+  "passage": "0349",
+  "find": "justi-\n\nfied.",
+  "replace": "justified.",
+  "why": "p. 261: a blank line where the print has no indent (same printed paragraph); joined. Checked against the page image."
+ },
+ {
+  "passage": "0349",
+  "find": "secret faidts are",
+  "replace": "secret faults are",
+  "why": "p. 261: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0349",
+  "find": "trea-\n\nsury. But Ave",
+  "replace": "treasury. But we",
+  "why": "p. 261: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0350",
+  "continues": true,
+  "why": "pp. 261–262: the passage opens without an indent in print, mid-sentence or mid-word, continuing the previous passage's last paragraph."
+ },
+ {
+  "passage": "0350",
+  "find": "in\n\nteaching.",
+  "replace": "in teaching.",
+  "why": "pp. 261–262: a blank line where the print has no indent (same printed paragraph); joined. Checked against the page image."
+ },
+ {
+  "passage": "0350",
+  "find": "afterward Greg, that lie went, fyc. Greg.",
+  "replace": "afterward that he went, &c.\n\nGreg.",
+  "why": "pp. 261–262: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0350",
+  "find": "xxxvii place5",
+  "replace": "place,",
+  "why": "pp. 261–262: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0350",
+  "find": "consecrate 2. many",
+  "replace": "consecrate many",
+  "why": "pp. 261–262: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0351",
+  "continues": true,
+  "why": "pp. 262–263: the passage opens without an indent in print, mid-sentence or mid-word, continuing the previous passage's last paragraph."
+ },
+ {
+  "passage": "0351",
+  "find": "hearers. Tit.",
+  "replace": "hearers.\n\nTit.",
+  "why": "pp. 262–263: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0351",
+  "find": "which Isid. they",
+  "replace": "which they",
+  "why": "pp. 262–263: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0351",
+  "find": "not? Isid.",
+  "replace": "not?\n\nIsid.",
+  "why": "pp. 262–263: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0351",
+  "find": "206 ^°^",
+  "replace": "God",
+  "why": "pp. 262–263: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0352",
+  "continues": true,
+  "why": "pp. 263–264: the passage opens without an indent in print, mid-sentence or mid-word, continuing the previous passage's last paragraph."
+ },
+ {
+  "passage": "0352",
+  "find": "him. Theophyl.",
+  "replace": "him.\n\nTheophyl.",
+  "why": "pp. 263–264: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0352",
+  "find": "devils. Bede;",
+  "replace": "devils.\n\nBede;",
+  "why": "pp. 263–264: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0352",
+  "find": "vices. Greg.",
+  "replace": "vices.\n\nGreg.",
+  "why": "pp. 263–264: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0352",
+  "find": "compre-33, hended",
+  "replace": "comprehended",
+  "why": "pp. 263–264: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0352",
+  "find": "substance. Jerome;",
+  "replace": "substance.\n\nJerome;",
+  "why": "pp. 263–264: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0352",
+  "find": "according to^1^ the",
+  "replace": "according to the",
+  "why": "pp. 263–264: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0352",
+  "find": "disciples. Bede;",
+  "replace": "disciples.\n\nBede;",
+  "why": "pp. 263–264: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0352",
+  "find": "Thou artPs.61, become",
+  "replace": "Thou art become",
+  "why": "pp. 263–264: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0352",
+  "find": "enemy. 3'",
+  "replace": "enemy.",
+  "why": "pp. 263–264: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0353",
+  "find": "1 1.",
+  "replace": "11.",
+  "why": "pp. 264–265: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0353",
+  "find": "tempt-\n\nation",
+  "replace": "temptation",
+  "why": "pp. 264–265: a blank line where the print has no indent (same printed paragraph); joined. Checked against the page image."
+ },
+ {
+  "passage": "0354",
+  "find": "Lord herePs.78,2. fulfils;",
+  "replace": "Lord here fulfils;",
+  "why": "p. 265: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0354",
+  "find": "disciples.\n\nEusebitjs; Now",
+  "replace": "disciples.\n\nEusebius; Now",
+  "why": "p. 265: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0355",
+  "find": "truth. Chrys.",
+  "replace": "truth.\n\nChrys.",
+  "why": "pp. 265–266: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0355",
+  "find": "Christ. Theophyl.",
+  "replace": "Christ.\n\nTheophyl.",
+  "why": "pp. 265–266: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0356",
+  "continues": true,
+  "why": "p. 266: the passage opens without an indent in print, mid-sentence or mid-word, continuing the previous passage's last paragraph."
+ },
+ {
+  "passage": "0356",
+  "find": "sow. Eusebius;",
+  "replace": "sow.\n\nEusebius;",
+  "why": "p. 266: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0356",
+  "find": "they l, were",
+  "replace": "they were",
+  "why": "p. 266: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0356",
+  "find": "minister. 14-",
+  "replace": "minister.",
+  "why": "p. 266: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0356",
+  "find": "heaven. Theophyl.",
+  "replace": "heaven.\n\nTheophyl.",
+  "why": "p. 266: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0356",
+  "find": "hearts. Tit.",
+  "replace": "hearts.\n\nTit.",
+  "why": "p. 266: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0356",
+  "find": "from 7, His",
+  "replace": "from His",
+  "why": "p. 266: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0356",
+  "find": "knoweth 15'",
+  "replace": "knoweth",
+  "why": "p. 266: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0357",
+  "continues": true,
+  "why": "pp. 266–267–268: the passage opens without an indent in print, mid-sentence or mid-word, continuing the previous passage's last paragraph."
+ },
+ {
+  "passage": "0357",
+  "find": "good sued implanted",
+  "replace": "good seed implanted",
+  "why": "pp. 266–267–268: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0357",
+  "find": "side. Theophyl.",
+  "replace": "side.\n\nTheophyl.",
+  "why": "pp. 266–267–268: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0357",
+  "find": "it. Cyril;",
+  "replace": "it.\n\nCyril;",
+  "why": "pp. 266–267–268: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0357",
+  "find": "moisture. Bede;",
+  "replace": "moisture.\n\nBede;",
+  "why": "pp. 266–267–268: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0357",
+  "find": "virtue. Eusebids; There25'",
+  "replace": "virtue.\n\nEusebius; There",
+  "why": "pp. 266–267–268: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0357",
+  "find": "choked. Chrys.",
+  "replace": "choked.\n\nChrys.",
+  "why": "pp. 266–267–268: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0357",
+  "find": "dispersed. Cyril;",
+  "replace": "dispersed.\n\nCyril;",
+  "why": "pp. 266–267–268: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0357",
+  "find": "perfection. Bede;",
+  "replace": "perfection.\n\nBede;",
+  "why": "pp. 266–267–268: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0357",
+  "find": "signified. Cyril;",
+  "replace": "signified.\n\nCyril;",
+  "why": "pp. 266–267–268: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0358",
+  "continues": true,
+  "why": "p. 268: the passage opens without an indent in print, mid-sentence or mid-word, continuing the previous passage's last paragraph."
+ },
+ {
+  "passage": "0358",
+  "find": "tilings, lie",
+  "replace": "things, he",
+  "why": "p. 268: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0358",
+  "find": "hath Basil,",
+  "replace": "hath",
+  "why": "p. 268: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0358",
+  "find": "hear. Basil;",
+  "replace": "hear.\n\nBasil;",
+  "why": "p. 268: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0358",
+  "find": "to pr°™'mthe understanding.",
+  "replace": "to the understanding.",
+  "why": "p. 268: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0358",
+  "find": "to Prov- listen",
+  "replace": "to listen",
+  "why": "p. 268: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0358",
+  "find": "the meaning- of",
+  "replace": "the meaning of",
+  "why": "p. 268: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0358",
+  "find": "are\n\nspoken. Bede;",
+  "replace": "are spoken.\n\nBede;",
+  "why": "p. 268: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0358",
+  "find": "dis-\n\nciples",
+  "replace": "disciples",
+  "why": "p. 268: a blank line where the print has no indent (same printed paragraph); joined. Checked against the page image."
+ },
+ {
+  "passage": "0358",
+  "find": "him, §-c. But",
+  "replace": "him, &c. But",
+  "why": "p. 268: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0358",
+  "find": "but 4> as",
+  "replace": "but as",
+  "why": "p. 268: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0358",
+  "find": "him. Origen; Origen.",
+  "replace": "him.\n\nOrigen;",
+  "why": "p. 268: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0358",
+  "find": "not inl>)uv'done according",
+  "replace": "not done according",
+  "why": "p. 268: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0358",
+  "find": "Judges, Judges that",
+  "replace": "Judges, that",
+  "why": "p. 268: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0358",
+  "find": "it 8 • ■",
+  "replace": "it",
+  "why": "p. 268: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0358",
+  "find": "God. Greg. Greg.",
+  "replace": "God.\n\nGreg.",
+  "why": "p. 268: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0358",
+  "find": "sup. ^",
+  "replace": "the",
+  "why": "p. 268: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0358",
+  "find": "who\n\nthink",
+  "replace": "who think",
+  "why": "p. 268: a blank line where the print has no indent (same printed paragraph); joined. Checked against the page image."
+ },
+ {
+  "passage": "0359",
+  "continues": true,
+  "why": "pp. 268–269: the passage opens without an indent in print, mid-sentence or mid-word, continuing the previous passage's last paragraph."
+ },
+ {
+  "passage": "0359",
+  "find": "worthy. Theophyl.",
+  "replace": "worthy.\n\nTheophyl.",
+  "why": "pp. 268–269: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0359",
+  "find": "punished. Bebe;",
+  "replace": "punished.\n\nBede;",
+  "why": "pp. 268–269: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0359",
+  "find": "hear. Greg.",
+  "replace": "hear.\n\nGreg.",
+  "why": "pp. 268–269: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0360",
+  "continues": true,
+  "why": "pp. 269–270: the passage opens without an indent in print, mid-sentence or mid-word, continuing the previous passage's last paragraph."
+ },
+ {
+  "passage": "0360",
+  "find": "° a tion",
+  "replace": "tion",
+  "why": "pp. 269–270: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0360",
+  "find": "through Himself* For",
+  "replace": "through Himself. For",
+  "why": "pp. 269–270: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0360",
+  "find": "follows, Aroiv the",
+  "replace": "follows, Now the",
+  "why": "pp. 269–270: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0360",
+  "find": "God. Euseb.",
+  "replace": "God.\n\nEuseb.",
+  "why": "pp. 269–270: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0360",
+  "find": "adds, Tliose by",
+  "replace": "adds, Those by",
+  "why": "pp. 269–270: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0360",
+  "find": "and talcelh away",
+  "replace": "and taketh away",
+  "why": "pp. 269–270: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0360",
+  "find": "hearts. Bede;",
+  "replace": "hearts.\n\nBede;",
+  "why": "pp. 269–270: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0360",
+  "find": "it. Euseb.",
+  "replace": "it.\n\nEuseb.",
+  "why": "pp. 269–270: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0360",
+  "find": "away. Cyril;",
+  "replace": "away.\n\nCyril;",
+  "why": "pp. 269–270: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0360",
+  "find": "root. Greg.",
+  "replace": "root.\n\nGreg.",
+  "why": "pp. 269–270: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0360",
+  "find": "forth. Euseb.",
+  "replace": "forth.\n\nEuseb.",
+  "why": "pp. 269–270: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0360",
+  "find": "choked Greg, with",
+  "replace": "choked with",
+  "why": "pp. 269–270: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0360",
+  "find": "life, fyc. Greg.",
+  "replace": "life, &c.\n\nGreg.",
+  "why": "pp. 269–270: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0360",
+  "find": "8UP-^jia^. j.jje Lc-nj",
+  "replace": "that the Lord",
+  "why": "pp. 269–270: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0361",
+  "find": "no wrise do",
+  "replace": "no wise do",
+  "why": "pp. 270–271: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0361",
+  "find": "from\n\nthe",
+  "replace": "from the",
+  "why": "pp. 270–271: a blank line where the print has no indent (same printed paragraph); joined. Checked against the page image."
+ },
+ {
+  "passage": "0361",
+  "find": "the Chrys. causes",
+  "replace": "the causes",
+  "why": "pp. 270–271: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0361",
+  "find": "Him. Chrys.",
+  "replace": "Him.\n\nChrys.",
+  "why": "pp. 270–271: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0361",
+  "find": "up ^",
+  "replace": "up",
+  "why": "pp. 270–271: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0361",
+  "find": "hearers, Matt-",
+  "replace": "hearers,",
+  "why": "pp. 270–271: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0361",
+  "find": "and\n\nworldly",
+  "replace": "and worldly",
+  "why": "pp. 270–271: a blank line where the print has no indent (same printed paragraph); joined. Checked against the page image."
+ },
+ {
+  "passage": "0361",
+  "find": "it, fyc. For",
+  "replace": "it, &c. For",
+  "why": "pp. 270–271: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0361",
+  "find": "weak-\n\nness.",
+  "replace": "weakness.",
+  "why": "pp. 270–271: a blank line where the print has no indent (same printed paragraph); joined. Checked against the page image."
+ },
+ {
+  "passage": "0361",
+  "find": "are Greg, choked. Greg.",
+  "replace": "are choked.\n\nGreg.",
+  "why": "pp. 270–271: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0361",
+  "find": "through sup\"",
+  "replace": "through",
+  "why": "pp. 270–271: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0361",
+  "find": "patience,\n\nwho",
+  "replace": "patience, who",
+  "why": "pp. 270–271: a blank line where the print has no indent (same printed paragraph); joined. Checked against the page image."
+ },
+ {
+  "passage": "0361",
+  "find": "whoso-\n\never",
+  "replace": "whosoever",
+  "why": "pp. 270–271: a blank line where the print has no indent (same printed paragraph); joined. Checked against the page image."
+ },
+ {
+  "passage": "0362",
+  "find": "bed. Euseb.",
+  "replace": "bed.\n\nEuseb.",
+  "why": "pp. 271–272: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0362",
+  "find": "esti-\n\nmation,",
+  "replace": "estimation,",
+  "why": "pp. 271–272: a blank line where the print has no indent (same printed paragraph); joined. Checked against the page image."
+ },
+ {
+  "passage": "0363",
+  "find": "things 5, which",
+  "replace": "things which",
+  "why": "p. 272: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0363",
+  "find": "becomes noi him",
+  "replace": "becomes not him",
+  "why": "p. 272: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0363",
+  "find": "whole\n\nChurch.\n\nChrys. Chrys.",
+  "replace": "whole Church.\n\nChrys.",
+  "why": "p. 272: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0363",
+  "find": "life, ^0I?j",
+  "replace": "life,",
+  "why": "p. 272: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0363",
+  "find": "men, Matt, and",
+  "replace": "men, and",
+  "why": "p. 272: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0363",
+  "find": "said,\n\nThink",
+  "replace": "said, Think",
+  "why": "p. 272: a blank line where the print has no indent (same printed paragraph); joined. Checked against the page image."
+ },
+ {
+  "passage": "0363",
+  "find": "for\n\nye",
+  "replace": "for ye",
+  "why": "p. 272: a blank line where the print has no indent (same printed paragraph); joined. Checked against the page image."
+ },
+ {
+  "passage": "0363",
+  "find": "great Max. virtue",
+  "replace": "great virtue",
+  "why": "p. 272: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0363",
+  "find": "hid. Maxim.",
+  "replace": "hid.\n\nMaxim.",
+  "why": "p. 272: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0363",
+  "find": "calls mScriiit",
+  "replace": "calls",
+  "why": "p. 272: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0363",
+  "find": "is, G3- the",
+  "replace": "is, the",
+  "why": "p. 272: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0364",
+  "continues": true,
+  "why": "pp. 272–273: the passage opens without an indent in print, mid-sentence or mid-word, continuing the previous passage's last paragraph."
+ },
+ {
+  "passage": "0364",
+  "find": "contained. Bede;",
+  "replace": "contained.\n\nBede;",
+  "why": "pp. 272–273: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0364",
+  "find": "re-\n\ncompense",
+  "replace": "recompense",
+  "why": "pp. 272–273: a blank line where the print has no indent (same printed paragraph); joined. Checked against the page image."
+ },
+ {
+  "passage": "0364",
+  "find": "press. 20.",
+  "replace": "press.\n\n20.",
+  "why": "pp. 272–273: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0365",
+  "find": "chil-\n\ndren",
+  "replace": "children",
+  "why": "pp. 273–274: a blank line where the print has no indent (same printed paragraph); joined. Checked against the page image."
+ },
+ {
+  "passage": "0365",
+  "find": "kinsfolk. Tit.",
+  "replace": "kinsfolk.\n\nTit.",
+  "why": "pp. 273–274: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0365",
+  "find": "without. Chrys.",
+  "replace": "without.\n\nChrys.",
+  "why": "pp. 273–274: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0365",
+  "find": "Mu\n\nVOL. III. t",
+  "replace": "My",
+  "why": "pp. 273–274: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0365",
+  "find": "it, fyc. Ambrose;",
+  "replace": "it, &c.\n\nAmbrose;",
+  "why": "pp. 273–274: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0366",
+  "continues": true,
+  "why": "p. 274: the passage opens without an indent in print, mid-sentence or mid-word, continuing the previous passage's last paragraph."
+ },
+ {
+  "passage": "0366",
+  "find": "affection. Bede;",
+  "replace": "affection.\n\nBede;",
+  "why": "p. 274: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0366",
+  "find": "where\n\nthey",
+  "replace": "where they",
+  "why": "p. 274: a blank line where the print has no indent (same printed paragraph); joined. Checked against the page image."
+ },
+ {
+  "passage": "0366",
+  "find": "Chrys. Chrys. Now",
+  "replace": "Chrys. Now",
+  "why": "p. 274: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0366",
+  "find": "to jn*",
+  "replace": "to",
+  "why": "p. 274: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0366",
+  "find": "anxious Matt. for",
+  "replace": "anxious for",
+  "why": "p. 274: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0367",
+  "continues": true,
+  "why": "pp. 274–275: the passage opens without an indent in print, mid-sentence or mid-word, continuing the previous passage's last paragraph."
+ },
+ {
+  "passage": "0367",
+  "find": "Lord. Theophyl.",
+  "replace": "Lord.\n\nTheophyl.",
+  "why": "pp. 274–275: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0367",
+  "find": "with-\n\nout,",
+  "replace": "without,",
+  "why": "pp. 274–275: a blank line where the print has no indent (same printed paragraph); joined. Checked against the page image."
+ },
+ {
+  "passage": "0367",
+  "find": "acknowledged; and6 perhaps",
+  "replace": "acknowledged; and perhaps",
+  "why": "pp. 274–275: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0367",
+  "find": "acknow-\n\nledged",
+  "replace": "acknowledged",
+  "why": "pp. 274–275: a blank line where the print has no indent (same printed paragraph); joined. Checked against the page image."
+ },
+ {
+  "passage": "0367",
+  "find": "synagogue. Bede; For they5'",
+  "replace": "synagogue.\n\nBede; For they",
+  "why": "pp. 274–275: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0368",
+  "find": "said nnto them,",
+  "replace": "said unto them,",
+  "why": "pp. 275–276: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0368",
+  "find": "disciples\n\nt 2",
+  "replace": "disciples",
+  "why": "pp. 275–276: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0368",
+  "find": "to\n\npass",
+  "replace": "to pass",
+  "why": "pp. 275–276: a blank line where the print has no indent (same printed paragraph); joined. Checked against the page image."
+ },
+ {
+  "passage": "0368",
+  "find": "his\n\ndisciples; and lie",
+  "replace": "his disciples; and he",
+  "why": "pp. 275–276: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0368",
+  "find": "the Chrys. other",
+  "replace": "the other",
+  "why": "pp. 275–276: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0368",
+  "find": "forth. Chrys. in",
+  "replace": "forth.\n\nChrys.",
+  "why": "pp. 275–276: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0368",
+  "find": "Matt, -with",
+  "replace": "with",
+  "why": "pp. 275–276: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0369",
+  "continues": true,
+  "why": "p. 276: the passage opens without an indent in print, mid-sentence or mid-word, continuing the previous passage's last paragraph."
+ },
+ {
+  "passage": "0369",
+  "find": "lake. Ambrose;",
+  "replace": "lake.\n\nAmbrose;",
+  "why": "p. 276: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0369",
+  "find": "the Cyril. Word. Cyril;",
+  "replace": "the Word.\n\nCyril;",
+  "why": "p. 276: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0369",
+  "find": "SUP- w011<]erfully",
+  "replace": "wonderfully",
+  "why": "p. 276: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0369",
+  "find": "And lliey were",
+  "replace": "And they were",
+  "why": "p. 276: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0369",
+  "find": "great-\n\nness ot",
+  "replace": "greatness of",
+  "why": "p. 276: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0369",
+  "find": "It\n\nfollows,",
+  "replace": "It follows,",
+  "why": "p. 276: a blank line where the print has no indent (same printed paragraph); joined. Checked against the page image."
+ },
+ {
+  "passage": "0369",
+  "find": "saying, Aug. Master, ice perish. Aug.",
+  "replace": "saying, Master, we perish.\n\nAug.",
+  "why": "p. 276: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0369",
+  "find": "EvTlsi! u'e Parish.",
+  "replace": "we perish.",
+  "why": "p. 276: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0369",
+  "find": "perish? 24.",
+  "replace": "perish?",
+  "why": "p. 276: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0370",
+  "continues": true,
+  "why": "p. 276: the passage opens without an indent in print, mid-sentence or mid-word, continuing the previous passage's last paragraph."
+ },
+ {
+  "passage": "0370",
+  "find": "and unother by",
+  "replace": "and another by",
+  "why": "p. 276: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0371",
+  "find": "Thou rulcsl the",
+  "replace": "Thou rulest the",
+  "why": "p. 277: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0371",
+  "find": "sailed, our10. Lord",
+  "replace": "sailed, our Lord",
+  "why": "p. 277: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0371",
+  "find": "sea. Cyril;",
+  "replace": "sea.\n\nCyril;",
+  "why": "p. 277: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0371",
+  "find": "as faint-hearted-ness. For",
+  "replace": "as faint-heartedness. For",
+  "why": "p. 277: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0371",
+  "find": "temptation. Aug.",
+  "replace": "temptation.\n\nAug.",
+  "why": "p. 277: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0371",
+  "find": "Why we ye",
+  "replace": "Why are ye",
+  "why": "p. 277: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0372",
+  "find": "wondered, fyc. Now",
+  "replace": "wondered, &c. Now",
+  "why": "p. 277: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0372",
+  "find": "petition. Bede;",
+  "replace": "petition.\n\nBede;",
+  "why": "p. 277: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0373",
+  "find": "country. Ambrose;",
+  "replace": "country.\n\nAmbrose;",
+  "why": "pp. 277–278: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0373",
+  "find": "ship. Bede;",
+  "replace": "ship.\n\nBede;",
+  "why": "pp. 277–278: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0373",
+  "find": "enter Mat.i6,in with",
+  "replace": "enter in with",
+  "why": "pp. 277–278: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0373",
+  "find": "says, // any",
+  "replace": "says, If any",
+  "why": "pp. 277–278: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0373",
+  "find": "put 2, down",
+  "replace": "put down",
+  "why": "pp. 277–278: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0373",
+  "find": "death. 14'",
+  "replace": "death.",
+  "why": "pp. 277–278: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0374",
+  "find": "death Mark to",
+  "replace": "death to",
+  "why": "pp. 278–279: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0374",
+  "find": "and ' thus",
+  "replace": "and thus",
+  "why": "pp. 278–279: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0374",
+  "find": "to\n\nall",
+  "replace": "to all",
+  "why": "pp. 278–279: a blank line where the print has no indent (same printed paragraph); joined. Checked against the page image."
+ },
+ {
+  "passage": "0376",
+  "find": "Gadarenes, -which is",
+  "replace": "Gadarenes, which is",
+  "why": "pp. 280–281: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0376",
+  "find": "Galilee. Titus",
+  "replace": "Galilee.\n\nTitus",
+  "why": "pp. 280–281: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0376",
+  "find": "in Judaea, but",
+  "replace": "in Judæa, but",
+  "why": "pp. 280–281: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0376",
+  "find": "parts. Bede;",
+  "replace": "parts.\n\nBede;",
+  "why": "pp. 280–281: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0376",
+  "find": "which\n\nthe",
+  "replace": "which the",
+  "why": "pp. 280–281: a blank line where the print has no indent (same printed paragraph); joined. Checked against the page image."
+ },
+ {
+  "passage": "0376",
+  "find": "headlong.\n\nChrys. Chrys.",
+  "replace": "headlong.\n\nChrys.",
+  "why": "pp. 280–281: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0376",
+  "find": "sea, in He",
+  "replace": "sea, He",
+  "why": "pp. 280–281: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0376",
+  "find": "Matt. j^e an ev^ siave? vvhen",
+  "replace": "like an evil slave, when",
+  "why": "pp. 280–281: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0376",
+  "find": "it\n\nfollows,",
+  "replace": "it follows,",
+  "why": "pp. 280–281: a blank line where the print has no indent (same printed paragraph); joined. Checked against the page image."
+ },
+ {
+  "passage": "0376",
+  "find": "out\n\ndeqf'the",
+  "replace": "out of the",
+  "why": "pp. 280–281: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0376",
+  "find": "man, tyc. Aug.",
+  "replace": "man, &c.\n\nAug.",
+  "why": "pp. 280–281: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0376",
+  "find": "says, ut",
+  "replace": "says,",
+  "why": "pp. 280–281: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0376",
+  "find": "only SUP-",
+  "replace": "only",
+  "why": "pp. 280–281: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0377",
+  "continues": true,
+  "why": "p. 281: the passage opens without an indent in print, mid-sentence or mid-word, continuing the previous passage's last paragraph."
+ },
+ {
+  "passage": "0377",
+  "find": "abroad. Chrys.",
+  "replace": "abroad.\n\nChrys.",
+  "why": "p. 281: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0377",
+  "find": "spirits. Cyril;",
+  "replace": "spirits.\n\nCyril;",
+  "why": "p. 281: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0377",
+  "find": "which evenu the",
+  "replace": "which even the",
+  "why": "p. 281: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0377",
+  "find": "lie saiu",
+  "replace": "he saw",
+  "why": "p. 281: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0377",
+  "find": "said, Sfc. Cyril;",
+  "replace": "said, &c.\n\nCyril;",
+  "why": "p. 281: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0377",
+  "find": "pray, / beseech",
+  "replace": "pray, I beseech",
+  "why": "p. 281: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0378",
+  "continues": true,
+  "why": "pp. 281–282: the passage opens without an indent in print, mid-sentence or mid-word, continuing the previous passage's last paragraph."
+ },
+ {
+  "passage": "0378",
+  "find": "him, Spc. Chrys.",
+  "replace": "him, &c.\n\nChrys.",
+  "why": "pp. 281–282: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0378",
+  "find": "And Jesus^1 asked",
+  "replace": "And Jesus asked",
+  "why": "pp. 281–282: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0378",
+  "find": "name? Bede;",
+  "replace": "name?\n\nBede;",
+  "why": "pp. 281–282: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0378",
+  "find": "the demouiac had",
+  "replace": "the demoniac had",
+  "why": "pp. 281–282: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0378",
+  "find": "confes-\n\nsion",
+  "replace": "confession",
+  "why": "pp. 281–282: a blank line where the print has no indent (same printed paragraph); joined. Checked against the page image."
+ },
+ {
+  "passage": "0378",
+  "find": "into\n\nhim*\n\nGreg- Greg.",
+  "replace": "into him.\n\nGreg.",
+  "why": "pp. 281–282: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0378",
+  "find": "heavenly in",
+  "replace": "heavenly",
+  "why": "pp. 281–282: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0378",
+  "find": "Cantic. ^g a|g0 thgjj.",
+  "replace": "As also their",
+  "why": "pp. 281–282: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0378",
+  "find": "above Jsaiah r J\n\n13.",
+  "replace": "above",
+  "why": "pp. 281–282: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0378",
+  "find": "High. Chrys. ut/sup.",
+  "replace": "High.\n\nChrys.",
+  "why": "pp. 281–282: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0378",
+  "find": "dis-\n\nturbed",
+  "replace": "disturbed",
+  "why": "pp. 281–282: a blank line where the print has no indent (same printed paragraph); joined. Checked against the page image."
+ },
+ {
+  "passage": "0378",
+  "find": "not waitthe time",
+  "replace": "not wait the time",
+  "why": "pp. 281–282: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0378",
+  "find": "un-\n\ndergo",
+  "replace": "undergo",
+  "why": "pp. 281–282: a blank line where the print has no indent (same printed paragraph); joined. Checked against the page image."
+ },
+ {
+  "passage": "0378",
+  "find": "deep. Theophyl.",
+  "replace": "deep.\n\nTheophyl.",
+  "why": "pp. 281–282: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0378",
+  "find": "mankind. Cyril;",
+  "replace": "mankind.\n\nCyril;",
+  "why": "pp. 281–282: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0379",
+  "continues": true,
+  "why": "p. 282: the passage opens without an indent in print, mid-sentence or mid-word, continuing the previous passage's last paragraph."
+ },
+ {
+  "passage": "0379",
+  "find": "mi-Max, speakable",
+  "replace": "unspeakable",
+  "why": "p. 282: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0379",
+  "find": "Saviour. Maxim.",
+  "replace": "Saviour.\n\nMaxim.",
+  "why": "p. 282: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0379",
+  "find": "Georgi- f°r",
+  "replace": "for",
+  "why": "p. 282: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0379",
+  "find": "um. nre 0f",
+  "replace": "fire of",
+  "why": "p. 282: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0379",
+  "find": "gnashing\n\nof",
+  "replace": "gnashing of",
+  "why": "p. 282: a blank line where the print has no indent (same printed paragraph); joined. Checked against the page image."
+ },
+ {
+  "passage": "0379",
+  "find": "is\n\nassigned",
+  "replace": "is assigned",
+  "why": "p. 282: a blank line where the print has no indent (same printed paragraph); joined. Checked against the page image."
+ },
+ {
+  "passage": "0379",
+  "find": "there Aug. was",
+  "replace": "there was",
+  "why": "p. 282: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0379",
+  "find": "swine, fyc. Aug.",
+  "replace": "swine, &c.\n\nAug.",
+  "why": "p. 282: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0379",
+  "find": "Mark, \\a\\",
+  "replace": "Mark,",
+  "why": "p. 282: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0379",
+  "find": "and 24- of",
+  "replace": "and of",
+  "why": "p. 282: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0379",
+  "find": "another.\n\nFor",
+  "replace": "another. For",
+  "why": "p. 282: a blank line where the print has no indent (same printed paragraph); joined. Checked against the page image."
+ },
+ {
+  "passage": "0380",
+  "continues": true,
+  "why": "pp. 282–283: the passage opens without an indent in print, mid-sentence or mid-word, continuing the previous passage's last paragraph."
+ },
+ {
+  "passage": "0380",
+  "find": "thousand 5, swine,",
+  "replace": "thousand swine,",
+  "why": "pp. 282–283: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0380",
+  "find": "stated. Ambrose;",
+  "replace": "stated.\n\nAmbrose;",
+  "why": "pp. 282–283: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0380",
+  "find": "rays. Cyril;",
+  "replace": "rays.\n\nCyril;",
+  "why": "pp. 282–283: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0380",
+  "find": "them. Athan.",
+  "replace": "them.\n\nAthan.",
+  "why": "pp. 282–283: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0380",
+  "find": "made afterthe image",
+  "replace": "made after the image",
+  "why": "pp. 282–283: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0380",
+  "find": "them. Cyril;",
+  "replace": "them.\n\nCyril;",
+  "why": "pp. 282–283: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0380",
+  "find": "devils nut of",
+  "replace": "devils out of",
+  "why": "pp. 282–283: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0380",
+  "find": "mani-\n\nfested",
+  "replace": "manifested",
+  "why": "pp. 282–283: a blank line where the print has no indent (same printed paragraph); joined. Checked against the page image."
+ },
+ {
+  "passage": "0381",
+  "find": "saiv what ivas",
+  "replace": "saw what was",
+  "why": "p. 283: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0381",
+  "find": "£o/e? Mark5-",
+  "replace": "told",
+  "why": "p. 283: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0381",
+  "find": "what teas done,",
+  "replace": "what was done,",
+  "why": "p. 283: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0382",
+  "continues": true,
+  "why": "pp. 283–284–285: the passage opens without an indent in print, mid-sentence or mid-word, continuing the previous passage's last paragraph."
+ },
+ {
+  "passage": "0382",
+  "find": "fear. Theophyl.",
+  "replace": "fear.\n\nTheophyl.",
+  "why": "pp. 283–284–285: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0382",
+  "find": "they Chrys. had",
+  "replace": "they had",
+  "why": "pp. 283–284–285: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0382",
+  "find": "swine. Chrys. But sup*",
+  "replace": "swine.\n\nChrys. But",
+  "why": "pp. 283–284–285: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0382",
+  "find": "again. Tit.",
+  "replace": "again.\n\nTit.",
+  "why": "pp. 283–284–285: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0382",
+  "find": "that lie might",
+  "replace": "that he might",
+  "why": "pp. 283–284–285: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0382",
+  "find": "him. Theophyl.",
+  "replace": "him.\n\nTheophyl.",
+  "why": "pp. 283–284–285: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0382",
+  "find": "God. Tit.",
+  "replace": "God.\n\nTit.",
+  "why": "pp. 283–284–285: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0382",
+  "find": "great, fyc. but",
+  "replace": "great, &c. but",
+  "why": "pp. 283–284–285: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0382",
+  "find": "through Chrys. the",
+  "replace": "through the",
+  "why": "pp. 283–284–285: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0382",
+  "find": "city, Src. Chrys.",
+  "replace": "city, &c.\n\nChrys.",
+  "why": "pp. 283–284–285: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0382",
+  "find": "who p'",
+  "replace": "who",
+  "why": "pp. 283–284–285: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0383",
+  "find": "off. Ambrose;",
+  "replace": "off.\n\nAmbrose;",
+  "why": "p. 285: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0383",
+  "find": "virtue. Aug.",
+  "replace": "virtue.\n\nAug.",
+  "why": "p. 285: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0383",
+  "find": "sins. Ambrose;",
+  "replace": "sins.\n\nAmbrose;",
+  "why": "p. 285: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0384",
+  "find": "life. Aug.",
+  "replace": "life.",
+  "why": "p. 285: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0385",
+  "find": "1 •! 1-.Lll.-l1 \"A*",
+  "replace": "Aug.",
+  "why": "pp. 285–286: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0385",
+  "find": "watchings. Ambrose;",
+  "replace": "watchings.\n\nAmbrose;",
+  "why": "pp. 285–286: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0385",
+  "find": "who kepi the",
+  "replace": "who kept the",
+  "why": "pp. 285–286: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0385",
+  "find": "they jled. For",
+  "replace": "they fled. For",
+  "why": "pp. 285–286: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0386",
+  "continues": true,
+  "why": "pp. 286–287: the passage opens without an indent in print, mid-sentence or mid-word, continuing the previous passage's last paragraph."
+ },
+ {
+  "passage": "0386",
+  "find": "people. Aug. Aug.",
+  "replace": "people.\n\nAug.",
+  "why": "pp. 286–287: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0386",
+  "find": "telling Evanl'i. these",
+  "replace": "telling these",
+  "why": "pp. 286–287: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0386",
+  "find": "who 13.",
+  "replace": "who",
+  "why": "pp. 286–287: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0386",
+  "find": "life. Ambrose;",
+  "replace": "life.\n\nAmbrose;",
+  "why": "pp. 286–287: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0386",
+  "find": "danger. Aug.",
+  "replace": "danger.\n\nAug.",
+  "why": "pp. 286–287: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0386",
+  "find": "con-\n\nscience",
+  "replace": "conscience",
+  "why": "pp. 286–287: a blank line where the print has no indent (same printed paragraph); joined. Checked against the page image."
+ },
+ {
+  "passage": "0386",
+  "find": "re-\n\nturned,",
+  "replace": "returned,",
+  "why": "pp. 286–287: a blank line where the print has no indent (same printed paragraph); joined. Checked against the page image."
+ },
+ {
+  "passage": "0387",
+  "find": "peace.\n\nde Aug.",
+  "replace": "peace.\n\nAug.",
+  "why": "pp. 287–288: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0387",
+  "find": "Con. Ev. g0es on t0 reiate",
+  "replace": "goes on to relate",
+  "why": "pp. 287–288: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0387",
+  "find": "daughter; 28.",
+  "replace": "daughter;",
+  "why": "pp. 287–288: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0387",
+  "find": "returned,\n\nthe",
+  "replace": "returned, the",
+  "why": "pp. 287–288: a blank line where the print has no indent (same printed paragraph); joined. Checked against the page image."
+ },
+ {
+  "passage": "0387",
+  "find": "waiting\n\nfor him. Theophyl.",
+  "replace": "waiting for him.\n\nTheophyl.",
+  "why": "pp. 287–288: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0387",
+  "find": "teach-Aug. ing,",
+  "replace": "teaching,",
+  "why": "pp. 287–288: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0387",
+  "find": "miracles. Aug.",
+  "replace": "miracles.\n\nAug.",
+  "why": "pp. 287–288: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0387",
+  "find": "sup. ^^ j^nci}",
+  "replace": "adds, And,",
+  "why": "pp. 287–288: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0387",
+  "find": "must\n\nnot",
+  "replace": "must not",
+  "why": "pp. 287–288: a blank line where the print has no indent (same printed paragraph); joined. Checked against the page image."
+ },
+ {
+  "passage": "0387",
+  "find": "first 9, that",
+  "replace": "first that",
+  "why": "pp. 287–288: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0388",
+  "continues": true,
+  "why": "p. 288: the passage opens without an indent in print, mid-sentence or mid-word, continuing the previous passage's last paragraph."
+ },
+ {
+  "passage": "0388",
+  "find": "un-Vide derstood",
+  "replace": "understood",
+  "why": "p. 288: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0388",
+  "find": "otherwise. Tit.",
+  "replace": "otherwise.\n\nTit.",
+  "why": "p. 288: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0388",
+  "find": "in 1S",
+  "replace": "is",
+  "why": "p. 288: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0388",
+  "find": "knew 5.",
+  "replace": "knew",
+  "why": "p. 288: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0388",
+  "find": "he ivas a",
+  "replace": "he was a",
+  "why": "p. 288: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0388",
+  "find": "right, 32, according",
+  "replace": "right, according",
+  "why": "p. 288: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0388",
+  "find": "thee. Theophyl.",
+  "replace": "thee.\n\nTheophyl.",
+  "why": "p. 288: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0388",
+  "find": "fell\n\nat",
+  "replace": "fell at",
+  "why": "p. 288: a blank line where the print has no indent (same printed paragraph); joined. Checked against the page image."
+ },
+ {
+  "passage": "0388",
+  "find": "pressing\n\nnecessity",
+  "replace": "pressing necessity",
+  "why": "p. 288: a blank line where the print has no indent (same printed paragraph); joined. Checked against the page image."
+ },
+ {
+  "passage": "0388",
+  "find": "God. Chrys. Chrys.",
+  "replace": "God.\n\nChrys.",
+  "why": "p. 288: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0388",
+  "find": "bein sought",
+  "replace": "besought",
+  "why": "p. 288: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0388",
+  "find": "ignorant Matt",
+  "replace": "ignorant",
+  "why": "p. 288: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0389",
+  "continues": true,
+  "why": "pp. 288–289: the passage opens without an indent in print, mid-sentence or mid-word, continuing the previous passage's last paragraph."
+ },
+ {
+  "passage": "0389",
+  "find": "the Aste- word,",
+  "replace": "the word,",
+  "why": "pp. 288–289: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0389",
+  "find": "healed. Greek",
+  "replace": "healed.\n\nGreek",
+  "why": "pp. 288–289: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0389",
+  "find": "iibisup. °f",
+  "replace": "of",
+  "why": "pp. 288–289: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0389",
+  "find": "bed. Chiiys.",
+  "replace": "bed.\n\nChrys.",
+  "why": "pp. 288–289: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0389",
+  "find": "thronged him, Cyril;",
+  "replace": "thronged him.\n\nCyril;",
+  "why": "pp. 288–289: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0389",
+  "find": "put onv.ciuys. our",
+  "replace": "put on our",
+  "why": "pp. 288–289: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0390",
+  "find": "her body,but physicians",
+  "replace": "her body, but physicians",
+  "why": "p. 289: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0390",
+  "find": "years, tyc. Tit.",
+  "replace": "years, &c.\n\nTit.",
+  "why": "p. 289: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0390",
+  "find": "garment. Cyril;",
+  "replace": "garment.\n\nCyril;",
+  "why": "p. 289: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0390",
+  "find": "man. Chrys.",
+  "replace": "man.\n\nChrys.",
+  "why": "p. 289: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0390",
+  "find": "had notMatt-yet a",
+  "replace": "had not yet a",
+  "why": "p. 289: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0390",
+  "find": "healed. Theophyl.",
+  "replace": "healed.\n\nTheophyl.",
+  "why": "p. 289: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0390",
+  "find": "stanched. Chrys.",
+  "replace": "stanched.\n\nChrys.",
+  "why": "p. 289: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0390",
+  "find": "faith. Theophyl.",
+  "replace": "faith.\n\nTheophyl.",
+  "why": "p. 289: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0390",
+  "find": "body. Greek",
+  "replace": "body.\n\nGreek",
+  "why": "p. 289: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0390",
+  "find": "silent thoughts.",
+  "replace": "silent thoughts,",
+  "why": "p. 289: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0391",
+  "continues": true,
+  "why": "pp. 289–290–291: the passage opens without an indent in print, mid-sentence or mid-word, continuing the previous passage's last paragraph."
+ },
+ {
+  "passage": "0391",
+  "find": "vol. in. u and",
+  "replace": "and",
+  "why": "pp. 289–290–291: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0391",
+  "find": "me? Cyril;",
+  "replace": "me?\n\nCyril;",
+  "why": "pp. 289–290–291: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0391",
+  "find": "but Victor. He",
+  "replace": "but He",
+  "why": "pp. 289–290–291: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0391",
+  "find": "ignorant. Greek",
+  "replace": "ignorant.\n\nGreek",
+  "why": "pp. 289–290–291: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0391",
+  "find": "to Chrys. grace. Chrys.",
+  "replace": "to grace.\n\nChrys.",
+  "why": "pp. 289–290–291: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0391",
+  "find": "sight. Cyril;",
+  "replace": "sight.\n\nCyril;",
+  "why": "pp. 289–290–291: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0391",
+  "find": "would Chrys. rescue",
+  "replace": "would rescue",
+  "why": "pp. 289–290–291: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0391",
+  "find": "death. Chrys.",
+  "replace": "death.\n\nChrys.",
+  "why": "pp. 289–290–291: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0391",
+  "find": "she teas not",
+  "replace": "she was not",
+  "why": "pp. 289–290–291: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0391",
+  "find": "trembling. Origen;",
+  "replace": "trembling.\n\nOrigen;",
+  "why": "pp. 289–290–291: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0391",
+  "find": "And lie said",
+  "replace": "And he said",
+  "why": "pp. 289–290–291: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0391",
+  "find": "thee ivhole; go",
+  "replace": "thee whole; go",
+  "why": "pp. 289–290–291: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0391",
+  "find": "body. Tit.",
+  "replace": "body.\n\nTit.",
+  "why": "pp. 289–290–291: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0392",
+  "find": "PaneasEuseb. (Caesarea",
+  "replace": "Paneas (Cæsarea",
+  "why": "p. 291: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0392",
+  "find": "forth hisWxefr. hand",
+  "replace": "forth his hand",
+  "why": "p. 291: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0392",
+  "find": "by Maximums.",
+  "replace": "by Maximinus.",
+  "why": "p. 291: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0393",
+  "find": "receive. Bede;",
+  "replace": "receive.\n\nBede;",
+  "why": "pp. 291–292: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0393",
+  "find": "faith. Ambrose;",
+  "replace": "faith.\n\nAmbrose;",
+  "why": "pp. 291–292: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0393",
+  "find": "synagogue. Bede;",
+  "replace": "synagogue.\n\nBede;",
+  "why": "pp. 291–292: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0393",
+  "find": "them, Cor.",
+  "replace": "them.",
+  "why": "pp. 291–292: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0394",
+  "continues": true,
+  "why": "p. 292: the passage opens without an indent in print, mid-sentence or mid-word, continuing the previous passage's last paragraph."
+ },
+ {
+  "passage": "0394",
+  "find": "people. Ambrose;",
+  "replace": "people.\n\nAmbrose;",
+  "why": "p. 292: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0394",
+  "find": "others. Bede;",
+  "replace": "others.\n\nBede;",
+  "why": "p. 292: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0394",
+  "find": "blood. Ambrose;",
+  "replace": "blood.\n\nAmbrose;",
+  "why": "p. 292: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0395",
+  "find": "nature. Bede;",
+  "replace": "nature.\n\nBede;",
+  "why": "pp. 292–293: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0395",
+  "find": "iniquity. Ambrose;",
+  "replace": "iniquity.\n\nAmbrose;",
+  "why": "pp. 292–293: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0395",
+  "find": "shall italic after tkeVent.",
+  "replace": "shalt walk after the",
+  "why": "pp. 292–293: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0395",
+  "find": "God. Bede;",
+  "replace": "God.\n\nBede;",
+  "why": "pp. 292–293: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0395",
+  "find": "serve tne, let",
+  "replace": "serve me, let",
+  "why": "pp. 292–293: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0395",
+  "find": "seeing Christ26- present",
+  "replace": "seeing Christ present",
+  "why": "pp. 292–293: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0396",
+  "find": "the Church* oppress",
+  "replace": "the Church oppress",
+  "why": "pp. 293–294: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
+ },
+ {
+  "passage": "0396",
+  "find": "life. Bede;",
+  "replace": "life.\n\nBede;",
+  "why": "pp. 293–294: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0396",
+  "find": "Church. Ambrose;",
+  "replace": "Church.\n\nAmbrose;",
+  "why": "pp. 293–294: split before the new quotation's name, which opens it in print. Checked against the page image."
+ },
+ {
+  "passage": "0396",
+  "find": "/ lawio",
+  "replace": "I know",
+  "why": "pp. 293–294: corrected to the print (OCR misreadings, leaked margin references or notes removed, words restored, quotations split at each Father's name). Checked against the page image."
  }
 ]
