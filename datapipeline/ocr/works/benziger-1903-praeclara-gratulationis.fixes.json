@@ -1,0 +1,152 @@
+[
+ {
+  "passage": "praeclara-gratulationis-02",
+  "find": "mortal. We feel",
+  "replace": "mortal, We feel",
+  "why": "p. 304: misread; the print reads \"every mortal, We feel\" (comma)"
+ },
+ {
+  "passage": "praeclara-gratulationis-09",
+  "find": "Naturalism and Rationalism,",
+  "replace": "Naturalism and Rationalism.",
+  "why": "p. 310: misread; the print ends the paragraph \"Rationalism.\""
+ },
+ {
+  "passage": "praeclara-gratulationis-13",
+  "find": "spiritual authority. He intended",
+  "replace": "spiritual authority, He intended",
+  "why": "p. 313: misread; the print reads \"authority, He intended\""
+ },
+ {
+  "passage": "praeclara-gratulationis-14",
+  "find": "broug^it",
+  "replace": "brought",
+  "why": "p. 314: misread; the print reads \"brought\""
+ },
+ {
+  "passage": "praeclara-gratulationis-14",
+  "find": "to Ccesar the things that are Ccssar's",
+  "replace": "to Cæsar the things that are Cæsar's",
+  "why": "p. 314: misread; the print reads \"Cæsar\" and \"Cæsar's\""
+ },
+ {
+  "passage": "praeclara-gratulationis-16",
+  "find": "ApostoUc",
+  "replace": "Apostolic",
+  "why": "p. 315: misread; the print reads \"Apostolic\""
+ },
+ {
+  "passage": "praeclara-gratulationis-16",
+  "find": "shameful j^oke",
+  "replace": "shameful yoke",
+  "why": "p. 315: misread; the print reads \"yoke\""
+ },
+ {
+  "passage": "praeclara-gratulationis-16",
+  "find": "force: / have overcome",
+  "replace": "force: I have overcome",
+  "why": "p. 315: misread; the print reads \"I have overcome the world\""
+ },
+ {
+  "passage": "praeclara-gratulationis-16",
+  "find": "remedies for e\\'ils",
+  "replace": "remedies for evils",
+  "why": "p. 315: misread; the print reads \"evils\""
+ },
+ {
+  "passage": "praeclara-gratulationis-16",
+  "find": "free from en\\'y",
+  "replace": "free from envy",
+  "why": "p. 315: misread; the print reads \"envy\""
+ },
+ {
+  "passage": "praeclara-gratulationis-16",
+  "find": "strong in her hberty",
+  "replace": "strong in her liberty",
+  "why": "p. 315: misread; the print reads \"liberty\""
+ },
+ {
+  "passage": "praeclara-gratulationis-16",
+  "find": "most soUd foundations",
+  "replace": "most solid foundations",
+  "why": "p. 315: misread; the print reads \"solid\""
+ },
+ {
+  "passage": "praeclara-gratulationis-18",
+  "find": "question — ^which",
+  "replace": "question — which",
+  "why": "p. 316: stray \"^\" read into the text; the print reads \"question—which\""
+ },
+ {
+  "passage": "praeclara-gratulationis-18",
+  "find": "shovild",
+  "replace": "should",
+  "why": "p. 317: misread; the print reads \"should\""
+ },
+ {
+  "passage": "praeclara-gratulationis-18",
+  "find": "reconciling hberty with authority— two",
+  "replace": "reconciling liberty with authority — two",
+  "why": "p. 317: misread; the print reads \"liberty with authority—two\" (dash spaced as elsewhere in the text)"
+ },
+ {
+  "passage": "praeclara-gratulationis-18",
+  "find": "suspicion or enxy",
+  "replace": "suspicion or envy",
+  "why": "p. 317: misread; the print reads \"envy\""
+ },
+ {
+  "passage": "praeclara-gratulationis-18",
+  "find": "aUied to pubhc order",
+  "replace": "allied to public order",
+  "why": "p. 317: misread; the print reads \"allied to public order\""
+ },
+ {
+  "passage": "praeclara-gratulationis-18",
+  "find": "both mth her",
+  "replace": "both with her",
+  "why": "p. 317: misread; the print reads \"with her\""
+ },
+ {
+  "passage": "praeclara-gratulationis-18",
+  "find": "same behef",
+  "replace": "same belief",
+  "why": "p. 317: misread; the print reads \"belief\""
+ },
+ {
+  "passage": "praeclara-gratulationis-19",
+  "find": "in Our heart. We see",
+  "replace": "in Our heart, We see",
+  "why": "p. 317: misread; the print reads \"in Our heart, We see\""
+ },
+ {
+  "passage": "praeclara-gratulationis-22",
+  "find": "worn out vnth. disasters",
+  "replace": "worn out with disasters",
+  "why": "p. 319: misread; the print reads \"worn out with disasters\""
+ },
+ {
+  "passage": "praeclara-gratulationis-22",
+  "find": "circmnstances",
+  "replace": "circumstances",
+  "why": "p. 319: misread; the print reads \"circumstances\""
+ },
+ {
+  "passage": "praeclara-gratulationis-22",
+  "find": "]\\Iay God",
+  "replace": "May God",
+  "why": "p. 319: misread; the print reads \"May God\""
+ },
+ {
+  "passage": "praeclara-gratulationis-22",
+  "find": "Our \\v-ishes",
+  "replace": "Our wishes",
+  "why": "p. 319: misread; the print reads \"wishes\""
+ },
+ {
+  "passage": "praeclara-gratulationis-22",
+  "find": "There will he one",
+  "replace": "There will be one",
+  "why": "p. 319: misread; the print reads \"There will be one Fold\""
+ }
+]

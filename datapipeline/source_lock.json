@@ -2750,12 +2750,34 @@
  },
  {
   "collection": "church-fathers",
+  "path": "church-fathers/fivetomesagainst47cyri/fivetomesagainst47cyri_djvu.xml",
+  "sha256": "200e1b857a83b8cec2690c6a2bfff53ff41f4104e4ac0763656de8055205bd5f",
+  "bytes": 17342751,
+  "url": "https://archive.org/download/fivetomesagainst47cyri/fivetomesagainst47cyri_djvu.xml",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-06",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan (Cyril, LFC 47): the OCR the typed transcription is checked against (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/fivetomesagainst47cyri/fivetomesagainst47cyri_page_numbers.json",
+  "sha256": "45b18d88d2a796434ff0b7a1b99593410d777a0b26e892a6a32d9b3fc4a6bced",
+  "bytes": 89741,
+  "url": "https://archive.org/download/fivetomesagainst47cyri/fivetomesagainst47cyri_page_numbers.json",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-06",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan (Cyril, LFC 47): the OCR the typed transcription is checked against (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
   "path": "church-fathers/manifest.json",
-  "sha256": "b0b32e8b601885f7702845880cc9633e297f3ffe692b347028913c637a99247d",
-  "bytes": 6727,
+  "sha256": "7c7c85d3e0ed172e7c12d2d7bd0de0a5951430e0030a15866454d45d6e1a13b3",
+  "bytes": 8085,
   "url": null,
   "acquired": "unknown-before-2026-11-13",
-  "hashed_on": "2026-12-05",
+  "hashed_on": "2026-12-07",
   "role": "adapter-auxiliary"
  },
  {
@@ -2766,6 +2788,36 @@
   "url": "https://ccel.org/ccel/s/schaff/npnf101.xml",
   "acquired": "2026-12-05",
   "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/npnf104.xml",
+  "sha256": "978cdefc45de5bd5bce3aecb0f8e5bbd27129400f531c0c7b6dee88b17c677b9",
+  "bytes": 4362836,
+  "url": "https://ccel.org/ccel/s/schaff/npnf104.xml",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-06",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/npnf105.xml",
+  "sha256": "224f0e6a188ddfe691c1433c8db9a883755a9f030b71fede644d4af6c18ee63f",
+  "bytes": 4501690,
+  "url": "https://ccel.org/ccel/s/schaff/npnf105.xml",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-07",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/npnf106.xml",
+  "sha256": "3710c6985a8dfc4e4ffafc461a7a8550db609b0506535453dac252f2aa55b604",
+  "bytes": 4680096,
+  "url": "https://ccel.org/ccel/s/schaff/npnf106.xml",
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-07",
   "role": "adapter-input"
  },
  {
@@ -2840,6 +2892,16 @@
  },
  {
   "collection": "church-fathers",
+  "path": "church-fathers/npnf205.xml",
+  "sha256": "43e87ed232457fd2d5862f72dd2d5d84fe1e8b69f4c3eec839bad04579327bf3",
+  "bytes": 4225695,
+  "url": "https://ccel.org/ccel/s/schaff/npnf205.xml",
+  "acquired": "2026-12-07",
+  "hashed_on": "2026-12-07",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "church-fathers",
   "path": "church-fathers/npnf206.xml",
   "sha256": "6bf37affb240f5a775995ab2353c00569b34990130c98649a358f30f37f41f8d",
   "bytes": 4444300,
@@ -2866,6 +2928,16 @@
   "url": "https://ccel.org/ccel/s/schaff/npnf208.xml",
   "acquired": "2026-10-05",
   "hashed_on": "2026-10-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/npnf209.xml",
+  "sha256": "b07e2fac0851444a42d2bbd11d39eb7384c518f6fd79e64b7f7bdc404e8a3cc7",
+  "bytes": 3088610,
+  "url": "https://ccel.org/ccel/s/schaff/npnf209.xml",
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-06",
   "role": "adapter-input"
  },
  {
@@ -2907,6 +2979,116 @@
   "acquired": "unknown-before-2026-09-29",
   "hashed_on": "2026-10-04",
   "role": "adapter-input"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-cyril/cyril_against_diodore_01_text.htm",
+  "sha256": "eb2f4abf6e3c0ffded96768888408e61c6e0eae59da644fbeffc209694bfa139",
+  "bytes": 47939,
+  "url": "https://www.tertullian.org/fathers/cyril_against_diodore_01_text.htm",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-06",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Cyril, LFC 47, public domain; the text of ocr/texts/lof-cyril-47-*.json, checked against the scan"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-cyril/cyril_against_nestorius_01_book1.htm",
+  "sha256": "aefee6d3f0a42f4c75ee1be603479ad9e7554298c229d9f304c57b344f1b7d42",
+  "bytes": 100823,
+  "url": "https://www.tertullian.org/fathers/cyril_against_nestorius_01_book1.htm",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-06",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Cyril, LFC 47, public domain; the text of ocr/texts/lof-cyril-47-*.json, checked against the scan"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-cyril/cyril_against_nestorius_02_book2.htm",
+  "sha256": "25ebe9c2e00a24002df687f29e48b73ade89ffac851e6b8f97f651c325ec9d9c",
+  "bytes": 114686,
+  "url": "https://www.tertullian.org/fathers/cyril_against_nestorius_02_book2.htm",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-06",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Cyril, LFC 47, public domain; the text of ocr/texts/lof-cyril-47-*.json, checked against the scan"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-cyril/cyril_against_nestorius_03_book3.htm",
+  "sha256": "033b745260e3cf0d4f42164547e8dd4e929b5eca5da8e95974eba6f13f6c440b",
+  "bytes": 102714,
+  "url": "https://www.tertullian.org/fathers/cyril_against_nestorius_03_book3.htm",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-06",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Cyril, LFC 47, public domain; the text of ocr/texts/lof-cyril-47-*.json, checked against the scan"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-cyril/cyril_against_nestorius_04_book4.htm",
+  "sha256": "32c5242f45e5a9b5296ee703cc28be875fe8d622488e3981fe1dbb22c26bce92",
+  "bytes": 77496,
+  "url": "https://www.tertullian.org/fathers/cyril_against_nestorius_04_book4.htm",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-06",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Cyril, LFC 47, public domain; the text of ocr/texts/lof-cyril-47-*.json, checked against the scan"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-cyril/cyril_against_nestorius_05_book5.htm",
+  "sha256": "0e17324525f71b4927cbc1379e8e8d6ebaeb338abce2b892bb4fd11932aa2784",
+  "bytes": 71058,
+  "url": "https://www.tertullian.org/fathers/cyril_against_nestorius_05_book5.htm",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-06",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Cyril, LFC 47, public domain; the text of ocr/texts/lof-cyril-47-*.json, checked against the scan"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-cyril/cyril_against_synousiasts_01_text.htm",
+  "sha256": "defffa726f1cfa73332af745704614823979b415428c916fc1c60c32fe0bb522",
+  "bytes": 40356,
+  "url": "https://www.tertullian.org/fathers/cyril_against_synousiasts_01_text.htm",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-06",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Cyril, LFC 47, public domain; the text of ocr/texts/lof-cyril-47-*.json, checked against the scan"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-cyril/cyril_against_theodore_01_text.htm",
+  "sha256": "c97cc91039e66a6ff45956cb33a1daf53ba2f7753526c917e2780a04ebeb121b",
+  "bytes": 37908,
+  "url": "https://www.tertullian.org/fathers/cyril_against_theodore_01_text.htm",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-06",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Cyril, LFC 47, public domain; the text of ocr/texts/lof-cyril-47-*.json, checked against the scan"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-cyril/cyril_against_theodore_02_text.htm",
+  "sha256": "028dcc4f70f5d5428b591692554ae1345ae9b801344a701a3ee222b2cb9c060a",
+  "bytes": 35114,
+  "url": "https://www.tertullian.org/fathers/cyril_against_theodore_02_text.htm",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-06",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Cyril, LFC 47, public domain; the text of ocr/texts/lof-cyril-47-*.json, checked against the scan"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-cyril/cyril_christ_is_one_01_text.htm",
+  "sha256": "ab5067e1a6adc03656b7cdc3b897f16506b35ebcc4b0fc283caa1b30bbac5ba6",
+  "bytes": 217927,
+  "url": "https://www.tertullian.org/fathers/cyril_christ_is_one_01_text.htm",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-06",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Cyril, LFC 47, public domain; the text of ocr/texts/lof-cyril-47-*.json, checked against the scan"
  },
  {
   "collection": "church-fathers",
@@ -3050,6 +3232,17 @@
   "hashed_on": "2026-12-05",
   "role": "vendored-unregistered",
   "note": "Roger Pearse's transcription of Cyril on S. John (LFC 43, 48), public domain; the text of ocr/texts/lof-cyril-john-*.json, checked against the scans"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-cyril/cyril_scholia_incarnation_01_text.htm",
+  "sha256": "39c04cb9b30efb6cccde364ebe647a3c9755b989d3c35e4e5b55df71155417b5",
+  "bytes": 140814,
+  "url": "https://www.tertullian.org/fathers/cyril_scholia_incarnation_01_text.htm",
+  "acquired": "2026-12-05",
+  "hashed_on": "2026-12-06",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Cyril, LFC 47, public domain; the text of ocr/texts/lof-cyril-47-*.json, checked against the scan"
  },
  {
   "collection": "church-fathers",
@@ -7879,6 +8072,28 @@
  },
  {
   "collection": "papal-documents",
+  "path": "papal-documents/greatencyclicall00cathuoft/greatencyclicall00cathuoft_djvu.xml",
+  "sha256": "da2fc2d4b1eefae32ffc4178a7ed55b6f08e37bedf94f914feba3fb617f470a3",
+  "bytes": 9867079,
+  "url": "https://archive.org/download/greatencyclicall00cathuoft/greatencyclicall00cathuoft_djvu.xml",
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-06",
+  "role": "vendored-unregistered",
+  "note": "on disk, not read by the collection's adapter"
+ },
+ {
+  "collection": "papal-documents",
+  "path": "papal-documents/greatencyclicall00cathuoft/greatencyclicall00cathuoft_page_numbers.json",
+  "sha256": "65cee0c50b5277eab08a91f171eccfaaba365787e5d1fcce24f16e99ef797281",
+  "bytes": 100462,
+  "url": "https://archive.org/download/greatencyclicall00cathuoft/greatencyclicall00cathuoft_page_numbers.json",
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-06",
+  "role": "vendored-unregistered",
+  "note": "on disk, not read by the collection's adapter"
+ },
+ {
+  "collection": "papal-documents",
   "path": "papal-documents/in-unitate-fidei.html",
   "sha256": "acbc53f346d09324dfdbff66e64a4d832dbea4d37802c9d68b89a6237e8d4632",
   "bytes": 68015,
@@ -7940,11 +8155,11 @@
  {
   "collection": "papal-documents",
   "path": "papal-documents/manifest.json",
-  "sha256": "feb7fd30fb96b6663a946714b4f0150e0347ed68e9927e21e7068054a151a952",
-  "bytes": 29235,
+  "sha256": "804868c4d3d126ffa039d2b5c995f7c583e64f697e2871afe3108885adb596fc",
+  "bytes": 29704,
   "url": null,
-  "acquired": "2026-12-03",
-  "hashed_on": "2026-12-05",
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-06",
   "role": "adapter-auxiliary"
  },
  {
@@ -8280,6 +8495,16 @@
   "role": "adapter-input"
  },
  {
+  "collection": "papal-documents",
+  "path": "papal-documents/vultum-dei-quaerere.pdf",
+  "sha256": "96dbb22af85c2c87c4a76c4671d86c89f4cce9ee664debaf5d24074d3215b6af",
+  "bytes": 1661313,
+  "url": "https://www.vatican.va/content/dam/francesco/pdf/apost_constitutions/documents/papa-francesco_costituzione-ap_20160629_vultum-dei-quaerere_en.pdf",
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-06",
+  "role": "adapter-input"
+ },
+ {
   "collection": "papal-law",
   "path": "papal-law/ad-charisma-tuendum.html",
   "sha256": "37fc5e8d5ba72898905e61673bab770216b94d5c566f677bd6e1b66f90bcf709",
@@ -8411,6 +8636,16 @@
  },
  {
   "collection": "papal-law",
+  "path": "papal-law/ecclesiae-sanctae.html",
+  "sha256": "0965c8ab54f0de8410360c4d79efd69af2cd89b488476cc5dabe62fd86c1cd8b",
+  "bytes": 115188,
+  "url": "https://www.vatican.va/content/paul-vi/en/motu_proprio/documents/hf_p-vi_motu-proprio_19660806_ecclesiae-sanctae.html",
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-06",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "papal-law",
   "path": "papal-law/episcopalis-communio.html",
   "sha256": "007553fc005c1976ad650a8df10b96442debc1a74ee7a897d6dfeaf389e555eb",
   "bytes": 87690,
@@ -8472,8 +8707,8 @@
  {
   "collection": "papal-law",
   "path": "papal-law/manifest.json",
-  "sha256": "276119b332f80efa22b90c71e5a72f200ca6ce548ea39de2088cd088b61b789b",
-  "bytes": 19519,
+  "sha256": "b95dea1153ba11ace485ab6fb601b647ebe98d2f1e09ffd9a01ee3bc4a2f61d5",
+  "bytes": 19944,
   "url": null,
   "acquired": "2026-12-06",
   "hashed_on": "2026-12-06",
@@ -9859,6 +10094,28 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/bernarddeclirvau00bernuoft/bernarddeclirvau00bernuoft_djvu.xml",
+  "sha256": "c5329e97e74202b22e6be56e0d5cf4d4f3d49ea23ef1f87c6a55085012e5e40d",
+  "bytes": 4318171,
+  "url": "https://archive.org/download/bernarddeclirvau00bernuoft/bernarddeclirvau00bernuoft_djvu.xml",
+  "acquired": "2026-12-07",
+  "hashed_on": "2026-12-07",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/bernarddeclirvau00bernuoft/bernarddeclirvau00bernuoft_page_numbers.json",
+  "sha256": "5855a5cf9a06acb75de87d024437a686f9cab69ac8c5136cd30d36149f734cc2",
+  "bytes": 30736,
+  "url": "https://archive.org/download/bernarddeclirvau00bernuoft/bernarddeclirvau00bernuoft_page_numbers.json",
+  "acquired": "2026-12-07",
+  "hashed_on": "2026-12-07",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/bookfoundations00teregoog/bookfoundations00teregoog.pdf",
   "sha256": "33c33aa97cba2f017b6002ef06f3591fe538de32ac7527b034c94c4cdddeaae1",
   "bytes": 11754065,
@@ -9899,6 +10156,28 @@
   "acquired": "2026-10-05",
   "hashed_on": "2026-10-05",
   "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/catholiccontrove00sain/catholiccontrove00sain_djvu.xml",
+  "sha256": "2f623c3ed573aa1c378ae8e169f2723dc99c799c2a6290f607afadf3ed57c5d9",
+  "bytes": 10330353,
+  "url": "https://archive.org/download/catholiccontrove00sain/catholiccontrove00sain_djvu.xml",
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-06",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/catholiccontrove00sain/catholiccontrove00sain_page_numbers.json",
+  "sha256": "cf2a82b8c60be61d9f2283149383372d9e7d04bb88e57c60da2657f1f6d07bcb",
+  "bytes": 75603,
+  "url": "https://archive.org/download/catholiccontrove00sain/catholiccontrove00sain_page_numbers.json",
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-06",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
  },
  {
   "collection": "theologians",
@@ -10024,6 +10303,26 @@
   "url": "https://ccel.org/ccel/h/hilton/treatise.xml",
   "acquired": "2026-10-05",
   "hashed_on": "2026-10-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/hopkins-1918/page-110.wiki",
+  "sha256": "28ef1f3e9531d19388a31a6b679f63b565f6e1c09c235809be95c0213ddc1c9d",
+  "bytes": 1025,
+  "url": "https://en.wikisource.org/w/index.php?title=Page:Poems_of_Gerard_Manley_Hopkins,_1918.djvu/110&action=raw&oldid=6582297",
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-06",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/hopkins-1918/page-111.wiki",
+  "sha256": "7430ac73955c60ddd283479983b0fe0b129e593888b1fc84cd6dd8cb5b3510f4",
+  "bytes": 544,
+  "url": "https://en.wikisource.org/w/index.php?title=Page:Poems_of_Gerard_Manley_Hopkins,_1918.djvu/111&action=raw&oldid=13174676",
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-06",
   "role": "adapter-input"
  },
  {
@@ -10234,6 +10533,28 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/letterstoperson00franuoft/letterstoperson00franuoft_djvu.xml",
+  "sha256": "bd0540d7503c61595a4658e3a978420d648fb8539254c01c07a03fedac8eef75",
+  "bytes": 10989903,
+  "url": "https://archive.org/download/letterstoperson00franuoft/letterstoperson00franuoft_djvu.xml",
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-07",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/letterstoperson00franuoft/letterstoperson00franuoft_page_numbers.json",
+  "sha256": "4cf1a8e585b04f815a73e0925a7964592e5f62cc3bd461b336f2f600a1bf3567",
+  "bytes": 82932,
+  "url": "https://archive.org/download/letterstoperson00franuoft/letterstoperson00franuoft_page_numbers.json",
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-07",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/manning-grounds.xml",
   "sha256": "c4467154f74ec31da9a38545d7b7f24e81b8cded48625b9ba0f2af7eacb05a0c",
   "bytes": 153308,
@@ -10264,6 +10585,16 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/pg13672.txt",
+  "sha256": "a56911f6f7e6db8232d4366c3e0f73e76f38de6d0c02f31cf4f0dbd2a0b04fb2",
+  "bytes": 143713,
+  "url": "https://www.gutenberg.org/cache/epub/13672/pg13672.txt",
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-06",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/pg13871.txt",
   "sha256": "1f4df307f62f2be596e4be48afce14067cea1a1f54c957639087386b180716e9",
   "bytes": 80593,
@@ -10274,12 +10605,42 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/pg1469.txt",
+  "sha256": "470086e07432cbe353b8f6195d5e2cc74a3a5e71c3a01d2ae6903fb19d3a4c58",
+  "bytes": 95001,
+  "url": "https://www.gutenberg.org/cache/epub/1469/pg1469.txt",
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-06",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/pg1471.txt",
+  "sha256": "683a19efea5b2981fe3da11708659b0493e5115c531bc98a30a1c5c703ab9ff3",
+  "bytes": 183748,
+  "url": "https://www.gutenberg.org/cache/epub/1471/pg1471.txt",
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-06",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/pg16309.txt",
   "sha256": "ffa165bd0230ec48adbc1a2a980c6be547ec98376292e7ffd22b2dbb7041df5d",
   "bytes": 217052,
   "url": "https://www.gutenberg.org/cache/epub/16309/pg16309.txt",
   "acquired": "2026-12-05",
   "hashed_on": "2026-12-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/pg1731.txt",
+  "sha256": "0c50823a44c261d491d091ec76943cc9bdbcfbfd4fdc2323729728b2c8be1fe7",
+  "bytes": 78777,
+  "url": "https://www.gutenberg.org/cache/epub/1731/pg1731.txt",
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-06",
   "role": "adapter-input"
  },
  {
@@ -10384,12 +10745,42 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/pg41215.txt",
+  "sha256": "9c8ad37c42b5fe8daf8c0ff7ee87c05e1749264b4edb9abf359fb593cffdbeff",
+  "bytes": 220020,
+  "url": "https://www.gutenberg.org/cache/epub/41215/pg41215.txt",
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-06",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/pg48149.txt",
+  "sha256": "bd3b97d78b82b138b48d4f5df72d55f75440b08be291fcc7231a324a16389d71",
+  "bytes": 1022656,
+  "url": "https://www.gutenberg.org/cache/epub/48149/pg48149.txt",
+  "acquired": "2026-12-07",
+  "hashed_on": "2026-12-07",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/pg48927.txt",
   "sha256": "4380b7b5eae11a51b546ce425451bc8b44dba0017a64519e5d6004a7961c0e19",
   "bytes": 103932,
   "url": "https://www.gutenberg.org/cache/epub/48927/pg48927.txt",
   "acquired": "2026-12-04",
   "hashed_on": "2026-12-04",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/pg49244.txt",
+  "sha256": "a6f35a23f5335f2acce1f1697e5c99e9257a6e07f2a3cbd91eeb185772f814b3",
+  "bytes": 1006295,
+  "url": "https://www.gutenberg.org/cache/epub/49244/pg49244.txt",
+  "acquired": "2026-12-07",
+  "hashed_on": "2026-12-07",
   "role": "adapter-input"
  },
  {
@@ -10410,6 +10801,16 @@
   "url": "https://www.gutenberg.org/cache/epub/52057/pg52057.txt",
   "acquired": "2026-10-05",
   "hashed_on": "2026-10-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/pg57192.txt",
+  "sha256": "deffeef789117945b57f7e6cea44b0ba8a7caf6e6cab54b5c16bba745331cbc5",
+  "bytes": 292504,
+  "url": "https://www.gutenberg.org/cache/epub/57192/pg57192.txt",
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-06",
   "role": "adapter-input"
  },
  {
@@ -10657,6 +11058,28 @@
   "url": "https://archive.org/download/thewayofperfecti00tereuoft/thewayofperfecti00tereuoft_page_numbers.json",
   "acquired": "2026-12-04",
   "hashed_on": "2026-12-04",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/treatiseofstber00bern/treatiseofstber00bern_djvu.xml",
+  "sha256": "02907b2568f9cf4aeaee446cfcafc3058ae0644e8c0baaf12bab4cf20aa4fc23",
+  "bytes": 3658315,
+  "url": "https://archive.org/download/treatiseofstber00bern/treatiseofstber00bern_djvu.xml",
+  "acquired": "2026-12-07",
+  "hashed_on": "2026-12-07",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/treatiseofstber00bern/treatiseofstber00bern_page_numbers.json",
+  "sha256": "87b264cb3970f3e261ec41a188634893c566b1e69c108ecddfed36e2fb851d7b",
+  "bytes": 25154,
+  "url": "https://archive.org/download/treatiseofstber00bern/treatiseofstber00bern_page_numbers.json",
+  "acquired": "2026-12-07",
+  "hashed_on": "2026-12-07",
   "role": "vendored-unregistered",
   "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
  }

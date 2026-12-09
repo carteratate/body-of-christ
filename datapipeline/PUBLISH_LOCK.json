@@ -3,62 +3,26 @@
   "reason": "Live writes only for a collection and release listed below, added in a reviewed PR. See docs/2026-09-28-corpus-cleanup-plan.md, D2 and D7.",
   "approved_applies": [
     {
-      "collection": "church-fathers",
-      "release": "batch-10-2026-12",
-      "steps": [
-        "stage",
-        "apply",
-        "rollback"
-      ],
-      "reason": "Batch 10 (Carter, 6 Dec 2026): 5.6b's #572 Ruusbroec, #573 Rolle and the Cell of Self-Knowledge, #574 Mechthild, #579 Benson's Paradoxes, #581 Manning, #582 Benson's Lourdes, #583 Gibbons, #588 Rickaby's Moral Philosophy with #594 its Corrigenda, #584 Belloc's Europe and the Faith, #585 Campion, #586 Belloc's Catholic Church and History, #587 Jarrett, #595 Balmes and #596 Hopkins (Theology & Spirituality); the papal coverage plan's #569 phase 2 (its changes to 26 published documents approved as expected text) and #577 phase 2b (Papal documents) and #578 phase 3 (Church law); 5.6a part 2's #575 Ephrem and Aphrahat and #600 Jerome, 5.6a's #593 Augustine's Letters and 5.6c's #589 Cyril on S. John (Church Fathers); #566 (docs) and #598 (the OCR check page) change no collection. Merged one at a time and staged together as one release from master once all have merged. Each live step still needs Carter's approval when it runs; the stage goes ahead when its embedding cost is under $1, reported after.",
-      "approved_by": "Carter",
-      "pr": 614
-    },
-    {
-      "collection": "church-law",
-      "release": "batch-10-2026-12",
-      "steps": [
-        "stage",
-        "apply",
-        "rollback"
-      ],
-      "reason": "Batch 10 (Carter, 6 Dec 2026): 5.6b's #572 Ruusbroec, #573 Rolle and the Cell of Self-Knowledge, #574 Mechthild, #579 Benson's Paradoxes, #581 Manning, #582 Benson's Lourdes, #583 Gibbons, #588 Rickaby's Moral Philosophy with #594 its Corrigenda, #584 Belloc's Europe and the Faith, #585 Campion, #586 Belloc's Catholic Church and History, #587 Jarrett, #595 Balmes and #596 Hopkins (Theology & Spirituality); the papal coverage plan's #569 phase 2 (its changes to 26 published documents approved as expected text) and #577 phase 2b (Papal documents) and #578 phase 3 (Church law); 5.6a part 2's #575 Ephrem and Aphrahat and #600 Jerome, 5.6a's #593 Augustine's Letters and 5.6c's #589 Cyril on S. John (Church Fathers); #566 (docs) and #598 (the OCR check page) change no collection. Merged one at a time and staged together as one release from master once all have merged. Each live step still needs Carter's approval when it runs; the stage goes ahead when its embedding cost is under $1, reported after.",
-      "approved_by": "Carter",
-      "pr": 614
-    },
-    {
-      "collection": "papal",
-      "release": "batch-10-2026-12",
-      "steps": [
-        "stage",
-        "apply",
-        "rollback"
-      ],
-      "reason": "Batch 10 (Carter, 6 Dec 2026): 5.6b's #572 Ruusbroec, #573 Rolle and the Cell of Self-Knowledge, #574 Mechthild, #579 Benson's Paradoxes, #581 Manning, #582 Benson's Lourdes, #583 Gibbons, #588 Rickaby's Moral Philosophy with #594 its Corrigenda, #584 Belloc's Europe and the Faith, #585 Campion, #586 Belloc's Catholic Church and History, #587 Jarrett, #595 Balmes and #596 Hopkins (Theology & Spirituality); the papal coverage plan's #569 phase 2 (its changes to 26 published documents approved as expected text) and #577 phase 2b (Papal documents) and #578 phase 3 (Church law); 5.6a part 2's #575 Ephrem and Aphrahat and #600 Jerome, 5.6a's #593 Augustine's Letters and 5.6c's #589 Cyril on S. John (Church Fathers); #566 (docs) and #598 (the OCR check page) change no collection. Merged one at a time and staged together as one release from master once all have merged. Each live step still needs Carter's approval when it runs; the stage goes ahead when its embedding cost is under $1, reported after.",
-      "approved_by": "Carter",
-      "pr": 614
-    },
-    {
       "collection": "theologians",
-      "release": "batch-10-2026-12",
+      "release": "batch-12-2026-12",
       "steps": [
         "stage",
         "apply",
         "rollback"
       ],
-      "reason": "Batch 10 (Carter, 6 Dec 2026): 5.6b's #572 Ruusbroec, #573 Rolle and the Cell of Self-Knowledge, #574 Mechthild, #579 Benson's Paradoxes, #581 Manning, #582 Benson's Lourdes, #583 Gibbons, #588 Rickaby's Moral Philosophy with #594 its Corrigenda, #584 Belloc's Europe and the Faith, #585 Campion, #586 Belloc's Catholic Church and History, #587 Jarrett, #595 Balmes and #596 Hopkins (Theology & Spirituality); the papal coverage plan's #569 phase 2 (its changes to 26 published documents approved as expected text) and #577 phase 2b (Papal documents) and #578 phase 3 (Church law); 5.6a part 2's #575 Ephrem and Aphrahat and #600 Jerome, 5.6a's #593 Augustine's Letters and 5.6c's #589 Cyril on S. John (Church Fathers); #566 (docs) and #598 (the OCR check page) change no collection. Merged one at a time and staged together as one release from master once all have merged. Each live step still needs Carter's approval when it runs; the stage goes ahead when its embedding cost is under $1, reported after.",
+      "reason": "Batch 12 (Carter, 8 Dec 2026): 5.6c's #623 (Bernard's On Consideration, Lewis 1908) and #626 (Bernard's Concerning Grace and Free Will, Williams 1920) (Theology & Spirituality); these were the PRs in progress when the lock PR started at the 00:30 UTC deadline. Merged one at a time and staged together as one release from master once all have merged. Each live step still needs Carter's approval when it runs; the stage goes ahead when its embedding cost is under $1, reported after.",
       "approved_by": "Carter",
-      "pr": 614
+      "pr": 642
     },
     {
       "collection": "all",
-      "release": "batch-10-2026-12",
+      "release": "batch-12-2026-12",
       "steps": [
         "apply"
       ],
-      "reason": "Only to delete the Qdrant collection batch 10's publish replaces, chunks-batch-9-2026-12, once its smoke checks pass (Carter's standing decision, 23 Nov 2026). Batch 9's entries are removed here: its smoke checks passed and chunks-batch-8-2026-12 was deleted on 6 Dec 2026 (#205). Batch 10 (Carter, 6 Dec 2026): 5.6b's #572 Ruusbroec, #573 Rolle and the Cell of Self-Knowledge, #574 Mechthild, #579 Benson's Paradoxes, #581 Manning, #582 Benson's Lourdes, #583 Gibbons, #588 Rickaby's Moral Philosophy with #594 its Corrigenda, #584 Belloc's Europe and the Faith, #585 Campion, #586 Belloc's Catholic Church and History, #587 Jarrett, #595 Balmes and #596 Hopkins (Theology & Spirituality); the papal coverage plan's #569 phase 2 (its changes to 26 published documents approved as expected text) and #577 phase 2b (Papal documents) and #578 phase 3 (Church law); 5.6a part 2's #575 Ephrem and Aphrahat and #600 Jerome, 5.6a's #593 Augustine's Letters and 5.6c's #589 Cyril on S. John (Church Fathers); #566 (docs) and #598 (the OCR check page) change no collection. Merged one at a time and staged together as one release from master once all have merged. Each live step still needs Carter's approval when it runs; the stage goes ahead when its embedding cost is under $1, reported after.",
+      "reason": "Only to delete the Qdrant collection batch 12's publish replaces, chunks-batch-11-2026-12, once its smoke checks pass (Carter's standing decision, 23 Nov 2026). Batch 11's entries are removed here: its smoke checks passed and chunks-batch-10-2026-12 was deleted on 8 Dec 2026 (#205). Batch 12 (Carter, 8 Dec 2026): 5.6c's #623 (Bernard's On Consideration, Lewis 1908) and #626 (Bernard's Concerning Grace and Free Will, Williams 1920) (Theology & Spirituality); these were the PRs in progress when the lock PR started at the 00:30 UTC deadline. Merged one at a time and staged together as one release from master once all have merged. Each live step still needs Carter's approval when it runs; the stage goes ahead when its embedding cost is under $1, reported after.",
       "approved_by": "Carter",
-      "pr": 614
+      "pr": 642
     }
   ]
 }

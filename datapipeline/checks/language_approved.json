@@ -920,6 +920,16 @@
   "sha1": "cf6e354b511d25c529280a2c3ace800957964800"
  },
  {
+  "document_id": "32673326-2dc0-5cbe-a28c-8528d3075e70",
+  "anchor": "u8",
+  "collection": "medieval",
+  "title": "New Poems",
+  "language": "la",
+  "words": 11,
+  "starts": "tenebris erat et tenebrae eam non",
+  "sha1": "811912e1e4256134995f3bf9c070f0961c48ec9c"
+ },
+ {
   "document_id": "371d6d70-918a-518e-bedf-d05aa6a90911",
   "anchor": "missale-romanum/6",
   "collection": "church-law",
@@ -1568,6 +1578,16 @@
   "words": 35,
   "starts": "deo vobis collatis pias eleemosynas et",
   "sha1": "b91c5447f19b8ebf34221c3b4e58d26f93f49ce0"
+ },
+ {
+  "document_id": "4c53f2e6-cb18-5922-a96e-41b5b30b84d1",
+  "anchor": "letters-to-persons-in-religion/book-6/letter-4",
+  "collection": "medieval",
+  "title": "Letters to Persons in Religion",
+  "language": "it",
+  "words": 6,
+  "starts": "milk le miel succer le lait",
+  "sha1": "12bee2fa620e0bedef2366e02ecb34d0750b7bd6"
  },
  {
   "document_id": "506ebe31-239c-509c-ba5e-b6c822d002df",
@@ -2550,6 +2570,106 @@
   "sha1": "6bc04505716e7e899b815dd48deed650915a22e9"
  },
  {
+  "document_id": "5e479e03-e8e7-50fd-8a1a-b9ac1ed59ca0",
+  "anchor": "u1",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume II",
+  "language": "la",
+  "words": 5,
+  "starts": "intellectu quod prius non fuerit",
+  "sha1": "009a3a1a60de74a7df59b385e179c9fc2aaa28ef"
+ },
+ {
+  "document_id": "5e479e03-e8e7-50fd-8a1a-b9ac1ed59ca0",
+  "anchor": "u101/from-p1539",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume II",
+  "language": "la",
+  "words": 12,
+  "starts": "thought percipit se habere animam intellectivam",
+  "sha1": "b0140dbb37293d59e22066138301163a1fd48b2b"
+ },
+ {
+  "document_id": "5e479e03-e8e7-50fd-8a1a-b9ac1ed59ca0",
+  "anchor": "u30",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume II",
+  "language": "la",
+  "words": 7,
+  "starts": "contained ipsum enim lumen intellectuale quod",
+  "sha1": "81dce02557643263bdf85ed638010db2d1c25141"
+ },
+ {
+  "document_id": "5e479e03-e8e7-50fd-8a1a-b9ac1ed59ca0",
+  "anchor": "u30",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume II",
+  "language": "la",
+  "words": 10,
+  "starts": "nobis nihil est aliud quam quaedam",
+  "sha1": "981110ab4a3be01ace1a935ed6bff13c3ce13d70"
+ },
+ {
+  "document_id": "5e479e03-e8e7-50fd-8a1a-b9ac1ed59ca0",
+  "anchor": "u30",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume II",
+  "language": "la",
+  "words": 14,
+  "starts": "us oportet igitur naturaliter nobis esse",
+  "sha1": "e86aaf1c0ff6e41b6b7ce15731f46f57a8ccaf86"
+ },
+ {
+  "document_id": "5e479e03-e8e7-50fd-8a1a-b9ac1ed59ca0",
+  "anchor": "u46",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume II",
+  "language": "la",
+  "words": 5,
+  "starts": "non division denote non distinction",
+  "sha1": "71562be8f7de4d3342cbb9cd97590e5329949c48"
+ },
+ {
+  "document_id": "5e479e03-e8e7-50fd-8a1a-b9ac1ed59ca0",
+  "anchor": "u52",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume II",
+  "language": "la",
+  "words": 9,
+  "starts": "time impossibile est idem simul esse",
+  "sha1": "cf2a1b9abe14eb042672fa558287102145372c2e"
+ },
+ {
+  "document_id": "5e479e03-e8e7-50fd-8a1a-b9ac1ed59ca0",
+  "anchor": "u61/from-p978",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume II",
+  "language": "la",
+  "words": 5,
+  "starts": "quodlibet est vel non est",
+  "sha1": "49539e8ce81de91a5601a93ebc876c9321af9acd"
+ },
+ {
+  "document_id": "5e479e03-e8e7-50fd-8a1a-b9ac1ed59ca0",
+  "anchor": "u7",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume II",
+  "language": "la",
+  "words": 5,
+  "starts": "intellectu quod prius non fuerit",
+  "sha1": "009a3a1a60de74a7df59b385e179c9fc2aaa28ef"
+ },
+ {
+  "document_id": "5e479e03-e8e7-50fd-8a1a-b9ac1ed59ca0",
+  "anchor": "u8/from-p258",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume II",
+  "language": "la",
+  "words": 5,
+  "starts": "intellectu quod prius non fuerit",
+  "sha1": "009a3a1a60de74a7df59b385e179c9fc2aaa28ef"
+ },
+ {
   "document_id": "5fd6eb63-c7e8-5103-9ec3-21bede3c100d",
   "anchor": "ecclesia-in-africa/137",
   "collection": "apostolic-exhortations",
@@ -2578,6 +2698,206 @@
   "words": 8,
   "starts": "us agnoscite quod agitis imitamini quod",
   "sha1": "cedf324b54aef97e3d2019091aedc4166b9a2467"
+ },
+ {
+  "document_id": "6483c5af-fcb8-57d4-93e2-af7341f93b7d",
+  "anchor": "u104",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume I",
+  "language": "fr",
+  "words": 7,
+  "starts": "philosophy discours sur la méthode p",
+  "sha1": "ece6fd9816777ec3ff74b217303df14373ec270a"
+ },
+ {
+  "document_id": "6483c5af-fcb8-57d4-93e2-af7341f93b7d",
+  "anchor": "u104/from-p1901",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume I",
+  "language": "fr",
+  "words": 7,
+  "starts": "opinions discours sur la méthode p",
+  "sha1": "deef971075e68429bfec32894464f61713ecfa36"
+ },
+ {
+  "document_id": "6483c5af-fcb8-57d4-93e2-af7341f93b7d",
+  "anchor": "u105",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume I",
+  "language": "fr",
+  "words": 7,
+  "starts": "distinctly conceive discours sur la méthode",
+  "sha1": "c8d6fd030903cf96daaa23914253e31720b698fd"
+ },
+ {
+  "document_id": "6483c5af-fcb8-57d4-93e2-af7341f93b7d",
+  "anchor": "u27/from-p729",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume I",
+  "language": "it",
+  "words": 10,
+  "starts": "b b c c d d",
+  "sha1": "8bc28d46371246c2428d954bf0a57f7cf409cd03"
+ },
+ {
+  "document_id": "6483c5af-fcb8-57d4-93e2-af7341f93b7d",
+  "anchor": "u28/from-p745",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume I",
+  "language": "it",
+  "words": 6,
+  "starts": "equation z e e ex x",
+  "sha1": "47fbaa958b50cfb3ef45211e4a2065cf4d8e8af1"
+ },
+ {
+  "document_id": "6483c5af-fcb8-57d4-93e2-af7341f93b7d",
+  "anchor": "u55/from-p1284",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume I",
+  "language": "la",
+  "words": 5,
+  "starts": "square root ar ab ac",
+  "sha1": "1a699e0c54c183a395e4f8304db0610208c11b1a"
+ },
+ {
+  "document_id": "6483c5af-fcb8-57d4-93e2-af7341f93b7d",
+  "anchor": "u55/from-p1284",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume I",
+  "language": "la",
+  "words": 7,
+  "starts": "right angled triangle ar ab ac",
+  "sha1": "4b2842a2dff2ce6c93674615b3c80f5b206fe123"
+ },
+ {
+  "document_id": "6483c5af-fcb8-57d4-93e2-af7341f93b7d",
+  "anchor": "u91",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume I",
+  "language": "la",
+  "words": 6,
+  "starts": "motto nec tamen quasi pythius apollo",
+  "sha1": "1e4e96c0be05ffc42689d63f830f934f31d31e3b"
+ },
+ {
+  "document_id": "6483c5af-fcb8-57d4-93e2-af7341f93b7d",
+  "anchor": "u94",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume I",
+  "language": "la",
+  "words": 6,
+  "starts": "useful nihil utile nisi quod honestum",
+  "sha1": "caf3f139d7793e51bb7d88f8efe1b3ec4e42c803"
+ },
+ {
+  "document_id": "6483c5af-fcb8-57d4-93e2-af7341f93b7d",
+  "anchor": "u95",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume I",
+  "language": "fr",
+  "words": 23,
+  "starts": "tiré des principes de leur commun",
+  "sha1": "775dbfcf77271433a5148d14fe1d371c394280de"
+ },
+ {
+  "document_id": "6483c5af-fcb8-57d4-93e2-af7341f93b7d",
+  "anchor": "u95",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume I",
+  "language": "fr",
+  "words": 14,
+  "starts": "say malebranche est avec spinoza le",
+  "sha1": "ce591de6534fe448b822c1789bc76bc2fb18dff4"
+ },
+ {
+  "document_id": "6483c5af-fcb8-57d4-93e2-af7341f93b7d",
+  "anchor": "u96",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume I",
+  "language": "la",
+  "words": 13,
+  "starts": "dei natura qui est actus purus",
+  "sha1": "07def86d26c91308f5751d7144180ddc9aaab755"
+ },
+ {
+  "document_id": "6483c5af-fcb8-57d4-93e2-af7341f93b7d",
+  "anchor": "u96",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume I",
+  "language": "fr",
+  "words": 32,
+  "starts": "que la dernière raison des choses",
+  "sha1": "11096f87f23ca6b8d880f38d0fac9b6ca2f25606"
+ },
+ {
+  "document_id": "6483c5af-fcb8-57d4-93e2-af7341f93b7d",
+  "anchor": "u96",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume I",
+  "language": "la",
+  "words": 6,
+  "starts": "deo ut ibi ab aeterno fuit",
+  "sha1": "1698cf91ff10d3eb827fde8ec7f1dcca46572479"
+ },
+ {
+  "document_id": "6483c5af-fcb8-57d4-93e2-af7341f93b7d",
+  "anchor": "u96",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume I",
+  "language": "fr",
+  "words": 17,
+  "starts": "cette substance étant une raison suffisante",
+  "sha1": "728bc8d9323fcee005894d8f2da4ce46815c065e"
+ },
+ {
+  "document_id": "6483c5af-fcb8-57d4-93e2-af7341f93b7d",
+  "anchor": "u96",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume I",
+  "language": "la",
+  "words": 10,
+  "starts": "rebus acquirit et habet diversas potentias",
+  "sha1": "8aa14c1cc54b5370ae9204a062f8a5a46f34c945"
+ },
+ {
+  "document_id": "6483c5af-fcb8-57d4-93e2-af7341f93b7d",
+  "anchor": "u96",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume I",
+  "language": "la",
+  "words": 23,
+  "starts": "says respondeo dicendum quod dicere animam",
+  "sha1": "ec864187503d197e1fd3d0c99476a858711904ba"
+ },
+ {
+  "document_id": "6483c5af-fcb8-57d4-93e2-af7341f93b7d",
+  "anchor": "u96",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume I",
+  "language": "la",
+  "words": 20,
+  "starts": "cera continue per motum nascentes et",
+  "sha1": "ee71107399d0a883cd1b446c3cd0ec5998b2f76d"
+ },
+ {
+  "document_id": "6483c5af-fcb8-57d4-93e2-af7341f93b7d",
+  "anchor": "u96",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume I",
+  "language": "la",
+  "words": 7,
+  "starts": "se diversitatem habens ut supra probatum",
+  "sha1": "efb37272de180b4696e5836dd2df5ee33b663967"
+ },
+ {
+  "document_id": "6483c5af-fcb8-57d4-93e2-af7341f93b7d",
+  "anchor": "u96",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume I",
+  "language": "la",
+  "words": 44,
+  "starts": "words valentinum weigelium qui non tantum",
+  "sha1": "ff9ceecdc54dc3cead0fb3db7e03b644ddc5914d"
  },
  {
   "document_id": "651697d9-8c30-5204-be8e-beb54b80a68b",
@@ -2688,6 +3008,66 @@
   "words": 5,
   "starts": "amor ipse notitia est love",
   "sha1": "33305ddfd3ddebd91aee914f3509a28bc3de3d06"
+ },
+ {
+  "document_id": "790e07ca-cf31-5507-8d5e-2b3dcb8ae10a",
+  "anchor": "catholic-controversy/introduction/from-p4",
+  "collection": "medieval",
+  "title": "The Catholic Controversy",
+  "language": "la",
+  "words": 7,
+  "starts": "passive scandals ab extrinseco others ab",
+  "sha1": "0f47e17102217e1ad769eec15e740976c575cd9a"
+ },
+ {
+  "document_id": "790e07ca-cf31-5507-8d5e-2b3dcb8ae10a",
+  "anchor": "catholic-controversy/part-2/article-1/chapter-5/from-p13",
+  "collection": "medieval",
+  "title": "The Catholic Controversy",
+  "language": "fr",
+  "words": 16,
+  "starts": "french ceci est la coupe du",
+  "sha1": "d3369067aa635bd9bfeec7b343ca7381f5f1b1d8"
+ },
+ {
+  "document_id": "790e07ca-cf31-5507-8d5e-2b3dcb8ae10a",
+  "anchor": "catholic-controversy/part-2/article-1/chapter-7/from-p4",
+  "collection": "medieval",
+  "title": "The Catholic Controversy",
+  "language": "fr",
+  "words": 16,
+  "starts": "french cecy est la coupe du",
+  "sha1": "310fb139b1b90c3095a44496442612eb7d1da60c"
+ },
+ {
+  "document_id": "790e07ca-cf31-5507-8d5e-2b3dcb8ae10a",
+  "anchor": "catholic-controversy/part-2/article-1/chapter-8/from-p4",
+  "collection": "medieval",
+  "title": "The Catholic Controversy",
+  "language": "la",
+  "words": 8,
+  "starts": "hoc est corpus meum cecy est",
+  "sha1": "fc7cebc48505dc1fad4f43b8efaaeead4922faf3"
+ },
+ {
+  "document_id": "790e07ca-cf31-5507-8d5e-2b3dcb8ae10a",
+  "anchor": "catholic-controversy/part-2/article-4/chapter-3",
+  "collection": "medieval",
+  "title": "The Catholic Controversy",
+  "language": "la",
+  "words": 19,
+  "starts": "debebit episcopus aut concionator illum intolerabilem",
+  "sha1": "3eb09644c51ec37c680160c70ab77890ce4b4f47"
+ },
+ {
+  "document_id": "790e07ca-cf31-5507-8d5e-2b3dcb8ae10a",
+  "anchor": "catholic-controversy/part-2/article-6/chapter-14/from-p6",
+  "collection": "medieval",
+  "title": "The Catholic Controversy",
+  "language": "la",
+  "words": 23,
+  "starts": "vile words ego autem dico ad",
+  "sha1": "0144f6a567c14d06d9118f2a52fe64ecbaf22c3f"
  },
  {
   "document_id": "7a557f0e-096c-5ddd-83db-23b508fe513e",
@@ -2868,6 +3248,16 @@
   "words": 5,
   "starts": "jesus ut unum sint jn",
   "sha1": "6389582c2973634ba67e9a3f365a25162ba13188"
+ },
+ {
+  "document_id": "928c3580-57d8-5fed-8379-32a6b8163fd8",
+  "anchor": "u2",
+  "collection": "medieval",
+  "title": "The Unknown Eros",
+  "language": "la",
+  "words": 14,
+  "starts": "unknown eros deliciae meae esse cum",
+  "sha1": "a2f85d5ce6683eedc3ee34b8eaa02f48a3636e9b"
  },
  {
   "document_id": "92bbeb91-9e2b-57ec-8217-f003e79c3b19",
@@ -3688,6 +4078,16 @@
   "words": 12,
   "starts": "said thus omnes gentes quasi non",
   "sha1": "5cef0ff2174af908cf48f481a4c7820ec22b00af"
+ },
+ {
+  "document_id": "bff994b4-106c-5178-8c23-72e0e4a6ce3d",
+  "anchor": "iv.viii.vii",
+  "collection": "church-fathers",
+  "title": "Against the Epistle of Manichaeus Called Fundamental",
+  "language": "la",
+  "words": 11,
+  "starts": "one existence non quia unus est",
+  "sha1": "199e2fc621711397fd3a3dc209d49cc265a4d45a"
  },
  {
   "document_id": "c254a3b6-c2cd-5425-8205-a447b91c0bdb",

@@ -15,7 +15,7 @@ from checks.coverage import split_sentences
 from checks.source_text import PAPAL_COLLECTIONS, SourceUnit, withheld_canons
 from identity import unit_anchor
 from ingest.bible import moves_by_code
-from ingest.papal_common import _PARTED, UNNUMBERED
+from ingest.papal_common import _PARTED, UNNUMBERED, is_shouting
 from ingest.pieces import unit_reference
 from model import Document
 
@@ -416,10 +416,15 @@ def _divided_paragraphs(built: dict[tuple[str, int], set[str]],
     built "II, §3" references."""
     source: list[tuple[str, int]] = []
     part = ""
-    for u in units:
+    for i, u in enumerate(units):
         m = _DIVISION_HEADING.match(u.text.strip())
         if m and not u.unit_id:
-            part = m[1]
+            # A division is a heading in capitals whose paragraphs number from 1 again, as
+            # the parser reads it: Ecclesiae Sanctae's "III. Mortification (NOS. …)" is not.
+            first = next((x.unit_id for x in units[i + 1:] if x.region == "body"
+                          and x.unit_id and x.unit_id.isdigit()), None)
+            if is_shouting(u.text) and first == "1":
+                part = m[1]
         elif u.region == "body" and u.unit_id and u.unit_id.isdigit():
             source.append((part, int(u.unit_id)))
 
