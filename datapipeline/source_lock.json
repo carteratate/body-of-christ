@@ -2772,9 +2772,20 @@
  },
  {
   "collection": "church-fathers",
+  "path": "church-fathers/fourdiscoursesc00johngoog/fourdiscoursesc00johngoog_djvu.xml",
+  "sha256": "c8974cb7aa8596a7201d0bb25f4b616f8736ab8a145dfafd6643c2d92f387db4",
+  "bytes": 1973001,
+  "url": "https://archive.org/download/fourdiscoursesc00johngoog/fourdiscoursesc00johngoog_djvu.xml",
+  "acquired": "2026-12-07",
+  "hashed_on": "2026-12-07",
+  "role": "vendored-unregistered",
+  "note": "a 5.6a scan (Chrysostom, Four Discourses on Lazarus, Allen 1869): the OCR the typed transcription is checked against (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
   "path": "church-fathers/manifest.json",
-  "sha256": "7c7c85d3e0ed172e7c12d2d7bd0de0a5951430e0030a15866454d45d6e1a13b3",
-  "bytes": 8085,
+  "sha256": "375788728526ecd8adc444b4a5aae2edad306dea323d3d96b75703bdb2c63b1e",
+  "bytes": 8668,
   "url": null,
   "acquired": "unknown-before-2026-11-13",
   "hashed_on": "2026-12-07",
@@ -2816,6 +2827,26 @@
   "sha256": "3710c6985a8dfc4e4ffafc461a7a8550db609b0506535453dac252f2aa55b604",
   "bytes": 4680096,
   "url": "https://ccel.org/ccel/s/schaff/npnf106.xml",
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-07",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/npnf107.xml",
+  "sha256": "75d52f4c31dde0959974256b3f5d84394b7b96fcd2883e78a3d32e0b66c5869a",
+  "bytes": 3694413,
+  "url": "https://ccel.org/ccel/s/schaff/npnf107.xml",
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-07",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/npnf108.xml",
+  "sha256": "87b60e90917e69f03c75955517fc996a0e6d22dc9862365b45c308e70e5bf784",
+  "bytes": 6222968,
+  "url": "https://ccel.org/ccel/s/schaff/npnf108.xml",
   "acquired": "2026-12-06",
   "hashed_on": "2026-12-07",
   "role": "adapter-input"
@@ -2979,6 +3010,50 @@
   "acquired": "unknown-before-2026-09-29",
   "hashed_on": "2026-10-04",
   "role": "adapter-input"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-chrysostom/chrysostom_four_discourses_01_discourse1.htm",
+  "sha256": "0d8f36f6353f4c6766ecf369bb738e950ec6bb62ed6b51787be9966261fcc19b",
+  "bytes": 69667,
+  "url": "https://www.tertullian.org/fathers/chrysostom_four_discourses_01_discourse1.htm",
+  "acquired": "2026-12-07",
+  "hashed_on": "2026-12-07",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Chrysostom's Four Discourses (Allen, 1869), public domain; the text of ocr/texts/chrysostom-lazarus.json, checked against the scan"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-chrysostom/chrysostom_four_discourses_02_discourse2.htm",
+  "sha256": "c5158e244389e37d575c735d2d448f34925fb3a7447db85d4af9b1d8c4660f39",
+  "bytes": 39727,
+  "url": "https://www.tertullian.org/fathers/chrysostom_four_discourses_02_discourse2.htm",
+  "acquired": "2026-12-07",
+  "hashed_on": "2026-12-07",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Chrysostom's Four Discourses (Allen, 1869), public domain; the text of ocr/texts/chrysostom-lazarus.json, checked against the scan"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-chrysostom/chrysostom_four_discourses_03_discourse3.htm",
+  "sha256": "27f68c36cc5b8d263bb2292e6071f8506c45c35457539e90d687092951f1547c",
+  "bytes": 58626,
+  "url": "https://www.tertullian.org/fathers/chrysostom_four_discourses_03_discourse3.htm",
+  "acquired": "2026-12-07",
+  "hashed_on": "2026-12-07",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Chrysostom's Four Discourses (Allen, 1869), public domain; the text of ocr/texts/chrysostom-lazarus.json, checked against the scan"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-chrysostom/chrysostom_four_discourses_04_discourse4.htm",
+  "sha256": "6fff717b3f90b337d2e9b86a0019da6bf8bc15ee09aa15a2b9c9dfc083aec120",
+  "bytes": 40066,
+  "url": "https://www.tertullian.org/fathers/chrysostom_four_discourses_04_discourse4.htm",
+  "acquired": "2026-12-07",
+  "hashed_on": "2026-12-07",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Chrysostom's Four Discourses (Allen, 1869), public domain; the text of ocr/texts/chrysostom-lazarus.json, checked against the scan"
  },
  {
   "collection": "church-fathers",
@@ -10044,6 +10119,17 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/TheLifeOfSaintFrancis/TheLifeOfSaintFrancis_djvu.xml",
+  "sha256": "f56c9c323b8e0ba00014b9b35a1a7ffecfccb272fdf4c90f703687f260630be9",
+  "bytes": 3477878,
+  "url": "https://archive.org/download/TheLifeOfSaintFrancis/TheLifeOfSaintFrancis_djvu.xml",
+  "acquired": "2026-12-07",
+  "hashed_on": "2026-12-08",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/anonymous2-cloud.xml",
   "sha256": "f29e0cf42983c39ba400a57cbcaab3c4b75868936db7f669c2d1493279b811c8",
   "bytes": 332558,
@@ -11006,6 +11092,28 @@
   "acquired": "2026-10-05",
   "hashed_on": "2026-10-05",
   "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/theartofdyingwel00belluoft/theartofdyingwel00belluoft_djvu.xml",
+  "sha256": "003b0b213a7c018e11f565f3b08bcc4f003532beee353c06d2955b87a04219e3",
+  "bytes": 2865789,
+  "url": "https://archive.org/download/theartofdyingwel00belluoft/theartofdyingwel00belluoft_djvu.xml",
+  "acquired": "2026-12-08",
+  "hashed_on": "2026-12-08",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/theartofdyingwel00belluoft/theartofdyingwel00belluoft_page_numbers.json",
+  "sha256": "34b4f725725e69ccc46e71684b5e6754bdb3c6b0675139b81763d74de799a9fb",
+  "bytes": 27558,
+  "url": "https://archive.org/download/theartofdyingwel00belluoft/theartofdyingwel00belluoft_page_numbers.json",
+  "acquired": "2026-12-08",
+  "hashed_on": "2026-12-08",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
  },
  {
   "collection": "theologians",

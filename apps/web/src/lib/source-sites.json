@@ -348,6 +348,11 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "282e26ed-f388-544c-9b52-0b841b64fbd0",
+     "title": "Expositions on the Book of Psalms",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "2444aae2-01c7-5f06-be45-a14be10fddfc",
      "title": "Extant Fragments",
      "collection": "church-fathers"
@@ -550,6 +555,11 @@
     {
      "document_id": "9183de34-3f09-565f-bfc8-8e6109e0f1e5",
      "title": "Instructions to Catechumens",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "43bb63fa-cd01-5d77-b4ba-dd1a3371a001",
+     "title": "Lectures or Tractates on the Gospel According to St. John",
      "collection": "church-fathers"
     },
     {
@@ -958,6 +968,11 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "6ee02613-3246-5295-8f23-28af744e4e79",
+     "title": "Soliloquies",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "ecfd05c0-32a2-5153-9054-d3ab06c56c2c",
      "title": "Some Other Fragments of the Same Methodius",
      "collection": "church-fathers"
@@ -975,6 +990,11 @@
     {
      "document_id": "92ad22a6-e566-583f-86bc-73997f6213c0",
      "title": "Synodal Letter to the People of Antioch",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "eebb4b1e-2d95-5f73-848f-1051c182ba11",
+     "title": "Ten Homilies on the First Epistle of John",
      "collection": "church-fathers"
     },
     {
@@ -4471,6 +4491,11 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "6a188562-8ddf-56e6-87af-d56faf5b0863",
+     "title": "Four Discourses, Chiefly on the Parable of the Rich Man and Lazarus",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "236ba925-f26f-5d27-84fa-a0c67c1cc10b",
      "title": "Fragments against Diodore of Tarsus, Theodore of Mopsuestia and the Synousiasts",
      "collection": "church-fathers"
@@ -4765,6 +4790,11 @@
      "collection": "medieval"
     },
     {
+     "document_id": "2d5b7529-6528-5900-a874-672ed0490c83",
+     "title": "The Art of Dying Well",
+     "collection": "medieval"
+    },
+    {
      "document_id": "d28b5fff-a191-5d03-82c9-00341c628cb0",
      "title": "The Ascent of Mount Carmel",
      "collection": "medieval"
@@ -4787,6 +4817,11 @@
     {
      "document_id": "014876e8-9a92-514d-bdc4-2ee4a2a009f3",
      "title": "The Letters of Saint Teresa",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "904e6cf6-8d43-5007-9f7f-1ccc9d487104",
+     "title": "The Life of Saint Francis",
      "collection": "medieval"
     },
     {

@@ -283,6 +283,17 @@ FATHERS_DATES = {
     _CF + "npnf106/vi": (400, "c. 400", "III (Spanish), Augustine, p. 451"),
     _CF + "npnf106/vii": (391, "391 to 430, preached over nearly forty years",
                           "III (Spanish), Augustine, p. 475"),
+    # NPNF1-07 (Quasten III, Spanish, pp. 425, 472 and 473): the Tractates on John, whose
+    # dates are disputed (1-54 and 55-124 placed between 406 and 420); the homilies on 1 John
+    # at one Easter between 413 and 418; the Soliloquies at Cassiciacum.
+    _CF + "npnf107/iii": (406, "406 to 420 (the dates are disputed)", "III (Spanish), Augustine, p. 472"),
+    _CF + "npnf107/iv": (413, "one Easter between 413 and 418", "III (Spanish), Augustine, p. 473"),
+    _CF + "npnf107/v": (386, "November 386 to March 387, at Cassiciacum",
+                        "III (Spanish), Augustine, p. 425"),
+    # NPNF1-08 (Quasten III, Spanish, p. 474): the Expositions on the Psalms, from 392
+    # (Psalms 1-32) to 416, or after 422 for Psalm 118 (here CXIX).
+    _CF + "npnf108/ii": (392, "392 to 416, or after 422 for Psalm 118 (CXIX)",
+                         "III (Spanish), Augustine, p. 474"),
     _CF + "npnf114/v": (403, "403 or 404", "II (Spanish), John Chrysostom, p. 500"),
     _CF + "npnf113/v.vi": (381, "between 381 and 398", "II (Spanish), John Chrysostom, p. 500"),
     # 5.6c: Cyril on S. John, "antes del año 429"; Quasten gives Jouassard's dating, begun
@@ -323,6 +334,10 @@ FATHERS_DATES = {
     _CF + "npnf205/xi.ii": (385, "c. 385", "II (Spanish), Gregory of Nyssa, p. 291"),
     _CF + "npnf205/xii.ii": (381, "381", "II (Spanish), Gregory of Nyssa, p. 310"),
     _CF + "npnf205/xii.iii": (383, "probably 383", "II (Spanish), Gregory of Nyssa, p. 308"),
+    # 5.6a: Chrysostom's Four Discourses on Lazarus, preached at Antioch (Discourse I's
+    # heading). Quasten dates no discourse; his preaching there ran from 386 to 398.
+    _CF + "fourdiscoursesc00johngoog-four-discourses-on-lazarus": (
+        386, "at Antioch, between 386 and 398", "II (Spanish), John Chrysostom, p. 502"),
 }
 # Works inside a container, by (work_id, work_key), as FATHERS_DATES.
 FATHERS_WORK_DATES = {
@@ -365,7 +380,7 @@ _LETTER = ("apostolic-fathers/ii.ii", "apostolic-fathers/iii.ii", "apostolic-fat
                                       "xxv.iii.iv")))
 _TREATISE = (*(f"npnf104/{k}" for k in ("iv.iv", "iv.v", "iv.vi", "iv.vii", "iv.viii",
                                           "iv.ix", "iv.x", "v.iv", "v.v")),
-             "npnf106/vi",
+             "npnf106/vi", "npnf107/v",
              *(f"npnf105/{k}" for k in ("x", "xi", "xii", "xiii", "xiv", "xv", "xvi", "xvii",
                                           "xviii", "xix", "xx", "xxi.ii", "xxi.iii")),
              "apostolic-fathers/viii.ii", "apostolic-fathers/viii.iii",
@@ -401,10 +416,11 @@ FATHERS_GENRES = {
     **{_CF + k: "commentary" for k in ("third-fourth-century/vi.ii", "third-century-3/iv.iv",
                                        "npnf110/iii", "npnf111/vi", "npnf111/vii",
                                        "npnf112/iv", "npnf112/v",
-                                       "npnf114/iv", "npnf114/v", "npnf106/v",
+                                       "npnf114/iv", "npnf114/v", "npnf106/v", "npnf107/iii", "npnf107/iv", "npnf108/ii",
                                        *(f"npnf113/{d}" for d in ('iii.iii', 'iii.iv', 'iv.iii', 'iv.iv', 'iv.v', 'iv.vi', 'v.iii', 'v.iv', 'v.v', 'v.vi')),
                                        "npnf204/xi.ii",
                                        "commentaryongosp01cyri-commentary-on-john")},
+    _CF + "fourdiscoursesc00johngoog-four-discourses-on-lazarus": "sermon",
     **{_CF + f"fivetomesagainst47cyri-{k}": "treatise"
        for k in ("five-tomes-against-nestorius", "scholia-on-the-incarnation",
                  "that-christ-is-one", "against-diodore-and-theodore")},
@@ -592,6 +608,12 @@ TRANSLATION_BY_KEY = {
     "church-fathers/npnf106.xml#v": "William Findlay, revised by D. S. Schaff (1888)",
     "church-fathers/npnf106.xml#vi": "S. D. F. Salmond, edited by M. B. Riddle (1888)",
     "church-fathers/npnf106.xml#vii": "R. G. MacMullen, edited by Philip Schaff (1888)",
+    # NPNF1-07 (5.6a): each work's title page.
+    "church-fathers/npnf107.xml#iii": "John Gibb and James Innes (1888)",
+    "church-fathers/npnf107.xml#iv": "H. Browne, revised by Joseph H. Myers (1888)",
+    "church-fathers/npnf107.xml#v": "Charles C. Starbuck (1888)",
+    # NPNF1-08 (5.6a): the title page.
+    "church-fathers/npnf108.xml#ii": "Oxford translation, condensed by A. Cleveland Coxe (1888)",
     "church-fathers/npnf114.xml#v": "T. Keble, revised by Frederic Gardiner (1890)",
     # NPNF1-13 (5.6a): the Oxford translations (each part's title page and preface).
     "church-fathers/npnf113.xml#iii.iii": "Oxford translation, revised by Gross Alexander (1889)",
