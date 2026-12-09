@@ -10094,6 +10094,28 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/bernarddeclirvau00bernuoft/bernarddeclirvau00bernuoft_djvu.xml",
+  "sha256": "c5329e97e74202b22e6be56e0d5cf4d4f3d49ea23ef1f87c6a55085012e5e40d",
+  "bytes": 4318171,
+  "url": "https://archive.org/download/bernarddeclirvau00bernuoft/bernarddeclirvau00bernuoft_djvu.xml",
+  "acquired": "2026-12-07",
+  "hashed_on": "2026-12-07",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/bernarddeclirvau00bernuoft/bernarddeclirvau00bernuoft_page_numbers.json",
+  "sha256": "5855a5cf9a06acb75de87d024437a686f9cab69ac8c5136cd30d36149f734cc2",
+  "bytes": 30736,
+  "url": "https://archive.org/download/bernarddeclirvau00bernuoft/bernarddeclirvau00bernuoft_page_numbers.json",
+  "acquired": "2026-12-07",
+  "hashed_on": "2026-12-07",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/bookfoundations00teregoog/bookfoundations00teregoog.pdf",
   "sha256": "33c33aa97cba2f017b6002ef06f3591fe538de32ac7527b034c94c4cdddeaae1",
   "bytes": 11754065,
@@ -10992,6 +11014,28 @@
   "url": "https://archive.org/download/thewayofperfecti00tereuoft/thewayofperfecti00tereuoft_page_numbers.json",
   "acquired": "2026-12-04",
   "hashed_on": "2026-12-04",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/treatiseofstber00bern/treatiseofstber00bern_djvu.xml",
+  "sha256": "02907b2568f9cf4aeaee446cfcafc3058ae0644e8c0baaf12bab4cf20aa4fc23",
+  "bytes": 3658315,
+  "url": "https://archive.org/download/treatiseofstber00bern/treatiseofstber00bern_djvu.xml",
+  "acquired": "2026-12-07",
+  "hashed_on": "2026-12-07",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/treatiseofstber00bern/treatiseofstber00bern_page_numbers.json",
+  "sha256": "87b264cb3970f3e261ec41a188634893c566b1e69c108ecddfed36e2fb851d7b",
+  "bytes": 25154,
+  "url": "https://archive.org/download/treatiseofstber00bern/treatiseofstber00bern_page_numbers.json",
+  "acquired": "2026-12-07",
+  "hashed_on": "2026-12-07",
   "role": "vendored-unregistered",
   "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
  }
