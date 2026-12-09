@@ -1514,3 +1514,39 @@ def test_notes_in_two_columns_take_a_right_column_of_one_line():
     page.lines[:] = [ln for ln in page.lines if ln.text not in right[1:]]
     order = [ln.text for ln in NotesInTwoColumns().reading_order(page)]
     assert order[-5:] == left + right[:1]
+
+
+def _merged(text_left, text_right, top, x_left=266, x_right=1183, h=42):
+    """A note row the OCR read across both columns as one line, with its words' edges."""
+    words, edges, x = [], [], x_left
+    for w in text_left.split():
+        words.append(w); edges.append((x, x + 18 * len(w))); x += 18 * len(w) + 14
+    x = x_right
+    for w in text_right.split():
+        words.append(w); edges.append((x, x + 18 * len(w))); x += 18 * len(w) + 14
+    return Line(" ".join(words), edges[0][0], top, edges[-1][1], top + h,
+                edges=tuple(edges), spans=tuple((top, top + h) for _ in edges))
+
+
+def test_notes_in_two_columns_cut_a_row_read_across_both_columns():
+    """Where the OCR read a row of both note columns as one line (Koch I, leaf 58), the line
+    is cut where the right column starts, and the columns are read one after the other."""
+    from ocr.layout import NotesInTwoColumns
+
+    page, left, right = _manual_page()
+    page.lines[:] = [ln for ln in page.lines if ln.text not in left + right]
+    for k, (a, b) in enumerate(zip(left, right)):
+        page.lines.append(_merged(a, b, 1717 + 56 * k))
+    order = [ln.text for ln in NotesInTwoColumns().reading_order(page)]
+    assert order[-8:] == left + right
+
+
+def test_notes_in_two_columns_leave_tall_marks_beside_the_notes_out_of_them():
+    """Tall marks at the scan's edge level with the notes (Trinity, leaf 91) are not a
+    right column: the notes are still read column by column, the marks after them."""
+    from ocr.layout import NotesInTwoColumns
+
+    page, left, right = _manual_page()
+    page.lines += [Line("Ξ", 1990, 1650, 2012, 1790), Line("τ", 1992, 1900, 2010, 2115)]
+    order = [ln.text for ln in NotesInTwoColumns().reading_order(page)]
+    assert order[8:] == ["Ξ"] + left + right + ["τ"]

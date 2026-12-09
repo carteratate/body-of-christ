@@ -265,21 +265,30 @@ class NotesInTwoColumns:
     position, as `single-column`, the two note columns interleave line by line, and where
     the right column's first line stands a pixel above the left's first note ("20 De
     Mendacio"), the clean-up sees no note opening after a gap and reads the notes as text.
+    Often the OCR also reads a row of both columns as one line ("19 Cfr. Tixeront, History
+    of Dog- orum Libris, Braunsberg 1849").
 
-    Notes are looked for only below the page's last wide line (one spanning at least
-    `NARROW` of the text block), so a page number, a running head or a mark at the scan's
-    edge higher up is never taken for one. There a narrow line inside the block whose centre
-    lies right of the block's middle (by more than `GUTTER` of the block) is a right-column
-    line, one whose centre lies left of it a left-column line, and one centred on the middle
-    (a page number at the foot) is neither. Only when both columns have lines that share a
-    printed row does the page have notes in two columns: from half a line above the first
-    right-column line, the left column's lines are read, then the right's, each by printed
-    row (`_rows`); every other line keeps its place. A page without them is read as
+    Notes are set in smaller type: a note line is one at most `NOTE_HEIGHT` of the median
+    height of the lines in the page's upper half, and notes are looked for only below the page's last line of text
+    type that spans at least `NARROW` of the text block, so a page number, a running head or
+    a mark at the scan's edge is never taken for one. There a note line that has words both
+    sides of the block's middle is cut in two at its first word that starts in the right
+    column. Some scans leave no gap between the columns' words, so where the right column
+    starts is read from the rows: the word boundary just right of the middle that most of
+    them share (the widest gaps break a tie), less the indent the left column gives a line
+    that opens a note (the spread of its lines' starts, at most 1.5 `GUTTER`). Then a note
+    line inside the block whose centre lies right of the middle (by more than `GUTTER`) is a
+    right-column line, one whose centre lies left of it a left-column line, and one centred
+    on the middle (a page number at the foot) is neither. Only when both columns have lines
+    that share a printed row does the page have notes in two columns: from half a line above
+    the first right-column line, the left column's lines are read, then the right's, each by
+    printed row (`_rows`); every other line keeps its place. A page without them is read as
     `single-column`."""
     name = "notes-in-two-columns"
 
     NARROW = 0.62
     GUTTER = 0.03
+    NOTE_HEIGHT = 0.75
 
     def reading_order(self, page: Page) -> list[Line]:
         lines = sorted(page.lines, key=lambda ln: (ln.top, ln.x0))
@@ -290,10 +299,13 @@ class NotesInTwoColumns:
         left, right = lefts[len(lefts) // 10], rights[-1 - len(rights) // 10]
         middle, block = (left + right) / 2, right - left
         gutter = self.GUTTER * block
-        wide = [ln for ln in lines if ln.x1 - ln.x0 >= self.NARROW * block]
-        floor = max((ln.bottom for ln in wide), default=0)
-        foot = [ln for ln in lines if ln.top >= floor - 1 and ln.x1 - ln.x0 < self.NARROW * block
+        upper = [ln for ln in lines if ln.top < (lines[0].top + lines[-1].top) / 2]
+        small = self.NOTE_HEIGHT * statistics.median(ln.height for ln in upper or lines)
+        floor = max((ln.bottom for ln in lines if ln.height > small
+                     and ln.x1 - ln.x0 >= self.NARROW * block), default=0)
+        foot = [ln for ln in lines if ln.top >= floor - 1 and ln.height <= small
                 and ln.x0 >= left - gutter and ln.x1 <= right + gutter]
+        foot, split = self._split_rows(foot, middle, gutter)
         centre = lambda ln: (ln.x0 + ln.x1) / 2  # noqa: E731
         right_col = [ln for ln in foot if centre(ln) > middle + gutter]
         left_col = [ln for ln in foot if centre(ln) < middle - gutter]
@@ -304,9 +316,55 @@ class NotesInTwoColumns:
         top = min(ln.top for ln in right_col) - half
         left_col = [ln for ln in left_col if ln.top >= top]
         ids = {id(ln) for ln in left_col + right_col}
-        before = [ln for ln in lines if id(ln) not in ids and ln.top < top]
-        after = [ln for ln in lines if id(ln) not in ids and ln.top >= top]
+        rest = sorted([ln for ln in lines if id(ln) not in split]
+                      + [ln for ln in foot if ln not in lines], key=lambda ln: (ln.top, ln.x0))
+        before = [ln for ln in rest if id(ln) not in ids and ln.top < top]
+        after = [ln for ln in rest if id(ln) not in ids and ln.top >= top]
         return before + _rows(left_col) + _rows(right_col) + after
+
+    def _split_rows(self, foot: list[Line], middle: float,
+                    gutter: float) -> tuple[list[Line], set[int]]:
+        """Each note line with words both sides of the middle, cut where the right column
+        starts; every other line as it is. And the ids of the lines cut."""
+        def words(ln):
+            texts = ln.text.split(" ")
+            return list(zip(texts, ln.edges, ln.spans or [(ln.top, ln.bottom)] * len(texts))) \
+                if len(texts) == len(ln.edges) else []
+        tol = gutter / 3
+        rows = [ws for ws in map(words, foot) if ws and ws[0][1][0] < middle - gutter]
+        bounds = [(ws[i][1][0], ws[i][1][0] - ws[i - 1][1][1]) for ws in rows
+                  for i in range(1, len(ws)) if middle <= ws[i][1][0] <= middle + 3 * gutter]
+        if not bounds:
+            return foot, set()
+        # Where the right column's first words stand: the boundary most rows share, then
+        # the widest gaps.
+        start = max(bounds, key=lambda b: (sum(abs(o - b[0]) <= tol for o, _ in bounds),
+                                           sum(g for o, g in bounds if abs(o - b[0]) <= tol)))[0]
+        # Its lines that open a note are indented, as the left column's are.
+        lefts = [ln.x0 for ln in foot if ln.x0 < middle - gutter]
+        indent = min(max(lefts) - min(lefts), 1.5 * gutter) if lefts else 0.0
+        cut = start - indent - tol
+        out: list[Line] = []
+        split: set[int] = set()
+        for ln in foot:
+            ws = words(ln)
+            k = None
+            if ws and ws[0][1][0] < middle - gutter:
+                k = next((i for i, (_, e, _) in enumerate(ws) if i and e[0] >= cut), None)
+            if k is None:
+                out.append(ln)
+                continue
+            out += [_piece(ln, ws[:k]), _piece(ln, ws[k:])]
+            split.add(id(ln))
+        return out, split
+
+
+def _piece(line: Line, ws: list) -> Line:
+    """The part of `line` made of the words `ws` (text, edges, span)."""
+    return replace(line, text=" ".join(t for t, _, _ in ws), x0=min(e[0] for _, e, _ in ws),
+                   top=min(sp[0] for _, _, sp in ws), x1=max(e[1] for _, e, _ in ws),
+                   bottom=max(sp[1] for _, _, sp in ws), words=(),
+                   edges=tuple(e for _, e, _ in ws), spans=tuple(sp for _, _, sp in ws))
 
 
 LAYOUTS: dict[str, Layout] = {SingleColumn.name: SingleColumn(), ParallelLeft.name: ParallelLeft(),
