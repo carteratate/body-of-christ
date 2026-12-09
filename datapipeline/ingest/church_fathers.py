@@ -200,6 +200,11 @@ _NPNF105_BOOKS = {
                   for d, n in (("iv", "I"), ("v", "II"), ("vi", "III"), ("vii", "IV"))),
     "xviii": tuple((f"xviii.{d}", (f"xviii.{d}", f"Book {n}"))
                    for d, n in (("iii", "I"), ("iv", "II"), ("v", "III"), ("vi", "IV")))}
+# NPNF1-07's Homilies on 1 John: the title page and the editor's introduction are not read,
+# nor the editors' appendix of passages from Augustine's other works on verses of the
+# Epistle (iv.xiv to iv.xix).
+_NPNF107_HOMILIES_SKIP = frozenset({"iv.i", "iv.ii", "iv.xiv", "iv.xv", "iv.xvi", "iv.xvii",
+                                    "iv.xviii", "iv.xix"})
 NPNF_WORKS = {
     "npnf207.xml": (
         NpnfWork("ii", "Cyril of Jerusalem", "Catechetical Lectures", skip=_NPNF207_SKIP,
@@ -485,6 +490,15 @@ NPNF_WORKS = {
                                            ("vii", "IV")))),
         NpnfWork("vii", "Augustine", "Sermons on Selected Lessons of the New Testament",
                  skip=frozenset({"vii.i", "vii.ii"}), style="augustine-sermons", works=True)),
+    # NPNF1-07: the Tractates on John and the Homilies on 1 John (each a work, read as
+    # homilies), and the two books of the Soliloquies (each a work).
+    "npnf107.xml": (
+        NpnfWork("iii", "Augustine", "Lectures or Tractates on the Gospel According to St. John",
+                 skip=frozenset({"iii.i"}), style="homilies", works=True),
+        NpnfWork("iv", "Augustine", "Ten Homilies on the First Epistle of John",
+                 skip=_NPNF107_HOMILIES_SKIP, style="homilies", works=True),
+        NpnfWork("v", "Augustine", "Soliloquies", skip=frozenset({"v.i", "v.ii"}),
+                 style="homilies", works=True)),
     # NPNF2-04 beside On the Incarnation (`VOLUME_WORKS`): Athanasius's other works, and
     # the documents by others the volume prints with them (`ingest.npnf204`). The Four
     # Discourses are one document, each Discourse a work.
@@ -1823,41 +1837,60 @@ def _chrysostom_head(filename, elem, parent_map=None) -> _Head:
 # reference make the label; the Gospel text is the homily's own reading, kept as an
 # epigraph, as Cyril's lectures keep theirs.
 # "Homily II."; the commentary on Galatians numbers its chapters "Chapter II." (NPNF1-13).
-_HOMILY_NUMBER = re.compile(r"^(Homily|Chapter) ([IVXLC]+)\.?$")
+# NPNF1-07: Augustine's "Tractate I." on John, "Homily I." on 1 John, "Book I." of the
+# Soliloquies.
+_HOMILY_NUMBER = re.compile(r"^(Homily|Chapter|Tractate|Book) ([IVXLC]+)\.?$")
 # The reference line, whatever the volume's class for it: "Matt. I. 1.", "Acts I. 12",
 # "Rom. I. 1, 2".
 # A reference may name a chapter alone ("John xiii", NPNF1-14 Homily LXXI).
 _HOMILY_REFERENCE = re.compile(r"^(?:(?:[1-3] )?[A-Z][a-z]+\.? (?:[IVXLC]+|[ivxlc]+)(?:\. \d|$)"
-                               r"|(?:Chapter [IVXLC]+\. )?Verses? \d)")
+                               r"|(?:Chapter [IVXLC]+\. )?Verses? \d"
+                               # NPNF1-07's Tractates: "Chapter I. 6–14", "On the same passage."
+                               r"|Chapter [IVXLC]+\. \d|(?i:(?:again )?on the same passage))")
 # Each volume's classes for the Gospel or Epistle text a homily expounds.
 _HOMILY_READING_CLASSES = {"npnf110.xml": frozenset({"c48", "c53", "c58", "c59"}),
                            "npnf111.xml": frozenset({"c34", "c36"}),
                            "npnf112.xml": frozenset({"c27", "c28"}),
                            "npnf113.xml": frozenset({"c29", "c30", "Normal"}),
-                           "npnf114.xml": frozenset({"c36", "c37", "c38", "c39"})}
+                           "npnf114.xml": frozenset({"c36", "c37", "c38", "c39"}),
+                           "npnf107.xml": frozenset({"c37"})}
 # Each volume's classes for the homily's text, the first of which ends the head.
 _HOMILY_BODY_CLASSES = {"npnf112.xml": frozenset({"c19", "c24"}),
                         "npnf113.xml": frozenset({"c14", "c15"}),
-                        "npnf114.xml": frozenset({"c17", "c18"})}
+                        "npnf114.xml": frozenset({"c17", "c18"}),
+                        "npnf107.xml": frozenset({"c31", None})}
 _HOMILY_BODY_DEFAULT = frozenset({"c12", "c13"})
+# A reading set in the body's class (NPNF1-07's Homily IV on 1 John: its lesson).
+_HOMILY_READING_IDS = {"npnf107.xml": frozenset({"iv.vii-p3"})}
+_HOMILY_EDITOR_NOTES = {"npnf107.xml": frozenset({"iv.xiii-p69", "iv.xiii-p70"})}
 
 
 def _homily_head(filename, elem, parent_map=None) -> _Head:
     blocks = [b for b in direct_blocks(elem) if _text(b)]
     body = _HOMILY_BODY_CLASSES.get(filename, _HOMILY_BODY_DEFAULT)
-    start = next((k for k, b in enumerate(blocks) if b.get("class") in body), None)
+    start = next((k for k, b in enumerate(blocks) if b.get("class") in body
+                  and b.get("id") not in _HOMILY_READING_IDS.get(filename, ())), None)
     if start is None:
         raise ValueError(f"{elem.get('id')}: no text")
+    # The editors' note closing a homily, with its rule line (NPNF1-07's Homily X: "[The
+    # remainder of the Homily is wanting in all the manuscripts…]").
+    cut = [(b, "editor-note") for b in blocks
+           if b.get("id") in _HOMILY_EDITOR_NOTES.get(filename, ())]
     number, reference, lines, readings = None, "", [], []
     for b in blocks[:start]:
         m = _HOMILY_NUMBER.match(_text(b))
-        if m:
+        if m and number is not None and not reference:
+            # A second number line is the reference (NPNF1-07's Tractate XLIV: "Chapter IX.").
+            reference = _text(b).rstrip(" .")
+            lines.append(b)
+        elif m:
             number = f"{m.group(1)} {m.group(2)}"
             lines.append(b)
         elif not reference and _HOMILY_REFERENCE.match(_text(b)):
             reference = _text(b).rstrip(" .")
             lines.append(b)
-        elif b.get("class") in _HOMILY_READING_CLASSES[filename]:
+        elif b.get("class") in _HOMILY_READING_CLASSES[filename] \
+                or b.get("id") in _HOMILY_READING_IDS.get(filename, ()):
             readings.append(b)
         else:
             lines.append(b)          # the series' running title, over the first homily
@@ -1866,7 +1899,7 @@ def _homily_head(filename, elem, parent_map=None) -> _Head:
         # have no number; the printed title (the div's) is the label, after the series'
         # running title.
         if not elem.get("title", "").startswith(("The Argument", "Argument",
-                                                 "Introductory Discourse")):
+                                                 "Introductory Discourse", "The Prologue")):
             raise ValueError(f"{elem.get('id')}: no number line")
         return _Head(_attr_title(elem), "", lines)
     # A homily printed without its reference line (LXXIV) takes the div's ("Matthew
@@ -1875,11 +1908,13 @@ def _homily_head(filename, elem, parent_map=None) -> _Head:
     # A homily that is its series' argument prints "Argument." where the reference stands
     # (2 Thessalonians, Homily I: NPNF1-13).
     # John's first homily is his preface, printing "Preface." there (NPNF1-14).
+    # NPNF1-07 prints "on the same passage." in small capitals: the label gives it a capital.
+    reference = reference[:1].upper() + reference[1:]
     reference = reference or next((_text(b).rstrip(" .") for b in lines
                                    if _text(b).rstrip(" .") in ("Argument", "Preface")), "")
     if not reference and title.startswith("Matthew "):
         reference = "Matt. " + title[len("Matthew "):]
-    return _Head(number, reference, lines, epigraphs=readings)
+    return _Head(number, reference, lines, epigraphs=readings, cut=cut)
 
 
 # NPNF2-13 (Ephrem, Aphrahat): over each hymn, homily or Demonstration the part's running
@@ -3034,12 +3069,15 @@ def _words_of(text: str) -> list[str]:
     return re.findall(r"\w+", text)
 
 
+# Volumes whose transcription dropped the space before an opening quotation mark.
+_LOST_QUOTE_SPACE_FILES = frozenset({"npnf106.xml", "npnf107.xml"})
+_LOST_QUOTE_SPACE = re.compile(r"([,;:!?])\u201c(?=[A-Za-z])")
 # Volumes whose transcription dropped the space a footnote stood before ("require<note>…
 # </note>the aid", "redemption,”<note>…</note>and adoption"): NPNF1-10, in about 1,400
 # places.
 _LOST_QUOTE_SPACE = re.compile(r"([,;:!?])\u201c(?=[A-Za-z])")
 _SPACED_SUBTREES = {"npnf213.xml": ("iii",)}
-_SPACED_NOTES = frozenset({"npnf101.xml", "npnf104.xml", "npnf105.xml", "npnf106.xml", "npnf110.xml", "npnf111.xml", "npnf113.xml",
+_SPACED_NOTES = frozenset({"npnf101.xml", "npnf104.xml", "npnf105.xml", "npnf106.xml", "npnf107.xml", "npnf110.xml", "npnf111.xml", "npnf113.xml",
                            "npnf206.xml", "npnf209.xml"})
 # A space goes back between a word, a closing quotation mark or parenthesis, or clause
 # punctuation before the note and a word, an opening quotation mark or a parenthesis after
@@ -3125,8 +3163,10 @@ def _npnf_documents(filename, root, parent_map) -> list[Document]:
         for e in root.iter("p"):
             if e.get("id") == "vi.iv.xxiii-p23" and e.text and "earth!and" in e.text:
                 e.text = e.text.replace("earth!and", "earth! and")
-        # And before an opening quotation mark ("the clause,\u201cas was supposed", nine
-        # places, seven of them in sermon titles: "Matt. xv. 21,\u201cJesus went out").
+    if filename in _LOST_QUOTE_SPACE_FILES:
+        # The space lost before an opening quotation mark (NPNF1-06: "the clause,\u201cas was
+        # supposed", nine places, seven of them in sermon titles: "Matt. xv. 21,\u201cJesus
+        # went out"; NPNF1-07: "says he,\u201cwe be beside").
         for e in root.iter():
             for attr in ("text", "tail"):
                 value = getattr(e, attr)
