@@ -755,3 +755,9 @@ Sources: Quasten vol. IV (ed. Di Berardino), read in the Spanish edition, *Patro
 
 - `datapipeline/registry/rule_a_R1.json`: 216 entries, as described above, and 16 more for Cyprian's correspondents since 3.1 (232).
 - Build used: master adapters at `9f3e19e`, vendored sources from the main checkout (not committed).
+
+## Addendum (5.6a, 8 Dec 2026): Jerome, Gennadius and Pope Anastasius I (NPNF2-03)
+
+Sources: Quasten vol. IV, read in the Spanish edition, *Patrología* III (BAC 1981): Jerome's *De viris illustribus* compiled in 393 (pp. 268-269), the three books *Contra Rufinum* of 401 and 402 (pp. 282-283), Gennadius writing between 477 and 494 (pp. 307-308); the volume's notes.
+
+**Rule A.** Jerome is a Doctor: limit 2 passes both works. Gennadius of Marseilles is named in no Church act and is presumed in communion. Anastasius I wrote as pope (399 to 401). Theodoret's History, Dialogues and Letters and Rufinus's works, also in the volume, wait for Carter's rule A call on both writers and are not built.

@@ -673,3 +673,5 @@ When Carter answers an entry, the implementer adds a line under it, `Answered <Y
 ### Phase 5
 
 - **R6, 5.2 and 5.6c** [Phase 5, some earlier]. All correspondence with rights holders: CCEL, ecatholic2000.com, NINS for the Newman Reader, and the Aquinas Institute if its Summa contra Gentiles text is used.
+
+- **5.6a (NPNF2-03: Jerome, Gennadius, Anastasius)** [Phase 5, before this PR's publish]. Provisional, following precedent: (1) Jerome's list of the writers he treats, printed before his first chapter, is kept as the work's first section, as Cyril's own list of chapters is; the list over Gennadius's work is left out, as the volume says it is "in a few mss. only". (2) The two works share the title *Lives of Illustrious Men*, so the build names them "Lives of Illustrious Men of Jerome" and "… of Gennadius" (`distinct_titles`, as "Fragments of Papias"). (3) Both are genre `other`; the Apology is `treatise`, the letter `letter`. (4) The letter is credited to "Pope Anastasius I", the registry's form for popes. Recommended answer: keep as built.
