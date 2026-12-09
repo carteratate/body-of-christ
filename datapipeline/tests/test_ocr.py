@@ -1413,3 +1413,53 @@ def test_without_lost_hyphens_no_break_is_joined_without_its_hyphen():
     result = clean_pages([_body(lines)])
     assert result.paragraphs[0].text == "Hitherto I have de spised Thee, and good ness itself, and him self too."
     assert result.hyphens == []
+
+
+# --- Page-foot notes in two columns (Pohle-Preuss, Koch-Preuss, 5.6c) --------------------
+
+def _manual_page(note_left_top=1717, note_right_top=1716):
+    """A page as Koch-Preuss sets one: a centred running head, body text across the block,
+    a short last line, then notes in two narrow columns, the right column's first line a
+    pixel above the left's first note."""
+    lines = [Line("CATHOLIC MORAL THEOLOGY", 547, 270, 1717, 323)]
+    for k in range(6):
+        lines.append(Line(f"Body text across the whole block on line {k} runs on", 264,
+                          419 + 84 * k, 2008, 485 + 84 * k))
+    lines.append(Line("and with which they are identical.22", 268, 924, 1774, 991))
+    left = ["20 De Mendacio, Contra Menda-", "cium, De Bono Coniugali.",
+            "21 Reprinted from the Benedictine", "edition in Migne, P. L."]
+    right = ["wesen, Mayence 1900; Barden-", "hewer, Patrology, p. 535.",
+             "22 Ethica, Ep. Canonicae (Migne,", "P. G., XXIX-XXXII)."]
+    for k, text in enumerate(left):
+        lines.append(Line(text, 266, note_left_top + 56 * k, 1099, note_left_top + 40 + 56 * k))
+    for k, text in enumerate(right):
+        lines.append(Line(text, 1183, note_right_top + 56 * k, 2012, note_right_top + 43 + 56 * k))
+    return Page(0, 2184, 3458, lines), left, right
+
+
+def test_notes_in_two_columns_read_the_left_column_then_the_right():
+    from ocr.layout import NotesInTwoColumns
+
+    page, left, right = _manual_page()
+    order = [ln.text for ln in NotesInTwoColumns().reading_order(page)]
+    assert order[:8] == [ln.text for ln in sorted(page.lines, key=lambda ln: ln.top)][:8]
+    assert order[8:] == left + right            # not interleaved row by row
+    assert get_layout("notes-in-two-columns").name == "notes-in-two-columns"
+    # Read so, the clean-up finds the notes and keeps them out of the text.
+    result = clean_pages([page], get_layout("notes-in-two-columns"))
+    text = "\n".join(p.text for p in result.paragraphs)
+    assert "Mendacio" not in text and "Mayence" not in text
+    assert "20 De Mendacio" in result.notes[0].text
+    # Read top to bottom, the right column's first line comes first and no note is found.
+    plain = clean_pages([page])
+    assert "Mayence" in "\n".join(p.text for p in plain.paragraphs)
+
+
+def test_notes_in_two_columns_leaves_a_page_without_them_as_a_single_column():
+    from ocr.layout import NotesInTwoColumns, SingleColumn
+
+    page = Page(0, 2184, 3458, [Line("A CENTRED HEADING", 900, 270, 1500, 323)] + [
+        Line(f"Body text across the whole block on line {k} runs on", 264, 419 + 84 * k,
+             2008, 485 + 84 * k) for k in range(8)] + [Line("a short last line.", 268, 1100, 900, 1160)])
+    assert ([ln.text for ln in NotesInTwoColumns().reading_order(page)]
+            == [ln.text for ln in SingleColumn().reading_order(page)])

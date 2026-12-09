@@ -5,7 +5,8 @@ bottom. `parallel-left` keeps the left of two parallel columns (Deferrari's Cons
 IV: Anastasius's Latin on the left, the Greek on the right); `parallel-right` keeps the
 right (Unam Sanctam's English beside its Latin, 1.3d); `two-column` reads running text in
 two columns, the left then the right (Appletons' Annual Cyclopaedia, 1.3d); `three-column` reads
-three (The Jesuit, 1.3d). A page in two columns of
+three (The Jesuit, 1.3d); `notes-in-two-columns` reads one column of text whose page-foot
+notes stand in two columns (Pohle-Preuss, Koch-Preuss, 5.6c). A page in two columns of
 running text, or in parallel Latin and English columns (R8: Unam Sanctam, Ubi Primum
 1849), would be another `Layout` that returns the lines it keeps in reading order;
 `furniture.py` works on whatever a layout returns, so adding one does not change the
@@ -258,10 +259,53 @@ class StackedLower:
         return head + _rows([ln for ln in body if ln.top >= split])
 
 
+class NotesInTwoColumns:
+    """One column of text whose page-foot notes are set in two narrow columns (Pohle's and
+    Koch's manuals in Preuss's English, B. Herder, 1911 to 1928). Read top to bottom by
+    position, as `single-column`, the two note columns interleave line by line, and where
+    the right column's first line stands a pixel above the left's first note ("20 De
+    Mendacio"), the clean-up sees no note opening after a gap and reads the notes as text.
+
+    A line is narrow when it spans less than `NARROW` of the text block. A right-column line
+    is a narrow line that starts right of the block's middle (less `GUTTER` of the block); a
+    left-column one, a narrow line that ends left of it (plus `GUTTER`). A centred heading
+    is neither. From half a line above the first right-column line (at least `MIN_RIGHT`
+    of them), the left column's lines are read, then the right's, each by printed row
+    (`_rows`); every other line keeps its place. A page without them is read as
+    `single-column`."""
+    name = "notes-in-two-columns"
+
+    NARROW = 0.62
+    GUTTER = 0.03
+    MIN_RIGHT = 2
+
+    def reading_order(self, page: Page) -> list[Line]:
+        lines = sorted(page.lines, key=lambda ln: (ln.top, ln.x0))
+        if len(lines) < 3:
+            return lines
+        lefts = sorted(ln.x0 for ln in lines)
+        rights = sorted(ln.x1 for ln in lines)
+        left, right = lefts[len(lefts) // 10], rights[-1 - len(rights) // 10]
+        middle, block = (left + right) / 2, right - left
+        narrow = [ln for ln in lines if ln.x1 - ln.x0 < self.NARROW * block]
+        gutter = self.GUTTER * block
+        right_col = [ln for ln in narrow if ln.x0 >= middle - gutter]
+        if len(right_col) < self.MIN_RIGHT:
+            return lines
+        half = statistics.median(ln.height for ln in right_col) / 2
+        top = min(ln.top for ln in right_col) - half
+        left_col = [ln for ln in narrow if ln.top >= top and ln.x1 <= middle + gutter]
+        ids = {id(ln) for ln in left_col + right_col}
+        before = [ln for ln in lines if id(ln) not in ids and ln.top < top]
+        after = [ln for ln in lines if id(ln) not in ids and ln.top >= top]
+        return before + _rows(left_col) + _rows(right_col) + after
+
+
 LAYOUTS: dict[str, Layout] = {SingleColumn.name: SingleColumn(), ParallelLeft.name: ParallelLeft(),
                               ParallelRight.name: ParallelRight(), TwoColumn.name: TwoColumn(),
                               StackedLower.name: StackedLower(),
-                              ThreeColumn.name: ThreeColumn()}
+                              ThreeColumn.name: ThreeColumn(),
+                              NotesInTwoColumns.name: NotesInTwoColumns()}
 
 
 def get_layout(name: str) -> Layout:
