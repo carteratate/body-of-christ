@@ -351,6 +351,738 @@
  },
  {
   "collection": "church-fathers",
+  "file": "npnf101.xml",
+  "div": "vii.1.XII",
+  "title": "Omitted",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf101.xml",
+  "div": "vii.1.XXIV",
+  "title": "to Alypius by Paulinus",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf101.xml",
+  "div": "vii.1.XXXII",
+  "title": "From Paulinus to Romanianus and Licentius",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf101.xml",
+  "div": "vii.1.XLV",
+  "title": "to Paulinus and Therasia",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf101.xml",
+  "div": "vii.1.XLIX",
+  "title": "To Honoratus",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf101.xml",
+  "div": "vii.1.LII",
+  "title": "To Severinus",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf101.xml",
+  "div": "LVI",
+  "title": "to Celer",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf101.xml",
+  "div": "vii.1.LXX",
+  "title": "To Naucelio",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf101.xml",
+  "div": "vii.1.LXXX",
+  "title": "To Paulinus",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf101.xml",
+  "div": "vii.1.XCIV",
+  "title": "From Paulinus and Therasia",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf101.xml",
+  "div": "vii.1.CCXXXVII",
+  "title": "To Ceretius",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf104.xml",
+  "div": "iv.iv.i",
+  "title": "Title Page.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf104.xml",
+  "div": "iv.iv.ii",
+  "title": "Argument.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf104.xml",
+  "div": "iv.v.i",
+  "title": "Title Page.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf104.xml",
+  "div": "iv.v.ii",
+  "title": "Argument.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf104.xml",
+  "div": "iv.vi.i",
+  "title": "Title Page.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf104.xml",
+  "div": "iv.vii.i",
+  "title": "Title Page.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf104.xml",
+  "div": "iv.viii.i",
+  "title": "Title Page.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf104.xml",
+  "div": "iv.ix.i",
+  "title": "Title Page.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf104.xml",
+  "div": "iv.ix.ii",
+  "title": "Preface.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf104.xml",
+  "div": "iv.x.i",
+  "title": "Title Page.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf104.xml",
+  "div": "iv.x.ii",
+  "title": "Preface.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf104.xml",
+  "div": "v.iv.i",
+  "title": "Title Page.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf104.xml",
+  "div": "v.iv.ii",
+  "title": "Preface.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf104.xml",
+  "div": "v.v.i",
+  "title": "Title Page.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf104.xml",
+  "div": "v.v.ii",
+  "title": "Preface.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf104.xml",
+  "div": "v.vi.i",
+  "title": "Title Page.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf104.xml",
+  "div": "v.vi.ii",
+  "title": "Argument.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf105.xml",
+  "div": "x.i",
+  "title": "Title Page.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf105.xml",
+  "div": "x.ii",
+  "title": "Extract from Augustin’s Retractations.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf105.xml",
+  "div": "xi.i",
+  "title": "Title Page.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf105.xml",
+  "div": "xi.ii",
+  "title": "Extract from Augustin’s Retractations.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf105.xml",
+  "div": "xi.iii",
+  "title": "Argument.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf105.xml",
+  "div": "xii.i",
+  "title": "Title Page.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf105.xml",
+  "div": "xii.ii",
+  "title": "Extract from Augustin’s Retractations.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf105.xml",
+  "div": "xii.iii",
+  "title": "Note on the Following Work.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf105.xml",
+  "div": "xii.iv",
+  "title": "Argument.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf105.xml",
+  "div": "xiii.i",
+  "title": "Title Page.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf105.xml",
+  "div": "xiii.ii",
+  "title": "Preface to the Treatise on Man’s Perfection in Righteousness.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf105.xml",
+  "div": "xiii.iii",
+  "title": "Argument.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf105.xml",
+  "div": "xiv.i",
+  "title": "Title Page.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf105.xml",
+  "div": "xiv.ii",
+  "title": "Extract from Augustin’s Retractations.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf105.xml",
+  "div": "xiv.iii",
+  "title": "Preface to the Book on the Proceedings of Pelagius.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf105.xml",
+  "div": "xiv.iv",
+  "title": "Argument.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf105.xml",
+  "div": "xv.i",
+  "title": "Title Page.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf105.xml",
+  "div": "xv.ii",
+  "title": "Extract from Augustin’s Retractations.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf105.xml",
+  "div": "xvi.i",
+  "title": "Title Page.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf105.xml",
+  "div": "xvi.ii",
+  "title": "Retractations.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf105.xml",
+  "div": "xvi.iii",
+  "title": "Advertisement to the Reader on the Following Treatise.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf105.xml",
+  "div": "xvi.vi.i",
+  "title": "Preliminary Notes on the Second Book.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf105.xml",
+  "div": "xvii.i",
+  "title": "Title Page.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf105.xml",
+  "div": "xvii.ii",
+  "title": "Extract from Augustin’s Retractations.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf105.xml",
+  "div": "xvii.iii",
+  "title": "Advertisement to the Reader on the Following Treatise.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf105.xml",
+  "div": "xviii.i",
+  "title": "Title Page.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf105.xml",
+  "div": "xviii.ii",
+  "title": "Extract from Augustin’s Retractations.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf105.xml",
+  "div": "xix.i",
+  "title": "Title Page.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf105.xml",
+  "div": "xix.ii",
+  "title": "Extract from Augustin’s Retractations.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf105.xml",
+  "div": "xx.i",
+  "title": "Title Page.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf105.xml",
+  "div": "xx.ii",
+  "title": "Extract from Augustin’s Retractations.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf105.xml",
+  "div": "xx.iii",
+  "title": "Argument.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf105.xml",
+  "div": "xxi.i",
+  "title": "Title Page.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf105.xml",
+  "div": "xxi.iii.i",
+  "title": "Title Page.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf106.xml",
+  "div": "v.i",
+  "title": "Title Page.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf106.xml",
+  "div": "vi.i",
+  "title": "Title Page.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf106.xml",
+  "div": "vi.ii",
+  "title": "Introductory Essay.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf106.xml",
+  "div": "vi.iii",
+  "title": "Translator’s Introductory Notice.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf106.xml",
+  "div": "vii.i",
+  "title": "Title Page.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf106.xml",
+  "div": "vii.ii",
+  "title": "Advertisement.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf104.xml",
+  "div": "v.iv.iii",
+  "title": "He proves that baptism can be conferred outside the Catholic communion by heretics or schismatics, but that it ought not to be received from them; and that it is of no avail to any while in a state of heresy or schism.",
+  "item": "5.6a",
+  "own_text": true
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf104.xml",
+  "div": "v.iv.iv",
+  "title": "In which Augustin proves that it is to no purpose that the Donatists bring forward the authority of Cyprian, bishop and martyr, since it is really more opposed to them than to the Catholics. For that he held that the view of his predecessor Agrippinus, on the subject of baptizing heretics in the Catholic Church when they join its communion, should only be received on condition that peace should be maintained with those who entertained the opposite view, and that the unity of the Church should never be broken by any kind of schism.",
+  "item": "5.6a",
+  "own_text": true
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf104.xml",
+  "div": "v.iv.v",
+  "title": "Augustin undertakes the refutation of the arguments which might be derived from the epistle of Cyprian to Jubaianus, to give color to the view that the baptism of Christ could not be conferred by heretics.",
+  "item": "5.6a",
+  "own_text": true
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf104.xml",
+  "div": "v.iv.vi",
+  "title": "In which he treats of what follows in the same epistle of Cyprian to Jubaianus.",
+  "item": "5.6a",
+  "own_text": true
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf104.xml",
+  "div": "v.iv.vii",
+  "title": "He examines the last part of the epistle of Cyprian to Jubaianus, together with his epistle to Quintus, the letter of the African synod to the Numidian bishops, and Cyprian’s epistle to Pompeius.",
+  "item": "5.6a",
+  "own_text": true
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf104.xml",
+  "div": "v.iv.viii",
+  "title": "In which is considered the Council of Carthage, held under the authority and presidency of Cyprian, to determine the question of the baptism of heretics.",
+  "item": "5.6a",
+  "own_text": true
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf104.xml",
+  "div": "v.iv.ix",
+  "title": "In which the remaining judgments of the Council of Carthage are examined.",
+  "item": "5.6a",
+  "own_text": true
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf104.xml",
+  "div": "v.v.iii",
+  "title": "Written in the form of a letter addressed to the Catholics, in which the first portion of the letter which Petilian had written to his adherents is examined and refuted.",
+  "item": "5.6a",
+  "own_text": true
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf104.xml",
+  "div": "v.v.iv",
+  "title": "In which Augustin replies to all the several statements in the letter of Petilianus, as though disputing with an adversary face to face.",
+  "item": "5.6a",
+  "own_text": true
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf104.xml",
+  "div": "v.v.v",
+  "title": "In this book Augustin refutes the second letter which Petilianus wrote to him after having seen the first of Augustin’s earlier books. This letter had been full of violent language; and Augustin rather shows that the arguments of Petilianus had been deficient and irrelevant, than brings forward arguments in support of his own statements.",
+  "item": "5.6a",
+  "own_text": true
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf105.xml",
+  "div": "x.iii",
+  "title": "Book I",
+  "item": "5.6a",
+  "own_text": true
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf105.xml",
+  "div": "x.iv",
+  "title": "Book II",
+  "item": "5.6a",
+  "own_text": true
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf105.xml",
+  "div": "xv.iii",
+  "title": "On the Grace of Christ.",
+  "item": "5.6a",
+  "own_text": true
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf105.xml",
+  "div": "xv.iv",
+  "title": "On Original Sin.",
+  "item": "5.6a",
+  "own_text": true
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf105.xml",
+  "div": "xvi.v",
+  "title": "On Marriage and Concupiscence",
+  "item": "5.6a",
+  "own_text": true
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf105.xml",
+  "div": "xvii.iv",
+  "title": "Treatise on the Soul and Its Origin",
+  "item": "5.6a",
+  "own_text": true
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf105.xml",
+  "div": "xvii.vi",
+  "title": "Book III",
+  "item": "5.6a",
+  "own_text": true
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf105.xml",
+  "div": "xvii.vii",
+  "title": "Book IV.",
+  "item": "5.6a",
+  "own_text": true
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf105.xml",
+  "div": "xviii.iii",
+  "title": "Book I",
+  "item": "5.6a",
+  "own_text": true
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf105.xml",
+  "div": "xviii.iv",
+  "title": "Book II",
+  "item": "5.6a",
+  "own_text": true
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf105.xml",
+  "div": "xviii.v",
+  "title": "Book III.",
+  "item": "5.6a",
+  "own_text": true
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf105.xml",
+  "div": "xviii.vi",
+  "title": "Book IV",
+  "item": "5.6a",
+  "own_text": true
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf105.xml",
+  "div": "xix.iii",
+  "title": "Two Letters Written by Augustin to Valentinus and the Monks of Adrumetum.",
+  "item": "5.6a",
+  "own_text": true
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf105.xml",
+  "div": "xix.iv",
+  "title": "Abstract.",
+  "item": "5.6a",
+  "own_text": true
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf105.xml",
+  "div": "xxi.ii",
+  "title": "Book I",
+  "item": "5.6a",
+  "own_text": true
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf105.xml",
+  "div": "xxi.iii.ii",
+  "title": "Introduction",
+  "item": "5.6a",
+  "own_text": true
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf106.xml",
+  "div": "v.ii",
+  "title": "Explanation of the First Part of the Sermon Delivered by Our Lord on the Mount, as Contained in the Fifth Chapter of Matthew.",
+  "item": "5.6a",
+  "own_text": true
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf106.xml",
+  "div": "v.iii",
+  "title": "On the Latter Part of Our Lord’s Sermon on the Mount, Contained in the Sixth and Seventh Chapters of Matthew.",
+  "item": "5.6a",
+  "own_text": true
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf106.xml",
+  "div": "vi.iv",
+  "title": "Book I",
+  "item": "5.6a",
+  "own_text": true
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf106.xml",
+  "div": "vi.v",
+  "title": "Book II",
+  "item": "5.6a",
+  "own_text": true
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf106.xml",
+  "div": "vi.vi",
+  "title": "Book III",
+  "item": "5.6a",
+  "own_text": true
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf106.xml",
+  "div": "vi.vii",
+  "title": "Book IV",
+  "item": "5.6a",
+  "own_text": true
+ },
+ {
+  "collection": "church-fathers",
   "file": "npnf207.xml",
   "div": "ii.i",
   "title": "Title Page.",
@@ -3205,6 +3937,62 @@
  },
  {
   "collection": "church-fathers",
+  "file": "npnf213.xml",
+  "div": "iii.iv.i",
+  "title": "Title Page.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf213.xml",
+  "div": "iii.iv.ix",
+  "title": "Hymn XIII.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf213.xml",
+  "div": "iii.iv.xxiii",
+  "title": "Hymn XXII-XXXIV.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf213.xml",
+  "div": "iii.v.i",
+  "title": "Title Page.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf213.xml",
+  "div": "iii.vi.i",
+  "title": "Title Page.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf213.xml",
+  "div": "iii.vii.i",
+  "title": "Title Page.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf213.xml",
+  "div": "iii.viii.i",
+  "title": "Title Page.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf213.xml",
+  "div": "iii.ix.i",
+  "title": "Title Page.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
   "file": "dionysius-works.xml",
   "div": "i.ii",
   "title": "On Divine Names",
@@ -3493,478 +4281,6 @@
   "file": "npnf204.xml",
   "div": "xxv.iii.iv.xx",
   "title": "Memorandum.",
-  "item": "5.6a"
- },
- {
-  "collection": "church-fathers",
-  "file": "npnf205.xml",
-  "div": "viii.ii.i",
-  "title": "Introduction.",
-  "item": "5.6a"
- },
- {
-  "collection": "church-fathers",
-  "file": "npnf205.xml",
-  "div": "ix.ii.i",
-  "title": "Preface.",
-  "item": "5.6a"
- },
- {
-  "collection": "church-fathers",
-  "file": "npnf205.xml",
-  "div": "x.ii.i",
-  "title": "Note on the Treatise “On the Making of Man.”",
-  "item": "5.6a"
- },
- {
-  "collection": "church-fathers",
-  "file": "npnf205.xml",
-  "div": "x.iii.i",
-  "title": "Argument.",
-  "item": "5.6a"
- },
- {
-  "collection": "church-fathers",
-  "file": "npnf205.xml",
-  "div": "xi.ii.i",
-  "title": "Summary.",
-  "item": "5.6a"
- },
- {
-  "collection": "church-fathers",
-  "file": "npnf205.xml",
-  "div": "xiii.i",
-  "title": "Title Page.",
-  "item": "5.6a"
- },
- {
-  "collection": "church-fathers",
-  "file": "npnf114.xml",
-  "div": "iv.ii",
-  "title": "Preface to the Homilies on the Gospel of St. John.",
-  "item": "5.6a"
- },
- {
-  "collection": "church-fathers",
-  "file": "npnf114.xml",
-  "div": "v.ii",
-  "title": "Preface.",
-  "item": "5.6a"
- },
- {
-  "collection": "church-fathers",
-  "file": "npnf114.xml",
-  "div": "v.iii",
-  "title": "Introduction.",
-  "item": "5.6a"
- },
- {
-  "collection": "medieval",
-  "file": "../theologians/rolle-fire.xml",
-  "div": "i",
-  "title": "THE FIRE OF LOVE ",
-  "item": "5.6b"
- },
- {
-  "collection": "medieval",
-  "file": "../theologians/rolle-fire.xml",
-  "div": "ii",
-  "title": "INTRODUCTION ",
-  "item": "5.6b"
- },
- {
-  "collection": "medieval",
-  "file": "../theologians/rolle-fire.xml",
-  "div": "iii",
-  "title": "Abbreviations ",
-  "item": "5.6b"
- },
- {
-  "collection": "medieval",
-  "file": "../theologians/rolle-fire.xml",
-  "div": "iv",
-  "title": "Preface Section",
-  "item": "5.6b"
- },
- {
-  "collection": "medieval",
-  "file": "../theologians/rolle-fire.xml",
-  "div": "v",
-  "title": "THE LEGENDA",
-  "item": "5.6b"
- },
- {
-  "collection": "medieval",
-  "file": "../theologians/rolle-fire.xml",
-  "div": "vi",
-  "title": "HERE BEGIN THE MIRACLES OF THE BLESSED HERMIT RICHARD. ",
-  "item": "5.6b"
- },
- {
-  "collection": "medieval",
-  "file": "../theologians/rolle-fire.xml",
-  "div": "vii.i",
-  "title": "PROLOGUE OF RICHARD MISYN ",
-  "item": "5.6b"
- },
- {
-  "collection": "medieval",
-  "file": "../theologians/rolle-fire.xml",
-  "div": "ix.xiii",
-  "title": "Notes",
-  "item": "5.6b"
- },
- {
-  "collection": "medieval",
-  "file": "../theologians/ruysbroeck-adornment.xml",
-  "div": "i",
-  "title": "Title Page",
-  "item": "5.6b"
- },
- {
-  "collection": "medieval",
-  "file": "../theologians/ruysbroeck-adornment.xml",
-  "div": "ii",
-  "title": "CONTENTS ",
-  "item": "5.6b"
- },
- {
-  "collection": "medieval",
-  "file": "../theologians/ruysbroeck-adornment.xml",
-  "div": "iii",
-  "title": "INTRODUCTION ",
-  "item": "5.6b"
- },
- {
-  "collection": "church-fathers",
-  "file": "npnf101.xml",
-  "div": "vii.1.XII",
-  "title": "Omitted",
-  "item": "5.6a"
- },
- {
-  "collection": "church-fathers",
-  "file": "npnf101.xml",
-  "div": "vii.1.XXIV",
-  "title": "to Alypius by Paulinus",
-  "item": "5.6a"
- },
- {
-  "collection": "church-fathers",
-  "file": "npnf101.xml",
-  "div": "vii.1.XXXII",
-  "title": "From Paulinus to Romanianus and Licentius",
-  "item": "5.6a"
- },
- {
-  "collection": "church-fathers",
-  "file": "npnf101.xml",
-  "div": "vii.1.XLV",
-  "title": "to Paulinus and Therasia",
-  "item": "5.6a"
- },
- {
-  "collection": "church-fathers",
-  "file": "npnf101.xml",
-  "div": "vii.1.XLIX",
-  "title": "To Honoratus",
-  "item": "5.6a"
- },
- {
-  "collection": "church-fathers",
-  "file": "npnf101.xml",
-  "div": "vii.1.LII",
-  "title": "To Severinus",
-  "item": "5.6a"
- },
- {
-  "collection": "church-fathers",
-  "file": "npnf101.xml",
-  "div": "LVI",
-  "title": "to Celer",
-  "item": "5.6a"
- },
- {
-  "collection": "church-fathers",
-  "file": "npnf101.xml",
-  "div": "vii.1.LXX",
-  "title": "To Naucelio",
-  "item": "5.6a"
- },
- {
-  "collection": "church-fathers",
-  "file": "npnf101.xml",
-  "div": "vii.1.LXXX",
-  "title": "To Paulinus",
-  "item": "5.6a"
- },
- {
-  "collection": "church-fathers",
-  "file": "npnf101.xml",
-  "div": "vii.1.XCIV",
-  "title": "From Paulinus and Therasia",
-  "item": "5.6a"
- },
- {
-  "collection": "church-fathers",
-  "file": "npnf101.xml",
-  "div": "vii.1.CCXXXVII",
-  "title": "To Ceretius",
-  "item": "5.6a"
- },
- {
-  "collection": "church-fathers",
-  "file": "npnf104.xml",
-  "div": "iv.iv.i",
-  "title": "Title Page.",
-  "item": "5.6a"
- },
- {
-  "collection": "church-fathers",
-  "file": "npnf104.xml",
-  "div": "iv.iv.ii",
-  "title": "Argument.",
-  "item": "5.6a"
- },
- {
-  "collection": "church-fathers",
-  "file": "npnf104.xml",
-  "div": "iv.v.i",
-  "title": "Title Page.",
-  "item": "5.6a"
- },
- {
-  "collection": "church-fathers",
-  "file": "npnf104.xml",
-  "div": "iv.v.ii",
-  "title": "Argument.",
-  "item": "5.6a"
- },
- {
-  "collection": "church-fathers",
-  "file": "npnf104.xml",
-  "div": "iv.vi.i",
-  "title": "Title Page.",
-  "item": "5.6a"
- },
- {
-  "collection": "church-fathers",
-  "file": "npnf104.xml",
-  "div": "iv.vii.i",
-  "title": "Title Page.",
-  "item": "5.6a"
- },
- {
-  "collection": "church-fathers",
-  "file": "npnf104.xml",
-  "div": "iv.viii.i",
-  "title": "Title Page.",
-  "item": "5.6a"
- },
- {
-  "collection": "church-fathers",
-  "file": "npnf104.xml",
-  "div": "iv.ix.i",
-  "title": "Title Page.",
-  "item": "5.6a"
- },
- {
-  "collection": "church-fathers",
-  "file": "npnf104.xml",
-  "div": "iv.ix.ii",
-  "title": "Preface.",
-  "item": "5.6a"
- },
- {
-  "collection": "church-fathers",
-  "file": "npnf104.xml",
-  "div": "iv.x.i",
-  "title": "Title Page.",
-  "item": "5.6a"
- },
- {
-  "collection": "church-fathers",
-  "file": "npnf104.xml",
-  "div": "iv.x.ii",
-  "title": "Preface.",
-  "item": "5.6a"
- },
- {
-  "collection": "church-fathers",
-  "file": "npnf104.xml",
-  "div": "v.iv.i",
-  "title": "Title Page.",
-  "item": "5.6a"
- },
- {
-  "collection": "church-fathers",
-  "file": "npnf104.xml",
-  "div": "v.iv.ii",
-  "title": "Preface.",
-  "item": "5.6a"
- },
- {
-  "collection": "church-fathers",
-  "file": "npnf104.xml",
-  "div": "v.v.i",
-  "title": "Title Page.",
-  "item": "5.6a"
- },
- {
-  "collection": "church-fathers",
-  "file": "npnf104.xml",
-  "div": "v.v.ii",
-  "title": "Preface.",
-  "item": "5.6a"
- },
- {
-  "collection": "church-fathers",
-  "file": "npnf104.xml",
-  "div": "v.vi.i",
-  "title": "Title Page.",
-  "item": "5.6a"
- },
- {
-  "collection": "church-fathers",
-  "file": "npnf104.xml",
-  "div": "v.vi.ii",
-  "title": "Argument.",
-  "item": "5.6a"
- },
- {
-  "collection": "church-fathers",
-  "file": "npnf104.xml",
-  "div": "v.iv.iii",
-  "title": "He proves that baptism can be conferred outside the Catholic communion by heretics or schismatics, but that it ought not to be received from them; and that it is of no avail to any while in a state of heresy or schism.",
-  "item": "5.6a",
-  "own_text": true
- },
- {
-  "collection": "church-fathers",
-  "file": "npnf104.xml",
-  "div": "v.iv.iv",
-  "title": "In which Augustin proves that it is to no purpose that the Donatists bring forward the authority of Cyprian, bishop and martyr, since it is really more opposed to them than to the Catholics. For that he held that the view of his predecessor Agrippinus, on the subject of baptizing heretics in the Catholic Church when they join its communion, should only be received on condition that peace should be maintained with those who entertained the opposite view, and that the unity of the Church should never be broken by any kind of schism.",
-  "item": "5.6a",
-  "own_text": true
- },
- {
-  "collection": "church-fathers",
-  "file": "npnf104.xml",
-  "div": "v.iv.v",
-  "title": "Augustin undertakes the refutation of the arguments which might be derived from the epistle of Cyprian to Jubaianus, to give color to the view that the baptism of Christ could not be conferred by heretics.",
-  "item": "5.6a",
-  "own_text": true
- },
- {
-  "collection": "church-fathers",
-  "file": "npnf104.xml",
-  "div": "v.iv.vi",
-  "title": "In which he treats of what follows in the same epistle of Cyprian to Jubaianus.",
-  "item": "5.6a",
-  "own_text": true
- },
- {
-  "collection": "church-fathers",
-  "file": "npnf104.xml",
-  "div": "v.iv.vii",
-  "title": "He examines the last part of the epistle of Cyprian to Jubaianus, together with his epistle to Quintus, the letter of the African synod to the Numidian bishops, and Cyprian’s epistle to Pompeius.",
-  "item": "5.6a",
-  "own_text": true
- },
- {
-  "collection": "church-fathers",
-  "file": "npnf104.xml",
-  "div": "v.iv.viii",
-  "title": "In which is considered the Council of Carthage, held under the authority and presidency of Cyprian, to determine the question of the baptism of heretics.",
-  "item": "5.6a",
-  "own_text": true
- },
- {
-  "collection": "church-fathers",
-  "file": "npnf104.xml",
-  "div": "v.iv.ix",
-  "title": "In which the remaining judgments of the Council of Carthage are examined.",
-  "item": "5.6a",
-  "own_text": true
- },
- {
-  "collection": "church-fathers",
-  "file": "npnf104.xml",
-  "div": "v.v.iii",
-  "title": "Written in the form of a letter addressed to the Catholics, in which the first portion of the letter which Petilian had written to his adherents is examined and refuted.",
-  "item": "5.6a",
-  "own_text": true
- },
- {
-  "collection": "church-fathers",
-  "file": "npnf104.xml",
-  "div": "v.v.iv",
-  "title": "In which Augustin replies to all the several statements in the letter of Petilianus, as though disputing with an adversary face to face.",
-  "item": "5.6a",
-  "own_text": true
- },
- {
-  "collection": "church-fathers",
-  "file": "npnf104.xml",
-  "div": "v.v.v",
-  "title": "In this book Augustin refutes the second letter which Petilianus wrote to him after having seen the first of Augustin’s earlier books. This letter had been full of violent language; and Augustin rather shows that the arguments of Petilianus had been deficient and irrelevant, than brings forward arguments in support of his own statements.",
-  "item": "5.6a",
-  "own_text": true
- },
- {
-  "collection": "church-fathers",
-  "file": "npnf213.xml",
-  "div": "iii.iv.i",
-  "title": "Title Page.",
-  "item": "5.6a"
- },
- {
-  "collection": "church-fathers",
-  "file": "npnf213.xml",
-  "div": "iii.iv.ix",
-  "title": "Hymn XIII.",
-  "item": "5.6a"
- },
- {
-  "collection": "church-fathers",
-  "file": "npnf213.xml",
-  "div": "iii.iv.xxiii",
-  "title": "Hymn XXII-XXXIV.",
-  "item": "5.6a"
- },
- {
-  "collection": "church-fathers",
-  "file": "npnf213.xml",
-  "div": "iii.v.i",
-  "title": "Title Page.",
-  "item": "5.6a"
- },
- {
-  "collection": "church-fathers",
-  "file": "npnf213.xml",
-  "div": "iii.vi.i",
-  "title": "Title Page.",
-  "item": "5.6a"
- },
- {
-  "collection": "church-fathers",
-  "file": "npnf213.xml",
-  "div": "iii.vii.i",
-  "title": "Title Page.",
-  "item": "5.6a"
- },
- {
-  "collection": "church-fathers",
-  "file": "npnf213.xml",
-  "div": "iii.viii.i",
-  "title": "Title Page.",
-  "item": "5.6a"
- },
- {
-  "collection": "church-fathers",
-  "file": "npnf213.xml",
-  "div": "iii.ix.i",
-  "title": "Title Page.",
   "item": "5.6a"
  },
  {
@@ -4483,6 +4799,146 @@
   "file": "npnf206.xml",
   "div": "vii.iv.xi",
   "title": "Daniel.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf114.xml",
+  "div": "iv.ii",
+  "title": "Preface to the Homilies on the Gospel of St. John.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf114.xml",
+  "div": "v.ii",
+  "title": "Preface.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf114.xml",
+  "div": "v.iii",
+  "title": "Introduction.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "medieval",
+  "file": "../theologians/rolle-fire.xml",
+  "div": "i",
+  "title": "THE FIRE OF LOVE ",
+  "item": "5.6b"
+ },
+ {
+  "collection": "medieval",
+  "file": "../theologians/rolle-fire.xml",
+  "div": "ii",
+  "title": "INTRODUCTION ",
+  "item": "5.6b"
+ },
+ {
+  "collection": "medieval",
+  "file": "../theologians/rolle-fire.xml",
+  "div": "iii",
+  "title": "Abbreviations ",
+  "item": "5.6b"
+ },
+ {
+  "collection": "medieval",
+  "file": "../theologians/rolle-fire.xml",
+  "div": "iv",
+  "title": "Preface Section",
+  "item": "5.6b"
+ },
+ {
+  "collection": "medieval",
+  "file": "../theologians/rolle-fire.xml",
+  "div": "v",
+  "title": "THE LEGENDA",
+  "item": "5.6b"
+ },
+ {
+  "collection": "medieval",
+  "file": "../theologians/rolle-fire.xml",
+  "div": "vi",
+  "title": "HERE BEGIN THE MIRACLES OF THE BLESSED HERMIT RICHARD. ",
+  "item": "5.6b"
+ },
+ {
+  "collection": "medieval",
+  "file": "../theologians/rolle-fire.xml",
+  "div": "vii.i",
+  "title": "PROLOGUE OF RICHARD MISYN ",
+  "item": "5.6b"
+ },
+ {
+  "collection": "medieval",
+  "file": "../theologians/rolle-fire.xml",
+  "div": "ix.xiii",
+  "title": "Notes",
+  "item": "5.6b"
+ },
+ {
+  "collection": "medieval",
+  "file": "../theologians/ruysbroeck-adornment.xml",
+  "div": "i",
+  "title": "Title Page",
+  "item": "5.6b"
+ },
+ {
+  "collection": "medieval",
+  "file": "../theologians/ruysbroeck-adornment.xml",
+  "div": "ii",
+  "title": "CONTENTS ",
+  "item": "5.6b"
+ },
+ {
+  "collection": "medieval",
+  "file": "../theologians/ruysbroeck-adornment.xml",
+  "div": "iii",
+  "title": "INTRODUCTION ",
+  "item": "5.6b"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf205.xml",
+  "div": "viii.ii.i",
+  "title": "Introduction.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf205.xml",
+  "div": "ix.ii.i",
+  "title": "Preface.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf205.xml",
+  "div": "x.ii.i",
+  "title": "Note on the Treatise “On the Making of Man.”",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf205.xml",
+  "div": "x.iii.i",
+  "title": "Argument.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf205.xml",
+  "div": "xi.ii.i",
+  "title": "Summary.",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf205.xml",
+  "div": "xiii.i",
+  "title": "Title Page.",
   "item": "5.6a"
  }
 ]
