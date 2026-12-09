@@ -553,6 +553,11 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "43bb63fa-cd01-5d77-b4ba-dd1a3371a001",
+     "title": "Lectures or Tractates on the Gospel According to St. John",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "e167c39e-cf5c-5029-aba4-a8e56c5a00b6",
      "title": "Letter to a Young Widow",
      "collection": "church-fathers"
@@ -958,6 +963,11 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "6ee02613-3246-5295-8f23-28af744e4e79",
+     "title": "Soliloquies",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "ecfd05c0-32a2-5153-9054-d3ab06c56c2c",
      "title": "Some Other Fragments of the Same Methodius",
      "collection": "church-fathers"
@@ -975,6 +985,11 @@
     {
      "document_id": "92ad22a6-e566-583f-86bc-73997f6213c0",
      "title": "Synodal Letter to the People of Antioch",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "eebb4b1e-2d95-5f73-848f-1051c182ba11",
+     "title": "Ten Homilies on the First Epistle of John",
      "collection": "church-fathers"
     },
     {
@@ -4765,6 +4780,11 @@
      "collection": "medieval"
     },
     {
+     "document_id": "2d5b7529-6528-5900-a874-672ed0490c83",
+     "title": "The Art of Dying Well",
+     "collection": "medieval"
+    },
+    {
      "document_id": "d28b5fff-a191-5d03-82c9-00341c628cb0",
      "title": "The Ascent of Mount Carmel",
      "collection": "medieval"
@@ -4785,8 +4805,18 @@
      "collection": "medieval"
     },
     {
+     "document_id": "cdf55667-33d2-52c3-8e4c-63cabb47ce2b",
+     "title": "The Eternal Happiness of the Saints",
+     "collection": "medieval"
+    },
+    {
      "document_id": "014876e8-9a92-514d-bdc4-2ee4a2a009f3",
      "title": "The Letters of Saint Teresa",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "904e6cf6-8d43-5007-9f7f-1ccc9d487104",
+     "title": "The Life of Saint Francis",
      "collection": "medieval"
     },
     {

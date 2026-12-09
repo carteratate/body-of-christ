@@ -2784,8 +2784,8 @@
  {
   "collection": "church-fathers",
   "path": "church-fathers/manifest.json",
-  "sha256": "7c7c85d3e0ed172e7c12d2d7bd0de0a5951430e0030a15866454d45d6e1a13b3",
-  "bytes": 8085,
+  "sha256": "fd510d1608398f9db14d01541b14ad2506ad3a1a819e5bc00d3824297a7a584e",
+  "bytes": 8401,
   "url": null,
   "acquired": "unknown-before-2026-11-13",
   "hashed_on": "2026-12-07",
@@ -2827,6 +2827,16 @@
   "sha256": "3710c6985a8dfc4e4ffafc461a7a8550db609b0506535453dac252f2aa55b604",
   "bytes": 4680096,
   "url": "https://ccel.org/ccel/s/schaff/npnf106.xml",
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-07",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/npnf107.xml",
+  "sha256": "75d52f4c31dde0959974256b3f5d84394b7b96fcd2883e78a3d32e0b66c5869a",
+  "bytes": 3694413,
+  "url": "https://ccel.org/ccel/s/schaff/npnf107.xml",
   "acquired": "2026-12-06",
   "hashed_on": "2026-12-07",
   "role": "adapter-input"
@@ -10099,6 +10109,17 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/TheLifeOfSaintFrancis/TheLifeOfSaintFrancis_djvu.xml",
+  "sha256": "f56c9c323b8e0ba00014b9b35a1a7ffecfccb272fdf4c90f703687f260630be9",
+  "bytes": 3477878,
+  "url": "https://archive.org/download/TheLifeOfSaintFrancis/TheLifeOfSaintFrancis_djvu.xml",
+  "acquired": "2026-12-07",
+  "hashed_on": "2026-12-08",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/anonymous2-cloud.xml",
   "sha256": "f29e0cf42983c39ba400a57cbcaab3c4b75868936db7f669c2d1493279b811c8",
   "bytes": 332558,
@@ -11020,6 +11041,28 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/theartofdyingwel00belluoft/theartofdyingwel00belluoft_djvu.xml",
+  "sha256": "003b0b213a7c018e11f565f3b08bcc4f003532beee353c06d2955b87a04219e3",
+  "bytes": 2865789,
+  "url": "https://archive.org/download/theartofdyingwel00belluoft/theartofdyingwel00belluoft_djvu.xml",
+  "acquired": "2026-12-08",
+  "hashed_on": "2026-12-08",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/theartofdyingwel00belluoft/theartofdyingwel00belluoft_page_numbers.json",
+  "sha256": "34b4f725725e69ccc46e71684b5e6754bdb3c6b0675139b81763d74de799a9fb",
+  "bytes": 27558,
+  "url": "https://archive.org/download/theartofdyingwel00belluoft/theartofdyingwel00belluoft_page_numbers.json",
+  "acquired": "2026-12-08",
+  "hashed_on": "2026-12-08",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/thecompleteascet02liguuoft/thecompleteascet02liguuoft_djvu.xml",
   "sha256": "ffd0823145ff0bc0e40105b153b7e7bd9034c3c767621fe170658e01affae6f7",
   "bytes": 13790911,
@@ -11035,6 +11078,28 @@
   "sha256": "cd352b6b97d97b89d20136614a37f4877fd03bb00147ae83fe178dba8f573306",
   "bytes": 90720,
   "url": "https://archive.org/download/thecompleteascet02liguuoft/thecompleteascet02liguuoft_page_numbers.json",
+  "acquired": "2026-12-08",
+  "hashed_on": "2026-12-08",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/theeternalhappin00belluoft/theeternalhappin00belluoft_djvu.xml",
+  "sha256": "b0b20fd64bc999de820d55f310f2d39b53efa79b44b5375a107fcbfd863ce509",
+  "bytes": 5401983,
+  "url": "https://archive.org/download/theeternalhappin00belluoft/theeternalhappin00belluoft_djvu.xml",
+  "acquired": "2026-12-08",
+  "hashed_on": "2026-12-08",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/theeternalhappin00belluoft/theeternalhappin00belluoft_page_numbers.json",
+  "sha256": "bdf6b123f3f7a423e67d27e266938e3bc6cfc1516f9a24dc40894d20027e4e78",
+  "bytes": 47666,
+  "url": "https://archive.org/download/theeternalhappin00belluoft/theeternalhappin00belluoft_page_numbers.json",
   "acquired": "2026-12-08",
   "hashed_on": "2026-12-08",
   "role": "vendored-unregistered",
