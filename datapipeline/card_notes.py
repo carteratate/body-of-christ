@@ -448,6 +448,9 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
                       "expansion."),),
     "The letter of the friend whose questions the Demonstrations answer.": (
         record("The letter of the friend whose questions the Demonstrations answer"),),
+    # 5.6a: ANF IX (the header names Anonymous), as the Acts of Justin.
+    "The record of the martyrs' trial at Carthage, 17 July 180.": (overview(
+        "The record of the martyrs' trial at Carthage, 17 July 180."),),
     # 5.6a part 2: NPNF2-04 (the header names Pseudo-Athanasius or Anonymous).
     "Not by Athanasius. Schwartz proposed Eustathius of Antioch; Scheidweiler, Marcellus "
     "of Ancyra.": (caution("authorship", "Schwartz proposed Eustathius of Antioch as the "
