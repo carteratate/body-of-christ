@@ -1986,3 +1986,24 @@ def test_npnf206_ezra_preface_keeps_its_extract(jerome):
     assert ezra and ezra[0].startswith("\u201cThe serpent may hiss")
     assert "Cut off my tongue" in ezra[0]
     assert "This Preface is addressed to Domnio" not in ezra[0]
+
+
+def test_npnf209_scripture_notes_in_the_editions_forms_are_footnotes(hilary):
+    refs = [f["text"] for d in hilary.values()
+            for p in d.passages for f in ((p.metadata or {}).get("footnotes") or [])]
+    assert any(r.startswith("Isai. ") for r in refs)              # Hilary's "Isai."
+    assert any(r.startswith("St. John ") for r in refs)
+    assert not any(r.lower().startswith("ib") for r in refs)     # "Ib." written out
+    assert "St. Matt. xv. 24; cf. x. 6." in refs                 # read to its end
+    # An editor's pointer to a chapter of the work is not Scripture, nor a gloss naming a
+    # book ("Chronicles." for Paraleipomena).
+    assert "Gen. xxii. 12." in refs and not any("see c." in r for r in refs)
+    assert "Chronicles." not in refs
+
+
+def test_npnf205_scripture_notes_in_the_editions_forms_are_footnotes(nyssa):
+    refs = [f["text"] for d in nyssa.values()
+            for p in d.passages for f in ((p.metadata or {}).get("footnotes") or [])]
+    assert any(r.startswith("S. John ") for r in refs)            # Moore and Wilson's "S."
+    assert any(r.startswith("Cf. S. Matt. ") for r in refs)
+    assert "1 Cor. iii. 19; cf. Job v. 13." in refs                # read to its end
