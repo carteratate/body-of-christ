@@ -67866,6 +67866,48 @@
   "card_translator": ""
  },
  {
+  "work_id": "medieval/theologians-preparationforde00ligu-preparation-for-death",
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "collection": "medieval",
+  "source_key": "theologians/preparationforde00ligu/preparation-for-death",
+  "title": "Preparation for Death",
+  "author": "Alphonsus Liguori",
+  "frozen_on": "2026-12-08",
+  "status": "active",
+  "supersedes": [],
+  "rule_a": {
+   "applies": false,
+   "communion_start": null,
+   "communion_end": null,
+   "work_date": null,
+   "chronology_source": null,
+   "church_acts": [],
+   "decision": null,
+   "decision_basis": null
+  },
+  "attribution": {
+   "credited_as": null,
+   "certainty": null,
+   "clavis": null,
+   "basis": null,
+   "editorial_judgments": []
+  },
+  "works": [],
+  "genre": "treatise",
+  "form": null,
+  "issuer": null,
+  "issuer_label": null,
+  "year": 1758,
+  "date_display": null,
+  "translation": "",
+  "source_credit": "Translated by a Catholic clergyman (1854)",
+  "attribution_note": null,
+  "notes": null,
+  "superseded_by": null,
+  "superseded_note": null,
+  "card_translator": "Translated by a Catholic clergyman (1854)"
+ },
+ {
   "work_id": "medieval/theologians-rolle-fire",
   "document_id": "9490505e-f6e5-51b8-8062-cb1e146f326a",
   "collection": "medieval",

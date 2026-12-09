@@ -14,8 +14,12 @@ FOR DEATH.") is left out. Then come thirty-six Considerations, each "FIRST CONSI
 its title in capitals and a Scripture text under it, then three Points ("FIRST POINT."), each
 followed by its "Affections and Prayers.": the reader shows "First Consideration" (level 1),
 the title in title case (level 2), the Scripture text as an epigraph, and each Point and each
-"Affections and Prayers" at level 3. A section of the reader is the Object of the Work or a
-Consideration.
+"Affections and Prayers" at level 3. Then "END OF THE PREPARATION FOR DEATH." (left out) and
+seven pieces, each its own section headed by its title (`PIECES`): the Protestation of Death
+(with its "Prayer to be said every Day for a good Death", level 2), the Preparation for Death,
+the Acts and prayers for the dying, and the Motives and Affections to be suggested to the
+Dying, whose numbered heads ("I. — Affections of Confidence.") are level 2. A section of the
+reader is the Object of the Work, a Consideration or one of those pieces.
 
 Quotation marks are printed straight (`"` and `'`) and closed up to the words they enclose by
 reading them in order, as Bellarmine's are (`bellarmine_scans`); a row of printed dots marking
@@ -81,6 +85,24 @@ _BOOK_TITLE = re.compile(r"^ST\.? ALPHONSUS M\. LIGUORI[’']S PREPARATION FOR D
 _CONSIDERATION = re.compile(r"^([A-Z-]+) CONSIDERATION\.?$")
 _POINT = re.compile(r"^(FIRST|SECOND|THIRD) POINT\.?$")
 _AFFECTIONS = re.compile(r"^Affections(?: and Prayers)?\.?$")
+# The close of the Considerations ("END OF THE PREPARATION FOR DEATH."), left out.
+_END = re.compile(r"^END OF THE PREPARATION FOR DEATH\.?$")
+# The pieces printed after the Considerations, each a section of its own.
+PIECES = {
+    "PROTESTATION OF DEATH": "protestation-of-death",
+    "PREPARATION FOR DEATH": "preparation-for-death",
+    "A CHRISTIAN IN HIS LAST AGONY ADDRESSING JESUS ON THE CROSS": "last-agony",
+    "ACTS TO BE MADE AT DEATH": "acts-at-death",
+    "SIGHS AFTER THE LAND OF BLISS": "sighs-after-bliss",
+    "ON THE SCIENCE OF THE SAINTS": "science-of-the-saints",
+    "MOTIVES AND AFFECTIONS TO BE SUGGESTED TO THE DYING": "motives-for-the-dying",
+}
+# Inside a piece: an italic sub-head ("Prayer to be said every Day for a good Death.") and
+# the numbered heads of the Motives ("I. — Affections of Confidence.").
+_PRAYER_HEAD = re.compile(r"^Prayer to be said every Day for a good Death\.?$")
+_NUMBERED = re.compile(r"^([IVX]+)\.\s*—\s*(.+?)\.?$")
+# The italic line under the Motives' title, naming where they are taken from.
+_TAKEN_FROM = re.compile(r"^Taken from St\. Liguori[’']s Instructions")
 
 # A note call: a mark (*, †) set after a word, which `_MARKS` takes off.
 def strip_calls(text: str) -> str:
@@ -268,6 +290,25 @@ def sections(data: dict, trace: list[tuple[_Para, str, str]] | None = None,
             text = f"{_title(m.group(1).lower())} Point"
             out[-1].add(para, text, 3)
             trace.append((para, text, "heading"))
+        elif number == considerations and _END.match(plain):
+            trace.append((para, para.text, "dropped"))
+        elif number == considerations and (slug := PIECES.get(plain.rstrip("."))):
+            label = _title(plain.rstrip("."))
+            section = _Section(slug, label, label)
+            out.append(section)
+            section.add(para, label, 1)
+            trace.append((para, label, "heading"))
+        elif number == considerations and out[-1].key in PIECES.values() and (
+                _PRAYER_HEAD.match(plain) or _NUMBERED.match(plain)):
+            text = plain.rstrip(".")
+            if m := _NUMBERED.match(plain):
+                text = f"{m.group(1)}. {m.group(2)}"
+            out[-1].add(para, text, 2)
+            trace.append((para, text, "heading"))
+        elif number == considerations and _TAKEN_FROM.match(plain):
+            text = _text(para.text)
+            out[-1].add(para, text, EPIGRAPH)
+            trace.append((para, text, "epigraph"))
         elif _AFFECTIONS.match(plain) and number:
             text = plain.rstrip(".")
             out[-1].add(para, text, 3)
@@ -332,10 +373,12 @@ def build_document(data: dict | None = None) -> Document:
                 f"{chapter_key}{PIECE_MARK}p{first + 1}"
                 + (f"-{seen[first]}" if seen[first] > 1 else ""))
             content = "\n\n".join(clean_text(q) for q in body.split("\n\n"))
-            # The Object of the Work's heading is its label (H8).
+            # A level-1 heading that is its section's label (the Object of the Work, the
+            # pieces after the Considerations) says so (H8).
             marks = [mark(a, b, role=EPIGRAPH) if heads[content[a:b]] == EPIGRAPH
                      else mark(a, b, level=heads[content[a:b]],
-                               chapter_title=content[a:b] == "Object of the Work")
+                               chapter_title=(heads[content[a:b]] == 1
+                                              and content[a:b] == section.label))
                      for a, b in paragraphs(content) if content[a:b] in heads]
             passage = Passage(
                 content=content,
