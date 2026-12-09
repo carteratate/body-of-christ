@@ -21225,6 +21225,44 @@
   "added_on": "2026-11-28"
  },
  {
+  "id": "rm-19501",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "282e26ed-f388-544c-9b52-0b841b64fbd0",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 213
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-19502",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "282e26ed-f388-544c-9b52-0b841b64fbd0",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 5860
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
   "id": "rm-14026",
   "scope": "class",
   "collection": "church-fathers",
@@ -24508,6 +24546,44 @@
   "span": {
    "rule": "common._p_text_without_notes",
    "count": 20
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-19203",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "43bb63fa-cd01-5d77-b4ba-dd1a3371a001",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 253
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-19206",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "43bb63fa-cd01-5d77-b4ba-dd1a3371a001",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 1985
   },
   "judgment": null,
   "added_by": "5.6a",
@@ -31512,6 +31588,25 @@
   "judgment": null,
   "added_by": "1.8a",
   "added_on": "2026-11-10"
+ },
+ {
+  "id": "rm-19204",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "6ee02613-3246-5295-8f23-28af744e4e79",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 4
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
  },
  {
   "id": "rm-11664",
@@ -66837,7 +66932,7 @@
   "church_act": null,
   "span": {
    "rule": "ingest.editorial.classify_lines (heading)",
-   "count": 175
+   "count": 183
   },
   "judgment": null,
   "added_by": "5.6a",
@@ -66856,7 +66951,7 @@
   "church_act": null,
   "span": {
    "rule": "common._p_text_without_notes",
-   "count": 3168
+   "count": 3163
   },
   "judgment": null,
   "added_by": "5.6a",
@@ -71732,6 +71827,82 @@
   "judgment": null,
   "added_by": "5.6a",
   "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-19205",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "eebb4b1e-2d95-5f73-848f-1051c182ba11",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 26
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-19207",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "eebb4b1e-2d95-5f73-848f-1051c182ba11",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 552
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-19201",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "eebb4b1e-2d95-5f73-848f-1051c182ba11",
+  "anchor": "iv.xiii/from-p62",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "34d26a238ca4570cda793b55aee7679af40d94c8",
+   "excerpt": "* * * * * * * *"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-19202",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "eebb4b1e-2d95-5f73-848f-1051c182ba11",
+  "anchor": "iv.xiii/from-p62",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "4a73d5717cf76f3da6177e140ea5d599bc1707f7",
+   "excerpt": "[The remainder of the Homily is wanting in all the manuscripts. It seems also that St. Augustin was hindered from compl…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
  },
  {
   "id": "rm-17983",

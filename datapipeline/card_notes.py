@@ -608,6 +608,9 @@ DOCUMENT_NOTES: dict[str, tuple[Note, ...]] = {
     "papal-documents/exsurge-domine": (overview(
         f"Only the condemned propositions and the censure are given; the rest of the bull "
         f"is {NOT_AVAILABLE}.", "incomplete"),),
+    # Its translator "revised, rearranged, and … abridged" it (Introduction, 1883; 5.6c).
+    "medieval/theologians-sinnersguide00luis-sinners-guide": (caution(
+        "incomplete", "This translation is revised and abridged."),),
 }
 
 # The translator of each scanned edition a council takes passages from (the passage's
@@ -712,6 +715,9 @@ _TRANSLATIONS = {
     # The commentary on Galatians: its Oxford translator "conceals his name" (NPNF1-13, 5.6a).
     "Oxford translation, revised by Gross Alexander (1889)":
         "Oxford translation, revised by Gross Alexander (1889)",
+    # The Expositions on the Psalms: the Oxford translation, which Coxe condensed (NPNF1-08, 5.6a).
+    "Oxford translation, condensed by A. Cleveland Coxe (1888)":
+        "Oxford translation, condensed by A. Cleveland Coxe (1888)",
     # The Cloud's and Hilton's texts are edited Middle English, not translations (5.6b).
     "Edited by Evelyn Underhill (1922)": "Edited by Evelyn Underhill (1922)",
     "Edited by Edmund G. Gardner (1910)": "Edited by Edmund G. Gardner (1910)",
