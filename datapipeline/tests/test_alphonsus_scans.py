@@ -278,3 +278,19 @@ def test_a_passage_with_two_markers_is_refused():
         "gap": {"metadata": {"scan_id": "other"}, "passages": []}}
     with pytest.raises(ValueError, match="2 markers"):
         A.read_volume(vol, texts)
+
+
+def test_a_section_the_print_gives_no_heading_takes_the_one_supplied():
+    texts = {WAY.work: {"metadata": {"scan_id": "main"}, "passages": [
+        {"id": "0001", "pages": ["5"], "text": "TO THE INCARNATE WORD,\n\nFIRST.\n\nOn."}]}}
+    outline = [
+        {"kind": "section", "key": "dedication", "label": "Dedication", "paras": [],
+         "show": ["Dedication"]},
+        {"kind": "section", "key": "first", "label": "First", "paras": ["FIRST."],
+         "show": ["First"]}]
+    out = A.sections(WAY, A.read_volume(WAY, texts), outline)
+    assert [(s.key, s.paragraphs, s.heads, s.pages) for s in out] == [
+        ("dedication", ["Dedication", "TO THE INCARNATE WORD,"], {0: 1}, ["5"]),
+        ("first", ["First", "On."], {0: 1}, ["5"])]
+    with pytest.raises(ValueError, match="prints nothing"):
+        A.sections(WAY, A.read_volume(WAY, texts), [{"kind": "head", "paras": []}])

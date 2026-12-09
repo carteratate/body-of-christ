@@ -362,6 +362,20 @@ def sections(volume: Volume, data: dict, outline: list[dict] | None = None,
     while k < len(paras):
         entry = outline[i] if i < len(outline) else None
         printed = entry["paras"] if entry else []
+        if entry and not printed:
+            # A section the print gives no heading (the Dedication's inscription): its
+            # `show` is the heading supplied, set on the section's first paragraph's page.
+            if entry["kind"] != "section" or not entry.get("show"):
+                raise ValueError(f"{volume.title}: outline entry {i} prints nothing")
+            out.append(_Section(entry["key"], entry["label"],
+                                entry.get("short", entry["label"])))
+            for p, t, lv in held:
+                out[-1].add(p, t, lv)
+            held.clear()
+            for text in entry["show"]:
+                out[-1].add(paras[k], text, entry.get("level", 1))
+            i += 1
+            continue
         if entry and [p.text for p in paras[k:k + len(printed)]] == printed:
             shown = entry.get("show", printed)
             kind, level = entry["kind"], entry.get("level", 1)
