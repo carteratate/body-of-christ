@@ -532,6 +532,10 @@ describe("passage voice (corpus cleanup 2.4d)", () => {
     expect(await decodedVoice("rejected")).toBe("rejected");
   });
 
+  it("decodes a condemned passage (5.6a)", async () => {
+    expect(await decodedVoice("condemned")).toBe("condemned");
+  });
+
   it("treats an absent or unknown voice as none, never failing the passage", async () => {
     expect(await decodedVoice(undefined)).toBeNull();
     expect(await decodedVoice("affirmed")).toBeNull();

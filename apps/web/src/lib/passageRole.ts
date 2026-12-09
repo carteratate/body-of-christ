@@ -66,3 +66,22 @@ export function rejectedLabel(source: {
   if (source.voice !== "rejected") return null;
   return source.unit_label?.trim() || "Rejected position";
 }
+
+/** A passage set off in another voice: which voice, and the label above it. */
+export type VoiceCaption = { voice: "rejected" | "condemned"; label: string };
+
+/**
+ * The caption for a passage in either voice, or null for one in neither: a rejected
+ * position (above), or a document by a writer the Church condemned that a history
+ * records (`voice: "condemned"`, 5.6a), labelled with its `unit_label` ("Letter of Arius
+ * to Eusebius of Nicomedia").
+ */
+export function voiceCaption(source: {
+  voice?: string | null;
+  unit_label?: string | null;
+}): VoiceCaption | null {
+  const rejected = rejectedLabel(source);
+  if (rejected) return { voice: "rejected", label: rejected };
+  if (source.voice !== "condemned") return null;
+  return { voice: "condemned", label: source.unit_label?.trim() || "Document by a condemned writer" };
+}

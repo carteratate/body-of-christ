@@ -20,7 +20,7 @@ import {
 import { AttachedPassage } from "./AttachedPassage";
 import { RelevanceExplanation } from "./RelevanceExplanation";
 import { canonicalCollectionKey, getCollectionMeta } from "@/lib/collections";
-import { displayRole, opensWithRole, rejectedLabel } from "@/lib/passageRole";
+import { displayRole, opensWithRole, voiceCaption } from "@/lib/passageRole";
 import { RejectedVoice, RoleCaption } from "@/components/common/RejectedVoice";
 import { stripVerseMarkers } from "@/lib/verse-markers";
 import { contentWithMarkers, footnotesCopyText, parseFootnotes } from "@/lib/footnotes";
@@ -234,7 +234,8 @@ function CurrentChunkCard({ result, index, searchId, token, isGuest = false, onE
   const role = displayRole(collection, source.unit_label, reference);
   // A position the document rejects (2.4d): marked in the opened card, above the text,
   // and in brackets in the copied citation. The collapsed header stays as it was.
-  const rejected = rejectedLabel(source);
+  const voice = voiceCaption(source);
+  const rejected = voice?.label ?? null;
 
   const collectionMeta = getCollectionMeta(collection);
   const color = collectionMeta?.color ?? "var(--color-brand-accent)";
@@ -481,7 +482,7 @@ function CurrentChunkCard({ result, index, searchId, token, isGuest = false, onE
           )}
           {result.status === "moved" && <MovedNote kind={result.redirect?.kind} />}
           {!rejected && role && !opensWithRole(content, role) && <RoleCaption role={role} />}
-          <RejectedVoice label={rejected}><PassageText content={content} footnotes={footnotes} headings={headings} /></RejectedVoice>
+          <RejectedVoice caption={voice} recordedBy={author}><PassageText content={content} footnotes={footnotes} headings={headings} /></RejectedVoice>
           <PassageNotes footnotes={footnotes} />
           {attached?.relation === "answered_by" && (
             <AttachedPassage context={attached} color={color} rgb={rgb} />

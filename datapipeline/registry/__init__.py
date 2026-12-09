@@ -52,8 +52,9 @@ ANCHOR_SCHEME = 2
 
 WORK_STATUSES = ("active", "removed", "moved")
 PASSAGE_STATUSES = ("active", "retired", "redirected")
-# Passage voice (D5): None is the document's own voice.
-VOICES = ("rejected",)
+# Passage voice (D5): None is the document's own voice; `condemned` (5.6a) is a condemned
+# writer's document a history records (`registry.rejected_voice`).
+VOICES = ("rejected", "condemned")
 # The only list of removal reasons (D11). `rolled-back` is reserved for the tombstones
 # 2.2w's rollback writes; it never appears in removals.json.
 REMOVAL_REASONS = ("rule-a", "rule-b", "rule-c", "rule-g-editorial", "note-split-off",

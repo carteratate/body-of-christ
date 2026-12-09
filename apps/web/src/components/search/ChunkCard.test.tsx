@@ -846,6 +846,16 @@ describe("ChunkCard rejected voice (corpus cleanup 2.4d)", () => {
     expect(screen.queryByText(LABEL)).toBeNull();
   });
 
+  it("captions a condemned writer's document with the history's author (5.6a)", async () => {
+    const label = "Letter of Arius to Eusebius of Nicomedia";
+    renderResult(condemned({ voice: "condemned", unit_label: label, author: "Socrates Scholasticus",
+                             collection: "church-fathers" }));
+    await userEvent.click(screen.getByRole("button", { expanded: false }));
+    expect(screen.getByText(label).closest("p")!.textContent).toBe(
+      `${label} · by a writer the Church condemned; recorded by Socrates Scholasticus`);
+    expect(screen.getByText(TEXT).closest("[data-voice='condemned']")).not.toBeNull();
+  });
+
   it("sets the opened text off as a quotation under a caption naming whose it is", async () => {
     renderResult(condemned());
     await userEvent.click(screen.getByRole("button", { expanded: false }));

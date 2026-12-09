@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { displayRole, opensWithRole, rejectedLabel } from "./passageRole";
+import { displayRole, opensWithRole, rejectedLabel, voiceCaption } from "./passageRole";
 
 describe("displayRole", () => {
   it("names a Summa objection, which reads as a flat assertion without it", () => {
@@ -74,5 +74,18 @@ describe("opensWithRole", () => {
 
   it("needs the whole role, not a word that begins with it", () => {
     expect(opensWithRole("I answer thatched roofs", "I answer that")).toBe(false);
+  });
+});
+
+describe("voiceCaption", () => {
+  it("captions both voices and nothing else", () => {
+    expect(voiceCaption({ voice: "rejected", unit_label: "Objection 1" }))
+      .toEqual({ voice: "rejected", label: "Objection 1" });
+    expect(voiceCaption({ voice: "condemned", unit_label: " Letter of Arius to Eusebius of Nicomedia " }))
+      .toEqual({ voice: "condemned", label: "Letter of Arius to Eusebius of Nicomedia" });
+    expect(voiceCaption({ voice: "condemned", unit_label: null }))
+      .toEqual({ voice: "condemned", label: "Document by a condemned writer" });
+    expect(voiceCaption({ voice: null, unit_label: "Objection 1" })).toBeNull();
+    expect(voiceCaption({ voice: "heretic", unit_label: "x" })).toBeNull();
   });
 });

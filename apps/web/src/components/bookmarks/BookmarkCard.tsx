@@ -19,7 +19,7 @@ import { certaintyTag, formatAttribution, formatDate, sourceCreditOf, withoutAut
 import { parseTombstone } from "@/lib/corpus-lifecycle";
 import { PassageNotes, PassageText } from "@/components/common/PassageText";
 import { RejectedVoice } from "@/components/common/RejectedVoice";
-import { rejectedLabel } from "@/lib/passageRole";
+import { voiceCaption } from "@/lib/passageRole";
 
 const NOTE_MAX = 3000;
 
@@ -84,7 +84,8 @@ export function BookmarkCard({ bookmark, token, onRemove, onNoteUpdated, showToa
     ? formatAttribution(source.author, source.facts, source.passage_author, { work: source.facts?.work_title ?? document_title })
     : null;
   // A position the document rejects (2.4d): labelled above the text and in the copy.
-  const rejected = rejectedLabel(source);
+  const voice = voiceCaption(source);
+  const rejected = voice?.label ?? null;
   // A removed passage shows why, and no text; the user's note stays (2.4a, 2.4b).
   const tombstone = bookmark.status === "removed" ? parseTombstone(bookmark.tombstone) : null;
 
@@ -236,7 +237,7 @@ export function BookmarkCard({ bookmark, token, onRemove, onNoteUpdated, showToa
       ) : (
         <>
           {bookmark.status === "moved" && <MovedNote kind={bookmark.redirect?.kind} />}
-          <RejectedVoice label={rejected}><PassageText content={content} footnotes={footnotes} headings={headings} /></RejectedVoice>
+          <RejectedVoice caption={voice} recordedBy={source.author}><PassageText content={content} footnotes={footnotes} headings={headings} /></RejectedVoice>
           <PassageNotes footnotes={footnotes} />
           <PassageFacts
             facts={source.facts}
