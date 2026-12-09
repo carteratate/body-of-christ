@@ -3331,6 +3331,17 @@
  },
  {
   "collection": "church-fathers",
+  "path": "church-fathers/selectlibraryofn10auguuoft/selectlibraryofn10auguuoft_djvu.xml",
+  "sha256": "f5ac920b83c568a03bb4f22d5f7dbd4e89e93388c092b56a441c8935b428ea08",
+  "bytes": 41151259,
+  "url": "https://archive.org/download/selectlibraryofn10auguuoft/selectlibraryofn10auguuoft_djvu.xml",
+  "acquired": "2026-12-07",
+  "hashed_on": "2026-12-08",
+  "role": "vendored-unregistered",
+  "note": "a 5.6a scan (NPNF1-10, Toronto copy): Chrysostom's Homilies on Matthew LIII, LIV, LVIII and LXXIX, which CCEL's transcription lacks, read through the OCR tool"
+ },
+ {
+  "collection": "church-fathers",
   "path": "church-fathers/third-century-2.xml",
   "sha256": "a0623805b4c825198bf4542a4976c58f755808a531fb72b7cb481633ebb59744",
   "bytes": 5795506,
