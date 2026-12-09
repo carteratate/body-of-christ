@@ -182,3 +182,18 @@ def test_a_fix_that_adds_a_paragraph_keeps_each_paragraphs_setting_and_page():
     assert carry_paragraphs(["339", "340", "341"], old, new,
                             lambda values, i: values[min(i, len(values) - 1)]) == [
         "339", "340", "340", "341"]
+
+
+def test_after_heading_keeps_a_first_paragraph_set_before_any_page_marker(tmp_path):
+    path = tmp_path / "page.htm"
+    path.write_text("""<html><body>
+<h2>DISCOURSE II.</h2>
+<blockquote><p>A summary of the discourse.</p></blockquote>
+<p>1. Have you seen the rich man?</p>
+<p>And again <A NAME="p20"><SPAN CLASS=pb>|20</SPAN></A> he says.</p>
+<hr>
+</body></html>""", encoding="utf-8")
+    paras, _, _ = read_pearse(path, 1, "19", start_at="after-heading")
+    assert [p.text for p in paras] == ["1. Have you seen the rich man?", "And again he says."]
+    # The default rule starts one block before the first marker and loses it.
+    assert "1. Have you seen the rich man?" not in [p.text for p in read_pearse(path)[0]]
