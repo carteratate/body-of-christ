@@ -12,7 +12,7 @@ import rights_inventory as R
 ENTRIES = R.load()
 # md5 of the sorted document IDs of a master build, joined with commas: the 421 live
 # documents as of 0.2. A PR that changes the published document set updates it on purpose.
-LIVE_DOCUMENT_IDS_MD5 = "87fbeb06dcefe311ef06b448c94f3d80"   # 1045: 5.6c adds Louis of Granada's The Sinner's Guide (Noonan, 1885) to #640's 1044
+LIVE_DOCUMENT_IDS_MD5 = "5711a1bab5369cefaf7597268d67e1c4"   # 1046: 5.6c adds Louis of Granada's The Sinner's Guide (Noonan, 1885) to master's 1045
 
 
 def test_every_entry_has_required_fields_and_known_status():

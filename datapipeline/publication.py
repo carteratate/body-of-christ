@@ -84,6 +84,7 @@ SOURCE_BUILDS: dict[str, SourceAdapter] = {
                           + _build_from("bernard_scans", "build_documents")
                           + _build_from("bonaventure_scans", "build_documents")
                           + _build_from("bellarmine_scans", "build_documents")
+                          + _build_from("bernard_canticle_scans", "build_documents")
                           + _build_from("alphonsus_scans", "build_documents")
                           + _build_from("granada_scans", "build_documents")),
     "papal-documents": lambda: _build_from("papal_documents", "build_documents"),

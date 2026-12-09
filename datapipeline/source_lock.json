@@ -11034,6 +11034,50 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/stbernardssermon01bern/stbernardssermon01bern_djvu.xml",
+  "sha256": "1aa4a8544b29e38a1b89427985cf0780f952f6d7debad2bca43bd9f016208e3a",
+  "bytes": 12647881,
+  "url": "https://archive.org/download/stbernardssermon01bern/stbernardssermon01bern_djvu.xml",
+  "acquired": "2026-12-07",
+  "hashed_on": "2026-12-07",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/stbernardssermon01bern/stbernardssermon01bern_page_numbers.json",
+  "sha256": "285595c16c823711808cf200d8aa96492c227e7e71b7c1fe7e3e192092617538",
+  "bytes": 90791,
+  "url": "https://archive.org/download/stbernardssermon01bern/stbernardssermon01bern_page_numbers.json",
+  "acquired": "2026-12-07",
+  "hashed_on": "2026-12-07",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/stbernardssermon02bern/stbernardssermon02bern_djvu.xml",
+  "sha256": "31a46b6dd33052920812ff7d0439db2183bf98b9d1c93952755dea2919636914",
+  "bytes": 13605192,
+  "url": "https://archive.org/download/stbernardssermon02bern/stbernardssermon02bern_djvu.xml",
+  "acquired": "2026-12-07",
+  "hashed_on": "2026-12-07",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/stbernardssermon02bern/stbernardssermon02bern_page_numbers.json",
+  "sha256": "3a13cab34cc80499dfd3ae54bcc21f2e38fc3322bda162e4651ef05ce84dc1da",
+  "bytes": 95320,
+  "url": "https://archive.org/download/stbernardssermon02bern/stbernardssermon02bern_page_numbers.json",
+  "acquired": "2026-12-07",
+  "hashed_on": "2026-12-07",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/suso-susolife.xml",
   "sha256": "dba92c1bfba569c87af2fae2dce78d77ddb0bf2e87def3feb70716e12e0f7bb7",
   "bytes": 475872,
