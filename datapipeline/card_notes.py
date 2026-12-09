@@ -608,6 +608,9 @@ DOCUMENT_NOTES: dict[str, tuple[Note, ...]] = {
     "papal-documents/exsurge-domine": (overview(
         f"Only the condemned propositions and the censure are given; the rest of the bull "
         f"is {NOT_AVAILABLE}.", "incomplete"),),
+    # Its translator "revised, rearranged, and … abridged" it (Introduction, 1883; 5.6c).
+    "medieval/theologians-sinnersguide00luis-sinners-guide": (caution(
+        "incomplete", "This translation is revised and abridged."),),
 }
 
 # The translator of each scanned edition a council takes passages from (the passage's
