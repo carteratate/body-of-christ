@@ -43444,5 +43444,680 @@
   "find": "might be known. Theophyl. But He",
   "replace": "might be known.\n\nTheophyl. But He",
   "why": "p. 780: new quotation opens with the name in the text line; split into its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "1045",
+  "find": "Aus- Aug. Or because",
+  "replace": "Aug. Or because",
+  "why": "p. 780: margin name \"Aug.\" leaked as \"Aus-\" before the text's name; removed. Checked against the page image."
+ },
+ {
+  "passage": "1045",
+  "find": "go far-P' ther,",
+  "replace": "go farther,",
+  "why": "p. 780: line-end hyphen joined (\"far-/ther\"); stray OCR \"P'\" removed. Checked against the page image."
+ },
+ {
+  "passage": "1045",
+  "find": "communicates in all 6. good",
+  "replace": "communicates in all good",
+  "why": "p. 780: margin reference \"Gal. 6, 6.\" leaked; removed. Checked against the page image."
+ },
+ {
+  "passage": "1045",
+  "find": "they know in 2, the breaking",
+  "replace": "they know in the breaking",
+  "why": "p. 780: margin reference \"Rom. 2, 13.\" leaked; removed. Checked against the page image."
+ },
+ {
+  "passage": "1045",
+  "find": "justified. Greg. Gkeg. Whoever",
+  "replace": "justified.\n\nGreg. Whoever",
+  "why": "p. 780: new printed paragraph opening \"Greg.\"; doubled name (margin copy misread \"Gkeg.\") reduced to one. Checked against the page image."
+ },
+ {
+  "passage": "1045",
+  "find": "their sight. Theophyl. For He",
+  "replace": "their sight.\n\nTheophyl. For He",
+  "why": "p. 780: new quotation opens with the name in the text line; split into its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "1045",
+  "find": "the Scriptures? Origen. By",
+  "replace": "the Scriptures?\n\nOrigen. By",
+  "why": "p. 780: new quotation opens with the name in the text line; split into its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "1045",
+  "find": "love of God. Greg. Greg. By the word which is heard the spirit is kindled, in°Ev. tne cm^ °f dulness",
+  "replace": "love of God.\n\nGreg. By the word which is heard the spirit is kindled, the chill of dulness",
+  "why": "p. 780: new quotation opens with the name in the text line; split into its own paragraph; doubled name (margin copy) reduced to one; margin \"Hom. 10. in Ev.\" leaked and garbled \"the chill of\"; restored from the image. Checked against the page image."
+ },
+ {
+  "passage": "1045",
+  "find": "to the fire. Theophyl. Their",
+  "replace": "to the fire.\n\nTheophyl. Their",
+  "why": "p. 780: new quotation opens with the name in the text line; split into its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "1046",
+  "find": "appeared to Simon. Bede. It",
+  "replace": "appeared to Simon.\n\nBede. It",
+  "why": "p. 781: new quotation opens with the name in the text line; split into its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "1046",
+  "find": "mention. Chrys. For He did not shew Him-\n\nself",
+  "replace": "mention.\n\nChrys. For He did not shew Himself",
+  "why": "p. 781: new quotation opens with the name in the text line; split into its own paragraph; OCR blank line inside a printed paragraph (no indent in print); joined, line-end hyphen removed. Checked against the page image."
+ },
+ {
+  "passage": "1046",
+  "find": "pre-\n\npared",
+  "replace": "prepared",
+  "why": "p. 781: OCR blank line inside a printed paragraph (no indent in print); joined, line-end hyphen removed. Checked against the page image."
+ },
+ {
+  "passage": "1046",
+  "find": "He was knoion of them in breaking of bread. Aug. But",
+  "replace": "He was known of them in breaking of bread.\n\nAug. But",
+  "why": "p. 781: \"known\" misread; new quotation opens with the name in the text line; split into its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "1047",
+  "continues": true,
+  "why": "p. 781: it starts mid-word (verse 37 \"sup-/posed\"), continuing 1046's last paragraph, verse 37. Checked against the page image."
+ },
+ {
+  "passage": "1047",
+  "find": "pub-\n\nlished",
+  "replace": "published",
+  "why": "p. 782: OCR blank line inside a printed paragraph (no indent in print); joined, line-end hyphen removed. Checked against the page image."
+ },
+ {
+  "passage": "1047",
+  "find": "man-\n\nner",
+  "replace": "manner",
+  "why": "p. 782: OCR blank line inside a printed paragraph (no indent in print); joined, line-end hyphen removed. Checked against the page image."
+ },
+ {
+  "passage": "1047",
+  "find": "the midst of them. de Aug. This manifestation of our Lord after His resurrec- 25. tion, John also relates. But when John says that the Apo-\n\nstle",
+  "replace": "the midst of them.\n\nAug. This manifestation of our Lord after His resurrection, John also relates. But when John says that the Apostle",
+  "why": "p. 782: margin \"Aug. de Con. Ev. l. iii. c. 25.\" leaked as \"de\" and \"25.\"; removed; new quotation opens with the name in the text line; split into its own paragraph; line-end hyphens joined; OCR blank line inside a printed paragraph (no indent in print); joined, line-end hyphen removed. Checked against the page image."
+ },
+ {
+  "passage": "1047",
+  "find": "suffi-\n\nciently",
+  "replace": "sufficiently",
+  "why": "p. 782: OCR blank line inside a printed paragraph (no indent in print); joined, line-end hyphen removed. Checked against the page image."
+ },
+ {
+  "passage": "1048",
+  "find": "ac-\n\ncomplished",
+  "replace": "accomplished",
+  "why": "p. 782: OCR blank line inside a printed paragraph (no indent in print); joined, line-end hyphen removed. Checked against the page image."
+ },
+ {
+  "passage": "1048",
+  "find": "before other things. Ambrose. Therefore",
+  "replace": "before other things.\n\nAmbrose. Therefore",
+  "why": "p. 783: new quotation opens with the name in the text line; split into its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "1049",
+  "continues": true,
+  "why": "p. 783: it starts mid-word (\"pre-/sents\"), continuing 1048's Ambrose quotation. Checked against the page image."
+ },
+ {
+  "passage": "1049",
+  "find": "through fear. Greek Ex. Nor",
+  "replace": "through fear.\n\nGreek Ex. Nor",
+  "why": "p. 783: new quotation opens with the name in the text line; split into its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "1049",
+  "find": "the disciples. Ambrose. But afterwards",
+  "replace": "the disciples.\n\nAmbrose. But afterwards",
+  "why": "p. 783: new quotation opens with the name in the text line; split into its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "1049",
+  "find": "the mountain. Euseb. For",
+  "replace": "the mountain.\n\nEuseb. For",
+  "why": "p. 783: new quotation opens with the name in the text line; split into its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "1049",
+  "find": "Taul made mention",
+  "replace": "Paul made mention",
+  "why": "p. 783: \"Paul\" misread. Checked against the page image."
+ },
+ {
+  "passage": "1049",
+  "find": "explanation is,~that",
+  "replace": "explanation is, that",
+  "why": "p. 783: stray mark before \"that\" (a speck in print) removed. Checked against the page image."
+ },
+ {
+  "passage": "1049",
+  "find": "in the Acts. Aug. But that",
+  "replace": "in the Acts.\n\nAug. But that",
+  "why": "p. 783: new quotation opens with the name in the text line; split into its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "1049",
+  "find": "by which it meaus \" manifestation,\"",
+  "replace": "by which it means \"manifestation,\"",
+  "why": "p. 783: \"means\" misread; space after opening quotation mark removed. Checked against the page image."
+ },
+ {
+  "passage": "1050",
+  "continues": true,
+  "why": "p. 783: it starts mid-word (\"re-/vealed\"), continuing 1049's Aug. quotation. Checked against the page image."
+ },
+ {
+  "passage": "1050",
+  "find": "eter-\n\nnity",
+  "replace": "eternity",
+  "why": "p. 783: OCR blank line inside a printed paragraph (no indent in print); joined, line-end hyphen removed. Checked against the page image."
+ },
+ {
+  "passage": "1050",
+  "find": "And He Greg. said to them, Peace be unto you; I am He, fear not. Greg. Naz. Let",
+  "replace": "And He said to them, Peace be unto you; I am He, fear not.\n\nGreg. Naz. Let",
+  "why": "p. 784: margin name \"Greg.\" leaked into the Gospel words; removed; new quotation opens with the name in the text line; split into its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "1050",
+  "find": "to be of God, 7. as it is said",
+  "replace": "to be of God, as it is said",
+  "why": "p. 784: margin reference \"Phil. 4, 7.\" leaked; removed. Checked against the page image."
+ },
+ {
+  "passage": "1050",
+  "find": "of it, as Eph.2,14. He is our peace",
+  "replace": "of it, as He is our peace",
+  "why": "p. 784: margin reference \"Eph. 2, 14.\" leaked; removed. Checked against the page image."
+ },
+ {
+  "passage": "1050",
+  "find": "peace-\n\nful",
+  "replace": "peaceful",
+  "why": "p. 784: OCR blank line inside a printed paragraph (no indent in print); joined, line-end hyphen removed. Checked against the page image."
+ },
+ {
+  "passage": "1051",
+  "find": "sup-\n\nposed that",
+  "replace": "supposed that",
+  "why": "p. 784: OCR blank line inside a printed paragraph (no indent in print); joined, line-end hyphen removed. Checked against the page image."
+ },
+ {
+  "passage": "1051",
+  "find": "the Apo-\n\nstles was the heresy of the Manichfeans. Ambrose. But persuaded by the example of their virtues, we can not be-\n\nlieve",
+  "replace": "the Apostles was the heresy of the Manichæans.\n\nAmbrose. But persuaded by the example of their virtues, we can not believe",
+  "why": "p. 784: OCR blank line inside a printed paragraph (no indent in print); joined, line-end hyphen removed; \"Manichæans\" misread; new quotation opens with the name in the text line; split into its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "1051",
+  "find": "be-\n\nlieved",
+  "replace": "believed",
+  "why": "p. 784: OCR blank line inside a printed paragraph (no indent in print); joined, line-end hyphen removed. Checked against the page image."
+ },
+ {
+  "passage": "1051",
+  "find": "His body. Theophyl. Because",
+  "replace": "His body.\n\nTheophyl. Because",
+  "why": "pp. 784–785: new quotation opens with the name in the text line; split into its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "1051",
+  "find": "in your hearts? Bede. What",
+  "replace": "in your hearts?\n\nBede. What",
+  "why": "p. 785: new quotation opens with the name in the text line; split into its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "1051",
+  "find": "resur-\n\nrection",
+  "replace": "resurrection",
+  "why": "p. 785: OCR blank line inside a printed paragraph (no indent in print); joined, line-end hyphen removed. Checked against the page image."
+ },
+ {
+  "passage": "1051",
+  "find": "de-\n\nscends",
+  "replace": "descends",
+  "why": "p. 785: OCR blank line inside a printed paragraph (no indent in print); joined, line-end hyphen removed. Checked against the page image."
+ },
+ {
+  "passage": "1051",
+  "find": "worthless plants. Cyril. Here",
+  "replace": "worthless plants.\n\nCyril. Here",
+  "why": "p. 785: new quotation opens with the name in the text line; split into its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "1052",
+  "find": "afterwards did believe. Cyril. Now",
+  "replace": "afterwards did believe.\n\nCyril. Now",
+  "why": "p. 785: new quotation opens with the name in the text line; split into its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "1052",
+  "find": "it is I Myself. Theophyl. But He adds",
+  "replace": "it is I Myself.\n\nTheophyl. But He adds",
+  "why": "p. 785: new quotation opens with the name in the text line; split into its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "1053",
+  "continues": true,
+  "why": "p. 786: its first paragraph runs on from 1052's Ambrose quotation (\"handled is the / body.\", no indent in print). Checked against the page image."
+ },
+ {
+  "passage": "1053",
+  "find": "vol. III. 3 E body.",
+  "replace": "body.",
+  "why": "p. 785: signature \"VOL. III. 3 E\" at the foot of p. 785 removed. Checked against the page image."
+ },
+ {
+  "passage": "1053",
+  "find": "His bodily Greg. resurrection, Christ passed through the shut doors. Greg. For",
+  "replace": "His bodily resurrection, Christ passed through the shut doors.\n\nGreg. For",
+  "why": "p. 786: margin name \"Greg.\" leaked; removed; new quotation opens with the name in the text line; split into its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "1053",
+  "find": "mani-\n\nfesting",
+  "replace": "manifesting",
+  "why": "p. 786: OCR blank line inside a printed paragraph (no indent in print); joined, line-end hyphen removed. Checked against the page image."
+ },
+ {
+  "passage": "1053",
+  "find": "resurrec-\n\ntion",
+  "replace": "resurrection",
+  "why": "p. 786: OCR blank line inside a printed paragraph (no indent in print); joined, line-end hyphen removed. Checked against the page image."
+ },
+ {
+  "passage": "1054",
+  "find": "before them. 44. And",
+  "replace": "before them.\n\n44. And",
+  "why": "p. 786: verse 44 is its own printed verse; split. Checked against the page image."
+ },
+ {
+  "passage": "1054",
+  "find": "body-winch had",
+  "replace": "body which had",
+  "why": "p. 787: \"which\" misread. Checked against the page image."
+ },
+ {
+  "passage": "1054",
+  "find": "something to eat. Greg. Nyss. By",
+  "replace": "something to eat.\n\nGreg. Nyss. By",
+  "why": "p. 787: new quotation opens with the name in the text line; split into its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "1054",
+  "find": "re-\n\nmained, but after",
+  "replace": "remained, but after",
+  "why": "p. 787: OCR blank line inside a printed paragraph (no indent in print); joined, line-end hyphen removed. Checked against the page image."
+ },
+ {
+  "passage": "1054",
+  "find": "broiled fishj and a honeycomb. Bede. To convey there-\n\nfore",
+  "replace": "broiled fish, and a honeycomb.\n\nBede. To convey therefore",
+  "why": "p. 787: comma misread; new quotation opens with the name in the text line; split into its own paragraph; OCR blank line inside a printed paragraph (no indent in print); joined, line-end hyphen removed. Checked against the page image."
+ },
+ {
+  "passage": "1054",
+  "find": "lie condescends",
+  "replace": "He condescends",
+  "why": "p. 787: \"He\" misread. Checked against the page image."
+ },
+ {
+  "passage": "1054",
+  "find": "from power. Greek Ex. But",
+  "replace": "from power.\n\nGreek Ex. But",
+  "why": "p. 787: new quotation opens with the name in the text line; split into its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "1055",
+  "continues": true,
+  "why": "p. 787: it starts mid-word (\"de-/fective\"), continuing 1054's Greek Ex. quotation. Checked against the page image."
+ },
+ {
+  "passage": "1055",
+  "find": "re-\n\nmained",
+  "replace": "remained",
+  "why": "p. 787: OCR blank line inside a printed paragraph (no indent in print); joined, line-end hyphen removed. Checked against the page image."
+ },
+ {
+  "passage": "1055",
+  "find": "another substance. Bede. He",
+  "replace": "another substance.\n\nBede. He",
+  "why": "p. 787: new quotation opens with the name in the text line; split into its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "1055",
+  "find": "conde-\n\nscended",
+  "replace": "condescended",
+  "why": "p. 787: OCR blank line inside a printed paragraph (no indent in print); joined, line-end hyphen removed. Checked against the page image."
+ },
+ {
+  "passage": "1055",
+  "find": "in the human. Theophyl. The things",
+  "replace": "in the human.\n\nTheophyl. The things",
+  "why": "p. 788: new quotation opens with the name in the text line; split into its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "1056",
+  "find": "when I ivas yet",
+  "replace": "when I was yet",
+  "why": "p. 788: \"was\" misread. Checked against the page image."
+ },
+ {
+  "passage": "1056",
+  "find": "mor-\n\ntality",
+  "replace": "mortality",
+  "why": "p. 788: OCR blank line inside a printed paragraph (no indent in print); joined, line-end hyphen removed. Checked against the page image."
+ },
+ {
+  "passage": "1056",
+  "find": "ful-\n\nfilled which were written in the Law of Hoses, and in the de Prophets,",
+  "replace": "fulfilled which were written in the Law of Moses, and in the Prophets,",
+  "why": "p. 788: OCR blank line inside a printed paragraph (no indent in print); joined, line-end hyphen removed; \"Moses\" misread; margin \"Aug. de Con. Ev.\" leaked as \"de\"; removed. Checked against the page image."
+ },
+ {
+  "passage": "1056",
+  "find": "concerning Me. Aug. Let those c.l'l. then",
+  "replace": "concerning Me.\n\nAug. Let those then",
+  "why": "p. 788: new quotation opens with the name in the text line; split into its own paragraph; margin \"lib. i. c. 11.\" leaked; removed. Checked against the page image."
+ },
+ {
+  "passage": "1056",
+  "find": "whe-\n\nther",
+  "replace": "whether",
+  "why": "p. 788: OCR blank line inside a printed paragraph (no indent in print); joined, line-end hyphen removed. Checked against the page image."
+ },
+ {
+  "passage": "1056",
+  "find": "what was read. Theophyl. Otherwise",
+  "replace": "what was read.\n\nTheophyl. Otherwise",
+  "why": "p. 789: new quotation opens with the name in the text line; split into its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "1057",
+  "continues": true,
+  "why": "p. 789: it starts mid-word (\"per-/plexed\"), continuing 1056's Theophyl. quotation. Checked against the page image."
+ },
+ {
+  "passage": "1057",
+  "find": "of the Cross. Bede. But Christ",
+  "replace": "of the Cross.\n\nBede. But Christ",
+  "why": "p. 789: new quotation opens with the name in the text line; split into its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "1057",
+  "find": "among all nations. Euseb. For",
+  "replace": "among all nations.\n\nEuseb. For",
+  "why": "p. 789: new quotation opens with the name in the text line; split into its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "1057",
+  "find": "re-\n\nmission",
+  "replace": "remission",
+  "why": "p. 789: OCR blank line inside a printed paragraph (no indent in print); joined, line-end hyphen removed. Checked against the page image."
+ },
+ {
+  "passage": "1057",
+  "find": "per-\n\nformed",
+  "replace": "performed",
+  "why": "pp. 789–790: OCR blank line inside a printed paragraph (no indent in print); joined, line-end hyphen removed. Checked against the page image."
+ },
+ {
+  "passage": "1058",
+  "continues": true,
+  "why": "p. 790: it starts mid-word (\"bap-/tism\"), continuing 1057's Theophyl. quotation. Checked against the page image."
+ },
+ {
+  "passage": "1058",
+  "find": "Gen-\n\ntiles",
+  "replace": "Gentiles",
+  "why": "p. 790: OCR blank line inside a printed paragraph (no indent in print); joined, line-end hyphen removed. Checked against the page image."
+ },
+ {
+  "passage": "1058",
+  "find": "com-\n\nmanded",
+  "replace": "commanded",
+  "why": "p. 790: OCR blank line inside a printed paragraph (no indent in print); joined, line-end hyphen removed. Checked against the page image."
+ },
+ {
+  "passage": "1058",
+  "find": "Jerusalem, but 2. be finished",
+  "replace": "Jerusalem, but be finished",
+  "why": "p. 790: margin reference \"Rom. 3, 2.\" leaked; removed. Checked against the page image."
+ },
+ {
+  "passage": "1058",
+  "find": "Beginning 9,4. at Jerusalem. Bede. Not only because to them were en-\n\ntrusted",
+  "replace": "Beginning at Jerusalem.\n\nBede. Not only because to them were entrusted",
+  "why": "p. 790: margin reference \"Rom. 9, 4.\" leaked; removed; new quotation opens with the name in the text line; split into its own paragraph; OCR blank line inside a printed paragraph (no indent in print); joined, line-end hyphen removed. Checked against the page image."
+ },
+ {
+  "passage": "1058",
+  "find": "Chrys. Chrys. Further, lest auy should say that abandoning their Ac/\" acquaintances",
+  "replace": "Chrys. Further, lest any should say that abandoning their acquaintances",
+  "why": "p. 790: doubled name (margin copy) reduced to one; \"any\" misread; margin \"Hom. i. in Act.\" leaked; removed. Checked against the page image."
+ },
+ {
+  "passage": "1058",
+  "find": "there-\n\nfore",
+  "replace": "therefore",
+  "why": "p. 790: OCR blank line inside a printed paragraph (no indent in print); joined, line-end hyphen removed. Checked against the page image."
+ },
+ {
+  "passage": "1058",
+  "find": "them-\n\nselves",
+  "replace": "themselves",
+  "why": "p. 790: OCR blank line inside a printed paragraph (no indent in print); joined, line-end hyphen removed. Checked against the page image."
+ },
+ {
+  "passage": "1058",
+  "find": "al-\n\nready",
+  "replace": "already",
+  "why": "p. 790: OCR blank line inside a printed paragraph (no indent in print); joined, line-end hyphen removed. Checked against the page image."
+ },
+ {
+  "passage": "1059",
+  "continues": true,
+  "why": "p. 790: it starts mid-word (\"per-/ceived\"), continuing 1058's Euseb. quotation. Checked against the page image."
+ },
+ {
+  "passage": "1059",
+  "find": "whole Avorld;",
+  "replace": "whole world;",
+  "why": "p. 790: \"world\" misread. Checked against the page image."
+ },
+ {
+  "passage": "1059",
+  "find": "towards 11 im who",
+  "replace": "towards Him who",
+  "why": "p. 790: \"Him\" misread. Checked against the page image."
+ },
+ {
+  "passage": "1059",
+  "find": "of these things, §c. that is",
+  "replace": "of these things, &c. that is",
+  "why": "p. 791: \"&c.\" misread. Checked against the page image."
+ },
+ {
+  "passage": "1059",
+  "find": "resurrection. Theophyl. Afterwards",
+  "replace": "resurrection.\n\nTheophyl. Afterwards",
+  "why": "p. 791: new quotation opens with the name in the text line; split into its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "1059",
+  "find": "upon you, fyc. which",
+  "replace": "upon you, &c. which",
+  "why": "p. 791: \"&c.\" misread. Checked against the page image."
+ },
+ {
+  "passage": "1059",
+  "find": "Joel, / will pour",
+  "replace": "Joel, I will pour",
+  "why": "p. 791: \"I\" misread. Checked against the page image."
+ },
+ {
+  "passage": "1059",
+  "find": "from on high. Theophyl. That is",
+  "replace": "from on high.\n\nTheophyl. That is",
+  "why": "p. 791: new quotation opens with the name in the text line; split into its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "1059",
+  "find": "spiritual armour. Bede. But",
+  "replace": "spiritual armour.\n\nBede. But",
+  "why": "p. 791: new quotation opens with the name in the text line; split into its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "1059",
+  "find": "For I knoiv that",
+  "replace": "For I know that",
+  "why": "p. 791: \"know\" misread. Checked against the page image."
+ },
+ {
+  "passage": "1060",
+  "find": "this dav which was close at hand. Greg. Greg. They then are to be warned, whom age or imperil6.fS* fection hinders from the office of preaching, and yet rash-\n\nness",
+  "replace": "this day which was close at hand.\n\nGreg. They then are to be warned, whom age or imperfection hinders from the office of preaching, and yet rashness",
+  "why": "pp. 791–792: \"day\" misread; p. 792 opens a new paragraph with \"Greg.\"; doubled name (margin copy) reduced to one; margin \"de Past. 3. c. 25.\" leaked as garbage inside \"imperfection\"; restored; OCR blank line inside a printed paragraph (no indent in print); joined, line-end hyphen removed. Checked against the page image."
+ },
+ {
+  "passage": "1060",
+  "find": "our-\n\nselves",
+  "replace": "ourselves",
+  "why": "p. 792: OCR blank line inside a printed paragraph (no indent in print); joined, line-end hyphen removed. Checked against the page image."
+ },
+ {
+  "passage": "1060",
+  "find": "en-\n\ndued",
+  "replace": "endued",
+  "why": "p. 792: OCR blank line inside a printed paragraph (no indent in print); joined, line-end hyphen removed. Checked against the page image."
+ },
+ {
+  "passage": "1061",
+  "find": "an-\n\nother",
+  "replace": "another",
+  "why": "p. 792: OCR blank line inside a printed paragraph (no indent in print); joined, line-end hyphen removed. Checked against the page image."
+ },
+ {
+  "passage": "1061",
+  "find": "there-\n\nfore",
+  "replace": "therefore",
+  "why": "p. 792: OCR blank line inside a printed paragraph (no indent in print); joined, line-end hyphen removed. Checked against the page image."
+ },
+ {
+  "passage": "1061",
+  "find": "with tongues. Chrys. Or",
+  "replace": "with tongues.\n\nChrys. Or",
+  "why": "p. 792: new quotation opens with the name in the text line; split into its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "1061",
+  "find": "to come. Aug.de Aug. Or the Lord after His resurrection gave the Holy ' Spirit",
+  "replace": "to come.\n\nAug. Or the Lord after His resurrection gave the Holy Spirit",
+  "why": "p. 792: margin \"Aug. de Trin. 15. c. 26.\" leaked; removed; new quotation opens with the name in the text line; split into its own paragraph (the name opens a line with no indent). Checked against the page image."
+ },
+ {
+  "passage": "1062",
+  "find": "which signifies \" the house",
+  "replace": "which signifies \"the house",
+  "why": "p. 793: space after opening quotation mark removed. Checked against the page image."
+ },
+ {
+  "passage": "1062",
+  "find": "founda-\n\ntions",
+  "replace": "foundations",
+  "why": "p. 793: OCR blank line inside a printed paragraph (no indent in print); joined, line-end hyphen removed. Checked against the page image."
+ },
+ {
+  "passage": "1062",
+  "find": "and blessed them.. Theophyl. Perhaps",
+  "replace": "and blessed them.\n\nTheophyl. Perhaps",
+  "why": "p. 793: stray second full stop (a speck in print) removed; new quotation opens with the name in the text line; split into its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "1062",
+  "find": "placed under us. Origen. But",
+  "replace": "placed under us.\n\nOrigen. But",
+  "why": "p. 793: new quotation opens with the name in the text line; split into its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "1062",
+  "find": "He was parted, fyc.",
+  "replace": "He was parted, &c.",
+  "why": "p. 793: \"&c.\" misread. Checked against the page image."
+ },
+ {
+  "passage": "1063",
+  "find": "VOL. III. 3 V Theophyl.",
+  "replace": "Theophyl.",
+  "why": "p. 793: signature \"VOL. III. 3 F\" at the foot of p. 793 removed; p. 794 opens with the name at the line start, so no continues. Checked against the page image."
+ },
+ {
+  "passage": "1063",
+  "find": "ho-\n\nnoured",
+  "replace": "honoured",
+  "why": "p. 794: OCR blank line inside a printed paragraph (no indent in print); joined, line-end hyphen removed. Checked against the page image."
+ },
+ {
+  "passage": "1063",
+  "find": "thou also slialt be",
+  "replace": "thou also shalt be",
+  "why": "p. 794: \"shalt\" misread. Checked against the page image."
+ },
+ {
+  "passage": "1063",
+  "find": "disci-\n\nples",
+  "replace": "disciples",
+  "why": "p. 794: OCR blank line inside a printed paragraph (no indent in print); joined, line-end hyphen removed. Checked against the page image."
+ },
+ {
+  "passage": "1063",
+  "find": "And they ivorshipped Him, and returned, §c.",
+  "replace": "And they worshipped Him, and returned, &c.",
+  "why": "p. 794: \"worshipped\" and \"&c.\" misread. Checked against the page image."
+ },
+ {
+  "passage": "1063",
+  "find": "tri-\n\numph",
+  "replace": "triumph",
+  "why": "p. 794: OCR blank line inside a printed paragraph (no indent in print); joined, line-end hyphen removed. Checked against the page image."
+ },
+ {
+  "passage": "1063",
+  "find": "into the heavens. Greek Ex. And",
+  "replace": "into the heavens.\n\nGreek Ex. And",
+  "why": "p. 794: new quotation opens with the name in the text line; split into its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "1064",
+  "continues": true,
+  "why": "p. 794: it starts mid-word (\"con-/tinually\"), continuing 1063's Greek Ex. quotation. Checked against the page image."
+ },
+ {
+  "passage": "1064",
+  "find": "in the temple. Theophyl. The Spirit",
+  "replace": "in the temple.\n\nTheophyl. The Spirit",
+  "why": "p. 794: new quotation opens with the name in the text line; split into its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "1064",
+  "find": "Praising Ezek. and blessing God. Bede. And observe that among the 7. f°ur beasts in heaven, Luke is said to be represented by Exod. t]ie caif5 for ky tke sacrifjce 0f a caif} tjiev were",
+  "replace": "Praising and blessing God.\n\nBede. And observe that among the four beasts in heaven, Luke is said to be represented by the calf, for by the sacrifice of a calf, they were",
+  "why": "p. 794: margin references \"Ezek. 1, 10.\", \"Rev. 4, 7.\", \"Exod. 29, 1.\" leaked and garbled the line; removed and the words restored from the image; new quotation opens with the name in the text line; split into its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "1064",
+  "find": "promise of the Spirit. Theor-HYL. Whom",
+  "replace": "promise of the Spirit.\n\nTheophyl. Whom",
+  "why": "p. 795: name printed across a line end (\"THEO-/PHYL.\") written whole; new quotation opens with the name in the text line; split into its own paragraph. Checked against the page image."
  }
 ]
