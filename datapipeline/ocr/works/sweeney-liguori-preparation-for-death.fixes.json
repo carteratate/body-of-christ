@@ -6388,5 +6388,3164 @@
   "find": "sinner say. What harm",
   "replace": "sinner say, What harm",
   "why": "p. 140: print has a comma after 'say'."
+ },
+ {
+  "passage": "0145",
+  "continues": true,
+  "why": "p. 141: the passage starts mid-word ('dar-|ing'), continuing 0144's last paragraph (no indent in print)."
+ },
+ {
+  "passage": "0145",
+  "find": "liberty. I am thine — save me.\"",
+  "replace": "liberty. \"I am thine — save me.\"",
+  "why": "p. 141: opening quotation mark lost; print has '\"I am thine — save me.\"'."
+ },
+ {
+  "passage": "0145",
+  "find": "dis-honorest",
+  "replace": "dishonorest",
+  "why": "p. 142: 'dis-|honorest' broken at a line end; joined."
+ },
+ {
+  "passage": "0146",
+  "continues": true,
+  "why": "p. 142: 're-|nounces' broken at a line end; the passage starts with its second half, continuing 0145's last paragraph (no indent)."
+ },
+ {
+  "passage": "0146",
+  "find": "val-\n\nuable",
+  "replace": "valuable",
+  "why": "p. 142: false paragraph break inside 'val-|uable'; joined."
+ },
+ {
+  "passage": "0146",
+  "find": "Lord? ** Wherefore hath the wicked provoked God?\" — - Ps.",
+  "replace": "Lord? \"Wherefore hath the wicked provoked God?\" — Ps.",
+  "why": "p. 142: quotation mark misread by the OCR; restored as printed. Stray hyphen before 'Ps.' removed."
+ },
+ {
+  "passage": "0146",
+  "find": "caprice. ** They",
+  "replace": "caprice. \"They",
+  "why": "p. 142: quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0146",
+  "find": "deliber-\n\nates",
+  "replace": "deliberates",
+  "why": "p. 142: false paragraph break inside 'deliber-|ates'; joined."
+ },
+ {
+  "passage": "0146",
+  "find": "vanity, of pleasure;",
+  "replace": "vanity, or pleasure;",
+  "why": "p. 142: 'of' misread; print 'vanity, or pleasure'."
+ },
+ {
+  "passage": "0146",
+  "find": "said, '' Lord,",
+  "replace": "said, \" Lord,",
+  "why": "p. 142: quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0146",
+  "find": "grat-\n\nification",
+  "replace": "gratification",
+  "why": "p. 142: false paragraph break inside 'grat-|ification'; joined."
+ },
+ {
+  "passage": "0146",
+  "find": "exclaimed, ** To",
+  "replace": "exclaimed, \"To",
+  "why": "p. 142: quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0146",
+  "find": "grace? *' Thou",
+  "replace": "grace? \"Thou",
+  "why": "p. 142: quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0146",
+  "find": "contemp-\n\ntible",
+  "replace": "contemptible",
+  "why": "p. 143: false paragraph break inside 'contemp-|tible'; joined."
+ },
+ {
+  "passage": "0146",
+  "find": "satisfaction? ** Deus solus in comparatione omni-\n\num tibi",
+  "replace": "satisfaction? \"Deus solus in comparatione omnium tibi",
+  "why": "p. 143: quotation mark misread by the OCR; restored as printed. False paragraph break inside 'omni-|um'; joined."
+ },
+ {
+  "passage": "0147",
+  "find": "altari.'* What",
+  "replace": "altari.\" What",
+  "why": "p. 143: quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0147",
+  "find": "says, ** If you love delights, delights are your god.''",
+  "replace": "says, \"If you love delights, delights are your god.\"",
+  "why": "p. 143: quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0147",
+  "find": "Cyprian, **' whatever",
+  "replace": "Cyprian, \"whatever",
+  "why": "p. 143: quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0147",
+  "find": "to himself\" When",
+  "replace": "to himself.\" When",
+  "why": "p. 143: full stop lost; print 'himself.\"'."
+ },
+ {
+  "passage": "0147",
+  "find": "drav/",
+  "replace": "draw",
+  "why": "p. 143: 'draw' misread."
+ },
+ {
+  "passage": "0147",
+  "find": "saying, '* Behold",
+  "replace": "saying, \"Behold",
+  "why": "p. 143: quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0147",
+  "find": "rep-\n\nresents",
+  "replace": "represents",
+  "why": "p. 143: false paragraph break inside 'rep-|resents'; joined."
+ },
+ {
+  "passage": "0147",
+  "find": "obeys tiie devil",
+  "replace": "obeys the devil",
+  "why": "p. 143: 'the' misread."
+ },
+ {
+  "passage": "0147",
+  "find": "pres-\n\nence",
+  "replace": "presence",
+  "why": "p. 143: false paragraph break inside 'pres-|ence'; joined."
+ },
+ {
+  "passage": "0147",
+  "find": "places. ** Do I",
+  "replace": "places. \"Do I",
+  "why": "p. 143: quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0147",
+  "find": "stiil they dare to pro-yoke",
+  "replace": "still they dare to provoke",
+  "why": "p. 143: 'still' misread; 'pro-|voke' broken at a line end and misread; joined."
+ },
+ {
+  "passage": "0147",
+  "find": "eyes. ^' They provoke me to ^nger before my face.\" — Isa. Ixv. 3,",
+  "replace": "eyes. \"They provoke me to anger before my face.\" — Isa. lxv. 3,",
+  "why": "p. 143: quotation mark misread by the OCR; restored as printed. 'anger' and 'lxv' misread. The print ends the paragraph with a comma ('3,'); kept as printed."
+ },
+ {
+  "passage": "0148",
+  "find": "re-\n\nceive",
+  "replace": "receive",
+  "why": "p. 144: false paragraph break inside 're-|ceive'; joined."
+ },
+ {
+  "passage": "0148",
+  "find": "as I now do. Lord,",
+  "replace": "as I now do, Lord,",
+  "why": "p. 144: print has a comma after 'do'."
+ },
+ {
+  "passage": "0149",
+  "continues": true,
+  "why": "p. 145: 'sal-|vation' broken at a line end; the passage starts with its second half, continuing 0148's last paragraph (no indent)."
+ },
+ {
+  "passage": "0149",
+  "find": "him. ** If any one love me, …",
+  "replace": "him. \"If any one love me, ....",
+  "why": "p. 145: quotation mark misread by the OCR; restored as printed. The print has a row of dots ('. . . .'), kept as dots."
+ },
+ {
+  "passage": "0149",
+  "find": "the words — ice will",
+  "replace": "the words — we will",
+  "why": "p. 145: 'we' (italic) misread."
+ },
+ {
+  "passage": "0149",
+  "find": "Trent, *' he deserts",
+  "replace": "Trent, \"he deserts",
+  "why": "p. 145: quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0149",
+  "find": "in a ^e\\N mo-\n\nments",
+  "replace": "in a few moments",
+  "why": "p. 145: 'few' garbled; false paragraph break inside 'mo-|ments'; joined."
+ },
+ {
+  "passage": "0149",
+  "find": "Aban-\n\ndon",
+  "replace": "Abandon",
+  "why": "p. 145: false paragraph break inside 'Aban-|don'; joined."
+ },
+ {
+  "passage": "0149",
+  "find": "1 wall not de-\n\npart",
+  "replace": "I will not depart",
+  "why": "p. 145: 'I will' misread; false paragraph break inside 'de-|part'; joined."
+ },
+ {
+  "passage": "0149",
+  "find": "me. ** The wicked,\"",
+  "replace": "me. \"The wicked,\"",
+  "why": "p. 145: quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0149",
+  "find": "acts. *' Recede",
+  "replace": "acts. \"Recede",
+  "why": "p. 145: quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0149",
+  "find": "enters. *' Then",
+  "replace": "enters. \"Then",
+  "why": "p. 145: quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0150",
+  "continues": true,
+  "why": "p. 145: 'bap-|tizing' broken at a line end; the passage starts with its second half, continuing 0149's last paragraph (no indent)."
+ },
+ {
+  "passage": "0150",
+  "find": "**Go out from him, unclean sspxiit,",
+  "replace": "\"Go out from him, unclean spirit,",
+  "why": "p. 145: quotation mark misread by the OCR; restored as printed. 'spirit' garbled."
+ },
+ {
+  "passage": "0150",
+  "find": "Paul, *^ that you",
+  "replace": "Paul, \" that you",
+  "why": "p. 146: quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0150",
+  "find": "1 Cor. iii. 46.",
+  "replace": "1 Cor. iii. 16.",
+  "why": "p. 146: '16' misread."
+ },
+ {
+  "passage": "0150",
+  "find": "con-\n\ntrary",
+  "replace": "contrary",
+  "why": "p. 146: false paragraph break inside 'con-|trary'; joined."
+ },
+ {
+  "passage": "0150",
+  "find": "\" Go oui from me, O Lord, make room for the deviU* Of",
+  "replace": "\" Go out from me, O Lord, make room for the devil.\" Of",
+  "why": "p. 146: 'out' misread; closing full stop and quotation mark misread ('deviU*')."
+ },
+ {
+  "passage": "0150",
+  "find": "chosen.*'",
+  "replace": "chosen.\"",
+  "why": "p. 146: quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0150",
+  "find": "*^Hear, O ye heavens, and give ear, O earth ^ I have",
+  "replace": "\"Hear, O ye heavens, and give ear, O earth.... I have",
+  "why": "p. 146: quotation mark misread by the OCR; restored as printed. The print has a row of dots after 'earth' ('earth. . . .'), misread as '^'; kept as dots."
+ },
+ {
+  "passage": "0150",
+  "find": "Isa. Ixiii. 10.",
+  "replace": "Isa. lxiii. 10.",
+  "why": "p. 146: 'lxiii' misread."
+ },
+ {
+  "passage": "0150",
+  "find": "sor-\n\nrow",
+  "replace": "sorrow",
+  "why": "p. 146: false paragraph break inside 'sor-|row'; joined."
+ },
+ {
+  "passage": "0150",
+  "find": "says, ** Sin, as far",
+  "replace": "says, \" Sin, as far",
+  "why": "p. 146: quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0150",
+  "find": "life. '* The sin-",
+  "replace": "life. \" The sin-",
+  "why": "p. 146: quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0151",
+  "continues": true,
+  "why": "p. 146: 'sin-|ner' broken at a line end; the passage starts with its second half, continuing 0150's last paragraph (no indent)."
+ },
+ {
+  "passage": "0151",
+  "find": "Ps. X. 4.",
+  "replace": "Ps. x. 4.",
+  "why": "p. 146: 'x' printed lower case."
+ },
+ {
+  "passage": "0151",
+  "find": "tram-\n\nples",
+  "replace": "tramples",
+  "why": "p. 146: false paragraph break inside 'tram-|ples'; joined."
+ },
+ {
+  "passage": "0152",
+  "find": "ask, '^ What evil have I done thee? Tell me. \"iVhat displeasure have I given thee, that thou shouldst offer me so many insults 1 '' Lord",
+  "replace": "ask, \" What evil have I done thee? Tell me. What displeasure have I given thee, that thou shouldst offer me so many insults?\" Lord",
+  "why": "p. 147: the print has one quotation, from 'What evil' to 'insults?'; quotation marks misread, 'What' and the question mark misread."
+ },
+ {
+  "passage": "0152",
+  "find": "admission. ^^ I stand at the gate and knock. ^^ You",
+  "replace": "admission. \" I stand at the gate and knock.\" You",
+  "why": "p. 147: quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0152",
+  "find": "open. '* Open to me, my sister.'^ — Cant. V. 2.",
+  "replace": "open. \" Open to me, my sister.\" — Cant. v. 2.",
+  "why": "p. 147: quotation mark misread by the OCR; restored as printed. 'v' printed lower case."
+ },
+ {
+  "passage": "0152",
+  "find": "perseverance. ^^ Do not permit me to he separated from thee.^^ Mary",
+  "replace": "perseverance. \" Do not permit me to be separated from thee.\" Mary",
+  "why": "p. 147: quotation mark misread by the OCR; restored as printed. 'be' misread."
+ },
+ {
+  "passage": "0152",
+  "find": "that 1 may never more lose his grace. SIXTEENTH CONSIDERATION.",
+  "replace": "that I may never more lose his grace.\n\nSIXTEENTH CONSIDERATION.",
+  "why": "p. 147/148: 'I' misread; the Consideration's number line (p. 148) was run into the last paragraph; split off."
+ },
+ {
+  "passage": "0152",
+  "find": "•Mercy exalteth itself above judgment.\" — St. James ii iS.",
+  "replace": "\"Mercy exalteth itself above judgment.\" — St. James ii. 13.",
+  "why": "p. 148: opening quotation mark and reference misread (the print's type is broken here: 'St. James ii. 13.')."
+ },
+ {
+  "passage": "0153",
+  "find": "goodness, (** Deus",
+  "replace": "goodness, (\" Deus",
+  "why": "p. 148: quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0153",
+  "find": "God. *^ He shall be angry, … that he may do his work, his strange work; his work is strange to him.''",
+  "replace": "God. \" He shall be angry, .... that he may do his work, his strange work; his work is strange to him.\"",
+  "why": "p. 148: quotation mark misread by the OCR; restored as printed. The print has a row of dots ('. . . .'), kept as dots."
+ },
+ {
+  "passage": "0153",
+  "find": "next. *' O God, … thou",
+  "replace": "next. \" O God, .... thou",
+  "why": "p. 148: quotation mark misread by the OCR; restored as printed. The print has a row of dots ('. . . .'), kept as dots."
+ },
+ {
+  "passage": "0153",
+  "find": "that w^e may",
+  "replace": "that we may",
+  "why": "p. 148: 'we' garbled."
+ },
+ {
+  "passage": "0153",
+  "find": "sins. ** Thou hast shown",
+  "replace": "sins. \" Thou hast shown",
+  "why": "p. 148: quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0153",
+  "find": "punishment. *^ Thou hast given",
+  "replace": "punishment. \" Thou hast given",
+  "why": "p. 148: quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0153",
+  "find": "they may, flee",
+  "replace": "they may flee",
+  "why": "p. 148: stray comma; print 'they may flee'."
+ },
+ {
+  "passage": "0154",
+  "continues": true,
+  "why": "p. 149: 'pro-|vided' broken at a line end; the passage starts with its second half, continuing 0153's last paragraph (no indent)."
+ },
+ {
+  "passage": "0154",
+  "find": "repent. ^* Thou overlookest",
+  "replace": "repent. \" Thou overlookest",
+  "why": "p. 149: quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0154",
+  "find": "cannot beir to",
+  "replace": "cannot bear to",
+  "why": "p. 149: 'bear' misread."
+ },
+ {
+  "passage": "0154",
+  "find": "silence? '* Thou canst",
+  "replace": "silence? \" Thou canst",
+  "why": "p. 149: quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0154",
+  "find": "boldest thy peace",
+  "replace": "holdest thy peace",
+  "why": "p. 149: 'holdest' misread."
+ },
+ {
+  "passage": "0154",
+  "find": "blaspheujer",
+  "replace": "blasphemer",
+  "why": "p. 149: 'blasphemer' misread."
+ },
+ {
+  "passage": "0154",
+  "find": "iniqui-\n\nties",
+  "replace": "iniquities",
+  "why": "p. 149: false paragraph break inside 'iniqui-|ties'; joined."
+ },
+ {
+  "passage": "0154",
+  "find": "patience? '' Therefore the Lord waiteth, that he m:iy have mercy on you.\" — Isa, XXX. 18.",
+  "replace": "patience? \" Therefore the Lord waiteth, that he may have mercy on you.\" — Isa. xxx. 18.",
+  "why": "p. 149: quotation mark misread by the OCR; restored as printed. 'may' and the reference ('Isa. xxx. 18.') misread."
+ },
+ {
+  "passage": "0154",
+  "find": "would v/ish",
+  "replace": "would wish",
+  "why": "p. 149: 'wish' misread."
+ },
+ {
+  "passage": "0154",
+  "find": "Creator. *' Omnis",
+  "replace": "Creator. \" Omnis",
+  "why": "p. 149: quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0154",
+  "find": "^ou wait",
+  "replace": "you wait",
+  "why": "p. 149: 'you' misread."
+ },
+ {
+  "passage": "0154",
+  "find": "th:)U hast",
+  "replace": "thou hast",
+  "why": "p. 149: 'thou' misread."
+ },
+ {
+  "passage": "0155",
+  "continues": true,
+  "why": "p. 149: 'na-|tion' broken at a line end; the passage starts with its second half, continuing 0154's last paragraph (no indent)."
+ },
+ {
+  "passage": "0155",
+  "find": "Because ** God wills not the death of tlie sinner",
+  "replace": "Because \" God wills not the death of the sinner",
+  "why": "p. 149: quotation mark misread by the OCR; restored as printed. 'the' misread."
+ },
+ {
+  "passage": "0155",
+  "find": "hU excessive",
+  "replace": "his excessive",
+  "why": "p. 149: 'his' misread."
+ },
+ {
+  "passage": "0155",
+  "find": "Deus mens, pace tua dicarn, nisi quia Deus esses, injus-tus esses",
+  "replace": "Deus meus, pace tua dicam, nisi quia Deus esses, injustus esses",
+  "why": "p. 150: 'meus' and 'dicam' misread; 'injus-|tus' broken at a line end; joined."
+ },
+ {
+  "passage": "0155",
+  "find": "** We sin,^^ continues the holy doctor, ** we adhere to sin.''",
+  "replace": "\" We sin,\" continues the holy doctor, \" we adhere to sin.\"",
+  "why": "p. 150: quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0155",
+  "find": "pro-\n\nvoke",
+  "replace": "provoke",
+  "why": "p. 150: false paragraph break inside 'pro-|voke'; joined."
+ },
+ {
+  "passage": "0155",
+  "find": "hell. *' Hell is my houseJ' But",
+  "replace": "hell. \" Hell is my house.\" But",
+  "why": "p. 150: quotation mark misread by the OCR; restored as printed. Closing stop and mark misread ('houseJ')."
+ },
+ {
+  "passage": "0155",
+  "find": "command est",
+  "replace": "commandest",
+  "why": "p. 150: 'commandest' split by the OCR; joined."
+ },
+ {
+  "passage": "0155",
+  "find": "thee. ** Thou shalt love the Lord thy God.''",
+  "replace": "thee. \" Thou shalt love the Lord thy God.\"",
+  "why": "p. 150: quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0155",
+  "find": "sen-\n\nsible",
+  "replace": "sensible",
+  "why": "p. 150: false paragraph break inside 'sen-|sible'; joined."
+ },
+ {
+  "passage": "0156",
+  "continues": true,
+  "why": "p. 150: 'dis-|pleasure' broken at a line end; the passage starts with its second half, continuing 0155's last paragraph (no indent)."
+ },
+ {
+  "passage": "0156",
+  "find": "tears, ^' Adam",
+  "replace": "tears, \" Adam",
+  "why": "p. 151: quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0156",
+  "find": "10. ''These,\"",
+  "replace": "10. \"These,\"",
+  "why": "p. 151: quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0156",
+  "find": "passage, ** are the words",
+  "replace": "passage, \" are the words",
+  "why": "p. 151: quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0156",
+  "find": "call-\n\ning",
+  "replace": "calling",
+  "why": "p. 151: false paragraph break inside 'call-|ing'; joined."
+ },
+ {
+  "passage": "0156",
+  "find": "say, *'I have",
+  "replace": "say, \"I have",
+  "why": "p. 151: quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0156",
+  "find": "Ps. Ixviii. 4.",
+  "replace": "Ps. lxviii. 4.",
+  "why": "p. 151: 'lxviii' misread."
+ },
+ {
+  "passage": "0157",
+  "find": "did he cal. you?",
+  "replace": "did he call you?",
+  "why": "p. 152: the print's 'l' is broken ('cal. you'), a typesetting slip; 'call'."
+ },
+ {
+  "passage": "0157",
+  "find": "re-\n\nstore",
+  "replace": "restore",
+  "why": "p. 152: false paragraph break inside 're-|store'; joined."
+ },
+ {
+  "passage": "0157",
+  "find": "ac-\n\nquire",
+  "replace": "acquire",
+  "why": "p. 152: false paragraph break inside 'ac-|quire'; joined."
+ },
+ {
+  "passage": "0157",
+  "find": "weep-\n\ning, and saying. Son",
+  "replace": "weeping, and saying, Son",
+  "why": "p. 152: false paragraph break inside 'weep-|ing'; joined; print has a comma after 'saying'."
+ },
+ {
+  "passage": "0157",
+  "find": "perdition? ** And why",
+  "replace": "perdition? \" And why",
+  "why": "p. 152: quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0157",
+  "find": "God, ** Depart from us.'*",
+  "replace": "God, \" Depart from us.\"",
+  "why": "p. 152: quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0157",
+  "find": "un-\n\ngrateful",
+  "replace": "ungrateful",
+  "why": "p. 152: false paragraph break inside 'un-|grateful'; joined."
+ },
+ {
+  "passage": "0158",
+  "continues": true,
+  "why": "p. 152: 'en-|treat' broken at a line end; the passage starts with its second half, continuing 0157's last paragraph (no indent)."
+ },
+ {
+  "passage": "0158",
+  "find": "enter. ** Open to me",
+  "replace": "enter. \" Open to me",
+  "why": "p. 152: quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0158",
+  "find": "admission. ** I am weary",
+  "replace": "admission. \" I am weary",
+  "why": "p. 152: quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0158",
+  "find": "their soals. '^ Deus",
+  "replace": "their souls. \" Deus",
+  "why": "p. 152: 'souls' misread; quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0158",
+  "find": "disciples. *' For Christ",
+  "replace": "disciples. \" For Christ",
+  "why": "p. 152: quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0158",
+  "find": "reflection. '' Ipse Christus^ vos",
+  "replace": "reflection. \" Ipse Christus vos",
+  "why": "p. 152: quotation mark misread by the OCR; restored as printed. Stray mark after 'Christus' removed."
+ },
+ {
+  "passage": "0158",
+  "find": "this ^ood Lord goes every day in search of so many sinners, continaally saying to them, ''Un-\n\ngrateful",
+  "replace": "this good Lord goes every day in search of so many sinners, continually saying to them, \"Ungrateful",
+  "why": "p. 153: 'good' and 'continually' misread; quotation mark misread by the OCR; restored as printed. False paragraph break inside 'Un-|grateful'; joined."
+ },
+ {
+  "passage": "0158",
+  "find": "hoiior",
+  "replace": "honor",
+  "why": "p. 153: 'honor' misread."
+ },
+ {
+  "passage": "0158",
+  "find": "th;jt thou",
+  "replace": "that thou",
+  "why": "p. 153: 'that' misread."
+ },
+ {
+  "passage": "0159",
+  "find": "sorrow f:r the",
+  "replace": "sorrow for the",
+  "why": "p. 153: 'for' misread."
+ },
+ {
+  "passage": "0159",
+  "find": "things f:)r the",
+  "replace": "things for the",
+  "why": "p. 153: 'for' misread."
+ },
+ {
+  "passage": "0159",
+  "find": "abhor-\n\nrence with that which thou, 0 my",
+  "replace": "abhorrence with that which thou, O my",
+  "why": "p. 153: false paragraph break inside 'abhor-|rence'; joined; 'O' misread as zero."
+ },
+ {
+  "passage": "0159",
+  "find": "par-\n\ndon me",
+  "replace": "pardon me",
+  "why": "p. 153: false paragraph break inside 'par-|don'; joined."
+ },
+ {
+  "passage": "0159",
+  "find": "sheddest f)r me",
+  "replace": "sheddest for me",
+  "why": "p. 153: 'for' misread."
+ },
+ {
+  "passage": "0159",
+  "find": "my lieart",
+  "replace": "my heart",
+  "why": "p. 154: 'heart' misread."
+ },
+ {
+  "passage": "0159",
+  "find": "us. *' He will not turn away his face from you, if you return to him.'^ — 2 Par. XXX. 9.",
+  "replace": "us. \" He will not turn away his face from you, if you return to him.\" — 2 Par. xxx. 9.",
+  "why": "p. 154: quotation mark misread by the OCR; restored as printed. 'xxx' printed lower case."
+ },
+ {
+  "passage": "0160",
+  "continues": true,
+  "why": "p. 154: 're-|ceive' broken at a line end; the passage starts with its second half, continuing 0159's last paragraph (no indent)."
+ },
+ {
+  "passage": "0160",
+  "find": "come. ** Return to me",
+  "replace": "come. \" Return to me",
+  "why": "p. 154: quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0160",
+  "find": "11. ''Turn to me … and I will turn to you, saith the Lord of hosts.''",
+  "replace": "11. \"Turn to me .... and I will turn to you, saith the Lord of hosts.\"",
+  "why": "p. 154: quotation mark misread by the OCR; restored as printed. The print has a row of dots ('me . . . . and'), kept as dots."
+ },
+ {
+  "passage": "0160",
+  "find": "sin-\n\nner",
+  "replace": "sinner",
+  "why": "p. 154: false paragraph break inside 'sin-|ner'; joined."
+ },
+ {
+  "passage": "0160",
+  "find": "shoulders. '' Doth",
+  "replace": "shoulders. \" Doth",
+  "why": "p. 154: quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0160",
+  "find": "Luke xv. 5,6.",
+  "replace": "Luke xv. 5, 6.",
+  "why": "p. 154: print 'xv. 5, 6.'"
+ },
+ {
+  "passage": "0160",
+  "find": "adds, '' There",
+  "replace": "adds, \" There",
+  "why": "p. 154: quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0160",
+  "find": "consola-\n\ntion. ** And running to him, he fell upon his neck and kissed him.''",
+  "replace": "consolation. \" And running to him, he fell upon his neck and kissed him.\"",
+  "why": "p. 155: false paragraph break inside 'consola-|tion'; joined; quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0160",
+  "find": "penance … living he shall live I will not remember all his iniqui-\n\nties that he hath done.'' — Ez. xviii. 2L",
+  "replace": "penance .... living he shall live..... I will not remember all his iniquities that he hath done.\" — Ez. xviii. 21.",
+  "why": "p. 155: the print has rows of dots ('penance . . . . living', 'live. . . . . I'), kept as dots; false paragraph break inside 'iniqui-|ties'; joined; closing mark and '21.' misread."
+ },
+ {
+  "passage": "0160",
+  "find": "say, ** Come",
+  "replace": "say, \" Come",
+  "why": "p. 155: quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0160",
+  "find": "un-\n\nfaithful",
+  "replace": "unfaithful",
+  "why": "p. 155: false paragraph break inside 'un-|faithful'; joined."
+ },
+ {
+  "passage": "0160",
+  "find": "Ps. 1. 19.",
+  "replace": "Ps. l. 19.",
+  "why": "p. 155: the Psalm number is roman 'l' (50), misread as the figure 1."
+ },
+ {
+  "passage": "0161",
+  "find": "** And therefore shall he be ex-\n\nalted",
+  "replace": "\" And therefore shall he be exalted",
+  "why": "p. 155: quotation mark misread by the OCR; restored as printed. False paragraph break inside 'ex-|alted'; joined."
+ },
+ {
+  "passage": "0161",
+  "find": "immediately. ** Weeping,\"",
+  "replace": "immediately. \" Weeping,\"",
+  "why": "p. 155: quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0161",
+  "find": "Isaias, *' thou shalt",
+  "replace": "Isaias, \" thou shalt",
+  "why": "p. 155: quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0161",
+  "find": "pity. *' At the voice",
+  "replace": "pity. \" At the voice",
+  "why": "p. 155: quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0161",
+  "find": "an-\n\nswers",
+  "replace": "answers",
+  "why": "p. 155: false paragraph break inside 'an-|swers'; joined."
+ },
+ {
+  "passage": "0161",
+  "find": "Affections and Prayers. O my God, against whom have I rebelled t Against thee, who art so good, that thou hast ore-ated me",
+  "replace": "Affections and Prayers.\n\nO my God, against whom have I rebelled? Against thee, who art so good, that thou hast created me",
+  "why": "p. 155: the head 'Affections and Prayers.' was run into the paragraph; split off. '?' misread as 't'; 'cre-|ated' broken at a line end and misread; joined."
+ },
+ {
+  "passage": "0161",
+  "find": "fire w^ith",
+  "replace": "fire with",
+  "why": "p. 156: 'with' garbled."
+ },
+ {
+  "passage": "0161",
+  "find": "in-\n\njuries w^hich",
+  "replace": "injuries which",
+  "why": "p. 156: false paragraph break inside 'in-|juries'; joined; 'which' garbled."
+ },
+ {
+  "passage": "0161",
+  "find": "thee^ assist thy servants^ whom thou hast redeemed with thy precious blood, O Mary",
+  "replace": "thee, assist thy servants, whom thou hast redeemed with thy precious blood. O Mary",
+  "why": "p. 156: commas misread as '^'; print has a full stop after 'blood'."
+ },
+ {
+  "passage": "0161",
+  "find": "'^turn thy eyes of mercy to us,''",
+  "replace": "\"turn thy eyes of mercy to us,\"",
+  "why": "p. 156: quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0162",
+  "find": "\" Knowest thou not that the benignity of God leadeth thee\n\nto penance?\" — Rom. ii. 4.",
+  "replace": "\" Knowest thou not that the benignity of God leadeth thee to penance?\" — Rom. ii. 4.",
+  "why": "p. 156: the Scripture text under the title runs over two lines; joined into one paragraph."
+ },
+ {
+  "passage": "0162",
+  "find": "** Wilt thou,\" said they, '* that we go and gather it up? \" — St. Matt. xiiL 28.",
+  "replace": "\" Wilt thou,\" said they, \" that we go and gather it up? \" — St. Matt. xiii. 28.",
+  "why": "p. 156/157: quotation mark misread by the OCR; restored as printed. 'xiii.' misread."
+ },
+ {
+  "passage": "0162",
+  "find": "fire. *' In the time of the harvest, I will say to the reap-\n\ners. Gather",
+  "replace": "fire. \" In the time of the harvest, I will say to the reapers, Gather",
+  "why": "p. 157: quotation mark misread by the OCR; restored as printed. False paragraph break inside 'reap-|ers'; joined; print has a comma after 'reapers'."
+ },
+ {
+  "passage": "0162",
+  "find": "bun-\n\ndles",
+  "replace": "bundles",
+  "why": "p. 157: false paragraph break inside 'bun-|dles'; joined."
+ },
+ {
+  "passage": "0162",
+  "find": "Augus-\n\ntine",
+  "replace": "Augustine",
+  "why": "p. 157: false paragraph break inside 'Augus-|tine'; joined."
+ },
+ {
+  "passage": "0162",
+  "find": "ter-\n\nror",
+  "replace": "terror",
+  "why": "p. 157: false paragraph break inside 'ter-|ror'; joined."
+ },
+ {
+  "passage": "0162",
+  "find": "be-\n\nfore",
+  "replace": "before",
+  "why": "p. 157: false paragraph break inside 'be-|fore'; joined."
+ },
+ {
+  "passage": "0162",
+  "find": "far justice",
+  "replace": "fear justice",
+  "why": "p. 157: 'fear' misread."
+ },
+ {
+  "passage": "0163",
+  "find": "say, ** God is merciful; I will commit this sin, and will afterwards confess it.''",
+  "replace": "say, \" God is merciful; I will commit this sin, and will afterwards confess it.\"",
+  "why": "p. 157: quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0163",
+  "find": "Augustine, '* God is good; I will do what I please.'' — Tract, xxxiii.",
+  "replace": "Augustine, \" God is good; I will do what I please.\" — Tract. xxxiii.",
+  "why": "p. 157: quotation mark misread by the OCR; restored as printed. Print 'Tract.' with a full stop."
+ },
+ {
+  "passage": "0163",
+  "find": "great f he will have mercy on the multitude of my sins.'' — Eccl. V. 6.",
+  "replace": "great; he will have mercy on the multitude of my sins.\" — Eccl. v. 6.",
+  "why": "p. 157/158: semicolon misread as 'f'; quotation mark misread by the OCR; restored as printed. 'v' printed lower case."
+ },
+ {
+  "passage": "0163",
+  "find": "sinners/' — Ibid.",
+  "replace": "sinners.\" — Ibid.",
+  "why": "p. 158: quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0163",
+  "find": "just. ** I am just",
+  "replace": "just. \" I am just",
+  "why": "p. 158: quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0163",
+  "find": "** Bonus est Dominus, sed etiam Justus,",
+  "replace": "\" Bonus est Dominus, sed etiam justus,",
+  "why": "p. 158: quotation mark misread by the OCR; restored as printed. 'justus' printed lower case."
+ },
+ {
+  "passage": "0163",
+  "find": "oifend",
+  "replace": "offend",
+  "why": "p. 158: 'offend' misread."
+ },
+ {
+  "passage": "0163",
+  "find": "tho^ who",
+  "replace": "those who",
+  "why": "p. 158: 'those' misread."
+ },
+ {
+  "passage": "0163",
+  "find": "God. ** And his mercy,\" said the divine mother, ** to those",
+  "replace": "God. \" And his mercy,\" said the divine mother, \" to those",
+  "why": "p. 158: quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0163",
+  "find": "**Clui verus est in promittendo, verus est in mi-nando.\"",
+  "replace": "\"Qui verus est in promittendo, verus est in minando.\"",
+  "why": "p. 158: quotation mark misread by the OCR; restored as printed. 'Qui' misread; 'mi-|nando' broken at a line end; joined."
+ },
+ {
+  "passage": "0164",
+  "find": "Beware, sa^s",
+  "replace": "Beware, says",
+  "why": "p. 158: 'says' misread."
+ },
+ {
+  "passage": "0164",
+  "find": "sin. *' Cave ne umquam canem ilium suspicias qui misericordiam Dei polli-cetur.\"",
+  "replace": "sin. \" Cave ne umquam canem illum suspicias qui misericordiam Dei pollicetur.\"",
+  "why": "p. 158: quotation mark misread by the OCR; restored as printed. 'illum' misread; 'polli-|cetur' broken at a line end; joined."
+ },
+ {
+  "passage": "0164",
+  "find": "mercy of (jod.",
+  "replace": "mercy of God.",
+  "why": "p. 158: 'God' misread."
+ },
+ {
+  "passage": "0164",
+  "find": "peccet: vae a perversa",
+  "replace": "peccet: væ a perversa",
+  "why": "p. 158: the print has the ligature 'væ'; restored."
+ },
+ {
+  "passage": "0164",
+  "find": "perdition! *' They",
+  "replace": "perdition! \" They",
+  "why": "p. 158: quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0164",
+  "find": "man who d>uses",
+  "replace": "man who abuses",
+  "why": "p. 158: 'abuses' misread."
+ },
+ {
+  "passage": "0164",
+  "find": "chastise-\n\nment",
+  "replace": "chastisement",
+  "why": "p. 159: false paragraph break inside 'chastise-|ment'; joined."
+ },
+ {
+  "passage": "0164",
+  "find": "ob-\n\ntained",
+  "replace": "obtained",
+  "why": "p. 159: false paragraph break inside 'ob-|tained'; joined."
+ },
+ {
+  "passage": "0164",
+  "find": "him-\n\nself",
+  "replace": "himself",
+  "why": "p. 159: false paragraph break inside 'him-|self'; joined."
+ },
+ {
+  "passage": "0164",
+  "find": "Judas Was lost",
+  "replace": "Judas was lost",
+  "why": "p. 159: 'was' printed lower case."
+ },
+ {
+  "passage": "0164",
+  "find": "Jesus Christ '' Fidit",
+  "replace": "Jesus Christ. \" Fidit",
+  "why": "p. 159: full stop lost after 'Christ'; quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0164",
+  "find": "lost. ** Wide is",
+  "replace": "lost. \" Wide is",
+  "why": "p. 159: quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0164",
+  "find": "IMLatt. viL 13.",
+  "replace": "Matt. vii. 13.",
+  "why": "p. 159: reference misread; print 'Matt. vii. 13.'"
+ },
+ {
+  "passage": "0164",
+  "find": "According tb St.",
+  "replace": "According to St.",
+  "why": "p. 159: 'to' misread."
+ },
+ {
+  "passage": "0164",
+  "find": "pardon, ^' is a scoffer^ not a pent-tentJ'",
+  "replace": "pardon, \" is a scoffer, not a penitent.\"",
+  "why": "p. 159: quotation mark misread by the OCR; restored as printed. Comma misread; 'peni-|tent' broken at a line end and misread; joined."
+ },
+ {
+  "passage": "0164",
+  "find": "con-\n\ntinue",
+  "replace": "continue",
+  "why": "p. 159: false paragraph break inside 'con-|tinue'; joined."
+ },
+ {
+  "passage": "0165",
+  "continues": true,
+  "why": "p. 159: 'sin-|ner' broken at a line end; the passage starts with its second half, continuing 0164's last paragraph (no indent)."
+ },
+ {
+  "passage": "0165",
+  "find": "God. '^ For what",
+  "replace": "God. \" For what",
+  "why": "p. 159: quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0165",
+  "find": "Chris-\n\ntians",
+  "replace": "Christians",
+  "why": "p. 159: false paragraph break inside 'Chris-|tians'; joined."
+ },
+ {
+  "passage": "0165",
+  "find": "iniqui-\n\nties",
+  "replace": "iniquities",
+  "why": "p. 159: false paragraph break inside 'iniqui-|ties'; joined."
+ },
+ {
+  "passage": "0165",
+  "find": "mercy. *' Maledictus",
+  "replace": "mercy. \" Maledictus",
+  "why": "p. 159: quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0165",
+  "find": "accompanied with repeutancei^.but the hope of the obstinate is an abominarfqn to the Lord. — Job xi. 20. As th^ conduct of a servant who insults his master becausn he is good and merciful, irritates the master, s^ such hope provokes",
+  "replace": "accompanied with repentance; but the hope of the obstinate is an abomination to the Lord. — Job xi. 20. As the conduct of a servant who insults his master because he is good and merciful, irritates the master, so such hope provokes",
+  "why": "p. 160: stretch garbled by a stain at the page's head ('repeutancei^.but', 'abominarfqn', 'th^', 'becausn', 's^'); re-transcribed from the image."
+ },
+ {
+  "passage": "0165",
+  "find": "Ah, my God, I have been one of those who have offended thee because thou wert bountiful to me^ Ah, Lord, wait for me, do not abandon me. I am sorry, O infinite Goodness, for having offended Ihee, and for having so much abused thy patjrj&nee. I thank thee for having waited for mi^4ili now. Henceforth I will never more betray tl^, aS I have hitherto done. Thou hast borne with* Me so long/^ that thou mightst one day see me!• lover of tmr goodness. Behold, this day has, I hopevarrived;'I ^ love thee above all things, and es^(^m thy grace more than all the kingdoms of thS;>#orld: rather than lose it, I am ready to forfeit life ^*i(ilousand times. My God, for the love of Jesiis Christ, give me holy perseverance till death, aloqg with thy holy iove. Do not permit me ever again to betray thee, or to cease to love thee. Mary, thou art my hope: obtain for me this gift of perseverance, and I ask nothing more.",
+  "replace": "Ah, my God, I have been one of those who have offended thee because thou wert bountiful to me. Ah, Lord, wait for me, do not abandon me. I am sorry, O infinite Goodness, for having offended thee, and for having so much abused thy patience. I thank thee for having waited for me till now. Henceforth I will never more betray thee, as I have hitherto done. Thou hast borne with me so long, that thou mightst one day see me a lover of thy goodness. Behold, this day has, I hope, arrived; I love thee above all things, and esteem thy grace more than all the kingdoms of the world: rather than lose it, I am ready to forfeit life a thousand times. My God, for the love of Jesus Christ, give me holy perseverance till death, along with thy holy love. Do not permit me ever again to betray thee, or to cease to love thee. Mary, thou art my hope: obtain for me this gift of perseverance, and I ask nothing more.",
+  "why": "p. 160: paragraph badly garbled by stains on the page; re-transcribed whole from the image."
+ },
+ {
+  "passage": "0166",
+  "find": "Some will say, ** God has hitherto shown me so many mercies, I hope he will treat me with the same mercy for the future.'* But I answer, ^* And will you insult God again, because he has been so merciful to you? '* Then, says St. Paul, do you thus despise the mercy and patience of God? Do you not know that the Lord has borne with you to this moment, not that you may continue to ofFeniMm, but that you may weep over the evil you Sfflt done? ** Despisest thou the riches of his goodneli3»^ and patience, and long-suffering? Knowest thou not that the benignity of God leadeth thee to penance?\" — Rom. ii. 4. If, through confidence in the di-\n\nvine mercy, you continue to sin, the Lord will cease to show mercy. '' Except you be converted,\" says David, *' he will brandish his sword.\" — Ps. vii. 13. '* Revenge is mine, and I will repay them indue time^ — Deut. xxxii. 35. God waits, but when the time of chastisement arrives, he waits no longer, but executes vengeance.",
+  "replace": "Some will say, \" God has hitherto shown me so many mercies, I hope he will treat me with the same mercy for the future.\" But I answer, \" And will you insult God again, because he has been so merciful to you?\" Then, says St. Paul, do you thus despise the mercy and patience of God? Do you not know that the Lord has borne with you to this moment, not that you may continue to offend him, but that you may weep over the evil you have done? \" Despisest thou the riches of his goodness, and patience, and long-suffering? Knowest thou not that the benignity of God leadeth thee to penance?\" — Rom. ii. 4. If, through confidence in the divine mercy, you continue to sin, the Lord will cease to show mercy. \" Except you be converted,\" says David, \" he will brandish his sword.\" — Ps. vii. 13. \" Revenge is mine, and I will repay them in due time.\" — Deut. xxxii. 35. God waits, but when the time of chastisement arrives, he waits no longer, but executes vengeance.",
+  "why": "pp. 160–161: paragraph garbled (quotation marks, 'offend him', 'have', 'goodness,' under a stain; a false paragraph break inside 'di-|vine'); re-transcribed whole from the image."
+ },
+ {
+  "passage": "0166",
+  "find": "'' Therefore the Lord waiteth",
+  "replace": "\" Therefore the Lord waiteth",
+  "why": "p. 161: quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0166",
+  "find": "sin-\n\nners, that they may amend; but when he sees thai",
+  "replace": "sinners, that they may amend; but when he sees that",
+  "why": "p. 161: false paragraph break inside 'sin-|ners'; joined; 'that' misread."
+ },
+ {
+  "passage": "0166",
+  "find": "**'He hath called against me the time.\" — ^Laraen. i. 15. *' The very time,\" says Gregory, ^' comes",
+  "replace": "\" He hath called against me the time.\" — Lamen. i. 15. \" The very time,\" says Gregory, \" comes",
+  "why": "p. 161: quotation mark misread by the OCR; restored as printed. Reference misread ('Lamen.')."
+ },
+ {
+  "passage": "0166",
+  "find": "the^very mercies",
+  "replace": "the very mercies",
+  "why": "p. 161: stray mark removed."
+ },
+ {
+  "passage": "0166",
+  "find": "sooner. ** We would",
+  "replace": "sooner. \" We would",
+  "why": "p. 161: quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0166",
+  "find": "sud-\n\nden",
+  "replace": "sudden",
+  "why": "p. 161: false paragraph break inside 'sud-|den'; joined."
+ },
+ {
+  "passage": "0167",
+  "continues": true,
+  "why": "p. 161: 'de-|prives' broken at a line end; the passage starts with its second half, continuing 0166's last paragraph (no indent)."
+ },
+ {
+  "passage": "0167",
+  "find": "save theio:\" souls",
+  "replace": "save their souls",
+  "why": "p. 161: 'their' garbled."
+ },
+ {
+  "passage": "0167",
+  "find": "they h ive contracted, shall render their salvaticm",
+  "replace": "they have contracted, shall render their salvation",
+  "why": "p. 161: 'have' and 'salvation' misread."
+ },
+ {
+  "passage": "0167",
+  "find": "abandoned. *' I will take away the hedge thereof, and it shall be wasted.'* — Is. v. 5.",
+  "replace": "abandoned. \" I will take away the hedge thereof, and it shall be wasted.\" — Is. v. 5.",
+  "why": "pp. 161–162: quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0167",
+  "find": "open to mei> and",
+  "replace": "open to men and",
+  "why": "p. 162: 'men' misread."
+ },
+ {
+  "passage": "0167",
+  "find": "abandons th» soul",
+  "replace": "abandons the soul",
+  "why": "p. 162: 'the' misread."
+ },
+ {
+  "passage": "0167",
+  "find": "in darkness And then",
+  "replace": "in darkness. And then",
+  "why": "p. 162: the scan clips the line end; the sentence's full stop is lost before 'And'; restored."
+ },
+ {
+  "passage": "0167",
+  "find": "soul. ^* Thou hast appointed darkness, and it i? night",
+  "replace": "soul. \" Thou hast appointed darkness, and it is night",
+  "why": "p. 162: quotation mark misread by the OCR; restored as printed. 'is' misread."
+ },
+ {
+  "passage": "0167",
+  "find": "aban-\n\ndoned",
+  "replace": "abandoned",
+  "why": "p. 162: false paragraph break inside 'aban-|doned'; joined."
+ },
+ {
+  "passage": "0167",
+  "find": "damnation. *' The wicked man, when he is come into the depth of sins, contemneth.''",
+  "replace": "damnation. \" The wicked man, when he is come into the depth of sins, contemneth.\"",
+  "why": "p. 162: quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0167",
+  "find": "great-\n\nest",
+  "replace": "greatest",
+  "why": "p. 162: false paragraph break inside 'great-|est'; joined."
+ },
+ {
+  "passage": "0167",
+  "find": "wicked. *^ Let us",
+  "replace": "wicked. \" Let us",
+  "why": "p. 162: quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0167",
+  "find": "above all wrath, ** Misericordiam banc nolo",
+  "replace": "above all wrath. \" Misericordiam hanc nolo",
+  "why": "p. 162: print has a full stop after 'wrath'; quotation mark misread by the OCR; restored as printed. 'hanc' misread."
+ },
+ {
+  "passage": "0168",
+  "continues": true,
+  "why": "p. 162: 'de-|mand' broken at a line end; the passage starts with its second half, continuing 0167's last paragraph (no indent)."
+ },
+ {
+  "passage": "0168",
+  "find": "seek him.^* — Ps. ix. 4.",
+  "replace": "seek him.\" — Ps. ix. 4.",
+  "why": "p. 162: quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0168",
+  "find": "sinners. *' My jealousy",
+  "replace": "sinners. \" My jealousy",
+  "why": "p. 162: quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0168",
+  "find": "life. *' I let them",
+  "replace": "life. \" I let them",
+  "why": "p. 162: quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0168",
+  "find": "Ps. Ixxx. 13. Mis-\n\nerable",
+  "replace": "Ps. lxxx. 13. Miserable",
+  "why": "p. 162: 'lxxx' misread; false paragraph break inside 'Mis-|erable'; joined."
+ },
+ {
+  "passage": "0168",
+  "find": "'* Why/* said Jeremias, ** doth",
+  "replace": "\" Why,\" said Jeremias, \" doth",
+  "why": "p. 163: quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0168",
+  "find": "answers, ** Gather them together as sheep for a sacrifice/'",
+  "replace": "answers, \" Gather them together as sheep for a sacrifice.\"",
+  "why": "p. 163: quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0168",
+  "find": "^* Add thou iniquity upon their iniquity … let",
+  "replace": "\" Add thou iniquity upon their iniquity .... let",
+  "why": "p. 163: quotation mark misread by the OCR; restored as printed. The print has a row of dots ('. . . .'), kept as dots."
+ },
+ {
+  "passage": "0168",
+  "find": "Ps. Ixviii. 28.",
+  "replace": "Ps. lxviii. 28.",
+  "why": "p. 163: 'lxviii' misread."
+ },
+ {
+  "passage": "0168",
+  "find": "that '' there is",
+  "replace": "that \" there is",
+  "why": "p. 163: quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0169",
+  "continues": true,
+  "why": "p. 163: 'repent-|ance' broken at a line end; the passage starts with its second half, continuing 0168's last paragraph (no indent)."
+ },
+ {
+  "passage": "0169",
+  "find": "Sove-\n\nreign",
+  "replace": "Sovereign",
+  "why": "p. 163: false paragraph break inside 'Sove-|reign'; joined."
+ },
+ {
+  "passage": "0169",
+  "find": "called Caesar,",
+  "replace": "called Cæsar,",
+  "why": "p. 164: the print has the ligature 'Cæsar'; restored."
+ },
+ {
+  "passage": "0170",
+  "continues": true,
+  "why": "p. 164: 'op-|pressed' broken at a line end; the passage starts with its second half, continuing 0169's last paragraph (no indent)."
+ },
+ {
+  "passage": "0170",
+  "find": "said, '* How long",
+  "replace": "said, \" How long",
+  "why": "p. 164: quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0170",
+  "find": "IJiave had",
+  "replace": "I have had",
+  "why": "p. 164: 'I have' misread."
+ },
+ {
+  "passage": "0170",
+  "find": "bfoLight",
+  "replace": "brought",
+  "why": "p. 164: 'brought' misread."
+ },
+ {
+  "passage": "0170",
+  "find": "past life.'*",
+  "replace": "past life.\"",
+  "why": "p. 164: quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0170",
+  "find": "1683",
+  "replace": "1688",
+  "why": "p. 164: the print reads '1688'."
+ },
+ {
+  "passage": "0170",
+  "find": "com-\n\nedy end^d",
+  "replace": "comedy ended",
+  "why": "p. 164: false paragraph break inside 'com-|edy'; joined; 'ended' misread."
+ },
+ {
+  "passage": "0170",
+  "find": "tempts you agaia",
+  "replace": "tempts you again",
+  "why": "p. 165: 'again' misread."
+ },
+ {
+  "passage": "0170",
+  "find": "commit siu;",
+  "replace": "commit sin;",
+  "why": "p. 165: 'sin' misread."
+ },
+ {
+  "passage": "0170",
+  "find": "that (jod writes",
+  "replace": "that God writes",
+  "why": "p. 165: 'God' misread."
+ },
+ {
+  "passage": "0170",
+  "find": "to you. *^ What is there that I ought to do more tor my",
+  "replace": "to you. \" What is there that I ought to do more for my",
+  "why": "p. 165: quotation mark misread by the OCR; restored as printed. 'for' misread."
+ },
+ {
+  "passage": "0170",
+  "find": "tfngrateful soul, what more onght I to do for you, that I have hot done?",
+  "replace": "Ungrateful soul, what more ought I to do for you, that I have not done?",
+  "why": "p. 165: 'Ungrateful', 'ought' and 'not' misread."
+ },
+ {
+  "passage": "0171",
+  "find": "say, *' Where",
+  "replace": "say, \" Where",
+  "why": "p. 165: quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0171",
+  "find": "for Bo many",
+  "replace": "for so many",
+  "why": "p. 165: 'so' misread."
+ },
+ {
+  "passage": "0171",
+  "find": "saying, ^' The mercies",
+  "replace": "saying, \" The mercies",
+  "why": "p. 165: quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0171",
+  "find": "broth-\n\ner",
+  "replace": "brother",
+  "why": "p. 165: false paragraph break inside 'broth-|er'; joined."
+ },
+ {
+  "passage": "0171",
+  "find": "with yon.",
+  "replace": "with you.",
+  "why": "p. 165: 'you' misread."
+ },
+ {
+  "passage": "0171",
+  "find": "Augustine: ** O fruitless",
+  "replace": "Augustine: \" O fruitless",
+  "why": "p. 166: quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0172",
+  "continues": true,
+  "why": "p. 166: 'de-|ferred' broken at a line end; the passage starts with its second half, continuing 0171's last paragraph (no indent)."
+ },
+ {
+  "passage": "0172",
+  "find": "you shall he cut off;",
+  "replace": "you shall be cut off;",
+  "why": "p. 166: 'be' misread."
+ },
+ {
+  "passage": "0172",
+  "find": "Will you w^ait till God sends you to belli But",
+  "replace": "Will you wait till God sends you to hell? But",
+  "why": "p. 166: 'wait' garbled; 'hell?' misread."
+ },
+ {
+  "passage": "0172",
+  "find": "silent^ but",
+  "replace": "silent, but",
+  "why": "p. 166: comma misread."
+ },
+ {
+  "passage": "0172",
+  "find": "**' These things hast thou done, and I was silent. Thou thoughtest unjustly that I should be like to thee. I will reprove thee and set before thy face.'' — Ps. xlix. 2L",
+  "replace": "\" These things hast thou done, and I was silent. Thou thoughtest unjustly that I should be like to thee. I will reprove thee and set before thy face.\" — Ps. xlix. 21.",
+  "why": "p. 166: quotation mark misread by the OCR; restored as printed. '21.' misread."
+ },
+ {
+  "passage": "0172",
+  "find": "goodness, Li thy blood",
+  "replace": "goodness. In thy blood",
+  "why": "p. 166: print has a full stop after 'goodness'; 'In' misread."
+ },
+ {
+  "passage": "0173",
+  "continues": true,
+  "why": "p. 166: 'pur-|pose' broken at a line end; the passage starts with its second half, continuing 0172's last paragraph (no indent)."
+ },
+ {
+  "passage": "0173",
+  "find": "for myself And",
+  "replace": "for myself. And",
+  "why": "p. 166: full stop lost after 'myself'."
+ },
+ {
+  "passage": "0173",
+  "find": "this. Do not permit me to he separated",
+  "replace": "this. Do not permit me to be separated",
+  "why": "pp. 166–167: 'be' misread."
+ },
+ {
+  "passage": "0173",
+  "find": "grace. Do not permit me to he separated",
+  "replace": "grace. Do not permit me to be separated",
+  "why": "p. 167: 'be' misread."
+ },
+ {
+  "passage": "0173",
+  "find": "to he sep* arated",
+  "replace": "to be separated",
+  "why": "p. 167: 'be' misread; 'sep-|arated' broken at a line end; joined."
+ },
+ {
+  "passage": "0173",
+  "find": "mother,! fear",
+  "replace": "mother, I fear",
+  "why": "p. 167: 'I' misread."
+ },
+ {
+  "passage": "0173",
+  "find": "against th# evil, the children of men comniit evil without fear.\"- Eccl. viii. 11.",
+  "replace": "against the evil, the children of men commit evil without fear.\" — Eccl. viii. 11.",
+  "why": "p. 167: 'the' and 'commit' misread; the dash before the reference (broken in print) restored."
+ },
+ {
+  "passage": "0174",
+  "continues": true,
+  "why": "p. 167: 'out-|raged' broken at a line end; the passage starts with its second half, continuing 0173's last paragraph (no indent)."
+ },
+ {
+  "passage": "0174",
+  "find": "xi. 21 — ** Thou hast",
+  "replace": "xi. 21 — \" Thou hast",
+  "why": "p. 168: quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0174",
+  "find": "par-\n\ndon",
+  "replace": "pardon",
+  "why": "p. 168: false paragraph break inside 'par-|don'; joined."
+ },
+ {
+  "passage": "0174",
+  "find": "more. ** Illud sentire nos convenit/* says St. Augustine, ** tamdiu",
+  "replace": "more. \" Illud sentire nos convenit,\" says St. Augustine, \" tamdiu",
+  "why": "p. 168: quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0174",
+  "find": "of Caesarea",
+  "replace": "of Cæsarea",
+  "why": "p. 168: the print has the ligature 'Cæsarea'; restored."
+ },
+ {
+  "passage": "0174",
+  "find": "c^ap. ii.",
+  "replace": "cap. ii.",
+  "why": "p. 168: stray mark in 'cap.' removed."
+ },
+ {
+  "passage": "0175",
+  "find": "up — *^ For as yet",
+  "replace": "up — \" For as yet",
+  "why": "p. 168: quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0175",
+  "find": "says, *' I will not add",
+  "replace": "says, \" I will not add",
+  "why": "p. 168: quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0175",
+  "find": "says, *' All the men who have tempted me ten times … shall",
+  "replace": "says, \" All the men who have tempted me ten times .... shall",
+  "why": "p. 168: quotation mark misread by the OCR; restored as printed. The print has a row of dots ('. . . .'), kept as dots."
+ },
+ {
+  "passage": "0175",
+  "find": "number of gins",
+  "replace": "number of sins",
+  "why": "p. 168: 'sins' misread."
+ },
+ {
+  "passage": "0175",
+  "find": "on them, \" Put ye",
+  "replace": "on them. \" Put ye",
+  "why": "p. 168: print has a full stop after 'them'."
+ },
+ {
+  "passage": "0175",
+  "find": "Eccl. V. 5.",
+  "replace": "Eccl. v. 5.",
+  "why": "p. 169: 'v' printed lower case."
+ },
+ {
+  "passage": "0175",
+  "find": "you. '' The Lord waiteth patiently, that, when the day of judg-\n\nment",
+  "replace": "you. \" The Lord waiteth patiently, that, when the day of judgment",
+  "why": "p. 169: quotation mark misread by the OCR; restored as printed. False paragraph break inside 'judg-|ment'; joined."
+ },
+ {
+  "passage": "0175",
+  "find": "chas-\n\ntises",
+  "replace": "chastises",
+  "why": "p. 169: false paragraph break inside 'chas-|tises'; joined."
+ },
+ {
+  "passage": "0176",
+  "find": "saying, ** Bear",
+  "replace": "saying, \" Bear",
+  "why": "p. 169: quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0176",
+  "find": "an-\n\nswered, ** I will",
+  "replace": "answered, \" I will",
+  "why": "p. 169: false paragraph break inside 'an-|swered'; joined; quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0176",
+  "find": "said, *' Thou art weighed in the bal-\n\nance",
+  "replace": "said, \" Thou art weighed in the balance",
+  "why": "p. 169: quotation mark misread by the OCR; restored as printed. False paragraph break inside 'bal-|ance'; joined."
+ },
+ {
+  "passage": "0176",
+  "find": "Dan, v. 27.",
+  "replace": "Dan. v. 27.",
+  "why": "p. 169: full stop after 'Dan' misread as a comma."
+ },
+ {
+  "passage": "0176",
+  "find": "the weighi of",
+  "replace": "the weight of",
+  "why": "p. 169: 'weight' misread."
+ },
+ {
+  "passage": "0176",
+  "find": "descend. ** The same night",
+  "replace": "descend. \" The same night",
+  "why": "p. 169: quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0176",
+  "find": "how^ many",
+  "replace": "how many",
+  "why": "p. 169: stray mark removed."
+ },
+ {
+  "passage": "0176",
+  "find": "hell! ** They spend their days in wealth, and in a moment they go down to hell/'",
+  "replace": "hell! \" They spend their days in wealth, and in a moment they go down to hell.\"",
+  "why": "pp. 169–170: quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0177",
+  "find": "Eter-\n\nnal",
+  "replace": "Eternal",
+  "why": "p. 170: false paragraph break inside 'Eter-|nal'; joined."
+ },
+ {
+  "passage": "0177",
+  "find": "be-\n\nstowed",
+  "replace": "bestowed",
+  "why": "p. 170: false paragraph break inside 'be-|stowed'; joined."
+ },
+ {
+  "passage": "0177",
+  "find": "pity on me! assist me;",
+  "replace": "pity on me; assist me;",
+  "why": "p. 170: print has a semicolon after 'me', not '!'."
+ },
+ {
+  "passage": "0178",
+  "continues": true,
+  "why": "p. 171: 'determina-|tion' broken at a line end; the passage starts with its second half, continuing 0177's last paragraph (no indent)."
+ },
+ {
+  "passage": "0178",
+  "find": "par-\n\ndons",
+  "replace": "pardons",
+  "why": "p. 171: false paragraph break inside 'par-|dons'; joined."
+ },
+ {
+  "passage": "0178",
+  "find": "in-\n\nstantly",
+  "replace": "instantly",
+  "why": "p. 171: false paragraph break inside 'in-|stantly'; joined."
+ },
+ {
+  "passage": "0178",
+  "find": "with-\n\nout fruit",
+  "replace": "without fruit",
+  "why": "p. 171: false paragraph break inside 'with-|out'; joined."
+ },
+ {
+  "passage": "0178",
+  "find": "Matt, xxi. 19.",
+  "replace": "Matt. xxi. 19.",
+  "why": "p. 171: full stop after 'Matt' misread as a comma."
+ },
+ {
+  "passage": "0178",
+  "find": "con-\n\nvert",
+  "replace": "convert",
+  "why": "p. 171: false paragraph break inside 'con-|vert'; joined."
+ },
+ {
+  "passage": "0178",
+  "find": "in-\n\ncomprehensible",
+  "replace": "incomprehensible",
+  "why": "p. 171: false paragraph break inside 'in-|comprehensible'; joined."
+ },
+ {
+  "passage": "0178",
+  "find": "unsearcha-\n\nble",
+  "replace": "unsearchable",
+  "why": "p. 171: false paragraph break inside 'unsearcha-|ble'; joined."
+ },
+ {
+  "passage": "0178",
+  "find": "re-\n\nceive",
+  "replace": "receive",
+  "why": "p. 172: false paragraph break inside 're-|ceive'; joined."
+ },
+ {
+  "passage": "0179",
+  "find": "mue^t God",
+  "replace": "must God",
+  "why": "p. 172: 'must' garbled."
+ },
+ {
+  "passage": "0179",
+  "find": "occa-\n\nsions",
+  "replace": "occasions",
+  "why": "p. 172: false paragraph break inside 'occa-|sions'; joined."
+ },
+ {
+  "passage": "0179",
+  "find": "Philistines. ** I will go out, as I did before, and shake myself\" — Judges",
+  "replace": "Philistines. \" I will go out, as I did before, and shake myself.\" — Judges",
+  "why": "p. 172: quotation mark misread by the OCR; restored as printed. Full stop lost after 'myself'."
+ },
+ {
+  "passage": "0179",
+  "find": "life. *' Say not",
+  "replace": "life. \" Say not",
+  "why": "p. 172: quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0179",
+  "find": "me; ** for the Most High is a pa-\n\ntient",
+  "replace": "me; \" for the Most High is a patient",
+  "why": "p. 172: quotation mark misread by the OCR; restored as printed. False paragraph break inside 'pa-|tient'; joined."
+ },
+ {
+  "passage": "0179",
+  "find": "suddenly. ** Plus",
+  "replace": "suddenly. \" Plus",
+  "why": "p. 172: quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0179",
+  "find": "ac-\n\ncording to St Gregory",
+  "replace": "according to St. Gregory",
+  "why": "p. 172: false paragraph break inside 'ac-|cording'; joined; full stop after 'St' lost."
+ },
+ {
+  "passage": "0179",
+  "find": "patience. ** duos diutius",
+  "replace": "patience. \" Quos diutius",
+  "why": "p. 172: quotation mark misread by the OCR; restored as printed. 'Quos' misread."
+ },
+ {
+  "passage": "0179",
+  "find": "a Ion:! time",
+  "replace": "a long time",
+  "why": "p. 172: 'long' misread."
+ },
+ {
+  "passage": "0179",
+  "find": "** Srepe qui diu tol-erati sunt subita morte rapiuntur, ut nee flere ante mortem liceat/'",
+  "replace": "\" Sæpe qui diu tolerati sunt subita morte rapiuntur, ut nec flere ante mortem liceat.\"",
+  "why": "p. 173: quotation mark misread by the OCR; restored as printed. 'Sæpe' (ligature in print) and 'nec' misread; 'tol-|erati' broken at a line end; joined."
+ },
+ {
+  "passage": "0180",
+  "continues": true,
+  "why": "p. 173: 'blind-|ness' broken at a line end; the passage starts with its second half, continuing 0179's last paragraph (no indent)."
+ },
+ {
+  "passage": "0180",
+  "find": "sin. ** For it had been better for them not to have known the way of justice, than, after they have known it, to turn back.''",
+  "replace": "sin. \" For it had been better for them not to have known the way of justice, than, after they have known it, to turn back.\"",
+  "why": "p. 173: quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0180",
+  "find": "enlight-\n\nened",
+  "replace": "enlightened",
+  "why": "p. 173: false paragraph break inside 'enlight-|ened'; joined."
+ },
+ {
+  "passage": "0180",
+  "find": "converted. ** For it is impossible for those who were once enlightened, have tasted the heavenly gifts, … and are fallen away, to be re-\n\nnewed",
+  "replace": "converted. \" For it is impossible for those who were once enlightened, have tasted the heavenly gifts, .... and are fallen away, to be renewed",
+  "why": "p. 173: quotation mark misread by the OCR; restored as printed. The print has a row of dots ('gifts, . . . . and'), kept as dots; false paragraph break inside 're-|newed'; joined."
+ },
+ {
+  "passage": "0180",
+  "find": "refused, … I also",
+  "replace": "refused, .... I also",
+  "why": "p. 173: the print has a row of dots ('. . . .'), kept as dots."
+ },
+ {
+  "passage": "0180",
+  "find": "feared. '* — Prov. i. 24.",
+  "replace": "feared.\" — Prov. i. 24.",
+  "why": "p. 173: quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0180",
+  "find": "prom-\n\nising",
+  "replace": "promising",
+  "why": "p. 173: false paragraph break inside 'prom-|ising'; joined."
+ },
+ {
+  "passage": "0180",
+  "find": "says, **As a dog",
+  "replace": "says, \"As a dog",
+  "why": "p. 173: quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0180",
+  "find": "Car-\n\nthusian",
+  "replace": "Carthusian",
+  "why": "p. 173: false paragraph break inside 'Car-|thusian'; joined."
+ },
+ {
+  "passage": "0180",
+  "find": "abomina-\n\ntion",
+  "replace": "abomination",
+  "why": "p. 173: false paragraph break inside 'abomina-|tion'; joined."
+ },
+ {
+  "passage": "0180",
+  "find": "God. ** Sicut id",
+  "replace": "God. \" Sicut id",
+  "why": "p. 173: quotation mark misread by the OCR; restored as printed."
+ },
+ {
+  "passage": "0181",
+  "find": "1 will put all my confi-\n\ndence",
+  "replace": "I will put all my confidence",
+  "why": "p. 174: '1' misread for 'I'; 'confidence' line-end break joined (false paragraph break). Checked against the page image."
+ },
+ {
+  "passage": "0181",
+  "find": "Hither-\n\nto,",
+  "replace": "Hitherto,",
+  "why": "p. 174: 'Hitherto' line-end break joined (false paragraph break). Checked against the page image."
+ },
+ {
+  "passage": "0181",
+  "find": "**I can do all things in him that strengtheneth me.'* — Philip, iv. 13.",
+  "replace": "\"I can do all things in him that strengtheneth me.\" — Philip. iv. 13.",
+  "why": "p. 174: quotation marks misread; restored as printed. Checked against the page image. 'Philip,' read for 'Philip.'"
+ },
+ {
+  "passage": "0181",
+  "find": "must re-\n\nceive",
+  "replace": "must receive",
+  "why": "p. 174: 'receive' line-end break joined (false paragraph break). Checked against the page image."
+ },
+ {
+  "passage": "0182",
+  "find": "'* My son",
+  "replace": "\"My son",
+  "why": "p. 174: quotation marks misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0182",
+  "find": "trem-\n\nble",
+  "replace": "tremble",
+  "why": "p. 175: 'tremble' line-end break joined (false paragraph break). Checked against the page image."
+ },
+ {
+  "passage": "0182",
+  "find": "be lost!'* Tell",
+  "replace": "be lost!\" Tell",
+  "why": "p. 175: quotation marks misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0182",
+  "find": "medi-\n\ncine, you are careful to assure yourself that it can-\n\nnot",
+  "replace": "medicine, you are careful to assure yourself that it cannot",
+  "why": "p. 175: 'medicine', 'cannot' line-end break joined (false paragraph break). Checked against the page image."
+ },
+ {
+  "passage": "0182",
+  "find": "saying, ^* I ex-",
+  "replace": "saying, \"I ex-",
+  "why": "p. 175: quotation marks misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0183",
+  "continues": true,
+  "why": "p. 175: runs on from 0182 mid-word ('ex-' / 'pect'); no indent. Hyphen left for code to join."
+ },
+ {
+  "passage": "0183",
+  "find": "confession? ** Perhaps on Sun-\n\nday.\"",
+  "replace": "confession? \"Perhaps on Sunday.\"",
+  "why": "p. 175: quotation marks misread; restored as printed. Checked against the page image. 'Sunday' line-end break joined (false paragraph break). Checked against the page image."
+ },
+ {
+  "passage": "0183",
+  "find": "to-mor-\n\nrow. **Diem tenes,\" says St. Augustine, *'qui horam non tenes? \" How can you promise your-\n\nself",
+  "replace": "to-morrow. \"Diem tenes,\" says St. Augustine, \"qui horam non tenes?\" How can you promise yourself",
+  "why": "p. 176: quotation marks misread; restored as printed. Checked against the page image. 'to-morrow', 'yourself' line-end breaks joined."
+ },
+ {
+  "passage": "0183",
+  "find": "hour? ** He/* continues the saint, •* who",
+  "replace": "hour? \"He,\" continues the saint, \"who",
+  "why": "p. 176: quotation marks misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0183",
+  "find": "he will not.'* If you now Commit",
+  "replace": "he will not.\" If you now commit",
+  "why": "p. 176: quotation marks misread; restored as printed. Checked against the page image. 'Commit' miscapitalised."
+ },
+ {
+  "passage": "0183",
+  "find": "eter-\n\nnity?",
+  "replace": "eternity?",
+  "why": "p. 176: 'eternity' line-end break joined (false paragraph break). Checked against the page image."
+ },
+ {
+  "passage": "0183",
+  "find": "for-\n\never.",
+  "replace": "forever.",
+  "why": "p. 176: 'forever' line-end break joined (false paragraph break). Checked against the page image."
+ },
+ {
+  "passage": "0183",
+  "find": "your-\n\nself, by",
+  "replace": "yourself, by",
+  "why": "p. 176: 'yourself' line-end break joined (false paragraph break). Checked against the page image."
+ },
+ {
+  "passage": "0183",
+  "find": "** Nemo,** says St. Augus-\n\ntine, '* sub spe salutis vult aegrotare.** No one is £0 foolish",
+  "replace": "\"Nemo,\" says St. Augustine, \"sub spe salutis vult ægrotare.\" No one is so foolish",
+  "why": "p. 176: quotation marks misread; restored as printed. Checked against the page image. 'Augustine' joined; 'æ' restored; '£0' misread for 'so'."
+ },
+ {
+  "passage": "0184",
+  "continues": true,
+  "why": "p. 176: runs on from 0183 mid-word ('your-' / 'self'); no indent. Hyphen left for code to join."
+ },
+ {
+  "passage": "0184",
+  "find": "** Thou hast,** says the Lord, ** trusted in thy wickedness … Evil",
+  "replace": "\"Thou hast,\" says the Lord, \"trusted in thy wickedness. .... Evil",
+  "why": "pp. 176-177: quotation marks misread; restored as printed. Checked against the page image. The printed row of dots after 'wickedness.' written '....'."
+ },
+ {
+  "passage": "0184",
+  "find": "*' In thee, O Lord",
+  "replace": "\"In thee, O Lord",
+  "why": "p. 177: quotation marks misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0184",
+  "find": "in-\n\nvoking",
+  "replace": "invoking",
+  "why": "p. 177: 'invoking' line-end break joined (false paragraph break). Checked against the page image."
+ },
+ {
+  "passage": "0184",
+  "find": "saying, ** Jesus",
+  "replace": "saying, \"Jesus",
+  "why": "p. 177: quotation marks misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0185",
+  "find": "ENMITY V^ITH GOD.",
+  "replace": "ENMITY WITH GOD.",
+  "why": "p. 178: title 'WITH' misread."
+ },
+ {
+  "passage": "0185",
+  "find": "— Jer. XV. 19.",
+  "replace": "— Jer. xv. 19.",
+  "why": "p. 178: reference numeral in lower case as printed."
+ },
+ {
+  "passage": "0185",
+  "find": "God, ** who knows how to refrise",
+  "replace": "God, \"who knows how to refuse",
+  "why": "p. 178: quotation marks misread; restored as printed. Checked against the page image. 'refrise' misread for 'refuse'."
+ },
+ {
+  "passage": "0185",
+  "find": "good it is ta be",
+  "replace": "good it is to be",
+  "why": "p. 178: 'ta' misread for 'to'."
+ },
+ {
+  "passage": "0185",
+  "find": "** Man knoweth not the price thereof\" Hence",
+  "replace": "\"Man knoweth not the price thereof.\" Hence",
+  "why": "p. 178: quotation marks misread; restored as printed. Checked against the page image. Lost full stop restored."
+ },
+ {
+  "passage": "0185",
+  "find": "man, '* she is",
+  "replace": "man, \"she is",
+  "why": "p. 178: quotation marks misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0185",
+  "find": "servants, … but",
+  "replace": "servants, .... but",
+  "why": "p. 179: printed row of dots written '....'."
+ },
+ {
+  "passage": "0185",
+  "find": "con-\n\ndescends to call us friends. ** O mira divinae bonita-tis",
+  "replace": "condescends to call us friends. \"O mira divinæ bonitatis",
+  "why": "p. 179: 'condescends' line-end break joined (false paragraph break). Checked against the page image. quotation marks misread; restored as printed. Checked against the page image. 'æ' restored; 'bonitatis' joined."
+ },
+ {
+  "passage": "0186",
+  "find": "vas-\n\nsal",
+  "replace": "vassal",
+  "why": "p. 179: 'vassal' line-end break joined (false paragraph break). Checked against the page image."
+ },
+ {
+  "passage": "0186",
+  "find": "Abbot. '* He read, and in reading his heart became gradually divested of worldly affections.'' Turning",
+  "replace": "Abbot. \"He read, and in reading his heart became gradually divested of worldly affections.\" Turning",
+  "why": "p. 179: quotation marks misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0186",
+  "find": "What do we seek 1 We",
+  "replace": "What do we seek? We",
+  "why": "p. 179: '1' misread for '?'."
+ },
+ {
+  "passage": "0186",
+  "find": "shall this last 1 \" Friend",
+  "replace": "shall this last?\" Friend",
+  "why": "p. 179: '1' misread for '?'."
+ },
+ {
+  "passage": "0186",
+  "find": "ex-\n\npose",
+  "replace": "expose",
+  "why": "p. 179: 'expose' line-end break joined (false paragraph break). Checked against the page image."
+ },
+ {
+  "passage": "0186",
+  "find": "friends of Caesar; ** but, if I wish, I am this moment the friend of God.''",
+  "replace": "friends of Cæsar; \"but, if I wish, I am this moment the friend of God.\"",
+  "why": "p. 179: 'Cæsar' printed with the ligature; quotation marks misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0186",
+  "find": "— Ps. Ixxxi; 6.",
+  "replace": "— Ps. lxxxi: 6.",
+  "why": "p. 179: Psalm numeral 'lxxxi' misread; printed with a colon ('lxxxi: 6.')."
+ },
+ {
+  "passage": "0186",
+  "find": "God. ** I will espouse",
+  "replace": "God. \"I will espouse",
+  "why": "p. 180: quotation marks misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0187",
+  "continues": true,
+  "why": "p. 180: runs on from 0186 mid-word ('espou-' / 'sal.'); no indent. Hyphen left for code to join."
+ },
+ {
+  "passage": "0187",
+  "find": "Good-\n\nness, and I love thee above all things. Ah! re-\n\nceive me again into thy friendship. For thy mer-\n\ncy's",
+  "replace": "Goodness, and I love thee above all things. Ah! receive me again into thy friendship. For thy mercy's",
+  "why": "p. 180: 'Goodness', 'receive', 'mercy's' line-end breaks joined. Checked against the page image."
+ },
+ {
+  "passage": "0187",
+  "find": "mer-\n\nited",
+  "replace": "merited",
+  "why": "p. 180: 'merited' line-end break joined (false paragraph break). Checked against the page image."
+ },
+ {
+  "passage": "0187",
+  "find": "But de-\n\nliver us from evil. Deliver me from hell; but de-\n\nliver",
+  "replace": "But deliver us from evil. Deliver me from hell; but deliver",
+  "why": "p. 180: 'deliver' (twice) line-end breaks joined. Checked against the page image."
+ },
+ {
+  "passage": "0188",
+  "find": "*' Donum gratiae excedit omnem facultatem naturae creatae, cum sit participatio divinae naturae.\"",
+  "replace": "\"Donum gratiæ excedit omnem facultatem naturæ creatæ, cum sit participatio divinæ naturæ.\"",
+  "why": "p. 181: quotation marks misread; restored as printed. Checked against the page image. 'æ' restored (five times)."
+ },
+ {
+  "passage": "0188",
+  "find": "same, — ** that by",
+  "replace": "same, — \"that by",
+  "why": "p. 181: quotation marks misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0188",
+  "find": "Father. ** And the glory",
+  "replace": "Father. \"And the glory",
+  "why": "p. 181: quotation marks misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0188",
+  "find": "God. *' He,\" says St. Paul, ** that is",
+  "replace": "God. \"He,\" says St. Paul, \"that is",
+  "why": "p. 181: quotation marks misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0188",
+  "find": "dwell. **If any",
+  "replace": "dwell. \"If any",
+  "why": "p. 181: quotation marks misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0188",
+  "find": "it. '' How beautiful art thou! how beautiful art thou! \"",
+  "replace": "it. \"How beautiful art thou! how beautiful art thou!\"",
+  "why": "p. 181: quotation marks misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0188",
+  "find": "petitions. ** The eyes",
+  "replace": "petitions. \"The eyes",
+  "why": "p. 181: quotation marks misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0189",
+  "find": "** Quilibet actus charitatis meretur vitam aeternam.\"",
+  "replace": "\"Quilibet actus charitatis meretur vitam æternam.\"",
+  "why": "p. 182: quotation marks misread; restored as printed. Checked against the page image. 'æ' restored."
+ },
+ {
+  "passage": "0189",
+  "find": "expe-\n\nrienced",
+  "replace": "experienced",
+  "why": "p. 182: 'experienced' line-end break joined (false paragraph break). Checked against the page image."
+ },
+ {
+  "passage": "0189",
+  "find": "**0 taste",
+  "replace": "\"O taste",
+  "why": "p. 182: quotation marks misread; restored as printed. Checked against the page image. '0' misread for 'O'."
+ },
+ {
+  "passage": "0189",
+  "find": "give. '' The peace",
+  "replace": "give. \"The peace",
+  "why": "p. 182: quotation marks misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0189",
+  "find": "pastor who > didst",
+  "replace": "pastor who didst",
+  "why": "p. 182: stray '>' (margin debris) removed."
+ },
+ {
+  "passage": "0189",
+  "find": "to give; life",
+  "replace": "to give life",
+  "why": "p. 182: stray ';' (margin debris) removed."
+ },
+ {
+  "passage": "0189",
+  "find": "from thee,, thou",
+  "replace": "from thee, thou",
+  "why": "p. 182: doubled comma (debris) removed."
+ },
+ {
+  "passage": "0190",
+  "continues": true,
+  "why": "p. 183: runs on from 0189 mid-word ('Par-' / 'don'); no indent. Hyphen left for code to join."
+ },
+ {
+  "passage": "0190",
+  "find": "death which, thou",
+  "replace": "death which thou",
+  "why": "p. 183: stray comma (speck) removed; none in print."
+ },
+ {
+  "passage": "0191",
+  "find": "Good. *' Your iniquities,\" says the prophet Isaias, ** have divided between you and your God.\" --Isa. lix. 2.",
+  "replace": "Good. \"Your iniquities,\" says the prophet Isaias, \"have divided between you and your God.\" — Isa. lix. 2.",
+  "why": "p. 183: quotation marks misread; restored as printed. Checked against the page image. The dash before the reference is printed broken ('- -'); written as the em dash."
+ },
+ {
+  "passage": "0191",
+  "find": "be yours/' — Osee",
+  "replace": "be yours.\" — Osee",
+  "why": "p. 184: closing mark and stop misread."
+ },
+ {
+  "passage": "0191",
+  "find": "toad. ** Thou lovest",
+  "replace": "toad. \"Thou lovest",
+  "why": "p. 184: quotation marks misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0191",
+  "find": "made.'' — Wis. xi. 25.",
+  "replace": "made.\" — Wis. xi. 25.",
+  "why": "p. 184: quotation marks misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0191",
+  "find": "sinners. '* Thou hatest",
+  "replace": "sinners. \"Thou hatest",
+  "why": "p. 184: quotation marks misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0191",
+  "find": "sin. ** But to God",
+  "replace": "sin. \"But to God",
+  "why": "p. 184: quotation marks misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0191",
+  "find": "enjoy peace l He",
+  "replace": "enjoy peace? He",
+  "why": "p. 184: 'l' misread for '?'."
+ },
+ {
+  "passage": "0191",
+  "find": "me. *' If I ascend into heaven, thou art there; if I descend into hell, thou art present … Even",
+  "replace": "me. \"If I ascend into heaven, thou art there; if I descend into hell, thou art present.... Even",
+  "why": "p. 184: quotation marks misread; restored as printed. Checked against the page image. The printed row of four dots after 'present' written '....'."
+ },
+ {
+  "passage": "0192",
+  "find": "\" The?/ are cursed who decline from thy command' mentsJ' — Ps. cxviii. 21.",
+  "replace": "\"They are cursed who decline from thy commandments.\" — Ps. cxviii. 21.",
+  "why": "p. 184: italic Scripture text garbled ('The?/', 'command' mentsJ''); 'commandments' joined at the line end; closing mark restored."
+ },
+ {
+  "passage": "0192",
+  "find": "Jer-\n\nome,",
+  "replace": "Jerome,",
+  "why": "p. 185: 'Jerome' line-end break joined (false paragraph break). Checked against the page image."
+ },
+ {
+  "passage": "0192",
+  "find": "all. *^ All his",
+  "replace": "all. \"All his",
+  "why": "p. 185: quotation marks misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0192",
+  "find": "Lu-\n\ncifer;",
+  "replace": "Lucifer;",
+  "why": "p. 185: 'Lucifer' line-end break joined (false paragraph break). Checked against the page image."
+ },
+ {
+  "passage": "0193",
+  "find": "brought myself To make",
+  "replace": "brought myself. To make",
+  "why": "p. 185: lost full stop restored."
+ },
+ {
+  "passage": "0193",
+  "find": "strength. ** I will love",
+  "replace": "strength. \"I will love",
+  "why": "p. 186: quotation marks misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0193",
+  "find": "per-\n\nmit",
+  "replace": "permit",
+  "why": "p. 186: 'permit' line-end break joined (false paragraph break). Checked against the page image."
+ },
+ {
+  "passage": "0193",
+  "find": "love. ** Kindle",
+  "replace": "love. \"Kindle",
+  "why": "p. 186: quotation marks misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0193",
+  "find": "\"For the wisdom of the world is foolishness with God.\"—\n\n1 Cor. iii. 19.",
+  "replace": "\"For the wisdom of the world is foolishness with God.\" — 1 Cor. iii. 19.",
+  "why": "p. 186: the Scripture text under the title runs over two lines; joined into one paragraph with its reference."
+ },
+ {
+  "passage": "0193",
+  "find": "incred-\n\nulous,",
+  "replace": "incredulous,",
+  "why": "p. 186: 'incredulous' line-end break joined (false paragraph break). Checked against the page image."
+ },
+ {
+  "passage": "0194",
+  "continues": true,
+  "why": "p. 186: runs on from 0193 mid-word ('miser-' / 'able'); no indent. Hyphen left for code to join."
+ },
+ {
+  "passage": "0194",
+  "find": "numerous. *' The number",
+  "replace": "numerous. \"The number",
+  "why": "p. 186: quotation marks misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0194",
+  "find": "hon-\n\nors;",
+  "replace": "honors;",
+  "why": "p. 186: 'honors' line-end break joined (false paragraph break). Checked against the page image."
+ },
+ {
+  "passage": "0194",
+  "find": "su-\n\npreme good They deem it folly to embrace con-\n\ntempt,",
+  "replace": "supreme good. They deem it folly to embrace contempt,",
+  "why": "p. 187: 'supreme', 'contempt' line-end breaks joined; lost full stop after 'good' restored. Checked against the page image."
+ },
+ {
+  "passage": "0194",
+  "find": "folly. '^ For,'* says the apostle, ** the wisdom of the world is fool-\n\nishness with God.'* — 1 Cor. iii. 19.",
+  "replace": "folly. \"For,\" says the apostle, \"the wisdom of the world is foolishness with God.\" — 1 Cor. iii. 19.",
+  "why": "p. 187: quotation marks misread; restored as printed. Checked against the page image. 'foolishness' line-end break joined."
+ },
+ {
+  "passage": "0194",
+  "find": "They shall- then say in despair, '* We fools esteemed their life madness, and their end without honor.'' — Wis. V. 4.",
+  "replace": "They shall then say in despair, \"We fools esteemed their life madness, and their end without honor.\" — Wis. v. 4.",
+  "why": "p. 187: stray hyphen after 'shall' (speck) removed; quotation marks misread; restored as printed. Checked against the page image. Reference numeral in lower case as printed."
+ },
+ {
+  "passage": "0194",
+  "find": "we re-\n\ngarded",
+  "replace": "we regarded",
+  "why": "p. 187: 'regarded' line-end break joined (false paragraph break). Checked against the page image."
+ },
+ {
+  "passage": "0194",
+  "find": "foolish. *' Be-\n\nhold",
+  "replace": "foolish. \"Behold",
+  "why": "p. 187: quotation marks misread; restored as printed. Checked against the page image. 'Behold' line-end break joined."
+ },
+ {
+  "passage": "0195",
+  "continues": true,
+  "why": "p. 187: runs on from 0194 mid-word ('eter-' / 'nal'); no indent. Hyphen left for code to join."
+ },
+ {
+  "passage": "0195",
+  "find": "eternity. '* Therefore we have erred^^ — thus they shall conclude their lamentation — '^ from the way of truth, and the light of justice hath not shinedunto us J' — Wis. v. 6.",
+  "replace": "eternity. \"Therefore we have erred\" — thus they shall conclude their lamentation — \"from the way of truth, and the light of justice hath not shined unto us.\" — Wis. v. 6.",
+  "why": "p. 187: quotation marks misread; restored as printed. Checked against the page image. 'shined unto' split; lost full stop restored."
+ },
+ {
+  "passage": "0195",
+  "find": "ren-\n\nders",
+  "replace": "renders",
+  "why": "p. 187: 'renders' line-end break joined (false paragraph break). Checked against the page image."
+ },
+ {
+  "passage": "0195",
+  "find": "for a rile emolument, for a little smoke, for a transient \"delight lose the grace of God! What would not a vassal io in order to gain the favor of his sover-\n\neign!",
+  "replace": "for a vile emolument, for a little smoke, for a transient delight, lose the grace of God! What would not a vassal do in order to gain the favor of his sovereign!",
+  "why": "pp. 187-188: 'rile' misread for 'vile'; stray mark before 'delight' (speck) removed; the faint comma after 'delight' restored; 'io' misread for 'do'; 'sovereign' line-end break joined. Checked against the page images."
+ },
+ {
+  "passage": "0195",
+  "find": "tor-\n\nture",
+  "replace": "torture",
+  "why": "p. 188: 'torture' line-end break joined (false paragraph break). Checked against the page image."
+ },
+ {
+  "passage": "0196",
+  "continues": true,
+  "why": "p. 188: runs on from 0195 mid-word ('mer-' / 'cies?'); no indent. Hyphen left for code to join."
+ },
+ {
+  "passage": "0196",
+  "find": "face. *' Father, I am not wor-\n\nthy to he called thy child: I have sinned against Heaven and before theeP But",
+  "replace": "face. \"Father, I am not worthy to be called thy child: I have sinned against Heaven and before thee.\" But",
+  "why": "p. 188: quotation marks misread; restored as printed. Checked against the page image. 'worthy' line-end break joined; 'he' misread for 'be'; 'theeP' misread for 'thee.\"'."
+ },
+ {
+  "passage": "0196",
+  "find": "*'I will not let thee go except thou^bless me.\"",
+  "replace": "\"I will not let thee go except thou bless me.\"",
+  "why": "p. 189: quotation marks misread; restored as printed. Checked against the page image. '^' (speck) removed between 'thou' and 'bless'."
+ },
+ {
+  "passage": "0196",
+  "find": "De-\n\nprive",
+  "replace": "Deprive",
+  "why": "p. 189: 'Deprive' line-end break joined (false paragraph break). Checked against the page image."
+ },
+ {
+  "passage": "0196",
+  "find": "al-\n\nways confide",
+  "replace": "always confide",
+  "why": "p. 189: 'always' line-end break joined (false paragraph break). Checked against the page image."
+ },
+ {
+  "passage": "0196",
+  "find": "attain-\n\nment",
+  "replace": "attainment",
+  "why": "p. 189: 'attainment' line-end break joined (false paragraph break). Checked against the page image."
+ },
+ {
+  "passage": "0197",
+  "continues": true,
+  "why": "p. 189: runs on from 0196 mid-word ('neg-' / 'lect'); no indent. Hyphen left for code to join."
+ },
+ {
+  "passage": "0197",
+  "find": "pleas-\n\ning",
+  "replace": "pleasing",
+  "why": "p. 189: 'pleasing' line-end break joined (false paragraph break). Checked against the page image."
+ },
+ {
+  "passage": "0197",
+  "find": "'* Hominem ilium dicimus,\" says St. Chrysostom, ** qui imaginem homini salvam retinet. QuaB autem",
+  "replace": "\"Hominem illum dicimus,\" says St. Chrysostom, \"qui imaginem homini salvam retinet. Quæ autem",
+  "why": "p. 189: quotation marks misread; restored as printed. Checked against the page image. 'ilium' misread for 'illum'; 'QuaB' misread for 'Quæ'."
+ },
+ {
+  "passage": "0197",
+  "find": "rea-\n\nson,",
+  "replace": "reason,",
+  "why": "p. 189: 'reason' line-end break joined (false paragraph break). Checked against the page image."
+ },
+ {
+  "passage": "0197",
+  "find": "** O that they would be wise, and would under-\n\nstand, and would provide for their last end.\" — Deut. xxxih 29.",
+  "replace": "\"O that they would be wise, and would understand, and would provide for their last end.\" — Deut. xxxii. 29.",
+  "why": "p. 190: quotation marks misread; restored as printed. Checked against the page image. 'understand' line-end break joined; 'xxxih' misread for 'xxxii.'."
+ },
+ {
+  "passage": "0197",
+  "find": "hell! *' Better",
+  "replace": "hell! \"Better",
+  "why": "p. 190: quotation marks misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0198",
+  "continues": true,
+  "why": "p. 190: runs on from 0197 mid-word ('prop-' / 'erty?'); no indent. Hyphen left for code to join."
+ },
+ {
+  "passage": "0198",
+  "find": "his €oul",
+  "replace": "his soul",
+  "why": "p. 190: '€oul' misread for 'soul'."
+ },
+ {
+  "passage": "0198",
+  "find": "eter-\n\nnity, but know not whither they are going. *' What",
+  "replace": "eternity, but know not whither they are going. \"What",
+  "why": "p. 190: 'eternity' line-end break joined (false paragraph break). Checked against the page image. quotation marks misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0198",
+  "find": "saint, *' is the man who runs out of the way.'' Such",
+  "replace": "saint, \"is the man who runs out of the way.\" Such",
+  "why": "pp. 190-191: quotation marks misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0198",
+  "find": "acquire weahh,",
+  "replace": "acquire wealth,",
+  "why": "p. 191: 'weahh' misread for 'wealth'."
+ },
+ {
+  "passage": "0198",
+  "find": "buried in helL Alexander",
+  "replace": "buried in hell. Alexander",
+  "why": "p. 191: 'helL' misread for 'hell.'."
+ },
+ {
+  "passage": "0198",
+  "find": "exclaimed, ** We have lost aW How",
+  "replace": "exclaimed, \"We have lost all.\" How",
+  "why": "p. 191: quotation marks misread; restored as printed. Checked against the page image. 'aW' misread for 'all.\"'."
+ },
+ {
+  "passage": "0198",
+  "find": "in hell, *' What hath pride",
+  "replace": "in hell, \"What hath pride",
+  "why": "p. 191: quotation marks misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0199",
+  "continues": true,
+  "why": "p. 191: runs on from 0198 mid-word ('advan-' / 'tage'); no indent. Hyphen left for code to join."
+ },
+ {
+  "passage": "0199",
+  "find": "— Wis. V. 8.",
+  "replace": "— Wis. v. 8.",
+  "why": "p. 191: reference numeral in lower case as printed."
+ },
+ {
+  "passage": "0199",
+  "find": "ever-\n\nlasting torments.",
+  "replace": "everlasting torments.",
+  "why": "p. 191: 'everlasting' line-end break joined (false paragraph break). Checked against the page image."
+ },
+ {
+  "passage": "0199",
+  "find": "*' Before man",
+  "replace": "\"Before man",
+  "why": "p. 191: quotation marks misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0199",
+  "find": "eter-\n\nnal life;",
+  "replace": "eternal life;",
+  "why": "p. 191: 'eternal' line-end break joined (false paragraph break). Checked against the page image."
+ },
+ {
+  "passage": "0199",
+  "find": "own soul? \" • — Matt. xvi. 26.",
+  "replace": "own soul?\" — Matt. xvi. 26.",
+  "why": "p. 191: stray '•' (debris) removed."
+ },
+ {
+  "passage": "0199",
+  "find": "justice. *' Enter not into judgment with thy ser-",
+  "replace": "justice. \"Enter not into judgment with thy ser-",
+  "why": "p. 192: quotation marks misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0200",
+  "continues": true,
+  "why": "p. 192: runs on from 0199 mid-word ('ser-' / 'vant!'); no indent. Hyphen left for code to join."
+ },
+ {
+  "passage": "0200",
+  "find": "me. ** I have gone astray like a sheep that is lost; seek thy servant.'^ I am",
+  "replace": "me. \"I have gone astray like a sheep that is lost; seek thy servant.\" I am",
+  "why": "p. 192: quotation marks misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0200",
+  "find": "con-\n\nsists in knowing how to walk in the way of salva-\n\ntion,",
+  "replace": "consists in knowing how to walk in the way of salvation,",
+  "why": "p. 192: 'consists', 'salvation' line-end breaks joined. Checked against the page image."
+ },
+ {
+  "passage": "0200",
+  "find": "ne-\n\ncessary.",
+  "replace": "necessary.",
+  "why": "p. 192: 'necessary' line-end break joined (false paragraph break). Checked against the page image."
+ },
+ {
+  "passage": "0200",
+  "find": "un-\n\nprofitable",
+  "replace": "unprofitable",
+  "why": "p. 192: 'unprofitable' line-end break joined (false paragraph break). Checked against the page image."
+ },
+ {
+  "passage": "0201",
+  "continues": true,
+  "why": "p. 193: runs on from 0200 mid-word ('igno-' / 'rant'); no indent. Hyphen left for code to join."
+ },
+ {
+  "passage": "0201",
+  "find": "God. '* Blessed is the man,\" says St. Augustine, *' who knows thee, though he be ignorant of other things.'' One",
+  "replace": "God. \"Blessed is the man,\" says St. Augustine, \"who knows thee, though he be ignorant of other things.\" One",
+  "why": "p. 193: quotation marks misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0201",
+  "find": "Bonaventure, ** Happy you,",
+  "replace": "Bonaventure, \"Happy you,",
+  "why": "p. 193: quotation marks misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0201",
+  "find": "than I can.'' '^ Listen,\" replied the saint. ** If an",
+  "replace": "than I can.\" \"Listen,\" replied the saint. \"If an",
+  "why": "p. 193: quotation marks misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0201",
+  "find": "exclaim, **0 poor",
+  "replace": "exclaim, \"O poor",
+  "why": "p. 193: quotation marks misread; restored as printed. Checked against the page image. '0' misread for 'O'."
+ },
+ {
+  "passage": "0201",
+  "find": "*' Surgunt indocti,\" says St. Augustine, \" et rapiunt coelum.\"",
+  "replace": "\"Surgunt indocti,\" says St. Augustine, \"et rapiunt cœlum.\"",
+  "why": "p. 193: quotation marks misread; restored as printed. Checked against the page image. 'œ' restored in 'cœlum'."
+ },
+ {
+  "passage": "0201",
+  "find": "they say, ** Happy they",
+  "replace": "they say, \"Happy they",
+  "why": "p. 194: quotation marks misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0202",
+  "continues": true,
+  "why": "p. 194: runs on from 0201 mid-word ('them-' / 'selves'); no indent. Hyphen left for code to join."
+ },
+ {
+  "passage": "0202",
+  "find": "be-\n\nlong?",
+  "replace": "belong?",
+  "why": "p. 194: 'belong' line-end break joined (false paragraph break). Checked against the page image."
+ },
+ {
+  "passage": "0202",
+  "find": "dead. **Proficiscamur",
+  "replace": "dead. \"Proficiscamur",
+  "why": "p. 194: quotation marks misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0202",
+  "find": "in w^hich",
+  "replace": "in which",
+  "why": "p. 194: 'w^hich' misread for 'which'."
+ },
+ {
+  "passage": "0202",
+  "find": "Chrysos-\n\ntom,",
+  "replace": "Chrysostom,",
+  "why": "p. 194: 'Chrysostom' line-end break joined (false paragraph break). Checked against the page image."
+ },
+ {
+  "passage": "0202",
+  "find": "For ray part",
+  "replace": "For my part",
+  "why": "p. 194: 'ray' misread for 'my'."
+ },
+ {
+  "passage": "0202",
+  "find": "rotten-\n\nness,",
+  "replace": "rottenness,",
+  "why": "p. 194: 'rottenness' line-end break joined (false paragraph break). Checked against the page image."
+ },
+ {
+  "passage": "0202",
+  "find": "shadow. ** Nihil video",
+  "replace": "shadow. \"Nihil video",
+  "why": "p. 194: quotation marks misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0202",
+  "find": "dear-\n\nly beloved",
+  "replace": "dearly beloved",
+  "why": "p. 194: 'dearly' line-end break joined (false paragraph break). Checked against the page image."
+ },
+ {
+  "passage": "0202",
+  "find": "occa-\n\nsions",
+  "replace": "occasions",
+  "why": "p. 194: 'occasions' line-end break joined (false paragraph break). Checked against the page image."
+ },
+ {
+  "passage": "0203",
+  "continues": true,
+  "why": "p. 194: runs on from 0202 mid-word ('prac-' / 'tise'); no indent. Hyphen left for code to join."
+ },
+ {
+  "passage": "0203",
+  "find": "Gospel: ''What doth",
+  "replace": "Gospel: \"What doth",
+  "why": "p. 194: quotation marks misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0203",
+  "find": "*'He th^t loveth",
+  "replace": "\"He that loveth",
+  "why": "p. 194: quotation marks misread; restored as printed. Checked against the page image. 'th^t' misread for 'that'."
+ },
+ {
+  "passage": "0203",
+  "find": "*'If any man will come after me, let him deny himself\" — Matt. xvi. 24.",
+  "replace": "\"If any man will come after me, let him deny himself.\" — Matt. xvi. 24.",
+  "why": "p. 194: quotation marks misread; restored as printed. Checked against the page image. Lost full stop restored."
+ },
+ {
+  "passage": "0203",
+  "find": "My Jesus, ^^ do not deliver up to beasts the souls that confess to theeJ^ You",
+  "replace": "My Jesus, \"do not deliver up to beasts the souls that confess to thee.\" You",
+  "why": "p. 195: quotation marks misread; restored as printed. Checked against the page image. 'theeJ^' misread for 'thee.\"'."
+ },
+ {
+  "passage": "0203",
+  "find": "permit ms ever",
+  "replace": "permit me ever",
+  "why": "p. 195: 'ms' misread for 'me'."
+ },
+ {
+  "passage": "0203",
+  "find": "mo-\n\nments",
+  "replace": "moments",
+  "why": "p. 195: 'moments' line-end break joined (false paragraph break). Checked against the page image."
+ },
+ {
+  "passage": "0203",
+  "find": "per-\n\nmit me to oppose",
+  "replace": "permit me to oppose",
+  "why": "p. 195: 'permit' line-end break joined (false paragraph break). Checked against the page image."
+ },
+ {
+  "passage": "0204",
+  "continues": true,
+  "why": "p. 195: runs on from 0203 mid-word ('perse-' / 'verance'); no indent. Hyphen left for code to join."
+ },
+ {
+  "passage": "0204",
+  "find": "I trust in thee. TWENTY-FIRST CONSIDERATION.",
+  "replace": "I trust in thee.\n\nTWENTY-FIRST CONSIDERATION.",
+  "why": "p. 196: the Consideration's number line was run onto the end of the prayer; split off as its own paragraph."
+ },
+ {
+  "passage": "0204",
+  "find": "22. '' Much peace",
+  "replace": "22. \"Much peace",
+  "why": "p. 196: quotation marks misread; restored as printed. Checked against the page image. (the two texts are printed as one run-on block, so kept as one paragraph)."
+ },
+ {
+  "passage": "0204",
+  "find": "The mer* chant",
+  "replace": "The merchant",
+  "why": "p. 196: 'merchant' broken at the line end ('mer*'); joined."
+ },
+ {
+  "passage": "0204",
+  "find": "find-\n\ning peace",
+  "replace": "finding peace",
+  "why": "p. 196: 'finding' line-end break joined (false paragraph break). Checked against the page image."
+ },
+ {
+  "passage": "0204",
+  "find": "words: ** Give to thy servants that peace which the world cannot give.'' No;",
+  "replace": "words: \"Give to thy servants that peace which the world cannot give.\" No;",
+  "why": "p. 196: quotation marks misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0205",
+  "find": "rich bar* vest",
+  "replace": "rich harvest",
+  "why": "p. 196: 'harvest' broken at the line end and misread ('bar*'); joined."
+ },
+ {
+  "passage": "0205",
+  "find": "19. '' Stulte,\" says St. Basil, '' numquid ani-mam porcinam habes? \"",
+  "replace": "19. \"Stulte,\" says St. Basil, \"numquid animam porcinam habes?\"",
+  "why": "p. 197: quotation marks misread; restored as printed. Checked against the page image. 'animam' broken at the line end; joined."
+ },
+ {
+  "passage": "0205",
+  "find": "delights? ^^ Requiesce, comede, bibe.'^ A man",
+  "replace": "delights? \"Requiesce, comede, bibe.\" A man",
+  "why": "p. 197: quotation marks misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0205",
+  "find": "world. '* Inflari potest,\" says St. Bernard, ** satiari",
+  "replace": "world. \"Inflari potest,\" says St. Bernard, \"satiari",
+  "why": "p. 197: quotation marks misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0205",
+  "find": "Gospel, '' Behold, we have left all things^'* the same",
+  "replace": "Gospel, \"Behold, we have left all things,\" the same",
+  "why": "p. 197: quotation marks misread; restored as printed. Checked against the page image. Comma before the closing mark restored."
+ },
+ {
+  "passage": "0205",
+  "find": "hon-\n\nors;",
+  "replace": "honors;",
+  "why": "p. 197: 'honors' line-end break joined (false paragraph break). Checked against the page image."
+ },
+ {
+  "passage": "0205",
+  "find": "pu-\n\ntrid",
+  "replace": "putrid",
+  "why": "p. 197: 'putrid' line-end break joined (false paragraph break). Checked against the page image."
+ },
+ {
+  "passage": "0205",
+  "find": "exclaims, *'0 fools, do you not see that these things increase, rather than diminish, your thirst? \" ** Haec potius famem provocant quam ex-tinguunt?\"",
+  "replace": "exclaims, \"O fools, do you not see that these things increase, rather than diminish, your thirst?\" \"Hæc potius famem provocant quam extinguunt?\"",
+  "why": "p. 197: quotation marks misread; restored as printed. Checked against the page image. '0' misread for 'O'; 'æ' restored in 'Hæc'; 'extinguunt' broken at the line end, joined."
+ },
+ {
+  "passage": "0206",
+  "continues": true,
+  "why": "p. 197: runs on from 0205 mid-word ('ap-' / 'parent'); no indent. Hyphen left for code to join."
+ },
+ {
+  "passage": "0206",
+  "find": "man. *' You have eaten,\" says the prophet Aggeus, '' but",
+  "replace": "man. \"You have eaten,\" says the prophet Aggeus, \"but",
+  "why": "p. 197: quotation marks misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0206",
+  "find": "acquire. ** Major pecunia,\" says St. Augustine, ** avaritias fauces",
+  "replace": "acquire. \"Major pecunia,\" says St. Augustine, \"avaritiæ fauces",
+  "why": "p. 197: quotation marks misread; restored as printed. Checked against the page image. 'avaritias' misread for 'avaritiæ'."
+ },
+ {
+  "passage": "0206",
+  "find": "king-\n\ndoms,",
+  "replace": "kingdoms,",
+  "why": "p. 198: 'kingdoms' line-end break joined (false paragraph break). Checked against the page image."
+ },
+ {
+  "passage": "0206",
+  "find": "Sol-\n\nomon",
+  "replace": "Solomon",
+  "why": "p. 198: 'Solomon' line-end break joined (false paragraph break). Checked against the page image."
+ },
+ {
+  "passage": "0206",
+  "find": "senses. ** Whatsoever my eyes desired, I refused them not.'' — Eccl. ii. 10. But after all his sen-\n\nsual",
+  "replace": "senses. \"Whatsoever my eyes desired, I refused them not.\" — Eccl. ii. 10. But after all his sensual",
+  "why": "p. 198: quotation marks misread; restored as printed. Checked against the page image. 'sensual' line-end break joined."
+ },
+ {
+  "passage": "0206",
+  "find": "dis-\n\npleases me is the pain I have given thee, my Re-\n\ndeemer,",
+  "replace": "displeases me is the pain I have given thee, my Redeemer,",
+  "why": "p. 198: 'displeases', 'Redeemer' line-end breaks joined. Checked against the page image."
+ },
+ {
+  "passage": "0207",
+  "continues": true,
+  "why": "p. 198: runs on from 0206 mid-word ('in-' / 'stead'); no indent. Hyphen left for code to join."
+ },
+ {
+  "passage": "0207",
+  "find": "pleas-\n\nures,",
+  "replace": "pleasures,",
+  "why": "p. 199: 'pleasures' line-end break joined (false paragraph break). Checked against the page image."
+ },
+ {
+  "passage": "0207",
+  "find": "spirit. ** And behold",
+  "replace": "spirit. \"And behold",
+  "why": "p. 199: quotation marks misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0207",
+  "find": "happi-\n\nness",
+  "replace": "happiness",
+  "why": "p. 199: 'happiness' line-end break joined (false paragraph break). Checked against the page image."
+ },
+ {
+  "passage": "0208",
+  "continues": true,
+  "why": "p. 199: runs on from 0207 mid-word ('bitter-' / 'ness'); no indent. Hyphen left for code to join."
+ },
+ {
+  "passage": "0208",
+  "find": "remorse. ^^ Destruction",
+  "replace": "remorse. \"Destruction",
+  "why": "p. 199: quotation marks misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0208",
+  "find": "peace? ** There is no peace",
+  "replace": "peace? \"There is no peace",
+  "why": "p. 199: quotation marks misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0208",
+  "find": "repose? ** Fear to them that work evil.\" — Prov. X. 29.",
+  "replace": "repose? \"Fear to them that work evil.\" — Prov. x. 29.",
+  "why": "p. 199: quotation marks misread; restored as printed. Checked against the page image. Reference numeral in lower case as printed."
+ },
+ {
+  "passage": "0208",
+  "find": "— Job XV. 21.",
+  "replace": "— Job xv. 21.",
+  "why": "p. 200: reference numeral in lower case as printed."
+ },
+ {
+  "passage": "0208",
+  "find": "him. *' The wicked man",
+  "replace": "him. \"The wicked man",
+  "why": "p. 200: quotation marks misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0208",
+  "find": "Cain said, ** Every one therefore that findeth me, shall kill me.'' —",
+  "replace": "Cain said, \"Every one therefore that findeth me, shall kill me.\" —",
+  "why": "p. 200: quotation marks misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0208",
+  "find": "him. '* And the Lord said to him. No;",
+  "replace": "him. \"And the Lord said to him, No;",
+  "why": "p. 200: quotation marks misread; restored as printed. Checked against the page image. Full stop misread for the printed comma after 'him'."
+ },
+ {
+  "passage": "0208",
+  "find": "Cain *' dwelt",
+  "replace": "Cain \"dwelt",
+  "why": "p. 200: quotation marks misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0208",
+  "find": "He w^as always",
+  "replace": "He was always",
+  "why": "p. 200: 'w^as' misread for 'was'."
+ },
+ {
+  "passage": "0208",
+  "find": "per-\n\nsecutor",
+  "replace": "persecutor",
+  "why": "p. 200: 'persecutor' line-end break joined (false paragraph break). Checked against the page image."
+ },
+ {
+  "passage": "0208",
+  "find": "com-\n\nedy,",
+  "replace": "comedy,",
+  "why": "p. 200: 'comedy' line-end break joined (false paragraph break). Checked against the page image."
+ },
+ {
+  "passage": "0208",
+  "find": "him, *' You are the enemy of God; should you die in your sin, where shall you go? \"",
+  "replace": "him, \"You are the enemy of God; should you die in your sin, where shall you go?\"",
+  "why": "p. 200: quotation marks misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0209",
+  "continues": true,
+  "why": "p. 200: runs on from 0208 mid-word ('commit-' / 'ted'); no indent. Hyphen left for code to join."
+ },
+ {
+  "passage": "0209",
+  "find": "monastery: but",
+  "replace": "monastery; but",
+  "why": "p. 200: semicolon printed (colon misread)."
+ },
+ {
+  "passage": "0209",
+  "find": "tempest. ** The wicked are like the raging sea, which cannot rest.\" — Isa. Ivii. 20.",
+  "replace": "tempest. \"The wicked are like the raging sea, which cannot rest.\" — Isa. lvii. 20.",
+  "why": "p. 200: quotation marks misread; restored as printed. Checked against the page image. 'Ivii' misread for 'lvii'."
+ },
+ {
+  "passage": "0209",
+  "find": "musi-\n\ncal",
+  "replace": "musical",
+  "why": "p. 200: 'musical' line-end break joined (false paragraph break). Checked against the page image."
+ },
+ {
+  "passage": "0209",
+  "find": "downwards. could",
+  "replace": "downwards, could",
+  "why": "p. 200: comma printed after 'downwards' (full stop misread)."
+ },
+ {
+  "passage": "0209",
+  "find": "world-\n\nly goods",
+  "replace": "worldly goods",
+  "why": "p. 201: 'worldly' line-end break joined (false paragraph break). Checked against the page image."
+ },
+ {
+  "passage": "0209",
+  "find": "peace. ** There is no peace to the wicked.''* God",
+  "replace": "peace. \"There is no peace to the wicked.\" God",
+  "why": "p. 201: quotation marks misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0209",
+  "find": "soul. *' Sunt aquae, quae non",
+  "replace": "soul. \"Sunt aquæ, quæ non",
+  "why": "p. 201: quotation marks misread; restored as printed. Checked against the page image. 'æ' restored (twice)."
+ },
+ {
+  "passage": "0209",
+  "find": "embroi-\n\ndered",
+  "replace": "embroidered",
+  "why": "p. 201: 'embroidered' line-end break joined (false paragraph break). Checked against the page image."
+ },
+ {
+  "passage": "0210",
+  "continues": true,
+  "why": "p. 201: runs on from 0209 mid-word ('mis-' / 'erable'); no indent. Hyphen left for code to join."
+ },
+ {
+  "passage": "0210",
+  "find": "all things.'' — Deut.",
+  "replace": "all things.\" — Deut.",
+  "why": "p. 201: quotation marks misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0210",
+  "find": "the un-\n\nchaste,",
+  "replace": "the unchaste,",
+  "why": "p. 201: 'unchaste' line-end break joined (false paragraph break). Checked against the page image."
+ },
+ {
+  "passage": "0211",
+  "continues": true,
+  "why": "p. 202: runs on from 0210 mid-word ('nothing-' / 'ness'); no indent. Hyphen left for code to join."
+ },
+ {
+  "passage": "0211",
+  "find": "him-\n\nself with God",
+  "replace": "himself with God",
+  "why": "p. 203: 'himself' line-end break joined (false paragraph break). Checked against the page image."
+ },
+ {
+  "passage": "0211",
+  "find": "satiated. *' Delight",
+  "replace": "satiated. \"Delight",
+  "why": "p. 203: quotation marks misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0211",
+  "find": "God. ** Inquietum est,\" says the holy doctor, *' cor nos-\n\ntrum, donee requiescat",
+  "replace": "God. \"Inquietum est,\" says the holy doctor, \"cor nostrum, donec requiescat",
+  "why": "p. 203: quotation marks misread; restored as printed. Checked against the page image. 'nostrum' line-end break joined; 'donee' misread for 'donec'."
+ },
+ {
+  "passage": "0212",
+  "continues": true,
+  "why": "p. 203: runs on from 0211 mid-word ('rest-' / 'less'); no indent. Hyphen left for code to join."
+ },
+ {
+  "passage": "0212",
+  "find": "soul. *^ All things are hard^ and thou alone reposed Hence",
+  "replace": "soul. \"All things are hard, and thou alone repose.\" Hence",
+  "why": "p. 203: quotation marks misread; restored as printed. Checked against the page image. 'hard^' misread for 'hard,'; 'reposed' misread for 'repose.\"'."
+ },
+ {
+  "passage": "0212",
+  "find": "\" Quid quaeris, homuncio, quaerendo bona? Quaere unum",
+  "replace": "\"Quid quæris, homuncio, quærendo bona? Quære unum",
+  "why": "p. 203: 'æ' restored (three times)."
+ },
+ {
+  "passage": "0212",
+  "find": "said to him, ** David,",
+  "replace": "said to him, \"David,",
+  "why": "p. 203: quotation marks misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0212",
+  "find": "make you happy 1 It",
+  "replace": "make you happy? It",
+  "why": "p. 203: '1' misread for '?'."
+ },
+ {
+  "passage": "0212",
+  "find": "enjoy-\n\nments,",
+  "replace": "enjoyments,",
+  "why": "p. 203: 'enjoyments' line-end break joined (false paragraph break). Checked against the page image."
+ },
+ {
+  "passage": "0212",
+  "find": "continually. ** My tears have been my bread day and night, whilst it is said to me daily. Where",
+  "replace": "continually. \"My tears have been my bread day and night, whilst it is said to me daily, Where",
+  "why": "p. 203: quotation marks misread; restored as printed. Checked against the page image. Comma after 'daily' printed (full stop misread)."
+ },
+ {
+  "passage": "0212",
+  "find": "en-\n\njoyed a paradise in saying, *' My God and my ally After he had become a religious, St. Francis Bor-\n\ngia",
+  "replace": "enjoyed a paradise in saying, \"My God and my all.\" After he had become a religious, St. Francis Borgia",
+  "why": "p. 204: 'enjoyed', 'Borgia' line-end breaks joined; quotation marks misread; restored as printed. Checked against the page image. 'ally' misread for 'all.\"'."
+ },
+ {
+  "passage": "0212",
+  "find": "say, *'0 my Jesus",
+  "replace": "say, \"O my Jesus",
+  "why": "p. 204: quotation marks misread; restored as printed. Checked against the page image. '0' misread for 'O'."
+ },
+ {
+  "passage": "0212",
+  "find": "de-\n\nscended",
+  "replace": "descended",
+  "why": "p. 204: 'descended' line-end break joined (false paragraph break). Checked against the page image."
+ },
+ {
+  "passage": "0213",
+  "continues": true,
+  "why": "p. 204: runs on from 0212 mid-word ('In-' / 'dia,'); no indent. Hyphen left for code to join."
+ },
+ {
+  "passage": "0213",
+  "find": "and exclaim. Enough ^ O Lord. ** Sat est, Domine.\"",
+  "replace": "and exclaim, Enough, O Lord. \"Sat est, Domine.\"",
+  "why": "p. 204: comma after 'exclaim' and after 'Enough' printed (misread as '.' and '^'); quotation marks misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0213",
+  "find": "amuse-\n\nments",
+  "replace": "amusements",
+  "why": "p. 204: 'amusements' line-end break joined (false paragraph break). Checked against the page image."
+ },
+ {
+  "passage": "0213",
+  "find": "sake. *' And every one that hath left house, or brethren, or sis-\n\nters,",
+  "replace": "sake. \"And every one that hath left house, or brethren, or sisters,",
+  "why": "p. 204: quotation marks misread; restored as printed. Checked against the page image. 'sisters' line-end break joined."
+ },
+ {
+  "passage": "0213",
+  "find": "saying, **Come to me, all you that labor and are burdened, and I will re-\n\nfresh you.\"",
+  "replace": "saying, \"Come to me, all you that labor and are burdened, and I will refresh you.\"",
+  "why": "p. 204: quotation marks misread; restored as printed. Checked against the page image. 'refresh' line-end break joined."
+ },
+ {
+  "passage": "0213",
+  "find": "give. *' Pax Dei quae exsuperat",
+  "replace": "give. \"Pax Dei quæ exsuperat",
+  "why": "p. 204: quotation marks misread; restored as printed. Checked against the page image. 'æ' restored in 'quæ'."
+ },
+ {
+  "passage": "0214",
+  "continues": true,
+  "why": "p. 204: runs on from 0213 mid-word ('ren-' / 'ders'); no indent. Hyphen left for code to join."
+ },
+ {
+  "passage": "0214",
+  "find": "God. **Vident crucem,\" says St. Bernard, *'sed non",
+  "replace": "God. \"Vident crucem,\" says St. Bernard, \"sed non",
+  "why": "p. 205: quotation marks misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0214",
+  "find": "God! *' O, taste and see,\" says David, *' that the",
+  "replace": "God! \"O, taste and see,\" says David, \"that the",
+  "why": "p. 205: quotation marks misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0214",
+  "find": "miser-\n\nable",
+  "replace": "miserable",
+  "why": "p. 205: 'miserable' line-end break joined (false paragraph break). Checked against the page image."
+ },
+ {
+  "passage": "0214",
+  "find": "bounti-\n\nfully",
+  "replace": "bountifully",
+  "why": "p. 205: 'bountifully' line-end break joined (false paragraph break). Checked against the page image."
+ },
+ {
+  "passage": "0214",
+  "find": "love. ^^ If thou wilt, thou canst make me clean.'' Ah,",
+  "replace": "love. \"If thou wilt, thou canst make me clean.\" Ah,",
+  "why": "p. 206: quotation marks misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0215",
+  "continues": true,
+  "why": "p. 206: runs on from 0214 mid-word ('Redeem-' / 'er,'); no indent. Hyphen left for code to join."
+ },
+ {
+  "passage": "0215",
+  "find": "be-\n\ncome all flames",
+  "replace": "become all flames",
+  "why": "p. 206: 'become' line-end break joined (false paragraph break). Checked against the page image."
+ },
+ {
+  "passage": "0215",
+  "find": "\" The wicked man, when he is come into the depth of sins,\n\ncontemneth.\" — Prov. xviii. 3.",
+  "replace": "\"The wicked man, when he is come into the depth of sins, contemneth.\" — Prov. xviii. 3.",
+  "why": "p. 206: the Scripture text under the title runs over two lines; joined into one paragraph with its reference."
+ },
+ {
+  "passage": "0216",
+  "find": "abhorred. '* I see another law in my members … captivating me in the law of sin.'* — Rom.",
+  "replace": "abhorred. \"I see another law in my members .... captivating me in the law of sin.\" — Rom.",
+  "why": "p. 207: quotation marks misread; restored as printed. Checked against the page image. Printed row of dots written '....'."
+ },
+ {
+  "passage": "0216",
+  "find": "burden whicli,",
+  "replace": "burden which,",
+  "why": "p. 207: 'whicli' misread for 'which'."
+ },
+ {
+  "passage": "0216",
+  "find": "tempes-\n\ntuous",
+  "replace": "tempestuous",
+  "why": "p. 207: 'tempestuous' line-end break joined (false paragraph break). Checked against the page image."
+ },
+ {
+  "passage": "0216",
+  "find": "united: and he",
+  "replace": "united; and he",
+  "why": "p. 207: semicolon printed (colon misread)."
+ },
+ {
+  "passage": "0216",
+  "find": "under-\n\nstanding, hardens",
+  "replace": "understanding, hardens",
+  "why": "p. 207: 'understanding' line-end break joined (false paragraph break). Checked against the page image."
+ },
+ {
+  "passage": "0216",
+  "find": "Chris-\n\ntians",
+  "replace": "Christians",
+  "why": "p. 207: 'Christians' line-end break joined (false paragraph break). Checked against the page image."
+ },
+ {
+  "passage": "0216",
+  "find": "end? *' Their own malice blinded them.'* — Wis.",
+  "replace": "end? \"Their own malice blinded them.\" — Wis.",
+  "why": "p. 207: quotation marks misread; restored as printed. Checked against the page image."
  }
 ]
