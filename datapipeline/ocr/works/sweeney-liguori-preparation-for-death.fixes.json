@@ -13175,5 +13175,3200 @@
   "find": "** At their pres-",
   "replace": "\" At their pres-",
   "why": "p. 242: opening quotation mark misread (the word 'pres-ence' continues in the next passage). Checked against the page image."
+ },
+ {
+  "passage": "0289",
+  "find": "plsasure, I de-\n\ntest",
+  "replace": "pleasure, I detest",
+  "why": "p. 273: misprint 'plsasure' (wrong letter) corrected; 'detest' broken at a line end joined, no indent."
+ },
+ {
+  "passage": "0289",
+  "find": "have lost St. John",
+  "replace": "have lost. St. John",
+  "why": "p. 274: stop after 'lost' lost."
+ },
+ {
+  "passage": "0289",
+  "find": "^' Plus coelo",
+  "replace": "\" Plus cœlo",
+  "why": "p. 274: quote mark misread; œ ligature restored."
+ },
+ {
+  "passage": "0289",
+  "find": "said, ** If God",
+  "replace": "said, \" If God",
+  "why": "p. 274: quote mark misread."
+ },
+ {
+  "passage": "0289",
+  "find": "paradise.^^",
+  "replace": "paradise.\"",
+  "why": "p. 274: quote mark misread."
+ },
+ {
+  "passage": "0289",
+  "find": "thought ol having",
+  "replace": "thought of having",
+  "why": "p. 274: 'of' misread."
+ },
+ {
+  "passage": "0289",
+  "find": "reign ot forty",
+  "replace": "reign of forty",
+  "why": "p. 274: 'of' misread."
+ },
+ {
+  "passage": "0290",
+  "continues": true,
+  "why": "p. 274: 'tor-ture' broken at the line end; passage starts with the second half of the word (no indent); code joins it."
+ },
+ {
+  "passage": "0290",
+  "find": "** Before man",
+  "replace": "\" Before man",
+  "why": "p. 274: quote mark misread."
+ },
+ {
+  "passage": "0290",
+  "find": "death, … that",
+  "replace": "death, .... that",
+  "why": "p. 274: printed row of dots."
+ },
+ {
+  "passage": "0290",
+  "find": "Eccl. XV. 18",
+  "replace": "Eccl. xv. 18",
+  "why": "p. 274: lower-case roman numeral."
+ },
+ {
+  "passage": "0290",
+  "find": "passions hf recommending",
+  "replace": "passions by recommending",
+  "why": "p. 275: 'by' misread."
+ },
+ {
+  "passage": "0291",
+  "find": "{^^ therefore we have erred,^')",
+  "replace": "(\" therefore we have erred,\")",
+  "why": "p. 275: parenthesis and quote marks misread."
+ },
+ {
+  "passage": "0291",
+  "find": "see<that",
+  "replace": "see that",
+  "why": "p. 275: speck debris."
+ },
+ {
+  "passage": "0291",
+  "find": "irrepara-\n\nble. When the devil tempts you again to sin, re-\n\nmember",
+  "replace": "irreparable. When the devil tempts you again to sin, remember",
+  "why": "p. 275: two line-end breaks joined; no indent in print."
+ },
+ {
+  "passage": "0291",
+  "find": "have re-\n\ncourse",
+  "replace": "have recourse",
+  "why": "p. 275: line-end break joined; no indent in print."
+ },
+ {
+  "passage": "0291",
+  "find": "sin.'' — Eccl",
+  "replace": "sin.\" — Eccl",
+  "why": "p. 275: closing quote mark misread."
+ },
+ {
+  "passage": "0291",
+  "find": "then de-\n\nspair",
+  "replace": "then despair",
+  "why": "p. 275: line-end break joined; no indent in print."
+ },
+ {
+  "passage": "0291",
+  "find": "O my God,, whom",
+  "replace": "O my God, whom",
+  "why": "p. 276: doubled comma (speck) removed."
+ },
+ {
+  "passage": "0292",
+  "continues": true,
+  "why": "p. 276: 'immedi-ately' broken at the line end; passage starts with the second half of the word (no indent); code joins it."
+ },
+ {
+  "passage": "0292",
+  "find": "the suf-\n\nferings",
+  "replace": "the sufferings",
+  "why": "p. 276: line-end break joined; no indent in print."
+ },
+ {
+  "passage": "0292",
+  "find": "*' Your sorrow shall be turned into joy.*'",
+  "replace": "\" Your sorrow shall be turned into joy.\"",
+  "why": "p. 277: quote marks misread."
+ },
+ {
+  "passage": "0293",
+  "continues": true,
+  "why": "p. 277: 'en-lightened' broken at the line end; passage starts with the second half of the word (no indent); code joins it."
+ },
+ {
+  "passage": "0293",
+  "find": "*' How lovely",
+  "replace": "\" How lovely",
+  "why": "p. 277: quote mark misread."
+ },
+ {
+  "passage": "0293",
+  "find": "Ps. Ixxxiii. 2",
+  "replace": "Ps. lxxxiii. 2",
+  "why": "p. 277: roman numeral lower-case l."
+ },
+ {
+  "passage": "0293",
+  "find": "St. Paul,' do",
+  "replace": "St. Paul, do",
+  "why": "p. 277: speck read as apostrophe."
+ },
+ {
+  "passage": "0293",
+  "find": "\" No,*' exclaims the apostle; '* what 1 have",
+  "replace": "\" No,\" exclaims the apostle; \" what I have",
+  "why": "p. 277: quote marks misread; 'I' read as '1'."
+ },
+ {
+  "passage": "0293",
+  "find": "are * secret words",
+  "replace": "are ' secret words",
+  "why": "p. 277: single quote mark misread."
+ },
+ {
+  "passage": "0293",
+  "find": "** All that I can say of them,'' says the apos-\n\ntle, ** is, that * eye",
+  "replace": "\" All that I can say of them,\" says the apostle, \" is, that ' eye",
+  "why": "p. 277: quote marks misread; 'apostle' broken at a line end joined, no indent."
+ },
+ {
+  "passage": "0294",
+  "find": "tempt-\n\ned to exclaim, ** O, what a paradise! what a para-\n\ndise! \"",
+  "replace": "tempted to exclaim, \" O, what a paradise! what a paradise! \"",
+  "why": "p. 278: two line-end breaks joined (no indent); opening quote mark misread."
+ },
+ {
+  "passage": "0294",
+  "find": "** Nihil est quod nolis, totum est quod velis.''",
+  "replace": "\" Nihil est quod nolis, totum est quod velis.\"",
+  "why": "p. 278: quote marks misread."
+ },
+ {
+  "passage": "0294",
+  "find": "is pre-\n\nsented",
+  "replace": "is presented",
+  "why": "p. 278: line-end break joined; no indent in print."
+ },
+ {
+  "passage": "0294",
+  "find": "Her' angel-guardian",
+  "replace": "Her angel-guardian",
+  "why": "p. 278: speck read as apostrophe."
+ },
+ {
+  "passage": "0294",
+  "find": "her, ** Rejoice",
+  "replace": "her, \" Rejoice",
+  "why": "p. 278: quote mark misread."
+ },
+ {
+  "passage": "0295",
+  "continues": true,
+  "why": "p. 278: 'sal-vation' broken at the line end; passage starts with the second half of the word (no indent); code joins it."
+ },
+ {
+  "passage": "0295",
+  "find": "thy Lord.'' Behold",
+  "replace": "thy Lord.\" Behold",
+  "why": "p. 278: closing quote misread."
+ },
+ {
+  "passage": "0295",
+  "find": "heav-\n\nen. O God!",
+  "replace": "heaven. O God!",
+  "why": "p. 278: line-end break joined; no indent in print."
+ },
+ {
+  "passage": "0295",
+  "find": "first getting her foot",
+  "replace": "first setting her foot",
+  "why": "p. 278: 'setting' misread as 'getting'."
+ },
+ {
+  "passage": "0295",
+  "find": "behold-\n\ning",
+  "replace": "beholding",
+  "why": "p. 278: line-end break joined; no indent in print."
+ },
+ {
+  "passage": "0295",
+  "find": "rela-\n\ntives",
+  "replace": "relatives",
+  "why": "p. 278: line-end break joined; no indent in print."
+ },
+ {
+  "passage": "0295",
+  "find": "fellow-servant/' — Apoc",
+  "replace": "fellow-servant.\" — Apoc",
+  "why": "p. 279: stop and closing quote misread."
+ },
+ {
+  "passage": "0295",
+  "find": "to Je-\n\nsus",
+  "replace": "to Jesus",
+  "why": "p. 279: line-end break joined; no indent in print."
+ },
+ {
+  "passage": "0295",
+  "find": "spouse … thou shall be crowned.'^",
+  "replace": "spouse .... thou shalt be crowned.\"",
+  "why": "p. 279: printed row of dots; 'shalt' misread; closing quote misread."
+ },
+ {
+  "passage": "0295",
+  "find": "rejoice; 'there",
+  "replace": "rejoice; there",
+  "why": "p. 279: speck read as apostrophe."
+ },
+ {
+  "passage": "0295",
+  "find": "then pre-\n\nsent",
+  "replace": "then present",
+  "why": "p. 279: line-end break joined; no indent in print."
+ },
+ {
+  "passage": "0295",
+  "find": "*' Enter thou",
+  "replace": "\" Enter thou",
+  "why": "p. 279: quote mark misread."
+ },
+ {
+  "passage": "0295",
+  "find": "Matt. XXV. 21",
+  "replace": "Matt. xxv. 21",
+  "why": "p. 279: lower-case roman numeral."
+ },
+ {
+  "passage": "0295",
+  "find": "hap-\n\npiness",
+  "replace": "happiness",
+  "why": "p. 279: line-end break joined; no indent in print."
+ },
+ {
+  "passage": "0296",
+  "continues": true,
+  "why": "p. 279: 'sin-ner' broken at the line end; passage starts with the second half of the word (no indent); code joins it."
+ },
+ {
+  "passage": "0296",
+  "find": "Biit I hope",
+  "replace": "But I hope",
+  "why": "p. 279: 'But' misread."
+ },
+ {
+  "passage": "0296",
+  "find": "injuries 1 desire",
+  "replace": "injuries I desire",
+  "why": "p. 279: 'I' misread as '1'."
+ },
+ {
+  "passage": "0296",
+  "find": "blessed, Omy Jesus",
+  "replace": "blessed, O my Jesus",
+  "why": "p. 279: 'O my' (tight spacing in print) run together."
+ },
+ {
+  "passage": "0296",
+  "find": "multi-\n\nplied",
+  "replace": "multiplied",
+  "why": "p. 280: line-end break joined; no indent in print."
+ },
+ {
+  "passage": "0296",
+  "find": "that thoii dost",
+  "replace": "that thou dost",
+  "why": "p. 280: 'thou' misread."
+ },
+ {
+  "passage": "0296",
+  "find": "thou vi^ishest",
+  "replace": "thou wishest",
+  "why": "p. 280: 'wishest' misread."
+ },
+ {
+  "passage": "0296",
+  "find": "immor-\n\ntal",
+  "replace": "immortal",
+  "why": "p. 280: line-end break joined; no indent in print."
+ },
+ {
+  "passage": "0296",
+  "find": "pleasest;\" chastise",
+  "replace": "pleasest; chastise",
+  "why": "p. 280: speck read as a quote mark."
+ },
+ {
+  "passage": "0297",
+  "continues": true,
+  "why": "p. 280: 'confi-dence' broken at the line end; passage starts with the second half of the word (no indent); code joins it."
+ },
+ {
+  "passage": "0297",
+  "find": "*^ God shall",
+  "replace": "\" God shall",
+  "why": "p. 280: quote mark misread."
+ },
+ {
+  "passage": "0297",
+  "find": "mourn-\n\ning",
+  "replace": "mourning",
+  "why": "p. 280: line-end break joined; no indent in print."
+ },
+ {
+  "passage": "0297",
+  "find": "throne said. Behold",
+  "replace": "throne said, Behold",
+  "why": "p. 280: comma misread as stop."
+ },
+ {
+  "passage": "0297",
+  "find": "distress?;",
+  "replace": "distress;",
+  "why": "p. 280: debris before the semicolon."
+ },
+ {
+  "passage": "0297",
+  "find": "con-\n\nfirmed",
+  "replace": "confirmed",
+  "why": "p. 281: line-end break joined; no indent in print."
+ },
+ {
+  "passage": "0297",
+  "find": "*' city of perfect beauty. '*",
+  "replace": "\" city of perfect beauty.\"",
+  "why": "p. 281: quote marks misread."
+ },
+ {
+  "passage": "0297",
+  "find": "'*Cluot cives tot reges.''",
+  "replace": "\"Quot cives tot reges.\"",
+  "why": "p. 281: 'Quot' misread; quote marks misread."
+ },
+ {
+  "passage": "0298",
+  "continues": true,
+  "why": "p. 281: 'be-hold' broken at the line end; passage starts with the second half of the word (no indent); code joins it."
+ },
+ {
+  "passage": "0298",
+  "find": "*'They shall",
+  "replace": "\"They shall",
+  "why": "p. 281: quote mark misread."
+ },
+ {
+  "passage": "0298",
+  "find": "Ps. Ixxxiii. 5",
+  "replace": "Ps. lxxxiii. 5",
+  "why": "p. 281: roman numeral lower-case l."
+ },
+ {
+  "passage": "0298",
+  "find": "all othei birds",
+  "replace": "all other birds",
+  "why": "p. 281: 'other' misread (worn r)."
+ },
+ {
+  "passage": "0298",
+  "find": "Sover-\n\neign Good. '* Totum quod expectamus,\" says St, Augustine, ** duae syllabge sunt — Deus.\" The re-\n\nward",
+  "replace": "Sovereign Good. \" Totum quod expectamus,\" says St. Augustine, \" duæ syllabæ sunt — Deus.\" The reward",
+  "why": "p. 282: two line-end breaks joined (no indent); quote marks, 'St.' and æ ligatures restored."
+ },
+ {
+  "passage": "0298",
+  "find": "** I am thy reward exceeding great.'' — Gen. xv. 1. ^ St Augustine",
+  "replace": "\" I am thy reward exceeding great.\" — Gen. xv. 1. St. Augustine",
+  "why": "p. 282: quote marks misread; debris; 'St.' stop."
+ },
+ {
+  "passage": "0298",
+  "find": "*' hell should be instantly turned into a paradise of delights.'^ — Tom. ix. de trip, habit.",
+  "replace": "\" hell should be instantly turned into a paradise of delights.\" — Tom. ix. de trip. habit.",
+  "why": "p. 282: quote marks misread; 'trip.' stop misread as comma."
+ },
+ {
+  "passage": "0298",
+  "find": "tor*- ments",
+  "replace": "torments",
+  "why": "p. 282: line-end hyphen and debris; word joined."
+ },
+ {
+  "passage": "0298",
+  "find": "these torments.''",
+  "replace": "these torments.\"",
+  "why": "p. 282: closing quote misread."
+ },
+ {
+  "passage": "0299",
+  "find": "it h:is sometimes",
+  "replace": "it has sometimes",
+  "why": "p. 282: 'has' misread."
+ },
+ {
+  "passage": "0299",
+  "find": "seized hold of St Peter",
+  "replace": "seized hold of. St. Peter",
+  "why": "p. 282: stops lost."
+ },
+ {
+  "passage": "0299",
+  "find": "roots. St Vincent",
+  "replace": "roots. St. Vincent",
+  "why": "p. 282: stop lost."
+ },
+ {
+  "passage": "0299",
+  "find": "'* Alius",
+  "replace": "\" Alius",
+  "why": "p. 282: quote mark misread."
+ },
+ {
+  "passage": "0299",
+  "find": "** Turn and eatJ^",
+  "replace": "\" Turn and eat.\"",
+  "why": "p. 282: stop and quote mark misread."
+ },
+ {
+  "passage": "0299",
+  "find": "burn-\n\ning heat of the fire. ** Hoc",
+  "replace": "burning heat of the fire. \" Hoc",
+  "why": "p. 283: line-end break joined; no indent in print. Quote mark misread."
+ },
+ {
+  "passage": "0299",
+  "find": "** Si tarn dulce est flere pro te, quid erit gaudere de te?''",
+  "replace": "\" Si tam dulce est flere pro te, quid erit gaudere de te?\"",
+  "why": "p. 283: 'tam' misread; quote marks misread."
+ },
+ {
+  "passage": "0299",
+  "find": "a soui expe-",
+  "replace": "a soul expe-",
+  "why": "p. 283: 'soul' misread."
+ },
+ {
+  "passage": "0300",
+  "continues": true,
+  "why": "p. 283: 'expe-rience' broken at the line end; passage starts with the second half of the word (no indent); code joins it."
+ },
+ {
+  "passage": "0300",
+  "find": "** We now see",
+  "replace": "\" We now see",
+  "why": "p. 283: quote mark misread."
+ },
+ {
+  "passage": "0300",
+  "find": "his in-\n\nfinite love",
+  "replace": "his infinite love",
+  "why": "p. 283: line-end break joined; no indent in print."
+ },
+ {
+  "passage": "0300",
+  "find": "condemned vhyself to a painful and ignominious death, on an yiifamous gibbet",
+  "replace": "condemned thyself to a painful and ignominious death, on an infamous gibbet",
+  "why": "p. 283: 'thyself' and 'infamous' misread at the line starts."
+ },
+ {
+  "passage": "0300",
+  "find": "all my Strength.",
+  "replace": "all my strength.",
+  "why": "p. 284: capital S misread; print has 'strength'."
+ },
+ {
+  "passage": "0301",
+  "continues": true,
+  "why": "p. 284: 'remain-der' broken at the line end; passage starts with the second half of the word (no indent); code joins it."
+ },
+ {
+  "passage": "0301",
+  "find": "I knovir, O",
+  "replace": "I know, O",
+  "why": "p. 284: 'know' misread."
+ },
+ {
+  "passage": "0301",
+  "find": "*' Him that",
+  "replace": "\" Him that",
+  "why": "p. 284: quote mark misread."
+ },
+ {
+  "passage": "0301",
+  "find": "embrace me^ and",
+  "replace": "embrace me, and",
+  "why": "p. 284: comma misread."
+ },
+ {
+  "passage": "0301",
+  "find": "Jesus Ciirist",
+  "replace": "Jesus Christ",
+  "why": "p. 284: 'Christ' misread."
+ },
+ {
+  "passage": "0301",
+  "find": "'* Man knoweth",
+  "replace": "\" Man knoweth",
+  "why": "p. 284: quote mark misread."
+ },
+ {
+  "passage": "0301",
+  "find": "a be-\n\nloved child",
+  "replace": "a beloved child",
+  "why": "p. 284: line-end break joined; no indent in print."
+ },
+ {
+  "passage": "0301",
+  "find": "aug-Hiented",
+  "replace": "augmented",
+  "why": "p. 284-285: 'aug-mented' broken at the page turn and misread; joined."
+ },
+ {
+  "passage": "0302",
+  "continues": true,
+  "why": "p. 285: 'be-stowed' broken at the line end; passage starts with the second half of the word (no indent); code joins it."
+ },
+ {
+  "passage": "0302",
+  "find": "infirm-\n\nities",
+  "replace": "infirmities",
+  "why": "p. 285: line-end break joined; no indent in print."
+ },
+ {
+  "passage": "0302",
+  "find": "enjoy-\n\nment",
+  "replace": "enjoyment",
+  "why": "p. 285: line-end break joined; no indent in print."
+ },
+ {
+  "passage": "0302",
+  "find": "Tere-\n\nsa",
+  "replace": "Teresa",
+  "why": "p. 285: line-end break joined; no indent in print."
+ },
+ {
+  "passage": "0302",
+  "find": "loses ail affection",
+  "replace": "loses all affection",
+  "why": "p. 285: 'all' misread."
+ },
+ {
+  "passage": "0302",
+  "find": "** be inebriated with the plenty of God's house*'!",
+  "replace": "\" be inebriated with the plenty of God's house\"!",
+  "why": "p. 286: quote marks misread."
+ },
+ {
+  "passage": "0302",
+  "find": "love, tl^at she",
+  "replace": "love, that she",
+  "why": "p. 286: 'that' misread."
+ },
+ {
+  "passage": "0302",
+  "find": "shall en-\n\ntirely",
+  "replace": "shall entirely",
+  "why": "p. 286: line-end break joined; no indent in print."
+ },
+ {
+  "passage": "0303",
+  "find": "ex-\n\nclaiming. Paradise!",
+  "replace": "exclaiming, Paradise!",
+  "why": "p. 286: line-end break joined; no indent in print. Comma misread as stop."
+ },
+ {
+  "passage": "0303",
+  "find": "hap-\n\npiness as long",
+  "replace": "happiness as long",
+  "why": "p. 286: line-end break joined; no indent in print."
+ },
+ {
+  "passage": "0303",
+  "find": "prayer — - Thj/ kingdom come, I therefore",
+  "replace": "prayer — Thy kingdom come. I therefore",
+  "why": "p. 286: debris after the dash; 'Thy' misread; stop misread as comma."
+ },
+ {
+  "passage": "0303",
+  "find": "mayst. possess",
+  "replace": "mayst possess",
+  "why": "p. 287: speck read as a stop."
+ },
+ {
+  "passage": "0304",
+  "continues": true,
+  "why": "p. 287: 'salva-tion' broken at the line end; passage starts with the second half of the word (no indent); code joins it."
+ },
+ {
+  "passage": "0304",
+  "find": "never oifended thee",
+  "replace": "never offended thee",
+  "why": "p. 287: 'offended' misread."
+ },
+ {
+  "passage": "0304",
+  "find": "deserved hell 1 Ah",
+  "replace": "deserved hell? Ah",
+  "why": "p. 287: question mark misread as '1'."
+ },
+ {
+  "passage": "0304",
+  "find": "give it en-\n\ntirely",
+  "replace": "give it entirely",
+  "why": "p. 287: line-end break joined; no indent in print."
+ },
+ {
+  "passage": "0304",
+  "find": "possess it en-\n\ntirely",
+  "replace": "possess it entirely",
+  "why": "p. 287: line-end break joined; no indent in print."
+ },
+ {
+  "passage": "0304",
+  "find": "the de-\n\nsire",
+  "replace": "the desire",
+  "why": "p. 287: line-end break joined; no indent in print."
+ },
+ {
+  "passage": "0304",
+  "find": "thee and thy Son, THIRTIETH CONSIDERATION.",
+  "replace": "thee and thy Son.\n\nTHIRTIETH CONSIDERATION.",
+  "why": "p. 287-288: the Consideration's number line was run onto the last paragraph; split off, and the paragraph's closing stop (read as a comma) restored."
+ },
+ {
+  "passage": "0304",
+  "find": "that asketh\n\nreceiveth.\" — Luke",
+  "replace": "that asketh receiveth.\" — Luke",
+  "why": "p. 288: the Scripture text under the title runs over two lines; one paragraph."
+ },
+ {
+  "passage": "0305",
+  "find": "** If you shall",
+  "replace": "\" If you shall",
+  "why": "p. 288: quote mark misread."
+ },
+ {
+  "passage": "0305",
+  "find": "14. ^ Whatsoever",
+  "replace": "14. Whatsoever",
+  "why": "p. 288: speck debris."
+ },
+ {
+  "passage": "0305",
+  "find": "** Oratio",
+  "replace": "\" Oratio",
+  "why": "p. 288: quote mark misread."
+ },
+ {
+  "passage": "0305",
+  "find": "** Aut dabit",
+  "replace": "\" Aut dabit",
+  "why": "p. 288: quote mark misread."
+ },
+ {
+  "passage": "0305",
+  "find": "in-\n\nvoke his aid. ** Thou",
+  "replace": "invoke his aid. \" Thou",
+  "why": "p. 288: line-end break joined; no indent in print. Quote mark misread."
+ },
+ {
+  "passage": "0305",
+  "find": "Ps. Ixxxv. 5",
+  "replace": "Ps. lxxxv. 5",
+  "why": "p. 288: roman numeral lower-case l."
+ },
+ {
+  "passage": "0305",
+  "find": "** If any of you",
+  "replace": "\" If any of you",
+  "why": "p. 288: quote mark misread."
+ },
+ {
+  "passage": "0305",
+  "find": "abundantly^ and uphraideth notJ^",
+  "replace": "abundantly, and upbraideth not.\"",
+  "why": "p. 289: comma, 'upbraideth', stop and quote mark misread."
+ },
+ {
+  "passage": "0306",
+  "find": "** Prayer piously offers violence to God,'' But",
+  "replace": "\" Prayer piously offers violence to God.\" But",
+  "why": "p. 289: quote marks misread; stop misread as comma."
+ },
+ {
+  "passage": "0306",
+  "find": "** Haec vis grata Deo,''",
+  "replace": "\" Hæc vis grata Deo,\"",
+  "why": "p. 289: quote marks misread; æ ligature restored."
+ },
+ {
+  "passage": "0306",
+  "find": "Yes j for, as St, Augustine",
+  "replace": "Yes; for, as St. Augustine",
+  "why": "p. 289: semicolon and stop misread."
+ },
+ {
+  "passage": "0306",
+  "find": "receive them, ** Plus",
+  "replace": "receive them. \" Plus",
+  "why": "p. 289: stop misread as comma; quote mark misread."
+ },
+ {
+  "passage": "0306",
+  "find": "concupiscas.''",
+  "replace": "concupiscas.\"",
+  "why": "p. 289: closing quote misread."
+ },
+ {
+  "passage": "0306",
+  "find": "St. Leo, Hence",
+  "replace": "St. Leo. Hence",
+  "why": "p. 289: stop misread as comma."
+ },
+ {
+  "passage": "0306",
+  "find": "*' In what day",
+  "replace": "\" In what day",
+  "why": "p. 289: quote mark misread."
+ },
+ {
+  "passage": "0306",
+  "find": "Ps. Iv. 10. Some, observes St. Bernard, com-\n\nplain",
+  "replace": "Ps. lv. 10. Some, observes St. Bernard, complain",
+  "why": "p. 289: roman numeral lower-case l; line-end break joined; no indent in print."
+ },
+ {
+  "passage": "0306",
+  "find": "'* Multi",
+  "replace": "\" Multi",
+  "why": "p. 289: quote mark misread."
+ },
+ {
+  "passage": "0306",
+  "find": "gratia quer-eretur",
+  "replace": "gratia quereretur",
+  "why": "p. 289: line-end hyphen left inside the word; joined."
+ },
+ {
+  "passage": "0306",
+  "find": "** Hitherto",
+  "replace": "\" Hitherto",
+  "why": "p. 289: quote mark misread."
+ },
+ {
+  "passage": "0306",
+  "find": "hence-\n\nforth",
+  "replace": "henceforth",
+  "why": "p. 290: line-end break joined; no indent in print."
+ },
+ {
+  "passage": "0307",
+  "find": "O God, The Venerable",
+  "replace": "O God. The Venerable",
+  "why": "p. 290: stop misread as comma."
+ },
+ {
+  "passage": "0307",
+  "find": "de Or at. ad Deum",
+  "replace": "de Orat. ad Deum",
+  "why": "p. 290: 'Orat.' split by OCR."
+ },
+ {
+  "passage": "0307",
+  "find": "tempta-\n\ntions",
+  "replace": "temptations",
+  "why": "p. 290: line-end break joined; no indent in print."
+ },
+ {
+  "passage": "0307",
+  "find": "by w^hich",
+  "replace": "by which",
+  "why": "p. 290: 'which' misread."
+ },
+ {
+  "passage": "0307",
+  "find": "in ask-\n\ning",
+  "replace": "in asking",
+  "why": "p. 290: line-end break joined; no indent in print."
+ },
+ {
+  "passage": "0307",
+  "find": "heaven, hut, above",
+  "replace": "heaven, but, above",
+  "why": "p. 291: 'but' misread."
+ },
+ {
+  "passage": "0308",
+  "find": "prayer.'' He also",
+  "replace": "prayer.\" He also",
+  "why": "p. 291: closing quote misread."
+ },
+ {
+  "passage": "0308",
+  "find": "to pre-\n\nvent",
+  "replace": "to prevent",
+  "why": "p. 291: line-end break joined; no indent in print."
+ },
+ {
+  "passage": "0308",
+  "find": "** Non minus",
+  "replace": "\" Non minus",
+  "why": "p. 291: quote mark misread."
+ },
+ {
+  "passage": "0308",
+  "find": "hom. Ixxvii.",
+  "replace": "hom. lxxvii.",
+  "why": "p. 291: roman numeral lower-case l."
+ },
+ {
+  "passage": "0308",
+  "find": "'* The Lord … dealeth patiently for your sake, not will-\n\ning",
+  "replace": "\" The Lord .... dealeth patiently for your sake, not willing",
+  "why": "p. 291: quote mark misread; printed row of dots; line-end break joined; no indent in print."
+ },
+ {
+  "passage": "0308",
+  "find": "penance.'' — 2 Pet",
+  "replace": "penance.\" — 2 Pet",
+  "why": "p. 291: closing quote misread."
+ },
+ {
+  "passage": "0308",
+  "find": "*' God has not",
+  "replace": "\" God has not",
+  "why": "p. 291: quote mark misread."
+ },
+ {
+  "passage": "0308",
+  "find": "repent^ ance",
+  "replace": "repentance",
+  "why": "p. 291: line-end hyphen read as debris; word joined."
+ },
+ {
+  "passage": "0308",
+  "find": "orantibuj* prseparasse",
+  "replace": "orantibus præparasse",
+  "why": "p. 292: 'orantibus' misread; æ ligature restored."
+ },
+ {
+  "passage": "0309",
+  "continues": true,
+  "why": "p. 292: 'im-possible' broken at the line end; passage starts with the second half of the word (no indent); code joins it."
+ },
+ {
+  "passage": "0309",
+  "find": "Scripturis.''",
+  "replace": "Scripturis.\"",
+  "why": "p. 292: closing quote misread."
+ },
+ {
+  "passage": "0309",
+  "find": "\" Pf ay, lest ye enter into temptation.''",
+  "replace": "\" Pray, lest ye enter into temptation.\"",
+  "why": "p. 292: 'Pray' misread; closing quote misread."
+ },
+ {
+  "passage": "0309",
+  "find": "we ought y praijy ask",
+  "replace": "we ought, pray, ask",
+  "why": "p. 292: italic words and commas misread."
+ },
+ {
+  "passage": "0309",
+  "find": "theologi-\n\nans, imply a strict precept, which binds under griev-\n\nous",
+  "replace": "theologians, imply a strict precept, which binds under grievous",
+  "why": "p. 292: two line-end breaks joined; no indent in print."
+ },
+ {
+  "passage": "0309",
+  "find": "(Less, loco citato.)",
+  "replace": "(Less. loco citato.)",
+  "why": "p. 292: stop misread as comma."
+ },
+ {
+  "passage": "0309",
+  "find": "^' Ashy and ymi shall receive.^'",
+  "replace": "\" Ask, and you shall receive.\"",
+  "why": "p. 292: italic text and quote marks misread."
+ },
+ {
+  "passage": "0310",
+  "continues": true,
+  "why": "p. 293: 'conti-nence' broken at the line end; passage starts with the second half of the word (no indent); code joins it."
+ },
+ {
+  "passage": "0310",
+  "find": "'\"And,\" said the wise man, *' as I knew",
+  "replace": "\" And,\" said the wise man, \" as I knew",
+  "why": "p. 293: quote marks misread."
+ },
+ {
+  "passage": "0310",
+  "find": "gave it, … I went",
+  "replace": "gave it, .... I went",
+  "why": "p. 293: printed row of dots."
+ },
+ {
+  "passage": "0310",
+  "find": "besought him.''",
+  "replace": "besought him.\"",
+  "why": "p. 293: closing quote misread."
+ },
+ {
+  "passage": "0310",
+  "find": "my Reedemer",
+  "replace": "my Redeemer",
+  "why": "p. 293: misprint 'Reedemer' (doubled letter) corrected."
+ },
+ {
+  "passage": "0310",
+  "find": "negli-\n\ngent",
+  "replace": "negligent",
+  "why": "p. 293: line-end break joined; no indent in print."
+ },
+ {
+  "passage": "0311",
+  "continues": true,
+  "why": "p. 294: 'inter-cession' broken at the line end; passage starts with the second half of the word (no indent); code joins it."
+ },
+ {
+  "passage": "0311",
+  "find": "^^You ask,'' says St. James, *' and",
+  "replace": "\"You ask,\" says St. James, \" and",
+  "why": "p. 294: quote marks misread."
+ },
+ {
+  "passage": "0311",
+  "find": "clouds, … and",
+  "replace": "clouds, .... and",
+  "why": "p. 294: printed row of dots."
+ },
+ {
+  "passage": "0311",
+  "find": "EccL xxxv",
+  "replace": "Eccl. xxxv",
+  "why": "p. 294: 'Eccl.' misread."
+ },
+ {
+  "passage": "0311",
+  "find": "sinners* *' A contrite",
+  "replace": "sinners. \" A contrite",
+  "why": "p. 294: stop and quote mark misread."
+ },
+ {
+  "passage": "0311",
+  "find": "'^ No one",
+  "replace": "\" No one",
+  "why": "p. 294: quote mark misread."
+ },
+ {
+  "passage": "0311",
+  "find": "peti-\n\ntions",
+  "replace": "petitions",
+  "why": "p. 294: line-end break joined; no indent in print."
+ },
+ {
+  "passage": "0311",
+  "find": "ob-\n\ntains every grace. *' All",
+  "replace": "obtains every grace. \" All",
+  "why": "p. 294: line-end break joined; no indent in print. Quote mark misread."
+ },
+ {
+  "passage": "0311",
+  "find": "vio-\n\nlated? ''Quis falli metuit dum promittit Veritas?'''",
+  "replace": "violated? \"Quis falli metuit dum promittit veritas?\"",
+  "why": "p. 294-295: line-end break joined (no indent); quote marks misread; print has lower-case 'veritas'."
+ },
+ {
+  "passage": "0312",
+  "continues": true,
+  "why": "p. 295: 'prom-ise' broken at the line end; passage starts with the second half of the word (no indent); code joins it."
+ },
+ {
+  "passage": "0312",
+  "find": "** God is not as a man, thit",
+  "replace": "\" God is not as a man, that",
+  "why": "p. 295: quote mark and 'that' misread."
+ },
+ {
+  "passage": "0312",
+  "find": "** Non nos",
+  "replace": "\" Non nos",
+  "why": "p. 295: quote mark misread."
+ },
+ {
+  "passage": "0312",
+  "find": "'^ By promising, ^^ ^di^s St. Augustine, ^^ he has made himself a debtor. ^^ — Ibid.",
+  "replace": "\" By promising,\" says St. Augustine, \" he has made himself a debtor.\" — Ibid.",
+  "why": "p. 295: quote marks and 'says' misread."
+ },
+ {
+  "passage": "0312",
+  "find": "say, '* I am a sinner",
+  "replace": "say, \" I am a sinner",
+  "why": "p. 295: quote mark misread."
+ },
+ {
+  "passage": "0312",
+  "find": "efficacy of prayei to",
+  "replace": "efficacy of prayer to",
+  "why": "p. 295: 'prayer' misread (worn r)."
+ },
+ {
+  "passage": "0312",
+  "find": "^' Oratio",
+  "replace": "\" Oratio",
+  "why": "p. 295: quote mark misread."
+ },
+ {
+  "passage": "0312",
+  "find": "divinge misericordiae",
+  "replace": "divinæ misericordiæ",
+  "why": "p. 295: æ ligatures restored."
+ },
+ {
+  "passage": "0312",
+  "find": "10;) '' that is,\" says the author of the Imperfect Work, '^ every one",
+  "replace": "10;) \" that is,\" says the author of the Imperfect Work, \" every one",
+  "why": "p. 295: quote marks misread."
+ },
+ {
+  "passage": "0312",
+  "find": "sinner.'' — Horn, xviii.",
+  "replace": "sinner.\" — Hom. xviii.",
+  "why": "p. 295: closing quote misread; 'Hom.' misread."
+ },
+ {
+  "passage": "0312",
+  "find": "takes aw^ay",
+  "replace": "takes away",
+  "why": "p. 295: 'away' misread."
+ },
+ {
+  "passage": "0312",
+  "find": "'* Amen",
+  "replace": "\" Amen",
+  "why": "p. 295: quote mark misread."
+ },
+ {
+  "passage": "0312",
+  "find": "he said. Sinners",
+  "replace": "he said, Sinners",
+  "why": "p. 295: comma misread as stop."
+ },
+ {
+  "passage": "0313",
+  "continues": true,
+  "why": "p. 295: 'ex-tend' broken at the line end; passage starts with the second half of the word (no indent); code joins it."
+ },
+ {
+  "passage": "0313",
+  "find": "'* The physician/' says St. Augustine, *^ knows",
+  "replace": "\" The physician,\" says St. Augustine, \" knows",
+  "why": "p. 296: quote marks and comma misread."
+ },
+ {
+  "passage": "0313",
+  "find": "\" duid infirmo",
+  "replace": "\" Quid infirmo",
+  "why": "p. 296: 'Quid' misread."
+ },
+ {
+  "passage": "0313",
+  "find": "quam aegrotus.\" — Tom. iii. chap, ccxii.",
+  "replace": "quam ægrotus.\" — Tom. iii. chap. ccxii.",
+  "why": "p. 296: æ ligature restored; stop misread as comma."
+ },
+ {
+  "passage": "0313",
+  "find": "^' Deus negatpropitius quae",
+  "replace": "\" Deus negat propitius quæ",
+  "why": "p. 296: quote mark misread; words run together; æ ligature restored."
+ },
+ {
+  "passage": "0313",
+  "find": "perse-\n\nverance",
+  "replace": "perseverance",
+  "why": "p. 296: line-end break joined; no indent in print."
+ },
+ {
+  "passage": "0313",
+  "find": "*' If,\"",
+  "replace": "\" If,\"",
+  "why": "p. 296: quote mark misread."
+ },
+ {
+  "passage": "0313",
+  "find": "Cornelius aLapide",
+  "replace": "Cornelius a Lapide",
+  "why": "p. 296: words run together."
+ },
+ {
+  "passage": "0313",
+  "find": "'^ We ought",
+  "replace": "\" We ought",
+  "why": "p. 296: quote mark misread."
+ },
+ {
+  "passage": "0313",
+  "find": "^' Watch ye",
+  "replace": "\" Watch ye",
+  "why": "p. 296: quote mark misread."
+ },
+ {
+  "passage": "0313",
+  "find": "^^ Pray without ceas-",
+  "replace": "\" Pray without ceas-",
+  "why": "p. 296: quote mark misread."
+ },
+ {
+  "passage": "0314",
+  "continues": true,
+  "why": "p. 296: 'ceas-ing' broken at the line end; passage starts with the second half of the word (no indent); code joins it."
+ },
+ {
+  "passage": "0314",
+  "find": "Thess. V. 17",
+  "replace": "Thess. v. 17",
+  "why": "p. 296: lower-case roman numeral."
+ },
+ {
+  "passage": "0314",
+  "find": "'* This gift/' says the holy doctor, '* can be suppliantly merited; that is, it may be ob-\n\ntained",
+  "replace": "\" This gift,\" says the holy doctor, \" can be suppliantly merited; that is, it may be obtained",
+  "why": "p. 297: quote marks and comma misread; line-end break joined; no indent in print."
+ },
+ {
+  "passage": "0314",
+  "find": "all con-\n\nfessors",
+  "replace": "all confessors",
+  "why": "p. 297: line-end break joined; no indent in print."
+ },
+ {
+  "passage": "0314",
+  "find": "or hear-\n\ners",
+  "replace": "or hearers",
+  "why": "p. 297: line-end break joined; no indent in print."
+ },
+ {
+  "passage": "0314",
+  "find": "'*Letus ask",
+  "replace": "\"Let us ask",
+  "why": "p. 297: quote mark misread; words run together."
+ },
+ {
+  "passage": "0314",
+  "find": "de Aquaeduct.",
+  "replace": "de Aquæduct.",
+  "why": "p. 297: æ ligature restored."
+ },
+ {
+  "passage": "0315",
+  "find": "not ceafee to",
+  "replace": "not cease to",
+  "why": "p. 297: 'cease' misread."
+ },
+ {
+  "passage": "0315",
+  "find": "of re-\n\nlapsing",
+  "replace": "of relapsing",
+  "why": "p. 297: line-end break joined; no indent in print."
+ },
+ {
+  "passage": "0315",
+  "find": "do wqth the",
+  "replace": "do with the",
+  "why": "p. 297: 'with' misread."
+ },
+ {
+  "passage": "0315",
+  "find": "thy Son. THIRTY-FIRST CONSIDERATION.",
+  "replace": "thy Son.\n\nTHIRTY-FIRST CONSIDERATION.",
+  "why": "p. 297-298: the Consideration's number line was run onto the last paragraph; split off."
+ },
+ {
+  "passage": "0315",
+  "find": "saved.** —\n\nMatt. xxiv. 13.",
+  "replace": "saved.\" — Matt. xxiv. 13.",
+  "why": "p. 298: the Scripture text under the title runs over two lines; one paragraph; closing quote misread."
+ },
+ {
+  "passage": "0315",
+  "find": "*' Incipere",
+  "replace": "\" Incipere",
+  "why": "p. 298: quote mark misread."
+ },
+ {
+  "passage": "0315",
+  "find": "** Non queeruntur",
+  "replace": "\" Non quæruntur",
+  "why": "p. 298: quote mark misread; æ ligature restored."
+ },
+ {
+  "passage": "0315",
+  "find": "St. Jerome,\n\nsed finis.'' — Ep. ad Fur. The Lord, says the C(",
+  "replace": "St. Jerome, \" sed finis.\" — Ep. ad Fur. The Lord, says the",
+  "why": "p. 298: false paragraph break; opening quote mark lost; closing quote misread; debris 'C(' at the end removed."
+ },
+ {
+  "passage": "0316",
+  "continues": true,
+  "why": "p. 298: its first word 'saint,' continues 0315's last paragraph ('The Lord, says the / saint') with no indent in print."
+ },
+ {
+  "passage": "0316",
+  "find": "** Sola",
+  "replace": "\" Sola",
+  "why": "p. 298: quote mark misread."
+ },
+ {
+  "passage": "0316",
+  "find": "\" Cceli januam.\"",
+  "replace": "\" Cœli januam.\"",
+  "why": "p. 298: œ ligature restored."
+ },
+ {
+  "passage": "0316",
+  "find": "'* He that",
+  "replace": "\" He that",
+  "why": "p. 298: quote mark misread."
+ },
+ {
+  "passage": "0316",
+  "find": "'^ Inchoantibus pre-\n\nmium promittitur, perseverantibus datur.\" — Ser, vi, de",
+  "replace": "\" Inchoantibus præmium promittitur, perseverantibus datur.\" — Ser. vi. de",
+  "why": "p. 298: quote mark misread; æ ligature restored; line-end break joined (no indent); stops misread as commas."
+ },
+ {
+  "passage": "0316",
+  "find": "\" So rjn,\" says St. Paul, *^ that you may obtain.'*",
+  "replace": "\" So run,\" says St. Paul, \" that you may obtain.\"",
+  "why": "p. 299: 'run' misread; quote marks misread."
+ },
+ {
+  "passage": "0316",
+  "find": "** With fear",
+  "replace": "\" With fear",
+  "why": "p. 299: quote mark misread."
+ },
+ {
+  "passage": "0316",
+  "find": "Philip, ii. 1*2",
+  "replace": "Philip. ii. 12",
+  "why": "p. 299: stop misread as comma; debris in the number."
+ },
+ {
+  "passage": "0316",
+  "find": "**No mail putting",
+  "replace": "\"No man putting",
+  "why": "p. 299: quote mark misread; 'man' misread."
+ },
+ {
+  "passage": "0317",
+  "continues": true,
+  "why": "p. 299: 'look-ing' broken at the line end; passage starts with the second half of the word (no indent); code joins it."
+ },
+ {
+  "passage": "0317",
+  "find": "kingdom of God.''",
+  "replace": "kingdom of God.\"",
+  "why": "p. 299: closing quote misread."
+ },
+ {
+  "passage": "0317",
+  "find": "*' Blessed",
+  "replace": "\" Blessed",
+  "why": "p. 299: quote mark misread."
+ },
+ {
+  "passage": "0317",
+  "find": "Matt, xxiv. 46",
+  "replace": "Matt. xxiv. 46",
+  "why": "p. 299: stop misread as comma."
+ },
+ {
+  "passage": "0317",
+  "find": "*' Son, when thou comest to the service of God … prepare thy soul for tempta-\n\ntion.\" — Eccl. ii. L",
+  "replace": "\" Son, when thou comest to the service of God .... prepare thy soul for temptation.\" — Eccl. ii. 1.",
+  "why": "p. 299: quote mark misread; printed row of dots; line-end break joined (no indent); '1.' misread."
+ },
+ {
+  "passage": "0317",
+  "find": "'' duanto",
+  "replace": "\" Quanto",
+  "why": "p. 299: quote mark and 'Quanto' misread."
+ },
+ {
+  "passage": "0317",
+  "find": "eum saevit",
+  "replace": "eum sævit",
+  "why": "p. 299: æ ligature restored."
+ },
+ {
+  "passage": "0318",
+  "continues": true,
+  "why": "p. 299: 'sufficient-ly' broken at the line end; passage starts with the second half of the word (no indent); code joins it."
+ },
+ {
+  "passage": "0318",
+  "find": "** When the unclean",
+  "replace": "\" When the unclean",
+  "why": "p. 299: quote mark misread."
+ },
+ {
+  "passage": "0318",
+  "find": "aid; ^nd if",
+  "replace": "aid; and if",
+  "why": "p. 300: 'and' misread."
+ },
+ {
+  "passage": "0318",
+  "find": "in reentering",
+  "replace": "in reëntering",
+  "why": "p. 300: diaeresis as printed."
+ },
+ {
+  "passage": "0318",
+  "find": "To es-\n\ncape",
+  "replace": "To escape",
+  "why": "p. 300: line-end break joined; no indent in print."
+ },
+ {
+  "passage": "0318",
+  "find": "**Our wrestling",
+  "replace": "\"Our wrestling",
+  "why": "p. 300: quote mark misread."
+ },
+ {
+  "passage": "0318",
+  "find": "ene-\n\nmies",
+  "replace": "enemies",
+  "why": "p. 300: line-end break joined; no indent in print."
+ },
+ {
+  "passage": "0318",
+  "find": "*' I can",
+  "replace": "\" I can",
+  "why": "p. 300: quote mark misread."
+ },
+ {
+  "passage": "0318",
+  "find": "'' Ask, and you shall receive,''",
+  "replace": "\" Ask, and you shall receive.\"",
+  "why": "p. 300: quote marks misread; stop misread as comma."
+ },
+ {
+  "passage": "0318",
+  "find": "if w^e trust",
+  "replace": "if we trust",
+  "why": "p. 300: 'we' misread."
+ },
+ {
+  "passage": "0319",
+  "continues": true,
+  "why": "p. 300: 'en-tire' broken at the line end; passage starts with the second half of the word (no indent); code joins it."
+ },
+ {
+  "passage": "0319",
+  "find": "*^ And/' said Solomon, ** as I knew",
+  "replace": "\" And,\" said Solomon, \" as I knew",
+  "why": "p. 301: quote marks and comma misread."
+ },
+ {
+  "passage": "0319",
+  "find": "ex-\n\ncept God gave it … I went",
+  "replace": "except God gave it .... I went",
+  "why": "p. 301: line-end break joined; no indent in print. Printed row of dots."
+ },
+ {
+  "passage": "0319",
+  "find": "such tempta-\n\ntions, then, we must instantly have recourse to Jesus Christ, and to his holy mother, frequently in-\n\nvoking",
+  "replace": "such temptations, then, we must instantly have recourse to Jesus Christ, and to his holy mother, frequently invoking",
+  "why": "p. 301: two line-end breaks joined; no indent in print."
+ },
+ {
+  "passage": "0319",
+  "find": "'' cast me not away from thy face.'' 1 know",
+  "replace": "\" cast me not away from thy face.\" I know",
+  "why": "p. 301: quote marks misread; 'I' misread as '1'."
+ },
+ {
+  "passage": "0320",
+  "continues": true,
+  "why": "p. 301: 'weak-ness' broken at the line end; passage starts with the second half of the word (no indent); code joins it."
+ },
+ {
+  "passage": "0320",
+  "find": "** He who loves",
+  "replace": "\" He who loves",
+  "why": "p. 301: quote mark misread."
+ },
+ {
+  "passage": "0320",
+  "find": "thou art Called",
+  "replace": "thou art called",
+  "why": "p. 302: print has lower-case 'called'."
+ },
+ {
+  "passage": "0320",
+  "find": "interces-\n\nsion",
+  "replace": "intercession",
+  "why": "p. 302: line-end break joined; no indent in print."
+ },
+ {
+  "passage": "0320",
+  "find": "*' But,\" says Jesus Christ, '* beware",
+  "replace": "\" But,\" says Jesus Christ, \" beware",
+  "why": "p. 302: quote marks misread."
+ },
+ {
+  "passage": "0320",
+  "find": "Matt. X. 17",
+  "replace": "Matt. x. 17",
+  "why": "p. 302: lower-case roman numeral."
+ },
+ {
+  "passage": "0321",
+  "continues": true,
+  "why": "p. 302: 'compan-ions' broken at the line end; passage starts with the second half of the word (no indent); code joins it."
+ },
+ {
+  "passage": "0321",
+  "find": "certain wenk souls",
+  "replace": "certain weak souls",
+  "why": "p. 302: 'weak' misread."
+ },
+ {
+  "passage": "0321",
+  "find": "** The wicked,\" says the Holy Ghost, ^* loathe them that are m the righ't way.\"",
+  "replace": "\" The wicked,\" says the Holy Ghost, \" loathe them that are in the right way.\"",
+  "why": "p. 302: quote marks misread; 'in' and 'right' misread."
+ },
+ {
+  "passage": "0321",
+  "find": "'* All that will",
+  "replace": "\" All that will",
+  "why": "p. 303: quote mark misread."
+ },
+ {
+  "passage": "0321",
+  "find": "Jesus Christ 1 The",
+  "replace": "Jesus Christ? The",
+  "why": "p. 303: question mark misread as '1'."
+ },
+ {
+  "passage": "0321",
+  "find": "ex-\n\nhausted",
+  "replace": "exhausted",
+  "why": "p. 303: line-end break joined; no indent in print."
+ },
+ {
+  "passage": "0322",
+  "find": "'' For the wisdom",
+  "replace": "\" For the wisdom",
+  "why": "p. 303: quote mark misread."
+ },
+ {
+  "passage": "0322",
+  "find": "**For the word",
+  "replace": "\"For the word",
+  "why": "p. 303: quote mark misread."
+ },
+ {
+  "passage": "0322",
+  "find": "'^ They will",
+  "replace": "\" They will",
+  "why": "p. 303: quote mark misread."
+ },
+ {
+  "passage": "0322",
+  "find": "sin-\n\nners",
+  "replace": "sinners",
+  "why": "p. 303: line-end break joined; no indent in print."
+ },
+ {
+  "passage": "0322",
+  "find": "rec-\n\nommend them to the Lord, let us thank him for giv-\n\ning us light, which he does not give to these miser-\n\nable",
+  "replace": "recommend them to the Lord, let us thank him for giving us light, which he does not give to these miserable",
+  "why": "p. 303: three line-end breaks joined; no indent in print."
+ },
+ {
+  "passage": "0322",
+  "find": "*' For he that",
+  "replace": "\" For he that",
+  "why": "p. 303: quote mark misread."
+ },
+ {
+  "passage": "0322",
+  "find": "'^ How nar-",
+  "replace": "\" How nar-",
+  "why": "p. 304: quote mark misread."
+ },
+ {
+  "passage": "0323",
+  "continues": true,
+  "why": "p. 304: 'nar-row' broken at the line end; passage starts with the second half of the word (no indent); code joins it."
+ },
+ {
+  "passage": "0323",
+  "find": "life! '' — Matt. vii. 14. '' The kingdom",
+  "replace": "life! \" — Matt. vii. 14. \" The kingdom",
+  "why": "p. 304: quote marks misread."
+ },
+ {
+  "passage": "0323",
+  "find": "particu-\n\nlarly",
+  "replace": "particularly",
+  "why": "p. 304: line-end break joined; no indent in print."
+ },
+ {
+  "passage": "0323",
+  "find": "vir-\n\ntue. When good habits are once acquired, the ob-\n\nservance",
+  "replace": "virtue. When good habits are once acquired, the observance",
+  "why": "p. 304: two line-end breaks joined; no indent in print."
+ },
+ {
+  "passage": "0323",
+  "find": "punc-\n\ntures",
+  "replace": "punctures",
+  "why": "p. 304: line-end break joined; no indent in print."
+ },
+ {
+  "passage": "0323",
+  "find": "'* Behold, thou",
+  "replace": "\" Behold, thou",
+  "why": "p. 304: quote mark misread."
+ },
+ {
+  "passage": "0323",
+  "find": "re-\n\nlapsing into sin, your relapse shall be more disas-\n\ntrous",
+  "replace": "relapsing into sin, your relapse shall be more disastrous",
+  "why": "p. 304: two line-end breaks joined; no indent in print."
+ },
+ {
+  "passage": "0323",
+  "find": "'* Audi",
+  "replace": "\" Audi",
+  "why": "p. 304: quote mark misread."
+ },
+ {
+  "passage": "0323",
+  "find": "'* Woe to you, apostate chil-\n\ndren.\"— Isa. XXX. 1.",
+  "replace": "\" Woe to you, apostate children.\" — Isa. xxx. 1.",
+  "why": "p. 304: quote mark misread; line-end break joined; no indent in print. Lower-case roman numeral."
+ },
+ {
+  "passage": "0323",
+  "find": "*' They have been re-\n\nbellious to the light.\" — Job xxiv. 13. The chas-\n\ntisement",
+  "replace": "\" They have been rebellious to the light.\" — Job xxiv. 13. The chastisement",
+  "why": "p. 304: quote mark misread; two line-end breaks joined (no indent)."
+ },
+ {
+  "passage": "0323",
+  "find": "justice … shall he live? All his justices which he hath done shall not be re-\n\nmembered",
+  "replace": "justice .... shall he live? All his justices which he hath done shall not be remembered",
+  "why": "p. 305: printed row of dots; line-end break joined; no indent in print."
+ },
+ {
+  "passage": "0324",
+  "continues": true,
+  "why": "p. 305: 'commit-ted' broken at the line end; passage starts with the second half of the word (no indent); code joins it."
+ },
+ {
+  "passage": "0324",
+  "find": "he shall die.''",
+  "replace": "he shall die.\"",
+  "why": "p. 305: closing quote misread."
+ },
+ {
+  "passage": "0324",
+  "find": "upon thee- No",
+  "replace": "upon thee. No",
+  "why": "p. 305: stop misread as hyphen."
+ },
+ {
+  "passage": "0324",
+  "find": "seeing my-\n\nself",
+  "replace": "seeing myself",
+  "why": "p. 305: line-end break joined; no indent in print."
+ },
+ {
+  "passage": "0324",
+  "find": "persever-\n\nance",
+  "replace": "perseverance",
+  "why": "p. 305: line-end break joined; no indent in print."
+ },
+ {
+  "passage": "0324",
+  "find": "But wljo assures me that I shall be carefui",
+  "replace": "But who assures me that I shall be careful",
+  "why": "p. 305: 'who' and 'careful' misread."
+ },
+ {
+  "passage": "0325",
+  "find": "consid-\n\nered",
+  "replace": "considered",
+  "why": "p. 306: 'considered' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0325",
+  "find": "over-\n\ncoming",
+  "replace": "overcoming",
+  "why": "p. 306: 'overcoming' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0325",
+  "find": "sin-\n\nful occasions",
+  "replace": "sinful occasions",
+  "why": "p. 306: 'sinful occasions' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0325",
+  "find": "\" Inter consilia Christi unam oelc-berrimum et quasi religionis fundamentum est fu-gere",
+  "replace": "\"Inter consilia Christi unum celeberrimum et quasi religionis fundamentum est fugere",
+  "why": "p. 306: Latin misread ('unam oelc-berrimum', 'fu-gere'); print reads 'unum celeberrimum ... fugere'. Checked against the page image."
+ },
+ {
+  "passage": "0325",
+  "find": "penitent sin-\n\nners",
+  "replace": "penitent sinners",
+  "why": "p. 306: 'penitent sinners' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0325",
+  "find": "The occa-\n\nsion",
+  "replace": "The occasion",
+  "why": "p. 306: 'The occasion' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0325",
+  "find": "forget everything",
+  "replace": "forget every thing",
+  "why": "p. 306: print has 'every thing' as two words. Checked against the page image."
+ },
+ {
+  "passage": "0325",
+  "find": "\" God commanded us,'' said Eve, '^ that",
+  "replace": "\"God commanded us,\" said Eve, \"that",
+  "why": "p. 306: quotation mark misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0325",
+  "find": "saio, tooJc, and ate",
+  "replace": "saw, took, and ate",
+  "why": "p. 307: 'saio, tooJc' misread; print 'saw, took'. Checked against the page image."
+ },
+ {
+  "passage": "0325",
+  "find": "after-\n\nwards took",
+  "replace": "afterwards took",
+  "why": "p. 307: 'afterwards took' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0325",
+  "find": "** He who loves danger shall perish in it.''",
+  "replace": "\"He who loves danger shall perish in it.\"",
+  "why": "p. 307: quotation mark misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0325",
+  "find": "viay devour",
+  "replace": "may devour",
+  "why": "p. 307: 'viay' misread; print 'may'. Checked against the page image."
+ },
+ {
+  "passage": "0325",
+  "find": "Cypri-\n\nan",
+  "replace": "Cyprian",
+  "why": "p. 307: 'Cyprian' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0326",
+  "continues": true,
+  "why": "p. 307: starts mid-word: 'oc-' (end of 0325) + 'casion'; the hyphen stays at the end of 0325; no indent in print."
+ },
+ {
+  "passage": "0326",
+  "find": "*' Explorat an sit pars, cujus adita penetretur.\"",
+  "replace": "\"Explorat an sit pars, cujus aditu penetretur.\"",
+  "why": "p. 307: quotation mark misread and 'adita' misread; print '\"Explorat ... aditu penetretur.\"'. Checked against the page image."
+ },
+ {
+  "passage": "0326",
+  "find": "Laza-\n\nrus",
+  "replace": "Lazarus",
+  "why": "p. 307: 'Lazarus' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0326",
+  "find": "wish-\n\nes",
+  "replace": "wishes",
+  "why": "p. 307: 'wishes' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0326",
+  "find": "'' I have changed",
+  "replace": "\"I have changed",
+  "why": "p. 307: quotation mark misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0326",
+  "find": "s^ch",
+  "replace": "search",
+  "why": "p. 307: 's^ch' (ink blot) misread; print 'search'. Checked against the page image."
+ },
+ {
+  "passage": "0326",
+  "find": "acts^ he",
+  "replace": "acts; he",
+  "why": "p. 307: punctuation misread; print 'acts; he'. Checked against the page image."
+ },
+ {
+  "passage": "0326",
+  "find": "de-\n\nscend",
+  "replace": "descend",
+  "why": "p. 307: 'descend' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0327",
+  "find": "*' The Lord commanded",
+  "replace": "\"The Lord commanded",
+  "why": "p. 308: quotation mark misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0327",
+  "find": "*' Lucernam in foenum pone, ac tum aude negare quod foenum exuratur.\"",
+  "replace": "\"Lucernam in fœnum pone, ac tum aude negare quod fœnum exuratur.\"",
+  "why": "p. 308: quotation mark misread; ligature œ restored in 'fœnum' (twice) as printed. Checked against the page image."
+ },
+ {
+  "passage": "0327",
+  "find": "'' Impossibile",
+  "replace": "\"Impossibile",
+  "why": "p. 308: quotation mark misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0327",
+  "find": "De sing, cler.",
+  "replace": "De sing. cler.",
+  "why": "p. 308: print 'De sing. cler.' (stop, not comma). Checked against the page image."
+ },
+ {
+  "passage": "0327",
+  "find": "'' And your strength",
+  "replace": "\"And your strength",
+  "why": "p. 308: quotation mark misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0327",
+  "find": "Isa. i. 31^",
+  "replace": "Isa. i. 31.",
+  "why": "p. 308: stray mark for the full stop; print 'Isa. i. 31.'. Checked against the page image."
+ },
+ {
+  "passage": "0327",
+  "find": "Prov. vi.27,28.",
+  "replace": "Prov. vi. 27, 28.",
+  "why": "p. 308: reference spacing as printed 'Prov. vi. 27, 28.'. Checked against the page image."
+ },
+ {
+  "passage": "0327",
+  "find": "** Fle^from sins",
+  "replace": "\"Flee from sins",
+  "why": "p. 308: quotation mark and 'Fle^from' misread (ink blot); print '\"Flee from'. Checked against the page image."
+ },
+ {
+  "passage": "0327",
+  "find": "*^ Fuge",
+  "replace": "\"Fuge",
+  "why": "p. 308: quotation mark misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0327",
+  "find": "*' My interest re-",
+  "replace": "\"My interest re-",
+  "why": "p. 308: quotation mark misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0328",
+  "continues": true,
+  "why": "p. 308: starts mid-word: 're-' (end of 0327) + 'quires'; the hyphen stays at the end of 0327; no indent in print."
+ },
+ {
+  "passage": "0328",
+  "find": "a way^ to hell",
+  "replace": "a way to hell",
+  "why": "p. 308: stray mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0328",
+  "find": "wish to gave your soul",
+  "replace": "wish to save your soul",
+  "why": "p. 308: 'gave' misread; print 'save'. Checked against the page image."
+ },
+ {
+  "passage": "0328",
+  "find": "** Her house is the way to hejl.\"",
+  "replace": "\"Her house is the way to hell.\"",
+  "why": "p. 308: quotation mark and 'hejl' misread; print '\"Her house is the way to hell.\"'. Checked against the page image."
+ },
+ {
+  "passage": "0328",
+  "find": "from 1/ou;",
+  "replace": "from you;",
+  "why": "p. 309: '1/ou' misread; print 'from you;' (italic). Checked against the page image."
+ },
+ {
+  "passage": "0328",
+  "find": "differ-\n\nent",
+  "replace": "different",
+  "why": "p. 309: 'different' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0328",
+  "find": "after-\n\nwards with a cord",
+  "replace": "afterwards with a cord",
+  "why": "p. 309: 'afterwards with a cord' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0329",
+  "continues": true,
+  "why": "p. 309: starts mid-word: 'pro-' (end of 0328) + 'vided'; the hyphen stays at the end of 0328; no indent in print."
+ },
+ {
+  "passage": "0329",
+  "find": "thfe danger",
+  "replace": "the danger",
+  "why": "p. 309: 'thfe' misread; print 'the'. Checked against the page image."
+ },
+ {
+  "passage": "0329",
+  "find": "fre-\n\nquent the sacraments",
+  "replace": "frequent the sacraments",
+  "why": "p. 309: 'frequent the sacraments' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0329",
+  "find": "un-clcanness",
+  "replace": "uncleanness",
+  "why": "p. 309: 'un-clcanness' broken at a line end and misread; print 'uncleanness'. Checked against the page image."
+ },
+ {
+  "passage": "0329",
+  "find": "Ex-\n\ncept",
+  "replace": "Except",
+  "why": "p. 310: 'Except' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0329",
+  "find": "who fre-\n\nquently",
+  "replace": "who frequently",
+  "why": "p. 310: 'who frequently' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0329",
+  "find": "ve-\n\nnial",
+  "replace": "venial",
+  "why": "p. 310: 'venial' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0329",
+  "find": "men-\n\ntal prayer",
+  "replace": "mental prayer",
+  "why": "p. 310: 'mental prayer' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0329",
+  "find": "'' Remember",
+  "replace": "\"Remember",
+  "why": "p. 310: quotation mark misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0329",
+  "find": "judg-\n\nment",
+  "replace": "judgment",
+  "why": "p. 310: 'judgment' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0330",
+  "continues": true,
+  "why": "p. 310: starts mid-word: 'en-' (end of 0329) + 'lightens'; the hyphen stays at the end of 0329; no indent in print."
+ },
+ {
+  "passage": "0330",
+  "find": "** Come ye",
+  "replace": "\"Come ye",
+  "why": "p. 310: quotation mark misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0330",
+  "find": "w^e are to do",
+  "replace": "we are to do",
+  "why": "p. 310: 'w^e' misread; print 'we'. Checked against the page image."
+ },
+ {
+  "passage": "0330",
+  "find": "''I will lead",
+  "replace": "\"I will lead",
+  "why": "p. 310: quotation mark misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0330",
+  "find": "al-\n\nways to pray",
+  "replace": "always to pray",
+  "why": "p. 310: 'always to pray' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0330",
+  "find": "need of They",
+  "replace": "need of. They",
+  "why": "p. 310: full stop lost; print 'need of. They'. Checked against the page image."
+ },
+ {
+  "passage": "0330",
+  "find": "neg-\n\nlecting",
+  "replace": "neglecting",
+  "why": "p. 310: 'neglecting' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0330",
+  "find": "salva-\n\ntion, and",
+  "replace": "salvation, and",
+  "why": "p. 310: 'salvation, and' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0331",
+  "continues": true,
+  "why": "p. 311: starts mid-word: 'commun-' (end of 0330) + 'ion'; the hyphen stays at the end of 0330; no indent in print."
+ },
+ {
+  "passage": "0331",
+  "find": "'* They that work",
+  "replace": "\"They that work",
+  "why": "p. 311: quotation mark misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0331",
+  "find": "es-\n\npecially",
+  "replace": "especially",
+  "why": "p. 311: 'especially' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0332",
+  "find": "THIRTY-SECOND CONSIDERATION.*",
+  "replace": "THIRTY-SECOND CONSIDERATION.",
+  "why": "p. 312: '*' is the call mark of a page-foot note (left out); removed. Checked against the page image."
+ },
+ {
+  "passage": "0332",
+  "find": "ON CONFIDENCE IN THE PATRONAGE OF\n\nMARY.",
+  "replace": "ON CONFIDENCE IN THE PATRONAGE OF MARY.",
+  "why": "p. 312: title printed over two lines; joined into one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0332",
+  "find": "shall have salva-\n\ntion from the Lord.\"",
+  "replace": "shall have salvation from the Lord.\"",
+  "why": "p. 312: Scripture text under the title printed over two lines ('salva-tion'); joined into one paragraph with its reference. Checked against the page image."
+ },
+ {
+  "passage": "0333",
+  "find": "FIRST POINT. cate Mary,",
+  "replace": "FIRST POINT.\n\n\"O, how great should be our thankfulness to the mercy of God, for having given us for our advocate Mary,",
+  "why": "p. 312-313: head run into the paragraph; split off. The paragraph's first printed line (p. 312: '\"O, how great should be our thankfulness to the mercy of God, for having given us for our advo-') was lost; restored ('O, HOW' in small capitals written in normal case). Checked against the page image."
+ },
+ {
+  "passage": "0333",
+  "find": "obtain for iis",
+  "replace": "obtain for us",
+  "why": "p. 313: 'iis' misread; print 'us'. Checked against the page image."
+ },
+ {
+  "passage": "0333",
+  "find": "desires to save all\n\nIn the first place",
+  "replace": "desires to save all.\n\nIn the first place",
+  "why": "p. 313: full stop lost after 'all' (italic). Checked against the page image."
+ },
+ {
+  "passage": "0333",
+  "find": "privi-\n\nlege",
+  "replace": "privilege",
+  "why": "p. 313: 'privilege' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0333",
+  "find": "who is her\n\nsalvation, life, aiid resurrection.^ And, on the foundation of this doctrine, and inasmuch as they accord with it, I have in-\n\ntended to lay down my propositions, which the saints, in their affectionate colloquies with Mary, and in their fervent dis-\n\ncourses upon her, have not hesitated to assert.\" — Glories of Mary, Monza edition, vol. i. pp. 11, 12.\n\nIn the third chapter of the first volume, (pp. 123, 124,) St. Alphonsus compares the hope which we place in the Blessed Virgin, to the confidence which a person has in a minister of state, whom he asks to procure a favor from his sovereign.\n\n\" Whatsoever Mary obtains for us, she obtains it through the merits of Jesus Christ, and because she prays in the name of Jesus Christ.\" — Glories of Mary, vol. i. p. 188.\n\n\" Mary, then, is said to be omnipotent in the manner in which omnipotence can be understood of a creature; for a creature is incapable of a divine attribute. Thus she is omnip-\n\notent, inasmuch as she obtains, by her prayers, whatever she asks.\" — Ibid. p. 223.\n\nTo obtain favors through the intercession of Mary, by prac-",
+  "replace": "who is her",
+  "why": "pp. 312-313: the rest of this passage is the translator's page-foot note to the Thirty-second Consideration's head (p. 312 '* In a notice to the reader...', continued at the foot of p. 313: 'salvation, life, and resurrection.' ... 'Glories of Mary, vol. ii. pp. 325, 326.'), which is left out; removed. The text paragraph resumes with 'Son.' at the top of p. 314 (passage 0334). Checked against the page images."
+ },
+ {
+  "passage": "0334",
+  "continues": true,
+  "why": "p. 314: after the leaked foot-note text is removed, the passage starts with 'Son.', which ends the sentence '...the Judge himself, who is her' at the foot of p. 313 (0333); no indent in print."
+ },
+ {
+  "passage": "0334",
+  "find": "tising devout exercises in her honor, \" the first condition is, that we perform our devotions with a soul free from sin, or, at least, with a desire to give up sin.\" \"If a person wish to commit sin with the hope of being saved by the Blessed Vir-\n\ngin, he shall thus render him^self unworthy, and incapable of her protection.\" — Glories of Mary, vol. ii. pp. 325, 326. Son. ^^ It is",
+  "replace": "Son. \"It is",
+  "why": "p. 313: the passage opened with the end of the translator's page-foot note ('tising devout exercises ... Glories of Mary, vol. ii. pp. 325, 326.'), left out; removed, and the quotation mark at 'It is' restored. Checked against the page images (pp. 313-314)."
+ },
+ {
+  "passage": "0334",
+  "find": "in Spec, lect vi.",
+  "replace": "in Spec. lect. vi.",
+  "why": "p. 314: punctuation as printed 'in Spec. lect. vi.'. Checked against the page image."
+ },
+ {
+  "passage": "0334",
+  "find": "(tract, vi. Sup. Magn.)",
+  "replace": "(tract. vi. Sup. Magn.)",
+  "why": "p. 314: print 'tract.' with a stop, not a comma. Checked against the page image."
+ },
+ {
+  "passage": "0334",
+  "find": "to in-\n\nspire",
+  "replace": "to inspire",
+  "why": "p. 314: 'to inspire' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0334",
+  "find": "of the di-\n\nvine mother,'' says St. Antonine, ^' partakes",
+  "replace": "of the divine mother,\" says St. Antonine, \"partakes",
+  "why": "p. 314: 'di-vine' broken at a line end, joined; quotation marks misread. Checked against the page image."
+ },
+ {
+  "passage": "0334",
+  "find": "that *'the Redeemer",
+  "replace": "that \"the Redeemer",
+  "why": "p. 314: quotation mark misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0335",
+  "continues": true,
+  "why": "p. 314: continues the paragraph of 0334 ('— Orat. de Exitu Mar.'); no indent in print."
+ },
+ {
+  "passage": "0335",
+  "find": "J de Exitu Mar.",
+  "replace": "de Exitu Mar.",
+  "why": "p. 314: stray 'J' (OCR debris) removed. Checked against the page image."
+ },
+ {
+  "passage": "0335",
+  "find": "** The Son is pleased",
+  "replace": "\"The Son is pleased",
+  "why": "p. 314: quotation mark misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0335",
+  "find": "** Rejoice, rejoice",
+  "replace": "\"Rejoice, rejoice",
+  "why": "p. 314: quotation mark misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0335",
+  "find": "** the inter-\n\ncession",
+  "replace": "\"the intercession",
+  "why": "p. 314: quotation mark misread; 'inter-cession' broken at a line end, joined. Checked against the page image."
+ },
+ {
+  "passage": "0335",
+  "find": "St. Law-\n\nrence says",
+  "replace": "St. Lawrence says",
+  "why": "p. 314: 'St. Lawrence says' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0335",
+  "find": "omnipo-\n\ntent.''",
+  "replace": "omnipotent.\"",
+  "why": "p. 315: 'omnipo-tent' joined; closing quotation mark misread. Checked against the page image."
+ },
+ {
+  "passage": "0335",
+  "find": "om-\n\nnipotent by nature",
+  "replace": "omnipotent by nature",
+  "why": "p. 315: 'omnipotent by nature' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0335",
+  "find": "whatso-\n\never",
+  "replace": "whatsoever",
+  "why": "p. 315: 'whatsoever' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0335",
+  "find": "*' Ask from me",
+  "replace": "\"Ask from me",
+  "why": "p. 315: quotation mark misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0335",
+  "find": "pe-\n\ntition",
+  "replace": "petition",
+  "why": "p. 315: 'petition' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0335",
+  "find": "in heaven.'' You refused",
+  "replace": "in heaven.\" You refused",
+  "why": "p. 315: quotation mark misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0335",
+  "find": "noth-\n\ning when",
+  "replace": "nothing when",
+  "why": "p. 315: 'nothing when' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0335",
+  "find": "h^eaven",
+  "replace": "heaven",
+  "why": "p. 315: 'h^eaven' misread; print 'heaven'. Checked against the page image."
+ },
+ {
+  "passage": "0336",
+  "find": "** Nothing, then,\"",
+  "replace": "\"Nothing, then,\"",
+  "why": "p. 315: quotation mark misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0336",
+  "find": "de-\n\nspair",
+  "replace": "despair",
+  "why": "p. 315: 'despair' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0336",
+  "find": "obtain-est",
+  "replace": "obtainest",
+  "why": "p. 316: 'obtain-est' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0336",
+  "find": "de-\n\nvoted",
+  "replace": "devoted",
+  "why": "p. 316: 'devoted' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0337",
+  "continues": true,
+  "why": "p. 316: starts mid-word: 'pro-' (end of 0336) + 'tection'; the hyphen stays at the end of 0336; no indent in print."
+ },
+ {
+  "passage": "0337",
+  "find": "into myself How",
+  "replace": "into myself. How",
+  "why": "p. 316: full stop lost; print 'myself. How'. Checked against the page image."
+ },
+ {
+  "passage": "0337",
+  "find": "trans-\n\nformed",
+  "replace": "transformed",
+  "why": "p. 316: 'transformed' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0337",
+  "find": "*' and this mother of mercy,\" says Richard of St. LawTence, *' keeps",
+  "replace": "\"and this mother of mercy,\" says Richard of St. Lawrence, \"keeps",
+  "why": "pp. 316-317: quotation marks misread and 'LawTence' misread; print 'Lawrence'. Checked against the page images."
+ },
+ {
+  "passage": "0337",
+  "find": "used to say '' that, in looking at Mary, he seemed to behold mercy itself\" Hence",
+  "replace": "used to say \"that, in looking at Mary, he seemed to behold mercy itself.\" Hence",
+  "why": "p. 317: quotation mark misread; full stop before the closing mark lost. Checked against the page image."
+ },
+ {
+  "passage": "0337",
+  "find": "'* who is all sweetness and be-\n\nnignity",
+  "replace": "\"who is all sweetness and benignity",
+  "why": "p. 317: quotation mark misread; 'be-nignity' joined. Checked against the page image."
+ },
+ {
+  "passage": "0337",
+  "find": "*' Nihil austerum",
+  "replace": "\"Nihil austerum",
+  "why": "p. 317: quotation mark misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0338",
+  "continues": true,
+  "why": "p. 317: starts mid-word: 'noth-' (end of 0337) + 'ing'; the hyphen stays at the end of 0337; no indent in print."
+ },
+ {
+  "passage": "0338",
+  "find": "dis-\n\npenses",
+  "replace": "dispenses",
+  "why": "p. 317: 'dispenses' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0338",
+  "find": "mer-\n\ncy; that he had",
+  "replace": "mercy; that he had",
+  "why": "p. 317: 'mercy; that he had' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0338",
+  "find": "'' I am called by all",
+  "replace": "\"I am called by all",
+  "why": "p. 317: quotation mark misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0338",
+  "find": "^' miserable shall he be",
+  "replace": "\"miserable shall he be",
+  "why": "p. 317: quotation mark misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0338",
+  "find": "merci-\n\nful.\"",
+  "replace": "merciful.\"",
+  "why": "p. 317: 'merciful.\"' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0338",
+  "find": "eter-\n\nnity",
+  "replace": "eternity",
+  "why": "p. 317: 'eternity' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0338",
+  "find": "rec-\n\nommended",
+  "replace": "recommended",
+  "why": "p. 317: 'recommended' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0338",
+  "find": "*' Perhaps/' says St. Bonaventure, ** we are afraid",
+  "replace": "\"Perhaps,\" says St. Bonaventure, \"we are afraid",
+  "why": "p. 318: quotation marks and comma misread. Checked against the page image."
+ },
+ {
+  "passage": "0338",
+  "find": "** No,\" says the saint, *'no;",
+  "replace": "\"No,\" says the saint, \"no;",
+  "why": "p. 318: quotation mark misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0339",
+  "continues": true,
+  "why": "p. 318: starts mid-word: 'at-' (end of 0338) + 'tend'; the hyphen stays at the end of 0338; no indent in print."
+ },
+ {
+  "passage": "0339",
+  "find": "** You,\" says St. Bernard, *' are",
+  "replace": "\"You,\" says St. Bernard, \"are",
+  "why": "p. 318: quotation mark misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0339",
+  "find": "'^ Since, then,",
+  "replace": "\"Since, then,",
+  "why": "p. 318: quotation mark misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0339",
+  "find": "mer-\n\ncy, it is her duty",
+  "replace": "mercy, it is her duty",
+  "why": "p. 318: 'mercy, it is her duty' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0339",
+  "find": "chil-\n\ndren",
+  "replace": "children",
+  "why": "p. 318: 'children' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0339",
+  "find": "ten-\n\nderness",
+  "replace": "tenderness",
+  "why": "p. 318: 'tenderness' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0339",
+  "find": "re-\n\ncourse to her.",
+  "replace": "recourse to her.",
+  "why": "p. 318: 'recourse to her.' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0340",
+  "continues": true,
+  "why": "p. 318: starts mid-word: 'Lu-' (end of 0339) + 'cifer'; the hyphen stays at the end of 0339; no indent in print."
+ },
+ {
+  "passage": "0340",
+  "find": "^*^hat when a sinner has lecourse",
+  "replace": "\"that when a sinner has recourse",
+  "why": "p. 319: quotation mark and 'that' misread, 'lecourse' misread; print '\"that when a sinner has recourse'. Checked against the page image."
+ },
+ {
+  "passage": "0340",
+  "find": "good mother.^'",
+  "replace": "good mother.\"",
+  "why": "p. 319: quotation mark misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0340",
+  "find": "** Let us then,\" says St. Bernard, ** ask",
+  "replace": "\"Let us then,\" says St. Bernard, \"ask",
+  "why": "p. 319: quotation mark misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0340",
+  "find": "de Aquaed.",
+  "replace": "de Aquæd.",
+  "why": "p. 319: ligature æ restored as printed 'Aquæd.'. Checked against the page image."
+ },
+ {
+  "passage": "0340",
+  "find": "** The grace which",
+  "replace": "\"The grace which",
+  "why": "p. 319: quotation mark misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0340",
+  "find": "'' we there-\n\nfore",
+  "replace": "\"we therefore",
+  "why": "p. 319: quotation mark misread; 'there-fore' joined. Checked against the page image."
+ },
+ {
+  "passage": "0340",
+  "find": "the di-\n\nvine maternity",
+  "replace": "the divine maternity",
+  "why": "p. 319: 'the divine maternity' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0340",
+  "find": "** Fear not, Mary, thou hast found grace.''",
+  "replace": "\"Fear not, Mary, thou hast found grace.\"",
+  "why": "p. 319: quotation mark misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0341",
+  "continues": true,
+  "why": "p. 319: starts mid-word: 'Car-' (end of 0340) + 'dinal'; the hyphen stays at the end of 0340; no indent in print."
+ },
+ {
+  "passage": "0341",
+  "find": "'* Let sinners",
+  "replace": "\"Let sinners",
+  "why": "p. 319: quotation mark misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0341",
+  "find": "which ihy Son",
+  "replace": "which thy Son",
+  "why": "p. 320: 'ihy' misread; print 'thy'. Checked against the page image."
+ },
+ {
+  "passage": "0341",
+  "find": "*' Fulfil",
+  "replace": "\"Fulfil",
+  "why": "p. 320: quotation mark misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0341",
+  "find": "losmg",
+  "replace": "losing",
+  "why": "p. 320: 'losmg' misread; print 'losing'. Checked against the page image."
+ },
+ {
+  "passage": "0342",
+  "find": "*' In me is all hope",
+  "replace": "\"In me is all hope",
+  "why": "p. 320: quotation mark misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0342",
+  "find": "seek-\n\ning whom she may save",
+  "replace": "seeking whom she may save",
+  "why": "p. 321: 'seeking whom she may save' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0342",
+  "find": "sal-\n\nvation. ** And,\"",
+  "replace": "salvation. \"And,\"",
+  "why": "p. 321: 'sal-vation' joined; quotation mark misread. Checked against the page image."
+ },
+ {
+  "passage": "0342",
+  "find": "says, ** that Mary",
+  "replace": "says, \"that Mary",
+  "why": "p. 321: quotation mark misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0342",
+  "find": "'' She certainly assists us as often as we have re-\n\ncourse",
+  "replace": "\"She certainly assists us as often as we have recourse",
+  "why": "p. 321: quotation mark misread; 're-course' joined. Checked against the page image."
+ },
+ {
+  "passage": "0342",
+  "find": "Praef in Cantic. ^' But this,",
+  "replace": "Præf. in Cantic. \"But this,",
+  "why": "p. 321: ligature æ and full stop restored as printed 'Præf.'; quotation mark misread. Checked against the page image."
+ },
+ {
+  "passage": "0343",
+  "continues": true,
+  "why": "p. 321: starts mid-word: 'ob-' (end of 0342) + 'tains'; the hyphen stays at the end of 0342; no indent in print."
+ },
+ {
+  "passage": "0343",
+  "find": "w^hen the wine",
+  "replace": "when the wine",
+  "why": "p. 321: 'w^hen' misread; print 'when'. Checked against the page image."
+ },
+ {
+  "passage": "0343",
+  "find": "*' They have no wine",
+  "replace": "\"They have no wine",
+  "why": "p. 321: quotation mark misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0343",
+  "find": "Bona-\n\nventure, *' if Mary's",
+  "replace": "Bonaventure, \"if Mary's",
+  "why": "p. 321: 'Bona-venture' joined; quotation mark misread. Checked against the page image."
+ },
+ {
+  "passage": "0343",
+  "find": "Novarino adds, *' If Mary",
+  "replace": "Novarino adds, \"If Mary",
+  "why": "p. 322: quotation mark misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0343",
+  "find": "pray to her,'^ says",
+  "replace": "pray to her,\" says",
+  "why": "p. 322: quotation mark misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0343",
+  "find": "ob-\n\ntain graces",
+  "replace": "obtain graces",
+  "why": "p. 322: 'obtain graces' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0343",
+  "find": "he sasy that",
+  "replace": "he says that",
+  "why": "p. 322: misprint in the book ('sasy', transposed letters); corrected to 'says'. Checked against the page image."
+ },
+ {
+  "passage": "0344",
+  "continues": true,
+  "why": "p. 322: starts mid-word: 'oth-' (end of 0343) + 'er'; the hyphen stays at the end of 0343; no indent in print."
+ },
+ {
+  "passage": "0344",
+  "find": "** the salvation of those",
+  "replace": "\"the salvation of those",
+  "why": "p. 322: quotation mark misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0344",
+  "find": "confound-\n\ned",
+  "replace": "confounded",
+  "why": "p. 322: 'confounded' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0344",
+  "find": "unwor-\n\nthy",
+  "replace": "unworthy",
+  "why": "p. 322: 'unworthy' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0344",
+  "find": "heav-\n\nen, and became",
+  "replace": "heaven, and became",
+  "why": "p. 323: 'heaven, and became' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0344",
+  "find": "pray for us, sinners, O great",
+  "replace": "pray for us, sinners. O great",
+  "why": "p. 323: print 'sinners. O great' (full stop, not comma). Checked against the page image."
+ },
+ {
+  "passage": "0344",
+  "find": "' Let us therefore love God, because God hath first loved us,\"\n\n— 1 John iv. 19.",
+  "replace": "\"Let us therefore love God, because God hath first loved us.\" — 1 John iv. 19.",
+  "why": "p. 323: Scripture text under the title and its reference printed over two lines; joined into one paragraph; opening quotation mark and closing stop restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0345",
+  "find": "to love you.' **Ihave loved",
+  "replace": "to love you. \"I have loved",
+  "why": "p. 323: stray mark and quotation mark misread; 'Ihave' split. Checked against the page image."
+ },
+ {
+  "passage": "0345",
+  "find": "*' I have loved thee with an everlasting love; there-\n\nfore",
+  "replace": "\"I have loved thee with an everlasting love; therefore",
+  "why": "p. 324: quotation mark misread; 'there-fore' joined. Checked against the page image."
+ },
+ {
+  "passage": "0345",
+  "find": "**/ am prevented by another lover J ^ When",
+  "replace": "\"I am prevented by another lover.\" When",
+  "why": "p. 324: italic quotation misread ('**/ am', 'lover J ^'); print '\"I am prevented by another lover.\"'. Checked against the page image."
+ },
+ {
+  "passage": "0345",
+  "find": "'' No, I cannot",
+  "replace": "\"No, I cannot",
+  "why": "p. 324: quotation mark misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0346",
+  "continues": true,
+  "why": "p. 324: starts mid-word: 'eter-' (end of 0345) + 'nity'; the hyphen stays at the end of 0345; no indent in print."
+ },
+ {
+  "passage": "0346",
+  "find": "'* tell me to love you",
+  "replace": "\"tell me to love you",
+  "why": "p. 324: quotation mark misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0346",
+  "find": "De Ranee",
+  "replace": "De Rance",
+  "why": "p. 324: 'Ranee' misread; print 'Rance'. Checked against the page image."
+ },
+ {
+  "passage": "0346",
+  "find": "crea-\n\ntures",
+  "replace": "creatures",
+  "why": "p. 324: 'creatures' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0346",
+  "find": "within herself^ *'Then, my God",
+  "replace": "within herself, \"Then, my God",
+  "why": "p. 325: comma and quotation mark misread. Checked against the page image."
+ },
+ {
+  "passage": "0346",
+  "find": "that I might love him/'",
+  "replace": "that I might love him.\"",
+  "why": "p. 325: closing stop and quotation mark misread. Checked against the page image."
+ },
+ {
+  "passage": "0346",
+  "find": "Ma-\n\nhometans",
+  "replace": "Mahometans",
+  "why": "p. 325: 'Mahometans' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0347",
+  "continues": true,
+  "why": "p. 325: starts mid-word: 'num-' (end of 0346) + 'ber'; the hyphen stays at the end of 0346; no indent in print."
+ },
+ {
+  "passage": "0347",
+  "find": "ten-\n\nderly",
+  "replace": "tenderly",
+  "why": "p. 325: 'tenderly' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0347",
+  "find": "de-\n\nspised by them",
+  "replace": "despised by them",
+  "why": "p. 325: 'despised by them' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0348",
+  "continues": true,
+  "why": "p. 325: starts mid-word: 'de-' (end of 0347) + 'spised'; the hyphen stays at the end of 0347; no indent in print."
+ },
+ {
+  "passage": "0348",
+  "find": "** cast me not away",
+  "replace": "\"cast me not away",
+  "why": "p. 325: quotation mark misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0348",
+  "find": "penitent feoul",
+  "replace": "penitent soul",
+  "why": "p. 326: 'feoul' misread; print 'soul'. Checked against the page image."
+ },
+ {
+  "passage": "0348",
+  "find": "Him that Cometh",
+  "replace": "Him that cometh",
+  "why": "p. 326: print 'cometh' in lower case. Checked against the page image."
+ },
+ {
+  "passage": "0348",
+  "find": "to thee 1 When",
+  "replace": "to thee? When",
+  "why": "p. 326: '1' misread; print '?'. Checked against the page image."
+ },
+ {
+  "passage": "0348",
+  "find": "know^est",
+  "replace": "knowest",
+  "why": "p. 326: 'know^est' misread; print 'knowest'. Checked against the page image."
+ },
+ {
+  "passage": "0349",
+  "find": "up himself *' He loved",
+  "replace": "up himself. \"He loved",
+  "why": "p. 326: full stop lost and quotation mark misread. Checked against the page image."
+ },
+ {
+  "passage": "0349",
+  "find": "but, ^to the",
+  "replace": "but, to the",
+  "why": "p. 326: stray mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0349",
+  "find": "came oa earth",
+  "replace": "came on earth",
+  "why": "p. 327: 'oa' misread; print 'on'. Checked against the page image."
+ },
+ {
+  "passage": "0349",
+  "find": "won-\n\nder",
+  "replace": "wonder",
+  "why": "p. 327: 'wonder' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0349",
+  "find": "servant, … and",
+  "replace": "servant, .... and",
+  "why": "p. 327: a printed row of dots, written '....'. Checked against the page image."
+ },
+ {
+  "passage": "0349",
+  "find": "*^ And the word",
+  "replace": "\"And the word",
+  "why": "p. 327: quotation mark misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0349",
+  "find": "''Quod sufficiebat re-demptioni non sufficiebat amori,\"",
+  "replace": "\"Quod sufficiebat redemptioni non sufficiebat amori.\"",
+  "why": "p. 327: quotation mark misread; 're-demptioni' joined; print ends 'amori.\"' with a full stop. Checked against the page image."
+ },
+ {
+  "passage": "0349",
+  "find": "ardent-\n\nly",
+  "replace": "ardently",
+  "why": "p. 327: 'ardently' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0350",
+  "continues": true,
+  "why": "p. 327: starts mid-word: 'there-' (end of 0349) + 'fore'; the hyphen stays at the end of 0349; no indent in print."
+ },
+ {
+  "passage": "0350",
+  "find": "^^ He humbled",
+  "replace": "\"He humbled",
+  "why": "p. 327: quotation mark misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0350",
+  "find": "Sl Bonaventure",
+  "replace": "St. Bonaventure",
+  "why": "p. 327: 'Sl' misread; print 'St.'. Checked against the page image."
+ },
+ {
+  "passage": "0350",
+  "find": "'* Excessus doloris, exces* sus amorisJ'",
+  "replace": "\"Excessus doloris, excessus amoris.\"",
+  "why": "p. 328: Latin quotation misread ('exces* sus amorisJ''); print '\"Excessus doloris, excessus amoris.\"' (hyphen at line end; joined). Checked against the page image."
+ },
+ {
+  "passage": "0350",
+  "find": "M^hat greater",
+  "replace": "what greater",
+  "why": "p. 328: 'M^hat' misread; print 'what'. Checked against the page image."
+ },
+ {
+  "passage": "0350",
+  "find": "love of him \\ If",
+  "replace": "love of him! If",
+  "why": "p. 328: '\\' misread; print '!'. Checked against the page image."
+ },
+ {
+  "passage": "0351",
+  "continues": true,
+  "why": "p. 328: starts mid-word: 'incar-' (end of 0350) + 'nation'; the hyphen stays at the end of 0350; no indent in print."
+ },
+ {
+  "passage": "0351",
+  "find": "Jesus Christ I *' He,\"",
+  "replace": "Jesus Christ? \"He,\"",
+  "why": "p. 328: 'I' misread for '?'; quotation mark misread. Checked against the page image."
+ },
+ {
+  "passage": "0351",
+  "find": "ten-\n\nderness",
+  "replace": "tenderness",
+  "why": "p. 328: 'tenderness' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0351",
+  "find": "redemp-\n\ntion",
+  "replace": "redemption",
+  "why": "p. 328: 'redemption' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0351",
+  "find": "Affections and Prayers. O my Jesus",
+  "replace": "Affections and Prayers.\n\nO my Jesus",
+  "why": "p. 328: 'Affections and Prayers.' head run into the paragraph; split off. Checked against the page image."
+ },
+ {
+  "passage": "0351",
+  "find": "b) my ingratitude",
+  "replace": "by my ingratitude",
+  "why": "p. 329: 'b)' misread; print 'by'. Checked against the page image."
+ },
+ {
+  "passage": "0352",
+  "continues": true,
+  "why": "p. 329: starts mid-word: 'remain-' (end of 0351) + 'ing'; the hyphen stays at the end of 0351; no indent in print."
+ },
+ {
+  "passage": "0352",
+  "find": "chastise-\n\nments",
+  "replace": "chastisements",
+  "why": "p. 329: 'chastisements' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0352",
+  "find": "en-\n\ntirely thine",
+  "replace": "entirely thine",
+  "why": "p. 329: 'entirely thine' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0352",
+  "find": "said Jesus Christ, *• wherewith",
+  "replace": "said Jesus Christ, \"wherewith",
+  "why": "p. 330: quotation mark misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0352",
+  "find": "Lukexii, 50.",
+  "replace": "Luke xii. 50.",
+  "why": "p. 330: reference misread; print 'Luke xii. 50.'. Checked against the page image."
+ },
+ {
+  "passage": "0352",
+  "find": "bap-\n\ntism of my own",
+  "replace": "baptism of my own",
+  "why": "p. 330: 'baptism of my own' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0352",
+  "find": "'* With desire",
+  "replace": "\"With desire",
+  "why": "p. 330: quotation mark misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0353",
+  "continues": true,
+  "why": "p. 330: starts mid-word: 'be-' (end of 0352) + 'fore'; the hyphen stays at the end of 0352; no indent in print."
+ },
+ {
+  "passage": "0353",
+  "find": "suffer.'* — Luke",
+  "replace": "suffer.\" — Luke",
+  "why": "p. 330: quotation mark misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0353",
+  "find": "'* Hominum amore nequit expleri Deus.*'",
+  "replace": "\"Hominum amore nequit expleri Deus.\"",
+  "why": "p. 330: quotation mark misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0353",
+  "find": "O God 1 how",
+  "replace": "O God! how",
+  "why": "p. 330: '1' misread; print '!'. Checked against the page image."
+ },
+ {
+  "passage": "0353",
+  "find": "'' The charity of Christ presseth us.'*",
+  "replace": "\"The charity of Christ presseth us.\"",
+  "why": "p. 330: quotation mark misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0353",
+  "find": "w^hat Jesus",
+  "replace": "what Jesus",
+  "why": "p. 330: 'w^hat' misread; print 'what'. Checked against the page image."
+ },
+ {
+  "passage": "0353",
+  "find": "*' Vidimus sapientem prae nimietate amoris infatuatum.'*",
+  "replace": "\"Vidimus sapientem præ nimietate amoris infatuatum.\"",
+  "why": "p. 330: quotation marks misread; ligature æ restored as printed 'præ'. Checked against the page image."
+ },
+ {
+  "passage": "0353",
+  "find": "fooli&h",
+  "replace": "foolish",
+  "why": "p. 330: 'fooli&h' misread; print 'foolish'. Checked against the page image."
+ },
+ {
+  "passage": "0353",
+  "find": "** Yes, my Jesus, you are foolish through loveV",
+  "replace": "\"Yes, my Jesus, you are foolish through love.\"",
+  "why": "p. 331: quotation marks misread ('loveV'); print '\"Yes, my Jesus, you are foolish through love.\"' (italic). Checked against the page image."
+ },
+ {
+  "passage": "0353",
+  "find": "Jesus Clirist",
+  "replace": "Jesus Christ",
+  "why": "p. 331: 'Clirist' misread; print 'Christ'. Checked against the page image."
+ },
+ {
+  "passage": "0353",
+  "find": "** We preach Christ cruci-",
+  "replace": "\"We preach Christ cruci-",
+  "why": "p. 331: quotation mark misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0354",
+  "continues": true,
+  "why": "p. 331: starts mid-word: 'cruci-' (end of 0353) + 'fied'; the hyphen stays at the end of 0353; no indent in print."
+ },
+ {
+  "passage": "0354",
+  "find": "*' Christ hath loved us, and hath delivered himself for us.'' — Eph. v. ^.",
+  "replace": "\"Christ hath loved us, and hath delivered himself for us.\" — Eph. v. 2.",
+  "why": "p. 331: quotation marks misread; verse number '^' misread for '2' ('Eph. v. 2.'). Checked against the page image."
+ },
+ {
+  "passage": "0354",
+  "find": "** Christ died for all, that they also who live may not live to them-\n\nselves",
+  "replace": "\"Christ died for all, that they also who live may not live to themselves",
+  "why": "p. 331: quotation mark misread; 'them-selves' joined. Checked against the page image."
+ },
+ {
+  "passage": "0354",
+  "find": "2 Cor. V. 15.",
+  "replace": "2 Cor. v. 15.",
+  "why": "p. 331: print has lower-case roman 'v.'. Checked against the page image."
+ },
+ {
+  "passage": "0354",
+  "find": "** For to this end",
+  "replace": "\"For to this end",
+  "why": "p. 331: quotation mark misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0354",
+  "find": "things Tor the love",
+  "replace": "things for the love",
+  "why": "p. 331: 'Tor' misread; print 'for'. Checked against the page image."
+ },
+ {
+  "passage": "0354",
+  "find": "coun-\n\ntry",
+  "replace": "country",
+  "why": "p. 331: 'country' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0355",
+  "continues": true,
+  "why": "p. 331: starts mid-word: 'nup-' (end of 0354) + 'tials'; the hyphen stays at the end of 0354; no indent in print."
+ },
+ {
+  "passage": "0355",
+  "find": "so be has also died",
+  "replace": "so he has also died",
+  "why": "p. 332: 'be' misread; print 'he'. Checked against the page image."
+ },
+ {
+  "passage": "0355",
+  "find": "look-\n\ning at it",
+  "replace": "looking at it",
+  "why": "p. 332: 'looking at it' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0355",
+  "find": "en-\n\ndured",
+  "replace": "endured",
+  "why": "p. 332: 'endured' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0355",
+  "find": "one of my Ser-",
+  "replace": "one of my ser-",
+  "why": "p. 332: 'Ser-' misread; print 'ser-' (lower case; 'ser-vants', ending in 0356). Checked against the page image."
+ },
+ {
+  "passage": "0356",
+  "continues": true,
+  "why": "p. 332: starts mid-word: 'ser-' (end of 0355) + 'vants'; the hyphen stays at the end of 0355; no indent in print."
+ },
+ {
+  "passage": "0356",
+  "find": "jeants had done",
+  "replace": "vants had done",
+  "why": "p. 332: the second half of 'ser-vants' misread as 'jeants'; print 'vants'. Checked against the page image."
+ },
+ {
+  "passage": "0356",
+  "find": "could aot bring",
+  "replace": "could not bring",
+  "why": "p. 332: 'aot' misread; print 'not'. Checked against the page image."
+ },
+ {
+  "passage": "0356",
+  "find": "dared io turn",
+  "replace": "dared to turn",
+  "why": "p. 332: 'io' misread; print 'to'. Checked against the page image."
+ },
+ {
+  "passage": "0356",
+  "find": "for rae to",
+  "replace": "for me to",
+  "why": "p. 333: 'rae' misread; print 'me'. Checked against the page image."
+ },
+ {
+  "passage": "0356",
+  "find": "** Thy kingdom corned May",
+  "replace": "\"Thy kingdom come.\" May",
+  "why": "p. 333: quotation marks misread ('corned'); print '\"Thy kingdom come.\"' (italic). Checked against the page image."
+ },
+ {
+  "passage": "0357",
+  "find": "noth-\n\ning more to give",
+  "replace": "nothing more to give",
+  "why": "p. 334: 'nothing more to give' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0357",
+  "find": "*' Cum esset",
+  "replace": "\"Cum esset",
+  "why": "p. 334: quotation mark misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0357",
+  "find": "*' duis melior thesaurus in corde hominis esse po-\n\ntest",
+  "replace": "\"Quis melior thesaurus in corde hominis esse potest",
+  "why": "p. 334: quotation mark and 'duis' misread (print 'Quis'); 'po-test' joined. Checked against the page image."
+ },
+ {
+  "passage": "0357",
+  "find": "in-\n\nventions",
+  "replace": "inventions",
+  "why": "p. 334: 'inventions' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0357",
+  "find": "to him. Lord, if",
+  "replace": "to him, Lord, if",
+  "why": "p. 334: print has a comma, 'to him, Lord'. Checked against the page image."
+ },
+ {
+  "passage": "0357",
+  "find": "'* appear foolishness to say. Eat my flesh — drink my blood'*?",
+  "replace": "\"appear foolishness to say, Eat my flesh — drink my blood\"?",
+  "why": "p. 334: quotation marks misread; print 'to say, Eat' (comma). Checked against the page image."
+ },
+ {
+  "passage": "0357",
+  "find": "w^hich he wished",
+  "replace": "which he wished",
+  "why": "p. 334: 'w^hich' misread; print 'which'. Checked against the page image."
+ },
+ {
+  "passage": "0357",
+  "find": "'' How can this man give us his flesh to eat? … This saying",
+  "replace": "\"How can this man give us his flesh to eat? .... This saying",
+  "why": "p. 334: quotation mark misread; the printed row of dots written '....'. Checked against the page image."
+ },
+ {
+  "passage": "0358",
+  "find": "*' Hoc sacramentum est merao-riale suae dilectionis.\"",
+  "replace": "\"Hoc sacramentum est memoriale suæ dilectionis.\"",
+  "why": "p. 334: quotation mark misread; 'merao-riale' misread and broken (print 'memo-riale', joined); ligature æ restored in 'suæ'. Checked against the page image."
+ },
+ {
+  "passage": "0358",
+  "find": "'^ Do this for a commemoration of rne.''",
+  "replace": "\"Do this for a commemoration of me.\"",
+  "why": "p. 334: quotation marks and 'rne' misread; print 'me'. Checked against the page image."
+ },
+ {
+  "passage": "0358",
+  "find": "be-\n\nqueath",
+  "replace": "bequeath",
+  "why": "p. 335: 'bequeath' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0358",
+  "find": "** In illo fervoris excessu quando paratus erat pro nobis niori,",
+  "replace": "\"In illo fervoris excessu quando paratus erat pro nobis mori,",
+  "why": "p. 335: quotation mark and 'niori' misread; print 'mori'. Checked against the page image."
+ },
+ {
+  "passage": "0358",
+  "find": "abbot Gaerric",
+  "replace": "abbot Guerric",
+  "why": "p. 335: 'Gaerric' misread; print 'Guerric'. Checked against the page image."
+ },
+ {
+  "passage": "0358",
+  "find": "** Omnem vim",
+  "replace": "\"Omnem vim",
+  "why": "p. 335: quotation mark misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0358",
+  "find": "tender-\n\nness of love",
+  "replace": "tenderness of love",
+  "why": "p. 335: 'tenderness of love' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0358",
+  "find": "what w^ould it be",
+  "replace": "what would it be",
+  "why": "p. 335: 'w^ould' misread; print 'would'. Checked against the page image."
+ },
+ {
+  "passage": "0359",
+  "continues": true,
+  "why": "p. 335: starts mid-word: 're-' (end of 0358) + 'serves'; the hyphen stays at the end of 0358; no indent in print."
+ },
+ {
+  "passage": "0359",
+  "find": "for himself *' Totum",
+  "replace": "for himself. \"Totum",
+  "why": "p. 335: full stop lost and quotation mark misread. Checked against the page image."
+ },
+ {
+  "passage": "0359",
+  "find": "*• in the eucharist",
+  "replace": "\"in the eucharist",
+  "why": "p. 335: quotation mark misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0359",
+  "find": "holy sacrament *' Ecce quern",
+  "replace": "holy sacrament. \"Ecce quem",
+  "why": "pp. 335-336: full stop lost, quotation mark misread, 'quern' misread (print 'quem'). Checked against the page images."
+ },
+ {
+  "passage": "0359",
+  "find": "en-\n\ntirely to us in the eucharist",
+  "replace": "entirely to us in the eucharist",
+  "why": "p. 336: 'entirely to us in the eucharist' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0359",
+  "find": "** How/' says St. Paul, ** hath",
+  "replace": "\"How,\" says St. Paul, \"hath",
+  "why": "p. 336: quotation marks and comma misread. Checked against the page image."
+ },
+ {
+  "passage": "0359",
+  "find": "thy-\n\nself entirely",
+  "replace": "thyself entirely",
+  "why": "p. 336: 'thyself entirely' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0359",
+  "find": "gif%",
+  "replace": "gift,",
+  "why": "p. 336: 'gif%' misread; print 'gift,'. Checked against the page image."
+ },
+ {
+  "passage": "0359",
+  "find": "be-\n\ncoming food",
+  "replace": "becoming food",
+  "why": "p. 336: 'becoming food' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0359",
+  "find": "sin-\n\nners!",
+  "replace": "sinners!",
+  "why": "p. 336: 'sinners!' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0359",
+  "find": "done 80 much",
+  "replace": "done so much",
+  "why": "p. 336: '80' misread; print 'so'. Checked against the page image."
+ },
+ {
+  "passage": "0360",
+  "continues": true,
+  "why": "p. 336: starts mid-word: 'sac-' (end of 0359) + 'rament'; the hyphen stays at the end of 0359; no indent in print."
+ },
+ {
+  "passage": "0360",
+  "find": "Je-\n\nsus Christ, after",
+  "replace": "Jesus Christ, after",
+  "why": "p. 337: 'Jesus Christ, after' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0360",
+  "find": "Jus-\n\ntinian",
+  "replace": "Justinian",
+  "why": "p. 337: 'Justinian' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0360",
+  "find": "(*' ob suae eximisB charitatis indicium,\")",
+  "replace": "(\"ob suæ eximiæ charitatis indicium,\")",
+  "why": "p. 337: quotation mark misread; 'eximisB' misread; ligatures æ restored as printed 'suæ eximiæ'. Checked against the page image."
+ },
+ {
+  "passage": "0360",
+  "find": "'* Jesus knowing",
+  "replace": "\"Jesus knowing",
+  "why": "p. 337: quotation mark misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0360",
+  "find": "de-\n\nparture",
+  "replace": "departure",
+  "why": "p. 337: 'departure' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0360",
+  "find": "bequeath-\n\ning",
+  "replace": "bequeathing",
+  "why": "p. 337: 'bequeathing' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0360",
+  "find": "** he loved them with an extreme love.''",
+  "replace": "\"he loved them with an extreme love.\"",
+  "why": "p. 337: quotation mark misread; restored as printed. Checked against the page image."
+ },
+ {
+  "passage": "0360",
+  "find": "'' The Lord Jesus",
+  "replace": "\"The Lord Jesus",
+  "why": "p. 337: quotation mark misread; restored as printed. Checked against the page image."
  }
 ]
