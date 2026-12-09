@@ -3563,6 +3563,12 @@
   "why": "p. 206: Latin epigraph misread; retyped as printed. Checked against the page image."
  },
  {
+  "passage": "0222",
+  "find": "SECOND SUNDAY.",
+  "replace": "THIRD SUNDAY.",
+  "why": "p. 205: the print has the slip 'SECOND SUNDAY.' over Meditation XV, which follows the 'Second Saturday of Advent' and precedes the 'Third Monday' page headers (Meditation VIII is the Second Sunday); corrected to THIRD SUNDAY. Carter, 9 Dec 2026."
+ },
+ {
   "passage": "0223",
   "find": "St. Luke, ii. 16. The Holy Church",
   "replace": "St. Luke, ii. 16.\n\nThe Holy Church",

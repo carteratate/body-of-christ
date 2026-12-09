@@ -179,6 +179,9 @@ PASSAGE_NOTES: dict[str, Note | None] = {
         caution("authority", "Written before the 2018 revision of CCC 2267; for current "
                              "teaching see CCC 2267."),
     # 5.6b: Bernard's Letter LXV (Carter, 4 Dec 2026), as the CCC 2267 note above.
+    # 5.6c: the Stations of the Infant Jesus (Alphonsus, Centenary Edition vol. IV).
+    "The Redemptorists' tradition ascribes these Stations to him; the edition's editor was not certain of it.": caution(
+        "authorship", "The Redemptorists' tradition ascribes these Stations to him; the edition's editor was not certain of it."),
     "Written before the Church defined the Immaculate Conception (Pius IX, Ineffabilis Deus, 1854).": caution(
         "authority", "Written before the Church defined the Immaculate Conception (Pius IX, "
                      "Ineffabilis Deus, 1854)."),
