@@ -105,6 +105,13 @@ CHURCH_FATHERS = [
     {"url": "https://ccel.org/ccel/s/schaff/npnf104.xml",
      "file": "npnf104.xml",
      "title": "NPNF1-04: Augustine, Anti-Manichaean and Anti-Donatist Writings"},
+    {"url": "https://ccel.org/ccel/s/schaff/npnf105.xml",
+     "file": "npnf105.xml",
+     "title": "NPNF1-05: Augustine, Anti-Pelagian Writings"},
+    {"url": "https://ccel.org/ccel/s/schaff/npnf106.xml",
+     "file": "npnf106.xml",
+     "title": "NPNF1-06: Augustine, Sermon on the Mount, Harmony of the Gospels, Homilies on the "
+              "Gospels"},
     {"url": "https://ccel.org/ccel/s/schaff/npnf114.xml",
      "file": "npnf114.xml",
      "title": "NPNF1-14: Chrysostom, Homilies on the Gospel of St. John and the Epistle to the "
@@ -811,6 +818,7 @@ PAPAL_DOCUMENTS = [
     ("Apostolic Letter on the Seventh Centenary of the Death of Blessed John Duns Scotus","Pope Benedict XVI",2008, "https://www.vatican.va/content/benedict-xvi/en/apost_letters/documents/hf_ben-xvi_apl_20081028_duns-scoto.html"),
     ("Apostolic Letter Proclaiming Saint John of Avila a Doctor of the Church","Pope Benedict XVI",2012, "https://www.vatican.va/content/benedict-xvi/en/apost_letters/documents/hf_ben-xvi_apl_20121007_giovanni-avila.html"),
     ("Apostolic Letter to All Consecrated People for the Year of Consecrated Life","Pope Francis",     2014, "https://www.vatican.va/content/francesco/en/apost_letters/documents/papa-francesco_lettera-ap_20141121_lettera-consacrati.html"),
+    ("Vultum Dei Quaerere",        "Pope Francis",     2016, "https://www.vatican.va/content/dam/francesco/pdf/apost_constitutions/documents/papa-francesco_costituzione-ap_20160629_vultum-dei-quaerere_en.pdf"),
     ("Aperuit Illis",              "Pope Francis",     2019, "https://www.vatican.va/content/francesco/en/motu_proprio/documents/papa-francesco-motu-proprio-20190930_aperuit-illis.html"),
     ("Admirabile Signum",          "Pope Francis",     2019, "https://www.vatican.va/content/francesco/en/apost_letters/documents/papa-francesco-lettera-ap_20191201_admirabile-signum.html"),
     ("Scripturae Sacrae Affectus", "Pope Francis",     2020, "https://www.vatican.va/content/francesco/en/apost_letters/documents/papa-francesco-lettera-ap_20200930_scripturae-sacrae-affectus.html"),
