@@ -266,18 +266,20 @@ class NotesInTwoColumns:
     the right column's first line stands a pixel above the left's first note ("20 De
     Mendacio"), the clean-up sees no note opening after a gap and reads the notes as text.
 
-    A line is narrow when it spans less than `NARROW` of the text block. A right-column line
-    is a narrow line that starts right of the block's middle (less `GUTTER` of the block); a
-    left-column one, a narrow line that ends left of it (plus `GUTTER`). A centred heading
-    is neither. From half a line above the first right-column line (at least `MIN_RIGHT`
-    of them), the left column's lines are read, then the right's, each by printed row
-    (`_rows`); every other line keeps its place. A page without them is read as
+    Notes are looked for only below the page's last wide line (one spanning at least
+    `NARROW` of the text block), so a page number, a running head or a mark at the scan's
+    edge higher up is never taken for one. There a narrow line inside the block whose centre
+    lies right of the block's middle (by more than `GUTTER` of the block) is a right-column
+    line, one whose centre lies left of it a left-column line, and one centred on the middle
+    (a page number at the foot) is neither. Only when both columns have lines that share a
+    printed row does the page have notes in two columns: from half a line above the first
+    right-column line, the left column's lines are read, then the right's, each by printed
+    row (`_rows`); every other line keeps its place. A page without them is read as
     `single-column`."""
     name = "notes-in-two-columns"
 
     NARROW = 0.62
     GUTTER = 0.03
-    MIN_RIGHT = 2
 
     def reading_order(self, page: Page) -> list[Line]:
         lines = sorted(page.lines, key=lambda ln: (ln.top, ln.x0))
@@ -287,14 +289,20 @@ class NotesInTwoColumns:
         rights = sorted(ln.x1 for ln in lines)
         left, right = lefts[len(lefts) // 10], rights[-1 - len(rights) // 10]
         middle, block = (left + right) / 2, right - left
-        narrow = [ln for ln in lines if ln.x1 - ln.x0 < self.NARROW * block]
         gutter = self.GUTTER * block
-        right_col = [ln for ln in narrow if ln.x0 >= middle - gutter]
-        if len(right_col) < self.MIN_RIGHT:
+        wide = [ln for ln in lines if ln.x1 - ln.x0 >= self.NARROW * block]
+        floor = max((ln.bottom for ln in wide), default=0)
+        foot = [ln for ln in lines if ln.top >= floor - 1 and ln.x1 - ln.x0 < self.NARROW * block
+                and ln.x0 >= left - gutter and ln.x1 <= right + gutter]
+        centre = lambda ln: (ln.x0 + ln.x1) / 2  # noqa: E731
+        right_col = [ln for ln in foot if centre(ln) > middle + gutter]
+        left_col = [ln for ln in foot if centre(ln) < middle - gutter]
+        if not any(lft.top < rgt.bottom and rgt.top < lft.bottom
+                   for rgt in right_col for lft in left_col):
             return lines
         half = statistics.median(ln.height for ln in right_col) / 2
         top = min(ln.top for ln in right_col) - half
-        left_col = [ln for ln in narrow if ln.top >= top and ln.x1 <= middle + gutter]
+        left_col = [ln for ln in left_col if ln.top >= top]
         ids = {id(ln) for ln in left_col + right_col}
         before = [ln for ln in lines if id(ln) not in ids and ln.top < top]
         after = [ln for ln in lines if id(ln) not in ids and ln.top >= top]

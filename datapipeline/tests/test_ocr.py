@@ -1463,3 +1463,54 @@ def test_notes_in_two_columns_leaves_a_page_without_them_as_a_single_column():
              2008, 485 + 84 * k) for k in range(8)] + [Line("a short last line.", 268, 1100, 900, 1160)])
     assert ([ln.text for ln in NotesInTwoColumns().reading_order(page)]
             == [ln.text for ln in SingleColumn().reading_order(page)])
+
+
+def test_notes_in_two_columns_ignore_a_page_number_at_the_top_right():
+    """A page number in the top right corner is narrow and right of the middle, but it
+    stands above the running text: the page keeps its order there and still has its notes
+    read column by column (Koch I, leaf 84)."""
+    from ocr.layout import NotesInTwoColumns
+
+    page, left, right = _manual_page()
+    page.lines.append(Line("73", 1825, 246, 1880, 290))
+    order = [ln.text for ln in NotesInTwoColumns().reading_order(page)]
+    assert order[0] == "73" and order[1] == "CATHOLIC MORAL THEOLOGY"
+    assert order[-8:] == left + right
+
+
+def test_notes_in_two_columns_leave_marks_at_the_scan_edge_alone():
+    """Marks at the scan's edge beside the running text, on a page with no notes in
+    columns, are not a right column (Pohle I, leaf 29): nothing moves."""
+    from ocr.layout import NotesInTwoColumns, SingleColumn
+
+    lines = [Line(f"Body text across the whole block on line {k} runs on", 264, 419 + 84 * k,
+                  2008, 485 + 84 * k) for k in range(10)]
+    lines += [Line("above?", 264, 654 + 84 * 10, 700, 700 + 84 * 10),
+              Line(":", 2140, 500, 2160, 540), Line("Ξ", 2140, 900, 2165, 940),
+              Line("of faith.", 264, 1635, 600, 1690)]
+    page = Page(0, 2184, 3458, lines)
+    assert ([ln.text for ln in NotesInTwoColumns().reading_order(page)]
+            == [ln.text for ln in SingleColumn().reading_order(page)])
+
+
+def test_notes_in_two_columns_read_a_centred_foot_number_once_and_last():
+    """A page number centred at the foot is in neither column, and is read once, after
+    the notes (Koch I, leaf 174)."""
+    from ocr.layout import NotesInTwoColumns
+
+    page, left, right = _manual_page()
+    page.lines.append(Line("163", 1100, 3300, 1170, 3340))
+    order = [ln.text for ln in NotesInTwoColumns().reading_order(page)]
+    assert order.count("163") == 1 and order[-1] == "163"
+    assert order[-9:-1] == left + right
+
+
+def test_notes_in_two_columns_take_a_right_column_of_one_line():
+    """A right column of one line beside a left column is still read after the left
+    column's note it stands beside (Christology, leaf 143)."""
+    from ocr.layout import NotesInTwoColumns
+
+    page, left, right = _manual_page()
+    page.lines[:] = [ln for ln in page.lines if ln.text not in right[1:]]
+    order = [ln.text for ln in NotesInTwoColumns().reading_order(page)]
+    assert order[-5:] == left + right[:1]
