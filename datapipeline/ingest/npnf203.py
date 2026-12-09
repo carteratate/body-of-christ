@@ -1,0 +1,90 @@
+"""NPNF2-03 (1892): Jerome's and Gennadius's Lives of Illustrious Men, Jerome's Apology against
+Rufinus, and Pope Anastasius's letter on Rufinus (5.6a, the expansion sweep's section 5;
+Carter, 8 Dec 2026).
+
+The volume also prints Theodoret's History, Dialogues and Letters and Rufinus's own works,
+which wait for Carter's rule A call on both writers and are not read here. The works are
+read through `ingest.church_fathers.NPNF_WORKS` with `style="npnf203"`.
+
+How the volume prints a chapter's head: in the Lives, a "Chapter I." line over the entry
+(the writer's name opens its first sentence and stays); over a work, its number and title
+lines and a rule line. In the Apology, each chapter's title is the editor's summary (the
+label carries it, as in ANF III), and the editor's matter opening each book goes
+(`SKIP`): Book I's date line, account of the documents and chapter summaries, Book II's
+"Summary of the Chapters", Book III's preface and summaries. Over the letter, the editor's
+paragraph on its date and occasion goes (`EDITOR_BLOCKS`; rule G).
+"""
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, field
+
+from ingest.common import direct_blocks
+
+FILE = "npnf203.xml"
+
+# The works read, by div: (title, author).
+WORKS = (
+    ("v.iii", "Lives of Illustrious Men", "Jerome"),
+    ("v.iv", "Lives of Illustrious Men", "Gennadius of Marseilles"),
+    ("vi.x", "Letter to John of Jerusalem concerning Rufinus", "Pope Anastasius I"),
+    ("vi.xii", "Apology against Rufinus", "Jerome"),
+)
+# The editor's matter opening each book of the Apology, and the list of authors over
+# Gennadius's work, which the volume says is "in a few mss. only" (not his).
+SKIP = frozenset({"vi.xii.i.i", "vi.xii.ii.i", "vi.xii.iii.i", "v.iv.i"})
+# The editor's paragraph over Anastasius's letter (its date and occasion).
+EDITOR_BLOCKS = frozenset({"vi.x-p4"})
+# Head lines: a work's number, title and rule lines, a "Preface." or "Chapter I." line.
+LINE_CLASSES = frozenset({"c27", "c45", "c23", "c46", "c65", "c8", "c2"})
+_CHAPTER = re.compile(r"^Chapter\s+([IVXLC]+|\d+)\.?$")
+
+
+@dataclass
+class Head:
+    number: str | None
+    title: str
+    lines: list = field(default_factory=list)
+    notes: list = field(default_factory=list)
+
+
+def _texts(e):
+    if e.tag == "note":
+        return
+    if e.text:
+        yield e.text
+    for c in e:
+        yield from _texts(c)
+        if c.tail:
+            yield c.tail
+
+
+def _text(block) -> str:
+    return " ".join("".join(_texts(block)).split())
+
+
+def head(elem, parent_map) -> Head:
+    """The number, title and head lines of a chapter of NPNF2-03's works read here."""
+    blocks = [b for b in direct_blocks(elem) if _text(b)]
+    lines, notes = [], [b for b in blocks if b.get("id") in EDITOR_BLOCKS]
+    for b in blocks:
+        if b.get("id") in EDITOR_BLOCKS:
+            continue
+        if b.get("class") not in LINE_CLASSES:
+            break
+        lines.append(b)
+    title = " ".join((elem.get("title") or "").split()).rstrip(" .")
+    number = None
+    n = (elem.get("n") or "").strip()
+    parent = parent_map.get(elem)
+    if elem.get("type") == "Chapter":
+        # The Apology's chapters carry no number after the first: their place in the book.
+        siblings = [c for c in parent if c.get("type") == "Chapter"] if parent is not None else []
+        number = f"Chapter {n or siblings.index(elem) + 1}"
+    for b in lines:
+        if (m := _CHAPTER.match(_text(b))):
+            number = f"Chapter {m.group(1)}"
+    over = " ".join((parent.get("title") or "").split()).rstrip(" .") if parent is not None else ""
+    if number and over.startswith("Book "):
+        number = f"{over}, {number}"
+    return Head(number, title, lines, notes)

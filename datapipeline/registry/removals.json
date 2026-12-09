@@ -34446,6 +34446,44 @@
   "added_on": "2026-11-01"
  },
  {
+  "id": "rm-21903",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "76281ca1-3544-51ae-9b5a-10655227fe1d",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 99
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-08"
+ },
+ {
+  "id": "rm-21908",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "76281ca1-3544-51ae-9b5a-10655227fe1d",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 183
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-08"
+ },
+ {
   "id": "rm-18640",
   "scope": "class",
   "collection": "church-fathers",
@@ -35165,6 +35203,44 @@
   "judgment": null,
   "added_by": "5.6a",
   "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-21904",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "790f0252-2d8e-5936-a850-045d4b2bd864",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 140
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-08"
+ },
+ {
+  "id": "rm-21907",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "790f0252-2d8e-5936-a850-045d4b2bd864",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 252
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-08"
  },
  {
   "id": "rm-14864",
@@ -59642,6 +59718,63 @@
   "added_on": "2026-11-10"
  },
  {
+  "id": "rm-21905",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "b9bfa304-43fd-577c-a076-1359c9d99ae8",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 3
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-08"
+ },
+ {
+  "id": "rm-21909",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "b9bfa304-43fd-577c-a076-1359c9d99ae8",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 3
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-08"
+ },
+ {
+  "id": "rm-21901",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b9bfa304-43fd-577c-a076-1359c9d99ae8",
+  "anchor": "vi.x",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "b8ca4f1d2a15a3dda5970a1f53230ba0caae5a9d",
+   "excerpt": "The letter of Anastasius to John of Jerusalem was written in the year 401; it is spoken of in Jerome’s Apol. iii., c. 2…"
+  },
+  "judgment": "Rufinus had not seen it, and refused to believe its genuineness.",
+  "added_by": "5.6a",
+  "added_on": "2026-12-08"
+ },
+ {
   "id": "rm-0089",
   "scope": "class",
   "collection": "church-fathers",
@@ -60017,6 +60150,63 @@
   "judgment": null,
   "added_by": "1.8c",
   "added_on": "2026-11-11"
+ },
+ {
+  "id": "rm-21906",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "bc31e51f-272e-53a7-b703-e4682c8ea067",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 1
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-08"
+ },
+ {
+  "id": "rm-21910",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "bc31e51f-272e-53a7-b703-e4682c8ea067",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 255
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-08"
+ },
+ {
+  "id": "rm-21902",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "bc31e51f-272e-53a7-b703-e4682c8ea067",
+  "anchor": "vi.xii.ii.xxvi",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "ead59740e620e5ffda6af80de65b6526afaf57c8",
+   "excerpt": "[Chapters 26 to 32 are taken up with the quotation, almost in full, of the Preface to the Vulgate translation of the bo…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-08"
  },
  {
   "id": "rm-14032",

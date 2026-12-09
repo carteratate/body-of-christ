@@ -63,6 +63,7 @@ ITEM_FILES = {"npnf204.xml": "5.6a", "npnf109.xml": "5.6a",
               "npnf207.xml": "5.6a", "npnf208.xml": "5.6a",
               "npnf210.xml": "5.6a", "npnf212.xml": "5.6a", "npnf213.xml": "5.6a", "npnf206.xml": "5.6a", "npnf205.xml": "5.6a",
               "npnf209.xml": "5.6a", "dionysius-works.xml": "5.6a",
+              "npnf203.xml": "5.6a",
               "anf09.xml": "1-clement"}
 # Works whose item is not their file's, by source key: NPNF2-04's On the Incarnation is
 # 1.8d's; the volume's other works are 5.6a's.
@@ -253,6 +254,9 @@ NOT_JUDGMENTS: dict[str, str] = {
 # sentence -> (verdict, overridden_by_plan)). The plan's "Labels for works that stay"
 # overrides the editors where it labels the work otherwise.
 VERDICTS: dict[str, tuple[str, bool]] = {
+    # 5.6a, NPNF2-03: the editor's note over Anastasius's letter on Rufinus: Rufinus doubted
+    # it, "but there seems to be no reason for doubting this".
+    "85a20d49d6a6": ("genuine", True),
     # 5.6a: Gregory of Nazianzus's Letters LXV and LXVI, also in Basil's collection (Basil's
     # 166 and 167, which 5.6a credits to Gregory, as Fedwick does).
     "720184853fe0": ("attributed", False),
