@@ -17,8 +17,10 @@ the title in title case (level 2), the Scripture text as an epigraph, and each P
 "Affections and Prayers" at level 3. Then "END OF THE PREPARATION FOR DEATH." (left out) and
 seven pieces, each its own section headed by its title (`PIECES`): the Protestation of Death
 (with its "Prayer to be said every Day for a good Death", level 2), the Preparation for Death,
-the Acts and prayers for the dying, and the Motives and Affections to be suggested to the
-Dying, whose numbered heads ("I. — Affections of Confidence.") are level 2. A section of the
+A Christian in his Last Agony, the Acts to be made at Death, Sighs after the Land of Bliss, On
+the Science of the Saints, and the Motives and Affections to be suggested to the Dying, whose
+numbered heads ("I. — Affections of Confidence.") are level 2 and a bare "Affections." under
+one of them level 3. A section of the
 reader is the Object of the Work, a Consideration or one of those pieces.
 
 Quotation marks are printed straight (`"` and `'`) and closed up to the words they enclose by
