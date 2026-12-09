@@ -3010,6 +3010,326 @@
   "sha1": "58bc08c530e053349ba56a42624272249c58b33f"
  },
  {
+  "document_id": "6c6f6665-96e6-5dad-a978-ee5d50d9136c",
+  "anchor": "true-devotion/introduction",
+  "collection": "medieval",
+  "title": "A Treatise on the True Devotion to the Blessed Virgin",
+  "language": "la",
+  "words": 8,
+  "starts": "profound humility fecit mihi magna qui",
+  "sha1": "469d03412603fac17dc44c1ddb3721cd195d2f85"
+ },
+ {
+  "document_id": "6c6f6665-96e6-5dad-a978-ee5d50d9136c",
+  "anchor": "true-devotion/introduction/from-p13",
+  "collection": "medieval",
+  "title": "A Treatise on the True Devotion to the Blessed Virgin",
+  "language": "la",
+  "words": 8,
+  "starts": "apostle nec oculus vidit nec auris",
+  "sha1": "a542aadae43164dce821529a9c62adb8560804ea"
+ },
+ {
+  "document_id": "6c6f6665-96e6-5dad-a978-ee5d50d9136c",
+  "anchor": "true-devotion/part-1/chapter-1/from-p14",
+  "collection": "medieval",
+  "title": "A Treatise on the True Devotion to the Blessed Virgin",
+  "language": "it",
+  "words": 9,
+  "starts": "fr poiré la triple couronne de",
+  "sha1": "394de56fa56236641b0ca527b6298792e672c74f"
+ },
+ {
+  "document_id": "6c6f6665-96e6-5dad-a978-ee5d50d9136c",
+  "anchor": "true-devotion/part-1/chapter-1/from-p31",
+  "collection": "medieval",
+  "title": "A Treatise on the True Devotion to the Blessed Virgin",
+  "language": "la",
+  "words": 10,
+  "starts": "one tibi devotum esse est arma",
+  "sha1": "8451ee196c1e4da6fbe7b345939b3e5cd3904dbb"
+ },
+ {
+  "document_id": "6c6f6665-96e6-5dad-a978-ee5d50d9136c",
+  "anchor": "true-devotion/part-1/chapter-2/from-p69",
+  "collection": "medieval",
+  "title": "A Treatise on the True Devotion to the Blessed Virgin",
+  "language": "la",
+  "words": 8,
+  "starts": "come qui legit intelligat qui potest",
+  "sha1": "ae261f0b5f6e50804f5da3c1d6c56b9777389629"
+ },
+ {
+  "document_id": "6c6f6665-96e6-5dad-a978-ee5d50d9136c",
+  "anchor": "true-devotion/part-1/chapter-2/from-p8",
+  "collection": "medieval",
+  "title": "A Treatise on the True Devotion to the Blessed Virgin",
+  "language": "la",
+  "words": 14,
+  "starts": "saints non praesumat aliquis deum se",
+  "sha1": "9d6b719da1ed8f7a74ff0d9436965c2959af3e82"
+ },
+ {
+  "document_id": "6c6f6665-96e6-5dad-a978-ee5d50d9136c",
+  "anchor": "true-devotion/part-2/chapter-1/from-p9",
+  "collection": "medieval",
+  "title": "A Treatise on the True Devotion to the Blessed Virgin",
+  "language": "la",
+  "words": 6,
+  "starts": "canonists speak praecipuum votum est quod",
+  "sha1": "517b145d46869d0e5b55f9f499b66b3333f7738e"
+ },
+ {
+  "document_id": "6c6f6665-96e6-5dad-a978-ee5d50d9136c",
+  "anchor": "true-devotion/part-2/chapter-1/from-p9",
+  "collection": "medieval",
+  "title": "A Treatise on the True Devotion to the Blessed Virgin",
+  "language": "la",
+  "words": 21,
+  "starts": "words parochus fidelem ad eam rationem",
+  "sha1": "b8634bb85ca0e7f84b9d3496feb03d8ba6a5ab9c"
+ },
+ {
+  "document_id": "6c6f6665-96e6-5dad-a978-ee5d50d9136c",
+  "anchor": "true-devotion/part-2/chapter-2/from-p14",
+  "collection": "medieval",
+  "title": "A Treatise on the True Devotion to the Blessed Virgin",
+  "language": "la",
+  "words": 11,
+  "starts": "came ut eodem alveo ad largitorem",
+  "sha1": "a95a4aa18a3b9947a424057bff1edd53253d76b7"
+ },
+ {
+  "document_id": "6c6f6665-96e6-5dad-a978-ee5d50d9136c",
+  "anchor": "true-devotion/part-2/chapter-2/from-p19",
+  "collection": "medieval",
+  "title": "A Treatise on the True Devotion to the Blessed Virgin",
+  "language": "la",
+  "words": 28,
+  "starts": "yours o domina dei genitrix maria",
+  "sha1": "ff2592d6fba0d14e55df8f30be03e447f8520b89"
+ },
+ {
+  "document_id": "6c6f6665-96e6-5dad-a978-ee5d50d9136c",
+  "anchor": "true-devotion/part-2/chapter-2/from-p25",
+  "collection": "medieval",
+  "title": "A Treatise on the True Devotion to the Blessed Virgin",
+  "language": "la",
+  "words": 15,
+  "starts": "rejected modicum quod offerre desideras manibus",
+  "sha1": "c1baf5610fb5559ba1224dbf41d1620fe127aa38"
+ },
+ {
+  "document_id": "6c6f6665-96e6-5dad-a978-ee5d50d9136c",
+  "anchor": "true-devotion/part-2/chapter-2/from-p32",
+  "collection": "medieval",
+  "title": "A Treatise on the True Devotion to the Blessed Virgin",
+  "language": "la",
+  "words": 8,
+  "starts": "philosopher’s stone qui honorat matrem quasi",
+  "sha1": "451e06a7b1ac573661b0546c8ecfdf2638d1a98b"
+ },
+ {
+  "document_id": "6c6f6665-96e6-5dad-a978-ee5d50d9136c",
+  "anchor": "true-devotion/part-2/chapter-2/from-p54",
+  "collection": "medieval",
+  "title": "A Treatise on the True Devotion to the Blessed Virgin",
+  "language": "fr",
+  "words": 29,
+  "starts": "plenitudine sanctos detinet ne plenitudo minuatur",
+  "sha1": "8a0848def615314662e1e790a41a68bb0348f7f0"
+ },
+ {
+  "document_id": "6c6f6665-96e6-5dad-a978-ee5d50d9136c",
+  "anchor": "true-devotion/part-2/chapter-2/from-p54",
+  "collection": "medieval",
+  "title": "A Treatise on the True Devotion to the Blessed Virgin",
+  "language": "la",
+  "words": 5,
+  "starts": "plenitudine sanctorum detinetur sed etiam",
+  "sha1": "ac815290beab485b2cb74d7315446b3373f727a3"
+ },
+ {
+  "document_id": "6c6f6665-96e6-5dad-a978-ee5d50d9136c",
+  "anchor": "true-devotion/part-2/chapter-2/from-p54",
+  "collection": "medieval",
+  "title": "A Treatise on the True Devotion to the Blessed Virgin",
+  "language": "la",
+  "words": 11,
+  "starts": "safety ipsa tenente non corruis ipsa",
+  "sha1": "c3515d8c65cf6e774aad60061d06201c158b46ec"
+ },
+ {
+  "document_id": "6c6f6665-96e6-5dad-a978-ee5d50d9136c",
+  "anchor": "true-devotion/part-2/chapter-2/from-p55",
+  "collection": "medieval",
+  "title": "A Treatise on the True Devotion to the Blessed Virgin",
+  "language": "la",
+  "words": 9,
+  "starts": "never belies herself fidelis permanet seipsam",
+  "sha1": "8952f66d140e38cf5dd40149f7a37de2302acc9b"
+ },
+ {
+  "document_id": "6c6f6665-96e6-5dad-a978-ee5d50d9136c",
+  "anchor": "true-devotion/part-2/chapter-2/from-p57",
+  "collection": "medieval",
+  "title": "A Treatise on the True Devotion to the Blessed Virgin",
+  "language": "la",
+  "words": 11,
+  "starts": "jesus christ omnia mea tua sunt",
+  "sha1": "81ce560d6be2eddcaadb4836446c7d52c0b11df0"
+ },
+ {
+  "document_id": "6c6f6665-96e6-5dad-a978-ee5d50d9136c",
+  "anchor": "true-devotion/part-2/chapter-2/from-p57",
+  "collection": "medieval",
+  "title": "A Treatise on the True Devotion to the Blessed Virgin",
+  "language": "la",
+  "words": 6,
+  "starts": "david haec facta est mihi mary",
+  "sha1": "c30004d86370f6759050b5c0b9528246eebe6daa"
+ },
+ {
+  "document_id": "6c6f6665-96e6-5dad-a978-ee5d50d9136c",
+  "anchor": "true-devotion/part-2/chapter-2/from-p60",
+  "collection": "medieval",
+  "title": "A Treatise on the True Devotion to the Blessed Virgin",
+  "language": "la",
+  "words": 17,
+  "starts": "fugam vertam habens protectionem et auxilium",
+  "sha1": "1c8aa34fdc70aef4a36c4c9fb6f0df73d373b758"
+ },
+ {
+  "document_id": "6c6f6665-96e6-5dad-a978-ee5d50d9136c",
+  "anchor": "true-devotion/part-2/chapter-2/from-p7",
+  "collection": "medieval",
+  "title": "A Treatise on the True Devotion to the Blessed Virgin",
+  "language": "la",
+  "words": 7,
+  "starts": "thus quae placita sunt ei facio",
+  "sha1": "79836b7f6042102245ae81f11bf9afb9373c784d"
+ },
+ {
+  "document_id": "6c6f6665-96e6-5dad-a978-ee5d50d9136c",
+  "anchor": "true-devotion/part-2/chapter-2/from-p76",
+  "collection": "medieval",
+  "title": "A Treatise on the True Devotion to the Blessed Virgin",
+  "language": "la",
+  "words": 5,
+  "starts": "eo dominus posuerit thronum suum",
+  "sha1": "9f926d6e6cce164d9d01ecf9a6b8790d21ce15f0"
+ },
+ {
+  "document_id": "6c6f6665-96e6-5dad-a978-ee5d50d9136c",
+  "anchor": "true-devotion/part-2/chapter-3/from-p5",
+  "collection": "medieval",
+  "title": "A Treatise on the True Devotion to the Blessed Virgin",
+  "language": "la",
+  "words": 31,
+  "starts": "another place tuus totus ego sum",
+  "sha1": "16868c7ac2e6ab628d14f9186a1750c4c77774a2"
+ },
+ {
+  "document_id": "6c6f6665-96e6-5dad-a978-ee5d50d9136c",
+  "anchor": "true-devotion/part-2/chapter-3/from-p7",
+  "collection": "medieval",
+  "title": "A Treatise on the True Devotion to the Blessed Virgin",
+  "language": "la",
+  "words": 7,
+  "starts": "singulis anima mariae ut magnificet dominum",
+  "sha1": "057fa964853ec6db2873379dfcd041a73d3add7f"
+ },
+ {
+  "document_id": "6c6f6665-96e6-5dad-a978-ee5d50d9136c",
+  "anchor": "true-devotion/part-2/chapter-3/from-p7",
+  "collection": "medieval",
+  "title": "A Treatise on the True Devotion to the Blessed Virgin",
+  "language": "la",
+  "words": 16,
+  "starts": "si non humiliter sentiebam sed exaltavi",
+  "sha1": "bd8e2c947e897686120824d6b195ac2c14ba09f0"
+ },
+ {
+  "document_id": "6c6f6665-96e6-5dad-a978-ee5d50d9136c",
+  "anchor": "true-devotion/part-2/chapter-3/from-p7",
+  "collection": "medieval",
+  "title": "A Treatise on the True Devotion to the Blessed Virgin",
+  "language": "la",
+  "words": 14,
+  "starts": "prophet domine non est exaltatum cor",
+  "sha1": "f61ace7141e80e40c5a8411b567cfa4ac8b8a598"
+ },
+ {
+  "document_id": "6c6f6665-96e6-5dad-a978-ee5d50d9136c",
+  "anchor": "true-devotion/part-2/chapter-3/from-p9",
+  "collection": "medieval",
+  "title": "A Treatise on the True Devotion to the Blessed Virgin",
+  "language": "it",
+  "words": 8,
+  "starts": "god si formam dei te appellem",
+  "sha1": "df46b47dd891c60989674150bacbb6a2f97c6fc5"
+ },
+ {
+  "document_id": "6c6f6665-96e6-5dad-a978-ee5d50d9136c",
+  "anchor": "true-devotion/part-2/chapter-4",
+  "collection": "medieval",
+  "title": "A Treatise on the True Devotion to the Blessed Virgin",
+  "language": "la",
+  "words": 12,
+  "starts": "inward practice certain external observances haec",
+  "sha1": "e816090ebbfcc1a02fbbe4ffe6ada230033a3f44"
+ },
+ {
+  "document_id": "6c6f6665-96e6-5dad-a978-ee5d50d9136c",
+  "anchor": "true-devotion/part-2/chapter-4/from-p26",
+  "collection": "medieval",
+  "title": "A Treatise on the True Devotion to the Blessed Virgin",
+  "language": "la",
+  "words": 32,
+  "starts": "whole world scias enim et securè",
+  "sha1": "6804eaa360bc29fa6d6c58854ea92537d07f3634"
+ },
+ {
+  "document_id": "6c6f6665-96e6-5dad-a978-ee5d50d9136c",
+  "anchor": "true-devotion/part-2/chapter-4/from-p36",
+  "collection": "medieval",
+  "title": "A Treatise on the True Devotion to the Blessed Virgin",
+  "language": "la",
+  "words": 7,
+  "starts": "singulis mariae anima ut magnificet dominum",
+  "sha1": "61354ca188e36d5350f4233bf2ebe5cf848c368c"
+ },
+ {
+  "document_id": "6c6f6665-96e6-5dad-a978-ee5d50d9136c",
+  "anchor": "true-devotion/part-2/chapter-4/from-p36",
+  "collection": "medieval",
+  "title": "A Treatise on the True Devotion to the Blessed Virgin",
+  "language": "la",
+  "words": 9,
+  "starts": "god qui spiritu dei aguntur ii",
+  "sha1": "ae83b77ade4043ddb24cc10afd1850259af77aa1"
+ },
+ {
+  "document_id": "6c6f6665-96e6-5dad-a978-ee5d50d9136c",
+  "anchor": "true-devotion/part-2/chapter-4/from-p51",
+  "collection": "medieval",
+  "title": "A Treatise on the True Devotion to the Blessed Virgin",
+  "language": "la",
+  "words": 11,
+  "starts": "st bernard haec mea maxima fiducia",
+  "sha1": "acd80d7e8c604a5ad1b003a4d540277e7b5b9bdb"
+ },
+ {
+  "document_id": "6c6f6665-96e6-5dad-a978-ee5d50d9136c",
+  "anchor": "true-devotion/part-2/chapter-4/from-p62",
+  "collection": "medieval",
+  "title": "A Treatise on the True Devotion to the Blessed Virgin",
+  "language": "la",
+  "words": 11,
+  "starts": "heavens amen qui potest capere capiat",
+  "sha1": "deb742f2b53a29f49c98741994c6598a8c32710a"
+ },
+ {
   "document_id": "6eb88704-07df-52f6-b8bf-64f2e026c23a",
   "anchor": "first-council-of-lyons/series-1/canon/3",
   "collection": "councils",
