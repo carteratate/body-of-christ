@@ -12,7 +12,7 @@ import rights_inventory as R
 ENTRIES = R.load()
 # md5 of the sorted document IDs of a master build, joined with commas: the 421 live
 # documents as of 0.2. A PR that changes the published document set updates it on purpose.
-LIVE_DOCUMENT_IDS_MD5 = "7824f5a83ac78c41ff911b6624ed4da5"   # 1034: 5.6c adds Liguori's Preparation for Death (Sweeney, 1854) to master's 1033
+LIVE_DOCUMENT_IDS_MD5 = "c40c69d36033c13b0a801c30cc0db9cd"   # 1037: 5.6c adds Liguori's Preparation for Death (Sweeney, 1854) to master's 1036
 
 
 def test_every_entry_has_required_fields_and_known_status():

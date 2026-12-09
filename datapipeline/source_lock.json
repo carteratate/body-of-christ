@@ -2772,6 +2772,17 @@
  },
  {
   "collection": "church-fathers",
+  "path": "church-fathers/fourdiscoursesc00johngoog/fourdiscoursesc00johngoog_djvu.xml",
+  "sha256": "c8974cb7aa8596a7201d0bb25f4b616f8736ab8a145dfafd6643c2d92f387db4",
+  "bytes": 1973001,
+  "url": "https://archive.org/download/fourdiscoursesc00johngoog/fourdiscoursesc00johngoog_djvu.xml",
+  "acquired": "2026-12-07",
+  "hashed_on": "2026-12-07",
+  "role": "vendored-unregistered",
+  "note": "a 5.6a scan (Chrysostom, Four Discourses on Lazarus, Allen 1869): the OCR the typed transcription is checked against (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
   "path": "church-fathers/manifest.json",
   "sha256": "7c7c85d3e0ed172e7c12d2d7bd0de0a5951430e0030a15866454d45d6e1a13b3",
   "bytes": 8085,
@@ -2979,6 +2990,50 @@
   "acquired": "unknown-before-2026-09-29",
   "hashed_on": "2026-10-04",
   "role": "adapter-input"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-chrysostom/chrysostom_four_discourses_01_discourse1.htm",
+  "sha256": "0d8f36f6353f4c6766ecf369bb738e950ec6bb62ed6b51787be9966261fcc19b",
+  "bytes": 69667,
+  "url": "https://www.tertullian.org/fathers/chrysostom_four_discourses_01_discourse1.htm",
+  "acquired": "2026-12-07",
+  "hashed_on": "2026-12-07",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Chrysostom's Four Discourses (Allen, 1869), public domain; the text of ocr/texts/chrysostom-lazarus.json, checked against the scan"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-chrysostom/chrysostom_four_discourses_02_discourse2.htm",
+  "sha256": "c5158e244389e37d575c735d2d448f34925fb3a7447db85d4af9b1d8c4660f39",
+  "bytes": 39727,
+  "url": "https://www.tertullian.org/fathers/chrysostom_four_discourses_02_discourse2.htm",
+  "acquired": "2026-12-07",
+  "hashed_on": "2026-12-07",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Chrysostom's Four Discourses (Allen, 1869), public domain; the text of ocr/texts/chrysostom-lazarus.json, checked against the scan"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-chrysostom/chrysostom_four_discourses_03_discourse3.htm",
+  "sha256": "27f68c36cc5b8d263bb2292e6071f8506c45c35457539e90d687092951f1547c",
+  "bytes": 58626,
+  "url": "https://www.tertullian.org/fathers/chrysostom_four_discourses_03_discourse3.htm",
+  "acquired": "2026-12-07",
+  "hashed_on": "2026-12-07",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Chrysostom's Four Discourses (Allen, 1869), public domain; the text of ocr/texts/chrysostom-lazarus.json, checked against the scan"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-chrysostom/chrysostom_four_discourses_04_discourse4.htm",
+  "sha256": "6fff717b3f90b337d2e9b86a0019da6bf8bc15ee09aa15a2b9c9dfc083aec120",
+  "bytes": 40066,
+  "url": "https://www.tertullian.org/fathers/chrysostom_four_discourses_04_discourse4.htm",
+  "acquired": "2026-12-07",
+  "hashed_on": "2026-12-07",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Chrysostom's Four Discourses (Allen, 1869), public domain; the text of ocr/texts/chrysostom-lazarus.json, checked against the scan"
  },
  {
   "collection": "church-fathers",
@@ -10094,6 +10149,28 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/bernarddeclirvau00bernuoft/bernarddeclirvau00bernuoft_djvu.xml",
+  "sha256": "c5329e97e74202b22e6be56e0d5cf4d4f3d49ea23ef1f87c6a55085012e5e40d",
+  "bytes": 4318171,
+  "url": "https://archive.org/download/bernarddeclirvau00bernuoft/bernarddeclirvau00bernuoft_djvu.xml",
+  "acquired": "2026-12-07",
+  "hashed_on": "2026-12-07",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/bernarddeclirvau00bernuoft/bernarddeclirvau00bernuoft_page_numbers.json",
+  "sha256": "5855a5cf9a06acb75de87d024437a686f9cab69ac8c5136cd30d36149f734cc2",
+  "bytes": 30736,
+  "url": "https://archive.org/download/bernarddeclirvau00bernuoft/bernarddeclirvau00bernuoft_page_numbers.json",
+  "acquired": "2026-12-07",
+  "hashed_on": "2026-12-07",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/bookfoundations00teregoog/bookfoundations00teregoog.pdf",
   "sha256": "33c33aa97cba2f017b6002ef06f3591fe538de32ac7527b034c94c4cdddeaae1",
   "bytes": 11754065,
@@ -11014,6 +11091,28 @@
   "url": "https://archive.org/download/thewayofperfecti00tereuoft/thewayofperfecti00tereuoft_page_numbers.json",
   "acquired": "2026-12-04",
   "hashed_on": "2026-12-04",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/treatiseofstber00bern/treatiseofstber00bern_djvu.xml",
+  "sha256": "02907b2568f9cf4aeaee446cfcafc3058ae0644e8c0baaf12bab4cf20aa4fc23",
+  "bytes": 3658315,
+  "url": "https://archive.org/download/treatiseofstber00bern/treatiseofstber00bern_djvu.xml",
+  "acquired": "2026-12-07",
+  "hashed_on": "2026-12-07",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/treatiseofstber00bern/treatiseofstber00bern_page_numbers.json",
+  "sha256": "87b264cb3970f3e261ec41a188634893c566b1e69c108ecddfed36e2fb851d7b",
+  "bytes": 25154,
+  "url": "https://archive.org/download/treatiseofstber00bern/treatiseofstber00bern_page_numbers.json",
+  "acquired": "2026-12-07",
+  "hashed_on": "2026-12-07",
   "role": "vendored-unregistered",
   "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
  }
