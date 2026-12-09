@@ -12,7 +12,7 @@
       ],
       "reason": "Batch 13 (Carter, 9 Dec 2026): #629 (NPNF2-09 and NPNF2-05 Scripture footnotes), #625 (Chrysostom's Four Discourses on Lazarus), #622 (Augustine, NPNF1-07), #624 (Augustine, NPNF1-08, Expositions on the Psalms) and #633 (Chrysostom, NPNF1-10's four homilies put back) (Church Fathers); #630 (Bonaventure's Life of Saint Francis), #631 and #635 (Bellarmine's Art of Dying Well and Eternal Happiness of the Saints), #621 (Bernard's Sermons on the Canticle), #640 (Alphonsus's Way of Salvation and of Perfection), #641 (Louis of Granada's The Sinner's Guide) and #646 (Liguori's Preparation for Death, with its rule E approvals in #650) (Theology & Spirituality); #637 (OCR line-end hyphens), which changes no other collection's build. #647 waits for Carter's answer on four untranslated Latin paragraphs. Merged one at a time and staged together as one release from master. Each live step still needs Carter's approval when it runs; the stage goes ahead when its embedding cost is under $1, reported after.",
       "approved_by": "Carter",
-      "pr": 0
+      "pr": 651
     },
     {
       "collection": "theologians",
@@ -24,7 +24,7 @@
       ],
       "reason": "Batch 13 (Carter, 9 Dec 2026): #629 (NPNF2-09 and NPNF2-05 Scripture footnotes), #625 (Chrysostom's Four Discourses on Lazarus), #622 (Augustine, NPNF1-07), #624 (Augustine, NPNF1-08, Expositions on the Psalms) and #633 (Chrysostom, NPNF1-10's four homilies put back) (Church Fathers); #630 (Bonaventure's Life of Saint Francis), #631 and #635 (Bellarmine's Art of Dying Well and Eternal Happiness of the Saints), #621 (Bernard's Sermons on the Canticle), #640 (Alphonsus's Way of Salvation and of Perfection), #641 (Louis of Granada's The Sinner's Guide) and #646 (Liguori's Preparation for Death, with its rule E approvals in #650) (Theology & Spirituality); #637 (OCR line-end hyphens), which changes no other collection's build. #647 waits for Carter's answer on four untranslated Latin paragraphs. Merged one at a time and staged together as one release from master. Each live step still needs Carter's approval when it runs; the stage goes ahead when its embedding cost is under $1, reported after.",
       "approved_by": "Carter",
-      "pr": 0
+      "pr": 651
     },
     {
       "collection": "all",
@@ -34,7 +34,7 @@
       ],
       "reason": "Only to delete the Qdrant collection batch 13's publish replaces, chunks-batch-12-2026-12, once its smoke checks pass (Carter's standing decision, 23 Nov 2026). Batch 12's entries are removed here: its smoke checks passed and chunks-batch-11-2026-12 was deleted on 9 Dec 2026 (#205). Batch 13 (Carter, 9 Dec 2026): #629 (NPNF2-09 and NPNF2-05 Scripture footnotes), #625 (Chrysostom's Four Discourses on Lazarus), #622 (Augustine, NPNF1-07), #624 (Augustine, NPNF1-08, Expositions on the Psalms) and #633 (Chrysostom, NPNF1-10's four homilies put back) (Church Fathers); #630 (Bonaventure's Life of Saint Francis), #631 and #635 (Bellarmine's Art of Dying Well and Eternal Happiness of the Saints), #621 (Bernard's Sermons on the Canticle), #640 (Alphonsus's Way of Salvation and of Perfection), #641 (Louis of Granada's The Sinner's Guide) and #646 (Liguori's Preparation for Death, with its rule E approvals in #650) (Theology & Spirituality); #637 (OCR line-end hyphens), which changes no other collection's build. #647 waits for Carter's answer on four untranslated Latin paragraphs. Merged one at a time and staged together as one release from master. Each live step still needs Carter's approval when it runs; the stage goes ahead when its embedding cost is under $1, reported after.",
       "approved_by": "Carter",
-      "pr": 0
+      "pr": 651
     }
   ]
 }
