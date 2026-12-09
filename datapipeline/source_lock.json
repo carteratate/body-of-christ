@@ -10992,6 +10992,28 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/preparationforde00ligu/preparationforde00ligu_djvu.xml",
+  "sha256": "57df87515f479efeb10ac07df36709d756ab6cab7704fe6fa909629abbc98723",
+  "bytes": 10003046,
+  "url": "https://archive.org/download/preparationforde00ligu/preparationforde00ligu_djvu.xml",
+  "acquired": "2026-12-08",
+  "hashed_on": "2026-12-08",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/preparationforde00ligu/preparationforde00ligu_page_numbers.json",
+  "sha256": "516f09e9ebffb81185fdae2b6d0f882aafe7d82031702878ff7ae7f8f62a7b90",
+  "bytes": 69516,
+  "url": "https://archive.org/download/preparationforde00ligu/preparationforde00ligu_page_numbers.json",
+  "acquired": "2026-12-08",
+  "hashed_on": "2026-12-08",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/rolle-fire.xml",
   "sha256": "d2225fe7a3af81444df3073e2512ef14a60672241f62e7436f82e17b0358bad1",
   "bytes": 523180,
