@@ -314,7 +314,8 @@
    "5e479e03-e8e7-50fd-8a1a-b9ac1ed59ca0",
    "43bb63fa-cd01-5d77-b4ba-dd1a3371a001",
    "eebb4b1e-2d95-5f73-848f-1051c182ba11",
-   "6ee02613-3246-5295-8f23-28af744e4e79"
+   "6ee02613-3246-5295-8f23-28af744e4e79",
+   "282e26ed-f388-544c-9b52-0b841b64fbd0"
   ],
   "authors": {
    "councils": [
@@ -1090,6 +1091,16 @@
     {
      "text": "37. If extension is something as we have proved; what is it?",
      "reason": "a numbered paragraph of Book III, Chapter VI, a question"
+    }
+   ],
+   "282e26ed-f388-544c-9b52-0b841b64fbd0": [
+    {
+     "text": "4. “What? Was He then other than now He is?” Away with the supposition. For what follows?",
+     "reason": "a numbered paragraph of Augustine's on Psalm XLIV, short in Coxe's condensation"
+    },
+    {
+     "text": "16. Nowhere then let human pride raise itself up: God giveth good rewards unto His own gifts.…",
+     "reason": "a numbered paragraph of Augustine's on Psalm CXIX (Gimel), short in Coxe's condensation"
     }
    ]
   }

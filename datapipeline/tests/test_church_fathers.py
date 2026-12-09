@@ -112,8 +112,8 @@ def test_split_passages_have_complete_reader_boundaries():
     # Exposition (NPNF2-09); 234 with Gregory of Nyssa's fifteen (NPNF2-05); 247 with
     # Augustine's anti-Pelagian works (NPNF1-05); 250 with the Sermon on the Mount, the
     # Harmony of the Gospels and the Sermons on Selected Lessons (NPNF1-06); 253 with the Tractates on John, the homilies on 1 John and the
-    # Soliloquies (NPNF1-07).
-    assert len(docs) == 253
+    # Soliloquies (NPNF1-07); 254 with the Expositions on the Psalms (NPNF1-08).
+    assert len(docs) == 254
     for doc in docs:
         groups = defaultdict(list)
         for passage in doc.passages:
@@ -1385,6 +1385,42 @@ def test_npnf107_builds_the_tractates_homilies_and_soliloquies():
     assert "remainder of the Homily is wanting" not in text
     homily_iv = next(p for p in epistle.passages if p.chapter_label.startswith("Homily IV "))
     assert homily_iv.metadata["headings"][0]["role"] == "epigraph"
+
+
+def test_npnf108_builds_the_expositions_on_the_psalms():
+    (psalms,) = build_documents(os.path.join(_SRC, "npnf108.xml"))
+    titles = [w.title for w in psalms.works]
+    # Each psalm a work; Psalm CXIX's Preface and letters, and the parts of XXXVII, XLIX
+    # and LIX, each their own.
+    assert titles[:2] == ["Psalm I", "Psalm II"] and titles[-2] == "Psalm CL"
+    assert "Psalm CXIX, Preface" in titles and "Psalm CXIX, Beth" in titles
+    assert "Psalm XXXVII, Part 3" in titles and "Psalm LIX, Part 2" in titles
+    # Psalm XIII's own number, though its line prints "Psalm XII."; his closing prayer.
+    assert "Psalm XIII" in titles and len(set(titles)) == len(titles)
+    assert titles[-1] == "Prayer of St. Augustin"
+    first = {}
+    for p in psalms.passages:
+        first.setdefault(p.chapter_label, p.content)
+    # Psalm LXVI's first paragraph, set in another class; the three sermon openings the
+    # notes quote (Carter, 7 Dec 2026).
+    assert first["Psalm LXVI"].startswith("1. This Psalm hath on the title")
+    assert first["Psalm CXXXIX"].startswith("We had prepared us a short Psalm")
+    assert first["Psalm LXXXI"].startswith("We have undertaken to speak to you")
+    assert first["Psalm XLVI"].startswith("Korah is interpreted")
+    assert "[" not in first["Psalm XLVI"]
+    # The sentence's stop, which Coxe printed inside his reference, is back.
+    assert first["Psalm XLVI"].split("\n\n")[0].endswith("not the letter to be a veil.")
+    assert first["Prayer of St. Augustin"].startswith("Turn we to the Lord God")
+    # Augustine's Preface to Psalm CXIX, which the editors print in a note, is his passage.
+    preface = next(p for p in psalms.passages if p.chapter_label == "Psalm CXIX, Preface")
+    assert preface.content.startswith("I have expounded all the rest of the Psalms")
+    assert preface.content.endswith("to which we have thought it right to make this Preface.")
+    text = "\n".join(p.content for p in psalms.passages)
+    # The psalms' titles from Scripture and the editors' notes on them go.
+    assert "To the end, a psalm of David." not in text and "The author says" not in text
+    assert "saith,\u201c We" not in text and "saith, \u201cWe too have" in text
+    assert "by the \u201cbending" in text and "Which he was wont to use" not in text
+    assert "[4899]" not in text and "the XIVth and LIIId" in text
 
 
 def test_npnf114_builds_the_homilies_on_john_and_hebrews():
