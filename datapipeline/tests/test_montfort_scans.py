@@ -61,7 +61,7 @@ def test_a_chapter_out_of_order_is_refused():
                     reason="frozen OCR text not present")
 def test_true_devotion_builds_from_its_checked_text():
     doc = M.build_document()
-    assert doc.author == "Louis-Marie Grignion de Montfort"
+    assert doc.author == "Louis de Montfort"
     assert len({p.anchor for p in doc.passages}) == len(doc.passages)
     labels = list(dict.fromkeys(p.chapter_label for p in doc.passages))
     assert labels[0] == "Introduction" and len(labels) == 1 + 2 + 1 + 4

@@ -3681,5 +3681,11 @@
   "find": "\n\nlonpox: PRINTED BY ROBSON, LEVEY, AND FRANRLYN, Great New*fetreet and Fetter Lane.",
   "replace": "",
   "why": "p. 193: printer's line ('LONDON: PRINTED BY ROBSON, LEVEY, AND FRANKLYN, Great New-street and Fetter Lane.') is not text; removed."
+ },
+ {
+  "passage": "0004",
+  "find": "the King's",
+  "replace": "the King’s",
+  "why": "p. 6: the print's apostrophe is curly, as throughout the book (review finding)."
  }
 ]

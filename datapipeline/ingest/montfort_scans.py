@@ -44,7 +44,7 @@ from registry import ANCHOR_SCHEME, resolve_document_id  # noqa: E402
 
 # Registered under `medieval` until 5.1b.4 renames it; published as `theologians`.
 SOURCE = "medieval"
-AUTHOR = "Louis-Marie Grignion de Montfort"
+AUTHOR = "Louis de Montfort"
 
 WORK = "faber-montfort-true-devotion"
 SCAN = "TreatiseTrueDevotionBlessedVirgin"
@@ -221,7 +221,8 @@ def sections(data: dict, trace: list[tuple[_Para, str, str]] | None = None,
                 # observations.
                 where = f"Part {_numeral(part)}"
                 section = _Section(f"part-{part}/preliminary",
-                                   f"{where}: Preliminary Observations", where)
+                                   f"{where}: Preliminary Observations",
+                                   f"{where}, Preliminary Observations")
                 out.append(section)
                 for p, text in held:
                     section.add(p, text, 1)
