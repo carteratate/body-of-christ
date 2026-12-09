@@ -19043,7 +19043,7 @@
   "added_on": "2026-12-09"
  },
  {
-  "id": "rm-21925",
+  "id": "rm-21926",
   "scope": "class",
   "collection": "church-fathers",
   "document_id": "1c6433ed-ebf8-5ebf-be34-d19c7586f709",
@@ -23586,7 +23586,7 @@
   "added_on": "2026-12-09"
  },
  {
-  "id": "rm-21926",
+  "id": "rm-21927",
   "scope": "class",
   "collection": "church-fathers",
   "document_id": "3a884ecc-7e3a-5ba9-9af1-55f0c5065c8f",
@@ -65423,6 +65423,25 @@
   "added_on": "2026-11-28"
  },
  {
+  "id": "rm-21922",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "d2773aa0-cc89-5bf2-b58e-1df4b0347e0b",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 1
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
   "id": "rm-21929",
   "scope": "class",
   "collection": "church-fathers",
@@ -72555,7 +72574,7 @@
   "closed_on": "2026-11-15"
  },
  {
-  "id": "rm-21922",
+  "id": "rm-21923",
   "scope": "class",
   "collection": "church-fathers",
   "document_id": "f0659592-ddd2-5cab-8001-248ce7db5414",
@@ -72568,25 +72587,6 @@
   "span": {
    "rule": "ingest.editorial.classify_lines (heading)",
    "count": 2
-  },
-  "judgment": null,
-  "added_by": "5.6a",
-  "added_on": "2026-12-09"
- },
- {
-  "id": "rm-21927",
-  "scope": "class",
-  "collection": "church-fathers",
-  "document_id": "f0659592-ddd2-5cab-8001-248ce7db5414",
-  "anchor": null,
-  "passage_id": null,
-  "reason": "rule-g-editorial",
-  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
-  "tombstone": null,
-  "church_act": null,
-  "span": {
-   "rule": "common._p_text_without_notes",
-   "count": 0
   },
   "judgment": null,
   "added_by": "5.6a",
@@ -72707,7 +72707,7 @@
   "added_on": "2026-11-01"
  },
  {
-  "id": "rm-21923",
+  "id": "rm-21924",
   "scope": "class",
   "collection": "church-fathers",
   "document_id": "f37d832c-cbae-570b-84e2-5626db18a4fc",
@@ -72726,7 +72726,7 @@
   "added_on": "2026-12-09"
  },
  {
-  "id": "rm-21924",
+  "id": "rm-21925",
   "scope": "class",
   "collection": "church-fathers",
   "document_id": "f37d832c-cbae-570b-84e2-5626db18a4fc",

@@ -311,7 +311,7 @@ FATHERS_DATES = {
                                 "III (Spanish), Rufinus, pp. 294-298")
        for div, year in (("vi.v", 397), ("vi.vi", 397), ("vi.vii", 398), ("vi.viii", 398),
                          ("vi.ix", 400), ("vi.xiii", 400))},
-    _CF + "npnf203/vi.xv": (400, "before 401", "III (Spanish), Rufinus, p. 296"),
+    _CF + "npnf203/vi.xv": (None, "before 401", "III (Spanish), Rufinus, p. 297"),
     _CF + "npnf209/ii.iv.ii": (359, "early 359", "III (Spanish), Hilary of Poitiers, pp. 50-51"),
     _CF + "npnf209/ii.v.ii": (356, "c. 356 to 360", "III (Spanish), Hilary of Poitiers, "
                                                    "pp. 46-49"),
