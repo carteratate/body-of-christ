@@ -13,6 +13,7 @@ clean-up. Each new layout comes with the work that needs it (5.6c's rule).
 """
 from __future__ import annotations
 
+import re
 import statistics
 from dataclasses import replace
 from typing import Protocol
@@ -188,6 +189,70 @@ class TwoColumn:
         return out
 
 
+class TwoColumnNotes(TwoColumn):
+    """Running text in two columns with each column's footnotes at its foot, under a
+    running head of three parts (page number, title, the homily's name): the Nicene and
+    Post-Nicene Fathers (NPNF1-10's four homilies CCEL lacks, 5.6a part 3). Read as
+    `TwoColumn`, leaving out:
+
+    - the running head: lines above the first line of running text and within the top
+      `HEAD_TOP` of the page (a homily's heading set at a page's top stands lower, and
+      stays);
+    - the footnotes: in each column of each band, the lines at its foot after a gap
+      wider than `NOTE_GAP` of the text's median line height (text lines follow each
+      other closer than that), when every one of them is set smaller than the text (under
+      `NOTE_HEIGHT` of it), and the first opens with its number, which the OCR reads as a
+      digit, a mark or a single letter ("1 Exod.", "i[R. v.", "S Matt."), never a word. A
+      paragraph's short last line can be nearly as small as a note's, but no gap sets it
+      off from the text above; a homily's reference under its heading ("Matt. XIV.") is
+      set off and small, but opens with a word."""
+    name = "two-column-notes"
+
+    HEAD_TOP = 0.1
+    NOTE_HEIGHT = 0.9
+    NOTE_GAP = 1.2
+    SPECK = 2
+    _NOT_A_NOTE = re.compile(r"^[A-Za-z]{2}")
+
+    def reading_order(self, page: Page) -> list[Line]:
+        lines = [ln for ln in page.lines if ln.bottom > ln.top]
+        if not lines:
+            return []
+        text = [ln for ln in lines if len(ln.text.split()) >= self.TEXT_WORDS]
+        text_top = min((ln.top for ln in text), default=0)
+        lines = [ln for ln in lines
+                 if not (ln.bottom <= text_top and ln.top < self.HEAD_TOP * page.height)]
+        height = statistics.median(ln.bottom - ln.top for ln in text) if text else 0
+        order = super().reading_order(replace(page, lines=lines))
+        return [ln for ln in order if id(ln) not in self._notes(order, page, height)]
+
+    def _notes(self, order: list[Line], page: Page, height: float) -> set[int]:
+        """The ids of the footnote lines: each column's trailing run of small lines, the
+        columns being the runs `TwoColumn` reads one after another."""
+        out: set[int] = set()
+        middle = page.width / 2
+        runs: list[list[Line]] = []
+        for ln in order:
+            side = (ln.x0 + ln.x1) / 2 >= middle
+            # Notes set side by side on one row are read left to right, a few pixels apart.
+            if runs and ((runs[-1][-1].x0 + runs[-1][-1].x1) / 2 >= middle) == side \
+                    and ln.top >= runs[-1][-1].top - height / 2:
+                runs[-1].append(ln)
+            else:
+                runs.append([ln])
+        for run in runs:
+            # A speck of a mark or two (a stray "<", an "i" at the page's edge) neither
+            # sets off a gap nor counts as type; one inside the notes goes with them.
+            real = [ln for ln in run if len(ln.text.strip()) > self.SPECK]
+            gaps = [k for k in range(1, len(real))
+                    if real[k].top - real[k - 1].top > self.NOTE_GAP * height]
+            if gaps and not self._NOT_A_NOTE.match(real[gaps[-1]].text) \
+                    and all(ln.bottom - ln.top < self.NOTE_HEIGHT * height
+                            for ln in real[gaps[-1]:]):
+                out.update(id(ln) for ln in run[run.index(real[gaps[-1]]):])
+        return out
+
+
 class ThreeColumn:
     """Running text in three columns (The Jesuit, Boston 1829, 1.3d): each column top to
     bottom, left to right, after what stands above the running text, as `TwoColumn`.
@@ -261,6 +326,7 @@ class StackedLower:
 LAYOUTS: dict[str, Layout] = {SingleColumn.name: SingleColumn(), ParallelLeft.name: ParallelLeft(),
                               ParallelRight.name: ParallelRight(), TwoColumn.name: TwoColumn(),
                               StackedLower.name: StackedLower(),
+                              TwoColumnNotes.name: TwoColumnNotes(),
                               ThreeColumn.name: ThreeColumn()}
 
 

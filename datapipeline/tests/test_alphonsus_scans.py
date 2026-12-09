@@ -1,0 +1,154 @@
+"""St. Alphonsus de Liguori's Centenary Edition volumes from scanned editions (5.6c): the
+adapter, `ingest/alphonsus_scans.py`, and each volume's outline. The volume tests read the
+frozen text and skip without it."""
+import json
+from pathlib import Path
+
+import pytest
+
+from headings import problems
+from ingest import alphonsus_scans as A
+from ocr.fixes import TEXTS_DIR, read_text
+from ocr.label import is_scanned
+
+WAY = A.WAY_OF_SALVATION
+
+OUTLINE = [
+    {"kind": "drop", "paras": ["THE WAY OF SALVATION AND OF PERFECTION."]},
+    {"kind": "group", "level": 1, "paras": ["PART I.", "Meditations for all Times.*"],
+     "show": ["Part I", "Meditations for all Times"]},
+    {"kind": "section", "level": 2, "key": "part-1/meditation-1",
+     "label": "Part I, Meditation I: Eternal Salvation", "short": "Part I, Meditation I",
+     "paras": ["MEDITATION I.", "Eternal Salvation."],
+     "show": ["Meditation I", "Eternal Salvation"]},
+    {"kind": "section", "level": 2, "key": "part-1/meditation-2",
+     "label": "Part I, Meditation II: Sin", "short": "Part I, Meditation II",
+     "paras": ["MEDITATION II.", "Sin."], "show": ["Meditation II", "Sin"]},
+    {"kind": "head", "level": 3, "paras": ["HYMN.", "On the Love of God."],
+     "show": ["Hymn", "On the Love of God"]},
+]
+
+
+def _data(*paragraphs, continues=()):
+    return {"work": WAY.work, "metadata": {"scan_id": "scan"},
+            "passages": [{"id": f"{k:04d}", "pages": [str(k)], "text": "\n\n".join(group),
+                          **({"continues": True} if k in continues else {})}
+                         for k, group in enumerate(paragraphs, 1)]}
+
+
+def _volume():
+    return _data(
+        ["THE WAY OF SALVATION AND OF PERFECTION.", "PART I.", "Meditations for all Times.*",
+         "MEDITATION I.", "Eternal Salvation.",
+         "1. Our most important affair is that of our salvation.1 What will be-"],
+        ["come of me? O God!"],
+        ["MEDITATION II.", "Sin.", "2. They violated Me, says the Lord? 2 And what of it?",
+         "We say, 1, \"My God,\" and 2, \"I deserve hell.\"",
+         "HYMN.", "On the Love of God.", "O God of loveliness!\nO Lord of Heaven above!"],
+        ["How worthy to possess\nMy heart's devoted love!"],
+        continues={2, 4})
+
+
+def test_the_outline_makes_the_sections_and_their_headings():
+    sections = A.sections(WAY, _volume(), OUTLINE)
+    assert [(s.key, s.label) for s in sections] == [
+        ("part-1/meditation-1", "Part I, Meditation I: Eternal Salvation"),
+        ("part-1/meditation-2", "Part I, Meditation II: Sin")]
+    first, second = sections
+    # The book's title over Part I is left out; the Part's headings open its first section.
+    assert first.paragraphs[:4] == ["Part I", "Meditations for all Times", "Meditation I",
+                                    "Eternal Salvation"]
+    assert first.heads == {0: 1, 1: 1, 2: 2, 3: 2}
+    # A word broken across passages is joined; the call figure comes off.
+    assert first.paragraphs[4] == ("1. Our most important affair is that of our salvation. "
+                                   "What will become of me? O God!")
+    # A call set off by a space comes off; Alphonsus's own counts before a comma stay.
+    assert second.paragraphs[2] == "2. They violated Me, says the Lord? And what of it?"
+    assert second.paragraphs[3] == 'We say, 1, "My God," and 2, "I deserve hell."'
+    # A stanza cut between passages goes on line by line.
+    assert second.paragraphs[-1] == ("O God of loveliness!\nO Lord of Heaven above!\n"
+                                     "How worthy to possess\nMy heart's devoted love!")
+    assert second.heads == {0: 2, 1: 2, 4: 3, 5: 3}
+
+
+def test_a_stanza_cut_after_one_line_goes_on_line_by_line():
+    data = _data(["THE WAY OF SALVATION AND OF PERFECTION.", "PART I.",
+                  "Meditations for all Times.*", "MEDITATION I.", "Eternal Salvation.",
+                  "Such is his beauty, such his grace,"],
+                 ["That stars of heaven, or gems of earth,\nCompared with that divinest face"],
+                 ["MEDITATION II.", "Sin.", "Text."], continues={2})
+    first = A.sections(WAY, data, OUTLINE[:4])[0]
+    assert first.paragraphs[-1] == ("Such is his beauty, such his grace,\nThat stars of heaven, "
+                                    "or gems of earth,\nCompared with that divinest face")
+
+
+def test_a_heading_out_of_place_is_refused():
+    data = _data(["THE WAY OF SALVATION AND OF PERFECTION.", "PART I.",
+                  "Meditations for all Times.*", "MEDITATION II.", "Sin.", "Text."])
+    with pytest.raises(ValueError, match="heading out of place"):
+        A.sections(WAY, data, OUTLINE)
+
+
+def test_an_outline_heading_never_found_is_refused():
+    data = _data(["THE WAY OF SALVATION AND OF PERFECTION.", "PART I.",
+                  "Meditations for all Times.*", "MEDITATION I.", "Eternal Salvation.",
+                  "Text."])
+    with pytest.raises(ValueError, match="outline entry 3 of 5 not found"):
+        A.sections(WAY, data, OUTLINE)
+
+
+@pytest.mark.parametrize("ocr, clean", [
+    ('" I am," saith he, " the way"', '"I am," saith he, "the way"'),
+    ("''Listen to me,\" he said", '"Listen to me," he said'),
+    ("to die is gain......having a desire", "to die is gain … having a desire"),
+    ("love the Father, etc. . . . Arise, let us go", "love the Father, etc. … Arise, let us go"),
+    ("the saints, says St. Francis de Sales 3 set down", "the saints, says St. Francis de Sales set down"),
+    ("in eternity!\" 1—Oh! how", "in eternity!\"—Oh! how"),
+    # Numbers a reference means stay: a verse after its chapter, a range, a sermon.
+    ("Open to Me, my sister (Cant. v. 2).", "Open to Me, my sister (Cant. v. 2)."),
+    ("A garden enclosed (iv. 12, 13). And", "A garden enclosed (iv. 12, 13). And"),
+    ("amari.\"—Serm. 83 in Cant.", "amari.\"—Serm. 83 in Cant."),
+    # A lowercase word with its stop ends a sentence; the call after it goes.
+    ("so it is. 2 And thus", "so it is. And thus"),
+])
+def test_the_text_as_the_reader_shows_it(ocr, clean):
+    assert A.clean_text(A._text(ocr)) == clean
+
+
+CALLS = Path(__file__).parent / "fixtures" / "alphonsus_spaced_calls"
+
+
+def _spaced_figures(volume) -> dict[str, list[str]]:
+    """Every figure set off by a space that the call rule weighs in a volume, with its
+    context: those it takes off as note calls and those it keeps as numbers the text means."""
+    out: dict[str, list[str]] = {"removed": [], "kept": []}
+    for p in read_text(volume.work)["passages"]:
+        text = A._CALL.sub("", p["text"])
+        for m in A._SPACED_CALL.finditer(text):
+            kind = "kept" if A._keeps(text, m.start()) else "removed"
+            out[kind].append(f"{p['id']}: {text[max(0, m.start() - 30):m.end() + 12]}")
+    return out
+
+
+def _frozen(volume):
+    if not (TEXTS_DIR / f"{volume.work}.json").exists():
+        pytest.skip("frozen text not present")
+    return A.build_document(volume)
+
+
+def test_the_way_of_salvation_builds_whole():
+    doc = _frozen(WAY)
+    keys = [p.chapter_key for p in doc.passages]
+    chapters = list(dict.fromkeys(keys))
+    assert sum(k.startswith("way-of-salvation/part-1/") for k in chapters) == 97
+    assert sum(k.startswith("way-of-salvation/part-2/") for k in chapters) == 45
+    # Part III: eight treatises, 28 chapters in six of them; VII and VIII have none.
+    assert sum(k.startswith("way-of-salvation/part-3/") for k in chapters) == 30
+    assert doc.year == 1767 and doc.metadata["genre"] == "treatise"
+    for p in doc.passages:
+        assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
+        assert is_scanned(p)
+    # The figures set off by a space, each read: those taken off as calls and those kept as
+    # references (pinned, so a change to the rule, or a new volume, shows both lists).
+    pinned = json.loads((CALLS / f"{WAY.work}.json").read_text(encoding="utf-8"))
+    assert _spaced_figures(WAY) == pinned

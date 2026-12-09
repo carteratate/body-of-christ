@@ -348,6 +348,11 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "282e26ed-f388-544c-9b52-0b841b64fbd0",
+     "title": "Expositions on the Book of Psalms",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "2444aae2-01c7-5f06-be45-a14be10fddfc",
      "title": "Extant Fragments",
      "collection": "church-fathers"
@@ -550,6 +555,11 @@
     {
      "document_id": "9183de34-3f09-565f-bfc8-8e6109e0f1e5",
      "title": "Instructions to Catechumens",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "43bb63fa-cd01-5d77-b4ba-dd1a3371a001",
+     "title": "Lectures or Tractates on the Gospel According to St. John",
      "collection": "church-fathers"
     },
     {
@@ -958,6 +968,11 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "6ee02613-3246-5295-8f23-28af744e4e79",
+     "title": "Soliloquies",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "ecfd05c0-32a2-5153-9054-d3ab06c56c2c",
      "title": "Some Other Fragments of the Same Methodius",
      "collection": "church-fathers"
@@ -975,6 +990,11 @@
     {
      "document_id": "92ad22a6-e566-583f-86bc-73997f6213c0",
      "title": "Synodal Letter to the People of Antioch",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "eebb4b1e-2d95-5f73-848f-1051c182ba11",
+     "title": "Ten Homilies on the First Epistle of John",
      "collection": "church-fathers"
     },
     {
@@ -4481,6 +4501,14 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "e021db8b-91c1-5606-b4c5-b86d0041da30",
+     "title": "Homilies on the Gospel of Saint Matthew",
+     "collection": "church-fathers",
+     "texts": [
+      "The text CCEL's transcription lost where Homilies LIII, LIV, LVIII and LXXIX begin (pp. 324–326, 330–332, 355–359, 474–475): the end of Homily LII, the headings and readings of the four, LIII's last sections, a page of LVII and its end, LVIII's and LXXIX's openings, and the end of LXXVIII"
+     ]
+    },
+    {
      "document_id": "a8493faa-d8ad-533d-8c0a-8b700f88a2e7",
      "title": "Scholia on the Incarnation of the Only-Begotten",
      "collection": "church-fathers"
@@ -4765,8 +4793,18 @@
      "collection": "medieval"
     },
     {
+     "document_id": "c1c4a2d5-e093-51c6-9e04-c1f01f02bc78",
+     "title": "Sermons on the Canticle of Canticles",
+     "collection": "medieval"
+    },
+    {
      "document_id": "a935e18d-62ae-582a-86a8-c388266b1bb0",
      "title": "Spiritual Maxims",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "2d5b7529-6528-5900-a874-672ed0490c83",
+     "title": "The Art of Dying Well",
      "collection": "medieval"
     },
     {
@@ -4790,8 +4828,18 @@
      "collection": "medieval"
     },
     {
+     "document_id": "cdf55667-33d2-52c3-8e4c-63cabb47ce2b",
+     "title": "The Eternal Happiness of the Saints",
+     "collection": "medieval"
+    },
+    {
      "document_id": "014876e8-9a92-514d-bdc4-2ee4a2a009f3",
      "title": "The Letters of Saint Teresa",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "904e6cf6-8d43-5007-9f7f-1ccc9d487104",
+     "title": "The Life of Saint Francis",
      "collection": "medieval"
     },
     {
@@ -4800,8 +4848,18 @@
      "collection": "medieval"
     },
     {
+     "document_id": "7277d3ce-2dce-50fa-8bcb-fcff68ebd2f9",
+     "title": "The Sinner's Guide",
+     "collection": "medieval"
+    },
+    {
      "document_id": "8db69602-113f-5552-a9f3-30d115592fea",
      "title": "The Way of Perfection",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "54a57b83-126f-5c69-8aa6-1863ff0c2e3f",
+     "title": "The Way of Salvation and of Perfection",
      "collection": "medieval"
     },
     {

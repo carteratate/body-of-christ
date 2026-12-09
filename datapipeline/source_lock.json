@@ -2784,8 +2784,8 @@
  {
   "collection": "church-fathers",
   "path": "church-fathers/manifest.json",
-  "sha256": "7c7c85d3e0ed172e7c12d2d7bd0de0a5951430e0030a15866454d45d6e1a13b3",
-  "bytes": 8085,
+  "sha256": "375788728526ecd8adc444b4a5aae2edad306dea323d3d96b75703bdb2c63b1e",
+  "bytes": 8668,
   "url": null,
   "acquired": "unknown-before-2026-11-13",
   "hashed_on": "2026-12-07",
@@ -2827,6 +2827,26 @@
   "sha256": "3710c6985a8dfc4e4ffafc461a7a8550db609b0506535453dac252f2aa55b604",
   "bytes": 4680096,
   "url": "https://ccel.org/ccel/s/schaff/npnf106.xml",
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-07",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/npnf107.xml",
+  "sha256": "75d52f4c31dde0959974256b3f5d84394b7b96fcd2883e78a3d32e0b66c5869a",
+  "bytes": 3694413,
+  "url": "https://ccel.org/ccel/s/schaff/npnf107.xml",
+  "acquired": "2026-12-06",
+  "hashed_on": "2026-12-07",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/npnf108.xml",
+  "sha256": "87b60e90917e69f03c75955517fc996a0e6d22dc9862365b45c308e70e5bf784",
+  "bytes": 6222968,
+  "url": "https://ccel.org/ccel/s/schaff/npnf108.xml",
   "acquired": "2026-12-06",
   "hashed_on": "2026-12-07",
   "role": "adapter-input"
@@ -3308,6 +3328,17 @@
   "acquired": "unknown-before-2026-09-29",
   "hashed_on": "2026-10-04",
   "role": "adapter-input"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/selectlibraryofn10auguuoft/selectlibraryofn10auguuoft_djvu.xml",
+  "sha256": "f5ac920b83c568a03bb4f22d5f7dbd4e89e93388c092b56a441c8935b428ea08",
+  "bytes": 41151259,
+  "url": "https://archive.org/download/selectlibraryofn10auguuoft/selectlibraryofn10auguuoft_djvu.xml",
+  "acquired": "2026-12-07",
+  "hashed_on": "2026-12-08",
+  "role": "vendored-unregistered",
+  "note": "a 5.6a scan (NPNF1-10, Toronto copy): Chrysostom's Homilies on Matthew LIII, LIV, LVIII and LXXIX, which CCEL's transcription lacks, read through the OCR tool"
  },
  {
   "collection": "church-fathers",
@@ -10099,6 +10130,17 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/TheLifeOfSaintFrancis/TheLifeOfSaintFrancis_djvu.xml",
+  "sha256": "f56c9c323b8e0ba00014b9b35a1a7ffecfccb272fdf4c90f703687f260630be9",
+  "bytes": 3477878,
+  "url": "https://archive.org/download/TheLifeOfSaintFrancis/TheLifeOfSaintFrancis_djvu.xml",
+  "acquired": "2026-12-07",
+  "hashed_on": "2026-12-08",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/anonymous2-cloud.xml",
   "sha256": "f29e0cf42983c39ba400a57cbcaab3c4b75868936db7f669c2d1493279b811c8",
   "bytes": 332558,
@@ -10992,6 +11034,72 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/sinnersguide00luis/sinnersguide00luis_djvu.xml",
+  "sha256": "239b74b9e2e6a4e062824c30ec0ed456619aa6b756d7965a215d5af277629834",
+  "bytes": 10628334,
+  "url": "https://archive.org/download/sinnersguide00luis/sinnersguide00luis_djvu.xml",
+  "acquired": "2026-12-08",
+  "hashed_on": "2026-12-08",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/sinnersguide00luis/sinnersguide00luis_page_numbers.json",
+  "sha256": "8b3c0aa64d0c18d3b6062c4580ce0e35435aec456fc28726327beb3af8214cf2",
+  "bytes": 83420,
+  "url": "https://archive.org/download/sinnersguide00luis/sinnersguide00luis_page_numbers.json",
+  "acquired": "2026-12-08",
+  "hashed_on": "2026-12-08",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/stbernardssermon01bern/stbernardssermon01bern_djvu.xml",
+  "sha256": "1aa4a8544b29e38a1b89427985cf0780f952f6d7debad2bca43bd9f016208e3a",
+  "bytes": 12647881,
+  "url": "https://archive.org/download/stbernardssermon01bern/stbernardssermon01bern_djvu.xml",
+  "acquired": "2026-12-07",
+  "hashed_on": "2026-12-07",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/stbernardssermon01bern/stbernardssermon01bern_page_numbers.json",
+  "sha256": "285595c16c823711808cf200d8aa96492c227e7e71b7c1fe7e3e192092617538",
+  "bytes": 90791,
+  "url": "https://archive.org/download/stbernardssermon01bern/stbernardssermon01bern_page_numbers.json",
+  "acquired": "2026-12-07",
+  "hashed_on": "2026-12-07",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/stbernardssermon02bern/stbernardssermon02bern_djvu.xml",
+  "sha256": "31a46b6dd33052920812ff7d0439db2183bf98b9d1c93952755dea2919636914",
+  "bytes": 13605192,
+  "url": "https://archive.org/download/stbernardssermon02bern/stbernardssermon02bern_djvu.xml",
+  "acquired": "2026-12-07",
+  "hashed_on": "2026-12-07",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/stbernardssermon02bern/stbernardssermon02bern_page_numbers.json",
+  "sha256": "3a13cab34cc80499dfd3ae54bcc21f2e38fc3322bda162e4651ef05ce84dc1da",
+  "bytes": 95320,
+  "url": "https://archive.org/download/stbernardssermon02bern/stbernardssermon02bern_page_numbers.json",
+  "acquired": "2026-12-07",
+  "hashed_on": "2026-12-07",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/suso-susolife.xml",
   "sha256": "dba92c1bfba569c87af2fae2dce78d77ddb0bf2e87def3feb70716e12e0f7bb7",
   "bytes": 475872,
@@ -11039,6 +11147,72 @@
   "acquired": "2026-10-05",
   "hashed_on": "2026-10-05",
   "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/theartofdyingwel00belluoft/theartofdyingwel00belluoft_djvu.xml",
+  "sha256": "003b0b213a7c018e11f565f3b08bcc4f003532beee353c06d2955b87a04219e3",
+  "bytes": 2865789,
+  "url": "https://archive.org/download/theartofdyingwel00belluoft/theartofdyingwel00belluoft_djvu.xml",
+  "acquired": "2026-12-08",
+  "hashed_on": "2026-12-08",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/theartofdyingwel00belluoft/theartofdyingwel00belluoft_page_numbers.json",
+  "sha256": "34b4f725725e69ccc46e71684b5e6754bdb3c6b0675139b81763d74de799a9fb",
+  "bytes": 27558,
+  "url": "https://archive.org/download/theartofdyingwel00belluoft/theartofdyingwel00belluoft_page_numbers.json",
+  "acquired": "2026-12-08",
+  "hashed_on": "2026-12-08",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/thecompleteascet02liguuoft/thecompleteascet02liguuoft_djvu.xml",
+  "sha256": "ffd0823145ff0bc0e40105b153b7e7bd9034c3c767621fe170658e01affae6f7",
+  "bytes": 13790911,
+  "url": "https://archive.org/download/thecompleteascet02liguuoft/thecompleteascet02liguuoft_djvu.xml",
+  "acquired": "2026-12-08",
+  "hashed_on": "2026-12-08",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/thecompleteascet02liguuoft/thecompleteascet02liguuoft_page_numbers.json",
+  "sha256": "cd352b6b97d97b89d20136614a37f4877fd03bb00147ae83fe178dba8f573306",
+  "bytes": 90720,
+  "url": "https://archive.org/download/thecompleteascet02liguuoft/thecompleteascet02liguuoft_page_numbers.json",
+  "acquired": "2026-12-08",
+  "hashed_on": "2026-12-08",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/theeternalhappin00belluoft/theeternalhappin00belluoft_djvu.xml",
+  "sha256": "b0b20fd64bc999de820d55f310f2d39b53efa79b44b5375a107fcbfd863ce509",
+  "bytes": 5401983,
+  "url": "https://archive.org/download/theeternalhappin00belluoft/theeternalhappin00belluoft_djvu.xml",
+  "acquired": "2026-12-08",
+  "hashed_on": "2026-12-08",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/theeternalhappin00belluoft/theeternalhappin00belluoft_page_numbers.json",
+  "sha256": "bdf6b123f3f7a423e67d27e266938e3bc6cfc1516f9a24dc40894d20027e4e78",
+  "bytes": 47666,
+  "url": "https://archive.org/download/theeternalhappin00belluoft/theeternalhappin00belluoft_page_numbers.json",
+  "acquired": "2026-12-08",
+  "hashed_on": "2026-12-08",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
  },
  {
   "collection": "theologians",
