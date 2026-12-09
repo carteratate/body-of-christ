@@ -1550,3 +1550,56 @@ def test_notes_in_two_columns_leave_tall_marks_beside_the_notes_out_of_them():
     page.lines += [Line("Ξ", 1990, 1650, 2012, 1790), Line("τ", 1992, 1900, 2010, 2115)]
     order = [ln.text for ln in NotesInTwoColumns().reading_order(page)]
     assert order[8:] == ["Ξ"] + left + right + ["τ"]
+
+
+def _scanned_page(key):
+    """A whole page of a Pohle-Preuss or Koch-Preuss scan as the djvu text layer gives it,
+    each line with its words' edges (tests/fixtures/ocr/notes_in_two_columns_pages.json)."""
+    path = Path(__file__).parent / "fixtures" / "ocr" / "notes_in_two_columns_pages.json"
+    page = json.loads(path.read_text(encoding="utf-8"))[key]
+    lines = [Line(" ".join(w for w, _, _ in ln["words"]), ln["words"][0][1], ln["top"],
+                  ln["words"][-1][2], ln["bottom"],
+                  edges=tuple((a, b) for _, a, b in ln["words"]),
+                  spans=tuple((ln["top"], ln["bottom"]) for _ in ln["words"]))
+             for ln in page["lines"]]
+    return Page(0, page["width"], page["height"], lines)
+
+
+def test_notes_in_two_columns_leave_a_paragraph_in_small_type_whole():
+    """Koch I, leaf 21: a "Readings" paragraph set in small type across the page, with no
+    notes under it, is read line by line as printed, none cut at the middle."""
+    from ocr.layout import NotesInTwoColumns
+
+    page = _scanned_page("moraltheology01kochuoft:21")
+    order = NotesInTwoColumns().reading_order(page)
+    assert [ln.text for ln in order] == [ln.text for ln in sorted(page.lines, key=lambda ln: ln.top)]
+
+
+def test_notes_in_two_columns_keep_a_last_line_in_smaller_type_out_of_the_notes():
+    """Koch I, leaf 270: the text's last line is in the medium type of a small-print
+    paragraph, nearly note height; it is read whole, before the notes, which follow it
+    after a clear space and are read left column then right."""
+    from ocr.layout import NotesInTwoColumns
+
+    order = [ln.text for ln in NotesInTwoColumns().reading_order(_scanned_page("moraltheology01kochuoft:270"))]
+    last = "a man takes the life of another. If he acts with malice"
+    assert order[order.index(last) + 1:] == [
+        "10 i Tim. I, 13.", "11 Cfr. Luke XII, 47 sq. ; Jas.", "IV, 17.",
+        "12 Cfr. Codex luris Can., can. 2199", "sq.; Ex. XXI, 29 sqq.; Numb.",
+        "XXXV, 22 sqq.; Deut. XIX, 4-6."]
+
+
+def test_notes_in_two_columns_cut_where_the_right_column_runs_flush_left():
+    """Christology, leaf 235: the right column's lines that carry a note on start flush
+    left (x 1182), its notes' openers an indent later, and the words after the short
+    numbers "70" and "71" line up further right still. The rows are cut at the column's
+    edge, so "Vol." and "Dogmat.," go with the right column."""
+    from ocr.layout import NotesInTwoColumns
+
+    order = [ln.text for ln in NotesInTwoColumns().reading_order(_scanned_page("christology00pohluoft:235"))]
+    assert order[-9:] == [
+        "68 Op. cit., sect. 9.", "69 For a refutation of certain",
+        "other objections raised against this", "theory we must refer the student to",
+        "G. B. Tepe, Institutiones Theol.,",
+        "Vol. Ill, pp. 599 sqq.", "70 Sanctitas accidentalis.",
+        "71 Cfr., e. g., Fr. Henno, Theol.", "Dogmat., disp. 14, qu. i, art. i sq."]

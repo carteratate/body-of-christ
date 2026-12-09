@@ -14,6 +14,7 @@ clean-up. Each new layout comes with the work that needs it (5.6c's rule).
 """
 from __future__ import annotations
 
+import math
 import statistics
 from dataclasses import replace
 from typing import Protocol
@@ -305,7 +306,22 @@ class NotesInTwoColumns:
                      and ln.x1 - ln.x0 >= self.NARROW * block), default=0)
         foot = [ln for ln in lines if ln.top >= floor - 1 and ln.height <= small
                 and ln.x0 >= left - gutter and ln.x1 <= right + gutter]
-        foot, split = self._split_rows(foot, middle, gutter)
+        # The notes open after the last clear space (`0.8` of a note line's height) between
+        # lines below the running text, where there is one: smaller type set as text above
+        # them (a "Readings" paragraph, a paragraph's last line in medium type) stays out.
+        # A space before the last line alone (a page number at the foot) opens nothing.
+        spaced = False
+        if foot:
+            clear = 0.8 * statistics.median(ln.height for ln in foot)
+            reach = max((ln.bottom for ln in lines if ln.bottom <= foot[0].top + 1), default=None)
+            opens = []
+            for k, ln in enumerate(foot):
+                if reach is not None and ln.top - reach >= clear and len(foot) - k >= 2:
+                    opens.append(k)
+                reach = ln.bottom if reach is None else max(reach, ln.bottom)
+            if opens:
+                foot, spaced = foot[opens[-1]:], True
+        foot, split = self._split_rows(foot, middle, gutter, spaced)
         centre = lambda ln: (ln.x0 + ln.x1) / 2  # noqa: E731
         right_col = [ln for ln in foot if centre(ln) > middle + gutter]
         left_col = [ln for ln in foot if centre(ln) < middle - gutter]
@@ -322,28 +338,33 @@ class NotesInTwoColumns:
         after = [ln for ln in rest if id(ln) not in ids and ln.top >= top]
         return before + _rows(left_col) + _rows(right_col) + after
 
-    def _split_rows(self, foot: list[Line], middle: float,
-                    gutter: float) -> tuple[list[Line], set[int]]:
+    def _split_rows(self, foot: list[Line], middle: float, gutter: float,
+                    spaced: bool) -> tuple[list[Line], set[int]]:
         """Each note line with words both sides of the middle, cut where the right column
         starts; every other line as it is. And the ids of the lines cut."""
         def words(ln):
             texts = ln.text.split(" ")
             return list(zip(texts, ln.edges, ln.spans or [(ln.top, ln.bottom)] * len(texts))) \
                 if len(texts) == len(ln.edges) else []
-        tol = gutter / 3
+        tol = gutter / 4
         rows = [ws for ws in map(words, foot) if ws and ws[0][1][0] < middle - gutter]
-        bounds = [(ws[i][1][0], ws[i][1][0] - ws[i - 1][1][1]) for ws in rows
-                  for i in range(1, len(ws)) if middle <= ws[i][1][0] <= middle + 3 * gutter]
-        if not bounds:
+        if not rows:
             return foot, set()
-        # Where the right column's first words stand: the boundary most rows share, then
-        # the widest gaps.
-        start = max(bounds, key=lambda b: (sum(abs(o - b[0]) <= tol for o, _ in bounds),
-                                           sum(g for o, g in bounds if abs(o - b[0]) <= tol)))[0]
         # Its lines that open a note are indented, as the left column's are.
         lefts = [ln.x0 for ln in foot if ln.x0 < middle - gutter]
         indent = min(max(lefts) - min(lefts), 1.5 * gutter) if lefts else 0.0
-        cut = start - indent - tol
+        firsts = [next((e[0] for _, e, _ in ws[1:] if e[0] >= middle), None) for ws in rows]
+        starts = [[x] for x in firsts if x is not None and x <= middle + 3 * gutter]
+        # The right column's start: the leftmost of the rows' first word starts right of
+        # the middle that most rows share, at the column's edge or a note's indent after it. A row with
+        # words both sides of the middle is cut only on a page where it is shared so.
+        need = max(1 if spaced else 2, math.ceil(0.6 * len(starts)))
+        start = next((v for v in sorted({x for xs in starts for x in xs})
+                      if sum(any(abs(x - v) <= tol or abs(x - v - indent) <= tol for x in xs)
+                             for xs in starts) >= need), None)
+        if start is None:
+            return foot, set()
+        cut = start - tol
         out: list[Line] = []
         split: set[int] = set()
         for ln in foot:
