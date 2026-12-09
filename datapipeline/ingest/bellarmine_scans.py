@@ -14,6 +14,13 @@ title in title case, as Teresa's are (level 2). Scripture references in brackets
 ("(chap. iv. 4.)") are Dalton's text and stay. A section of the reader is the Preface or a
 chapter.
 
+*The Eternal Happiness of the Saints* is Bellarmine's Preface ("PREFACE.", Dalton's English;
+the Latin *Prefatio* printed before it is left out with the contents), then five Books of
+chapters: the work's title over Book I ("THE KINGDOM OF GOD, OR THE ETERNAL HAPPINESS OF THE
+SAINTS.") and the half-title over each later Book are left out, each "BOOK I." is a level-1
+heading of its first chapter, and each chapter's "CHAPTER I." and title are level 2,
+labelled "Book II, Chapter I: On the Beauty of the City of God".
+
 The helpers that take off note calls, join a passage to the paragraph it continues, and close
 up quotation marks began as Bonaventure's (`bonaventure_scans`), copied here while neither
 has merged. This `_close_marks` is the superset to keep (it adds the colon and the comma or
@@ -53,19 +60,30 @@ class Work:
     title: str           # as its rights-inventory row names it
     year: int
     genre: str
-    chapters: int
+    chapters: tuple[int, ...]   # the chapters of each Book (one entry: no Books)
     source: str          # the document's `source` line
     date_display: str | None = None
 
 
 ART_OF_DYING_WELL = Work(
     "dalton-bellarmine-art-of-dying-well", "theartofdyingwel00belluoft", "art-of-dying-well",
-    "The Art of Dying Well", 1620, "treatise", 16,
+    "The Art of Dying Well", 1620, "treatise", (16,),
     "John Dalton, The Art of Dying Well, by Cardinal Bellarmine (London: Richardson and Son, "
     "[1847?]), Internet Archive scan, OCR checked against the page images (1.2f)")
-WORKS = (ART_OF_DYING_WELL,)
+ETERNAL_HAPPINESS = Work(
+    "dalton-bellarmine-eternal-happiness", "theeternalhappin00belluoft", "eternal-happiness",
+    "The Eternal Happiness of the Saints", 1616, "treatise", (10, 12, 14, 12, 8),
+    "John Dalton, The Eternal Happiness of the Saints, by Cardinal Bellarmine (London: Thomas "
+    "Richardson and Son, n.d.), Internet Archive scan, OCR checked against the page images "
+    "(1.2f)")
+WORKS = (ART_OF_DYING_WELL, ETERNAL_HAPPINESS)
 
-_PREFACE = re.compile(r"^PREFACE OF BELLARMINE\.?$")
+_PREFACE = re.compile(r"^PREFACE(?: OF BELLARMINE)?\.?$")
+_BOOK = re.compile(r"^BOOK ([IVX]+)\.?$")
+# The work's title printed over Book I ("THE KINGDOM OF GOD, OR THE ETERNAL HAPPINESS OF THE
+# SAINTS.") and as a half-title over each later Book ("THE ETERNAL HAPPINESS OF THE SAINTS,"),
+# left out.
+_WORK_TITLE = re.compile(r"^THE (?:KINGDOM OF GOD, OR THE )?ETERNAL HAPPINESS OF THE SAINTS[.,]?$")
 _CHAPTER = re.compile(r"^CHAPTER ([IVXL]+)\.?$")
 
 # A note call: figures set close after a word or its punctuation ("world,1"). Dalton calls
@@ -82,10 +100,10 @@ def strip_calls(text: str) -> str:
 def _close_marks(text: str, quote: str) -> str:
     """One kind of quotation mark closed up to the words it encloses, read in order through
     the paragraph. A mark glued to the word after it (or after a dash or bracket) opens; one
-    glued to the word before it, or standing before a stop, closes; a mark inside a word is an
-    apostrophe. A mark the OCR set off by spaces on both sides opens after a colon or when no
-    quotation is open, and otherwise closes. Pairing marks in turn would flip them where one
-    quotation sits inside another."""
+    glued to the word before it (or before a dash or closing bracket), or standing before a
+    stop, closes; a mark inside a word is an apostrophe. A mark the OCR set off by spaces on
+    both sides opens after a colon or when no quotation is open, and otherwise closes. Pairing
+    marks in turn would flip them where one quotation sits inside another."""
     out: list[str] = []
     open_ = False
     i = 0
@@ -98,7 +116,7 @@ def _close_marks(text: str, quote: str) -> str:
         before = text[i - 1] if i else " "
         after = text[i + 1] if i + 1 < len(text) else " "
         loose_before = before in " —([" or i == 0
-        loose_after = after == " " or i + 1 == len(text)
+        loose_after = after in " —)" or i + 1 == len(text)
         if not loose_before and not loose_after:
             opens = None                                  # inside a word: an apostrophe
         elif loose_before and not loose_after:
@@ -211,6 +229,9 @@ def sections(work: Work, data: dict,
     paras = read_paragraphs(data)
     trace = trace if trace is not None else []
     out: list[_Section] = []
+    held: list[tuple[_Para, str]] = []   # a Book's heading, waiting for its first chapter
+    book = 0 if len(work.chapters) > 1 else 1
+    counts = [0] * len(work.chapters)
     chapter = 0
     k = 0
     while k < len(paras):
@@ -221,28 +242,49 @@ def sections(work: Work, data: dict,
             out.append(section)
             section.add(para, "Preface", 1)
             trace.append((para, "Preface", "heading"))
+        elif (_WORK_TITLE.match(plain) and len(work.chapters) > 1
+              and (book == 0 or (k + 1 < len(paras)
+                                 and _BOOK.match(strip_calls(paras[k + 1].text))))):
+            trace.append((para, para.text, "dropped"))
+        elif (m := _BOOK.match(plain)) and len(work.chapters) > 1:
+            if roman(m.group(1)) != book + 1:
+                raise ValueError(f"{work.title}: {plain!r} after Book {book}")
+            book, chapter = book + 1, 0
+            text = f"Book {_numeral(book)}"
+            held.append((para, text))
+            trace.append((para, text, "heading"))
         elif m := _CHAPTER.match(plain):
-            if roman(m.group(1)) != chapter + 1 or k + 1 >= len(paras):
-                raise ValueError(f"{work.title}: {plain!r} after chapter {chapter}")
+            if not book or roman(m.group(1)) != chapter + 1 or k + 1 >= len(paras):
+                where = f"Book {book}, chapter {chapter}" if len(work.chapters) > 1 else f"chapter {chapter}"
+                raise ValueError(f"{work.title}: {plain!r} after {where}")
             chapter += 1
+            counts[book - 1] = chapter
             raw = _text(paras[k + 1].text)
             title = (_title(raw) if raw.isupper() else raw).rstrip(".")
             where = f"Chapter {_numeral(chapter)}"
-            section = _Section(f"chapter-{chapter}", f"{where}: {title}", where)
+            key = f"chapter-{chapter}"
+            if len(work.chapters) > 1:
+                where, key = f"Book {_numeral(book)}, {where}", f"book-{book}/{key}"
+            section = _Section(key, f"{where}: {title}", where)
             out.append(section)
-            section.add(para, where, 1)
+            for p, text in held:
+                section.add(p, text, 1)
+            held.clear()
+            level = 2 if len(work.chapters) > 1 else 1
+            heading = f"Chapter {_numeral(chapter)}"
+            section.add(para, heading, level)
             section.add(paras[k + 1], title, 2)
-            trace += [(para, where, "heading"), (paras[k + 1], title, "heading")]
+            trace += [(para, heading, "heading"), (paras[k + 1], title, "heading")]
             k += 1
         else:
-            if not out:
-                raise ValueError(f"{work.title}: text before the Preface: {para.text[:60]!r}")
+            if not out or held:
+                raise ValueError(f"{work.title}: text outside a chapter: {para.text[:60]!r}")
             text = _text(para.text)
             out[-1].add(para, text)
             trace.append((para, text, "text"))
         k += 1
-    if chapter != work.chapters:
-        raise ValueError(f"{work.title}: {chapter} chapters, the work has {work.chapters}")
+    if counts != list(work.chapters) or held:
+        raise ValueError(f"{work.title}: chapters {counts}, the work has {list(work.chapters)}")
     if empty := [s.key for s in out if all(q in s.heads for q in s.paragraphs)]:
         raise ValueError(f"{work.title}: sections with no text: {empty}")
     return out

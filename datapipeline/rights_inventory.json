@@ -3907,7 +3907,22 @@
   "credit_line": "Sourced via CCEL.org",
   "checked_by": null,
   "checked_on": null,
-  "planned_for": null
+  "planned_for": null,
+  "also_from": [
+   {
+    "texts": "The text CCEL's transcription lost where Homilies LIII, LIV, LVIII and LXXIX begin (pp. 324–326, 330–332, 355–359, 474–475): the end of Homily LII, the headings and readings of the four, LIII's last sections, a page of LVII and its end, LVIII's and LXXIX's openings, and the end of LXXVIII",
+    "edition": "A Select Library of the Nicene and Post-Nicene Fathers of the Christian Church, vol. X, Saint Chrysostom: Homilies on the Gospel of Saint Matthew, ed. Philip Schaff (New York: The Christian Literature Company, 1888; \"Copyright, 1888, by The Christian Literature Company\"); Internet Archive scan selectlibraryofn10auguuoft (University of Toronto copy), OCR text checked against the page images",
+    "translator": "George Prevost; revised by M. B. Riddle",
+    "first_published": 1888,
+    "source_path": "church-fathers/selectlibraryofn10auguuoft/",
+    "source_url": "https://archive.org/details/selectlibraryofn10auguuoft",
+    "status": "pd-us-pre-1931",
+    "renewal_search": null,
+    "credit_line": "Sourced via CCEL.org",
+    "checked_by": null,
+    "checked_on": null
+   }
+  ]
  },
  {
   "work": "Homilies on the Acts of the Apostles",
@@ -19401,6 +19416,24 @@
   "planned_for": null
  },
  {
+  "work": "The Eternal Happiness of the Saints",
+  "author": "Robert Bellarmine",
+  "collection": "medieval",
+  "source_path": "theologians/theeternalhappin00belluoft/",
+  "document_id": "cdf55667-33d2-52c3-8e4c-63cabb47ce2b",
+  "edition": "London, Dublin and Derby: Thomas Richardson and Son, undated (19th century); Internet Archive scan theeternalhappin00belluoft",
+  "translator": "John Dalton",
+  "first_published": null,
+  "source_url": "https://archive.org/details/theeternalhappin00belluoft",
+  "status": "pd-us-pre-1931",
+  "rights_holder": null,
+  "renewal_search": null,
+  "credit_line": "Translated by John Dalton",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null
+ },
+ {
   "work": "The Story of a Soul",
   "author": "Thérèse of Lisieux",
   "collection": "medieval",
@@ -25781,24 +25814,6 @@
   "rights_holder": null,
   "renewal_search": null,
   "credit_line": "Centenary Edition, edited by Eugene Grimm (1897)",
-  "checked_by": null,
-  "checked_on": null,
-  "planned_for": "5.6c"
- },
- {
-  "work": "The Eternal Happiness of the Saints",
-  "author": "Robert Bellarmine",
-  "collection": "theologians",
-  "source_path": "theologians/theeternalhappin00belluoft/",
-  "document_id": null,
-  "edition": "London, Dublin and Derby: Thomas Richardson and Son, undated (19th century); Internet Archive scan theeternalhappin00belluoft",
-  "translator": "John Dalton",
-  "first_published": null,
-  "source_url": "https://archive.org/details/theeternalhappin00belluoft",
-  "status": "pd-us-pre-1931",
-  "rights_holder": null,
-  "renewal_search": null,
-  "credit_line": "Translated by John Dalton",
   "checked_by": null,
   "checked_on": null,
   "planned_for": "5.6c"
