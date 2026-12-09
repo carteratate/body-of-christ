@@ -415,6 +415,9 @@ for _div in ("v", "vi", "vii"):
 for _div in ("iii", "iv", "v"):
     DOCUMENTS[f"church-fathers/npnf107/{_div}"] = {
         "certainty": "genuine", "basis": f"{R1}, 5.6a addendum (Augustine, NPNF1-07)"}
+# NPNF1-08: the Expositions on the Psalms, undoubted.
+DOCUMENTS["church-fathers/npnf108/ii"] = {
+    "certainty": "genuine", "basis": f"{R1}, 5.6a addendum (Augustine, NPNF1-08)"}
 # NPNF1-14: the homilies on John (Antioch, c. 391) and Hebrews (Constantinople), undoubted.
 for _div in ("iv", "v"):
     DOCUMENTS[f"church-fathers/npnf114/{_div}"] = {

@@ -3586,6 +3586,24 @@
   "planned_for": null
  },
  {
+  "work": "Expositions on the Book of Psalms",
+  "author": "Augustine",
+  "collection": "church-fathers",
+  "source_path": "church-fathers/npnf108.xml",
+  "document_id": "282e26ed-f388-544c-9b52-0b841b64fbd0",
+  "edition": "NPNF 1st series vol. 8 (Christian Literature Company, 1888); abridged by its editor",
+  "translator": "The Oxford translation; condensed by A. Cleveland Coxe",
+  "first_published": 1888,
+  "source_url": "https://ccel.org/ccel/s/schaff/npnf108.xml",
+  "status": "pd-us-pre-1931",
+  "rights_holder": null,
+  "renewal_search": null,
+  "credit_line": "Sourced via CCEL.org",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null
+ },
+ {
   "work": "A Treatise to Prove that No One Can Harm the Man Who Does Not Injure Himself",
   "author": "John Chrysostom",
   "collection": "church-fathers",
