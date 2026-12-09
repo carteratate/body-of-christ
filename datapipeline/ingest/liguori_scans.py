@@ -104,9 +104,13 @@ _NUMBERED = re.compile(r"^([IVX]+)\.\s*—\s*(.+?)\.?$")
 # The italic line under the Motives' title, naming where they are taken from.
 _TAKEN_FROM = re.compile(r"^Taken from St\. Liguori[’']s Instructions")
 
-# A note call: a mark (*, †) set after a word, which `_MARKS` takes off.
+# A note call: a mark (*, †) set after a word, which `_MARKS` takes off; a section sign
+# ("parol. i. § 6.") is the text's own.
+_CALL_MARKS = re.compile(_MARKS.pattern.replace("§", ""))
+
+
 def strip_calls(text: str) -> str:
-    return re.sub(r"[ ]{2,}", " ", _MARKS.sub(_mark, text)).strip()
+    return re.sub(r"[ ]{2,}", " ", _CALL_MARKS.sub(_mark, text)).strip()
 
 
 def _close_marks(text: str, quote: str) -> str:
@@ -127,8 +131,10 @@ def _close_marks(text: str, quote: str) -> str:
             continue
         before = text[i - 1] if i else " "
         after = text[i + 1] if i + 1 < len(text) else " "
-        loose_before = before in " —([" or i == 0
-        loose_after = after in " —)" or i + 1 == len(text)
+        # A mark of the other kind beside it counts as a space ('utter.'" , ' "eye').
+        other = "'" if quote == '"' else '"'
+        loose_before = before in " —([" + other or i == 0
+        loose_after = after in " —)" + other or i + 1 == len(text)
         if not loose_before and not loose_after:
             opens = None
         elif loose_before and not loose_after:

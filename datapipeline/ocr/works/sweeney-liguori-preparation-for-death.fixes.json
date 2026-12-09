@@ -19177,5 +19177,11 @@
   "find": "the principal\n\n*6cate of the dying man,]",
   "replace": "the principal advocate of the dying man,]",
   "why": "p. 396: false paragraph break; 'advocate' garbled by a pencil stroke over it."
+ },
+ {
+  "passage": "0367",
+  "find": "St. Vincent Ferror asserts",
+  "replace": "St. Vincent Ferrer asserts",
+  "why": "p. 342: the print reads 'Ferror', a wrong-letter slip; the book prints 'Ferrer' three times elsewhere (review finding). Checked against the page image."
  }
 ]

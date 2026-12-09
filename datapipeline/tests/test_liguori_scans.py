@@ -44,6 +44,15 @@ def test_the_object_and_the_considerations():
     assert 'Consider that "worms shall be thy covering," and continue.' in first.paragraphs
 
 
+@pytest.mark.parametrize("ocr, clean", [
+    # A single mark beside a double one (a quotation inside a quotation) closes or opens.
+    ("""he says, " 'Eye hath not seen.' " And""", """he says, "'Eye hath not seen.'" And"""),
+    ("""he says, " 'Whither shall I fly? ' " And""", """he says, "'Whither shall I fly?'" And"""),
+])
+def test_quotation_marks_inside_quotations(ocr, clean):
+    assert L._close_up(ocr) == clean
+
+
 def test_the_pieces_after_the_considerations():
     data = _data(["FIRST CONSIDERATION.", "TITLE.", "FIRST POINT.", "Text.",
                   "END OF THE PREPARATION FOR DEATH.", "PROTESTATION OF DEATH.",
@@ -81,4 +90,5 @@ def test_preparation_for_death_builds_from_its_checked_text():
     assert all(page for p in doc.passages for page in p.metadata["pages"])
     for p in doc.passages:
         assert not problems(p.content, (p.metadata or {}).get("headings", [])), p.anchor
-        assert not any(mark in p.content for mark in ("^", "|", "*", "†", "‡", "§")), p.anchor
+        assert not any(mark in p.content for mark in ("^", "|", "*", "†", "‡")), p.anchor
+    assert "parol. i. § 6." in text
