@@ -2041,4 +2041,10 @@ def test_npnf203_builds_rufinus_before_401(npnf203_docs):
     creed = rufinus["vi.xiii"]
     labels = list(dict.fromkeys(p.chapter_label for p in creed.passages))
     assert labels[:3] == ["Section 1", "Section 2", "Section 3. I Believe in God the Father Almighty"]
+    # The number once, though many div titles repeat it (and one misspells it).
+    assert not [label for label in labels if label.count("Sect") > 1]
+    assert "Section 27" in labels
+    # A short work's label is its title, not the volume's heading over it.
+    assert rufinus["vi.v"].passages[0].chapter_label == (
+        "Preface to the Translation of Pamphilus's Defence of Origen")
     assert rufinus["vi.ix"].passages[0].content.startswith("1. It has been brought to my knowledge")

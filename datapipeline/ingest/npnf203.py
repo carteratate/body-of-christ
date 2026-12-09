@@ -101,6 +101,10 @@ def _carried(elem, parent) -> int:
     return count
 
 
+_REPEATED_NUMBER = re.compile(r"^Secti?(?:on|no)\s+\d+\.?\s*")
+_RUFINUS_TITLES = {div: title for div, title, _ in RUFINUS if div != "vi.xiii"}
+
+
 def head(elem, parent_map) -> Head:
     """The number, title and head lines of a chapter of NPNF2-03's works read here."""
     blocks = [b for b in direct_blocks(elem) if _text(b)]
@@ -120,8 +124,14 @@ def head(elem, parent_map) -> Head:
         # there: each without one follows the last numbered before it (Book II prints its
         # chapters 26 to 32 only as an editor's note, so the div after them is numbered 33).
         number = f"{elem.get('type')} {n or _carried(elem, parent)}"
-        if title == number:
-            title = ""                  # "Section 2": the number is all its title says
+        # Many of the Creed's div titles repeat the number ("Section 4. I Believe…", once
+        # misspelt "Sectino 27"); the label prints it once.
+        title = _REPEATED_NUMBER.sub("", title)
+    if elem.get("id") in _RUFINUS_TITLES:
+        # A short work of Rufinus's is one passage or a few under one head: the label is
+        # the work's title, not the volume's heading ("Translation of Pamphilus' Defence
+        # of Origen", which reads as Pamphilus's own text).
+        title = _RUFINUS_TITLES[elem.get("id")]
     for b in lines:
         if (m := _CHAPTER.match(_text(b))):
             number = f"Chapter {m.group(1)}"
