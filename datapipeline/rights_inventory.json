@@ -4145,10 +4145,10 @@
  },
  {
   "work": "Lives of Illustrious Men",
-  "author": "Gennadius of Marseilles",
+  "author": "Jerome",
   "collection": "church-fathers",
   "source_path": "church-fathers/npnf203.xml",
-  "document_id": "76281ca1-3544-51ae-9b5a-10655227fe1d",
+  "document_id": "790f0252-2d8e-5936-a850-045d4b2bd864",
   "edition": "NPNF2 vol. 3, Theodoret, Jerome, Gennadius, Rufinus: Historical Writings, ed. Philip Schaff and Henry Wace (New York: Christian Literature Publishing, 1892); trans. Ernest Cushing Richardson (the Lives) and W. H. Fremantle (the Apology and the letter)",
   "translator": "Ernest Cushing Richardson",
   "first_published": 1892,
@@ -4162,11 +4162,11 @@
   "planned_for": null
  },
  {
-  "work": "Lives of Illustrious Men",
-  "author": "Jerome",
+  "work": "Lives of Illustrious Men, Continued from Jerome",
+  "author": "Gennadius of Marseilles",
   "collection": "church-fathers",
   "source_path": "church-fathers/npnf203.xml",
-  "document_id": "790f0252-2d8e-5936-a850-045d4b2bd864",
+  "document_id": "ff56c2dd-0fa5-5cc8-8541-2b987f63d853",
   "edition": "NPNF2 vol. 3, Theodoret, Jerome, Gennadius, Rufinus: Historical Writings, ed. Philip Schaff and Henry Wace (New York: Christian Literature Publishing, 1892); trans. Ernest Cushing Richardson (the Lives) and W. H. Fremantle (the Apology and the letter)",
   "translator": "Ernest Cushing Richardson",
   "first_published": 1892,

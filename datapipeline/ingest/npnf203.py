@@ -26,7 +26,8 @@ FILE = "npnf203.xml"
 # The works read, by div: (title, author).
 WORKS = (
     ("v.iii", "Lives of Illustrious Men", "Jerome"),
-    ("v.iv", "Lives of Illustrious Men", "Gennadius of Marseilles"),
+    # Gennadius's continuation, titled so the two works do not share a title.
+    ("v.iv", "Lives of Illustrious Men, Continued from Jerome", "Gennadius of Marseilles"),
     ("vi.x", "Letter to John of Jerusalem concerning Rufinus", "Pope Anastasius I"),
     ("vi.xii", "Apology against Rufinus", "Jerome"),
 )
