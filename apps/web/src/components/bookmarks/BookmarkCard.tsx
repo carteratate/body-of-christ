@@ -19,7 +19,7 @@ import { certaintyTag, formatAttribution, formatDate, sourceCreditOf, withoutAut
 import { parseTombstone } from "@/lib/corpus-lifecycle";
 import { PassageNotes, PassageText } from "@/components/common/PassageText";
 import { RejectedVoice } from "@/components/common/RejectedVoice";
-import { voiceCaption } from "@/lib/passageRole";
+import { voiceCaption, voiceCopyLabel } from "@/lib/passageRole";
 
 const NOTE_MAX = 3000;
 
@@ -85,7 +85,6 @@ export function BookmarkCard({ bookmark, token, onRemove, onNoteUpdated, showToa
     : null;
   // A position the document rejects (2.4d): labelled above the text and in the copy.
   const voice = voiceCaption(source);
-  const rejected = voice?.label ?? null;
   // A removed passage shows why, and no text; the user's note stays (2.4a, 2.4b).
   const tombstone = bookmark.status === "removed" ? parseTombstone(bookmark.tombstone) : null;
 
@@ -107,7 +106,8 @@ export function BookmarkCard({ bookmark, token, onRemove, onNoteUpdated, showToa
     const notes = footnotes.length ? `\n\n${footnotesCopyText(footnotes)}` : "";
     const body = footnotes.length ? contentWithMarkers(content, footnotes) : stripVerseMarkers(content);
     const attributed = copiedAttribution ? `${displayReference} (${copiedAttribution})` : displayReference;
-    const cited = rejected ? `${attributed} [${rejected}]` : attributed;
+    const bracket = voiceCopyLabel(voice, source.author);
+    const cited = bracket ? `${attributed} [${bracket}]` : attributed;
     // The collection's name, as on the card; a bookmark can carry an old key (5.1b.2).
     const text = `${body} — ${cited} (${collectionMeta?.label ?? collection})${notes}${credited}`;
     if (navigator.clipboard) {

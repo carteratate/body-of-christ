@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { displayRole, opensWithRole, rejectedLabel, voiceCaption } from "./passageRole";
+import { displayRole, opensWithRole, rejectedLabel, voiceCaption, voiceCopyLabel, voiceSays } from "./passageRole";
 
 describe("displayRole", () => {
   it("names a Summa objection, which reads as a flat assertion without it", () => {
@@ -87,5 +87,22 @@ describe("voiceCaption", () => {
       .toEqual({ voice: "condemned", label: "Document by a condemned writer" });
     expect(voiceCaption({ voice: null, unit_label: "Objection 1" })).toBeNull();
     expect(voiceCaption({ voice: "heretic", unit_label: "x" })).toBeNull();
+  });
+});
+
+describe("voiceCopyLabel", () => {
+  it("keeps a rejected position's label alone", () => {
+    expect(voiceCopyLabel({ voice: "rejected", label: "Objection 1" }, "Thomas Aquinas")).toBe("Objection 1");
+  });
+
+  it("adds the caption's words to a condemned writer's document (Carter, 10 Dec 2026)", () => {
+    const caption = { voice: "condemned" as const, label: "Letter of Arius to Eusebius of Nicomedia" };
+    expect(voiceCopyLabel(caption, "Sozomen")).toBe(
+      "Letter of Arius to Eusebius of Nicomedia · by a writer the Church condemned; recorded by Sozomen");
+    expect(voiceSays(caption, " ")).toBe("by a writer the Church condemned");
+  });
+
+  it("is null for a passage in neither voice", () => {
+    expect(voiceCopyLabel(null, "Sozomen")).toBeNull();
   });
 });

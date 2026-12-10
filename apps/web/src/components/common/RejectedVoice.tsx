@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { VoiceCaption } from "@/lib/passageRole";
+import { voiceSays, type VoiceCaption } from "@/lib/passageRole";
 
 /**
  * A passage in another voice, set off as someone else's words: a muted caption above, and
@@ -22,10 +22,7 @@ export function RejectedVoice({ caption, recordedBy = null, children }: {
   children: ReactNode;
 }) {
   if (!caption) return <>{children}</>;
-  const historian = recordedBy?.trim();
-  const says = caption.voice === "condemned"
-    ? `by a writer the Church condemned${historian ? `; recorded by ${historian}` : ""}`
-    : "a position the document rejects";
+  const says = voiceSays(caption, recordedBy);
   return (
     <>
       <p className="mb-1 text-xs text-brand-muted">

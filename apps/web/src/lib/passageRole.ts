@@ -85,3 +85,27 @@ export function voiceCaption(source: {
   if (source.voice !== "condemned") return null;
   return { voice: "condemned", label: source.unit_label?.trim() || "Document by a condemned writer" };
 }
+
+/**
+ * What the caption says after its label: "a position the document rejects", or "by a writer
+ * the Church condemned; recorded by Socrates Scholasticus" (`recordedBy`, the document's
+ * author; without one it stops after "condemned"). One wording for the caption and the
+ * copied citation.
+ */
+export function voiceSays(caption: VoiceCaption, recordedBy?: string | null): string {
+  if (caption.voice === "rejected") return "a position the document rejects";
+  const historian = recordedBy?.trim();
+  return `by a writer the Church condemned${historian ? `; recorded by ${historian}` : ""}`;
+}
+
+/**
+ * The bracket a copied citation carries for a passage in another voice: a rejected
+ * position's label alone, which says what it is ("Condemned proposition 10"), or a
+ * condemned writer's document with the caption's words, since its label is only the
+ * document's name (Carter, 10 Dec 2026).
+ */
+export function voiceCopyLabel(caption: VoiceCaption | null, recordedBy?: string | null): string | null {
+  if (!caption) return null;
+  if (caption.voice === "rejected") return caption.label;
+  return `${caption.label} · ${voiceSays(caption, recordedBy)}`;
+}

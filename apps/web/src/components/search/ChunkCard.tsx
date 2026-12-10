@@ -20,7 +20,7 @@ import {
 import { AttachedPassage } from "./AttachedPassage";
 import { RelevanceExplanation } from "./RelevanceExplanation";
 import { canonicalCollectionKey, getCollectionMeta } from "@/lib/collections";
-import { displayRole, opensWithRole, voiceCaption } from "@/lib/passageRole";
+import { displayRole, opensWithRole, voiceCaption, voiceCopyLabel } from "@/lib/passageRole";
 import { RejectedVoice, RoleCaption } from "@/components/common/RejectedVoice";
 import { stripVerseMarkers } from "@/lib/verse-markers";
 import { contentWithMarkers, footnotesCopyText, parseFootnotes } from "@/lib/footnotes";
@@ -312,7 +312,9 @@ function CurrentChunkCard({ result, index, searchId, token, isGuest = false, onE
       ? `${primaryReference} (${attribution})` : primaryReference;
     // The role goes in the citation, not the body: the body is the passage as written,
     // and the clipboard is the one place this text leaves the app entirely.
-    const cited = rejected ? `${citation} [${rejected}]` : role ? `${citation}, ${role}` : citation;
+    // A condemned writer's document carries the caption's words too (Carter, 10 Dec 2026).
+    const bracket = voiceCopyLabel(voice, author);
+    const cited = bracket ? `${citation} [${bracket}]` : role ? `${citation}, ${role}` : citation;
     // The rights holder's credit travels with the text (the USCCB requires it after
     // any Catechism excerpt). With a 4.4 card, only the required notice does.
     const copyCredit = copiedCredit(card, sourceCredit);
