@@ -329,7 +329,8 @@ Carter approved every result on 15 Nov 2026 (Decision log "Cyprian's corresponde
 | Work or letters | Result | Basis |
 |---|---|---|
 | *On the Holy Spirit*, the *Hexaemeron*, every letter of Basil's (Letter 1 and his letters to Libanius included) | include | Limit 2 (Doctor). Dates for the facts: *On the Holy Spirit* about 375 (Quasten p. 231); the *Hexaemeron* before 370 (pp. 238-239) |
-| Letters 336, 338, 340, 341, 343, 345 to 347, 349, 352, 354, 355, 357, 358 (Libanius to Basil) | exclude | Libanius was "un pagano declarado" (Quasten p. 245): not a Christian |
+| Letters 336, 338, 340, 341, 343, 345, 346, 349, 352, 354, 355, 357, 358 (Libanius to Basil) | exclude | Libanius was "un pagano declarado" (Quasten p. 245): not a Christian |
+| Letter 347 (printed as Libanius to Basil) | exclude | the sophist Stagirius's letter to Gregory of Nyssa (Pasquali 26; Silvas, *Gregory of Nyssa: The Letters*, 2007, who calls him possibly not a Christian); errors fall toward exclusion (Carter, 7 Dec 2026) |
 | Letters 39 and 40 (Julian to Basil) | exclude | In the name of the emperor Julian, who had abandoned the faith (the testimony of the Fathers). Quasten (p. 248) calls the Julian correspondence (39 to 41, 360) spurious; errors fall toward exclusion. **For Carter** |
 | Letter 8, to the Caesareans | include (Carter's decision) | By Evagrius Ponticus (Bousset, Melcher; Quasten p. 247; Fedwick, Spuria), whom the Second Council of Nicaea's definition condemns by name ("the mythical speculations of Origen, Evagrius and Didymus", vendored `councils/ecum-07-second-council-of-nicaea.html`). Limit 1 would leave it out; Carter kept it on 24 Nov 2026, credited to Evagrius with a note (Decision log "Basil's Letter 8 (5.6a)") |
 | Every other letter | include | Basil's (limit 2), or another writer's presumed in communion |
@@ -340,11 +341,12 @@ Carter approved every result on 15 Nov 2026 (Decision log "Cyprian's corresponde
 |---|---|---|
 | 10, 38 (CPG 3196), 189 | Gregory of Nyssa | disputed |
 | 16 (an extract of his *Against Eunomius*) | Gregory of Nyssa | genuine |
+| 348 and 342 (printed as Basil to Libanius: Gregory's Letter 27, to Stagirius, and the first part of his Letter 28; Pasquali; Maas 1912, Quasten p. 315; Silvas 2007) | Gregory of Nyssa | genuine (Carter, 7 Dec 2026) |
 | 47 (about Basil; the Benedictines give it to Gregory's father, in his son's hand), 169, 170, 171 | Gregory of Nazianzus (Fedwick) | disputed |
 | 167 (Gregory's Letter 66) | retired as a duplicate: Gregory's own copy is built from NPNF2-07 (Decision log, 24 Nov 2026) | |
 | 187 ("Antipater to Basil") | Antipater, governor of Cappadocia | genuine |
-| 335, 337, 339, 344 (Fedwick's Dubia), 342 (Fedwick's Spuria; Quasten counts 335 to 346 authentic) | Basil | disputed |
-| 41 to 45, 50, 81, 197 §2 (Cavallin), 348, 350, 351, 353, 356, 359, 366 (extracts of Clement's *Stromata*) | Pseudo-Basil | pseudonymous (rule B keeps them: no source names their writers heretics) |
+| 335, 337, 339, 344 (Fedwick's Dubia; Quasten counts 335 to 346 authentic) | Basil | disputed |
+| 41 to 45, 50, 81, 197 §2 (Cavallin), 350, 351, 353, 356, 359, 366 (extracts of Clement's *Stromata*) | Pseudo-Basil | pseudonymous (rule B keeps them: no source names their writers heretics) |
 | 360, on images | Pseudo-Basil | pseudonymous; spurious (Quasten), but the Second Council of Nicaea quoted it, so rule D keeps it |
 
 Letters 166 and 321 are Gregory of Nazianzus's too (Fedwick), and Letters 361 to 365 (the Apollinarius correspondence and the letter to Theodosius) are disputed or spurious, but NPNF2-08 prints none of their text, so nothing is built. Quasten (p. 247) reports Schäfer's doubts on Letters 53 and 54 as one scholar's; they stay Basil's.

@@ -37322,15 +37322,15 @@
     "work_key": "ix.cccxxxvii",
     "ordinal": 307,
     "title": "Letter CCCXLII",
-    "author": "Basil",
-    "certainty": "disputed",
-    "attribution_note": "Its attribution to Basil is doubtful.",
+    "author": "Gregory of Nyssa",
+    "certainty": "genuine",
+    "attribution_note": "The first part of Gregory of Nyssa's Letter 28 (Pasquali), transmitted among Basil's letters as a letter to Libanius.",
     "notes": null,
     "date_display": null,
     "year": null,
     "genre": null,
     "clavis_ref": null,
-    "basis": "Quasten, Patrología II (BAC 1978), pp. 244-249; Fedwick (1981), Dubia and Spuria"
+    "basis": "A. M. Silvas, Gregory of Nyssa: The Letters (Brill, 2007), Letters 26 to 28; Quasten, Patrología II (BAC 1978), p. 315 (Maas)"
    },
    {
     "work_key": "ix.cccxxxviii",
@@ -37402,15 +37402,15 @@
     "work_key": "ix.cccxliii",
     "ordinal": 313,
     "title": "Letter CCCXLVIII",
-    "author": "Pseudo-Basil",
-    "certainty": "pseudonymous",
-    "attribution_note": "Transmitted among Basil's letters, but not his.",
+    "author": "Gregory of Nyssa",
+    "certainty": "genuine",
+    "attribution_note": "Gregory of Nyssa's Letter 27 (Pasquali), to the sophist Stagirius, transmitted among Basil's letters as a letter to Libanius.",
     "notes": null,
     "date_display": null,
     "year": null,
     "genre": null,
     "clavis_ref": null,
-    "basis": "Fedwick (1981), The Works of Basil of Caesarea, Spuria; Quasten, Patrología II (BAC 1978), pp. 244-249"
+    "basis": "A. M. Silvas, Gregory of Nyssa: The Letters (Brill, 2007), Letters 26 to 28; Quasten, Patrología II (BAC 1978), p. 315 (Maas)"
    },
    {
     "work_key": "ix.cccxliv",

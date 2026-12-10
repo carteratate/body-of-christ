@@ -800,6 +800,20 @@ def test_basil_letter_8_is_credited_to_evagrius_and_its_ids_are_retired():
     assert "Second Council of Nicaea" in work["attribution_note"]
 
 
+def test_basil_letters_348_and_342_are_gregory_of_nyssas_and_347_stays_out():
+    # Silvas (2007): Letters 348 and 342 are Gregory of Nyssa's Letters 27 and 28 (in part),
+    # 347 the sophist Stagirius's (Carter, 7 Dec 2026).
+    import json
+    from scripts.npnf_registry import EXCLUDED
+    entry = next(w for w in json.load(open(os.path.join(
+        os.path.dirname(os.path.dirname(__file__)), "registry", "works.json")))
+        if w["work_id"] == "church-fathers/npnf208/ix")
+    authors = {x["work_key"]: x["author"] for x in entry["works"]}
+    assert authors["ix.cccxliii"] == "Gregory of Nyssa"            # Letter 348
+    assert authors["ix.cccxxxvii"] == "Gregory of Nyssa"           # Letter 342
+    assert "Stagirius" in EXCLUDED["npnf208.xml"]["ix.cccxlii"][1]     # Letter 347, left out
+
+
 def test_basil_letter_from_antipater_is_credited_to_him(basil):
     work = next(w for w in basil["npnf208.xml#ix"].works if w.work_key == "ix.clxxxviii")
     assert work.author == "Antipater"

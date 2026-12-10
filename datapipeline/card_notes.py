@@ -401,6 +401,16 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
     "Some passages are omitted: the translators left them in Latin and no public-domain "
     "English translation exists.": (LATIN_OMITTED,),
     # 5.6a's labels on Basil's letters. The header names the writer and the certainty.
+    # Letters 348 and 342, Gregory of Nyssa's (Decision log "Mislabelled letters in Basil's
+    # volume (5.6a)"): the header names him, so the card says where the letter stood.
+    "Gregory of Nyssa's Letter 27 (Pasquali), to the sophist Stagirius, transmitted among "
+    "Basil's letters as a letter to Libanius.": (caution(
+        "authorship", "His Letter 27 (Pasquali), to the sophist Stagirius, transmitted among "
+                      "Basil's letters as a letter to Libanius."),),
+    "The first part of Gregory of Nyssa's Letter 28 (Pasquali), transmitted among Basil's "
+    "letters as a letter to Libanius.": (caution(
+        "authorship", "The first part of his Letter 28 (Pasquali), transmitted among Basil's "
+                      "letters as a letter to Libanius."),),
     "Transmitted among Basil's letters, but not his.": (),
     "Transmitted among Basil's letters; scholars now assign it to Gregory of Nyssa.": (
         caution("authorship", "Transmitted among Basil's letters."),),
