@@ -750,9 +750,9 @@
    "pct": 99.89
   },
   "church-fathers/anf09.xml": {
-   "body_chars": 71598,
-   "covered_chars": 71598,
-   "pct": 100.0
+   "body_chars": 112191,
+   "covered_chars": 112154,
+   "pct": 99.97
   },
   "church-fathers/apostolic fathers.xml": {
    "body_chars": 2065866,
@@ -3457,6 +3457,31 @@
   "medieval/../theologians/pg57192.txt": {
    "body_chars": 260242,
    "covered_chars": 260242,
+   "pct": 100.0
+  },
+  "church-fathers/bede-history.xml": {
+   "body_chars": 608540,
+   "covered_chars": 597483,
+   "pct": 98.18
+  },
+  "church-fathers/anf03.xml": {
+   "body_chars": 838240,
+   "covered_chars": 838240,
+   "pct": 100.0
+  },
+  "church-fathers/npnf107.xml": {
+   "body_chars": 2463774,
+   "covered_chars": 2463443,
+   "pct": 99.99
+  },
+  "church-fathers/npnf108.xml": {
+   "body_chars": 3414031,
+   "covered_chars": 3412912,
+   "pct": 99.97
+  },
+  "church-fathers/npnf211.xml": {
+   "body_chars": 2331977,
+   "covered_chars": 2331977,
    "pct": 100.0
   }
  },

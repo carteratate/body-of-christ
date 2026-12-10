@@ -131,6 +131,38 @@ FATHERS_DATES = {
     _CF + "npnf206/vi.vii": (406, "406", "III (Spanish), Jerome, pp. 282-283"),
     _CF + "npnf206/vi.viii": (397, "397", "III (Spanish), Jerome, pp. 280-281"),
     _CF + "npnf206/vi.ix": (415, "415", "III (Spanish), Jerome, pp. 282-283"),
+    # NPNF2-11 (5.6a part 2): Quasten vol. IV, read in the Spanish edition (Patrología III,
+    # BAC 1981). The Institutes come before the Conferences, whose first part followed
+    # Castor's death in 425 or 426; the second was finished in 427, the third in 428-429.
+    # Sulpicius Severus: Quasten dates the Life, the letters and the Chronicle; the
+    # Dialogues he does not.
+    _CF + "npnf211/ii.ii": (397, "397; published 400", "III (Spanish), Sulpicius Severus, "
+                            "p. 657"),
+    _CF + "npnf211/ii.iii": (397, "397 and 398", "III (Spanish), Sulpicius Severus, p. 659"),
+    _CF + "npnf211/ii.vi": (404, "finished 404 or later", "III (Spanish), Sulpicius Severus, "
+                            "p. 656"),
+    _CF + "npnf211/iii": (434, "434", "III (Spanish), Vincent of Lérins, p. 663"),
+    _CF + "npnf211/iv.iii": (420, "between 420 and 426", "III (Spanish), John Cassian, "
+                             "pp. 616-619"),
+    _CF + "npnf211/iv.iv": (425, "425 to 429", "III (Spanish), John Cassian, p. 619"),
+    _CF + "npnf211/iv.vii": (430, "430", "III (Spanish), John Cassian, p. 621"),
+    # ANF IX (5.6a): Quasten vol. I (Spanish), the Apology addressed to Hadrian (Eusebius);
+    # the Scillitan martyrs' trial dated by its record.
+    _CF + "anf09/xiii": (117, "under Hadrian (117 to 138)", "I (Spanish), Aristides, p. 192"),
+    _CF + "anf09/xiv": (180, "180", "I (Spanish), The Acts of the Scillitan Martyrs, p. 180"),
+    # ANF III (5.6a): Quasten vol. II (Spanish I), Tertullian.
+    _CF + "anf03/iv.iii": (197, "197", "I (Spanish), Tertullian, pp. 555-556"),
+    _CF + "anf03/iv.v": (197, "197 (or 202)", "I (Spanish), Tertullian, pp. 591-592"),
+    _CF + "anf03/iv.viii": (197, "197", "I (Spanish), Tertullian, pp. 555-556"),
+    _CF + "anf03/iv.x": (197, "197", "I (Spanish), Tertullian, pp. 564-565"),
+    _CF + "anf03/v.iii": (200, "c. 200", "I (Spanish), Tertullian, pp. 570-571"),
+    _CF + "anf03/v.v": (200, "200", "I (Spanish), Tertullian, pp. 575-576"),
+    _CF + "anf03/vi.ii": (203, "203", "I (Spanish), Tertullian, pp. 598-599"),
+    _CF + "anf03/vi.iii": (198, "198 to 200", "I (Spanish), Tertullian, pp. 577-578"),
+    _CF + "anf03/vi.iv": (198, "198 to 200", "I (Spanish), Tertullian, pp. 594-595"),
+    _CF + "anf03/vi.v": (197, "197 (or 202)", "I (Spanish), Tertullian, pp. 589-590"),
+    _CF + "anf03/vi.vii": (200, "200 to 203", "I (Spanish), Tertullian, pp. 596-597"),
+    _CF + "anf03/vi.vi": (203, "203", "I (Spanish), The Passion of Perpetua and Felicitas, p. 179"),
     _CF + "apostolic-fathers/ii.ii": (96, "c. 96", "I, Clement of Rome"),
     _CF + "apostolic-fathers/iv.ii": (110, "c. 110 to 135",
                                       "I, Polycarp (Harrison's two letters)"),
@@ -283,6 +315,17 @@ FATHERS_DATES = {
     _CF + "npnf106/vi": (400, "c. 400", "III (Spanish), Augustine, p. 451"),
     _CF + "npnf106/vii": (391, "391 to 430, preached over nearly forty years",
                           "III (Spanish), Augustine, p. 475"),
+    # NPNF1-07 (Quasten III, Spanish, pp. 425, 472 and 473): the Tractates on John, whose
+    # dates are disputed (1-54 and 55-124 placed between 406 and 420); the homilies on 1 John
+    # at one Easter between 413 and 418; the Soliloquies at Cassiciacum.
+    _CF + "npnf107/iii": (406, "406 to 420 (the dates are disputed)", "III (Spanish), Augustine, p. 472"),
+    _CF + "npnf107/iv": (413, "one Easter between 413 and 418", "III (Spanish), Augustine, p. 473"),
+    _CF + "npnf107/v": (386, "November 386 to March 387, at Cassiciacum",
+                        "III (Spanish), Augustine, p. 425"),
+    # NPNF1-08 (Quasten III, Spanish, p. 474): the Expositions on the Psalms, from 392
+    # (Psalms 1-32) to 416, or after 422 for Psalm 118 (here CXIX).
+    _CF + "npnf108/ii": (392, "392 to 416, or after 422 for Psalm 118 (CXIX)",
+                         "III (Spanish), Augustine, p. 474"),
     _CF + "npnf114/v": (403, "403 or 404", "II (Spanish), John Chrysostom, p. 500"),
     _CF + "npnf113/v.vi": (381, "between 381 and 398", "II (Spanish), John Chrysostom, p. 500"),
     # 5.6c: Cyril on S. John, "antes del año 429"; Quasten gives Jouassard's dating, begun
@@ -318,6 +361,8 @@ FATHERS_DATES = {
     _CF + "npnf209/ii.vi.ii": (361, "c. 361 to 367", "III (Spanish), Hilary of Poitiers, "
                                                     "pp. 56-59"),
     _CF + "npnf209/iii.iv": (743, "c. 743 to 754", "Schaff-Herzog, John of Damascus"),
+    # Bede finished the History in 731, as he says in its last chapter (V 24).
+    _CF + "bede-history/v": (731, "731", "Bede, Ecclesiastical History V 24"),
     # NPNF2-05 (5.6a part 2): Quasten vol. III, read in the Spanish edition (Patrología II,
     # BAC 1978), else the volume's own table of dates.
     _CF + "npnf205/viii.i": (380, "c. 380 to 383", "II (Spanish), Gregory of Nyssa, p. 286"),
@@ -334,6 +379,10 @@ FATHERS_DATES = {
     _CF + "npnf205/xi.ii": (385, "c. 385", "II (Spanish), Gregory of Nyssa, p. 291"),
     _CF + "npnf205/xii.ii": (381, "381", "II (Spanish), Gregory of Nyssa, p. 310"),
     _CF + "npnf205/xii.iii": (383, "probably 383", "II (Spanish), Gregory of Nyssa, p. 308"),
+    # 5.6a: Chrysostom's Four Discourses on Lazarus, preached at Antioch (Discourse I's
+    # heading). Quasten dates no discourse; his preaching there ran from 386 to 398.
+    _CF + "fourdiscoursesc00johngoog-four-discourses-on-lazarus": (
+        386, "at Antioch, between 386 and 398", "II (Spanish), John Chrysostom, p. 502"),
 }
 # Works inside a container, by (work_id, work_key), as FATHERS_DATES.
 FATHERS_WORK_DATES = {
@@ -376,7 +425,7 @@ _LETTER = ("apostolic-fathers/ii.ii", "apostolic-fathers/iii.ii", "apostolic-fat
                                       "xxv.iii.iv")))
 _TREATISE = (*(f"npnf104/{k}" for k in ("iv.iv", "iv.v", "iv.vi", "iv.vii", "iv.viii",
                                           "iv.ix", "iv.x", "v.iv", "v.v")),
-             "npnf106/vi",
+             "npnf106/vi", "npnf107/v",
              *(f"npnf105/{k}" for k in ("x", "xi", "xii", "xiii", "xiv", "xv", "xvi", "xvii",
                                           "xviii", "xix", "xx", "xxi.ii", "xxi.iii")),
              "apostolic-fathers/viii.ii", "apostolic-fathers/viii.iii",
@@ -406,16 +455,27 @@ _TREATISE = (*(f"npnf104/{k}" for k in ("iv.iv", "iv.v", "iv.vi", "iv.vii", "iv.
 FATHERS_GENRES = {
     **{_CF + k: "letter" for k in _LETTER},
     _CF + "npnf206/v": "letter",
+    **{_CF + f"npnf211/{k}": "treatise" for k in ("iii", "iv.iii", "iv.iv", "iv.vii")},
+    **{_CF + f"npnf211/{k}": "letter" for k in ("ii.iii", "ii.v")},
+    _CF + "npnf211/ii.iv": "treatise",
+    **{_CF + f"npnf211/{k}": "other" for k in ("ii.ii", "ii.vi")},
+    _CF + "anf09/xiii": "treatise",
+    _CF + "anf09/xiv": "other",
+    **{_CF + f"anf03/{k}": "treatise" for k in ("iv.iii", "iv.v", "iv.viii", "iv.x", "v.iii",
+                                                "v.v", "v.xi", "vi.ii", "vi.iii", "vi.iv",
+                                                "vi.v", "vi.vii")},
+    _CF + "anf03/vi.vi": "other",
     **{_CF + f"npnf206/vi.{k}": "treatise" for k in ("iv", "v", "vi", "vii", "viii", "ix")},
     **{_CF + f"npnf206/vi.{k}": "other" for k in ("i", "ii", "iii")},
     **{_CF + k: "treatise" for k in _TREATISE},
     **{_CF + k: "commentary" for k in ("third-fourth-century/vi.ii", "third-century-3/iv.iv",
                                        "npnf110/iii", "npnf111/vi", "npnf111/vii",
                                        "npnf112/iv", "npnf112/v",
-                                       "npnf114/iv", "npnf114/v", "npnf106/v",
+                                       "npnf114/iv", "npnf114/v", "npnf106/v", "npnf107/iii", "npnf107/iv", "npnf108/ii",
                                        *(f"npnf113/{d}" for d in ('iii.iii', 'iii.iv', 'iv.iii', 'iv.iv', 'iv.v', 'iv.vi', 'v.iii', 'v.iv', 'v.v', 'v.vi')),
                                        "npnf204/xi.ii",
                                        "commentaryongosp01cyri-commentary-on-john")},
+    _CF + "fourdiscoursesc00johngoog-four-discourses-on-lazarus": "sermon",
     **{_CF + f"fivetomesagainst47cyri-{k}": "treatise"
        for k in ("five-tomes-against-nestorius", "scholia-on-the-incarnation",
                  "that-christ-is-one", "against-diodore-and-theodore")},
@@ -447,6 +507,7 @@ FATHERS_GENRES = {
     _CF + "npnf209/ii.v.ii": "treatise",
     _CF + "npnf209/ii.vi.ii": "commentary",
     _CF + "npnf209/iii.iv": "treatise",
+    _CF + "bede-history/v": "other",
     _CF + "npnf203/v.iii": "other", _CF + "npnf203/v.iv": "other",
     _CF + "npnf203/vi.x": "letter", _CF + "npnf203/vi.xii": "treatise",
     **{_CF + f"npnf203/{d}": "treatise" for d in ("vi.vi", "vi.ix", "vi.xiii")},
@@ -542,6 +603,7 @@ TRANSLATION = {
                                    "Duckworth (1896)"),
     "church-fathers/npnf213.xml": "James Barmby (1898)",
     "church-fathers/dionysius-works.xml": "John Parker (1897 and 1899)",
+    "church-fathers/bede-history.xml": "A. M. Sellar, revising J. A. Giles (1907)",
     "church-fathers/confessions.xml": "E. B. Pusey (1838)",
     "medieval/consolation-of-philosophy.xml": "W. V. Cooper (1902)",
     "medieval/imitation-of-christ.xml": "Aloysius Croft and Harold Bolton (1940)",
@@ -560,6 +622,15 @@ _NEWMAN = "John Henry Newman, revised by Archibald Robertson (1892)"
 _ATKINSON = "Miles Atkinson, revised by Archibald Robertson (1892)"
 _BURGESS = "Henry Burgess, revised by Miss Payne Smith (1892)"
 TRANSLATION_BY_KEY = {
+    # ANF IX (5.6a): each work's title page.
+    "church-fathers/anf09.xml#xiii": "D. M. Kay (1896)",
+    "church-fathers/anf09.xml#xiv": "J. Armitage Robinson (1896)",
+    # ANF III (5.6a): each work's translator line.
+    **{f"church-fathers/anf03.xml#{k}": "S. Thelwall (1885)" for k in (
+        "iv.iii", "iv.v", "iv.x", "v.xi", "vi.ii", "vi.iii", "vi.iv", "vi.v", "vi.vii")},
+    **{f"church-fathers/anf03.xml#{k}": "Peter Holmes (1885)" for k in ("iv.viii", "v.iii",
+                                                                         "v.v")},
+    "church-fathers/anf03.xml#vi.vi": "R. E. Wallis (1885)",
     # NPNF2-13 (5.6a part 2): Gwynn revised every translation (his preface, 1898). The
     # Hymns on the Nativity XIV to XIX are Johnston's (`card_notes.PASSAGE_TRANSLATORS`).
     "church-fathers/npnf213.xml#iii.iv": _GWYNN.format("J. T. Sarsfield Stopford"),
@@ -575,6 +646,12 @@ TRANSLATION_BY_KEY = {
                                           "(1893)"
        for k in ("v", "vi.i", "vi.ii", "vi.iii", "vi.iv", "vi.v", "vi.vi", "vi.vii", "vi.viii",
                  "vi.ix", "vii")},
+    # NPNF2-11 (5.6a part 2): each part's title page.
+    **{f"church-fathers/npnf211.xml#{k}": "Alexander Roberts (1894)"
+       for k in ("ii.ii", "ii.iii", "ii.iv", "ii.v", "ii.v.i", "ii.v.ii", "ii.vi")},
+    "church-fathers/npnf211.xml#iii": "C. A. Heurtley (1894)",
+    **{f"church-fathers/npnf211.xml#{k}": "Edgar C. S. Gibson (1894)"
+       for k in ("iv.iii", "iv.iv", "iv.vii")},
     # NPNF1-11 (5.6a): the Oxford translations of Acts and Romans, revised by Stevens.
     "church-fathers/npnf111.xml#vi": ("J. Walker, J. Sheppard and H. Browne, revised by "
                                       "George B. Stevens (1889)"),
@@ -607,6 +684,12 @@ TRANSLATION_BY_KEY = {
     "church-fathers/npnf106.xml#v": "William Findlay, revised by D. S. Schaff (1888)",
     "church-fathers/npnf106.xml#vi": "S. D. F. Salmond, edited by M. B. Riddle (1888)",
     "church-fathers/npnf106.xml#vii": "R. G. MacMullen, edited by Philip Schaff (1888)",
+    # NPNF1-07 (5.6a): each work's title page.
+    "church-fathers/npnf107.xml#iii": "John Gibb and James Innes (1888)",
+    "church-fathers/npnf107.xml#iv": "H. Browne, revised by Joseph H. Myers (1888)",
+    "church-fathers/npnf107.xml#v": "Charles C. Starbuck (1888)",
+    # NPNF1-08 (5.6a): the title page.
+    "church-fathers/npnf108.xml#ii": "Oxford translation, condensed by A. Cleveland Coxe (1888)",
     "church-fathers/npnf114.xml#v": "T. Keble, revised by Frederic Gardiner (1890)",
     # NPNF1-13 (5.6a): the Oxford translations (each part's title page and preface).
     "church-fathers/npnf113.xml#iii.iii": "Oxford translation, revised by Gross Alexander (1889)",

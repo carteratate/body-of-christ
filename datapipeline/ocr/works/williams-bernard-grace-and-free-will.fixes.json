@@ -1,0 +1,1494 @@
+[
+ {
+  "passage": "0001",
+  "find": "THE TREATISE OF ST. BERNARD\n\nCONCERNING\n\nGRACE AND FREE WILL",
+  "replace": "THE TREATISE OF ST. BERNARD CONCERNING GRACE AND FREE WILL",
+  "why": "p. 1: the book's title is one heading; its three lines joined into one paragraph."
+ },
+ {
+  "passage": "0001",
+  "find": "C Brother Bernard",
+  "replace": "Brother Bernard",
+  "why": "p. 1: 'C' is a pencil mark above 'Abbat', not text; removed."
+ },
+ {
+  "passage": "0001",
+  "find": "be estab-\n\nlished.",
+  "replace": "be established.",
+  "why": "p. 1: 'established' broken at a line end with a false paragraph break; joined (the paragraph runs on to p. 2 with no indent)."
+ },
+ {
+  "passage": "0001",
+  "find": "saith: '' They",
+  "replace": "saith: \" They",
+  "why": "p. 2: opening double quote misread as two apostrophes."
+ },
+ {
+  "passage": "0001",
+  "find": "is needed^ together with the\n\ngrace of God",
+  "replace": "is needed, together with the grace of God",
+  "why": "p. 3: chapter title is one paragraph; the comma after 'needed' was misread as '^'."
+ },
+ {
+  "passage": "0003",
+  "find": "to do wliat I",
+  "replace": "to do what I",
+  "why": "p. 4: 'wliat' misread; print 'what'."
+ },
+ {
+  "passage": "0003",
+  "find": "but *' how to perform",
+  "replace": "but \" how to perform",
+  "why": "p. 4: opening double quote misread as *'."
+ },
+ {
+  "passage": "0003",
+  "find": "nothing,\" \"^ and",
+  "replace": "nothing,\" ^ and",
+  "why": "p. 4: stray quotation mark before note call 7; removed."
+ },
+ {
+  "passage": "0003",
+  "continues": true,
+  "why": "p. 3/4: starts mid-word ('pro-' / 'vided'); the paragraph runs on."
+ },
+ {
+  "passage": "0004",
+  "find": "to be saved.\" It followeth",
+  "replace": "to be saved.* It followeth",
+  "why": "p. 5: note call 2 misread as a closing quote (no quotation here); written as *."
+ },
+ {
+  "passage": "0004",
+  "find": "consent to tlie spirit",
+  "replace": "consent to the spirit",
+  "why": "p. 6: 'tlie' misread."
+ },
+ {
+  "passage": "0004",
+  "find": "attractions of the ilesh",
+  "replace": "attractions of the flesh",
+  "why": "p. 6: 'ilesh' misread."
+ },
+ {
+  "passage": "0004",
+  "find": "under anotlier name",
+  "replace": "under another name",
+  "why": "p. 6: 'anotlier' misread."
+ },
+ {
+  "passage": "0004",
+  "find": "\" Tlie wisdom",
+  "replace": "\" The wisdom",
+  "why": "p. 6: 'Tlie' misread."
+ },
+ {
+  "passage": "0004",
+  "find": "cannot be. other than",
+  "replace": "cannot be other than",
+  "why": "p. 6: stray speck read as a full stop before lower-case 'other'; removed."
+ },
+ {
+  "passage": "0005",
+  "find": "natural appe-\n\ntite, however",
+  "replace": "natural appetite, however",
+  "why": "pp. 7-8: 'appetite' broken at a line end with a false paragraph break; joined."
+ },
+ {
+  "passage": "0005",
+  "continues": true,
+  "why": "p. 6: starts mid-word ('con-' / 'sent'); the paragraph runs on."
+ },
+ {
+  "passage": "0006",
+  "find": "Siivim, Theol. I. Qu. Ixxx. Art. i. On the whole subject of appetite (ope|tj) \\\\\\<t Dc Aniina of Aristotle (III. I o ^r/r/. ) should be consulted. The sense-jierception, in its relation to appetite he calls (pavTaaia, to which elsewhere he refers as aiadr]cris ris aadevrjs; just as apj^etite does not enert;ize without sense-perception {opeKTiKouSe ovk aveu (pavraaias), so appetite is, as St. Bernard puts it, \" uis in animante \" (H (pauraaia 5e orav Kivfj, ov kiv^i avev op^^sws), moving the senses to self-gratification.\n\n^ \"Consensus nominal applicationem appetitiui motus ad aliquid praeexistens in potestate applicantis.\" There are four stages in consent, (i) apprehcnsio finis, (2) appetitus frits, (3) consilium de his quae sunt ad fin cm, and {d,) appetitus eorutn quae stint ad Jine/n. St. Thom. Siiintn. Theol. II. (i), Qu. xv. Art. 3.\n\n^ It may be urged that sense-perception is involuntary, so far as it is excited by external objects. The answer is that it is only involuntary when it is not willed in the cause {voluntaritis in catisa), i.e. when the will has not consented to its production. Moreover, senstis and co7t-sensus are in mutually exclusive categories, from the point of view of freedom; the former is a natural affectus, the latter a moral effectus. Cf. St. August. Enarr. in Ps. cxviii. 3(1). \"Si uoluntatis non adhi-beatur assensus, mouetur quidem nonnullus affectus, sed nullus ei re-laxatur effectus.\" In this connection what is true oi se/isus is true also of appetittis.",
+  "replace": "",
+  "why": "p. 8: the whole passage is the run-over of a page-foot note (Summ. Theol., De Anima) and notes 1-2 of p. 8; removed."
+ },
+ {
+  "passage": "0007",
+  "find": "^ By ratio evidently is to be understood intelledtis, which is a ^vvfuns ToDv ivavTiwv, i.e. it either may or may not be in conformity with the eternal law, the divine reason. An act of will may be contrary to what St. Thomas calls the ordo rationis in man, but being deliberate, i.e. a considered act, it cannot be done apart from reason; thus in wrong doing the reason serves against itself- Ratio is the principitiin of every properly human act, whether good or bad. For the identity of ratio and intellectiis, see St. Thom. Stimm. Theol. I. Qu. Ixxix. Art. 8. For the relation of ratio hiimana to tiolmttas as its regttla proxivia (its regttla stipretna being the lex aeterna or ratio Dei), see ibid. II. (i), Qu. xxi. Art. i, and Qu. Ixxi. Art. 6. ",
+  "replace": "",
+  "why": "p. 8: page-foot note 3 ('By ratio evidently...') leaked into the text; removed."
+ },
+ {
+  "passage": "0007",
+  "continues": true,
+  "why": "p. 9: 'are in their generation wiser...' continues 0005's last paragraph ('The children of this world') with no indent."
+ },
+ {
+  "passage": "0007",
+  "find": "its Qwn choice",
+  "replace": "its own choice",
+  "why": "p. 9: 'Qwn' misread."
+ },
+ {
+  "passage": "0007",
+  "find": "wrongly con-\n\nsenting",
+  "replace": "wrongly consenting",
+  "why": "p. 9: 'consenting' broken at a line end with a false paragraph break; joined."
+ },
+ {
+  "passage": "0007",
+  "find": "of per-\n\nceiving",
+  "replace": "of perceiving",
+  "why": "p. 9: 'perceiving' broken at a line end with a false paragraph break; joined."
+ },
+ {
+  "passage": "0008",
+  "continues": true,
+  "why": "p. 9: starts mid-word ('with-' / 'out'); the paragraph runs on."
+ },
+ {
+  "passage": "0008",
+  "find": "righteous-\n\nness",
+  "replace": "righteousness",
+  "why": "p. 10: 'righteousness' broken at a line end with a false paragraph break; joined."
+ },
+ {
+  "passage": "0008",
+  "find": "judge-\n\nment which",
+  "replace": "judgement which",
+  "why": "p. 10: 'judgement' broken at a line end with a false paragraph break; joined."
+ },
+ {
+  "passage": "0008",
+  "find": "when we act,i is not",
+  "replace": "when we act,* is not",
+  "why": "p. 10: note call 1 misread as 'i'; written as *."
+ },
+ {
+  "passage": "0008",
+  "find": "free choice,- being",
+  "replace": "free choice,* being",
+  "why": "p. 10: note call 2 misread as '-'; written as *."
+ },
+ {
+  "passage": "0009",
+  "find": "\n\n^ \" Unde et liberum nominatur arbitrium, quod liceat uersari in his pro arbitrio uoluntatis. Inde homo ad promeiendum potis … Ubi autem noil est libertas, necmeritum.\" St. Bern. In Cant. Cant. Ixxxi. 6. According to St. Thomas there are two principia nieriti, grace and free will, of which grace is the principalins. \" llumanus actus habet ralionem merendi ex duobus: primo quidem et principaliter ex diuina ordinatione, secundum quod actus dicitur esse meritorius illius boni ad quod homo diuinitus ordinatur. Secundo uero ex parte Hberi arbitrii, inquantum sciHcet homo habet prae caeteris creaturis ut per se agat uoluntarie agens.\" Sumin. Theol. II. (i), Qu. cxi\\\\ Art. 4. By the ioxmex principitini man merits ex condigno, i.e. because he acts \" ex ui motionis diuinae \"; by the latter he merits ex congruo, i.e. \"quia congruum est ut dum homo bene utitur sua uirtute, Deus secundum superexcellentem uirtutem excellentius operetur. \" Ut snpra II. (i), Qu. cxiv. Art. 6. Nevertheless, man does not merit ex condigno \"secun-",
+  "replace": "",
+  "why": "p. 11: page-foot note 1 ('Unde et liberum...') leaked in after the text; removed."
+ },
+ {
+  "passage": "0010",
+  "find": "dum absolutam iustitiae rationem, sed secundum diuinae ordinationis quamdam praesuppositionem.\" Ut supra II. (l), Qu. cxiv. Art. 1. The quality of condignitas in any act is founded in grace. Ut supra II (i), Qu. cxiv. Art. 3. St. Thomas here thinks of the strict justice which, in human affairs, maintains or restores equality, which strict justice is impossible between God and man. Cf. Arist. Ethic Nic. V. (4), 9. Aia TouTo Koi oi/ofid^GTaL SiKaioy, on Si'xa iffrlu, wa-irep hv ef tis erTToi dixatov, kuI 6 Sj/cacrrTjs 8ixa(rTr]s.\n\n\" A man can only be held responsible for what he does as a free agent; only a free act is imputable. Moral theology, as distinct from civil law, recognizes certain factors which diminish or even may, in certain circumstances, dispense from responsibility, e.g. ignorance and inadvertence, provided that the former is not culpable, and the latter does not amount to criminal carelessness {culpa lata).",
+  "replace": "",
+  "why": "p. 11: the whole passage is page-foot notes 1 (end) and 2 of p. 11; removed."
+ },
+ {
+  "passage": "0011",
+  "find": "^ \" Ingenium.\" Probably St. Bernard means by it the mental bent of the individual. they are",
+  "replace": "they are",
+  "why": "p. 11: page-foot note 3 ('Ingenium') leaked into the text; removed."
+ },
+ {
+  "passage": "0011",
+  "continues": true,
+  "why": "p. 12: 'they are subject to the will' continues 0009's paragraph from p. 11 with no indent."
+ },
+ {
+  "passage": "0011",
+  "find": "another will,- in such",
+  "replace": "another will,* in such",
+  "why": "p. 12: note call 2 misread as '-'; written as *."
+ },
+ {
+  "passage": "0011",
+  "find": "caused neces-\n\nsarily",
+  "replace": "caused necessarily",
+  "why": "p. 13: 'necessarily' broken at a line end with a false paragraph break; joined."
+ },
+ {
+  "passage": "0011",
+  "find": "that of\n\ngrace, and that of glory.",
+  "replace": "that of grace, and that of glory.",
+  "why": "p. 14: chapter title is one paragraph; its two lines joined."
+ },
+ {
+  "passage": "0012",
+  "find": "rightly be said\n\nCONCERNING GRACE AND FREE WILL",
+  "replace": "rightly be said",
+  "why": "p. 15: running head leaked into the text; removed."
+ },
+ {
+  "passage": "0013",
+  "continues": true,
+  "why": "p. 15: 'to be possessed' continues 0012's paragraph from p. 14 with no indent."
+ },
+ {
+  "passage": "0013",
+  "find": "children of God.\" - But",
+  "replace": "children of God.\" * But",
+  "why": "p. 15: note call 2 misread as '-'; written as *."
+ },
+ {
+  "passage": "0013",
+  "find": "'Huis llie first freedom hatli great lionour, the second liath more",
+  "replace": "Thus the first freedom hath great honour, the second hath more",
+  "why": "p. 16: OCR garble ('Huis llie ... hatli ... lionour ... liath'); re-read from the image."
+ },
+ {
+  "passage": "0013",
+  "find": "hath super-\n\nabundant dehght.",
+  "replace": "hath superabundant delight.",
+  "why": "p. 16: 'superabundant' broken at a line end with a false paragraph break; joined; 'dehght' misread for 'delight'."
+ },
+ {
+  "passage": "0014",
+  "find": "virtue of tlie first",
+  "replace": "virtue of the first",
+  "why": "p. 16: 'tlie' misread."
+ },
+ {
+  "passage": "0014",
+  "find": "sheep and o.xen",
+  "replace": "sheep and oxen",
+  "why": "p. 16: 'o.xen' misread."
+ },
+ {
+  "passage": "0014",
+  "find": "said: *' Deliver",
+  "replace": "said: \" Deliver",
+  "why": "p. 16: opening double quote misread as *'."
+ },
+ {
+  "passage": "0014",
+  "find": "Thee.\"^ 1^'inally,",
+  "replace": "Thee.\"^ Finally,",
+  "why": "p. 16: 'Finally' garbled as '1^'inally'."
+ },
+ {
+  "passage": "0014",
+  "find": "unwillingly bear-\n\ning,",
+  "replace": "unwillingly bearing,",
+  "why": "pp. 16-17: 'bearing' broken at a line end with a false paragraph break; joined."
+ },
+ {
+  "passage": "0014",
+  "find": "yet Hving in",
+  "replace": "yet living in",
+  "why": "p. 17: 'Hving' misread."
+ },
+ {
+  "passage": "0015",
+  "find": "sin, *'Who did",
+  "replace": "sin, \"Who did",
+  "why": "p. 17: opening double quote misread as *'."
+ },
+ {
+  "passage": "0015",
+  "find": "the miser-\n\nable and sinners. He might",
+  "replace": "the miserable and sinners, He might",
+  "why": "p. 17: 'miserable' broken at a line end with a false paragraph break; joined; print has a comma after 'sinners', not a full stop."
+ },
+ {
+  "passage": "0015",
+  "find": "from off the^necks",
+  "replace": "from off the necks",
+  "why": "p. 17: speck between 'the' and 'necks' read as '^'; removed."
+ },
+ {
+  "passage": "0015",
+  "find": "human natures,' and",
+  "replace": "human natures,* and",
+  "why": "p. 17: note call 7 misread as an apostrophe; written as *."
+ },
+ {
+  "passage": "0015",
+  "find": "What kind of freedom beio?ii:,eth to the ho/y sotds in their\n\ndisembodied state: what ki?id belongeth to God^ afid what\n\nki?id is com??ion to all 7-easonahle creatures.",
+  "replace": "What kind of freedom belongeth to the holy souls in their disembodied state: what kind belongeth to God, and what kind is common to all reasonable creatures.",
+  "why": "p. 18: Chapter IV's italic title badly garbled and split over three lines; re-transcribed as one paragraph."
+ },
+ {
+  "passage": "0015",
+  "find": "no misery. - Freedom from neces-",
+  "replace": "no misery. * Freedom from neces-",
+  "why": "p. 18: note call 2 misread as '-'; written as *."
+ },
+ {
+  "passage": "0016",
+  "continues": true,
+  "why": "p. 18: starts mid-word ('neces-' / 'sity'); the paragraph runs on."
+ },
+ {
+  "passage": "0017",
+  "find": "he could noL will whal is evil",
+  "replace": "he could not will what is evil",
+  "why": "p. 20: 'noL' and 'whal' misread."
+ },
+ {
+  "passage": "0017",
+  "find": "there is freedom: neces-\n\nsity yieldelh to will.",
+  "replace": "there is freedom: necessity yieldeth to will.",
+  "why": "p. 20: 'necessity' broken at a line end with a false paragraph break; joined; 'yieldelh' misread."
+ },
+ {
+  "passage": "0017",
+  "find": "though not lost.\"^",
+  "replace": "though not lost.*",
+  "why": "p. 20: note call 3 garbled with a stray quote mark (no quotation here); written as *."
+ },
+ {
+  "passage": "0017",
+  "find": "itself, w^hether as",
+  "replace": "itself, whether as",
+  "why": "p. 20: speck read into 'whether'."
+ },
+ {
+  "passage": "0018",
+  "continues": true,
+  "why": "p. 20: starts mid-word ('con-' / 'sented'); the paragraph runs on."
+ },
+ {
+  "passage": "0018",
+  "find": "free determination.'^ As",
+  "replace": "free determination.* As",
+  "why": "p. 20: note call 7 garbled as '^; written as *."
+ },
+ {
+  "passage": "0018",
+  "find": "the allowable as expedient^ and",
+  "replace": "the allowable as expedient, and",
+  "why": "p. 21: the comma after 'expedient' was read as '^' (no note here)."
+ },
+ {
+  "passage": "0018",
+  "find": "free from sin.\n\nBut what if",
+  "replace": "free from sin. But what if",
+  "why": "p. 21: 'But what if either...' has no indent; it runs on in the same paragraph."
+ },
+ {
+  "passage": "0018",
+  "find": "seeing'^ that",
+  "replace": "seeing that",
+  "why": "p. 21: pen mark after 'seeing' read as '^ (no note on this page beyond 1); removed."
+ },
+ {
+  "passage": "0019",
+  "find": "as it is in heaven.\"' For",
+  "replace": "as it is in heaven.\" For",
+  "why": "p. 22: stray apostrophe after the closing quote (no note call here); removed."
+ },
+ {
+  "passage": "0019",
+  "find": "persons, who ''have crucified",
+  "replace": "persons, who \"have crucified",
+  "why": "p. 22: opening double quote misread as two apostrophes."
+ },
+ {
+  "passage": "0020",
+  "continues": true,
+  "why": "p. 23: starts mid-word ('There-' / 'fore'); the paragraph runs on."
+ },
+ {
+  "passage": "0020",
+  "find": "the soul,\" arid on",
+  "replace": "the soul,\" and on",
+  "why": "p. 23: 'arid' misread for 'and'."
+ },
+ {
+  "passage": "0020",
+  "find": "mortal body,*^ but",
+  "replace": "mortal body,* but",
+  "why": "p. 23: note call 6 garbled as '*^'; written as *."
+ },
+ {
+  "passage": "0020",
+  "find": "]V he I her freedom from misery^ or freedom of coinise/,\n\nis granted in /his world.",
+  "replace": "Whether freedom from misery, or freedom of counsel, is granted in this world.",
+  "why": "p. 24: Chapter V's italic title garbled and split over two lines; re-transcribed as one paragraph."
+ },
+ {
+  "passage": "0020",
+  "find": "What now. are we",
+  "replace": "What now are we",
+  "why": "p. 24: speck after 'now' read as a full stop before lower-case 'are'; removed."
+ },
+ {
+  "passage": "0020",
+  "find": "until now,\"- being",
+  "replace": "until now,\"* being",
+  "why": "p. 24: note call 2 misread as '-'; written as *."
+ },
+ {
+  "passage": "0020",
+  "find": "\"madesubject to",
+  "replace": "\"made subject to",
+  "why": "p. 24: words run together; print 'made subject'."
+ },
+ {
+  "passage": "0021",
+  "continues": true,
+  "why": "p. 24: starts mid-word ('tempta-' / 'tion'); the paragraph runs on."
+ },
+ {
+  "passage": "0022",
+  "find": "of the mad.'* But",
+  "replace": "of the mad.* But",
+  "why": "p. 25: note call 4 garbled as '*; written as *."
+ },
+ {
+  "passage": "0023",
+  "find": "that we may\n\nwill what is good.",
+  "replace": "that we may will what is good.",
+  "why": "p. 28: Chapter VI's title is one paragraph; its two lines joined."
+ },
+ {
+  "passage": "0024",
+  "find": "existence to the will * it is saving",
+  "replace": "existence to the will; it is saving",
+  "why": "p. 28: the semicolon after 'will' was read as '*' (no note here)."
+ },
+ {
+  "passage": "0024",
+  "find": "free choice makcth us",
+  "replace": "free choice maketh us",
+  "why": "p. 28: 'makcth' misread."
+ },
+ {
+  "passage": "0024",
+  "find": "but with the. addition",
+  "replace": "but with the addition",
+  "why": "p. 29: stray full stop before lower-case 'addition' (page break); removed."
+ },
+ {
+  "passage": "0024",
+  "find": "will what is good.-",
+  "replace": "will what is good.*",
+  "why": "p. 29: note call 2 misread as '-'; written as *."
+ },
+ {
+  "passage": "0025",
+  "find": "ought to fear \"; \"^ so also",
+  "replace": "ought to fear \"; ^ so also",
+  "why": "p. 29: stray quotation mark before note call 4; removed."
+ },
+ {
+  "passage": "0025",
+  "find": "rather than light.\" •* Therefore",
+  "replace": "rather than light.\" * Therefore",
+  "why": "p. 29: note call 6 garbled as '•*'; written as *."
+ },
+ {
+  "passage": "0026",
+  "continues": true,
+  "why": "p. 30: starts mid-word 'ness', the end of 'righteous-' from p. 29; no indent."
+ },
+ {
+  "passage": "0026",
+  "find": "by w'ord",
+  "replace": "by word",
+  "why": "p. 30: OCR 'w'ord' for 'word'. Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "i)raying",
+  "replace": "praying",
+  "why": "p. 30: OCR 'i)raying' for 'praying'. Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "to w^ill",
+  "replace": "to will",
+  "why": "p. 30: OCR 'w^ill' for 'will'. Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "God, w^e",
+  "replace": "God, we",
+  "why": "p. 30: OCR 'w^e' for 'we'. Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "mannei:^ then",
+  "replace": "manner then",
+  "why": "p. 30: 'manner' garbled to 'mannei:^' (a speck, no note call). Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "are i^ade",
+  "replace": "are made",
+  "why": "p. 30: OCR 'i^ade' for 'made'. Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "possession.\"* Moreover",
+  "replace": "possession.* Moreover",
+  "why": "p. 30: note call 4 garbled into a stray quote mark. Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "free. Who also",
+  "replace": "free, Who also",
+  "why": "p. 30: print has a comma after 'free'. Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "better were it\n\no^",
+  "replace": "better were it",
+  "why": "p. 30: trailing OCR debris 'o^' after the page's last line. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "continues": true,
+  "why": "p. 31: runs on from p. 30's 'better were it' mid-sentence; no indent."
+ },
+ {
+  "passage": "0027",
+  "find": "God: '^ even",
+  "replace": "God: * even",
+  "why": "p. 31: note call 4 garbled; written as *. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "subject to God.' Our",
+  "replace": "subject to God.* Our",
+  "why": "p. 32: note call 1 read as an apostrophe; written as *. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "Creator.- But",
+  "replace": "Creator.* But",
+  "why": "p. 32: note call 2 read as '-'; written as *. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "for *'God saw",
+  "replace": "for \"God saw",
+  "why": "p. 33: opening double quote read as *'. Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "terms *' true",
+  "replace": "terms \" true",
+  "why": "p. 34: opening double quote read as *'. Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "with God, 'and by",
+  "replace": "with God, and by",
+  "why": "p. 34: stray speck before 'and' read as a quote mark. Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "CHAPTER VII\n\nWJieiher the first vian in Paradise was endowed ivith t/iis\n\nthreefold freedom^ and liow far his endoivment was\n\nlost by sin.",
+  "replace": "CHAPTER VII\n\nWhether the first man in Paradise was endowed with this threefold freedom, and how far his endowment was lost by sin.",
+  "why": "p. 36: italic chapter title garbled and split over three paragraphs; re-transcribed as one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0030",
+  "find": "which wc have",
+  "replace": "which we have",
+  "why": "p. 36: OCR 'wc' for 'we'. Checked against the page image."
+ },
+ {
+  "passage": "0030",
+  "find": "freedom frorn necessity",
+  "replace": "freedom from necessity",
+  "why": "p. 36: OCR 'frorn' for 'from'. Checked against the page image."
+ },
+ {
+  "passage": "0030",
+  "find": "Adam ever-possessed",
+  "replace": "Adam ever possessed",
+  "why": "p. 36: 'ever' and 'possessed' are separate words (speck read as hyphen). Checked against the page image."
+ },
+ {
+  "passage": "0030",
+  "find": "lower, 'J'he higher",
+  "replace": "lower, The higher",
+  "why": "p. 37: OCR \"'J'he\" for 'The'. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "continues": true,
+  "why": "p. 38: starts 'gether', the end of 'to-' broken at p. 37's last line; no indent."
+ },
+ {
+  "passage": "0031",
+  "find": "freedom of pleasure? -",
+  "replace": "freedom of pleasure?*",
+  "why": "p. 38: note call 2 read as ' -'; written as *. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "called free-\n\ndom of choice",
+  "replace": "called freedom of choice",
+  "why": "p. 38: 'free-dom' broken at a line end and split into two paragraphs; joined (no indent in print). Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "continues": true,
+  "why": "p. 39: starts 'dounded', the end of 're-' broken at a line end; no indent."
+ },
+ {
+  "passage": "0032",
+  "find": "the pos-\n\nsibility of sinning",
+  "replace": "the possibility of sinning",
+  "why": "p. 39: 'pos-sibility' broken at a line end and split into two paragraphs; joined (no indent in print). Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "should not fall/ there",
+  "replace": "should not fall,* there",
+  "why": "p. 40: 'fall,' with note call 1 read as 'fall/'; comma restored, call written as *. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "That free choice retnahietJi after sin hath e?ite?ed i?i.",
+  "replace": "That free choice remaineth after sin hath entered in.",
+  "why": "p. 41: italic chapter title garbled; re-transcribed. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "continues": true,
+  "why": "p. 41: starts 'self', the end of 'him-' broken at a line end; no indent."
+ },
+ {
+  "passage": "0034",
+  "find": "the will not goodness of will — no longer",
+  "replace": "the will—not goodness of will—no longer",
+  "why": "p. 42: the first em dash was lost ('will not'); print has 'will—not goodness of will—no'. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "misery,- doth",
+  "replace": "misery,* doth",
+  "why": "p. 42: note call 2 read as '-'; written as *. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "blessed will; \" so also",
+  "replace": "blessed will; * so also",
+  "why": "p. 42: note call 3 read as a quote mark; written as *. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "IK- may rc-cslahlisli in him full i)()\\V(_'r, ancl thus restore tu him the state of freedom of pleasure; in sueh a measure tliat,",
+  "replace": "He may re-establish in him full power, and thus restore to him the state of freedom of pleasure; in such a measure that,",
+  "why": "p. 44: first lines garbled; re-transcribed from the image. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "know sin, antl, being",
+  "replace": "know sin, and, being",
+  "why": "p. 44: OCR 'antl' for 'and'. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "that by free-\n\ndom of counsel",
+  "replace": "that by freedom of counsel",
+  "why": "p. 44: 'free-dom' broken at a line end and split into two paragraphs; joined (no indent in print). Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "to be powerful.®",
+  "replace": "to be powerful.*",
+  "why": "p. 44: note call 6 read as '®'; written as *. Checked against the page image."
+ },
+ {
+  "passage": "0037",
+  "continues": true,
+  "why": "p. 45: starts 'dom of pleasure', the end of 'free-' broken at p. 45's first line; no indent."
+ },
+ {
+  "passage": "0037",
+  "find": "ourselves tl\\e image",
+  "replace": "ourselves the image",
+  "why": "p. 45: OCR 'tl\\e' for 'the'. Checked against the page image."
+ },
+ {
+  "passage": "0037",
+  "find": "said con-\n\ncerning himself",
+  "replace": "said concerning himself",
+  "why": "p. 45: 'con-cerning' broken at a line end and split into two paragraphs; joined. Checked against the page image."
+ },
+ {
+  "passage": "0037",
+  "find": "able to trans-\n\ngress, yet",
+  "replace": "able to transgress, yet",
+  "why": "p. 45: 'trans-gress' broken at a line end and split into two paragraphs; joined. Checked against the page image."
+ },
+ {
+  "passage": "0037",
+  "find": "That the image a7id the likeness of God^ in 7vhich we\n\n7vcre created, consist in a threefold freedom.",
+  "replace": "That the image and the likeness of God, in which we were created, consist in a threefold freedom.",
+  "why": "p. 46: italic chapter title garbled and split over two paragraphs; re-transcribed as one. Checked against the page image."
+ },
+ {
+  "passage": "0037",
+  "find": "Now 1 think",
+  "replace": "Now I think",
+  "why": "p. 46: OCR '1' for 'I'. Checked against the page image."
+ },
+ {
+  "passage": "0037",
+  "find": "and the hkeness of",
+  "replace": "and the likeness of",
+  "why": "p. 46: OCR 'hkeness' for 'likeness'. Checked against the page image."
+ },
+ {
+  "passage": "0037",
+  "find": "two-sided hke-\n\nness.^",
+  "replace": "two-sided likeness.^",
+  "why": "p. 46: 'like-ness' misread 'hke-' and split into two paragraphs; joined. Checked against the page image."
+ },
+ {
+  "passage": "0038",
+  "continues": true,
+  "why": "p. 46: starts 'ning', the end of 'begin-' broken at a line end; no indent."
+ },
+ {
+  "passage": "0039",
+  "find": "put utterly away.- \"",
+  "replace": "put utterly away.* \"",
+  "why": "p. 48: note call 2 read as '-'; written as *. Checked against the page image."
+ },
+ {
+  "passage": "0040",
+  "continues": true,
+  "why": "p. 48: starts 'righteousnesses', the end of 'un-' broken at a line end; no indent."
+ },
+ {
+  "passage": "0041",
+  "find": "followeth: '' Bind",
+  "replace": "followeth: \" Bind",
+  "why": "p. 50: opening double quote read as two apostrophes. Checked against the page image."
+ },
+ {
+  "passage": "0042",
+  "continues": true,
+  "why": "p. 50: starts 'tion', the end of 'objec-' broken at a line end; no indent."
+ },
+ {
+  "passage": "0043",
+  "continues": true,
+  "why": "p. 51: starts 'ward', the end of 'out-' broken at a line end; no indent."
+ },
+ {
+  "passage": "0043",
+  "find": "Tliat //i?-oi(g/i C/in'sf the /ike?icss wJiich properly helo?igctJi to\n\nthe divifie i?nage is restored in us.^",
+  "replace": "That through Christ the likeness which properly belongeth to the divine image is restored in us.^",
+  "why": "p. 52: italic chapter title garbled and split over two paragraphs; re-transcribed as one (note call 1 kept). Checked against the page image."
+ },
+ {
+  "passage": "0043",
+  "find": "the hkeness could",
+  "replace": "the likeness could",
+  "why": "p. 52: OCR 'hkeness' for 'likeness'. Checked against the page image."
+ },
+ {
+  "passage": "0043",
+  "find": "which, de-\n\nspoiled of",
+  "replace": "which, despoiled of",
+  "why": "p. 52: 'de-spoiled' broken at a line end and split into two paragraphs; joined. Checked against the page image."
+ },
+ {
+  "passage": "0043",
+  "find": "saith: '' We know",
+  "replace": "saith: \" We know",
+  "why": "p. 52: opening double quote read as two apostrophes. Checked against the page image."
+ },
+ {
+  "passage": "0043",
+  "find": "His word/ manifested",
+  "replace": "His word,* manifested",
+  "why": "p. 53: 'word,' with note call 1 read as 'word/'; comma restored, call written as *. Checked against the page image."
+ },
+ {
+  "passage": "0044",
+  "find": "the con-\n\nformation consisteth",
+  "replace": "the conformation consisteth",
+  "why": "p. 53: 'con-formation' broken at a line end and split into two paragraphs; joined. Checked against the page image."
+ },
+ {
+  "passage": "0044",
+  "find": "whole world.'' Now",
+  "replace": "whole world.* Now",
+  "why": "p. 53: note call 7 read as two apostrophes; written as *. Checked against the page image."
+ },
+ {
+  "passage": "0044",
+  "find": "to another,'^ that",
+  "replace": "to another,\" that",
+  "why": "p. 53: closing double quote read as \"'^\" (no note call here in print). Checked against the page image."
+ },
+ {
+  "passage": "0044",
+  "find": "\"reacheth mightily,'\" not",
+  "replace": "\"reacheth mightily,\" not",
+  "why": "p. 54: stray apostrophe before the closing quote. Checked against the page image."
+ },
+ {
+  "passage": "0044",
+  "find": "and omni-\n\npresent strength",
+  "replace": "and omnipresent strength",
+  "why": "p. 54: 'omni-present' broken at a line end and split into two paragraphs; joined. Checked against the page image."
+ },
+ {
+  "passage": "0044",
+  "find": "things sweetly.\"'' In",
+  "replace": "things sweetly.\"* In",
+  "why": "p. 54: note call 5 read as two apostrophes; written as *. Checked against the page image."
+ },
+ {
+  "passage": "0045",
+  "continues": true,
+  "why": "p. 55: starts 'bers', the end of 'mem-' broken at a line end; no indent."
+ },
+ {
+  "passage": "0045",
+  "find": "from which in-\n\ndeed set free",
+  "replace": "from which indeed set free",
+  "why": "p. 55: 'in-deed' broken at a line end and split into two paragraphs; joined. Checked against the page image."
+ },
+ {
+  "passage": "0045",
+  "find": "clotheth him-\n\nself with",
+  "replace": "clotheth himself with",
+  "why": "p. 55: 'him-self' broken at a line end and split into two paragraphs; joined. Checked against the page image."
+ },
+ {
+  "passage": "0045",
+  "find": "\"mightily\" • that is",
+  "replace": "\"mightily\"; that is",
+  "why": "p. 55: semicolon read as '•'. Checked against the page image."
+ },
+ {
+  "passage": "0045",
+  "find": "which niaketh a",
+  "replace": "which maketh a",
+  "why": "p. 56: OCR 'niaketh' for 'maketh'. Checked against the page image."
+ },
+ {
+  "passage": "0045",
+  "find": "\" C.od loveth",
+  "replace": "\" God loveth",
+  "why": "p. 56: OCR 'C.od' for 'God'. Checked against the page image."
+ },
+ {
+  "passage": "0045",
+  "find": "the Lord.\" '^ Therefore",
+  "replace": "the Lord.\" * Therefore",
+  "why": "p. 56: note call 2 garbled; written as *. Checked against the page image."
+ },
+ {
+  "passage": "0046",
+  "find": "Nevertheless, they who, by means of Wisdom, enjoy the friendship of God, are \"propter discipHna; dona commendati \" (Wisd. vii. 14, VuL-.).\n\n^ The Vulgate of 2 Cor. ix. 7 reads: \"hilarem enim datorem diligit Deiis.\" St. Bernard substitutes \"quoniam\" for \" enim.\"\n\n2 2 Cor. iii. 18, Vulg.: \"A claritate in claritatem \" renders the Greek atrh Z6^ris els 5d|ai/, daritas being used in the sense of renown^ high reputation. See XII, infra.\n\n^ I.e. we do not change ourselves, it is God who changes us; yet we are free to co-operate with Him, or not. Cf. Jer. xxxi. 18, Vtdg. \" Conuerte me, et conuertar: quia Tu Dominus Deus meus. \"\n\n^ This is the doctrine of equilibrism maintained by the Pelagians.\n\n^ Cf. VII. and VIII. supra^ passim and Notes. \" Etsi datum fuit uoluntati posse stare ne caderet, non tamen resurgere si caderet.\" See also Westcott, Gospel of Life, p. 14, Ed. 1892: \"There are two distinct elements in freedom, self-determination and right determina-\n\ntion. Our consciousness tells us that we have freedom in the sense of self-determination, but that disturbing influences interfere with the fit-",
+  "replace": "",
+  "why": "p. 56: the whole passage is the page's foot-notes (Wisd. vii. 14 note continuation and notes 1-5, ending mid-word in Westcott's quotation); removed. Checked against the page image."
+ },
+ {
+  "passage": "0047",
+  "continues": true,
+  "why": "p. 57: runs on from p. 56's last line 'shall we lose free freedom of choice after the' mid-sentence; no indent."
+ },
+ {
+  "passage": "0047",
+  "find": "ness of our choice.\" general resurrection",
+  "replace": "general resurrection",
+  "why": "p. 57: the tail of p. 56's foot-note 5 (Westcott quotation, 'ness of our choice.\"') leaked into the text's first line; removed. Checked against the page image."
+ },
+ {
+  "passage": "0047",
+  "find": "devil lacl^eth",
+  "replace": "devil lacketh",
+  "why": "p. 57: OCR 'lacl^eth' for 'lacketh'. Checked against the page image."
+ },
+ {
+  "passage": "0047",
+  "find": "Tliat thitJicr i^^race^ nor fcinpfafio?!, taketh away from\n\nfreedom of choice.",
+  "replace": "That neither grace, nor temptation, taketh away from freedom of choice.",
+  "why": "p. 58: italic chapter title garbled and split over two paragraphs; re-transcribed as one. Checked against the page image."
+ },
+ {
+  "passage": "0048",
+  "continues": true,
+  "why": "p. 58: starts 'dent', the end of 'indepen-' broken at a line end; no indent."
+ },
+ {
+  "passage": "0048",
+  "find": "come in,\" '' at all",
+  "replace": "come in,\" * at all",
+  "why": "p. 58: note call 5 read as two apostrophes; written as *. Checked against the page image."
+ },
+ {
+  "passage": "0048",
+  "find": "of salva-\n\ntion, unless",
+  "replace": "of salvation, unless",
+  "why": "p. 59: 'salva-tion' broken at a line end and split into two paragraphs; joined. Checked against the page image."
+ },
+ {
+  "passage": "0048",
+  "find": "P^inally she",
+  "replace": "Finally she",
+  "why": "p. 59: OCR 'P^inally' for 'Finally'. Checked against the page image."
+ },
+ {
+  "passage": "0049",
+  "find": "and thai the Ai)ostlc saitli: \" I find anotlicr law in my mcmhLMs, warring against tlie law",
+  "replace": "and that the Apostle saith: \" I find another law in my members, warring against the law",
+  "why": "p. 60: first line garbled; re-transcribed from the image. Checked against the page image."
+ },
+ {
+  "passage": "0049",
+  "find": "sin, wliich is",
+  "replace": "sin, which is",
+  "why": "p. 60: OCR 'wliich' for 'which'. Checked against the page image."
+ },
+ {
+  "passage": "0050",
+  "continues": true,
+  "why": "p. 60: starts 'cupiscence', the end of 'con-' broken at a line end; no indent."
+ },
+ {
+  "passage": "0050",
+  "find": "inner man.'^*",
+  "replace": "inner man.\"*",
+  "why": "p. 61: closing double quote read as \"'^\". Checked against the page image."
+ },
+ {
+  "passage": "0050",
+  "find": "Whether one that^ for fear of death or of other penalty, denieth\n\nthe faith is to be excused from blame or to be held\n\ndestitute of free choice.",
+  "replace": "Whether one that, for fear of death or of other penalty, denieth the faith is to be excused from blame, or to be held destitute of free choice.",
+  "why": "p. 62: italic chapter title split over three paragraphs, its comma after 'that' read as '^' and the comma after 'blame' lost; joined as one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0045",
+  "find": "lose free freedom of choice",
+  "replace": "lose freedom of choice",
+  "why": "p. 56: 'free' printed before 'freedom', a doubled word: a typesetting slip, corrected (Carter, 7 Dec 2026: correct clear slips; provisional, recorded for his review)."
+ },
+ {
+  "passage": "0051",
+  "find": "the man\"* was",
+  "replace": "the man * was",
+  "why": "p. 63: note call 4 after 'man' read as '\"*' (a stray quotation mark); written as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0052",
+  "continues": true,
+  "why": "p. 65: starts 'fessed', the end of 'con-' broken at a line end in 0051; same paragraph, no indent."
+ },
+ {
+  "passage": "0052",
+  "find": "but. to yield",
+  "replace": "but to yield",
+  "why": "p. 65: stray full stop before a lower-case word (a slip in the print); removed. Checked against the page image."
+ },
+ {
+  "passage": "0052",
+  "find": "above con-\n\ncerning",
+  "replace": "above concerning",
+  "why": "p. 65: 'concerning' broken at a line end and split into two paragraphs; joined. Checked against the page image."
+ },
+ {
+  "passage": "0052",
+  "find": "found tliat",
+  "replace": "found that",
+  "why": "p. 66: OCR 'tliat' for 'that'. Checked against the page image."
+ },
+ {
+  "passage": "0052",
+  "find": "its free-\n\ndom,",
+  "replace": "its freedom,",
+  "why": "p. 66: 'freedom' broken at a line end and split into two paragraphs; joined. Checked against the page image."
+ },
+ {
+  "passage": "0052",
+  "find": "will com-\n\npelled",
+  "replace": "will compelled",
+  "why": "p. 66: 'compelled' broken at a line end and split into two paragraphs; joined. Checked against the page image."
+ },
+ {
+  "passage": "0052",
+  "find": "Finally, wiien",
+  "replace": "Finally, when",
+  "why": "p. 66: OCR 'wiien' for 'when'. Checked against the page image."
+ },
+ {
+  "passage": "0054",
+  "continues": true,
+  "why": "p. 68: starts 'man's', the end of 'heads-' broken at a line end in 0053; same paragraph, no indent."
+ },
+ {
+  "passage": "0055",
+  "find": "persever-ingly",
+  "replace": "perseveringly",
+  "why": "p. 69: 'perseveringly' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0055",
+  "find": "over-\n\nburdened",
+  "replace": "overburdened",
+  "why": "p. 69: 'overburdened' broken at a line end and split into two paragraphs; joined. Checked against the page image."
+ },
+ {
+  "passage": "0055",
+  "find": "\n\nnon euacuatur, sed statuitur per fidem, quia fides impetrat gratiam, qua lex impleatur: ita liberum arbilrium non euacuatur per gratiam, sed statuitur, quia gratia sanat uoluntatem, ([ua iustilia libere diligatur\" (St. August. De Spirit, el Lift, xxx. 52). St. Augustine, of course, here means l)y liberi arbitrii statiira St. Bernard's lihertas consi/ii; the sanatio tioliintatis malces liberiifu arbiiriiim to be liberum consilium^ free with tlie freedom implied by the presence of the Spirit of the Lord (2 Cor. iii. 17).\n\n^ 2 Cor. iii. 18, F///-,''-? wiili the substitution of \"speculando\" (transposed) for \" speculantes,\" and \" transformalur \" for \"trans-fbrmamur.\" The explanatory terms, \"de uirtute in uirtutem,\" are a reminiscence of Ps. Ixxxiii. 8, Vtilg. The whole passage suggests the development of liber tas coniplaciti out oilibertas consilii. See X, supra.\n\n- Reminiscence of Kom. viii. 26.\n\n^ \" lustitia tua sicut inontes Dei.\" Ps. xxxv. 7, Viil^^.",
+  "replace": "",
+  "why": "p. 69: page-foot notes (the end of the note continued from p. 68, and notes 1-3) leaked after the text; removed. Checked against the page image."
+ },
+ {
+  "passage": "0055",
+  "find": "glory to glory,'' that",
+  "replace": "glory to glory,\" that",
+  "why": "p. 69: closing double quotation mark read as two apostrophes. Checked against the page image."
+ },
+ {
+  "passage": "0055",
+  "find": "earthy tabernacle'' which",
+  "replace": "earthy tabernacle\" which",
+  "why": "p. 69: closing double quotation mark read as two apostrophes. Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "continues": true,
+  "why": "p. 70: the text continues p. 69's last paragraph ('Of both of which burdens of the human / will Scripture ...'); no indent."
+ },
+ {
+  "passage": "0056",
+  "find": "* \" Consuetudine terrenae inhabitationis usualiter aftcclionibus ino-lita.\" For *' terrena inhabitatio,\" cf. Wisd. ix. 15, Vulg. \"Usualiter\" may mean simply usually^ as a rule; but such a rendering would suggest banality, and that given above is more respectful to the philosophy of St. Bernard. The whole passage is a fine instance alike of the poetic vein and of the moral theology of the writer. Cf. St. August. Dc will S(Tii)tiirc, roisoolh, tellctli hricHy in a verse, wlien it saith: \"Tlie body whielv is coniii)teil presseth down the soul, and tiie earthy",
+  "replace": "will Scripture, forsooth, telleth briefly in a verse, when it saith: \"The body which is corrupted presseth down the soul, and the earthy",
+  "why": "p. 69-70: the passage opened with p. 69's page-foot note 4, run into the text; removed it, and re-transcribed the garbled first lines of p. 70. Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "train, tlicm that",
+  "replace": "train, them that",
+  "why": "p. 70: OCR 'tlicm' for 'them'. Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "to temptation;\" so",
+  "replace": "to temptation; * so",
+  "why": "p. 70: note call 2 read as a quotation mark; written as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "\n\nNat. it Gratia, iv. 4, where the sin origiiialiter tracttiin is dis-\n\ntinguished from that mails inorilms addituin. The term a/fcctioncs is, probably, to be taken strictly for the movements of reasonable appetite, as distinct from passioites, the movements of sensual ajipctite; their character at any moment of a man's life is, of course, lartrely determined by the use to which they have been put in the past. \" Interest qualis. sit uoluntas honiinis; quia si pcruersaest, peruersos habebit hos motus; si aulenr recta est, non sokim inculpabiles, uerum etiaui laudabiles erunt. Voluntas quippe est in omnibus, immo omnes nihil aliud cpiam uoluntates sunt.\" St. August. De Civit Dei, xiv. 6.\n\n^ Wisd. ix, 15, Vulg., omitting \" enim \" and transposing \"lerrena inhabitatio \" and \"deprimit.\" Cf. XI. supra and Note, where St. Bernard quotes in exactly ihe same form as here a pa'-sage which has evidently much impressed him.",
+  "replace": "",
+  "why": "p. 70: page-foot notes (rest of note 4, note 1) leaked after the text; removed. Checked against the page image."
+ },
+ {
+  "passage": "0057",
+  "find": "2 For tlie necessity of temptation as a discipline see St. Lern. /// Cant. Cant. Serni. Ixiv. i: \" Necesse est ut. ueniant tentationes. Quis enim coronabitur, nisi qui legitime certauerit? Aut quomodo certabunt, si desit cpii impugnet?\" Cf. St. Bern. De Diners. Serm. iii. I: \" Unde et cognitp suo de tentatione profectu, non lantum non refugit, sed etiam tentari appetit: Proba me, inquiens, et tenta me, Crebris itaque huiusmodi uicissitudinibus inter gratiae uisitationem et tentationis probationem in schola uirtutum proficiens, faciente utique uisitatione ne deficiat, tentatione ne superbiat: tali tandem exercilio mundato oculo interiori, stntim adest lux …\" God is, of course, only the permissive, and neither the effective (the Evil One), nor the disposing cause (human conditions) of temptation. See I Cor. x. 13 and Jas. i. 12 sqq.\n\n'^ \" Praescribi,\" i.e. to be under commands, which it cannot choose but obey.\n\n",
+  "replace": "",
+  "why": "p. 70: page-foot notes 2 and 3 formed the start of the passage; removed. Checked against the page image."
+ },
+ {
+  "passage": "0057",
+  "find": "human merils are",
+  "replace": "human merits are",
+  "why": "p. 71: chapter title, OCR 'merils' for 'merits'. Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "mercifully ^aved",
+  "replace": "mercifully saved",
+  "why": "p. 71: a speck before 'saved' read as '^' in place of the 's'. Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "both are ill vain",
+  "replace": "both are in vain",
+  "why": "p. 72: OCR 'ill' for 'in'. Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "salva-\n\ntion",
+  "replace": "salvation",
+  "why": "p. 72: 'salvation' broken at a line end and split into two paragraphs; joined. Checked against the page image."
+ },
+ {
+  "passage": "0059",
+  "find": "For God, *' Who",
+  "replace": "For God, \" Who",
+  "why": "p. 72: opening quotation mark read as \"*'\". Checked against the page image."
+ },
+ {
+  "passage": "0059",
+  "find": "the earth,'\"* divided",
+  "replace": "the earth,\"* divided",
+  "why": "p. 72: stray apostrophe before the closing quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0059",
+  "find": "become 6ur merits",
+  "replace": "become our merits",
+  "why": "p. 72: OCR '6ur' for 'our'. Checked against the page image."
+ },
+ {
+  "passage": "0059",
+  "find": "eternal Hfe.\"",
+  "replace": "eternal life.\"",
+  "why": "p. 73: OCR 'Hfe' for 'life'. Checked against the page image."
+ },
+ {
+  "passage": "0059",
+  "find": "said: \"'' He shall",
+  "replace": "said: \" He shall",
+  "why": "p. 73: opening quotation mark doubled by debris. Checked against the page image."
+ },
+ {
+  "passage": "0059",
+  "find": "nay, rather. He is",
+  "replace": "nay, rather, He is",
+  "why": "p. 73: comma after 'rather' read as a full stop. Checked against the page image."
+ },
+ {
+  "passage": "0059",
+  "find": "unto salvation. Who saith",
+  "replace": "unto salvation, Who saith",
+  "why": "p. 73: comma after 'salvation' read as a full stop. Checked against the page image."
+ },
+ {
+  "passage": "0059",
+  "find": "should glory.\" '",
+  "replace": "should glory.\" *",
+  "why": "p. 73: note call 7 read as an apostrophe; written as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0059",
+  "find": "\n\nExposit. in Ps. cxiii. 3. For libera possessio see St. Thorn. Siimm. Theol. II. (i), Qu. cxiii. Art. 3: \"(Deus) ita infiindit donum gratiae iustificantis, quod etiam simul cum hoc mouet liberum arbitrium ad donum gratiae acceptandum in his qui sunt huius motionis capaces.\"\n\n^ Rom. vi. 22, Vidg.\n\n^ St, Bernard reads ''ingemiscimus \" for the \"intra nos gemimus\" of Rom. viii. 23, Vtilg., and transposes \" filiorum Dei\" and \" expectantes.\"",
+  "replace": "",
+  "why": "p. 73: page-foot notes (end of note 6, notes 1-2) leaked after the text; removed. Checked against the page image."
+ },
+ {
+  "passage": "0060",
+  "continues": true,
+  "why": "p. 74: 'If then the good things' has no indent; it runs on from p. 73's paragraph ('For God, \"Who is our King of old\" ...') in 0059."
+ },
+ {
+  "passage": "0060",
+  "find": "^ The virtues are essentially good habits. \" Virtus est bona qualitas, seu habitus mentis, qua recte uiuitur, et qua nuUus male utitur\" (St. Thom. Stimm. Theol. II. (i), Qu. Iv. Art. 4); they are therefore progressive, \"uera uirtus finem nescit; tempore non clauditur\" (St. Bern. Epist. ccliv. 2). They are the work of the Holy Ghost, and thus are identified with sanctification; St. Thomas (/// supra) speaks of a virtue as \" quam Deus in nobis sine nobis operatur,\" safe-\n\nguarding freedom of choice by the further statement \"quod uirtus infusa causatur in nobis a Deo sine nobis agentibus, non tamen sine nobis consentientibus.\" Any distinction in fact between justification and sanctification is unsound. There is no holiness which is not righteousness. * Matt. xix. 29, Vtilg. ^ For the Vulgate of Ps. xxxiv. 3: \" Salus tua Ego sum,'' * John xiv. 6, Vul<^. ' I Cor. i. 29, Vitl;^. ",
+  "replace": "",
+  "why": "p. 73: page-foot notes 3-7 formed the start of the passage; removed. Checked against the page image."
+ },
+ {
+  "passage": "0060",
+  "find": "salvation and Hfe,",
+  "replace": "salvation and life,",
+  "why": "p. 74: OCR 'Hfe' for 'life'. Checked against the page image."
+ },
+ {
+  "passage": "0060",
+  "find": "God alone\" i^ without",
+  "replace": "God alone\": * without",
+  "why": "p. 74: colon and note call 2 read as ' i^'; restored the colon, call written as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0061",
+  "find": "it is them-\n\nselves",
+  "replace": "it is themselves",
+  "why": "p. 75: 'themselves' broken at a line end and split into two paragraphs; joined. Checked against the page image."
+ },
+ {
+  "passage": "0061",
+  "find": "too Httle",
+  "replace": "too little",
+  "why": "p. 76: OCR 'Httle' for 'little'. Checked against the page image."
+ },
+ {
+  "passage": "0061",
+  "find": "worketh it.-",
+  "replace": "worketh it.*",
+  "why": "p. 76: note call 2 read as '-'; written as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0062",
+  "find": "in the second evil, merits;",
+  "replace": "in the second evil merits;",
+  "why": "p. 76: print has a stray full stop after 'evil' (OCR read it as a comma); no stop belongs there ('evil merits' parallels 'good merits'); removed. Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "continues": true,
+  "why": "p. 76: starts 'senting', the end of 'con-' broken at a line end in 0062; same paragraph, no indent."
+ },
+ {
+  "passage": "0063",
+  "find": "with fuhiess of",
+  "replace": "with fulness of",
+  "why": "p. 77: OCR 'fuhiess' for 'fulness'. Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "nowhere found.'*",
+  "replace": "nowhere found.*",
+  "why": "p. 77: stray apostrophe before note call 4. Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "as a rod / of",
+  "replace": "as a rod of",
+  "why": "p. 77: a pencil mark in the margin read as '/'; removed. Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "himself aiul olliers the like: \" l\"or we",
+  "replace": "himself and others the like: \" For we",
+  "why": "p. 77-78: OCR 'aiul olliers' and 'l\"or' for 'and others' and 'For'. Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "lovingkiiidness",
+  "replace": "lovingkindness",
+  "why": "p. 78: OCR 'lovingkiiidness'. Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "fellow-hcli)ers",
+  "replace": "fellow-helpers",
+  "why": "p. 78: OCR 'fellow-hcli)ers'. Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "will w^e are",
+  "replace": "will we are",
+  "why": "p. 78: OCR 'w^e' for 'we'. Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "to free\n\nchoice, in the work",
+  "replace": "to free choice, in the work",
+  "why": "p. 79: italic chapter title of XIV split over two paragraphs; joined as one. Checked against the page image."
+ },
+ {
+  "passage": "0064",
+  "continues": true,
+  "why": "p. 79: starts 'thing', the end of 'any-' broken at a line end in 0063; same paragraph, no indent."
+ },
+ {
+  "passage": "0064",
+  "find": "through ronscnt;:iiid, by sup[)lyinL; to our consent the oi)i)or-tunity ^ of pcrfoiniance,",
+  "replace": "through consent; and, by supplying to our consent the opportunity ^ of performance,",
+  "why": "p. 79-80: first lines of p. 80 garbled; re-transcribed from the image. Checked against the page image."
+ },
+ {
+  "passage": "0064",
+  "find": "outwardly.- Certainly we arc",
+  "replace": "outwardly.* Certainly we are",
+  "why": "p. 80: note call 2 read as '-', and OCR 'arc' for 'are'. Checked against the page image."
+ },
+ {
+  "passage": "0064",
+  "find": "savcth no one",
+  "replace": "saveth no one",
+  "why": "p. 80: OCR 'savcth' for 'saveth'. Checked against the page image."
+ },
+ {
+  "passage": "0064",
+  "find": "\n\n^ \" Facultaloni.\" The Benedictine editor reads in a footnote: \"Codices quidani addunt, uel facilitatem, quod scribis anceps esset lectio huius loci.\"",
+  "replace": "",
+  "why": "p. 80: page-foot note 1 leaked after the text; removed. Checked against the page image."
+ },
+ {
+  "passage": "0065",
+  "continues": true,
+  "why": "p. 81: 'do nothing' runs on from p. 80's last line ('in which truly we') in 0064; no indent."
+ },
+ {
+  "passage": "0065",
+  "find": "\" A voluntary act always presupposes intellect, accordin<; to the Scholastic axiom, \" nihil uolitum, (|uin praecognilum.\" Cf. St. Thorn. Siimm. Theol. I. Qu. lix. Art. 3. \" Solum id quod habet intellectum, potest agere iudicio libero; inquantum cognoscit uniuersalem rationem boni, ex qua potest iudicare hoc uel illud esse bonum. Unde ubi-cunique est intellectus, est liberum arbitrium.\" We may, perhaps, find the distinction between cogitare and nelle in the language of Heb. iv. 12, \" Sermo Dei … discretor cogitationum et intentionum cordis.\" St. Bernard insists strongly upon the divine source of boniun cogitarc: \" Cum ergo mala in corde uersamus, nostra cogitatio est: si bona, Dei sermo est. Ilia cor nostrum dicit, haec audit. Audiam, ait, quid loqiiaiur in me Domitnis Detcs, (jjconiatn logueltir paccf/i in plebeni suain.\" In Cant. Cant., xxxii. 5. Cf. Ibid., j. \" Sciant inimici gratiae, absque gratia nee ad cogitandum bonum sufficere cor humanum, sed suffi-cientiam ipsius ex Deo esse: Dei uocem, bonum quod cogitatur, non cordis prolem existere.\"\n\n^ Pracnejiire is, of course, used technically of Gratia Pi'aeueniens.\n\n* Cf. St. August. De Nat. et Grat. xxxi. 35. \"Praeuenit autem ut sanemur, quia et subsequetur ut etiam sanati ucgctemur; pracuenit ut uocemur, subsequetur ut glorificemur; praeuenit ut pie uiuamus, subse-\n\nquetur ut cum illo semper uiuamus: quia sine illo nihil possumus facere. Utrumque enim scriptum est: et, Dcus mens, viiscricordia eius praetieniet me; et, Misericordia tita snbsequetnr mc fer omnes dies iiitae meae.\" The misericordia Dei when in actn is grace. As regards {a) the divine bonitas, \"magis proprium est Deo misereri et parcere, quam punire\" (St. Thom. Sii77im. Theol. II. (2), Qu. xxi. Art. 2); as regards {b) the divine omnipotcntia, misericordia is its supreme mani-\n\nfestation. \"Misereri ponitur proprium Deo; et in hoc maxima dicitur eius omnipotentia manifestari.\" St. Thom. z// jz//ra, Qu. xxx. Art. 4. Cf. the Collect for Trinity XI. ",
+  "replace": "",
+  "why": "p. 80: page-foot notes 2-4 formed the start of the passage; removed. Checked against the page image."
+ },
+ {
+  "passage": "0066",
+  "continues": true,
+  "why": "p. 81: starts 'able', the end of 'damn-' broken at a line end in 0065; same paragraph, no indent."
+ },
+ {
+  "passage": "0066",
+  "find": "persuadcth it lo external action; ^ wliich keepeth it, so tliat it nuiy not suffer failure. i>ut graee worketh",
+  "replace": "persuadeth it to external action; ^ which keepeth it, so that it may not suffer failure. But grace worketh",
+  "why": "p. 82: first lines garbled; re-transcribed from the image. Checked against the page image."
+ },
+ {
+  "passage": "0066",
+  "find": "each dceth the",
+  "replace": "each doeth the",
+  "why": "p. 82: a damaged 'o' prints as 'dceth'; 'doeth' as in the line above. Checked against the page image."
+ },
+ {
+  "passage": "0066",
+  "find": "\n\nquam appetiius et uolunlatis.\" Corn, a Lapide in Rom. viii. 5. See also St. Bern. In Ascens. Dom. Serin, iii. 2. \"Duo ergo sunt quiv in nobis purganda sunt, intellectus et affectus; intelJeclus ut nouerit, aft'ectus ut uelit.\"\n\n^ I.e. does all it can to the end that the actus elicittis may have its corresponding actus iniperatiis.",
+  "replace": "",
+  "why": "p. 82: page-foot notes (end of note 6, note 1) leaked after the text; removed. Checked against the page image."
+ },
+ {
+  "passage": "0067",
+  "continues": true,
+  "why": "p. 83: 'truth, doeth the entire work' runs on from p. 82's last line ('Free choice, in') in 0066; no indent."
+ },
+ {
+  "passage": "0067",
+  "find": "- It is God's prerogative to originate, man's privilege to correspond. See notes, pp. 72, 76, 79. Ovine bomim opus has grace as iisprincipiuvi, in the first instance ^>ratia/>raeueniens, subsequently j^ratm ej/icax. The rationale of grace and correspondence may be expressed somewhat thus: in its first approach to the soul, usually called prima gratia, grace moves the soul to pray, whether explicitly or implicitly, and the soul begins to merit; further grace is therefore granted to it, grace which relatively to the past is efficax and to the future xspraeueniens. It should be noted that, while the final effect of grace is wrought upon the will, yet, as a means thereto, it also illuminates the intellect; in fact there is no department of man's being which lies outside its influence; it energizes the entire ego. Cf. St. August. De Corr. et Grat. ii. 3. \" Intelligenda est gratia Dei per lesum Christum Dominum nostrum, qua sola homines liberantur a malo et sine qua nullum prorsus siue cogitando siue uolendo et amando siue agendo faciunt bonum, non solum ut monstrante ipsa quid faciendum sit sciant, uerum etiam ut praestante ipsa faciant cum dilectione, quod sciunt.\"\n\n' \" Mixtim, non singillatim; simul, non uicissim.\"\n\n■* This identification of grace and free choice actu (not potentia) is quite Scriptural, and may be illustrated by St. Paul's language in Gal. ii. 20. Cf. Moberly, Atonement and Personality, p. 255, Ed. 1901. \"A Christian formula for the central conception of human personality … I, yet not I. Not I, and therefore I, the full, real consummated ' I ' at last! \" This is the paradox of a sound mysticism. ",
+  "replace": "",
+  "why": "p. 82: page-foot notes 2-4 formed the start of the passage; removed. Checked against the page image."
+ },
+ {
+  "passage": "0068",
+  "find": "sheweth mercy \"P^",
+  "replace": "sheweth mercy \"?*",
+  "why": "p. 83: question mark read as 'P', note call 2 as '^'. Checked against the page image."
+ },
+ {
+  "passage": "0069",
+  "continues": true,
+  "why": "p. 84: starts 'iterating', the end of 're-' broken at a line end in 0068; same paragraph, no indent."
+ },
+ {
+  "passage": "0069",
+  "find": "robe of glory/* Who",
+  "replace": "robe of glory.* Who",
+  "why": "p. 84: full stop read as '/'. Checked against the page image."
+ },
+ {
+  "passage": "0069",
+  "find": "than grace.'' Moreover",
+  "replace": "than grace.* Moreover",
+  "why": "p. 84: note call 7 read as \"''\"; written as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0069",
+  "find": "be granted. Himself grants",
+  "replace": "be granted, Himself grants",
+  "why": "p. 85: comma after 'granted' read as a full stop. Checked against the page image."
+ },
+ {
+  "passage": "0069",
+  "find": "dooming that \"which he",
+  "replace": "dooming that which he",
+  "why": "p. 85: a speck before 'which' read as a quotation mark; removed. Checked against the page image."
+ },
+ {
+  "passage": "0069",
+  "find": "with salva-\n\ntion?",
+  "replace": "with salvation?",
+  "why": "p. 85: 'salvation' broken at a line end and split into two paragraphs; joined. Checked against the page image."
+ },
+ {
+  "passage": "0069",
+  "find": "wisdom con-\n\nfess",
+  "replace": "wisdom confess",
+  "why": "p. 86: 'confess' broken at a line end and split into two paragraphs; joined. Checked against the page image."
+ },
+ {
+  "passage": "0070",
+  "continues": true,
+  "why": "p. 86: starts 'summated', the end of 'con-' broken at a line end in 0069; same paragraph, no indent."
+ },
+ {
+  "passage": "0070",
+  "find": "eternal life: ' inasmuch",
+  "replace": "eternal life: * inasmuch",
+  "why": "p. 86: note call 3 read as an apostrophe; written as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0070",
+  "find": "from day to day '':",
+  "replace": "from day to day \":",
+  "why": "p. 87: closing double quotation mark read as two apostrophes. Checked against the page image."
+ },
+ {
+  "passage": "0071",
+  "find": "seeing tliat it",
+  "replace": "seeing that it",
+  "why": "p. 88: OCR 'tliat' for 'that'. Checked against the page image."
+ },
+ {
+  "passage": "0071",
+  "find": "they are tlie gifts of ( lod:",
+  "replace": "they are the gifts of God:",
+  "why": "p. 88: OCR 'tlie' and '( lod' for 'the' and 'God'. Checked against the page image."
+ },
+ {
+  "passage": "0071",
+  "find": "asketh: *' Do ye",
+  "replace": "asketh: \" Do ye",
+  "why": "p. 88: opening quotation mark read as \"*'\". Checked against the page image."
+ },
+ {
+  "passage": "0071",
+  "find": "speak/' saith he, '^of the",
+  "replace": "speak,\" saith he, \"of the",
+  "why": "p. 88: comma and quotation marks garbled ('/'', ''^'). Checked against the page image."
+ },
+ {
+  "passage": "0071",
+  "find": "through me.\" '* What",
+  "replace": "through me.\" * What",
+  "why": "p. 88: stray apostrophe before note call 4. Checked against the page image."
+ },
+ {
+  "passage": "0071",
+  "find": "righteous-\n\nness, which",
+  "replace": "righteousness, which",
+  "why": "p. 88: 'righteousness' broken at a line end and split into two paragraphs; joined. Checked against the page image."
+ },
+ {
+  "passage": "0071",
+  "find": "at that day ''? ^",
+  "replace": "at that day \"? ^",
+  "why": "p. 88: closing quotation mark read as \"''\". Checked against the page image."
+ },
+ {
+  "passage": "0071",
+  "find": "\n\nthe remission of sins, not to destroy, but to purify memory, \"ut quod prius inesse pariter et inficere consueuisset, sic de caetero insit memoriae, ut earn nuUatenus decoloret.\"\n\n^ St. Bernard has here \"spiritu,\" without the preposition proper to the living agent; nevertheless it has seemed better to translate as has been done. ~ Matt. X. 20, V7t/^.\n\n^ 2 Cor. xiii. 3, Vulg., transposing \" quaeritis \" and \"eius.\" * \" Nonenim loquor quae per me non efficit Deus.\" Cf. Rom. xv. 18, Vulg. \" Non enim audeo aliquid loqui eorum, quae per me non efficit Christus, etc. \"",
+  "replace": "",
+  "why": "p. 88: page-foot notes (end of note 5 from p. 87, notes 1-4) leaked after the text; removed. Checked against the page image."
+ },
+ {
+  "passage": "0071",
+  "find": "\" For,'' saith He",
+  "replace": "\" For,\" saith He",
+  "why": "p. 88: closing double quotation mark read as two apostrophes. Checked against the page image."
+ },
+ {
+  "passage": "0072",
+  "continues": true,
+  "why": "p. 89: 'yet they are not reckoned' runs on from p. 88's last line ('whether angels or men;') in 0071; no indent."
+ },
+ {
+  "passage": "0072",
+  "find": "^ 2 Tim. iv. 7 sq.^ Viilg., exactly, with the exception of \" de reliquo \" for \"in reli(juo.\" ",
+  "replace": "",
+  "why": "p. 88: page-foot note 5 formed the start of the passage; removed. Checked against the page image."
+ },
+ {
+  "passage": "0072",
+  "find": "\n\n1 Such are the things which God does \"per creaturam contra ipsam.\" Cf. XIIL supra and Notes.\n\n\" \" Famem et sitim et caeteras molestias corporales, absit ut dicamus necessitatem habere peccandi, quibus molestiis exercitata iiita iustorum splendidius enituit, et eas per patentiam siiperando maiorem gloriam comparauit; sed adiuta gratia Dei, adiuta Spiritu Dei, adiuta misericordia Dei; non superba uoluntate se extollens, sed humili con-fessione fortitudinem promerens.\" St. August. De Nat. et Grat. xxiii. 25. How applicable are St. Augustine's words here to St. Paul's life, and to the estimate which he formed of it!\n\n3 A reminiscence, with an inference, of i Cor. ix. 16, 17, Vidg. Cf. XIIL stipra ad fin. and Notes. St. Bernard infers here, as there, that St. Paul claims merit on the ground that he ministers solely in recognition of moral obligation, and not under any external necessity of so doing.",
+  "replace": "",
+  "why": "p. 89: page-foot notes 1-3 leaked after the text; removed. Checked against the page image."
+ },
+ {
+  "passage": "0073",
+  "continues": true,
+  "why": "p. 90: 'keep that which I have intrusted' runs on from p. 89's last line ('He is able to') in 0072; no indent."
+ },
+ {
+  "passage": "0073",
+  "find": "•* I.e. if the statements of Rom. xv. 18 and 2 Cor. xiii, 3 are to be held to invalidate the \"Bonum certamen certaui \" (2 Tim. iv. 7), as an act of St. Paul's own free will, how can a reward be justly due to him? \" Ubi libertas non est, nee meritum\" (II. supra).\n\n^ The answer \"yes,\" is, of course, understood. A promise is a uni-\n\nlateral contract imposing an obligation, and God cannot fail in such a case. St. Paul has a very strong sense of the divine Trto-ToTrjs in the moral government of the universe. Cf. e.g. I Cor. i. 9, and x. 13. St. Bernard understands the genitive \" iustitiae \" as predicating of the crown that it is justly due to the Apostle. See St. Bern. In Cant. Cant. Serin. Ixviii. 6. \" Nam et de meritis quid sollicita sit, cui de proposito Dei firmior suppetit securiorque gloriandi ratio? Non potest seipsum negare Deus, necjue non facere quae iam fecit, ut scriptum est, qui fecit quae fulura sunt. Faciet, faciet, ncc deserit suo proposito Deus. Sic non est quod iam quaeras, quibus meritis speremus bona, praescrlim cum audias apud Prophetam: Non propter tios, sed propter me ego faciani, dicit Dominus.^^ Cf. Ezek. xxxvi. 22. kcc{) that wliicli I have intrusted unto Ilini.\"^ The l)romise",
+  "replace": "keep that which I have intrusted unto Him.\"^ The promise",
+  "why": "p. 89-90: page-foot notes 4-5 formed the start of the passage (removed), and p. 90's first line was garbled (re-transcribed). Checked against the page image."
+ },
+ {
+  "passage": "0074",
+  "continues": true,
+  "why": "p. 90: starts 'ness', the end of 'righteous-' broken at a line end in 0073; same paragraph, no indent."
+ },
+ {
+  "passage": "0074",
+  "find": "His righteous-\n\nness, and",
+  "replace": "His righteousness, and",
+  "why": "p. 90: 'righteousness' broken at a line end and split into two paragraphs; joined. Checked against the page image."
+ },
+ {
+  "passage": "0074",
+  "find": "His fellow- worker,",
+  "replace": "His fellow-worker,",
+  "why": "p. 90: stray space inside 'fellow-worker'. Checked against the page image."
+ }
+]
