@@ -3393,6 +3393,28 @@
  },
  {
   "collection": "church-fathers",
+  "path": "church-fathers/stjohndamasceneo00alliuoft/stjohndamasceneo00alliuoft_djvu.xml",
+  "sha256": "37835632d56047ca9a87a21b63b59892c947b6590dc78843036c56e4dc600a8a",
+  "bytes": 3576718,
+  "url": "https://archive.org/download/stjohndamasceneo00alliuoft/stjohndamasceneo00alliuoft_djvu.xml",
+  "acquired": "2026-12-08",
+  "hashed_on": "2026-12-08",
+  "role": "vendored-unregistered",
+  "note": "a 5.6a scan (John Damascene, Allies 1898): the OCR the text is cleaned, corrected and checked from (ocr/)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/stjohndamasceneo00alliuoft/stjohndamasceneo00alliuoft_page_numbers.json",
+  "sha256": "8171dd6e1810bd1bc98d3a1ab925590cdcd2bbc8a6529e1f4d06ecc771fb8dd8",
+  "bytes": 40327,
+  "url": "https://archive.org/download/stjohndamasceneo00alliuoft/stjohndamasceneo00alliuoft_page_numbers.json",
+  "acquired": "2026-12-08",
+  "hashed_on": "2026-12-08",
+  "role": "vendored-unregistered",
+  "note": "a 5.6a scan (John Damascene, Allies 1898): the OCR the text is cleaned, corrected and checked from (ocr/)"
+ },
+ {
+  "collection": "church-fathers",
   "path": "church-fathers/third-century-2.xml",
   "sha256": "a0623805b4c825198bf4542a4976c58f755808a531fb72b7cb481633ebb59744",
   "bytes": 5795506,
