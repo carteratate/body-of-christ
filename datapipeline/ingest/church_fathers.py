@@ -395,7 +395,9 @@ NPNF_WORKS = {
     # of Illustrious Men, Jerome's Apology against Rufinus and Pope Anastasius's letter on
     # Rufinus (`ingest.npnf203`); Theodoret and Rufinus wait for Carter's rule A call.
     npnf203.FILE: tuple(NpnfWork(div, author, title, skip=npnf203.SKIP, style="npnf203")
-                        for div, title, author in npnf203.WORKS),
+                        for div, title, author in npnf203.WORKS)
+    + tuple(NpnfWork(div, "Rufinus of Aquileia", title, skip=npnf203.SKIP, style="npnf203")
+            for div, title, _ in npnf203.RUFINUS),
     "dionysius-works.xml": tuple(
         NpnfWork(div, "Pseudo-Dionysius", title, skip=frozenset({"i.ii.xiv"}),
                  style="dionysius", letters=div == "i.iv")

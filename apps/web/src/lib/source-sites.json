@@ -13,6 +13,11 @@
    "excerpt_bases": [],
    "documents": [
     {
+     "document_id": "d2773aa0-cc89-5bf2-b58e-1df4b0347e0b",
+     "title": "A Commentary on the Apostles' Creed",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "4b66fa28-684a-5e79-8596-6029d5de1a48",
      "title": "A Fragment of the Same Disputation",
      "collection": "church-fathers"
@@ -175,6 +180,11 @@
     {
      "document_id": "bc31e51f-272e-53a7-b703-e4682c8ea067",
      "title": "Apology against Rufinus",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "7933dff2-4ecb-53dc-80d3-a15dda2cee12",
+     "title": "Apology to Anastasius",
      "collection": "church-fathers"
     },
     {
@@ -778,6 +788,11 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "1c6433ed-ebf8-5ebf-be34-d19c7586f709",
+     "title": "On the Adulteration of the Works of Origen",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "e73bb326-8ba6-5334-b79e-3a15c9892581",
      "title": "On the Apparel of Women",
      "collection": "church-fathers"
@@ -995,6 +1010,26 @@
     {
      "document_id": "bb35c577-ee5b-546e-abb6-41a0764cd6a7",
      "title": "Pierius of Alexandria",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "f0659592-ddd2-5cab-8001-248ce7db5414",
+     "title": "Preface to Book III of Origen's First Principles",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "3a884ecc-7e3a-5ba9-9af1-55f0c5065c8f",
+     "title": "Preface to the Translation of Origen's First Principles",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "f37d832c-cbae-570b-84e2-5626db18a4fc",
+     "title": "Preface to the Translation of Pamphilus's Defence of Origen",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "8f6b652e-1bb8-58cb-a3c5-2077896adcbe",
+     "title": "Preface to the Translation of the Sayings of Xystus",
      "collection": "church-fathers"
     },
     {

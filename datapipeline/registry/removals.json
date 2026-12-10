@@ -19157,6 +19157,63 @@
   "added_on": "2026-12-07"
  },
  {
+  "id": "rm-21918",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "1c6433ed-ebf8-5ebf-be34-d19c7586f709",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 6
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21926",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "1c6433ed-ebf8-5ebf-be34-d19c7586f709",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 16
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21913",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "1c6433ed-ebf8-5ebf-be34-d19c7586f709",
+  "anchor": "vi.vi",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "e7afb05f811e2bb1a6acc564f1f6668c2bfc6e1f",
+   "excerpt": "The next work was sent out at the same time with Pamphilus’ Apology. Rufinus believed that Origen’s works had been adul…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
   "id": "rm-13639",
   "scope": "class",
   "collection": "church-fathers",
@@ -23698,6 +23755,63 @@
   "judgment": null,
   "added_by": "1.8a",
   "added_on": "2026-11-10"
+ },
+ {
+  "id": "rm-21919",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "3a884ecc-7e3a-5ba9-9af1-55f0c5065c8f",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 4
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21927",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "3a884ecc-7e3a-5ba9-9af1-55f0c5065c8f",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 3
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21914",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "3a884ecc-7e3a-5ba9-9af1-55f0c5065c8f",
+  "anchor": "vi.vii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "28528af6c8ea39078771e73b455c2f6bdfb1aafe",
+   "excerpt": "The Translation of the two first Books of the Περὶ ᾽Αρχῶν was issued soon after, or contemporaneously with the Apology…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
  },
  {
   "id": "rm-21301",
@@ -35606,6 +35720,63 @@
   "added_on": "2026-12-08"
  },
  {
+  "id": "rm-21920",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "7933dff2-4ecb-53dc-80d3-a15dda2cee12",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 4
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21928",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "7933dff2-4ecb-53dc-80d3-a15dda2cee12",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 2
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21916",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "7933dff2-4ecb-53dc-80d3-a15dda2cee12",
+  "anchor": "vi.ix",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "711ed6432559d883cb871a169f76ff626e7a9706",
+   "excerpt": "This document was called forth by accusations against Rufinus made, soon after his accession, to Anastasius, who held t…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
   "id": "rm-21706",
   "scope": "class",
   "collection": "church-fathers",
@@ -42032,6 +42203,63 @@
   "judgment": null,
   "added_by": "5.6a",
   "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-21921",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "8f6b652e-1bb8-58cb-a3c5-2077896adcbe",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 3
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21930",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "8f6b652e-1bb8-58cb-a3c5-2077896adcbe",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 2
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21917",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "8f6b652e-1bb8-58cb-a3c5-2077896adcbe",
+  "anchor": "vi.xv",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "1153f3a3571eed97c4ec4fea2223873b1c0c44cb",
+   "excerpt": "(For the questions relating to Xystus see the Prolegomena, p. 412.)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
  },
  {
   "id": "rm-17978",
@@ -67460,6 +67688,44 @@
   "added_on": "2026-12-07"
  },
  {
+  "id": "rm-21922",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "d2773aa0-cc89-5bf2-b58e-1df4b0347e0b",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 1
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21929",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "d2773aa0-cc89-5bf2-b58e-1df4b0347e0b",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 179
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
   "id": "rm-15232",
   "scope": "class",
   "collection": "church-fathers",
@@ -74725,6 +74991,44 @@
   "closed_on": "2026-11-15"
  },
  {
+  "id": "rm-21923",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "f0659592-ddd2-5cab-8001-248ce7db5414",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 2
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21915",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "f0659592-ddd2-5cab-8001-248ce7db5414",
+  "anchor": "vi.viii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "5e05b21a1e37ef91fe28b65ae986bd0ac678811a",
+   "excerpt": "Rufinus had now come to Rome. The translation of B. III. and IV. had been made probably at Pinetum early in 398. He was…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
   "id": "rm-14037",
   "scope": "class",
   "collection": "church-fathers",
@@ -74837,6 +75141,82 @@
   "judgment": null,
   "added_by": "1.10b",
   "added_on": "2026-11-01"
+ },
+ {
+  "id": "rm-21924",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "f37d832c-cbae-570b-84e2-5626db18a4fc",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 2
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21925",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "f37d832c-cbae-570b-84e2-5626db18a4fc",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 6
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21911",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "f37d832c-cbae-570b-84e2-5626db18a4fc",
+  "anchor": "vi.v",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "5fa3b10465f6ac680dd3005a2cc4c7434de33600",
+   "excerpt": "While Rufinus was staying at Pinetum, a Christian named Macarius sought his advice and assistance. He was engaged in a…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21912",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "f37d832c-cbae-570b-84e2-5626db18a4fc",
+  "anchor": "vi.v",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "f0a97c2dc861bf610e6cdcf827241dc780a895fc",
+   "excerpt": "The Apology of Pamphilus for Origen forms the sixth book of a work undertaken by him in connexion with Eusebius of Cæsa…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
  },
  {
   "id": "rm-2066",

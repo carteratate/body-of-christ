@@ -844,3 +844,9 @@ Sources: Sellar's introduction and Bede's own last chapter (V 24) in the volume.
 Sources: Quasten vol. IV, read in the Spanish edition, *Patrología* III (BAC 1981): Jerome's *De viris illustribus* compiled in 393 (pp. 268-269), the three books *Contra Rufinum* of 401 and 402 (pp. 282-283), Gennadius writing between 477 and 494 (pp. 307-308); the volume's notes.
 
 **Rule A.** Jerome is a Doctor: limit 2 passes both works. Gennadius of Marseilles is named in no Church act and is presumed in communion. Anastasius I wrote as pope (399 to 401). Theodoret's History, Dialogues and Letters and Rufinus's works, also in the volume, wait for Carter's rule A call on both writers and are not built.
+
+## Addendum (5.6a, 9 Dec 2026): Rufinus (NPNF2-03)
+
+Sources: Quasten vol. IV, read in the Spanish edition, *Patrología* III (BAC 1981), Rufinus, pp. 291-298; Pope Anastasius I's letter to John of Jerusalem (401), printed in the volume.
+
+**Rule A (Carter, 9 Dec 2026).** Anastasius wrote of Rufinus in 401 that "he is so completely separate from all part or lot with us, that I neither know nor wish to know either what he is doing or where he is living… it is for him to consider where he may obtain absolution": a pope separating him from communion by name (limit 1). R1's method: communion_end 401, and only his works written before it are kept. Quasten's dates: the translation of Pamphilus's Apology and De adulteratione 397-398, the De principiis 398, the Apology to Anastasius 400, the Commentary on the Creed 400 (p. 299), the Sentences of Sextus before 401 (p. 297) (kept); the Apology against Jerome and Origen's homilies on Psalms 36-38 401, the History of Eusebius 402-403, the Recognitions 406, Romans about 406, the Benedictions 408, Numbers about 410 (left out). NPNF's editor dates the Creed and the Sextus about 407–409 and 407 (his "307" is a misprint) and the Benedictions 398; R1's method follows Quasten, and the spec records the disagreement for Carter.
