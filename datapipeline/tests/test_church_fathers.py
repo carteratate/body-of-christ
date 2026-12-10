@@ -2474,6 +2474,12 @@ def test_npnf203_credits_each_document_theodoret_quotes(npnf203_docs):
     assert "Irenaeus, Against Heresies, Book III (7)" in by_title
     refs = [p.reference for p in eranistes.passages]
     assert len(refs) == len(set(refs))
+    # Flat ids: within the database's limits (document_works.work_key 200, a reading
+    # position's chapter 500), however many testimonies a dialogue cuts.
+    assert max(len(w.work_key) for w in works.values()) <= 200
+    assert max(len(p.chapter_key) for d in (history, eranistes) for p in d.passages) <= 500
+    # A heading the History prints over a document goes with it ("Synodical Epistle.").
+    assert "Synodical Epistle." not in "\n".join(p.content for p in history.passages)
 
 
 def test_npnf203_theodoret_voices(npnf203_docs):

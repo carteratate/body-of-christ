@@ -27666,9 +27666,9 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.ii/after-p384b/q-p395b",
+    "work_key": "iv.ix.ii/q-p395b",
     "ordinal": 2,
-    "title": "Ambrose, On the Faith",
+    "title": "Ambrose, On the Incarnation of the Lord, against the Apollinarians",
     "author": "Ambrose",
     "certainty": null,
     "attribution_note": null,
@@ -27679,7 +27679,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.ii/after-p384b/after-p395b/q-p399b",
+    "work_key": "iv.ix.ii/q-p399b",
     "ordinal": 3,
     "title": "Gelasius of Caesarea, Homily on the Festival of the Epiphany",
     "author": "Gelasius of Caesarea",
@@ -27692,7 +27692,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.ii/after-p384b/after-p395b/after-p399b/q-p406b",
+    "work_key": "iv.ix.ii/q-p406b",
     "ordinal": 4,
     "title": "John Chrysostom, Testimony",
     "author": "John Chrysostom",
@@ -27705,7 +27705,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.ii/after-p384b/after-p395b/after-p399b/after-p406b/q-p412",
+    "work_key": "iv.ix.ii/q-p412",
     "ordinal": 5,
     "title": "Severian of Gabala, Testimony",
     "author": "Severian of Gabala",
@@ -27718,7 +27718,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.ii/after-p384b/after-p395b/after-p399b/after-p406b/after-p412/q-p418b",
+    "work_key": "iv.ix.ii/q-p418b",
     "ordinal": 6,
     "title": "Ignatius of Antioch, Epistle to the Smyrnaeans",
     "author": "Ignatius of Antioch",
@@ -27731,7 +27731,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.ii/after-p384b/after-p395b/after-p399b/after-p406b/after-p412/after-p420",
+    "work_key": "iv.ix.ii/after-p420",
     "ordinal": 7,
     "title": "Ignatius of Antioch, Epistle to the Smyrnaeans (2)",
     "author": "Ignatius of Antioch",
@@ -27744,7 +27744,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.ii/after-p384b/after-p395b/after-p399b/after-p406b/after-p412/after-p420/after-p425",
+    "work_key": "iv.ix.ii/after-p425",
     "ordinal": 8,
     "title": "Ignatius of Antioch, Epistle to the Smyrnaeans (3)",
     "author": "Ignatius of Antioch",
@@ -27757,7 +27757,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.ii/after-p384b/after-p395b/after-p399b/after-p406b/after-p412/after-p420/after-p425/after-p428",
+    "work_key": "iv.ix.ii/after-p428",
     "ordinal": 9,
     "title": "Ignatius of Antioch, Epistle to the Ephesians",
     "author": "Ignatius of Antioch",
@@ -27770,7 +27770,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.ii/after-p384b/after-p395b/after-p399b/after-p406b/after-p412/after-p420/after-p425/after-p428/after-p432",
+    "work_key": "iv.ix.ii/after-p432",
     "ordinal": 10,
     "title": "Ignatius of Antioch, Epistle to the Ephesians (2)",
     "author": "Ignatius of Antioch",
@@ -27783,7 +27783,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.ii/after-p384b/after-p395b/after-p399b/after-p406b/after-p412/after-p420/after-p425/after-p428/after-p432/after-p436",
+    "work_key": "iv.ix.ii/after-p436",
     "ordinal": 11,
     "title": "Ignatius of Antioch, Epistle to the Ephesians (3)",
     "author": "Ignatius of Antioch",
@@ -27796,7 +27796,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.ii/after-p384b/after-p395b/after-p399b/after-p406b/after-p412/after-p420/after-p425/after-p428/after-p432/after-p436/after-p439",
+    "work_key": "iv.ix.ii/after-p439",
     "ordinal": 12,
     "title": "Ignatius of Antioch, Epistle to the Trallians",
     "author": "Ignatius of Antioch",
@@ -27809,7 +27809,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.ii/after-p384b/after-p395b/after-p399b/after-p406b/after-p412/after-p420/after-p425/after-p428/after-p432/after-p436/after-p439/after-p442",
+    "work_key": "iv.ix.ii/after-p442",
     "ordinal": 13,
     "title": "Irenaeus, Against Heresies, Book III",
     "author": "Irenaeus",
@@ -27822,7 +27822,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.ii/after-p384b/after-p395b/after-p399b/after-p406b/after-p412/after-p420/after-p425/after-p428/after-p432/after-p436/after-p439/after-p442/after-p445",
+    "work_key": "iv.ix.ii/after-p445",
     "ordinal": 14,
     "title": "Irenaeus, Against Heresies, Book III (2)",
     "author": "Irenaeus",
@@ -27835,7 +27835,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.ii/after-p384b/after-p395b/after-p399b/after-p406b/after-p412/after-p420/after-p425/after-p428/after-p432/after-p436/after-p439/after-p442/after-p445/after-p449",
+    "work_key": "iv.ix.ii/after-p449",
     "ordinal": 15,
     "title": "Irenaeus, Against Heresies, Book III (3)",
     "author": "Irenaeus",
@@ -27848,7 +27848,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.ii/after-p384b/after-p395b/after-p399b/after-p406b/after-p412/after-p420/after-p425/after-p428/after-p432/after-p436/after-p439/after-p442/after-p445/after-p449/after-p452",
+    "work_key": "iv.ix.ii/after-p452",
     "ordinal": 16,
     "title": "Irenaeus, Against Heresies, Book III (4)",
     "author": "Irenaeus",
@@ -27861,7 +27861,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.ii/after-p384b/after-p395b/after-p399b/after-p406b/after-p412/after-p420/after-p425/after-p428/after-p432/after-p436/after-p439/after-p442/after-p445/after-p449/after-p452/after-p455",
+    "work_key": "iv.ix.ii/after-p455",
     "ordinal": 17,
     "title": "Irenaeus, Against Heresies, Book III (5)",
     "author": "Irenaeus",
@@ -27874,7 +27874,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.ii/after-p384b/after-p395b/after-p399b/after-p406b/after-p412/after-p420/after-p425/after-p428/after-p432/after-p436/after-p439/after-p442/after-p445/after-p449/after-p452/after-p455/after-p464",
+    "work_key": "iv.ix.ii/after-p464",
     "ordinal": 18,
     "title": "Irenaeus, Against Heresies, Book III (6)",
     "author": "Irenaeus",
@@ -27887,7 +27887,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.ii/after-p384b/after-p395b/after-p399b/after-p406b/after-p412/after-p420/after-p425/after-p428/after-p432/after-p436/after-p439/after-p442/after-p445/after-p449/after-p452/after-p455/after-p464/after-p468",
+    "work_key": "iv.ix.ii/after-p468",
     "ordinal": 19,
     "title": "Irenaeus, Against Heresies, Book III (7)",
     "author": "Irenaeus",
@@ -27900,7 +27900,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.ii/after-p384b/after-p395b/after-p399b/after-p406b/after-p412/after-p420/after-p425/after-p428/after-p432/after-p436/after-p439/after-p442/after-p445/after-p449/after-p452/after-p455/after-p464/after-p468/after-p472",
+    "work_key": "iv.ix.ii/after-p472",
     "ordinal": 20,
     "title": "Hippolytus, Discourse on “The Lord Is My Shepherd”",
     "author": "Hippolytus",
@@ -27913,7 +27913,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.ii/after-p384b/after-p395b/after-p399b/after-p406b/after-p412/after-p420/after-p425/after-p428/after-p432/after-p436/after-p439/after-p442/after-p445/after-p449/after-p452/after-p455/after-p464/after-p468/after-p472/after-p477",
+    "work_key": "iv.ix.ii/after-p477",
     "ordinal": 21,
     "title": "Hippolytus, Discourse on Elkanah and Hannah",
     "author": "Hippolytus",
@@ -27926,7 +27926,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.ii/after-p384b/after-p395b/after-p399b/after-p406b/after-p412/after-p420/after-p425/after-p428/after-p432/after-p436/after-p439/after-p442/after-p445/after-p449/after-p452/after-p455/after-p464/after-p468/after-p472/after-p477/after-p480",
+    "work_key": "iv.ix.ii/after-p480",
     "ordinal": 22,
     "title": "Hippolytus, Discourse on Elkanah and Hannah (2)",
     "author": "Hippolytus",
@@ -27939,7 +27939,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.ii/after-p384b/after-p395b/after-p399b/after-p406b/after-p412/after-p420/after-p425/after-p428/after-p432/after-p436/after-p439/after-p442/after-p445/after-p449/after-p452/after-p455/after-p464/after-p468/after-p472/after-p477/after-p480/after-p482",
+    "work_key": "iv.ix.ii/after-p482",
     "ordinal": 23,
     "title": "Hippolytus, Discourse on Elkanah and Hannah (3)",
     "author": "Hippolytus",
@@ -27952,7 +27952,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.ii/after-p384b/after-p395b/after-p399b/after-p406b/after-p412/after-p420/after-p425/after-p428/after-p432/after-p436/after-p439/after-p442/after-p445/after-p449/after-p452/after-p455/after-p464/after-p468/after-p472/after-p477/after-p480/after-p482/after-p484",
+    "work_key": "iv.ix.ii/after-p484",
     "ordinal": 24,
     "title": "Hippolytus, Discourse on the Beginning of Isaiah",
     "author": "Hippolytus",
@@ -27965,10 +27965,10 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.ii/after-p384b/after-p395b/after-p399b/after-p406b/after-p412/after-p420/after-p425/after-p428/after-p432/after-p436/after-p439/after-p442/after-p445/after-p449/after-p452/after-p455/after-p464/after-p468/after-p472/after-p477/after-p480/after-p482/after-p484/after-p487",
+    "work_key": "iv.ix.ii/after-p487",
     "ordinal": 25,
-    "title": "Methodius, Discourse on the Martyrs",
-    "author": "Methodius",
+    "title": "Methodius of Olympus, Discourse on the Martyrs",
+    "author": "Methodius of Olympus",
     "certainty": null,
     "attribution_note": null,
     "notes": null,
@@ -27978,7 +27978,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.ii/after-p384b/after-p395b/after-p399b/after-p406b/after-p412/after-p420/after-p425/after-p428/after-p432/after-p436/after-p439/after-p442/after-p445/after-p449/after-p452/after-p455/after-p464/after-p468/after-p472/after-p477/after-p480/after-p482/after-p484/after-p487/after-p490",
+    "work_key": "iv.ix.ii/after-p490",
     "ordinal": 26,
     "title": "Eustathius of Antioch, Interpretation of Psalm XVI",
     "author": "Eustathius of Antioch",
@@ -27991,7 +27991,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.ii/after-p384b/after-p395b/after-p399b/after-p406b/after-p412/after-p420/after-p425/after-p428/after-p432/after-p436/after-p439/after-p442/after-p445/after-p449/after-p452/after-p455/after-p464/after-p468/after-p472/after-p477/after-p480/after-p482/after-p484/after-p487/after-p490/after-p492",
+    "work_key": "iv.ix.ii/after-p492",
     "ordinal": 27,
     "title": "Eustathius of Antioch, On the Soul",
     "author": "Eustathius of Antioch",
@@ -28004,7 +28004,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.ii/after-p384b/after-p395b/after-p399b/after-p406b/after-p412/after-p420/after-p425/after-p428/after-p432/after-p436/after-p439/after-p442/after-p445/after-p449/after-p452/after-p455/after-p464/after-p468/after-p472/after-p477/after-p480/after-p482/after-p484/after-p487/after-p490/after-p492/after-p494",
+    "work_key": "iv.ix.ii/after-p494",
     "ordinal": 28,
     "title": "Eustathius of Antioch, On the Soul (2)",
     "author": "Eustathius of Antioch",
@@ -28017,7 +28017,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.ii/after-p384b/after-p395b/after-p399b/after-p406b/after-p412/after-p420/after-p425/after-p428/after-p432/after-p436/after-p439/after-p442/after-p445/after-p449/after-p452/after-p455/after-p464/after-p468/after-p472/after-p477/after-p480/after-p482/after-p484/after-p487/after-p490/after-p492/after-p494/after-p496",
+    "work_key": "iv.ix.ii/after-p496",
     "ordinal": 29,
     "title": "Eustathius of Antioch, On the Soul (3)",
     "author": "Eustathius of Antioch",
@@ -28030,7 +28030,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.ii/after-p384b/after-p395b/after-p399b/after-p406b/after-p412/after-p420/after-p425/after-p428/after-p432/after-p436/after-p439/after-p442/after-p445/after-p449/after-p452/after-p455/after-p464/after-p468/after-p472/after-p477/after-p480/after-p482/after-p484/after-p487/after-p490/after-p492/after-p494/after-p496/after-p498",
+    "work_key": "iv.ix.ii/after-p498",
     "ordinal": 30,
     "title": "Eustathius of Antioch, Sermon on “The Lord Created Me in the Beginning of His Way”",
     "author": "Eustathius of Antioch",
@@ -28043,7 +28043,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.ii/after-p384b/after-p395b/after-p399b/after-p406b/after-p412/after-p420/after-p425/after-p428/after-p432/after-p436/after-p439/after-p442/after-p445/after-p449/after-p452/after-p455/after-p464/after-p468/after-p472/after-p477/after-p480/after-p482/after-p484/after-p487/after-p490/after-p492/after-p494/after-p496/after-p498/after-p502",
+    "work_key": "iv.ix.ii/after-p502",
     "ordinal": 31,
     "title": "Eustathius of Antioch, Sermon on “The Lord Created Me in the Beginning of His Way” (2)",
     "author": "Eustathius of Antioch",
@@ -28056,7 +28056,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.ii/after-p384b/after-p395b/after-p399b/after-p406b/after-p412/after-p420/after-p425/after-p428/after-p432/after-p436/after-p439/after-p442/after-p445/after-p449/after-p452/after-p455/after-p464/after-p468/after-p472/after-p477/after-p480/after-p482/after-p484/after-p487/after-p490/after-p492/after-p494/after-p496/after-p498/after-p502/after-p504",
+    "work_key": "iv.ix.ii/after-p504",
     "ordinal": 32,
     "title": "Eustathius of Antioch, Sermon on “The Lord Created Me in the Beginning of His Way” (3)",
     "author": "Eustathius of Antioch",
@@ -28069,7 +28069,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.ii/after-p384b/after-p395b/after-p399b/after-p406b/after-p412/after-p420/after-p425/after-p428/after-p432/after-p436/after-p439/after-p442/after-p445/after-p449/after-p452/after-p455/after-p464/after-p468/after-p472/after-p477/after-p480/after-p482/after-p484/after-p487/after-p490/after-p492/after-p494/after-p496/after-p498/after-p502/after-p504/after-p507",
+    "work_key": "iv.ix.ii/after-p507",
     "ordinal": 33,
     "title": "Eustathius of Antioch, Interpretation of Psalm XCII",
     "author": "Eustathius of Antioch",
@@ -28082,7 +28082,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.ii/after-p384b/after-p395b/after-p399b/after-p406b/after-p412/after-p420/after-p425/after-p428/after-p432/after-p436/after-p439/after-p442/after-p445/after-p449/after-p452/after-p455/after-p464/after-p468/after-p472/after-p477/after-p480/after-p482/after-p484/after-p487/after-p490/after-p492/after-p494/after-p496/after-p498/after-p502/after-p504/after-p507/after-p509",
+    "work_key": "iv.ix.ii/after-p509",
     "ordinal": 34,
     "title": "Athanasius of Alexandria, Defence of Dionysius",
     "author": "Athanasius of Alexandria",
@@ -28095,7 +28095,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.ii/after-p384b/after-p395b/after-p399b/after-p406b/after-p412/after-p420/after-p425/after-p428/after-p432/after-p436/after-p439/after-p442/after-p445/after-p449/after-p452/after-p455/after-p464/after-p468/after-p472/after-p477/after-p480/after-p482/after-p484/after-p487/after-p490/after-p492/after-p494/after-p496/after-p498/after-p502/after-p504/after-p507/after-p509/after-p511",
+    "work_key": "iv.ix.ii/after-p511",
     "ordinal": 35,
     "title": "Athanasius of Alexandria, Defence of Dionysius (2)",
     "author": "Athanasius of Alexandria",
@@ -28108,7 +28108,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.ii/after-p384b/after-p395b/after-p399b/after-p406b/after-p412/after-p420/after-p425/after-p428/after-p432/after-p436/after-p439/after-p442/after-p445/after-p449/after-p452/after-p455/after-p464/after-p468/after-p472/after-p477/after-p480/after-p482/after-p484/after-p487/after-p490/after-p492/after-p494/after-p496/after-p498/after-p502/after-p504/after-p507/after-p509/after-p511/after-p515",
+    "work_key": "iv.ix.ii/after-p515",
     "ordinal": 36,
     "title": "Athanasius of Alexandria, Greater Oration on the Faith",
     "author": "Athanasius of Alexandria",
@@ -28121,7 +28121,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.ii/after-p384b/after-p395b/after-p399b/after-p406b/after-p412/after-p420/after-p425/after-p428/after-p432/after-p436/after-p439/after-p442/after-p445/after-p449/after-p452/after-p455/after-p464/after-p468/after-p472/after-p477/after-p480/after-p482/after-p484/after-p487/after-p490/after-p492/after-p494/after-p496/after-p498/after-p502/after-p504/after-p507/after-p509/after-p511/after-p515/after-p517",
+    "work_key": "iv.ix.ii/after-p517",
     "ordinal": 37,
     "title": "Athanasius of Alexandria, Greater Oration on the Faith (2)",
     "author": "Athanasius of Alexandria",
@@ -28134,7 +28134,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.ii/after-p384b/after-p395b/after-p399b/after-p406b/after-p412/after-p420/after-p425/after-p428/after-p432/after-p436/after-p439/after-p442/after-p445/after-p449/after-p452/after-p455/after-p464/after-p468/after-p472/after-p477/after-p480/after-p482/after-p484/after-p487/after-p490/after-p492/after-p494/after-p496/after-p498/after-p502/after-p504/after-p507/after-p509/after-p511/after-p515/after-p517/after-p521",
+    "work_key": "iv.ix.ii/after-p521",
     "ordinal": 38,
     "title": "Athanasius of Alexandria, Greater Oration on the Faith (3)",
     "author": "Athanasius of Alexandria",
@@ -28147,7 +28147,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.ii/after-p384b/after-p395b/after-p399b/after-p406b/after-p412/after-p420/after-p425/after-p428/after-p432/after-p436/after-p439/after-p442/after-p445/after-p449/after-p452/after-p455/after-p464/after-p468/after-p472/after-p477/after-p480/after-p482/after-p484/after-p487/after-p490/after-p492/after-p494/after-p496/after-p498/after-p502/after-p504/after-p507/after-p509/after-p511/after-p515/after-p517/after-p521/after-p524",
+    "work_key": "iv.ix.ii/after-p524",
     "ordinal": 39,
     "title": "Athanasius of Alexandria, Letter to Epictetus (2)",
     "author": "Athanasius of Alexandria",
@@ -28160,7 +28160,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.ii/after-p384b/after-p395b/after-p399b/after-p406b/after-p412/after-p420/after-p425/after-p428/after-p432/after-p436/after-p439/after-p442/after-p445/after-p449/after-p452/after-p455/after-p464/after-p468/after-p472/after-p477/after-p480/after-p482/after-p484/after-p487/after-p490/after-p492/after-p494/after-p496/after-p498/after-p502/after-p504/after-p507/after-p509/after-p511/after-p515/after-p517/after-p521/after-p524/after-p531",
+    "work_key": "iv.ix.ii/after-p531",
     "ordinal": 40,
     "title": "Athanasius of Alexandria, Letter to Epictetus (3)",
     "author": "Athanasius of Alexandria",
@@ -28173,7 +28173,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.ii/after-p384b/after-p395b/after-p399b/after-p406b/after-p412/after-p420/after-p425/after-p428/after-p432/after-p436/after-p439/after-p442/after-p445/after-p449/after-p452/after-p455/after-p464/after-p468/after-p472/after-p477/after-p480/after-p482/after-p484/after-p487/after-p490/after-p492/after-p494/after-p496/after-p498/after-p502/after-p504/after-p507/after-p509/after-p511/after-p515/after-p517/after-p521/after-p524/after-p531/after-p536",
+    "work_key": "iv.ix.ii/after-p536",
     "ordinal": 41,
     "title": "Athanasius of Alexandria, Letter to Epictetus (4)",
     "author": "Athanasius of Alexandria",
@@ -28186,7 +28186,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.ii/after-p384b/after-p395b/after-p399b/after-p406b/after-p412/after-p420/after-p425/after-p428/after-p432/after-p436/after-p439/after-p442/after-p445/after-p449/after-p452/after-p455/after-p464/after-p468/after-p472/after-p477/after-p480/after-p482/after-p484/after-p487/after-p490/after-p492/after-p494/after-p496/after-p498/after-p502/after-p504/after-p507/after-p509/after-p511/after-p515/after-p517/after-p521/after-p524/after-p531/after-p536/after-p538",
+    "work_key": "iv.ix.ii/after-p538",
     "ordinal": 42,
     "title": "Basil of Caesarea, Interpretation of Psalm LX",
     "author": "Basil of Caesarea",
@@ -28199,7 +28199,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.ii/after-p384b/after-p395b/after-p399b/after-p406b/after-p412/after-p420/after-p425/after-p428/after-p432/after-p436/after-p439/after-p442/after-p445/after-p449/after-p452/after-p455/after-p464/after-p468/after-p472/after-p477/after-p480/after-p482/after-p484/after-p487/after-p490/after-p492/after-p494/after-p496/after-p498/after-p502/after-p504/after-p507/after-p509/after-p511/after-p515/after-p517/after-p521/after-p524/after-p531/after-p536/after-p538/after-p542",
+    "work_key": "iv.ix.ii/after-p542",
     "ordinal": 43,
     "title": "Basil of Caesarea, On the Holy Spirit, to Amphilochius",
     "author": "Basil of Caesarea",
@@ -28212,7 +28212,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.ii/after-p384b/after-p395b/after-p399b/after-p406b/after-p412/after-p420/after-p425/after-p428/after-p432/after-p436/after-p439/after-p442/after-p445/after-p449/after-p452/after-p455/after-p464/after-p468/after-p472/after-p477/after-p480/after-p482/after-p484/after-p487/after-p490/after-p492/after-p494/after-p496/after-p498/after-p502/after-p504/after-p507/after-p509/after-p511/after-p515/after-p517/after-p521/after-p524/after-p531/after-p536/after-p538/after-p542/after-p545",
+    "work_key": "iv.ix.ii/after-p545",
     "ordinal": 44,
     "title": "Gregory of Nazianzus, First Letter to Cledonius",
     "author": "Gregory of Nazianzus",
@@ -28225,7 +28225,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.ii/after-p384b/after-p395b/after-p399b/after-p406b/after-p412/after-p420/after-p425/after-p428/after-p432/after-p436/after-p439/after-p442/after-p445/after-p449/after-p452/after-p455/after-p464/after-p468/after-p472/after-p477/after-p480/after-p482/after-p484/after-p487/after-p490/after-p492/after-p494/after-p496/after-p498/after-p502/after-p504/after-p507/after-p509/after-p511/after-p515/after-p517/after-p521/after-p524/after-p531/after-p536/after-p538/after-p542/after-p545/after-p549",
+    "work_key": "iv.ix.ii/after-p549",
     "ordinal": 45,
     "title": "Gregory of Nazianzus, First Letter to Cledonius (2)",
     "author": "Gregory of Nazianzus",
@@ -28238,7 +28238,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.ii/after-p384b/after-p395b/after-p399b/after-p406b/after-p412/after-p420/after-p425/after-p428/after-p432/after-p436/after-p439/after-p442/after-p445/after-p449/after-p452/after-p455/after-p464/after-p468/after-p472/after-p477/after-p480/after-p482/after-p484/after-p487/after-p490/after-p492/after-p494/after-p496/after-p498/after-p502/after-p504/after-p507/after-p509/after-p511/after-p515/after-p517/after-p521/after-p524/after-p531/after-p536/after-p538/after-p542/after-p545/after-p549/after-p556",
+    "work_key": "iv.ix.ii/after-p556",
     "ordinal": 46,
     "title": "Gregory of Nyssa, Sermon on Abraham",
     "author": "Gregory of Nyssa",
@@ -28251,7 +28251,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.ii/after-p384b/after-p395b/after-p399b/after-p406b/after-p412/after-p420/after-p425/after-p428/after-p432/after-p436/after-p439/after-p442/after-p445/after-p449/after-p452/after-p455/after-p464/after-p468/after-p472/after-p477/after-p480/after-p482/after-p484/after-p487/after-p490/after-p492/after-p494/after-p496/after-p498/after-p502/after-p504/after-p507/after-p509/after-p511/after-p515/after-p517/after-p521/after-p524/after-p531/after-p536/after-p538/after-p542/after-p545/after-p549/after-p556/after-p560",
+    "work_key": "iv.ix.ii/after-p560",
     "ordinal": 47,
     "title": "Gregory of Nyssa, On the Perfection of Life",
     "author": "Gregory of Nyssa",
@@ -28264,7 +28264,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.ii/after-p384b/after-p395b/after-p399b/after-p406b/after-p412/after-p420/after-p425/after-p428/after-p432/after-p436/after-p439/after-p442/after-p445/after-p449/after-p452/after-p455/after-p464/after-p468/after-p472/after-p477/after-p480/after-p482/after-p484/after-p487/after-p490/after-p492/after-p494/after-p496/after-p498/after-p502/after-p504/after-p507/after-p509/after-p511/after-p515/after-p517/after-p521/after-p524/after-p531/after-p536/after-p538/after-p542/after-p545/after-p549/after-p556/after-p560/after-p565",
+    "work_key": "iv.ix.ii/after-p565",
     "ordinal": 48,
     "title": "Gregory of Nyssa, Against Eunomius",
     "author": "Gregory of Nyssa",
@@ -28277,7 +28277,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.ii/after-p384b/after-p395b/after-p399b/after-p406b/after-p412/after-p420/after-p425/after-p428/after-p432/after-p436/after-p439/after-p442/after-p445/after-p449/after-p452/after-p455/after-p464/after-p468/after-p472/after-p477/after-p480/after-p482/after-p484/after-p487/after-p490/after-p492/after-p494/after-p496/after-p498/after-p502/after-p504/after-p507/after-p509/after-p511/after-p515/after-p517/after-p521/after-p524/after-p531/after-p536/after-p538/after-p542/after-p545/after-p549/after-p556/after-p560/after-p565/after-p568",
+    "work_key": "iv.ix.ii/after-p568",
     "ordinal": 49,
     "title": "Gregory of Nyssa, Against Eunomius (2)",
     "author": "Gregory of Nyssa",
@@ -28290,7 +28290,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.ii/after-p384b/after-p395b/after-p399b/after-p406b/after-p412/after-p420/after-p425/after-p428/after-p432/after-p436/after-p439/after-p442/after-p445/after-p449/after-p452/after-p455/after-p464/after-p468/after-p472/after-p477/after-p480/after-p482/after-p484/after-p487/after-p490/after-p492/after-p494/after-p496/after-p498/after-p502/after-p504/after-p507/after-p509/after-p511/after-p515/after-p517/after-p521/after-p524/after-p531/after-p536/after-p538/after-p542/after-p545/after-p549/after-p556/after-p560/after-p565/after-p568/after-p571",
+    "work_key": "iv.ix.ii/after-p571",
     "ordinal": 50,
     "title": "Gregory of Nyssa, Against Eunomius (3)",
     "author": "Gregory of Nyssa",
@@ -28303,7 +28303,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.ii/after-p384b/after-p395b/after-p399b/after-p406b/after-p412/after-p420/after-p425/after-p428/after-p432/after-p436/after-p439/after-p442/after-p445/after-p449/after-p452/after-p455/after-p464/after-p468/after-p472/after-p477/after-p480/after-p482/after-p484/after-p487/after-p490/after-p492/after-p494/after-p496/after-p498/after-p502/after-p504/after-p507/after-p509/after-p511/after-p515/after-p517/after-p521/after-p524/after-p531/after-p536/after-p538/after-p542/after-p545/after-p549/after-p556/after-p560/after-p565/after-p568/after-p571/after-p573",
+    "work_key": "iv.ix.ii/after-p573",
     "ordinal": 51,
     "title": "Gregory of Nyssa, First Discourse on the Beatitudes",
     "author": "Gregory of Nyssa",
@@ -28316,7 +28316,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.ii/after-p384b/after-p395b/after-p399b/after-p406b/after-p412/after-p420/after-p425/after-p428/after-p432/after-p436/after-p439/after-p442/after-p445/after-p449/after-p452/after-p455/after-p464/after-p468/after-p472/after-p477/after-p480/after-p482/after-p484/after-p487/after-p490/after-p492/after-p494/after-p496/after-p498/after-p502/after-p504/after-p507/after-p509/after-p511/after-p515/after-p517/after-p521/after-p524/after-p531/after-p536/after-p538/after-p542/after-p545/after-p549/after-p556/after-p560/after-p565/after-p568/after-p571/after-p573/after-p577",
+    "work_key": "iv.ix.ii/after-p577",
     "ordinal": 52,
     "title": "Flavian of Antioch, Sermon on John the Baptist",
     "author": "Flavian of Antioch",
@@ -28329,7 +28329,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.ii/after-p384b/after-p395b/after-p399b/after-p406b/after-p412/after-p420/after-p425/after-p428/after-p432/after-p436/after-p439/after-p442/after-p445/after-p449/after-p452/after-p455/after-p464/after-p468/after-p472/after-p477/after-p480/after-p482/after-p484/after-p487/after-p490/after-p492/after-p494/after-p496/after-p498/after-p502/after-p504/after-p507/after-p509/after-p511/after-p515/after-p517/after-p521/after-p524/after-p531/after-p536/after-p538/after-p542/after-p545/after-p549/after-p556/after-p560/after-p565/after-p568/after-p571/after-p573/after-p577/after-p581",
+    "work_key": "iv.ix.ii/after-p581",
     "ordinal": 53,
     "title": "Flavian of Antioch, On “The Spirit of the Lord Is upon Me”",
     "author": "Flavian of Antioch",
@@ -28342,7 +28342,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.ii/after-p384b/after-p395b/after-p399b/after-p406b/after-p412/after-p420/after-p425/after-p428/after-p432/after-p436/after-p439/after-p442/after-p445/after-p449/after-p452/after-p455/after-p464/after-p468/after-p472/after-p477/after-p480/after-p482/after-p484/after-p487/after-p490/after-p492/after-p494/after-p496/after-p498/after-p502/after-p504/after-p507/after-p509/after-p511/after-p515/after-p517/after-p521/after-p524/after-p531/after-p536/after-p538/after-p542/after-p545/after-p549/after-p556/after-p560/after-p565/after-p568/after-p571/after-p573/after-p577/after-p581/after-p583",
+    "work_key": "iv.ix.ii/after-p583",
     "ordinal": 54,
     "title": "Amphilochius of Iconium, Discourse on “My Father Is Greater than I”",
     "author": "Amphilochius of Iconium",
@@ -28355,7 +28355,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.ii/after-p384b/after-p395b/after-p399b/after-p406b/after-p412/after-p420/after-p425/after-p428/after-p432/after-p436/after-p439/after-p442/after-p445/after-p449/after-p452/after-p455/after-p464/after-p468/after-p472/after-p477/after-p480/after-p482/after-p484/after-p487/after-p490/after-p492/after-p494/after-p496/after-p498/after-p502/after-p504/after-p507/after-p509/after-p511/after-p515/after-p517/after-p521/after-p524/after-p531/after-p536/after-p538/after-p542/after-p545/after-p549/after-p556/after-p560/after-p565/after-p568/after-p571/after-p573/after-p577/after-p581/after-p583/after-p588",
+    "work_key": "iv.ix.ii/after-p588",
     "ordinal": 55,
     "title": "Amphilochius of Iconium, Discourse on “The Son Can Do Nothing of Himself”",
     "author": "Amphilochius of Iconium",
@@ -28368,7 +28368,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.ii/after-p384b/after-p395b/after-p399b/after-p406b/after-p412/after-p420/after-p425/after-p428/after-p432/after-p436/after-p439/after-p442/after-p445/after-p449/after-p452/after-p455/after-p464/after-p468/after-p472/after-p477/after-p480/after-p482/after-p484/after-p487/after-p490/after-p492/after-p494/after-p496/after-p498/after-p502/after-p504/after-p507/after-p509/after-p511/after-p515/after-p517/after-p521/after-p524/after-p531/after-p536/after-p538/after-p542/after-p545/after-p549/after-p556/after-p560/after-p565/after-p568/after-p571/after-p573/after-p577/after-p581/after-p583/after-p588/after-p591",
+    "work_key": "iv.ix.ii/after-p591",
     "ordinal": 56,
     "title": "John Chrysostom, Speech after the Gothic Envoy Had Spoken",
     "author": "John Chrysostom",
@@ -28381,7 +28381,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.ii/after-p384b/after-p395b/after-p399b/after-p406b/after-p412/after-p420/after-p425/after-p428/after-p432/after-p436/after-p439/after-p442/after-p445/after-p449/after-p452/after-p455/after-p464/after-p468/after-p472/after-p477/after-p480/after-p482/after-p484/after-p487/after-p490/after-p492/after-p494/after-p496/after-p498/after-p502/after-p504/after-p507/after-p509/after-p511/after-p515/after-p517/after-p521/after-p524/after-p531/after-p536/after-p538/after-p542/after-p545/after-p549/after-p556/after-p560/after-p565/after-p568/after-p571/after-p573/after-p577/after-p581/after-p583/after-p588/after-p591/after-p595",
+    "work_key": "iv.ix.ii/after-p595",
     "ordinal": 57,
     "title": "John Chrysostom, Discourse on the Festival of the Nativity",
     "author": "John Chrysostom",
@@ -28394,7 +28394,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.ii/after-p384b/after-p395b/after-p399b/after-p406b/after-p412/after-p420/after-p425/after-p428/after-p432/after-p436/after-p439/after-p442/after-p445/after-p449/after-p452/after-p455/after-p464/after-p468/after-p472/after-p477/after-p480/after-p482/after-p484/after-p487/after-p490/after-p492/after-p494/after-p496/after-p498/after-p502/after-p504/after-p507/after-p509/after-p511/after-p515/after-p517/after-p521/after-p524/after-p531/after-p536/after-p538/after-p542/after-p545/after-p549/after-p556/after-p560/after-p565/after-p568/after-p571/after-p573/after-p577/after-p581/after-p583/after-p588/after-p591/after-p595/after-p598/q-p602b",
+    "work_key": "iv.ix.ii/q-p602b",
     "ordinal": 58,
     "title": "John Chrysostom, Discourse on the Festival of the Nativity (2)",
     "author": "John Chrysostom",
@@ -28407,7 +28407,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.ii/after-p384b/after-p395b/after-p399b/after-p406b/after-p412/after-p420/after-p425/after-p428/after-p432/after-p436/after-p439/after-p442/after-p445/after-p449/after-p452/after-p455/after-p464/after-p468/after-p472/after-p477/after-p480/after-p482/after-p484/after-p487/after-p490/after-p492/after-p494/after-p496/after-p498/after-p502/after-p504/after-p507/after-p509/after-p511/after-p515/after-p517/after-p521/after-p524/after-p531/after-p536/after-p538/after-p542/after-p545/after-p549/after-p556/after-p560/after-p565/after-p568/after-p571/after-p573/after-p577/after-p581/after-p583/after-p588/after-p591/after-p595/after-p598/after-p602b",
+    "work_key": "iv.ix.ii/after-p602b",
     "ordinal": 59,
     "title": "John Chrysostom, Oration on the Lowly Words and Deeds of Christ",
     "author": "John Chrysostom",
@@ -28420,7 +28420,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.ii/after-p384b/after-p395b/after-p399b/after-p406b/after-p412/after-p420/after-p425/after-p428/after-p432/after-p436/after-p439/after-p442/after-p445/after-p449/after-p452/after-p455/after-p464/after-p468/after-p472/after-p477/after-p480/after-p482/after-p484/after-p487/after-p490/after-p492/after-p494/after-p496/after-p498/after-p502/after-p504/after-p507/after-p509/after-p511/after-p515/after-p517/after-p521/after-p524/after-p531/after-p536/after-p538/after-p542/after-p545/after-p549/after-p556/after-p560/after-p565/after-p568/after-p571/after-p573/after-p577/after-p581/after-p583/after-p588/after-p591/after-p595/after-p598/after-p602b/after-p604/q-p611",
+    "work_key": "iv.ix.ii/q-p611",
     "ordinal": 60,
     "title": "Apollinaris of Laodicea, Summary",
     "author": "Apollinaris of Laodicea",
@@ -28433,7 +28433,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.ii/after-p384b/after-p395b/after-p399b/after-p406b/after-p412/after-p420/after-p425/after-p428/after-p432/after-p436/after-p439/after-p442/after-p445/after-p449/after-p452/after-p455/after-p464/after-p468/after-p472/after-p477/after-p480/after-p482/after-p484/after-p487/after-p490/after-p492/after-p494/after-p496/after-p498/after-p502/after-p504/after-p507/after-p509/after-p511/after-p515/after-p517/after-p521/after-p524/after-p531/after-p536/after-p538/after-p542/after-p545/after-p549/after-p556/after-p560/after-p565/after-p568/after-p571/after-p573/after-p577/after-p581/after-p583/after-p588/after-p591/after-p595/after-p598/after-p602b/after-p604/after-p612",
+    "work_key": "iv.ix.ii/after-p612",
     "ordinal": 61,
     "title": "Apollinaris of Laodicea, Summary (2)",
     "author": "Apollinaris of Laodicea",
@@ -28446,7 +28446,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.ii/after-p384b/after-p395b/after-p399b/after-p406b/after-p412/after-p420/after-p425/after-p428/after-p432/after-p436/after-p439/after-p442/after-p445/after-p449/after-p452/after-p455/after-p464/after-p468/after-p472/after-p477/after-p480/after-p482/after-p484/after-p487/after-p490/after-p492/after-p494/after-p496/after-p498/after-p502/after-p504/after-p507/after-p509/after-p511/after-p515/after-p517/after-p521/after-p524/after-p531/after-p536/after-p538/after-p542/after-p545/after-p549/after-p556/after-p560/after-p565/after-p568/after-p571/after-p573/after-p577/after-p581/after-p583/after-p588/after-p591/after-p595/after-p598/after-p602b/after-p604/after-p612/after-p614",
+    "work_key": "iv.ix.ii/after-p614",
     "ordinal": 62,
     "title": "Apollinaris of Laodicea, Summary (3)",
     "author": "Apollinaris of Laodicea",
@@ -28459,7 +28459,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.ii/after-p384b/after-p395b/after-p399b/after-p406b/after-p412/after-p420/after-p425/after-p428/after-p432/after-p436/after-p439/after-p442/after-p445/after-p449/after-p452/after-p455/after-p464/after-p468/after-p472/after-p477/after-p480/after-p482/after-p484/after-p487/after-p490/after-p492/after-p494/after-p496/after-p498/after-p502/after-p504/after-p507/after-p509/after-p511/after-p515/after-p517/after-p521/after-p524/after-p531/after-p536/after-p538/after-p542/after-p545/after-p549/after-p556/after-p560/after-p565/after-p568/after-p571/after-p573/after-p577/after-p581/after-p583/after-p588/after-p591/after-p595/after-p598/after-p602b/after-p604/after-p612/after-p614/after-p616/q-p617b",
+    "work_key": "iv.ix.ii/q-p617b",
     "ordinal": 63,
     "title": "Apollinaris of Laodicea, Summary (4)",
     "author": "Apollinaris of Laodicea",
@@ -28472,7 +28472,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.ii/after-p384b/after-p395b/after-p399b/after-p406b/after-p412/after-p420/after-p425/after-p428/after-p432/after-p436/after-p439/after-p442/after-p445/after-p449/after-p452/after-p455/after-p464/after-p468/after-p472/after-p477/after-p480/after-p482/after-p484/after-p487/after-p490/after-p492/after-p494/after-p496/after-p498/after-p502/after-p504/after-p507/after-p509/after-p511/after-p515/after-p517/after-p521/after-p524/after-p531/after-p536/after-p538/after-p542/after-p545/after-p549/after-p556/after-p560/after-p565/after-p568/after-p571/after-p573/after-p577/after-p581/after-p583/after-p588/after-p591/after-p595/after-p598/after-p602b/after-p604/after-p612/after-p614/after-p616/after-p617b/q-p619b",
+    "work_key": "iv.ix.ii/q-p619b",
     "ordinal": 64,
     "title": "Apollinaris of Laodicea, Little Work on the Faith",
     "author": "Apollinaris of Laodicea",
@@ -28485,7 +28485,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.ii/after-p384b/after-p395b/after-p399b/after-p406b/after-p412/after-p420/after-p425/after-p428/after-p432/after-p436/after-p439/after-p442/after-p445/after-p449/after-p452/after-p455/after-p464/after-p468/after-p472/after-p477/after-p480/after-p482/after-p484/after-p487/after-p490/after-p492/after-p494/after-p496/after-p498/after-p502/after-p504/after-p507/after-p509/after-p511/after-p515/after-p517/after-p521/after-p524/after-p531/after-p536/after-p538/after-p542/after-p545/after-p549/after-p556/after-p560/after-p565/after-p568/after-p571/after-p573/after-p577/after-p581/after-p583/after-p588/after-p591/after-p595/after-p598/after-p602b/after-p604/after-p612/after-p614/after-p616/after-p617b/after-p619b/q-p619bzb",
+    "work_key": "iv.ix.ii/q-p619bzb",
     "ordinal": 65,
     "title": "Apollinaris of Laodicea, Testimony",
     "author": "Apollinaris of Laodicea",
@@ -28500,7 +28500,7 @@
    {
     "work_key": "iv.ix.iii/q-p648",
     "ordinal": 66,
-    "title": "Ignatius of Antioch, Epistle to the Smyrnaeans",
+    "title": "Ignatius of Antioch, Epistle to the Smyrnaeans (4)",
     "author": "Ignatius of Antioch",
     "certainty": null,
     "attribution_note": null,
@@ -28513,7 +28513,7 @@
    {
     "work_key": "iv.ix.iii/after-p649b",
     "ordinal": 67,
-    "title": "Ignatius of Antioch, Epistle to the Smyrnaeans (2)",
+    "title": "Ignatius of Antioch, Epistle to the Smyrnaeans (5)",
     "author": "Ignatius of Antioch",
     "certainty": null,
     "attribution_note": null,
@@ -28524,9 +28524,9 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653",
+    "work_key": "iv.ix.iii/after-p653",
     "ordinal": 68,
-    "title": "Irenaeus, Against Heresies, Book III",
+    "title": "Irenaeus, Against Heresies, Book III (8)",
     "author": "Irenaeus",
     "certainty": null,
     "attribution_note": null,
@@ -28537,9 +28537,9 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656",
+    "work_key": "iv.ix.iii/after-p656",
     "ordinal": 69,
-    "title": "Irenaeus, Against Heresies, Book III (2)",
+    "title": "Irenaeus, Against Heresies, Book III (9)",
     "author": "Irenaeus",
     "certainty": null,
     "attribution_note": null,
@@ -28550,7 +28550,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658",
+    "work_key": "iv.ix.iii/after-p658",
     "ordinal": 70,
     "title": "Irenaeus, Against Heresies, Book IV",
     "author": "Irenaeus",
@@ -28563,7 +28563,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661",
+    "work_key": "iv.ix.iii/after-p661",
     "ordinal": 71,
     "title": "Irenaeus, Against Heresies, Book IV (2)",
     "author": "Irenaeus",
@@ -28576,7 +28576,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664",
+    "work_key": "iv.ix.iii/after-p664",
     "ordinal": 72,
     "title": "Irenaeus, Against Heresies, Book IV (3)",
     "author": "Irenaeus",
@@ -28589,7 +28589,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667",
+    "work_key": "iv.ix.iii/after-p667",
     "ordinal": 73,
     "title": "Irenaeus, Against Heresies, Book V",
     "author": "Irenaeus",
@@ -28602,7 +28602,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669",
+    "work_key": "iv.ix.iii/after-p669",
     "ordinal": 74,
     "title": "Hippolytus, On the Distribution of the Talents",
     "author": "Hippolytus",
@@ -28615,7 +28615,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672",
+    "work_key": "iv.ix.iii/after-p672",
     "ordinal": 75,
     "title": "Hippolytus, Letter to a Certain Queen",
     "author": "Hippolytus",
@@ -28628,9 +28628,9 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675",
+    "work_key": "iv.ix.iii/after-p675",
     "ordinal": 76,
-    "title": "Hippolytus, Discourse on Elkanah and Hannah",
+    "title": "Hippolytus, Discourse on Elkanah and Hannah (4)",
     "author": "Hippolytus",
     "certainty": null,
     "attribution_note": null,
@@ -28641,7 +28641,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679",
+    "work_key": "iv.ix.iii/after-p679",
     "ordinal": 77,
     "title": "Hippolytus, On the Great Psalm",
     "author": "Hippolytus",
@@ -28654,7 +28654,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683",
+    "work_key": "iv.ix.iii/after-p683",
     "ordinal": 78,
     "title": "Hippolytus, On the Great Psalm (2)",
     "author": "Hippolytus",
@@ -28667,7 +28667,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685",
+    "work_key": "iv.ix.iii/after-p685",
     "ordinal": 79,
     "title": "Hippolytus, On the Great Psalm (3)",
     "author": "Hippolytus",
@@ -28680,7 +28680,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687",
+    "work_key": "iv.ix.iii/after-p687",
     "ordinal": 80,
     "title": "Hippolytus, Interpretation of Psalm II",
     "author": "Hippolytus",
@@ -28693,7 +28693,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689",
+    "work_key": "iv.ix.iii/after-p689",
     "ordinal": 81,
     "title": "Hippolytus, On Psalm XXIV",
     "author": "Hippolytus",
@@ -28706,7 +28706,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692",
+    "work_key": "iv.ix.iii/after-p692",
     "ordinal": 82,
     "title": "Eustathius of Antioch, On the Titles of the Psalms",
     "author": "Eustathius of Antioch",
@@ -28719,9 +28719,9 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696",
+    "work_key": "iv.ix.iii/after-p696",
     "ordinal": 83,
-    "title": "Eustathius of Antioch, On the Soul",
+    "title": "Eustathius of Antioch, On the Soul (4)",
     "author": "Eustathius of Antioch",
     "certainty": null,
     "attribution_note": null,
@@ -28732,7 +28732,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698",
+    "work_key": "iv.ix.iii/after-p698",
     "ordinal": 84,
     "title": "Eustathius of Antioch, Discourse on “The Lord Formed Me in the Beginning of His Ways”",
     "author": "Eustathius of Antioch",
@@ -28745,7 +28745,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701",
+    "work_key": "iv.ix.iii/after-p701",
     "ordinal": 85,
     "title": "Eustathius of Antioch, Discourse on “The Lord Formed Me in the Beginning of His Ways” (2)",
     "author": "Eustathius of Antioch",
@@ -28758,7 +28758,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706",
+    "work_key": "iv.ix.iii/after-p706",
     "ordinal": 86,
     "title": "Eustathius of Antioch, Discourse on “The Lord Formed Me in the Beginning of His Ways” (3)",
     "author": "Eustathius of Antioch",
@@ -28771,7 +28771,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709",
+    "work_key": "iv.ix.iii/after-p709",
     "ordinal": 87,
     "title": "Athanasius of Alexandria, Second Discourse against Heresies",
     "author": "Athanasius of Alexandria",
@@ -28784,9 +28784,9 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715",
+    "work_key": "iv.ix.iii/after-p715",
     "ordinal": 88,
-    "title": "Athanasius of Alexandria, Letter to Epictetus",
+    "title": "Athanasius of Alexandria, Letter to Epictetus (5)",
     "author": "Athanasius of Alexandria",
     "certainty": null,
     "attribution_note": null,
@@ -28797,9 +28797,9 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717",
+    "work_key": "iv.ix.iii/after-p717",
     "ordinal": 89,
-    "title": "Athanasius of Alexandria, Letter to Epictetus (2)",
+    "title": "Athanasius of Alexandria, Letter to Epictetus (6)",
     "author": "Athanasius of Alexandria",
     "certainty": null,
     "attribution_note": null,
@@ -28810,7 +28810,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719",
+    "work_key": "iv.ix.iii/after-p719",
     "ordinal": 90,
     "title": "Athanasius of Alexandria, Longer Discourse on the Faith",
     "author": "Athanasius of Alexandria",
@@ -28823,7 +28823,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721",
+    "work_key": "iv.ix.iii/after-p721",
     "ordinal": 91,
     "title": "Athanasius of Alexandria, Against the Arians",
     "author": "Athanasius of Alexandria",
@@ -28836,7 +28836,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728",
+    "work_key": "iv.ix.iii/after-p728",
     "ordinal": 92,
     "title": "Athanasius of Alexandria, Against the Arians (2)",
     "author": "Athanasius of Alexandria",
@@ -28849,7 +28849,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731",
+    "work_key": "iv.ix.iii/after-p731",
     "ordinal": 93,
     "title": "Athanasius of Alexandria, Against the Arians (3)",
     "author": "Athanasius of Alexandria",
@@ -28862,7 +28862,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734",
+    "work_key": "iv.ix.iii/after-p734",
     "ordinal": 94,
     "title": "Ambrose, Exposition of the Faith",
     "author": "Ambrose",
@@ -28875,7 +28875,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742",
+    "work_key": "iv.ix.iii/after-p742",
     "ordinal": 95,
     "title": "Ambrose, Testimony",
     "author": "Ambrose",
@@ -28888,7 +28888,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745",
+    "work_key": "iv.ix.iii/after-p745",
     "ordinal": 96,
     "title": "Ambrose, Letter to the Emperor Gratian",
     "author": "Ambrose",
@@ -28901,7 +28901,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749",
+    "work_key": "iv.ix.iii/after-p749",
     "ordinal": 97,
     "title": "Ambrose, Letter to the Emperor Gratian (2)",
     "author": "Ambrose",
@@ -28914,7 +28914,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752",
+    "work_key": "iv.ix.iii/after-p752",
     "ordinal": 98,
     "title": "Ambrose, Testimony (2)",
     "author": "Ambrose",
@@ -28927,21 +28927,8 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757",
+    "work_key": "iv.ix.iii/after-p757",
     "ordinal": 99,
-    "title": "Ambrose, On the Incarnation of the Lord, against the Apollinarians",
-    "author": "Ambrose",
-    "certainty": null,
-    "attribution_note": null,
-    "notes": null,
-    "date_display": null,
-    "year": null,
-    "genre": null,
-    "clavis_ref": null
-   },
-   {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761",
-    "ordinal": 100,
     "title": "Ambrose, On the Incarnation of the Lord, against the Apollinarians (2)",
     "author": "Ambrose",
     "certainty": null,
@@ -28953,7 +28940,20 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763",
+    "work_key": "iv.ix.iii/after-p761",
+    "ordinal": 100,
+    "title": "Ambrose, On the Incarnation of the Lord, against the Apollinarians (3)",
+    "author": "Ambrose",
+    "certainty": null,
+    "attribution_note": null,
+    "notes": null,
+    "date_display": null,
+    "year": null,
+    "genre": null,
+    "clavis_ref": null
+   },
+   {
+    "work_key": "iv.ix.iii/after-p763",
     "ordinal": 101,
     "title": "Ambrose, Against Apollinarius",
     "author": "Ambrose",
@@ -28966,7 +28966,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766",
+    "work_key": "iv.ix.iii/after-p766",
     "ordinal": 102,
     "title": "Ambrose, Against Apollinarius (2)",
     "author": "Ambrose",
@@ -28979,7 +28979,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771",
+    "work_key": "iv.ix.iii/after-p771",
     "ordinal": 103,
     "title": "Basil of Caesarea, Homily on Thanksgiving",
     "author": "Basil of Caesarea",
@@ -28992,7 +28992,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778",
+    "work_key": "iv.ix.iii/after-p778",
     "ordinal": 104,
     "title": "Basil of Caesarea, Against Eunomius",
     "author": "Basil of Caesarea",
@@ -29005,7 +29005,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780",
+    "work_key": "iv.ix.iii/after-p780",
     "ordinal": 105,
     "title": "Gregory of Nazianzus, Discourse on the New Sunday",
     "author": "Gregory of Nazianzus",
@@ -29018,7 +29018,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787",
+    "work_key": "iv.ix.iii/after-p787",
     "ordinal": 106,
     "title": "Gregory of Nazianzus, Letter to Cledonius",
     "author": "Gregory of Nazianzus",
@@ -29031,9 +29031,9 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790",
+    "work_key": "iv.ix.iii/after-p790",
     "ordinal": 107,
-    "title": "Gregory of Nazianzus, Exposition to Cledonius",
+    "title": "Gregory of Nazianzus, Letter to Cledonius (2)",
     "author": "Gregory of Nazianzus",
     "certainty": null,
     "attribution_note": null,
@@ -29044,7 +29044,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793",
+    "work_key": "iv.ix.iii/after-p793",
     "ordinal": 108,
     "title": "Gregory of Nazianzus, Second Discourse on the Son",
     "author": "Gregory of Nazianzus",
@@ -29057,7 +29057,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795",
+    "work_key": "iv.ix.iii/after-p795",
     "ordinal": 109,
     "title": "Gregory of Nazianzus, Discourse on the Theophany",
     "author": "Gregory of Nazianzus",
@@ -29070,7 +29070,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797",
+    "work_key": "iv.ix.iii/after-p797",
     "ordinal": 110,
     "title": "Gregory of Nazianzus, Discourse on the Theophany (2)",
     "author": "Gregory of Nazianzus",
@@ -29083,7 +29083,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799",
+    "work_key": "iv.ix.iii/after-p799",
     "ordinal": 111,
     "title": "Gregory of Nazianzus, Second Discourse on the Son (2)",
     "author": "Gregory of Nazianzus",
@@ -29096,7 +29096,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801",
+    "work_key": "iv.ix.iii/after-p801",
     "ordinal": 112,
     "title": "Gregory of Nazianzus, Second Discourse on the Son (3)",
     "author": "Gregory of Nazianzus",
@@ -29109,7 +29109,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805",
+    "work_key": "iv.ix.iii/after-p805",
     "ordinal": 113,
     "title": "Gregory of Nazianzus, Second Discourse on the Son (4)",
     "author": "Gregory of Nazianzus",
@@ -29122,7 +29122,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808",
+    "work_key": "iv.ix.iii/after-p808",
     "ordinal": 114,
     "title": "Gregory of Nyssa, Catechetical Discourse",
     "author": "Gregory of Nyssa",
@@ -29135,7 +29135,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811",
+    "work_key": "iv.ix.iii/after-p811",
     "ordinal": 115,
     "title": "Gregory of Nyssa, Catechetical Discourse (2)",
     "author": "Gregory of Nyssa",
@@ -29148,7 +29148,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813",
+    "work_key": "iv.ix.iii/after-p813",
     "ordinal": 116,
     "title": "Gregory of Nyssa, Catechetical Discourse (3)",
     "author": "Gregory of Nyssa",
@@ -29161,9 +29161,9 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815",
+    "work_key": "iv.ix.iii/after-p815",
     "ordinal": 117,
-    "title": "Gregory of Nyssa, Against Eunomius",
+    "title": "Gregory of Nyssa, Against Eunomius (4)",
     "author": "Gregory of Nyssa",
     "certainty": null,
     "attribution_note": null,
@@ -29174,9 +29174,9 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817",
+    "work_key": "iv.ix.iii/after-p817",
     "ordinal": 118,
-    "title": "Gregory of Nyssa, Against Eunomius (2)",
+    "title": "Gregory of Nyssa, Against Eunomius (5)",
     "author": "Gregory of Nyssa",
     "certainty": null,
     "attribution_note": null,
@@ -29187,9 +29187,9 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823",
+    "work_key": "iv.ix.iii/after-p823",
     "ordinal": 119,
-    "title": "Amphilochius of Iconium, Discourse on “My Father Is Greater than I”",
+    "title": "Amphilochius of Iconium, Discourse on “My Father Is Greater than I” (2)",
     "author": "Amphilochius of Iconium",
     "certainty": null,
     "attribution_note": null,
@@ -29200,21 +29200,8 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830",
+    "work_key": "iv.ix.iii/after-p830",
     "ordinal": 120,
-    "title": "Amphilochius of Iconium, Discourse on “The Son Can Do Nothing of Himself”",
-    "author": "Amphilochius of Iconium",
-    "certainty": null,
-    "attribution_note": null,
-    "notes": null,
-    "date_display": null,
-    "year": null,
-    "genre": null,
-    "clavis_ref": null
-   },
-   {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833",
-    "ordinal": 121,
     "title": "Amphilochius of Iconium, Discourse on “The Son Can Do Nothing of Himself” (2)",
     "author": "Amphilochius of Iconium",
     "certainty": null,
@@ -29226,7 +29213,20 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836",
+    "work_key": "iv.ix.iii/after-p833",
+    "ordinal": 121,
+    "title": "Amphilochius of Iconium, Discourse on “The Son Can Do Nothing of Himself” (3)",
+    "author": "Amphilochius of Iconium",
+    "certainty": null,
+    "attribution_note": null,
+    "notes": null,
+    "date_display": null,
+    "year": null,
+    "genre": null,
+    "clavis_ref": null
+   },
+   {
+    "work_key": "iv.ix.iii/after-p836",
     "ordinal": 122,
     "title": "Theophilus of Alexandria, Against Origen",
     "author": "Theophilus of Alexandria",
@@ -29239,7 +29239,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840",
+    "work_key": "iv.ix.iii/after-p840",
     "ordinal": 123,
     "title": "Theophilus of Alexandria, Against Origen (2)",
     "author": "Theophilus of Alexandria",
@@ -29252,7 +29252,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842",
+    "work_key": "iv.ix.iii/after-p842",
     "ordinal": 124,
     "title": "John Chrysostom, Discourse Held in the Great Church",
     "author": "John Chrysostom",
@@ -29265,7 +29265,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851",
+    "work_key": "iv.ix.iii/after-p851",
     "ordinal": 125,
     "title": "John Chrysostom, On the Beginning of Psalm XLII",
     "author": "John Chrysostom",
@@ -29278,7 +29278,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853",
+    "work_key": "iv.ix.iii/after-p853",
     "ordinal": 126,
     "title": "John Chrysostom, On the Division of Tongues",
     "author": "John Chrysostom",
@@ -29291,7 +29291,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857",
+    "work_key": "iv.ix.iii/after-p857",
     "ordinal": 127,
     "title": "John Chrysostom, Dogmatic Oration on the Lowly Words and Deeds of Christ",
     "author": "John Chrysostom",
@@ -29304,7 +29304,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860",
+    "work_key": "iv.ix.iii/after-p860",
     "ordinal": 128,
     "title": "John Chrysostom, Against Those Who Say That Demons Rule Human Affairs",
     "author": "John Chrysostom",
@@ -29317,7 +29317,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863",
+    "work_key": "iv.ix.iii/after-p863",
     "ordinal": 129,
     "title": "John Chrysostom, Against Those Who Say That Demons Rule Human Affairs (2)",
     "author": "John Chrysostom",
@@ -29330,7 +29330,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865",
+    "work_key": "iv.ix.iii/after-p865",
     "ordinal": 130,
     "title": "John Chrysostom, Third Oration against the Jews",
     "author": "John Chrysostom",
@@ -29343,7 +29343,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868",
+    "work_key": "iv.ix.iii/after-p868",
     "ordinal": 131,
     "title": "John Chrysostom, Discourse on the Ascension",
     "author": "John Chrysostom",
@@ -29356,7 +29356,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868/after-p870",
+    "work_key": "iv.ix.iii/after-p870",
     "ordinal": 132,
     "title": "John Chrysostom, Interpretation of the Epistle to the Ephesians",
     "author": "John Chrysostom",
@@ -29369,7 +29369,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868/after-p870/after-p872",
+    "work_key": "iv.ix.iii/after-p872",
     "ordinal": 133,
     "title": "John Chrysostom, Interpretation of the Epistle to the Ephesians (2)",
     "author": "John Chrysostom",
@@ -29382,7 +29382,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868/after-p870/after-p872/after-p874",
+    "work_key": "iv.ix.iii/after-p874",
     "ordinal": 134,
     "title": "John Chrysostom, Interpretation of the Epistle to the Ephesians (3)",
     "author": "John Chrysostom",
@@ -29395,7 +29395,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868/after-p870/after-p872/after-p874/after-p876",
+    "work_key": "iv.ix.iii/after-p876",
     "ordinal": 135,
     "title": "John Chrysostom, On the Gospel according to St. John",
     "author": "John Chrysostom",
@@ -29408,7 +29408,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868/after-p870/after-p872/after-p874/after-p876/after-p879",
+    "work_key": "iv.ix.iii/after-p879",
     "ordinal": 136,
     "title": "John Chrysostom, On the Gospel according to St. Matthew",
     "author": "John Chrysostom",
@@ -29421,7 +29421,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868/after-p870/after-p872/after-p874/after-p876/after-p879/after-p883",
+    "work_key": "iv.ix.iii/after-p883",
     "ordinal": 137,
     "title": "John Chrysostom, On the Ascension of Christ",
     "author": "John Chrysostom",
@@ -29434,7 +29434,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868/after-p870/after-p872/after-p874/after-p876/after-p879/after-p883/after-p885",
+    "work_key": "iv.ix.iii/after-p885",
     "ordinal": 138,
     "title": "John Chrysostom, On the Ascension of Christ (2)",
     "author": "John Chrysostom",
@@ -29447,7 +29447,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868/after-p870/after-p872/after-p874/after-p876/after-p879/after-p883/after-p885/after-p887",
+    "work_key": "iv.ix.iii/after-p887",
     "ordinal": 139,
     "title": "John Chrysostom, On the Ascension of Christ (3)",
     "author": "John Chrysostom",
@@ -29460,7 +29460,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868/after-p870/after-p872/after-p874/after-p876/after-p879/after-p883/after-p885/after-p887/after-p891",
+    "work_key": "iv.ix.iii/after-p891",
     "ordinal": 140,
     "title": "Flavian of Antioch, On the Gospel according to St. Luke",
     "author": "Flavian of Antioch",
@@ -29473,7 +29473,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868/after-p870/after-p872/after-p874/after-p876/after-p879/after-p883/after-p885/after-p887/after-p891/after-p894",
+    "work_key": "iv.ix.iii/after-p894",
     "ordinal": 141,
     "title": "Flavian of Antioch, On the Theophany",
     "author": "Flavian of Antioch",
@@ -29486,7 +29486,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868/after-p870/after-p872/after-p874/after-p876/after-p879/after-p883/after-p885/after-p887/after-p891/after-p894/after-p896",
+    "work_key": "iv.ix.iii/after-p896",
     "ordinal": 142,
     "title": "Cyril of Jerusalem, Fourth Catechetical Oration, on the Ten Dogmas",
     "author": "Cyril of Jerusalem",
@@ -29499,7 +29499,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868/after-p870/after-p872/after-p874/after-p876/after-p879/after-p883/after-p885/after-p887/after-p891/after-p894/after-p896/after-p901",
+    "work_key": "iv.ix.iii/after-p901",
     "ordinal": 143,
     "title": "Antiochus of Ptolemais, Testimony",
     "author": "Antiochus of Ptolemais",
@@ -29512,9 +29512,9 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868/after-p870/after-p872/after-p874/after-p876/after-p879/after-p883/after-p885/after-p887/after-p891/after-p894/after-p896/after-p901/after-p907",
+    "work_key": "iv.ix.iii/after-p907",
     "ordinal": 144,
-    "title": "Hilary of Poitiers, On the Faith, Book IX",
+    "title": "Hilary of Poitiers, On the Trinity, Book IX",
     "author": "Hilary of Poitiers",
     "certainty": null,
     "attribution_note": null,
@@ -29525,9 +29525,9 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868/after-p870/after-p872/after-p874/after-p876/after-p879/after-p883/after-p885/after-p887/after-p891/after-p894/after-p896/after-p901/after-p907/after-p910",
+    "work_key": "iv.ix.iii/after-p910",
     "ordinal": 145,
-    "title": "Hilary of Poitiers, On the Faith, Book IX (2)",
+    "title": "Hilary of Poitiers, On the Trinity, Book IX (2)",
     "author": "Hilary of Poitiers",
     "certainty": null,
     "attribution_note": null,
@@ -29538,9 +29538,9 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868/after-p870/after-p872/after-p874/after-p876/after-p879/after-p883/after-p885/after-p887/after-p891/after-p894/after-p896/after-p901/after-p907/after-p910/after-p915",
+    "work_key": "iv.ix.iii/after-p915",
     "ordinal": 146,
-    "title": "Hilary of Poitiers, On the Faith, Book IX (3)",
+    "title": "Hilary of Poitiers, On the Trinity, Book IX (3)",
     "author": "Hilary of Poitiers",
     "certainty": null,
     "attribution_note": null,
@@ -29551,7 +29551,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868/after-p870/after-p872/after-p874/after-p876/after-p879/after-p883/after-p885/after-p887/after-p891/after-p894/after-p896/after-p901/after-p907/after-p910/after-p915/after-p917",
+    "work_key": "iv.ix.iii/after-p917",
     "ordinal": 147,
     "title": "Augustine, Letter to Volusianus",
     "author": "Augustine",
@@ -29564,7 +29564,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868/after-p870/after-p872/after-p874/after-p876/after-p879/after-p883/after-p885/after-p887/after-p891/after-p894/after-p896/after-p901/after-p907/after-p910/after-p915/after-p917/after-p921",
+    "work_key": "iv.ix.iii/after-p921",
     "ordinal": 148,
     "title": "Augustine, Exposition of the Gospel according to John",
     "author": "Augustine",
@@ -29577,7 +29577,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868/after-p870/after-p872/after-p874/after-p876/after-p879/after-p883/after-p885/after-p887/after-p891/after-p894/after-p896/after-p901/after-p907/after-p910/after-p915/after-p917/after-p921/after-p924",
+    "work_key": "iv.ix.iii/after-p924",
     "ordinal": 149,
     "title": "Augustine, Exposition of the Faith",
     "author": "Augustine",
@@ -29590,7 +29590,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868/after-p870/after-p872/after-p874/after-p876/after-p879/after-p883/after-p885/after-p887/after-p891/after-p894/after-p896/after-p901/after-p907/after-p910/after-p915/after-p917/after-p921/after-p924/after-p926",
+    "work_key": "iv.ix.iii/after-p926",
     "ordinal": 150,
     "title": "Severian of Gabala, On the Nativity of Christ",
     "author": "Severian of Gabala",
@@ -29603,7 +29603,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868/after-p870/after-p872/after-p874/after-p876/after-p879/after-p883/after-p885/after-p887/after-p891/after-p894/after-p896/after-p901/after-p907/after-p910/after-p915/after-p917/after-p921/after-p924/after-p926/after-p931",
+    "work_key": "iv.ix.iii/after-p931",
     "ordinal": 151,
     "title": "Atticus of Constantinople, Letter to Eupsychius",
     "author": "Atticus of Constantinople",
@@ -29616,7 +29616,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868/after-p870/after-p872/after-p874/after-p876/after-p879/after-p883/after-p885/after-p887/after-p891/after-p894/after-p896/after-p901/after-p907/after-p910/after-p915/after-p917/after-p921/after-p924/after-p926/after-p931/after-p935",
+    "work_key": "iv.ix.iii/after-p935",
     "ordinal": 152,
     "title": "Cyril of Alexandria, Letter to Nestorius",
     "author": "Cyril of Alexandria",
@@ -29629,7 +29629,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868/after-p870/after-p872/after-p874/after-p876/after-p879/after-p883/after-p885/after-p887/after-p891/after-p894/after-p896/after-p901/after-p907/after-p910/after-p915/after-p917/after-p921/after-p924/after-p926/after-p931/after-p935/after-p939",
+    "work_key": "iv.ix.iii/after-p939",
     "ordinal": 153,
     "title": "Cyril of Alexandria, Letter against the Orientals",
     "author": "Cyril of Alexandria",
@@ -29642,7 +29642,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868/after-p870/after-p872/after-p874/after-p876/after-p879/after-p883/after-p885/after-p887/after-p891/after-p894/after-p896/after-p901/after-p907/after-p910/after-p915/after-p917/after-p921/after-p924/after-p926/after-p931/after-p935/after-p939/after-p942",
+    "work_key": "iv.ix.iii/after-p942",
     "ordinal": 154,
     "title": "Cyril of Alexandria, Testimony",
     "author": "Cyril of Alexandria",
@@ -29655,7 +29655,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868/after-p870/after-p872/after-p874/after-p876/after-p879/after-p883/after-p885/after-p887/after-p891/after-p894/after-p896/after-p901/after-p907/after-p910/after-p915/after-p917/after-p921/after-p924/after-p926/after-p931/after-p935/after-p939/after-p942/after-p946",
+    "work_key": "iv.ix.iii/after-p946",
     "ordinal": 155,
     "title": "Cyril of Alexandria, Testimony (2)",
     "author": "Cyril of Alexandria",
@@ -29668,7 +29668,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868/after-p870/after-p872/after-p874/after-p876/after-p879/after-p883/after-p885/after-p887/after-p891/after-p894/after-p896/after-p901/after-p907/after-p910/after-p915/after-p917/after-p921/after-p924/after-p926/after-p931/after-p935/after-p939/after-p942/after-p946/after-p948",
+    "work_key": "iv.ix.iii/after-p948",
     "ordinal": 156,
     "title": "Cyril of Alexandria, Interpretation of the Epistle to the Hebrews",
     "author": "Cyril of Alexandria",
@@ -29681,7 +29681,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868/after-p870/after-p872/after-p874/after-p876/after-p879/after-p883/after-p885/after-p887/after-p891/after-p894/after-p896/after-p901/after-p907/after-p910/after-p915/after-p917/after-p921/after-p924/after-p926/after-p931/after-p935/after-p939/after-p942/after-p946/after-p948/after-p952",
+    "work_key": "iv.ix.iii/after-p952",
     "ordinal": 157,
     "title": "Cyril of Alexandria, Interpretation of the Epistle to the Hebrews (2)",
     "author": "Cyril of Alexandria",
@@ -29694,7 +29694,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868/after-p870/after-p872/after-p874/after-p876/after-p879/after-p883/after-p885/after-p887/after-p891/after-p894/after-p896/after-p901/after-p907/after-p910/after-p915/after-p917/after-p921/after-p924/after-p926/after-p931/after-p935/after-p939/after-p942/after-p946/after-p948/after-p952/after-p954",
+    "work_key": "iv.ix.iii/after-p954",
     "ordinal": 158,
     "title": "Cyril of Alexandria, Commentaries",
     "author": "Cyril of Alexandria",
@@ -29707,7 +29707,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868/after-p870/after-p872/after-p874/after-p876/after-p879/after-p883/after-p885/after-p887/after-p891/after-p894/after-p896/after-p901/after-p907/after-p910/after-p915/after-p917/after-p921/after-p924/after-p926/after-p931/after-p935/after-p939/after-p942/after-p946/after-p948/after-p952/after-p954/after-p956",
+    "work_key": "iv.ix.iii/after-p956",
     "ordinal": 159,
     "title": "Cyril of Alexandria, On the Incarnation (Scholia)",
     "author": "Cyril of Alexandria",
@@ -29720,7 +29720,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868/after-p870/after-p872/after-p874/after-p876/after-p879/after-p883/after-p885/after-p887/after-p891/after-p894/after-p896/after-p901/after-p907/after-p910/after-p915/after-p917/after-p921/after-p924/after-p926/after-p931/after-p935/after-p939/after-p942/after-p946/after-p948/after-p952/after-p954/after-p956/after-p959",
+    "work_key": "iv.ix.iii/after-p959",
     "ordinal": 160,
     "title": "Cyril of Alexandria, Commentaries (2)",
     "author": "Cyril of Alexandria",
@@ -29733,9 +29733,9 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868/after-p870/after-p872/after-p874/after-p876/after-p879/after-p883/after-p885/after-p887/after-p891/after-p894/after-p896/after-p901/after-p907/after-p910/after-p915/after-p917/after-p921/after-p924/after-p926/after-p931/after-p935/after-p939/after-p942/after-p946/after-p948/after-p952/after-p954/after-p956/after-p959/after-p961/q-p966",
+    "work_key": "iv.ix.iii/q-p966",
     "ordinal": 161,
-    "title": "Apollinaris of Laodicea, Summary",
+    "title": "Apollinaris of Laodicea, Summary (5)",
     "author": "Apollinaris of Laodicea",
     "certainty": null,
     "attribution_note": null,
@@ -29746,9 +29746,9 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868/after-p870/after-p872/after-p874/after-p876/after-p879/after-p883/after-p885/after-p887/after-p891/after-p894/after-p896/after-p901/after-p907/after-p910/after-p915/after-p917/after-p921/after-p924/after-p926/after-p931/after-p935/after-p939/after-p942/after-p946/after-p948/after-p952/after-p954/after-p956/after-p959/after-p961/after-p968",
+    "work_key": "iv.ix.iii/after-p968",
     "ordinal": 162,
-    "title": "Apollinaris of Laodicea, Summary (2)",
+    "title": "Apollinaris of Laodicea, Summary (6)",
     "author": "Apollinaris of Laodicea",
     "certainty": null,
     "attribution_note": null,
@@ -29759,21 +29759,8 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868/after-p870/after-p872/after-p874/after-p876/after-p879/after-p883/after-p885/after-p887/after-p891/after-p894/after-p896/after-p901/after-p907/after-p910/after-p915/after-p917/after-p921/after-p924/after-p926/after-p931/after-p935/after-p939/after-p942/after-p946/after-p948/after-p952/after-p954/after-p956/after-p959/after-p961/after-p968/after-p970",
+    "work_key": "iv.ix.iii/after-p970",
     "ordinal": 163,
-    "title": "Apollinaris of Laodicea, Testimony",
-    "author": "Apollinaris of Laodicea",
-    "certainty": null,
-    "attribution_note": null,
-    "notes": null,
-    "date_display": null,
-    "year": null,
-    "genre": null,
-    "clavis_ref": null
-   },
-   {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868/after-p870/after-p872/after-p874/after-p876/after-p879/after-p883/after-p885/after-p887/after-p891/after-p894/after-p896/after-p901/after-p907/after-p910/after-p915/after-p917/after-p921/after-p924/after-p926/after-p931/after-p935/after-p939/after-p942/after-p946/after-p948/after-p952/after-p954/after-p956/after-p959/after-p961/after-p968/after-p970/after-p972",
-    "ordinal": 164,
     "title": "Apollinaris of Laodicea, Testimony (2)",
     "author": "Apollinaris of Laodicea",
     "certainty": null,
@@ -29785,8 +29772,8 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868/after-p870/after-p872/after-p874/after-p876/after-p879/after-p883/after-p885/after-p887/after-p891/after-p894/after-p896/after-p901/after-p907/after-p910/after-p915/after-p917/after-p921/after-p924/after-p926/after-p931/after-p935/after-p939/after-p942/after-p946/after-p948/after-p952/after-p954/after-p956/after-p959/after-p961/after-p968/after-p970/after-p972/after-p974",
-    "ordinal": 165,
+    "work_key": "iv.ix.iii/after-p972",
+    "ordinal": 164,
     "title": "Apollinaris of Laodicea, Testimony (3)",
     "author": "Apollinaris of Laodicea",
     "certainty": null,
@@ -29798,8 +29785,8 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868/after-p870/after-p872/after-p874/after-p876/after-p879/after-p883/after-p885/after-p887/after-p891/after-p894/after-p896/after-p901/after-p907/after-p910/after-p915/after-p917/after-p921/after-p924/after-p926/after-p931/after-p935/after-p939/after-p942/after-p946/after-p948/after-p952/after-p954/after-p956/after-p959/after-p961/after-p968/after-p970/after-p972/after-p974/after-p976",
-    "ordinal": 166,
+    "work_key": "iv.ix.iii/after-p974",
+    "ordinal": 165,
     "title": "Apollinaris of Laodicea, Testimony (4)",
     "author": "Apollinaris of Laodicea",
     "certainty": null,
@@ -29811,8 +29798,8 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868/after-p870/after-p872/after-p874/after-p876/after-p879/after-p883/after-p885/after-p887/after-p891/after-p894/after-p896/after-p901/after-p907/after-p910/after-p915/after-p917/after-p921/after-p924/after-p926/after-p931/after-p935/after-p939/after-p942/after-p946/after-p948/after-p952/after-p954/after-p956/after-p959/after-p961/after-p968/after-p970/after-p972/after-p974/after-p976/after-p978",
-    "ordinal": 167,
+    "work_key": "iv.ix.iii/after-p976",
+    "ordinal": 166,
     "title": "Apollinaris of Laodicea, Testimony (5)",
     "author": "Apollinaris of Laodicea",
     "certainty": null,
@@ -29824,8 +29811,8 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868/after-p870/after-p872/after-p874/after-p876/after-p879/after-p883/after-p885/after-p887/after-p891/after-p894/after-p896/after-p901/after-p907/after-p910/after-p915/after-p917/after-p921/after-p924/after-p926/after-p931/after-p935/after-p939/after-p942/after-p946/after-p948/after-p952/after-p954/after-p956/after-p959/after-p961/after-p968/after-p970/after-p972/after-p974/after-p976/after-p978/after-p980",
-    "ordinal": 168,
+    "work_key": "iv.ix.iii/after-p978",
+    "ordinal": 167,
     "title": "Apollinaris of Laodicea, Testimony (6)",
     "author": "Apollinaris of Laodicea",
     "certainty": null,
@@ -29837,8 +29824,8 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868/after-p870/after-p872/after-p874/after-p876/after-p879/after-p883/after-p885/after-p887/after-p891/after-p894/after-p896/after-p901/after-p907/after-p910/after-p915/after-p917/after-p921/after-p924/after-p926/after-p931/after-p935/after-p939/after-p942/after-p946/after-p948/after-p952/after-p954/after-p956/after-p959/after-p961/after-p968/after-p970/after-p972/after-p974/after-p976/after-p978/after-p980/after-p983",
-    "ordinal": 169,
+    "work_key": "iv.ix.iii/after-p980",
+    "ordinal": 168,
     "title": "Apollinaris of Laodicea, Testimony (7)",
     "author": "Apollinaris of Laodicea",
     "certainty": null,
@@ -29850,8 +29837,8 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868/after-p870/after-p872/after-p874/after-p876/after-p879/after-p883/after-p885/after-p887/after-p891/after-p894/after-p896/after-p901/after-p907/after-p910/after-p915/after-p917/after-p921/after-p924/after-p926/after-p931/after-p935/after-p939/after-p942/after-p946/after-p948/after-p952/after-p954/after-p956/after-p959/after-p961/after-p968/after-p970/after-p972/after-p974/after-p976/after-p978/after-p980/after-p983/after-p985",
-    "ordinal": 170,
+    "work_key": "iv.ix.iii/after-p983",
+    "ordinal": 169,
     "title": "Apollinaris of Laodicea, Testimony (8)",
     "author": "Apollinaris of Laodicea",
     "certainty": null,
@@ -29863,8 +29850,8 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868/after-p870/after-p872/after-p874/after-p876/after-p879/after-p883/after-p885/after-p887/after-p891/after-p894/after-p896/after-p901/after-p907/after-p910/after-p915/after-p917/after-p921/after-p924/after-p926/after-p931/after-p935/after-p939/after-p942/after-p946/after-p948/after-p952/after-p954/after-p956/after-p959/after-p961/after-p968/after-p970/after-p972/after-p974/after-p976/after-p978/after-p980/after-p983/after-p985/after-p987",
-    "ordinal": 171,
+    "work_key": "iv.ix.iii/after-p985",
+    "ordinal": 170,
     "title": "Apollinaris of Laodicea, Testimony (9)",
     "author": "Apollinaris of Laodicea",
     "certainty": null,
@@ -29876,8 +29863,8 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868/after-p870/after-p872/after-p874/after-p876/after-p879/after-p883/after-p885/after-p887/after-p891/after-p894/after-p896/after-p901/after-p907/after-p910/after-p915/after-p917/after-p921/after-p924/after-p926/after-p931/after-p935/after-p939/after-p942/after-p946/after-p948/after-p952/after-p954/after-p956/after-p959/after-p961/after-p968/after-p970/after-p972/after-p974/after-p976/after-p978/after-p980/after-p983/after-p985/after-p987/after-p989",
-    "ordinal": 172,
+    "work_key": "iv.ix.iii/after-p987",
+    "ordinal": 171,
     "title": "Apollinaris of Laodicea, Testimony (10)",
     "author": "Apollinaris of Laodicea",
     "certainty": null,
@@ -29889,7 +29876,20 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868/after-p870/after-p872/after-p874/after-p876/after-p879/after-p883/after-p885/after-p887/after-p891/after-p894/after-p896/after-p901/after-p907/after-p910/after-p915/after-p917/after-p921/after-p924/after-p926/after-p931/after-p935/after-p939/after-p942/after-p946/after-p948/after-p952/after-p954/after-p956/after-p959/after-p961/after-p968/after-p970/after-p972/after-p974/after-p976/after-p978/after-p980/after-p983/after-p985/after-p987/after-p989/after-p991",
+    "work_key": "iv.ix.iii/after-p989",
+    "ordinal": 172,
+    "title": "Apollinaris of Laodicea, Testimony (11)",
+    "author": "Apollinaris of Laodicea",
+    "certainty": null,
+    "attribution_note": null,
+    "notes": null,
+    "date_display": null,
+    "year": null,
+    "genre": null,
+    "clavis_ref": null
+   },
+   {
+    "work_key": "iv.ix.iii/after-p991",
     "ordinal": 173,
     "title": "Apollinaris of Laodicea, Little Book on the Incarnation",
     "author": "Apollinaris of Laodicea",
@@ -29902,7 +29902,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868/after-p870/after-p872/after-p874/after-p876/after-p879/after-p883/after-p885/after-p887/after-p891/after-p894/after-p896/after-p901/after-p907/after-p910/after-p915/after-p917/after-p921/after-p924/after-p926/after-p931/after-p935/after-p939/after-p942/after-p946/after-p948/after-p952/after-p954/after-p956/after-p959/after-p961/after-p968/after-p970/after-p972/after-p974/after-p976/after-p978/after-p980/after-p983/after-p985/after-p987/after-p989/after-p991/after-p993",
+    "work_key": "iv.ix.iii/after-p993",
     "ordinal": 174,
     "title": "Apollinaris of Laodicea, Little Book on the Incarnation (2)",
     "author": "Apollinaris of Laodicea",
@@ -29915,7 +29915,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868/after-p870/after-p872/after-p874/after-p876/after-p879/after-p883/after-p885/after-p887/after-p891/after-p894/after-p896/after-p901/after-p907/after-p910/after-p915/after-p917/after-p921/after-p924/after-p926/after-p931/after-p935/after-p939/after-p942/after-p946/after-p948/after-p952/after-p954/after-p956/after-p959/after-p961/after-p968/after-p970/after-p972/after-p974/after-p976/after-p978/after-p980/after-p983/after-p985/after-p987/after-p989/after-p991/after-p993/after-p998",
+    "work_key": "iv.ix.iii/after-p998",
     "ordinal": 175,
     "title": "Apollinaris of Laodicea, Little Book on the Incarnation (3)",
     "author": "Apollinaris of Laodicea",
@@ -29928,7 +29928,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868/after-p870/after-p872/after-p874/after-p876/after-p879/after-p883/after-p885/after-p887/after-p891/after-p894/after-p896/after-p901/after-p907/after-p910/after-p915/after-p917/after-p921/after-p924/after-p926/after-p931/after-p935/after-p939/after-p942/after-p946/after-p948/after-p952/after-p954/after-p956/after-p959/after-p961/after-p968/after-p970/after-p972/after-p974/after-p976/after-p978/after-p980/after-p983/after-p985/after-p987/after-p989/after-p991/after-p993/after-p998/after-p1002",
+    "work_key": "iv.ix.iii/after-p1002",
     "ordinal": 176,
     "title": "Apollinaris of Laodicea, Little Book on the Incarnation (4)",
     "author": "Apollinaris of Laodicea",
@@ -29941,7 +29941,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868/after-p870/after-p872/after-p874/after-p876/after-p879/after-p883/after-p885/after-p887/after-p891/after-p894/after-p896/after-p901/after-p907/after-p910/after-p915/after-p917/after-p921/after-p924/after-p926/after-p931/after-p935/after-p939/after-p942/after-p946/after-p948/after-p952/after-p954/after-p956/after-p959/after-p961/after-p968/after-p970/after-p972/after-p974/after-p976/after-p978/after-p980/after-p983/after-p985/after-p987/after-p989/after-p991/after-p993/after-p998/after-p1002/after-p1005",
+    "work_key": "iv.ix.iii/after-p1005",
     "ordinal": 177,
     "title": "Apollinaris of Laodicea, Little Book on the Incarnation (5)",
     "author": "Apollinaris of Laodicea",
@@ -29956,7 +29956,7 @@
    {
     "work_key": "iv.ix.iv/q-p591",
     "ordinal": 178,
-    "title": "Ignatius of Antioch, Epistle to the Smyrnaeans",
+    "title": "Ignatius of Antioch, Epistle to the Smyrnaeans (6)",
     "author": "Ignatius of Antioch",
     "certainty": null,
     "attribution_note": null,
@@ -29969,7 +29969,7 @@
    {
     "work_key": "iv.ix.iv/after-p593",
     "ordinal": 179,
-    "title": "Irenaeus, Against Heresies, Book III",
+    "title": "Irenaeus, Against Heresies, Book III (10)",
     "author": "Irenaeus",
     "certainty": null,
     "attribution_note": null,
@@ -29980,9 +29980,9 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iv/after-p593/after-p597",
+    "work_key": "iv.ix.iv/after-p597",
     "ordinal": 180,
-    "title": "Irenaeus, Against Heresies, Book III (2)",
+    "title": "Irenaeus, Against Heresies, Book III (11)",
     "author": "Irenaeus",
     "certainty": null,
     "attribution_note": null,
@@ -29993,9 +29993,9 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iv/after-p593/after-p597/after-p604",
+    "work_key": "iv.ix.iv/after-p604",
     "ordinal": 181,
-    "title": "Irenaeus, Against Heresies, Book V",
+    "title": "Irenaeus, Against Heresies, Book V (2)",
     "author": "Irenaeus",
     "certainty": null,
     "attribution_note": null,
@@ -30006,21 +30006,8 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606",
+    "work_key": "iv.ix.iv/after-p606",
     "ordinal": 182,
-    "title": "Hippolytus, Letter to a Certain Queen",
-    "author": "Hippolytus",
-    "certainty": null,
-    "attribution_note": null,
-    "notes": null,
-    "date_display": null,
-    "year": null,
-    "genre": null,
-    "clavis_ref": null
-   },
-   {
-    "work_key": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609",
-    "ordinal": 183,
     "title": "Hippolytus, Letter to a Certain Queen (2)",
     "author": "Hippolytus",
     "certainty": null,
@@ -30032,7 +30019,20 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614",
+    "work_key": "iv.ix.iv/after-p609",
+    "ordinal": 183,
+    "title": "Hippolytus, Letter to a Certain Queen (3)",
+    "author": "Hippolytus",
+    "certainty": null,
+    "attribution_note": null,
+    "notes": null,
+    "date_display": null,
+    "year": null,
+    "genre": null,
+    "clavis_ref": null
+   },
+   {
+    "work_key": "iv.ix.iv/after-p614",
     "ordinal": 184,
     "title": "Hippolytus, Discourse on the Two Thieves",
     "author": "Hippolytus",
@@ -30045,7 +30045,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616",
+    "work_key": "iv.ix.iv/after-p616",
     "ordinal": 185,
     "title": "Hippolytus, Discourse on the Two Thieves (2)",
     "author": "Hippolytus",
@@ -30058,7 +30058,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618",
+    "work_key": "iv.ix.iv/after-p618",
     "ordinal": 186,
     "title": "Hippolytus, Discourse on the Two Thieves (3)",
     "author": "Hippolytus",
@@ -30071,9 +30071,9 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621",
+    "work_key": "iv.ix.iv/after-p621",
     "ordinal": 187,
-    "title": "Eustathius of Antioch, On the Soul",
+    "title": "Eustathius of Antioch, On the Soul (5)",
     "author": "Eustathius of Antioch",
     "certainty": null,
     "attribution_note": null,
@@ -30084,9 +30084,9 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621/after-p624",
+    "work_key": "iv.ix.iv/after-p624",
     "ordinal": 188,
-    "title": "Eustathius of Antioch, On the Soul (2)",
+    "title": "Eustathius of Antioch, On the Soul (6)",
     "author": "Eustathius of Antioch",
     "certainty": null,
     "attribution_note": null,
@@ -30097,7 +30097,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621/after-p624/after-p626",
+    "work_key": "iv.ix.iv/after-p626",
     "ordinal": 189,
     "title": "Eustathius of Antioch, Discourse on “The Lord Created Me in the Beginning of His Ways”",
     "author": "Eustathius of Antioch",
@@ -30110,7 +30110,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621/after-p624/after-p626/after-p629",
+    "work_key": "iv.ix.iv/after-p629",
     "ordinal": 190,
     "title": "Eustathius of Antioch, Discourse on “The Lord Created Me in the Beginning of His Ways” (2)",
     "author": "Eustathius of Antioch",
@@ -30123,7 +30123,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621/after-p624/after-p626/after-p629/after-p633",
+    "work_key": "iv.ix.iv/after-p633",
     "ordinal": 191,
     "title": "Eustathius of Antioch, Discourse on “The Lord Created Me in the Beginning of His Ways” (3)",
     "author": "Eustathius of Antioch",
@@ -30136,7 +30136,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621/after-p624/after-p626/after-p629/after-p633/after-p636",
+    "work_key": "iv.ix.iv/after-p636",
     "ordinal": 192,
     "title": "Eustathius of Antioch, Discourse on “The Lord Created Me in the Beginning of His Ways” (4)",
     "author": "Eustathius of Antioch",
@@ -30149,7 +30149,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621/after-p624/after-p626/after-p629/after-p633/after-p636/after-p638",
+    "work_key": "iv.ix.iv/after-p638",
     "ordinal": 193,
     "title": "Eustathius of Antioch, Discourse on “The Lord Created Me in the Beginning of His Ways” (5)",
     "author": "Eustathius of Antioch",
@@ -30162,7 +30162,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621/after-p624/after-p626/after-p629/after-p633/after-p636/after-p638/after-p641",
+    "work_key": "iv.ix.iv/after-p641",
     "ordinal": 194,
     "title": "Eustathius of Antioch, Discourse on “The Lord Created Me in the Beginning of His Ways” (6)",
     "author": "Eustathius of Antioch",
@@ -30175,7 +30175,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621/after-p624/after-p626/after-p629/after-p633/after-p636/after-p638/after-p641/after-p644",
+    "work_key": "iv.ix.iv/after-p644",
     "ordinal": 195,
     "title": "Eustathius of Antioch, Discourse on “The Lord Created Me in the Beginning of His Ways” (7)",
     "author": "Eustathius of Antioch",
@@ -30188,7 +30188,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621/after-p624/after-p626/after-p629/after-p633/after-p636/after-p638/after-p641/after-p644/after-p646",
+    "work_key": "iv.ix.iv/after-p646",
     "ordinal": 196,
     "title": "Eustathius of Antioch, Discourse on “The Lord Created Me in the Beginning of His Ways” (8)",
     "author": "Eustathius of Antioch",
@@ -30201,7 +30201,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621/after-p624/after-p626/after-p629/after-p633/after-p636/after-p638/after-p641/after-p644/after-p646/after-p648",
+    "work_key": "iv.ix.iv/after-p648",
     "ordinal": 197,
     "title": "Eustathius of Antioch, On the Titles of the Psalms of Degrees",
     "author": "Eustathius of Antioch",
@@ -30214,7 +30214,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621/after-p624/after-p626/after-p629/after-p633/after-p636/after-p638/after-p641/after-p644/after-p646/after-p648/after-p650",
+    "work_key": "iv.ix.iv/after-p650",
     "ordinal": 198,
     "title": "Eustathius of Antioch, On the Titles of the Psalms of Degrees (2)",
     "author": "Eustathius of Antioch",
@@ -30227,9 +30227,9 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621/after-p624/after-p626/after-p629/after-p633/after-p636/after-p638/after-p641/after-p644/after-p646/after-p648/after-p650/after-p652",
+    "work_key": "iv.ix.iv/after-p652",
     "ordinal": 199,
-    "title": "Eustathius of Antioch, Interpretation of Psalm XCII",
+    "title": "Eustathius of Antioch, Interpretation of Psalm XCII (2)",
     "author": "Eustathius of Antioch",
     "certainty": null,
     "attribution_note": null,
@@ -30240,9 +30240,9 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621/after-p624/after-p626/after-p629/after-p633/after-p636/after-p638/after-p641/after-p644/after-p646/after-p648/after-p650/after-p652/after-p654",
+    "work_key": "iv.ix.iv/after-p654",
     "ordinal": 200,
-    "title": "Athanasius of Alexandria, Letter to Epictetus",
+    "title": "Athanasius of Alexandria, Letter to Epictetus (7)",
     "author": "Athanasius of Alexandria",
     "certainty": null,
     "attribution_note": null,
@@ -30253,9 +30253,9 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621/after-p624/after-p626/after-p629/after-p633/after-p636/after-p638/after-p641/after-p644/after-p646/after-p648/after-p650/after-p652/after-p654/after-p659",
+    "work_key": "iv.ix.iv/after-p659",
     "ordinal": 201,
-    "title": "Athanasius of Alexandria, Letter to Epictetus (2)",
+    "title": "Athanasius of Alexandria, Letter to Epictetus (8)",
     "author": "Athanasius of Alexandria",
     "certainty": null,
     "attribution_note": null,
@@ -30266,9 +30266,9 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621/after-p624/after-p626/after-p629/after-p633/after-p636/after-p638/after-p641/after-p644/after-p646/after-p648/after-p650/after-p652/after-p654/after-p659/after-p661",
+    "work_key": "iv.ix.iv/after-p661",
     "ordinal": 202,
-    "title": "Athanasius of Alexandria, Letter to Epictetus (3)",
+    "title": "Athanasius of Alexandria, Letter to Epictetus (9)",
     "author": "Athanasius of Alexandria",
     "certainty": null,
     "attribution_note": null,
@@ -30279,7 +30279,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621/after-p624/after-p626/after-p629/after-p633/after-p636/after-p638/after-p641/after-p644/after-p646/after-p648/after-p650/after-p652/after-p654/after-p659/after-p661/after-p663",
+    "work_key": "iv.ix.iv/after-p663",
     "ordinal": 203,
     "title": "Athanasius of Alexandria, Greater Discourse on the Faith",
     "author": "Athanasius of Alexandria",
@@ -30292,7 +30292,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621/after-p624/after-p626/after-p629/after-p633/after-p636/after-p638/after-p641/after-p644/after-p646/after-p648/after-p650/after-p652/after-p654/after-p659/after-p661/after-p663/after-p665",
+    "work_key": "iv.ix.iv/after-p665",
     "ordinal": 204,
     "title": "Athanasius of Alexandria, Greater Discourse on the Faith (2)",
     "author": "Athanasius of Alexandria",
@@ -30305,7 +30305,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621/after-p624/after-p626/after-p629/after-p633/after-p636/after-p638/after-p641/after-p644/after-p646/after-p648/after-p650/after-p652/after-p654/after-p659/after-p661/after-p663/after-p665/after-p671",
+    "work_key": "iv.ix.iv/after-p671",
     "ordinal": 205,
     "title": "Athanasius of Alexandria, Greater Discourse on the Faith (3)",
     "author": "Athanasius of Alexandria",
@@ -30318,7 +30318,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621/after-p624/after-p626/after-p629/after-p633/after-p636/after-p638/after-p641/after-p644/after-p646/after-p648/after-p650/after-p652/after-p654/after-p659/after-p661/after-p663/after-p665/after-p671/after-p674",
+    "work_key": "iv.ix.iv/after-p674",
     "ordinal": 206,
     "title": "Athanasius of Alexandria, Greater Discourse on the Faith (4)",
     "author": "Athanasius of Alexandria",
@@ -30331,7 +30331,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621/after-p624/after-p626/after-p629/after-p633/after-p636/after-p638/after-p641/after-p644/after-p646/after-p648/after-p650/after-p652/after-p654/after-p659/after-p661/after-p663/after-p665/after-p671/after-p674/after-p676",
+    "work_key": "iv.ix.iv/after-p676",
     "ordinal": 207,
     "title": "Athanasius of Alexandria, Discourse against the Arians",
     "author": "Athanasius of Alexandria",
@@ -30344,7 +30344,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621/after-p624/after-p626/after-p629/after-p633/after-p636/after-p638/after-p641/after-p644/after-p646/after-p648/after-p650/after-p652/after-p654/after-p659/after-p661/after-p663/after-p665/after-p671/after-p674/after-p676/after-p679",
+    "work_key": "iv.ix.iv/after-p679",
     "ordinal": 208,
     "title": "Athanasius of Alexandria, On the Incarnation",
     "author": "Athanasius of Alexandria",
@@ -30357,7 +30357,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621/after-p624/after-p626/after-p629/after-p633/after-p636/after-p638/after-p641/after-p644/after-p646/after-p648/after-p650/after-p652/after-p654/after-p659/after-p661/after-p663/after-p665/after-p671/after-p674/after-p676/after-p679/after-p684",
+    "work_key": "iv.ix.iv/after-p684",
     "ordinal": 209,
     "title": "Athanasius of Alexandria, On the Incarnation (2)",
     "author": "Athanasius of Alexandria",
@@ -30370,7 +30370,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621/after-p624/after-p626/after-p629/after-p633/after-p636/after-p638/after-p641/after-p644/after-p646/after-p648/after-p650/after-p652/after-p654/after-p659/after-p661/after-p663/after-p665/after-p671/after-p674/after-p676/after-p679/after-p684/after-p686",
+    "work_key": "iv.ix.iv/after-p686",
     "ordinal": 210,
     "title": "Athanasius of Alexandria, On the Incarnation (3)",
     "author": "Athanasius of Alexandria",
@@ -30383,7 +30383,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621/after-p624/after-p626/after-p629/after-p633/after-p636/after-p638/after-p641/after-p644/after-p646/after-p648/after-p650/after-p652/after-p654/after-p659/after-p661/after-p663/after-p665/after-p671/after-p674/after-p676/after-p679/after-p684/after-p686/after-p688",
+    "work_key": "iv.ix.iv/after-p688",
     "ordinal": 211,
     "title": "Athanasius of Alexandria, On the Incarnation (4)",
     "author": "Athanasius of Alexandria",
@@ -30396,7 +30396,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621/after-p624/after-p626/after-p629/after-p633/after-p636/after-p638/after-p641/after-p644/after-p646/after-p648/after-p650/after-p652/after-p654/after-p659/after-p661/after-p663/after-p665/after-p671/after-p674/after-p676/after-p679/after-p684/after-p686/after-p688/after-p692",
+    "work_key": "iv.ix.iv/after-p692",
     "ordinal": 212,
     "title": "Damasus I, Testimony",
     "author": "Damasus I",
@@ -30409,7 +30409,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621/after-p624/after-p626/after-p629/after-p633/after-p636/after-p638/after-p641/after-p644/after-p646/after-p648/after-p650/after-p652/after-p654/after-p659/after-p661/after-p663/after-p665/after-p671/after-p674/after-p676/after-p679/after-p684/after-p686/after-p688/after-p692/after-p696",
+    "work_key": "iv.ix.iv/after-p696",
     "ordinal": 213,
     "title": "Ambrose, On the Catholic Faith",
     "author": "Ambrose",
@@ -30422,7 +30422,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621/after-p624/after-p626/after-p629/after-p633/after-p636/after-p638/after-p641/after-p644/after-p646/after-p648/after-p650/after-p652/after-p654/after-p659/after-p661/after-p663/after-p665/after-p671/after-p674/after-p676/after-p679/after-p684/after-p686/after-p688/after-p692/after-p696/after-p699",
+    "work_key": "iv.ix.iv/after-p699",
     "ordinal": 214,
     "title": "Ambrose, On the Catholic Faith (2)",
     "author": "Ambrose",
@@ -30435,7 +30435,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621/after-p624/after-p626/after-p629/after-p633/after-p636/after-p638/after-p641/after-p644/after-p646/after-p648/after-p650/after-p652/after-p654/after-p659/after-p661/after-p663/after-p665/after-p671/after-p674/after-p676/after-p679/after-p684/after-p686/after-p688/after-p692/after-p696/after-p699/after-p701",
+    "work_key": "iv.ix.iv/after-p701",
     "ordinal": 215,
     "title": "Basil of Caesarea, Testimony",
     "author": "Basil of Caesarea",
@@ -30448,7 +30448,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621/after-p624/after-p626/after-p629/after-p633/after-p636/after-p638/after-p641/after-p644/after-p646/after-p648/after-p650/after-p652/after-p654/after-p659/after-p661/after-p663/after-p665/after-p671/after-p674/after-p676/after-p679/after-p684/after-p686/after-p688/after-p692/after-p696/after-p699/after-p701/after-p704",
+    "work_key": "iv.ix.iv/after-p704",
     "ordinal": 216,
     "title": "Gregory of Nazianzus, Letter to Nectarius",
     "author": "Gregory of Nazianzus",
@@ -30461,7 +30461,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621/after-p624/after-p626/after-p629/after-p633/after-p636/after-p638/after-p641/after-p644/after-p646/after-p648/after-p650/after-p652/after-p654/after-p659/after-p661/after-p663/after-p665/after-p671/after-p674/after-p676/after-p679/after-p684/after-p686/after-p688/after-p692/after-p696/after-p699/after-p701/after-p704/after-p709",
+    "work_key": "iv.ix.iv/after-p709",
     "ordinal": 217,
     "title": "Gregory of Nazianzus, Letter to Nectarius (2)",
     "author": "Gregory of Nazianzus",
@@ -30474,9 +30474,9 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621/after-p624/after-p626/after-p629/after-p633/after-p636/after-p638/after-p641/after-p644/after-p646/after-p648/after-p650/after-p652/after-p654/after-p659/after-p661/after-p663/after-p665/after-p671/after-p674/after-p676/after-p679/after-p684/after-p686/after-p688/after-p692/after-p696/after-p699/after-p701/after-p704/after-p709/after-p711",
+    "work_key": "iv.ix.iv/after-p711",
     "ordinal": 218,
-    "title": "Gregory of Nazianzus, First Exposition to Cledonius",
+    "title": "Gregory of Nazianzus, First Letter to Cledonius (3)",
     "author": "Gregory of Nazianzus",
     "certainty": null,
     "attribution_note": null,
@@ -30487,7 +30487,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621/after-p624/after-p626/after-p629/after-p633/after-p636/after-p638/after-p641/after-p644/after-p646/after-p648/after-p650/after-p652/after-p654/after-p659/after-p661/after-p663/after-p665/after-p671/after-p674/after-p676/after-p679/after-p684/after-p686/after-p688/after-p692/after-p696/after-p699/after-p701/after-p704/after-p709/after-p711/after-p713",
+    "work_key": "iv.ix.iv/after-p713",
     "ordinal": 219,
     "title": "Gregory of Nazianzus, Discourse on the Son",
     "author": "Gregory of Nazianzus",
@@ -30500,7 +30500,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621/after-p624/after-p626/after-p629/after-p633/after-p636/after-p638/after-p641/after-p644/after-p646/after-p648/after-p650/after-p652/after-p654/after-p659/after-p661/after-p663/after-p665/after-p671/after-p674/after-p676/after-p679/after-p684/after-p686/after-p688/after-p692/after-p696/after-p699/after-p701/after-p704/after-p709/after-p711/after-p713/after-p715",
+    "work_key": "iv.ix.iv/after-p715",
     "ordinal": 220,
     "title": "Gregory of Nazianzus, Easter Discourse",
     "author": "Gregory of Nazianzus",
@@ -30513,7 +30513,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621/after-p624/after-p626/after-p629/after-p633/after-p636/after-p638/after-p641/after-p644/after-p646/after-p648/after-p650/after-p652/after-p654/after-p659/after-p661/after-p663/after-p665/after-p671/after-p674/after-p676/after-p679/after-p684/after-p686/after-p688/after-p692/after-p696/after-p699/after-p701/after-p704/after-p709/after-p711/after-p713/after-p715/after-p718",
+    "work_key": "iv.ix.iv/after-p718",
     "ordinal": 221,
     "title": "Gregory of Nyssa, Catechetical Oration",
     "author": "Gregory of Nyssa",
@@ -30526,7 +30526,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621/after-p624/after-p626/after-p629/after-p633/after-p636/after-p638/after-p641/after-p644/after-p646/after-p648/after-p650/after-p652/after-p654/after-p659/after-p661/after-p663/after-p665/after-p671/after-p674/after-p676/after-p679/after-p684/after-p686/after-p688/after-p692/after-p696/after-p699/after-p701/after-p704/after-p709/after-p711/after-p713/after-p715/after-p718/after-p722",
+    "work_key": "iv.ix.iv/after-p722",
     "ordinal": 222,
     "title": "Gregory of Nyssa, Catechetical Oration (2)",
     "author": "Gregory of Nyssa",
@@ -30539,7 +30539,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621/after-p624/after-p626/after-p629/after-p633/after-p636/after-p638/after-p641/after-p644/after-p646/after-p648/after-p650/after-p652/after-p654/after-p659/after-p661/after-p663/after-p665/after-p671/after-p674/after-p676/after-p679/after-p684/after-p686/after-p688/after-p692/after-p696/after-p699/after-p701/after-p704/after-p709/after-p711/after-p713/after-p715/after-p718/after-p722/after-p724",
+    "work_key": "iv.ix.iv/after-p724",
     "ordinal": 223,
     "title": "Gregory of Nyssa, Catechetical Oration (3)",
     "author": "Gregory of Nyssa",
@@ -30552,9 +30552,9 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621/after-p624/after-p626/after-p629/after-p633/after-p636/after-p638/after-p641/after-p644/after-p646/after-p648/after-p650/after-p652/after-p654/after-p659/after-p661/after-p663/after-p665/after-p671/after-p674/after-p676/after-p679/after-p684/after-p686/after-p688/after-p692/after-p696/after-p699/after-p701/after-p704/after-p709/after-p711/after-p713/after-p715/after-p718/after-p722/after-p724/after-p726",
+    "work_key": "iv.ix.iv/after-p726",
     "ordinal": 224,
-    "title": "Gregory of Nyssa, Against Eunomius",
+    "title": "Gregory of Nyssa, Against Eunomius (6)",
     "author": "Gregory of Nyssa",
     "certainty": null,
     "attribution_note": null,
@@ -30565,9 +30565,9 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621/after-p624/after-p626/after-p629/after-p633/after-p636/after-p638/after-p641/after-p644/after-p646/after-p648/after-p650/after-p652/after-p654/after-p659/after-p661/after-p663/after-p665/after-p671/after-p674/after-p676/after-p679/after-p684/after-p686/after-p688/after-p692/after-p696/after-p699/after-p701/after-p704/after-p709/after-p711/after-p713/after-p715/after-p718/after-p722/after-p724/after-p726/after-p728",
+    "work_key": "iv.ix.iv/after-p728",
     "ordinal": 225,
-    "title": "Gregory of Nyssa, Against Eunomius (2)",
+    "title": "Gregory of Nyssa, Against Eunomius (7)",
     "author": "Gregory of Nyssa",
     "certainty": null,
     "attribution_note": null,
@@ -30578,7 +30578,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621/after-p624/after-p626/after-p629/after-p633/after-p636/after-p638/after-p641/after-p644/after-p646/after-p648/after-p650/after-p652/after-p654/after-p659/after-p661/after-p663/after-p665/after-p671/after-p674/after-p676/after-p679/after-p684/after-p686/after-p688/after-p692/after-p696/after-p699/after-p701/after-p704/after-p709/after-p711/after-p713/after-p715/after-p718/after-p722/after-p724/after-p726/after-p728/after-p730",
+    "work_key": "iv.ix.iv/after-p730",
     "ordinal": 226,
     "title": "Amphilochius of Iconium, Discourse on “Verily, Verily, I Say unto You, He That Heareth My Word”",
     "author": "Amphilochius of Iconium",
@@ -30591,9 +30591,9 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621/after-p624/after-p626/after-p629/after-p633/after-p636/after-p638/after-p641/after-p644/after-p646/after-p648/after-p650/after-p652/after-p654/after-p659/after-p661/after-p663/after-p665/after-p671/after-p674/after-p676/after-p679/after-p684/after-p686/after-p688/after-p692/after-p696/after-p699/after-p701/after-p704/after-p709/after-p711/after-p713/after-p715/after-p718/after-p722/after-p724/after-p726/after-p728/after-p730/after-p734",
+    "work_key": "iv.ix.iv/after-p734",
     "ordinal": 227,
-    "title": "Amphilochius of Iconium, Discourse on “My Father Is Greater than I”",
+    "title": "Amphilochius of Iconium, Discourse on “My Father Is Greater than I” (3)",
     "author": "Amphilochius of Iconium",
     "certainty": null,
     "attribution_note": null,
@@ -30604,7 +30604,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621/after-p624/after-p626/after-p629/after-p633/after-p636/after-p638/after-p641/after-p644/after-p646/after-p648/after-p650/after-p652/after-p654/after-p659/after-p661/after-p663/after-p665/after-p671/after-p674/after-p676/after-p679/after-p684/after-p686/after-p688/after-p692/after-p696/after-p699/after-p701/after-p704/after-p709/after-p711/after-p713/after-p715/after-p718/after-p722/after-p724/after-p726/after-p728/after-p730/after-p734/after-p737",
+    "work_key": "iv.ix.iv/after-p737",
     "ordinal": 228,
     "title": "Amphilochius of Iconium, Discourse on “If It Be Possible, Let This Cup Pass from Me”",
     "author": "Amphilochius of Iconium",
@@ -30617,7 +30617,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621/after-p624/after-p626/after-p629/after-p633/after-p636/after-p638/after-p641/after-p644/after-p646/after-p648/after-p650/after-p652/after-p654/after-p659/after-p661/after-p663/after-p665/after-p671/after-p674/after-p676/after-p679/after-p684/after-p686/after-p688/after-p692/after-p696/after-p699/after-p701/after-p704/after-p709/after-p711/after-p713/after-p715/after-p718/after-p722/after-p724/after-p726/after-p728/after-p730/after-p734/after-p737/after-p740",
+    "work_key": "iv.ix.iv/after-p740",
     "ordinal": 229,
     "title": "Amphilochius of Iconium, Discourse against the Arians",
     "author": "Amphilochius of Iconium",
@@ -30630,7 +30630,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621/after-p624/after-p626/after-p629/after-p633/after-p636/after-p638/after-p641/after-p644/after-p646/after-p648/after-p650/after-p652/after-p654/after-p659/after-p661/after-p663/after-p665/after-p671/after-p674/after-p676/after-p679/after-p684/after-p686/after-p688/after-p692/after-p696/after-p699/after-p701/after-p704/after-p709/after-p711/after-p713/after-p715/after-p718/after-p722/after-p724/after-p726/after-p728/after-p730/after-p734/after-p737/after-p740/after-p742",
+    "work_key": "iv.ix.iv/after-p742",
     "ordinal": 230,
     "title": "Amphilochius of Iconium, Discourse concerning the Son",
     "author": "Amphilochius of Iconium",
@@ -30643,9 +30643,9 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621/after-p624/after-p626/after-p629/after-p633/after-p636/after-p638/after-p641/after-p644/after-p646/after-p648/after-p650/after-p652/after-p654/after-p659/after-p661/after-p663/after-p665/after-p671/after-p674/after-p676/after-p679/after-p684/after-p686/after-p688/after-p692/after-p696/after-p699/after-p701/after-p704/after-p709/after-p711/after-p713/after-p715/after-p718/after-p722/after-p724/after-p726/after-p728/after-p730/after-p734/after-p737/after-p740/after-p742/after-p744",
+    "work_key": "iv.ix.iv/after-p744",
     "ordinal": 231,
-    "title": "Amphilochius of Iconium, Discourse on “The Son Can Do Nothing of Himself”",
+    "title": "Amphilochius of Iconium, Discourse on “The Son Can Do Nothing of Himself” (4)",
     "author": "Amphilochius of Iconium",
     "certainty": null,
     "attribution_note": null,
@@ -30656,7 +30656,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621/after-p624/after-p626/after-p629/after-p633/after-p636/after-p638/after-p641/after-p644/after-p646/after-p648/after-p650/after-p652/after-p654/after-p659/after-p661/after-p663/after-p665/after-p671/after-p674/after-p676/after-p679/after-p684/after-p686/after-p688/after-p692/after-p696/after-p699/after-p701/after-p704/after-p709/after-p711/after-p713/after-p715/after-p718/after-p722/after-p724/after-p726/after-p728/after-p730/after-p734/after-p737/after-p740/after-p742/after-p744/after-p750",
+    "work_key": "iv.ix.iv/after-p750",
     "ordinal": 232,
     "title": "Flavian of Antioch, On Easter Day",
     "author": "Flavian of Antioch",
@@ -30669,7 +30669,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621/after-p624/after-p626/after-p629/after-p633/after-p636/after-p638/after-p641/after-p644/after-p646/after-p648/after-p650/after-p652/after-p654/after-p659/after-p661/after-p663/after-p665/after-p671/after-p674/after-p676/after-p679/after-p684/after-p686/after-p688/after-p692/after-p696/after-p699/after-p701/after-p704/after-p709/after-p711/after-p713/after-p715/after-p718/after-p722/after-p724/after-p726/after-p728/after-p730/after-p734/after-p737/after-p740/after-p742/after-p744/after-p750/after-p754",
+    "work_key": "iv.ix.iv/after-p754",
     "ordinal": 233,
     "title": "Flavian of Antioch, On Judas the Traitor",
     "author": "Flavian of Antioch",
@@ -30682,7 +30682,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621/after-p624/after-p626/after-p629/after-p633/after-p636/after-p638/after-p641/after-p644/after-p646/after-p648/after-p650/after-p652/after-p654/after-p659/after-p661/after-p663/after-p665/after-p671/after-p674/after-p676/after-p679/after-p684/after-p686/after-p688/after-p692/after-p696/after-p699/after-p701/after-p704/after-p709/after-p711/after-p713/after-p715/after-p718/after-p722/after-p724/after-p726/after-p728/after-p730/after-p734/after-p737/after-p740/after-p742/after-p744/after-p750/after-p754/after-p756",
+    "work_key": "iv.ix.iv/after-p756",
     "ordinal": 234,
     "title": "Theophilus of Alexandria, Festal Letters",
     "author": "Theophilus of Alexandria",
@@ -30695,7 +30695,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621/after-p624/after-p626/after-p629/after-p633/after-p636/after-p638/after-p641/after-p644/after-p646/after-p648/after-p650/after-p652/after-p654/after-p659/after-p661/after-p663/after-p665/after-p671/after-p674/after-p676/after-p679/after-p684/after-p686/after-p688/after-p692/after-p696/after-p699/after-p701/after-p704/after-p709/after-p711/after-p713/after-p715/after-p718/after-p722/after-p724/after-p726/after-p728/after-p730/after-p734/after-p737/after-p740/after-p742/after-p744/after-p750/after-p754/after-p756/after-p760",
+    "work_key": "iv.ix.iv/after-p760",
     "ordinal": 235,
     "title": "Gelasius of Caesarea, Testimony",
     "author": "Gelasius of Caesarea",
@@ -30708,7 +30708,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621/after-p624/after-p626/after-p629/after-p633/after-p636/after-p638/after-p641/after-p644/after-p646/after-p648/after-p650/after-p652/after-p654/after-p659/after-p661/after-p663/after-p665/after-p671/after-p674/after-p676/after-p679/after-p684/after-p686/after-p688/after-p692/after-p696/after-p699/after-p701/after-p704/after-p709/after-p711/after-p713/after-p715/after-p718/after-p722/after-p724/after-p726/after-p728/after-p730/after-p734/after-p737/after-p740/after-p742/after-p744/after-p750/after-p754/after-p756/after-p760/after-p763",
+    "work_key": "iv.ix.iv/after-p763",
     "ordinal": 236,
     "title": "John Chrysostom, Discourse on “My Father Worketh Hitherto, and I Work”",
     "author": "John Chrysostom",
@@ -30721,7 +30721,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621/after-p624/after-p626/after-p629/after-p633/after-p636/after-p638/after-p641/after-p644/after-p646/after-p648/after-p650/after-p652/after-p654/after-p659/after-p661/after-p663/after-p665/after-p671/after-p674/after-p676/after-p679/after-p684/after-p686/after-p688/after-p692/after-p696/after-p699/after-p701/after-p704/after-p709/after-p711/after-p713/after-p715/after-p718/after-p722/after-p724/after-p726/after-p728/after-p730/after-p734/after-p737/after-p740/after-p742/after-p744/after-p750/after-p754/after-p756/after-p760/after-p763/after-p767",
+    "work_key": "iv.ix.iv/after-p767",
     "ordinal": 237,
     "title": "John Chrysostom, Discourse on “My Father Worketh Hitherto, and I Work” (2)",
     "author": "John Chrysostom",
@@ -30734,7 +30734,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621/after-p624/after-p626/after-p629/after-p633/after-p636/after-p638/after-p641/after-p644/after-p646/after-p648/after-p650/after-p652/after-p654/after-p659/after-p661/after-p663/after-p665/after-p671/after-p674/after-p676/after-p679/after-p684/after-p686/after-p688/after-p692/after-p696/after-p699/after-p701/after-p704/after-p709/after-p711/after-p713/after-p715/after-p718/after-p722/after-p724/after-p726/after-p728/after-p730/after-p734/after-p737/after-p740/after-p742/after-p744/after-p750/after-p754/after-p756/after-p760/after-p763/after-p767/after-p771",
+    "work_key": "iv.ix.iv/after-p771",
     "ordinal": 238,
     "title": "John Chrysostom, Discourse on the Lowly Words and Deeds of Christ",
     "author": "John Chrysostom",
@@ -30747,7 +30747,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621/after-p624/after-p626/after-p629/after-p633/after-p636/after-p638/after-p641/after-p644/after-p646/after-p648/after-p650/after-p652/after-p654/after-p659/after-p661/after-p663/after-p665/after-p671/after-p674/after-p676/after-p679/after-p684/after-p686/after-p688/after-p692/after-p696/after-p699/after-p701/after-p704/after-p709/after-p711/after-p713/after-p715/after-p718/after-p722/after-p724/after-p726/after-p728/after-p730/after-p734/after-p737/after-p740/after-p742/after-p744/after-p750/after-p754/after-p756/after-p760/after-p763/after-p767/after-p771/after-p775",
+    "work_key": "iv.ix.iv/after-p775",
     "ordinal": 239,
     "title": "John Chrysostom, Discourse on the Lowly Words and Deeds of Christ (2)",
     "author": "John Chrysostom",
@@ -30760,7 +30760,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621/after-p624/after-p626/after-p629/after-p633/after-p636/after-p638/after-p641/after-p644/after-p646/after-p648/after-p650/after-p652/after-p654/after-p659/after-p661/after-p663/after-p665/after-p671/after-p674/after-p676/after-p679/after-p684/after-p686/after-p688/after-p692/after-p696/after-p699/after-p701/after-p704/after-p709/after-p711/after-p713/after-p715/after-p718/after-p722/after-p724/after-p726/after-p728/after-p730/after-p734/after-p737/after-p740/after-p742/after-p744/after-p750/after-p754/after-p756/after-p760/after-p763/after-p767/after-p771/after-p775/after-p778",
+    "work_key": "iv.ix.iv/after-p778",
     "ordinal": 240,
     "title": "John Chrysostom, Discourse on the Lowly Words and Deeds of Christ (3)",
     "author": "John Chrysostom",
@@ -30773,7 +30773,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621/after-p624/after-p626/after-p629/after-p633/after-p636/after-p638/after-p641/after-p644/after-p646/after-p648/after-p650/after-p652/after-p654/after-p659/after-p661/after-p663/after-p665/after-p671/after-p674/after-p676/after-p679/after-p684/after-p686/after-p688/after-p692/after-p696/after-p699/after-p701/after-p704/after-p709/after-p711/after-p713/after-p715/after-p718/after-p722/after-p724/after-p726/after-p728/after-p730/after-p734/after-p737/after-p740/after-p742/after-p744/after-p750/after-p754/after-p756/after-p760/after-p763/after-p767/after-p771/after-p775/after-p778/after-p780",
+    "work_key": "iv.ix.iv/after-p780",
     "ordinal": 241,
     "title": "Severian of Gabala, Discourse on the Seals",
     "author": "Severian of Gabala",
@@ -30786,9 +30786,9 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621/after-p624/after-p626/after-p629/after-p633/after-p636/after-p638/after-p641/after-p644/after-p646/after-p648/after-p650/after-p652/after-p654/after-p659/after-p661/after-p663/after-p665/after-p671/after-p674/after-p676/after-p679/after-p684/after-p686/after-p688/after-p692/after-p696/after-p699/after-p701/after-p704/after-p709/after-p711/after-p713/after-p715/after-p718/after-p722/after-p724/after-p726/after-p728/after-p730/after-p734/after-p737/after-p740/after-p742/after-p744/after-p750/after-p754/after-p756/after-p760/after-p763/after-p767/after-p771/after-p775/after-p778/after-p780/after-p783/q-p787",
+    "work_key": "iv.ix.iv/q-p787",
     "ordinal": 242,
-    "title": "Apollinaris of Laodicea, Summary",
+    "title": "Apollinaris of Laodicea, Summary (7)",
     "author": "Apollinaris of Laodicea",
     "certainty": null,
     "attribution_note": null,
@@ -30799,9 +30799,9 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621/after-p624/after-p626/after-p629/after-p633/after-p636/after-p638/after-p641/after-p644/after-p646/after-p648/after-p650/after-p652/after-p654/after-p659/after-p661/after-p663/after-p665/after-p671/after-p674/after-p676/after-p679/after-p684/after-p686/after-p688/after-p692/after-p696/after-p699/after-p701/after-p704/after-p709/after-p711/after-p713/after-p715/after-p718/after-p722/after-p724/after-p726/after-p728/after-p730/after-p734/after-p737/after-p740/after-p742/after-p744/after-p750/after-p754/after-p756/after-p760/after-p763/after-p767/after-p771/after-p775/after-p778/after-p780/after-p783/after-p789",
+    "work_key": "iv.ix.iv/after-p789",
     "ordinal": 243,
-    "title": "Apollinaris of Laodicea, Summary (2)",
+    "title": "Apollinaris of Laodicea, Summary (8)",
     "author": "Apollinaris of Laodicea",
     "certainty": null,
     "attribution_note": null,
@@ -30812,9 +30812,9 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621/after-p624/after-p626/after-p629/after-p633/after-p636/after-p638/after-p641/after-p644/after-p646/after-p648/after-p650/after-p652/after-p654/after-p659/after-p661/after-p663/after-p665/after-p671/after-p674/after-p676/after-p679/after-p684/after-p686/after-p688/after-p692/after-p696/after-p699/after-p701/after-p704/after-p709/after-p711/after-p713/after-p715/after-p718/after-p722/after-p724/after-p726/after-p728/after-p730/after-p734/after-p737/after-p740/after-p742/after-p744/after-p750/after-p754/after-p756/after-p760/after-p763/after-p767/after-p771/after-p775/after-p778/after-p780/after-p783/after-p789/after-p791",
+    "work_key": "iv.ix.iv/after-p791",
     "ordinal": 244,
-    "title": "Apollinaris of Laodicea, Summary (3)",
+    "title": "Apollinaris of Laodicea, Summary (9)",
     "author": "Apollinaris of Laodicea",
     "certainty": null,
     "attribution_note": null,
@@ -30825,9 +30825,9 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621/after-p624/after-p626/after-p629/after-p633/after-p636/after-p638/after-p641/after-p644/after-p646/after-p648/after-p650/after-p652/after-p654/after-p659/after-p661/after-p663/after-p665/after-p671/after-p674/after-p676/after-p679/after-p684/after-p686/after-p688/after-p692/after-p696/after-p699/after-p701/after-p704/after-p709/after-p711/after-p713/after-p715/after-p718/after-p722/after-p724/after-p726/after-p728/after-p730/after-p734/after-p737/after-p740/after-p742/after-p744/after-p750/after-p754/after-p756/after-p760/after-p763/after-p767/after-p771/after-p775/after-p778/after-p780/after-p783/after-p789/after-p791/after-p793",
+    "work_key": "iv.ix.iv/after-p793",
     "ordinal": 245,
-    "title": "Apollinaris of Laodicea, Testimony",
+    "title": "Apollinaris of Laodicea, Testimony (12)",
     "author": "Apollinaris of Laodicea",
     "certainty": null,
     "attribution_note": null,
@@ -30838,9 +30838,9 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621/after-p624/after-p626/after-p629/after-p633/after-p636/after-p638/after-p641/after-p644/after-p646/after-p648/after-p650/after-p652/after-p654/after-p659/after-p661/after-p663/after-p665/after-p671/after-p674/after-p676/after-p679/after-p684/after-p686/after-p688/after-p692/after-p696/after-p699/after-p701/after-p704/after-p709/after-p711/after-p713/after-p715/after-p718/after-p722/after-p724/after-p726/after-p728/after-p730/after-p734/after-p737/after-p740/after-p742/after-p744/after-p750/after-p754/after-p756/after-p760/after-p763/after-p767/after-p771/after-p775/after-p778/after-p780/after-p783/after-p789/after-p791/after-p793/after-p795",
+    "work_key": "iv.ix.iv/after-p795",
     "ordinal": 246,
-    "title": "Apollinaris of Laodicea, Testimony (2)",
+    "title": "Apollinaris of Laodicea, Testimony (13)",
     "author": "Apollinaris of Laodicea",
     "certainty": null,
     "attribution_note": null,
@@ -30851,9 +30851,9 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621/after-p624/after-p626/after-p629/after-p633/after-p636/after-p638/after-p641/after-p644/after-p646/after-p648/after-p650/after-p652/after-p654/after-p659/after-p661/after-p663/after-p665/after-p671/after-p674/after-p676/after-p679/after-p684/after-p686/after-p688/after-p692/after-p696/after-p699/after-p701/after-p704/after-p709/after-p711/after-p713/after-p715/after-p718/after-p722/after-p724/after-p726/after-p728/after-p730/after-p734/after-p737/after-p740/after-p742/after-p744/after-p750/after-p754/after-p756/after-p760/after-p763/after-p767/after-p771/after-p775/after-p778/after-p780/after-p783/after-p789/after-p791/after-p793/after-p795/after-p797",
+    "work_key": "iv.ix.iv/after-p797",
     "ordinal": 247,
-    "title": "Apollinaris of Laodicea, Testimony (3)",
+    "title": "Apollinaris of Laodicea, Testimony (14)",
     "author": "Apollinaris of Laodicea",
     "certainty": null,
     "attribution_note": null,
@@ -30864,7 +30864,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621/after-p624/after-p626/after-p629/after-p633/after-p636/after-p638/after-p641/after-p644/after-p646/after-p648/after-p650/after-p652/after-p654/after-p659/after-p661/after-p663/after-p665/after-p671/after-p674/after-p676/after-p679/after-p684/after-p686/after-p688/after-p692/after-p696/after-p699/after-p701/after-p704/after-p709/after-p711/after-p713/after-p715/after-p718/after-p722/after-p724/after-p726/after-p728/after-p730/after-p734/after-p737/after-p740/after-p742/after-p744/after-p750/after-p754/after-p756/after-p760/after-p763/after-p767/after-p771/after-p775/after-p778/after-p780/after-p783/after-p789/after-p791/after-p793/after-p795/after-p797/after-p799",
+    "work_key": "iv.ix.iv/after-p799",
     "ordinal": 248,
     "title": "Apollinaris of Laodicea, Tract concerning the Faith",
     "author": "Apollinaris of Laodicea",
@@ -30877,7 +30877,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621/after-p624/after-p626/after-p629/after-p633/after-p636/after-p638/after-p641/after-p644/after-p646/after-p648/after-p650/after-p652/after-p654/after-p659/after-p661/after-p663/after-p665/after-p671/after-p674/after-p676/after-p679/after-p684/after-p686/after-p688/after-p692/after-p696/after-p699/after-p701/after-p704/after-p709/after-p711/after-p713/after-p715/after-p718/after-p722/after-p724/after-p726/after-p728/after-p730/after-p734/after-p737/after-p740/after-p742/after-p744/after-p750/after-p754/after-p756/after-p760/after-p763/after-p767/after-p771/after-p775/after-p778/after-p780/after-p783/after-p789/after-p791/after-p793/after-p795/after-p797/after-p799/after-p801",
+    "work_key": "iv.ix.iv/after-p801",
     "ordinal": 249,
     "title": "Apollinaris of Laodicea, Tract on the Incarnation",
     "author": "Apollinaris of Laodicea",
@@ -30890,7 +30890,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621/after-p624/after-p626/after-p629/after-p633/after-p636/after-p638/after-p641/after-p644/after-p646/after-p648/after-p650/after-p652/after-p654/after-p659/after-p661/after-p663/after-p665/after-p671/after-p674/after-p676/after-p679/after-p684/after-p686/after-p688/after-p692/after-p696/after-p699/after-p701/after-p704/after-p709/after-p711/after-p713/after-p715/after-p718/after-p722/after-p724/after-p726/after-p728/after-p730/after-p734/after-p737/after-p740/after-p742/after-p744/after-p750/after-p754/after-p756/after-p760/after-p763/after-p767/after-p771/after-p775/after-p778/after-p780/after-p783/after-p789/after-p791/after-p793/after-p795/after-p797/after-p799/after-p801/after-p803/q-p814",
+    "work_key": "iv.ix.iv/q-p814",
     "ordinal": 250,
     "title": "Eusebius of Emesa, Testimony",
     "author": "Eusebius of Emesa",
@@ -30903,7 +30903,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621/after-p624/after-p626/after-p629/after-p633/after-p636/after-p638/after-p641/after-p644/after-p646/after-p648/after-p650/after-p652/after-p654/after-p659/after-p661/after-p663/after-p665/after-p671/after-p674/after-p676/after-p679/after-p684/after-p686/after-p688/after-p692/after-p696/after-p699/after-p701/after-p704/after-p709/after-p711/after-p713/after-p715/after-p718/after-p722/after-p724/after-p726/after-p728/after-p730/after-p734/after-p737/after-p740/after-p742/after-p744/after-p750/after-p754/after-p756/after-p760/after-p763/after-p767/after-p771/after-p775/after-p778/after-p780/after-p783/after-p789/after-p791/after-p793/after-p795/after-p797/after-p799/after-p801/after-p803/after-p817",
+    "work_key": "iv.ix.iv/after-p817",
     "ordinal": 251,
     "title": "Eusebius of Emesa, Testimony (2)",
     "author": "Eusebius of Emesa",
@@ -31011,7 +31011,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.viii.i.viii/after-p4/q-p8",
+    "work_key": "iv.viii.i.viii/q-p8",
     "ordinal": 5,
     "title": "Extract from the Letter of Athanasius to the Africans on the Nicene Terms",
     "author": "Athanasius of Alexandria",
@@ -31024,7 +31024,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.viii.i.ix/q-p5",
+    "work_key": "iv.viii.i.ix/q-p4",
     "ordinal": 6,
     "title": "Synodal Letter of the Council of Nicaea to the Church of Alexandria",
     "author": "Council of Nicaea",
@@ -31050,7 +31050,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.viii.i.xii/q-p4",
+    "work_key": "iv.viii.i.xii/q-p3",
     "ordinal": 8,
     "title": "Letter of Eusebius of Caesarea to His Church on the Council of Nicaea",
     "author": "Eusebius of Caesarea",
@@ -31076,7 +31076,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.viii.i.xiii/after-p5/q-p7",
+    "work_key": "iv.viii.i.xiii/q-p7",
     "ordinal": 10,
     "title": "Extract from the Life of Constantine by Eusebius of Caesarea on the Return of the Bishops",
     "author": "Eusebius of Caesarea",
@@ -31104,7 +31104,7 @@
    {
     "work_key": "iv.viii.i.xv",
     "ordinal": 12,
-    "title": "Letter of Constantine I to Eusebius on the Building of Churches",
+    "title": "Letter of Constantine I to Eusebius of Caesarea on the Building of Churches",
     "author": "Constantine I",
     "certainty": null,
     "attribution_note": null,
@@ -31117,7 +31117,7 @@
    {
     "work_key": "iv.viii.i.xvi",
     "ordinal": 13,
-    "title": "Letter of Constantine I to Eusebius on Copies of the Holy Scriptures",
+    "title": "Letter of Constantine I to Eusebius of Caesarea on Copies of the Holy Scriptures",
     "author": "Constantine I",
     "certainty": null,
     "attribution_note": null,
@@ -31167,7 +31167,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.viii.i.xxvi/q-p8",
+    "work_key": "iv.viii.i.xxvi/q-p7",
     "ordinal": 17,
     "title": "Letter of Constantine I to the Church of Alexandria (Closing Portion)",
     "author": "Constantine I",
@@ -31193,7 +31193,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.viii.ii.i/q-p6",
+    "work_key": "iv.viii.ii.i/q-p5",
     "ordinal": 19,
     "title": "Letter of Constantine II to the Church of Alexandria on the Return of Athanasius",
     "author": "Constantine II",
@@ -31206,10 +31206,10 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.viii.ii.vi/q-p7",
+    "work_key": "iv.viii.ii.vi/q-p6",
     "ordinal": 20,
     "title": "Synodal Letter of the Council of Sardica to All Bishops",
-    "author": "Council of Sardica (343)",
+    "author": "Council of Sardica",
     "certainty": null,
     "attribution_note": null,
     "notes": null,
@@ -31258,7 +31258,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.viii.ii.xi/after-p10/q-p14b",
+    "work_key": "iv.viii.ii.xi/q-p14b",
     "ordinal": 24,
     "title": "Extract from the Letter of Athanasius to the Virgins",
     "author": "Athanasius of Alexandria",
@@ -31284,7 +31284,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.viii.ii.xii/after-p4b/q-p12b",
+    "work_key": "iv.viii.ii.xii/q-p12b",
     "ordinal": 26,
     "title": "Extract from the Defence of His Flight by Athanasius on the Plots of the Arians",
     "author": "Athanasius of Alexandria",
@@ -31310,7 +31310,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.viii.ii.xv/q-p9",
+    "work_key": "iv.viii.ii.xv/q-p7",
     "ordinal": 28,
     "title": "First Letter of the Council of Ariminum to Constantius II",
     "author": "Council of Ariminum",
@@ -31323,7 +31323,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.viii.ii.xv/after-p15/q-p18",
+    "work_key": "iv.viii.ii.xv/q-p17",
     "ordinal": 29,
     "title": "Second Letter of the Council of Ariminum to Constantius II",
     "author": "Council of Ariminum",
@@ -31336,7 +31336,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.viii.ii.xvi/q-p7",
+    "work_key": "iv.viii.ii.xvi/q-p6",
     "ordinal": 30,
     "title": "Creed of the Synod of Nike in Thrace",
     "author": "Council of Nike (359)",
@@ -31375,7 +31375,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.viii.ii.xxiv/q-p4",
+    "work_key": "iv.viii.ii.xxiv/q-p3",
     "ordinal": 33,
     "title": "Synodal Letter of the Council of Constantinople (360) to George of Alexandria against Aetius",
     "author": "Council of Constantinople (360)",
@@ -31416,8 +31416,8 @@
    {
     "work_key": "iv.viii.iv.viii",
     "ordinal": 36,
-    "title": "Synodal Letter of the Synod of Illyricum to the Bishops of Asia and Phrygia",
-    "author": "Council of Illyricum",
+    "title": "Synodal Letter of the Council of Illyricum to the Bishops of Asia and Phrygia",
+    "author": "Council of Illyricum (c. 375)",
     "certainty": null,
     "attribution_note": null,
     "notes": null,
@@ -31453,7 +31453,7 @@
     "clavis_ref": null
    },
    {
-    "work_key": "iv.viii.v.x/q-p4",
+    "work_key": "iv.viii.v.x/q-p3",
     "ordinal": 39,
     "title": "Letter of Damasus I to the Eastern Bishops against Apollinaris and Timothy",
     "author": "Damasus I",

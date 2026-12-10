@@ -101,8 +101,12 @@ class QuotedDocuments:
     every div it made or changed, `parts` the quote behind each document's div, and
     `continues` each document's and continuation's original chapter."""
 
-    def __init__(self, head):
+    def __init__(self, head, flat: bool = False):
         self.head = head
+        # Ids for the cut divs from the original chapter ("<chapter>/q-p12",
+        # "<chapter>/after-p20"), not from the div last cut, whose id they would extend
+        # (NPNF2-02 keeps its nested ids, all short).
+        self.flat = flat
         self.heads: dict[str, Head] = {}
         self.origins: dict[str, Head] = {}
         self.parts: dict[str, Quote] = {}
@@ -175,6 +179,9 @@ class QuotedDocuments:
                 raise ValueError(f"{q.title}: head_starts needs the first heading as `first`")
             heads[0] = first = cut(first, True, q.head_starts)
         if q.starts:
+            if q.heads and not q.opening:
+                raise ValueError(f"{q.title}: a document under headings needs `opening` "
+                                 "for its `starts`")
             own = current(q.opening or q.first)
             split = cut(own, True, q.starts)
             if q.heads and split != own:
@@ -212,8 +219,9 @@ class QuotedDocuments:
         lines = heads[cid].lines          # this div's own head lines (none in a continuation)
         opens = not any(text(b) for b in blocks[:start]
                         if b.tag == "p" and b not in lines)
-        piece = container if opens else Element(container.tag, {"id": f"{cid}/q-{q.first}"})
-        rest = Element(container.tag, {"id": f"{cid}/after-{q.last}"})
+        base = continues.get(cid, cid) if self.flat else cid
+        piece = container if opens else Element(container.tag, {"id": f"{base}/q-{q.first}"})
+        rest = Element(container.tag, {"id": f"{base}/after-{q.last}"})
         if not opens:
             for b in blocks[start:end + 1]:
                 container.remove(b)
