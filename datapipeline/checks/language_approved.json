@@ -110,6 +110,16 @@
   "sha1": "bcc309e05d62f53328bb02e010094a691a28ec1a"
  },
  {
+  "document_id": "070d5bfd-d784-5ff1-9295-52c4d6eb768f",
+  "anchor": "iv.vi.iii.xvi",
+  "collection": "church-fathers",
+  "title": "The Conferences",
+  "language": "la",
+  "words": 31,
+  "starts": "useful ut conjunctionem femineam et palpationem",
+  "sha1": "24d6a9684b9941359a0b554fbb24e3030f869554"
+ },
+ {
   "document_id": "078efd37-bdf3-5fc2-a605-6069671b61bb",
   "anchor": "directory-on-popular-piety-and-the-liturgy/177",
   "collection": "roman-curia",
@@ -920,6 +930,16 @@
   "sha1": "cf6e354b511d25c529280a2c3ace800957964800"
  },
  {
+  "document_id": "32673326-2dc0-5cbe-a28c-8528d3075e70",
+  "anchor": "u8",
+  "collection": "medieval",
+  "title": "New Poems",
+  "language": "la",
+  "words": 11,
+  "starts": "tenebris erat et tenebrae eam non",
+  "sha1": "811912e1e4256134995f3bf9c070f0961c48ec9c"
+ },
+ {
   "document_id": "371d6d70-918a-518e-bedf-d05aa6a90911",
   "anchor": "missale-romanum/6",
   "collection": "church-law",
@@ -1570,6 +1590,26 @@
   "sha1": "b91c5447f19b8ebf34221c3b4e58d26f93f49ce0"
  },
  {
+  "document_id": "4c53f2e6-cb18-5922-a96e-41b5b30b84d1",
+  "anchor": "letters-to-persons-in-religion/book-6/letter-4",
+  "collection": "medieval",
+  "title": "Letters to Persons in Religion",
+  "language": "it",
+  "words": 6,
+  "starts": "milk le miel succer le lait",
+  "sha1": "12bee2fa620e0bedef2366e02ecb34d0750b7bd6"
+ },
+ {
+  "document_id": "4d47975b-8a93-5798-a3b3-3d81c69a5251",
+  "anchor": "iii.vi/after-p4",
+  "collection": "church-fathers",
+  "title": "The Commonitory",
+  "language": "la",
+  "words": 5,
+  "starts": "blotches non literas sed lituras",
+  "sha1": "7a5aea3598c4d46293c45f2144d69cb1f948b3d0"
+ },
+ {
   "document_id": "506ebe31-239c-509c-ba5e-b6c822d002df",
   "anchor": "iii.iv.ii.v.vi",
   "collection": "church-fathers",
@@ -1588,6 +1628,66 @@
   "words": 7,
   "starts": "called evil etiam illud quod malum",
   "sha1": "85ff4adf064896b42c808e84e173c14bf6baae86"
+ },
+ {
+  "document_id": "54a57b83-126f-5c69-8aa6-1863ff0c2e3f",
+  "anchor": "way-of-salvation/part-3/treatise-4/chapter-5/from-p15",
+  "collection": "medieval",
+  "title": "The Way of Salvation and of Perfection",
+  "language": "la",
+  "words": 12,
+  "starts": "compare quaesivi et non inveni illum",
+  "sha1": "2679d61d6eddc6a948c4ed949963600b6d11b7ab"
+ },
+ {
+  "document_id": "54a57b83-126f-5c69-8aa6-1863ff0c2e3f",
+  "anchor": "way-of-salvation/part-3/treatise-4/chapter-5/from-p15",
+  "collection": "medieval",
+  "title": "The Way of Salvation and of Perfection",
+  "language": "la",
+  "words": 11,
+  "starts": "love return anima mea liquefacta est",
+  "sha1": "44825131e20ece49fa2c49cf814bfacd2c89c19a"
+ },
+ {
+  "document_id": "54a57b83-126f-5c69-8aa6-1863ff0c2e3f",
+  "anchor": "way-of-salvation/part-3/treatise-4/chapter-5/from-p15",
+  "collection": "medieval",
+  "title": "The Way of Salvation and of Perfection",
+  "language": "la",
+  "words": 16,
+  "starts": "alone adjuro vos filiae jerusalem si",
+  "sha1": "5cdb93067e0cb8dfc757e4b76d9d88dd714f18e2"
+ },
+ {
+  "document_id": "54a57b83-126f-5c69-8aa6-1863ff0c2e3f",
+  "anchor": "way-of-salvation/part-3/treatise-4/chapter-5/from-p90",
+  "collection": "medieval",
+  "title": "The Way of Salvation and of Perfection",
+  "language": "la",
+  "words": 12,
+  "starts": "silent bliss indica mihi quem diligit",
+  "sha1": "889a228bcb5fd8a7aac07bfeaa8bf1dae400e993"
+ },
+ {
+  "document_id": "54a57b83-126f-5c69-8aa6-1863ff0c2e3f",
+  "anchor": "way-of-salvation/part-3/treatise-4/chapter-5/from-p90",
+  "collection": "medieval",
+  "title": "The Way of Salvation and of Perfection",
+  "language": "la",
+  "words": 24,
+  "starts": "mine quae est ista quae ascendit",
+  "sha1": "fd6cb2bae47d5e3394b2a655644be64b033b914e"
+ },
+ {
+  "document_id": "54a57b83-126f-5c69-8aa6-1863ff0c2e3f",
+  "anchor": "way-of-salvation/part-3/treatise-5/chapter-6/from-p6",
+  "collection": "medieval",
+  "title": "The Way of Salvation and of Perfection",
+  "language": "la",
+  "words": 22,
+  "starts": "ego quia sponsa sum amo amare",
+  "sha1": "a028e3a8bd38870e26850d08753c248940d05bfa"
  },
  {
   "document_id": "55c7cd1d-8091-5570-bb09-384332cfa8ce",
@@ -2550,6 +2650,106 @@
   "sha1": "6bc04505716e7e899b815dd48deed650915a22e9"
  },
  {
+  "document_id": "5e479e03-e8e7-50fd-8a1a-b9ac1ed59ca0",
+  "anchor": "u1",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume II",
+  "language": "la",
+  "words": 5,
+  "starts": "intellectu quod prius non fuerit",
+  "sha1": "009a3a1a60de74a7df59b385e179c9fc2aaa28ef"
+ },
+ {
+  "document_id": "5e479e03-e8e7-50fd-8a1a-b9ac1ed59ca0",
+  "anchor": "u101/from-p1539",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume II",
+  "language": "la",
+  "words": 12,
+  "starts": "thought percipit se habere animam intellectivam",
+  "sha1": "b0140dbb37293d59e22066138301163a1fd48b2b"
+ },
+ {
+  "document_id": "5e479e03-e8e7-50fd-8a1a-b9ac1ed59ca0",
+  "anchor": "u30",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume II",
+  "language": "la",
+  "words": 7,
+  "starts": "contained ipsum enim lumen intellectuale quod",
+  "sha1": "81dce02557643263bdf85ed638010db2d1c25141"
+ },
+ {
+  "document_id": "5e479e03-e8e7-50fd-8a1a-b9ac1ed59ca0",
+  "anchor": "u30",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume II",
+  "language": "la",
+  "words": 10,
+  "starts": "nobis nihil est aliud quam quaedam",
+  "sha1": "981110ab4a3be01ace1a935ed6bff13c3ce13d70"
+ },
+ {
+  "document_id": "5e479e03-e8e7-50fd-8a1a-b9ac1ed59ca0",
+  "anchor": "u30",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume II",
+  "language": "la",
+  "words": 14,
+  "starts": "us oportet igitur naturaliter nobis esse",
+  "sha1": "e86aaf1c0ff6e41b6b7ce15731f46f57a8ccaf86"
+ },
+ {
+  "document_id": "5e479e03-e8e7-50fd-8a1a-b9ac1ed59ca0",
+  "anchor": "u46",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume II",
+  "language": "la",
+  "words": 5,
+  "starts": "non division denote non distinction",
+  "sha1": "71562be8f7de4d3342cbb9cd97590e5329949c48"
+ },
+ {
+  "document_id": "5e479e03-e8e7-50fd-8a1a-b9ac1ed59ca0",
+  "anchor": "u52",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume II",
+  "language": "la",
+  "words": 9,
+  "starts": "time impossibile est idem simul esse",
+  "sha1": "cf2a1b9abe14eb042672fa558287102145372c2e"
+ },
+ {
+  "document_id": "5e479e03-e8e7-50fd-8a1a-b9ac1ed59ca0",
+  "anchor": "u61/from-p978",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume II",
+  "language": "la",
+  "words": 5,
+  "starts": "quodlibet est vel non est",
+  "sha1": "49539e8ce81de91a5601a93ebc876c9321af9acd"
+ },
+ {
+  "document_id": "5e479e03-e8e7-50fd-8a1a-b9ac1ed59ca0",
+  "anchor": "u7",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume II",
+  "language": "la",
+  "words": 5,
+  "starts": "intellectu quod prius non fuerit",
+  "sha1": "009a3a1a60de74a7df59b385e179c9fc2aaa28ef"
+ },
+ {
+  "document_id": "5e479e03-e8e7-50fd-8a1a-b9ac1ed59ca0",
+  "anchor": "u8/from-p258",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume II",
+  "language": "la",
+  "words": 5,
+  "starts": "intellectu quod prius non fuerit",
+  "sha1": "009a3a1a60de74a7df59b385e179c9fc2aaa28ef"
+ },
+ {
   "document_id": "5fd6eb63-c7e8-5103-9ec3-21bede3c100d",
   "anchor": "ecclesia-in-africa/137",
   "collection": "apostolic-exhortations",
@@ -2580,6 +2780,206 @@
   "sha1": "cedf324b54aef97e3d2019091aedc4166b9a2467"
  },
  {
+  "document_id": "6483c5af-fcb8-57d4-93e2-af7341f93b7d",
+  "anchor": "u104",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume I",
+  "language": "fr",
+  "words": 7,
+  "starts": "philosophy discours sur la méthode p",
+  "sha1": "ece6fd9816777ec3ff74b217303df14373ec270a"
+ },
+ {
+  "document_id": "6483c5af-fcb8-57d4-93e2-af7341f93b7d",
+  "anchor": "u104/from-p1901",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume I",
+  "language": "fr",
+  "words": 7,
+  "starts": "opinions discours sur la méthode p",
+  "sha1": "deef971075e68429bfec32894464f61713ecfa36"
+ },
+ {
+  "document_id": "6483c5af-fcb8-57d4-93e2-af7341f93b7d",
+  "anchor": "u105",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume I",
+  "language": "fr",
+  "words": 7,
+  "starts": "distinctly conceive discours sur la méthode",
+  "sha1": "c8d6fd030903cf96daaa23914253e31720b698fd"
+ },
+ {
+  "document_id": "6483c5af-fcb8-57d4-93e2-af7341f93b7d",
+  "anchor": "u27/from-p729",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume I",
+  "language": "it",
+  "words": 10,
+  "starts": "b b c c d d",
+  "sha1": "8bc28d46371246c2428d954bf0a57f7cf409cd03"
+ },
+ {
+  "document_id": "6483c5af-fcb8-57d4-93e2-af7341f93b7d",
+  "anchor": "u28/from-p745",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume I",
+  "language": "it",
+  "words": 6,
+  "starts": "equation z e e ex x",
+  "sha1": "47fbaa958b50cfb3ef45211e4a2065cf4d8e8af1"
+ },
+ {
+  "document_id": "6483c5af-fcb8-57d4-93e2-af7341f93b7d",
+  "anchor": "u55/from-p1284",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume I",
+  "language": "la",
+  "words": 5,
+  "starts": "square root ar ab ac",
+  "sha1": "1a699e0c54c183a395e4f8304db0610208c11b1a"
+ },
+ {
+  "document_id": "6483c5af-fcb8-57d4-93e2-af7341f93b7d",
+  "anchor": "u55/from-p1284",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume I",
+  "language": "la",
+  "words": 7,
+  "starts": "right angled triangle ar ab ac",
+  "sha1": "4b2842a2dff2ce6c93674615b3c80f5b206fe123"
+ },
+ {
+  "document_id": "6483c5af-fcb8-57d4-93e2-af7341f93b7d",
+  "anchor": "u91",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume I",
+  "language": "la",
+  "words": 6,
+  "starts": "motto nec tamen quasi pythius apollo",
+  "sha1": "1e4e96c0be05ffc42689d63f830f934f31d31e3b"
+ },
+ {
+  "document_id": "6483c5af-fcb8-57d4-93e2-af7341f93b7d",
+  "anchor": "u94",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume I",
+  "language": "la",
+  "words": 6,
+  "starts": "useful nihil utile nisi quod honestum",
+  "sha1": "caf3f139d7793e51bb7d88f8efe1b3ec4e42c803"
+ },
+ {
+  "document_id": "6483c5af-fcb8-57d4-93e2-af7341f93b7d",
+  "anchor": "u95",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume I",
+  "language": "fr",
+  "words": 23,
+  "starts": "tiré des principes de leur commun",
+  "sha1": "775dbfcf77271433a5148d14fe1d371c394280de"
+ },
+ {
+  "document_id": "6483c5af-fcb8-57d4-93e2-af7341f93b7d",
+  "anchor": "u95",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume I",
+  "language": "fr",
+  "words": 14,
+  "starts": "say malebranche est avec spinoza le",
+  "sha1": "ce591de6534fe448b822c1789bc76bc2fb18dff4"
+ },
+ {
+  "document_id": "6483c5af-fcb8-57d4-93e2-af7341f93b7d",
+  "anchor": "u96",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume I",
+  "language": "la",
+  "words": 13,
+  "starts": "dei natura qui est actus purus",
+  "sha1": "07def86d26c91308f5751d7144180ddc9aaab755"
+ },
+ {
+  "document_id": "6483c5af-fcb8-57d4-93e2-af7341f93b7d",
+  "anchor": "u96",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume I",
+  "language": "fr",
+  "words": 32,
+  "starts": "que la dernière raison des choses",
+  "sha1": "11096f87f23ca6b8d880f38d0fac9b6ca2f25606"
+ },
+ {
+  "document_id": "6483c5af-fcb8-57d4-93e2-af7341f93b7d",
+  "anchor": "u96",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume I",
+  "language": "la",
+  "words": 6,
+  "starts": "deo ut ibi ab aeterno fuit",
+  "sha1": "1698cf91ff10d3eb827fde8ec7f1dcca46572479"
+ },
+ {
+  "document_id": "6483c5af-fcb8-57d4-93e2-af7341f93b7d",
+  "anchor": "u96",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume I",
+  "language": "fr",
+  "words": 17,
+  "starts": "cette substance étant une raison suffisante",
+  "sha1": "728bc8d9323fcee005894d8f2da4ce46815c065e"
+ },
+ {
+  "document_id": "6483c5af-fcb8-57d4-93e2-af7341f93b7d",
+  "anchor": "u96",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume I",
+  "language": "la",
+  "words": 10,
+  "starts": "rebus acquirit et habet diversas potentias",
+  "sha1": "8aa14c1cc54b5370ae9204a062f8a5a46f34c945"
+ },
+ {
+  "document_id": "6483c5af-fcb8-57d4-93e2-af7341f93b7d",
+  "anchor": "u96",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume I",
+  "language": "la",
+  "words": 23,
+  "starts": "says respondeo dicendum quod dicere animam",
+  "sha1": "ec864187503d197e1fd3d0c99476a858711904ba"
+ },
+ {
+  "document_id": "6483c5af-fcb8-57d4-93e2-af7341f93b7d",
+  "anchor": "u96",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume I",
+  "language": "la",
+  "words": 20,
+  "starts": "cera continue per motum nascentes et",
+  "sha1": "ee71107399d0a883cd1b446c3cd0ec5998b2f76d"
+ },
+ {
+  "document_id": "6483c5af-fcb8-57d4-93e2-af7341f93b7d",
+  "anchor": "u96",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume I",
+  "language": "la",
+  "words": 7,
+  "starts": "se diversitatem habens ut supra probatum",
+  "sha1": "efb37272de180b4696e5836dd2df5ee33b663967"
+ },
+ {
+  "document_id": "6483c5af-fcb8-57d4-93e2-af7341f93b7d",
+  "anchor": "u96",
+  "collection": "medieval",
+  "title": "Fundamental Philosophy, Volume I",
+  "language": "la",
+  "words": 44,
+  "starts": "words valentinum weigelium qui non tantum",
+  "sha1": "ff9ceecdc54dc3cead0fb3db7e03b644ddc5914d"
+ },
+ {
   "document_id": "651697d9-8c30-5204-be8e-beb54b80a68b",
   "anchor": "iv.iv.x/from-p11",
   "collection": "church-fathers",
@@ -2588,6 +2988,26 @@
   "words": 8,
   "starts": "peer eidem patri aequalis aut par",
   "sha1": "a53089c670025e3f1e799fce6eac68007b28a29f"
+ },
+ {
+  "document_id": "68b44df9-901b-55a2-9239-4041383e1ce9",
+  "anchor": "iv.viii.i.vii",
+  "collection": "church-fathers",
+  "title": "Ad Nationes",
+  "language": "la",
+  "words": 8,
+  "starts": "fama malum quo non aliud velocius",
+  "sha1": "b01b20ac7a219ac7114bf931638de06bcc98ec85"
+ },
+ {
+  "document_id": "68b44df9-901b-55a2-9239-4041383e1ce9",
+  "anchor": "iv.viii.ii.xvii",
+  "collection": "church-fathers",
+  "title": "Ad Nationes",
+  "language": "la",
+  "words": 19,
+  "starts": "hic illius arma hic currus fuit",
+  "sha1": "6926b11f9c6483777f514681542668d836c166e7"
  },
  {
   "document_id": "6bafb4a7-2d6e-55cc-92b8-cdc221bea175",
@@ -2688,6 +3108,66 @@
   "words": 5,
   "starts": "amor ipse notitia est love",
   "sha1": "33305ddfd3ddebd91aee914f3509a28bc3de3d06"
+ },
+ {
+  "document_id": "790e07ca-cf31-5507-8d5e-2b3dcb8ae10a",
+  "anchor": "catholic-controversy/introduction/from-p4",
+  "collection": "medieval",
+  "title": "The Catholic Controversy",
+  "language": "la",
+  "words": 7,
+  "starts": "passive scandals ab extrinseco others ab",
+  "sha1": "0f47e17102217e1ad769eec15e740976c575cd9a"
+ },
+ {
+  "document_id": "790e07ca-cf31-5507-8d5e-2b3dcb8ae10a",
+  "anchor": "catholic-controversy/part-2/article-1/chapter-5/from-p13",
+  "collection": "medieval",
+  "title": "The Catholic Controversy",
+  "language": "fr",
+  "words": 16,
+  "starts": "french ceci est la coupe du",
+  "sha1": "d3369067aa635bd9bfeec7b343ca7381f5f1b1d8"
+ },
+ {
+  "document_id": "790e07ca-cf31-5507-8d5e-2b3dcb8ae10a",
+  "anchor": "catholic-controversy/part-2/article-1/chapter-7/from-p4",
+  "collection": "medieval",
+  "title": "The Catholic Controversy",
+  "language": "fr",
+  "words": 16,
+  "starts": "french cecy est la coupe du",
+  "sha1": "310fb139b1b90c3095a44496442612eb7d1da60c"
+ },
+ {
+  "document_id": "790e07ca-cf31-5507-8d5e-2b3dcb8ae10a",
+  "anchor": "catholic-controversy/part-2/article-1/chapter-8/from-p4",
+  "collection": "medieval",
+  "title": "The Catholic Controversy",
+  "language": "la",
+  "words": 8,
+  "starts": "hoc est corpus meum cecy est",
+  "sha1": "fc7cebc48505dc1fad4f43b8efaaeead4922faf3"
+ },
+ {
+  "document_id": "790e07ca-cf31-5507-8d5e-2b3dcb8ae10a",
+  "anchor": "catholic-controversy/part-2/article-4/chapter-3",
+  "collection": "medieval",
+  "title": "The Catholic Controversy",
+  "language": "la",
+  "words": 19,
+  "starts": "debebit episcopus aut concionator illum intolerabilem",
+  "sha1": "3eb09644c51ec37c680160c70ab77890ce4b4f47"
+ },
+ {
+  "document_id": "790e07ca-cf31-5507-8d5e-2b3dcb8ae10a",
+  "anchor": "catholic-controversy/part-2/article-6/chapter-14/from-p6",
+  "collection": "medieval",
+  "title": "The Catholic Controversy",
+  "language": "la",
+  "words": 23,
+  "starts": "vile words ego autem dico ad",
+  "sha1": "0144f6a567c14d06d9118f2a52fe64ecbaf22c3f"
  },
  {
   "document_id": "7a557f0e-096c-5ddd-83db-23b508fe513e",
@@ -2868,6 +3348,16 @@
   "words": 5,
   "starts": "jesus ut unum sint jn",
   "sha1": "6389582c2973634ba67e9a3f365a25162ba13188"
+ },
+ {
+  "document_id": "928c3580-57d8-5fed-8379-32a6b8163fd8",
+  "anchor": "u2",
+  "collection": "medieval",
+  "title": "The Unknown Eros",
+  "language": "la",
+  "words": 14,
+  "starts": "unknown eros deliciae meae esse cum",
+  "sha1": "a2f85d5ce6683eedc3ee34b8eaa02f48a3636e9b"
  },
  {
   "document_id": "92bbeb91-9e2b-57ec-8217-f003e79c3b19",
@@ -3410,6 +3900,326 @@
   "sha1": "8ed1f8e7eb3d4aeefd50a6fa1d77b39e68dfa5c9"
  },
  {
+  "document_id": "a15010a4-6b4d-5353-aecd-4cf5c6676e87",
+  "anchor": "incarnation/advent/meditation-1",
+  "collection": "medieval",
+  "title": "The Incarnation, Birth and Infancy of Jesus Christ",
+  "language": "la",
+  "words": 11,
+  "starts": "redemption et incarnatus est de spiritu",
+  "sha1": "297abcb72aca22fa4c578e08d8a36efb79f61920"
+ },
+ {
+  "document_id": "a15010a4-6b4d-5353-aecd-4cf5c6676e87",
+  "anchor": "incarnation/advent/meditation-11",
+  "collection": "medieval",
+  "title": "The Incarnation, Birth and Infancy of Jesus Christ",
+  "language": "la",
+  "words": 6,
+  "starts": "whole world iniquitates eorum ipse portabit",
+  "sha1": "192398894e8c461c0f668a15cc2c72d7e9fd5186"
+ },
+ {
+  "document_id": "a15010a4-6b4d-5353-aecd-4cf5c6676e87",
+  "anchor": "incarnation/advent/meditation-18",
+  "collection": "medieval",
+  "title": "The Incarnation, Birth and Infancy of Jesus Christ",
+  "language": "la",
+  "words": 13,
+  "starts": "jesus christ proprio filio suo non",
+  "sha1": "a5f3895988c37c07a74d61fd7bd906b9acffe6a2"
+ },
+ {
+  "document_id": "a15010a4-6b4d-5353-aecd-4cf5c6676e87",
+  "anchor": "incarnation/advent/meditation-3",
+  "collection": "medieval",
+  "title": "The Incarnation, Birth and Infancy of Jesus Christ",
+  "language": "la",
+  "words": 11,
+  "starts": "men sic deus dilexit mundum ut",
+  "sha1": "ba516d0893f6bf13e8473fd178eabc36b799de09"
+ },
+ {
+  "document_id": "a15010a4-6b4d-5353-aecd-4cf5c6676e87",
+  "anchor": "incarnation/advent/meditation-4",
+  "collection": "medieval",
+  "title": "The Incarnation, Birth and Infancy of Jesus Christ",
+  "language": "la",
+  "words": 9,
+  "starts": "time ubi venit plenitudo temporis misit",
+  "sha1": "c303eb5c50994788c017fa223d2944aeb587739e"
+ },
+ {
+  "document_id": "a15010a4-6b4d-5353-aecd-4cf5c6676e87",
+  "anchor": "incarnation/advent/meditation-8",
+  "collection": "medieval",
+  "title": "The Incarnation, Birth and Infancy of Jesus Christ",
+  "language": "la",
+  "words": 6,
+  "starts": "life deus autem qui dives est",
+  "sha1": "aa2487a82d631a5b7723b3f83e45029e3020dd6a"
+ },
+ {
+  "document_id": "a15010a4-6b4d-5353-aecd-4cf5c6676e87",
+  "anchor": "incarnation/darts-of-fire/dart-13",
+  "collection": "medieval",
+  "title": "The Incarnation, Birth and Infancy of Jesus Christ",
+  "language": "la",
+  "words": 6,
+  "starts": "xiii cum dilexisset suos qui erant",
+  "sha1": "e12463c3da501859307b58ad9731b3edfb00dcad"
+ },
+ {
+  "document_id": "a15010a4-6b4d-5353-aecd-4cf5c6676e87",
+  "anchor": "incarnation/darts-of-fire/dart-16",
+  "collection": "medieval",
+  "title": "The Incarnation, Birth and Infancy of Jesus Christ",
+  "language": "la",
+  "words": 13,
+  "starts": "xvi ipse autem vulneratus est propter",
+  "sha1": "6efb1bce7d2d2c887d77208ec2a5776629befa2f"
+ },
+ {
+  "document_id": "a15010a4-6b4d-5353-aecd-4cf5c6676e87",
+  "anchor": "incarnation/darts-of-fire/dart-19",
+  "collection": "medieval",
+  "title": "The Incarnation, Birth and Infancy of Jesus Christ",
+  "language": "la",
+  "words": 12,
+  "starts": "xix quasi agnus coram tondente se",
+  "sha1": "94c22b230b42e7dce4646f50fc27e6e4102ed193"
+ },
+ {
+  "document_id": "a15010a4-6b4d-5353-aecd-4cf5c6676e87",
+  "anchor": "incarnation/darts-of-fire/dart-2",
+  "collection": "medieval",
+  "title": "The Incarnation, Birth and Infancy of Jesus Christ",
+  "language": "la",
+  "words": 11,
+  "starts": "ii sic deus dilexit mundum ut",
+  "sha1": "37e40df3c6b9a3432242f77b2dee0db796d3c60a"
+ },
+ {
+  "document_id": "a15010a4-6b4d-5353-aecd-4cf5c6676e87",
+  "anchor": "incarnation/darts-of-fire/dart-21",
+  "collection": "medieval",
+  "title": "The Incarnation, Birth and Infancy of Jesus Christ",
+  "language": "la",
+  "words": 14,
+  "starts": "xxi crucifixerunt eum et cum eo",
+  "sha1": "e98b1ec45e1a19e48c1e9b44df1b66bae6add9a5"
+ },
+ {
+  "document_id": "a15010a4-6b4d-5353-aecd-4cf5c6676e87",
+  "anchor": "incarnation/darts-of-fire/dart-23",
+  "collection": "medieval",
+  "title": "The Incarnation, Birth and Infancy of Jesus Christ",
+  "language": "la",
+  "words": 6,
+  "starts": "xxiii oblatus est quia ipse voluit",
+  "sha1": "c192dbb216dd0d50fca32b381573c79bbf9268d9"
+ },
+ {
+  "document_id": "a15010a4-6b4d-5353-aecd-4cf5c6676e87",
+  "anchor": "incarnation/darts-of-fire/dart-24",
+  "collection": "medieval",
+  "title": "The Incarnation, Birth and Infancy of Jesus Christ",
+  "language": "la",
+  "words": 18,
+  "starts": "carne christus nos redemit de maledicto",
+  "sha1": "d866ac0d56510020bbe2f035aa200da124925cf7"
+ },
+ {
+  "document_id": "a15010a4-6b4d-5353-aecd-4cf5c6676e87",
+  "anchor": "incarnation/darts-of-fire/dart-29",
+  "collection": "medieval",
+  "title": "The Incarnation, Birth and Infancy of Jesus Christ",
+  "language": "la",
+  "words": 16,
+  "starts": "xxix majorem hac dilectionem nemo habet",
+  "sha1": "ff16b8e79492045067678031596c5d9399b862aa"
+ },
+ {
+  "document_id": "a15010a4-6b4d-5353-aecd-4cf5c6676e87",
+  "anchor": "incarnation/darts-of-fire/dart-3",
+  "collection": "medieval",
+  "title": "The Incarnation, Birth and Infancy of Jesus Christ",
+  "language": "la",
+  "words": 13,
+  "starts": "iii neque per sanguinem hircorum aut",
+  "sha1": "235e06388a8815c8020c7a9c22f705f38f829b77"
+ },
+ {
+  "document_id": "a15010a4-6b4d-5353-aecd-4cf5c6676e87",
+  "anchor": "incarnation/darts-of-fire/dart-31",
+  "collection": "medieval",
+  "title": "The Incarnation, Birth and Infancy of Jesus Christ",
+  "language": "la",
+  "words": 22,
+  "starts": "xxxi qui etiam proprio filio suo",
+  "sha1": "cedbdfe0bd85d507e0a6c00a5185996956732f57"
+ },
+ {
+  "document_id": "a15010a4-6b4d-5353-aecd-4cf5c6676e87",
+  "anchor": "incarnation/darts-of-fire/dart-32",
+  "collection": "medieval",
+  "title": "The Incarnation, Birth and Infancy of Jesus Christ",
+  "language": "la",
+  "words": 12,
+  "starts": "xxxii nos autem praedicamus christum crucifixum",
+  "sha1": "426b4a62b6a598f98d03455537957beb01e5e7f6"
+ },
+ {
+  "document_id": "a15010a4-6b4d-5353-aecd-4cf5c6676e87",
+  "anchor": "incarnation/darts-of-fire/dart-36",
+  "collection": "medieval",
+  "title": "The Incarnation, Birth and Infancy of Jesus Christ",
+  "language": "la",
+  "words": 21,
+  "starts": "xxxvi delens quod adversus nos erat",
+  "sha1": "5db76ff5ad80ece6aa0b688815a0bd4540c8ed2e"
+ },
+ {
+  "document_id": "a15010a4-6b4d-5353-aecd-4cf5c6676e87",
+  "anchor": "incarnation/darts-of-fire/dart-37",
+  "collection": "medieval",
+  "title": "The Incarnation, Birth and Infancy of Jesus Christ",
+  "language": "la",
+  "words": 18,
+  "starts": "xxxvii si quis peccaverit advocatum habemus",
+  "sha1": "f1c75164ad3f21ac0b17270c215f8b89e391ea16"
+ },
+ {
+  "document_id": "a15010a4-6b4d-5353-aecd-4cf5c6676e87",
+  "anchor": "incarnation/darts-of-fire/dart-9",
+  "collection": "medieval",
+  "title": "The Incarnation, Birth and Infancy of Jesus Christ",
+  "language": "la",
+  "words": 10,
+  "starts": "ix parvulus natus est nobis et",
+  "sha1": "be8d91f79eafefc4c995e670d36851fd73c24fbe"
+ },
+ {
+  "document_id": "a15010a4-6b4d-5353-aecd-4cf5c6676e87",
+  "anchor": "incarnation/discourses/discourse-1",
+  "collection": "medieval",
+  "title": "The Incarnation, Birth and Infancy of Jesus Christ",
+  "language": "la",
+  "words": 7,
+  "starts": "terram et quid volo nisi ut",
+  "sha1": "45a23b3f67d261d76055fb597d865df01ead7e53"
+ },
+ {
+  "document_id": "a15010a4-6b4d-5353-aecd-4cf5c6676e87",
+  "anchor": "incarnation/discourses/discourse-2",
+  "collection": "medieval",
+  "title": "The Incarnation, Birth and Infancy of Jesus Christ",
+  "language": "la",
+  "words": 12,
+  "starts": "great becomes little parvulus natus est",
+  "sha1": "9ab29ebf1668cad09c1d2574cea83ae08a49024c"
+ },
+ {
+  "document_id": "a15010a4-6b4d-5353-aecd-4cf5c6676e87",
+  "anchor": "incarnation/discourses/discourse-6",
+  "collection": "medieval",
+  "title": "The Incarnation, Birth and Infancy of Jesus Christ",
+  "language": "la",
+  "words": 12,
+  "starts": "made himself ours parvulus natus est",
+  "sha1": "2469ec0ea408e65c5bad8c6cab263efd1adbad74"
+ },
+ {
+  "document_id": "a15010a4-6b4d-5353-aecd-4cf5c6676e87",
+  "anchor": "incarnation/ejaculatory-prayers",
+  "collection": "medieval",
+  "title": "The Incarnation, Birth and Infancy of Jesus Christ",
+  "language": "la",
+  "words": 11,
+  "starts": "us ibi nulla poterit esse repulsio",
+  "sha1": "1ec1f0020e8f579b645b44b21b37d15c39a2ead8"
+ },
+ {
+  "document_id": "a15010a4-6b4d-5353-aecd-4cf5c6676e87",
+  "anchor": "incarnation/holy-name-novena/day-1",
+  "collection": "medieval",
+  "title": "The Incarnation, Birth and Infancy of Jesus Christ",
+  "language": "la",
+  "words": 10,
+  "starts": "prayer sit nomen domini benedictum ex",
+  "sha1": "af754108e7350cdeb513e2609296a720337dd613"
+ },
+ {
+  "document_id": "a15010a4-6b4d-5353-aecd-4cf5c6676e87",
+  "anchor": "incarnation/holy-name-novena/day-1",
+  "collection": "medieval",
+  "title": "The Incarnation, Birth and Infancy of Jesus Christ",
+  "language": "la",
+  "words": 25,
+  "starts": "evermore oremus let us pray deus",
+  "sha1": "f29022d33ba34f0abfb703cb310b9dc6a337642d"
+ },
+ {
+  "document_id": "a15010a4-6b4d-5353-aecd-4cf5c6676e87",
+  "anchor": "incarnation/novena/meditation-3",
+  "collection": "medieval",
+  "title": "The Incarnation, Birth and Infancy of Jesus Christ",
+  "language": "la",
+  "words": 10,
+  "starts": "love parvulus natus est nobis et",
+  "sha1": "15dec15d5b43fd8d6890169bb7410a70c8044939"
+ },
+ {
+  "document_id": "a15010a4-6b4d-5353-aecd-4cf5c6676e87",
+  "anchor": "incarnation/novena/meditation-5",
+  "collection": "medieval",
+  "title": "The Incarnation, Birth and Infancy of Jesus Christ",
+  "language": "la",
+  "words": 6,
+  "starts": "beginning oblatus est quia ipse voluit",
+  "sha1": "45aa296867d895df9c7f93cdfa8b2fc8f9c335d0"
+ },
+ {
+  "document_id": "a15010a4-6b4d-5353-aecd-4cf5c6676e87",
+  "anchor": "incarnation/novena/meditation-9",
+  "collection": "medieval",
+  "title": "The Incarnation, Birth and Infancy of Jesus Christ",
+  "language": "la",
+  "words": 14,
+  "starts": "holy spouse ascendit autem et joseph",
+  "sha1": "440cee706f937fa0e5952370acfc0fbb6cec6bd4"
+ },
+ {
+  "document_id": "a15010a4-6b4d-5353-aecd-4cf5c6676e87",
+  "anchor": "incarnation/other-advent/meditation-2",
+  "collection": "medieval",
+  "title": "The Incarnation, Birth and Infancy of Jesus Christ",
+  "language": "la",
+  "words": 14,
+  "starts": "redemption et incarnatus est de spiritu",
+  "sha1": "da6d37c0791821bda43934f764b3a2908285e36a"
+ },
+ {
+  "document_id": "a15010a4-6b4d-5353-aecd-4cf5c6676e87",
+  "anchor": "incarnation/other-advent/meditation-3",
+  "collection": "medieval",
+  "title": "The Incarnation, Birth and Infancy of Jesus Christ",
+  "language": "la",
+  "words": 9,
+  "starts": "word quomodo non etiam cum illo",
+  "sha1": "af78265a557429089e883fafa2e840a488d4b3f0"
+ },
+ {
+  "document_id": "a15010a4-6b4d-5353-aecd-4cf5c6676e87",
+  "anchor": "incarnation/other-advent/meditation-4",
+  "collection": "medieval",
+  "title": "The Incarnation, Birth and Infancy of Jesus Christ",
+  "language": "la",
+  "words": 17,
+  "starts": "true church ubi venit plenitudo temporis",
+  "sha1": "f6724c4d3dc989301fc9d393cfe091aa5cbfc881"
+ },
+ {
   "document_id": "a510ccd1-2127-5472-830a-ed0d9263207f",
   "anchor": "u13",
   "collection": "theologians",
@@ -3700,6 +4510,1026 @@
   "sha1": "199e2fc621711397fd3a3dc209d49cc265a4d45a"
  },
  {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-11",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 16,
+  "starts": "eternal glory modico tempore potest homo",
+  "sha1": "a4e4018e8e40314e389b31bd11b0ddea9837b061"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-11",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 15,
+  "starts": "power serm xxxviii de part c",
+  "sha1": "b493500d2afd3879c3f4382ee6ae85f00dd0205a"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-11/from-p17",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 15,
+  "starts": "god omne tempus quo de deo",
+  "sha1": "87862e26f8247b4b9bbb80eeff5a1d606faa0937"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-12/from-p12",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 14,
+  "starts": "eternal life regnum non dabitur vagantibus",
+  "sha1": "2dabda1084a3b37c8ad91ced4156029231792369"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-12/from-p7",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 12,
+  "starts": "quid causae est quod christianus si",
+  "sha1": "a4d43265322e60877fade0b79f5e28920582219b"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-13",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 14,
+  "starts": "next life non nostra sunt quae",
+  "sha1": "b804ce48ce4371d0cf05034e3e37ff3d2bdff9c7"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-14/from-p15",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 10,
+  "starts": "eternity negotium pro quo contendimus says",
+  "sha1": "a8ef8e39dcf5adabdaf81fbf5a3ce28b17b15191"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-14/from-p7",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 19,
+  "starts": "eternity o infelix felicitas quae divitem",
+  "sha1": "4ba0969105c356a0202fdea95b36c91c40645410"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-15/from-p11",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 15,
+  "starts": "last end st jerome says unusquisque",
+  "sha1": "bd46b0e74f37a7bf5b11e86523fdf886b626a8dd"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-15/from-p14",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 6,
+  "starts": "acts recede non verbis sed moribus",
+  "sha1": "77df311baab400e5067813eb89806b08dc9c177a"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-16/from-p11",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "fr",
+  "words": 8,
+  "starts": "se aversos amatorie sequitur et deprecatur",
+  "sha1": "2fb5312e79f71ca54830204d7172a80f33d1d35d"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-16/from-p11",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 21,
+  "starts": "beautiful reflection ipse christus vos obsecrat",
+  "sha1": "c22ed4294e368430e4d5d7474dd02e0620f9026e"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-17",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 13,
+  "starts": "merciful bonus est dominus sed etiam",
+  "sha1": "aa6428fdbf58850cd6d582bc94b092c0d5c5e8dc"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-17/from-p8",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "fr",
+  "words": 13,
+  "starts": "commit sin cave ne umquam canem",
+  "sha1": "e7cfa740297842085e261f24ef585953c2662f0f"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-18/from-p10",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 27,
+  "starts": "justly withheld novit ille cui parcat",
+  "sha1": "5dcd6ab07790c0da727ecdb37155daf91c003f83"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-18/from-p12",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 9,
+  "starts": "suddenly plus timendum cum tolerat quam",
+  "sha1": "0c465af7280941630633193684d5e72ae5218890"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-18/from-p12",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 15,
+  "starts": "repentance saepe qui diu tolerati sunt",
+  "sha1": "65fd255d9d4d8b0ad91a9df830f79ea727a720a6"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-18/from-p12",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 18,
+  "starts": "god sicut id quod per vomitum",
+  "sha1": "6b703b6932f54b14e801b0dd75b90cc4d12009db"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-18/from-p18",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 10,
+  "starts": "morrow diem tenes says st augustine",
+  "sha1": "4fee7af0ce5eb09696fe98d2c7e2b11b5c8117ef"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-19",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 13,
+  "starts": "st jerome says friendship makes friends",
+  "sha1": "ad6d3fb67d9c659ae889025271b915fcbfd6829d"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-19/from-p7",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 14,
+  "starts": "divine nature donum gratiae excedit omnem",
+  "sha1": "019d8ae5206473529bb8949c2ce5cd41efba0a03"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-2/from-p17",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 16,
+  "starts": "certain author says somnium quia sopitis",
+  "sha1": "3a5aa293725491d06f84a6e76b66ee8fce978797"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-2/from-p8",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 16,
+  "starts": "corruption flow nec divitias mors metuit",
+  "sha1": "8e44b339de0f9ecfab38cff3c81473deb4765b9f"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-20/from-p8",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 20,
+  "starts": "senseless beast hominem illum dicimus says",
+  "sha1": "e2cd5465c2c0c2012bcf699c5e01fc38813fadc2"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-21/from-p11",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 10,
+  "starts": "soul sunt aquae quae non intrant",
+  "sha1": "0c4e42748bf2de2d7777361a2d9f27f98d8257a4"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-21/from-p18",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 10,
+  "starts": "god vident crucem says st bernard",
+  "sha1": "6c30c21750715af78b48fd145aa77c489ffeb726"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-21/from-p6",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 12,
+  "starts": "acquire major pecunia says st augustine",
+  "sha1": "3551ef6cf0795617071531ceecd3a0deea8eafa9"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-21/from-p6",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 7,
+  "starts": "thirst haec potius famem provocant quam",
+  "sha1": "66cb856086a7e232fe752899134239644f44e10f"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-21/from-p6",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 9,
+  "starts": "world inflari potest says st bernard",
+  "sha1": "9dcad2f1ee85ece9cdbc6e5ccf61e525d7af7019"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-22",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 14,
+  "starts": "evil ipsa consuetudo mali says st",
+  "sha1": "e456729fcca7c83e2bff1b8d739c0f4ebbbe346b"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-22/from-p13",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 7,
+  "starts": "committing sin qui ne pudorem quidem",
+  "sha1": "7380da427e45a89a5efecd4456e9028c386a201c"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-22/from-p13",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "it",
+  "words": 15,
+  "starts": "volutabro luti quid mirum si dei",
+  "sha1": "8c5f1cd2b1e7ca083e7229521fa461cbd1b15d4b"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-22/from-p13",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 10,
+  "starts": "enormous appear trifling peccata quamvis horrenda",
+  "sha1": "c6fe0a7e51ce63ff7c580719c42ae895be301144"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-22/from-p13",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 7,
+  "starts": "consuetudinem veniunt parva aut nulla esse",
+  "sha1": "cef9576f007b24564fc19df556d0508905fc60e1"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-22/from-p14",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 7,
+  "starts": "committing new sins quo fit ut",
+  "sha1": "dae561fdec1afebc904eaff817921022db062b29"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-22/from-p7",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 9,
+  "starts": "certain necessity dum consuetudini non resistitur",
+  "sha1": "4221e8369f62916452599a71b23643565cb11cba"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-22/from-p7",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 17,
+  "starts": "evil habits dura res est consuetudo",
+  "sha1": "6e738d8b55038e073ae010c5df32733586fcf66c"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-23/from-p10",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 6,
+  "starts": "god's majesty irrisor est non poenitens",
+  "sha1": "1620fe79e521b059fc23757597be5d76d42c7589"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-24/from-p17",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 6,
+  "starts": "affair quae est ista stulta securitas",
+  "sha1": "1d741f1f2e5a2daecae63430df700b9ce738c84f"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-24/from-p17",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 21,
+  "starts": "judged heu quam securi haec dicimus",
+  "sha1": "9016f44772b01698b81e63f1e0799dc7450ec92f"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-25/from-p13",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 11,
+  "starts": "price plangent qui salutem suam quae",
+  "sha1": "3029734cbe040d18425ef59bb0a8c74c88cd480e"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-26",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 12,
+  "starts": "torments quantum sufficit ad videndum ea",
+  "sha1": "69aa3b449b4a3f17030ed79243a7521151bdbb2a"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-26/from-p15",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 14,
+  "starts": "certain manner infinite poena damnati est",
+  "sha1": "3b5a354186c58776badeeba97488ec697be5b536"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-26/from-p19",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 19,
+  "starts": "face si mille quis ponat gehennas",
+  "sha1": "890feda1009408e2c1a14714b7d7fa4183a70762"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-26/from-p19",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 12,
+  "starts": "saints haec amantibus says st augustine",
+  "sha1": "9bd6876e2db061c0caf6e2e2b48f53da6081a766"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-26/from-p9",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 15,
+  "starts": "damned longe alius says tertullian est",
+  "sha1": "01a1ae80db12c56c7a8f50f95143c4c5a3852784"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-26/from-p9",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 11,
+  "starts": "cujus comparatione noster hic ignis depictus",
+  "sha1": "5dc96805d263f1ad2f8066fc28b0110b0bc3d3cf"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-28/from-p6",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 14,
+  "starts": "paradise principaliter dolebunt quod pro nihilo",
+  "sha1": "5672d9838544194cf76315d5ad24aa73f6738248"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-29",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 9,
+  "starts": "heaven nihil est quod nolis totum",
+  "sha1": "53d02b75ffa8b101143e97e15471846b86246fbf"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-29/from-p10",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 12,
+  "starts": "sovereign good totum quod expectamus says",
+  "sha1": "3f9637868455d6c4a1ed99d4e795c60c2bd33473"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-29/from-p13",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 8,
+  "starts": "speak alius videbatur pati alius loqui",
+  "sha1": "4ce465aeaf6d963bc3073c9934683d1df95b203c"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-29/from-p13",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 13,
+  "starts": "thee si tam dulce est flere",
+  "sha1": "516e5c82cf65a8c2a0f9bd7d3d1a99bb17b6012e"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-29/from-p13",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 10,
+  "starts": "fire hoc igne divini amoris accensus",
+  "sha1": "f4cfd9cf89c16fd6357fcfab42104164013932e2"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-30",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 10,
+  "starts": "things oratio cum una sit omnia",
+  "sha1": "9d1fac4933f37f872da6f7a3d58742e516f07515"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-30",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 12,
+  "starts": "us aut dabit quod petimus aut",
+  "sha1": "ea04e5c64e3422c28a3479d972a4016e9bd16a67"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-30/from-p12",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 21,
+  "starts": "faith fide tenendum est orationem adultis",
+  "sha1": "d83f40a03da175867c4246ce6d4b1eaffe3d3ace"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-30/from-p17",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 14,
+  "starts": "us non nos hortaretur ut peteremus",
+  "sha1": "a5735520669fb779aba3e185505d9db3327e9c53"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-30/from-p19",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 13,
+  "starts": "quid infirmo sit utile magis novit",
+  "sha1": "271e73881d5c0765819ff4f1c233831995a3db89"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-30/from-p19",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 20,
+  "starts": "divine mercy oratio impetrando non innititur",
+  "sha1": "5d9356a178c21dfc7b744dc23da3b50278f95f4b"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-30/from-p7",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 16,
+  "starts": "constat alia deum dare etiam non",
+  "sha1": "9cd94b6d88ebe83384e0978b6066274ba23567b8"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-30/from-p7",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 9,
+  "starts": "perdition non minus quam arbores aquis",
+  "sha1": "e406fcf6875290ee192442c84bbfb4c64680fca7"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-31/from-p13",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 9,
+  "starts": "falls audi recidere quam incidere esse",
+  "sha1": "b563d3f3590b32161bba0e14bf4f668d3bfbf0cc"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-31/from-p19",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 9,
+  "starts": "foenum pone ac tum aude negare",
+  "sha1": "28e02bbb59ececedb992dfbbb48692cd405bbb9d"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-31/from-p19",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 12,
+  "starts": "burned impossibile est flammis circumdari et",
+  "sha1": "569be377ee239add7096c9ea345231e396863258"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-31/from-p19",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 5,
+  "starts": "fuge etiam tactus etiam accessum",
+  "sha1": "e252c9d1c9050b0d324bbdfbbd2aeddfeaa2fe7e"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-32/from-p11",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 8,
+  "starts": "ea nihil terribile tota suavis est",
+  "sha1": "e4832520a5d62444159b5b1e73cd23c3b2fb3f07"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-33/from-p10",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 7,
+  "starts": "us quod sufficiebat redemptioni non sufficiebat",
+  "sha1": "1cd87701cfe3f0a7a2e426f35e84e2b5e29313c6"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-34",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 24,
+  "starts": "illo fervoris excessu quando paratus erat",
+  "sha1": "5fd5b8fb681619463dd3b6dcef687c25dfd73653"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-34",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 7,
+  "starts": "corde hominis esse potest quam corpus",
+  "sha1": "716b552bacd56c5f5d49a68550837e6b51834c99"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-34",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 9,
+  "starts": "give us cum esset omnipotens plus",
+  "sha1": "79ed38ef4d27d7abfb2c9ef599f212fb274ed85e"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-34",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 7,
+  "starts": "passion hoc sacramentum est memoriale suae",
+  "sha1": "b1c942aeb397b01ba5c9cf8f6a9d5dc62c9224f8"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-34/from-p10",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "fr",
+  "words": 24,
+  "starts": "holy sacrament ultimus gradus amoris est",
+  "sha1": "d2eb3831ed4cb3a4135e45c36a5d4548563e7c1a"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-34/from-p13",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 33,
+  "starts": "himself quis pastor oves proprio pascit",
+  "sha1": "9539c8abbf1065cf43d22c962a3aa44289a40fbd"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-34/from-p13",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 14,
+  "starts": "desire amor ratione caret et vadit",
+  "sha1": "9d9d74f3c90a6d8324ba0b036c91eb8030bc87c3"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-34/from-p13",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 15,
+  "starts": "us semetipsum nobis immiscuit ut unum",
+  "sha1": "ad352f007393dbcc575d299b3263d0fe3f1e8e3d"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-34/from-p15",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 6,
+  "starts": "us flagrantissimae charitatis est vox haec",
+  "sha1": "24651e9c4fa2bdb64fa209795b1f66c7c5441bd0"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-34/from-p7",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 11,
+  "starts": "holy sacrament ecce quem mundus capere",
+  "sha1": "a77b1819627a5ea768a7c9c397b67b89be617415"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-35/from-p12",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 9,
+  "starts": "hours non est satelles qui dicat",
+  "sha1": "0579804a005e25c71c9fc8c9d72d3e6c296da120"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-36/from-p16",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 18,
+  "starts": "happy life humiles sunt hoc volunt",
+  "sha1": "641976dc41d35b14f7c9b36931ee30ebd844c268"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-5/from-p10",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 8,
+  "starts": "life non vult ferire qui clamat",
+  "sha1": "19300677c27b4196c6d199d96b230e2563471765"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-5/from-p10",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 10,
+  "starts": "moment si aliquando says st augustine",
+  "sha1": "b929389a6567547a61adb8cee68bd95ee0bf5c46"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-5/from-p14",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 20,
+  "starts": "willing justa poena est ut qui",
+  "sha1": "d92686d959c1756a774352d03bf56f7e352e8a28"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-5/from-p20",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 10,
+  "starts": "st bonaventure unus est dilectus meus",
+  "sha1": "98960aaa630828a42b0cbdbe7263cb88ad757c5a"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-6/from-p11",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 19,
+  "starts": "good death hoc teneo hoc multiplici",
+  "sha1": "af60d86886b31d34285b9a44bfaea6e3ea6bfed7"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-6/from-p11",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 13,
+  "starts": "peccato relinquitur quam ipse relinquat non",
+  "sha1": "f2177301dbe996169cb896bcb2e039b5953f65ed"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-6/from-p16",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 17,
+  "starts": "death aequissime percutitur peccator ut moriens",
+  "sha1": "04cb4f22554f7e1a7ff4dc78effcf77f26c9e5e5"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-6/from-p16",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 17,
+  "starts": "conversion till death poenitentia says st",
+  "sha1": "4d0dc235918af4f4c4ade0ef49cc41dafbd3b6d9"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-6/from-p16",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 14,
+  "starts": "life majus miraculum est quod male",
+  "sha1": "ece580450864c3ad1137cc6385dc2965e3bed2fb"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-8",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 14,
+  "starts": "suffering quid est diu vivere nisi",
+  "sha1": "3a9983f3fd0ecc3e0637fb7688d2a9f0513416a0"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-8",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 19,
+  "starts": "toils merit eternal glory haec vita",
+  "sha1": "907d6bffa95f9cd7919b088f007f1ad3596e2cb6"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-8",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 11,
+  "starts": "chastisement ut mors remedium videatur esse",
+  "sha1": "94f025da54b0fd067eaa613184fae9473f05c47e"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-8/from-p18",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 11,
+  "starts": "never end non est justis mors",
+  "sha1": "87a8d4d7fc4a273149edee45901d7991314f7d62"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-8/from-p18",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 9,
+  "starts": "life mors dicenda non est sed",
+  "sha1": "b879a643fde943c49aa9b11249b2b86c6c330f30"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-8/from-p23",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 12,
+  "starts": "eternal death mori timeat qui ad",
+  "sha1": "80af0a4d9fc6461a97037a0c3347be195269a74c"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-9",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 18,
+  "starts": "major illi cura est ut nos",
+  "sha1": "0c8cd176073d244a9a6275dc608a2cb6787d8519"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-9/from-p12",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 7,
+  "starts": "exclaimed non putabam tam dulce esse",
+  "sha1": "badaead310c453be17af74794de154772562a887"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-9/from-p18",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 13,
+  "starts": "delights fateri coelum et eos qui",
+  "sha1": "74dace6429867a5dfd778b8bbdceac47a99024a5"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/consideration-9/from-p18",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 24,
+  "starts": "death liquet says st ambrose acerbitatem",
+  "sha1": "a58ae7714bac5f22717615cf5ce6a21ada3fc556"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/object-of-the-work",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 18,
+  "starts": "humble supplication hoc dei donum suppliciter",
+  "sha1": "0de8634f7eefce499a3df26981f382cf0b90f147"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/object-of-the-work",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 17,
+  "starts": "necessary post baptismum autem necessaria est",
+  "sha1": "e6249153151c756ff6f411c0fe993dfb4c69507a"
+ },
+ {
+  "document_id": "c0783855-ac56-5118-80ac-e6253cb29e6e",
+  "anchor": "preparation-for-death/science-of-the-saints",
+  "collection": "medieval",
+  "title": "Preparation for Death",
+  "language": "la",
+  "words": 20,
+  "starts": "sensual appetites hominem illum dicimus says",
+  "sha1": "52776da5fc0aa1287fc811df0156a04a6172429f"
+ },
+ {
+  "document_id": "c1c4a2d5-e093-51c6-9e04-c1f01f02bc78",
+  "anchor": "sermons-on-the-canticle/sermon-78/from-p9",
+  "collection": "medieval",
+  "title": "Sermons on the Canticle of Canticles",
+  "language": "la",
+  "words": 5,
+  "starts": "prevented non invenire sed praevenire",
+  "sha1": "faaf64184107d698a6ef53ba924c27e427f23a33"
+ },
+ {
   "document_id": "c254a3b6-c2cd-5425-8205-a447b91c0bdb",
   "anchor": "deus-caritas-est/17",
   "collection": "encyclicals",
@@ -3888,6 +5718,16 @@
   "words": 9,
   "starts": "sour lucus quod non luceat parcae",
   "sha1": "55eee23a2ff1c8767520103c7c73db67c381be91"
+ },
+ {
+  "document_id": "d9b5cb58-c453-5627-89f8-f5c34799427e",
+  "anchor": "great-means/part-2/chapter-4/section-1",
+  "collection": "medieval",
+  "title": "The Great Means of Salvation and of Perfection",
+  "language": "fr",
+  "words": 7,
+  "starts": "isambert cardinal du perron alphonsus le",
+  "sha1": "372a265a5ba634136165e2c3b13a49e2cd1814c8"
  },
  {
   "document_id": "dac28881-f92b-5c94-991a-5b244e2d49c3",

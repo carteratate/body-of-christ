@@ -329,7 +329,8 @@ Carter approved every result on 15 Nov 2026 (Decision log "Cyprian's corresponde
 | Work or letters | Result | Basis |
 |---|---|---|
 | *On the Holy Spirit*, the *Hexaemeron*, every letter of Basil's (Letter 1 and his letters to Libanius included) | include | Limit 2 (Doctor). Dates for the facts: *On the Holy Spirit* about 375 (Quasten p. 231); the *Hexaemeron* before 370 (pp. 238-239) |
-| Letters 336, 338, 340, 341, 343, 345 to 347, 349, 352, 354, 355, 357, 358 (Libanius to Basil) | exclude | Libanius was "un pagano declarado" (Quasten p. 245): not a Christian |
+| Letters 336, 338, 340, 341, 343, 345, 346, 349, 352, 354, 355, 357, 358 (Libanius to Basil) | exclude | Libanius was "un pagano declarado" (Quasten p. 245): not a Christian |
+| Letter 347 (printed as Libanius to Basil) | exclude | the sophist Stagirius's letter to Gregory of Nyssa (Pasquali 26; Silvas, *Gregory of Nyssa: The Letters*, 2007, who calls him possibly not a Christian); errors fall toward exclusion (Carter, 7 Dec 2026) |
 | Letters 39 and 40 (Julian to Basil) | exclude | In the name of the emperor Julian, who had abandoned the faith (the testimony of the Fathers). Quasten (p. 248) calls the Julian correspondence (39 to 41, 360) spurious; errors fall toward exclusion. **For Carter** |
 | Letter 8, to the Caesareans | include (Carter's decision) | By Evagrius Ponticus (Bousset, Melcher; Quasten p. 247; Fedwick, Spuria), whom the Second Council of Nicaea's definition condemns by name ("the mythical speculations of Origen, Evagrius and Didymus", vendored `councils/ecum-07-second-council-of-nicaea.html`). Limit 1 would leave it out; Carter kept it on 24 Nov 2026, credited to Evagrius with a note (Decision log "Basil's Letter 8 (5.6a)") |
 | Every other letter | include | Basil's (limit 2), or another writer's presumed in communion |
@@ -340,11 +341,12 @@ Carter approved every result on 15 Nov 2026 (Decision log "Cyprian's corresponde
 |---|---|---|
 | 10, 38 (CPG 3196), 189 | Gregory of Nyssa | disputed |
 | 16 (an extract of his *Against Eunomius*) | Gregory of Nyssa | genuine |
+| 348 and 342 (printed as Basil to Libanius: Gregory's Letter 27, to Stagirius, and the first part of his Letter 28; Pasquali; Maas 1912, Quasten p. 315; Silvas 2007) | Gregory of Nyssa | genuine (Carter, 7 Dec 2026) |
 | 47 (about Basil; the Benedictines give it to Gregory's father, in his son's hand), 169, 170, 171 | Gregory of Nazianzus (Fedwick) | disputed |
 | 167 (Gregory's Letter 66) | retired as a duplicate: Gregory's own copy is built from NPNF2-07 (Decision log, 24 Nov 2026) | |
 | 187 ("Antipater to Basil") | Antipater, governor of Cappadocia | genuine |
-| 335, 337, 339, 344 (Fedwick's Dubia), 342 (Fedwick's Spuria; Quasten counts 335 to 346 authentic) | Basil | disputed |
-| 41 to 45, 50, 81, 197 §2 (Cavallin), 348, 350, 351, 353, 356, 359, 366 (extracts of Clement's *Stromata*) | Pseudo-Basil | pseudonymous (rule B keeps them: no source names their writers heretics) |
+| 335, 337, 339, 344 (Fedwick's Dubia; Quasten counts 335 to 346 authentic) | Basil | disputed |
+| 41 to 45, 50, 81, 197 §2 (Cavallin), 350, 351, 353, 356, 359, 366 (extracts of Clement's *Stromata*) | Pseudo-Basil | pseudonymous (rule B keeps them: no source names their writers heretics) |
 | 360, on images | Pseudo-Basil | pseudonymous; spurious (Quasten), but the Second Council of Nicaea quoted it, so rule D keeps it |
 
 Letters 166 and 321 are Gregory of Nazianzus's too (Fedwick), and Letters 361 to 365 (the Apollinarius correspondence and the letter to Theodosius) are disputed or spurious, but NPNF2-08 prints none of their text, so nothing is built. Quasten (p. 247) reports Schäfer's doubts on Letters 53 and 54 as one scholar's; they stay Basil's.
@@ -596,6 +598,24 @@ Dates: Nisibene Hymns 350 to 373 (I to XXI 350 to 363, Gwynn after Bickell); The
 
 **Rule H.** Quasten III (Spanish, ed. Di Berardino, pp. 460-467) lists all thirteen works as Augustine's; none is doubted. Genuine.
 
+## Addendum (5.6a, 7 Dec 2026): Augustine (NPNF1-06)
+
+**Rule A.** Augustine is a Doctor; limit 2 passes his works. The one excluded writer the volume quotes at length by name, Maximinus, the Arian bishop whom Sermon XC (Ben. 140) answers, stays only as the words Augustine answers, credited to him, with the rejected voice. The objections the volume reports without a writer's name, and the pagan authors Augustine quotes as witnesses (Cicero, Sallust, Virgil), stay his (Decision log, "Opponents quoted in NPNF1-06", 7 Dec 2026).
+
+**Rule H.** Quasten III (Spanish, ed. Di Berardino, pp. 450, 451 and 475) lists the Sermon on the Mount and the Harmony of the Gospels as Augustine's; the ninety-seven sermons are the Benedictines' genuine sermons 51 to 147 on the New Testament. Genuine.
+
+## Addendum (5.6a, 7 Dec 2026): Augustine (NPNF1-07)
+
+**Rule A.** Augustine is a Doctor; limit 2 passes his works. No writer outside the Church is quoted at length by name in the Tractates on John, the homilies on 1 John or the Soliloquies; Arius, Photinus and Sabellius appear only in one-line paraphrases he answers, and the longer objections are unnamed, which stay his (Decision log, "Opponents quoted in NPNF1-06").
+
+**Rule H.** Quasten III (Spanish, ed. Di Berardino, pp. 425, 472 and 473) lists all three works as Augustine's; none is doubted. Genuine.
+
+## Addendum (5.6a, 7 Dec 2026): Augustine (NPNF1-08)
+
+**Rule A.** Augustine is a Doctor; limit 2 passes his works. The Expositions quote no writer outside the Church at length by name. The Donatist council's sentence on the Maximianists (on Psalm LV) is Scripture the council applied (Romans iii. 15-17), unnamed in Augustine's text, and stays his, as Scripture an opponent quotes does; the longer objections are unnamed (Decision log, "Opponents quoted in NPNF1-06").
+
+**Rule H.** Quasten III (Spanish, ed. Di Berardino, p. 474) lists the Enarrationes in Psalmos as Augustine's. Genuine.
+
 ## Addendum (5.6b, 4 Dec 2026): Anselm's Devotions (Webb, 1903) and Gaunilo
 
 Webb translated from Gerberon's edition as Migne reprints it (PL 158; his introduction), which prints under Anselm's name meditations and prayers that are not his. F. S. Schmitt's critical edition (*S. Anselmi Opera omnia*, vol. III, 1946, after Wilmart's *Auteurs spirituels*, 1932) admits 19 prayers and 3 meditations; its apparatus gives each one's Gerberon number ("prius N"). Read on archive.org: Webb's volume (`devotionofsant00anseuoft`) and Schmitt vols. III to V (`sanselmicantuari03anse`, `04anse`, `05anse`).
@@ -706,7 +726,7 @@ Webb translated from Gerberon's edition as Migne reprints it (PL 158; his introd
 
 ## Addendum (5.6b, 6 Dec 2026): Poems of Gerard Manley Hopkins (Bridges's edition, 1918)
 
-**Rule H.** The poems are Hopkins's own, first published after his death by Robert Bridges, who arranged them and numbered them 1 to 74 (the Project Gutenberg transcription stops at 72); his notes give each poem's source and, where he knew it, its date.
+**Rule H.** The poems are Hopkins's own, first published after his death by Robert Bridges, who arranged them and numbered them 1 to 74 (the Project Gutenberg transcription stops at 72; 73 and 74 are added from the 1918 edition's scan); his notes give each poem's source and, where he knew it, its date.
 
 **Rule A.** Hopkins (1844–1889) was received into the Church by Newman on 21 October 1866, while an undergraduate at Balliol, and entered the Society of Jesus in 1868. On the chronology of Bridges's notes, four poems were written before then, or cannot be shown to be written after it: the Early Poems, No. 1 (For a Picture of St. Dorothea), No. 2 (Heaven-Haven) and No. 3 (The Habit of Perfection, its first autograph dated 18 and 19 January 1866), and No. 52 (Summa, "a contemporary autograph … written when he was still an undergraduate"), "all dating about 1866". Hopkins himself burned what he had written before he became a Jesuit, Bridges reports. Only No. 3's first draft is dated before the reception; No. 1 is "(in 1866?)", No. 2 undated, and an undergraduate's year ran to the summer of 1867. The build leaves the four out under rule A, as Carter decided on 6 Dec 2026 (NEEDS-CARTER); the poems of 1876 to 1889 (Nos. 4 to 51, the Deutschland begun in the winter of 1875) and the unfinished poems and fragments (53 to 72) are from his life as a Catholic and a Jesuit. Of the fragments, Bridges dates 54, 58, 59, 64, 65 and 69 from 1876 to 1889; the undated ones (53, 55 to 57, 60 to 63, 66, 68 and 70 to 72) he places among the drafts of those years, some on the same sheets as dated poems (No. 71 with a draft of No. 45, No. 56 with 44 to 47), and none is among the undergraduate poems he lists. The papers left at his death (H) alone would not date them: Nos. 1 and 2 are among them too. No Church act concerns them.
 
@@ -727,7 +747,106 @@ Sources: Quasten vol. IV (ed. Di Berardino), read in the Spanish edition, *Patro
 
 **Dates.** Quasten: Life of Paulus 375-379, Hilarion 386-390, Malchus 390 (pp. 278-279); Against the Luciferians 382 or a little before, Against John of Jerusalem 397 (pp. 280-281); Against Vigilantius 406, Against the Pelagians 415 (pp. 282-283). Fremantle where Quasten gives none: Against Helvidius c. 383 (p. 334), Against Jovinianus 393 (p. 346). No Church act against Jerome or the writers kept.
 
+## Addendum (5.6b, 6 Dec 2026): Francis Thompson's Poems (1893), Sister Songs (1895), New Poems (1897) and Selected Poems (1908)
+
+**Rule H.** The poems are Thompson's own. Of Selected Poems, edited by Wilfrid Meynell after his death, only the six poems first collected there are built; The Kingdom of God was found among his papers when he died, as Meynell's note says.
+
+**Rule A.** Thompson (1859–1907) was a Catholic all his life, and no Church act concerns his poems. Nothing applies.
+
+## Addendum (5.6b, 6 Dec 2026): Coventry Patmore's The Unknown Eros (third edition, 1890) and Principle in Art (1889)
+
+**Rule H.** Both books are Patmore's own: the odes of The Unknown Eros (1877), with Amelia and the other poems in the same verse he added to its third edition, and the essays of Principle in Art, printed in the *St. James's Gazette* and one in the *Fortnightly Review* and collected in 1889.
+
+**Rule A.** Patmore (1823–1896) was received into the Church in Rome in 1864 (Gosse, *Coventry Patmore*, 1905). The nine odes he printed privately in April 1868, five of which stand in Book I of The Unknown Eros and four in Book II (Champneys, *Memoirs and Correspondence*, p. 243), are dated 1868 as Champneys dates them: Gosse's guess that some were written from his first wife's death (1862) rests, as he says, on no record of their dates, and Carter decided on 6 Dec 2026 to keep all nine (Decision log "Patmore's odes of 1868 (5.6b)"). The other odes are later; Amelia was written "in four days at the beginning of 1878" (Gosse), and Gosse counts "some seventeen odes, also subsequent to the Unknown Eros of 1877". Patmore's 1890 preface says the edition adds "all the other poems I have written" in that verse, which he took up in the odes. The essays of Principle in Art were written for the papers in the 1880s; "Architectural Styles" restates, as it now stands, principles he had first set out some thirty years before. The poet's Angel in the House, before his reception, is not built. No Church act concerns either book. Nothing applies.
+
+## Addendum (5.6b, 7 Dec 2026): Balmes's Fundamental Philosophy (1846; Brownson's translation, 1856)
+
+**Rule H.** The work is Jaime Balmes's own, written in Spanish (*Filosofía fundamental*, Barcelona, 1846); the English is Henry F. Brownson's translation from the Spanish (New York, D. & J. Sadlier, 1856, two volumes), published with an introduction by his father, Orestes A. Brownson, which the build leaves out as an editor's matter.
+
+**Rule A.** Balmes (1810–1848), a Spanish priest, was a Catholic all his life, and no Church act concerns the work. Nothing applies.
+## Addendum (5.6a part 2, 7 Dec 2026): Vincent of Lérins and John Cassian (NPNF2-11)
+
+Sources: Quasten vol. IV (ed. Di Berardino), read in the Spanish edition, *Patrología* III (BAC 1981; archive.org `QUASTENPatrologiaIII`), John Cassian, pp. 615-628, and Vincent of Lérins, pp. 662-668; the volume's title pages (Heurtley for Vincent, Gibson for Cassian).
+
+**Rule A.** Neither is a Doctor; both were in communion when they wrote, and no council or pope condemned either by name or any of these works.
+
+| Writer and work | Result | Basis |
+|---|---|---|
+| John Cassian: Institutes, Conferences, On the Incarnation (c. 420 to 430) | include | priest at Marseilles, ordained deacon by Chrysostom; "venerated as a saint at once in East and West" (p. 616). The Gelasian Decree lists his works among the *apocrypha* (p. 620, probably for Conference XIII and his teaching on lying), but rule A does not count it. The Second Council of Orange (529, confirmed by Boniface II) condemned propositions on grace and names no writer or work. Quasten (pp. 626-627) calls the label "semi-Pelagianism" a seventeenth-century one, "poco acierto", and Cassian's view a "mitigated Augustinianism", unhappy in its wording: in Conference XIII he says God inspires the first good will (XIII 3) and also speaks of a beginning of good will that God then helps (XIII 8, 11) |
+| Vincent of Lérins: the Commonitory (434) | include | priest of Lérins, died before 450 (p. 663). The reading of the Commonitory as aimed at Augustine (Vossius 1618, Noris 1673) is not a condemnation; Quasten reports it answered (Madoz's discovery of Vincent's *Excerpta* from Augustine; Griffe; O'Connor showed the *Objectiones Vincentianae* are not his, pp. 667-668). Vatican I's *Dei Filius* took its last sentence from chapter 23 (p. 668) |
+| Ambrose, *On the Christian Faith* III, quoted in Commonitory, Chapter V (one paragraph, 93.6% his words) | include, credited | a Doctor |
+| Leporius, his recantation to the bishops of Gaul (c. 418), quoted in On the Incarnation I.5 (one paragraph, 86% his words) | include, credited | written after his reconciliation in Africa |
+| Augustine, on God born of men and his Letter to Volusianus, quoted in On the Incarnation VII.27 (one paragraph, 69% his words; Rufinus's sentence before it, 9%, stays in the paragraph) | include, credited | a Doctor |
+
+Pope Sixtus III's words in Commonitory XXXII are 55.5% of their paragraph inside quotation marks, but 48% without Vincent's aside within them, and the paragraph ends with his comment: it stays Vincent's. Celestine's (36%) and Cyril's (41%) paragraphs and the other Fathers in On the Incarnation VII 24 to 30 are under half (Augustine's paragraph in 27, at 69%, is credited to him above; his quotation of the Letter to Volusianus runs unclosed to the paragraph's end). Nestorius is quoted in On the Incarnation only inside Cassian's sentences, which stay his; no whole paragraph is mostly his words. The Conferences' abbots are Cassian's speakers and are not marked.
+
+**Authenticity.** Quasten doubts none of the four works. Castor's letter to Cassian (PL 49, 53-54) is not authentic but is not in the volume; the *Objectiones Vincentianae* are lost and not his.
+
+**Dates.** Quasten: the Institutes before the Conferences, both between 420 and 430 (p. 616), so the Institutes before the Conferences' first part, which followed Castor's death in 425 or 426: between 420 and 426; the Conferences' first part after Castor's death in 425 or 426, the second finished in 427, the third 428-429 (p. 619); On the Incarnation 430 (p. 621); the Commonitory 434 (p. 663).
+## Addendum (5.6a, 7 Dec 2026): Aristides and the Scillitan martyrs (ANF IX)
+
+Sources: Quasten vol. I, read in the Spanish edition, *Patrología* I (BAC 1961; archive.org `QUASTENPatrologaI`), Aristides of Athens, pp. 192-195, and the Acts of the Scillitan martyrs, p. 180.
+
+**Rule A.** Aristides: "a man faithful in the profession of our religion" (Eusebius, HE IV 3, 3), an Athenian philosopher who addressed his Apology to Hadrian; no council or pope names him. The Scillitan Acts: the official record of the trial at Carthage, on 17 July 180, of Speratus and his companions (six tried; the sentence names twelve, all executed), the oldest dated Latin document of the African Church; an unknown recorder, presumed in communion. Include both.
+
+**Texts.** The Apology survives complete only in the Syriac (translated about 350; the Sinai manuscript of the sixth or seventh century), and in Greek as reworked into the romance of Barlaam and Joasaph, which Dölger gives to John Damascene (Quasten p. 193); papyrus fragments of the original Greek cover chapters 5-6 and 15-16. The Syriac is built; the Barlaam Greek is not (one copy; provisional, 7 Dec 2026).
+
+## Addendum (5.6a part 2, 7 Dec 2026): Sulpicius Severus (NPNF2-11)
+
+Sources: Quasten vol. IV (ed. Di Berardino), read in the Spanish edition, *Patrología* III (BAC 1981; archive.org `QUASTENPatrologiaIII`), Sulpicius Severus, pp. 654-661, and Pelagius's works, pp. 561-563 (after G. Greshake, *Gnade als konkrete Freiheit*, Mainz 1972, pp. 311-312); Roberts's account in the volume.
+
+**Rule A.** Sulpicius was born about 360, baptized perhaps about 389, and died between 420 and 425 (Quasten pp. 654-655): an adult convert, every surviving work written after his baptism (the Life of Martin 397, the letters 397-398, the Chronicle not finished before 404, the Dialogues after the Life). Gennadius (De vir. ill. 19) reports that late in life he kept silence as penance for having supported heretics (Roberts: the Pelagians); Quasten calls the report impossible to check, doubted by historians and apparently legendary, and no council or pope names him. Include.
+
+| Work | Result | Basis |
+|---|---|---|
+| The Life of St. Martin, the three letters, the Dialogues, the Sacred History (Chronicle) | include, genuine | Quasten pp. 655-661 |
+| Doubtful Letters III to VII (to Paul the bishop twice, to an unknown person twice, to Salvius) | include, as Pseudo-Sulpicius Severus, pseudonymous | spurious (Halm; Quasten p. 655: "otras siete cartas que le atribuye J. Clericus son espurias"); unknown writers, presumed in communion |
+| Doubtful Letter II, to Claudia, on virginity (Halm, CSEL 1, 224-250) | exclude (limit 1) | Pelagius's: "Epistula de virginitate: CSEL 1, 224-250" among his certain works (Quasten pp. 562-563, after Greshake; so Plinval) |
+| Doubtful Letter I, to Claudia, on the Last Judgment (CSEL 1, 219-223) | exclude (limit 1) | among the writings close to Pelagius: "Epistula ad Claudiam: CSEL 1, 219-233 [sic]" (Quasten p. 563, after Greshake) |
+
+Pelagius and Caelestius were condemned by name by Pope Zosimus's *Epistula tractoria* (418). Carter decided on 7 Dec 2026 that any of the seven letters scholarship gives to Pelagius or his circle leaves, the rest labelled Pseudo-Sulpicius.
+## Addendum (5.6a, 8 Dec 2026): Tertullian (ANF III)
+
+Sources: Quasten vol. II, read in the Spanish edition, *Patrología* I (BAC 1961; archive.org `QUASTENPatrologaI`), Tertullian, pp. 546-616, and the Passion of Perpetua and Felicitas, pp. 179-181. Method: R1's for Tertullian (section 2): Quasten's chronology; a work stays only when written before his turn to Montanism, which Quasten puts about 207 (p. 546: "Hacia el año 207 pasó…"); one he does not date is excluded, as *On the Pallium* was.
+
+| Work | Quasten's date | Result |
+|---|---|---|
+| Ad Nationes; Apology; The Soul's Testimony | 197 | include |
+| Ad Martyras; De Spectaculis | 197 (or 202) | include |
+| The Prescription Against Heretics | about 200, "en las mejores relaciones con la Iglesia católica" | include |
+| Against Hermogenes | 200 | include |
+| On Baptism; On Prayer | 198 to 200 | include |
+| On Patience | 200 to 203 | include |
+| On Repentance | 203 (the eruption of Vesuvius it mentions) | include |
+| The Passion of Perpetua and Felicitas | 7 March 203; editor unknown, perhaps Tertullian | include, Anonymous |
+| Against All Heresies (appended to the Prescription) | not Tertullian's; a summary of Hippolytus's Syntagma | include, Pseudo-Tertullian |
+| The fragment on the execrable gods (after Ad Nationes) | not Tertullian's ("la diferencia de estilo") | include, Pseudo-Tertullian |
+| Against Marcion | Book I 207; the whole about 212, with Montanist passages | exclude |
+| On Idolatry; De Corona | 211 | exclude |
+| To Scapula; Scorpiace; Against Praxeas | 212; 213; about 213 | exclude |
+| On the Flesh of Christ; On the Resurrection of the Flesh | 210 to 212 | exclude |
+| A Treatise on the Soul | after 203, about 210 to 213 | exclude |
+| Against the Jews | not dated (chapters 9-14 an extract of Against Marcion by a compiler who later apostatized, Quispel) | exclude: not datable |
+| Against the Valentinians | not dated | exclude: not datable |
+
 ## Files
 
 - `datapipeline/registry/rule_a_R1.json`: 216 entries, as described above, and 16 more for Cyprian's correspondents since 3.1 (232).
 - Build used: master adapters at `9f3e19e`, vendored sources from the main checkout (not committed).
+
+## Addendum (5.6a, 8 Dec 2026): Bede (Ecclesiastical History, Sellar 1907)
+
+Sources: Sellar's introduction and Bede's own last chapter (V 24) in the volume.
+
+**Rule A.** Bede is a Doctor (Leo XIII, 1899): limit 2 passes his works. The History is his and finished in 731, as he says in V 24. The Continuation printed after its closing prayer is annals continued by a later hand; the editor's note over it reports Plummer's view that the entries for 731 to 734 may be Bede's own. It is left out with that note (provisional, NEEDS-CARTER).
+## Addendum (5.6a, 8 Dec 2026): Jerome, Gennadius and Pope Anastasius I (NPNF2-03)
+
+Sources: Quasten vol. IV, read in the Spanish edition, *Patrología* III (BAC 1981): Jerome's *De viris illustribus* compiled in 393 (pp. 268-269), the three books *Contra Rufinum* of 401 and 402 (pp. 282-283), Gennadius writing between 477 and 494 (pp. 307-308); the volume's notes.
+
+**Rule A.** Jerome is a Doctor: limit 2 passes both works. Gennadius of Marseilles is named in no Church act and is presumed in communion. Anastasius I wrote as pope (399 to 401). Theodoret's History, Dialogues and Letters and Rufinus's works, also in the volume, wait for Carter's rule A call on both writers and are not built.
+
+## Addendum (5.6a, 9 Dec 2026): Rufinus (NPNF2-03)
+
+Sources: Quasten vol. IV, read in the Spanish edition, *Patrología* III (BAC 1981), Rufinus, pp. 291-298; Pope Anastasius I's letter to John of Jerusalem (401), printed in the volume.
+
+**Rule A (Carter, 9 Dec 2026).** Anastasius wrote of Rufinus in 401 that "he is so completely separate from all part or lot with us, that I neither know nor wish to know either what he is doing or where he is living… it is for him to consider where he may obtain absolution": a pope separating him from communion by name (limit 1). R1's method: communion_end 401, and only his works written before it are kept. Quasten's dates: the translation of Pamphilus's Apology and De adulteratione 397-398, the De principiis 398, the Apology to Anastasius 400, the Commentary on the Creed 400 (p. 299), the Sentences of Sextus before 401 (p. 297) (kept); the Apology against Jerome and Origen's homilies on Psalms 36-38 401, the History of Eusebius 402-403, the Recognitions 406, Romans about 406, the Benedictions 408, Numbers about 410 (left out). NPNF's editor dates the Creed and the Sextus about 407–409 and 407 (his "307" is a misprint) and the Benedictions 398; R1's method follows Quasten, and the spec records the disagreement for Carter.

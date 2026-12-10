@@ -85,7 +85,9 @@ class WorkConfig:
     # map leaves out a page the work reads (1.3d); used instead of `page_numbers`.
     leaf_pages: dict[str, str] = field(default_factory=dict)
     broken_words_continue: bool = False   # a broken word's rest never opens a paragraph
-    lost_hyphens: bool = False   # the OCR dropped line-end hyphens: rejoin a broken word
+    # The OCR lost the hyphens the print sets at line ends ("Noth" / "ing"): join such a
+    # break where the parts read as one word (`furniture._lost_hyphen`).
+    lost_hyphens: bool = False
     max_paragraph_words: int | None = None   # cut longer paragraphs at a sentence end
     paragraph_opens: tuple[str, ...] = ()   # lines that open a paragraph the clean-up misses
     rule_lines: tuple[str, ...] = ()   # printed rules the OCR reads as letters, one line each
@@ -106,7 +108,7 @@ class WorkConfig:
     unit_bounds: tuple[dict, ...] = ()  # bounded units: each text's first and last paragraph
     names: tuple[str, ...] = ()
     # Built from a typed transcription of the same printing instead of the OCR, and
-    # checked against it (`ocr/typed.py`): {"reader", "files", "volume"}.
+    # checked against it (`ocr/typed.py`): {"reader", "files", "volume", "start"}.
     typed: dict | None = None
     check_note: str = ""         # what the check page tells the person about this work's text
     # "module:function" in the work's adapter that shows how a checked passage will read

@@ -77,6 +77,12 @@ _HEADING = re.compile(r"^\W{0,2}[A-Z]{4,}\s+[0-9IlO]{1,3}\W*$")
 _HEAD_NUMBER = re.compile(r"^\d{1,4}\s+\D|\D\s+\d{1,4}$")
 _LINE_END_BREAK = re.compile(r"([^\W\d_]+)[-¬]$")
 _LINE_START_WORD = re.compile(r"^([^\W\d_]+)")
+# A line ending in a word with no hyphen, and a line opening in lower case: where the OCR
+# lost the printed hyphen (`lost_hyphens`), these are the two halves of one word.
+# The head is a whole word of two letters or more, after a space, bracket, opening mark or
+# dash: not the "s" of "God's", which an apostrophe opens.
+_LINE_END_WORD = re.compile(r"(?:^|(?<=[\s(\[“‘\"—]))([^\W\d_]{2,})$")
+_LINE_START_WHOLE_WORD = re.compile(r"^([^\W\d_]+)(?=[^\w]|$)")
 _HAS_ALNUM = re.compile(r"[^\W_]")
 # A line ending a sentence or a clause, with any closing quotation mark or bracket after it.
 _CLAUSE_END = re.compile(r"[.,;:?!][\"'”’)\]]*$")
@@ -105,6 +111,8 @@ class HyphenBreak:
     result: str
     joined: bool
     reason: str      # word list | elsewhere in the work | kept: unknown | kept: capital
+                     # | lost hyphen: a part is no word | lost hyphen: never two words
+                     # | doubtful: both ways in the work
 
 
 @dataclass
@@ -442,9 +450,15 @@ def clean_pages(pages: list[Page], layout: Layout | None = None,
 
     # Words that occur unbroken anywhere in the body: evidence for joining a break.
     seen = Counter(fold(w) for body in bodies for ln in body for w in words(ln.text))
-    # Words read inside a line, never at its ends: what the work prints as a word (`lost_hyphens`).
-    inner = (Counter(fold(w) for body in bodies for ln in body for w in words(ln.text)[1:-1])
-             if lost_hyphens else None)
+    # And word pairs printed side by side within a line, against which a lost-hyphen join
+    # of two real words is weighed ("to|me" stays two words; "good|ness" is one).
+    pairs: Counter | None = None
+    if lost_hyphens:
+        pairs = Counter()
+        for body in bodies:
+            for ln in body:
+                ws = [fold(w) for w in words(ln.text)]
+                pairs.update(zip(ws, ws[1:]))
 
     flat: list[tuple[Page, Line]] = []
     starts: list[bool] = []
@@ -472,16 +486,16 @@ def clean_pages(pages: list[Page], layout: Layout | None = None,
     continues = False
     for k, (page, line) in enumerate(flat):
         if starts[k] and current:
-            result.paragraphs.append(_paragraph(current, seen, result.hyphens, continues, inner))
+            result.paragraphs.append(_paragraph(current, seen, result.hyphens, continues, pairs))
             current, continues = [], False
         current.append((page, line))
         if (max_paragraph_words and k + 1 < len(flat) and not starts[k + 1]
                 and _CLAUSE_END.search(line.text)
                 and sum(len(ln.text.split()) for _, ln in current) >= max_paragraph_words):
-            result.paragraphs.append(_paragraph(current, seen, result.hyphens, continues, inner))
+            result.paragraphs.append(_paragraph(current, seen, result.hyphens, continues, pairs))
             current, continues = [], True
     if current:
-        result.paragraphs.append(_paragraph(current, seen, result.hyphens, continues, inner))
+        result.paragraphs.append(_paragraph(current, seen, result.hyphens, continues, pairs))
     return result
 
 
@@ -497,8 +511,36 @@ def _one_line_each(patterns: tuple[str, ...], pages: list[list[Line]], what: str
     return out
 
 
+def _lost_hyphen(text: str, piece: str, seen: Counter,
+                 pairs: Counter) -> tuple[re.Match, re.Match, bool, str] | None:
+    """A line ending in a word (`text`) and the next opening in a lower-case one (`piece`),
+    which the print may have set with a hyphen the OCR lost: (the two matches, whether
+    they are one word, why), or None when there is nothing to weigh. They are one word when
+    the joined form is a word (the list, or unbroken in the work) and either part alone is
+    none ("de|spised"). When both are words, the joined form must be in the word list, not
+    only in the work (an OCR run-together, "dooragainst", is no evidence), and the work must
+    print it and never the two side by side within a line ("good|ness"; not "to|me"). A
+    break printed both ways ("be|loved") stays two words, logged as doubtful for the
+    proofreader."""
+    end = _LINE_END_WORD.search(text)
+    low = _LINE_START_WHOLE_WORD.match(piece)
+    if not end or not low or not low.group(1)[0].islower():
+        return None
+    head, tail = end.group(1), low.group(1)
+    joined = fold(head + tail)
+    if not is_known(head) or not is_known(tail):
+        if is_known(joined) or seen.get(joined):
+            return end, low, True, "lost hyphen: a part is no word"
+        return None
+    if not (is_known(joined) and seen.get(joined)):
+        return None
+    if not pairs.get((fold(head), fold(tail))):
+        return end, low, True, "lost hyphen: never two words"
+    return end, low, False, "doubtful: both ways in the work"
+
+
 def _paragraph(lines: list[tuple[Page, Line]], seen: Counter, log: list[HyphenBreak],
-               continues: bool = False, inner: Counter | None = None) -> Paragraph:
+               continues: bool = False, pairs: Counter | None = None) -> Paragraph:
     text = ""
     for k, (page, line) in enumerate(lines):
         piece = line.text.strip()
@@ -522,37 +564,21 @@ def _paragraph(lines: list[tuple[Page, Line]], seen: Counter, log: list[HyphenBr
             result = (joined if ok else f"{head}-{tail}")
             log.append(HyphenBreak(page.leaf, f"{head}-|{tail}", result, ok, reason))
             text = stem + result + piece[start.end(1):]
-        elif inner is not None and (lost := _lost_hyphen(text, piece, seen, inner)):
-            head, tail = lost
-            log.append(HyphenBreak(page.leaf, f"{head}|{tail}", head + tail, True,
-                                   "lost hyphen"))
-            text = text[:-len(head)] + head + tail + piece[len(tail):]
+        elif pairs is not None and (weighed := _lost_hyphen(text, piece, seen, pairs)):
+            end, low, one, reason = weighed
+            head, tail = end.group(1), low.group(1)
+            if one:
+                log.append(HyphenBreak(page.leaf, f"{head}|{tail}", head + tail, True, reason))
+                text = text[:end.start(1)] + head + tail + piece[low.end(1):]
+            else:
+                log.append(HyphenBreak(page.leaf, f"{head}|{tail}", f"{head} {tail}", False,
+                                       reason))
+                text = f"{text} {piece}"
         else:
             text = f"{text} {piece}"
     leaves = sorted({page.leaf for page, _ in lines})
     raw = "\n".join(line.reading for _, line in lines)
     return Paragraph(clean_text(text), raw, leaves, continues)
-
-
-_LINE_END_WORD = re.compile(r"(?<![^\s(‘'\"“])([^\W\d_]+)$")
-
-
-def _lost_hyphen(text: str, piece: str, seen: Counter, inner: Counter) -> tuple[str, str] | None:
-    """A word broken across a line end whose hyphen the OCR did not read (`lost_hyphens`;
-    Allies, 1898: "con" / "founded"): joined when the joined form is a word (in the word
-    list or unbroken elsewhere in the work) and one half is never read as a word inside a
-    line anywhere in the work, so two words that meet at a line end ("in" / "deed") stay
-    apart. (The word list holds fragments such as "un" and "ing", so it cannot decide.)"""
-    end, start = _LINE_END_WORD.search(text), _LINE_START_WORD.match(piece)
-    if not (end and start) or not start.group(1)[0].islower():
-        return None
-    head, tail = end.group(1), start.group(1)
-    joined = head + tail
-    if inner.get(fold(head)) and inner.get(fold(tail)):
-        return None
-    if is_known(joined) or seen.get(fold(joined)):
-        return head, tail
-    return None
 
 
 def _joined(parts: list[tuple[str, bool]]) -> str:
