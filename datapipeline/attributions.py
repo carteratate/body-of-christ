@@ -635,6 +635,13 @@ PASSAGE_NOTES: dict[tuple[str, str], str] = {
     ("church-fathers/npnf204/xiv.ii", "xiv.ii.vi/part-p26"):
         "Athanasius here quotes two passages of Origen, left out because the Church "
         "condemned Origen by name.",
+    # 5.6c: the Stations of the Infant Jesus. Grimm's note on p. 333, removed under rule G,
+    # says the devotion is not certainly Alphonsus's, though the Redemptorists' tradition
+    # has always ascribed it to him (Carter, 9 Dec 2026).
+    **{("medieval/theologians-thecompleteascet04liguuoft-incarnation",
+        f"incarnation/stations/station-{n}"):
+       "The Redemptorists' tradition ascribes these Stations to him; the edition's editor was not certain of it."
+       for n in range(1, 13)},
     # De Synodis 34: the Eastern bishops' creed is cut under rule A (Carter, 6 Dec 2026).
     ("church-fathers/npnf209/ii.iv.ii", "ii.iv.ii/s-p84"):
         "Hilary here comments on the creed of the Eastern bishops at Philippopolis (343), "

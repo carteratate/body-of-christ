@@ -3860,6 +3860,326 @@
   "sha1": "8ed1f8e7eb3d4aeefd50a6fa1d77b39e68dfa5c9"
  },
  {
+  "document_id": "a15010a4-6b4d-5353-aecd-4cf5c6676e87",
+  "anchor": "incarnation/advent/meditation-1",
+  "collection": "medieval",
+  "title": "The Incarnation, Birth and Infancy of Jesus Christ",
+  "language": "la",
+  "words": 11,
+  "starts": "redemption et incarnatus est de spiritu",
+  "sha1": "297abcb72aca22fa4c578e08d8a36efb79f61920"
+ },
+ {
+  "document_id": "a15010a4-6b4d-5353-aecd-4cf5c6676e87",
+  "anchor": "incarnation/advent/meditation-11",
+  "collection": "medieval",
+  "title": "The Incarnation, Birth and Infancy of Jesus Christ",
+  "language": "la",
+  "words": 6,
+  "starts": "whole world iniquitates eorum ipse portabit",
+  "sha1": "192398894e8c461c0f668a15cc2c72d7e9fd5186"
+ },
+ {
+  "document_id": "a15010a4-6b4d-5353-aecd-4cf5c6676e87",
+  "anchor": "incarnation/advent/meditation-18",
+  "collection": "medieval",
+  "title": "The Incarnation, Birth and Infancy of Jesus Christ",
+  "language": "la",
+  "words": 13,
+  "starts": "jesus christ proprio filio suo non",
+  "sha1": "a5f3895988c37c07a74d61fd7bd906b9acffe6a2"
+ },
+ {
+  "document_id": "a15010a4-6b4d-5353-aecd-4cf5c6676e87",
+  "anchor": "incarnation/advent/meditation-3",
+  "collection": "medieval",
+  "title": "The Incarnation, Birth and Infancy of Jesus Christ",
+  "language": "la",
+  "words": 11,
+  "starts": "men sic deus dilexit mundum ut",
+  "sha1": "ba516d0893f6bf13e8473fd178eabc36b799de09"
+ },
+ {
+  "document_id": "a15010a4-6b4d-5353-aecd-4cf5c6676e87",
+  "anchor": "incarnation/advent/meditation-4",
+  "collection": "medieval",
+  "title": "The Incarnation, Birth and Infancy of Jesus Christ",
+  "language": "la",
+  "words": 9,
+  "starts": "time ubi venit plenitudo temporis misit",
+  "sha1": "c303eb5c50994788c017fa223d2944aeb587739e"
+ },
+ {
+  "document_id": "a15010a4-6b4d-5353-aecd-4cf5c6676e87",
+  "anchor": "incarnation/advent/meditation-8",
+  "collection": "medieval",
+  "title": "The Incarnation, Birth and Infancy of Jesus Christ",
+  "language": "la",
+  "words": 6,
+  "starts": "life deus autem qui dives est",
+  "sha1": "aa2487a82d631a5b7723b3f83e45029e3020dd6a"
+ },
+ {
+  "document_id": "a15010a4-6b4d-5353-aecd-4cf5c6676e87",
+  "anchor": "incarnation/darts-of-fire/dart-13",
+  "collection": "medieval",
+  "title": "The Incarnation, Birth and Infancy of Jesus Christ",
+  "language": "la",
+  "words": 6,
+  "starts": "xiii cum dilexisset suos qui erant",
+  "sha1": "e12463c3da501859307b58ad9731b3edfb00dcad"
+ },
+ {
+  "document_id": "a15010a4-6b4d-5353-aecd-4cf5c6676e87",
+  "anchor": "incarnation/darts-of-fire/dart-16",
+  "collection": "medieval",
+  "title": "The Incarnation, Birth and Infancy of Jesus Christ",
+  "language": "la",
+  "words": 13,
+  "starts": "xvi ipse autem vulneratus est propter",
+  "sha1": "6efb1bce7d2d2c887d77208ec2a5776629befa2f"
+ },
+ {
+  "document_id": "a15010a4-6b4d-5353-aecd-4cf5c6676e87",
+  "anchor": "incarnation/darts-of-fire/dart-19",
+  "collection": "medieval",
+  "title": "The Incarnation, Birth and Infancy of Jesus Christ",
+  "language": "la",
+  "words": 12,
+  "starts": "xix quasi agnus coram tondente se",
+  "sha1": "94c22b230b42e7dce4646f50fc27e6e4102ed193"
+ },
+ {
+  "document_id": "a15010a4-6b4d-5353-aecd-4cf5c6676e87",
+  "anchor": "incarnation/darts-of-fire/dart-2",
+  "collection": "medieval",
+  "title": "The Incarnation, Birth and Infancy of Jesus Christ",
+  "language": "la",
+  "words": 11,
+  "starts": "ii sic deus dilexit mundum ut",
+  "sha1": "37e40df3c6b9a3432242f77b2dee0db796d3c60a"
+ },
+ {
+  "document_id": "a15010a4-6b4d-5353-aecd-4cf5c6676e87",
+  "anchor": "incarnation/darts-of-fire/dart-21",
+  "collection": "medieval",
+  "title": "The Incarnation, Birth and Infancy of Jesus Christ",
+  "language": "la",
+  "words": 14,
+  "starts": "xxi crucifixerunt eum et cum eo",
+  "sha1": "e98b1ec45e1a19e48c1e9b44df1b66bae6add9a5"
+ },
+ {
+  "document_id": "a15010a4-6b4d-5353-aecd-4cf5c6676e87",
+  "anchor": "incarnation/darts-of-fire/dart-23",
+  "collection": "medieval",
+  "title": "The Incarnation, Birth and Infancy of Jesus Christ",
+  "language": "la",
+  "words": 6,
+  "starts": "xxiii oblatus est quia ipse voluit",
+  "sha1": "c192dbb216dd0d50fca32b381573c79bbf9268d9"
+ },
+ {
+  "document_id": "a15010a4-6b4d-5353-aecd-4cf5c6676e87",
+  "anchor": "incarnation/darts-of-fire/dart-24",
+  "collection": "medieval",
+  "title": "The Incarnation, Birth and Infancy of Jesus Christ",
+  "language": "la",
+  "words": 18,
+  "starts": "carne christus nos redemit de maledicto",
+  "sha1": "d866ac0d56510020bbe2f035aa200da124925cf7"
+ },
+ {
+  "document_id": "a15010a4-6b4d-5353-aecd-4cf5c6676e87",
+  "anchor": "incarnation/darts-of-fire/dart-29",
+  "collection": "medieval",
+  "title": "The Incarnation, Birth and Infancy of Jesus Christ",
+  "language": "la",
+  "words": 16,
+  "starts": "xxix majorem hac dilectionem nemo habet",
+  "sha1": "ff16b8e79492045067678031596c5d9399b862aa"
+ },
+ {
+  "document_id": "a15010a4-6b4d-5353-aecd-4cf5c6676e87",
+  "anchor": "incarnation/darts-of-fire/dart-3",
+  "collection": "medieval",
+  "title": "The Incarnation, Birth and Infancy of Jesus Christ",
+  "language": "la",
+  "words": 13,
+  "starts": "iii neque per sanguinem hircorum aut",
+  "sha1": "235e06388a8815c8020c7a9c22f705f38f829b77"
+ },
+ {
+  "document_id": "a15010a4-6b4d-5353-aecd-4cf5c6676e87",
+  "anchor": "incarnation/darts-of-fire/dart-31",
+  "collection": "medieval",
+  "title": "The Incarnation, Birth and Infancy of Jesus Christ",
+  "language": "la",
+  "words": 22,
+  "starts": "xxxi qui etiam proprio filio suo",
+  "sha1": "cedbdfe0bd85d507e0a6c00a5185996956732f57"
+ },
+ {
+  "document_id": "a15010a4-6b4d-5353-aecd-4cf5c6676e87",
+  "anchor": "incarnation/darts-of-fire/dart-32",
+  "collection": "medieval",
+  "title": "The Incarnation, Birth and Infancy of Jesus Christ",
+  "language": "la",
+  "words": 12,
+  "starts": "xxxii nos autem praedicamus christum crucifixum",
+  "sha1": "426b4a62b6a598f98d03455537957beb01e5e7f6"
+ },
+ {
+  "document_id": "a15010a4-6b4d-5353-aecd-4cf5c6676e87",
+  "anchor": "incarnation/darts-of-fire/dart-36",
+  "collection": "medieval",
+  "title": "The Incarnation, Birth and Infancy of Jesus Christ",
+  "language": "la",
+  "words": 21,
+  "starts": "xxxvi delens quod adversus nos erat",
+  "sha1": "5db76ff5ad80ece6aa0b688815a0bd4540c8ed2e"
+ },
+ {
+  "document_id": "a15010a4-6b4d-5353-aecd-4cf5c6676e87",
+  "anchor": "incarnation/darts-of-fire/dart-37",
+  "collection": "medieval",
+  "title": "The Incarnation, Birth and Infancy of Jesus Christ",
+  "language": "la",
+  "words": 18,
+  "starts": "xxxvii si quis peccaverit advocatum habemus",
+  "sha1": "f1c75164ad3f21ac0b17270c215f8b89e391ea16"
+ },
+ {
+  "document_id": "a15010a4-6b4d-5353-aecd-4cf5c6676e87",
+  "anchor": "incarnation/darts-of-fire/dart-9",
+  "collection": "medieval",
+  "title": "The Incarnation, Birth and Infancy of Jesus Christ",
+  "language": "la",
+  "words": 10,
+  "starts": "ix parvulus natus est nobis et",
+  "sha1": "be8d91f79eafefc4c995e670d36851fd73c24fbe"
+ },
+ {
+  "document_id": "a15010a4-6b4d-5353-aecd-4cf5c6676e87",
+  "anchor": "incarnation/discourses/discourse-1",
+  "collection": "medieval",
+  "title": "The Incarnation, Birth and Infancy of Jesus Christ",
+  "language": "la",
+  "words": 7,
+  "starts": "terram et quid volo nisi ut",
+  "sha1": "45a23b3f67d261d76055fb597d865df01ead7e53"
+ },
+ {
+  "document_id": "a15010a4-6b4d-5353-aecd-4cf5c6676e87",
+  "anchor": "incarnation/discourses/discourse-2",
+  "collection": "medieval",
+  "title": "The Incarnation, Birth and Infancy of Jesus Christ",
+  "language": "la",
+  "words": 12,
+  "starts": "great becomes little parvulus natus est",
+  "sha1": "9ab29ebf1668cad09c1d2574cea83ae08a49024c"
+ },
+ {
+  "document_id": "a15010a4-6b4d-5353-aecd-4cf5c6676e87",
+  "anchor": "incarnation/discourses/discourse-6",
+  "collection": "medieval",
+  "title": "The Incarnation, Birth and Infancy of Jesus Christ",
+  "language": "la",
+  "words": 12,
+  "starts": "made himself ours parvulus natus est",
+  "sha1": "2469ec0ea408e65c5bad8c6cab263efd1adbad74"
+ },
+ {
+  "document_id": "a15010a4-6b4d-5353-aecd-4cf5c6676e87",
+  "anchor": "incarnation/ejaculatory-prayers",
+  "collection": "medieval",
+  "title": "The Incarnation, Birth and Infancy of Jesus Christ",
+  "language": "la",
+  "words": 11,
+  "starts": "us ibi nulla poterit esse repulsio",
+  "sha1": "1ec1f0020e8f579b645b44b21b37d15c39a2ead8"
+ },
+ {
+  "document_id": "a15010a4-6b4d-5353-aecd-4cf5c6676e87",
+  "anchor": "incarnation/holy-name-novena/day-1",
+  "collection": "medieval",
+  "title": "The Incarnation, Birth and Infancy of Jesus Christ",
+  "language": "la",
+  "words": 10,
+  "starts": "prayer sit nomen domini benedictum ex",
+  "sha1": "af754108e7350cdeb513e2609296a720337dd613"
+ },
+ {
+  "document_id": "a15010a4-6b4d-5353-aecd-4cf5c6676e87",
+  "anchor": "incarnation/holy-name-novena/day-1",
+  "collection": "medieval",
+  "title": "The Incarnation, Birth and Infancy of Jesus Christ",
+  "language": "la",
+  "words": 25,
+  "starts": "evermore oremus let us pray deus",
+  "sha1": "f29022d33ba34f0abfb703cb310b9dc6a337642d"
+ },
+ {
+  "document_id": "a15010a4-6b4d-5353-aecd-4cf5c6676e87",
+  "anchor": "incarnation/novena/meditation-3",
+  "collection": "medieval",
+  "title": "The Incarnation, Birth and Infancy of Jesus Christ",
+  "language": "la",
+  "words": 10,
+  "starts": "love parvulus natus est nobis et",
+  "sha1": "15dec15d5b43fd8d6890169bb7410a70c8044939"
+ },
+ {
+  "document_id": "a15010a4-6b4d-5353-aecd-4cf5c6676e87",
+  "anchor": "incarnation/novena/meditation-5",
+  "collection": "medieval",
+  "title": "The Incarnation, Birth and Infancy of Jesus Christ",
+  "language": "la",
+  "words": 6,
+  "starts": "beginning oblatus est quia ipse voluit",
+  "sha1": "45aa296867d895df9c7f93cdfa8b2fc8f9c335d0"
+ },
+ {
+  "document_id": "a15010a4-6b4d-5353-aecd-4cf5c6676e87",
+  "anchor": "incarnation/novena/meditation-9",
+  "collection": "medieval",
+  "title": "The Incarnation, Birth and Infancy of Jesus Christ",
+  "language": "la",
+  "words": 14,
+  "starts": "holy spouse ascendit autem et joseph",
+  "sha1": "440cee706f937fa0e5952370acfc0fbb6cec6bd4"
+ },
+ {
+  "document_id": "a15010a4-6b4d-5353-aecd-4cf5c6676e87",
+  "anchor": "incarnation/other-advent/meditation-2",
+  "collection": "medieval",
+  "title": "The Incarnation, Birth and Infancy of Jesus Christ",
+  "language": "la",
+  "words": 14,
+  "starts": "redemption et incarnatus est de spiritu",
+  "sha1": "da6d37c0791821bda43934f764b3a2908285e36a"
+ },
+ {
+  "document_id": "a15010a4-6b4d-5353-aecd-4cf5c6676e87",
+  "anchor": "incarnation/other-advent/meditation-3",
+  "collection": "medieval",
+  "title": "The Incarnation, Birth and Infancy of Jesus Christ",
+  "language": "la",
+  "words": 9,
+  "starts": "word quomodo non etiam cum illo",
+  "sha1": "af78265a557429089e883fafa2e840a488d4b3f0"
+ },
+ {
+  "document_id": "a15010a4-6b4d-5353-aecd-4cf5c6676e87",
+  "anchor": "incarnation/other-advent/meditation-4",
+  "collection": "medieval",
+  "title": "The Incarnation, Birth and Infancy of Jesus Christ",
+  "language": "la",
+  "words": 17,
+  "starts": "true church ubi venit plenitudo temporis",
+  "sha1": "f6724c4d3dc989301fc9d393cfe091aa5cbfc881"
+ },
+ {
   "document_id": "a510ccd1-2127-5472-830a-ed0d9263207f",
   "anchor": "u13",
   "collection": "theologians",
