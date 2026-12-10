@@ -85,8 +85,9 @@ ITEM = "5.6a"
 # Sulpicius Severus (NPNF2-11's first part) took rm-21301 to rm-21599.
 # ANF IX's Aristides and Scillitan martyrs (5.6a) took rm-21601 to rm-21699.
 # ANF III's Tertullian (5.6a) took rm-21701 to rm-21799.
-# Bede's Ecclesiastical History (5.6a) takes rm-21801 to rm-21899.
-IDS = ((21801, 21899),)
+# Bede's Ecclesiastical History (5.6a) took rm-21801 to rm-21899.
+# NPNF2-03's Jerome, Gennadius and Anastasius (5.6a) take rm-21901 to rm-21999.
+IDS = ((21901, 21999),)
 COLLECTION = "church-fathers"
 NOTE_RULE = "common._p_text_without_notes"
 NOTE_DETAIL = ("Translator and editor footnotes (ThML <note>) printed inline in the passages; "
@@ -146,6 +147,7 @@ R1_AUGUSTINE_101 = R1_ADDENDUM.replace("(Basil)", "(Augustine, NPNF1-01)")
 R1_AUGUSTINE_104 = R1_ADDENDUM.replace("(Basil)", "(Augustine, NPNF1-04)")
 R1_HILARY = R1_ADDENDUM.replace("(Basil)", "(Hilary and John of Damascus, NPNF2-09)")
 R1_BEDE = R1_ADDENDUM.replace("(Basil)", "(Bede)")
+R1_NPNF203 = R1_ADDENDUM.replace("(Basil)", "(Jerome, Gennadius and Anastasius, NPNF2-03)")
 R1_NYSSA = R1_ADDENDUM.replace("(Basil)", "(Gregory of Nyssa, NPNF2-05)")
 T_NYSSA = ("Removed because this letter is Gregory of Nyssa's {}, which TheoCorpus gives among "
            "his own works.")
@@ -227,6 +229,8 @@ EXCLUDED = {
     "dionysius-works.xml": {},
     # Bede, a Doctor: nothing leaves under rule A.
     "bede-history.xml": {},
+    # NPNF2-03: nothing read here leaves under rule A; Theodoret and Rufinus are not read.
+    "npnf203.xml": {},
     "npnf208.xml": {
         **{div: ("rule-a",
                  "Rule A: a letter in the name of the emperor Julian, who had abandoned the "
@@ -446,6 +450,22 @@ RULE_A = {
         **_DOCTOR_RULE_A,
         "decision_basis": "Bede is a Doctor of the Church: limit 2 passes his works whatever "
                           f"their date ({R1_BEDE})."},
+    **{f"church-fathers/npnf203/{div}": {
+        **_DOCTOR_RULE_A,
+        "decision_basis": "Jerome is a Doctor of the Church: limit 2 passes his works "
+                          f"whatever their date ({R1_NPNF203})."}
+       for div in ("v.iii", "vi.xii")},
+    "church-fathers/npnf203/v.iv": {
+        **_PRESUMED, "work_date": "0477-01-01",
+        "chronology_source": "Quasten, Patrología III (BAC 1981), pp. 307-308",
+        "decision_basis": "Gennadius, a priest of Marseilles who wrote between 477 and 494 "
+                          "(Quasten); no Church act names him, so he is presumed in "
+                          f"communion ({R1_NPNF203})."},
+    "church-fathers/npnf203/vi.x": {
+        **_PRESUMED, "work_date": "0401-01-01",
+        "chronology_source": "NPNF2-03, the editor's note over the letter (Jerome, Apology III 21)",
+        "decision_basis": "Pope Anastasius I (399 to 401), writing as bishop of Rome "
+                          f"({R1_NPNF203})."},
     "church-fathers/npnf209/iii.iv": {
         **_DOCTOR_RULE_A,
         "decision_basis": "John of Damascus is a Doctor of the Church: limit 2 passes his "
@@ -1108,6 +1128,10 @@ TRANSLATORS = {"anf09.xml#xiii": "D. M. Kay",
                    "vi.vii")},
                **{f"anf03.xml#{k}": "Peter Holmes" for k in ("iv.viii", "v.iii", "v.v")},
                "anf03.xml#vi.vi": "R. E. Wallis",
+               "npnf203.xml#v.iii": "Ernest Cushing Richardson",
+               "npnf203.xml#v.iv": "Ernest Cushing Richardson",
+               "npnf203.xml#vi.x": "W. H. Fremantle",
+               "npnf203.xml#vi.xii": "W. H. Fremantle",
                "npnf110.xml#iii": "George Prevost; revised by M. B. Riddle",
                "npnf111.xml#vi": "J. Walker, J. Sheppard and H. Browne; revised by George B. "
                                  "Stevens",

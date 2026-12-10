@@ -839,3 +839,8 @@ Sources: Quasten vol. II, read in the Spanish edition, *Patrología* I (BAC 1961
 Sources: Sellar's introduction and Bede's own last chapter (V 24) in the volume.
 
 **Rule A.** Bede is a Doctor (Leo XIII, 1899): limit 2 passes his works. The History is his and finished in 731, as he says in V 24. The Continuation printed after its closing prayer is annals continued by a later hand; the editor's note over it reports Plummer's view that the entries for 731 to 734 may be Bede's own. It is left out with that note (provisional, NEEDS-CARTER).
+## Addendum (5.6a, 8 Dec 2026): Jerome, Gennadius and Pope Anastasius I (NPNF2-03)
+
+Sources: Quasten vol. IV, read in the Spanish edition, *Patrología* III (BAC 1981): Jerome's *De viris illustribus* compiled in 393 (pp. 268-269), the three books *Contra Rufinum* of 401 and 402 (pp. 282-283), Gennadius writing between 477 and 494 (pp. 307-308); the volume's notes.
+
+**Rule A.** Jerome is a Doctor: limit 2 passes both works. Gennadius of Marseilles is named in no Church act and is presumed in communion. Anastasius I wrote as pope (399 to 401). Theodoret's History, Dialogues and Letters and Rufinus's works, also in the volume, wait for Carter's rule A call on both writers and are not built.

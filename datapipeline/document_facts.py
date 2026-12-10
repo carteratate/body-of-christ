@@ -344,6 +344,11 @@ FATHERS_DATES = {
     # Homilies on the Psalms after his return. John of Damascus's Exposition, the third part
     # of the Fount of Knowledge, dedicated to Cosmas, bishop of Maiuma from about 743; John
     # died before 754 (Schaff-Herzog).
+    # NPNF2-03 (5.6a): Quasten vol. IV, read in the Spanish edition (Patrología III).
+    _CF + "npnf203/v.iii": (393, "393", "III (Spanish), Jerome, pp. 268-269"),
+    _CF + "npnf203/v.iv": (477, "between 477 and 494", "III (Spanish), pp. 307-308"),
+    _CF + "npnf203/vi.x": (401, "401", "NPNF2-03, the editor's note over the letter"),
+    _CF + "npnf203/vi.xii": (401, "401 and 402", "III (Spanish), Jerome, pp. 282-283"),
     _CF + "npnf209/ii.iv.ii": (359, "early 359", "III (Spanish), Hilary of Poitiers, pp. 50-51"),
     _CF + "npnf209/ii.v.ii": (356, "c. 356 to 360", "III (Spanish), Hilary of Poitiers, "
                                                    "pp. 46-49"),
@@ -497,6 +502,8 @@ FATHERS_GENRES = {
     _CF + "npnf209/ii.vi.ii": "commentary",
     _CF + "npnf209/iii.iv": "treatise",
     _CF + "bede-history/v": "other",
+    _CF + "npnf203/v.iii": "other", _CF + "npnf203/v.iv": "other",
+    _CF + "npnf203/vi.x": "letter", _CF + "npnf203/vi.xii": "treatise",
     # NPNF2-05 (5.6a part 2): the treatises addressed to one person (To Eustathius, To
     # Ablabius, To Simplicius, On Pilgrimages) are letters; On the Soul and the Resurrection
     # is a dialogue.
@@ -697,6 +704,10 @@ TRANSLATION_BY_KEY = {
     "church-fathers/npnf204.xml#xvi.ii": "H. Ellershaw (1892)",
     **{f"church-fathers/npnf204.xml#{k}": _BURGESS for k in ("xxv.iii.ii", "xxv.iii.iii")},
     # NPNF2-09 (5.6a part 2): Sanday's preface names each work's translator.
+    "church-fathers/npnf203.xml#v.iii": "Ernest Cushing Richardson (1892)",
+    "church-fathers/npnf203.xml#v.iv": "Ernest Cushing Richardson (1892)",
+    "church-fathers/npnf203.xml#vi.x": "W. H. Fremantle (1892)",
+    "church-fathers/npnf203.xml#vi.xii": "W. H. Fremantle (1892)",
     "church-fathers/npnf209.xml#ii.iv.ii": "L. Pullan (1899)",
     "church-fathers/npnf209.xml#ii.v.ii": "E. W. Watson, with E. N. Bennett and S. C. Gayford "
                                           "(1899)",

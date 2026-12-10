@@ -5150,5 +5150,33 @@
   "div": "vi.vii.xvii",
   "title": "Elucidations.",
   "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf203.xml",
+  "div": "vi.xii.i.i",
+  "title": "The editor's preface and summary to Book I of Jerome's Apology against Rufinus",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf203.xml",
+  "div": "vi.xii.ii.i",
+  "title": "Summary of the Chapters (Book II of Jerome's Apology against Rufinus)",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf203.xml",
+  "div": "vi.xii.iii.i",
+  "title": "The editor's preface and summary to Book III of Jerome's Apology against Rufinus",
+  "item": "5.6a"
+ },
+ {
+  "collection": "church-fathers",
+  "file": "npnf203.xml",
+  "div": "v.iv.i",
+  "title": "List of the Authors whom Gennadius added, after the Death of the Blessed Jerome (in a few manuscripts only)",
+  "item": "5.6a"
  }
 ]

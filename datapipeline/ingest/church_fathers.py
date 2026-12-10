@@ -33,7 +33,7 @@ from ingest.common import (_block_text, _build_parent_map, _cf_skippable, _strip
 from ingest.editorial import (PLAIN_CALLERS, RULE_LINE, Editor, Removed, _cut_brackets, _norm,
                                _record, span_sha1, strip_editorial_lines)
 from ingest.editorial_keep import QuoteEdit, kept_quotes
-from ingest import anf03, bede, npnf110, npnf204, npnf205, npnf206, npnf209, npnf211, stromata_chadwick
+from ingest import anf03, bede, npnf110, npnf203, npnf204, npnf205, npnf206, npnf209, npnf211, stromata_chadwick
 from ingest.thml_doc import (LABEL_MAX_CHARS, ChapterPlan, _chapter_label, _clip,
                              distinct_titles, make_doc)
 
@@ -391,6 +391,11 @@ NPNF_WORKS = {
     # Bede's own preface, the dedication to King Ceolwulf.
     "bede-history.xml": (NpnfWork("v", "Bede", "The Ecclesiastical History of the English Nation",
                                   style="bede"),),
+    # NPNF2-03 (5.6a, from the expansion sweep's section 5): Jerome's and Gennadius's Lives
+    # of Illustrious Men, Jerome's Apology against Rufinus and Pope Anastasius's letter on
+    # Rufinus (`ingest.npnf203`); Theodoret and Rufinus wait for Carter's rule A call.
+    npnf203.FILE: tuple(NpnfWork(div, author, title, skip=npnf203.SKIP, style="npnf203")
+                        for div, title, author in npnf203.WORKS),
     "dionysius-works.xml": tuple(
         NpnfWork(div, "Pseudo-Dionysius", title, skip=frozenset({"i.ii.xiv"}),
                  style="dionysius", letters=div == "i.iv")
@@ -1906,6 +1911,14 @@ def _bede_head(filename, elem, parent_map=None) -> _Head:
     return _Head(f"{book}, {number}" if book.startswith("Book") else number, title, [])
 
 
+
+
+def _npnf203_head(filename, elem, parent_map=None) -> _Head:
+    """A chapter's head in NPNF2-03 (`ingest.npnf203.head`)."""
+    h = npnf203.head(elem, parent_map)
+    return _Head(h.number, h.title, list(h.lines), list(h.notes))
+
+
 def _dionysius_head(filename, elem, parent_map=None) -> _Head:
     blocks = [b for b in direct_blocks(elem) if _text(b)]
     lines = [b for b in blocks if b.get("class") in _DIONYSIUS_LINE_CLASSES]
@@ -2974,7 +2987,7 @@ def _jerome_head(filename, elem, parent_map=None) -> _Head:
 _HEADS = {"cassian": _cassian_head, "nyssa": _nyssa_head, "hilary": _hilary_head, "jerome": _jerome_head, "ephrem": _ephrem_head, "athanasius": _athanasius_head, "basil": _basil_head, "lectures": _lecture_head, "orations": _oration_head,
           "letters207": _letter207_head, "ambrose": _ambrose_head, "leo": _leo_head,
           "pastoral": _pastoral_head, "register": _register_head,
-          "chrysostom": _chrysostom_head, "dionysius": _dionysius_head, "anf09": _anf09_head, "anf03": _anf03_head, "bede": _bede_head,
+          "chrysostom": _chrysostom_head, "dionysius": _dionysius_head, "anf09": _anf09_head, "anf03": _anf03_head, "bede": _bede_head, "npnf203": _npnf203_head,
           "homilies": _homily_head, "augustine-letters": _augustine_letter_head,
           "augustine-treatise": _augustine_treatise_head,
           "augustine-sermons": _augustine_sermon_head,
@@ -3023,9 +3036,10 @@ def _npnf_document(filename, w: NpnfWork, work, parent_map):
     quotes = [q for q in kept_quotes(filename) if q.div in divs]
     editor.quotes = {q.anchor: q for q in quotes}
     order = {e.get("id"): k for k, e in enumerate(work.iter()) if e.get("id")}
-    if w.style in ("athanasius", "nyssa") and any(c.tag in ("p", "verse") for c in work):
-        # NPNF2-04 and NPNF2-05 print some works as one div: its own text is the first
-        # chapter.
+    if w.style in ("athanasius", "nyssa", "npnf203") and any(c.tag in ("p", "verse")
+                                                            for c in work):
+        # NPNF2-04, NPNF2-05 and NPNF2-03 print some works as one div: its own text is the
+        # first chapter.
         items.insert(0, (None, work))
     pending = sorted(quotes, key=lambda q: order[q.div])
     for _, elem in items:

@@ -115,8 +115,8 @@ def test_split_passages_have_complete_reader_boundaries():
     # Soliloquies (NPNF1-07); 254 with the Expositions on the Psalms (NPNF1-08); 258 with Vincent's Commonitory and Cassian's three works (NPNF2-11); 263 with Sulpicius Severus's four works and the
     # Pseudo-Sulpician letters (two more, the Pelagian letters to Claudia, are built only to
     # be recorded as left out); 265 with ANF IX's Aristides and Scillitan martyrs; 278 with ANF III's Tertullian (eleven works, the Passion of
-    # Perpetua and Felicitas, Against All Heresies); 279 with Bede's Ecclesiastical History (Sellar).
-    assert len(docs) == 279
+    # Perpetua and Felicitas, Against All Heresies); 279 with Bede's Ecclesiastical History (Sellar); 283 with NPNF2-03's Jerome, Gennadius and Anastasius.
+    assert len(docs) == 283
     for doc in docs:
         groups = defaultdict(list)
         for passage in doc.passages:
@@ -2281,3 +2281,33 @@ def test_bede_builds_the_history_without_the_editors_matter(bede):
     assert bede.passages[0].content.startswith("To the most glorious king Ceolwulf.")
     assert "And fruitful Britain noble Alban rears." in text      # Fortunatus's line, I 7
     assert "[pg" not in text
+@pytest.fixture(scope="module")
+def npnf203_docs():
+    return {d.metadata["source_key"].split("#")[1]: d
+            for d in build_documents(os.path.join(_SRC, "npnf203.xml"))}
+
+
+def test_npnf203_builds_jerome_gennadius_and_anastasius(npnf203_docs):
+    from ingest import npnf203
+    assert set(npnf203_docs) == {div for div, _, _ in npnf203.WORKS}
+    authors = {k: d.author for k, d in npnf203_docs.items()}
+    assert authors == {"v.iii": "Jerome", "v.iv": "Gennadius of Marseilles",
+                       "vi.x": "Pope Anastasius I", "vi.xii": "Jerome"}
+    # Theodoret's and Rufinus's works wait for the rule A call: none is read.
+    lives = npnf203_docs["v.iii"]
+    labels = list(dict.fromkeys(p.chapter_label for p in lives.passages))
+    assert labels[2] == "Chapter I. Simon Peter" and labels[-1].startswith("Chapter CXXXV.")
+    apology = npnf203_docs["vi.xii"]
+    labels = list(dict.fromkeys(p.chapter_label for p in apology.passages))
+    assert labels[1].startswith("Book I, Chapter 2. Others have translated Origen")
+    assert labels[-1].startswith("Book III, Chapter 44.")
+    # Book II's numbers carry on after the chapters the volume gives only as a note.
+    book2 = [label for label in labels if label.startswith("Book II,")]
+    assert book2[-1].startswith("Book II, Chapter 35.")
+    text = "\n".join(p.content for p in apology.passages)
+    # The editor's matter opening each book is not read.
+    assert "Summary of the Chapters" not in text and "The two first books formed" not in text
+    assert "The documents which Jerome had before him" not in text
+    letter = npnf203_docs["vi.x"].passages
+    assert letter[0].content.startswith("1. The kind words of approval")
+    assert "was written in the year 401" not in "\n".join(p.content for p in letter)

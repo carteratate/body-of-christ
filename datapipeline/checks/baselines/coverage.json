@@ -744,10 +744,10 @@
    "covered_chars": 1220760,
    "pct": 100.0
   },
-  "church-fathers/bede-history.xml": {
-   "body_chars": 608540,
-   "covered_chars": 597483,
-   "pct": 98.18
+  "church-fathers/npnf203.xml": {
+   "body_chars": 432890,
+   "covered_chars": 432797,
+   "pct": 99.98
   },
   "church-fathers/anf09.xml": {
    "body_chars": 112191,
@@ -3458,6 +3458,11 @@
    "body_chars": 260242,
    "covered_chars": 260242,
    "pct": 100.0
+  },
+  "church-fathers/bede-history.xml": {
+   "body_chars": 608540,
+   "covered_chars": 597483,
+   "pct": 98.18
   },
   "church-fathers/anf03.xml": {
    "body_chars": 838240,
