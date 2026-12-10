@@ -23605,6 +23605,44 @@
   "added_on": "2026-11-10"
  },
  {
+  "id": "rm-21301",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "3b342bf7-959d-554f-adf0-09815253906c",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 3
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-21306",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "3b342bf7-959d-554f-adf0-09815253906c",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 39
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
   "id": "rm-15538",
   "scope": "class",
   "collection": "church-fathers",
@@ -25281,6 +25319,27 @@
   "added_on": "2026-11-01",
   "closed_by": "3.1",
   "closed_on": "2026-11-15"
+ },
+ {
+  "id": "rm-21304",
+  "scope": "document",
+  "collection": "church-fathers",
+  "document_id": "4af24b8e-0c9f-5e64-babf-fe8ddde1f264",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-a",
+  "detail": "Rule A, limit 1: the letter to Claudia on the Last Judgment, transmitted among Sulpicius Severus's doubtful letters (Halm, CSEL 1, 219-223), is among the writings close to Pelagius (Quasten, Patrología III (BAC 1981), p. 563, after Greshake, Gnade als konkrete Freiheit (1972), pp. 311-312). Left out by Carter's decision of 7 Dec 2026 (docs/research/R1-rule-a-dating.md, 5.6a addendum (Sulpicius Severus, NPNF2-11)).",
+  "tombstone": "Removed because scholars assign this letter to Pelagius or his circle, whom the Church condemned by name, and TheoCorpus leaves out every work of an author it has condemned by name.",
+  "church_act": {
+   "issuer": "Pope Zosimus",
+   "date": "0418-06-01",
+   "act": "Epistula tractoria, condemning Pelagius and Caelestius by name",
+   "citation": "Denzinger-Hünermann 231"
+  },
+  "span": null,
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
  },
  {
   "id": "rm-0039",
@@ -38964,6 +39023,25 @@
   "added_on": "2026-11-10"
  },
  {
+  "id": "rm-21309",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "7f8a846e-2192-584e-b306-1e1effc1f83d",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 151
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
   "id": "rm-13646",
   "scope": "class",
   "collection": "church-fathers",
@@ -39408,6 +39486,44 @@
   "added_on": "2026-12-04"
  },
  {
+  "id": "rm-21302",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "80f9c905-264e-598c-8e55-9751e5f11960",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 27
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-21305",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "80f9c905-264e-598c-8e55-9751e5f11960",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 43
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
   "id": "rm-5032",
   "scope": "document",
   "anchor": null,
@@ -39569,6 +39685,25 @@
   "span": {
    "sha1": "2bd70398d83239905559eb494e80cc4ec0292fa7",
    "excerpt": "[LVI.]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-21307",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "8582ded9-87e8-5c26-a334-82dcbce41ff9",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 56
   },
   "judgment": null,
   "added_by": "5.6a",
@@ -41648,6 +41783,27 @@
   "judgment": "600.) I have been unable to get a copy of the work of John de Soynes on Montanism, which possibly throws some light upon the Dialogue with Proclus, attributed to him by Photius.",
   "added_by": "1.8a",
   "added_on": "2026-11-10"
+ },
+ {
+  "id": "rm-21303",
+  "scope": "document",
+  "collection": "church-fathers",
+  "document_id": "8eb9ef4c-61e3-5ab1-bc34-ef2ecd2b9795",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-a",
+  "detail": "Rule A, limit 1: the letter to Claudia on virginity, transmitted among Sulpicius Severus's doubtful letters (Halm, CSEL 1, 224-250), is among Pelagius's certain works (Quasten, Patrología III (BAC 1981), pp. 562-563, after Greshake, Gnade als konkrete Freiheit (1972), pp. 311-312; Plinval). Left out by Carter's decision of 7 Dec 2026 (docs/research/R1-rule-a-dating.md, 5.6a addendum (Sulpicius Severus, NPNF2-11)).",
+  "tombstone": "Removed because scholars assign this letter to Pelagius or his circle, whom the Church condemned by name, and TheoCorpus leaves out every work of an author it has condemned by name.",
+  "church_act": {
+   "issuer": "Pope Zosimus",
+   "date": "0418-06-01",
+   "act": "Epistula tractoria, condemning Pelagius and Caelestius by name",
+   "citation": "Denzinger-Hünermann 231"
+  },
+  "span": null,
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
  },
  {
   "id": "rm-17978",
@@ -72734,6 +72890,25 @@
   "judgment": null,
   "added_by": "1.10b",
   "added_on": "2026-11-01"
+ },
+ {
+  "id": "rm-21308",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "f70693e9-e932-53cd-9447-a3456e8147f8",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 15
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
  },
  {
   "id": "rm-2067",
