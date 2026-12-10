@@ -481,6 +481,9 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
     # Pseudo-Sulpicius), as Ephrem's dialogue poems.
     "Not by Sulpicius Severus: letters later transmitted under his name.": (caution(
         "authorship", "Letters later transmitted among the works of Sulpicius Severus."),),
+    # 5.6a: ANF IX (the header names Anonymous), as the Acts of Justin.
+    "The record of the martyrs' trial at Carthage, 17 July 180.": (overview(
+        "The record of the martyrs' trial at Carthage, 17 July 180."),),
     # 5.6a part 2: NPNF2-04 (the header names Pseudo-Athanasius or Anonymous).
     "Not by Athanasius. Schwartz proposed Eustathius of Antioch; Scheidweiler, Marcellus "
     "of Ancyra.": (caution("authorship", "Schwartz proposed Eustathius of Antioch as the "

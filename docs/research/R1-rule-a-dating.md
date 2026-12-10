@@ -783,6 +783,13 @@ Pope Sixtus III's words in Commonitory XXXII are 55.5% of their paragraph inside
 **Authenticity.** Quasten doubts none of the four works. Castor's letter to Cassian (PL 49, 53-54) is not authentic but is not in the volume; the *Objectiones Vincentianae* are lost and not his.
 
 **Dates.** Quasten: the Institutes before the Conferences, both between 420 and 430 (p. 616), so the Institutes before the Conferences' first part, which followed Castor's death in 425 or 426: between 420 and 426; the Conferences' first part after Castor's death in 425 or 426, the second finished in 427, the third 428-429 (p. 619); On the Incarnation 430 (p. 621); the Commonitory 434 (p. 663).
+## Addendum (5.6a, 7 Dec 2026): Aristides and the Scillitan martyrs (ANF IX)
+
+Sources: Quasten vol. I, read in the Spanish edition, *Patrología* I (BAC 1961; archive.org `QUASTENPatrologaI`), Aristides of Athens, pp. 192-195, and the Acts of the Scillitan martyrs, p. 180.
+
+**Rule A.** Aristides: "a man faithful in the profession of our religion" (Eusebius, HE IV 3, 3), an Athenian philosopher who addressed his Apology to Hadrian; no council or pope names him. The Scillitan Acts: the official record of the trial at Carthage, on 17 July 180, of Speratus and his companions (six tried; the sentence names twelve, all executed), the oldest dated Latin document of the African Church; an unknown recorder, presumed in communion. Include both.
+
+**Texts.** The Apology survives complete only in the Syriac (translated about 350; the Sinai manuscript of the sixth or seventh century), and in Greek as reworked into the romance of Barlaam and Joasaph, which Dölger gives to John Damascene (Quasten p. 193); papyrus fragments of the original Greek cover chapters 5-6 and 15-16. The Syriac is built; the Barlaam Greek is not (one copy; provisional, 7 Dec 2026).
 
 ## Addendum (5.6a part 2, 7 Dec 2026): Sulpicius Severus (NPNF2-11)
 

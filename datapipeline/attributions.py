@@ -626,6 +626,16 @@ WORKS[("church-fathers/npnf211/iv.iv", "iv.v.iv")] = {
              "by the Church: the Second Council of Orange (529) taught that even the "
              "beginning of faith is God's gift.",
     "basis": f"Quasten, Patrología III (BAC 1981), pp. 620, 626-627; {R1_CASSIAN}"}
+# ANF IX (5.6a): Aristides's Apology (Eusebius, HE IV 3; the Syriac found by Rendel
+# Harris, 1889) and the Acts of the Scillitan martyrs, an anonymous record.
+R1_ANF09 = f"{R1}, 5.6a addendum (Aristides and the Scillitan martyrs, ANF IX)"
+DOCUMENTS["church-fathers/anf09/xiii"] = {
+    "certainty": "genuine",
+    "basis": f"Quasten, Patrología I (BAC 1961), pp. 192-195; {R1_ANF09}"}
+DOCUMENTS["church-fathers/anf09/xiv"] = {
+    "certainty": "anonymous",
+    "attribution_note": "The record of the martyrs' trial at Carthage, 17 July 180.",
+    "basis": f"Quasten, Patrología I (BAC 1961), p. 180; {R1_ANF09}"}
 
 # The Creed of Nicaea Letter 125 quotes in Greek is cut under rule E
 # (`ingest.church_fathers.NOT_ENGLISH`).
