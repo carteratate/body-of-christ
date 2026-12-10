@@ -36,7 +36,7 @@ from bs4 import BeautifulSoup, Comment, NavigableString, Tag
 
 from checks.language import latin_runs, mostly_foreign
 from ingest import theologians
-from ingest import npnf204
+from ingest import anf03, npnf204, npnf211
 from ingest.papal_common import (CONTENTS_HEADING, PUBLICATION_NOTE, TRANSLATION_NOTE,
                                  contents_line, signed_notes)
 from ingest.church_fathers import (_NPNF_CARRIED, _ORDER_MARKED, _REPLACED_WORKS, REPLACING_WORKS,
@@ -279,8 +279,9 @@ VOLUME_SCOPE = {f"../{theologians.SOURCE_DIR}/anselm-devotions.xml": theologians
                                 "v.iv", "v.v", "v.vi"),
                 "npnf105.xml": ("x", "xi", "xii", "xiii", "xiv", "xv", "xvi", "xvii", "xviii",
                                 "xix", "xx", "xxi.ii", "xxi.iii"),
-                "npnf106.xml": ("v", "vi", "vii"),
-                "npnf204.xml": ("vii.ii", *npnf204.DIVS), "anf09.xml": ("xii.iv",),
+                "npnf106.xml": ("v", "vi", "vii"), "npnf107.xml": ("iii", "iv", "v"),
+                "npnf108.xml": ("ii",),
+                "npnf204.xml": ("vii.ii", *npnf204.DIVS), "anf09.xml": ("xii.iv", "xiii.iv", "xiv.iii"),
                 "npnf207.xml": ("ii", "iii", "iv"),
                 "npnf208.xml": ("vii", "viii", "ix"),
                 "npnf210.xml": ("iv.i", "iv.ii", "iv.iii", "iv.iv", "iv.v", "iv.vi", "iv.vii",
@@ -295,6 +296,8 @@ VOLUME_SCOPE = {f"../{theologians.SOURCE_DIR}/anselm-devotions.xml": theologians
                 "npnf205.xml": ("viii.i", "viii.ii", "viii.iii", "viii.iv", "viii.v", "viii.vi",
                                 "ix.ii", "ix.iii", "ix.iv", "x.ii", "x.iii", "xi.ii", "xii.ii",
                                 "xii.iii", "xiii"),
+                "npnf211.xml": npnf211.SOURCE_DIVS,
+                "anf03.xml": tuple(div for div, _, _ in anf03.WORKS),
                 "dionysius-works.xml": ("i.ii", "i.iii", "i.iv", "iii.ii", "iii.iii"),
                 "bede-history.xml": ("v",)}
 
@@ -349,6 +352,14 @@ def thml_units(path: str, source_file: str | None = None) -> list[SourceUnit]:
     excluded = {d for f, d in excluded_divs() if f == source_file}
     # 5.6b's headings and editors' paragraphs inside the author's chapters.
     class_regions, heading_divs, paragraph_regions = theologians.not_body(source_file)
+    # NPNF2-11 prints each chapter's number and title lines as paragraphs, which the label
+    # carries (`ingest.npnf211.LINE_CLASSES`).
+    if source_file == npnf211.FILE:
+        class_regions = {**class_regions, **{c: "heading" for c in npnf211.LINE_CLASSES}}
+    # ANF III prints each work's and chapter's head lines as paragraphs, which the label
+    # carries (`ingest.anf03.LINE_CLASSES`).
+    if source_file == anf03.FILE:
+        class_regions = {**class_regions, **{c: "heading" for c in anf03.LINE_CLASSES}}
     quotes = {}
     for q in kept_quotes(source_file):
         quotes.setdefault(q.first, []).append(q)
