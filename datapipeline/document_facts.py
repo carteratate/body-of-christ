@@ -351,6 +351,9 @@ FATHERS_DATES = {
     # Homilies on the Psalms after his return. John of Damascus's Exposition, the third part
     # of the Fount of Knowledge, dedicated to Cosmas, bishop of Maiuma from about 743; John
     # died before 754 (Schaff-Herzog).
+    # NPNF2-02 (5.6a): the editors' introductions.
+    _CF + "npnf202/ii": (439, "after 439", "NPNF2-02, Zenos's introduction"),
+    _CF + "npnf202/iii": (443, "about 443 to 444", "NPNF2-02, Hartranft's introduction"),
     # NPNF2-03 (5.6a): Quasten vol. IV, read in the Spanish edition (Patrología III).
     _CF + "npnf203/v.iii": (393, "393", "III (Spanish), Jerome, pp. 268-269"),
     _CF + "npnf203/v.iv": (477, "between 477 and 494", "III (Spanish), pp. 307-308"),
@@ -509,7 +512,9 @@ FATHERS_GENRES = {
                                   # 5.6a, NPNF2-04: the Life of Antony, the History of the
                                   # Arians, the Historia Acephala and the Festal Index.
                                   "npnf204/xvi.ii", "npnf204/xx.ii", "npnf204/xxv.ii.ii",
-                                  "npnf204/xxv.iii.ii")},
+                                  "npnf204/xxv.iii.ii",
+                                  # 5.6a, NPNF2-02: the histories of Socrates and Sozomen.
+                                  "npnf202/ii", "npnf202/iii")},
     # NPNF2-09 (5.6a part 2): De Synodis is a letter to the bishops of Gaul and Britain;
     # the Homilies on the Psalms are Hilary's commentary.
     _CF + "npnf209/ii.iv.ii": "letter",
@@ -721,6 +726,8 @@ TRANSLATION_BY_KEY = {
     "church-fathers/npnf204.xml#xvi.ii": "H. Ellershaw (1892)",
     **{f"church-fathers/npnf204.xml#{k}": _BURGESS for k in ("xxv.iii.ii", "xxv.iii.iii")},
     # NPNF2-09 (5.6a part 2): Sanday's preface names each work's translator.
+    "church-fathers/npnf202.xml#ii": "revised by A. C. Zenos (1890)",
+    "church-fathers/npnf202.xml#iii": "revised by Chester D. Hartranft (1890)",
     "church-fathers/npnf203.xml#v.iii": "Ernest Cushing Richardson (1892)",
     "church-fathers/npnf203.xml#v.iv": "Ernest Cushing Richardson (1892)",
     "church-fathers/npnf203.xml#vi.x": "W. H. Fremantle (1892)",

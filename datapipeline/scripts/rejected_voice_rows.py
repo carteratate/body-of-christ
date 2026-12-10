@@ -29,25 +29,27 @@ from publication import SOURCE_BUILDS, build  # noqa: E402
 from registry import rejected_voice as rv  # noqa: E402
 
 
-def updated_rows(rows: list[dict], wanted: dict[tuple[str, str], str],
+def updated_rows(rows: list[dict], wanted: dict[tuple[str, str], str | tuple[str, str]],
                  documents: set[str]) -> tuple[list[dict], int]:
     """`rows` with the role and label set on every wanted passage, and how many rows
-    changed. ValueError for a wanted passage with no row, or a row of a listed document
-    with the role outside every range."""
+    changed. `wanted` maps a passage to its label (the rejected voice) or to (voice,
+    label). ValueError for a wanted passage with no row, or a row of a listed document
+    with either voice outside every range."""
+    wanted = {k: v if isinstance(v, tuple) else (rv.VOICE, v) for k, v in wanted.items()}
     by_key = {(r["document_id"], r["anchor"]): r for r in rows}
     missing = sorted(k for k in wanted if k not in by_key)
     if missing:
         raise ValueError(f"no registry row for {missing}; reconcile the registry first")
     stray = sorted((r["document_id"], r["anchor"]) for r in rows
-                   if r["document_id"] in documents and r.get("voice") == rv.VOICE
+                   if r["document_id"] in documents and r.get("voice") in rv.RANGE_VOICES
                    and (r["document_id"], r["anchor"]) not in wanted)
     if stray:
-        raise ValueError(f"rows carry the rejected voice outside every range: {stray}")
+        raise ValueError(f"rows carry a voice outside every range: {stray}")
     out, changed = [], 0
     for r in rows:
-        label = wanted.get((r["document_id"], r["anchor"]))
-        if label is not None and (r.get("voice"), r.get("unit_label")) != (rv.VOICE, label):
-            r = {**r, "voice": rv.VOICE, "unit_label": label}
+        want = wanted.get((r["document_id"], r["anchor"]))
+        if want is not None and (r.get("voice"), r.get("unit_label")) != want:
+            r = {**r, "voice": want[0], "unit_label": want[1]}
             changed += 1
         out.append(r)
     return out, changed
@@ -65,12 +67,12 @@ def main(argv: list[str] | None = None) -> int:
     if problems:
         print("\n".join(problems), file=sys.stderr)
         return 1
-    wanted: dict[tuple[str, str], str] = {}
+    wanted: dict[tuple[str, str], tuple[str, str]] = {}
     documents = {}
     for collection in sorted({r.collection for r in ranges}):
         built = build(collection, source_adapters=SOURCE_BUILDS, registry=reg)
         documents.update({d.id: d for d in built})
-        wanted.update(rv.labels(built, [r for r in ranges if r.collection == collection]))
+        wanted.update(rv.voiced(built, [r for r in ranges if r.collection == collection]))
     rows, changed = updated_rows(reg.passages, wanted, {r.document_id for r in ranges})
     for r in ranges:
         print(f"{r.title}, {r.first_anchor} to {r.last_anchor}: "

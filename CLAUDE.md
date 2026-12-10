@@ -262,7 +262,9 @@ or deleting a migration already on `master` fails unless the file says
   `source_credit`, `clavis_ref`, `superseded_by`/`superseded_note`). Works inside one
   document (D6): `document_works`, and `chunks.work_key`. Passage fields on `chunks`:
   `searchable` (default true), `language` (NULL = English), `passage_author`, `voice`
-  (NULL or `rejected`), `note`, and `superseded_by` for a history passage, which is never
+  (NULL, `rejected`, or `condemned` from 0050: a condemned writer's document a history
+  records, captioned "<label> · by a writer the Church condemned; recorded by <author>"),
+  `note`, and `superseded_by` for a history passage, which is never
   searchable. **Retirement** (D3): `retired_at` on both tables; a retired passage must sit
   at position ≤ −1,000,000, and `refresh_document_outline` and the outline trigger now
   ignore and react to retired rows. `corpus_tombstones` (reason CHECK = registry
@@ -306,7 +308,7 @@ or deleting a migration already on `master` fails unless the file says
   Passage occurrence carrying a private source snapshot, so corpus pruning can remove the
   live chunk without erasing authored work. Update this entry when the migration lands.
 
-Migrations 0001–0034, 0036–0038 and 0040–0049 are committed (0044 and 0045 were applied on 16 Nov 2026; 0047 and 0046, which widened `documents_collection_check` to the new keys for 5.1b.3, on 23 Nov 2026; 0048, 5.1b.4's narrowing of that constraint to the eight keys, on 24 Nov 2026, ledger `20261125025359`, after the zero-old-keys count read 0 everywhere, Qdrant included; 0049, which adds `roman-curia` to that constraint for 5.3a, on 26 Nov 2026, ledger `20261127022446`, with Carter's approval); `0035_studies.sql` is drafted only (see above). **0039 is unused:** it was reserved for corpus-cleanup item 2.2a (#178), which landed as 0042/0043 so that it runs after the tables staging mirrors (Carter, 2 Nov 2026); the parked `feat/roman-curia-collection` branch's own 0039 became 0049 in 5.3a. **Two identity collisions exist — `0026_compare_runs_pricing` / `0026_guest_onboarding_continuity`, and `0027_reading_progress` / `0027_guest_transfer_readiness`.** All four hold live schema, and the two members of each pair touch disjoint tables, so order within a pair does not matter. Audit the Supabase migration ledger before renaming any of them.
+Migrations 0001–0034, 0036–0038 and 0040–0050 are committed (0050, which widens `chunks_voice_check` to the `condemned` voice for 5.6a's NPNF2-02, **applied to production on 10 Dec 2026**, ledger `20261210020304`, with Carter's approval; 0044 and 0045 were applied on 16 Nov 2026; 0047 and 0046, which widened `documents_collection_check` to the new keys for 5.1b.3, on 23 Nov 2026; 0048, 5.1b.4's narrowing of that constraint to the eight keys, on 24 Nov 2026, ledger `20261125025359`, after the zero-old-keys count read 0 everywhere, Qdrant included; 0049, which adds `roman-curia` to that constraint for 5.3a, on 26 Nov 2026, ledger `20261127022446`, with Carter's approval); `0035_studies.sql` is drafted only (see above). **0039 is unused:** it was reserved for corpus-cleanup item 2.2a (#178), which landed as 0042/0043 so that it runs after the tables staging mirrors (Carter, 2 Nov 2026); the parked `feat/roman-curia-collection` branch's own 0039 became 0049 in 5.3a. **Two identity collisions exist — `0026_compare_runs_pricing` / `0026_guest_onboarding_continuity`, and `0027_reading_progress` / `0027_guest_transfer_readiness`.** All four hold live schema, and the two members of each pair touch disjoint tables, so order within a pair does not matter. Audit the Supabase migration ledger before renaming any of them.
 
 `chunks.content_embedding` and `chunks.annotation_embedding` exist but are **unused** —
 NULL in every row, and no pgvector operator (`<=>`, `<->`, `<#>`) appears anywhere in the

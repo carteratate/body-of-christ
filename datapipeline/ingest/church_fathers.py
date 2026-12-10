@@ -33,7 +33,7 @@ from ingest.common import (_block_text, _build_parent_map, _cf_skippable, _strip
 from ingest.editorial import (PLAIN_CALLERS, RULE_LINE, Editor, Removed, _cut_brackets, _norm,
                                _record, span_sha1, strip_editorial_lines)
 from ingest.editorial_keep import QuoteEdit, kept_quotes
-from ingest import anf03, bede, npnf110, npnf203, npnf204, npnf205, npnf206, npnf209, npnf211, stromata_chadwick
+from ingest import anf03, bede, npnf110, npnf202, npnf203, npnf204, npnf205, npnf206, npnf209, npnf211, stromata_chadwick
 from ingest.thml_doc import (LABEL_MAX_CHARS, ChapterPlan, _chapter_label, _clip,
                              distinct_titles, make_doc)
 
@@ -369,6 +369,10 @@ NPNF_WORKS = {
     # Names (i.ii.xiv), the Syriac liturgy he appends, his essay on genuineness and the
     # appendices are not read. The letters keep the volume's title, so Basil's "Letters"
     # is not renamed.
+    # NPNF2-02 (5.6a, from the expansion sweep's section 5): the Ecclesiastical Histories of
+    # Socrates and Sozomen (`ingest.npnf202`).
+    npnf202.FILE: tuple(NpnfWork(div, author, title, skip=npnf202.SKIP, style="npnf202")
+                        for div, title, author in npnf202.WORKS),
     # ANF IX (1896): two of its remains (5.6a, from the expansion sweep's section 5), each
     # printed as one div after the editors' title page and introduction, which are not
     # read. Aristides's Apology is built from the Syriac only: the Greek beside it is the
@@ -1868,6 +1872,13 @@ _CAPUT = re.compile(r"^Caput ([IVXLC]+)$", re.IGNORECASE)
 _DIONYSIUS_LETTER = re.compile(r"^Letter ([IVXLC]+)\.\s*(.*)$")
 
 
+def _npnf202_head(filename, elem, parent_map=None) -> _Head:
+    """A chapter's head in NPNF2-02 (`ingest.npnf202.head`), or as `npnf202.prepare` set
+    it for a chapter cut at a quoted document."""
+    h = npnf202.HEADS.get(elem.get("id")) or npnf202.head(elem, parent_map)
+    return _Head(h.number, h.title, list(h.lines), list(h.notes))
+
+
 # ANF IX's single-div works: the lines over the text (the work's title, the editors'
 # "Translated from the Syriac.", a rule line, the Syriac's "Aristedes." line), which the
 # label carries; the text starts at the first paragraph in another class.
@@ -2989,7 +3000,7 @@ def _jerome_head(filename, elem, parent_map=None) -> _Head:
 _HEADS = {"cassian": _cassian_head, "nyssa": _nyssa_head, "hilary": _hilary_head, "jerome": _jerome_head, "ephrem": _ephrem_head, "athanasius": _athanasius_head, "basil": _basil_head, "lectures": _lecture_head, "orations": _oration_head,
           "letters207": _letter207_head, "ambrose": _ambrose_head, "leo": _leo_head,
           "pastoral": _pastoral_head, "register": _register_head,
-          "chrysostom": _chrysostom_head, "dionysius": _dionysius_head, "anf09": _anf09_head, "anf03": _anf03_head, "bede": _bede_head, "npnf203": _npnf203_head,
+          "chrysostom": _chrysostom_head, "dionysius": _dionysius_head, "anf09": _anf09_head, "anf03": _anf03_head, "bede": _bede_head, "npnf203": _npnf203_head, "npnf202": _npnf202_head,
           "homilies": _homily_head, "augustine-letters": _augustine_letter_head,
           "augustine-treatise": _augustine_treatise_head,
           "augustine-sermons": _augustine_sermon_head,
@@ -3105,6 +3116,16 @@ def _npnf_document(filename, w: NpnfWork, work, parent_map):
                 work_label=npnf209.HEADS[npnf209.CONTINUES[eid]].number,
                 any_length=True, headings=marks)))
             continue
+        if w.style == "npnf202" and eid in npnf202.PARTS:
+            # A document the history quotes: a work of its own (D6), labelled with the
+            # chapter it stands in.
+            q = npnf202.PARTS[eid]
+            works.append(Work(work_key=eid, ordinal=len(works) + 1, title=q.title,
+                              author=q.writer))
+            chapters.append((None, elem, ChapterPlan(
+                label=_clip(q.title), work_key=eid, work_label=head.number,
+                any_length=True, headings=marks)))
+            continue
         if w.style == "athanasius" and eid in npnf204.PARTS:
             # A document by another writer the work quotes: a work of its own (D6).
             doc = npnf204.PARTS[eid]
@@ -3187,10 +3208,12 @@ def _npnf_document(filename, w: NpnfWork, work, parent_map):
             prefix = group[1] if group and w.style in ("athanasius", "augustine-treatise") \
                 else None
             # NPNF2-04 keeps a short chapter: Athanasius's line between two documents he
-            # quotes ("Thus wrote the Council of Rome by Julius…") is his text.
+            # quotes ("Thus wrote the Council of Rome by Julius…") is his text. So is a
+            # historian's line after one in NPNF2-02 ("Such was the emperor's letter.").
             chapters.append((None, elem, ChapterPlan(
                 label=label, work_key=group[0] if group else None, work_label=prefix,
-                any_length=w.style == "athanasius", headings=marks)))
+                any_length=w.style == "athanasius"
+                or (w.style == "npnf202" and eid in npnf202.CONTINUES), headings=marks)))
             continue
         number = head.number
         part = _letter_part(filename, elem, parent_map)
@@ -3550,6 +3573,8 @@ def _npnf_documents(filename, root, parent_map) -> list[Document]:
                 e.tail = " " + e.tail
     if filename == npnf204.FILE:
         npnf204.prepare(root, parent_map)
+    if filename == npnf202.FILE:
+        npnf202.prepare(root, parent_map)
     if filename == npnf205.FILE:
         npnf205.prepare(root, parent_map)
     if filename == npnf206.FILE:

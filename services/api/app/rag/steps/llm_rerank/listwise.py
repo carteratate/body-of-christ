@@ -12,7 +12,7 @@ from app.rag.steps.llm_rerank.base import RerankProvider, call_provider
 from app.rag.steps.llm_rerank.structured import (
     RerankContractError, decode_results, score_schema, strict_score,
 )
-from app.rag.steps.passage_role import REJECTED_INSTRUCTION, any_rejected
+from app.rag.steps.passage_role import voice_instructions
 from app.rag.steps.rerank_docs import llm_card
 from app.rag.steps.types import RankedChunk
 
@@ -56,10 +56,12 @@ _LISTWISE_SYSTEM = _LISTWISE_SYSTEM_HEAD + _LISTWISE_SYSTEM_TAIL
 
 def system_prompt(pool: list[RankedChunk]) -> str:
     """The system prompt for this pool: `_LISTWISE_SYSTEM`, with the rejected-position
-    instruction after the roles only when a card in the pool carries one (2.4d)."""
-    if not any_rejected(pool):
+    instruction after the roles only when a card in the pool carries one (2.4d), and the
+    condemned-document instruction likewise (5.6a)."""
+    instructions = voice_instructions(pool)
+    if not instructions:
         return _LISTWISE_SYSTEM
-    return f"{_LISTWISE_SYSTEM_HEAD}{REJECTED_INSTRUCTION}\n\n{_LISTWISE_SYSTEM_TAIL}"
+    return f"{_LISTWISE_SYSTEM_HEAD}{instructions}\n\n{_LISTWISE_SYSTEM_TAIL}"
 
 
 def _as_ranked(candidate: RankedChunk, score: float, score_source: str) -> RankedChunk:

@@ -87,8 +87,10 @@ ITEM = "5.6a"
 # ANF III's Tertullian (5.6a) took rm-21701 to rm-21799.
 # Bede's Ecclesiastical History (5.6a) took rm-21801 to rm-21899.
 # NPNF2-03's Jerome, Gennadius and Anastasius (5.6a) took rm-21901 to rm-21910.
-# NPNF2-03's Rufinus (5.6a) takes rm-21911 to rm-21950.
-IDS = ((21911, 21950),)
+# NPNF2-03's Rufinus (5.6a) took rm-21911 to rm-21930.
+# NPNF2-02's Socrates and Sozomen (5.6a, the sweep's section 5) take rm-22001 to rm-22999
+# (Carter, 9 Dec 2026).
+IDS = ((22001, 22999),)
 COLLECTION = "church-fathers"
 NOTE_RULE = "common._p_text_without_notes"
 NOTE_DETAIL = ("Translator and editor footnotes (ThML <note>) printed inline in the passages; "
@@ -169,6 +171,8 @@ NICAEA_II = {"issuer": "Second Council of Nicaea", "date": "0787-10-06",
              "citation": "Mendham, The Seventh General Council (1850), p. 346"}
 # The letters 5.6a takes out, by div: (reason, detail, tombstone, Church act).
 EXCLUDED = {
+    # NPNF2-02: nothing read here leaves under rule A.
+    "npnf202.xml": {},
     # NPNF1-01: the four pagans' letters Augustine's collection keeps; the Christians'
     # stay, credited to their writers (Carter, 5 Dec 2026).
     "npnf101.xml": {
@@ -384,6 +388,21 @@ _PRESUMED = {"applies": False, "communion_start": None, "communion_end": None,
              "work_date": None, "chronology_source": None, "church_acts": [],
              "decision": "include"}
 RULE_A = {
+    # NPNF2-02 (Carter, 9 Dec 2026): Socrates and Sozomen, lay historians whom no Church act
+    # names; included (Decision log "Rule A: Rufinus, Socrates, Sozomen and Theodoret
+    # (5.6a)"). The documents they quote are credited to their writers, with the condemned
+    # or rejected voice where rule A leaves the writer out (`ingest.npnf202.QUOTES`).
+    "church-fathers/npnf202/ii": {
+        **_PRESUMED, "work_date": "0439-01-01",
+        "chronology_source": "NPNF2-02, Zenos's introduction (the history ends at Theodosius's "
+                             "seventeenth consulate, 439)",
+        "decision_basis": "Socrates Scholasticus, a layman of Constantinople; no Church act "
+                          "names him, and Carter included him (9 Dec 2026)."},
+    "church-fathers/npnf202/iii": {
+        **_PRESUMED, "work_date": "0443-01-01",
+        "chronology_source": "NPNF2-02, Hartranft's introduction (written about 443 to 444)",
+        "decision_basis": "Sozomen, a lawyer of Constantinople; no Church act names him, and "
+                          "Carter included him (9 Dec 2026)."},
     # ANF III (5.6a): Tertullian, a convert (about 193) who turned to Montanism about 207
     # (Quasten); R1 dates his works on Quasten's chronology and keeps only those written
     # before the turn (the 3.1 and 1.8 precedent). Only those are built (`ingest.anf03`).
@@ -1135,7 +1154,9 @@ def lifted(before: registry.WorkRegistry, staged: registry.WorkRegistry,
 
 
 # A work's translator where the volume's row names several (its title page).
-TRANSLATORS = {"anf09.xml#xiii": "D. M. Kay",
+TRANSLATORS = {"npnf202.xml#ii": "revised by A. C. Zenos",
+               "npnf202.xml#iii": "revised by Chester D. Hartranft",
+               "anf09.xml#xiii": "D. M. Kay",
                "anf09.xml#xiv": "J. Armitage Robinson",
                **{f"anf03.xml#{k}": "S. Thelwall" for k in (
                    "iv.iii", "iv.v", "iv.x", "v.xi", "vi.ii", "vi.iii", "vi.iv", "vi.v",

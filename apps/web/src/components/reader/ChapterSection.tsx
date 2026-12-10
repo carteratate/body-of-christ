@@ -67,7 +67,7 @@ export function ChapterSection({
         <Fragment key={p.id}>
           {p.superseded_by && ids.has(p.superseded_by)
             ? null
-            : <Passage passage={p} highlighted={p.anchor === highlightAnchor} history={history.get(p.id)} highlightAnchor={highlightAnchor} opensChapter={p.id === opening} />}
+            : <Passage passage={p} highlighted={p.anchor === highlightAnchor} history={history.get(p.id)} highlightAnchor={highlightAnchor} opensChapter={p.id === opening} recordedBy={chapter.document.author} />}
           {heldAfter(p.anchor, heldTexts).map((held) => <HeldLine key={held.key} held={held} />)}
         </Fragment>
       ))}

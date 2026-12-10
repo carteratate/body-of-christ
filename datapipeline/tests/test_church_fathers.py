@@ -115,8 +115,9 @@ def test_split_passages_have_complete_reader_boundaries():
     # Soliloquies (NPNF1-07); 254 with the Expositions on the Psalms (NPNF1-08); 258 with Vincent's Commonitory and Cassian's three works (NPNF2-11); 263 with Sulpicius Severus's four works and the
     # Pseudo-Sulpician letters (two more, the Pelagian letters to Claudia, are built only to
     # be recorded as left out); 265 with ANF IX's Aristides and Scillitan martyrs; 278 with ANF III's Tertullian (eleven works, the Passion of
-    # Perpetua and Felicitas, Against All Heresies); 279 with Bede's Ecclesiastical History (Sellar); 283 with NPNF2-03's Jerome, Gennadius and Anastasius; 290 with Rufinus's seven works before 401.
-    assert len(docs) == 290
+    # Perpetua and Felicitas, Against All Heresies); 279 with Bede's Ecclesiastical History (Sellar); 283 with NPNF2-03's Jerome, Gennadius and Anastasius; 290 with Rufinus's seven works before 401; 292 with Socrates's and Sozomen's
+    # histories (NPNF2-02).
+    assert len(docs) == 292
     for doc in docs:
         groups = defaultdict(list)
         for passage in doc.passages:
@@ -2103,6 +2104,88 @@ def test_npnf205_scripture_notes_in_the_editions_forms_are_footnotes(nyssa):
     assert any(r.startswith("S. John ") for r in refs)            # Moore and Wilson's "S."
     assert any(r.startswith("Cf. S. Matt. ") for r in refs)
     assert "1 Cor. iii. 19; cf. Job v. 13." in refs                # read to its end
+
+
+# ---------------------------------------------------------------- NPNF2-02 (5.6a)
+@pytest.fixture(scope="module")
+def npnf202_docs():
+    return {d.metadata["source_key"].split("#")[1]: d
+            for d in build_cache.cached(build_documents, os.path.join(_SRC, "npnf202.xml"))}
+
+
+def test_npnf202_builds_the_two_histories(npnf202_docs):
+    assert {k: d.author for k, d in npnf202_docs.items()} == {
+        "ii": "Socrates Scholasticus", "iii": "Sozomen"}
+    socrates, sozomen = npnf202_docs["ii"], npnf202_docs["iii"]
+    text = "\n".join(p.content for d in npnf202_docs.values() for p in d.passages)
+    # The editors' title pages, introductions and Valesius's memoir go (rule G), and the
+    # head lines over the chapters.
+    assert "Professor of New Testament Exegesis" not in text
+    assert "ECCLESIASTICAL" not in text and "Chapter II.—" not in text
+    labels = list(dict.fromkeys(p.chapter_label for p in socrates.passages))
+    assert labels[:2] == ["Book I, Chapter I. Introduction to the Work",
+                          "Book I, Chapter II. By what Means the Emperor Constantine became a "
+                          "Christian"]
+    assert sozomen.passages[0].content.startswith("The popular saying is")
+
+
+def test_npnf202_credits_each_quoted_document_to_its_writer(npnf202_docs):
+    from ingest import npnf202
+    sozomen = npnf202_docs["iii"]
+    works = {w.work_key: w for d in npnf202_docs.values() for w in d.works}
+    assert len(works) == len(npnf202.QUOTES)
+    by_title = {w.title: w for w in works.values()}
+    assert by_title["Letter of Constantine to Alexander and Arius"].author == "Constantine I"
+    assert by_title["The Long Creed (Macrostich)"].author == "Council of Antioch (344)"
+    # A document that shares a paragraph with the historian's lead-in starts at its own
+    # words, and his comment after it stays his.
+    [retract] = [p for p in sozomen.passages
+                 if p.work_key and works[p.work_key].title.startswith("Retractation")]
+    assert retract.content.startswith("“Although we have been condemned without a trial")
+    assert retract.content.endswith("what is agreeable to you concerning us.”")
+    after = sozomen.passages[sozomen.passages.index(retract) + 1]
+    assert after.work_key is None
+    assert after.content.startswith("It was by these means that Eusebius and Theognis")
+    # Each voiced document is a condemned writer's (recorded) or one refuted.
+    voiced = {q.title: q.voice for q in npnf202.QUOTES if q.voice}
+    assert voiced["The Long Creed (Macrostich)"] == "condemned"
+    assert voiced["Answer of the Macedonians through Sophronius of Pompeiopolis"] == "rejected"
+    assert "Letter of Ursacius and Valens to Julius" not in voiced
+    assert all(v in ("condemned", "rejected") for v in voiced.values())
+
+
+def test_npnf202_continuations_keep_their_chapter_title(npnf202_docs):
+    """The historian's text after a document is labelled with his chapter, never with the
+    document, even where a document opens the chapter (Libanius in III.23, the Council's
+    letter in I.9), and a long title is cut so ", continued" survives."""
+    from ingest import npnf202
+    labels = {}
+    for d in npnf202_docs.values():
+        for p in d.passages:
+            if p.work_key is None and "/after-" in p.chapter_key:
+                labels[p.chapter_key] = p.chapter_label
+    quoted = {q.title for q in npnf202.QUOTES}
+    assert labels and not [k for k, v in labels.items()
+                           if any(t in v for t in quoted)]
+    refutation = [v for k, v in labels.items() if k.startswith("ii.vi.xxiii/")]
+    assert {v.split(", continued")[0] for v in refutation} == {
+        "Book III, Chapter XXIII. Refutation of what Libanius the Sophist said concerning "
+        "Julian"}
+    assert all(", continued" in v for v in labels.values())
+    assert not [v for v in labels.values()
+                if v.split(", continued")[0].split()[-1].lower() in ("the", "and", "with")]
+
+
+def test_npnf202_voice_ranges_follow_the_quotes(npnf202_docs):
+    from ingest import npnf202
+    from registry import rejected_voice as rv
+    ids = {d.id for d in npnf202_docs.values()}
+    ranges = [r for r in rv.load_ranges() if r.document_id in ids]
+    assert len(ranges) == sum(1 for q in npnf202.QUOTES if q.voice)
+    assert {r.voice for r in ranges} == {"condemned", "rejected"}
+    assert {r.label for r in ranges if r.voice == "condemned"} >= {
+        "The Long Creed (Macrostich)", "Letter of Arius and Euzoius to Constantine (Their "
+        "Confession of Faith)"}
 # ------------------------------------------------------------------ 5.6a part 2: NPNF2-11
 
 @pytest.fixture(scope="module")

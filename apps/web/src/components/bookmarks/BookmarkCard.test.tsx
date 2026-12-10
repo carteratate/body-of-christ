@@ -624,6 +624,21 @@ describe("BookmarkCard rejected voice (corpus cleanup 2.4d)", () => {
     );
   });
 
+  it("copies a condemned writer's document with the caption's words (Carter, 10 Dec 2026)", async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.assign(navigator, { clipboard: { writeText } });
+    renderBookmark({ voice: "condemned", unit_label: "Letter of Arius to Eusebius of Nicomedia",
+                     author: "Socrates Scholasticus", document_title: "The Ecclesiastical History of Socrates Scholasticus",
+                     reference: "Book I, Chapter VI" });
+    expect(screen.getByText("Letter of Arius to Eusebius of Nicomedia").closest("p")!.textContent).toBe(
+      "Letter of Arius to Eusebius of Nicomedia · by a writer the Church condemned; recorded by Socrates Scholasticus");
+    await userEvent.click(screen.getByRole("button", { name: "Copy passage" }));
+    expect(writeText.mock.calls[0][0]).toBe(
+      `${TEXT} — Book I, Chapter VI [Letter of Arius to Eusebius of Nicomedia · by a writer the Church `
+      + "condemned; recorded by Socrates Scholasticus] (Church Fathers)",
+    );
+  });
+
   it("renders exactly as today without the field", () => {
     // Recorded from master's BookmarkCard, before 2.4d.
     vi.spyOn(crypto, "randomUUID").mockReturnValue("11111111-1111-4111-8111-111111111111");

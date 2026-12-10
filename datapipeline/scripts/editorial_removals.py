@@ -54,7 +54,7 @@ COLLECTION = "church-fathers"
 # rule G's editor (the Confessions has none), 1.8d's Robertson's On the Incarnation in
 # NPNF2-04, 1.8a's every other.
 NPNF_FILES = frozenset({"city-of-god.xml", "on-the-holy-trinity.xml"})
-ITEM_FILES = {"npnf204.xml": "5.6a", "npnf109.xml": "5.6a",
+ITEM_FILES = {"npnf204.xml": "5.6a", "npnf202.xml": "5.6a", "npnf109.xml": "5.6a",
               "npnf110.xml": "5.6a", "npnf111.xml": "5.6a",
               "npnf112.xml": "5.6a", "npnf113.xml": "5.6a",
               "npnf114.xml": "5.6a", "npnf101.xml": "5.6a",
@@ -116,6 +116,10 @@ EXCERPT = 120
 # Sentences the judgment scan flags that were read and are not about who wrote a work
 # (sha1 of the sentence -> why). Filled from the review of the flagged list.
 NOT_JUDGMENTS: dict[str, str] = {
+    # 5.6a, NPNF2-02: the histories' chapter titles (the label carries them), on hymns and a
+    # rebel, not on who wrote the work.
+    "2fbaf08d2b27": "Socrates's chapter title, VI.8: antiphonal hymns ascribed to Ignatius",
+    "31f62e7e9616": "Sozomen's chapter title, IX.8: Attalus craved forgiveness",
     # 5.6a, Bede: Sellar's note on Pelagius, on his character, not on who wrote the History.
     "31d68c72aa90": "Sellar's note, Bede I.10: a good and holy man, Jerome's abusive language",
     # 5.6a, NPNF1-04: the editors' chapter titles (the label carries them), on doctrine.

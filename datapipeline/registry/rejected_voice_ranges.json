@@ -1288,6 +1288,46 @@
  },
  {
   "collection": "church-fathers",
+  "document_id": "5270a7ba-90a4-5919-b3b7-d77fd10a5f37",
+  "title": "The Ecclesiastical History of Sozomen",
+  "first_anchor": "iii.vii.xvi/q-p2b",
+  "last_anchor": "iii.vii.xvi/q-p2b",
+  "label": "Retractation of Eusebius of Nicomedia and Theognis of Nicaea",
+  "basis": "Sozomen records it as history; its writer (Eusebius of Nicomedia and Theognis of Nicaea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "5270a7ba-90a4-5919-b3b7-d77fd10a5f37",
+  "title": "The Ecclesiastical History of Sozomen",
+  "first_anchor": "iii.vii.xvii/q-p2b",
+  "last_anchor": "iii.vii.xvii/q-p2b",
+  "label": "Apollinaris on the Election of Athanasius",
+  "basis": "Sozomen records it as history; its writer (Apollinaris of Laodicea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "5270a7ba-90a4-5919-b3b7-d77fd10a5f37",
+  "title": "The Ecclesiastical History of Sozomen",
+  "first_anchor": "iii.vii.xxvii/q-p5b",
+  "last_anchor": "iii.vii.xxvii/q-p5b",
+  "label": "Letter of Arius and Euzoius to Constantine (Their Confession of Faith)",
+  "basis": "Sozomen records it as history; its writer (Arius and Euzoius) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "5270a7ba-90a4-5919-b3b7-d77fd10a5f37",
+  "title": "The Ecclesiastical History of Sozomen",
+  "first_anchor": "iii.ix.xiii/q-p4",
+  "last_anchor": "iii.ix.xiii/q-p4",
+  "label": "Letter of George of Laodicea against Eudoxius and Aetius",
+  "basis": "Sozomen records it as history; its writer (George of Laodicea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
   "document_id": "549e5d76-e787-55eb-bdea-6e45844b625e",
   "title": "Reply to Faustus the Manichaean",
   "first_anchor": "iv.ix.iii/from-p6",
@@ -4273,6 +4313,204 @@
   "last_anchor": "vi.vi.II/ch-p225",
   "label": "Jovinian's teaching, which Jerome refutes",
   "basis": "Jovinian's own words, condemned by Pope Siricius (390), which Jerome quotes in order to refute them; the work answers them in what follows."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "ef7fc070-dae9-5ac1-8186-80c52d9b93a8",
+  "title": "The Ecclesiastical History of Socrates Scholasticus",
+  "first_anchor": "ii.iv.viii/q-p7",
+  "last_anchor": "ii.iv.viii/q-p7",
+  "label": "Eusebius of Caesarea on the Bishops Assembled at Nicaea, from His Life of Constantine",
+  "basis": "Socrates records it as history; its writer (Eusebius of Caesarea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "ef7fc070-dae9-5ac1-8186-80c52d9b93a8",
+  "title": "The Ecclesiastical History of Socrates Scholasticus",
+  "first_anchor": "ii.iv.viii/after-p7/q-p20",
+  "last_anchor": "ii.iv.viii/after-p7/q-p20",
+  "label": "Eusebius of Caesarea on the Emperor at the Council, from His Life of Constantine",
+  "basis": "Socrates records it as history; its writer (Eusebius of Caesarea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "ef7fc070-dae9-5ac1-8186-80c52d9b93a8",
+  "title": "The Ecclesiastical History of Socrates Scholasticus",
+  "first_anchor": "ii.iv.viii/after-p7/after-p20/after-p24/q-p30",
+  "last_anchor": "ii.iv.viii/after-p7/after-p20/after-p24/q-p30/from-ii.iv.viii-p41-2",
+  "label": "Letter of Eusebius of Caesarea to His Church on the Creed of Nicaea",
+  "basis": "Socrates records it as history; its writer (Eusebius of Caesarea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "ef7fc070-dae9-5ac1-8186-80c52d9b93a8",
+  "title": "The Ecclesiastical History of Socrates Scholasticus",
+  "first_anchor": "ii.iv.xiv/q-p4",
+  "last_anchor": "ii.iv.xiv/q-p4",
+  "label": "Recantation of Eusebius of Nicomedia and Theognis of Nicaea",
+  "basis": "Socrates records it as history; its writer (Eusebius of Nicomedia and Theognis of Nicaea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "ef7fc070-dae9-5ac1-8186-80c52d9b93a8",
+  "title": "The Ecclesiastical History of Socrates Scholasticus",
+  "first_anchor": "ii.iv.xxvi/q-p3",
+  "last_anchor": "ii.iv.xxvi/q-p3",
+  "label": "Confession of Faith of Arius and Euzoius to Constantine",
+  "basis": "Socrates records it as history; its writer (Arius and Euzoius) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "ef7fc070-dae9-5ac1-8186-80c52d9b93a8",
+  "title": "The Ecclesiastical History of Socrates Scholasticus",
+  "first_anchor": "ii.v.x/q-p4",
+  "last_anchor": "ii.v.x/q-p4",
+  "label": "First Creed of the Council of Antioch (341)",
+  "basis": "Socrates records it as history; its writer (Council of Antioch (341)) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "ef7fc070-dae9-5ac1-8186-80c52d9b93a8",
+  "title": "The Ecclesiastical History of Socrates Scholasticus",
+  "first_anchor": "ii.v.x/after-p4/q-p7",
+  "last_anchor": "ii.v.x/after-p4/q-p7",
+  "label": "Second Creed of the Council of Antioch (341), the Dedication Creed",
+  "basis": "Socrates records it as history; its writer (Council of Antioch (341)) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "ef7fc070-dae9-5ac1-8186-80c52d9b93a8",
+  "title": "The Ecclesiastical History of Socrates Scholasticus",
+  "first_anchor": "ii.v.xviii/q-p5",
+  "last_anchor": "ii.v.xviii/q-p5",
+  "label": "Fourth Creed of Antioch, Presented to Constans",
+  "basis": "Socrates records it as history; its writer (Council of Antioch (342)) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "ef7fc070-dae9-5ac1-8186-80c52d9b93a8",
+  "title": "The Ecclesiastical History of Socrates Scholasticus",
+  "first_anchor": "ii.v.xix/q-p5",
+  "last_anchor": "ii.v.xix/q-p5/from-ii.v.xix-p5-3",
+  "label": "The Long Creed (Macrostich)",
+  "basis": "Socrates records it as history; its writer (Council of Antioch (344)) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "ef7fc070-dae9-5ac1-8186-80c52d9b93a8",
+  "title": "The Ecclesiastical History of Socrates Scholasticus",
+  "first_anchor": "ii.v.xxi/q-p7",
+  "last_anchor": "ii.v.xxi/q-p7",
+  "label": "Eusebius of Caesarea against Marcellus, from the Ecclesiastical Theology, Book I",
+  "basis": "Socrates records it as history; its writer (Eusebius of Caesarea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "ef7fc070-dae9-5ac1-8186-80c52d9b93a8",
+  "title": "The Ecclesiastical History of Socrates Scholasticus",
+  "first_anchor": "ii.v.xxi/after-p7/q-p11",
+  "last_anchor": "ii.v.xxi/after-p7/q-p11",
+  "label": "Eusebius of Caesarea against Marcellus, from the Ecclesiastical Theology, Book III",
+  "basis": "Socrates records it as history; its writer (Eusebius of Caesarea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "ef7fc070-dae9-5ac1-8186-80c52d9b93a8",
+  "title": "The Ecclesiastical History of Socrates Scholasticus",
+  "first_anchor": "ii.v.xxx/q-p5",
+  "last_anchor": "ii.v.xxx/q-p5/from-ii.v.xxx-p5-2",
+  "label": "First Creed of Sirmium (351)",
+  "basis": "Socrates records it as history; its writer (Council of Sirmium (351)) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "ef7fc070-dae9-5ac1-8186-80c52d9b93a8",
+  "title": "The Ecclesiastical History of Socrates Scholasticus",
+  "first_anchor": "ii.v.xxx/after-p5/q-p19",
+  "last_anchor": "ii.v.xxx/after-p5/q-p19",
+  "label": "Second Creed of Sirmium (357), the Blasphemy of Sirmium",
+  "basis": "Socrates records it as history; its writer (Council of Sirmium (357)) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "ef7fc070-dae9-5ac1-8186-80c52d9b93a8",
+  "title": "The Ecclesiastical History of Socrates Scholasticus",
+  "first_anchor": "ii.v.xxxvii/q-p7",
+  "last_anchor": "ii.v.xxxvii/q-p7",
+  "label": "The Dated Creed of Sirmium (359)",
+  "basis": "Socrates records it as history; its writer (Council of Sirmium (359)) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "ef7fc070-dae9-5ac1-8186-80c52d9b93a8",
+  "title": "The Ecclesiastical History of Socrates Scholasticus",
+  "first_anchor": "ii.v.xl/q-p3",
+  "last_anchor": "ii.v.xl/q-p3",
+  "label": "Creed of Acacius at the Council of Seleucia (359)",
+  "basis": "Socrates records it as history; its writer (Acacius of Caesarea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "ef7fc070-dae9-5ac1-8186-80c52d9b93a8",
+  "title": "The Ecclesiastical History of Socrates Scholasticus",
+  "first_anchor": "ii.v.xli/q-p8",
+  "last_anchor": "ii.v.xli/q-p8",
+  "label": "Creed of the Council of Constantinople (360)",
+  "basis": "Socrates records it as history; its writer (Council of Constantinople (360)) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "ef7fc070-dae9-5ac1-8186-80c52d9b93a8",
+  "title": "The Ecclesiastical History of Socrates Scholasticus",
+  "first_anchor": "ii.vi.x/q-p2b",
+  "last_anchor": "ii.vi.x/q-p2b",
+  "label": "The Macedonians' answer, refuted by Socrates",
+  "basis": "Socrates quotes it to refute it; its writer is one rule A leaves out."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "ef7fc070-dae9-5ac1-8186-80c52d9b93a8",
+  "title": "The Ecclesiastical History of Socrates Scholasticus",
+  "first_anchor": "ii.vi.xxiii",
+  "last_anchor": "ii.vi.xxiii",
+  "label": "Libanius's praise of Julian, refuted by Socrates",
+  "basis": "Socrates quotes it to refute it; its writer is one rule A leaves out."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "ef7fc070-dae9-5ac1-8186-80c52d9b93a8",
+  "title": "The Ecclesiastical History of Socrates Scholasticus",
+  "first_anchor": "ii.vii.xxiii/q-p13",
+  "last_anchor": "ii.vii.xxiii/q-p13/from-ii.vii.xxiii-p13-2",
+  "label": "Evagrius Ponticus, from the Practicus and the Gnosticus",
+  "basis": "Socrates records it as history; its writer (Evagrius Ponticus) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "ef7fc070-dae9-5ac1-8186-80c52d9b93a8",
+  "title": "The Ecclesiastical History of Socrates Scholasticus",
+  "first_anchor": "ii.x.xxxii/q-p11",
+  "last_anchor": "ii.x.xxxii/q-p11",
+  "label": "Eusebius of Caesarea on the God-Bearing Virgin, from His Life of Constantine",
+  "basis": "Socrates records it as history; its writer (Eusebius of Caesarea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
  },
  {
   "collection": "church-fathers",
