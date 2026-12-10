@@ -12,7 +12,7 @@ import rights_inventory as R
 ENTRIES = R.load()
 # md5 of the sorted document IDs of a master build, joined with commas: the 421 live
 # documents as of 0.2. A PR that changes the published document set updates it on purpose.
-LIVE_DOCUMENT_IDS_MD5 = "5bf0df6d1d544c8cdafac24caf6fab49"   # 1059: 5.6a part 2 adds Sulpicius Severus's four works, the Pseudo-Sulpician letters and the two Pelagian letters to Claudia (left out) to #620's 1052
+LIVE_DOCUMENT_IDS_MD5 = "6ad88968f12dea7e49f587beed5eefa7"   # 1060: 5.6a part 2 adds Sulpicius Severus's four works, the Pseudo-Sulpician letters and the two Pelagian letters to Claudia (left out) to #620's 1053
 
 
 def test_every_entry_has_required_fields_and_known_status():
