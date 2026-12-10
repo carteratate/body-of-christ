@@ -2784,8 +2784,8 @@
  {
   "collection": "church-fathers",
   "path": "church-fathers/manifest.json",
-  "sha256": "375788728526ecd8adc444b4a5aae2edad306dea323d3d96b75703bdb2c63b1e",
-  "bytes": 8668,
+  "sha256": "7b7b2d3b916edc49d3c0818b8b8424486ae2e2cdf6078cfe617dd0635095e7c1",
+  "bytes": 8941,
   "url": null,
   "acquired": "unknown-before-2026-11-13",
   "hashed_on": "2026-12-07",
@@ -2979,6 +2979,16 @@
   "url": "https://ccel.org/ccel/s/schaff/npnf210.xml",
   "acquired": "2026-10-05",
   "hashed_on": "2026-10-05",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/npnf211.xml",
+  "sha256": "4ca2fa69fc584c8a697884454a3d95453b044e7548b48ff44a1d95605741a5b2",
+  "bytes": 4045340,
+  "url": "https://ccel.org/ccel/s/schaff/npnf211.xml",
+  "acquired": "2026-12-07",
+  "hashed_on": "2026-12-07",
   "role": "adapter-input"
  },
  {

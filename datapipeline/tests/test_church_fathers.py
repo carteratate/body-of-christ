@@ -8,7 +8,7 @@ import build_cache
 import registry
 from checks import source_text
 from ingest import church_fathers as cf
-from ingest import theologians
+from ingest import npnf211, theologians
 from ingest import stromata_chadwick
 from ingest.common import _block_text, _display_terminal_char, iter_chapters
 from ingest.church_fathers import build_documents, build_all
@@ -112,8 +112,8 @@ def test_split_passages_have_complete_reader_boundaries():
     # Exposition (NPNF2-09); 234 with Gregory of Nyssa's fifteen (NPNF2-05); 247 with
     # Augustine's anti-Pelagian works (NPNF1-05); 250 with the Sermon on the Mount, the
     # Harmony of the Gospels and the Sermons on Selected Lessons (NPNF1-06); 253 with the Tractates on John, the homilies on 1 John and the
-    # Soliloquies (NPNF1-07); 254 with the Expositions on the Psalms (NPNF1-08).
-    assert len(docs) == 254
+    # Soliloquies (NPNF1-07); 254 with the Expositions on the Psalms (NPNF1-08); 258 with Vincent's Commonitory and Cassian's three works (NPNF2-11).
+    assert len(docs) == 258
     for doc in docs:
         groups = defaultdict(list)
         for passage in doc.passages:
@@ -507,6 +507,9 @@ def test_volume_scope_matches_the_adapter():
     assert source_text.VOLUME_SCOPE == {
         f: (*cf.VOLUME_WORKS.get(f, ()), *(w.div for w in cf.NPNF_WORKS.get(f, ())))
         for f in files} | {f: (div,) for f, div in cf.REPLACING_WORKS} | {
+        # 5.6a part 2: NPNF2-11's works are read from more source divs than they are works
+        # (the Institutes' preface, the Conferences' second and third parts).
+        npnf211.FILE: npnf211.SOURCE_DIVS,
         # 5.6b: Webb's Devotions are read only where the adapter reads them.
         "../theologians/anselm-devotions.xml": theologians.DEVOTIONS_SCOPE,
         # 5.6b: Tauler's 1498 sermons are read only where the adapter reads them.
@@ -2092,3 +2095,75 @@ def test_npnf205_scripture_notes_in_the_editions_forms_are_footnotes(nyssa):
     assert any(r.startswith("S. John ") for r in refs)            # Moore and Wilson's "S."
     assert any(r.startswith("Cf. S. Matt. ") for r in refs)
     assert "1 Cor. iii. 19; cf. Job v. 13." in refs                # read to its end
+# ------------------------------------------------------------------ 5.6a part 2: NPNF2-11
+
+@pytest.fixture(scope="module")
+def cassian():
+    return {d.metadata["source_key"].split("#")[1]: d
+            for d in build_documents(os.path.join(_SRC, "npnf211.xml"))}
+
+
+def _cassian_labels(document):
+    return list(dict.fromkeys(p.chapter_label for p in document.passages))
+
+
+def test_npnf211_builds_vincent_and_cassian(cassian):
+    assert {k: (d.title, d.author) for k, d in cassian.items()} == {
+        "iii": ("The Commonitory", "Vincent of Lérins"),
+        "iv.iii": ("The Institutes", "John Cassian"),
+        "iv.iv": ("The Conferences", "John Cassian"),
+        "iv.vii": ("On the Incarnation of the Lord, Against Nestorius", "John Cassian")}
+    institutes = _cassian_labels(cassian["iv.iii"])
+    assert institutes[0] == "Preface"                        # to Castor, moved in
+    assert institutes[1] == "Book I, Chapter I. Of the Monk\u2019s Girdle"   # as printed
+    # The three parts of the Conferences are one document, each conference a work.
+    conferences = cassian["iv.iv"]
+    titles = [w.title for w in conferences.works]
+    assert titles[0] == "Preface to Conferences I to X"
+    assert "Conference XIII: The Third Conference of Abbot Chæremon. On the Protection of God" \
+        in titles
+    assert titles[-1] == "Conference XXIV: Conference of Abbot Abraham. On Mortification"
+    assert len(titles) == 3 + 22                 # Conferences XII and XXII are not translated
+    assert _cassian_labels(cassian["iii"])[0] == "Chapter I. The Object of the Following Treatise"
+
+
+def test_npnf211_editors_matter_and_latin_are_cut(cassian):
+    text = "\n".join(p.content for d in cassian.values() for p in d.passages)
+    assert "This Conference is omitted" not in text and "Not translated" not in text
+    assert "We have thought best to omit" not in text
+    assert "Nam quod semel per escarum" not in text           # rule E
+    labels = [p.chapter_label for d in cassian.values() for p in d.passages]
+    assert "Conference II, Chapter XXIII" in labels             # its Latin title not given
+    assert not any("Quemadmodum" in label for label in labels)
+    # The Commonitory's sections read as numbers, not in brackets.
+    assert cassian["iii"].passages[0].content.startswith("1. I, Peregrinus")
+
+
+def test_npnf211_quoted_writers_are_credited(cassian):
+    authors = {w.title: w.author for d in cassian.values() for w in d.works}
+    assert authors["Ambrose, On the Christian Faith, Book III"] == "Ambrose"
+    assert authors["Leporius's recantation, to the bishops of Gaul"] == "Leporius"
+    assert authors["Augustine, on God born of men, and his Letter to Volusianus"] == "Augustine"
+
+
+def test_npnf211_labels_take_the_printed_titles(cassian):
+    labels = [p.chapter_label for d in cassian.values() for p in d.passages]
+    assert any(label.endswith("Moses,\u2014Nestorius, Photinus, Apollinaris")
+               for label in labels)                  # not CCEL's "Moses,--Nestorius"
+    assert not any("\u201c" == label[-1:] for label in labels)
+
+
+def test_npnf211_references_are_unique(cassian):
+    for d in cassian.values():
+        refs = [p.reference for p in d.passages]
+        assert len(refs) == len(set(refs)), d.title
+
+
+def test_npnf211_scripture_notes_are_footnotes(cassian):
+    refs = [f["text"] for d in cassian.values() for p in d.passages
+            for f in ((p.metadata or {}).get("footnotes") or [])]
+    assert any(r.startswith("S. Matt. ") for r in refs)
+    assert not any(r.lower().startswith("ib") for r in refs)
+    # A psalm with both its numbers keeps its verses ("Ps. cxviii. (cxix.) 83.").
+    assert any(re.match(r"Ps\. [ivxlc]+\. \([ivxlc]+\.\) \d", r) for r in refs)
+    assert not any(re.fullmatch(r"Ps\. [ivxlc]+\.", r) for r in refs)

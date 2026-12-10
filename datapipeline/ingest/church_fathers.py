@@ -33,7 +33,7 @@ from ingest.common import (_block_text, _build_parent_map, _cf_skippable, _strip
 from ingest.editorial import (PLAIN_CALLERS, RULE_LINE, Editor, Removed, _cut_brackets, _norm,
                                _record, span_sha1, strip_editorial_lines)
 from ingest.editorial_keep import QuoteEdit, kept_quotes
-from ingest import npnf110, npnf204, npnf205, npnf206, npnf209, stromata_chadwick
+from ingest import npnf110, npnf204, npnf205, npnf206, npnf209, npnf211, stromata_chadwick
 from ingest.thml_doc import (LABEL_MAX_CHARS, ChapterPlan, _chapter_label, _clip,
                              distinct_titles, make_doc)
 
@@ -307,6 +307,21 @@ NPNF_WORKS = {
         NpnfWork("ii.vi.ii", "Hilary of Poitiers", "Homilies on the Psalms", style="hilary"),
         NpnfWork("iii.iv", "John of Damascus", "An Exact Exposition of the Orthodox Faith",
                  style="hilary"),
+    ),
+    # 5.6a part 2: Vincent of Lérins and John Cassian (NPNF2-11, 1894). The editors'
+    # introduction to the Commonitory and their three appendices, Gibson's prolegomena, and
+    # the life and works of Sulpicius Severus at the front of the volume are not read.
+    npnf211.FILE: (
+        NpnfWork("iii", "Vincent of Lérins", "The Commonitory",
+                 skip=frozenset({"iii.i", "iii.xxxv", "iii.xxxvi", "iii.xxxvii"}),
+                 style="cassian"),
+        NpnfWork(npnf211.INSTITUTES, "John Cassian", "The Institutes",
+                 skip=npnf211.OMITTED_DIVS, style="cassian"),
+        NpnfWork(npnf211.CONFERENCES, "John Cassian", "The Conferences",
+                 skip=npnf211.OMITTED_DIVS, style="cassian",
+                 groups=npnf211.CONFERENCE_GROUPS),
+        NpnfWork(npnf211.INCARNATION, "John Cassian",
+                 "On the Incarnation of the Lord, Against Nestorius", style="cassian"),
     ),
     "npnf213.xml": (
         NpnfWork("ii", "Gregory the Great", "Register of Letters, Books IX to XIV",
@@ -592,7 +607,11 @@ NOT_ENGLISH = {("npnf208.xml", "ix.cxxvi"): frozenset({
     "ea0d9b08b078984a3e8f0dbecea96054280e7a02", "e40f497fe5532ff2912ab84a5903489ff1b484c6",
     "fa01c65840b37a60b4f216538a3382742ad5287b", "17b2e62402c4a612c300a7955db433d313d45a91",
     "fbaa9a65ac57db6ed2d4cf0bf0de1379b03bf538", "dff9be04901f0d288ba214de3e9316fa4dc8859e",
-    "d0bebb268f8129d0195001f0966b1e21a4021cbf", "143dd979110a5557598a3cde26f6bb0823b886f5"})}
+    "d0bebb268f8129d0195001f0966b1e21a4021cbf", "143dd979110a5557598a3cde26f6bb0823b886f5"}),
+    # NPNF2-11: the opening of Conference II, Chapter XXIII, which Gibson leaves in Latin
+    # ("It has been thought best to leave the first part of the following chapter
+    # untranslated"); the chapter's English text after it stays.
+    ("npnf211.xml", "iv.iv.iii.xxiii"): frozenset({"c46a1857b3c573ea9f302fe8e5038778a898d056"})}
 # Jackson's comparisons with the English Bibles inside a quotation ("[A.V., of]", "[lxx.,
 # known]"): the editor's, as `editorial.EDITOR_BRACKET`'s are. Supplied words ("[the
 # Spirit]") and the passages Newman's version marks in brackets (Letters 2, 71, 203, 204)
@@ -838,8 +857,11 @@ def _source_key(filename, work=None) -> str:
 # NPNF2-09's notes (Hilary's and John of Damascus's: "Isai. liii. 8.", "Hebr. i. 3.", "St.
 # Matt.", "Ib.") read in Gwynn's forms, which name the same books, and NPNF2-05's (Gregory
 # of Nyssa's: "S. John", "Cf. S. Matt.", "Philip.") in Fremantle's (Carter, 7 Dec 2026).
+# NPNF2-11's notes ("S. Matt. v. 8.", "Ib.") print Scripture as NPNF2-06's do, and a
+# psalm with both its numbers ("Ps. cxviii. (cxix.) 83").
 _REFERENCE_FORMS = {("npnf213.xml", "iii."): "gwynn", ("npnf206.xml", ""): "fremantle",
-                    ("npnf209.xml", ""): "gwynn", ("npnf205.xml", ""): "fremantle"}
+                    ("npnf209.xml", ""): "gwynn", ("npnf205.xml", ""): "fremantle",
+                    ("npnf211.xml", ""): "gibson"}
 
 
 _IBID = re.compile(r"^\s*ib(?:id)?\b", re.IGNORECASE)
@@ -2783,6 +2805,12 @@ def _hilary_head(filename, elem, parent_map=None) -> _Head:
                  cut=cut)
 
 
+def _cassian_head(filename, elem, parent_map=None) -> _Head:
+    """A chapter's head in NPNF2-11 (`ingest.npnf211.head`)."""
+    h = npnf211.head(elem, parent_map)
+    return _Head(h.number, h.title, list(h.lines), list(h.notes))
+
+
 def _jerome_head(filename, elem, parent_map=None) -> _Head:
     """A chapter's head in NPNF2-06: a treatise's chapter as `ingest.npnf206.prepare` cut
     it, or a letter."""
@@ -2792,7 +2820,7 @@ def _jerome_head(filename, elem, parent_map=None) -> _Head:
     return _Head(h.number, h.title, list(h.lines), list(h.notes))
 
 
-_HEADS = {"nyssa": _nyssa_head, "hilary": _hilary_head, "jerome": _jerome_head, "ephrem": _ephrem_head, "athanasius": _athanasius_head, "basil": _basil_head, "lectures": _lecture_head, "orations": _oration_head,
+_HEADS = {"cassian": _cassian_head, "nyssa": _nyssa_head, "hilary": _hilary_head, "jerome": _jerome_head, "ephrem": _ephrem_head, "athanasius": _athanasius_head, "basil": _basil_head, "lectures": _lecture_head, "orations": _oration_head,
           "letters207": _letter207_head, "ambrose": _ambrose_head, "leo": _leo_head,
           "pastoral": _pastoral_head, "register": _register_head,
           "chrysostom": _chrysostom_head, "dionysius": _dionysius_head,
@@ -2822,6 +2850,11 @@ def _letter_part(filename, letter, parent_map):
     parent_map[chapter] = parent_map.get(letter)
     _PART_DIVS.add(chapter.get("id"))
     return chapter, label
+
+
+# The volumes whose quoted writers are cut into works of their own, by head style: the
+# module whose `prepare` cut them (`PARTS`, `CONTINUES`, `HEADS`).
+_QUOTING = {"jerome": npnf206, "cassian": npnf211}
 
 
 def _npnf_document(filename, w: NpnfWork, work, parent_map):
@@ -2870,21 +2903,22 @@ def _npnf_document(filename, w: NpnfWork, work, parent_map):
                 label=_clip(q.title), work_key=eid, work_label=head.number,
                 any_length=True, headings=marks)))
             continue
-        if w.style == "jerome" and eid in npnf206.PARTS:
-            # A run of another writer's words Jerome quotes: a work of its own (D6).
-            q = npnf206.PARTS[eid]
+        quoting = _QUOTING.get(w.style)
+        if quoting is not None and eid in quoting.PARTS:
+            # A run of another writer's words the work quotes: a work of its own (D6).
+            q = quoting.PARTS[eid]
             works.append(Work(work_key=eid, ordinal=len(works) + 1, title=q.title,
                               author=q.writer))
-            origin = npnf206.HEADS[npnf206.CONTINUES[eid]]
+            origin = quoting.HEADS[quoting.CONTINUES[eid]]
             chapters.append((None, elem, ChapterPlan(
                 label=_clip(q.title), work_key=eid, work_label=origin.number,
                 any_length=True, headings=marks)))
             continue
-        if w.style == "jerome" and eid in npnf206.CONTINUES:
-            # Jerome's text resuming after it: the letter's work, or the chapter again.
+        if quoting is not None and eid in quoting.CONTINUES:
+            # The author's text resuming after it: the letter's work, or the chapter again.
             if w.letters:
                 chapters.append((None, elem, ChapterPlan(
-                    label=title, work_key=npnf206.CONTINUES[eid], work_label=head.number,
+                    label=title, work_key=quoting.CONTINUES[eid], work_label=head.number,
                     any_length=True, headings=marks)))
             else:
                 chapters.append((None, elem, ChapterPlan(
@@ -3042,7 +3076,9 @@ _LISTED_NOTES_FILES = {"npnf111.xml": "npnf111_notes.json", "npnf112.xml": "npnf
                        "npnf113.xml": "npnf113_notes.json", "npnf114.xml": "npnf114_notes.json"}
 # Volumes that print the Benedictine section numbers in brackets ("[2.] And…"), read as
 # the other volumes print them ("2. And…").
-_BRACKETED_SECTIONS = frozenset({"npnf112.xml", "npnf114.xml"})
+_BRACKETED_SECTIONS = frozenset({"npnf112.xml", "npnf114.xml",
+                                 # The Commonitory's sections, "[1.]" to "[87.]".
+                                 "npnf211.xml"})
 _BRACKETED_SECTION = re.compile(r"\[(\d+)\.?\]")
 # NPNF1-05's Benedictine chapter numbers inside the text, with the space after them.
 _NPNF105_INLINE_CHAPTER = re.compile(r"(?:(?<=\s)|^)\[[IVXLC]+\.(?: [Aa]nd [IVXLC]+\.)?\]\s*")
@@ -3356,6 +3392,8 @@ def _npnf_documents(filename, root, parent_map) -> list[Document]:
     if filename == npnf110.FILE:
         # Homilies LIII, LIV, LVIII and LXXIX, whose openings CCEL lost (5.6a part 3).
         npnf110.prepare(root, parent_map)
+    if filename == npnf211.FILE:
+        npnf211.prepare(root, parent_map)
     divs = {e.get("id"): e for e in root.iter() if e.get("id")}
     listed = {(paragraph, printed) for (f, paragraph), entries in _LISTED_NOTES.items()
               if f == filename for printed, _ in entries}

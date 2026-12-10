@@ -764,6 +764,25 @@ Sources: Quasten vol. IV (ed. Di Berardino), read in the Spanish edition, *Patro
 **Rule H.** The work is Jaime Balmes's own, written in Spanish (*Filosofía fundamental*, Barcelona, 1846); the English is Henry F. Brownson's translation from the Spanish (New York, D. & J. Sadlier, 1856, two volumes), published with an introduction by his father, Orestes A. Brownson, which the build leaves out as an editor's matter.
 
 **Rule A.** Balmes (1810–1848), a Spanish priest, was a Catholic all his life, and no Church act concerns the work. Nothing applies.
+## Addendum (5.6a part 2, 7 Dec 2026): Vincent of Lérins and John Cassian (NPNF2-11)
+
+Sources: Quasten vol. IV (ed. Di Berardino), read in the Spanish edition, *Patrología* III (BAC 1981; archive.org `QUASTENPatrologiaIII`), John Cassian, pp. 615-628, and Vincent of Lérins, pp. 662-668; the volume's title pages (Heurtley for Vincent, Gibson for Cassian).
+
+**Rule A.** Neither is a Doctor; both were in communion when they wrote, and no council or pope condemned either by name or any of these works.
+
+| Writer and work | Result | Basis |
+|---|---|---|
+| John Cassian: Institutes, Conferences, On the Incarnation (c. 420 to 430) | include | priest at Marseilles, ordained deacon by Chrysostom; "venerated as a saint at once in East and West" (p. 616). The Gelasian Decree lists his works among the *apocrypha* (p. 620, probably for Conference XIII and his teaching on lying), but rule A does not count it. The Second Council of Orange (529, confirmed by Boniface II) condemned propositions on grace and names no writer or work. Quasten (pp. 626-627) calls the label "semi-Pelagianism" a seventeenth-century one, "poco acierto", and Cassian's view a "mitigated Augustinianism", unhappy in its wording: in Conference XIII he says God inspires the first good will (XIII 3) and also speaks of a beginning of good will that God then helps (XIII 8, 11) |
+| Vincent of Lérins: the Commonitory (434) | include | priest of Lérins, died before 450 (p. 663). The reading of the Commonitory as aimed at Augustine (Vossius 1618, Noris 1673) is not a condemnation; Quasten reports it answered (Madoz's discovery of Vincent's *Excerpta* from Augustine; Griffe; O'Connor showed the *Objectiones Vincentianae* are not his, pp. 667-668). Vatican I's *Dei Filius* took its last sentence from chapter 23 (p. 668) |
+| Ambrose, *On the Christian Faith* III, quoted in Commonitory, Chapter V (one paragraph, 93.6% his words) | include, credited | a Doctor |
+| Leporius, his recantation to the bishops of Gaul (c. 418), quoted in On the Incarnation I.5 (one paragraph, 86% his words) | include, credited | written after his reconciliation in Africa |
+| Augustine, on God born of men and his Letter to Volusianus, quoted in On the Incarnation VII.27 (one paragraph, 69% his words; Rufinus's sentence before it, 9%, stays in the paragraph) | include, credited | a Doctor |
+
+Pope Sixtus III's words in Commonitory XXXII are 55.5% of their paragraph inside quotation marks, but 48% without Vincent's aside within them, and the paragraph ends with his comment: it stays Vincent's. Celestine's (36%) and Cyril's (41%) paragraphs and the other Fathers in On the Incarnation VII 24 to 30 are under half (Augustine's paragraph in 27, at 69%, is credited to him above; his quotation of the Letter to Volusianus runs unclosed to the paragraph's end). Nestorius is quoted in On the Incarnation only inside Cassian's sentences, which stay his; no whole paragraph is mostly his words. The Conferences' abbots are Cassian's speakers and are not marked.
+
+**Authenticity.** Quasten doubts none of the four works. Castor's letter to Cassian (PL 49, 53-54) is not authentic but is not in the volume; the *Objectiones Vincentianae* are lost and not his.
+
+**Dates.** Quasten: the Institutes before the Conferences, both between 420 and 430 (p. 616), so the Institutes before the Conferences' first part, which followed Castor's death in 425 or 426: between 420 and 426; the Conferences' first part after Castor's death in 425 or 426, the second finished in 427, the third 428-429 (p. 619); On the Incarnation 430 (p. 621); the Commonitory 434 (p. 663).
 
 ## Files
 

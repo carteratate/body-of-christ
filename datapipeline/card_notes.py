@@ -469,6 +469,14 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
                       "expansion."),),
     "The letter of the friend whose questions the Demonstrations answer.": (
         record("The letter of the friend whose questions the Demonstrations answer"),),
+    # 5.6a: Cassian's Conference XIII (Carter, 7 Dec 2026: kept, with this note), as the
+    # CCC 2267 note: the Church's later teaching, on the card.
+    "Its view that good will can begin in us before grace helps it was not adopted by the "
+    "Church: the Second Council of Orange (529) taught that even the beginning of faith is "
+    "God's gift.": (caution(
+        "authority", "Its view that good will can begin in us before grace helps it was not "
+                     "adopted by the Church: the Second Council of Orange (529) taught that "
+                     "even the beginning of faith is God's gift."),),
     # 5.6a part 2: NPNF2-04 (the header names Pseudo-Athanasius or Anonymous).
     "Not by Athanasius. Schwartz proposed Eustathius of Antioch; Scheidweiler, Marcellus "
     "of Ancyra.": (caution("authorship", "Schwartz proposed Eustathius of Antioch as the "

@@ -45,7 +45,7 @@ if DATAPIPELINE not in sys.path:
 
 import registry  # noqa: E402
 import rights_inventory  # noqa: E402
-from ingest import church_fathers, editorial  # noqa: E402
+from ingest import church_fathers, editorial, npnf211  # noqa: E402
 from scripts import editorial_removals as er  # noqa: E402
 
 ITEM = "5.6a"
@@ -81,6 +81,7 @@ ITEM = "5.6a"
 # NPNF1-08 (Augustine's Expositions on the Psalms) took rm-19501 to rm-19799.
 # NPNF1-10's four homilies put back (Chrysostom) took rm-19901 to rm-19999.
 # The follow-up correcting Basil's mislabelled Letters 348, 342 and 347 took rm-21201 to rm-21299.
+# NPNF2-11 (Vincent of Lérins and John Cassian, 5.6a part 2) took rm-20801 to rm-21199.
 IDS = ((18301, 18599),)
 COLLECTION = "church-fathers"
 NOTE_RULE = "common._p_text_without_notes"
@@ -322,6 +323,8 @@ _DOCTOR_212 = ("{} is a Doctor of the Church: limit 2 passes his works whatever 
 R1_DIONYSIUS = R1_ADDENDUM.replace("(Basil)", "(Pseudo-Dionysius)")
 R1_EPHREM = R1_ADDENDUM.replace("(Basil)", "(Ephrem and Aphrahat, NPNF2-13)")
 R1_JEROME = R1_ADDENDUM.replace("(Basil)", "(Jerome, NPNF2-06)")
+R1_CASSIAN = R1_ADDENDUM.replace("(Basil)", "(Vincent of Lérins and John Cassian, NPNF2-11)")
+QUASTEN_III = "Quasten, Patrología III (BAC 1981)"
 # An unknown author, presumed in communion (Decision log "Unknown authors"), whose corpus
 # is a received work (rule D, as 5.6a's spec records).
 _DIONYSIUS_RULE_A = {"applies": False, "communion_start": None, "communion_end": None,
@@ -368,6 +371,44 @@ RULE_A = {
         **_DOCTOR_RULE_A,
         "decision_basis": "John of Damascus is a Doctor of the Church: limit 2 passes his "
                           f"works whatever their date ({R1_HILARY})."},
+    # NPNF2-11 (5.6a part 2): Vincent of Lérins and John Cassian, both in communion when
+    # they wrote, and venerated as saints; no council or pope condemns either by name or
+    # any of these works. The Gelasian Decree's list, which names Cassian, does not count
+    # (rule A); the Second Council of Orange (529) condemned propositions on grace, naming
+    # no writer or work. Ambrose and Leporius, quoted at paragraph length, were in
+    # communion when they wrote.
+    "church-fathers/npnf211/iii": {
+        "applies": True, "communion_start": None, "communion_end": None,
+        "work_date": "0434-01-01",
+        "chronology_source": f"{QUASTEN_III}, Vincent of Lérins, pp. 662-668",
+        "church_acts": [], "decision": "include",
+        "decision_basis": "Vincent of Lérins was a priest of the monastery of Lérins, in "
+                          "communion, when he wrote the Commonitory in 434; no council or pope "
+                          "condemns him or it, and Vatican I's Dei Filius takes its last "
+                          "sentence from its chapter 23. The reading of it as aimed at "
+                          "Augustine is not a condemnation, and Quasten reports it now "
+                          "abandoned. Ambrose's words it quotes at length are credited to him "
+                          f"({R1_CASSIAN})."},
+    **{f"church-fathers/npnf211/{div}": {
+        "applies": True, "communion_start": None, "communion_end": None,
+        "work_date": date,
+        "chronology_source": f"{QUASTEN_III}, John Cassian, pp. 615-628",
+        "church_acts": [], "decision": "include",
+        "decision_basis": "John Cassian was a priest at Marseilles, in communion, when he wrote "
+                          "the Institutes, the Conferences and On the Incarnation (c. 420 to "
+                          "430), and was venerated as a saint at once in East and West "
+                          "(Quasten); no council or pope condemns him or these works by name. "
+                          "The Gelasian Decree, which lists his works among the apocrypha, "
+                          "does not count (rule A), and the Second Council of Orange (529) "
+                          "condemned propositions on grace, naming no writer or work"
+                          + (", so Conference XIII stays" if div == "iv.iv" else "")
+                          + ("; Leporius's recantation, which it quotes at length, is "
+                             "credited to him, written after his reconciliation, and "
+                             "Augustine's words in VII 27 to him, a Doctor"
+                             if div == "iv.vii" else "")
+                          + f" ({R1_CASSIAN})."}
+       for div, date in (("iv.iii", "0420-01-01"), ("iv.iv", "0425-01-01"),
+                         ("iv.vii", "0430-01-01"))},
     **{f"church-fathers/npnf204/{div}": {
         **_DOCTOR_RULE_A,
         "decision_basis": "Athanasius is a Doctor of the Church: limit 2 passes his works "
@@ -850,6 +891,8 @@ def plan(reg: registry.WorkRegistry, today: str):
                                  reg.kept_text, held_texts=reg.held_texts)
     entries, found, more = er.generate(base, documents, log, {}, today, item=ITEM)
     hilary = {d.id for d in documents if d.metadata["source_file"] == "npnf209.xml"}
+    latin = {d.id for d in documents
+             if d.metadata["source_key"] == f"church-fathers/npnf211.xml#{npnf211.CONFERENCES}"}
     problems += more
     for e in entries:
         if e["detail"] == er.DETAIL["rule-a-quotation"]:
@@ -868,6 +911,9 @@ def plan(reg: registry.WorkRegistry, today: str):
         if e["detail"] == er.DETAIL["not-english"]:
             # By hash only, as 3.3's rule-E entries are: no excerpt of the text cut.
             e["reason"] = "translation-in-preparation"
+            if e["document_id"] in latin:
+                # NPNF2-11's Conference II, Chapter XXIII opens in Latin, not Greek.
+                e["detail"] = e["detail"].replace("left in Greek", "left in Latin")
             e["span"] = {"rule": "ingest.church_fathers.NOT_ENGLISH",
                          "sha1": e["span"]["sha1"]}
     entries = ([e for e in entries if not (e["scope"] == "class" and
@@ -1006,7 +1052,10 @@ TRANSLATORS = {"npnf110.xml#iii": "George Prevost; revised by M. B. Riddle",
                "npnf209.xml#ii.v.ii": "E. W. Watson (Books I to VII), E. N. Bennett (VIII and "
                                       "XII) and S. C. Gayford (IX to XI)",
                "npnf209.xml#ii.vi.ii": "H. F. Stewart",
-               "npnf209.xml#iii.iv": "S. D. F. Salmond"}
+               "npnf209.xml#iii.iv": "S. D. F. Salmond",
+               # NPNF2-11: each part's title page.
+               "npnf211.xml#iii": "C. A. Heurtley",
+               **{f"npnf211.xml#{k}": "Edgar C. S. Gibson" for k in ("iv.iii", "iv.iv", "iv.vii")}}
 # A volume's shared facts where its only row is a built work's, whose own facts differ
 # (On the Incarnation's row records that its translation was first printed in 1885).
 VOLUME_FACTS = {"church-fathers/npnf204.xml": {
