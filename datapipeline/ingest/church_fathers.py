@@ -33,7 +33,7 @@ from ingest.common import (_block_text, _build_parent_map, _cf_skippable, _strip
 from ingest.editorial import (PLAIN_CALLERS, RULE_LINE, Editor, Removed, _cut_brackets, _norm,
                                _record, span_sha1, strip_editorial_lines)
 from ingest.editorial_keep import QuoteEdit, kept_quotes
-from ingest import npnf110, npnf204, npnf205, npnf206, npnf209, stromata_chadwick
+from ingest import anf03, bede, npnf110, npnf203, npnf204, npnf205, npnf206, npnf209, npnf211, stromata_chadwick
 from ingest.thml_doc import (LABEL_MAX_CHARS, ChapterPlan, _chapter_label, _clip,
                              distinct_titles, make_doc)
 
@@ -308,6 +308,39 @@ NPNF_WORKS = {
         NpnfWork("iii.iv", "John of Damascus", "An Exact Exposition of the Orthodox Faith",
                  style="hilary"),
     ),
+    # 5.6a part 2: Vincent of Lérins and John Cassian (NPNF2-11, 1894). The editors'
+    # introduction to the Commonitory and their three appendices, Gibson's prolegomena, and
+    # Roberts's account of Sulpicius's life and writings (ii.i) are not read.
+    npnf211.FILE: (
+        # Sulpicius Severus (Roberts's translation): the Life of St. Martin, the three
+        # letters, the Dialogues and the Sacred History. The seven doubtful letters are
+        # Pseudo-Sulpicius; the two to Claudia, Pelagius's and his circle's, are built to be
+        # left out whole (`scripts/npnf_registry.EXCLUDED_DOCUMENTS`; Carter, 7 Dec 2026).
+        # Roberts's account of the life and writings (ii.i) is not read.
+        NpnfWork("ii.ii", "Sulpicius Severus", "The Life of St. Martin", style="cassian"),
+        NpnfWork("ii.iii", "Sulpicius Severus", "Letters of Sulpicius Severus", letters=True,
+                 style="cassian"),
+        NpnfWork("ii.iv", "Sulpicius Severus", "Dialogues", style="cassian",
+                 groups=npnf211.DIALOGUE_GROUPS),
+        NpnfWork("ii.v", "Pseudo-Sulpicius Severus", "Letters Attributed to Sulpicius Severus",
+                 skip=frozenset({"ii.v.i", "ii.v.ii"}), letters=True, style="cassian"),
+        NpnfWork("ii.v.i", "Pseudo-Sulpicius Severus",
+                 "A Letter to His Sister Claudia, Concerning the Last Judgment", style="cassian"),
+        # Pelagius's, among his certain works (Quasten, after Greshake): credited to him.
+        NpnfWork("ii.v.ii", "Pelagius",
+                 "A Letter to His Sister Claudia, Concerning Virginity", style="cassian"),
+        NpnfWork("ii.vi", "Sulpicius Severus", "The Sacred History", style="cassian"),
+        NpnfWork("iii", "Vincent of Lérins", "The Commonitory",
+                 skip=frozenset({"iii.i", "iii.xxxv", "iii.xxxvi", "iii.xxxvii"}),
+                 style="cassian"),
+        NpnfWork(npnf211.INSTITUTES, "John Cassian", "The Institutes",
+                 skip=npnf211.OMITTED_DIVS, style="cassian"),
+        NpnfWork(npnf211.CONFERENCES, "John Cassian", "The Conferences",
+                 skip=npnf211.OMITTED_DIVS, style="cassian",
+                 groups=npnf211.CONFERENCE_GROUPS),
+        NpnfWork(npnf211.INCARNATION, "John Cassian",
+                 "On the Incarnation of the Lord, Against Nestorius", style="cassian"),
+    ),
     "npnf213.xml": (
         NpnfWork("ii", "Gregory the Great", "Register of Letters, Books IX to XIV",
                  skip=_NPNF213_SKIP, letters=True, style="register"),
@@ -336,6 +369,35 @@ NPNF_WORKS = {
     # Names (i.ii.xiv), the Syriac liturgy he appends, his essay on genuineness and the
     # appendices are not read. The letters keep the volume's title, so Basil's "Letters"
     # is not renamed.
+    # ANF IX (1896): two of its remains (5.6a, from the expansion sweep's section 5), each
+    # printed as one div after the editors' title page and introduction, which are not
+    # read. Aristides's Apology is built from the Syriac only: the Greek beside it is the
+    # text as reworked in the romance of Barlaam and Joasaph, one copy kept (provisional,
+    # 7 Dec 2026, as for NPNF2-13's hymn printed twice).
+    "anf09.xml": (
+        NpnfWork("xiii", "Aristides", "The Apology of Aristides the Philosopher",
+                 skip=frozenset({"xiii.i", "xiii.ii", "xiii.iii"}), style="anf09"),
+        NpnfWork("xiv", "Anonymous", "The Passion of the Scillitan Martyrs",
+                 skip=frozenset({"xiv.i", "xiv.ii"}), style="anf09"),
+    ),
+    # ANF III (5.6a, from the expansion sweep's section 5): Tertullian's works of his
+    # Catholic years and the Passion of Perpetua and Felicitas (`ingest.anf03`).
+    anf03.FILE: tuple(NpnfWork(div, author, title, skip=anf03.SKIP, style="anf03",
+                               groups=anf03.GROUPS.get(div, ()))
+                      for div, title, author in anf03.WORKS),
+    # Bede's Ecclesiastical History in A. M. Sellar's revision of Giles (1907; 5.6a, from the
+    # expansion sweep's section 5): the five books (`v`), each chapter a div; the editor's
+    # preface, introduction and life of Bede are outside it. CCEL's copy does not print
+    # Bede's own preface, the dedication to King Ceolwulf.
+    "bede-history.xml": (NpnfWork("v", "Bede", "The Ecclesiastical History of the English Nation",
+                                  style="bede"),),
+    # NPNF2-03 (5.6a, from the expansion sweep's section 5): Jerome's and Gennadius's Lives
+    # of Illustrious Men, Jerome's Apology against Rufinus and Pope Anastasius's letter on
+    # Rufinus (`ingest.npnf203`); Theodoret and Rufinus wait for Carter's rule A call.
+    npnf203.FILE: tuple(NpnfWork(div, author, title, skip=npnf203.SKIP, style="npnf203")
+                        for div, title, author in npnf203.WORKS)
+    + tuple(NpnfWork(div, "Rufinus of Aquileia", title, skip=npnf203.SKIP, style="npnf203")
+            for div, title, _ in npnf203.RUFINUS),
     "dionysius-works.xml": tuple(
         NpnfWork(div, "Pseudo-Dionysius", title, skip=frozenset({"i.ii.xiv"}),
                  style="dionysius", letters=div == "i.iv")
@@ -519,7 +581,7 @@ NPNF_WORKS = {
 # Works inside a document another author wrote (`NpnfWork.groups`), by work key: the
 # Fourth Discourse, which Quasten does not give to Athanasius; NPNF2-13's Epiphany hymns
 # XIII to XV, dialogue poems none give Ephrem (Brock, Brief Guide; Carter, 5 Dec 2026).
-_GROUP_AUTHORS = {"xxi.ii.vi.i": "Pseudo-Athanasius", "iii.vi.xiv": "Pseudo-Ephrem",
+_GROUP_AUTHORS = {**anf03.GROUP_AUTHORS, "xxi.ii.vi.i": "Pseudo-Athanasius", "iii.vi.xiv": "Pseudo-Ephrem",
                   # NPNF2-05: Peter of Sebaste's reply to Gregory, before Against Eunomius.
                   "viii.i.ii": "Peter of Sebaste"}
 # A letter part of which is another writer's, cut into a work of its own at the paragraph
@@ -592,11 +654,50 @@ NOT_ENGLISH = {("npnf208.xml", "ix.cxxvi"): frozenset({
     "ea0d9b08b078984a3e8f0dbecea96054280e7a02", "e40f497fe5532ff2912ab84a5903489ff1b484c6",
     "fa01c65840b37a60b4f216538a3382742ad5287b", "17b2e62402c4a612c300a7955db433d313d45a91",
     "fbaa9a65ac57db6ed2d4cf0bf0de1379b03bf538", "dff9be04901f0d288ba214de3e9316fa4dc8859e",
-    "d0bebb268f8129d0195001f0966b1e21a4021cbf", "143dd979110a5557598a3cde26f6bb0823b886f5"})}
+    "d0bebb268f8129d0195001f0966b1e21a4021cbf", "143dd979110a5557598a3cde26f6bb0823b886f5"}),
+    # NPNF2-11: the opening of Conference II, Chapter XXIII, which Gibson leaves in Latin
+    # ("It has been thought best to leave the first part of the following chapter
+    # untranslated"); the chapter's English text after it stays.
+    ("npnf211.xml", "iv.iv.iii.xxiii"): frozenset({"c46a1857b3c573ea9f302fe8e5038778a898d056"})}
 # Jackson's comparisons with the English Bibles inside a quotation ("[A.V., of]", "[lxx.,
 # known]"): the editor's, as `editorial.EDITOR_BRACKET`'s are. Supplied words ("[the
 # Spirit]") and the passages Newman's version marks in brackets (Letters 2, 71, 203, 204)
 # are the translation's and stay.
+# Volumes whose every bracket is the editor's: Sellar's Bede, whose notes ("[Editor's note:
+# …]"), dates ("[601 A.D.]"), cross-references ("[I, 23.]") and glosses ("[Constantine the
+# Great]") are set in the text in brackets (rule G).
+_ALL_BRACKETS_EDITORIAL = frozenset({"bede-history.xml"})
+# An editor's note the transcription opens with "[" and never closes, by the words it ends
+# on: Sellar's note on Armorica runs into Bede's sentence in CCEL's copy, which reads "They
+# possessed" where Sellar prints "from Armorica, possessed themselves".
+# Volumes whose editor also sets notes in parentheses: Sellar's "(Note: St. Martin was
+# regarded…)", nested parentheses and all, and his "(see III,3)" and "(ie Paul)" in the list
+# of Bede's works (V 24); rule G.
+_NOTE_PARENS_FILES = frozenset({"bede-history.xml"})
+_NOTE_PAREN_OPEN = re.compile(r" ?\((?=Note:|see [IVX]|ie )")
+
+
+def _cut_note_parens(text: str) -> tuple[str, list[str]]:
+    """`text` without the editor's notes in parentheses (`_NOTE_PARENS_FILES`), each cut to
+    its balancing ")" with the space before it, and the spans cut."""
+    spans: list[str] = []
+    while (m := _NOTE_PAREN_OPEN.search(text)):
+        depth, end = 0, None
+        for k in range(m.end() - 1, len(text)):
+            depth += (text[k] == "(") - (text[k] == ")")
+            if depth == 0:
+                end = k + 1
+                break
+        if end is None:
+            raise ValueError(f"unclosed editor's note: {text[m.start():m.start() + 60]!r}")
+        spans.append(text[m.start():end].strip())
+        text = text[:m.start()] + text[end:]
+    return text, spans
+
+
+_UNCLOSED_BRACKETS = {("bede-history.xml", "v.i.i-p2"): "in possession in Britain before them. They",
+                      # His cross-reference "[V, 23.]", its close read as "1".
+                      ("bede-history.xml", "v.v.xxiii-p51"): "[V, 23.1"}
 _NPNF_EDITOR_BRACKET = re.compile(r"\bA\.\s?V\.|\blxx\b", re.IGNORECASE)
 # The editors' notes in brackets inside a paragraph: Barmby's pointers to the Pastoral Rule
 # ("[See Reg. Past., Pt. II. ch. 6…]") and his notes on the manuscripts ("[N.B. This date is
@@ -702,7 +803,10 @@ _NPNF_TAILS = {("npnf207.xml", "ii.xiii"): "ii.xiii-p86",
                ("dionysius-works.xml", "iii.iii.vii"): "iii.iii.vii-p36",
                ("dionysius-works.xml", "i.iv.viii"): "i.iv.viii-p19",
                # The edition's "Thanks be to God." after Hebrews XXXIV's "Amen." (NPNF1-14).
-               ("npnf114.xml", "v.xxxviii"): "v.xxxviii-p76"}
+               ("npnf114.xml", "v.xxxviii"): "v.xxxviii-p76",
+               # The Continuation of Bede after the History's closing prayer, with the
+               # editor's note over it: annals by a later hand.
+               ("bede-history.xml", "v.v.xxiii"): "v.v.xxiii-p88"}
 
 # ------------------------------------------------------------------ 1.8c: names
 
@@ -838,8 +942,11 @@ def _source_key(filename, work=None) -> str:
 # NPNF2-09's notes (Hilary's and John of Damascus's: "Isai. liii. 8.", "Hebr. i. 3.", "St.
 # Matt.", "Ib.") read in Gwynn's forms, which name the same books, and NPNF2-05's (Gregory
 # of Nyssa's: "S. John", "Cf. S. Matt.", "Philip.") in Fremantle's (Carter, 7 Dec 2026).
+# NPNF2-11's notes ("S. Matt. v. 8.", "Ib.") print Scripture as NPNF2-06's do, and a
+# psalm with both its numbers ("Ps. cxviii. (cxix.) 83").
 _REFERENCE_FORMS = {("npnf213.xml", "iii."): "gwynn", ("npnf206.xml", ""): "fremantle",
-                    ("npnf209.xml", ""): "gwynn", ("npnf205.xml", ""): "fremantle"}
+                    ("npnf209.xml", ""): "gwynn", ("npnf205.xml", ""): "fremantle",
+                    ("npnf211.xml", ""): "gibson"}
 
 
 _IBID = re.compile(r"^\s*ib(?:id)?\b", re.IGNORECASE)
@@ -1183,10 +1290,12 @@ def _section_chapters(work) -> list:
 
 
 def is_volume_work(document: Document) -> bool:
-    """Whether a document is one `VOLUME_WORKS` builds (1.8d's On the Incarnation), not one
-    of the NPNF additions beside it in the same volume."""
+    """Whether a document is one `VOLUME_WORKS` builds (1.8d's On the Incarnation) or a
+    `REPLACING_WORKS` text (ANF IX's 1 Clement), not one of the NPNF additions beside it in
+    the same volume."""
     file, _, div = document.metadata["source_key"].split("/", 1)[1].partition("#")
-    return div in VOLUME_WORKS.get(file, {})
+    return div in VOLUME_WORKS.get(file, {}) or (file, div) in REPLACING_WORKS or any(
+        old == (file, div) for old, _, _ in REPLACING_WORKS.values())
 
 
 def _volume_documents(filename, root, parent_map) -> list[Document]:
@@ -1391,13 +1500,39 @@ class _NpnfEditor(Editor):
                     notes = [n for n, at in zip(notes, marks)
                              if not any(a <= at < b for a, b in cuts)]
                 marked = out
+            # Note callers the transcription prints as plain figures (`PLAIN_CALLERS`).
+            for printed, without in PLAIN_CALLERS.get((self.source_file, block.get("id")), ()):
+                if self.source_file == "confessions.xml":
+                    break        # the Confessions' own editor applies its callers
+                if " ".join(marked.split()).count(printed) != 1:
+                    raise ValueError(f"{block.get('id')}: {printed!r} is not printed once")
+                marked = re.sub(r"\s+".join(map(re.escape, printed.split())) + (r"\s" if printed.endswith(" ") else ""),
+                                without, marked, count=1)
+                # Recorded once, though the block is read again (paragraph_segments).
+                # The figure alone ("Utta,2" printed, "Utta," kept: "2").
+                kept = os.path.commonprefix([printed.strip(), without.strip()])
+                for g in [printed.strip()[len(kept):]] if printed.strip() != kept else []:
+                    r = Removed(edit.locators[id(block)], "note-caller", g)
+                    if r not in edit.removed:
+                        edit.removed.append(r)
+            if self.source_file in _NOTE_PARENS_FILES:
+                marked, spans = _cut_note_parens(marked)
+                if spans and id(block) not in read:
+                    edit.removed += [Removed(edit.locators[id(block)], "bracket", t)
+                                     for t in spans]
             if "[" not in marked:
                 read.add(id(block))
                 return marked, notes
+            close = _UNCLOSED_BRACKETS.get((self.source_file, block.get("id")))
+            if close:
+                if marked.count(close) != 1:
+                    raise ValueError(f"{block.get('id')}: {close!r} not once in the text")
+                marked = marked.replace(close, close + "]")
             kept = _NPNF_KEPT_BRACKETS.get((self.source_file, block.get("id")), ())
             out, spans, cuts = _cut_brackets(
                 marked, lambda span: " ".join(span.split()) not in kept and bool(
-                    _NPNF_EDITOR_BRACKET.search(span) or _NPNF_NOTE_BRACKET.match(span)))
+                    self.source_file in _ALL_BRACKETS_EDITORIAL
+                    or _NPNF_EDITOR_BRACKET.search(span) or _NPNF_NOTE_BRACKET.match(span)))
             if id(block) not in read:           # paragraph_segments reads it again
                 read.add(id(block))
                 edit.removed += [Removed(edit.locators[id(block)], "bracket", t)
@@ -1731,6 +1866,59 @@ _DIONYSIUS_DIVISION = re.compile(r"[IVX]+\.\s")
 _DIONYSIUS_SUBJECTS = frozenset({"iii.ii.xv-p1"})    # Heavenly Hierarchy XV, unclassed
 _CAPUT = re.compile(r"^Caput ([IVXLC]+)$", re.IGNORECASE)
 _DIONYSIUS_LETTER = re.compile(r"^Letter ([IVXLC]+)\.\s*(.*)$")
+
+
+# ANF IX's single-div works: the lines over the text (the work's title, the editors'
+# "Translated from the Syriac.", a rule line, the Syriac's "Aristedes." line), which the
+# label carries; the text starts at the first paragraph in another class.
+_ANF09_LINE_CLASSES = frozenset({"c11", "c42", "Centered", "c24"})
+_ANF09_TITLES = {"xiii.iv": "The Apology, Translated from the Syriac",
+                 "xiv.iii": "The Record of the Trial"}
+
+
+def _anf09_head(filename, elem, parent_map=None) -> _Head:
+    lines = []
+    for b in direct_blocks(elem):
+        if b.get("class") not in _ANF09_LINE_CLASSES:
+            break
+        lines.append(b)
+    return _Head(None, _ANF09_TITLES[elem.get("id")], lines)
+
+
+def _anf03_head(filename, elem, parent_map=None) -> _Head:
+    """A chapter's head in ANF III (`ingest.anf03.head`)."""
+    h = anf03.head(elem, parent_map)
+    return _Head(h.number, h.title, list(h.lines), list(h.notes))
+
+
+_BEDE_CHAPTER = re.compile(r"^CHAP\.\s*([IVXLC ]+)\.\s*(.*)$")
+_BEDE_DATE = re.compile(r"\s*\[[^\]]*\]\s*$")
+
+
+def _bede_head(filename, elem, parent_map=None) -> _Head:
+    """A chapter of Bede's History: its number and title from the `h3` ("CHAP. III. How
+    Claudius…"; the div's title is clipped), without the date the editor adds in brackets
+    ("[54 BCE]", rule G), after its book ("Book I, Chapter III")."""
+    h3 = elem.find("h3")
+    head = " ".join("".join(h3.itertext()).split()) if h3 is not None else _attr_title(elem)
+    if head == "PREFACE":
+        return _Head(None, "Preface", [])      # Bede's, to King Ceolwulf (`ingest.bede`)
+    m = _BEDE_CHAPTER.match(head)
+    if m is None:
+        raise ValueError(f"{elem.get('id')}: no chapter in {head!r}")
+    title = _BEDE_DATE.sub("", m.group(2)).rstrip(" .")
+    parent = (parent_map or {}).get(elem)
+    book = _attr_title(parent) if parent is not None else ""
+    number = f"Chapter {m.group(1).replace(' ', '')}"
+    return _Head(f"{book}, {number}" if book.startswith("Book") else number, title, [])
+
+
+
+
+def _npnf203_head(filename, elem, parent_map=None) -> _Head:
+    """A chapter's head in NPNF2-03 (`ingest.npnf203.head`)."""
+    h = npnf203.head(elem, parent_map)
+    return _Head(h.number, h.title, list(h.lines), list(h.notes))
 
 
 def _dionysius_head(filename, elem, parent_map=None) -> _Head:
@@ -2783,6 +2971,12 @@ def _hilary_head(filename, elem, parent_map=None) -> _Head:
                  cut=cut)
 
 
+def _cassian_head(filename, elem, parent_map=None) -> _Head:
+    """A chapter's head in NPNF2-11 (`ingest.npnf211.head`)."""
+    h = npnf211.head(elem, parent_map)
+    return _Head(h.number, h.title, list(h.lines), list(h.notes))
+
+
 def _jerome_head(filename, elem, parent_map=None) -> _Head:
     """A chapter's head in NPNF2-06: a treatise's chapter as `ingest.npnf206.prepare` cut
     it, or a letter."""
@@ -2792,10 +2986,10 @@ def _jerome_head(filename, elem, parent_map=None) -> _Head:
     return _Head(h.number, h.title, list(h.lines), list(h.notes))
 
 
-_HEADS = {"nyssa": _nyssa_head, "hilary": _hilary_head, "jerome": _jerome_head, "ephrem": _ephrem_head, "athanasius": _athanasius_head, "basil": _basil_head, "lectures": _lecture_head, "orations": _oration_head,
+_HEADS = {"cassian": _cassian_head, "nyssa": _nyssa_head, "hilary": _hilary_head, "jerome": _jerome_head, "ephrem": _ephrem_head, "athanasius": _athanasius_head, "basil": _basil_head, "lectures": _lecture_head, "orations": _oration_head,
           "letters207": _letter207_head, "ambrose": _ambrose_head, "leo": _leo_head,
           "pastoral": _pastoral_head, "register": _register_head,
-          "chrysostom": _chrysostom_head, "dionysius": _dionysius_head,
+          "chrysostom": _chrysostom_head, "dionysius": _dionysius_head, "anf09": _anf09_head, "anf03": _anf03_head, "bede": _bede_head, "npnf203": _npnf203_head,
           "homilies": _homily_head, "augustine-letters": _augustine_letter_head,
           "augustine-treatise": _augustine_treatise_head,
           "augustine-sermons": _augustine_sermon_head,
@@ -2824,6 +3018,11 @@ def _letter_part(filename, letter, parent_map):
     return chapter, label
 
 
+# The volumes whose quoted writers are cut into works of their own, by head style: the
+# module whose `prepare` cut them (`PARTS`, `CONTINUES`, `HEADS`).
+_QUOTING = {"jerome": npnf206, "cassian": npnf211}
+
+
 def _npnf_document(filename, w: NpnfWork, work, parent_map):
     editor = _NpnfEditor(filename, _source_key(filename, work), parent_map, w.skip, w.style)
     groups = dict(w.groups)
@@ -2839,9 +3038,10 @@ def _npnf_document(filename, w: NpnfWork, work, parent_map):
     quotes = [q for q in kept_quotes(filename) if q.div in divs]
     editor.quotes = {q.anchor: q for q in quotes}
     order = {e.get("id"): k for k, e in enumerate(work.iter()) if e.get("id")}
-    if w.style in ("athanasius", "nyssa") and any(c.tag in ("p", "verse") for c in work):
-        # NPNF2-04 and NPNF2-05 print some works as one div: its own text is the first
-        # chapter.
+    if w.style in ("athanasius", "nyssa", "npnf203") and any(c.tag in ("p", "verse")
+                                                            for c in work):
+        # NPNF2-04, NPNF2-05 and NPNF2-03 print some works as one div: its own text is the
+        # first chapter.
         items.insert(0, (None, work))
     pending = sorted(quotes, key=lambda q: order[q.div])
     for _, elem in items:
@@ -2870,21 +3070,22 @@ def _npnf_document(filename, w: NpnfWork, work, parent_map):
                 label=_clip(q.title), work_key=eid, work_label=head.number,
                 any_length=True, headings=marks)))
             continue
-        if w.style == "jerome" and eid in npnf206.PARTS:
-            # A run of another writer's words Jerome quotes: a work of its own (D6).
-            q = npnf206.PARTS[eid]
+        quoting = _QUOTING.get(w.style)
+        if quoting is not None and eid in quoting.PARTS:
+            # A run of another writer's words the work quotes: a work of its own (D6).
+            q = quoting.PARTS[eid]
             works.append(Work(work_key=eid, ordinal=len(works) + 1, title=q.title,
                               author=q.writer))
-            origin = npnf206.HEADS[npnf206.CONTINUES[eid]]
+            origin = quoting.HEADS[quoting.CONTINUES[eid]]
             chapters.append((None, elem, ChapterPlan(
                 label=_clip(q.title), work_key=eid, work_label=origin.number,
                 any_length=True, headings=marks)))
             continue
-        if w.style == "jerome" and eid in npnf206.CONTINUES:
-            # Jerome's text resuming after it: the letter's work, or the chapter again.
+        if quoting is not None and eid in quoting.CONTINUES:
+            # The author's text resuming after it: the letter's work, or the chapter again.
             if w.letters:
                 chapters.append((None, elem, ChapterPlan(
-                    label=title, work_key=npnf206.CONTINUES[eid], work_label=head.number,
+                    label=title, work_key=quoting.CONTINUES[eid], work_label=head.number,
                     any_length=True, headings=marks)))
             else:
                 chapters.append((None, elem, ChapterPlan(
@@ -3042,7 +3243,9 @@ _LISTED_NOTES_FILES = {"npnf111.xml": "npnf111_notes.json", "npnf112.xml": "npnf
                        "npnf113.xml": "npnf113_notes.json", "npnf114.xml": "npnf114_notes.json"}
 # Volumes that print the Benedictine section numbers in brackets ("[2.] And…"), read as
 # the other volumes print them ("2. And…").
-_BRACKETED_SECTIONS = frozenset({"npnf112.xml", "npnf114.xml"})
+_BRACKETED_SECTIONS = frozenset({"npnf112.xml", "npnf114.xml",
+                                 # The Commonitory's sections, "[1.]" to "[87.]".
+                                 "npnf211.xml"})
 _BRACKETED_SECTION = re.compile(r"\[(\d+)\.?\]")
 # NPNF1-05's Benedictine chapter numbers inside the text, with the space after them.
 _NPNF105_INLINE_CHAPTER = re.compile(r"(?:(?<=\s)|^)\[[IVXLC]+\.(?: [Aa]nd [IVXLC]+\.)?\]\s*")
@@ -3356,6 +3559,8 @@ def _npnf_documents(filename, root, parent_map) -> list[Document]:
     if filename == npnf110.FILE:
         # Homilies LIII, LIV, LVIII and LXXIX, whose openings CCEL lost (5.6a part 3).
         npnf110.prepare(root, parent_map)
+    if filename == npnf211.FILE:
+        npnf211.prepare(root, parent_map)
     divs = {e.get("id"): e for e in root.iter() if e.get("id")}
     listed = {(paragraph, printed) for (f, paragraph), entries in _LISTED_NOTES.items()
               if f == filename for printed, _ in entries}
@@ -3453,6 +3658,9 @@ def build_documents(path: str) -> list[Document]:
     root = _read_root(path)
     parent_map = _build_parent_map(root)
     docs: list[Document] = []
+    if filename == bede.FILE:
+        # The preface and the two chapters CCEL's copy lacks, from Gutenberg's text.
+        bede.prepare(root, parent_map, os.path.dirname(path))
 
     if filename in VOLUME_WORKS:
         docs = _volume_documents(filename, root, parent_map)
@@ -3468,9 +3676,13 @@ def build_documents(path: str) -> list[Document]:
                  in REPLACING_WORKS.items() if f == filename]
     if replacing:
         divs = {e.get("id"): e for e in root.iter() if e.get("id")}
-        return [d for div, author, title in replacing
+        docs = [d for div, author, title in replacing
                 if (d := _replacing_document(filename, divs[div], author, title,
                                              parent_map))]
+        # ANF IX also adds works of its own (`NPNF_WORKS`).
+        if filename in NPNF_WORKS:
+            docs += _npnf_documents(filename, root, parent_map)
+        return docs
     if filename in NPNF_WORKS:
         return _npnf_documents(filename, root, parent_map)
     single = _SINGLE_AUTHOR.get(filename)

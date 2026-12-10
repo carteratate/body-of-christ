@@ -83,10 +83,16 @@ _VULGATE_REFERENCE = re.compile(rf"^\[?{_V_LEAD}{_V_BOOK},?\s{_V_CHAPTER_VERSES}
 _EDITION_BOOKS = {
     "gwynn": "Mat|Hebr|Ez|Jos|Kin|Maccab|Isai|Zach|Am|Psa",
     "fremantle": "Joh|Nu|Philip|Phi|Th|Psa|Chr|Jud|Am|Jerem|Ph|Ecc",
+    # Gibson's NPNF2-11 (Cassian) abbreviates as Fremantle does, and gives a psalm's
+    # Hebrew number after the Vulgate's ("Ps. cxviii. (cxix.) 83"), read with its verses.
+    "gibson": "Joh|Nu|Philip|Phi|Th|Psa|Chr|Jud|Am|Jerem|Ph|Ecc",
 }
+# Editions that print a psalm's second number in parentheses before its verses.
+_DOUBLE_NUMBERS = frozenset({"gibson"})
 
 
-def _edition_reference(books: str, abbreviated_alone: bool = False) -> re.Pattern:
+def _edition_reference(books: str, double: bool = False,
+                       abbreviated_alone: bool = False) -> re.Pattern:
     # "S. Matt." as well as "St. Matt."; verses parted by full stops ("Eph. ii. 4. 5.") and
     # a following "sq." or "sqq." ("2 Kings xxiii. 29 sq."); and references joined by a
     # full stop, ", and" or a bare space before the next book ("Matt. xvii. 19, and xxi.
@@ -102,7 +108,8 @@ def _edition_reference(books: str, abbreviated_alone: bool = False) -> re.Patter
               r"(?:\s?,?\s?sqq?\.)?")
     # Chapters listed whole ("1 Sam. xxiii, xxiv.").
     # A one-chapter book cited by verse alone ("Philem. 12.", "Jude 5.").
-    chapter = (rf"(?:{_ROMAN}(?:,\s?{_ROMAN})+\.|{_ROMAN}\.(?:\s?{verses})?|\d+:{verses}"
+    second = rf"(?:\s?\({_ROMAN}\.?\))?" if double else ""
+    chapter = (rf"(?:{_ROMAN}(?:,\s?{_ROMAN})+\.|{_ROMAN}\.{second}(?:\s?{verses})?|\d+:{verses}"
                r"|\d+(?:\s?[-–]\s?\d+)?(?=\.?$|\s?[;,:]))")
     one = rf"(?:{later}\s{chapter}|{chapter}|ver\.\s{_VERSES}){tag}"
     # A book named without a chapter ("1 Esdr.", "Deut."): an abbreviation, not a book's
@@ -118,7 +125,8 @@ def _edition_reference(books: str, abbreviated_alone: bool = False) -> re.Patter
                       rf"(?:{further}{lead}{one})*)")
 
 
-_EDITION_REFERENCES = {k: _edition_reference(v, abbreviated_alone=k == "gwynn")
+_EDITION_REFERENCES = {k: _edition_reference(v, double=k in _DOUBLE_NUMBERS,
+                                             abbreviated_alone=k == "gwynn")
                        for k, v in _EDITION_BOOKS.items()}
 
 

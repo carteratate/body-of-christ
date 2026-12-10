@@ -13,6 +13,11 @@
    "excerpt_bases": [],
    "documents": [
     {
+     "document_id": "d2773aa0-cc89-5bf2-b58e-1df4b0347e0b",
+     "title": "A Commentary on the Apostles' Creed",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "4b66fa28-684a-5e79-8596-6029d5de1a48",
      "title": "A Fragment of the Same Disputation",
      "collection": "church-fathers"
@@ -48,6 +53,21 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "404da863-c508-5e74-9de6-c0107b068a5b",
+     "title": "Ad Martyras",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "68b44df9-901b-55a2-9239-4041383e1ce9",
+     "title": "Ad Nationes",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "7f436943-cc1e-5864-aef6-f9893d5b2c6b",
+     "title": "Against All Heresies",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
      "title": "Against Eunomius",
      "collection": "church-fathers"
@@ -75,6 +95,11 @@
     {
      "document_id": "d318fc4d-d118-50ff-ac03-f90e4d149c01",
      "title": "Against Heresies: Book V",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "7a44e3df-36bf-5300-b010-a36a929794bb",
+     "title": "Against Hermogenes",
      "collection": "church-fathers"
     },
     {
@@ -150,6 +175,16 @@
     {
      "document_id": "72e7e866-633c-5889-9aba-f2725e062c93",
      "title": "Answer to the Letters of Petilian, the Donatist",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "bc31e51f-272e-53a7-b703-e4682c8ea067",
+     "title": "Apology against Rufinus",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "7933dff2-4ecb-53dc-80d3-a15dda2cee12",
+     "title": "Apology to Anastasius",
      "collection": "church-fathers"
     },
     {
@@ -255,6 +290,11 @@
     {
      "document_id": "05ec835e-ea8f-581d-b94d-4b38bb4a8522",
      "title": "Dialogue with Trypho",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "8582ded9-87e8-5c26-a334-82dcbce41ff9",
+     "title": "Dialogues",
      "collection": "church-fathers"
     },
     {
@@ -568,8 +608,18 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "b9bfa304-43fd-577c-a076-1359c9d99ae8",
+     "title": "Letter to John of Jerusalem concerning Rufinus",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "75cc7965-7501-595d-af44-9997bb7498be",
      "title": "Letters",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "f70693e9-e932-53cd-9447-a3456e8147f8",
+     "title": "Letters Attributed to Sulpicius Severus",
      "collection": "church-fathers"
     },
     {
@@ -603,6 +653,11 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "3b342bf7-959d-554f-adf0-09815253906c",
+     "title": "Letters of Sulpicius Severus",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "c804d079-57e3-5cbc-88a0-87d11127ab89",
      "title": "Letters to Olympias",
      "collection": "church-fathers"
@@ -610,6 +665,16 @@
     {
      "document_id": "9109eac7-c78c-587b-a302-171582967e6f",
      "title": "Life of Antony",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "790f0252-2d8e-5936-a850-045d4b2bd864",
+     "title": "Lives of Illustrious Men",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "ff56c2dd-0fa5-5cc8-8541-2b987f63d853",
+     "title": "Lives of Illustrious Men, Continued from Jerome",
      "collection": "church-fathers"
     },
     {
@@ -623,6 +688,11 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "f12fa74a-de7c-53fb-9fca-975b00daf89b",
+     "title": "Of Patience",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "3336c36c-c708-577d-81f9-de5c362c7ce5",
      "title": "Of the Manner in Which the Persecutors Died",
      "collection": "church-fathers"
@@ -630,6 +700,11 @@
     {
      "document_id": "99fd3a90-64e1-5993-97c0-46d4105da25d",
      "title": "Of the Work of Monks",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "289ba9cc-82d7-57dd-91bb-504c90d4a850",
+     "title": "On Baptism",
      "collection": "church-fathers"
     },
     {
@@ -698,8 +773,23 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "e01c5608-6965-5201-bd03-13009c74d561",
+     "title": "On Prayer",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "b1122a44-30c6-5824-a2de-ee9a25ce4c41",
      "title": "On Rebuke and Grace",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "741bea73-debe-534a-a1c6-11c6251b5960",
+     "title": "On Repentance",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "1c6433ed-ebf8-5ebf-be34-d19c7586f709",
+     "title": "On the Adulteration of the Works of Origen",
      "collection": "church-fathers"
     },
     {
@@ -795,6 +885,11 @@
     {
      "document_id": "436e4909-a3be-5b31-b47d-d6aa119b5af2",
      "title": "On the Holy Trinity, to Eustathius",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "be401a50-1491-5a40-a19a-5c8df59de718",
+     "title": "On the Incarnation of the Lord, Against Nestorius",
      "collection": "church-fathers"
     },
     {
@@ -918,6 +1013,26 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "f0659592-ddd2-5cab-8001-248ce7db5414",
+     "title": "Preface to Book III of Origen's First Principles",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "3a884ecc-7e3a-5ba9-9af1-55f0c5065c8f",
+     "title": "Preface to the Translation of Origen's First Principles",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "f37d832c-cbae-570b-84e2-5626db18a4fc",
+     "title": "Preface to the Translation of Pamphilus's Defence of Origen",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "8f6b652e-1bb8-58cb-a3c5-2077896adcbe",
+     "title": "Preface to the Translation of the Sayings of Xystus",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "c99c4af0-0781-532c-8b5d-0ab6058e7059",
      "title": "Prefaces",
      "collection": "church-fathers"
@@ -1003,6 +1118,16 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "d222f89e-fa13-563c-ab9d-60dcb190af50",
+     "title": "The Apology",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "e040333e-ef2a-51a4-96a1-2a44565b085f",
+     "title": "The Apology of Aristides the Philosopher",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "debb22d8-702c-5df3-952c-6df5cd720e42",
      "title": "The Banquet of the Ten Virgins; or Concerning Chastity",
      "collection": "church-fathers"
@@ -1015,6 +1140,16 @@
     {
      "document_id": "150366ad-2c5f-52a4-80ee-2c1a3a3bf55a",
      "title": "The Canonical Epistle",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "4d47975b-8a93-5798-a3b3-3d81c69a5251",
+     "title": "The Commonitory",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "070d5bfd-d784-5ff1-9295-52c4d6eb768f",
+     "title": "The Conferences",
      "collection": "church-fathers"
     },
     {
@@ -1040,6 +1175,11 @@
     {
      "document_id": "9e03c96d-8295-5e5e-a4d3-3570ddcf0415",
      "title": "The Divine Institutes",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+     "title": "The Ecclesiastical History of the English Nation",
      "collection": "church-fathers"
     },
     {
@@ -1108,6 +1248,11 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "f9996f4c-1aba-5a4c-bc33-3ff0501794af",
+     "title": "The Institutes",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "b9b6fbbb-dec7-5a67-ad45-58965105c081",
      "title": "The Instructions of Commodianus",
      "collection": "church-fathers"
@@ -1130,6 +1275,11 @@
     {
      "document_id": "90dc45cf-eb6a-5e03-991e-c3de2cf69ad6",
      "title": "The Life of S. Hilarion",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "80f9c905-264e-598c-8e55-9751e5f11960",
+     "title": "The Life of St. Martin",
      "collection": "church-fathers"
     },
     {
@@ -1163,6 +1313,16 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "c75a2ef1-f4d8-5926-bc2a-5c0706535fea",
+     "title": "The Passion of the Holy Martyrs Perpetua and Felicitas",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "04cb4af8-80aa-5cd0-a832-0a51d0dd54a4",
+     "title": "The Passion of the Scillitan Martyrs",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "4d59ae69-231d-55a2-ae9c-2495cf56b102",
      "title": "The Pearl: Seven Hymns on the Faith",
      "collection": "church-fathers"
@@ -1173,8 +1333,18 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "124275fa-7a02-5b87-8429-89763b268dbf",
+     "title": "The Prescription Against Heretics",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "69c74a98-bd14-5b68-9dbe-9758cd8ac257",
      "title": "The Resurrection of the Dead",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "7f8a846e-2192-584e-b306-1e1effc1f83d",
+     "title": "The Sacred History",
      "collection": "church-fathers"
     },
     {
@@ -1200,6 +1370,16 @@
     {
      "document_id": "7f6bc9ae-3566-5deb-8dbe-895238288fda",
      "title": "The Shepherd: Visions",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "01e546f7-3dfd-5bf7-a160-d47b294133f8",
+     "title": "The Shows, or De Spectaculis",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "e7401f81-e07d-5b7b-8d46-0128c4597362",
+     "title": "The Soul's Testimony",
      "collection": "church-fathers"
     },
     {
@@ -4835,6 +5015,16 @@
     {
      "document_id": "cdf55667-33d2-52c3-8e4c-63cabb47ce2b",
      "title": "The Eternal Happiness of the Saints",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "d9b5cb58-c453-5627-89f8-f5c34799427e",
+     "title": "The Great Means of Salvation and of Perfection",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "a15010a4-6b4d-5353-aecd-4cf5c6676e87",
+     "title": "The Incarnation, Birth and Infancy of Jesus Christ",
      "collection": "medieval"
     },
     {

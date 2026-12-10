@@ -260,6 +260,8 @@ for _work_id, _clavis in (("church-fathers/npnf208/vii", "CPG 2839"),
                           ("church-fathers/npnf208/viii", "CPG 2835"),
                           (_BASIL_LETTERS, "CPG 2900")):
     DOCUMENTS[_work_id] = {"certainty": "genuine", "clavis": _clavis, "basis": R1_BASIL}
+SILVAS = "A. M. Silvas, Gregory of Nyssa: The Letters (Brill, 2007), Letters 26 to 28"
+QUASTEN_BASIL_NYSSA = "Quasten, Patrología II (BAC 1978), p. 315"
 _NOT_BASIL = "Transmitted among Basil's letters, but not his."
 _NYSSA = "Transmitted among Basil's letters; scholars now assign it to Gregory of Nyssa."
 _NAZIANZUS = ("Transmitted among Basil's letters; Fedwick (1981) assigns it to Gregory of "
@@ -281,6 +283,20 @@ BASIL_LETTER_LABELS = {
               "basis": f"{QUASTEN_BASIL} (Pasquali); {FEDWICK}"},
     "ix.xxxix": {"author": "Gregory of Nyssa", "certainty": "disputed", "clavis_ref": "CPG 3196",
                  "attribution_note": _NYSSA, "basis": f"{QUASTEN_BASIL}; {FEDWICK}"},
+    # Letters 348 and 342, printed as Basil's to Libanius: Gregory of Nyssa's Letter 27 and the
+    # first part of his Letter 28 (Pasquali), slightly altered by whoever placed them among
+    # the Libanius correspondence (Maas, 1912; Silvas, 2007). Carter, 7 Dec 2026 (Decision log
+    # "Mislabelled letters in Basil's volume (5.6a)").
+    "ix.cccxliii": {"author": "Gregory of Nyssa", "certainty": "genuine",
+                    "attribution_note": "Gregory of Nyssa's Letter 27 (Pasquali), to the "
+                                        "sophist Stagirius, transmitted among Basil's letters "
+                                        "as a letter to Libanius.",
+                    "basis": f"{SILVAS}; {QUASTEN_BASIL_NYSSA} (Maas)"},
+    "ix.cccxxxvii": {"author": "Gregory of Nyssa", "certainty": "genuine",
+                     "attribution_note": "The first part of Gregory of Nyssa's Letter 28 "
+                                         "(Pasquali), transmitted among Basil's letters as a "
+                                         "letter to Libanius.",
+                     "basis": f"{SILVAS}; {QUASTEN_BASIL_NYSSA} (Maas)"},
     # Gregory of Nazianzus: Letters 47 and 169 to 171 (166 and 321 print no text; 167, his
     # Letter 66, is retired as a duplicate of his own copy in NPNF2-07).
     "ix.xlviii": {"author": "Gregory of Nazianzus", "certainty": "disputed",
@@ -293,11 +309,12 @@ BASIL_LETTER_LABELS = {
              "attribution_note": _NAZIANZUS, "basis": FEDWICK}
        for div in ("ix.clxx", "ix.clxxi", "ix.clxxii")},
     # Basil's own letters to Libanius: Quasten counts 335 to 346 authentic, Fedwick lists
-    # these among the Dubia (342 among the Spuria). Limit 2 passes them as a Doctor's.
+    # these among the Dubia (342, among the Spuria, is Gregory of Nyssa's: above). Limit 2
+    # passes them as a Doctor's.
     **{div: {"author": "Basil", "certainty": "disputed",
              "attribution_note": _DOUBTFUL.format("Basil"),
              "basis": f"{QUASTEN_BASIL}; Fedwick (1981), Dubia and Spuria"}
-       for div in ("ix.cccxxx", "ix.cccxxxii", "ix.cccxxxiv", "ix.cccxxxvii", "ix.cccxxxix")},
+       for div in ("ix.cccxxx", "ix.cccxxxii", "ix.cccxxxiv", "ix.cccxxxix")},
     # Letter 187, the governor Antipater's reply to Letter 186, by its title line, as
     # 1.8c credits Cyprian's correspondents. No source records him as other than a
     # Christian, so rule A presumes him in communion.
@@ -313,8 +330,7 @@ BASIL_LETTER_LABELS = {
     # but 358 "spurious, or at least doubtful".
     **{div: {"author": "Pseudo-Basil", "certainty": "pseudonymous",
              "attribution_note": _NOT_BASIL, "basis": f"{FEDWICK}; {QUASTEN_BASIL}"}
-       for div in ("ix.cccxliii", "ix.cccxlv", "ix.cccxlvi", "ix.cccxlviii", "ix.cccli",
-                   "ix.cccliv")},
+       for div in ("ix.cccxlv", "ix.cccxlvi", "ix.cccxlviii", "ix.cccli", "ix.cccliv")},
     # Letter 197's second section, on Dionysius's relics (`_LETTER_PARTS`).
     "ix.cxcviii/2": {"author": "Pseudo-Basil", "certainty": "pseudonymous",
                      "attribution_note": "A later addition to Basil's letter to Ambrose.",
@@ -577,6 +593,77 @@ R1_NYSSA = f"{R1}, 5.6a addendum (Gregory of Nyssa, NPNF2-05)"
 for _div in ('viii.i', 'viii.ii', 'viii.iii', 'viii.iv', 'viii.v', 'viii.vi', 'ix.ii', 'ix.iii', 'ix.iv', 'x.ii', 'x.iii', 'xi.ii', 'xii.ii', 'xii.iii', 'xiii'):
     DOCUMENTS[f"church-fathers/npnf205/{_div}"] = {"certainty": "genuine", "basis": R1_NYSSA}
 
+# NPNF2-11 (5.6a part 2): Vincent's Commonitory and Cassian's three works. Quasten doubts
+# none of them (vol. IV, Spanish III, pp. 615-628, 662-668); the Objectiones Vincentianae,
+# which some gave Vincent, are not in the volume.
+R1_CASSIAN = f"{R1}, 5.6a addendum (Vincent of Lérins and John Cassian, NPNF2-11)"
+# Sulpicius Severus: the Life of Martin, three letters, the Dialogues and the Chronicle
+# (the Sacred History) are his; the seven letters Clericus gave him are spurious (Quasten,
+# vol. IV, Spanish III, p. 655), labelled Pseudo-Sulpicius (Carter, 7 Dec 2026).
+R1_SULPICIUS = f"{R1}, 5.6a addendum (Sulpicius Severus, NPNF2-11)"
+for _div in ("ii.ii", "ii.iii", "ii.iv", "ii.vi"):
+    DOCUMENTS[f"church-fathers/npnf211/{_div}"] = {
+        "certainty": "genuine",
+        "basis": f"Quasten, Patrología III (BAC 1981), pp. 655-661; {R1_SULPICIUS}"}
+DOCUMENTS["church-fathers/npnf211/ii.v"] = {
+    "certainty": "pseudonymous",
+    "attribution_note": "Not by Sulpicius Severus: letters later transmitted under his name.",
+    "basis": f"Quasten, Patrología III (BAC 1981), p. 655; Halm, CSEL 1 (1866); {R1_SULPICIUS}"}
+DOCUMENTS["church-fathers/npnf211/iii"] = {
+    "certainty": "genuine",
+    "basis": f"Quasten, Patrología III (BAC 1981), pp. 662-668; {R1_CASSIAN}"}
+for _div in ("iv.iii", "iv.iv", "iv.vii"):
+    DOCUMENTS[f"church-fathers/npnf211/{_div}"] = {
+        "certainty": "genuine",
+        "basis": f"Quasten, Patrología III (BAC 1981), pp. 615-628; {R1_CASSIAN}"}
+# Conference XIII, on the protection of God: kept (rule A names no act against Cassian or
+# it), with a note on its account of how good will begins (XIII 8, 11), which Prosper of
+# Aquitaine answered and the Second Council of Orange (529, canons 5 to 7) taught against,
+# as Cyprian's Letter 74 carries one on rebaptism.
+WORKS[("church-fathers/npnf211/iv.iv", "iv.v.iv")] = {
+    "author": "John Cassian", "certainty": "genuine",
+    "notes": "Its view that good will can begin in us before grace helps it was not adopted "
+             "by the Church: the Second Council of Orange (529) taught that even the "
+             "beginning of faith is God's gift.",
+    "basis": f"Quasten, Patrología III (BAC 1981), pp. 620, 626-627; {R1_CASSIAN}"}
+# ANF IX (5.6a): Aristides's Apology (Eusebius, HE IV 3; the Syriac found by Rendel
+# Harris, 1889) and the Acts of the Scillitan martyrs, an anonymous record.
+R1_ANF09 = f"{R1}, 5.6a addendum (Aristides and the Scillitan martyrs, ANF IX)"
+DOCUMENTS["church-fathers/anf09/xiii"] = {
+    "certainty": "genuine",
+    "basis": f"Quasten, Patrología I (BAC 1961), pp. 192-195; {R1_ANF09}"}
+DOCUMENTS["church-fathers/anf09/xiv"] = {
+    "certainty": "anonymous",
+    "attribution_note": "The record of the martyrs' trial at Carthage, 17 July 180.",
+    "basis": f"Quasten, Patrología I (BAC 1961), p. 180; {R1_ANF09}"}
+# ANF III (5.6a): Tertullian's works of his Catholic years, genuine (Quasten vol. II,
+# Spanish I); the Passion of Perpetua and Felicitas, its editor unknown; Against All
+# Heresies and Ad Nationes's appended fragment, not Tertullian's (Quasten, "Escritos no
+# auténticos").
+R1_TERTULLIAN = f"{R1}, 5.6a addendum (Tertullian, ANF III)"
+for _div in ("iv.iii", "iv.v", "iv.viii", "iv.x", "v.iii", "v.v", "vi.ii", "vi.iii", "vi.iv",
+             "vi.v", "vi.vii"):
+    DOCUMENTS[f"church-fathers/anf03/{_div}"] = {
+        "certainty": "genuine",
+        "basis": f"Quasten, Patrología I (BAC 1961), Tertullian, pp. 555-599; {R1_TERTULLIAN}"}
+DOCUMENTS["church-fathers/anf03/vi.vi"] = {
+    "certainty": "anonymous",
+    "attribution_note": "The record of the martyrdom at Carthage, 7 March 203, with "
+                        "Perpetua's own account and Saturus's vision; its editor is "
+                        "unknown, perhaps Tertullian.",
+    "basis": f"Quasten, Patrología I (BAC 1961), pp. 179-181; {R1_TERTULLIAN}"}
+DOCUMENTS["church-fathers/anf03/v.xi"] = {
+    "certainty": "pseudonymous",
+    "attribution_note": "Not by Tertullian: a catalogue of heresies appended to his "
+                        "Prescription, generally taken as a summary of Hippolytus's "
+                        "Syntagma.",
+    "basis": f"Quasten, Patrología I (BAC 1961), pp. 570, 615; {R1_TERTULLIAN}"}
+WORKS[("church-fathers/anf03/iv.viii", "iv.viii.iii")] = {
+    "author": "Pseudo-Tertullian", "certainty": "pseudonymous",
+    "attribution_note": "Not by Tertullian: a fragment of an apologetic treatise, printed "
+                        "after Ad Nationes; its style is not his.",
+    "basis": f"Quasten, Patrología I (BAC 1961), p. 614; {R1_TERTULLIAN}"}
+
 # The Creed of Nicaea Letter 125 quotes in Greek is cut under rule E
 # (`ingest.church_fathers.NOT_ENGLISH`).
 _CREED_NOTE = ("The Creed of Nicaea, which this letter quotes in full, is omitted: the "
@@ -635,6 +722,13 @@ PASSAGE_NOTES: dict[tuple[str, str], str] = {
     ("church-fathers/npnf204/xiv.ii", "xiv.ii.vi/part-p26"):
         "Athanasius here quotes two passages of Origen, left out because the Church "
         "condemned Origen by name.",
+    # 5.6c: the Stations of the Infant Jesus. Grimm's note on p. 333, removed under rule G,
+    # says the devotion is not certainly Alphonsus's, though the Redemptorists' tradition
+    # has always ascribed it to him (Carter, 9 Dec 2026).
+    **{("medieval/theologians-thecompleteascet04liguuoft-incarnation",
+        f"incarnation/stations/station-{n}"):
+       "The Redemptorists' tradition ascribes these Stations to him; the edition's editor was not certain of it."
+       for n in range(1, 13)},
     # De Synodis 34: the Eastern bishops' creed is cut under rule A (Carter, 6 Dec 2026).
     ("church-fathers/npnf209/ii.iv.ii", "ii.iv.ii/s-p84"):
         "Hilary here comments on the creed of the Eastern bishops at Philippopolis (343), "

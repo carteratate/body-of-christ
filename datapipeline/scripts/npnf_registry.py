@@ -45,7 +45,7 @@ if DATAPIPELINE not in sys.path:
 
 import registry  # noqa: E402
 import rights_inventory  # noqa: E402
-from ingest import church_fathers, editorial  # noqa: E402
+from ingest import church_fathers, editorial, npnf203, npnf211  # noqa: E402
 from scripts import editorial_removals as er  # noqa: E402
 
 ITEM = "5.6a"
@@ -80,7 +80,15 @@ ITEM = "5.6a"
 # NPNF1-07 (Augustine's Tractates on John, homilies on 1 John, Soliloquies) took rm-19201 to rm-19499.
 # NPNF1-08 (Augustine's Expositions on the Psalms) took rm-19501 to rm-19799.
 # NPNF1-10's four homilies put back (Chrysostom) took rm-19901 to rm-19999.
-IDS = ((18301, 18599),)
+# The follow-up correcting Basil's mislabelled Letters 348, 342 and 347 took rm-21201 to rm-21299.
+# NPNF2-11 (Vincent of Lérins and John Cassian, 5.6a part 2) took rm-20801 to rm-21199.
+# Sulpicius Severus (NPNF2-11's first part) took rm-21301 to rm-21599.
+# ANF IX's Aristides and Scillitan martyrs (5.6a) took rm-21601 to rm-21699.
+# ANF III's Tertullian (5.6a) took rm-21701 to rm-21799.
+# Bede's Ecclesiastical History (5.6a) took rm-21801 to rm-21899.
+# NPNF2-03's Jerome, Gennadius and Anastasius (5.6a) took rm-21901 to rm-21910.
+# NPNF2-03's Rufinus (5.6a) takes rm-21911 to rm-21950.
+IDS = ((21911, 21950),)
 COLLECTION = "church-fathers"
 NOTE_RULE = "common._p_text_without_notes"
 NOTE_DETAIL = ("Translator and editor footnotes (ThML <note>) printed inline in the passages; "
@@ -98,6 +106,8 @@ _LIBANIUS = ("Rule A: a letter of Libanius, the pagan sophist, to Basil; its aut
 # decision of 24 Nov 2026 (Decision log "Basil's Letter 8 (5.6a)"), labelled as his. The
 # removal IDs it had, rm-11522 to rm-11531, are retired, never given again.
 RETIRED_IDS = frozenset(f"rm-{n}" for n in range(11522, 11532))
+T_STAGIRIUS = ("Removed because its author, the sophist Stagirius, is not known to have "
+               "been a Christian.")
 T_DUPLICATE = ("Removed because this letter is Gregory of Nazianzus's Letter 66, which "
                "TheoCorpus gives in his own Select Letters.")
 T_EPHREM_HYMN = ("Removed because this hymn is Ephrem's Hymn XIII on the Nativity, which "
@@ -121,9 +131,24 @@ R1_CHRYSOSTOM_112 = R1_ADDENDUM.replace("(Basil)", "(Chrysostom, NPNF1-12)")
 R1_CHRYSOSTOM_113 = R1_ADDENDUM.replace("(Basil)", "(Chrysostom, NPNF1-13)")
 R1_CHRYSOSTOM_114 = R1_ADDENDUM.replace("(Basil)", "(Chrysostom, NPNF1-14)")
 R1_ATHANASIUS = R1_ADDENDUM.replace("(Basil)", "(Athanasius, NPNF2-04)")
+R1_SULPICIUS = R1_ADDENDUM.replace("(Basil)", "(Sulpicius Severus, NPNF2-11)")
+T_PELAGIUS = ("Removed because scholars assign this letter to Pelagius or his circle, whom the "
+              "Church condemned by name, and TheoCorpus leaves out every work of an author "
+              "it has condemned by name.")
+# Pope Zosimus's Epistula tractoria (418), after the Council of Carthage, condemning
+# Pelagius and Caelestius by name. Its day is not known: the date is the month's first.
+ZOSIMUS = {"issuer": "Pope Zosimus", "date": "0418-06-01",
+           "act": "Epistula tractoria, condemning Pelagius and Caelestius by name",
+           "citation": "Denzinger-Hünermann 231"}
+R1_ANF09 = R1_ADDENDUM.replace("(Basil)", "(Aristides and the Scillitan martyrs, ANF IX)")
+QUASTEN_I = "Quasten, Patrología I (BAC 1961)"
+R1_TERTULLIAN = R1_ADDENDUM.replace("(Basil)", "(Tertullian, ANF III)")
+QUASTEN_I_T = "Quasten, Patrología I (BAC 1961), Tertullian"
 R1_AUGUSTINE_101 = R1_ADDENDUM.replace("(Basil)", "(Augustine, NPNF1-01)")
 R1_AUGUSTINE_104 = R1_ADDENDUM.replace("(Basil)", "(Augustine, NPNF1-04)")
 R1_HILARY = R1_ADDENDUM.replace("(Basil)", "(Hilary and John of Damascus, NPNF2-09)")
+R1_BEDE = R1_ADDENDUM.replace("(Basil)", "(Bede)")
+R1_NPNF203 = R1_ADDENDUM.replace("(Basil)", "(Jerome, Gennadius and Anastasius, NPNF2-03)")
 R1_NYSSA = R1_ADDENDUM.replace("(Basil)", "(Gregory of Nyssa, NPNF2-05)")
 T_NYSSA = ("Removed because this letter is Gregory of Nyssa's {}, which TheoCorpus gives among "
            "his own works.")
@@ -203,6 +228,10 @@ EXCLUDED = {
     # Parker's Dionysius: nothing leaves under rule A (Letter XI's later forger, like the
     # corpus's own writer, is presumed in communion).
     "dionysius-works.xml": {},
+    # Bede, a Doctor: nothing leaves under rule A.
+    "bede-history.xml": {},
+    # NPNF2-03: nothing read here leaves under rule A; Theodoret and Rufinus are not read.
+    "npnf203.xml": {},
     "npnf208.xml": {
         **{div: ("rule-a",
                  "Rule A: a letter in the name of the emperor Julian, who had abandoned the "
@@ -212,8 +241,17 @@ EXCLUDED = {
            for div in ("ix.xl", "ix.xli")},
         **{div: ("rule-a", _LIBANIUS, T_NOT_CHRISTIAN, None)
            for div in ("ix.cccxxxi", "ix.cccxxxiii", "ix.cccxxxv", "ix.cccxxxvi",
-                       "ix.cccxxxviii", "ix.cccxl", "ix.cccxli", "ix.cccxlii", "ix.cccxliv",
+                       "ix.cccxxxviii", "ix.cccxl", "ix.cccxli", "ix.cccxliv",
                        "ix.cccxlvii", "ix.cccxlix", "ix.cccl", "ix.ccclii", "ix.cccliii")},
+        # Letter 347, printed as Libanius's, is the sophist Stagirius's letter to Gregory of
+        # Nyssa (Pasquali 26), to which Letter 348, Gregory's, replies (Silvas, 2007): it
+        # stays out, Stagirius being possibly not a Christian (Carter, 7 Dec 2026).
+        "ix.cccxlii": ("rule-a",
+                       "Rule A: a letter of the sophist Stagirius to Gregory of Nyssa (Pasquali, "
+                       "Letter 26), transmitted among Basil's letters as Libanius's; Silvas "
+                       "(Gregory of Nyssa: The Letters, 2007) calls Stagirius possibly not a "
+                       "Christian, and errors fall toward exclusion (R1; Carter, 7 Dec 2026).",
+                       T_STAGIRIUS, None),
         # Letter 167 is Gregory of Nazianzus's Letter 66 (Fedwick), which NPNF2-07 prints in
         # his Select Letters (iv.iv.iii.v): one copy only, Gregory's (Carter, 24 Nov 2026).
         # Letters 189 and 16 are Gregory of Nyssa's On the Holy Trinity, to Eustathius, and a
@@ -271,6 +309,23 @@ EXCLUDED = {
 # Whole documents 5.6a builds only to record them as left out, by source key: (reason,
 # detail, tombstone, Church act).
 EXCLUDED_DOCUMENTS = {
+    # NPNF2-11's doubtful letters of Sulpicius Severus: the two to his sister Claudia are
+    # Pelagius's and his circle's (Quasten, after Greshake), left out under rule A, limit 1
+    # (Carter, 7 Dec 2026).
+    "church-fathers/npnf211.xml#ii.v.ii": (
+        "rule-a", "Rule A, limit 1: the letter to Claudia on virginity, transmitted among "
+                  "Sulpicius Severus's doubtful letters (Halm, CSEL 1, 224-250), is among "
+                  "Pelagius's certain works (Quasten, Patrología III (BAC 1981), pp. 562-563, "
+                  "after Greshake, Gnade als konkrete Freiheit (1972), pp. 311-312; Plinval). "
+                  f"Left out by Carter's decision of 7 Dec 2026 ({R1_SULPICIUS}).",
+        T_PELAGIUS, ZOSIMUS),
+    "church-fathers/npnf211.xml#ii.v.i": (
+        "rule-a", "Rule A, limit 1: the letter to Claudia on the Last Judgment, transmitted "
+                  "among Sulpicius Severus's doubtful letters (Halm, CSEL 1, 219-223), is "
+                  "among the writings close to Pelagius (Quasten, Patrología III (BAC 1981), "
+                  "p. 563, after Greshake, Gnade als konkrete Freiheit (1972), pp. 311-312). "
+                  f"Left out by Carter's decision of 7 Dec 2026 ({R1_SULPICIUS}).",
+        T_PELAGIUS, ZOSIMUS),
     "church-fathers/npnf204.xml#ix.ii": (
         "rule-a", "Rule A: Eusebius of Caesarea's letter to his church on the Council of "
                   "Nicaea. The Second Council of Nicaea calls him a patron of Arius's heresy, "
@@ -310,6 +365,8 @@ _DOCTOR_212 = ("{} is a Doctor of the Church: limit 2 passes his works whatever 
 R1_DIONYSIUS = R1_ADDENDUM.replace("(Basil)", "(Pseudo-Dionysius)")
 R1_EPHREM = R1_ADDENDUM.replace("(Basil)", "(Ephrem and Aphrahat, NPNF2-13)")
 R1_JEROME = R1_ADDENDUM.replace("(Basil)", "(Jerome, NPNF2-06)")
+R1_CASSIAN = R1_ADDENDUM.replace("(Basil)", "(Vincent of Lérins and John Cassian, NPNF2-11)")
+QUASTEN_III = "Quasten, Patrología III (BAC 1981)"
 # An unknown author, presumed in communion (Decision log "Unknown authors"), whose corpus
 # is a received work (rule D, as 5.6a's spec records).
 _DIONYSIUS_RULE_A = {"applies": False, "communion_start": None, "communion_end": None,
@@ -327,6 +384,44 @@ _PRESUMED = {"applies": False, "communion_start": None, "communion_end": None,
              "work_date": None, "chronology_source": None, "church_acts": [],
              "decision": "include"}
 RULE_A = {
+    # ANF III (5.6a): Tertullian, a convert (about 193) who turned to Montanism about 207
+    # (Quasten); R1 dates his works on Quasten's chronology and keeps only those written
+    # before the turn (the 3.1 and 1.8 precedent). Only those are built (`ingest.anf03`).
+    **{f"church-fathers/anf03/{div}": {
+        "applies": True, "communion_start": "0193-01-01", "communion_end": "0207-01-01",
+        "work_date": date, "chronology_source": f"{QUASTEN_I_T}, pp. {pages}",
+        "church_acts": [], "decision": "include",
+        "decision_basis": "Tertullian, an adult convert (about 193) who left the Church for "
+                          "Montanism about 207, wrote this work before then, by Quasten's "
+                          f"dating ({when}); R1's chronology for Tertullian ({R1_TERTULLIAN})."}
+       for div, date, pages, when in (
+           ("iv.iii", "0197-01-01", "555-556", "197"),
+           ("iv.v", "0197-01-01", "591-592", "197, or 202"),
+           ("iv.viii", "0197-01-01", "555-556", "197, before the Apology"),
+           ("iv.x", "0197-01-01", "564-565", "197"),
+           ("v.iii", "0200-01-01", "570-571", "about 200"),
+           ("v.v", "0200-01-01", "575-576", "200"),
+           ("vi.ii", "0203-01-01", "598-599", "203"),
+           ("vi.iii", "0198-01-01", "577-578", "198 to 200"),
+           ("vi.iv", "0198-01-01", "594-595", "198 to 200"),
+           ("vi.v", "0197-01-01", "589-590", "197, or 202"),
+           ("vi.vii", "0200-01-01", "596-597", "200 to 203"))},
+    # The Passion of Perpetua and Felicitas (203), its editor unknown (some name
+    # Tertullian, who was then still a Catholic), presumed in communion; the two
+    # Pseudo-Tertullian pieces by unknown writers, likewise.
+    "church-fathers/anf03/vi.vi": {
+        **_PRESUMED, "work_date": "0203-01-01", "chronology_source": "Quasten, Patrología I (BAC 1961), p. 179",
+        "decision_basis": "The record of the martyrdom of Perpetua, Felicitas and their "
+                          "companions at Carthage on 7 March 203, with Perpetua's and "
+                          "Saturus's own accounts, by an unknown editor, presumed in "
+                          "communion; if it was Tertullian, he wrote it before his turn to "
+                          f"Montanism ({R1_TERTULLIAN})."},
+    "church-fathers/anf03/v.xi": {
+        **_PRESUMED,
+        "decision_basis": "A catalogue of heresies appended to the Prescription, not "
+                          "Tertullian's: generally taken as a summary of Hippolytus's "
+                          "Syntagma (Quasten, p. 570); an unknown writer, presumed in "
+                          f"communion ({R1_TERTULLIAN})."},
     # NPNF2-05 (5.6a part 2): Gregory of Nyssa, in communion throughout: a bishop from 372,
     # deposed by an Arian synod in 376 and restored in 378, at Constantinople in 381, and
     # cited as an authority by Constantinople II and Pope Agatho; no act condemns him or
@@ -352,10 +447,124 @@ RULE_A = {
         "decision_basis": "Hilary of Poitiers is a Doctor of the Church: limit 2 passes his "
                           f"works whatever their date ({R1_HILARY})."}
        for div in ("ii.iv.ii", "ii.v.ii", "ii.vi.ii")},
+    "church-fathers/bede-history/v": {
+        **_DOCTOR_RULE_A,
+        "decision_basis": "Bede is a Doctor of the Church: limit 2 passes his works whatever "
+                          f"their date ({R1_BEDE})."},
+    **{f"church-fathers/npnf203/{div}": {
+        **_DOCTOR_RULE_A,
+        "decision_basis": "Jerome is a Doctor of the Church: limit 2 passes his works "
+                          f"whatever their date ({R1_NPNF203})."}
+       for div in ("v.iii", "vi.xii")},
+    # Rufinus (Carter, 9 Dec 2026): R1's method; Pope Anastasius I's letter of 401 separates
+    # him from communion, so only his works before it are built (`ingest.npnf203.RUFINUS`).
+    **{f"church-fathers/npnf203/{div}": {
+        "applies": True, "communion_start": None, "communion_end": "0401-01-01",
+        "work_date": f"0{year}-01-01",
+        "chronology_source": "Quasten, Patrología III (BAC 1981), pp. 294-298",
+        "church_acts": [], "decision": "include",
+        "decision_basis": "Rufinus wrote this before 401, when Pope Anastasius I wrote of him "
+                          "that he was separated from communion with Rome (his letter to John "
+                          f"of Jerusalem); R1's method ({R1_NPNF203}; Carter, 9 Dec 2026)."}
+       for div, _, year in npnf203.RUFINUS},
+    "church-fathers/npnf203/v.iv": {
+        **_PRESUMED, "work_date": "0477-01-01",
+        "chronology_source": "Quasten, Patrología III (BAC 1981), pp. 307-308",
+        "decision_basis": "Gennadius, a priest of Marseilles who wrote between 477 and 494 "
+                          "(Quasten); no Church act names him, so he is presumed in "
+                          f"communion ({R1_NPNF203})."},
+    "church-fathers/npnf203/vi.x": {
+        **_PRESUMED, "work_date": "0401-01-01",
+        "chronology_source": "NPNF2-03, the editor's note over the letter (Jerome, Apology III 21)",
+        "decision_basis": "Pope Anastasius I (399 to 401), writing as bishop of Rome "
+                          f"({R1_NPNF203})."},
     "church-fathers/npnf209/iii.iv": {
         **_DOCTOR_RULE_A,
         "decision_basis": "John of Damascus is a Doctor of the Church: limit 2 passes his "
                           f"works whatever their date ({R1_HILARY})."},
+    # NPNF2-11 (5.6a part 2): Sulpicius Severus, baptized about 389, wrote every work here
+    # after it (397 to about 404). Gennadius's report that he was drawn to the Pelagians (or
+    # the Priscillianists) and did penance in silence is unverifiable (Quasten); no act
+    # condemns him. The seven doubtful letters are by unknown writers, presumed in
+    # communion, but for the two to Claudia, Pelagian, left out (`EXCLUDED_DOCUMENTS`).
+    **{f"church-fathers/npnf211/{div}": {
+        "applies": True, "communion_start": "0389-01-01", "communion_end": None,
+        "work_date": date, "chronology_source": f"{QUASTEN_III}, Sulpicius Severus, pp. 654-661",
+        "church_acts": [], "decision": "include",
+        "decision_basis": "Sulpicius Severus was baptized about 389 and wrote this work "
+                          "after it (Quasten, pp. 654-655); Gennadius's report that late in "
+                          "life he did penance in silence for supporting heretics is, Quasten "
+                          "says, unverifiable and probably legendary, and no council or pope "
+                          f"condemns him ({R1_SULPICIUS})."}
+       for div, date in (("ii.ii", "0397-01-01"), ("ii.iii", "0397-01-01"), ("ii.iv", None),
+                         ("ii.vi", "0404-01-01"))},
+    "church-fathers/npnf211/ii.v": {
+        **_PRESUMED,
+        "decision_basis": "Letters transmitted under Sulpicius Severus's name and judged "
+                          "spurious (Halm; Quasten, p. 655), by unknown writers, presumed in "
+                          "communion (Decision log, Unknown authors); the two to Claudia, "
+                          f"Pelagian, are left out whole ({R1_SULPICIUS})."},
+    **{f"church-fathers/npnf211/{div}": {
+        "applies": True, "communion_start": None, "communion_end": None,
+        "work_date": None, "chronology_source": f"{QUASTEN_III}, pp. 562-563",
+        "church_acts": [{**ZOSIMUS, "effect": "condemn"}], "decision": "exclude",
+        "decision_basis": "Assigned to Pelagius or his circle (Quasten, after Greshake), "
+                          f"condemned by name (Carter, 7 Dec 2026; {R1_SULPICIUS})."}
+       for div in ("ii.v.i", "ii.v.ii")},
+    # NPNF2-11 (5.6a part 2): Vincent of Lérins and John Cassian, both in communion when
+    # they wrote, and venerated as saints; no council or pope condemns either by name or
+    # any of these works. The Gelasian Decree's list, which names Cassian, does not count
+    # (rule A); the Second Council of Orange (529) condemned propositions on grace, naming
+    # no writer or work. Ambrose and Leporius, quoted at paragraph length, were in
+    # communion when they wrote.
+    "church-fathers/npnf211/iii": {
+        "applies": True, "communion_start": None, "communion_end": None,
+        "work_date": "0434-01-01",
+        "chronology_source": f"{QUASTEN_III}, Vincent of Lérins, pp. 662-668",
+        "church_acts": [], "decision": "include",
+        "decision_basis": "Vincent of Lérins was a priest of the monastery of Lérins, in "
+                          "communion, when he wrote the Commonitory in 434; no council or pope "
+                          "condemns him or it, and Vatican I's Dei Filius takes its last "
+                          "sentence from its chapter 23. The reading of it as aimed at "
+                          "Augustine is not a condemnation, and Quasten reports it now "
+                          "abandoned. Ambrose's words it quotes at length are credited to him "
+                          f"({R1_CASSIAN})."},
+    **{f"church-fathers/npnf211/{div}": {
+        "applies": True, "communion_start": None, "communion_end": None,
+        "work_date": date,
+        "chronology_source": f"{QUASTEN_III}, John Cassian, pp. 615-628",
+        "church_acts": [], "decision": "include",
+        "decision_basis": "John Cassian was a priest at Marseilles, in communion, when he wrote "
+                          "the Institutes, the Conferences and On the Incarnation (c. 420 to "
+                          "430), and was venerated as a saint at once in East and West "
+                          "(Quasten); no council or pope condemns him or these works by name. "
+                          "The Gelasian Decree, which lists his works among the apocrypha, "
+                          "does not count (rule A), and the Second Council of Orange (529) "
+                          "condemned propositions on grace, naming no writer or work"
+                          + (", so Conference XIII stays" if div == "iv.iv" else "")
+                          + ("; Leporius's recantation, which it quotes at length, is "
+                             "credited to him, written after his reconciliation, and "
+                             "Augustine's words in VII 27 to him, a Doctor"
+                             if div == "iv.vii" else "")
+                          + f" ({R1_CASSIAN})."}
+       for div, date in (("iv.iii", "0420-01-01"), ("iv.iv", "0425-01-01"),
+                         ("iv.vii", "0430-01-01"))},
+    # ANF IX (5.6a): Aristides, "a man faithful in the profession of our religion"
+    # (Eusebius), and the anonymous record of the Scillitan martyrs (180); no act names
+    # either, so both are presumed in communion.
+    "church-fathers/anf09/xiii": {
+        **_PRESUMED, "work_date": "0117-01-01", "chronology_source": f"{QUASTEN_I}, pp. 192-195",
+        "decision_basis": "Aristides of Athens addressed the Apology to Hadrian, a Christian "
+                          "philosopher by Eusebius's account; no council or pope names him, "
+                          "so he is presumed in communion. The Syriac translation (c. 350) is "
+                          "built; the Greek reworked in Barlaam and Joasaph is not, one copy "
+                          f"kept ({R1_ANF09})."},
+    "church-fathers/anf09/xiv": {
+        **_PRESUMED, "work_date": "0180-07-17", "chronology_source": f"{QUASTEN_I}, p. 180",
+        "decision_basis": "The record of the trial at Carthage, 17 July 180, of Speratus and "
+                          "his companions (six tried, twelve named in the sentence), by an "
+                          "unknown writer, presumed in "
+                          f"communion ({R1_ANF09})."},
     **{f"church-fathers/npnf204/{div}": {
         **_DOCTOR_RULE_A,
         "decision_basis": "Athanasius is a Doctor of the Church: limit 2 passes his works "
@@ -798,7 +1007,9 @@ def note_entries(documents, today: str) -> list[dict]:
         n = sum((p.metadata or {}).get("editor_note_count", 0) for p in d.passages
                 if p.chapter_key.split("/")[0] not in excluded)
         if not n:
-            continue                      # a work without notes (NPNF1-07's Soliloquies)
+            # A document without notes (NPNF1-07's Soliloquies; Sellar's Bede; Rufinus's
+            # preface to First Principles III).
+            continue
         out.append(_entry(scope="class", document_id=d.id, reason="rule-g-editorial",
                           detail=NOTE_DETAIL, span={"rule": NOTE_RULE, "count": n},
                           added_on=today))
@@ -838,6 +1049,8 @@ def plan(reg: registry.WorkRegistry, today: str):
                                  reg.kept_text, held_texts=reg.held_texts)
     entries, found, more = er.generate(base, documents, log, {}, today, item=ITEM)
     hilary = {d.id for d in documents if d.metadata["source_file"] == "npnf209.xml"}
+    latin = {d.id for d in documents
+             if d.metadata["source_key"] == f"church-fathers/npnf211.xml#{npnf211.CONFERENCES}"}
     problems += more
     for e in entries:
         if e["detail"] == er.DETAIL["rule-a-quotation"]:
@@ -856,6 +1069,9 @@ def plan(reg: registry.WorkRegistry, today: str):
         if e["detail"] == er.DETAIL["not-english"]:
             # By hash only, as 3.3's rule-E entries are: no excerpt of the text cut.
             e["reason"] = "translation-in-preparation"
+            if e["document_id"] in latin:
+                # NPNF2-11's Conference II, Chapter XXIII opens in Latin, not Greek.
+                e["detail"] = e["detail"].replace("left in Greek", "left in Latin")
             e["span"] = {"rule": "ingest.church_fathers.NOT_ENGLISH",
                          "sha1": e["span"]["sha1"]}
     entries = ([e for e in entries if not (e["scope"] == "class" and
@@ -919,7 +1135,19 @@ def lifted(before: registry.WorkRegistry, staged: registry.WorkRegistry,
 
 
 # A work's translator where the volume's row names several (its title page).
-TRANSLATORS = {"npnf110.xml#iii": "George Prevost; revised by M. B. Riddle",
+TRANSLATORS = {"anf09.xml#xiii": "D. M. Kay",
+               "anf09.xml#xiv": "J. Armitage Robinson",
+               **{f"anf03.xml#{k}": "S. Thelwall" for k in (
+                   "iv.iii", "iv.v", "iv.x", "v.xi", "vi.ii", "vi.iii", "vi.iv", "vi.v",
+                   "vi.vii")},
+               **{f"anf03.xml#{k}": "Peter Holmes" for k in ("iv.viii", "v.iii", "v.v")},
+               "anf03.xml#vi.vi": "R. E. Wallis",
+               "npnf203.xml#v.iii": "Ernest Cushing Richardson",
+               "npnf203.xml#v.iv": "Ernest Cushing Richardson",
+               "npnf203.xml#vi.x": "W. H. Fremantle",
+               "npnf203.xml#vi.xii": "W. H. Fremantle",
+               **{f"npnf203.xml#{div}": "W. H. Fremantle" for div, _, _ in npnf203.RUFINUS},
+               "npnf110.xml#iii": "George Prevost; revised by M. B. Riddle",
                "npnf111.xml#vi": "J. Walker, J. Sheppard and H. Browne; revised by George B. "
                                  "Stevens",
                "npnf111.xml#vii": "J. B. Morris and W. H. Simcox; revised by George B. "
@@ -994,7 +1222,12 @@ TRANSLATORS = {"npnf110.xml#iii": "George Prevost; revised by M. B. Riddle",
                "npnf209.xml#ii.v.ii": "E. W. Watson (Books I to VII), E. N. Bennett (VIII and "
                                       "XII) and S. C. Gayford (IX to XI)",
                "npnf209.xml#ii.vi.ii": "H. F. Stewart",
-               "npnf209.xml#iii.iv": "S. D. F. Salmond"}
+               "npnf209.xml#iii.iv": "S. D. F. Salmond",
+               # NPNF2-11: each part's title page.
+               **{f"npnf211.xml#{k}": "Alexander Roberts"
+                  for k in ("ii.ii", "ii.iii", "ii.iv", "ii.v", "ii.v.i", "ii.v.ii", "ii.vi")},
+               "npnf211.xml#iii": "C. A. Heurtley",
+               **{f"npnf211.xml#{k}": "Edgar C. S. Gibson" for k in ("iv.iii", "iv.iv", "iv.vii")}}
 # A volume's shared facts where its only row is a built work's, whose own facts differ
 # (On the Incarnation's row records that its translation was first printed in 1885).
 VOLUME_FACTS = {"church-fathers/npnf204.xml": {

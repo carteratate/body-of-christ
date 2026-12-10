@@ -20,6 +20,14 @@
   "description": "Esther 8:13 holds Greek addition E (4,183 characters, R3), longer than one card, so it is cut across two pieces (\"Esther 8:12–13\", \"Esther 8:13\"). 1.4a cannot shorten it: the Decision log (Esther additions numbering, R3) keeps WEB-C's verse numbers, so there are no lettered verses to cut at. Left for Carter to reassign or accept.",
   "units": ["ESG/8/13"]
  },
+ "sequence.thml_chapters.missing:church-fathers/bede-history.xml#v.v.xxiii": {
+  "fixed_by": "5.6a",
+  "description": "a measurement, not a dropped chapter: Book V, Chapter XXIV is built (v.v.xxiii), but its div also holds the Continuation of Bede, cut with the editor's note over it, and the sentences around Sellar's cut glosses in the list of Bede's works no longer match the source's"
+ },
+ "sequence.thml_chapters.missing:church-fathers/bede-history.xml#v.i.iv": {
+  "fixed_by": "5.6a",
+  "description": "a measurement, not a dropped chapter: Book I, Chapter IV is built (v.i.iv), but Sellar's bracketed note on the chronology, cut under rule G, is most of the characters of this short div"
+ },
  "sequence.thml_chapters.missing:church-fathers/second-century.xml#iii.iii": {
   "fixed_by": "1.8e",
   "description": "whole work \"Fragments\" holds its text directly in its div and is dropped"
