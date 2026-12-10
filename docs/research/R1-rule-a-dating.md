@@ -783,6 +783,28 @@ Pope Sixtus III's words in Commonitory XXXII are 55.5% of their paragraph inside
 **Authenticity.** Quasten doubts none of the four works. Castor's letter to Cassian (PL 49, 53-54) is not authentic but is not in the volume; the *Objectiones Vincentianae* are lost and not his.
 
 **Dates.** Quasten: the Institutes before the Conferences, both between 420 and 430 (p. 616), so the Institutes before the Conferences' first part, which followed Castor's death in 425 or 426: between 420 and 426; the Conferences' first part after Castor's death in 425 or 426, the second finished in 427, the third 428-429 (p. 619); On the Incarnation 430 (p. 621); the Commonitory 434 (p. 663).
+## Addendum (5.6a, 7 Dec 2026): Aristides and the Scillitan martyrs (ANF IX)
+
+Sources: Quasten vol. I, read in the Spanish edition, *Patrología* I (BAC 1961; archive.org `QUASTENPatrologaI`), Aristides of Athens, pp. 192-195, and the Acts of the Scillitan martyrs, p. 180.
+
+**Rule A.** Aristides: "a man faithful in the profession of our religion" (Eusebius, HE IV 3, 3), an Athenian philosopher who addressed his Apology to Hadrian; no council or pope names him. The Scillitan Acts: the official record of the trial at Carthage, on 17 July 180, of Speratus and his companions (six tried; the sentence names twelve, all executed), the oldest dated Latin document of the African Church; an unknown recorder, presumed in communion. Include both.
+
+**Texts.** The Apology survives complete only in the Syriac (translated about 350; the Sinai manuscript of the sixth or seventh century), and in Greek as reworked into the romance of Barlaam and Joasaph, which Dölger gives to John Damascene (Quasten p. 193); papyrus fragments of the original Greek cover chapters 5-6 and 15-16. The Syriac is built; the Barlaam Greek is not (one copy; provisional, 7 Dec 2026).
+
+## Addendum (5.6a part 2, 7 Dec 2026): Sulpicius Severus (NPNF2-11)
+
+Sources: Quasten vol. IV (ed. Di Berardino), read in the Spanish edition, *Patrología* III (BAC 1981; archive.org `QUASTENPatrologiaIII`), Sulpicius Severus, pp. 654-661, and Pelagius's works, pp. 561-563 (after G. Greshake, *Gnade als konkrete Freiheit*, Mainz 1972, pp. 311-312); Roberts's account in the volume.
+
+**Rule A.** Sulpicius was born about 360, baptized perhaps about 389, and died between 420 and 425 (Quasten pp. 654-655): an adult convert, every surviving work written after his baptism (the Life of Martin 397, the letters 397-398, the Chronicle not finished before 404, the Dialogues after the Life). Gennadius (De vir. ill. 19) reports that late in life he kept silence as penance for having supported heretics (Roberts: the Pelagians); Quasten calls the report impossible to check, doubted by historians and apparently legendary, and no council or pope names him. Include.
+
+| Work | Result | Basis |
+|---|---|---|
+| The Life of St. Martin, the three letters, the Dialogues, the Sacred History (Chronicle) | include, genuine | Quasten pp. 655-661 |
+| Doubtful Letters III to VII (to Paul the bishop twice, to an unknown person twice, to Salvius) | include, as Pseudo-Sulpicius Severus, pseudonymous | spurious (Halm; Quasten p. 655: "otras siete cartas que le atribuye J. Clericus son espurias"); unknown writers, presumed in communion |
+| Doubtful Letter II, to Claudia, on virginity (Halm, CSEL 1, 224-250) | exclude (limit 1) | Pelagius's: "Epistula de virginitate: CSEL 1, 224-250" among his certain works (Quasten pp. 562-563, after Greshake; so Plinval) |
+| Doubtful Letter I, to Claudia, on the Last Judgment (CSEL 1, 219-223) | exclude (limit 1) | among the writings close to Pelagius: "Epistula ad Claudiam: CSEL 1, 219-233 [sic]" (Quasten p. 563, after Greshake) |
+
+Pelagius and Caelestius were condemned by name by Pope Zosimus's *Epistula tractoria* (418). Carter decided on 7 Dec 2026 that any of the seven letters scholarship gives to Pelagius or his circle leaves, the rest labelled Pseudo-Sulpicius.
 ## Addendum (5.6a, 8 Dec 2026): Tertullian (ANF III)
 
 Sources: Quasten vol. II, read in the Spanish edition, *Patrología* I (BAC 1961; archive.org `QUASTENPatrologaI`), Tertullian, pp. 546-616, and the Passion of Perpetua and Felicitas, pp. 179-181. Method: R1's for Tertullian (section 2): Quasten's chronology; a work stays only when written before his turn to Montanism, which Quasten puts about 207 (p. 546: "Hacia el año 207 pasó…"); one he does not date is excluded, as *On the Pallium* was.

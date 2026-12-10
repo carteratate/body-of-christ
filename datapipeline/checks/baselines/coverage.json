@@ -750,9 +750,9 @@
    "pct": 100.0
   },
   "church-fathers/anf09.xml": {
-   "body_chars": 71598,
-   "covered_chars": 71598,
-   "pct": 100.0
+   "body_chars": 112191,
+   "covered_chars": 112154,
+   "pct": 99.97
   },
   "church-fathers/apostolic fathers.xml": {
    "body_chars": 2065866,
@@ -860,8 +860,8 @@
    "pct": 100.0
   },
   "church-fathers/npnf211.xml": {
-   "body_chars": 1826662,
-   "covered_chars": 1826662,
+   "body_chars": 2331977,
+   "covered_chars": 2331977,
    "pct": 100.0
   },
   "church-fathers/npnf212.xml": {

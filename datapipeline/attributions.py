@@ -597,6 +597,18 @@ for _div in ('viii.i', 'viii.ii', 'viii.iii', 'viii.iv', 'viii.v', 'viii.vi', 'i
 # none of them (vol. IV, Spanish III, pp. 615-628, 662-668); the Objectiones Vincentianae,
 # which some gave Vincent, are not in the volume.
 R1_CASSIAN = f"{R1}, 5.6a addendum (Vincent of Lérins and John Cassian, NPNF2-11)"
+# Sulpicius Severus: the Life of Martin, three letters, the Dialogues and the Chronicle
+# (the Sacred History) are his; the seven letters Clericus gave him are spurious (Quasten,
+# vol. IV, Spanish III, p. 655), labelled Pseudo-Sulpicius (Carter, 7 Dec 2026).
+R1_SULPICIUS = f"{R1}, 5.6a addendum (Sulpicius Severus, NPNF2-11)"
+for _div in ("ii.ii", "ii.iii", "ii.iv", "ii.vi"):
+    DOCUMENTS[f"church-fathers/npnf211/{_div}"] = {
+        "certainty": "genuine",
+        "basis": f"Quasten, Patrología III (BAC 1981), pp. 655-661; {R1_SULPICIUS}"}
+DOCUMENTS["church-fathers/npnf211/ii.v"] = {
+    "certainty": "pseudonymous",
+    "attribution_note": "Not by Sulpicius Severus: letters later transmitted under his name.",
+    "basis": f"Quasten, Patrología III (BAC 1981), p. 655; Halm, CSEL 1 (1866); {R1_SULPICIUS}"}
 DOCUMENTS["church-fathers/npnf211/iii"] = {
     "certainty": "genuine",
     "basis": f"Quasten, Patrología III (BAC 1981), pp. 662-668; {R1_CASSIAN}"}
@@ -614,6 +626,16 @@ WORKS[("church-fathers/npnf211/iv.iv", "iv.v.iv")] = {
              "by the Church: the Second Council of Orange (529) taught that even the "
              "beginning of faith is God's gift.",
     "basis": f"Quasten, Patrología III (BAC 1981), pp. 620, 626-627; {R1_CASSIAN}"}
+# ANF IX (5.6a): Aristides's Apology (Eusebius, HE IV 3; the Syriac found by Rendel
+# Harris, 1889) and the Acts of the Scillitan martyrs, an anonymous record.
+R1_ANF09 = f"{R1}, 5.6a addendum (Aristides and the Scillitan martyrs, ANF IX)"
+DOCUMENTS["church-fathers/anf09/xiii"] = {
+    "certainty": "genuine",
+    "basis": f"Quasten, Patrología I (BAC 1961), pp. 192-195; {R1_ANF09}"}
+DOCUMENTS["church-fathers/anf09/xiv"] = {
+    "certainty": "anonymous",
+    "attribution_note": "The record of the martyrs' trial at Carthage, 17 July 180.",
+    "basis": f"Quasten, Patrología I (BAC 1961), p. 180; {R1_ANF09}"}
 # ANF III (5.6a): Tertullian's works of his Catholic years, genuine (Quasten vol. II,
 # Spanish I); the Passion of Perpetua and Felicitas, its editor unknown; Against All
 # Heresies and Ad Nationes's appended fragment, not Tertullian's (Quasten, "Escritos no

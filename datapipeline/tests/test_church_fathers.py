@@ -112,9 +112,11 @@ def test_split_passages_have_complete_reader_boundaries():
     # Exposition (NPNF2-09); 234 with Gregory of Nyssa's fifteen (NPNF2-05); 247 with
     # Augustine's anti-Pelagian works (NPNF1-05); 250 with the Sermon on the Mount, the
     # Harmony of the Gospels and the Sermons on Selected Lessons (NPNF1-06); 253 with the Tractates on John, the homilies on 1 John and the
-    # Soliloquies (NPNF1-07); 254 with the Expositions on the Psalms (NPNF1-08); 258 with Vincent's Commonitory and Cassian's three works (NPNF2-11); 271 with ANF III's Tertullian (eleven works, the Passion of Perpetua
-    # and Felicitas, Against All Heresies).
-    assert len(docs) == 271
+    # Soliloquies (NPNF1-07); 254 with the Expositions on the Psalms (NPNF1-08); 258 with Vincent's Commonitory and Cassian's three works (NPNF2-11); 263 with Sulpicius Severus's four works and the
+    # Pseudo-Sulpician letters (two more, the Pelagian letters to Claudia, are built only to
+    # be recorded as left out); 265 with ANF IX's Aristides and Scillitan martyrs; 278 with ANF III's Tertullian (eleven works, the Passion of
+    # Perpetua and Felicitas, Against All Heresies).
+    assert len(docs) == 278
     for doc in docs:
         groups = defaultdict(list)
         for passage in doc.passages:
@@ -511,6 +513,9 @@ def test_volume_scope_matches_the_adapter():
         # 5.6a part 2: NPNF2-11's works are read from more source divs than they are works
         # (the Institutes' preface, the Conferences' second and third parts).
         npnf211.FILE: npnf211.SOURCE_DIVS,
+        # ANF IX: 1 Clement's text and the two works it adds, read from their text divs (the
+        # editors' title pages and introductions, and Aristides's Greek, are not read).
+        "anf09.xml": ("xii.iv", "xiii.iv", "xiv.iii"),
         # 5.6b: Webb's Devotions are read only where the adapter reads them.
         "../theologians/anselm-devotions.xml": theologians.DEVOTIONS_SCOPE,
         # 5.6b: Tauler's 1498 sermons are read only where the adapter reads them.
@@ -1810,7 +1815,9 @@ def test_ecclesiastical_hierarchy_keeps_its_divisions(dionysius):
 def test_first_clement_is_built_complete_from_anf09():
     """ANF IX's text, chapters I to LXV, under the document's frozen ID; ANF I's broken-off
     text is no longer built (Carter, 4 Dec 2026)."""
-    [clement] = build_cache.cached(build_documents, os.path.join(_SRC, "anf09.xml"))
+    # ANF IX also builds Aristides and the Scillitan martyrs (5.6a).
+    [clement] = [d for d in build_cache.cached(build_documents, os.path.join(_SRC, "anf09.xml"))
+                 if d.metadata["source_key"].endswith("#xii.iv")]
     assert (clement.id, clement.title, clement.author) == (
         "125d6898-c285-5a8a-b89b-83b88964db1a", "First Epistle to the Corinthians",
         "Clement of Rome")
@@ -2109,7 +2116,8 @@ def _cassian_labels(document):
 
 
 def test_npnf211_builds_vincent_and_cassian(cassian):
-    assert {k: (d.title, d.author) for k, d in cassian.items()} == {
+    assert {k: (d.title, d.author) for k, d in cassian.items()
+            if not k.startswith("ii.")} == {
         "iii": ("The Commonitory", "Vincent of Lérins"),
         "iv.iii": ("The Institutes", "John Cassian"),
         "iv.iv": ("The Conferences", "John Cassian"),
@@ -2168,6 +2176,45 @@ def test_npnf211_scripture_notes_are_footnotes(cassian):
     # A psalm with both its numbers keeps its verses ("Ps. cxviii. (cxix.) 83.").
     assert any(re.match(r"Ps\. [ivxlc]+\. \([ivxlc]+\.\) \d", r) for r in refs)
     assert not any(re.fullmatch(r"Ps\. [ivxlc]+\.", r) for r in refs)
+
+
+def test_npnf211_builds_sulpicius_severus(cassian):
+    assert {k: (d.title, d.author) for k, d in cassian.items() if k.startswith("ii.")} == {
+        "ii.ii": ("The Life of St. Martin", "Sulpicius Severus"),
+        "ii.iii": ("Letters of Sulpicius Severus", "Sulpicius Severus"),
+        "ii.iv": ("Dialogues", "Sulpicius Severus"),
+        "ii.v": ("Letters Attributed to Sulpicius Severus", "Pseudo-Sulpicius Severus"),
+        "ii.v.i": ("A Letter to His Sister Claudia, Concerning the Last Judgment",
+                   "Pseudo-Sulpicius Severus"),
+        "ii.v.ii": ("A Letter to His Sister Claudia, Concerning Virginity", "Pelagius"),
+        "ii.vi": ("The Sacred History", "Sulpicius Severus")}
+    assert _cassian_labels(cassian["ii.ii"])[0] == "Preface to Desiderius"
+    assert _cassian_labels(cassian["ii.iv"])[0] == "Dialogue I, Chapter I"
+    assert _cassian_labels(cassian["ii.vi"])[-1] == "Book II, Chapter LI"
+    assert [w.title for w in cassian["ii.iii"].works] == ["Letter I", "Letter II", "Letter III"]
+    # The Pseudo-Sulpician letters III to VII, without the two to Claudia.
+    pseudo = [w.title for w in cassian["ii.v"].works]
+    assert pseudo == ["Letter III", "Letter IV", "Letter V", "Letter VI", "Letter VII"]
+
+
+def test_npnf211_pelagian_letters_to_claudia_are_left_out():
+    from scripts.npnf_registry import EXCLUDED_DOCUMENTS
+    for div in ("ii.v.i", "ii.v.ii"):
+        reason, detail, _, act = EXCLUDED_DOCUMENTS[f"church-fathers/npnf211.xml#{div}"]
+        assert reason == "rule-a" and "Pelagius" in detail and act["issuer"] == "Pope Zosimus"
+def test_anf09_adds_aristides_and_the_scillitan_martyrs():
+    docs = {d.metadata["source_key"].split("#")[1]: d
+            for d in build_documents(os.path.join(_SRC, "anf09.xml"))}
+    assert set(docs) == {"xii.iv", "xiii", "xiv"}               # 1 Clement still built
+    apology = docs["xiii"]
+    assert (apology.title, apology.author) == ("The Apology of Aristides the Philosopher",
+                                               "Aristides")
+    text = "\n".join(p.content for p in apology.passages)
+    assert text.startswith("Here follows the defence which Aristides")   # the Syriac
+    assert "Translated from the Syriac" not in text
+    martyrs = docs["xiv"]
+    assert martyrs.author == "Anonymous"
+    assert martyrs.passages[0].content.startswith("When Praesens, for the second time")
 @pytest.fixture(scope="module")
 def tertullian():
     return {d.metadata["source_key"].split("#")[1]: d
