@@ -151,6 +151,9 @@ UNNUMBERED = frozenset({"miranda-prorsus", "paenitemini", "the-ideal-film"})
 # a unit of its own, cited "Norm 1", and what follows the last norm (transitional norms,
 # the dating) is the document's conclusion (papal coverage plan, phase 1).
 _NORMS_FROM = {"indulgentiarum-doctrina": "NORMS"}
+# A papal document (not Church law's) whose numbered text is followed by articles, read as
+# the laws are (`tokens(articles=True)`): Vultum Dei Quaerere's "Conclusion and Regulations".
+WITH_ARTICLES = frozenset({"vultum-dei-quaerere"})
 _NORM = re.compile(r"^n\.\s?(\d{1,2})\s?[—–]\s*")
 # A pope's signature line ("PIUS XII POPE", "PAUL VI", "PIUS PP. XI"), which closes the text
 # above it. The same pattern is health_patterns.json's R9 `signature`.
@@ -644,8 +647,22 @@ def _is_heading(item: _Item) -> bool:
                                           or (_is_italic_only(item.el)
                                               and not item.text.endswith("."))):
         return True
-    return bool(_is_bold_only(item.el) or _ROMAN.match(item.text)) \
+    return bool(_is_bold_only(item.el) or _ROMAN.match(item.text) or _bold_head_cited(item.el)) \
         and len(item.text) < _BOLD_HEADING_MAX
+
+
+def _bold_head_cited(el) -> bool:
+    """A heading in bold capitals followed by the bracketed citation it implements, not in
+    bold: "<b>THE POWER OF DIOCESAN BISHOPS</b> (No. 8 of The Decree Christus Dominus)"
+    (Ecclesiae Sanctae)."""
+    kids = [c for c in el.children if getattr(c, "name", None) not in (None, "br")
+            or str(c).strip()]
+    if not kids or getattr(kids[0], "name", None) not in ("b", "strong"):
+        return False
+    head = kids[0].get_text(" ", strip=True)
+    rest = " ".join("".join(c.get_text(" ") if getattr(c, "name", None) else str(c)
+                            for c in kids[1:]).split())
+    return is_shouting(head) and bool(re.fullmatch(r"\([^()]+\)", rest))
 
 
 def _is_division(item: _Item) -> bool:
@@ -662,10 +679,16 @@ def _chapter_test(headings: list[str]):
                  and not _CONCLUSION.match(t)]
     if len(divisions) >= 2:
         return lambda t: bool(_MAJOR.match(t))
-    caps = sum(1 for t in headings if is_shouting(t))
+    caps = sum(1 for t in headings if _shouting_head(t))
     if 2 <= caps < len(headings):
-        return is_shouting
+        return _shouting_head
     return lambda t: True
+
+
+def _shouting_head(text: str) -> bool:
+    """A heading in capitals, whatever the bracketed citation after it ("THE POWER OF
+    DIOCESAN BISHOPS (No. 8 of The Decree Christus Dominus)")."""
+    return is_shouting(re.sub(r"\s*\([^()]*\)$", "", text))
 
 
 def _closing(tail: list[_Item]) -> tuple[list[_Item], list[Token]]:
@@ -775,6 +798,8 @@ def _norm_tokens(items: list[_Item]) -> list[Token]:
 
 def _is_pre_heading(item: _Item) -> bool:
     text = item.text
+    if _bold_head_cited(item.el):       # the heading of the first norm (Ecclesiae Sanctae)
+        return True
     return ((_short_line(text) or _INTRODUCTION.match(text) is not None)
             and not _GREETING.search(text) and not _CONTENTS_RANGE.search(text)
             and (not is_shouting(text) or _MAJOR.match(text) is not None))
@@ -1082,6 +1107,12 @@ def tokens(soup, slug: str | None = None, articles: bool = False) -> list[Token]
                                 # Perfectionis Magister), cited "No. 1"
         if len(at) >= _ARTICLES_MIN_FOR.get(slug, _ARTICLES_MIN):
             start = at[0]
+            # The sentence leading into the articles under their heading ("In the light of
+            # the above, I decree and establish the following.": Vultum Dei Quaerere).
+            if start > 1 and len(items[start - 1].text) < _HEADING_MAX \
+                    and re.search(r"(?:following|as follows)[.:]$", items[start - 1].text) \
+                    and _law_heading(items[start - 2].text):
+                start -= 1
             while start and _law_heading(items[start - 1].text):    # the first heading
                 start -= 1                                          # belongs to the law
             head = _parts(items[:start], slug)
@@ -1413,27 +1444,55 @@ def _article_tokens(items: list[_Item], roman: bool = False,
 # Documents in divisions that each number their paragraphs from 1 again, headed "I. AIMS
 # OF THE YEAR OF CONSECRATED LIFE", "II. …": each division is read alone, and its
 # paragraphs are cited with its number ("II, §3").
-_PARTED = frozenset({"apostolic-letter-to-all-consecrated-people-for-the-year-of-consecrated-life"})
+_PARTED = frozenset({"apostolic-letter-to-all-consecrated-people-for-the-year-of-consecrated-life",
+                     "ecclesiae-sanctae"})
 _NUMBERED_DIVISION = re.compile(r"^([IVXL]{1,7})\.\s+\S")
 
 
 def _parted_tokens(items: list[_Item], slug: str) -> list[Token]:
-    cuts = [i for i, x in enumerate(items) if _NUMBERED_DIVISION.match(x.text) and is_shouting(x.text)]
+    # A division is a heading "II. …" in capitals whose paragraphs number from 1 again: a
+    # numbered heading inside a division ("III. Mortification (NOS. 5 AND 12 OF THE DECREE
+    # …)", Ecclesiae Sanctae) is its section.
+    def restarts(i: int) -> bool:
+        first = next((_NUM.match(x.text) for x in items[i + 1:] if _NUM.match(x.text)), None)
+        return first is not None and int(first.group(1)) == 1
+
+    cuts = [i for i, x in enumerate(items)
+            if _NUMBERED_DIVISION.match(x.text) and is_shouting(x.text) and restarts(i)]
     # Before the first division: the masthead, then the greeting (the preamble) and the
     # introduction (one preface).
     intro = items[:cuts[0]]
-    greeting = next(i for i, x in enumerate(intro) if _GREETING.search(x.text))
-    rest = intro[greeting + 1:]
-    toks = [Token("preamble", None, intro[greeting].text, [intro[greeting].segment]),
-            Token("preface", None, "\n\n".join(x.text for x in rest), [x.segment for x in rest])]
+    greeting = next((i for i, x in enumerate(intro) if _GREETING.search(x.text)), None)
+    if greeting is None:
+        # A letter with no greeting (Ecclesiae Sanctae, a motu proprio before its norms):
+        # after its masthead, its paragraphs, dating line and signature are one preface.
+        first = next(t for t in _item_tokens(intro, slug) if t.kind in ("text", "para"))
+        start = next(i for i, x in enumerate(intro)
+                     if x.segment.locator == first.segments[0].locator)
+        rest = intro[start:]
+        toks = [Token("preface", None, "\n\n".join(x.text for x in rest),
+                      [x.segment for x in rest])]
+    else:
+        rest = intro[greeting + 1:]
+        toks = [Token("preamble", None, intro[greeting].text, [intro[greeting].segment]),
+                Token("preface", None, "\n\n".join(x.text for x in rest),
+                      [x.segment for x in rest])]
     for a, b in zip(cuts, [*cuts[1:], len(items)]):
         part = _NUMBERED_DIVISION.match(items[a].text).group(1)
         toks.append(Token("section", None, items[a].text, [items[a].segment]))
         # The text before a division's first number ("What in particular do I expect from
         # this Year of grace …?") is its preface, not the document's preamble.
-        toks += [t._replace(part=part) if t.kind == "para"
-                 else t._replace(kind="preface") if t.kind == "preamble" else t
-                 for t in _item_tokens(items[a + 1:b], slug)]
+        for t in _item_tokens(items[a + 1:b], slug):
+            t = t._replace(part=part) if t.kind == "para" \
+                else t._replace(kind="preface") if t.kind == "preamble" else t
+            if t.kind == "preface" and toks[-1].kind == "preface":
+                # A division's introduction of several paragraphs is one preface.
+                last = toks[-1]
+                t = last._replace(text=f"{last.text}\n\n{t.text}",
+                                  segments=last.segments + t.segments)
+                toks[-1] = t
+            else:
+                toks.append(t)
     return toks
 
 
@@ -1492,8 +1551,15 @@ def _label_part(part: str) -> str:
     return head + (citation or "")
 
 
+# A printing's division word and number in capitals before a title in mixed case
+# ("CHAPTER III. Of Vernacular Versions", Benziger's Officiorum ac Munerum).
+_SHOUTED_DIVISION = re.compile(
+    r"^(CHAPTER|ARTICLE|PART|SECTION|TITLE)(?=\s+[IVXLC\d]+\.?\s+\S*[a-z])")
+
+
 def _chapter_label(text: str) -> str:
     text = clean_text(text).rstrip(" -–")
+    text = _SHOUTED_DIVISION.sub(lambda m: m.group(1).capitalize(), text)
     if _ARTICLE.match(text):
         text = text.rstrip(".")
     label = ": ".join(_label_part(part) for part in text.split(": "))
@@ -1581,8 +1647,16 @@ def build_document(entry: dict, collection: str, src_dir: str) -> Document:
             soup = BeautifulSoup(f.read(), "lxml")
     # A third tier of headings (`h4`) is marked level 3, one tier below the rest.
     levels = {" ".join(el.get_text(" ").split()): 3 for el in soup.find_all("h4")}
-    return document_from_tokens(entry, collection, tokens(soup, entry["slug"]),
-                                heading_levels=levels)
+    toks = tokens(soup, entry["slug"], articles=entry["slug"] in WITH_ARTICLES)
+    if entry["slug"] in WITH_ARTICLES and len(toks) > 1 and toks[-1].kind == "closing" \
+            and toks[-2].kind == "article" and _DATING.match(toks[-1].text) \
+            and len(toks[-1].text) < _DATE_CARD_MAX:
+        # A papal document's dating line joins its last unit, as on every papal page
+        # (1.3a): Vultum Dei Quaerere's, after Art. 14.
+        last, date = toks[-2], toks[-1]
+        toks = toks[:-2] + [last._replace(text=f"{last.text}\n\n{date.text}",
+                                          segments=last.segments + date.segments)]
+    return document_from_tokens(entry, collection, toks, heading_levels=levels)
 
 
 def document_from_tokens(entry: dict, collection: str, toks: list[Token], *,
