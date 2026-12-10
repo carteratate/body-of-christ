@@ -58,10 +58,12 @@ ITEM_FILES = {"npnf204.xml": "5.6a", "npnf109.xml": "5.6a",
               "npnf110.xml": "5.6a", "npnf111.xml": "5.6a",
               "npnf112.xml": "5.6a", "npnf113.xml": "5.6a",
               "npnf114.xml": "5.6a", "npnf101.xml": "5.6a",
-              "npnf104.xml": "5.6a",
+              "npnf104.xml": "5.6a", "npnf105.xml": "5.6a",
+              "npnf106.xml": "5.6a", "npnf107.xml": "5.6a",
+              "npnf108.xml": "5.6a",
               "npnf207.xml": "5.6a", "npnf208.xml": "5.6a",
               "npnf210.xml": "5.6a", "npnf212.xml": "5.6a", "npnf213.xml": "5.6a", "npnf206.xml": "5.6a", "npnf205.xml": "5.6a",
-              "npnf209.xml": "5.6a", "dionysius-works.xml": "5.6a",
+              "npnf209.xml": "5.6a", "npnf211.xml": "5.6a", "dionysius-works.xml": "5.6a",
               "anf09.xml": "1-clement"}
 # Works whose item is not their file's, by source key: NPNF2-04's On the Incarnation is
 # 1.8d's; the volume's other works are 5.6a's.
@@ -116,6 +118,39 @@ NOT_JUDGMENTS: dict[str, str] = {
     "cb78f0c7e159": "Augustine's editors' chapter title, Fundamental Epistle 14: doubtful",
     "ee445919f779": "Augustine's editors' chapter title, Nature of Good 31: forgive",
     "4eeb33746088": "Augustine's editors' chapter title, Nature of Good 43: attributed",
+    # 5.6a, NPNF1-06: the editors' chapter and sermon titles (the label carries them), on
+    # which evangelist reports what, not on who wrote the work.
+    "e6ad5b238699": "Augustine's editors' chapter title, Harmony II.12: ascribed to John",
+    "453b1089e257": "Augustine's editors' chapter title, Harmony II.25: forgiven",
+    "7f1ab397f705": "Augustine's editors' chapter title, Harmony II.61: forgiving of sins",
+    "4c1cf87a55c1": "Augustine's editors' chapter title, Harmony III.7: ascribed to Jeremiah",
+    "26b41c0970b0": "Augustine's editors' chapter title, Harmony III.16: ascribed to the robbers",
+    "480d5daf99bc": "Augustine's editors' sermon title, Sermon XXI: forgiven",
+    # 5.6a, NPNF1-05: the editors' chapter titles (the label carries them), on doctrine.
+    "7e3f6dbca208": "Augustine's editors' chapter title, Merits and Forgiveness I.22: attributed",
+    "f9aca476082b": "Augustine's editors' chapter title, Merits and Forgiveness II.54: inflicted",
+    "477079a9ce3a": "Augustine's editors' chapter title, Nature and Grace 59: attributed",
+    "b2631721f6d4": "Augustine's editors' chapter title, Grace of Christ 41: understood",
+    "cc46c68d9dc6": "Augustine's editors' chapter title, Grace of Christ 43: held",
+    "29ec8452a0a2": "Augustine's editors' chapter title, Original Sin 42: ascribed",
+    "c6120b47df3a": "Augustine's editors' chapter title, Grace and Free Will 15: profess",
+    # 5.6a part 2, NPNF2-11: Gazet's chapter titles in On the Incarnation (the label carries
+    # them), on what is ascribed to Christ's two natures, not on who wrote a work.
+    "463f9b831c5d": "On the Incarnation V 7's title: ascribed to man",
+    "1e3b7f5f28f2": "On the Incarnation V 9's title: attributed to Christ",
+    "e4291a2c7b80": "On the Incarnation VI 22's title: ascribe to God",
+    "569d14887ff1": "On the Incarnation VII 17's title: ascribed to the Holy Ghost",
+    "7cd1d0e8c89e": "On the Incarnation VII 21's title: ascribed to Christ",
+    "64d7230b22f3": "On the Incarnation VII 22's title: ascribed to the Spirit",
+    # The Conferences' and Institutes' chapter titles (the label carries them), on doctrine
+    # and the spiritual life, not on who wrote a work.
+    "1f94a81a610a": "Conference VIII 5's title: held in a doubtful way",
+    "a13d7c618c77": "Conference IX 22's title: the Lord's Prayer, etc.",
+    "d852b400a407": "Conference XIII 2's title: merit ascribed to the man",
+    "a17a2e5a9131": "Conference XIII 12's title: good will attributed to grace",
+    "bb543a5c80c7": "Conference XIV 12's title: forgetfulness of cares",
+    "bdf0eaa0e686": "Conference XX 9's title: forgetfulness of sin",
+    "853636e2e7a9": "Institutes VIII 4's title: passions ascribed to God",
     # 5.6a part 2, NPNF2-06: Fremantle's summaries over the letters and treatises (cut), on
     # their content, not on who wrote them.
     "a5aeab202b9a": "Jerome's editor's summary (Letter LXI): repent",

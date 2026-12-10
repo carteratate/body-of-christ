@@ -36,11 +36,11 @@ from bs4 import BeautifulSoup, Comment, NavigableString, Tag
 
 from checks.language import latin_runs, mostly_foreign
 from ingest import theologians
-from ingest import npnf204
+from ingest import npnf204, npnf211
 from ingest.papal_common import (CONTENTS_HEADING, PUBLICATION_NOTE, TRANSLATION_NOTE,
                                  contents_line, signed_notes)
 from ingest.church_fathers import (_NPNF_CARRIED, _ORDER_MARKED, _REPLACED_WORKS, REPLACING_WORKS,
-                                    _cut_order_marks, space_notes)
+                                    _NPNF105_INLINE_CHAPTER, _cut_order_marks, space_notes)
 from ingest.editorial import (_LEAD_MAX_CHARS, CHAPTER_TITLE_LINE, CHAPTER_TITLE_WORKS,
                               PLAIN_CALLERS)
 from ingest.editorial_keep import kept_quotes, quoted_text
@@ -277,6 +277,10 @@ VOLUME_SCOPE = {f"../{theologians.SOURCE_DIR}/anselm-devotions.xml": theologians
                 "npnf114.xml": ("iv", "v"), "npnf101.xml": ("vii.1",),
                 "npnf104.xml": ("iv.iv", "iv.v", "iv.vi", "iv.vii", "iv.viii", "iv.ix", "iv.x",
                                 "v.iv", "v.v", "v.vi"),
+                "npnf105.xml": ("x", "xi", "xii", "xiii", "xiv", "xv", "xvi", "xvii", "xviii",
+                                "xix", "xx", "xxi.ii", "xxi.iii"),
+                "npnf106.xml": ("v", "vi", "vii"), "npnf107.xml": ("iii", "iv", "v"),
+                "npnf108.xml": ("ii",),
                 "npnf204.xml": ("vii.ii", *npnf204.DIVS), "anf09.xml": ("xii.iv", "xiii.iv", "xiv.iii"),
                 "npnf207.xml": ("ii", "iii", "iv"),
                 "npnf208.xml": ("vii", "viii", "ix"),
@@ -292,6 +296,7 @@ VOLUME_SCOPE = {f"../{theologians.SOURCE_DIR}/anselm-devotions.xml": theologians
                 "npnf205.xml": ("viii.i", "viii.ii", "viii.iii", "viii.iv", "viii.v", "viii.vi",
                                 "ix.ii", "ix.iii", "ix.iv", "x.ii", "x.iii", "xi.ii", "xii.ii",
                                 "xii.iii", "xiii"),
+                "npnf211.xml": npnf211.SOURCE_DIVS,
                 "dionysius-works.xml": ("i.ii", "i.iii", "i.iv", "iii.ii", "iii.iii")}
 
 
@@ -345,6 +350,10 @@ def thml_units(path: str, source_file: str | None = None) -> list[SourceUnit]:
     excluded = {d for f, d in excluded_divs() if f == source_file}
     # 5.6b's headings and editors' paragraphs inside the author's chapters.
     class_regions, heading_divs, paragraph_regions = theologians.not_body(source_file)
+    # NPNF2-11 prints each chapter's number and title lines as paragraphs, which the label
+    # carries (`ingest.npnf211.LINE_CLASSES`).
+    if source_file == npnf211.FILE:
+        class_regions = {**class_regions, **{c: "heading" for c in npnf211.LINE_CLASSES}}
     quotes = {}
     for q in kept_quotes(source_file):
         quotes.setdefault(q.first, []).append(q)
@@ -408,6 +417,10 @@ def thml_units(path: str, source_file: str | None = None) -> list[SourceUnit]:
                         own = paragraph_regions[child.get("id")]
                     elif own == "body" and child.get("class") in class_regions:
                         own = class_regions[child.get("class")]
+                    if own == "body" and source_file == "npnf105.xml":
+                        # The Benedictine chapter numbers inside the text, as the adapter
+                        # cuts them ("implied. [XIV.] Now").
+                        text = _NPNF105_INLINE_CHAPTER.sub("", text)
                     if own == "body" and (mostly_foreign(text)
                                           or (source_file, div_id) in withheld
                                           or (source_file, div_id) in REPLACED_CHAPTERS):
@@ -453,8 +466,10 @@ def gutenberg_units(path: str, source_file: str) -> list[SourceUnit]:
         raw = f.read().replace("\r\n", "\n")
     style = work.note_style
     paras, notes = gutenberg_text.split_notes(
-        gutenberg_text.paragraphs(
-            gutenberg_text.book_text(raw, work.columns, work.book_fixes), work.verse),
+        gutenberg_text.supplemented(
+            gutenberg_text.paragraphs(
+                gutenberg_text.book_text(raw, work.columns, work.book_fixes), work.verse),
+            work.supplement_path(os.path.dirname(path))),
         style)
     texts = [t for t, _ in paras]
     calls = gutenberg_text.match_notes(texts, notes, style) if style else {}

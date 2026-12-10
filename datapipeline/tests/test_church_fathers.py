@@ -1,6 +1,6 @@
 import os
 import re
-from collections import defaultdict
+from collections import Counter, defaultdict
 
 import pytest
 
@@ -8,7 +8,7 @@ import build_cache
 import registry
 from checks import source_text
 from ingest import church_fathers as cf
-from ingest import theologians
+from ingest import npnf211, theologians
 from ingest import stromata_chadwick
 from ingest.common import _block_text, _display_terminal_char, iter_chapters
 from ingest.church_fathers import build_documents, build_all
@@ -78,6 +78,10 @@ def test_historical_filenames_resolve_to_the_original_ccel_volumes():
         assert f"<bookID>{book_id}</bookID>" in head
 
 
+# NPNF1-07's Ten Homilies on the First Epistle of John.
+_NPNF107_EPISTLE = "eebb4b1e-2d95-5f73-848f-1051c182ba11"
+
+
 def _cut_length(content: str) -> int:
     """A piece's length as the source spells it. Pieces are cut from the source text, and
     cleaning then spells each ligature out ("æ" to "ae", 1.10a); cutting the folded text
@@ -105,17 +109,23 @@ def test_split_passages_have_complete_reader_boundaries():
     # 204 with Jerome's letters, nine treatises and prefaces (NPNF2-06);
     # 205 with Augustine's Letters (NPNF1-01); 215 with his anti-Manichaean and
     # anti-Donatist works (NPNF1-04); 219 with Hilary's three and John of Damascus's
-    # Exposition (NPNF2-09); 234 with Gregory of Nyssa's fifteen (NPNF2-05); 236 with ANF
+    # Exposition (NPNF2-09); 234 with Gregory of Nyssa's fifteen (NPNF2-05); 247 with
+    # Augustine's anti-Pelagian works (NPNF1-05); 250 with the Sermon on the Mount, the
+    # Harmony of the Gospels and the Sermons on Selected Lessons (NPNF1-06); 253 with the Tractates on John, the homilies on 1 John and the
+    # Soliloquies (NPNF1-07); 254 with the Expositions on the Psalms (NPNF1-08); 258 with Vincent's Commonitory and Cassian's three works (NPNF2-11); 260 with ANF
     # IX's Aristides and Scillitan martyrs.
-    assert len(docs) == 236
+    assert len(docs) == 260
     for doc in docs:
         groups = defaultdict(list)
         for passage in doc.passages:
             # Stromata III's English keeps the Latin pieces' bounds, and with them their
             # IDs (#399); the English runs longer than the Latin.
+            # Homily II on 1 John opens with a lesson of 922 characters, which its first
+            # paragraph's piece holds as its epigraph (`headings.hold_headings`).
             assert _cut_length(passage.content) <= 4_000 or (
                 (doc.id, passage.chapter_key) == (stromata_chadwick.STROMATA,
-                                                  stromata_chadwick.BOOK))
+                                                  stromata_chadwick.BOOK)
+                or (doc.id, passage.anchor) == (_NPNF107_EPISTLE, "iv.v"))
             match = re.match(r"^(.*)/p(\d+)$", passage.anchor)
             if match:
                 groups[match.group(1)].append((int(match.group(2)), passage))
@@ -498,6 +508,9 @@ def test_volume_scope_matches_the_adapter():
     assert source_text.VOLUME_SCOPE == {
         f: (*cf.VOLUME_WORKS.get(f, ()), *(w.div for w in cf.NPNF_WORKS.get(f, ())))
         for f in files} | {f: (div,) for f, div in cf.REPLACING_WORKS} | {
+        # 5.6a part 2: NPNF2-11's works are read from more source divs than they are works
+        # (the Institutes' preface, the Conferences' second and third parts).
+        npnf211.FILE: npnf211.SOURCE_DIVS,
         # ANF IX: 1 Clement's text and the two works it adds, read from their text divs (the
         # editors' title pages and introductions, and Aristides's Greek, are not read).
         "anf09.xml": ("xii.iv", "xiii.iv", "xiv.iii"),
@@ -794,6 +807,20 @@ def test_basil_letter_8_is_credited_to_evagrius_and_its_ids_are_retired():
     assert "Second Council of Nicaea" in work["attribution_note"]
 
 
+def test_basil_letters_348_and_342_are_gregory_of_nyssas_and_347_stays_out():
+    # Silvas (2007): Letters 348 and 342 are Gregory of Nyssa's Letters 27 and 28 (in part),
+    # 347 the sophist Stagirius's (Carter, 7 Dec 2026).
+    import json
+    from scripts.npnf_registry import EXCLUDED
+    entry = next(w for w in json.load(open(os.path.join(
+        os.path.dirname(os.path.dirname(__file__)), "registry", "works.json")))
+        if w["work_id"] == "church-fathers/npnf208/ix")
+    authors = {x["work_key"]: x["author"] for x in entry["works"]}
+    assert authors["ix.cccxliii"] == "Gregory of Nyssa"            # Letter 348
+    assert authors["ix.cccxxxvii"] == "Gregory of Nyssa"           # Letter 342
+    assert "Stagirius" in EXCLUDED["npnf208.xml"]["ix.cccxlii"][1]     # Letter 347, left out
+
+
 def test_basil_letter_from_antipater_is_credited_to_him(basil):
     work = next(w for w in basil["npnf208.xml#ix"].works if w.work_key == "ix.clxxxviii")
     assert work.author == "Antipater"
@@ -1005,11 +1032,16 @@ def test_npnf110_builds_the_homilies_on_matthew():
     [doc] = build_cache.cached(build_documents, os.path.join(_SRC, "npnf110.xml"))
     assert doc.title == "Homilies on the Gospel of Saint Matthew"
     labels = list(dict.fromkeys(p.chapter_label for p in doc.passages))
-    # The printed numbers, not CCEL's div numbering, which skips the four missing homilies.
+    # The printed numbers, not CCEL's div numbering, which skips the four homilies its
+    # transcription lacks; they come from the scan, in their places (`ingest.npnf110`).
     assert labels[:2] == ["Homily I", "Homily II · Matt. I. 1"]
-    assert "Homily LV · Matt. XVI. 24" in labels and len(labels) == 86
-    assert not any(label.startswith(("Homily LIII ", "Homily LIV ", "Homily LVIII ",
-                                     "Homily LXXIX ")) for label in labels)
+    assert "Homily LV · Matt. XVI. 24" in labels and len(labels) == 90
+    numbers = [label.split(" · ")[0] for label in labels]
+    assert numbers[51:56] == ["Homily LII", "Homily LIII", "Homily LIV", "Homily LV",
+                              "Homily LVI"]
+    assert numbers[56:60] == ["Homily LVII", "Homily LVIII", "Homily LIX", "Homily LX"]
+    assert numbers[77:80] == ["Homily LXXVIII", "Homily LXXIX", "Homily LXXX"]
+    assert [w.title for w in doc.works] == [n.split(" · ")[0] for n in numbers]
     # The space a footnote stood in for, which CCEL's transcription dropped, is back.
     text = "\n".join(p.content for p in doc.passages)
     assert "to require the aid of the written Word" in text and "requirethe" not in text
@@ -1253,6 +1285,163 @@ def test_npnf104_credits_the_opponents_augustine_answers():
     text = "\n".join(p.content for d in docs.values() for p in d.passages)
     # The editors' chapter numbers before a first section go.
     assert "Chapter 2.—" not in text and "Chapter. 3.—" not in text
+
+
+def test_npnf105_credits_the_pelagians_augustine_answers():
+    docs = {d.title: d for d in build_documents(os.path.join(_SRC, "npnf105.xml"))}
+    assert len(docs) == 13
+
+    def authored(doc):
+        authors = {w.work_key: w.author for w in doc.works}
+        return [(p, authors.get(p.work_key, "Augustine")) for p in doc.passages]
+
+    every = [pw for d in docs.values() for pw in authored(d)]
+    counts = Counter(who for _, who in every if who != "Augustine")
+    # Long quotations cut out of Augustine's paragraphs (Carter, 6 and 7 Dec 2026); the
+    # quotations of one speaker his short lead-in links stay one passage.
+    assert counts == {"Pelagius": 76, "Julian of Eclanum": 38, "Caelestius": 23,
+                      "Vincentius Victor": 23,
+                      "Julian of Eclanum and the Pelagian bishops": 13}, counts
+    # The widow extracts read out as a charge at Diospolis, which Pelagius denied writing,
+    # stay Augustine's report; his own answer is his.
+    assert not any(who == "Pelagius" and "In thee piety may find" in p.content
+                   for p, who in every)
+    assert any(who == "Pelagius" and p.content.startswith("\u201cWe asserted that a man")
+               for p, who in every)
+    # The Benedictine chapter numbers printed inside the text go.
+    assert not re.search(r"\[[IVXLC]+\.\]", "\n".join(p.content for p, _ in every))
+    # A remark of Augustine's before a quotation stays his.
+    assert ("Observe, indeed, how cautiously he expresses himself:", "Augustine") in {
+        (p.content, who) for p, who in every}
+    # Caelestius's Breviates keep their numbers; Augustine's short lead-in goes with the
+    # bishops' quotation, as "Faustus said:" does.
+    breviate = next(p for p, who in every if who == "Caelestius")
+    assert breviate.content.startswith("I. \u201cFirst of all,\u201d says he,")
+    assert breviate.chapter_label == "Chapter II. (1.) The First Breviate of Coelestius · Caelestius"
+    bishops = next(p for p, who in every if who == "Julian of Eclanum and the Pelagian bishops")
+    assert bishops.content.startswith("Moreover, they accuse the Roman clergy, writing,")
+    assert bishops.chapter_label.endswith(" · the Pelagian bishops")
+    # Approving quotations stay Augustine's (On Nature and Grace 74's Pelagius).
+    assert not any(who == "Pelagius" and p.content.startswith("\u201cWe must resist him")
+                   for p, who in every)
+    # No passage is a closing mark or a lead-in alone; a sentence of Augustine's own
+    # before a quotation stays his.
+    assert not any(p.content in ("\u201d", "He says:", "They say,") for p, _ in every)
+    assert ("Mark also what follows.", "Augustine") in {(p.content, who) for p, who in every}
+    # Augustine's Retractations, which the editors' extracts quote, stay as his (1.8b's
+    # rule), and so do the Unfinished Work and Letter 207 in the notes before Marriage II.
+    first = docs["On Grace and Free Will"].passages[0]
+    assert (first.anchor, first.chapter_label) == ("xix.ii/retractations", "Retractations II.66")
+    marriage = [p.anchor for p in docs["On Marriage and Concupiscence"].passages]
+    assert "xvi.vi.i/unfinished-work" in marriage and "xvi.vi.i/letter-to-claudius" in marriage
+    labels = {p.chapter_label for d in docs.values() for p in d.passages}
+    # A book that opens straight into Augustine's letter is labelled by the book alone, and
+    # "Chapter 2. [II.]—" and "Chapter 52 [XXVII. And XXVIII.]—" keep their numbers.
+    assert "Book III" in labels and "Book III · Book III" not in labels
+    assert "Book I · Chapter 2. Why This Treatise Was Addressed to Valerius" in labels
+    assert "Chapter 52. The Text of the Letter" in labels
+    # The editors' cross-references after a title go.
+    assert "Book III · Chapter 8. Victor\u2019s Second Error" in labels
+    assert not any("(See " in label for label in labels)
+    text = "\n".join(p.content for d in docs.values() for p in d.passages)
+    # The editors' chapter titles go (the label carries them), and a drop cap's lost space
+    # is put back.
+    assert not re.search(r"Chapter \d+ \[[IVXLC]+\.\]\u2014", text)
+    assert "Howeverabsorbing" not in text
+
+
+def test_npnf106_builds_the_gospel_works_and_sermons():
+    mount, harmony, sermons = build_documents(os.path.join(_SRC, "npnf106.xml"))
+    assert (mount.title, len(mount.works)) == ("Our Lord’s Sermon on the Mount", 2)
+    assert (harmony.title, len(harmony.works)) == ("The Harmony of the Gospels", 4)
+    # Each sermon a work, by its number and the Benedictine number scholars cite.
+    titles = [w.title for w in sermons.works]
+    assert titles[0] == "Sermon I (Ben. 51)" and "Sermon XCVII (Ben. 147)" in titles
+    # Sermon LXII's bracket misprints its Benedictine number as XCII.
+    assert "Sermon LXII (Ben. 112)" in titles and titles.count("Sermon XLII (Ben. 92)") == 1
+    first = sermons.passages[0]
+    assert first.chapter_label.startswith("Sermon I (Ben. 51) · Of the agreement of the")
+    assert first.content.startswith("1. May He, beloved, fulfil your expectation")
+    assert mount.passages[0].chapter_label == "Book I · Chapter I"
+    assert harmony.passages[0].chapter_label == ("Book I · Chapter I. On the Authority of "
+                                                 "the Gospels")
+    # Maximinus the Arian, whom Sermon XC answers, is credited (Carter, 7 Dec 2026); the
+    # unnamed objectors and the pagan authors cited as witnesses stay Augustine's.
+    authors = {w.work_key: w.author for w in sermons.works}
+    credited = [p for p in sermons.passages
+                if authors.get(p.work_key, "Augustine") not in ("Augustine",)]
+    assert [authors[p.work_key] for p in credited] == ["Maximinus the Arian"]
+    assert credited[0].content.startswith("“For this reason was it said,")
+    text = "\n".join(p.content for d in (mount, harmony, sermons) for p in d.passages)
+    # The editors' heads go: the Benedictine number line, where a sermon was preached,
+    # the books' summaries.
+    assert "Benedictine Edition" not in text and "[LII. Ben.]" not in text
+    assert "Delivered at the Table of St. Cyprian" not in text
+    assert "The treatise opens with a short statement" not in text
+    # The translator's source lines under Augustine's verse quotations go.
+    assert "Conington" not in text and "Lucan, Book ii" not in text
+    # Lost spaces put back.
+    assert "earth!and" not in text and "Passion,when" not in text
+    assert "clause,\u201cas" not in text and "He,\u201cto lay" not in text
+    assert not any(",\u201cJesus" in p.chapter_label for p in sermons.passages)
+
+
+def test_npnf107_builds_the_tractates_homilies_and_soliloquies():
+    john, epistle, soliloquies = build_documents(os.path.join(_SRC, "npnf107.xml"))
+    assert (len(john.works), len(epistle.works), len(soliloquies.works)) == (124, 11, 2)
+    labels = [p.chapter_label for p in john.passages]
+    assert labels[0] == "Tractate I \u00b7 Chapter I. 1\u20135"
+    assert "Tractate LXVIII \u00b7 On the same passage" in labels
+    assert john.passages[0].content.startswith("1. When I give heed to what we have just read")
+    # Augustine's own prologue to the homilies on 1 John; the editor's introduction, his note
+    # on "to the Parthians" and the appendix of passages from other works are not read.
+    assert epistle.passages[0].chapter_label == "The Prologue"
+    assert epistle.passages[0].content.startswith("Ye remember, holy brethren,")
+    text = "\n".join(p.content for d in (john, epistle, soliloquies) for p in d.passages)
+    assert "manuscript copies of St. Augustin" not in text
+    assert "Contra Maximinum" not in text and "probably written at Ephesus" not in text
+    assert soliloquies.passages[0].chapter_label == "Book I"
+    assert "says he,\u201cwe be beside" not in text
+    # The editors' note closing Homily X goes; Homily IV's lesson is its reading.
+    assert "remainder of the Homily is wanting" not in text
+    homily_iv = next(p for p in epistle.passages if p.chapter_label.startswith("Homily IV "))
+    assert homily_iv.metadata["headings"][0]["role"] == "epigraph"
+
+
+def test_npnf108_builds_the_expositions_on_the_psalms():
+    (psalms,) = build_documents(os.path.join(_SRC, "npnf108.xml"))
+    titles = [w.title for w in psalms.works]
+    # Each psalm a work; Psalm CXIX's Preface and letters, and the parts of XXXVII, XLIX
+    # and LIX, each their own.
+    assert titles[:2] == ["Psalm I", "Psalm II"] and titles[-2] == "Psalm CL"
+    assert "Psalm CXIX, Preface" in titles and "Psalm CXIX, Beth" in titles
+    assert "Psalm XXXVII, Part 3" in titles and "Psalm LIX, Part 2" in titles
+    # Psalm XIII's own number, though its line prints "Psalm XII."; his closing prayer.
+    assert "Psalm XIII" in titles and len(set(titles)) == len(titles)
+    assert titles[-1] == "Prayer of St. Augustin"
+    first = {}
+    for p in psalms.passages:
+        first.setdefault(p.chapter_label, p.content)
+    # Psalm LXVI's first paragraph, set in another class; the three sermon openings the
+    # notes quote (Carter, 7 Dec 2026).
+    assert first["Psalm LXVI"].startswith("1. This Psalm hath on the title")
+    assert first["Psalm CXXXIX"].startswith("We had prepared us a short Psalm")
+    assert first["Psalm LXXXI"].startswith("We have undertaken to speak to you")
+    assert first["Psalm XLVI"].startswith("Korah is interpreted")
+    assert "[" not in first["Psalm XLVI"]
+    # The sentence's stop, which Coxe printed inside his reference, is back.
+    assert first["Psalm XLVI"].split("\n\n")[0].endswith("not the letter to be a veil.")
+    assert first["Prayer of St. Augustin"].startswith("Turn we to the Lord God")
+    # Augustine's Preface to Psalm CXIX, which the editors print in a note, is his passage.
+    preface = next(p for p in psalms.passages if p.chapter_label == "Psalm CXIX, Preface")
+    assert preface.content.startswith("I have expounded all the rest of the Psalms")
+    assert preface.content.endswith("to which we have thought it right to make this Preface.")
+    text = "\n".join(p.content for p in psalms.passages)
+    # The psalms' titles from Scripture and the editors' notes on them go.
+    assert "To the end, a psalm of David." not in text and "The author says" not in text
+    assert "saith,\u201c We" not in text and "saith, \u201cWe too have" in text
+    assert "by the \u201cbending" in text and "Which he was wont to use" not in text
+    assert "[4899]" not in text and "the XIVth and LIIId" in text
 
 
 def test_npnf114_builds_the_homilies_on_john_and_hebrews():
@@ -1893,6 +2082,97 @@ def test_npnf206_ezra_preface_keeps_its_extract(jerome):
     assert "This Preface is addressed to Domnio" not in ezra[0]
 
 
+def test_npnf209_scripture_notes_in_the_editions_forms_are_footnotes(hilary):
+    refs = [f["text"] for d in hilary.values()
+            for p in d.passages for f in ((p.metadata or {}).get("footnotes") or [])]
+    assert any(r.startswith("Isai. ") for r in refs)              # Hilary's "Isai."
+    assert any(r.startswith("St. John ") for r in refs)
+    assert not any(r.lower().startswith("ib") for r in refs)     # "Ib." written out
+    assert "St. Matt. xv. 24; cf. x. 6." in refs                 # read to its end
+    # An editor's pointer to a chapter of the work is not Scripture, nor a gloss naming a
+    # book ("Chronicles." for Paraleipomena).
+    assert "Gen. xxii. 12." in refs and not any("see c." in r for r in refs)
+    assert "Chronicles." not in refs
+
+
+def test_npnf205_scripture_notes_in_the_editions_forms_are_footnotes(nyssa):
+    refs = [f["text"] for d in nyssa.values()
+            for p in d.passages for f in ((p.metadata or {}).get("footnotes") or [])]
+    assert any(r.startswith("S. John ") for r in refs)            # Moore and Wilson's "S."
+    assert any(r.startswith("Cf. S. Matt. ") for r in refs)
+    assert "1 Cor. iii. 19; cf. Job v. 13." in refs                # read to its end
+# ------------------------------------------------------------------ 5.6a part 2: NPNF2-11
+
+@pytest.fixture(scope="module")
+def cassian():
+    return {d.metadata["source_key"].split("#")[1]: d
+            for d in build_documents(os.path.join(_SRC, "npnf211.xml"))}
+
+
+def _cassian_labels(document):
+    return list(dict.fromkeys(p.chapter_label for p in document.passages))
+
+
+def test_npnf211_builds_vincent_and_cassian(cassian):
+    assert {k: (d.title, d.author) for k, d in cassian.items()} == {
+        "iii": ("The Commonitory", "Vincent of Lérins"),
+        "iv.iii": ("The Institutes", "John Cassian"),
+        "iv.iv": ("The Conferences", "John Cassian"),
+        "iv.vii": ("On the Incarnation of the Lord, Against Nestorius", "John Cassian")}
+    institutes = _cassian_labels(cassian["iv.iii"])
+    assert institutes[0] == "Preface"                        # to Castor, moved in
+    assert institutes[1] == "Book I, Chapter I. Of the Monk\u2019s Girdle"   # as printed
+    # The three parts of the Conferences are one document, each conference a work.
+    conferences = cassian["iv.iv"]
+    titles = [w.title for w in conferences.works]
+    assert titles[0] == "Preface to Conferences I to X"
+    assert "Conference XIII: The Third Conference of Abbot Chæremon. On the Protection of God" \
+        in titles
+    assert titles[-1] == "Conference XXIV: Conference of Abbot Abraham. On Mortification"
+    assert len(titles) == 3 + 22                 # Conferences XII and XXII are not translated
+    assert _cassian_labels(cassian["iii"])[0] == "Chapter I. The Object of the Following Treatise"
+
+
+def test_npnf211_editors_matter_and_latin_are_cut(cassian):
+    text = "\n".join(p.content for d in cassian.values() for p in d.passages)
+    assert "This Conference is omitted" not in text and "Not translated" not in text
+    assert "We have thought best to omit" not in text
+    assert "Nam quod semel per escarum" not in text           # rule E
+    labels = [p.chapter_label for d in cassian.values() for p in d.passages]
+    assert "Conference II, Chapter XXIII" in labels             # its Latin title not given
+    assert not any("Quemadmodum" in label for label in labels)
+    # The Commonitory's sections read as numbers, not in brackets.
+    assert cassian["iii"].passages[0].content.startswith("1. I, Peregrinus")
+
+
+def test_npnf211_quoted_writers_are_credited(cassian):
+    authors = {w.title: w.author for d in cassian.values() for w in d.works}
+    assert authors["Ambrose, On the Christian Faith, Book III"] == "Ambrose"
+    assert authors["Leporius's recantation, to the bishops of Gaul"] == "Leporius"
+    assert authors["Augustine, on God born of men, and his Letter to Volusianus"] == "Augustine"
+
+
+def test_npnf211_labels_take_the_printed_titles(cassian):
+    labels = [p.chapter_label for d in cassian.values() for p in d.passages]
+    assert any(label.endswith("Moses,\u2014Nestorius, Photinus, Apollinaris")
+               for label in labels)                  # not CCEL's "Moses,--Nestorius"
+    assert not any("\u201c" == label[-1:] for label in labels)
+
+
+def test_npnf211_references_are_unique(cassian):
+    for d in cassian.values():
+        refs = [p.reference for p in d.passages]
+        assert len(refs) == len(set(refs)), d.title
+
+
+def test_npnf211_scripture_notes_are_footnotes(cassian):
+    refs = [f["text"] for d in cassian.values() for p in d.passages
+            for f in ((p.metadata or {}).get("footnotes") or [])]
+    assert any(r.startswith("S. Matt. ") for r in refs)
+    assert not any(r.lower().startswith("ib") for r in refs)
+    # A psalm with both its numbers keeps its verses ("Ps. cxviii. (cxix.) 83.").
+    assert any(re.match(r"Ps\. [ivxlc]+\. \([ivxlc]+\.\) \d", r) for r in refs)
+    assert not any(re.fullmatch(r"Ps\. [ivxlc]+\.", r) for r in refs)
 def test_anf09_adds_aristides_and_the_scillitan_martyrs():
     docs = {d.metadata["source_key"].split("#")[1]: d
             for d in build_documents(os.path.join(_SRC, "anf09.xml"))}
