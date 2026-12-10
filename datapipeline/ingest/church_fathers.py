@@ -401,7 +401,10 @@ NPNF_WORKS = {
     npnf203.FILE: tuple(NpnfWork(div, author, title, skip=npnf203.SKIP, style="npnf203")
                         for div, title, author in npnf203.WORKS)
     + tuple(NpnfWork(div, "Rufinus of Aquileia", title, skip=npnf203.SKIP, style="npnf203")
-            for div, title, _ in npnf203.RUFINUS),
+            for div, title, _ in npnf203.RUFINUS)
+    + tuple(NpnfWork(div, "Theodoret of Cyrus", title, skip=npnf203.SKIP | npnf203.THEODORET_SKIP,
+                     style="npnf203", letters=div == "iv.x")
+            for div, title in npnf203.THEODORET),
     "dionysius-works.xml": tuple(
         NpnfWork(div, "Pseudo-Dionysius", title, skip=frozenset({"i.ii.xiv"}),
                  style="dionysius", letters=div == "i.iv")
@@ -632,6 +635,8 @@ _NPNF_SENDERS = {
         ("CLXV", "Jerome"), ("CLXXII", "Jerome"), ("CXCV", "Jerome"),
         ("CCI", "Honorius and Theodosius II"), ("CCII", "Jerome"))},
     ("npnf208.xml", "ix.clxxxviii"): "Antipater",
+    # NPNF2-03: Leo's letter to Theodoret, printed as his CXIII (a).
+    ("npnf203.xml", "iv.x.cxiv"): "Leo the Great",
     # NPNF1-09: Innocent I's two letters in the correspondence with Chrysostom.
     ("npnf109.xml", "xviii.v"): "Innocent I", ("npnf109.xml", "xviii.vi"): "Innocent I",
     # NPNF2-12: the letters to Leo his collection keeps, and two to Gregory in his Register.
@@ -1872,6 +1877,10 @@ _CAPUT = re.compile(r"^Caput ([IVXLC]+)$", re.IGNORECASE)
 _DIONYSIUS_LETTER = re.compile(r"^Letter ([IVXLC]+)\.\s*(.*)$")
 
 
+# The volumes whose chapters are cut at the documents they quote (`ingest.quoted_documents`).
+_HISTORY_QUOTES = {"npnf202": npnf202, "npnf203": npnf203}
+
+
 def _npnf202_head(filename, elem, parent_map=None) -> _Head:
     """A chapter's head in NPNF2-02 (`ingest.npnf202.head`), or as `npnf202.prepare` set
     it for a chapter cut at a quoted document."""
@@ -1927,8 +1936,9 @@ def _bede_head(filename, elem, parent_map=None) -> _Head:
 
 
 def _npnf203_head(filename, elem, parent_map=None) -> _Head:
-    """A chapter's head in NPNF2-03 (`ingest.npnf203.head`)."""
-    h = npnf203.head(elem, parent_map)
+    """A chapter's head in NPNF2-03 (`ingest.npnf203.head`), or as `npnf203.prepare` set
+    it for a chapter of Theodoret's cut at a quoted document."""
+    h = npnf203.HEADS.get(elem.get("id")) or npnf203.head(elem, parent_map)
     return _Head(h.number, h.title, list(h.lines), list(h.notes))
 
 
@@ -3116,10 +3126,10 @@ def _npnf_document(filename, w: NpnfWork, work, parent_map):
                 work_label=npnf209.HEADS[npnf209.CONTINUES[eid]].number,
                 any_length=True, headings=marks)))
             continue
-        if w.style == "npnf202" and eid in npnf202.PARTS:
-            # A document the history quotes: a work of its own (D6), labelled with the
-            # chapter it stands in.
-            q = npnf202.PARTS[eid]
+        if (history := _HISTORY_QUOTES.get(w.style)) and eid in history.PARTS:
+            # A document the history quotes (NPNF2-02, and Theodoret in NPNF2-03): a work
+            # of its own (D6), labelled with the chapter it stands in.
+            q = history.PARTS[eid]
             works.append(Work(work_key=eid, ordinal=len(works) + 1, title=q.title,
                               author=q.writer))
             chapters.append((None, elem, ChapterPlan(
@@ -3213,7 +3223,8 @@ def _npnf_document(filename, w: NpnfWork, work, parent_map):
             chapters.append((None, elem, ChapterPlan(
                 label=label, work_key=group[0] if group else None, work_label=prefix,
                 any_length=w.style == "athanasius"
-                or (w.style == "npnf202" and eid in npnf202.CONTINUES), headings=marks)))
+                or (w.style in _HISTORY_QUOTES and eid in _HISTORY_QUOTES[w.style].CONTINUES),
+                headings=marks)))
             continue
         number = head.number
         part = _letter_part(filename, elem, parent_map)
@@ -3575,6 +3586,8 @@ def _npnf_documents(filename, root, parent_map) -> list[Document]:
         npnf204.prepare(root, parent_map)
     if filename == npnf202.FILE:
         npnf202.prepare(root, parent_map)
+    if filename == npnf203.FILE:
+        npnf203.prepare(root, parent_map)
     if filename == npnf205.FILE:
         npnf205.prepare(root, parent_map)
     if filename == npnf206.FILE:

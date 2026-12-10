@@ -365,6 +365,11 @@ FATHERS_DATES = {
        for div, year in (("vi.v", 397), ("vi.vi", 397), ("vi.vii", 398), ("vi.viii", 398),
                          ("vi.ix", 400), ("vi.xiii", 400))},
     _CF + "npnf203/vi.xv": (None, "before 401", "III (Spanish), Rufinus, p. 297"),
+    # Theodoret (5.6a; Spanish vol. II, English vol. III): the History finished in exile at
+    # Apamea, 449 to 450; the Eranistes about 447. The letters span his episcopate, with no
+    # one date (most of Sakkelion's about 449, the appeal to Leo 449, Letter 145 450).
+    _CF + "npnf203/iv.viii": (449, "449 to 450", "II (Spanish), Theodoret, p. 612"),
+    _CF + "npnf203/iv.ix": (447, "about 447", "II (Spanish), Theodoret, p. 607"),
     _CF + "npnf209/ii.iv.ii": (359, "early 359", "III (Spanish), Hilary of Poitiers, pp. 50-51"),
     _CF + "npnf209/ii.v.ii": (356, "c. 356 to 360", "III (Spanish), Hilary of Poitiers, "
                                                    "pp. 46-49"),
@@ -526,6 +531,9 @@ FATHERS_GENRES = {
     _CF + "npnf203/vi.x": "letter", _CF + "npnf203/vi.xii": "treatise",
     **{_CF + f"npnf203/{d}": "treatise" for d in ("vi.vi", "vi.ix", "vi.xiii")},
     **{_CF + f"npnf203/{d}": "other" for d in ("vi.v", "vi.vii", "vi.viii", "vi.xv")},
+    # Theodoret: the History a chronicle (other), the Eranistes dialogues (a treatise).
+    _CF + "npnf203/iv.viii": "other", _CF + "npnf203/iv.ix": "treatise",
+    _CF + "npnf203/iv.x": "letter",
     # NPNF2-05 (5.6a part 2): the treatises addressed to one person (To Eustathius, To
     # Ablabius, To Simplicius, On Pilgrimages) are letters; On the Soul and the Resurrection
     # is a dialogue.
@@ -727,6 +735,8 @@ TRANSLATION_BY_KEY = {
     **{f"church-fathers/npnf204.xml#{k}": _BURGESS for k in ("xxv.iii.ii", "xxv.iii.iii")},
     # NPNF2-09 (5.6a part 2): Sanday's preface names each work's translator.
     "church-fathers/npnf202.xml#ii": "revised by A. C. Zenos (1890)",
+    **{f"church-fathers/npnf203.xml#{d}": "Blomfield Jackson (1892)"
+       for d in ("iv.viii", "iv.ix", "iv.x")},
     "church-fathers/npnf202.xml#iii": "revised by Chester D. Hartranft (1890)",
     "church-fathers/npnf203.xml#v.iii": "Ernest Cushing Richardson (1892)",
     "church-fathers/npnf203.xml#v.iv": "Ernest Cushing Richardson (1892)",

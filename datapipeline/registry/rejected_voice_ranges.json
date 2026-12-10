@@ -3596,6 +3596,76 @@
  },
  {
   "collection": "church-fathers",
+  "document_id": "9fb1001e-d7d0-5f8a-a7a6-9217175c43c0",
+  "title": "The Ecclesiastical History of Theodoret",
+  "first_anchor": "iv.viii.i.v",
+  "last_anchor": "iv.viii.i.v",
+  "label": "Letter of Arius to Eusebius of Nicomedia",
+  "basis": "Theodoret records it as history; its writer (Arius) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "9fb1001e-d7d0-5f8a-a7a6-9217175c43c0",
+  "title": "The Ecclesiastical History of Theodoret",
+  "first_anchor": "iv.viii.i.vi",
+  "last_anchor": "iv.viii.i.vi/from-p6",
+  "label": "Letter of Eusebius of Nicomedia to Paulinus of Tyre",
+  "basis": "Theodoret records it as history; its writer (Eusebius of Nicomedia) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "9fb1001e-d7d0-5f8a-a7a6-9217175c43c0",
+  "title": "The Ecclesiastical History of Theodoret",
+  "first_anchor": "iv.viii.i.xii/q-p4",
+  "last_anchor": "iv.viii.i.xii/q-p4/from-iv.viii.i.xii-p19",
+  "label": "Letter of Eusebius of Caesarea to His Church on the Council of Nicaea",
+  "basis": "Theodoret records it as history; its writer (Eusebius of Caesarea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "9fb1001e-d7d0-5f8a-a7a6-9217175c43c0",
+  "title": "The Ecclesiastical History of Theodoret",
+  "first_anchor": "iv.viii.i.xiii/q-p5",
+  "last_anchor": "iv.viii.i.xiii/q-p5",
+  "label": "Extract from the Life of Constantine by Eusebius of Caesarea on the Council of Nicaea",
+  "basis": "Theodoret records it as history; its writer (Eusebius of Caesarea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "9fb1001e-d7d0-5f8a-a7a6-9217175c43c0",
+  "title": "The Ecclesiastical History of Theodoret",
+  "first_anchor": "iv.viii.i.xiii/after-p5/q-p7",
+  "last_anchor": "iv.viii.i.xiii/after-p5/q-p7",
+  "label": "Extract from the Life of Constantine by Eusebius of Caesarea on the Return of the Bishops",
+  "basis": "Theodoret records it as history; its writer (Eusebius of Caesarea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "9fb1001e-d7d0-5f8a-a7a6-9217175c43c0",
+  "title": "The Ecclesiastical History of Theodoret",
+  "first_anchor": "iv.viii.ii.xvi/q-p7",
+  "last_anchor": "iv.viii.ii.xvi/q-p7",
+  "label": "Creed of the Synod of Nike in Thrace",
+  "basis": "Theodoret records it as history; its writer (Council of Nike (359)) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "9fb1001e-d7d0-5f8a-a7a6-9217175c43c0",
+  "title": "The Ecclesiastical History of Theodoret",
+  "first_anchor": "iv.viii.ii.xxiv/q-p4",
+  "last_anchor": "iv.viii.ii.xxiv/q-p4",
+  "label": "Synodal Letter of the Council of Constantinople (360) to George of Alexandria against Aetius",
+  "basis": "Theodoret records it as history; its writer (Council of Constantinople (360)) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
   "document_id": "a583f32c-a687-58c4-82b5-9184366eb61c",
   "title": "On the Soul and Its Origin",
   "first_anchor": "xvii.iv.vi/from-p2b",
@@ -4214,6 +4284,316 @@
   "last_anchor": "v.CXXIV/after-p50/from-v.CXXIV-p59",
   "label": "Origen's teaching, which Jerome condemns",
   "basis": "Origen's teaching, condemned by name at the Second Council of Constantinople (553), which Jerome quotes in order to condemn it."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "e633cefa-3f4a-5035-8000-c67fa5724056",
+  "title": "Eranistes",
+  "first_anchor": "iv.ix.ii/after-p384b/after-p395b/after-p399b/after-p406b/after-p412/after-p420/after-p425/after-p428/after-p432/after-p436/after-p439/after-p442/after-p445/after-p449/after-p452/after-p455/after-p464/after-p468/after-p472/after-p477/after-p480/after-p482/after-p484/after-p487/after-p490/after-p492/after-p494/after-p496/after-p498/after-p502/after-p504/after-p507/after-p509/after-p511/after-p515/after-p517/after-p521/after-p524/after-p531/after-p536/after-p538/after-p542/after-p545/after-p549/after-p556/after-p560/after-p565/after-p568/after-p571/after-p573/after-p577/after-p581/after-p583/after-p588/after-p591/after-p595/after-p598/after-p602b/after-p604/q-p611",
+  "last_anchor": "iv.ix.ii/after-p384b/after-p395b/after-p399b/after-p406b/after-p412/after-p420/after-p425/after-p428/after-p432/after-p436/after-p439/after-p442/after-p445/after-p449/after-p452/after-p455/after-p464/after-p468/after-p472/after-p477/after-p480/after-p482/after-p484/after-p487/after-p490/after-p492/after-p494/after-p496/after-p498/after-p502/after-p504/after-p507/after-p509/after-p511/after-p515/after-p517/after-p521/after-p524/after-p531/after-p536/after-p538/after-p542/after-p545/after-p549/after-p556/after-p560/after-p565/after-p568/after-p571/after-p573/after-p577/after-p581/after-p583/after-p588/after-p591/after-p595/after-p598/after-p602b/after-p604/q-p611",
+  "label": "Apollinaris of Laodicea, Summary",
+  "basis": "Theodoret cites it in the Eranistes as a witness his opponent's side concedes, not to refute it; its writer (Apollinaris of Laodicea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "e633cefa-3f4a-5035-8000-c67fa5724056",
+  "title": "Eranistes",
+  "first_anchor": "iv.ix.ii/after-p384b/after-p395b/after-p399b/after-p406b/after-p412/after-p420/after-p425/after-p428/after-p432/after-p436/after-p439/after-p442/after-p445/after-p449/after-p452/after-p455/after-p464/after-p468/after-p472/after-p477/after-p480/after-p482/after-p484/after-p487/after-p490/after-p492/after-p494/after-p496/after-p498/after-p502/after-p504/after-p507/after-p509/after-p511/after-p515/after-p517/after-p521/after-p524/after-p531/after-p536/after-p538/after-p542/after-p545/after-p549/after-p556/after-p560/after-p565/after-p568/after-p571/after-p573/after-p577/after-p581/after-p583/after-p588/after-p591/after-p595/after-p598/after-p602b/after-p604/after-p612",
+  "last_anchor": "iv.ix.ii/after-p384b/after-p395b/after-p399b/after-p406b/after-p412/after-p420/after-p425/after-p428/after-p432/after-p436/after-p439/after-p442/after-p445/after-p449/after-p452/after-p455/after-p464/after-p468/after-p472/after-p477/after-p480/after-p482/after-p484/after-p487/after-p490/after-p492/after-p494/after-p496/after-p498/after-p502/after-p504/after-p507/after-p509/after-p511/after-p515/after-p517/after-p521/after-p524/after-p531/after-p536/after-p538/after-p542/after-p545/after-p549/after-p556/after-p560/after-p565/after-p568/after-p571/after-p573/after-p577/after-p581/after-p583/after-p588/after-p591/after-p595/after-p598/after-p602b/after-p604/after-p612",
+  "label": "Apollinaris of Laodicea, Summary (2)",
+  "basis": "Theodoret cites it in the Eranistes as a witness his opponent's side concedes, not to refute it; its writer (Apollinaris of Laodicea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "e633cefa-3f4a-5035-8000-c67fa5724056",
+  "title": "Eranistes",
+  "first_anchor": "iv.ix.ii/after-p384b/after-p395b/after-p399b/after-p406b/after-p412/after-p420/after-p425/after-p428/after-p432/after-p436/after-p439/after-p442/after-p445/after-p449/after-p452/after-p455/after-p464/after-p468/after-p472/after-p477/after-p480/after-p482/after-p484/after-p487/after-p490/after-p492/after-p494/after-p496/after-p498/after-p502/after-p504/after-p507/after-p509/after-p511/after-p515/after-p517/after-p521/after-p524/after-p531/after-p536/after-p538/after-p542/after-p545/after-p549/after-p556/after-p560/after-p565/after-p568/after-p571/after-p573/after-p577/after-p581/after-p583/after-p588/after-p591/after-p595/after-p598/after-p602b/after-p604/after-p612/after-p614",
+  "last_anchor": "iv.ix.ii/after-p384b/after-p395b/after-p399b/after-p406b/after-p412/after-p420/after-p425/after-p428/after-p432/after-p436/after-p439/after-p442/after-p445/after-p449/after-p452/after-p455/after-p464/after-p468/after-p472/after-p477/after-p480/after-p482/after-p484/after-p487/after-p490/after-p492/after-p494/after-p496/after-p498/after-p502/after-p504/after-p507/after-p509/after-p511/after-p515/after-p517/after-p521/after-p524/after-p531/after-p536/after-p538/after-p542/after-p545/after-p549/after-p556/after-p560/after-p565/after-p568/after-p571/after-p573/after-p577/after-p581/after-p583/after-p588/after-p591/after-p595/after-p598/after-p602b/after-p604/after-p612/after-p614",
+  "label": "Apollinaris of Laodicea, Summary (3)",
+  "basis": "Theodoret cites it in the Eranistes as a witness his opponent's side concedes, not to refute it; its writer (Apollinaris of Laodicea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "e633cefa-3f4a-5035-8000-c67fa5724056",
+  "title": "Eranistes",
+  "first_anchor": "iv.ix.ii/after-p384b/after-p395b/after-p399b/after-p406b/after-p412/after-p420/after-p425/after-p428/after-p432/after-p436/after-p439/after-p442/after-p445/after-p449/after-p452/after-p455/after-p464/after-p468/after-p472/after-p477/after-p480/after-p482/after-p484/after-p487/after-p490/after-p492/after-p494/after-p496/after-p498/after-p502/after-p504/after-p507/after-p509/after-p511/after-p515/after-p517/after-p521/after-p524/after-p531/after-p536/after-p538/after-p542/after-p545/after-p549/after-p556/after-p560/after-p565/after-p568/after-p571/after-p573/after-p577/after-p581/after-p583/after-p588/after-p591/after-p595/after-p598/after-p602b/after-p604/after-p612/after-p614/after-p616/q-p617b",
+  "last_anchor": "iv.ix.ii/after-p384b/after-p395b/after-p399b/after-p406b/after-p412/after-p420/after-p425/after-p428/after-p432/after-p436/after-p439/after-p442/after-p445/after-p449/after-p452/after-p455/after-p464/after-p468/after-p472/after-p477/after-p480/after-p482/after-p484/after-p487/after-p490/after-p492/after-p494/after-p496/after-p498/after-p502/after-p504/after-p507/after-p509/after-p511/after-p515/after-p517/after-p521/after-p524/after-p531/after-p536/after-p538/after-p542/after-p545/after-p549/after-p556/after-p560/after-p565/after-p568/after-p571/after-p573/after-p577/after-p581/after-p583/after-p588/after-p591/after-p595/after-p598/after-p602b/after-p604/after-p612/after-p614/after-p616/q-p617b",
+  "label": "Apollinaris of Laodicea, Summary (4)",
+  "basis": "Theodoret cites it in the Eranistes as a witness his opponent's side concedes, not to refute it; its writer (Apollinaris of Laodicea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "e633cefa-3f4a-5035-8000-c67fa5724056",
+  "title": "Eranistes",
+  "first_anchor": "iv.ix.ii/after-p384b/after-p395b/after-p399b/after-p406b/after-p412/after-p420/after-p425/after-p428/after-p432/after-p436/after-p439/after-p442/after-p445/after-p449/after-p452/after-p455/after-p464/after-p468/after-p472/after-p477/after-p480/after-p482/after-p484/after-p487/after-p490/after-p492/after-p494/after-p496/after-p498/after-p502/after-p504/after-p507/after-p509/after-p511/after-p515/after-p517/after-p521/after-p524/after-p531/after-p536/after-p538/after-p542/after-p545/after-p549/after-p556/after-p560/after-p565/after-p568/after-p571/after-p573/after-p577/after-p581/after-p583/after-p588/after-p591/after-p595/after-p598/after-p602b/after-p604/after-p612/after-p614/after-p616/after-p617b/q-p619b",
+  "last_anchor": "iv.ix.ii/after-p384b/after-p395b/after-p399b/after-p406b/after-p412/after-p420/after-p425/after-p428/after-p432/after-p436/after-p439/after-p442/after-p445/after-p449/after-p452/after-p455/after-p464/after-p468/after-p472/after-p477/after-p480/after-p482/after-p484/after-p487/after-p490/after-p492/after-p494/after-p496/after-p498/after-p502/after-p504/after-p507/after-p509/after-p511/after-p515/after-p517/after-p521/after-p524/after-p531/after-p536/after-p538/after-p542/after-p545/after-p549/after-p556/after-p560/after-p565/after-p568/after-p571/after-p573/after-p577/after-p581/after-p583/after-p588/after-p591/after-p595/after-p598/after-p602b/after-p604/after-p612/after-p614/after-p616/after-p617b/q-p619b",
+  "label": "Apollinaris of Laodicea, Little Work on the Faith",
+  "basis": "Theodoret cites it in the Eranistes as a witness his opponent's side concedes, not to refute it; its writer (Apollinaris of Laodicea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "e633cefa-3f4a-5035-8000-c67fa5724056",
+  "title": "Eranistes",
+  "first_anchor": "iv.ix.ii/after-p384b/after-p395b/after-p399b/after-p406b/after-p412/after-p420/after-p425/after-p428/after-p432/after-p436/after-p439/after-p442/after-p445/after-p449/after-p452/after-p455/after-p464/after-p468/after-p472/after-p477/after-p480/after-p482/after-p484/after-p487/after-p490/after-p492/after-p494/after-p496/after-p498/after-p502/after-p504/after-p507/after-p509/after-p511/after-p515/after-p517/after-p521/after-p524/after-p531/after-p536/after-p538/after-p542/after-p545/after-p549/after-p556/after-p560/after-p565/after-p568/after-p571/after-p573/after-p577/after-p581/after-p583/after-p588/after-p591/after-p595/after-p598/after-p602b/after-p604/after-p612/after-p614/after-p616/after-p617b/after-p619b/q-p619bzb",
+  "last_anchor": "iv.ix.ii/after-p384b/after-p395b/after-p399b/after-p406b/after-p412/after-p420/after-p425/after-p428/after-p432/after-p436/after-p439/after-p442/after-p445/after-p449/after-p452/after-p455/after-p464/after-p468/after-p472/after-p477/after-p480/after-p482/after-p484/after-p487/after-p490/after-p492/after-p494/after-p496/after-p498/after-p502/after-p504/after-p507/after-p509/after-p511/after-p515/after-p517/after-p521/after-p524/after-p531/after-p536/after-p538/after-p542/after-p545/after-p549/after-p556/after-p560/after-p565/after-p568/after-p571/after-p573/after-p577/after-p581/after-p583/after-p588/after-p591/after-p595/after-p598/after-p602b/after-p604/after-p612/after-p614/after-p616/after-p617b/after-p619b/q-p619bzb",
+  "label": "Apollinaris of Laodicea, Testimony",
+  "basis": "Theodoret cites it in the Eranistes as a witness his opponent's side concedes, not to refute it; its writer (Apollinaris of Laodicea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "e633cefa-3f4a-5035-8000-c67fa5724056",
+  "title": "Eranistes",
+  "first_anchor": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868/after-p870/after-p872/after-p874/after-p876/after-p879/after-p883/after-p885/after-p887/after-p891/after-p894/after-p896/after-p901/after-p907/after-p910/after-p915/after-p917/after-p921/after-p924/after-p926/after-p931/after-p935/after-p939/after-p942/after-p946/after-p948/after-p952/after-p954/after-p956/after-p959/after-p961/q-p966",
+  "last_anchor": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868/after-p870/after-p872/after-p874/after-p876/after-p879/after-p883/after-p885/after-p887/after-p891/after-p894/after-p896/after-p901/after-p907/after-p910/after-p915/after-p917/after-p921/after-p924/after-p926/after-p931/after-p935/after-p939/after-p942/after-p946/after-p948/after-p952/after-p954/after-p956/after-p959/after-p961/q-p966",
+  "label": "Apollinaris of Laodicea, Summary",
+  "basis": "Theodoret cites it in the Eranistes as a witness his opponent's side concedes, not to refute it; its writer (Apollinaris of Laodicea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "e633cefa-3f4a-5035-8000-c67fa5724056",
+  "title": "Eranistes",
+  "first_anchor": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868/after-p870/after-p872/after-p874/after-p876/after-p879/after-p883/after-p885/after-p887/after-p891/after-p894/after-p896/after-p901/after-p907/after-p910/after-p915/after-p917/after-p921/after-p924/after-p926/after-p931/after-p935/after-p939/after-p942/after-p946/after-p948/after-p952/after-p954/after-p956/after-p959/after-p961/after-p968",
+  "last_anchor": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868/after-p870/after-p872/after-p874/after-p876/after-p879/after-p883/after-p885/after-p887/after-p891/after-p894/after-p896/after-p901/after-p907/after-p910/after-p915/after-p917/after-p921/after-p924/after-p926/after-p931/after-p935/after-p939/after-p942/after-p946/after-p948/after-p952/after-p954/after-p956/after-p959/after-p961/after-p968",
+  "label": "Apollinaris of Laodicea, Summary (2)",
+  "basis": "Theodoret cites it in the Eranistes as a witness his opponent's side concedes, not to refute it; its writer (Apollinaris of Laodicea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "e633cefa-3f4a-5035-8000-c67fa5724056",
+  "title": "Eranistes",
+  "first_anchor": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868/after-p870/after-p872/after-p874/after-p876/after-p879/after-p883/after-p885/after-p887/after-p891/after-p894/after-p896/after-p901/after-p907/after-p910/after-p915/after-p917/after-p921/after-p924/after-p926/after-p931/after-p935/after-p939/after-p942/after-p946/after-p948/after-p952/after-p954/after-p956/after-p959/after-p961/after-p968/after-p970",
+  "last_anchor": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868/after-p870/after-p872/after-p874/after-p876/after-p879/after-p883/after-p885/after-p887/after-p891/after-p894/after-p896/after-p901/after-p907/after-p910/after-p915/after-p917/after-p921/after-p924/after-p926/after-p931/after-p935/after-p939/after-p942/after-p946/after-p948/after-p952/after-p954/after-p956/after-p959/after-p961/after-p968/after-p970",
+  "label": "Apollinaris of Laodicea, Testimony",
+  "basis": "Theodoret cites it in the Eranistes as a witness his opponent's side concedes, not to refute it; its writer (Apollinaris of Laodicea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "e633cefa-3f4a-5035-8000-c67fa5724056",
+  "title": "Eranistes",
+  "first_anchor": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868/after-p870/after-p872/after-p874/after-p876/after-p879/after-p883/after-p885/after-p887/after-p891/after-p894/after-p896/after-p901/after-p907/after-p910/after-p915/after-p917/after-p921/after-p924/after-p926/after-p931/after-p935/after-p939/after-p942/after-p946/after-p948/after-p952/after-p954/after-p956/after-p959/after-p961/after-p968/after-p970/after-p972",
+  "last_anchor": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868/after-p870/after-p872/after-p874/after-p876/after-p879/after-p883/after-p885/after-p887/after-p891/after-p894/after-p896/after-p901/after-p907/after-p910/after-p915/after-p917/after-p921/after-p924/after-p926/after-p931/after-p935/after-p939/after-p942/after-p946/after-p948/after-p952/after-p954/after-p956/after-p959/after-p961/after-p968/after-p970/after-p972",
+  "label": "Apollinaris of Laodicea, Testimony (2)",
+  "basis": "Theodoret cites it in the Eranistes as a witness his opponent's side concedes, not to refute it; its writer (Apollinaris of Laodicea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "e633cefa-3f4a-5035-8000-c67fa5724056",
+  "title": "Eranistes",
+  "first_anchor": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868/after-p870/after-p872/after-p874/after-p876/after-p879/after-p883/after-p885/after-p887/after-p891/after-p894/after-p896/after-p901/after-p907/after-p910/after-p915/after-p917/after-p921/after-p924/after-p926/after-p931/after-p935/after-p939/after-p942/after-p946/after-p948/after-p952/after-p954/after-p956/after-p959/after-p961/after-p968/after-p970/after-p972/after-p974",
+  "last_anchor": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868/after-p870/after-p872/after-p874/after-p876/after-p879/after-p883/after-p885/after-p887/after-p891/after-p894/after-p896/after-p901/after-p907/after-p910/after-p915/after-p917/after-p921/after-p924/after-p926/after-p931/after-p935/after-p939/after-p942/after-p946/after-p948/after-p952/after-p954/after-p956/after-p959/after-p961/after-p968/after-p970/after-p972/after-p974",
+  "label": "Apollinaris of Laodicea, Testimony (3)",
+  "basis": "Theodoret cites it in the Eranistes as a witness his opponent's side concedes, not to refute it; its writer (Apollinaris of Laodicea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "e633cefa-3f4a-5035-8000-c67fa5724056",
+  "title": "Eranistes",
+  "first_anchor": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868/after-p870/after-p872/after-p874/after-p876/after-p879/after-p883/after-p885/after-p887/after-p891/after-p894/after-p896/after-p901/after-p907/after-p910/after-p915/after-p917/after-p921/after-p924/after-p926/after-p931/after-p935/after-p939/after-p942/after-p946/after-p948/after-p952/after-p954/after-p956/after-p959/after-p961/after-p968/after-p970/after-p972/after-p974/after-p976",
+  "last_anchor": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868/after-p870/after-p872/after-p874/after-p876/after-p879/after-p883/after-p885/after-p887/after-p891/after-p894/after-p896/after-p901/after-p907/after-p910/after-p915/after-p917/after-p921/after-p924/after-p926/after-p931/after-p935/after-p939/after-p942/after-p946/after-p948/after-p952/after-p954/after-p956/after-p959/after-p961/after-p968/after-p970/after-p972/after-p974/after-p976",
+  "label": "Apollinaris of Laodicea, Testimony (4)",
+  "basis": "Theodoret cites it in the Eranistes as a witness his opponent's side concedes, not to refute it; its writer (Apollinaris of Laodicea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "e633cefa-3f4a-5035-8000-c67fa5724056",
+  "title": "Eranistes",
+  "first_anchor": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868/after-p870/after-p872/after-p874/after-p876/after-p879/after-p883/after-p885/after-p887/after-p891/after-p894/after-p896/after-p901/after-p907/after-p910/after-p915/after-p917/after-p921/after-p924/after-p926/after-p931/after-p935/after-p939/after-p942/after-p946/after-p948/after-p952/after-p954/after-p956/after-p959/after-p961/after-p968/after-p970/after-p972/after-p974/after-p976/after-p978",
+  "last_anchor": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868/after-p870/after-p872/after-p874/after-p876/after-p879/after-p883/after-p885/after-p887/after-p891/after-p894/after-p896/after-p901/after-p907/after-p910/after-p915/after-p917/after-p921/after-p924/after-p926/after-p931/after-p935/after-p939/after-p942/after-p946/after-p948/after-p952/after-p954/after-p956/after-p959/after-p961/after-p968/after-p970/after-p972/after-p974/after-p976/after-p978",
+  "label": "Apollinaris of Laodicea, Testimony (5)",
+  "basis": "Theodoret cites it in the Eranistes as a witness his opponent's side concedes, not to refute it; its writer (Apollinaris of Laodicea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "e633cefa-3f4a-5035-8000-c67fa5724056",
+  "title": "Eranistes",
+  "first_anchor": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868/after-p870/after-p872/after-p874/after-p876/after-p879/after-p883/after-p885/after-p887/after-p891/after-p894/after-p896/after-p901/after-p907/after-p910/after-p915/after-p917/after-p921/after-p924/after-p926/after-p931/after-p935/after-p939/after-p942/after-p946/after-p948/after-p952/after-p954/after-p956/after-p959/after-p961/after-p968/after-p970/after-p972/after-p974/after-p976/after-p978/after-p980",
+  "last_anchor": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868/after-p870/after-p872/after-p874/after-p876/after-p879/after-p883/after-p885/after-p887/after-p891/after-p894/after-p896/after-p901/after-p907/after-p910/after-p915/after-p917/after-p921/after-p924/after-p926/after-p931/after-p935/after-p939/after-p942/after-p946/after-p948/after-p952/after-p954/after-p956/after-p959/after-p961/after-p968/after-p970/after-p972/after-p974/after-p976/after-p978/after-p980",
+  "label": "Apollinaris of Laodicea, Testimony (6)",
+  "basis": "Theodoret cites it in the Eranistes as a witness his opponent's side concedes, not to refute it; its writer (Apollinaris of Laodicea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "e633cefa-3f4a-5035-8000-c67fa5724056",
+  "title": "Eranistes",
+  "first_anchor": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868/after-p870/after-p872/after-p874/after-p876/after-p879/after-p883/after-p885/after-p887/after-p891/after-p894/after-p896/after-p901/after-p907/after-p910/after-p915/after-p917/after-p921/after-p924/after-p926/after-p931/after-p935/after-p939/after-p942/after-p946/after-p948/after-p952/after-p954/after-p956/after-p959/after-p961/after-p968/after-p970/after-p972/after-p974/after-p976/after-p978/after-p980/after-p983",
+  "last_anchor": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868/after-p870/after-p872/after-p874/after-p876/after-p879/after-p883/after-p885/after-p887/after-p891/after-p894/after-p896/after-p901/after-p907/after-p910/after-p915/after-p917/after-p921/after-p924/after-p926/after-p931/after-p935/after-p939/after-p942/after-p946/after-p948/after-p952/after-p954/after-p956/after-p959/after-p961/after-p968/after-p970/after-p972/after-p974/after-p976/after-p978/after-p980/after-p983",
+  "label": "Apollinaris of Laodicea, Testimony (7)",
+  "basis": "Theodoret cites it in the Eranistes as a witness his opponent's side concedes, not to refute it; its writer (Apollinaris of Laodicea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "e633cefa-3f4a-5035-8000-c67fa5724056",
+  "title": "Eranistes",
+  "first_anchor": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868/after-p870/after-p872/after-p874/after-p876/after-p879/after-p883/after-p885/after-p887/after-p891/after-p894/after-p896/after-p901/after-p907/after-p910/after-p915/after-p917/after-p921/after-p924/after-p926/after-p931/after-p935/after-p939/after-p942/after-p946/after-p948/after-p952/after-p954/after-p956/after-p959/after-p961/after-p968/after-p970/after-p972/after-p974/after-p976/after-p978/after-p980/after-p983/after-p985",
+  "last_anchor": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868/after-p870/after-p872/after-p874/after-p876/after-p879/after-p883/after-p885/after-p887/after-p891/after-p894/after-p896/after-p901/after-p907/after-p910/after-p915/after-p917/after-p921/after-p924/after-p926/after-p931/after-p935/after-p939/after-p942/after-p946/after-p948/after-p952/after-p954/after-p956/after-p959/after-p961/after-p968/after-p970/after-p972/after-p974/after-p976/after-p978/after-p980/after-p983/after-p985",
+  "label": "Apollinaris of Laodicea, Testimony (8)",
+  "basis": "Theodoret cites it in the Eranistes as a witness his opponent's side concedes, not to refute it; its writer (Apollinaris of Laodicea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "e633cefa-3f4a-5035-8000-c67fa5724056",
+  "title": "Eranistes",
+  "first_anchor": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868/after-p870/after-p872/after-p874/after-p876/after-p879/after-p883/after-p885/after-p887/after-p891/after-p894/after-p896/after-p901/after-p907/after-p910/after-p915/after-p917/after-p921/after-p924/after-p926/after-p931/after-p935/after-p939/after-p942/after-p946/after-p948/after-p952/after-p954/after-p956/after-p959/after-p961/after-p968/after-p970/after-p972/after-p974/after-p976/after-p978/after-p980/after-p983/after-p985/after-p987",
+  "last_anchor": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868/after-p870/after-p872/after-p874/after-p876/after-p879/after-p883/after-p885/after-p887/after-p891/after-p894/after-p896/after-p901/after-p907/after-p910/after-p915/after-p917/after-p921/after-p924/after-p926/after-p931/after-p935/after-p939/after-p942/after-p946/after-p948/after-p952/after-p954/after-p956/after-p959/after-p961/after-p968/after-p970/after-p972/after-p974/after-p976/after-p978/after-p980/after-p983/after-p985/after-p987",
+  "label": "Apollinaris of Laodicea, Testimony (9)",
+  "basis": "Theodoret cites it in the Eranistes as a witness his opponent's side concedes, not to refute it; its writer (Apollinaris of Laodicea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "e633cefa-3f4a-5035-8000-c67fa5724056",
+  "title": "Eranistes",
+  "first_anchor": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868/after-p870/after-p872/after-p874/after-p876/after-p879/after-p883/after-p885/after-p887/after-p891/after-p894/after-p896/after-p901/after-p907/after-p910/after-p915/after-p917/after-p921/after-p924/after-p926/after-p931/after-p935/after-p939/after-p942/after-p946/after-p948/after-p952/after-p954/after-p956/after-p959/after-p961/after-p968/after-p970/after-p972/after-p974/after-p976/after-p978/after-p980/after-p983/after-p985/after-p987/after-p989",
+  "last_anchor": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868/after-p870/after-p872/after-p874/after-p876/after-p879/after-p883/after-p885/after-p887/after-p891/after-p894/after-p896/after-p901/after-p907/after-p910/after-p915/after-p917/after-p921/after-p924/after-p926/after-p931/after-p935/after-p939/after-p942/after-p946/after-p948/after-p952/after-p954/after-p956/after-p959/after-p961/after-p968/after-p970/after-p972/after-p974/after-p976/after-p978/after-p980/after-p983/after-p985/after-p987/after-p989",
+  "label": "Apollinaris of Laodicea, Testimony (10)",
+  "basis": "Theodoret cites it in the Eranistes as a witness his opponent's side concedes, not to refute it; its writer (Apollinaris of Laodicea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "e633cefa-3f4a-5035-8000-c67fa5724056",
+  "title": "Eranistes",
+  "first_anchor": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868/after-p870/after-p872/after-p874/after-p876/after-p879/after-p883/after-p885/after-p887/after-p891/after-p894/after-p896/after-p901/after-p907/after-p910/after-p915/after-p917/after-p921/after-p924/after-p926/after-p931/after-p935/after-p939/after-p942/after-p946/after-p948/after-p952/after-p954/after-p956/after-p959/after-p961/after-p968/after-p970/after-p972/after-p974/after-p976/after-p978/after-p980/after-p983/after-p985/after-p987/after-p989/after-p991",
+  "last_anchor": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868/after-p870/after-p872/after-p874/after-p876/after-p879/after-p883/after-p885/after-p887/after-p891/after-p894/after-p896/after-p901/after-p907/after-p910/after-p915/after-p917/after-p921/after-p924/after-p926/after-p931/after-p935/after-p939/after-p942/after-p946/after-p948/after-p952/after-p954/after-p956/after-p959/after-p961/after-p968/after-p970/after-p972/after-p974/after-p976/after-p978/after-p980/after-p983/after-p985/after-p987/after-p989/after-p991",
+  "label": "Apollinaris of Laodicea, Little Book on the Incarnation",
+  "basis": "Theodoret cites it in the Eranistes as a witness his opponent's side concedes, not to refute it; its writer (Apollinaris of Laodicea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "e633cefa-3f4a-5035-8000-c67fa5724056",
+  "title": "Eranistes",
+  "first_anchor": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868/after-p870/after-p872/after-p874/after-p876/after-p879/after-p883/after-p885/after-p887/after-p891/after-p894/after-p896/after-p901/after-p907/after-p910/after-p915/after-p917/after-p921/after-p924/after-p926/after-p931/after-p935/after-p939/after-p942/after-p946/after-p948/after-p952/after-p954/after-p956/after-p959/after-p961/after-p968/after-p970/after-p972/after-p974/after-p976/after-p978/after-p980/after-p983/after-p985/after-p987/after-p989/after-p991/after-p993",
+  "last_anchor": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868/after-p870/after-p872/after-p874/after-p876/after-p879/after-p883/after-p885/after-p887/after-p891/after-p894/after-p896/after-p901/after-p907/after-p910/after-p915/after-p917/after-p921/after-p924/after-p926/after-p931/after-p935/after-p939/after-p942/after-p946/after-p948/after-p952/after-p954/after-p956/after-p959/after-p961/after-p968/after-p970/after-p972/after-p974/after-p976/after-p978/after-p980/after-p983/after-p985/after-p987/after-p989/after-p991/after-p993",
+  "label": "Apollinaris of Laodicea, Little Book on the Incarnation (2)",
+  "basis": "Theodoret cites it in the Eranistes as a witness his opponent's side concedes, not to refute it; its writer (Apollinaris of Laodicea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "e633cefa-3f4a-5035-8000-c67fa5724056",
+  "title": "Eranistes",
+  "first_anchor": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868/after-p870/after-p872/after-p874/after-p876/after-p879/after-p883/after-p885/after-p887/after-p891/after-p894/after-p896/after-p901/after-p907/after-p910/after-p915/after-p917/after-p921/after-p924/after-p926/after-p931/after-p935/after-p939/after-p942/after-p946/after-p948/after-p952/after-p954/after-p956/after-p959/after-p961/after-p968/after-p970/after-p972/after-p974/after-p976/after-p978/after-p980/after-p983/after-p985/after-p987/after-p989/after-p991/after-p993/after-p998",
+  "last_anchor": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868/after-p870/after-p872/after-p874/after-p876/after-p879/after-p883/after-p885/after-p887/after-p891/after-p894/after-p896/after-p901/after-p907/after-p910/after-p915/after-p917/after-p921/after-p924/after-p926/after-p931/after-p935/after-p939/after-p942/after-p946/after-p948/after-p952/after-p954/after-p956/after-p959/after-p961/after-p968/after-p970/after-p972/after-p974/after-p976/after-p978/after-p980/after-p983/after-p985/after-p987/after-p989/after-p991/after-p993/after-p998",
+  "label": "Apollinaris of Laodicea, Little Book on the Incarnation (3)",
+  "basis": "Theodoret cites it in the Eranistes as a witness his opponent's side concedes, not to refute it; its writer (Apollinaris of Laodicea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "e633cefa-3f4a-5035-8000-c67fa5724056",
+  "title": "Eranistes",
+  "first_anchor": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868/after-p870/after-p872/after-p874/after-p876/after-p879/after-p883/after-p885/after-p887/after-p891/after-p894/after-p896/after-p901/after-p907/after-p910/after-p915/after-p917/after-p921/after-p924/after-p926/after-p931/after-p935/after-p939/after-p942/after-p946/after-p948/after-p952/after-p954/after-p956/after-p959/after-p961/after-p968/after-p970/after-p972/after-p974/after-p976/after-p978/after-p980/after-p983/after-p985/after-p987/after-p989/after-p991/after-p993/after-p998/after-p1002",
+  "last_anchor": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868/after-p870/after-p872/after-p874/after-p876/after-p879/after-p883/after-p885/after-p887/after-p891/after-p894/after-p896/after-p901/after-p907/after-p910/after-p915/after-p917/after-p921/after-p924/after-p926/after-p931/after-p935/after-p939/after-p942/after-p946/after-p948/after-p952/after-p954/after-p956/after-p959/after-p961/after-p968/after-p970/after-p972/after-p974/after-p976/after-p978/after-p980/after-p983/after-p985/after-p987/after-p989/after-p991/after-p993/after-p998/after-p1002",
+  "label": "Apollinaris of Laodicea, Little Book on the Incarnation (4)",
+  "basis": "Theodoret cites it in the Eranistes as a witness his opponent's side concedes, not to refute it; its writer (Apollinaris of Laodicea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "e633cefa-3f4a-5035-8000-c67fa5724056",
+  "title": "Eranistes",
+  "first_anchor": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868/after-p870/after-p872/after-p874/after-p876/after-p879/after-p883/after-p885/after-p887/after-p891/after-p894/after-p896/after-p901/after-p907/after-p910/after-p915/after-p917/after-p921/after-p924/after-p926/after-p931/after-p935/after-p939/after-p942/after-p946/after-p948/after-p952/after-p954/after-p956/after-p959/after-p961/after-p968/after-p970/after-p972/after-p974/after-p976/after-p978/after-p980/after-p983/after-p985/after-p987/after-p989/after-p991/after-p993/after-p998/after-p1002/after-p1005",
+  "last_anchor": "iv.ix.iii/after-p649b/after-p653/after-p656/after-p658/after-p661/after-p664/after-p667/after-p669/after-p672/after-p675/after-p679/after-p683/after-p685/after-p687/after-p689/after-p692/after-p696/after-p698/after-p701/after-p706/after-p709/after-p715/after-p717/after-p719/after-p721/after-p728/after-p731/after-p734/after-p742/after-p745/after-p749/after-p752/after-p757/after-p761/after-p763/after-p766/after-p771/after-p778/after-p780/after-p787/after-p790/after-p793/after-p795/after-p797/after-p799/after-p801/after-p805/after-p808/after-p811/after-p813/after-p815/after-p817/after-p823/after-p830/after-p833/after-p836/after-p840/after-p842/after-p851/after-p853/after-p857/after-p860/after-p863/after-p865/after-p868/after-p870/after-p872/after-p874/after-p876/after-p879/after-p883/after-p885/after-p887/after-p891/after-p894/after-p896/after-p901/after-p907/after-p910/after-p915/after-p917/after-p921/after-p924/after-p926/after-p931/after-p935/after-p939/after-p942/after-p946/after-p948/after-p952/after-p954/after-p956/after-p959/after-p961/after-p968/after-p970/after-p972/after-p974/after-p976/after-p978/after-p980/after-p983/after-p985/after-p987/after-p989/after-p991/after-p993/after-p998/after-p1002/after-p1005",
+  "label": "Apollinaris of Laodicea, Little Book on the Incarnation (5)",
+  "basis": "Theodoret cites it in the Eranistes as a witness his opponent's side concedes, not to refute it; its writer (Apollinaris of Laodicea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "e633cefa-3f4a-5035-8000-c67fa5724056",
+  "title": "Eranistes",
+  "first_anchor": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621/after-p624/after-p626/after-p629/after-p633/after-p636/after-p638/after-p641/after-p644/after-p646/after-p648/after-p650/after-p652/after-p654/after-p659/after-p661/after-p663/after-p665/after-p671/after-p674/after-p676/after-p679/after-p684/after-p686/after-p688/after-p692/after-p696/after-p699/after-p701/after-p704/after-p709/after-p711/after-p713/after-p715/after-p718/after-p722/after-p724/after-p726/after-p728/after-p730/after-p734/after-p737/after-p740/after-p742/after-p744/after-p750/after-p754/after-p756/after-p760/after-p763/after-p767/after-p771/after-p775/after-p778/after-p780/after-p783/q-p787",
+  "last_anchor": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621/after-p624/after-p626/after-p629/after-p633/after-p636/after-p638/after-p641/after-p644/after-p646/after-p648/after-p650/after-p652/after-p654/after-p659/after-p661/after-p663/after-p665/after-p671/after-p674/after-p676/after-p679/after-p684/after-p686/after-p688/after-p692/after-p696/after-p699/after-p701/after-p704/after-p709/after-p711/after-p713/after-p715/after-p718/after-p722/after-p724/after-p726/after-p728/after-p730/after-p734/after-p737/after-p740/after-p742/after-p744/after-p750/after-p754/after-p756/after-p760/after-p763/after-p767/after-p771/after-p775/after-p778/after-p780/after-p783/q-p787",
+  "label": "Apollinaris of Laodicea, Summary",
+  "basis": "Theodoret cites it in the Eranistes as a witness his opponent's side concedes, not to refute it; its writer (Apollinaris of Laodicea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "e633cefa-3f4a-5035-8000-c67fa5724056",
+  "title": "Eranistes",
+  "first_anchor": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621/after-p624/after-p626/after-p629/after-p633/after-p636/after-p638/after-p641/after-p644/after-p646/after-p648/after-p650/after-p652/after-p654/after-p659/after-p661/after-p663/after-p665/after-p671/after-p674/after-p676/after-p679/after-p684/after-p686/after-p688/after-p692/after-p696/after-p699/after-p701/after-p704/after-p709/after-p711/after-p713/after-p715/after-p718/after-p722/after-p724/after-p726/after-p728/after-p730/after-p734/after-p737/after-p740/after-p742/after-p744/after-p750/after-p754/after-p756/after-p760/after-p763/after-p767/after-p771/after-p775/after-p778/after-p780/after-p783/after-p789",
+  "last_anchor": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621/after-p624/after-p626/after-p629/after-p633/after-p636/after-p638/after-p641/after-p644/after-p646/after-p648/after-p650/after-p652/after-p654/after-p659/after-p661/after-p663/after-p665/after-p671/after-p674/after-p676/after-p679/after-p684/after-p686/after-p688/after-p692/after-p696/after-p699/after-p701/after-p704/after-p709/after-p711/after-p713/after-p715/after-p718/after-p722/after-p724/after-p726/after-p728/after-p730/after-p734/after-p737/after-p740/after-p742/after-p744/after-p750/after-p754/after-p756/after-p760/after-p763/after-p767/after-p771/after-p775/after-p778/after-p780/after-p783/after-p789",
+  "label": "Apollinaris of Laodicea, Summary (2)",
+  "basis": "Theodoret cites it in the Eranistes as a witness his opponent's side concedes, not to refute it; its writer (Apollinaris of Laodicea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "e633cefa-3f4a-5035-8000-c67fa5724056",
+  "title": "Eranistes",
+  "first_anchor": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621/after-p624/after-p626/after-p629/after-p633/after-p636/after-p638/after-p641/after-p644/after-p646/after-p648/after-p650/after-p652/after-p654/after-p659/after-p661/after-p663/after-p665/after-p671/after-p674/after-p676/after-p679/after-p684/after-p686/after-p688/after-p692/after-p696/after-p699/after-p701/after-p704/after-p709/after-p711/after-p713/after-p715/after-p718/after-p722/after-p724/after-p726/after-p728/after-p730/after-p734/after-p737/after-p740/after-p742/after-p744/after-p750/after-p754/after-p756/after-p760/after-p763/after-p767/after-p771/after-p775/after-p778/after-p780/after-p783/after-p789/after-p791",
+  "last_anchor": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621/after-p624/after-p626/after-p629/after-p633/after-p636/after-p638/after-p641/after-p644/after-p646/after-p648/after-p650/after-p652/after-p654/after-p659/after-p661/after-p663/after-p665/after-p671/after-p674/after-p676/after-p679/after-p684/after-p686/after-p688/after-p692/after-p696/after-p699/after-p701/after-p704/after-p709/after-p711/after-p713/after-p715/after-p718/after-p722/after-p724/after-p726/after-p728/after-p730/after-p734/after-p737/after-p740/after-p742/after-p744/after-p750/after-p754/after-p756/after-p760/after-p763/after-p767/after-p771/after-p775/after-p778/after-p780/after-p783/after-p789/after-p791",
+  "label": "Apollinaris of Laodicea, Summary (3)",
+  "basis": "Theodoret cites it in the Eranistes as a witness his opponent's side concedes, not to refute it; its writer (Apollinaris of Laodicea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "e633cefa-3f4a-5035-8000-c67fa5724056",
+  "title": "Eranistes",
+  "first_anchor": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621/after-p624/after-p626/after-p629/after-p633/after-p636/after-p638/after-p641/after-p644/after-p646/after-p648/after-p650/after-p652/after-p654/after-p659/after-p661/after-p663/after-p665/after-p671/after-p674/after-p676/after-p679/after-p684/after-p686/after-p688/after-p692/after-p696/after-p699/after-p701/after-p704/after-p709/after-p711/after-p713/after-p715/after-p718/after-p722/after-p724/after-p726/after-p728/after-p730/after-p734/after-p737/after-p740/after-p742/after-p744/after-p750/after-p754/after-p756/after-p760/after-p763/after-p767/after-p771/after-p775/after-p778/after-p780/after-p783/after-p789/after-p791/after-p793",
+  "last_anchor": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621/after-p624/after-p626/after-p629/after-p633/after-p636/after-p638/after-p641/after-p644/after-p646/after-p648/after-p650/after-p652/after-p654/after-p659/after-p661/after-p663/after-p665/after-p671/after-p674/after-p676/after-p679/after-p684/after-p686/after-p688/after-p692/after-p696/after-p699/after-p701/after-p704/after-p709/after-p711/after-p713/after-p715/after-p718/after-p722/after-p724/after-p726/after-p728/after-p730/after-p734/after-p737/after-p740/after-p742/after-p744/after-p750/after-p754/after-p756/after-p760/after-p763/after-p767/after-p771/after-p775/after-p778/after-p780/after-p783/after-p789/after-p791/after-p793",
+  "label": "Apollinaris of Laodicea, Testimony",
+  "basis": "Theodoret cites it in the Eranistes as a witness his opponent's side concedes, not to refute it; its writer (Apollinaris of Laodicea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "e633cefa-3f4a-5035-8000-c67fa5724056",
+  "title": "Eranistes",
+  "first_anchor": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621/after-p624/after-p626/after-p629/after-p633/after-p636/after-p638/after-p641/after-p644/after-p646/after-p648/after-p650/after-p652/after-p654/after-p659/after-p661/after-p663/after-p665/after-p671/after-p674/after-p676/after-p679/after-p684/after-p686/after-p688/after-p692/after-p696/after-p699/after-p701/after-p704/after-p709/after-p711/after-p713/after-p715/after-p718/after-p722/after-p724/after-p726/after-p728/after-p730/after-p734/after-p737/after-p740/after-p742/after-p744/after-p750/after-p754/after-p756/after-p760/after-p763/after-p767/after-p771/after-p775/after-p778/after-p780/after-p783/after-p789/after-p791/after-p793/after-p795",
+  "last_anchor": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621/after-p624/after-p626/after-p629/after-p633/after-p636/after-p638/after-p641/after-p644/after-p646/after-p648/after-p650/after-p652/after-p654/after-p659/after-p661/after-p663/after-p665/after-p671/after-p674/after-p676/after-p679/after-p684/after-p686/after-p688/after-p692/after-p696/after-p699/after-p701/after-p704/after-p709/after-p711/after-p713/after-p715/after-p718/after-p722/after-p724/after-p726/after-p728/after-p730/after-p734/after-p737/after-p740/after-p742/after-p744/after-p750/after-p754/after-p756/after-p760/after-p763/after-p767/after-p771/after-p775/after-p778/after-p780/after-p783/after-p789/after-p791/after-p793/after-p795",
+  "label": "Apollinaris of Laodicea, Testimony (2)",
+  "basis": "Theodoret cites it in the Eranistes as a witness his opponent's side concedes, not to refute it; its writer (Apollinaris of Laodicea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "e633cefa-3f4a-5035-8000-c67fa5724056",
+  "title": "Eranistes",
+  "first_anchor": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621/after-p624/after-p626/after-p629/after-p633/after-p636/after-p638/after-p641/after-p644/after-p646/after-p648/after-p650/after-p652/after-p654/after-p659/after-p661/after-p663/after-p665/after-p671/after-p674/after-p676/after-p679/after-p684/after-p686/after-p688/after-p692/after-p696/after-p699/after-p701/after-p704/after-p709/after-p711/after-p713/after-p715/after-p718/after-p722/after-p724/after-p726/after-p728/after-p730/after-p734/after-p737/after-p740/after-p742/after-p744/after-p750/after-p754/after-p756/after-p760/after-p763/after-p767/after-p771/after-p775/after-p778/after-p780/after-p783/after-p789/after-p791/after-p793/after-p795/after-p797",
+  "last_anchor": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621/after-p624/after-p626/after-p629/after-p633/after-p636/after-p638/after-p641/after-p644/after-p646/after-p648/after-p650/after-p652/after-p654/after-p659/after-p661/after-p663/after-p665/after-p671/after-p674/after-p676/after-p679/after-p684/after-p686/after-p688/after-p692/after-p696/after-p699/after-p701/after-p704/after-p709/after-p711/after-p713/after-p715/after-p718/after-p722/after-p724/after-p726/after-p728/after-p730/after-p734/after-p737/after-p740/after-p742/after-p744/after-p750/after-p754/after-p756/after-p760/after-p763/after-p767/after-p771/after-p775/after-p778/after-p780/after-p783/after-p789/after-p791/after-p793/after-p795/after-p797",
+  "label": "Apollinaris of Laodicea, Testimony (3)",
+  "basis": "Theodoret cites it in the Eranistes as a witness his opponent's side concedes, not to refute it; its writer (Apollinaris of Laodicea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "e633cefa-3f4a-5035-8000-c67fa5724056",
+  "title": "Eranistes",
+  "first_anchor": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621/after-p624/after-p626/after-p629/after-p633/after-p636/after-p638/after-p641/after-p644/after-p646/after-p648/after-p650/after-p652/after-p654/after-p659/after-p661/after-p663/after-p665/after-p671/after-p674/after-p676/after-p679/after-p684/after-p686/after-p688/after-p692/after-p696/after-p699/after-p701/after-p704/after-p709/after-p711/after-p713/after-p715/after-p718/after-p722/after-p724/after-p726/after-p728/after-p730/after-p734/after-p737/after-p740/after-p742/after-p744/after-p750/after-p754/after-p756/after-p760/after-p763/after-p767/after-p771/after-p775/after-p778/after-p780/after-p783/after-p789/after-p791/after-p793/after-p795/after-p797/after-p799",
+  "last_anchor": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621/after-p624/after-p626/after-p629/after-p633/after-p636/after-p638/after-p641/after-p644/after-p646/after-p648/after-p650/after-p652/after-p654/after-p659/after-p661/after-p663/after-p665/after-p671/after-p674/after-p676/after-p679/after-p684/after-p686/after-p688/after-p692/after-p696/after-p699/after-p701/after-p704/after-p709/after-p711/after-p713/after-p715/after-p718/after-p722/after-p724/after-p726/after-p728/after-p730/after-p734/after-p737/after-p740/after-p742/after-p744/after-p750/after-p754/after-p756/after-p760/after-p763/after-p767/after-p771/after-p775/after-p778/after-p780/after-p783/after-p789/after-p791/after-p793/after-p795/after-p797/after-p799",
+  "label": "Apollinaris of Laodicea, Tract concerning the Faith",
+  "basis": "Theodoret cites it in the Eranistes as a witness his opponent's side concedes, not to refute it; its writer (Apollinaris of Laodicea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "e633cefa-3f4a-5035-8000-c67fa5724056",
+  "title": "Eranistes",
+  "first_anchor": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621/after-p624/after-p626/after-p629/after-p633/after-p636/after-p638/after-p641/after-p644/after-p646/after-p648/after-p650/after-p652/after-p654/after-p659/after-p661/after-p663/after-p665/after-p671/after-p674/after-p676/after-p679/after-p684/after-p686/after-p688/after-p692/after-p696/after-p699/after-p701/after-p704/after-p709/after-p711/after-p713/after-p715/after-p718/after-p722/after-p724/after-p726/after-p728/after-p730/after-p734/after-p737/after-p740/after-p742/after-p744/after-p750/after-p754/after-p756/after-p760/after-p763/after-p767/after-p771/after-p775/after-p778/after-p780/after-p783/after-p789/after-p791/after-p793/after-p795/after-p797/after-p799/after-p801",
+  "last_anchor": "iv.ix.iv/after-p593/after-p597/after-p604/after-p606/after-p609/after-p614/after-p616/after-p618/after-p621/after-p624/after-p626/after-p629/after-p633/after-p636/after-p638/after-p641/after-p644/after-p646/after-p648/after-p650/after-p652/after-p654/after-p659/after-p661/after-p663/after-p665/after-p671/after-p674/after-p676/after-p679/after-p684/after-p686/after-p688/after-p692/after-p696/after-p699/after-p701/after-p704/after-p709/after-p711/after-p713/after-p715/after-p718/after-p722/after-p724/after-p726/after-p728/after-p730/after-p734/after-p737/after-p740/after-p742/after-p744/after-p750/after-p754/after-p756/after-p760/after-p763/after-p767/after-p771/after-p775/after-p778/after-p780/after-p783/after-p789/after-p791/after-p793/after-p795/after-p797/after-p799/after-p801",
+  "label": "Apollinaris of Laodicea, Tract on the Incarnation",
+  "basis": "Theodoret cites it in the Eranistes as a witness his opponent's side concedes, not to refute it; its writer (Apollinaris of Laodicea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
  },
  {
   "collection": "church-fathers",

@@ -116,8 +116,8 @@ def test_split_passages_have_complete_reader_boundaries():
     # Pseudo-Sulpician letters (two more, the Pelagian letters to Claudia, are built only to
     # be recorded as left out); 265 with ANF IX's Aristides and Scillitan martyrs; 278 with ANF III's Tertullian (eleven works, the Passion of
     # Perpetua and Felicitas, Against All Heresies); 279 with Bede's Ecclesiastical History (Sellar); 283 with NPNF2-03's Jerome, Gennadius and Anastasius; 290 with Rufinus's seven works before 401; 292 with Socrates's and Sozomen's
-    # histories (NPNF2-02).
-    assert len(docs) == 292
+    # histories (NPNF2-02); 295 with Theodoret's History, Eranistes and letters (NPNF2-03).
+    assert len(docs) == 295
     for doc in docs:
         groups = defaultdict(list)
         for passage in doc.passages:
@@ -2373,7 +2373,8 @@ def npnf203_docs():
 def test_npnf203_builds_jerome_gennadius_and_anastasius(npnf203_docs):
     from ingest import npnf203
     assert set(npnf203_docs) == ({div for div, _, _ in npnf203.WORKS}
-                                 | {div for div, _, _ in npnf203.RUFINUS})
+                                 | {div for div, _, _ in npnf203.RUFINUS}
+                                 | {div for div, _ in npnf203.THEODORET})
     authors = {k: d.author for k, d in npnf203_docs.items()
                if k in {div for div, _, _ in npnf203.WORKS}}
     assert authors == {"v.iii": "Jerome", "v.iv": "Gennadius of Marseilles",
@@ -2421,3 +2422,73 @@ def test_npnf203_builds_rufinus_before_401(npnf203_docs):
     assert rufinus["vi.v"].passages[0].chapter_label == (
         "Preface to the Translation of Pamphilus's Defence of Origen")
     assert rufinus["vi.ix"].passages[0].content.startswith("1. It has been brought to my knowledge")
+
+
+def test_npnf203_builds_theodoret_but_his_writings_against_cyril(npnf203_docs):
+    """The History, the Eranistes and the letters before the Ephesus dossier (Carter, 9 Dec
+    2026); not the Counter-statements to Cyril's anathemas, nor letters 151 to 182."""
+    from ingest import npnf203
+    theodoret = {k: d for k, d in npnf203_docs.items() if d.author == "Theodoret of Cyrus"}
+    assert {k: d.title for k, d in theodoret.items()} == dict(npnf203.THEODORET)
+    text = "\n".join(p.content for d in theodoret.values() for p in d.passages)
+    assert "Counter-statement" not in text
+    letters = theodoret["iv.x"]
+    keys = {p.chapter_key.split("/")[0] for p in letters.passages}
+    assert "iv.x.cxlviii" in keys and not keys & npnf203.THEODORET_SKIP
+    # Each letter a work; the one Leo wrote to him is Leo's.
+    leo = [w for w in letters.works if w.author == "Leo the Great"]
+    assert len(leo) == 1 and len(letters.works) == 148
+    labels = list(dict.fromkeys(p.chapter_label for p in letters.passages))
+    assert labels[3].startswith("Letter IV")
+    history = theodoret["iv.viii"]
+    labels = list(dict.fromkeys(p.chapter_label for p in history.passages))
+    assert labels[:3] == ["Book I. Prologue. Design of the History",
+                          "Book I, Chapter I. Origin of the Arian Heresy",
+                          "Book I, Chapter II. List of the Principal Bishops"]
+    eranistes = theodoret["iv.ix"]
+    labels = list(dict.fromkeys(p.chapter_label for p in eranistes.passages))
+    assert labels[:2] == ["Prologue", "Dialogue I. The Immutable"]
+    assert "Demonstration III. Proof that the Divinity of the Saviour is Impassible" in labels
+
+
+def test_npnf203_credits_each_document_theodoret_quotes(npnf203_docs):
+    from ingest import npnf203
+    history, eranistes = npnf203_docs["iv.viii"], npnf203_docs["iv.ix"]
+    works = {w.work_key: w for d in (history, eranistes) for w in d.works}
+    assert len(works) == len(npnf203.QUOTES)
+    by_title = {w.title: w for w in works.values()}
+    assert by_title["Letter of Arius to Eusebius of Nicomedia"].author == "Arius"
+    assert by_title["Tome of Damasus: Confession of Faith Sent to Paulinus"].author == "Damasus I"
+    # A testimony of the florilegium goes with the heading lines the volume prints over
+    # it, which leave the text (the label carries them); the speech the first ends stays.
+    ignatius = next(p for p in eranistes.passages if p.work_key
+                    and works[p.work_key].title == "Ignatius of Antioch, Epistle to the Smyrnaeans")
+    assert ignatius.content.startswith("“Having a full conviction with respect to our Lord")
+    before = eranistes.passages[eranistes.passages.index(ignatius) - 1]
+    assert before.work_key is None
+    assert before.content.endswith("Orth.—Hear them now bringing forward the apostolic teaching.")
+    text = "\n".join(p.content for p in eranistes.passages)
+    assert "Testimony of Saint Ignatius" not in text
+    assert "From the letter to the Smyrnæans" not in text
+    # A testimony's repeated title is numbered, so references stay distinct.
+    assert "Irenaeus, Against Heresies, Book III (7)" in by_title
+    refs = [p.reference for p in eranistes.passages]
+    assert len(refs) == len(set(refs))
+
+
+def test_npnf203_theodoret_voices(npnf203_docs):
+    """Condemned: the documents of writers rule A leaves out that Theodoret records (Arius,
+    Eusebius of Nicomedia, Eusebius of Caesarea, the Arian synods) or cites as a witness
+    the other side concedes (Apollinaris); Eusebius of Emesa, whom no act names, is not."""
+    from ingest import npnf203
+    from registry import rejected_voice as rv
+    voiced = [q for q in npnf203.QUOTES if q.voice]
+    assert {q.voice for q in voiced} == {"condemned"} and len(voiced) == 38
+    writers = {q.writer for q in npnf203.QUOTES if q.voice}
+    assert writers == {"Arius", "Eusebius of Nicomedia", "Eusebius of Caesarea",
+                       "Council of Nike (359)", "Council of Constantinople (360)",
+                       "Apollinaris of Laodicea"}
+    assert not [q for q in npnf203.QUOTES if q.writer == "Eusebius of Emesa" and q.voice]
+    ids = {npnf203_docs[k].id for k in ("iv.viii", "iv.ix")}
+    ranges = [r for r in rv.load_ranges() if r.document_id in ids]
+    assert len(ranges) == len(voiced) and {r.voice for r in ranges} == {"condemned"}
