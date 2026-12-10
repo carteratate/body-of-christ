@@ -3065,9 +3065,29 @@
   "collection": "medieval",
   "title": "A Treatise on the True Devotion to the Blessed Virgin",
   "language": "la",
+  "words": 26,
+  "starts": "omni vitâ meâ quidquam praeter te",
+  "sha1": "981e980ddff840df450019364e75666a73e72280"
+ },
+ {
+  "document_id": "6c6f6665-96e6-5dad-a978-ee5d50d9136c",
+  "anchor": "true-devotion/part-1/chapter-2/from-p8",
+  "collection": "medieval",
+  "title": "A Treatise on the True Devotion to the Blessed Virgin",
+  "language": "la",
   "words": 14,
   "starts": "saints non praesumat aliquis deum se",
   "sha1": "9d6b719da1ed8f7a74ff0d9436965c2959af3e82"
+ },
+ {
+  "document_id": "6c6f6665-96e6-5dad-a978-ee5d50d9136c",
+  "anchor": "true-devotion/part-1/chapter-2/from-p8",
+  "collection": "medieval",
+  "title": "A Treatise on the True Devotion to the Blessed Virgin",
+  "language": "la",
+  "words": 30,
+  "starts": "dominum jesum currite satis hactenus tardâstis",
+  "sha1": "ec76b5a429cfa53a5542f373910db9f769723fc5"
  },
  {
   "document_id": "6c6f6665-96e6-5dad-a978-ee5d50d9136c",
@@ -3198,6 +3218,26 @@
   "words": 17,
   "starts": "fugam vertam habens protectionem et auxilium",
   "sha1": "1c8aa34fdc70aef4a36c4c9fb6f0df73d373b758"
+ },
+ {
+  "document_id": "6c6f6665-96e6-5dad-a978-ee5d50d9136c",
+  "anchor": "true-devotion/part-2/chapter-2/from-p7",
+  "collection": "medieval",
+  "title": "A Treatise on the True Devotion to the Blessed Virgin",
+  "language": "la",
+  "words": 68,
+  "starts": "origen haec est voluntas dei qui",
+  "sha1": "223b59105e79bfcb81ff8eec830e99f5a3e56fe7"
+ },
+ {
+  "document_id": "6c6f6665-96e6-5dad-a978-ee5d50d9136c",
+  "anchor": "true-devotion/part-2/chapter-2/from-p7",
+  "collection": "medieval",
+  "title": "A Treatise on the True Devotion to the Blessed Virgin",
+  "language": "la",
+  "words": 20,
+  "starts": "said duo filii mariae sunt homo",
+  "sha1": "6f90966a114ae9807b66f111ca627e37f551b9d8"
  },
  {
   "document_id": "6c6f6665-96e6-5dad-a978-ee5d50d9136c",
