@@ -1,0 +1,5077 @@
+[
+ {
+  "passage": "0002",
+  "find": "' The perverse are hard to be corrected, and the number of fools is infinite. \"* For",
+  "replace": "\" The perverse are hard to be corrected, and the number of fools is infinite.\" For",
+  "why": "p. vii: opening double mark read as a single one; footnote mark '*' and stray space removed. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "pre serve",
+  "replace": "preserve",
+  "why": "p. vii: 'preserve' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "seri ously",
+  "replace": "seriously",
+  "why": "p. viii: 'seriously' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "con science",
+  "replace": "conscience",
+  "why": "p. viii: 'conscience' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "judg ment",
+  "replace": "judgment",
+  "why": "p. viii: 'judgment' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "in terested",
+  "replace": "interested",
+  "why": "p. viii: 'interested' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "soli citors",
+  "replace": "solicitors",
+  "why": "p. viii: 'solicitors' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "unpre pared",
+  "replace": "unprepared",
+  "why": "p. viii: 'unprepared' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "ac quired",
+  "replace": "acquired",
+  "why": "p. ix: 'acquired' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "appear?\"\"\" I have",
+  "replace": "appear?\" I have",
+  "why": "p. ix: footnote mark after the closing quote read as extra quote marks; removed. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "it can not be good",
+  "replace": "it cannot be good",
+  "why": "p. x: 'cannot' broken at a line end ('can-not'); joined. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "con sidered",
+  "replace": "considered",
+  "why": "p. x: 'considered' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "pos sesses",
+  "replace": "possesses",
+  "why": "p. xi: 'possesses' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "same state.\"\" And",
+  "replace": "same state.\" And",
+  "why": "p. xi: footnote mark read as a quote mark; removed. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "under the sun.\"† Ecclesiasticus",
+  "replace": "under the sun.\" Ecclesiasticus",
+  "why": "p. xi: footnote mark '†' removed. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "(chap, xl.)",
+  "replace": "(chap. xl.)",
+  "why": "p. xii: comma for full stop in the reference. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "exiled into, the isle",
+  "replace": "exiled into the isle",
+  "why": "p. xii: speck read as a comma; removed. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "follow them.\"\"' Truly",
+  "replace": "follow them.\" Truly",
+  "why": "p. xii: footnote mark read as quote marks; removed. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "com mand",
+  "replace": "command",
+  "why": "p. xii: 'command' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "and for\n\nPREFACE. Xlll",
+  "replace": "and for",
+  "why": "p. xiii: running head 'PREFACE. xiii' leaked into the text; removed. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "continues": true,
+  "why": "p. xiii: its first paragraph runs on from 0005's ('and for / the reward'); no indent in print."
+ },
+ {
+  "passage": "0006",
+  "find": "to die is gain having a desire",
+  "replace": "to die is gain......having a desire",
+  "why": "p. xiii: the printed row of dots between 'gain' and 'having' was lost; restored. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": " CONTENTS.\n\nCHAPTER I.\n\nPAGE. He who desires to die well, must live well,.. 1\n\nCHAPTER II.\n\nThe second precept, which is, to die to the world, 4\n\nCHAPTER III.\n\nThe third precept, which is concerning the three\n\ntheological virtues, 12\n\nCHAPTER IV.\n\nThe fourth precept, containing three evangelical counsels, 19\n\nCHAPTER V.\n\nThe fifth precept, in which the deceitful error of the rich of this world is exposed,.. 28\n\nCHAPTER VI.",
+  "replace": "",
+  "why": "pp. [xv–xvi] (leaf 20): the table of Contents (not Bellarmine's text) ran into the end of the Preface; removed. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "The sixth precept, in which three moral virtues are explained, 34\n\nCHAPTER VII.\n\nThe seventh precept, which is on Prayer, … 41 CONTENTS.\n\nCHAPTER VIII.\n\nPAGE.\n\n53 The eighth precept, on Fasting,\n\nCHAPTER IX. The ninth precept, on Almsdeeds, 61\n\nCHAPTER X.\n\nCHAPTER XIV.\n\nThe fourteenth precept, on the sacrament of Holy Orders, ••• ••• 99\n\nCHAPTER XV.\n\nThe fifteenth precept, on Matrimony, 107\n\nCHAPTER XVI.\n\nThe sixteenth precept, on the sacrament of\n\nExtreme Unction, 115\n\nTHE\n\n",
+  "replace": "",
+  "why": "leaves 20–22: the rest of the table of Contents (garbled, chapters X–XIII lost) and 'THE', the start of the half-title 'THE ART OF DYING WELL.' on p. 1, removed; the text opens with the chapter head. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "MUST LIVE\n\nWELL",
+  "replace": "MUST LIVE WELL",
+  "why": "p. 1: chapter title split over two lines; one paragraph. Printed without a final stop. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "I NOW commence",
+  "replace": "I now commence",
+  "why": "p. 1: first word set in small capitals; normal case. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "thing to deter till death",
+  "replace": "thing to defer till death",
+  "why": "p. 3: 'deter' misread for 'defer'. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "TO DIE\n\nTO THE WORLD.",
+  "replace": "TO DIE TO THE WORLD.",
+  "why": "p. 4: chapter title split; one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "find": "neces sary",
+  "replace": "necessary",
+  "why": "p. 4: 'necessary' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "find": "Holy Scrip ture",
+  "replace": "HolyScripture",
+  "why": "p. 4: 'HolyScripture' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "find": "wit nesses",
+  "replace": "witnesses",
+  "why": "p. 4: 'witnesses' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "a Mend of the world",
+  "replace": "a friend of the world",
+  "why": "p. 5: 'Mend' misread for 'friend'. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "Corin thians",
+  "replace": "Corinthians",
+  "why": "p. 5: 'Corinthians' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "' You must needs",
+  "replace": "\" You must needs",
+  "why": "p. 5: opening double mark read as single. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "' But whilst we",
+  "replace": "\" But whilst we",
+  "why": "p. 5: opening double mark read as single. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "chas tised",
+  "replace": "chastised",
+  "why": "p. 5: 'chastised' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "con demned",
+  "replace": "condemned",
+  "why": "p. 5: 'condemned' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "\"con cupiscence",
+  "replace": "\"concupiscence",
+  "why": "p. 6: '\"concupiscence' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "''the concu piscence",
+  "replace": "\" the concupiscence",
+  "why": "p. 6: opening double mark misread; 'concupiscence' broken at a line end joined. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "duty to_go forth",
+  "replace": "duty to go forth",
+  "why": "p. 6: OCR debris '_' removed. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "mat ter",
+  "replace": "matter",
+  "why": "p. 6: 'matter' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "is the.irate,",
+  "replace": "is the gate,",
+  "why": "p. 7: 'the.irate' misread for 'the gate'. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "(chap, vii.)",
+  "replace": "(chap. vii.)",
+  "why": "p. 7: comma for full stop in the reference. Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": "de lighted",
+  "replace": "delighted",
+  "why": "p. 7: 'delighted' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": "ex pression",
+  "replace": "expression",
+  "why": "p. 7: 'expression' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": "it ro inaineth",
+  "replace": "it remaineth",
+  "why": "p. 7: 're-maineth' garbled at a line end. Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": "(1 Corinth, vii. 29. <fcc.)",
+  "replace": "(1 Corinth. vii. 29. &c.)",
+  "why": "p. 7: reference garbled ('&c.', full stop after Corinth). Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "re joice",
+  "replace": "rejoice",
+  "why": "p. 8: 'rejoice' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "your selves",
+  "replace": "yourselves",
+  "why": "p. 8: 'yourselves' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "belong _ to us",
+  "replace": "belong to us",
+  "why": "p. 8: OCR debris '_' removed. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "This, there fore,",
+  "replace": "This, therefore,",
+  "why": "p. 8: 'therefore' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "the Apos-tie Paul, '\"'For",
+  "replace": "the Apostle Paul, \"For",
+  "why": "pp. 8–9: 'Apos-tle' broken across the page and misread; opening double mark garbled. Checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "many Christian kings",
+  "replace": "many christian kings",
+  "why": "p. 9: printed lower-case 'christian'. Checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "forbidden to Christians",
+  "replace": "forbidden to christians",
+  "why": "p. 10: printed lower-case 'christians'. Checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "the flesh, the concu piscence of the eyes, and the pride of life.\" Abraham",
+  "replace": "the flesh, the concupiscence of the eyes, and the pride of life.\" Abraham",
+  "why": "p. 10: 'concupiscence' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "and there fore he was",
+  "replace": "and therefore he was",
+  "why": "p. 10: 'therefore' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "dying well Wherefore",
+  "replace": "dying well. Wherefore",
+  "why": "p. 10: full stop lost. Checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "the concu piscence of the eyes, and the pride of life,''",
+  "replace": "the concupiscence of the eyes, and the pride of life,\"",
+  "why": "p. 10: 'concupiscence' joined; closing double mark misread. Checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "neigh bours",
+  "replace": "neighbours",
+  "why": "p. 10: 'neighbours' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "charity can not increase",
+  "replace": "charity cannot increase",
+  "why": "p. 10: 'cannot' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0017",
+  "find": "etenial",
+  "replace": "eternal",
+  "why": "p. 11: 'etenial' misread for 'eternal'. Checked against the page image."
+ },
+ {
+  "passage": "0017",
+  "find": "pos sibly",
+  "replace": "possibly",
+  "why": "p. 11: 'possibly' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0017",
+  "find": "CONCERNING\n\nTHE THREE",
+  "replace": "CONCERNING THE THREE",
+  "why": "p. 12: chapter title split; one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "IN the last chapter",
+  "replace": "In the last chapter",
+  "why": "p. 12: first word in capitals; normal case. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "an un feigned faith.\" (chap, i.)",
+  "replace": "an unfeigned faith.\" (chap. i.)",
+  "why": "p. 12: 'unfeigned' joined; comma for full stop in reference. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "com mandments",
+  "replace": "commandments",
+  "why": "p. 12: 'commandments' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "(1 Epist. to Corinth, xiii. 13.)",
+  "replace": "(1 Epist. to Corinth. xiii. 13.)",
+  "why": "p. 13: comma for full stop in reference. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "Cha rity",
+  "replace": "Charity",
+  "why": "p. 13: 'Charity' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "com mands",
+  "replace": "commands",
+  "why": "p. 13: 'commands' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "one neigh bour towards",
+  "replace": "one neighbour towards",
+  "why": "p. 13: 'neighbour' joined. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "pro duce",
+  "replace": "produce",
+  "why": "p. 13: 'produce' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "our neigh bour, is love",
+  "replace": "our neighbour, is love",
+  "why": "p. 13: 'neighbour' joined. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "\"good con science,\"",
+  "replace": "\"good conscience,\"",
+  "why": "p. 14: 'conscience' joined. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "(I Epist. iii. 21.)",
+  "replace": "(1 Epist. iii. 21.)",
+  "why": "p. 14: 'I' misread for '1'. Checked against the page image."
+ },
+ {
+  "passage": "0019",
+  "find": "the Christian law",
+  "replace": "the christian law",
+  "why": "p. 14: printed lower-case 'christian'. Checked against the page image."
+ },
+ {
+  "passage": "0019",
+  "find": "faith un feigned.",
+  "replace": "faith unfeigned.",
+  "why": "p. 14: 'unfeigned' joined. Checked against the page image."
+ },
+ {
+  "passage": "0019",
+  "find": "gene ration",
+  "replace": "generation",
+  "why": "p. 14: 'generation' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0019",
+  "find": "justifica tion",
+  "replace": "justification",
+  "why": "p. 14: 'justification' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0019",
+  "find": "justi fication",
+  "replace": "justification",
+  "why": "p. 14: 'justification' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0019",
+  "find": "be lieve",
+  "replace": "believe",
+  "why": "p. 15: 'believe' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0019",
+  "find": "Epis tle",
+  "replace": "Epistle",
+  "why": "p. 15: 'Epistle' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0019",
+  "find": "in terpret",
+  "replace": "interpret",
+  "why": "p. 15: 'interpret' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "athe ists",
+  "replace": "atheists",
+  "why": "p. 15: 'atheists' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "pro fess",
+  "replace": "profess",
+  "why": "p. 15: 'profess' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "arid yet",
+  "replace": "and yet",
+  "why": "p. 15: 'arid' misread for 'and'. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "merci ful",
+  "replace": "merciful",
+  "why": "p. 16: 'merciful' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "a good con science is",
+  "replace": "a good conscience is",
+  "why": "p. 16: 'conscience' joined. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "heaving committed",
+  "replace": "having committed",
+  "why": "p. 16: 'heaving' misread for 'having'. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "incensea",
+  "replace": "incensed",
+  "why": "p. 16: 'incensea' misread for 'incensed'. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "thinks 01 tne hope",
+  "replace": "thinks of the hope",
+  "why": "p. 16: 'of the' garbled. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "(Wisdom v. 15.). Thus",
+  "replace": "(Wisdom v. 15.) Thus",
+  "why": "p. 16: stray full stop after the reference. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "entertain somes hopes",
+  "replace": "entertain some hopes",
+  "why": "p. 16: misprint 'somes' in the print; corrected to 'some'. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "un less",
+  "replace": "unless",
+  "why": "p. 16: 'unless' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "sor row",
+  "replace": "sorrow",
+  "why": "p. 17: 'sorrow' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "jus tice",
+  "replace": "justice",
+  "why": "p. 17: 'justice' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "risen upon us.\n\nWhat hath pride",
+  "replace": "risen upon us. ......What hath pride",
+  "why": "p. 17: no new paragraph in print; the row of dots before 'What' restored. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "(Wisdom v. 6 — 8.)",
+  "replace": "(Wisdom v. 6—8.)",
+  "why": "p. 17: dash in the verse range printed close. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "with out it no one",
+  "replace": "without it no one",
+  "why": "p. 17: 'without' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "ac cording",
+  "replace": "according",
+  "why": "p. 18: 'according' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "confi dence",
+  "replace": "confidence",
+  "why": "p. 18: 'confidence' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "under stand",
+  "replace": "understand",
+  "why": "p. 18: 'understand' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "di vine",
+  "replace": "divine",
+  "why": "p. 18: 'divine' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "cha rity",
+  "replace": "charity",
+  "why": "p. 18: 'charity' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "an un feigned faith.",
+  "replace": "an unfeigned faith.",
+  "why": "p. 18: 'unfeigned' joined. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "CONTAINING THREE",
+  "replace": "CONTAINING THREE EVANGELICAL COUNSELS.",
+  "why": "p. 19: chapter title split across passages; its second line (at the start of 0023) joined here. Checked against the page image."
+ },
+ {
+  "passage": "0023",
+  "find": "EVANGELICAL COUNSELS.\n\nALTHOUGH",
+  "replace": "Although",
+  "why": "p. 19: the title's second line moved into 0022's title paragraph; first word in small capitals put in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0023",
+  "find": "per fectly",
+  "replace": "perfectly",
+  "why": "p. 19: 'perfectly' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0023",
+  "find": "wed ding",
+  "replace": "wedding",
+  "why": "p. 19: 'wedding' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0023",
+  "find": "this gospel\"' — seems",
+  "replace": "this gospel — seems",
+  "why": "p. 19: footnote mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0023",
+  "find": "not for all Christians",
+  "replace": "not for all christians",
+  "why": "p. 20: printed lower-case 'christians'. Checked against the page image."
+ },
+ {
+  "passage": "0023",
+  "find": "dis tant",
+  "replace": "distant",
+  "why": "p. 20: 'distant' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0023",
+  "find": "distress of nations Men",
+  "replace": "distress of nations......Men",
+  "why": "p. 20: printed row of dots lost; restored. Checked against the page image."
+ },
+ {
+  "passage": "0024",
+  "find": "prepara tion",
+  "replace": "preparation",
+  "why": "p. 20: 'preparation' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0024",
+  "find": "beau tiful",
+  "replace": "beautiful",
+  "why": "p. 21: 'beautiful' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0024",
+  "find": "St. reter writes",
+  "replace": "St. Peter writes",
+  "why": "p. 21: 'reter' misread for 'Peter'. Checked against the page image."
+ },
+ {
+  "passage": "0024",
+  "find": "haying the loins",
+  "replace": "having the loins",
+  "why": "p. 21: 'haying' misread for 'having'. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "par ticular",
+  "replace": "particular",
+  "why": "p. 21: 'particular' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "be yond",
+  "replace": "beyond",
+  "why": "p. 21: 'beyond' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "hin der",
+  "replace": "hinder",
+  "why": "p. 21: 'hinder' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "virgi nal",
+  "replace": "virginal",
+  "why": "p. 21: 'virginal' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "\"whither soever he goeth.\"",
+  "replace": "\"whithersoever he goeth.\"",
+  "why": "p. 21: 'whithersoever' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "\" lie that is without",
+  "replace": "\" He that is without",
+  "why": "p. 22: 'lie' misread for 'He'. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "please ^God. 13ut he",
+  "replace": "please God. But he",
+  "why": "p. 22: debris '^' removed; '13ut' misread for 'But'. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "Cor. yii. 32, 33.",
+  "replace": "Cor. vii. 32, 33.",
+  "why": "p. 22: 'yii' misread for 'vii'. Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "St. Cy prian:~;:' we",
+  "replace": "St. Cyprian: we",
+  "why": "p. 22: 'Cyprian' joined; footnote mark garbled and removed. Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "pas sage",
+  "replace": "passage",
+  "why": "p. 22: 'passage' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "di recting",
+  "replace": "directing",
+  "why": "p. 22: 'directing' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "Maiy hath",
+  "replace": "Mary hath",
+  "why": "p. 23: 'Maiy' misread for 'Mary'. Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "king dom",
+  "replace": "kingdom",
+  "why": "p. 23: 'kingdom' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "when Ho returneth",
+  "replace": "when He returneth",
+  "why": "p. 23: 'Ho' misread for 'He'. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "ban quet",
+  "replace": "banquet",
+  "why": "p. 23: 'banquet' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "law of Gocl",
+  "replace": "law of God",
+  "why": "p. 23: 'Gocl' misread for 'God'. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "\"law is a light/'",
+  "replace": "\"law is a light,\"",
+  "why": "p. 23: closing comma and quote garbled. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "left in cur chamber",
+  "replace": "left in our chamber",
+  "why": "p. 24: 'cur' misread for 'our'. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "hu man",
+  "replace": "human",
+  "why": "p. 24: 'human' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "hands — • that is",
+  "replace": "hands — that is",
+  "why": "p. 24: debris removed. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "know ledge",
+  "replace": "knowledge",
+  "why": "p. 24: 'knowledge' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "diligently. 0 that",
+  "replace": "diligently. O that",
+  "why": "p. 24: '0' misread for 'O'. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "justifications! (Psalm",
+  "replace": "justifications!\" (Psalm",
+  "why": "p. 24: closing double mark lost. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "be fore",
+  "replace": "before",
+  "why": "p. 24: 'before' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "when ever He cpmeth",
+  "replace": "whenever He cometh",
+  "why": "p. 25: 'whenever' joined; 'cpmeth' misread for 'cometh'. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "Crea tor",
+  "replace": "Creator",
+  "why": "p. 25: 'Creator' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "sud denly",
+  "replace": "suddenly",
+  "why": "p. 25: 'suddenly' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "uncer tainty",
+  "replace": "uncertainty",
+  "why": "p. 25: 'uncertainty' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "suf fer",
+  "replace": "suffer",
+  "why": "p. 25: 'suffer' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "affair, 011 which",
+  "replace": "affair, on which",
+  "why": "p. 26: '011' misread for 'on'. Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "Catho lics",
+  "replace": "Catholics",
+  "why": "p. 26: 'Catholics' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "them a _ second time",
+  "replace": "them a second time",
+  "why": "p. 27: debris '_' removed. Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "V\\ hat of those",
+  "replace": "What of those",
+  "why": "p. 27: 'What' garbled. Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "mad ness",
+  "replace": "madness",
+  "why": "p. 27: 'madness' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "their ^ sins",
+  "replace": "their sins",
+  "why": "p. 27: debris '^' removed. Checked against the page image."
+ },
+ {
+  "passage": "0030",
+  "find": "salva tion,,",
+  "replace": "salvation,",
+  "why": "p. 27: 'salvation' joined; speck read as a second comma. Checked against the page image."
+ },
+ {
+  "passage": "0030",
+  "find": "let thein not",
+  "replace": "let them not",
+  "why": "p. 27: 'thein' misread for 'them'. Checked against the page image."
+ },
+ {
+  "passage": "0030",
+  "find": "con trition",
+  "replace": "contrition",
+  "why": "p. 27: 'contrition' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0030",
+  "find": "ask of trod the gift",
+  "replace": "ask of God the gift",
+  "why": "p. 27: 'trod' misread for 'God'. Checked against the page image."
+ },
+ {
+  "passage": "0030",
+  "find": "their sms from",
+  "replace": "their sins from",
+  "why": "p. 27: 'sms' misread for 'sins'. Checked against the page image."
+ },
+ {
+  "passage": "0030",
+  "find": "con tinued",
+  "replace": "continued",
+  "why": "p. 28: 'continued' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0030",
+  "find": "uncer tainty",
+  "replace": "uncertainty",
+  "why": "p. 28: 'uncertainty' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0030",
+  "find": "THE DE\n\nCEITFUL ERROR OF THE RICH OF THIS\n\nWORLD IS EXPOSED.",
+  "replace": "THE DECEITFUL ERROR OF THE RICH OF THIS WORLD IS EXPOSED.",
+  "why": "p. 28: chapter title split over three lines; one paragraph, 'DECEITFUL' joined. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "IN addition",
+  "replace": "In addition",
+  "why": "p. 28: first word in capitals; normal case. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "squan- • der",
+  "replace": "squander",
+  "why": "pp. 28–29: 'squander' broken across the page with debris; joined. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "plea sures",
+  "replace": "pleasures",
+  "why": "p. 29: 'pleasures' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "pro perty",
+  "replace": "property",
+  "why": "p. 29: 'property' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "thou sand",
+  "replace": "thousand",
+  "why": "p. 29: 'thousand' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "kingdom, 0 Lord, and thon art",
+  "replace": "kingdom, O Lord, and thou art",
+  "why": "p. 30: '0' and 'thon' misread for 'O' and 'thou'. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "in thy\n\nand is power",
+  "replace": "in thy hand is power",
+  "why": "p. 30: false paragraph break and 'hand' garbled to 'and'; no indent in print. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "God Him self, wrho by Aggscus",
+  "replace": "God Himself, who by Aggæus",
+  "why": "p. 30: 'Himself' joined; 'wrho' and 'Aggscus' misread for 'who' and 'Aggæus'. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "un derstand",
+  "replace": "understand",
+  "why": "p. 30: 'understand' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "Testa ment",
+  "replace": "Testament",
+  "why": "p. 30: \"Testament\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "pro phet",
+  "replace": "prophet",
+  "why": "p. 31: \"prophet\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "un derstood",
+  "replace": "understood",
+  "why": "p. 31: \"understood\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "re moves",
+  "replace": "removes",
+  "why": "p. 31: \"removes\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "sig nify",
+  "replace": "signify",
+  "why": "p. 31: \"signify\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "by ship wrecks",
+  "replace": "by shipwrecks",
+  "why": "p. 31: \"ship-/wrecks\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "prophet Aggaeus",
+  "replace": "prophet Aggæus",
+  "why": "p. 31: \"Aggæus\" printed with the æ ligature. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "para ble",
+  "replace": "parable",
+  "why": "p. 31: \"parable\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "alms are to he given",
+  "replace": "alms are to be given",
+  "why": "p. 32: OCR \"he\" for \"be\". Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "libe rally",
+  "replace": "liberally",
+  "why": "p. 32: \"liberally\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "expla nation",
+  "replace": "explanation",
+  "why": "p. 32: \"explanation\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "find": "consi dered",
+  "replace": "considered",
+  "why": "p. 32: \"considered\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "find": "un just",
+  "replace": "unjust",
+  "why": "p. 32: \"unjust\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "find": "sump tuously",
+  "replace": "sumptuously",
+  "why": "p. 33: \"sumptuously\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "find": "pa rents",
+  "replace": "parents",
+  "why": "p. 33: \"parents\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "find": "adorn ment",
+  "replace": "adornment",
+  "why": "p. 33: \"adornment\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "find": "buffoons, <fcc.",
+  "replace": "buffoons, &c.",
+  "why": "p. 33: OCR \"<fcc.\" for \"&c.\". Checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "find": "covet^ my",
+  "replace": "covet my",
+  "why": "p. 33: stray \"^\" after \"covet\" (OCR debris). Checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "find": "the /'absolute\"",
+  "replace": "the \"absolute\"",
+  "why": "p. 33: opening double mark misread as \"/'\". Checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "find": "cer-tainlv",
+  "replace": "certainly",
+  "why": "p. 33: \"cer-/tainly\" broken at a line end, and \"v\" for \"y\"; fixed. Checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "find": "and tluj multitude",
+  "replace": "and the multitude",
+  "why": "p. 33: OCR \"tluj\" for \"the\". Checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "find": "condemnation to\n\nBIB. MAJOR\n\nTORONTO",
+  "replace": "condemnation to eternal torments.",
+  "why": "p. 33: the last line \"eternal torments.\" was lost and a library stamp (\"COLL. CHRISTI REGIS S.J. BIB. MAJOR TORONTO\") was read as two paragraphs; stamp removed, line restored. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "THE SIXTH PRECEPT, IN WHICH THREE\n\nMORAL VIRTUES ARE EXPLAINED.",
+  "replace": "THE SIXTH PRECEPT, IN WHICH THREE MORAL VIRTUES ARE EXPLAINED.",
+  "why": "p. 34: the chapter title is one heading set over two lines; joined into one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0037",
+  "find": "ALTHOUGH the three",
+  "replace": "Although the three",
+  "why": "p. 34: chapter's first word printed in small capitals; written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0037",
+  "find": "un derstanding",
+  "replace": "understanding",
+  "why": "p. 34: \"understanding\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0037",
+  "find": "won derful",
+  "replace": "wonderful",
+  "why": "p. 34: \"wonderful\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0037",
+  "find": "Lord ^ Jesus",
+  "replace": "Lord Jesus",
+  "why": "p. 35: stray \"^\" (OCR debris). Checked against the page image."
+ },
+ {
+  "passage": "0037",
+  "find": "ungodli ness",
+  "replace": "ungodliness",
+  "why": "p. 35: \"ungodliness\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0037",
+  "find": "them selves",
+  "replace": "themselves",
+  "why": "p. 35: \"themselves\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0037",
+  "find": "Christ,\" ^ (chap, ii.)",
+  "replace": "Christ.\" (chap. ii.)",
+  "why": "p. 35: print has \"Christ.\" (full stop) and \"(chap. ii.)\"; stray \"^\" and comma for full stop removed. Checked against the page image."
+ },
+ {
+  "passage": "0037",
+  "find": "well: ''that,",
+  "replace": "well: \"that,",
+  "why": "p. 35: opening double mark read as two single quotes. Checked against the page image."
+ },
+ {
+  "passage": "0037",
+  "find": "sentence: '' Decline",
+  "replace": "sentence: \" Decline",
+  "why": "p. 35: opening double mark read as two single quotes. Checked against the page image."
+ },
+ {
+  "passage": "0037",
+  "find": "(Psalm, xxxyi.)",
+  "replace": "(Psalm xxxvi.)",
+  "why": "p. 35: print reads \"(Psalm xxxvi.)\"; stray comma and \"y\" for \"v\". Checked against the page image."
+ },
+ {
+  "passage": "0037",
+  "find": "Jeremias: ' ' My",
+  "replace": "Jeremias: \" My",
+  "why": "p. 35: opening double mark read as two single quotes. Checked against the page image."
+ },
+ {
+  "passage": "0037",
+  "find": "and '\" worldly",
+  "replace": "and \" worldly",
+  "why": "p. 35: stray single quote before the opening double mark. Checked against the page image."
+ },
+ {
+  "passage": "0038",
+  "find": "prac tice",
+  "replace": "practice",
+  "why": "p. 36: \"practice\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0038",
+  "find": "since Due would",
+  "replace": "since one would",
+  "why": "p. 36: OCR \"Due\" for \"one\". Checked against the page image."
+ },
+ {
+  "passage": "0038",
+  "find": "Spirit sras thus",
+  "replace": "Spirit was thus",
+  "why": "p. 36: OCR \"sras\" for \"was\". Checked against the page image."
+ },
+ {
+  "passage": "0038",
+  "find": "make as understand",
+  "replace": "make us understand",
+  "why": "p. 36: OCR \"as\" for \"us\". Checked against the page image."
+ },
+ {
+  "passage": "0038",
+  "find": "sermons, <fcc.;",
+  "replace": "sermons, &c.;",
+  "why": "p. 36: OCR \"<fcc.\" for \"&c.\". Checked against the page image."
+ },
+ {
+  "passage": "0038",
+  "find": "ungodliness —.yea",
+  "replace": "ungodliness —yea",
+  "why": "p. 36: stray full stop after the dash. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "\" denying ungod liness/' but",
+  "replace": "\" denying ungodliness,\" but",
+  "why": "p. 37: \"ungod-/liness\" broken at a line end, and closing double mark read as \"/'\"; print has 'ungodliness,\"'. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "thou sands",
+  "replace": "thousands",
+  "why": "p. 37: \"thousands\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "say ing",
+  "replace": "saying",
+  "why": "p. 37: \"saying\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "Evan gelists",
+  "replace": "Evangelists",
+  "why": "p. 37: \"Evangelists\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "keep mv commandments/'",
+  "replace": "keep my commandments.\"",
+  "why": "p. 37: \"mv\" for \"my\", and closing double mark read as \"/'\". Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "exam-Ele, who, although meek and humble of\n\neart, ''when",
+  "replace": "example, who, although meek and humble of heart, \"when",
+  "why": "p. 37: \"exam-/ple\" broken at a line end and misread; the paragraph was split before \"heart\" (lost its first letter); opening double mark read as two single quotes. One paragraph in print. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "sittinsr,\" beinsr",
+  "replace": "sitting,\" being",
+  "why": "p. 37: OCR \"sittinsr\", \"beinsr\". Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "thieves/'",
+  "replace": "thieves.\"",
+  "why": "p. 37: closing double mark read as \"/'\". Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "of bis preaching",
+  "replace": "of his preaching",
+  "why": "p. 37: OCR \"bis\" for \"his\". Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "again m the hist year",
+  "replace": "again in the last year",
+  "why": "p. 37: OCR \"m the hist\" for \"in the last\". Checked against the page image."
+ },
+ {
+  "passage": "0040",
+  "find": "concupis cence",
+  "replace": "concupiscence",
+  "why": "p. 38: \"concupiscence\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0040",
+  "find": "Where fore",
+  "replace": "Wherefore",
+  "why": "p. 38: \"Wherefore\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0040",
+  "find": "justice in ivords;",
+  "replace": "justice in words;",
+  "why": "p. 38: OCR \"ivords\" for \"words\" (italic). Checked against the page image."
+ },
+ {
+  "passage": "0040",
+  "find": "tree of iustice",
+  "replace": "tree of justice",
+  "why": "p. 38: misprint: the \"j\" of \"justice\" printed without its descender (\"iustice\"); corrected. Checked against the page image."
+ },
+ {
+  "passage": "0040",
+  "find": "in our heart. ^",
+  "replace": "in our heart.",
+  "why": "p. 38: stray \"^\" after the paragraph (OCR debris). Checked against the page image."
+ },
+ {
+  "passage": "0041",
+  "find": "jus tice",
+  "replace": "justice",
+  "why": "p. 38: \"justice\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0041",
+  "find": "honour to parents- fear",
+  "replace": "honour to parents; fear",
+  "why": "p. 38: the stop after \"parents\" is a broken semicolon in print (a raised dot), read as \"-\"; the series is punctuated with semicolons. Checked against the page image."
+ },
+ {
+  "passage": "0041",
+  "find": "deser ving",
+  "replace": "deserving",
+  "why": "p. 39: \"deserving\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0041",
+  "find": "learn well the Ait of",
+  "replace": "learn well the Art of",
+  "why": "p. 39: OCR \"Ait\" for \"Art\". Checked against the page image."
+ },
+ {
+  "passage": "0041",
+  "find": "labourers, \\vlio have",
+  "replace": "labourers, who have",
+  "why": "p. 39: OCR \"\\vlio\" for \"who\". Checked against the page image."
+ },
+ {
+  "passage": "0042",
+  "find": "jus tice",
+  "replace": "justice",
+  "why": "p. 39: \"justice\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0042",
+  "find": "where with",
+  "replace": "wherewith",
+  "why": "p. 40: \"wherewith\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0042",
+  "find": "con tent",
+  "replace": "content",
+  "why": "p. 40: \"content\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0042",
+  "find": "solicit ous",
+  "replace": "solicitous",
+  "why": "p. 40: \"solicitous\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0042",
+  "find": "wit nesses",
+  "replace": "witnesses",
+  "why": "p. 40: \"witnesses\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0043",
+  "find": "believe and valne what",
+  "replace": "believe and value what",
+  "why": "p. 41: OCR \"valne\" for \"value\". Checked against the page image."
+ },
+ {
+  "passage": "0043",
+  "find": "the glorious coining of",
+  "replace": "the glorious coming of",
+  "why": "p. 41: OCR \"coining\" for \"coming\". Checked against the page image."
+ },
+ {
+  "passage": "0043",
+  "find": "past^glory",
+  "replace": "past glory",
+  "why": "p. 41: stray \"^\" (OCR debris). Checked against the page image."
+ },
+ {
+  "passage": "0043",
+  "find": "THE SEVENTH PRECEPT, WHICH IS ON\n\nPRAYER.",
+  "replace": "THE SEVENTH PRECEPT, WHICH IS ON PRAYER.",
+  "why": "p. 41: the chapter title is one heading set over two lines; joined. (\"CHAPTER VII\" is printed without a full stop; kept as printed.) Checked against the page image."
+ },
+ {
+  "passage": "0043",
+  "find": "HITHERTO we",
+  "replace": "Hitherto we",
+  "why": "p. 41: chapter's first word printed in small capitals; written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0043",
+  "find": "pre cepts",
+  "replace": "precepts",
+  "why": "p. 41: \"precepts\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0043",
+  "find": "recom mends",
+  "replace": "recommends",
+  "why": "p. 41: \"recommends\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0043",
+  "find": "the angel llaphael.",
+  "replace": "the angel Raphael.",
+  "why": "p. 42: OCR \"llaphael\" for \"Raphael\". Checked against the page image."
+ },
+ {
+  "passage": "0043",
+  "find": "treasures of go'ld.",
+  "replace": "treasures of gold.",
+  "why": "p. 42: stray mark over the \"o\" of \"gold\" read as an apostrophe. Checked against the page image."
+ },
+ {
+  "passage": "0043",
+  "find": "ac cording",
+  "replace": "according",
+  "why": "p. 42: \"according\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0044",
+  "find": "in sisted",
+  "replace": "insisted",
+  "why": "p. 42: \"insisted\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0044",
+  "find": "Mat thew",
+  "replace": "Matthew",
+  "why": "p. 42: \"Matthew\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0044",
+  "find": "(chap. xyiii. and xxi.)",
+  "replace": "(chap. xviii. and xxi.)",
+  "why": "p. 42–43: OCR \"xyiii\" for \"xviii\". Checked against the page image."
+ },
+ {
+  "passage": "0044",
+  "find": "exer cise",
+  "replace": "exercise",
+  "why": "p. 43: \"exercise\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0045",
+  "find": "gospel:!t And",
+  "replace": "gospel: \" And",
+  "why": "p. 43: opening double mark read as \"!t\". Checked against the page image."
+ },
+ {
+  "passage": "0045",
+  "find": "But tliou, when",
+  "replace": "But thou, when",
+  "why": "p. 43: OCR \"tliou\" for \"thou\". Checked against the page image."
+ },
+ {
+  "passage": "0045",
+  "find": "in secret '.will repay",
+  "replace": "in secret will repay",
+  "why": "p. 43: speck before \"will\" read as \"'.\"; removed. Checked against the page image."
+ },
+ {
+  "passage": "0045",
+  "find": "He himself S-ayed publicly before he raised Lazarus,\n\nut He forbids",
+  "replace": "He himself prayed publicly before he raised Lazarus. But He forbids",
+  "why": "p. 44: \"prayed\" misread \"S-ayed\"; full stop after \"Lazarus\" misread as a comma; the paragraph was split and \"But\" lost its first letter. One paragraph in print. Checked against the page image."
+ },
+ {
+  "passage": "0045",
+  "find": "through vain-dory: other wise",
+  "replace": "through vain-glory: otherwise",
+  "why": "p. 44: OCR \"vain-dory\" for \"vain-glory\"; \"other-/wise\" broken at a line end, joined. Checked against the page image."
+ },
+ {
+  "passage": "0045",
+  "find": "pray in ithe temple",
+  "replace": "pray in the temple",
+  "why": "p. 44: OCR \"ithe\" for \"the\". Checked against the page image."
+ },
+ {
+  "passage": "0045",
+  "find": "\"in secret,\" The words",
+  "replace": "\"in secret.\" The words",
+  "why": "p. 44: print has a full stop after \"in secret\", not a comma. Checked against the page image."
+ },
+ {
+  "passage": "0045",
+  "find": "under stand",
+  "replace": "understand",
+  "why": "p. 44: \"understand\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0045",
+  "find": "omit ted",
+  "replace": "omitted",
+  "why": "p. 44: \"omitted\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0046",
+  "find": "comparison of 'the human",
+  "replace": "comparison of the human",
+  "why": "p. 44: stray single quote before \"the\". Checked against the page image."
+ },
+ {
+  "passage": "0046",
+  "find": "and vet cannot",
+  "replace": "and yet cannot",
+  "why": "p. 44: OCR \"vet\" for \"yet\". Checked against the page image."
+ },
+ {
+  "passage": "0046",
+  "find": "ena bled",
+  "replace": "enabled",
+  "why": "p. 44: \"enabled\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0046",
+  "find": "the divine.assistance",
+  "replace": "the divine assistance",
+  "why": "p. 45: stray full stop between \"divine\" and \"assistance\". Checked against the page image."
+ },
+ {
+  "passage": "0047",
+  "find": "spiritual and eternal.* Sixthly",
+  "replace": "spiritual and eternal. Sixthly",
+  "why": "p. 45: note-call \"*\" removed (its foot-note \"See St. Augustine, (Lib. ix. Confess.)\" is left out by rule). Checked against the page image."
+ },
+ {
+  "passage": "0048",
+  "find": "(chap, iv.) We may",
+  "replace": "(chap. iv.) We may",
+  "why": "p. 46: comma for full stop in \"chap.\" Checked against the page image."
+ },
+ {
+  "passage": "0048",
+  "find": "follows: lie who pro perly",
+  "replace": "follows: He who properly",
+  "why": "p. 46: OCR \"lie\" for \"He\"; \"pro-/perly\" broken at a line end, joined. Checked against the page image."
+ },
+ {
+  "passage": "0049",
+  "find": "be lieve",
+  "replace": "believe",
+  "why": "p. 47: \"believe\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0049",
+  "find": "con verted",
+  "replace": "converted",
+  "why": "p. 47: \"converted\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0050",
+  "find": "re quires",
+  "replace": "requires",
+  "why": "p. 48: \"requires\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0050",
+  "find": "regard ing",
+  "replace": "regarding",
+  "why": "p. 48: \"regarding\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0050",
+  "find": "apos tle",
+  "replace": "apostle",
+  "why": "p. 48: \"apostle\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0050",
+  "find": "mountains/' <fcc.",
+  "replace": "mountains,\" &c.",
+  "why": "p. 48: closing double mark read as \"/'\" and \"&c.\" as \"<fcc.\". Checked against the page image."
+ },
+ {
+  "passage": "0050",
+  "find": "when in^ prayer",
+  "replace": "when in prayer",
+  "why": "p. 49: stray \"^\" (OCR debris). Checked against the page image."
+ },
+ {
+  "passage": "0051",
+  "find": "hear me. ' And",
+  "replace": "hear me.\" And",
+  "why": "p. 49: closing double mark read as a single quote. Checked against the page image."
+ },
+ {
+  "passage": "0051",
+  "find": "him self",
+  "replace": "himself",
+  "why": "p. 49: \"himself\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0051",
+  "find": "jus tice",
+  "replace": "justice",
+  "why": "p. 50: \"justice\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0052",
+  "find": "ac customed",
+  "replace": "accustomed",
+  "why": "p. 50: \"accustomed\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0052",
+  "find": "earnest ness",
+  "replace": "earnestness",
+  "why": "p. 50: \"earnestness\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0052",
+  "find": "reve rence",
+  "replace": "reverence",
+  "why": "p. 50: \"reverence\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0052",
+  "find": "in deed. ^ For he^ who",
+  "replace": "in deed. For he who",
+  "why": "p. 50: stray \"^\" marks (OCR debris). Checked against the page image."
+ },
+ {
+  "passage": "0052",
+  "find": "the holy lathers.",
+  "replace": "the holy fathers.",
+  "why": "p. 50: OCR \"lathers\" for \"fathers\". Checked against the page image."
+ },
+ {
+  "passage": "0052",
+  "find": "Luciferians, Bays:",
+  "replace": "Luciferians, says:",
+  "why": "p. 51: OCR \"Bays\" for \"says\". Checked against the page image."
+ },
+ {
+  "passage": "0052",
+  "find": "be come",
+  "replace": "become",
+  "why": "p. 51: \"become\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0052",
+  "find": "be fore",
+  "replace": "before",
+  "why": "p. 51: \"before\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0052",
+  "find": "evil thought,\" I entertain",
+  "replace": "evil thought, I entertain",
+  "why": "p. 51: stray closing double mark after \"thought\"; print has \"thought, I\". Checked against the page image."
+ },
+ {
+  "passage": "0053",
+  "find": "thus writes ^ \"It",
+  "replace": "thus writes: \"It",
+  "why": "p. 51: the colon after \"writes\" read as \"^\". Checked against the page image."
+ },
+ {
+  "passage": "0053",
+  "find": "sittcth",
+  "replace": "sitteth",
+  "why": "p. 51: OCR \"sittcth\" for \"sitteth\". Checked against the page image."
+ },
+ {
+  "passage": "0053",
+  "find": "sur rounded",
+  "replace": "surrounded",
+  "why": "p. 51: \"surrounded\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0053",
+  "find": "reve rence",
+  "replace": "reverence",
+  "why": "p. 51: \"reverence\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0053",
+  "find": "earnest ness",
+  "replace": "earnestness",
+  "why": "p. 51: \"earnestness\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0053",
+  "find": "oii^ht miserable",
+  "replace": "ought miserable",
+  "why": "p. 51: OCR \"oii^ht\" for \"ought\". Checked against the page image."
+ },
+ {
+  "passage": "0053",
+  "find": "unseason able",
+  "replace": "unseasonable",
+  "why": "p. 52: \"unseasonable\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0053",
+  "find": "con cerning",
+  "replace": "concerning",
+  "why": "p. 52: \"concerning\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0053",
+  "find": "impor tunity",
+  "replace": "importunity",
+  "why": "p. 52: \"importunity\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0053",
+  "find": "upbraid eth",
+  "replace": "upbraideth",
+  "why": "p. 52: \"upbraideth\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0053",
+  "find": "expla nation",
+  "replace": "explanation",
+  "why": "p. 52: \"explanation\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0053",
+  "find": "that is, lie gives",
+  "replace": "that is, He gives",
+  "why": "p. 52: OCR \"lie\" for \"He\". Checked against the page image."
+ },
+ {
+  "passage": "0053",
+  "find": "Psalm Ixv.",
+  "replace": "Psalm lxv.",
+  "why": "p. 52: OCR capital \"I\" for \"l\" in the numeral \"lxv\". Checked against the page image."
+ },
+ {
+  "passage": "0054",
+  "find": "ACCORDING to the order",
+  "replace": "According to the order",
+  "why": "p. 53: chapter's first word printed in small capitals; written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0054",
+  "find": "ques tions",
+  "replace": "questions",
+  "why": "p. 53: \"questions\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0054",
+  "find": "de rived",
+  "replace": "derived",
+  "why": "p. 53: \"derived\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0054",
+  "find": "pro claimed",
+  "replace": "proclaimed",
+  "why": "p. 53: \"proclaimed\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0054",
+  "find": "fast ing",
+  "replace": "fasting",
+  "why": "p. 53: \"fasting\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0054",
+  "find": "\" 13 at thou",
+  "replace": "\" But thou",
+  "why": "p. 53: OCR \"13 at\" for \"But\". Checked against the page image."
+ },
+ {
+  "passage": "0054",
+  "find": "repay thce.\"",
+  "replace": "repay thee.\"",
+  "why": "p. 53: OCR \"thce\" for \"thee\". Checked against the page image."
+ },
+ {
+  "passage": "0055",
+  "find": "Testa ment",
+  "replace": "Testament",
+  "why": "p. 54: \"Testament\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0055",
+  "find": "fast ing",
+  "replace": "fasting",
+  "why": "p. 54: \"fasting\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0055",
+  "find": "know ledge",
+  "replace": "knowledge",
+  "why": "p. 54: \"knowledge\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0055",
+  "find": "accus tomed",
+  "replace": "accustomed",
+  "why": "p. 54: \"accustomed\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0055",
+  "find": "men tion",
+  "replace": "mention",
+  "why": "p. 54: \"mention\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0055",
+  "find": "same ^scripture",
+  "replace": "same scripture",
+  "why": "p. 54: stray \"^\" (OCR debris); \"scrip-/ture\" in print. Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "preparing ^the soul",
+  "replace": "preparing the soul",
+  "why": "p. 54: stray \"^\" (OCR debris). Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "for forty clays prepared",
+  "replace": "for forty days prepared",
+  "why": "p. 55: OCR \"clays\" for \"days\". Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "utility of fasting. * I cannot",
+  "replace": "utility of fasting. I cannot",
+  "why": "p. 55: note-call \"*\" removed (foot-note left out by rule). Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "contempla tion.''!",
+  "replace": "contemplation.\"",
+  "why": "p. 55: \"contempla-/tion\" broken at a line end, joined; closing double mark read as two single quotes, and the note-call \"†\" read as \"!\" removed. Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "subjec tion",
+  "replace": "subjection",
+  "why": "p. 55: \"subjection\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "become a cast away.\"",
+  "replace": "become a castaway.\"",
+  "why": "p. 55: \"cast-/away\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "superbiam potus cibique Parcitas.\"'",
+  "replace": "superbiam potûs cibique Parcitas.\"",
+  "why": "p. 56: print has \"potûs\" with a circumflex; the trailing note-call \"*\" read as a single quote removed (foot-note left out by rule). Checked against the page image."
+ },
+ {
+  "passage": "0057",
+  "find": "service/' (chap, xii.)",
+  "replace": "service.\" (chap. xii.)",
+  "why": "p. 56: closing double mark read as \"/'\", and comma for full stop in \"chap.\". Checked against the page image."
+ },
+ {
+  "passage": "0057",
+  "find": "rea sonable",
+  "replace": "reasonable",
+  "why": "p. 56: \"reasonable\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0057",
+  "find": "Resurrec tion",
+  "replace": "Resurrection",
+  "why": "p. 56: \"Resurrection\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0057",
+  "find": "For the sur,e reception",
+  "replace": "For the sure reception",
+  "why": "p. 56: stray comma inside \"sure\". Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "exam ples",
+  "replace": "examples",
+  "why": "p. 57: \"examples\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "sacri fice",
+  "replace": "sacrifice",
+  "why": "p. 57: \"sacrifice\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "doc trine",
+  "replace": "doctrine",
+  "why": "p. 57: \"doctrine\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "admo nishes",
+  "replace": "admonishes",
+  "why": "p. 57: \"admonishes\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "with out",
+  "replace": "without",
+  "why": "p. 57: \"without\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "destruc tion",
+  "replace": "destruction",
+  "why": "p. 57: \"destruction\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "Commen tary",
+  "replace": "Commentary",
+  "why": "p. 57: \"Commentary\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "re marks",
+  "replace": "remarks",
+  "why": "p. 57: \"remarks\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "The Niniyites",
+  "replace": "The Ninivites",
+  "why": "p. 57: OCR \"Niniyites\" for \"Ninivites\". Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "Judith 'and Esther",
+  "replace": "Judith and Esther",
+  "why": "p. 57: stray single quote. Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "As we relrain",
+  "replace": "As we refrain",
+  "why": "p. 57: OCR \"relrain\" for \"refrain\". Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "satisfies God.\": St. Cyprian",
+  "replace": "satisfies God.\" St. Cyprian",
+  "why": "p. 57: note-call \"*\" read as \":\" removed (foot-note left out by rule). Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "nishes us. \"t St. Basil",
+  "replace": "nishes us.\" St. Basil",
+  "why": "p. 57: closing double mark misplaced and note-call \"†\" read as \"t\"; removed. Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "satisfy God.\"J St.",
+  "replace": "satisfy God.\" St.",
+  "why": "p. 57: note-call \"‡\" read as \"J\" removed. Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "the help of sinners.\" St.\n\n* De Jejunio. t De Lapsis.\n\nJ DC Jejuiiio. Austin likewise",
+  "replace": "the help of sinners.\" St. Austin likewise",
+  "why": "p. 57–58: the page-foot notes (\"* De Jejunio. † De Lapsis. ‡ De Jejunio.\") leaked into the text and split the paragraph between \"St.\" and \"Austin\"; notes removed and the paragraph rejoined. Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "sins.\" Bo also",
+  "replace": "sins.\" So also",
+  "why": "p. 58: OCR \"Bo\" for \"So\". Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "his 6Gth Sermon",
+  "replace": "his 66th Sermon",
+  "why": "p. 58: OCR \"6Gth\" for \"66th\". Checked against the page image."
+ },
+ {
+  "passage": "0059",
+  "find": "wife of Eleanor,",
+  "replace": "wife of Elcanor,",
+  "why": "p. 58: print reads \"Elcanor\"; OCR \"Eleanor\". Checked against the page image."
+ },
+ {
+  "passage": "0059",
+  "find": "absti nence",
+  "replace": "abstinence",
+  "why": "p. 58: \"abstinence\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0059",
+  "find": "To bias",
+  "replace": "Tobias",
+  "why": "p. 58: \"Tobias\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0059",
+  "find": "re ward",
+  "replace": "reward",
+  "why": "p. 58: \"reward\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0059",
+  "find": "(chap. yi. 17, 18.)",
+  "replace": "(chap. vi. 17, 18.)",
+  "why": "p. 58: OCR \"yi\" for \"vi\". Checked against the page image."
+ },
+ {
+  "passage": "0059",
+  "find": "I say to you. that",
+  "replace": "I say to you, that",
+  "why": "p. 58: print has a comma after \"you\". Checked against the page image."
+ },
+ {
+  "passage": "0059",
+  "find": "un derwent",
+  "replace": "underwent",
+  "why": "p. 59: \"underwent\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0059",
+  "find": "de serve",
+  "replace": "deserve",
+  "why": "p. 59: \"deserve\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0059",
+  "find": "Vene rable",
+  "replace": "Venerable",
+  "why": "p. 59: \"Venerable\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0059",
+  "find": "St. Chryspstom",
+  "replace": "St. Chrysostom",
+  "why": "p. 59: OCR \"Chryspstom\". Checked against the page image."
+ },
+ {
+  "passage": "0059",
+  "find": "St. A.ugustine",
+  "replace": "St. Augustine",
+  "why": "p. 59: stray full stop inside \"Augustine\". Checked against the page image."
+ },
+ {
+  "passage": "0060",
+  "find": "Here then wre have",
+  "replace": "Here then we have",
+  "why": "p. 59: OCR \"wre\" for \"we\". Checked against the page image."
+ },
+ {
+  "passage": "0060",
+  "find": "them selves",
+  "replace": "themselves",
+  "why": "p. 59: \"themselves\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0060",
+  "find": "hut only herbs or fhiit.",
+  "replace": "but only herbs or fruit.",
+  "why": "p. 60: OCR \"hut\" for \"but\" and \"fhiit\" for \"fruit\". Checked against the page image."
+ },
+ {
+  "passage": "0060",
+  "find": "the \" Resurrection of the Fle-h,\"",
+  "replace": "the \" Resurrection of the Flesh,\"",
+  "why": "p. 60: OCR \"Fle-h\" for \"Flesh\". Checked against the page image."
+ },
+ {
+  "passage": "0060",
+  "find": "the food of^those",
+  "replace": "the food of those",
+  "why": "p. 60: stray \"^\" (OCR debris). Checked against the page image."
+ },
+ {
+  "passage": "0060",
+  "find": "those dp not certainly ob serve",
+  "replace": "those do not certainly observe",
+  "why": "p. 60: OCR \"dp\" for \"do\"; \"ob-/serve\" broken at a line end, joined. Checked against the page image."
+ },
+ {
+  "passage": "0061",
+  "find": "al though",
+  "replace": "although",
+  "why": "p. 60: \"although\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0061",
+  "find": "peo ple",
+  "replace": "people",
+  "why": "p. 60: \"people\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0061",
+  "find": "heard on. high.\" (chap. Iviii.)",
+  "replace": "heard on high.\" (chap. lviii.)",
+  "why": "p. 60: stray full stop after \"on\"; OCR \"Iviii\" for \"lviii\". Checked against the page image."
+ },
+ {
+  "passage": "0061",
+  "find": "forgiven by God.) but",
+  "replace": "forgiven by God,) but",
+  "why": "p. 61: print has a comma before the closing bracket. Checked against the page image."
+ },
+ {
+  "passage": "0061",
+  "find": "TI1E NTXTII PRECEPT, OX ALMSDEEDS.",
+  "replace": "THE NINTH PRECEPT, ON ALMSDEEDS.",
+  "why": "p. 61: chapter title garbled by OCR; re-read from the print. Checked against the page image."
+ },
+ {
+  "passage": "0061",
+  "find": "THREE things are to be explained con cerning ahnsdeeds; its necessity, advan tages",
+  "replace": "Three things are to be explained concerning almsdeeds; its necessity, advantages",
+  "why": "p. 61: chapter's first word in small capitals written in normal case; \"con-/cerning\" and \"advan-/tages\" joined; OCR \"ahnsdeeds\" for \"almsdeeds\". Checked against the page image."
+ },
+ {
+  "passage": "0062",
+  "find": "pro nounce",
+  "replace": "pronounce",
+  "why": "p. 62: \"pronounce\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0062",
+  "find": "everlast ing",
+  "replace": "everlasting",
+  "why": "p. 62: \"everlasting\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0062",
+  "find": "distri buted",
+  "replace": "distributed",
+  "why": "p. 62: \"distributed\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0062",
+  "find": "some thing",
+  "replace": "something",
+  "why": "p. 62: \"something\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0062",
+  "find": "com mand",
+  "replace": "command",
+  "why": "p. 62: \"command\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0062",
+  "find": "contained m the decalogue",
+  "replace": "contained in the decalogue",
+  "why": "p. 62: OCR \"m\" for \"in\". Checked against the page image."
+ },
+ {
+  "passage": "0062",
+  "find": "to Jbe re ferred",
+  "replace": "to be referred",
+  "why": "p. 63: stray \"J\" before \"be\"; \"re-/ferred\" broken at a line end, joined. Checked against the page image."
+ },
+ {
+  "passage": "0062",
+  "find": "pre cept",
+  "replace": "precept",
+  "why": "p. 63: \"precept\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0062",
+  "find": "be cause",
+  "replace": "because",
+  "why": "p. 63: \"because\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0062",
+  "find": "More over",
+  "replace": "Moreover",
+  "why": "p. 63: \"Moreover\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0062",
+  "find": "posi tive",
+  "replace": "positive",
+  "why": "p. 63: \"positive\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0062",
+  "find": "thy parents.'* By",
+  "replace": "thy parents.\" By",
+  "why": "p. 63: closing double mark read as \"'*\". Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "First, Almsdecds free",
+  "replace": "First, Almsdeeds free",
+  "why": "p. 63: OCR \"Almsdecds\". Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "satis faction",
+  "replace": "satisfaction",
+  "why": "p. 63: \"satisfaction\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "alms deliyereth",
+  "replace": "alms delivereth",
+  "why": "p. 64: OCR \"deliyereth\". Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "life everlasting.5 And",
+  "replace": "life everlasting.\" And",
+  "why": "p. 64: closing double mark read as \"5\". Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "Wherefore, 0 king",
+  "replace": "Wherefore, O king",
+  "why": "p. 64: figure \"0\" for the letter \"O\". Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "redeem thou. thy sins",
+  "replace": "redeem thou thy sins",
+  "why": "p. 64: stray full stop after \"thou\". Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "offences.\" (chap, iv.)",
+  "replace": "offences.\" (chap. iv.)",
+  "why": "p. 64: comma for full stop in \"chap.\". Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "founda tion",
+  "replace": "foundation",
+  "why": "p. 64: \"foundation\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "answer ed",
+  "replace": "answered",
+  "why": "p. 64: \"answered\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0064",
+  "find": "accord-ino- to",
+  "replace": "according to",
+  "why": "p. 64: \"accord-/ing\" broken at a line end and misread \"accord-ino-\"; fixed. Checked against the page image."
+ },
+ {
+  "passage": "0064",
+  "find": "sins.\" (chap, iii.)",
+  "replace": "sins.\" (chap. iii.)",
+  "why": "p. 64: comma for full stop in \"chap.\". Checked against the page image."
+ },
+ {
+  "passage": "0064",
+  "find": "ought to enflamo all",
+  "replace": "ought to enflame all",
+  "why": "p. 64: OCR \"enflamo\" for \"enflame\". Checked against the page image."
+ },
+ {
+  "passage": "0064",
+  "find": "pre cious",
+  "replace": "precious",
+  "why": "p. 65: \"precious\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0064",
+  "find": "confi dence",
+  "replace": "confidence",
+  "why": "p. 65: \"confidence\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0064",
+  "find": "ser vice",
+  "replace": "service",
+  "why": "p. 65: \"service\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0064",
+  "find": "neigh bours",
+  "replace": "neighbours",
+  "why": "p. 65: \"neighbours\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0064",
+  "find": "be lievers",
+  "replace": "believers",
+  "why": "p. 65: \"believers\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0064",
+  "find": "perseve rance",
+  "replace": "perseverance",
+  "why": "p. 65: \"perseverance\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0064",
+  "find": "\" l)o not therefore",
+  "replace": "\" Do not therefore",
+  "why": "p. 65: OCR \"l)o\" for \"Do\". Checked against the page image."
+ },
+ {
+  "passage": "0064",
+  "find": "Sermon on Aims-deeds",
+  "replace": "Sermon on Almsdeeds",
+  "why": "p. 65: OCR \"Aims\" for \"Alms\"; \"Alms-/deeds\" broken at a line end, joined (the text writes \"Almsdeeds\" throughout). Checked against the page image."
+ },
+ {
+  "passage": "0064",
+  "find": "obtain 'for them either tho grace",
+  "replace": "obtain for them either the grace",
+  "why": "p. 65: stray single quote; OCR \"tho\" for \"the\". Checked against the page image."
+ },
+ {
+  "passage": "0064",
+  "find": "(St. Luke xv.i. 9.)",
+  "replace": "(St. Luke xvi. 9.)",
+  "why": "p. 66: stray full stop inside \"xvi\". Checked against the page image."
+ },
+ {
+  "passage": "0065",
+  "find": "Be hold, Lord",
+  "replace": "Behold, Lord",
+  "why": "p. 66: 'Be-hold' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0065",
+  "find": "four-fold.\" lie said",
+  "replace": "four-fold.\" He said",
+  "why": "p. 66: OCR 'lie' for 'He'. Checked against the page image."
+ },
+ {
+  "passage": "0065",
+  "find": "(chap, x.)",
+  "replace": "(chap. x.)",
+  "why": "p. 66: comma for full stop in the reference. Checked against the page image."
+ },
+ {
+  "passage": "0066",
+  "find": "\" lie that hath",
+  "replace": "\" He that hath",
+  "why": "p. 66: OCR 'lie' for 'He'. Checked against the page image."
+ },
+ {
+  "passage": "0066",
+  "find": "disci ples",
+  "replace": "disciples",
+  "why": "p. 66: 'disci-ples' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0066",
+  "find": "Sophronms",
+  "replace": "Sophronius",
+  "why": "p. 67: OCR 'Sophronms' for 'Sophronius'. Checked against the page image."
+ },
+ {
+  "passage": "0066",
+  "find": "be ot no avail to them.. -.",
+  "replace": "be of no avail to them.",
+  "why": "p. 67: OCR 'ot' for 'of' and trailing debris after 'them.'. Checked against the page image."
+ },
+ {
+  "passage": "0067",
+  "find": "neces sary",
+  "replace": "necessary",
+  "why": "p. 67: 'neces-sary' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0067",
+  "find": "intention ot pleasing",
+  "replace": "intention of pleasing",
+  "why": "p. 67: OCR 'ot' for 'of'. Checked against the page image."
+ },
+ {
+  "passage": "0067",
+  "find": "when them dost",
+  "replace": "when thou dost",
+  "why": "p. 68: OCR 'them' for 'thou'. Checked against the page image."
+ },
+ {
+  "passage": "0067",
+  "find": "&c … Let",
+  "replace": "&c.......... Let",
+  "why": "p. 68: the printed row of dots marking an omission was lost. Checked against the page image."
+ },
+ {
+  "passage": "0067",
+  "find": "Augus tine",
+  "replace": "Augustine",
+  "why": "p. 68: 'Augus-tine' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0067",
+  "find": "Epis tle",
+  "replace": "Epistle",
+  "why": "p. 68: 'Epis-tle' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0067",
+  "find": "tem poral",
+  "replace": "temporal",
+  "why": "p. 68: 'tem-poral' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0067",
+  "find": "sig nified",
+  "replace": "signified",
+  "why": "p. 68: 'sig-nified' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0067",
+  "find": "entrea ties",
+  "replace": "entreaties",
+  "why": "p. 68: 'entrea-ties' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0067",
+  "find": "possi ble",
+  "replace": "possible",
+  "why": "p. 68: 'possi-ble' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0067",
+  "find": "to-mor row",
+  "replace": "to-morrow",
+  "why": "p. 68: 'to-mor-row' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0067",
+  "find": "counte nance",
+  "replace": "countenance",
+  "why": "p. 68: 'counte-nance' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0067",
+  "find": "sad ness",
+  "replace": "sadness",
+  "why": "p. 68: 'sad-ness' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0067",
+  "find": "right Jiand",
+  "replace": "right hand",
+  "why": "p. 68: OCR 'Jiand' for 'hand'. Checked against the page image."
+ },
+ {
+  "passage": "0067",
+  "find": "]L hirdly",
+  "replace": "Thirdly",
+  "why": "p. 68: OCR debris for 'Thirdly'. Checked against the page image."
+ },
+ {
+  "passage": "0068",
+  "find": ".Fourthly",
+  "replace": "Fourthly",
+  "why": "p. 68: stray full stop before 'Fourthly'. Checked against the page image."
+ },
+ {
+  "passage": "0068",
+  "find": "Mas ter",
+  "replace": "Master",
+  "why": "p. 69: 'Mas-ter' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0068",
+  "find": "mam mon",
+  "replace": "mammon",
+  "why": "p. 69: 'mam-mon' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0068",
+  "find": "ge nerous",
+  "replace": "generous",
+  "why": "p. 69: 'ge-nerous' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0068",
+  "find": "benedic tion",
+  "replace": "benediction",
+  "why": "p. 69: 'benedic-tion' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0068",
+  "find": "ac cording",
+  "replace": "according",
+  "why": "p. 69: 'ac-cording' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0068",
+  "find": "you ^shall fail",
+  "replace": "you shall fail",
+  "why": "p. 69: stray '^'. Checked against the page image."
+ },
+ {
+  "passage": "0068",
+  "find": "dwel lings/ If",
+  "replace": "dwellings.' If",
+  "why": "p. 69: 'dwel-lings' broken at line end; OCR '/' for the full stop and closing single mark. Checked against the page image."
+ },
+ {
+  "passage": "0068",
+  "find": "to the poor/'\"\"",
+  "replace": "to the poor.\"",
+  "why": "p. 69: OCR debris and the footnote mark after 'poor.\"' removed. Checked against the page image."
+ },
+ {
+  "passage": "0068",
+  "find": "a little, (chap. iv. 9.)",
+  "replace": "a little.\" (chap. iv. 9.)",
+  "why": "p. 69: print has full stop and closing double mark after 'little'. Checked against the page image."
+ },
+ {
+  "passage": "0068",
+  "find": "give, ^but to",
+  "replace": "give, but to",
+  "why": "p. 69: stray '^'. Checked against the page image."
+ },
+ {
+  "passage": "0068",
+  "find": "almsdeeds. Ami in",
+  "replace": "almsdeeds.\" And in",
+  "why": "p. 69: closing mark lost and OCR 'Ami' for 'And'. Checked against the page image."
+ },
+ {
+  "passage": "0068",
+  "find": "again: Inat those who wish to be heard bybod when",
+  "replace": "again: \" That those who wish to be heard by God when",
+  "why": "p. 69: opening mark lost, OCR 'Inat' for 'That', 'bybod' for 'by God'. Checked against the page image."
+ },
+ {
+  "passage": "0069",
+  "find": "consult ing",
+  "replace": "consulting",
+  "why": "p. 70: 'consult-ing' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0069",
+  "find": "with out",
+  "replace": "without",
+  "why": "p. 70: 'with-out' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0069",
+  "find": "super fluous",
+  "replace": "superfluous",
+  "why": "p. 70: 'super-fluous' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0069",
+  "find": "Augus tine",
+  "replace": "Augustine",
+  "why": "p. 70: 'Augus-tine' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0069",
+  "find": "orwhether",
+  "replace": "or whether",
+  "why": "p. 70: print runs 'orwhether' together, a clear typesetting slip (missing space); separated. Checked against the page image."
+ },
+ {
+  "passage": "0069",
+  "find": "The pas sages of Scripture",
+  "replace": "The passages of Scripture",
+  "why": "p. 70: 'pas-sages' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0069",
+  "find": "note pas sages",
+  "replace": "note passages",
+  "why": "p. 70: 'pas-sages' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0069",
+  "find": "chapter of »St. Luke",
+  "replace": "chapter of St. Luke",
+  "why": "p. 70: stray '»'. Checked against the page image."
+ },
+ {
+  "passage": "0070",
+  "find": "the Kich,",
+  "replace": "the Rich,",
+  "why": "p. 71: OCR 'Kich' for 'Rich'. Checked against the page image."
+ },
+ {
+  "passage": "0070",
+  "find": "art thon not",
+  "replace": "art thou not",
+  "why": "p. 71: OCR 'thon' for 'thou'. Checked against the page image."
+ },
+ {
+  "passage": "0070",
+  "find": "0 impudent",
+  "replace": "O impudent",
+  "why": "p. 71: OCR zero for 'O'. Checked against the page image."
+ },
+ {
+  "passage": "0070",
+  "find": "retain.' St. Leo",
+  "replace": "retain.\" St. Leo",
+  "why": "p. 71: closing double mark read as single. Checked against the page image."
+ },
+ {
+  "passage": "0070",
+  "find": "goods ore given",
+  "replace": "goods are given",
+  "why": "p. 71: OCR 'ore' for 'are'. Checked against the page image."
+ },
+ {
+  "passage": "0070",
+  "find": "Our super fluous wealth",
+  "replace": "Our superfluous wealth",
+  "why": "p. 71: 'super-fluous' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0070",
+  "find": "his super fluous riches",
+  "replace": "his superfluous riches",
+  "why": "p. 72: 'super-fluous' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0070",
+  "find": "com mit",
+  "replace": "commit",
+  "why": "p. 71-72: 'com-mit' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0070",
+  "find": "entrust ed",
+  "replace": "entrusted",
+  "why": "p. 71-72: 'entrust-ed' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0070",
+  "find": "de mand",
+  "replace": "demand",
+  "why": "p. 71-72: 'de-mand' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0070",
+  "find": "pos session",
+  "replace": "possession",
+  "why": "p. 71-72: 'pos-session' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0070",
+  "find": "com mon",
+  "replace": "common",
+  "why": "p. 71-72: 'com-mon' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0070",
+  "find": "arch bishop",
+  "replace": "archbishop",
+  "why": "p. 71-72: 'arch-bishop' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0070",
+  "find": "pos sess",
+  "replace": "possess",
+  "why": "p. 71-72: 'pos-sess' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0070",
+  "find": "sup port",
+  "replace": "support",
+  "why": "p. 71-72: 'sup-port' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0070",
+  "find": "theo logians",
+  "replace": "theologians",
+  "why": "p. 71-72: 'theo-logians' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0071",
+  "find": "CHAPTEK X.",
+  "replace": "CHAPTER X.",
+  "why": "p. 73: OCR 'CHAPTEK' for 'CHAPTER'. Checked against the page image."
+ },
+ {
+  "passage": "0071",
+  "find": "THE TENTH PRECEPT, WHICH IS ON THE\n\nSACRAMENT OF BAPTISM.",
+  "replace": "THE TENTH PRECEPT, WHICH IS ON THE SACRAMENT OF BAPTISM.",
+  "why": "p. 73: chapter title split over two lines in print; joined into one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0071",
+  "find": "HAVING now",
+  "replace": "Having now",
+  "why": "p. 73: chapter's first word in small capitals; normal case. Checked against the page image."
+ },
+ {
+  "passage": "0071",
+  "find": "\" to live well/' I",
+  "replace": "\" to live well,\" I",
+  "why": "p. 73: OCR '/'' for comma and closing double mark. Checked against the page image."
+ },
+ {
+  "passage": "0071",
+  "find": "vir tues",
+  "replace": "virtues",
+  "why": "p. 73: 'vir-tues' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0071",
+  "find": "Eucha rist",
+  "replace": "Eucharist",
+  "why": "p. 73: 'Eucha-rist' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0071",
+  "find": "in struments",
+  "replace": "instruments",
+  "why": "p. 73: 'in-struments' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0071",
+  "find": "mise rable",
+  "replace": "miserable",
+  "why": "p. 73: 'mise-rable' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0072",
+  "find": "bap tism",
+  "replace": "baptism",
+  "why": "p. 74: 'bap-tism' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0072",
+  "find": "re ceives",
+  "replace": "receives",
+  "why": "p. 74: 're-ceives' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0072",
+  "find": "observa tions",
+  "replace": "observations",
+  "why": "p. 74: 'observa-tions' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0072",
+  "find": "undenled",
+  "replace": "undefiled",
+  "why": "p. 74: OCR 'undenled' for 'undefiled'. Checked against the page image."
+ },
+ {
+  "passage": "0072",
+  "find": "v. 1C.)",
+  "replace": "v. 16.)",
+  "why": "p. 74: OCR 'C' for '6'. Checked against the page image."
+ },
+ {
+  "passage": "0072",
+  "find": "to do, Or which",
+  "replace": "to do, or which",
+  "why": "p. 75: print has lower-case 'or'. Checked against the page image."
+ },
+ {
+  "passage": "0073",
+  "find": "re peat",
+  "replace": "repeat",
+  "why": "p. 75: 're-peat' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0073",
+  "find": "puri fies",
+  "replace": "purifies",
+  "why": "p. 75: 'puri-fies' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0073",
+  "find": "In fants",
+  "replace": "Infants",
+  "why": "p. 75: 'In-fants' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0073",
+  "find": "Chris tian",
+  "replace": "Christian",
+  "why": "p. 75: 'Chris-tian' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0073",
+  "find": "Epis tle",
+  "replace": "Epistle",
+  "why": "p. 75: 'Epis-tle' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0074",
+  "find": "de ceive",
+  "replace": "deceive",
+  "why": "p. 76: 'de-ceive' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0074",
+  "find": "pen ance",
+  "replace": "penance",
+  "why": "p. 76: 'pen-ance' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0074",
+  "find": "he is ill love",
+  "replace": "he is in love",
+  "why": "p. 76: OCR 'ill' for 'in'. Checked against the page image."
+ },
+ {
+  "passage": "0075",
+  "find": "wonder ful",
+  "replace": "wonderful",
+  "why": "p. 76-77: 'wonder-ful' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0075",
+  "find": "thanks giving",
+  "replace": "thanksgiving",
+  "why": "p. 76-77: 'thanks-giving' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0075",
+  "find": "con demned",
+  "replace": "condemned",
+  "why": "p. 76-77: 'con-demned' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0075",
+  "find": "capti vity",
+  "replace": "captivity",
+  "why": "p. 76-77: 'capti-vity' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0075",
+  "find": "friend ship",
+  "replace": "friendship",
+  "why": "p. 76-77: 'friend-ship' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0075",
+  "find": "spe cial",
+  "replace": "special",
+  "why": "p. 76-77: 'spe-cial' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0075",
+  "find": "per severe",
+  "replace": "persevere",
+  "why": "p. 76-77: 'per-severe' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0075",
+  "find": "0 good Lord",
+  "replace": "O good Lord",
+  "why": "p. 76: OCR zero for 'O'. Checked against the page image."
+ },
+ {
+  "passage": "0075",
+  "find": "youth I\"",
+  "replace": "youth !\"",
+  "why": "p. 77: OCR 'I' for '!'. Checked against the page image."
+ },
+ {
+  "passage": "0076",
+  "find": "bap tized",
+  "replace": "baptized",
+  "why": "p. 77: 'bap-tized' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0076",
+  "find": "or dered",
+  "replace": "ordered",
+  "why": "p. 77: 'or-dered' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0076",
+  "find": "Very lew",
+  "replace": "Very few",
+  "why": "p. 77: OCR 'lew' for 'few'. Checked against the page image."
+ },
+ {
+  "passage": "0076",
+  "find": "\" undefined\" in",
+  "replace": "\" undefiled\" in",
+  "why": "p. 77: OCR 'undefined' for 'undefiled'. Checked against the page image."
+ },
+ {
+  "passage": "0077",
+  "find": "re marked",
+  "replace": "remarked",
+  "why": "p. 78-79: 're-marked' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0077",
+  "find": "accord ing",
+  "replace": "according",
+  "why": "p. 78-79: 'accord-ing' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0077",
+  "find": "labo rious",
+  "replace": "laborious",
+  "why": "p. 78-79: 'labo-rious' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0078",
+  "find": "Apostle, ' ' For the r^st",
+  "replace": "Apostle, \" For the rest",
+  "why": "p. 80: opening double mark read as two singles; OCR 'r^st' for 'rest'. Checked against the page image."
+ },
+ {
+  "passage": "0078",
+  "find": "having' carefully",
+  "replace": "having carefully",
+  "why": "p. 80: stray mark after 'having'. Checked against the page image."
+ },
+ {
+  "passage": "0078",
+  "find": "shall testily",
+  "replace": "shall testify",
+  "why": "p. 80: OCR 'testily' for 'testify'. Checked against the page image."
+ },
+ {
+  "passage": "0078",
+  "find": "slothmlly",
+  "replace": "slothfully",
+  "why": "p. 80: OCR 'slothmlly' for 'slothfully'. Checked against the page image."
+ },
+ {
+  "passage": "0078",
+  "find": "per sons",
+  "replace": "persons",
+  "why": "p. 80: 'per-sons' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0078",
+  "find": "pen ance",
+  "replace": "penance",
+  "why": "p. 80: 'pen-ance' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0078",
+  "find": "CHAPTER XL\n\n",
+  "replace": "CHAPTER XI.\n\n",
+  "why": "p. 81: OCR 'XL' for 'XI.'. Checked against the page image."
+ },
+ {
+  "passage": "0079",
+  "find": "AFTER baptism",
+  "replace": "After baptism",
+  "why": "p. 81: chapter's first word in small capitals; normal case. Checked against the page image."
+ },
+ {
+  "passage": "0079",
+  "find": "the -ordi nary",
+  "replace": "the ordinary",
+  "why": "p. 81: speck read as '-', and 'ordi-nary' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0079",
+  "find": "charac ter",
+  "replace": "character",
+  "why": "p. 81-82: 'charac-ter' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0079",
+  "find": "invisi ble",
+  "replace": "invisible",
+  "why": "p. 81-82: 'invisi-ble' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0079",
+  "find": "wick edness",
+  "replace": "wickedness",
+  "why": "p. 81-82: 'wick-edness' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0079",
+  "find": "Chris tian",
+  "replace": "Christian",
+  "why": "p. 81-82: 'Chris-tian' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0079",
+  "find": "St. Paul Faith: * For",
+  "replace": "St. Paul saith: \" For",
+  "why": "p. 81: OCR 'Faith' for 'saith' and '*' for the opening double mark. Checked against the page image."
+ },
+ {
+  "passage": "0079",
+  "find": "against tho rulers",
+  "replace": "against the rulers",
+  "why": "p. 81: OCR 'tho' for 'the'. Checked against the page image."
+ },
+ {
+  "passage": "0079",
+  "find": "high places/'",
+  "replace": "high places.\"",
+  "why": "p. 82: OCR '/'' for full stop and closing double mark. Checked against the page image."
+ },
+ {
+  "passage": "0080",
+  "find": "under stand",
+  "replace": "understand",
+  "why": "p. 82-83: 'under-stand' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0080",
+  "find": "wis dom",
+  "replace": "wisdom",
+  "why": "p. 82-83: 'wis-dom' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0080",
+  "find": "con quer,",
+  "replace": "conquer,",
+  "why": "p. 82-83: 'con-quer,' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0080",
+  "find": "con quered",
+  "replace": "conquered",
+  "why": "p. 82-83: 'con-quered' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0080",
+  "find": "Confirma tion",
+  "replace": "Confirmation",
+  "why": "p. 82-83: 'Confirma-tion' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0080",
+  "find": "re proach",
+  "replace": "reproach",
+  "why": "p. 82-83: 're-proach' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0080",
+  "find": "receive/1 at",
+  "replace": "received at",
+  "why": "p. 82: OCR 'receive/1' for 'received'. Checked against the page image."
+ },
+ {
+  "passage": "0080",
+  "find": "tongues/' which",
+  "replace": "tongues,\" which",
+  "why": "p. 82: OCR '/'' for comma and closing double mark. Checked against the page image."
+ },
+ {
+  "passage": "0080",
+  "find": "of the, Apostles",
+  "replace": "of the Apostles",
+  "why": "p. 82: stray comma after 'the'. Checked against the page image."
+ },
+ {
+  "passage": "0080",
+  "find": "is ''patient",
+  "replace": "is \"patient",
+  "why": "p. 83: opening double mark read as two singles. Checked against the page image."
+ },
+ {
+  "passage": "0081",
+  "find": "whether\n\ne has the fortitude",
+  "replace": "whether he has the fortitude",
+  "why": "p. 83: false paragraph break and lost 'h' in 'he'; one printed paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0081",
+  "find": "in jured",
+  "replace": "injured",
+  "why": "p. 84: 'in-jured' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0081",
+  "find": "readily.and",
+  "replace": "readily and",
+  "why": "p. 84: stray full stop. Checked against the page image."
+ },
+ {
+  "passage": "0082",
+  "find": "be lieved",
+  "replace": "believed",
+  "why": "p. 84-85: 'be-lieved' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0082",
+  "find": "ves sels",
+  "replace": "vessels",
+  "why": "p. 84-85: 'ves-sels' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0082",
+  "find": "charac ter",
+  "replace": "character",
+  "why": "p. 84-85: 'charac-ter' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0082",
+  "find": "as for as lies",
+  "replace": "as far as lies",
+  "why": "p. 84: OCR 'for' for 'far'. Checked against the page image."
+ },
+ {
+  "passage": "0083",
+  "find": "THE holy Eucharist",
+  "replace": "The holy Eucharist",
+  "why": "p. 85: chapter's first word in small capitals; normal case. Checked against the page image."
+ },
+ {
+  "passage": "0083",
+  "find": "sacra ment",
+  "replace": "sacrament",
+  "why": "p. 85-86: 'sacra-ment' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0083",
+  "find": "wor thily",
+  "replace": "worthily",
+  "why": "p. 85-86: 'wor-thily' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0083",
+  "find": "ban quet",
+  "replace": "banquet",
+  "why": "p. 85-86: 'ban-quet' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0083",
+  "find": "you -shall",
+  "replace": "you shall",
+  "why": "p. 85: speck read as '-'. Checked against the page image."
+ },
+ {
+  "passage": "0083",
+  "find": "drinketh un worthily",
+  "replace": "drinketh unworthily",
+  "why": "p. 86: 'un-worthily' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0083",
+  "find": "not un worthily",
+  "replace": "not unworthily",
+  "why": "p. 86: 'un-worthily' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0084",
+  "find": "frequently re ceived",
+  "replace": "frequently received",
+  "why": "p. 86: 're-ceived' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0084",
+  "find": "many deterred",
+  "replace": "many deferred",
+  "why": "p. 86: OCR 'deterred' for 'deferred'. Checked against the page image."
+ },
+ {
+  "passage": "0084",
+  "find": "by St. Au gustine, is",
+  "replace": "by St. Augustine, is",
+  "why": "p. 86: 'Au-gustine' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0084",
+  "find": "by St. Au gustine, yet",
+  "replace": "by St. Augustine, yet",
+  "why": "p. 87: 'Au-gustine' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0084",
+  "find": "praise uor blame",
+  "replace": "praise nor blame",
+  "why": "p. 86: OCR 'uor' for 'nor'. Checked against the page image."
+ },
+ {
+  "passage": "0084",
+  "find": "Dog mas",
+  "replace": "Dogmas",
+  "why": "p. 87: 'Dog-mas' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0084",
+  "find": "com munion",
+  "replace": "communion",
+  "why": "p. 87: 'com-munion' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0084",
+  "find": "that ^ neither",
+  "replace": "that neither",
+  "why": "p. 87: stray '^'. Checked against the page image."
+ },
+ {
+  "passage": "0084",
+  "find": "<fcc.",
+  "replace": "&c.",
+  "why": "p. 87: OCR '<fcc' for '&c'. Checked against the page image."
+ },
+ {
+  "passage": "0085",
+  "find": "con cerning",
+  "replace": "concerning",
+  "why": "p. 87-89: 'con-cerning' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0085",
+  "find": "re ceiving",
+  "replace": "receiving",
+  "why": "p. 87-89: 're-ceiving' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0085",
+  "find": "wor thy",
+  "replace": "worthy",
+  "why": "p. 87-89: 'wor-thy' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0085",
+  "find": "suf ficient",
+  "replace": "sufficient",
+  "why": "p. 87-89: 'suf-ficient' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0085",
+  "find": "ex piate",
+  "replace": "expiate",
+  "why": "p. 87-89: 'ex-piate' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0085",
+  "find": "deliver ance",
+  "replace": "deliverance",
+  "why": "p. 87-89: 'deliver-ance' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0085",
+  "find": "bless ed",
+  "replace": "blessed",
+  "why": "p. 87-89: 'bless-ed' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0085",
+  "find": "Eor this reason",
+  "replace": "For this reason",
+  "why": "p. 87: OCR 'Eor' for 'For'. Checked against the page image."
+ },
+ {
+  "passage": "0085",
+  "find": "is denied with",
+  "replace": "is defiled with",
+  "why": "p. 88: OCR 'denied' for 'defiled'. Checked against the page image."
+ },
+ {
+  "passage": "0085",
+  "find": "<fec.",
+  "replace": "&c.",
+  "why": "p. 88: OCR '<fec' for '&c'. Checked against the page image."
+ },
+ {
+  "passage": "0085",
+  "find": "(cap. iy.)",
+  "replace": "(cap. iv.)",
+  "why": "p. 88: OCR 'iy' for 'iv'. Checked against the page image."
+ },
+ {
+  "passage": "0085",
+  "find": "he is.\"'",
+  "replace": "he is.\"",
+  "why": "p. 88: footnote mark after the quotation removed. Checked against the page image."
+ },
+ {
+  "passage": "0086",
+  "find": "ahnsdeeds",
+  "replace": "almsdeeds",
+  "why": "p. 89: OCR 'ahnsdeeds' for 'almsdeeds'. Checked against the page image."
+ },
+ {
+  "passage": "0086",
+  "find": "stancleth",
+  "replace": "standeth",
+  "why": "p. 89: OCR 'stancleth' for 'standeth'. Checked against the page image."
+ },
+ {
+  "passage": "0086",
+  "find": "Keflect",
+  "replace": "Reflect",
+  "why": "p. 89: OCR 'K' for 'R'. Checked against the page image."
+ },
+ {
+  "passage": "0086",
+  "find": "in finite",
+  "replace": "infinite",
+  "why": "p. 89: 'in-finite' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0087",
+  "find": "be fore",
+  "replace": "before",
+  "why": "p. 89: 'be-fore' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0087",
+  "find": "gearcheth",
+  "replace": "searcheth",
+  "why": "p. 89: OCR 'gearcheth' for 'searcheth'. Checked against the page image."
+ },
+ {
+  "passage": "0087",
+  "find": "and it he shall",
+  "replace": "and if he shall",
+  "why": "p. 89: OCR 'it' for 'if'. Checked against the page image."
+ },
+ {
+  "passage": "0087",
+  "find": "ex ult",
+  "replace": "exult",
+  "why": "p. 90-91: 'ex-ult' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0087",
+  "find": "par take",
+  "replace": "partake",
+  "why": "p. 90-91: 'par-take' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0087",
+  "find": "Sa crament",
+  "replace": "Sacrament",
+  "why": "p. 90-91: 'Sa-crament' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0087",
+  "find": "Sundaj^s",
+  "replace": "Sundays",
+  "why": "p. 90: OCR 'Sundaj^s' for 'Sundays'. Checked against the page image."
+ },
+ {
+  "passage": "0088",
+  "find": "Eucha rist",
+  "replace": "Eucharist",
+  "why": "p. 91-92: 'Eucha-rist' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0088",
+  "find": "conde scension",
+  "replace": "condescension",
+  "why": "p. 91-92: 'conde-scension' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0088",
+  "find": "re ceived",
+  "replace": "received",
+  "why": "p. 91-92: 're-ceived' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0088",
+  "find": "them selves",
+  "replace": "themselves",
+  "why": "p. 91-92: 'them-selves' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0088",
+  "find": "inflamed: '' He burned",
+  "replace": "inflamed: \" He burned",
+  "why": "p. 91: opening double mark read as two singles. Checked against the page image."
+ },
+ {
+  "passage": "0088",
+  "find": "chanty",
+  "replace": "charity",
+  "why": "p. 91: OCR 'chanty' for 'charity'. Checked against the page image."
+ },
+ {
+  "passage": "0088",
+  "find": "raptures.\"\"\"",
+  "replace": "raptures.\"",
+  "why": "p. 92: footnote mark after the closing quotation read as extra marks; removed. Checked against the page image."
+ },
+ {
+  "passage": "0088",
+  "find": "fix then: atten tion",
+  "replace": "fix their attention",
+  "why": "p. 92: OCR 'then:' for 'their'; 'atten-tion' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0088",
+  "find": "ON TIIE SACRAMENT",
+  "replace": "ON THE SACRAMENT",
+  "why": "p. 92: OCR 'TIIE' for 'THE'. Checked against the page image."
+ },
+ {
+  "passage": "0088",
+  "find": "THE sacrament ot Penance",
+  "replace": "The sacrament of Penance",
+  "why": "p. 92: chapter's first word in small capitals, normal case; 'ot' is a broken 'f' in print, read 'of'. Checked against the page image."
+ },
+ {
+  "passage": "0088",
+  "find": "sacrament— contri tion",
+  "replace": "sacrament—contrition",
+  "why": "p. 92: 'contri-tion' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0088",
+  "find": "consi der",
+  "replace": "consider",
+  "why": "p. 92: 'consi-der' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0088",
+  "find": "satisiaction",
+  "replace": "satisfaction",
+  "why": "p. 92: OCR 'satisiaction' for 'satisfaction'. Checked against the page image."
+ },
+ {
+  "passage": "0089",
+  "find": "pro phet",
+  "replace": "prophet",
+  "why": "p. 92-94: 'pro-phet' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0089",
+  "find": "He brews",
+  "replace": "Hebrews",
+  "why": "p. 92-94: 'He-brews' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0089",
+  "find": "in ward",
+  "replace": "inward",
+  "why": "p. 92-94: 'in-ward' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0089",
+  "find": "compari son",
+  "replace": "comparison",
+  "why": "p. 92-94: 'compari-son' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0089",
+  "find": "lamen tations",
+  "replace": "lamentations",
+  "why": "p. 92-94: 'lamen-tations' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0089",
+  "find": "Ser mon",
+  "replace": "Sermon",
+  "why": "p. 92-94: 'Ser-mon' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0089",
+  "find": "pain ful",
+  "replace": "painful",
+  "why": "p. 92-94: 'pain-ful' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0089",
+  "find": "•and not",
+  "replace": "and not",
+  "why": "p. 92: stray bullet. Checked against the page image."
+ },
+ {
+  "passage": "0089",
+  "find": "Wo must",
+  "replace": "We must",
+  "why": "p. 93: OCR 'Wo' for 'We'. Checked against the page image."
+ },
+ {
+  "passage": "0089",
+  "find": "Thcodoret",
+  "replace": "Theodoret",
+  "why": "p. 93: OCR 'Thcodoret' for 'Theodoret'. Checked against the page image."
+ },
+ {
+  "passage": "0090",
+  "find": "true con trition",
+  "replace": "true contrition",
+  "why": "p. 94-95: 'con-trition' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0090",
+  "find": "to con fession",
+  "replace": "to confession",
+  "why": "p. 94-95: 'con-fession' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0090",
+  "find": "sur rounded",
+  "replace": "surrounded",
+  "why": "p. 94-95: 'sur-rounded' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0090",
+  "find": "bene fits",
+  "replace": "benefits",
+  "why": "p. 94-95: 'bene-fits' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0090",
+  "find": "sweet ness",
+  "replace": "sweetness",
+  "why": "p. 94-95: 'sweet-ness' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0090",
+  "find": "misera ble",
+  "replace": "miserable",
+  "why": "p. 94-95: 'misera-ble' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0090",
+  "find": "burn ings",
+  "replace": "burnings",
+  "why": "p. 94-95: 'burn-ings' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0090",
+  "find": "considera tions",
+  "replace": "considerations",
+  "why": "p. 94-95: 'considera-tions' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0090",
+  "find": "0 how great",
+  "replace": "O how great",
+  "why": "p. 94: OCR zero for 'O'. Checked against the page image."
+ },
+ {
+  "passage": "0090",
+  "find": "captivity ol",
+  "replace": "captivity of",
+  "why": "p. 95: OCR 'ol' for 'of'. Checked against the page image."
+ },
+ {
+  "passage": "0090",
+  "find": "ingratitude ^of",
+  "replace": "ingratitude of",
+  "why": "p. 95: stray '^'. Checked against the page image."
+ },
+ {
+  "passage": "0091",
+  "find": "ex cite",
+  "replace": "excite",
+  "why": "p. 95: 'ex-cite' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0091",
+  "find": "en tered",
+  "replace": "entered",
+  "why": "p. 95: 'en-tered' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0091",
+  "find": "pos sessed",
+  "replace": "possessed",
+  "why": "p. 95: 'pos-sessed' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0091",
+  "find": "bitterly. ' ' Magdalen",
+  "replace": "bitterly.\" Magdalen",
+  "why": "p. 96: closing double mark read as two singles. Checked against the page image."
+ },
+ {
+  "passage": "0091",
+  "find": "tears, ^and",
+  "replace": "tears, and",
+  "why": "p. 96: stray '^'. Checked against the page image."
+ },
+ {
+  "passage": "0092",
+  "find": "negli gently",
+  "replace": "negligently",
+  "why": "p. 96-97: 'negli-gently' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0092",
+  "find": "gene rally",
+  "replace": "generally",
+  "why": "p. 96-97: 'gene-rally' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0092",
+  "find": "Com mandments",
+  "replace": "Commandments",
+  "why": "p. 96-97: 'Com-mandments' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0092",
+  "find": "cir cumstances",
+  "replace": "circumstances",
+  "why": "p. 96-97: 'cir-cumstances' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0092",
+  "find": "excommunica tion",
+  "replace": "excommunication",
+  "why": "p. 96-97: 'excommunica-tion' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0092",
+  "find": "har lot",
+  "replace": "harlot",
+  "why": "p. 96-97: 'har-lot' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0092",
+  "find": "forni cation",
+  "replace": "fornication",
+  "why": "p. 96-97: 'forni-cation' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0092",
+  "find": "Him self",
+  "replace": "Himself",
+  "why": "p. 96-97: 'Him-self' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0092",
+  "find": "good con fession",
+  "replace": "good confession",
+  "why": "p. 96-97: 'con-fession' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0092",
+  "find": "his con science",
+  "replace": "his conscience",
+  "why": "p. 96-97: 'con-science' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0092",
+  "find": "after wards",
+  "replace": "afterwards",
+  "why": "p. 96-97: 'after-wards' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0092",
+  "find": "absolu tion",
+  "replace": "absolution",
+  "why": "p. 96-97: 'absolu-tion' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0092",
+  "find": "guilty 01 it",
+  "replace": "guilty of it",
+  "why": "p. 96: OCR '01' for 'of' (a broken 'f' in print). Checked against the page image."
+ },
+ {
+  "passage": "0092",
+  "find": "others — • and",
+  "replace": "others — and",
+  "why": "p. 97: stray bullet. Checked against the page image."
+ },
+ {
+  "passage": "0092",
+  "find": "\"penance'*",
+  "replace": "\"penance\"",
+  "why": "p. 97: closing double mark misread. Checked against the page image."
+ },
+ {
+  "passage": "0093",
+  "find": "re membered",
+  "replace": "remembered",
+  "why": "p. 97-98: 're-membered' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0093",
+  "find": "en joined",
+  "replace": "enjoined",
+  "why": "p. 97-98: 'en-joined' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0093",
+  "find": "gar ments",
+  "replace": "garments",
+  "why": "p. 97-98: 'gar-ments' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0093",
+  "find": "how ever",
+  "replace": "however",
+  "why": "p. 97-98: 'how-ever' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0093",
+  "find": "penancesgcon-tinued",
+  "replace": "penances continued",
+  "why": "p. 97-98: the signature '8' at the page foot ran into 'penances'; 'con-tinued' broken at the page end, joined. Checked against the page image."
+ },
+ {
+  "passage": "0093",
+  "find": "Fotamius",
+  "replace": "Potamius",
+  "why": "p. 98: OCR 'F' for 'P'. Checked against the page image."
+ },
+ {
+  "passage": "0094",
+  "find": "em brace",
+  "replace": "embrace",
+  "why": "p. 99: 'em-brace' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0094",
+  "find": "Or ders",
+  "replace": "Orders",
+  "why": "p. 99: 'Or-ders' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0094",
+  "find": ";TIIE FOURTEENTH PRECEPT, ON THE\n\nSACRAMENT OF HOLY ORDERS.",
+  "replace": "THE FOURTEENTH PRECEPT, ON THE SACRAMENT OF HOLY ORDERS.",
+  "why": "p. 99: stray ';' and OCR 'TIIE'; chapter title split over two lines in print, joined into one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0094",
+  "find": "THE two Sacraments",
+  "replace": "The two Sacraments",
+  "why": "p. 99: chapter's first word in small capitals; normal case. Checked against the page image."
+ },
+ {
+  "passage": "0094",
+  "find": "all Christians:",
+  "replace": "all christians:",
+  "why": "p. 99: print has lower-case 'christians'. Checked against the page image."
+ },
+ {
+  "passage": "0094",
+  "find": "happy. death",
+  "replace": "happy death",
+  "why": "p. 99: stray full stop (a speck at the line start). Checked against the page image."
+ },
+ {
+  "passage": "0095",
+  "find": "dis charge",
+  "replace": "discharge",
+  "why": "p. 100: 'dis-charge' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0095",
+  "find": "ho nours",
+  "replace": "honours",
+  "why": "p. 100: 'ho-nours' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0095",
+  "find": "re peat",
+  "replace": "repeat",
+  "why": "p. 100: 're-peat' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0095",
+  "find": "inheri tance",
+  "replace": "inheritance",
+  "why": "p. 100: 'inheri-tance' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0095",
+  "find": "say ing",
+  "replace": "saying",
+  "why": "p. 100: 'say-ing' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0095",
+  "find": "accord ing",
+  "replace": "according",
+  "why": "p. 100: 'accord-ing' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0095",
+  "find": "holi ness",
+  "replace": "holiness",
+  "why": "p. 100: 'holi-ness' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0095",
+  "find": "truth/' (chap",
+  "replace": "truth.\" (chap",
+  "why": "p. 100: OCR '/'' for full stop and closing double mark. Checked against the page image."
+ },
+ {
+  "passage": "0096",
+  "find": "per fection",
+  "replace": "perfection",
+  "why": "p. 101-102: 'per-fection' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0096",
+  "find": "re quired",
+  "replace": "required",
+  "why": "p. 101-102: 're-quired' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0096",
+  "find": "re nounces",
+  "replace": "renounces",
+  "why": "p. 101-102: 're-nounces' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0096",
+  "find": "pos sess God",
+  "replace": "possess God",
+  "why": "p. 101-102: 'pos-sess' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0096",
+  "find": "pos sessed",
+  "replace": "possessed",
+  "why": "p. 101-102: 'pos-sessed' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0096",
+  "find": "his whole inhe ritance",
+  "replace": "his whole inheritance",
+  "why": "p. 101-102: 'inhe-ritance' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0096",
+  "find": "and inhe ritance to",
+  "replace": "and inheritance to",
+  "why": "p. 101-102: 'inhe-ritance' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0096",
+  "find": "my inhe ritance to me",
+  "replace": "my inheritance to me",
+  "why": "p. 101-102: 'inhe-ritance' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0096",
+  "find": "pray ing",
+  "replace": "praying",
+  "why": "p. 101-102: 'pray-ing' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0096",
+  "find": "Thy self",
+  "replace": "Thyself",
+  "why": "p. 101-102: 'Thy-self' line-end hyphenation left as a space; joined. Checked against the page image."
+ },
+ {
+  "passage": "0096",
+  "find": "alone! \"This is",
+  "replace": "alone! This is",
+  "why": "p. 101: stray opening mark before 'This'. Checked against the page image."
+ },
+ {
+  "passage": "0096",
+  "find": "my cup/'",
+  "replace": "my cup.\"",
+  "why": "p. 101: OCR '/'' for full stop and closing double mark. Checked against the page image."
+ },
+ {
+  "passage": "0096",
+  "find": "\"Wherefore, the general",
+  "replace": "Wherefore, the general",
+  "why": "p. 102: stray opening mark before 'Wherefore'. Checked against the page image."
+ },
+ {
+  "passage": "0096",
+  "find": "my God'!",
+  "replace": "my God!",
+  "why": "p. 102: stray mark. Checked against the page image."
+ },
+ {
+  "passage": "0096",
+  "find": "can tope for",
+  "replace": "can hope for",
+  "why": "p. 102: OCR 'tope' for 'hope'. Checked against the page image."
+ },
+ {
+  "passage": "0097",
+  "find": "ex plain",
+  "replace": "explain",
+  "why": "p. 102: 'ex-plain' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0097",
+  "find": "KX^OS",
+  "replace": "κληρὸς",
+  "why": "p. 102: Greek word garbled by OCR; restored as printed (κληρὸς, with the grave accent the print shows). Checked against the page image."
+ },
+ {
+  "passage": "0098",
+  "find": "ap proves",
+  "replace": "approves",
+  "why": "p. 103: 'ap-proves' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0098",
+  "find": "pro ceeds",
+  "replace": "proceeds",
+  "why": "p. 103: 'pro-ceeds' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0098",
+  "find": "minis ters",
+  "replace": "ministers",
+  "why": "p. 103: 'minis-ters' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0098",
+  "find": "posses sors",
+  "replace": "possessors",
+  "why": "p. 103: 'posses-sors' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0099",
+  "find": "ac cording",
+  "replace": "according",
+  "why": "p. 104: 'ac-cording' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0099",
+  "find": "holiness of troth",
+  "replace": "holiness of truth",
+  "why": "p. 104: OCR \"troth\" for \"truth\". Checked against the page image."
+ },
+ {
+  "passage": "0100",
+  "find": "atten tion",
+  "replace": "attention",
+  "why": "p. 104: 'atten-tion' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0100",
+  "find": "im proper",
+  "replace": "improper",
+  "why": "p. 104: 'im-proper' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0100",
+  "find": "I Lave often",
+  "replace": "I have often",
+  "why": "p. 104: OCR \"Lave\" for \"have\". Checked against the page image."
+ },
+ {
+  "passage": "0100",
+  "find": "devo tion",
+  "replace": "devotion",
+  "why": "p. 105: 'devo-tion' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0100",
+  "find": "believ ing",
+  "replace": "believing",
+  "why": "p. 105: 'believ-ing' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0100",
+  "find": "possi ble",
+  "replace": "possible",
+  "why": "p. 105: 'possi-ble' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0100",
+  "find": "specta cle",
+  "replace": "spectacle",
+  "why": "p. 105: 'specta-cle' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0100",
+  "find": "sur rounded",
+  "replace": "surrounded",
+  "why": "p. 105: 'sur-rounded' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0100",
+  "find": "thereon.\"\"' This",
+  "replace": "thereon.\" This",
+  "why": "p. 105: foot-note call \"*\" read as quote marks; removed (note \"Lib. vi. De Sacerdotio.\" left out by rule). Checked against the page image."
+ },
+ {
+  "passage": "0100",
+  "find": "do? 0! what",
+  "replace": "do? O! what",
+  "why": "p. 105: OCR \"0\" for \"O\". Checked against the page image."
+ },
+ {
+  "passage": "0100",
+  "find": "the eves of",
+  "replace": "the eyes of",
+  "why": "p. 105: OCR \"eves\" for \"eyes\". Checked against the page image."
+ },
+ {
+  "passage": "0100",
+  "find": "of fered",
+  "replace": "offered",
+  "why": "p. 106: 'of-fered' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0100",
+  "find": "preser ving",
+  "replace": "preserving",
+  "why": "p. 106: 'preser-ving' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0101",
+  "find": "THE sacrament of Matrimony",
+  "replace": "The sacrament of Matrimony",
+  "why": "p. 107: first word printed in capitals and small capitals; normal case. Checked against the page image."
+ },
+ {
+  "passage": "0101",
+  "find": "Augus tine",
+  "replace": "Augustine",
+  "why": "p. 107: 'Augus-tine' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0101",
+  "find": "asun der",
+  "replace": "asunder",
+  "why": "p. 108: 'asun-der' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0101",
+  "find": "attri butes",
+  "replace": "attributes",
+  "why": "p. 108: 'attri-butes' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0101",
+  "find": "(chap, xix.)",
+  "replace": "(chap. xix.)",
+  "why": "p. 108: OCR comma for the full stop in \"chap.\". Checked against the page image."
+ },
+ {
+  "passage": "0102",
+  "find": "sacra ment",
+  "replace": "sacrament",
+  "why": "p. 108: 'sacra-ment' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0102",
+  "find": "Sacra ment",
+  "replace": "Sacrament",
+  "why": "p. 108: 'Sacra-ment' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0102",
+  "find": "the 'people of God",
+  "replace": "the people of God",
+  "why": "p. 108: a speck before \"people\" read as a single quote; removed. Checked against the page image."
+ },
+ {
+  "passage": "0103",
+  "find": "mar ried",
+  "replace": "married",
+  "why": "p. 109: 'mar-ried' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0104",
+  "find": "peo ple",
+  "replace": "people",
+  "why": "p. 110: 'peo-ple' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0104",
+  "find": "edu cation",
+  "replace": "education",
+  "why": "p. 110: 'edu-cation' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0104",
+  "find": "neces saries",
+  "replace": "necessaries",
+  "why": "p. 110: 'neces-saries' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0104",
+  "find": "His tory",
+  "replace": "History",
+  "why": "p. 110: 'His-tory' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0104",
+  "find": "fore told",
+  "replace": "foretold",
+  "why": "p. 110: 'fore-told' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0104",
+  "find": "offer ings",
+  "replace": "offerings",
+  "why": "p. 110: 'offer-ings' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0104",
+  "find": "12, <fcc.)",
+  "replace": "12, &c.)",
+  "why": "p. 110: \"&c.\" misread as \"<fcc.\". Checked against the page image."
+ },
+ {
+  "passage": "0104",
+  "find": "and Hell himself",
+  "replace": "and Heli himself",
+  "why": "p. 110: OCR \"Hell\" for \"Heli\". Checked against the page image."
+ },
+ {
+  "passage": "0104",
+  "find": "Where fore",
+  "replace": "Wherefore",
+  "why": "p. 110: 'Where-fore' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0104",
+  "find": "mise rably",
+  "replace": "miserably",
+  "why": "p. 110: 'mise-rably' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0104",
+  "find": "be came",
+  "replace": "became",
+  "why": "p. 110: 'be-came' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0104",
+  "find": "sin? Iruly,",
+  "replace": "sin? Truly,",
+  "why": "p. 110: OCR \"Iruly\" for \"Truly\". Checked against the page image."
+ },
+ {
+  "passage": "0104",
+  "find": "horri ble",
+  "replace": "horrible",
+  "why": "p. 111: 'horri-ble' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0104",
+  "find": "chil dren",
+  "replace": "children",
+  "why": "p. 111: 'chil-dren' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0105",
+  "find": "Hus bands",
+  "replace": "Husbands",
+  "why": "p. 111: 'Hus-bands' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0105",
+  "find": "glo rious",
+  "replace": "glorious",
+  "why": "p. 111: 'glo-rious' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0105",
+  "find": "sub ject",
+  "replace": "subject",
+  "why": "p. 111: 'sub-ject' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0105",
+  "find": "con-eludes",
+  "replace": "concludes",
+  "why": "p. 111–112: \"con-/cludes\" broken at a line end and misread; joined and corrected. Checked against the page image."
+ },
+ {
+  "passage": "0105",
+  "find": "consi dered",
+  "replace": "considered",
+  "why": "p. 112: 'consi-dered' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0106",
+  "find": "St. Paul's words..First",
+  "replace": "St. Paul's words. First",
+  "why": "p. 112: doubled full stop; print has one. Checked against the page image."
+ },
+ {
+  "passage": "0106",
+  "find": "utili ty",
+  "replace": "utility",
+  "why": "p. 112: 'utili-ty' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0106",
+  "find": "de siring",
+  "replace": "desiring",
+  "why": "p. 112: 'de-siring' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0106",
+  "find": "un wise",
+  "replace": "unwise",
+  "why": "p. 112: 'un-wise' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0106",
+  "find": "con cupiscence",
+  "replace": "concupiscence",
+  "why": "p. 112: 'con-cupiscence' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0106",
+  "find": "might sanctity it",
+  "replace": "might sanctify it",
+  "why": "p. 113: OCR \"sanctity\" for \"sanctify\". Checked against the page image."
+ },
+ {
+  "passage": "0106",
+  "find": "per petual",
+  "replace": "perpetual",
+  "why": "p. 113: 'per-petual' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0106",
+  "find": "prophet Jercmias",
+  "replace": "prophet Jeremias",
+  "why": "p. 113: OCR \"Jercmias\" for \"Jeremias\". Checked against the page image."
+ },
+ {
+  "passage": "0106",
+  "find": "signi fying",
+  "replace": "signifying",
+  "why": "p. 113: 'signi-fying' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0107",
+  "find": "Jeza-bel",
+  "replace": "Jezabel",
+  "why": "p. 113: \"Jeza-/bel\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0108",
+  "find": "old man,\" cfec.",
+  "replace": "old man,\" &c.",
+  "why": "p. 114: \"&c.\" misread as \"cfec.\". Checked against the page image."
+ },
+ {
+  "passage": "0108",
+  "find": "sub jection",
+  "replace": "subjection",
+  "why": "p. 114: 'sub-jection' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0108",
+  "find": "con tinually",
+  "replace": "continually",
+  "why": "p. 114: 'con-tinually' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0108",
+  "find": "in retuni by",
+  "replace": "in return by",
+  "why": "p. 114: OCR \"retuni\" for \"return\". Checked against the page image."
+ },
+ {
+  "passage": "0108",
+  "find": "con cubine",
+  "replace": "concubine",
+  "why": "p. 114: 'con-cubine' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0108",
+  "find": "iii. 1 6.)",
+  "replace": "iii. 16.)",
+  "why": "p. 114: stray space in \"16\". Checked against the page image."
+ },
+ {
+  "passage": "0108",
+  "find": "to God.'*",
+  "replace": "to God.",
+  "why": "p. 115: foot-note call \"*\" (note \"See St. Augustine's \"Confessions.\"\" left out by rule) and a stray quote removed. Checked against the page image."
+ },
+ {
+  "passage": "0109",
+  "find": "ON THE SACRA\n\nMENT OF EXTREME UNCTION",
+  "replace": "ON THE SACRAMENT OF EXTREME UNCTION",
+  "why": "p. 115: chapter title split over two lines (\"SACRA-/MENT\"); joined into one paragraph, as printed (no final stop in print). Checked against the page image."
+ },
+ {
+  "passage": "0109",
+  "find": "THERE now remains",
+  "replace": "There now remains",
+  "why": "p. 115: first word printed in capitals and small capitals; normal case. Checked against the page image."
+ },
+ {
+  "passage": "0109",
+  "find": "care fully",
+  "replace": "carefully",
+  "why": "p. 115: 'care-fully' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0110",
+  "find": "conse quence",
+  "replace": "consequence",
+  "why": "p. 116: 'conse-quence' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0110",
+  "find": "em braces",
+  "replace": "embraces",
+  "why": "p. 116: 'em-braces' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0110",
+  "find": "de rived",
+  "replace": "derived",
+  "why": "p. 116: 'de-rived' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0111",
+  "find": "griev ous",
+  "replace": "grievous",
+  "why": "p. 117: 'griev-ous' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0111",
+  "find": "Epistle, •vyhich contains",
+  "replace": "Epistle, which contains",
+  "why": "p. 117: \"which\" garbled by a speck (\"•vyhich\"). Checked against the page image."
+ },
+ {
+  "passage": "0111",
+  "find": "impossi ble",
+  "replace": "impossible",
+  "why": "p. 117: 'impossi-ble' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0111",
+  "find": "ob ject",
+  "replace": "object",
+  "why": "p. 117: 'ob-ject' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0111",
+  "find": "(chap, xxxi.)",
+  "replace": "(chap. xxxi.)",
+  "why": "p. 117: OCR comma for the full stop in \"chap.\". Checked against the page image."
+ },
+ {
+  "passage": "0111",
+  "find": "this ^means",
+  "replace": "this means",
+  "why": "p. 117: stray caret before \"means\". Checked against the page image."
+ },
+ {
+  "passage": "0111",
+  "find": "in tended",
+  "replace": "intended",
+  "why": "p. 117: 'in-tended' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0111",
+  "find": "ima gined",
+  "replace": "imagined",
+  "why": "p. 118: 'ima-gined' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0112",
+  "find": "to look fit them",
+  "replace": "to look at them",
+  "why": "p. 118: OCR \"fit\" for \"at\". Checked against the page image."
+ },
+ {
+  "passage": "0112",
+  "find": "husbands the j speaks",
+  "replace": "husbands the apostle speaks",
+  "why": "p. 119: \"apostle\" (damaged in print but legible) read as \"j\". Checked against the page image."
+ },
+ {
+  "passage": "0112",
+  "find": "pos sess",
+  "replace": "possess",
+  "why": "p. 119: 'pos-sess' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0112",
+  "find": "concu piscence",
+  "replace": "concupiscence",
+  "why": "p. 119: 'concu-piscence' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0113",
+  "find": "dili gently",
+  "replace": "diligently",
+  "why": "p. 119: 'dili-gently' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0113",
+  "find": "there fore",
+  "replace": "therefore",
+  "why": "p. 119: 'there-fore' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0113",
+  "find": "further: \"' Behold",
+  "replace": "further: \" Behold",
+  "why": "p. 119: stray single quote after the opening double mark. Checked against the page image."
+ },
+ {
+  "passage": "0113",
+  "find": "diffi cult",
+  "replace": "difficult",
+  "why": "p. 120: 'diffi-cult' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0113",
+  "find": "immedi ately",
+  "replace": "immediately",
+  "why": "p. 120: 'immedi-ately' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0113",
+  "find": "multi tude",
+  "replace": "multitude",
+  "why": "p. 120: 'multi-tude' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0113",
+  "find": "impi ous",
+  "replace": "impious",
+  "why": "p. 120: 'impi-ous' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0113",
+  "find": "blas phemy",
+  "replace": "blasphemy",
+  "why": "p. 120: 'blas-phemy' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0113",
+  "find": "\" 0 Lord, deliver",
+  "replace": "\" O Lord, deliver",
+  "why": "p. 121: OCR \"0\" for \"O\". Checked against the page image."
+ },
+ {
+  "passage": "0113",
+  "find": "indivi duals",
+  "replace": "individuals",
+  "why": "p. 121: 'indivi-duals' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0113",
+  "find": "ob scure",
+  "replace": "obscure",
+  "why": "p. 121: 'ob-scure' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0113",
+  "find": "a dececitful tongue",
+  "replace": "a deceitful tongue",
+  "why": "p. 121: misprint \"dececitful\" in print (extra letter); corrected to \"deceitful\". Checked against the page image."
+ },
+ {
+  "passage": "0113",
+  "find": "com pares",
+  "replace": "compares",
+  "why": "p. 121: 'com-pares' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0113",
+  "find": "sharp ened",
+  "replace": "sharpened",
+  "why": "p. 121: 'sharp-ened' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0113",
+  "find": "heaven —.lightning",
+  "replace": "heaven — lightning",
+  "why": "p. 121: stray full stop after the dash. Checked against the page image."
+ },
+ {
+  "passage": "0113",
+  "find": "deceit ful",
+  "replace": "deceitful",
+  "why": "p. 122: 'deceit-ful' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0113",
+  "find": "such, that 110 evil",
+  "replace": "such, that no evil",
+  "why": "p. 122: OCR \"110\" for \"no\". Checked against the page image."
+ },
+ {
+  "passage": "0114",
+  "find": "wicked Doe'g the",
+  "replace": "wicked Doëg the",
+  "why": "p. 122: \"Doëg\" (diaeresis in print) misread as \"Doe'g\". Checked against the page image."
+ },
+ {
+  "passage": "0114",
+  "find": "impos ture",
+  "replace": "imposture",
+  "why": "p. 122: 'impos-ture' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0114",
+  "find": "that^ not only",
+  "replace": "that not only",
+  "why": "p. 122: stray caret. Checked against the page image."
+ },
+ {
+  "passage": "0114",
+  "find": "ani mals",
+  "replace": "animals",
+  "why": "p. 122: 'ani-mals' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0114",
+  "find": "0_f this wicked",
+  "replace": "Of this wicked",
+  "why": "p. 122: \"Of\" misread as \"0_f\". Checked against the page image."
+ },
+ {
+  "passage": "0114",
+  "find": "of Doiig, it",
+  "replace": "of Doëg, it",
+  "why": "p. 122: \"Doëg\" misread as \"Doiig\". Checked against the page image."
+ },
+ {
+  "passage": "0114",
+  "find": "spoke _ in",
+  "replace": "spoke in",
+  "why": "p. 122: stray underscore. Checked against the page image."
+ },
+ {
+  "passage": "0115",
+  "find": "St. Mark:. When",
+  "replace": "St. Mark. When",
+  "why": "p. 122: stray colon before the full stop. Checked against the page image."
+ },
+ {
+  "passage": "0115",
+  "find": "be fore",
+  "replace": "before",
+  "why": "p. 123: 'be-fore' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0115",
+  "find": "request ing",
+  "replace": "requesting",
+  "why": "p. 123: 'request-ing' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0115",
+  "find": "inno cent",
+  "replace": "innocent",
+  "why": "p. 123: 'inno-cent' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0115",
+  "find": "precur sor",
+  "replace": "precursor",
+  "why": "p. 123: 'precur-sor' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0115",
+  "find": "pro phet",
+  "replace": "prophet",
+  "why": "p. 123: 'pro-phet' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0115",
+  "find": "with out",
+  "replace": "without",
+  "why": "p. 123: 'with-out' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0115",
+  "find": "judg ment",
+  "replace": "judgment",
+  "why": "p. 123: 'judg-ment' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0115",
+  "find": "emperor Gains,",
+  "replace": "emperor Caius,",
+  "why": "p. 123: OCR \"Gains\" for \"Caius\". Checked against the page image."
+ },
+ {
+  "passage": "0115",
+  "find": "perpe tual",
+  "replace": "perpetual",
+  "why": "p. 123: 'perpe-tual' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0116",
+  "find": "Da vid",
+  "replace": "David",
+  "why": "p. 124: 'Da-vid' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0116",
+  "find": "evil wrords, and not only a.gainst",
+  "replace": "evil words, and not only against",
+  "why": "p. 124: OCR debris in \"words\" and \"against\". Checked against the page image."
+ },
+ {
+  "passage": "0116",
+  "find": "de sires",
+  "replace": "desires",
+  "why": "p. 124: 'de-sires' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0117",
+  "find": "de sirous",
+  "replace": "desirous",
+  "why": "p. 125: 'de-sirous' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0117",
+  "find": "com mences",
+  "replace": "commences",
+  "why": "p. 125: 'com-mences' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0117",
+  "find": "and thoughts,, to",
+  "replace": "and thoughts, to",
+  "why": "p. 125: doubled comma; print has one. Checked against the page image."
+ },
+ {
+  "passage": "0118",
+  "find": "utter ing",
+  "replace": "uttering",
+  "why": "p. 125: 'utter-ing' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0118",
+  "find": "plea sure",
+  "replace": "pleasure",
+  "why": "p. 125: 'plea-sure' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0118",
+  "find": "good. ISow no words",
+  "replace": "good. Now no words",
+  "why": "p. 125: OCR \"ISow\" for \"Now\". Checked against the page image."
+ },
+ {
+  "passage": "0118",
+  "find": "for such asr sertipns make",
+  "replace": "for such assertions make",
+  "why": "p. 125–126: \"as-/sertions\" broken at a line end and garbled; joined and corrected. Checked against the page image."
+ },
+ {
+  "passage": "0118",
+  "find": "lis tened",
+  "replace": "listened",
+  "why": "p. 126: 'lis-tened' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0118",
+  "find": "cha rity",
+  "replace": "charity",
+  "why": "p. 126: 'cha-rity' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0118",
+  "find": "accord ing",
+  "replace": "according",
+  "why": "p. 126: 'accord-ing' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0118",
+  "find": "dining-table: — •",
+  "replace": "dining-table:—",
+  "why": "p. 126: stray bullet after the dash removed. Checked against the page image."
+ },
+ {
+  "passage": "0118",
+  "find": "\" Quisquis amat dictis absentftm rodero vitam,\n\nHanc mensam iiidignam noverit esse sibi.\"* The third",
+  "replace": "\" Quisquis amat dictis absentûm rodere vitam, Hanc mensam indignam noverit esse sibi.\"\n\nThe third",
+  "why": "p. 126: two-line Latin couplet (set as a display) split into two paragraphs and garbled (\"absentûm\", \"rodere\", \"indignam\"); joined into one paragraph; foot-note call \"*\" removed (the English verse foot-note left out by rule); \"The third species\" begins a new line after the display. Checked against the page image."
+ },
+ {
+  "passage": "0118",
+  "find": "no thing",
+  "replace": "nothing",
+  "why": "p. 126: 'no-thing' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0119",
+  "find": "salu tary",
+  "replace": "salutary",
+  "why": "p. 126: 'salu-tary' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0119",
+  "find": "las civious",
+  "replace": "lascivious",
+  "why": "p. 127: 'las-civious' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0119",
+  "find": "ex presses",
+  "replace": "expresses",
+  "why": "p. 127: 'ex-presses' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0119",
+  "find": "thy father, &c My son",
+  "replace": "thy father, &c.......My son",
+  "why": "p. 127: the printed row of dots after \"&c\" was lost; restored (seven dots, as printed). Checked against the page image."
+ },
+ {
+  "passage": "0119",
+  "find": "own souls.'* (chap.",
+  "replace": "own souls.\" (chap.",
+  "why": "p. 127: closing double mark misread as a single quote and a stray \"*\". Checked against the page image."
+ },
+ {
+  "passage": "0119",
+  "find": "ad vice",
+  "replace": "advice",
+  "why": "p. 127: 'ad-vice' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0119",
+  "find": "words of pur Lord",
+  "replace": "words of our Lord",
+  "why": "p. 127: OCR \"pur\" for \"our\". Checked against the page image."
+ },
+ {
+  "passage": "0119",
+  "find": "flowers are harm-",
+  "replace": "flowers are harmless",
+  "why": "p. 127: the last line \"less\" (of \"harm-/less\") was lost; restored. The print has no full stop after it. Checked against the page image."
+ },
+ {
+  "passage": "0120",
+  "find": "are two fold,",
+  "replace": "are two-fold,",
+  "why": "p. 128: \"two-/fold\" at a line end lost its hyphen; restored as \"two-fold\" (so printed on p. 107). Checked against the page image."
+ },
+ {
+  "passage": "0120",
+  "find": "drunkenness, etc.\"",
+  "replace": "drunkenness, &c.\"",
+  "why": "p. 128: print has \"&c.\", not \"etc.\". Checked against the page image."
+ },
+ {
+  "passage": "0120",
+  "find": "num bered",
+  "replace": "numbered",
+  "why": "p. 128: 'num-bered' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0120",
+  "find": "immo desty",
+  "replace": "immodesty",
+  "why": "p. 128: 'immo-desty' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0120",
+  "find": "witchcrafts, tfcc.\n\nMurders",
+  "replace": "witchcrafts, &c. ......Murders",
+  "why": "p. 128: \"&c.\" misread as \"tfcc.\"; the row of dots (six) opening the next line was lost and a false paragraph break put there; no indent in print, joined and dots restored. Checked against the page image."
+ },
+ {
+  "passage": "0120",
+  "find": "(Epistle to. Galatians",
+  "replace": "(Epistle to Galatians",
+  "why": "p. 128: a speck read as a full stop. Checked against the page image."
+ },
+ {
+  "passage": "0120",
+  "find": "drunken ness",
+  "replace": "drunkenness",
+  "why": "p. 129: 'drunken-ness' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0120",
+  "find": "de prive",
+  "replace": "deprive",
+  "why": "p. 129: 'de-prive' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0121",
+  "find": "Anti-phanes",
+  "replace": "Antiphanes",
+  "why": "p. 129: \"Anti-/phanes\" broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0121",
+  "find": "as serted",
+  "replace": "asserted",
+  "why": "p. 129: 'as-serted' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0121",
+  "find": "de prives",
+  "replace": "deprives",
+  "why": "p. 129: 'de-prives' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0121",
+  "find": "alms of tho rich",
+  "replace": "alms of the rich",
+  "why": "p. 129: OCR \"tho\" for \"the\". Checked against the page image."
+ },
+ {
+  "passage": "0121",
+  "find": "words of tho Apostle",
+  "replace": "words of the Apostle",
+  "why": "p. 130: OCR \"tho\" for \"the\". Checked against the page image."
+ },
+ {
+  "passage": "0121",
+  "find": "hun-grv",
+  "replace": "hungry",
+  "why": "p. 130: \"hun-/gry\" broken at a line end and misread; joined and corrected. Checked against the page image."
+ },
+ {
+  "passage": "0122",
+  "find": "vYe will now",
+  "replace": "We will now",
+  "why": "p. 130: OCR \"vYe\" for \"We\". Checked against the page image."
+ },
+ {
+  "passage": "0122",
+  "find": "her mits",
+  "replace": "hermits",
+  "why": "p. 130: 'her-mits' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0122",
+  "find": "men tions",
+  "replace": "mentions",
+  "why": "p. 130: 'men-tions' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0122",
+  "find": "Epistle-\" to Eustochius",
+  "replace": "Epistle to Eustochius",
+  "why": "p. 130: foot-note call \"*\" read as a dash and quote mark; removed (note \"De Custodiâ Virginitatis.\" left out by rule). Checked against the page image."
+ },
+ {
+  "passage": "0122",
+  "find": "he tella her",
+  "replace": "he tells her",
+  "why": "p. 130: OCR \"tella\" for \"tells\". Checked against the page image."
+ },
+ {
+  "passage": "0122",
+  "find": "Am brose",
+  "replace": "Ambrose",
+  "why": "p. 130: 'Am-brose' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0122",
+  "find": "Augus tine",
+  "replace": "Augustine",
+  "why": "p. 130: 'Augus-tine' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0122",
+  "find": "possi ble",
+  "replace": "possible",
+  "why": "p. 130: 'possi-ble' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0123",
+  "find": "on the sea shore",
+  "replace": "on the sea-shore",
+  "why": "p. 131: \"sea-/shore\" at a line end lost its hyphen; restored as \"sea-shore\". Checked against the page image."
+ },
+ {
+  "passage": "0123",
+  "find": "diffe rent",
+  "replace": "different",
+  "why": "p. 131: 'diffe-rent' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0123",
+  "find": "re joices",
+  "replace": "rejoices",
+  "why": "p. 131: 're-joices' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0123",
+  "find": "exhila rate",
+  "replace": "exhilarate",
+  "why": "p. 131: 'exhila-rate' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0124",
+  "find": "the wrorks of",
+  "replace": "the works of",
+  "why": "p. 131: OCR \"wrorks\" for \"works\". Checked against the page image."
+ },
+ {
+  "passage": "0124",
+  "find": "becometh saints/ ' Against",
+  "replace": "becometh saints.\" Against",
+  "why": "p. 132: closing double mark and full stop garbled (\"saints/ '\"). Checked against the page image."
+ },
+ {
+  "passage": "0124",
+  "find": "pre scribes",
+  "replace": "prescribes",
+  "why": "p. 132: 'pre-scribes' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0124",
+  "find": "infir mities",
+  "replace": "infirmities",
+  "why": "p. 132: 'infir-mities' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0124",
+  "find": "moderately ^ to",
+  "replace": "moderately to",
+  "why": "p. 132: stray caret. Checked against the page image."
+ },
+ {
+  "passage": "0124",
+  "find": "bleed the \"body",
+  "replace": "bleed the body",
+  "why": "p. 132: stray quote mark before \"body\". Checked against the page image."
+ },
+ {
+  "passage": "0124",
+  "find": "chas tise",
+  "replace": "chastise",
+  "why": "p. 132: 'chas-tise' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0124",
+  "find": "(1st Epistle to Corinth, chap.",
+  "replace": "(1st Epistle to Corinth. chap.",
+  "why": "p. 132: OCR comma for the full stop after \"Corinth\". Checked against the page image."
+ },
+ {
+  "passage": "0124",
+  "find": "de light",
+  "replace": "delight",
+  "why": "p. 132: 'de-light' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0124",
+  "find": "con cupiscences",
+  "replace": "concupiscences",
+  "why": "p. 133: 'con-cupiscences' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0124",
+  "find": "St^ Jerome",
+  "replace": "St. Jerome",
+  "why": "p. 133: OCR caret for the full stop in \"St.\". Checked against the page image."
+ },
+ {
+  "passage": "0125",
+  "find": "exercise the^body",
+  "replace": "exercise the body",
+  "why": "p. 133: stray caret. Checked against the page image."
+ },
+ {
+  "passage": "0125",
+  "find": "sub jects",
+  "replace": "subjects",
+  "why": "p. 133: 'sub-jects' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0125",
+  "find": "temp tations",
+  "replace": "temptations",
+  "why": "p. 133: 'temp-tations' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0125",
+  "find": "ex posed",
+  "replace": "exposed",
+  "why": "p. 133: 'ex-posed' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0125",
+  "find": "people put of the window",
+  "replace": "people out of the window",
+  "why": "p. 133: OCR \"put\" for \"out\". Checked against the page image."
+ },
+ {
+  "passage": "0125",
+  "find": "friends, tkc.",
+  "replace": "friends, &c.",
+  "why": "p. 133: \"&c.\" misread as \"tkc.\". Checked against the page image."
+ },
+ {
+  "passage": "0125",
+  "find": "the whole clay in",
+  "replace": "the whole day in",
+  "why": "p. 134: OCR \"clay\" for \"day\". Checked against the page image."
+ },
+ {
+  "passage": "0125",
+  "find": "other arts. 1 or our example",
+  "replace": "other arts. For our example",
+  "why": "p. 134: OCR \"1 or\" for \"For\". Checked against the page image."
+ },
+ {
+  "passage": "0125",
+  "find": "He miffht procure",
+  "replace": "He might procure",
+  "why": "p. 134: OCR \"miffht\" for \"might\". Checked against the page image."
+ },
+ {
+  "passage": "0125",
+  "find": "the Son ot a carpenter",
+  "replace": "the Son of a carpenter",
+  "why": "p. 134: OCR \"ot\" for \"of\". Checked against the page image."
+ },
+ {
+  "passage": "0125",
+  "find": "car penter",
+  "replace": "carpenter",
+  "why": "p. 134: 'car-penter' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0125",
+  "find": "the wisdom ot God",
+  "replace": "the wisdom of God",
+  "why": "p. 134: OCR \"ot\" for \"of\". Checked against the page image."
+ },
+ {
+  "passage": "0125",
+  "find": "be cause",
+  "replace": "because",
+  "why": "p. 134: 'be-cause' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0125",
+  "find": "if we wish- tor avoid",
+  "replace": "if we wish to avoid",
+  "why": "p. 134: specks (show-through) read as \"-\" and \"r\"; removed. Checked against the page image."
+ },
+ {
+  "passage": "0125",
+  "find": "avoid many sins.\n\nK1CHARDSON AND SON, PRINTERS, DERBY.",
+  "replace": "avoid many sins.",
+  "why": "p. 134: the printer's imprint at the foot of the last page is not Bellarmine's text (rule G); removed (Opus review)."
+ }
+]

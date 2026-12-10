@@ -4318,6 +4318,36 @@
   "collection": "church-fathers",
   "document_id": "ef7fc070-dae9-5ac1-8186-80c52d9b93a8",
   "title": "The Ecclesiastical History of Socrates Scholasticus",
+  "first_anchor": "ii.iv.viii/q-p7",
+  "last_anchor": "ii.iv.viii/q-p7",
+  "label": "Eusebius of Caesarea on the Bishops Assembled at Nicaea, from His Life of Constantine",
+  "basis": "Socrates records it as history; its writer (Eusebius of Caesarea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "ef7fc070-dae9-5ac1-8186-80c52d9b93a8",
+  "title": "The Ecclesiastical History of Socrates Scholasticus",
+  "first_anchor": "ii.iv.viii/after-p7/q-p20",
+  "last_anchor": "ii.iv.viii/after-p7/q-p20",
+  "label": "Eusebius of Caesarea on the Emperor at the Council, from His Life of Constantine",
+  "basis": "Socrates records it as history; its writer (Eusebius of Caesarea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "ef7fc070-dae9-5ac1-8186-80c52d9b93a8",
+  "title": "The Ecclesiastical History of Socrates Scholasticus",
+  "first_anchor": "ii.iv.viii/after-p7/after-p20/after-p24/q-p30",
+  "last_anchor": "ii.iv.viii/after-p7/after-p20/after-p24/q-p30/from-ii.iv.viii-p41-2",
+  "label": "Letter of Eusebius of Caesarea to His Church on the Creed of Nicaea",
+  "basis": "Socrates records it as history; its writer (Eusebius of Caesarea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "ef7fc070-dae9-5ac1-8186-80c52d9b93a8",
+  "title": "The Ecclesiastical History of Socrates Scholasticus",
   "first_anchor": "ii.iv.xiv/q-p4",
   "last_anchor": "ii.iv.xiv/q-p4",
   "label": "Recantation of Eusebius of Nicomedia and Theognis of Nicaea",
@@ -4372,6 +4402,26 @@
   "last_anchor": "ii.v.xix/q-p5/from-ii.v.xix-p5-3",
   "label": "The Long Creed (Macrostich)",
   "basis": "Socrates records it as history; its writer (Council of Antioch (344)) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "ef7fc070-dae9-5ac1-8186-80c52d9b93a8",
+  "title": "The Ecclesiastical History of Socrates Scholasticus",
+  "first_anchor": "ii.v.xxi/q-p7",
+  "last_anchor": "ii.v.xxi/q-p7",
+  "label": "Eusebius of Caesarea against Marcellus, from the Ecclesiastical Theology, Book I",
+  "basis": "Socrates records it as history; its writer (Eusebius of Caesarea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "ef7fc070-dae9-5ac1-8186-80c52d9b93a8",
+  "title": "The Ecclesiastical History of Socrates Scholasticus",
+  "first_anchor": "ii.v.xxi/after-p7/q-p11",
+  "last_anchor": "ii.v.xxi/after-p7/q-p11",
+  "label": "Eusebius of Caesarea against Marcellus, from the Ecclesiastical Theology, Book III",
+  "basis": "Socrates records it as history; its writer (Eusebius of Caesarea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
   "voice": "condemned"
  },
  {
@@ -4450,6 +4500,16 @@
   "last_anchor": "ii.vii.xxiii/q-p13/from-ii.vii.xxiii-p13-2",
   "label": "Evagrius Ponticus, from the Practicus and the Gnosticus",
   "basis": "Socrates records it as history; its writer (Evagrius Ponticus) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "ef7fc070-dae9-5ac1-8186-80c52d9b93a8",
+  "title": "The Ecclesiastical History of Socrates Scholasticus",
+  "first_anchor": "ii.x.xxxii/q-p11",
+  "last_anchor": "ii.x.xxxii/q-p11",
+  "label": "Eusebius of Caesarea on the God-Bearing Virgin, from His Life of Constantine",
+  "basis": "Socrates records it as history; its writer (Eusebius of Caesarea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
   "voice": "condemned"
  },
  {

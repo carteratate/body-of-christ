@@ -60,13 +60,18 @@ ITEM_FILES = {"npnf204.xml": "5.6a", "npnf202.xml": "5.6a", "npnf109.xml": "5.6a
               "npnf114.xml": "5.6a", "npnf101.xml": "5.6a",
               "npnf104.xml": "5.6a", "npnf105.xml": "5.6a",
               "npnf106.xml": "5.6a", "npnf107.xml": "5.6a",
+              "npnf108.xml": "5.6a",
               "npnf207.xml": "5.6a", "npnf208.xml": "5.6a",
               "npnf210.xml": "5.6a", "npnf212.xml": "5.6a", "npnf213.xml": "5.6a", "npnf206.xml": "5.6a", "npnf205.xml": "5.6a",
-              "npnf209.xml": "5.6a", "dionysius-works.xml": "5.6a",
+              "npnf209.xml": "5.6a", "npnf211.xml": "5.6a", "dionysius-works.xml": "5.6a",
+              "bede-history.xml": "5.6a",
+              "npnf203.xml": "5.6a",
               "anf09.xml": "1-clement"}
 # Works whose item is not their file's, by source key: NPNF2-04's On the Incarnation is
 # 1.8d's; the volume's other works are 5.6a's.
-ITEM_KEYS = {"npnf204.xml#vii.ii": "1.8d"}
+ITEM_KEYS = {"npnf204.xml#vii.ii": "1.8d",
+             # ANF IX's own additions beside 1 Clement's replacement (5.6a).
+             "anf09.xml#xiii": "5.6a", "anf09.xml#xiv": "5.6a"}
 ITEMS = ("1.8a", "1.8b", "1.8d", "5.6a")
 REASON = "rule-g-editorial"
 TOMBSTONE = ("This passage was an editor's note and was removed because TheoCorpus shows "
@@ -82,6 +87,7 @@ DETAIL = {
                     "recorded by 1.8c",
     "provenance": "The editor's source line for the fragment (C-22)",
     "bracket": "A bracketed comment by the editor inside the text",
+    "note-caller": "The call mark of an editor's note, printed in the text as a plain figure",
     "section": "The editor's note under its own heading at the end of the chapter",
     "r4-heading": "A heading line above the book's contents (\"Book N.\", \"Contents.\", a "
                   "rule line), as R4 lists; the chapter label keeps the same information",
@@ -114,6 +120,8 @@ NOT_JUDGMENTS: dict[str, str] = {
     # rebel, not on who wrote the work.
     "2fbaf08d2b27": "Socrates's chapter title, VI.8: antiphonal hymns ascribed to Ignatius",
     "31f62e7e9616": "Sozomen's chapter title, IX.8: Attalus craved forgiveness",
+    # 5.6a, Bede: Sellar's note on Pelagius, on his character, not on who wrote the History.
+    "31d68c72aa90": "Sellar's note, Bede I.10: a good and holy man, Jerome's abusive language",
     # 5.6a, NPNF1-04: the editors' chapter titles (the label carries them), on doctrine.
     "51c39516013e": "Augustine's editors' chapter title, On Two Souls 6: attributed",
     "cb78f0c7e159": "Augustine's editors' chapter title, Fundamental Epistle 14: doubtful",
@@ -135,6 +143,23 @@ NOT_JUDGMENTS: dict[str, str] = {
     "cc46c68d9dc6": "Augustine's editors' chapter title, Grace of Christ 43: held",
     "29ec8452a0a2": "Augustine's editors' chapter title, Original Sin 42: ascribed",
     "c6120b47df3a": "Augustine's editors' chapter title, Grace and Free Will 15: profess",
+    # 5.6a part 2, NPNF2-11: Gazet's chapter titles in On the Incarnation (the label carries
+    # them), on what is ascribed to Christ's two natures, not on who wrote a work.
+    "463f9b831c5d": "On the Incarnation V 7's title: ascribed to man",
+    "1e3b7f5f28f2": "On the Incarnation V 9's title: attributed to Christ",
+    "e4291a2c7b80": "On the Incarnation VI 22's title: ascribe to God",
+    "569d14887ff1": "On the Incarnation VII 17's title: ascribed to the Holy Ghost",
+    "7cd1d0e8c89e": "On the Incarnation VII 21's title: ascribed to Christ",
+    "64d7230b22f3": "On the Incarnation VII 22's title: ascribed to the Spirit",
+    # The Conferences' and Institutes' chapter titles (the label carries them), on doctrine
+    # and the spiritual life, not on who wrote a work.
+    "1f94a81a610a": "Conference VIII 5's title: held in a doubtful way",
+    "a13d7c618c77": "Conference IX 22's title: the Lord's Prayer, etc.",
+    "d852b400a407": "Conference XIII 2's title: merit ascribed to the man",
+    "a17a2e5a9131": "Conference XIII 12's title: good will attributed to grace",
+    "bb543a5c80c7": "Conference XIV 12's title: forgetfulness of cares",
+    "bdf0eaa0e686": "Conference XX 9's title: forgetfulness of sin",
+    "853636e2e7a9": "Institutes VIII 4's title: passions ascribed to God",
     # 5.6a part 2, NPNF2-06: Fremantle's summaries over the letters and treatises (cut), on
     # their content, not on who wrote them.
     "a5aeab202b9a": "Jerome's editor's summary (Letter LXI): repent",
@@ -257,6 +282,9 @@ NOT_JUDGMENTS: dict[str, str] = {
 # sentence -> (verdict, overridden_by_plan)). The plan's "Labels for works that stay"
 # overrides the editors where it labels the work otherwise.
 VERDICTS: dict[str, tuple[str, bool]] = {
+    # 5.6a, NPNF2-03: the editor's note over Anastasius's letter on Rufinus: Rufinus doubted
+    # it, "but there seems to be no reason for doubting this".
+    "85a20d49d6a6": ("genuine", True),
     # 5.6a: Gregory of Nazianzus's Letters LXV and LXVI, also in Basil's collection (Basil's
     # 166 and 167, which 5.6a credits to Gregory, as Fedwick does).
     "720184853fe0": ("attributed", False),

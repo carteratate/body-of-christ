@@ -67,7 +67,8 @@ class Quote:
 
 # The documents each history quotes, in reading order (5.6a, 9 Dec 2026; read chapter by
 # chapter, Hartranft's own list of Sozomen's documents checked against). Voices: a document
-# by a writer rule A leaves out that the history records is condemned; one it quotes to
+# by a writer rule A leaves out that the history records is condemned (Eusebius of Caesarea
+# among them: rule A leaves him out, Decision log "Eusebius's letter on Nicaea (5.6a)"); one it quotes to
 # refute is rejected (Libanius's praise of Julian, the Macedonians' answer). Not voiced, on
 # precedent: emperors' letters (Julian's included; NPNF2-04), Ursacius and Valens's letters
 # of 347 (as NPNF2-04 credits the same letters), the Macedonian deputies' Nicene confession
@@ -77,10 +78,10 @@ QUOTES: tuple[Quote, ...] = (
     # ---------------------------------------------------------------- Socrates
     Quote('ii.iv.vi', 'p4', 'p9', 'Alexander of Alexandria', 'Encyclical Letter of Alexander of Alexandria to the Bishops of the Catholic Church'),
     Quote('ii.iv.vii', 'p4', 'p10', 'Constantine I', 'Letter of Constantine to Alexander and Arius'),
-    Quote('ii.iv.viii', 'p7', 'p7', 'Eusebius of Caesarea', 'Eusebius of Caesarea on the Bishops Assembled at Nicaea, from His Life of Constantine'),
-    Quote('ii.iv.viii', 'p20', 'p20', 'Eusebius of Caesarea', 'Eusebius of Caesarea on the Emperor at the Council, from His Life of Constantine'),
+    Quote('ii.iv.viii', 'p7', 'p7', 'Eusebius of Caesarea', 'Eusebius of Caesarea on the Bishops Assembled at Nicaea, from His Life of Constantine', voice="condemned"),
+    Quote('ii.iv.viii', 'p20', 'p20', 'Eusebius of Caesarea', 'Eusebius of Caesarea on the Emperor at the Council, from His Life of Constantine', voice="condemned"),
     Quote('ii.iv.viii', 'p24', 'p24', 'Council of Nicaea', 'Creed of the Council of Nicaea (325)'),
-    Quote('ii.iv.viii', 'p30', 'p41', 'Eusebius of Caesarea', 'Letter of Eusebius of Caesarea to His Church on the Creed of Nicaea'),
+    Quote('ii.iv.viii', 'p30', 'p41', 'Eusebius of Caesarea', 'Letter of Eusebius of Caesarea to His Church on the Creed of Nicaea', voice="condemned"),
     Quote('ii.iv.ix', 'p2', 'p4', 'Council of Nicaea', 'Synodal Letter of the Council of Nicaea to the Church of Alexandria'),
     Quote('ii.iv.ix', 'p9', 'p9', 'Constantine I', 'Letter of Constantine to the Catholic Church of the Alexandrians'),
     Quote('ii.iv.ix', 'p13', 'p13', 'Constantine I', 'Edict of Constantine against Arius, to the Bishops and People'),
@@ -98,8 +99,8 @@ QUOTES: tuple[Quote, ...] = (
     Quote('ii.v.x', 'p7', 'p7', 'Council of Antioch (341)', 'Second Creed of the Council of Antioch (341), the Dedication Creed', voice="condemned"),
     Quote('ii.v.xviii', 'p5', 'p5', 'Council of Antioch (342)', 'Fourth Creed of Antioch, Presented to Constans', voice="condemned"),
     Quote('ii.v.xix', 'p5', 'p14', 'Council of Antioch (344)', 'The Long Creed (Macrostich)', voice="condemned"),
-    Quote('ii.v.xxi', 'p7', 'p7', 'Eusebius of Caesarea', 'Eusebius of Caesarea against Marcellus, from the Ecclesiastical Theology, Book I'),
-    Quote('ii.v.xxi', 'p11', 'p11', 'Eusebius of Caesarea', 'Eusebius of Caesarea against Marcellus, from the Ecclesiastical Theology, Book III'),
+    Quote('ii.v.xxi', 'p7', 'p7', 'Eusebius of Caesarea', 'Eusebius of Caesarea against Marcellus, from the Ecclesiastical Theology, Book I', voice="condemned"),
+    Quote('ii.v.xxi', 'p11', 'p11', 'Eusebius of Caesarea', 'Eusebius of Caesarea against Marcellus, from the Ecclesiastical Theology, Book III', voice="condemned"),
     Quote('ii.v.xxii', 'p5', 'p5', 'Constans', 'Letter of Constans to Constantius on the Restoration of Athanasius and Paul'),
     Quote('ii.v.xxiii', 'p5', 'p6', 'Constantius II', 'First Letter of Constantius II to Athanasius'),
     Quote('ii.v.xxiii', 'p8', 'p9', 'Constantius II', 'Second Letter of Constantius II to Athanasius'),
@@ -130,7 +131,7 @@ QUOTES: tuple[Quote, ...] = (
     Quote('ii.viii.xxiii', 'p18', 'p18', 'Constantine I', "Letter of Constantine to the Churches on Easter, from Eusebius's Life of Constantine"),
     Quote('ii.ix.xv', 'p4', 'p4', 'John Chrysostom', 'Message of John Chrysostom to Epiphanius on his uncanonical acts'),
     Quote('ii.x.xxv', 'p6', 'p7', 'Atticus of Constantinople', 'Letter of Atticus of Constantinople to Calliopius, Presbyter of Nicaea'),
-    Quote('ii.x.xxxii', 'p11', 'p11', 'Eusebius of Caesarea', 'Eusebius of Caesarea on the God-Bearing Virgin, from His Life of Constantine'),
+    Quote('ii.x.xxxii', 'p11', 'p11', 'Eusebius of Caesarea', 'Eusebius of Caesarea on the God-Bearing Virgin, from His Life of Constantine', voice="condemned"),
     Quote('ii.x.xxxvi', 'p5', 'p5', 'Council of Antioch (341)', 'Canon 18 of the Council of Antioch (341)'),
     # ---------------------------------------------------------------- Sozomen
     Quote('iii.vi.xix', 'p4', 'p4', 'Constantine I', 'Address of Constantine at the Opening of the Council of Nicaea', starts='I give thanks to God for all things', ends='and envied our good estate.'),
