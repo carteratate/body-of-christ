@@ -2064,7 +2064,7 @@ def test_npnf202_builds_the_two_histories(npnf202_docs):
 
 def test_npnf202_credits_each_quoted_document_to_its_writer(npnf202_docs):
     from ingest import npnf202
-    socrates, sozomen = npnf202_docs["ii"], npnf202_docs["iii"]
+    sozomen = npnf202_docs["iii"]
     works = {w.work_key: w for d in npnf202_docs.values() for w in d.works}
     assert len(works) == len(npnf202.QUOTES)
     by_title = {w.title: w for w in works.values()}
@@ -2085,7 +2085,28 @@ def test_npnf202_credits_each_quoted_document_to_its_writer(npnf202_docs):
     assert voiced["Answer of the Macedonians through Sophronius of Pompeiopolis"] == "rejected"
     assert "Letter of Ursacius and Valens to Julius" not in voiced
     assert all(v in ("condemned", "rejected") for v in voiced.values())
-    assert socrates.passages  # built
+
+
+def test_npnf202_continuations_keep_their_chapter_title(npnf202_docs):
+    """The historian's text after a document is labelled with his chapter, never with the
+    document, even where a document opens the chapter (Libanius in III.23, the Council's
+    letter in I.9), and a long title is cut so ", continued" survives."""
+    from ingest import npnf202
+    labels = {}
+    for d in npnf202_docs.values():
+        for p in d.passages:
+            if p.work_key is None and "/after-" in p.chapter_key:
+                labels[p.chapter_key] = p.chapter_label
+    quoted = {q.title for q in npnf202.QUOTES}
+    assert labels and not [k for k, v in labels.items()
+                           if any(t in v for t in quoted)]
+    refutation = [v for k, v in labels.items() if k.startswith("ii.vi.xxiii/")]
+    assert {v.split(", continued")[0] for v in refutation} == {
+        "Book III, Chapter XXIII. Refutation of what Libanius the Sophist said concerning "
+        "Julian"}
+    assert all(", continued" in v for v in labels.values())
+    assert not [v for v in labels.values()
+                if v.split(", continued")[0].split()[-1].lower() in ("the", "and", "with")]
 
 
 def test_npnf202_voice_ranges_follow_the_quotes(npnf202_docs):

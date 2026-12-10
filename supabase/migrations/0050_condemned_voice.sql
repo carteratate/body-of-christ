@@ -16,9 +16,15 @@
 -- staging.chunks is widened the same way when it exists. One DO block, so the file is all
 -- or nothing even when run outside a transaction (psql -f). Apply before the stage that
 -- writes the first condemned passage.
+--
+-- lock_timeout, as 0042 and 0043 set it: if a long read holds chunks, the swap fails after
+-- 2 s instead of queueing every search behind its ACCESS EXCLUSIVE request; rerun it. Set
+-- with set_config(..., true) inside the block, so it holds for the block's own transaction
+-- whether or not the file runs inside one.
 
 DO $$
 BEGIN
+  PERFORM set_config('lock_timeout', '2s', true);
   ALTER TABLE public.chunks DROP CONSTRAINT IF EXISTS chunks_voice_check;
   ALTER TABLE public.chunks
     ADD CONSTRAINT chunks_voice_check

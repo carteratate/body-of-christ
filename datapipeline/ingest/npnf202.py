@@ -213,10 +213,21 @@ def _fit(own: Head, again: str) -> str:
     room = LABEL_MAX_CHARS - len(f"{own.number}. " if own.number else "") - len(f", {again}")
     if len(own.title) <= room:
         return own.title
-    return own.title[:room + 1].rsplit(None, 1)[0].rstrip(" ,;:.—-")
+    words = own.title[:room + 1].split()[:-1]
+    while words and (words[-1].rstrip(",;:.—-").lower() in _DANGLING or not
+                     words[-1].strip(",;:.—-")):
+        words.pop()
+    return " ".join(words).rstrip(" ,;:.—-")
+
+
+# Words a cut title should not end on ("…not being received by Athanasius, the").
+_DANGLING = {"a", "an", "the", "and", "or", "of", "to", "in", "on", "by", "with", "for",
+             "from", "at", "as", "his", "her", "their", "its", "who", "which", "that",
+             "but", "nor", "being", "was", "were", "had", "having", "is"}
 
 
 HEADS: dict[str, Head] = {}
+ORIGINS: dict[str, Head] = {}
 PARTS: dict[str, Quote] = {}
 CONTINUES: dict[str, str] = {}
 
@@ -225,6 +236,7 @@ def prepare(root, parent_map) -> None:
     """Cut each chapter at the documents it quotes: each document a chapter div of its own
     after the chapter's text before it, the text after it in a continuation div."""
     HEADS.clear()
+    ORIGINS.clear()
     PARTS.clear()
     CONTINUES.clear()
     divs = {e.get("id"): e for e in root.iter() if e.get("id")}
@@ -291,8 +303,10 @@ def _cut_quote(q: Quote, divs, parent_map) -> None:
         raise ValueError(f"{q.title}: {first_id} is not in the volume")
     cid = container.get("id")
     if cid not in HEADS:
-        HEADS[cid] = head(container, parent_map)
-    own = HEADS[CONTINUES.get(cid, cid)]
+        HEADS[cid] = ORIGINS[cid] = head(container, parent_map)
+    # The chapter's own head, kept apart: when a document opens the chapter, its piece
+    # keeps the chapter's id and HEADS[cid] becomes the document's head.
+    own = ORIGINS[CONTINUES.get(cid, cid)]
     blocks = list(container)
     ids = [b.get("id") for b in blocks]
     if last_id not in ids:

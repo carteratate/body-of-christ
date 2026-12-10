@@ -61,7 +61,7 @@ def test_every_rejected_row_sits_in_a_listed_document_under_its_label(ranges, sh
         text = re.escape(r.label).replace(re.escape("{n}"), r"\d+")
         patterns.setdefault(r.document_id, []).append(re.compile(f"^{text}$"))
     wrong = [(row["document_id"], row["anchor"], row.get("unit_label"))
-             for row in shipped.passages if row.get("voice") == rv.VOICE
+             for row in shipped.passages if row.get("voice") in rv.RANGE_VOICES
              and not any(p.match(row.get("unit_label") or "")
                          for p in patterns.get(row["document_id"], []))]
     assert wrong == []
@@ -72,7 +72,7 @@ def test_each_range_ends_on_rows_that_carry_the_role(ranges, shipped):
         for anchor in (r.first_anchor, r.last_anchor):
             row = shipped.row_by_anchor.get((r.document_id, anchor))
             assert row is not None and row["status"] == "active", anchor
-            assert row.get("voice") == rv.VOICE, anchor
+            assert row.get("voice") == r.voice, anchor
 
 
 def test_the_document_keeps_its_own_notes_out_of_the_syllabus_ranges(ranges, shipped):
