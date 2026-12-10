@@ -298,7 +298,8 @@ VOLUME_SCOPE = {f"../{theologians.SOURCE_DIR}/anselm-devotions.xml": theologians
                                 "xii.iii", "xiii"),
                 "npnf211.xml": npnf211.SOURCE_DIVS,
                 "anf03.xml": tuple(div for div, _, _ in anf03.WORKS),
-                "dionysius-works.xml": ("i.ii", "i.iii", "i.iv", "iii.ii", "iii.iii")}
+                "dionysius-works.xml": ("i.ii", "i.iii", "i.iv", "iii.ii", "iii.iii"),
+                "bede-history.xml": ("v",)}
 
 
 def _in_scope(div_id: str | None, scope: tuple[str, ...] | None) -> bool:

@@ -833,3 +833,9 @@ Sources: Quasten vol. II, read in the Spanish edition, *Patrología* I (BAC 1961
 
 - `datapipeline/registry/rule_a_R1.json`: 216 entries, as described above, and 16 more for Cyprian's correspondents since 3.1 (232).
 - Build used: master adapters at `9f3e19e`, vendored sources from the main checkout (not committed).
+
+## Addendum (5.6a, 8 Dec 2026): Bede (Ecclesiastical History, Sellar 1907)
+
+Sources: Sellar's introduction and Bede's own last chapter (V 24) in the volume.
+
+**Rule A.** Bede is a Doctor (Leo XIII, 1899): limit 2 passes his works. The History is his and finished in 731, as he says in V 24. The Continuation printed after its closing prayer is annals continued by a later hand; the editor's note over it reports Plummer's view that the entries for 731 to 734 may be Bede's own. It is left out with that note (provisional, NEEDS-CARTER).

@@ -115,8 +115,8 @@ def test_split_passages_have_complete_reader_boundaries():
     # Soliloquies (NPNF1-07); 254 with the Expositions on the Psalms (NPNF1-08); 258 with Vincent's Commonitory and Cassian's three works (NPNF2-11); 263 with Sulpicius Severus's four works and the
     # Pseudo-Sulpician letters (two more, the Pelagian letters to Claudia, are built only to
     # be recorded as left out); 265 with ANF IX's Aristides and Scillitan martyrs; 278 with ANF III's Tertullian (eleven works, the Passion of
-    # Perpetua and Felicitas, Against All Heresies).
-    assert len(docs) == 278
+    # Perpetua and Felicitas, Against All Heresies); 279 with Bede's Ecclesiastical History (Sellar).
+    assert len(docs) == 279
     for doc in docs:
         groups = defaultdict(list)
         for passage in doc.passages:
@@ -2244,3 +2244,40 @@ def test_anf03_heads_and_editors_matter_leave_the_text(tertullian):
     assert any(p.chapter_label.startswith("Chapter XVI. ") for p in tertullian["v.iii"].passages)
     assert not any(p.content.startswith("Chapter ") for d in tertullian.values()
                    for p in d.passages)
+@pytest.fixture(scope="module")
+def bede():
+    docs = build_documents(os.path.join(_SRC, "bede-history.xml"))
+    assert len(docs) == 1
+    return docs[0]
+
+
+def test_bede_builds_the_history_without_the_editors_matter(bede):
+    import re
+    assert (bede.title, bede.author) == ("The Ecclesiastical History of the English Nation", "Bede")
+    labels = list(dict.fromkeys(p.chapter_label for p in bede.passages))
+    # CCEL's 138 chapters, and Bede's preface and Book I ch. 7 and Book V ch. 6, which its
+    # copy lacks, from Gutenberg's text of the same translation (`ingest.bede`).
+    assert len(labels) == 141
+    assert labels[0] == "Preface"
+    assert labels[1] == ("Book I, Chapter I. Of the Situation of Britain and Ireland, and of "
+                         "their ancient inhabitants")
+    assert labels[7] == "Book I, Chapter VII. The Passion of St. Alban and his companions"
+    assert any(label.startswith("Book V, Chapter VI. How, both by his prayers") for label in labels)
+    # The printed head, not CCEL's div title, which stops at "the islands Orcades" (the label
+    # is cut only at its own length), and no editor's date.
+    assert "Orcades into subjection to the Roman empire" in labels[3]
+    assert labels[2] == ("Book I, Chapter II. How Caius Julius Caesar was the first Roman "
+                         "that came into Britain")
+    text = "\n".join(p.content for p in bede.passages)
+    # Every bracket is Sellar's; the unclosed note on Armorica is closed and cut.
+    assert "[" not in text and "]" not in text and "Editor" not in text
+    # So are his notes in parentheses, and his cross-references in V 24.
+    assert "(Note:" not in text and "(see III" not in text and "(ie Paul)" not in text
+    assert "as is reported, from Armorica, possessed themselves of the southern parts" in text
+    # The note callers printed as figures, and the Continuation by a later hand, are gone.
+    assert not re.search(r"(Utta|Cyneburg|animal),\d", text)
+    assert "In the year 737, an excessive drought" not in text
+    assert text.rstrip().endswith("appear for ever before Thy face.")
+    assert bede.passages[0].content.startswith("To the most glorious king Ceolwulf.")
+    assert "And fruitful Britain noble Alban rears." in text      # Fortunatus's line, I 7
+    assert "[pg" not in text

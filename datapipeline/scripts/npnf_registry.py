@@ -84,8 +84,9 @@ ITEM = "5.6a"
 # NPNF2-11 (Vincent of Lérins and John Cassian, 5.6a part 2) took rm-20801 to rm-21199.
 # Sulpicius Severus (NPNF2-11's first part) took rm-21301 to rm-21599.
 # ANF IX's Aristides and Scillitan martyrs (5.6a) took rm-21601 to rm-21699.
-# ANF III's Tertullian (5.6a) takes rm-21701 to rm-21799.
-IDS = ((21701, 21799),)
+# ANF III's Tertullian (5.6a) took rm-21701 to rm-21799.
+# Bede's Ecclesiastical History (5.6a) takes rm-21801 to rm-21899.
+IDS = ((21801, 21899),)
 COLLECTION = "church-fathers"
 NOTE_RULE = "common._p_text_without_notes"
 NOTE_DETAIL = ("Translator and editor footnotes (ThML <note>) printed inline in the passages; "
@@ -144,6 +145,7 @@ QUASTEN_I_T = "Quasten, Patrología I (BAC 1961), Tertullian"
 R1_AUGUSTINE_101 = R1_ADDENDUM.replace("(Basil)", "(Augustine, NPNF1-01)")
 R1_AUGUSTINE_104 = R1_ADDENDUM.replace("(Basil)", "(Augustine, NPNF1-04)")
 R1_HILARY = R1_ADDENDUM.replace("(Basil)", "(Hilary and John of Damascus, NPNF2-09)")
+R1_BEDE = R1_ADDENDUM.replace("(Basil)", "(Bede)")
 R1_NYSSA = R1_ADDENDUM.replace("(Basil)", "(Gregory of Nyssa, NPNF2-05)")
 T_NYSSA = ("Removed because this letter is Gregory of Nyssa's {}, which TheoCorpus gives among "
            "his own works.")
@@ -223,6 +225,8 @@ EXCLUDED = {
     # Parker's Dionysius: nothing leaves under rule A (Letter XI's later forger, like the
     # corpus's own writer, is presumed in communion).
     "dionysius-works.xml": {},
+    # Bede, a Doctor: nothing leaves under rule A.
+    "bede-history.xml": {},
     "npnf208.xml": {
         **{div: ("rule-a",
                  "Rule A: a letter in the name of the emperor Julian, who had abandoned the "
@@ -438,6 +442,10 @@ RULE_A = {
         "decision_basis": "Hilary of Poitiers is a Doctor of the Church: limit 2 passes his "
                           f"works whatever their date ({R1_HILARY})."}
        for div in ("ii.iv.ii", "ii.v.ii", "ii.vi.ii")},
+    "church-fathers/bede-history/v": {
+        **_DOCTOR_RULE_A,
+        "decision_basis": "Bede is a Doctor of the Church: limit 2 passes his works whatever "
+                          f"their date ({R1_BEDE})."},
     "church-fathers/npnf209/iii.iv": {
         **_DOCTOR_RULE_A,
         "decision_basis": "John of Damascus is a Doctor of the Church: limit 2 passes his "
@@ -967,7 +975,7 @@ def note_entries(documents, today: str) -> list[dict]:
         n = sum((p.metadata or {}).get("editor_note_count", 0) for p in d.passages
                 if p.chapter_key.split("/")[0] not in excluded)
         if not n:
-            continue                      # a work without notes (NPNF1-07's Soliloquies)
+            continue                      # a work without notes (NPNF1-07's Soliloquies; Sellar's Bede)
         out.append(_entry(scope="class", document_id=d.id, reason="rule-g-editorial",
                           detail=NOTE_DETAIL, span={"rule": NOTE_RULE, "count": n},
                           added_on=today))

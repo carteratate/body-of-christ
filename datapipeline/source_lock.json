@@ -2686,6 +2686,27 @@
  },
  {
   "collection": "church-fathers",
+  "path": "church-fathers/bede-gutenberg-38326.html",
+  "sha256": "ca89804fac8217144231733ef35aca916d78dc810cf01f150e27eaf1c52dd0ae",
+  "bytes": 2838642,
+  "url": "https://www.gutenberg.org/cache/epub/38326/pg38326-images.html",
+  "acquired": "2026-12-09",
+  "hashed_on": "2026-12-09",
+  "role": "vendored-unregistered",
+  "note": "Project Gutenberg's text of Sellar's Bede (eBook #38326), public domain; ingest/bede.py reads from it Bede's preface and Book I ch. 7 and Book V ch. 6, which bede-history.xml lacks"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/bede-history.xml",
+  "sha256": "d4c4d728f1ae4e7fe16cdeffc7b7f4df21a9f9b32d1065448b33e4c90aa184c1",
+  "bytes": 741546,
+  "url": "https://ccel.org/ccel/b/bede/history.xml",
+  "acquired": "2026-12-08",
+  "hashed_on": "2026-12-08",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "church-fathers",
   "path": "church-fathers/city-of-god.xml",
   "sha256": "b8ca21dfa7d553681651f85197064b0fe52ae6c17e5e17252df9301536a4ae2a",
   "bytes": 4137798,
@@ -2794,8 +2815,8 @@
  {
   "collection": "church-fathers",
   "path": "church-fathers/manifest.json",
-  "sha256": "1e133e267e449c62fdcde9444f9981aa362a2dc325ffcfd69639cbdee65d0c5b",
-  "bytes": 9200,
+  "sha256": "e3784a5003338ed03bee5b603001e5f02f03fad4a0653000d0fa58b9144045b2",
+  "bytes": 9464,
   "url": null,
   "acquired": "unknown-before-2026-11-13",
   "hashed_on": "2026-12-07",

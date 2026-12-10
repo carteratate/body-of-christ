@@ -64287,6 +64287,1659 @@
   "added_on": "2026-12-04"
  },
  {
+  "id": "rm-21801",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.i.i/from-p2",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "5680d55ba295c95ba93be8626b3ec3ecce4f1e03",
+   "excerpt": "[Editor’s note: In Caesar’s time, the whole district lying along the northwestern coast of Gaul, afterwards narrowed do…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21802",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.i.i/from-p2",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "a7236e4f19d878c046840950e56cdfdc59ea7f25",
+   "excerpt": "[Editors note: By Scythia Bede means Scandinavia. He only mentions this account as a tradition. The problem of the Pict…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21803",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.i.iv",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "30e0c1cd11f51af065b123f760d292d168568e71",
+   "excerpt": "[Editor’s note: Marcus Antoninus Verus, commonly called Marcus Aurelius, succeeded in 161 A.D. His colleague in the emp…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21805",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.i.ix",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "bd9dc9b49d0fdc85fad62b3146f3cdd4aab0644a",
+   "excerpt": "[Pelagius, the founder of the heresy known as Pelagianism, was probably born in 370 A.D., and is said to have been a Br…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21804",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.i.vii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "a3505175fc44ccd737c3f0334bbd2bc27e6db863",
+   "excerpt": "[Constantine the Great]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21806",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.i.xxv",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "f5eb89f0f9a41b0dd3eb87f82324fa6794500c08",
+   "excerpt": "(Note: St. Martin was regarded with special reverence in Britain and Ireland. Possibly some of the earliest missionarie…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21807",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.i.xxvi",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "c3fd5359a7cd3f15ed93dd5f4922119ae196ce0d",
+   "excerpt": "(Note: Augustine was not consecrated as archbishop either of London or Canterbury, but by the general title of \"Archbis…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21808",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.ii.i",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "6a580d35abfff9611ce58da1aa0bb198ae6fdfc0",
+   "excerpt": "(Note: Southern Northumbria)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21809",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.ii.iv",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "ac1def1726dc03b2745e76350b14113982daba0c",
+   "excerpt": "(Note: The most famous of the great Irish missionaries who laboured on the Continent. He was born in Leinster about 540…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21810",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.ii.xi",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "518fd924c835efbebd24a1fe95a0abe9b9075ac5",
+   "excerpt": "[Circ. 625 A.D.]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21811",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.ii.xiv",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "bf69d5d66eec2a857aeae75ef4e33c36a0f25ba7",
+   "excerpt": "[627 A.D.]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21812",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.iii.xv",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The call mark of an editor's note, printed in the text as a plain figure",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "da4b9237bacccdf19c0760cab7aec4a8359010b0",
+   "excerpt": "2"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21813",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.iii.xxi",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The call mark of an editor's note, printed in the text as a plain figure",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "77de68daecd823babbb58edb1c8e14d7106e83bb",
+   "excerpt": "3"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21814",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.iii.xxvii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The call mark of an editor's note, printed in the text as a plain figure",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "da4b9237bacccdf19c0760cab7aec4a8359010b0",
+   "excerpt": "2"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21815",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.iv.xxi",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The call mark of an editor's note, printed in the text as a plain figure",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "1b6453892473a467d07372d45eb05abc2031647a",
+   "excerpt": "4"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21816",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.iv.xxiv/from-p3",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The call mark of an editor's note, printed in the text as a plain figure",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "da4b9237bacccdf19c0760cab7aec4a8359010b0",
+   "excerpt": "2"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21840",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.v.xxiii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "c1dc57384a937acc48bad939d668948247b2857b",
+   "excerpt": "[I, 2.]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21841",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.v.xxiii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "bc04f0e80602a0d7d62ff8dba3d72384e739112e",
+   "excerpt": "[I, 3.]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21842",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.v.xxiii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "e83c5bcaf945c297a8f3aa4b5cfed9a2d8c99cd2",
+   "excerpt": "[I, 4.]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21843",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.v.xxiii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "545622231ff32debeddcdc8d010b4aac8b57a9dd",
+   "excerpt": "[I, 5.]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21844",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.v.xxiii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "25567322da5f21fc3e72bab6f88f39bb007c0759",
+   "excerpt": "[I, 9.]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21845",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.v.xxiii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "36f7eed7ba84ee013967036208754255483ba47a",
+   "excerpt": "[I, 11.]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21846",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.v.xxiii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "3f05ff64ed361b52571a852d3590274dea34a31e",
+   "excerpt": "[I, 13.]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21847",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.v.xxiii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "c789e3a779856500130dc9efb799945440543e03",
+   "excerpt": "[I, 15.]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21848",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.v.xxiii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "75abebba36aef8f47645fb4ede66275352288fba",
+   "excerpt": "[III, 4.]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21849",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.v.xxiii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "ffe11a0d54a3022af245bb6a837a07495ca6e26d",
+   "excerpt": "[I, 23.]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21850",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.v.xxiii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "6fa54f300e6b2a3006491916380de93b34d2177e",
+   "excerpt": "[I, 25.]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21851",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.v.xxiii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "bdd1323bca17868c0de3d4b11f6fe764ef3ef961",
+   "excerpt": "[I, 29.]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21852",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.v.xxiii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "e8bc9fbb9ef5de8115081d5dbecbc89c571c4c2c",
+   "excerpt": "[I, 34.]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21853",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.v.xxiii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "10bc570e8ab985bd951629672bddfe5653a3d66b",
+   "excerpt": "[II, 3.]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21854",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.v.xxiii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "2507436a1ef72decb2bd9fce3c922ed0228ee04f",
+   "excerpt": "[II, 1.]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21855",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.v.xxiii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "aeb471ef8d87c9171ea1cad367b39a34a100af22",
+   "excerpt": "[II, 5.]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21856",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.v.xxiii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "261f57a058d60896efefb08caa531ca5dd2d782e",
+   "excerpt": "[II, 9.]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21857",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.v.xxiii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "320d4cd7322809bfd39feb5b503ae2d3c02a0117",
+   "excerpt": "[lb.]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21858",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.v.xxiii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "4e222997becd46f8a6e5a60f780d1965fcc0e91f",
+   "excerpt": "[II, 14.]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21859",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.v.xxiii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "39ebc6512086c5672dfca1bad20421c08b46d1bd",
+   "excerpt": "[II, 20.]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21860",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.v.xxiii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "213ebe4a48fba5a00634a7dcfd020711ec999cfb",
+   "excerpt": "[III, 8.]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21861",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.v.xxiii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "9d78b3144285362eeada1670bfd166e2f3aa38d2",
+   "excerpt": "[III, 9.]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21862",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.v.xxiii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "dcf2eaa8c25a1902082f08aa394098f0f6ace586",
+   "excerpt": "[III, 14.]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21863",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.v.xxiii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "3fa28d4a973df665980a7692179f2bdb8ecc65e0",
+   "excerpt": "[Ibid.]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21864",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.v.xxiii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "802cc1a75d771e42425f107504e9fd6efc53fe13",
+   "excerpt": "[III, 21.]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21865",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.v.xxiii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "48bc0c3d6152b8a95c4b683ee2534be8def87bb9",
+   "excerpt": "[III, 24.]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21866",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.v.xxiii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "b4cc0d7f3efb82812df4b4b43361f2f64d3aab5d",
+   "excerpt": "[III, 26-28, IV, 1.]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21867",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.v.xxiii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "25f6f33be98474cab5a179f60cc65c8d61753ea0",
+   "excerpt": "[IV, 1.]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21868",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.v.xxiii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "7fc6e8ab167f4c201a19669b29b4206fefaf533a",
+   "excerpt": "[IV, 5.]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21869",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.v.xxiii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "3fa28d4a973df665980a7692179f2bdb8ecc65e0",
+   "excerpt": "[Ibid.]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21870",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.v.xxiii/from-p35",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "3bbcf4c427a3b77ebf10e05a32463e1dba27f995",
+   "excerpt": "[IV, 12.]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21871",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.v.xxiii/from-p35",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "d7261e3b133702811df9f11de91af3ce90a8f22d",
+   "excerpt": "[ibid. V, 19.]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21872",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.v.xxiii/from-p35",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "56ed64e0e13f04e6bc2be33d5db38a80b611e0bb",
+   "excerpt": "[IV, 21.]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21873",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.v.xxiii/from-p35",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "237d936a8c31f6f5a31b9f5105dbbb7b93cb7944",
+   "excerpt": "[IV, 17, 18, 23.]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21874",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.v.xxiii/from-p35",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "b479fe53c7a4ccdfe578da9ca7942095149645c9",
+   "excerpt": "[IV, 26.]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21875",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.v.xxiii/from-p35",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "d8ae59b6044d35851fcb005c97c2df2365320de2",
+   "excerpt": "[V, 7.]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21876",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.v.xxiii/from-p35",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "18595da9c20c76d9433a5c21f0740f380bb84ace",
+   "excerpt": "[V, 8.]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21877",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.v.xxiii/from-p35",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "f521b67e39ef84a27082169317d3a72118f44742",
+   "excerpt": "[V, 19.]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21878",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.v.xxiii/from-p35",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "7a401f895c3f687f10518fcd41aeece233ef3365",
+   "excerpt": "[V, 18.]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21879",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.v.xxiii/from-p35",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "f521b67e39ef84a27082169317d3a72118f44742",
+   "excerpt": "[V, 19.]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21880",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.v.xxiii/from-p35",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "76dce68fe6b5d0d98d1b8bdc49011e391d151d72",
+   "excerpt": "[V, 22.]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21881",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.v.xxiii/from-p35",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "328c0eeaf0ab853382739d642b323d9242857bc8",
+   "excerpt": "[V, 23.1]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21882",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.v.xxiii/from-p35",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "3fa28d4a973df665980a7692179f2bdb8ecc65e0",
+   "excerpt": "[Ibid.]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21883",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.v.xxiii/from-p35",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "3fa28d4a973df665980a7692179f2bdb8ecc65e0",
+   "excerpt": "[Ibid.]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21884",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.v.xxiii/from-p35",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "3fa28d4a973df665980a7692179f2bdb8ecc65e0",
+   "excerpt": "[Ibid.]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21817",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.v.xxiii/from-p63",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "8ea3829e6aaaa6265b35d289037bcca031bf8317",
+   "excerpt": "(ie a continuation of the annotated history of Bede, written by a later hand, except, perhaps entries under the years 7…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21818",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.v.xxiii/from-p63",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "f1b0d8476f0c818b210046ce47640ab3c4bc9b85",
+   "excerpt": "IN the year 731 King Ceolwulf was taken prisoner, and tonsured, and sent back to his kingdom; Bishop Acca was driven fr…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21819",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.v.xxiii/from-p63",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "fe0806524e0ee270628d437e445ab5b1e8c6a447",
+   "excerpt": "In the year 732, Egbert was made Bishop of York, in the room of Wilfrid. [Cynibert Bishop of Lindsey died.]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21820",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.v.xxiii/from-p63",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "d8ab30602e7f3fb375cccb82b9b56cd37310b4a6",
+   "excerpt": "[In the year of our Lord 733, Archbishop Tatwine, having received the pall by Apostolic authority, ordained Alwic and S…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21821",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.v.xxiii/from-p63",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "a1e4b40cf990aba46c82d1718f0bca2ff0aace03",
+   "excerpt": "In the year 733, there was an eclipse of the sun on the 14th day of August about the third hour, in such wise that the…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21822",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.v.xxiii/from-p63",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "97b63ac196e520819e4238ed76e8c6823e5cf578",
+   "excerpt": "In the year 734, the moon, on the 31st of January, about the time of cock-crowing, was, for about a whole hour, coloure…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21823",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.v.xxiii/from-p63",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "b0ecada345e4dff4014e2c3cd34767ff3523d821",
+   "excerpt": "the year from the Incarnation of Christ, 734, bishop Tatwine died."
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21824",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.v.xxiii/from-p63",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "587413fa0684305a96f8847497734b5c3def2eff",
+   "excerpt": "In the year 735, Nothelm was ordained archbishop; and bishop Egbert, having received the pall from the Apostolic see, w…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21825",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.v.xxiii/from-p63",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "7180ce7a1ca61464ff6dfeb3e6ab8f28e1445ecc",
+   "excerpt": "In the year 737, an excessive drought rendered the land unfruitful; and Ceolwulf, voluntarily receiving the tonsure, le…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21826",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.v.xxiii/from-p63",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "734aba30f8b15d7cdb2387faf08e323f436a8a1e",
+   "excerpt": "In the year 739, Edilhart, king of the West-Saxons, died, as did Archbishop Nothelm."
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21827",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.v.xxiii/from-p63",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "708bd2df02d48ef8ca452de4f022a9a0792fe0aa",
+   "excerpt": "In the year 740, Cuthbert was consecrated in Nothelm’s stead. Ethelbald, king of the Mercians, cruelly and wrongfully w…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21828",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.v.xxiii/from-p63",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "0596bad4666c4acbc7bb3a58538d9a8b38dcb5ae",
+   "excerpt": "In the year 741, a great drought came upon the country. Charles, king of the Franks, died; and his sons, Caroloman and…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21829",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.v.xxiii/from-p63",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "0d18d2d3bc555087a5ced8b1db93b0fed7a06ff0",
+   "excerpt": "In the year 745, Bishop Wilfrid and Ingwald, Bishop of London, departed to the Lord."
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21830",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.v.xxiii/from-p63",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "a08a80c13861a81fc0b3cbc6793f53be802daae8",
+   "excerpt": "In the year 747, the man of God, Herefrid, died."
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21831",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.v.xxiii/from-p63",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "55c3b7464765d8585feed8cdec34fa75701e26b4",
+   "excerpt": "In the year 750, Cuthred, king of the West Saxons, rose up against king Ethelbald and Oengus; Theudor and Eanred died E…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21832",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.v.xxiii/from-p63",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "3ecd1f032287c98a5ccbae1e81df9f690557ccae",
+   "excerpt": "In the year 753, in the fifth year of King Eadbert, on the 9th of January, an eclipse of the sun came to pass; afterwar…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21833",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.v.xxiii/from-p63",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "13fb305e7871b8ce3e8118f446bb9d827b33a916",
+   "excerpt": "In the year 754, Boniface, called also Winfrid, Bishop of the Franks, received the crown of martyrdom, together with fi…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21834",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.v.xxiii/from-p63",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "93cf6d5d7ba04c70279b703199da2dcfff1485d6",
+   "excerpt": "In the year 757, Ethelbald, king of the Mercians, was treacherously and miserably murdered, in the night, by his own gu…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21835",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.v.xxiii/from-p63",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "2d136840828998e5d587549aacfe4b0c4fa1b8da",
+   "excerpt": "In the year 758, Eadbert, king of the Northumbrians, receiving St. Peter’s tonsure for the love of God, and to the end…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21836",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.v.xxiii/from-p63",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "a7ea086fa7adce3b1f39ebf12869296645b37239",
+   "excerpt": "In the year 755, Oswulf was wickedly murdered by his own thegns; and Ethelwald, being chosen the same year by his peopl…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21837",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.v.xxiii/from-p63",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "6b278f3429412bc8556c70edad4e415e633e56b7",
+   "excerpt": "In the year 761, Oengus, king of the Picts, died; who, from the beginning to the end of his reign, continued to be a bl…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21838",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.v.xxiii/from-p63",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "664e3fc10f20ee05ece561c930942f7d332c812d",
+   "excerpt": "In the year 765, King Aluchred came to the throne."
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21839",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.v.xxiii/from-p63",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "8df560c3fa088bab15c987eca4be765cbbeb0b98",
+   "excerpt": "In the year 766 A.D., Archbishop Egbert, of the royal race, and endued with divine knowledge, as also Frithbert, both o…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21885",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.v.xxiii/from-p63",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "7ce3fbf6007e4ac3f36cbaf6ebebc084e2af84d9",
+   "excerpt": "(ie Paul)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21886",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.v.xxiii/from-p63",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "ee23e3c2f2bea82a0b1df731b885d652224daff6",
+   "excerpt": "(see III,3)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
+  "id": "rm-21887",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
+  "anchor": "v.v.xxiii/from-p63",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "080aee9341fc737dbd31d7e47c8c9a59a5451071",
+   "excerpt": "(see IV, 26-32)"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-09"
+ },
+ {
   "id": "rm-0096",
   "scope": "class",
   "collection": "church-fathers",
