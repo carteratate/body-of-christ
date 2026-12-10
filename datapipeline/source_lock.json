@@ -10247,6 +10247,17 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/TreatiseTrueDevotionBlessedVirgin/TreatiseTrueDevotionBlessedVirgin_djvu.xml",
+  "sha256": "195d4564e0bd87e01b7a47a202d1569630d1a441db04936255452942a207482c",
+  "bytes": 3325343,
+  "url": "https://archive.org/download/TreatiseTrueDevotionBlessedVirgin/TreatiseTrueDevotionBlessedVirgin_djvu.xml",
+  "acquired": "2026-12-08",
+  "hashed_on": "2026-12-08",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/alfonsusworks17liguuoft/alfonsusworks17liguuoft_djvu.xml",
   "sha256": "691baa090bcfe172e852b7e8579c0d0de63fa4f614aaf4a313b8e2c7f614a38b",
   "bytes": 13338098,
