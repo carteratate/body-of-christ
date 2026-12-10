@@ -1,0 +1,82 @@
+{
+ "work": "npnf110-matthew-gaps",
+ "title": "Chrysostom, Homilies on the Gospel of Saint Matthew, the text CCEL's transcription lost around Homilies LIII, LVIII and LXXIX (the end of LII, two stretches of LVII, the end of LXXVIII), in A Select Library of the Nicene and Post-Nicene Fathers, First Series, vol. X (New York: The Christian Literature Company, 1888), pp. 324–326, 355–357, 474",
+ "scan": "selectlibraryofn10auguuoft",
+ "djvu_xml": "church-fathers/selectlibraryofn10auguuoft/selectlibraryofn10auguuoft_djvu.xml",
+ "pages": [
+  "324",
+  "474"
+ ],
+ "only_pages": [
+  "324",
+  "325",
+  "326",
+  "355",
+  "356",
+  "357",
+  "474"
+ ],
+ "leaf_pages": {
+  "351": "324",
+  "352": "325",
+  "353": "326",
+  "382": "355",
+  "383": "356",
+  "384": "357",
+  "501": "474"
+ },
+ "layout": "two-column-notes",
+ "baseline": {
+  "path": "church-fathers/npnf110.xml",
+  "start": "^Then ?; when\\? When Peter said",
+  "end": "^Homily LVI\\.",
+  "strip": "\\[R\\.\\s?V\\.[^\\]]*\\]"
+ },
+ "units": "bounded",
+ "unit_bounds": [
+  {
+   "id": "lii-end",
+   "first": "white as snow",
+   "start": "It suffers us not to fall",
+   "last": "Amen\\.",
+   "end": "Amen\\.",
+   "keep_quotes": true
+  },
+  {
+   "id": "lvii-middle",
+   "first": "reproach upon nature",
+   "start": "both attacks them",
+   "last": "by wine",
+   "end": "led away",
+   "keep_quotes": true
+  },
+  {
+   "id": "lvii-end",
+   "first": "dogs and asses",
+   "start": "is evident from thence",
+   "last": "Amen\\.",
+   "end": "Amen\\.",
+   "keep_quotes": true
+  },
+  {
+   "id": "lxxviii-end",
+   "first": "Do thou also say",
+   "start": "Do thou also say",
+   "last": "Amen\\.",
+   "end": "Amen\\.",
+   "keep_quotes": true
+  }
+ ],
+ "check_note": "The text CCEL's transcription of this volume lost, each stretch starting where CCEL's text stops and ending where it resumes or at the homily's \"Amen.\". Left out on purpose: the running heads and page numbers, the footnotes and their calls. Set differently from the print, with no word changed: quotation marks are straight where the print has curly ones.",
+ "model": "claude-sonnet-5-5",
+ "ceiling_usd": 2.0,
+ "sample": {
+  "fraction": 0.25,
+  "minimum": 5,
+  "maximum": 20,
+  "unit": "work"
+ },
+ "paragraph_opens": [
+  "^our endeavor to imitate that tongue"
+ ]
+}

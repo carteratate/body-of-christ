@@ -179,6 +179,9 @@ PASSAGE_NOTES: dict[str, Note | None] = {
         caution("authority", "Written before the 2018 revision of CCC 2267; for current "
                              "teaching see CCC 2267."),
     # 5.6b: Bernard's Letter LXV (Carter, 4 Dec 2026), as the CCC 2267 note above.
+    # 5.6c: the Stations of the Infant Jesus (Alphonsus, Centenary Edition vol. IV).
+    "The Redemptorists' tradition ascribes these Stations to him; the edition's editor was not certain of it.": caution(
+        "authorship", "The Redemptorists' tradition ascribes these Stations to him; the edition's editor was not certain of it."),
     "Written before the Church defined the Immaculate Conception (Pius IX, Ineffabilis Deus, 1854).": caution(
         "authority", "Written before the Church defined the Immaculate Conception (Pius IX, "
                      "Ineffabilis Deus, 1854)."),
@@ -241,12 +244,20 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
     "other accounts.": (
         overview("Its Conversations are attributed to Joseph de Beaufort; the close of the "
                  "Fourth draws on other accounts."),),
-    # Balmes prepared the French edition himself (his appendix was written for it), so
-    # an English made from it is no caution on the passages.
+    "First published in 1877; this is the third edition (1890), to which Patmore added "
+    "Amelia and his other poems in the same verse.": (
+        overview("First published in 1877; this is the third edition (1890), to which "
+                 "Patmore added Amelia and his other poems in the same verse."),),
+    "Only the six poems first collected here, after his death; the rest of the selection is "
+    "in his Poems, Sister Songs and New Poems.": (
+        overview("Only the six poems first collected here, after his death; the rest of the "
+                 "selection is in his Poems, Sister Songs and New Poems.", "incomplete"),),
     "Written between 1875 and 1889 and first published in 1918, in Robert Bridges's "
     "edition.": (
         overview("Written between 1875 and 1889 and first published in 1918, in Robert "
                  "Bridges's edition."),),
+    # Balmes prepared the French edition himself (his appendix was written for it), so
+    # an English made from it is no caution on the passages.
     "Written in Spanish (1842–1844) and published in French at the same time; this English "
     "translation was made from the French.": (
         overview("Written in Spanish (1842–1844) and published in French at the same time; "
@@ -390,6 +401,16 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
     "Some passages are omitted: the translators left them in Latin and no public-domain "
     "English translation exists.": (LATIN_OMITTED,),
     # 5.6a's labels on Basil's letters. The header names the writer and the certainty.
+    # Letters 348 and 342, Gregory of Nyssa's (Decision log "Mislabelled letters in Basil's
+    # volume (5.6a)"): the header names him, so the card says where the letter stood.
+    "Gregory of Nyssa's Letter 27 (Pasquali), to the sophist Stagirius, transmitted among "
+    "Basil's letters as a letter to Libanius.": (caution(
+        "authorship", "His Letter 27 (Pasquali), to the sophist Stagirius, transmitted among "
+                      "Basil's letters as a letter to Libanius."),),
+    "The first part of Gregory of Nyssa's Letter 28 (Pasquali), transmitted among Basil's "
+    "letters as a letter to Libanius.": (caution(
+        "authorship", "The first part of his Letter 28 (Pasquali), transmitted among Basil's "
+                      "letters as a letter to Libanius."),),
     "Transmitted among Basil's letters, but not his.": (),
     "Transmitted among Basil's letters; scholars now assign it to Gregory of Nyssa.": (
         caution("authorship", "Transmitted among Basil's letters."),),
@@ -448,6 +469,14 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
                       "expansion."),),
     "The letter of the friend whose questions the Demonstrations answer.": (
         record("The letter of the friend whose questions the Demonstrations answer"),),
+    # 5.6a: Cassian's Conference XIII (Carter, 7 Dec 2026: kept, with this note), as the
+    # CCC 2267 note: the Church's later teaching, on the card.
+    "Its view that good will can begin in us before grace helps it was not adopted by the "
+    "Church: the Second Council of Orange (529) taught that even the beginning of faith is "
+    "God's gift.": (caution(
+        "authority", "Its view that good will can begin in us before grace helps it was not "
+                     "adopted by the Church: the Second Council of Orange (529) taught that "
+                     "even the beginning of faith is God's gift."),),
     # 5.6a: ANF III (the header names Pseudo-Tertullian or Anonymous).
     "Not by Tertullian: a fragment of an apologetic treatise, printed after Ad Nationes; its "
     "style is not his.": (caution(
@@ -612,6 +641,9 @@ DOCUMENT_NOTES: dict[str, tuple[Note, ...]] = {
     "papal-documents/exsurge-domine": (overview(
         f"Only the condemned propositions and the censure are given; the rest of the bull "
         f"is {NOT_AVAILABLE}.", "incomplete"),),
+    # Its translator "revised, rearranged, and … abridged" it (Introduction, 1883; 5.6c).
+    "medieval/theologians-sinnersguide00luis-sinners-guide": (caution(
+        "incomplete", "This translation is revised and abridged."),),
 }
 
 # The translator of each scanned edition a council takes passages from (the passage's
@@ -716,6 +748,9 @@ _TRANSLATIONS = {
     # The commentary on Galatians: its Oxford translator "conceals his name" (NPNF1-13, 5.6a).
     "Oxford translation, revised by Gross Alexander (1889)":
         "Oxford translation, revised by Gross Alexander (1889)",
+    # The Expositions on the Psalms: the Oxford translation, which Coxe condensed (NPNF1-08, 5.6a).
+    "Oxford translation, condensed by A. Cleveland Coxe (1888)":
+        "Oxford translation, condensed by A. Cleveland Coxe (1888)",
     # The Cloud's and Hilton's texts are edited Middle English, not translations (5.6b).
     "Edited by Evelyn Underhill (1922)": "Edited by Evelyn Underhill (1922)",
     "Edited by Edmund G. Gardner (1910)": "Edited by Edmund G. Gardner (1910)",
@@ -750,6 +785,12 @@ WRITTEN_IN_ENGLISH = frozenset({
     "ea6b2ed9-78b2-5f74-aba2-109d3239ba5e",   # The Catholic Church and History
     "b7080260-e46c-57c0-82eb-9d9bfd336f41",   # The Abiding Presence of the Holy Ghost in the Soul
     "762b9768-b760-5ce2-bf12-434f6782c9e2",   # Poems of Gerard Manley Hopkins
+    "8686b38d-190e-5540-b37b-e696dece8e74",   # Poems
+    "17a4836f-dea7-50ff-8a19-16d25163da21",   # Sister Songs: An Offering to Two Sisters
+    "32673326-2dc0-5cbe-a28c-8528d3075e70",   # New Poems
+    "9b979088-9281-5c1d-93d5-8802b1e44852",   # Selected Poems of Francis Thompson
+    "928c3580-57d8-5fed-8379-32a6b8163fd8",   # The Unknown Eros
+    "210db2cb-b9b9-5550-be1b-4ca40934e0a8",   # Principle in Art
 })
 
 

@@ -45,7 +45,7 @@ if DATAPIPELINE not in sys.path:
 
 import registry  # noqa: E402
 import rights_inventory  # noqa: E402
-from ingest import church_fathers, editorial  # noqa: E402
+from ingest import church_fathers, editorial, npnf211  # noqa: E402
 from scripts import editorial_removals as er  # noqa: E402
 
 ITEM = "5.6a"
@@ -71,12 +71,18 @@ ITEM = "5.6a"
 # homilies take rm-18001 to rm-19999 (Carter, 5 Dec 2026), 300 for each Augustine volume:
 # NPNF1-01 rm-18001 to rm-18299, NPNF1-04 rm-18301 to rm-18599, NPNF1-05 rm-18601 to
 # rm-18899, NPNF1-06 rm-18901 to rm-19199, NPNF1-07 rm-19201 to rm-19499, NPNF1-08
-# rm-19501 to rm-19799, and the two Chrysostom additions rm-19801 to rm-19999.
+# rm-19501 to rm-19799, and the two Chrysostom additions rm-19801 to rm-19999 (the
+# discourses on Lazarus rm-19801 to rm-19900, Matthew's four homilies rm-19901 to rm-19999).
 # 5.6a part 2's NPNF2-09 (Hilary, John of Damascus) took rm-20001 to rm-20399.
 # 5.6a part 2's NPNF2-05 (Gregory of Nyssa) took rm-20401 to rm-20799, after NPNF2-09's.
 # NPNF1-05 (Augustine's anti-Pelagian writings) took rm-18601 to rm-18899.
-# ANF III's Tertullian (5.6a, the expansion sweep's section 5) takes rm-21701 to rm-21799
-# of part 2's second block.
+# NPNF1-06 (Augustine's Sermon on the Mount, Harmony and Sermons) took rm-18901 to rm-19199.
+# NPNF1-07 (Augustine's Tractates on John, homilies on 1 John, Soliloquies) took rm-19201 to rm-19499.
+# NPNF1-08 (Augustine's Expositions on the Psalms) took rm-19501 to rm-19799.
+# NPNF1-10's four homilies put back (Chrysostom) took rm-19901 to rm-19999.
+# The follow-up correcting Basil's mislabelled Letters 348, 342 and 347 took rm-21201 to rm-21299.
+# NPNF2-11 (Vincent of Lérins and John Cassian, 5.6a part 2) took rm-20801 to rm-21199.
+# ANF III's Tertullian (5.6a) takes rm-21701 to rm-21799.
 IDS = ((21701, 21799),)
 COLLECTION = "church-fathers"
 NOTE_RULE = "common._p_text_without_notes"
@@ -95,6 +101,8 @@ _LIBANIUS = ("Rule A: a letter of Libanius, the pagan sophist, to Basil; its aut
 # decision of 24 Nov 2026 (Decision log "Basil's Letter 8 (5.6a)"), labelled as his. The
 # removal IDs it had, rm-11522 to rm-11531, are retired, never given again.
 RETIRED_IDS = frozenset(f"rm-{n}" for n in range(11522, 11532))
+T_STAGIRIUS = ("Removed because its author, the sophist Stagirius, is not known to have "
+               "been a Christian.")
 T_DUPLICATE = ("Removed because this letter is Gregory of Nazianzus's Letter 66, which "
                "TheoCorpus gives in his own Select Letters.")
 T_EPHREM_HYMN = ("Removed because this hymn is Ephrem's Hymn XIII on the Nativity, which "
@@ -127,6 +135,9 @@ R1_NYSSA = R1_ADDENDUM.replace("(Basil)", "(Gregory of Nyssa, NPNF2-05)")
 T_NYSSA = ("Removed because this letter is Gregory of Nyssa's {}, which TheoCorpus gives among "
            "his own works.")
 R1_AUGUSTINE_105 = R1_ADDENDUM.replace("(Basil)", "(Augustine, NPNF1-05)")
+R1_AUGUSTINE_106 = R1_ADDENDUM.replace("(Basil)", "(Augustine, NPNF1-06)")
+R1_AUGUSTINE_107 = R1_ADDENDUM.replace("(Basil)", "(Augustine, NPNF1-07)")
+R1_AUGUSTINE_108 = R1_ADDENDUM.replace("(Basil)", "(Augustine, NPNF1-08)")
 T_LUCIFERIAN = ("Removed because this letter is a forgery by a follower of Lucifer of "
                 "Cagliari's schism, who was not in communion with the Church when he wrote "
                 "it.")
@@ -166,6 +177,12 @@ EXCLUDED = {
     # NPNF1-05: likewise the Pelagians the works quote to answer them (Carter, 6 and 7 Dec
     # 2026); nothing is taken out.
     "npnf105.xml": {},
+    # NPNF1-06: Augustine's own works throughout; nothing is taken out.
+    "npnf106.xml": {},
+    # NPNF1-07: Augustine's own works throughout; nothing is taken out.
+    "npnf107.xml": {},
+    # NPNF1-08: Augustine's own work throughout; nothing is taken out.
+    "npnf108.xml": {},
     # NPNF1-09: Chrysostom is a Doctor, and the one other writer, Pope Innocent I, wrote
     # in communion.
     "npnf109.xml": {},
@@ -202,8 +219,17 @@ EXCLUDED = {
            for div in ("ix.xl", "ix.xli")},
         **{div: ("rule-a", _LIBANIUS, T_NOT_CHRISTIAN, None)
            for div in ("ix.cccxxxi", "ix.cccxxxiii", "ix.cccxxxv", "ix.cccxxxvi",
-                       "ix.cccxxxviii", "ix.cccxl", "ix.cccxli", "ix.cccxlii", "ix.cccxliv",
+                       "ix.cccxxxviii", "ix.cccxl", "ix.cccxli", "ix.cccxliv",
                        "ix.cccxlvii", "ix.cccxlix", "ix.cccl", "ix.ccclii", "ix.cccliii")},
+        # Letter 347, printed as Libanius's, is the sophist Stagirius's letter to Gregory of
+        # Nyssa (Pasquali 26), to which Letter 348, Gregory's, replies (Silvas, 2007): it
+        # stays out, Stagirius being possibly not a Christian (Carter, 7 Dec 2026).
+        "ix.cccxlii": ("rule-a",
+                       "Rule A: a letter of the sophist Stagirius to Gregory of Nyssa (Pasquali, "
+                       "Letter 26), transmitted among Basil's letters as Libanius's; Silvas "
+                       "(Gregory of Nyssa: The Letters, 2007) calls Stagirius possibly not a "
+                       "Christian, and errors fall toward exclusion (R1; Carter, 7 Dec 2026).",
+                       T_STAGIRIUS, None),
         # Letter 167 is Gregory of Nazianzus's Letter 66 (Fedwick), which NPNF2-07 prints in
         # his Select Letters (iv.iv.iii.v): one copy only, Gregory's (Carter, 24 Nov 2026).
         # Letters 189 and 16 are Gregory of Nyssa's On the Holy Trinity, to Eustathius, and a
@@ -300,6 +326,8 @@ _DOCTOR_212 = ("{} is a Doctor of the Church: limit 2 passes his works whatever 
 R1_DIONYSIUS = R1_ADDENDUM.replace("(Basil)", "(Pseudo-Dionysius)")
 R1_EPHREM = R1_ADDENDUM.replace("(Basil)", "(Ephrem and Aphrahat, NPNF2-13)")
 R1_JEROME = R1_ADDENDUM.replace("(Basil)", "(Jerome, NPNF2-06)")
+R1_CASSIAN = R1_ADDENDUM.replace("(Basil)", "(Vincent of Lérins and John Cassian, NPNF2-11)")
+QUASTEN_III = "Quasten, Patrología III (BAC 1981)"
 # An unknown author, presumed in communion (Decision log "Unknown authors"), whose corpus
 # is a received work (rule D, as 5.6a's spec records).
 _DIONYSIUS_RULE_A = {"applies": False, "communion_start": None, "communion_end": None,
@@ -384,6 +412,44 @@ RULE_A = {
         **_DOCTOR_RULE_A,
         "decision_basis": "John of Damascus is a Doctor of the Church: limit 2 passes his "
                           f"works whatever their date ({R1_HILARY})."},
+    # NPNF2-11 (5.6a part 2): Vincent of Lérins and John Cassian, both in communion when
+    # they wrote, and venerated as saints; no council or pope condemns either by name or
+    # any of these works. The Gelasian Decree's list, which names Cassian, does not count
+    # (rule A); the Second Council of Orange (529) condemned propositions on grace, naming
+    # no writer or work. Ambrose and Leporius, quoted at paragraph length, were in
+    # communion when they wrote.
+    "church-fathers/npnf211/iii": {
+        "applies": True, "communion_start": None, "communion_end": None,
+        "work_date": "0434-01-01",
+        "chronology_source": f"{QUASTEN_III}, Vincent of Lérins, pp. 662-668",
+        "church_acts": [], "decision": "include",
+        "decision_basis": "Vincent of Lérins was a priest of the monastery of Lérins, in "
+                          "communion, when he wrote the Commonitory in 434; no council or pope "
+                          "condemns him or it, and Vatican I's Dei Filius takes its last "
+                          "sentence from its chapter 23. The reading of it as aimed at "
+                          "Augustine is not a condemnation, and Quasten reports it now "
+                          "abandoned. Ambrose's words it quotes at length are credited to him "
+                          f"({R1_CASSIAN})."},
+    **{f"church-fathers/npnf211/{div}": {
+        "applies": True, "communion_start": None, "communion_end": None,
+        "work_date": date,
+        "chronology_source": f"{QUASTEN_III}, John Cassian, pp. 615-628",
+        "church_acts": [], "decision": "include",
+        "decision_basis": "John Cassian was a priest at Marseilles, in communion, when he wrote "
+                          "the Institutes, the Conferences and On the Incarnation (c. 420 to "
+                          "430), and was venerated as a saint at once in East and West "
+                          "(Quasten); no council or pope condemns him or these works by name. "
+                          "The Gelasian Decree, which lists his works among the apocrypha, "
+                          "does not count (rule A), and the Second Council of Orange (529) "
+                          "condemned propositions on grace, naming no writer or work"
+                          + (", so Conference XIII stays" if div == "iv.iv" else "")
+                          + ("; Leporius's recantation, which it quotes at length, is "
+                             "credited to him, written after his reconciliation, and "
+                             "Augustine's words in VII 27 to him, a Doctor"
+                             if div == "iv.vii" else "")
+                          + f" ({R1_CASSIAN})."}
+       for div, date in (("iv.iii", "0420-01-01"), ("iv.iv", "0425-01-01"),
+                         ("iv.vii", "0430-01-01"))},
     **{f"church-fathers/npnf204/{div}": {
         **_DOCTOR_RULE_A,
         "decision_basis": "Athanasius is a Doctor of the Church: limit 2 passes his works "
@@ -454,6 +520,20 @@ RULE_A = {
                           f"{R1_AUGUSTINE_105})."}
        for div in ("x", "xi", "xii", "xiii", "xiv", "xv", "xvi", "xvii", "xviii", "xix", "xx",
                    "xxi.ii", "xxi.iii")},
+    **{f"church-fathers/npnf106/{div}": {
+        **_DOCTOR_RULE_A,
+        "decision_basis": "Augustine is a Doctor of the Church: limit 2 passes his works "
+                          f"whatever their date ({R1_AUGUSTINE_106})."}
+       for div in ("v", "vi", "vii")},
+    **{f"church-fathers/npnf107/{div}": {
+        **_DOCTOR_RULE_A,
+        "decision_basis": "Augustine is a Doctor of the Church: limit 2 passes his works "
+                          f"whatever their date ({R1_AUGUSTINE_107})."}
+       for div in ("iii", "iv", "v")},
+    "church-fathers/npnf108/ii": {
+        **_DOCTOR_RULE_A,
+        "decision_basis": "Augustine is a Doctor of the Church: limit 2 passes his works "
+                          f"whatever their date ({R1_AUGUSTINE_108})."},
     "church-fathers/npnf110/iii": {
         **_DOCTOR_RULE_A,
         "decision_basis": "John Chrysostom is a Doctor of the Church: limit 2 passes his "
@@ -811,6 +891,8 @@ def note_entries(documents, today: str) -> list[dict]:
         excluded = EXCLUDED.get(d.metadata["source_file"], {})
         n = sum((p.metadata or {}).get("editor_note_count", 0) for p in d.passages
                 if p.chapter_key.split("/")[0] not in excluded)
+        if not n:
+            continue                      # a work without notes (NPNF1-07's Soliloquies)
         out.append(_entry(scope="class", document_id=d.id, reason="rule-g-editorial",
                           detail=NOTE_DETAIL, span={"rule": NOTE_RULE, "count": n},
                           added_on=today))
@@ -850,6 +932,8 @@ def plan(reg: registry.WorkRegistry, today: str):
                                  reg.kept_text, held_texts=reg.held_texts)
     entries, found, more = er.generate(base, documents, log, {}, today, item=ITEM)
     hilary = {d.id for d in documents if d.metadata["source_file"] == "npnf209.xml"}
+    latin = {d.id for d in documents
+             if d.metadata["source_key"] == f"church-fathers/npnf211.xml#{npnf211.CONFERENCES}"}
     problems += more
     for e in entries:
         if e["detail"] == er.DETAIL["rule-a-quotation"]:
@@ -868,6 +952,9 @@ def plan(reg: registry.WorkRegistry, today: str):
         if e["detail"] == er.DETAIL["not-english"]:
             # By hash only, as 3.3's rule-E entries are: no excerpt of the text cut.
             e["reason"] = "translation-in-preparation"
+            if e["document_id"] in latin:
+                # NPNF2-11's Conference II, Chapter XXIII opens in Latin, not Greek.
+                e["detail"] = e["detail"].replace("left in Greek", "left in Latin")
             e["span"] = {"rule": "ingest.church_fathers.NOT_ENGLISH",
                          "sha1": e["span"]["sha1"]}
     entries = ([e for e in entries if not (e["scope"] == "class" and
@@ -962,6 +1049,13 @@ TRANSLATORS = {**{f"anf03.xml#{k}": "S. Thelwall" for k in (
                   for k in ("x", "xi", "xii", "xiii", "xiv", "xv", "xvi", "xvii", "xix")},
                **{f"npnf105.xml#{k}": "Robert Ernest Wallis; revised by Benjamin B. Warfield"
                   for k in ("xviii", "xx", "xxi.ii", "xxi.iii")},
+               "npnf106.xml#v": "William Findlay; revised by D. S. Schaff",
+               "npnf106.xml#vi": "S. D. F. Salmond; edited by M. B. Riddle",
+               "npnf106.xml#vii": "R. G. MacMullen; edited by Philip Schaff",
+               "npnf107.xml#iii": "John Gibb and James Innes",
+               "npnf107.xml#iv": "H. Browne; revised by Joseph H. Myers",
+               "npnf107.xml#v": "Charles C. Starbuck",
+               "npnf108.xml#ii": "The Oxford translation; condensed by A. Cleveland Coxe",
                "npnf114.xml#v": "T. Keble; revised by Frederic Gardiner",
                "npnf213.xml#iii.iv": "J. T. Sarsfield Stopford; revised by John Gwynn",
                "npnf213.xml#iii.v": "J. B. Morris (Hymns I to XIII, from his 1847 version) "
@@ -1004,7 +1098,10 @@ TRANSLATORS = {**{f"anf03.xml#{k}": "S. Thelwall" for k in (
                "npnf209.xml#ii.v.ii": "E. W. Watson (Books I to VII), E. N. Bennett (VIII and "
                                       "XII) and S. C. Gayford (IX to XI)",
                "npnf209.xml#ii.vi.ii": "H. F. Stewart",
-               "npnf209.xml#iii.iv": "S. D. F. Salmond"}
+               "npnf209.xml#iii.iv": "S. D. F. Salmond",
+               # NPNF2-11: each part's title page.
+               "npnf211.xml#iii": "C. A. Heurtley",
+               **{f"npnf211.xml#{k}": "Edgar C. S. Gibson" for k in ("iv.iii", "iv.iv", "iv.vii")}}
 # A volume's shared facts where its only row is a built work's, whose own facts differ
 # (On the Incarnation's row records that its translation was first printed in 1885).
 VOLUME_FACTS = {"church-fathers/npnf204.xml": {
