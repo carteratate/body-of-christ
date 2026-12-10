@@ -88,9 +88,10 @@ ITEM = "5.6a"
 # Bede's Ecclesiastical History (5.6a) took rm-21801 to rm-21899.
 # NPNF2-03's Jerome, Gennadius and Anastasius (5.6a) took rm-21901 to rm-21910.
 # NPNF2-03's Rufinus (5.6a) took rm-21911 to rm-21930.
-# NPNF2-02's Socrates and Sozomen (5.6a, the sweep's section 5) take rm-22001 to rm-22999
+# NPNF2-02's Socrates and Sozomen (5.6a, the sweep's section 5) took rm-22001 to rm-22999
 # (Carter, 9 Dec 2026).
-IDS = ((22001, 22999),)
+# NPNF2-03's Theodoret (5.6a) takes rm-21931 to rm-21999 (Carter, 10 Dec 2026).
+IDS = ((21931, 21999),)
 COLLECTION = "church-fathers"
 NOTE_RULE = "common._p_text_without_notes"
 NOTE_DETAIL = ("Translator and editor footnotes (ThML <note>) printed inline in the passages; "
@@ -234,7 +235,9 @@ EXCLUDED = {
     "dionysius-works.xml": {},
     # Bede, a Doctor: nothing leaves under rule A.
     "bede-history.xml": {},
-    # NPNF2-03: nothing read here leaves under rule A; Theodoret and Rufinus are not read.
+    # NPNF2-03: nothing read here leaves under rule A. Rufinus's works after 401 and
+    # Theodoret's writings against Cyril and Ephesus (the Counter-statements, letters 151 to
+    # 182) are not read (`ingest.npnf203`; Carter, 9 Dec 2026).
     "npnf203.xml": {},
     "npnf208.xml": {
         **{div: ("rule-a",
@@ -403,6 +406,21 @@ RULE_A = {
         "chronology_source": "NPNF2-02, Hartranft's introduction (written about 443 to 444)",
         "decision_basis": "Sozomen, a lawyer of Constantinople; no Church act names him, and "
                           "Carter included him (9 Dec 2026)."},
+    # Theodoret of Cyrus (Carter, 9 Dec 2026): included (Decision log "Rule A: Rufinus,
+    # Socrates, Sozomen and Theodoret (5.6a)"). Constantinople II condemned his writings
+    # against Cyril and Ephesus, not him, and Chalcedon received him (R1); those writings
+    # are not built. The documents he quotes are credited to their writers, with the
+    # condemned voice where rule A leaves the writer out (`ingest.npnf203.QUOTES`).
+    **{f"church-fathers/npnf203/{div}": {
+        **_PRESUMED, "work_date": date, "chronology_source": source,
+        "decision_basis": "Theodoret, bishop of Cyrus: Constantinople II (553) condemned his "
+                          "writings against Cyril and the Council of Ephesus, not him, and "
+                          "Chalcedon received him; this work is not among those writings, and "
+                          "Carter included it (9 Dec 2026)."}
+       for div, date, source in (
+           ("iv.viii", "0449-01-01", f"{QUASTEN}, Theodoret, p. 612 (finished 449 to 450)"),
+           ("iv.ix", "0447-01-01", f"{QUASTEN}, Theodoret, p. 607 (about 447)"),
+           ("iv.x", None, f"{QUASTEN}, Theodoret, pp. 613-614 (letters 1 to 150; no one date)"))},
     # ANF III (5.6a): Tertullian, a convert (about 193) who turned to Montanism about 207
     # (Quasten); R1 dates his works on Quasten's chronology and keeps only those written
     # before the turn (the 3.1 and 1.8 precedent). Only those are built (`ingest.anf03`).
@@ -1168,6 +1186,7 @@ TRANSLATORS = {"npnf202.xml#ii": "revised by A. C. Zenos",
                "npnf203.xml#vi.x": "W. H. Fremantle",
                "npnf203.xml#vi.xii": "W. H. Fremantle",
                **{f"npnf203.xml#{div}": "W. H. Fremantle" for div, _, _ in npnf203.RUFINUS},
+               **{f"npnf203.xml#{div}": "Blomfield Jackson" for div, _ in npnf203.THEODORET},
                "npnf110.xml#iii": "George Prevost; revised by M. B. Riddle",
                "npnf111.xml#vi": "J. Walker, J. Sheppard and H. Browne; revised by George B. "
                                  "Stevens",

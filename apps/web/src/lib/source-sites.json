@@ -373,6 +373,11 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "e633cefa-3f4a-5035-8000-c67fa5724056",
+     "title": "Eranistes",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "6e9f0854-4460-5044-b0ed-c13355cd90fe",
      "title": "Exegetical Fragments",
      "collection": "church-fathers"
@@ -655,6 +660,11 @@
     {
      "document_id": "3b342bf7-959d-554f-adf0-09815253906c",
      "title": "Letters of Sulpicius Severus",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "a464167f-99fe-5ca7-b888-defa6131a336",
+     "title": "Letters of Theodoret",
      "collection": "church-fathers"
     },
     {
@@ -1190,6 +1200,11 @@
     {
      "document_id": "cb798a52-5996-52a4-8b0d-bc05847883be",
      "title": "The Ecclesiastical History of the English Nation",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "9fb1001e-d7d0-5f8a-a7a6-9217175c43c0",
+     "title": "The Ecclesiastical History of Theodoret",
      "collection": "church-fathers"
     },
     {
