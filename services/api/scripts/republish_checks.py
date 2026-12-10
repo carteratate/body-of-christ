@@ -711,7 +711,38 @@ ATHANASIUS_LETTERS = "ffd7d4c3-305f-5935-992b-b88a0d379435"
 ATHANASIUS_DISCOURSES = "1d846573-7a08-5aef-973b-cd4ad32849e4"
 ATHANASIUS_DEFENCE = "265ed2dc-0450-523a-a28c-ccbf94b5f951"
 HISTORIA_ACEPHALA = "e077d1e6-6805-52c1-b9ce-4977418c32d3"
+# Jerome (NPNF2-06, #600): his opponents' whole paragraphs, Jovinian, Helvidius and Origen,
+# kept as rejected voice (#600; Carter, 7 Dec 2026).
+JEROME_LETTERS = "e62b7a46-aaf8-5cb0-8626-1d8b63c1ede9"
+AGAINST_JOVINIANUS = "ef195a1c-a778-5146-a0fa-df7451434beb"
+PERPETUAL_VIRGINITY = "3da5f47e-ca27-59f6-bc51-769bd062d219"
+AGAINST_JOHN_OF_JERUSALEM = "505ff063-11d5-5128-a580-f4b32b483ebf"
 CYPRIAN_EPISTLES = "aaf1a0e4-9bf5-5e26-9eaf-8f4f38ff60fe"
+# Batch 11: the opponents the 5.6a and 5.6c works quote in order to answer them, in the
+# rejected voice (Augustine's NPNF1-04 to NPNF1-06, Hilary's NPNF2-09, Gregory of Nyssa's
+# NPNF2-05 and Cyril's LFC 47; Carter's decisions of 5 to 7 Dec 2026): (name, passages).
+BATCH_11_REJECTED = {
+    "122482c1-bb00-52cb-be26-e504f113fa1b": ("On the Proceedings of Pelagius", 11),
+    "14bfdc74-3c65-531c-a69a-22ce47c34ac4": ("Hilary's De Synodis", 1),
+    "236ba925-f26f-5d27-84fa-a0c67c1cc10b": ("Fragments against Diodore of Tarsus, Theodore of Mopsuestia and the Synousiasts", 19),
+    "2edaefc8-e781-54ce-ab1f-a014554686c7": ("On the Grace of Christ, and on Original Sin", 32),
+    "31b86bfc-292f-5ab7-9056-59599b64a3c3": ("Sermons on Selected Lessons of the New Testament", 1),
+    "356dc154-3690-5eba-80b0-61dd00b0e7ea": ("On Baptism, Against the Donatists", 87),
+    "549e5d76-e787-55eb-bdea-6e45844b625e": ("Reply to Faustus the Manichaean", 57),
+    "57b1d25a-10e8-5ead-a8b7-18a1f8077789": ("Against Two Letters of the Pelagians", 24),
+    "72e7e866-633c-5889-9aba-f2725e062c93": ("Answer to the Letters of Petilian, the Donatist", 126),
+    "76646929-f82f-5672-abc8-3f01c297be3a": ("On Man’s Perfection in Righteousness", 18),
+    "846343e9-b4ec-53fd-a511-16c3c08124c3": ("On Nature and Grace", 36),
+    "a583f32c-a687-58c4-82b5-9184366eb61c": ("On the Soul and Its Origin", 23),
+    "b5d64949-f5d8-5c53-b343-e169235ce93d": ("Against Eunomius", 8),
+    "bff994b4-106c-5178-8c23-72e0e4a6ce3d": ("Against the Epistle of Manichaeus Called Fundamental", 6),
+    "c2526e7c-4e38-54d5-8a7c-fc7e532cfb37": ("On the Merits and Forgiveness of Sins, and on the Baptism of Infants", 2),
+    "c92edbf7-a13a-542d-b26b-8d31f9a9b24d": ("Hilary's De Trinitate", 4),
+    "d0dd5b04-ede8-543b-85bd-c60d259ad4a3": ("On Marriage and Concupiscence", 27),
+    "ee2b95d5-e490-5ac3-82df-d287be5f0bf6": ("Concerning the Nature of Good, Against the Manichaeans", 4),
+    "f39d2d4e-303c-54ec-bfcf-64b43ee86e41": ("Acts or Disputation Against Fortunatus the Manichaean", 38),
+    "f73b220e-a193-520e-b797-7b498c09b1f4": ("Five Tomes against Nestorius", 45),
+}
 TO_HIS_WIFE = "3717ce05-ad42-5ec3-b3ce-ff3964908e05"
 APPAREL_OF_WOMEN = "e73bb326-8ba6-5334-b79e-3a15c9892581"
 STROMATA = "3a68ef3f-b829-5e95-9eeb-f1ef299c4a38"
@@ -1515,7 +1546,8 @@ CHECKS: list[Check] = [
     SqlCheck(
         id="3.4.rejected-voice-ranges", items="3.4, 1.7",
         proves="Exactly 3.4's passages, the Summa's objections and the documents "
-               "Athanasius quotes to refute carry the rejected role.",
+               "Athanasius quotes and the opponents Jerome quotes to refute carry the "
+               "rejected role.",
         sql=f"""
             SELECT c.document_id::text AS key, count(*) AS n
             FROM chunks c JOIN documents d ON d.id = c.document_id
@@ -1525,7 +1557,10 @@ CHECKS: list[Check] = [
         expect=CountsBy(
             {EXSURGE_DOMINE: 41, SYLLABUS: 80, CONSTANCE: 4, EPHESUS: 4, OCTAVIUS: 10,
              ARCHELAUS: 11, ATHANASIUS_DE_SYNODIS: 18, ATHANASIUS_LETTERS: 3,
-             ATHANASIUS_DISCOURSES: 1, ATHANASIUS_DEFENCE: 1, HISTORIA_ACEPHALA: 1},
+             ATHANASIUS_DISCOURSES: 1, ATHANASIUS_DEFENCE: 1, HISTORIA_ACEPHALA: 1,
+             JEROME_LETTERS: 9, AGAINST_JOVINIANUS: 7, PERPETUAL_VIRGINITY: 3,
+             AGAINST_JOHN_OF_JERUSALEM: 2,
+             **{d: n for d, (_, n) in BATCH_11_REJECTED.items()}},
             at_least={SUMMA: 10_000},
             names={EXSURGE_DOMINE: "Exsurge Domine", SYLLABUS: "Syllabus",
                    CONSTANCE: "Constance", EPHESUS: "Ephesus", OCTAVIUS: "Octavius",
@@ -1533,7 +1568,11 @@ CHECKS: list[Check] = [
                    ATHANASIUS_DE_SYNODIS: "De Synodis", ATHANASIUS_LETTERS: "Athanasius's Letters",
                    ATHANASIUS_DISCOURSES: "Discourses against the Arians",
                    ATHANASIUS_DEFENCE: "Defence against the Arians",
-                   HISTORIA_ACEPHALA: "Historia Acephala"},
+                   HISTORIA_ACEPHALA: "Historia Acephala", JEROME_LETTERS: "Jerome's Letters",
+                   AGAINST_JOVINIANUS: "Against Jovinianus",
+                   PERPETUAL_VIRGINITY: "The Perpetual Virginity of Blessed Mary",
+                   AGAINST_JOHN_OF_JERUSALEM: "Against John of Jerusalem",
+                   **{d: name for d, (name, _) in BATCH_11_REJECTED.items()}},
         ),
     ),
     SearchCheck(

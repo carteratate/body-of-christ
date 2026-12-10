@@ -12,6 +12,11 @@ introduction is read as any papal document's, then each article is one passage (
 law (a law another replaced, or one abrogated) is history (rule F, D5): every passage has
 `searchable = False`, and the registry points the document at the law that replaced it
 (`superseded_by`, `superseded_note`; `scripts/papal_coverage_registry.py`).
+
+A law vatican.va has in no English is read from an English printing instead (the plan's
+phase 4): a scan through the OCR clean-up, frozen in `ocr/texts/`, with its units in
+`ingest/papal_printings.json` under `papal-law/<slug>` and its title, author, year, genre and
+form there too, since no manifest lists it (`printed`).
 """
 from __future__ import annotations
 
@@ -20,7 +25,7 @@ import os
 
 from bs4 import BeautifulSoup
 
-from ingest import papal_common
+from ingest import papal_common, papal_printings
 from model import Document
 
 COLLECTION = "church-law"
@@ -58,6 +63,14 @@ HISTORY: dict[str, tuple[str | None, str]] = {
     "summorum-pontificum": (
         "traditionis-custodes",
         "Superseded text, kept as history: Traditionis Custodes (2021) abrogated it."),
+    "ecclesiae-sanctae": (
+        None,
+        "Superseded text, kept as history: its norms were given by way of experiment until the "
+        "new Code of Canon Law was promulgated, in 1983."),
+    "officiorum-ac-munerum": (
+        None,
+        "Superseded text, kept as history: the 1917 Code of Canon Law replaced its general "
+        "decrees on the prohibition and censorship of books."),
     "vos-estis-lux-mundi-2019": (
         "vos-estis-lux-mundi",
         "Superseded text, kept as history: the definitive text of 2023 replaced these "
@@ -65,17 +78,38 @@ HISTORY: dict[str, tuple[str | None, str]] = {
 }
 
 
+# Laws whose page prints no note callers, so a "(5)" in the text is an item's number, not a
+# caller (Ecclesiae Sanctae's subclauses).
+NO_CALLERS = frozenset({"ecclesiae-sanctae"})
+
+
 def manifest() -> list[dict]:
     with open(os.path.join(_SRC, "manifest.json"), encoding="utf-8") as f:
         return json.load(f)
 
 
+def printed() -> list[dict]:
+    """The laws read from a printing, as manifest entries: the printing's `document` (title,
+    author, year, genre, form), its URL and its slug."""
+    return [{**p.document, "url": p.url, "slug": p.key.split("/", 1)[1]}
+            for p in papal_printings.printed_only(SOURCE_DIR)]
+
+
 def build_document(entry: dict) -> Document:
-    with open(os.path.join(_SRC, entry["file"]), "rb") as f:
-        soup = BeautifulSoup(f.read(), "lxml")
-    toks = papal_common.tokens(soup, entry["slug"], articles=True)
-    doc = papal_common.document_from_tokens(
-        entry, COLLECTION, toks, metadata={"source_file": f"../{SOURCE_DIR}/{entry['file']}"})
+    printing = papal_printings.printing(SOURCE_DIR, entry["slug"])
+    if printing is not None:
+        doc = papal_printings.build_printed(printing, entry, COLLECTION, _SRC)
+    else:
+        with open(os.path.join(_SRC, entry["file"]), "rb") as f:
+            soup = BeautifulSoup(f.read(), "lxml")
+        # A law whose norms number by division (Ecclesiae Sanctae's three sets) is read by
+        # division, not by article.
+        toks = papal_common.tokens(soup, entry["slug"],
+                                   articles=entry["slug"] not in papal_common._PARTED)
+        doc = papal_common.document_from_tokens(
+            entry, COLLECTION, toks,
+            metadata={"source_file": f"../{SOURCE_DIR}/{entry['file']}"},
+            callers=entry["slug"] not in NO_CALLERS)
     if entry["slug"] in HISTORY:
         for p in doc.passages:
             p.searchable = False
@@ -83,4 +117,4 @@ def build_document(entry: dict) -> Document:
 
 
 def build_documents() -> list[Document]:
-    return [build_document(e) for e in manifest()]
+    return [build_document(e) for e in manifest() + printed()]

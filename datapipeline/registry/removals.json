@@ -9429,6 +9429,44 @@
   "added_on": "2026-11-28"
  },
  {
+  "id": "rm-20009",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "0902abca-1cea-5d5f-892c-d32697a65ba1",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 106
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-20016",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "0902abca-1cea-5d5f-892c-d32697a65ba1",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 1337
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
   "id": "rm-17276",
   "scope": "class",
   "collection": "church-fathers",
@@ -9996,6 +10034,63 @@
   "judgment": null,
   "added_by": "1.8a",
   "added_on": "2026-11-10"
+ },
+ {
+  "id": "rm-18635",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "0e78feb8-2880-5114-abf0-c5a7b108aab1",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 50
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-18657",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "0e78feb8-2880-5114-abf0-c5a7b108aab1",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 320
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-18631",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "0e78feb8-2880-5114-abf0-c5a7b108aab1",
+  "anchor": "xix.iv.v",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "48f96a1181ac21ad668ecb4bd2478e22c61a9d95",
+   "excerpt": "[III.]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
  },
  {
   "id": "rm-0008",
@@ -12922,6 +13017,44 @@
   "added_on": "2026-11-15"
  },
  {
+  "id": "rm-20512",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "11491fa5-0d9a-5f65-8f7e-52175484e68b",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 3
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20538",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "11491fa5-0d9a-5f65-8f7e-52175484e68b",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 21
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
   "id": "rm-0011",
   "scope": "class",
   "collection": "church-fathers",
@@ -12958,6 +13091,82 @@
   "judgment": null,
   "added_by": "1.8a",
   "added_on": "2026-11-10"
+ },
+ {
+  "id": "rm-18636",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "122482c1-bb00-52cb-be26-e504f113fa1b",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 67
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-18652",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "122482c1-bb00-52cb-be26-e504f113fa1b",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 176
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-18616",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "122482c1-bb00-52cb-be26-e504f113fa1b",
+  "anchor": "xiv.lxi",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "18212bc6fd8c69b601fecee789db34a53a86b6f4",
+   "excerpt": "[XXXIII.]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-18615",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "122482c1-bb00-52cb-be26-e504f113fa1b",
+  "anchor": "xiv.xxiv",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "51bc361d020b685d5578ed45288c984c24c06345",
+   "excerpt": "[VII.]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
  },
  {
   "id": "rm-0012",
@@ -13088,6 +13297,188 @@
   "judgment": null,
   "added_by": "5.6a",
   "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-20010",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "14bfdc74-3c65-531c-a69a-22ce47c34ac4",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 2
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-20013",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "14bfdc74-3c65-531c-a69a-22ce47c34ac4",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 54
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-20001",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "14bfdc74-3c65-531c-a69a-22ce47c34ac4",
+  "anchor": "ii.iv.ii/s-p76",
+  "passage_id": null,
+  "reason": "rule-a",
+  "detail": "Rule A: a quotation of a writer the rule leaves out, made in the author's support, with the line joining its parts (5.6a)",
+  "tombstone": null,
+  "church_act": {
+   "issuer": "Council of Sardica",
+   "date": "0343-01-01",
+   "act": "encyclical letter: Theodore of Heraclea, Narcissus of Neronias, Acacius of Caesarea, Stephen of Antioch, Ursacius, Valens, Menophantus and George deposed and anathematised",
+   "citation": "Athanasius, Defence Against the Arians 49 (NPNF2-04)"
+  },
+  "span": {
+   "sha1": "a4331cfa7c59662bfcc7af31f8e32b728a339a04",
+   "excerpt": "The Creed according to the Council of the East."
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-20002",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "14bfdc74-3c65-531c-a69a-22ce47c34ac4",
+  "anchor": "ii.iv.ii/s-p76",
+  "passage_id": null,
+  "reason": "rule-a",
+  "detail": "Rule A: a quotation of a writer the rule leaves out, made in the author's support, with the line joining its parts (5.6a)",
+  "tombstone": null,
+  "church_act": {
+   "issuer": "Council of Sardica",
+   "date": "0343-01-01",
+   "act": "encyclical letter: Theodore of Heraclea, Narcissus of Neronias, Acacius of Caesarea, Stephen of Antioch, Ursacius, Valens, Menophantus and George deposed and anathematised",
+   "citation": "Athanasius, Defence Against the Arians 49 (NPNF2-04)"
+  },
+  "span": {
+   "sha1": "e8138b99d10550aee721567b4792ca866ba08935",
+   "excerpt": "34. “We, the holy synod met in Sardica from different provinces of the East, namely, Thebais, Egypt, Palestine, Arabia,…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-20003",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "14bfdc74-3c65-531c-a69a-22ce47c34ac4",
+  "anchor": "ii.iv.ii/s-p76",
+  "passage_id": null,
+  "reason": "rule-a",
+  "detail": "Rule A: a quotation of a writer the rule leaves out, made in the author's support, with the line joining its parts (5.6a)",
+  "tombstone": null,
+  "church_act": {
+   "issuer": "Council of Sardica",
+   "date": "0343-01-01",
+   "act": "encyclical letter: Theodore of Heraclea, Narcissus of Neronias, Acacius of Caesarea, Stephen of Antioch, Ursacius, Valens, Menophantus and George deposed and anathematised",
+   "citation": "Athanasius, Defence Against the Arians 49 (NPNF2-04)"
+  },
+  "span": {
+   "sha1": "ef6c8dbddec9e0c1fc41ce9031c8cdf39a03ea3b",
+   "excerpt": "“We believe in one God, the Father Almighty, Creator and Maker of all things, from whom all fatherhood in heaven and ea…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-20004",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "14bfdc74-3c65-531c-a69a-22ce47c34ac4",
+  "anchor": "ii.iv.ii/s-p76",
+  "passage_id": null,
+  "reason": "rule-a",
+  "detail": "Rule A: a quotation of a writer the rule leaves out, made in the author's support, with the line joining its parts (5.6a)",
+  "tombstone": null,
+  "church_act": {
+   "issuer": "Council of Sardica",
+   "date": "0343-01-01",
+   "act": "encyclical letter: Theodore of Heraclea, Narcissus of Neronias, Acacius of Caesarea, Stephen of Antioch, Ursacius, Valens, Menophantus and George deposed and anathematised",
+   "citation": "Athanasius, Defence Against the Arians 49 (NPNF2-04)"
+  },
+  "span": {
+   "sha1": "28426583037abc6bc92a14b373025c1e3c323dec",
+   "excerpt": "“And we believe in His Only-begotten Son our Lord Jesus Christ, who before all ages was begotten of the Father, God of…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-20005",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "14bfdc74-3c65-531c-a69a-22ce47c34ac4",
+  "anchor": "ii.iv.ii/s-p76",
+  "passage_id": null,
+  "reason": "rule-a",
+  "detail": "Rule A: a quotation of a writer the rule leaves out, made in the author's support, with the line joining its parts (5.6a)",
+  "tombstone": null,
+  "church_act": {
+   "issuer": "Council of Sardica",
+   "date": "0343-01-01",
+   "act": "encyclical letter: Theodore of Heraclea, Narcissus of Neronias, Acacius of Caesarea, Stephen of Antioch, Ursacius, Valens, Menophantus and George deposed and anathematised",
+   "citation": "Athanasius, Defence Against the Arians 49 (NPNF2-04)"
+  },
+  "span": {
+   "sha1": "6e2a64ecea1f9b8ba315cda943d4ae2145baf23a",
+   "excerpt": "“We believe also in the Holy Ghost, that is, the Paraclete, whom according to His promise He sent to His apostles after…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-20006",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "14bfdc74-3c65-531c-a69a-22ce47c34ac4",
+  "anchor": "ii.iv.ii/s-p76",
+  "passage_id": null,
+  "reason": "rule-a",
+  "detail": "Rule A: a quotation of a writer the rule leaves out, made in the author's support, with the line joining its parts (5.6a)",
+  "tombstone": null,
+  "church_act": {
+   "issuer": "Council of Sardica",
+   "date": "0343-01-01",
+   "act": "encyclical letter: Theodore of Heraclea, Narcissus of Neronias, Acacius of Caesarea, Stephen of Antioch, Ursacius, Valens, Menophantus and George deposed and anathematised",
+   "citation": "Athanasius, Defence Against the Arians 49 (NPNF2-04)"
+  },
+  "span": {
+   "sha1": "b6e95ad316666cc2f4a0987cfaa94f56e190e639",
+   "excerpt": "“But those who say that the Son of God is sprung from things non-existent or from another substance and not from God, a…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
  },
  {
   "id": "rm-0014",
@@ -18652,6 +19043,44 @@
   "added_on": "2026-11-28"
  },
  {
+  "id": "rm-20513",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "1bf618e3-816e-5677-84f2-f7d16b56b617",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 2
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20540",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "1bf618e3-816e-5677-84f2-f7d16b56b617",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 49
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
   "id": "rm-13639",
   "scope": "class",
   "collection": "church-fathers",
@@ -20571,6 +21000,44 @@
   "added_on": "2026-11-01"
  },
  {
+  "id": "rm-18334",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "2374848b-cc39-59b3-9fc7-e7d9ba803790",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 20
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18346",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "2374848b-cc39-59b3-9fc7-e7d9ba803790",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 30
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
   "id": "rm-0024",
   "scope": "class",
   "collection": "church-fathers",
@@ -20642,6 +21109,82 @@
   "judgment": null,
   "added_by": "1.10b",
   "added_on": "2026-11-01"
+ },
+ {
+  "id": "rm-18637",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "256b8ea0-af0a-5644-8704-290aaad30766",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 68
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-18660",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "256b8ea0-af0a-5644-8704-290aaad30766",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 157
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-18633",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "256b8ea0-af0a-5644-8704-290aaad30766",
+  "anchor": "xxi.iii.xliii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "08c7e1e9e05f29750b2d10ea990be4b6cbf37e80",
+   "excerpt": "[XVII.]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-18634",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "256b8ea0-af0a-5644-8704-290aaad30766",
+  "anchor": "xxi.iii.xlix",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "c5181b7cb32e87e89182cba2cb1692e5d025da2e",
+   "excerpt": "[XVIII.]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
  },
  {
   "id": "rm-17280",
@@ -20737,6 +21280,44 @@
   "judgment": null,
   "added_by": "5.6a",
   "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-19501",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "282e26ed-f388-544c-9b52-0b841b64fbd0",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 213
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-19502",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "282e26ed-f388-544c-9b52-0b841b64fbd0",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 5860
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
  },
  {
   "id": "rm-14026",
@@ -20864,6 +21445,44 @@
   "judgment": null,
   "added_by": "1.8b",
   "added_on": "2026-11-12"
+ },
+ {
+  "id": "rm-20514",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "2c14f4c6-5ff1-5898-a8e9-83db1e94170c",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 32
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20542",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "2c14f4c6-5ff1-5898-a8e9-83db1e94170c",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 131
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
  },
  {
   "id": "rm-15224",
@@ -21051,6 +21670,158 @@
   "judgment": null,
   "added_by": "1.8a",
   "added_on": "2026-11-10"
+ },
+ {
+  "id": "rm-18638",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "2edaefc8-e781-54ce-ab1f-a014554686c7",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 103
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-18653",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "2edaefc8-e781-54ce-ab1f-a014554686c7",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 265
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-18617",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "2edaefc8-e781-54ce-ab1f-a014554686c7",
+  "anchor": "xv.iii.viii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "51bc361d020b685d5578ed45288c984c24c06345",
+   "excerpt": "[VII.]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-18618",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "2edaefc8-e781-54ce-ab1f-a014554686c7",
+  "anchor": "xv.iii.xxiv/from-p2c",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "b443a79d2e8429078efbd1cc74b486c0170f5761",
+   "excerpt": "[XXIII.]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-18619",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "2edaefc8-e781-54ce-ab1f-a014554686c7",
+  "anchor": "xv.iv.iii/from-p2c",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "1661ce57e9038541729f9119f9107e83cee7d555",
+   "excerpt": "[IV.]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-18620",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "2edaefc8-e781-54ce-ab1f-a014554686c7",
+  "anchor": "xv.iv.xix",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "c5181b7cb32e87e89182cba2cb1692e5d025da2e",
+   "excerpt": "[XVIII.]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-18622",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "2edaefc8-e781-54ce-ab1f-a014554686c7",
+  "anchor": "xv.iv.xliv",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "ff6c492310eeb67fd4b40732e085588e801928ba",
+   "excerpt": "[XL.]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-18621",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "2edaefc8-e781-54ce-ab1f-a014554686c7",
+  "anchor": "xv.iv.xxix",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "25939b6fb4a85ed2aef61778a800fd0e9b29ff55",
+   "excerpt": "[XXV.]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
  },
  {
   "id": "rm-5004",
@@ -21304,6 +22075,44 @@
   "added_on": "2026-11-01"
  },
  {
+  "id": "rm-18906",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "31b86bfc-292f-5ab7-9056-59599b64a3c3",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 297
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-18911",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "31b86bfc-292f-5ab7-9056-59599b64a3c3",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 2640
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
   "id": "rm-0030",
   "scope": "class",
   "collection": "church-fathers",
@@ -21374,6 +22183,44 @@
   "added_on": "2026-11-01",
   "closed_by": "3.1",
   "closed_on": "2026-11-15"
+ },
+ {
+  "id": "rm-18335",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "356dc154-3690-5eba-80b0-61dd00b0e7ea",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 205
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18351",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "356dc154-3690-5eba-80b0-61dd00b0e7ea",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 775
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
  },
  {
   "id": "rm-0032",
@@ -22049,6 +22896,44 @@
   "judgment": null,
   "added_by": "5.6a",
   "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-20011",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "39507be0-d57b-548b-bb33-c017cfca58f0",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 7
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-20015",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "39507be0-d57b-548b-bb33-c017cfca58f0",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 47
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
  },
  {
   "id": "rm-0034",
@@ -23686,6 +24571,120 @@
   "added_on": "2026-11-01"
  },
  {
+  "id": "rm-18336",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "42a4b460-4ad4-5130-8d86-4db19799f339",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 20
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18345",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "42a4b460-4ad4-5130-8d86-4db19799f339",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 30
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-20515",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "436e4909-a3be-5b31-b47d-d6aa119b5af2",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 3
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20536",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "436e4909-a3be-5b31-b47d-d6aa119b5af2",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 20
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-19203",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "43bb63fa-cd01-5d77-b4ba-dd1a3371a001",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 253
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-19206",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "43bb63fa-cd01-5d77-b4ba-dd1a3371a001",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 1985
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
   "id": "rm-14028",
   "scope": "class",
   "collection": "church-fathers",
@@ -24242,6 +25241,44 @@
   "added_on": "2026-11-15"
  },
  {
+  "id": "rm-20516",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "4767fcfc-7550-5c6f-a079-38149205c76c",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 27
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20539",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "4767fcfc-7550-5c6f-a079-38149205c76c",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 187
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
   "id": "rm-5021",
   "scope": "document",
   "anchor": null,
@@ -24341,6 +25378,44 @@
   "judgment": null,
   "added_by": "1.8a",
   "added_on": "2026-11-10"
+ },
+ {
+  "id": "rm-18337",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "4b774954-7c37-5a69-a634-7d3c5303a2e9",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 11
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18353",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "4b774954-7c37-5a69-a634-7d3c5303a2e9",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 103
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
  },
  {
   "id": "rm-2057",
@@ -27096,6 +28171,671 @@
   "added_on": "2026-11-10"
  },
  {
+  "id": "rm-18338",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "549e5d76-e787-55eb-bdea-6e45844b625e",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 65
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18349",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "549e5d76-e787-55eb-bdea-6e45844b625e",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 790
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18301",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "549e5d76-e787-55eb-bdea-6e45844b625e",
+  "anchor": "iv.ix.iii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editors' summary of the book",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "0d5e0dd6acfb517628a855fd03bc6bc60f48d63b",
+   "excerpt": "Who Faustus was. Faustus’s object in writing the polemical treatise that forms the basis of Augustin’s reply. Augustin’…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18302",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "549e5d76-e787-55eb-bdea-6e45844b625e",
+  "anchor": "iv.ix.iv",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editors' summary of the book",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "8e3a1de7f5568cbc945856cf415855b8f62b91ee",
+   "excerpt": "Faustus claims to believe the Gospel, yet refuses to accept the genealogical tables on various grounds which Augustin s…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18307",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "549e5d76-e787-55eb-bdea-6e45844b625e",
+  "anchor": "iv.ix.ix",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editors' summary of the book",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "64c1b14ca9f4227a61e08ae51af11f9454e500fd",
+   "excerpt": "The genealogical question is again taken up and argued on both sides."
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18303",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "549e5d76-e787-55eb-bdea-6e45844b625e",
+  "anchor": "iv.ix.v",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editors' summary of the book",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "def09e2d50c192dd5e1c8e429b16c22e9761a753",
+   "excerpt": "Faustus objects to the incarnation of God on the ground that the evangelists are at variance with each other, and that…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18304",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "549e5d76-e787-55eb-bdea-6e45844b625e",
+  "anchor": "iv.ix.vi",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editors' summary of the book",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "36335c486064f0ccda5dfd8d1ee4a9e8ca76ed74",
+   "excerpt": "Faustus’s reasons for rejecting the Old Testament, and Augustin’s animadversions thereon."
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18305",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "549e5d76-e787-55eb-bdea-6e45844b625e",
+  "anchor": "iv.ix.vii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editors' summary of the book",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "0b9124906baeb6f94b9ec7671e39b4edc5dcca96",
+   "excerpt": "Faustus claims that the Manichæans and not the Catholics are consistent believers in the Gospel, and seeks to establish…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18306",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "549e5d76-e787-55eb-bdea-6e45844b625e",
+  "anchor": "iv.ix.viii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editors' summary of the book",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "465f1f6c9056358c83a0c57c1f897aa8c6b0440b",
+   "excerpt": "Faustus avows his disbelief in the Old Testament and his disregard of its precepts, and accuses Catholics of inconsiste…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18308",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "549e5d76-e787-55eb-bdea-6e45844b625e",
+  "anchor": "iv.ix.x",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editors' summary of the book",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "cf6bc3369108367caf6c45e1408d0a123731ac7b",
+   "excerpt": "Faustus maintains that to hold to the Old Testament after the giving of the New is putting new cloth on an old garment.…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18309",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "549e5d76-e787-55eb-bdea-6e45844b625e",
+  "anchor": "iv.ix.xi",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editors' summary of the book",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "86666edce4fbf2c8968fac1492717928666d319a",
+   "excerpt": "Faustus argues that if the apostles born under the old covenant could lawfully depart from it, much more can he having…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18310",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "549e5d76-e787-55eb-bdea-6e45844b625e",
+  "anchor": "iv.ix.xii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editors' summary of the book",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "dafa417525e40499f7b098de8615f15ff3b0d01e",
+   "excerpt": "Faustus insists that the Old Testament promises are radically different from those of the New. Augustin admits a differ…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18311",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "549e5d76-e787-55eb-bdea-6e45844b625e",
+  "anchor": "iv.ix.xiii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editors' summary of the book",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "4939ce2f4853dbedea3cfb44381c64b91f48bba1",
+   "excerpt": "Faustus quotes passages to show that the Apostle Paul abandoned belief in the incarnation, to which he earlier held. Au…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18312",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "549e5d76-e787-55eb-bdea-6e45844b625e",
+  "anchor": "iv.ix.xiv",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editors' summary of the book",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "fe1eec64c5e15aa4693a667138889cb99e1a0704",
+   "excerpt": "Faustus denies that the prophets predicted Christ. Augustin proves such prediction from the New Testament, and expounds…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18317",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "549e5d76-e787-55eb-bdea-6e45844b625e",
+  "anchor": "iv.ix.xix",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editors' summary of the book",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "f03dbab8bea90681787065de23963292865d6a9b",
+   "excerpt": "Faustus rejects Christ’s declaration that He came not to destroy the law and the prophets but to fulfill them, on the g…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18313",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "549e5d76-e787-55eb-bdea-6e45844b625e",
+  "anchor": "iv.ix.xv",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editors' summary of the book",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "d5249c5801bf69337378e2ca4b8bb9b5b61e8489",
+   "excerpt": "Faustus asserts that even if the Old Testament could be shown to contain predictions, it would be of interest only to t…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18314",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "549e5d76-e787-55eb-bdea-6e45844b625e",
+  "anchor": "iv.ix.xvi",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editors' summary of the book",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "a40154450f837ff9af684dc546f47e49bfb95621",
+   "excerpt": "Faustus abhors Moses for the awful curse he has pronounced upon Christ. Augustin expounds the Christian doctrine of the…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18315",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "549e5d76-e787-55eb-bdea-6e45844b625e",
+  "anchor": "iv.ix.xvii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editors' summary of the book",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "e511743fdeee76ffb6f4f405d88f49c42af9ec42",
+   "excerpt": "Faustus rejects the Old Testament because it leaves no room for Christ. Christ the one Bridegroom suffices for His Brid…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18316",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "549e5d76-e787-55eb-bdea-6e45844b625e",
+  "anchor": "iv.ix.xviii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editors' summary of the book",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "6d9897a51e5e6408846b074b9e14e55d52f4ddb5",
+   "excerpt": "Faustus willing to believe not only that the Jewish but that all Gentile prophets wrote of Christ, if it should be prov…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18318",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "549e5d76-e787-55eb-bdea-6e45844b625e",
+  "anchor": "iv.ix.xx",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editors' summary of the book",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "10e89005c1625089499b3f3634f085c7c53ff61b",
+   "excerpt": "The relation of Christ to prophecy, continued."
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18319",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "549e5d76-e787-55eb-bdea-6e45844b625e",
+  "anchor": "iv.ix.xxi",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editors' summary of the book",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "b55ba6f97dbebb2c6248e2250f50524e2dd08f8d",
+   "excerpt": "Faustus is willing to admit that Christ may have said that He came not to destroy the law and the prophets, but to fulf…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18320",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "549e5d76-e787-55eb-bdea-6e45844b625e",
+  "anchor": "iv.ix.xxii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editors' summary of the book",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "99cc79210c829e735ec2c208b8914071aacd4155",
+   "excerpt": "Faustus repels the charge of sun-worship, and maintains that while the Manichæans believe that God’s power dwells in th…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18321",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "549e5d76-e787-55eb-bdea-6e45844b625e",
+  "anchor": "iv.ix.xxiii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editors' summary of the book",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "e8678fcd9567b5a2890d096e4b76bc045da00ff7",
+   "excerpt": "Faustus denies that Manichæans believe in two gods. Hyle no god. Augustin discusses at large the doctrine of God and Hy…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18322",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "549e5d76-e787-55eb-bdea-6e45844b625e",
+  "anchor": "iv.ix.xxiv",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editors' summary of the book",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "3d2abd6bfe78c8d8f61d4ceeb144413621156c22",
+   "excerpt": "Faustus states his objections to the morality of the law and the prophets, and Augustin seeks by the application of the…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18327",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "549e5d76-e787-55eb-bdea-6e45844b625e",
+  "anchor": "iv.ix.xxix",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editors' summary of the book",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "38faaf14acfa428cf19cc0dbbf49543f1e6e87a7",
+   "excerpt": "Faustus warns against pressing too far the argument, that if Jesus was not born He cannot have suffered. Augustin accep…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18323",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "549e5d76-e787-55eb-bdea-6e45844b625e",
+  "anchor": "iv.ix.xxv",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editors' summary of the book",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "ab2696f3bee0a38753dc23484bdf60c7a7b6cca7",
+   "excerpt": "Faustus recurs to the genealogical difficulty and insists that even according to Matthew Jesus was not Son of God until…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18324",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "549e5d76-e787-55eb-bdea-6e45844b625e",
+  "anchor": "iv.ix.xxvi",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editors' summary of the book",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "5cdf8f4ba5ec5ba7e598b167bcea551fa1ee1f1c",
+   "excerpt": "Faustus explains the Manichæan denial that man was made by God as applying to the fleshly man not to the spiritual. Aug…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18325",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "549e5d76-e787-55eb-bdea-6e45844b625e",
+  "anchor": "iv.ix.xxvii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editors' summary of the book",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "0c459e9cd8be443326ebb6a5401fa8fed5eda9c9",
+   "excerpt": "Faustus seeks to bring into ridicule the orthodox claim to believe in the infinity of God by caricaturing the anthropom…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18326",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "549e5d76-e787-55eb-bdea-6e45844b625e",
+  "anchor": "iv.ix.xxviii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editors' summary of the book",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "ecc66ddbcdb621b35fe46ee85043b0655edd0c5e",
+   "excerpt": "Faustus insists that Jesus might have died though not born, by the exercise of divine power, yet he rejects birth and d…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18328",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "549e5d76-e787-55eb-bdea-6e45844b625e",
+  "anchor": "iv.ix.xxx",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editors' summary of the book",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "b514c66b51f1dedda1c1ac1b7c5e9e9430ed4029",
+   "excerpt": "Faustus recurs to the genealogy and insists upon examining it as regards its consistency with itself. Augustin takes hi…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18329",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "549e5d76-e787-55eb-bdea-6e45844b625e",
+  "anchor": "iv.ix.xxxi",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editors' summary of the book",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "12679f887a492f189bbb77d900fdecb1f58f08fe",
+   "excerpt": "Faustus seeks to justify the docetism of the Manichæans. Augustin insists that there is nothing disgraceful in being bo…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18330",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "549e5d76-e787-55eb-bdea-6e45844b625e",
+  "anchor": "iv.ix.xxxii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editors' summary of the book",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "165b0d7382a37ffdc7238f66f3ccca267d4c6131",
+   "excerpt": "Faustus repels the insinuation that the prophecy of Paul with reference to those that should forbid to marry, abstain f…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18331",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "549e5d76-e787-55eb-bdea-6e45844b625e",
+  "anchor": "iv.ix.xxxiii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editors' summary of the book",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "1c48fc1112d90e6cfd54451b47d7f6ceeaab319e",
+   "excerpt": "The scripture passage: \"To the pure all things are pure, but to the impure and defiled is nothing pure; but even their…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18332",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "549e5d76-e787-55eb-bdea-6e45844b625e",
+  "anchor": "iv.ix.xxxiv",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editors' summary of the book",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "366c477a2b991ad67f1d0d02b3578e9605f6a2a4",
+   "excerpt": "Faustus fails to understand why he should be required either to accept or reject the New Testament as a whole, while th…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18333",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "549e5d76-e787-55eb-bdea-6e45844b625e",
+  "anchor": "iv.ix.xxxv",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editors' summary of the book",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "6baacba24cd7cef64697b8172b6cda21d677f049",
+   "excerpt": "Faustus does not think it would be a great honor to sit down with Abraham, Isaac and Jacob, whose moral characters as s…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
   "id": "rm-15226",
   "scope": "class",
   "collection": "church-fathers",
@@ -27321,6 +29061,101 @@
   "closed_on": "2026-11-15"
  },
  {
+  "id": "rm-20517",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "56ebf57e-7d02-518a-a625-16f6a0d52654",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 2
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20545",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "56ebf57e-7d02-518a-a625-16f6a0d52654",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 50
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-18639",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "57b1d25a-10e8-5ead-a8b7-18a1f8077789",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 125
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-18656",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "57b1d25a-10e8-5ead-a8b7-18a1f8077789",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 387
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-18630",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "57b1d25a-10e8-5ead-a8b7-18a1f8077789",
+  "anchor": "xviii.iii.xi",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "51bc361d020b685d5578ed45288c984c24c06345",
+   "excerpt": "[VII.]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
   "id": "rm-13707",
   "scope": "class",
   "collection": "church-fathers",
@@ -27395,6 +29230,44 @@
   "judgment": null,
   "added_by": "5.6a",
   "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-20518",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "596333c7-3f29-53cc-8155-7398ecacc274",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 3
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20535",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "596333c7-3f29-53cc-8155-7398ecacc274",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 56
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
  },
  {
   "id": "rm-5016",
@@ -29407,6 +31280,44 @@
   "added_on": "2026-11-10"
  },
  {
+  "id": "rm-20519",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "695e4fe2-be2a-5b8c-8a4a-93dc65f58265",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 2
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20541",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "695e4fe2-be2a-5b8c-8a4a-93dc65f58265",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 5
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
   "id": "rm-0055",
   "scope": "class",
   "collection": "church-fathers",
@@ -29572,6 +31483,44 @@
   "judgment": null,
   "added_by": "1.10b",
   "added_on": "2026-11-01"
+ },
+ {
+  "id": "rm-18339",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "6c20bcc3-09a0-51c5-a0c1-55121ac4b73c",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 35
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18344",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "6c20bcc3-09a0-51c5-a0c1-55121ac4b73c",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 112
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
  },
  {
   "id": "rm-2059",
@@ -29793,6 +31742,25 @@
   "judgment": null,
   "added_by": "1.8a",
   "added_on": "2026-11-10"
+ },
+ {
+  "id": "rm-19204",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "6ee02613-3246-5295-8f23-28af744e4e79",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 4
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
  },
  {
   "id": "rm-11664",
@@ -30533,6 +32501,44 @@
   "added_on": "2026-11-01",
   "closed_by": "3.1",
   "closed_on": "2026-11-15"
+ },
+ {
+  "id": "rm-18340",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "72e7e866-633c-5889-9aba-f2725e062c93",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 197
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18352",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "72e7e866-633c-5889-9aba-f2725e062c93",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 543
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
  },
  {
   "id": "rm-14978",
@@ -32143,7 +34149,7 @@
   "church_act": null,
   "span": {
    "rule": "common._p_text_without_notes",
-   "count": 1088
+   "count": 1077
   },
   "judgment": null,
   "added_by": "5.6a",
@@ -32237,8 +34243,8 @@
   "anchor": "ix.cccxlii",
   "passage_id": "36da47cf-1465-5c2f-ad25-c70238fe09b5",
   "reason": "rule-a",
-  "detail": "Rule A: a letter of Libanius, the pagan sophist, to Basil; its author was not a Christian (Quasten, p. 245: \"un pagano declarado\").",
-  "tombstone": "Removed because its author was not a Christian.",
+  "detail": "Rule A: a letter of the sophist Stagirius to Gregory of Nyssa (Pasquali, Letter 26), transmitted among Basil's letters as Libanius's; Silvas (Gregory of Nyssa: The Letters, 2007) calls Stagirius possibly not a Christian, and errors fall toward exclusion (R1; Carter, 7 Dec 2026).",
+  "tombstone": "Removed because its author, the sophist Stagirius, is not known to have been a Christian.",
   "church_act": null,
   "span": null,
   "judgment": null,
@@ -32388,6 +34394,86 @@
   "judgment": null,
   "added_by": "5.6a",
   "added_on": "2026-11-24"
+ },
+ {
+  "id": "rm-20528",
+  "scope": "passage",
+  "collection": "church-fathers",
+  "document_id": "75cc7965-7501-595d-af44-9997bb7498be",
+  "anchor": "ix.cxc",
+  "passage_id": "22908bd0-4261-569a-b839-9e5944ae4366",
+  "reason": "duplicate",
+  "detail": "Basil's Letter 189 is a shorter version of Gregory of Nyssa's On the Holy Trinity, to Eustathius (Mercati; Quasten, Patrología II, p. 289), given from NPNF2-05 (Wilson) among his works; this copy in Jackson's translation is retired (Carter, 7 Dec 2026).",
+  "tombstone": "Removed because this letter is Gregory of Nyssa's On the Holy Trinity, to Eustathius, which TheoCorpus gives among his own works.",
+  "church_act": null,
+  "span": null,
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20530",
+  "scope": "passage",
+  "collection": "church-fathers",
+  "document_id": "75cc7965-7501-595d-af44-9997bb7498be",
+  "anchor": "ix.cxc/from-p11",
+  "passage_id": "e811d52b-7ab8-5f79-8b41-d45086b7220d",
+  "reason": "duplicate",
+  "detail": "Basil's Letter 189 is a shorter version of Gregory of Nyssa's On the Holy Trinity, to Eustathius (Mercati; Quasten, Patrología II, p. 289), given from NPNF2-05 (Wilson) among his works; this copy in Jackson's translation is retired (Carter, 7 Dec 2026).",
+  "tombstone": "Removed because this letter is Gregory of Nyssa's On the Holy Trinity, to Eustathius, which TheoCorpus gives among his own works.",
+  "church_act": null,
+  "span": null,
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20531",
+  "scope": "passage",
+  "collection": "church-fathers",
+  "document_id": "75cc7965-7501-595d-af44-9997bb7498be",
+  "anchor": "ix.cxc/from-p11-2",
+  "passage_id": "394e9083-be20-5807-8032-527a1dae0d71",
+  "reason": "duplicate",
+  "detail": "Basil's Letter 189 is a shorter version of Gregory of Nyssa's On the Holy Trinity, to Eustathius (Mercati; Quasten, Patrología II, p. 289), given from NPNF2-05 (Wilson) among his works; this copy in Jackson's translation is retired (Carter, 7 Dec 2026).",
+  "tombstone": "Removed because this letter is Gregory of Nyssa's On the Holy Trinity, to Eustathius, which TheoCorpus gives among his own works.",
+  "church_act": null,
+  "span": null,
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20532",
+  "scope": "passage",
+  "collection": "church-fathers",
+  "document_id": "75cc7965-7501-595d-af44-9997bb7498be",
+  "anchor": "ix.cxc/from-p19",
+  "passage_id": "a74ad16d-cf30-59b8-ad35-59251fdab3bd",
+  "reason": "duplicate",
+  "detail": "Basil's Letter 189 is a shorter version of Gregory of Nyssa's On the Holy Trinity, to Eustathius (Mercati; Quasten, Patrología II, p. 289), given from NPNF2-05 (Wilson) among his works; this copy in Jackson's translation is retired (Carter, 7 Dec 2026).",
+  "tombstone": "Removed because this letter is Gregory of Nyssa's On the Holy Trinity, to Eustathius, which TheoCorpus gives among his own works.",
+  "church_act": null,
+  "span": null,
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20529",
+  "scope": "passage",
+  "collection": "church-fathers",
+  "document_id": "75cc7965-7501-595d-af44-9997bb7498be",
+  "anchor": "ix.cxc/from-p7",
+  "passage_id": "4ee7c184-b13e-57f9-9ca8-bcbd9b769a6b",
+  "reason": "duplicate",
+  "detail": "Basil's Letter 189 is a shorter version of Gregory of Nyssa's On the Holy Trinity, to Eustathius (Mercati; Quasten, Patrología II, p. 289), given from NPNF2-05 (Wilson) among his works; this copy in Jackson's translation is retired (Carter, 7 Dec 2026).",
+  "tombstone": "Removed because this letter is Gregory of Nyssa's On the Holy Trinity, to Eustathius, which TheoCorpus gives among his own works.",
+  "church_act": null,
+  "span": null,
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
  },
  {
   "id": "rm-11511",
@@ -32574,6 +34660,22 @@
   "added_on": "2026-11-23"
  },
  {
+  "id": "rm-20527",
+  "scope": "passage",
+  "collection": "church-fathers",
+  "document_id": "75cc7965-7501-595d-af44-9997bb7498be",
+  "anchor": "ix.xvii",
+  "passage_id": "73168f1a-bea4-5138-b83d-3f4c92bd7e33",
+  "reason": "duplicate",
+  "detail": "Basil's Letter 16 is a passage of Gregory of Nyssa's Against Eunomius, Book X, section 1, given from NPNF2-05 (Ogle and Wilson) in that work; this copy in Jackson's translation is retired (Carter, 7 Dec 2026).",
+  "tombstone": "Removed because this letter is a passage of Gregory of Nyssa's Against Eunomius (Book X), which TheoCorpus gives among his own works.",
+  "church_act": null,
+  "span": null,
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
   "id": "rm-0061",
   "scope": "class",
   "collection": "church-fathers",
@@ -32591,6 +34693,139 @@
   "judgment": null,
   "added_by": "1.10b",
   "added_on": "2026-11-01"
+ },
+ {
+  "id": "rm-18640",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "76646929-f82f-5672-abc8-3f01c297be3a",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 39
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-18651",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "76646929-f82f-5672-abc8-3f01c297be3a",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 242
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-18614",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "76646929-f82f-5672-abc8-3f01c297be3a",
+  "anchor": "xiii.xlvi",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editors' summary of the book",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "14b7f98eb41fadbd5c467112c1996a91bafe8582",
+   "excerpt": "(42.) God’s Promises Conditional. Saints of the Old Testament Were Saved by the Grace of Christ."
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-18610",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "76646929-f82f-5672-abc8-3f01c297be3a",
+  "anchor": "xiii.xxii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editors' summary of the book",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "5faac1392a1f149a47def500435720fd70d96a9b",
+   "excerpt": "(18.) The Righteousness of This Life Comprehended in Three Parts,—Fasting, Almsgiving, and Prayer."
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-18611",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "76646929-f82f-5672-abc8-3f01c297be3a",
+  "anchor": "xiii.xxxi",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editors' summary of the book",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "77dc063a00b517bd733dc581798d55fe32b906e0",
+   "excerpt": "(27.) Who May Be Said to Keep the Ways of the Lord; What It is to Decline and Depart from the Ways of the Lord."
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-18612",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "76646929-f82f-5672-abc8-3f01c297be3a",
+  "anchor": "xiii.xxxii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editors' summary of the book",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "75fd122dd8a7f85a693ab75f79652cecee3d57d3",
+   "excerpt": "(28.) When Our Heart May Be Said Not to Reproach Us; When Good is to Be Perfected."
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-18613",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "76646929-f82f-5672-abc8-3f01c297be3a",
+  "anchor": "xiii.xxxiv",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editors' summary of the book",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "6f51f64ff3d787113c7d3d05da2f8430a7814b01",
+   "excerpt": "(30.) “Every Man is a Liar,” Owing to Himself Alone; But “Every Man is True,” By Help Only of the Grace of God."
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
  },
  {
   "id": "rm-5030",
@@ -37399,6 +39634,63 @@
   "added_on": "2026-11-01"
  },
  {
+  "id": "rm-18641",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "846343e9-b4ec-53fd-a511-16c3c08124c3",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 84
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-18650",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "846343e9-b4ec-53fd-a511-16c3c08124c3",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 237
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-18609",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "846343e9-b4ec-53fd-a511-16c3c08124c3",
+  "anchor": "xii.lxx",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "2bd70398d83239905559eb494e80cc4ec0292fa7",
+   "excerpt": "[LVI.]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
   "id": "rm-21307",
   "scope": "class",
   "collection": "church-fathers",
@@ -40237,6 +42529,44 @@
   "added_on": "2026-12-04"
  },
  {
+  "id": "rm-20520",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "98ca77cd-b06c-5a69-8571-7fc9975e3316",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 3
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20546",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "98ca77cd-b06c-5a69-8571-7fc9975e3316",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 46
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
   "id": "rm-0076",
   "scope": "class",
   "collection": "church-fathers",
@@ -41845,6 +44175,44 @@
   "added_on": "2026-12-04"
  },
  {
+  "id": "rm-20521",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "9e4b60bf-edbc-5b66-b10c-6b5cf90bf0b8",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 2
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20534",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "9e4b60bf-edbc-5b66-b10c-6b5cf90bf0b8",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 154
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
   "id": "rm-0079",
   "scope": "class",
   "collection": "church-fathers",
@@ -42676,6 +45044,44 @@
   "judgment": null,
   "added_by": "1.8a",
   "added_on": "2026-11-10"
+ },
+ {
+  "id": "rm-18907",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "9f9e37c9-cc43-53ee-82dc-c61b22151839",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 48
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-18909",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "9f9e37c9-cc43-53ee-82dc-c61b22151839",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 490
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
  },
  {
   "id": "rm-14979",
@@ -43728,6 +46134,82 @@
   "judgment": null,
   "added_by": "1.10b",
   "added_on": "2026-11-01"
+ },
+ {
+  "id": "rm-18642",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "a583f32c-a687-58c4-82b5-9184366eb61c",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 122
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-18655",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "a583f32c-a687-58c4-82b5-9184366eb61c",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 182
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-18628",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "a583f32c-a687-58c4-82b5-9184366eb61c",
+  "anchor": "xvii.v",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editors' summary of the book",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "0a686086ed54852969be1dd406c37c62e505dfee",
+   "excerpt": "He advises Peter not to incur the imputation of having approved of the books which had been addressed to him by Victor…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-18629",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "a583f32c-a687-58c4-82b5-9184366eb61c",
+  "anchor": "xvii.v.vii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "1661ce57e9038541729f9119f9107e83cee7d555",
+   "excerpt": "[IV.]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
  },
  {
   "id": "rm-13221",
@@ -48133,6 +50615,63 @@
   "added_on": "2026-12-04"
  },
  {
+  "id": "rm-18643",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "b1122a44-30c6-5824-a2de-ee9a25ce4c41",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 49
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-18658",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "b1122a44-30c6-5824-a2de-ee9a25ce4c41",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 178
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-18632",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b1122a44-30c6-5824-a2de-ee9a25ce4c41",
+  "anchor": "xx.li",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "f8e630ffef63b4a4b4537431db7a443973d8cea6",
+   "excerpt": "[XVI.]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
   "id": "rm-0087",
   "scope": "class",
   "collection": "church-fathers",
@@ -48735,6 +51274,2267 @@
   "judgment": null,
   "added_by": "5.6a",
   "added_on": "2026-12-05"
+ },
+ {
+  "id": "rm-18908",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "b4f8bfec-d6b3-57b3-8d67-52de657f37c1",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 153
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-18910",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "b4f8bfec-d6b3-57b3-8d67-52de657f37c1",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 1185
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-18901",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b4f8bfec-d6b3-57b3-8d67-52de657f37c1",
+  "anchor": "vi.iv.xxiii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "42a8645db439fbd87ac882ac81d4a5416771f271",
+   "excerpt": "—Virgil’s Eclogues, iii. v. 60;"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-18902",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b4f8bfec-d6b3-57b3-8d67-52de657f37c1",
+  "anchor": "vi.iv.xxiii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "6cefc897c182ef33b047babddc03f7863537cbb5",
+   "excerpt": "—Virgil’s Georgics, ii. 325."
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-18903",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b4f8bfec-d6b3-57b3-8d67-52de657f37c1",
+  "anchor": "vi.iv.xxiii/from-p23",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "8a85bc11ad6d82793e65d821d8f0223dea414254",
+   "excerpt": "—Eclogue, ix. ver. 47."
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-18904",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b4f8bfec-d6b3-57b3-8d67-52de657f37c1",
+  "anchor": "vi.iv.xxiii/from-p23",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "4c9dbe653c47444f2e300dbaac1e6f65d8451b5a",
+   "excerpt": "—Virgil’s Æneid, viii. 320–324, Conington’s trans."
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-18905",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b4f8bfec-d6b3-57b3-8d67-52de657f37c1",
+  "anchor": "vi.iv.xxx",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "b05bec35e73dedd0ac582c9497f1dbac75c61008",
+   "excerpt": "—Lucan, Book ii. towards the end."
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20522",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 15
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20533",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 1001
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20401",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.iii.i",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "98b20f28534049491ff6da80c0fdb0191a421cac",
+   "excerpt": "§1. Preface.—It is useless to attempt to benefit those who will not accept help."
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20402",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.iii.ii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "74845ac2b37b64cc72714e584730a4618803bd91",
+   "excerpt": "§2. We have been justly provoked to make this Answer, being stung by Eunomius’ accusations of our brother."
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20403",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.iii.iii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "054b4c0c242649da56abcbacdcca700758c30952",
+   "excerpt": "§3. We see nothing remarkable in logical force in the treatise of Eunomius, and so embark on our Answer with a just con…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20404",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.iii.iv",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "68e3f288a97002bc310d37c3d0693bf14b89695a",
+   "excerpt": "§4. Eunomius displays much folly and fine writing, but very little seriousness about vital points."
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20409",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.iii.ix",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "e64650d191e00142693507999fd0ee7269aa6ea2",
+   "excerpt": "§9. In charging Basil with not defending his faith at the time of the ‘Trials,’ he lays himself open to the same charge."
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20405",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.iii.v",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "745248c1e9dbcb68a4b145483b686c41b75c8223",
+   "excerpt": "§5. His peculiar caricature of the bishops, Eustathius of Armenia and Basil of Galatia, is not well drawn."
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20406",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.iii.vi",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "078f2648fb1fcfe49f04e31a84d5d426275be29a",
+   "excerpt": "§6. A notice of Aetius, Eunomius’ master in heresy, and of Eunomius himself, describing the origin and avocations of ea…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20407",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.iii.vii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "09c4cce019503337b29bd38cf53bfee28cc093bb",
+   "excerpt": "§7. Eunomius himself proves that the confession of faith which He made was not impeached."
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20408",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.iii.viii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "a128561d0543107719b402789b8c2d14ed30817b",
+   "excerpt": "§8. Facts show that the terms of abuse which he has employed against Basil are more suitable for himself."
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20410",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.iii.x",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "57d04efe6e12c70cfb68b577788c14018fdca415",
+   "excerpt": "§10. All his insulting epithets are shewn by facts to be false."
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20411",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.iii.xi",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "0013e8544c1722396fa96125284cb7ea2b0bc788",
+   "excerpt": "§11. The sophistry which he employs to prove our acknowledgment that he had been tried, and that the confession of his…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20412",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.iii.xii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "ca5700bd2d057255ce5ce5ac7515a8e10f634a4f",
+   "excerpt": "§12. His charge of cowardice is baseless: for Basil displayed the highest courage before the Emperor and his Lord-Lieut…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20413",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.iii.xiii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "2fb4645e7f89880a9cf4b4f3bc64273501b0ed8e",
+   "excerpt": "§13. Résumé of his dogmatic teaching. Objections to it in detail."
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20414",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.iii.xiv",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "d217497aa9fcdbfe3a8f849b1e075d62532b97bf",
+   "excerpt": "§14. He did wrong, when mentioning the Doctrines of Salvation, in adopting terms of his own choosing instead of the tra…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20419",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.iii.xix",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "86b6ab31ed170bf580b82806047a4ee3e6e242c0",
+   "excerpt": "§19. His acknowledgment that the Divine Being is ‘single’ is only verbal."
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20440",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.iii.xl",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "eec600ebc18e714c44ae372826ed32af1b404044",
+   "excerpt": "§40. His unsuccessful attempt to be consistent with his own statements after Basil has confuted him."
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20441",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.iii.xli",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "09c70538d972197b997fb0e64336edbd0095eb5d",
+   "excerpt": "§41. The thing that follows is not the same as the thing that it follows."
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20442",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.iii.xlii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "99fe409bb2ab455801545a8f90fb89eda5ab7388",
+   "excerpt": "§42. Explanation of ‘Ungenerate,’ and a ‘study’ of Eternity."
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20415",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.iii.xv",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "704e35c7c31c89a3909e3a3b66bd46064cd38862",
+   "excerpt": "§15. He does wrong in making the being of the Father alone proper and supreme, implying by his omission of the Son and…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20416",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.iii.xvi",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "1dd5cae4920ed1e6645e7d9c26bc2916ad561de4",
+   "excerpt": "§16. Examination of the meaning of ‘subjection:’ in that he says that the nature of the Holy Spirit is subject to that…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20417",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.iii.xvii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "5eb19d3b4bfc48117653c0ffbbf0d62bf4e3b476",
+   "excerpt": "§17. Discussion as to the exact nature of the ‘energies’ which, this man declares, ‘follow’ the being of the Father and…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20418",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.iii.xviii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "f0c36e713a63e149a4ca82f469303861451dbb56",
+   "excerpt": "§18. He has no reason for distinguishing a plurality of beings in the Trinity. He offers no demonstration that it is so."
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20420",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.iii.xx",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "f7b8a559da380c0994c600ad504a9be7d533caeb",
+   "excerpt": "§20. He does wrong in assuming, to account for the existence of the Only-Begotten, an ‘energy’ that produced Christ’s P…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20421",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.iii.xxi",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "82bd5d7320584eea18579073d3f9cd73c94270de",
+   "excerpt": "§21. The blasphemy of these heretics is worse than the Jewish unbelief."
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20422",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.iii.xxii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "fa2da71a8aae46d19d4e93128784d0775eae3b86",
+   "excerpt": "§22. He has no right to assert a greater and less in the Divine being. A systematic statement of the teaching of the Ch…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20423",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.iii.xxiii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "a4a9f190027a759da126fbe0cc77300786c4ac88",
+   "excerpt": "§23. These doctrines of our Faith witnessed to and confirmed by Scripture passages."
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20424",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.iii.xxiv",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "61c34c74967ae3bc9c336ea506efd18dd75bccd5",
+   "excerpt": "§24. His elaborate account of degrees and differences in ‘works’ and ‘energies’ within the Trinity is absurd."
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20429",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.iii.xxix",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "2417b42e3cb6cb8fe95ecae27df43b762a1be181",
+   "excerpt": "§29. He vainly thinks that the doubt about the energies is to be solved by the beings, and reversely."
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20425",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.iii.xxv",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "d47c2a795e26d920326eb7e70e0ac0581fc371fa",
+   "excerpt": "§25. He who asserts that the Father is ‘prior’ to the Son with any thought of an interval must perforce allow that even…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20426",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.iii.xxvi",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "713b6450aa27385640e6383276b5af91ef7b9500",
+   "excerpt": "§26. It will not do to apply this conception, as drawn out above, of the Father and Son to the Creation, as they insist…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20427",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.iii.xxvii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "ac191f9e521973764e68142d3c8922a658780ea1",
+   "excerpt": "§27. He falsely imagines that the same energies produce the same works, and that variation in the works indicates varia…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20428",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.iii.xxviii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "98d1f3c373bc14b8417a7694cc018b91a2bbbc69",
+   "excerpt": "§28. He falsely imagines that we can have an unalterable series of harmonious natures existing side by side."
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20430",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.iii.xxx",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "41bcd1b3e2b02e0acae33e2f8c2dd94b6254e708",
+   "excerpt": "§30. There is no Word of God that commands such investigations: the uselessness of the philosophy which makes them is t…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20431",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.iii.xxxi",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "40c06a3c814bab69145d7622832f8e8476500136",
+   "excerpt": "§31. The observations made by watching Providence are sufficient to give us the knowledge of sameness of Being."
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20432",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.iii.xxxii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "2c5bde09a22b70e666c63f173195d82b86cd47b1",
+   "excerpt": "§32. His dictum that ‘the manner of the likeness must follow the manner of the generation’ is unintelligible."
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20433",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.iii.xxxiii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "3a73f256a9de489661969f9063d828eb66e37735",
+   "excerpt": "§33. He declares falsely that ‘the manner of the generation is to be known from the intrinsic worth of the generator’."
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20434",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.iii.xxxiv",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "39efa19165d2bfdb0c211062679bc94dedb46c9f",
+   "excerpt": "§34. The Passage where he attacks the ‘Ομοούσιον, and the contention in answer to it."
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20439",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.iii.xxxix",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "39ef1bd9cb42c21a70ec487f2322b1935960c1fd",
+   "excerpt": "§39. Answer to the question he is always asking, “Can He who is be begotten?”"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20435",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.iii.xxxv",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "b47862612e37b5ce96d3233e9c330f4435e9f9d6",
+   "excerpt": "§35. Proof that the Anomœan teaching tends to Manichæism."
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20436",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.iii.xxxvi",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "27a7a9aa3e77150fc6a65f5e0dfbe1610cfdf457",
+   "excerpt": "§36. A passing repetition of the teaching of the Church."
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20437",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.iii.xxxvii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "f6fec2c1f3122f00e519c691190c07a9e07b8332",
+   "excerpt": "§37. Defence of S. Basil’s statement, attacked by Eunomius, that the terms ‘Father’ and ‘The Ungenerate’ can have the s…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20438",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.iii.xxxviii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "9a1b7752eb6b2ff79c51b9e5d9c5ed24035e8c9f",
+   "excerpt": "§38. Several ways of controverting his quibbling syllogisms."
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20443",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.iv.i",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "efacae092929efc235bcef971351f1fc5125b2c8",
+   "excerpt": "§1. The second book declares the Incarnation of God the Word, and the faith delivered by the Lord to His disciples, and…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20444",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.iv.ii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "448db29256ee9dc7cf786223486135c2e828ebd7",
+   "excerpt": "§2. Gregory then makes an explanation at length touching the eternal Father, the Son, and the Holy Spirit."
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20445",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.iv.iii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "d6791e3d80aa26ae1acaab0feccda6fcabffab40",
+   "excerpt": "§3. Gregory proceeds to discuss the relative force of the unnameable name of the Holy Trinity and the mutual relation o…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20446",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.iv.iv",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "8ff95fdc9d60fafef6434c41206732c1feb6b9c4",
+   "excerpt": "§4. He next skilfully confutes the partial, empty and blasphemous statement of Eunomius on the subject of the absolutel…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20451",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.iv.ix",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "06ac2c29a5ed061a029edafc8574687eb9782bf4",
+   "excerpt": "§9. Gregory again discusses the generation of the Only-Begotten, and other different modes of generation, material and…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20447",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.iv.v",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "d48c05f44e50689a5e2dd6754467b5ba51488dc4",
+   "excerpt": "§5. He next marvellously overthrows the unintelligible statements of Eunomius which assert that the essence of the Fath…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20448",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.iv.vi",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "fb48da3e3d2e065d1718d8699a12d6c886e0aa1a",
+   "excerpt": "§6. He then shows the unity of the Son with the Father and Eunomius’ lack of understanding and knowledge in the Scriptu…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20449",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.iv.vii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "f7d6c12b39419a826f0a8bc9cac862d8fbfb19f0",
+   "excerpt": "§7. Gregory further shows that the Only-Begotten being begotten not only of the Father, but also impassibly of the Virg…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20450",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.iv.viii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "b6f38ebc0cf1876c03f8d62eb36aa61f850dec18",
+   "excerpt": "§8. He further very appositely expounds the meaning of the term “Only-Begotten,” and of the term “First born,” four tim…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20452",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.iv.x",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "99dc7ca1dc5ff07c533bad94c5539870e0ba7c0a",
+   "excerpt": "§10. He explains the phrase “The Lord created Me,” and the argument about the origination of the Son, the deceptive cha…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20453",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.iv.xi",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "05f81145811d9e4e9a5b192612f3b18743725b74",
+   "excerpt": "§11. After expounding the high estate of the Almighty, the Eternity of the Son, and the phrase “being made obedient,” h…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20454",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.iv.xii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "def38edc392706234ee89946e4aa1614bc638cdc",
+   "excerpt": "§12. He thus proceeds to a magnificent discourse of the interpretation of “Mediator,” “Like,” “Ungenerate,” and “genera…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20455",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.iv.xiii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "779bceded0c41c609868f7fe49e5c23cab02bd6b",
+   "excerpt": "§13. He expounds the passage of the Gospel, “The Father judgeth no man,” and further speaks of the assumption of man wi…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20456",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.iv.xiv",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "35a120133d232caf390be307068825965342faf7",
+   "excerpt": "§14. He proceeds to discuss the views held by Eunomius, and by the Church, touching the Holy Spirit; and to show that t…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20457",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.iv.xv",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "32a70574c3508e7432c17d289cec4f0206dd6ab5",
+   "excerpt": "§15. Lastly he displays at length the folly of Eunomius, who at times speaks of the Holy Spirit as created, and as the…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20483",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.ix.i",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "a77405dca4788646d66151651069a9db67d87bab",
+   "excerpt": "§1. The seventh book shows from various statements made to the Corinthians and to the Hebrews, and from the words of th…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20484",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.ix.ii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "1c9fc2d3f88a02c44475b31bb000f3bece6db8a2",
+   "excerpt": "§2. He then declares that the close relation between names and things is immutable, and thereafter proceeds accordingly…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20485",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.ix.iii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "5da7ac19816b34e19b15d85755556c2be32fd1df",
+   "excerpt": "§3. Thereafter he discusses the divergence of names and of things, speaking, of that which is ungenerate as without a c…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20486",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.ix.iv",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "84fd78b9e5ef08fbf7eea40c5700dd5080954e4e",
+   "excerpt": "§4. He says that all things that are in creation have been named by man, if, as is the case, they are called differentl…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20487",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.ix.v",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "819ad6de7a3aca940328d4d37a6b99f7dcd4472f",
+   "excerpt": "§5. After much discourse concerning the actually existent, and ungenerate and good, and upon the consubstantiality of t…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20458",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.v.i",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "2cef14443f84570fe80269466724cd515df43589",
+   "excerpt": "§1. This third book shows a third fall of Eunomius, as refuting himself, and sometimes saying that the Son is to be cal…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20459",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.v.ii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "85b113ed8801b4e35fb02b0cdeaeb0020d352163",
+   "excerpt": "§2. He then once more excellently, appropriately, and clearly examines and expounds the passage, “The Lord Created Me.”"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20460",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.v.iii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "3ceebf1d5b6e4ff0a9283928de7c693aeabdd8db",
+   "excerpt": "§3. He then shows, from the instance of Adam and Abel, and other examples, the absence of alienation of essence in the…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20461",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.v.iv",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "b8b76d744b4ebb9a6a20111f4761367b2b92c518",
+   "excerpt": "§4. He thus shows the oneness of the Eternal Son with the Father the identity of essence and the community of nature (w…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20462",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.v.v",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "023989a4fbae8d4d209cb5d6bdc0e944ace70379",
+   "excerpt": "§5. He discusses the incomprehensibility of the Divine essence, and the saying to the woman of Samaria, “Ye worship ye…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20463",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.v.vi",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "de76e6923e8c170c3aba14d8c5bfd54012c73dde",
+   "excerpt": "§6. Thereafter he expounds the appellation of “Son,” and of “product of generation,” and very many varieties of “sons,”…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20464",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.v.vii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "b9bf614377669f5bb4495c5225d3e19f617aa10d",
+   "excerpt": "§7. Then he ends the book with an exposition of the Divine and Human names of the Only-Begotten, and a discussion of th…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20465",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.vi.i",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "7f3a2c09293695d21f27cef057e8b6b73f91a0e9",
+   "excerpt": "§1. The fourth book discusses the account of the nature of the “product of generation,” and of the passionless generati…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20466",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.vi.ii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "a9c97e1a077712ee86d27c27f0aa9dfb040d1b3d",
+   "excerpt": "§2. He convicts Eunomius of having used of the Only-begotten terms applicable to the existence of the earth, and thus s…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20467",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.vi.iii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "77cce3373949db7b09074c65f6a70f85176b8438",
+   "excerpt": "§3. He then again admirably discusses the term πρωτότοκος as it is four times employed by the Apostle."
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20468",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.vi.iv",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "9fa05dd2b9893d53737adc685e4d7f9f07a2f6fb",
+   "excerpt": "§4. He proceeds again to discuss the impassibility of the Lord’s generation; and the folly of Eunomius, who says that t…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20473",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.vi.ix",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "ee67820c971162ec701d1367e1756bf044749870",
+   "excerpt": "§9. Then, distinguishing between essence and generation, he declares the empty and frivolous language of Eunomius to be…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20469",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.vi.v",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "304a1d9ddb738d5b3f3ff89580e22d9798d0787f",
+   "excerpt": "§5. He again shows Eunomius, constrained by truth, in the character of an advocate of the orthodox doctrine, confessing…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20470",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.vi.vi",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "53ea6b337b91fff9fe385baa776ea22e49bc345c",
+   "excerpt": "§6. He then exposes argument about the “Generate,” and the “product of making,” and “product of creation,” and shows th…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20471",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.vi.vii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "e84de442b162e846b0022e7b3769c7a5d4f11cb1",
+   "excerpt": "§7. He then clearly and skilfully criticises the doctrine of the impossibility of comparison with the things made after…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20472",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.vi.viii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "d5d9734f80c0407494b003bcd3e10ec1557a68c2",
+   "excerpt": "§8. He proceeds to show that there is no “variance” in the essence of the Father and the Son: wherein he expounds many…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20474",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.vii.i",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "ca398b0c2aae00b78581876586ea0d2f6ac3b5af",
+   "excerpt": "§1. The fifth book promises to speak of the words contained in the saying of the Apostle Peter, but delays their exposi…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20475",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.vii.ii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "c1999c6657e35716d98b8ea1430be3ec8758a88c",
+   "excerpt": "§2. He then explains the phrase of S. Peter, “Him God made Lord and Christ.” And herein he sets forth the opposing stat…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20476",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.vii.iii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "152dddddffd44194662f14203befab8cf367f4e4",
+   "excerpt": "§3. A remarkable and original reply to these utterances, and a demonstration of the power of the Crucified, and of the…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20477",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.vii.iv",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "86ee5c549e87bf17975c5e1d46648324d338b3a8",
+   "excerpt": "§4. He shows the falsehood of Eunomius’ calumnious charge that the great Basil had said that “man was emptied to become…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20478",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.vii.v",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "325397826a19f2fa19873f2905b82f444c121757",
+   "excerpt": "§5. Thereafter he shows that there are not two Christs or two Lords, but one Christ and one Lord, and that the Divine n…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20479",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.viii.i",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "3f9f4b6fc32f08cfc6cca08543a9208a097b153a",
+   "excerpt": "§1. The sixth book shows that He Who came for man’s salvation was not a mere man, as Eunomius, falsely slandering him,…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20480",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.viii.ii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "366124834f1d8aa3dc65a4dc674fce16250f8e40",
+   "excerpt": "§2. Then he again mentions S. Peter’s word, “made,” and the passage in the Epistle to the Hebrews, which says that Jesu…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20481",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.viii.iii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "10d9504d8b48900727075165ea2219204bc12a03",
+   "excerpt": "§3. He then gives a notable explanation of the saying of the Lord to Philip, “He that hath seen Me hath seen the Father…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20482",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.viii.iv",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "02b095b3f8e787a310d04dc17d15b4741e2357d7",
+   "excerpt": "§4. Then returning to the words of Peter, “God made Him Lord and Christ,” he skilfully explains it by many arguments, a…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20488",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.x.i",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "c997adadeca82fe91395133bd07d301d2a091037",
+   "excerpt": "§1. The eighth book very notably overthrows the blasphemy of the heretics who say that the Only-begotten came from noth…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20489",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.x.ii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "13799b321c80696b9364fe21e5de527fcea7b1ca",
+   "excerpt": "§2. He then discusses the “willing” of the Father concerning the generation of the Son, and shows that the object of th…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20490",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.x.iii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "79504367d63952a14357b45da5d677050175ae53",
+   "excerpt": "§3. Then, thus passing over what relates to the essence of the Son as having been already discussed, he treats of the s…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20491",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.x.iv",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "74c5a9b01abbde5f23ea46bbd52dfe72a3658839",
+   "excerpt": "§4. He further shows the operations of God to be expressed by human illustrations; for what hands and feet and the othe…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20492",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.x.v",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "0ceffaf1c63d0cb32efc67d2db8cf5463cc7d968",
+   "excerpt": "§5. Then, after showing that the Person of the Only-begotten and Maker of things has no beginning, as have the things t…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20493",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.xi.i",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "5232e108fa6b24fa3bc81364f2f400ff91562d60",
+   "excerpt": "§1. The ninth book declares that Eunomius’ account of the Nature of God is, up to a certain point, well stated. Then in…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20494",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.xi.ii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "d69a18ab4fcae9f2b2ccdf98e052b5ffbe2901a6",
+   "excerpt": "§2. He then ingeniously shows that the generation of the Son is not according to the phrase of Eunomius, “The Father be…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20495",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.xi.iii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "51801bbd438a8b7f36a8309c7929132abb12986d",
+   "excerpt": "§3. He further shows that the pretemporal generation of the Son is not the subject of influences drawn from ordinary an…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20496",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.xi.iv",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "8029f4efee91e85a19a46e7f13200ff8a15efb8c",
+   "excerpt": "§4. Then, having shown that Eunomius’ calumny against the great Basil, that he called the Only-begotten “Ungenerate,” i…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20497",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.xii.i",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "319677f76f2a8990f662bdbbeba112bc74f3c649",
+   "excerpt": "§1. The tenth book discusses the unattainable and incomprehensible character of the enquiry into entities. And herein h…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20498",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.xii.ii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "ecd323022652072180f0ecff246c7c44cb9148db",
+   "excerpt": "§2. He then wonderfully displays the Eternal Life, which is Christ, to those who confess Him not, and applies to them t…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20499",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.xii.iii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "b09d5ad71a2b850bde97c4bb6b7e85b4bfd04ad9",
+   "excerpt": "§3. He then shows the eternity of the Son’s generation, and the inseparable identity of His essence with Him that begat…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20500",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.xii.iv",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "3e17b08e69a584e54c0f52ff7492a128750910b4",
+   "excerpt": "§4. After this he shows that the Son, who truly is, and is in the bosom of the Father, is simple and uncompounded, and…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20501",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.xiii.i",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "b3b460e5664572c2b7b495be07858a6c594cbeb0",
+   "excerpt": "§1. The eleventh book shows that the title of “Good” is due, not to the Father alone, as Eunomius, the imitator of Mani…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20502",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.xiii.ii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "f19568dddb7a1181e71e9a427c482cd4dd052bcc",
+   "excerpt": "§2. He also ingeniously shows from the passage of the Gospel which speaks of “Good Master,” from the parable of the Vin…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20503",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.xiii.iii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "dc5cd619813a7c539363a1d9f6abdb4201b81c25",
+   "excerpt": "§3. He then exposes the ignorance of Eunomius, and the incoherence and absurdity of his arguments, in speaking of the S…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20504",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.xiii.iv",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "9e364281b2ba67ebf2f0d41b5127688e6fa0d154",
+   "excerpt": "§4. After this, fearing to extend his reply to great length, he passes by most of his adversary’s statements as already…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20505",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.xiii.v",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "2fd33ca3e961edba79575d44ff39b1a91879c584",
+   "excerpt": "§5. Eunomius again speaks of the Son as Lord and God, and Maker of all creation intelligible and sensible, having recei…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20506",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.xiv.i",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "fa55caec5f9d13a0517710abb95e866093e6de4f",
+   "excerpt": "§1. This twelfth book gives a notable interpretation of the words of the Lord to Mary, “Touch Me not, for I am not yet…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20507",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.xiv.ii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "1a31d6b1202432521293fe967af8b53b25efb5e9",
+   "excerpt": "§2. Then referring to the blasphemy of Eunomius, which had been refuted by the great Basil, where he banished the Only-…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20508",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.xiv.iii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "0d61e13517390f214e8f1b85acfc81f6b68595b9",
+   "excerpt": "§3. He further proceeds notably to interpret the language of the Gospel, “In the beginning was the Word,” and “Life” an…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20509",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.xiv.iv",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "b7f622e1080f2a84ee52e31614f2fce460fc4e12",
+   "excerpt": "§4. He then again charges Eunomius with having learnt his term ἀγεννησίαfrom the hieroglyphic writings, and from the Eg…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20510",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "b5d64949-f5d8-5c53-b343-e169235ce93d",
+  "anchor": "viii.i.xiv.v",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "fbfe9ba67e1e9891ca7cde4f30ce742134eb1225",
+   "excerpt": "§5. Then, again discussing the true Light and unapproachable Light of the Father and of the Son, special attributes, co…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
  },
  {
   "id": "rm-13641",
@@ -55641,6 +60441,44 @@
   "added_on": "2026-12-07"
  },
  {
+  "id": "rm-18341",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "bff994b4-106c-5178-8c23-72e0e4a6ce3d",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 45
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18348",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "bff994b4-106c-5178-8c23-72e0e4a6ce3d",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 32
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
   "id": "rm-0091",
   "scope": "class",
   "collection": "church-fathers",
@@ -56247,6 +61085,177 @@
   "judgment": null,
   "added_by": "5.6a",
   "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-18644",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "c2526e7c-4e38-54d5-8a7c-fc7e532cfb37",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 154
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-18648",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "c2526e7c-4e38-54d5-8a7c-fc7e532cfb37",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 492
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-18601",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "c2526e7c-4e38-54d5-8a7c-fc7e532cfb37",
+  "anchor": "x.iii.xviii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "030a1b62113865d3fe83518900caaf5b9a1fdfa2",
+   "excerpt": "[XIV.]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-18602",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "c2526e7c-4e38-54d5-8a7c-fc7e532cfb37",
+  "anchor": "x.iii.xxxiii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "b443a79d2e8429078efbd1cc74b486c0170f5761",
+   "excerpt": "[XXIII.]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-18603",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "c2526e7c-4e38-54d5-8a7c-fc7e532cfb37",
+  "anchor": "x.iii.xxxv",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "25939b6fb4a85ed2aef61778a800fd0e9b29ff55",
+   "excerpt": "[XXV.]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-18606",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "c2526e7c-4e38-54d5-8a7c-fc7e532cfb37",
+  "anchor": "x.iv.xlii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "852a23d7a542c608f4a42bbebe41865a4c1693a0",
+   "excerpt": "[XXVI.]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-18604",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "c2526e7c-4e38-54d5-8a7c-fc7e532cfb37",
+  "anchor": "x.iv.xvi",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "a5dc9352e84d346ba6787f9ef0563ed6ae91b2ab",
+   "excerpt": "[XI.]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-18605",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "c2526e7c-4e38-54d5-8a7c-fc7e532cfb37",
+  "anchor": "x.iv.xxxii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "e65a21066accf14eff98b19e08018a3fba067d7e",
+   "excerpt": "[XIX.]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-18607",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "c2526e7c-4e38-54d5-8a7c-fc7e532cfb37",
+  "anchor": "x.v",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editors' summary of the book",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "adfe1b9d403e22210f77baae95332192ab6ba13a",
+   "excerpt": "In which Augustin refutes some errors of Pelagius on the question of the merits of sins and the baptism of infants—bein…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
  },
  {
   "id": "rm-13708",
@@ -56890,6 +61899,63 @@
   "judgment": null,
   "added_by": "5.6a",
   "added_on": "2026-12-04"
+ },
+ {
+  "id": "rm-18645",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "c4f862d8-b1c1-5916-b52a-f6cda674f2d8",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 66
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-18649",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "c4f862d8-b1c1-5916-b52a-f6cda674f2d8",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 412
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-18608",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "c4f862d8-b1c1-5916-b52a-f6cda674f2d8",
+  "anchor": "xi.li",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "15d04a69ec0af021a0620c91d6ca114f87e7108f",
+   "excerpt": "[XXVIII.]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
  },
  {
   "id": "rm-17408",
@@ -57794,6 +62860,82 @@
   "judgment": null,
   "added_by": "5.6a",
   "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-20012",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "c92edbf7-a13a-542d-b26b-8d31f9a9b24d",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 14
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-20014",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "c92edbf7-a13a-542d-b26b-8d31f9a9b24d",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 850
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-20007",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "c92edbf7-a13a-542d-b26b-8d31f9a9b24d",
+  "anchor": "ii.v.ii.i/s-p30",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "6cb7815516e382280da01d7b23b3998af5e81a91",
+   "excerpt": "[substantia = ὑποστάσει]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-20008",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "c92edbf7-a13a-542d-b26b-8d31f9a9b24d",
+  "anchor": "ii.v.ii.i/s-p30",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "49d9f5915921d08bf9382a28e4a0ffcbe3af0e4e",
+   "excerpt": "[substantia]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
  },
  {
   "id": "rm-17979",
@@ -60057,6 +65199,139 @@
   "added_on": "2026-11-01"
  },
  {
+  "id": "rm-18646",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "d0dd5b04-ede8-543b-85bd-c60d259ad4a3",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 102
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-18654",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "d0dd5b04-ede8-543b-85bd-c60d259ad4a3",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 280
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-18623",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "d0dd5b04-ede8-543b-85bd-c60d259ad4a3",
+  "anchor": "xvi.iv",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editors' summary of the book",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "f1f2abd3a4b6a1ccd58e042573d6ff7c56668027",
+   "excerpt": "on augustin’s forwarding to him what he calls his first book “on marriage and concupiscence.”"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-18624",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "d0dd5b04-ede8-543b-85bd-c60d259ad4a3",
+  "anchor": "xvi.v.xiii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "960c57224f88ac9f6b5d2b87c57c19b98c14e732",
+   "excerpt": "[XII.]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-18625",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "d0dd5b04-ede8-543b-85bd-c60d259ad4a3",
+  "anchor": "xvi.v.xxiv",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "3c5846c70aca3c3f8cd4cfe997325abcee26cfdc",
+   "excerpt": "[XXII.]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-18626",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "d0dd5b04-ede8-543b-85bd-c60d259ad4a3",
+  "anchor": "xvi.v.xxxi",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "8928a92029d7af751e600ab051fa6dd0f28bd5f3",
+   "excerpt": "[XXIX.]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-18627",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "d0dd5b04-ede8-543b-85bd-c60d259ad4a3",
+  "anchor": "xvi.vi.xlviii",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "15d04a69ec0af021a0620c91d6ca114f87e7108f",
+   "excerpt": "[XXVIII.]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
   "id": "rm-13709",
   "scope": "class",
   "collection": "church-fathers",
@@ -60541,6 +65816,44 @@
   "judgment": null,
   "added_by": "1.8b",
   "added_on": "2026-11-12"
+ },
+ {
+  "id": "rm-20523",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "d59e29e0-ab4c-591d-9eae-b8c3c97fa0f0",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 41
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20544",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "d59e29e0-ab4c-591d-9eae-b8c3c97fa0f0",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 128
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
  },
  {
   "id": "rm-5017",
@@ -61229,6 +66542,63 @@
   "added_on": "2026-11-01"
  },
  {
+  "id": "rm-20524",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "dd71709e-fed2-5f55-bb96-2277522dcae8",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 20
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20547",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "dd71709e-fed2-5f55-bb96-2277522dcae8",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 100
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20511",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "dd71709e-fed2-5f55-bb96-2277522dcae8",
+  "anchor": "xiii.xiv/from-p6",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "A bracketed comment by the editor inside the text",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "1a2146a37b3cfdfdce33d50f012c385cdeecc660",
+   "excerpt": "[What follows is unintelligible, and something has probably been lost.]"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
   "id": "rm-14034",
   "scope": "class",
   "collection": "church-fathers",
@@ -61851,7 +67221,7 @@
   "church_act": null,
   "span": {
    "rule": "ingest.editorial.classify_lines (heading)",
-   "count": 175
+   "count": 183
   },
   "judgment": null,
   "added_by": "5.6a",
@@ -61870,7 +67240,7 @@
   "church_act": null,
   "span": {
    "rule": "common._p_text_without_notes",
-   "count": 3168
+   "count": 3163
   },
   "judgment": null,
   "added_by": "5.6a",
@@ -63794,6 +69164,44 @@
   "judgment": null,
   "added_by": "5.6a",
   "added_on": "2026-11-28"
+ },
+ {
+  "id": "rm-18647",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "e2cb4696-df8e-51dc-89e3-3647416548b5",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 43
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-18659",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "e2cb4696-df8e-51dc-89e3-3647416548b5",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 145
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
  },
  {
   "id": "rm-5009",
@@ -66672,6 +72080,120 @@
   "added_on": "2026-11-10"
  },
  {
+  "id": "rm-18342",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "ee2b95d5-e490-5ac3-82df-d287be5f0bf6",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 48
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18350",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "ee2b95d5-e490-5ac3-82df-d287be5f0bf6",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 55
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-19205",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "eebb4b1e-2d95-5f73-848f-1051c182ba11",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 26
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-19207",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "eebb4b1e-2d95-5f73-848f-1051c182ba11",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 552
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-19201",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "eebb4b1e-2d95-5f73-848f-1051c182ba11",
+  "anchor": "iv.xiii/from-p62",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "34d26a238ca4570cda793b55aee7679af40d94c8",
+   "excerpt": "* * * * * * * *"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-19202",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "eebb4b1e-2d95-5f73-848f-1051c182ba11",
+  "anchor": "iv.xiii/from-p62",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "4a73d5717cf76f3da6177e140ea5d599bc1707f7",
+   "excerpt": "[The remainder of the Homily is wanting in all the manuscripts. It seems also that St. Augustin was hindered from compl…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
   "id": "rm-17983",
   "scope": "class",
   "collection": "church-fathers",
@@ -67014,6 +72536,44 @@
   "added_on": "2026-11-01"
  },
  {
+  "id": "rm-20525",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "effd0138-9f39-546a-93ba-b4829b69dba4",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 2
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20543",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "effd0138-9f39-546a-93ba-b4829b69dba4",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 187
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
   "id": "rm-5022",
   "scope": "document",
   "anchor": null,
@@ -67235,6 +72795,82 @@
   "judgment": "Erasmus is therefore wrong in ascribing it to Hugo on the ground of the style, which is not unlike that of the earlier discourses.",
   "added_by": "1.8b",
   "added_on": "2026-11-12"
+ },
+ {
+  "id": "rm-18343",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "f39d2d4e-303c-54ec-bfcf-64b43ee86e41",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 5
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-18347",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "f39d2d4e-303c-54ec-bfcf-64b43ee86e41",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 41
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-06"
+ },
+ {
+  "id": "rm-20526",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "f3ab9da2-c104-5ea4-86dd-e1505619316a",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Heading lines above the text that repeat the chapter label: rule lines, number lines and title lines",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "ingest.editorial.classify_lines (heading)",
+   "count": 3
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
+ },
+ {
+  "id": "rm-20537",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "f3ab9da2-c104-5ea4-86dd-e1505619316a",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 24
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-07"
  },
  {
   "id": "rm-0118",
@@ -94183,6 +99819,25 @@
   "added_on": "2026-12-04"
  },
  {
+  "id": "rm-10661",
+  "scope": "class",
+  "collection": "medieval",
+  "document_id": "32673326-2dc0-5cbe-a28c-8528d3075e70",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Thompson's two notes to New Poems (printed under FOOTNOTES, called by their page, \"{27}\", \"{190}\"): a gloss (\"The earth.\") in Orient Ode and one on the Ark of the Egyptian temple in House of Bondage; neither a Scripture reference. Their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 2
+  },
+  "judgment": null,
+  "added_by": "5.6b",
+  "added_on": "2026-12-06"
+ },
+ {
   "id": "rm-10608",
   "scope": "class",
   "collection": "medieval",
@@ -94417,6 +100072,25 @@
   "added_on": "2026-12-04"
  },
  {
+  "id": "rm-10665",
+  "scope": "class",
+  "collection": "medieval",
+  "document_id": "5e479e03-e8e7-50fd-8a1a-b9ac1ed59ca0",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The 99 footnotes of Volume II of Balmes's Fundamental Philosophy (Project Gutenberg prints each after its paragraph, \"[1]\" to \"[99]\"): his references, most of them to his own Books and chapters, the rest to Condillac, Kant, the Summa, Leibniz, Homer, Fichte, Gioberti and Buffier; the Latin of St Thomas he cites (49); and his asides (5, 9, 40, 53). None opens with a Scripture reference. All 99 are counted, as editor_note_count. His notes to the Books, printed after the last chapter, are text and stay.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 99
+  },
+  "judgment": null,
+  "added_by": "5.6b",
+  "added_on": "2026-12-07"
+ },
+ {
   "id": "rm-10617",
   "scope": "class",
   "collection": "medieval",
@@ -94568,6 +100242,25 @@
   "added_on": "2026-12-03"
  },
  {
+  "id": "rm-10664",
+  "scope": "class",
+  "collection": "medieval",
+  "document_id": "6483c5af-fcb8-57d4-93e2-af7341f93b7d",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The 64 footnotes of Volume I of Balmes's Fundamental Philosophy (Project Gutenberg prints each after its paragraph, \"[1]\" to \"[64]\"): his references to Fichte, Hume, Rosmini, Descartes, Locke, Condillac, Kant, Vico, Lamennais, Leibniz and the Summa, and to his own Books and chapters; the Latin of St Thomas he cites (29 to 31); his asides (46, 56, 64); and one of the translator's, signed \"Tr.\" (45). None opens with a Scripture reference. 60 are counted, as editor_note_count; the other four, his comments on Clarke's words and on Goclenius (60 to 63), leave with the French letters they are printed in (rule E). His notes to the Books, printed after the last chapter, are text and stay.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 60
+  },
+  "judgment": null,
+  "added_by": "5.6b",
+  "added_on": "2026-12-07"
+ },
+ {
   "id": "rm-10658",
   "scope": "class",
   "collection": "medieval",
@@ -94660,6 +100353,25 @@
   "added_on": "2026-12-04"
  },
  {
+  "id": "rm-10660",
+  "scope": "class",
+  "collection": "medieval",
+  "document_id": "8686b38d-190e-5540-b37b-e696dece8e74",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Thompson's one note to Poems, on A Judgment in Heaven (Project Gutenberg prints it under FOOTNOTES, called \"{55}\" by its page): that an asterisk marks the caesura, as the poem's lines keep it; not a Scripture reference. Its count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 1
+  },
+  "judgment": null,
+  "added_by": "5.6b",
+  "added_on": "2026-12-06"
+ },
+ {
   "id": "rm-10606",
   "scope": "class",
   "collection": "medieval",
@@ -94677,6 +100389,25 @@
   "judgment": null,
   "added_by": "5.6b",
   "added_on": "2026-11-23"
+ },
+ {
+  "id": "rm-10663",
+  "scope": "class",
+  "collection": "medieval",
+  "document_id": "928c3580-57d8-5fed-8379-32a6b8163fd8",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Patmore's three notes to The Unknown Eros (printed under NOTES, called by their page, \"{29}\", \"{35}\", \"{62}\"): on the Reform Act behind \"1867\", the Alabama Treaty, and the year 1874 in which one ode was written; none a Scripture reference. Their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 3
+  },
+  "judgment": null,
+  "added_by": "5.6b",
+  "added_on": "2026-12-06"
  },
  {
   "id": "rm-10646",
@@ -94833,6 +100564,25 @@
   "judgment": null,
   "added_by": "1.9",
   "added_on": "2026-11-13"
+ },
+ {
+  "id": "rm-10662",
+  "scope": "class",
+  "collection": "medieval",
+  "document_id": "9b979088-9281-5c1d-93d5-8802b1e44852",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The three notes in the six poems built from Selected Poems (\"[D]\" to \"[F]\"): on the procession of the Victorian Ode, the \"camels of the night\" of Arab Love Song, and Wilfrid Meynell's on The Kingdom of God, found among Thompson's papers at his death; none a Scripture reference. Their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 3
+  },
+  "judgment": null,
+  "added_by": "5.6b",
+  "added_on": "2026-12-06"
  },
  {
   "id": "rm-10613",

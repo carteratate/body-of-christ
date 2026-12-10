@@ -1,4 +1,5 @@
-"""Register the scanned Fathers (corpus-cleanup 5.6c: Cyril on S. John) in the work registry.
+"""Register the scanned Fathers (corpus-cleanup 5.6c: Cyril on S. John and vol. 47; 5.6a:
+Chrysostom's Four Discourses on Lazarus) in the work registry.
 
     cd datapipeline
     python3 scripts/cyril_scans_registry.py [--today YYYY-MM-DD]
@@ -26,7 +27,7 @@ if DATAPIPELINE not in sys.path:
 
 import registry  # noqa: E402
 import rights_inventory  # noqa: E402
-from ingest import cyril_scans  # noqa: E402
+from ingest import chrysostom_lazarus, cyril_scans, cyril_vol47  # noqa: E402
 
 
 def register(reg: registry.WorkRegistry, document, today: str) -> bool:
@@ -63,12 +64,14 @@ def main(argv: list[str] | None = None) -> int:
     reg = registry.load_registry()
     rows = rights_inventory.load()
     changed_reg = changed_rows = False
-    for work in cyril_scans.WORKS:
-        document = cyril_scans.build_document(work)
+    builds = [(cyril_scans.build_document(w), w.scans[0]) for w in cyril_scans.WORKS] + [
+        (cyril_vol47.build_document(t), cyril_vol47.SCAN) for t in cyril_vol47.TREATISES] + [
+        (chrysostom_lazarus.build_document(), chrysostom_lazarus.SCAN)]
+    for document, scan in builds:
         if register(reg, document, args.today):
             changed_reg = True
             print(f"registered {document.title} as {document.id}")
-        if mark_built(rows, document, work.scans[0]):
+        if mark_built(rows, document, scan):
             changed_rows = True
             print(f"marked the rights-inventory row of {document.title} built")
     if changed_reg:

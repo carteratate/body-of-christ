@@ -77,6 +77,10 @@ GENRES = {"catechism/compendium": "compendium",
 # One credit naming every edition a document holds (Carter's answer 5A). Each starts
 # with the main row's credit line, which `test_document_facts` checks.
 COMBINED_CREDITS = {
+    # Hopkins's Nos. 73 and 74, which Project Gutenberg's transcription lacks (Carter, 6 Dec
+    # 2026).
+    "medieval/theologians-pg22403-txt":
+        "Sourced via Project Gutenberg; Nos. 73 and 74 via Wikisource",
     # Stromata III, which ANF left in Latin, in Chadwick's English (#399; Carter, 21 Nov
     # 2026).
     "church-fathers/second-century/vi.iv":
@@ -257,12 +261,98 @@ FATHERS_DATES = {
     # NPNF1-14: John at Antioch, "probablemente hacia el año 391"; Hebrews in his last year
     # at Constantinople, 403-404, published after his death from Constantine's notes.
     _CF + "npnf114/iv": (391, "c. 391", "II (Spanish), John Chrysostom, p. 488"),
+    # NPNF1-04: Augustine's anti-Manichaean and anti-Donatist works (Quasten III, Spanish,
+    # ed. Di Berardino, pp. 452-458).
+    _CF + "npnf104/iv.iv": (388, "388, at Rome", "III (Spanish), Augustine, p. 452"),
+    _CF + "npnf104/iv.v": (388, "388, at Rome", "III (Spanish), Augustine, p. 452"),
+    _CF + "npnf104/iv.vi": (392, "392", "III (Spanish), Augustine, p. 453"),
+    _CF + "npnf104/iv.vii": (392, "28 and 29 August 392, at Hippo",
+                             "III (Spanish), Augustine, p. 453"),
+    _CF + "npnf104/iv.viii": (396, "c. 396, early in his episcopate",
+                              "III (Spanish), Augustine, p. 454"),
+    _CF + "npnf104/iv.ix": (397, "397 to 398", "III (Spanish), Augustine, p. 454"),
+    _CF + "npnf104/iv.x": (399, "399", "III (Spanish), Augustine, p. 455"),
+    _CF + "npnf104/v.iv": (400, "c. 400", "III (Spanish), Augustine, p. 456"),
+    _CF + "npnf104/v.v": (398, "between 398 and 401", "III (Spanish), Augustine, p. 457"),
+    _CF + "npnf104/v.vi": (417, "417", "III (Spanish), Augustine, p. 458"),
+    # NPNF1-05: Augustine's anti-Pelagian works (Quasten III, Spanish, ed. Di Berardino,
+    # pp. 460-467). Predestination and Perseverance: Quasten gives no year; NPNF's contents
+    # date both 428 or 429.
+    _CF + "npnf105/x": (412, "412", "III (Spanish), Augustine, p. 460"),
+    _CF + "npnf105/xi": (412, "412, shortly after On the Merits", "III (Spanish), Augustine, p. 461"),
+    _CF + "npnf105/xii": (415, "c. 415", "III (Spanish), Augustine, p. 461"),
+    _CF + "npnf105/xiii": (415, "c. 415", "III (Spanish), Augustine, p. 462"),
+    _CF + "npnf105/xiv": (417, "end of 417", "III (Spanish), Augustine, p. 462"),
+    _CF + "npnf105/xv": (418, "mid-418", "III (Spanish), Augustine, p. 463"),
+    _CF + "npnf105/xvi": (419, "419 (Book I) and 420 (Book II)", "III (Spanish), Augustine, p. 464"),
+    _CF + "npnf105/xvii": (420, "c. 420", "III (Spanish), Augustine, p. 463"),
+    _CF + "npnf105/xviii": (420, "c. 420", "III (Spanish), Augustine, p. 464"),
+    _CF + "npnf105/xix": (426, "c. 426", "III (Spanish), Augustine, p. 466"),
+    _CF + "npnf105/xx": (426, "c. 426 or 427, shortly after On Grace and Free Will", "III (Spanish), Augustine, p. 466"),
+    _CF + "npnf105/xxi.ii": (428, "428 or 429", "III (Spanish), Augustine, p. 467; year from NPNF1-05's contents"),
+    _CF + "npnf105/xxi.iii": (428, "428 or 429", "III (Spanish), Augustine, p. 467; year from NPNF1-05's contents"),
+    # NPNF1-06 (Quasten III, Spanish, pp. 450, 451 and 475): the Sermon on the Mount in his
+    # first years as a priest (Retractations I.19), the Harmony c. 400, and the Sermons over
+    # nearly forty years of preaching.
+    _CF + "npnf106/v": (393, "c. 393, early in his priesthood", "III (Spanish), Augustine, p. 450"),
+    _CF + "npnf106/vi": (400, "c. 400", "III (Spanish), Augustine, p. 451"),
+    _CF + "npnf106/vii": (391, "391 to 430, preached over nearly forty years",
+                          "III (Spanish), Augustine, p. 475"),
+    # NPNF1-07 (Quasten III, Spanish, pp. 425, 472 and 473): the Tractates on John, whose
+    # dates are disputed (1-54 and 55-124 placed between 406 and 420); the homilies on 1 John
+    # at one Easter between 413 and 418; the Soliloquies at Cassiciacum.
+    _CF + "npnf107/iii": (406, "406 to 420 (the dates are disputed)", "III (Spanish), Augustine, p. 472"),
+    _CF + "npnf107/iv": (413, "one Easter between 413 and 418", "III (Spanish), Augustine, p. 473"),
+    _CF + "npnf107/v": (386, "November 386 to March 387, at Cassiciacum",
+                        "III (Spanish), Augustine, p. 425"),
+    # NPNF1-08 (Quasten III, Spanish, p. 474): the Expositions on the Psalms, from 392
+    # (Psalms 1-32) to 416, or after 422 for Psalm 118 (here CXIX).
+    _CF + "npnf108/ii": (392, "392 to 416, or after 422 for Psalm 118 (CXIX)",
+                         "III (Spanish), Augustine, p. 474"),
     _CF + "npnf114/v": (403, "403 or 404", "II (Spanish), John Chrysostom, p. 500"),
     _CF + "npnf113/v.vi": (381, "between 381 and 398", "II (Spanish), John Chrysostom, p. 500"),
     # 5.6c: Cyril on S. John, "antes del año 429"; Quasten gives Jouassard's dating, begun
     # in 425 and finished in 428.
     _CF + "commentaryongosp01cyri-commentary-on-john": (
         425, "425 to 428", "II (Spanish), Cyril of Alexandria, pp. 132-133"),
+    # 5.6c: Cyril, LFC 47. Quasten does not date That Christ is One ("one of the last").
+    _CF + "fivetomesagainst47cyri-five-tomes-against-nestorius": (
+        430, "spring 430", "II (Spanish), Cyril of Alexandria, p. 136"),
+    _CF + "fivetomesagainst47cyri-scholia-on-the-incarnation": (
+        431, "after 431", "II (Spanish), Cyril of Alexandria, p. 137"),
+    _CF + "fivetomesagainst47cyri-against-diodore-and-theodore": (
+        438, "c. 438", "II (Spanish), Cyril of Alexandria, p. 138"),
+    # NPNF2-09 (5.6a part 2): Quasten vol. IV, read in the Spanish edition (Patrología III,
+    # BAC 1981): De Trinitate written in exile (356 to 360), De Synodis early in 359, the
+    # Homilies on the Psalms after his return. John of Damascus's Exposition, the third part
+    # of the Fount of Knowledge, dedicated to Cosmas, bishop of Maiuma from about 743; John
+    # died before 754 (Schaff-Herzog).
+    _CF + "npnf209/ii.iv.ii": (359, "early 359", "III (Spanish), Hilary of Poitiers, pp. 50-51"),
+    _CF + "npnf209/ii.v.ii": (356, "c. 356 to 360", "III (Spanish), Hilary of Poitiers, "
+                                                   "pp. 46-49"),
+    _CF + "npnf209/ii.vi.ii": (361, "c. 361 to 367", "III (Spanish), Hilary of Poitiers, "
+                                                    "pp. 56-59"),
+    _CF + "npnf209/iii.iv": (743, "c. 743 to 754", "Schaff-Herzog, John of Damascus"),
+    # NPNF2-05 (5.6a part 2): Quasten vol. III, read in the Spanish edition (Patrología II,
+    # BAC 1978), else the volume's own table of dates.
+    _CF + "npnf205/viii.i": (380, "c. 380 to 383", "II (Spanish), Gregory of Nyssa, p. 286"),
+    _CF + "npnf205/viii.ii": (380, "c. 380 or 381", "II (Spanish), Gregory of Nyssa, p. 286"),
+    _CF + "npnf205/viii.iii": (377, "377", "NPNF2-05, Dates of Treatises"),
+    _CF + "npnf205/viii.iv": (380, "380", "NPNF2-05, Dates of Treatises"),
+    _CF + "npnf205/viii.v": (390, "probably 390 (often dated 375)", "II (Spanish), Gregory of Nyssa, p. 288"),
+    _CF + "npnf205/viii.vi": (375, "375", "NPNF2-05, Dates of Treatises"),
+    _CF + "npnf205/ix.ii": (370, "370 or 371", "II (Spanish), Gregory of Nyssa, p. 300"),
+    _CF + "npnf205/ix.iii": (395, "395", "NPNF2-05, Dates of Treatises"),
+    _CF + "npnf205/ix.iv": (383, "c. 383", "II (Spanish), Gregory of Nyssa, p. 314"),
+    _CF + "npnf205/x.ii": (379, "379", "II (Spanish), Gregory of Nyssa, pp. 293, 308"),
+    _CF + "npnf205/x.iii": (379, "379 or 380", "II (Spanish), Gregory of Nyssa, p. 290"),
+    _CF + "npnf205/xi.ii": (385, "c. 385", "II (Spanish), Gregory of Nyssa, p. 291"),
+    _CF + "npnf205/xii.ii": (381, "381", "II (Spanish), Gregory of Nyssa, p. 310"),
+    _CF + "npnf205/xii.iii": (383, "probably 383", "II (Spanish), Gregory of Nyssa, p. 308"),
+    # 5.6a: Chrysostom's Four Discourses on Lazarus, preached at Antioch (Discourse I's
+    # heading). Quasten dates no discourse; his preaching there ran from 386 to 398.
+    _CF + "fourdiscoursesc00johngoog-four-discourses-on-lazarus": (
+        386, "at Antioch, between 386 and 398", "II (Spanish), John Chrysostom, p. 502"),
 }
 # Works inside a container, by (work_id, work_key), as FATHERS_DATES.
 FATHERS_WORK_DATES = {
@@ -300,10 +390,15 @@ _LETTER = ("apostolic-fathers/ii.ii", "apostolic-fathers/iii.ii", "apostolic-fat
            "third-century-3/ix.iv", "third-century-3/x.iii", "third-century-3/vi.vii",
            "third-century-3/vi.viii", "third-century-3/vi.x", "npnf208/ix",
            "npnf207/iv", "npnf212/ii.iv", "npnf212/iii.v", "npnf213/ii", "dionysius-works/i.iv",
-           "npnf109/xvii", "npnf109/xviii", "npnf101/vii.1",
+           "npnf109/xvii", "npnf109/xviii", "npnf101/vii.1", "npnf104/v.vi",
            *(f"npnf204/{k}" for k in ("xii.ii", "xvii.ii", "xxiii.ii", "xxiv.ii", "xxv.iii.iii",
                                       "xxv.iii.iv")))
-_TREATISE = ("apostolic-fathers/viii.ii", "apostolic-fathers/viii.iii",
+_TREATISE = (*(f"npnf104/{k}" for k in ("iv.iv", "iv.v", "iv.vi", "iv.vii", "iv.viii",
+                                          "iv.ix", "iv.x", "v.iv", "v.v")),
+             "npnf106/vi", "npnf107/v",
+             *(f"npnf105/{k}" for k in ("x", "xi", "xii", "xiii", "xiv", "xv", "xvi", "xvii",
+                                          "xviii", "xix", "xx", "xxi.ii", "xxi.iii")),
+             "apostolic-fathers/viii.ii", "apostolic-fathers/viii.iii",
              "apostolic-fathers/viii.iv", "apostolic-fathers/viii.v",
              "apostolic-fathers/viii.vi", "apostolic-fathers/viii.vii",
              "apostolic-fathers/viii.viii",
@@ -340,13 +435,17 @@ FATHERS_GENRES = {
     **{_CF + k: "commentary" for k in ("third-fourth-century/vi.ii", "third-century-3/iv.iv",
                                        "npnf110/iii", "npnf111/vi", "npnf111/vii",
                                        "npnf112/iv", "npnf112/v",
-                                       "npnf114/iv", "npnf114/v",
+                                       "npnf114/iv", "npnf114/v", "npnf106/v", "npnf107/iii", "npnf107/iv", "npnf108/ii",
                                        *(f"npnf113/{d}" for d in ('iii.iii', 'iii.iv', 'iv.iii', 'iv.iv', 'iv.v', 'iv.vi', 'v.iii', 'v.iv', 'v.v', 'v.vi')),
                                        "npnf204/xi.ii",
                                        "commentaryongosp01cyri-commentary-on-john")},
+    _CF + "fourdiscoursesc00johngoog-four-discourses-on-lazarus": "sermon",
+    **{_CF + f"fivetomesagainst47cyri-{k}": "treatise"
+       for k in ("five-tomes-against-nestorius", "scholia-on-the-incarnation",
+                 "that-christ-is-one", "against-diodore-and-theodore")},
     **{_CF + k: "sermon" for k in ("on-the-holy-trinity/iv.vii", "third-century-3/xi.ix",
                                    "third-century-3/xi.x", "npnf208/viii", "npnf207/ii",
-                                   "npnf207/iii", "npnf210/iv.iii", "npnf212/ii.v",
+                                   "npnf207/iii", "npnf210/iv.iii", "npnf212/ii.v", "npnf106/vii",
                                    *(f"npnf109/{k}" for k in ("vii", "viii", "ix", "x", "xi",
                                                               "xii", "xiii", "xiv", "xv",
                                                               "xix")))},
@@ -366,6 +465,30 @@ FATHERS_GENRES = {
                                   # Arians, the Historia Acephala and the Festal Index.
                                   "npnf204/xvi.ii", "npnf204/xx.ii", "npnf204/xxv.ii.ii",
                                   "npnf204/xxv.iii.ii")},
+    # NPNF2-09 (5.6a part 2): De Synodis is a letter to the bishops of Gaul and Britain;
+    # the Homilies on the Psalms are Hilary's commentary.
+    _CF + "npnf209/ii.iv.ii": "letter",
+    _CF + "npnf209/ii.v.ii": "treatise",
+    _CF + "npnf209/ii.vi.ii": "commentary",
+    _CF + "npnf209/iii.iv": "treatise",
+    # NPNF2-05 (5.6a part 2): the treatises addressed to one person (To Eustathius, To
+    # Ablabius, To Simplicius, On Pilgrimages) are letters; On the Soul and the Resurrection
+    # is a dialogue.
+    _CF + "npnf205/viii.i": "treatise",
+    _CF + "npnf205/viii.ii": "treatise",
+    _CF + "npnf205/viii.iii": "treatise",
+    _CF + "npnf205/viii.iv": "letter",
+    _CF + "npnf205/viii.v": "letter",
+    _CF + "npnf205/viii.vi": "letter",
+    _CF + "npnf205/ix.ii": "treatise",
+    _CF + "npnf205/ix.iii": "treatise",
+    _CF + "npnf205/ix.iv": "letter",
+    _CF + "npnf205/x.ii": "treatise",
+    _CF + "npnf205/x.iii": "other",
+    _CF + "npnf205/xi.ii": "treatise",
+    _CF + "npnf205/xii.ii": "sermon",
+    _CF + "npnf205/xii.iii": "sermon",
+    _CF + "npnf205/xiii": "letter",
 }
 # Works inside a container, by (work_id, work_key).
 FATHERS_WORK_GENRES = {
@@ -493,6 +616,29 @@ TRANSLATION_BY_KEY = {
     "church-fathers/npnf114.xml#iv": "G. T. Stupart, edited by Philip Schaff (1890)",
     # NPNF1-01 (5.6a): Cunningham's Letters (the section's title page).
     "church-fathers/npnf101.xml#vii.1": "J. G. Cunningham (1886)",
+    # NPNF1-04 (5.6a): each work's title page.
+    **{f"church-fathers/npnf104.xml#{k}": "Richard Stothert (1887)"
+       for k in ("iv.iv", "iv.v", "iv.viii", "iv.ix")},
+    **{f"church-fathers/npnf104.xml#{k}": "Albert H. Newman (1887)"
+       for k in ("iv.vi", "iv.vii", "iv.x")},
+    **{f"church-fathers/npnf104.xml#{k}": "J. R. King (1887)" for k in ("v.iv", "v.v", "v.vi")},
+    # NPNF1-05 (5.6a): the contents' note: Wallis translated the starred works, Holmes the
+    # rest; Warfield revised all (the credits page).
+    **{f"church-fathers/npnf105.xml#{k}": "Peter Holmes, revised by Benjamin B. Warfield (1887)"
+       for k in ("x", "xi", "xii", "xiii", "xiv", "xv", "xvi", "xvii", "xix")},
+    **{f"church-fathers/npnf105.xml#{k}":
+       "Robert Ernest Wallis, revised by Benjamin B. Warfield (1887)"
+       for k in ("xviii", "xx", "xxi.ii", "xxi.iii")},
+    # NPNF1-06 (5.6a): each work's title page.
+    "church-fathers/npnf106.xml#v": "William Findlay, revised by D. S. Schaff (1888)",
+    "church-fathers/npnf106.xml#vi": "S. D. F. Salmond, edited by M. B. Riddle (1888)",
+    "church-fathers/npnf106.xml#vii": "R. G. MacMullen, edited by Philip Schaff (1888)",
+    # NPNF1-07 (5.6a): each work's title page.
+    "church-fathers/npnf107.xml#iii": "John Gibb and James Innes (1888)",
+    "church-fathers/npnf107.xml#iv": "H. Browne, revised by Joseph H. Myers (1888)",
+    "church-fathers/npnf107.xml#v": "Charles C. Starbuck (1888)",
+    # NPNF1-08 (5.6a): the title page.
+    "church-fathers/npnf108.xml#ii": "Oxford translation, condensed by A. Cleveland Coxe (1888)",
     "church-fathers/npnf114.xml#v": "T. Keble, revised by Frederic Gardiner (1890)",
     # NPNF1-13 (5.6a): the Oxford translations (each part's title page and preface).
     "church-fathers/npnf113.xml#iii.iii": "Oxford translation, revised by Gross Alexander (1889)",
@@ -514,6 +660,28 @@ TRANSLATION_BY_KEY = {
        for k in ("xii.ii", "xiii.ii", "xvii.ii", "xviii.ii", "xix.ii", "xx.ii")},
     "church-fathers/npnf204.xml#xvi.ii": "H. Ellershaw (1892)",
     **{f"church-fathers/npnf204.xml#{k}": _BURGESS for k in ("xxv.iii.ii", "xxv.iii.iii")},
+    # NPNF2-09 (5.6a part 2): Sanday's preface names each work's translator.
+    "church-fathers/npnf209.xml#ii.iv.ii": "L. Pullan (1899)",
+    "church-fathers/npnf209.xml#ii.v.ii": "E. W. Watson, with E. N. Bennett and S. C. Gayford "
+                                          "(1899)",
+    "church-fathers/npnf209.xml#ii.vi.ii": "H. F. Stewart (1899)",
+    "church-fathers/npnf209.xml#iii.iv": "S. D. F. Salmond (1899)",
+    # NPNF2-05 (5.6a part 2): the printed Contents of Volume V (1893).
+    "church-fathers/npnf205.xml#viii.i": "William Moore, Henry Austin Wilson and H. C. Ogle (1893)",
+    "church-fathers/npnf205.xml#viii.ii": "M. Day, completed and revised by William Moore (1893)",
+    "church-fathers/npnf205.xml#viii.iii": "William Moore (1893)",
+    "church-fathers/npnf205.xml#viii.iv": "Henry Austin Wilson (1893)",
+    "church-fathers/npnf205.xml#viii.v": "Henry Austin Wilson (1893)",
+    "church-fathers/npnf205.xml#viii.vi": "Henry Austin Wilson (1893)",
+    "church-fathers/npnf205.xml#ix.ii": "William Moore (1893)",
+    "church-fathers/npnf205.xml#ix.iii": "William Moore (1893)",
+    "church-fathers/npnf205.xml#ix.iv": "William Moore (1893)",
+    "church-fathers/npnf205.xml#x.ii": "Henry Austin Wilson (1893)",
+    "church-fathers/npnf205.xml#x.iii": "William Moore (1893)",
+    "church-fathers/npnf205.xml#xi.ii": "William Moore (1893)",
+    "church-fathers/npnf205.xml#xii.ii": "William Moore (1893)",
+    "church-fathers/npnf205.xml#xii.iii": "Henry Austin Wilson (1893)",
+    "church-fathers/npnf205.xml#xiii": "H. C. Ogle, Henry Austin Wilson and William Moore (1893)",
     # NPNF1-09 (5.6a): Stephens's, with two friends', and the Statues in the Oxford
     # translation he revised (Schaff's preface; each work's title page).
     **{f"church-fathers/npnf109.xml#{k}": _STEPHENS

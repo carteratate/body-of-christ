@@ -1,0 +1,12 @@
+[
+{"passage": "pervenuti-02", "find": "paternal love. We are", "replace": "paternal love, We are", "why": "p. 555: misread; the print reads \"paternal love, We are\" (comma)"},
+{"passage": "pervenuti-03", "find": "from eternity. We would", "replace": "from eternity, We would", "why": "p. 556: misread; the print reads \"from eternity, We would\" (comma)"},
+{"passage": "pervenuti-05", "find": "divine charity. He had", "replace": "divine charity, He had", "why": "p. 557: misread; the print reads \"divine charity, He had\" (comma)"},
+{"passage": "pervenuti-05", "find": "nevertheless. He became", "replace": "nevertheless, He became", "why": "p. 557: misread; the print reads \"nevertheless, He became\" (comma)"},
+{"passage": "pervenuti-06", "find": "a Casarism", "replace": "a Cæsarism", "why": "p. 558: misread; the print reads \"Cæsarism\""},
+{"passage": "pervenuti-20", "find": "more abundant. Venerable", "replace": "more abundant, Venerable", "why": "p. 569: misread; the print reads \"more abundant, Venerable Brothers\" (comma)"},
+{"passage": "pervenuti-20", "find": "shine to them}", "replace": "shine to them.", "why": "p. 569: the period and the call of footnote 1 (2 Cor. iv. 4) misread as \"}\"; the print reads \"them.\" with the caller taken out"},
+{"passage": "pervenuti-23", "find": "Caesar what is Caesar's", "replace": "Cæsar what is Cæsar's", "why": "p. 571: the print reads \"Cæsar what is Cæsar's\" with the æ ligature"},
+{"passage": "pervenuti-32", "find": "intelligent cooperation", "replace": "intelligent coöperation", "why": "p. 579: the print reads \"coöperation\" with a diaeresis"},
+{"passage": "pervenuti-33", "find": "Without doubt. Venerable", "replace": "Without doubt, Venerable", "why": "p. 580: misread; the print reads \"Without doubt, Venerable Brethren\" (comma)"}
+]

@@ -1,0 +1,5016 @@
+[
+ {
+  "kind": "drop",
+  "paras": [
+   "THE MYSTERIES OF THE FAITH.",
+   "THE INCARNATION."
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 1,
+  "paras": [
+   "Discourses for the Novena of Christmas."
+  ],
+  "show": [
+   "Discourses for the Novena of Christmas"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "discourses/discourse-1",
+  "level": 2,
+  "label": "Discourses for the Novena of Christmas, Discourse I: The Eternal Word is made Man",
+  "short": "Discourses for the Novena of Christmas, Discourse I",
+  "paras": [
+   "DISCOURSE I.",
+   "The Eternal Word is made Man."
+  ],
+  "show": [
+   "Discourse I",
+   "The Eternal Word is made Man"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "I."
+  ],
+  "show": [
+   "I"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "II."
+  ],
+  "show": [
+   "II"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "discourses/discourse-2",
+  "level": 2,
+  "label": "Discourses for the Novena of Christmas, Discourse II: The Eternal Word being Great becomes Little",
+  "short": "Discourses for the Novena of Christmas, Discourse II",
+  "paras": [
+   "DISCOURSE II.",
+   "The Eternal Word being Great becomes Little."
+  ],
+  "show": [
+   "Discourse II",
+   "The Eternal Word being Great becomes Little"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "I."
+  ],
+  "show": [
+   "I"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "II."
+  ],
+  "show": [
+   "II"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "discourses/discourse-3",
+  "level": 2,
+  "label": "Discourses for the Novena of Christmas, Discourse III: The Eternal Word from being Lord became a Servant",
+  "short": "Discourses for the Novena of Christmas, Discourse III",
+  "paras": [
+   "DISCOURSE III.",
+   "The Eternal Word from being Lord became a Servant."
+  ],
+  "show": [
+   "Discourse III",
+   "The Eternal Word from being Lord became a Servant"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "I."
+  ],
+  "show": [
+   "I"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "II."
+  ],
+  "show": [
+   "II"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "discourses/discourse-4",
+  "level": 2,
+  "label": "Discourses for the Novena of Christmas, Discourse IV: The Eternal Word from being Innocent becomes as it were Guilty",
+  "short": "Discourses for the Novena of Christmas, Discourse IV",
+  "paras": [
+   "DISCOURSE IV.",
+   "The Eternal Word from being Innocent becomes as it were Guilty."
+  ],
+  "show": [
+   "Discourse IV",
+   "The Eternal Word from being Innocent becomes as it were Guilty"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "I."
+  ],
+  "show": [
+   "I"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "II."
+  ],
+  "show": [
+   "II"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "discourses/discourse-5",
+  "level": 2,
+  "label": "Discourses for the Novena of Christmas, Discourse V: The Eternal Word from being Strong became Weak",
+  "short": "Discourses for the Novena of Christmas, Discourse V",
+  "paras": [
+   "DISCOURSE V.",
+   "The Eternal Word from being Strong became Weak."
+  ],
+  "show": [
+   "Discourse V",
+   "The Eternal Word from being Strong became Weak"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "I."
+  ],
+  "show": [
+   "I"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "II."
+  ],
+  "show": [
+   "II"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "discourses/discourse-6",
+  "level": 2,
+  "label": "Discourses for the Novena of Christmas, Discourse VI: The Eternal Word from being His Own has made Himself Ours",
+  "short": "Discourses for the Novena of Christmas, Discourse VI",
+  "paras": [
+   "DISCOURSE VI.",
+   "The Eternal Word from being His Own has made Himself Ours."
+  ],
+  "show": [
+   "Discourse VI",
+   "The Eternal Word from being His Own has made Himself Ours"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "I."
+  ],
+  "show": [
+   "I"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "II."
+  ],
+  "show": [
+   "II"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "discourses/discourse-7",
+  "level": 2,
+  "label": "Discourses for the Novena of Christmas, Discourse VII: The Eternal Word from being Happy made Himself Afflicted",
+  "short": "Discourses for the Novena of Christmas, Discourse VII",
+  "paras": [
+   "DISCOURSE VII.",
+   "The Eternal Word from being Happy made Himself Afflicted."
+  ],
+  "show": [
+   "Discourse VII",
+   "The Eternal Word from being Happy made Himself Afflicted"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "I."
+  ],
+  "show": [
+   "I"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "II."
+  ],
+  "show": [
+   "II"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "discourses/discourse-8",
+  "level": 2,
+  "label": "Discourses for the Novena of Christmas, Discourse VIII: The Eternal Word from being Rich made Himself Poor",
+  "short": "Discourses for the Novena of Christmas, Discourse VIII",
+  "paras": [
+   "DISCOURSE VIII.",
+   "The Eternal Word from being Rich made Himself Poor."
+  ],
+  "show": [
+   "Discourse VIII",
+   "The Eternal Word from being Rich made Himself Poor"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "I."
+  ],
+  "show": [
+   "I"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "II."
+  ],
+  "show": [
+   "II"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "discourses/discourse-9",
+  "level": 2,
+  "label": "Discourses for the Novena of Christmas, Discourse IX: The Eternal Word from being High made Himself Low",
+  "short": "Discourses for the Novena of Christmas, Discourse IX",
+  "paras": [
+   "DISCOURSE IX.",
+   "The Eternal Word from being High made Himself Low."
+  ],
+  "show": [
+   "Discourse IX",
+   "The Eternal Word from being High made Himself Low"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "I."
+  ],
+  "show": [
+   "I"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "II."
+  ],
+  "show": [
+   "II"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "discourses/christmas-night",
+  "level": 2,
+  "label": "Discourses for the Novena of Christmas, Discourse for Christmas Night: The Birth of Jesus Christ",
+  "short": "Discourse for Christmas Night",
+  "paras": [
+   "Discourse for Christmas Night—The Birth of Jesus Christ."
+  ],
+  "show": [
+   "Discourse for Christmas Night—The Birth of Jesus Christ"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "I."
+  ],
+  "show": [
+   "I"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "II."
+  ],
+  "show": [
+   "II"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "III."
+  ],
+  "show": [
+   "III"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Exhortation during the Kissing of the Feet of the Holy Infant, which is a Practice observed in some Churches."
+  ],
+  "show": [
+   "Exhortation during the Kissing of the Feet of the Holy Infant, which is a Practice observed in some Churches"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "discourses/name-of-jesus",
+  "level": 2,
+  "label": "Discourses for the Novena of Christmas, Discourse on the Name of Jesus",
+  "short": "Discourse on the Name of Jesus",
+  "paras": [
+   "Discourse on the Name of Jesus."
+  ],
+  "show": [
+   "Discourse on the Name of Jesus"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "I."
+  ],
+  "show": [
+   "I"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "II."
+  ],
+  "show": [
+   "II"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "III."
+  ],
+  "show": [
+   "III"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "discourses/examples",
+  "level": 2,
+  "label": "Discourses for the Novena of Christmas, Examples of the Infant Jesus",
+  "short": "Examples of the Infant Jesus",
+  "paras": [
+   "Examples of the Infant Jesus."
+  ],
+  "show": [
+   "Examples of the Infant Jesus"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "EXAMPLE I."
+  ],
+  "show": [
+   "Example I"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "EXAMPLE II."
+  ],
+  "show": [
+   "Example II"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "EXAMPLE III."
+  ],
+  "show": [
+   "Example III"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "EXAMPLE IV."
+  ],
+  "show": [
+   "Example IV"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "EXAMPLE V."
+  ],
+  "show": [
+   "Example V"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "EXAMPLE VI."
+  ],
+  "show": [
+   "Example VI"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "EXAMPLE VII."
+  ],
+  "show": [
+   "Example VII"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "EXAMPLE VIII."
+  ],
+  "show": [
+   "Example VIII"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "EXAMPLE IX."
+  ],
+  "show": [
+   "Example IX"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "EXAMPLE X."
+  ],
+  "show": [
+   "Example X"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "EXAMPLE XI."
+  ],
+  "show": [
+   "Example XI"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "EXAMPLE XII."
+  ],
+  "show": [
+   "Example XII"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 1,
+  "paras": [
+   "Meditations for Every Day of Advent."
+  ],
+  "show": [
+   "Meditations for Every Day of Advent"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "advent/meditation-1",
+  "level": 2,
+  "label": "Meditations for Every Day of Advent, Meditation I (First Sunday): Goodness of God in the Work of the Redemption",
+  "short": "Meditations for Every Day of Advent, Meditation I",
+  "paras": [
+   "MEDITATION I.",
+   "FIRST SUNDAY.",
+   "Goodness of God in the Work of the Redemption."
+  ],
+  "show": [
+   "Meditation I",
+   "First Sunday",
+   "Goodness of God in the Work of the Redemption"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "advent/meditation-2",
+  "level": 2,
+  "label": "Meditations for Every Day of Advent, Meditation II (First Monday): Grandeur of the Mystery of Incarnation",
+  "short": "Meditations for Every Day of Advent, Meditation II",
+  "paras": [
+   "MEDITATION II.",
+   "FIRST MONDAY.",
+   "Grandeur of the Mystery of Incarnation."
+  ],
+  "show": [
+   "Meditation II",
+   "First Monday",
+   "Grandeur of the Mystery of Incarnation"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "advent/meditation-3",
+  "level": 2,
+  "label": "Meditations for Every Day of Advent, Meditation III (First Tuesday): The Love of God for Men",
+  "short": "Meditations for Every Day of Advent, Meditation III",
+  "paras": [
+   "MEDITATION III.",
+   "FIRST TUESDAY.",
+   "The Love of God for Men."
+  ],
+  "show": [
+   "Meditation III",
+   "First Tuesday",
+   "The Love of God for Men"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "advent/meditation-4",
+  "level": 2,
+  "label": "Meditations for Every Day of Advent, Meditation IV (First Wednesday): The Word was made Man in the Fulness of Time",
+  "short": "Meditations for Every Day of Advent, Meditation IV",
+  "paras": [
+   "MEDITATION IV.",
+   "FIRST WEDNESDAY.",
+   "The Word was made Man in the Fulness of Time."
+  ],
+  "show": [
+   "Meditation IV",
+   "First Wednesday",
+   "The Word was made Man in the Fulness of Time"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "advent/meditation-5",
+  "level": 2,
+  "label": "Meditations for Every Day of Advent, Meditation V (First Thursday): The Abasement of Jesus",
+  "short": "Meditations for Every Day of Advent, Meditation V",
+  "paras": [
+   "MEDITATION V.",
+   "FIRST THURSDAY.",
+   "The Abasement of Jesus."
+  ],
+  "show": [
+   "Meditation V",
+   "First Thursday",
+   "The Abasement of Jesus"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "advent/meditation-6",
+  "level": 2,
+  "label": "Meditations for Every Day of Advent, Meditation VI (First Friday): Jesus enlightens the World and glorifies God",
+  "short": "Meditations for Every Day of Advent, Meditation VI",
+  "paras": [
+   "MEDITATION VI.",
+   "FIRST FRIDAY.",
+   "Jesus enlightens the World and glorifies God."
+  ],
+  "show": [
+   "Meditation VI",
+   "First Friday",
+   "Jesus enlightens the World and glorifies God"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "advent/meditation-7",
+  "level": 2,
+  "label": "Meditations for Every Day of Advent, Meditation VII (First Saturday): The Son of God was laden with all our Iniquities",
+  "short": "Meditations for Every Day of Advent, Meditation VII",
+  "paras": [
+   "MEDITATION VII.",
+   "FIRST SATURDAY.",
+   "The Son of God was laden with all our Iniquities."
+  ],
+  "show": [
+   "Meditation VII",
+   "First Saturday",
+   "The Son of God was laden with all our Iniquities"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "advent/meditation-8",
+  "level": 2,
+  "label": "Meditations for Every Day of Advent, Meditation VIII (Second Sunday): God Sends His Son to die in order to restore us to Life",
+  "short": "Meditations for Every Day of Advent, Meditation VIII",
+  "paras": [
+   "MEDITATION VIII.",
+   "SECOND SUNDAY.",
+   "God Sends His Son to die in order to restore us to Life."
+  ],
+  "show": [
+   "Meditation VIII",
+   "Second Sunday",
+   "God Sends His Son to die in order to restore us to Life"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "advent/meditation-9",
+  "level": 2,
+  "label": "Meditations for Every Day of Advent, Meditation IX (Second Monday): The Love that the Son of God has shown us in the Redemption",
+  "short": "Meditations for Every Day of Advent, Meditation IX",
+  "paras": [
+   "MEDITATION IX.",
+   "SECOND MONDAY.",
+   "The Love that the Son of God has shown us in the Redemption."
+  ],
+  "show": [
+   "Meditation IX",
+   "Second Monday",
+   "The Love that the Son of God has shown us in the Redemption"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "advent/meditation-10",
+  "level": 2,
+  "label": "Meditations for Every Day of Advent, Meditation X (Second Tuesday): Jesus, the Man of Sorrows, from the Womb of His Mother",
+  "short": "Meditations for Every Day of Advent, Meditation X",
+  "paras": [
+   "MEDITATION X.",
+   "SECOND TUESDAY.",
+   "Jesus, the Man of Sorrows, from the Womb of His Mother."
+  ],
+  "show": [
+   "Meditation X",
+   "Second Tuesday",
+   "Jesus, the Man of Sorrows, from the Womb of His Mother"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "advent/meditation-11",
+  "level": 2,
+  "label": "Meditations for Every Day of Advent, Meditation XI (Second Wednesday): Jesus charged with the Sins of the Whole World",
+  "short": "Meditations for Every Day of Advent, Meditation XI",
+  "paras": [
+   "MEDITATION XI.",
+   "SECOND WEDNESDAY.",
+   "Jesus charged with the Sins of the Whole World."
+  ],
+  "show": [
+   "Meditation XI",
+   "Second Wednesday",
+   "Jesus charged with the Sins of the Whole World"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "advent/meditation-12",
+  "level": 2,
+  "label": "Meditations for Every Day of Advent, Meditation XII (Second Thursday): Jesus suffers during His Whole Life",
+  "short": "Meditations for Every Day of Advent, Meditation XII",
+  "paras": [
+   "MEDITATION XII.",
+   "SECOND THURSDAY.",
+   "Jesus suffers during His Whole Life."
+  ],
+  "show": [
+   "Meditation XII",
+   "Second Thursday",
+   "Jesus suffers during His Whole Life"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "advent/meditation-13",
+  "level": 2,
+  "label": "Meditations for Every Day of Advent, Meditation XIII (Second Friday): Jesus wished to suffer so much in order to gain our Hearts",
+  "short": "Meditations for Every Day of Advent, Meditation XIII",
+  "paras": [
+   "MEDITATION XIII.",
+   "SECOND FRIDAY.",
+   "Jesus wished to suffer so much in order to gain our Hearts."
+  ],
+  "show": [
+   "Meditation XIII",
+   "Second Friday",
+   "Jesus wished to suffer so much in order to gain our Hearts"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "advent/meditation-14",
+  "level": 2,
+  "label": "Meditations for Every Day of Advent, Meditation XIV (Second Saturday): The Greatest Sorrow of Jesus",
+  "short": "Meditations for Every Day of Advent, Meditation XIV",
+  "paras": [
+   "MEDITATION XIV.*",
+   "SECOND SATURDAY.",
+   "The Greatest Sorrow of Jesus."
+  ],
+  "show": [
+   "Meditation XIV",
+   "Second Saturday",
+   "The Greatest Sorrow of Jesus"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "advent/meditation-15",
+  "level": 2,
+  "label": "Meditations for Every Day of Advent, Meditation XV (Third Sunday): The Poverty of the Infant Jesus",
+  "short": "Meditations for Every Day of Advent, Meditation XV",
+  "paras": [
+   "MEDITATION XV.",
+   "THIRD SUNDAY.",
+   "The Poverty of the Infant Jesus."
+  ],
+  "show": [
+   "Meditation XV",
+   "Third Sunday",
+   "The Poverty of the Infant Jesus"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "advent/meditation-16",
+  "level": 2,
+  "label": "Meditations for Every Day of Advent, Meditation XVI (Third Monday): Jesus is the Fountain of Grace",
+  "short": "Meditations for Every Day of Advent, Meditation XVI",
+  "paras": [
+   "MEDITATION XVI.",
+   "THIRD MONDAY.",
+   "Jesus is the Fountain of Grace."
+  ],
+  "show": [
+   "Meditation XVI",
+   "Third Monday",
+   "Jesus is the Fountain of Grace"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "advent/meditation-17",
+  "level": 2,
+  "label": "Meditations for Every Day of Advent, Meditation XVII (Third Tuesday): Jesus the Charitable Physician of our Souls",
+  "short": "Meditations for Every Day of Advent, Meditation XVII",
+  "paras": [
+   "MEDITATION XVII.",
+   "THIRD TUESDAY.",
+   "Jesus the Charitable Physician of our Souls."
+  ],
+  "show": [
+   "Meditation XVII",
+   "Third Tuesday",
+   "Jesus the Charitable Physician of our Souls"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "advent/meditation-18",
+  "level": 2,
+  "label": "Meditations for Every Day of Advent, Meditation XVIII (Third Wednesday): We should hope all Things from the Merits of Jesus Christ",
+  "short": "Meditations for Every Day of Advent, Meditation XVIII",
+  "paras": [
+   "MEDITATION XVIII.",
+   "THIRD WEDNESDAY.",
+   "We should hope all Things from the Merits of Jesus Christ."
+  ],
+  "show": [
+   "Meditation XVIII",
+   "Third Wednesday",
+   "We should hope all Things from the Merits of Jesus Christ"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 1,
+  "paras": [
+   "Meditations for the Novena for Christmas.*"
+  ],
+  "show": [
+   "Meditations for the Novena for Christmas"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "novena/meditation-1",
+  "level": 2,
+  "label": "Meditations for the Novena for Christmas, Meditation I (December 16): God has given Us his only Son to save Us",
+  "short": "Meditations for the Novena for Christmas, Meditation I",
+  "paras": [
+   "MEDITATION I.",
+   "DECEMBER 16.",
+   "God has given Us his only Son to save Us."
+  ],
+  "show": [
+   "Meditation I",
+   "December 16",
+   "God has given Us his only Son to save Us"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "novena/meditation-2",
+  "level": 2,
+  "label": "Meditations for the Novena for Christmas, Meditation II (December 17): Bitterness of the Heart of Jesus in the Womb of his Mother",
+  "short": "Meditations for the Novena for Christmas, Meditation II",
+  "paras": [
+   "MEDITATION II.",
+   "DECEMBER 17.",
+   "Bitterness of the Heart of Jesus in the Womb of his Mother."
+  ],
+  "show": [
+   "Meditation II",
+   "December 17",
+   "Bitterness of the Heart of Jesus in the Womb of his Mother"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "novena/meditation-3",
+  "level": 2,
+  "label": "Meditations for the Novena for Christmas, Meditation III (December 18): Jesus made Himself a Child to gain our Confidence and our Love",
+  "short": "Meditations for the Novena for Christmas, Meditation III",
+  "paras": [
+   "MEDITATION III.",
+   "DECEMBER 18.",
+   "Jesus made Himself a Child to gain our Confidence and our Love."
+  ],
+  "show": [
+   "Meditation III",
+   "December 18",
+   "Jesus made Himself a Child to gain our Confidence and our Love"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "novena/meditation-4",
+  "level": 2,
+  "label": "Meditations for the Novena for Christmas, Meditation IV (December 19): The Passion of Jesus lasted during His Whole Life",
+  "short": "Meditations for the Novena for Christmas, Meditation IV",
+  "paras": [
+   "MEDITATION IV.",
+   "DECEMBER 19.",
+   "The Passion of Jesus lasted during His Whole Life."
+  ],
+  "show": [
+   "Meditation IV",
+   "December 19",
+   "The Passion of Jesus lasted during His Whole Life"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "novena/meditation-5",
+  "level": 2,
+  "label": "Meditations for the Novena for Christmas, Meditation V (December 20): Jesus Offered Himself for our Salvation from the Beginning",
+  "short": "Meditations for the Novena for Christmas, Meditation V",
+  "paras": [
+   "MEDITATION V.",
+   "DECEMBER 20.",
+   "Jesus Offered Himself for our Salvation from the Beginning."
+  ],
+  "show": [
+   "Meditation V",
+   "December 20",
+   "Jesus Offered Himself for our Salvation from the Beginning"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "novena/meditation-6",
+  "level": 2,
+  "label": "Meditations for the Novena for Christmas, Meditation VI (December 21): Jesus a Prisoner in the Womb of Mary",
+  "short": "Meditations for the Novena for Christmas, Meditation VI",
+  "paras": [
+   "MEDITATION VI.",
+   "DECEMBER 21.",
+   "Jesus a Prisoner in the Womb of Mary."
+  ],
+  "show": [
+   "Meditation VI",
+   "December 21",
+   "Jesus a Prisoner in the Womb of Mary"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "novena/meditation-7",
+  "level": 2,
+  "label": "Meditations for the Novena for Christmas, Meditation VII (December 22): The Sorrow that the Ingratitude of Men has caused Jesus",
+  "short": "Meditations for the Novena for Christmas, Meditation VII",
+  "paras": [
+   "MEDITATION VII.",
+   "DECEMBER 22.",
+   "The Sorrow that the Ingratitude of Men has caused Jesus."
+  ],
+  "show": [
+   "Meditation VII",
+   "December 22",
+   "The Sorrow that the Ingratitude of Men has caused Jesus"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "novena/meditation-8",
+  "level": 2,
+  "label": "Meditations for the Novena for Christmas, Meditation VIII (December 23): The Love of God manifested to Men by the Birth of Jesus",
+  "short": "Meditations for the Novena for Christmas, Meditation VIII",
+  "paras": [
+   "MEDITATION VIII.",
+   "DECEMBER 23.",
+   "The Love of God manifested to Men by the Birth of Jesus."
+  ],
+  "show": [
+   "Meditation VIII",
+   "December 23",
+   "The Love of God manifested to Men by the Birth of Jesus"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "novena/meditation-9",
+  "level": 2,
+  "label": "Meditations for the Novena for Christmas, Meditation IX (December 24): Saint Joseph goes to Bethlehem with His Holy Spouse",
+  "short": "Meditations for the Novena for Christmas, Meditation IX",
+  "paras": [
+   "MEDITATION IX.",
+   "DECEMBER 24.",
+   "Saint Joseph goes to Bethlehem with His Holy Spouse."
+  ],
+  "show": [
+   "Meditation IX",
+   "December 24",
+   "Saint Joseph goes to Bethlehem with His Holy Spouse"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 1,
+  "paras": [
+   "Meditations for the Octave of Christmas, and for the following Days until the Epiphany."
+  ],
+  "show": [
+   "Meditations for the Octave of Christmas, and for the following Days until the Epiphany"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "christmas-octave/meditation-1",
+  "level": 2,
+  "label": "Meditations for the Octave of Christmas, Meditation I (December 25): The Birth of Jesus",
+  "short": "Meditations for the Octave of Christmas, Meditation I",
+  "paras": [
+   "MEDITATION I.",
+   "DECEMBER 25.",
+   "The Birth of Jesus."
+  ],
+  "show": [
+   "Meditation I",
+   "December 25",
+   "The Birth of Jesus"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "christmas-octave/meditation-2",
+  "level": 2,
+  "label": "Meditations for the Octave of Christmas, Meditation II (December 26): Jesus is born an Infant",
+  "short": "Meditations for the Octave of Christmas, Meditation II",
+  "paras": [
+   "MEDITATION II.",
+   "DECEMBER 26.",
+   "Jesus is born an Infant"
+  ],
+  "show": [
+   "Meditation II",
+   "December 26",
+   "Jesus is born an Infant"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "christmas-octave/meditation-3",
+  "level": 2,
+  "label": "Meditations for the Octave of Christmas, Meditation III (December 27): Jesus in Swaddling-clothes",
+  "short": "Meditations for the Octave of Christmas, Meditation III",
+  "paras": [
+   "MEDITATION III.",
+   "DECEMBER 27.",
+   "Jesus in Swaddling-clothes."
+  ],
+  "show": [
+   "Meditation III",
+   "December 27",
+   "Jesus in Swaddling-clothes"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "christmas-octave/meditation-4",
+  "level": 2,
+  "label": "Meditations for the Octave of Christmas, Meditation IV (December 28): Jesus taking Milk",
+  "short": "Meditations for the Octave of Christmas, Meditation IV",
+  "paras": [
+   "MEDITATION IV.",
+   "DECEMBER 28.",
+   "Jesus taking Milk."
+  ],
+  "show": [
+   "Meditation IV",
+   "December 28",
+   "Jesus taking Milk"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "christmas-octave/meditation-5",
+  "level": 2,
+  "label": "Meditations for the Octave of Christmas, Meditation V (December 29): Jesus lying on the Straw",
+  "short": "Meditations for the Octave of Christmas, Meditation V",
+  "paras": [
+   "MEDITATION V.",
+   "DECEMBER 29.",
+   "Jesus lying on the Straw."
+  ],
+  "show": [
+   "Meditation V",
+   "December 29",
+   "Jesus lying on the Straw"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "christmas-octave/meditation-6",
+  "level": 2,
+  "label": "Meditations for the Octave of Christmas, Meditation VI (December 30): Jesus sleeping",
+  "short": "Meditations for the Octave of Christmas, Meditation VI",
+  "paras": [
+   "MEDITATION VI.",
+   "DECEMBER 30.",
+   "Jesus sleeping."
+  ],
+  "show": [
+   "Meditation VI",
+   "December 30",
+   "Jesus sleeping"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "christmas-octave/meditation-7",
+  "level": 2,
+  "label": "Meditations for the Octave of Christmas, Meditation VII (December 31): Jesus weeping",
+  "short": "Meditations for the Octave of Christmas, Meditation VII",
+  "paras": [
+   "MEDITATION VII.",
+   "DECEMBER 31.",
+   "Jesus weeping."
+  ],
+  "show": [
+   "Meditation VII",
+   "December 31",
+   "Jesus weeping"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "christmas-octave/meditation-8",
+  "level": 2,
+  "label": "Meditations for the Octave of Christmas, Meditation VIII (January 1): The Name of Jesus",
+  "short": "Meditations for the Octave of Christmas, Meditation VIII",
+  "paras": [
+   "MEDITATION VIII.",
+   "JANUARY 1.",
+   "The Name of Jesus.*"
+  ],
+  "show": [
+   "Meditation VIII",
+   "January 1",
+   "The Name of Jesus"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "christmas-octave/meditation-9",
+  "level": 2,
+  "label": "Meditations for the Octave of Christmas, Meditation IX (January 2): The Solitude of Jesus in the Stable",
+  "short": "Meditations for the Octave of Christmas, Meditation IX",
+  "paras": [
+   "MEDITATION IX.",
+   "JANUARY 2.",
+   "The Solitude of Jesus in the Stable."
+  ],
+  "show": [
+   "Meditation IX",
+   "January 2",
+   "The Solitude of Jesus in the Stable"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "christmas-octave/meditation-10",
+  "level": 2,
+  "label": "Meditations for the Octave of Christmas, Meditation X (January 3): The Occupations of the Infant Jesus in the Stable of Bethlehem",
+  "short": "Meditations for the Octave of Christmas, Meditation X",
+  "paras": [
+   "MEDITATION X.",
+   "JANUARY 3.",
+   "The Occupations of the Infant Jesus in the Stable of Bethlehem."
+  ],
+  "show": [
+   "Meditation X",
+   "January 3",
+   "The Occupations of the Infant Jesus in the Stable of Bethlehem"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "christmas-octave/meditation-11",
+  "level": 2,
+  "label": "Meditations for the Octave of Christmas, Meditation XI (January 4): The Poverty of the Infant Jesus",
+  "short": "Meditations for the Octave of Christmas, Meditation XI",
+  "paras": [
+   "MEDITATION XI.",
+   "JANUARY 4.",
+   "The Poverty of the Infant Jesus."
+  ],
+  "show": [
+   "Meditation XI",
+   "January 4",
+   "The Poverty of the Infant Jesus"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "christmas-octave/meditation-12",
+  "level": 2,
+  "label": "Meditations for the Octave of Christmas, Meditation XII (January 5): The Abasement of Jesus",
+  "short": "Meditations for the Octave of Christmas, Meditation XII",
+  "paras": [
+   "MEDITATION XII.",
+   "JANUARY 5.",
+   "The Abasement of Jesus.*"
+  ],
+  "show": [
+   "Meditation XII",
+   "January 5",
+   "The Abasement of Jesus"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 1,
+  "paras": [
+   "Meditations for the Octave of the Epiphany."
+  ],
+  "show": [
+   "Meditations for the Octave of the Epiphany"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "epiphany-octave/meditation-1",
+  "level": 2,
+  "label": "Meditations for the Octave of the Epiphany, Meditation I (January 6): The Adoration of the Magi",
+  "short": "Meditations for the Octave of the Epiphany, Meditation I",
+  "paras": [
+   "MEDITATION I.",
+   "JANUARY 6.",
+   "The Adoration of the Magi."
+  ],
+  "show": [
+   "Meditation I",
+   "January 6",
+   "The Adoration of the Magi"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "epiphany-octave/meditation-2",
+  "level": 2,
+  "label": "Meditations for the Octave of the Epiphany, Meditation II (January 7): The Presentation of Jesus in the Temple",
+  "short": "Meditations for the Octave of the Epiphany, Meditation II",
+  "paras": [
+   "MEDITATION II.",
+   "JANUARY 7.",
+   "The Presentation of Jesus in the Temple."
+  ],
+  "show": [
+   "Meditation II",
+   "January 7",
+   "The Presentation of Jesus in the Temple"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "epiphany-octave/meditation-3",
+  "level": 2,
+  "label": "Meditations for the Octave of the Epiphany, Meditation III (January 8): The Flight of Jesus into Egypt",
+  "short": "Meditations for the Octave of the Epiphany, Meditation III",
+  "paras": [
+   "MEDITATION III.",
+   "JANUARY 8.",
+   "The Flight of Jesus into Egypt."
+  ],
+  "show": [
+   "Meditation III",
+   "January 8",
+   "The Flight of Jesus into Egypt"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "epiphany-octave/meditation-4",
+  "level": 2,
+  "label": "Meditations for the Octave of the Epiphany, Meditation IV (January 9): The Dwelling of Jesus in Egypt",
+  "short": "Meditations for the Octave of the Epiphany, Meditation IV",
+  "paras": [
+   "MEDITATION IV.",
+   "JANUARY 9.",
+   "The Dwelling of Jesus in Egypt."
+  ],
+  "show": [
+   "Meditation IV",
+   "January 9",
+   "The Dwelling of Jesus in Egypt"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "epiphany-octave/meditation-5",
+  "level": 2,
+  "label": "Meditations for the Octave of the Epiphany, Meditation V (January 10): The Return of Jesus from Egypt",
+  "short": "Meditations for the Octave of the Epiphany, Meditation V",
+  "paras": [
+   "MEDITATION V.",
+   "JANUARY 10.",
+   "The Return of Jesus from Egypt."
+  ],
+  "show": [
+   "Meditation V",
+   "January 10",
+   "The Return of Jesus from Egypt"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "epiphany-octave/meditation-6",
+  "level": 2,
+  "label": "Meditations for the Octave of the Epiphany, Meditation VI (January 11): The Dwelling of Jesus at Nazareth",
+  "short": "Meditations for the Octave of the Epiphany, Meditation VI",
+  "paras": [
+   "MEDITATION VI.",
+   "JANUARY 11.",
+   "The Dwelling of Jesus at Nazareth."
+  ],
+  "show": [
+   "Meditation VI",
+   "January 11",
+   "The Dwelling of Jesus at Nazareth"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "epiphany-octave/meditation-7",
+  "level": 2,
+  "label": "Meditations for the Octave of the Epiphany, Meditation VII (January 12): The Same Subject continued",
+  "short": "Meditations for the Octave of the Epiphany, Meditation VII",
+  "paras": [
+   "MEDITATION VII.",
+   "JANUARY 12.",
+   "The Same Subject continued."
+  ],
+  "show": [
+   "Meditation VII",
+   "January 12",
+   "The Same Subject continued"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "epiphany-octave/meditation-8",
+  "level": 2,
+  "label": "Meditations for the Octave of the Epiphany, Meditation VIII (January 13): The Loss of Jesus in the Temple",
+  "short": "Meditations for the Octave of the Epiphany, Meditation VIII",
+  "paras": [
+   "MEDITATION VIII.",
+   "JANUARY 13.",
+   "The Loss of Jesus in the Temple."
+  ],
+  "show": [
+   "Meditation VIII",
+   "January 13",
+   "The Loss of Jesus in the Temple"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 1,
+  "paras": [
+   "Other Meditations for the First Eight Days of Advent.*"
+  ],
+  "show": [
+   "Other Meditations for the First Eight Days of Advent"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "other-advent/meditation-1",
+  "level": 2,
+  "label": "Other Meditations for the First Eight Days of Advent, Meditation I: The Love that God has manifested to us in the Incarnation of the Word",
+  "short": "Other Meditations for the First Eight Days of Advent, Meditation I",
+  "paras": [
+   "MEDITATION I.",
+   "The Love that God has manifested to us in the Incarnation of the Word."
+  ],
+  "show": [
+   "Meditation I",
+   "The Love that God has manifested to us in the Incarnation of the Word"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "I."
+  ],
+  "show": [
+   "I"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "II."
+  ],
+  "show": [
+   "II"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "III."
+  ],
+  "show": [
+   "III"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "other-advent/meditation-2",
+  "level": 2,
+  "label": "Other Meditations for the First Eight Days of Advent, Meditation II: Goodness of God the Father and of God the Son in the Work of the Redemption",
+  "short": "Other Meditations for the First Eight Days of Advent, Meditation II",
+  "paras": [
+   "MEDITATION II.",
+   "Goodness of God the Father and of God the Son in the Work of the Redemption."
+  ],
+  "show": [
+   "Meditation II",
+   "Goodness of God the Father and of God the Son in the Work of the Redemption"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "I."
+  ],
+  "show": [
+   "I"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "II."
+  ],
+  "show": [
+   "II"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "III."
+  ],
+  "show": [
+   "III"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "other-advent/meditation-3",
+  "level": 2,
+  "label": "Other Meditations for the First Eight Days of Advent, Meditation III: Motives of Confidence that are given to us by the Incarnation of the Word",
+  "short": "Other Meditations for the First Eight Days of Advent, Meditation III",
+  "paras": [
+   "MEDITATION III.",
+   "Motives of Confidence that are given to us by the Incarnation of the Word."
+  ],
+  "show": [
+   "Meditation III",
+   "Motives of Confidence that are given to us by the Incarnation of the Word"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "I."
+  ],
+  "show": [
+   "I"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "II."
+  ],
+  "show": [
+   "II"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "III."
+  ],
+  "show": [
+   "III"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "other-advent/meditation-4",
+  "level": 2,
+  "label": "Other Meditations for the First Eight Days of Advent, Meditation IV: Happiness of having been born after the Redemption and in the True Church",
+  "short": "Other Meditations for the First Eight Days of Advent, Meditation IV",
+  "paras": [
+   "MEDITATION IV.",
+   "Happiness of having been born after the Redemption and in the True Church."
+  ],
+  "show": [
+   "Meditation IV",
+   "Happiness of having been born after the Redemption and in the True Church"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "I."
+  ],
+  "show": [
+   "I"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "II."
+  ],
+  "show": [
+   "II"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "III."
+  ],
+  "show": [
+   "III"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "other-advent/meditation-5",
+  "level": 2,
+  "label": "Other Meditations for the First Eight Days of Advent, Meditation V: Jesus has done and suffered Everything to save us",
+  "short": "Other Meditations for the First Eight Days of Advent, Meditation V",
+  "paras": [
+   "MEDITATION V.",
+   "Jesus has done and suffered Everything to save us."
+  ],
+  "show": [
+   "Meditation V",
+   "Jesus has done and suffered Everything to save us"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "I."
+  ],
+  "show": [
+   "I"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "II."
+  ],
+  "show": [
+   "II"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "III."
+  ],
+  "show": [
+   "III"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "other-advent/meditation-6",
+  "level": 2,
+  "label": "Other Meditations for the First Eight Days of Advent, Meditation VI: The Sight of our Sins afflicted Jesus from the First Moment of his Life",
+  "short": "Other Meditations for the First Eight Days of Advent, Meditation VI",
+  "paras": [
+   "MEDITATION VI.",
+   "The Sight of our Sins afflicted Jesus from the First Moment of his Life."
+  ],
+  "show": [
+   "Meditation VI",
+   "The Sight of our Sins afflicted Jesus from the First Moment of his Life"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "I."
+  ],
+  "show": [
+   "I"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "II."
+  ],
+  "show": [
+   "II"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "III."
+  ],
+  "show": [
+   "III"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "other-advent/meditation-7",
+  "level": 2,
+  "label": "Other Meditations for the First Eight Days of Advent, Meditation VII: The Desire that Jesus had to suffer for us",
+  "short": "Other Meditations for the First Eight Days of Advent, Meditation VII",
+  "paras": [
+   "MEDITATION VII."
+  ],
+  "show": [
+   "Meditation VII"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "The Desire that Jesus had to suffer for us."
+  ],
+  "show": [
+   "The Desire that Jesus had to suffer for us"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "I."
+  ],
+  "show": [
+   "I"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "II."
+  ],
+  "show": [
+   "II"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "III."
+  ],
+  "show": [
+   "III"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "other-advent/meditation-8",
+  "level": 2,
+  "label": "Other Meditations for the First Eight Days of Advent, Meditation VIII: Three Fountains of Grace that We have in Jesus Christ",
+  "short": "Other Meditations for the First Eight Days of Advent, Meditation VIII",
+  "paras": [
+   "MEDITATION VIII."
+  ],
+  "show": [
+   "Meditation VIII"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "Three Fountains of Grace that We have in Jesus Christ."
+  ],
+  "show": [
+   "Three Fountains of Grace that We have in Jesus Christ"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "I."
+  ],
+  "show": [
+   "I"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "II."
+  ],
+  "show": [
+   "II"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "III."
+  ],
+  "show": [
+   "III"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 1,
+  "paras": [
+   "Other Meditations for the Novena of Christmas."
+  ],
+  "show": [
+   "Other Meditations for the Novena of Christmas"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "other-novena/chaplet",
+  "level": 2,
+  "label": "Other Meditations for the Novena of Christmas, Chaplet to be recited before every Meditation",
+  "short": "Other Meditations for the Novena of Christmas, Chaplet",
+  "paras": [
+   "Chaplet to be recited before every Meditation."
+  ],
+  "show": [
+   "Chaplet to be recited before every Meditation"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "other-novena/meditation-1",
+  "level": 2,
+  "label": "Other Meditations for the Novena of Christmas, Meditation I (December 16): The Love that God has shown to us in becoming Man",
+  "short": "Other Meditations for the Novena of Christmas, Meditation I",
+  "paras": [
+   "MEDITATION I.",
+   "DECEMBER 16.",
+   "The Love that God has shown to us in becoming Man."
+  ],
+  "show": [
+   "Meditation I",
+   "December 16",
+   "The Love that God has shown to us in becoming Man"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "other-novena/meditation-2",
+  "level": 2,
+  "label": "Other Meditations for the Novena of Christmas, Meditation II (December 17): The Love of God in being born an Infant",
+  "short": "Other Meditations for the Novena of Christmas, Meditation II",
+  "paras": [
+   "MEDITATION II.",
+   "DECEMBER 17.",
+   "The Love of God in being born an Infant."
+  ],
+  "show": [
+   "Meditation II",
+   "December 17",
+   "The Love of God in being born an Infant"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "other-novena/meditation-3",
+  "level": 2,
+  "label": "Other Meditations for the Novena of Christmas, Meditation III (December 18): The Life of Poverty which Jesus led even from His Birth",
+  "short": "Other Meditations for the Novena of Christmas, Meditation III",
+  "paras": [
+   "MEDITATION III.",
+   "DECEMBER 18.",
+   "The Life of Poverty which Jesus led even from His Birth."
+  ],
+  "show": [
+   "Meditation III",
+   "December 18",
+   "The Life of Poverty which Jesus led even from His Birth"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "other-novena/meditation-4",
+  "level": 2,
+  "label": "Other Meditations for the Novena of Christmas, Meditation IV (December 19): The Life of Humility which Jesus led even from His Infancy",
+  "short": "Other Meditations for the Novena of Christmas, Meditation IV",
+  "paras": [
+   "MEDITATION IV.",
+   "DECEMBER 19.",
+   "The Life of Humility which Jesus led even from His Infancy."
+  ],
+  "show": [
+   "Meditation IV",
+   "December 19",
+   "The Life of Humility which Jesus led even from His Infancy"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "other-novena/meditation-5",
+  "level": 2,
+  "label": "Other Meditations for the Novena of Christmas, Meditation V (December 20): The Life of Sorrow which Jesus led even from His Birth",
+  "short": "Other Meditations for the Novena of Christmas, Meditation V",
+  "paras": [
+   "MEDITATION V.",
+   "DECEMBER 20.",
+   "The Life of Sorrow which Jesus led even from His Birth."
+  ],
+  "show": [
+   "Meditation V",
+   "December 20",
+   "The Life of Sorrow which Jesus led even from His Birth"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "other-novena/meditation-6",
+  "level": 2,
+  "label": "Other Meditations for the Novena of Christmas, Meditation VI (December 21): The Mercy of God in coming down from Heaven to save Us by His Death",
+  "short": "Other Meditations for the Novena of Christmas, Meditation VI",
+  "paras": [
+   "MEDITATION VI.",
+   "DECEMBER 21.",
+   "The Mercy of God in coming down from Heaven to save Us by His Death."
+  ],
+  "show": [
+   "Meditation VI",
+   "December 21",
+   "The Mercy of God in coming down from Heaven to save Us by His Death"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "other-novena/meditation-7",
+  "level": 2,
+  "label": "Other Meditations for the Novena of Christmas, Meditation VII (December 22): The Journey of the Infant Jesus to Egypt",
+  "short": "Other Meditations for the Novena of Christmas, Meditation VII",
+  "paras": [
+   "MEDITATION VII.",
+   "DECEMBER 22.",
+   "The Journey of the Infant Jesus to Egypt."
+  ],
+  "show": [
+   "Meditation VII",
+   "December 22",
+   "The Journey of the Infant Jesus to Egypt"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "other-novena/meditation-8",
+  "level": 2,
+  "label": "Other Meditations for the Novena of Christmas, Meditation VIII (December 23): The Sojourn of the Infant Jesus in Egypt and in Nazareth",
+  "short": "Other Meditations for the Novena of Christmas, Meditation VIII",
+  "paras": [
+   "MEDITATION VIII.",
+   "DECEMBER 23.",
+   "The Sojourn of the Infant Jesus in Egypt and in Nazareth."
+  ],
+  "show": [
+   "Meditation VIII",
+   "December 23",
+   "The Sojourn of the Infant Jesus in Egypt and in Nazareth"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "other-novena/meditation-9",
+  "level": 2,
+  "label": "Other Meditations for the Novena of Christmas, Meditation IX (December 24): The Birth of the Infant Jesus in the Cave of Bethlehem",
+  "short": "Other Meditations for the Novena of Christmas, Meditation IX",
+  "paras": [
+   "MEDITATION IX.",
+   "DECEMBER 24.",
+   "The Birth of the Infant Jesus in the Cave of Bethlehem."
+  ],
+  "show": [
+   "Meditation IX",
+   "December 24",
+   "The Birth of the Infant Jesus in the Cave of Bethlehem"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "feast-circumcision",
+  "level": 1,
+  "label": "Another Meditation for the Feast of the Circumcision",
+  "short": "Another Meditation for the Feast of the Circumcision",
+  "paras": [
+   "Another Meditation for the Feast of the Circumcision."
+  ],
+  "show": [
+   "Another Meditation for the Feast of the Circumcision"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "I."
+  ],
+  "show": [
+   "I"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "II."
+  ],
+  "show": [
+   "II"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "III."
+  ],
+  "show": [
+   "III"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "feast-epiphany",
+  "level": 1,
+  "label": "Another Meditation for the Feast of the Epiphany",
+  "short": "Another Meditation for the Feast of the Epiphany",
+  "paras": [
+   "Another Meditation for the Feast of the Epiphany."
+  ],
+  "show": [
+   "Another Meditation for the Feast of the Epiphany"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "I."
+  ],
+  "show": [
+   "I"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "II."
+  ],
+  "show": [
+   "II"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "III."
+  ],
+  "show": [
+   "III"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "feast-holy-name",
+  "level": 1,
+  "label": "Another Meditation for the Feast of the Holy Name of Jesus",
+  "short": "Another Meditation for the Feast of the Holy Name of Jesus",
+  "paras": [
+   "Another Meditation for the Feast of the Holy Name of Jesus.*"
+  ],
+  "show": [
+   "Another Meditation for the Feast of the Holy Name of Jesus"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "I."
+  ],
+  "show": [
+   "I"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "II."
+  ],
+  "show": [
+   "II"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "III."
+  ],
+  "show": [
+   "III"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 1,
+  "paras": [
+   "HYMNS"
+  ],
+  "show": [
+   "Hymns"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "hymns/hymn-1",
+  "level": 2,
+  "label": "Hymns, I: Ode on the Birth of Our Saviour Jesus Christ",
+  "short": "Hymns, I",
+  "paras": [
+   "I.",
+   "Ode on the Birth of Our Saviour Jesus Christ."
+  ],
+  "show": [
+   "I",
+   "Ode on the Birth of Our Saviour Jesus Christ"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "hymns/hymn-2",
+  "level": 2,
+  "label": "Hymns, II: The Madonna's Lullaby",
+  "short": "Hymns, II",
+  "paras": [
+   "II.",
+   "The Madonna's Lullaby."
+  ],
+  "show": [
+   "II",
+   "The Madonna's Lullaby"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "hymns/hymn-3",
+  "level": 2,
+  "label": "Hymns, III: St. Joseph addressing the Divine Child Jesus",
+  "short": "Hymns, III",
+  "paras": [
+   "III.",
+   "St. Joseph addressing the Divine Child Jesus."
+  ],
+  "show": [
+   "III",
+   "St. Joseph addressing the Divine Child Jesus"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "hymns/hymn-4",
+  "level": 2,
+  "label": "Hymns, IV: To the Infant Jesus in the Crib",
+  "short": "Hymns, IV",
+  "paras": [
+   "IV.",
+   "To the Infant Jesus in the Crib"
+  ],
+  "show": [
+   "IV",
+   "To the Infant Jesus in the Crib"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "hymns/hymn-5",
+  "level": 2,
+  "label": "Hymns, V: To the Infant Jesus",
+  "short": "Hymns, V",
+  "paras": [
+   "V.",
+   "To the Infant Jesus."
+  ],
+  "show": [
+   "V",
+   "To the Infant Jesus"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "stations/station-1",
+  "level": 1,
+  "label": "Stations of the Infant Jesus, Station I: The Son of God becomes an Infant",
+  "short": "Stations of the Infant Jesus, Station I",
+  "paras": [
+   "Stations of the Infant Jesus."
+  ],
+  "show": [
+   "Stations of the Infant Jesus"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "STATION I.",
+   "The Son of God becomes an Infant."
+  ],
+  "show": [
+   "Station I",
+   "The Son of God becomes an Infant"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Consideration."
+  ],
+  "show": [
+   "Consideration"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections."
+  ],
+  "show": [
+   "Affections"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "stations/station-2",
+  "level": 2,
+  "label": "Stations of the Infant Jesus, Station II: Jesus is born an Infant",
+  "short": "Stations of the Infant Jesus, Station II",
+  "paras": [
+   "STATION II.",
+   "Jesus is born an Infant."
+  ],
+  "show": [
+   "Station II",
+   "Jesus is born an Infant"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Consideration."
+  ],
+  "show": [
+   "Consideration"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections."
+  ],
+  "show": [
+   "Affections"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "stations/station-3",
+  "level": 2,
+  "label": "Stations of the Infant Jesus, Station III: Jesus is suckled",
+  "short": "Stations of the Infant Jesus, Station III",
+  "paras": [
+   "STATION III.",
+   "Jesus is suckled."
+  ],
+  "show": [
+   "Station III",
+   "Jesus is suckled"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Consideration."
+  ],
+  "show": [
+   "Consideration"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections."
+  ],
+  "show": [
+   "Affections"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "stations/station-4",
+  "level": 2,
+  "label": "Stations of the Infant Jesus, Station IV: Jesus is wrapped in Swaddling-clothes",
+  "short": "Stations of the Infant Jesus, Station IV",
+  "paras": [
+   "STATION IV.",
+   "Jesus is wrapped in Swaddling-clothes."
+  ],
+  "show": [
+   "Station IV",
+   "Jesus is wrapped in Swaddling-clothes"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Consideration."
+  ],
+  "show": [
+   "Consideration"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections."
+  ],
+  "show": [
+   "Affections"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "stations/station-5",
+  "level": 2,
+  "label": "Stations of the Infant Jesus, Station V: Jesus is circumcised",
+  "short": "Stations of the Infant Jesus, Station V",
+  "paras": [
+   "STATION V.",
+   "Jesus is circumcised."
+  ],
+  "show": [
+   "Station V",
+   "Jesus is circumcised"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Consideration."
+  ],
+  "show": [
+   "Consideration"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections."
+  ],
+  "show": [
+   "Affections"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "stations/station-6",
+  "level": 2,
+  "label": "Stations of the Infant Jesus, Station VI: Jesus is adored by the Magi",
+  "short": "Stations of the Infant Jesus, Station VI",
+  "paras": [
+   "STATION VI.",
+   "Jesus is adored by the Magi."
+  ],
+  "show": [
+   "Station VI",
+   "Jesus is adored by the Magi"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Consideration."
+  ],
+  "show": [
+   "Consideration"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections."
+  ],
+  "show": [
+   "Affections"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "stations/station-7",
+  "level": 2,
+  "label": "Stations of the Infant Jesus, Station VII: Jesus is presented in the Temple",
+  "short": "Stations of the Infant Jesus, Station VII",
+  "paras": [
+   "STATION VII.",
+   "Jesus is presented in the Temple."
+  ],
+  "show": [
+   "Station VII",
+   "Jesus is presented in the Temple"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Consideration."
+  ],
+  "show": [
+   "Consideration"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections."
+  ],
+  "show": [
+   "Affections"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "stations/station-8",
+  "level": 2,
+  "label": "Stations of the Infant Jesus, Station VIII: Jesus flees into Egypt",
+  "short": "Stations of the Infant Jesus, Station VIII",
+  "paras": [
+   "STATION VIII.",
+   "Jesus flees into Egypt."
+  ],
+  "show": [
+   "Station VIII",
+   "Jesus flees into Egypt"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Consideration."
+  ],
+  "show": [
+   "Consideration"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections."
+  ],
+  "show": [
+   "Affections"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "stations/station-9",
+  "level": 2,
+  "label": "Stations of the Infant Jesus, Station IX: Jesus with His Hands freed from the Swaddling-clothes",
+  "short": "Stations of the Infant Jesus, Station IX",
+  "paras": [
+   "STATION IX.",
+   "Jesus with His Hands freed from the Swaddling-clothes."
+  ],
+  "show": [
+   "Station IX",
+   "Jesus with His Hands freed from the Swaddling-clothes"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Consideration."
+  ],
+  "show": [
+   "Consideration"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections."
+  ],
+  "show": [
+   "Affections"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "stations/station-10",
+  "level": 2,
+  "label": "Stations of the Infant Jesus, Station X: Jesus begins to walk",
+  "short": "Stations of the Infant Jesus, Station X",
+  "paras": [
+   "STATION X.",
+   "Jesus begins to walk."
+  ],
+  "show": [
+   "Station X",
+   "Jesus begins to walk"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Consideration."
+  ],
+  "show": [
+   "Consideration"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections."
+  ],
+  "show": [
+   "Affections"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "stations/station-11",
+  "level": 2,
+  "label": "Stations of the Infant Jesus, Station XI: Jesus sleeps",
+  "short": "Stations of the Infant Jesus, Station XI",
+  "paras": [
+   "STATION XI.",
+   "Jesus sleeps."
+  ],
+  "show": [
+   "Station XI",
+   "Jesus sleeps"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Consideration."
+  ],
+  "show": [
+   "Consideration"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections."
+  ],
+  "show": [
+   "Affections"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "stations/station-12",
+  "level": 2,
+  "label": "Stations of the Infant Jesus, Station XII: Jesus in the Form of a Fisher",
+  "short": "Stations of the Infant Jesus, Station XII",
+  "paras": [
+   "STATION XII.",
+   "Jesus in the Form of a Fisher."
+  ],
+  "show": [
+   "Station XII",
+   "Jesus in the Form of a Fisher"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Consideration."
+  ],
+  "show": [
+   "Consideration"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections."
+  ],
+  "show": [
+   "Affections"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "Prayer."
+  ],
+  "show": [
+   "Prayer"
+  ]
+ },
+ {
+  "kind": "drop",
+  "paras": [
+   "Indulgences Attached to the Exercises of Piety in Honor of the Infant Jesus.",
+   "I.",
+   "EVERY YEAR.",
+   "Novena Preparatory to Christmas-day.",
+   "An indulgence of three hundred days, every day, to all those who, with at least contrite heart and devotion, prepare themselves for this solemnity by a novena (from the 16th to the 25th of December) with pious exercises, prayers, acts of virtue, etc. (As the good works have not been determined, it seems to be sufficient for gaining this indulgence that we make every day a spiritual reading or a meditation, or say some prayer, such as the Chaplet, page .",
+   "A plenary indulgence on Christmas-day, or on any day in its octave, to those who have made this novena, provided that, being truly penitent after confession and Communion, they pray devoutly (for instance, by saying five Our Fathers and five Hail Marys) for the welfare of the Church, and for the intention of the Holy Father.",
+   "These indulgences may be gained once more within the year by making the novena in honor of the Child Jesus, as directed above.",
+   "Christmas-day.",
+   "Indulgence of a hundred years for each of the following offices which the faithful recite or at which they are present in any church, being truly contrite, after confession and Communion, namely: The First Vespers, Matins and Lauds, the Mass (without doubt each of the three Masses), and the Second Vespers.",
+   "An indulgence of forty years, on the same conditions, for each of the following Hours: Prime, Tierce, Sext, None, and Complins.",
+   "II.",
+   "EVERY MONTH.",
+   "Novena from the 16th to the 24th.",
+   "An indulgence of one year for every day of the novena on which, with a contrite heart, we make, either in public or private, the following offering:",
+   "In the name of the Father, and of the Son, and of the Holy Ghost. Amen.",
+   "I. Offering. — Eternal Father, I offer to Thy honor and glory, and for my own salvation, and for the salvation of the whole world, the mystery of the birth of our divine Saviour.",
+   "Glory be to the Father, etc.",
+   "II. Offering. — Eternal Father, I offer to Thy honor and glory, and for my eternal salvation, the sufferings of the most holy Virgin and of St. Joseph in that long and weary journey from Nazareth to Bethlehem. I offer Thee the sorrows of their hearts when they found no place wherein to shelter themselves, when the Saviour of the world was to be born.",
+   "Glory be to the Father, etc.",
+   "III. Offering. — Eternal Father, I offer to Thy honor and glory, and for my eternal salvation, the sufferings of Jesus in the stable where he was born, and the cold he suffered, the swaddling-clothes which bound him, the tears that he shed, and his tender infant cries.",
+   "Glory be to the Father, etc.",
+   "IV. Offering.—Eternal Father, I offer to Thy honor and glory, and for my eternal salvation, the pain which the holy child Jesus felt in his tender body when he submitted to circumcision. I offer Thee that precious blood which then, for the first time, he shed for the salvation of the whole human race.",
+   "Glory be to the Father, etc.",
+   "V. Offering. —Eternal Father, I offer to Thy honor and glory, and for my eternal salvation, the humility, mortification, patience, charity, all the virtues of the child Jesus; and I thank Thee, and I love Thee, and I bless Thee without end, for the ineffable mystery of the Incarnation of the divine Word.",
+   "Glory be to the Father, etc.",
+   "Verbum caro factum est.\nEt habitavit in nobis.",
+   "The Word was made flesh.\nAnd dwelt amongst us.",
+   "Oremus.",
+   "Let us pray.",
+   "Deus, cujus Unigenitus in substantia nostræ carnis apparuit: præsta, quæsumus, ut per eum, quem similem nobis foris agnovimus, intus reformari mereamur. Qui tecum vivit et regnat in sæcula sæculorum. Amen.",
+   "O God, whose only-begotten Son was made manifest to us in the substance of our flesh! grant, we beseech Thee, that through him, whom we acknowledge to be like unto ourselves, our souls may be inwardly renewed. Who liveth and reigneth with Thee for ever and ever. Amen.",
+   "The 25th of the Month.",
+   "A plenary indulgence for those who, being truly contrite, after confession and Communion, are present in some church or public oratory at the pious exercise that is performed in honor of the Infant Jesus, recite the following prayer, to venerate the twelve mysteries of the holy infancy, and pray to the intention of his Holiness.",
+   "V. Deus, in adjutorium meum intende.",
+   "V. Incline unto my aid, O God.",
+   "R. Domine, ad adjuvandum me festina.",
+   "R. O Lord, make haste to help me.",
+   "V. Gloria Patri et Filio et Spiritui Sancto.",
+   "V. Glory be to the Father, and to the Son, and to the Holy Ghost.",
+   "R. Sicut erat in principio, et nunc, et semper, et in sæcula sæculorum. Amen.",
+   "R. As it was in the beginning, is now, and ever shall be world without end. Amen.",
+   "Pater noster.",
+   "Our Father.",
+   "1ST MYSTERY. THE INCARNATION.",
+   "Jesu Infans dulcissime! e sinu Patris propter nostram salutem descendens, de Spiritu Sancto conceptus, Virginis uterum non horrens, et, Verbum caro factum, formam servi accipiens, miserere nostri.",
+   "Jesus, sweetest child, who, coming down from the bosom of the Father for our salvation, didst not disdain the womb of the Virgin, where, conceived by the Holy Ghost, Thou, the Word incarnate, didst take upon Thee the form of a servant: have mercy on us.",
+   "R. Miserere nostri, Jesu Infans! miserere nostri.",
+   "R. Have mercy on us, child Jesus, have mercy on us.",
+   "Ave Maria.",
+   "Hail Mary.",
+   "2. VISITATION.",
+   "Jesu Infans dulcissime! per Virginem Matrem tuam visitans Elisabeth, Joannem Baptistam præcursorem tuum Spiritu Sancto replens, et adhuc in utero matris suæ sanctificans, miserere nostri.",
+   "Jesus, sweetest child, who in Thy virgin mother's womb, didst visit St. Elizabeth, and fill Thy precursor, John the Baptist, with the Holy Ghost, sanctifying him from his mother's womb: have mercy on us.",
+   "R. Miserere nostri, Jesu Infans! miserere nostri.",
+   "R. Have mercy on us, child Jesus, have mercy on us.",
+   "Ave Maria.",
+   "Hail Mary.",
+   "3. THE EXPECTATION.",
+   "Jesu Infans dulcissime! novem mensibus in utero clausus, summis votis a Maria Virgine et a Sancto Joseph expectatus, et Deo Patri pro salute mundi oblatus, miserere nostri.",
+   "Jesus, sweetest child, who, for nine months hidden in Thy mother's womb, and awaited with eager expectation by the Virgin Mother Mary and by St. Joseph, wast by them offered to God the Father for the salvation of the world: have mercy on us.",
+   "R. Miserere nostri, Jesu Infans! miserere nostri.",
+   "R. Have mercy on us, child Jesus, have mercy on us.",
+   "Ave Maria.",
+   "Hail Mary.",
+   "4. THE BIRTH.",
+   "Jesu Infans dulcissime! in Bethlehem ex Virgine Maria natus, pannis involutus, in præsepio reclinatus, ab Angelis annuntiatus, et a pastoribus visitatus, miserere nostri.",
+   "Jesus, sweetest child, born in Bethlehem of the Virgin Mary, wrapped in swaddling-clothes, laid in the manger, heralded by angels, visited by shepherds: have mercy on us.",
+   "R. Miserere nostri, Jesu Infans! miserere nostri.",
+   "R. Have mercy on us, child Jesus, have mercy on us.",
+   "Ave Maria.",
+   "Hail Mary.",
+   "Jesu, tibi sit gloria,\nQui natus es de Virgine,\nCum Patre et almo Spiritu,\nIn sempiterna sæcula!\nAmen.",
+   "O Jesus, born of Virgin bright,\nInfinite glory be to Thee;\nPraise to the Father infinite,\nAnd Holy Ghost eternally.\nAmen.",
+   "Christus prope est nobis.\nVenite, adoremus.",
+   "V. Christ is at hand.\nR. Come, let us adore him.",
+   "Pater noster.",
+   "Our Father.",
+   "5. THE CIRCUMCISION.",
+   "Jesu Infans dulcissime! in circumcisione post dies octo vulneratus, glorioso Jesu nomine vocatus, et in nomine simul et sanguine Salvatoris officio præsignatus, miserere nostri.",
+   "Jesus, sweetest child, wounded in the circumcision on the eighth day, called by the glorious name of Jesus, and, by Thy name and by Thy blood, foreshown as the Saviour of the world: have mercy on us.",
+   "R. Miserere nostri, Jesu Infans! miserere nostri.",
+   "R. Have mercy on us, child Jesus, have mercy on us.",
+   "Ave Maria.",
+   "Hail Mary.",
+   "6. THE ADORATION OF THE MAGI.",
+   "Jesu Infans dulcissime! stella duce tribus Magis demonstratus, in sinu Matris adoratus, et mysticis muneribus, auro, thure, et myrrha, donatus, miserere nostri.",
+   "Jesus, sweetest child, made known to three Magi by a star, adored on Mary's bosom, honored with the mystical gifts of gold, frankincense, and myrrh: have mercy on us.",
+   "R. Miserere nostri, Jesu Infans! miserere nostri.",
+   "R. Have mercy on us, child Jesus, have mercy on us.",
+   "Ave Maria.",
+   "Hail Mary.",
+   "7. THE PRESENTATION.",
+   "Jesu Infans dulcissime! in Templo a Matre Virgine præsentatus, inter brachia a Simeone amplexatus, et ab Anna prophetissa Israeli revelatus, miserere nostri.",
+   "Jesus, sweetest child, presented in the temple by Thy Virgin Mother; Jesus, whom Simeon took into his arms and embraced, and Anna the prophetess made known to Israel: have mercy on us.",
+   "R. Miserere nostri, Jesu Infans! miserere nostri.",
+   "R. Have mercy on us, child Jesus, have mercy on us.",
+   "Ave Maria.",
+   "Hail Mary.",
+   "8. THE FLIGHT INTO EGYPT.",
+   "Jesu Infans dulcissime! ab iniquo Herode ad mortem quæsitus, a Sancto Joseph in Ægyptum cum matre deportatus, a crudeli cæde sublatus, et a præconiis martyrum Innocentium glorificatus, miserere nostri.",
+   "Jesus, sweetest child, whom Herod sought to slay, whom St. Joseph carried with Mary into Egypt, who was saved by flight from a cruel death, and glorified by the praises of the holy Innocents: have mercy on us.",
+   "R. Miserere nostri, Jesu Infans! miserere nostri.",
+   "R. Have mercy on us, child Jesus, have mercy on us.",
+   "Ave Maria.",
+   "Hail Mary.",
+   "Jesu, tibi sit gloria,\nQui natus es de Virgine,\nCum Patre et almo Spiritu,\nIn sempiterna sæcula!\nAmen.",
+   "O Jesus, born of Virgin bright,\nInfinite glory be to Thee;\nPraise to the Father infinite,\nAnd Holy Ghost eternally.\nAmen.",
+   "Christus prope est nobis.\nVenite, adoremus.",
+   "V. Christ is at hand.\nR. Come, let us adore him.",
+   "Pater noster.",
+   "Our Father.",
+   "9. THE SOJOURN IN EGYPT.",
+   "Jesu Infans dulcissime! in Ægypto cum Maria sanctissima et patriarcha Sancto Joseph usque ad obitum Herodis commoratus, miserere nostri.",
+   "Jesus, sweetest child, who, with Mary most holy and the patriarch St. Joseph, didst dwell in Egypt until the death of Herod: have mercy on us.",
+   "R. Miserere nostri, Jesu Infans! miserere nostri.",
+   "R. Have mercy on us, child Jesus, have mercy on us.",
+   "Ave Maria.",
+   "Hail Mary.",
+   "10. THE RETURN FROM EGYPT.",
+   "Jesu Infans dulcissime! ex Ægypto cum parentibus in terram Israel reversus, multos labores in itinere perpessus, et in civitatem Nazareth ingressus, miserere nostri.",
+   "Jesus, sweetest child, who didst return with Thy parents from Egypt into the land of Israel, who didst suffer many toils by the way, and enter the city of Nazareth: have mercy on us.",
+   "R. Miserere nostri, Jesu Infans! miserere nostri.",
+   "R. Have mercy on us, child Jesus, have mercy on us.",
+   "Ave Maria.",
+   "Hail Mary.",
+   "11. THE LIFE OF JESUS AT NAZARETH.",
+   "Jesu Infans dulcissime! in sancta Nazarena domo subditus parentibus sanctissime commoratus, paupertate et laboribus fatigatus, in sapientiæ, ætatis, et gratiæ, profectu confortatus, miserere nostri.",
+   "Jesus, sweetest child, who didst live most holily in the blessed house of Nazareth, subject to Thy parents, spending Thy life in poverty and toil, and growing in wisdom, in age, and in grace: have mercy on us.",
+   "R. Miserere nostri, Jesu Infans! miserere nostri.",
+   "R. Have mercy on us, child Jesus, have mercy on us.",
+   "Ave Maria.",
+   "Hail Mary.",
+   "12. JESUS IN THE MIDST OF THE DOCTORS.",
+   "Jesu Infans dulcissime! in Jerusalem duodennis ductus, a parentibus cum dolore quæsitus, et post triduum cum gaudio inter Doctores inventus, miserere nostri.",
+   "Jesus, sweetest child, brought to Jerusalem when twelve years old, sought by Thy parents with much sorrow, and, after three days, found, to their great joy, among the doctors: have mercy on us.",
+   "R. Miserere nostri, Jesu Infans! miserere nostri.",
+   "R. Have mercy on us, child Jesus, have mercy on us.",
+   "Ave Maria.",
+   "Hail Mary.",
+   "Jesu, tibi sit gloria,\nQui natus es de Virgine,\nCum Patre et almo Spiritu,\nIn sempiterna sæcula.\nAmen.",
+   "O Jesus, born of Virgin bright,\nInfinite glory be to Thee;\nPraise to the Father infinite,\nAnd Holy Ghost eternally.\nAmen.",
+   "Christus prope est nobis.\nVenite, adoremus.",
+   "V. Christ is at hand.\nR. Come, let us adore him.",
+   "Pater noster.",
+   "Our Father.",
+   "VERSICLE FOR THE FEAST AND OCTAVE OF CHRISTMAS.",
+   "V. Verbum caro factum est. Alleluia.",
+   "V. The Word was made flesh. Alleluia.",
+   "R. Et habitavit in nobis. Alleluia.",
+   "R. And dwelt amongst us. Alleluia.",
+   "This versicle is also recited throughout the year, but the Alleluia is omitted.",
+   "FOR THE FEAST OF EPIPHANY AND ITS OCTAVE WE SAY:",
+   "V. Christus manifestavit se nobis. Alleluia.",
+   "V. Christ manifested himself to us. Alleluia.",
+   "R. Venite, adoremus. Alleluia.",
+   "R. Come, let us adore him. Alleluia.",
+   "Oremus.",
+   "Let us pray.",
+   "Omnipotens sempiterne Deus, Domine cœli et terræ, qui te revelas parvulis! concede, quæsumus, ut nos sacrosancta Filii tui Infantis Jesu mysteria digno honore recolentes, ac digna imitatione sectantes, ad Regnum cœlorum promissum parvulis pervenire valeamus. Per eumdem Christum Dominum nostrum. Amen.",
+   "Almighty and everlasting God, Lord of heaven and earth, who dost reveal Thyself to little ones; grant us, we beseech Thee, to honor meekly the holy mysteries of Thy Son, the child Jesus, and to follow him humbly in our lives, so that we may come to the eternal kingdom promised by Thee to little ones. Through the same Jesus Christ Amen.",
+   "III.",
+   "Every Day.",
+   "Indulgence of three hundred days, once a day, if privately, with a contrite heart, we recite the aforesaid exercise in honor of the twelve mysteries of the Holy Infancy of Jesus.",
+   "A plenary indulgence once a month to all the faithful who every day, at the sound of the bell in the morning, or at noon, or in the evening at sunset, shall devoutly say the Angelus Domini with the Hail Mary three times, on any day when, being truly penitent, after confession and Communion, they shall pray to the intention of the Church. This prayer is said kneeling during the week and standing on Saturday evenings and Sundays. During the Paschal time this prayer is replaced by the Regina Cœli with the proper versicle and prayer, and is recited every day standing; but if the faithful do not know it by heart they may say the Angelus standing.",
+   "An indulgence of a hundred days each time that the faithful, being truly contrite, recite the above-mentioned prayer in the manner indicated.",
+   "In regard to the recitation of the Angelus, we here subjoin the translation of a late decree published by Pope Leo XIII.:",
+   "To gain the indulgences which Benedict XIII. granted the faithful who recite the Angelus Domini, with the three Hail Marys, and which were extended by Benedict XIV. to all who, during the Paschal season, say the Regina Cœli, with the versicles and proper prayer, it was necessary to recite the Hail Marys, versicles, and prayer at the sound of the bell. It was further necessary to recite the Angelus and the Hail Marys on bended knees, except on Saturday evenings and Sundays, when they were said standing, and the Paschal season, when the Regina Cœli, with its versicle and prayer, was likewise said standing. Recently, many pious men implored the Sacred Congregation of Indulgences to mitigate to some extent these two conditions. For the Angelus bell is not rung in all places, nor rung three times a day, nor at the same hours; and if rung it is not always heard; and even if heard, the faithful may be prevented by reasonable cause from kneeling down just at that moment to say the prayer. Besides, there are any number of the faithful who know neither the Angelus nor the Regina Cœli by heart, and cannot even read it in print.",
+   "Wherefore, his Holiness Pope Leo XIII., in order not to have so many of the faithful deprived of these spiritual favors, owing to the non-fulfilment of the conditions, and in order to stir up in all an abiding and grateful remembrance of the mysteries of our Lord's incarnation and resurrection, in an audience granted the undersigned secretary of the Sacred Congregation of Indulgences on the 15th of March last, graciously granted that all the faithful (a) who say the Angelus, with the three Hail Marys, the Pray for us, O Holy Mother of God, and the prayer Pour forth, we beseech Thee, though for reasonable cause they do not say them on bended knees, nor at the sound of the bell; or (b) who recite during Paschal time the Regina Cœli, with its versicle and prayer; or who say in the morning, about midday, and evening, five Hail Marys in a becoming manner with attention and devotion (in case they do not know the Angelus or the Regina Cœli and cannot read it), may gain the indulgences mentioned above.",
+   "Given at the Secretariate of the same Congregation, Rome, April 3, 1884.",
+   "A. Cardinal OREGLIA, a S. STEPHANO, Prefect.",
+   "F. DELLA VOLPE, Secretary.",
+   "IV.",
+   "At all Times.",
+   "An indulgence of fifty days each time for saying to one another when meeting:",
+   "Laudetur Jesus Christus.\nIn sæcula. Amen.",
+   "Praise be to Jesus Christ.\nForever. Amen.",
+   "An indulgence of twenty-five days granted every time to all those who devoutly invoke the most holy names of Jesus and Mary.",
+   "A plenary indulgence, at the hour of death granted to all those who during life have had the pious practice of saluting one another and answering as above directed, or of frequently invoking the above-mentioned most holy names, provided they invoke them then, at least with the heart, if they are unable to do so with their lips.",
+   "The same indulgences are granted to preachers, and to all those who exhort the faithful to salute one another in the manner prescribed, and to invoke frequently the most holy names of Jesus and Mary.",
+   "An indulgence of one hundred days every time the faithful say this pious ejaculation:",
+   "My Jesus, mercy!",
+   "An indulgence of a hundred days granted every time to all who with at least contrite heart and devotion recite these three ejaculations:",
+   "Jesus, Mary, and Joseph, I give you my heart and my soul.",
+   "Jesus, Mary, and Joseph, assist me in my last agony.",
+   "Jesus, Mary, and Joseph, may I breathe forth my soul in peace with you.",
+   "An indulgence of fifty days granted every time to those who recite the following ejaculation:",
+   "Dulcissime Jesu, ne sis mihi Judex, sed Salvator.",
+   "My sweetest Jesus, be not my judge, but my Saviour.",
+   "A plenary indulgence is granted once a year, on the feast of St. Jerome Emiliani (July 20), beginning from the first vespers and during the whole octave, on the day when, being truly penitent, after confession and Communion, they visit any church or public oratory and pray there for some time, to the intention of his Holiness."
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "darts-of-fire",
+  "level": 1,
+  "label": "Darts of Fire; or, Proofs that Jesus Christ has given us of His Love in the Work of Redemption",
+  "short": "Darts of Fire",
+  "paras": [
+   "Darts of Fire;",
+   "OR PROOFS THAT JESUS CHRIST HAS GIVEN US OF HIS LOVE IN THE WORK OF REDEMPTION.*"
+  ],
+  "show": [
+   "Darts of Fire",
+   "Or Proofs that Jesus Christ has Given us of His Love in the Work of Redemption"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "darts-of-fire/dart-1",
+  "level": 2,
+  "label": "Darts of Fire, I",
+  "short": "Darts of Fire, I",
+  "paras": [
+   "I."
+  ],
+  "show": [
+   "I"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "darts-of-fire/dart-2",
+  "level": 2,
+  "label": "Darts of Fire, II",
+  "short": "Darts of Fire, II",
+  "paras": [
+   "II."
+  ],
+  "show": [
+   "II"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "darts-of-fire/dart-3",
+  "level": 2,
+  "label": "Darts of Fire, III",
+  "short": "Darts of Fire, III",
+  "paras": [
+   "III."
+  ],
+  "show": [
+   "III"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "darts-of-fire/dart-4",
+  "level": 2,
+  "label": "Darts of Fire, IV",
+  "short": "Darts of Fire, IV",
+  "paras": [
+   "IV."
+  ],
+  "show": [
+   "IV"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "darts-of-fire/dart-5",
+  "level": 2,
+  "label": "Darts of Fire, V",
+  "short": "Darts of Fire, V",
+  "paras": [
+   "V."
+  ],
+  "show": [
+   "V"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "darts-of-fire/dart-6",
+  "level": 2,
+  "label": "Darts of Fire, VI",
+  "short": "Darts of Fire, VI",
+  "paras": [
+   "VI."
+  ],
+  "show": [
+   "VI"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "darts-of-fire/dart-7",
+  "level": 2,
+  "label": "Darts of Fire, VII",
+  "short": "Darts of Fire, VII",
+  "paras": [
+   "VII."
+  ],
+  "show": [
+   "VII"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "darts-of-fire/dart-8",
+  "level": 2,
+  "label": "Darts of Fire, VIII",
+  "short": "Darts of Fire, VIII",
+  "paras": [
+   "VIII."
+  ],
+  "show": [
+   "VIII"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "darts-of-fire/dart-9",
+  "level": 2,
+  "label": "Darts of Fire, IX",
+  "short": "Darts of Fire, IX",
+  "paras": [
+   "IX."
+  ],
+  "show": [
+   "IX"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "darts-of-fire/dart-10",
+  "level": 2,
+  "label": "Darts of Fire, X",
+  "short": "Darts of Fire, X",
+  "paras": [
+   "X."
+  ],
+  "show": [
+   "X"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "darts-of-fire/dart-11",
+  "level": 2,
+  "label": "Darts of Fire, XI",
+  "short": "Darts of Fire, XI",
+  "paras": [
+   "XI."
+  ],
+  "show": [
+   "XI"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "darts-of-fire/dart-12",
+  "level": 2,
+  "label": "Darts of Fire, XII",
+  "short": "Darts of Fire, XII",
+  "paras": [
+   "XII."
+  ],
+  "show": [
+   "XII"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "darts-of-fire/dart-13",
+  "level": 2,
+  "label": "Darts of Fire, XIII",
+  "short": "Darts of Fire, XIII",
+  "paras": [
+   "XIII."
+  ],
+  "show": [
+   "XIII"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "darts-of-fire/dart-14",
+  "level": 2,
+  "label": "Darts of Fire, XIV",
+  "short": "Darts of Fire, XIV",
+  "paras": [
+   "XIV."
+  ],
+  "show": [
+   "XIV"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "darts-of-fire/dart-15",
+  "level": 2,
+  "label": "Darts of Fire, XV",
+  "short": "Darts of Fire, XV",
+  "paras": [
+   "XV."
+  ],
+  "show": [
+   "XV"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "darts-of-fire/dart-16",
+  "level": 2,
+  "label": "Darts of Fire, XVI",
+  "short": "Darts of Fire, XVI",
+  "paras": [
+   "XVI."
+  ],
+  "show": [
+   "XVI"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "darts-of-fire/dart-17",
+  "level": 2,
+  "label": "Darts of Fire, XVII",
+  "short": "Darts of Fire, XVII",
+  "paras": [
+   "XVII."
+  ],
+  "show": [
+   "XVII"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "darts-of-fire/dart-18",
+  "level": 2,
+  "label": "Darts of Fire, XVIII",
+  "short": "Darts of Fire, XVIII",
+  "paras": [
+   "XVIII."
+  ],
+  "show": [
+   "XVIII"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "darts-of-fire/dart-19",
+  "level": 2,
+  "label": "Darts of Fire, XIX",
+  "short": "Darts of Fire, XIX",
+  "paras": [
+   "XIX."
+  ],
+  "show": [
+   "XIX"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "darts-of-fire/dart-20",
+  "level": 2,
+  "label": "Darts of Fire, XX",
+  "short": "Darts of Fire, XX",
+  "paras": [
+   "XX."
+  ],
+  "show": [
+   "XX"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "darts-of-fire/dart-21",
+  "level": 2,
+  "label": "Darts of Fire, XXI",
+  "short": "Darts of Fire, XXI",
+  "paras": [
+   "XXI."
+  ],
+  "show": [
+   "XXI"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "darts-of-fire/dart-22",
+  "level": 2,
+  "label": "Darts of Fire, XXII",
+  "short": "Darts of Fire, XXII",
+  "paras": [
+   "XXII."
+  ],
+  "show": [
+   "XXII"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "darts-of-fire/dart-23",
+  "level": 2,
+  "label": "Darts of Fire, XXIII",
+  "short": "Darts of Fire, XXIII",
+  "paras": [
+   "XXIII."
+  ],
+  "show": [
+   "XXIII"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "darts-of-fire/dart-24",
+  "level": 2,
+  "label": "Darts of Fire, XXIV",
+  "short": "Darts of Fire, XXIV",
+  "paras": [
+   "XXIV."
+  ],
+  "show": [
+   "XXIV"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "darts-of-fire/dart-25",
+  "level": 2,
+  "label": "Darts of Fire, XXV",
+  "short": "Darts of Fire, XXV",
+  "paras": [
+   "XXV."
+  ],
+  "show": [
+   "XXV"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "darts-of-fire/dart-26",
+  "level": 2,
+  "label": "Darts of Fire, XXVI",
+  "short": "Darts of Fire, XXVI",
+  "paras": [
+   "XXVI."
+  ],
+  "show": [
+   "XXVI"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "darts-of-fire/dart-27",
+  "level": 2,
+  "label": "Darts of Fire, XXVII",
+  "short": "Darts of Fire, XXVII",
+  "paras": [
+   "XXVII."
+  ],
+  "show": [
+   "XXVII"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "darts-of-fire/dart-28",
+  "level": 2,
+  "label": "Darts of Fire, XXVIII",
+  "short": "Darts of Fire, XXVIII",
+  "paras": [
+   "XXVIII."
+  ],
+  "show": [
+   "XXVIII"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "darts-of-fire/dart-29",
+  "level": 2,
+  "label": "Darts of Fire, XXIX",
+  "short": "Darts of Fire, XXIX",
+  "paras": [
+   "XXIX."
+  ],
+  "show": [
+   "XXIX"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "darts-of-fire/dart-30",
+  "level": 2,
+  "label": "Darts of Fire, XXX",
+  "short": "Darts of Fire, XXX",
+  "paras": [
+   "XXX."
+  ],
+  "show": [
+   "XXX"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "darts-of-fire/dart-31",
+  "level": 2,
+  "label": "Darts of Fire, XXXI",
+  "short": "Darts of Fire, XXXI",
+  "paras": [
+   "XXXI."
+  ],
+  "show": [
+   "XXXI"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "darts-of-fire/dart-32",
+  "level": 2,
+  "label": "Darts of Fire, XXXII",
+  "short": "Darts of Fire, XXXII",
+  "paras": [
+   "XXXII."
+  ],
+  "show": [
+   "XXXII"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "darts-of-fire/dart-33",
+  "level": 2,
+  "label": "Darts of Fire, XXXIII",
+  "short": "Darts of Fire, XXXIII",
+  "paras": [
+   "XXXIII."
+  ],
+  "show": [
+   "XXXIII"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "darts-of-fire/dart-34",
+  "level": 2,
+  "label": "Darts of Fire, XXXIV",
+  "short": "Darts of Fire, XXXIV",
+  "paras": [
+   "XXXIV."
+  ],
+  "show": [
+   "XXXIV"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "darts-of-fire/dart-35",
+  "level": 2,
+  "label": "Darts of Fire, XXXV",
+  "short": "Darts of Fire, XXXV",
+  "paras": [
+   "XXXV."
+  ],
+  "show": [
+   "XXXV"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "darts-of-fire/dart-36",
+  "level": 2,
+  "label": "Darts of Fire, XXXVI",
+  "short": "Darts of Fire, XXXVI",
+  "paras": [
+   "XXXVI."
+  ],
+  "show": [
+   "XXXVI"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "darts-of-fire/dart-37",
+  "level": 2,
+  "label": "Darts of Fire, XXXVII",
+  "short": "Darts of Fire, XXXVII",
+  "paras": [
+   "XXXVII."
+  ],
+  "show": [
+   "XXXVII"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "darts-of-fire/dart-38",
+  "level": 2,
+  "label": "Darts of Fire, XXXVIII",
+  "short": "Darts of Fire, XXXVIII",
+  "paras": [
+   "XXXVIII."
+  ],
+  "show": [
+   "XXXVIII"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "darts-of-fire/hymn",
+  "level": 2,
+  "label": "Darts of Fire, Hymn: The Soul sighing for Jesus",
+  "short": "Darts of Fire, Hymn",
+  "paras": [
+   "HYMN.",
+   "The Soul sighing for Jesus."
+  ],
+  "show": [
+   "Hymn",
+   "The Soul sighing for Jesus"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 1,
+  "paras": [
+   "Pious Sentiments of a Soul that Desires to Belong Entirely to Jesus Christ."
+  ],
+  "show": [
+   "Pious Sentiments of a Soul that Desires to Belong Entirely to Jesus Christ"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "pious-sentiments/sentiments-1",
+  "level": 2,
+  "label": "Pious Sentiments, I: Sentiments of a Lively Faith",
+  "short": "Pious Sentiments, I",
+  "paras": [
+   "I.",
+   "Sentiments of a Lively Faith."
+  ],
+  "show": [
+   "I",
+   "Sentiments of a Lively Faith"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "pious-sentiments/sentiments-2",
+  "level": 2,
+  "label": "Pious Sentiments, II: Sentiments of Confidence",
+  "short": "Pious Sentiments, II",
+  "paras": [
+   "II.",
+   "Sentiments of Confidence."
+  ],
+  "show": [
+   "II",
+   "Sentiments of Confidence"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "pious-sentiments/sentiments-3",
+  "level": 2,
+  "label": "Pious Sentiments, III: Sentiments of Penitence",
+  "short": "Pious Sentiments, III",
+  "paras": [
+   "III.",
+   "Sentiments of Penitence."
+  ],
+  "show": [
+   "III",
+   "Sentiments of Penitence"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "pious-sentiments/sentiments-4",
+  "level": 2,
+  "label": "Pious Sentiments, IV: Sentiments of Purpose of Amendment",
+  "short": "Pious Sentiments, IV",
+  "paras": [
+   "IV.",
+   "Sentiments of Purpose of Amendment."
+  ],
+  "show": [
+   "IV",
+   "Sentiments of Purpose of Amendment"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "pious-sentiments/sentiments-5",
+  "level": 2,
+  "label": "Pious Sentiments, V: Sentiments of Love",
+  "short": "Pious Sentiments, V",
+  "paras": [
+   "V.",
+   "Sentiments of Love."
+  ],
+  "show": [
+   "V",
+   "Sentiments of Love"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "pious-sentiments/sentiments-6",
+  "level": 2,
+  "label": "Pious Sentiments, VI: Sentiments of Conformity to the Will of God",
+  "short": "Pious Sentiments, VI",
+  "paras": [
+   "VI.",
+   "Sentiments of Conformity to the Will of God."
+  ],
+  "show": [
+   "VI",
+   "Sentiments of Conformity to the Will of God"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "pious-sentiments/sentiments-7",
+  "level": 2,
+  "label": "Pious Sentiments, VII: Diverse Affections",
+  "short": "Pious Sentiments, VII",
+  "paras": [
+   "VII.",
+   "Diverse Affections."
+  ],
+  "show": [
+   "VII",
+   "Diverse Affections"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "sighs-of-love",
+  "level": 1,
+  "label": "Sighs of Love towards God",
+  "short": "Sighs of Love towards God",
+  "paras": [
+   "Sighs of Love towards God."
+  ],
+  "show": [
+   "Sighs of Love towards God"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "I."
+  ],
+  "show": [
+   "I"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "II."
+  ],
+  "show": [
+   "II"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "III."
+  ],
+  "show": [
+   "III"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "IV."
+  ],
+  "show": [
+   "IV"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "V."
+  ],
+  "show": [
+   "V"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "VI."
+  ],
+  "show": [
+   "VI"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "VII."
+  ],
+  "show": [
+   "VII"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "VIII."
+  ],
+  "show": [
+   "VIII"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "IX."
+  ],
+  "show": [
+   "IX"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "X."
+  ],
+  "show": [
+   "X"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "XI."
+  ],
+  "show": [
+   "XI"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "XII."
+  ],
+  "show": [
+   "XII"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "XIII."
+  ],
+  "show": [
+   "XIII"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "XIV."
+  ],
+  "show": [
+   "XIV"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "XV."
+  ],
+  "show": [
+   "XV"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "XVI."
+  ],
+  "show": [
+   "XVI"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "XVII."
+  ],
+  "show": [
+   "XVII"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "XVIII."
+  ],
+  "show": [
+   "XVIII"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "XIX."
+  ],
+  "show": [
+   "XIX"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "XX."
+  ],
+  "show": [
+   "XX"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "XXI."
+  ],
+  "show": [
+   "XXI"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "aspirations",
+  "level": 1,
+  "label": "Aspirations of Love to Jesus Christ",
+  "short": "Aspirations of Love to Jesus Christ",
+  "paras": [
+   "Aspirations of Love to Jesus Christ."
+  ],
+  "show": [
+   "Aspirations of Love to Jesus Christ"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "I."
+  ],
+  "show": [
+   "I"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "II."
+  ],
+  "show": [
+   "II"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "III."
+  ],
+  "show": [
+   "III"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "IV."
+  ],
+  "show": [
+   "IV"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "V."
+  ],
+  "show": [
+   "V"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "VI."
+  ],
+  "show": [
+   "VI"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "VII."
+  ],
+  "show": [
+   "VII"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "VIII."
+  ],
+  "show": [
+   "VIII"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "IX."
+  ],
+  "show": [
+   "IX"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "X."
+  ],
+  "show": [
+   "X"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "XI."
+  ],
+  "show": [
+   "XI"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "XII."
+  ],
+  "show": [
+   "XII"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "XIII."
+  ],
+  "show": [
+   "XIII"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "maxims",
+  "level": 1,
+  "label": "Maxims for the Direction of a Soul that Desires to Attain Perfection in the Love of Jesus Christ",
+  "short": "Maxims for the Direction of a Soul",
+  "paras": [
+   "Maxims for the Direction of a Soul that Desires to Attain Perfection in the Love of Jesus Christ."
+  ],
+  "show": [
+   "Maxims for the Direction of a Soul that Desires to Attain Perfection in the Love of Jesus Christ"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "daily-acts",
+  "level": 1,
+  "label": "Acts that the Christian should Perform Every Day",
+  "short": "Acts that the Christian should Perform Every Day",
+  "paras": [
+   "Acts that the Christian should Perform Every Day.*"
+  ],
+  "show": [
+   "Acts that the Christian should Perform Every Day"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "On Rising, after having made the Sign of the Cross."
+  ],
+  "show": [
+   "On Rising, after having made the Sign of the Cross"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "At the Beginning of Work or Study."
+  ],
+  "show": [
+   "At the Beginning of Work or Study"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "Before Meals."
+  ],
+  "show": [
+   "Before Meals"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "After Meals."
+  ],
+  "show": [
+   "After Meals"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "When the Clock strikes."
+  ],
+  "show": [
+   "When the Clock strikes"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "In adverse circumstances."
+  ],
+  "show": [
+   "In adverse circumstances"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "In Time of Temptation."
+  ],
+  "show": [
+   "In Time of Temptation"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "Act of Faith."
+  ],
+  "show": [
+   "Act of Faith"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "Act of Hope."
+  ],
+  "show": [
+   "Act of Hope"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "Act of Love and Contrition."
+  ],
+  "show": [
+   "Act of Love and Contrition"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "Other Acts."
+  ],
+  "show": [
+   "Other Acts"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "Prayer of St. Bonaventure to Jesus Christ, to obtain His Holy Love."
+  ],
+  "show": [
+   "Prayer of St. Bonaventure to Jesus Christ, to obtain His Holy Love"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "A Short Prayer to Jesus Christ Crucified, to obtain a Happy Death."
+  ],
+  "show": [
+   "A Short Prayer to Jesus Christ Crucified, to obtain a Happy Death"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "Prayer to the Ever Blessed Virgin, to obtain the Love of Jesus and a Happy Death."
+  ],
+  "show": [
+   "Prayer to the Ever Blessed Virgin, to obtain the Love of Jesus and a Happy Death"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "mental-prayer",
+  "level": 1,
+  "label": "Manner of Making Mental Prayer",
+  "short": "Manner of Making Mental Prayer",
+  "paras": [
+   "Manner of Making Mental Prayer."
+  ],
+  "show": [
+   "Manner of Making Mental Prayer"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "I."
+  ],
+  "show": [
+   "I"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "II."
+  ],
+  "show": [
+   "II"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "III."
+  ],
+  "show": [
+   "III"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "ejaculatory-prayers",
+  "level": 1,
+  "label": "Short Ejaculatory Prayers for the Twelve Greatest Solemnities in the Year",
+  "short": "Short Ejaculatory Prayers",
+  "paras": [
+   "Short Ejaculatory Prayers",
+   "FOR THE TWELVE GREATEST SOLEMNITIES IN THE YEAR,—SEVEN OF OUR LORD AND FIVE OF THE BLESSED VIRGIN,—WHICH MAY BE USED AT ANY OTHER TIME AND ON ANY DAY, ACCORDING TO EACH ONE'S DEVOTION."
+  ],
+  "show": [
+   "Short Ejaculatory Prayers",
+   "For the Twelve Greatest Solemnities in the Year,—Seven of Our Lord and Five of the Blessed Virgin,—which may be Used at any Other Time and on any Day, according to Each One's Devotion"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "For the Feasts of our Lord."
+  ],
+  "show": [
+   "For the Feasts of our Lord"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "1. For the Holy Nativity of our Lord."
+  ],
+  "show": [
+   "1. For the Holy Nativity of our Lord"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "2. For the Circumcision of our Lord."
+  ],
+  "show": [
+   "2. For the Circumcision of our Lord"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "3. For the Epiphany."
+  ],
+  "show": [
+   "3. For the Epiphany"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "4. For Easter."
+  ],
+  "show": [
+   "4. For Easter"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "5. For the Ascension of our Lord."
+  ],
+  "show": [
+   "5. For the Ascension of our Lord"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "6. For Pentecost."
+  ],
+  "show": [
+   "6. For Pentecost"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "7. For the Feast of Corpus Christi."
+  ],
+  "show": [
+   "7. For the Feast of Corpus Christi"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "For the Feasts of the Blessed Virgin."
+  ],
+  "show": [
+   "For the Feasts of the Blessed Virgin"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "1. For the Immaculate Conception."
+  ],
+  "show": [
+   "1. For the Immaculate Conception"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "2. For the Nativity of the Ever-blessed Virgin."
+  ],
+  "show": [
+   "2. For the Nativity of the Ever-blessed Virgin"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "3. For the Annunciation."
+  ],
+  "show": [
+   "3. For the Annunciation"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "4. For the Purification."
+  ],
+  "show": [
+   "4. For the Purification"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "5. For the Assumption."
+  ],
+  "show": [
+   "5. For the Assumption"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "hymn-aspirations-to-jesus",
+  "level": 1,
+  "label": "Hymn: Aspirations to Jesus",
+  "short": "Hymn: Aspirations to Jesus",
+  "paras": [
+   "HYMN.",
+   "Aspirations to Jesus."
+  ],
+  "show": [
+   "Hymn",
+   "Aspirations to Jesus"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 1,
+  "paras": [
+   "Novena to the Holy Name of Jesus.*"
+  ],
+  "show": [
+   "Novena to the Holy Name of Jesus"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "holy-name-novena/day-1",
+  "level": 2,
+  "label": "Novena to the Holy Name of Jesus, First Day: The Giving of the Glorious Name of Jesus",
+  "short": "Novena to the Holy Name of Jesus, First Day",
+  "paras": [
+   "FIRST DAY.",
+   "The Giving of the Glorious Name of Jesus."
+  ],
+  "show": [
+   "First Day",
+   "The Giving of the Glorious Name of Jesus"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "holy-name-novena/day-2",
+  "level": 2,
+  "label": "Novena to the Holy Name of Jesus, Second Day: Sweetness of the Name of Jesus",
+  "short": "Novena to the Holy Name of Jesus, Second Day",
+  "paras": [
+   "SECOND DAY.",
+   "Sweetness of the Name of Jesus."
+  ],
+  "show": [
+   "Second Day",
+   "Sweetness of the Name of Jesus"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "holy-name-novena/day-3",
+  "level": 2,
+  "label": "Novena to the Holy Name of Jesus, Third Day: Salutary Operation of the Name of Jesus",
+  "short": "Novena to the Holy Name of Jesus, Third Day",
+  "paras": [
+   "THIRD DAY.",
+   "Salutary Operation of the Name of Jesus."
+  ],
+  "show": [
+   "Third Day",
+   "Salutary Operation of the Name of Jesus"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "holy-name-novena/day-4",
+  "level": 2,
+  "label": "Novena to the Holy Name of Jesus, Fourth Day: Efficacy of the Name of Jesus",
+  "short": "Novena to the Holy Name of Jesus, Fourth Day",
+  "paras": [
+   "FOURTH DAY.",
+   "Efficacy of the Name of Jesus."
+  ],
+  "show": [
+   "Fourth Day",
+   "Efficacy of the Name of Jesus"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "holy-name-novena/day-5",
+  "level": 2,
+  "label": "Novena to the Holy Name of Jesus, Fifth Day: Consolation afforded by the Name of Jesus",
+  "short": "Novena to the Holy Name of Jesus, Fifth Day",
+  "paras": [
+   "FIFTH DAY.",
+   "Consolation afforded by the Name of Jesus."
+  ],
+  "show": [
+   "Fifth Day",
+   "Consolation afforded by the Name of Jesus"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "holy-name-novena/day-6",
+  "level": 2,
+  "label": "Novena to the Holy Name of Jesus, Sixth Day: Peace that is given us by the Name of Jesus",
+  "short": "Novena to the Holy Name of Jesus, Sixth Day",
+  "paras": [
+   "SIXTH DAY.",
+   "Peace that is given us by the Name of Jesus."
+  ],
+  "show": [
+   "Sixth Day",
+   "Peace that is given us by the Name of Jesus"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "holy-name-novena/day-7",
+  "level": 2,
+  "label": "Novena to the Holy Name of Jesus, Seventh Day: Strength of the Name of Jesus",
+  "short": "Novena to the Holy Name of Jesus, Seventh Day",
+  "paras": [
+   "SEVENTH DAY.",
+   "Strength of the Name of Jesus."
+  ],
+  "show": [
+   "Seventh Day",
+   "Strength of the Name of Jesus"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "holy-name-novena/day-8",
+  "level": 2,
+  "label": "Novena to the Holy Name of Jesus, Eighth Day: Power of the Name of Jesus",
+  "short": "Novena to the Holy Name of Jesus, Eighth Day",
+  "paras": [
+   "EIGHTH DAY.",
+   "Power of the Name of Jesus."
+  ],
+  "show": [
+   "Eighth Day",
+   "Power of the Name of Jesus"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "holy-name-novena/day-9",
+  "level": 2,
+  "label": "Novena to the Holy Name of Jesus, Ninth Day: Triumphs of the Name of Jesus",
+  "short": "Novena to the Holy Name of Jesus, Ninth Day",
+  "paras": [
+   "NINTH DAY.",
+   "Triumphs of the Name of Jesus."
+  ],
+  "show": [
+   "Ninth Day",
+   "Triumphs of the Name of Jesus"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "hymn-to-the-infant-jesus",
+  "level": 1,
+  "label": "Hymn: To the Infant Jesus",
+  "short": "Hymn: To the Infant Jesus",
+  "paras": [
+   "HYMN*",
+   "To the Infant Jesus."
+  ],
+  "show": [
+   "Hymn",
+   "To the Infant Jesus"
+  ]
+ }
+]

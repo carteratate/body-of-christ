@@ -91,7 +91,8 @@ _EDITION_BOOKS = {
 _DOUBLE_NUMBERS = frozenset({"gibson"})
 
 
-def _edition_reference(books: str, double: bool = False) -> re.Pattern:
+def _edition_reference(books: str, double: bool = False,
+                       abbreviated_alone: bool = False) -> re.Pattern:
     # "S. Matt." as well as "St. Matt."; verses parted by full stops ("Eph. ii. 4. 5.") and
     # a following "sq." or "sqq." ("2 Kings xxiii. 29 sq."); and references joined by a
     # full stop, ", and" or a bare space before the next book ("Matt. xvii. 19, and xxi.
@@ -111,13 +112,21 @@ def _edition_reference(books: str, double: bool = False) -> re.Pattern:
     chapter = (rf"(?:{_ROMAN}(?:,\s?{_ROMAN})+\.|{_ROMAN}\.{second}(?:\s?{verses})?|\d+:{verses}"
                r"|\d+(?:\s?[-–]\s?\d+)?(?=\.?$|\s?[;,:]))")
     one = rf"(?:{later}\s{chapter}|{chapter}|ver\.\s{_VERSES}){tag}"
-    # A book named without a chapter ("1 Esdr.").
-    return re.compile(rf"^\[?{lead}(?:{book}(?=\.?$)|{book}\s{chapter}{tag}"
-                      rf"(?:(?:\s?(?:;|,\s?and|,|:|and|\.)\s?|\s(?=(?:[1-4]\s?)?(?:S\.\s|St\.\s)?[A-Z]))"
-                      rf"{lead}{one})*)")
+    # A book named without a chapter ("1 Esdr.", "Deut."): an abbreviation, not a book's
+    # name written out, which is a translator's gloss ("Chronicles." for Paraleipomena).
+    # (Gwynn's forms, read for NPNF2-09 too; Fremantle's keep a name written out.)
+    short = (r"(?=(?:(?:[1-4]|I{1,3})\s?)?(?:St\.\s|S\.\s)?[A-Z][a-z]{0,5}\.?$)"
+             if abbreviated_alone else "")
+    alone = rf"{short}{book}(?=\.?$)"
+    # "see c. 64" after a reference points to a chapter of the work itself, not Scripture.
+    further = (r"(?:\s?(?:;|,\s?and|,|:|and|\.)\s?|\s(?=(?:[1-4]\s?)?(?:S\.\s|St\.\s)?[A-Z]))"
+               r"(?![Ss]ee\sc\.\s?\d)")
+    return re.compile(rf"^\[?{lead}(?:{alone}|{book}\s{chapter}{tag}"
+                      rf"(?:{further}{lead}{one})*)")
 
 
-_EDITION_REFERENCES = {k: _edition_reference(v, k in _DOUBLE_NUMBERS)
+_EDITION_REFERENCES = {k: _edition_reference(v, double=k in _DOUBLE_NUMBERS,
+                                             abbreviated_alone=k == "gwynn")
                        for k, v in _EDITION_BOOKS.items()}
 
 
