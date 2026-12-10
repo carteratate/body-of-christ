@@ -77,7 +77,9 @@ ITEM = "5.6a"
 # NPNF1-05 (Augustine's anti-Pelagian writings) took rm-18601 to rm-18899.
 # NPNF1-06 (Augustine's Sermon on the Mount, Harmony and Sermons) took rm-18901 to rm-19199.
 # NPNF1-07 (Augustine's Tractates on John, homilies on 1 John, Soliloquies) took rm-19201 to rm-19499.
-IDS = ((18301, 18599),)
+# NPNF2-02's Socrates and Sozomen (5.6a, the sweep's section 5) take rm-22001 to rm-22999
+# (Carter, 9 Dec 2026).
+IDS = ((22001, 22999),)
 COLLECTION = "church-fathers"
 NOTE_RULE = "common._p_text_without_notes"
 NOTE_DETAIL = ("Translator and editor footnotes (ThML <note>) printed inline in the passages; "
@@ -140,6 +142,8 @@ NICAEA_II = {"issuer": "Second Council of Nicaea", "date": "0787-10-06",
              "citation": "Mendham, The Seventh General Council (1850), p. 346"}
 # The letters 5.6a takes out, by div: (reason, detail, tombstone, Church act).
 EXCLUDED = {
+    # NPNF2-02: nothing read here leaves under rule A.
+    "npnf202.xml": {},
     # NPNF1-01: the four pagans' letters Augustine's collection keeps; the Christians'
     # stay, credited to their writers (Carter, 5 Dec 2026).
     "npnf101.xml": {
@@ -321,6 +325,21 @@ _PRESUMED = {"applies": False, "communion_start": None, "communion_end": None,
              "work_date": None, "chronology_source": None, "church_acts": [],
              "decision": "include"}
 RULE_A = {
+    # NPNF2-02 (Carter, 9 Dec 2026): Socrates and Sozomen, lay historians whom no Church act
+    # names; included (Decision log "Rule A: Rufinus, Socrates, Sozomen and Theodoret
+    # (5.6a)"). The documents they quote are credited to their writers, with the condemned
+    # or rejected voice where rule A leaves the writer out (`ingest.npnf202.QUOTES`).
+    "church-fathers/npnf202/ii": {
+        **_PRESUMED, "work_date": "0439-01-01",
+        "chronology_source": "NPNF2-02, Zenos's introduction (the history ends at Theodosius's "
+                             "seventeenth consulate, 439)",
+        "decision_basis": "Socrates Scholasticus, a layman of Constantinople; no Church act "
+                          "names him, and Carter included him (9 Dec 2026)."},
+    "church-fathers/npnf202/iii": {
+        **_PRESUMED, "work_date": "0443-01-01",
+        "chronology_source": "NPNF2-02, Hartranft's introduction (written about 443 to 444)",
+        "decision_basis": "Sozomen, a lawyer of Constantinople; no Church act names him, and "
+                          "Carter included him (9 Dec 2026)."},
     # NPNF2-05 (5.6a part 2): Gregory of Nyssa, in communion throughout: a bishop from 372,
     # deposed by an Arian synod in 376 and restored in 378, at Constantinople in 381, and
     # cited as an authority by Constantinople II and Pope Agatho; no act condemns him or
@@ -909,7 +928,9 @@ def lifted(before: registry.WorkRegistry, staged: registry.WorkRegistry,
 
 
 # A work's translator where the volume's row names several (its title page).
-TRANSLATORS = {"npnf110.xml#iii": "George Prevost; revised by M. B. Riddle",
+TRANSLATORS = {"npnf202.xml#ii": "revised by A. C. Zenos",
+               "npnf202.xml#iii": "revised by Chester D. Hartranft",
+               "npnf110.xml#iii": "George Prevost; revised by M. B. Riddle",
                "npnf111.xml#vi": "J. Walker, J. Sheppard and H. Browne; revised by George B. "
                                  "Stevens",
                "npnf111.xml#vii": "J. B. Morris and W. H. Simcox; revised by George B. "
