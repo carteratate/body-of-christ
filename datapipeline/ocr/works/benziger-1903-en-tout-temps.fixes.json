@@ -1,0 +1,6 @@
+[
+{"passage": "en-tout-temps-02", "find": "illustrious predecessors. We have put", "replace": "illustrious predecessors, We have put", "why": "p. 505: misread; the print reads a comma before \"We\""},
+{"passage": "en-tout-temps-06", "find": "If, at times. He suffers", "replace": "If, at times, He suffers", "why": "p. 509: misread; the print reads a comma after \"times\""},
+{"passage": "en-tout-temps-08", "find": "more efficacious cooperation than", "replace": "more efficacious coöperation than", "why": "p. 510: the print reads \"coöperation\" with a diaeresis"},
+{"passage": "en-tout-temps-09", "find": "sublime exhortation. Overcome", "replace": "sublime exhortation, Overcome", "why": "p. 511: misread; the print reads a comma after \"exhortation\""}
+]

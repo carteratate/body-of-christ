@@ -5,7 +5,7 @@
   "canon-law": "feat/400-canon-868-ore 024d6ee",
   "catechism": "worktree-bridge-cse_01MzvQVhQofyfUudPetZQnd3 7ae3d38",
   "church-fathers": "worktree-bridge-cse_01MzvQViEs9wBfe6rarDy8XB 7e34df7",
-  "church-law": "feat/papal-law 705fb49a",
+  "church-law": "feat/papal-law-es 39e1c2ca",
   "councils": "feat/vat2-closing-texts 08f3a3f1",
   "encyclicals": "feat/papal-sweep-3 9baa72fc",
   "medieval": "feat/5.6b-catherine-genoa 8d40f3c5",
@@ -794,6 +794,31 @@
    "covered_chars": 1882576,
    "pct": 99.86
   },
+  "church-fathers/npnf104.xml": {
+   "body_chars": 2473491,
+   "covered_chars": 2456068,
+   "pct": 99.3
+  },
+  "church-fathers/npnf105.xml": {
+   "body_chars": 2287606,
+   "covered_chars": 2206911,
+   "pct": 96.47
+  },
+  "church-fathers/npnf106.xml": {
+   "body_chars": 2573886,
+   "covered_chars": 2528670,
+   "pct": 98.24
+  },
+  "church-fathers/npnf107.xml": {
+   "body_chars": 2463774,
+   "covered_chars": 2463443,
+   "pct": 99.99
+  },
+  "church-fathers/npnf108.xml": {
+   "body_chars": 3414031,
+   "covered_chars": 3412912,
+   "pct": 99.97
+  },
   "church-fathers/npnf114.xml": {
    "body_chars": 2300045,
    "covered_chars": 2291021,
@@ -820,8 +845,8 @@
    "pct": 99.83
   },
   "church-fathers/npnf208.xml": {
-   "body_chars": 1304714,
-   "covered_chars": 1295490,
+   "body_chars": 1287095,
+   "covered_chars": 1278005,
    "pct": 99.29
   },
   "church-fathers/npnf210.xml": {
@@ -1550,8 +1575,8 @@
    "pct": 100.0
   },
   "medieval/../theologians/pg22403.txt": {
-   "body_chars": 85935,
-   "covered_chars": 85935,
+   "body_chars": 86832,
+   "covered_chars": 86832,
    "pct": 100.0
   },
   "medieval/../theologians/pg24526.txt": {
@@ -1584,10 +1609,20 @@
    "covered_chars": 36584,
    "pct": 100.0
   },
+  "medieval/../theologians/pg48149.txt": {
+   "body_chars": 896721,
+   "covered_chars": 896721,
+   "pct": 100.0
+  },
   "medieval/../theologians/pg48927.txt": {
    "body_chars": 32040,
    "covered_chars": 31927,
    "pct": 99.65
+  },
+  "medieval/../theologians/pg49244.txt": {
+   "body_chars": 907519,
+   "covered_chars": 907519,
+   "pct": 100.0
   },
   "medieval/../theologians/pg50436.txt": {
    "body_chars": 1937280,
@@ -3234,6 +3269,11 @@
    "covered_chars": 7286,
    "pct": 100.0
   },
+  "church-law/../papal-law/ecclesiae-sanctae.html": {
+   "body_chars": 74489,
+   "covered_chars": 74213,
+   "pct": 99.63
+  },
   "church-law/../papal-law/episcopalis-communio.html": {
    "body_chars": 35425,
    "covered_chars": 35425,
@@ -3387,6 +3427,46 @@
   "church-law/../papal-law/vos-estis-lux-mundi.html": {
    "body_chars": 21449,
    "covered_chars": 21449,
+   "pct": 100.0
+  },
+  "church-fathers/npnf205.xml": {
+   "body_chars": 2332756,
+   "covered_chars": 2330195,
+   "pct": 99.89
+  },
+  "church-fathers/npnf209.xml": {
+   "body_chars": 1532554,
+   "covered_chars": 1525435,
+   "pct": 99.54
+  },
+  "medieval/../theologians/pg13672.txt": {
+   "body_chars": 114903,
+   "covered_chars": 114903,
+   "pct": 100.0
+  },
+  "medieval/../theologians/pg1469.txt": {
+   "body_chars": 58684,
+   "covered_chars": 58684,
+   "pct": 100.0
+  },
+  "medieval/../theologians/pg1471.txt": {
+   "body_chars": 132619,
+   "covered_chars": 132619,
+   "pct": 100.0
+  },
+  "medieval/../theologians/pg1731.txt": {
+   "body_chars": 46746,
+   "covered_chars": 46746,
+   "pct": 100.0
+  },
+  "medieval/../theologians/pg41215.txt": {
+   "body_chars": 6708,
+   "covered_chars": 6708,
+   "pct": 100.0
+  },
+  "medieval/../theologians/pg57192.txt": {
+   "body_chars": 260242,
+   "covered_chars": 260242,
    "pct": 100.0
   }
  },
@@ -6358,6 +6438,13 @@
    "body_chars": 15941,
    "covered_chars": 15941,
    "pct": 100.0
+  },
+  "dcc128d0-5282-5dcd-ae00-6c94b951b2c6": {
+   "collection": "church-law",
+   "source_file": "../papal-law/ecclesiae-sanctae.html",
+   "body_chars": 74489,
+   "covered_chars": 74213,
+   "pct": 99.63
   },
   "dd54c7cc-1a9a-5388-90d3-e8c4b8a95e06": {
    "collection": "church-fathers",

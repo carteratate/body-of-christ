@@ -1168,6 +1168,32 @@ def test_two_column_reads_the_head_then_left_then_right_by_row():
         + ["- anew right column line 6 of text"]
 
 
+def test_two_column_notes_leaves_out_the_head_and_each_columns_notes():
+    from ocr.layout import TwoColumnNotes
+
+    # NPNF1-10's page: a head of three parts, two columns, each with its notes at its foot.
+    lines = [Line("326", 145, 222, 200, 279), Line("THE WORKS OF ST. CHRYSOSTOM.", 706, 224, 1700, 264),
+             Line("[Homily LIII.", 1982, 232, 2200, 275)]
+    for k in range(8):
+        lines.append(Line(f"left column line {k} of the running text", 140, 340 + 53 * k, 1200, 390 + 53 * k))
+        lines.append(Line(f"right column line {k} of the running text", 1230, 340 + 53 * k, 2290, 390 + 53 * k))
+    # The paragraph's short last line, nearly as small as a note, with no gap above it.
+    lines.append(Line("whole.", 140, 340 + 53 * 8, 300, 378 + 53 * 8))
+    # The notes, after a gap and in smaller type; a speck among the right column's.
+    lines += [Line("1 Exod. xxii. 1.", 198, 900, 440, 927), Line("2 Luke xix. 8. [The future", 197, 935, 1199, 971),
+              Line("<", 2200, 880, 2210, 897), Line("3 Ecclus. xxxiv. 20.", 1285, 900, 1594, 927)]
+    # A homily's heading across the page and its reference, set off and small, stay.
+    lines += [Line("HOMILY LIII.", 951, 1100, 1500, 1153), Line("Matt. XV.", 997, 1250, 1292, 1289),
+              Line("32.", 1332, 1255, 1391, 1291),
+              Line("But Jesus called His disciples unto Him, and said, I have compassion", 203, 1400, 2290, 1460)]
+    kept = [ln.text for ln in TwoColumnNotes().reading_order(Page(0, 2470, 3749, lines))]
+    assert kept[0] == "left column line 0 of the running text" and "whole." in kept
+    assert not any(t.startswith(("326", "THE WORKS", "[Homily", "1 Exod", "2 Luke", "3 Ecclus", "<"))
+                   for t in kept)
+    assert kept[-4:] == ["HOMILY LIII.", "Matt. XV.", "32.",
+                         "But Jesus called His disciples unto Him, and said, I have compassion"]
+
+
 def test_three_column_reads_each_column_in_turn():
     from ocr.layout import ThreeColumn
 
@@ -1189,9 +1215,11 @@ from ocr.furniture import strip_side_notes  # noqa: E402
 
 
 def _eline(top, *words):
-    """A line of (text, x0, x1) words, as the djvu XML gives them."""
-    return Line(" ".join(w[0] for w in words), words[0][1], top, words[-1][2], top + 25,
-                edges=tuple((w[1], w[2]) for w in words))
+    """A line of (text, x0, x1[, top, bottom]) words, as the djvu XML gives them."""
+    return Line(" ".join(w[0] for w in words), words[0][1], top, words[-1][2],
+                max([top + 25] + [w[4] for w in words if len(w) > 3]),
+                edges=tuple((w[1], w[2]) for w in words),
+                spans=tuple((w[3], w[4]) if len(w) > 3 else (top, top + 25) for w in words))
 
 
 def _side_body(top, text="as he is tormented who falls into the hands of", x0=300):
@@ -1226,12 +1254,65 @@ def test_a_side_note_records_where_it_stands_and_the_line_beside_it():
                     ("Jer.", 1700, 1800))]                                  # read into a line
     kept, removed = strip_side_notes(Page(0, 2000, 3000, lines))
     notes = {r.text: (r.top, r.bottom, r.beside) for r in removed}
-    assert notes["Isa. xliii."] == (150, 175, "eleven twelve thirteen fourteen fifteen sixteen "
-                                              "seventeen x y z")
-    # A note's second line stands beside the line it overlaps; an adapter joins a note's
-    # lines by their places and reads the note at its first.
-    assert notes["20, 21."][:2] == (178, 203)
+    # A note printed over two lines is one note, beside the line its first line overlaps.
+    assert notes["Isa. xliii. 20, 21."] == (150, 203, "eleven twelve thirteen fourteen fifteen "
+                                                      "sixteen seventeen x y z")
     assert notes["Jer."][2] == "a b c d e f"
+    # A note further down the same margin is a note of its own.
+    lines.append(_eline(260, ("Ps.", 60, 140), ("ii.", 150, 200)))
+    _, removed = strip_side_notes(Page(0, 2000, 3000, lines))
+    assert sorted(r.text for r in removed) == ["Isa. xliii. 20, 21.", "Jer.", "Ps. ii."]
+
+
+def test_notes_close_together_in_different_ocr_blocks_or_margins_stay_apart():
+    from dataclasses import replace as with_
+    lines = [_side_body(100, "one two three four five six seven eight nine ten"),
+             _side_body(150, "eleven twelve thirteen fourteen fifteen sixteen seventeen x y z"),
+             _side_body(200, "alpha beta gamma delta epsilon zeta eta theta iota kappa"),
+             with_(_eline(150, ("Four", 60, 140), ("reasons", 150, 260)), block=7),
+             with_(_eline(178, ("1.", 60, 80), ("Guide.", 90, 170)), block=8),
+             # One OCR row with words in both margins: two notes.
+             with_(_eline(210, ("Ps.", 60, 140), ("ii.", 150, 200), ("8.", 1700, 1740),
+                           ("Hidden", 1750, 1900)), block=9)]
+    _, removed = strip_side_notes(Page(0, 2000, 3000, lines))
+    assert sorted(r.text for r in removed) == ["1. Guide.", "8. Hidden", "Four reasons", "Ps. ii."]
+    # But one note the OCR split into blocks, its lines tight together, is one note
+    # (Ascent, leaf 203).
+    lines = [_side_body(800 + 50 * k) for k in range(6)] + [
+        with_(_eline(823, ("Examples", 60, 160), ("of", 170, 200)), block=2),
+        with_(_eline(852, ("Jeremias", 60, 160), ("and", 170, 210)), block=3),
+        with_(_eline(881, ("Jonas,", 60, 140)), block=4)]
+    _, removed = strip_side_notes(Page(0, 2000, 3000, lines))
+    assert [r.text for r in removed] == ["Examples of Jeremias and Jonas,"]
+
+
+def test_a_note_read_into_a_line_keeps_its_own_box_and_the_line_it_overlaps_most():
+    lines = [_side_body(150, "one two three four five six seven eight nine ten"),
+             _side_body(197, "alpha beta gamma delta epsilon zeta eta theta iota kappa"),
+             _eline(170, ("Ps.", 60, 140, 170, 210), ("xl.", 150, 230, 170, 210)),
+             _eline(260, *[(w, 300 + 140 * k, 420 + 140 * k, 260, 330)
+                           for k, w in enumerate("a b c d e f".split())],
+                    ("Jer.", 1700, 1800, 262, 290))]
+    _, removed = strip_side_notes(Page(0, 2000, 3000, lines))
+    notes = {r.text: r for r in removed}
+    # 170–210 overlaps the line at 150–175 by 5 and the one at 197–222 by 13: that one.
+    assert notes["Ps. xl."].beside.startswith("alpha beta")
+    assert (notes["Jer."].top, notes["Jer."].bottom) == (262, 290)
+
+
+def test_a_line_a_margin_word_was_taken_from_competes_by_its_own_words():
+    # The first body line's OCR box ran down to 210 with a margin word read into it; once
+    # that word goes, a note at 192-209 stands beside the second line (195-215).
+    first = _eline(150, *[(w, 300 + 140 * k, 420 + 140 * k, 150, 175)
+                          for k, w in enumerate("one two three four five six".split())],
+                   ("Ps.", 1700, 1800, 185, 210))
+    second = _eline(195, *[(w, 300 + 140 * k, 420 + 140 * k, 195, 215)
+                           for k, w in enumerate("alpha beta gamma delta epsilon zeta".split())])
+    lines = [_side_body(100), first, second, _side_body(250), _side_body(300),
+             _eline(192, ("xl.", 60, 140, 192, 209))]
+    _, removed = strip_side_notes(Page(0, 2000, 3000, lines))
+    notes = {r.text: r for r in removed}
+    assert notes["xl."].beside == "alpha beta gamma delta epsilon zeta"
 
 
 def test_a_page_too_short_to_measure_keeps_its_lines():
@@ -1299,3 +1380,62 @@ def test_the_check_page_shows_how_readers_will_see_a_passage(workdir, sources, m
         raise ImportError("no module named ingest.anything")
     monkeypatch.setattr("ocr.serve.import_module", missing)
     assert "How readers will see it: unavailable" in render([workdir])
+
+
+# --- Lost line-end hyphens (the Centenary Edition's Toronto scans, 5.6c) -----------------
+
+def test_a_lost_line_end_hyphen_joins_a_word_only_where_the_work_says_so():
+    # The print sets "Noth-" / "ing," and "him-" / "self"; the OCR read neither hyphen.
+    lines = ["or to acquire an estate. Noth", "ing, however, that will end",
+             "with time. Have pity on him", "self and on himself alike, for",
+             "the grace is given to me", "and to me alone it is given."]
+    page = _body(lines)
+    assert "Noth ing" in clean_pages([page]).paragraphs[0].text
+    result = clean_pages([page], lost_hyphens=True)
+    text = result.paragraphs[0].text
+    assert "estate. Nothing, however" in text          # "Noth" is no word
+    assert "pity on himself and on himself" in text    # printed whole, never as "him self"
+    assert "given to me and to me alone" in text       # "tome" is a word, never printed
+    assert {h.broken: h.reason for h in result.hyphens if h.joined} == {
+        "Noth|ing": "lost hyphen: a part is no word",
+        "him|self": "lost hyphen: never two words"}
+    assert make_config().lost_hyphens is False
+
+
+def test_a_lost_hyphen_printed_both_ways_stays_two_words_and_is_logged():
+    lines = ["the soul that would be loved by God, my be", "loved Jesus, my beloved, and",
+             "Capitals after a break open words: Saint", "Peter and Paul."]
+    result = clean_pages([_body(lines)], lost_hyphens=True)
+    text = result.paragraphs[0].text
+    assert "my be loved Jesus" in text
+    assert "Saint Peter" in text
+    assert [(h.broken, h.reason) for h in result.hyphens] == [
+        ("be|loved", "doubtful: both ways in the work")]
+
+
+def test_an_ocr_run_together_is_no_evidence_for_joining_two_words():
+    # Review of #637: "at the dooragainst" (the OCR dropped a space) made "door|against"
+    # one word. Two real words join only on a word-list word.
+    lines = ["he stood at the dooragainst all comers, shutting the door",
+             "against thorn and thistle alike."]
+    result = clean_pages([_body(lines)], lost_hyphens=True)
+    assert "shutting the door against thorn" in result.paragraphs[0].text
+    assert result.hyphens == []
+
+
+def test_a_lost_hyphen_is_not_read_across_punctuation_apostrophes_or_capitals():
+    lines = ["for the love of God's", "ake of it we pray, and so on to the end,",
+             "then a dash—", "ing word, and the year 18", "ing on; and Saint", "Ément too,",
+             "and then, despis", "ing it all, as good", "Ness was here."]
+    text = clean_pages([_body(lines)], lost_hyphens=True).paragraphs[0].text
+    for kept in ("God's ake", "dash— ing", "18 ing", "Saint Ément", "good Ness"):
+        assert kept in text, kept
+    assert "then, despising it all" in text   # "despis" is no word: a lost hyphen
+
+
+def test_without_lost_hyphens_no_break_is_joined_without_its_hyphen():
+    lines = ["Hitherto I have de", "spised Thee, and good", "ness itself, and him",
+             "self too."]
+    result = clean_pages([_body(lines)])
+    assert result.paragraphs[0].text == "Hitherto I have de spised Thee, and good ness itself, and him self too."
+    assert result.hyphens == []

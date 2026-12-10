@@ -1,0 +1,52 @@
+{
+ "work": "benziger-1903-amantissimae-voluntatis",
+ "title": "Amantissimae Voluntatis, \"To the English People\", in The Great Encyclical Letters of Pope Leo XIII, with a preface by John J. Wynne (New York: Benziger Brothers, 1903), pp. 336–349",
+ "scan": "greatencyclicall00cathuoft",
+ "djvu_xml": "papal-documents/greatencyclicall00cathuoft/greatencyclicall00cathuoft_djvu.xml",
+ "page_numbers": "papal-documents/greatencyclicall00cathuoft/greatencyclicall00cathuoft_page_numbers.json",
+ "pages": [
+  "336",
+  "349"
+ ],
+ "layout": "single-column",
+ "baseline": {
+  "path": "encyclicals/wikisource-catholic-magazine-and-review-v3/gregory-xvi-encyclical-letter.html",
+  "start": "^We doubt not but",
+  "end": "^This work is a translation",
+  "strip": "\\[\\s*\\d+\\s*\\]"
+ },
+ "model": "claude-sonnet-5-5",
+ "ceiling_usd": 2.0,
+ "sample": {
+  "fraction": 0.25,
+  "minimum": 5,
+  "maximum": 20,
+  "unit": "work"
+ },
+ "units": "bounded",
+ "unit_bounds": [
+  {
+   "id": "amantissimae-voluntatis",
+   "first": "Some time since, in an apostolic letter",
+   "last": "heavenly home\\. Amen\\.$",
+   "keep_quotes": true
+  }
+ ],
+ "names": [],
+ "leaf_pages": {
+  "341": "336",
+  "342": "337",
+  "343": "338",
+  "344": "339",
+  "345": "340",
+  "346": "341",
+  "347": "342",
+  "348": "343",
+  "349": "344",
+  "350": "345",
+  "351": "346",
+  "352": "347",
+  "353": "348",
+  "354": "349"
+ }
+}

@@ -107,9 +107,10 @@ def _theologians_inputs(sources: Path = SOURCES) -> dict[str, str]:
     adapter publishes under another collection's key (`ingest.theologians.COLLECTION`,
     `medieval` until 5.1b.3), so the directory is no registered collection's."""
     sys.path.insert(0, str(DATAPIPELINE))
-    from ingest.theologians import SOURCE_DIR, WORKS
+    from ingest.theologians import HOPKINS_1918_PAGES, SOURCE_DIR, WORKS
 
-    return {f"{SOURCE_DIR}/{w.file}": w.url for w in WORKS}
+    return {**{f"{SOURCE_DIR}/{w.file}": w.url for w in WORKS},
+            **{f"{SOURCE_DIR}/{page}": url for page, url in HOPKINS_1918_PAGES.items()}}
 
 
 def _papal_law_inputs(sources: Path = SOURCES) -> dict[str, str]:
