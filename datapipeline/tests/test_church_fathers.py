@@ -8,7 +8,7 @@ import build_cache
 import registry
 from checks import source_text
 from ingest import church_fathers as cf
-from ingest import npnf211, theologians
+from ingest import npnf203, npnf211, theologians
 from ingest import stromata_chadwick
 from ingest.common import _block_text, _display_terminal_char, iter_chapters
 from ingest.church_fathers import build_documents, build_all
@@ -514,6 +514,11 @@ def test_volume_scope_matches_the_adapter():
         # 5.6a part 2: NPNF2-11's works are read from more source divs than they are works
         # (the Institutes' preface, the Conferences' second and third parts).
         npnf211.FILE: npnf211.SOURCE_DIVS,
+        # NPNF2-03: Theodoret's letters are read from the letter divs before the Ephesus
+        # dossier, not from the letters' div (`npnf203.THEODORET_SOURCE_DIVS`).
+        "npnf203.xml": (*(w.div for w in cf.NPNF_WORKS["npnf203.xml"]
+                          if not w.div.startswith("iv.")),
+                        *npnf203.THEODORET_SOURCE_DIVS),
         # ANF IX: 1 Clement's text and the two works it adds, read from their text divs (the
         # editors' title pages and introductions, and Aristides's Greek, are not read).
         "anf09.xml": ("xii.iv", "xiii.iv", "xiv.iii"),
