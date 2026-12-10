@@ -1168,6 +1168,32 @@ def test_two_column_reads_the_head_then_left_then_right_by_row():
         + ["- anew right column line 6 of text"]
 
 
+def test_two_column_notes_leaves_out_the_head_and_each_columns_notes():
+    from ocr.layout import TwoColumnNotes
+
+    # NPNF1-10's page: a head of three parts, two columns, each with its notes at its foot.
+    lines = [Line("326", 145, 222, 200, 279), Line("THE WORKS OF ST. CHRYSOSTOM.", 706, 224, 1700, 264),
+             Line("[Homily LIII.", 1982, 232, 2200, 275)]
+    for k in range(8):
+        lines.append(Line(f"left column line {k} of the running text", 140, 340 + 53 * k, 1200, 390 + 53 * k))
+        lines.append(Line(f"right column line {k} of the running text", 1230, 340 + 53 * k, 2290, 390 + 53 * k))
+    # The paragraph's short last line, nearly as small as a note, with no gap above it.
+    lines.append(Line("whole.", 140, 340 + 53 * 8, 300, 378 + 53 * 8))
+    # The notes, after a gap and in smaller type; a speck among the right column's.
+    lines += [Line("1 Exod. xxii. 1.", 198, 900, 440, 927), Line("2 Luke xix. 8. [The future", 197, 935, 1199, 971),
+              Line("<", 2200, 880, 2210, 897), Line("3 Ecclus. xxxiv. 20.", 1285, 900, 1594, 927)]
+    # A homily's heading across the page and its reference, set off and small, stay.
+    lines += [Line("HOMILY LIII.", 951, 1100, 1500, 1153), Line("Matt. XV.", 997, 1250, 1292, 1289),
+              Line("32.", 1332, 1255, 1391, 1291),
+              Line("But Jesus called His disciples unto Him, and said, I have compassion", 203, 1400, 2290, 1460)]
+    kept = [ln.text for ln in TwoColumnNotes().reading_order(Page(0, 2470, 3749, lines))]
+    assert kept[0] == "left column line 0 of the running text" and "whole." in kept
+    assert not any(t.startswith(("326", "THE WORKS", "[Homily", "1 Exod", "2 Luke", "3 Ecclus", "<"))
+                   for t in kept)
+    assert kept[-4:] == ["HOMILY LIII.", "Matt. XV.", "32.",
+                         "But Jesus called His disciples unto Him, and said, I have compassion"]
+
+
 def test_three_column_reads_each_column_in_turn():
     from ocr.layout import ThreeColumn
 
@@ -1354,3 +1380,62 @@ def test_the_check_page_shows_how_readers_will_see_a_passage(workdir, sources, m
         raise ImportError("no module named ingest.anything")
     monkeypatch.setattr("ocr.serve.import_module", missing)
     assert "How readers will see it: unavailable" in render([workdir])
+
+
+# --- Lost line-end hyphens (the Centenary Edition's Toronto scans, 5.6c) -----------------
+
+def test_a_lost_line_end_hyphen_joins_a_word_only_where_the_work_says_so():
+    # The print sets "Noth-" / "ing," and "him-" / "self"; the OCR read neither hyphen.
+    lines = ["or to acquire an estate. Noth", "ing, however, that will end",
+             "with time. Have pity on him", "self and on himself alike, for",
+             "the grace is given to me", "and to me alone it is given."]
+    page = _body(lines)
+    assert "Noth ing" in clean_pages([page]).paragraphs[0].text
+    result = clean_pages([page], lost_hyphens=True)
+    text = result.paragraphs[0].text
+    assert "estate. Nothing, however" in text          # "Noth" is no word
+    assert "pity on himself and on himself" in text    # printed whole, never as "him self"
+    assert "given to me and to me alone" in text       # "tome" is a word, never printed
+    assert {h.broken: h.reason for h in result.hyphens if h.joined} == {
+        "Noth|ing": "lost hyphen: a part is no word",
+        "him|self": "lost hyphen: never two words"}
+    assert make_config().lost_hyphens is False
+
+
+def test_a_lost_hyphen_printed_both_ways_stays_two_words_and_is_logged():
+    lines = ["the soul that would be loved by God, my be", "loved Jesus, my beloved, and",
+             "Capitals after a break open words: Saint", "Peter and Paul."]
+    result = clean_pages([_body(lines)], lost_hyphens=True)
+    text = result.paragraphs[0].text
+    assert "my be loved Jesus" in text
+    assert "Saint Peter" in text
+    assert [(h.broken, h.reason) for h in result.hyphens] == [
+        ("be|loved", "doubtful: both ways in the work")]
+
+
+def test_an_ocr_run_together_is_no_evidence_for_joining_two_words():
+    # Review of #637: "at the dooragainst" (the OCR dropped a space) made "door|against"
+    # one word. Two real words join only on a word-list word.
+    lines = ["he stood at the dooragainst all comers, shutting the door",
+             "against thorn and thistle alike."]
+    result = clean_pages([_body(lines)], lost_hyphens=True)
+    assert "shutting the door against thorn" in result.paragraphs[0].text
+    assert result.hyphens == []
+
+
+def test_a_lost_hyphen_is_not_read_across_punctuation_apostrophes_or_capitals():
+    lines = ["for the love of God's", "ake of it we pray, and so on to the end,",
+             "then a dash—", "ing word, and the year 18", "ing on; and Saint", "Ément too,",
+             "and then, despis", "ing it all, as good", "Ness was here."]
+    text = clean_pages([_body(lines)], lost_hyphens=True).paragraphs[0].text
+    for kept in ("God's ake", "dash— ing", "18 ing", "Saint Ément", "good Ness"):
+        assert kept in text, kept
+    assert "then, despising it all" in text   # "despis" is no word: a lost hyphen
+
+
+def test_without_lost_hyphens_no_break_is_joined_without_its_hyphen():
+    lines = ["Hitherto I have de", "spised Thee, and good", "ness itself, and him",
+             "self too."]
+    result = clean_pages([_body(lines)])
+    assert result.paragraphs[0].text == "Hitherto I have de spised Thee, and good ness itself, and him self too."
+    assert result.hyphens == []
