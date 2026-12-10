@@ -83,8 +83,9 @@ ITEM = "5.6a"
 # The follow-up correcting Basil's mislabelled Letters 348, 342 and 347 took rm-21201 to rm-21299.
 # NPNF2-11 (Vincent of Lérins and John Cassian, 5.6a part 2) took rm-20801 to rm-21199.
 # Sulpicius Severus (NPNF2-11's first part) took rm-21301 to rm-21599.
-# ANF IX's Aristides and Scillitan martyrs (5.6a) take rm-21601 to rm-21699.
-IDS = ((21601, 21699),)
+# ANF IX's Aristides and Scillitan martyrs (5.6a) took rm-21601 to rm-21699.
+# ANF III's Tertullian (5.6a) takes rm-21701 to rm-21799.
+IDS = ((21701, 21799),)
 COLLECTION = "church-fathers"
 NOTE_RULE = "common._p_text_without_notes"
 NOTE_DETAIL = ("Translator and editor footnotes (ThML <note>) printed inline in the passages; "
@@ -138,6 +139,8 @@ ZOSIMUS = {"issuer": "Pope Zosimus", "date": "0418-06-01",
            "citation": "Denzinger-Hünermann 231"}
 R1_ANF09 = R1_ADDENDUM.replace("(Basil)", "(Aristides and the Scillitan martyrs, ANF IX)")
 QUASTEN_I = "Quasten, Patrología I (BAC 1961)"
+R1_TERTULLIAN = R1_ADDENDUM.replace("(Basil)", "(Tertullian, ANF III)")
+QUASTEN_I_T = "Quasten, Patrología I (BAC 1961), Tertullian"
 R1_AUGUSTINE_101 = R1_ADDENDUM.replace("(Basil)", "(Augustine, NPNF1-01)")
 R1_AUGUSTINE_104 = R1_ADDENDUM.replace("(Basil)", "(Augustine, NPNF1-04)")
 R1_HILARY = R1_ADDENDUM.replace("(Basil)", "(Hilary and John of Damascus, NPNF2-09)")
@@ -372,6 +375,44 @@ _PRESUMED = {"applies": False, "communion_start": None, "communion_end": None,
              "work_date": None, "chronology_source": None, "church_acts": [],
              "decision": "include"}
 RULE_A = {
+    # ANF III (5.6a): Tertullian, a convert (about 193) who turned to Montanism about 207
+    # (Quasten); R1 dates his works on Quasten's chronology and keeps only those written
+    # before the turn (the 3.1 and 1.8 precedent). Only those are built (`ingest.anf03`).
+    **{f"church-fathers/anf03/{div}": {
+        "applies": True, "communion_start": "0193-01-01", "communion_end": "0207-01-01",
+        "work_date": date, "chronology_source": f"{QUASTEN_I_T}, pp. {pages}",
+        "church_acts": [], "decision": "include",
+        "decision_basis": "Tertullian, an adult convert (about 193) who left the Church for "
+                          "Montanism about 207, wrote this work before then, by Quasten's "
+                          f"dating ({when}); R1's chronology for Tertullian ({R1_TERTULLIAN})."}
+       for div, date, pages, when in (
+           ("iv.iii", "0197-01-01", "555-556", "197"),
+           ("iv.v", "0197-01-01", "591-592", "197, or 202"),
+           ("iv.viii", "0197-01-01", "555-556", "197, before the Apology"),
+           ("iv.x", "0197-01-01", "564-565", "197"),
+           ("v.iii", "0200-01-01", "570-571", "about 200"),
+           ("v.v", "0200-01-01", "575-576", "200"),
+           ("vi.ii", "0203-01-01", "598-599", "203"),
+           ("vi.iii", "0198-01-01", "577-578", "198 to 200"),
+           ("vi.iv", "0198-01-01", "594-595", "198 to 200"),
+           ("vi.v", "0197-01-01", "589-590", "197, or 202"),
+           ("vi.vii", "0200-01-01", "596-597", "200 to 203"))},
+    # The Passion of Perpetua and Felicitas (203), its editor unknown (some name
+    # Tertullian, who was then still a Catholic), presumed in communion; the two
+    # Pseudo-Tertullian pieces by unknown writers, likewise.
+    "church-fathers/anf03/vi.vi": {
+        **_PRESUMED, "work_date": "0203-01-01", "chronology_source": "Quasten, Patrología I (BAC 1961), p. 179",
+        "decision_basis": "The record of the martyrdom of Perpetua, Felicitas and their "
+                          "companions at Carthage on 7 March 203, with Perpetua's and "
+                          "Saturus's own accounts, by an unknown editor, presumed in "
+                          "communion; if it was Tertullian, he wrote it before his turn to "
+                          f"Montanism ({R1_TERTULLIAN})."},
+    "church-fathers/anf03/v.xi": {
+        **_PRESUMED,
+        "decision_basis": "A catalogue of heresies appended to the Prescription, not "
+                          "Tertullian's: generally taken as a summary of Hippolytus's "
+                          "Syntagma (Quasten, p. 570); an unknown writer, presumed in "
+                          f"communion ({R1_TERTULLIAN})."},
     # NPNF2-05 (5.6a part 2): Gregory of Nyssa, in communion throughout: a bishop from 372,
     # deposed by an Arian synod in 376 and restored in 378, at Constantinople in 381, and
     # cited as an authority by Constantinople II and Pope Agatho; no act condemns him or
@@ -1054,6 +1095,11 @@ def lifted(before: registry.WorkRegistry, staged: registry.WorkRegistry,
 # A work's translator where the volume's row names several (its title page).
 TRANSLATORS = {"anf09.xml#xiii": "D. M. Kay",
                "anf09.xml#xiv": "J. Armitage Robinson",
+               **{f"anf03.xml#{k}": "S. Thelwall" for k in (
+                   "iv.iii", "iv.v", "iv.x", "v.xi", "vi.ii", "vi.iii", "vi.iv", "vi.v",
+                   "vi.vii")},
+               **{f"anf03.xml#{k}": "Peter Holmes" for k in ("iv.viii", "v.iii", "v.v")},
+               "anf03.xml#vi.vi": "R. E. Wallis",
                "npnf110.xml#iii": "George Prevost; revised by M. B. Riddle",
                "npnf111.xml#vi": "J. Walker, J. Sheppard and H. Browne; revised by George B. "
                                  "Stevens",

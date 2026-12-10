@@ -805,6 +805,29 @@ Sources: Quasten vol. IV (ed. Di Berardino), read in the Spanish edition, *Patro
 | Doubtful Letter I, to Claudia, on the Last Judgment (CSEL 1, 219-223) | exclude (limit 1) | among the writings close to Pelagius: "Epistula ad Claudiam: CSEL 1, 219-233 [sic]" (Quasten p. 563, after Greshake) |
 
 Pelagius and Caelestius were condemned by name by Pope Zosimus's *Epistula tractoria* (418). Carter decided on 7 Dec 2026 that any of the seven letters scholarship gives to Pelagius or his circle leaves, the rest labelled Pseudo-Sulpicius.
+## Addendum (5.6a, 8 Dec 2026): Tertullian (ANF III)
+
+Sources: Quasten vol. II, read in the Spanish edition, *Patrología* I (BAC 1961; archive.org `QUASTENPatrologaI`), Tertullian, pp. 546-616, and the Passion of Perpetua and Felicitas, pp. 179-181. Method: R1's for Tertullian (section 2): Quasten's chronology; a work stays only when written before his turn to Montanism, which Quasten puts about 207 (p. 546: "Hacia el año 207 pasó…"); one he does not date is excluded, as *On the Pallium* was.
+
+| Work | Quasten's date | Result |
+|---|---|---|
+| Ad Nationes; Apology; The Soul's Testimony | 197 | include |
+| Ad Martyras; De Spectaculis | 197 (or 202) | include |
+| The Prescription Against Heretics | about 200, "en las mejores relaciones con la Iglesia católica" | include |
+| Against Hermogenes | 200 | include |
+| On Baptism; On Prayer | 198 to 200 | include |
+| On Patience | 200 to 203 | include |
+| On Repentance | 203 (the eruption of Vesuvius it mentions) | include |
+| The Passion of Perpetua and Felicitas | 7 March 203; editor unknown, perhaps Tertullian | include, Anonymous |
+| Against All Heresies (appended to the Prescription) | not Tertullian's; a summary of Hippolytus's Syntagma | include, Pseudo-Tertullian |
+| The fragment on the execrable gods (after Ad Nationes) | not Tertullian's ("la diferencia de estilo") | include, Pseudo-Tertullian |
+| Against Marcion | Book I 207; the whole about 212, with Montanist passages | exclude |
+| On Idolatry; De Corona | 211 | exclude |
+| To Scapula; Scorpiace; Against Praxeas | 212; 213; about 213 | exclude |
+| On the Flesh of Christ; On the Resurrection of the Flesh | 210 to 212 | exclude |
+| A Treatise on the Soul | after 203, about 210 to 213 | exclude |
+| Against the Jews | not dated (chapters 9-14 an extract of Against Marcion by a compiler who later apostatized, Quispel) | exclude: not datable |
+| Against the Valentinians | not dated | exclude: not datable |
 
 ## Files
 

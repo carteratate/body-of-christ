@@ -744,6 +744,11 @@
    "covered_chars": 1220760,
    "pct": 100.0
   },
+  "church-fathers/anf03.xml": {
+   "body_chars": 838240,
+   "covered_chars": 838240,
+   "pct": 100.0
+  },
   "church-fathers/anf09.xml": {
    "body_chars": 112191,
    "covered_chars": 112154,

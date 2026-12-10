@@ -484,6 +484,18 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
     # 5.6a: ANF IX (the header names Anonymous), as the Acts of Justin.
     "The record of the martyrs' trial at Carthage, 17 July 180.": (overview(
         "The record of the martyrs' trial at Carthage, 17 July 180."),),
+    # 5.6a: ANF III (the header names Pseudo-Tertullian or Anonymous).
+    "Not by Tertullian: a fragment of an apologetic treatise, printed after Ad Nationes; its "
+    "style is not his.": (caution(
+        "authorship", "A fragment of an apologetic treatise; its style is not Tertullian's."),),
+    "Not by Tertullian: a catalogue of heresies appended to his Prescription, generally taken "
+    "as a summary of Hippolytus's Syntagma.": (caution(
+        "authorship", "Appended to the Prescription Against Heretics; generally taken as a "
+                      "summary of Hippolytus's Syntagma."),),
+    "The record of the martyrdom at Carthage, 7 March 203, with Perpetua's own account and "
+    "Saturus's vision; its editor is unknown, perhaps Tertullian.": (overview(
+        "The record of the martyrdom at Carthage, 7 March 203, with Perpetua's own account "
+        "and Saturus's vision."),),
     # 5.6a part 2: NPNF2-04 (the header names Pseudo-Athanasius or Anonymous).
     "Not by Athanasius. Schwartz proposed Eustathius of Antioch; Scheidweiler, Marcellus "
     "of Ancyra.": (caution("authorship", "Schwartz proposed Eustathius of Antioch as the "

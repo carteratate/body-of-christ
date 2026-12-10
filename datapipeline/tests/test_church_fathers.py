@@ -114,8 +114,9 @@ def test_split_passages_have_complete_reader_boundaries():
     # Harmony of the Gospels and the Sermons on Selected Lessons (NPNF1-06); 253 with the Tractates on John, the homilies on 1 John and the
     # Soliloquies (NPNF1-07); 254 with the Expositions on the Psalms (NPNF1-08); 258 with Vincent's Commonitory and Cassian's three works (NPNF2-11); 263 with Sulpicius Severus's four works and the
     # Pseudo-Sulpician letters (two more, the Pelagian letters to Claudia, are built only to
-    # be recorded as left out); 265 with ANF IX's Aristides and Scillitan martyrs.
-    assert len(docs) == 265
+    # be recorded as left out); 265 with ANF IX's Aristides and Scillitan martyrs; 278 with ANF III's Tertullian (eleven works, the Passion of
+    # Perpetua and Felicitas, Against All Heresies).
+    assert len(docs) == 278
     for doc in docs:
         groups = defaultdict(list)
         for passage in doc.passages:
@@ -2214,3 +2215,32 @@ def test_anf09_adds_aristides_and_the_scillitan_martyrs():
     martyrs = docs["xiv"]
     assert martyrs.author == "Anonymous"
     assert martyrs.passages[0].content.startswith("When Praesens, for the second time")
+@pytest.fixture(scope="module")
+def tertullian():
+    return {d.metadata["source_key"].split("#")[1]: d
+            for d in build_documents(os.path.join(_SRC, "anf03.xml"))}
+
+
+def test_anf03_builds_tertullians_catholic_works(tertullian):
+    from ingest import anf03
+    assert set(tertullian) == {div for div, _, _ in anf03.WORKS}
+    # Works after his turn to Montanism (about 207), or undated, are not built.
+    assert not set(tertullian) & {"iv.iv", "iv.vi", "iv.vii", "iv.ix", "iv.xi", "v.iv",
+                                  "v.vi", "v.vii", "v.viii", "v.ix", "v.x"}
+    assert tertullian["vi.vi"].author == "Anonymous"
+    assert tertullian["v.xi"].author == "Pseudo-Tertullian"
+    fragment = [w for w in tertullian["iv.viii"].works if w.work_key == "iv.viii.iii"]
+    assert fragment and fragment[0].author == "Pseudo-Tertullian"
+
+
+def test_anf03_heads_and_editors_matter_leave_the_text(tertullian):
+    text = "\n".join(p.content for d in tertullian.values() for p in d.passages)
+    assert "Translated by" not in text and "Elucidation" not in text
+    assert "In this part of his work the author reviews" not in text   # Ad Nationes II
+    labels = [p.chapter_label for p in tertullian["iv.viii"].passages]
+    assert labels[0].startswith("Book I, Chapter I. ")
+    assert any(label.startswith("Book II, Chapter I. ") for label in labels)
+    # The Prescription's chapter XVI is headed by a line in another class (c46).
+    assert any(p.chapter_label.startswith("Chapter XVI. ") for p in tertullian["v.iii"].passages)
+    assert not any(p.content.startswith("Chapter ") for d in tertullian.values()
+                   for p in d.passages)

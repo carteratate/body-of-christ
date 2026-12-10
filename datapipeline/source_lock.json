@@ -2656,6 +2656,16 @@
  },
  {
   "collection": "church-fathers",
+  "path": "church-fathers/anf03.xml",
+  "sha256": "a6eee75d691b7a3dfe045bb2998ad01c7f1b5c17d46ec58606678e7aeea82a35",
+  "bytes": 6246883,
+  "url": "https://ccel.org/ccel/s/schaff/anf03.xml",
+  "acquired": "2026-12-08",
+  "hashed_on": "2026-12-08",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "church-fathers",
   "path": "church-fathers/anf09.xml",
   "sha256": "6a3932956be998903672d451fc3a0901b5da8ebecce85273bb6513ae9d7df09f",
   "bytes": 4647627,
@@ -2784,8 +2794,8 @@
  {
   "collection": "church-fathers",
   "path": "church-fathers/manifest.json",
-  "sha256": "7b7b2d3b916edc49d3c0818b8b8424486ae2e2cdf6078cfe617dd0635095e7c1",
-  "bytes": 8941,
+  "sha256": "1e133e267e449c62fdcde9444f9981aa362a2dc325ffcfd69639cbdee65d0c5b",
+  "bytes": 9200,
   "url": null,
   "acquired": "unknown-before-2026-11-13",
   "hashed_on": "2026-12-07",
