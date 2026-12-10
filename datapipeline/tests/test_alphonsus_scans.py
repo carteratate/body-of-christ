@@ -154,6 +154,42 @@ def test_the_way_of_salvation_builds_whole():
     assert _spaced_figures(WAY) == pinned
 
 
+def test_the_great_means_builds_whole():
+    vol = A.GREAT_MEANS
+    doc = _frozen(vol)
+    chapters = list(dict.fromkeys(p.chapter_key for p in doc.passages))
+    assert len(chapters) == 101
+    groups = {}
+    for k in chapters:
+        group = k.split("/")[1]
+        groups[group] = groups.get(group, 0) + 1
+    # Prayer: the Dedication and Introduction, Part I's three chapters (14 sections with
+    # their conclusions), Part II's introduction and four chapters (12), the Conclusion and
+    # the Devout Practices; Mental Prayer's seven; the Retreat's letter, the eight days'
+    # meditations (23) with their introduction and hymn and the ten Various Practices; the
+    # Choice of a State of Life: five Counsels and their conclusion, fifteen Considerations,
+    # the Answer, the Advice, the Discourse to Pious Maidens, the Vocation to the
+    # Priesthood's three sections and the closing hymn.
+    assert groups == {
+        "dedication": 1, "introduction": 1, "part-1": 14, "part-2": 12, "conclusion": 1,
+        "devout-practices": 1, "mental-prayer": 7, "retreat": 36, "choice": 28}
+    assert doc.year == 1759 and doc.metadata["genre"] == "treatise"
+    # The editor's pieces are left out (rule G): the retreat appendix, his note before the
+    # Choice of a State of Life, and the priesthood appendix.
+    text = "\n".join(p.content for p in doc.passages)
+    for editor in ("The manner of making a retreat", "In 1750, St. Alphonsus published",
+                   "MEANS TO BE ADOPTED IN ORDER TO KNOW", "We collect and briefly indicate"):
+        assert editor not in text, editor
+    # The leaf the Toronto scan lacks (pp. 20-21), read from the other copy, is spliced in,
+    # and the text after it carries on its last sentence.
+    assert "Definition of Prayer" in text and "we merit to receive greater favors. " in text
+    for p in doc.passages:
+        assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
+        assert is_scanned(p)
+    pinned = json.loads((CALLS / f"{vol.work}.json").read_text(encoding="utf-8"))
+    assert _spaced_figures(vol) == pinned
+
+
 def test_the_incarnation_builds_whole():
     vol = A.INCARNATION
     doc = _frozen(vol)
@@ -216,3 +252,45 @@ def test_a_marker_naming_no_part_is_refused():
         {"id": "0001", "pages": ["1"], "text": "⟦nowhere⟧"}]}}
     with pytest.raises(ValueError, match="names no part"):
         A.read_volume(WAY, texts)
+
+
+def test_text_after_a_splice_carries_on_the_leaf_s_sentence_when_it_opens_in_lower_case():
+    import dataclasses
+
+    vol = dataclasses.replace(WAY, parts=("gap",))
+    texts = {
+        WAY.work: {"metadata": {"scan_id": "main"}, "passages": [
+            {"id": "0001", "pages": ["19"],
+             "text": "First.\n\n⟦gap⟧\n\nfavors. And on.\n\nNext."}]},
+        "gap": {"metadata": {"scan_id": "other"}, "passages": [
+            {"id": "0001", "pages": ["20"], "text": "we merit to receive greater"}]}}
+    paras = A.read_paragraphs(A.read_volume(vol, texts))
+    assert [p.text for p in paras] == [
+        "First.", "we merit to receive greater favors. And on.", "Next."]
+
+
+def test_a_passage_with_two_markers_is_refused():
+    import dataclasses
+
+    vol = dataclasses.replace(WAY, parts=("gap",))
+    texts = {WAY.work: {"metadata": {"scan_id": "main"}, "passages": [
+        {"id": "0001", "pages": ["1"], "text": "⟦gap⟧\n\nx\n\n⟦gap⟧"}]},
+        "gap": {"metadata": {"scan_id": "other"}, "passages": []}}
+    with pytest.raises(ValueError, match="2 markers"):
+        A.read_volume(vol, texts)
+
+
+def test_a_section_the_print_gives_no_heading_takes_the_one_supplied():
+    texts = {WAY.work: {"metadata": {"scan_id": "main"}, "passages": [
+        {"id": "0001", "pages": ["5"], "text": "TO THE INCARNATE WORD,\n\nFIRST.\n\nOn."}]}}
+    outline = [
+        {"kind": "section", "key": "dedication", "label": "Dedication", "paras": [],
+         "show": ["Dedication"]},
+        {"kind": "section", "key": "first", "label": "First", "paras": ["FIRST."],
+         "show": ["First"]}]
+    out = A.sections(WAY, A.read_volume(WAY, texts), outline)
+    assert [(s.key, s.paragraphs, s.heads, s.pages) for s in out] == [
+        ("dedication", ["Dedication", "TO THE INCARNATE WORD,"], {0: 1}, ["5"]),
+        ("first", ["First", "On."], {0: 1}, ["5"])]
+    with pytest.raises(ValueError, match="prints nothing"):
+        A.sections(WAY, A.read_volume(WAY, texts), [{"kind": "head", "paras": []}])
