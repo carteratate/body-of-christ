@@ -496,6 +496,15 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
     "Saturus's vision; its editor is unknown, perhaps Tertullian.": (overview(
         "The record of the martyrdom at Carthage, 7 March 203, with Perpetua's own account "
         "and Saturus's vision."),),
+    # 5.6a: the testimonies in John Damascene's Apologies (the header names the writer
+    # quoted and the certainty).
+    "Damascene quotes it as Basil's; the Commentary on Isaiah is among the works whose "
+    "authorship scholars dispute.": (caution(
+        "authorship", "The Commentary on Isaiah is among the works whose authorship scholars "
+                      "dispute."),),
+    "Damascene quotes it as Athanasius's; the Questions to Antiochus the Duke are not his.": (
+        caution("authorship", "Quoted here as Athanasius's; the Questions to Antiochus the "
+                              "Duke are not his."),),
     # 5.6a part 2: NPNF2-04 (the header names Pseudo-Athanasius or Anonymous).
     "Not by Athanasius. Schwartz proposed Eustathius of Antioch; Scheidweiler, Marcellus "
     "of Ancyra.": (caution("authorship", "Schwartz proposed Eustathius of Antioch as the "

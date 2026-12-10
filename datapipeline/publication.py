@@ -61,11 +61,13 @@ SOURCE_BUILDS: dict[str, SourceAdapter] = {
                           + _build_from("catechism_compendium", "build_document",
                                         single=True)
                           + _build_from("roman_catechism", "build_document", single=True)),
-    # The Fathers from CCEL, then 5.6c's scanned works (Cyril on S. John, Cyril vol. 47).
+    # The Fathers from CCEL, then 5.6c's scanned works (Cyril on S. John, Cyril vol. 47) and
+    # 5.6a's (John Damascene in Allies's translation).
     "church-fathers": lambda: (_build_from("church_fathers", "build_all")
                                + _build_from("cyril_scans", "build_documents")
                                + _build_from("cyril_vol47", "build_documents")
-                               + _build_from("chrysostom_lazarus", "build_documents")),
+                               + _build_from("chrysostom_lazarus", "build_documents")
+                               + _build_from("damascene_allies", "build_documents")),
     # Universal law outside the Code: Universi Dominici Gregis and its history (5.4), then
     # the popes' laws since 1947 (papal coverage plan, phase 3).
     "church-law": lambda: (_build_from("universal_law", "build_documents")

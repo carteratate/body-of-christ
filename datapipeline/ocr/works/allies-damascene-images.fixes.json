@@ -1,0 +1,467 @@
+[
+ {
+  "passage": "0001",
+  "find": "and * If",
+  "replace": "and 'If",
+  "why": "p. 1: an opening quotation mark read as '*'; checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "kings. * I",
+  "replace": "kings. 'I",
+  "why": "p. 2: an opening quotation mark read as '*'; checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "royal * David",
+  "replace": "royal David",
+  "why": "p. 2: the call mark of a note at the foot of the page (the note is left out); checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "saying, * and I was",
+  "replace": "saying, 'and I was",
+  "why": "p. 2: an opening quotation mark read as '*'; checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "uncircumscribed,*",
+  "replace": "uncircumscribed,",
+  "why": "p. 4: the call mark of a note at the foot of the page (the note is left out); checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": ": * Thou",
+  "replace": ": 'Thou",
+  "why": "p. 7: an opening quotation mark read as '*'; checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "again, * Overthrow",
+  "replace": "again, 'Overthrow",
+  "why": "p. 7: an opening quotation mark read as '*'; checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "staff.*",
+  "replace": "staff.",
+  "why": "p. 9: the call mark of a note at the foot of the page (the note is left out); checked against the page image."
+ },
+ {
+  "passage": "0008",
+  "find": "xai eiri T& &Kpov TTjs pdj3dov. another.",
+  "replace": "another.",
+  "why": "p. 9: a note at the foot of the page in Greek, read into the text after the page break; it is left out (rule E). Checked against the page image."
+ },
+ {
+  "passage": "0008",
+  "continues": true,
+  "why": "p. 10: the sentence runs on from the passage before; no new paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "God,*",
+  "replace": "God,",
+  "why": "p. 12: the call mark of a note at the foot of the page (the note is left out); checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "circumscribed,*",
+  "replace": "circumscribed,",
+  "why": "p. 14: the call mark of a note at the foot of the page (the note is left out); checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "one.*",
+  "replace": "one.",
+  "why": "p. 25: the call mark of a note at the foot of the page (the note is left out); checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "* I",
+  "replace": "'I",
+  "why": "p. 26: an opening quotation mark read as '*'; checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "Apostles: * ' If you",
+  "replace": "Apostles: ' If you",
+  "why": "p. 26: the call mark of a note at the foot of the page (the note is left out); checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "says, * In",
+  "replace": "says, 'In",
+  "why": "p. 27: an opening quotation mark read as '*'; checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "? *",
+  "replace": "?",
+  "why": "p. 28: the call mark of a note at the foot of the page (the note is left out); checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "grasshopper * of",
+  "replace": "grasshopper of",
+  "why": "p. 30: the call mark of a note at the foot of the page (the note is left out); checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "Lord,*",
+  "replace": "Lord,",
+  "why": "p. 33: the call mark of a note at the foot of the page (the note is left out); checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "St Basils Sermon",
+  "replace": "St Basil's Sermon",
+  "why": "p. 33: a heading set in italic, misread; checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "Holy Ghost.—\n\nChap, xviii.",
+  "replace": "Holy Ghost.—\n\nChap. xviii.",
+  "why": "p. 34: a heading set in italic, misread; checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "Leo*",
+  "replace": "Leo",
+  "why": "p. 43: the call mark of a note at the foot of the page (the note is left out); checked against the page image."
+ },
+ {
+  "passage": "0030",
+  "find": "wood.*",
+  "replace": "wood.",
+  "why": "p. 47: the call mark of a note at the foot of the page (the note is left out); checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "people, * Thou",
+  "replace": "people, 'Thou",
+  "why": "p. 49: an opening quotation mark read as '*'; checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "said, * Thou",
+  "replace": "said, 'Thou",
+  "why": "p. 49: an opening quotation mark read as '*'; checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "Church.*",
+  "replace": "Church.",
+  "why": "p. 51: the call mark of a note at the foot of the page (the note is left out); checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "teachers. * If",
+  "replace": "teachers. 'If",
+  "why": "p. 52: an opening quotation mark read as '*'; checked against the page image."
+ },
+ {
+  "passage": "0037",
+  "find": "being,*",
+  "replace": "being,",
+  "why": "p. 57: the call mark of a note at the foot of the page (the note is left out); checked against the page image."
+ },
+ {
+  "passage": "0044",
+  "find": "blood.' * Render,",
+  "replace": "blood.' 'Render,",
+  "why": "p. 69: an opening quotation mark read as '*'; checked against the page image."
+ },
+ {
+  "passage": "0044",
+  "find": ": * the",
+  "replace": ": the",
+  "why": "p. 69: the call mark of a note at the foot of the page (the note is left out); checked against the page image."
+ },
+ {
+  "passage": "0044",
+  "find": "organisation\n\nπολιτικὴ εὐπραγία; 17 5£",
+  "replace": "organisation",
+  "why": "p. 69: the first line of a note at the foot of the page in Greek, kept as a paragraph; it is left out (rule E). Checked against the page image."
+ },
+ {
+  "passage": "0045",
+  "find": "5i5acr/caXwr. X^crr/ot/cT) ^0o5os tffTiv avrij. belongs",
+  "replace": "belongs",
+  "why": "p. 70: a note at the foot of the page in Greek, read into the text after the page break; it is left out (rule E). Checked against the page image."
+ },
+ {
+  "passage": "0045",
+  "continues": true,
+  "why": "p. 70: the sentence runs on from the passage before; no new paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0046",
+  "find": "says, * And",
+  "replace": "says, 'And",
+  "why": "p. 71: an opening quotation mark read as '*'; checked against the page image."
+ },
+ {
+  "passage": "0047",
+  "find": "image. * Look,'",
+  "replace": "image. 'Look,'",
+  "why": "p. 72: an opening quotation mark read as '*'; checked against the page image."
+ },
+ {
+  "passage": "0047",
+  "find": "Moses, * and make",
+  "replace": "Moses, 'and make",
+  "why": "p. 72: an opening quotation mark read as '*'; checked against the page image."
+ },
+ {
+  "passage": "0048",
+  "find": "passions.*",
+  "replace": "passions.",
+  "why": "p. 74: the call mark of a note at the foot of the page (the note is left out); checked against the page image."
+ },
+ {
+  "passage": "0049",
+  "find": "* Brethren,",
+  "replace": "'Brethren,",
+  "why": "p. 76: an opening quotation mark read as '*'; checked against the page image."
+ },
+ {
+  "passage": "0051",
+  "find": ": * On",
+  "replace": ": 'On",
+  "why": "p. 79: an opening quotation mark read as '*'; checked against the page image."
+ },
+ {
+  "passage": "0052",
+  "find": ": * Behold",
+  "replace": ": 'Behold",
+  "why": "p. 81: an opening quotation mark read as '*'; checked against the page image."
+ },
+ {
+  "passage": "0053",
+  "find": "IMAGES.*",
+  "replace": "IMAGES.",
+  "why": "p. 83: the call mark of a note at the foot of the page (the note is left out); checked against the page image."
+ },
+ {
+  "passage": "0054",
+  "find": "loss.*",
+  "replace": "loss.",
+  "why": "p. 84: the call mark of a note at the foot of the page (the note is left out); checked against the page image."
+ },
+ {
+  "passage": "0054",
+  "find": "what had been said. Blessed Anastasius",
+  "replace": "what had been said.\n\nBlessed Anastasius",
+  "why": "p. 85: the testimony's heading opens a paragraph of its own; the clean-up ran it on from the page before. Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "to Caesar, Bring me",
+  "replace": "to Caesar, 'Bring me",
+  "why": "p. 88: the opening quotation mark, left out in correction; checked against the page image."
+ },
+ {
+  "passage": "0057",
+  "find": "Theodore ^Eliotes",
+  "replace": "Theodore Æliotes",
+  "why": "p. 90: the ligature Æ misread. Checked against the page image."
+ },
+ {
+  "passage": "0059",
+  "find": "nature,*",
+  "replace": "nature,",
+  "why": "p. 94: the call mark of a note at the foot of the page (the note is left out); checked against the page image."
+ },
+ {
+  "passage": "0061",
+  "find": "spiritual *",
+  "replace": "spiritual",
+  "why": "p. 96: the call mark of a note at the foot of the page (the note is left out); checked against the page image."
+ },
+ {
+  "passage": "0065",
+  "find": "Godhead,*",
+  "replace": "Godhead,",
+  "why": "p. 102: the call mark of a note at the foot of the page (the note is left out); checked against the page image."
+ },
+ {
+  "passage": "0065",
+  "find": "then we are\n\nde6rr]Ti yap Kdff VTrocrracnv TjvuTai, Kai dvo 0u(rets iv\n\nffjutiv (rw/x,art rou xpiOToP, r)vo}/j.ei>ai K.a.6' vw",
+  "replace": "then we are",
+  "why": "p. 102: a note at the foot of the page in Greek, kept as two paragraphs; it is left out (rule E). Checked against the page image."
+ },
+ {
+  "passage": "0066",
+  "find": "s, /ecu T&V dvo <pvo~eo}v \\j^f.riyo^v, rov crw/mroj, TT}S OeoTTjTos, Tr^eu^tari/ccDs'/xaAXoi' 5r) d/J.<f>oiv /car' ti/jifiu'ov Ka TauTi^6fj.fvoi ' v<pi(TTd/j.e6a. yap irporov, Kai Tore cvovfjicda ' d\\a Kara avvava. Kpaffiv TOV crw/j-aros Kai d't/^aros. united",
+  "replace": "united",
+  "why": "p. 103: a note at the foot of the page in Greek, read into the text after the page break; it is left out (rule E). Checked against the page image."
+ },
+ {
+  "passage": "0066",
+  "continues": true,
+  "why": "p. 103: the sentence runs on from the passage before; no new paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0070",
+  "find": "holy mountain/ The",
+  "replace": "holy mountain.' The",
+  "why": "p. 110: a closing quotation mark misread. Checked against the page image."
+ },
+ {
+  "passage": "0071",
+  "find": "world. * See,'",
+  "replace": "world. 'See,'",
+  "why": "p. 111: an opening quotation mark read as '*'; checked against the page image."
+ },
+ {
+  "passage": "0073",
+  "find": "* Thou",
+  "replace": "'Thou",
+  "why": "p. 112: an opening quotation mark read as '*'; checked against the page image."
+ },
+ {
+  "passage": "0073",
+  "find": "* Give",
+  "replace": "'Give",
+  "why": "p. 113: an opening quotation mark read as '*'; checked against the page image."
+ },
+ {
+  "passage": "0073",
+  "find": "faith. * He",
+  "replace": "faith. He",
+  "why": "p. 114: the call mark of a note at the foot of the page (the note is left out); checked against the page image."
+ },
+ {
+  "passage": "0073",
+  "find": "God's/ how",
+  "replace": "God's,' how",
+  "why": "p. 113: a closing quotation mark misread. Checked against the page image."
+ },
+ {
+  "passage": "0074",
+  "find": "promise.*",
+  "replace": "promise.",
+  "why": "p. 115: the call mark of a note at the foot of the page (the note is left out); checked against the page image."
+ },
+ {
+  "passage": "0074",
+  "find": "Repetition (41). TESTIMONY OF ANCIENT",
+  "replace": "Repetition (41).\n\nTESTIMONY OF ANCIENT",
+  "why": "p. 116: the heading opens a paragraph of its own; the clean-up ran it on from the translator's note on p. 115. Checked against the page image."
+ },
+ {
+  "passage": "0077",
+  "find": "likenesses of their originals. The same, from his Poem",
+  "replace": "likenesses of their originals.\n\nThe same, from his Poem",
+  "why": "p. 121: the testimony's heading opens a paragraph of its own; the clean-up ran it on from the page before. Checked against the page image."
+ },
+ {
+  "passage": "0077",
+  "find": "Answer. — Chap,\n\nxxxviii.",
+  "replace": "Answer. — Chap.\n\nxxxviii.",
+  "why": "p. 120: a heading set in italic, misread; checked against the page image."
+ },
+ {
+  "passage": "0077",
+  "find": "David, and Absalom?",
+  "replace": "David, and Absalom.'",
+  "why": "p. 121: a heading set in italic, misread; checked against the page image."
+ },
+ {
+  "passage": "0077",
+  "find": "the Emperor Theodosius\"",
+  "replace": "the Emperor Theodosius.'",
+  "why": "p. 121: a heading set in italic, misread; checked against the page image."
+ },
+ {
+  "passage": "0077",
+  "find": "from his ' Treasures!",
+  "replace": "from his ' Treasures.'",
+  "why": "p. 121: a heading set in italic, misread; checked against the page image."
+ },
+ {
+  "passage": "0078",
+  "find": "Abraham,*",
+  "replace": "Abraham,",
+  "why": "p. 123: the call mark of a note at the foot of the page (the note is left out); checked against the page image."
+ },
+ {
+  "passage": "0078",
+  "find": "the likeness is the man. Eusebius Pamphilius",
+  "replace": "the likeness is the man.\n\nEusebius Pamphilius",
+  "why": "p. 123: the testimony's heading opens a paragraph of its own; the clean-up ran it on from the page before. Checked against the page image."
+ },
+ {
+  "passage": "0078",
+  "find": "on the ' Son! it.",
+  "replace": "on the ' Son,' ii.",
+  "why": "p. 122: a heading set in italic, misread; checked against the page image."
+ },
+ {
+  "passage": "0078",
+  "find": "the Colossians!",
+  "replace": "the Colossians.'",
+  "why": "p. 122: a heading set in italic, misread; checked against the page image."
+ },
+ {
+  "passage": "0078",
+  "find": "Hebrews! — Chap. xvii.",
+  "replace": "Hebrews.' — Chap. xvii.",
+  "why": "p. 122: a heading set in italic, misread; checked against the page image."
+ },
+ {
+  "passage": "0078",
+  "find": "Oak of Mambre?",
+  "replace": "Oak of Mambre.'",
+  "why": "p. 123: a heading set in italic, misread; checked against the page image."
+ },
+ {
+  "passage": "0078",
+  "find": "Monument to Christ?",
+  "replace": "Monument to Christ.'",
+  "why": "p. 123: a heading set in italic, misread; checked against the page image."
+ },
+ {
+  "passage": "0081",
+  "find": "Book L Chap, xviii., on the Emperor Con-",
+  "replace": "Book I. Chap. xviii., on the Emperor Con-",
+  "why": "p. 126: a heading set in italic, misread; checked against the page image."
+ },
+ {
+  "passage": "0081",
+  "find": "Stephen Bostr ernes",
+  "replace": "Stephen Bostrenus",
+  "why": "p. 126: a heading set in italic, misread; checked against the page image."
+ },
+ {
+  "passage": "0090",
+  "find": "not the rock alone. Jerome, Priest of Jerusalem",
+  "replace": "not the rock alone.\n\nJerome, Priest of Jerusalem",
+  "why": "p. 140: the testimony's heading opens a paragraph of its own; the clean-up ran it on from the page before. Checked against the page image."
+ },
+ {
+  "passage": "0090",
+  "find": "Severtanus of the Gabali",
+  "replace": "Severianus of the Gabali",
+  "why": "p. 139: a heading set in italic, misread; checked against the page image."
+ },
+ {
+  "passage": "0090",
+  "find": "Fourth Homily. — 4 Moses",
+  "replace": "Fourth Homily. — 'Moses",
+  "why": "p. 139: an opening quotation mark read as '4'. Checked against the page image."
+ },
+ {
+  "passage": "0091",
+  "find": "Faith * makes",
+  "replace": "Faith makes",
+  "why": "p. 141: the call mark of a note at the foot of the page (the note is left out); checked against the page image."
+ },
+ {
+  "passage": "0091",
+  "find": "Mount Thaumaslus",
+  "replace": "Mount Thaumastus",
+  "why": "p. 140: a heading set in italic, misread; checked against the page image."
+ }
+]
