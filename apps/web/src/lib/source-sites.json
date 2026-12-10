@@ -258,6 +258,11 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "8582ded9-87e8-5c26-a334-82dcbce41ff9",
+     "title": "Dialogues",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "44fd52c3-fdef-518e-a463-a3273f39764c",
      "title": "Dubious or Spurious Writings",
      "collection": "church-fathers"
@@ -573,6 +578,11 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "f70693e9-e932-53cd-9447-a3456e8147f8",
+     "title": "Letters Attributed to Sulpicius Severus",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "ffd7d4c3-305f-5935-992b-b88a0d379435",
      "title": "Letters of Athanasius",
      "collection": "church-fathers"
@@ -600,6 +610,11 @@
     {
      "document_id": "fd809b86-2e8b-585d-943f-9a2f389eb28e",
      "title": "Letters of Leo the Great",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "3b342bf7-959d-554f-adf0-09815253906c",
+     "title": "Letters of Sulpicius Severus",
      "collection": "church-fathers"
     },
     {
@@ -1158,6 +1173,11 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "80f9c905-264e-598c-8e55-9751e5f11960",
+     "title": "The Life of St. Martin",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "841b4e0a-225f-5090-a4c0-36d8bf1a2f63",
      "title": "The Martyrdom of Ignatius",
      "collection": "church-fathers"
@@ -1205,6 +1225,11 @@
     {
      "document_id": "69c74a98-bd14-5b68-9dbe-9758cd8ac257",
      "title": "The Resurrection of the Dead",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "7f8a846e-2192-584e-b306-1e1effc1f83d",
+     "title": "The Sacred History",
      "collection": "church-fathers"
     },
     {

@@ -791,6 +791,21 @@ Sources: Quasten vol. I, read in the Spanish edition, *Patrología* I (BAC 1961;
 
 **Texts.** The Apology survives complete only in the Syriac (translated about 350; the Sinai manuscript of the sixth or seventh century), and in Greek as reworked into the romance of Barlaam and Joasaph, which Dölger gives to John Damascene (Quasten p. 193); papyrus fragments of the original Greek cover chapters 5-6 and 15-16. The Syriac is built; the Barlaam Greek is not (one copy; provisional, 7 Dec 2026).
 
+## Addendum (5.6a part 2, 7 Dec 2026): Sulpicius Severus (NPNF2-11)
+
+Sources: Quasten vol. IV (ed. Di Berardino), read in the Spanish edition, *Patrología* III (BAC 1981; archive.org `QUASTENPatrologiaIII`), Sulpicius Severus, pp. 654-661, and Pelagius's works, pp. 561-563 (after G. Greshake, *Gnade als konkrete Freiheit*, Mainz 1972, pp. 311-312); Roberts's account in the volume.
+
+**Rule A.** Sulpicius was born about 360, baptized perhaps about 389, and died between 420 and 425 (Quasten pp. 654-655): an adult convert, every surviving work written after his baptism (the Life of Martin 397, the letters 397-398, the Chronicle not finished before 404, the Dialogues after the Life). Gennadius (De vir. ill. 19) reports that late in life he kept silence as penance for having supported heretics (Roberts: the Pelagians); Quasten calls the report impossible to check, doubted by historians and apparently legendary, and no council or pope names him. Include.
+
+| Work | Result | Basis |
+|---|---|---|
+| The Life of St. Martin, the three letters, the Dialogues, the Sacred History (Chronicle) | include, genuine | Quasten pp. 655-661 |
+| Doubtful Letters III to VII (to Paul the bishop twice, to an unknown person twice, to Salvius) | include, as Pseudo-Sulpicius Severus, pseudonymous | spurious (Halm; Quasten p. 655: "otras siete cartas que le atribuye J. Clericus son espurias"); unknown writers, presumed in communion |
+| Doubtful Letter II, to Claudia, on virginity (Halm, CSEL 1, 224-250) | exclude (limit 1) | Pelagius's: "Epistula de virginitate: CSEL 1, 224-250" among his certain works (Quasten pp. 562-563, after Greshake; so Plinval) |
+| Doubtful Letter I, to Claudia, on the Last Judgment (CSEL 1, 219-223) | exclude (limit 1) | among the writings close to Pelagius: "Epistula ad Claudiam: CSEL 1, 219-233 [sic]" (Quasten p. 563, after Greshake) |
+
+Pelagius and Caelestius were condemned by name by Pope Zosimus's *Epistula tractoria* (418). Carter decided on 7 Dec 2026 that any of the seven letters scholarship gives to Pelagius or his circle leaves, the rest labelled Pseudo-Sulpicius.
+
 ## Files
 
 - `datapipeline/registry/rule_a_R1.json`: 216 entries, as described above, and 16 more for Cyprian's correspondents since 3.1 (232).

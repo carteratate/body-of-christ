@@ -477,6 +477,10 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
         "authority", "Its view that good will can begin in us before grace helps it was not "
                      "adopted by the Church: the Second Council of Orange (529) taught that "
                      "even the beginning of faith is God's gift."),),
+    # 5.6a: the letters transmitted under Sulpicius's name (the header names
+    # Pseudo-Sulpicius), as Ephrem's dialogue poems.
+    "Not by Sulpicius Severus: letters later transmitted under his name.": (caution(
+        "authorship", "Letters later transmitted among the works of Sulpicius Severus."),),
     # 5.6a: ANF IX (the header names Anonymous), as the Acts of Justin.
     "The record of the martyrs' trial at Carthage, 17 July 180.": (overview(
         "The record of the martyrs' trial at Carthage, 17 July 180."),),

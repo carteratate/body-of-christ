@@ -82,6 +82,7 @@ ITEM = "5.6a"
 # NPNF1-10's four homilies put back (Chrysostom) took rm-19901 to rm-19999.
 # The follow-up correcting Basil's mislabelled Letters 348, 342 and 347 took rm-21201 to rm-21299.
 # NPNF2-11 (Vincent of Lérins and John Cassian, 5.6a part 2) took rm-20801 to rm-21199.
+# Sulpicius Severus (NPNF2-11's first part) took rm-21301 to rm-21599.
 # ANF IX's Aristides and Scillitan martyrs (5.6a) take rm-21601 to rm-21699.
 IDS = ((21601, 21699),)
 COLLECTION = "church-fathers"
@@ -126,6 +127,15 @@ R1_CHRYSOSTOM_112 = R1_ADDENDUM.replace("(Basil)", "(Chrysostom, NPNF1-12)")
 R1_CHRYSOSTOM_113 = R1_ADDENDUM.replace("(Basil)", "(Chrysostom, NPNF1-13)")
 R1_CHRYSOSTOM_114 = R1_ADDENDUM.replace("(Basil)", "(Chrysostom, NPNF1-14)")
 R1_ATHANASIUS = R1_ADDENDUM.replace("(Basil)", "(Athanasius, NPNF2-04)")
+R1_SULPICIUS = R1_ADDENDUM.replace("(Basil)", "(Sulpicius Severus, NPNF2-11)")
+T_PELAGIUS = ("Removed because scholars assign this letter to Pelagius or his circle, whom the "
+              "Church condemned by name, and TheoCorpus leaves out every work of an author "
+              "it has condemned by name.")
+# Pope Zosimus's Epistula tractoria (418), after the Council of Carthage, condemning
+# Pelagius and Caelestius by name. Its day is not known: the date is the month's first.
+ZOSIMUS = {"issuer": "Pope Zosimus", "date": "0418-06-01",
+           "act": "Epistula tractoria, condemning Pelagius and Caelestius by name",
+           "citation": "Denzinger-Hünermann 231"}
 R1_ANF09 = R1_ADDENDUM.replace("(Basil)", "(Aristides and the Scillitan martyrs, ANF IX)")
 QUASTEN_I = "Quasten, Patrología I (BAC 1961)"
 R1_AUGUSTINE_101 = R1_ADDENDUM.replace("(Basil)", "(Augustine, NPNF1-01)")
@@ -287,6 +297,23 @@ EXCLUDED = {
 # Whole documents 5.6a builds only to record them as left out, by source key: (reason,
 # detail, tombstone, Church act).
 EXCLUDED_DOCUMENTS = {
+    # NPNF2-11's doubtful letters of Sulpicius Severus: the two to his sister Claudia are
+    # Pelagius's and his circle's (Quasten, after Greshake), left out under rule A, limit 1
+    # (Carter, 7 Dec 2026).
+    "church-fathers/npnf211.xml#ii.v.ii": (
+        "rule-a", "Rule A, limit 1: the letter to Claudia on virginity, transmitted among "
+                  "Sulpicius Severus's doubtful letters (Halm, CSEL 1, 224-250), is among "
+                  "Pelagius's certain works (Quasten, Patrología III (BAC 1981), pp. 562-563, "
+                  "after Greshake, Gnade als konkrete Freiheit (1972), pp. 311-312; Plinval). "
+                  f"Left out by Carter's decision of 7 Dec 2026 ({R1_SULPICIUS}).",
+        T_PELAGIUS, ZOSIMUS),
+    "church-fathers/npnf211.xml#ii.v.i": (
+        "rule-a", "Rule A, limit 1: the letter to Claudia on the Last Judgment, transmitted "
+                  "among Sulpicius Severus's doubtful letters (Halm, CSEL 1, 219-223), is "
+                  "among the writings close to Pelagius (Quasten, Patrología III (BAC 1981), "
+                  "p. 563, after Greshake, Gnade als konkrete Freiheit (1972), pp. 311-312). "
+                  f"Left out by Carter's decision of 7 Dec 2026 ({R1_SULPICIUS}).",
+        T_PELAGIUS, ZOSIMUS),
     "church-fathers/npnf204.xml#ix.ii": (
         "rule-a", "Rule A: Eusebius of Caesarea's letter to his church on the Council of "
                   "Nicaea. The Second Council of Nicaea calls him a patron of Arius's heresy, "
@@ -374,6 +401,35 @@ RULE_A = {
         **_DOCTOR_RULE_A,
         "decision_basis": "John of Damascus is a Doctor of the Church: limit 2 passes his "
                           f"works whatever their date ({R1_HILARY})."},
+    # NPNF2-11 (5.6a part 2): Sulpicius Severus, baptized about 389, wrote every work here
+    # after it (397 to about 404). Gennadius's report that he was drawn to the Pelagians (or
+    # the Priscillianists) and did penance in silence is unverifiable (Quasten); no act
+    # condemns him. The seven doubtful letters are by unknown writers, presumed in
+    # communion, but for the two to Claudia, Pelagian, left out (`EXCLUDED_DOCUMENTS`).
+    **{f"church-fathers/npnf211/{div}": {
+        "applies": True, "communion_start": "0389-01-01", "communion_end": None,
+        "work_date": date, "chronology_source": f"{QUASTEN_III}, Sulpicius Severus, pp. 654-661",
+        "church_acts": [], "decision": "include",
+        "decision_basis": "Sulpicius Severus was baptized about 389 and wrote this work "
+                          "after it (Quasten, pp. 654-655); Gennadius's report that late in "
+                          "life he did penance in silence for supporting heretics is, Quasten "
+                          "says, unverifiable and probably legendary, and no council or pope "
+                          f"condemns him ({R1_SULPICIUS})."}
+       for div, date in (("ii.ii", "0397-01-01"), ("ii.iii", "0397-01-01"), ("ii.iv", None),
+                         ("ii.vi", "0404-01-01"))},
+    "church-fathers/npnf211/ii.v": {
+        **_PRESUMED,
+        "decision_basis": "Letters transmitted under Sulpicius Severus's name and judged "
+                          "spurious (Halm; Quasten, p. 655), by unknown writers, presumed in "
+                          "communion (Decision log, Unknown authors); the two to Claudia, "
+                          f"Pelagian, are left out whole ({R1_SULPICIUS})."},
+    **{f"church-fathers/npnf211/{div}": {
+        "applies": True, "communion_start": None, "communion_end": None,
+        "work_date": None, "chronology_source": f"{QUASTEN_III}, pp. 562-563",
+        "church_acts": [{**ZOSIMUS, "effect": "condemn"}], "decision": "exclude",
+        "decision_basis": "Assigned to Pelagius or his circle (Quasten, after Greshake), "
+                          f"condemned by name (Carter, 7 Dec 2026; {R1_SULPICIUS})."}
+       for div in ("ii.v.i", "ii.v.ii")},
     # NPNF2-11 (5.6a part 2): Vincent of Lérins and John Cassian, both in communion when
     # they wrote, and venerated as saints; no council or pope condemns either by name or
     # any of these works. The Gelasian Decree's list, which names Cassian, does not count
@@ -1075,6 +1131,8 @@ TRANSLATORS = {"anf09.xml#xiii": "D. M. Kay",
                "npnf209.xml#ii.vi.ii": "H. F. Stewart",
                "npnf209.xml#iii.iv": "S. D. F. Salmond",
                # NPNF2-11: each part's title page.
+               **{f"npnf211.xml#{k}": "Alexander Roberts"
+                  for k in ("ii.ii", "ii.iii", "ii.iv", "ii.v", "ii.v.i", "ii.v.ii", "ii.vi")},
                "npnf211.xml#iii": "C. A. Heurtley",
                **{f"npnf211.xml#{k}": "Edgar C. S. Gibson" for k in ("iv.iii", "iv.iv", "iv.vii")}}
 # A volume's shared facts where its only row is a built work's, whose own facts differ

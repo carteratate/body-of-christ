@@ -310,8 +310,26 @@ NPNF_WORKS = {
     ),
     # 5.6a part 2: Vincent of Lérins and John Cassian (NPNF2-11, 1894). The editors'
     # introduction to the Commonitory and their three appendices, Gibson's prolegomena, and
-    # the life and works of Sulpicius Severus at the front of the volume are not read.
+    # Roberts's account of Sulpicius's life and writings (ii.i) are not read.
     npnf211.FILE: (
+        # Sulpicius Severus (Roberts's translation): the Life of St. Martin, the three
+        # letters, the Dialogues and the Sacred History. The seven doubtful letters are
+        # Pseudo-Sulpicius; the two to Claudia, Pelagius's and his circle's, are built to be
+        # left out whole (`scripts/npnf_registry.EXCLUDED_DOCUMENTS`; Carter, 7 Dec 2026).
+        # Roberts's account of the life and writings (ii.i) is not read.
+        NpnfWork("ii.ii", "Sulpicius Severus", "The Life of St. Martin", style="cassian"),
+        NpnfWork("ii.iii", "Sulpicius Severus", "Letters of Sulpicius Severus", letters=True,
+                 style="cassian"),
+        NpnfWork("ii.iv", "Sulpicius Severus", "Dialogues", style="cassian",
+                 groups=npnf211.DIALOGUE_GROUPS),
+        NpnfWork("ii.v", "Pseudo-Sulpicius Severus", "Letters Attributed to Sulpicius Severus",
+                 skip=frozenset({"ii.v.i", "ii.v.ii"}), letters=True, style="cassian"),
+        NpnfWork("ii.v.i", "Pseudo-Sulpicius Severus",
+                 "A Letter to His Sister Claudia, Concerning the Last Judgment", style="cassian"),
+        # Pelagius's, among his certain works (Quasten, after Greshake): credited to him.
+        NpnfWork("ii.v.ii", "Pelagius",
+                 "A Letter to His Sister Claudia, Concerning Virginity", style="cassian"),
+        NpnfWork("ii.vi", "Sulpicius Severus", "The Sacred History", style="cassian"),
         NpnfWork("iii", "Vincent of Lérins", "The Commonitory",
                  skip=frozenset({"iii.i", "iii.xxxv", "iii.xxxvi", "iii.xxxvii"}),
                  style="cassian"),

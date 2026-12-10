@@ -134,6 +134,13 @@ FATHERS_DATES = {
     # NPNF2-11 (5.6a part 2): Quasten vol. IV, read in the Spanish edition (Patrología III,
     # BAC 1981). The Institutes come before the Conferences, whose first part followed
     # Castor's death in 425 or 426; the second was finished in 427, the third in 428-429.
+    # Sulpicius Severus: Quasten dates the Life, the letters and the Chronicle; the
+    # Dialogues he does not.
+    _CF + "npnf211/ii.ii": (397, "397; published 400", "III (Spanish), Sulpicius Severus, "
+                            "p. 657"),
+    _CF + "npnf211/ii.iii": (397, "397 and 398", "III (Spanish), Sulpicius Severus, p. 659"),
+    _CF + "npnf211/ii.vi": (404, "finished 404 or later", "III (Spanish), Sulpicius Severus, "
+                            "p. 656"),
     _CF + "npnf211/iii": (434, "434", "III (Spanish), Vincent of Lérins, p. 663"),
     _CF + "npnf211/iv.iii": (420, "between 420 and 426", "III (Spanish), John Cassian, "
                              "pp. 616-619"),
@@ -423,6 +430,9 @@ FATHERS_GENRES = {
     **{_CF + k: "letter" for k in _LETTER},
     _CF + "npnf206/v": "letter",
     **{_CF + f"npnf211/{k}": "treatise" for k in ("iii", "iv.iii", "iv.iv", "iv.vii")},
+    **{_CF + f"npnf211/{k}": "letter" for k in ("ii.iii", "ii.v")},
+    _CF + "npnf211/ii.iv": "treatise",
+    **{_CF + f"npnf211/{k}": "other" for k in ("ii.ii", "ii.vi")},
     _CF + "anf09/xiii": "treatise",
     _CF + "anf09/xiv": "other",
     **{_CF + f"npnf206/vi.{k}": "treatise" for k in ("iv", "v", "vi", "vii", "viii", "ix")},
@@ -595,6 +605,8 @@ TRANSLATION_BY_KEY = {
        for k in ("v", "vi.i", "vi.ii", "vi.iii", "vi.iv", "vi.v", "vi.vi", "vi.vii", "vi.viii",
                  "vi.ix", "vii")},
     # NPNF2-11 (5.6a part 2): each part's title page.
+    **{f"church-fathers/npnf211.xml#{k}": "Alexander Roberts (1894)"
+       for k in ("ii.ii", "ii.iii", "ii.iv", "ii.v", "ii.v.i", "ii.v.ii", "ii.vi")},
     "church-fathers/npnf211.xml#iii": "C. A. Heurtley (1894)",
     **{f"church-fathers/npnf211.xml#{k}": "Edgar C. S. Gibson (1894)"
        for k in ("iv.iii", "iv.iv", "iv.vii")},
