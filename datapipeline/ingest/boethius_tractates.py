@@ -68,21 +68,21 @@ class Tractate:
 
 # In the order printed. The years are Quasten's (Patrología IV, ed. Di Berardino, BAC
 # 2000, p. 257): Against Eutyches and Nestorius after Pope Symmachus's Roman synod
-# of 512, Tractates I to III shortly before 523, De fide catholica undated. Tractates II
+# of 512, Tractates I to III shortly before 523 (no year), De fide catholica undated. Tractates II
 # and III print an address ("To John the Deacon", "From the same to the same") but no
 # preface, so it is not a label.
 TRACTATES = (
     Tractate("trinity", "The Trinity Is One God Not Three Gods",
              "INCIPIT LIBER QVOMODO", "THE TRINITY IS ONE GOD NOT THREE GODS",
-             "To his father-in-law, Quintus Aurelius Memmius Symmachus", 522),
+             "To his father-in-law, Quintus Aurelius Memmius Symmachus", None),
     Tractate("father-son-spirit",
              "Whether Father, Son, and Holy Spirit May Be Substantially Predicated of the "
              "Divinity",
-             "AD IOHANNEM DIACONVM", "ANICIUS MANLIUS SEVERINUS BOETHIUS", None, 522),
+             "AD IOHANNEM DIACONVM", "ANICIUS MANLIUS SEVERINUS BOETHIUS", None, None),
     Tractate("how-substances-are-good",
              "How Substances Can Be Good in Virtue of Their Existence without Being "
              "Absolute Goods",
-             "ITEM EIVSDEM", "FROM THE SAME TO THE SAME", None, 522),
+             "ITEM EIVSDEM", "FROM THE SAME TO THE SAME", None, None),
     Tractate("catholic-faith", "On the Catholic Faith",
              "DE FIDE CATHOLICA", "ON THE CATHOLIC FAITH[43]", None, None),
     Tractate("eutyches-nestorius", "A Treatise against Eutyches and Nestorius",
@@ -189,9 +189,9 @@ def build_document(t: Tractate, lines: list[str]) -> Document:
             passages.append(Passage(
                 content=body, anchor=anchor, chapter_key=chapter_key,
                 chapter_label=section.label, position=len(passages), unit_label=None,
-                reference=piece_reference(
-                    t.title if section.label == t.title else f"{t.title}, {section.label}",
-                    None, None, k, len(pieces))))
+                metadata={"source_file": FILE},
+                reference=piece_reference(f"{t.title}, {section.label}", None, None,
+                                          k, len(pieces))))
     return Document(
         id=did, collection=SOURCE, title=t.title, author=AUTHOR, year=t.year,
         translation=TRANSLATION,

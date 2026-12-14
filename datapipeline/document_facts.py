@@ -351,7 +351,7 @@ FATHERS_DATES = {
     # 512 took up; the first three belong to the Theopaschite controversy, shortly before
     # 523; De fide catholica, whose attribution is disputed, is not dated.
     **{f"{_CF}boethius-tractates-pg13316-txt/{slug}": (
-        522, "shortly before 523", "Quasten, Patrología IV (BAC 2000), p. 257")
+        None, "shortly before 523", "Quasten, Patrología IV (BAC 2000), p. 257")
        for slug in ("trinity", "father-son-spirit", "how-substances-are-good")},
     _CF + "boethius-tractates-pg13316-txt/eutyches-nestorius": (
         512, "about 512", "Quasten, Patrología IV (BAC 2000), p. 257"),
