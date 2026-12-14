@@ -14,8 +14,8 @@ discourses' number lines are; the Preface's own heading likewise, while Salvian'
 under it stays. Sanford's introduction, her page-foot notes and their calls, and the
 contents' summaries of the books are left out (rule G). The printed dash, which Pearse types
 as four hyphens, is set as one ("—"). Paragraphs pack into passages up to `MAX_CHARS`, as
-Cyril's do. The work breaks off in Book VIII, as every manuscript does; a document note
-says so.
+Cyril's do. The surviving text breaks off in Book VIII (whether the rest was lost or never
+written, Sanford leaves open); a document note says so.
 """
 from __future__ import annotations
 
