@@ -321,11 +321,18 @@ def build_document(data: dict | None = None) -> Document:
             first = (group.lemma + group.paras)[0][0]
             unit = (chapter_key if g == 1
                     else make_anchor(SLUG, section.key, f"{first.source}-{first.n}"))
+            joined, cursor, named = "\n\n".join(body), 0, {}
             for k, content in enumerate(pieces, 1):
-                # A later piece is named by the first of the group's paragraphs it holds.
-                opening = content.split("\n\n", 1)[0]
-                at = next(i for i, t in enumerate(body, 1) if t.startswith(opening))
-                anchor = unit if k == 1 else f"{unit}{PIECE_MARK}p{at}"
+                # A later piece is named by the paragraph its opening falls in, numbered on
+                # a repeat (a cut inside one paragraph), as the other scan adapters do.
+                found = joined.find(content[:80], cursor)
+                if found < 0:
+                    raise ValueError(f"{cite}: piece {k} not found in its group")
+                cursor = found + 1
+                at = joined.count("\n\n", 0, found) + 1
+                named[at] = named.get(at, 0) + 1
+                suffix = f"p{at}" + (f"-{named[at]}" if named[at] > 1 else "")
+                anchor = unit if k == 1 else f"{unit}{PIECE_MARK}{suffix}"
                 marks = [mark(a, b, level=1) for a, b in paragraphs(content)
                          if content[a:b] in heads]
                 passage = Passage(
