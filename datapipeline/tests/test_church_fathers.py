@@ -2157,6 +2157,13 @@ def test_npnf202_credits_each_quoted_document_to_its_writer(npnf202_docs):
     assert voiced["Answer of the Macedonians through Sophronius of Pompeiopolis"] == "rejected"
     assert "Letter of Ursacius and Valens to Julius" not in voiced
     assert all(v in ("condemned", "rejected") for v in voiced.values())
+    # Antioch's creeds of 341 carry Hilary's note with Socrates's name, not a voice
+    # (Carter, 13 Dec 2026); its canon carries neither.
+    antioch = [w for w in works.values() if w.author == "Council of Antioch (341)"]
+    assert sorted((w.title.split(" of the")[0], w.notes) for w in antioch) == [
+        ("Canon 18", None), ("First Creed", npnf202.ANTIOCH_341),
+        ("Second Creed", npnf202.ANTIOCH_341)]
+    assert not {w.title for w in antioch} & set(voiced)
 
 
 def test_npnf202_continuations_keep_their_chapter_title(npnf202_docs):

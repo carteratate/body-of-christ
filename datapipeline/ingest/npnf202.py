@@ -53,6 +53,10 @@ _CHAPTER = re.compile(r"^Chapter\s+([IVXLC]+)\.?")
 # of 347 (as NPNF2-04 credits the same letters), the Macedonian deputies' Nicene confession
 # Liberius accepted, and the canon of Antioch Socrates cites (Chalcedon received the
 # canons). Socrates's quotation of Acts 15 and the oracle found at Chalcedon stay his text.
+# The same council's two creeds of 341 carry a note, not a voice: the council is not
+# condemned, and its creeds are the ones Hilary defends (Carter, 13 Dec 2026, confirming
+# these calls).
+ANTIOCH_341 = "Quoted by Socrates; not a creed the Church adopted."
 QUOTES: tuple[Quote, ...] = (
     # ---------------------------------------------------------------- Socrates
     Quote('ii.iv.vi', 'p4', 'p9', 'Alexander of Alexandria', 'Encyclical Letter of Alexander of Alexandria to the Bishops of the Catholic Church'),
@@ -74,8 +78,8 @@ QUOTES: tuple[Quote, ...] = (
     Quote('ii.iv.xxvii', 'p3', 'p3', 'Constantine I', 'Letter of Constantine to Athanasius Threatening Deposition'),
     Quote('ii.iv.xxxiv', 'p2', 'p3', 'Constantine I', 'Letter of Constantine to the Bishops Convened at Tyre'),
     Quote('ii.v.iii', 'p2', 'p3', 'Constantine II', 'Letter of Constantine Caesar to the Church of Alexandria on the Return of Athanasius'),
-    Quote('ii.v.x', 'p4', 'p4', 'Council of Antioch (341)', 'First Creed of the Council of Antioch (341)', voice="condemned"),
-    Quote('ii.v.x', 'p7', 'p7', 'Council of Antioch (341)', 'Second Creed of the Council of Antioch (341), the Dedication Creed', voice="condemned"),
+    Quote('ii.v.x', 'p4', 'p4', 'Council of Antioch (341)', 'First Creed of the Council of Antioch (341)', note=ANTIOCH_341),
+    Quote('ii.v.x', 'p7', 'p7', 'Council of Antioch (341)', 'Second Creed of the Council of Antioch (341), the Dedication Creed', note=ANTIOCH_341),
     Quote('ii.v.xviii', 'p5', 'p5', 'Council of Antioch (342)', 'Fourth Creed of Antioch, Presented to Constans', voice="condemned"),
     Quote('ii.v.xix', 'p5', 'p14', 'Council of Antioch (344)', 'The Long Creed (Macrostich)', voice="condemned"),
     Quote('ii.v.xxi', 'p7', 'p7', 'Eusebius of Caesarea', 'Eusebius of Caesarea against Marcellus, from the Ecclesiastical Theology, Book I', voice="condemned"),

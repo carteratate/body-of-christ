@@ -4748,26 +4748,6 @@
   "collection": "church-fathers",
   "document_id": "ef7fc070-dae9-5ac1-8186-80c52d9b93a8",
   "title": "The Ecclesiastical History of Socrates Scholasticus",
-  "first_anchor": "ii.v.x/q-p4",
-  "last_anchor": "ii.v.x/q-p4",
-  "label": "First Creed of the Council of Antioch (341)",
-  "basis": "Socrates records it as history; its writer (Council of Antioch (341)) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
-  "voice": "condemned"
- },
- {
-  "collection": "church-fathers",
-  "document_id": "ef7fc070-dae9-5ac1-8186-80c52d9b93a8",
-  "title": "The Ecclesiastical History of Socrates Scholasticus",
-  "first_anchor": "ii.v.x/after-p4/q-p7",
-  "last_anchor": "ii.v.x/after-p4/q-p7",
-  "label": "Second Creed of the Council of Antioch (341), the Dedication Creed",
-  "basis": "Socrates records it as history; its writer (Council of Antioch (341)) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
-  "voice": "condemned"
- },
- {
-  "collection": "church-fathers",
-  "document_id": "ef7fc070-dae9-5ac1-8186-80c52d9b93a8",
-  "title": "The Ecclesiastical History of Socrates Scholasticus",
   "first_anchor": "ii.v.xviii/q-p5",
   "last_anchor": "ii.v.xviii/q-p5",
   "label": "Fourth Creed of Antioch, Presented to Constans",

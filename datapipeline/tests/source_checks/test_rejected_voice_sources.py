@@ -236,8 +236,6 @@ COUNTS = {
     # 9 Dec 2026).
     ("The Ecclesiastical History of Socrates Scholasticus", "ii.iv.xiv/q-p4"): 1,
     ("The Ecclesiastical History of Socrates Scholasticus", "ii.iv.xxvi/q-p3"): 1,
-    ("The Ecclesiastical History of Socrates Scholasticus", "ii.v.x/q-p4"): 1,
-    ("The Ecclesiastical History of Socrates Scholasticus", "ii.v.x/after-p4/q-p7"): 1,
     ("The Ecclesiastical History of Socrates Scholasticus", "ii.v.xviii/q-p5"): 1,
     ("The Ecclesiastical History of Socrates Scholasticus", "ii.v.xix/q-p5"): 3,
     ("The Ecclesiastical History of Socrates Scholasticus", "ii.v.xxx/q-p5"): 2,

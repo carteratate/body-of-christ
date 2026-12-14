@@ -46,6 +46,9 @@ class Quote:
     head_starts: str | None = None
     # The paragraph `starts` is in, when it is not `first` (a document under headings).
     opening: str | None = None
+    # The work's card note (`Work.notes`), for a creed the Church did not adopt that is not
+    # voiced: Antioch's of 341 in Socrates (Carter, 13 Dec 2026, as for Hilary's De Synodis).
+    note: str | None = None
 
 
 @dataclass
@@ -192,7 +195,8 @@ class QuotedDocuments:
                 last = split
         if q.ends:
             last = cut(last, False, q.ends)
-        return Quote(q.div, first, last, q.writer, q.title, q.voice, heads=tuple(heads))
+        return Quote(q.div, first, last, q.writer, q.title, q.voice, heads=tuple(heads),
+                     note=q.note)
 
     def _cut_quote(self, q: Quote, divs, parent_map) -> None:
         heads, origins, continues = self.heads, self.origins, self.continues
