@@ -10678,6 +10678,17 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/divinetrinitydog00pohluoft/divinetrinitydog00pohluoft_djvu.xml",
+  "sha256": "77ce5b08ce0c72b6dbd7a8d8fba7784bba6248b95d6f705bfc6051c0cae32d53",
+  "bytes": 6995491,
+  "url": "https://archive.org/download/divinetrinitydog00pohluoft/divinetrinitydog00pohluoft_djvu.xml",
+  "acquired": "2026-12-08",
+  "hashed_on": "2026-12-08",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/gardner-cell.xml",
   "sha256": "eba7c981f47f12c035ecaab2f89fad123574d7a9299a996163276abb193a08fb",
   "bytes": 236948,
