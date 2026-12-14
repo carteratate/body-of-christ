@@ -58,7 +58,9 @@ routing and React stay outside the runtime.
 - Explanations (`explanation_delta`) arrive after `done`; that is normal.
 - `onDone`'s `persisted: false` means the results are usable but not saved to history.
   `deliveryOutcome` is set only for focused searches; `undefined` means "not applicable".
-- Pass an `AbortController.signal` and abort on unmount.
+- Pass an `AbortController.signal` and abort when the owning runtime is disposed: page
+  unmount for the guest runtime, `AppShell` (sign-out, unmount, New Search) for the signed-in
+  one.
 
 ## AppContext
 
@@ -78,11 +80,12 @@ routing and React stay outside the runtime.
 
 `src/components/layout/AuthenticatedRouteShell.tsx` picks between `AppShell`
 (authenticated) and `GuestShell` by matching the pathname against its own
-`AUTHENTICATED_ROUTES` list. **A new authenticated route must be added to that list or
-it silently renders in the guest shell.**
+`AUTHENTICATED_ROUTES` list; the guest prefixes (`/guest`, `/search/guest`,
+`/reader/guest`) take `GuestShell`. **A new authenticated route must be added to that list,
+or it renders bare, without `AppShell` and its context.**
 
 Authenticated pages live at the bare path; the guest mirror is a sibling under
-`/guest/` or `/search/guest`. They share components via an `isGuest` prop rather than
+`/guest/`, `/search/guest` or `/reader/guest/`. They share components via an `isGuest` prop rather than
 forking — update both together.
 
 ## Navigation feedback

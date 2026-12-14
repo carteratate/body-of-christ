@@ -2,16 +2,23 @@
 
 Repo-wide invariants are in the root `CLAUDE.md`. **Read `README.md` here before a publish, a
 rollback, a store repair or a `reader_access.py --apply`:** every live step needs Carter's
-approval in the session and, for a publish, a `PUBLISH_LOCK.json` entry.
+approval in the session and, for a publish, a `PUBLISH_LOCK.json` entry, except what the plan's
+Decision log entry "Publishing: windows, lock PRs and batches" already approves
+(`docs/2026-09-28-corpus-cleanup-plan.md`).
 
 - **Two sets of keys.** `publication.SOURCE_ADAPTERS` builds the published collections (the
   keys in `services/api/app/rag/constants.py`); `SOURCE_BUILDS` builds the sources under
   `sources/<key>/`, which keep their old names. The work registry, the 0.1 checks, their known
   defects and the embedding overlap stay keyed by source (`collection_keys.source_of`).
 - **A writer that rewrites chunks must keep the reader whole:** call
-  `refresh_document_outline` afterwards (a skipped refresh makes the reader slower, never
-  stale) and write the document's contents tree with its chunks, or `/toc` falls back to the
-  flat chapter list.
+  `refresh_document_outline` afterwards and write the document's contents tree with its
+  chunks, or `/toc` falls back to the flat chapter list. Row triggers on `chunks` reset the
+  outline, so a skipped refresh only makes the reader slower, unless the write bypasses
+  triggers (`session_replication_role = replica`, a restore): then the outline goes stale.
+- **`registry/works.json` feeds the API and the web.** A change to a collection's works can
+  require updating `DOCUMENTS_BY_COLLECTION` (`services/api/tests/test_work_filter.py` checks
+  it) and regenerating `apps/web/src/lib/collection-scopes.json`
+  (`npx vitest run -u collection-scopes` in `apps/web`).
 - **Derived data is never edited by hand.** `documents.reader_access` comes from
   `rights_inventory.json` (README "Reader access"), held texts from
   `registry/held_texts.json`, genres and forms from `registry/genres.py`.

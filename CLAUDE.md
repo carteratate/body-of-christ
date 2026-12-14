@@ -3,10 +3,11 @@
 > This file is the repo-wide agent guidance. The root `AGENTS.md` is a symlink to it: edit
 > this file, never a copy (a forked copy once drifted 18 migrations out of date).
 >
-> Each deploy target has its own `AGENTS.md`, which loads when you work in that folder:
-> **`apps/web/AGENTS.md`** (frontend runtime, styling, CSP), **`services/api/AGENTS.md`**
-> (search pipeline, focused search, corpus reads) and **`datapipeline/AGENTS.md`** (builds,
-> publishing, corpus data). Read the one for the area before changing code in it.
+> Each deploy target has its own rules: **`apps/web/AGENTS.md`** (frontend runtime, styling,
+> CSP), **`services/api/AGENTS.md`** (search pipeline, focused search, corpus reads) and
+> **`datapipeline/AGENTS.md`** (builds, publishing, corpus data). Claude Code loads one through
+> the folder's `CLAUDE.md` when it opens a file there; other agents do not load them on their
+> own. **Open the area's file before reviewing or changing code in it.**
 
 This repository (body-of-christ) is a Catholic theology RAG search application. The
 user-facing product name is **TheoCorpus**.
@@ -85,12 +86,10 @@ response shapes stable: the web and saved searches depend on them.
 
 SQL migrations ONLY. Schema changes must be additive. RLS on all user-owned tables.
 
-CI enforces it (`scripts/check_migrations.py`): a new or changed migration fails on
-DROP TABLE/COLUMN/VIEW/TYPE/SCHEMA/FUNCTION/POLICY, RENAME, ALTER COLUMN … TYPE, SET NOT NULL
-or TRUNCATE outside the `staging` schema, unless the file has a line
-`-- non-additive: <what breaks for the running API, who approved it>`. Editing, renaming or
-deleting a migration already on `master` fails unless the file says
-`-- migration-edit-approved: <reason>`, and a new file may not reuse a number.
+CI enforces it with `scripts/check_migrations.py`, whose docstring gives the exact rules: a
+destructive statement needs a `-- non-additive: <what breaks, who approved it>` line, an
+edit to a migration already on `master` needs `-- migration-edit-approved: <reason>`, and a
+new file may not reuse a number.
 
 **Migration numbers:** two identity collisions exist, `0026_compare_runs_pricing` /
 `0026_guest_onboarding_continuity` and `0027_reading_progress` /
@@ -126,6 +125,9 @@ held for permission (only English is Carlen's 1981 translation) are retired, not
 **Retired corpus rows** (`retired_at`, tombstones, redirects) are never searched: every search
 path filters out passages that are not `searchable`, retired, or in a retired document.
 
+**Any write that changes chunks' structure** (a migration, a repair, a restore) must call
+`refresh_document_outline` for each document it touches; see `datapipeline/AGENTS.md`.
+
 ---
 
 ## 5. Search pipeline
@@ -138,9 +140,12 @@ path filters out passages that are not `searchable`, retired, or in a retired do
   the single place that normalizes collections and enforces focused search (§6).
 - **The pipeline spans three LLM providers** (OpenAI, Anthropic, Cohere): do not assume
   Anthropic-only. Read `config.py` before naming a model; every model is env-overridable.
-- Streaming order: `chunk` events as soon as ranking completes, then the search persists, then
-  `done`, then explanations stream per chunk (`explanation_delta`). Explanations arriving
-  after `done` is normal and the frontend depends on it.
+- Streaming order, signed in: `chunk` events as soon as ranking completes, then the search
+  persists, then `done`, then explanations stream per chunk (`explanation_delta`).
+  Explanations arriving after `done` is normal and the frontend depends on it. Guest
+  (`routes/guest_search.py`): `chunk` events, then `results_ready` once the results are
+  stored, then the explanations, then `done` once the search can be transferred to an
+  account.
 
 Retrieval, reranking, evaluation and their per-pipeline axes: `services/api/AGENTS.md`.
 
@@ -194,7 +199,9 @@ collection and never changes focused eligibility.
 ## Active work: corpus cleanup
 
 Phase 5 of the corpus cleanup is under way; the publish thread runs batches one at a time.
-Each live step needs its lock-file PR and Carter's approval when it runs. Start from the
+Each live step needs its lock-file PR and Carter's approval when it runs, except what the
+Decision log's standing entry "Publishing: windows, lock PRs and batches" already approves
+(read it before a publish step). Start from the
 "Start here" section of `docs/2026-09-28-corpus-cleanup-plan.md`; its Decision log is
 settled, and work specifications are in `docs/corpus-cleanup/`.
 

@@ -20,8 +20,9 @@ server refuses to start with anything but `public`.
   mode refuses a filter on an unindexed field.
 - The reader answers an excerpt-only document with 403 `reader_restricted`
   (`app/reader_access.py`), a removed one with 410 and a tombstone, and a moved one with 404
-  and a redirect (`app/corpus_lifecycle.py`). Saved searches, bookmarks and reading progress
-  keep pointing at retired rows and show the tombstone or redirect.
+  and a redirect (`app/corpus_lifecycle.py`). Saved searches and bookmarks keep pointing at
+  retired rows and show the tombstone or redirect; reading progress lists only readable
+  documents.
 - An excerpt-only passage's `source_credit` is the rights holder's required line; for the
   Catechism it is the USCCB notice, verbatim.
 
@@ -43,8 +44,9 @@ server refuses to start with anything but `public`.
 ## Evaluation
 
 Compare pipelines with `scripts/run_eval_suite.py` (in-process, writes nothing to the
-database). It retrieves once per query, replays each named pipeline over the same candidates
-(`rag/compare/shared_runner.py`), and has `rag/compare/judge.py` score them. A new model or
+database). Pipelines with the same retrieval shape share one capture of the candidates
+(`rag/compare/shared_runner.py`), each replays its own reranking, and `rag/compare/judge.py`
+scores them. A new model or
 setting to test is one new registry entry pinning it.
 
 **`shared_runner.py` caches candidate pools by retrieval shape.** Every per-pipeline retrieval
