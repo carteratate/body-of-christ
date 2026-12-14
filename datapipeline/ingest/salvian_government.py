@@ -49,7 +49,7 @@ _BOOK_HEADING = re.compile(r"^THE (%s) BOOK$" % "|".join(_BOOKS))
 _PREFACE_HEADING = "PREFACE"
 _CHAPTER = re.compile(r"^(\d+)\.\s")
 _DASH = re.compile(r"\s*-{2,}\s*")          # Pearse types the printed dash as "----"
-NOTE = ("The work breaks off in Book VIII; its end is lost in every manuscript.")
+NOTE = ("The surviving text breaks off in Book VIII.")
 
 
 def _clean(paragraph: str) -> str:
