@@ -22,7 +22,8 @@ the plan's Decision log entry "Publishing: windows, lock PRs and batches" alread
   (`npx vitest run -u collection-scopes` in `apps/web`).
 - **Derived data is never edited by hand.** `documents.reader_access` comes from
   `rights_inventory.json` (README "Reader access"), held texts from
-  `registry/held_texts.json`, genres and forms from `registry/genres.py`.
+  `registry/held_texts.json`, document facts (genre, form, issuer, dates) from
+  `registry/works.json`, whose allowed genres and forms are `registry/genres.py`.
 - **Headings** are marked by adapters through `headings.py` (`MarkedText`, `prepend`), never
   as hand-written offsets. Rule H6 refuses a malformed mark everywhere; H7 and H8 run only
   where `health_patterns.json` opts a collection or document in.

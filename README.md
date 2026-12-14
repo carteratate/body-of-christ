@@ -317,7 +317,7 @@ cd services/api && uvicorn app.main:app --reload   # dev server on :8000
 cd services/api && python3 -m pytest tests/
 
 # Data pipeline
-cd datapipeline && python3 run_collection.py --collection bible --target both
+cd datapipeline && python3 run_collection.py --collection bible --dry-run   # publishing: datapipeline/README.md
 ```
 
 ---

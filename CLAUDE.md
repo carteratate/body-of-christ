@@ -148,7 +148,8 @@ tree current; see `datapipeline/AGENTS.md`.
   Explanations arriving after `done` is normal and the frontend depends on it. Guest
   (`routes/guest_search.py`): `chunk` events, then `results_ready` once the results are
   stored, then the explanations, then `done` once the search can be transferred to an
-  account.
+  account. Both clients decode the stream in `apps/web/src/lib/search-stream.ts`, which
+  rejects unknown event types: add a new event or field there in the same change.
 
 Retrieval, reranking, evaluation and their per-pipeline axes: `services/api/AGENTS.md`.
 
@@ -191,14 +192,15 @@ collection and never changes focused eligibility.
 - **Source of truth:** `services/api/app/rag/constants.py` (`VALID_COLLECTIONS`). The frontend
   mirror is `apps/web/src/lib/collections.ts`, which also translates old keys a browser may
   still hold (`LEGACY_COLLECTIONS`); the web never sends an old key.
-- A collection in `UNRELEASED_COLLECTIONS` is accepted by the API and labelled wherever a
+- A collection in the web's `UNRELEASED_COLLECTIONS` (and in `constants.py`) is accepted by the API and labelled wherever a
   stored result names it, but not offered until its documents are published.
 - **To add one:** update `constants.py`, sync `collections.ts`, add a
-  `--color-collection-*` token in `globals.css` (both themes), update the collection list and
-  count in the `/evaluate` prompt (`routes/evaluate.py`), register its build in
+  `--color-collection-*` token in `globals.css` (both themes), register its build in
   `datapipeline/publication.py` (`SOURCE_ADAPTERS`, which `publish.py` offers), and add a
   migration extending `documents_collection_check` on `public.documents` and, when it exists,
-  `staging.documents` (as 0049 does).
+  `staging.documents` (as 0049 does). Keep it in the web's `UNRELEASED_COLLECTIONS` until its documents
+  are published; the release PR moves it into the web's `COLLECTIONS` and adds it to the
+  collection list and count in the `/evaluate` prompt (`routes/evaluate.py`).
 
 ---
 

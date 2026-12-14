@@ -61,10 +61,13 @@ noise floor any HyDE change must clear. Record cost against the model actually c
 
 ## Focused search details
 
-What a focused plan changes is derived in `rag/search_plan.py`: one collection, a terminal
+`rag/search_plan.py` validates a focused plan and sets its budgets: one collection, a terminal
 candidate budget of 25, and 4 passages per source instead of 2, where a source is the reader
 chapter for the chapter-keyed collections (`rag/dedup.py`, `source_key`). `rag/steps/dedup.py`
 carries that cap and is imported in `runner.py`'s parenthesized import block.
+
+The runner changes focused retrieval too (`rag/pipelines/runner.py`): a focused Bible search
+uses every HyDE genre.
 
 `SearchPlanError.code` is stable and routes translate it: `no_valid_collections` is 400,
 every other code 422 (the guest route answers 422 for all).

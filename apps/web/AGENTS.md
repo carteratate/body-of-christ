@@ -53,8 +53,9 @@ routing and React stay outside the runtime.
 
 ## Search stream (`src/lib/search-stream.ts`)
 
-- Only an explicit `no_candidates` outcome means an empty corpus result. An error is not a
-  no-results screen.
+- An empty corpus result is a `done` whose outcome is `no_candidates` (the decoder also reads a
+  legacy `done` with no outcome and zero results that way). An error is not a no-results
+  screen.
 - Explanations (`explanation_delta`) arrive after `done` for a signed-in search and before
   it for a guest one, after `results_ready` (root §5); both are normal.
 - `onDone`'s `persisted: false` means the results are usable but not saved to history.
