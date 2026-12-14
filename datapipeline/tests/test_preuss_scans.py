@@ -33,8 +33,6 @@ def _data(*paragraphs):
     ("Readings: — Kleutgen, De Ipso Deo, p. 1.", True),
     ("READINGS. — Scheeben, Dogmatik, Vol. I.", True),
     ("General Readings: — Hurter, Compendium.", True),
-    # vol. I, p. 143: the OCR's reading of "READINGS", left as read in a list left out.
-    ("RiAbiKGS: — Scholz, Handbuch der Theologie des Alten Bundes.", True),
     ("Readings of the Fathers show this plainly.", False),
     ("a) Theology is a science.", False),
 ])

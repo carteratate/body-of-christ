@@ -73,13 +73,10 @@ VOLUMES = (GOD,)
 
 # A "Readings" list opens with its word, the general list of a chapter with "General".
 _READINGS = re.compile(r"^(?:GENERAL |SPECIAL )?READINGS?\s*[:.;]?\s*[—-]", re.IGNORECASE)
-# Openings the OCR garbled past the rule, each read against its page image. The lists are
-# left out, so the proofread left their text as read: vol. I, p. 143's "READINGS".
-_READINGS_MISREAD = ("RiAbiKGS: —",)
 
 
 def is_readings(text: str) -> bool:
-    return bool(_READINGS.match(text)) or text.startswith(_READINGS_MISREAD)
+    return bool(_READINGS.match(text))
 
 
 def kept_paragraphs(data: dict) -> list[_Para]:

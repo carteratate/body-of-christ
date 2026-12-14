@@ -3250,6 +3250,12 @@
   "why": "p. 144: section numeral is the figure 1. Checked against the page image."
  },
  {
+  "passage": "0114",
+  "find": "RiAbiKGS: —",
+  "replace": "READINGS: —",
+  "why": "p. 143: the Readings list's opening word, garbled by the OCR; the list itself is left out of the build (Carter, 9 Dec 2026)."
+ },
+ {
   "passage": "0115",
   "find": "(to ti fjv dvcu)",
   "replace": "(τὸ τί ἦν εἶναι)",
