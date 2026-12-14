@@ -23,7 +23,8 @@ its `unit_label` ("Ver. 1–4"), and the reference cites both ("Catena Aurea: Go
 Chapter 1, Ver. 1–4, Bede"). The quotations rule A leaves out (`catena.EXCLUDED`: Origen,
 Theophylact, Eusebius, "Theod.", Josephus) are left out with their paragraphs, and a verse
 whose quotations are all left out heads no passage. Aquinas's own words in the Preface, before
-the first name, are credited to the work's author.
+the first name, are credited to the work's author, and so is the one paragraph John prints
+with no name in the text or the margin (p. 580).
 """
 from __future__ import annotations
 
