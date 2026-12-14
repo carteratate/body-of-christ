@@ -1,7 +1,7 @@
 # datapipeline: corpus build and publishing rules
 
 Repo-wide invariants are in the root `CLAUDE.md`. **Read `README.md` here before a publish, a
-rollback, a store repair or a `reader_access.py --apply`.** Every publish step needs its
+rollback, a store repair or a `reader_access.py --apply`.** Every live publish write needs its
 `PUBLISH_LOCK.json` entry. Every live step needs Carter's approval in the session, except what
 the plan's Decision log entry "Publishing: windows, lock PRs and batches" already approves
 (`docs/2026-09-28-corpus-cleanup-plan.md`).
