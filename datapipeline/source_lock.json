@@ -3372,6 +3372,17 @@
  },
  {
   "collection": "church-fathers",
+  "path": "church-fathers/pearse-palladius/palladius_dialogus_02_text.htm",
+  "sha256": "944d1f665b6ac13153116a284f5d50cfe082475627a982e48755738586c0d744",
+  "bytes": 362341,
+  "url": "https://www.tertullian.org/fathers/palladius_dialogus_02_text.htm",
+  "acquired": "2026-12-13",
+  "hashed_on": "2026-12-14",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Moore's Dialogue of Palladius (1921): the typed text (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
   "path": "church-fathers/second-century.xml",
   "sha256": "99cb6b19b1cf7df49546ea73e3b313807ac6d7d84702c1209675a7c34456318a",
   "bytes": 4980135,
@@ -3412,6 +3423,17 @@
   "hashed_on": "2026-12-08",
   "role": "vendored-unregistered",
   "note": "a 5.6a scan (John Damascene, Allies 1898): the OCR the text is cleaned, corrected and checked from (ocr/)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/thedialogueofpal00mooruoft/thedialogueofpal00mooruoft_djvu.xml",
+  "sha256": "7a59afc8f3e4048e5d1a0cb8d06cc1ac516144c564c1de60deee031b3fabaaa5",
+  "bytes": 6762687,
+  "url": "https://archive.org/download/thedialogueofpal00mooruoft/thedialogueofpal00mooruoft_djvu.xml",
+  "acquired": "2026-12-13",
+  "hashed_on": "2026-12-14",
+  "role": "vendored-unregistered",
+  "note": "a 5.6a scan (Palladius, The Dialogue concerning the Life of Chrysostom, Moore 1921): the OCR the typed transcription is checked against (ocr/typed.py)"
  },
  {
   "collection": "church-fathers",

@@ -6790,6 +6790,24 @@
   "planned_for": null
  },
  {
+  "work": "Dialogue on the Life of Chrysostom",
+  "author": "Palladius",
+  "collection": "church-fathers",
+  "source_path": "church-fathers/thedialogueofpal00mooruoft/",
+  "document_id": "814abc47-3be7-50f2-8669-e71dfa12a09e",
+  "edition": "The Dialogue of Palladius concerning the Life of Chrysostom, translated by Herbert Moore, Translations of Christian Literature, Series I: Greek Texts (London: S.P.C.K.; New York: Macmillan, 1921); Internet Archive scan thedialogueofpal00mooruoft. Text from Roger Pearse's transcription (tertullian.org, public domain), checked word by word against the scan",
+  "translator": "Herbert Moore",
+  "first_published": 1921,
+  "source_url": "https://archive.org/details/thedialogueofpal00mooruoft",
+  "status": "pd-us-pre-1931",
+  "rights_holder": null,
+  "renewal_search": null,
+  "credit_line": "Translated by Herbert Moore (1921)",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null
+ },
+ {
   "work": "A Treatise of Novatian Concerning the Trinity",
   "author": "Novatian",
   "collection": "church-fathers",

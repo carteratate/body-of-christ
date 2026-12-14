@@ -390,6 +390,10 @@ FATHERS_DATES = {
     # heading). Quasten dates no discourse; his preaching there ran from 386 to 398.
     _CF + "fourdiscoursesc00johngoog-four-discourses-on-lazarus": (
         386, "at Antioch, between 386 and 398", "II (Spanish), John Chrysostom, p. 502"),
+    # 5.6a: Palladius's Dialogue on the Life of Chrysostom (Moore, 1921), written about 408,
+    # in exile at Syene.
+    _CF + "thedialogueofpal00mooruoft-dialogue-on-the-life-of-chrysostom": (
+        408, "c. 408", "II (Spanish), Palladius, p. 196"),
 }
 # Works inside a container, by (work_id, work_key), as FATHERS_DATES.
 FATHERS_WORK_DATES = {
@@ -483,6 +487,7 @@ FATHERS_GENRES = {
                                        "npnf204/xi.ii",
                                        "commentaryongosp01cyri-commentary-on-john")},
     _CF + "fourdiscoursesc00johngoog-four-discourses-on-lazarus": "sermon",
+    _CF + "thedialogueofpal00mooruoft-dialogue-on-the-life-of-chrysostom": "other",   # 5.6a
     **{_CF + f"fivetomesagainst47cyri-{k}": "treatise"
        for k in ("five-tomes-against-nestorius", "scholia-on-the-incarnation",
                  "that-christ-is-one", "against-diodore-and-theodore")},

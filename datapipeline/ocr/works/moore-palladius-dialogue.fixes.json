@@ -1,0 +1,368 @@
+[
+ {
+  "passage": "0006",
+  "find": "memorials,adjuring",
+  "replace": "memorials, adjuring",
+  "why": "p. 7: the space was lost with a note call"
+ },
+ {
+  "passage": "0012",
+  "find": "prayer,unrobed",
+  "replace": "prayer, unrobed",
+  "why": "p. 17: the space was lost with a note call"
+ },
+ {
+  "passage": "0014",
+  "find": "split up into factions, others arc",
+  "replace": "split up into factions, others are",
+  "why": "p. 19 prints 'are'; the transcription had 'arc'. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "bishops of the cast",
+  "replace": "bishops of the east",
+  "why": "p. 27 prints \"the bishops of the east\""
+ },
+ {
+  "passage": "0028",
+  "find": "of malice, which arc",
+  "replace": "of malice, which are",
+  "why": "p. 34 prints 'are'; the transcription had 'arc'. Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "rulers and peoples arc",
+  "replace": "rulers and peoples are",
+  "why": "p. 35 prints 'are'; the transcription had 'arc'. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "Flavian us",
+  "replace": "Flavianus",
+  "why": "p. 50 prints 'Flavianus'; the transcription had 'Flavian us'. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "Evagrius,who",
+  "replace": "Evagrius, who",
+  "why": "p. 50: the space was lost with a note call"
+ },
+ {
+  "passage": "0044",
+  "find": "fury, he wcnt",
+  "replace": "fury, he went",
+  "why": "p. 57 prints 'went'; the transcription had 'wcnt'. Checked against the page image."
+ },
+ {
+  "passage": "0045",
+  "find": "Resurrection,but",
+  "replace": "Resurrection, but",
+  "why": "p. 58: the space was lost with a note call"
+ },
+ {
+  "passage": "0046",
+  "find": "communion,but",
+  "replace": "communion, but",
+  "why": "p. 59: the space was lost with a note call"
+ },
+ {
+  "passage": "0047",
+  "find": "me alone, if there was",
+  "replace": "me alone. If there was",
+  "why": "p. 61 prints 'leave these charges against me alone. If there was', a full stop and a capital; the transcription had 'alone, if' (OCR 'alone.'). Checked against the page image."
+ },
+ {
+  "passage": "0054",
+  "find": "field.For",
+  "replace": "field. For",
+  "why": "p. 68: the space was lost with a note call"
+ },
+ {
+  "passage": "0057",
+  "find": "Prametum",
+  "replace": "Praenetum",
+  "why": "p. 73 prints 'Prænetum' (æ typed 'ae', as elsewhere); the transcription had 'Prametum'. Checked against the page image."
+ },
+ {
+  "passage": "0057",
+  "find": "appear,he",
+  "replace": "appear, he",
+  "why": "p. 71: the space was lost with a note call"
+ },
+ {
+  "passage": "0060",
+  "find": "Elpidius,old",
+  "replace": "Elpidius, old",
+  "why": "p. 76: the space was lost with a note call"
+ },
+ {
+  "passage": "0061",
+  "find": "counter-manceuvres",
+  "replace": "counter-manœuvres",
+  "why": "p. 78 prints 'counter-manœuvres'; the transcription had 'counter-manceuvres'. Checked against the page image."
+ },
+ {
+  "passage": "0062",
+  "find": "season,and",
+  "replace": "season, and",
+  "why": "p. 78: the space was lost with a note call"
+ },
+ {
+  "passage": "0063",
+  "find": "The Easier Vigil",
+  "replace": "The Easter Vigil",
+  "why": "p. 80 prints the heading 'The Easter Vigil'; the transcription had 'Easier'. Checked against the page image."
+ },
+ {
+  "passage": "0064",
+  "find": "minds-according",
+  "replace": "minds - according",
+  "why": "p. 80 prints a dash at the line end, 'minds—according'; the transcription had a bare hyphen. Checked against the page image."
+ },
+ {
+  "passage": "0067",
+  "find": "as well us the",
+  "replace": "as well as the",
+  "why": "p. 84 prints 'as well as'; the transcription had 'us'. Checked against the page image."
+ },
+ {
+  "passage": "0067",
+  "find": "else.Well",
+  "replace": "else. Well",
+  "why": "p. 84: the space was lost with a note call"
+ },
+ {
+  "passage": "0077",
+  "find": "Nicomedia,at",
+  "replace": "Nicomedia, at",
+  "why": "p. 95: the space was lost with a note call"
+ },
+ {
+  "passage": "0085",
+  "find": "Sodom ran unnatural",
+  "replace": "Sodom run unnatural",
+  "why": "p. 104 prints 'run unnatural riot'; the transcription had 'ran'. Checked against the page image."
+ },
+ {
+  "passage": "0085",
+  "find": "Ezechiel,in",
+  "replace": "Ezechiel, in",
+  "why": "p. 103: the space was lost with a note call"
+ },
+ {
+  "passage": "0093",
+  "find": "it.It",
+  "replace": "it. It",
+  "why": "p. 110: the space was lost with a note call"
+ },
+ {
+  "passage": "0094",
+  "find": "than you do;",
+  "replace": "than you do,",
+  "why": "p. 111 prints 'any more than you do, that John was given', a comma; the transcription had a semicolon (OCR 'do,'). Checked against the page image."
+ },
+ {
+  "passage": "0095",
+  "find": "blessing,or",
+  "replace": "blessing, or",
+  "why": "p. 112: the space was lost with a note call"
+ },
+ {
+  "passage": "0096",
+  "find": "and an car accustomed",
+  "replace": "and an ear accustomed",
+  "why": "p. 114 prints 'an ear'; the transcription had 'car'. Checked against the page image."
+ },
+ {
+  "passage": "0100",
+  "find": "indictionsome",
+  "replace": "indiction some",
+  "why": "p. 117 prints 'indiction some' (the note call between them is left out); the transcription had 'indictionsome'. Checked against the page image."
+ },
+ {
+  "passage": "0100",
+  "find": "CHRYSOSTOM 'S",
+  "replace": "CHRYSOSTOM'S",
+  "why": "p. 119 prints the heading 'CHRYSOSTOM'S VISIT TO EPHESUS' with no space before the apostrophe. Checked against the page image."
+ },
+ {
+  "passage": "0102",
+  "find": "reach the cars",
+  "replace": "reach the ears",
+  "why": "p. 121 prints 'ears'; the transcription had 'cars'. Checked against the page image."
+ },
+ {
+  "passage": "0102",
+  "find": "annulment.However",
+  "replace": "annulment. However",
+  "why": "p. 120: the space was lost with a note call"
+ },
+ {
+  "passage": "0102",
+  "find": "plate,or",
+  "replace": "plate, or",
+  "why": "p. 120: the space was lost with a note call"
+ },
+ {
+  "passage": "0105",
+  "find": "Syncletms",
+  "replace": "Syncletius",
+  "why": "p. 123 prints 'Syncletius'; the transcription had 'Syncletms'. Checked against the page image."
+ },
+ {
+  "passage": "0105",
+  "find": "go-----Syncletius",
+  "replace": "go----Syncletius",
+  "why": "p. 123 prints one dash, 'go—Syncletius'; the transcription's five hyphens left a stray hyphen after the dash. Checked against the page image."
+ },
+ {
+  "passage": "0109",
+  "find": "sanctuary,but",
+  "replace": "sanctuary, but",
+  "why": "p. 128: the space was lost with a note call"
+ },
+ {
+  "passage": "0111",
+  "find": "drinking parties lit",
+  "replace": "drinking parties fit",
+  "why": "p. 131 prints 'fit for satyrs'; the transcription had 'lit'. Checked against the page image."
+ },
+ {
+  "passage": "0113",
+  "find": "a clause, and",
+  "replace": "a clause; and",
+  "why": "p. 133 prints 'add a clause; and say', a semicolon (zoomed); the transcription had a comma (OCR 'clause;'). Checked against the page image."
+ },
+ {
+  "passage": "0114",
+  "find": "Pie has not",
+  "replace": "He has not",
+  "why": "p. 135 prints 'He has not read'; the transcription had 'Pie'. Checked against the page image."
+ },
+ {
+  "passage": "0120",
+  "find": "Damas us",
+  "replace": "Damasus",
+  "why": "p. 140 prints 'Damasus'; the transcription had 'Damas us'. Checked against the page image."
+ },
+ {
+  "passage": "0126",
+  "find": "vengeance.For",
+  "replace": "vengeance. For",
+  "why": "p. 147: the space was lost with a note call"
+ },
+ {
+  "passage": "0132",
+  "find": "himself,when",
+  "replace": "himself, when",
+  "why": "p. 153: the space was lost with a note call"
+ },
+ {
+  "passage": "0143",
+  "find": "personally,before",
+  "replace": "personally, before",
+  "why": "p. 162: the space was lost with a note call"
+ },
+ {
+  "passage": "0144",
+  "find": "the .cause",
+  "replace": "the cause",
+  "why": "p. 164 prints 'from the cause of blame' with no stop; the transcription had a stray '.'. Checked against the page image."
+ },
+ {
+  "passage": "0145",
+  "find": "virtualfy",
+  "replace": "virtually",
+  "why": "p. 165 prints 'virtually'; the transcription had 'virtualfy'. Checked against the page image."
+ },
+ {
+  "passage": "0145",
+  "find": "pride,to",
+  "replace": "pride, to",
+  "why": "p. 164: the space was lost with a note call"
+ },
+ {
+  "passage": "0148",
+  "find": "say,Thou",
+  "replace": "say, Thou",
+  "why": "p. 168: the space was lost with a note call"
+ },
+ {
+  "passage": "0150",
+  "find": "persons.They",
+  "replace": "persons. They",
+  "why": "p. 170: the space was lost with a note call"
+ },
+ {
+  "passage": "0152",
+  "find": "surfer from",
+  "replace": "suffer from",
+  "why": "p. 172 prints 'suffer'; the transcription had 'surfer'. Checked against the page image."
+ },
+ {
+  "passage": "0153",
+  "find": "doors of your cars",
+  "replace": "doors of your ears",
+  "why": "p. 172 prints 'ears'; the transcription had 'cars'. Checked against the page image."
+ },
+ {
+  "passage": "0156",
+  "find": "Csesarea",
+  "replace": "Caesarea",
+  "why": "p. 176 prints 'Cæsarea' (æ typed 'ae', as elsewhere); the transcription had 'Csesarea'. Checked against the page image."
+ },
+ {
+  "passage": "0156",
+  "find": "palace,is",
+  "replace": "palace, is",
+  "why": "p. 175: the space was lost with a note call"
+ },
+ {
+  "passage": "0156",
+  "find": "Rome.He",
+  "replace": "Rome. He",
+  "why": "p. 175: the space was lost with a note call"
+ },
+ {
+  "passage": "0157",
+  "find": "guard,accused",
+  "replace": "guard, accused",
+  "why": "p. 177: the space was lost with a note call"
+ },
+ {
+  "passage": "0159",
+  "find": "History Repeals Itself",
+  "replace": "History Repeats Itself",
+  "why": "p. 179 prints the heading 'History Repeats Itself'; the transcription had 'Repeals'. Checked against the page image."
+ },
+ {
+  "passage": "0159",
+  "find": "may est",
+  "replace": "mayest",
+  "why": "p. 180 prints 'thou mayest prosper' as one word; the transcription had 'may est'. Checked against the page image."
+ },
+ {
+  "passage": "0162",
+  "find": "the proud,\"",
+  "replace": "the proud.\"",
+  "why": "p. 183 prints '“God resisteth the proud.” So, too', a full stop; the transcription had a comma (OCR 'proud.\"'). Checked against the page image."
+ },
+ {
+  "passage": "0166",
+  "find": "\"1 have set",
+  "replace": "\"I have set",
+  "why": "p. 186 prints 'I have set'; the transcription had '1'. Checked against the page image."
+ },
+ {
+  "passage": "0172",
+  "find": "smite thce",
+  "replace": "smite thee",
+  "why": "p. 191 prints 'thee'; the transcription had 'thce'. Checked against the page image."
+ },
+ {
+  "passage": "0176",
+  "find": "defiling the cars",
+  "replace": "defiling the ears",
+  "why": "p. 194 prints 'ears'; the transcription had 'cars'. Checked against the page image."
+ }
+]

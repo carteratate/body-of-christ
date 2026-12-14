@@ -1,0 +1,154 @@
+[
+ {
+  "passage": "0006",
+  "typed": "I",
+  "ocr": "J",
+  "why": "p. 7 prints 'I urge you', as transcribed"
+ },
+ {
+  "passage": "0020",
+  "typed": "Ptolemais",
+  "ocr": "Ptole mais",
+  "why": "p. 25 prints 'Ptole-mais', hyphenated at the line end, as transcribed"
+ },
+ {
+  "passage": "0021",
+  "typed": "memoranda",
+  "ocr": "memo randa",
+  "why": "p. 26 prints 'memo-randa', hyphenated at the line end, as transcribed"
+ },
+ {
+  "passage": "0023",
+  "typed": "Aemilius",
+  "ocr": "Aimilius",
+  "why": "p. 28 prints 'Æmilius'; the ligature typed 'Ae' as elsewhere, as transcribed"
+ },
+ {
+  "passage": "0023",
+  "typed": "Valentianus",
+  "ocr": "Valen tianus",
+  "why": "p. 28 prints 'Valen-tianus', hyphenated at the line end, as transcribed"
+ },
+ {
+  "passage": "0059",
+  "typed": "Argaeus",
+  "ocr": "Argus",
+  "why": "p. 75 prints 'Argæus'; the ligature typed 'ae' as elsewhere, as transcribed"
+ },
+ {
+  "passage": "0061",
+  "typed": "manœuvres",
+  "ocr": "manceuvres",
+  "why": "p. 78 prints 'manœuvres', as transcribed"
+ },
+ {
+  "passage": "0074",
+  "typed": "prayers",
+  "ocr": "AR a",
+  "why": "p. 92 prints 'the prayers of the devout', as transcribed"
+ },
+ {
+  "passage": "0098",
+  "typed": "I",
+  "ocr": "IT",
+  "why": "p. 115 prints '\"I built me houses', as transcribed"
+ },
+ {
+  "passage": "0099",
+  "typed": "I",
+  "ocr": "J",
+  "why": "p. 117 prints 'six; I make the assertion', as transcribed"
+ },
+ {
+  "passage": "0100",
+  "typed": "VISIT TO EPHESUS\n\nJohn's",
+  "ocr": "",
+  "why": "p. 119 prints 'CHRYSOSTOM'S VISIT TO EPHESUS' and the sub-heading 'John's Moderation', as transcribed"
+ },
+ {
+  "passage": "0101",
+  "typed": "I",
+  "ocr": "T",
+  "why": "p. 119 prints '\"I have become a fool\"', as transcribed"
+ },
+ {
+  "passage": "0122",
+  "typed": "I",
+  "ocr": "J",
+  "why": "p. 143 prints 'Deac. I admit', as transcribed"
+ },
+ {
+  "passage": "0123",
+  "typed": "XVII",
+  "ocr": "XV",
+  "why": "p. 145 prints 'CHAPTER XVII', as transcribed"
+ },
+ {
+  "passage": "0134",
+  "typed": "I",
+  "ocr": "T",
+  "why": "p. 155 prints '\"I made a covenant', as transcribed",
+  "before": "deed and word---- \""
+ },
+ {
+  "passage": "0134",
+  "typed": "I",
+  "ocr": "T",
+  "why": "p. 155 prints '\"I have sworn', as transcribed",
+  "before": "way David says, \""
+ },
+ {
+  "passage": "0138",
+  "typed": "Chaldaeans",
+  "ocr": "Chaldeans",
+  "why": "p. 159 prints 'Chaldæans'; the ligature typed 'ae' as elsewhere, as transcribed"
+ },
+ {
+  "passage": "0153",
+  "typed": "vague",
+  "ocr": "ee",
+  "why": "p. 172 prints 'a vague rumour', as transcribed"
+ },
+ {
+  "passage": "0153",
+  "typed": "I am",
+  "ocr": "Jam",
+  "why": "p. 173 prints 'Deac. I am as fully persuaded', as transcribed"
+ },
+ {
+  "passage": "0155",
+  "typed": "Hilarius",
+  "ocr": "Hilanius",
+  "why": "p. 175 prints 'Hilarius', as transcribed"
+ },
+ {
+  "passage": "0157",
+  "typed": "Petrae",
+  "ocr": "Petre",
+  "why": "p. 177 prints 'Petræ'; the ligature typed 'ae' as elsewhere, as transcribed"
+ },
+ {
+  "passage": "0164",
+  "typed": "when",
+  "ocr": "nee",
+  "why": "p. 184 prints 'when I saw the peace of sinners', as transcribed"
+ },
+ {
+  "passage": "0057",
+  "typed": "Praenetum",
+  "ocr": "Prenetum",
+  "why": "p. 71 prints Prænetum; the ligature typed as ae (the proofreader's fix)."
+ },
+ {
+  "passage": "0061",
+  "typed": "manœuvres",
+  "ocr": "manceuvres",
+  "why": "p. 77 prints counter-manœuvres; OCR misread of œ (the proofreader's fix)."
+ },
+ {
+  "passage": "0166",
+  "typed": "I",
+  "ocr": "J",
+  "why": "p. 185 prints \"I have set\"; the OCR reads the I as J (the proofreader's fix)."
+ }
+]
