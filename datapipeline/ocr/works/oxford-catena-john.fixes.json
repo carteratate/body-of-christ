@@ -1,0 +1,2907 @@
+[
+ {
+  "passage": "0001",
+  "find": "COMMENTARY\n\nON",
+  "replace": "COMMENTARY ON",
+  "why": "p. 1: title set as one paragraph, OCR misreadings and spacing corrected, margin references removed, quotations split at each Father's name. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": " TO\n\nST. ",
+  "replace": " TO ST. ",
+  "why": "p. 1: title set as one paragraph, OCR misreadings and spacing corrected, margin references removed, quotations split at each Father's name. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "Word. Aug.",
+  "replace": "Word.\n\nAug.",
+  "why": "p. 1: title set as one paragraph, OCR misreadings and spacing corrected, margin references removed, quotations split at each Father's name. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "\" logos\"",
+  "replace": "\"logos\"",
+  "why": "p. 1: title set as one paragraph, OCR misreadings and spacing corrected, margin references removed, quotations split at each Father's name. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "Reason. Aug.",
+  "replace": "Reason.\n\nAug.",
+  "why": "p. 1: title set as one paragraph, OCR misreadings and spacing corrected, margin references removed, quotations split at each Father's name. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "thedeTrin.",
+  "replace": "the",
+  "why": "p. 1: title set as one paragraph, OCR misreadings and spacing corrected, margin references removed, quotations split at each Father's name. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "but^j^g^/^x",
+  "replace": "but",
+  "why": "p. 1: title set as one paragraph, OCR misreadings and spacing corrected, margin references removed, quotations split at each Father's name. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "enigmati-\n\ncally,",
+  "replace": "enigmatically,",
+  "why": "p. 1: title set as one paragraph, OCR misreadings and spacing corrected, margin references removed, quotations split at each Father's name. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "is said. In",
+  "replace": "is said, In",
+  "why": "p. 1: title set as one paragraph, OCR misreadings and spacing corrected, margin references removed, quotations split at each Father's name. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": " Ibid, by",
+  "replace": " by",
+  "why": "p. 1: title set as one paragraph, OCR misreadings and spacing corrected, margin references removed, quotations split at each Father's name. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "express it … Wherefore",
+  "replace": "express it. . . . Wherefore",
+  "why": "p. 1: title set as one paragraph, OCR misreadings and spacing corrected, margin references removed, quotations split at each Father's name. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "sounds ■ ",
+  "replace": "sounds ",
+  "why": "p. 1: title set as one paragraph, OCR misreadings and spacing corrected, margin references removed, quotations split at each Father's name. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "is\n\nuttered",
+  "replace": "is uttered",
+  "why": "p. 1: title set as one paragraph, OCR misreadings and spacing corrected, margin references removed, quotations split at each Father's name. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "continues": true,
+  "why": "p. 2: its first paragraph runs on from 0001's last (Aug. quotation continues; no indent in print)."
+ },
+ {
+  "passage": "0002",
+  "find": " Basil, is",
+  "replace": " is",
+  "why": "p. 2: margin references and leaked margin names removed, misreadings corrected, line-end hyphens joined, quotations split at each name. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "externally. Basil;",
+  "replace": "externally.\n\nBasil;",
+  "why": "p. 2: margin references and leaked margin names removed, misreadings corrected, line-end hyphens joined, quotations split at each name. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "°Qp'/°is",
+  "replace": "is",
+  "why": "p. 2: margin references and leaked margin names removed, misreadings corrected, line-end hyphens joined, quotations split at each name. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "Joan, tbe",
+  "replace": "the",
+  "why": "p. 2: margin references and leaked margin names removed, misreadings corrected, line-end hyphens joined, quotations split at each name. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "all?\n\nThere",
+  "replace": "all? There",
+  "why": "p. 2: margin references and leaked margin names removed, misreadings corrected, line-end hyphens joined, quotations split at each name. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "nor\n\nyet",
+  "replace": "nor yet",
+  "why": "p. 2: margin references and leaked margin names removed, misreadings corrected, line-end hyphens joined, quotations split at each name. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "Chrys. the Word. ",
+  "replace": "the Word.\n\n",
+  "why": "p. 2: margin references and leaked margin names removed, misreadings corrected, line-end hyphens joined, quotations split at each name. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "ii. pi'oceed",
+  "replace": "proceed",
+  "why": "p. 2: margin references and leaked margin names removed, misreadings corrected, line-end hyphens joined, quotations split at each name. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "the Son } Because",
+  "replace": "the Son? Because",
+  "why": "p. 2: margin references and leaked margin names removed, misreadings corrected, line-end hyphens joined, quotations split at each name. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "dis-\n\ncoursing",
+  "replace": "discoursing",
+  "why": "p. 2: margin references and leaked margin names removed, misreadings corrected, line-end hyphens joined, quotations split at each name. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "irainrh* ",
+  "replace": "",
+  "why": "p. 2: margin references and leaked margin names removed, misreadings corrected, line-end hyphens joined, quotations split at each name. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "the\n\nfirst",
+  "replace": "the first",
+  "why": "p. 2: margin references and leaked margin names removed, misreadings corrected, line-end hyphens joined, quotations split at each name. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "and\n\nshew",
+  "replace": "and shew",
+  "why": "p. 2: margin references and leaked margin names removed, misreadings corrected, line-end hyphens joined, quotations split at each name. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": " Johnis,",
+  "replace": "",
+  "why": "p. 2: margin references and leaked margin names removed, misreadings corrected, line-end hyphens joined, quotations split at each name. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "the ^^' ",
+  "replace": "the ",
+  "why": "p. 2: margin references and leaked margin names removed, misreadings corrected, line-end hyphens joined, quotations split at each name. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "from\n\nother",
+  "replace": "from other",
+  "why": "p. 2: margin references and leaked margin names removed, misreadings corrected, line-end hyphens joined, quotations split at each name. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "command-\n\nments",
+  "replace": "commandments",
+  "why": "p. 2: margin references and leaked margin names removed, misreadings corrected, line-end hyphens joined, quotations split at each name. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "continues": true,
+  "why": "p. 2: its first paragraph runs on from the previous passage's last (no indent, no new name in print)."
+ },
+ {
+  "passage": "0003",
+  "find": "Himself, Basil. ",
+  "replace": "Himself.\n\n",
+  "why": "pp. 2-3: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": " Word.'' ",
+  "replace": " Word? ",
+  "why": "pp. 2-3: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "the princ! ",
+  "replace": "the ",
+  "why": "pp. 2-3: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "Him-Joan. ggif. abstracting fi'om",
+  "replace": "Himself; abstracting from",
+  "why": "pp. 2-3: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "Aug. Himself ",
+  "replace": "Himself.\n\n",
+  "why": "pp. 2-3: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "Trin ^°®^ ^^^' ^^rd, whicli",
+  "replace": "does our word, which",
+  "why": "pp. 2-3: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "from 22. ",
+  "replace": "from ",
+  "why": "pp. 2-3: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "essence;\n\nwe",
+  "replace": "essence; we",
+  "why": "pp. 2-3: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "Father's\n\nwisdom,",
+  "replace": "Father's wisdom,",
+  "why": "pp. 2-3: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "Knowledge,\n\nthe",
+  "replace": "Knowledge, the",
+  "why": "pp. 2-3: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "tl\\en, the 23.",
+  "replace": "then, the",
+  "why": "pp. 2-3: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "altogetlicr wliat",
+  "replace": "altogether what",
+  "why": "pp. 2-3: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "knovveth",
+  "replace": "knoweth",
+  "why": "pp. 2-3: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "is irom the",
+  "replace": "is from the",
+  "why": "pp. 2-3: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "Him-\n\nself",
+  "replace": "Himself.",
+  "why": "pp. 2-3: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "per-\n\nfectly.",
+  "replace": "perfectly.",
+  "why": "pp. 2-3: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "and^^^\"^",
+  "replace": "and",
+  "why": "pp. 2-3: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "continues": true,
+  "why": "p. 3: its first paragraph runs on from the previous passage's last (no indent, no new name in print)."
+ },
+ {
+  "passage": "0004",
+  "find": "state. Aug.",
+  "replace": "state.\n\nAug.",
+  "why": "pp. 3-4: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "things, and\" existing",
+  "replace": "things, and existing",
+  "why": "pp. 3-4: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "them. Basil;",
+  "replace": "them.\n\nBasil;",
+  "why": "pp. 3-4: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "our*^'\"^'",
+  "replace": "our",
+  "why": "pp. 3-4: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "\n\nB -2 Chrys\". stream \\vl)ich Hows therefrom. ",
+  "replace": " stream which flows therefrom.\n\n",
+  "why": "pp. 3-4: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": " ■ wisdom",
+  "replace": " wisdom",
+  "why": "pp. 3-4: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "EvangeUst.",
+  "replace": "Evangelist.",
+  "why": "pp. 3-4: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "before\n\nevery",
+  "replace": "before every",
+  "why": "pp. 3-4: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "account\n\nhe",
+  "replace": "account he",
+  "why": "pp. 3-4: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "Irt the heginning Orig. uas the JVord. ",
+  "replace": "In the beginning was the Word.\n\n",
+  "why": "pp. 3-4: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "Joan ^^^'^ word heginning.",
+  "replace": "this word beginning.",
+  "why": "pp. 3-4: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "journey, 16. ",
+  "replace": "journey, ",
+  "why": "pp. 3-4: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "he-Prov.' ginning",
+  "replace": "beginning",
+  "why": "pp. 3-4: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "path ifi to",
+  "replace": "path is to",
+  "why": "pp. 3-4: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": " a ^- beginning",
+  "replace": " a beginning",
+  "why": "pp. 3-4: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "\n\n40, heginning '",
+  "replace": " beginning",
+  "why": "pp. 3-4: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "the wags of",
+  "replace": "the ways of",
+  "why": "pp. 3-4: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "continues": true,
+  "why": "p. 4: its first paragraph runs on from the previous passage's last (no indent, no new name in print)."
+ },
+ {
+  "passage": "0005",
+  "find": "f *^ ^^y^ ^^^^^ ^*^^ ^'^ ^^^^",
+  "replace": "to say, that God is the",
+  "why": "p. 4: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "of,E.T.preexistenl",
+  "replace": "preexistent",
+  "why": "p. 4: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "original, pium\" ",
+  "replace": "original, ",
+  "why": "p. 4: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": " y^l?- beginning.",
+  "replace": " beginning.",
+  "why": "p. 4: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "form:\n\n' ",
+  "replace": "form: ",
+  "why": "p. 4: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "made\n\naccording",
+  "replace": "made according",
+  "why": "p. 4: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "beginning 5 o^ doctrine,",
+  "replace": "beginning of doctrine,",
+  "why": "p. 4: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": " 12. ought",
+  "replace": " ought",
+  "why": "p. 4: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": " teacli ",
+  "replace": " teach ",
+  "why": "p. 4: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": " ichich ",
+  "replace": " which ",
+  "why": "p. 4: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": " 22. There",
+  "replace": " There",
+  "why": "p. 4: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "Whom, i.e. the",
+  "replace": "Whom, i. e. the",
+  "why": "p. 4: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "in tlie Word,",
+  "replace": "in the Word,",
+  "why": "p. 4: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "things arc made",
+  "replace": "things are made",
+  "why": "p. 4: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "and\n\nexistencies,",
+  "replace": "and existencies,",
+  "why": "p. 4: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "the text. In",
+  "replace": "the text, In",
+  "why": "p. 4: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "A\\ig. Ae u'as",
+  "replace": "was",
+  "why": "p. 4: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "Begin-Vjjxning,",
+  "replace": "Beginning,",
+  "why": "p. 4: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "Father. Aug.",
+  "replace": "Father.\n\nAug.",
+  "why": "p. 4: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "heginning, Basil, j^g",
+  "replace": "beginning, as",
+  "why": "p. 4: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "things. Basil;",
+  "replace": "things.\n\nBasil;",
+  "why": "p. 4: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "continues": true,
+  "why": "p. 4: its first paragraph runs on from the previous passage's last (no indent, no new name in print)."
+ },
+ {
+  "passage": "0006",
+  "find": "in i i • 1 i i 1 princ. ",
+  "replace": "",
+  "why": "pp. 4-5: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": " feefore ",
+  "replace": " before ",
+  "why": "pp. 4-5: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "continues": true,
+  "why": "p. 5: its first paragraph runs on from the previous passage's last (no indent, no new name in print)."
+ },
+ {
+  "passage": "0007",
+  "find": " saith. ",
+  "replace": " saith, ",
+  "why": "pp. 5-6: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "Word. Hilary;",
+  "replace": "Word.\n\nHilary;",
+  "why": "pp. 5-6: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "Whom it^- is",
+  "replace": "Whom it is",
+  "why": "pp. 5-6: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": " toas. Chrys.",
+  "replace": " was.\n\nChrys.",
+  "why": "pp. 5-6: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "hegitming,",
+  "replace": "beginning,",
+  "why": "pp. 5-6: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "essence. Aug, ",
+  "replace": "essence.\n\nAug. ",
+  "why": "pp. 5-6: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "bom Irom",
+  "replace": "born from",
+  "why": "pp. 5-6: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": " '^^• then",
+  "replace": " then",
+  "why": "pp. 5-6: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "coevals fonn a",
+  "replace": "coevals form a",
+  "why": "pp. 5-6: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": " doubis ",
+  "replace": " doubts ",
+  "why": "pp. 5-6: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0008",
+  "continues": true,
+  "why": "p. 6: its first paragraph runs on from the previous passage's last (no indent, no new name in print)."
+ },
+ {
+  "passage": "0008",
+  "find": "com-\n\nparison",
+  "replace": "comparison",
+  "why": "p. 6: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0008",
+  "find": "adver-\n\nsaries,",
+  "replace": "adversaries,",
+  "why": "p. 6: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0008",
+  "find": "of lime is",
+  "replace": "of time is",
+  "why": "p. 6: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0008",
+  "find": "of lime thou",
+  "replace": "of time thou",
+  "why": "p. 6: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0008",
+  "find": "Creator. P^x ",
+  "replace": "Creator.\n\nEx ",
+  "why": "p. 6: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0008",
+  "find": "one Eph. ",
+  "replace": "one ",
+  "why": "p. 6: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "continues": true,
+  "why": "p. 6: its first paragraph runs on from the previous passage's last (no indent, no new name in print)."
+ },
+ {
+  "passage": "0009",
+  "find": " natui'e ",
+  "replace": " nature ",
+  "why": "pp. 6-7: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "neces-saiily",
+  "replace": "necessarily",
+  "why": "pp. 6-7: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": " Chrys. But theyChrys.",
+  "replace": "\n\nChrys. But they",
+  "why": "pp. 6-7: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "continues": true,
+  "why": "p. 7: its first paragraph runs on from the previous passage's last (no indent, no new name in print)."
+ },
+ {
+  "passage": "0010",
+  "find": ", r \" 7 7 • • 1 1 1 T say that in tlie",
+  "replace": "say that In the",
+  "why": "pp. 7-8: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "find": " Iieaven ",
+  "replace": " heaven ",
+  "why": "pp. 7-8: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "find": "and tvas, altogether",
+  "replace": "and was, altogether",
+  "why": "pp. 7-8: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "find": " v\\'hen ",
+  "replace": " when ",
+  "why": "pp. 7-8: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "find": "eternity. Origen;",
+  "replace": "eternity.\n\nOrigen;",
+  "why": "pp. 7-8: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "find": "verb lo be,",
+  "replace": "verb to be,",
+  "why": "pp. 7-8: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "find": " A^erbs ",
+  "replace": " verbs ",
+  "why": "pp. 7-8: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "find": "verb. Hilary;",
+  "replace": "verb.\n\nHilary;",
+  "why": "pp. 7-8: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "find": "is<^-^\"'-",
+  "replace": "is",
+  "why": "pp. 7-8: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "find": "wovildest",
+  "replace": "wouldest",
+  "why": "pp. 7-8: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "find": "be-ginnins;.",
+  "replace": "beginning.",
+  "why": "pp. 7-8: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "find": " i?iade ",
+  "replace": " made ",
+  "why": "pp. 7-8: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "find": " uas. Alcuin;",
+  "replace": " was.\n\nAlcuin;",
+  "why": "pp. 7-8: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "find": "beginning ivas the",
+  "replace": "beginning was the",
+  "why": "pp. 7-8: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "find": " [|-°n lest",
+  "replace": " lest",
+  "why": "pp. 7-8: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "find": "beginning teas the",
+  "replace": "beginning was the",
+  "why": "pp. 7-8: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "find": " saying. ",
+  "replace": " saying, ",
+  "why": "pp. 7-8: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "find": "ivas with God. ",
+  "replace": "was with God.\n\n",
+  "why": "pp. 7-8: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "find": "inde-Trin. Basil, pendent",
+  "replace": "independent",
+  "why": "pp. 7-8: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "find": "Author. Basil;",
+  "replace": "Author.",
+  "why": "pp. 7-8: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "in 4 •,,., „,, 1 i princ.",
+  "replace": "Basil;",
+  "why": "p. 8: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. 'Basil;' moved here from the end of the previous passage, where the OCR left it."
+ },
+ {
+  "passage": "0011",
+  "find": "blasphemously Joan, ",
+  "replace": "blasphemously ",
+  "why": "p. 8: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. 'Basil;' moved here from the end of the previous passage, where the OCR left it."
+ },
+ {
+  "passage": "0011",
+  "find": "Where\n\nthen",
+  "replace": "Where then",
+  "why": "p. 8: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. 'Basil;' moved here from the end of the previous passage, where the OCR left it."
+ },
+ {
+  "passage": "0011",
+  "find": " Word } ",
+  "replace": " Word? ",
+  "why": "p. 8: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. 'Basil;' moved here from the end of the previous passage, where the OCR left it."
+ },
+ {
+  "passage": "0011",
+  "find": "contained\n\nin",
+  "replace": "contained in",
+  "why": "p. 8: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. 'Basil;' moved here from the end of the previous passage, where the OCR left it."
+ },
+ {
+  "passage": "0011",
+  "find": "neither\n\nis",
+  "replace": "neither is",
+  "why": "p. 8: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. 'Basil;' moved here from the end of the previous passage, where the OCR left it."
+ },
+ {
+  "passage": "0011",
+  "find": "Orig. circumscribing. ",
+  "replace": "circumscribing.\n\n",
+  "why": "p. 8: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. 'Basil;' moved here from the end of the previous passage, where the OCR left it."
+ },
+ {
+  "passage": "0011",
+  "find": "Joan, whcreas",
+  "replace": "whereas",
+  "why": "p. 8: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. 'Basil;' moved here from the end of the previous passage, where the OCR left it."
+ },
+ {
+  "passage": "0011",
+  "find": "come ' [be ",
+  "replace": "come [be ",
+  "why": "p. 8: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. 'Basil;' moved here from the end of the previous passage, where the OCR left it."
+ },
+ {
+  "passage": "0011",
+  "find": "to turn ",
+  "replace": "to ",
+  "why": "p. 8: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. 'Basil;' moved here from the end of the previous passage, where the OCR left it."
+ },
+ {
+  "passage": "0011",
+  "find": " Vulg. it",
+  "replace": " it",
+  "why": "p. 8: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. 'Basil;' moved here from the end of the previous passage, where the OCR left it."
+ },
+ {
+  "passage": "0011",
+  "find": "been\n\nT. ",
+  "replace": "been ",
+  "why": "p. 8: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. 'Basil;' moved here from the end of the previous passage, where the OCR left it."
+ },
+ {
+  "passage": "0011",
+  "find": "God:\n\nfor",
+  "replace": "God: for",
+  "why": "p. 8: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. 'Basil;' moved here from the end of the previous passage, where the OCR left it."
+ },
+ {
+  "passage": "0011",
+  "find": " Chrys. ",
+  "replace": "\n\n",
+  "why": "p. 8: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. 'Basil;' moved here from the end of the previous passage, where the OCR left it."
+ },
+ {
+  "passage": "0011",
+  "find": "was?iith God: Hom.m …\n\n",
+  "replace": "was with God: ",
+  "why": "p. 8: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. 'Basil;' moved here from the end of the previous passage, where the OCR left it."
+ },
+ {
+  "passage": "0011",
+  "find": "m accordance Theoph.",
+  "replace": "in accordance",
+  "why": "p. 8: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. 'Basil;' moved here from the end of the previous passage, where the OCR left it."
+ },
+ {
+  "passage": "0011",
+  "find": "Person. Theophyl.",
+  "replace": "Person.\n\nTheophyl.",
+  "why": "p. 8: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. 'Basil;' moved here from the end of the previous passage, where the OCR left it."
+ },
+ {
+  "passage": "0011",
+  "find": "oco. ji^Ij, ^gj^j^ Yqi-",
+  "replace": "this text. For",
+  "why": "p. 8: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. 'Basil;' moved here from the end of the previous passage, where the OCR left it."
+ },
+ {
+  "passage": "0012",
+  "find": ".ii. HiLARY;",
+  "replace": "Hilary;",
+  "why": "pp. 8-9: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "soundof the voicc, p^j5\"°'the",
+  "replace": "sound of the voice, the",
+  "why": "pp. 8-9: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "at all } For",
+  "replace": "at all? For",
+  "why": "pp. 8-9: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "the Wordy was",
+  "replace": "the Word, was",
+  "why": "pp. 8-9: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "said, \" I71 God,\"",
+  "replace": "said, \"In God,\"",
+  "why": "pp. 8-9: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "under-\n\nstand",
+  "replace": "understand",
+  "why": "pp. 8-9: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "thoughts }",
+  "replace": "thoughts?",
+  "why": "pp. 8-9: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": " loitk, ",
+  "replace": " with, ",
+  "why": "pp. 8-9: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "God? Heai- then",
+  "replace": "God? Hear then",
+  "why": "pp. 8-9: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "nonentity. Hilary;",
+  "replace": "nonentity.\n\nHilary;",
+  "why": "pp. 8-9: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "free fi-om the",
+  "replace": "free from the",
+  "why": "pp. 8-9: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "Xrin.c. ",
+  "replace": "",
+  "why": "pp. 8-9: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "/ have given^",
+  "replace": "I have given",
+  "why": "pp. 8-9: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "to?,)io,ii.",
+  "replace": "to",
+  "why": "pp. 8-9: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "when iti. is",
+  "replace": "when it is",
+  "why": "pp. 8-9: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "Pharaoh f",
+  "replace": "Pharaoh?",
+  "why": "pp. 8-9: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": " '^^^j''*'\"*",
+  "replace": "",
+  "why": "pp. 8-9: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "punishes, warfe, ",
+  "replace": "punishes, ",
+  "why": "pp. 8-9: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "to he God.",
+  "replace": "to be God.",
+  "why": "pp. 8-9: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "continues": true,
+  "why": "p. 9: its first paragraph runs on from the previous passage's last (no indent, no new name in print)."
+ },
+ {
+  "passage": "0013",
+  "find": "Psalms, / have",
+  "replace": "Psalms, I have",
+  "why": "pp. 9-10: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. Footnote a (Greek note) removed. 'In the Word was God' (Theophyl.) kept as printed."
+ },
+ {
+  "passage": "0013",
+  "find": " Ps. 82.",
+  "replace": "",
+  "why": "pp. 9-10: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. Footnote a (Greek note) removed. 'In the Word was God' (Theophyl.) kept as printed."
+ },
+ {
+  "passage": "0013",
+  "find": "of, / said,",
+  "replace": "of, I said,",
+  "why": "pp. 9-10: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. Footnote a (Greek note) removed. 'In the Word was God' (Theophyl.) kept as printed."
+ },
+ {
+  "passage": "0013",
+  "find": "God. Basil;",
+  "replace": "God.\n\nBasil;",
+  "why": "pp. 9-10: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. Footnote a (Greek note) removed. 'In the Word was God' (Theophyl.) kept as printed."
+ },
+ {
+  "passage": "0013",
+  "find": "cutting Basil, ",
+  "replace": "cutting ",
+  "why": "pp. 9-10: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. Footnote a (Greek note) removed. 'In the Word was God' (Theophyl.) kept as printed."
+ },
+ {
+  "passage": "0013",
+  "find": " j^ Word",
+  "replace": " Word",
+  "why": "pp. 9-10: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. Footnote a (Greek note) removed. 'In the Word was God' (Theophyl.) kept as printed."
+ },
+ {
+  "passage": "0013",
+  "find": "a?if? /Ae",
+  "replace": "and the",
+  "why": "pp. 9-10: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. Footnote a (Greek note) removed. 'In the Word was God' (Theophyl.) kept as printed."
+ },
+ {
+  "passage": "0013",
+  "find": " Theophyl. Or Joan.",
+  "replace": "\n\nTheophyl. Or",
+  "why": "pp. 9-10: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. Footnote a (Greek note) removed. 'In the Word was God' (Theophyl.) kept as printed."
+ },
+ {
+  "passage": "0013",
+  "find": "proceeds.",
+  "replace": "proceeds,",
+  "why": "pp. 9-10: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. Footnote a (Greek note) removed. 'In the Word was God' (Theophyl.) kept as printed."
+ },
+ {
+  "passage": "0013",
+  "find": "Godhead. Origen;",
+  "replace": "Godhead.\n\nOrigen;",
+  "why": "pp. 9-10: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. Footnote a (Greek note) removed. 'In the Word was God' (Theophyl.) kept as printed."
+ },
+ {
+  "passage": "0013",
+  "find": "the Orig. ",
+  "replace": "the ",
+  "why": "pp. 9-10: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. Footnote a (Greek note) removed. 'In the Word was God' (Theophyl.) kept as printed."
+ },
+ {
+  "passage": "0013",
+  "find": "[°™'J^j:i He Cometh",
+  "replace": "He cometh",
+  "why": "pp. 9-10: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. Footnote a (Greek note) removed. 'In the Word was God' (Theophyl.) kept as printed."
+ },
+ {
+  "passage": "0013",
+  "find": "in He is God ^",
+  "replace": "He is God.",
+  "why": "pp. 9-10: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. Footnote a (Greek note) removed. 'In the Word was God' (Theophyl.) kept as printed."
+ },
+ {
+  "passage": "0013",
+  "find": " Chrys. Not assert- Chrys. ing,",
+  "replace": "\n\nChrys. Not asserting,",
+  "why": "pp. 9-10: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. Footnote a (Greek note) removed. 'In the Word was God' (Theophyl.) kept as printed."
+ },
+ {
+  "passage": "0013",
+  "find": "intelligence',",
+  "replace": "intelligence,",
+  "why": "pp. 9-10: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. Footnote a (Greek note) removed. 'In the Word was God' (Theophyl.) kept as printed."
+ },
+ {
+  "passage": "0013",
+  "find": "souP; for r;",
+  "replace": "soul; for",
+  "why": "pp. 9-10: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. Footnote a (Greek note) removed. 'In the Word was God' (Theophyl.) kept as printed."
+ },
+ {
+  "passage": "0013",
+  "find": "this But you ^",
+  "replace": "this. . . . But you",
+  "why": "pp. 9-10: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. Footnote a (Greek note) removed. 'In the Word was God' (Theophyl.) kept as printed."
+ },
+ {
+  "passage": "0013",
+  "find": " ivT the",
+  "replace": " the",
+  "why": "pp. 9-10: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. Footnote a (Greek note) removed. 'In the Word was God' (Theophyl.) kept as printed."
+ },
+ {
+  "passage": "0013",
+  "find": "3*\n\n\" The Greek has, wgos 2i ri* 0i«v o equally present with God. S. Thomas G$ot ieri rvy^atuf, airo Ttu iTva/ w^h avoids the apparent tautology in the aiitiv. lit. but with God, God is present original by substituting \" apud Deum at all times, because He is with Him, vero est Verbum obtinere ab eo quod i. e. Tvy^duiv and sTva< are one with sit Deus.\"\n\nGod. The Word, as God, is always 2, ",
+  "replace": "",
+  "why": "pp. 9-10: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. Footnote a (Greek note) removed. 'In the Word was God' (Theophyl.) kept as printed."
+ },
+ {
+  "passage": "0014",
+  "continues": true,
+  "why": "p. 10: its first paragraph runs on from the previous passage's last (no indent, no new name in print)."
+ },
+ {
+  "passage": "0014",
+  "find": "9 Who is",
+  "replace": "Who is",
+  "why": "p. 10: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "peace ^ from ",
+  "replace": "peace from ",
+  "why": "p. 10: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "article.?",
+  "replace": "article?",
+  "why": "p. 10: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "it 1,\n\n7. ",
+  "replace": "it ",
+  "why": "p. 10: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "just\n\nbefore.",
+  "replace": "just before.",
+  "why": "p. 10: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "not\n\naffixed",
+  "replace": "not affixed",
+  "why": "p. 10: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "\n\nHilar. Hilary;",
+  "replace": "\n\nHilary;",
+  "why": "p. 10: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "c. fcarfulness,",
+  "replace": "fearfulness,",
+  "why": "p. 10: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "the ^^- ",
+  "replace": "the ",
+  "why": "p. 10: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "with-\n\nout",
+  "replace": "without",
+  "why": "p. 10: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": " time\"', ",
+  "replace": " time, ",
+  "why": "p. 10: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "God. Theophyl.",
+  "replace": "God.\n\nTheophyl.",
+  "why": "p. 10: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "Chrys. Q^^ Chrys. Or, Icst",
+  "replace": "God.\n\nChrys. Or, lest",
+  "why": "p. 10: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": " [iii.]§.",
+  "replace": "",
+  "why": "p. 10: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "under-\n\nstand",
+  "replace": "understand",
+  "why": "p. 10: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "Same ivas in",
+  "replace": "Same was in",
+  "why": "p. 10: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": " 3. always",
+  "replace": " always",
+  "why": "p. 10: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "Word\n\nwas",
+  "replace": "Word was",
+  "why": "p. 10: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": " tliink ",
+  "replace": " think ",
+  "why": "p. 10: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "Son\n\ninferior,",
+  "replace": "Son inferior,",
+  "why": "p. 10: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "proper Infii- ",
+  "replace": "proper ",
+  "why": "p. 10: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "o^iy^'^ zfa*",
+  "replace": "was",
+  "why": "p. 10: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": " Orig. Creator,",
+  "replace": " Creator,",
+  "why": "p. 10: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "Him. Origen;",
+  "replace": "Him.\n\nOrigen;",
+  "why": "p. 10: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "thus, Joan, ",
+  "replace": "thus, ",
+  "why": "p. 10: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": " ^- them",
+  "replace": " them",
+  "why": "p. 10: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": " saying. ",
+  "replace": " saying, ",
+  "why": "p. 10: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0015",
+  "continues": true,
+  "why": "p. 11: its first paragraph runs on from the previous passage's last (no indent, no new name in print)."
+ },
+ {
+  "passage": "0015",
+  "find": "b Since He was 1) \" in the begin- nor 3) in existing in God only, so a.s to ning,\" and 2) \" God,\" and 3) \" with confound or destroy the Personality. God,\" He was 1) not \" in time,\" nor [from S. Hil. 1. c]\n\n2) a word, but The Word, (see p. 8.) Ood.",
+  "replace": "God.",
+  "why": "p. 11: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0015",
+  "find": " tliree ",
+  "replace": " three ",
+  "why": "p. 11: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0015",
+  "find": "in lohat the",
+  "replace": "in what the",
+  "why": "p. 11: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0015",
+  "find": "loith whom, tvith",
+  "replace": "with whom, with",
+  "why": "p. 11: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0015",
+  "find": " terra. ",
+  "replace": " term, ",
+  "why": "p. 11: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0015",
+  "find": "I7i the begin-\n\nning",
+  "replace": "In the beginning",
+  "why": "p. 11: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0015",
+  "find": "Wordivas",
+  "replace": "Word was",
+  "why": "p. 11: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0015",
+  "find": "not said. In",
+  "replace": "not said, In",
+  "why": "p. 11: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0015",
+  "find": "one, mast needs",
+  "replace": "one, must needs",
+  "why": "p. 11: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0015",
+  "find": "there v/ere other",
+  "replace": "there were other",
+  "why": "p. 11: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0015",
+  "find": "besides tliat of",
+  "replace": "besides that of",
+  "why": "p. 11: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0015",
+  "find": "Apocalypse says. And",
+  "replace": "Apocalypse says, And",
+  "why": "p. 11: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0015",
+  "find": "God. Alcuin;",
+  "replace": "God.\n\nAlcuin;",
+  "why": "p. 11: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0015",
+  "find": "verb, ivas? That",
+  "replace": "verb, was? That",
+  "why": "p. 11: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "operations, saying. All",
+  "replace": "operations, saying, All",
+  "why": "p. 11: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "property. Hilary;",
+  "replace": "property.\n\nHilary;",
+  "why": "p. 11: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "beginning. Bute. what",
+  "replace": "beginning. But what",
+  "why": "p. 11: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "likewise ^ ",
+  "replace": "likewise.\n\n",
+  "why": "p. 11: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": " saying. ",
+  "replace": " saying, ",
+  "why": "p. 11: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0017",
+  "continues": true,
+  "why": "p. 12: its first paragraph runs on from the previous passage's last (no indent, no new name in print)."
+ },
+ {
+  "passage": "0017",
+  "find": "\"= That is to say, The text, All He Who made all things, made time, things tvere made by Him, makes up for find so must have existed before time, the wordsi, in the beg iiming, should these i. e. from eternity, appear to fall short of eternity. For beginning Qod",
+  "replace": "beginning God",
+  "why": "p. 12: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0017",
+  "find": "the Hght, and",
+  "replace": "the light, and",
+  "why": "p. 12: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0017",
+  "find": " vaiious ",
+  "replace": " various ",
+  "why": "p. 12: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0017",
+  "find": "1. Maker. ",
+  "replace": "Maker.\n\n",
+  "why": "p. 12: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0017",
+  "find": "1U^° ^^^ Vi^i",
+  "replace": "that light",
+  "why": "p. 12: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0017",
+  "find": "God said. Let",
+  "replace": "God said, Let",
+  "why": "p. 12: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0017",
+  "find": " And 2. in",
+  "replace": " And in",
+  "why": "p. 12: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0017",
+  "find": " Aug. since",
+  "replace": " since",
+  "why": "p. 12: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0017",
+  "find": "eternal. Aug.",
+  "replace": "eternal.\n\nAug.",
+  "why": "p. 12: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0017",
+  "find": "things.''",
+  "replace": "things?",
+  "why": "p. 12: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0017",
+  "find": "the 11- ",
+  "replace": "the ",
+  "why": "p. 12: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0017",
+  "find": " If\n\nyou ",
+  "replace": " If you ",
+  "why": "p. 12: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "continues": true,
+  "why": "p. 12: its first paragraph runs on from the previous passage's last (no indent, no new name in print)."
+ },
+ {
+  "passage": "0018",
+  "find": "God. Ver- ",
+  "replace": "God. ",
+  "why": "p. 12: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "Word ^, then V™bi",
+  "replace": "Word, then",
+  "why": "p. 12: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "Ben. made. ",
+  "replace": "made.\n\n",
+  "why": "p. 12: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "not made. It",
+  "replace": "not made, It",
+  "why": "p. 12: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "Aug.de if It- Js",
+  "replace": "if It is",
+  "why": "p. 12: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "creature.",
+  "replace": "creature,",
+  "why": "p. 12: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "the\n\ni. ",
+  "replace": "the ",
+  "why": "p. 12: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "9.(vi.)\n\nTheoph.and",
+  "replace": "and",
+  "why": "p. 12: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "God. Theophyl.",
+  "replace": "God.\n\nTheophyl.",
+  "why": "p. 12: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "inloc. ^j.g yyQj^t to gay,",
+  "replace": "are wont to say,",
+  "why": "p. 12: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0019",
+  "continues": true,
+  "why": "p. 12: its first paragraph runs on from the previous passage's last (no indent, no new name in print)."
+ },
+ {
+  "passage": "0019",
+  "find": "instniment,",
+  "replace": "instrument,",
+  "why": "pp. 12-13: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. 'use t of the Father' is a printer's slip for 'use it' (dropped letter), corrected."
+ },
+ {
+  "passage": "0019",
+  "find": "would Ho have",
+  "replace": "would He have",
+  "why": "pp. 12-13: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. 'use t of the Father' is a printer's slip for 'use it' (dropped letter), corrected."
+ },
+ {
+  "passage": "0019",
+  "find": "by'^ being used?'^'«",
+  "replace": "by being used?",
+  "why": "pp. 12-13: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. 'use t of the Father' is a printer's slip for 'use it' (dropped letter), corrected."
+ },
+ {
+  "passage": "0019",
+  "find": "God**. Chrys- IfChrys.",
+  "replace": "God.\n\nChrys. If",
+  "why": "pp. 12-13: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. 'use t of the Father' is a printer's slip for 'use it' (dropped letter), corrected."
+ },
+ {
+  "passage": "0019",
+  "find": "//*e^made",
+  "replace": "Itself made",
+  "why": "pp. 12-13: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. 'use t of the Father' is a printer's slip for 'use it' (dropped letter), corrected."
+ },
+ {
+  "passage": "0019",
+  "find": "are ihe work",
+  "replace": "are the work",
+  "why": "pp. 12-13: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. 'use t of the Father' is a printer's slip for 'use it' (dropped letter), corrected."
+ },
+ {
+  "passage": "0019",
+  "find": "Son. Chrys.",
+  "replace": "Son.\n\nChrys.",
+  "why": "pp. 12-13: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. 'use t of the Father' is a printer's slip for 'use it' (dropped letter), corrected."
+ },
+ {
+  "passage": "0019",
+  "find": "lie would nothave",
+  "replace": "he would not have",
+  "why": "pp. 12-13: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. 'use t of the Father' is a printer's slip for 'use it' (dropped letter), corrected."
+ },
+ {
+  "passage": "0019",
+  "find": "Son Mere of",
+  "replace": "Son were of",
+  "why": "pp. 12-13: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. 'use t of the Father' is a printer's slip for 'use it' (dropped letter), corrected."
+ },
+ {
+  "passage": "0019",
+  "find": "use t of",
+  "replace": "use it of",
+  "why": "pp. 12-13: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. 'use t of the Father' is a printer's slip for 'use it' (dropped letter), corrected."
+ },
+ {
+  "passage": "0019",
+  "find": "Qod isfaithfid,",
+  "replace": "God is faithful,",
+  "why": "pp. 12-13: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. 'use t of the Father' is a printer's slip for 'use it' (dropped letter), corrected."
+ },
+ {
+  "passage": "0019",
+  "find": "felloivship",
+  "replace": "fellowship",
+  "why": "pp. 12-13: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. 'use t of the Father' is a printer's slip for 'use it' (dropped letter), corrected."
+ },
+ {
+  "passage": "0019",
+  "find": "tvill of God. ",
+  "replace": "will of God.\n\n",
+  "why": "pp. 12-13: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. 'use t of the Father' is a printer's slip for 'use it' (dropped letter), corrected."
+ },
+ {
+  "passage": "0019",
+  "find": "Valentin us",
+  "replace": "Valentinus",
+  "why": "pp. 12-13: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. 'use t of the Father' is a printer's slip for 'use it' (dropped letter), corrected."
+ },
+ {
+  "passage": "0019",
+  "find": "oftom.'ii.",
+  "replace": "of",
+  "why": "pp. 12-13: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. 'use t of the Father' is a printer's slip for 'use it' (dropped letter), corrected."
+ },
+ {
+  "passage": "0019",
+  "find": " world ^ ",
+  "replace": " world. ",
+  "why": "pp. 12-13: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. 'use t of the Father' is a printer's slip for 'use it' (dropped letter), corrected."
+ },
+ {
+  "passage": "0019",
+  "find": "Word fi'om the",
+  "replace": "Word from the",
+  "why": "pp. 12-13: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. 'use t of the Father' is a printer's slip for 'use it' (dropped letter), corrected."
+ },
+ {
+  "passage": "0020",
+  "find": " Chrys. were",
+  "replace": " were",
+  "why": "pp. 13-14: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "hadinp™nc_*",
+  "replace": "had",
+  "why": "pp. 13-14: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "sentence.",
+  "replace": "sentence,",
+  "why": "pp. 13-14: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": " Hilary; Hilar.",
+  "replace": "\n\nHilary;",
+  "why": "pp. 13-14: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": " deTrin.\n\n_ c.\n\n** The text of Aug. has et Dei con- *■ tov tiw alrmt ^a^i^^otru t»( yinrtut ditorem, perhaps it should he, et Deo roZ Kevfiou ru Itiftou^yu. Origen is contrarium,(asbeforePatricontrariuin.) speaking of Heraeleon, a disciple of Theoph. has avriho*. Valentinus.",
+  "replace": "",
+  "why": "pp. 13-14: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "begotten fifom Him",
+  "replace": "begotten from Him",
+  "why": "pp. 13-14: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "Him ^vas not",
+  "replace": "Him was not",
+  "why": "pp. 13-14: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "the\n\nSon's",
+  "replace": "the Son's",
+  "why": "pp. 13-14: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "for ' by whom'",
+  "replace": "for 'by whom'",
+  "why": "pp. 13-14: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "'■ not with-Orig. out whom' another. ",
+  "replace": "'not without whom' another.\n\n",
+  "why": "pp. 13-14: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "div. riot",
+  "replace": "not",
+  "why": "pp. 13-14: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": " loc. existence,",
+  "replace": " existence,",
+  "why": "pp. 13-14: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "\n\natid without Hijn",
+  "replace": " and without Him",
+  "why": "pp. 13-14: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "any\n\nthing",
+  "replace": "any thing",
+  "why": "pp. 13-14: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": " Aug. things,",
+  "replace": " things,",
+  "why": "pp. 13-14: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "things. Aug.",
+  "replace": "things.\n\nAug.",
+  "why": "pp. 13-14: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "saying. Test**?^«7AoM^",
+  "replace": "saying, without",
+  "why": "pp. 13-14: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": " to\n\nV. suspect",
+  "replace": " to suspect",
+  "why": "pp. 13-14: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "continues": true,
+  "why": "p. 14: its first paragraph runs on from the previous passage's last (no indent, no new name in print)."
+ },
+ {
+  "passage": "0021",
+  "find": "' can He",
+  "replace": "can He",
+  "why": "p. 14: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "Orig. without Him? ",
+  "replace": "without Him?\n\n",
+  "why": "p. 14: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "Joh. g^jj J jjj j.|^g",
+  "replace": "and in the",
+  "why": "p. 14: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": " 11., _ *^ ',, 7.",
+  "replace": "",
+  "why": "p. 14: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "\n\nNow ' nothing' and ' a",
+  "replace": " Now 'nothing' and 'a",
+  "why": "p. 14: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "same.\n\nAnd",
+  "replace": "same. And",
+  "why": "p. 14: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "which 4, ",
+  "replace": "which ",
+  "why": "p. 14: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "^''- they ivere.",
+  "replace": "they were.",
+  "why": "p. 14: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "notliing,",
+  "replace": "nothing,",
+  "why": "p. 14: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "Those v^'ho say",
+  "replace": "Those who say",
+  "why": "p. 14: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "is in a ",
+  "replace": "is a ",
+  "why": "p. 14: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": " he in a ",
+  "replace": " he is a ",
+  "why": "p. 14: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "God. Aug.",
+  "replace": "God.\n\nAug.",
+  "why": "p. 14: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "made i. ",
+  "replace": "made ",
+  "why": "p. 14: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": " 13- become",
+  "replace": " become",
+  "why": "p. 14: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": " by\n\nthe ",
+  "replace": " by the ",
+  "why": "p. 14: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "of fonn of",
+  "replace": "of form of",
+  "why": "p. 14: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "man\n\nhimself",
+  "replace": "man himself",
+  "why": "p. 14: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": " 8, idol",
+  "replace": " idol",
+  "why": "p. 14: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "wiitten, we know ■*■",
+  "replace": "written, we know",
+  "why": "p. 14: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "the\n\nWord;",
+  "replace": "the Word;",
+  "why": "p. 14: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "whole\n\nuniverse,",
+  "replace": "whole universe,",
+  "why": "p. 14: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": " Orig. Origen; Valentinus exckides",
+  "replace": "\n\nOrigen; Valentinus excludes",
+  "why": "p. 14: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "11. -yy^j^.^]^.^ ^^<^",
+  "replace": "Word, all that",
+  "why": "p. 14: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "continues": true,
+  "why": "p. 15: its first paragraph runs on from the previous passage's last (no indent, no new name in print)."
+ },
+ {
+  "passage": "0022",
+  "find": "exchided",
+  "replace": "excluded",
+  "why": "p. 15: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "the ''all things,\"",
+  "replace": "the \"all things,\"",
+  "why": "p. 15: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "' all things!' ",
+  "replace": "'all things!'\n\n",
+  "why": "p. 15: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "listened Aug. ",
+  "replace": "listened ",
+  "why": "p. 15: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "^^j*^^^ ",
+  "replace": "",
+  "why": "p. 15: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "sentence':",
+  "replace": "sentence:",
+  "why": "p. 15: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "made 25. ",
+  "replace": "made ",
+  "why": "p. 15: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "waSg^j-g",
+  "replace": "was",
+  "why": "p. 15: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": " Okigen; If ' the Orig.",
+  "replace": "\n\nOrigen; If 'the",
+  "why": "p. 15: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "it*^°Q*\n\n' c.",
+  "replace": "it",
+  "why": "p. 15: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "by llie Word,",
+  "replace": "by the Word,",
+  "why": "p. 15: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "which teas in",
+  "replace": "which was in",
+  "why": "p. 15: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "begin-\n\nning,",
+  "replace": "beginning,",
+  "why": "p. 15: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "' nothing'",
+  "replace": "'nothing'",
+  "why": "p. 15: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "Lord says. If",
+  "replace": "Lord says, If",
+  "why": "p. 15: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "spoken john ",
+  "replace": "spoken ",
+  "why": "p. 15: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "with-^^- drawn",
+  "replace": "withdrawn",
+  "why": "p. 15: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "enjoin-\n\ning",
+  "replace": "enjoining",
+  "why": "p. 15: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "mas-\n\nter,",
+  "replace": "master,",
+  "why": "p. 15: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "excuse o^oen to",
+  "replace": "excuse open to",
+  "why": "p. 15: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0023",
+  "find": "wasBedein",
+  "replace": "was",
+  "why": "pp. 15-16: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0023",
+  "find": "think that^ His",
+  "replace": "think that His",
+  "why": "pp. 15-16: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0023",
+  "find": "create. Aug.",
+  "replace": "create.\n\nAug.",
+  "why": "pp. 15-16: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0023",
+  "find": "What ivas made",
+  "replace": "What was made",
+  "why": "pp. 15-16: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0023",
+  "find": "was Ufe^. Therefore",
+  "replace": "was life. Therefore",
+  "why": "pp. 15-16: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0023",
+  "find": " not^^- ",
+  "replace": " not ",
+  "why": "pp. 15-16: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0023",
+  "find": "is said. In",
+  "replace": "is said, In",
+  "why": "pp. 15-16: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0023",
+  "find": "Wisdom liasl Thou",
+  "replace": "Wisdom hast Thou",
+  "why": "pp. 15-16: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0023",
+  "find": "tlierefore",
+  "replace": "therefore",
+  "why": "pp. 15-16: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0023",
+  "find": "vvhatever",
+  "replace": "whatever",
+  "why": "pp. 15-16: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0023",
+  "find": "then thus; make",
+  "replace": "then thus: make",
+  "why": "pp. 15-16: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0023",
+  "find": "Him icas life.",
+  "replace": "Him was life.",
+  "why": "pp. 15-16: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0023",
+  "find": " Life'. ",
+  "replace": " Life. ",
+  "why": "pp. 15-16: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0023",
+  "find": "inas-\n\nmuch",
+  "replace": "inasmuch",
+  "why": "pp. 15-16: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0023",
+  "find": "art ' all things",
+  "replace": "art 'all things",
+  "why": "pp. 15-16: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0023",
+  "find": "what-\n\never",
+  "replace": "whatever",
+  "why": "pp. 15-16: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0023",
+  "find": "Origen. ",
+  "replace": "",
+  "why": "pp. 15-16: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0024",
+  "continues": true,
+  "why": "p. 16: its first paragraph runs on from the previous passage's last (no indent, no new name in print)."
+ },
+ {
+  "passage": "0024",
+  "find": "then, my? s life;",
+  "replace": "then, was life;",
+  "why": "p. 16: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0024",
+  "find": " div ante",
+  "replace": "",
+  "why": "p. 16: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0024",
+  "find": "Him, ■ and ",
+  "replace": "Him, and ",
+  "why": "p. 16: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0024",
+  "find": " icere, ",
+  "replace": " were, ",
+  "why": "p. 16: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0024",
+  "find": "exist\n\nas",
+  "replace": "exist as",
+  "why": "p. 16: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0024",
+  "find": "multi-\n\ntudinous",
+  "replace": "multitudinous",
+  "why": "p. 16: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0024",
+  "find": " seeds; ",
+  "replace": " seeds: ",
+  "why": "p. 16: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0024",
+  "find": "Con-\n\ntemplate",
+  "replace": "Contemplate",
+  "why": "p. 16: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0024",
+  "find": "with ihy intellectual",
+  "replace": "with thy intellectual",
+  "why": "p. 16: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "continues": true,
+  "why": "p. 17: its first paragraph runs on from the previous passage's last (no indent, no new name in print)."
+ },
+ {
+  "passage": "0025",
+  "find": "f The passage continues tbus in the ence by workmanship. The chest is Tract. \" I will explain my meaning, then first in workmanship; but does it A workman makes a chest. He first cease to be in art? there it remains has that chest in his art; for otherwise still, and there it will continue, the he could not make it. The chest how- pattern of other chests, when the first ever does not exist in his art, as a visible one has rotted. Mark the dis-visible chest; it exists there invisibly, tinction between a chest in art, and a and is then brought into visible exist- chest in workmanship. A chest,\" &c. ",
+  "replace": "",
+  "why": "p. 17: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. Footnote f removed."
+ },
+ {
+  "passage": "0025",
+  "find": "Him. Hilary;",
+  "replace": "Him.\n\nHilary;",
+  "why": "p. 17: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. Footnote f removed."
+ },
+ {
+  "passage": "0025",
+  "find": " asked. ",
+  "replace": " asked, ",
+  "why": "p. 17: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. Footnote f removed."
+ },
+ {
+  "passage": "0025",
+  "find": "inHim,were",
+  "replace": "in Him, were",
+  "why": "p. 17: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. Footnote f removed."
+ },
+ {
+  "passage": "0025",
+  "find": "who uas life,",
+  "replace": "who was life,",
+  "why": "p. 17: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. Footnote f removed."
+ },
+ {
+  "passage": "0025",
+  "find": "born''. ",
+  "replace": "born.\n\n",
+  "why": "p. 17: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. Footnote f removed."
+ },
+ {
+  "passage": "0025",
+  "find": "an-Chrys. other",
+  "replace": "another",
+  "why": "p. 17: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. Footnote f removed."
+ },
+ {
+  "passage": "0025",
+  "find": "difficulty..",
+  "replace": "difficulty.",
+  "why": "p. 17: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. Footnote f removed."
+ },
+ {
+  "passage": "0025",
+  "find": "is said. That",
+  "replace": "is said, That",
+  "why": "p. 17: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. Footnote f removed."
+ },
+ {
+  "passage": "0025",
+  "find": "proceeds.",
+  "replace": "proceeds,",
+  "why": "p. 17: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. Footnote f removed."
+ },
+ {
+  "passage": "0026",
+  "continues": true,
+  "why": "p. 17: its first paragraph runs on from the previous passage's last (no indent, no new name in print)."
+ },
+ {
+  "passage": "0026",
+  "find": "Word tvas made",
+  "replace": "Word was made",
+  "why": "pp. 17-18: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. Footnote h removed."
+ },
+ {
+  "passage": "0026",
+  "find": "that tbe Holy",
+  "replace": "that the Holy",
+  "why": "pp. 17-18: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. Footnote h removed."
+ },
+ {
+  "passage": "0026",
+  "find": "in-\n\ncarnate,",
+  "replace": "incarnate,",
+  "why": "pp. 17-18: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. Footnote h removed."
+ },
+ {
+  "passage": "0026",
+  "find": "\n\nh i. e. the Son ever being what He Creator, in that He was, and always is, in that He is, \" Living of Living, equally the Creator, and so of all things, Perfect of Perfect,\" not [as man] re- because what He was, He was always, ceiving subsequently, He was the in that He was. ■were",
+  "replace": " were",
+  "why": "pp. 17-18: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. Footnote h removed."
+ },
+ {
+  "passage": "0026",
+  "find": "Without Hitn was",
+  "replace": "Without Him was",
+  "why": "pp. 17-18: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. Footnote h removed."
+ },
+ {
+  "passage": "0026",
+  "find": "yiinrot ct/iiy",
+  "replace": "any",
+  "why": "pp. 17-18: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. Footnote h removed."
+ },
+ {
+  "passage": "0026",
+  "find": " teas\n\nnot",
+  "replace": " was not",
+  "why": "pp. 17-18: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. Footnote h removed."
+ },
+ {
+  "passage": "0026",
+  "find": "in-\n\ncludes",
+  "replace": "includes",
+  "why": "pp. 17-18: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. Footnote h removed."
+ },
+ {
+  "passage": "0026",
+  "find": " hftieu^-",
+  "replace": "",
+  "why": "pp. 17-18: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. Footnote h removed."
+ },
+ {
+  "passage": "0026",
+  "find": " '\"*' succeeds",
+  "replace": " succeeds",
+  "why": "pp. 17-18: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. Footnote h removed."
+ },
+ {
+  "passage": "0026",
+  "find": " life \\ ",
+  "replace": " life. ",
+  "why": "pp. 17-18: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. Footnote h removed."
+ },
+ {
+  "passage": "0026",
+  "find": "di-\n\nminished",
+  "replace": "diminished",
+  "why": "pp. 17-18: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. Footnote h removed."
+ },
+ {
+  "passage": "0026",
+  "find": "Only -Begotten.",
+  "replace": "Only-Begotten.",
+  "why": "pp. 17-18: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. Footnote h removed."
+ },
+ {
+  "passage": "0026",
+  "find": "do 5, not ",
+  "replace": "do not ",
+  "why": "pp. 17-18: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. Footnote h removed."
+ },
+ {
+  "passage": "0027",
+  "continues": true,
+  "why": "p. 18: its first paragraph runs on from the previous passage's last (no indent, no new name in print)."
+ },
+ {
+  "passage": "0027",
+  "find": " Orig. neither",
+  "replace": " neither",
+  "why": "pp. 18-19: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "Son. Origen;",
+  "replace": "Son.\n\nOrigen;",
+  "why": "pp. 18-19: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": " t.ii.c.l2.. '",
+  "replace": "",
+  "why": "pp. 18-19: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "Light ai'e both",
+  "replace": "Light are both",
+  "why": "pp. 18-19: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "ob-\n\nserve,",
+  "replace": "observe,",
+  "why": "pp. 18-19: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "though tlie Word",
+  "replace": "though the Word",
+  "why": "pp. 18-19: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": " men ''. ",
+  "replace": " men. ",
+  "why": "pp. 18-19: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "he says. That",
+  "replace": "he says, That",
+  "why": "pp. 18-19: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "which teas in",
+  "replace": "which was in",
+  "why": "pp. 18-19: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": " \" That ",
+  "replace": " \"That ",
+  "why": "pp. 18-19: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "is lifeP If",
+  "replace": "is life.\" If",
+  "why": "pp. 18-19: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "un-\n\nderstand",
+  "replace": "understand",
+  "why": "pp. 18-19: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "below, ' I am",
+  "replace": "below, 'I am",
+  "why": "pp. 18-19: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": " Johnii,",
+  "replace": "",
+  "why": "pp. 18-19: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "the Hght of",
+  "replace": "the light of",
+  "why": "pp. 18-19: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "Theoph. ",
+  "replace": "",
+  "why": "pp. 19-20: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "shews *° ",
+  "replace": "shews ",
+  "why": "pp. 19-20: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "soul. Aug.",
+  "replace": "soul.\n\nAug.",
+  "why": "pp. 19-20: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "cattle Aug. ",
+  "replace": "cattle ",
+  "why": "pp. 19-20: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "men. Theophyl.",
+  "replace": "men.\n\nTheophyl.",
+  "why": "pp. 19-20: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "do. Origen;",
+  "replace": "do.\n\nOrigen;",
+  "why": "pp. 19-20: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "before tJie light",
+  "replace": "before the light",
+  "why": "pp. 19-20: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": " I, Genesis,",
+  "replace": " Genesis,",
+  "why": "pp. 19-20: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "the hght of",
+  "replace": "the light of",
+  "why": "pp. 19-20: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "continues": true,
+  "why": "p. 20: its first paragraph runs on from the previous passage's last (no indent, no new name in print)."
+ },
+ {
+  "passage": "0029",
+  "find": "ever.\n\n5, And",
+  "replace": "ever.\n\n5. And",
+  "why": "p. 20: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. Footnote 1 text removed."
+ },
+ {
+  "passage": "0029",
+  "find": "darlaiess.\n\ntr. ",
+  "replace": "darkness.\n\n",
+  "why": "p. 20: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. Footnote 1 text removed."
+ },
+ {
+  "passage": "0029",
+  "find": " \"hearts ",
+  "replace": " hearts ",
+  "why": "p. 20: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. Footnote 1 text removed."
+ },
+ {
+  "passage": "0029",
+  "find": " in Qrigen;",
+  "replace": "\n\nOrigen;",
+  "why": "p. 20: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. Footnote 1 text removed."
+ },
+ {
+  "passage": "0029",
+  "find": " 14. nature,",
+  "replace": " nature,",
+  "why": "p. 20: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. Footnote 1 text removed."
+ },
+ {
+  "passage": "0029",
+  "find": "some- 6, ii^jiQ darkness, bat",
+  "replace": "sometime darkness, but",
+  "why": "p. 20: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. Footnote 1 text removed."
+ },
+ {
+  "passage": "0029",
+  "find": "Lord ^ Origen; Orig. Or thus.",
+  "replace": "Lord.\n\nOrigen; Or thus,",
+  "why": "p. 20: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. Footnote 1 text removed."
+ },
+ {
+  "passage": "0029",
+  "find": "\n\ndiv. 1 Nicolai, for this passage which sometime darkness, bid now light in the 1°\"' is incorrectly given, substitutes the Lord; although we be in some degree\n\nfollowing. (Origen, Tom. ii. c. 13. holy and spiritual. Whosoever was in Job.) Now if the life is one with sometime darkness, did, as Paul, ba-",
+  "replace": "",
+  "why": "p. 20: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image. Footnote 1 text removed."
+ },
+ {
+  "passage": "0030",
+  "continues": true,
+  "why": "p. 21: its first paragraph runs on from the previous passage's last (no indent, no new name in print)."
+ },
+ {
+  "passage": "0030",
+  "find": "the light of men, none who in darkness come darkness, although being capable lives, and none who lives is in dark- and framed such as to be made light in ness; since every one who lives is also the Lord. And again. The light of in light, and conversely, whoever is in men is our Lord Jesus Christ, Who light, also lives. Again, as in thus dis- manifested Himself in human nature to coursing on contraries, we may under- every rational and intelligent creature, stand the contraries to them which are and opened to the hearts of the faithful omitted, and life, and tbelightof men, are the mysteries of His Divinity, in Which the subjects of our discourse; and the He is equal to the Father; according contrary of life is death, and the contrary to the Apostle's saying, (Eph. 5, 8.) of the light of men is the darkness of men: Ye were sometime darkness, but now we may perceive, that whoever is in are ye light in the Lord. Hence the darkness, is also in death, and he who light shineth in darkness, because the does the works of death, is certainly in whole human race, not by nature but darkness; whereas he vfho does the as the desert of original sin, was in the things which are of the light, that is, darkness of ignorance.of the truth; but he whose works shine before men, and after His Birth of the Virgin, Christ who is mindful of God, is not in death, shineth in the hearts of those who as we read in Ps. vi. He is not in discern Him. But because there are death who remembereth thee. [Vulg. some who still abide in the most pro-Quoniam non est in morte qui memor found darkness of impiety and deceit, sit tui. Eng. T. In death no man re- the Evangelist adds. And the darkness membereth thee.] But whether men's comprehended it not; as though he darkness and death are so by nature or would say, The Light, &c. not, is another consideration. We were ",
+  "replace": "",
+  "why": "p. 21: the passage held footnote 1 of p. 20 (Nicolai's substitute text), removed; the main text continues from 0029's last line. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "continues": true,
+  "why": "p. 21: its first paragraph runs on from the previous passage's last (no indent, no new name in print)."
+ },
+ {
+  "passage": "0032",
+  "continues": true,
+  "why": "p. 21: its first paragraph runs on from the previous passage's last (no indent, no new name in print)."
+ },
+ {
+  "passage": "0032",
+  "find": "not. Chrys.",
+  "replace": "not.\n\nChrys.",
+  "why": "pp. 21-22: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "tidings. Origen;",
+  "replace": "tidings.\n\nOrigen;",
+  "why": "pp. 21-22: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": " Orig-..",
+  "replace": "",
+  "why": "pp. 21-22: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "of jn the ",
+  "replace": "of the ",
+  "why": "pp. 21-22: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "here ^- ",
+  "replace": "here ",
+  "why": "pp. 21-22: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "primaeval",
+  "replace": "primæval",
+  "why": "pp. 21-22: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "wisdom. (If* the",
+  "replace": "wisdom. (If the",
+  "why": "pp. 21-22: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": " Chrys'.",
+  "replace": "\n\nChrys.",
+  "why": "pp. 21-22: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "continues": true,
+  "why": "p. 22: its first paragraph runs on from the previous passage's last (no indent, no new name in print)."
+ },
+ {
+  "passage": "0033",
+  "find": "dark-\n\nness:",
+  "replace": "darkness:",
+  "why": "p. 22: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "re-\n\nmoved",
+  "replace": "removed",
+  "why": "p. 22: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "conspicuous,\n\nshining",
+  "replace": "conspicuous, shining",
+  "why": "p. 22: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "adds. And Orig.",
+  "replace": "adds, And",
+  "why": "p. 22: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "not \". Origen:",
+  "replace": "not.\n\nOrigen;",
+  "why": "p. 22: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "lieht ii. „.. ^ …,,.'. -,, 20. 01 men IS",
+  "replace": "light of men is",
+  "why": "p. 22: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "continues": true,
+  "why": "p. 22: its first paragraph runs on from the previous passage's last (no indent, no new name in print)."
+ },
+ {
+  "passage": "0034",
+  "find": "incor^ rectly",
+  "replace": "incorrectly",
+  "why": "pp. 22-23: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": " natui'e ",
+  "replace": " nature ",
+  "why": "pp. 22-23: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "continues": true,
+  "why": "p. 23: its first paragraph runs on from the previous passage's last (no indent, no new name in print)."
+ },
+ {
+  "passage": "0035",
+  "find": "learned. Aug. a ",
+  "replace": "learned.\n\nAug. A ",
+  "why": "p. 23: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "find": "church. Bede: ",
+  "replace": "church.\n\nBede; ",
+  "why": "p. 23: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "find": "as bom m time;",
+  "replace": "as born in time;",
+  "why": "p. 23: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "find": "saying, '^ ",
+  "replace": "saying, ",
+  "why": "p. 23: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "find": "with God, saying. And the",
+  "replace": "with God, saying, And the",
+  "why": "p. 23: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "find": "with Qod. The",
+  "replace": "with God. The",
+  "why": "p. 23: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "find": "God, saying. And",
+  "replace": "God, saying, And",
+  "why": "p. 23: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "find": " saying. ",
+  "replace": " saying, ",
+  "why": "p. 23: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "find": "by Him^ and",
+  "replace": "by Him, and",
+  "why": "p. 23: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "find": "tlu'ougli",
+  "replace": "through",
+  "why": "p. 23: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "find": " Aug. He",
+  "replace": " He",
+  "why": "p. 23: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "find": " ■'^'a\"'",
+  "replace": "",
+  "why": "p. 23: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "continues": true,
+  "why": "p. 23: its first paragraph runs on from the previous passage's last (no indent, no new name in print)."
+ },
+ {
+  "passage": "0036",
+  "find": "c. that ",
+  "replace": "that ",
+  "why": "pp. 23-24: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "man. Theophyl.",
+  "replace": "man.\n\nTheophyl.",
+  "why": "pp. 23-24: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "notion. Aug.",
+  "replace": "notion.\n\nAug.",
+  "why": "pp. 23-24: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "the tnith concerning",
+  "replace": "the truth concerning",
+  "why": "pp. 23-24: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "God. Chrys.",
+  "replace": "God.\n\nChrys.",
+  "why": "pp. 23-24: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "he?°i'^\"Ysays",
+  "replace": "he says",
+  "why": "pp. 23-24: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "that\n\nsent",
+  "replace": "that sent",
+  "why": "pp. 23-24: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "messenger,\n\n3, ",
+  "replace": "messenger, ",
+  "why": "pp. 23-24: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "Ml) messetiger,",
+  "replace": "My messenger,",
+  "why": "pp. 23-24: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "messenger, ^\" ",
+  "replace": "messenger, ",
+  "why": "pp. 23-24: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "does 6, not ",
+  "replace": "does not ",
+  "why": "pp. 23-24: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "AsEsaiaswas ^-",
+  "replace": "As Esaias was",
+  "why": "pp. 23-24: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "\n\nbut fi'om",
+  "replace": " but from",
+  "why": "pp. 23-24: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "desert 1, to ",
+  "replace": "desert to ",
+  "why": "pp. 23-24: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "he says. He",
+  "replace": "he says, He",
+  "why": "pp. 23-24: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": " ivater, ",
+  "replace": " water, ",
+  "why": "pp. 23-24: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "unto me. Upon",
+  "replace": "unto me, Upon",
+  "why": "pp. 23-24: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "Aug. haptizeth xcith",
+  "replace": "baptizeth with",
+  "why": "pp. 23-24: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": " Aug. \"\\ATiat",
+  "replace": "\n\nAug. What",
+  "why": "pp. 23-24: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "whosename was John? ",
+  "replace": "whose name was John?\n\n",
+  "why": "pp. 23-24: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ }
+]
