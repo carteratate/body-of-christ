@@ -58,6 +58,12 @@ class Volume:
     year: int            # the year of the English edition the scan prints
     series: str          # "Dogmatic Theology, vol. I"
     genre: str = "treatise"
+    first_published: int | None = None   # the document's date when the scanned edition is a
+    #                                      later one (Carter, 14 Dec 2026); else `year`
+
+    @property
+    def date(self) -> int:
+        return self.first_published or self.year
 
     @property
     def source(self) -> str:
@@ -76,7 +82,8 @@ TRINITY = Volume("preuss-pohle-2-trinity", "divinetrinitydog00pohluoft", "divine
 
 AUTHOR = Volume("preuss-pohle-3-author-of-nature", "GodTheAuthorOfNature",
                 "god-author-nature-supernatural", "God the Author of Nature and the Supernatural",
-                POHLE, 1916, "Dogmatic Theology, vol. III")
+                POHLE, 1916, "Dogmatic Theology, vol. III",
+                first_published=1912)
 
 VOLUMES = (GOD, TRINITY, AUTHOR)
 
@@ -284,7 +291,7 @@ def build_document(volume: Volume, data: dict | None = None,
                 metadata=with_headings({"pages": section.pages}, marks))
             passages.append(label_passage(passage, data["metadata"]["scan_id"]))
     return Document(
-        id=did, collection=SOURCE, title=volume.title, author=volume.author, year=volume.year,
+        id=did, collection=SOURCE, title=volume.title, author=volume.author, year=volume.date,
         metadata={"source": volume.source, "source_key": source_key(volume),
                   # The scan lies in `sources/theologians/`, beside this source key's folder.
                   "source_file": f"../theologians/{volume.scan}/",
