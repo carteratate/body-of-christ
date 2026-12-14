@@ -115,8 +115,8 @@ def test_split_passages_have_complete_reader_boundaries():
     # Soliloquies (NPNF1-07); 254 with the Expositions on the Psalms (NPNF1-08); 258 with Vincent's Commonitory and Cassian's three works (NPNF2-11); 263 with Sulpicius Severus's four works and the
     # Pseudo-Sulpician letters (two more, the Pelagian letters to Claudia, are built only to
     # be recorded as left out); 265 with ANF IX's Aristides and Scillitan martyrs; 278 with ANF III's Tertullian (eleven works, the Passion of
-    # Perpetua and Felicitas, Against All Heresies); 279 with Bede's Ecclesiastical History (Sellar); 283 with NPNF2-03's Jerome, Gennadius and Anastasius; 290 with Rufinus's seven works before 401.
-    assert len(docs) == 290
+    # Perpetua and Felicitas, Against All Heresies); 279 with Bede's Ecclesiastical History (Sellar); 283 with NPNF2-03's Jerome, Gennadius and Anastasius; 290 with Rufinus's seven works before 401; 291 with Irenaeus's Demonstration (Robinson).
+    assert len(docs) == 291
     for doc in docs:
         groups = defaultdict(list)
         for passage in doc.passages:
@@ -2281,6 +2281,41 @@ def test_bede_builds_the_history_without_the_editors_matter(bede):
     assert bede.passages[0].content.startswith("To the most glorious king Ceolwulf.")
     assert "And fruitful Britain noble Alban rears." in text      # Fortunatus's line, I 7
     assert "[pg" not in text
+
+
+@pytest.fixture(scope="module")
+def demonstration():
+    docs = build_documents(os.path.join(_SRC, "irenaeus-demonstr.xml"))
+    assert len(docs) == 1
+    return docs[0]
+
+
+def test_irenaeus_demonstration_follows_the_1920_print(demonstration):
+    """Robinson's hundred sections, read from CCEL with the print followed where three scans
+    of the 1920 printing agree against the transcription (`ingest.irenaeus`)."""
+    import re
+    from ingest import irenaeus
+    d = demonstration
+    # "Irenaeus", as Against Heresies is labelled (ANF I's "Irenæus", folded).
+    assert (d.title, d.author) == ("The Demonstration of the Apostolic Preaching", "Irenaeus")
+    assert {p.chapter_label for p in d.passages} == {"The Demonstration of the Apostolic "
+                                                    "Preaching"}
+    text = "\n".join(p.content for p in d.passages)
+    numbers = [int(n) for n in re.findall(r"(?:^|\s)(\d{1,3})\. (?=[A-Z“‘])", text)]
+    assert numbers == list(range(1, 101))
+    assert d.passages[0].content.startswith("1. Knowing, my beloved Marcianus")
+    assert text.rstrip().endswith("attain the redemption that is from Him.")
+    # The fixes, the margin references and Robinson's notes and Additional Note.
+    for _, old, new in irenaeus.FIXES:
+        assert new in text
+    for phrase in ("said unto any Lord", "process of tithe", "should longer", "corneth",
+                   "who has said", "four- footed"):
+        assert phrase not in text
+    assert "(Acts vii. 3)" not in text and "(Cf. Rom xiii. 10)" not in text
+    assert "ADDITIONAL NOTE" not in text and "Patrologia Orientalis" not in text
+    assert "Thackeray" not in text            # a note's own paragraph (the seven heavens)
+
+
 @pytest.fixture(scope="module")
 def npnf203_docs():
     return {d.metadata["source_key"].split("#")[1]: d
