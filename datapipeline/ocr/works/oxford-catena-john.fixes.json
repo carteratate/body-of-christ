@@ -2903,5 +2903,3016 @@
   "find": "whosename was John? ",
   "replace": "whose name was John?\n\n",
   "why": "pp. 23-24: OCR misreadings corrected, margin references, margin names and footnote text/marks removed, line-end hyphens joined, quotations split at each Father's name as printed. Checked against the page image."
+ },
+ {
+  "passage": "0037",
+  "continues": true,
+  "why": "p. 24: its first paragraph runs on from the previous passage's last (mid-sentence; no indent, no new name in print)."
+ },
+ {
+  "passage": "0037",
+  "find": "kings. Aug. Aug.",
+  "replace": "kings.\n\nAug.",
+  "why": "pp. 24-26: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0037",
+  "find": "came he.-' The",
+  "replace": "came he? The",
+  "why": "pp. 24-26: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0037",
+  "find": "icitness, to c'e.\"",
+  "replace": "witness, to",
+  "why": "pp. 24-26: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0037",
+  "find": " Origex;",
+  "replace": "\n\nOrigen;",
+  "why": "pp. 24-26: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0037",
+  "find": "the Orig. ",
+  "replace": "the ",
+  "why": "pp. 24-26: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0037",
+  "find": " Son ' of",
+  "replace": " Son of",
+  "why": "pp. 24-26: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0037",
+  "find": "him. Chrys.",
+  "replace": "him.\n\nChrys.",
+  "why": "pp. 24-26: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0037",
+  "find": "him-^°f^'-] self",
+  "replace": "himself",
+  "why": "pp. 24-26: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0037",
+  "find": "Hei°Joh.",
+  "replace": "He",
+  "why": "pp. 24-26: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0037",
+  "find": "Him. Bede;",
+  "replace": "Him.\n\nBede;",
+  "why": "pp. 24-26: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0037",
+  "find": "jyian that tmsteth",
+  "replace": "man that trusteth",
+  "why": "pp. 24-26: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0037",
+  "find": "all m^n through",
+  "replace": "all men through",
+  "why": "pp. 24-26: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0037",
+  "find": "mights-believe;",
+  "replace": "might believe;",
+  "why": "pp. 24-26: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0037",
+  "find": " The-OPHYL.",
+  "replace": "\n\nTheophyl.",
+  "why": "pp. 24-26: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0037",
+  "find": " beUeve; ",
+  "replace": " believe; ",
+  "why": "pp. 24-26: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0037",
+  "find": "failure. Chrys.",
+  "replace": "failure.\n\nChrys.",
+  "why": "pp. 24-26: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0037",
+  "find": "com-jn monly",
+  "replace": "commonly",
+  "why": "pp. 24-26: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0037",
+  "find": "He v:as not",
+  "replace": "He was not",
+  "why": "pp. 24-26: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0037",
+  "find": "but uas sent",
+  "replace": "but was sent",
+  "why": "pp. 24-26: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0037",
+  "find": "iritness",
+  "replace": "witness",
+  "why": "pp. 24-26: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0037",
+  "find": "icitness",
+  "replace": "witness",
+  "why": "pp. 24-26: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0037",
+  "find": "truth. Theophyl.",
+  "replace": "truth.\n\nTheophyl.",
+  "why": "pp. 24-26: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0037",
+  "find": "difterence",
+  "replace": "difference",
+  "why": "pp. 24-26: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0038",
+  "find": "every\n\nman",
+  "replace": "every man",
+  "why": "p. 26: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0038",
+  "find": "\n\nAug. Aug.",
+  "replace": "\n\nAug.",
+  "why": "p. 26: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0038",
+  "find": "m^joan. ^-j^ews himself, saying.",
+  "replace": "shews himself, saying,",
+  "why": "p. 26: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0038",
+  "find": " Chrys. Or Chrys.",
+  "replace": "\n\nChrys. Or",
+  "why": "p. 26: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0038",
+  "find": "sent,\n\nJoan, ",
+  "replace": "sent, ",
+  "why": "p. 26: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0038",
+  "find": "\n\n[vi,] q{ tjje",
+  "replace": " of the",
+  "why": "p. 26: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0038",
+  "find": "witnessed\n\nto,",
+  "replace": "witnessed to,",
+  "why": "p. 26: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0038",
+  "find": " Aug. beyond",
+  "replace": " beyond",
+  "why": "p. 26: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0038",
+  "find": "saying. That teas",
+  "replace": "saying, That was",
+  "why": "p. 26: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0038",
+  "find": " Aug. i^'^Qjj'^c\"",
+  "replace": "\n\nAug.",
+  "why": "p. 26: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0038",
+  "find": " tncei^ ",
+  "replace": " true? ",
+  "why": "p. 26: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0038",
+  "find": "enlightened 7. ",
+  "replace": "enlightened ",
+  "why": "p. 26: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0038",
+  "find": "For\n\nour",
+  "replace": "For our",
+  "why": "p. 26: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0038",
+  "find": " himself ",
+  "replace": " himself. ",
+  "why": "p. 26: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0038",
+  "find": "Theoph. ",
+  "replace": "",
+  "why": "p. 26: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0038",
+  "find": "enlightened. Theophyl.",
+  "replace": "enlightened.\n\nTheophyl.",
+  "why": "p. 26: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0038",
+  "find": "Mani-loc. gj^gj^j^",
+  "replace": "Manichean",
+  "why": "p. 26: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0039",
+  "continues": true,
+  "why": "p. 26: its first paragraph runs on from the previous passage's last (mid-sentence, no indent, no new name in print)."
+ },
+ {
+  "passage": "0039",
+  "find": " Chrys. we",
+  "replace": " we",
+  "why": "pp. 26-27: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0039",
+  "find": "Light. Chrys.",
+  "replace": "Light.\n\nChrys.",
+  "why": "pp. 26-27: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0039",
+  "find": "2 *^*^' ^^°",
+  "replace": "too, who",
+  "why": "pp. 26-27: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0039",
+  "find": "inas-\n\nmuch",
+  "replace": "inasmuch",
+  "why": "pp. 26-27: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0039",
+  "find": "blindness. Aug.",
+  "replace": "blindness.\n\nAug.",
+  "why": "pp. 26-27: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0039",
+  "find": " Bede; In-eluding",
+  "replace": "\n\nBede; Including",
+  "why": "pp. 26-27: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0039",
+  "find": "cani.c.xxv.",
+  "replace": "can",
+  "why": "pp. 26-27: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0039",
+  "find": " OEiGEN;oiig.",
+  "replace": "\n\nOrigen;",
+  "why": "pp. 26-27: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0039",
+  "find": "invisi-\n\nble",
+  "replace": "invisible",
+  "why": "pp. 26-27: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0039",
+  "find": "sin. Theophyl.",
+  "replace": "sin.\n\nTheophyl.",
+  "why": "pp. 26-27: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0039",
+  "find": "called'\"",
+  "replace": "called",
+  "why": "pp. 26-27: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0040",
+  "find": "HeJ^^J^^jj",
+  "replace": "He",
+  "why": "pp. 27-28: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0040",
+  "find": "of whom- it",
+  "replace": "of whom it",
+  "why": "pp. 27-28: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0040",
+  "find": " above. ",
+  "replace": " above, ",
+  "why": "pp. 27-28: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0040",
+  "find": "compreliended",
+  "replace": "comprehended",
+  "why": "pp. 27-28: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0040",
+  "find": "world. Origen;",
+  "replace": "world.\n\nOrigen;",
+  "why": "pp. 27-28: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0040",
+  "find": "S0j|^°™^",
+  "replace": "so",
+  "why": "pp. 27-28: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0040",
+  "find": "exist. Aug.",
+  "replace": "exist.\n\nAug.",
+  "why": "pp. 27-28: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0040",
+  "find": " c.'^io.",
+  "replace": "",
+  "why": "pp. 27-28: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0040",
+  "find": "the text. And",
+  "replace": "the text, And",
+  "why": "pp. 27-28: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0040",
+  "find": "was ynade by",
+  "replace": "was made by",
+  "why": "pp. 27-28: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0040",
+  "find": "He\n\nboth",
+  "replace": "He both",
+  "why": "pp. 27-28: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0040",
+  "find": " Chrys. world,",
+  "replace": " world,",
+  "why": "pp. 27-28: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0040",
+  "find": " Chrys. And Joan,",
+  "replace": "\n\nChrys. And",
+  "why": "pp. 27-28: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0040",
+  "find": "viii.c.i.^Qj.jf^^",
+  "replace": "world,",
+  "why": "pp. 27-28: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0040",
+  "find": "world\n\nwas",
+  "replace": "world was",
+  "why": "pp. 27-28: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0040",
+  "find": "eternal\n\nexistence",
+  "replace": "eternal existence",
+  "why": "pp. 27-28: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0040",
+  "find": "that\n\nthe",
+  "replace": "that the",
+  "why": "pp. 27-28: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0040",
+  "find": "Theoph.work. ",
+  "replace": "work.\n\n",
+  "why": "pp. 27-28: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0040",
+  "find": " °'^' notion",
+  "replace": " notion",
+  "why": "pp. 27-28: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0040",
+  "find": "Manichsean \",",
+  "replace": "Manichæan,",
+  "why": "pp. 27-28: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0041",
+  "continues": true,
+  "why": "p. 28: its first paragraph runs on from the previous passage's last (mid-sentence, no indent, no new name in print)."
+ },
+ {
+  "passage": "0041",
+  "find": " Aug. the",
+  "replace": " the",
+  "why": "p. 28: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0041",
+  "find": "creature. Aug.",
+  "replace": "creature.\n\nAug.",
+  "why": "p. 28: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0041",
+  "find": "Joan'^ii ^^^",
+  "replace": "The",
+  "why": "p. 28: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0041",
+  "find": " 11. all",
+  "replace": " all",
+  "why": "p. 28: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0041",
+  "find": "another\n\nsense,",
+  "replace": "another sense,",
+  "why": "p. 28: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0041",
+  "find": "he says. And",
+  "replace": "he says, And",
+  "why": "p. 28: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0041",
+  "find": "con-\n\nfess.",
+  "replace": "confess,",
+  "why": "p. 28: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0041",
+  "find": " the 3, world,",
+  "replace": " the world,",
+  "why": "p. 28: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0041",
+  "find": "the\n\ninhabitants;",
+  "replace": "the inhabitants;",
+  "why": "p. 28: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0041",
+  "find": " Chrys. who",
+  "replace": " who",
+  "why": "p. 28: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0041",
+  "find": "it. Chrys.",
+  "replace": "it.\n\nChrys.",
+  "why": "p. 28: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0041",
+  "find": " viii.c.8.",
+  "replace": "",
+  "why": "p. 28: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0041",
+  "find": " ^^- body;",
+  "replace": " body;",
+  "why": "p. 28: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0041",
+  "find": " below. ",
+  "replace": " below, ",
+  "why": "p. 28: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0042",
+  "continues": true,
+  "why": "p. 28: it starts mid-word ('re-joiced'), running on from the previous passage's last paragraph (no indent, no new name in print)."
+ },
+ {
+  "passage": "0042",
+  "find": "question.",
+  "replace": "question,",
+  "why": "pp. 28-29: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0042",
+  "find": " long.? ",
+  "replace": " long? ",
+  "why": "pp. 28-29: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0042",
+  "find": " woi'ld ",
+  "replace": " world ",
+  "why": "pp. 28-29: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0042",
+  "find": " savom* ",
+  "replace": " savour ",
+  "why": "pp. 28-29: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0042",
+  "find": "imto\"^^- his own. ",
+  "replace": "unto his own.\n\n",
+  "why": "pp. 28-29: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0042",
+  "find": " Theo-PHYL.",
+  "replace": "\n\nTheophyl.",
+  "why": "pp. 28-29: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0042",
+  "find": " oz^7z, ",
+  "replace": " own, ",
+  "why": "pp. 28-29: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0042",
+  "find": " Judaea, ",
+  "replace": " Judæa, ",
+  "why": "pp. 28-29: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0042",
+  "find": "inheritance. Chrys.",
+  "replace": "inheritance.\n\nChrys.",
+  "why": "pp. 28-29: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0042",
+  "find": "\n\n' _ O 5 O",
+  "replace": "",
+  "why": "pp. 28-29: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0042",
+  "find": "conde-\n\nscension",
+  "replace": "condescension",
+  "why": "pp. 28-29: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0042",
+  "find": "con-\n\ntrives",
+  "replace": "contrives",
+  "why": "pp. 28-29: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0043",
+  "continues": true,
+  "why": "p. 29: it starts mid-word ('propor-tion'), running on from the previous passage's last paragraph (no indent, no new name in print)."
+ },
+ {
+  "passage": "0043",
+  "find": "follows.",
+  "replace": "follows,",
+  "why": "pp. 29-30: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0043",
+  "find": "received Mm not.",
+  "replace": "received him not.",
+  "why": "pp. 29-30: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0043",
+  "find": "by Him, And",
+  "replace": "by Him. And",
+  "why": "pp. 29-30: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0043",
+  "find": "in-\n\ngratitude",
+  "replace": "ingratitude",
+  "why": "pp. 29-30: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0043",
+  "find": "Aug. Tr. 0W71",
+  "replace": "own",
+  "why": "pp. 29-30: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0043",
+  "find": "not. Aug.",
+  "replace": "not.\n\nAug.",
+  "why": "pp. 29-30: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0043",
+  "find": "received, 12.^° ",
+  "replace": "received, ",
+  "why": "pp. 29-30: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0043",
+  "find": "who\n\nreceived",
+  "replace": "who received",
+  "why": "pp. 29-30: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0043",
+  "find": " Chrys. many",
+  "replace": " many",
+  "why": "pp. 29-30: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0043",
+  "find": "Him. Chrys.",
+  "replace": "Him.\n\nChrys.",
+  "why": "pp. 29-30: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0043",
+  "find": "Joan, fr^®'",
+  "replace": "free,",
+  "why": "pp. 29-30: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0043",
+  "find": "the [ix.] ",
+  "replace": "the ",
+  "why": "pp. 29-30: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0043",
+  "find": "which\n\nthe",
+  "replace": "which the",
+  "why": "pp. 29-30: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0043",
+  "find": "He\n\npower",
+  "replace": "He power",
+  "why": "pp. 29-30: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0043",
+  "find": "God. Aug.",
+  "replace": "God.\n\nAug.",
+  "why": "pp. 29-30: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0043",
+  "find": "goodness! 'He was",
+  "replace": "goodness! He was",
+  "why": "pp. 29-30: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0043",
+  "find": " Chrys. this",
+  "replace": " this",
+  "why": "pp. 29-30: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0043",
+  "find": "it. Chrys.",
+  "replace": "it.\n\nChrys.",
+  "why": "pp. 29-30: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0043",
+  "find": "1 ^^^* ^^",
+  "replace": "that He",
+  "why": "pp. 29-30: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0043",
+  "find": " to 2. become",
+  "replace": " to become",
+  "why": "pp. 29-30: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0044",
+  "continues": true,
+  "why": "p. 30: it starts mid-word ('govern-ments'), running on from the previous passage's last paragraph (no indent, no new name in print)."
+ },
+ {
+  "passage": "0044",
+  "find": "God. Theophyl.",
+  "replace": "God.\n\nTheophyl.",
+  "why": "p. 30: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0044",
+  "find": " 8, saith",
+  "replace": " saith",
+  "why": "p. 30: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0044",
+  "find": " Wailing ",
+  "replace": " Waiting ",
+  "why": "p. 30: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0044",
+  "find": "the ^^' ",
+  "replace": "the ",
+  "why": "p. 30: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0045",
+  "continues": true,
+  "why": "p. 30: its first paragraph runs on from the previous passage's last (mid-sentence, no indent, no new name in print)."
+ },
+ {
+  "passage": "0045",
+  "find": " Chrys. grace",
+  "replace": " grace",
+  "why": "pp. 30-31: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0045",
+  "find": "time. Chrys.",
+  "replace": "time.\n\nChrys.",
+  "why": "pp. 30-31: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0045",
+  "find": " 1^°™*^*",
+  "replace": "",
+  "why": "pp. 30-31: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0045",
+  "find": "to man. He",
+  "replace": "to man, He",
+  "why": "pp. 30-31: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0045",
+  "find": "Aug. Tr. ",
+  "replace": "",
+  "why": "pp. 30-31: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0045",
+  "find": " Aug. 14. rpQ jjg",
+  "replace": "\n\nAug. To be",
+  "why": "pp. 30-31: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0045",
+  "find": "bloods^;",
+  "replace": "bloods;",
+  "why": "pp. 30-31: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0045",
+  "find": "translator'\"'\"",
+  "replace": "translator",
+  "why": "pp. 30-31: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0045",
+  "find": "hearers. Bede;",
+  "replace": "hearers.\n\nBede;",
+  "why": "pp. 30-31: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0045",
+  "find": "blood-guiltiness'''. ",
+  "replace": "blood-guiltiness.\n\n",
+  "why": "pp. 30-31: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0045",
+  "find": " Jlesh, ",
+  "replace": " flesh, ",
+  "why": "pp. 30-31: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0045",
+  "find": "the^'\"''^'^'**",
+  "replace": "the",
+  "why": "pp. 30-31: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0045",
+  "find": "Adam said. This",
+  "replace": "Adam said, This",
+  "why": "pp. 30-31: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0046",
+  "continues": true,
+  "why": "p. 31: it starts mid-word ('some-times'), running on from the previous passage's last paragraph (no indent, no new name in print)."
+ },
+ {
+  "passage": "0046",
+  "find": "hut of God. ",
+  "replace": "but of God.\n\n",
+  "why": "p. 31: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0046",
+  "find": "Spirit. Chrys.",
+  "replace": "Spirit.\n\nChrys.",
+  "why": "p. 31: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0046",
+  "find": "declai-ation, that being Chi-ys.",
+  "replace": "declaration, that being",
+  "why": "p. 31: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0046",
+  "find": "which r; ",
+  "replace": "which ",
+  "why": "p. 31: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0046",
+  "find": " Aug. trepidation",
+  "replace": " trepidation",
+  "why": "p. 31: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0046",
+  "find": "he says. And",
+  "replace": "he says, And",
+  "why": "p. 31: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0046",
+  "find": "man. Chrys.",
+  "replace": "man.\n\nChrys.",
+  "why": "p. 31: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0046",
+  "find": "they ^^'",
+  "replace": "they",
+  "why": "p. 31: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0047",
+  "continues": true,
+  "why": "p. 31-32: its first paragraph runs on from the previous passage's last (mid-sentence, no indent, no new name in print)."
+ },
+ {
+  "passage": "0047",
+  "find": "P Plur. in the Vulg. as in the Heb. ^ ",
+  "replace": "",
+  "why": "pp. 31-32: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The p. 31 footnote ('Plur. in the Vulg. as in the Heb.') removed from its start."
+ },
+ {
+  "passage": "0047",
+  "find": " Jlesh, ",
+  "replace": " flesh, ",
+  "why": "pp. 31-32: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The p. 31 footnote ('Plur. in the Vulg. as in the Heb.') removed from its start."
+ },
+ {
+  "passage": "0047",
+  "find": "flesh?\n\nwe",
+  "replace": "flesh? we",
+  "why": "pp. 31-32: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The p. 31 footnote ('Plur. in the Vulg. as in the Heb.') removed from its start."
+ },
+ {
+  "passage": "0047",
+  "find": "Aug. a contradiction. ",
+  "replace": "a contradiction.\n\n",
+  "why": "pp. 31-32: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The p. 31 footnote ('Plur. in the Vulg. as in the Heb.') removed from its start."
+ },
+ {
+  "passage": "0047",
+  "find": "our word^ becomes",
+  "replace": "our word becomes",
+  "why": "pp. 31-32: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The p. 31 footnote ('Plur. in the Vulg. as in the Heb.') removed from its start."
+ },
+ {
+  "passage": "0047",
+  "find": " XV.C.20!",
+  "replace": "",
+  "why": "pp. 31-32: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The p. 31 footnote ('Plur. in the Vulg. as in the Heb.') removed from its start."
+ },
+ {
+  "passage": "0047",
+  "find": " C'^'-) itself",
+  "replace": " itself",
+  "why": "pp. 31-32: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The p. 31 footnote ('Plur. in the Vulg. as in the Heb.') removed from its start."
+ },
+ {
+  "passage": "0047",
+  "find": "by\n\nassuming",
+  "replace": "by assuming",
+  "why": "pp. 31-32: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The p. 31 footnote ('Plur. in the Vulg. as in the Heb.') removed from its start."
+ },
+ {
+  "passage": "0047",
+  "find": "consuming\n\nthemselves",
+  "replace": "consuming themselves",
+  "why": "pp. 31-32: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The p. 31 footnote ('Plur. in the Vulg. as in the Heb.') removed from its start."
+ },
+ {
+  "passage": "0047",
+  "find": "iii. flesh. ",
+  "replace": "flesh.\n\n",
+  "why": "pp. 31-32: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The p. 31 footnote ('Plur. in the Vulg. as in the Heb.') removed from its start."
+ },
+ {
+  "passage": "0047",
+  "find": "utter, Theod. ",
+  "replace": "utter, ",
+  "why": "pp. 31-32: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The p. 31 footnote ('Plur. in the Vulg. as in the Heb.') removed from its start."
+ },
+ {
+  "passage": "0047",
+  "find": " Ancyr. imperceptible,",
+  "replace": " imperceptible,",
+  "why": "pp. 31-32: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The p. 31 footnote ('Plur. in the Vulg. as in the Heb.') removed from its start."
+ },
+ {
+  "passage": "0047",
+  "find": "cha-Dom. racters,",
+  "replace": "characters,",
+  "why": "pp. 31-32: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The p. 31 footnote ('Plur. in the Vulg. as in the Heb.') removed from its start."
+ },
+ {
+  "passage": "0047",
+  "find": "the\n\nWord",
+  "replace": "the Word",
+  "why": "pp. 31-32: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The p. 31 footnote ('Plur. in the Vulg. as in the Heb.') removed from its start."
+ },
+ {
+  "passage": "0048",
+  "continues": true,
+  "why": "p. 32: its first paragraph runs on from the previous passage's last (mid-sentence, no indent, no new name in print)."
+ },
+ {
+  "passage": "0048",
+  "find": "andthat ",
+  "replace": "and that ",
+  "why": "p. 32: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0048",
+  "find": "Joan, incorporeal. ",
+  "replace": "incorporeal.\n\n",
+  "why": "p. 32: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0048",
+  "find": "incorporeal ^'^' ",
+  "replace": "incorporeal ",
+  "why": "p. 32: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0048",
+  "find": " is\n\nnot ",
+  "replace": " is not ",
+  "why": "p. 32: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0048",
+  "find": "Theoph. ",
+  "replace": "",
+  "why": "p. 32: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0049",
+  "continues": true,
+  "why": "p. 32: its first paragraph runs on from the previous passage's last (mid-sentence, no indent, no new name in print)."
+ },
+ {
+  "passage": "0049",
+  "find": "°°' this",
+  "replace": "this",
+  "why": "pp. 32-33: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. Its closing 'Cyril; The Word' moved to the start of 0050, where the quotation it opens continues."
+ },
+ {
+  "passage": "0049",
+  "find": " Aug. soul;",
+  "replace": " soul;",
+  "why": "pp. 32-33: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. Its closing 'Cyril; The Word' moved to the start of 0050, where the quotation it opens continues."
+ },
+ {
+  "passage": "0049",
+  "find": "con-Serin, trolled His body. ",
+  "replace": "controlled His body.\n\n",
+  "why": "pp. 32-33: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. Its closing 'Cyril; The Word' moved to the start of 0050, where the quotation it opens continues."
+ },
+ {
+  "passage": "0049",
+  "find": "■^^^^°- 1 See above, p. 1—3. ",
+  "replace": "",
+  "why": "pp. 32-33: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. Its closing 'Cyril; The Word' moved to the start of 0050, where the quotation it opens continues."
+ },
+ {
+  "passage": "0049",
+  "find": "that Ihe Word",
+  "replace": "that the Word",
+  "why": "pp. 32-33: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. Its closing 'Cyril; The Word' moved to the start of 0050, where the quotation it opens continues."
+ },
+ {
+  "passage": "0049",
+  "find": "madejleslt,",
+  "replace": "made flesh,",
+  "why": "pp. 32-33: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. Its closing 'Cyril; The Word' moved to the start of 0050, where the quotation it opens continues."
+ },
+ {
+  "passage": "0049",
+  "find": "Psalms, Uuto thee",
+  "replace": "Psalms, Unto thee",
+  "why": "pp. 32-33: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. Its closing 'Cyril; The Word' moved to the start of 0050, where the quotation it opens continues."
+ },
+ {
+  "passage": "0049",
+  "find": "all Jiesh come;",
+  "replace": "all flesh come;",
+  "why": "pp. 32-33: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. Its closing 'Cyril; The Word' moved to the start of 0050, where the quotation it opens continues."
+ },
+ {
+  "passage": "0049",
+  "find": "Jiesh ieRoin. justijied.",
+  "replace": "flesh be justified.",
+  "why": "pp. 32-33: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. Its closing 'Cyril; The Word' moved to the start of 0050, where the quotation it opens continues."
+ },
+ {
+  "passage": "0049",
+  "find": "man. Theophyl.",
+  "replace": "man.\n\nTheophyl.",
+  "why": "pp. 32-33: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. Its closing 'Cyril; The Word' moved to the start of 0050, where the quotation it opens continues."
+ },
+ {
+  "passage": "0049",
+  "find": "ofTheoph.",
+  "replace": "of",
+  "why": "pp. 32-33: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. Its closing 'Cyril; The Word' moved to the start of 0050, where the quotation it opens continues."
+ },
+ {
+  "passage": "0049",
+  "find": " God,'\" ",
+  "replace": " God, ",
+  "why": "pp. 32-33: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. Its closing 'Cyril; The Word' moved to the start of 0050, where the quotation it opens continues."
+ },
+ {
+  "passage": "0049",
+  "find": " assume. ",
+  "replace": " assume, ",
+  "why": "pp. 32-33: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. Its closing 'Cyril; The Word' moved to the start of 0050, where the quotation it opens continues."
+ },
+ {
+  "passage": "0049",
+  "find": "oveilhrows",
+  "replace": "overthrows",
+  "why": "pp. 32-33: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. Its closing 'Cyril; The Word' moved to the start of 0050, where the quotation it opens continues."
+ },
+ {
+  "passage": "0049",
+  "find": " love\"^. ",
+  "replace": " love. ",
+  "why": "pp. 32-33: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. Its closing 'Cyril; The Word' moved to the start of 0050, where the quotation it opens continues."
+ },
+ {
+  "passage": "0049",
+  "find": " Cyril; The Word^y\"'-^*^",
+  "replace": "",
+  "why": "pp. 32-33: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. Its closing 'Cyril; The Word' moved to the start of 0050, where the quotation it opens continues."
+ },
+ {
+  "passage": "0050",
+  "find": "… Nes.fip.",
+  "replace": "Cyril; The Word",
+  "why": "pp. 33-34: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The quotation's opening 'Cyril; The Word' (left by the OCR at the end of 0049) is restored at its start."
+ },
+ {
+  "passage": "0050",
+  "find": "rational 8. ",
+  "replace": "rational ",
+  "why": "pp. 33-34: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The quotation's opening 'Cyril; The Word' (left by the OCR at the end of 0049) is restored at its start."
+ },
+ {
+  "passage": "0050",
+  "find": "the\n\nOther ",
+  "replace": "the other ",
+  "why": "pp. 33-34: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The quotation's opening 'Cyril; The Word' (left by the OCR at the end of 0049) is restored at its start."
+ },
+ {
+  "passage": "0050",
+  "find": "coa-Theoph.lition. ",
+  "replace": "coalition.\n\n",
+  "why": "pp. 33-34: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The quotation's opening 'Cyril; The Word' (left by the OCR at the end of 0049) is restored at its start."
+ },
+ {
+  "passage": "0050",
+  "find": "flesh, ^^'we learn",
+  "replace": "flesh, we learn",
+  "why": "pp. 33-34: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The quotation's opening 'Cyril; The Word' (left by the OCR at the end of 0049) is restored at its start."
+ },
+ {
+  "passage": "0050",
+  "find": "being\n\nthe",
+  "replace": "being the",
+  "why": "pp. 33-34: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The quotation's opening 'Cyril; The Word' (left by the OCR at the end of 0049) is restored at its start."
+ },
+ {
+  "passage": "0051",
+  "continues": true,
+  "why": "p. 34: its first paragraph runs on from the previous passage's last (mid-sentence, no indent, no new name in print)."
+ },
+ {
+  "passage": "0051",
+  "find": "X. flesh. ",
+  "replace": "flesh.\n\n",
+  "why": "p. 34: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0051",
+  "find": "Only-Be- 22. gotten,",
+  "replace": "Only-Begotten,",
+  "why": "p. 34: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0051",
+  "find": "withGod,not",
+  "replace": "with God, not",
+  "why": "p. 34: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0051",
+  "find": "Man, not' of",
+  "replace": "Man, not of",
+  "why": "p. 34: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0051",
+  "find": "in-\n\nspired",
+  "replace": "inspired",
+  "why": "p. 34: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0051",
+  "find": "Christ Chrys. ",
+  "replace": "Christ ",
+  "why": "p. 34: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0051",
+  "find": " Chrys. Lest j^j^^j,",
+  "replace": "\n\nChrys. Lest",
+  "why": "p. 34: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0051",
+  "find": "fiesh, [x.]",
+  "replace": "flesh,",
+  "why": "p. 34: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0052",
+  "continues": true,
+  "why": "p. 34: its first paragraph runs on from the previous passage's last (mid-sentence, no indent, no new name in print)."
+ },
+ {
+  "passage": "0052",
+  "find": "subjoins.",
+  "replace": "subjoins,",
+  "why": "pp. 34-35: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The p. 34 footnote ('non is omitted in some Mss ...') removed."
+ },
+ {
+  "passage": "0052",
+  "find": "different, 1 say,",
+  "replace": "different, I say,",
+  "why": "pp. 34-35: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The p. 34 footnote ('non is omitted in some Mss ...') removed."
+ },
+ {
+  "passage": "0052",
+  "find": " Alcuin; Or, dicelt",
+  "replace": "\n\nAlcuin; Or, dwelt",
+  "why": "pp. 34-35: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The p. 34 footnote ('non is omitted in some Mss ...') removed."
+ },
+ {
+  "passage": "0052",
+  "find": "s non is omitted in Kome Mss; but throughout guards against Sabellianism. S. Hilary in writing against the Arians, Ben.\n\n",
+  "replace": "",
+  "why": "pp. 34-35: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The p. 34 footnote ('non is omitted in some Mss ...') removed."
+ },
+ {
+  "passage": "0052",
+  "find": "God,Chrys.",
+  "replace": "God,",
+  "why": "pp. 34-35: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The p. 34 footnote ('non is omitted in some Mss ...') removed."
+ },
+ {
+  "passage": "0052",
+  "find": " xiUxi he",
+  "replace": " he",
+  "why": "pp. 34-35: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The p. 34 footnote ('non is omitted in some Mss ...') removed."
+ },
+ {
+  "passage": "0052",
+  "find": "we saiv His",
+  "replace": "we saw His",
+  "why": "pp. 34-35: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The p. 34 footnote ('non is omitted in some Mss ...') removed."
+ },
+ {
+  "passage": "0052",
+  "find": " i-glory ",
+  "replace": " glory ",
+  "why": "pp. 34-35: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The p. 34 footnote ('non is omitted in some Mss ...') removed."
+ },
+ {
+  "passage": "0052",
+  "find": "ci'eatures,",
+  "replace": "creatures,",
+  "why": "pp. 34-35: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The p. 34 footnote ('non is omitted in some Mss ...') removed."
+ },
+ {
+  "passage": "0052",
+  "find": "themselves. Aug.",
+  "replace": "themselves.\n\nAug.",
+  "why": "pp. 34-35: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The p. 34 footnote ('non is omitted in some Mss ...') removed."
+ },
+ {
+  "passage": "0052",
+  "find": "that ^Ae Word",
+  "replace": "that the Word",
+  "why": "pp. 34-35: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The p. 34 footnote ('non is omitted in some Mss ...') removed."
+ },
+ {
+  "passage": "0052",
+  "find": "was 7nade flesh",
+  "replace": "was made flesh",
+  "why": "pp. 34-35: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The p. 34 footnote ('non is omitted in some Mss ...') removed."
+ },
+ {
+  "passage": "0052",
+  "find": "divelt Aa^.'m among us.",
+  "replace": "dwelt among us,",
+  "why": "pp. 34-35: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The p. 34 footnote ('non is omitted in some Mss ...') removed."
+ },
+ {
+  "passage": "0052",
+  "find": "the xi\\ ",
+  "replace": "the ",
+  "why": "pp. 34-35: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The p. 34 footnote ('non is omitted in some Mss ...') removed."
+ },
+ {
+  "passage": "0052",
+  "find": "raa,jesty;",
+  "replace": "majesty;",
+  "why": "pp. 34-35: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The p. 34 footnote ('non is omitted in some Mss ...') removed."
+ },
+ {
+  "passage": "0053",
+  "continues": true,
+  "why": "p. 35: it starts mid-word ('oint-ment'), running on from the previous passage's last paragraph (no indent, no new name in print)."
+ },
+ {
+  "passage": "0053",
+  "find": "glory. Chrys.",
+  "replace": "glory.\n\nChrys.",
+  "why": "p. 35: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0053",
+  "find": "who^ii-Lxi-j",
+  "replace": "who",
+  "why": "p. 35: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0054",
+  "continues": true,
+  "why": "p. 35: it starts mid-word ('belong-ing'), running on from the previous passage's last paragraph (no indent, no new name in print)."
+ },
+ {
+  "passage": "0054",
+  "find": "he said. Not",
+  "replace": "he said, Not",
+  "why": "pp. 35-36: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0054",
+  "find": "Son. Greg.",
+  "replace": "Son.\n\nGreg.",
+  "why": "pp. 35-36: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0054",
+  "find": "Father. Chrys.",
+  "replace": "Father.\n\nChrys.",
+  "why": "pp. 35-36: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0054",
+  "find": "a^''-['''-J I'onn",
+  "replace": "a form",
+  "why": "pp. 35-36: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0054",
+  "find": "he ivent as",
+  "replace": "he went as",
+  "why": "pp. 35-36: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0054",
+  "find": "John says. We",
+  "replace": "John says, We",
+  "why": "pp. 35-36: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0054",
+  "find": "ajjpearing",
+  "replace": "appearing",
+  "why": "pp. 35-36: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0054",
+  "find": "descending u]ion Him:",
+  "replace": "descending upon Him:",
+  "why": "pp. 35-36: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0054",
+  "find": "gave u]) the",
+  "replace": "gave up the",
+  "why": "pp. 35-36: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0054",
+  "find": " Origen. Qrigen;",
+  "replace": "\n\nOrigen;",
+  "why": "pp. 35-36: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0055",
+  "continues": true,
+  "why": "p. 36: it starts mid-word ('two-fold'), running on from the previous passage's last paragraph (no indent, no new name in print)."
+ },
+ {
+  "passage": "0055",
+  "find": "Licarnate",
+  "replace": "Incarnate",
+  "why": "pp. 36-37: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The printed ellipsis 'Divinity... .....But' restored (the OCR dropped it)."
+ },
+ {
+  "passage": "0055",
+  "find": "refei'ence to tlie",
+  "replace": "reference to the",
+  "why": "pp. 36-37: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The printed ellipsis 'Divinity... .....But' restored (the OCR dropped it)."
+ },
+ {
+  "passage": "0055",
+  "find": "])rimarily",
+  "replace": "primarily",
+  "why": "pp. 36-37: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The printed ellipsis 'Divinity... .....But' restored (the OCR dropped it)."
+ },
+ {
+  "passage": "0055",
+  "find": "also bo understood",
+  "replace": "also be understood",
+  "why": "pp. 36-37: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The printed ellipsis 'Divinity... .....But' restored (the OCR dropped it)."
+ },
+ {
+  "passage": "0055",
+  "find": "sevenfold 11,2. ",
+  "replace": "sevenfold ",
+  "why": "pp. 36-37: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The printed ellipsis 'Divinity... .....But' restored (the OCR dropped it)."
+ },
+ {
+  "passage": "0055",
+  "find": "Divinity But",
+  "replace": "Divinity... .....But",
+  "why": "pp. 36-37: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The printed ellipsis 'Divinity... .....But' restored (the OCR dropped it)."
+ },
+ {
+  "passage": "0055",
+  "find": "under-\n\nstand",
+  "replace": "understand",
+  "why": "pp. 36-37: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The printed ellipsis 'Divinity... .....But' restored (the OCR dropped it)."
+ },
+ {
+  "passage": "0055",
+  "find": "Theoph. ",
+  "replace": "",
+  "why": "pp. 36-37: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The printed ellipsis 'Divinity... .....But' restored (the OCR dropped it)."
+ },
+ {
+  "passage": "0055",
+  "find": " Theophyl. Ox,",
+  "replace": "\n\nTheophyl. Or,",
+  "why": "pp. 36-37: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The printed ellipsis 'Divinity... .....But' restored (the OCR dropped it)."
+ },
+ {
+  "passage": "0055",
+  "find": " Ps.45,3.",
+  "replace": "",
+  "why": "pp. 36-37: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The printed ellipsis 'Divinity... .....But' restored (the OCR dropped it)."
+ },
+ {
+  "passage": "0055",
+  "find": "reality.\n\n15, John",
+  "replace": "reality.\n\n15. John",
+  "why": "pp. 36-37: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The printed ellipsis 'Divinity... .....But' restored (the OCR dropped it)."
+ },
+ {
+  "passage": "0055",
+  "find": " cometli ",
+  "replace": " cometh ",
+  "why": "pp. 36-37: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The printed ellipsis 'Divinity... .....But' restored (the OCR dropped it)."
+ },
+ {
+  "passage": "0055",
+  "find": "for lie was",
+  "replace": "for he was",
+  "why": "pp. 36-37: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The printed ellipsis 'Divinity... .....But' restored (the OCR dropped it)."
+ },
+ {
+  "passage": "0055",
+  "find": " belbie ",
+  "replace": " before ",
+  "why": "pp. 36-37: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The printed ellipsis 'Divinity... .....But' restored (the OCR dropped it)."
+ },
+ {
+  "passage": "0055",
+  "find": "a uiau sent",
+  "replace": "a man sent",
+  "why": "pp. 36-37: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The printed ellipsis 'Divinity... .....But' restored (the OCR dropped it)."
+ },
+ {
+  "passage": "0055",
+  "find": "JoJui bare vAtness of Him. Chuys.",
+  "replace": "John bare witness of Him.\n\nChrys.",
+  "why": "pp. 36-37: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The printed ellipsis 'Divinity... .....But' restored (the OCR dropped it)."
+ },
+ {
+  "passage": "0055",
+  "find": "asChrys.",
+  "replace": "as",
+  "why": "pp. 36-37: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The printed ellipsis 'Divinity... .....But' restored (the OCR dropped it)."
+ },
+ {
+  "passage": "0055",
+  "find": "outjj^°j^gjj",
+  "replace": "out",
+  "why": "pp. 36-37: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The printed ellipsis 'Divinity... .....But' restored (the OCR dropped it)."
+ },
+ {
+  "passage": "0055",
+  "find": "andxiii.",
+  "replace": "and",
+  "why": "pp. 36-37: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The printed ellipsis 'Divinity... .....But' restored (the OCR dropped it)."
+ },
+ {
+  "passage": "0055",
+  "find": " repeals ",
+  "replace": " repeats ",
+  "why": "pp. 36-37: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The printed ellipsis 'Divinity... .....But' restored (the OCR dropped it)."
+ },
+ {
+  "passage": "0056",
+  "continues": true,
+  "why": "p. 37: it starts mid-word ('Evan-gelists'), running on from the previous passage's last paragraph (no indent, no new name in print)."
+ },
+ {
+  "passage": "0056",
+  "find": "say. This uas",
+  "replace": "say, This was",
+  "why": "pp. 37-38: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0056",
+  "find": "which ivas spoken",
+  "replace": "which was spoken",
+  "why": "pp. 37-38: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0056",
+  "find": "■prophet.",
+  "replace": "prophet.",
+  "why": "pp. 37-38: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0056",
+  "find": "follows.",
+  "replace": "follows,",
+  "why": "pp. 37-38: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0056",
+  "find": " howxver ",
+  "replace": " however ",
+  "why": "pp. 37-38: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0056",
+  "find": " saying. ",
+  "replace": " saying, ",
+  "why": "pp. 37-38: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0056",
+  "find": "jjref erred",
+  "replace": "preferred",
+  "why": "pp. 37-38: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0056",
+  "find": "after-\n\nwards",
+  "replace": "afterwards",
+  "why": "pp. 37-38: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0056",
+  "find": "of wliom I",
+  "replace": "of whom I",
+  "why": "pp. 37-38: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0056",
+  "find": "men hud seen",
+  "replace": "men had seen",
+  "why": "pp. 37-38: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0056",
+  "find": "hearing-John's",
+  "replace": "hearing John's",
+  "why": "pp. 37-38: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0056",
+  "find": " s})oken ",
+  "replace": " spoken ",
+  "why": "pp. 37-38: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0056",
+  "find": "cflect. Theophyl. He saithj\n\nJVho",
+  "replace": "effect.\n\nTheophyl. He saith, Who",
+  "why": "pp. 37-38: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0057",
+  "continues": true,
+  "why": "p. 38: its first paragraph runs on from the previous passage's last (mid-sentence, no indent, no new name in print)."
+ },
+ {
+  "passage": "0057",
+  "find": "humanity. Chrys. Chrys.",
+  "replace": "humanity.\n\nChrys.",
+  "why": "p. 38: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0057",
+  "find": "^jj°\"'' ",
+  "replace": "",
+  "why": "p. 38: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0057",
+  "find": "\n\n3. eoming",
+  "replace": " coming",
+  "why": "p. 38: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0057",
+  "find": "made''\n\n",
+  "replace": "made ",
+  "why": "p. 38: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0057",
+  "find": " if\n\nhe ",
+  "replace": " if he ",
+  "why": "p. 38: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0057",
+  "find": "Theoph. first to preacli. ",
+  "replace": "first to preach.\n\n",
+  "why": "p. 38: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0057",
+  "find": "word', V«°yfl»«» ^^^ ^^ '^^^ °^ ^°^ ^'^ °^*",
+  "replace": "word, that the Son of God is not",
+  "why": "p. 38: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0057",
+  "find": " Aug. like",
+  "replace": " like",
+  "why": "p. 38: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0057",
+  "find": "creature. Aug.",
+  "replace": "creature.\n\nAug.",
+  "why": "p. 38: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0057",
+  "find": "mean — He was t/s^\"",
+  "replace": "mean—He was",
+  "why": "p. 38: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0057",
+  "find": " Chrys. ",
+  "replace": "\n\n",
+  "why": "p. 38: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0057",
+  "find": "into\n\n' ",
+  "replace": "into ",
+  "why": "p. 38: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0057",
+  "find": "He ivas before",
+  "replace": "He was before",
+  "why": "p. 38: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0057",
+  "find": " 3. ^jjQ ",
+  "replace": " who ",
+  "why": "p. 38: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0057",
+  "find": "before him. He",
+  "replace": "before him, He",
+  "why": "p. 38: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0057",
+  "find": "to say. He",
+  "replace": "to say, He",
+  "why": "p. 38: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0057",
+  "find": "and\n\ntruth",
+  "replace": "and truth",
+  "why": "p. 38: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0057",
+  "find": "\n\nGrig. Origen;",
+  "replace": "\n\nOrigen;",
+  "why": "p. 38: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0057",
+  "find": "t°vi.°3.° Biiptist's",
+  "replace": "Baptist's",
+  "why": "p. 38: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0057",
+  "find": " 18. attention",
+  "replace": " attention",
+  "why": "p. 38: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0057",
+  "find": "this to. He",
+  "replace": "this to, He",
+  "why": "p. 38: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0058",
+  "continues": true,
+  "why": "p. 38: its first paragraph runs on from the previous passage's last (mid-sentence, no indent, no new name in print)."
+ },
+ {
+  "passage": "0058",
+  "find": "proceeds.",
+  "replace": "proceeds,",
+  "why": "p. 38: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0059",
+  "continues": true,
+  "why": "p. 39: its first paragraph runs on from the previous passage's last (mid-sentence, no indent, no new name in print)."
+ },
+ {
+  "passage": "0059",
+  "find": "\" yiyoiii. Y\\\\\\g. /actus. Eng. T. preferred. ",
+  "replace": "",
+  "why": "pp. 38-39: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The p. 38 footnote (Greek, 'Vulg. factus. Eng. T. preferred.') removed from its start."
+ },
+ {
+  "passage": "0059",
+  "find": " raade^, ",
+  "replace": " made, ",
+  "why": "pp. 38-39: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The p. 38 footnote (Greek, 'Vulg. factus. Eng. T. preferred.') removed from its start."
+ },
+ {
+  "passage": "0059",
+  "find": "Christ — made,",
+  "replace": "Christ—made,",
+  "why": "pp. 38-39: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The p. 38 footnote (Greek, 'Vulg. factus. Eng. T. preferred.') removed from its start."
+ },
+ {
+  "passage": "0059",
+  "find": " Jesus, ",
+  "replace": " Jesus. ",
+  "why": "pp. 38-39: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The p. 38 footnote (Greek, 'Vulg. factus. Eng. T. preferred.') removed from its start."
+ },
+ {
+  "passage": "0059",
+  "find": "below, / am",
+  "replace": "below, I am",
+  "why": "pp. 38-39: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The p. 38 footnote (Greek, 'Vulg. factus. Eng. T. preferred.') removed from its start."
+ },
+ {
+  "passage": "0059",
+  "find": " is^-T. ",
+  "replace": " is ",
+  "why": "pp. 38-39: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The p. 38 footnote (Greek, 'Vulg. factus. Eng. T. preferred.') removed from its start."
+ },
+ {
+  "passage": "0059",
+  "find": "thatjohni4",
+  "replace": "that",
+  "why": "pp. 38-39: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The p. 38 footnote (Greek, 'Vulg. factus. Eng. T. preferred.') removed from its start."
+ },
+ {
+  "passage": "0059",
+  "find": "Truths fi-om",
+  "replace": "Truth, from",
+  "why": "pp. 38-39: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The p. 38 footnote (Greek, 'Vulg. factus. Eng. T. preferred.') removed from its start."
+ },
+ {
+  "passage": "0059",
+  "find": "and Its^- Image",
+  "replace": "and Its Image",
+  "why": "pp. 38-39: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The p. 38 footnote (Greek, 'Vulg. factus. Eng. T. preferred.') removed from its start."
+ },
+ {
+  "passage": "0059",
+  "find": "e. g, or",
+  "replace": "e. g. or",
+  "why": "pp. 38-39: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The p. 38 footnote (Greek, 'Vulg. factus. Eng. T. preferred.') removed from its start."
+ },
+ {
+  "passage": "0059",
+  "find": "Christ. Chrys.",
+  "replace": "Christ.\n\nChrys.",
+  "why": "pp. 38-39: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The p. 38 footnote (Greek, 'Vulg. factus. Eng. T. preferred.') removed from its start."
+ },
+ {
+  "passage": "0059",
+  "find": "addschrys.",
+  "replace": "adds",
+  "why": "pp. 38-39: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The p. 38 footnote (Greek, 'Vulg. factus. Eng. T. preferred.') removed from its start."
+ },
+ {
+  "passage": "0059",
+  "find": "^''^Hom.^\"",
+  "replace": "And",
+  "why": "pp. 38-39: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The p. 38 footnote (Greek, 'Vulg. factus. Eng. T. preferred.') removed from its start."
+ },
+ {
+  "passage": "0059",
+  "find": "have ne all",
+  "replace": "have we all",
+  "why": "pp. 38-39: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The p. 38 footnote (Greek, 'Vulg. factus. Eng. T. preferred.') removed from its start."
+ },
+ {
+  "passage": "0059",
+  "find": " thexiy. ",
+  "replace": " the ",
+  "why": "pp. 38-39: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The p. 38 footnote (Greek, 'Vulg. factus. Eng. T. preferred.') removed from its start."
+ },
+ {
+  "passage": "0059",
+  "find": "to say. We",
+  "replace": "to say, We",
+  "why": "pp. 38-39: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The p. 38 footnote (Greek, 'Vulg. factus. Eng. T. preferred.') removed from its start."
+ },
+ {
+  "passage": "0059",
+  "find": "fulness. Aug.",
+  "replace": "fulness.\n\nAug.",
+  "why": "pp. 38-39: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The p. 38 footnote (Greek, 'Vulg. factus. Eng. T. preferred.') removed from its start."
+ },
+ {
+  "passage": "0059",
+  "find": "received.?",
+  "replace": "received?",
+  "why": "pp. 38-39: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The p. 38 footnote (Greek, 'Vulg. factus. Eng. T. preferred.') removed from its start."
+ },
+ {
+  "passage": "0059",
+  "find": " J^J^. something",
+  "replace": " something",
+  "why": "pp. 38-39: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The p. 38 footnote (Greek, 'Vulg. factus. Eng. T. preferred.') removed from its start."
+ },
+ {
+  "passage": "0059",
+  "find": " for c. grace;",
+  "replace": " for grace;",
+  "why": "pp. 38-39: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The p. 38 footnote (Greek, 'Vulg. factus. Eng. T. preferred.') removed from its start."
+ },
+ {
+  "passage": "0059",
+  "find": "fi'eely''.",
+  "replace": "freely.",
+  "why": "pp. 38-39: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The p. 38 footnote (Greek, 'Vulg. factus. Eng. T. preferred.') removed from its start."
+ },
+ {
+  "passage": "0059",
+  "find": " the => sinner",
+  "replace": " the sinner",
+  "why": "pp. 38-39: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The p. 38 footnote (Greek, 'Vulg. factus. Eng. T. preferred.') removed from its start."
+ },
+ {
+  "passage": "0060",
+  "continues": true,
+  "why": "p. 39: it starts mid-word ('weak-ness'), running on from the previous passage's last paragraph (no indent, no new name in print)."
+ },
+ {
+  "passage": "0060",
+  "find": "given hy Moses,",
+  "replace": "given by Moses,",
+  "why": "pp. 39-40: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The margin's 'sparsim' and a stray ellipsis removed."
+ },
+ {
+  "passage": "0060",
+  "find": "promised. Chrys.",
+  "replace": "promised,",
+  "why": "pp. 39-40: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The margin's 'sparsim' and a stray ellipsis removed."
+ },
+ {
+  "passage": "0060",
+  "find": "Contained,",
+  "replace": "contained,",
+  "why": "pp. 39-40: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The margin's 'sparsim' and a stray ellipsis removed."
+ },
+ {
+  "passage": "0060",
+  "find": "law. Chrys.",
+  "replace": "law.\n\nChrys.",
+  "why": "pp. 39-40: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The margin's 'sparsim' and a stray ellipsis removed."
+ },
+ {
+  "passage": "0060",
+  "find": "received xiv. ",
+  "replace": "received ",
+  "why": "pp. 39-40: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The margin's 'sparsim' and a stray ellipsis removed."
+ },
+ {
+  "passage": "0060",
+  "find": "[xiii.] Yov",
+  "replace": "For",
+  "why": "pp. 39-40: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The margin's 'sparsim' and a stray ellipsis removed."
+ },
+ {
+  "passage": "0060",
+  "find": " iustice ",
+  "replace": " justice ",
+  "why": "pp. 39-40: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The margin's 'sparsim' and a stray ellipsis removed."
+ },
+ {
+  "passage": "0060",
+  "find": "sparsim …\n\n",
+  "replace": "",
+  "why": "pp. 39-40: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The margin's 'sparsim' and a stray ellipsis removed."
+ },
+ {
+  "passage": "0060",
+  "find": "cn-cumcision",
+  "replace": "circumcision",
+  "why": "pp. 39-40: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The margin's 'sparsim' and a stray ellipsis removed."
+ },
+ {
+  "passage": "0061",
+  "continues": true,
+  "why": "p. 40: it starts mid-word ('circum-cision'), running on from the previous passage's last paragraph (no indent, no new name in print)."
+ },
+ {
+  "passage": "0061",
+  "find": "grace, lie adds",
+  "replace": "grace, he adds",
+  "why": "p. 40: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0061",
+  "find": " 3Ioses, ",
+  "replace": " Moses, ",
+  "why": "p. 40: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0061",
+  "find": "nere wade",
+  "replace": "were made",
+  "why": "p. 40: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0061",
+  "find": "comjiarison",
+  "replace": "comparison",
+  "why": "p. 40: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0061",
+  "find": "law: tbe latter",
+  "replace": "law: the latter",
+  "why": "p. 40: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0061",
+  "find": "insight iuto what",
+  "replace": "insight into what",
+  "why": "p. 40: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0061",
+  "find": "accomplished iu the",
+  "replace": "accomplished in the",
+  "why": "p. 40: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0061",
+  "find": "Coming\n\nfilling",
+  "replace": "Coming filling",
+  "why": "p. 40: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0061",
+  "find": " -^\"?- but",
+  "replace": " but",
+  "why": "p. 40: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0061",
+  "find": "Christ. Aug.",
+  "replace": "Christ.\n\nAug.",
+  "why": "p. 40: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0061",
+  "find": " Tnn. i i i \\ • i c.",
+  "replace": "",
+  "why": "p. 40: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0061",
+  "find": "24.(xix.)q^' ^jjj^g {^ijg",
+  "replace": "of time the",
+  "why": "p. 40: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0061",
+  "find": " in\n\nOne ",
+  "replace": " in One ",
+  "why": "p. 40: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0061",
+  "find": "Word.\n\n18, No",
+  "replace": "Word.\n\n18. No",
+  "why": "p. 40: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0061",
+  "find": "he\n\nhath",
+  "replace": "he hath",
+  "why": "p. 40: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0062",
+  "find": "Orig. Origen;",
+  "replace": "Origen;",
+  "why": "pp. 40-41: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0062",
+  "find": "declariition of Joan, ^j^^^ disciplc, uot",
+  "replace": "declaration of the disciple, not",
+  "why": "pp. 40-41: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0062",
+  "find": " t.vi. §.2.",
+  "replace": "",
+  "why": "pp. 40-41: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0062",
+  "find": "hate ice",
+  "replace": "have we",
+  "why": "pp. 40-41: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0062",
+  "find": "fulness.?",
+  "replace": "fulness?",
+  "why": "pp. 40-41: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0062",
+  "find": " Chuys. OrChrys.",
+  "replace": "\n\nChrys. Or",
+  "why": "pp. 40-41: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0062",
+  "find": "of^^^j\"^\"*",
+  "replace": "of",
+  "why": "pp. 40-41: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0062",
+  "find": "Moses, ^iy. ",
+  "replace": "Moses, ",
+  "why": "pp. 40-41: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0062",
+  "find": " '-'■■'■",
+  "replace": "",
+  "why": "pp. 40-41: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0062",
+  "find": "follows, N'o man",
+  "replace": "follows, No man",
+  "why": "pp. 40-41: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0062",
+  "find": "lime, ^c ",
+  "replace": "time, &c.\n\n",
+  "why": "pp. 40-41: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0062",
+  "find": " Aug. which",
+  "replace": " which",
+  "why": "pp. 40-41: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0062",
+  "find": " / liave ",
+  "replace": " I have ",
+  "why": "pp. 40-41: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0062",
+  "find": "t,hat pP^f^j^^",
+  "replace": "that",
+  "why": "pp. 40-41: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0062",
+  "find": "(Ep.\n\n1 ±'7 ",
+  "replace": "",
+  "why": "pp. 40-41: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0062",
+  "find": "/ satv the [112.]",
+  "replace": "I saw the",
+  "why": "pp. 40-41: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0062",
+  "find": "throne? Greg.",
+  "replace": "throne?\n\nGreg.",
+  "why": "pp. 40-41: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0062",
+  "find": "to ^ ^O ",
+  "replace": "to ",
+  "why": "pp. 40-41: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0062",
+  "find": " Ex. can",
+  "replace": " can",
+  "why": "pp. 40-41: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0062",
+  "find": " ^A^.'^'",
+  "replace": "",
+  "why": "pp. 40-41: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0062",
+  "find": " xviii. of",
+  "replace": " of",
+  "why": "pp. 40-41: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0062",
+  "find": " ^ 54^ penetrate",
+  "replace": " penetrate",
+  "why": "pp. 40-41: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0062",
+  "find": "Jacob, (^^O",
+  "replace": "Jacob,",
+  "why": "pp. 40-41: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0063",
+  "continues": true,
+  "why": "p. 41: its first paragraph runs on from the previous passage's last (mid-sentence, no indent, no new name in print)."
+ },
+ {
+  "passage": "0063",
+  "find": ".. rec. ",
+  "replace": "",
+  "why": "pp. 41-42: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0063",
+  "find": "SJiew me Exod. Thy ivay, thai",
+  "replace": "Shew me Thy way, that",
+  "why": "pp. 41-42: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0063",
+  "find": "ardently ' ",
+  "replace": "ardently ",
+  "why": "pp. 41-42: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0063",
+  "find": " Chrys. ",
+  "replace": "\n\n",
+  "why": "pp. 41-42: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0063",
+  "find": "would ^°'^' ",
+  "replace": "would ",
+  "why": "pp. 41-42: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0063",
+  "find": " [xiv.J and",
+  "replace": " and",
+  "why": "pp. 41-42: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0063",
+  "find": "sits not. It",
+  "replace": "sits not, It",
+  "why": "pp. 41-42: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0063",
+  "find": "Prophet, 1 have",
+  "replace": "Prophet, I have",
+  "why": "pp. 41-42: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0063",
+  "find": "bi/ /At^ Hosea\n\n. 12",
+  "replace": "by the",
+  "why": "pp. 41-42: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0063",
+  "find": "them, ' I ",
+  "replace": "them, I ",
+  "why": "pp. 41-42: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0063",
+  "find": "inasuuich",
+  "replace": "inasmuch",
+  "why": "pp. 41-42: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0063",
+  "find": " Son\n\nof ",
+  "replace": " Son of ",
+  "why": "pp. 41-42: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0063",
+  "find": "flesh,\n\nmen",
+  "replace": "flesh, men",
+  "why": "pp. 41-42: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0063",
+  "find": " Aug. allowed",
+  "replace": " allowed",
+  "why": "pp. 41-42: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0063",
+  "find": "Him. Aug.",
+  "replace": "Him.\n\nAug.",
+  "why": "pp. 41-42: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0063",
+  "find": "Paulina '^'^ pwe",
+  "replace": "the pure",
+  "why": "pp. 41-42: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0063",
+  "find": "sparsim. //g",
+  "replace": "He",
+  "why": "pp. 41-42: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0063",
+  "find": "ice shall he",
+  "replace": "we shall be",
+  "why": "pp. 41-42: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0063",
+  "find": "see 8. ' ",
+  "replace": "see ",
+  "why": "pp. 41-42: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0063",
+  "find": "1 John ^7q ^^j^",
+  "replace": "No man",
+  "why": "pp. 41-42: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0063",
+  "find": "those\n\npassages",
+  "replace": "those passages",
+  "why": "pp. 41-42: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0063",
+  "find": "seen. lliey shall",
+  "replace": "seen. They shall",
+  "why": "pp. 41-42: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0063",
+  "find": "vision. Greg. Greg.",
+  "replace": "vision.\n\nGreg.",
+  "why": "pp. 41-42: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0063",
+  "find": "flesh, Moral, ",
+  "replace": "flesh, ",
+  "why": "pp. 41-42: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0063",
+  "find": " to\n\nbe ",
+  "replace": " to be ",
+  "why": "pp. 41-42: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0064",
+  "continues": true,
+  "why": "p. 42: its first paragraph runs on from the previous passage's last (mid-sentence, no indent, no new name in print)."
+ },
+ {
+  "passage": "0064",
+  "find": "For\n\nwhoever",
+  "replace": "For whoever",
+  "why": "p. 42: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0064",
+  "find": "Aug.xii.life,",
+  "replace": "life,",
+  "why": "p. 42: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0064",
+  "find": " Aug. For °d rtt ° u^^css",
+  "replace": "\n\nAug. For unless",
+  "why": "p. 42: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0064",
+  "find": " ram c. body",
+  "replace": " body",
+  "why": "p. 42: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0064",
+  "find": " 27\n\ncarnal",
+  "replace": " carnal",
+  "why": "p. 42: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0064",
+  "find": " 2 Cor. says,",
+  "replace": " says,",
+  "why": "p. 42: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0064",
+  "find": "he he in",
+  "replace": "he be in",
+  "why": "p. 42: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0064",
+  "find": "he Greg! ",
+  "replace": "he ",
+  "why": "p. 42: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0064",
+  "find": " Greg. xviii.",
+  "replace": "\n\nGreg.",
+  "why": "p. 42: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0064",
+  "find": "Moral.,.,,. -_.^ ^'.., -. e.54.90. 6r/<//(/we.s.s, but notm",
+  "replace": "brightness, but not in",
+  "why": "p. 42: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0064",
+  "find": "over ^^^' … ",
+  "replace": "over ",
+  "why": "p. 42: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0064",
+  "find": "essence,\n\nno",
+  "replace": "essence, no",
+  "why": "p. 42: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0064",
+  "find": "bright-Aug. ness. ",
+  "replace": "brightness.\n\n",
+  "why": "p. 42: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0064",
+  "find": "tpxt. No one^",
+  "replace": "text, No one",
+  "why": "p. 42: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0064",
+  "find": "*°j^^^'«<",
+  "replace": "at",
+  "why": "p. 42: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0064",
+  "find": " 1 Tim. more",
+  "replace": " more",
+  "why": "p. 42: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0064",
+  "find": "it, Wliom no",
+  "replace": "it, Whom no",
+  "why": "p. 42: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0064",
+  "find": "can ' \" ",
+  "replace": "can ",
+  "why": "p. 42: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0064",
+  "find": "men:\n\nthe",
+  "replace": "men: the",
+  "why": "p. 42: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0064",
+  "find": "Mat. 18, our Lord says.",
+  "replace": "our Lord says,",
+  "why": "p. 42: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0064",
+  "find": " ahvays ",
+  "replace": " always ",
+  "why": "p. 42: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0064",
+  "find": "My Greg. ",
+  "replace": "My ",
+  "why": "p. 42: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0064",
+  "find": " xviii. one,",
+  "replace": " one,",
+  "why": "p. 42: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0064",
+  "find": "seen. Greg.",
+  "replace": "seen.\n\nGreg.",
+  "why": "p. 42: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0064",
+  "find": " Moral. c. 54.",
+  "replace": "",
+  "why": "p. 42: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0064",
+  "find": " (9i.)vet. Q^jjYs.",
+  "replace": "\n\nChrys.",
+  "why": "p. 42: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0064",
+  "find": "Pro-Chrys.",
+  "replace": "Pro-",
+  "why": "p. 42: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0065",
+  "continues": true,
+  "why": "p. 42-43: it starts mid-word ('Pro-phets'), running on from the previous passage's last paragraph (no indent, no new name in print)."
+ },
+ {
+  "passage": "0065",
+  "find": "Horn. XV. ^ «««>*: Vulg. nemo: E. T. no man. (xiv.)l. ",
+  "replace": "",
+  "why": "pp. 42-43: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The p. 42 footnote (Greek, 'Vulg. nemo: E. T. no man.') removed from its start."
+ },
+ {
+  "passage": "0065",
+  "find": "but sing. Glory",
+  "replace": "but sing, Glory",
+  "why": "pp. 42-43: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The p. 42 footnote (Greek, 'Vulg. nemo: E. T. no man.') removed from its start."
+ },
+ {
+  "passage": "0065",
+  "find": "goodwill.",
+  "replace": "good will.",
+  "why": "pp. 42-43: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The p. 42 footnote (Greek, 'Vulg. nemo: E. T. no man.') removed from its start."
+ },
+ {
+  "passage": "0065",
+  "find": "glory. Aug.",
+  "replace": "glory.\n\nAug.",
+  "why": "pp. 42-43: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The p. 42 footnote (Greek, 'Vulg. nemo: E. T. no man.') removed from its start."
+ },
+ {
+  "passage": "0065",
+  "find": "limits. Chrys.",
+  "replace": "limits.\n\nChrys.",
+  "why": "pp. 42-43: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The p. 42 footnote (Greek, 'Vulg. nemo: E. T. no man.') removed from its start."
+ },
+ {
+  "passage": "0065",
+  "find": "uncreated }",
+  "replace": "uncreated?",
+  "why": "pp. 42-43: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The p. 42 footnote (Greek, 'Vulg. nemo: E. T. no man.') removed from its start."
+ },
+ {
+  "passage": "0065",
+  "find": "follows.",
+  "replace": "follows,",
+  "why": "pp. 42-43: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. The p. 42 footnote (Greek, 'Vulg. nemo: E. T. no man.') removed from its start."
+ },
+ {
+  "passage": "0066",
+  "continues": true,
+  "why": "p. 43: it starts mid-word ('intro-duced'), running on from the previous passage's last paragraph (no indent, no new name in print)."
+ },
+ {
+  "passage": "0066",
+  "find": "duced. Hilary;",
+  "replace": "duced.\n\nHilary;",
+  "why": "pp. 43-44: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0066",
+  "find": "seemHii.de",
+  "replace": "seem",
+  "why": "pp. 43-44: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0066",
+  "find": "ad-^j'39 dition,",
+  "replace": "addition,",
+  "why": "pp. 43-44: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0066",
+  "find": "Only- Begotten,",
+  "replace": "Only-Begotten,",
+  "why": "pp. 43-44: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0066",
+  "find": "name. Chrys.",
+  "replace": "name.\n\nChrys.",
+  "why": "pp. 43-44: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0066",
+  "find": "the hosom of",
+  "replace": "the bosom of",
+  "why": "pp. 43-44: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0066",
+  "find": "not k'now Him",
+  "replace": "not know Him",
+  "why": "pp. 43-44: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0066",
+  "find": "Fatht;r. xluG,",
+  "replace": "Father.\n\nAug.",
+  "why": "pp. 43-44: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0066",
+  "find": "Presence'",
+  "replace": "Presence",
+  "why": "pp. 43-44: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0066",
+  "find": "note. the fold''",
+  "replace": "not the fold",
+  "why": "pp. 43-44: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0067",
+  "continues": true,
+  "why": "p. 44: it starts mid-word ('inner-most'), running on from the previous passage's last paragraph (no indent, no new name in print)."
+ },
+ {
+  "passage": "0067",
+  "find": " Chrys. Chhys.",
+  "replace": "\n\nChrys.",
+  "why": "p. 44: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0067",
+  "find": "But xv°™' ",
+  "replace": "But ",
+  "why": "p. 44: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0067",
+  "find": "3. i^ave",
+  "replace": "have",
+  "why": "p. 44: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0067",
+  "find": " vvhich ",
+  "replace": " which ",
+  "why": "p. 44: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0067",
+  "find": "{Sjiirit,",
+  "replace": "Spirit,",
+  "why": "p. 44: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0067",
+  "find": "Bede Begotten. Bedk;",
+  "replace": "Begotten.\n\nBede;",
+  "why": "p. 44: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0067",
+  "find": "declaredh&x'e reference '°°'",
+  "replace": "declared have reference",
+  "why": "p. 44: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0067",
+  "find": "by\n\nwhat",
+  "replace": "by what",
+  "why": "p. 44: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0068",
+  "continues": true,
+  "why": "p. 44: its first paragraph runs on from the previous passage's last (mid-sentence, no indent, no new name in print)."
+ },
+ {
+  "passage": "0068",
+  "find": " Aug. the",
+  "replace": " the",
+  "why": "pp. 44-45: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. Verses 19 and 20 (run together by the OCR) split; '2 1.' read as '21.'."
+ },
+ {
+  "passage": "0068",
+  "find": "brightness. Aug.",
+  "replace": "brightness.\n\nAug.",
+  "why": "pp. 44-45: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. Verses 19 and 20 (run together by the OCR) split; '2 1.' read as '21.'."
+ },
+ {
+  "passage": "0068",
+  "find": "men, c'^is\" ",
+  "replace": "men, ",
+  "why": "pp. 44-45: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. Verses 19 and 20 (run together by the OCR) split; '2 1.' read as '21.'."
+ },
+ {
+  "passage": "0068",
+  "find": "conuexion",
+  "replace": "connexion",
+  "why": "pp. 44-45: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. Verses 19 and 20 (run together by the OCR) split; '2 1.' read as '21.'."
+ },
+ {
+  "passage": "0068",
+  "find": "Chrys. Word of God } ",
+  "replace": "Word of God?\n\n",
+  "why": "pp. 44-45: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. Verses 19 and 20 (run together by the OCR) split; '2 1.' read as '21.'."
+ },
+ {
+  "passage": "0068",
+  "find": " seen * God",
+  "replace": " seen God",
+  "why": "pp. 44-45: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. Verses 19 and 20 (run together by the OCR) split; '2 1.' read as '21.'."
+ },
+ {
+  "passage": "0068",
+  "find": " 1. \\\\^Q ",
+  "replace": " the ",
+  "why": "pp. 44-45: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. Verses 19 and 20 (run together by the OCR) split; '2 1.' read as '21.'."
+ },
+ {
+  "passage": "0068",
+  "find": " invisible,\n\n",
+  "replace": " invisible.\n\n",
+  "why": "pp. 44-45: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. Verses 19 and 20 (run together by the OCR) split; '2 1.' read as '21.'."
+ },
+ {
+  "passage": "0068",
+  "find": "Levites Irom Jerusalem",
+  "replace": "Levites from Jerusalem",
+  "why": "pp. 44-45: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. Verses 19 and 20 (run together by the OCR) split; '2 1.' read as '21.'."
+ },
+ {
+  "passage": "0068",
+  "find": "thou? 20.",
+  "replace": "thou?\n\n20.",
+  "why": "pp. 44-45: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. Verses 19 and 20 (run together by the OCR) split; '2 1.' read as '21.'."
+ },
+ {
+  "passage": "0068",
+  "find": "con-\n\nfessed,",
+  "replace": "confessed,",
+  "why": "pp. 44-45: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. Verses 19 and 20 (run together by the OCR) split; '2 1.' read as '21.'."
+ },
+ {
+  "passage": "0068",
+  "find": "Christ.\n\n2 1. And",
+  "replace": "Christ.\n\n21. And",
+  "why": "pp. 44-45: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. Verses 19 and 20 (run together by the OCR) split; '2 1.' read as '21.'."
+ },
+ {
+  "passage": "0068",
+  "find": " Ellas? ",
+  "replace": " Elias? ",
+  "why": "pp. 44-45: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. Verses 19 and 20 (run together by the OCR) split; '2 1.' read as '21.'."
+ },
+ {
+  "passage": "0068",
+  "find": "pro-\n\nphet?",
+  "replace": "prophet?",
+  "why": "pp. 44-45: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. Verses 19 and 20 (run together by the OCR) split; '2 1.' read as '21.'."
+ },
+ {
+  "passage": "0068",
+  "find": "unto him. Who",
+  "replace": "unto him, Who",
+  "why": "pp. 44-45: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. Verses 19 and 20 (run together by the OCR) split; '2 1.' read as '21.'."
+ },
+ {
+  "passage": "0068",
+  "find": " tliou? ",
+  "replace": " thou? ",
+  "why": "pp. 44-45: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. Verses 19 and 20 (run together by the OCR) split; '2 1.' read as '21.'."
+ },
+ {
+  "passage": "0068",
+  "find": "wilderness.",
+  "replace": "wilderness,",
+  "why": "pp. 44-45: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images. Verses 19 and 20 (run together by the OCR) split; '2 1.' read as '21.'."
+ },
+ {
+  "passage": "0069",
+  "find": "Tliisisdie",
+  "replace": "This is the",
+  "why": "p. 45: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0069",
+  "find": "Cln-ist,",
+  "replace": "Christ,",
+  "why": "p. 45: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0069",
+  "find": "Him. Theophyl.",
+  "replace": "Him.\n\nTheophyl.",
+  "why": "p. 45: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0069",
+  "find": "testi-\n\nmony",
+  "replace": "testimony",
+  "why": "p. 45: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0069",
+  "find": "Jerusalem. Origen;",
+  "replace": "Jerusalem.\n\nOrigen;",
+  "why": "p. 45: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0069",
+  "find": "Baptist, who** was",
+  "replace": "Baptist, who was",
+  "why": "p. 45: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0069",
+  "find": "cities, Jerusalem, Such",
+  "replace": "cities, Jerusalem. Such",
+  "why": "p. 45: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0070",
+  "continues": true,
+  "why": "p. 45: it starts mid-word ('reveren-tial'), running on from the previous passage's last paragraph (no indent, no new name in print)."
+ },
+ {
+  "passage": "0070",
+  "find": " shoidd ",
+  "replace": " should ",
+  "why": "pp. 45-46: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0070",
+  "find": "another? Chrys.",
+  "replace": "another?\n\nChrys.",
+  "why": "pp. 45-46: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0070",
+  "find": "thatchrys.",
+  "replace": "that",
+  "why": "pp. 45-46: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0070",
+  "find": "witness '\" how ",
+  "replace": "witness how ",
+  "why": "pp. 45-46: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0070",
+  "find": "is said. To",
+  "replace": "is said, To",
+  "why": "pp. 45-46: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0070",
+  "find": " Aug. Theyxvi.",
+  "replace": "\n\nAug. They",
+  "why": "pp. 45-46: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0070",
+  "find": "his^^'^.^,.",
+  "replace": "his",
+  "why": "pp. 45-46: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0070",
+  "find": " Origen; 4.",
+  "replace": "\n\nOrigen;",
+  "why": "pp. 45-46: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0070",
+  "find": " j/^foh and",
+  "replace": " and",
+  "why": "pp. 45-46: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0070",
+  "find": "Christ, ^o™- ",
+  "replace": "Christ, ",
+  "why": "pp. 45-46: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0070",
+  "find": " ah'eady ",
+  "replace": " already ",
+  "why": "pp. 45-46: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0070",
+  "find": "done 5. the ",
+  "replace": "done the ",
+  "why": "pp. 45-46: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0070",
+  "find": " by\n\nthe ",
+  "replace": " by the ",
+  "why": "pp. 45-46: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0070",
+  "find": "fi'om him whether ^^E-",
+  "replace": "from him whether",
+  "why": "pp. 45-46: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0070",
+  "find": "Christ. Greg.",
+  "replace": "Christ.\n\nGreg.",
+  "why": "pp. 45-46: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0071",
+  "continues": true,
+  "why": "p. 46: its first paragraph runs on from the previous passage's last (mid-sentence, no indent, no new name in print)."
+ },
+ {
+  "passage": "0071",
+  "find": "in he was",
+  "replace": "he was",
+  "why": "p. 46: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0071",
+  "find": " Evang. speaking",
+  "replace": " speaking",
+  "why": "p. 46: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0071",
+  "find": " Chrys. name",
+  "replace": " name",
+  "why": "p. 46: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0071",
+  "find": "usurped. Chrys, ",
+  "replace": "usurped.\n\nChrys. ",
+  "why": "p. 46: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0071",
+  "find": "this ^°^' ",
+  "replace": "this ",
+  "why": "p. 46: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0071",
+  "find": "human 1, ",
+  "replace": "human ",
+  "why": "p. 46: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0071",
+  "find": " 13, reproach",
+  "replace": " reproach",
+  "why": "p. 46: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0071",
+  "find": "carpenter'' s",
+  "replace": "carpenter's",
+  "why": "p. 46: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0071",
+  "find": "Jeru-\n\nsalem,",
+  "replace": "Jerusalem,",
+  "why": "p. 46: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0071",
+  "find": "to ask. Who",
+  "replace": "to ask, Who",
+  "why": "p. 46: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0071",
+  "find": "what T have",
+  "replace": "what I have",
+  "why": "p. 46: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0072",
+  "continues": true,
+  "why": "p. 46: it starts mid-word ('interro-gation'), running on from the previous passage's last paragraph (no indent, no new name in print)."
+ },
+ {
+  "passage": "0072",
+  "find": "not; hut confessed,",
+  "replace": "not; but confessed,",
+  "why": "pp. 46-47: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0072",
+  "find": " Christ- ",
+  "replace": " Christ. ",
+  "why": "pp. 46-47: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0072",
+  "find": "replied, / am",
+  "replace": "replied, I am",
+  "why": "pp. 46-47: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0072",
+  "find": "dis-\n\ncovered",
+  "replace": "discovered",
+  "why": "pp. 46-47: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0072",
+  "find": " question t ",
+  "replace": " question: ",
+  "why": "pp. 46-47: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0072",
+  "find": "asked hiw, What",
+  "replace": "asked him, What",
+  "why": "pp. 46-47: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
+ },
+ {
+  "passage": "0072",
+  "find": "Elias? Aug.",
+  "replace": "Elias?\n\nAug.",
+  "why": "pp. 46-47: OCR misreadings corrected; margin references, margin names, margin Greek and footnote text and marks removed; line-end hyphens joined; quotations split at each Father's name as printed; Gospel verses kept as their own paragraphs. Checked against the page images."
  }
 ]
