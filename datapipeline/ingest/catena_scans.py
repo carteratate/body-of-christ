@@ -148,7 +148,7 @@ JOHN = Work(
         "Ex Gestis Conc. Eph": "Council of Ephesus",
         "Theophyl": catena.THEOPHYLACT, "Orig": catena.ORIGEN,
     },
-    # p. 580, after John 19:16-18, a paragraph with no name in the text or the margin
+    # p. 580, after John 19:23-24, a paragraph with no name in the text or the margin
     # (provisional, for Carter: it reads as Augustine's).
     # p. 623, a lemma ("He saith to him again the second time …") that runs on into
     # commentary with no name, the margin citing Augustine's Tractates ("Tract. cxxii."):
@@ -171,7 +171,7 @@ def _repeats(text: list[str], printed: list[str]) -> bool:
     fifths of them, in order, words of the chapter's verses. The Catena quotes its lemma in
     the Vulgate's words, which the verses' English does not always match ("And he said, I am
     not." for "And he saith, I am not."), and a Father's paraphrase carries words of his own."""
-    if not 3 <= len(text) <= 45 or not printed:
+    if not 2 <= len(text) <= 45 or not printed:
         return False
     match = difflib.SequenceMatcher(None, text, printed, autojunk=False)
     return sum(b.size for b in match.get_matching_blocks()) >= 0.8 * len(text)
