@@ -74,6 +74,9 @@ def _cleaned(group: list[tuple[str, bool]]) -> tuple[str, list[tuple[int, int]]]
                 depth -= 1
             elif not depth:
                 chars.append((" " if ch.isspace() else ch, italic))
+    if depth:
+        # An unclosed bracket would swallow the rest of the paragraph silently.
+        raise ValueError(f"an unclosed '[' in {_plain(group)[:80]!r}")
     out: list[tuple[str, bool]] = []
     for ch, italic in chars:
         if ch == " " and (not out or out[-1][0] == " "):

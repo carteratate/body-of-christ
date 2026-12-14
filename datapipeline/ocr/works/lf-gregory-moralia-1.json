@@ -656,7 +656,7 @@
   ],
   "volume": 1
  },
- "check_note": "Each passage is about 350 words of S. Gregory's Morals on the Book of Job in the Library of the Fathers, typed from Lectionary Central's transcription and checked against this scan: the Epistle to Leander and its address, the Preface, each book's title (\"BOOK I.\"), the headings of the senses (\"HISTORICAL INTERPRETATION\"), the verses of Job set in italics, with their \"Ver. 2.\", and Gregory's exposition with its section numbers. Left out on purpose: running heads and page numbers, everything in the outer margin (scripture references, chapter numerals such as \"ii.\", the \"Book I.\" cues and the Vulgate notes), the notes at the foot of the page and their call marks, the summary under each book's title, and the translator's preface and notes. Judge only the words of the translation, its headings and section numbers.",
+ "check_note": "Each passage is about 350 words of S. Gregory's Morals on the Book of Job in the Library of the Fathers, typed from Lectionary Central's transcription and checked against this scan: the Epistle to Leander and its address, the Preface, each book's title (\"BOOK I.\") and the summary printed under it, the verses of Job set in italics, with their \"Ver. 2.\", and Gregory's exposition with its section numbers. Left out on purpose: running heads and page numbers, everything in the outer margin (scripture references, chapter numerals such as \"ii.\", the \"Moral.\" and \"Hist.\" cues and the Vulgate notes), the notes at the foot of the page and their call marks, and the translator's preface and notes. Judge only the words of the translation, its titles and section numbers.",
  "model": "claude-sonnet-5-5",
  "ceiling_usd": 2.0,
  "sample": {

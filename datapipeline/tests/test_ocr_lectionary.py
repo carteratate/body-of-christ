@@ -52,3 +52,12 @@ def test_pages_come_from_the_ocr_words_each_paragraph_matches():
                               ocr)
     assert pages == [["2", "3"], ["3"]]
     assert end == len(ocr) - 1
+
+
+def test_an_unclosed_bracket_stops_the_reader(tmp_path):
+    import pytest
+
+    path = tmp_path / "Book03.html"
+    path.write_bytes(_page("BOOK III.", "1. The text [Job 3, 1 and the rest of the paragraph."))
+    with pytest.raises(ValueError, match="unclosed"):
+        read_lectionary(path)

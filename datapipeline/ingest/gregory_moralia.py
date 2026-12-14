@@ -47,6 +47,7 @@ _EPISTLE = re.compile(r"^THE EPISTLE,")
 _PREFACE = re.compile(r"^THE PREFACE,")
 _INNER_PREFACE = "THE PREFACE."
 _SECTION = re.compile(r"^\d+\.")
+_FIRST_SECTION = re.compile(r"^1\.")
 # Books whose first section the print leaves unnumbered (VI: "SAVING the historical verity",
 # p. 312, with only the margin's "i.").
 _UNNUMBERED = {"book-6"}
@@ -94,6 +95,8 @@ def sections(data: dict, work: str = WORK) -> list[tuple[str, str, list[str], li
             continue
         if not out:
             raise ValueError(f"{work}: the text opens {text[:40]!r}, not a title")
+        if not re.search(r"[^\W\d_]", text):
+            continue                              # a printed rule ("_____") between pieces
         if skip_summary:
             skip_summary = False
             if not _SECTION.match(text):
@@ -109,7 +112,7 @@ def sections(data: dict, work: str = WORK) -> list[tuple[str, str, list[str], li
         raise ValueError(f"{work}: books {books}, not {BOOKS[work]}")
     for key, label, paras, _ in out:
         if (key.startswith("book-") and key not in prefaced | _UNNUMBERED
-                and not _SECTION.match(paras[0])):
+                and not _FIRST_SECTION.match(paras[0])):
             raise ValueError(f"{work}: {label} opens {paras[0][:40]!r}, not its section 1")
     return out
 

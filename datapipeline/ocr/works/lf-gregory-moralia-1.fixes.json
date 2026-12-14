@@ -6,6 +6,12 @@
   "why": "p. 1 prints section number '1.'; the transcription had 'I.'. Checked against the page image."
  },
  {
+  "passage": "0003",
+  "find": "be with everyone that",
+  "replace": "be with every one that",
+  "why": "p. 6 prints 'every one', checked against the page image"
+ },
+ {
   "passage": "0004",
   "find": "never so fol1ows",
   "replace": "never so follows",
@@ -36,6 +42,18 @@
   "why": "p. 15 prints 'we understand' (line break); the transcription had a stray stop, checked against the page image."
  },
  {
+  "passage": "0010",
+  "find": "when created I by Him",
+  "replace": "when created by Him",
+  "why": "p. 16 prints 'created by Him' (the 'I' was the note call), checked against the page image"
+ },
+ {
+  "passage": "0012",
+  "find": "and if gives out",
+  "replace": "and it gives out",
+  "why": "p. 18 prints 'and it gives out', checked against the page image"
+ },
+ {
   "passage": "0014",
   "find": "none like him in all the earth",
   "replace": "none like him in the earth",
@@ -58,6 +76,12 @@
   "find": "citizens within;",
   "replace": "citizens within.",
   "why": "p. 22 prints 'within.', checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "the arm that be impelled",
+  "replace": "the arm that he impelled",
+  "why": "p. 23 prints 'that he impelled', checked against the page image"
  },
  {
   "passage": "0020",
@@ -88,6 +112,12 @@
   "find": "contemplation of light objects",
   "replace": "contemplation of right objects",
   "why": "p. 28 prints 'right objects'; the transcription had 'light' (OCR 'right'). Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "be might be shewn",
+  "replace": "he might be shewn",
+  "why": "p. 33 prints 'he might be shewn', checked against the page image"
  },
  {
   "passage": "0029",
@@ -162,16 +192,34 @@
   "why": "p. 46 prints 'the men of the East'; the transcription had 'if' (OCR 'of'). Checked against the page image."
  },
  {
+  "passage": "0048",
+  "find": "Everyone in his day",
+  "replace": "Every one in his day",
+  "why": "p. 46 prints 'Every one in his day', checked against the page image"
+ },
+ {
   "passage": "0049",
   "find": "dried up with thirst. Isa. 5, 13] For it belongs",
   "replace": "dried up with thirst. For it belongs",
   "why": "p. 47 prints no reference in the text (Is. 5, 13 stands in the margin); the transcription had 'Isa. 5, 13]'. Checked against the page image."
  },
  {
+  "passage": "0049",
+  "find": "Ho, everyone that",
+  "replace": "Ho, every one that",
+  "why": "p. 47 prints 'every one', checked against the page image"
+ },
+ {
   "passage": "0053",
   "find": "in that be certainly abides",
   "replace": "in that he certainly abides",
   "why": "p. 50 prints 'he certainly abides'; the transcription had 'be'. Checked against the page image."
+ },
+ {
+  "passage": "0061",
+  "find": "Everyone his day",
+  "replace": "Every one his day",
+  "why": "p. 56 prints 'Every one his day', checked against the page image"
  },
  {
   "passage": "0063",
@@ -216,6 +264,12 @@
   "why": "p. 73 prints 'in another'; the transcription had 'ill' (OCR 'in'). Checked against the page image."
  },
  {
+  "passage": "0083",
+  "find": "for everyone cries",
+  "replace": "for every one cries",
+  "why": "p. 75 prints 'every one', checked against the page image"
+ },
+ {
   "passage": "0084",
   "find": "the devil speaks to God, For God's",
   "replace": "the devil speaks to God. For God's",
@@ -258,6 +312,12 @@
   "why": "p. 79 prints 'deal'; the transcription had 'dea1' (OCR 'deal')."
  },
  {
+  "passage": "0086",
+  "find": "that everyone is most",
+  "replace": "that every one is most",
+  "why": "p. 79 prints 'every one', checked against the page image"
+ },
+ {
   "passage": "0092",
   "find": "he;stood",
   "replace": "he ‘stood",
@@ -268,6 +328,12 @@
   "find": "smitten the comers of the house",
   "replace": "smitten the corners of the house",
   "why": "p. 85 prints 'the corners of / the house'; the transcription had 'comers'."
+ },
+ {
+  "passage": "0100",
+  "find": "for everyone, who",
+  "replace": "for every one, who",
+  "why": "p. 88 prints 'every one', checked against the page image"
  },
  {
   "passage": "0101",
@@ -342,6 +408,12 @@
   "why": "p. 114 prints 'tempter,', checked against the page image."
  },
  {
+  "passage": "0143",
+  "find": "when anyone awearied",
+  "replace": "when any one awearied",
+  "why": "p. 122 prints 'any one', checked against the page image"
+ },
+ {
   "passage": "0145",
   "find": "a thread of scarlet; and thy speech is comely",
   "replace": "a thread of scarlet, and thy speech is comely",
@@ -352,6 +424,30 @@
   "find": "and thus upon healing of evil tidings",
   "replace": "and thus upon hearing of evil tidings",
   "why": "p. 125 prints 'and thus upon hearing of evil tidings'; the transcription had 'healing'."
+ },
+ {
+  "passage": "0154",
+  "find": "which were promised in",
+  "replace": "which were premised in",
+  "why": "p. 130 prints 'premised', checked against the page image"
+ },
+ {
+  "passage": "0163",
+  "find": "let everyone collect",
+  "replace": "let every one collect",
+  "why": "p. 136 prints 'every one', checked against the page image"
+ },
+ {
+  "passage": "0170",
+  "find": "came everyone from",
+  "replace": "came every one from",
+  "why": "p. 142 prints 'every one', checked against the page image"
+ },
+ {
+  "passage": "0170",
+  "find": "rent everyone his",
+  "replace": "rent every one his",
+  "why": "p. 143 prints 'every one', checked against the page image"
  },
  {
   "passage": "0174",
@@ -390,6 +486,12 @@
   "why": "p. 157 prints 'in perils in the wilderness'; the transcription had no space after the comma-like slip ('perils,in'), which the print does not have."
  },
  {
+  "passage": "0191",
+  "find": "came everyone from",
+  "replace": "came every one from",
+  "why": "p. 159 prints 'every one', checked against the page image"
+ },
+ {
   "passage": "0193",
   "find": "said above Eliphaz",
   "replace": "said above, Eliphaz",
@@ -406,6 +508,12 @@
   "find": "Naama in",
   "replace": "Naama, in",
   "why": "p. 161 prints 'Naama,', checked against the page image."
+ },
+ {
+  "passage": "0195",
+  "find": "rent everyone his",
+  "replace": "rent every one his",
+  "why": "p. 162 prints 'every one', checked against the page image"
  },
  {
   "passage": "0196",
@@ -436,6 +544,18 @@
   "find": "who ‘bring tidings",
   "replace": "who ‘brings tidings",
   "why": "p. 182 prints 'who ‘brings tidings'; the transcription had 'bring' (OCR 'brings'). Checked against the page image."
+ },
+ {
+  "passage": "0215",
+  "find": "implies that be, who",
+  "replace": "implies that he, who",
+  "why": "p. 177 prints 'that he, who finds', checked against the page image"
+ },
+ {
+  "passage": "0215",
+  "find": "But everyone proves",
+  "replace": "But every one proves",
+  "why": "p. 178 prints 'every one', checked against the page image"
  },
  {
   "passage": "0216",
@@ -504,6 +624,12 @@
   "why": "p. 216 prints 'if he may go unpunished'; the transcription had 'be'. Checked against the page image."
  },
  {
+  "passage": "0261",
+  "find": "The women whom",
+  "replace": "The woman whom",
+  "why": "p. 216 prints 'The woman whom thou gavest', checked against the page image"
+ },
+ {
   "passage": "0265",
   "find": "thereof saying",
   "replace": "thereof, saying",
@@ -540,10 +666,28 @@
   "why": "p. 236 prints 'well'; the transcription had 'wel1' (digit one; OCR 'well')."
  },
  {
+  "passage": "0280",
+  "find": "we do not bear it",
+  "replace": "we do not hear it",
+  "why": "p. 237 prints 'we do not hear it effectually', checked against the page image"
+ },
+ {
+  "passage": "0281",
+  "find": "Everyone that sinneth",
+  "replace": "Every one that sinneth",
+  "why": "p. 238 prints 'Every one', checked against the page image"
+ },
+ {
   "passage": "0284",
   "find": "very doubtfu1,",
   "replace": "very doubtful,",
   "why": "p. 241 prints 'doubtful'; the transcription had 'doubtfu1' (digit one; OCR 'doubtful')."
+ },
+ {
+  "passage": "0284",
+  "find": "they may he dragged",
+  "replace": "they may be dragged",
+  "why": "p. 241 prints 'they may be dragged', checked against the page image"
  },
  {
   "passage": "0303",
@@ -556,6 +700,18 @@
   "find": "remember that",
   "replace": "remember, that",
   "why": "p. 260 prints 'remember,', checked against the page image."
+ },
+ {
+  "passage": "0307",
+  "find": "warn everyone night",
+  "replace": "warn every one night",
+  "why": "p. 260 prints 'every one', checked against the page image"
+ },
+ {
+  "passage": "0307",
+  "find": "Let everyone collect",
+  "replace": "Let every one collect",
+  "why": "p. 260 prints 'every one', checked against the page image"
  },
  {
   "passage": "0310",
@@ -592,6 +748,12 @@
   "find": "Now it is lightly called",
   "replace": "Now it is rightly called",
   "why": "p. 272 prints 'Now it is rightly called ‘an ant and lion;’'; the transcription had 'lightly'."
+ },
+ {
+  "passage": "0323",
+  "find": "by anyone thing",
+  "replace": "by any one thing",
+  "why": "p. 272 prints 'any one thing', checked against the page image"
  },
  {
   "passage": "0324",
@@ -654,6 +816,18 @@
   "why": "p. 296 prints 'whose foundation is earthly' with no comma; the transcription had 'foundation, is' (extra slip in the sentence of the 'houses of clay' place)."
  },
  {
+  "passage": "0349",
+  "find": "mouth, far he is",
+  "replace": "mouth, for he is",
+  "why": "p. 296 prints 'for he is the Angel', checked against the page image"
+ },
+ {
+  "passage": "0362",
+  "find": "the little I one",
+  "replace": "the little one",
+  "why": "p. 309 prints 'the little one' (the 'I' was the note call), checked against the page image"
+ },
+ {
   "passage": "0367",
   "find": "a great many in a moral sense. SAVING the historical verity",
   "replace": "a great many in a moral sense.\n\nSAVING the historical verity",
@@ -708,6 +882,12 @@
   "why": "p. 329 prints 'happen to him. For because'; the transcription left the margin reference 'Prov. 12, 21]' in the text."
  },
  {
+  "passage": "0391",
+  "find": "For thou shall no more",
+  "replace": "For thou shalt no more",
+  "why": "p. 331 prints 'thou shalt', checked against the page image"
+ },
+ {
   "passage": "0394",
   "find": "subjecled to slavery",
   "replace": "subjected to slavery",
@@ -744,6 +924,18 @@
   "why": "p. 338 prints 'Hebrews.', checked against the page image."
  },
  {
+  "passage": "0404",
+  "find": "is everyone that is not set",
+  "replace": "is every one that is not set",
+  "why": "p. 341 prints 'every one', checked against the page image"
+ },
+ {
+  "passage": "0404",
+  "find": "attaineth, everyone that",
+  "replace": "attaineth, every one that",
+  "why": "p. 342 prints 'every one', checked against the page image"
+ },
+ {
   "passage": "0405",
   "find": "being afflicted;",
   "replace": "being afflicted,",
@@ -768,6 +960,18 @@
   "why": "p. 353 prints 'by word of mouth teach the life'; the transcription had 'reach' (OCR 'teach'). Checked against the page image."
  },
  {
+  "passage": "0418",
+  "find": "whoever direct his",
+  "replace": "whoever directs his",
+  "why": "p. 352 prints 'directs', checked against the page image"
+ },
+ {
+  "passage": "0418",
+  "find": "when everyone sees",
+  "replace": "when every one sees",
+  "why": "p. 353 prints 'every one', checked against the page image"
+ },
+ {
   "passage": "0421",
   "find": "into the pit of misbelieve.",
   "replace": "into the pit of misbelief.",
@@ -780,10 +984,22 @@
   "why": "p. 363 prints 'Ver. 27. Lo this, as we have searched it'; the transcription had 'Ver.21.' (OCR '27'). Checked against the page image."
  },
  {
+  "passage": "0427",
+  "find": "verses, part allegorically",
+  "replace": "verses, in part allegorically",
+  "why": "p. 364 prints 'verses, in part allegorically', checked against the page image"
+ },
+ {
   "passage": "0428",
   "find": "whereby I have deserted wrath",
   "replace": "whereby I have deserved wrath",
   "why": "p. 365 prints 'whereby I have deserved wrath'; the transcription had 'deserted'. Checked against the page image."
+ },
+ {
+  "passage": "0429",
+  "find": "Redeemer, everyone that",
+  "replace": "Redeemer, every one that",
+  "why": "p. 366 prints 'every one', checked against the page image"
  },
  {
   "passage": "0431",
@@ -792,10 +1008,22 @@
   "why": "p. 368 prints 'quits its hardness of heart'; the transcription had 'or' (OCR 'of'). Checked against the page image."
  },
  {
+  "passage": "0434",
+  "find": "can anyone taste",
+  "replace": "can any one taste",
+  "why": "p. 370 prints 'any one', checked against the page image"
+ },
+ {
   "passage": "0436",
   "find": "void of mystica1 senses",
   "replace": "void of mystical senses",
   "why": "p. 371 prints 'mystical'; the transcription had 'mystica1' (digit one; OCR 'mystical')."
+ },
+ {
+  "passage": "0437",
+  "find": "can anyone taste",
+  "replace": "can any one taste",
+  "why": "p. 372 prints 'any one', checked against the page image"
  },
  {
   "passage": "0438",
@@ -814,6 +1042,18 @@
   "find": "which we have began with well",
   "replace": "which we have begun with well",
   "why": "p. 374 prints 'which we have begun with well'; the transcription had 'began' (OCR 'begun'). Checked against the page image."
+ },
+ {
+  "passage": "0439",
+  "find": "can anyone taste",
+  "replace": "can any one taste",
+  "why": "p. 374 prints 'any one', checked against the page image"
+ },
+ {
+  "passage": "0441",
+  "find": "can anyone taste",
+  "replace": "can any one taste",
+  "why": "p. 375 prints 'any one', checked against the page image"
  },
  {
   "passage": "0447",
@@ -840,6 +1080,12 @@
   "why": "p. 384 prints 'good,', checked against the page image."
  },
  {
+  "passage": "0452",
+  "find": "far anyone is",
+  "replace": "far any one is",
+  "why": "p. 384 prints 'any one', checked against the page image"
+ },
+ {
   "passage": "0454",
   "find": "an ending;",
   "replace": "an ending,",
@@ -864,6 +1110,12 @@
   "why": "p. 395 prints 'every one' as two words, checked against the page image."
  },
  {
+  "passage": "0461",
+  "find": "because everyone at",
+  "replace": "because every one at",
+  "why": "p. 395 prints 'every one', checked against the page image"
+ },
+ {
   "passage": "0464",
   "find": "that fol1ow after",
   "replace": "that follow after",
@@ -876,6 +1128,24 @@
   "why": "p. 398 prints 'I recognise you not'; the transcription had 'recognize' (OCR 'recognise'). Checked against the page image."
  },
  {
+  "passage": "0464",
+  "find": "Everyone then must",
+  "replace": "Every one then must",
+  "why": "p. 398 prints 'Every one', checked against the page image"
+ },
+ {
+  "passage": "0464",
+  "find": "forasmuch, as",
+  "replace": "forasmuch as",
+  "why": "p. 397 prints 'forasmuch as' with no comma, checked against the page image"
+ },
+ {
+  "passage": "0465",
+  "find": "For everyone ought",
+  "replace": "For every one ought",
+  "why": "p. 398 prints 'every one', checked against the page image"
+ },
+ {
   "passage": "0467",
   "find": "luke-warmness",
   "replace": "lukewarmness",
@@ -886,6 +1156,12 @@
   "find": "45. And it is well said",
   "replace": "40. And it is well said",
   "why": "p. 400 prints the section number '40.' (the book's own numbering, after 44); the transcription had '45.' (OCR '40'). Checked against the page image."
+ },
+ {
+  "passage": "0469",
+  "find": "rejoice have fellows",
+  "replace": "rejoice to have fellows",
+  "why": "p. 401 prints 'rejoice to have fellows', checked against the page image"
  },
  {
   "passage": "0471",
@@ -930,6 +1206,12 @@
   "why": "p. 409 prints 'according to the order of the old Translation'; the transcription had 'older' (OCR 'order'). Checked against the page image."
  },
  {
+  "passage": "0480",
+  "find": "that everyone that",
+  "replace": "that every one that",
+  "why": "p. 411 prints 'every one', checked against the page image"
+ },
+ {
   "passage": "0481",
   "find": "talk is",
   "replace": "talk, is",
@@ -942,16 +1224,52 @@
   "why": "p. 412 prints 'never'; the transcription had 'newer' (OCR 'never')."
  },
  {
+  "passage": "0485",
+  "find": "see I lie",
+  "replace": "see if I lie",
+  "why": "p. 415 prints 'see if I lie', checked against the page image"
+ },
+ {
+  "passage": "0487",
+  "find": "For everyone that",
+  "replace": "For every one that",
+  "why": "p. 416 prints 'every one', checked against the page image"
+ },
+ {
+  "passage": "0488",
+  "find": "And ye shalt not",
+  "replace": "And ye shall not",
+  "why": "p. 417 prints 'ye shall', checked against the page image"
+ },
+ {
+  "passage": "0496",
+  "find": "compared, with",
+  "replace": "compared with",
+  "why": "p. 426 prints 'compared with', no comma, checked against the page image"
+ },
+ {
   "passage": "0499",
   "find": "to come; Ye",
   "replace": "to come, Ye",
   "why": "p. 427 prints 'come,', checked against the page image."
  },
  {
+  "passage": "0499",
+  "find": "as everyone finds",
+  "replace": "as every one finds",
+  "why": "p. 428 prints 'every one', checked against the page image"
+ },
+ {
   "passage": "0503",
   "find": "not night;",
   "replace": "not night,",
   "why": "p. 431 prints 'night,', checked against the page image."
+ },
+ {
+  "passage": "0504",
+  "find": "life of good man",
+  "replace": "life of good men",
+  "why": "p. 431 prints 'good men', checked against the page image"
  },
  {
   "passage": "0509",
@@ -972,10 +1290,22 @@
   "why": "p. 440 prints 'As the cloud is consumed, and vanisheth away'; the transcription had 'alway' (OCR 'away'). Checked against the page image."
  },
  {
+  "passage": "0523",
+  "find": "lest anyone should",
+  "replace": "lest any one should",
+  "why": "p. 448 prints 'any one', checked against the page image"
+ },
+ {
   "passage": "0524",
   "find": "cases they",
   "replace": "cases, they",
   "why": "p. 449 prints 'cases,', checked against the page image."
+ },
+ {
+  "passage": "0526",
+  "find": "cannot he My",
+  "replace": "cannot be My",
+  "why": "p. 452 prints 'cannot be My disciple', checked against the page image"
  },
  {
   "passage": "0527",
@@ -988,6 +1318,18 @@
   "find": "added,.",
   "replace": "added,",
   "why": "p. 467 prints 'added,', checked against the page image."
+ },
+ {
+  "passage": "0543",
+  "find": "end shalt greatly",
+  "replace": "end shall greatly",
+  "why": "p. 466 prints 'shall greatly increase', checked against the page image"
+ },
+ {
+  "passage": "0554",
+  "find": "anyone thing",
+  "replace": "any one thing",
+  "why": "p. 474 prints 'any one thing', checked against the page image"
  },
  {
   "passage": "0558",
@@ -1026,10 +1368,28 @@
   "why": "p. 484 prints 'turn white;', checked against the page image."
  },
  {
+  "passage": "0564",
+  "find": "known to everyone,",
+  "replace": "known to every one,",
+  "why": "p. 483 prints 'every one', checked against the page image"
+ },
+ {
+  "passage": "0567",
+  "find": "with everyone,",
+  "replace": "with every one,",
+  "why": "p. 487 prints 'every one', checked against the page image"
+ },
+ {
   "passage": "0569",
   "find": "being wellminded toward",
   "replace": "being well-minded toward",
   "why": "p. 488 prints 'well-' at a line's end and 'minded' on the next, the compound hyphenated like 'evil-minded' beside it; the transcription had 'wellminded' (OCR 'well minded'). Checked against the page image."
+ },
+ {
+  "passage": "0569",
+  "find": "Now anyone,",
+  "replace": "Now any one,",
+  "why": "p. 488 prints 'any one', checked against the page image"
  },
  {
   "passage": "0571",
@@ -1042,6 +1402,18 @@
   "find": "the holy man lightly subjoins; Ver. 8. If",
   "replace": "the holy man rightly subjoins; Ver. 3. If",
   "why": "p. 495 prints 'rightly subjoins; Ver. 3.'; the transcription had 'lightly' and 'Ver. 8.' (OCR 'rightly', '3'). Checked against the page image."
+ },
+ {
+  "passage": "0576",
+  "find": "for everyone that",
+  "replace": "for every one that",
+  "why": "p. 494 prints 'every one', checked against the page image"
+ },
+ {
+  "passage": "0577",
+  "find": "that be lacks",
+  "replace": "that he lacks",
+  "why": "p. 495 prints 'he lacks', checked against the page image"
  },
  {
   "passage": "0579",
@@ -1128,6 +1500,12 @@
   "why": "p. 515 prints 'laou,’', checked against the page image."
  },
  {
+  "passage": "0599",
+  "find": "in that be controls",
+  "replace": "in that he controls",
+  "why": "p. 515 prints 'he controls', checked against the page image"
+ },
+ {
   "passage": "0606",
   "find": "of his own is mined by",
   "replace": "of his own is ruined by",
@@ -1206,10 +1584,28 @@
   "why": "p. 543 prints 'imitation,', checked against the page image."
  },
  {
+  "passage": "0636",
+  "find": "that everyone that continues",
+  "replace": "that every one that continues",
+  "why": "p. 543 prints 'every one', checked against the page image"
+ },
+ {
+  "passage": "0636",
+  "find": "For everyone that is restrained",
+  "replace": "For every one that is restrained",
+  "why": "p. 543 prints 'every one', checked against the page image"
+ },
+ {
   "passage": "0638",
   "find": "of security;",
   "replace": "of security,",
   "why": "p. 545 prints 'security,', checked against the page image."
+ },
+ {
+  "passage": "0640",
+  "find": "afflicts anyone of",
+  "replace": "afflicts any one of",
+  "why": "p. 546 prints 'any one', checked against the page image"
  },
  {
   "passage": "0641",
@@ -1228,6 +1624,12 @@
   "find": "me,altogether",
   "replace": "me altogether",
   "why": "p. 548 prints 'me' at the line end, 'altogether' on the next; no comma, checked against the page image."
+ },
+ {
+  "passage": "0647",
+  "find": "openly, saving",
+  "replace": "openly, saying",
+  "why": "p. 550 prints 'saying', checked against the page image"
  },
  {
   "passage": "0650",
@@ -1266,6 +1668,18 @@
   "why": "p. 563 prints 'Ver. 18. Wherefore then hast Thou brought me forth'; the transcription had 'Ver. 19.'. Checked against the page image."
  },
  {
+  "passage": "0663",
+  "find": "because everyone that",
+  "replace": "because every one that",
+  "why": "p. 565 prints 'every one', checked against the page image"
+ },
+ {
+  "passage": "0664",
+  "find": "for everyone, that",
+  "replace": "for every one, that",
+  "why": "p. 566 prints 'every one', checked against the page image"
+ },
+ {
   "passage": "0665",
   "find": "instruments if unrighteousness",
   "replace": "instruments of unrighteousness",
@@ -1282,6 +1696,12 @@
   "find": "one class;",
   "replace": "one class,",
   "why": "p. 568 prints 'class,', checked against the page image."
+ },
+ {
+  "passage": "0666",
+  "find": "pursues everyone of",
+  "replace": "pursues every one of",
+  "why": "p. 567 prints 'every one', checked against the page image"
  },
  {
   "passage": "0667",
@@ -1308,6 +1728,12 @@
   "why": "p. 574 prints 'incumbrance'; the transcription had 'incumbrand'. Checked against the page image."
  },
  {
+  "passage": "0676",
+  "find": "as anyone lets",
+  "replace": "as any one lets",
+  "why": "p. 576 prints 'any one', checked against the page image"
+ },
+ {
   "passage": "0677",
   "find": "charity so",
   "replace": "charity, so",
@@ -1320,10 +1746,22 @@
   "why": "p. 578 prints 'itself,', checked against the page image."
  },
  {
+  "passage": "0679",
+  "find": "He forbear to",
+  "replace": "He forbears to",
+  "why": "p. 578 prints 'forbears', checked against the page image"
+ },
+ {
   "passage": "0681",
   "find": "and so fulfill the law of Christ",
   "replace": "and so fulfil ye the law of Christ",
   "why": "p. 580 prints 'and so fulfil ye the law of Christ'; the transcription had 'fulfill' and dropped 'ye'. Checked against the page image."
+ },
+ {
+  "passage": "0681",
+  "find": "be bidden from",
+  "replace": "be hidden from",
+  "why": "p. 579 prints 'hidden', checked against the page image"
  },
  {
   "passage": "0683",
@@ -1344,6 +1782,18 @@
   "why": "p. 585 prints 'itself,', checked against the page image."
  },
  {
+  "passage": "0684",
+  "find": "is anyone precipitated",
+  "replace": "is any one precipitated",
+  "why": "p. 586 prints 'any one', checked against the page image"
+ },
+ {
+  "passage": "0685",
+  "find": "for everyone too",
+  "replace": "for every one too",
+  "why": "p. 586 prints 'every one', checked against the page image"
+ },
+ {
   "passage": "0689",
   "find": "heaven what",
   "replace": "heaven, what",
@@ -1354,6 +1804,12 @@
   "find": "man's contemptations",
   "replace": "man's contemplations",
   "why": "p. 591 (running to p. 592) prints 'con-templations'; the transcription had 'contemptations'. Checked against the page image."
+ },
+ {
+  "passage": "0693",
+  "find": "who shalt gainsay",
+  "replace": "who shall gainsay",
+  "why": "p. 593 prints 'who shall gainsay', checked against the page image"
  },
  {
   "passage": "0694",
@@ -1386,10 +1842,22 @@
   "why": "p. 600 prints 'even at such times as we are disengaged from prayer'; the transcription had 'time'. Checked against the page image."
  },
  {
+  "passage": "0703",
+  "find": "when anyone has",
+  "replace": "when any one has",
+  "why": "p. 601 prints 'any one', checked against the page image"
+ },
+ {
   "passage": "0709",
   "find": "faith Henceforth",
   "replace": "faith. Henceforth",
   "why": "p. 607 prints 'faith.', checked against the page image."
+ },
+ {
+  "passage": "0711",
+  "find": "that everyone the more",
+  "replace": "that every one the more",
+  "why": "p. 608 prints 'every one', checked against the page image"
  },
  {
   "passage": "0712",
@@ -1408,6 +1876,12 @@
   "find": "those that are more light than they are",
   "replace": "those that are more right than they are",
   "why": "p. 611 prints 'even to those that are more right than they are'; the transcription had 'light'. Checked against the page image."
+ },
+ {
+  "passage": "0715",
+  "find": "recalls everyone that",
+  "replace": "recalls every one that",
+  "why": "p. 611 prints 'every one', checked against the page image"
  },
  {
   "passage": "0716",
@@ -1432,6 +1906,12 @@
   "find": "gloriousness of luster",
   "replace": "gloriousness of lustre",
   "why": "p. 617 prints 'no gloriousness of lustre' (the book's spelling, as in 'full of lustre' above); the transcription had 'luster'. Checked against the page image."
+ },
+ {
+  "passage": "0722",
+  "find": "brought cut seven",
+  "replace": "brought out seven",
+  "why": "p. 617 prints 'brought out', checked against the page image"
  },
  {
   "passage": "0723",

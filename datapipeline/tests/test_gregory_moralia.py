@@ -88,3 +88,17 @@ def test_the_work_builds():
                    "lf-gregory-moralia-1); drop this mark when the text is refrozen at pass")
 def test_the_text_passed_its_gate():
     assert read_text(gm.WORK)["gate"] == "pass"
+
+
+def test_a_book_missing_only_its_first_section_stops_the_build():
+    paras = _volume()
+    paras.remove("1. Book 3 opens.")
+    with pytest.raises(ValueError, match="Book III opens"):
+        gm.sections(_text(*paras))
+
+
+def test_a_printed_rule_is_no_paragraph():
+    paras = _volume()
+    paras.insert(3, "______________________________________")
+    out = gm.sections(_text(*paras))
+    assert out[0][2] == ["To the Most Devout Brother.", "1. The epistle's first section."]
