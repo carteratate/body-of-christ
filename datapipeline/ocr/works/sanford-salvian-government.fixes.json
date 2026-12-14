@@ -36,6 +36,12 @@
   "why": "p. 52 prints 'whom I have created', with no stop. Checked against the page image (found by the review)."
  },
  {
+  "passage": "0028",
+  "find": "without the camp ;",
+  "replace": "without the camp;",
+  "why": "p. 61 prints 'without the camp;' with no space before the semicolon. Checked against the page image."
+ },
+ {
   "passage": "0029",
   "find": "heaven, in whose",
   "replace": "heaven; in whose",
@@ -478,6 +484,12 @@
   "find": "characteristics,nothing",
   "replace": "characteristics, nothing",
   "why": "p. 214 prints 'characteristics, nothing' as two words. Checked against the page image."
+ },
+ {
+  "passage": "0217",
+  "find": "wrong-doing",
+  "replace": "wrongdoing",
+  "why": "p. 214 breaks 'wrong-|doing' at a line's end; Sanford sets the word solid ('wrongdoings', p. 108), so the line-end hyphen goes. Checked against the page image."
  },
  {
   "passage": "0218",
