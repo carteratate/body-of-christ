@@ -11,14 +11,17 @@ or table must keep today's behaviour without it (`routes/preferences.py` retries
 without `result_card_style`, for example). Corpus-cleanup objects go through `app/corpus_schema.py`
 (`current()`, `run_with_fallback`); a search without the new object must send the SQL it sent
 before. `CORPUS_READ_SCHEMA=staging` makes an in-process run read the staging schema; the
-server refuses to start with anything but `public`.
+server refuses to start with anything but `public`. A staged search also needs Qdrant pointed
+at the staged collection: see "Reading a staged corpus" in `datapipeline/README.md`.
 
 ## Corpus reads
 
-- Search skips a passage that is not `searchable`, retired, or in a retired document: SQL
-  filters on the columns, Qdrant on the payload's `searchable`, and only once the read
-  collection has that boolean index (`qdrant_client.searchable_indexed`), because strict
-  mode refuses a filter on an unindexed field.
+- Search skips a passage that is not `searchable`, retired, or in a retired document. SQL
+  filters on the columns. Qdrant filters on the payload's `searchable` only when the read
+  collection has that boolean index (`qdrant_client.searchable_indexed`), because strict mode
+  refuses a filter on an unindexed field. `steps/fetch_positions.py` drops vector candidates
+  Postgres hides, so keep it filtering; when its lookup fails or is skipped, the Qdrant filter
+  is the only guard (see its docstring).
 - The reader answers an excerpt-only document with 403 `reader_restricted`
   (`app/reader_access.py`), a removed one with 410 and a tombstone, and a moved one with 404
   and a redirect (`app/corpus_lifecycle.py`). Saved searches and bookmarks keep pointing at
@@ -67,8 +70,9 @@ carries that cap and is imported in `runner.py`'s parenthesized import block.
 every other code 422 (the guest route answers 422 for all).
 
 `delivery_outcome` (`complete | underfilled | minimum_floor`) is sent in every `done` event,
-but persisted in `searches.filters` only when quota is 10, so a restored standard search has
-none. Treat its absence as "not applicable", not as a failure.
+but persisted in `searches.filters` only when quota is 10. On a restore its absence means "not
+applicable" for a standard search, and "not recorded" for an older focused search (the web's
+`historicalOutcomeUnknown`); neither is a failure.
 
 ## Logging
 

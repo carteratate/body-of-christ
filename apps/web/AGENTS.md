@@ -58,8 +58,9 @@ routing and React stay outside the runtime.
 - Explanations (`explanation_delta`) arrive after `done` for a signed-in search and before
   it for a guest one, after `results_ready` (root §5); both are normal.
 - `onDone`'s `persisted: false` means the results are usable but not saved to history.
-  `deliveryOutcome` matters only for focused searches (a restored standard search has none);
-  `undefined` means "not applicable".
+  `deliveryOutcome` matters only for focused searches. A restored standard search has none
+  ("not applicable"); an older restored focused search may lack it too, which the runtime marks
+  `historicalOutcomeUnknown`. Neither is a failure.
 - Pass an `AbortController.signal` and abort when the owning runtime is disposed: page
   unmount for the guest runtime, `AppShell` (sign-out, unmount, New Search) for the signed-in
   one.

@@ -159,8 +159,7 @@ services/api/        FastAPI backend (Railway, Docker)
   app/auth/          Supabase JWT verification + JWKS cache
   tests/             pytest suite
 
-supabase/migrations/ SQL migrations only (0001–0034 committed). Additive, RLS
-                     everywhere. 0035 is drafted but uncommitted — see Data model.
+supabase/migrations/ SQL migrations only. Additive, RLS everywhere.
 
 datapipeline/        Standalone corpus publication tools (run locally/CI, not deployed)
   ingest/            Per-collection source adapters

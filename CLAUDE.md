@@ -77,7 +77,8 @@ skip the test for PRs that change only that file.
 
 ## 3. API
 
-All endpoints are under `/v1/...` (`services/api/app/routes/`). Keep existing request and
+Product endpoints are under `/v1/...` (`services/api/app/routes/`); `/health`, `/health/db` and
+`/health/search` are unversioned. Keep existing request and
 response shapes stable: the web and saved searches depend on them.
 
 ---
@@ -113,15 +114,17 @@ the column unqueryable from SQL (0033 repaired 205 such rows). The datapipeline 
 no codec, so `json.dumps` there is correct.
 
 **Rights:** `documents.reader_access` is `excerpt` for a document whose rights are not
-cleared: its passages stay in search, but the reader refuses it (403 `reader_restricted`) and
-every surface links to the official source. It is derived from
-`datapipeline/rights_inventory.json`, never edited by hand. The USCCB requires its notice on
-any use of the Catechism: keep it wherever Catechism text is shown or copied. Papal documents
+cleared: its passages stay in search, but the reader refuses it (403 `reader_restricted`), and
+every surface that would open the reader links to the official source instead, when the
+document has one. It is derived from `datapipeline/rights_inventory.json`, never edited by
+hand. The USCCB requires its notice on any use of the US English *Catechism of the Catholic
+Church*: keep it wherever that text is shown or copied. Papal documents
 held for permission (only English is Carlen's 1981 translation) are retired, not deleted; see
 `docs/adr/0001-retire-papal-documents-without-public-domain-english.md`.
 
-**Retired corpus rows** (`retired_at`, tombstones, redirects) are never searched: every search
-path filters out passages that are not `searchable`, retired, or in a retired document.
+**Retired corpus rows** (`retired_at`, tombstones, redirects) must never be shown as search
+results: keep every search path filtering out passages that are not `searchable`, retired, or
+in a retired document (how, and the guards' limits: `services/api/AGENTS.md`).
 
 **Any write that changes chunks' structure** (a migration, a repair, a restore) must call
 `refresh_document_outline` for each document it touches and keep its `document_contents`
@@ -138,7 +141,8 @@ tree current; see `datapipeline/AGENTS.md`.
 - **`rag/search_plan.py` resolves one validated `SearchPlan` before the pipeline runs.** It is
   the single place that normalizes collections and enforces focused search (§6).
 - **The pipeline spans three LLM providers** (OpenAI, Anthropic, Cohere): do not assume
-  Anthropic-only. Read `config.py` before naming a model; every model is env-overridable.
+  Anthropic-only. Read `config.py` for the configurable models and the provider modules for
+  fixed ones (the Cohere rerank model is a constant in `rag/steps/rerank_cohere.py`).
 - Streaming order, signed in: `chunk` events as soon as ranking completes, then the search
   persists, then `done`, then explanations stream per chunk (`explanation_delta`).
   Explanations arriving after `done` is normal and the frontend depends on it. Guest
@@ -190,7 +194,8 @@ collection and never changes focused eligibility.
 - A collection in `UNRELEASED_COLLECTIONS` is accepted by the API and labelled wherever a
   stored result names it, but not offered until its documents are published.
 - **To add one:** update `constants.py`, sync `collections.ts`, add a
-  `--color-collection-*` token in `globals.css` (both themes), register its build in
+  `--color-collection-*` token in `globals.css` (both themes), update the collection list and
+  count in the `/evaluate` prompt (`routes/evaluate.py`), register its build in
   `datapipeline/publication.py` (`SOURCE_ADAPTERS`, which `publish.py` offers), and add a
   migration extending `documents_collection_check` on `public.documents` and, when it exists,
   `staging.documents` (as 0049 does).
