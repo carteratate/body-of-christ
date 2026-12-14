@@ -89,7 +89,10 @@ GOD = Volume("preuss-pohle-1-god", "V01GodHisKnowability", "god-knowability-esse
                      copyright=1911, nihil_obstat="14 Dec. 1910",
                      imprimatur="15 Dec. 1910"))
 
-VOLUMES = (GOD,)
+TRINITY = Volume("preuss-pohle-2-trinity", "divinetrinitydog00pohluoft", "divine-trinity",
+                 "The Divine Trinity", POHLE, 1912, "Dogmatic Theology, vol. II")
+
+VOLUMES = (GOD, TRINITY)
 
 # A saint's name with its sentence as far as the name. The stop of "St." reads as a sentence's
 # end to the splitter, and a cut inside a kept span moves to the span's start: so the span opens
