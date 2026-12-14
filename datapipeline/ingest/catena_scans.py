@@ -28,6 +28,7 @@ the first name, are credited to the work's author.
 from __future__ import annotations
 
 import os
+import difflib
 import re
 import sys
 from dataclasses import dataclass, field
@@ -72,10 +73,11 @@ class Work:
     excluded: frozenset[str] = catena.EXCLUDED
     # Words the printer broke at a real hyphen across two passages, kept hyphenated.
     hyphenated: frozenset[str] = frozenset()
-    # Unnumbered Gospel lines set as their own paragraph with no name (John prints the verse's
-    # words again before the quotation on them): (OCR passage, opening words). They are lemma
-    # headings, not the quotation before them continued.
-    lemmas: frozenset[tuple[str, str]] = frozenset()
+    # John prints a verse's words again, as a paragraph of their own with no number and no
+    # name, before the quotations on them (and once a verse again with its number, p. 473).
+    # Such a paragraph, whose words are all words of a verse the chapter has printed, is a
+    # lemma heading over the next quotation, not the quotation before it continued.
+    repeats_verses: bool = False
     genre: str = "commentary"
 
     @property
@@ -128,7 +130,42 @@ LUKE = Work(
     excluded=catena.EXCLUDED | {PHOTIUS},
     hyphenated=frozenset({"faint-hearted", "first-born", "mouth-piece", "new-born"}),
 )
-WORKS = {w.work: w for w in (LUKE,)}
+JOHN = Work(
+    work="oxford-catena-john", scan="catenaaureacomme04thom", slug="catena-john",
+    title="Catena Aurea: Gospel of John", gospel="JOHN", year=1268, chapters=21,
+    source_line=(
+        "Catena Aurea: Commentary on the Four Gospels, collected out of the Works of the "
+        "Fathers by S. Thomas Aquinas, vol. IV, St. John, Oxford translation edited by "
+        "John Henry Newman (Oxford: John Henry Parker; London: J. G. F. and J. Rivington, "
+        "1845), Internet Archive scan, OCR checked against the page images (1.2f)"),
+    names={
+        "Alcuin": "Alcuin of York", "Didymus": "Didymus the Blind",
+        "Basil": "Basil the Great",
+        # A council's acts quoted like a Father ("Ex Gestis Concilii Ephesini;", p. 6).
+        "Ex Gestis Concilii Ephesini": "Council of Ephesus",
+        "Ex Gestis Conc. Eph": "Council of Ephesus",
+        "Theophyl": catena.THEOPHYLACT, "Orig": catena.ORIGEN,
+    },
+    hyphenated=frozenset({"vain-glory"}),
+    repeats_verses=True,
+)
+WORKS = {w.work: w for w in (LUKE, JOHN)}
+
+
+def _words(text: str) -> list[str]:
+    """A text's words, lower case, for finding a verse's words again."""
+    return re.findall(r"[a-z]+", text.lower())
+
+
+def _repeats(text: list[str], printed: list[str]) -> bool:
+    """Whether a paragraph is a Gospel line printed again: at most 45 words, at least four
+    fifths of them, in order, words of the chapter's verses. The Catena quotes its lemma in
+    the Vulgate's words, which the verses' English does not always match ("And he said, I am
+    not." for "And he saith, I am not."), and a Father's paraphrase carries words of his own."""
+    if not 3 <= len(text) <= 45 or not printed:
+        return False
+    match = difflib.SequenceMatcher(None, text, printed, autojunk=False)
+    return sum(b.size for b in match.get_matching_blocks()) >= 0.8 * len(text)
 
 # Luke's names, kept for callers that read them from the module.
 WORK, SCAN, SLUG, TITLE, YEAR, GENRE, CHAPTERS = (
@@ -166,8 +203,10 @@ def _patterns(w: Work) -> _Patterns:
 
 
 # A Gospel verse: its number, a stop the print sometimes lacks ("24 And to offer"), and its
-# text; "Ver. 1." once.
-_VERSE = re.compile(r"^(?:Ver\.\s?)?(\d+)(?:\s?[-–]\s?(\d+))?[.,:]?\s+(?=[A-Z“\"‘'(])")
+# text; "Ver. 1." once. John opens a verse the lemma before broke off with a dash ("32. —and
+# no man receiveth his testimony.").
+_VERSE = re.compile(r"^(?:Ver\.\s?)?(\d+)(?:\s?[-–]\s?(\d+))?[.,:]?\s+"
+                    r"(?=[A-Z“\"‘'(]|—\s?[A-Za-z])")
 _CHAPTER = re.compile(r"^CHAP\. ([IVXL]+)\.?$")
 
 
@@ -283,6 +322,7 @@ def sections(data: dict, trace: list[tuple[_Para, str, str]] | None = None,
     current: Group | None = None
     last_verse = False
     chapter = chapter_verse = 0
+    printed: list[str] = []  # the words of the chapter's verses so far (`repeats_verses`)
     for para in read_paragraphs(data, w):
         text = _close_up(para.text)
         if pat.preface.match(text) and not out:
@@ -300,12 +340,25 @@ def sections(data: dict, trace: list[tuple[_Para, str, str]] | None = None,
             chapter += 1
             out.append(Section(f"chapter-{chapter}", f"Chapter {chapter}"))
             author, lemma, numbers, current, last_verse = None, [], [], None, False
-            chapter_verse = 0
+            chapter_verse, printed = 0, []
             trace.append((para, para.text, "dropped"))
             continue
         if not out:
             raise ValueError(f"{w.title}: text before the first section: {text[:60]!r}")
-        if chapter and (m := _VERSE.match(text)):
+        m = _VERSE.match(text) if chapter else None
+        # A verse's words printed again (with or without its number) before the quotations
+        # on them: a lemma heading, which moves no verse number.
+        if (w.repeats_verses and chapter and (not m or int(m.group(1)) <= chapter_verse)
+                and not label(text, author, w)
+                and _repeats(_words(text[m.end():] if m else text), printed)):
+            if not last_verse:
+                lemma = []
+            last_verse = True
+            lemma.append((para, text))
+            trace.append((para, text, "heading"))
+            current = None
+            continue
+        if m:
             if not last_verse:
                 lemma, numbers = [], []
             last_verse = True
@@ -315,17 +368,7 @@ def sections(data: dict, trace: list[tuple[_Para, str, str]] | None = None,
                                  f"{numbers[-1] if numbers else chapter_verse}: {text[:60]!r}")
             numbers += [m.group(1)] + ([m.group(2)] if m.group(2) else [])
             chapter_verse = int(numbers[-1])
-            lemma.append((para, text))
-            trace.append((para, text, "heading"))
-            current = None
-            continue
-        # A Gospel line the print sets again, with no number and no name, before the
-        # quotation on it (John): a lemma heading over the next group.
-        if chapter and any(para.source == source and text.startswith(start)
-                           for source, start in w.lemmas):
-            if not last_verse:
-                lemma = []
-            last_verse = True
+            printed += _words(text[m.end():])
             lemma.append((para, text))
             trace.append((para, text, "heading"))
             current = None
